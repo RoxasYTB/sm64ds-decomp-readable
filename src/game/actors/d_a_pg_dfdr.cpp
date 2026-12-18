@@ -16,7 +16,7 @@
  *
  * What stays:
  * - Sound::Play(3, 0xf3, pos) is +8 bytes in StateWalk (0x104 -> 0x10c).
- *   The ROM calls func_0201267c.
+ *   The ROM calls PlayBank3SoundAt.
  * - Assigning mMeshCollider.beforeClsnCallback is -4 bytes in
  *   InitResources (0x1c8 -> 0x1c4). The ROM calls dBgW::SetBeforeClsnCallback.
  */
@@ -258,11 +258,11 @@ int daPgDfdr_c::StateWalk() {
         unsigned short frame = (unsigned short)(mAnmModel.currFrame >> 12);
         if (mAnmModel.file == (BCA_File *)gPenguinWalk2AnimationFile.filePtr) {
             if (frame == 10 || frame == 22) {
-                func_0201267c(0xf3, &mCamSpacePos);
+                PlayBank3SoundAt(0xf3, &mCamSpacePos);
             }
         } else if (mAnmModel.file == (BCA_File *)gPenguinBackAnimationFile.filePtr) {
             if (frame == 9 || frame == 22) {
-                func_0201267c(0xf3, &mCamSpacePos);
+                PlayBank3SoundAt(0xf3, &mCamSpacePos);
             }
         }
     }

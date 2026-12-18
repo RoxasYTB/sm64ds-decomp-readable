@@ -250,7 +250,7 @@ void daHanachan_c::StateDeadInit() {
     mDeathSegment = 0;
     mDefeated = 1;
     mStateTimer = 5;
-    func_0201267c(287, &mCamSpacePos);
+    PlayBank3SoundAt(287, &mCamSpacePos);
 }
 
 /* DAMAGETALK: once the message is done, MOVE_START while health remains, else DEAD. */
@@ -306,7 +306,7 @@ void daHanachan_c::StateDamageMain() {
             return;
     }
 
-    func_0201267c(0x11b, &mCamSpacePos);
+    PlayBank3SoundAt(0x11b, &mCamSpacePos);
     SetState(6);
 }
 
@@ -520,7 +520,7 @@ void daHanachan_c::StateDemoCallMain() {
     Message::PrepareTalk();
     gCamera->SetFlag_3();
     mDriveCamera = 1;
-    func_0201267c(0x11b, &mCamSpacePos);
+    PlayBank3SoundAt(0x11b, &mCamSpacePos);
     SetState(2);
 }
 
@@ -642,7 +642,7 @@ void daHanachan_c::HandlePlayerHits() {
         playerPos = *src;
         if (IsStompedBy(cyl, a) != 0) {
             ((daPly_c *)a)->Bounce(0x28000);
-            func_0201267c(0x11c, &mCamSpacePos);
+            PlayBank3SoundAt(0x11c, &mCamSpacePos);
             if ((unsigned int)i > 1) {
                 mSegmentBounceTimer[i] = 0x1e;
                 return;
@@ -791,9 +791,9 @@ int daHanachan_c::Behavior() {
         if (mWithMeshClsn.IsOnGround() != 0) {
             if ((((u32)mAnmModels[0].currFrame << 4) >> 16) == 6) {
                 if (mHealth == 2)
-                    func_0201267c(0x10a, &mCamSpacePos);
+                    PlayBank3SoundAt(0x10a, &mCamSpacePos);
                 else
-                    func_0201267c(0x11d, &mCamSpacePos);
+                    PlayBank3SoundAt(0x11d, &mCamSpacePos);
             }
             if (mHealth == 2) {
                 Particle::RunningSlidingDustAt(mPos.x, mPos.y, mPos.z);
@@ -804,7 +804,7 @@ int daHanachan_c::Behavior() {
     animFile = sSegmentDamageAnims[0];
     if (mAnmModels[0].file == animFile->filePtr &&
         (((u32)mAnmModels[0].currFrame << 4) >> 16) == 0xf) {
-        func_0201267c(0x11e, &mCamSpacePos);
+        PlayBank3SoundAt(0x11e, &mCamSpacePos);
     }
 
     for (i = 0; i < 5; i++) {

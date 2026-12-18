@@ -543,7 +543,7 @@ int daC_Jugem_c::StateTalkMain()
     case 2:
         if (gMsgState == 7)
             break;
-        func_02012790(0x24);
+        Sound_PlayBank2_2D(0x24);
         gShowTouchScreenArrows = 1;
         { mTalkStep += 1; }
         break;

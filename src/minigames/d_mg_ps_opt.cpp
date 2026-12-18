@@ -172,7 +172,7 @@ u8 dMgPsOpt_c::Update() {
             mIcons[kIconBack].Press();
             mCloseTimer = 20;
             mActive = kPanelClosing;
-            func_02012790(kSndBack);
+            Sound_PlayBank2_2D(kSndBack);
         } else {
             if (mIcons[kIconSoundMode].mReady != 0) {
                 /* Sound mode wraps 0, 1, 2. Next, the mode graphic, and the
@@ -204,7 +204,7 @@ u8 dMgPsOpt_c::Update() {
                     SetSoundMode(mode);
                     mIcons[kIconSoundMode].mVariant = mode;
                     mIcons[kIconSoundMode].Select();
-                    func_02012790(kSndMode);
+                    Sound_PlayBank2_2D(kSndMode);
                 }
             }
 
@@ -222,19 +222,19 @@ u8 dMgPsOpt_c::Update() {
 
                 if (dir < 0) {
                     if (mIcons[kIconLightOn].mOn != 0) {
-                        func_02012790(kSndReject);
+                        Sound_PlayBank2_2D(kSndReject);
                     } else {
                         TurnBacklightOn();
-                        func_02012790(kSndLight);
+                        Sound_PlayBank2_2D(kSndLight);
                     }
                     mIcons[kIconLightOn].Select();
                     mIcons[kIconLightOff].mOn = 0;
                 } else if (dir > 0) {
                     if (mIcons[kIconLightOff].mOn != 0) {
-                        func_02012790(kSndReject);
+                        Sound_PlayBank2_2D(kSndReject);
                     } else {
                         TurnBacklightOff();
-                        func_02012790(kSndLight);
+                        Sound_PlayBank2_2D(kSndLight);
                     }
                     mIcons[kIconLightOn].mOn = 0;
                     mIcons[kIconLightOff].Select();

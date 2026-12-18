@@ -493,7 +493,7 @@ void daBtn_c::UpdateWaiting() {
                 if (mPlayers[mNearestPlayer]->ShowMessage(*this, 0xa4, &pos, 0, 0) != 0) {
                     mSubState++;
                     Message::PrepareTalk();
-                    func_0201267c(0x133, &mCamSpacePos);
+                    PlayBank3SoundAt(0x133, &mCamSpacePos);
                 }
             }
             break;
@@ -598,7 +598,7 @@ void daBtn_c::UpdateWalking() {
             mHorzSpeed = 0;
             if (mStepPlayed == 0) {
                 mStepPlayed = 1;
-                func_0201267c(0xc5, &mCamSpacePos);
+                PlayBank3SoundAt(0xc5, &mCamSpacePos);
             }
         } else {
             mStepPlayed = 0;
@@ -720,7 +720,7 @@ void daBtn_c::PlaySfxFromPoundAnimation() {
         if (mStepPlayed != 0)
             return;
         mStepPlayed = 1;
-        func_0201267c(0xc5, &mCamSpacePos);
+        PlayBank3SoundAt(0xc5, &mCamSpacePos);
 
         if ((gNextActorUpdateMask & 0x800000) == 0) {
             v[1].x = mPos.x;
@@ -793,7 +793,7 @@ void daBtn_c::UpdateFallingOnFace() {
         mPitchSpeed = 0;
         mAngle.x = 0x4000;
         mState = 5;
-        func_0201267c(0xc6, &mCamSpacePos);
+        PlayBank3SoundAt(0xc6, &mCamSpacePos);
     }
     if (mIsKing) {
         mTipLift = mAngle.x * 0x15;
@@ -1146,7 +1146,7 @@ void daBtn_c::UpdateDefeated() {
                 if (mPounder->ShowMessage(*this, 0xa5, &pos, 0, 0) == 0)
                     return;
                 mSubState++;
-                func_0201267c(0x133, &mCamSpacePos);
+                PlayBank3SoundAt(0x133, &mCamSpacePos);
             }
             return;
         case 2:
@@ -1158,7 +1158,7 @@ void daBtn_c::UpdateDefeated() {
             mState = 9;
             starPos = mPos;
             starPos.y += 0x64000;
-            func_0201267c(0xc6, &mCamSpacePos);
+            PlayBank3SoundAt(0xc6, &mCamSpacePos);
             Sound::StopLoadedMusic_Layer3();
             Sound_SetRange0();
             func_ov079_02123d4c(&v, this);
@@ -1174,7 +1174,7 @@ void daBtn_c::UpdateDefeated() {
             return;
         }
     } else {
-        func_0201267c(0xc6, &mCamSpacePos);
+        PlayBank3SoundAt(0xc6, &mCamSpacePos);
         func_ov079_02123d4c(&v2, this);
         v2.y += 0x28000;
         dp2 = v2;
@@ -1225,7 +1225,7 @@ void daBtn_c::UpdateKnockedOver() {
             mPitchSpeed = 0;
             mAngle.x = 0x4000;
             mState = 5;
-            func_0201267c(0xc6, &mCamSpacePos);
+            PlayBank3SoundAt(0xc6, &mCamSpacePos);
         }
         if (mIsKing) {
             mTipLift = mAngle.x * 0x15;

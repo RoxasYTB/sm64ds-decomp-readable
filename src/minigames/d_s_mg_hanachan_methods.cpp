@@ -180,7 +180,7 @@ extern int Hana_PickUnused(int n, int mask);
 extern void Hana_ChooseStarWiggler(int count);
 extern int Hana_PickMoveKind(void);
 extern void Hana_LoadBackground(void);
-extern int func_02012468(int a, int b, int c, int d, int e, int f, int g, short h);
+extern int Sound_KeepLoopingWithTrackParams(int a, int b, int c, int d, int e, int f, int g, short h);
 extern void StarPopup_Start(int x, int y);
 extern void HanaPopup_Spawn(int x, int y);
 
@@ -807,7 +807,7 @@ void dScMgHanachan_c::Wiggler::Move() {
         v93 = 0;
         if (busy != 0)
             v93 = 0x1f4;
-        voice = func_02012468(voice, 2, voiceId, 2, 0, v93, 0, 0);
+        voice = Sound_KeepLoopingWithTrackParams(voice, 2, voiceId, 2, 0, v93, 0, 0);
     } else {
         voice = 0;
     }
@@ -1656,7 +1656,7 @@ void dScMgHanachan_c::Phase_Play() {
 
         if (mTarget->IsStarVisible() != 0 && mTarget->HitTest(&a) != 0) {
             mHit = 1;
-            func_02012790(0x26);
+            Sound_PlayBank2_2D(0x26);
             p = mTarget;
             {
                 if (p->state == &Wiggler::TurnTowardAim)
@@ -1714,7 +1714,7 @@ void dScMgHanachan_c::Phase_Play() {
                     }
                 }
 
-                func_02012790(0xe);
+                Sound_PlayBank2_2D(0xe);
                 {
                     Vector2 *s3 = sel->seg;
                     popup.x = s3->x;
@@ -1739,7 +1739,7 @@ void dScMgHanachan_c::Phase_Play() {
 
     mTimeTick = 0x3c;
     if (ApproachLinear(mTimeLeft, 0, 1) != 0) {
-        func_02012790(0xe);
+        Sound_PlayBank2_2D(0xe);
         BeginResult();
     }
 

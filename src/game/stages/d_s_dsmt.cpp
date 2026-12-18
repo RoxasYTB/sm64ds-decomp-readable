@@ -59,7 +59,7 @@ extern u8 gDsmtBootArgsFileUsed[];
 extern u8 gDsmtBootArgsHighestUnlockedPlusOne[];
 extern u8 gDsmtBootArgsLevel1dStars[];
 extern u8 gBacklightEnabled;
-extern MinigameSaveData data_0209cae4;
+extern MinigameSaveData gMinigameSave;
 extern u8 gSoftResetPending;
 /* The scene's graph callback: the scene registers its own object here and
    clears it on the way out. The frame calls its four slots: GraphCallback0 at
@@ -193,7 +193,7 @@ u8 DSMT_MenuCallback(s32 command) {
             DSMT_UpdateBootArgs(saveSlot);
         }
     } else if (command == 21) {
-        if (SaveData::ReadMinigameData(&data_0209cae4) == 0)
+        if (SaveData::ReadMinigameData(&gMinigameSave) == 0)
             failed = 1;
     } else if (command == 22) {
         s32 saveSlot;
@@ -203,7 +203,7 @@ u8 DSMT_MenuCallback(s32 command) {
                 SaveData::EraseSaveFile(saveSlot, (char *)fileBuffer);
         }
     } else if (command == 23) {
-        SaveData::SaveMinigames(&data_0209cae4);
+        SaveData::SaveMinigames(&gMinigameSave);
     } else if (command == 19) {
         Sound::StopLoadedMusic_Layer1(60);
     }

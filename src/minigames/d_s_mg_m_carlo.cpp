@@ -571,7 +571,7 @@ void dMgMCarloCardObj_c::Update(int slot) {
                 sMgCoinsBetPlaced = 1;
             return;
         }
-        func_02012790(0xe);
+        Sound_PlayBank2_2D(0xe);
         {
             dMgMCarloCardObj_c *first = sMCarloFirstPick;
             first->mState = CARD_IDLE;

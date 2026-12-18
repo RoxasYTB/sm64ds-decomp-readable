@@ -239,7 +239,7 @@ s32 dScTitle_c::Behavior() {
     if (gSceneFader->IsAtStart() && ((gPadData[0].pressed & 9) | IsTouchStarted()) != 0) {
         u32 i;
         s8 t;
-        func_02012790(1);
+        Sound_PlayBank2_2D(1);
         i = gTitleCursor;
         t = sTitleLevelEntries[i].levelID;
         if (t == -1 || IsTouchStarted()) {
@@ -263,14 +263,14 @@ s32 dScTitle_c::Behavior() {
             if (h != 0 || mRepeatDelay == 0) {
                 mRepeatDelay = h ? 8 : 2;
                 gTitleCursor += 53;
-                func_02012790(0);
+                Sound_PlayBank2_2D(0);
             }
         } else if (v & 0x80) {
             int h = gPadData[0].pressed & 0x80;
             if (h != 0 || mRepeatDelay == 0) {
                 mRepeatDelay = h ? 8 : 2;
                 gTitleCursor += 1;
-                func_02012790(0);
+                Sound_PlayBank2_2D(0);
             }
         }
     }

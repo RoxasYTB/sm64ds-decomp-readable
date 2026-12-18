@@ -153,7 +153,7 @@ BTA_File *sKurikingTexSrtAnimations[7] = {
     &data_ov010_02112464, &data_ov009_02112434, &data_ov010_021124ac,
 };
 extern "C" int CLPS_IsToxic(int *p);
-extern "C" unsigned int func_0201277c(unsigned int a);
+extern "C" unsigned int Sound_PlayBank3_2D(unsigned int a);
 u8 sGoombasToSummonBySize[4] = {16, 9, 6, 3};
 extern ModelFile gScaleUpKinokoModelFile;
 extern ModelFile gKuriboModelModelFile;
@@ -388,7 +388,7 @@ void daKuriKing_c::UpdateDefeat() {
             } else {
                 if (player->ShowMessage(*this, (s16)msgId, &vmsg, 1, 2) == 0)
                     return;
-                func_0201277c(0x15a);
+                Sound_PlayBank3_2D(0x15a);
                 return;
             }
         }

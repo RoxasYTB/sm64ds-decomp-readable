@@ -106,7 +106,7 @@ OamAttr sCurlingStoneLeftShadowSprite = {0x04f0, 0x81f0, 0x3404, 0x0000};
 
 extern int ScreenXToPan(int a);
 extern void PlayBank2WithTrackParams(int a0, int a1, int a2, int a3, int s0);
-extern int func_02012468(int a, int b, int c, int d, int e, int f, int g, short h);
+extern int Sound_KeepLoopingWithTrackParams(int a, int b, int c, int d, int e, int f, int g, short h);
 
 namespace cstd {
 s16 atan2(s32, s32);
@@ -1038,7 +1038,7 @@ void dScMgCurling_c::Stone_Slide(int stoneIndex) {
     p = v >> 7;
     if (p >= 0x7f)
         p = 0x7f;
-    mStone[stoneIndex].slideSnd = func_02012468(mStone[stoneIndex].slideSnd, 2, 0xe7, 7, p, w,
+    mStone[stoneIndex].slideSnd = Sound_KeepLoopingWithTrackParams(mStone[stoneIndex].slideSnd, 2, 0xe7, 7, p, w,
                                                 ScreenXToPan(mStone[stoneIndex].x), 0);
 }
 

@@ -35,9 +35,9 @@ void SetSoundRange4(void);
 void SetSoundRange6(void);
 
 /* Set the slot-9 voice count back to four. */
-void func_02048e94(void);
-void func_02048e74(void);
-void func_02048e54(void);
+void SetPlayerLimitsForSurround(void);
+void SetPlayerLimitsForEcho(void);
+void SetPlayerLimitsForNoEffect(void);
 
 /* Set a voice's volume from its distance and its pan from the position's x. */
 void Sound_SetVolumePanFromPos(NNSSndHandle *, const Vector3 *);

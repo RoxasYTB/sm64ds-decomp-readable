@@ -14,9 +14,9 @@
 
 /* The shared random state the minigames draw from: a second LevelRng,
    seeded to 1 like gActorRng. The constructor is defined inline here
-   the way func_0201fec8.cpp defines it. The destructor is only declared,
+   the way StartLink.cpp defines it. The destructor is only declared,
    so this file does not emit it: retail registers LevelRng_Destroy, the empty
-   destructor defined in func_020196cc.cpp. */
+   destructor defined in InitBacklightAndRandom.cpp. */
 extern "C" void RandomState_Seed(int *p, int v);
 #include "LevelRng.h"
 

@@ -392,7 +392,7 @@ void daBook_c::StateSpawned() {
         mState = STATE_FLY;
         mHorzSpeed = kFlightSpeed;
         mdCcAcPos_c.flags &= ~1;
-        func_0201267c(kSfxTakeOff, &mCamSpacePos);
+        PlayBank3SoundAt(kSfxTakeOff, &mCamSpacePos);
     }
     ApproachLinear(mHorzSpeed, kFlightSpeed, 0x1000);
     UpdatePos(0);
@@ -412,7 +412,7 @@ void daBook_c::StateFly() {
     if (mWithMeshClsn.IsOnGround() != 0) {
         mCoinType = 0;
         Die();
-        func_0201267c(kSfxImpact, &mCamSpacePos);
+        PlayBank3SoundAt(kSfxImpact, &mCamSpacePos);
         return;
     }
     if (mWithMeshClsn.IsOnWall() == 0)
@@ -427,7 +427,7 @@ void daBook_c::StateFly() {
     }
     mCoinType = 0;
     Die();
-    func_0201267c(kSfxImpact, &mCamSpacePos);
+    PlayBank3SoundAt(kSfxImpact, &mCamSpacePos);
 }
 
 /* STATE_WIND_UP, by frames of mStateTimer after the speed has ramped to 10
@@ -545,7 +545,7 @@ void daBook_c::StateWait() {
         u32 *p234 = &mdCcAcPos_c.flags;
         *p234 = *p234 & ~1;
     }
-    func_0201267c(kSfxTakeOff, &mCamSpacePos);
+    PlayBank3SoundAt(kSfxTakeOff, &mCamSpacePos);
 }
 
 /* The flying books' state machine; mState 6..10 belong to

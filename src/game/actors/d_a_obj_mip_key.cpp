@@ -85,15 +85,15 @@ int daObj_Mip_Key_c::StateCarried() {
     case 1:
         if (gMsgBoxOpen == 0) {
             if (mode == 1) {
-                func_02012790(0x5e);
+                Sound_PlayBank2_2D(0x5e);
                 Message::DisplaySaving(0x295);
                 mTalkState = 2;
             } else if (mode == 2) {
-                func_02012790(0x5e);
+                Sound_PlayBank2_2D(0x5e);
                 Message::DisplaySaving(0x295);
                 mTalkState = 3;
             } else if (mode == 3) {
-                func_02012790(0x98);
+                Sound_PlayBank2_2D(0x98);
                 if (mWaitForTalk) {
                     mTalkState = 0xa;
                 } else {
@@ -131,11 +131,11 @@ int daObj_Mip_Key_c::StateCarried() {
         if (Sound::PlaySub(0x28, 18, 127, 0x15ccc, 0)) {
             if (gMsgBoxOpen == 0) {
                 if (mode == 1) {
-                    func_02012790(0x5e);
+                    Sound_PlayBank2_2D(0x5e);
                     Message::DisplaySaving(0x295);
                     mTalkState = 2;
                 } else if (mode == 2) {
-                    func_02012790(0x98);
+                    Sound_PlayBank2_2D(0x98);
                     FinishConversation();
                 }
             }

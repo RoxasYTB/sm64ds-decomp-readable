@@ -326,7 +326,7 @@ s32 dScGameOver_c::Behavior() {
                 mSelection = 0;
                 UpdateButtonPalettes(0);
                 mCommitTimer = (gFrameStep << 4);
-                func_02012790(0x9a);
+                Sound_PlayBank2_2D(0x9a);
                 mCursorState = 1;
                 break;
             }
@@ -339,7 +339,7 @@ s32 dScGameOver_c::Behavior() {
                 mSelection = 1;
                 UpdateButtonPalettes(0);
                 mCommitTimer = (gFrameStep << 4);
-                func_02012790(0x9b);
+                Sound_PlayBank2_2D(0x9b);
                 mCursorState = 1;
             }
             break;

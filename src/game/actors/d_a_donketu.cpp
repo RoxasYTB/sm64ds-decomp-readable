@@ -2,7 +2,7 @@
 // Notes (measured spellings that do not match):
 // - Behavior and UpdateDeathState each build the coin position in separate
 //   locals. `pos.y = mPos.y + 0x136000` costs 9 words of Behavior.
-// - The four Play*Sound methods call Sound.h's func_0201267c, the
+// - The four Play*Sound methods call Sound.h's PlayBank3SoundAt, the
 //   position-relative sound veneer, with mCamSpacePos.
 // - TurnTowardPlayer and UpdateDeathSink are daOts_c's shared steppers
 //   and keep their labels with that class. g_profile_DONKETU is not in this
@@ -132,19 +132,19 @@ void daDonketu_c::PlayStepSound() {
         if (mAnmModel.WillHitFrame(7) == 0)
             return;
     }
-    func_0201267c(0xca, &mCamSpacePos);
+    PlayBank3SoundAt(0xca, &mCamSpacePos);
 }
 
 void daDonketu_c::PlayHitSound() {
-    func_0201267c(0xcb, &mCamSpacePos);
+    PlayBank3SoundAt(0xcb, &mCamSpacePos);
 }
 
 void daDonketu_c::PlayShellHitSound() {
-    func_0201267c(0xc9, &mCamSpacePos);
+    PlayBank3SoundAt(0xc9, &mCamSpacePos);
 }
 
 void daDonketu_c::PlayDeathSound() {
-    func_0201267c(0xc8, &mCamSpacePos);
+    PlayBank3SoundAt(0xc8, &mCamSpacePos);
 }
 
 /* The small Bully's model and animation handles, in the sinit call order the

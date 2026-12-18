@@ -249,7 +249,7 @@ s32 dScMB_c::Behavior() {
         if (Session_IsHandshakeDone() == 0)
             break;
         dScene_c::StartSceneFade(6, 0, 0x7fff);
-        func_02012790(0x11f);
+        Sound_PlayBank2_2D(0x11f);
         mStep++;
         break;
     }

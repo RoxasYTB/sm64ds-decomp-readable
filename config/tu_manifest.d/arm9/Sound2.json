@@ -7,7 +7,7 @@
   "boundary_confidence": "high",
   "boundary_evidence": [
     "contiguous linker run: 0x02048528..0x020490b0, 23 functions, gapless in config/arm9/delinks.txt; one source.",
-    "One module by its data: every volume/pan function reads the near/far range words gSoundNearRange/data_02099fac that SetSoundRange loads, and the pan channel gPanTrackMask; Sound_PickVoiceSlot and Sound2_Init own the voice-slot tables data_020a4bf0..gSeqPlayer9Slots and the slot-9 count gSeqPlayer9SlotCount that func_02048e54/e74/e94 set. Seven of them call Sound_DistanceTo, the listener-distance helper, and nothing outside this run calls it.",
+    "One module by its data: every volume/pan function reads the near/far range words gSoundNearRange/data_02099fac that SetSoundRange loads, and the pan channel gPanTrackMask; Sound_PickVoiceSlot and Sound2_Init own the voice-slot tables data_020a4bf0..gSeqPlayer9Slots and the slot-9 count gSeqPlayer9SlotCount that SetPlayerLimitsForNoEffect/e74/e94 set. Seven of them call Sound_DistanceTo, the listener-distance helper, and nothing outside this run calls it.",
     "Sound.cpp (0x02011654..0x02013548) is the only caller of every function here outside the run itself.",
     "BOTTOM EDGE: Matrix4x3_FromScaleRotationTranslation (0x02048234..0x02048528) is a rotation-matrix builder whose only caller is ModelComponents.cpp; it shares no data with this run.",
     "TOP EDGE: func_020490b0 (0x020490b0) starts the CP15/IRQ code that runs up to Particle_Manager.cpp."
@@ -94,21 +94,21 @@
       "ordinal": 8
     },
     {
-      "symbol": "func_02048e54",
+      "symbol": "SetPlayerLimitsForNoEffect",
       "address": "0x02048e54",
       "size": "0x00000020",
       "legacy_source": "src/unnamed/arm9/0204/func_02048e54.cpp",
       "ordinal": 9
     },
     {
-      "symbol": "func_02048e74",
+      "symbol": "SetPlayerLimitsForEcho",
       "address": "0x02048e74",
       "size": "0x00000020",
       "legacy_source": "src/unnamed/arm9/0204/func_02048e74.cpp",
       "ordinal": 10
     },
     {
-      "symbol": "func_02048e94",
+      "symbol": "SetPlayerLimitsForSurround",
       "address": "0x02048e94",
       "size": "0x00000020",
       "legacy_source": "src/unnamed/arm9/0204/func_02048e94.cpp",
@@ -197,7 +197,7 @@
   "notes": [
     "HAND-BUILT manifest entry, not tools/tubuild.py create output -- the main module is unsegmentable, so there is no create candidate id.",
     "Sound2 is the tree class name plus the numeric suffix for the second Sound run (E01). The Func_02048eb4/ec4/ee4 names are the existing address-style Sound spellings; every other function keeps its address name under extern C.",
-    "Folded 2026-10-28: the fourteen sources around the eight thunks (Sound_SetVolumePanShortRange..func_02048e94, func_02048f34.c with func_02048fd4, now SetSoundRange, and the root src/func_02049018.c) join the thunks, so the file now covers 0x02048528..0x020490b0.",
+    "Folded 2026-10-28: the fourteen sources around the eight thunks (Sound_SetVolumePanShortRange..SetPlayerLimitsForSurround, func_02048f34.c with func_02048fd4, now SetSoundRange, and the root src/func_02049018.c) join the thunks, so the file now covers 0x02048528..0x020490b0.",
     "The shards disagreed on the range words' types (int, u32, volatile u32). One u32 declaration matches every body; volatile does not (it reorders SoundSlot_SetVolumePanFromPos's and Sound_SetVolumePanFromPos's loads).",
     "mwccarm emits .text in reverse source order, so the file runs ROM-descending. No pragma: the shards carried none.",
     "The four .data words (pan mask, near range, far range, slot-9 voice count) are defined here. Voice-slot BSS stays extern. sSoundRanges is this file's const range table."

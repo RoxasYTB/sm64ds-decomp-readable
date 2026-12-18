@@ -269,7 +269,7 @@ extern u8 gMainScreenLayers;
 extern u8 gSubScreenLayers;
 }
 extern int ScreenXToPan(int a);
-extern int func_02012468(int a, int b, int c, int d, int e, int f, int g, short h);
+extern int Sound_KeepLoopingWithTrackParams(int a, int b, int c, int d, int e, int f, int g, short h);
 
 /* Runtime asset handles resolved through the overlay 0 file table; the names
    are the ROM's MG/ file names (tools/asset_catalog.py resolve). */
@@ -794,7 +794,7 @@ void dScMgBomroom_c::Bomb_Animate(int index) {
     frame = mBombs[index].frame;
 
     if (type != 3 && type != 0 && mSceneState != 3) {
-        mBombs[index].sound = func_02012468(mBombs[index].sound, 2, 0x1db, 4, 0, 0,
+        mBombs[index].sound = Sound_KeepLoopingWithTrackParams(mBombs[index].sound, 2, 0x1db, 4, 0, 0,
                                ScreenXToPan(mBombs[index].x), 0);
     }
 
@@ -1400,7 +1400,7 @@ void dScMgBomroom_c::Bomb_StateHeld(int idx) {
             PlayBank2AtScreenX(0x1e4, mBombs[idx].x);
         }
 
-        mBombs[idx].dragSound = func_02012468(mBombs[idx].dragSound, 2, 0x1e5, 4, 0, 0,
+        mBombs[idx].dragSound = Sound_KeepLoopingWithTrackParams(mBombs[idx].dragSound, 2, 0x1e5, 4, 0, 0,
                                               ScreenXToPan(mBombs[idx].x), 0);
         mBombs[idx].prevX = mBombs[idx].x;
         mBombs[idx].prevY = mBombs[idx].y;

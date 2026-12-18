@@ -684,7 +684,7 @@ extern PmfEntry sTeresaSceneStateTable[]; /* scene states, by mSceneState */
 
 } /* extern "C" */
 extern int ScreenXToPan(int a);
-extern int func_02012468(int a, int b, int c, int d, int e, int f, int g, short h);
+extern int Sound_KeepLoopingWithTrackParams(int a, int b, int c, int d, int e, int f, int g, short h);
 
 namespace Sound { void PlayBank2_2D(unsigned int id); }
 
@@ -1938,7 +1938,7 @@ void dScMgTeresa_c::UpdateRubbing() {
             Mg_DrawLine(mRubPrevX, mRubPrevY, mRubX, mRubY, 0, 8);
             snd = ScreenXToPan(mRubX << 12);
             cur = mRubSound;
-            mRubSound = func_02012468(cur, 2, 0x1F8, 4, 0, 0, snd, 0);
+            mRubSound = Sound_KeepLoopingWithTrackParams(cur, 2, 0x1F8, 4, 0, 0, snd, 0);
         }
     }
     if (close == 0) {

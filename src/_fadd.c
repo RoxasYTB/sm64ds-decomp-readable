@@ -18,7 +18,7 @@
 // other's continuation on that path, which no C construct can express (there is no way
 // to jump into another function's interior and keep executing with its register state).
 // Each function also pushes a small literal (1 here, 2 in func_01ffa594) that is later
-// OR'd into the packed exception code SoftFp_TrapFloatUnary/func_0206dd30 receive, tagging which
+// OR'd into the packed exception code SoftFp_TrapFloatUnary/SoftFp_TrapFloatFloatResult receive, tagging which
 // of the two operations raised the trap -- another thing a plain C signature cannot do.
 // config/arm9/itcm/symbols.txt carries `_fadd_core` and `_fsub_core` as the two label
 // aliases this cross-linkage needs.

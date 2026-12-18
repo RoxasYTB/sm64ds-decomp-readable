@@ -318,12 +318,12 @@ void dScMgMemory2_c::JudgePair() {
         mCards[first].visible = 0;
         mCards[second].active = 0;
         mCards[second].visible = 0;
-        func_02012790(0x26);
+        Sound_PlayBank2_2D(0x26);
         Sound::PlayBank2_2D(0x13d);
         mPairsFound += 1;
         mSelectedCount = 0;
     } else {
-        func_02012790(0xe);
+        Sound_PlayBank2_2D(0xe);
         Sound::PlayBank2_2D(0x13e);
         mMisses += 1;
         MgCoins_StartLoseOneMore();
@@ -551,7 +551,7 @@ void dScMgMemory2_c::ResultFinish() {
         return;
     }
 
-    func_02012790(0x62);
+    Sound_PlayBank2_2D(0x62);
 
     if (mCredits == 0) {
         for (int row = 0; row < sMemory2ResultRowsPerDifficulty[mDifficulty]; row++) {

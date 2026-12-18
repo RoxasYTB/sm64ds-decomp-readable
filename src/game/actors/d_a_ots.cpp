@@ -34,7 +34,7 @@
  *
  *
  * deslop leftovers:
- * - func_0201267c: PlayStepSound / PlayHitSound / PlayDeathSound at mCamSpacePos.
+ * - PlayBank3SoundAt: PlayStepSound / PlayHitSound / PlayDeathSound at mCamSpacePos.
  * - 0x398..0x3f9 stay children's padding (annexing them as members would move
  *   the fields the children declare from 0x3fa on); the helpers reach them
  *   through daOts_c::tail(), a cast of the whole object to the nested Tail struct
@@ -677,14 +677,14 @@ void daOts_c::PlayStepSound()
         if (mAnmModel.WillHitFrame(7) == 0)
             return;
     }
-    func_0201267c(kSfxStep, &mCamSpacePos);
+    PlayBank3SoundAt(kSfxStep, &mCamSpacePos);
 }
 
 /* -------------------------------------------------------------------------- */
 /* Slot 34. Called when the actor is struck or enters STATE_KNOCKED_BACK. */
 void daOts_c::PlayHitSound()
 {
-    func_0201267c(kSfxHit, &mCamSpacePos);
+    PlayBank3SoundAt(kSfxHit, &mCamSpacePos);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -697,7 +697,7 @@ void daOts_c::PlayShellHitSound()
 /* Slot 36. Called when the actor enters STATE_DYING. */
 void daOts_c::PlayDeathSound()
 {
-    func_0201267c(kSfxDeath, &mCamSpacePos);
+    PlayBank3SoundAt(kSfxDeath, &mCamSpacePos);
 }
 
 /* -------------------------------------------------------------------------- */

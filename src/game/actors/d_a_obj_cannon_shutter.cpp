@@ -18,7 +18,7 @@
  *   collider; the overlay's .data owns it.
  * - StartOpening is called from ov084 (daRedBombhei_c) once the camera has
  *   panned to the shutter.
- * - func_0201277c plays sound 0x47. gCurrentSublevel / gCurrentStarId are the
+ * - Sound_PlayBank3_2D plays sound 0x47. gCurrentSublevel / gCurrentStarId are the
  *   scene/level gates Render checks.
  * - daPly_c.h is needed for ClosestPlayer()->mIsMega.
  */
@@ -178,7 +178,7 @@ int daObjCannonShutter_c::CleanupResources() {
 /* Called from ov084's daRedBombhei_c cutscene: plays sound 0x47 and sets
    mOpening, which Behavior turns into the slide-down-then-forward motion. */
 void daObjCannonShutter_c::StartOpening() {
-    func_0201277c(0x47);
+    Sound_PlayBank3_2D(0x47);
     mOpening = 1;
 }
 

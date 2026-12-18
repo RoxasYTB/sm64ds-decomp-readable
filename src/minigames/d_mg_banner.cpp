@@ -1586,11 +1586,11 @@ void Banner_Press(MgBanner *e) {
     sMgBannerButtonsArmed = 0;
     switch (e->mFileIndex) {
     case 0:
-        func_02012790(0x62);
+        Sound_PlayBank2_2D(0x62);
         break;
     case 1:
     case 2:
-        func_02012790(0x63);
+        Sound_PlayBank2_2D(0x63);
         break;
     }
     e->mTimer = 0;

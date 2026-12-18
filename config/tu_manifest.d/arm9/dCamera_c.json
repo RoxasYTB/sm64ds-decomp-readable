@@ -1051,7 +1051,7 @@
       "address": "0x0209b000",
       "size": "0x4",
       "binding": "STB_GLOBAL",
-      "evidence": "func_02009e70's function-local static s32: last frame's turn-button bits; it plays sound 0xe (func_02012790) only when the bits go nonzero while this is still 0, then stores them, and clears it when no turn button is held. Its only reference is func_02009e70 (0x0200af08); the crt0 words at 0x02004ae0/0x02004ae4 are the arm9 .bss-start bounds, not a reader. No initializer, so no guard."
+      "evidence": "func_02009e70's function-local static s32: last frame's turn-button bits; it plays sound 0xe (Sound_PlayBank2_2D) only when the bits go nonzero while this is still 0, then stores them, and clears it when no turn button is held. Its only reference is func_02009e70 (0x0200af08); the crt0 words at 0x02004ae0/0x02004ae4 are the arm9 .bss-start bounds, not a reader. No initializer, so no guard."
     },
     {
       "symbol": "_ZGVsScriptOps$2629",

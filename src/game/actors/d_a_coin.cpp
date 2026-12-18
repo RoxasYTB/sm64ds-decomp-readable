@@ -365,7 +365,7 @@ void daCoin_c::CollectRedCoin(daPly_c *player) {
         pos.y += 0x64000;
         popupPos = pos;
         SpawnNumber(popupPos, NumRedCoins(), 0, 0, 0);
-        func_02012790(NumRedCoins() + 0x2f);
+        Sound_PlayBank2_2D(NumRedCoins() + 0x2f);
     }
 
     GiveCoins(player->mPlayerNo, 2);

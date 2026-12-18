@@ -1,0 +1,1 @@
+N5	main	0x0209f224	gLastCollectedStarID	CollectStar (SaveData.cpp) stores the star id it sets; KuppaScript passes it to GetStarCameraSetting

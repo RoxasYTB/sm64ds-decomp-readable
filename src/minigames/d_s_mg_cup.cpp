@@ -100,7 +100,7 @@ extern unsigned int LoadCompressedFileAt(int, void *);
 extern void *LoadFile(int);
 }
 int CupFx_FindFree(CupFx *fx, int kind, int x, int y);
-extern int func_02012468(int a, int b, int c, int d, int e, int f, int g, short h);
+extern int Sound_KeepLoopingWithTrackParams(int a, int b, int c, int d, int e, int f, int g, short h);
 void CupFx_MoveForCup(CupFx *fx, int cup, int dx, int dy);
 int CupFx_Spawn(CupFx *fx, int kind, int x, int y, signed char cup);
 void CupFx_DrawForCup(CupFx *fx, int cup);
@@ -361,7 +361,7 @@ void dScMgCup_c::StateResult() {
             mTimer = 30;
             mModel.PlayLose();
         }
-        func_02012790(0x12f);
+        Sound_PlayBank2_2D(0x12f);
     }
     Mg_SubmitScore(score);
     mState = 6;
@@ -441,7 +441,7 @@ void dScMgCup_c::StateShuffle() {
         volume = (absoluteSpeed * 0x1f4) / 0x1000;
         if (volume >= 0x1f4)
             volume = 0x1f4;
-        mShuffleSound = func_02012468(mShuffleSound, 2, 0x1cb, 2, 0, volume, 0, 0);
+        mShuffleSound = Sound_KeepLoopingWithTrackParams(mShuffleSound, 2, 0x1cb, 2, 0, volume, 0, 0);
     }
 
     mShuffleAngle += mShuffleSpeed;

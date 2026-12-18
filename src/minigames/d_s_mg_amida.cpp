@@ -138,7 +138,7 @@ extern s32 sAmidaLaneSaved[];
 extern void func_02012dbc(int a);
 extern int ScreenXToPan(int a);
 extern void PlayBank2WithTrackParams(int a0, int a1, int a2, int a3, int a4);
-extern int func_02012468(int handle, int a, int sfx, int b, int c, int d, int pan, short e);
+extern int Sound_KeepLoopingWithTrackParams(int handle, int a, int sfx, int b, int c, int d, int pan, short e);
 extern void Amida_RestoreBgChars(void *);
 extern void Amida_SaveBgChars(void *sb);
 extern void *dScMgAmida_c_classInit(void);
@@ -546,11 +546,11 @@ void dScMgAmida_c::HandlePen() {
         }
         Mg_DrawLine(oldX, oldY, this->mPen.x, this->mPen.y, this->mLineColor, 1);
         if (this->mPenTapped == 1) {
-            this->mPenSoundHandle = func_02012468(this->mPenSoundHandle, 2, 0xde, 4, 0, 0,
+            this->mPenSoundHandle = Sound_KeepLoopingWithTrackParams(this->mPenSoundHandle, 2, 0xde, 4, 0, 0,
                                                   ScreenXToPan(this->mPen.x << 12), 0);
             return;
         }
-        this->mPenSoundHandle = func_02012468(this->mPenSoundHandle, 2, 0xdd, 4, 0, 0,
+        this->mPenSoundHandle = Sound_KeepLoopingWithTrackParams(this->mPenSoundHandle, 2, 0xdd, 4, 0, 0,
                                               ScreenXToPan(this->mPen.x << 12), 0);
         return;
     } else {
@@ -653,7 +653,7 @@ void dScMgAmida_c::HandlePen() {
 
             if (this->mLineStartSet == 0 || this->mLineEndSet == 0) {
                 if (this->mPenLocked == 0 && this->mHurry == 0)
-                    func_02012790(0xe);
+                    Sound_PlayBank2_2D(0xe);
                 ClearStroke();
                 this->mLineStart.x = -1;
                 this->mLineStart.y = -1;
@@ -686,7 +686,7 @@ void dScMgAmida_c::HandlePen() {
                 {
                     if (ProbeRung(a, b) == 1) {
                         if (this->mPenLocked == 0 && this->mHurry == 0)
-                            func_02012790(0xe);
+                            Sound_PlayBank2_2D(0xe);
                         ClearStroke();
                         this->mLineStart.x = -1;
                         this->mLineStart.y = -1;
@@ -727,7 +727,7 @@ void dScMgAmida_c::HandlePen() {
                     Sound::PlayBank2_2D(0xdf);
                 } else {
                     if (this->mPenLocked == 0 && this->mHurry == 0)
-                        func_02012790(0xe);
+                        Sound_PlayBank2_2D(0xe);
                     ClearStroke();
                     this->mLineStart.x = -1;
                     this->mLineStart.y = -1;

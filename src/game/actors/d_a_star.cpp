@@ -12,7 +12,7 @@
  * give decimal values); angles are s16 (0x10000 = a full turn); a model or
  * shadow matrix takes the position >> 3. Hit-flag bits and sound ids stay
  * numbers; the sound calls are func_02012694 (positional, bank 3) and
- * func_02012790 (2D, bank 2).
+ * Sound_PlayBank2_2D (2D, bank 2).
  *
  * Leftover. The first three items were tried in their clean form and moved
  * the bytes; the rest are names or types the evidence does not give:
@@ -1018,7 +1018,7 @@ void daStar_c::StateIdle() {
             if (mAppearTimer >= lim + 0xa &&
                 !mBits.appeared) {
                 mBits.appeared = 1;
-                func_02012790(0x41);
+                Sound_PlayBank2_2D(0x41);
             }
             mStateTimer = 0;
         } else {
@@ -1028,7 +1028,7 @@ void daStar_c::StateIdle() {
             } else if (mScale.x != 0) {
                 int step2;
                 if (mStateTimer == 0)
-                    func_02012790(0x42);
+                    Sound_PlayBank2_2D(0x42);
                 spd2 = mScale.x;
                 if (mStateTimer <= 15) {
                     mStateTimer += 1;
@@ -1299,11 +1299,11 @@ LA:
             {
                 u32 b3 = mBits.answer;
                 if (b3 == 1) {
-                    func_02012790(0x57);
+                    Sound_PlayBank2_2D(0x57);
                 } else if (b3 != 2) {
                     mBits.answer = 0;
                 } else {
-                    func_02012790(0x5c);
+                    Sound_PlayBank2_2D(0x5c);
                 }
             }
         }
@@ -1697,7 +1697,7 @@ int daStar_c::Collect(daPly_c *player) {
             mSeqTimer = 0;
             mParticle[1] = 0;
             mParticle[0] = mParticle[1];
-            func_02012790(0x2d);
+            Sound_PlayBank2_2D(0x2d);
             mdCc_c.flags |= 1;
             mdCc_c.Clear();
             SpawnCollectSoundObj(0x14);
@@ -1772,7 +1772,7 @@ int daStar_c::Collect(daPly_c *player) {
         if (mHomeState == STATE_WAIT_MARKER) {
             gNumVsStarsCollected++;
         }
-        func_02012790(0x2d);
+        Sound_PlayBank2_2D(0x2d);
         mState = STATE_COLLECT_BEGIN;
         mPlayer = player;
         {
@@ -2780,7 +2780,7 @@ void daStar_c::CollectNoPose(daPly_c *arg) {
     mSoundObjMode = 1;
     StopMotion();
     CollectStarInCurLevel(mStarID);
-    func_02012790(0x2d);
+    Sound_PlayBank2_2D(0x2d);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -2876,7 +2876,7 @@ void force_daStarBase_c_dtor_order() {
     daStarBase_c *p = 0;
     delete p;
     p->~daStarBase_c();
-    func_02012790(0);
+    Sound_PlayBank2_2D(0);
 }
 
 /* The nine file-scope resource handles, in retail initializer order: five

@@ -1,6 +1,6 @@
 /* Clear the held and edge bytes of the touch record (gTouchInfo,
    PlayerInput.h) of each player present (Link_GetPresentPlayerCount). The
-   soft reset (UpdateSoftReset in func_0202345c.cpp) runs it every frame
+   soft reset (UpdateSoftReset in SoftReset.cpp) runs it every frame
    while a reset is pending. */
 #include "PlayerInput.h"
 extern int Link_GetPresentPlayerCount(void);

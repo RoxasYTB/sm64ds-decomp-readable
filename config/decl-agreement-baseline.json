@@ -30,7 +30,7 @@
    "src/game/player/d_a_ply_methods.cpp": ["return:signed char"],
    "src/ui/hud/CapIconMgr.cpp": ["return:signed char"]
   },
-  "gEntrySelectedCharacter": {
+  "gVsCourseIndex": {
    "src/game/stages/d_s_entry.cpp": ["return:unsigned char"],
    "src/game/stages/d_s_entry_methods.cpp": ["return:unsigned char"]
   },

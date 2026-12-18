@@ -144,7 +144,7 @@ extern StateFunc sRNkStates[6];
 /* This scalar entry follows its C definition, including u16 startFrame.
    dExtAnmModel_c.h instead declares u32; that shared contract is still unresolved. */
 /* Play2D(3, id): a sound with no position. */
-extern "C" unsigned int func_0201277c(unsigned int id);
+extern "C" unsigned int Sound_PlayBank3_2D(unsigned int id);
 extern signed char gCurrentSublevel; /* LEVEL_ID */
 extern u8 gShowRaceTimer;            /* nonzero: dMeter_c draws the race timer */
 void func_02012694(u32 a, const Vector3 *b);
@@ -324,7 +324,7 @@ void daRNk_c::StateWaitBeforeRace() {
 /* STATE_OFFER_RACE. Offer the race after the player finishes talking.
  *   step 0  turn toward the player (0x800 a frame, mAngle.y following); once
  *           facing, switch to the talk animation, play the cue, and for Mario
- *           note it in mIsTalkingToMario (func_02012790(0xa) is called too;
+ *           note it in mIsTalkingToMario (Sound_PlayBank2_2D(0xa) is called too;
  *           its meaning is not recovered)
  *   step 1  when the player's talk state reads 0, show the offer (a different
  *           message for a player who is not Mario, and for LEVEL_ID 0x18)
@@ -341,9 +341,9 @@ void daRNk_c::StateShowInitText() {
         if (ApproachLinear(this->mPrevAngle.y, this->mTargetAngleY, kTurnStep) != 0) {
             SET_ANIM(this, ANIM_TALK, kAnimLoop);
             this->mStep += 1;
-            func_0201267c(kSfxTurnToTalk, &this->mCamSpacePos);
+            PlayBank3SoundAt(kSfxTurnToTalk, &this->mCamSpacePos);
             if (this->mPlayer->param1 == 0) {
-                func_02012790(0xa);
+                Sound_PlayBank2_2D(0xa);
                 this->mIsTalkingToMario = 1;
             }
         }
@@ -446,7 +446,7 @@ void daRNk_c::StateRace() {
         SET_ANIM(this, ANIM_RUN_START, kAnimPlayOnce);
         gShowRaceTimer = 1;
         gRaceTimer.StartTimer();
-        func_0201267c(kSfx4D, &this->mCamSpacePos);
+        PlayBank3SoundAt(kSfx4D, &this->mCamSpacePos);
         return;
     case 2:
         progress = FollowPath();
@@ -639,7 +639,7 @@ void daRNk_c::StateAfterRace() {
         SET_ANIM(this, ANIM_TALK, kAnimLoop);
         if (this->mHasFinished == 0) {
             Sound::StopLoadedMusic_Layer2();
-            func_0201277c(kSfx4D);
+            Sound_PlayBank3_2D(kSfx4D);
             this->mIsRacing = 0;
             this->mHasFinished = 1;
         }
@@ -867,7 +867,7 @@ void daRNk_c::PlayFootsteps() {
     if ((kind >= 2 && kind <= 8) || (kind >= 0x13 && kind <= 0x19)) {
         if (this->mFootstepDone != 0)
             return;
-        func_0201267c(kSfxFootstep, &this->mCamSpacePos);
+        PlayBank3SoundAt(kSfxFootstep, &this->mCamSpacePos);
         this->mFootstepDone = 1;
         s16 ang = this->mAngle.y + 0x4000; /* a quarter turn: the sideways direction */
         Vector3 pos = this->mPos;

@@ -29,7 +29,7 @@
  * - The hit check and the placement helper are members but keep their
  *   func_ov098_* address names.
  * - The fragment angle table (sBurstFragmentAngles), defined here, keeps its
- *   address name; func_0201267c, the sound call, is an unnamed arm9
+ *   address name; PlayBank3SoundAt, the sound call, is an unnamed arm9
  *   function.
  * - Sound ids, particle ids and timer lengths stay numeric.
  */
@@ -285,7 +285,7 @@ void daWbm_c::StateDrop()
     spawnPos.z = z;
     dActor_c::Spawn(ACTOR_WATERBOMB, 1, spawnPos, 0, mAreaId, -1)->mHorzSpeed = 0;
     mStateTimer = 150;
-    func_0201267c(0xd8, &mCamSpacePos);
+    PlayBank3SoundAt(0xd8, &mCamSpacePos);
 }
 
 /* State 2, after a landing. Phase 0 squashes, and on the third landing the
@@ -396,7 +396,7 @@ void daWbm_c::Burst()
         frag->mPrevAngle.y = sBurstFragmentAngles[i];
         frag->mPrevAngle.z = 0;
     }
-    func_0201267c(0xda, &mCamSpacePos);
+    PlayBank3SoundAt(0xda, &mCamSpacePos);
     MarkForDestruction();
 }
 
@@ -421,7 +421,7 @@ void daWbm_c::Land()
     mSpeed.y = 0;
     mHorzSpeed = 0;
     mBouncePhase = 0;
-    func_0201267c(0xd9, &mCamSpacePos);
+    PlayBank3SoundAt(0xd9, &mCamSpacePos);
 }
 
 /* Bound tail of this TU's .bss. One object; interior labels stay in symbols.txt. */

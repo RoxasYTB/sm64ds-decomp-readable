@@ -16,7 +16,7 @@
  *   only moves the pin.
  * - LinkToBlock's ID tests go through the int-returning HasActorID: a
  *   direct `actorID == id` in the for/else-if loop size-DIFFs.
- * - gNumberModelFile (an ov002 ModelFile handle) and func_02012790
+ * - gNumberModelFile (an ov002 ModelFile handle) and Sound_PlayBank2_2D
  *   (the no-position jingle player, id 0x25 here) have no recovered names.
  */
 
@@ -160,7 +160,7 @@ void daSCoin_c::LinkToBlock()
 
 /* Collection handler. Finds the group leader by mLeaderUniqueID; unless this
  * coin is mGroupId 0xf, its mGroupId must equal the leader's mCollectedCount.
- * Plays func_02012790(0x25), bumps the leader's count, spawns the count as a
+ * Plays Sound_PlayBank2_2D(0x25), bumps the leader's count, spawns the count as a
  * number, and marks the collider flags. The fifth collection starts this
  * coin's mDeathTimer at 0x1e frames; otherwise a mGroupRole 2 coin destroys
  * itself. */
@@ -169,7 +169,7 @@ void daSCoin_c::Collect()
     daSCoin_c *leader = (daSCoin_c *)dActor_c::FindWithID(mLeaderUniqueID);
     if (!leader) return;
     if (mGroupId != 0xf && mGroupId != leader->mCollectedCount) return;
-    func_02012790(0x25);
+    Sound_PlayBank2_2D(0x25);
     leader->mCollectedCount++;
     {
         Vector3 v = mPos;

@@ -31,28 +31,28 @@
   ],
   "functions": [
     {
-      "symbol": "_Z13func_020490b0P12NNSSndHandle",
+      "symbol": "_Z22MusicTrackFades_UpdateP12NNSSndHandle",
       "address": "0x020490b0",
       "size": "0x0000016c",
       "legacy_source": "src/unnamed/arm9/0204/func_020490b0.cpp",
       "ordinal": 0
     },
     {
-      "symbol": "func_0204921c",
+      "symbol": "MusicTrackFades_SetMode",
       "address": "0x0204921c",
       "size": "0x000002b0",
       "legacy_source": "src/unnamed/arm9/0204/func_0204921c.c",
       "ordinal": 1
     },
     {
-      "symbol": "func_020494cc",
+      "symbol": "MusicTrackFades_FadeToMode",
       "address": "0x020494cc",
       "size": "0x00000298",
       "legacy_source": "src/unnamed/arm9/0204/func_020494cc.c",
       "ordinal": 2
     },
     {
-      "symbol": "func_02049764",
+      "symbol": "MusicTrackFades_Reset",
       "address": "0x02049764",
       "size": "0x0000003c",
       "legacy_source": "src/unnamed/arm9/0204/func_02049764.c",
@@ -97,65 +97,65 @@
   "data": [],
   "rodata": [
     {
-      "symbol": "data_02082200",
+      "symbol": "sTrackFadeStepModes0And1",
       "address": "0x02082200",
       "size": "0x4",
       "binding": "STB_GLOBAL",
-      "evidence": "mode 0/1 volume-ramp step magnitude used signed by func_020494cc."
+      "evidence": "mode 0/1 volume-ramp step magnitude used signed by MusicTrackFades_FadeToMode."
     },
     {
-      "symbol": "data_02082204",
+      "symbol": "sTrackFadeStepMode2",
       "address": "0x02082204",
       "size": "0x4",
       "binding": "STB_GLOBAL",
-      "evidence": "mode 2 volume-ramp step used by func_020494cc."
+      "evidence": "mode 2 volume-ramp step used by MusicTrackFades_FadeToMode."
     },
     {
-      "symbol": "data_02082208",
+      "symbol": "sTrackFadeStepModes5And6",
       "address": "0x02082208",
       "size": "0x4",
       "binding": "STB_GLOBAL",
-      "evidence": "mode 5/6 volume-ramp step magnitude used signed by func_020494cc."
+      "evidence": "mode 5/6 volume-ramp step magnitude used signed by MusicTrackFades_FadeToMode."
     },
     {
-      "symbol": "data_0208220c",
+      "symbol": "sTrackFadeStepMode4",
       "address": "0x0208220c",
       "size": "0x4",
       "binding": "STB_GLOBAL",
-      "evidence": "mode 4 volume-ramp step magnitude used negated by func_020494cc."
+      "evidence": "mode 4 volume-ramp step magnitude used negated by MusicTrackFades_FadeToMode."
     },
     {
-      "symbol": "data_02082210",
+      "symbol": "sTrackFadeStepMode3",
       "address": "0x02082210",
       "size": "0x4",
       "binding": "STB_GLOBAL",
-      "evidence": "mode 3 volume-ramp step used by func_020494cc."
+      "evidence": "mode 3 volume-ramp step used by MusicTrackFades_FadeToMode."
     }
   ],
   "bss": [
     {
-      "symbol": "data_020a4c48",
+      "symbol": "sTrackFadeTracks",
       "address": "0x020a4c48",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "two track masks the volume ramps write through NNS_SndPlayerSetTrackVolume."
     },
     {
-      "symbol": "data_020a4c4c",
+      "symbol": "sTrackFadeSteps",
       "address": "0x020a4c4c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "per-channel signed volume-ramp steps."
     },
     {
-      "symbol": "data_020a4c54",
+      "symbol": "sTrackFadeTargets",
       "address": "0x020a4c54",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "per-channel volume-ramp targets."
     },
     {
-      "symbol": "data_020a4c5c",
+      "symbol": "sTrackFadeVolumes",
       "address": "0x020a4c5c",
       "size": "0x8",
       "binding": "STB_GLOBAL",

@@ -708,7 +708,7 @@ void daObjTatefuda_c::Talk()
     }
 
     if (mFlagSeen != gShowTouchScreenArrows && gShowTouchScreenArrows != 0) {
-        func_02012790(0x24);
+        Sound_PlayBank2_2D(0x24);
     }
     mFlagSeen = gShowTouchScreenArrows;
 }

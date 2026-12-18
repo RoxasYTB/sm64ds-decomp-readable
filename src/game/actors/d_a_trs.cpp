@@ -128,7 +128,7 @@ extern ModelFile gCoinYellowPoly32ModelFile;
  * these bodies were matched against. */
 extern "C" {
 int Camera_EaseOutToward(void *cam, void *out, void *target);
-unsigned int func_0201277c(unsigned int a);
+unsigned int Sound_PlayBank3_2D(unsigned int a);
 extern dCamera_c *gCamera;
 extern void Sound_SetRange0(void);
 extern const s16 sKeyBooTalkMessages[4] = {223, 224, 225, 226};
@@ -265,7 +265,7 @@ void daTrs_c::BeginDefeat() {
             this->mBooFlags.carrying = 0;
         }
     }
-    func_0201267c(0x14a, &this->mCamSpacePos);
+    PlayBank3SoundAt(0x14a, &this->mCamSpacePos);
 }
 
 unsigned char daTrs_c::IsTrapOccupied() {
@@ -452,7 +452,7 @@ void daTrs_c::UpdateStarGatedPathBoo() {
     } else if (a == 1) {
         if (this->mDistToPlayer < 0x3e8000) {
             this->mState++;
-            func_0201267c(0xf8, &this->mCamSpacePos);
+            PlayBank3SoundAt(0xf8, &this->mCamSpacePos);
         }
         this->mHorzSpeed = 0;
     } else {
@@ -557,7 +557,7 @@ void daTrs_c::UpdateCageDying() {
     if (UpdateDuringDeath() == 0)
         return;
     this->MarkForDestruction();
-    func_0201267c(0xd5, &this->mCamSpacePos);
+    PlayBank3SoundAt(0xd5, &this->mCamSpacePos);
 }
 
 void daTrs_c::UpdateCageBouncedOn() {
@@ -585,7 +585,7 @@ void daTrs_c::UpdateCageChase() {
     }
     if (this->mBooFlags.hitByParam3Player) {
         this->mState = 4;
-        func_0201267c(0x14a, &this->mCamSpacePos);
+        PlayBank3SoundAt(0x14a, &this->mCamSpacePos);
         return;
     }
     this->mState = 3;
@@ -638,7 +638,7 @@ void daTrs_c::UpdateScriptedPathBoo() {
     case 1:
         if (this->mDistToPlayer < 0x258000) {
             this->mState++;
-            func_0201267c(0xf8, &this->mCamSpacePos);
+            PlayBank3SoundAt(0xf8, &this->mCamSpacePos);
         }
         this->mHorzSpeed = 0;
         break;
@@ -957,7 +957,7 @@ void daTrs_c::UpdateKeyBooTalk() {
             unsigned m = (int)sKeyBooTalkMessages[((daPly_c *)pl)->param1];
             if (!this->mClosestPlayer->ShowMessage(*this, m, &v, 0, 2))
                 return;
-            func_0201277c(0x151);
+            Sound_PlayBank3_2D(0x151);
             this->mSubState++;
         }
         break;
@@ -1105,7 +1105,7 @@ void daTrs_c::UpdateKeyBooIntro() {
         w.x = w.x * neg;
         this->mAngle.y = Vec3_HorzAngle(&this->mPos, &w);
         this->mPrevAngle.y = this->mAngle.y;
-        func_0201277c(0x150);
+        Sound_PlayBank3_2D(0x150);
         return;
     }
     case 8:
@@ -1375,7 +1375,7 @@ void daTrs_c::UpdateBigBooApproach() {
     }
     if (r == 1) {
         mState = 3;
-        func_0201267c(0xc7, &mCamSpacePos);
+        PlayBank3SoundAt(0xc7, &mCamSpacePos);
         return;
     }
     if (mStateTimer > 100)
@@ -1413,11 +1413,11 @@ void daTrs_c::UpdateBigBooDefeated() {
                 }
             }
             this->MarkForDestruction();
-            func_0201267c(0xd5, &this->mCamSpacePos);
+            PlayBank3SoundAt(0xd5, &this->mCamSpacePos);
         }
     } else {
         this->MarkForDestruction();
-        func_0201267c(0xd5, &this->mCamSpacePos);
+        PlayBank3SoundAt(0xd5, &this->mCamSpacePos);
     }
 }
 
@@ -1558,7 +1558,7 @@ void daTrs_c::UpdateBigBooChase() {
         return;
     }
     this->mState = 3;
-    func_0201267c(0xc7, &this->mCamSpacePos);
+    PlayBank3SoundAt(0xc7, &this->mCamSpacePos);
 }
 
 void daTrs_c::UpdateBigBooInactive() {
@@ -1692,7 +1692,7 @@ void daTrs_c::UpdateDefeated() {
     r4 = this->mTalkPlayer;
     if (r4 == 0 || this->mVariant != 2) {
         KillAndTrackInDeathTable();
-        func_0201267c(0xd5, &this->mCamSpacePos);
+        PlayBank3SoundAt(0xd5, &this->mCamSpacePos);
         if (((this->mCapId) & 0xf) >= 6)
             return;
         
@@ -1745,14 +1745,14 @@ void daTrs_c::UpdateDefeated() {
         }
         this->mFoundActor = 0;
         this->mSubState++;
-        func_0201267c(0xf8, &this->mCamSpacePos);
+        PlayBank3SoundAt(0xf8, &this->mCamSpacePos);
         return;
     }
 
     case 2:
         if (gMsgBoxOpen != 0)
             return;
-        func_0201267c(0xd5, &this->mCamSpacePos);
+        PlayBank3SoundAt(0xd5, &this->mCamSpacePos);
         if (this->mBigBooID != 0) {
             void *found;
             this->mFoundActor = dActor_c::FindWithID(this->mBigBooID);
@@ -1827,7 +1827,7 @@ void daTrs_c::UpdateDying() {
         return;
     if (this->mDeathMode != 0) {
         KillAndTrackInDeathTable();
-        func_0201267c(0xd5, &this->mCamSpacePos);
+        PlayBank3SoundAt(0xd5, &this->mCamSpacePos);
         if ((this->mCapId & 0xf) >= 6) return;
         this->mPos.x = this->mHomePos.x;
         this->mPos.y = this->mHomePos.y;
@@ -2170,7 +2170,7 @@ int daTrs_c::GetAttackStatus() {
 
                 if (this->JumpedOnByPlayer(this->mdCcAcPos_c, *player) != 0) {
                     player->Bounce(0x28000);
-                    func_0201267c(0x149, &this->mCamSpacePos);
+                    PlayBank3SoundAt(0x149, &this->mCamSpacePos);
                     return -1;
                 }
 
@@ -2178,13 +2178,13 @@ int daTrs_c::GetAttackStatus() {
                     if (IsActorID(this, TRS_ID_BOSS_TERESA)) {
                         if (player->mIsAirborne != 0) {
                             player->Bounce(0x28000);
-                            func_0201267c(0x149, &this->mCamSpacePos);
+                            PlayBank3SoundAt(0x149, &this->mCamSpacePos);
                             return -1;
                         }
 
                         v1 = this->mPos;
                         player->Hurt(v1, this->mHurtDamage, 0xc000, 1, 0, 1);
-                        func_0201267c(0x149, &this->mCamSpacePos);
+                        PlayBank3SoundAt(0x149, &this->mCamSpacePos);
                         return -1;
                     }
                 }
@@ -2211,7 +2211,7 @@ int daTrs_c::GetAttackStatus() {
                 } else {
                     v2 = this->mPos;
                     player->Hurt(v2, this->mHurtDamage, 0xc000, 1, 0, 1);
-                    func_0201267c(0x149, &this->mCamSpacePos);
+                    PlayBank3SoundAt(0x149, &this->mCamSpacePos);
                     return -1;
                 }
             }
@@ -2355,7 +2355,7 @@ int daTrs_c::VanishOrAppear() {
         if (this->mOpacity == 0x28) {
             this->mTargetOpacity = 0xff;
             if (this->mVariant != 0xf)
-                func_0201267c(0xf8, &this->mCamSpacePos);
+                PlayBank3SoundAt(0xf8, &this->mCamSpacePos);
             this->mChaseDelay = 30;
         }
         if (this->mOpacity > 0xb4)
@@ -2627,7 +2627,7 @@ int daTrs_c::Behavior()
             PoofDust();
             if (mDeathMode != 0) {
                 KillAndTrackInDeathTable();
-                func_0201267c(0xd5, &mCamSpacePos);
+                PlayBank3SoundAt(0xd5, &mCamSpacePos);
                 if (((mCapId) & 0xf) < 6) {
                     mPos.x = mHomePos.x;
                     mPos.y = mHomePos.y;
@@ -2708,7 +2708,7 @@ int daTrs_c::Behavior()
                     if (pl->ShowMessage(*this, 0x15a, 0, 0, 2) != 0) {
                         bp = &this->mTalkStep;
                         *bp = (*bp) + 1;
-                        func_0201267c(0xf8, &mCamSpacePos);
+                        PlayBank3SoundAt(0xf8, &mCamSpacePos);
                     }
                     break;
                 case 1:

@@ -58,7 +58,7 @@ int Link_GetMode(void);
 }
 extern "C" void TurnBacklightsOffForLid(void);
 extern "C" int Link_IsNotHost(void);
-extern "C" unsigned int func_02012790(unsigned int n);
+extern "C" unsigned int Sound_PlayBank2_2D(unsigned int n);
 extern "C" void RestoreBacklights(void);
 extern "C" void Sound_EnterSleep(void);
 extern "C" void SleepUntilLidOpens(void);
@@ -149,7 +149,7 @@ void UpdateLidState(void) {
                     gLidTimer = 120;
                     arg = 0x10;
                 }
-                func_02012790(arg);
+                Sound_PlayBank2_2D(arg);
             } else {
                 gLidTimer = 0;
             }
@@ -209,7 +209,7 @@ void UpdateLidState(void) {
                     gLidTimer = 180;
                     arg = 0x11;
                 }
-                func_02012790(arg);
+                Sound_PlayBank2_2D(arg);
             } else {
                 gLidTimer = 0;
             }

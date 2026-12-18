@@ -933,7 +933,7 @@ int dCamera_c::ZoomOut(unsigned int playerID) {
             return 0;
         }
         mFlags |= CAM_FLAG_ZOOMED_OUT;
-        func_02012790(7);
+        Sound_PlayBank2_2D(7);
     }
     return 1;
 }
@@ -942,7 +942,7 @@ int dCamera_c::ZoomOut(unsigned int playerID) {
 void dCamera_c::ZoomIn(unsigned char playerID) {
     if (playerID == gLocalPlayerId) {
         mFlags &= ~CAM_FLAG_ZOOMED_OUT;
-        func_02012790(6);
+        Sound_PlayBank2_2D(6);
     }
 }
 
@@ -1569,7 +1569,7 @@ void dCamera_c::Mode8DirectionsCamera(CamViewObj *view) {
 
     if (behindHeld != 0 || mRecentering != 0) {
         if (data_0209f498[gActivePlayerSlot].pressed & CAM_BUTTON_BEHIND) {
-            func_02012790(0x1a);
+            Sound_PlayBank2_2D(0x1a);
         }
         if (behindHeld != 0) {
             mBehindAngleY = (mTargetPlayer->mAngle.y + 0x8000);
@@ -2143,7 +2143,7 @@ static inline s32 LimitMidpointCeiling(dBgCh_Lin &line, Vector3 &endpoint, s32 c
  * so the near limit reuses the mode-flags local and the far limit reuses the
  * rate/near-distance local; that reuse is what places them in fp and sl. */
 s32 dCamera_c::UpdateDefaultCamera() {
-    /* Last frame's turn buttons (turnInput at the bottom): func_02012790(0xe) fires
+    /* Last frame's turn buttons (turnInput at the bottom): Sound_PlayBank2_2D(0xe) fires
        only on the frame they go from released to held. */
     static s32 sPrevTurnInput;
     s32 lookAtGroundY;
@@ -2312,7 +2312,7 @@ s32 dCamera_c::UpdateDefaultCamera() {
                         Vector3 midAbove;
                         if (turnInput != 0) {
                             if (turnInput & CAM_BUTTON_BEHIND)
-                                func_02012790(0x1a);
+                                Sound_PlayBank2_2D(0x1a);
                             mTurningToTarget = 0;
                         } else {
                             if (mTurningToTarget == 0) {
@@ -2498,7 +2498,7 @@ s32 dCamera_c::UpdateDefaultCamera() {
         }
         if (turnInput != 0) {
             if (sPrevTurnInput == 0)
-                func_02012790(0xe);
+                Sound_PlayBank2_2D(0xe);
             sPrevTurnInput = turnInput;
         } else {
             sPrevTurnInput = 0;

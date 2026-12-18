@@ -197,7 +197,7 @@ int daPgBby_c::StateKeepDistanceUpdate() {
     if (mAnmModel.file == (BCA_File *)gPenguinBabyWalkAnimationFile.filePtr) {
         frame = (((u32)mAnmModel.currFrame << 4) >> 16);
         if (frame == 9 || frame == 0x15) {
-            func_0201267c(0xf3, &mCamSpacePos);
+            PlayBank3SoundAt(0xf3, &mCamSpacePos);
         }
     }
     return 1;
@@ -284,7 +284,7 @@ int daPgBby_c::StateHeldUpdate() {
     if (param1 == 0) {
         u32 frame = (u32)(mAnmModel.currFrame << 4) >> 16;
         if (frame == 0x10 || frame == 0x25) {
-            func_0201267c(0xf2, &mCamSpacePos);
+            PlayBank3SoundAt(0xf2, &mCamSpacePos);
         }
     }
     return 1;
@@ -321,7 +321,7 @@ int daPgBby_c::StateWalkToMotherUpdate() {
     {
         int frame = ((unsigned)(mAnmModel.currFrame << 4) >> 16);
         if (frame == 9 || frame == 0x15) {
-            func_0201267c(0xf3, &mCamSpacePos);
+            PlayBank3SoundAt(0xf3, &mCamSpacePos);
         }
     }
     return 1;
@@ -360,7 +360,7 @@ int daPgBby_c::StateEatenUpdate()
     case 1:
     {
         if (mCarrier->ShowMessage(*this, 0xb2, 0, 0, 0)) {
-            func_0201267c(0xf2, &mCamSpacePos);
+            PlayBank3SoundAt(0xf2, &mCamSpacePos);
             mSubState++;
         }
         int spat = (mFlags & 0x80000) != 0;

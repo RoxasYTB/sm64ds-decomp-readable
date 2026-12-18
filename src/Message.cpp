@@ -1095,7 +1095,7 @@ void Message::DisplaySaving(unsigned short n)
     gMsgBoxWinLeft = 0x7f;
     gMsgBoxWinTop = 0x87;
     gMsgBoxStyle = 0;
-    func_02012790(4);
+    Sound_PlayBank2_2D(4);
 
     idx = gCurrentMsgId;
     base = gMessageEntries;
@@ -1327,11 +1327,11 @@ void Message::OpenMessage(int msgID) {
     gMsgBoxWinTop = 0x87;
     if (gCurrentMsgId >= 0x2a && gCurrentMsgId < 0x83) {
         gMsgBoxStyle = 1;
-        func_02012790(0x20);
+        Sound_PlayBank2_2D(0x20);
     } else {
         gMsgBoxStyle = 0;
         if (!IsGameMode(2))
-            func_02012790(4);
+            Sound_PlayBank2_2D(4);
     }
 
     entry = &gMessageEntries[gCurrentMsgId];

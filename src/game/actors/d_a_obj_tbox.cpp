@@ -9,7 +9,7 @@
  * Highest address first.
  */
 // Notes:
-// - func_02012790 (Sound.h) and func_02012694 keep their linker names. State0
+// - Sound_PlayBank2_2D (Sound.h) and func_02012694 keep their linker names. State0
 //   calls them with a sound id, and the second also takes a position.
 // - gNumberModelFile and gAbukuModelFile are ov002 handles this TU
 //   borrows.
@@ -100,7 +100,7 @@ void daObjTbox_c::State0() {
     DecIfAbove0_Short(&mStateTimer);
 
     if (mStateTimer == 88)
-        func_02012790(0xe);
+        Sound_PlayBank2_2D(0xe);
 
     u32 id = mCylinder.otherOwner;
     if (id == 0)
@@ -144,7 +144,7 @@ void daObjTbox_c::State0() {
                     SpawnSoundObj(0);
                     mIsLastChest = 1;
                 } else {
-                    func_02012790(0x26);
+                    Sound_PlayBank2_2D(0x26);
                 }
                 if (player->mIsUnderwater != 0)
                     func_02012694(0x22, &mCamSpacePos);

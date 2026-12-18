@@ -67,7 +67,7 @@ extern "C" {
 /* local extern: LoadFile.c defines int(int); the file comes back as a
    pointer here (banked return row). */
 void *LoadFile(int ov0ID);
-/* local extern: func_020469e0.c defines int(int *). The caller's shard
+/* local extern: ModelFile_GetKeptSize.c defines int(int *). The caller's shard
    matched this spelling (banked rows). */
 int ModelFile_GetKeptSize(void *ptr);
 }
@@ -90,7 +90,7 @@ extern "C" void ModelComponents_SetBoneAnimation(int obj, int i, BCA_File *a, in
    file: numBones matrices. */
 extern "C" int BMD_GetBlendBufferSize(void *file);
 /* local extern: no header declares it; initializes ModelComponents' side of
-   the blend buffer. Spelled (int *, int) the way func_020462b4.c defines it */
+   the blend buffer. Spelled (int *, int) the way Model4.cpp defines it */
 void Model_SetBlendBuffer(int *data, int buf);
 /* local extern: dExtShadowModel_c's live list head, and the flag RenderAll
    sets once it has drawn the list (InitModel stops linking until CleanAll) */

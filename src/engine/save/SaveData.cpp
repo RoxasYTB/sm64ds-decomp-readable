@@ -52,8 +52,8 @@
 extern "C" {
 extern int gMinigameRecords[][5];        /* the minigame record tables, at block + 0x54 */
 extern u8 gGameMode;                  /* gate byte read by CanPlayerHaveCap */
-extern u8 data_0209cad2[];            /* coin records; local extern: no field on the byte array */
-extern unsigned char data_0209cab4[]; /* star bits per course */
+extern u8 gCourseCoinRecords[];            /* coin records; local extern: no field on the byte array */
+extern unsigned char gCourseStarBits[]; /* star bits per course */
 extern unsigned char data_0209f224;   /* last collected star id */
 /* local extern: no header declares it */
 extern int SublevelToLevel(int levelID);
@@ -271,11 +271,11 @@ void OpenCannonInLevel(s8 levelID) {
 }
 
 int IsStarCollected(s32 courseID, s32 starID) {
-    return ((1 << starID) & data_0209cab4[courseID]) & 0xff;
+    return ((1 << starID) & gCourseStarBits[courseID]) & 0xff;
 }
 
 void CollectStar(int courseID, int starID) {
-    data_0209cab4[courseID] |= 1 << starID;
+    gCourseStarBits[courseID] |= 1 << starID;
     data_0209f224 = starID;
 }
 
@@ -325,12 +325,12 @@ u8 NumStars(void) {
 }
 
 u8 SaveData::GetCoinRecord(u32 courseID) {
-    return data_0209cad2[courseID];
+    return gCourseCoinRecords[courseID];
 }
 
 void SaveData::SetCoinRecordIfHigher(int courseID, u8 coins) {
-    if (coins > data_0209cad2[courseID])
-        data_0209cad2[courseID] = coins;
+    if (coins > gCourseCoinRecords[courseID])
+        gCourseCoinRecords[courseID] = coins;
 }
 
 /* The minigame block's helpers, at the bottom of the TU's span. mg.unlocked

@@ -1780,7 +1780,7 @@ void dScMgBase_c::UpdateMenu() {
     Short2 d2;
 
     if ((flags & 0x40) || (flags & 0x80) || (flags & 0x20) || (flags & 0x10)) {
-        func_02012790(0xe);
+        Sound_PlayBank2_2D(0xe);
     }
     if (mTouchOptions.Update() != 0)
         return;
@@ -1801,16 +1801,16 @@ void dScMgBase_c::UpdateMenu() {
         d1.SetDiff(touchPos, &mMenuItem1X);
         d2.SetDiff(touchPos, &mMenuItem2X);
         if (Abs(d0.x) < 0x60 && Abs(d0.y) < 0x18) {
-            func_02012790(0x62);
+            Sound_PlayBank2_2D(0x62);
             mMenuCursor = 0;
             /* 0x10 for item 0 and 0 for the others */
             mMenuPickDelay = 16;
         } else if (Abs(d1.x) < 0x40 && Abs(d1.y) < 0x13) {
-            func_02012790(0x63);
+            Sound_PlayBank2_2D(0x63);
             mMenuCursor = 1;
             mMenuPickDelay = 0;
         } else if (Abs(d2.x) < 0x40 && Abs(d2.y) < 0x13) {
-            func_02012790(0x62);
+            Sound_PlayBank2_2D(0x62);
             mMenuCursor = 2;
             mMenuPickDelay = 0;
         }
@@ -2944,7 +2944,7 @@ void dScMgBase_c::DrawTally(int sb) {
         if (t < sb) {
             mTallyAnimTimer = 1;
             mTallyShown = sb;
-            func_02012790(0x1bb);
+            Sound_PlayBank2_2D(0x1bb);
         } else if (t > sb) {
             mTallyAnimTimer = 0;
             mTallyShown = sb;
@@ -3012,10 +3012,10 @@ void dScMgBase_c::DrawTally(int sb) {
             int b = mTimeLimit;
             int c = mTallyAnimTimer;
             if (c == b || c == b + 1) {
-                func_02012790(0x1ba);
+                Sound_PlayBank2_2D(0x1ba);
             }
         } else if (mTallyAnimTimer == mTimeLimit) {
-            func_02012790(0x1ba);
+            Sound_PlayBank2_2D(0x1ba);
         }
         if (mTallyAnimTimer >= mTimeLimit + 32) {
             mTallyAnimTimer = 0;
@@ -3061,10 +3061,10 @@ void dScMgBase_c::DrawTally(int sb) {
                 int b = mTimeLimit;
                 int c = mTallyAnimTimer;
                 if (c == b || c == b + 1) {
-                    func_02012790(0x1ba);
+                    Sound_PlayBank2_2D(0x1ba);
                 }
             } else if (mTallyAnimTimer == mTimeLimit) {
-                func_02012790(0x1ba);
+                Sound_PlayBank2_2D(0x1ba);
             }
             if (mTallyAnimTimer >= mTimeLimit + 32) {
                 mTallyAnimTimer = 0;

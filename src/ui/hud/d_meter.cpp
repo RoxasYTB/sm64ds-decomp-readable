@@ -626,12 +626,12 @@ void dMeter_c::UpdateHealthMeter() {
             if (cur < health) {
                 if ((int)(health - cur) > 1) {
                     gMeterShownHealth = cur + 1;
-                    func_02012790(0xd);
+                    Sound_PlayBank2_2D(0xd);
                     mHealthTickTimer = 16;
                     return;
                 }
                 gMeterShownHealth = health;
-                func_02012790(0xd);
+                Sound_PlayBank2_2D(0xd);
                 if (player->mIsUnderwater != 0)
                     return;
                 if (health != 8)
@@ -675,7 +675,7 @@ void dMeter_c::UpdateHealthMeter() {
         if (mHealthMeterHoldTimer != 0)
             return;
         GiveLives(-1);
-        func_02012790(0x40);
+        Sound_PlayBank2_2D(0x40);
         gMeterCounterSlideState = 5;
         mHealthMeterHoldTimer = 60;
         mHealthMeterState = 4;
@@ -743,11 +743,11 @@ void dMeter_c::UpdateVsTimer() {
         mVsTimer -= 1;
         v = mVsTimer;
         if (v <= 3 && v != 0)
-            func_02012790(0x28);
+            Sound_PlayBank2_2D(0x28);
         if (mVsTimer == 0) {
             data_0209f204 = 1;
             gVsTimerTickTimer = 60;
-            func_02012790(0x29);
+            Sound_PlayBank2_2D(0x29);
             gSubScreenLayers &= ~4;
         }
     }

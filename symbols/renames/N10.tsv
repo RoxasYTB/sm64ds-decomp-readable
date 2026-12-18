@@ -1111,3 +1111,15 @@ main	0x0208ee60	data_0208ee60	sStartupNewlines	PutStartupNewlines: the string it
 main	0x02092208	data_02092208	gLevelInfoTable	the LevelInfo record per sublevel, indexed by gCurrentSublevel
 main	0x0209214c	data_0209214c	gButtonMapsByControlMode	the button map per controller control mode
 main	0x02092768	data_02092768	gIdentityQuaternion	the identity quaternion (d_a_obj_guragura's rest pose)
+main	0x020a552c	data_020a552c	sSoundStreamList	the list SoundStream_Release removes a stream from (flag bit 0)
+main	0x020a5538	data_020a5538	sStreamBlockAddresses	AdvanceBlock fills one block address per channel and passes it to the callback
+main	0x020a5578	data_020a5578	sStreamChannelInfo	per hardware channel: buffer address (AdvanceBlock) and volume offset (SoundStream_SetVolume)
+main	0x020a55f8	data_020a55f8	sCaptureMessageIndex	next slot of the 8-entry capture message ring, wraps at 8
+main	0x020a55fc	data_020a55fc	sCaptureThreadStarted	CaptureThread_Start creates the thread only while it is clear
+main	0x020a5600	data_020a5600	sCaptureQueue	message queue CaptureThread_Main waits on
+main	0x020a5614	data_020a5614	sCaptureQueueMessages	the 8-entry message array of sCaptureQueue
+main	0x020a5634	data_020a5634	sCaptureStream	the capture stream NNSi_SndCaptureStart fills and NNSi_SndCaptureStop clears
+main	0x020a5684	data_020a5684	sCaptureThread	the OSThread CaptureThread_Start creates
+main	0x020a5718	data_020a5718	sCaptureMessages	the 8-entry ring of capture block messages posted to sCaptureQueue
+main	0x020a5bc8	data_020a5bc8	sStreamCommandList	command buffers in use by a stream player; StreamPlayer_Free frees the ones it owns
+main	0x020a5bd4	data_020a5bd4	sStreamPlayers	the four stream players StreamPlayers_Update steps

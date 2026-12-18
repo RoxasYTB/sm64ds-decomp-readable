@@ -1432,9 +1432,9 @@ s32 dScMgSnowball_c::Behavior() {
         if (v == 0x3c) {
             mState = 1;
             Mg_ShowBanner(0xc, 0x80, 0x60, 0, -1, 0xd);
-            func_02012790(0x2a);
+            Sound_PlayBank2_2D(0x2a);
         } else if (v == 0x78 || v == 0xb4 || v == 0xf0) {
-            func_02012790(0x2b);
+            Sound_PlayBank2_2D(0x2b);
         }
         break;
 
@@ -1544,12 +1544,12 @@ s32 dScMgSnowball_c::Behavior() {
         mScore += 1;
         t = mTimeLeft;
         if (t % 60 == 0) {
-            func_02012790(0x2b);
+            Sound_PlayBank2_2D(0x2b);
         } else {
             if (t < 0x258 && t % 30 == 0)
-                func_02012790(0x2b);
+                Sound_PlayBank2_2D(0x2b);
             else if (t < 0xb4 && t % 15 == 0)
-                func_02012790(0x2b);
+                Sound_PlayBank2_2D(0x2b);
         }
         if (mPos.y - mBallSize < (mGoalY << 12) + 0x10000) {
             Mg_SubmitScore(mScore);

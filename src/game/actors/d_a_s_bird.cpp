@@ -129,7 +129,7 @@ void daSBird_c::StateLaunchFlock() {
         } else {
             return;
         }
-        func_0201267c(0x6a, &mCamSpacePos);
+        PlayBank3SoundAt(0x6a, &mCamSpacePos);
     }
     mPrevAngle.x = 5000 - Random() % 4000;
     mPrevAngle.y = Random() >> 16;
@@ -156,7 +156,7 @@ void daSBird_c::StateWaitForPlayer() {
             if (len > 0x7d0000)
                 return;
         }
-        func_0201267c(0x6a, &mCamSpacePos);
+        PlayBank3SoundAt(0x6a, &mCamSpacePos);
     } else {
         daSBird_c *leader = (daSBird_c *)dActor_c::FindWithID(mOwnerID);
         if (leader == 0) {

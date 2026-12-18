@@ -4,7 +4,7 @@
  * Run: the 16-bucket sound-object registry at
  * gSoundRegistry (find/alloc/link/unlink/sweep), the voice-group loaders,
  * the banked Play wrappers, the music-layer state machine, and the boot
- * init and per-frame update entry points Sound_InitArchive/func_020132d8.
+ * init and per-frame update entry points Sound_InitArchive/Sound_Update.
  * include/Sound.h models the namespace.
  *
  * leftovers:
@@ -14,7 +14,7 @@
  *   leaves in r0.
  * - ChangeMusicVolume is Sound::ChangeMusicVolume(unsigned int, int). The
  *   second value is a 0x1000-scaled volume, spelled fx32 in the header.
- * - `int dd = (int)(((long long)d))' in func_02012468 is load-bearing
+ * - `int dd = (int)(((long long)d))' in Sound_KeepLoopingWithTrackParams is load-bearing
  *   (#821 r97): `int dd = d;`, passing d itself, and x and p declared at
  *   their first set are each 5 words off.
  */
@@ -51,7 +51,7 @@ extern "C" struct SndHeap *NNS_SndHeapCreate(u32 addr, u32 size);
 extern "C" void NNS_SndArcInit(data_020a5bb8_t *arc, const char *path, struct SndHeap *heap,
                                int loadSymbols);
 extern "C" int NNS_SndArcPlayerSetup(struct SndHeap *heap);
-extern "C" void func_020506fc(int arg);
+extern "C" void CaptureThread_Start(int arg);
 extern "C" {
 
 extern void CaptureEffect_Start(void *a, int b, int mode);
@@ -61,12 +61,12 @@ extern "C" int NNS_SndArcLoadGroup(unsigned int id, struct SndHeap *heap);
 extern "C" int NNS_SndArcPlayerStartSeq(void *g, unsigned int x);
 extern "C" {
 
-extern void func_02049764(void);
-extern void func_0204921c(NNSSndHandle *handle, int v);
-extern void func_020494cc(void *p, int s);
+extern void MusicTrackFades_Reset(void);
+extern void MusicTrackFades_SetMode(NNSSndHandle *handle, int v);
+extern void MusicTrackFades_FadeToMode(void *p, int s);
 }
 
-extern void func_020490b0(NNSSndHandle *p);
+extern void MusicTrackFades_Update(NNSSndHandle *p);
 extern "C" void NNS_SndMain(void);
 extern "C" void *NNS_SndArcGetSeqArcParam(int a, int idx);
 extern void CaptureEffect_SetKind(int self);
@@ -84,8 +84,8 @@ extern void PlaySoundWithTrackParams(int a0, int a1, int a2, int a3, int a4, int
 extern int ScreenXToPan(int a);
 extern void Sound_ApplyPosition(NNSSndHandle *handle, int type, int code, const Vector3 *arg);
 extern int Sound_StartSeq(NNSSndHandle *handle, int x);
-extern void func_02011c54(void);
-extern void func_02011b7c(void);
+extern void StopPlayersForPause(void);
+extern void ResetMusicVolumes(void);
 struct SndRegTable;
 struct SndRegEntry;
 extern void SndRegTable_Sweep(void *base);
@@ -121,7 +121,7 @@ int gSubSoundID = -1;
 int gMusicTrackModeOverride = -1;
 
 /* The track mode ComputeMusicTrackMode last picked for the music handle (the mode
-   func_0204921c and func_020494cc take). */
+   MusicTrackFades_SetMode and MusicTrackFades_FadeToMode take). */
 static int sMusicTrackMode = -1;
 
 /* The music each layer's LoadAndSetMusic asked for, -1 when none. */
@@ -157,9 +157,9 @@ int gSubVolume;
 
 /* Sequence handles. */
 static NNSSndHandle sMusicHandle;
-static NNSSndHandle data_0209b4a4;
+static NNSSndHandle sSoundEffectHandle;
 
-static int data_0209b4a8;
+static int sHeapStateAfterBaseGroup;
 
 /* The music now playing on sMusicHandle; daSetSE_c reads it. */
 int gCurrentMusicID;
@@ -169,7 +169,7 @@ static NNSSndHandle sSubHandle;
 /* The sound archive Sound_InitArchive opens. */
 static char sSndArc[0x88];
 
-extern int data_0209baa0;
+extern int gCaptureEffectBuffer;
 extern unsigned char gLocalPlayerId;
 extern signed char gCurrentSublevel;
 extern daPly_c *gPlayers[];
@@ -178,9 +178,9 @@ extern signed char gCurrentAreaId;
 extern const unsigned char sVoiceBankOffsets[8] = {
     0, 64, 128, 192, 192, 0, 0, 0,
 };
-/* The eleven sound-player numbers func_02011c54 stops; the twelfth byte is
+/* The eleven sound-player numbers StopPlayersForPause stops; the twelfth byte is
    padding. */
-extern const u8 data_02075258[12] = {
+extern const u8 sPlayersStoppedOnPause[12] = {
     2, 3, 4, 5, 6, 7, 8, 9, 10, 17, 15, 0,
 };
 
@@ -270,11 +270,11 @@ void Sound_InitArchive(void) {
     }
     NNS_SndHandleInit(&sMusicHandle);
     NNS_SndHandleInit(&sSubHandle);
-    NNS_SndHandleInit(&data_0209b4a4);
+    NNS_SndHandleInit(&sSoundEffectHandle);
     gSoundRegistry.InitHandles();
     Sound2_Init(&sSndArc);
-    func_020506fc(2);
-    CaptureEffect_Start(&data_0209baa0, 0x1000, 0);
+    CaptureThread_Start(2);
+    CaptureEffect_Start(&gCaptureEffectBuffer, 0x1000, 0);
     gSoundInitialized = 1;
 }
 
@@ -292,9 +292,9 @@ extern "C" void Sound_Update(void) {
     }
     int s = ComputeMusicTrackMode();
     if (s >= 0) {
-        func_020494cc(&sMusicHandle, s);
+        MusicTrackFades_FadeToMode(&sMusicHandle, s);
     }
-    func_020490b0(&sMusicHandle);
+    MusicTrackFades_Update(&sMusicHandle);
     NNS_SndMain();
     SndRegTable_Sweep(&gSoundRegistry);
 }
@@ -316,7 +316,7 @@ void LoadAndSetMusic_Layer1(int j)
     }
     gCurrentMusicID = j;
     sLayer1Music = j;
-    func_02011b7c();
+    ResetMusicVolumes();
 }
 
 }
@@ -386,7 +386,7 @@ void PauseMusic(void)
         NNS_SndPlayerPauseByPlayerNo(0, 1);
         NNS_SndPlayerPauseByPlayerNo(1, 1);
     }
-    func_02011c54();
+    StopPlayersForPause();
     NNS_SndPlayerStopSeqByPlayerNo(0xd, 1);
 }
 
@@ -593,25 +593,25 @@ void SetTrackParams(NNSSndHandle *handle, int flags, int c, int d, int e) {
 namespace Sound {
 
 unsigned int Play2D(unsigned int j1, unsigned int j2) {
-    return Player_PlaySoundEffect(&data_0209b4a4, j1, j2);
+    return Player_PlaySoundEffect(&sSoundEffectHandle, j1, j2);
 }
 }
 
 void PlaySoundWithTrackParams(int a0, int a1, int a2, int a3, int a4, int a5) {
-    Player_PlaySoundEffect(&data_0209b4a4, a0, a1);
-    SetTrackParams(&data_0209b4a4, a2, a3, a4, a5);
+    Player_PlaySoundEffect(&sSoundEffectHandle, a0, a1);
+    SetTrackParams(&sSoundEffectHandle, a2, a3, a4, a5);
 }
 
 void PlaySoundWithTrackPan(int r0, int r1, int r2, int r3) {
-    Player_PlaySoundEffect(&data_0209b4a4, r0, r1);
-    NNS_SndPlayerSetTrackPan(&data_0209b4a4, r2, r3);
+    Player_PlaySoundEffect(&sSoundEffectHandle, r0, r1);
+    NNS_SndPlayerSetTrackPan(&sSoundEffectHandle, r2, r3);
 }
 
-extern "C" unsigned int func_02012790(unsigned int a) {
+extern "C" unsigned int Sound_PlayBank2_2D(unsigned int a) {
     return Sound::Play2D(2, a);
 }
 
-extern "C" unsigned int func_0201277c(unsigned int a) {
+extern "C" unsigned int Sound_PlayBank3_2D(unsigned int a) {
     return Sound::Play2D(3, a);
 }
 
@@ -648,7 +648,7 @@ void func_02012694(unsigned int id, const Vector3 *v) {
     Sound::Play(3, id, *v);
 }
 
-extern "C" void func_0201267c(unsigned int id, const Vector3 *v) {
+extern "C" void PlayBank3SoundAt(unsigned int id, const Vector3 *v) {
     Sound::Play(3, id, *v);
 }
 
@@ -678,18 +678,18 @@ void Play(unsigned int j1, unsigned int j2, const Vector3 &v)
     }
     if (Sound_IsInRange(&v, j1, j2) == 0)
         return;
-    Player_PlaySoundEffect(&data_0209b4a4, j1, j2);
-    Sound_SetVolumePanFromPos(&data_0209b4a4, &v);
+    Player_PlaySoundEffect(&sSoundEffectHandle, j1, j2);
+    Sound_SetVolumePanFromPos(&sSoundEffectHandle, &v);
 }
 
 }
 
-extern "C" void func_0201251c(int a, int b, const Vector3 *c, int d) {
+extern "C" void Sound_PlayAtWithPitch(int a, int b, const Vector3 *c, int d) {
     int r4 = func_02048a18(b, d);
     if (Sound_IsInRange(c, a, r4) == 0)
         return;
-    Player_PlaySoundEffect(&data_0209b4a4, a, r4);
-    Sound_SetVolumePanPitchFromPos(&data_0209b4a4, c, d);
+    Player_PlaySoundEffect(&sSoundEffectHandle, a, r4);
+    Sound_SetVolumePanPitchFromPos(&sSoundEffectHandle, c, d);
 }
 
 int Sound_PlayIfNotActive(int a, int b, int c, short d) {
@@ -701,7 +701,7 @@ int Sound_PlayIfNotActive(int a, int b, int c, short d) {
     return gSoundRegistry.AddSound(b, c, d);
 }
 
-int func_02012468(int a, int b, int c, int d, int e, int f, int g, short h) {
+int Sound_KeepLoopingWithTrackParams(int a, int b, int c, int d, int e, int f, int g, short h) {
     int dd = (int)(((long long)d));
     int x;
     SndRegEntry *p;
@@ -752,7 +752,7 @@ extern "C" int PlayBank2IfNotActive(int handle, int sound, short arg) {
     return Sound_PlayIfNotActive(handle, 2, sound, arg);
 }
 
-extern "C" int func_0201226c(int a0, int a1, int a2, const Vector3 *a3, int a4, short a5) {
+extern "C" int Sound_KeepLoopingAtScaled(int a0, int a1, int a2, const Vector3 *a3, int a4, short a5) {
     SndRegEntry *p;
     if (Sound_IsInRange(a3, a1, a2) == 0)
         return 0;
@@ -765,7 +765,7 @@ extern "C" int func_0201226c(int a0, int a1, int a2, const Vector3 *a3, int a4, 
     return gSoundRegistry.AddSoundAtEx(a1, a2, a3, a4, a5);
 }
 
-extern "C" int func_02012194(int handle, int a1, int a2, int a3, int s0, const Vector3 *s1,
+extern "C" int Sound_KeepLoopingAtWithPitch(int handle, int a1, int a2, int a3, int s0, const Vector3 *s1,
                              short s2) {
     SndRegEntry *e;
     if (Sound_IsInRange(s1, a1, a2) == 0)
@@ -818,9 +818,9 @@ void LoadGroupAndSetBank(int a, int b)
     }
     if (a == 0) {
         LoadSoundGroup((void *)a, sSndHeap);
-        data_0209b4a8 = NNS_SndHeapSaveState(sSndHeap);
+        sHeapStateAfterBaseGroup = NNS_SndHeapSaveState(sSndHeap);
     } else if (sLoadedGroup != a) {
-        NNS_SndHeapLoadState(sSndHeap, data_0209b4a8);
+        NNS_SndHeapLoadState(sSndHeap, sHeapStateAfterBaseGroup);
         LoadSoundGroup((void *)a, sSndHeap);
         sHeapStateBeforeVoices = NNS_SndHeapSaveState(sSndHeap);
     }
@@ -888,10 +888,10 @@ int Player_PlaySoundEffect(NNSSndHandle *handle, int seqArcNo, int index) {
 int Sound_StartSeq(NNSSndHandle *handle, int x) {
     int r4 = NNS_SndArcPlayerStartSeq(handle, x);
     if (r4 != 0 && handle == &sMusicHandle) {
-        func_02049764();
+        MusicTrackFades_Reset();
         ComputeMusicTrackMode();
         if (sMusicTrackMode >= 0) {
-            func_0204921c(handle, sMusicTrackMode);
+            MusicTrackFades_SetMode(handle, sMusicTrackMode);
         }
     }
     return r4;
@@ -909,9 +909,9 @@ extern "C" void Sound_SetOutputEffect(int self) {
     if (gSoundInitialized == 0)
         return;
     switch (self) {
-    case 1: func_02048e94(); break;
-    case 2: func_02048e74(); break;
-    default: func_02048e54(); break;
+    case 1: SetPlayerLimitsForSurround(); break;
+    case 2: SetPlayerLimitsForEcho(); break;
+    default: SetPlayerLimitsForNoEffect(); break;
     }
     CaptureEffect_SetKind(self);
 }
@@ -963,22 +963,22 @@ void RestoreSoundPlayerLimits(void) {
                                            sPlayerSeqLimits[i].maxSeq);
 }
 
-void func_02011c54(void) {
+void StopPlayersForPause(void) {
     unsigned int i;
-    unsigned char *p = (unsigned char *)data_02075258;
+    unsigned char *p = (unsigned char *)sPlayersStoppedOnPause;
     for (i = 0; i < 11; i++) {
         NNS_SndPlayerStopSeqByPlayerNo(*p, 1);
         p = p + 1;
     }
 }
 
-void func_02011c24(void) {
+void PauseMusicImmediately(void) {
     NNS_SndPlayerPauseByPlayerNo(0, 1);
     NNS_SndPlayerPauseByPlayerNo(1, 1);
-    func_02011c54();
+    StopPlayersForPause();
 }
 
-void func_02011b7c(void) {
+void ResetMusicVolumes(void) {
     int v = gSubSoundID;
     gMusicVolume = 0x7f000;
     sMusicVolumeTarget = 0x7f;

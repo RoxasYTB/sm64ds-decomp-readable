@@ -7,7 +7,7 @@
 // - The extern "C" block holds the arm9 helpers that have no shared header
 //   (Vec3_Sub, VEC_Add, AngleDiff,
 //   Matrix4x3_FromRotationZXYExt).
-//   UpdateContinuous. func_0201267c is Sound.h's bank-3 player, one past
+//   UpdateContinuous. PlayBank3SoundAt is Sound.h's bank-3 player, one past
 //   Sound::PlayBank3.
 // - The wall normal goes through the CopyNormalTo reference pun. Vec3 POD
 //   twins (player copy, diff, normal, hurt pos): a Vector3 local emits its
@@ -223,7 +223,7 @@ void daChair_c::State1() {
         if (mAngle.x >= 0) {
             wobble = -4;
         } else {
-            func_0201267c(kSfxWobble, &mCamSpacePos);
+            PlayBank3SoundAt(kSfxWobble, &mCamSpacePos);
             wobble = 4;
         }
         mPos.x -= wobble << 12;
@@ -257,7 +257,7 @@ void daChair_c::State2() {
         ApproachStateValue(&mAngle.x, &mStateValue0, -0xfa0, 0xc8, 0x14, 2);
         ApproachStateValue(&mAngle.z, &mStateValue2, 0, 0, 0x14, 1);
         if (mStateTimer == 70)
-            func_0201267c(kSfxWindup, &mCamSpacePos);
+            PlayBank3SoundAt(kSfxWindup, &mCamSpacePos);
     } else {
         if (mActionTimer != 0) {
             mActionTimer--;
@@ -267,7 +267,7 @@ void daChair_c::State2() {
                 Vector3 playerPos;
                 Vector3 diff;
                 s32 reach;
-                func_0201267c(kSfxHop, &mCamSpacePos);
+                PlayBank3SoundAt(kSfxHop, &mCamSpacePos);
                 player = ClosestPlayer();
                 if (player == 0)
                     return;

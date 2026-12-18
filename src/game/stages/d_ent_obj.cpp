@@ -161,7 +161,7 @@ void UnknownVsPlayer::AnimFastGait() {
     }
     Vector3 screenPos;
     gClipper.TransformAndClip(gViewMtx, mPosition, 0, screenPos);
-    func_0201251c(0, 0x20, &screenPos, mSpeed);
+    Sound_PlayAtWithPitch(0, 0x20, &screenPos, mSpeed);
 }
 
 /* Animation state 4, the slow gait: the mirror of state 5, switching up to
@@ -178,7 +178,7 @@ void UnknownVsPlayer::AnimSlowGait() {
     }
     Vector3 screenPos;
     gClipper.TransformAndClip(gViewMtx, mPosition, 0, screenPos);
-    func_0201251c(0, 0x20, &screenPos, mSpeed);
+    Sound_PlayAtWithPitch(0, 0x20, &screenPos, mSpeed);
 }
 
 /* Animation state 3: once the current animation finishes, switch to the
@@ -207,7 +207,7 @@ void UnknownVsPlayer::AnimWalkSounds() {
             return;
     }
     gClipper.TransformAndClip(gViewMtx, mPosition, 0, screenPos);
-    func_0201251c(0, 0x20, &screenPos, mSpeed);
+    Sound_PlayAtWithPitch(0, 0x20, &screenPos, mSpeed);
 }
 
 void UnknownVsPlayer::AnimNone() {}
@@ -310,7 +310,7 @@ void UnknownVsPlayer::MoveRunOffStage() {
         if (mFellOff == 0) {
             mFellOff = 1;
             mFellOffThisFrame = 1;
-            func_02012790(0x121);
+            Sound_PlayBank2_2D(0x121);
         }
     }
 
@@ -649,9 +649,9 @@ void dEntObj_c::func_ov075_02115134() {
     playerCount = gSessionPlayerCount;
     previousCount = mPlayerCount;
     if (previousCount > playerCount)
-        func_02012790(0x12a);
+        Sound_PlayBank2_2D(0x12a);
     else if (previousCount < playerCount)
-        func_02012790(0x129);
+        Sound_PlayBank2_2D(0x129);
     mPlayerCount = playerCount;
 }
 

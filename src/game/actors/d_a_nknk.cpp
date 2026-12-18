@@ -7,7 +7,7 @@
  */
 
 // leftovers:
-// - func_0201267c is the bank-3 Sound::Play wrapper.
+// - PlayBank3SoundAt is the bank-3 Sound::Play wrapper.
 // Inline definitions in Koopa.h, emitted here by the two factories.
 /* Runtime asset handles resolved through the overlay 0 file table. */
 enum d_a_nknk_AssetId {
@@ -742,7 +742,7 @@ void daNknk_c::HandleCollision() {
                 mDeathState = 6;
             else {
                 mDeathState = 1;
-                func_0201267c(0x113, &mCamSpacePos);
+                PlayBank3SoundAt(0x113, &mCamSpacePos);
                 mScale.x = 0x1000;
                 mScale.y = 0x1000;
                 mScale.z = 0x1000;
@@ -782,7 +782,7 @@ void daNknk_c::HandleCollision() {
                         mScale.x = 0x1000;
                         mScale.y = 0x1000;
                         mScale.z = 0x1000;
-                        func_0201267c(0x113, &mCamSpacePos);
+                        PlayBank3SoundAt(0x113, &mCamSpacePos);
                     }
                     ((daPly_c *)found)->Bounce(0x28000);
                     return;
@@ -811,7 +811,7 @@ void daNknk_c::HandleCollision() {
 }
 
 void daNknk_c::DropShell() {
-    func_0201267c(0xed, &mCamSpacePos);
+    PlayBank3SoundAt(0xed, &mCamSpacePos);
     mKoopaVariant = 1;
     mState = 3;
     mHorzSpeed = 0x14000;
@@ -826,7 +826,7 @@ void daNknk_c::DropShell() {
         dActor_c::Spawn(0x11d /* SHELL */, mModelIndex, v, 0, mAreaId, -1);
     }
     mInvincibleTimer = 10;
-    func_0201267c(1, &mCamSpacePos);
+    PlayBank3SoundAt(1, &mCamSpacePos);
 }
 
 dActor_c *daNknk_c::FindNearestShell() {
@@ -934,7 +934,7 @@ void daNknk_c::SpawnFootstepDust(
         Particle::System *ps;
         if (mFootstep != 0) return;
         mFootstep = 1;
-        func_0201267c(0xe4, &mCamSpacePos);
+        PlayBank3SoundAt(0xe4, &mCamSpacePos);
         if (mAnimIndex == 1) return;
         ang = (mAngle.y + 0x4000);
         pos.x = mPos.x;

@@ -324,12 +324,12 @@ void dScMgSlot3_c::StateJudge() {
     if (payout > 0) {
         mPayoutRemaining = payout;
         mState = 3;
-        func_02012790(0x26);
+        Sound_PlayBank2_2D(0x26);
         mStateTimer = 40;
         score += 1;
     } else {
         mState = 4;
-        func_02012790(0xe);
+        Sound_PlayBank2_2D(0xe);
         mStateTimer = 80;
     }
     Mg_SubmitScore(score);
@@ -495,7 +495,7 @@ void dScMgSlot3_c::StartRound(int mode) {
             mWinSymbol = mNextWinSymbol;
         } else {
             mReelDrawY = 0x50;
-            func_02012790(0x1aa);
+            Sound_PlayBank2_2D(0x1aa);
         }
 
         for (j = 0; j < 3; j++) {
@@ -1225,11 +1225,11 @@ s32 dScMgSlot1_c::Behavior() {
                 mState = 5;
                 mStateTimer = 100;
                 mPayoutLamp.Start();
-                func_02012790(0x26);
+                Sound_PlayBank2_2D(0x26);
             } else {
                 mState = 7;
                 mStateTimer = 60;
-                func_02012790(0xe);
+                Sound_PlayBank2_2D(0xe);
             }
             mPromptEnabled = 0;
         }

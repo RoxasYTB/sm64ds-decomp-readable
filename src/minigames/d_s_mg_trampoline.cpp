@@ -91,7 +91,7 @@ struct OamAttr;
 struct Matrix2x2;
 extern int ScreenXToPan(int a);
 
-extern int func_02012468(int a, int b, int c, int d, int e, int f, int g, short h);
+extern int Sound_KeepLoopingWithTrackParams(int a, int b, int c, int d, int e, int f, int g, short h);
 
 extern short sTrmpGoalRow[];
 
@@ -470,7 +470,7 @@ void dScMgTrampoline_c::StateIntro() {
         Mg_DrawLine(prevX, prevY, mTouch.x, mTouch.y, 2, 0xc);
 
         mDragSoundHandle =
-            func_02012468(mDragSoundHandle, 2, 0x1b0, 2, 0, ScreenXToPan(penX), 0, 0);
+            Sound_KeepLoopingWithTrackParams(mDragSoundHandle, 2, 0x1b0, 2, 0, ScreenXToPan(penX), 0, 0);
     }
 }
 
@@ -667,7 +667,7 @@ void dScMgTrampoline_c::UpdateTouchInput() {
         mTouch.x = gTouchInfo[slot].x;
         mTouch.y = gTouchInfo[slot].y;
         mDragSoundHandle =
-            func_02012468(mDragSoundHandle, 2, 0x1b0, 2, 0, ScreenXToPan(mTouch.x << 12), 0, 0);
+            Sound_KeepLoopingWithTrackParams(mDragSoundHandle, 2, 0x1b0, 2, 0, ScreenXToPan(mTouch.x << 12), 0, 0);
     } else {
         edge = (gTouchInfo[slot].held == 0 && gTouchInfo[slot].edge != 0);
         if (edge != 0) {
@@ -802,14 +802,14 @@ int dScMgTrampoline_c::OnGraphCallback0() {
     if (mTouchReleased != 0) {
         startX = mTouchStart.x;
         if ((startX < 0x24 && mTouch.x < 0x24) || (startX > 0xd4 && mTouch.x > 0xd4)) {
-            func_02012790(0xe);
+            Sound_PlayBank2_2D(0xe);
         } else {
             from = mTouchStart;
             to = mTouch;
             if (TrmpLine::Create(&from.x, &to.x)) {
                 PlayBank2AtScreenX(0x1af, (mTouchStart.x + mTouch.x) << 11);
             } else {
-                func_02012790(0xe);
+                Sound_PlayBank2_2D(0xe);
             }
         }
         dst = (int)G2_GetBG3CharPtr();

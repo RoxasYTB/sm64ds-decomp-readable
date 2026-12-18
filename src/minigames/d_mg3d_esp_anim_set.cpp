@@ -1064,7 +1064,7 @@ void dScMg3DEsp_c::Results() {
                 }
                 Sound::PlayBank2_2D(sEsp3DResultSfx[idx]);
             } else {
-                func_02012790(0xe);
+                Sound_PlayBank2_2D(0xe);
             }
         }
         if ((s16)mTimer > 0)

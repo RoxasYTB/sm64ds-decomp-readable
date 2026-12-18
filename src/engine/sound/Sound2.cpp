@@ -10,7 +10,8 @@
  *   Sound2_Init  store the owner, clear the voice slots, select mode 0
  *   SetSoundRange1..SetSoundRange7, SetSoundRange0
  *                  eight tail-call thunks into SetSoundRange
- *   func_02048e94 / e74 / e54
+ *   SetPlayerLimitsForSurround, SetPlayerLimitsForEcho,
+ *   SetPlayerLimitsForNoEffect
  *                  set the slot-9 voice count back to four
  *   Sound_SetVolumePanFromPos, Sound_SetVolumePanFromPosScaled,
  *   Sound_SetVolumePanPitchFromPos, SoundSlot_SetVolumePanFromPos,
@@ -23,7 +24,7 @@
  *   Sound_PickVoiceSlot  pick a free (or the weakest) voice slot for a sound
  *
  * Edges: Matrix4x3_FromScaleRotationTranslation below is a matrix builder ModelComponents calls, and
- * func_020490b0 above starts the CP15/IRQ code. Folded from fourteen
+ * MusicTrackFades_Update above starts the CP15/IRQ code. Folded from fourteen
  * shards; Sound_DistanceTo came from the root shard.
  *
  * The three Func_ wrappers are Sound:: entry points the compiler mangles
@@ -144,17 +145,17 @@ void SetSoundRange0() {
 
 }
 
-extern "C" void func_02048e94(void) {
+extern "C" void SetPlayerLimitsForSurround(void) {
     gSeqPlayer9SlotCount = 4;
     Sound::Player::SetPlayableSeqCount(9, 4);
 }
 
-extern "C" void func_02048e74(void) {
+extern "C" void SetPlayerLimitsForEcho(void) {
     gSeqPlayer9SlotCount = 4;
     Sound::Player::SetPlayableSeqCount(9, 4);
 }
 
-extern "C" void func_02048e54(void) {
+extern "C" void SetPlayerLimitsForNoEffect(void) {
     gSeqPlayer9SlotCount = 4;
     Sound::Player::SetPlayableSeqCount(9, 4);
 }

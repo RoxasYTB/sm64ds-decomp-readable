@@ -633,7 +633,7 @@ void dScMgSound_c::Note_StateOpening(int idx) {
         pattern = mPattern;
         if (pattern == 0 || pattern == 2) {
             if (sSoundNotePlaybackKinds[note] == 2) {
-                func_02012790(sSoundNoteSfx[note]);
+                Sound_PlayBank2_2D(sSoundNoteSfx[note]);
             } else {
                 PlayCharVoice2D(mBank, sSoundNoteSfx[note]);
             }
@@ -651,7 +651,7 @@ void dScMgSound_c::Note_StateOpening(int idx) {
     } else {
         pattern = mPattern;
         if (pattern == 0 || pattern == 2) {
-            func_02012790(sSoundNoteSfx[note]);
+            Sound_PlayBank2_2D(sSoundNoteSfx[note]);
         } else if (pattern == 1) {
             PlayCharVoice2D(mBank, sSoundNoteSfx[note]);
         } else if (pattern == 4) {
@@ -782,14 +782,14 @@ void dScMgSound_c::CheckPair() {
     if ((mQueue[0] & 0xff) == (mQueue[1] & 0xff)) {
         mNotes[mQueue[0] >> 8].alive = 0;
         mNotes[mQueue[1] >> 8].alive = 0;
-        func_02012790(0x26);
+        Sound_PlayBank2_2D(0x26);
         mTable.PlayMatch();
     } else {
         mNotes[mQueue[0] >> 8].state = 3;
         mNotes[mQueue[1] >> 8].state = 3;
-        func_02012790(0xe);
+        Sound_PlayBank2_2D(0xe);
         mTries--;
-        func_02012790(0x12f);
+        Sound_PlayBank2_2D(0x12f);
         mTable.PlayMiss();
     }
     mQueue[1] = 0;

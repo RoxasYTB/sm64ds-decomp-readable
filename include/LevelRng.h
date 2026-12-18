@@ -14,7 +14,7 @@ struct LevelRng {
     ~LevelRng();
 };
 
-/* The actors' state, defined in func_0201fec8.cpp. */
+/* The actors' state, defined in StartLink.cpp. */
 extern LevelRng gActorRng;
 /* The minigames' state, defined in Timer.cpp. */
 extern LevelRng gMinigameRng;

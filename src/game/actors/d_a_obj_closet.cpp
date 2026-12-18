@@ -29,7 +29,7 @@
  *   FX_CosIdx re-read mAngle.y, as the ROM does.
  * - Behavior: the player's and the touching actor's positions are copied
  *   through a `const Vector3 &`; a direct `= actor->mPos` is a word short.
- * - Behavior: the jingles call func_02012790 (Sound.h), the ROM's wrapper
+ * - Behavior: the jingles call Sound_PlayBank2_2D (Sound.h), the ROM's wrapper
  *   for Sound::Play2D(2, id). Calling Play2D directly is 0x3e8 and
  *   relocates to _ZN5Sound6Play2DEjj, not 0x02012790.
  */
@@ -124,7 +124,7 @@ s32 daObjCloset_c::Behavior() {
             if (mMessageID == kMenuMessage) {
                 if (result == kResultFinish) {
                     if (mSoundStarted == 0) {
-                        func_02012790(kMenuJingle);
+                        Sound_PlayBank2_2D(kMenuJingle);
                         mSoundStarted = 1;
                     }
                     if (target->HasFinishedTalking() != 0) {
@@ -134,7 +134,7 @@ s32 daObjCloset_c::Behavior() {
                     }
                 } else if (result == kResultSaving) {
                     if (mSoundStarted == 0) {
-                        func_02012790(kSaveJingle);
+                        Sound_PlayBank2_2D(kSaveJingle);
                         mSoundStarted = 1;
                     }
                     Message::DisplaySaving(kSavingMessage);

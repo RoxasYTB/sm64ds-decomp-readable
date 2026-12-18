@@ -239,7 +239,7 @@ extern PMF sPachinko2PaddleStateTable[];
 } /* extern "C" */
 extern int Sound_PlayIfNotActive(int a, int b, int c, short d);
 extern int ScreenXToPan(int a);
-extern int func_02012468(int a, int b, int c, int d, int e, int f, int g, short h);
+extern int Sound_KeepLoopingWithTrackParams(int a, int b, int c, int d, int e, int f, int g, short h);
 
 /* Both variants come from this one definition: D1 stores this class's
    vtable and calls dScMgBase_c's D2; D0 adds dScMgBase_c::operator delete. */
@@ -1473,7 +1473,7 @@ void dScMgPachinko2_c::Paddle_StateSpawn(int idx) {
     mPaddles[idx].vy = 0x2000;
 
     mPaddles[idx].sound =
-        func_02012468(mPaddles[idx].sound, 2, 0x198, 4, 0, 0, ScreenXToPan(mPaddles[idx].x), 0);
+        Sound_KeepLoopingWithTrackParams(mPaddles[idx].sound, 2, 0x198, 4, 0, 0, ScreenXToPan(mPaddles[idx].x), 0);
 }
 
 void dScMgPachinko2_c::Paddle_UpdateAll() {

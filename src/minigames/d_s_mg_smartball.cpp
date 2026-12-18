@@ -4845,7 +4845,7 @@ s32 dScMgSmartball_c::Behavior() {
                     }
                     Mg_SetSharedState(MG_STATE_RESULTS);
                     mPhase = 2;
-                    func_02012790(0x62);
+                    Sound_PlayBank2_2D(0x62);
                 }
             }
         }

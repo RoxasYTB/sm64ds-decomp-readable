@@ -12,10 +12,10 @@
 extern "C" int NNS_SndCaptureStartEffect(void *buffer, unsigned int size, int format, int rate,
                                          int interval, void *callback, void *arg);
 
-u16 data_020a4c48[2];
-int data_020a4c4c[2];
-int data_020a4c54[2];
-int data_020a4c5c[2];
+u16 sTrackFadeTracks[2];
+int sTrackFadeSteps[2];
+int sTrackFadeTargets[2];
+int sTrackFadeVolumes[2];
 CaptureEffect gCaptureEffect;
 
 extern "C" void CaptureEffect_Start(void *buffer, int size, int mode) {
@@ -191,22 +191,22 @@ extern "C" void CaptureEffect_ApplyEcho(s16 *p0, s16 *p1, u32 len, CaptureEffect
     DC_FlushRange(p1, len);
 }
 
-extern "C" void func_02049764(void) {
-    data_020a4c5c[0] = 0x7f000;
-    data_020a4c54[0] = 0x7f000;
-    data_020a4c4c[0] = 0;
-    data_020a4c5c[1] = 0x7f000;
-    data_020a4c54[1] = 0x7f000;
-    data_020a4c4c[1] = 0;
+extern "C" void MusicTrackFades_Reset(void) {
+    sTrackFadeVolumes[0] = 0x7f000;
+    sTrackFadeTargets[0] = 0x7f000;
+    sTrackFadeSteps[0] = 0;
+    sTrackFadeVolumes[1] = 0x7f000;
+    sTrackFadeTargets[1] = 0x7f000;
+    sTrackFadeSteps[1] = 0;
 }
 
-extern const int data_0208220c;
-extern const int data_02082208;
-extern const int data_02082204;
-extern const int data_02082200;
-extern const int data_02082210;
+extern const int sTrackFadeStepMode4;
+extern const int sTrackFadeStepModes5And6;
+extern const int sTrackFadeStepMode2;
+extern const int sTrackFadeStepModes0And1;
+extern const int sTrackFadeStepMode3;
 
-extern "C" void func_020494cc(NNSSndHandle *a, int mode) {
+extern "C" void MusicTrackFades_FadeToMode(NNSSndHandle *a, int mode) {
     NNSSndSeqPlayer *p;
     int id;
 
@@ -221,73 +221,73 @@ extern "C" void func_020494cc(NNSSndHandle *a, int mode) {
     if (mode == 0) {
         if (id != 0x3b)
             return;
-        data_020a4c54[0] = 0x7f000;
-        data_020a4c4c[0] = data_02082200;
-        data_020a4c48[0] = 3;
-        data_020a4c54[1] = 0;
-        data_020a4c4c[1] = -data_02082200;
-        data_020a4c48[1] = 0x3ffc;
+        sTrackFadeTargets[0] = 0x7f000;
+        sTrackFadeSteps[0] = sTrackFadeStepModes0And1;
+        sTrackFadeTracks[0] = 3;
+        sTrackFadeTargets[1] = 0;
+        sTrackFadeSteps[1] = -sTrackFadeStepModes0And1;
+        sTrackFadeTracks[1] = 0x3ffc;
     } else if (mode == 1) {
         if (id != 0x3b)
             return;
-        data_020a4c54[0] = 0;
-        data_020a4c4c[0] = -data_02082200;
-        data_020a4c48[0] = 3;
-        data_020a4c54[1] = 0;
-        data_020a4c4c[1] = -data_02082200;
-        data_020a4c48[1] = 0x3ffc;
+        sTrackFadeTargets[0] = 0;
+        sTrackFadeSteps[0] = -sTrackFadeStepModes0And1;
+        sTrackFadeTracks[0] = 3;
+        sTrackFadeTargets[1] = 0;
+        sTrackFadeSteps[1] = -sTrackFadeStepModes0And1;
+        sTrackFadeTracks[1] = 0x3ffc;
     } else if (mode == 2) {
         if (id != 0x3b)
             return;
-        data_020a4c54[0] = 0x7f000;
-        data_020a4c4c[0] = data_02082204;
-        data_020a4c48[0] = 3;
-        data_020a4c54[1] = 0x7f000;
-        data_020a4c4c[1] = data_02082204;
-        data_020a4c48[1] = 0x3ffc;
+        sTrackFadeTargets[0] = 0x7f000;
+        sTrackFadeSteps[0] = sTrackFadeStepMode2;
+        sTrackFadeTracks[0] = 3;
+        sTrackFadeTargets[1] = 0x7f000;
+        sTrackFadeSteps[1] = sTrackFadeStepMode2;
+        sTrackFadeTracks[1] = 0x3ffc;
     } else if (mode == 3) {
         if (id != 0x3d)
             return;
-        data_020a4c54[0] = 0x7f000;
-        data_020a4c4c[0] = data_02082210;
-        data_020a4c48[0] = 0x70;
+        sTrackFadeTargets[0] = 0x7f000;
+        sTrackFadeSteps[0] = sTrackFadeStepMode3;
+        sTrackFadeTracks[0] = 0x70;
     } else if (mode == 4) {
         if (id != 0x3d)
             return;
-        data_020a4c54[0] = 0;
-        data_020a4c4c[0] = -data_0208220c;
-        data_020a4c48[0] = 0x70;
+        sTrackFadeTargets[0] = 0;
+        sTrackFadeSteps[0] = -sTrackFadeStepMode4;
+        sTrackFadeTracks[0] = 0x70;
     } else if (mode == 5) {
         if (id != 0x3e)
             return;
-        data_020a4c54[0] = 0;
-        data_020a4c4c[0] = -data_02082208;
-        data_020a4c48[0] = 8;
-        data_020a4c54[1] = 0x7f000;
-        data_020a4c4c[1] = data_02082208;
-        data_020a4c48[1] = 0x100;
+        sTrackFadeTargets[0] = 0;
+        sTrackFadeSteps[0] = -sTrackFadeStepModes5And6;
+        sTrackFadeTracks[0] = 8;
+        sTrackFadeTargets[1] = 0x7f000;
+        sTrackFadeSteps[1] = sTrackFadeStepModes5And6;
+        sTrackFadeTracks[1] = 0x100;
     } else {
         if (mode != 6)
             return;
         if (id != 0x3e)
             return;
-        data_020a4c54[0] = 0x7f000;
-        data_020a4c4c[0] = data_02082208;
-        data_020a4c48[0] = 8;
-        data_020a4c54[1] = 0;
-        data_020a4c4c[1] = -data_02082208;
-        data_020a4c48[1] = 0x100;
+        sTrackFadeTargets[0] = 0x7f000;
+        sTrackFadeSteps[0] = sTrackFadeStepModes5And6;
+        sTrackFadeTracks[0] = 8;
+        sTrackFadeTargets[1] = 0;
+        sTrackFadeSteps[1] = -sTrackFadeStepModes5And6;
+        sTrackFadeTracks[1] = 0x100;
     }
 }
 
 /* The per-track volume deltas, one constant per ramp above. */
-const int data_0208220c = 0x1451;
-const int data_02082208 = 0x1451;
-const int data_02082204 = 0x0a28;
-const int data_02082200 = 0x1451;
-const int data_02082210 = 0xcb33;
+const int sTrackFadeStepMode4 = 0x1451;
+const int sTrackFadeStepModes5And6 = 0x1451;
+const int sTrackFadeStepMode2 = 0x0a28;
+const int sTrackFadeStepModes0And1 = 0x1451;
+const int sTrackFadeStepMode3 = 0xcb33;
 
-extern "C" void func_0204921c(NNSSndHandle *a, int mode) {
+extern "C" void MusicTrackFades_SetMode(NNSSndHandle *a, int mode) {
     int i;
     int id;
     NNSSndSeqPlayer *p;
@@ -303,80 +303,80 @@ extern "C" void func_0204921c(NNSSndHandle *a, int mode) {
     if (mode == 0) {
         if (id != 0x3b)
             return;
-        data_020a4c5c[0] = 0x7f000;
-        data_020a4c4c[0] = 0;
-        data_020a4c48[0] = 3;
-        data_020a4c5c[1] = 0;
-        data_020a4c4c[1] = 0;
-        data_020a4c48[1] = 0x3ffc;
+        sTrackFadeVolumes[0] = 0x7f000;
+        sTrackFadeSteps[0] = 0;
+        sTrackFadeTracks[0] = 3;
+        sTrackFadeVolumes[1] = 0;
+        sTrackFadeSteps[1] = 0;
+        sTrackFadeTracks[1] = 0x3ffc;
     } else if (mode == 1) {
         if (id != 0x3b)
             return;
-        data_020a4c5c[0] = 0;
-        data_020a4c4c[0] = 0;
-        data_020a4c48[0] = 3;
-        data_020a4c5c[1] = 0;
-        data_020a4c4c[1] = 0;
-        data_020a4c48[1] = 0x3ffc;
+        sTrackFadeVolumes[0] = 0;
+        sTrackFadeSteps[0] = 0;
+        sTrackFadeTracks[0] = 3;
+        sTrackFadeVolumes[1] = 0;
+        sTrackFadeSteps[1] = 0;
+        sTrackFadeTracks[1] = 0x3ffc;
     } else if (mode == 2) {
         if (id != 0x3b)
             return;
-        data_020a4c5c[0] = 0x7f000;
-        data_020a4c4c[0] = 0;
-        data_020a4c48[0] = 3;
-        data_020a4c5c[1] = 0x7f000;
-        data_020a4c4c[1] = 0;
-        data_020a4c48[1] = 0x3ffc;
+        sTrackFadeVolumes[0] = 0x7f000;
+        sTrackFadeSteps[0] = 0;
+        sTrackFadeTracks[0] = 3;
+        sTrackFadeVolumes[1] = 0x7f000;
+        sTrackFadeSteps[1] = 0;
+        sTrackFadeTracks[1] = 0x3ffc;
     } else if (mode == 3) {
         if (id != 0x3d)
             return;
-        data_020a4c5c[0] = 0x7f000;
-        data_020a4c4c[0] = 0;
-        data_020a4c48[0] = 0x70;
-        data_020a4c4c[1] = 0;
-        data_020a4c48[1] = 0;
+        sTrackFadeVolumes[0] = 0x7f000;
+        sTrackFadeSteps[0] = 0;
+        sTrackFadeTracks[0] = 0x70;
+        sTrackFadeSteps[1] = 0;
+        sTrackFadeTracks[1] = 0;
     } else if (mode == 4) {
         if (id != 0x3d)
             return;
-        data_020a4c5c[0] = 0;
-        data_020a4c4c[0] = 0;
-        data_020a4c48[0] = 0x70;
-        data_020a4c4c[1] = 0;
-        data_020a4c48[1] = 0;
+        sTrackFadeVolumes[0] = 0;
+        sTrackFadeSteps[0] = 0;
+        sTrackFadeTracks[0] = 0x70;
+        sTrackFadeSteps[1] = 0;
+        sTrackFadeTracks[1] = 0;
     } else if (mode == 5) {
         if (id != 0x3e)
             return;
-        data_020a4c5c[0] = 0;
-        data_020a4c4c[0] = 0;
-        data_020a4c48[0] = 8;
-        data_020a4c5c[1] = 0x7f000;
-        data_020a4c4c[1] = 0;
-        data_020a4c48[1] = 0x100;
+        sTrackFadeVolumes[0] = 0;
+        sTrackFadeSteps[0] = 0;
+        sTrackFadeTracks[0] = 8;
+        sTrackFadeVolumes[1] = 0x7f000;
+        sTrackFadeSteps[1] = 0;
+        sTrackFadeTracks[1] = 0x100;
     } else {
         if (mode != 6)
             return;
         if (id != 0x3e)
             return;
-        data_020a4c5c[0] = 0x7f000;
-        data_020a4c4c[0] = 0;
-        data_020a4c48[0] = 8;
-        data_020a4c5c[1] = 0;
-        data_020a4c4c[1] = 0;
-        data_020a4c48[1] = 0x100;
+        sTrackFadeVolumes[0] = 0x7f000;
+        sTrackFadeSteps[0] = 0;
+        sTrackFadeTracks[0] = 8;
+        sTrackFadeVolumes[1] = 0;
+        sTrackFadeSteps[1] = 0;
+        sTrackFadeTracks[1] = 0x100;
     }
 
     for (i = 0; i < 2; i++) {
-        if (data_020a4c5c[i] < 0)
-            data_020a4c5c[i] = 0;
-        else if (data_020a4c5c[i] > 0x7f000)
-            data_020a4c5c[i] = 0x7f000;
-        NNS_SndPlayerSetTrackVolume(a, data_020a4c48[i], data_020a4c5c[i] >> 12);
-        if (data_020a4c5c[i] == 0)
-            NNS_SndPlayerSetTrackMute(a, data_020a4c48[i], 1);
+        if (sTrackFadeVolumes[i] < 0)
+            sTrackFadeVolumes[i] = 0;
+        else if (sTrackFadeVolumes[i] > 0x7f000)
+            sTrackFadeVolumes[i] = 0x7f000;
+        NNS_SndPlayerSetTrackVolume(a, sTrackFadeTracks[i], sTrackFadeVolumes[i] >> 12);
+        if (sTrackFadeVolumes[i] == 0)
+            NNS_SndPlayerSetTrackMute(a, sTrackFadeTracks[i], 1);
     }
 }
 
-void func_020490b0(NNSSndHandle *c) {
+void MusicTrackFades_Update(NNSSndHandle *c) {
     s32 t[4];
     s32 i;
     s32 a;
@@ -398,37 +398,37 @@ void func_020490b0(NNSSndHandle *c) {
 
     for (i = 0; i < 2; i++) {
         flag = 0;
-        a = data_020a4c4c[i];
+        a = sTrackFadeSteps[i];
         if (a > 0) {
-            e = data_020a4c5c[i];
+            e = sTrackFadeVolumes[i];
             if (e == 0) {
                 flag = 1;
             }
-            data_020a4c5c[i] = data_020a4c5c[i] + a;
-            if (data_020a4c5c[i] >= data_020a4c54[i]) {
-                data_020a4c5c[i] = data_020a4c54[i];
-                data_020a4c4c[i] = t[0];
+            sTrackFadeVolumes[i] = sTrackFadeVolumes[i] + a;
+            if (sTrackFadeVolumes[i] >= sTrackFadeTargets[i]) {
+                sTrackFadeVolumes[i] = sTrackFadeTargets[i];
+                sTrackFadeSteps[i] = t[0];
             }
         } else if (a < 0) {
-            data_020a4c5c[i] = data_020a4c5c[i] + a;
-            if (data_020a4c5c[i] <= data_020a4c54[i]) {
-                data_020a4c5c[i] = data_020a4c54[i];
-                data_020a4c4c[i] = 0;
+            sTrackFadeVolumes[i] = sTrackFadeVolumes[i] + a;
+            if (sTrackFadeVolumes[i] <= sTrackFadeTargets[i]) {
+                sTrackFadeVolumes[i] = sTrackFadeTargets[i];
+                sTrackFadeSteps[i] = 0;
             }
         } else {
             continue;
         }
 
-        w = data_020a4c5c[i];
+        w = sTrackFadeVolumes[i];
         if (w > 0x7f000) {
-            data_020a4c5c[i] = t[1];
+            sTrackFadeVolumes[i] = t[1];
         } else if (w < 0) {
-            data_020a4c5c[i] = t[2];
-            NNS_SndPlayerSetTrackMute(c, data_020a4c48[i], 1);
+            sTrackFadeVolumes[i] = t[2];
+            NNS_SndPlayerSetTrackMute(c, sTrackFadeTracks[i], 1);
         }
         if (flag != 0) {
-            NNS_SndPlayerSetTrackMute(c, data_020a4c48[i], t[3]);
+            NNS_SndPlayerSetTrackMute(c, sTrackFadeTracks[i], t[3]);
         }
-        NNS_SndPlayerSetTrackVolume(c, data_020a4c48[i], data_020a4c5c[i] >> 12);
+        NNS_SndPlayerSetTrackVolume(c, sTrackFadeTracks[i], sTrackFadeVolumes[i] >> 12);
     }
 }

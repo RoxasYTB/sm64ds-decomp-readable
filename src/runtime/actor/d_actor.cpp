@@ -1258,4 +1258,4 @@ bool dActor_c::DetectRaycastClsn(Vector3 &start, Vector3 &end, bool storeHitPos)
    KuppaScript's state and the actor list: the title cursor and list, the
    minigame menu row and page, the view matrix and its inverse, the actor
    update masks. Interior labels keep their symbols.txt addresses. */
-u8 gEntrySelectedCharacter[0x184];
+u8 gVsCourseIndex[0x184];

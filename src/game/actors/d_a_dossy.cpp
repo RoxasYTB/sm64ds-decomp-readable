@@ -424,7 +424,7 @@ void daDossy_c::UpdateSwim() {
         mCylClsn2.Clear();
         mStateTimer = 0;
         mPushDownHeight = mStateState = 0;
-        func_0201267c(0xe6, &mCamSpacePos);
+        PlayBank3SoundAt(0xe6, &mCamSpacePos);
     } else {
         s16 target;
         int speed;

@@ -551,13 +551,13 @@ int daGmch_c::UpdateState3()
         if ((((unsigned int)mAnmModel.currFrame) << 4) >> 16 == 7) {
             mHorzSpeed = 0x12000;
             mSpeed.y = 0x1e000;
-            func_0201267c(0x77, &mCamSpacePos);
+            PlayBank3SoundAt(0x77, &mCamSpacePos);
             mPhase++;
         }
         break;
     case 1:
         if (mWithMeshClsn.JustHitGround()) {
-            func_0201267c(0x71, &mCamSpacePos);
+            PlayBank3SoundAt(0x71, &mCamSpacePos);
             ChooseNextState();
         }
         break;
@@ -652,7 +652,7 @@ int daGmch_c::UpdateState0()
     case 1:
         if (DistToCPlayer() < 0x1f4000) {
             mFlags |= 0x10000000;
-            func_0201267c(0x76, &mCamSpacePos);
+            PlayBank3SoundAt(0x76, &mCamSpacePos);
             mPhase++;
         }
         break;

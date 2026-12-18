@@ -127,7 +127,7 @@ int daWater_Hakidasi_c::State0() {
                         if (slot == uid) {
                             mMatchedSlot = i;
                             mRingsPassed++;
-                            func_02012790(0x25);
+                            Sound_PlayBank2_2D(0x25);
                             hit = mPassedRing;
                             posp = &hit->mPos;
                             hitPos1.x = posp->x;
@@ -150,7 +150,7 @@ int daWater_Hakidasi_c::State0() {
                             u32 slot = mSpawnedIDs[i];
                             if (slot == uid) {
                                 mRingsPassed++;
-                                func_02012790(0x25);
+                                Sound_PlayBank2_2D(0x25);
                                 hit = mPassedRing;
                                 posp = &hit->mPos;
                                 hitPos2.x = posp->x;

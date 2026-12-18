@@ -273,10 +273,10 @@ void daTrsTrap_c::OnBookSwitch(int m) {
     mBookFlags |= m;
     unsigned char v = mBookFlags & 7;
     if (v != 1 && v != 3 && v != 7) {
-        func_02012790(0xe);
+        Sound_PlayBank2_2D(0xe);
         return;
     }
-    func_02012790(0x26);
+    Sound_PlayBank2_2D(0x26);
 }
 
 /* Trapdoor state. While an actor stands on it, mAngVelX tilts toward the

@@ -312,7 +312,7 @@ void daFish_c::StateFlee() {
         return;
     this->mStateTimer = -1;
     this->mState = 3;
-    func_0201267c(kFleeSound, &this->mCamSpacePos);
+    PlayBank3SoundAt(kFleeSound, &this->mCamSpacePos);
 }
 
 /* Fish state 5: wander until the timer runs out or it strays too far. */

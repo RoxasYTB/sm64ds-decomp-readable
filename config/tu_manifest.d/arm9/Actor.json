@@ -770,7 +770,7 @@
   ],
   "bss": [
     {
-      "symbol": "gEntrySelectedCharacter",
+      "symbol": "gVsCourseIndex",
       "address": "0x0209b2e4",
       "size": "0x184",
       "binding": "STB_GLOBAL",

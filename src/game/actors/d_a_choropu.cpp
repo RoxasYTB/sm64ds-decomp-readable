@@ -230,7 +230,7 @@ void daChoropu_c::UpdateThrowRock() {
         a->mSpeed.x = 0;
         a->mSpeed.y = (d << 2) / 100 + 0x4000;
         a->mSpeed.z = 0;
-        func_0201267c(0xd2, &mCamSpacePos);
+        PlayBank3SoundAt(0xd2, &mCamSpacePos);
     }
 
     if (mAnmModel.Finished() == 0)
@@ -367,7 +367,7 @@ void daChoropu_c::UpdateHidden() {
             mPrevAngle.y = mAngle.y;
             *a = *a & ~daChoropu_CC_DISABLED;
             *b = *b | daChoropu_FLAG_EMERGED;
-            func_0201267c(0x116, &mCamSpacePos);
+            PlayBank3SoundAt(0x116, &mCamSpacePos);
         }
         return;
     }
@@ -441,7 +441,7 @@ void daChoropu_c::KnockUnderground() {
         *pb0 &= ~daChoropu_FLAG_EMERGED;
     }
 
-    func_0201267c(0xd5, &mCamSpacePos);
+    PlayBank3SoundAt(0xd5, &mCamSpacePos);
 
     v1.x = mPos.x;
     {

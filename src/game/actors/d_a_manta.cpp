@@ -126,7 +126,7 @@ int daManta_c::ExecuteSwim() {
                     if (slot == key) {
                         mRingRead = i;
                         mRingCount += 1;
-                        func_02012790(MANTA_COLLECT_JINGLE);
+                        Sound_PlayBank2_2D(MANTA_COLLECT_JINGLE);
                         num1 = mHitRing->mPos;
                         SpawnNumber(num1, mRingCount, 0, 0, 0);
                         mHitRing = 0;
@@ -147,7 +147,7 @@ int daManta_c::ExecuteSwim() {
                 slot = ids[slot];
                 if (slot == ringId) {
                     mRingCount += 1;
-                    func_02012790(MANTA_COLLECT_JINGLE);
+                    Sound_PlayBank2_2D(MANTA_COLLECT_JINGLE);
                     num2 = mHitRing->mPos;
                     SpawnNumber(num2, mRingCount, 0, 0, 0);
                     mHitRing = 0;

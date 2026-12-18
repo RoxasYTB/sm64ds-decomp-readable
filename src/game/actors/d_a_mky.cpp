@@ -138,22 +138,22 @@ void daMky_c::PlayRunFootstepSound() {
         return;
     int v = (short)((unsigned int)this->mAnmModel.currFrame << 4 >> 16);
     if (v == 0xa || v == 0xc)
-        func_0201267c(0xea, &this->mCamSpacePos);
+        PlayBank3SoundAt(0xea, &this->mCamSpacePos);
 }
 void daMky_c::PlayIdleSounds() {
     int frame = (short)(((unsigned)(this->mAnmModel.currFrame << 4)) >> 16);
 
     if (IsPlayingAnim(this, gMonkeyWait1AnimationFile)) {
         if (frame == 7 || frame == 0x28)
-            func_0201267c(0xeb, &this->mCamSpacePos);
+            PlayBank3SoundAt(0xeb, &this->mCamSpacePos);
     } else if (IsPlayingAnim(this, gMonkeyWait2AnimationFile)) {
         if (frame == 1) {
-            func_0201267c(0xf1, &this->mCamSpacePos);
-            func_0201267c(0xe8, &this->mCamSpacePos);
+            PlayBank3SoundAt(0xf1, &this->mCamSpacePos);
+            PlayBank3SoundAt(0xe8, &this->mCamSpacePos);
         }
     } else if (IsPlayingAnim(this, gMonkeyWait3AnimationFile)) {
         if (frame == 8)
-            func_0201267c(0xe9, &this->mCamSpacePos);
+            PlayBank3SoundAt(0xe9, &this->mCamSpacePos);
     }
 }
 int daMky_c::CycleIdleAnimation() {
@@ -472,7 +472,7 @@ int daMky_c::St_PushCage_Main() {
         if (player->ShowMessage(*this, 0xbd, &sp, 1, 0) != 0) {
             this->mAnmModel.SetAnim((BCA_File *)gMonkeyWait3AnimationFile.filePtr, 0, 0x1000, 0);
             this->mAnmModel.SetFlags(0);
-            func_0201267c(0xd1, &this->mCamSpacePos);
+            PlayBank3SoundAt(0xd1, &this->mCamSpacePos);
             this->mSubState++;
         }
         break;
@@ -491,7 +491,7 @@ int daMky_c::St_PushCage_Main() {
             this->mPrevAngle.y = this->mAngle.y;
             this->mHorzSpeed = 0xf000;
             this->mSpeed.y = 0x2f000;
-            func_0201267c(0xf1, &this->mCamSpacePos);
+            PlayBank3SoundAt(0xf1, &this->mCamSpacePos);
             this->mSubState++;
         }
         break;
@@ -678,7 +678,7 @@ int daMky_c::St_StarEaten_Main() {
         if (Vec3_Dist(&this->mPerchPos, &this->mPos) < 0x514000 &&
             this->mPos.y > this->mPerchPos.y - 0x12c000) {
             if (this->mPlayer->ShowMessage(*this, 0xc1, 0, 0, 0) != 0) {
-                func_0201267c(0xd1, &this->mCamSpacePos);
+                PlayBank3SoundAt(0xd1, &this->mCamSpacePos);
                 this->mSubState++;
             }
         }
@@ -752,7 +752,7 @@ int daMky_c::St_ThiefEaten_Main() {
     case 1: {
         s16 msg = (this->mHasSpawnedCap != 0) ? 0xc2 : 0xc3;
         if (this->mPlayer->ShowMessage(*this, msg, 0, 0, 0) != 0) {
-            func_0201267c(0xd1, &this->mCamSpacePos);
+            PlayBank3SoundAt(0xd1, &this->mCamSpacePos);
             this->mSubState++;
         }
         if (IsFlagSet(this, 0x80000))
@@ -853,7 +853,7 @@ int daMky_c::St_StarGrabbed_Main() {
                 msgPos.y = this->mPos.y + 0x64000;
 
                 if (this->mPlayer->ShowMessage(*this, 0xc0, &msgPos, 0, 2) != 0) {
-                    func_0201267c(0xd1, &this->mCamSpacePos);
+                    PlayBank3SoundAt(0xd1, &this->mCamSpacePos);
                     this->mSubState++;
                 }
             }
@@ -941,7 +941,7 @@ int daMky_c::St_ThiefGrabbed_Main() {
             }
         } else {
             if (this->mPlayerWasOwnCharacter != 0)
-                func_02012790(0xa);
+                Sound_PlayBank2_2D(0xa);
         }
         this->mSubState++;
         /* fall through */
@@ -975,7 +975,7 @@ int daMky_c::St_ThiefGrabbed_Main() {
             msgPos.z = mz;
             msgPos.y = this->mPos.y + 0x64000;
             if (this->mPlayer->ShowMessage(*this, msgArg, &msgPos, 0, 2) != 0) {
-                func_0201267c(0xd1, &this->mCamSpacePos);
+                PlayBank3SoundAt(0xd1, &this->mCamSpacePos);
                 this->mSubState++;
             }
         }
@@ -1106,8 +1106,8 @@ int daMky_c::EnterState2() {
 
     this->mWithMeshClsn.SetLimMovFlag();
     this->mAnmModel.SetAnim((BCA_File *)gMonkeyJumpStAnimationFile.filePtr, 0x40000000, 0x1000, 0);
-    func_0201267c(0xd1, &this->mCamSpacePos);
-    func_0201267c(0xf1, &this->mCamSpacePos);
+    PlayBank3SoundAt(0xd1, &this->mCamSpacePos);
+    PlayBank3SoundAt(0xf1, &this->mCamSpacePos);
     this->mState = 2;
     return 1;
 }

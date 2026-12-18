@@ -801,18 +801,18 @@ void Message::Update() {
         t = data_0209f498[gActivePlayerSlot].nx;
         if (t > 0x80) {
             if (gMsgChoiceIndex == 0) {
-                func_02012790(0x96);
+                Sound_PlayBank2_2D(0x96);
             }
             gMsgChoiceIndex = 1;
         } else if (t < -0x80) {
             if (gMsgChoiceIndex != 0) {
-                func_02012790(0x96);
+                Sound_PlayBank2_2D(0x96);
             }
             gMsgChoiceIndex = 0;
         } else if (gSaveBlock.file.controllerMode == 0 &&
                    (*(u16 *)((u8 *)data_020a0e5a + gActivePlayerSlot * 4) & 0x30)) {
             gMsgChoiceIndex ^= 1;
-            func_02012790(0x96);
+            Sound_PlayBank2_2D(0x96);
         }
         {
             int r5 = gMsgChoicePositions[gMsgChoiceIndex] + gMsgBoxLeft + 12;
@@ -835,18 +835,18 @@ void Message::Update() {
         t = data_0209f498[gActivePlayerSlot].ny;
         if (t > 0x80) {
             if (gMsgChoiceIndex == 0) {
-                func_02012790(0x96);
+                Sound_PlayBank2_2D(0x96);
             }
             gMsgChoiceIndex = 1;
         } else if (t < -0x80) {
             if (gMsgChoiceIndex != 0) {
-                func_02012790(0x96);
+                Sound_PlayBank2_2D(0x96);
             }
             gMsgChoiceIndex = 0;
         } else if (gSaveBlock.file.controllerMode == 0 &&
                    (*(u16 *)((u8 *)data_020a0e5a + gActivePlayerSlot * 4) & 0xC0)) {
             gMsgChoiceIndex ^= 1;
-            func_02012790(0x96);
+            Sound_PlayBank2_2D(0x96);
         }
         {
             int r5 = gMsgBoxLeft + 12;
@@ -893,24 +893,24 @@ void Message::Update() {
             case 0:
                 if (gMsgChoiceTouchDragY > 0 && gMsgChoiceTouchDragY >= 8) {
                     gMsgChoiceIndex += 1;
-                    func_02012790(0x96);
+                    Sound_PlayBank2_2D(0x96);
                 }
                 break;
             case 1:
                 if (gMsgChoiceTouchDragY > 0) {
                     if (gMsgChoiceTouchDragY >= 16) {
                         gMsgChoiceIndex += 1;
-                        func_02012790(0x96);
+                        Sound_PlayBank2_2D(0x96);
                     } else if (gMsgChoiceTouchDragY <= 6) {
                         gMsgChoiceIndex -= 1;
-                        func_02012790(0x96);
+                        Sound_PlayBank2_2D(0x96);
                     }
                 }
                 break;
             case 2:
                 if (gMsgChoiceTouchDragY > 0 && gMsgChoiceTouchDragY <= 14) {
                     gMsgChoiceIndex -= 1;
-                    func_02012790(0x96);
+                    Sound_PlayBank2_2D(0x96);
                 }
                 break;
             }
@@ -924,7 +924,7 @@ void Message::Update() {
                     } else {
                         gMsgChoiceIndex -= 1;
                     }
-                    func_02012790(0x96);
+                    Sound_PlayBank2_2D(0x96);
                 }
             }
         }
@@ -948,7 +948,7 @@ void Message::Update() {
             gMsgLineIndex = 0;
             gMsgScriptCloseRequest = 0;
             gMsgState = 1;
-            func_02012790(0x14);
+            Sound_PlayBank2_2D(0x14);
         }
         if (!(gSaveBlock.file.flags2 & FILE_FLAGS2_INTRO_DONE)) {
             return;
@@ -978,10 +978,10 @@ void Message::Update() {
                 return;
             }
             if (gMsgBoxStyle != 0) {
-                func_02012790(0x21);
+                Sound_PlayBank2_2D(0x21);
                 return;
             }
-            func_02012790(5);
+            Sound_PlayBank2_2D(5);
         }
         return;
     }

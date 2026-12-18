@@ -145,7 +145,7 @@ void daSnowman_c::ReleaseHeldObjects() {
             a->mHorzSpeed = 0xa000;
             a->mCarryMatrix = 0;
         }
-        func_02012790(0xa);
+        Sound_PlayBank2_2D(0xa);
         this->mCapUniqueID = 0;
     }
     if (this->mType == 2) {
@@ -346,7 +346,7 @@ int daSnowman_c::StateMeltEnter() {
             a->mSpeed.z = 0;
             a->mCarryMatrix = 0;
         }
-        func_02012790(0xa);
+        Sound_PlayBank2_2D(0xa);
         this->mCapUniqueID = 0;
     }
     if (this->mType == 2)

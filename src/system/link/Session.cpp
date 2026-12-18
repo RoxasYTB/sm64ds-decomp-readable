@@ -375,7 +375,7 @@ extern "C" void Session_EndOnError(void) {
     data_0209277c = 0;
     TurnScreensBackOn();
     if (gLinkStarted != 0 && gSoundInitialized != 0) {
-        func_02012790(0x123);
+        Sound_PlayBank2_2D(0x123);
         Sound::StopLoadedMusic_Layer1(4);
         Sound_Update();
     }

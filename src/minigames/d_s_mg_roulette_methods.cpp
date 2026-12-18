@@ -1284,7 +1284,7 @@ int RouletteResults_Tick(void) {
             idx = sRouletteResultIndex;
         }
         if (idx < 4) {
-            func_02012790(0x26);
+            Sound_PlayBank2_2D(0x26);
         }
     }
     return sRouletteResultIndex >= 4;

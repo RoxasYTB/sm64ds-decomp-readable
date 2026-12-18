@@ -255,7 +255,7 @@ s32 dScBoot_c::Behavior() {
                     }
                     mSelectedButton = 0;
                     UpdateButtonPalettes();
-                    func_02012790(0);
+                    Sound_PlayBank2_2D(0);
                     if ((u8)(gTouchInfo[gActivePlayerSlot].x - 40) < 80 &&
                         (u8)(gTouchInfo[gActivePlayerSlot].y - 152) < 32) {
                         mInputLockTimer = 32;
@@ -282,7 +282,7 @@ s32 dScBoot_c::Behavior() {
                         }
                         mSelectedButton = 1;
                         UpdateButtonPalettes();
-                        func_02012790(0);
+                        Sound_PlayBank2_2D(0);
                         if ((u8)(gTouchInfo[gActivePlayerSlot].x - 136) < 80) {
                             if ((u8)(gTouchInfo[gActivePlayerSlot].y - 152) < 32) {
                                 mInputLockTimer = 32;
@@ -293,7 +293,7 @@ s32 dScBoot_c::Behavior() {
                         mButtonFlashTimer = 16;
                         mInputLockTimer = 32;
                         UpdateButtonPalettes();
-                        func_02012790(0);
+                        Sound_PlayBank2_2D(0);
                         if (mSelectedButton == 0) {
                             if (mState == STATE_CONFIRM_ERASE) {
                                 mState = STATE_OPEN_FINAL_CONFIRM;

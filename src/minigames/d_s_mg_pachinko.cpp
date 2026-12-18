@@ -152,7 +152,7 @@ extern PMF sPachinkoBallStateTable[];
 
 } /* extern "C" */
 extern int ScreenXToPan(int a);
-extern int func_02012468(int a, int b, int c, int d, int e, int f, int g, short h);
+extern int Sound_KeepLoopingWithTrackParams(int a, int b, int c, int d, int e, int f, int g, short h);
 extern void PlayBank2WithTrackParams(int a0, int a1, int a2, int a3, int s0);
 extern int Sound_PlayIfNotActive(int handle, int player, int id, short unused);
 
@@ -396,7 +396,7 @@ void dScMgPachinko_c::Flyer_CheckHits(int idx) {
 
 void dScMgPachinko_c::Flyer_StateLeave(int i) {
     mFlyer[i].sound =
-        func_02012468(mFlyer[i].sound, 2, 0x189, 4, 0, 0, ScreenXToPan(mFlyer[i].x), 0);
+        Sound_KeepLoopingWithTrackParams(mFlyer[i].sound, 2, 0x189, 4, 0, 0, ScreenXToPan(mFlyer[i].x), 0);
     mFlyer[i].x += mFlyer[i].vx;
     if ((mFlyer[i].x >> 12) >= 0x110 || (mFlyer[i].x >> 12) <= -0x10) {
         mFlyer[i].active = 0;
@@ -420,7 +420,7 @@ void dScMgPachinko_c::Flyer_StateCross(int i) {
     int x;
     u8 flag;
     mFlyer[i].sound =
-        func_02012468(mFlyer[i].sound, 2, 0x189, 4, 0, 0, ScreenXToPan(mFlyer[i].x), 0);
+        Sound_KeepLoopingWithTrackParams(mFlyer[i].sound, 2, 0x189, 4, 0, 0, ScreenXToPan(mFlyer[i].x), 0);
     mFlyer[i].x += mFlyer[i].vx;
     flag = mFlyer[i].facing;
     x = mFlyer[i].x >> 12;

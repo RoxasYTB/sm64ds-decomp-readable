@@ -143,7 +143,7 @@ extern "C" void Link_RaiseLoadRequest();
 extern u8 gMatchPlayerCount;
 extern s8 data_ov075_0211c6ec[4];
 extern u8 gGameMode;
-extern u8 gEntrySelectedCharacter;
+extern u8 gVsCourseIndex;
 
 extern dScEntry_c::StepSet data_ov075_0211d798;
 extern dScEntry_c::StepSet data_ov075_0211d7f8;
@@ -497,7 +497,7 @@ void dScEntry_c::LeaveSettings() {
 
 void dScEntry_c::StartMatch() {
     PrepareVsMode();
-    u8 course = gEntrySelectedCharacter;
+    u8 course = gVsCourseIndex;
     LoadLevelNoReturn(data_ov075_0211c6ec[course], 0, 2, 0);
     Sound::StopLoadedMusic_Layer1(60);
     gSessionActive = 1;
@@ -544,7 +544,7 @@ int dScEntry_c::CheckMenuConfirm(int player) {
     if (pressed != 0) {
         if (pressed & 0xc)
             return 1;
-        func_02012790(0xe);
+        Sound_PlayBank2_2D(0xe);
     }
     return 0;
 }
@@ -555,7 +555,7 @@ void dScEntry_c::ResetMatchRecords() {
         data_0209b2f0[i] = 0;
         data_0209b2ec[i] = 0;
     }
-    gEntrySelectedCharacter = 0;
+    gVsCourseIndex = 0;
 }
 
 void dScEntry_c::UpdateSettingsSync() {
@@ -583,7 +583,7 @@ void dScEntry_c::EnterSettingsSync() {
     gSubScreenLayers |= 5;
     mIconCount = 0;
     SetLocalPlayerReady();
-    func_02012790(0x120);
+    Sound_PlayBank2_2D(0x120);
 }
 
 void dScEntry_c::RenderSoundSettings() {
@@ -618,7 +618,7 @@ void dScEntry_c::UpdateSoundSettings() {
         mIcons[5].Select();
         mSelectedIcon = 2;
         LeaveSettings();
-        func_02012790(0x11b);
+        Sound_PlayBank2_2D(0x11b);
     } else {
         dir = 0;
         if (mIcons[2].mReady != 0) {
@@ -654,7 +654,7 @@ void dScEntry_c::UpdateSoundSettings() {
                 SetSoundMode(newmode);
                 Message::DisplayOptionsMenuTextVS((GetSoundMode() + 9));
                 mIcons[2].Select();
-                func_02012790(100);
+                Sound_PlayBank2_2D(100);
             }
         }
         if (mIcons[3].mReady != 0 && mIcons[4].mReady != 0) {
@@ -670,13 +670,13 @@ void dScEntry_c::UpdateSoundSettings() {
                 mIcons[3].Select();
                 mIcons[4].mOn = 0;
                 mSelectedIcon = 1;
-                func_02012790(0x66);
+                Sound_PlayBank2_2D(0x66);
             } else if (mIcons[4].TouchArea_Update(-1) != 0 || (dir > 0 && mSelectedIcon == 1)) {
                 TurnBacklightOff();
                 mIcons[3].mOn = 0;
                 mIcons[4].Select();
                 mSelectedIcon = 1;
-                func_02012790(0x66);
+                Sound_PlayBank2_2D(0x66);
             }
         }
     }
@@ -768,7 +768,7 @@ void dScEntry_c::UpdateControlSettings() {
         mIcons[3].Select();
         mSelectedIcon = 3;
         LeaveSettings();
-        func_02012790(0x11a);
+        Sound_PlayBank2_2D(0x11a);
         return;
     }
 
@@ -778,13 +778,13 @@ void dScEntry_c::UpdateControlSettings() {
             SetControllerMode(0);
             PostControllerMode(w, 0);
             LeaveSettings();
-            func_02012790(0x11a);
+            Sound_PlayBank2_2D(0x11a);
         } else {
             mIcons[1].mOn = 0;
             mIcons[2].mOn = 0;
             mStepWork[0] = mSelectedIcon;
             SetBg2Offset(0, 0);
-            func_02012790(0x5b);
+            Sound_PlayBank2_2D(0x5b);
         }
         mIcons[0].Select();
         return;
@@ -796,13 +796,13 @@ void dScEntry_c::UpdateControlSettings() {
             SetControllerMode(1);
             PostControllerMode(w, 1);
             LeaveSettings();
-            func_02012790(0x11a);
+            Sound_PlayBank2_2D(0x11a);
         } else {
             mIcons[0].mOn = 0;
             mIcons[2].mOn = 0;
             mStepWork[0] = mSelectedIcon;
             SetBg2Offset(256, 0);
-            func_02012790(0x5b);
+            Sound_PlayBank2_2D(0x5b);
         }
         mIcons[1].Select();
         return;
@@ -814,13 +814,13 @@ void dScEntry_c::UpdateControlSettings() {
             SetControllerMode(2);
             PostControllerMode(w, 2);
             LeaveSettings();
-            func_02012790(0x11a);
+            Sound_PlayBank2_2D(0x11a);
         } else {
             mIcons[0].mOn = 0;
             mIcons[1].mOn = 0;
             mStepWork[0] = mSelectedIcon;
             SetBg2Offset(0, 256);
-            func_02012790(0x5b);
+            Sound_PlayBank2_2D(0x5b);
         }
         mIcons[2].Select();
         return;
@@ -920,7 +920,7 @@ void dScEntry_c::UpdateQuitConfirm() {
             Session_Leave();
             ChangeStepsAfterDelay(&data_ov075_0211d930, 20);
         }
-        func_02012790(0x63);
+        Sound_PlayBank2_2D(0x63);
         return;
     }
     if (mIcons[1].TouchArea_Update(id) == 0) {
@@ -937,7 +937,7 @@ void dScEntry_c::UpdateQuitConfirm() {
     } else {
         ChangeStepsAfterDelay(&data_ov075_0211d810, 20);
     }
-    func_02012790(0x98);
+    Sound_PlayBank2_2D(0x98);
 }
 
 /* The ENTRY scene (actorID 6) only has Message::DisplayDontSaveTextVS draw sub-screen
@@ -1010,7 +1010,7 @@ void dScEntry_c::EnterRematchSync() {
         SetLocalPlayerReadyForRematch();
     }
     ClearLocalPlayerReady();
-    func_02012790(0x120);
+    Sound_PlayBank2_2D(0x120);
 }
 
 /* Renders each joined player's two-digit count (the shared base at
@@ -1084,7 +1084,7 @@ void dScEntry_c::UpdateRematchPrompt() {
         mIcons[1].mOn = 0;
         mIcons[0].Select();
         ChangeStepsAfterDelay(&data_ov075_0211d870, 20);
-        func_02012790(0x126);
+        Sound_PlayBank2_2D(0x126);
         return;
     }
     if (mIcons[1].TouchArea_Update(id) == 0) {
@@ -1096,7 +1096,7 @@ void dScEntry_c::UpdateRematchPrompt() {
     mIcons[0].mOn = 0;
     mIcons[1].Select();
     ChangeStepsAfterDelay(&data_ov075_0211d8b8, 20);
-    func_02012790(0x119);
+    Sound_PlayBank2_2D(0x119);
 }
 
 /* Sets gMainScreenLayers bits 0xe and records them in mDisconnectHideMask; on
@@ -1122,7 +1122,7 @@ void dScEntry_c::EnterRematchPrompt() {
     ClearLocalPlayerReadyForRematch();
     mStepWork[0] = 0;
     mStepWork[1] = 0;
-    func_02012790(0x125);
+    Sound_PlayBank2_2D(0x125);
     Sound::LoadAndSetMusic_Layer1(0x4c);
 }
 
@@ -1182,7 +1182,7 @@ void dScEntry_c::UpdateResults() {
         ClearLocalPlayerReady();
         ClearGoSignal();
         ChangeStepsAfterDelay(&data_ov075_0211d810, 5);
-        func_02012790(0x124);
+        Sound_PlayBank2_2D(0x124);
     } else {
         if (Link_IsHost() != 0) {
             /* mStepWork[3]: set once the mStepDelay countdown has run out
@@ -1212,7 +1212,7 @@ void dScEntry_c::UpdateResults() {
             }
         }
         if ((gPadData[GetLocalPlayerId()].pressed & ~0xc) != 0)
-            func_02012790(0xe);
+            Sound_PlayBank2_2D(0xe);
     }
 
     OamAnimation_Update(&mOamAnimations[0]);
@@ -1293,7 +1293,7 @@ void dScEntry_c::UpdateMatchLoading() {
     if (mStepPhase == MATCH_LOAD_RESOURCES) {
         if (gSessionState != 0) {
             if (EntryCourseLoadStarted == 0) {
-                AsyncJob_Start(&dScEntry_c::LoadCourseResources, gEntrySelectedCharacter, 0xf, 0, 0x1000);
+                AsyncJob_Start(&dScEntry_c::LoadCourseResources, gVsCourseIndex, 0xf, 0, 0x1000);
                 EntryCourseLoadStarted = 1;
             }
             if (EntryCourseLoadStarted != 0 && AsyncJob_IsDone() != 0) {
@@ -1351,8 +1351,8 @@ void dScEntry_c::RenderCourseSelectTitle() {
 }
 
 void dScEntry_c::UpdateCourseSelect() {
-    if (Link_IsNotHost() && GetParentCourseIndex() != gEntrySelectedCharacter) {
-        gEntrySelectedCharacter = GetParentCourseIndex();
+    if (Link_IsNotHost() && GetParentCourseIndex() != gVsCourseIndex) {
+        gVsCourseIndex = GetParentCourseIndex();
     }
     if (IsGoSignalRaised()) {
         u8 action;
@@ -1361,25 +1361,25 @@ void dScEntry_c::UpdateCourseSelect() {
         action = GetCourseSelectAction();
         if (action == 0) {
             int index;
-            mIcons[gEntrySelectedCharacter].Press();
-            mIcons[gEntrySelectedCharacter].mReady = 0;
+            mIcons[gVsCourseIndex].Press();
+            mIcons[gVsCourseIndex].mReady = 0;
             index = 0;
             for (; index < 4; index++) {
-                if (index != gEntrySelectedCharacter)
+                if (index != gVsCourseIndex)
                     mIcons[index].mOn = 0;
             }
             SetSteps(&EntryMatchLoadingSteps);
-            func_02012790(0xa0);
-            func_02012790(0x128);
+            Sound_PlayBank2_2D(0xa0);
+            Sound_PlayBank2_2D(0x128);
             return;
         }
         if (action == 1) {
             SetSteps(&data_ov075_0211d798);
-            func_02012790(0x9e);
+            Sound_PlayBank2_2D(0x9e);
             return;
         }
         SetSteps(&data_ov075_0211d7f8);
-        func_02012790(0x9f);
+        Sound_PlayBank2_2D(0x9f);
         return;
     }
     if (Link_IsHost()) {
@@ -1392,7 +1392,7 @@ void dScEntry_c::UpdateCourseSelect() {
             for (; index < 4; index++) {
                 if (icon->TouchArea_Update(0)) {
                     touched = true;
-                    gEntrySelectedCharacter = index;
+                    gVsCourseIndex = index;
                     break;
                 }
                 ++icon;
@@ -1409,12 +1409,12 @@ void dScEntry_c::UpdateCourseSelect() {
                     RaiseGoSignal();
                 }
             }
-            SetParentCourseIndex(gEntrySelectedCharacter);
+            SetParentCourseIndex(gVsCourseIndex);
         }
     }
     G2_BlendNone();
     if (gPadData[GetLocalPlayerId()].pressed & ~0xc) {
-        func_02012790(0xe);
+        Sound_PlayBank2_2D(0xe);
     }
 }
 
@@ -1447,7 +1447,7 @@ void dScEntry_c::EnterCourseSelect() {
         ++icon;
     }
 
-    gEntrySelectedCharacter = 4;
+    gVsCourseIndex = 4;
     mIcons[4].Place(0xd, 4, 128, -20);
     mIconCount = 5;
     SetLocalPlayerReady();
@@ -1516,7 +1516,7 @@ void dScEntry_c::EnterPlayerSelectIntro() {
     } else {
         mStepPhase = 1;
     }
-    func_02012790(0x122);
+    Sound_PlayBank2_2D(0x122);
 }
 
 void dScEntry_c::UpdatePlayerSync() {
@@ -1554,7 +1554,7 @@ void dScEntry_c::UpdatePlayerSync() {
             u8 observedPlayers = gLinkedPlayerCount;
             int sessionPlayers = Link_GetPostedPlayerCount();
             if (observedPlayers == sessionPlayers) {
-                func_02012790(0x11f);
+                Sound_PlayBank2_2D(0x11f);
                 return;
             }
         }
@@ -1657,7 +1657,7 @@ void dScEntry_c::EnterSessionStart() {
     mIconCount = 0;
     mWaiting.wavePhase = 0;
     mWaiting.waveDelay = 120;
-    func_02012790(0x11e);
+    Sound_PlayBank2_2D(0x11e);
     mStepPhase = mEntObj->func_ov075_02115098(GetLocalPlayerId());
 }
 
@@ -1691,7 +1691,7 @@ void dScEntry_c::UpdateSoloConfirm() {
         mIcons[0].Select();
         SetNumPlayers(1);
         ChangeStepsAfterDelay(&data_ov075_0211d900, 20);
-        func_02012790(0x118);
+        Sound_PlayBank2_2D(0x118);
         return;
     }
     if (mIcons[1].TouchArea_Update(-1) == 0) {
@@ -1704,7 +1704,7 @@ void dScEntry_c::UpdateSoloConfirm() {
     mIcons[1].Select();
     ChangeStepsAfterDelay(&data_ov075_0211d8b8, 20);
     mEntObj->func_ov075_0211505c();
-    func_02012790(0x119);
+    Sound_PlayBank2_2D(0x119);
 }
 
 /* Enter step of the solo confirm steps: message 0x11 over a yes/no pair,
@@ -1796,7 +1796,7 @@ void dScEntry_c::UpdateRecruit() {
         Link_ReleaseDownloadPlayWait_Veneer();
         ChangeStepsAfterDelay(&data_ov075_0211d8d0, 20);
     }
-    func_02012790(0x117);
+    Sound_PlayBank2_2D(0x117);
 }
 
 /* Enter step of the recruit steps. */
@@ -1879,7 +1879,7 @@ void dScEntry_c::HandlePlayerDisconnect(const StepSet *resumeSteps) {
         G2_SetBlendBrightness(0x1f, -6);
         G2S_BlendNone();
         Sound::StopLoadedMusic_Layer1(4);
-        func_02012790(0x123);
+        Sound_PlayBank2_2D(0x123);
         mEntObj->mSuspended = 1;
     } else {
         sEntryGraphCallback.SetBg2ScreenBase(6);
@@ -1895,7 +1895,7 @@ void dScEntry_c::HandlePlayerDisconnect(const StepSet *resumeSteps) {
             if (mDisconnectHideMask)
                 mRenderStep = 0;
             G2_SetBlendBrightness(0x1f, -6);
-            func_02012790(0x12a);
+            Sound_PlayBank2_2D(0x12a);
         } else {
             for (player = 0; player < 4; player++) {
                 int bit = 1 << player;
@@ -1903,7 +1903,7 @@ void dScEntry_c::HandlePlayerDisconnect(const StepSet *resumeSteps) {
                     Message::DisplayMessageVS(0x125, 0xb0, 0x1c, (s8)(u8)player);
                     gSessionDisconnectBits = gSessionDisconnectBits & ~bit;
                     ChangeStepsAfterDelay(resumeSteps, 120);
-                    func_02012790(0x12a);
+                    Sound_PlayBank2_2D(0x12a);
                     break;
                 }
             }

@@ -29,7 +29,7 @@
  *   width/height pairs (4-byte stride). Their BSS remains external. The
  *   sprite templates and pointer lists now have native definitions below;
  *   original artwork names are still unknown.
- * Leftover: gEntrySelectedCharacter is still the linker name of the selected
+ * Leftover: gVsCourseIndex is still the linker name of the selected
  *   character. This TU's icon_c::Behavior. Naming belongs in arm9.
  * Leftover: g_profile_ENTRY / g_profile_RESULT live outside this TU
  *   (S14). leftover return new belongs with the factories.
@@ -68,7 +68,7 @@ extern "C" {
 void DecompressLZ16(void *, void *);
 void Deallocate(void *);
 
-extern unsigned char gEntrySelectedCharacter;
+extern unsigned char gVsCourseIndex;
 
 extern int Link_IsNotHost(void);
 
@@ -209,11 +209,11 @@ void dScEntry_c::icon_c::Render() {
 
 void dScEntry_c::icon_c::Behavior() {
     if (unk_01c == 0xd) {
-        if (unk_020 == gEntrySelectedCharacter) {
+        if (unk_020 == gVsCourseIndex) {
             ApproachLinear2(mY, 20, 8);
         } else {
             if (ApproachLinear2(mY, -36, 8) != 0)
-                unk_020 = gEntrySelectedCharacter;
+                unk_020 = gVsCourseIndex;
         }
     }
     dThIcon_c::Behavior();

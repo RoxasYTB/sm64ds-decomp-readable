@@ -676,7 +676,7 @@ void dScMgLuigi_c::TickTimer() {
         return;
     }
     Sound::PlayBank2_2D((mWanted << 3) + 0xc0);
-    func_02012790(0xe);
+    Sound_PlayBank2_2D(0xe);
     BeginCatch(0);
 }
 
@@ -1069,11 +1069,11 @@ void dScMgLuigi_c::CheckTouch() {
                 soundTier = 2;
             else if (level >= 5)
                 soundTier = 1;
-            func_02012790(0x26);
+            Sound_PlayBank2_2D(0x26);
 
             {
                 int soundBase = sLuigiTouchSfx[soundTier];
-                func_02012790(soundBase + (mWanted << 3));
+                Sound_PlayBank2_2D(soundBase + (mWanted << 3));
             }
             return;
         }
@@ -1098,7 +1098,7 @@ void dScMgLuigi_c::CheckTouch() {
                         if (pan <= -0x30)
                             pan = -0x30;
                         PlaySoundWithTrackPan(2, (mWanted << 3) + 0xbf, 0xffff, pan);
-                        func_02012790(0xe);
+                        Sound_PlayBank2_2D(0xe);
                     }
                     return;
                 }

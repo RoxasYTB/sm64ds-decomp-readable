@@ -67,7 +67,7 @@ extern int Link_IsHost(void);
 
 extern dFdBrightness_c *gActiveSceneFader;
 }
-extern void func_02011b7c(void);
+extern void ResetMusicVolumes(void);
 extern void SndRegTable_UnlinkAll(void *object);
 extern int SpawnRoot(s32 sceneID, s32 param, int a);
 
@@ -233,7 +233,7 @@ bool dScene_c::ResetFadersAndSound()
         return 0;
     SetFaders(&gSceneColorFader);
     gSoftResetFader = 0;
-    func_02011b7c();
+    ResetMusicVolumes();
     return 1;
 }
 

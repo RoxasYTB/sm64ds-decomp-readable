@@ -400,7 +400,7 @@ int daTgz_c::St_Spit_Main() {
             vec.y = y;
             vec.z = z;
             Particle::System::NewSimple(kPtclLandingDust, vec.x, vec.y, vec.z);
-            func_0201267c(0x109, &mCamSpacePos);
+            PlayBank3SoundAt(0x109, &mCamSpacePos);
         } else {
             mSpeed.y = 0;
             mAngle.x = 0;
@@ -648,7 +648,7 @@ int daTgz_c::St_Spin_Main() {
             vec.y = y;
             vec.z = z;
             Particle::System::NewSimple(kPtclLandingDust, vec.x, vec.y, vec.z);
-            func_0201267c(0x109, &mCamSpacePos);
+            PlayBank3SoundAt(0x109, &mCamSpacePos);
         }
     }
 

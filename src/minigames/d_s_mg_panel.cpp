@@ -277,7 +277,7 @@ void dScMgPanel_c::Shake_StateLoseTry(int index) {
         mShake[index].state = 0;
         SetSubBg0Offset(0, 0);
         gSubScreenLayers &= ~1;
-        func_02012790(0x12f);
+        Sound_PlayBank2_2D(0x12f);
         mCredits--;
         return;
     }
@@ -496,7 +496,7 @@ void dScMgPanel_c::StartSolveCheck() {
     if (mMovesUsed < mFlipCount)
         return;
 
-    func_02012790(0xe);
+    Sound_PlayBank2_2D(0xe);
     EnableOverlayLayer();
 
     if (mCredits > 1) {

@@ -127,7 +127,7 @@ void StartLink(void)
 }
 
 /* One s32 seeded to 1. The empty destructor is LevelRng_Destroy, already
-   defined in func_020196cc.cpp, so this declaration is not emitted. */
+   defined in InitBacklightAndRandom.cpp, so this declaration is not emitted. */
 extern "C" void RandomState_Seed(int *p, int v);
 #include "LevelRng.h"
 

@@ -279,7 +279,7 @@ void dScStarSel_c::UpdateCharacterSelect() {
             mPickPressTimer = (gFrameStep * 6);
             mAnimMode = 1;
             mExitDelay = 16;
-            func_02012790(gSaveBlock.file.mCharacter + 0x3c);
+            Sound_PlayBank2_2D(gSaveBlock.file.mCharacter + 0x3c);
             return;
         }
         if (mStripMode <= 1) {
@@ -301,7 +301,7 @@ void dScStarSel_c::UpdateCharacterSelect() {
                         mPickPressTimer = (gFrameStep * 3);
                         mAnimMode = 2;
                         mExitDelay = 16;
-                        func_02012790(gSaveBlock.file.mCharacter + 0x3c);
+                        Sound_PlayBank2_2D(gSaveBlock.file.mCharacter + 0x3c);
                         return;
                     }
                 }
@@ -348,7 +348,7 @@ void dScStarSel_c::UpdateCharacterSelect() {
                 return;
             }
             mCharCursor = next;
-            func_02012790(0x12e);
+            Sound_PlayBank2_2D(0x12e);
             return;
         }
     }
@@ -602,7 +602,7 @@ s32 dScStarSel_c::Behavior() {
             val = mCursorTarget;
             if (val == 0 && mStripMode > 1 && gSaveBlock.file.mCharacter == 3) {
                 mCursorTarget = 2;
-                func_02012790(0x12e);
+                Sound_PlayBank2_2D(0x12e);
             } else if (mAnimMode == 0) {
                 if (val == 1) {
                     num = GetCursorCharacter();
@@ -618,7 +618,7 @@ s32 dScStarSel_c::Behavior() {
                     mAnimMode = 1;
                 }
                 mExitDelay = 16;
-                func_02012790(gSaveBlock.file.mCharacter + 0x3c);
+                Sound_PlayBank2_2D(gSaveBlock.file.mCharacter + 0x3c);
             }
         } else if (SublevelToLevel(gNextSublevel) <= 0xe) {
             idx = gActivePlayerSlot;
@@ -640,7 +640,7 @@ s32 dScStarSel_c::Behavior() {
                             }
                             if (cur != i) {
                                 cur = i;
-                                func_02012790(0x12e);
+                                Sound_PlayBank2_2D(0x12e);
                             }
                             mCursorTarget = 0;
                             found = 1;
@@ -662,7 +662,7 @@ s32 dScStarSel_c::Behavior() {
                             while (!((mask >> cur) & 1)) {
                                 cur--;
                             }
-                            func_02012790(0x12e);
+                            Sound_PlayBank2_2D(0x12e);
                         }
                     }
                 } else if (gPadData[0].held & 0x10) {
@@ -675,7 +675,7 @@ s32 dScStarSel_c::Behavior() {
                             while (!((mask >> cur) & 1)) {
                                 cur++;
                             }
-                            func_02012790(0x12e);
+                            Sound_PlayBank2_2D(0x12e);
                         }
                     }
                 }
@@ -695,7 +695,7 @@ s32 dScStarSel_c::Behavior() {
                 if (IsButtonInputValid() != 0 ||
                     (gSaveBlock.file.controllerMode == 0 &&
                      (gPadData[gActivePlayerSlot].pressed & 0xf0))) {
-                    func_02012790(0x12e);
+                    Sound_PlayBank2_2D(0x12e);
                     if (gSaveBlock.file.controllerMode == 0 && (gPadData[0].pressed & 0x30)) {
                         mCursorShown = 1;
                     } else {
@@ -734,7 +734,7 @@ s32 dScStarSel_c::Behavior() {
                                 mCursorTarget = 0;
                             }
                         }
-                        func_02012790(0x12e);
+                        Sound_PlayBank2_2D(0x12e);
                     }
                 } else if (keys & 0x80) {
                     if (mCursorTarget != 2) {
@@ -750,7 +750,7 @@ s32 dScStarSel_c::Behavior() {
                                 mCursorTarget = 2;
                             }
                         }
-                        func_02012790(0x12e);
+                        Sound_PlayBank2_2D(0x12e);
                     }
                 }
             }
@@ -892,7 +892,7 @@ s32 dScStarSel_c::InitResources() {
     Sound::LoadInitialGroup(3);
     if (gNextSublevel == 0x24 || gNextSublevel == 0x26 || gNextSublevel == 0x28) {
         Sound::LoadAndSetMusic_Layer1(0x24);
-        func_0201277c(0xB8);
+        Sound_PlayBank3_2D(0xB8);
     } else {
         Sound::LoadAndSetMusic_Layer1(0x16);
     }

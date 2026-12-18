@@ -208,7 +208,7 @@ main	0x0208e37c	data_0208e37c	gFarthestPlayerDist	the farthest player's distance
 main	0x02075230	data_02075230	sCoinActorIDs	the coin actor spawned for each coin kind (0x120, 0x121, 0x122)
 main	0x02075238	data_02075238	sCoinValues	how many coins each coin kind gives
 main	0x02075244	data_02075244	sWdwWaterHeights	GetWaterHeightWDW: the water height for each of the three WDW water levels
-main	0x0209b2e4	data_0209b2e4	gEntrySelectedCharacter	the character the entry scene has selected (dScEntry_c compares and stores it)
+main	0x0209b2e4	data_0209b2e4	gVsCourseIndex	dScEntry_c::StartMatch indexes the VS course sublevels with it, UpdateCourseSelect posts it with SetParentCourseIndex, 4 = no course yet (N5 handoff)
 main	0x0209b340	data_0209b340	gDsmtBootArgs	the Ov007BootArgs the title menu fills and dScDSMT_c reads back (handoff N1)
 main	0x02099e74	data_02099e74	sBeforeRenderSlot	the fBase_c::BeforeRender member-function constant the create/delete/execute/draw packs hand to Process
 main	0x02099e7c	data_02099e7c	sBeforeCleanupResourcesSlot	the fBase_c::BeforeCleanupResources member-function constant the create/delete/execute/draw packs hand to Process
@@ -434,3 +434,59 @@ main	0x0209b33c	data_0209b33c	gDsmtSaveFiles	d_s_dsmt: the three save files read
 main	0x0209b34b	data_0209b34b	gDsmtBootArgsFileUsed	inside gDsmtBootArgs: per save file, the file-used flag (Ov007BootArgs fileUsed)
 main	0x0209b34e	data_0209b34e	gDsmtBootArgsHighestUnlockedPlusOne	inside gDsmtBootArgs: per save file, highestUnlockedPlusOne
 main	0x0209b3d8	data_0209b3d8	gDsmtBootArgsLevel1dStars	inside gDsmtBootArgs: per save file, level1dStars (stars shown for level 0x1d)
+main	0x0204fce8	_ZN1C13func_0204fce8EPv	_ZN1C12AdvanceBlockEPv	hands each channel's next block to the stream callback, then steps the block index that wraps at blockCount
+main	0x0204fda4	func_0204fda4	SoundStream_Release	frees the stream's alarm, takes it off the stream list and clears its listed and running flags
+main	0x0204fde8	func_0204fde8	SoundStream_StopAndRelease	stops the channel timer if running, waits for the command queue, then SoundStream_Release
+main	0x0204fe5c	func_0204fe5c	SoundStream_SetVolume	stores the volume and sets every stream channel's SND_SetChannelVolume from it
+main	0x0204fed0	func_0204fed0	SoundStream_EndSleep	catches up the pending blocks then restarts the timer; only caller StreamPlayers_EndSleep from SoundEngine_EndSleep
+main	0x0204ff48	func_0204ff48	SoundStream_BeginSleep	stops the running stream's timer and waits for the command queue; only caller StreamPlayers_BeginSleep from BeginSleep
+main	0x0204ff9c	func_0204ff9c	SoundStream_Stop	stops and releases the stream when it is on the stream list
+main	0x0204ffcc	_ZN1C13func_0204ffccEv	_ZN1C17StartChannelTimerEv	SND_StartTimer on the stream's channels and sets the running flag
+main	0x02050008	func_02050008	SoundStream_UnlockChannels	NNS_SndUnlockChannel on the stream's channel mask, then clears mask and count
+main	0x02050038	func_02050038	CaptureThread_Main	thread procedure: receives each capture block message, invalidates both buffers and calls the capture callback
+main	0x020506fc	func_020506fc	CaptureThread_Start	creates and wakes the capture thread once, with the given priority (Sound.cpp passes 2)
+main	0x02050d54	func_02050d54	SndArc_LoadInfoTables	allocates and reads the archive's info block, file table and optional symbol block
+main	0x02051a28	func_02051a28	AllocClearedPlayerHeap	NNSi_SndPlayerAllocHeap followed by NNS_SndHeapClear
+main	0x02051a48	func_02051a48	LoadedWaveArcDisposeCallback	heap dispose callback for a loaded wave archive: invalidate and SND_DestroyWaveArc
+main	0x02051a68	func_02051a68	LoadedBankDisposeCallback	heap dispose callback for a loaded bank: invalidate and SND_DestroyBank
+main	0x02051a88	func_02051a88	LoadedSeqDisposeCallback	heap dispose callback for loaded sequence data: SND_InvalidateSeqData
+main	0x020520dc	func_020520dc	StreamPlayer_DropChannelUse	decrements the channel use count and unlocks the channels on the last drop
+main	0x0205212c	func_0205212c	StreamPlayer_Free	closes the stream file, frees its queued command buffers and clears its flags
+main	0x02052208	func_02052208	StreamPlayer_Stop	stops the stream when running, then StreamPlayer_Free
+main	0x02052234	func_02052234	StreamPlayers_EndSleep	SoundStream_EndSleep on each running stream player; called by SoundEngine_EndSleep
+main	0x0205227c	func_0205227c	StreamPlayers_BeginSleep	SoundStream_BeginSleep on each running stream player; called by BeginSleep
+main	0x020522c4	func_020522c4	StreamPlayers_Update	per-frame step of the four stream players: pending stop, pending start, volume fade
+main	0x020490b0	_Z13func_020490b0P12NNSSndHandle	_Z22MusicTrackFades_UpdateP12NNSSndHandle	steps both track-volume fades toward their targets and applies mute and track volume (Sound_Update, every frame)
+main	0x0204921c	func_0204921c	MusicTrackFades_SetMode	sets the two fades' tracks and volumes at once for a track mode (Sound_StartSeq)
+main	0x020494cc	func_020494cc	MusicTrackFades_FadeToMode	sets the two fades' tracks, targets and steps for a track mode (Sound_Update with ComputeMusicTrackMode)
+main	0x02049764	func_02049764	MusicTrackFades_Reset	puts both fades at full volume with no step (Sound_StartSeq)
+main	0x020a4c48	data_020a4c48	sTrackFadeTracks	the track mask each of the two fades drives
+main	0x020a4c4c	data_020a4c4c	sTrackFadeSteps	per-frame step of each fade, 0 when idle
+main	0x020a4c54	data_020a4c54	sTrackFadeTargets	the 20.12 volume each fade stops at
+main	0x020a4c5c	data_020a4c5c	sTrackFadeVolumes	the current 20.12 volume of each fade
+main	0x02082200	data_02082200	sTrackFadeStepModes0And1	fade step of track modes 0 and 1: full volume in 100 frames
+main	0x02082204	data_02082204	sTrackFadeStepMode2	fade step of track mode 2: full volume in 200 frames
+main	0x02082208	data_02082208	sTrackFadeStepModes5And6	fade step of track modes 5 and 6: full volume in 100 frames
+main	0x0208220c	data_0208220c	sTrackFadeStepMode4	fade step of track mode 4: full volume in 100 frames
+main	0x02082210	data_02082210	sTrackFadeStepMode3	fade step of track mode 3: full volume in 10 frames
+main	0x02011b7c	_Z13func_02011b7cv	_Z17ResetMusicVolumesv	music volume and target back to full, sub sequence stopped, layer 2 and 3 music and the saved volume cleared (d_scene, Sound.cpp)
+main	0x02011c54	_Z13func_02011c54v	_Z19StopPlayersForPausev	stops every player in sPlayersStoppedOnPause at once; Sound::PauseMusic calls it
+main	0x02011c24	_Z13func_02011c24v	_Z21PauseMusicImmediatelyv	pauses music players 0 and 1 at once then StopPlayersForPause (connection-error path)
+main	0x02075258	data_02075258	sPlayersStoppedOnPause	the eleven sound-player numbers StopPlayersForPause stops
+main	0x02012194	func_02012194	Sound_KeepLoopingAtWithPitch	keeps a looping sound alive at a position with a track pitch, starting it when its id is gone (Sound.h)
+main	0x0201226c	func_0201226c	Sound_KeepLoopingAtScaled	keeps a looping sound alive at a position with a scaled volume, starting it when its id is gone (Sound.h)
+main	0x02012468	_Z13func_02012468iiiiiiis	_Z32Sound_KeepLoopingWithTrackParamsiiiiiiis	Sound_PlayIfNotActive then SetTrackParams on the registry entry
+main	0x0201251c	func_0201251c	Sound_PlayAtWithPitch	one-shot on the effect handle when in range, then volume, pan and pitch from the position and speed
+main	0x0201267c	func_0201267c	PlayBank3SoundAt	C-linkage Sound::Play(3, id, *pos) (Sound.h)
+main	0x0201277c	func_0201277c	Sound_PlayBank3_2D	C-linkage Sound::Play2D(3, id) (name from the N7 handoff)
+main	0x02012790	func_02012790	Sound_PlayBank2_2D	C-linkage Sound::Play2D(2, id) (Sound.h) (name from the N7 handoff)
+main	0x0209b4a4	data_0209b4a4	sSoundEffectHandle	the handle Player_PlaySoundEffect plays the one-shot wrappers on
+main	0x0209b4a8	data_0209b4a8	sHeapStateAfterBaseGroup	sound-heap state saved after group 0 loads and restored before another group loads
+main	0x0209baa0	data_0209baa0	gCaptureEffectBuffer	the 0x1000-byte buffer Sound.cpp hands CaptureEffect_Start
+main	0x0209cab4	data_0209cab4	gCourseStarBits	save block + 0x14, star bits per course (IsStarCollected, CollectStar)
+main	0x0209cad2	data_0209cad2	gCourseCoinRecords	save block + 0x32, coin record per course (GetCoinRecord, SetCoinRecordIfHigher)
+main	0x0209cae4	data_0209cae4	gMinigameSave	save block + 0x44, the MinigameSaveData
+main	0x02048e94	func_02048e94	SetPlayerLimitsForSurround	Sound_SetOutputEffect's case for capture kind 1 (surround); sets player 9 to 4 playable sequences
+main	0x02048e74	func_02048e74	SetPlayerLimitsForEcho	Sound_SetOutputEffect's case for capture kind 2 (echo); sets player 9 to 4 playable sequences
+main	0x02048e54	func_02048e54	SetPlayerLimitsForNoEffect	Sound_SetOutputEffect's default case (no capture effect); sets player 9 to 4 playable sequences
+main	0x020a4d44	data_020a4d44	sSoundLibraryInitialized	NNS_SndInit returns early once it is set

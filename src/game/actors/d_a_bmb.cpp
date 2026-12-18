@@ -80,7 +80,7 @@ int AngleDiff(int, int);
 /* local extern: no header declares these; each is spelled as its
    definition is (d_bg_actor.cpp, d_a_ply_methods.cpp, src/). */
 int Math_Function_0203b14c(int *out, int a1, int a2, int a3, int a4);
-/* Real definition: func_0201267c (arm9). The methods call through it so the
+/* Real definition: PlayBank3SoundAt (arm9). The methods call through it so the
    name stays unmangled. */
 
 extern signed char gCurrentSublevel;
@@ -933,7 +933,7 @@ void daBmb_c::CheckInteractions() {
 void daBmb_c::UpdateState() {
     if (mState < 2 && mAnmModel.file == (BCA_File *)gBmbWalkAnimFile.filePtr) {
         if (mAnmModel.WillHitFrame(0) != 0 || mAnmModel.WillHitFrame(0x10) != 0) {
-            func_0201267c(0x132, &mCamSpacePos);
+            PlayBank3SoundAt(0x132, &mCamSpacePos);
         }
     }
     switch (mState) {
@@ -978,7 +978,7 @@ void daBmb_c::Explode() {
         dActor_c::Spawn(0x120, 2, v, 0, mAreaId, -1);
         mCoinType = 0;
     }
-    func_0201267c(0x10c, &mCamSpacePos);
+    PlayBank3SoundAt(0x10c, &mCamSpacePos);
     v.y = mPos.y + 0x64000;
     Particle::System::NewSimple(kPtclBobOmbExplodeA, v.x, v.y, v.z);
     Particle::System::NewSimple(kPtclBobOmbExplodeB, v.x, v.y, v.z);

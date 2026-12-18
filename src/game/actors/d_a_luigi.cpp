@@ -18,7 +18,7 @@
  * - ExecuteMirror: direct mPos.x, mPos.z, mPos.y reads differ (size stays
  *   0x034). One pointer, x then z then y, stays.
  * - RequestAppearFade: Sound::Play2D(3, 0x179) differs (size stays 0x024,
- *   the relocation target is func_0201277c). That wrapper is Play2D(3, id).
+ *   the relocation target is Sound_PlayBank3_2D). That wrapper is Play2D(3, id).
  */
 #include "daLuigi_c.h"
 #include "SharedFilePtr.h"
@@ -77,7 +77,7 @@ extern dCamera_c *gCamera;
 /* local extern: arm9/ov002 C helpers with no shared header yet. */
 extern "C" {
 /* Sound::Play2D(3, id). The ROM calls this wrapper, not Play2D. */
-unsigned int func_0201277c(unsigned int soundID);
+unsigned int Sound_PlayBank3_2D(unsigned int soundID);
 
 /* Depth from mModelOffsetY, mPos.y, mSinkDepth and mGroundY; radius from that,
  * mIsBalloon, mIsMega and mScale.y. The definition takes char *. */
@@ -235,7 +235,7 @@ int daLuigi_c::ExecuteMirror(daPly_c *player) {
 
 void daLuigi_c::RequestAppearFade() {
     data_ov055_02111b68 = kReqFade;
-    func_0201277c(kAppearSound);
+    Sound_PlayBank3_2D(kAppearSound);
 }
 
 /* This file defines the record. The compiler copies the two

@@ -154,7 +154,7 @@ void daDsnBase_c::StateSlam() {
     quakePos.y = mPos.y;
     quakePos.z = mPos.z;
     Earthquake(quakePos, 0x7d0000);
-    func_0201267c(0xc7, &mCamSpacePos);
+    PlayBank3SoundAt(0xc7, &mCamSpacePos);
 }
 
 /* State 1, the hover. Spends the timer state 0 rolled, then drops to

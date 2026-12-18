@@ -4652,7 +4652,7 @@ void KuppaScript::Process() {
             } else if (command == KS_SOUND) {
                 Sound::Play2D(1, ReadUnalignedInt(s + 6));
             } else if (command == KS_SOUND_2) {
-                func_02012790(ReadUnalignedInt(s + 6));
+                Sound_PlayBank2_2D(ReadUnalignedInt(s + 6));
             } else if (command == KS_MESSAGE) {
                 if (first == frame) {
                     /* Message 0xd has a variant, 0x16, for a save that has

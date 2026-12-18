@@ -1,7 +1,7 @@
 //cpp
 /* leftovers:
  * - GetFloorResult and GetWallResult are not on the header.
- * - func_0201267c is Sound::Play(3, id, pos).
+ * - PlayBank3SoundAt is Sound::Play(3, id, pos).
  * - data_ov018_* handles are constructed by the sinit. g_profile is
  *   not this TU.
  * - CheckFollow keeps the (int) actorID compare. UpdateModelAndShadow
@@ -212,7 +212,7 @@ int daPgMthr_c::StateStandUpdate() {
     if (mGaveStar == 0 && mHoldingBaby == 0) {
         unsigned int frame = ((unsigned int)mAnmModel.currFrame << 4) >> 16;
         if (frame == 0x10 || frame == 0x25)
-            func_0201267c(0xdf, &mCamSpacePos);
+            PlayBank3SoundAt(0xdf, &mCamSpacePos);
     }
     return 1;
 }
@@ -248,7 +248,7 @@ int daPgMthr_c::StateTalkUpdate() {
                 mouth.y = gScratchMtx.t.y;
                 mouth.z = gScratchMtx.t.z;
                 if (mPlayer->ShowMessage(*this, mMessageId, &mouth, 0, 0)) {
-                    func_0201267c(0xdf, &mCamSpacePos);
+                    PlayBank3SoundAt(0xdf, &mCamSpacePos);
                     mTalkStep++;
                 }
             }
@@ -277,7 +277,7 @@ int daPgMthr_c::StateTalkUpdate() {
     if (mGaveStar == 0 && mHoldingBaby == 0) {
         unsigned frame = ((unsigned)mAnmModel.currFrame << 4) >> 0x10;
         if (frame == 0x10 || frame == 0x25)
-            func_0201267c(0xdf, &mCamSpacePos);
+            PlayBank3SoundAt(0xdf, &mCamSpacePos);
     }
     return 1;
 }
@@ -301,7 +301,7 @@ int daPgMthr_c::StateFollowUpdate() {
     TurnHeadToward((char *)mPlayer);
     unsigned int frame = ((unsigned int)mAnmModel.currFrame << 4) >> 0x10;
     if (frame == 9 || frame == 0x15)
-        func_0201267c(0xde, &mCamSpacePos);
+        PlayBank3SoundAt(0xde, &mCamSpacePos);
     int holding;
     if (mPlayer->param1 == CHAR_YOSHI)
         holding = (mPlayer->mObjInMouth != 0);

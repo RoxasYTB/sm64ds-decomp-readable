@@ -1297,10 +1297,10 @@ void dMgCardObj_c::Update()
                 if (touchDeltaY >= 0x31)
                     return;
                 if (state == 2) {
-                    func_02012790(0x14f);
+                    Sound_PlayBank2_2D(0x14f);
                     mState = 3;
                 } else {
-                    func_02012790(0x150);
+                    Sound_PlayBank2_2D(0x150);
                     mState = 2;
                 }
             }

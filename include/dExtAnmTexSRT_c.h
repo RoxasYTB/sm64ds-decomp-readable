@@ -15,7 +15,7 @@
  *
  * Prepare's ROM body is a 0xc long-call veneer (ldr ip, [pc]; bx ip;
  * .word BTA_BindToModel) -- no argument shuffling, so the real body's
- * signature IS the call surface. The matched func_02046b64.c takes TWO
+ * signature IS the call surface. The matched BTA_BindToModel.c takes TWO
  * arguments and no this: the BMD's texture-name table and the BTA
  * object whose name entries it resolves against it. Every matched
  * caller (daTor_c, daWater_Tatumaki_c, the ov006 users, daObjMcWater_c) passes

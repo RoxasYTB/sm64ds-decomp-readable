@@ -42,10 +42,10 @@ struct FileSaveData {
     u32 minigameRabbits;
     /* 0x010 -- one bit per course whose cannon is open (OpenCannon). */
     u32 cannonFlags;
-    /* 0x014 -- star bits, one byte per course (data_0209cab4 in the live
+    /* 0x014 -- star bits, one byte per course (gCourseStarBits in the live
        block). */
     u8 stars[30];
-    /* 0x032 -- coin records, one byte per main course (data_0209cad2). */
+    /* 0x032 -- coin records, one byte per main course (gCourseCoinRecords). */
     u8 coinRecords[15];
     u8 mCharacter; /* 0x041 -- current character */
     /* 0x042 -- the active player's controller mode: SetDefaultValues clears

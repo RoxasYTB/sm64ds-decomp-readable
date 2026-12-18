@@ -176,7 +176,7 @@ extern "C" int GetGameLanguage(void);
 extern "C" void DrawOamSprite(OamAttr *attr, int x, int y, Matrix2x2 *mtx);
 extern "C" void RenderOamMainScreen(OamAttr *a0, int a1, int a2, int a3, int a4);
 int ScreenXToPan(int a);
-int func_02012468(int a, int b, int c, int d, int e, int f, int g, short h);
+int Sound_KeepLoopingWithTrackParams(int a, int b, int c, int d, int e, int f, int g, short h);
 
 /* The three models, mTexAnim and mUnusedVec are all built before the
    empty body, in declaration order. */
@@ -374,7 +374,7 @@ void dScMgTrampoline2_c::StateIntro() {
         Mg_DrawLine(old9c, old9e, mTouch.x, mTouch.y, 2, 0xc);
 
         mDragSoundHandle =
-            func_02012468(mDragSoundHandle, 2, 0x1b0, 2, 0, ScreenXToPan(mixRaw), 0, 0);
+            Sound_KeepLoopingWithTrackParams(mDragSoundHandle, 2, 0x1b0, 2, 0, ScreenXToPan(mixRaw), 0, 0);
     }
 }
 
@@ -533,7 +533,7 @@ void dScMgTrampoline2_c::UpdateTouchInput() {
         mTouch.x = gTouchInfo[i].x;
         mTouch.y = gTouchInfo[i].y;
         mDragSoundHandle =
-            func_02012468(mDragSoundHandle, 2, 0x1b0, 2, 0, ScreenXToPan(mTouch.x << 12), 0, 0);
+            Sound_KeepLoopingWithTrackParams(mDragSoundHandle, 2, 0x1b0, 2, 0, ScreenXToPan(mTouch.x << 12), 0, 0);
     } else {
         b = (gTouchInfo[i].held == 0 && gTouchInfo[i].edge != 0);
         if (b != 0) {
@@ -846,7 +846,7 @@ int dScMgTrampoline2_c::OnGraphCallback0() {
     if (mTouchReleased != 0) {
         s16 a = PointX(&mTouchStart);
         if ((a < 0x18 && mTouch.x < 0x18) || (a > 0xe8 && mTouch.x > 0xe8)) {
-            func_02012790(0xe);
+            Sound_PlayBank2_2D(0xe);
         } else {
             buf[1] = mTouchStart.x;
             buf[2] = mTouchStart.y;
@@ -855,7 +855,7 @@ int dScMgTrampoline2_c::OnGraphCallback0() {
             if (TrmpLine::Create(&buf[1], &buf[3])) {
                 PlayBank2AtScreenX(0x1af, (mTouchStart.x + mTouch.x) << 11);
             } else {
-                func_02012790(0xe);
+                Sound_PlayBank2_2D(0xe);
             }
         }
         {

@@ -179,7 +179,7 @@ void daKlr_c::StateFly() {
         ApproachLinear(this->mPrevAngle.y, this->HorzAngleToCPlayer(), 0x200);
     this->mAngle.y = this->mPrevAngle.y;
     if (this->mStateTimer == 50) {
-        func_0201267c(0xd4, &this->mCamSpacePos);
+        PlayBank3SoundAt(0xd4, &this->mCamSpacePos);
         this->mCylClsn.flags &= ~1;
     }
     {

@@ -8,7 +8,7 @@
  * the record drives. dExtAnmTexSRT_c (src/engine/model/d_ext_model.cpp) calls
  * it with the model's ModelComponents, its BTA_File and the integer frame.
  *
- * The 0x30-byte runtime material (MaterialState here, as in func_02046bbc.c;
+ * The 0x30-byte runtime material (MaterialState here, as in BTP_ApplyFrame.c;
  * dExtModel_c.h types ModelComponents::materials as BMD_Material, but its
  * builder in Model4.cpp lays it out differently) holds the texture SRT words
  * at 0x08..0x18. */

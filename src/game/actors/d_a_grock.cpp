@@ -174,7 +174,7 @@ void daGrock_c::HandleMeshCollision() {
                 mSpeed.y = -mSpeed.y * 6 / 10;
             pos.y += 0x3c000;
             Particle::System::NewSimple(kPtclBigSteelieBounce, pos.x, pos.y, pos.z);
-            func_0201267c(0x48, &mCamSpacePos);
+            PlayBank3SoundAt(0x48, &mCamSpacePos);
         } else {
             mDustParticleID = Particle::System::New(mDustParticleID, kPtclBigSteelieRollDust, pos.x,
                                                     pos.y, pos.z, 0, 0);

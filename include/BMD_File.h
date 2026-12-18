@@ -129,7 +129,7 @@ struct BMD_File {
        BMD_GetTransformBufferSize sizes transforms as numBones + this, and ModelComponents_UpdateWeightedMatrices
        blends each one from bone matrices. Also guards the block below. */
     u32 numWeightedMatrices;
-    /* 0x34 - the four-pointer skinning block ModelComponents_UpdateWeightedMatrices/func_02044e50
+    /* 0x34 - the four-pointer skinning block ModelComponents_UpdateWeightedMatrices/ModelComponents_BlendWeightedMatrix
        read (struct Sub in ModelComponents.cpp); all four fixed up on load */
     void *skin;
 #ifdef __cplusplus

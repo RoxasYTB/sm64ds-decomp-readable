@@ -71,7 +71,7 @@ enum {
     HIT_DAMAGE = 0x66ff0          /* every hit kind that defeats the plant */
 };
 
-/* Sound ids for func_0201267c / func_02012694 (bank-3 veneers that play an
+/* Sound ids for PlayBank3SoundAt / func_02012694 (bank-3 veneers that play an
    id at the actor's camera-space position) and Sound::PlayBank0. Named by
    where they are played; the sounds themselves are not identified. */
 enum {
@@ -374,7 +374,7 @@ void daFPkn_c::StateGrow()
     if (ApproachLinear(mScale, mMaxScale, mScaleRate) != 0) {
         if (mAnmModel.WillHitFrame(0x10) || mAnmModel.WillHitFrame(0x20) ||
             mAnmModel.WillHitFrame(0x34) || mAnmModel.WillHitFrame(0x4b)) {
-            func_0201267c(SND_GROW_BITE, &mCamSpacePos);
+            PlayBank3SoundAt(SND_GROW_BITE, &mCamSpacePos);
         }
 
         targetAngle = mAngle.y;
@@ -417,9 +417,9 @@ void daFPkn_c::StateSpit()
         if (mAnmModel.Finished() != 0) {
             cmp = (actorID == ACTOR_FIREPAKUN_S);
             if (cmp != 0)
-                func_0201267c(SND_SPIT_END_S, &mCamSpacePos);
+                PlayBank3SoundAt(SND_SPIT_END_S, &mCamSpacePos);
             else
-                func_0201267c(SND_SPIT_END, &mCamSpacePos);
+                PlayBank3SoundAt(SND_SPIT_END, &mCamSpacePos);
             mState = STATE_WAIT;
             mAnmModel.SetAnim((BCA_File *)gPakkunFireEdAnimationFile.filePtr, 0, 0x1000, 0);
         } else if (mStateTimer < 58) {
@@ -433,9 +433,9 @@ void daFPkn_c::StateSpit()
         if (mAnmModel.WillHitFrame(0x3a) != 0) {
             cmp = (actorID == ACTOR_FIREPAKUN_S);
             if (cmp != 0)
-                func_0201267c(SND_FIREBALL_S, &mCamSpacePos);
+                PlayBank3SoundAt(SND_FIREBALL_S, &mCamSpacePos);
             else
-                func_0201267c(SND_FIREBALL, &mCamSpacePos);
+                PlayBank3SoundAt(SND_FIREBALL, &mCamSpacePos);
 
             pos.x = mPos.x;
             pos.y = mPos.y;
@@ -551,9 +551,9 @@ void daFPkn_c::StateWait()
     }
     cmp = actorID == ACTOR_FIREPAKUN_S;
     if (cmp != false)
-        func_0201267c(SND_EMERGE_S, &mCamSpacePos);
+        PlayBank3SoundAt(SND_EMERGE_S, &mCamSpacePos);
     else
-        func_0201267c(SND_EMERGE, &mCamSpacePos);
+        PlayBank3SoundAt(SND_EMERGE, &mCamSpacePos);
     cmp = 1;
     mEmerged = 1;
     if (actorID != ACTOR_FIREPAKUN)

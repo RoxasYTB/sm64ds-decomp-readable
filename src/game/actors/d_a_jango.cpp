@@ -127,7 +127,7 @@ enum { SPAWN_ITEM_SILVER_STAR = 2 };
 enum { CARRIES_NO_STAR = 0, CARRIES_STAR = 1 };
 
 /* Sound ids, named by where they are played (the sounds themselves are not
-   identified): func_02012790(id) plays an id without a position, func_02012694(id,
+   identified): Sound_PlayBank2_2D(id) plays an id without a position, func_02012694(id,
    &camSpacePos) plays it at the actor's camera-space position. */
 enum {
     SND_HELD_RELEASED = 0xa,      /* the held actor was let go */
@@ -343,13 +343,13 @@ int daJango_c::Behavior()
                 p->mPos.z = mHeldPos.z;
             } else {
                 mHeldActorID = 0;
-                ((void (*)(int, int))func_02012790)(SND_HELD_RELEASED, 0);
+                ((void (*)(int, int))Sound_PlayBank2_2D)(SND_HELD_RELEASED, 0);
                 mTimer = 30;
                 ChangeState(sCircleState);
             }
         } else {
             mHeldActorID = 0;
-            ((void (*)(int, int))func_02012790)(SND_HELD_RELEASED, 0);
+            ((void (*)(int, int))Sound_PlayBank2_2D)(SND_HELD_RELEASED, 0);
             mTimer = 30;
             ChangeState(sCircleState);
         }
@@ -880,7 +880,7 @@ int daJango_c::EnterHurtState() {
                 mCarriedItem = CARRIES_NO_STAR;
             }
         } else {
-            func_02012790(SND_HELD_RELEASED);
+            Sound_PlayBank2_2D(SND_HELD_RELEASED);
         }
         mStateParam = 0;
         mHeldActorID = 0;

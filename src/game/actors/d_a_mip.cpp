@@ -215,18 +215,18 @@ int daMip_c::StateSaveTalkMain()
     switch (state) {
     case 0:
         if (player->ShowMessage(*this, 0x148, &vec, 0, 0)) {
-            func_02012790(0xa);
+            Sound_PlayBank2_2D(0xa);
             mActionStep++;
         }
         break;
     case 1:
         if (gMsgBoxOpen == 0) {
             if (gb == 1) {
-                func_02012790(0x5e);
+                Sound_PlayBank2_2D(0x5e);
                 Message::DisplaySaving(0x295);
                 mActionStep++;
             } else if (gb == 2) {
-                func_02012790(0x98);
+                Sound_PlayBank2_2D(0x98);
                 player->mStateFlags &= ~0x800;
                 Message::EndTalk();
                 SetState(&sReleasedState);
@@ -514,7 +514,7 @@ int daMip_c::StateCaughtMain()
             if (spawned != 0)
                 ((daObj_Mip_Key_c *)spawned)->unk_190 = uniqueID;
         }
-        func_02012790(0xa);
+        Sound_PlayBank2_2D(0xa);
         mTalkState = 0;
         mTalkingPlayer = 0;
         SetState(&sReleasedState);
@@ -536,7 +536,7 @@ int daMip_c::StateCaughtMain()
                 if (spawned != 0)
                     ((daObj_Mip_Key_c *)spawned)->unk_190 = uniqueID;
             }
-            func_02012790(0xa);
+            Sound_PlayBank2_2D(0xa);
             mTalkState = 0;
             pl->mStateFlags |= 0x800;
         }

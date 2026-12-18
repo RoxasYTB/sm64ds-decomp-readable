@@ -314,7 +314,7 @@ void daPkn_c::StateBite()
 
     if (mAnmModel.WillHitFrame(0x10) || mAnmModel.WillHitFrame(0x20) ||
         mAnmModel.WillHitFrame(0x34) || mAnmModel.WillHitFrame(0x4b)) {
-        func_0201267c(0xc0, &mCamSpacePos);
+        PlayBank3SoundAt(0xc0, &mCamSpacePos);
     }
 
     ApproachLinear(mPrevAngle.y, mTargetAngleY, 0x800);
@@ -746,7 +746,7 @@ void daPkn_c::EnterLunge(int frame)
 /* Kills the plant: death animation and state 5. */
 void daPkn_c::Die()
 {
-    func_0201267c(0xc1, &mCamSpacePos);
+    PlayBank3SoundAt(0xc1, &mCamSpacePos);
     mState = 5;
     mAnmModel.SetAnim((BCA_File *)gPakkunDeadAnimationFile.filePtr, 0x40000000, 0x1000, 0);
 }

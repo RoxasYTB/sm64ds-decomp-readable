@@ -8,7 +8,7 @@
  *
  * SCOPE: UndoStarted above Render stays out (a different object, PURE-C).
  * SampleBoneTree is the bone-tree walk UpdateBones forwards to. Next above is
- * func_0204547c.c, a dExtSimpleModel_c leftover, and it stays out.
+ * BCA_SampleBone.cpp, a dExtSimpleModel_c leftover, and it stays out.
  *
  * mwccarm emits .text in reverse source order here, so definitions run from
  * the highest address (SampleBoneTree) down to the lowest (Render).

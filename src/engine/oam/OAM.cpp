@@ -23,7 +23,7 @@
  *
  * deslop leftovers:
  * - GetObjWidth/GetObjHeight read single bytes out of the stride-4
- *   slots in sObjWidths/data_020755ac, and the double cast is
+ *   slots in sObjWidths/sObjHeights, and the double cast is
  *   load-bearing.
  */
 

@@ -2655,7 +2655,7 @@ int daDemo_c::FlyFromCamera(void *src, int first, int last) {
             this->mPos.y -= 0x96000;
         }
         if (first != sLastCameraFlightSoundFrame) {
-            func_0201267c(0x6a, &this->mCamSpacePos);
+            PlayBank3SoundAt(0x6a, &this->mCamSpacePos);
             sLastCameraFlightSoundFrame = first;
         }
     }
@@ -2827,12 +2827,12 @@ int daDemo_c::UpdateSpin() {
 int daDemo_c::UpdateRiseOrSink(unsigned char *flag, int val) {
     if (*flag != 0) {
         if (val == gKuppaScriptFrame)
-            func_02012790(0x17);
+            Sound_PlayBank2_2D(0x17);
         ApproachLinear(this->mPos.y, 0xfa000, 0xa000);
         this->mOpacity = 0x1f;
     } else {
         if (val == gKuppaScriptFrame)
-            func_02012790(0x16);
+            Sound_PlayBank2_2D(0x16);
         if (ApproachLinear(this->mPos.y, 0x32000, 0x5000) != 0)
             this->mOpacity = 0;
     }

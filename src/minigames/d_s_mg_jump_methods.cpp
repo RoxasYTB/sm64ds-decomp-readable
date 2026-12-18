@@ -190,7 +190,7 @@ int dScMgJump_c::CanEndState(int sel)
             if (ApproachLinear2(mStateTimer, 0, 1) != 0) {
                 if (sJump3DMariosLeft < 3) {
                     Jump3D_RestoreCount();
-                    func_02012790(0x26);
+                    Sound_PlayBank2_2D(0x26);
                     mStateTimer = 60;
                     return 0;
                 }

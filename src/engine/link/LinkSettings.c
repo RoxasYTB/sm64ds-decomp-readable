@@ -73,7 +73,7 @@ u8 GetParentCourseIndex(void) {
 }
 
 /* The parent only: post the course index. dScEntry_c::UpdateCourseSelect
-   posts the chosen course (gEntrySelectedCharacter); the other consoles copy
+   posts the chosen course (gVsCourseIndex); the other consoles copy
    GetParentCourseIndex into it. */
 void SetParentCourseIndex(u32 course) {
     int v;

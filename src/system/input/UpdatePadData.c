@@ -20,7 +20,7 @@ void UpdatePadData(void) {
             keys &= ~0x30;
         if ((keys & 0xc0) == 0xc0)
             keys &= ~0xc0;
-        /* L+R+START+SELECT: the soft reset combo (func_0202345c.cpp). */
+        /* L+R+START+SELECT: the soft reset combo (SoftReset.cpp). */
         if (keys == 0x30c)
             gSoftResetComboPressed = 1;
         old = gPreviousKeys[i];

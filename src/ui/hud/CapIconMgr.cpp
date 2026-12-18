@@ -377,7 +377,7 @@ void CapIconMgr_Commit(int character, unsigned iconKind, dCapIcon_c *icon) {
         if (func_02029600((int)icon->mOwner) == 0)
             return;
         gShowTouchScreenArrows = 1;
-        func_02012790(0x24);
+        Sound_PlayBank2_2D(0x24);
         icon->mFlashFrames = 60;
         gCapIconFlashTimer = icon->mFlashFrames;
         return;

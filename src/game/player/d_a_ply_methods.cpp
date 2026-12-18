@@ -1926,7 +1926,7 @@ void daPly_c::InitMega() {
     mScaleAnimStep = 0;
     if (mIsMega == 0) {
         this->SetNoControlState(0xd, -1, 0);
-        func_02012790(0x2e);
+        Sound_PlayBank2_2D(0x2e);
     }
     mIsMega = 1;
     mMegaTimer = 600;
@@ -1974,8 +1974,8 @@ void daPly_c::SetNewHatCharacter(unsigned int p1, unsigned int p2, bool p3) {
       this->ChangeState(data_ov002_0211013c);
   }
   if (p3 == 0) {
-    if (p1 != mCharacter) func_02012790(0xb);
-    else func_02012790(0xc);
+    if (p1 != mCharacter) Sound_PlayBank2_2D(0xb);
+    else Sound_PlayBank2_2D(0xc);
   }
   param1 = mHatCharacter;
   func_ov002_020e6350();
@@ -2686,7 +2686,7 @@ void daPly_c::PlaySlideSoundAndDust() {
     else
         Particle::RunningSlidingDustAt(this->mPos.x, this->mPos.y, this->mPos.z);
 
-    mLoopingSoundHandle = func_0201226c(mLoopingSoundHandle, 0, mGroundSoundType + 0xe2,
+    mLoopingSoundHandle = Sound_KeepLoopingAtScaled(mLoopingSoundHandle, 0, mGroundSoundType + 0xe2,
                                         &mCamSpacePos, this->mHorzSpeed, 0);
 }
 
@@ -4812,7 +4812,7 @@ int daPly_c::TryStartLevelEntryEvent() {
     case 35:
         if (gCurrentEntranceId == 0) {
             r4val = 11;
-            func_02012790(0x18);
+            Sound_PlayBank2_2D(0x18);
         }
         break;
     case 31:
@@ -6049,7 +6049,7 @@ int daPly_c::St_Teleport_Main() {
                 this->ChangeState(data_ov002_0211013c);
             gShowTouchScreenArrows = 1;
             mTeleportTimer = 60;
-            func_02012790(0x24);
+            Sound_PlayBank2_2D(0x24);
         }
         break;
     }
@@ -6506,9 +6506,9 @@ int daPly_c::St_LevelEnter_Init() {
         mVertAccel = 0;
         mStateWork = 5;
         if (gCurrentSublevel == 0x18)
-            func_02012790(0x16);
+            Sound_PlayBank2_2D(0x16);
         else if (gCurrentSublevel == 0x19)
-            func_02012790(0x17);
+            Sound_PlayBank2_2D(0x17);
         break;
     }
     case 2:
@@ -6532,10 +6532,10 @@ int daPly_c::St_LevelEnter_Init() {
         u8 c2 = gCurrentEntranceId;
         if (gCurrentSublevel == 2) {
             if (c2 == 0 || (c2 == 0xe && gPrevReturnState != 1)) {
-                func_02012790(0x1d);
+                Sound_PlayBank2_2D(0x1d);
             }
         } else if (gCurrentSublevel == 1 && (c2 == 6 || c2 == 7 || (u32)(c2 - 9) <= 1)) {
-            func_02012790(0x1d);
+            Sound_PlayBank2_2D(0x1d);
         }
     }
 
@@ -6669,7 +6669,7 @@ void daPly_c::StartNoControlCamera() {
     mIsBodyClsnEnabled = 0;
     Sound::PlayCharVoice(mCharacter, 0x1c, mCamSpacePos);
     if (mStatePhase != 0) return;
-    func_02012790(0x2d);
+    Sound_PlayBank2_2D(0x2d);
 }
 
 int daPly_c::St_NoControl_Cleanup() {
@@ -6990,7 +6990,7 @@ int daPly_c::UpdateUnlockStarDoor() {
         dExtAnmModel_c *model = mModels.mBodyModels[id];
         dExtFrameCtrl_c *a = &static_cast<dExtFrameCtrl_c &>(*model);
         if (a->WillHitFrame(0x40))
-            func_02012790(0x3a);
+            Sound_PlayBank2_2D(0x3a);
     }
     if (FinishedAnim() != 0) {
         /* First entry constructs it: guard, three stores, ~Vector3() registration. */
@@ -7942,7 +7942,7 @@ void daPly_c::UpdateCameraMode() {
                 }
             }
             if (old == 0) {
-                func_02012790(0xe);
+                Sound_PlayBank2_2D(0xe);
                 mUseFarCamera = old;
                 break;
             }
@@ -8032,7 +8032,7 @@ int daPly_c::func_ov002_020cac60() {
             LoadLevel(0x1f, 0, 1, 0, 0xe);
             dScene_c::SetAndStopColorFader();
             gSceneColorFader.color = 0x7fff;
-            func_02012790(0x1e);
+            Sound_PlayBank2_2D(0x1e);
             return 1;
         }
     }
@@ -8223,7 +8223,7 @@ int daPly_c::func_ov002_020cb400() {
     int code = 0x107;
     if (mClimbClsn->flags & 0x1000000)
         code = 0x105;
-    int r = func_02012194(mLoopingSoundHandle, 0, code, 3, v, &mCamSpacePos, 0);
+    int r = Sound_KeepLoopingAtWithPitch(mLoopingSoundHandle, 0, code, 3, v, &mCamSpacePos, 0);
     mLoopingSoundHandle = r;
     return r;
 }
@@ -9000,7 +9000,7 @@ int daPly_c::St_MetalWaterGround_Main() {
                 0 ||
             mModels.mBodyModels[this->GetBodyModelID((unsigned char)param1, 0)]->WillHitFrame(
                 0x13) != 0) {
-            func_0201251c(0, 0xaa, &mCamSpacePos, mHorzSpeed);
+            Sound_PlayAtWithPitch(0, 0xaa, &mCamSpacePos, mHorzSpeed);
         }
     }
     AdvanceAnims();
@@ -10692,7 +10692,7 @@ int daPly_c::St_WallSlide_Main() {
         } else {
             Particle::RunningSlidingDustAt(mPos.x, mPos.y, mPos.z);
         }
-        mLoopingSoundHandle = func_0201226c(mLoopingSoundHandle, 0, mGroundSoundType + 0xe2,
+        mLoopingSoundHandle = Sound_KeepLoopingAtScaled(mLoopingSoundHandle, 0, mGroundSoundType + 0xe2,
                                             &mCamSpacePos, mHorzSpeed, 0);
         if ((data_0209f498[gActivePlayerSlot].pressed) & 2) {
             if (mStateTimer) {
@@ -11239,7 +11239,7 @@ void daPly_c::func_ov002_020d1f78(u32 param) {
         return;
     }
 
-    func_0201251c(0, mGroundSoundType + 0x20, &mCamSpacePos, mHorzSpeed);
+    Sound_PlayAtWithPitch(0, mGroundSoundType + 0x20, &mCamSpacePos, mHorzSpeed);
 
     state = mGroundSoundType;
     target = -1;
@@ -11819,7 +11819,7 @@ int daPly_c::St_TurnAround_Main() {
         }
     } else {
         SpawnGroundDust();
-        mLoopingSoundHandle = func_0201226c(mLoopingSoundHandle, 0, mGroundSoundType + 0xe2,
+        mLoopingSoundHandle = Sound_KeepLoopingAtScaled(mLoopingSoundHandle, 0, mGroundSoundType + 0xe2,
                                             &mCamSpacePos, mHorzSpeed, 0);
     }
 
@@ -11908,7 +11908,7 @@ int daPly_c::St_Walk_Main() {
 
     if (mIsBraking != 0) {
         if (!this->IsAnim(0x37)) {
-            int result = func_0201226c(mLoopingSoundHandle, 0, mGroundSoundType + 0xe2,
+            int result = Sound_KeepLoopingAtScaled(mLoopingSoundHandle, 0, mGroundSoundType + 0xe2,
                                        &mCamSpacePos, mHorzSpeed, 0);
             mLoopingSoundHandle = result;
         }
@@ -12393,9 +12393,9 @@ void daPly_c::PlayLandingEffects() {
         }
     } else {
         if (mIsMetal == 0) {
-            func_0201251c(0, mGroundSoundType + 0x20, &mCamSpacePos, mHorzSpeed);
+            Sound_PlayAtWithPitch(0, mGroundSoundType + 0x20, &mCamSpacePos, mHorzSpeed);
         } else {
-            func_0201251c(0, 0xaa, &mCamSpacePos, mHorzSpeed);
+            Sound_PlayAtWithPitch(0, 0xaa, &mCamSpacePos, mHorzSpeed);
         }
     }
     if (gSubSoundID == 0x2e)
@@ -16195,7 +16195,7 @@ int daPly_c::St_ButtSlide_Main() {
                 this->ChangeState(data_ov002_0211019c);
                 return 1;
             }
-            mLoopingSoundHandle = func_0201226c(mLoopingSoundHandle, 0, mGroundSoundType + 0xe2,
+            mLoopingSoundHandle = Sound_KeepLoopingAtScaled(mLoopingSoundHandle, 0, mGroundSoundType + 0xe2,
                                                 &mCamSpacePos, mHorzSpeed, 0);
         } else {
             mStateStep = 0;
@@ -17795,7 +17795,7 @@ int daPly_c::St_Fly_Main() {
         if (r1 >= 0x100) {
             r1 = 0x100;
         }
-        mLoopingSoundHandle = func_02012194(mLoopingSoundHandle, 0, 0x104, 3, r1, &mCamSpacePos, 0);
+        mLoopingSoundHandle = Sound_KeepLoopingAtWithPitch(mLoopingSoundHandle, 0, 0x104, 3, r1, &mCamSpacePos, 0);
     }
     AdvanceAnims();
     return 1;
@@ -18141,9 +18141,9 @@ void daPly_c::func_ov002_020e0f38(int a) {
     if (a != 0)
         LandingDust(true);
     if (a != 2)
-        func_0201267c(0x6c, &mCamSpacePos);
+        PlayBank3SoundAt(0x6c, &mCamSpacePos);
     else
-        func_0201267c(0x6d, &mCamSpacePos);
+        PlayBank3SoundAt(0x6d, &mCamSpacePos);
 }
 
 int daPly_c::St_CrazedCrate_Init() {

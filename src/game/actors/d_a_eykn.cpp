@@ -7,7 +7,7 @@
  *
  * deslop leftovers:
  * - daPly_c::Hurt stays a scalar extern; daPly_c.h does not declare it.
- * - func_0201267c is the bank-3 veneer around Sound::Play. Sound::Play(3,
+ * - PlayBank3SoundAt is the bank-3 veneer around Sound::Play. Sound::Play(3,
  *   id, Vector3 &) is +4 a call: St_Die_Init 0xd4->0xd8, St_Attack_Main
  *   0x314->0x318, St_Die_Main (two calls) 0x3dc->0x3e4. &mCamSpacePos
  *   does not bind to Vector3 &.
@@ -322,7 +322,7 @@ int daEykn_c::St_Die_Main()
     mAngle.y = (mAngle.y + mHorzSpeed);
     mDeathSpinAngle += mHorzSpeed;
     if (mDeathSpinAngle / 131070 != 0) {
-        func_0201267c(0x119, &mCamSpacePos);
+        PlayBank3SoundAt(0x119, &mCamSpacePos);
     }
     mDeathSpinAngle %= 131070;
 
@@ -403,7 +403,7 @@ int daEykn_c::St_Die_Main()
                 Particle::System::NewSimple(kPtclTriplePoofC, mPos.x, mPos.y, mPos.z);
             }
         }
-        func_0201267c(0xc4, &mCamSpacePos);
+        PlayBank3SoundAt(0xc4, &mCamSpacePos);
         if (gCurrentSublevel == 0x2e) {
             KillAndTrackInDeathTable();
         } else {
@@ -431,7 +431,7 @@ int daEykn_c::St_Die_Init()
     mSubState = 0;
     mSubTimer = kCircleFrames;
     mWobblePhase = 0;
-    func_0201267c(0x119, &mCamSpacePos);
+    PlayBank3SoundAt(0x119, &mCamSpacePos);
     mFlags &= ~1;
     mStateID = 2;
     mWobbleAmp = 0x500;
@@ -532,7 +532,7 @@ int daEykn_c::St_Attack_Main()
             else
                 param = 0;
             Spawn(kMrIBeam, param, pos, &rot, mAreaId, -1);
-            func_0201267c(0x165, &mCamSpacePos);
+            PlayBank3SoundAt(0x165, &mCamSpacePos);
             mCircleTimer = kCircleFrames;
             unk_212 = 0xf0;
             mShotTimer = 83;

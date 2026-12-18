@@ -28,7 +28,7 @@ u8 Watchdog_SetSuspended(WatchdogAlarm *self, int suspended) {
 /* File-scope watchdog. mwcc emits __sinit_Watchdog_SetSuspended.cpp: the
    constructor calls Watchdog_Construct, then registers the destructor.
    ~WatchdogAlarm is not defined here. It is aliased onto Watchdog_Destruct,
-   which stays in func_0201aaec.cpp. The registration node is the 12 bytes
+   which stays in Watchdog_Destruct.cpp. The registration node is the 12 bytes
    at data_0209d528. The main loop's 32-entry ring gHeldKeysHistory sits
    between that node and the alarm, so this TU's one .bss run owns it
    too. The alarm is 0x44 bytes; 0x0209d5b8 is the next symbol. */
