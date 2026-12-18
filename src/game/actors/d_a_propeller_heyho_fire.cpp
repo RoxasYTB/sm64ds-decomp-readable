@@ -18,10 +18,6 @@
  * motion and launches upward (mSpeed.y 0x1e000, mVertAccel -0x4000). Each burst
  * plays sound 0x166 through func_02012694, which tail-calls
  * Sound::Play(3, id, pos).
- *
- * defer_codegen off keeps this file in ROM order. .text
- * 0x020feabc..0x020ff014, 13 functions. The out-of-line destructor is
- * the key function.
  */
 #pragma defer_codegen off
 
@@ -37,13 +33,13 @@
 struct BMD_File;
 
 /* Was spelled `func_0211d610`, a name no symbols.txt defines. ov002's relocs
-   record both loads (0x020fee10, 0x020fefc0) as `overlays(65,75)`; ov065's
+   record both loads as `overlays(65,75)`; ov065's
    row there is the one unambiguous `kind:bss`, and CleanupResources already
    named it. It is the fireball's shared model file. */
-extern ModelFile data_ov065_0211d610;
+extern ModelFile gYureiMuchoBallModelFile;
 /* The one state. InitState0 then State0. The initializer copies the two
-   member pointers into data_ov002_02111190, which InitResources installs. */
-extern daPropeller_Heyho_Fire_c::State data_ov002_02111190;
+   member pointers into sPropellerHeyhoFireState, which InitResources installs. */
+extern daPropeller_Heyho_Fire_c::State sPropellerHeyhoFireState;
 
 /* local extern: no shared header declares these. */
 void func_02012694(unsigned int a, const Vector3 *v);
@@ -146,7 +142,7 @@ void daPropeller_Heyho_Fire_c::UpdateModelMatrix() {
 
 /* Releases the shared file InitResources claimed. */
 int daPropeller_Heyho_Fire_c::CleanupResources() {
-    data_ov065_0211d610.Release();
+    gYureiMuchoBallModelFile.Release();
     return 1;
 }
 
@@ -187,17 +183,17 @@ int daPropeller_Heyho_Fire_c::Behavior() {
 }
 
 int daPropeller_Heyho_Fire_c::InitResources() {
-    BMD_File *file = dExtSimpleModel_c::LoadFile(data_ov065_0211d610);
+    BMD_File *file = dExtSimpleModel_c::LoadFile(gYureiMuchoBallModelFile);
     if (mModel.SetFile(file, 1, -1) == 0)
         return 0;
-    unk_358 = param1 & 0xff;
-    if (unk_358 > 1)
-        unk_358 = 0;
+    mFireVariant = param1 & 0xff;
+    if (mFireVariant > 1)
+        mFireVariant = 0;
     mTerminalVelocity = -0x64000;
     mdCcAc_c.Init(this, 0xa000, 0xa000, 0x200004, 0);
     mAngle.y = mPrevAngle.y;
     mWithMeshClsn.Init(this, 0xa000, 0xa000, 0, 0);
-    SetState(&data_ov002_02111190);
+    SetState(&sPropellerHeyhoFireState);
     return 1;
 }
 
@@ -208,7 +204,7 @@ daPropeller_Heyho_Fire_c *daPropeller_Heyho_Fire_c_classInit(void) {
 
 /* Retail copy order: InitState0, then State0.
    mwcc emits __sinit_d_a_propeller_heyho_fire.cpp. */
-daPropeller_Heyho_Fire_c::State data_ov002_02111190 = {
+daPropeller_Heyho_Fire_c::State sPropellerHeyhoFireState = {
     &daPropeller_Heyho_Fire_c::InitState0,
     &daPropeller_Heyho_Fire_c::State0,
 };

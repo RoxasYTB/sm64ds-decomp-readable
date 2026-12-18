@@ -1,5 +1,5 @@
 //cpp
-/**
+/* *
  * Koopa shell (profile SHELL) -- ov102/daShl_c.
  *
  * Idle until the player touches it. dExtSimpleModel_c 0 can be jumped on and ridden
@@ -9,26 +9,16 @@
  * of them and spit it back out sliding, and a sliding shell that hits a
  * wall breaks.
  *
- * A small state machine drives it. mState points at one of four file-scope
- * records {enter, tick}, each a pointer-to-member; SetState
- * switches state and runs `enter`, Behavior runs `tick` every frame. The
- * records are .bss. __sinit_d_a_shl.cpp copies the PMF constants at
- * ov102:0x0214e5d4..0x0214e614 into them:
- *
- *     data_ov102_0214ea68  idle     enter 0214d1b8  tick 0214d1b0
- *     data_ov102_0214ea48  ridden   enter 0214d0bc  tick 0214d044
- *     data_ov102_0214ea58  held     enter 0214d020  tick 0214cfe4
- *     data_ov102_0214ea78  sliding  enter 0214d148  tick 0214d114
- *
- * daShl_c_classInit is reconstructed (RTTI daShl_c, SHELL registry).
- * Retail does not store that spelling. Historical aliases: KoopaShell,
- * KoopaShell_Spawn.
+ *     data_ov102_0214ea68  idle     enter daShl_c::St_Idle_Init  tick daShl_c::St_Idle_Main
+ *     data_ov102_0214ea48  ridden   enter daShl_c::St_Ridden_Init  tick daShl_c::St_Ridden_Main
+ *     data_ov102_0214ea58  held     enter daShl_c::St_Held_Init  tick daShl_c::St_Held_Main
+ *     data_ov102_0214ea78  sliding  enter daShl_c::St_Sliding_Init  tick daShl_c::St_Sliding_Main
  *
  * FUNCTION ORDER IS THE REVERSE OF THE ROM'S -- mwccarm emits one .text
  * section per function in the reverse of source order.
  *
  * Known limits:
- * - data_ov102_0214d70c (.rodata) points at the two ov002 shell model
+ * - sShlModelFiles (.rodata) points at the two ov002 shell model
  *   handles; it and the four state records (.bss) are defined here.
  *
  * deslop leftovers:
@@ -57,8 +47,6 @@ struct ShlState {
     ShlStateFn enter;  /* +0x0 */
     ShlStateFn tick;   /* +0x8 */
 };
-/* Last symbol in the overlay bss. dsd runs it to the module end at
-   0x0214eaa0; the three tail slots stay zero and are not copied. */
 struct ShlStateEnd {
     ShlState rec;
     ShlStateFn tail[3];
@@ -73,7 +61,7 @@ extern ShlState data_ov102_0214ea68;
 extern ShlStateEnd data_ov102_0214ea78;
 extern ModelFile gShellGreenModelFile;
 extern ModelFile gShellRedModelFile;
-extern SharedFilePtr *const data_ov102_0214d70c[2] = {
+extern SharedFilePtr *const sShlModelFiles[2] = {
     &gShellGreenModelFile,
     &gShellRedModelFile,
 };
@@ -102,7 +90,7 @@ s32 daShl_c::InitResources()
 {
     mModelIndex = param1 & 1;
     mVariant = (param1 >> 4) & 1;
-    BMD_File *bmd = dExtSimpleModel_c::LoadFile(*data_ov102_0214d70c[mModelIndex]);
+    BMD_File *bmd = dExtSimpleModel_c::LoadFile(*sShlModelFiles[mModelIndex]);
     if (mModel.SetFile(bmd, 1, 1) == 0)
         return 0;
     if (mShadowModel.InitCylinder() == 0)
@@ -232,7 +220,7 @@ void daShl_c::OnPendingDestroy()
 /* Releases the model file InitResources claimed, picked by the same index. */
 s32 daShl_c::CleanupResources()
 {
-    data_ov102_0214d70c[mModelIndex]->Release();
+    sShlModelFiles[mModelIndex]->Release();
     return 1;
 }
 

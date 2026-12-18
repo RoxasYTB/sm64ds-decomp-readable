@@ -126,13 +126,6 @@ struct dScMgCurling_c : dScMgBase_c {
     void ResetHouse();               /* marks the house unset */
     void ClearStones();              /* clears stones, popups and aim */
 
-    /* Slot 18 (one of dScMgBase_c's own undeclared new slots 18-35) is
-       left unnamed here too, same reasoning as dScMgBase_c.h's own -- its
-       target (_ZN14dScMgCurling_c10StartRoundEi, in
-       src/minigames/d_s_mg_curling.cpp) had a "recovered name" of
-       OnYoshiTryEat_020e3470, which is wrong (same tree-wide mislabel
-       documented in notes/dscene-c-siblings-census.md section 3): its
-       body sets fields and calls helpers, nothing like a destructor. */
 
     dScMgCurling_stone mStone[5]; /* 0x4660, stride 0x2c */
     dScMgCurling_popup mPopup[5]; /* 0x473c */

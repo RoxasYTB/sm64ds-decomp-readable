@@ -7,11 +7,8 @@
  * variant picked by gCurrentStarId and stars 1/2 of sublevel 8: variant 2
  * waits in the den, variant 1 carries a STAR (178), variant 0 swims the path.
  *
- * Text 0x021111a0..0x0211260c. Key function ~daMoray_c (out-of-line; D1/D0
- * at the start of ov016, D2 deadstripped). defer_codegen off keeps ROM order.
- *
  * leftovers:
- * - currFrame >> 12 instead of the << 4 >> 16 shift shrinks 02111758
+ * - currFrame >> 12 instead of the << 4 >> 16 shift shrinks daMoray_c::StateLungeMain
  *   and moves its pool off gScratchMtx.
  * - GetNode writes node 0 onto mPos, then node 1 over it. Filling a
  *   stack vector for the facing DIFFs InitResources by one word.
@@ -19,7 +16,7 @@
  *   a time beside the pos walker; see the note there.
  * - ModelComponents::UpdateBones grows Render. Render keeps
  *   UpdateBonesOnly, which is that wrapper.
- * - Sound::Play(3, 0xfa, pos) grows 02111860. func_02012694 is Play
+ * - Sound::Play(3, 0xfa, pos) grows daMoray_c::StateLungeInit. func_02012694 is Play
  *   with bank 3.
  * - Deleting the dead mVariant == 0xff and mPathID < 0 tests, or the
  *   unused second PathPtr::FromID, shrinks InitResources. mwcc still
@@ -57,25 +54,22 @@ enum {
     ACTOR_STAR = 178,
 };
 
-extern ModelFile data_ov016_02114d38; /* model, file 0x3b5 */
-extern AnimFile data_ov016_02114d20;  /* lunge anim, file 0x3b6 */
-extern AnimFile data_ov016_02114d30;  /* path-swim anim, file 0x3b7 */
-extern AnimFile data_ov016_02114d28;  /* den / swim-out anim, file 0x3b8 */
+extern ModelFile gMorayModelFile; /* model, file 0x3b5 */
+extern AnimFile gMoraySearchAnimationFile;  /* lunge anim, file 0x3b6 */
+extern AnimFile gMoraySwimAnimationFile;  /* path-swim anim, file 0x3b7 */
+extern AnimFile gMoraySwimStartAnimationFile;  /* den / swim-out anim, file 0x3b8 */
 
-/* State tables filled by __sinit_d_a_moray.cpp from the PMFs at 0x02114878.
- * 02114d7c retreat (daMoray_c::StateRetreatInit, then daMoray_c::StateRetreatMain),
- * 02114d8c den wait, 02114d9c lunge, 02114dac swim out, 02114dbc path swim. */
-extern daMoray_c::State data_ov016_02114d7c;
-extern daMoray_c::State data_ov016_02114d8c;
-extern daMoray_c::State data_ov016_02114d9c;
-extern daMoray_c::State data_ov016_02114dac;
-extern daMoray_c::State data_ov016_02114dbc;
+extern daMoray_c::State sRetreatState;
+extern daMoray_c::State sDenWaitState;
+extern daMoray_c::State sLungeState;
+extern daMoray_c::State sSwimOutState;
+extern daMoray_c::State sPathSwimState;
 
 /* The zero cylinder offset has three signed components and no registered
  * lifetime work in the retail initializer: a VecFx32, not a Vector3. Its
  * components are copied into the collision API's Vector3 locals below. */
 extern "C" {
-extern VecFx32 data_ov016_02114d4c; /* cylinder offset, bss */
+extern VecFx32 sMorayCylinderOffset; /* cylinder offset, bss */
 
 extern unsigned char gCurrentStarId; /* the selected star */
 
@@ -99,14 +93,11 @@ struct MorayRenderStep {
     s32 angleScale;
 };
 
-MorayRenderStep data_ov016_02114908[6] = {
+MorayRenderStep sMorayRenderSteps[6] = {
     {0, 0, 1}, {0, 0, 1}, {0, 0, 1}, {0, 0, 1}, {0, 0, -1}, {0, 0, 0},
 };
 
-/* Out of line, and FIRST in this ROM-ascending file: that puts D1 and D0 at
- * 0x021111a0 / 0x02111208, the two lowest addresses in the unit.
- *
- * One array cleanup, four member destructors and the chain into
+/* One array cleanup, four member destructors and the chain into
  * dEnemyBase_c, all of it in reverse declaration order out of daMoray_c.h.
  * The array at 0x448 is Vector3[7]: the ROM destroys it with
  * __cxa_vec_cleanup(ptr, 7, 0xc, _ZN7Vector3D1Ev), and 0xc is
@@ -155,7 +146,7 @@ void daMoray_c::UpdateHitCylinders() {
 
     r4 = 0x52000;
 
-    if (gCurrentStarId == 1 && this->mState != &data_ov016_02114dbc) {
+    if (gCurrentStarId == 1 && this->mState != &sPathSwimState) {
         vb.y = -0x128000;
         vb.z = 0x7c000;
         va.x = 0x15e0000;
@@ -240,7 +231,7 @@ int daMoray_c::StateRetreatMain() {
         this->mAngle.x = this->mPrevAngle.x;
         this->mAngle.y = this->mPrevAngle.y;
         this->mAngle.z = this->mPrevAngle.z;
-        SetState(&data_ov016_02114d8c);
+        SetState(&sDenWaitState);
     }
     return 1;
 }
@@ -287,7 +278,7 @@ int daMoray_c::StatePathSwimMain() {
     if (len == 0 || len <= 0xa000) {
         if (this->mVariant == 1 && this->mPathNodeIndex == 0) {
             this->mPathNodeIndex = 1;
-            SetState(&data_ov016_02114d7c);
+            SetState(&sRetreatState);
             return 1;
         }
         this->mPathNodeIndex++;
@@ -303,7 +294,7 @@ int daMoray_c::StatePathSwimMain() {
 
 /* Path-swim init: the looping swim animation. */
 int daMoray_c::StatePathSwimInit() {
-    this->mBlendAnmModel.SetAnim(*(BCA_File *)data_ov016_02114d30.filePtr, 8, 0, 0x1000, 0);
+    this->mBlendAnmModel.SetAnim(*(BCA_File *)gMoraySwimAnimationFile.filePtr, 8, 0, 0x1000, 0);
     return 1;
 }
 
@@ -334,14 +325,14 @@ int daMoray_c::StateLungeMain() {
     }
     if (this->mBlendAnmModel.Finished()) {
         this->mHorzSpeed = 0;
-        SetState(&data_ov016_02114dac);
+        SetState(&sSwimOutState);
     }
     return 1;
 }
 
 /* Lunge init: bite animation with flag bit 30, and the lunge sound. */
 int daMoray_c::StateLungeInit() {
-    this->mBlendAnmModel.SetAnim(*(BCA_File *)data_ov016_02114d20.filePtr, 8, 0x40000000, 0x1000,
+    this->mBlendAnmModel.SetAnim(*(BCA_File *)gMoraySearchAnimationFile.filePtr, 8, 0x40000000, 0x1000,
                                  0);
     func_02012694(0xfa, &this->mCamSpacePos);
     return 1;
@@ -365,7 +356,7 @@ int daMoray_c::StateSwimOutMain() {
     ApproachLinear(this->mPos, worldTarget, 0x14000);
     if (Vec3_Dist(&this->mPos, &worldTarget) < 0x14000) {
         func_02012694(0xfa, &this->mCamSpacePos);
-        SetState(&data_ov016_02114dbc);
+        SetState(&sPathSwimState);
     }
     return 1;
 }
@@ -374,7 +365,7 @@ int daMoray_c::StateSwimOutMain() {
 int daMoray_c::StateSwimOutInit() {
     this->unk_400 = 0;
     func_02012694(0xfa, &this->mCamSpacePos);
-    this->mBlendAnmModel.SetAnim(*(BCA_File *)data_ov016_02114d28.filePtr, 8, 0, 0x1000, 0);
+    this->mBlendAnmModel.SetAnim(*(BCA_File *)gMoraySwimStartAnimationFile.filePtr, 8, 0, 0x1000, 0);
     return 1;
 }
 
@@ -388,20 +379,6 @@ int daMoray_c::StateSwimOutInit() {
    horizontal limit to 0x495000 (1173 units), tightens the height limit to
    0x6ee000 (1774 units), and also lunges when the player is within
    0x224000 (548 units) of a point 0x64000 (100 units) ahead of home. */
-/* KEEPER, MEASURED (#821). Two crutches hold this body and each is load-bearing
-   on its own, measured against the cartridge's 0x1c0: without the propagation
-   bracket it is 0x1bc, and with `thrVert = 0x800000` folded into one store 0x1b8.
-   The double store to local.z is the ROM's (dropping the first one is 0x1bc).
-   Re-tried after the respellings below, not inherited. Re-measured (#821 r17):
-   without the bracket still 0x1bc, and `thrVert = thrHorz + 0x418000` (the
-   threshold built from the horizontal one) is 0x1b4.
-   Round 64: without the bracket the only loss of substance is thrAng folded
-   into `cmp r0, #0x3300` (the ROM holds it in r4). Setting thrAng = 0x3300
-   again in the entrance-1 arm keeps it a variable and gives 0x1c0, but 9
-   words still differ (the player-position copy and entrance take r2/r1/r0
-   for the ROM's r3/r2/r1), and that second store would be a matching device
-   anyway; `playerPos = player->mPos` is 0x1bc; the pragma file-wide breaks
-   UpdatePose, InitResources, UpdateHitCylinders and Render. */
 #pragma push
 #pragma opt_propagation off
 int daMoray_c::StateDenWaitMain() {
@@ -455,7 +432,7 @@ int daMoray_c::StateDenWaitMain() {
             world.y += this->mHomePos.y;
             world.z += this->mHomePos.z;
             if (Vec3_Dist(&playerPos, &world) < 0x224000)
-                SetState(&data_ov016_02114d9c);
+                SetState(&sLungeState);
         }
 
         if (AngleDiff(this->HorzAngleToCPlayer(), this->mAngle.y) < thrAng) {
@@ -464,7 +441,7 @@ int daMoray_c::StateDenWaitMain() {
                 if (dy < 0)
                     dy = -dy;
                 if (dy < thrVert)
-                    SetState(&data_ov016_02114d9c);
+                    SetState(&sLungeState);
             }
         }
     }
@@ -475,7 +452,7 @@ int daMoray_c::StateDenWaitMain() {
 /* Den-wait init: the idle animation. */
 int daMoray_c::StateDenWaitInit() {
     this->unk_400 = 0;
-    this->mBlendAnmModel.SetAnim(*(BCA_File *)data_ov016_02114d28.filePtr, 8, 0, 0x1000, 0);
+    this->mBlendAnmModel.SetAnim(*(BCA_File *)gMoraySwimStartAnimationFile.filePtr, 8, 0, 0x1000, 0);
     return 1;
 }
 
@@ -526,7 +503,7 @@ void daMoray_c::UpdatePose() {
         dst = &gScratchMtx;
         *dst = *modelMtx;
         MTX_Concat43(&mBlendAnmModel.data.transforms[i], dst, dst);
-        /* Measured (#821 r96): pos declared at the top of the loop is
+        /* Measured: pos declared at the top of the loop is
            15 words off (its address takes r6 ahead of the bone row), and
            the << 3 through pos as well is 0x2e8 of 0x2f8. */
         Vector3 &pos = mSegmentPos[i];
@@ -565,10 +542,10 @@ void daMoray_c::UpdatePose() {
 
 s32 daMoray_c::CleanupResources()
 {
-    data_ov016_02114d38.Release();
-    data_ov016_02114d20.Release();
-    data_ov016_02114d30.Release();
-    data_ov016_02114d28.Release();
+    gMorayModelFile.Release();
+    gMoraySearchAnimationFile.Release();
+    gMoraySwimAnimationFile.Release();
+    gMoraySwimStartAnimationFile.Release();
     return 1;
 }
 
@@ -584,7 +561,7 @@ s32 daMoray_c::Render()
 
     mBlendAnmModel.UpdateBonesOnly();
     bone = mBlendAnmModel.data.bones + 1;
-    step = data_ov016_02114908;
+    step = sMorayRenderSteps;
     for (i = 1; i < 7; i++) {
         s16 movement = mSegmentAngle[i];
         u16 *angle = &bone->rotZ;
@@ -638,7 +615,7 @@ s32 daMoray_c::Behavior()
     UpdateHitCylinders();
     mdCcAcPos_c1.Clear();
     mdCcAcPos_c1.Update();
-    if (gCurrentStarId == 1 && mState != &data_ov016_02114dbc) {
+    if (gCurrentStarId == 1 && mState != &sPathSwimState) {
         mdCcAcPos_c2.Clear();
         mdCcAcPos_c2.Update();
     }
@@ -655,11 +632,11 @@ s32 daMoray_c::InitResources()
     void *file;
     dActor_c *spawned;
 
-    file = dExtSimpleModel_c::LoadFile(data_ov016_02114d38);
+    file = dExtSimpleModel_c::LoadFile(gMorayModelFile);
     mBlendAnmModel.SetFile((BMD_File *)file, 1, -1);
-    dExtFrameCtrl_c::LoadFile(data_ov016_02114d20);
-    dExtFrameCtrl_c::LoadFile(data_ov016_02114d30);
-    dExtFrameCtrl_c::LoadFile(data_ov016_02114d28);
+    dExtFrameCtrl_c::LoadFile(gMoraySearchAnimationFile);
+    dExtFrameCtrl_c::LoadFile(gMoraySwimAnimationFile);
+    dExtFrameCtrl_c::LoadFile(gMoraySwimStartAnimationFile);
 
     mPathID = param1 & 0xff;
     mVariant = (param1 >> 8) & 15;
@@ -679,13 +656,13 @@ s32 daMoray_c::InitResources()
     mHomePos.y = mPos.y;
     mHomePos.z = mPos.z;
     mTerminalVelocity = -0x1e000;
-    cylOffset1.x = data_ov016_02114d4c.x;
-    cylOffset1.y = data_ov016_02114d4c.y;
-    cylOffset1.z = data_ov016_02114d4c.z;
+    cylOffset1.x = sMorayCylinderOffset.x;
+    cylOffset1.y = sMorayCylinderOffset.y;
+    cylOffset1.z = sMorayCylinderOffset.z;
     mdCcAcPos_c1.Init(this, cylOffset1, 0x32000, 0x50000, 0x200004, 0);
-    cylOffset2.x = data_ov016_02114d4c.x;
-    cylOffset2.y = data_ov016_02114d4c.y;
-    cylOffset2.z = data_ov016_02114d4c.z;
+    cylOffset2.x = sMorayCylinderOffset.x;
+    cylOffset2.y = sMorayCylinderOffset.y;
+    cylOffset2.z = sMorayCylinderOffset.z;
     mdCcAcPos_c2.Init(this, cylOffset2, 0x32000, 0x50000, 0x200000, 0);
 
     /* Second bind is unused. Dropping the constructor and FromID shrinks
@@ -706,7 +683,7 @@ s32 daMoray_c::InitResources()
             if (mPathNodeIndex >= mPathNodeCount)
                 mPathNodeIndex = 4;
             mPos.y = mHomePos.y;
-            SetState(&data_ov016_02114d8c);
+            SetState(&sDenWaitState);
         } else {
             return 0;
         }
@@ -720,7 +697,7 @@ s32 daMoray_c::InitResources()
                 spawned->mFlags = 0;
                 spawned->SetRanges(0, 0x3e8000, 0x1f40000, 0x1f40000);
             }
-            SetState(&data_ov016_02114d8c);
+            SetState(&sDenWaitState);
         } else {
             return 0;
         }
@@ -736,7 +713,7 @@ s32 daMoray_c::InitResources()
             path.GetNode(mPos, 1);
             mPrevAngle.y = Vec3_HorzAngle(&mPos, &node);
             mAngle.y = mPrevAngle.y;
-            SetState(&data_ov016_02114dbc);
+            SetState(&sPathSwimState);
         } else {
             return 0;
         }
@@ -756,14 +733,6 @@ s32 daMoray_c::InitResources()
     return 1;
 }
 
-/* Reconstructed source-style name: SM64DS proves daMoray_c through RTTI,
- * allocation size, vtable identity, and the MORAY registry profile; later
- * EAD lineage supplies classInit. Exact original spelling is not preserved.
- * Historical alias: Unagi_Spawn.
- *
- * The implicit constructor builds the base, collision cylinders, background
- * checker, model animation, and seven segment positions in declaration order.
- * Vector3's empty default constructor is the array callback at 0x0203d384. */
 daMoray_c *daMoray_c_classInit() {
     return new daMoray_c;
 }
@@ -779,16 +748,16 @@ extern "C" u32 data_ov016_021148fc[3] = {0, 0, 0};
 /* Construction order is source order: the four file handles first, then the
  * five State rows in the order the initializer copies them. The registration
  * nodes and the PMF literals are compiler temporaries. */
-ModelFile data_ov016_02114d38(ASSET_MORAY_BMD);
-AnimFile data_ov016_02114d20(ASSET_MORAY_SEARCH_BCA);
-AnimFile data_ov016_02114d30(ASSET_MORAY_SWIM_BCA);
-AnimFile data_ov016_02114d28(ASSET_MORAY_SWIM_START_BCA);
+ModelFile gMorayModelFile(ASSET_MORAY_BMD);
+AnimFile gMoraySearchAnimationFile(ASSET_MORAY_SEARCH_BCA);
+AnimFile gMoraySwimAnimationFile(ASSET_MORAY_SWIM_BCA);
+AnimFile gMoraySwimStartAnimationFile(ASSET_MORAY_SWIM_START_BCA);
 
-daMoray_c::State data_ov016_02114d8c = {&daMoray_c::StateDenWaitInit, &daMoray_c::StateDenWaitMain};
-daMoray_c::State data_ov016_02114d9c = {&daMoray_c::StateLungeInit, &daMoray_c::StateLungeMain};
-daMoray_c::State data_ov016_02114dac = {&daMoray_c::StateSwimOutInit, &daMoray_c::StateSwimOutMain};
-daMoray_c::State data_ov016_02114dbc = {&daMoray_c::StatePathSwimInit,
+daMoray_c::State sDenWaitState = {&daMoray_c::StateDenWaitInit, &daMoray_c::StateDenWaitMain};
+daMoray_c::State sLungeState = {&daMoray_c::StateLungeInit, &daMoray_c::StateLungeMain};
+daMoray_c::State sSwimOutState = {&daMoray_c::StateSwimOutInit, &daMoray_c::StateSwimOutMain};
+daMoray_c::State sPathSwimState = {&daMoray_c::StatePathSwimInit,
                                         &daMoray_c::StatePathSwimMain};
-daMoray_c::State data_ov016_02114d7c = {&daMoray_c::StateRetreatInit, &daMoray_c::StateRetreatMain};
+daMoray_c::State sRetreatState = {&daMoray_c::StateRetreatInit, &daMoray_c::StateRetreatMain};
 
-VecFx32 data_ov016_02114d4c;
+VecFx32 sMorayCylinderOffset;

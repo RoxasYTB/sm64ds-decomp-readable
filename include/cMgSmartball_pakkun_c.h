@@ -1,9 +1,4 @@
-/* class cMgSmartball_pakkun_c, real ROM name confirmed by tools/rtti_extract.py
- * (build/rtti.json). Own vtable ov006:0x0213ed9c, RTTI ov006:0x0213ebe0.
- * One of eleven direct children of cMgSmartball_object_c -- see that header
- * for the family's shape (a root, three slots, no virtual destructor).
- *
- * ADDS A TOGGLE BYTE AND TWO s32 FIELDS. Its allocation is operator new(0x3c)
+/* ADDS A TOGGLE BYTE AND TWO s32 FIELDS. Its allocation is operator new(0x3c)
  * in dScMgSmartball_c::SpawnObjects. The toggle sits at 0x31, in the base's
  * tail padding; the two ints follow at 0x34. All three are read and written
  * only by this child's own SaveSnapshot/Update/RestoreInitial.

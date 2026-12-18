@@ -1,16 +1,8 @@
 //cpp
 /* daKpaFire_c -- Bowser's fire (KOOPAFIRE, ov060).
  *
- * _ZTS11daKpaFire_c at ov060 0x0211a7c0, _ZTI at 0x0211a7b4 (base
- * _ZTI12dEnemyBase_c), _ZTV at 0x0211a7f4. The tree used to call this
- * class BowserFire. The out-of-line destructor is the key function:
- * D1 at 0x02116484, D0 at 0x021164c4, then a D2 the
- * cartridge does not keep. Codegen is deferred, so .text is the reverse
- * of source order. The destructor alone sits under defer_codegen off,
- * which is what emits D1 before D0.
- *
- * Eight variants, param1 & 7. Behavior runs data_ov060_0211afb4.
- * InitResources runs data_ov060_0211af74, then finishes setup.
+ * Eight variants, param1 & 7. Behavior runs sUpdateByVariant.
+ * InitResources runs sInitByVariant, then finishes setup.
  *   0  rides Bowser's mouth and spits variant 5
  *   1  grows, then splits into variant 2
  *   2  flies, then lands as variant 7 or 3
@@ -34,9 +26,9 @@
  *   The word at +0x44 is Particle::System::emitRadius.
  * - Sound 0x180, player param1 == 3, and the particle kind pairs are
  *   named only by the use-site enums below.
- * - data_ov060_0211af74 and data_ov060_0211afb4 are this TU's owned
+ * - sInitByVariant and sUpdateByVariant are this TU's owned
  *   eight-entry InitResources and Behavior PMF tables, respectively.
- *   data_ov060_0211934c / 02119358 / 02119364 and g_profile_KOOPAFIRE
+ *   sTerminalVelocityBySubVariant / sFlightParticleBySubVariant / sMouthPoseRows and g_profile_KOOPAFIRE
  *   remain external to this TU.
  */
 
@@ -60,8 +52,8 @@
 #include "math/CalcLib.h"
 #include "Sound.h"
 
-/* The variant tables. Behavior calls data_ov060_0211afb4[mVariant].pmf and
- * InitResources calls data_ov060_0211af74[mVariant]. Both hold
+/* The variant tables. Behavior calls sUpdateByVariant[mVariant].pmf and
+ * InitResources calls sInitByVariant[mVariant]. Both hold
  * pointer-to-member on dActor_c, which is what the sinit records store. */
 typedef void (dActor_c::*PMF)();
 struct Entry { PMF pmf; };
@@ -88,11 +80,6 @@ enum {
    sub-variant in bits 4..5 (what InitResources reads back out). */
 #define FIRE_PARAM(variant, sub) (((sub) << 4) | (variant))
 
-/* Particle ids, named by where they are used, not recovered names. 0x9a, 0x9c
-   and 0xa6 are passed to KeepParticlePair, which also starts id + 1 in the
-   second handle. 0x9e goes straight to NewCleanParticle (one handle only);
-   0x9c, 0x9e, 0xa4 and 0x9f are kPtclFlame, kPtclFlameSmall, kPtclFlameBlue and
-   kPtclFlameOutPuff (ParticleIds.h); 0x9f is a one-shot NewSimple. */
 enum {
     /* variants 1 and 5; the one id that also gets the extra +0x44 / +0x4c sizing */
     PARTICLE_SCALED_9A = 0x9a,
@@ -104,14 +91,14 @@ enum { SOUND_ID_MOUTH = 0x180 };
 
 extern "C" {
 /* This file's own helpers, defined further down. */
-extern Entry data_ov060_0211afb4[];
-extern PMF data_ov060_0211af74[];
+extern Entry sUpdateByVariant[];
+extern PMF sInitByVariant[];
 
-/* ov060 tables indexed by mSubVariant (02119358, 0211934c) and the mouth-pose
- * rows variant 0 reads (02119364); see the handlers below. */
-extern const int data_ov060_0211934c[] = {-0x8000, -0x6000, -0x6000};
-extern const int data_ov060_02119358[] = {0xa2, 0xa4, 0xa4};
-extern const u16 data_ov060_02119364[] = {
+/* ov060 tables indexed by mSubVariant (sFlightParticleBySubVariant, sTerminalVelocityBySubVariant) and the mouth-pose
+ * rows variant 0 reads (sMouthPoseRows); see the handlers below. */
+extern const int sTerminalVelocityBySubVariant[] = {-0x8000, -0x6000, -0x6000};
+extern const int sFlightParticleBySubVariant[] = {0xa2, 0xa4, 0xa4};
+extern const u16 sMouthPoseRows[] = {
     0x0000, 0x00e5, 0x008b, 0xffff, 0x0803, 0x0000, 0x00e0, 0x0090, 0xffff, 0x08c0, 0x0000, 0x00de,
     0x0093, 0xffff, 0x0928, 0x0000, 0x00dd, 0x0094, 0xffff, 0x099d, 0x0000, 0x00dd, 0x0095, 0xffff,
     0x0a16, 0x0000, 0x00dd, 0x0096, 0xffff, 0x0a8d, 0x0000, 0x00dd, 0x0096, 0xffff, 0x0af6, 0x0000,
@@ -133,12 +120,10 @@ extern const u16 data_ov060_02119364[] = {
 };
 }
 
-/* Historical alias BowserFire_Spawn. First in source because codegen is deferred. */
 daKpaFire_c *daKpaFire_c_classInit(void) {
     return new daKpaFire_c;
 }
 
-/* KOOPAFIRE registry row at 0x0211a7d0. */
 extern "C" SpawnInfo<daKpaFire_c> g_profile_KOOPAFIRE = {daKpaFire_c_classInit,
                                                          0x0118,
                                                          0x0090,
@@ -150,7 +135,7 @@ extern "C" SpawnInfo<daKpaFire_c> g_profile_KOOPAFIRE = {daKpaFire_c_classInit,
 
 /* Sets up collision and state (no files of its own; daKpa_c owns the fight's).
  * The ground probe uses the real dBgCh_Gnd (clsnY is seed on entry, hit on
- * exit); the variant dispatch through data_ov060_0211af74 measured
+ * exit); the variant dispatch through sInitByVariant measured
  * byte-identical with the real dActor_c. The `|= 1` sets dCc_c::flags bit 0
  * inside mdCcAc_c when the variant is mouth. The doubled pos.y store is the
  * ROM's own shape. */
@@ -205,7 +190,7 @@ int daKpaFire_c::InitResources()
         this->mGroundY = this->mPos.y;
 
     /* the variant's init, from the ROM-filled table */
-    (this->*data_ov060_0211af74[this->mVariant])();
+    (this->*sInitByVariant[this->mVariant])();
 
     this->mSoundHandle = 0;
     this->mSoundID = 0;
@@ -213,7 +198,7 @@ int daKpaFire_c::InitResources()
 }
 
 /* Once per frame: bump mTickCount, run the variant's handler from the
- * data_ov060_0211afb4 table, bump mFrameCount, then -- while gravity is still
+ * sUpdateByVariant table, bump mFrameCount, then -- while gravity is still
  * on -- step the mesh collision and, for every variant but the bouncing one,
  * stop the fall (speed and accel zero) the first frame it is on the ground.
  * Then the daPly_c-burn check, the shadow update, and the cylinder's Clear /
@@ -221,7 +206,7 @@ int daKpaFire_c::InitResources()
 int daKpaFire_c::Behavior()
 {
     mTickCount += 1;
-    (this->*data_ov060_0211afb4[mVariant].pmf)();
+    (this->*sUpdateByVariant[mVariant].pmf)();
     mFrameCount += 1;
     if (mVertAccel != 0) {
         dBgCh_Actr_UpdateDiscreteNoLava_veneer(&mWithMeshClsn);
@@ -276,7 +261,7 @@ void daKpaFire_c::UpdateShadow() {
  * playing. n wraps to 0 when it reaches the frame count of the
  * dExtFrameCtrl_c at Bowser +0x124.
  *
- * Row n of the u16 table data_ov060_02119364 (five halfwords per row, t[0..4])
+ * Row n of the u16 table sMouthPoseRows (five halfwords per row, t[0..4])
  * gives the mouth pose. In whole units, turned by Bowser's yaw (mAngle.y >> 4,
  * times two, indexes the sine table; s0 and s1 are the two entries there):
  * t[0] sideways, t[2] + 20 forward, and t[1] - 90 up. t[4] + 0x818 becomes
@@ -320,7 +305,7 @@ void daKpaFire_c::UpdateRideMouth() {
         const Vector3 &p = koopa->mPos;
         kpaPos = p;
     }
-    t = data_ov060_02119364;
+    t = sMouthPoseRows;
 
     if (n == koopa->mAnmModel.GetFrameCount())
         n = 0;
@@ -563,7 +548,7 @@ void daKpaFire_c::UpdateSpray() {
  * random (r % 10 in 0.5-unit steps, up to 4.5, when mSubVariant is non-zero;
  * in 3.5-unit steps (0x3800), up to 31.5, when it is 0); vertical speed random 0..9
  * whole units; gravity -1.0 (-0x1000); terminal velocity from
- * data_ov060_0211934c[mSubVariant] (-8.0, -6.0, -6.0 for sub-variants 0..2);
+ * sTerminalVelocityBySubVariant[mSubVariant] (-8.0, -6.0, -6.0 for sub-variants 0..2);
  * mFireScale 2.0 (0x2000); shadow multiplier 0x10. */
 void daKpaFire_c::InitFlight() {
     unsigned int r;
@@ -581,20 +566,20 @@ void daKpaFire_c::InitFlight() {
     this->mVertAccel = -0x1000;
 
     this->mPhaseOffset = (short)(((unsigned int)RandomIntInternal(&gActorRng.value)) >> 0x10);
-    this->mTerminalVelocity = data_ov060_0211934c[this->mSubVariant];
+    this->mTerminalVelocity = sTerminalVelocityBySubVariant[this->mSubVariant];
     this->mFireScale = 0x2000;
     this->mShadowRadiusMul = 0x10;
 }
 
 /* Variant 2 Behavior: a flame in flight. Shows the particle id that
- * data_ov060_02119358[mSubVariant] picks (0xa2, 0xa4, 0xa4 for sub-variants 0..2)
+ * sFlightParticleBySubVariant[mSubVariant] picks (0xa2, 0xa4, 0xa4 for sub-variants 0..2)
  * 70 units up (0x46000), unscaled; wobbles; destroys itself once mFrameCount
  * exceeds 450 (0x1c2); moves (UpdatePos). When the mesh collision reports
  * ground it spawns a variant 7 fire (mSubVariant 0) or a variant 3 fire
  * (otherwise) at its position and destroys itself; while still airborne it
  * destroys itself once its y is below 0. */
 void daKpaFire_c::UpdateFlight() {
-    KeepParticlePair(data_ov060_02119358[this->mSubVariant], 0, 0x46000);
+    KeepParticlePair(sFlightParticleBySubVariant[this->mSubVariant], 0, 0x46000);
     ApplySideWobble();
     if (this->FrameCountExceeds(0x1c2))
         this->MarkForDestruction();
@@ -828,30 +813,22 @@ void daKpaFire_c::KeepParticlePair(u32 kind, int resize, int yOffset) {
     sys->callbackVelocity = (short)FX_MUL((this->mFireScale), 0xa66);
 }
 
-/* ---- the static initializer's objects. __sinit_d_a_kpa_fire.cpp, emitted from
- * these definitions, copies the 16 .data PMF descriptors at 0x0211a734..
- * 0x0211a7ac into the two 8-slot .bss tables. A member-pointer initializer is
- * not static here, so mwccarm emits a runtime copy for each slot; the
- * descriptors keep their ROM bytes. First word is the handler, second the
- * pointer-adjustor (0). The descriptor order and the copy order are the ROM's
- * own. The handler named beside each descriptor is its ov060 relocs.txt
- * entry. */
-extern PMF data_ov060_0211a734; /* InitBounce (variant 4 init) */
-extern PMF data_ov060_0211a73c; /* InitFlight (variant 2 init) */
-extern PMF data_ov060_0211a744; /* UpdateFallAndBurn (variant 6 Behavior) */
-extern PMF data_ov060_0211a74c; /* InitNoCylinder (variant 3 init) */
-extern PMF data_ov060_0211a754; /* InitGrow (variant 1 init) */
-extern PMF data_ov060_0211a75c; /* InitNoCylinder (variant 0 init) */
-extern PMF data_ov060_0211a764; /* UpdateBounce (variant 4 Behavior) */
-extern PMF data_ov060_0211a76c; /* UpdateFlight (variant 2 Behavior) */
-extern PMF data_ov060_0211a774; /* UpdateSpray (variant 5 Behavior) */
-extern PMF data_ov060_0211a77c; /* UpdateScatter (variant 3 Behavior) */
-extern PMF data_ov060_0211a784; /* UpdateFallAndBurn (variant 7 Behavior) */
-extern PMF data_ov060_0211a78c; /* UpdateGrowAndSplit (variant 1 Behavior) */
-extern PMF data_ov060_0211a794; /* UpdateRideMouth (variant 0 Behavior) */
-extern PMF data_ov060_0211a79c; /* InitTossUp (variant 7 init) */
-extern PMF data_ov060_0211a7a4; /* InitFall (variant 6 init) */
-extern PMF data_ov060_0211a7ac; /* InitSpray (variant 5 init) */
+extern PMF sInitBouncePmf; /* InitBounce (variant 4 init) */
+extern PMF sInitFlightPmf; /* InitFlight (variant 2 init) */
+extern PMF sUpdateFallAndBurnPmf; /* UpdateFallAndBurn (variant 6 Behavior) */
+extern PMF sInitNoCylinderPmf; /* InitNoCylinder (variant 3 init) */
+extern PMF sInitGrowPmf; /* InitGrow (variant 1 init) */
+extern PMF sInitNoCylinderPmf2; /* InitNoCylinder (variant 0 init) */
+extern PMF sUpdateBouncePmf; /* UpdateBounce (variant 4 Behavior) */
+extern PMF sUpdateFlightPmf; /* UpdateFlight (variant 2 Behavior) */
+extern PMF sUpdateSprayPmf; /* UpdateSpray (variant 5 Behavior) */
+extern PMF sUpdateScatterPmf; /* UpdateScatter (variant 3 Behavior) */
+extern PMF sUpdateFallAndBurnPmf2; /* UpdateFallAndBurn (variant 7 Behavior) */
+extern PMF sUpdateGrowAndSplitPmf; /* UpdateGrowAndSplit (variant 1 Behavior) */
+extern PMF sUpdateRideMouthPmf; /* UpdateRideMouth (variant 0 Behavior) */
+extern PMF sInitTossUpPmf; /* InitTossUp (variant 7 init) */
+extern PMF sInitFallPmf; /* InitFall (variant 6 init) */
+extern PMF sInitSprayPmf; /* InitSpray (variant 5 init) */
 
 /* One definition emits D1, then D0, then a D2 the cartridge does not keep.
  * The PMF declarations above stay between the last member function and the
@@ -863,10 +840,10 @@ daKpaFire_c::~daKpaFire_c() {}
 #pragma defer_codegen on
 
 /* Behavior handler table (mVariant 0..7); one Entry{PMF} per slot. */
-extern "C" Entry data_ov060_0211afb4[8] = {
-    {data_ov060_0211a794}, {data_ov060_0211a78c}, {data_ov060_0211a76c}, {data_ov060_0211a77c},
-    {data_ov060_0211a764}, {data_ov060_0211a774}, {data_ov060_0211a744}, {data_ov060_0211a784}};
+extern "C" Entry sUpdateByVariant[8] = {
+    {sUpdateRideMouthPmf}, {sUpdateGrowAndSplitPmf}, {sUpdateFlightPmf}, {sUpdateScatterPmf},
+    {sUpdateBouncePmf}, {sUpdateSprayPmf}, {sUpdateFallAndBurnPmf}, {sUpdateFallAndBurnPmf2}};
 /* InitResources handler table (mVariant 0..7); one PMF per slot. */
-extern "C" PMF data_ov060_0211af74[8] = {
-    data_ov060_0211a75c, data_ov060_0211a754, data_ov060_0211a73c, data_ov060_0211a74c,
-    data_ov060_0211a734, data_ov060_0211a7ac, data_ov060_0211a7a4, data_ov060_0211a79c};
+extern "C" PMF sInitByVariant[8] = {
+    sInitNoCylinderPmf2, sInitGrowPmf, sInitFlightPmf, sInitNoCylinderPmf,
+    sInitBouncePmf, sInitSprayPmf, sInitFallPmf, sInitTossUpPmf};

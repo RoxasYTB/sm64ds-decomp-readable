@@ -1,39 +1,5 @@
 //cpp
 /* daMky_c -- Tall Tall Mountain Ukiki (UKIKI_THIEF 0x10b, UKIKI_STAR 0x10c).
- *
- * ov030 0x02115b78 is the bytes 7daMky_c. The star monkey's talk
- * (St_PushCage_Main) finds UKIKI_CAGE (0x67) and shoves it.
- * Key function ~daMky_c (out-of-line): D1 0x02111688, D0 0x021116d0;
- * D2 has no ROM home (deadstripped). defer_codegen off keeps ROM order.
- * Factories daMky_c_classInit_MONKEY_STAR/_THIEF last
- * (historical aliases UkikiStar_Spawn, UkikiThief_Spawn).
- * The helpers and the eleven St_*_Main ticks are daMky_c methods (S33);
- * symbols.txt carries the mangled spellings.
- *
- * leftovers:
- * - Of the 22 pointer-to-member records at 0x02115ac8, EnterState0..10
- *   store mState; the other eleven are the ticks, named St_<state>_Main
- *   after what each body does. The state numbers are the cartridge's and
- *   the words are coined; the enter halves keep the numbers in their own
- *   names. Helpers those ticks call take the same Ukiki, so they are
- *   methods too.
- * - func_0201267c and PlayBank3 are the bank-3 wrappers.
- *   func_02012790 is Sound::Play2D(2, id). dBgCh_Actr_UpdateContinuousNoLava_Veneer and
- *   dBgCh_Actr_UpdateContinuous_Veneer are the tail-call veneers the
- *   bl targets. dBgCh_Actr::GetSphereResult returns its argument plus 0x30;
- *   GetFloorResult is the previous symbol, and this TU still calls
- *   dBgCh_Actr::GetSphereResult. DetectClsnSlot0 only queries collider slot zero.
- *   dBgPi::GetOwner returns the result's owner (+0x20). Real
- *   dBgPi copy construction avoids the unwanted default-constructor call.
- * - The carrier/cap attachment uses dActor_c::mCarryMatrix at +0xc8.
- *   The cap's player pointer is the inherited dActor_c::mEatingPlayer.
- *   PathPtr and line-query construction/cleanup are ordinary C++ calls.
- * - data_ov030_* handles stay address labels. decl_common.h types
- *   four of them as void*[] where this file's blocks say int[].
- *   g_profile is not this TU's data.
- * - St_PushCage_Main fills a Vector3 v it never reads. As a Vector3
- *   the three stores survive; as `s32 v[3]`, or with v removed, mwcc
- *   drops them and the function comes out 0x24 short.
  */
 #pragma defer_codegen off
 
@@ -66,7 +32,7 @@ extern AnimFile gMonkeyHoldAnimationFile;
 extern AnimFile gMonkeyJumpStAnimationFile;
 extern AnimFile gMonkeyJumpEdAnimationFile;
 extern AnimFile gMonkeyRunAnimationFile;
-extern AnimFile data_ov030_02115cf0; /* wait 1 */
+extern AnimFile gMonkeyWait1AnimationFile; /* wait 1 */
 extern AnimFile gMonkeyWait2AnimationFile;
 extern AnimFile gMonkeyWait3AnimationFile;
 extern AnimFile gMonkeyWait4AnimationFile;
@@ -81,7 +47,7 @@ struct MkyOff {
 };
 typedef char MkyOff_size_must_be_0xc[sizeof(MkyOff) == 0xc ? 1 : -1];
 
-extern MkyOff data_ov030_02115ddc[4];
+extern MkyOff sMkyCarryOffsets[4];
 
 /* Actor IDs 0xbf, 0x10b and 0x10c are PLAYER, UKIKI_THIEF and UKIKI_STAR.
  * dActor_c::mFlags bits 0x20000 and 0x40000 are the two yoshi-mouth states.
@@ -118,12 +84,6 @@ static inline int IsPlayingAnim(daMky_c *mky, SharedFilePtr &animFile) {
 /* ~daMky_c is the first virtual DECLARED in include/daMky_c.h and it is
  * defined here, out of line, so it is this class's key function: this TU owns
  * _ZTV7daMky_c, _ZTI7daMky_c and _ZTS7daMky_c.
- *
- * Under `#pragma defer_codegen off` an out-of-line destructor emits D1, then
- * D0, then D2, in that order and at this position.  The cartridge puts D1 at
- * 0x02111688 and D0 at 0x021116d0, the two lowest addresses in the run, which
- * is exactly what this produces.  D2 has no ROM home anywhere and is
- * deadstripped.
  *
  * The body is empty on purpose.  The compiler writes the whole of both
  * variants from the class definition: the vptr store, then dExtAnmModel_c,
@@ -183,7 +143,7 @@ void daMky_c::PlayRunFootstepSound() {
 void daMky_c::PlayIdleSounds() {
     int frame = (short)(((unsigned)(this->mAnmModel.currFrame << 4)) >> 16);
 
-    if (IsPlayingAnim(this, data_ov030_02115cf0)) {
+    if (IsPlayingAnim(this, gMonkeyWait1AnimationFile)) {
         if (frame == 7 || frame == 0x28)
             func_0201267c(0xeb, &this->mCamSpacePos);
     } else if (IsPlayingAnim(this, gMonkeyWait2AnimationFile)) {
@@ -199,7 +159,7 @@ void daMky_c::PlayIdleSounds() {
 int daMky_c::CycleIdleAnimation() {
     extern void** data_ov030_02115bc8[];
     PlayIdleSounds();
-    if (this->mAnmModel.WillHitFrame(0) != 0 || (!IsPlayingAnim(this, data_ov030_02115cf0) &&
+    if (this->mAnmModel.WillHitFrame(0) != 0 || (!IsPlayingAnim(this, gMonkeyWait1AnimationFile) &&
                                                  !IsPlayingAnim(this, gMonkeyWait2AnimationFile) &&
                                                  !IsPlayingAnim(this, gMonkeyWait3AnimationFile) &&
                                                  !IsPlayingAnim(this, gMonkeyWait4AnimationFile))) {
@@ -366,7 +326,7 @@ void daMky_c::UpdateModelAndCap() {
         if (this->mPlayer->param1 == 2) {
             idx = (idx + 2) & 0xff;
         }
-        res = UpdateCarry(*this->mPlayer, data_ov030_02115ddc[idx].offset);
+        res = UpdateCarry(*this->mPlayer, sMkyCarryOffsets[idx].offset);
         mAnmModel.mat4x3 = *res;
     } else {
         Matrix4x3_FromRotationY(&this->mAnmModel.mat4x3, this->mAngle.y);
@@ -1285,12 +1245,12 @@ void daMky_c::CallStateEnter() {
     (this->*mStateDesc->enter)();
 }
 void daMky_c::ChangeState(int idx) {
-    extern StateFunctions data_ov030_02115e0c[];
+    extern StateFunctions sMkyStates[];
 
-    this->mStateDesc = &data_ov030_02115e0c[idx];
+    this->mStateDesc = &sMkyStates[idx];
     CallStateEnter();
 }
-extern ModelFile data_ov030_02115d00;
+extern ModelFile gMonkeyModelFile;
 
 /* File-scope extern "C" for the six virtuals below. A block-scope extern
  * inside a daMky_c method gets C++ linkage and the reference mangles a
@@ -1313,7 +1273,7 @@ s32 daMky_c::CleanupResources()
     gMarioCapModelFile.Release();
     gLuigiCapModelFile.Release();
     gWarioCapModelFile.Release();
-    data_ov030_02115d00.Release();
+    gMonkeyModelFile.Release();
     for (i = 0; i < 10; i++)
         data_ov030_02114824[i]->Release();
     return 1;
@@ -1367,12 +1327,12 @@ s32 daMky_c::InitResources()
     dExtSimpleModel_c::LoadFile(gMarioCapModelFile);
     dExtSimpleModel_c::LoadFile(gLuigiCapModelFile);
     dExtSimpleModel_c::LoadFile(gWarioCapModelFile);
-    mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov030_02115d00), 1, 1);
+    mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gMonkeyModelFile), 1, 1);
     for (i = 0; i < 10; i++)
         dExtFrameCtrl_c::LoadFile(*data_ov030_02114824[i]);
     if (mShadowModel.InitCylinder() == 0)
         return 0;
-    mAnmModel.SetAnim((BCA_File *)data_ov030_02115cf0.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gMonkeyWait1AnimationFile.filePtr, 0, 0x1000, 0);
     mAnmModel.speed = 0x1000;
     mdCcAc_c.Init(this, 0x28000, 0x64000, 0x800004, 0x49000);
     mWithMeshClsn.Init(this, 0x32000, 0x32000, 0, 0);
@@ -1418,18 +1378,10 @@ void daMky_c::OnTurnIntoEgg(daPly_c &player) {
     MarkForDestruction();
 }
 
-/* Reconstructed source-style name: SM64DS proves daMky_c through RTTI,
- * allocation size, vtable identity, and the MONKEY_STAR registry profile;
- * later EAD lineage supplies classInit. Exact original spelling is not
- * preserved. Historical alias: UkikiStar_Spawn. */
 daMky_c *daMky_c_classInit_MONKEY_STAR() {
     return new daMky_c();
 }
 
-/* Reconstructed source-style name: SM64DS proves daMky_c through RTTI,
- * allocation size, vtable identity, and the MONKEY_THIEF registry profile;
- * later EAD lineage supplies classInit. Exact original spelling is not
- * preserved. Historical alias: UkikiThief_Spawn. */
 daMky_c *daMky_c_classInit_MONKEY_THIEF() {
     return new daMky_c();
 }
@@ -1454,21 +1406,21 @@ enum {
     ASSET_MONKEY_WAIT4_BCA = 0x03b4
 };
 
-ModelFile data_ov030_02115d00(ASSET_MONKEY_BMD);
+ModelFile gMonkeyModelFile(ASSET_MONKEY_BMD);
 AnimFile gMonkeyHoldAnimationFile(ASSET_MONKEY_HOLD_BCA);
 AnimFile gMonkeyJumpStAnimationFile(ASSET_MONKEY_JUMP_ST_BCA);
 AnimFile gMonkeyJumpEdAnimationFile(ASSET_MONKEY_JUMP_ED_BCA);
 AnimFile gMonkeyRunStAnimationFile(ASSET_MONKEY_RUN_ST_BCA);
 AnimFile gMonkeyRunAnimationFile(ASSET_MONKEY_RUN_BCA);
 AnimFile gMonkeyRunEdAnimationFile(ASSET_MONKEY_RUN_ED_BCA);
-AnimFile data_ov030_02115cf0(ASSET_MONKEY_WAIT1_BCA);
+AnimFile gMonkeyWait1AnimationFile(ASSET_MONKEY_WAIT1_BCA);
 AnimFile gMonkeyWait2AnimationFile(ASSET_MONKEY_WAIT2_BCA);
 AnimFile gMonkeyWait3AnimationFile(ASSET_MONKEY_WAIT3_BCA);
 AnimFile gMonkeyWait4AnimationFile(ASSET_MONKEY_WAIT4_BCA);
 
 /* Eleven {enter, update} pairs. Brace-init is what makes __sinit copy the
  * 22 pointer-to-member constants; a constructor body here scalarizes. */
-extern "C" daMky_c::StateFunctions data_ov030_02115e0c[11] = {
+extern "C" daMky_c::StateFunctions sMkyStates[11] = {
     {&daMky_c::EnterState0, &daMky_c::St_Follow_Main},
     {&daMky_c::EnterState1, &daMky_c::St_KeepAway_Main},
     {&daMky_c::EnterState2, &daMky_c::St_Jump_Main},
@@ -1499,7 +1451,7 @@ inline MkyOff::MkyOff(int px, int py, int pz) {
     p[2] = pz;
 }
 
-MkyOff data_ov030_02115ddc[4] = {
+MkyOff sMkyCarryOffsets[4] = {
     MkyOff(0x1c000, -0x42000, 0x18000, 0),
     MkyOff(0x1c000, -0x28000, 0x28000),
     MkyOff(0x2b000, -0x42000, 0x18000),

@@ -1,8 +1,8 @@
 {
   "id": "ov006/unit020c8a30",
   "module": "ov006",
-  "source": "src/minigames/unit020c8a30.cpp",
-  "promoted_source": "src/minigames/unit020c8a30.cpp",
+  "source": "src/minigames/d_mg_puff.cpp",
+  "promoted_source": "src/minigames/d_mg_puff.cpp",
   "status": "promoted",
   "production_mode": "intact-object",
   "boundary_confidence": "medium",
@@ -35,121 +35,121 @@
       "end": "0x0214053c"
     },
     {
-      "name": ".data.data_ov006_02134b54",
+      "name": ".data.sPuffSpritesItalian",
       "input_section": ".data",
       "start": "0x02134b54",
       "end": "0x02134b60"
     },
     {
-      "name": ".data.data_ov006_02134b60",
+      "name": ".data.sPuffSpritesGerman",
       "input_section": ".data",
       "start": "0x02134b60",
       "end": "0x02134b6c"
     },
     {
-      "name": ".data.data_ov006_02134b6c",
+      "name": ".data.sPuffSpritesEnglish",
       "input_section": ".data",
       "start": "0x02134b6c",
       "end": "0x02134b78"
     },
     {
-      "name": ".data.data_ov006_02134b78",
+      "name": ".data.sPuffSpritesSpanish",
       "input_section": ".data",
       "start": "0x02134b78",
       "end": "0x02134b84"
     },
     {
-      "name": ".data.data_ov006_02134b84",
+      "name": ".data.sPuffSpritesFrench",
       "input_section": ".data",
       "start": "0x02134b84",
       "end": "0x02134b90"
     },
     {
-      "name": ".data.data_ov006_02134b90",
+      "name": ".data.sPuffGermanSprite1",
       "input_section": ".data",
       "start": "0x02134b90",
       "end": "0x02134ba8"
     },
     {
-      "name": ".data.data_ov006_02134ba8",
+      "name": ".data.sPuffGermanSprite2",
       "input_section": ".data",
       "start": "0x02134ba8",
       "end": "0x02134bc0"
     },
     {
-      "name": ".data.data_ov006_02134bc0",
+      "name": ".data.sPuffItalianSprite1",
       "input_section": ".data",
       "start": "0x02134bc0",
       "end": "0x02134bd8"
     },
     {
-      "name": ".data.data_ov006_02134bd8",
+      "name": ".data.sPuffFrenchSprite1",
       "input_section": ".data",
       "start": "0x02134bd8",
       "end": "0x02134bf0"
     },
     {
-      "name": ".data.data_ov006_02134bf0",
+      "name": ".data.sPuffEnglishSprite0",
       "input_section": ".data",
       "start": "0x02134bf0",
       "end": "0x02134c08"
     },
     {
-      "name": ".data.data_ov006_02134c08",
+      "name": ".data.sPuffFrenchSprite0",
       "input_section": ".data",
       "start": "0x02134c08",
       "end": "0x02134c20"
     },
     {
-      "name": ".data.data_ov006_02134c20",
+      "name": ".data.sPuffFrenchSprite2",
       "input_section": ".data",
       "start": "0x02134c20",
       "end": "0x02134c38"
     },
     {
-      "name": ".data.data_ov006_02134c38",
+      "name": ".data.sPuffSpanishSprite2",
       "input_section": ".data",
       "start": "0x02134c38",
       "end": "0x02134c50"
     },
     {
-      "name": ".data.data_ov006_02134c50",
+      "name": ".data.sPuffSpanishSprite1",
       "input_section": ".data",
       "start": "0x02134c50",
       "end": "0x02134c68"
     },
     {
-      "name": ".data.data_ov006_02134c68",
+      "name": ".data.sPuffEnglishSprite2",
       "input_section": ".data",
       "start": "0x02134c68",
       "end": "0x02134c80"
     },
     {
-      "name": ".data.data_ov006_02134c80",
+      "name": ".data.sPuffSpanishSprite0",
       "input_section": ".data",
       "start": "0x02134c80",
       "end": "0x02134c98"
     },
     {
-      "name": ".data.data_ov006_02134c98",
+      "name": ".data.sPuffGermanSprite0",
       "input_section": ".data",
       "start": "0x02134c98",
       "end": "0x02134cb0"
     },
     {
-      "name": ".data.data_ov006_02134cb0",
+      "name": ".data.sPuffEnglishSprite1",
       "input_section": ".data",
       "start": "0x02134cb0",
       "end": "0x02134cc8"
     },
     {
-      "name": ".data.data_ov006_02134cc8",
+      "name": ".data.sPuffItalianSprite0",
       "input_section": ".data",
       "start": "0x02134cc8",
       "end": "0x02134ce0"
     },
     {
-      "name": ".data.data_ov006_02134ce0",
+      "name": ".data.sPuffItalianSprite2",
       "input_section": ".data",
       "start": "0x02134ce0",
       "end": "0x02134cf8"
@@ -235,140 +235,140 @@
   ],
   "data": [
     {
-      "symbol": "data_ov006_02134b54",
+      "symbol": "sPuffSpritesItalian",
       "address": "0x02134b54",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "language table 0: three sprite-list pointers, one per Puff slot; Puff::Draw indexes sPuffSprites[GetGameLanguage()][mIndex] into it"
     },
     {
-      "symbol": "data_ov006_02134b60",
+      "symbol": "sPuffSpritesGerman",
       "address": "0x02134b60",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "language table 1: three sprite-list pointers, one per Puff slot; Puff::Draw indexes sPuffSprites[GetGameLanguage()][mIndex] into it"
     },
     {
-      "symbol": "data_ov006_02134b6c",
+      "symbol": "sPuffSpritesEnglish",
       "address": "0x02134b6c",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "language table 2: three sprite-list pointers, one per Puff slot; Puff::Draw indexes sPuffSprites[GetGameLanguage()][mIndex] into it"
     },
     {
-      "symbol": "data_ov006_02134b78",
+      "symbol": "sPuffSpritesSpanish",
       "address": "0x02134b78",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "language table 3: three sprite-list pointers, one per Puff slot; Puff::Draw indexes sPuffSprites[GetGameLanguage()][mIndex] into it"
     },
     {
-      "symbol": "data_ov006_02134b84",
+      "symbol": "sPuffSpritesFrench",
       "address": "0x02134b84",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "language table 4: three sprite-list pointers, one per Puff slot; Puff::Draw indexes sPuffSprites[GetGameLanguage()][mIndex] into it"
     },
     {
-      "symbol": "data_ov006_02134b90",
+      "symbol": "sPuffGermanSprite1",
       "address": "0x02134b90",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "one language slot's three sprite records; the third record's attr3 is 0xffff"
     },
     {
-      "symbol": "data_ov006_02134ba8",
+      "symbol": "sPuffGermanSprite2",
       "address": "0x02134ba8",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "one language slot's three sprite records; the third record's attr3 is 0xffff"
     },
     {
-      "symbol": "data_ov006_02134bc0",
+      "symbol": "sPuffItalianSprite1",
       "address": "0x02134bc0",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "one language slot's three sprite records; the third record's attr3 is 0xffff"
     },
     {
-      "symbol": "data_ov006_02134bd8",
+      "symbol": "sPuffFrenchSprite1",
       "address": "0x02134bd8",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "one language slot's three sprite records; the third record's attr3 is 0xffff"
     },
     {
-      "symbol": "data_ov006_02134bf0",
+      "symbol": "sPuffEnglishSprite0",
       "address": "0x02134bf0",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "one language slot's three sprite records; the third record's attr3 is 0xffff"
     },
     {
-      "symbol": "data_ov006_02134c08",
+      "symbol": "sPuffFrenchSprite0",
       "address": "0x02134c08",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "one language slot's three sprite records; the third record's attr3 is 0xffff"
     },
     {
-      "symbol": "data_ov006_02134c20",
+      "symbol": "sPuffFrenchSprite2",
       "address": "0x02134c20",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "one language slot's three sprite records; the third record's attr3 is 0xffff"
     },
     {
-      "symbol": "data_ov006_02134c38",
+      "symbol": "sPuffSpanishSprite2",
       "address": "0x02134c38",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "one language slot's three sprite records; the third record's attr3 is 0xffff"
     },
     {
-      "symbol": "data_ov006_02134c50",
+      "symbol": "sPuffSpanishSprite1",
       "address": "0x02134c50",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "one language slot's three sprite records; the third record's attr3 is 0xffff"
     },
     {
-      "symbol": "data_ov006_02134c68",
+      "symbol": "sPuffEnglishSprite2",
       "address": "0x02134c68",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "one language slot's three sprite records; the third record's attr3 is 0xffff"
     },
     {
-      "symbol": "data_ov006_02134c80",
+      "symbol": "sPuffSpanishSprite0",
       "address": "0x02134c80",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "one language slot's three sprite records; the third record's attr3 is 0xffff"
     },
     {
-      "symbol": "data_ov006_02134c98",
+      "symbol": "sPuffGermanSprite0",
       "address": "0x02134c98",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "one language slot's three sprite records; the third record's attr3 is 0xffff"
     },
     {
-      "symbol": "data_ov006_02134cb0",
+      "symbol": "sPuffEnglishSprite1",
       "address": "0x02134cb0",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "one language slot's three sprite records; the third record's attr3 is 0xffff"
     },
     {
-      "symbol": "data_ov006_02134cc8",
+      "symbol": "sPuffItalianSprite0",
       "address": "0x02134cc8",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "one language slot's three sprite records; the third record's attr3 is 0xffff"
     },
     {
-      "symbol": "data_ov006_02134ce0",
+      "symbol": "sPuffItalianSprite2",
       "address": "0x02134ce0",
       "size": "0x18",
       "binding": "STB_GLOBAL",
@@ -421,7 +421,7 @@
   ],
   "notes": [
     "Text-only fold of ten one-function shards (Puff_DrawAll .. Puff_Nothing). Callers by relocation: the shards at 0x020c70d0..0x020c7278 (draw/update/reset), dScMgJump_c, dScMgJump2_c, dScMgTrampoline_c and dScMgTrampoline2_c (reset), dMgJump3DMario_c (claim, 0x020c7930) and the unit at 0x020c8dd4 (claim, 0x020c9f28 and later).",
-    "2026-10-28 static-initializer fold: the file defines sPuffNextIndex, sPuffXTable and `Puff sPuffs[3]`. mwcc emits __sinit_unit020c8a30.cpp byte- and relocation-identical to the retired src/unnamed/ov006/__sinit_ov006_0212f660.c, and the old Puff_CleanupAll / Puff_ElemDtor / Puff_Nothing are now the compiler's __arraydtor$6 and Puff's inline D1/C1, emitted after the initializer in ROM order (the unit020cd744 TrmpLine shape). Puff_DrawAll starts at &sPuffs[2], the address sPuffPoolLast labels."
+    "2026-10-28 static-initializer fold: the file defines sPuffNextIndex, sPuffXTable and `Puff sPuffs[3]`. mwcc emits __sinit_d_mg_puff.cpp byte- and relocation-identical to the retired src/unnamed/ov006/__sinit_ov006_0212f660.c, and the old Puff_CleanupAll / Puff_ElemDtor / Puff_Nothing are now the compiler's __arraydtor$6 and Puff's inline D1/C1, emitted after the initializer in ROM order (the unit020cd744 TrmpLine shape). Puff_DrawAll starts at &sPuffs[2], the address sPuffPoolLast labels."
   ],
   "verification": {
     "round": "tools/tubuild.py verify -- text-only, whole shadow TU compiled once",
@@ -492,140 +492,140 @@
           "comparison": "NOBITS -- symbol/module gates"
         },
         {
-          "section": ".data.data_ov006_02134b54",
+          "section": ".data.sPuffSpritesItalian",
           "start": "0x02134b54",
           "end": "0x02134b60",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02134b60",
+          "section": ".data.sPuffSpritesGerman",
           "start": "0x02134b60",
           "end": "0x02134b6c",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02134b6c",
+          "section": ".data.sPuffSpritesEnglish",
           "start": "0x02134b6c",
           "end": "0x02134b78",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02134b78",
+          "section": ".data.sPuffSpritesSpanish",
           "start": "0x02134b78",
           "end": "0x02134b84",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02134b84",
+          "section": ".data.sPuffSpritesFrench",
           "start": "0x02134b84",
           "end": "0x02134b90",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02134b90",
+          "section": ".data.sPuffGermanSprite1",
           "start": "0x02134b90",
           "end": "0x02134ba8",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02134ba8",
+          "section": ".data.sPuffGermanSprite2",
           "start": "0x02134ba8",
           "end": "0x02134bc0",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02134bc0",
+          "section": ".data.sPuffItalianSprite1",
           "start": "0x02134bc0",
           "end": "0x02134bd8",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02134bd8",
+          "section": ".data.sPuffFrenchSprite1",
           "start": "0x02134bd8",
           "end": "0x02134bf0",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02134bf0",
+          "section": ".data.sPuffEnglishSprite0",
           "start": "0x02134bf0",
           "end": "0x02134c08",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02134c08",
+          "section": ".data.sPuffFrenchSprite0",
           "start": "0x02134c08",
           "end": "0x02134c20",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02134c20",
+          "section": ".data.sPuffFrenchSprite2",
           "start": "0x02134c20",
           "end": "0x02134c38",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02134c38",
+          "section": ".data.sPuffSpanishSprite2",
           "start": "0x02134c38",
           "end": "0x02134c50",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02134c50",
+          "section": ".data.sPuffSpanishSprite1",
           "start": "0x02134c50",
           "end": "0x02134c68",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02134c68",
+          "section": ".data.sPuffEnglishSprite2",
           "start": "0x02134c68",
           "end": "0x02134c80",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02134c80",
+          "section": ".data.sPuffSpanishSprite0",
           "start": "0x02134c80",
           "end": "0x02134c98",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02134c98",
+          "section": ".data.sPuffGermanSprite0",
           "start": "0x02134c98",
           "end": "0x02134cb0",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02134cb0",
+          "section": ".data.sPuffEnglishSprite1",
           "start": "0x02134cb0",
           "end": "0x02134cc8",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02134cc8",
+          "section": ".data.sPuffItalianSprite0",
           "start": "0x02134cc8",
           "end": "0x02134ce0",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02134ce0",
+          "section": ".data.sPuffItalianSprite2",
           "start": "0x02134ce0",
           "end": "0x02134cf8",
           "differingBytes": 0,
@@ -701,7 +701,7 @@
   },
   "init": [
     {
-      "symbol": "__sinit_unit020c8a30.cpp",
+      "symbol": "__sinit_d_mg_puff.cpp",
       "address": "0x0212f660",
       "size": "0x54",
       "binding": "STB_GLOBAL",
@@ -710,7 +710,7 @@
   ],
   "ctor": [
     {
-      "symbol": ".p__sinit_unit020c8a30.cpp",
+      "symbol": ".p__sinit_d_mg_puff.cpp",
       "address": "0x02133574",
       "size": "0x4",
       "binding": "STB_GLOBAL",
@@ -740,13 +740,13 @@
   ],
   "symbol_binding_rewrites": [
     {
-      "symbol": "__sinit_unit020c8a30.cpp",
+      "symbol": "__sinit_d_mg_puff.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the TU initializer local; DSD requires a configured global relocation destination at the same exact address"
     },
     {
-      "symbol": ".p__sinit_unit020c8a30.cpp",
+      "symbol": ".p__sinit_d_mg_puff.cpp",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"
@@ -840,7 +840,7 @@
       "source": "0x02133574",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "__sinit_unit020c8a30.cpp",
+      "symbol": "__sinit_d_mg_puff.cpp",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0212f660"
@@ -850,7 +850,7 @@
       "source": "0x0213b0e8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02134b54",
+      "symbol": "sPuffSpritesItalian",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02134b54"
@@ -860,7 +860,7 @@
       "source": "0x0213b0e4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02134b60",
+      "symbol": "sPuffSpritesGerman",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02134b60"
@@ -870,7 +870,7 @@
       "source": "0x0213b0e0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02134b84",
+      "symbol": "sPuffSpritesFrench",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02134b84"
@@ -880,7 +880,7 @@
       "source": "0x0213b0dc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02134b78",
+      "symbol": "sPuffSpritesSpanish",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02134b78"
@@ -890,157 +890,157 @@
       "source": "0x0213b0d8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02134b6c",
+      "symbol": "sPuffSpritesEnglish",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02134b6c"
     },
     {
-      "section": ".data.data_ov006_02134b54",
+      "section": ".data.sPuffSpritesItalian",
       "source": "0x02134b54",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02134cc8",
+      "symbol": "sPuffItalianSprite0",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02134cc8"
     },
     {
-      "section": ".data.data_ov006_02134b54",
+      "section": ".data.sPuffSpritesItalian",
       "source": "0x02134b58",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02134bc0",
+      "symbol": "sPuffItalianSprite1",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02134bc0"
     },
     {
-      "section": ".data.data_ov006_02134b54",
+      "section": ".data.sPuffSpritesItalian",
       "source": "0x02134b5c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02134ce0",
+      "symbol": "sPuffItalianSprite2",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02134ce0"
     },
     {
-      "section": ".data.data_ov006_02134b60",
+      "section": ".data.sPuffSpritesGerman",
       "source": "0x02134b60",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02134c98",
+      "symbol": "sPuffGermanSprite0",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02134c98"
     },
     {
-      "section": ".data.data_ov006_02134b60",
+      "section": ".data.sPuffSpritesGerman",
       "source": "0x02134b64",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02134b90",
+      "symbol": "sPuffGermanSprite1",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02134b90"
     },
     {
-      "section": ".data.data_ov006_02134b60",
+      "section": ".data.sPuffSpritesGerman",
       "source": "0x02134b68",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02134ba8",
+      "symbol": "sPuffGermanSprite2",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02134ba8"
     },
     {
-      "section": ".data.data_ov006_02134b6c",
+      "section": ".data.sPuffSpritesEnglish",
       "source": "0x02134b6c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02134bf0",
+      "symbol": "sPuffEnglishSprite0",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02134bf0"
     },
     {
-      "section": ".data.data_ov006_02134b6c",
+      "section": ".data.sPuffSpritesEnglish",
       "source": "0x02134b70",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02134cb0",
+      "symbol": "sPuffEnglishSprite1",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02134cb0"
     },
     {
-      "section": ".data.data_ov006_02134b6c",
+      "section": ".data.sPuffSpritesEnglish",
       "source": "0x02134b74",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02134c68",
+      "symbol": "sPuffEnglishSprite2",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02134c68"
     },
     {
-      "section": ".data.data_ov006_02134b78",
+      "section": ".data.sPuffSpritesSpanish",
       "source": "0x02134b78",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02134c80",
+      "symbol": "sPuffSpanishSprite0",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02134c80"
     },
     {
-      "section": ".data.data_ov006_02134b78",
+      "section": ".data.sPuffSpritesSpanish",
       "source": "0x02134b7c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02134c50",
+      "symbol": "sPuffSpanishSprite1",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02134c50"
     },
     {
-      "section": ".data.data_ov006_02134b78",
+      "section": ".data.sPuffSpritesSpanish",
       "source": "0x02134b80",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02134c38",
+      "symbol": "sPuffSpanishSprite2",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02134c38"
     },
     {
-      "section": ".data.data_ov006_02134b84",
+      "section": ".data.sPuffSpritesFrench",
       "source": "0x02134b84",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02134c08",
+      "symbol": "sPuffFrenchSprite0",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02134c08"
     },
     {
-      "section": ".data.data_ov006_02134b84",
+      "section": ".data.sPuffSpritesFrench",
       "source": "0x02134b88",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02134bd8",
+      "symbol": "sPuffFrenchSprite1",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02134bd8"
     },
     {
-      "section": ".data.data_ov006_02134b84",
+      "section": ".data.sPuffSpritesFrench",
       "source": "0x02134b8c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02134c20",
+      "symbol": "sPuffFrenchSprite2",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02134c20"

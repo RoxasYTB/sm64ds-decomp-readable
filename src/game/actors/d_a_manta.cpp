@@ -1,18 +1,6 @@
 //cpp
 /* daManta_c -- Jolly Roger Bay manta (MANTA 226).
  *
- * _ZTS at ov090 0x021341f4 names daManta_c. Base is dEnemyBase_c.
- * Swims the path in param1's low byte. Every 39 frames it drops a
- * WATER_RING (244) on bone 3 and remembers that ring's uniqueID.
- * Rings taken in that order play the collection jingle. Five of them,
- * then 30 frames, spawn STAR (178) with the star index from param1
- * bits 12..15. The cylinder on data_ov090_02134200 hurts PLAYER (191).
- *
- * daManta_c_classInit (historical alias MantaRay_Spawn) is
- * `new daManta_c()`. defer_codegen off, above the includes, lays
- * .text down in ROM order, so the factory follows InitResources.
- * g_profile_MANTA stays in its own file.
- *
  * What stays, and why:
  * - ExecuteSwim compares mRingIDs[mRingRead] with the hit
  *   ring's uniqueID in cartridge order (cmp r0, r1). Swapping the
@@ -60,20 +48,20 @@ enum {
     MANTA_STAR_FLAG = 0x40
 };
 
-extern ModelFile data_ov090_02134524;
+extern ModelFile gMantaModelFile;
 extern ModelFile gWRingModelFile;
 extern ModelFile gNumberModelFile;
-extern AnimFile data_ov090_0213452c;
+extern AnimFile gMantaSwimAnimationFile;
 extern unsigned char gGameMode;
 
-extern MantaState data_ov090_0213454c;
+extern MantaState sSwimState;
 
 /* Cylinder offset (0, -0x3c000, 0x50000): a POD twin, since a Vector3
  * global would carry its constructor into .bss. */
 struct MantaCylinderOffset {
     fx32 x, y, z;
 };
-extern MantaCylinderOffset data_ov090_02134200;
+extern MantaCylinderOffset sMantaHurtOffset;
 
 /* One written destructor. The compiler emits D1 then D0 from the
  * members above; D0 adds dEnemyBase_c's inline operator delete. */
@@ -83,13 +71,13 @@ static inline int IsPlayerActor(dActor_c *actor) {
     return actor->actorID == MANTA_PLAYER;
 }
 
-/* Cylinder follows data_ov090_02134200. A PLAYER inside it is hurt
+/* Cylinder follows sMantaHurtOffset. A PLAYER inside it is hurt
  * from this actor's position. */
 void daManta_c::HurtTouchingPlayer() {
     Vector3 offset;
-    offset.x = data_ov090_02134200.x;
-    offset.y = data_ov090_02134200.y;
-    offset.z = data_ov090_02134200.z;
+    offset.x = sMantaHurtOffset.x;
+    offset.y = sMantaHurtOffset.y;
+    offset.z = sMantaHurtOffset.z;
     mdCcAcPos_c.SetPosRelativeToActor(offset);
     unsigned int id = mdCcAcPos_c.otherOwner;
     if (id == 0)
@@ -184,7 +172,7 @@ int daManta_c::ExecuteSwim() {
 
 /* State init. Swim anim at 1.0, empty ring list. */
 int daManta_c::EnterSwim() {
-    mAnmModel.SetAnim((BCA_File *)data_ov090_0213452c.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gMantaSwimAnimationFile.filePtr, 0, 0x1000, 0);
     mHitRing = 0;
     mRingWrite = 0;
     mRingRead = 0;
@@ -227,10 +215,10 @@ void daManta_c::UpdateModelAndRingPos() {
 }
 
 int daManta_c::CleanupResources() {
-    data_ov090_02134524.Release();
+    gMantaModelFile.Release();
     gWRingModelFile.Release();
     gNumberModelFile.Release();
-    data_ov090_0213452c.Release();
+    gMantaSwimAnimationFile.Release();
     return 1;
 }
 
@@ -296,10 +284,10 @@ static inline int IsGameMode(int mode) {
 }
 
 int daManta_c::InitResources() {
-    mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov090_02134524), 1, -1);
+    mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gMantaModelFile), 1, -1);
     dExtSimpleModel_c::LoadFile(gWRingModelFile);
     dExtSimpleModel_c::LoadFile(gNumberModelFile);
-    dExtFrameCtrl_c::LoadFile(data_ov090_0213452c);
+    dExtFrameCtrl_c::LoadFile(gMantaSwimAnimationFile);
 
     mPathID = param1 & 0xff;
     mStarID = (param1 >> 12) & 15;
@@ -316,9 +304,9 @@ int daManta_c::InitResources() {
 
     {
         Vector3 offset;
-        offset.x = data_ov090_02134200.x;
-        offset.y = data_ov090_02134200.y;
-        offset.z = data_ov090_02134200.z;
+        offset.x = sMantaHurtOffset.x;
+        offset.y = sMantaHurtOffset.y;
+        offset.z = sMantaHurtOffset.z;
         mdCcAcPos_c.Init(this, offset, 0x150000, 0xc8000, 0x200004, 0);
     }
 
@@ -344,7 +332,7 @@ int daManta_c::InitResources() {
         }
     }
 
-    ChangeState(&data_ov090_0213454c);
+    ChangeState(&sSwimState);
     return 1;
 }
 
@@ -354,11 +342,11 @@ daManta_c *daManta_c_classInit() {
 
 /* dExtSimpleModel_c, anim, then the state record. The record's pointer-to-member
  * descriptors stay anonymous. This is what emits __sinit_d_a_manta.cpp. */
-ModelFile data_ov090_02134524(MANTA_MODEL_FILE);
-AnimFile data_ov090_0213452c(MANTA_SWIM_ANIMATION_FILE);
-MantaState data_ov090_0213454c = {
+ModelFile gMantaModelFile(MANTA_MODEL_FILE);
+AnimFile gMantaSwimAnimationFile(MANTA_SWIM_ANIMATION_FILE);
+MantaState sSwimState = {
     &daManta_c::EnterSwim,
     &daManta_c::ExecuteSwim,
 };
 
-MantaCylinderOffset data_ov090_02134200 = {0, -0x3c000, 0x50000};
+MantaCylinderOffset sMantaHurtOffset = {0, -0x3c000, 0x50000};

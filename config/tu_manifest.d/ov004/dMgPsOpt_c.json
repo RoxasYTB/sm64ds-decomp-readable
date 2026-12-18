@@ -152,7 +152,7 @@
       "symbol": "_ZTSN10dMgPsOpt_c11TouchIcon_cE",
       "address": "0x020bca84",
       "size": "0x0000001c",
-      "evidence": "The nested type's name string, 28 bytes at ov004:0x020bca84: \"N10dMgPsOpt_c11TouchIcon_cE\" and its NUL, read directly out of extracted/dsd/arm9_overlays/ov004.bin. Itanium length-prefixed nesting decodes it as dMgPsOpt_c::TouchIcon_c, so the outer name dMgPsOpt_c is the cartridge's own RTTI spelling and not a coined one -- there is no unnested _ZTS10dMgPsOpt_c anywhere under config/, because the outer class carries no RTTI of its own, and a flat probe for one therefore reads absent. It ends at 0x020bcaa0, exactly where data_ov004_020bcaa0 begins, which closes this entry's .data claim with no foreign symbol inside it. romdata_check scores it VERIFIED, 28 bytes equal to the cartridge."
+      "evidence": "The nested type's name string, 28 bytes at ov004:0x020bca84: \"N10dMgPsOpt_c11TouchIcon_cE\" and its NUL, read directly out of extracted/dsd/arm9_overlays/ov004.bin. Itanium length-prefixed nesting decodes it as dMgPsOpt_c::TouchIcon_c, so the outer name dMgPsOpt_c is the cartridge's own RTTI spelling and not a coined one -- there is no unnested _ZTS10dMgPsOpt_c anywhere under config/, because the outer class carries no RTTI of its own, and a flat probe for one therefore reads absent. It ends at 0x020bcaa0, exactly where sMgMenuScreenEnglish begins, which closes this entry's .data claim with no foreign symbol inside it. romdata_check scores it VERIFIED, 28 bytes equal to the cartridge."
     }
   ],
   "relocations": [

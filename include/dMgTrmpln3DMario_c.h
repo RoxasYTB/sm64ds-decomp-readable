@@ -5,65 +5,49 @@
 #include "dExtAnmModel_c.h"
 #include "dMgTrmpObjAdapter_c.h"
 
-/* dMgTrmpln3DMario_c, the Mario of Trampoline (ROM RTTI _ZTI18dMgTrmpln3DMario_c;
- * constructor 0x020cd12c, D1 0x020ccfc8; 0xd0 bytes, the stride the trampoline
- * scene's __cxa_vec_ctor builds four of).
- *
- * Built on dMgTrmpObjAdapter_c directly (its vtable 0x0213b2c4 ends in
- * dMgTrmpObjAdapter_c::Clear), which holds the jumper fields the drawn line
- * writes, the same as dMgTrmpln2Mario_c's (TrmpLine_PushJumper,
- * unit020cd744.cpp). The constructor, the non-virtual destructor and the four
- * slot overrides are the class's own, out of line in
- * src/minigames/d_mg_trmpln2_mario.cpp; GetPos, the first declared, is the key
- * function, so that file emits this vtable and typeinfo. Every state handler
- * and helper that receives the record in r0 is a member below; only the
- * module-level pool walkers stay free, plus IsOffstage (the scene passes one
- * Mario). The handler pointers the
- * cartridge's state records hold are {code, 0} pairs, i.e. member pointers
- * with no this-adjustment. Unnamed regions are read or written by one site at
- * most, or sit inside an embedded object. */
+/* dMgTrmpln3DMario_c, the Mario of Trampoline. */
 struct dMgTrmpln3DMario_c : dMgTrmpObjAdapter_c {
     dMgTrmpln3DMario_c();
     ~dMgTrmpln3DMario_c();
 
-    virtual Vector3 *GetPos();      /* 0x020cafac */
-    virtual Vector3 *GetPrevPos();  /* 0x020cafa4 */
-    virtual Vector3 *GetVelocity(); /* 0x020caf44 */
-    virtual int IsActive();         /* 0x020caf4c -- anything but missed */
+    virtual Vector3 *GetPos();
+    virtual Vector3 *GetPrevPos();
+    virtual Vector3 *GetVelocity();
+    virtual int IsActive();
 
     /* out of line, in ROM order */
-    void Render();           /* 0x020cafb4 */
-    void UpdateMatrix();     /* 0x020cafdc */
-    void Update();           /* 0x020cb030 -- dispatch, gravity, trail */
-    void ApplyGravity();     /* 0x020cb134 */
-    void StateKnockedOut();  /* 0x020cb16c */
-    void EnterByKind();      /* 0x020cb1a8 */
-    void StateGoal();        /* 0x020cb2b4 */
-    void EnterGoal();        /* 0x020cb528 */
-    void StateLand();        /* 0x020cb5c4 */
-    void EnterLand();        /* 0x020cb690 */
-    void StateFallToLedge(); /* 0x020cb72c */
-    void EnterFallToLedge(); /* 0x020cb814 */
-    void StateHardBounce();  /* 0x020cb838 */
-    void BounceOffLineA();   /* 0x020cbaec */
-    void StateBounce();      /* 0x020cbd7c */
-    void BounceOffLineB();   /* 0x020cbfd8 */
-    void JumpOff();          /* 0x020cc198 */
-    void StateMissed();      /* 0x020cc2ac */
-    void EnterMissed();      /* 0x020cc37c */
-    void StateFall();        /* 0x020cc408 */
-    void EnterFall();        /* 0x020cc618 */
-    void StateWalkBack();    /* 0x020cc63c */
-    void EnterWalkBack();    /* 0x020cc698 */
-    void StateOnLedge();     /* 0x020cc724 */
-    void EnterOnLedge();     /* 0x020cc8c8 */
-    void StateWalkIn();      /* 0x020cc9b8 */
-    void Trmp3DMario_EnterWalkIn(); /* 0x020cc9fc */
-    void StateOnGround();    /* 0x020ccae0 */
-    void EnterOnGround();    /* 0x020ccc8c */
-    void StateOffstage();    /* 0x020ccd64 */
-    void EnterOffstage();    /* 0x020ccd78 */
-    int Load();              /* 0x020cce0c -- anim banks, then offstage */
+    void Render();
+    void UpdateMatrix();
+    void Update();
+    void ApplyGravity();
+    void StateKnockedOut();
+    void EnterByKind();
+    void StateGoal();
+    void EnterGoal();
+    void StateLand();
+    void EnterLand();
+    void StateFallToLedge();
+    void EnterFallToLedge();
+    void StateHardBounce();
+    void BounceOffLineA();
+    void StateBounce();
+    void BounceOffLineB();
+    void JumpOff();
+    void StateMissed();
+    void EnterMissed();
+    void StateFall();
+    void EnterFall();
+    void StateWalkBack();
+    void EnterWalkBack();
+    void StateOnLedge();
+    void EnterOnLedge();
+    void StateWalkIn();
+    void Trmp3DMario_EnterWalkIn();
+    void StateOnGround();
+    void EnterOnGround();
+    void StateOffstage();
+    void EnterOffstage();
+    int Load();
 
     Vector3 mPos;           /* 0x1c */
     Vector3 mPrevPos;       /* 0x28 -- mPos before this frame's move */

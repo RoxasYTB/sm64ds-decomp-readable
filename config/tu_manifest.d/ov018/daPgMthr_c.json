@@ -267,7 +267,7 @@
       "evidence": "texture-sequence file handle constructed with file ID 0x3fd"
     },
     {
-      "symbol": "data_ov018_02113c00",
+      "symbol": "gPgMthrPenguinModelFile",
       "address": "0x02113c00",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -316,7 +316,7 @@
       "evidence": "compiler-local registration node is a configured relocation destination at 0x02113c40"
     },
     {
-      "symbol": "data_ov018_02113c4c",
+      "symbol": "sPgMthrStates",
       "address": "0x02113c4c",
       "size": "0x30",
       "binding": "STB_GLOBAL",
@@ -850,7 +850,7 @@
       "source": "0x02112d9c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov018_02113c00",
+      "symbol": "gPgMthrPenguinModelFile",
       "addend": 0,
       "target_module": "ov018",
       "target_address": "0x02113c00"
@@ -980,7 +980,7 @@
       "source": "0x02112de4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov018_02113c4c",
+      "symbol": "sPgMthrStates",
       "addend": 0,
       "target_module": "ov018",
       "target_address": "0x02113c4c"

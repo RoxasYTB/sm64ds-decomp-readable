@@ -38,7 +38,7 @@ struct daPicGate_c : dActor_c {
         u32 texCoord;            /* 0x14 -- written straight to GXTEXCOORD */
     };
 
-    /* One row of data_ov080_021277a8, 0x14 bytes. RippleHeight
+    /* One row of sWaveParamsByShape, 0x14 bytes. RippleHeight
        (RippleHeight) reads every field. */
     struct WaveParams {
         s32 amplitude;           /* 0x00 -- peak height; WaveAmplitude decays it

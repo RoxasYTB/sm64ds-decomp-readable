@@ -1,24 +1,18 @@
 //cpp
-/* daKpFr_c -- the chasing flame (KERONPA_FIRE), ov070.
+/* daKpFr_c -- the chasing flame (KERONPA_FIRE).
  *
- * It runs at 10.0 (0xa000) toward the closest visible player, turning 0x180
- * a frame, and goes out in a poof (func_ov070_02121c8c) after 105 frames or
- * against a wall. It will not run off a ledge: a step that finds no ground
- * within 50.0 below is undone (func_ov070_02121be4). A Mario it touches is
- * burnt (daPly_c::Burn) unless he is vanished.
+ * It runs at 10.0 toward the closest visible player, turning 0x180 a frame,
+ * and goes out (PutOut) after 105 frames or against a wall. It will not run
+ * off a ledge: a step that finds no ground within 50.0 below is undone
+ * (UndoLedgeStep). A player it touches is burnt (daPly_c::Burn) unless he is
+ * vanished; while Yoshi eats it, it enters state 1 (InitEaten / Eaten).
  *
- * _ZTS8daKpFr_c 0x0212340c. _ZTI8daKpFr_c 0x02123418.
- * _ZTV8daKpFr_c 0x02123448. The inline destructor in the header is the key
- * function: D1 at 0x02121b48, D0 at 0x02121b88, no D2.
- *
- * DO NOT "TIDY" THESE -- each one is load-bearing:
+ * Matching notes:
  *   mwcc emits one .text section per ordinary definition in reverse source
- *   order; the inline destructor group comes out retail D1 then D0, no D2.
- *   fx32[3] locals instead of Vector3, which declares its own
- *   destructor.
- *   FX_MUL's 64-bit product (one smull) in func_ov070_02121d50 is the
- *   matching form.
- *   func_ov070_02121d50 calls dBgCh_Actr_UpdateContinuous_Veneer, as the
+ *   order; the inline destructor group comes out D1 then D0, no D2.
+ *   fx32[3] locals instead of Vector3, which declares its own destructor.
+ *   FX_MUL's 64-bit product (one smull) in FollowGround is the matching
+ *   form, and FollowGround calls dBgCh_Actr_UpdateContinuous_Veneer, as the
  *   ROM does, not UpdateContinuous.
  */
 
@@ -34,18 +28,12 @@
 #include "math/CalcLib.h"
 #include "nitro/fx/fx_cp.h"
 
-/* The registry factory behind the KERONPA_FIRE profile.
- * `return new daKpFr_c()` emits 0x48 with the synthesized ctor storing
- * `_ZTV8daKpFr_c + 2`. Historical aliases: daKpFr_c_Spawn, FlameChompFire_Spawn. */
+/* The registry factory behind the KERONPA_FIRE profile. */
 daKpFr_c *daKpFr_c_classInit(void) {
     return new daKpFr_c();
 }
 
-/* Reconstructed source-style names: SM64DS proves the daKpFr_c RTTI identity,
- * KERONPA_FIRE registry ID, descriptor/factory relationship, and object shape;
- * later EAD lineage supplies the spelling prior. Exact original SM64DS
- * spellings are not preserved. Historical aliases: daKpFr_c_Spawn and
- * daKpFr_c_SpawnInfo. The descriptor is at ov070:0x02123424. */
+/* The actor profile. */
 SpawnInfo<daKpFr_c> g_profile_KERONPA_FIRE = {
     daKpFr_c_classInit, 0x010f, 0x0082, 0x00000006, 0x0001e000, 0x0003c000, 0x01000000, 0x01000000};
 
@@ -100,12 +88,12 @@ int daKpFr_c::CleanupResources()
     return 1;
 }
 
-extern daKpFrState data_ov070_021236ec[];
+extern daKpFrState sKpFrStates[];
 /* The ROM PMF constants the state table copies from (unlicensed .data):
  * the init/behavior halves of the two states, in retail copy order. */
 
 void daKpFr_c::SetState(int idx) {
-    mStateMethods = &data_ov070_021236ec[idx];
+    mStateMethods = &sKpFrStates[idx];
     CallStateInit();
 }
 
@@ -119,7 +107,7 @@ void daKpFr_c::CallStateBehavior() {
     (this->**method)();
 }
 
-int daKpFr_c::func_ov070_02121fb0()
+int daKpFr_c::InitChase()
 {
     mHorzSpeed = 40960;
     mStateTimer = 105;
@@ -128,10 +116,10 @@ int daKpFr_c::func_ov070_02121fb0()
 }
 
 
-int daKpFr_c::func_ov070_02121f18() {
+int daKpFr_c::Chase() {
     daPly_c *player;
     if (DecIfAbove0_Byte(&mStateTimer) == 0)
-        func_ov070_02121c8c();
+        PutOut();
     player = ClosestNonVanishPlayer();
     if (player) {
         short angleToPlayer = Vec3_HorzAngle(&mPos, &player->mPos);
@@ -139,15 +127,15 @@ int daKpFr_c::func_ov070_02121f18() {
         mPrevAngle.y = mAngle.y;
     }
   UpdatePos(&mdCcAc_c);
-  func_ov070_02121be4();
-  func_ov070_02121d50(&mWithMeshClsn);
-  func_ov070_02121cbc();
+  UndoLedgeStep();
+  FollowGround(&mWithMeshClsn);
+  BurnTouchedPlayer();
   mdCcAc_c.Clear();
   mdCcAc_c.Update();
   return 1;
 }
 
-int daKpFr_c::func_ov070_02121ef8()
+int daKpFr_c::InitEaten()
 {
     mdCcAc_c.Clear();
     mStateResult = 1;
@@ -162,9 +150,9 @@ static inline int IsInYoshiMouth(dActor_c *actor) {
     return (actor->mFlags & 0x40000) != 0;
 }
 
-int daKpFr_c::func_ov070_02121eb0() {
+int daKpFr_c::Eaten() {
     if (!IsBeingEaten(this) && !IsInYoshiMouth(this))
-        func_ov070_02121c8c();
+        PutOut();
     return 1;
 }
 
@@ -186,7 +174,7 @@ void daKpFr_c::UpdateShadow() {
  * proven typed ABI seam. ROM calls the UpdateContinuous veneer, not the
  * method. FX_MUL's 64-bit product is the smull the ROM uses. */
 
-void daKpFr_c::func_ov070_02121d50(dBgCh_Actr *clsn) {
+void daKpFr_c::FollowGround(dBgCh_Actr *clsn) {
     Vector3 normal;
     dBgCh_Actr_UpdateContinuous_Veneer(clsn);
     if (clsn->IsOnGround()) {
@@ -198,12 +186,12 @@ void daKpFr_c::func_ov070_02121d50(dBgCh_Actr *clsn) {
         }
     }
     if (clsn->IsOnWall())
-        func_ov070_02121c8c();
+        PutOut();
 }
 
 void func_02012694(unsigned int id, const Vector3 *pos);
 
-void daKpFr_c::func_ov070_02121cbc(){
+void daKpFr_c::BurnTouchedPlayer(){
   dActor_c* found;
   daPly_c *player;
   int b;
@@ -221,17 +209,17 @@ void daKpFr_c::func_ov070_02121cbc(){
   }
   if (player->mIsVanish != 0) return;
   player->Burn();
-  func_ov070_02121c8c();
+  PutOut();
 }
 
-void daKpFr_c::func_ov070_02121c8c()
+void daKpFr_c::PutOut()
 {
     func_02012694(0x166, &mCamSpacePos);
     SmallPoofDust();
     MarkForDestruction();
 }
 
-void daKpFr_c::func_ov070_02121be4()
+void daKpFr_c::UndoLedgeStep()
 {
     Vector3 pos;
 
@@ -271,7 +259,7 @@ int daKpFr_c::OnYoshiTryEat()
 /* Static-init globals (was the handwritten __sinit_ov070_02123030 shard).
  * The two-entry state table plain-copied from the ROM PMF constants, in
  * retail copy order: state 0's init/behavior halves, then state 1's. */
-daKpFrState data_ov070_021236ec[2] = {
-    {&daKpFr_c::func_ov070_02121fb0, &daKpFr_c::func_ov070_02121f18},
-    {&daKpFr_c::func_ov070_02121ef8, &daKpFr_c::func_ov070_02121eb0},
+daKpFrState sKpFrStates[2] = {
+    {&daKpFr_c::InitChase, &daKpFr_c::Chase},
+    {&daKpFr_c::InitEaten, &daKpFr_c::Eaten},
 };

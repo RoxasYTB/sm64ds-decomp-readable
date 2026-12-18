@@ -1,16 +1,9 @@
 //cpp
-/* dMg3DHeyhoObjAdapter_c translation unit, ov006 0x020c4048..0x020c6f8c: the class's
-   base constructor (its vtable and RTTI stay at their ROM homes in the module's unowned .data),
-   the Heyho (Shy Guy) record's member functions, and the pool functions the Jump scenes call
-   (see config/tu_manifest.d/ov006/dMg3DHeyhoObjAdapter_c.json).
-   Function order is the reverse of the ROM: mwccarm 2004/b56 emits .text in reverse source order.
-
-   leftovers:
+/*   leftovers:
    - Heyho::mMotion is a real pointer to member, and every motion is a Heyho member. Each
      &Heyho::X the motions are installed from and compared against is its own {fn, 0}
-     constant in .data (23 of them at 0x0213af18..0x0213afd0, one per use).
-   - Heyho::mAnmModel is a real dExtAnmModel_c. Heyho's own constructor and destructor (ROM
-     0x020c6f70 and 0x020c6f3c) construct and destroy it.
+     constant in .data.
+   - Heyho::mAnmModel is a real dExtAnmModel_c. Heyho's own constructor and destructor construct and destroy it.
    - The model and animation handles are file-scope objects; mwcc emits their sinit and
      destructor registration. The six +-256 side offsets are function-local static Vector3s,
      so their guards and registrations are inline in the three starters.
@@ -57,7 +50,7 @@ extern int sHeyhoScorePopups;
 extern int sHeyhoLayout;
 extern Heyho *sHeyhos;
 extern int sHeyhoCount;
-extern int data_ov006_021403b8[];
+extern int sHeyhoTakenRows[];
 extern char *sJumpAdapters[];
 extern void *data_ov006_021402fc;
 /* Path tables, smallest first so equal-size ties stay in address order. */
@@ -2055,12 +2048,12 @@ void Heyho_SpawnAll(void *arg0, int layout) {
             int col = RAND_FX_SCALE(4);
             int j;
             for (j = 0; j < i - 3; j++) {
-                if (row == data_ov006_021403b8[j]) {
+                if (row == sHeyhoTakenRows[j]) {
                     row = RAND_FX_SCALE(4);
                     j = 0;
                 }
             }
-            data_ov006_021403b8[i - 3] = row;
+            sHeyhoTakenRows[i - 3] = row;
             sHeyhos[i].mPhase = 0;
             sHeyhos[i].StartMotionFlyIn(&sHeyhoFlyInPaths[row][col]);
             sHeyhos[i].UpdateMatrix();
@@ -2168,7 +2161,7 @@ int sHeyhoScorePopups;
 int sHeyhoLayout;
 Heyho *sHeyhos;
 int sHeyhoCount;
-int data_ov006_021403b8[3];
+int sHeyhoTakenRows[3];
 char *sJumpAdapters[3];
 }
 

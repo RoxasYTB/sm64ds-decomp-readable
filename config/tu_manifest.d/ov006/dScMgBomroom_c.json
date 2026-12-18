@@ -84,175 +84,175 @@
       "end": "0x02134f34"
     },
     {
-      "name": ".data.data_ov006_02133a80",
+      "name": ".data.sBomroomMarkerLitSprite2",
       "input_section": ".data",
       "start": "0x02133a80",
       "end": "0x02133a98"
     },
     {
-      "name": ".data.data_ov006_02133a98",
+      "name": ".data.sBomroomMarkerLitSprite1",
       "input_section": ".data",
       "start": "0x02133a98",
       "end": "0x02133ab0"
     },
     {
-      "name": ".data.data_ov006_02133ab0",
+      "name": ".data.sBomroomMarkerLitSprite0",
       "input_section": ".data",
       "start": "0x02133ab0",
       "end": "0x02133ac8"
     },
     {
-      "name": ".data.data_ov006_02133ac8",
+      "name": ".data.sBomroomMarkerLitSprite3",
       "input_section": ".data",
       "start": "0x02133ac8",
       "end": "0x02133ae0"
     },
     {
-      "name": ".data.data_ov006_02133af0",
+      "name": ".data.sBomroomMarkerPlainSprite2",
       "input_section": ".data",
       "start": "0x02133af0",
       "end": "0x02133b28"
     },
     {
-      "name": ".data.data_ov006_02133b28",
+      "name": ".data.sBomroomMarkerPlainSprite3",
       "input_section": ".data",
       "start": "0x02133b28",
       "end": "0x02133b60"
     },
     {
-      "name": ".data.data_ov006_02133b60",
+      "name": ".data.sBomroomMarkerPlainSprite0",
       "input_section": ".data",
       "start": "0x02133b60",
       "end": "0x02133ba0"
     },
     {
-      "name": ".data.data_ov006_02133ba0",
+      "name": ".data.sBomroomMarkerPlainSprite1",
       "input_section": ".data",
       "start": "0x02133ba0",
       "end": "0x02133be0"
     },
     {
-      "name": ".data.data_ov006_021342d0",
+      "name": ".data.sBomroomHatchPanelSprite1",
       "input_section": ".data",
       "start": "0x021342d0",
       "end": "0x021342f0"
     },
     {
-      "name": ".data.data_ov006_021342f0",
+      "name": ".data.sBomroomHatchPanelSprite2",
       "input_section": ".data",
       "start": "0x021342f0",
       "end": "0x02134310"
     },
     {
-      "name": ".data.data_ov006_02134310",
+      "name": ".data.sBomroomHatchPanelSprite3",
       "input_section": ".data",
       "start": "0x02134310",
       "end": "0x02134340"
     },
     {
-      "name": ".data.data_ov006_02134340",
+      "name": ".data.sBomroomHatchPanelSprite0",
       "input_section": ".data",
       "start": "0x02134340",
       "end": "0x02134370"
     },
     {
-      "name": ".data.data_ov006_02134370",
+      "name": ".data.sBomroomHatchPanelSprite4",
       "input_section": ".data",
       "start": "0x02134370",
       "end": "0x021343a0"
     },
     {
-      "name": ".data.data_ov006_021343a0",
+      "name": ".data.sBomroomTopDoorSprite1",
       "input_section": ".data",
       "start": "0x021343a0",
       "end": "0x021343b0"
     },
     {
-      "name": ".data.data_ov006_021343c4",
+      "name": ".data.sBomroomTopDoorSprite3",
       "input_section": ".data",
       "start": "0x021343c4",
       "end": "0x021343e4"
     },
     {
-      "name": ".data.data_ov006_021343e4",
+      "name": ".data.sBomroomTopDoorSprite2",
       "input_section": ".data",
       "start": "0x021343e4",
       "end": "0x02134404"
     },
     {
-      "name": ".data.data_ov006_02134404",
+      "name": ".data.sBomroomTopDoorSprite0",
       "input_section": ".data",
       "start": "0x02134404",
       "end": "0x02134444"
     },
     {
-      "name": ".data.data_ov006_02134444",
+      "name": ".data.sBomroomTopDoorSprite4",
       "input_section": ".data",
       "start": "0x02134444",
       "end": "0x02134484"
     },
     {
-      "name": ".data.data_ov006_02134484",
+      "name": ".data.sBomroomPenGateSprite3",
       "input_section": ".data",
       "start": "0x02134484",
       "end": "0x021344a4"
     },
     {
-      "name": ".data.data_ov006_021344a4",
+      "name": ".data.sBomroomPenGateSprite8",
       "input_section": ".data",
       "start": "0x021344a4",
       "end": "0x021344c4"
     },
     {
-      "name": ".data.data_ov006_021344c4",
+      "name": ".data.sBomroomPenGateSprite5",
       "input_section": ".data",
       "start": "0x021344c4",
       "end": "0x021344ec"
     },
     {
-      "name": ".data.data_ov006_02134514",
+      "name": ".data.sBomroomPenGateSprite0",
       "input_section": ".data",
       "start": "0x02134514",
       "end": "0x0213453c"
     },
     {
-      "name": ".data.data_ov006_0213453c",
+      "name": ".data.sBomroomPenGateSprite6",
       "input_section": ".data",
       "start": "0x0213453c",
       "end": "0x0213456c"
     },
     {
-      "name": ".data.data_ov006_0213456c",
+      "name": ".data.sBomroomPenGateSprite4",
       "input_section": ".data",
       "start": "0x0213456c",
       "end": "0x021345ac"
     },
     {
-      "name": ".data.data_ov006_021345ac",
+      "name": ".data.sBomroomPenGateSprite9",
       "input_section": ".data",
       "start": "0x021345ac",
       "end": "0x021345ec"
     },
     {
-      "name": ".data.data_ov006_021345ec",
+      "name": ".data.sBomroomPenGateSprite2",
       "input_section": ".data",
       "start": "0x021345ec",
       "end": "0x0213462c"
     },
     {
-      "name": ".data.data_ov006_0213462c",
+      "name": ".data.sBomroomPenGateSprite7",
       "input_section": ".data",
       "start": "0x0213462c",
       "end": "0x0213466c"
     },
     {
-      "name": ".data.data_ov006_0213466c",
+      "name": ".data.sBomroomPenGateSprite1",
       "input_section": ".data",
       "start": "0x0213466c",
       "end": "0x021346bc"
     },
     {
-      "name": ".data.data_ov006_02134f34",
+      "name": ".data.sBomroomRoundOverSprite0",
       "input_section": ".data",
       "start": "0x02134f34",
       "end": "0x02134fdc"
@@ -836,28 +836,28 @@
       "evidence": "initialized ROM object"
     },
     {
-      "symbol": "data_ov006_02133a80",
+      "symbol": "sBomroomMarkerLitSprite2",
       "address": "0x02133a80",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov006_02133a98",
+      "symbol": "sBomroomMarkerLitSprite1",
       "address": "0x02133a98",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov006_02133ab0",
+      "symbol": "sBomroomMarkerLitSprite0",
       "address": "0x02133ab0",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov006_02133ac8",
+      "symbol": "sBomroomMarkerLitSprite3",
       "address": "0x02133ac8",
       "size": "0x18",
       "binding": "STB_GLOBAL",
@@ -871,28 +871,28 @@
       "evidence": "initialized ROM object"
     },
     {
-      "symbol": "data_ov006_02133af0",
+      "symbol": "sBomroomMarkerPlainSprite2",
       "address": "0x02133af0",
       "size": "0x38",
       "binding": "STB_GLOBAL",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov006_02133b28",
+      "symbol": "sBomroomMarkerPlainSprite3",
       "address": "0x02133b28",
       "size": "0x38",
       "binding": "STB_GLOBAL",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov006_02133b60",
+      "symbol": "sBomroomMarkerPlainSprite0",
       "address": "0x02133b60",
       "size": "0x40",
       "binding": "STB_GLOBAL",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov006_02133ba0",
+      "symbol": "sBomroomMarkerPlainSprite1",
       "address": "0x02133ba0",
       "size": "0x40",
       "binding": "STB_GLOBAL",
@@ -906,42 +906,42 @@
       "evidence": "initialized ROM object"
     },
     {
-      "symbol": "data_ov006_021342d0",
+      "symbol": "sBomroomHatchPanelSprite1",
       "address": "0x021342d0",
       "size": "0x20",
       "binding": "STB_GLOBAL",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov006_021342f0",
+      "symbol": "sBomroomHatchPanelSprite2",
       "address": "0x021342f0",
       "size": "0x20",
       "binding": "STB_GLOBAL",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov006_02134310",
+      "symbol": "sBomroomHatchPanelSprite3",
       "address": "0x02134310",
       "size": "0x30",
       "binding": "STB_GLOBAL",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov006_02134340",
+      "symbol": "sBomroomHatchPanelSprite0",
       "address": "0x02134340",
       "size": "0x30",
       "binding": "STB_GLOBAL",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov006_02134370",
+      "symbol": "sBomroomHatchPanelSprite4",
       "address": "0x02134370",
       "size": "0x30",
       "binding": "STB_GLOBAL",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov006_021343a0",
+      "symbol": "sBomroomTopDoorSprite1",
       "address": "0x021343a0",
       "size": "0x10",
       "binding": "STB_GLOBAL",
@@ -955,49 +955,49 @@
       "evidence": "initialized ROM object"
     },
     {
-      "symbol": "data_ov006_021343c4",
+      "symbol": "sBomroomTopDoorSprite3",
       "address": "0x021343c4",
       "size": "0x20",
       "binding": "STB_GLOBAL",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov006_021343e4",
+      "symbol": "sBomroomTopDoorSprite2",
       "address": "0x021343e4",
       "size": "0x20",
       "binding": "STB_GLOBAL",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov006_02134404",
+      "symbol": "sBomroomTopDoorSprite0",
       "address": "0x02134404",
       "size": "0x40",
       "binding": "STB_GLOBAL",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov006_02134444",
+      "symbol": "sBomroomTopDoorSprite4",
       "address": "0x02134444",
       "size": "0x40",
       "binding": "STB_GLOBAL",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov006_02134484",
+      "symbol": "sBomroomPenGateSprite3",
       "address": "0x02134484",
       "size": "0x20",
       "binding": "STB_GLOBAL",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov006_021344a4",
+      "symbol": "sBomroomPenGateSprite8",
       "address": "0x021344a4",
       "size": "0x20",
       "binding": "STB_GLOBAL",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov006_021344c4",
+      "symbol": "sBomroomPenGateSprite5",
       "address": "0x021344c4",
       "size": "0x28",
       "binding": "STB_GLOBAL",
@@ -1011,49 +1011,49 @@
       "evidence": "initialized ROM object"
     },
     {
-      "symbol": "data_ov006_02134514",
+      "symbol": "sBomroomPenGateSprite0",
       "address": "0x02134514",
       "size": "0x28",
       "binding": "STB_GLOBAL",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov006_0213453c",
+      "symbol": "sBomroomPenGateSprite6",
       "address": "0x0213453c",
       "size": "0x30",
       "binding": "STB_GLOBAL",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov006_0213456c",
+      "symbol": "sBomroomPenGateSprite4",
       "address": "0x0213456c",
       "size": "0x40",
       "binding": "STB_GLOBAL",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov006_021345ac",
+      "symbol": "sBomroomPenGateSprite9",
       "address": "0x021345ac",
       "size": "0x40",
       "binding": "STB_GLOBAL",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov006_021345ec",
+      "symbol": "sBomroomPenGateSprite2",
       "address": "0x021345ec",
       "size": "0x40",
       "binding": "STB_GLOBAL",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov006_0213462c",
+      "symbol": "sBomroomPenGateSprite7",
       "address": "0x0213462c",
       "size": "0x40",
       "binding": "STB_GLOBAL",
       "evidence": "OAM list ending at attr3 0xffff"
     },
     {
-      "symbol": "data_ov006_0213466c",
+      "symbol": "sBomroomPenGateSprite1",
       "address": "0x0213466c",
       "size": "0x50",
       "binding": "STB_GLOBAL",
@@ -1067,7 +1067,7 @@
       "evidence": "initialized ROM object"
     },
     {
-      "symbol": "data_ov006_02134f34",
+      "symbol": "sBomroomRoundOverSprite0",
       "address": "0x02134f34",
       "size": "0xa8",
       "binding": "STB_GLOBAL",
@@ -2060,7 +2060,7 @@
       "source": "0x02133a70",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02133ab0",
+      "symbol": "sBomroomMarkerLitSprite0",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02133ab0"
@@ -2070,7 +2070,7 @@
       "source": "0x02133a74",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02133a98",
+      "symbol": "sBomroomMarkerLitSprite1",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02133a98"
@@ -2080,7 +2080,7 @@
       "source": "0x02133a78",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02133a80",
+      "symbol": "sBomroomMarkerLitSprite2",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02133a80"
@@ -2090,7 +2090,7 @@
       "source": "0x02133a7c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02133ac8",
+      "symbol": "sBomroomMarkerLitSprite3",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02133ac8"
@@ -2100,7 +2100,7 @@
       "source": "0x02133ae0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02133b60",
+      "symbol": "sBomroomMarkerPlainSprite0",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02133b60"
@@ -2110,7 +2110,7 @@
       "source": "0x02133ae4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02133ba0",
+      "symbol": "sBomroomMarkerPlainSprite1",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02133ba0"
@@ -2120,7 +2120,7 @@
       "source": "0x02133ae8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02133af0",
+      "symbol": "sBomroomMarkerPlainSprite2",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02133af0"
@@ -2130,7 +2130,7 @@
       "source": "0x02133aec",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02133b28",
+      "symbol": "sBomroomMarkerPlainSprite3",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02133b28"
@@ -2140,7 +2140,7 @@
       "source": "0x021342bc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02134340",
+      "symbol": "sBomroomHatchPanelSprite0",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02134340"
@@ -2150,7 +2150,7 @@
       "source": "0x021342c0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_021342d0",
+      "symbol": "sBomroomHatchPanelSprite1",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x021342d0"
@@ -2160,7 +2160,7 @@
       "source": "0x021342c4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_021342f0",
+      "symbol": "sBomroomHatchPanelSprite2",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x021342f0"
@@ -2170,7 +2170,7 @@
       "source": "0x021342c8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02134310",
+      "symbol": "sBomroomHatchPanelSprite3",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02134310"
@@ -2180,7 +2180,7 @@
       "source": "0x021342cc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02134370",
+      "symbol": "sBomroomHatchPanelSprite4",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02134370"
@@ -2190,7 +2190,7 @@
       "source": "0x021343b0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02134404",
+      "symbol": "sBomroomTopDoorSprite0",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02134404"
@@ -2200,7 +2200,7 @@
       "source": "0x021343b4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_021343a0",
+      "symbol": "sBomroomTopDoorSprite1",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x021343a0"
@@ -2210,7 +2210,7 @@
       "source": "0x021343b8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_021343e4",
+      "symbol": "sBomroomTopDoorSprite2",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x021343e4"
@@ -2220,7 +2220,7 @@
       "source": "0x021343bc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_021343c4",
+      "symbol": "sBomroomTopDoorSprite3",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x021343c4"
@@ -2230,7 +2230,7 @@
       "source": "0x021343c0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02134444",
+      "symbol": "sBomroomTopDoorSprite4",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02134444"
@@ -2240,7 +2240,7 @@
       "source": "0x021344ec",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02134514",
+      "symbol": "sBomroomPenGateSprite0",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02134514"
@@ -2250,7 +2250,7 @@
       "source": "0x021344f0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213466c",
+      "symbol": "sBomroomPenGateSprite1",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213466c"
@@ -2260,7 +2260,7 @@
       "source": "0x021344f4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_021345ec",
+      "symbol": "sBomroomPenGateSprite2",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x021345ec"
@@ -2270,7 +2270,7 @@
       "source": "0x021344f8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02134484",
+      "symbol": "sBomroomPenGateSprite3",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02134484"
@@ -2280,7 +2280,7 @@
       "source": "0x021344fc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213456c",
+      "symbol": "sBomroomPenGateSprite4",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213456c"
@@ -2290,7 +2290,7 @@
       "source": "0x02134500",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_021344c4",
+      "symbol": "sBomroomPenGateSprite5",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x021344c4"
@@ -2300,7 +2300,7 @@
       "source": "0x02134504",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213453c",
+      "symbol": "sBomroomPenGateSprite6",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213453c"
@@ -2310,7 +2310,7 @@
       "source": "0x02134508",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213462c",
+      "symbol": "sBomroomPenGateSprite7",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213462c"
@@ -2320,7 +2320,7 @@
       "source": "0x0213450c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_021344a4",
+      "symbol": "sBomroomPenGateSprite8",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x021344a4"
@@ -2330,7 +2330,7 @@
       "source": "0x02134510",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_021345ac",
+      "symbol": "sBomroomPenGateSprite9",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x021345ac"
@@ -2340,7 +2340,7 @@
       "source": "0x02134f30",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02134f34",
+      "symbol": "sBomroomRoundOverSprite0",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02134f34"
@@ -2955,203 +2955,203 @@
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02133a80",
+          "section": ".data.sBomroomMarkerLitSprite2",
           "start": "0x02133a80",
           "end": "0x02133a98",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02133a98",
+          "section": ".data.sBomroomMarkerLitSprite1",
           "start": "0x02133a98",
           "end": "0x02133ab0",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02133ab0",
+          "section": ".data.sBomroomMarkerLitSprite0",
           "start": "0x02133ab0",
           "end": "0x02133ac8",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02133ac8",
+          "section": ".data.sBomroomMarkerLitSprite3",
           "start": "0x02133ac8",
           "end": "0x02133ae0",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02133af0",
+          "section": ".data.sBomroomMarkerPlainSprite2",
           "start": "0x02133af0",
           "end": "0x02133b28",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02133b28",
+          "section": ".data.sBomroomMarkerPlainSprite3",
           "start": "0x02133b28",
           "end": "0x02133b60",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02133b60",
+          "section": ".data.sBomroomMarkerPlainSprite0",
           "start": "0x02133b60",
           "end": "0x02133ba0",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02133ba0",
+          "section": ".data.sBomroomMarkerPlainSprite1",
           "start": "0x02133ba0",
           "end": "0x02133be0",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_021342d0",
+          "section": ".data.sBomroomHatchPanelSprite1",
           "start": "0x021342d0",
           "end": "0x021342f0",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_021342f0",
+          "section": ".data.sBomroomHatchPanelSprite2",
           "start": "0x021342f0",
           "end": "0x02134310",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02134310",
+          "section": ".data.sBomroomHatchPanelSprite3",
           "start": "0x02134310",
           "end": "0x02134340",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02134340",
+          "section": ".data.sBomroomHatchPanelSprite0",
           "start": "0x02134340",
           "end": "0x02134370",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02134370",
+          "section": ".data.sBomroomHatchPanelSprite4",
           "start": "0x02134370",
           "end": "0x021343a0",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_021343a0",
+          "section": ".data.sBomroomTopDoorSprite1",
           "start": "0x021343a0",
           "end": "0x021343b0",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_021343c4",
+          "section": ".data.sBomroomTopDoorSprite3",
           "start": "0x021343c4",
           "end": "0x021343e4",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_021343e4",
+          "section": ".data.sBomroomTopDoorSprite2",
           "start": "0x021343e4",
           "end": "0x02134404",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02134404",
+          "section": ".data.sBomroomTopDoorSprite0",
           "start": "0x02134404",
           "end": "0x02134444",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02134444",
+          "section": ".data.sBomroomTopDoorSprite4",
           "start": "0x02134444",
           "end": "0x02134484",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02134484",
+          "section": ".data.sBomroomPenGateSprite3",
           "start": "0x02134484",
           "end": "0x021344a4",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_021344a4",
+          "section": ".data.sBomroomPenGateSprite8",
           "start": "0x021344a4",
           "end": "0x021344c4",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_021344c4",
+          "section": ".data.sBomroomPenGateSprite5",
           "start": "0x021344c4",
           "end": "0x021344ec",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02134514",
+          "section": ".data.sBomroomPenGateSprite0",
           "start": "0x02134514",
           "end": "0x0213453c",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_0213453c",
+          "section": ".data.sBomroomPenGateSprite6",
           "start": "0x0213453c",
           "end": "0x0213456c",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_0213456c",
+          "section": ".data.sBomroomPenGateSprite4",
           "start": "0x0213456c",
           "end": "0x021345ac",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_021345ac",
+          "section": ".data.sBomroomPenGateSprite9",
           "start": "0x021345ac",
           "end": "0x021345ec",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_021345ec",
+          "section": ".data.sBomroomPenGateSprite2",
           "start": "0x021345ec",
           "end": "0x0213462c",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_0213462c",
+          "section": ".data.sBomroomPenGateSprite7",
           "start": "0x0213462c",
           "end": "0x0213466c",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_0213466c",
+          "section": ".data.sBomroomPenGateSprite1",
           "start": "0x0213466c",
           "end": "0x021346bc",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02134f34",
+          "section": ".data.sBomroomRoundOverSprite0",
           "start": "0x02134f34",
           "end": "0x02134fdc",
           "differingBytes": 0,
@@ -3358,7 +3358,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02133a80",
+            "section": ".data.sBomroomMarkerLitSprite2",
             "original": [
               21
             ],
@@ -3367,7 +3367,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02133a98",
+            "section": ".data.sBomroomMarkerLitSprite1",
             "original": [
               23
             ],
@@ -3376,7 +3376,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02133ab0",
+            "section": ".data.sBomroomMarkerLitSprite0",
             "original": [
               22
             ],
@@ -3385,7 +3385,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02133ac8",
+            "section": ".data.sBomroomMarkerLitSprite3",
             "original": [
               24
             ],
@@ -3394,7 +3394,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02133af0",
+            "section": ".data.sBomroomMarkerPlainSprite2",
             "original": [
               41
             ],
@@ -3403,7 +3403,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02133b28",
+            "section": ".data.sBomroomMarkerPlainSprite3",
             "original": [
               40
             ],
@@ -3412,7 +3412,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02133b60",
+            "section": ".data.sBomroomMarkerPlainSprite0",
             "original": [
               43
             ],
@@ -3421,7 +3421,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02133ba0",
+            "section": ".data.sBomroomMarkerPlainSprite1",
             "original": [
               47
             ],
@@ -3430,7 +3430,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_021342d0",
+            "section": ".data.sBomroomHatchPanelSprite1",
             "original": [
               27
             ],
@@ -3439,7 +3439,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_021342f0",
+            "section": ".data.sBomroomHatchPanelSprite2",
             "original": [
               28
             ],
@@ -3448,7 +3448,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02134310",
+            "section": ".data.sBomroomHatchPanelSprite3",
             "original": [
               37
             ],
@@ -3457,7 +3457,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02134340",
+            "section": ".data.sBomroomHatchPanelSprite0",
             "original": [
               36
             ],
@@ -3466,7 +3466,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02134370",
+            "section": ".data.sBomroomHatchPanelSprite4",
             "original": [
               38
             ],
@@ -3475,7 +3475,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_021343a0",
+            "section": ".data.sBomroomTopDoorSprite1",
             "original": [
               16
             ],
@@ -3484,7 +3484,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_021343c4",
+            "section": ".data.sBomroomTopDoorSprite3",
             "original": [
               25
             ],
@@ -3493,7 +3493,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_021343e4",
+            "section": ".data.sBomroomTopDoorSprite2",
             "original": [
               31
             ],
@@ -3502,7 +3502,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02134404",
+            "section": ".data.sBomroomTopDoorSprite0",
             "original": [
               46
             ],
@@ -3511,7 +3511,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02134444",
+            "section": ".data.sBomroomTopDoorSprite4",
             "original": [
               42
             ],
@@ -3520,7 +3520,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02134484",
+            "section": ".data.sBomroomPenGateSprite3",
             "original": [
               29
             ],
@@ -3529,7 +3529,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_021344a4",
+            "section": ".data.sBomroomPenGateSprite8",
             "original": [
               30
             ],
@@ -3538,7 +3538,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_021344c4",
+            "section": ".data.sBomroomPenGateSprite5",
             "original": [
               35
             ],
@@ -3547,7 +3547,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02134514",
+            "section": ".data.sBomroomPenGateSprite0",
             "original": [
               34
             ],
@@ -3556,7 +3556,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_0213453c",
+            "section": ".data.sBomroomPenGateSprite6",
             "original": [
               39
             ],
@@ -3565,7 +3565,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_0213456c",
+            "section": ".data.sBomroomPenGateSprite4",
             "original": [
               45
             ],
@@ -3574,7 +3574,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_021345ac",
+            "section": ".data.sBomroomPenGateSprite9",
             "original": [
               49
             ],
@@ -3583,7 +3583,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_021345ec",
+            "section": ".data.sBomroomPenGateSprite2",
             "original": [
               44
             ],
@@ -3592,7 +3592,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_0213462c",
+            "section": ".data.sBomroomPenGateSprite7",
             "original": [
               48
             ],
@@ -3601,7 +3601,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_0213466c",
+            "section": ".data.sBomroomPenGateSprite1",
             "original": [
               50
             ],
@@ -3610,7 +3610,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02134f34",
+            "section": ".data.sBomroomRoundOverSprite0",
             "original": [
               51
             ],

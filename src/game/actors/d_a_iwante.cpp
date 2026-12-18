@@ -1,23 +1,10 @@
 //cpp
-/* daIwante_c, the two-handed pyramid boss (.text 0x02115ee0..0x0211a418,
- * 64 functions). ROM RTTI daIwante_c (_ZTS10daIwante_c ov066:0x0211ad30).
- *
- * The unit's two destructors (D1 0x02115ee0, D0 0x02115f84) are defined at
- * the top of this file: ~daIwante_c is the key function, so defining it here
- * also emits the vtable, typeinfo and type name (_ZTV/_ZTI/_ZTS10daIwante_c).
- * The manifest compares all three against the cartridge's copies and
- * discards them, along with the homeless D2 variant. The
- * tail folds the three zero-gap neighbours and the static initializer up to
- * the .ctor word at 0x0211abc0: the stood-on handler OnStoodOn, its
- * tail-call veneer StoodOnCallback (this unit's dBgW callback), the
- * registry factory daIwante_c_classInit, which installs this unit's vtable,
- * and __sinit_d_a_iwante.cpp (0x0211a418..0x0211abc0, emitted from the resource
- * and state definitions at the bottom of this file; see the comment there).
+/* daIwante_c, the two-handed pyramid boss. ROM RTTI daIwante_c.
  *
  * Source is ROM-ascending under defer_codegen off. Do not reorder.
  *
  * Structure: one class, three live instances. Part 0 (mPartIdx) is the body
- * and runs the fight through a phase byte (data_ov066_0211ae04: PHASE_* then
+ * and runs the fight through a phase byte (sFightPhase: PHASE_* then
  * PATTERN_4..PATTERN_9); parts 1 and 2 are the hands it spawns. Each part
  * keeps a State (two pointer-to-member pairs, enter and run) in mState and
  * switches by SetState; the descriptors are the data_ov066_0211xxxx
@@ -34,7 +21,7 @@
  *    wiping its other bits) and dActor_c.h lists those two bits as
  *    profile-authored with the consumer unrecovered, so what reads them is
  *    unknown; and the 0x2 bit of the collider flags (set and cleared by
- *    SetRestHitVolume / 0211632c / 021164ec) is
+ *    SetRestHitVolume / daIwante_c::SetPoundHitVolume / daIwante_c::BeginVulnerable) is
  *    unexplained.
  *  - The func_ov066 members and the remaining data_ov066 tables (the byte
  *    flags and counters, the hit-volume offset) keep linker names. The 22
@@ -104,8 +91,8 @@ enum {
 /* mPartIdx: which of the three instances of this class an object is. The low
  * byte of param1 selects it (InitResources). Part 0 is the boss body that runs
  * the fight; parts 1 and 2 are the hands it spawns. The values double as the
- * bit each hand uses in the shared hand masks below (data_ov066_0211abe0,
- * 0211ae00, 0211ae0c), and HANDS_BOTH is both bits. */
+ * bit each hand uses in the shared hand masks below (sHandsAlive,
+ * sPattern8Hands, sHandsReady), and HANDS_BOTH is both bits. */
 enum {
     PART_MAIN = 0,
     PART_HAND_1 = 1,
@@ -113,7 +100,7 @@ enum {
     HANDS_BOTH = 3
 };
 
-/* data_ov066_0211ae04, the fight phase shared by all three instances. The
+/* sFightPhase, the fight phase shared by all three instances. The
  * body's state handlers set it and the hands follow it (FollowPhase
  * moves a hand out of its waiting state into the state for the pattern
  * number). Patterns 4..9 are named by number only; what each one does is
@@ -184,7 +171,7 @@ struct CLPS_Block;
  * at +8, laid out the way SetState reads them (see EyerokState
  * above). */
 
-/* ---- ov066 .bss: 8-byte SharedFilePtr slots (0x0211ae14..0x0211aebc) ----
+/* ---- ov066 .bss: 8-byte SharedFilePtr slots ----
  * Each one's filePtr is the loaded file, which the states pass to SetAnim /
  * SetFile. Roles, from InitResources and the order __sinit_d_a_iwante.cpp
  * constructs them (the number in brackets is the id each is built with):
@@ -196,109 +183,109 @@ struct CLPS_Block;
  *   collision files:  ae24 [0x332] body, aeac [0x33b], ae14 [0x33c],
  *                     ae1c [0x343], ae34 [0x345]
  * Which animation is which is described where it is started. */
-extern ClsnFile data_ov066_0211ae14;
-extern ClsnFile data_ov066_0211ae1c;
-extern ClsnFile data_ov066_0211ae24;
-extern TexSeqFile data_ov066_0211ae2c;
-extern ClsnFile data_ov066_0211ae34;
-extern TexSeqFile data_ov066_0211ae3c;
-extern AnimFile data_ov066_0211ae44;
-extern ModelFile data_ov066_0211ae4c;
-extern AnimFile data_ov066_0211ae54;
-extern AnimFile data_ov066_0211ae5c;
-extern AnimFile data_ov066_0211ae64;
-extern ModelFile data_ov066_0211ae6c;
-extern AnimFile data_ov066_0211ae74;
-extern AnimFile data_ov066_0211ae7c;
-extern AnimFile data_ov066_0211ae84;
-extern AnimFile data_ov066_0211ae8c;
-extern AnimFile data_ov066_0211ae94;
-extern TexSeqFile data_ov066_0211ae9c;
-extern AnimFile data_ov066_0211aea4;
-extern ClsnFile data_ov066_0211aeac;
-extern ModelFile data_ov066_0211aeb4;
-extern TexSeqFile data_ov066_0211aebc;
+extern ClsnFile gIwanteMoveRCollisionFile;
+extern ClsnFile gIwanteWaitLCollisionFile;
+extern ClsnFile gIwanteCollisionFile;
+extern TexSeqFile gIwanteOpenLTextureSequenceFile;
+extern ClsnFile gIwanteWaitRCollisionFile;
+extern TexSeqFile gIwanteCloseLTextureSequenceFile;
+extern AnimFile gIwanteWaitRAnimationFile;
+extern ModelFile gIwanteRhandModelFile;
+extern AnimFile gIwanteWaitEndLAnimationFile;
+extern AnimFile gIwanteDamageLAnimationFile;
+extern AnimFile gIwanteWaitLAnimationFile;
+extern ModelFile gIwanteDummyModelFile;
+extern AnimFile gIwanteWakeUpLAnimationFile;
+extern AnimFile gIwanteWakeUpRAnimationFile;
+extern AnimFile gIwanteDamageRAnimationFile;
+extern AnimFile gIwanteDeadRAnimationFile;
+extern AnimFile gIwanteWaitEndRAnimationFile;
+extern TexSeqFile gIwanteOpenRTextureSequenceFile;
+extern AnimFile gIwanteDeadLAnimationFile;
+extern ClsnFile gIwanteMoveLCollisionFile;
+extern ModelFile gIwanteLhandModelFile;
+extern TexSeqFile gIwanteCloseRTextureSequenceFile;
 
 /* ---- ov066 .bss / .data byte flags and counters, shared by all three parts ---- */
 /* Hands that have reached their spot in pattern 8, one bit per hand. */
-extern unsigned char data_ov066_0211ae00;
+extern unsigned char sPattern8Hands;
 /* The fight phase (PHASE_* / PATTERN_*). */
-extern unsigned char data_ov066_0211ae04;
+extern unsigned char sFightPhase;
 /* Completion count. In the dormant state it counts frames with the player in
  * the trigger area; later it counts hands finished with the current pattern
  * (a hand defeated also adds one, and each finishing hand adds one more when
  * only one is left; the pattern 9 hand stores 2 outright); the decision state
  * clears it. */
-extern unsigned char data_ov066_0211ae08;
+extern unsigned char sCompletionCount;
 /* A bit per hand used as a handshake: a hand sets its bit in when it has
  * finished rising or entered a pattern, the body waits for HANDS_BOTH
  * (WaitForHandsReady), then writes the picked hand's part number here, and
  * that hand clears its bit when its turn is over. (In pattern 8 both hands
  * move; there it only selects which side, 1 -> X = 820.0.) */
-extern unsigned char data_ov066_0211ae0c;
+extern unsigned char sHandsReady;
 /* Alternates the picked hand between turns of patterns 5..7: 0 -> hand 2,
  * 1 -> hand 1. */
-extern unsigned char data_ov066_0211ae10;
+extern unsigned char sPickedHandToggle;
 /* Hands still alive, one bit per hand (HANDS_BOTH at the start; a defeated
  * hand's bit is XORed out). 0 means the fight is won. Retail .data is the
  * byte 3 plus ALIGNALL(4) zeros; the next word is the threshold. */
-unsigned char data_ov066_0211abe0 = HANDS_BOTH;
+unsigned char sHandsAlive = HANDS_BOTH;
 /* Threshold for the special pattern: the decision state picks pattern 8 / 9
  * once mPickCount exceeds this + 3. Starts at 1. */
-int data_ov066_0211abe4 = 1;
+int sSpecialPatternThreshold = 1;
 /* Offset of a hand's hit volume from its position, fx32 x/y/z. One global
  * shared by both hands, rewritten by SetRestHitVolume and
  * SetPoundHitVolume, so it holds whatever the last of those calls left. */
-extern int data_ov066_0211ad18[];
+extern int sHandHitVolumeOffset[];
 
 /* ---- ov066 .bss state descriptors, 0x10 bytes each ----
  * Each holds two pointer-to-member pairs, filled by __sinit_d_a_iwante.cpp
  * (relocs.txt names the targets): the enter handler at +0, which
  * SetState runs when it installs the state, and the run handler at
  * +8, which Behavior runs every frame. "Pattern n" means the state used while
- * data_ov066_0211ae04 is n; the handlers' own comments say what they do.
- *   address  state                  enter     run
+ * sFightPhase is n; the handlers' own comments say what they do.
+ *   state             record: enter / run
  *   body
- *   b09c     dormant                0211944c  02119398
- *   b0ac     talk                   02119348  0211903c
- *   b0cc     decision               0211901c  02118e04
- *   b0dc     pattern 4              02118de0  02118cdc
- *   afcc     pattern 5              02118cb8  02118c00
- *   afdc     pattern 6              02118be0  02118b28
- *   affc     pattern 7              02118b08  02118a50
- *   b00c     pattern 8              02118a30  021189c0
- *   b02c     pattern 9              021189a0  02118954
- *   b03c     pattern running        02118934  021188b0
+ *   dormant           sBodyDormantState: BodyDormantEnter / BodyDormantExecute
+ *   talk              sBodyTalkState: BodyTalkEnter / BodyTalkExecute
+ *   decision          sBodyDecisionState: BodyDecisionEnter / BodyDecisionExecute
+ *   pattern 4         sBodyPattern4State: BodyPattern4Enter / BodyPattern4Execute
+ *   pattern 5         sBodyPattern5State: BodyPattern5Enter / BodyPattern5Execute
+ *   pattern 6         sBodyPattern6State: BodyPattern6Enter / BodyPattern6Execute
+ *   pattern 7         sBodyPattern7State: BodyPattern7Enter / BodyPattern7Execute
+ *   pattern 8         sBodyPattern8State: BodyPattern8Enter / BodyPattern8Execute
+ *   pattern 9         sBodyPattern9State: BodyPattern9Enter / BodyPattern9Execute
+ *   pattern running   sBodyPatternRunningState: BodyPatternRunningEnter / BodyPatternRunningExecute
  *   hands
- *   b05c     rise                   021187c8  02118678
- *   b06c     waiting                02118658  02118604
- *   b07c     defeat                 02116d14  02116c6c
- *   b08c     pattern 4              021185e4  021184e0
- *   b0bc     pattern 5              021184c0  02118188
- *   b0ec     pattern 6              02118168  02117bf0
- *   afec     pattern 7              02117bd0  021175e8
- *   b01c     pattern 8              021175bc  021171b0
- *   b04c     pattern 9              02117190  02116db0
- * (the address column is the low 16 bits of data_ov066_0211xxxx) */
-extern EyerokState data_ov066_0211afcc;
-extern EyerokState data_ov066_0211afdc;
-extern EyerokState data_ov066_0211afec;
-extern EyerokState data_ov066_0211affc;
-extern EyerokState data_ov066_0211b00c;
-extern EyerokState data_ov066_0211b01c;
-extern EyerokState data_ov066_0211b02c;
-extern EyerokState data_ov066_0211b03c;
-extern EyerokState data_ov066_0211b04c;
-extern EyerokState data_ov066_0211b05c;
-extern EyerokState data_ov066_0211b06c;
-extern EyerokState data_ov066_0211b07c;
-extern EyerokState data_ov066_0211b08c;
-extern EyerokState data_ov066_0211b09c;
-extern EyerokState data_ov066_0211b0ac;
-extern EyerokState data_ov066_0211b0bc;
-extern EyerokState data_ov066_0211b0cc;
-extern EyerokState data_ov066_0211b0dc;
-extern EyerokState data_ov066_0211b0ec;
+ *   rise              sHandRiseState: HandRiseEnter / HandRiseExecute
+ *   waiting           sHandWaitingState: HandWaitingEnter / HandWaitingExecute
+ *   defeat            sHandDefeatState: HandDefeatEnter / HandDefeatExecute
+ *   pattern 4         sHandPattern4State: HandPattern4Enter / HandPattern4Execute
+ *   pattern 5         sHandPattern5State: HandPattern5Enter / HandPattern5Execute
+ *   pattern 6         sHandPattern6State: HandPattern6Enter / HandPattern6Execute
+ *   pattern 7         sHandPattern7State: HandPattern7Enter / HandPattern7Execute
+ *   pattern 8         sHandPattern8State: HandPattern8Enter / HandPattern8Execute
+ *   pattern 9         sHandPattern9State: HandPattern9Enter / HandPattern9Execute
+ */
+extern EyerokState sBodyPattern5State;
+extern EyerokState sBodyPattern6State;
+extern EyerokState sHandPattern7State;
+extern EyerokState sBodyPattern7State;
+extern EyerokState sBodyPattern8State;
+extern EyerokState sHandPattern8State;
+extern EyerokState sBodyPattern9State;
+extern EyerokState sBodyPatternRunningState;
+extern EyerokState sHandPattern9State;
+extern EyerokState sHandRiseState;
+extern EyerokState sHandWaitingState;
+extern EyerokState sHandDefeatState;
+extern EyerokState sHandPattern4State;
+extern EyerokState sBodyDormantState;
+extern EyerokState sBodyTalkState;
+extern EyerokState sHandPattern5State;
+extern EyerokState sBodyDecisionState;
+extern EyerokState sBodyPattern4State;
+extern EyerokState sHandPattern6State;
 
 /* ---- ov025 .data: CLPS blocks. ov025 is the overlay resident below ov066
  *      at these addresses (tools/overlay_residency.py rules out every other
@@ -347,8 +334,7 @@ static inline int IsOffScreen(dActor_c *actor) {
  * this is a direct dBgActor_c child, not three levels deep.
  *
  * Out-of-line ~daIwante_c is the key function, so this TU also emits the vtable
- * and RTTI as _ZTV/_ZTI/_ZTS10daIwante_c (deadstrip-data in the manifest: the
- * cartridge keeps the records at ov066:0x0211ad64/0x0211ad24/0x0211ad30) and
+ * and RTTI as _ZTV/_ZTI/_ZTS10daIwante_c and
  * D2 next to the ROM's D1/D0 pair (deadstripped: the cartridge has no
  * daIwante_c D2). The deallocation in D0 is an inline operator delete,
  * inherited from dActor_c. */
@@ -367,12 +353,12 @@ daIwante_c::~daIwante_c() {}
  * in HIT_HAND_VULNERABLE count: one point, plus one more for a HIT_PUNCH whose
  * hitter has param1 == 2. HIT_FIRE also sets mDustCounter to 1.
  *
- * Survived: plays the animation pair in data_ov066_0211ae5c / ae84 (hand 2 /
+ * Survived: plays the animation pair in gIwanteDamageLAnimationFile / ae84 (hand 2 /
  * hand 1, with the texture pattern from ae3c / aebc) and SE_HAND_HIT. Defeated:
- * this hand's bit is XORed into data_ov066_0211abe0 (the mask of hands still
- * alive), the shared completion count data_ov066_0211ae08 goes up by one,
- * data_ov066_0211abe4 is set to -3, SE_HAND_DEFEATED plays and the hand enters
- * the defeat state (data_ov066_0211b07c). Callers read the return value to tell
+ * this hand's bit is XORed into sHandsAlive (the mask of hands still
+ * alive), the shared completion count sCompletionCount goes up by one,
+ * sSpecialPatternThreshold is set to -3, SE_HAND_DEFEATED plays and the hand enters
+ * the defeat state (sHandDefeatState). Callers read the return value to tell
  * these apart. */
 int daIwante_c::CheckAttacked() {
     daPly_c *actor;
@@ -420,14 +406,14 @@ int daIwante_c::CheckAttacked() {
         if (hit != 0) {
             if (mHitPoints > 0) {
                 if (mPartIdx == PART_HAND_2) {
-                    mBlendAnmModel.SetAnim(*(BCA_File *)data_ov066_0211ae5c.filePtr, 4, 0x40000000,
+                    mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteDamageLAnimationFile.filePtr, 4, 0x40000000,
                                            0x1000, 0);
-                    mTextureSequence.SetFile(*(BTP_File *)data_ov066_0211ae3c.filePtr, 0x40000000,
+                    mTextureSequence.SetFile(*(BTP_File *)gIwanteCloseLTextureSequenceFile.filePtr, 0x40000000,
                                              0x1000, 0);
                 } else {
-                    mBlendAnmModel.SetAnim(*(BCA_File *)data_ov066_0211ae84.filePtr, 4, 0x40000000,
+                    mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteDamageRAnimationFile.filePtr, 4, 0x40000000,
                                            0x1000, 0);
-                    mTextureSequence.SetFile(*(BTP_File *)data_ov066_0211aebc.filePtr, 0x40000000,
+                    mTextureSequence.SetFile(*(BTP_File *)gIwanteCloseRTextureSequenceFile.filePtr, 0x40000000,
                                              0x1000, 0);
                 }
                 func_02012694(SE_HAND_HIT, &mCamSpacePos);
@@ -435,15 +421,15 @@ int daIwante_c::CheckAttacked() {
             }
 
             {
-                u8 x = data_ov066_0211ae08;
-                u8 y = data_ov066_0211abe0;
+                u8 x = sCompletionCount;
+                u8 y = sHandsAlive;
                 int side = mPartIdx;
-                data_ov066_0211abe0 = (u8)(y ^ side);
-                data_ov066_0211ae08 = (u8)(x + 1);
-                data_ov066_0211abe4 = -3;
+                sHandsAlive = (u8)(y ^ side);
+                sCompletionCount = (u8)(x + 1);
+                sSpecialPatternThreshold = -3;
             }
             func_02012694(SE_HAND_DEFEATED, &mCamSpacePos);
-            SetState(&data_ov066_0211b07c);
+            SetState(&sHandDefeatState);
             return 2;
         }
     }
@@ -453,14 +439,14 @@ int daIwante_c::CheckAttacked() {
 /* Hit volume for a hand at rest: sets the 0x2 bit of mdCcAcPos_c.flags (what it
  * means is not known here; SetPoundHitVolume clears it), radius and height
  * 0x64000 (100.0 each), and the volume's offset from the hand,
- * data_ov066_0211ad18, to (0, 0x20000, -0x10000) = (0, 32.0, -16.0). */
+ * sHandHitVolumeOffset, to (0, 0x20000, -0x10000) = (0, 32.0, -16.0). */
 void daIwante_c::SetRestHitVolume() {
     mdCcAcPos_c.flags |= 2;
     mdCcAcPos_c.radius = 0x64000;
     mdCcAcPos_c.height = 0x64000;
-    data_ov066_0211ad18[0] = 0;
-    data_ov066_0211ad18[1] = 0x20000;
-    data_ov066_0211ad18[2] = -0x10000;
+    sHandHitVolumeOffset[0] = 0;
+    sHandHitVolumeOffset[1] = 0x20000;
+    sHandHitVolumeOffset[2] = -0x10000;
 }
 
 /* Counterpart of SetRestHitVolume, run every frame by the pattern 4 hand
@@ -472,15 +458,15 @@ void daIwante_c::SetPoundHitVolume() {
     mdCcAcPos_c.radius = 0x9c000;
     mdCcAcPos_c.height = 0x164000;
     if (mPartIdx == PART_HAND_2)
-        data_ov066_0211ad18[0] = 0x55000;
+        sHandHitVolumeOffset[0] = 0x55000;
     else
-        data_ov066_0211ad18[0] = -0x55000;
-    data_ov066_0211ad18[1] = -0xc0000;
-    data_ov066_0211ad18[2] = 0x80000;
+        sHandHitVolumeOffset[0] = -0x55000;
+    sHandHitVolumeOffset[1] = -0xc0000;
+    sHandHitVolumeOffset[2] = 0x80000;
 }
 
 /* Texture-pattern swap timer for a hand. mTexTimer counts down; at 0, if
- * mTexPhase is 0 the hand switches to the pattern in data_ov066_0211ae2c (hand
+ * mTexPhase is 0 the hand switches to the pattern in gIwanteOpenLTextureSequenceFile (hand
  * 2) / ae9c and mTexTimer is re-armed to 0x32 + 2 * (0..15) frames (50..80);
  * otherwise it switches back to ae3c / aebc for 8 frames. mTexPhase flips each
  * time. */
@@ -490,18 +476,18 @@ void daIwante_c::UpdateTexturePattern() {
         return;
     if (mTexPhase == 0) {
         if (mPartIdx == PART_HAND_2)
-            mTextureSequence.SetFile(*(BTP_File *)data_ov066_0211ae2c.filePtr, 0x40000000, 0x1000,
+            mTextureSequence.SetFile(*(BTP_File *)gIwanteOpenLTextureSequenceFile.filePtr, 0x40000000, 0x1000,
                                      0);
         else
-            mTextureSequence.SetFile(*(BTP_File *)data_ov066_0211ae9c.filePtr, 0x40000000, 0x1000,
+            mTextureSequence.SetFile(*(BTP_File *)gIwanteOpenRTextureSequenceFile.filePtr, 0x40000000, 0x1000,
                                      0);
         mTexTimer = (((unsigned int)RandomIntInternal(&gActorRng.value) >> 8) & 0xf) * 2 + 50;
     } else {
         if (mPartIdx == PART_HAND_2)
-            mTextureSequence.SetFile(*(BTP_File *)data_ov066_0211ae3c.filePtr, 0x40000000, 0x1000,
+            mTextureSequence.SetFile(*(BTP_File *)gIwanteCloseLTextureSequenceFile.filePtr, 0x40000000, 0x1000,
                                      0);
         else
-            mTextureSequence.SetFile(*(BTP_File *)data_ov066_0211aebc.filePtr, 0x40000000, 0x1000,
+            mTextureSequence.SetFile(*(BTP_File *)gIwanteCloseRTextureSequenceFile.filePtr, 0x40000000, 0x1000,
                                      0);
         mTexTimer = 8;
     }
@@ -513,7 +499,7 @@ void daIwante_c::UpdateTexturePattern() {
  * HIT_HAND_VULNERABLE | HIT_MEGA, mFlags is assigned 0x10000000 (dActor_c.h
  * lists that bit as profile-authored; what reads it is unknown), the 0x2 flags
  * bit is set, the
- * animation in data_ov066_0211ae64 (hand 2) / ae44 is started, and mStateWork1
+ * animation in gIwanteWaitLAnimationFile (hand 2) / ae44 is started, and mStateWork1
  * becomes 1. The pattern states only call the hit check once mStateWork1 is 1. */
 void daIwante_c::BeginVulnerable() {
     if (mStateWork1 != 0) return;
@@ -523,26 +509,26 @@ void daIwante_c::BeginVulnerable() {
     mFlags = 0x10000000;
     mdCcAcPos_c.flags |= 2;
     if (mPartIdx == PART_HAND_2) {
-        mBlendAnmModel.SetAnim(*(BCA_File *)data_ov066_0211ae64.filePtr, 4, 0, 0x1000, 0);
+        mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteWaitLAnimationFile.filePtr, 4, 0, 0x1000, 0);
     } else {
-        mBlendAnmModel.SetAnim(*(BCA_File *)data_ov066_0211ae44.filePtr, 4, 0, 0x1000, 0);
+        mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteWaitRAnimationFile.filePtr, 4, 0, 0x1000, 0);
     }
     mStateWork1 = 1;
 }
 
 /* Stand a hand down (the name only says it ends the hittable window; the
  * animation in ae54 / ae94 plays forward here, and SetLoweredPose plays
- * the same one reversed): starts the animation in data_ov066_0211ae54 (hand 2) / ae94
+ * the same one reversed): starts the animation in gIwanteWaitEndLAnimationFile (hand 2) / ae94
  * with the texture pattern from ae3c / aebc, sets the animation speed to 0x1000
  * (1.0), clears the vulnFlags bits BeginVulnerable armed except
  * HIT_SPIN_OR_GROUND_POUND, and sets mFlags to 0. */
 void daIwante_c::EndVulnerable() {
     if (mPartIdx == PART_HAND_2) {
-        mBlendAnmModel.SetAnim(*(BCA_File *)data_ov066_0211ae54.filePtr, 4, 0x40000000, 0x1000, 0);
-        mTextureSequence.SetFile(*(BTP_File *)data_ov066_0211ae3c.filePtr, 0x40000000, 0x1000, 0);
+        mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteWaitEndLAnimationFile.filePtr, 4, 0x40000000, 0x1000, 0);
+        mTextureSequence.SetFile(*(BTP_File *)gIwanteCloseLTextureSequenceFile.filePtr, 0x40000000, 0x1000, 0);
     } else {
-        mBlendAnmModel.SetAnim(*(BCA_File *)data_ov066_0211ae94.filePtr, 4, 0x40000000, 0x1000, 0);
-        mTextureSequence.SetFile(*(BTP_File *)data_ov066_0211aebc.filePtr, 0x40000000, 0x1000, 0);
+        mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteWaitEndRAnimationFile.filePtr, 4, 0x40000000, 0x1000, 0);
+        mTextureSequence.SetFile(*(BTP_File *)gIwanteCloseRTextureSequenceFile.filePtr, 0x40000000, 0x1000, 0);
     }
     mBlendAnmModel.speed = 0x1000;
     {
@@ -552,31 +538,31 @@ void daIwante_c::EndVulnerable() {
     }
 }
 
-/* Put a hand into its lowered pose: starts the animation in data_ov066_0211ae54
+/* Put a hand into its lowered pose: starts the animation in gIwanteWaitEndLAnimationFile
  * (hand 2) / ae94 with the texture pattern from ae2c / ae9c, disables the hand's
  * dBgW_Kc collision if it is enabled, loads the one in ae34 (hand 1) / ae1c with
- * the CLPS block from ov025 (0x02112cc8 / 0x02112c88), registers the two dBgW
+ * the CLPS block from ov025, registers the two dBgW
  * callbacks and enables it. The animation then starts at its last frame
  * (GetFrameCount() - 1, as a 20.12 value) and runs backwards (speed -0x1000 =
  * -1.0). */
 void daIwante_c::SetLoweredPose() {
 
     if (mPartIdx == PART_HAND_2) {
-        mBlendAnmModel.SetAnim(*(BCA_File *)data_ov066_0211ae54.filePtr, 4, 0x40000000, 0x1000, 0);
-        mTextureSequence.SetFile(*(BTP_File *)data_ov066_0211ae2c.filePtr, 0x40000000, 0x1000, 0);
+        mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteWaitEndLAnimationFile.filePtr, 4, 0x40000000, 0x1000, 0);
+        mTextureSequence.SetFile(*(BTP_File *)gIwanteOpenLTextureSequenceFile.filePtr, 0x40000000, 0x1000, 0);
     } else {
-        mBlendAnmModel.SetAnim(*(BCA_File *)data_ov066_0211ae94.filePtr, 4, 0x40000000, 0x1000, 0);
-        mTextureSequence.SetFile(*(BTP_File *)data_ov066_0211ae9c.filePtr, 0x40000000, 0x1000, 0);
+        mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteWaitEndRAnimationFile.filePtr, 4, 0x40000000, 0x1000, 0);
+        mTextureSequence.SetFile(*(BTP_File *)gIwanteOpenRTextureSequenceFile.filePtr, 0x40000000, 0x1000, 0);
     }
 
     if (mMeshCollider2.IsEnabled() != 0)
         mMeshCollider2.Disable();
 
     if (mPartIdx == PART_HAND_1) {
-        mMeshCollider2.SetFile((KCL_File *)(data_ov066_0211ae34.filePtr), mClsnMat2, 0x199,
+        mMeshCollider2.SetFile((KCL_File *)(gIwanteWaitRCollisionFile.filePtr), mClsnMat2, 0x199,
                                mAngle.y, data_ov025_02112cc8);
     } else {
-        mMeshCollider2.SetFile((KCL_File *)(data_ov066_0211ae1c.filePtr), mClsnMat2, 0x199,
+        mMeshCollider2.SetFile((KCL_File *)(gIwanteWaitLCollisionFile.filePtr), mClsnMat2, 0x199,
                                mAngle.y, data_ov025_02112c88);
     }
 
@@ -593,58 +579,58 @@ void daIwante_c::SetLoweredPose() {
 }
 
 /* Body-side wait used by the pick states: sub-state 0 waits for both hands to have
- * reported in (data_ov066_0211ae0c == HANDS_BOTH), then clears it and moves to
+ * reported in (sHandsReady == HANDS_BOTH), then clears it and moves to
  * sub-state 1. Returns 0 while waiting, 1 afterwards. */
 int daIwante_c::WaitForHandsReady() {
     if (mSubState == 0) {
-        if (data_ov066_0211ae0c != HANDS_BOTH) return 0;
+        if (sHandsReady != HANDS_BOTH) return 0;
         mSubState = 1;
-        data_ov066_0211ae0c = 0;
+        sHandsReady = 0;
     }
     return 1;
 }
 
 /* Phase check, called by hand states. Returns 0 while the hand is airborne
  * (mVertAccel != 0). If the phase is PHASE_REST and the hand is not already in
- * its waiting state (data_ov066_0211b06c) it is moved into it and 3 is
+ * its waiting state (sHandWaitingState) it is moved into it and 3 is
  * returned. From the waiting state, once the phase is a pattern number, the hand
  * enters that pattern's state (4: b08c, 5: b0bc, 6: b0ec, 7: afec, 8: b01c,
  * 9: b04c) and the phase is returned. Otherwise 0. */
 int daIwante_c::FollowPhase() {
     unsigned char m;
     if (mVertAccel != 0) return 0;
-    m = data_ov066_0211ae04;
+    m = sFightPhase;
     if (m == PHASE_REST) {
-        if (mState != &data_ov066_0211b06c) {
-            SetState(&data_ov066_0211b06c);
+        if (mState != &sHandWaitingState) {
+            SetState(&sHandWaitingState);
             return 3;
         }
     }
     if ((unsigned char)(m + 0xfc) <= 5
-        && mState == &data_ov066_0211b06c) {
+        && mState == &sHandWaitingState) {
         if (m == PATTERN_4) {
-            SetState(&data_ov066_0211b08c);
-            return data_ov066_0211ae04;
+            SetState(&sHandPattern4State);
+            return sFightPhase;
         }
         if (m == PATTERN_5) {
-            SetState(&data_ov066_0211b0bc);
-            return data_ov066_0211ae04;
+            SetState(&sHandPattern5State);
+            return sFightPhase;
         }
         if (m == PATTERN_6) {
-            SetState(&data_ov066_0211b0ec);
-            return data_ov066_0211ae04;
+            SetState(&sHandPattern6State);
+            return sFightPhase;
         }
         if (m == PATTERN_7) {
-            SetState(&data_ov066_0211afec);
-            return data_ov066_0211ae04;
+            SetState(&sHandPattern7State);
+            return sFightPhase;
         }
         if (m == PATTERN_8) {
-            SetState(&data_ov066_0211b01c);
-            return data_ov066_0211ae04;
+            SetState(&sHandPattern8State);
+            return sFightPhase;
         }
         if (m == PATTERN_9) {
-            SetState(&data_ov066_0211b04c);
-            return data_ov066_0211ae04;
+            SetState(&sHandPattern9State);
+            return sFightPhase;
         }
     }
     return 0;
@@ -688,7 +674,7 @@ void daIwante_c::PoundGround(int strength) {
 
 /* Keep a hand inside the arena. Bounds on mPos.x (the values are in units and
  * shifted << 12 here): hand 1 -800..900, hand 2 -900..800, each end widened by
- * 80 unless data_ov066_0211abe0 is HANDS_BOTH (a hand is gone). mPos.z is held
+ * 80 unless sHandsAlive is HANDS_BOTH (a hand is gone). mPos.z is held
  * between -0xf01000 (-3841.0) and -0x73a000 (-1850.0), the upper bound raised by
  * 0x8c000 (140.0) when a hand is gone. When a bound is hit the position is
  * clamped, mHorzSpeed is zeroed and 1 is returned; otherwise 0. */
@@ -697,7 +683,7 @@ int daIwante_c::ClampToArena() {
     int lo = -0x320;
     int ip = mPartIdx;
     if (ip == PART_HAND_2) { b1 = 0x384; lo = -0x384; }
-    unsigned char flag = data_ov066_0211abe0;
+    unsigned char flag = sHandsAlive;
     int v = mPos.x;
     if (flag != HANDS_BOTH) lo -= 0x50;
     lo = lo << 0xc;
@@ -757,7 +743,7 @@ int daIwante_c::HandDefeatExecute() {
 }
 
 /* Defeat state, enter handler: clears the work words, timer and sub-state, sets
- * mHorzSpeed to -0xa000 (-10.0) and starts the animation in data_ov066_0211aea4
+ * mHorzSpeed to -0xa000 (-10.0) and starts the animation in gIwanteDeadLAnimationFile
  * (hand 2) / ae8c. */
 int daIwante_c::HandDefeatEnter() {
     mStateWork0 = 0;
@@ -766,9 +752,9 @@ int daIwante_c::HandDefeatEnter() {
     mSubState = 0;
     mHorzSpeed = -0xa000;
     if (mPartIdx == PART_HAND_2) {
-        mBlendAnmModel.SetAnim(*(BCA_File *)data_ov066_0211aea4.filePtr, 4, 0x40000000, 0x1000, 0);
+        mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteDeadLAnimationFile.filePtr, 4, 0x40000000, 0x1000, 0);
     } else {
-        mBlendAnmModel.SetAnim(*(BCA_File *)data_ov066_0211ae8c.filePtr, 4, 0x40000000, 0x1000, 0);
+        mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteDeadRAnimationFile.filePtr, 4, 0x40000000, 0x1000, 0);
     }
     return 1;
 }
@@ -785,10 +771,9 @@ int daIwante_c::HandDefeatEnter() {
  *      the hit check (1 -> sub-state 2) and walks at 0x37000 (55.0) per frame.
  *      Reaching the target (or an arena bound) stands it down -> 3.
  *   2  after a hit: when the animation finishes, stand down -> 3.
- *   3  when the animation finishes, swap the collision file (ov025 0x02112c08 /
- *      0x02112d48) and re-enable it -> 4.
+ *   3  when the animation finishes, swap the collision file and re-enable it -> 4.
  *   4  return to the rest position at 55.0 per frame, angle 0; on arrival the
- *      position is snapped and data_ov066_0211ae08 is set to 2 -> 5.
+ *      position is snapped and sCompletionCount is set to 2 -> 5.
  *   5  waits for the phase to leave PATTERN_9, then back to the waiting state. */
 int daIwante_c::HandPattern9Execute() {
     Vector3 in, out;
@@ -859,10 +844,10 @@ int daIwante_c::HandPattern9Execute() {
             if (mMeshCollider2.IsEnabled() != 0)
                 mMeshCollider2.Disable();
             if (mPartIdx == PART_HAND_1)
-                mMeshCollider2.SetFile((KCL_File *)(data_ov066_0211ae14.filePtr), mClsnMat2, 0x199,
+                mMeshCollider2.SetFile((KCL_File *)(gIwanteMoveRCollisionFile.filePtr), mClsnMat2, 0x199,
                                        mAngle.y, data_ov025_02112c08);
             else
-                mMeshCollider2.SetFile((KCL_File *)(data_ov066_0211aeac.filePtr), mClsnMat2, 0x199,
+                mMeshCollider2.SetFile((KCL_File *)(gIwanteMoveLCollisionFile.filePtr), mClsnMat2, 0x199,
                                        mAngle.y, data_ov025_02112d48);
             mMeshCollider2.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
             mMeshCollider2.SetStoodOnCallback(&StoodOnCallback);
@@ -887,15 +872,15 @@ int daIwante_c::HandPattern9Execute() {
             mPos.x = mRestPos.x;
             mPos.y = mRestPos.y;
             mPos.z = mRestPos.z;
-            data_ov066_0211ae08 = 2;
+            sCompletionCount = 2;
             mAngle.y = 0;
             mSubState = 5;
         }
         break;
 
     case 5:
-        if (data_ov066_0211ae04 != PATTERN_9)
-            SetState(&data_ov066_0211b06c);
+        if (sFightPhase != PATTERN_9)
+            SetState(&sHandWaitingState);
         break;
     }
     return 1;
@@ -914,12 +899,12 @@ int daIwante_c::HandPattern9Enter() {
  * lands, then hops three more times (counted by mStateWork0). Sub-states:
  *   0  pick the target: the closest player's position with Z lowered by 0xc8000
  *      (200.0) and held within -3154.0..-1850.0; X is a fixed spot (820.0 when
- *      data_ov066_0211ae0c is 1, otherwise -370.0, and 242.0 further toward -X
+ *      sHandsReady is 1, otherwise -370.0, and 242.0 further toward -X
  *      for hand 1); mPrevAngle.y is set to -0x4000 or 0x4000 (a quarter turn); Y is
  *      the rest height + 0x1c2000 (450.0). SE_START_MOVING. -> 1 (needs a player).
  *   1  fly there at 0x28000 (40.0) per frame; on arrival set this hand's bit in
- *      data_ov066_0211ae00 and wait for both bits; then mTimer1 = 10 frames (18
- *      for hand 2 when data_ov066_0211ae0c is 1, for hand 1 otherwise) and the
+ *      sPattern8Hands and wait for both bits; then mTimer1 = 10 frames (18
+ *      for hand 2 when sHandsReady is 1, for hand 1 otherwise) and the
  *      target Y drops to rest height + 0x1a000 (26.0) -> 2.
  *   2  after the timer, close in at 0x32000 (50.0) per frame; on arrival the
  *      landing effect plays (2000.0) and mTimer1 = 15 -> 3.
@@ -928,9 +913,9 @@ int daIwante_c::HandPattern9Enter() {
  *      profile-authored bit whose consumer is not recovered). On each landing the
  *      landing effect plays, mTimer1 = 15 and mStateWork0 counts it; after three
  *      -> 4, otherwise it stays here.
- *   4  at mTimer1 == 1 clear this hand's bit in data_ov066_0211ae00 and wait for
+ *   4  at mTimer1 == 1 clear this hand's bit in sPattern8Hands and wait for
  *      both to be clear; then return toward the rest X/Z at 40.0 per frame; on
- *      arrival clear data_ov066_0211ae0c, snap to rest, data_ov066_0211ae08 += 1
+ *      arrival clear sHandsReady, snap to rest, sCompletionCount += 1
  *      -> 5.
  *   5  waits for the phase to leave PATTERN_8, then back to the waiting state. */
 int daIwante_c::HandPattern8Execute() {
@@ -952,7 +937,7 @@ int daIwante_c::HandPattern8Execute() {
         } else if (mTargetPos.z > -0x73a000) {
             mTargetPos.z = -0x73a000;
         }
-        if (data_ov066_0211ae0c == PART_HAND_1) {
+        if (sHandsReady == PART_HAND_1) {
             mPrevAngle.y = -0x4000;
             mTargetPos.x = 0x334000;
             if (mPartIdx == PART_HAND_1) {
@@ -977,11 +962,11 @@ int daIwante_c::HandPattern8Execute() {
         mPos.x = mTargetPos.x;
         mPos.y = mTargetPos.y;
         mPos.z = mTargetPos.z;
-        data_ov066_0211ae00 |= mPartIdx;
-        if (data_ov066_0211ae00 != HANDS_BOTH)
+        sPattern8Hands |= mPartIdx;
+        if (sPattern8Hands != HANDS_BOTH)
             break;
         mTimer1 = 0xa;
-        if (data_ov066_0211ae0c == PART_HAND_1) {
+        if (sHandsReady == PART_HAND_1) {
             if (mPartIdx == PART_HAND_2)
                 mTimer1 = 0x12;
         } else {
@@ -1034,42 +1019,42 @@ int daIwante_c::HandPattern8Execute() {
     }
     case 4:
         if (mTimer1 == 1) {
-            data_ov066_0211ae00 ^= mPartIdx;
+            sPattern8Hands ^= mPartIdx;
         }
-        if (data_ov066_0211ae00 != 0)
+        if (sPattern8Hands != 0)
             break;
         Vec3_ApproachHorz(&mPos, &mRestPos, 0x28000);
         if (Vec3_HorzDist(&mPos, &mRestPos) > 0x28000)
             break;
-        data_ov066_0211ae0c = 0;
+        sHandsReady = 0;
         mPos.x = mRestPos.x;
         mPos.y = mRestPos.y;
         mPos.z = mRestPos.z;
-        data_ov066_0211ae08 += 1;
+        sCompletionCount += 1;
         mSubState = 5;
         break;
     case 5:
-        if (data_ov066_0211ae04 == PATTERN_8)
+        if (sFightPhase == PATTERN_8)
             break;
         mFlags = 0;
-        SetState(&data_ov066_0211b06c);
+        SetState(&sHandWaitingState);
         break;
     }
     return 1;
 }
 
 /* Pattern 8, hand enter handler: clears the work words, mTimer1,
- * data_ov066_0211ae00 and the sub-state. */
+ * sPattern8Hands and the sub-state. */
 int daIwante_c::HandPattern8Enter() {
     mStateWork0 = 0;
     mStateWork1 = 0;
     mTimer1 = 0;
-    data_ov066_0211ae00 = 0;
+    sPattern8Hands = 0;
     mSubState = 0;
     return 1;
 }
 
-/* Pattern 7, hand run handler. The hand whose number is in data_ov066_0211ae0c is
+/* Pattern 7, hand run handler. The hand whose number is in sHandsReady is
  * the one that moves; the other lowers and waits, hittable. Sub-states:
  *   0  selected hand: target = the closest player's position if there is one
  *      (otherwise the previous target is kept) with Z
@@ -1091,20 +1076,20 @@ int daIwante_c::HandPattern8Enter() {
  *      0x258000 (600.0) with that step. At an arena bound speed and angle are
  *      zeroed -> 7.
  *   4  the waiting hand: arm the hit volume, hit checks, texture swap; a hit that
- *      leaves it alive -> 5; once data_ov066_0211ae08 is nonzero stand down -> 6.
+ *      leaves it alive -> 5; once sCompletionCount is nonzero stand down -> 6.
  *   5  when the animation finishes, stand down -> 6.
  *   6  when the animation finishes, restore the hit volume and collision file,
- *      data_ov066_0211ae08 += 1 -> 8.
+ *      sCompletionCount += 1 -> 8.
  *   7  after mTimer1, return toward the rest X/Z at 40.0 per frame; on arrival
- *      clear this hand's bit in data_ov066_0211ae0c, snap to rest,
- *      data_ov066_0211ae08 += 1 (and once more if a hand is gone) -> 8.
+ *      clear this hand's bit in sHandsReady, snap to rest,
+ *      sCompletionCount += 1 (and once more if a hand is gone) -> 8.
  *   8  waits for the phase to leave PATTERN_7, then back to the waiting state. */
 int daIwante_c::HandPattern7Execute() {
     Vector3 v;
 
     switch (mSubState) {
     case 0:
-        if (data_ov066_0211ae0c == mPartIdx) {
+        if (sHandsReady == mPartIdx) {
             daPly_c *p = ClosestPlayer();
             if (p != 0) {
                 Vector3 *pp = &p->mPos;
@@ -1199,7 +1184,7 @@ int daIwante_c::HandPattern7Execute() {
                 break;
             }
         }
-        if (data_ov066_0211ae08 != 0) {
+        if (sCompletionCount != 0) {
             EndVulnerable();
             mSubState = 6;
         }
@@ -1216,16 +1201,16 @@ int daIwante_c::HandPattern7Execute() {
             if (mMeshCollider2.IsEnabled() != 0)
                 mMeshCollider2.Disable();
             if (mPartIdx == PART_HAND_1)
-                mMeshCollider2.SetFile((KCL_File *)(data_ov066_0211ae14.filePtr), mClsnMat2, 0x199,
+                mMeshCollider2.SetFile((KCL_File *)(gIwanteMoveRCollisionFile.filePtr), mClsnMat2, 0x199,
                                        mAngle.y, data_ov025_02112c08);
             else
-                mMeshCollider2.SetFile((KCL_File *)(data_ov066_0211aeac.filePtr), mClsnMat2, 0x199,
+                mMeshCollider2.SetFile((KCL_File *)(gIwanteMoveLCollisionFile.filePtr), mClsnMat2, 0x199,
                                        mAngle.y, data_ov025_02112d48);
             mMeshCollider2.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
             mMeshCollider2.SetStoodOnCallback(&StoodOnCallback);
             mMeshCollider2.SetFilterByMoveDir();
             mMeshCollider2.Enable(this);
-            data_ov066_0211ae08 += 1;
+            sCompletionCount += 1;
             mSubState = 8;
         }
         break;
@@ -1233,21 +1218,21 @@ int daIwante_c::HandPattern7Execute() {
         if (mTimer1 == 0) {
             Vec3_ApproachHorz(&mPos, &mRestPos, 0x28000);
             if (Vec3_HorzDist(&mPos, &mRestPos) <= 0x28000) {
-                data_ov066_0211ae0c ^= mPartIdx;
+                sHandsReady ^= mPartIdx;
                 mPos.x = mRestPos.x;
                 mPos.y = mRestPos.y;
                 mPos.z = mRestPos.z;
-                data_ov066_0211ae08 += 1;
-                if (data_ov066_0211abe0 != HANDS_BOTH)
-                    data_ov066_0211ae08 += 1;
+                sCompletionCount += 1;
+                if (sHandsAlive != HANDS_BOTH)
+                    sCompletionCount += 1;
                 mSubState = 8;
             }
         }
         break;
     case 8:
-        if (data_ov066_0211ae04 != PATTERN_7) {
+        if (sFightPhase != PATTERN_7) {
             mFlags = 0;
-            SetState(&data_ov066_0211b06c);
+            SetState(&sHandWaitingState);
         }
         break;
     }
@@ -1264,7 +1249,7 @@ int daIwante_c::HandPattern7Enter() {
 }
 
 /* Pattern 6, hand run handler. Like pattern 7 without the descent: the selected
- * hand (data_ov066_0211ae0c == mPartIdx) walks level to a target and may run
+ * hand (sHandsReady == mPartIdx) walks level to a target and may run
  * sideways; the other hand lowers and waits, hittable. Sub-states:
  *   0  selected hand: target = the closest player's position if there is one
  *      (otherwise the previous target is kept), Z lowered
@@ -1277,12 +1262,12 @@ int daIwante_c::HandPattern7Enter() {
  *      decision as pattern 7 sub-state 2 applies (-> 2).
  *   2  sideways run (pattern 7, sub-state 3) -> 6 at an arena bound.
  *   3  the waiting hand: arm the hit volume, hit checks, texture swap; a hit that
- *      leaves it alive -> 4; once data_ov066_0211ae08 is nonzero stand down -> 5.
+ *      leaves it alive -> 4; once sCompletionCount is nonzero stand down -> 5.
  *   4  when the animation finishes, stand down -> 5.
  *   5  when the animation finishes, restore the hit volume and collision file,
- *      data_ov066_0211ae08 += 1 -> 7.
+ *      sCompletionCount += 1 -> 7.
  *   6  return toward the rest X/Z at 40.0 per frame; on arrival clear this hand's
- *      bit in data_ov066_0211ae0c, snap to rest, data_ov066_0211ae08 += 1 (and
+ *      bit in sHandsReady, snap to rest, sCompletionCount += 1 (and
  *      once more if a hand is gone) -> 7.
  *   7  waits for the phase to leave PATTERN_6, then back to the waiting state. */
 int daIwante_c::HandPattern6Execute() {
@@ -1290,7 +1275,7 @@ int daIwante_c::HandPattern6Execute() {
 
     switch (mSubState) {
     case 0:
-        if (data_ov066_0211ae0c == mPartIdx) {
+        if (sHandsReady == mPartIdx) {
             daPly_c *p = ClosestPlayer();
             if (p != 0) {
                 Vector3 *pp = &p->mPos;
@@ -1375,7 +1360,7 @@ int daIwante_c::HandPattern6Execute() {
                 break;
             }
         }
-        if (data_ov066_0211ae08 != 0) {
+        if (sCompletionCount != 0) {
             EndVulnerable();
             mSubState = 5;
         }
@@ -1392,35 +1377,35 @@ int daIwante_c::HandPattern6Execute() {
             if (mMeshCollider2.IsEnabled() != 0)
                 mMeshCollider2.Disable();
             if (mPartIdx == PART_HAND_1)
-                mMeshCollider2.SetFile((KCL_File *)(data_ov066_0211ae14.filePtr), mClsnMat2, 0x199,
+                mMeshCollider2.SetFile((KCL_File *)(gIwanteMoveRCollisionFile.filePtr), mClsnMat2, 0x199,
                                        mAngle.y, data_ov025_02112c08);
             else
-                mMeshCollider2.SetFile((KCL_File *)(data_ov066_0211aeac.filePtr), mClsnMat2, 0x199,
+                mMeshCollider2.SetFile((KCL_File *)(gIwanteMoveLCollisionFile.filePtr), mClsnMat2, 0x199,
                                        mAngle.y, data_ov025_02112d48);
             mMeshCollider2.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
             mMeshCollider2.SetStoodOnCallback(&StoodOnCallback);
             mMeshCollider2.SetFilterByMoveDir();
             mMeshCollider2.Enable(this);
-            data_ov066_0211ae08 += 1;
+            sCompletionCount += 1;
             mSubState = 7;
         }
         break;
     case 6:
         Vec3_ApproachHorz(&mPos, &mRestPos, 0x28000);
         if (Vec3_HorzDist(&mPos, &mRestPos) <= 0x28000) {
-            data_ov066_0211ae0c ^= mPartIdx;
+            sHandsReady ^= mPartIdx;
             mPos.x = mRestPos.x;
             mPos.y = mRestPos.y;
             mPos.z = mRestPos.z;
-            data_ov066_0211ae08 += 1;
-            if (data_ov066_0211abe0 != HANDS_BOTH)
-                data_ov066_0211ae08 += 1;
+            sCompletionCount += 1;
+            if (sHandsAlive != HANDS_BOTH)
+                sCompletionCount += 1;
             mSubState = 7;
         }
         break;
     case 7:
-        if (data_ov066_0211ae04 != PATTERN_6)
-            SetState(&data_ov066_0211b06c);
+        if (sFightPhase != PATTERN_6)
+            SetState(&sHandWaitingState);
         break;
     }
     return 1;
@@ -1440,15 +1425,15 @@ int daIwante_c::HandPattern6Enter() {
  *   0  after mTimer1: the selected hand jumps (mSpeed.y 0x64000 = 100.0,
  *      mVertAccel -0xa000 = -10.0, mFlags 0x2000000) -> 1; the other hand takes
  *      the lowered pose -> 2.
- *   1  on landing: snap to rest, landing effect, data_ov066_0211ae08 += 1 (and
+ *   1  on landing: snap to rest, landing effect, sCompletionCount += 1 (and
  *      once more if a hand is gone) -> 5.
- *   2  the waiting hand: once armed and data_ov066_0211ae08 is nonzero, after
+ *   2  the waiting hand: once armed and sCompletionCount is nonzero, after
  *      more than 0x14 (20) frames it stands down -> 4; while that counter runs
  *      (and otherwise) the hit volume is armed, hit checks and texture swap run
  *      on the frames they apply, and a hit that leaves it alive -> 3.
  *   3  when the animation finishes, stand down -> 4.
  *   4  when the animation finishes, restore the hit volume and collision file,
- *      data_ov066_0211ae08 += 1 -> 5.
+ *      sCompletionCount += 1 -> 5.
  *   5  waits for the phase to leave PATTERN_5, then back to the waiting state. */
 int daIwante_c::HandPattern5Execute() {
 
@@ -1456,7 +1441,7 @@ int daIwante_c::HandPattern5Execute() {
     case 0:
         if (mTimer1 != 0)
             break;
-        if (data_ov066_0211ae0c == mPartIdx) {
+        if (sHandsReady == mPartIdx) {
             mVertAccel = -0xa000;
             mSpeed.y = 0x64000;
             mFlags = 0x2000000;
@@ -1476,15 +1461,15 @@ int daIwante_c::HandPattern5Execute() {
         mSpeed.y = 0;
         mVertAccel = 0;
         PoundGround(0x7d0000);
-        data_ov066_0211ae08 += 1;
-        if (data_ov066_0211abe0 != HANDS_BOTH)
-            data_ov066_0211ae08 += 1;
+        sCompletionCount += 1;
+        if (sHandsAlive != HANDS_BOTH)
+            sCompletionCount += 1;
         mSubState = 5;
         break;
 
     case 2:
         if (mStateWork1 == 1) {
-            if (data_ov066_0211ae08 != 0) {
+            if (sCompletionCount != 0) {
                 if (mStateWork0 > 0x14) {
                     mStateWork0 = 0;
                     EndVulnerable();
@@ -1530,10 +1515,10 @@ int daIwante_c::HandPattern5Execute() {
             mMeshCollider2.Disable();
 
         if (mPartIdx == PART_HAND_1) {
-            mMeshCollider2.SetFile((KCL_File *)(data_ov066_0211ae14.filePtr), mClsnMat2, 0x199,
+            mMeshCollider2.SetFile((KCL_File *)(gIwanteMoveRCollisionFile.filePtr), mClsnMat2, 0x199,
                                    mAngle.y, data_ov025_02112c08);
         } else {
-            mMeshCollider2.SetFile((KCL_File *)(data_ov066_0211aeac.filePtr), mClsnMat2, 0x199,
+            mMeshCollider2.SetFile((KCL_File *)(gIwanteMoveLCollisionFile.filePtr), mClsnMat2, 0x199,
                                    mAngle.y, data_ov025_02112d48);
         }
 
@@ -1542,15 +1527,15 @@ int daIwante_c::HandPattern5Execute() {
         mMeshCollider2.SetFilterByMoveDir();
         mMeshCollider2.Enable(this);
 
-        data_ov066_0211ae08 += 1;
+        sCompletionCount += 1;
         mSubState = 5;
         break;
 
     case 5:
-        if (data_ov066_0211ae04 == PATTERN_5)
+        if (sFightPhase == PATTERN_5)
             break;
         mFlags = 0;
-        SetState(&data_ov066_0211b06c);
+        SetState(&sHandWaitingState);
         break;
     }
 
@@ -1574,10 +1559,10 @@ int daIwante_c::HandPattern5Enter() {
  * call returns 3 right after it moves the hand to the waiting state and the
  * second then returns 0, so that is the path taken when the phase is
  * PHASE_REST. Otherwise SetPoundHitVolume is applied
- * every frame. Sub-state 0: the hand whose number is in data_ov066_0211ae0c
+ * every frame. Sub-state 0: the hand whose number is in sHandsReady
  * jumps (mSpeed.y 0x64000 = 100.0, mVertAccel -0x14000 = -20.0) -> 1.
  * Sub-state 1: on landing, snap to rest, landing effect, clear this hand's bit
- * in data_ov066_0211ae0c -> 0. */
+ * in sHandsReady -> 0. */
 int daIwante_c::HandPattern4Execute() {
     if (FollowPhase() != 0 && FollowPhase() != 4) {
         mFlags = 0;
@@ -1587,7 +1572,7 @@ int daIwante_c::HandPattern4Execute() {
     SetPoundHitVolume();
     switch (mSubState) {
     case 0:
-        if (data_ov066_0211ae0c == mPartIdx) {
+        if (sHandsReady == mPartIdx) {
             mVertAccel = -0x14000;
             mSpeed.y = 0x64000;
             mSubState++;
@@ -1600,8 +1585,8 @@ int daIwante_c::HandPattern4Execute() {
                 mSpeed.y = 0;
                 mVertAccel = 0;
                 PoundGround(0x7d0000);
-                if ((data_ov066_0211ae0c & mPartIdx) != 0)
-                    data_ov066_0211ae0c ^= mPartIdx;
+                if ((sHandsReady & mPartIdx) != 0)
+                    sHandsReady ^= mPartIdx;
                 mSubState = 0;
             }
         }
@@ -1620,16 +1605,16 @@ int daIwante_c::HandPattern4Enter() {
 }
 
 /* Waiting state, run handler for a hand. When FollowPhase has just sent
- * the hand into a pattern, this hand's bit is XORed into data_ov066_0211ae0c (so
+ * the hand into a pattern, this hand's bit is XORed into sHandsReady (so
  * once both hands have done it the mask reads HANDS_BOTH, which the body-side
  * wait in WaitForHandsReady looks for); with a hand gone, both bits are forced
  * on. */
 int daIwante_c::HandWaitingExecute() {
     int r = FollowPhase();
     if (r != 0) {
-        data_ov066_0211ae0c ^= mPartIdx;
-        if (data_ov066_0211abe0 != HANDS_BOTH) {
-            data_ov066_0211ae0c |= HANDS_BOTH;
+        sHandsReady ^= mPartIdx;
+        if (sHandsAlive != HANDS_BOTH) {
+            sHandsReady |= HANDS_BOTH;
         }
     }
     return 1;
@@ -1652,11 +1637,11 @@ int daIwante_c::HandWaitingEnter() {
  * hand moves toward its rest X/Z at 0x14000 (20.0) per frame; on landing it is
  * snapped to rest height and the landing effect plays. Once it has landed, is
  * within 20.0 of the rest X/Z and the animation has finished, its collision is
- * enabled, its bit is ORed into data_ov066_0211ae0c and it enters the waiting
- * state (data_ov066_0211b06c). */
+ * enabled, its bit is ORed into sHandsReady and it enters the waiting
+ * state (sHandWaitingState). */
 int daIwante_c::HandRiseExecute() {
     if (mStateWork0 == 0) {
-        if (data_ov066_0211ae04 == PHASE_RISE) {
+        if (sFightPhase == PHASE_RISE) {
             mBlendAnmModel.speed = 0x1000;
             if (mPartIdx == PART_HAND_1) {
                 mSpeed.y = 0x2d000;
@@ -1685,22 +1670,22 @@ int daIwante_c::HandRiseExecute() {
     if (mVertAccel == 0 && Vec3_HorzDist(&mPos, &mRestPos) <= 0x14000 &&
         mBlendAnmModel.Finished()) {
         mMeshCollider2.Enable(this);
-        data_ov066_0211ae0c |= mPartIdx;
-        SetState(&data_ov066_0211b06c);
+        sHandsReady |= mPartIdx;
+        SetState(&sHandWaitingState);
     }
     return 1;
 }
 
-/* Rise state, hand enter handler: starts the animation in data_ov066_0211ae74
+/* Rise state, hand enter handler: starts the animation in gIwanteWakeUpLAnimationFile
  * (hand 2) / ae7c with the texture pattern from ae3c / aebc, freezes it
  * (speed 0) and clears the work words. */
 int daIwante_c::HandRiseEnter() {
     if (mPartIdx == PART_HAND_2) {
-        mBlendAnmModel.SetAnim(*(BCA_File *)data_ov066_0211ae74.filePtr, 4, 0x40000000, 0x1000, 0);
-        mTextureSequence.SetFile(*(BTP_File *)data_ov066_0211ae3c.filePtr, 0x40000000, 0x1000, 0);
+        mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteWakeUpLAnimationFile.filePtr, 4, 0x40000000, 0x1000, 0);
+        mTextureSequence.SetFile(*(BTP_File *)gIwanteCloseLTextureSequenceFile.filePtr, 0x40000000, 0x1000, 0);
     } else {
-        mBlendAnmModel.SetAnim(*(BCA_File *)data_ov066_0211ae7c.filePtr, 4, 0x40000000, 0x1000, 0);
-        mTextureSequence.SetFile(*(BTP_File *)data_ov066_0211aebc.filePtr, 0x40000000, 0x1000, 0);
+        mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteWakeUpRAnimationFile.filePtr, 4, 0x40000000, 0x1000, 0);
+        mTextureSequence.SetFile(*(BTP_File *)gIwanteCloseRTextureSequenceFile.filePtr, 0x40000000, 0x1000, 0);
     }
     mBlendAnmModel.speed = 0;
     mStateWork0 = 0;
@@ -1709,19 +1694,19 @@ int daIwante_c::HandRiseEnter() {
 }
 
 /* Body state while a pattern runs (enter handler BodyPatternRunningEnter). If both
- * hands are gone (data_ov066_0211abe0 == 0) it sets mTimer2 = 100 and enters the
- * talk state (data_ov066_0211b0ac). Otherwise, once the completion count
- * data_ov066_0211ae08 is 2 or more it sets PHASE_REST and returns to the decision
- * state (data_ov066_0211b0cc). */
+ * hands are gone (sHandsAlive == 0) it sets mTimer2 = 100 and enters the
+ * talk state (sBodyTalkState). Otherwise, once the completion count
+ * sCompletionCount is 2 or more it sets PHASE_REST and returns to the decision
+ * state (sBodyDecisionState). */
 int daIwante_c::BodyPatternRunningExecute() {
-    if (data_ov066_0211abe0 == 0) {
+    if (sHandsAlive == 0) {
         mTimer2 = 0x64;
-        SetState(&data_ov066_0211b0ac);
+        SetState(&sBodyTalkState);
         return 1;
     }
-    if (data_ov066_0211ae08 >= 2) {
-        data_ov066_0211ae04 = PHASE_REST;
-        SetState(&data_ov066_0211b0cc);
+    if (sCompletionCount >= 2) {
+        sFightPhase = PHASE_REST;
+        SetState(&sBodyDecisionState);
     }
     return 1;
 }
@@ -1737,16 +1722,16 @@ int daIwante_c::BodyPatternRunningEnter() {
 }
 
 /* Pattern 9, body run handler. Once WaitForHandsReady reports that the hands
- * are in, resets mPickCount and data_ov066_0211ae10 and enters the
- * pattern-running state (data_ov066_0211b03c). No hand is picked. */
+ * are in, resets mPickCount and sPickedHandToggle and enters the
+ * pattern-running state (sBodyPatternRunningState). No hand is picked. */
 s32 daIwante_c::BodyPattern9Execute() {
     s32 r = WaitForHandsReady();
     if (r == 0) {
         return 1;
     }
     mPickCount = 0;
-    data_ov066_0211ae10 = 0;
-    SetState(&data_ov066_0211b03c);
+    sPickedHandToggle = 0;
+    SetState(&sBodyPatternRunningState);
     return 1;
 }
 
@@ -1760,18 +1745,18 @@ int daIwante_c::BodyPattern9Enter() {
 }
 
 /* Pattern 8, body run handler. Once WaitForHandsReady reports that the hands are
- * in, picks data_ov066_0211ae0c from the top bit of a random number (0: hand 2,
+ * in, picks sHandsReady from the top bit of a random number (0: hand 2,
  * 1: hand 1), resets mPickCount and enters the pattern-running state
- * (data_ov066_0211b03c). */
+ * (sBodyPatternRunningState). */
 int daIwante_c::BodyPattern8Execute() {
     if (WaitForHandsReady() == 0)
         return 1;
     if ((((unsigned int)RandomIntInternal(&gActorRng.value) >> 0x1f) & 1) == 0)
-        data_ov066_0211ae0c = PART_HAND_2;
+        sHandsReady = PART_HAND_2;
     else
-        data_ov066_0211ae0c = PART_HAND_1;
+        sHandsReady = PART_HAND_1;
     mPickCount = 0;
-    SetState(&data_ov066_0211b03c);
+    SetState(&sBodyPatternRunningState);
     return 1;
 }
 
@@ -1786,23 +1771,23 @@ int daIwante_c::BodyPattern8Enter() {
 
 /* Pattern 7, body run handler. Once WaitForHandsReady reports that the hands are
  * in, picks the hand: with both alive it alternates using the low bit of
- * data_ov066_0211ae10 (0: hand 2, 1: hand 1), otherwise it is the surviving hand;
+ * sPickedHandToggle (0: hand 2, 1: hand 1), otherwise it is the surviving hand;
  * then mPickCount += 1, the toggle flips and the body enters the
- * pattern-running state (data_ov066_0211b03c). The pattern 5 and 6 body handlers
+ * pattern-running state (sBodyPatternRunningState). The pattern 5 and 6 body handlers
  * (BodyPattern5Execute, BodyPattern6Execute) have identical code. */
 s32 daIwante_c::BodyPattern7Execute() {
     s32 r = WaitForHandsReady();
     if (r == 0) return 1;
-    if (data_ov066_0211abe0 == HANDS_BOTH) {
-        if (!(data_ov066_0211ae10 & 1)) data_ov066_0211ae0c = PART_HAND_2;
-        else data_ov066_0211ae0c = PART_HAND_1;
+    if (sHandsAlive == HANDS_BOTH) {
+        if (!(sPickedHandToggle & 1)) sHandsReady = PART_HAND_2;
+        else sHandsReady = PART_HAND_1;
     } else {
-        data_ov066_0211ae0c = data_ov066_0211abe0;
+        sHandsReady = sHandsAlive;
     }
     mPickCount += 1;
-    data_ov066_0211ae10 += 1;
-    data_ov066_0211ae10 &= 1;
-    SetState(&data_ov066_0211b03c);
+    sPickedHandToggle += 1;
+    sPickedHandToggle &= 1;
+    SetState(&sBodyPatternRunningState);
     return 1;
 }
 
@@ -1819,16 +1804,16 @@ int daIwante_c::BodyPattern7Enter() {
 s32 daIwante_c::BodyPattern6Execute() {
     s32 r = WaitForHandsReady();
     if (r == 0) return 1;
-    if (data_ov066_0211abe0 == HANDS_BOTH) {
-        if (!(data_ov066_0211ae10 & 1)) data_ov066_0211ae0c = PART_HAND_2;
-        else data_ov066_0211ae0c = PART_HAND_1;
+    if (sHandsAlive == HANDS_BOTH) {
+        if (!(sPickedHandToggle & 1)) sHandsReady = PART_HAND_2;
+        else sHandsReady = PART_HAND_1;
     } else {
-        data_ov066_0211ae0c = data_ov066_0211abe0;
+        sHandsReady = sHandsAlive;
     }
     mPickCount += 1;
-    data_ov066_0211ae10 += 1;
-    data_ov066_0211ae10 &= 1;
-    SetState(&data_ov066_0211b03c);
+    sPickedHandToggle += 1;
+    sPickedHandToggle &= 1;
+    SetState(&sBodyPatternRunningState);
     return 1;
 }
 
@@ -1845,16 +1830,16 @@ int daIwante_c::BodyPattern6Enter() {
 s32 daIwante_c::BodyPattern5Execute() {
     s32 r = WaitForHandsReady();
     if (r == 0) return 1;
-    if (data_ov066_0211abe0 == HANDS_BOTH) {
-        if (!(data_ov066_0211ae10 & 1)) data_ov066_0211ae0c = PART_HAND_2;
-        else data_ov066_0211ae0c = PART_HAND_1;
+    if (sHandsAlive == HANDS_BOTH) {
+        if (!(sPickedHandToggle & 1)) sHandsReady = PART_HAND_2;
+        else sHandsReady = PART_HAND_1;
     } else {
-        data_ov066_0211ae0c = data_ov066_0211abe0;
+        sHandsReady = sHandsAlive;
     }
     mPickCount += 1;
-    data_ov066_0211ae10 += 1;
-    data_ov066_0211ae10 &= 1;
-    SetState(&data_ov066_0211b03c);
+    sPickedHandToggle += 1;
+    sPickedHandToggle &= 1;
+    SetState(&sBodyPatternRunningState);
     return 1;
 }
 
@@ -1871,7 +1856,7 @@ int daIwante_c::BodyPattern5Enter() {
  * the far band. After WaitForHandsReady reports the hands are in: once
  * mTimer1 (30 frames) is 0 and the player is no longer in the -3154.0 band
  * (GetPlayerDepthBand returns something else), then, when no hand is mid-hop
- * (data_ov066_0211ae0c == 0), it sets PHASE_REST, mTimer2 = 30 and returns to
+ * (sHandsReady == 0), it sets PHASE_REST, mTimer2 = 30 and returns to
  * the decision state. Whenever no hand is mid-hop it also picks the next one:
  * with both alive hand 1 first, then alternating (mStateWork0 flips between 0
  * and 1); with one gone, that one. */
@@ -1880,22 +1865,22 @@ int daIwante_c::BodyPattern4Execute() {
         return 1;
     if (mTimer1 == 0) {
         if (GetPlayerDepthBand() != -0xc52000) {
-            if (data_ov066_0211ae0c == 0) {
-                data_ov066_0211ae04 = PHASE_REST;
+            if (sHandsReady == 0) {
+                sFightPhase = PHASE_REST;
                 mTimer2 = 0x1e;
-                SetState(&data_ov066_0211b0cc);
+                SetState(&sBodyDecisionState);
             }
             return 1;
         }
     }
-    if (data_ov066_0211ae0c == 0) {
-        if (data_ov066_0211abe0 == HANDS_BOTH) {
+    if (sHandsReady == 0) {
+        if (sHandsAlive == HANDS_BOTH) {
             if (mStateWork0 == 0)
-                data_ov066_0211ae0c = PART_HAND_1;
+                sHandsReady = PART_HAND_1;
             else
-                data_ov066_0211ae0c = PART_HAND_2;
+                sHandsReady = PART_HAND_2;
         } else {
-            data_ov066_0211ae0c = data_ov066_0211abe0;
+            sHandsReady = sHandsAlive;
         }
         mStateWork0 += 1;
         mStateWork0 &= 1;
@@ -1915,25 +1900,25 @@ int daIwante_c::BodyPattern4Enter() {
 /* Decision state, run handler (the body's idle state between patterns). If both
  * hands are gone it sets mTimer2 = 100 and enters the talk state. It waits for a
  * player and for mTimer2 to be 0, then resets the completion count
- * (data_ov066_0211ae08) and the hand mask (data_ov066_0211ae0c), takes a coin flip
+ * (sCompletionCount) and the hand mask (sHandsReady), takes a coin flip
  * from the top bit of a random number, and chooses the next pattern:
  *   player's Z below -3154.0             -> PATTERN_4 (body state b0dc)
- *   mPickCount > data_ov066_0211abe4 + 3 -> PATTERN_8 (b00c) with both hands
+ *   mPickCount > sSpecialPatternThreshold + 3 -> PATTERN_8 (b00c) with both hands
  *                                           alive, otherwise PATTERN_9 (b02c);
  *                                           with both alive abe4 flips between
  *                                           1 and 0, otherwise it is set to -3
  *   player in the -2896.0 band           -> PATTERN_5 (afcc)
  *   coin flip 0 / 1                      -> PATTERN_7 (affc) / PATTERN_6 (afdc)
- * It enters the matching body state and sets data_ov066_0211ae04 to the pattern
+ * It enters the matching body state and sets sFightPhase to the pattern
  * number, which is what the hands follow (FollowPhase). */
 int daIwante_c::BodyDecisionExecute() {
     daPly_c *p = ClosestPlayer();
     int coinFlip;
     int v;
 
-    if (data_ov066_0211abe0 == 0) {
+    if (sHandsAlive == 0) {
         mTimer2 = 0x64;
-        SetState(&data_ov066_0211b0ac);
+        SetState(&sBodyTalkState);
         return 1;
     }
 
@@ -1942,42 +1927,42 @@ int daIwante_c::BodyDecisionExecute() {
 
     coinFlip = ((unsigned int)RandomIntInternal(&gActorRng.value) >> 31) & 1;
 
-    data_ov066_0211ae08 = 0;
-    data_ov066_0211ae0c = 0;
+    sCompletionCount = 0;
+    sHandsReady = 0;
     v = GetPlayerDepthBand();
     if (v == -0xc52000) {
-        data_ov066_0211ae04 = PATTERN_4;
-        SetState(&data_ov066_0211b0dc);
+        sFightPhase = PATTERN_4;
+        SetState(&sBodyPattern4State);
         return 1;
     }
 
-    if (mPickCount > data_ov066_0211abe4 + 3) {
-        if (data_ov066_0211abe0 == HANDS_BOTH) {
-            data_ov066_0211abe4++;
-            data_ov066_0211abe4 &= 1;
-            data_ov066_0211ae04 = PATTERN_8;
-            SetState(&data_ov066_0211b00c);
+    if (mPickCount > sSpecialPatternThreshold + 3) {
+        if (sHandsAlive == HANDS_BOTH) {
+            sSpecialPatternThreshold++;
+            sSpecialPatternThreshold &= 1;
+            sFightPhase = PATTERN_8;
+            SetState(&sBodyPattern8State);
         } else {
-            data_ov066_0211abe4 = -3;
-            data_ov066_0211ae04 = PATTERN_9;
-            SetState(&data_ov066_0211b02c);
+            sSpecialPatternThreshold = -3;
+            sFightPhase = PATTERN_9;
+            SetState(&sBodyPattern9State);
         }
         return 1;
     }
 
     v = GetPlayerDepthBand();
     if (v == -0xb50000) {
-        data_ov066_0211ae04 = PATTERN_5;
-        SetState(&data_ov066_0211afcc);
+        sFightPhase = PATTERN_5;
+        SetState(&sBodyPattern5State);
         return 1;
     }
 
     if (coinFlip == 0) {
-        data_ov066_0211ae04 = PATTERN_7;
-        SetState(&data_ov066_0211affc);
+        sFightPhase = PATTERN_7;
+        SetState(&sBodyPattern7State);
     } else {
-        data_ov066_0211ae04 = PATTERN_6;
-        SetState(&data_ov066_0211afdc);
+        sFightPhase = PATTERN_6;
+        SetState(&sBodyPattern6State);
     }
     return 1;
 }
@@ -1998,7 +1983,7 @@ int daIwante_c::BodyDecisionEnter() {
  * with SetNoControlState(5, -1, 0). From then on the camera's look-at (+0x80) and
  * position (+0x8c) are moved (Camera_EaseOutToward) to the body's position + (0,
  * 0x100000, 0) = 256.0 up, and + (0x10000, 0x100000, 0x564000) = (16.0, 256.0,
- * 1380.0). With both hands alive it also waits for data_ov066_0211ae0c ==
+ * 1380.0). With both hands alive it also waits for sHandsReady ==
  * HANDS_BOTH. mStateWork1 0: shows the message (MSG_BEFORE_FIGHT, or
  * MSG_AFTER_FIGHT with the music volume turned down) from a point
  * (0, +50.0, -50.0) from the body, and on success sets mStateWork1 = 1 and plays
@@ -2038,8 +2023,8 @@ int daIwante_c::BodyTalkExecute() {
         Camera_EaseOutToward(cam, &cam->pos, &v2);
     }
 
-    if (data_ov066_0211abe0 == HANDS_BOTH) {
-        if (data_ov066_0211ae0c != HANDS_BOTH) return 1;
+    if (sHandsAlive == HANDS_BOTH) {
+        if (sHandsReady != HANDS_BOTH) return 1;
     }
 
     if (mStateWork1 == 0) {
@@ -2057,7 +2042,7 @@ int daIwante_c::BodyTalkExecute() {
             out.z += mPos.z;
 
             msgid = MSG_BEFORE_FIGHT;
-            if (data_ov066_0211abe0 == 0) {
+            if (sHandsAlive == 0) {
                 msgid = MSG_AFTER_FIGHT;
                 Sound::ChangeMusicVolume(0x14, 0x15666);
             }
@@ -2074,10 +2059,10 @@ int daIwante_c::BodyTalkExecute() {
             if (mTalkPlayer->GetTalkState() < 0) {
                 cam->mFlags &= ~8;
                 Message::EndTalk();
-                if (data_ov066_0211abe0 == HANDS_BOTH) {
+                if (sHandsAlive == HANDS_BOTH) {
                     Sound::LoadAndSetMusic_Layer3(0x2d);
                     Sound_SetRange4();
-                    SetState(&data_ov066_0211b0cc);
+                    SetState(&sBodyDecisionState);
                 } else {
                     Sound::ChangeMusicVolume(0x7f, 0x15666);
                     Sound::StopLoadedMusic_Layer3();
@@ -2111,25 +2096,25 @@ int daIwante_c::BodyTalkEnter() {
  * is on screen (mFlags bit 0x8, "off screen", is clear), the closest player's
  * mPos.y (read as playerPos + 4, with playerPos = player + 0x5c = mPos.x) is below
  * -0x300000 (-768.0) and its mPos.z (playerPos + 8) is below -0xd70000
- * (-3440.0), data_ov066_0211ae08 is incremented. When it exceeds 2 it is reset to
+ * (-3440.0), sCompletionCount is incremented. When it exceeds 2 it is reset to
  * 0, the phase becomes PHASE_RISE and the body enters the talk state
- * (data_ov066_0211b0ac). */
+ * (sBodyTalkState). */
 int daIwante_c::BodyDormantExecute() {
     /* The Vector3 copy owns the 0x10-byte frame; copied from p->mPos
-       directly instead of through pos, it is 4 bytes shorter (#821 r72). */
+       directly instead of through pos, it is 4 bytes shorter. */
     daPly_c *p = ClosestPlayer();
     if (p != 0) {
         const Vector3 *pos = &p->mPos;
         Vector3 playerPos = *pos;
         if (playerPos.y < -0x300000) {
             if (!IsOffScreen(this) && playerPos.z < -0xd70000)
-                data_ov066_0211ae08 += 1;
+                sCompletionCount += 1;
         }
     }
-    if (data_ov066_0211ae08 > 2) {
-        data_ov066_0211ae08 = 0;
-        data_ov066_0211ae04 = PHASE_RISE;
-        SetState(&data_ov066_0211b0ac);
+    if (sCompletionCount > 2) {
+        sCompletionCount = 0;
+        sFightPhase = PHASE_RISE;
+        SetState(&sBodyTalkState);
     }
     return 1;
 }
@@ -2199,28 +2184,28 @@ int daIwante_c::CleanupResources() {
     if (mMeshCollider2.IsEnabled())
         mMeshCollider2.Disable();
     if (mPartIdx == PART_MAIN) {
-        data_ov066_0211ae6c.Release();
-        data_ov066_0211ae4c.Release();
-        data_ov066_0211aeb4.Release();
-        data_ov066_0211aebc.Release();
-        data_ov066_0211ae9c.Release();
-        data_ov066_0211ae3c.Release();
-        data_ov066_0211ae2c.Release();
-        data_ov066_0211ae5c.Release();
-        data_ov066_0211ae84.Release();
-        data_ov066_0211aea4.Release();
-        data_ov066_0211ae8c.Release();
-        data_ov066_0211ae54.Release();
-        data_ov066_0211ae94.Release();
-        data_ov066_0211ae64.Release();
-        data_ov066_0211ae44.Release();
-        data_ov066_0211ae74.Release();
-        data_ov066_0211ae7c.Release();
-        data_ov066_0211ae24.Release();
-        data_ov066_0211aeac.Release();
-        data_ov066_0211ae14.Release();
-        data_ov066_0211ae1c.Release();
-        data_ov066_0211ae34.Release();
+        gIwanteDummyModelFile.Release();
+        gIwanteRhandModelFile.Release();
+        gIwanteLhandModelFile.Release();
+        gIwanteCloseRTextureSequenceFile.Release();
+        gIwanteOpenRTextureSequenceFile.Release();
+        gIwanteCloseLTextureSequenceFile.Release();
+        gIwanteOpenLTextureSequenceFile.Release();
+        gIwanteDamageLAnimationFile.Release();
+        gIwanteDamageRAnimationFile.Release();
+        gIwanteDeadLAnimationFile.Release();
+        gIwanteDeadRAnimationFile.Release();
+        gIwanteWaitEndLAnimationFile.Release();
+        gIwanteWaitEndRAnimationFile.Release();
+        gIwanteWaitLAnimationFile.Release();
+        gIwanteWaitRAnimationFile.Release();
+        gIwanteWakeUpLAnimationFile.Release();
+        gIwanteWakeUpRAnimationFile.Release();
+        gIwanteCollisionFile.Release();
+        gIwanteMoveLCollisionFile.Release();
+        gIwanteMoveRCollisionFile.Release();
+        gIwanteWaitLCollisionFile.Release();
+        gIwanteWaitRCollisionFile.Release();
     }
     return 1;
 }
@@ -2234,12 +2219,12 @@ void daIwante_c::OnPendingDestroy() {}
  * and mBlendAnmModel is drawn. */
 int daIwante_c::Render() {
     if (mPartIdx == PART_MAIN) {
-        if (data_ov066_0211ae04 == PHASE_DORMANT) {
+        if (sFightPhase == PHASE_DORMANT) {
             mModel2.Render(0);
         }
         return 1;
     }
-    if (data_ov066_0211ae04 == PHASE_DORMANT) return 1;
+    if (sFightPhase == PHASE_DORMANT) return 1;
     mTextureSequence.dExtAnmTexPat_c::Update(mBlendAnmModel.data);
     mBlendAnmModel.Render(0);
     return 1;
@@ -2263,7 +2248,7 @@ static inline u32 NewDust(u32 handle, u32 id, const Vector3 &pos) {
  * up by one, and past 0x26 the slots are cleared and it returns to 0. After that
  * the body refreshes its matrices and collision and returns. A hand also sets
  * mRestPos.y to mSpawnPos.y + 0x8000 (8.0), runs UpdatePos(0), moves its hit cylinder
- * (mdCcAcPos_c) to its position plus data_ov066_0211ad18, refreshes matrices and
+ * (mdCcAcPos_c) to its position plus sHandHitVolumeOffset, refreshes matrices and
  * collision, clears its hit results, re-registers it (Update links it into the
  * collision list) and advances both animations. */
 /* Vtable slot 6. Callees whose ROM symbols carry by-value or reference
@@ -2290,7 +2275,7 @@ int daIwante_c::Behavior() {
             vout.x = 0;
             vout.y = 0;
             vout.z = 0;
-            if (mState != &data_ov066_0211b07c) {
+            if (mState != &sHandDefeatState) {
                 if (mAngle.y != 0) {
                     vin.z = (0x7e - (((rnd >> 8) & 0x3f) << 2)) << 12;
                     Matrix4x3_FromRotationY(&gScratchMtx, (s16)(mAngle.y - 0x4000));
@@ -2354,7 +2339,7 @@ int daIwante_c::Behavior() {
         mdCcAcPos_c.pos.x = mPos.x;
         mdCcAcPos_c.pos.y = mPos.y;
         mdCcAcPos_c.pos.z = mPos.z;
-        Vector3 vrel(data_ov066_0211ad18[0], data_ov066_0211ad18[1], data_ov066_0211ad18[2]);
+        Vector3 vrel(sHandHitVolumeOffset[0], sHandHitVolumeOffset[1], sHandHitVolumeOffset[2]);
         mdCcAcPos_c.SetPosRelativeToActor(vrel);
         UpdateModelMatrices();
         if (mMeshCollider2.IsEnabled() != 0)
@@ -2372,19 +2357,19 @@ int daIwante_c::Behavior() {
  * mStarTracked. The body loads every shared file and the hands bind their model
  * and texture patterns; a hand also initialises its shadow cylinder and a hit
  * cylinder (radius and height 0x64000 = 100.0, flags 0x200002, vulnFlags 0, offset
- * data_ov066_0211ad18). The dust slots are cleared and mTerminalVelocity is
+ * sHandHitVolumeOffset). The dust slots are cleared and mTerminalVelocity is
  * -0x64000 (-100.0).
  * Body: mPos.z -= 0x7c000 (124.0) and the result is the rest position; it spawns
  * hand 1 (param1 1) at X + 0x193000 (403.0) and hand 2 (param1 2) at X -
  * 0x18c000 (396.0), keeping their uniqueIDs; resets the shared state
- * (data_ov066_0211ae10 = 0, ae08 = 0, ae0c = 0, abe4 = 1, ae04 = PHASE_DORMANT,
+ * (sPickedHandToggle = 0, ae08 = 0, ae0c = 0, abe4 = 1, ae04 = PHASE_DORMANT,
  * abe0 = HANDS_BOTH); loads and enables its own collision; mTimer2 = 100; enters
- * the dormant state (data_ov066_0211b09c).
+ * the dormant state (sBodyDormantState).
  * Hand: the rest and spawn positions are set from the position, then the rest X
  * moves 0x31f000 (799.0) toward -X (hand 1) or +X (hand 2) and the rest Z
  * 0x32000 (50.0) toward -Z; the matching collision file is loaded;
- * mHitPoints = 3; data_ov066_0211ae00 = 0; it enters the rise state
- * (data_ov066_0211b05c). */
+ * mHitPoints = 3; sPattern8Hands = 0; it enters the rise state
+ * (sHandRiseState). */
 int daIwante_c::InitResources() {
     Vector3 v;
     Vector3 w;
@@ -2399,52 +2384,52 @@ int daIwante_c::InitResources() {
 
     switch (mPartIdx) {
     case 0:
-        mModel2.SetFile(dExtSimpleModel_c::LoadFile(data_ov066_0211ae6c), 1, -1);
-        dExtSimpleModel_c::LoadFile(data_ov066_0211ae4c);
-        dExtSimpleModel_c::LoadFile(data_ov066_0211aeb4);
-        dExtAnmTexPat_c::LoadFile(data_ov066_0211aebc);
-        dExtAnmTexPat_c::LoadFile(data_ov066_0211ae9c);
-        dExtAnmTexPat_c::LoadFile(data_ov066_0211ae3c);
-        dExtAnmTexPat_c::LoadFile(data_ov066_0211ae2c);
-        dExtFrameCtrl_c::LoadFile(data_ov066_0211ae5c);
-        dExtFrameCtrl_c::LoadFile(data_ov066_0211ae84);
-        dExtFrameCtrl_c::LoadFile(data_ov066_0211aea4);
-        dExtFrameCtrl_c::LoadFile(data_ov066_0211ae8c);
-        dExtFrameCtrl_c::LoadFile(data_ov066_0211ae54);
-        dExtFrameCtrl_c::LoadFile(data_ov066_0211ae94);
-        dExtFrameCtrl_c::LoadFile(data_ov066_0211ae64);
-        dExtFrameCtrl_c::LoadFile(data_ov066_0211ae44);
-        dExtFrameCtrl_c::LoadFile(data_ov066_0211ae74);
-        dExtFrameCtrl_c::LoadFile(data_ov066_0211ae7c);
-        dBgW_Kc::LoadFile(data_ov066_0211ae24);
-        dBgW_Kc::LoadFile(data_ov066_0211aeac);
-        dBgW_Kc::LoadFile(data_ov066_0211ae14);
-        dBgW_Kc::LoadFile(data_ov066_0211ae1c);
-        dBgW_Kc::LoadFile(data_ov066_0211ae34);
+        mModel2.SetFile(dExtSimpleModel_c::LoadFile(gIwanteDummyModelFile), 1, -1);
+        dExtSimpleModel_c::LoadFile(gIwanteRhandModelFile);
+        dExtSimpleModel_c::LoadFile(gIwanteLhandModelFile);
+        dExtAnmTexPat_c::LoadFile(gIwanteCloseRTextureSequenceFile);
+        dExtAnmTexPat_c::LoadFile(gIwanteOpenRTextureSequenceFile);
+        dExtAnmTexPat_c::LoadFile(gIwanteCloseLTextureSequenceFile);
+        dExtAnmTexPat_c::LoadFile(gIwanteOpenLTextureSequenceFile);
+        dExtFrameCtrl_c::LoadFile(gIwanteDamageLAnimationFile);
+        dExtFrameCtrl_c::LoadFile(gIwanteDamageRAnimationFile);
+        dExtFrameCtrl_c::LoadFile(gIwanteDeadLAnimationFile);
+        dExtFrameCtrl_c::LoadFile(gIwanteDeadRAnimationFile);
+        dExtFrameCtrl_c::LoadFile(gIwanteWaitEndLAnimationFile);
+        dExtFrameCtrl_c::LoadFile(gIwanteWaitEndRAnimationFile);
+        dExtFrameCtrl_c::LoadFile(gIwanteWaitLAnimationFile);
+        dExtFrameCtrl_c::LoadFile(gIwanteWaitRAnimationFile);
+        dExtFrameCtrl_c::LoadFile(gIwanteWakeUpLAnimationFile);
+        dExtFrameCtrl_c::LoadFile(gIwanteWakeUpRAnimationFile);
+        dBgW_Kc::LoadFile(gIwanteCollisionFile);
+        dBgW_Kc::LoadFile(gIwanteMoveLCollisionFile);
+        dBgW_Kc::LoadFile(gIwanteMoveRCollisionFile);
+        dBgW_Kc::LoadFile(gIwanteWaitLCollisionFile);
+        dBgW_Kc::LoadFile(gIwanteWaitRCollisionFile);
         break;
     case 1:
-        if (mBlendAnmModel.SetFile((BMD_File *)data_ov066_0211ae4c.filePtr, 1, -1) == 0)
+        if (mBlendAnmModel.SetFile((BMD_File *)gIwanteRhandModelFile.filePtr, 1, -1) == 0)
             return 0;
-        dExtAnmTexPat_c::Prepare(*(BMD_File *)data_ov066_0211ae4c.filePtr,
-                                 *(BTP_File *)data_ov066_0211aebc.filePtr);
-        dExtAnmTexPat_c::Prepare(*(BMD_File *)data_ov066_0211ae4c.filePtr,
-                                 *(BTP_File *)data_ov066_0211ae9c.filePtr);
+        dExtAnmTexPat_c::Prepare(*(BMD_File *)gIwanteRhandModelFile.filePtr,
+                                 *(BTP_File *)gIwanteCloseRTextureSequenceFile.filePtr);
+        dExtAnmTexPat_c::Prepare(*(BMD_File *)gIwanteRhandModelFile.filePtr,
+                                 *(BTP_File *)gIwanteOpenRTextureSequenceFile.filePtr);
         break;
     case 2:
-        if (mBlendAnmModel.SetFile((BMD_File *)data_ov066_0211aeb4.filePtr, 1, -1) == 0)
+        if (mBlendAnmModel.SetFile((BMD_File *)gIwanteLhandModelFile.filePtr, 1, -1) == 0)
             return 0;
-        dExtAnmTexPat_c::Prepare(*(BMD_File *)data_ov066_0211aeb4.filePtr,
-                                 *(BTP_File *)data_ov066_0211ae3c.filePtr);
-        dExtAnmTexPat_c::Prepare(*(BMD_File *)data_ov066_0211aeb4.filePtr,
-                                 *(BTP_File *)data_ov066_0211ae2c.filePtr);
+        dExtAnmTexPat_c::Prepare(*(BMD_File *)gIwanteLhandModelFile.filePtr,
+                                 *(BTP_File *)gIwanteCloseLTextureSequenceFile.filePtr);
+        dExtAnmTexPat_c::Prepare(*(BMD_File *)gIwanteLhandModelFile.filePtr,
+                                 *(BTP_File *)gIwanteOpenLTextureSequenceFile.filePtr);
         break;
     }
 
     if (mPartIdx != PART_MAIN) {
         mShadowModel.InitCylinder();
-        w.x = data_ov066_0211ad18[0];
-        w.y = data_ov066_0211ad18[1];
-        w.z = data_ov066_0211ad18[2];
+        w.x = sHandHitVolumeOffset[0];
+        w.y = sHandHitVolumeOffset[1];
+        w.z = sHandHitVolumeOffset[2];
         mdCcAcPos_c.Init(this, w, 0x64000, 0x64000, 0x200002, 0);
     }
 
@@ -2476,19 +2461,19 @@ int daIwante_c::InitResources() {
         r = dActor_c::Spawn(ACTOR_IWANTE, 2, v, 0, mAreaId, -1);
         if (r != 0)
             mHandUniqueID2 = r->uniqueID;
-        data_ov066_0211ae10 = 0;
-        data_ov066_0211ae08 = 0;
-        data_ov066_0211ae0c = 0;
-        data_ov066_0211abe4 = 1;
-        data_ov066_0211ae04 = PHASE_DORMANT;
-        data_ov066_0211abe0 = HANDS_BOTH;
-        mMeshCollider2.SetFile((KCL_File *)(data_ov066_0211ae24.filePtr), mClsnMat2, 0x199,
+        sPickedHandToggle = 0;
+        sCompletionCount = 0;
+        sHandsReady = 0;
+        sSpecialPatternThreshold = 1;
+        sFightPhase = PHASE_DORMANT;
+        sHandsAlive = HANDS_BOTH;
+        mMeshCollider2.SetFile((KCL_File *)(gIwanteCollisionFile.filePtr), mClsnMat2, 0x199,
                                mAngle.y, data_ov025_02112ca8);
         mMeshCollider2.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
         mMeshCollider2.SetStoodOnCallback(&StoodOnCallback);
         mMeshCollider2.Enable(this);
         mTimer2 = 0x64;
-        SetState(&data_ov066_0211b09c);
+        SetState(&sBodyDormantState);
     } else {
         mRestPos.x = mPos.x;
         mRestPos.y = mPos.y;
@@ -2497,11 +2482,11 @@ int daIwante_c::InitResources() {
         mSpawnPos.y = mPos.y;
         mSpawnPos.z = mPos.z;
         if (mPartIdx == PART_HAND_1) {
-            mMeshCollider2.SetFile((KCL_File *)(data_ov066_0211ae14.filePtr), mClsnMat2, 0x199,
+            mMeshCollider2.SetFile((KCL_File *)(gIwanteMoveRCollisionFile.filePtr), mClsnMat2, 0x199,
                                    mAngle.y, data_ov025_02112c08);
             mRestPos.x -= 0x31F000;
         } else {
-            mMeshCollider2.SetFile((KCL_File *)(data_ov066_0211aeac.filePtr), mClsnMat2, 0x199,
+            mMeshCollider2.SetFile((KCL_File *)(gIwanteMoveLCollisionFile.filePtr), mClsnMat2, 0x199,
                                    mAngle.y, data_ov025_02112d48);
             mRestPos.x += 0x31F000;
         }
@@ -2510,34 +2495,28 @@ int daIwante_c::InitResources() {
         mMeshCollider2.SetFilterByMoveDir();
         mRestPos.z -= 0x32000;
         mHitPoints = 3;
-        data_ov066_0211ae00 = 0;
-        SetState(&data_ov066_0211b05c);
+        sPattern8Hands = 0;
+        SetState(&sHandRiseState);
     }
     return 1;
 }
 
-/* Slot 29, attributed by the vtable: _ZTV10daIwante_c + 4*29 = 0x0211ad64 + 0x74
-   = 0x0211ade8, and config/arm9/overlays/ov066/relocs.txt relocates
-   0x0211ade8 -> 0x0211a2dc. The body is a constant: 163840 (0x28000). */
 int daIwante_c::OnAimedAtWithEgg() {
     return 163840;
 }
 
 /* -------------------------------------------------------------------------- */
-/* FOLDED ZERO-GAP NEIGHBOURS. These three sit between this unit and the
-   module's sinit at 0x0211a418, and they belong to this class: the factory
-   installs _ZTV10daIwante_c, which is this unit's vtable. */
 /* -------------------------------------------------------------------------- */
 /* Redundant with the declaration near the top of this file. Kept only so the
    declaration-agreement vote stays at unsigned char (the ldrb/blo loads of
-   this byte in 021188b0 and here prove it unsigned) against decl_common.h's
+   this byte in daIwante_c::BodyPatternRunningExecute and here prove it unsigned) against decl_common.h's
    signed char, which is the wrong one. */
-extern unsigned char data_ov066_0211ae08;
+extern unsigned char sCompletionCount;
 
 /* Something stood on mMeshCollider2 while the fight is still dormant: when
    the closest player is past the trigger depth, bump the shared count. */
 void daIwante_c::OnStoodOn(dActor_c *other) {
-    if (data_ov066_0211ae04 != PHASE_DORMANT)
+    if (sFightPhase != PHASE_DORMANT)
         return;
     if (other == 0)
         return;
@@ -2546,7 +2525,7 @@ void daIwante_c::OnStoodOn(dActor_c *other) {
         return;
     Vector3 playerPos = player->mPos;
     if (playerPos.z < -0xc79000)
-        data_ov066_0211ae08++;
+        sCompletionCount++;
 }
 
 /* dBgW stood-on veneer: drops the collider and forwards the touching actor
@@ -2560,10 +2539,6 @@ void daIwante_c::StoodOnCallback(dBgW *collider, dActor_c *owner, dActor_c *othe
 }
 #pragma long_calls off
 
-/* Reconstructed source-style name: SM64DS proves daIwante_c through RTTI,
- * allocation size, vtable identity, and the IWANTE registry profile;
- * later EAD lineage supplies classInit. Exact original spelling is not
- * preserved. Historical alias: Eyerok_Spawn. */
 daIwante_c *daIwante_c_classInit(void) {
     return new daIwante_c();
 }
@@ -2578,92 +2553,92 @@ daIwante_c *daIwante_c_classInit(void) {
  * destructor are its class's (ModelFile, AnimFile, TexSeqFile or ClsnFile),
  * and the register call is the runtime's own __register_global_object. */
 
-/* The 38 pointer-to-member records (ov066 .data 0x0211abe8..0x0211ad18) are ROM
+/* The 38 pointer-to-member records are ROM
  * data this unit only names. A member-pointer initializer is not static here:
  * mwccarm would emit a runtime copy for each record and grow __sinit past the
  * ROM's 0x7a8 bytes, so the records keep their ROM bytes and the initializer
  * copies from them. The first word is the handler, the second the
  * pointer-adjustor word (0). */
-extern EyerokPMF data_ov066_0211abe8;
-extern EyerokPMF data_ov066_0211abf0;
-extern EyerokPMF data_ov066_0211abf8;
-extern EyerokPMF data_ov066_0211ac00;
-extern EyerokPMF data_ov066_0211ac08;
-extern EyerokPMF data_ov066_0211ac10;
-extern EyerokPMF data_ov066_0211ac18;
-extern EyerokPMF data_ov066_0211ac20;
-extern EyerokPMF data_ov066_0211ac28;
-extern EyerokPMF data_ov066_0211ac30;
-extern EyerokPMF data_ov066_0211ac38;
-extern EyerokPMF data_ov066_0211ac40;
-extern EyerokPMF data_ov066_0211ac48;
-extern EyerokPMF data_ov066_0211ac50;
-extern EyerokPMF data_ov066_0211ac58;
-extern EyerokPMF data_ov066_0211ac60;
-extern EyerokPMF data_ov066_0211ac68;
-extern EyerokPMF data_ov066_0211ac70;
-extern EyerokPMF data_ov066_0211ac78;
-extern EyerokPMF data_ov066_0211ac80;
-extern EyerokPMF data_ov066_0211ac88;
-extern EyerokPMF data_ov066_0211ac90;
-extern EyerokPMF data_ov066_0211ac98;
-extern EyerokPMF data_ov066_0211aca0;
-extern EyerokPMF data_ov066_0211aca8;
-extern EyerokPMF data_ov066_0211acb0;
-extern EyerokPMF data_ov066_0211acb8;
-extern EyerokPMF data_ov066_0211acc0;
-extern EyerokPMF data_ov066_0211acc8;
-extern EyerokPMF data_ov066_0211acd0;
-extern EyerokPMF data_ov066_0211acd8;
-extern EyerokPMF data_ov066_0211ace0;
-extern EyerokPMF data_ov066_0211ace8;
-extern EyerokPMF data_ov066_0211acf0;
-extern EyerokPMF data_ov066_0211acf8;
-extern EyerokPMF data_ov066_0211ad00;
-extern EyerokPMF data_ov066_0211ad08;
-extern EyerokPMF data_ov066_0211ad10;
+extern EyerokPMF sHandPattern4ExecutePmf;
+extern EyerokPMF sHandWaitingExecutePmf;
+extern EyerokPMF sBodyPatternRunningExecutePmf;
+extern EyerokPMF sHandPattern9ExecutePmf;
+extern EyerokPMF sHandRiseExecutePmf;
+extern EyerokPMF sHandDefeatEnterPmf;
+extern EyerokPMF sHandPattern8ExecutePmf;
+extern EyerokPMF sHandPattern8EnterPmf;
+extern EyerokPMF sBodyPattern8ExecutePmf;
+extern EyerokPMF sHandPattern4EnterPmf;
+extern EyerokPMF sBodyPatternRunningEnterPmf;
+extern EyerokPMF sHandRiseEnterPmf;
+extern EyerokPMF sBodyDormantExecutePmf;
+extern EyerokPMF sBodyDormantEnterPmf;
+extern EyerokPMF sBodyPattern6ExecutePmf;
+extern EyerokPMF sHandPattern5EnterPmf;
+extern EyerokPMF sBodyTalkExecutePmf;
+extern EyerokPMF sBodyPattern7ExecutePmf;
+extern EyerokPMF sHandDefeatExecutePmf;
+extern EyerokPMF sHandWaitingEnterPmf;
+extern EyerokPMF sBodyPattern7EnterPmf;
+extern EyerokPMF sHandPattern5ExecutePmf;
+extern EyerokPMF sHandPattern9EnterPmf;
+extern EyerokPMF sBodyPattern9ExecutePmf;
+extern EyerokPMF sBodyPattern9EnterPmf;
+extern EyerokPMF sBodyDecisionEnterPmf;
+extern EyerokPMF sBodyPattern8EnterPmf;
+extern EyerokPMF sHandPattern7ExecutePmf;
+extern EyerokPMF sBodyPattern6EnterPmf;
+extern EyerokPMF sHandPattern7EnterPmf;
+extern EyerokPMF sBodyPattern5ExecutePmf;
+extern EyerokPMF sBodyDecisionExecutePmf;
+extern EyerokPMF sHandPattern6EnterPmf;
+extern EyerokPMF sBodyPattern4EnterPmf;
+extern EyerokPMF sBodyPattern4ExecutePmf;
+extern EyerokPMF sHandPattern6ExecutePmf;
+extern EyerokPMF sBodyPattern5EnterPmf;
+extern EyerokPMF sBodyTalkEnterPmf;
 
 /* The 22 resource handles, in construct order. */
-ModelFile data_ov066_0211aeb4(ASSET_IWANTE_LHAND_BMD);
-ModelFile data_ov066_0211ae4c(ASSET_IWANTE_RHAND_BMD);
-ModelFile data_ov066_0211ae6c(ASSET_IWANTE_DUMMY_BMD);
-AnimFile data_ov066_0211ae5c(ASSET_IWANTE_DAMAGE_L_BCA);
-AnimFile data_ov066_0211ae84(ASSET_IWANTE_DAMAGE_R_BCA);
-AnimFile data_ov066_0211aea4(ASSET_IWANTE_DEAD_L_BCA);
-AnimFile data_ov066_0211ae8c(ASSET_IWANTE_DEAD_R_BCA);
-AnimFile data_ov066_0211ae54(ASSET_IWANTE_WAIT_END_L_BCA);
-AnimFile data_ov066_0211ae94(ASSET_IWANTE_WAIT_END_R_BCA);
-AnimFile data_ov066_0211ae64(ASSET_IWANTE_WAIT_L_BCA);
-AnimFile data_ov066_0211ae44(ASSET_IWANTE_WAIT_R_BCA);
-AnimFile data_ov066_0211ae74(ASSET_IWANTE_WAKE_UP_L_BCA);
-AnimFile data_ov066_0211ae7c(ASSET_IWANTE_WAKE_UP_R_BCA);
-TexSeqFile data_ov066_0211ae3c(ASSET_IWANTE_CLOSE_L_BTP);
-TexSeqFile data_ov066_0211aebc(ASSET_IWANTE_CLOSE_R_BTP);
-TexSeqFile data_ov066_0211ae2c(ASSET_IWANTE_OPEN_L_BTP);
-TexSeqFile data_ov066_0211ae9c(ASSET_IWANTE_OPEN_R_BTP);
-ClsnFile data_ov066_0211ae24(ASSET_IWANTE_KCL);
-ClsnFile data_ov066_0211aeac(ASSET_IWANTE_MOVE_L_KCL);
-ClsnFile data_ov066_0211ae14(ASSET_IWANTE_MOVE_R_KCL);
-ClsnFile data_ov066_0211ae1c(ASSET_IWANTE_WAIT_L_KCL);
-ClsnFile data_ov066_0211ae34(ASSET_IWANTE_WAIT_R_KCL);
+ModelFile gIwanteLhandModelFile(ASSET_IWANTE_LHAND_BMD);
+ModelFile gIwanteRhandModelFile(ASSET_IWANTE_RHAND_BMD);
+ModelFile gIwanteDummyModelFile(ASSET_IWANTE_DUMMY_BMD);
+AnimFile gIwanteDamageLAnimationFile(ASSET_IWANTE_DAMAGE_L_BCA);
+AnimFile gIwanteDamageRAnimationFile(ASSET_IWANTE_DAMAGE_R_BCA);
+AnimFile gIwanteDeadLAnimationFile(ASSET_IWANTE_DEAD_L_BCA);
+AnimFile gIwanteDeadRAnimationFile(ASSET_IWANTE_DEAD_R_BCA);
+AnimFile gIwanteWaitEndLAnimationFile(ASSET_IWANTE_WAIT_END_L_BCA);
+AnimFile gIwanteWaitEndRAnimationFile(ASSET_IWANTE_WAIT_END_R_BCA);
+AnimFile gIwanteWaitLAnimationFile(ASSET_IWANTE_WAIT_L_BCA);
+AnimFile gIwanteWaitRAnimationFile(ASSET_IWANTE_WAIT_R_BCA);
+AnimFile gIwanteWakeUpLAnimationFile(ASSET_IWANTE_WAKE_UP_L_BCA);
+AnimFile gIwanteWakeUpRAnimationFile(ASSET_IWANTE_WAKE_UP_R_BCA);
+TexSeqFile gIwanteCloseLTextureSequenceFile(ASSET_IWANTE_CLOSE_L_BTP);
+TexSeqFile gIwanteCloseRTextureSequenceFile(ASSET_IWANTE_CLOSE_R_BTP);
+TexSeqFile gIwanteOpenLTextureSequenceFile(ASSET_IWANTE_OPEN_L_BTP);
+TexSeqFile gIwanteOpenRTextureSequenceFile(ASSET_IWANTE_OPEN_R_BTP);
+ClsnFile gIwanteCollisionFile(ASSET_IWANTE_KCL);
+ClsnFile gIwanteMoveLCollisionFile(ASSET_IWANTE_MOVE_L_KCL);
+ClsnFile gIwanteMoveRCollisionFile(ASSET_IWANTE_MOVE_R_KCL);
+ClsnFile gIwanteWaitLCollisionFile(ASSET_IWANTE_WAIT_L_KCL);
+ClsnFile gIwanteWaitRCollisionFile(ASSET_IWANTE_WAIT_R_KCL);
 
 /* The 19 state descriptors, in copy order: { enter, run }. */
-EyerokState data_ov066_0211b09c = { data_ov066_0211ac50, data_ov066_0211ac48 };
-EyerokState data_ov066_0211b0ac = { data_ov066_0211ad10, data_ov066_0211ac68 };
-EyerokState data_ov066_0211b0cc = { data_ov066_0211acb0, data_ov066_0211ace0 };
-EyerokState data_ov066_0211b0dc = { data_ov066_0211acf0, data_ov066_0211acf8 };
-EyerokState data_ov066_0211afcc = { data_ov066_0211ad08, data_ov066_0211acd8 };
-EyerokState data_ov066_0211afdc = { data_ov066_0211acc8, data_ov066_0211ac58 };
-EyerokState data_ov066_0211affc = { data_ov066_0211ac88, data_ov066_0211ac70 };
-EyerokState data_ov066_0211b00c = { data_ov066_0211acb8, data_ov066_0211ac28 };
-EyerokState data_ov066_0211b02c = { data_ov066_0211aca8, data_ov066_0211aca0 };
-EyerokState data_ov066_0211b03c = { data_ov066_0211ac38, data_ov066_0211abf8 };
-EyerokState data_ov066_0211b05c = { data_ov066_0211ac40, data_ov066_0211ac08 };
-EyerokState data_ov066_0211b06c = { data_ov066_0211ac80, data_ov066_0211abf0 };
-EyerokState data_ov066_0211b08c = { data_ov066_0211ac30, data_ov066_0211abe8 };
-EyerokState data_ov066_0211b0bc = { data_ov066_0211ac60, data_ov066_0211ac90 };
-EyerokState data_ov066_0211b0ec = { data_ov066_0211ace8, data_ov066_0211ad00 };
-EyerokState data_ov066_0211afec = { data_ov066_0211acd0, data_ov066_0211acc0 };
-EyerokState data_ov066_0211b01c = { data_ov066_0211ac20, data_ov066_0211ac18 };
-EyerokState data_ov066_0211b04c = { data_ov066_0211ac98, data_ov066_0211ac00 };
-EyerokState data_ov066_0211b07c = { data_ov066_0211ac10, data_ov066_0211ac78 };
+EyerokState sBodyDormantState = { sBodyDormantEnterPmf, sBodyDormantExecutePmf };
+EyerokState sBodyTalkState = { sBodyTalkEnterPmf, sBodyTalkExecutePmf };
+EyerokState sBodyDecisionState = { sBodyDecisionEnterPmf, sBodyDecisionExecutePmf };
+EyerokState sBodyPattern4State = { sBodyPattern4EnterPmf, sBodyPattern4ExecutePmf };
+EyerokState sBodyPattern5State = { sBodyPattern5EnterPmf, sBodyPattern5ExecutePmf };
+EyerokState sBodyPattern6State = { sBodyPattern6EnterPmf, sBodyPattern6ExecutePmf };
+EyerokState sBodyPattern7State = { sBodyPattern7EnterPmf, sBodyPattern7ExecutePmf };
+EyerokState sBodyPattern8State = { sBodyPattern8EnterPmf, sBodyPattern8ExecutePmf };
+EyerokState sBodyPattern9State = { sBodyPattern9EnterPmf, sBodyPattern9ExecutePmf };
+EyerokState sBodyPatternRunningState = { sBodyPatternRunningEnterPmf, sBodyPatternRunningExecutePmf };
+EyerokState sHandRiseState = { sHandRiseEnterPmf, sHandRiseExecutePmf };
+EyerokState sHandWaitingState = { sHandWaitingEnterPmf, sHandWaitingExecutePmf };
+EyerokState sHandPattern4State = { sHandPattern4EnterPmf, sHandPattern4ExecutePmf };
+EyerokState sHandPattern5State = { sHandPattern5EnterPmf, sHandPattern5ExecutePmf };
+EyerokState sHandPattern6State = { sHandPattern6EnterPmf, sHandPattern6ExecutePmf };
+EyerokState sHandPattern7State = { sHandPattern7EnterPmf, sHandPattern7ExecutePmf };
+EyerokState sHandPattern8State = { sHandPattern8EnterPmf, sHandPattern8ExecutePmf };
+EyerokState sHandPattern9State = { sHandPattern9EnterPmf, sHandPattern9ExecutePmf };
+EyerokState sHandDefeatState = { sHandDefeatEnterPmf, sHandDefeatExecutePmf };

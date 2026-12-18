@@ -8,13 +8,12 @@
 #include "dExtAnmTexSRT_c.h"
 
 /* Presenter, the Mario face that reacts in the cup and sound games,
- * animated by the Presenter_* helpers in src/minigames/unit020bfec0.cpp. The
+ * animated by the Presenter_* helpers in src/minigames/d_mg_hosts.cpp. The
  * name is coined. Its model is data/DSMT/face_demo_mario.bmd in front of
  * MG/f_demo_back.bmd, and the eight animations resolve
  * (tools/asset_catalog.py) to MG/face_wait, face_mistake, face_win,
  * face_lose, face_lose_st, face_lose_ed, face_smile and face_surprised.bca,
- * each with its BTP. The constructor and destructor are the class's own
- * (ov006 0x020c33dc and 0x020c3288), so the cup and sound scenes hold a
+ * each with its BTP. The constructor and destructor are the class's own, so the cup and sound scenes hold a
  * typed Presenter member and the compiler tears it down. Its methods are the
  * face's reactions. The sixteen animation handles are named members, not
  * arrays: an array of a class with a destructor is torn down through
@@ -81,7 +80,7 @@ struct Presenter {
     s32 mTouchX;      /* 0x19c */
     s32 mTouchY;      /* 0x1a0 */
     s32 mTouchLocked; /* 0x1a4 -- set: turn toward mTouchX/mTouchY, not the live touch */
-    s32 mQuiet;       /* 0x1a8 -- while 0 the Play* calls play their sound (PlayCharVoice2D) */
+    s32 mQuiet;       /* 0x1a8 -- while 0 the Play* calls play their sound */
 };
 
 typedef char Presenter_size_must_be_0x1ac[sizeof(Presenter) == 0x1ac ? 1 : -1];

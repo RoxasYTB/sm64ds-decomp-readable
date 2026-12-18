@@ -229,7 +229,7 @@
       "source": "0x0212fa28",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_02130184",
+      "symbol": "sStateLooseEnterPmf",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x02130184"
@@ -239,7 +239,7 @@
       "source": "0x0212fa2c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_0213018c",
+      "symbol": "sStateLoosePmf",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x0213018c"
@@ -249,7 +249,7 @@
       "source": "0x0212fa30",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_0213017c",
+      "symbol": "sStateCarriedEnterPmf",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x0213017c"
@@ -259,7 +259,7 @@
       "source": "0x0212fa34",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_02130174",
+      "symbol": "sStateCarriedPmf",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x02130174"

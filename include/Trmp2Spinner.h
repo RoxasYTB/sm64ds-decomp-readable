@@ -7,7 +7,7 @@
 /* Trmp2Spinner, one of the 0x14 stars dScMgTrampoline2_c::mSpinners holds
  * (0x78 bytes; the name is coined, no RTTI names it). The constructor and
  * destructor are the class's own, out of line in
- * src/minigames/d_s_mg_trampoline2.cpp (ROM 0x02122c90 and 0x02122c68): the
+ * src/minigames/d_s_mg_trampoline2.cpp: the
  * constructor builds mModel and clears mLifeTimer, the destructor releases the
  * shared star model file before mModel is destroyed. Trmp2Spinner_Init fills
  * the rest. The pool helpers there are free functions over a char* record.

@@ -458,19 +458,19 @@
   ],
   "rodata": [
     {
-      "symbol": "data_ov006_0212f3ac",
+      "symbol": "sSnowballBitBResumeStates",
       "address": "0x0212f3ac",
       "size": "0x4",
       "evidence": "Four drift-state bytes; MgRandom(2) reads the first two."
     },
     {
-      "symbol": "data_ov006_0212f3b0",
+      "symbol": "sSnowballBitAResumeStates",
       "address": "0x0212f3b0",
       "size": "0x4",
       "evidence": "Four drift-state bytes; MgRandom(2) reads the first two."
     },
     {
-      "symbol": "data_ov006_0212f3b4",
+      "symbol": "sSnowballBitKinds",
       "address": "0x0212f3b4",
       "size": "0x8",
       "evidence": "Two bit kinds chosen for a falling piece."

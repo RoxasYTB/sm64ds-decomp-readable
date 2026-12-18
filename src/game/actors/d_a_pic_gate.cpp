@@ -1,10 +1,10 @@
 //cpp
 /* ov080/daPicGate_c -- picture-gate helpers: the mesh machinery under the
- * promoted TU (src/game/actors/d_a_pic_gate_methods.cpp, .text 0x021264ec..0x02126fbc).
- * .text 0x02125404..0x021264ec: the destructor pair, then the seventeen
+ * promoted TU (src/game/actors/d_a_pic_gate_methods.cpp).
+ * This file holds the destructor pair, then the seventeen
  * helpers that fill the range up to the class TU.
  *
- *   ~daPicGate_c         D1 0x02125404, D0 0x02125428 -- the key function, so
+ *   ~daPicGate_c         D1 daPicGate_c, D0 daPicGate_c -- the key function, so
  *                        the vtable and typeinfo come out of this file too.
  *   LoadMaterial         texture/palette/light GX ports from the material
  *                        record kept in mTexRecord; states 2/3 (and a
@@ -69,10 +69,10 @@ u32   Vram_AllocPalette(const void *src, u32 size);
 unsigned int Vram_AllocPaletteFromEnd(const void *src, unsigned int size);
 
 extern Matrix4x3 gViewMtx;
-extern const daPicGate_c::WaveParams data_ov080_021277a8[7];
-extern SharedFilePtr *const data_ov080_0212775c[19];
-extern unsigned char data_ov080_02128688[];
-extern unsigned char data_ov080_0212869c[];
+extern const daPicGate_c::WaveParams sWaveParamsByShape[7];
+extern SharedFilePtr *const sPictureModelFiles[19];
+extern unsigned char sPictureTextureRecords[];
+extern unsigned char sPictureTextureLoaded[];
 
 /* Members in reverse, then ~dActor_c. Written first: with codegen not
  * deferred it comes out as D1, D0, D2 in place, the cartridge's order. */
@@ -117,18 +117,18 @@ void daPicGate_c::BuildGateMatrix() {
 }
 
 /* LoadTexture: one 0x18-byte record per picture id, decompressed to VRAM on
- * first use (the parallel data_ov080_0212869c table is the loaded flag).
+ * first use (the parallel sPictureTextureLoaded table is the loaded flag).
  * The record keeps the texture port address, the palette port address and
  * the packed parameter word LoadMaterial pushes. */
 u8 *daPicGate_c::LoadTexture(s32 i) {
     int off = 0x18 * i;
-    Ov080Mat *e = (Ov080Mat *)&data_ov080_02128688[off];
-    unsigned char *fl = &data_ov080_0212869c[off];
-    if (data_ov080_0212869c[off] == 0) {
+    Ov080Mat *e = (Ov080Mat *)&sPictureTextureRecords[off];
+    unsigned char *fl = &sPictureTextureLoaded[off];
+    if (sPictureTextureLoaded[off] == 0) {
         BMD_Texture *a;
         BMD_Material *b;
         BMD_Palette *c;
-        SharedFilePtr *sfp = data_ov080_0212775c[i];
+        SharedFilePtr *sfp = sPictureModelFiles[i];
         BMD_File *o = (BMD_File *)sfp->LoadBmdRebased();
         a = o->textures;
         b = o->materials;
@@ -386,7 +386,7 @@ void daPicGate_c::BeginWave(s32 a1, s32 a2, s32 a3) {
         if (a3 != 0)
             r0 += 6;
     }
-    mWaveParams = &data_ov080_021277a8[r0];
+    mWaveParams = &sWaveParamsByShape[r0];
     mWaveTimer = mWaveParams->duration;
 }
 
@@ -473,7 +473,7 @@ void daPicGate_c::PlaceCorners() {
 }
 
 extern "C" void G3_MultMtx43(void *m);
-extern int data_ov080_0212771c[];
+extern int sGateTexCoordMatrix[];
 
 /* DrawWave. The texture binds with normal-based texture coordinates
  * (GX_TEXGEN_NORMAL) and no repeat or flip, so each vertex sends only
@@ -484,7 +484,7 @@ void daPicGate_c::DrawRippleEnvMapped() {
 
     MTX_Concat43(&mMtx, &gViewMtx, &modelView);
     G3_PushMtx();
-    G3_LoadTexMtxEnv(data_ov080_0212771c);
+    G3_LoadTexMtxEnv(sGateTexCoordMatrix);
     G3_MultMtx43(&modelView);
     G3_MtxMode(GX_MTXMODE_POSITION_VECTOR);
     G3_LoadMtx43(&modelView);

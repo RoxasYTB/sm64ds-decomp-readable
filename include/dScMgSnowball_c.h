@@ -1,10 +1,4 @@
-/* class dScMgSnowball_c, real ROM name confirmed by tools/rtti_extract.py:
- * dScMgSnowball_c : dScMgSingle3DBase_c, single edge, offset 0
- * (build/rtti.json). Its own vtable sits at ov006:0x0214000c; the RTTI
- * pointer one word below it is _ZTI15dScMgSnowball_c, which is what ties
- * that table to this class rather than to a neighbour.
- *
- * SIZE 0xc59c, and the allocation is NOT in this class's own constructor.
+/* SIZE 0xc59c, and the allocation is NOT in this class's own constructor.
  * The constructor (_ZN15dScMgSnowball_cC1Ev) works on storage its one
  * caller, dScMgSnowball_c_classInit, allocates with `new` (fBase_c::operator
  * new). Deriving a size from the field span would have stopped at 0xbe94 and
@@ -26,8 +20,7 @@
  * is declared before the three arrays, so reverse-declaration order puts
  * its destructor call last, which is exactly where the ROM has it.
  *
- * mArray1 and mArray2 share an element ctor/dtor pair (Vector2_EmptyConstructor /
- * Vector2::~Vector2), the arm9 Vector2 structors (include/Vector2.h),
+ * mArray1 and mArray2 share an element ctor/dtor pair, the arm9 Vector2 structors (include/Vector2.h),
  * and both hold fx32 {x, y} pairs, so they are Vector2[0x80]. mSprays has
  * its own pair (_ZN9SnowSprayC1Ev / _ZN9SnowSprayD1Ev), and its element
  * fields are read back from the three SnowSpray_* helpers (SnowSpray,
@@ -63,10 +56,6 @@
  * its own. Defined for real in src/minigames/d_s_mg_snowball.cpp's destructor; the deleting variant
  * carries an identical copy. No separate operator delete is needed --
  * dScMgBase_c, two levels up, already provides one.
- *
- * SM64DS RTTI names the implementation dScMgSnowball_c. The reconstructed factory
- * dScMgSnowball_c_classInit (historical alias MgSnowballSlalom_Spawn) installs this class's
- * cartridge vtable for the MG_SNOWBALL registry profile.
  */
 #ifndef DSCMGSNOWBALL_C_H
 #define DSCMGSNOWBALL_C_H
@@ -78,8 +67,8 @@
    SnowSpray_DrawAll/_UpdateAll/_ClearAll. The name is coined. Its empty
    inline structors are the ROM's own: this TU is the only user, so their
    single vague-linkage copies sit in its .text, the destructor right after
-   ~dScMgSnowball_c's D0 (0x02125800) and the constructor right after
-   dScMgSnowball_c's C1 (0x0212968c). */
+   ~dScMgSnowball_c's D0 and the constructor right after
+   dScMgSnowball_c's C1. */
 struct SnowSpray {
     SnowSpray() {}
     ~SnowSpray() {}
@@ -138,10 +127,10 @@ struct dScMgSnowball_c : dScMgSingle3DBase_c {
        Re-overrides of slots fBase_c already owns, NOT new virtuals: the
        table stays the base's width and no field moves. Declared AFTER the
        destructor so the destructor is still the first virtual declared. */
-    virtual s32 InitResources();     /* slot 0 -- ov006 0x02129268 */
-    virtual s32 CleanupResources();  /* slot 3 -- ov006 0x021291f8 */
-    virtual s32 Behavior();          /* slot 6 -- ov006 0x021283a4 */
-    virtual s32 Render();            /* slot 9 -- ov006 0x02127d10 */
+    virtual s32 InitResources();
+    virtual s32 CleanupResources();
+    virtual s32 Behavior();
+    virtual s32 Render();
     virtual void StartRound(int arg);               /* slot 18 */
     virtual int  OnGraphCallback0();                        /* slot 23 */
     virtual int  OnGraphCallback2();                           /* slot 24 */

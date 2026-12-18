@@ -8,7 +8,7 @@
  *
  * It waits at one end of a vertical shaft, travels when a rider boards or the
  * player crosses the middle, and stops at the other end. Behavior dispatches
- * mState through data_ov095_02137910, the pointer-to-member table the overlay
+ * mState through sUdliftStates, the pointer-to-member table the overlay
  * static initializer fills:
  *
  *   0 StateWait          wait at the current end
@@ -26,35 +26,6 @@
  * D2. mwccarm emits .text in reverse source order, so the functions below are
  * written from the highest address down. Do not reorder them, and do not
  * write the destructor out of line.
- *
- * NOTES:
- * - InitResources, StateWait, StateMoveDown: the actorID test goes through
- *   the int-returning IsActorID, which materializes 0/1 before the branch.
- *   A plain `actorID == id` shrinks the same three functions:
- *   InitResources 0x18c->0x160, and its LoadFile reloc then names
- *   _ZN7dBgW_Kc8LoadFileER13SharedFilePtr instead of 0x02017a3c.
- *   StateWait 0xf4->0xe8. StateMoveDown 0x120->0x114. A switch on actorID
- *   in InitResources is 0x16c of 0x18c (#821 r81).
- * - InitResources: dBgW::SetBeforeClsnCallback and dBgW::SetStoodOnCallback store dBgW+0x18
- *   (beforeClsnCallback) and dBgW+0x1c (the rider callback). Writing those
- *   fields directly shrinks InitResources 0x18c->0x184 and drops the two
- *   call relocs.
- * - StateStop, StateStopAtBottom: Earthquake copies mPos into a stack
- *   Vector3. Passing &mPos shrinks each function 0x74->0x54
- *   and stops emitting _ZN7Vector3D1Ev, which this TU deadstrips. A shared
- *   Land() is not inlined. It is emitted as _Z4LandR10daUdlift_ci and both
- *   states shrink to 0x10.
- * - StateMoveDown: one Vector3& over mCamSpacePos, shared by PlayLong and
- *   PlayBank3, grows the function 0x120->0x124. Both calls name it. A
- *   CamPos() helper is emitted as _Z6CamPosR10daUdlift_c and grows
- *   StateMoveUp 0xd0->0xd4, StateMoveDown 0x120->0x12c, and both stops
- *   0x74->0x78.
- * - data_ov095_02136f68, data_ov095_02136f74, data_ov095_021375a4 and
- *   data_ov095_02137910 keep the address names. The profiles are not in
- *   this TU.
- * - OnMeshClsnTouch is a static member: the mesh collider stores its raw
- *   address. LatchRider, the body it forwards to, is an ordinary member.
- *   The ROM names neither.
  */
 
 /* Runtime asset handles resolved through the overlay 0 file table. */
@@ -97,19 +68,19 @@ extern ClsnFile gRcRift02CollisionFile;
 
 /* Per-variant model and collision files, and the CLPS block handed to
  * dBgW_KcMbg::SetFile, all indexed by mVariant. */
-extern SharedFilePtr *const data_ov095_02136f68[3] = {
+extern SharedFilePtr *const sUdliftModelFiles[3] = {
     &gThLiftModelFile,
     &gCvUdLiftModelFile,
     &gRcRift02ModelFile,
 };
-extern SharedFilePtr *const data_ov095_02136f74[3] = {
+extern SharedFilePtr *const sUdliftCollisionFiles[3] = {
     &gThLiftCollisionFile,
     &gCvUdLiftCollisionFile,
     &gRcRift02CollisionFile,
 };
 extern CLPS_Block *data_ov095_021375a4[];
 /* The state table, indexed by mState. */
-extern State data_ov095_02137910[];
+extern State sUdliftStates[];
 
 daUdlift_c *daUdlift_c_classInit_UDLIFT_TERESA() {
     return new daUdlift_c();
@@ -157,9 +128,9 @@ int daUdlift_c::InitResources()
         return 0;
     }
 
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(*data_ov095_02136f68[mVariant]), 1, -1);
+    mModel.SetFile(dExtSimpleModel_c::LoadFile(*sUdliftModelFiles[mVariant]), 1, -1);
     UpdateClsnPosAndRot();
-    mMeshCollider.SetFile(dBgW_Kc::LoadFile(*data_ov095_02136f74[mVariant]), mClsnMat, 0x199,
+    mMeshCollider.SetFile(dBgW_Kc::LoadFile(*sUdliftCollisionFiles[mVariant]), mClsnMat, 0x199,
                           mAngle.y, *data_ov095_021375a4[mVariant]);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
     mMeshCollider.SetStoodOnCallback((::StoodOnCallback)&daUdlift_c::OnMeshClsnTouch);
@@ -188,7 +159,7 @@ int daUdlift_c::Behavior()
 
     mClosestPlayer = ClosestPlayer();
     oldState = mState;
-    (this->*data_ov095_02137910[oldState])();
+    (this->*sUdliftStates[oldState])();
     mStateTimer += 1;
     if (oldState != mState)
         mStateTimer = 0;
@@ -222,8 +193,8 @@ int daUdlift_c::CleanupResources()
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
 
-    data_ov095_02136f68[mVariant]->Release();
-    data_ov095_02136f74[mVariant]->Release();
+    sUdliftModelFiles[mVariant]->Release();
+    sUdliftCollisionFiles[mVariant]->Release();
     return 1;
 }
 
@@ -383,11 +354,7 @@ ModelFile gRcRift02ModelFile(ASSET_RC_RIFT02_BMD);
 ClsnFile gThLiftCollisionFile(ASSET_TH_LIFT_KCL);
 ClsnFile gCvUdLiftCollisionFile(ASSET_CV_UD_LIFT_KCL);
 ClsnFile gRcRift02CollisionFile(ASSET_RC_RIFT02_KCL);
-/* Six slots: the five states plus section-alignment fill. Retail BSS runs
- * 8 bytes past the fifth entry to the section end at 0x02137940. The
- * initializer never touches the sixth slot; it is zeros. The claim has to
- * span it because dsd sizes the trailing symbol to the section end. */
-State data_ov095_02137910[6] = {
+State sUdliftStates[6] = {
     &daUdlift_c::StateWait, &daUdlift_c::StateMoveUp,       &daUdlift_c::StateMoveDown,
     &daUdlift_c::StateStop, &daUdlift_c::StateStopAtBottom,
 };

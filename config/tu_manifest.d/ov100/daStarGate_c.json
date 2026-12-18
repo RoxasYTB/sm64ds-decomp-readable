@@ -271,7 +271,7 @@
       "evidence": "ROM type-name string and exact compiler emission"
     },
     {
-      "symbol": "data_ov100_02148390",
+      "symbol": "sStarGateInfos",
       "address": "0x02148390",
       "size": "0x18",
       "evidence": "typed four-row star-count, save-flag, and message-ID table"
@@ -306,7 +306,7 @@
       "evidence": "compiler-generated resource destructor-registration node"
     },
     {
-      "symbol": "data_ov100_02148948",
+      "symbol": "sStarGateLocalSpeed",
       "address": "0x02148948",
       "size": "0xc",
       "evidence": "TU-local three-component fixed-point work vector"
@@ -2113,9 +2113,9 @@
           "_ZTS12daStarGate_c",
           "_ZTV12daStarGate_c",
           "__sinit_daStarGate_c.cpp",
-          "data_ov100_02148390",
+          "sStarGateInfos",
           "gObjStargateModelFile",
-          "data_ov100_02148948",
+          "sStarGateLocalSpeed",
           "g_profile_STAR_GATE"
         ],
         "deferredOutputs": [
@@ -3369,9 +3369,9 @@
           "_ZTS12daStarGate_c",
           "_ZTV12daStarGate_c",
           "__sinit_daStarGate_c.cpp",
-          "data_ov100_02148390",
+          "sStarGateInfos",
           "gObjStargateModelFile",
-          "data_ov100_02148948",
+          "sStarGateLocalSpeed",
           "g_profile_STAR_GATE"
         ],
         "deferredOutputs": [

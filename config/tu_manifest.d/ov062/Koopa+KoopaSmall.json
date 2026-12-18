@@ -321,77 +321,77 @@
       "address": "0x0211df28",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "animation resource handle constructed with file ID 0x3bd; dExtFrameCtrl_c::LoadFile reaches it through the data_ov062_0211cee8 pointer table"
+      "evidence": "animation resource handle constructed with file ID 0x3bd; dExtFrameCtrl_c::LoadFile reaches it through the sNknkAnimFiles pointer table"
     },
     {
       "symbol": "gNokonokoDiveAnimationFile",
       "address": "0x0211df30",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "animation resource handle constructed with file ID 0x3bb; dExtFrameCtrl_c::LoadFile reaches it through the data_ov062_0211cee8 pointer table"
+      "evidence": "animation resource handle constructed with file ID 0x3bb; dExtFrameCtrl_c::LoadFile reaches it through the sNknkAnimFiles pointer table"
     },
     {
       "symbol": "gNokonokoWalkAnimationFile",
       "address": "0x0211df38",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "animation resource handle constructed with file ID 0x3c4; dExtFrameCtrl_c::LoadFile reaches it through the data_ov062_0211cee8 pointer table"
+      "evidence": "animation resource handle constructed with file ID 0x3c4; dExtFrameCtrl_c::LoadFile reaches it through the sNknkAnimFiles pointer table"
     },
     {
       "symbol": "gNokonokoModelFile",
       "address": "0x0211df40",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "model resource handle constructed with file ID 0x3ba; dExtSimpleModel_c::LoadFile reaches it through the data_ov062_0211ced8 pointer table"
+      "evidence": "model resource handle constructed with file ID 0x3ba; dExtSimpleModel_c::LoadFile reaches it through the sNknkModelFiles pointer table"
     },
     {
       "symbol": "gNokonokoRedModelFile",
       "address": "0x0211df48",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "model resource handle constructed with file ID 0x3c0; dExtSimpleModel_c::LoadFile reaches it through the data_ov062_0211ced8 pointer table"
+      "evidence": "model resource handle constructed with file ID 0x3c0; dExtSimpleModel_c::LoadFile reaches it through the sNknkModelFiles pointer table"
     },
     {
       "symbol": "gNokonokoWalkEdAnimationFile",
       "address": "0x0211df50",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "animation resource handle constructed with file ID 0x3c5; dExtFrameCtrl_c::LoadFile reaches it through the data_ov062_0211cee8 pointer table"
+      "evidence": "animation resource handle constructed with file ID 0x3c5; dExtFrameCtrl_c::LoadFile reaches it through the sNknkAnimFiles pointer table"
     },
     {
       "symbol": "gNokonokoDiveEdAnimationFile",
       "address": "0x0211df58",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "animation resource handle constructed with file ID 0x3bc; dExtFrameCtrl_c::LoadFile reaches it through the data_ov062_0211cee8 pointer table"
+      "evidence": "animation resource handle constructed with file ID 0x3bc; dExtFrameCtrl_c::LoadFile reaches it through the sNknkAnimFiles pointer table"
     },
     {
       "symbol": "gNokonokoRunAnimationFile",
       "address": "0x0211df60",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "animation resource handle constructed with file ID 0x3c1; dExtFrameCtrl_c::LoadFile reaches it through the data_ov062_0211cee8 pointer table"
+      "evidence": "animation resource handle constructed with file ID 0x3c1; dExtFrameCtrl_c::LoadFile reaches it through the sNknkAnimFiles pointer table"
     },
     {
       "symbol": "gNokonokoWait2AnimationFile",
       "address": "0x0211df68",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "animation resource handle constructed with file ID 0x3c3; dExtFrameCtrl_c::LoadFile reaches it through the data_ov062_0211cee8 pointer table"
+      "evidence": "animation resource handle constructed with file ID 0x3c3; dExtFrameCtrl_c::LoadFile reaches it through the sNknkAnimFiles pointer table"
     },
     {
       "symbol": "gNokonokoWalkStAnimationFile",
       "address": "0x0211df70",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "animation resource handle constructed with file ID 0x3c6; dExtFrameCtrl_c::LoadFile reaches it through the data_ov062_0211cee8 pointer table"
+      "evidence": "animation resource handle constructed with file ID 0x3c6; dExtFrameCtrl_c::LoadFile reaches it through the sNknkAnimFiles pointer table"
     },
     {
       "symbol": "gNokonokoWait1AnimationFile",
       "address": "0x0211df78",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "animation resource handle constructed with file ID 0x3c2; dExtFrameCtrl_c::LoadFile reaches it through the data_ov062_0211cee8 pointer table"
+      "evidence": "animation resource handle constructed with file ID 0x3c2; dExtFrameCtrl_c::LoadFile reaches it through the sNknkAnimFiles pointer table"
     },
     {
       "symbol": "@1292",
@@ -1680,28 +1680,28 @@
   ],
   "rodata": [
     {
-      "symbol": "data_ov062_0211ced8",
+      "symbol": "sNknkModelFiles",
       "address": "0x0211ced8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "green and red model file pointers"
     },
     {
-      "symbol": "data_ov062_0211cee0",
+      "symbol": "sNknkShellModelFiles",
       "address": "0x0211cee0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "two ov002 file pointers"
     },
     {
-      "symbol": "data_ov062_0211cee8",
+      "symbol": "sNknkAnimFiles",
       "address": "0x0211cee8",
       "size": "0x24",
       "binding": "STB_GLOBAL",
       "evidence": "nine animation file pointers"
     },
     {
-      "symbol": "data_ov062_0211cf0c",
+      "symbol": "sNknkAnimFlags",
       "address": "0x0211cf0c",
       "size": "0x24",
       "binding": "STB_GLOBAL",

@@ -1,22 +1,17 @@
 //cpp
-/**
+/* *
  * daBakubaku_c -- Bubba, the fish that patrols Jolly Roger Bay.
  *
- * mState points at one of five { enter, main } State records in this
- * overlay's .bss, filled by __sinit_d_a_bakubaku.cpp from the PMF
- * constants at 0x0211377c. Behavior runs state->main; transitions go
- * through SetState, which stores the record and runs enter.
+ *   sWanderState wander   enter daBakubaku_c::EnterWander  main daBakubaku_c::ExecuteWander
+ *   sBakubakuPauseState pause    enter daBakubaku_c::EnterPause  main daBakubaku_c::ExecutePause
+ *   sChaseState chase    enter daBakubaku_c::EnterChase  main daBakubaku_c::ExecuteChase
+ *   sSurfaceState surface  enter daBakubaku_c::EnterSurface  main daBakubaku_c::ExecuteSurface   (vert angle > 0)
+ *   sDiveState dive     enter daBakubaku_c::EnterDive  main daBakubaku_c::ExecuteDive   (vert angle <= 0)
  *
- *   02113a8c wander   enter 02111f9c  main 02111e24
- *   02113a9c pause    enter 02111dd8  main 02111d7c
- *   02113aac chase    enter 02111d58  main 02111b9c
- *   02113a7c surface  enter 02111814  main 02111620   (vert angle > 0)
- *   02113abc dive     enter 02111b50  main 02111830   (vert angle <= 0)
- *
- * The same sinit constructs the resource handles: 02113a40 model 0x295,
- * 02113a48 bite anim 0x296, 02113a50 swim anim 0x297 (the word at +4
+ * The same sinit constructs the resource handles: gBakubakuModelFile model 0x295,
+ * gBakubakuAttackAnimationFile bite anim 0x296, gBakubakuSwimAnimationFile swim anim 0x297 (the word at +4
  * is the loaded BCA/BMD). gWaterHeight is the stage water height
- * (daObjC0Water_c publishes it); data_ov032_021137cc / 021137d8 are
+ * (daObjC0Water_c publishes it); sBakubakuBodyOffset / sBakubakuHeadOffset are
  * the body and head cylinder offsets.
  */
 /* leftovers: common.h precedes daBakubaku_c.h to retain the current flat
@@ -61,17 +56,17 @@ enum { kPlayerActorId = 0xbf };
  * a declared ~Vector3, which would register at exit). */
 
 extern ModelFile gBakubakuModelFile;            /* model 0x295 */
-extern AnimFile data_ov032_02113a50;            /* swim anim 0x297 */
-extern AnimFile data_ov032_02113a48;            /* bite anim 0x296 */
-extern daBakubaku_c::State data_ov032_02113a8c; /* wander */
-extern daBakubaku_c::State data_ov032_02113a9c; /* pause */
-extern daBakubaku_c::State data_ov032_02113aac; /* chase */
-extern daBakubaku_c::State data_ov032_02113a7c; /* surface */
-extern daBakubaku_c::State data_ov032_02113abc; /* dive */
+extern AnimFile gBakubakuSwimAnimationFile;            /* swim anim 0x297 */
+extern AnimFile gBakubakuAttackAnimationFile;            /* bite anim 0x296 */
+extern daBakubaku_c::State sWanderState; /* wander */
+extern daBakubaku_c::State sBakubakuPauseState; /* pause */
+extern daBakubaku_c::State sChaseState; /* chase */
+extern daBakubaku_c::State sSurfaceState; /* surface */
+extern daBakubaku_c::State sDiveState; /* dive */
 extern s32 gWaterHeight;
 
-extern VecFx32 data_ov032_021137cc; /* body cylinder */
-extern VecFx32 data_ov032_021137d8; /* head cylinder */
+extern VecFx32 sBakubakuBodyOffset; /* body cylinder */
+extern VecFx32 sBakubakuHeadOffset; /* head cylinder */
 
 extern "C" int AngleDiff(int a, int b);
 
@@ -118,17 +113,17 @@ s32 daBakubaku_c::InitResources()
     f = dExtSimpleModel_c::LoadFile(gBakubakuModelFile);
     mAnmModel.SetFile((BMD_File *)f, 1, -1);
     mShadowModel.InitCylinder();
-    dExtFrameCtrl_c::LoadFile(data_ov032_02113a50);
-    dExtFrameCtrl_c::LoadFile(data_ov032_02113a48);
+    dExtFrameCtrl_c::LoadFile(gBakubakuSwimAnimationFile);
+    dExtFrameCtrl_c::LoadFile(gBakubakuAttackAnimationFile);
 
-    bodyOffset.x = data_ov032_021137cc.x;
-    bodyOffset.y = data_ov032_021137cc.y;
-    bodyOffset.z = data_ov032_021137cc.z;
+    bodyOffset.x = sBakubakuBodyOffset.x;
+    bodyOffset.y = sBakubakuBodyOffset.y;
+    bodyOffset.z = sBakubakuBodyOffset.z;
     mBodyClsn.Init(this, bodyOffset, 0x64000, 0x64000, kCcEnemy | kCcCharProjectile, kCcMega);
 
-    headOffset.x = data_ov032_021137d8.x;
-    headOffset.y = data_ov032_021137d8.y;
-    headOffset.z = data_ov032_021137d8.z;
+    headOffset.x = sBakubakuHeadOffset.x;
+    headOffset.y = sBakubakuHeadOffset.y;
+    headOffset.z = sBakubakuHeadOffset.z;
     mHeadClsn.Init(this, headOffset, 0x64000, 0x8c000, kCcEnemy | kCcCharProjectile, 0);
 
     mSpawnPos.x = mPos.x;
@@ -138,10 +133,10 @@ s32 daBakubaku_c::InitResources()
     mWithMeshClsn.Init(this, 0x64000, 0, 0, 0);
 
     mTerminalVelocity = -0x1e000;
-    mAnmModel.SetAnim((BCA_File *)data_ov032_02113a50.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gBakubakuSwimAnimationFile.filePtr, 0, 0x1000, 0);
     mAnmModel.speed = 0x1000;
 
-    SetState(&data_ov032_02113a8c);
+    SetState(&sWanderState);
     return 1;
 }
 
@@ -164,7 +159,7 @@ s32 daBakubaku_c::Behavior()
     UpdateWMClsn(mWithMeshClsn, 0);
     UpdateModelMatrix();
 
-    if (mState != &data_ov032_02113aac) {
+    if (mState != &sChaseState) {
         mAnmModel.speed = 0x1000;
     } else {
         mAnmModel.speed = 0x2000;
@@ -199,8 +194,8 @@ void daBakubaku_c::OnPendingDestroy()
 s32 daBakubaku_c::CleanupResources()
 {
     gBakubakuModelFile.Release();
-    data_ov032_02113a50.Release();
-    data_ov032_02113a48.Release();
+    gBakubakuSwimAnimationFile.Release();
+    gBakubakuAttackAnimationFile.Release();
     return 1;
 }
 
@@ -264,15 +259,15 @@ int daBakubaku_c::ExecuteWander() {
     MTX_MultVec43(&in, &gScratchMtx, &out);
     mSpeed.y = out.y;
     if (FindChaseTarget() == 1) {
-        SetState(&data_ov032_02113aac);
+        SetState(&sChaseState);
         return 1;
     }
     if (mStateTimer == 0) {
         unsigned int r = RandomIntInternal(&gActorRng.value);
         if (((r >> 8) & 3) == 0) {
-            SetState(&data_ov032_02113a9c);
+            SetState(&sBakubakuPauseState);
         } else {
-            SetState(&data_ov032_02113a8c);
+            SetState(&sWanderState);
         }
     }
     return 1;
@@ -292,11 +287,11 @@ int daBakubaku_c::EnterPause() {
 /* Pause: give up into a chase, else wander again. */
 int daBakubaku_c::ExecutePause() {
     if (FindChaseTarget() == 1) {
-        SetState(&data_ov032_02113aac);
+        SetState(&sChaseState);
         return 1;
     }
     if (mStateTimer == 0)
-        SetState(&data_ov032_02113a8c);
+        SetState(&sWanderState);
     return 1;
 }
 
@@ -312,9 +307,9 @@ int daBakubaku_c::EnterChase() {
 int daBakubaku_c::ExecuteChase() {
     /* Out of time, chase aborted, or no target: back to wandering. */
     if (mStateTimer == 0 || ShouldReturnHome() == 1 || FindChaseTarget() == 0) {
-        mAnmModel.SetAnim((BCA_File *)data_ov032_02113a50.filePtr, 0, 0x1000, 0);
+        mAnmModel.SetAnim((BCA_File *)gBakubakuSwimAnimationFile.filePtr, 0, 0x1000, 0);
         mChaseCooldown = 100;
-        SetState(&data_ov032_02113a8c);
+        SetState(&sWanderState);
         return 1;
     }
 
@@ -332,11 +327,11 @@ int daBakubaku_c::ExecuteChase() {
             mStateTimer = 0;
             mHorzSpeed = 0x14000;
             unk_429 = 0;
-            mAnmModel.SetAnim((BCA_File *)data_ov032_02113a48.filePtr, 0x40000000, 0x1000, 0);
+            mAnmModel.SetAnim((BCA_File *)gBakubakuAttackAnimationFile.filePtr, 0x40000000, 0x1000, 0);
             if (mAngTarget > 0)
-                SetState(&data_ov032_02113a7c);
+                SetState(&sSurfaceState);
             else
-                SetState(&data_ov032_02113abc);
+                SetState(&sDiveState);
             return 1;
         }
     }
@@ -431,8 +426,8 @@ int daBakubaku_c::ExecuteDive() {
                 mFlags = 3; /* profile clip bits 1|2 */
                 mBodyClsn.flags &= ~kCcCharMove;
                 mHeadClsn.flags &= ~kCcCharMove;
-                mAnmModel.SetAnim((BCA_File *)data_ov032_02113a50.filePtr, 0, 0x1000, 0);
-                SetState(&data_ov032_02113a8c);
+                mAnmModel.SetAnim((BCA_File *)gBakubakuSwimAnimationFile.filePtr, 0, 0x1000, 0);
+                SetState(&sWanderState);
                 return 1;
             }
         }
@@ -493,8 +488,8 @@ int daBakubaku_c::ExecuteSurface() {
             mChaseCooldown = 100;
             mAngTarget = mAngle.y;
             mFlags = 3;
-            mAnmModel.SetAnim((BCA_File *)data_ov032_02113a50.filePtr, 0, 0x1000, 0);
-            SetState(&data_ov032_02113a8c);
+            mAnmModel.SetAnim((BCA_File *)gBakubakuSwimAnimationFile.filePtr, 0, 0x1000, 0);
+            SetState(&sWanderState);
         }
     } else {
         Vector3 vec;
@@ -520,9 +515,9 @@ int daBakubaku_c::ExecuteSurface() {
 /* Body cylinder: mega-kill or a bite. Head cylinder: mega-kill or Hurt. */
 void daBakubaku_c::HandleCylinderHit() {
     Vector3 v1;
-    v1.x = data_ov032_021137cc.x;
-    v1.y = data_ov032_021137cc.y;
-    v1.z = data_ov032_021137cc.z;
+    v1.x = sBakubakuBodyOffset.x;
+    v1.y = sBakubakuBodyOffset.y;
+    v1.z = sBakubakuBodyOffset.z;
     mBodyClsn.SetPosRelativeToActor(v1);
 
     u32 id1 = mBodyClsn.otherOwner;
@@ -549,9 +544,9 @@ void daBakubaku_c::HandleCylinderHit() {
     }
 
     Vector3 v2;
-    v2.x = data_ov032_021137d8.x;
-    v2.y = data_ov032_021137d8.y;
-    v2.z = data_ov032_021137d8.z;
+    v2.x = sBakubakuHeadOffset.x;
+    v2.y = sBakubakuHeadOffset.y;
+    v2.z = sBakubakuHeadOffset.z;
     mHeadClsn.SetPosRelativeToActor(v2);
 
     u32 id2 = mHeadClsn.otherOwner;
@@ -569,8 +564,8 @@ void daBakubaku_c::HandleCylinderHit() {
         return;
     }
 
-    if (mState == &data_ov032_02113abc) return;
-    if (mState == &data_ov032_02113a7c) return;
+    if (mState == &sDiveState) return;
+    if (mState == &sSurfaceState) return;
 
     Vector3 hv;
     hv.x = mPos.x;
@@ -588,7 +583,7 @@ int daBakubaku_c::ShouldReturnHome() {
         return 1;
     if (Vec3_HorzDist(&mSpawnPos, &mPos) > 0x4b0000)
         return 1;
-    if (mState != &data_ov032_02113abc) {
+    if (mState != &sDiveState) {
         if (gWaterHeight < mPos.y)
             return 1;
     }
@@ -608,7 +603,7 @@ int daBakubaku_c::FindChaseTarget() {
     mTargetPos.y = s->y;
     mTargetPos.z = s->z;
     t = mState;
-    if (t != &data_ov032_02113abc && t != &data_ov032_02113a7c) {
+    if (t != &sDiveState && t != &sSurfaceState) {
         if (pl->mIsUnderwater == 0)
             return 0;
     }
@@ -616,27 +611,22 @@ int daBakubaku_c::FindChaseTarget() {
     if (d < 0) d = -d;
     if (d < 0xb4000)
         return 0;
-    if (t != &data_ov032_02113abc && t != &data_ov032_02113a7c) {
+    if (t != &sDiveState && t != &sSurfaceState) {
         if (Vec3_HorzDist(&mSpawnPos, &mTargetPos) > 0x4b0000)
             return 0;
     }
     return 1;
 }
 
-/* Retail initializer order is model 0x295, swim anim 0x297, bite anim
- * 0x296, then the wander/pause/chase/dive/surface State records. mwcc
- * emits __sinit_d_a_bakubaku.cpp from these definitions, including the
- * destructor registrations and the PMF descriptor constants at
- * 0x0211377c..0x021137c4. */
 ModelFile gBakubakuModelFile(ASSET_BAKUBAKU_BMD);
-AnimFile data_ov032_02113a50(ASSET_BAKUBAKU_SWIM_BCA);
-AnimFile data_ov032_02113a48(ASSET_BAKUBAKU_ATTACK_BCA);
-daBakubaku_c::State data_ov032_02113a8c = {&daBakubaku_c::EnterWander,
+AnimFile gBakubakuSwimAnimationFile(ASSET_BAKUBAKU_SWIM_BCA);
+AnimFile gBakubakuAttackAnimationFile(ASSET_BAKUBAKU_ATTACK_BCA);
+daBakubaku_c::State sWanderState = {&daBakubaku_c::EnterWander,
                                            &daBakubaku_c::ExecuteWander};
-daBakubaku_c::State data_ov032_02113a9c = {&daBakubaku_c::EnterPause, &daBakubaku_c::ExecutePause};
-daBakubaku_c::State data_ov032_02113aac = {&daBakubaku_c::EnterChase, &daBakubaku_c::ExecuteChase};
-daBakubaku_c::State data_ov032_02113abc = {&daBakubaku_c::EnterDive, &daBakubaku_c::ExecuteDive};
-daBakubaku_c::State data_ov032_02113a7c = {&daBakubaku_c::EnterSurface,
+daBakubaku_c::State sBakubakuPauseState = {&daBakubaku_c::EnterPause, &daBakubaku_c::ExecutePause};
+daBakubaku_c::State sChaseState = {&daBakubaku_c::EnterChase, &daBakubaku_c::ExecuteChase};
+daBakubaku_c::State sDiveState = {&daBakubaku_c::EnterDive, &daBakubaku_c::ExecuteDive};
+daBakubaku_c::State sSurfaceState = {&daBakubaku_c::EnterSurface,
                                            &daBakubaku_c::ExecuteSurface};
-VecFx32 data_ov032_021137cc = {0, -0x28000, 0x58000};  /* body cylinder */
-VecFx32 data_ov032_021137d8 = {0, -0x30000, -0x20000}; /* head cylinder */
+VecFx32 sBakubakuBodyOffset = {0, -0x28000, 0x58000};  /* body cylinder */
+VecFx32 sBakubakuHeadOffset = {0, -0x30000, -0x20000}; /* head cylinder */

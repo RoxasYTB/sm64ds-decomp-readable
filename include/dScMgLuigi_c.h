@@ -7,12 +7,7 @@
    drops a falling mark and costs time, a hit pops a reward and adds time,
    and a pair of curtains plus an iris wipe separate the rounds. The timer
    runs out into a failed catch. dScMgLuigi_c is the ROM name of the scene.
-   Storage below 0x4660 belongs to dScMgBase_c.
-
-   tools/rtti_extract.py confirms it is a leaf: no RTTI record names it as a
-   base. The reconstructed factory dScMgLuigi_c_classInit (historical alias
-   MgWanted_Spawn) installs this class's vtable for the MG_LUIGI registry
-   profile. */
+   Storage below 0x4660 belongs to dScMgBase_c. */
 
 /* One miss mark. Sixteen of them sit at 0x4660. y falls under velY while
    phase is 0; the timer then holds the mark up before active and shown clear. */
@@ -106,8 +101,7 @@ struct dScMgLuigi_c : dScMgBase_c {
     enum IrisState { IRIS_HOLD = 0, IRIS_GROW, IRIS_STOP };
 
     /* Non-virtual members, in ROM address order. Each is a member because a
-       zero-adjustment pointer-to-member record in ov006 .data names it (the
-       run at 0x0213cd8c..0x0213ce4c), or because it is only ever reached
+       zero-adjustment pointer-to-member record in ov006 .data names it, or because it is only ever reached
        with this object in r0 from another member of the run. The names are
        coined: the cartridge carries only the address. See
        symbols/actor_renames.tsv for the evidence, one row per symbol. */

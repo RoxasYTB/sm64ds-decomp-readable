@@ -4,7 +4,7 @@
  * spawns (STUMP 0x1b, daObjPile_c) and the fence it finds
  * (CHAIN_CHOMP_FENCE 0x29, daObjWanwanShutter_c).
  */
-/* leftovers: the rows of data_ov014_0211476c reach the twelve state members
+/* leftovers: the rows of sWanwanStates reach the twelve state members
  * through 8-byte PMF descriptors that stay ROM-supplied data; the table copies
  * them by value. g_profile_WANWAN is not this file's data. The factory
  * constructs the real class, including its two Vector3[7] arrays. The four
@@ -49,18 +49,18 @@ static inline int IsActorID(dActor_c *actor, int id) {
 
 /* The four file handles, defined at the end of this file. filePtr is the
  * BMD or BCA the load just filled in.
- *   02114968  body BMD   sinit 0x9c02, dExtSimpleModel_c::LoadFile, mAnmModel
- *   02114978  link BMD   sinit 0x9c01, dExtSimpleModel_c::LoadFile, mLinkModels
- *   02114980  idle BCA   sinit 0x9c04, dExtFrameCtrl_c::LoadFile
- *   02114970  lunge BCA  sinit 0x9c03, dExtFrameCtrl_c::LoadFile
+ *   gWanwanModelFile  body BMD   sinit 0x9c02, dExtSimpleModel_c::LoadFile, mAnmModel
+ *   gWanwanChainModelFile  link BMD   sinit 0x9c01, dExtSimpleModel_c::LoadFile, mLinkModels
+ *   gWanwanWaitAnimationFile  idle BCA   sinit 0x9c04, dExtFrameCtrl_c::LoadFile
+ *   gWanwanAttackAnimationFile  lunge BCA  sinit 0x9c03, dExtFrameCtrl_c::LoadFile
  */
 
 extern "C" {
-extern ModelFile data_ov014_02114968;
-extern ModelFile data_ov014_02114978;
-extern AnimFile data_ov014_02114980;
-extern AnimFile data_ov014_02114970;
-extern int data_ov014_02114700[]; /* collision offset (0, -200, 0) */
+extern ModelFile gWanwanModelFile;
+extern ModelFile gWanwanChainModelFile;
+extern AnimFile gWanwanWaitAnimationFile;
+extern AnimFile gWanwanAttackAnimationFile;
+extern int sWanwanContactOffset[]; /* collision offset (0, -200, 0) */
 extern dCamera_c *gCamera;  /* CAMERA */
 
 int AngleDiff(int a, int b);
@@ -79,14 +79,14 @@ daWanwan_c *daWanwan_c_classInit() {
 }
 
 int daWanwan_c::InitResources() {
-    BMD_File *f = dExtSimpleModel_c::LoadFile(data_ov014_02114968);
+    BMD_File *f = dExtSimpleModel_c::LoadFile(gWanwanModelFile);
     mAnmModel.SetFile(f, 1, 1);
-    dExtSimpleModel_c::LoadFile(data_ov014_02114978);
-    dExtFrameCtrl_c::LoadFile(data_ov014_02114980);
-    dExtFrameCtrl_c::LoadFile(data_ov014_02114970);
+    dExtSimpleModel_c::LoadFile(gWanwanChainModelFile);
+    dExtFrameCtrl_c::LoadFile(gWanwanWaitAnimationFile);
+    dExtFrameCtrl_c::LoadFile(gWanwanAttackAnimationFile);
 
     for (int i = 0; i < 7; i++)
-        mLinkModels[i].SetFile((BMD_File *)data_ov014_02114978.filePtr, 1, 1);
+        mLinkModels[i].SetFile((BMD_File *)gWanwanChainModelFile.filePtr, 1, 1);
 
     mShadowModel.InitCylinder();
     for (int i = 0; i < 7; i++)
@@ -97,9 +97,9 @@ int daWanwan_c::InitResources() {
 
     {
         Vector3 v;
-        v.x = data_ov014_02114700[0];
-        v.y = data_ov014_02114700[1];
-        v.z = data_ov014_02114700[2];
+        v.x = sWanwanContactOffset[0];
+        v.y = sWanwanContactOffset[1];
+        v.z = sWanwanContactOffset[2];
         mdCcAcPos_c.Init(this, v, 0x96000, 0x12c000, 0x200004, 0x26ff0);
     }
 
@@ -169,9 +169,9 @@ int daWanwan_c::Behavior() {
     UpdateModelTransform();
     {
         Vector3 v;
-        v.x = data_ov014_02114700[0];
-        v.y = data_ov014_02114700[1];
-        v.z = data_ov014_02114700[2];
+        v.x = sWanwanContactOffset[0];
+        v.y = sWanwanContactOffset[1];
+        v.z = sWanwanContactOffset[2];
         mdCcAcPos_c.SetPosRelativeToActor(v);
     }
     mdCcAcPos_c.Clear();
@@ -196,10 +196,10 @@ int daWanwan_c::Render() {
 }
 
 int daWanwan_c::CleanupResources() {
-    data_ov014_02114968.Release();
-    data_ov014_02114978.Release();
-    data_ov014_02114980.Release();
-    data_ov014_02114970.Release();
+    gWanwanModelFile.Release();
+    gWanwanChainModelFile.Release();
+    gWanwanWaitAnimationFile.Release();
+    gWanwanAttackAnimationFile.Release();
     return 1;
 }
 
@@ -554,60 +554,44 @@ int daWanwan_c::TryStartReleaseCutscene() {
     return 0;
 }
 
-/* CodeWarrior's pointer-to-member is 8 bytes for daWanwan_c, a complete
- * single-inheritance class here, so each row of the state table
- * data_ov014_0211476c is 20 bytes: enter PMF at +0, update PMF at +8, name
- * pointer at +0x10. The table is defined at the bottom of this file; the
- * initializer copies each row's enter/update pair by value from twelve 8-byte
- * PMF descriptors in .data at 021146a0..021146f8 (the name pointers are the
- * only static part). Measured from those descriptors and the name pointers;
- * each Init/Main pair is named for its row's name string:
- *   0  StateWaitInit         StateWaitMain         scale back to 1.0      WAIT
- *   1  StateWalkInit         StateWalkMain         idle, face the player  WALK
- *   2  StateAttackInit       StateAttackMain       lunge                  ATTACK
- *   3  StateEscapeDemoInit   StateEscapeDemoMain   break chain and fence  ESCAPE_DEMO
- *   4  StateBombDamageInit   StateBombDamageMain   knocked                BOMB_DAMAGE
- *   5  StateGiantDamageInit  StateGiantDamageMain  bite                   GIANT_DAMAGE
- * SetState runs the PMF at +0 (enter). UpdateState runs the PMF at +8 (update).
- */
 typedef void (daWanwan_c::*WanwanPmf)();
 
 /* The descriptor objects the initializer copies into the table. */
-extern "C" WanwanPmf data_ov014_021146e0;
-extern "C" WanwanPmf data_ov014_021146b8;
-extern "C" WanwanPmf data_ov014_021146f0;
-extern "C" WanwanPmf data_ov014_021146c0;
-extern "C" WanwanPmf data_ov014_021146a8;
-extern "C" WanwanPmf data_ov014_021146a0;
-extern "C" WanwanPmf data_ov014_021146f8;
-extern "C" WanwanPmf data_ov014_021146b0;
-extern "C" WanwanPmf data_ov014_021146d8;
-extern "C" WanwanPmf data_ov014_021146c8;
-extern "C" WanwanPmf data_ov014_021146e8;
-extern "C" WanwanPmf data_ov014_021146d0;
+extern "C" WanwanPmf sStateWaitInitPmf;
+extern "C" WanwanPmf sStateWaitMainPmf;
+extern "C" WanwanPmf sStateWalkInitPmf;
+extern "C" WanwanPmf sStateWalkMainPmf;
+extern "C" WanwanPmf sStateAttackInitPmf;
+extern "C" WanwanPmf sStateAttackMainPmf;
+extern "C" WanwanPmf sStateEscapeDemoInitPmf;
+extern "C" WanwanPmf sStateEscapeDemoMainPmf;
+extern "C" WanwanPmf sStateBombDamageInitPmf;
+extern "C" WanwanPmf sStateBombDamageMainPmf;
+extern "C" WanwanPmf sStateGiantDamageInitPmf;
+extern "C" WanwanPmf sStateGiantDamageMainPmf;
 
 /* The state-name strings the table's name pointers reference. */
-extern "C" char data_ov014_02114690[]; /* WAIT */
-extern "C" char data_ov014_02114688[]; /* WALK */
-extern "C" char data_ov014_02114698[]; /* ATTACK */
-extern "C" char data_ov014_0211470c[]; /* ESCAPE_DEMO */
-extern "C" char data_ov014_02114724[]; /* BOMB_DAMAGE */
-extern "C" char data_ov014_02114730[]; /* GIANT_DAMAGE */
+extern "C" char sWaitStateName[]; /* WAIT */
+extern "C" char sWalkStateName[]; /* WALK */
+extern "C" char sAttackStateName[]; /* ATTACK */
+extern "C" char sEscapeDemoStateName[]; /* ESCAPE_DEMO */
+extern "C" char sBombDamageStateName[]; /* BOMB_DAMAGE */
+extern "C" char sGiantDamageStateName[]; /* GIANT_DAMAGE */
 
 struct WanwanStateRow {
     WanwanPmf enter;
     WanwanPmf update;
     const char *name;
 };
-extern "C" WanwanStateRow data_ov014_0211476c[6];
+extern "C" WanwanStateRow sWanwanStates[6];
 
 void daWanwan_c::UpdateState() {
-    (this->*data_ov014_0211476c[mState].update)();
+    (this->*sWanwanStates[mState].update)();
 }
 
 void daWanwan_c::SetState(int i) {
     mState = i;
-    (this->*data_ov014_0211476c[mState].enter)();
+    (this->*sWanwanStates[mState].enter)();
 }
 
 /* State 0 enter: stop, hold for 0x78 frames, play the idle BCA. */
@@ -615,7 +599,7 @@ void daWanwan_c::StateWaitInit() {
     mSpeed.y = 0;
     mHorzSpeed = 0;
     mActionTimer = 120;
-    SetChompAnim(this, data_ov014_02114980);
+    SetChompAnim(this, gWanwanWaitAnimationFile);
 }
 
 /* State 0 update: scale back to 1.0, then idle. */
@@ -634,7 +618,7 @@ void daWanwan_c::StateWalkInit() {
     mSpeed.y = 0;
     mVertAccel = -0x2000;
     mActionTimer = 120;
-    SetChompAnim(this, data_ov014_02114980);
+    SetChompAnim(this, gWanwanWaitAnimationFile);
 }
 
 /* State 1 update. Tries the release, turns toward mTargetAngY, and on the
@@ -672,7 +656,7 @@ void daWanwan_c::StateAttackInit() {
 
     mVertAccel = 0;
     func_0201267c(0x3a, &mCamSpacePos);
-    SetChompAnim(this, data_ov014_02114970);
+    SetChompAnim(this, gWanwanAttackAnimationFile);
     player = ClosestPlayer();
 
     /* ROM load order: y, z, x — then y+0x50000, store x, setup call, store y/z */
@@ -709,7 +693,7 @@ void daWanwan_c::StateAttackMain() {
 
 /* State 3 enter: idle BCA, snap back to the rest height, clear clip flags. */
 void daWanwan_c::StateEscapeDemoInit() {
-    SetChompAnim(this, data_ov014_02114980);
+    SetChompAnim(this, gWanwanWaitAnimationFile);
     mSpeed.y = 0;
     mHorzSpeed = 0;
     mVertAccel = -0x2000;
@@ -780,7 +764,7 @@ void daWanwan_c::StateEscapeDemoMain() {
         camera->mFocusActor = this;
         ApproachLinear(mReleaseSpeed, 0x1000, 0x400);
         if (mIsOnGround != 0) {
-            SetChompAnim(this, data_ov014_02114970);
+            SetChompAnim(this, gWanwanAttackAnimationFile);
             mAngle.y = Vec3_HorzAngle(&mPos, &partnerPos);
             mPrevAngle.y = mAngle.y;
             mSpeed.y = 0x14000;
@@ -802,7 +786,7 @@ void daWanwan_c::StateEscapeDemoMain() {
     }
     case 7:
         if (mIsOnGround != 0) {
-            SetChompAnim(this, data_ov014_02114980);
+            SetChompAnim(this, gWanwanWaitAnimationFile);
             mPrevAngle.y = Vec3_HorzAngle(&mPos, &partnerPos);
             mActionTimer = 60;
             mAngle.y = mPrevAngle.y;
@@ -882,26 +866,35 @@ void daWanwan_c::StateGiantDamageMain() {
  * anim 0x9c03, then the six state rows. mwcc emits __sinit_d_a_wanwan.cpp
  * from these definitions. The table's enter/update fields copy from the ROM
  * PMF descriptors by value; the name pointers are the static part. */
-ModelFile data_ov014_02114968(0x9c02);
-ModelFile data_ov014_02114978(0x9c01);
-AnimFile data_ov014_02114980(0x9c04);
-AnimFile data_ov014_02114970(0x9c03);
+/* Runtime asset handles. IDs below 0x8000 index overlay 0's file table;
+   0x9c00 + n is file n of ARCHIVE/ar1.narc. */
+enum daWanwan_c_AssetId {
+    ASSET_CHAIN_BMD = 0x9c01,
+    ASSET_WANWAN_BMD = 0x9c02,
+    ASSET_WANWAN_ATTACK_BCA = 0x9c03,
+    ASSET_WANWAN_WAIT_BCA = 0x9c04
+};
 
-extern "C" WanwanStateRow data_ov014_0211476c[6] = {
-    {data_ov014_021146e0, data_ov014_021146b8, data_ov014_02114690},
-    {data_ov014_021146f0, data_ov014_021146c0, data_ov014_02114688},
-    {data_ov014_021146a8, data_ov014_021146a0, data_ov014_02114698},
-    {data_ov014_021146f8, data_ov014_021146b0, data_ov014_0211470c},
-    {data_ov014_021146d8, data_ov014_021146c8, data_ov014_02114724},
-    {data_ov014_021146e8, data_ov014_021146d0, data_ov014_02114730},
+ModelFile gWanwanModelFile(ASSET_WANWAN_BMD);
+ModelFile gWanwanChainModelFile(ASSET_CHAIN_BMD);
+AnimFile gWanwanWaitAnimationFile(ASSET_WANWAN_WAIT_BCA);
+AnimFile gWanwanAttackAnimationFile(ASSET_WANWAN_ATTACK_BCA);
+
+extern "C" WanwanStateRow sWanwanStates[6] = {
+    {sStateWaitInitPmf, sStateWaitMainPmf, sWaitStateName},
+    {sStateWalkInitPmf, sStateWalkMainPmf, sWalkStateName},
+    {sStateAttackInitPmf, sStateAttackMainPmf, sAttackStateName},
+    {sStateEscapeDemoInitPmf, sStateEscapeDemoMainPmf, sEscapeDemoStateName},
+    {sStateBombDamageInitPmf, sStateBombDamageMainPmf, sBombDamageStateName},
+    {sStateGiantDamageInitPmf, sStateGiantDamageMainPmf, sGiantDamageStateName},
 };
 
 /* Names and the collision offset. Pointer-to-member descriptors stay ROM
    copies: mwcc puts `&Method` in .bss and copies it from an @ temporary. */
-char data_ov014_02114688[8] = "WALK";
-char data_ov014_02114690[8] = "WAIT";
-char data_ov014_02114698[8] = "ATTACK";
-char data_ov014_0211470c[12] = "ESCAPE_DEMO";
-char data_ov014_02114724[12] = "BOMB_DAMAGE";
-char data_ov014_02114730[16] = "GIANT_DAMAGE";
-int data_ov014_02114700[3] = {0, 0xfff38000, 0};
+char sWalkStateName[8] = "WALK";
+char sWaitStateName[8] = "WAIT";
+char sAttackStateName[8] = "ATTACK";
+char sEscapeDemoStateName[12] = "ESCAPE_DEMO";
+char sBombDamageStateName[12] = "BOMB_DAMAGE";
+char sGiantDamageStateName[16] = "GIANT_DAMAGE";
+int sWanwanContactOffset[3] = {0, 0xfff38000, 0};

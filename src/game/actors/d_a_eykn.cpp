@@ -20,7 +20,7 @@
  * - St_Wait_Main `mAngle.y += mHorzSpeed` is 0x44->0x48.
  * - St_Attack_Main `(u16)mAngle.x/.y/.z` is 44 words off at 0x314. The
  *   unsigned-short pun is what loads them with ldrh.
- *   Kept (#821 r82): `rot = mAngle;`, plain field copies in either order and
+ *   Kept: `rot = mAngle;`, plain field copies in either order and
  *   a Vector3_16 copy-init -> ldrsh, 44 words off (copy-init 0x32c).
  * - St_Die_Main's blue-coin position as plain field copies is 13 words
  *   off at 0x3dc.
@@ -42,8 +42,8 @@
  * - Both registry profiles, native state descriptors and readonly resource
  *   pointer tables are compiler-owned alongside the existing initializer.
  *
- * daEykn_c_classInit_EYEKUN_BOSS (0x021219cc) and daEykn_c_classInit_EYEKUN
- * (0x02121a1c) are reconstructed names (RTTI daEykn_c, the two registry
+ * daEykn_c_classInit_EYEKUN_BOSS (daEykn_c_classInit_EYEKUN_BOSS) and daEykn_c_classInit_EYEKUN
+ * (daEykn_c_classInit_EYEKUN) are reconstructed names (RTTI daEykn_c, the two registry
  * profiles); retail does not store them. Historical aliases: BigMrI_Spawn
  * and MrI_Spawn. Each hand-called fBase_c::operator new(536) + the inherited
  * dActor_c ctor + this class's vtable store + the four member subobjects in

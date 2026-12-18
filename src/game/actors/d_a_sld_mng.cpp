@@ -1,7 +1,7 @@
 //cpp
 /* Reconstructed ov019/daSldMng_c translation unit.
  *
- * Ice slide manager. RTTI ov019:0x0211338c names daSldMng_c; overlay_actors
+ * Ice slide manager. Its RTTI names daSldMng_c; overlay_actors
  * maps ov019 ICE_SLIDE_MANAGER (356). ov019 also has RACING_PENGUIN -- this
  * TU is the slide manager.
  *
@@ -10,9 +10,9 @@
  * retail D1/D0 pair first and emits no D2 body.
  *
  * What stays:
- * - data_ov019_021135d8 keeps its ROM-address name (the Vector3 spawn
+ * - sSldMngPos keeps its ROM-address name (the Vector3 spawn
  *   position; nothing in the ROM names it).
- * - g_profile_SLIDER_MANAGER (ov019 0x021133a8) stays outside this TU (S14):
+ * - g_profile_SLIDER_MANAGER stays outside this TU (S14):
  *   defining it here would emit .data this entry is not licensed to own.
  * - pad_0d7 is never dereferenced.
  */
@@ -21,7 +21,7 @@
 #include "Sound.h"
 #include "math/CalcLib.h"
 
-/* The spawn position, ov019 0x021135d8. Nothing in the ROM names it.
+/* The spawn position, ov019 sSldMngPos. Nothing in the ROM names it.
  * The cartridge's initializer stores the three fields and registers
  * _ZN7Vector3D1Ev, so the object sits in .bss and mwcc's
  * __sinit_d_a_sld_mng.cpp emits the stores. The wrapper is local; the
@@ -35,7 +35,7 @@ struct SldMngVec3 : Vector3 {
     ~SldMngVec3();
 };
 
-SldMngVec3 data_ov019_021135d8(-0x12a0000, 0x700000, -0x200000);
+SldMngVec3 sSldMngPos(-0x12a0000, 0x700000, -0x200000);
 
 /* Reconstructed source-style name. SM64DS proves daSldMng_c through RTTI,
  * allocation size, vtable identity, and the SLIDER_MANAGER registry profile;
@@ -46,9 +46,9 @@ daSldMng_c *daSldMng_c_classInit() {
 }
 
 int daSldMng_c::InitResources() {
-    mPos.x = data_ov019_021135d8.x;
-    mPos.y = data_ov019_021135d8.y;
-    mPos.z = data_ov019_021135d8.z;
+    mPos.x = sSldMngPos.x;
+    mPos.y = sSldMngPos.y;
+    mPos.z = sSldMngPos.z;
     mKillTimer = 120;
     return 1;
 }
@@ -71,8 +71,8 @@ int daSldMng_c::Behavior() {
     return 1;
 }
 /* -------------------------------------------------------------------------- */
-/* ROM ordinals 0 and 1 -- _ZN10daSldMng_cD1Ev 0x0211261c size 0x24 and       */
-/* _ZN10daSldMng_cD0Ev 0x02112640 size 0x38 -- are NOT written here.         */
+/* ROM ordinals 0 and 1 -- _ZN10daSldMng_cD1Ev daSldMng_c size 0x24 and       */
+/* _ZN10daSldMng_cD0Ev daSldMng_c size 0x38 -- are NOT written here.         */
 /*                                                                            */
 /* The destructor is defined INLINE in include/daSldMng_c.h. Written           */
 /* out-of-line here the real destructor makes mwccarm emit D0 BEFORE D1, the   */

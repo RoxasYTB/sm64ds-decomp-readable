@@ -1,10 +1,4 @@
-/* class cMgSmartball_slot_c, real ROM name confirmed by tools/rtti_extract.py
- * (build/rtti.json). Own vtable ov006:0x0213ed74, RTTI ov006:0x0213ec70
- * (_ZTI19cMgSmartball_slot_c), _ZTS19cMgSmartball_slot_c ov006:0x0213edf0.
- * One of eleven direct children of cMgSmartball_object_c -- see that header
- * for the family's shape (a root, three slots, no virtual destructor).
- *
- * SIZE 0x88, from operator new(0x88) in dScMgSmartball_c::SpawnObjects. Base ends at 0x34, so
+/* SIZE 0x88, from operator new(0x88) in dScMgSmartball_c::SpawnObjects. Base ends at 0x34, so
  * this class adds 0x54 bytes. This class's own four functions never touch
  * the base's 0x31-0x33 region, so no raw cast is needed anywhere here
  * (unlike wing_c/ana_c/board_c).

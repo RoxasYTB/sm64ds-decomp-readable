@@ -33,8 +33,8 @@ _ZN10daSldMng_cD0Ev kind:function(arm,size=0x38) addr:0x02112640
 _ZN10daSldMng_c8BehaviorEv kind:function(arm,size=0xa4) addr:0x02112678
 _ZN10daSldMng_c13InitResourcesEv kind:function(arm,size=0x30) addr:0x0211271c
 _Z20daSldMng_c_classInitv kind:function(arm,size=0x30) addr:0x0211274c
-data_ov019_0211277c kind:data(any) addr:0x0211277c
-data_ov019_02112788 kind:data(any) addr:0x02112788
+sPgRcerModelFiles kind:data(any) addr:0x0211277c
+sPgRcerAnimFiles kind:data(any) addr:0x02112788
 __sinit_d_a_pg_rcer.cpp kind:function(arm,size=0x370) addr:0x021127a4
 __sinit_d_a_sld_mng.cpp kind:function(arm,size=0x50) addr:0x02112b14
 .p__sinit_d_a_pg_rcer.cpp kind:data(word) addr:0x02112b64
@@ -86,18 +86,18 @@ data_ov019_02113028 kind:data(any) addr:0x02113028
 data_ov019_021130cc kind:data(any) addr:0x021130cc ambiguous
 data_ov019_021130d0 kind:data(any) addr:0x021130d0 ambiguous
 data_ov019_02113228 kind:data(any) addr:0x02113228 ambiguous
-data_ov019_02113270 kind:data(any) addr:0x02113270
-data_ov019_02113278 kind:data(any) addr:0x02113278
-data_ov019_02113280 kind:data(any) addr:0x02113280
-data_ov019_02113288 kind:data(any) addr:0x02113288
-data_ov019_02113290 kind:data(any) addr:0x02113290
-data_ov019_02113298 kind:data(any) addr:0x02113298
-data_ov019_021132a0 kind:data(any) addr:0x021132a0
-data_ov019_021132a8 kind:data(any) addr:0x021132a8
-data_ov019_021132b0 kind:data(any) addr:0x021132b0
-data_ov019_021132b8 kind:data(any) addr:0x021132b8
-data_ov019_021132c0 kind:data(any) addr:0x021132c0
-data_ov019_021132c8 kind:data(any) addr:0x021132c8
+sInitStateShowFinalTextPmf kind:data(any) addr:0x02113270
+sInitStatePrepareForRacePmf kind:data(any) addr:0x02113278
+sStateWaitForMarioPmf kind:data(any) addr:0x02113280
+sInitStateFinishRacePmf kind:data(any) addr:0x02113288
+sStatePrepareForRacePmf kind:data(any) addr:0x02113290
+sStateFinishRacePmf kind:data(any) addr:0x02113298
+sStateRacePmf kind:data(any) addr:0x021132a0
+sInitStateShowInitTextPmf kind:data(any) addr:0x021132a8
+sStateShowInitTextPmf kind:data(any) addr:0x021132b0
+sInitStateWaitForMarioPmf kind:data(any) addr:0x021132b8
+sInitStateRacePmf kind:data(any) addr:0x021132c0
+sStateShowFinalTextPmf kind:data(any) addr:0x021132c8
 _ZTI10daPgRcer_c kind:data(any) addr:0x021132d0
 _ZTS10daPgRcer_c kind:data(any) addr:0x021132dc
 g_profile_PENGUIN_RACER kind:data(any) addr:0x021132ec ambiguous
@@ -119,24 +119,24 @@ gOV019PenguinModelFile kind:bss addr:0x02113498
 gOV019PenguinWalkAnimationFile kind:bss addr:0x021134a0
 gOV019PenguinAngryTextureSequenceFile kind:bss addr:0x021134a8
 gPenguinSliderTextureSequenceFile kind:bss addr:0x021134b0
-data_ov019_021134b8 kind:bss addr:0x021134b8
-data_ov019_021134c4 kind:bss addr:0x021134c4
-data_ov019_021134d0 kind:bss addr:0x021134d0
-data_ov019_021134dc kind:bss addr:0x021134dc
-data_ov019_021134e8 kind:bss addr:0x021134e8
-data_ov019_021134f4 kind:bss addr:0x021134f4
-data_ov019_02113500 kind:bss addr:0x02113500
-data_ov019_0211350c kind:bss addr:0x0211350c
-data_ov019_02113518 kind:bss addr:0x02113518
-data_ov019_02113524 kind:bss addr:0x02113524
-data_ov019_02113530 kind:bss addr:0x02113530
+sPenguinSliderTextureSequenceFileDtorNode kind:bss addr:0x021134b8
+sOV019PenguinWait1TextureSequenceFileDtorNode kind:bss addr:0x021134c4
+sRaceGoalPosDtorNode kind:bss addr:0x021134d0
+sOV019PenguinModelFileDtorNode kind:bss addr:0x021134dc
+sRaceGoalPos kind:bss addr:0x021134e8
+sOV019PenguinWait1AnimationFileDtorNode kind:bss addr:0x021134f4
+sOV019PenguinWalkAnimationFileDtorNode kind:bss addr:0x02113500
+sPenguinJumpStAnimationFileDtorNode kind:bss addr:0x0211350c
+sRaceTalkPosDtorNode kind:bss addr:0x02113518
+sPenguinJumpEdAnimationFileDtorNode kind:bss addr:0x02113524
+sPenguinDiveAnimationFileDtorNode kind:bss addr:0x02113530
 data_ov019_02113534 kind:bss addr:0x02113534 ambiguous
-data_ov019_0211353c kind:bss addr:0x0211353c
-data_ov019_02113548 kind:bss addr:0x02113548
-data_ov019_02113554 kind:bss addr:0x02113554
-data_ov019_02113560 kind:bss addr:0x02113560
-data_ov019_0211356c kind:bss(size=0x60) addr:0x0211356c
+sRaceTalkPos kind:bss addr:0x0211353c
+sPenguinSliderAnimationFileDtorNode kind:bss addr:0x02113548
+sPenguinStandUpAnimationFileDtorNode kind:bss addr:0x02113554
+sOV019PenguinAngryTextureSequenceFileDtorNode kind:bss addr:0x02113560
+sPgRcerStates kind:bss(size=0x60) addr:0x0211356c
 @203 kind:bss addr:0x021135cc
-data_ov019_021135d8 kind:bss addr:0x021135d8
+sSldMngPos kind:bss addr:0x021135d8
 data_ov019_021135e4 kind:bss addr:0x021135e4 ambiguous
 data_ov019_021135f4 kind:bss addr:0x021135f4 ambiguous

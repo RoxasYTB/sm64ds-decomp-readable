@@ -44,31 +44,31 @@ extern "C" {
 extern OamAttr *sCardObjSprites[];
 extern OamAttr *sMgCardSprites[];
 extern void Hud_RenderSprite(OamAttr *sprite, int x, int y, int a3, int a4);
-extern "C" void *data_ov006_021369ec[];
-extern "C" void *data_ov006_021369b0[];
-extern "C" void *data_ov006_02136974[];
-extern "C" void *data_ov006_0213509c[];
-extern "C" void *data_ov006_02135018[];
-extern "C" void *data_ov006_02134fdc[];
+extern "C" void *sCardPayoutHighlightRow0Sprites[];
+extern "C" void *sCardPayoutHighlightRow1Sprites[];
+extern "C" void *sCardPayoutHighlightRow2Sprites[];
+extern "C" void *sCardPayoutHighlightRow3Sprites[];
+extern "C" void *sCardPayoutHighlightRow4Sprites[];
+extern "C" void *sCardPayoutHighlightRow5Sprites[];
 int sCardFaceWeights[6] = {5, 5, 5, 5, 5, 5};
 OamAttr **sCardPayoutHighlightSprites[] = {
-    (OamAttr **)data_ov006_021369ec, (OamAttr **)data_ov006_021369b0,
-    (OamAttr **)data_ov006_02136974, (OamAttr **)data_ov006_0213509c,
-    (OamAttr **)data_ov006_02135018, (OamAttr **)data_ov006_02134fdc};
+    (OamAttr **)sCardPayoutHighlightRow0Sprites, (OamAttr **)sCardPayoutHighlightRow1Sprites,
+    (OamAttr **)sCardPayoutHighlightRow2Sprites, (OamAttr **)sCardPayoutHighlightRow3Sprites,
+    (OamAttr **)sCardPayoutHighlightRow4Sprites, (OamAttr **)sCardPayoutHighlightRow5Sprites};
 int sCardHandPayouts[7] = {0, 2, 3, 4, 6, 8, 16};
 unsigned short sCardFaceSprites[36] = {0, 0, 0, 0, 0, 0,  1, 2, 4, 3, 0,  1,  2, 6, 5, 0,  1,  2,
                                        8, 7, 0, 1, 2, 10, 9, 0, 1, 2, 12, 11, 0, 1, 2, 14, 13, 0};
-extern "C" OamAttr data_ov006_02134074[];
-extern "C" OamAttr data_ov006_02134124[];
-OamAttr *sCardHudSprites[] = {data_ov006_02134074, data_ov006_02134124};
+extern "C" OamAttr sCardHudSprite0[];
+extern "C" OamAttr sCardHudSprite1[];
+OamAttr *sCardHudSprites[] = {sCardHudSprite0, sCardHudSprite1};
 extern int sCardSelectLocked[];
 extern int sCardSwapRequested;
 extern int data_ov006_02141770;
 extern const Five sCardHandOrder;
 extern void RenderOamMainScreen(OamAttr *a0, int a1, int a2, int a3, int a4);
 extern void Mg_DrawScoreTally(void *a0, int a1, int a2, int a3);
-extern "C" OamAttr data_ov006_0213402c[];
-OamAttr *data_ov006_02134028 = data_ov006_0213402c;
+extern "C" OamAttr sCardPayoutOverlayOam[];
+OamAttr *sCardPayoutOverlaySprite = sCardPayoutOverlayOam;
 extern void Mg_SaveRecordPair(int a0, int a1);
 extern void Mg_ShowBanner(int a0, int a1, int a2, int a3, int a4, s16 a5);
 extern void Mg_SubmitScore(int v);
@@ -92,8 +92,7 @@ extern void LoadCard2SubBg3(void *);
 /* `new` inlines the implicit constructor: the base chain, this class's
    vptr, mDealer, then the two hands through __cxa_vec_ctor. The two card
    classes' implicit constructors are generated here, as the ROM's
-   _ZN12dMgCardObj_cC1Ev (0x020dbe30) and _ZN17dMgDilarCardObj_cC1Ev
-   (0x020dbe14), the last two functions of the run. */
+   _ZN12dMgCardObj_cC1Ev and _ZN17dMgDilarCardObj_cC1Ev, the last two functions of the run. */
 void *dScMgCard_c_classInit() {
     return new dScMgCard_c;
 }
@@ -136,7 +135,7 @@ s32 dScMgCard_c::InitResources()
     G2S_BlendNone();
 
     {
-        OamAttrTmpl *entry = (OamAttrTmpl *)data_ov006_02134028;
+        OamAttrTmpl *entry = (OamAttrTmpl *)sCardPayoutOverlaySprite;
         u16 last;
         do {
             entry->attr0 = (entry->attr0 & ~0xc00) | 0x400;
@@ -658,7 +657,7 @@ s32 dScMgCard_c::Render()
             y += 0x10;
         }
 
-        RenderOamMainScreen(data_ov006_02134028, 40, 56, -1, -1);
+        RenderOamMainScreen(sCardPayoutOverlaySprite, 40, 56, -1, -1);
     }
 
     DrawCredits(0xc, 0xc, 0);
@@ -1516,8 +1515,7 @@ dMgCardObj_c::~dMgCardObj_c() {}
 #pragma pop
 
 /* The destructor is DEFINED INLINE in include/dScMgCard_c.h. mwcc emits the
- * D1/D0 pair at ROM ordinals 1 and 2 (0x020d95a4 size 0x94, 0x020d9638 size
- * 0xa8) from the vtable slots that name them, in cartridge order -- written
+ * D1/D0 pair at ROM ordinals 1 and 2 from the vtable slots that name them, in cartridge order -- written
  * out of line here it emitted D0 ahead of D1 and rombuild's fail-closed
  * isolate refused the TU. The header's own banner carries the full reason. */
 
@@ -1532,7 +1530,7 @@ OamAttr *sCardObjSprites[15] = {sMgCardSprites[0],   sMgCardSprites[1],   sMgCar
 
 /* The card-table templates Init rewrites in place: attr0's shape field to 1
    and attr2's palette bank to 0, walking until attr3 == 0xffff. */
-OamAttr data_ov006_0213402c[8] = {
+OamAttr sCardPayoutOverlayOam[8] = {
     {0x00cc, 0xc1dc, 0x0008, 0x0000}, {0x80cc, 0x401c, 0x0010, 0x0000},
     {0x80ec, 0x401c, 0x0090, 0x0000}, {0x400c, 0xc1dc, 0x0108, 0x0000},
     {0x800c, 0x401c, 0x0110, 0x0000}, {0x402c, 0x41dc, 0x0188, 0x0000},
@@ -1540,7 +1538,7 @@ OamAttr data_ov006_0213402c[8] = {
 };
 
 /* The two play-field sprite lists sCardHudSprites selects between. */
-OamAttr data_ov006_02134074[22] = {
+OamAttr sCardHudSprite0[22] = {
     {0x40f8, 0x81c0, 0x01c0, 0x0000}, {0x40f8, 0x81e0, 0x01c4, 0x0000},
     {0x40f8, 0x8000, 0x01c8, 0x0000}, {0x40f8, 0x8020, 0x01cc, 0x0000},
     {0x80f0, 0x41b8, 0x0106, 0x0000}, {0x80f0, 0x4040, 0x0108, 0x0000},
@@ -1553,7 +1551,7 @@ OamAttr data_ov006_02134074[22] = {
     {0x80f0, 0x4030, 0x0107, 0x0000}, {0x80f0, 0x41c8, 0x0107, 0x0000},
     {0x80f0, 0x4038, 0x0107, 0x0000}, {0x80f0, 0x41c0, 0x0107, 0xffff},
 };
-OamAttr data_ov006_02134124[22] = {
+OamAttr sCardHudSprite1[22] = {
     {0x40f8, 0x81c0, 0x0180, 0x0000}, {0x40f8, 0x81e0, 0x0184, 0x0000},
     {0x40f8, 0x8000, 0x0188, 0x0000}, {0x40f8, 0x8020, 0x018c, 0x0000},
     {0x80f0, 0x41b8, 0x0106, 0x0000}, {0x80f0, 0x4040, 0x0108, 0x0000},
@@ -1569,12 +1567,12 @@ OamAttr data_ov006_02134124[22] = {
 
 /* Single-sprite lists between the play-field pair and the coin popup list;
    this scene does not index them. */
-OamAttr data_ov006_021341d4[1] = {
+OamAttr sCoinBlocksSprite2[1] = {
     {0x80f0, 0x41fc, 0x000f, 0xffff},
 };
-OamAttr data_ov006_021341dc[1] = {
+OamAttr sCoinBlocksSprite1[1] = {
     {0x80f0, 0x41fc, 0x000e, 0xffff},
 };
-OamAttr data_ov006_021341e4[1] = {
+OamAttr sCoinBlocksSprite0[1] = {
     {0x80f0, 0x81f8, 0x0008, 0xffff},
 };

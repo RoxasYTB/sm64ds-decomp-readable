@@ -1,14 +1,13 @@
 //cpp
 /* ov002/daChScene_c -- EXIT (349), a scene-transition trigger volume.
  *
- * ov002 is mixed. RTTI at ov002 0x02108680 reads `11daChScene_c`; the debug
+ * ov002 is mixed. RTTI reads `11daChScene_c`; the debug
  * table names EXIT. Historical coined alias: Exit. Ugly RTTI name is final.
  *
  * mwccarm emits ordinary function sections in reverse source order. Keep the
  * ROM-high factory first. The inline destructor in daChScene_c emits the
- * retail D1/D0 pair first and emits no D2 body. Leaf: _ZTI at ov002
- * 0x02108674 is pointed at by exactly one word, 0x021086b0, this class's
- * own vtable slot.
+ * retail D1/D0 pair first and emits no D2 body. Leaf: its _ZTI is pointed at by exactly one word,
+ * this class's own vtable slot.
  *
  * LoadLevel, StartExitFaderWipe and IsStarCollectedInLevel are arm9 C
  * helpers with no shared header yet, so they keep a local extern "C" block. The data_ globals are arm9 data this TU does
@@ -251,7 +250,7 @@ void daChScene_c::LoadDestinationLevel() {
  *
  * The destructor body lives in the class declaration in
  * include/daChScene_c.h. Out of line here, mwcc emitted D2, D0, D1; the ROM
- * has D1 at 0x020b09b0 then D0 at 0x020b09d4 and no D2, and production
+ * has D1 at daChScene_c then D0 at daChScene_c and no D2, and production
  * isolation places .text into the spanning delink in emission order, so the
  * out-of-line spelling fails linkcheck even with every byte matching. Inline
  * in the class body it emits D1, D0 and no D2. */

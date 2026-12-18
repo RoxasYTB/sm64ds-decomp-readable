@@ -8,7 +8,7 @@
  * Notes:
  * - InitResources' dExtAnmTexPat_c::Prepare / SetFile read the BMD/BTP
  *   through gdaBgSnwmnBigSnowmanHeadModelFile / the smile BTP handle's filePtr.
- * - The two model handles, the smile BTP handle and data_ov072_02122c70
+ * - The two model handles, the smile BTP handle and sBigSnowmanBodyOffset
  *   (the cylinder offset) are defined at the end of this file. Their ctors
  *   are what emit __sinit_d_a_bg_snwmn.cpp.
  */
@@ -37,7 +37,7 @@ int IsStarCollectedInLevel(s8 levelID, int starID);
 extern ModelFile gdaBgSnwmnBigSnowmanBodyModelFile;
 extern ModelFile gdaBgSnwmnBigSnowmanHeadModelFile;
 extern TexSeqFile gdaBgSnwmnBigSnowmanSmileTextureSequenceFile;
-extern Vector3 data_ov072_02122c70;
+extern Vector3 sBigSnowmanBodyOffset;
 
 /* Reconstructed source-style names. SM64DS directly preserves the class RTTI,
  * BIG_SNOWMAN ID, descriptor relationship, and factory behavior. */
@@ -71,7 +71,7 @@ s32 daBgSnwmn_c::InitResources() {
     if (mShadow.InitCylinder() == 0)
         return 0;
 
-    mCylClsn.Init(this, data_ov072_02122c70, 0xc3000, 0x17c000, 0x800004, 0);
+    mCylClsn.Init(this, sBigSnowmanBodyOffset, 0xc3000, 0x17c000, 0x800004, 0);
 
     pos.x = mPos.x;
     pos.y = mPos.y;
@@ -95,7 +95,7 @@ s32 daBgSnwmn_c::InitResources() {
 
 s32 daBgSnwmn_c::Behavior() {
     mTexSeq.Advance();
-    mCylClsn.SetPosRelativeToActor(data_ov072_02122c70);
+    mCylClsn.SetPosRelativeToActor(sBigSnowmanBodyOffset);
     mCylClsn.Clear();
     mCylClsn.Update();
     return 1;
@@ -134,4 +134,4 @@ void daBgSnwmn_c::UpdateModelTransform() {
 ModelFile gdaBgSnwmnBigSnowmanBodyModelFile(ASSET_BIG_SNOWMAN_BODY_BMD);
 ModelFile gdaBgSnwmnBigSnowmanHeadModelFile(ASSET_BIG_SNOWMAN_HEAD_BMD);
 TexSeqFile gdaBgSnwmnBigSnowmanSmileTextureSequenceFile(ASSET_BIG_SNOWMAN_SMILE_BTP);
-Vector3 data_ov072_02122c70(0, -0x50000, 0);
+Vector3 sBigSnowmanBodyOffset(0, -0x50000, 0);

@@ -128,9 +128,9 @@ extern int gLevelMinY;
  * though the code steps a byte. */
 u8 data_ov073_02123420[4];
 u8 data_ov073_02123424[4];
-extern char data_ov073_021231bc[];
-extern char data_ov073_021231c0[];
-extern char data_ov073_021231c4[];
+extern char sEwbIceModelColumn[];
+extern char sEwbIceCollisionColumn[];
+extern char sEwbIceClpsColumn[];
 extern daObjEwbIce_State data_ov073_021234a0;
 
 daObjEwbIce_c::~daObjEwbIce_c() {}
@@ -292,8 +292,8 @@ void daObjEwbIce_c::Kill() {
 int daObjEwbIce_c::CleanupResources() {
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
-    ((EwbIceFileSlot *)data_ov073_021231bc)[mVariant].file->Release();
-    ((EwbIceFileSlot *)data_ov073_021231c0)[mVariant].file->Release();
+    ((EwbIceFileSlot *)sEwbIceModelColumn)[mVariant].file->Release();
+    ((EwbIceFileSlot *)sEwbIceCollisionColumn)[mVariant].file->Release();
     return 1;
 }
 
@@ -336,7 +336,7 @@ int daObjEwbIce_c::InitResources() {
         break;
     }
 
-    bmd = dExtSimpleModel_c::LoadFile(*((EwbIceFileSlot *)data_ov073_021231bc)[mVariant].file);
+    bmd = dExtSimpleModel_c::LoadFile(*((EwbIceFileSlot *)sEwbIceModelColumn)[mVariant].file);
     mModel.SetFile(bmd, 1, -1);
     Matrix4x3_FromRotationXYZExt(&mModel.mat4x3, mAngle.x, mAngle.y, mAngle.z);
     mModel.mat4x3.t.x = mPos.x >> 3;
@@ -348,9 +348,9 @@ int daObjEwbIce_c::InitResources() {
        The byte has to stay live in a register across the call. */
     {
         u8 variant = mVariant;
-        kcl = dBgW_Kc::LoadFile(*((EwbIceFileSlot *)data_ov073_021231c0)[variant].file);
+        kcl = dBgW_Kc::LoadFile(*((EwbIceFileSlot *)sEwbIceCollisionColumn)[variant].file);
         mMeshCollider.SetFile(kcl, mClsnMat, 0x1000, mAngle.y,
-                              *(((EwbIceClpsSlot *)data_ov073_021231c4)[variant].clps));
+                              *(((EwbIceClpsSlot *)sEwbIceClpsColumn)[variant].clps));
     }
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
     mMeshCollider.SetStoodOnCallback((::StoodOnCallback)&StoodOnCallback);

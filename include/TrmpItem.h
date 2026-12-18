@@ -12,7 +12,7 @@ struct TrampolineObjectCallbacks;
 
 /* TrmpItem, one of Trampoline2's floating rings (its three models are
  * ASSET_RINGA/B/C_BMD, sTrmpItemRing*ModelFile): the 0x1d0-byte record whose
- * methods in src/minigames/unit020cd744.cpp spawn, move and draw it (the scene
+ * methods in src/minigames/d_mg_trmp_lines.cpp spawn, move and draw it (the scene
  * builds ten). The name is coined. mMotionKind picks the motion (MotionStill ..
  * MotionSpinDrift); unnamed regions are written in one place only, or sit
  * inside an embedded object. */
@@ -88,17 +88,13 @@ struct TrmpItem {
     u16 mPhase;           /* 0x09a -- the sway and hover motions' phase */
     u8 mAlpha;            /* 0x09c -- opacity, applied in TrmpItem::UpdateMatrix */
     u8 pad_09d[0x3];      /* 0x09d */
-    /* Three members, not an array: the constructor builds them with three
-       calls and the destructor tears them down with three more, where an
-       array member goes through __cxa_vec_cleanup (MEASURED). */
     dExtSimpleModel_c mRingA;     /* 0x0a0 */
     dExtSimpleModel_c mRingB;     /* 0x0f0 */
     dExtSimpleModel_c mRingC;     /* 0x140 */
     dExtSimpleModel_c *mModel;    /* 0x190 -- the variant drawn */
     dExtAnmTexSRT_c mTexAnim;     /* 0x194 */
     /* Five Vector2s: the constructor builds them and the destructor tears
-       them down through the type's arm9 structors (Vector2_EmptyConstructor /
-       Vector2::~Vector2), but nothing in either trampoline TU reads or
+       them down through the type's arm9 structors, but nothing in either trampoline TU reads or
        writes them, so the role, and the name, are unknown. */
     Vector2 mUnusedVec[5]; /* 0x1a8 */
 };

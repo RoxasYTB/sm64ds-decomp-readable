@@ -12,10 +12,9 @@ struct Vec2s {
 typedef char Vec2s_size_must_be_0x4[sizeof(Vec2s) == 0x4 ? 1 : -1];
 
 /* TrmpLine, one stylus-drawn trampoline of Trampoline and Trampoline2: the
- * 0x32c-byte slot whose methods in src/minigames/unit020cd744.cpp build, flex
+ * 0x32c-byte slot whose methods in src/minigames/d_mg_trmp_lines.cpp build, flex
  * and draw it (the scenes construct three or four). The name is coined.
- * The constructor and destructor are the class's own, out of line in that file
- * (ROM 0x020d100c and 0x020d1008): the constructor marks the slot free, the
+ * The constructor and destructor are the class's own, out of line in that file: the constructor marks the slot free, the
  * destructor is empty. The methods address these fields by name; only
  * TrmpLine::Create's slot walk keeps char * arithmetic.
  * Unnamed regions are touched in one place at most. The fade states step the
@@ -59,11 +58,6 @@ struct TrmpLine {
     s16 mStart[2];          /* 0x050 -- stroke start, screen x/y */
     s16 mEnd[2];            /* 0x054 -- stroke end */
     s32 mHalfWidth;         /* 0x058 -- half the stroke's length */
-    /* The three patch arrays are the SDK's plain VecFx32, not Vector3: an array
-       of Vector3 makes TrmpLine's constructor and destructor call
-       __cxa_vec_ctor / __cxa_vec_cleanup over them, where the cartridge's are a
-       single store and an empty body (MEASURED: 0x80 and 0x54 bytes against 0xc
-       and 0x4). */
     VecFx32 mVerts[16];     /* 0x05c -- the 4x4 patch drawn */
     VecFx32 mRestVerts[16]; /* 0x11c -- the patch at rest; the flex states start from it */
     VecFx32 mNormals[16];   /* 0x1dc -- per-vertex normals, TrmpLine::ComputeNormals */

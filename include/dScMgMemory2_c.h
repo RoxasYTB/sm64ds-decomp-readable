@@ -1,14 +1,6 @@
 /* Memory Master (MG_MEMORY_J). Twenty cards, three player markers, one cursor.
  * Deal them face-up, hide them, then touch matching pairs.
  *
- * RTTI: dScMgMemory2_c : dScMgSingle3DBase_c. This tree first shipped the
- * class under the coined name MgMemoryMaster; the ROM disagrees. The vptr is
- * ov006:0x0213d4d4, and the word below it is _ZTI14dScMgMemory2_c. The
- * factory is dScMgMemory2_c_classInit (historical alias
- * MgMemoryMaster_Spawn). SIZE 0x5410, from classInit's
- * fBase_c::operator new(0x5410). The out-of-line destructor emits D1
- * 0x020f5564 then D0 0x020f55b8.
- *
  * THE DEALER at 0x4f38: a Dealer (include/Dealer.h, 0x270 bytes), the
  * same record the card, roulette, BSC, Monte Carlo and Memory Match scenes
  * embed there. The compiler builds and destroys it.
@@ -66,16 +58,12 @@ typedef char dMgMemory2Cursor_c_size_must_be_0x10[sizeof(dMgMemory2Cursor_c) == 
 struct dScMgMemory2_c : dScMgSingle3DBase_c {
     virtual ~dScMgMemory2_c();
 
-    /* The out-of-line destructor is the key function, so this TU emits
-       _ZTV/_ZTI/_ZTS14dScMgMemory2_c as compiler-only output; the manifest
-       licenses the cartridge copies at 0x0213d4d4, 0x0213d350 and 0x0213d35c
-       as deadstrip data. */
-    s32 InitResources();               /* slot  0 -- 0x020f74b4 */
+    s32 InitResources();
     virtual void StartRound(int arg);  /* slot 18 */
     virtual int CanEndState(int mode); /* slot 19 */
     virtual void OnDealDone();         /* slot 21 */
-    s32 Behavior();                    /* slot  6 -- 0x020f7458 */
-    s32 Render();                      /* slot  9 -- 0x020f73f4 */
+    s32 Behavior();
+    s32 Render();
 
     /* Numeric order follows the five pointer-to-member dispatch tables. */
     enum SceneState { STATE_SETUP = 0, STATE_PLAY, STATE_JUDGE_PAIRS, STATE_RESULT, STATE_EXIT };

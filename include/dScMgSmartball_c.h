@@ -1,25 +1,12 @@
-/* class dScMgSmartball_c, real ROM name confirmed by tools/rtti_extract.py:
- * dScMgSmartball_c : dScMgBase_c, single edge, offset 0 (build/rtti.json).
- * Its own vtable is ov006:0x0213eefc; the RTTI pointer one word below it is
- * _ZTI16dScMgSmartball_c. The LAST direct child of dScMgBase_c to become a
- * real class -- with this, every RTTI descendant of dScMgBase_c is one.
- *
- * A DIRECT child, with no intermediate: its own D1 stores this class's
+/* A DIRECT child, with no intermediate: its own D1 stores this class's
  * vtable, destroys the four arrays, and calls _ZN11dScMgBase_cD2Ev
  * straight away -- no second vptr store, which is what an inlined
  * intermediate base's destructor would have left behind.
  *
- * SIZE 0x629c, from dScMgSmartball_c_classInit's own
- * `_ZN7fBase_cnwEm(0x629c)`, and the last array closes EXACTLY on it:
- * 0x599c + 0x40 * 0x24 = 0x629c. The coined English _Spawn name
- * MgBingoBallSlotsShot_Spawn is already attributed and is retained as a
- * historical alias, the same convention as dScMgCard_c_classInit
- * (historical alias MgPicturePoker_Spawn) for dScMgCard_c.
- *
  * FACTORY AND DESTRUCTOR AGREE MEMBER FOR MEMBER, in exact reverse order:
  * built 0x47c8, 0x4854, 0x48d4, 0x599c; destroyed 0x599c, 0x48d4, 0x4854,
  * 0x47c8. Nothing is left over either way. Three of the four share an
- * element ctor/dtor pair (Vector2_EmptyConstructor / Vector2::~Vector2), which is
+ * element ctor/dtor pair, which is
  * include/Vector2.h's empty Vector2() / ~Vector2(), so they are Vector2
  * arrays and the compiler emits their vec_ctor / vec_cleanup itself; mSparks's
  * pair is its own (SmartballObj_ElemCtor / SmartballObj_ElemDtor).
@@ -36,10 +23,6 @@
  * its own. Its definition in src/minigames/d_s_mg_smartball.cpp emits both
  * destructor variants. No separate operator delete is needed --
  * dScMgBase_c, the immediate base, already provides one.
- *
- * SM64DS RTTI names the implementation dScMgSmartball_c. The reconstructed factory
- * dScMgSmartball_c_classInit (historical alias MgBingoBallSlotsShot_Spawn) installs this class's
- * cartridge vtable for the MG_SMARTBALL registry profile.
  */
 #ifndef DSCMGSMARTBALL_C_H
 #define DSCMGSMARTBALL_C_H
@@ -96,12 +79,6 @@ struct dScMgSmartball_c : dScMgBase_c {
        The pre-migration file spelled the parameter `int mode` and still matched,
        because the ROM only ever compares it against 2 -- but the declaration it is
        overriding is `void AfterCleanupResources(u32)`, so that is what it is. */
-    /* InitResources was declared here before its body existed, because the
-       EMITTED vtable needs the declaration: without it mwcc wrote fBase_c's
-       default, _ZN7fBase_c13InitResourcesEv (0x02043c80), into slot 0 while the
-       cartridge holds 0x02118b70 -- romdata_check scored _ZTV16dScMgSmartball_c
-       DIFFERS on that one word. Its 0x8dc bytes are now decompiled and enrolled
-       (src/minigames/d_s_mg_smartball.cpp); the slot is unchanged. */
     virtual void StartRound(int arg);               /* slot 18 */
     virtual int  OnGraphCallback3();                           /* slot 25 */
     virtual void InitSubScreenBg();                            /* slot 31 */

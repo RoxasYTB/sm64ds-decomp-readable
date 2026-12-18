@@ -1,8 +1,5 @@
 //cpp
-/* Production translation unit for ov098/daWbm_c, hand-curated.
- * 14 functions, .text 0x0213b47c..0x0213bf60.
- *
- * The water bomb. Variant 0 is an invisible dropper that waits for a player
+/* The water bomb. Variant 0 is an invisible dropper that waits for a player
  * to pass beneath it and drops a variant-1 bomb ahead of them. A variant-1
  * bomb falls, squashes and hops toward the closest player, and bursts into
  * five variant-2 fragments on its third landing or when it hits a player.
@@ -12,10 +9,6 @@
  *   0 StateDrop    dropper: wait for a player below, drop a bomb
  *   1 StateFall    falling
  *   2 StateBounce  squash, stretch and hop after a landing
- *
- * NAME: daWbm_c is the cartridge's RTTI spelling. _ZTS at ov098 0x0213c734
- * is the string "7daWbm_c", and the _ZTI at 0x0213c740 names the vtable at
- * 0x0213c770 as this class's. The tree called the class WaterBomb until then.
  *
  * Land, Burst, StateDrop, StateFall and StateBounce are coined method
  * names; the ROM keeps no names for them. The state table reaches the three
@@ -35,7 +28,7 @@
  * leftovers:
  * - The hit check and the placement helper are members but keep their
  *   func_ov098_* address names.
- * - The fragment angle table (data_ov098_0213bf90), defined here, keeps its
+ * - The fragment angle table (sBurstFragmentAngles), defined here, keeps its
  *   address name; func_0201267c, the sound call, is an unnamed arm9
  *   function.
  * - Sound ids, particle ids and timer lengths stay numeric.
@@ -68,7 +61,7 @@ enum { ACTOR_PLAYER = 191, ACTOR_BOMBHEI = 206, ACTOR_WATERBOMB = 208 };
 
 /* Carry-offset rows the block actor reads. Vector3's ctor would move this
  * out of .rodata, so the row is a POD triple. Interior labels stay in symbols.txt. */
-extern const WbmCarryOffset data_ov098_0213bf60[4] = {
+extern const WbmCarryOffset sWbmCarryOffsets[4] = {
     {0x00028000, 0x00000000, 0x0002d000},
     {0x00028000, 0x00000000, 0x00046000},
     {0x00030000, 0x00010000, 0x00000000},
@@ -79,7 +72,7 @@ extern "C" {
 /* dExtSimpleModel_c files: the fragment's, which the other variants load too. */
 extern ModelFile gAbukuModelFile;
 /* The five fragments' launch angles. */
-extern const u16 data_ov098_0213bf90[6] = {0x0000, 0x3000, 0x6000, 0x9000, 0xc000, 0x0000};
+extern const u16 sBurstFragmentAngles[6] = {0x0000, 0x3000, 0x6000, 0x9000, 0xc000, 0x0000};
 }
 
 /* ------------------------------------------------------------------------
@@ -88,24 +81,20 @@ extern const u16 data_ov098_0213bf90[6] = {0x0000, 0x3000, 0x6000, 0x9000, 0xc00
  * its destructor, then copies the pointers from .data. The cannon preloads
  * the same bomb model for the bombs it fires.
  * ------------------------------------------------------------------------ */
-ModelFile data_ov098_0213c91c(ASSET_WATER_BOMB_BMD);
+ModelFile gWaterBombModelFile(ASSET_WATER_BOMB_BMD);
 
-/* The member pointers the initializer copies into the table
-   (0x0213c71c..0x0213c734 in .data, an unclaimed run). Each record is one
+/* The member pointers the initializer copies into the table. Each record is one
    eight-byte {fn, adj} pair. */
 extern State data_ov098_0213c724;
 extern State data_ov098_0213c72c;
 extern State data_ov098_0213c71c;
 
-State data_ov098_0213c930[3] = {
+State sWbmStates[3] = {
     data_ov098_0213c724,
     data_ov098_0213c72c,
     data_ov098_0213c71c,
 };
 
-/* Reconstructed source-style name: SM64DS proves daWbm_c through RTTI,
- * allocation size, vtable identity and the WATERBOMB registry profile; later
- * EAD lineage supplies classInit. Historical alias: WaterBomb_Spawn. */
 int *daWbm_c_classInit(void) {
     return (int *)new daWbm_c;
 }
@@ -125,7 +114,7 @@ int daWbm_c::InitResources()
     else
     {
         dExtSimpleModel_c::LoadFile(gAbukuModelFile);
-        bmd = dExtSimpleModel_c::LoadFile(data_ov098_0213c91c);
+        bmd = dExtSimpleModel_c::LoadFile(gWaterBombModelFile);
         if (mModel.SetFile(bmd, 1, 0x16) == 0)
             return 0;
     }
@@ -176,13 +165,13 @@ int daWbm_c::InitResources()
 
 int daWbm_c::Behavior()
 {
-    if (func_ov098_0213b6e0()) {
+    if (CheckBurstHit()) {
         UpdateModelAndShadow();
         mdCcAc_c.Clear();
         return 1;
     }
 
-    (this->*data_ov098_0213c930[mState])();
+    (this->*sWbmStates[mState])();
 
     if (mVariant != 0) {
         UpdatePos(&mdCcAc_c);
@@ -217,7 +206,7 @@ int daWbm_c::CleanupResources()
         gAbukuModelFile.Release();
     } else {
         gAbukuModelFile.Release();
-        data_ov098_0213c91c.Release();
+        gWaterBombModelFile.Release();
     }
     return 1;
 }
@@ -356,7 +345,7 @@ void daWbm_c::StateBounce()
 /* The hit check. Touching a player hurts them, and a bomb
  * bursts with a splash; touching a BOMBHEI (actor 206) bursts a bomb too. Returns 1
  * when the bomb burst. */
-int daWbm_c::func_ov098_0213b6e0()
+int daWbm_c::CheckBurstHit()
 {
     Vector3 pos;
     u32 otherID = mdCcAc_c.otherOwner;
@@ -404,7 +393,7 @@ void daWbm_c::Burst()
         frag->mSpeed.z = 0;
         frag->mHorzSpeed = 0x14000;
         frag->mPrevAngle.x = 0;
-        frag->mPrevAngle.y = data_ov098_0213bf90[i];
+        frag->mPrevAngle.y = sBurstFragmentAngles[i];
         frag->mPrevAngle.z = 0;
     }
     func_0201267c(0xda, &mCamSpacePos);

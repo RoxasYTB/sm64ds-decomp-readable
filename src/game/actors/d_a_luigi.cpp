@@ -1,13 +1,6 @@
 //cpp
 /* daLuigi_c -- mirror-room Luigi (ov055, actor LUIGI).
  *
- * Stands where the current player stands, with X and facing negated, and
- * draws that pose on two models. The body copies the player's bone
- * transforms and flips X; the second model follows body bone 15. A request
- * word fades the reflection in. Twelve functions, .text
- * 0x021111a0..0x021118d4; the factory daLuigi_c_classInit (0x02111860) closes
- * the unit and ov055's .text.
- *
  * mwccarm emits one .text section per function in the reverse of source
  * order, so the members are written highest address first, starting with
  * the factory.
@@ -24,7 +17,7 @@
  *   daPly_c::GetBodyModel.
  * - ExecuteMirror: direct mPos.x, mPos.z, mPos.y reads differ (size stays
  *   0x034). One pointer, x then z then y, stays.
- * - func_ov055_02111264: Sound::Play2D(3, 0x179) differs (size stays 0x024,
+ * - RequestAppearFade: Sound::Play2D(3, 0x179) differs (size stays 0x024,
  *   the relocation target is func_0201277c). That wrapper is Play2D(3, id).
  */
 #include "daLuigi_c.h"
@@ -67,7 +60,7 @@ extern int data_ov055_02111b60;
 extern int data_ov055_02111b64;
 extern int data_ov055_02111b68;
 extern int data_ov055_02111b6c;
-extern daLuigiState data_ov055_02111b70;
+extern daLuigiState sMirrorState;
 
 /* Body model 0x8080, second model 0x807e, body anim 0x8029, texture
  * patterns 0x8022 (body) and 0x8025 (second model). */
@@ -93,10 +86,6 @@ void MTX_Scale43_Veneer(Matrix4x3 *m, int sx, int sy, int sz);
 void MTX_Concat33(const int *a, const int *b, int *dst);
 }
 
-/* Reconstructed source-style name: SM64DS proves daLuigi_c through RTTI,
- * allocation size, vtable identity, and the LUIGI registry profile;
- * later EAD lineage supplies classInit. Exact original spelling is not
- * preserved. Historical alias: MirrorLuigi_Spawn. */
 daLuigi_c *daLuigi_c_classInit() {
     return new daLuigi_c();
 }
@@ -130,7 +119,7 @@ int daLuigi_c::InitResources() {
     mAnmModel.mat4x3 = gScratchMtx;
     mModel.mat4x3 = gScratchMtx;
 
-    SetState(&data_ov055_02111b70, CurrentPlayer());
+    SetState(&sMirrorState, CurrentPlayer());
 
     data_ov055_02111b68 = 0;
     data_ov055_02111a90 = kFadeFull;
@@ -244,16 +233,14 @@ int daLuigi_c::ExecuteMirror(daPly_c *player) {
     return 1;
 }
 
-/* One candidate caller, ov063 0x02118004, relocates to ov027 or ov055, so
- * the owner is unknown. */
-void daLuigi_c::func_ov055_02111264() {
+void daLuigi_c::RequestAppearFade() {
     data_ov055_02111b68 = kReqFade;
     func_0201277c(kAppearSound);
 }
 
 /* This file defines the record. The compiler copies the two
  * pointer-to-member descriptors into it at overlay load. */
-daLuigiState data_ov055_02111b70 = {
+daLuigiState sMirrorState = {
     &daLuigi_c::EnterMirror,
     &daLuigi_c::ExecuteMirror,
 };

@@ -65,7 +65,7 @@ struct daIwante_c : dBgActor_c {
     /* Drop-shadow matrix passed to DropShadowRadHeight. */
     Matrix4x3 mShadowMtx; /* 0x45c */
     /* Behavior loads this word and calls through the pointer-to-member at
-       +8 of what it points at, and compares it against &data_ov066_0211b07c --
+       +8 of what it points at, and compares it against &sHandDefeatState --
        so it is a pointer to the current state descriptor, not a byte.
        SetState is what installs one. */
     EyerokState *mState;                                    /* 0x48c */
@@ -117,7 +117,7 @@ struct daIwante_c : dBgActor_c {
     s8  mHitPoints;                                         /* 0x4d8 */
     /* Picks made by patterns 5..7 since the last pattern 8 or 9 (it starts
        at 0); the decision state compares it with
-       data_ov066_0211abe4 + 3. */
+       sSpecialPatternThreshold + 3. */
     u8  mPickCount;                                         /* 0x4d9 */
     u8  pad_4da[0x2];
     /* The ROM destroys this with __cxa_vec_cleanup(this + 0x4dc, 0x14, 0xc,

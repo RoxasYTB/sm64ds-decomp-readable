@@ -11,12 +11,6 @@
  * same record the card, roulette, BSC and memory scenes embed there. This
  * scene writes and tests its mHand and writes its mReserved directly.
  *
- * ONE ARRAY at 0x51a8, 40 elements of 0x30 bytes each. The compiler lowers
- * its construction/destruction to the ROM's __cxa_vec_ctor/__cxa_vec_cleanup calls.
- * The element type is ROM-proven by _ZTI19dMgMCarlo2CardObj_c and its
- * two-slot vtable at 0x0213d728. The matched bodies below recover every
- * field and the intrusive list threaded through mPrev/mNext.
- *
  * OWN TAIL, 0x5928..0x5930: three fields are real matched access
  * (src/minigames/d_s_mg_m_carlo2.cpp).
  *
@@ -84,11 +78,11 @@ struct dScMgMCarlo2_c : dScMgSingle3DBase_c {
        Signatures are include/fBase_c.h's and include/dScMgBase_c.h's own,
        copied unchanged. --- */
     s32 InitResources();      /* slot 0 -- src/_ZN14dScMgMCarlo2_c13InitResourcesEv.cpp */
-    s32 Behavior();           /* slot 6 -- ov006 0x020fa13c */
+    s32 Behavior();
     s32 Render();             /* slot 9 -- src/_ZN14dScMgMCarlo2_c6RenderEv.cpp */
     virtual void StartRound(int arg);               /* slot 18 */
     virtual int  CanEndState(int mode);              /* slot 19 */
-    s32 CleanupResources();   /* slot 3 -- ov006 0x020f9fe0 */
+    s32 CleanupResources();
 
     static void UpdateBoard();
     static void FlipDealtCards();

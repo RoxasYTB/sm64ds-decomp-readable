@@ -288,14 +288,14 @@
   ],
   "rodata": [
     {
-      "symbol": "data_ov077_02127230",
+      "symbol": "sJgmTexSeqFiles",
       "address": "0x02127230",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "two texture-sequence handle pointers"
     },
     {
-      "symbol": "data_ov077_02127238",
+      "symbol": "sJgmAnimFiles",
       "address": "0x02127238",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -304,70 +304,70 @@
   ],
   "data": [
     {
-      "symbol": "data_ov077_021277e0",
+      "symbol": "sEnterHoverStatePmf",
       "address": "0x021277e0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "member-pointer constant for EnterHoverState; __sinit copies it into the state table. The adjustment word is zero"
     },
     {
-      "symbol": "data_ov077_021277e8",
+      "symbol": "sUpdateThrowStatePmf",
       "address": "0x021277e8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "member-pointer constant for UpdateThrowState; __sinit copies it into the state table. The adjustment word is zero"
     },
     {
-      "symbol": "data_ov077_021277f0",
+      "symbol": "sEnterSpitStatePmf",
       "address": "0x021277f0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "member-pointer constant for EnterSpitState; __sinit copies it into the state table. The adjustment word is zero"
     },
     {
-      "symbol": "data_ov077_021277f8",
+      "symbol": "sUpdateFallStatePmf",
       "address": "0x021277f8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "member-pointer constant for UpdateFallState; __sinit copies it into the state table. The adjustment word is zero"
     },
     {
-      "symbol": "data_ov077_02127800",
+      "symbol": "sUpdateYoshiMouthStatePmf",
       "address": "0x02127800",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "member-pointer constant for UpdateYoshiMouthState; __sinit copies it into the state table. The adjustment word is zero"
     },
     {
-      "symbol": "data_ov077_02127808",
+      "symbol": "sUpdateSpitStatePmf",
       "address": "0x02127808",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "member-pointer constant for UpdateSpitState; __sinit copies it into the state table. The adjustment word is zero"
     },
     {
-      "symbol": "data_ov077_02127810",
+      "symbol": "sEnterFallStatePmf",
       "address": "0x02127810",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "member-pointer constant for EnterFallState; __sinit copies it into the state table. The adjustment word is zero"
     },
     {
-      "symbol": "data_ov077_02127818",
+      "symbol": "sEnterYoshiMouthStatePmf",
       "address": "0x02127818",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "member-pointer constant for EnterYoshiMouthState; __sinit copies it into the state table. The adjustment word is zero"
     },
     {
-      "symbol": "data_ov077_02127820",
+      "symbol": "sEnterThrowStatePmf",
       "address": "0x02127820",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "member-pointer constant for EnterThrowState; __sinit copies it into the state table. The adjustment word is zero"
     },
     {
-      "symbol": "data_ov077_02127828",
+      "symbol": "sUpdateHoverStatePmf",
       "address": "0x02127828",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -376,49 +376,49 @@
   ],
   "bss": [
     {
-      "symbol": "data_ov077_02127b20",
+      "symbol": "gJugemWaitTextureSequenceFile",
       "address": "0x02127b20",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "texture-sequence file handle constructed with file ID 0x350; InitResources loads it with dExtAnmTexPat_c::LoadFile"
     },
     {
-      "symbol": "data_ov077_02127b28",
+      "symbol": "gJugemWaitAnimationFile",
       "address": "0x02127b28",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation file handle constructed with file ID 0x34f; the hover-state enter function sets it on the model animation"
     },
     {
-      "symbol": "data_ov077_02127b30",
+      "symbol": "gJugemThrowTextureSequenceFile",
       "address": "0x02127b30",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "texture-sequence file handle constructed with file ID 0x34e; InitResources loads it with dExtAnmTexPat_c::LoadFile"
     },
     {
-      "symbol": "data_ov077_02127b38",
+      "symbol": "gTogezoModelFile",
       "address": "0x02127b38",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "model file handle constructed with file ID 0x42a; InitResources loads it with dExtSimpleModel_c::LoadFile and CleanupResources releases it"
     },
     {
-      "symbol": "data_ov077_02127b40",
+      "symbol": "gJugemThrowAnimationFile",
       "address": "0x02127b40",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation file handle constructed with file ID 0x34d; InitResources loads its BCA table"
     },
     {
-      "symbol": "data_ov077_02127b48",
+      "symbol": "gPaipoModelFile",
       "address": "0x02127b48",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "model file handle constructed with file ID 0x429; InitResources loads it with dExtSimpleModel_c::LoadFile and CleanupResources releases it"
     },
     {
-      "symbol": "data_ov077_02127b50",
+      "symbol": "gJugemModelFile",
       "address": "0x02127b50",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -453,7 +453,7 @@
       "evidence": "compiler-generated destructor-registration node for the collision-offset vector"
     },
     {
-      "symbol": "data_ov077_02127b88",
+      "symbol": "sJgmCylinderOffset",
       "address": "0x02127b88",
       "size": "0xc",
       "binding": "STB_GLOBAL",
@@ -488,7 +488,7 @@
       "evidence": "compiler-generated destructor-registration node for the 0x34f animation handle"
     },
     {
-      "symbol": "data_ov077_02127bc4",
+      "symbol": "sJgmStates",
       "address": "0x02127bc4",
       "size": "0x50",
       "binding": "STB_GLOBAL",
@@ -557,61 +557,61 @@
       "evidence": "compiler-local destructor-registration node is a configured initializer relocation destination at 0x02127b7c"
     },
     {
-      "symbol": "data_ov077_021277e0",
+      "symbol": "sEnterHoverStatePmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the EnterHoverState member-pointer constant local; the configured symbol is the global relocation destination at 0x021277e0"
     },
     {
-      "symbol": "data_ov077_021277e8",
+      "symbol": "sUpdateThrowStatePmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the UpdateThrowState member-pointer constant local; the configured symbol is the global relocation destination at 0x021277e8"
     },
     {
-      "symbol": "data_ov077_021277f0",
+      "symbol": "sEnterSpitStatePmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the EnterSpitState member-pointer constant local; the configured symbol is the global relocation destination at 0x021277f0"
     },
     {
-      "symbol": "data_ov077_021277f8",
+      "symbol": "sUpdateFallStatePmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the UpdateFallState member-pointer constant local; the configured symbol is the global relocation destination at 0x021277f8"
     },
     {
-      "symbol": "data_ov077_02127800",
+      "symbol": "sUpdateYoshiMouthStatePmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the UpdateYoshiMouthState member-pointer constant local; the configured symbol is the global relocation destination at 0x02127800"
     },
     {
-      "symbol": "data_ov077_02127808",
+      "symbol": "sUpdateSpitStatePmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the UpdateSpitState member-pointer constant local; the configured symbol is the global relocation destination at 0x02127808"
     },
     {
-      "symbol": "data_ov077_02127810",
+      "symbol": "sEnterFallStatePmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the EnterFallState member-pointer constant local; the configured symbol is the global relocation destination at 0x02127810"
     },
     {
-      "symbol": "data_ov077_02127818",
+      "symbol": "sEnterYoshiMouthStatePmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the EnterYoshiMouthState member-pointer constant local; the configured symbol is the global relocation destination at 0x02127818"
     },
     {
-      "symbol": "data_ov077_02127820",
+      "symbol": "sEnterThrowStatePmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the EnterThrowState member-pointer constant local; the configured symbol is the global relocation destination at 0x02127820"
     },
     {
-      "symbol": "data_ov077_02127828",
+      "symbol": "sUpdateHoverStatePmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits the UpdateHoverState member-pointer constant local; the configured symbol is the global relocation destination at 0x02127828"
@@ -773,7 +773,7 @@
       "source": "0x0212740c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov077_02127b50",
+      "symbol": "gJugemModelFile",
       "addend": 0,
       "target_module": "ov077",
       "target_address": "0x02127b50"
@@ -803,7 +803,7 @@
       "source": "0x02127418",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov077_02127b48",
+      "symbol": "gPaipoModelFile",
       "addend": 0,
       "target_module": "ov077",
       "target_address": "0x02127b48"
@@ -823,7 +823,7 @@
       "source": "0x02127424",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov077_02127b38",
+      "symbol": "gTogezoModelFile",
       "addend": 0,
       "target_module": "ov077",
       "target_address": "0x02127b38"
@@ -843,7 +843,7 @@
       "source": "0x02127430",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov077_02127b28",
+      "symbol": "gJugemWaitAnimationFile",
       "addend": 0,
       "target_module": "ov077",
       "target_address": "0x02127b28"
@@ -873,7 +873,7 @@
       "source": "0x02127440",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov077_02127b40",
+      "symbol": "gJugemThrowAnimationFile",
       "addend": 0,
       "target_module": "ov077",
       "target_address": "0x02127b40"
@@ -893,7 +893,7 @@
       "source": "0x0212744c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov077_02127b20",
+      "symbol": "gJugemWaitTextureSequenceFile",
       "addend": 0,
       "target_module": "ov077",
       "target_address": "0x02127b20"
@@ -923,7 +923,7 @@
       "source": "0x02127458",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov077_02127b30",
+      "symbol": "gJugemThrowTextureSequenceFile",
       "addend": 0,
       "target_module": "ov077",
       "target_address": "0x02127b30"
@@ -943,7 +943,7 @@
       "source": "0x02127464",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov077_02127bc4",
+      "symbol": "sJgmStates",
       "addend": 0,
       "target_module": "ov077",
       "target_address": "0x02127bc4"
@@ -953,7 +953,7 @@
       "source": "0x02127468",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov077_021277e0",
+      "symbol": "sEnterHoverStatePmf",
       "addend": 0,
       "target_module": "ov077",
       "target_address": "0x021277e0"
@@ -963,7 +963,7 @@
       "source": "0x0212746c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov077_02127828",
+      "symbol": "sUpdateHoverStatePmf",
       "addend": 0,
       "target_module": "ov077",
       "target_address": "0x02127828"
@@ -973,7 +973,7 @@
       "source": "0x02127470",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov077_02127820",
+      "symbol": "sEnterThrowStatePmf",
       "addend": 0,
       "target_module": "ov077",
       "target_address": "0x02127820"
@@ -983,7 +983,7 @@
       "source": "0x02127474",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov077_021277e8",
+      "symbol": "sUpdateThrowStatePmf",
       "addend": 0,
       "target_module": "ov077",
       "target_address": "0x021277e8"
@@ -993,7 +993,7 @@
       "source": "0x02127478",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov077_02127818",
+      "symbol": "sEnterYoshiMouthStatePmf",
       "addend": 0,
       "target_module": "ov077",
       "target_address": "0x02127818"
@@ -1003,7 +1003,7 @@
       "source": "0x0212747c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov077_02127800",
+      "symbol": "sUpdateYoshiMouthStatePmf",
       "addend": 0,
       "target_module": "ov077",
       "target_address": "0x02127800"
@@ -1013,7 +1013,7 @@
       "source": "0x02127480",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov077_021277f0",
+      "symbol": "sEnterSpitStatePmf",
       "addend": 0,
       "target_module": "ov077",
       "target_address": "0x021277f0"
@@ -1023,7 +1023,7 @@
       "source": "0x02127484",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov077_02127808",
+      "symbol": "sUpdateSpitStatePmf",
       "addend": 0,
       "target_module": "ov077",
       "target_address": "0x02127808"
@@ -1033,7 +1033,7 @@
       "source": "0x02127488",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov077_02127810",
+      "symbol": "sEnterFallStatePmf",
       "addend": 0,
       "target_module": "ov077",
       "target_address": "0x02127810"
@@ -1043,7 +1043,7 @@
       "source": "0x0212748c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov077_021277f8",
+      "symbol": "sUpdateFallStatePmf",
       "addend": 0,
       "target_module": "ov077",
       "target_address": "0x021277f8"
@@ -1053,7 +1053,7 @@
       "source": "0x02127490",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov077_02127b88",
+      "symbol": "sJgmCylinderOffset",
       "addend": 0,
       "target_module": "ov077",
       "target_address": "0x02127b88"
@@ -1093,7 +1093,7 @@
       "source": "0x02127230",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov077_02127b20",
+      "symbol": "gJugemWaitTextureSequenceFile",
       "addend": 0,
       "target_module": "ov077",
       "target_address": "0x02127b20"
@@ -1103,7 +1103,7 @@
       "source": "0x02127234",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov077_02127b30",
+      "symbol": "gJugemThrowTextureSequenceFile",
       "addend": 0,
       "target_module": "ov077",
       "target_address": "0x02127b30"
@@ -1113,7 +1113,7 @@
       "source": "0x02127238",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov077_02127b28",
+      "symbol": "gJugemWaitAnimationFile",
       "addend": 0,
       "target_module": "ov077",
       "target_address": "0x02127b28"
@@ -1123,7 +1123,7 @@
       "source": "0x0212723c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov077_02127b40",
+      "symbol": "gJugemThrowAnimationFile",
       "addend": 0,
       "target_module": "ov077",
       "target_address": "0x02127b40"
@@ -1729,53 +1729,53 @@
     },
     {
       "from": "@915",
-      "to": "data_ov077_021277e0",
-      "evidence": "compiler temp for the EnterHoverState member pointer; retail names that .data constant data_ov077_021277e0 Re-keyed from @952 to @915 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "to": "sEnterHoverStatePmf",
+      "evidence": "compiler temp for the EnterHoverState member pointer; retail names that .data constant sEnterHoverStatePmf Re-keyed from @952 to @915 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@917",
-      "to": "data_ov077_02127828",
-      "evidence": "compiler temp for the UpdateHoverState member pointer; retail names that .data constant data_ov077_02127828 Re-keyed from @954 to @917 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "to": "sUpdateHoverStatePmf",
+      "evidence": "compiler temp for the UpdateHoverState member pointer; retail names that .data constant sUpdateHoverStatePmf Re-keyed from @954 to @917 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@919",
-      "to": "data_ov077_02127820",
-      "evidence": "compiler temp for the EnterThrowState member pointer; retail names that .data constant data_ov077_02127820 Re-keyed from @956 to @919 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "to": "sEnterThrowStatePmf",
+      "evidence": "compiler temp for the EnterThrowState member pointer; retail names that .data constant sEnterThrowStatePmf Re-keyed from @956 to @919 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@921",
-      "to": "data_ov077_021277e8",
-      "evidence": "compiler temp for the UpdateThrowState member pointer; retail names that .data constant data_ov077_021277e8 Re-keyed from @958 to @921 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "to": "sUpdateThrowStatePmf",
+      "evidence": "compiler temp for the UpdateThrowState member pointer; retail names that .data constant sUpdateThrowStatePmf Re-keyed from @958 to @921 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@923",
-      "to": "data_ov077_02127818",
-      "evidence": "compiler temp for the EnterYoshiMouthState member pointer; retail names that .data constant data_ov077_02127818 Re-keyed from @960 to @923 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "to": "sEnterYoshiMouthStatePmf",
+      "evidence": "compiler temp for the EnterYoshiMouthState member pointer; retail names that .data constant sEnterYoshiMouthStatePmf Re-keyed from @960 to @923 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@925",
-      "to": "data_ov077_02127800",
-      "evidence": "compiler temp for the UpdateYoshiMouthState member pointer; retail names that .data constant data_ov077_02127800 Re-keyed from @962 to @925 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "to": "sUpdateYoshiMouthStatePmf",
+      "evidence": "compiler temp for the UpdateYoshiMouthState member pointer; retail names that .data constant sUpdateYoshiMouthStatePmf Re-keyed from @962 to @925 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@927",
-      "to": "data_ov077_021277f0",
-      "evidence": "compiler temp for the EnterSpitState member pointer; retail names that .data constant data_ov077_021277f0 Re-keyed from @964 to @927 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "to": "sEnterSpitStatePmf",
+      "evidence": "compiler temp for the EnterSpitState member pointer; retail names that .data constant sEnterSpitStatePmf Re-keyed from @964 to @927 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@929",
-      "to": "data_ov077_02127808",
-      "evidence": "compiler temp for the UpdateSpitState member pointer; retail names that .data constant data_ov077_02127808 Re-keyed from @966 to @929 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "to": "sUpdateSpitStatePmf",
+      "evidence": "compiler temp for the UpdateSpitState member pointer; retail names that .data constant sUpdateSpitStatePmf Re-keyed from @966 to @929 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@931",
-      "to": "data_ov077_02127810",
-      "evidence": "compiler temp for the EnterFallState member pointer; retail names that .data constant data_ov077_02127810 Re-keyed from @968 to @931 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "to": "sEnterFallStatePmf",
+      "evidence": "compiler temp for the EnterFallState member pointer; retail names that .data constant sEnterFallStatePmf Re-keyed from @968 to @931 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@933",
-      "to": "data_ov077_021277f8",
-      "evidence": "compiler temp for the UpdateFallState member pointer; retail names that .data constant data_ov077_021277f8 Re-keyed from @970 to @933 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
+      "to": "sUpdateFallStatePmf",
+      "evidence": "compiler temp for the UpdateFallState member pointer; retail names that .data constant sUpdateFallStatePmf Re-keyed from @970 to @933 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ]
 }

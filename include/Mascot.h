@@ -6,13 +6,13 @@
 #include "MascotWalker.h"
 
 /* Mascot, Toad standing at the table in the slot and card games: the 0xac-byte
- * record that src/minigames/unit020bfec0.cpp draws. The
+ * record that src/minigames/d_mg_hosts.cpp draws. The
  * name is coined. Its files resolve (tools/asset_catalog.py) to MG/kino_d.bmd
  * and MG/kino_wait.bca, the walker's own first two files, so it holds them
  * through the walker's handle types. The constructor and destructor are the
- * class's own (ov006 0x020c221c and 0x020c21e4), so the slot scene holds a
+ * class's own, so the slot scene holds a
  * typed Mascot member and the compiler tears it down. Its methods are defined
- * in src/minigames/unit020bfec0.cpp. */
+ * in src/minigames/d_mg_hosts.cpp. */
 struct Mascot {
     Mascot();
     ~Mascot();

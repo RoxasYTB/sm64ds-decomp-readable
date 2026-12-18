@@ -312,35 +312,35 @@
   ],
   "bss": [
     {
-      "symbol": "data_ov085_021305ac",
+      "symbol": "sGlowingRabbitsFound",
       "address": "0x021305ac",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "glowing-rabbit count initialized by SaveData::NumGlowingRabbitsFound; InitResources seeds the state from it and StateCaughtMain compares it against 8"
     },
     {
-      "symbol": "data_ov085_021305b0",
+      "symbol": "gMipRunEdAnimationFile",
       "address": "0x021305b0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation file handle constructed with file ID 0x3a7; InitResources sets it on the model animation and CleanupResources releases it"
     },
     {
-      "symbol": "data_ov085_021305b8",
+      "symbol": "gMipHoldAnimationFile",
       "address": "0x021305b8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation file handle constructed with file ID 0x3a5; InitResources sets it on the model animation and CleanupResources releases it"
     },
     {
-      "symbol": "data_ov085_021305c0",
+      "symbol": "gMipWaitAnimationFile",
       "address": "0x021305c0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation file handle constructed with file ID 0x3a9; InitResources sets it on the model animation and CleanupResources releases it"
     },
     {
-      "symbol": "data_ov085_021305c8",
+      "symbol": "gMipRunStAnimationFile",
       "address": "0x021305c8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -354,14 +354,14 @@
       "evidence": "animation file handle constructed with file ID 0x3a6; StateFleeInit sets it on the model animation and CleanupResources releases it"
     },
     {
-      "symbol": "data_ov085_021305d8",
+      "symbol": "gMipKeyModelFile",
       "address": "0x021305d8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "model file handle constructed with file ID 0x452; InitResources loads it with dExtSimpleModel_c::LoadFile and CleanupResources releases it; daObj_Mip_Key_c shares this handle"
     },
     {
-      "symbol": "data_ov085_021305e0",
+      "symbol": "gMipModelFile",
       "address": "0x021305e0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -445,63 +445,63 @@
       "evidence": "compiler-generated destructor-registration node for the (0x30000, -0xa000, 0x32000) carry-offset vector"
     },
     {
-      "symbol": "data_ov085_0213066c",
+      "symbol": "sStartleState",
       "address": "0x0213066c",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "state pair plain-copied from the ROM PMF constants 0x02130084/0x02130094; SetState indexes it as MipStatePair"
     },
     {
-      "symbol": "data_ov085_0213067c",
+      "symbol": "sFleeState",
       "address": "0x0213067c",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "state pair plain-copied from the ROM PMF constants 0x021300b4/0x0213003c; SetState indexes it as MipStatePair"
     },
     {
-      "symbol": "data_ov085_0213068c",
+      "symbol": "sSaveTalkState",
       "address": "0x0213068c",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "state pair plain-copied from the ROM PMF constants 0x021300ac/0x021300a4; SetState indexes it as MipStatePair"
     },
     {
-      "symbol": "data_ov085_0213069c",
+      "symbol": "sRestState",
       "address": "0x0213069c",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "state pair plain-copied from the ROM PMF constants 0x0213005c/0x02130064; SetState indexes it as MipStatePair"
     },
     {
-      "symbol": "data_ov085_021306ac",
+      "symbol": "sCaughtState",
       "address": "0x021306ac",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "state pair plain-copied from the ROM PMF constants 0x0213007c/0x0213008c; SetState indexes it as MipStatePair"
     },
     {
-      "symbol": "data_ov085_021306bc",
+      "symbol": "sReleasedState",
       "address": "0x021306bc",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "state pair plain-copied from the ROM PMF constants 0x02130054/0x0213009c; SetState indexes it as MipStatePair"
     },
     {
-      "symbol": "data_ov085_021306cc",
+      "symbol": "sMipIdleState",
       "address": "0x021306cc",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "state pair plain-copied from the ROM PMF constants 0x02130074/0x02130044; SetState indexes it as MipStatePair"
     },
     {
-      "symbol": "data_ov085_021306dc",
+      "symbol": "sMipTalkState",
       "address": "0x021306dc",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "state pair plain-copied from the ROM PMF constants 0x0213006c/0x0213004c; SetState indexes it as MipStatePair"
     },
     {
-      "symbol": "data_ov085_021306ec",
+      "symbol": "sMipCarryOffsets",
       "address": "0x021306ec",
       "size": "0x30",
       "binding": "STB_GLOBAL",
@@ -851,7 +851,7 @@
       "source": "0x0212f8e0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_021305d8",
+      "symbol": "gMipKeyModelFile",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x021305d8"
@@ -881,7 +881,7 @@
       "source": "0x0212f8f0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_021305e0",
+      "symbol": "gMipModelFile",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x021305e0"
@@ -901,7 +901,7 @@
       "source": "0x0212f8f8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_021305b8",
+      "symbol": "gMipHoldAnimationFile",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x021305b8"
@@ -951,7 +951,7 @@
       "source": "0x0212f914",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_021305b0",
+      "symbol": "gMipRunEdAnimationFile",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x021305b0"
@@ -971,7 +971,7 @@
       "source": "0x0212f920",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_021305c8",
+      "symbol": "gMipRunStAnimationFile",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x021305c8"
@@ -991,7 +991,7 @@
       "source": "0x0212f928",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_021305c0",
+      "symbol": "gMipWaitAnimationFile",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x021305c0"
@@ -1011,7 +1011,7 @@
       "source": "0x0212f934",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_021306ec",
+      "symbol": "sMipCarryOffsets",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x021306ec"
@@ -1041,7 +1041,7 @@
       "source": "0x0212f940",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_021306ec",
+      "symbol": "sMipCarryOffsets",
       "addend": 12,
       "target_module": "ov085",
       "target_address": "0x021306f8"
@@ -1061,7 +1061,7 @@
       "source": "0x0212f948",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_021306ec",
+      "symbol": "sMipCarryOffsets",
       "addend": 24,
       "target_module": "ov085",
       "target_address": "0x02130704"
@@ -1081,7 +1081,7 @@
       "source": "0x0212f950",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_021306ec",
+      "symbol": "sMipCarryOffsets",
       "addend": 36,
       "target_module": "ov085",
       "target_address": "0x02130710"
@@ -1101,7 +1101,7 @@
       "source": "0x0212f958",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_021306cc",
+      "symbol": "sMipIdleState",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x021306cc"
@@ -1111,7 +1111,7 @@
       "source": "0x0212f95c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_02130074",
+      "symbol": "sStateIdleInitPmf",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x02130074"
@@ -1121,7 +1121,7 @@
       "source": "0x0212f960",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_02130044",
+      "symbol": "sStateIdleMainPmf",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x02130044"
@@ -1131,7 +1131,7 @@
       "source": "0x0212f964",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_0213066c",
+      "symbol": "sStartleState",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x0213066c"
@@ -1141,7 +1141,7 @@
       "source": "0x0212f968",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_02130084",
+      "symbol": "sStateStartleInitPmf",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x02130084"
@@ -1151,7 +1151,7 @@
       "source": "0x0212f96c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_02130094",
+      "symbol": "sStateStartleMainPmf",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x02130094"
@@ -1161,7 +1161,7 @@
       "source": "0x0212f970",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_0213067c",
+      "symbol": "sFleeState",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x0213067c"
@@ -1171,7 +1171,7 @@
       "source": "0x0212f974",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_021300b4",
+      "symbol": "sStateFleeInitPmf",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x021300b4"
@@ -1181,7 +1181,7 @@
       "source": "0x0212f978",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_0213003c",
+      "symbol": "sStateFleeMainPmf",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x0213003c"
@@ -1191,7 +1191,7 @@
       "source": "0x0212f97c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_0213069c",
+      "symbol": "sRestState",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x0213069c"
@@ -1201,7 +1201,7 @@
       "source": "0x0212f980",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_0213005c",
+      "symbol": "sStateRestInitPmf",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x0213005c"
@@ -1211,7 +1211,7 @@
       "source": "0x0212f984",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_02130064",
+      "symbol": "sStateRestMainPmf",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x02130064"
@@ -1221,7 +1221,7 @@
       "source": "0x0212f988",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_021306ac",
+      "symbol": "sCaughtState",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x021306ac"
@@ -1231,7 +1231,7 @@
       "source": "0x0212f98c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_0213007c",
+      "symbol": "sStateCaughtInitPmf",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x0213007c"
@@ -1241,7 +1241,7 @@
       "source": "0x0212f990",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_0213008c",
+      "symbol": "sStateCaughtMainPmf",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x0213008c"
@@ -1251,7 +1251,7 @@
       "source": "0x0212f994",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_021306bc",
+      "symbol": "sReleasedState",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x021306bc"
@@ -1261,7 +1261,7 @@
       "source": "0x0212f998",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_02130054",
+      "symbol": "sStateReleasedInitPmf",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x02130054"
@@ -1271,7 +1271,7 @@
       "source": "0x0212f99c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_0213009c",
+      "symbol": "sStateReleasedMainPmf",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x0213009c"
@@ -1281,7 +1281,7 @@
       "source": "0x0212f9a0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_021306dc",
+      "symbol": "sMipTalkState",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x021306dc"
@@ -1291,7 +1291,7 @@
       "source": "0x0212f9a4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_0213006c",
+      "symbol": "sMipStateTalkInitPmf",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x0213006c"
@@ -1301,7 +1301,7 @@
       "source": "0x0212f9a8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_0213004c",
+      "symbol": "sMipStateTalkMainPmf",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x0213004c"
@@ -1311,7 +1311,7 @@
       "source": "0x0212f9ac",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_0213068c",
+      "symbol": "sSaveTalkState",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x0213068c"
@@ -1321,7 +1321,7 @@
       "source": "0x0212f9b0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_021300ac",
+      "symbol": "sStateSaveTalkInitPmf",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x021300ac"
@@ -1331,7 +1331,7 @@
       "source": "0x0212f9b4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_021300a4",
+      "symbol": "sStateSaveTalkMainPmf",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x021300a4"
@@ -1341,7 +1341,7 @@
       "source": "0x0212f9b8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov085_021305ac",
+      "symbol": "sGlowingRabbitsFound",
       "addend": 0,
       "target_module": "ov085",
       "target_address": "0x021305ac"
@@ -1742,18 +1742,18 @@
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN14dExtAnmModel_c7SetAnimEP8BCA_Filei5Fix12IiEj' differs between the legacy file that used to hold func_ov085_0212aaa4 and the one that held func_ov085_0212b8dc; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'ApproachAngle' differs between the legacy file that used to hold func_ov085_0212a904 and the one that held func_ov085_0212b8dc; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN14dExtAnmModel_c7SetAnimEP8BCA_Filei5Fix12IiEj' differs between the legacy file that used to hold func_ov085_0212aaa4 and the one that held func_ov085_0212bc14; kept the first, the other is commented out for review",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov085_021305c0' differs between the legacy file that used to hold func_ov085_0212ad8c and the one that held func_ov085_0212bc14; kept the first, the other is commented out for review",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'gMipWaitAnimationFile' differs between the legacy file that used to hold func_ov085_0212ad8c and the one that held func_ov085_0212bc14; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'Vec3_HorzDist' differs between the legacy file that used to hold func_ov085_0212b8dc and the one that held func_ov085_0212bedc; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'Vec3_HorzAngle' differs between the legacy file that used to hold func_ov085_0212a904 and the one that held func_ov085_0212bedc; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'Matrix4x3_FromTranslation' differs between the legacy file that used to hold func_ov085_0212bcc8 and the one that held func_ov085_0212bedc; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN8dActor_c19DropShadowRadHeightER17dExtShadowModel_cR9Matrix4x35Fix12IiES5_j' differs between the legacy file that used to hold func_ov085_0212bcc8 and the one that held func_ov085_0212bedc; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_020a0e68' differs between the legacy file that used to hold func_ov085_0212bcc8 and the one that held func_ov085_0212bedc; kept the first, the other is commented out for review",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov085_021305c0' differs between the legacy file that used to hold func_ov085_0212ad8c and the one that held _ZN7daMip_c16CleanupResourcesEv; kept the first, the other is commented out for review",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'gMipWaitAnimationFile' differs between the legacy file that used to hold func_ov085_0212ad8c and the one that held _ZN7daMip_c16CleanupResourcesEv; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_020a0e68' differs between the legacy file that used to hold func_ov085_0212bcc8 and the one that held func_ov085_0212c150; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_0209f2f8' differs between the legacy file that used to hold _ZN7daMip_c6RenderEv and the one that held _ZN7daMip_c8BehaviorEv; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_02092120' differs between the legacy file that used to hold _ZN7daMip_c6RenderEv and the one that held _ZN7daMip_c8BehaviorEv; kept the first, the other is commented out for review",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov085_021305c0' differs between the legacy file that used to hold func_ov085_0212ad8c and the one that held _ZN7daMip_c8BehaviorEv; kept the first, the other is commented out for review",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov085_021306dc' differs between the legacy file that used to hold func_ov085_0212ac4c and the one that held _ZN7daMip_c8BehaviorEv; kept the first, the other is commented out for review",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'gMipWaitAnimationFile' differs between the legacy file that used to hold func_ov085_0212ad8c and the one that held _ZN7daMip_c8BehaviorEv; kept the first, the other is commented out for review",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'sMipTalkState' differs between the legacy file that used to hold func_ov085_0212ac4c and the one that held _ZN7daMip_c8BehaviorEv; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN8dActor_c13ClosestPlayerEv' differs between the legacy file that used to hold func_ov085_0212ac4c and the one that held _ZN7daMip_c8BehaviorEv; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN7Message11PrepareTalkEv' differs between the legacy file that used to hold func_ov085_0212ae08 and the one that held _ZN7daMip_c8BehaviorEv; kept the first, the other is commented out for review",
     "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'IsRabbitCaught' differs between the legacy file that used to hold func_ov085_0212ae08 and the one that held _ZN7daMip_c8BehaviorEv; kept the first, the other is commented out for review",

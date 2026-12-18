@@ -22,12 +22,12 @@
  * in that order; D1 tears them down in reverse. 0x398 + 0x34 = 0x3cc, and
  * 0x3cc..0x3dc is POD this TU writes:
  *
- *   0x3cc  mStateTable -- SetState writes &data_ov027_02113ce4[idx];
+ *   0x3cc  mStateTable -- SetState writes &sPgDfdrStates[idx];
  *                     CallStateInit / CallStateBehavior call through entry
  *                     [0] / [1] as this-call PMFs.
  *   0x3d0  mIsWalking -- InitStateTurn stores 0, InitStateWalk stores 1.
  *                     Nothing in this TU reads it.
- *   0x3d4  mDistanceLeft -- InitStateWalk loads data_ov027_02113a1c[mStepIndex];
+ *   0x3d4  mDistanceLeft -- InitStateWalk loads sPgDfdrPatrolSteps[mStepIndex];
  *                     StateWalk spends it against mHorzSpeed.
  *   0x3d8  mTimer -- InitStateTurn stores 0x14; StateTurn feeds DecIfAbove0_Byte.
  *   0x3d9  mStepIndex -- 0..8, wraps at 9; indexes the stride-0xc table.

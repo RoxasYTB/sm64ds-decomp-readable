@@ -174,49 +174,49 @@
   ],
   "data": [
     {
-      "symbol": "data_ov100_02148448",
+      "symbol": "sStateWaitSchoolGonePmf",
       "address": "0x02148448",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "pointer-to-member image of the wait until the school is gone state"
     },
     {
-      "symbol": "data_ov100_02148450",
+      "symbol": "sStateWaitForPlayerPmf",
       "address": "0x02148450",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "pointer-to-member image of the wait for the player state"
     },
     {
-      "symbol": "data_ov100_02148458",
+      "symbol": "sStateFleePmf",
       "address": "0x02148458",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "pointer-to-member image of the flee state"
     },
     {
-      "symbol": "data_ov100_02148460",
+      "symbol": "sStateWaitPlayerAwayPmf",
       "address": "0x02148460",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "pointer-to-member image of the wait until the player leaves state"
     },
     {
-      "symbol": "data_ov100_02148468",
+      "symbol": "sStateIdlePmf",
       "address": "0x02148468",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "pointer-to-member image of the idle state"
     },
     {
-      "symbol": "data_ov100_02148470",
+      "symbol": "sStateWanderPmf",
       "address": "0x02148470",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "pointer-to-member image of the wander state"
     },
     {
-      "symbol": "data_ov100_02148478",
+      "symbol": "sStateTurnAboutPmf",
       "address": "0x02148478",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -260,7 +260,7 @@
       "evidence": "animation file handle constructed with file ID 0x44b"
     },
     {
-      "symbol": "data_ov100_021489cc",
+      "symbol": "gFishWaitAnimationFile",
       "address": "0x021489cc",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -309,7 +309,7 @@
       "evidence": "compiler-generated destructor-registration node for the 0x449 animation handle"
     },
     {
-      "symbol": "data_ov100_02148a1c",
+      "symbol": "sFishStates",
       "address": "0x02148a1c",
       "size": "0x38",
       "binding": "STB_GLOBAL",
@@ -778,37 +778,37 @@
     },
     {
       "from": "@726",
-      "to": "data_ov100_02148450",
+      "to": "sStateWaitForPlayerPmf",
       "evidence": "Member-pointer constant for daFish_c::StateWaitForPlayer. The initializer relocation names that method, so this local keeps the configured image. Re-keyed from @770 to @768 when the RawVector3_16 block-copy wrapper gave way to a Vector3_16 copy-init of mPrevAngle (#821) (paired by section index, offset, size, type, binding and bytes). Re-keyed from @768 to @766 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @766 to @764 when the Mtx43 copy casts and raw-word matrix members became plain Matrix4x3 (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @764 to @766 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @765 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @765 to @759 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @759 to @757 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @757 to @763 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @763 to @726 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@727",
-      "to": "data_ov100_02148460",
+      "to": "sStateWaitPlayerAwayPmf",
       "evidence": "Member-pointer constant for daFish_c::StateWaitPlayerAway. The initializer relocation names that method, so this local keeps the configured image. Re-keyed from @771 to @769 when the RawVector3_16 block-copy wrapper gave way to a Vector3_16 copy-init of mPrevAngle (#821) (paired by section index, offset, size, type, binding and bytes). Re-keyed from @769 to @767 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @767 to @765 when the Mtx43 copy casts and raw-word matrix members became plain Matrix4x3 (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @765 to @767 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @766 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @766 to @760 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @760 to @758 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @758 to @764 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @764 to @727 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@729",
-      "to": "data_ov100_02148448",
+      "to": "sStateWaitSchoolGonePmf",
       "evidence": "Member-pointer constant for daFish_c::StateWaitSchoolGone. The initializer relocation names that method, so this local keeps the configured image. Re-keyed from @773 to @771 when the RawVector3_16 block-copy wrapper gave way to a Vector3_16 copy-init of mPrevAngle (#821) (paired by section index, offset, size, type, binding and bytes). Re-keyed from @771 to @769 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @769 to @767 when the Mtx43 copy casts and raw-word matrix members became plain Matrix4x3 (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @767 to @769 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @768 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @768 to @762 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @762 to @760 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @760 to @766 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @766 to @729 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@731",
-      "to": "data_ov100_02148468",
+      "to": "sStateIdlePmf",
       "evidence": "Member-pointer constant for daFish_c::StateIdle. The initializer relocation names that method, so this local keeps the configured image. Re-keyed from @775 to @773 when the RawVector3_16 block-copy wrapper gave way to a Vector3_16 copy-init of mPrevAngle (#821) (paired by section index, offset, size, type, binding and bytes). Re-keyed from @773 to @771 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @771 to @769 when the Mtx43 copy casts and raw-word matrix members became plain Matrix4x3 (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @769 to @771 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @770 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @770 to @764 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @764 to @762 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @762 to @768 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @768 to @731 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@733",
-      "to": "data_ov100_02148458",
+      "to": "sStateFleePmf",
       "evidence": "Member-pointer constant for daFish_c::StateFlee. The initializer relocation names that method, so this local keeps the configured image. Re-keyed from @777 to @775 when the RawVector3_16 block-copy wrapper gave way to a Vector3_16 copy-init of mPrevAngle (#821) (paired by section index, offset, size, type, binding and bytes). Re-keyed from @775 to @773 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @773 to @771 when the Mtx43 copy casts and raw-word matrix members became plain Matrix4x3 (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @771 to @773 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @772 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @772 to @766 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @766 to @764 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @764 to @770 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @770 to @733 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@735",
-      "to": "data_ov100_02148470",
+      "to": "sStateWanderPmf",
       "evidence": "Member-pointer constant for daFish_c::StateWander. The initializer relocation names that method, so this local keeps the configured image. Re-keyed from @779 to @777 when the RawVector3_16 block-copy wrapper gave way to a Vector3_16 copy-init of mPrevAngle (#821) (paired by section index, offset, size, type, binding and bytes). Re-keyed from @777 to @775 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @775 to @773 when the Mtx43 copy casts and raw-word matrix members became plain Matrix4x3 (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @773 to @775 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @774 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @774 to @768 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @768 to @766 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @766 to @772 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @772 to @735 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@737",
-      "to": "data_ov100_02148478",
+      "to": "sStateTurnAboutPmf",
       "evidence": "Member-pointer constant for daFish_c::StateTurnAbout. The initializer relocation names that method, so this local keeps the configured image. Re-keyed from @781 to @779 when the RawVector3_16 block-copy wrapper gave way to a Vector3_16 copy-init of mPrevAngle (#821) (paired by section index, offset, size, type, binding and bytes). Re-keyed from @779 to @777 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @777 to @775 when the Mtx43 copy casts and raw-word matrix members became plain Matrix4x3 (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @775 to @777 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed to @776 when #5609's Matrix4x3 union composed with main (each side's shift added, measured with tubuild verify). Re-keyed from @776 to @770 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @770 to @768 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @768 to @774 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @774 to @737 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ],
@@ -862,43 +862,43 @@
       "evidence": "compiler-local destructor-registration node is a configured initializer relocation destination at 0x02148a10"
     },
     {
-      "symbol": "data_ov100_02148450",
+      "symbol": "sStateWaitForPlayerPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits this member-pointer image local. The configured data symbol stays global."
     },
     {
-      "symbol": "data_ov100_02148460",
+      "symbol": "sStateWaitPlayerAwayPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits this member-pointer image local. The configured data symbol stays global."
     },
     {
-      "symbol": "data_ov100_02148448",
+      "symbol": "sStateWaitSchoolGonePmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits this member-pointer image local. The configured data symbol stays global."
     },
     {
-      "symbol": "data_ov100_02148468",
+      "symbol": "sStateIdlePmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits this member-pointer image local. The configured data symbol stays global."
     },
     {
-      "symbol": "data_ov100_02148458",
+      "symbol": "sStateFleePmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits this member-pointer image local. The configured data symbol stays global."
     },
     {
-      "symbol": "data_ov100_02148470",
+      "symbol": "sStateWanderPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits this member-pointer image local. The configured data symbol stays global."
     },
     {
-      "symbol": "data_ov100_02148478",
+      "symbol": "sStateTurnAboutPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "mwcc emits this member-pointer image local. The configured data symbol stays global."
@@ -1140,7 +1140,7 @@
       "source": "0x02147d44",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov100_021489cc",
+      "symbol": "gFishWaitAnimationFile",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x021489cc"
@@ -1180,7 +1180,7 @@
       "source": "0x02147d5c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov100_02148a1c",
+      "symbol": "sFishStates",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x02148a1c"
@@ -1190,7 +1190,7 @@
       "source": "0x02147d60",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov100_02148450",
+      "symbol": "sStateWaitForPlayerPmf",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x02148450"
@@ -1200,7 +1200,7 @@
       "source": "0x02147d64",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov100_02148460",
+      "symbol": "sStateWaitPlayerAwayPmf",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x02148460"
@@ -1210,7 +1210,7 @@
       "source": "0x02147d68",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov100_02148448",
+      "symbol": "sStateWaitSchoolGonePmf",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x02148448"
@@ -1220,7 +1220,7 @@
       "source": "0x02147d6c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov100_02148468",
+      "symbol": "sStateIdlePmf",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x02148468"
@@ -1230,7 +1230,7 @@
       "source": "0x02147d70",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov100_02148458",
+      "symbol": "sStateFleePmf",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x02148458"
@@ -1240,7 +1240,7 @@
       "source": "0x02147d74",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov100_02148470",
+      "symbol": "sStateWanderPmf",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x02148470"
@@ -1250,7 +1250,7 @@
       "source": "0x02147d78",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov100_02148478",
+      "symbol": "sStateTurnAboutPmf",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x02148478"
@@ -1388,14 +1388,14 @@
   ],
   "rodata": [
     {
-      "symbol": "data_ov100_021473a4",
+      "symbol": "sFishModelFiles",
       "address": "0x021473a4",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "model handles indexed by mModelIndex"
     },
     {
-      "symbol": "data_ov100_021473b0",
+      "symbol": "sFishSwimAnimationFiles",
       "address": "0x021473b0",
       "size": "0xc",
       "binding": "STB_GLOBAL",

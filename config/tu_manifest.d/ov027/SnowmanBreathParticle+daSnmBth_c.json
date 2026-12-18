@@ -197,7 +197,7 @@
       "evidence": "Compiler-generated destructor registration node, the original initializer argument at 0x02112fc0."
     },
     {
-      "symbol": "data_ov027_02113d10",
+      "symbol": "sSnowmanBreathOrigin",
       "address": "0x02113d10",
       "size": "0xc",
       "binding": "STB_GLOBAL",
@@ -560,7 +560,7 @@
       "source": "0x02112fb0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov027_02113d10",
+      "symbol": "sSnowmanBreathOrigin",
       "addend": 0,
       "target_module": "ov027",
       "target_address": "0x02113d10"

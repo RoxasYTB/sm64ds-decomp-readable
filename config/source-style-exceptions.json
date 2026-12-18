@@ -186,7 +186,7 @@
       "evidence": "df88a655 Behavior RouletteBoard_Update((C*)(c+0x530c)); recovered local RouletteSliderView; notes/experiments/scene-physics3955-review.md; full106/106 ROM proof at005807df4f and independent prepared-object verification."
     },
     {
-      "path": "src/minigames/unit020cd744.cpp",
+      "path": "src/minigames/d_mg_trmp_lines.cpp",
       "rule": "raw-offset",
       "match": "(dExtAnmTexSRT_c*)(self+0x194",
       "count": 1,
@@ -194,7 +194,7 @@
       "evidence": "df88a655 TrmpItem_UpdateMatrix handspelled dExtAnmTexSRT_c::Update at c+0x194; notes/experiments/scene-physics3955-review.md; full106/106 ROM proof at005807df4f and independent prepared-object verification."
     },
     {
-      "path": "src/minigames/unit020cd744.cpp",
+      "path": "src/minigames/d_mg_trmp_lines.cpp",
       "rule": "raw-offset",
       "match": "(dExtAnmTexSRT_c*)(item+0x194",
       "count": 1,

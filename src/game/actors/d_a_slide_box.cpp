@@ -25,7 +25,7 @@
  *
  * deslop leftovers:
  * - Behavior: UpdateContinuous() is WRONG-DEST. Both sites must call
- *   the veneer at arm9 0x020383fc, not _ZN10dBgCh_Actr16UpdateContinuousEv.
+ *   the veneer, not _ZN10dBgCh_Actr16UpdateContinuousEv.
  * - Behavior: mShip->mAngle.x/.y/.z each reloads mShip and grows the
  *   function 0x2dc to 0x2e0. One pointer, then the three halfwords.
  * - Behavior: keeping the pre-clear slide speed for the rolling-sound

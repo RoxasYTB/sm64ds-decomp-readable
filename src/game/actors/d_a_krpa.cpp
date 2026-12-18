@@ -13,10 +13,6 @@
  * One TU, 25 functions. It began as the old one-function files
  * concatenated in reverse ROM order.
  *
- * _ZTS8daKrpa_c 0x02123334. _ZTI8daKrpa_c 0x02123340.
- * _ZTV8daKrpa_c 0x02123370. The inline destructor in the header is the key
- * function: D1 at 0x02121118, D0 at 0x02121160, no D2.
- *
  * DO NOT "TIDY" THESE -- each one is load-bearing:
  *   mwcc emits one .text section per ordinary definition in reverse source
  *   order; the inline destructor group comes out retail D1 then D0, no D2.
@@ -51,18 +47,10 @@ enum d_a_krpa_AssetId { ASSET_KERONPA_BMD = 0x0351 };
 
 extern int gWaterHeight;
 
-/* `return new daKrpa_c()` emits 0x50, calling the inherited
- * fBase_c::operator new (`_ZN7fBase_cnwEm`). Historical aliases:
- * daKrpa_c_Spawn and FlameChomp_Spawn. */
 daKrpa_c *daKrpa_c_classInit() {
     return new daKrpa_c();
 }
 
-/* Reconstructed source-style names: SM64DS proves the daKrpa_c RTTI identity,
- * KERONPA registry ID, descriptor/factory relationship, and object shape;
- * later EAD lineage supplies the spelling prior. Exact original SM64DS
- * spellings are not preserved. Historical aliases: daKrpa_c_Spawn and
- * daKrpa_c_SpawnInfo. The descriptor is at ov070:0x0212334c. */
 extern "C" SpawnInfo<daKrpa_c> g_profile_KERONPA = {
     daKrpa_c_classInit, 0x010e, 0x0081, 0x00000003, 0x00000000, 0x0002d000, 0x01000000, 0x00ed8000};
 void daKrpaFrameController::SetFrames(const u32 *frames, u32 count, u32 mode) {
@@ -139,9 +127,9 @@ int daKrpa_c::CleanupResources() {
     gKeronpaModelFile.Release();
     return 1;
 }
-extern daKrpaState data_ov070_021236ac[];
+extern daKrpaState sKrpaStates[];
 void daKrpa_c::ChangeState(int state) {
-    this->mStateMethods = &data_ov070_021236ac[state];
+    this->mStateMethods = &sKrpaStates[state];
     this->EnterState();
 }
 void daKrpa_c::EnterState() {
@@ -152,22 +140,18 @@ void daKrpa_c::ExecuteState() {
     daKrpaStateMethod *method = &this->mStateMethods->behavior;
     (this->**method)();
 }
-/* Keronpa's two baked animations, split where the original data objects were.
- * The BCA_File templates at 0x021234c4/0x021234dc point into these tables;
- * the scale/translation values are 20.12 and the rotations are 1/16-degree
- * angle units. */
-extern const s16 data_ov070_02122594[2] = {
+extern const s16 sKrpaIdleRotationKeys[2] = {
     0,
     0,
 };
 
-extern const s32 data_ov070_02122598[1] = {
+extern const s32 sKrpaSpitTranslationKeys[1] = {
     0x0000,
 };
 
 /* Idle: two bones, scale keyed every frame on both, vertical translation on
  * the first bone. */
-extern const BCA_BoneTrack data_ov070_0212259c[2] = {
+extern const BCA_BoneTrack sKrpaIdleBoneTracks[2] = {
     {{{0, 1, 0}, {0, 1, 0}, {0, 1, 0}},
      {{0, 0, 0}, {0, 0, 0}, {0, 0, 0}},
      {{0, 0, 0}, {0, 1, 1}, {0, 0, 0}}},
@@ -177,7 +161,7 @@ extern const BCA_BoneTrack data_ov070_0212259c[2] = {
 };
 
 /* Spit: two bones, scale on both, pitch on the first. */
-extern const BCA_BoneTrack data_ov070_021225e4[2] = {
+extern const BCA_BoneTrack sKrpaSpitBoneTracks[2] = {
     {{{0, 1, 0}, {0, 1, 0}, {0, 1, 0}},
      {{0, 1, 0}, {0, 0, 70}, {0, 0, 70}},
      {{0, 0, 0}, {0, 0, 0}, {0, 0, 0}}},
@@ -186,7 +170,7 @@ extern const BCA_BoneTrack data_ov070_021225e4[2] = {
      {{0, 0, 0}, {0, 0, 0}, {0, 0, 0}}},
 };
 
-extern const s16 data_ov070_0212262c[72] = {
+extern const s16 sKrpaSpitRotationKeys[72] = {
     2,    6,    12,  20,  28,   35,   42,   47,   49,   48,   43,   32,   18,   0,    -19,
     -39,  -59,  -78, -96, -112, -126, -138, -148, -156, -162, -164, -163, -159, -151, -139,
     -123, -103, -78, 147, 226,  260,  245,  231,  217,  204,  191,  178,  166,  154,  143,
@@ -194,7 +178,7 @@ extern const s16 data_ov070_0212262c[72] = {
     21,   17,   13,  10,  8,    5,    3,    2,    1,    0,    0,    0,
 };
 
-extern const s32 data_ov070_021226bc[272] = {
+extern const s32 sKrpaScaleTranslationKeys[272] = {
     0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000,
     0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000,
     0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000,
@@ -224,27 +208,27 @@ extern const s32 data_ov070_021226bc[272] = {
 };
 
 /* The ROM templates UpdateFileOffsets rebases on load. */
-BCA_File data_ov070_021234c4 = {
+BCA_File sKrpaIdleAnimation = {
     {2, 0},
     100,
     0,
     {0, 0, 0},
-    (s32 *)(data_ov070_021226bc + 71),
-    (s16 *)data_ov070_02122594,
-    (s32 *)(data_ov070_021226bc + 171),
-    (BCA_BoneTrack *)data_ov070_0212259c,
+    (s32 *)(sKrpaScaleTranslationKeys + 71),
+    (s16 *)sKrpaIdleRotationKeys,
+    (s32 *)(sKrpaScaleTranslationKeys + 171),
+    (BCA_BoneTrack *)sKrpaIdleBoneTracks,
 };
-BCA_File data_ov070_021234dc = {
+BCA_File sKrpaSpitAnimation = {
     {2, 0},
     70,
     0,
     {0, 0, 0},
-    (s32 *)data_ov070_021226bc,
-    (s16 *)data_ov070_0212262c,
-    (s32 *)data_ov070_02122598,
-    (BCA_BoneTrack *)data_ov070_021225e4,
+    (s32 *)sKrpaScaleTranslationKeys,
+    (s16 *)sKrpaSpitRotationKeys,
+    (s32 *)sKrpaSpitTranslationKeys,
+    (BCA_BoneTrack *)sKrpaSpitBoneTracks,
 };
-extern const u32 data_ov070_021222e8[] = {
+extern const u32 sKrpaSpitScaleCurve[] = {
     0x1007, 0x100b, 0x1012, 0x101e, 0x1036, 0x105d, 0x1098, 0x10eb, 0x115c, 0x11ee, 0x1379, 0x1638,
     0x1948, 0x1bc6, 0x1ccd, 0x1c7c, 0x1bc4, 0x1af7, 0x1b5b, 0x1bc9, 0x1c3b, 0x1cad, 0x1d1a, 0x1d7b,
     0x1dcc, 0x1e08, 0x1e29, 0x1e2b, 0x1e07, 0x1dba, 0x1d3d, 0x1c8b, 0x1ba0, 0x118e, 0x800,  0x804,
@@ -252,7 +236,7 @@ extern const u32 data_ov070_021222e8[] = {
     0xa8f,  0xade,  0xb2f,  0xb81,  0xbd3,  0xc26,  0xc79,  0xccb,  0xd1c,  0xd6b,  0xdb8,  0xe03,
     0xe4a,  0xe8e,  0xece,  0xf09,  0xf3f,  0xf70,  0xf9a,  0xfbf,  0xfdc,  0xff2,  0x1000,
 };
-extern const u32 data_ov070_02122404[] = {
+extern const u32 sKrpaIdleScaleCurve[] = {
     0x1001, 0x1003, 0x1006, 0x100b, 0x1011, 0x1018, 0x1021, 0x102a, 0x1035, 0x1040, 0x104c, 0x1059,
     0x1067, 0x1076, 0x1085, 0x1094, 0x10a5, 0x10b6, 0x10c7, 0x10d8, 0x10ea, 0x10fc, 0x110e, 0x1121,
     0x1133, 0x1146, 0x1158, 0x116a, 0x117c, 0x118e, 0x11a0, 0x11b1, 0x11c2, 0x11d2, 0x11e2, 0x11f1,
@@ -265,8 +249,8 @@ extern const u32 data_ov070_02122404[] = {
 };
 
 int daKrpa_c::EnterIdle() {
-    this->mAnmModel.SetAnim(&data_ov070_021234c4, 0, 0x1000, 0);
-    this->mFrameController.SetFrames(data_ov070_02122404, 0x64, 1);
+    this->mAnmModel.SetAnim(&sKrpaIdleAnimation, 0, 0x1000, 0);
+    this->mFrameController.SetFrames(sKrpaIdleScaleCurve, 0x64, 1);
     this->mStateTimer = 115;
     this->mStateIndex = 0;
     return 1;
@@ -292,8 +276,8 @@ int daKrpa_c::ExecuteIdle() {
     return 1;
 }
 int daKrpa_c::EnterSpit() {
-    this->mAnmModel.SetAnim(&data_ov070_021234dc, 0x40000000, 0x1000, 0);
-    this->mFrameController.SetFrames(data_ov070_021222e8, 0x47, 0);
+    this->mAnmModel.SetAnim(&sKrpaSpitAnimation, 0x40000000, 0x1000, 0);
+    this->mFrameController.SetFrames(sKrpaSpitScaleCurve, 0x47, 0);
     this->mStateIndex = 1;
     return 1;
 }
@@ -354,7 +338,7 @@ int daKrpa_c::EnterKnockedAway() {
     this->mScale.y = 0x1000;
     this->mScale.z = 0x1000;
     this->mStateTimer = 45;
-    this->mAnmModel.SetAnim(&data_ov070_021234c4, 0, 0x1000, 0);
+    this->mAnmModel.SetAnim(&sKrpaIdleAnimation, 0, 0x1000, 0);
     Particle::System::NewSimple(kPtclKnockAwayA, this->mPos.x, this->mPos.y, this->mPos.z);
     Particle::System::NewSimple(kPtclKnockAwayB, this->mPos.x, this->mPos.y, this->mPos.z);
     this->mStateIndex = 3;
@@ -450,7 +434,7 @@ int daKrpa_c::OnYoshiTryEat() {
  * destructor registration, then the eight {init,behavior} state-method
  * records copied in ascending table slot. */
 ModelFile gKeronpaModelFile(ASSET_KERONPA_BMD);
-daKrpaState data_ov070_021236ac[4] = {
+daKrpaState sKrpaStates[4] = {
     {(daKrpaStateMethod)&daKrpa_c::EnterIdle, (daKrpaStateMethod)&daKrpa_c::ExecuteIdle},
     {(daKrpaStateMethod)&daKrpa_c::EnterSpit, (daKrpaStateMethod)&daKrpa_c::ExecuteSpit},
     {(daKrpaStateMethod)&daKrpa_c::EnterEaten, (daKrpaStateMethod)&daKrpa_c::ExecuteEaten},

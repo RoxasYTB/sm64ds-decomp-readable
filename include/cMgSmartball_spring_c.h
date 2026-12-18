@@ -1,20 +1,4 @@
-/* class cMgSmartball_spring_c, real ROM name confirmed by
- * tools/rtti_extract.py (build/rtti.json). Own vtable ov006:0x0213ecfc,
- * RTTI ov006:0x0213ec64 (_ZTI21cMgSmartball_spring_c),
- * _ZTS21cMgSmartball_spring_c ov006:0x0213ee50.
- * One of eleven direct children of cMgSmartball_object_c -- see that header
- * for the family's shape (a root, three slots, no virtual destructor).
- *
- * SIZE 0x48, NOT FROM dScMgSmartball_c::SpawnObjects.c LIKE EVERY OTHER SIBLING.
- * spring's allocation site is inside dScMgSmartball_c::InitResources
- * (ov006 0x02118b70), which had no matched source when this class was
- * recovered. The literal was read straight off the ROM:
- * `MOV r0, #0x48` immediately before `BL _Znwm` at 0x02119098, with the
- * constructor called at 0x021190c0. The base's data ends at 0x31, so this
- * class adds a flag byte in the base's tail padding (0x31) and five s32
- * fields from 0x34.
- *
- * FIELD EVIDENCE is SaveSnapshot alone; Update never touches offsets past
+/* FIELD EVIDENCE is SaveSnapshot alone; Update never touches offsets past
  * the base, and RestoreInitial's own zero pass touches only mSoundHandle (see
  * below) -- read exhaustively, it says nothing about the other four.
  *

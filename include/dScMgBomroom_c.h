@@ -23,8 +23,7 @@ struct dScMgBomroom_Bomb {
     s32 unk_18;     /* +0x18 */
     s32 prevX;      /* +0x1c -- position before this frame's move */
     s32 prevY;      /* +0x20 */
-    s32 sound;      /* +0x24 -- sound handle; func_02012468 takes it back
-                       and returns it each frame */
+    s32 sound;
     s32 dragSound;  /* +0x28 -- sound 0x1e5 handle while the bomb is dragged */
     u16 angle;      /* +0x2c -- 0..0xffff, sine-table index >> 4 */
     u16 counter;    /* +0x2e -- frame counter, see Bomb_Animate */
@@ -68,8 +67,7 @@ struct dScMgBomroom_c : dScMgBase_c {
     virtual void StartRound(int arg);               /* slot 18 */
 
     /* scene helpers -- the PMF targets of the seven sinit state tables
-       (data_ov006_02141660/680/6c0/6e0/708/730 and the raw {fptr,adj} pairs at
-       sBomroomRoundEndTable) plus the per-frame and round bookkeeping they call. */
+ plus the per-frame and round bookkeeping they call. */
     void DrawRoundOver();
     void SetRoundOver();
     void UpdateBg2Lift();

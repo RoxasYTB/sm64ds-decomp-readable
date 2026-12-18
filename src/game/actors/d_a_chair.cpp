@@ -1,12 +1,5 @@
 //cpp
-/* BBH haunted chair (CHAIR 326), ov020 .text 0x02112938..0x021134e4.
- * State0 arms off the Mad Piano within 300 units. State1 rattles, then
- * tips (State3) or hops (State2). State2 launches at the player and
- * breaks on the ground or a wrong-facing wall. State3 rocks one tilt
- * angle toward its target.
- *
- * InitResources is the key function, so this TU emits the vtable (RTTI
- * _ZTS 0x021149d8, _ZTV 0x02114a14); both destructor variants are
+/* InitResources is the key function, so this TU emits the vtable; both destructor variants are
  * inline. common.h comes before daChair_c.h so the shadow-matrix copy
  * stays twelve words.
  */
@@ -14,14 +7,13 @@
 // - The extern "C" block holds the arm9 helpers that have no shared header
 //   (Vec3_Sub, VEC_Add, AngleDiff,
 //   Matrix4x3_FromRotationZXYExt).
-// - The ROM calls dBgCh_Actr_UpdateContinuous_Veneer (0x020383fc), not
 //   UpdateContinuous. func_0201267c is Sound.h's bank-3 player, one past
 //   Sound::PlayBank3.
 // - The wall normal goes through the CopyNormalTo reference pun. Vec3 POD
 //   twins (player copy, diff, normal, hurt pos): a Vector3 local emits its
 //   destructor call. Copying player->mPos.x field by field changes State2's
 //   size.
-// - g_profile_CHAIR is not in this TU. data_ov020_02114af0 is the model
+// - g_profile_CHAIR is not in this TU. gChairModelFile is the model
 //   handle.
 
 /* Runtime asset handles resolved through the overlay 0 file table. */
@@ -45,7 +37,7 @@ enum daChair_c_AssetId { ASSET_CHAIR_BMD = 0x02d0 };
 
 /* The chair model's shared file, defined at the end of this file so the
  * constructor does not enter .text. Init loads it, Cleanup releases it. */
-extern ModelFile data_ov020_02114af0;
+extern ModelFile gChairModelFile;
 
 /* Actor IDs from the ROM's actor table. */
 enum ChairActorId {
@@ -72,7 +64,7 @@ daChair_c *daChair_c_classInit(void) {
 }
 
 s32 daChair_c::InitResources() {
-    BMD_File *file = dExtSimpleModel_c::LoadFile(data_ov020_02114af0);
+    BMD_File *file = dExtSimpleModel_c::LoadFile(gChairModelFile);
     mModel.SetFile(file, 1, -1);
     mShadowModel.InitCylinder();
     mWithMeshClsn.Init(this, 0x32000, 0x64000, 0, 0);
@@ -117,7 +109,7 @@ s32 daChair_c::Render() {
 }
 
 s32 daChair_c::CleanupResources() {
-    data_ov020_02114af0.Release();
+    gChairModelFile.Release();
     return 1;
 }
 
@@ -372,7 +364,7 @@ void daChair_c::State3() {
     }
 }
 
-ModelFile data_ov020_02114af0(ASSET_CHAIR_BMD);
+ModelFile gChairModelFile(ASSET_CHAIR_BMD);
 
 extern "C" SpawnInfo<daChair_c> g_profile_CHAIR = {
     daChair_c_classInit, 326, 326, 0x00000002, 0x00064000, 0x00064000, 0x01000000, 0x01000000};

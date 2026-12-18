@@ -1,37 +1,5 @@
 //cpp
 /* daOnms_c -- the rolling crush box (profile ONIMASU), ov092.
- *
- * defer_codegen off emits this file in source order, which is the ROM order.
- * The out-of-line destructor is the key function (D1 then D0).
- * The factory daOnms_c_classInit
- * (0x02132018..0x02132074, historical alias ToxBox_Spawn) now appends after
- * InitResources, at the end of source order: fBase_c::operator new(size_t)
- * forwards `return new daOnms_c();` to the same _ZN7fBase_cnwEm allocator the
- * loose factory called by hand, and daOnms_c has no user-declared
- * constructor, so the inherited dBgActor_c ctor plus the vtable store plus
- * the member subobjects in field order (dBgCh_Actr, dCcAcPos_c, PathPtr)
- * come from the implicit default constructor with zero mangled calls.
- * func_ov092_02131578 is the wait state, a daOnms_c member: the .data
- * member-pointer record at 0x02132280 reaches it by address, so the free
- * spelling cannot supply that descriptor.
- *
- * deslop leftovers:
- * - StateBounce: `return 0` for the tested zero, size 0x1a0 -> 0x1a8.
- *   Building the landing dust without the dead tmp copy, size 0x1a0 -> 0x190.
- * - StateKnocked: o->mPos.x/.y/.z instead of int *p = &o->mPos.x, size
- *   0x200 -> 0x1f8. Hoisting &floor->surface.clps.w0, 13 words (size stayed
- *   0x200); each call adds 4. mWithMeshClsn.mRadius = 0x78000 instead of
- *   SetRadius (the +0x18 store), size 0x200 -> 0x1fc. UpdateContinuous() relocates to
- *   _ZN10dBgCh_Actr16UpdateContinuousEv; the ROM calls the veneer at
- *   0x020383fc (size stayed 0x200).
- * - CheckPlayerHit: `if (actorID != 0xbf) return`, size 0xd8 -> 0xcc.
- *   0xbf is PLAYER. The flag form stays.
- * - StateLand: Sound::Play(3, id, pos) instead of func_02012694, size
- *   0x74 -> 0x78. That wrapper is Sound::Play(3, id, pos).
- * - func_ov092_02131a88: UpdateClsnPosAndRot(), size 0x64 -> 0xc. The
- *   body is that function written out; the ROM does not call it.
- * - InitResources: a direct beforeClsnCallback store is size 0x278 -> 0x274;
- *   the ROM calls dBgW::SetBeforeClsnCallback.
  */
 
 /* Runtime asset handles resolved through the overlay 0 file table. */
@@ -94,7 +62,7 @@ struct daOnms_cStateEntry { daOnms_cState state; };
 /* BMD (dExtSimpleModel_c::LoadFile) and KCL (dBgW_Kc::LoadFile). Cleanup releases both. */
 extern ModelFile gOnimasuModelFile;
 extern ClsnFile gOnimasuCollisionFile;
-extern daOnms_cStateEntry data_ov092_02132568[9];
+extern daOnms_cStateEntry sOnmsStates[9];
 
 /* Sound::Play(3, id, pos). The overlay calls this wrapper, not Sound::Play. */
 void func_02012694(unsigned int id, const Vector3 *v);
@@ -103,28 +71,28 @@ extern "C" void hold_d_a_onms(dBgW_KcMbg *self, KCL_File *file, const Matrix4x3 
                               short angY, void *clps);
 /* Stores beforeClsnCallback: p[6] = value, the word at dBgW + 0x18. */
 /* CLPS block ("CLPS" magic) handed to SetFile. One entry; the 0xFF tail stays unclaimed. */
-char data_ov092_02132220[16] = {
+char sOnimasuClpsBlock[16] = {
     0x43, 0x4c, 0x50, 0x53, 0x08, 0x00, 0x01, 0x00, 0xc4, 0x0f, 0x00, 0x01, 0xff, 0x00, 0x00, 0x00,
 };
 
 /* Direction scripts, indexed by param1 & 3. A path (kind 3) ignores them.
    Each run ends at -1, which NextMove wraps back to the first word. */
-s32 data_ov092_02132350[35] = {
+s32 sMoveSequence1[35] = {
     2, 0, 2, 0, 5, 0, 5, 0, 5, 0, 1, 4, 0, 4, 0, 4, 0,  3,
     0, 3, 0, 4, 0, 3, 0, 3, 0, 1, 2, 0, 2, 0, 5, 0, -1,
 };
-s32 data_ov092_021323dc[36] = {
+s32 sMoveSequence2[36] = {
     2, 0, 2, 0, 2, 0, 2, 0, 2, 0, 1, 3, 0, 3, 0, 3, 0, 3,
     0, 3, 0, 5, 0, 1, 4, 0, 4, 0, 3, 0, 1, 2, 0, 5, 0, -1,
 };
-s32 data_ov092_0213246c[52] = {
+s32 sMoveSequence0[52] = {
     2, 0, 2, 0, 4, 0, 4, 0, 3, 0, 3, 0, 4, 0, 4, 0, 3, 0, 1, 2, 0, 2, 0, 2, 0, 1,
     3, 0, 3, 0, 5, 0, 5, 0, 2, 0, 2, 0, 5, 0, 5, 0, 3, 0, 3, 0, 3, 0, 1, 2, 0, -1,
 };
-s32 *data_ov092_02132294[3] = {
-    data_ov092_0213246c,
-    data_ov092_02132350,
-    data_ov092_021323dc,
+s32 *sMoveSequences[3] = {
+    sMoveSequence0,
+    sMoveSequence1,
+    sMoveSequence2,
 };
 extern union Matrix4x3 gScratchMtx;
 
@@ -317,7 +285,7 @@ void daOnms_c::NextMove()
 }
 
 /* State 1: sit still, take the next move after 0x14 frames, watch for a hit. */
-void daOnms_c::func_ov092_02131578()
+void daOnms_c::StateSitStill()
 {
     mTumbling = 0;
     if (mStateTimer == 20)
@@ -338,7 +306,7 @@ void daOnms_c::StateLand()
         func_02012694(0x46, CamPos(this));
     }
     mPos.y = mRestPos.y + 0x3000;
-    func_ov092_02131578();
+    StateSitStill();
 }
 
 void daOnms_c::StateRollPosX()
@@ -480,7 +448,7 @@ void daOnms_c::CheckPlayerHit()
 
 /* Copy the model matrix over the collider and put the actor position in
    the translation row (words 9..11), then Transform. */
-void daOnms_c::func_ov092_02131a88() {
+void daOnms_c::SyncColliderToModel() {
     mClsnMat = mModel.mat4x3;
     mClsnMat.t.x = mPos.x;
     mClsnMat.t.y = mPos.y;
@@ -525,14 +493,14 @@ int daOnms_c::Behavior()
     mRollDone = 0;
 
     s32 oldState = mMoveDir;
-    (this->*data_ov092_02132568[oldState].state)();
+    (this->*sOnmsStates[oldState].state)();
     mStateTimer++;
     if (oldState != mMoveDir)
         mStateTimer = 0;
 
     UpdateModelMtx();
     if (IsClsnInRange(0, 0) != 0)
-        func_ov092_02131a88();
+        SyncColliderToModel();
 
     if (mRollDone == 1) {
         if (mAngle.x != 0 || mAngle.y != 0 || mAngle.z != 0) {
@@ -566,7 +534,7 @@ int daOnms_c::InitResources()
 
     mMoveKind = param1 & 3;
     if (mMoveKind != kMoveAlongPath) {
-        mMoveSeq = data_ov092_02132294[mMoveKind];
+        mMoveSeq = sMoveSequences[mMoveKind];
         mMoveSeqIndex = 0;
         mMoveDir = *mMoveSeq;
     } else {
@@ -587,11 +555,11 @@ int daOnms_c::InitResources()
     mModel.mat4x3 = gScratchMtx;
     mBaseMtx = mModel.mat4x3;
 
-    func_ov092_02131a88();
+    SyncColliderToModel();
 
     f = dBgW_Kc::LoadFile(gOnimasuCollisionFile);
     mMeshCollider.SetFile((KCL_File *)f, mClsnMat, 0x1000, mAngle.y,
-                          *(CLPS_Block *)(&data_ov092_02132220));
+                          *(CLPS_Block *)(&sOnimasuClpsBlock));
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
 
     mOrientBits = ((mAngle.x >> 0xe) & 3);
@@ -620,9 +588,9 @@ daOnms_c *daOnms_c_classInit() {
  * its descriptor needs the cast; the emitted pair is still {addr, 0}. */
 ModelFile gOnimasuModelFile(ASSET_ONIMASU_BMD);
 ClsnFile gOnimasuCollisionFile(ASSET_ONIMASU_KCL);
-daOnms_cStateEntry data_ov092_02132568[9] = {
+daOnms_cStateEntry sOnmsStates[9] = {
     &daOnms_c::StateLand,
-    &daOnms_c::func_ov092_02131578,
+    &daOnms_c::StateSitStill,
     &daOnms_c::StateRollPosZ,
     &daOnms_c::StateRollNegZ,
     &daOnms_c::StateRollNegX,

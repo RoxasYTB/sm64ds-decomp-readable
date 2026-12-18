@@ -2,33 +2,21 @@
 /* daBtfly_c -- butterfly (actor 0x150) on ov100. Kind 0 is the spawner:
  * State4 releases three more of actor 0x150, and kind 1 turns into a 1-Up
  * (actor 0x114) in State6. Behavior dispatches State0..State7 through
- * data_ov100_02148628, a pointer-to-member table.
+ * sBtflyStates, a pointer-to-member table.
  *
  * `#pragma defer_codegen off` is load-bearing: it emits .text in source
  * order, so this file is ROM-ascending: D1, D0, State7..State0, CleanupResources,
- * OnPendingDestroy, Render, Behavior, InitResources, classInit
- * (0x02140d80..0x02141f04). Do not reorder the functions without the pragma.
+ * OnPendingDestroy, Render, Behavior, InitResources, classInit. Do not reorder the functions without the pragma.
  *
  * One ~daBtfly_c() emits D1 and D0 together. A second hand-mangled D0 beside
  * it is the mwccarm ICE (ELFgen.c:483).
  *
- * daBtfly_c_classInit (0x02141ea4..0x02141f04, historical alias
- * Butterfly_Spawn) appends after InitResources, at the end of source order:
- * the pragma above never toggles back on, so it stays in effect for this
- * new function too. fBase_c::operator new(size_t) forwards
- * `return new daBtfly_c();` to the same _ZN7fBase_cnwEm(1012) allocator the
- * loose factory called by hand, and daBtfly_c has no user-declared
- * constructor, so the inherited dActor_c ctor plus the vtable store plus the
- * six member subobjects in field order (dExtAnmModel_c, dExtSimpleModel_c, dExtShadowModel_c x2,
- * dBgCh_Actr, dCcAcPos_c) come from the implicit default constructor with
- * zero mangled calls.
- *
  * deslop leftovers:
  * - State7 mFlutterPhase is a u16: the adds step it as one (ldrh/strh).
  *   The phase load is ldrsh plus a zero-extend shift, so the read goes
- *   through an s16 local (ldrh of the field is 8 bytes shorter) (#821 r82).
+ *   through an s16 local (ldrh of the field is 8 bytes shorter).
  * - State7 UpdateContinuous(): WRONG-DEST. ROM calls
- *   dBgCh_Actr_UpdateContinuous_Veneer (0x020383fc).
+ *   dBgCh_Actr_UpdateContinuous_Veneer.
  * - State7 dBgCh_Actr_IsOnCeiling is mClsnFlags & 0x10. No method; IsOnGround is
  *   mFlags & 0x10.
  * - State0: building the angle triple before reading param1 differs by
@@ -71,9 +59,9 @@ extern "C" {
  * BCA, the still-model BMD, and the animated-model BMD. Cleanup Release. */
 extern ModelFile gOneUpMushroomModelFile;
 extern AnimFile gButterflyFlyAnimationFile;
-extern ModelFile data_ov100_02148668;
+extern ModelFile gIronBallModelFile;
 extern ModelFile gButterflyModelFile;
-extern ButterflyState data_ov100_02148628[];
+extern ButterflyState sBtflyStates[];
 
 }
 s16 Vec3_VertAngle(const Vector3 *v1, const Vector3 *v0);
@@ -367,7 +355,7 @@ int daBtfly_c::CleanupResources()
     gButterflyModelFile.Release();
     gButterflyFlyAnimationFile.Release();
     gOneUpMushroomModelFile.Release();
-    data_ov100_02148668.Release();
+    gIronBallModelFile.Release();
     return 1;
 }
 
@@ -388,7 +376,7 @@ int daBtfly_c::Render()
 
 int daBtfly_c::Behavior()
 {
-    (this->*data_ov100_02148628[mState])();
+    (this->*sBtflyStates[mState])();
 
     if (mKind != 0) {
         int spd = mScale;
@@ -433,7 +421,7 @@ int daBtfly_c::InitResources()
 {
     dExtSimpleModel_c::LoadFile(gOneUpMushroomModelFile);
     dExtFrameCtrl_c::LoadFile(gButterflyFlyAnimationFile);
-    dExtSimpleModel_c::LoadFile(data_ov100_02148668);
+    dExtSimpleModel_c::LoadFile(gIronBallModelFile);
     BMD_File *bmd = dExtSimpleModel_c::LoadFile(gButterflyModelFile);
 
     if (mAnmModel.SetFile(bmd, 1, 1) == 0)
@@ -441,7 +429,7 @@ int daBtfly_c::InitResources()
     mAnmModel.SetAnim((BCA_File *)gButterflyFlyAnimationFile.filePtr, 0, 0x1000, 0);
     if (mShadowModel1.InitCylinder() == 0)
         return 0;
-    if (mModel.SetFile((BMD_File *)data_ov100_02148668.filePtr, 1, 1) == 0)
+    if (mModel.SetFile((BMD_File *)gIronBallModelFile.filePtr, 1, 1) == 0)
         return 0;
     if (mShadowModel2.InitCylinder() == 0)
         return 0;
@@ -499,7 +487,7 @@ extern "C" SpawnInfo<daBtfly_c> g_profile_BUTTERFLY = {
 ModelFile gButterflyModelFile(ASSET_BUTTERFLY_BMD);
 AnimFile gButterflyFlyAnimationFile(ASSET_BUTTERFLY_FLY_BCA);
 
-ButterflyState data_ov100_02148628[8] = {
+ButterflyState sBtflyStates[8] = {
     &daBtfly_c::State0,
     &daBtfly_c::State1,
     &daBtfly_c::State2,

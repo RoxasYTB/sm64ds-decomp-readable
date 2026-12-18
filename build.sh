@@ -62,11 +62,13 @@ matching|check|mod|shift)
     restore_placeholders() { git diff --quiet -- src/data/arm9 || git checkout -- src/data/arm9; }
     restore_placeholders
     trap restore_placeholders EXIT
-    "$(dirname "${WINE}")/wineserver" -p60 2>/dev/null || true
+    # 9>&-: slot.sh holds its machine-wide lock on fd 9; a persistent wineserver that inherits it
+    # keeps the lock long after this build ends and blocks every other queued job (18/12).
+    "$(dirname "${WINE}")/wineserver" -p60 9>&- 2>/dev/null || true
     # Boot the prefix's services now, with no pipe attached. Otherwise the first
     # compiles start them, they inherit that compile's stdout pipe and keep it open,
     # and the build waits forever on a compile that has already exited.
-    "${WINE}" cmd /c exit </dev/null >/dev/null 2>&1 || true
+    "${WINE}" cmd /c exit </dev/null >/dev/null 2>&1 9>&- || true
     t0=$(date +%s)
     if [[ "${target}" == mod || "${target}" == shift ]]; then
         kinds=""; pad=(); prepared=0

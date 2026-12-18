@@ -2,19 +2,6 @@
 /* daStar_c / daStarBase_c -- the Power Star, the silver star, and the marker
  * that spawns one.
  *
- * ROM evidence: _ZTS8daStar_c at ov002:0x0210aa00, _ZTI8daStar_c at
- * 0x0210aa24, base word _ZTI12dEnemyBase_c at 0x021081c0.
- * _ZTS12daStarBase_c at 0x0210aa30, _ZTI12daStarBase_c at 0x0210aa18,
- * base word _ZTI8dActor_c at 0x0208e390. The run is 0x020e6c40..0x020ebe5c.
- *
- * daStar_c's out-of-line destructor is the key function. Under
- * `#pragma defer_codegen off` it emits D1 at 0x020e6c40 and D0 at
- * 0x020e6c90, then a D2 the cartridge does not keep. daStarBase_c's
- * destructor is inline; the odr-use at the end of this file emits D1 at
- * 0x020e6cf4 then D0 at 0x020e6d34. That odr-use is not in the ROM.
- * defer_codegen stays on for the rest, so those bodies are written in
- * reverse source order and come out in ROM order. Do not reorder.
- *
  * READABILITY PASS (byte-neutral): daStar_c's fields, State, Kind and flag
  * bits are named in daStar_c.h and daStarBase_c.h (layout unchanged, sizeof
  * 0x4c4 and 0x1dc asserted); the handlers read through members, dCamera_c,
@@ -33,7 +20,7 @@
  *   local u16 pointer; a plain mBits.answer store loses the address
  *   rematerialization.
  * - Render keeps its gotos, and mStateTimer keeps its (u16) casts.
- * - func_ov002_020e8244 stays a free function; its first parameter is the
+ * - ComputeStarCenter stays a free function; its first parameter is the
  *   output vector, not the star.
  * - Still unnamed: the dActor_c word at +0xc8 and the halfword at
  *   data_02082714 + 0x56, which lands mid-word in an untyped arm9 table.
@@ -42,15 +29,23 @@
  * Methods are named for what their bodies do (and, for the State handlers and the
  * launch/arc/land sequence, the N64 star_spawn behaviour); the two whose job is
  * unclear keep their address.
- *
  */
 
 #include "Particle__System.h"
 #include "ParticleIds.h"
 
-/* Runtime asset handles resolved through the overlay 0 file table. */
+/* Runtime asset handles. IDs below 0x8000 index overlay 0's file table;
+   0x8000 + n is file n of ARCHIVE/arc0.narc. */
 enum daStar_c_AssetId {
-    ASSET_STAR_BASE_BMD = 0x04a0
+    ASSET_STAR_BASE_BMD = 0x04a0,
+    ASSET_OBJ_STAR_BMD = 0x8015,
+    ASSET_OBJ_STAR_GET_BCA = 0x8016,
+    ASSET_OBJ_STAR_KARA_BMD = 0x8017,
+    ASSET_OBJ_STAR_OPEN_BCA = 0x8018,
+    ASSET_OBJ_STAR_SILVER_BMD = 0x8019,
+    ASSET_OBJ_STAR_SWIM_GET_BCA = 0x801a,
+    ASSET_OBJ_STAR_WAIT_BCA = 0x801b,
+    ASSET_STAR_BOX_BMD = 0x801c
 };
 
 #include "daStar_c.h"
@@ -81,11 +76,11 @@ enum daStar_c_AssetId {
 #include "nitro/fx/fx_trig.h"
 #include "KuppaScript.h"
 
-/* A state handler: data_ov002_021109d8 holds one pointer-to-member per
+/* A state handler: sPowerStarStates holds one pointer-to-member per
    daStar_c::State. */
 typedef void (daStar_c::*StateHandler)();
 
-extern AnimFile data_ov002_02110944;
+extern AnimFile gPowerStarGetAnimationFile;
 
 /* Actor IDs this file spawns or searches for. */
 enum {
@@ -111,7 +106,7 @@ extern "C" void FUN_0202a130(void);
 
 extern void UnloadSilverStarAndNumber(void);
 extern "C" {
-extern AnimFile data_ov002_02110934;
+extern AnimFile gPowerStarOpenAnimationFile;
 extern unsigned int gNextActorUpdateMask;
 extern ModelFile gSilverNumberModelFile;
 extern signed char gNumStageStars[];
@@ -178,18 +173,18 @@ extern signed char gNumStageStars[];
 
 extern "C" int NumVsStarsObtained(void);
 extern "C" {
-extern ModelFile data_ov002_0211092c;
-extern ModelFile data_ov002_0211093c;
-extern AnimFile data_ov002_02110924;
-extern AnimFile data_ov002_02110964;
+extern ModelFile gStarBoxModelFile;
+extern ModelFile gStarBaseModelFile;
+extern AnimFile gPowerStarSwimGetAnimationFile;
+extern AnimFile gPowerStarWaitAnimationFile;
 extern ModelFile gNumberModelFile;
 extern int data_ov002_0210aa0c[3];
-extern StateHandler data_ov002_021109d8[];
+extern StateHandler sPowerStarStates[];
 extern u8 gCurrentStarId;
 extern s32 data_0209cef0;
 extern s32 gLevelMinY;
 extern ModelFile gPowerStarModelFile;
-extern ModelFile data_ov002_02110954;
+extern ModelFile gSilverStarModelFile;
 extern ModelFile gTransparentStarModelFile;
 }
 
@@ -230,48 +225,31 @@ daStar_c::~daStar_c()
 
 #pragma defer_codegen on
 
-/* The four actor-profile factories. They end the object (ov002
- * 0x020ebe5c..0x020ebf8c, directly after daStar_c::InitResources), so under
+/* The four actor-profile factories. They end the object, so under
  * defer_codegen they are defined first, in reverse ROM order. */
 
-/* Reconstructed source-style name: SM64DS proves daStar_c through RTTI,
- * allocation size, vtable identity, and the STAR registry profile;
- * later EAD lineage supplies classInit. Exact original spelling is not
- * preserved. Historical alias: PowerStar_Spawn.
- *
- * `new` alone reproduces the body: the fBase_c::operator new(1220) call, the
+/* `new` alone reproduces the body: the fBase_c::operator new(1220) call, the
  * dEnemyBase_c C2, the vptr store and the member constructors (dCcAcPos_c,
  * dBgCh_Actr, two dExtAnmModel_c, dExtShadowModel_c). */
 daStar_c *daStar_c_classInit_STAR() {
     return new daStar_c();
 }
 
-/* Reconstructed source-style name: SM64DS proves daStar_c through RTTI,
- * allocation size, vtable identity, and the SILVER_STAR registry profile;
- * later EAD lineage supplies classInit. Exact original spelling is not
- * preserved. Historical alias: SilverStar_Spawn.
- *
- * `new` alone reproduces the body: the fBase_c::operator new(1220) call, the
+/* `new` alone reproduces the body: the fBase_c::operator new(1220) call, the
  * dEnemyBase_c C2, the vptr store and the member constructors (dCcAcPos_c,
  * dBgCh_Actr, two dExtAnmModel_c, dExtShadowModel_c). */
 daStar_c *daStar_c_classInit_SILVER_STAR() {
     return new daStar_c();
 }
 
-/* Reconstructed source-style name: SM64DS proves daStarBase_c through RTTI,
- * allocation size, vtable identity, and the STARBASE registry profile;
- * later EAD lineage supplies classInit. Exact original spelling is not
- * preserved. Historical alias: StarMarker_Spawn.
- *
- * `new` alone reproduces the body: the fBase_c::operator new(476) call, the
+/* `new` alone reproduces the body: the fBase_c::operator new(476) call, the
  * dActor_c C2, the vptr store and the member constructors (dCcAcPos_c,
  * dExtSimpleModel_c, dExtShadowModel_c). */
 daStarBase_c *daStarBase_c_classInit() {
     return new daStarBase_c();
 }
 
-/* StarCamera_Spawn -- the factory the STAR_CAMERA actor profile registers
- * (ov002 0x020ebe5c..0x020ebe8c). It allocates 0xd4 bytes, exactly
+/* StarCamera_Spawn -- the factory the STAR_CAMERA actor profile registers. It allocates 0xd4 bytes, exactly
  * sizeof(dActor_c), runs dActor_c's constructor on the allocation and hands
  * it back: the surviving vptr is dActor_c's. No most-derived vptr is
  * installed and the ROM keeps no identifying RTTI record for it, so this is
@@ -324,10 +302,10 @@ s32 daStar_c::InitResources()
     mSoundObj6State = 0xff;
     mInitPos = mPos;
     mMusicTimer = 0;
-    dExtFrameCtrl_c::LoadFile(data_ov002_02110944);
-    dExtFrameCtrl_c::LoadFile(data_ov002_02110924);
-    dExtFrameCtrl_c::LoadFile(data_ov002_02110964);
-    dExtFrameCtrl_c::LoadFile(data_ov002_02110934);
+    dExtFrameCtrl_c::LoadFile(gPowerStarGetAnimationFile);
+    dExtFrameCtrl_c::LoadFile(gPowerStarSwimGetAnimationFile);
+    dExtFrameCtrl_c::LoadFile(gPowerStarWaitAnimationFile);
+    dExtFrameCtrl_c::LoadFile(gPowerStarOpenAnimationFile);
 
     b = (actorID == ACTOR_STAR);
     if (b != 0) {
@@ -336,8 +314,8 @@ s32 daStar_c::InitResources()
             ret = 0;
     } else {
         LoadSilverStarAndNumber();
-        if (mAnmModel1.SetFile((BMD_File *)data_ov002_02110954.filePtr, 1, 1) == 0 ||
-            mAnmModel2.SetFile((BMD_File *)data_ov002_02110954.filePtr, 1, 1) == 0)
+        if (mAnmModel1.SetFile((BMD_File *)gSilverStarModelFile.filePtr, 1, 1) == 0 ||
+            mAnmModel2.SetFile((BMD_File *)gSilverStarModelFile.filePtr, 1, 1) == 0)
             ret = 0;
     }
 
@@ -367,8 +345,8 @@ s32 daStar_c::InitResources()
         mMarkerType = 1;
     }
 
-    mAnmModel1.SetAnim((BCA_File *)data_ov002_02110964.filePtr, 0x40000000, 0x1000, 0);
-    mAnmModel2.SetAnim((BCA_File *)data_ov002_02110964.filePtr, 0x40000000, 0x1000, 0);
+    mAnmModel1.SetAnim((BCA_File *)gPowerStarWaitAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+    mAnmModel2.SetAnim((BCA_File *)gPowerStarWaitAnimationFile.filePtr, 0x40000000, 0x1000, 0);
     if (mShadowModel.InitCylinder() == 0)
         return 0;
 
@@ -541,7 +519,7 @@ int daStarBase_c::InitResources()
         if (sp != 0) {
             ((daStar_c *)sp)->mBits.switchStar = 1;
         }
-        mModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov002_0211093c), 1, 0x18);
+        mModel.SetFile(dExtSimpleModel_c::LoadFile(gStarBaseModelFile), 1, 0x18);
         return 0;
     }
 
@@ -571,11 +549,11 @@ int daStarBase_c::InitResources()
 
     if (mState != 0) {
         dExtSimpleModel_c::LoadFile(gNumberModelFile);
-        if (mModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov002_0211092c), 1, 0x19) == 0) {
+        if (mModel.SetFile(dExtSimpleModel_c::LoadFile(gStarBoxModelFile), 1, 0x19) == 0) {
             return 0;
         }
     } else {
-        if (mModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov002_0211093c), 1, 0x18) == 0) {
+        if (mModel.SetFile(dExtSimpleModel_c::LoadFile(gStarBaseModelFile), 1, 0x18) == 0) {
             return 0;
         }
     }
@@ -612,7 +590,7 @@ int daStarBase_c::InitResources()
 /* Per-frame update. Looks once for an ice block, clears the cached centre, and
  * while a Yoshi has the star in its mouth only rebuilds the matrices.
  * Otherwise it steps the camera cutscene (StepCameraCutscene), runs the
- * handler for mState from data_ov002_021109d8, moves with UpdatePos, rebuilds
+ * handler for mState from sPowerStarStates, moves with UpdatePos, rebuilds
  * the model matrix and refreshes the touch volume (not while an ice block
  * holds the star). */
 int daStar_c::Behavior()
@@ -646,7 +624,7 @@ int daStar_c::Behavior()
 
     mEatingPlayer = 0;
     StepCameraCutscene();
-    (this->*data_ov002_021109d8[mState])();
+    (this->*sPowerStarStates[mState])();
     UpdatePos(0);
     UpdateModelMatrix();
     mdCc_c.Clear();
@@ -784,10 +762,10 @@ int daStar_c::CleanupResources()
         UntrackStar(mMarkerSlot);
         UnloadSilverStarAndNumber();
     }
-    data_ov002_02110944.Release();
-    data_ov002_02110924.Release();
-    data_ov002_02110964.Release();
-    data_ov002_02110934.Release();
+    gPowerStarGetAnimationFile.Release();
+    gPowerStarSwimGetAnimationFile.Release();
+    gPowerStarWaitAnimationFile.Release();
+    gPowerStarOpenAnimationFile.Release();
     return 1;
 }
 
@@ -796,10 +774,10 @@ int daStar_c::CleanupResources()
 int daStarBase_c::CleanupResources()
 {
     if (mState != 0) {
-        data_ov002_0211092c.Release();
+        gStarBoxModelFile.Release();
         gNumberModelFile.Release();
     } else {
-        data_ov002_0211093c.Release();
+        gStarBaseModelFile.Release();
     }
     return 1;
 }
@@ -816,7 +794,6 @@ void daStarBase_c::OnPendingDestroy()
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 67 -- StateLaunch, 0x020ea9d0, size 0x1bc */
 /* -------------------------------------------------------------------------- */
 /* STATE_LAUNCH: starts the pop-out. A star with a non-zero id first looks for
  * its marker and destroys itself without one. It then starts the cutscene
@@ -887,7 +864,6 @@ void daStar_c::StateLaunch() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 66 -- StateRise, 0x020ea90c, size 0xc4 */
 /* -------------------------------------------------------------------------- */
 /* STATE_RISE: once the vertical speed has reached -32.0 or lower it looks for its
  * marker. With no marker, or one directly below, it becomes STATE_LAND with an
@@ -922,7 +898,6 @@ void daStar_c::StateRise() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 65 -- StateFlyToMarker, 0x020ea824, size 0xe8 */
 /* -------------------------------------------------------------------------- */
 /* STATE_FLY_TO_MARKER: without a marker the star destroys itself. Once the
  * marker is closer than one frame of horizontal travel (mHorzSpeed) it snaps
@@ -952,7 +927,6 @@ void daStar_c::StateFlyToMarker() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 64 -- StateLand, 0x020ea7ac, size 0x78 */
 /* -------------------------------------------------------------------------- */
 /* STATE_LAND: while it is falling at 24.0 per frame or faster the motion
  * is zeroed and the touch volume is enabled. When gravity is zero it becomes
@@ -975,7 +949,6 @@ void daStar_c::StateLand() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 63 -- StateIdle, 0x020ea420, size 0x38c */
 /* -------------------------------------------------------------------------- */
 /* STATE_IDLE: the star waits to be collected. Kind 6 is the star that appears
  * and disappears. While it is enabled (five VS stars taken, or its switch on
@@ -1096,16 +1069,14 @@ void daStar_c::StateIdle() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 62 -- StateTouched, 0x020ea410, size 0x10 */
 /* -------------------------------------------------------------------------- */
 /* STATE_TOUCHED: hands mPlayer to Collect. */
-/* StateTouched @ 0x20ea410 (ov002) -- veneer: ldr r1,[r0,#0x438]; b Collect. */
+/* StateTouched -- veneer: ldr r1,[r0,#0x438]; b Collect. */
 void daStar_c::StateTouched() {
     Collect(mPlayer);
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 61 -- PickCollectSoundID, 0x020ea3a4, size 0x6c */
 /* -------------------------------------------------------------------------- */
 /* Picks the sound id for the collection sound object into mSoundObjSoundID and
  * returns it: for the silver star gNumStageStars[player number] + 0x19, in a VS
@@ -1123,7 +1094,6 @@ int daStar_c::PickCollectSoundID() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 60 -- StateCollectBegin, 0x020ea100, size 0x2a4 */
 /* -------------------------------------------------------------------------- */
 /* STATE_COLLECT_BEGIN: the player has touched the star. PickTalkState
  * gives the talk state and daPly_c::Unk_020c9e5c asks whether the player is in
@@ -1157,7 +1127,7 @@ void daStar_c::StateCollectBegin() {
 
         {
             Vector3 *src = &mPlayer->mPos;
-            /* Kept (#821 r83): mPos = mHomePos, or storing through cache, moves
+            /* Kept: mPos = mHomePos, or storing through cache, moves
                the bytes. */
             Vector3 *cache = &mHomePos;
             mHomePos.x = src->x;
@@ -1185,9 +1155,9 @@ void daStar_c::StateCollectBegin() {
         StopMotion();
 
         if (common->mIsUnderwater != 0) {
-            mAnmModel1.SetAnim((BCA_File *)data_ov002_02110924.filePtr, 0x40000000, 0x1000, 0);
+            mAnmModel1.SetAnim((BCA_File *)gPowerStarSwimGetAnimationFile.filePtr, 0x40000000, 0x1000, 0);
         } else {
-            mAnmModel1.SetAnim((BCA_File *)data_ov002_02110944.filePtr, 0x40000000, 0x1000, 0);
+            mAnmModel1.SetAnim((BCA_File *)gPowerStarGetAnimationFile.filePtr, 0x40000000, 0x1000, 0);
         }
 
         {
@@ -1225,7 +1195,6 @@ void daStar_c::StateCollectBegin() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 59 -- StateCollectHold, 0x020ea06c, size 0x94 */
 /* -------------------------------------------------------------------------- */
 /* STATE_COLLECT_HOLD: copies the player's position and facing, starts the pose
  * animation and becomes STATE_COLLECT_TALK. */
@@ -1247,15 +1216,14 @@ void daStar_c::StateCollectHold() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 58 -- StateCollectTalk, 0x020e9d18, size 0x354 */
 /* -------------------------------------------------------------------------- */
 /* STATE_COLLECT_TALK: the pose animation plays while the star follows the
  * player (kind 9 keeps adjusting the music volume for 0x78 frames). In a VS
  * match and for the silver star it counts mSeqTimer once the animation has
  * finished. At frame 1 (silver star outside VS, player's star count 4) or
  * frame 5 it gives out VS stars, spawns the score popup at the centre
- * (func_ov002_020e8244) and finishes the collection. For the Power Star
- * outside VS, star id 0, kind 9 and the levels func_ov002_020e9630 accepts
+ * (ComputeStarCenter) and finishes the collection. For the Power Star
+ * outside VS, star id 0, kind 9 and the levels IsCollectTalkLevel accepts
  * read the answer to the message into mBits.answer (sound 0x57 for answer 1,
  * 0x5c for 2) and, once daPly_c::Unk_020c9e5c no longer reports the player in
  * that no-control state, move to STATE_SAVE_MESSAGE. Other stars only keep
@@ -1285,7 +1253,7 @@ void daStar_c::StateCollectTalk() {
     if (mAnmModel1.Finished() != 0) {
         mSeqTimer++;
     } else {
-        func_ov002_020e7eb4();
+        EmptyCollectTalkStep();
     }
     r2v = gGameMode == 1;
     if (r2v != false || (b2 = (actorID == ACTOR_SILVER_STAR)) != 0) {
@@ -1302,7 +1270,7 @@ void daStar_c::StateCollectTalk() {
             int idx = mPlayer->mPlayerNo;
             if (gNumStageStars[idx] == 4) {
                 GiveVsStars(idx, 1);
-                Vector3 t1 = this->func_ov002_020e8244();
+                Vector3 t1 = this->ComputeStarCenter();
                 SpawnNumber(t1, 5, st, 0, mPlayer);
                 FinishCollection();
             }
@@ -1311,15 +1279,15 @@ void daStar_c::StateCollectTalk() {
             if (!(gNumStageStars[idx2] == 5 && r2v == false)) {
                 if (r2v == false)
                     GiveVsStars(idx2, 1);
-                Vector3 t2 = this->func_ov002_020e8244();
+                Vector3 t2 = this->ComputeStarCenter();
                 SpawnNumber(t2, gNumStageStars[mPlayer->mPlayerNo], st, 0, mPlayer);
                 FinishCollection();
             }
         }
     } else {
-        /* Kept (#821 r94): the ROM places the save prompt once, after the kind-9
+        /* Kept: the ROM places the save prompt once, after the kind-9
          * test, and the star-id test jumps back into it. `else if (kind 9 ||
-         * id 0 || func_ov002_020e9630())` passing `mKind == KIND_9 ? 0x11 : 1`
+         * id 0 || IsCollectTalkLevel())` passing `mKind == KIND_9 ? 0x11 : 1`
          * is 0x340 against 0x354; the prompt as an inline helper called from
          * two early-return ifs is 0x42c (mwcc does not merge the copies). */
         if (mKind == KIND_9) {
@@ -1351,7 +1319,7 @@ LA:
         SpawnCollectEffects();
         return;
         }
-        if (mStarID == 0 || func_ov002_020e9630() != 0) {
+        if (mStarID == 0 || IsCollectTalkLevel() != 0) {
             st2 = 1;
             goto LA;
         }
@@ -1363,7 +1331,6 @@ LA:
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 57 -- StateSaveMessage, 0x020e9af4, size 0x224 */
 /* -------------------------------------------------------------------------- */
 /* STATE_SAVE_MESSAGE: walks the save prompt one mTalkStep at a time. Step 2
  * waits for the talk to end (answer 1 shows saving message 0x295 and goes to
@@ -1422,7 +1389,6 @@ void daStar_c::StateSaveMessage() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 56 -- StateBounce, 0x020e99e8, size 0x10c */
 /* -------------------------------------------------------------------------- */
 /* STATE_BOUNCE: the star hops about on the ground. Checks the bounds, moves
  * against the mesh collider, reflects off walls, handles water, and bounces at
@@ -1456,7 +1422,6 @@ void daStar_c::StateBounce() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 55 -- StateWaitMarker, 0x020e9840, size 0x1a8 */
 /* -------------------------------------------------------------------------- */
 /* STATE_WAIT_MARKER: the star sits hidden until its marker says so. With no
  * marker it looks for one. Once it is this star's turn
@@ -1507,7 +1472,6 @@ void daStar_c::StateWaitMarker() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 54 -- StatePlayAndEnd, 0x020e9804, size 0x3c */
 /* -------------------------------------------------------------------------- */
 /* STATE_PLAY_AND_END: plays the animation with its effects, then destroys the
  * star. */
@@ -1520,7 +1484,6 @@ void daStar_c::StatePlayAndEnd() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 53 -- StateSpinAndEnd, 0x020e96a0, size 0x164 */
 /* -------------------------------------------------------------------------- */
 /* STATE_SPIN_AND_END: the silver star taken on a shell. Spins by 0x800 per
  * frame. For 30 frames it hovers 260.0 above the player; at frame 30 it awards
@@ -1538,7 +1501,7 @@ void daStar_c::StateSpinAndEnd() {
     if (t >= 0x1e) {
         if (t == 0x1e) {
             GiveVsStars(mPlayer->mPlayerNo, 1);
-            Vector3 center = this->func_ov002_020e8244();
+            Vector3 center = this->ComputeStarCenter();
             p = (char *)mPlayer;
             SpawnNumber(center, gNumStageStars[mPlayer->mPlayerNo], 1, 0, (dActor_c *)p);
             UntrackStar(mMarkerSlot);
@@ -1563,11 +1526,10 @@ void daStar_c::StateSpinAndEnd() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 52 -- func_ov002_020e9630, 0x020e9630, size 0x70 */
 /* -------------------------------------------------------------------------- */
 /* True on levels 0xf-0x14 and 0x1d, where a collected Power Star starts a
  * talk. */
-int daStar_c::func_ov002_020e9630() {
+int daStar_c::IsCollectTalkLevel() {
     int lv = SublevelToLevel(gCurrentSublevel);
     if (lv == 0xf || lv == 0x10 || lv == 0x11 || lv == 0x12 ||
         lv == 0x13 || lv == 0x14 || lv == 0x1d)
@@ -1576,7 +1538,6 @@ int daStar_c::func_ov002_020e9630() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 51 -- FindMarker, 0x020e9590, size 0xa0 */
 /* -------------------------------------------------------------------------- */
 /* Finds a marker for the star when it has none: the first STAR_MARKER with the
  * same star id that is in state 0 (or, for a star placed by a marker, in a
@@ -1605,7 +1566,6 @@ void daStar_c::FindMarker() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 50 -- AimArcTo, 0x020e947c, size 0x114 */
 /* -------------------------------------------------------------------------- */
 /* Aims a hop at *p: derives mVertAccel and mSpeed.y from the height
  * difference to p and the arc value n, spreads the horizontal distance over 50
@@ -1644,7 +1604,6 @@ void daStar_c::AimArcTo(Vector3 *p, int n) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 49 -- StopMotion, 0x020e9464, size 0x18 */
 /* -------------------------------------------------------------------------- */
 /* Stops the star: vertical speed, gravity, terminal speed and horizontal speed
  * all zero. */
@@ -1656,7 +1615,6 @@ void daStar_c::StopMotion() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 48 -- SetDefaultGravity, 0x020e9448, size 0x1c */
 /* -------------------------------------------------------------------------- */
 /* Default gravity: -1.375 per frame squared, terminal speed -32.0. */
 void daStar_c::SetDefaultGravity() {
@@ -1665,7 +1623,6 @@ void daStar_c::SetDefaultGravity() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 47 -- CheckPickup, 0x020e930c, size 0x13c */
 /* -------------------------------------------------------------------------- */
 /* The pickup test. Reads the touch volume's toucher; hit bit 0x400000 needs a
  * player that is not in a no-control state, event bit 0x1e clear, and
@@ -1710,13 +1667,12 @@ void daStar_c::CheckPickup() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 46 -- Collect, 0x020e8ef0, size 0x41c */
 /* -------------------------------------------------------------------------- */
 /* Collects the star for player. Unlinks the marker and moves to
  * STATE_TOUCHED. A silver star taken on a shell goes to STATE_SPIN_AND_END.
  * Otherwise the player is put in the no-control state for the talk state
  * PickTalkState gives (with message 0x186 for star id 0 or 0x187 for the
- * levels func_ov002_020e9630 accepts), and a Power Star outside VS records the
+ * levels IsCollectTalkLevel accepts), and a Power Star outside VS records the
  * collection (event bits 0x1e and 0x1d, CollectStarInCurLevel, the coin
  * record). The star plays sound 0x2d, enters STATE_COLLECT_BEGIN with the
  * cutscene bits set, and a Power Star with a non-zero talk state heals the
@@ -1761,7 +1717,7 @@ int daStar_c::Collect(daPly_c *player) {
                 sb = player->SetNoControlState(r4, 0x186, 0);
                 Message::PrepareTalk();
                 r5 = 1;
-            } else if (func_ov002_020e9630() != 0) {
+            } else if (IsCollectTalkLevel() != 0) {
                 sb = player->SetNoControlState(r4, 0x187, 0);
                 Message::PrepareTalk();
                 r5 = 1;
@@ -1844,19 +1800,11 @@ s32 daStar_c::OnYoshiTryEat() {
     return 4;
 }
 
-/* daStar_c::OnTurnIntoEgg -- vtable slot 19, verified against ov002 relocs.txt:
- * _ZTV8daStar_c (0x0210ab3c) + 0x4c -> 0x020e8edc, exactly this placeholder's
- * former address (former name func_ov002_020e8edc). The ROM body is a
- * tail-call veneer (`ldr ip, [pc]; bx ip`) to CollectByEgg, passing
- * `this`/`player` straight through unchanged.
- * Matched byte-for-byte with mwccarm 2004/b56 (ov002).
- */
 void daStar_c::OnTurnIntoEgg(daPly_c &player) {
     return CollectByEgg(&player);
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 43 -- CollectByEgg, 0x020e8e80, size 0x5c */
 /* -------------------------------------------------------------------------- */
 /* A Yoshi egg took the star (OnTurnIntoEgg): unlinks the marker, stops the
  * motion, clears the hidden flag and collects the star for player. */
@@ -1872,7 +1820,6 @@ void daStar_c::CollectByEgg(daPly_c *player) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 42 -- MaybeAddStarMarker, 0x020e8dd8, size 0xa8 */
 /* -------------------------------------------------------------------------- */
 /* Adds the star's map marker unless the level hides it: sublevel 5 hides star
  * id 5, and sublevel 0x16 shows star id 4 only once gCurrentEntranceId is 4. Marker
@@ -1943,7 +1890,6 @@ void daStar_c::AddStarMarker()
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 40 -- CheckBounds, 0x020e8c34, size 0x6c */
 /* -------------------------------------------------------------------------- */
 /* Bounds test: a star more than 80000.0 from the origin on X or Z, higher than
  * 80000.0, or below mMinPosY goes to ReturnToHome. */
@@ -1971,7 +1917,6 @@ void daStar_c::CheckBounds() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 39 -- ReturnToHome, 0x020e8abc, size 0x178 */
 /* -------------------------------------------------------------------------- */
 /* Out of bounds or on a bad floor: puts the star back. Without a marker it
  * destroys itself. A marker-placed star (home state 9) returns to its home
@@ -2024,7 +1969,6 @@ void daStar_c::ReturnToHome() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 38 -- OnBounceLand, 0x020e88a8, size 0x214 */
 /* -------------------------------------------------------------------------- */
 /* The bounce hit the ground. Clears the no-pickup flag, plays sound 3/0x55 and
  * sets the next bounce (14.0 up in water, 23.0 on land, 12.0 forward). On
@@ -2090,7 +2034,6 @@ void daStar_c::OnBounceLand() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 37 -- UpdateWater, 0x020e86ec, size 0x1bc */
 /* -------------------------------------------------------------------------- */
 /* Water handling for the bounce; mBits.water is a WaterState. On first contact
  * it stops the collider watching for water and probes the surface with a
@@ -2146,7 +2089,6 @@ void daStar_c::UpdateWater() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 36 -- FinishCollection, 0x020e8618, size 0xd4 */
 /* -------------------------------------------------------------------------- */
 /* End of a collection, once the pose animation has finished: stops the sound
  * object, hides the star, gives up the map marker, destroys it (VS match) or
@@ -2171,7 +2113,6 @@ void daStar_c::FinishCollection() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 35 -- UpdateModelMatrix, 0x020e84ec, size 0x12c */
 /* -------------------------------------------------------------------------- */
 /* Builds the model matrix for this frame. Kind 8 sits at its position. A
  * matrix pointer in the unnamed dActor_c word at +0xc8 is copied as it is.
@@ -2208,7 +2149,6 @@ void daStar_c::UpdateModelMatrix() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 34 -- DrawShadow, 0x020e8398, size 0x154 */
 /* -------------------------------------------------------------------------- */
 /* Draws the star's shadow on the ground below it. Skipped while hidden,
  * flagged hidden or no-spin. The radius is 100.0 (160.0 for the Power Star)
@@ -2254,14 +2194,13 @@ void daStar_c::DrawShadow() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 33 -- func_ov002_020e8244, 0x020e8244, size 0x154 */
 /* -------------------------------------------------------------------------- */
 /* The star's centre, written to *out. Cached in mCenter (Behavior zeroes
  * the cache each frame). Otherwise it multiplies the first bone's matrix with
  * a translation and Y rotation of the star, scales the result about the star's
  * position (<< 3) and raises Y by 13 times a word of the bone data at +0xc. */
 
-Vector3 daStar_c::func_ov002_020e8244() {
+Vector3 daStar_c::ComputeStarCenter() {
     Vector3 result;
     Vector3 *out = &result;
     daStar_c *b = this;
@@ -2297,7 +2236,6 @@ Vector3 daStar_c::func_ov002_020e8244() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 32 -- UpdateTrailEffect, 0x020e81e0, size 0x64 */
 /* -------------------------------------------------------------------------- */
 /* Keeps trail effect 0x113 (mParticle[0]) 13.0 above the star. */
 void daStar_c::UpdateTrailEffect() {
@@ -2310,7 +2248,6 @@ void daStar_c::UpdateTrailEffect() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 31 -- SpawnCollectEffects, 0x020e8098, size 0x148 */
 /* -------------------------------------------------------------------------- */
 /* Collection effects: while the animation runs, effects 0x115 and 0x116
  * (mParticle[0], [1]) at the centre, raised 50.0 (except in
@@ -2320,7 +2257,7 @@ void daStar_c::SpawnCollectEffects() {
     Vector3 vc;
     if (mAnmModel1.Finished())
         return;
-    Vector3 v = this->func_ov002_020e8244();
+    Vector3 v = this->ComputeStarCenter();
     vc.x = v.x;
     vc.y = v.y;
     vc.z = v.z;
@@ -2336,7 +2273,6 @@ void daStar_c::SpawnCollectEffects() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 30 -- SpawnPoseEffects, 0x020e7fcc, size 0xcc */
 /* -------------------------------------------------------------------------- */
 /* Pose effects: effect 0x2f (mParticle[0]) at the centre while the animation
  * plays from frame 2 on, and a one-shot effect 0x30 when frame 0x75 is
@@ -2348,19 +2284,18 @@ void daStar_c::SpawnPoseEffects() {
 
     if (!mAnmModel1.Finished() && (((u32)mAnmModel1.currFrame << 4) >> 0x10) >= 2 &&
         root->scaleX != 0) {
-        struct Vector3 v1 = this->func_ov002_020e8244();
+        struct Vector3 v1 = this->ComputeStarCenter();
         mParticle[0] = Particle::System::New(mParticle[0], kPtclStarPose, v1.x, v1.y, v1.z, 0, 0);
         return;
     }
 
     if (!mAnmModel1.WillHitFrame(0x75))
         return;
-    struct Vector3 v2 = this->func_ov002_020e8244();
+    struct Vector3 v2 = this->ComputeStarCenter();
     Particle::System::NewSimple(kPtclStarPoseEnd, v2.x, v2.y, v2.z);
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 29 -- UpdateSparkleEffect, 0x020e7f2c, size 0xa0 */
 /* -------------------------------------------------------------------------- */
 /* Keeps effect 0x114 (mParticle[2]) 13.0 above the star until mSparkleTimer
  * runs out. */
@@ -2376,25 +2311,22 @@ void daStar_c::UpdateSparkleEffect() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 28 -- UpdateSilverTrailEffect, 0x020e7eb8, size 0x74 */
 /* -------------------------------------------------------------------------- */
 /* Silver star only: keeps trail effect 0x10e (mParticle[3]) at the centre. */
 void daStar_c::UpdateSilverTrailEffect() {
     if (!IsActorID(this, ACTOR_SILVER_STAR))
         return;
-    Vector3 v = this->func_ov002_020e8244();
+    Vector3 v = this->ComputeStarCenter();
     mParticle[3] = Particle::System::New(mParticle[3], kPtclSilverStarTrail, v.x, v.y, v.z, 0, 0);
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 27 -- func_ov002_020e7eb4, 0x020e7eb4, size 0x4 */
 /* -------------------------------------------------------------------------- */
 /* Does nothing (STATE_COLLECT_TALK calls it while the pose animation runs). */
-void daStar_c::func_ov002_020e7eb4() {
+void daStar_c::EmptyCollectTalkStep() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 26 -- StopCollectSoundObj, 0x020e7e58, size 0x5c */
 /* -------------------------------------------------------------------------- */
 /* Stops the sound object SpawnCollectSoundObj spawned: mode 1 zeroes its
  * mCounterLimit, mode 2 destroys it. mSoundObjID is cleared. */
@@ -2413,7 +2345,6 @@ void daStar_c::StopCollectSoundObj() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 25 -- SpawnSoundObj6, 0x020e7e24, size 0x34 */
 /* -------------------------------------------------------------------------- */
 /* Spawns sound object 6 once; mSoundObj6State records that it exists. */
 void daStar_c::SpawnSoundObj6() {
@@ -2424,7 +2355,6 @@ void daStar_c::SpawnSoundObj6() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 24 -- RearmSoundObj6, 0x020e7e14, size 0x10 */
 /* -------------------------------------------------------------------------- */
 /* Re-arms SpawnSoundObj6 by setting mSoundObj6State back to 0xff. */
 int daStar_c::RearmSoundObj6() {
@@ -2448,7 +2378,6 @@ void daStarBase_c::Collect()
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 22 -- ProbeGround, 0x020e7d08, size 0x7c */
 /* -------------------------------------------------------------------------- */
 /* Ground probe: casts down from 50.0 above the star and stores the floor
  * height in mGroundY (0x7fffffff when there is none). */
@@ -2468,7 +2397,6 @@ void daStar_c::ProbeGround() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 21 -- PlaceCameraAtStarCamera, 0x020e7c90, size 0x78 */
 /* -------------------------------------------------------------------------- */
 /* Camera placement from a StarCamera marker (actor 0xb1): looks at the star
  * from the position of the marker whose star id matches. Returns 1 when one
@@ -2489,7 +2417,6 @@ int daStar_c::PlaceCameraAtStarCamera(dCamera_c *cam) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 20 -- PlaceCameraOnRing, 0x020e7934, size 0x35c */
 /* -------------------------------------------------------------------------- */
 /* Camera placement when no StarCamera marker exists: looks at the star and
  * tries up to 20 spots on a ring round it (a quarter turn per attempt,
@@ -2569,7 +2496,6 @@ void daStar_c::PlaceCameraOnRing(dCamera_c *cam) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 19 -- StepCameraCutscene, 0x020e763c, size 0x2f8 */
 /* -------------------------------------------------------------------------- */
 /* Steps the camera cutscene (mCamSeq) while CUTSCENE_FLAG is set; 0xffff means
  * none. Step 0 saves the camera's look-at and position, then points it at the
@@ -2657,7 +2583,6 @@ void daStar_c::StepCameraCutscene() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 18 -- LinkRandomFreeMarker, 0x020e7554, size 0xe8 */
 /* -------------------------------------------------------------------------- */
 /* Picks one of up to five free markers at random and links to it. A marker is
  * free when it is in state 3, or is in any state but 0 with hold set, and its
@@ -2689,7 +2614,6 @@ void daStar_c::LinkRandomFreeMarker() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 17 -- RelinkMarker, 0x020e7454, size 0x100 */
 /* -------------------------------------------------------------------------- */
 /* Re-links the star to its marker: takes the marker's position. A marker in
  * state 3 hands over the star state it remembered (STATE_IDLE also stops the
@@ -2720,11 +2644,10 @@ void daStar_c::RelinkMarker() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 16 -- PickTalkState, 0x020e73ac, size 0xa8 */
 /* -------------------------------------------------------------------------- */
 /* The talk state the player is put in when it takes this star: 3 for star id
  * 8; 2 in a VS match, for the silver star and for a marker-placed star; 1 for
- * star id 0 and the levels func_ov002_020e9630 accepts; 0 otherwise. */
+ * star id 0 and the levels IsCollectTalkLevel accepts; 0 otherwise. */
 u8 daStar_c::PickTalkState() {
     int c, a, b;
     unsigned char r2 = mStarID;
@@ -2735,7 +2658,7 @@ u8 daStar_c::PickTalkState() {
     if (a != false || (b = (actorID == ACTOR_SILVER_STAR)) != false || (c = mHomeState) == 9)
         return 2;
 
-    if (r2 == 0 || func_ov002_020e9630() != 0)
+    if (r2 == 0 || IsCollectTalkLevel() != 0)
         return 1;
     return 0;
 }
@@ -2764,7 +2687,6 @@ void daStarBase_c::SpawnRedCoinStarIfNecessary()
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 14 -- SeekNewMarker, 0x020e7218, size 0xc0 */
 /* -------------------------------------------------------------------------- */
 /* Sends the star looking for a new marker. With gate 0 it first spawns a score
  * popup 200.0 above the player. Sets the relink flag and picks a marker with
@@ -2791,7 +2713,6 @@ void daStar_c::SeekNewMarker(daPly_c *player, int gate) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 13 -- LinkSilverStarAndStarMarker, 0x020e71d4, size 0x44 */
 /* -------------------------------------------------------------------------- */
 /* Links the marker to star, copying its uniqueID, State and (when it has
  * one) death-table id; with 0 it forgets the star. */
@@ -2808,29 +2729,26 @@ void daStarBase_c::LinkSilverStarAndStarMarker(daStar_c *star) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 12 -- LoadSilverStarAndNumber, 0x020e71a8, size 0x2c */
 /* -------------------------------------------------------------------------- */
 /* Loads the silver star and score-number model files. */
 
 void LoadSilverStarAndNumber(void)
 {
     dExtSimpleModel_c::LoadFile(gSilverNumberModelFile);
-    dExtSimpleModel_c::LoadFile(data_ov002_02110954);
+    dExtSimpleModel_c::LoadFile(gSilverStarModelFile);
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 11 -- UnloadSilverStarAndNumber, 0x020e717c, size 0x2c */
 /* -------------------------------------------------------------------------- */
 /* Releases the silver star and score-number model files. */
 
 void UnloadSilverStarAndNumber(void)
 {
     gSilverNumberModelFile.Release();
-    data_ov002_02110954.Release();
+    gSilverStarModelFile.Release();
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 10 -- SetSwitchState, 0x020e7104, size 0x78 */
 /* -------------------------------------------------------------------------- */
 /* Called by the switch with its new state: 0 clears mBits.switchOn and, when
  * no cutscene is running, starts one (mCamSeq 0x64); anything else sets
@@ -2849,7 +2767,6 @@ void daStar_c::SetSwitchState(int r1) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 9 -- CollectNoPose, 0x020e7090, size 0x74 */
 /* -------------------------------------------------------------------------- */
 /* Collects the star for player arg without the pose: starts the cutscene bits,
  * spawns the sound object, stops the star, records the star as collected and
@@ -2867,7 +2784,6 @@ void daStar_c::CollectNoPose(daPly_c *arg) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 8 -- CheckIceBlock, 0x020e700c, size 0x84 */
 /* -------------------------------------------------------------------------- */
 /* Once per star: looks for an ice block (actor 0x12) within 200.0 and, if one
  * is there, marks the star as inside it and tells the block. */
@@ -2888,7 +2804,6 @@ void daStar_c::CheckIceBlock() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 7 -- SpawnCollectSoundObj, 0x020e6fbc, size 0x50 */
 /* -------------------------------------------------------------------------- */
 /* Spawns sound object 4 once and remembers it in mSoundObjID. It plays the
  * sound id PickCollectSoundID picks at volume arg. */
@@ -2904,15 +2819,14 @@ void daStar_c::SpawnCollectSoundObj(int arg) {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 6 -- InitKind8, 0x020e6edc, size 0xe0 */
 /* -------------------------------------------------------------------------- */
 /* Kind 8 set-up (param1 & 0x7f == 0x7f): visible, no spin, plays its own
  * animation and goes straight to STATE_PLAY_AND_END. */
 void daStar_c::InitKind8() {
     struct Vector3 v;
     mKind = KIND_8;
-    mAnmModel1.SetAnim((struct BCA_File *)data_ov002_02110934.filePtr, 0x40000000, 0x1000, 0);
-    mAnmModel2.SetAnim((struct BCA_File *)data_ov002_02110934.filePtr, 0x40000000, 0x1000, 0);
+    mAnmModel1.SetAnim((struct BCA_File *)gPowerStarOpenAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+    mAnmModel2.SetAnim((struct BCA_File *)gPowerStarOpenAnimationFile.filePtr, 0x40000000, 0x1000, 0);
     v.x = data_ov002_0210aa0c[0];
     v.y = data_ov002_0210aa0c[1];
     v.z = data_ov002_0210aa0c[2];
@@ -2923,14 +2837,13 @@ void daStar_c::InitKind8() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 5 -- InitKind9, 0x020e6df8, size 0xe4 */
 /* -------------------------------------------------------------------------- */
 /* Kind 9 set-up (param1 & 0x7f == 0x6f): visible, no spin, star id 6, starts
  * in STATE_COLLECT_HOLD. */
 void daStar_c::InitKind9() {
     mKind = KIND_9;
-    mAnmModel1.SetAnim((BCA_File *)data_ov002_02110944.filePtr, 0x40000000, 0x1000, 0);
-    mAnmModel2.SetAnim((BCA_File *)data_ov002_02110944.filePtr, 0x40000000, 0x1000, 0);
+    mAnmModel1.SetAnim((BCA_File *)gPowerStarGetAnimationFile.filePtr, 0x40000000, 0x1000, 0);
+    mAnmModel2.SetAnim((BCA_File *)gPowerStarGetAnimationFile.filePtr, 0x40000000, 0x1000, 0);
     {
         Vector3 v;
         v.x = data_ov002_0210aa0c[0];
@@ -2945,7 +2858,6 @@ void daStar_c::InitKind9() {
 }
 
 /* -------------------------------------------------------------------------- */
-/* ROM ordinal 4 -- ResetAppearance, 0x020e6d88, size 0x70 */
 /* -------------------------------------------------------------------------- */
 /* Puts the appearing star back to nothing: scale 0, switch off, map marker
  * given up, appear and state timers cleared. */
@@ -2960,11 +2872,6 @@ void daStar_c::ResetAppearance() {
     mStateTimer = 0;
 }
 
-/* daStarBase_c's destructor is inline in the header. Out of line it emits
- * D2, D0, D1 and defer_codegen off does not flip it. An odr-use of delete
- * then the explicit destructor emits D1 then D0 immediately below this
- * function, which is what the cartridge has at 0x020e6cf4. The function
- * itself is not in the ROM. */
 void force_daStarBase_c_dtor_order() {
     daStarBase_c *p = 0;
     delete p;
@@ -2974,19 +2881,19 @@ void force_daStarBase_c_dtor_order() {
 
 /* The nine file-scope resource handles, in retail initializer order: five
    model files, then four animation files. */
-ModelFile gPowerStarModelFile(0x8015);
-ModelFile gTransparentStarModelFile(0x8017);
-ModelFile data_ov002_02110954(0x8019);
-ModelFile data_ov002_0211093c(ASSET_STAR_BASE_BMD);
-ModelFile data_ov002_0211092c(0x801c);
-AnimFile data_ov002_02110944(0x8016);
-AnimFile data_ov002_02110924(0x801a);
-AnimFile data_ov002_02110964(0x801b);
-AnimFile data_ov002_02110934(0x8018);
+ModelFile gPowerStarModelFile(ASSET_OBJ_STAR_BMD);
+ModelFile gTransparentStarModelFile(ASSET_OBJ_STAR_KARA_BMD);
+ModelFile gSilverStarModelFile(ASSET_OBJ_STAR_SILVER_BMD);
+ModelFile gStarBaseModelFile(ASSET_STAR_BASE_BMD);
+ModelFile gStarBoxModelFile(ASSET_STAR_BOX_BMD);
+AnimFile gPowerStarGetAnimationFile(ASSET_OBJ_STAR_GET_BCA);
+AnimFile gPowerStarSwimGetAnimationFile(ASSET_OBJ_STAR_SWIM_GET_BCA);
+AnimFile gPowerStarWaitAnimationFile(ASSET_OBJ_STAR_WAIT_BCA);
+AnimFile gPowerStarOpenAnimationFile(ASSET_OBJ_STAR_OPEN_BCA);
 
 /* One pointer-to-member per State. mwcc cannot link-time-initialize them, so
    the initializer copies fourteen descriptor records in. */
-StateHandler data_ov002_021109d8[14] = {
+StateHandler sPowerStarStates[14] = {
     &daStar_c::StateLaunch,       /* STATE_LAUNCH */
     &daStar_c::StateRise,         /* STATE_RISE */
     &daStar_c::StateFlyToMarker,  /* STATE_FLY_TO_MARKER */

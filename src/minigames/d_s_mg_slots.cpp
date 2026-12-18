@@ -1,15 +1,5 @@
 //cpp
-/* Slot_machine scenes: Slot1 (three-reel slots) and Slot3 (the lamp/reel
- * variant), ov006 .text 0x0210a8c0..0x0210d740 -- the whole run, both
- * classes' every function, Slot1's factory included.
- *
- * _ZTS12dScMgSlot1_c 0x0213e5bc. _ZTI12dScMgSlot1_c 0x0213e5a0.
- * _ZTV12dScMgSlot1_c 0x0213eb40. _ZTS12dScMgSlot3_c 0x0213e5ac.
- * _ZTI12dScMgSlot3_c 0x0213e588. _ZTV12dScMgSlot3_c 0x0213eaa8.
- * Slot1: D1 at 0x0210a8c0, D0 at 0x0210a900. Slot3: D1 at 0x0210a954,
- * D0 at 0x0210a9a8.
- *
- * With defer_codegen off the optimizer brackets below bind to the functions
+/* With defer_codegen off the optimizer brackets below bind to the functions
  * they enclose, and .text is emitted in source order, so this file is
  * written in ascending ROM order. Keep it.
  */
@@ -88,7 +78,7 @@ int GetGameLanguage(void);
 unsigned int LoadCompressedFileAt(int fileID, void *target);
 extern unsigned char gMainScreenLayers;
 extern void Mg_SubmitScore(int self);
-extern int data_ov006_0213e948[];
+extern int sSlot3ReelStepByStoppedCount[];
 void OamRender10_d_s_mg_slots(int b, void *attr, int a2, int a3, int a4, int a5, int a6, int a7,
                               int a8, int a9);
 void Hud_RenderSprite(OamAttr *a0, int a1, int a2, int a3, int a4);
@@ -377,11 +367,11 @@ void dScMgSlot3_c::StateSpin() {
             int newSymbol;
             oldSymbol = (mReelPos[reelIndex] >> 12) / 0x50;
             if (mReelReverse[reelIndex] == 1) {
-                mReelPos[reelIndex] -= data_ov006_0213e948[mStoppedReelCount * 3 + reelIndex];
+                mReelPos[reelIndex] -= sSlot3ReelStepByStoppedCount[mStoppedReelCount * 3 + reelIndex];
                 if (mReelPos[reelIndex] < 0)
                     mReelPos[reelIndex] += mReelPeriod;
             } else {
-                mReelPos[reelIndex] += data_ov006_0213e948[mStoppedReelCount * 3 + reelIndex];
+                mReelPos[reelIndex] += sSlot3ReelStepByStoppedCount[mStoppedReelCount * 3 + reelIndex];
                 if (mReelPos[reelIndex] >= mReelPeriod)
                     mReelPos[reelIndex] -= mReelPeriod;
             }
@@ -565,10 +555,6 @@ void dScMgSlot3_c::StartRound(int mode) {
 #pragma opt_strength_reduction off
 /* dScMgSlot3_c::Render -- vtable slot 9.
  *
- * Attributed by the ROM's vtable: the second of the two slots where this class's
- * table differs from dScMgSingle3DBase_c's. The old file's `recovered name:`
- * comment agreed, and here it is right.
- *
  * Draws the three reels -- the win-line pass at state 6 and the scrolling pass
  * otherwise -- then the payout markers, the dMeter_c, and the two swinging lamps whose
  * angles are mLamp1Angle/mLamp2Angle.
@@ -675,7 +661,7 @@ s32 dScMgSlot3_c::Render() {
             int y = 0x4c;
             for (i4 = 0; i4 < 3; i4++) {
                 if (mReelStopped[i4] != 0) {
-                    Hud_RenderSprite(&data_ov006_0213e5dc, slot * 0x50 + 0x30, y, -1, -1);
+                    Hud_RenderSprite(&sSlot3MatchMarkerSprite, slot * 0x50 + 0x30, y, -1, -1);
                     count++;
                 }
                 y += 0x18;
@@ -714,10 +700,6 @@ s32 dScMgSlot3_c::Render() {
 #pragma opt_strength_reduction on
 
 /* dScMgSlot3_c::Behavior -- vtable slot 6.
- *
- * Attributed by the ROM's vtable: one of the two slots where this class's table
- * differs from dScMgSingle3DBase_c's. The old file's `recovered name:` comment
- * agreed, and here it is right.
  *
  * Steps the reel state machine through the pointer-to-member table at
  * sSlot3StateTable, ticks the frame counter at 0x503f, spins the two reel
@@ -850,10 +832,6 @@ s32 dScMgSlot3_c::InitResources() {
    constructors, mParticle and mMascot are the compiler's. */
 inline dScMgSlot3_c::dScMgSlot3_c() {}
 
-/* Reconstructed source-style name: SM64DS proves dScMgSlot3_c through RTTI,
- * allocation size, vtable identity, and the MG_SLOT3 registry profile;
- * later EAD lineage supplies classInit. Exact original spelling is not
- * preserved. Historical alias: func_ov006_0210c120. */
 void *dScMgSlot3_c_classInit(void) {
     return new dScMgSlot3_c;
 }
@@ -1463,7 +1441,6 @@ inline dScMgSlot1_c::dScMgSlot1_c() {
     mPayoutLamp.Clear();
 }
 
-/* Reconstructed source-style name. Historical alias: func_ov006_0210d6b8. */
 void *dScMgSlot1_c_classInit(void) {
     return new dScMgSlot1_c;
 }

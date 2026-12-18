@@ -8,10 +8,6 @@
  * 9 (Render), 16 and 17 (the destructors) and 18 (StartRound). Offsets
  * below 0x4660 belong to dScMgBase_c. Own offsets that only the unnamed
  * helper functions touch are still padding.
- *
- * The factory dScMgPachinko2_c_classInit (historical alias
- * MgLakituLaunch_Spawn) installs this class's vtable. The ROM proves the
- * class; the classInit spelling follows later EAD lineage.
  */
 /* One launched ball. Ball_StateAim drives it from the touch record while
    the pen is down (x/y follow the pen, px/py keep the pen offset) and, on

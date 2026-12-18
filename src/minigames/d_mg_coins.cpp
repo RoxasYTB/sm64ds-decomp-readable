@@ -1,86 +1,16 @@
 //cpp
-/* unit020b4aa4 -- ov004 unit 0x020b4aa4..0x020b67e8: 43 functions, .text only.
+/* The coin stack of the betting minigames: sMgCoins, twenty coin sprites.
+ * Each coin runs its own state every frame (MgCoins_Update through
+ * Sprite::Update) and is drawn by MgCoins_Draw while visible; the states slide
+ * a coin toward a target, then hand it the next state. Over the array runs a
+ * second machine, the step function sMgCoinsStep, which MgCoins_Update calls
+ * once a frame and each step replaces when it is done. A sequence starts from
+ * MgCoins_Reset, MgCoins_StartPayout, MgCoins_StartLose, MgCoins_StartSpend,
+ * MgCoins_StartLoseOneMore, MgCoins_StartRefund, MgCoins_RaiseBet or
+ * MgCoins_PlaceBet.
  *
- * One translation unit of the shared minigame overlay, between unit020b2c84
- * and dMgState_c. No ROM RTTI or vtable falls in the range, so no class name
- * is claimed and the file keeps the unit<addr> name.
- *
- * What the code does. sMgCoins is an array of twenty 0x24-byte
- * Sprite records. Each one runs its own member-pointer state every frame
- * (MgCoins_Update through Sprite::Update) and, while visible, is
- * drawn at its position by MgCoins_Draw. The Sprite states slide a
- * sprite from its position to a target by a fixed step, then hand it the
- * next state, named as a real &Sprite:: member pointer (mwcc emits each use
- * as its own 8-byte {fn, 0} .data constant, 0x020bc7d8..0x020bc828). Over the array
- * runs a second machine, one plain function pointer at sMgCoinsStep
- * that MgCoins_Update calls once a frame and that each step replaces
- * (or clears) when it is done. The external entry points that start a
- * sequence are MgCoins_Reset (reset), MgCoins_StartPayout,
- * MgCoins_StartLose, MgCoins_StartSpend, MgCoins_StartLoseOneMore,
- * MgCoins_StartRefund, MgCoins_RaiseBet and MgCoins_PlaceBet.
- * MgCoins_AddBetCoin is internal: its one caller is the touch check in
- * MgCoins_Update.
- *
- * Edges: 0x020b4aa4 is the first function after func_ov004_020b4aa0, the
- * last destructor helper __sinit_ov004_020b955c registers for the previous
- * unit. 0x020b67e8 is the end of Sprite's inline constructor, the last
- * function this unit's own static initializer (0x020b9ad0) references; the
- * array destructor and Sprite's destructor sit just before it. The next
- * function reads the .data block that starts at 0x020bc850, outside this
- * unit's .data window (0x020bc7d0..0x020bc83c).
- *
- * Emission order: mwccarm 2004/b56 emits one .text section per function in
- * the reverse of source order, so the highest-address function is written
- * first here and the functions come out in ROM order.
- *
- * The MgCoins_ functions keep their ROM names (C++ linkage, as their symbols
- * show); the per-sprite functions are Sprite members.
- *
- * Retired one-function sources (ROM address order):
- *   0x020b4aa4  Coin_FlyToCounter (now Sprite::FlyToCounter)
- *   0x020b4b84  Coin_PlacePayout (now Sprite::PlacePayout)
- *   0x020b4c30  Coin_MoveThenRefund (now Sprite::MoveThenRefund)
- *   0x020b4cc4  Coin_Return (now Sprite::Return)
- *   0x020b4d50  Coin_RiseSpent (now Sprite::RiseSpent)
- *   0x020b4dfc  Coin_MoveThenRiseSpent (now Sprite::MoveThenRiseSpent)
- *   0x020b4e78  Coin_Spend (now Sprite::Spend)
- *   0x020b4f44  Coin_Rise (now Sprite::Rise)
- *   0x020b4ff0  Coin_MoveThenRise (now Sprite::MoveThenRise)
- *   0x020b506c  Coin_SendOff (now Sprite::SendOff)
- *   0x020b5108  Coin_Launch (now Sprite::Launch)
- *   0x020b51e4  Coin_Hide (now Sprite::Hide)
- *   0x020b51f0  Coin_MoveThenBank (now Sprite::MoveThenBank)
- *   0x020b5288  Coin_Move (now Sprite::Move)
- *   0x020b52b8  Coin_Draw (now Sprite::Draw)
- *   0x020b52fc  Coin_Update (now Sprite::Update)
- *   0x020b5334  Coin_Reset (now Sprite::Reset)
- *   0x020b5368  MgCoins_StepPayoutFinish
- *   0x020b53f0  MgCoins_StepPayoutNext
- *   0x020b556c  MgCoins_StepPayoutLayout
- *   0x020b56c8  MgCoins_StartPayout
- *   0x020b5768  MgCoins_StepRefund
- *   0x020b586c  MgCoins_StepSpendHold
- *   0x020b58c4  MgCoins_StepSpend
- *   0x020b5a54  MgCoins_StepHoldThenFinish
- *   0x020b5aac  MgCoins_StepLoseOneMore
- *   0x020b5c18  MgCoins_StepLose
- *   0x020b5d74  MgCoins_StartRefund
- *   0x020b5dd4  MgCoins_StartLoseOneMore
- *   0x020b5e40  MgCoins_StartSpend
- *   0x020b5ed0  MgCoins_StartLose
- *   0x020b5f6c  MgCoins_StepLaunchQuick
- *   0x020b612c  MgCoins_StepLaunch
- *   0x020b6234  MgCoins_AddBetCoin
- *   0x020b6324  MgCoins_RaiseBet
- *   0x020b63a0  MgCoins_PlaceBet
- *   0x020b6430  MgCoins_Draw
- *   0x020b653c  MgCoins_DrawDelta
- *   0x020b65e4  MgCoins_Update
- *   0x020b66d4  MgCoins_Reset
- *   0x020b67bc  MgCoins_Cleanup (now __arraydtor$192)
- *   0x020b67e0  Coin_Destroy (now Sprite::~Sprite)
- *   0x020b67e4  Coin_Construct (now Sprite::Sprite)
- */
+ * The compiler emits the functions in reverse source order, so the file
+ * lists them from the last one in the cartridge to the first. */
 
 #include "types.h"
 #include "PlayerInput.h"
@@ -150,14 +80,14 @@ int sMgCoinRiseFrames = 20;
 #pragma section coinframes end
 int sMgCoinsBetCap = 5;    /* cap MgCoins_AddBetCoin raises the count to */
 int gMgCoinsShowDelta = 1; /* nonzero: sequences also show their count */
-extern OamAttr *data_ov006_021338c4[];
-extern OamAttr *data_ov006_021338ac[];
-extern OamAttr *data_ov006_021338b8[];
-extern OamAttr *data_ov006_021338a0[];
-extern OamAttr *data_ov006_021338d0[];
+extern OamAttr *sMgCoinsButtonSpritesEnglish[];
+extern OamAttr *sMgCoinsButtonSpritesSpanish[];
+extern OamAttr *sMgCoinsButtonSpritesFrench[];
+extern OamAttr *sMgCoinsButtonSpritesGerman[];
+extern OamAttr *sMgCoinsButtonSpritesItalian[];
 OamAttr **sMgCoinsButtonSprites[] = {
-    data_ov006_021338c4, data_ov006_021338ac, data_ov006_021338b8,
-    data_ov006_021338a0, data_ov006_021338d0,
+    sMgCoinsButtonSpritesEnglish, sMgCoinsButtonSpritesSpanish, sMgCoinsButtonSpritesFrench,
+    sMgCoinsButtonSpritesGerman, sMgCoinsButtonSpritesItalian,
 };
 extern OamAttr *sMgTextSpritesEnglish[];
 extern OamAttr *sMgTextSpritesSpanish[];
@@ -205,7 +135,7 @@ extern void MgCoins_AddBetCoin(void);
 extern void MgCoins_DrawDelta(int arg);
 
 /* The twenty sprites. mwcc builds them in this file's static initializer
-   (retail 0x020b9ad0) with __cxa_vec_ctor and registers their cleanup
+ with __cxa_vec_ctor and registers their cleanup
    thunk, __arraydtor, which it emits after the initializer. */
 Sprite sMgCoins[0x14];
 
@@ -1012,7 +942,7 @@ void Sprite::FlyToCounter() {
 
 /* The constructor and destructor are empty and inline: mwcc emits their used
    bodies at the end of the object, after __arraydtor, which is where the
-   cartridge has D1 (0x020b67e0) and then C1 (0x020b67e4). */
+   cartridge has D1 and then C1. */
 inline Sprite::~Sprite() {}
 
 inline Sprite::Sprite() {}

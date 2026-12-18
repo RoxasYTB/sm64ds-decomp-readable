@@ -1,37 +1,9 @@
 //cpp
 /* Castle grounds birds -- ov009/daSBird_c, profile SBIRD (BIRD 343).
  *
- * ov009 is mixed (DOCK_POLE / CASTLE_WATER / METAL_NET / FLAG / BIRD).
- * RTTI ov009:0x02113928 names daSBird_c; the debug table names SBIRD.
- * This is the flock, not the flag and not castle water.
- *
- * One TU for the class's whole linker run, 0x021111a0..0x02111a70. Under
- * `#pragma defer_codegen off` .text is laid down in source order, so the file
- * is written ROM-ascending. The out-of-line destructor is the key function:
- * it comes out D1 (0x021111a0), D0 (0x021111d8), then a D2 the cartridge has
- * no home for (manifest: deadstrip), and this TU emits the class vtable and
- * RTTI.
- *
- * Behavior runs one of four states through data_ov009_02113c48, a member
+ * Behavior runs one of four states through sSBirdStates, a member
  * pointer table the static initializer fills: StateSpawnFlock,
  * StateWaitForPlayer, StateLaunchFlock, StateFly.
- *
- * daSBird_c_classInit is reconstructed (RTTI daSBird_c, SBIRD registry);
- * retail does not store that spelling. Historical alias: Bird_Spawn. It is
- * `return new daSBird_c()` through the inherited fBase_c::operator new.
- *
- * NOTES:
- * - Vec3_Sub has no shared header and keeps a local extern. Random() wraps math/CalcLib.h's RandomIntInternal as
- *   unsigned: a signed % 400 / % 4000 or >> 16 changes codegen.
- * - Behavior builds the model matrix through MtxStack (math/MtxStack.h)
- *   and copies it out whole.
- * - data_ov009_02113c20 / 02113c28, the model and animation handles: the
- *   initializer constructs them as file IDs 1080 / 1081. symbols.txt has
- *   no recovered names, so they are not coined.
- * - gActorRng RNG seed; func_0201267c plays
- *   sound 0x6a at mCamSpacePos.
- * - The flock measures from the ClosestPlayer result's mPos.
- * - g_profile_SBIRD stays outside the licensed sections.
  */
 
 #pragma defer_codegen off
@@ -61,7 +33,7 @@ struct SBirdStateTable {
     }
 };
 
-extern SBirdStateTable data_ov009_02113c48;
+extern SBirdStateTable sSBirdStates;
 
 /* The flock's random draws are unsigned: a signed % or >> changes codegen. */
 static inline u32 Random() {
@@ -78,7 +50,7 @@ void daSBird_c::AttachToLeader(int ownerID) {
     mOwnerID = ownerID;
 }
 
-/* Fly state -- data_ov009_02113c48[3]. Steers toward the leader's position
+/* Fly state -- sSBirdStates[3]. Steers toward the leader's position
    (or the target point when leading) and derives forward/vertical speed. */
 void daSBird_c::StateFly() {
     UpdatePos(0);
@@ -226,8 +198,8 @@ void daSBird_c::StateSpawnFlock() {
 }
 
 s32 daSBird_c::CleanupResources() {
-    data_ov009_02113c28.Release();
-    data_ov009_02113c20.Release();
+    gBirdFlyAnimationFile.Release();
+    gBirdModelFile.Release();
     return 1;
 }
 
@@ -239,7 +211,7 @@ s32 daSBird_c::Render() {
 }
 
 s32 daSBird_c::Behavior() {
-    (this->*data_ov009_02113c48.slots[mState])();
+    (this->*sSBirdStates.slots[mState])();
     Vector3 scaledPos;
     Vec3_Asr(&scaledPos, &mPos, 3);
     MtxStack::transS(scaledPos.x, scaledPos.y, scaledPos.z);
@@ -253,9 +225,9 @@ s32 daSBird_c::Behavior() {
 }
 
 s32 daSBird_c::InitResources() {
-    BMD_File *modelFile = dExtSimpleModel_c::LoadFile(data_ov009_02113c20);
+    BMD_File *modelFile = dExtSimpleModel_c::LoadFile(gBirdModelFile);
     mAnmModel.SetFile(modelFile, 1, 1);
-    BCA_File *animFile = dExtFrameCtrl_c::LoadFile(data_ov009_02113c28);
+    BCA_File *animFile = dExtFrameCtrl_c::LoadFile(gBirdFlyAnimationFile);
     mAnmModel.SetAnim((BCA_File *)animFile, 0, 0x1000, 0);
     mShadowModel.InitCylinder();
     mPos.y += 0xa000;
@@ -279,7 +251,7 @@ daSBird_c *daSBird_c_classInit() {
  * model handle (file 1080), the animation handle (file 1081). Their
  * registration nodes are compiler temporaries, like the PMF descriptors
  * the table initializer below materializes. */
-ModelFile data_ov009_02113c20(1080);
-AnimFile data_ov009_02113c28(1081);
+ModelFile gBirdModelFile(1080);
+AnimFile gBirdFlyAnimationFile(1081);
 
-SBirdStateTable data_ov009_02113c48;
+SBirdStateTable sSBirdStates;

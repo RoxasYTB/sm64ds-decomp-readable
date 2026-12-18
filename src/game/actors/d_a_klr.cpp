@@ -1,5 +1,5 @@
 //cpp
-/**
+/* *
  * Bullet Bill (profile KILLER), fired by daObjBkKillerdai_c.
  *
  * State 0 flies: it hangs in the barrel for 40 frames, shivers for ten,
@@ -11,9 +11,6 @@
  * destroys it outright, a qualifying attack knocks it into state 1, and a
  * player who is not wearing the vanish cap (daPly_c::mIsVanish) takes the
  * hit and does the same.
- *
- * daKlr_c_classInit is reconstructed (RTTI daKlr_c, KILLER registry).
- * Retail does not store that spelling. Historical alias: BulletBill_Spawn.
  *
  * FUNCTION ORDER IS THE REVERSE OF THE ROM'S -- mwccarm emits one .text
  * section per function in the reverse of source order.
@@ -46,7 +43,7 @@ void func_02012694(u32 id, const Vector3 *pos);
 /* Indexed by mState: [0] StateFly, [1] StateShotDown.
    Defined at the end of this file so it does not insert a function into .text. */
 typedef void (daKlr_c::*KlrStateFunc)();
-extern KlrStateFunc data_ov079_021282e0[2];
+extern KlrStateFunc sKlrStates[2];
 
 enum {
     kPlayerActorID = 0xbf,
@@ -90,7 +87,7 @@ s32 daKlr_c::Behavior() {
     UpdatePos(0);
 
     which = mState;
-    (this->*data_ov079_021282e0[which])();
+    (this->*sKlrStates[which])();
 
     id = mCylClsn.otherOwner;
     if (id != 0) {
@@ -247,7 +244,7 @@ int daKlr_c::OnAimedAtWithEgg() {
 
 /* Behavior indexes this by mState. The compiler copies the two
    pointer-to-member descriptors into it at overlay load. */
-KlrStateFunc data_ov079_021282e0[2] = {
+KlrStateFunc sKlrStates[2] = {
     &daKlr_c::StateFly,
     &daKlr_c::StateShotDown,
 };

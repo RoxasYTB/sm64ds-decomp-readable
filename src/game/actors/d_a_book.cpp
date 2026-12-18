@@ -1,10 +1,5 @@
 //cpp
-/* ov020/daBook_c+daBookGen_c -- the haunted books of Big Boo's Haunt
- * (daBook_c) and the generator that fires them (daBookGen_c). 31 functions,
- * .text 0x021111a0..0x02112938: the first function of ov020 .text up to
- * daChair_c (src/game/actors/d_a_chair.cpp), which begins at 0x02112938.
- *
- * One class, three registry profiles, told apart by actorID:
+/* One class, three registry profiles, told apart by actorID:
  *   SHOOT_BOOK  (0x145)  a projectile. daBookGen_c spawns it when the player
  *                        comes within range; it flies straight and hurts.
  *   KILLER_BOOK (0x147)  waits on its own until the player is close and in
@@ -24,8 +19,8 @@
  */
 /* leftovers: GetWallResult is not a dBgCh_Actr method; the call is
  * dBgCh_Actr_UpdateContinuous_Veneer, not UpdateContinuous.
- * data_ov020_02114aa0 and 02114ab8 are model handles,
- * 02114aa8 and 02114ab0 animation handles; filePtr is the loaded file.
+ * gBookModelFile and gNomBookModelFile are model handles,
+ * gBookAttackAnimationFile and gBookAttackLoopAnimationFile animation handles; filePtr is the loaded file.
  * The ROM records no English name for the state helpers. StateX follows the
  * header's State enum; CheckAttacks and Die follow the N64 bookend's
  * obj_check_attacks and obj_die_if_health_non_positive; the rest are coined.
@@ -83,17 +78,17 @@ enum { kFlightSpeed = 0x32000 };
 /* BOOK_SWITCH push order, indexed by the book's param1: the value the
  * partner's low three book bits must have when that book is pushed. {0, 1, 3}
  * is book 0, then book 1, then book 2. */
-u8 data_ov020_02114828[4] = {0, 1, 3, 0};
+u8 sBookPushOrder[4] = {0, 1, 3, 0};
 
 /* The four slots, by how they are used below:
  *   aa0  the animated model that mAnmModel switches to (STATE_TILT_BACK)
  *   ab8  the model mModel starts with
  *   aa8  the animation that plays during STATE_WIND_UP
  *   ab0  the animation that plays in flight */
-extern "C" ModelFile data_ov020_02114aa0;
-extern "C" ModelFile data_ov020_02114ab8;
-extern "C" AnimFile data_ov020_02114aa8;
-extern "C" AnimFile data_ov020_02114ab0;
+extern "C" ModelFile gBookModelFile;
+extern "C" ModelFile gNomBookModelFile;
+extern "C" AnimFile gBookAttackAnimationFile;
+extern "C" AnimFile gBookAttackLoopAnimationFile;
 
 #pragma defer_codegen off
 
@@ -329,11 +324,11 @@ void daBook_c::UpdateSwitchBook() {
             return;
         {
             int idx = param1;
-            if ((partner->mBookFlags & 7) != data_ov020_02114828[idx])
+            if ((partner->mBookFlags & 7) != sBookPushOrder[idx])
                 SpawnShootBook();
         }
         mTouchedPlayer = 0;
-        partner->func_ov063_0211cae8((1u << param1) & 0xff);
+        partner->OnBookSwitch((1u << param1) & 0xff);
         mPos.z = mHomePosZ;
         mState = STATE_SWITCH_DONE;
         return;
@@ -452,7 +447,7 @@ void daBook_c::StateWindUp() {
     }
 
     if (mAnmModel.Finished()) {
-        mAnmModel.SetAnim((BCA_File *)data_ov020_02114ab0.filePtr, 0, 0x1000, 0);
+        mAnmModel.SetAnim((BCA_File *)gBookAttackLoopAnimationFile.filePtr, 0, 0x1000, 0);
         mState = STATE_FLY;
         mHorzSpeed = 0;
         AimAtPlayer();
@@ -511,11 +506,11 @@ void daBook_c::StateTiltBack() {
     if (ApproachLinear(mAngle.x, -0x2000, 0x200)) {
         int s;
         mHorzSpeed = 0;
-        s = mAnmModel.SetFile((BMD_File *)data_ov020_02114aa0.filePtr, 1, -1);
+        s = mAnmModel.SetFile((BMD_File *)gBookModelFile.filePtr, 1, -1);
         if (s == 0)
             return;
         mState = STATE_WIND_UP;
-        mAnmModel.SetAnim((BCA_File *)data_ov020_02114aa8.filePtr, 0x40000000, 0x1000, 0);
+        mAnmModel.SetAnim((BCA_File *)gBookAttackAnimationFile.filePtr, 0x40000000, 0x1000, 0);
         mUsesAnmModel = 1;
         mStateTimer = 0;
         mPos.y += 0x32000;
@@ -608,17 +603,17 @@ void daBook_c::UpdateModelMatrix() {
 }
 
 int daBook_c::CleanupResources() {
-    data_ov020_02114aa0.Release();
-    data_ov020_02114ab8.Release();
-    data_ov020_02114aa8.Release();
-    data_ov020_02114ab0.Release();
+    gBookModelFile.Release();
+    gNomBookModelFile.Release();
+    gBookAttackAnimationFile.Release();
+    gBookAttackLoopAnimationFile.Release();
     UnloadBlueCoinModel();
     return 1;
 }
 
 int daBookGen_c::CleanupResources() {
-    data_ov020_02114aa0.Release();
-    data_ov020_02114ab8.Release();
+    gBookModelFile.Release();
+    gNomBookModelFile.Release();
     UnloadBlueCoinModel();
     return 1;
 }
@@ -705,10 +700,10 @@ int daBookGen_c::Behavior() {
  * Yoshi's tongue, and the switch takes punch, kick, breakdance and slide
  * kick. */
 int daBook_c::InitResources() {
-    dExtSimpleModel_c::LoadFile(data_ov020_02114aa0);
-    dExtSimpleModel_c::LoadFile(data_ov020_02114ab8);
-    dExtFrameCtrl_c::LoadFile(data_ov020_02114aa8);
-    dExtFrameCtrl_c::LoadFile(data_ov020_02114ab0);
+    dExtSimpleModel_c::LoadFile(gBookModelFile);
+    dExtSimpleModel_c::LoadFile(gNomBookModelFile);
+    dExtFrameCtrl_c::LoadFile(gBookAttackAnimationFile);
+    dExtFrameCtrl_c::LoadFile(gBookAttackLoopAnimationFile);
     LoadBlueCoinModel();
 
     if (mShadowModel.InitCylinder() == 0)
@@ -730,7 +725,7 @@ int daBook_c::InitResources() {
     mHomePosY = mPos.y;
     mHomePosZ = mPos.z;
 
-    if (mModel.SetFile((BMD_File *)data_ov020_02114ab8.filePtr, 1, -1) == 0)
+    if (mModel.SetFile((BMD_File *)gNomBookModelFile.filePtr, 1, -1) == 0)
         return 0;
 
     mShadowMat = IDENTITY_MATRIX4X3;
@@ -765,8 +760,8 @@ int daBook_c::InitResources() {
 
 int daBookGen_c::InitResources() {
     mSpawnTimer = 0;
-    dExtSimpleModel_c::LoadFile(data_ov020_02114aa0);
-    dExtSimpleModel_c::LoadFile(data_ov020_02114ab8);
+    dExtSimpleModel_c::LoadFile(gBookModelFile);
+    dExtSimpleModel_c::LoadFile(gNomBookModelFile);
     LoadBlueCoinModel();
     return 1;
 }
@@ -801,10 +796,18 @@ daBook_c *daBook_c_classInit_SHOOT_BOOK() {
 
 /* Order is the retail initializer: model 0x2c8, model 0x2cb, anim 0x2c9,
  * anim 0x2ca. mwcc emits __sinit_d_a_book.cpp from these four definitions. */
-ModelFile data_ov020_02114aa0(0x2c8);
-ModelFile data_ov020_02114ab8(0x2cb);
-AnimFile data_ov020_02114aa8(0x2c9);
-AnimFile data_ov020_02114ab0(0x2ca);
+/* Runtime asset handles resolved through the overlay 0 file table. */
+enum daBook_c_AssetId {
+    ASSET_BOOK_BMD = 0x02c8,
+    ASSET_BOOK_ATTACK_BCA = 0x02c9,
+    ASSET_BOOK_ATTACK_LOOP_BCA = 0x02ca,
+    ASSET_NOM_BOOK_BMD = 0x02cb
+};
+
+ModelFile gBookModelFile(ASSET_BOOK_BMD);
+ModelFile gNomBookModelFile(ASSET_NOM_BOOK_BMD);
+AnimFile gBookAttackAnimationFile(ASSET_BOOK_ATTACK_BCA);
+AnimFile gBookAttackLoopAnimationFile(ASSET_BOOK_ATTACK_LOOP_BCA);
 
 extern "C" SpawnInfo<daBook_c> g_profile_KILLER_BOOK = {daBook_c_classInit_KILLER_BOOK,
                                                         327,

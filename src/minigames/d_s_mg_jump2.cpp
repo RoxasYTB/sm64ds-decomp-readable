@@ -1,6 +1,5 @@
 //cpp
-/* ov006/dScMgJump2_c -- the second jump minigame, 30 functions
- * (.text 0x020eebe8..0x020efc0c), ending with the factory
+/* ov006/dScMgJump2_c -- the second jump minigame, 30 functions, ending with the factory
  * dScMgJump2_c_classInit and the Jump2Popup constructor it registers.
  *
  * Functions run in REVERSE of ROM order (highest address first); do not
@@ -107,16 +106,11 @@ extern int Heyho_InitPool(Heyho *ptr, int n);
  * source order, and the ROM has it directly after the factory. */
 Jump2Popup::Jump2Popup() {}
 
-/* Reconstructed source-style name. `new dScMgJump2_c` reproduces it: the
- * inline dScMgD3DBase_c constructor (dScMgBase_c's C2, its vtable,
- * mDrawSubScreen, the empty loop over the two cameras, mParticle), then
- * this class's vtable and mPlayers, mHeyhos, mPopups and mModel.
- * Historical alias: dScMgJump2_c_Spawn. */
 dScMgJump2_c *dScMgJump2_c_classInit() {
     return new dScMgJump2_c;
 }
 
-/* The MG_JUMP2 profile. It shares one .data run (0x0213cc74..0x0213cca4)
+/* The MG_JUMP2 profile. It shares one .data run
  * with the {fn, 0} member-pointer constants the state functions below emit
  * for each `mState = &dScMgJump2_c::State_*`. */
 BaseSpawnInfo<dScMgJump2_c> g_profile_MG_JUMP2 = {

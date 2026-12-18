@@ -2,11 +2,6 @@
  * so Mario can bounce through the shapes that drop in. Child of
  * dScMgD3DBase_c, size 0x7bac from the factory's operator new.
  *
- * RTTI: dScMgTrampoline2_c : dScMgD3DBase_c; vtable ov006:0x0213fc7c.
- * Historical alias MgTrampolineTerror_Spawn. The element classes TrmpLine and
- * TrmpScorePopup are shared with dScMgTrampoline_c, Jump2Popup with
- * dScMgJump2_c. The state PMF remains #2497.
- *
  * The factory is `new dScMgTrampoline2_c`: the implicit constructor builds
  * the six element arrays through __cxa_vec_ctor in member order, and the
  * empty inline destructor's member teardown runs them through
@@ -39,20 +34,20 @@ struct dScMgTrampoline2_c : dScMgD3DBase_c {
        uses: eight-byte PMF records in .data, dispatched by Behavior every
        frame. The State/Begin names are coined from the matched bodies; the
        ROM symbols were address-only. */
-    void StateDone();        /* ov006 0x02123b20 */
-    void StateWaitExit();    /* ov006 0x02123b24 */
-    void StateResults();     /* ov006 0x02123bf4 */
-    void StatePlay();        /* ov006 0x02123cb4 */
-    void StateIntro();       /* ov006 0x02124088 */
+    void StateDone();
+    void StateWaitExit();
+    void StateResults();
+    void StatePlay();
+    void StateIntro();
 
-    void BeginResults();     /* ov006 0x02123c78 */
-    void BeginPlay();        /* ov006 0x02124040 */
-    void BeginIntro();       /* ov006 0x02124228 */
+    void BeginResults();
+    void BeginPlay();
+    void BeginIntro();
 
-    void UpdateTouchInput(); /* ov006 0x02123938 */
-    void SpawnWave();        /* ov006 0x02123428 -- one random wave of shapes */
-    void InitDisplay();      /* ov006 0x021245a8 -- loads BG/OBJ screens */
-    void InitBrush(int layer); /* ov006 0x02122e20 -- fills the stroke layer */
+    void UpdateTouchInput();
+    void SpawnWave();
+    void InitDisplay();
+    void InitBrush(int layer);
 
     /* Current state; Behavior calls through it. */
     State mState;                 /* 0x5004 */
@@ -87,9 +82,9 @@ struct dScMgTrampoline2_c : dScMgD3DBase_c {
        its manifest owns and verifies that table. The shared base supplies
        reconstructed callback names and signatures, not original-name proof. */
     s32 InitResources();      /* slot 0 -- src/minigames/d_s_mg_trampoline2.cpp */
-    s32 CleanupResources();   /* slot 3 -- ov006 0x0212318c */
-    s32 Behavior();           /* slot 6 -- ov006 0x02123340 */
-    s32 Render();             /* slot 9 -- ov006 0x021231ac */
+    s32 CleanupResources();
+    s32 Behavior();
+    s32 Render();
 };
 
 typedef char

@@ -1,0 +1,27 @@
+N8	main	0x02012790	Sound_PlayBank2_2D	returns Sound::Play2D(2, id), the C twin of Sound::PlayBank2_2D; 75 minigame calls
+N8	main	0x0201277c	Sound_PlayBank3_2D	returns Sound::Play2D(3, id), the C twin of Sound::PlayBank3_2D
+N8	main	0x020126e8	Sound_PanFromScreenX	maps an fx32 screen x to a pan 0x1a..0x66 (x * 0x4c / 0x100000 + 0x1a, clamped); its callers pass a sprite x
+N8	main	0x02012718	Sound_PlayBank2AtX	plays bank-2 sound `id` with the pan Sound_PanFromScreenX(x) gives; 90 minigame calls
+N8	main	0x020126ac	Sound_PlayBank2Ex	forwards its five arguments to func_020127ec with bank 2 (the bank-2 form of the full play call)
+N8	main	0x02013580	SaveData_GetMgRecord	returns data_0209caf4[table][index], the minigame record words; Mg_GetSavedRecord0/1 read records through it
+N8	main	0x02013568	SaveData_SetMgRecord	stores data_0209caf4[table][index] = value; Mg_SaveRecordPair writes records through it
+N8	main	0x02012174	Sound_PlayCharVoice2D	Sound::Play2D(1, b + data_02075250[a]): the 2D form of Sound::PlayCharVoice
+N8	main	0x02016a14	SetDiffuse	dExtSimpleModel_c member, body data.SetDiffuse(color)
+N8	main	0x02016a04	SetAmbient	dExtSimpleModel_c member, body data.SetAmbient(color)
+N8	main	0x020169f4	SetEmission	dExtSimpleModel_c member, body data.SetEmission(color)
+N8	main	0x020169d8	SetMaterialEmission	dExtSimpleModel_c member, body data.SetMaterialEmission(value, index)
+N2	ov002	0x0210bb7c	sCloudViewPositions	Render draws the obj_kumo model at these three translations (d_a_demo.cpp, N3; the ov002 gap belongs to N2)
+N2	ov002	0x0210bba0	sDollSprites	DrawDolls renders entry dolls[i].frame (d_a_demo.cpp, N3; the ov002 gap belongs to N2)
+N2	ov002	0x0210bc88	sDemoAnimEntries	SetAnimEntry/UpdateAnim rows; 13 Peach ending rows (d_a_demo.cpp, N3; the ov002 gap belongs to N2)
+N2	ov002	0x0210bcf0	sDemoPeachEndingAnimList	gGameMode 2 BCA list: the 13 peach_ed animations (d_a_demo.cpp, N3; the ov002 gap belongs to N2)
+N2	ov002	0x0210bd24	sDemoPeachEndingTexSeqList	gGameMode 2 BTP list: the 13 matching texture sequences (d_a_demo.cpp, N3; the ov002 gap belongs to N2)
+N2	ov002	0x0210bddc	sScrollCenterSprite	DrawCenterSprites draws it twice at x 0x80 (d_a_demo.cpp, N3; the ov002 gap belongs to N2)
+N2	ov002	0x0210be1c	sScrollCrossingSprites	StepSprites draws entry i for slot i (d_a_demo.cpp, N3; the ov002 gap belongs to N2)
+N4	ov091	0x0213533c	sHyuhyuGustFlyMainPmf	PMF constant, relocation to daHyuhyu_c::StateGustFlyMain; copied into sHyuhyuGustFlyState (d_a_hyuhyu.cpp, N3)
+N4	ov091	0x02135344	sHyuhyuGustFlyInitPmf	PMF constant, relocation to daHyuhyu_c::StateGustFlyInit; copied into sHyuhyuGustFlyState (d_a_hyuhyu.cpp, N3)
+N4	ov091	0x0213534c	sHyuhyuBlowInitPmf	PMF constant, relocation to daHyuhyu_c::StateBlowInit; copied into sHyuhyuBlowState (d_a_hyuhyu.cpp, N3)
+N4	ov091	0x02135354	sHyuhyuBlowMainPmf	PMF constant, relocation to daHyuhyu_c::StateBlowMain; copied into sHyuhyuBlowState (d_a_hyuhyu.cpp, N3)
+N4	ov091	0x0213535c	sHyuhyuWaitMainPmf	PMF constant, relocation to daHyuhyu_c::StateWaitMain; copied into sHyuhyuWaitState (d_a_hyuhyu.cpp, N3)
+N4	ov091	0x02135364	sHyuhyuWaitInitPmf	PMF constant, relocation to daHyuhyu_c::StateWaitInit; copied into sHyuhyuWaitState (d_a_hyuhyu.cpp, N3)
+N4	ov026	0x02113dd0	sSuikomiState0Pmf	PMF constant, relocation to daWater_Suikomi_c::State0; copied into sSuikomiState (d_a_water_suikomi.cpp, N3)
+N4	ov026	0x02113dd8	sSuikomiInitState0Pmf	PMF constant, relocation to daWater_Suikomi_c::InitState0; copied into sSuikomiState (d_a_water_suikomi.cpp, N3)

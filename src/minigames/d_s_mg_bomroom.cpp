@@ -7,15 +7,6 @@
  *
  * A bomb is sorted once dropped in its pen: x under 0x40 or over 0xc0, y
  * between 0x40 and 0x80.
- *
- * This TU is the class's whole linker unit: 81 functions, .text
- * 0x020d5a54..0x020d95a4. It opens with the destructor, which the header
- * declares first and out of line, so this file is the key function and
- * emits the vtable and the RTTI chain. Then come the unnamed helpers and
- * round states, StartRound, Render, Behavior and InitResources, and it
- * closes with the registry factory dScMgBomroom_c_classInit. Functions run
- * in ROM order under
- * `#pragma defer_codegen off`; do not reorder.
  */
 
 // leftovers: the roaming steps read the table into a block-scoped fx16
@@ -42,68 +33,68 @@
 
 extern "C" {
 extern void Hud_RenderSprite(OamAttr *a0, int a1, int a2, int a3, int a4);
-OamAttr data_ov006_02134514[5] = {
+OamAttr sBomroomPenGateSprite0[5] = {
     {0x8000, 0x01fd, 0x101a, 0x0000}, {0x80f0, 0x01fd, 0x101a, 0x0000},
     {0x0010, 0x01fd, 0x105a, 0x0000}, {0x0018, 0x01fd, 0x105a, 0x0000},
     {0x0020, 0x01fd, 0x101b, 0xffff},
 };
-OamAttr data_ov006_0213466c[10] = {
+OamAttr sBomroomPenGateSprite1[10] = {
     {0x00ef, 0x4000, 0x1094, 0x0000}, {0x80ef, 0x0010, 0x1096, 0x0000},
     {0x40ff, 0x0000, 0x10d4, 0x0000}, {0x00ff, 0x0010, 0x10d6, 0x0000},
     {0x0017, 0x4000, 0x10d7, 0x0000}, {0x8017, 0x0010, 0x10d9, 0x0000},
     {0x4007, 0x0000, 0x10f4, 0x0000}, {0x0007, 0x0010, 0x10f6, 0x0000},
     {0x400f, 0x0000, 0x10b7, 0x0000}, {0x000f, 0x0010, 0x10b9, 0xffff},
 };
-OamAttr data_ov006_021345ec[8] = {
+OamAttr sBomroomPenGateSprite2[8] = {
     {0x000f, 0x4000, 0x1014, 0x0000}, {0x800f, 0x0010, 0x1016, 0x0000},
     {0x401f, 0x0000, 0x1054, 0x0000}, {0x001f, 0x0010, 0x1056, 0x0000},
     {0x00ef, 0x4000, 0x1014, 0x0000}, {0x80ef, 0x0010, 0x1016, 0x0000},
     {0x40ff, 0x0000, 0x1054, 0x0000}, {0x00ff, 0x0010, 0x1056, 0xffff},
 };
-OamAttr data_ov006_02134484[4] = {
+OamAttr sBomroomPenGateSprite3[4] = {
     {0x800f, 0x8000, 0x1017, 0x0000},
     {0x800f, 0x4010, 0x1019, 0x0000},
     {0x80e7, 0x8000, 0x1097, 0x0000},
     {0x80e7, 0x4010, 0x1099, 0xffff},
 };
-OamAttr data_ov006_0213456c[8] = {
+OamAttr sBomroomPenGateSprite4[8] = {
     {0x8010, 0x01fd, 0x101a, 0x0000}, {0x80e0, 0x01fd, 0x101a, 0x0000},
     {0x0000, 0x01fd, 0x101b, 0x0000}, {0x0030, 0x01fd, 0x101b, 0x0000},
     {0x00f0, 0x01fd, 0x105a, 0x0000}, {0x00f8, 0x01fd, 0x105a, 0x0000},
     {0x0020, 0x01fd, 0x105a, 0x0000}, {0x0028, 0x01fd, 0x105a, 0xffff},
 };
-OamAttr data_ov006_021344c4[5] = {
+OamAttr sBomroomPenGateSprite5[5] = {
     {0x8000, 0x01fb, 0x101a, 0x0000}, {0x0010, 0x01fb, 0x105a, 0x0000},
     {0x0018, 0x01fb, 0x105a, 0x0000}, {0x0020, 0x01fb, 0x101b, 0x0000},
     {0x80f0, 0x01fb, 0x101a, 0xffff},
 };
-OamAttr data_ov006_0213453c[6] = {
+OamAttr sBomroomPenGateSprite6[6] = {
     {0x80ef, 0x91f0, 0x1094, 0x0000}, {0x80ef, 0x51e8, 0x1096, 0x0000},
     {0x000f, 0x51f0, 0x10b7, 0x0000}, {0x800f, 0x11e8, 0x10b9, 0x0000},
     {0x401f, 0x11f0, 0x10f7, 0x0000}, {0x001f, 0x11e8, 0x10f9, 0xffff},
 };
-OamAttr data_ov006_0213462c[8] = {
+OamAttr sBomroomPenGateSprite7[8] = {
     {0x000f, 0x51f0, 0x1014, 0x0000}, {0x800f, 0x11e8, 0x1016, 0x0000},
     {0x401f, 0x11f0, 0x1054, 0x0000}, {0x001f, 0x11e8, 0x1056, 0x0000},
     {0x00ef, 0x51f0, 0x1014, 0x0000}, {0x80ef, 0x11e8, 0x1016, 0x0000},
     {0x40ff, 0x11f0, 0x1054, 0x0000}, {0x00ff, 0x11e8, 0x1056, 0xffff},
 };
-OamAttr data_ov006_021344a4[4] = {
+OamAttr sBomroomPenGateSprite8[4] = {
     {0x80e7, 0x91f0, 0x1097, 0x0000},
     {0x80e7, 0x51e8, 0x1099, 0x0000},
     {0x800f, 0x91f0, 0x1017, 0x0000},
     {0x800f, 0x51e8, 0x1019, 0xffff},
 };
-OamAttr data_ov006_021345ac[8] = {
+OamAttr sBomroomPenGateSprite9[8] = {
     {0x8010, 0x01fb, 0x101a, 0x0000}, {0x0020, 0x01fb, 0x105a, 0x0000},
     {0x0028, 0x01fb, 0x105a, 0x0000}, {0x0030, 0x01fb, 0x101b, 0x0000},
     {0x80e0, 0x01fb, 0x101a, 0x0000}, {0x00f0, 0x01fb, 0x105a, 0x0000},
     {0x00f8, 0x01fb, 0x105a, 0x0000}, {0x0000, 0x01fb, 0x101b, 0xffff},
 };
 OamAttr *sBomroomPenGateSprites[] = {
-    data_ov006_02134514, data_ov006_0213466c, data_ov006_021345ec, data_ov006_02134484,
-    data_ov006_0213456c, data_ov006_021344c4, data_ov006_0213453c, data_ov006_0213462c,
-    data_ov006_021344a4, data_ov006_021345ac,
+    sBomroomPenGateSprite0, sBomroomPenGateSprite1, sBomroomPenGateSprite2, sBomroomPenGateSprite3,
+    sBomroomPenGateSprite4, sBomroomPenGateSprite5, sBomroomPenGateSprite6, sBomroomPenGateSprite7,
+    sBomroomPenGateSprite8, sBomroomPenGateSprite9,
 };
 extern const int sBomroomMarkerY[2] = {16, 180};
 extern const int sBomroomPenGateX[2] = {0, 256};
@@ -113,68 +104,68 @@ extern const int sBomroomPenGateY[2] = {80, 80};
 extern const u16 sBomroomSpawnDelays[16] = {
     96, 96, 96, 72, 48, 96, 72, 72, 96, 32, 96, 72, 96, 96, 96, 96,
 };
-OamAttr data_ov006_02134340[6] = {
+OamAttr sBomroomHatchPanelSprite0[6] = {
     {0x00fb, 0x01f8, 0x101c, 0x0000}, {0x00fb, 0x01f0, 0x101c, 0x0000},
     {0x00fb, 0x01e8, 0x101c, 0x0000}, {0x00fb, 0x0000, 0x101c, 0x0000},
     {0x00fb, 0x0008, 0x101c, 0x0000}, {0x00fb, 0x0010, 0x101c, 0xffff},
 };
-OamAttr data_ov006_021342d0[4] = {
+OamAttr sBomroomHatchPanelSprite1[4] = {
     {0x40f8, 0x01e7, 0x1097, 0x0000},
     {0x00f8, 0x01f7, 0x1099, 0x0000},
     {0x40f8, 0x1009, 0x1097, 0x0000},
     {0x00f8, 0x1001, 0x1099, 0xffff},
 };
-OamAttr data_ov006_021342f0[4] = {
+OamAttr sBomroomHatchPanelSprite2[4] = {
     {0x80f0, 0x01e4, 0x101a, 0x0000},
     {0x80f0, 0x0014, 0x101a, 0x0000},
     {0x40f8, 0x01f0, 0x003c, 0x0000},
     {0x40f8, 0x0000, 0x003d, 0xffff},
 };
-OamAttr data_ov006_02134310[6] = {
+OamAttr sBomroomHatchPanelSprite3[6] = {
     {0x40f8, 0x0018, 0x1097, 0x0000}, {0x00f8, 0x0028, 0x1099, 0x0000},
     {0x40f8, 0x11d8, 0x1097, 0x0000}, {0x00f8, 0x11d0, 0x1099, 0x0000},
     {0x40f8, 0x01f0, 0x005c, 0x0000}, {0x40f8, 0x0000, 0x005d, 0xffff},
 };
-OamAttr data_ov006_02134370[6] = {
+OamAttr sBomroomHatchPanelSprite4[6] = {
     {0x00fb, 0x01e0, 0x101c, 0x0000}, {0x00fb, 0x01d8, 0x101c, 0x0000},
     {0x00fb, 0x01d0, 0x101c, 0x0000}, {0x00fb, 0x0018, 0x101c, 0x0000},
     {0x00fb, 0x0020, 0x101c, 0x0000}, {0x00fb, 0x0028, 0x101c, 0xffff},
 };
 OamAttr *sBomroomHatchPanelSprites[] = {
-    data_ov006_02134340, data_ov006_021342d0, data_ov006_021342f0,
-    data_ov006_02134310, data_ov006_02134370,
+    sBomroomHatchPanelSprite0, sBomroomHatchPanelSprite1, sBomroomHatchPanelSprite2,
+    sBomroomHatchPanelSprite3, sBomroomHatchPanelSprite4,
 };
-OamAttr data_ov006_02134404[8] = {
+OamAttr sBomroomTopDoorSprite0[8] = {
     {0x00f4, 0x41e8, 0x1014, 0x0000}, {0x80f4, 0x01f8, 0x1016, 0x0000},
     {0x4004, 0x01e8, 0x1054, 0x0000}, {0x0004, 0x01f8, 0x1056, 0x0000},
     {0x00f4, 0x5008, 0x1014, 0x0000}, {0x80f4, 0x1000, 0x1016, 0x0000},
     {0x4004, 0x1008, 0x1054, 0x0000}, {0x0004, 0x1000, 0x1056, 0xffff},
 };
-OamAttr data_ov006_021343a0[2] = {
+OamAttr sBomroomTopDoorSprite1[2] = {
     {0x80f4, 0x81e8, 0x1017, 0x0000},
     {0x80f4, 0x9008, 0x1017, 0xffff},
 };
-OamAttr data_ov006_021343e4[4] = {
+OamAttr sBomroomTopDoorSprite2[4] = {
     {0x80f4, 0x41e5, 0x101f, 0x0000},
     {0x80f4, 0x4013, 0x101f, 0x0000},
     {0x0014, 0x01e5, 0x107a, 0x0000},
     {0x0014, 0x0013, 0x107a, 0xffff},
 };
-OamAttr data_ov006_021343c4[4] = {
+OamAttr sBomroomTopDoorSprite3[4] = {
     {0x80f4, 0x8017, 0x1017, 0x0000},
     {0x80f4, 0x4027, 0x1019, 0x0000},
     {0x80f4, 0x91d9, 0x1017, 0x0000},
     {0x80f4, 0x51d1, 0x1019, 0xffff},
 };
-OamAttr data_ov006_02134444[8] = {
+OamAttr sBomroomTopDoorSprite4[8] = {
     {0x00f4, 0x4018, 0x1014, 0x0000}, {0x80f4, 0x0028, 0x1016, 0x0000},
     {0x4004, 0x0018, 0x1054, 0x0000}, {0x0004, 0x0028, 0x1056, 0x0000},
     {0x00f4, 0x51d8, 0x1014, 0x0000}, {0x80f4, 0x11d0, 0x1016, 0x0000},
     {0x4004, 0x11d8, 0x1054, 0x0000}, {0x0004, 0x11d0, 0x1056, 0xffff},
 };
 OamAttr *sBomroomTopDoorSprites[] = {
-    data_ov006_02134404, data_ov006_021343a0, data_ov006_021343e4,
-    data_ov006_021343c4, data_ov006_02134444,
+    sBomroomTopDoorSprite0, sBomroomTopDoorSprite1, sBomroomTopDoorSprite2,
+    sBomroomTopDoorSprite3, sBomroomTopDoorSprite4,
 };
 
 extern unsigned char *sBomroomBombFrameTimes[];
@@ -182,33 +173,33 @@ extern unsigned char sBomroomBombFrameCounts[];
 extern void Mg_RenderSpriteBoth(OamAttr *a0, int a1, int a2, int a3, int a4);
 extern unsigned char *sBomroomBombSprites[];
 extern unsigned char *sBomroomBombLitSprites[];
-extern "C" char data_ov006_02133dd0[];
-extern "C" char data_ov006_02133dc8[];
-extern "C" char data_ov006_02133dc0[];
-extern "C" char data_ov006_02133db8[];
-extern "C" char data_ov006_02133e00[];
-extern "C" char data_ov006_02133df8[];
-extern "C" char data_ov006_02133df0[];
-extern "C" char data_ov006_02133de8[];
-extern "C" char data_ov006_02133de0[];
-extern "C" char data_ov006_02133dd8[];
-extern "C" char data_ov006_02133c98[];
-extern "C" char data_ov006_02133c90[];
-extern "C" char data_ov006_02133c88[];
-extern "C" char data_ov006_02133c80[];
-extern "C" char data_ov006_02133c78[];
-extern "C" char data_ov006_02133c70[];
-extern "C" char data_ov006_02133ca8[];
-extern "C" char data_ov006_02133cb8[];
-extern "C" char data_ov006_02133ca0[];
-extern "C" char data_ov006_02133cc0[];
-extern "C" char data_ov006_02133cc8[];
-extern "C" char data_ov006_02133cb0[];
-extern "C" char data_ov006_02133ce8[];
-extern "C" char data_ov006_02133d50[];
+extern "C" char sBomroomBombsSprite0[];
+extern "C" char sBomroomBombsSprite1[];
+extern "C" char sBomroomBombsSprite2[];
+extern "C" char sBomroomBombsSprite3[];
+extern "C" char sBomroomBombsSprite4[];
+extern "C" char sBomroomBombsSprite5[];
+extern "C" char sBomroomBombsSprite6[];
+extern "C" char sBomroomBombsSprite7[];
+extern "C" char sBomroomBombsSprite8[];
+extern "C" char sBomroomBombsSprite9[];
+extern "C" char sBomroomBombsSprite10[];
+extern "C" char sBomroomBombsSprite11[];
+extern "C" char sBomroomBombsSprite12[];
+extern "C" char sBomroomBombsSprite13[];
+extern "C" char sBomroomBombsSprite14[];
+extern "C" char sBomroomBombsSprite15[];
+extern "C" char sBomroomBombsSprite16[];
+extern "C" char sBomroomBombsSprite17[];
+extern "C" char sBomroomBombsSprite18[];
+extern "C" char sBomroomBombsSprite19[];
+extern "C" char sBomroomBombsSprite20[];
+extern "C" char sBomroomBombsSprite21[];
+extern "C" char sBomroomBombsSprite22[];
+extern "C" char sBomroomBombsSprite23[];
 extern OamAttr *sBomroomBombsSprites[];
 extern void RenderOamMainScreen(OamAttr *a0, int a1, int a2, int a3, int a4);
-OamAttr data_ov006_02134f34[21] = {
+OamAttr sBomroomRoundOverSprite0[21] = {
     {0x00f8, 0x01f8, 0x011d, 0x0000}, {0x00f8, 0x01f0, 0x011d, 0x0000},
     {0x00f8, 0x01e8, 0x011d, 0x0000}, {0x00f8, 0x01e0, 0x011d, 0x0000},
     {0x00f8, 0x01d8, 0x011d, 0x0000}, {0x00f8, 0x01d0, 0x011d, 0x0000},
@@ -221,55 +212,55 @@ OamAttr data_ov006_02134f34[21] = {
     {0x00f8, 0x0000, 0x011d, 0x0000}, {0x00f8, 0x01f8, 0x011d, 0x0000},
     {0x00f8, 0x0048, 0x011d, 0xffff},
 };
-OamAttr *sBomroomRoundOverSprites = data_ov006_02134f34;
-OamAttr data_ov006_02133b60[8] = {
+OamAttr *sBomroomRoundOverSprites = sBomroomRoundOverSprite0;
+OamAttr sBomroomMarkerPlainSprite0[8] = {
     {0x00f0, 0x41f0, 0x0110, 0x0000}, {0x4000, 0x01f0, 0x0150, 0x0000},
     {0x80f0, 0x0000, 0x0111, 0x0000}, {0x0000, 0x0000, 0x0151, 0x0000},
     {0x80f0, 0x0008, 0x0112, 0x0000}, {0x0000, 0x0008, 0x0152, 0x0000},
     {0x80f8, 0x0010, 0x0133, 0x0000}, {0x00f0, 0x0010, 0x0154, 0xffff},
 };
-OamAttr data_ov006_02133ba0[8] = {
+OamAttr sBomroomMarkerPlainSprite1[8] = {
     {0x00f0, 0x41f0, 0x0114, 0x0000}, {0x80f0, 0x0000, 0x0115, 0x0000},
     {0x80f0, 0x0008, 0x0116, 0x0000}, {0x4000, 0x01f0, 0x0150, 0x0000},
     {0x4000, 0x0000, 0x0151, 0x0000}, {0x0000, 0x0010, 0x0153, 0x0000},
     {0x00f8, 0x0010, 0x0133, 0x0000}, {0x00f0, 0x0010, 0x0154, 0xffff},
 };
-OamAttr data_ov006_02133af0[7] = {
+OamAttr sBomroomMarkerPlainSprite2[7] = {
     {0x00f0, 0x41f0, 0x0117, 0x0000}, {0x00f0, 0x4000, 0x0118, 0x0000},
     {0x4000, 0x01f0, 0x0150, 0x0000}, {0x4000, 0x0000, 0x0151, 0x0000},
     {0x0000, 0x0010, 0x0153, 0x0000}, {0x00f8, 0x0010, 0x0133, 0x0000},
     {0x00f0, 0x0010, 0x0154, 0xffff},
 };
-OamAttr data_ov006_02133b28[7] = {
+OamAttr sBomroomMarkerPlainSprite3[7] = {
     {0x00f0, 0x41f0, 0x011a, 0x0000}, {0x00f0, 0x4000, 0x011b, 0x0000},
     {0x4000, 0x01f0, 0x0150, 0x0000}, {0x4000, 0x0000, 0x0151, 0x0000},
     {0x0000, 0x0010, 0x0153, 0x0000}, {0x00f8, 0x0010, 0x0133, 0x0000},
     {0x00f0, 0x0010, 0x0154, 0xffff},
 };
-OamAttr *sBomroomMarkerPlainSprites[] = {data_ov006_02133b60, data_ov006_02133ba0,
-                                         data_ov006_02133af0, data_ov006_02133b28};
-OamAttr data_ov006_02133ab0[3] = {
+OamAttr *sBomroomMarkerPlainSprites[] = {sBomroomMarkerPlainSprite0, sBomroomMarkerPlainSprite1,
+                                         sBomroomMarkerPlainSprite2, sBomroomMarkerPlainSprite3};
+OamAttr sBomroomMarkerLitSprite0[3] = {
     {0x40fc, 0x21f0, 0x0134, 0x0000},
     {0x40fc, 0x2000, 0x0135, 0x0000},
     {0x00fc, 0x0010, 0x0113, 0xffff},
 };
-OamAttr data_ov006_02133a98[3] = {
+OamAttr sBomroomMarkerLitSprite1[3] = {
     {0x40fc, 0x21f0, 0x0137, 0x0000},
     {0x40fc, 0x2000, 0x0138, 0x0000},
     {0x00fc, 0x0010, 0x0113, 0xffff},
 };
-OamAttr data_ov006_02133a80[3] = {
+OamAttr sBomroomMarkerLitSprite2[3] = {
     {0x40fc, 0x21f0, 0x013a, 0x0000},
     {0x40fc, 0x2000, 0x013b, 0x0000},
     {0x00fc, 0x0010, 0x0113, 0xffff},
 };
-OamAttr data_ov006_02133ac8[3] = {
+OamAttr sBomroomMarkerLitSprite3[3] = {
     {0x40fc, 0x21f0, 0x0130, 0x0000},
     {0x40fc, 0x2000, 0x0131, 0x0000},
     {0x00fc, 0x0010, 0x0113, 0xffff},
 };
-OamAttr *sBomroomMarkerLitSprites[] = {data_ov006_02133ab0, data_ov006_02133a98,
-                                       data_ov006_02133a80, data_ov006_02133ac8};
+OamAttr *sBomroomMarkerLitSprites[] = {sBomroomMarkerLitSprite0, sBomroomMarkerLitSprite1,
+                                       sBomroomMarkerLitSprite2, sBomroomMarkerLitSprite3};
 extern int Mg_GetSubmittedScore(void);
 extern void *LoadFile(int handle);
 extern void DecompressLZ16(void *src, void *dst);
@@ -2049,10 +2040,6 @@ s32 dScMgBomroom_c::InitResources() {
     return 1;
 }
 
-/* Reconstructed source-style name: SM64DS proves dScMgBomroom_c through RTTI,
- * allocation size, vtable identity, and the MG_BOMROOM registry profile;
- * later EAD lineage supplies classInit. Exact original spelling is not
- * preserved. Historical alias: MgSortOrSplode_Spawn. */
 void *dScMgBomroom_c_classInit() {
     return new dScMgBomroom_c;
 }
@@ -2104,5 +2091,4 @@ extern "C" PMF sBomroomTopDoorStateTable[4] = {
     &dScMgBomroom_c::TopDoor_StateClosing,
 };
 
-/* sCardSwapRequested at +4, data_ov006_02141770 at +8. */
 int sCardSelectLocked[3];

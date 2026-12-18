@@ -46,7 +46,7 @@ struct daObjBlockS_c : dBgActor_c {
     Vector3 mFloorNormal; /* 0x4dc */
     Vector3 mHomePos;     /* 0x4e8 */
     /* Offset of the crate from the carrying player's hand, fix12: eased toward
-       a per-case target row (data_ov098_0213bf60) and handed to
+       a per-case target row (sWbmCarryOffsets) and handed to
        dActor_c::UpdateCarry as its Vector3. Zeroed when nothing carries it. */
     Vector3 mCarryOffset;       /* 0x4f4 */
     s16 mHomeAngleX;            /* 0x500 */

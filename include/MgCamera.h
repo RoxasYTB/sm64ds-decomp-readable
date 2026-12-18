@@ -1,7 +1,7 @@
 /* MgCamera: the 0xbc-byte camera the minigame scenes embed. The name is
  * COINED. The ROM has no typeinfo, vtable or out-of-line member for it,
  * and its routines are the Camera_* functions at the head of ov006
- * (src/minigames/unit020bfec0.cpp). It is NOT dCamera_c, the stage camera.
+ * (src/minigames/d_mg_hosts.cpp). It is NOT dCamera_c, the stage camera.
  *
  * dScMgSingle3DBase_c holds one at 0x4660 and dScMgD3DBase_c holds two at
  * 0x466c. dScMgD3DBase_c's array strides by 0xbc, and 0x4660 + 0xbc is where

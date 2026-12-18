@@ -1,13 +1,5 @@
 //cpp
-/* Dorrie (DOSSY) and the cap she wears (DOSSY_CAP), plus the platform
- * element of mPlatforms. ov065 0x02117f40..0x021196d8, 29 functions.
- *
- * _ZTS9daDossy_c 0x0211cd34, _ZTS12daDossyCap_c 0x0211cd58, each naming
- * _ZTI8dActor_c. _ZTV9daDossy_c 0x0211ce48, _ZTV12daDossyCap_c 0x0211cdc4.
- * Both destructors are inline, so each D1/D0 pair lands at the bottom of
- * the run and InitResources is the key function. Highest address first.
- *
- * The platform loops index mPlatforms[i] and compile under the default
+/* The platform loops index mPlatforms[i] and compile under the default
  * optimisation: the 0x200-stride pointers the ROM walks are strength
  * reduction's, not the source's.
  */
@@ -23,7 +15,7 @@
 // - daDossyCap_c::Render tests the cap-icon flag as `(flags << 30) >> 31`.
 //   `>> 1 & 1` selects asr/ands instead of lsl/lsrs.
 // - data_ov065_* keep their address names, including the state table
-//   data_ov065_0211d7fc.
+//   sDossyStates.
 // - HeadStoodOnCallback and BodyStoodOnCallback are veneers. The first
 //   argument is not the actor: each veneer calls the method on its second
 //   argument, passing the third.
@@ -70,10 +62,10 @@ typedef enum { FALSE = 0, TRUE = 1 } BOOL;
 /* The collision-property block InitResources hands to dBgW_Kc::SetFile: the
    0x20-byte record whose header and entries dBgW_Kc reads. */
 
-extern ModelFile data_ov065_0211d720;
-extern AnimFile data_ov065_0211d768;
-extern AnimFile data_ov065_0211d748;
-extern AnimFile data_ov065_0211d770;
+extern ModelFile gDossyModelFile;
+extern AnimFile gDossyHeadDownAnimationFile;
+extern AnimFile gDossyHeadUpAnimationFile;
+extern AnimFile gDossySwimAnimationFile;
 extern ClsnFile gDossyArmLCollisionFile;
 extern ClsnFile gDossyArmRCollisionFile;
 extern ClsnFile gDossyLegLCollisionFile;
@@ -83,20 +75,20 @@ extern ClsnFile gDossyBodyCollisionFile;
 extern ClsnFile gDossyHeadCollisionFile;
 
 extern "C" {
-extern const u8 data_ov065_0211c078[8] = {
+extern const u8 sPlatformBones[8] = {
     0, 3, 4, 1, 2, 6, 7, 0,
 };
-extern SharedFilePtr *const data_ov065_0211c080[3] = {
-    &data_ov065_0211d768,
-    &data_ov065_0211d748,
-    &data_ov065_0211d770,
+extern SharedFilePtr *const sDossyAnimFiles[3] = {
+    &gDossyHeadDownAnimationFile,
+    &gDossyHeadUpAnimationFile,
+    &gDossySwimAnimationFile,
 };
-extern SharedFilePtr *const data_ov065_0211c08c[7] = {
+extern SharedFilePtr *const sDossyCollisionFiles[7] = {
     &gDossyBodyCollisionFile, &gDossyNeckCollisionFile, &gDossyHeadCollisionFile,
     &gDossyArmLCollisionFile, &gDossyArmRCollisionFile, &gDossyLegLCollisionFile,
     &gDossyLegRCollisionFile,
 };
-extern CLPS_Block *data_ov065_0211cd68[7];
+extern CLPS_Block *sDorriePlatformClps[7];
 extern ModelFile gWarioCapModelFile;
 
 int *Vec3_LslInPlace(Vector3 *v, s32 sh);
@@ -104,7 +96,7 @@ extern int AngleDiff(int a, int b);
 }
 
 typedef void (daDossy_c::*StateFunc)();
-extern "C" StateFunc data_ov065_0211d7fc[];
+extern "C" StateFunc sDossyStates[];
 
 DorriePlatform::DorriePlatform() {}
 
@@ -159,19 +151,19 @@ int daDossyCap_c::InitResources() {
 int daDossy_c::InitResources() {
     int i;
     int j;
-    BMD_File *f = dExtSimpleModel_c::LoadFile(data_ov065_0211d720);
+    BMD_File *f = dExtSimpleModel_c::LoadFile(gDossyModelFile);
     mAnmModel.SetFile(f, 1, -1);
     dExtSimpleModel_c::LoadFile(gWarioCapModelFile);
     for (i = 0; i < 3; i++)
-        dExtFrameCtrl_c::LoadFile(*data_ov065_0211c080[i]);
-    mAnmModel.SetAnim((BCA_File *)data_ov065_0211d770.filePtr, 0, 0x1000, 0);
+        dExtFrameCtrl_c::LoadFile(*sDossyAnimFiles[i]);
+    mAnmModel.SetAnim((BCA_File *)gDossySwimAnimationFile.filePtr, 0, 0x1000, 0);
     UpdateModelMatrix();
     UpdatePlatformMatrices();
 
     for (j = 0; j < 7; j++) {
-        KCL_File *kcl = dBgW_Kc::LoadFile(*data_ov065_0211c08c[j]);
+        KCL_File *kcl = dBgW_Kc::LoadFile(*sDossyCollisionFiles[j]);
         mPlatforms[j].mClsn.dBgW_KcMbg::SetFile(kcl, mPlatforms[j].mClsnNextMat, 0x1000, mAngle.y,
-                                                *data_ov065_0211cd68[j]);
+                                                *sDorriePlatformClps[j]);
         if ((unsigned)j <= 2) {
             mPlatforms[j].mClsn.SetBeforeClsnCallback(&dBgW::UpdatePosAndAngs);
             if (j == 2)
@@ -270,7 +262,7 @@ int daDossy_c::Behavior() {
     else
         ApproachLinear(mSinkHeight, 0, 0x1000);
 
-    (this->*data_ov065_0211d7fc[mState])();
+    (this->*sDossyStates[mState])();
 
     mDistToCenter = Vec3_HorzDist(&mPos, &mSpawnPos);
     mAngToCenter = Vec3_HorzAngle(&mPos, &mSpawnPos);
@@ -331,11 +323,11 @@ int daDossy_c::CleanupResources() {
     gWarioCapModelFile.Release();
     for (i = 0; i < 7; i++) {
         mPlatforms[i].mClsn.Disable();
-        data_ov065_0211c08c[i]->Release();
+        sDossyCollisionFiles[i]->Release();
     }
     for (i = 0; i < 3; i++)
-        data_ov065_0211c080[i]->Release();
-    data_ov065_0211d720.Release();
+        sDossyAnimFiles[i]->Release();
+    gDossyModelFile.Release();
     return 1;
 }
 
@@ -365,7 +357,7 @@ void daDossy_c::UpdatePlatformMatrices() {
     Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, mAngle.y);
     base = gScratchMtx;
     for (i = 0; i < 7; i++) {
-        ModelBone *bone = &mAnmModel.data.bones[data_ov065_0211c078[i]];
+        ModelBone *bone = &mAnmModel.data.bones[sPlatformBones[i]];
         {
             u16 tz = bone->rotZ;
             u16 ty = bone->rotY;
@@ -384,7 +376,7 @@ void daDossy_c::UpdatePlatformMatrices() {
         v.y = 0;
         v.z = 0;
         gScratchMtx = base;
-        MTX_Concat43(&mAnmModel.data.transforms[data_ov065_0211c078[i]], &gScratchMtx,
+        MTX_Concat43(&mAnmModel.data.transforms[sPlatformBones[i]], &gScratchMtx,
                      &gScratchMtx);
         v.x = gScratchMtx.t.x;
         v.y = gScratchMtx.t.y;
@@ -427,7 +419,7 @@ void daDossy_c::UpdateSwim() {
         mState++;
         mHorzSpeed = 0;
         mAngVelY = 0;
-        mAnmModel.SetAnim((BCA_File *)data_ov065_0211d768.filePtr, 0x40000000, 0x1000, 0);
+        mAnmModel.SetAnim((BCA_File *)gDossyHeadDownAnimationFile.filePtr, 0x40000000, 0x1000, 0);
         mCylClsn1.Clear();
         mCylClsn2.Clear();
         mStateTimer = 0;
@@ -497,7 +489,7 @@ void daDossy_c::UpdateHeadDown() {
                     ((daPly_c *)mClsnPlayer)->SetNoControlState(5, -1, 0) != 0) {
                     mState++;
                     mStateState = 0;
-                    mAnmModel.SetAnim((BCA_File *)data_ov065_0211d748.filePtr, 0x40000000, 0x1000,
+                    mAnmModel.SetAnim((BCA_File *)gDossyHeadUpAnimationFile.filePtr, 0x40000000, 0x1000,
                                       0);
                     mRider = mClsnPlayer;
                 }
@@ -509,7 +501,7 @@ void daDossy_c::UpdateHeadDown() {
         if (mStateTimer > 150) {
             mState++;
             mStateState = 0;
-            mAnmModel.SetAnim((BCA_File *)data_ov065_0211d748.filePtr, 0x40000000, 0x1000, 0);
+            mAnmModel.SetAnim((BCA_File *)gDossyHeadUpAnimationFile.filePtr, 0x40000000, 0x1000, 0);
         }
         mStateTimer++;
     }
@@ -521,7 +513,7 @@ void daDossy_c::UpdateHeadUp() {
         if (mAnmModel.Finished() == 0)
             return;
         mStateState = 1;
-        mAnmModel.SetAnim((BCA_File *)data_ov065_0211d770.filePtr, 0, 0x1000, 0);
+        mAnmModel.SetAnim((BCA_File *)gDossySwimAnimationFile.filePtr, 0, 0x1000, 0);
         if (mRider == 0)
             return;
         ((daPly_c *)mRider)->Unk_020ca150(5);
@@ -598,10 +590,10 @@ DorriePlatform::~DorriePlatform() {}
 
 /* The eleven file-scope resource handles, in retail initializer order: the
    model file, three animation files, then seven collision files. */
-ModelFile data_ov065_0211d720(ASSET_DOSSY_BMD);
-AnimFile data_ov065_0211d768(ASSET_DOSSY_HEAD_DOWN_BCA);
-AnimFile data_ov065_0211d748(ASSET_DOSSY_HEAD_UP_BCA);
-AnimFile data_ov065_0211d770(ASSET_DOSSY_SWIM_BCA);
+ModelFile gDossyModelFile(ASSET_DOSSY_BMD);
+AnimFile gDossyHeadDownAnimationFile(ASSET_DOSSY_HEAD_DOWN_BCA);
+AnimFile gDossyHeadUpAnimationFile(ASSET_DOSSY_HEAD_UP_BCA);
+AnimFile gDossySwimAnimationFile(ASSET_DOSSY_SWIM_BCA);
 ClsnFile gDossyArmLCollisionFile(ASSET_DOSSY_ARM_L_KCL);
 ClsnFile gDossyArmRCollisionFile(ASSET_DOSSY_ARM_R_KCL);
 ClsnFile gDossyLegLCollisionFile(ASSET_DOSSY_LEG_L_KCL);
@@ -612,14 +604,14 @@ ClsnFile gDossyHeadCollisionFile(ASSET_DOSSY_HEAD_KCL);
 
 /* The state table Behavior dispatches through: three pointer-to-member
    records. Retail stores the records as compiler temporaries in .data
-   (0x0211cd2c, 0x0211cd1c, 0x0211cd24) and the live table in .bss.
+ and the live table in .bss.
 
    Each handler is named for the animation the previous one installs before
    advancing mState, which makes the ring closed: InitResources and
    UpdateHeadUp both set ASSET_DOSSY_SWIM_BCA for slot 0, UpdateSwim sets
    ASSET_DOSSY_HEAD_DOWN_BCA for slot 1, and UpdateHeadDown sets
    ASSET_DOSSY_HEAD_UP_BCA for slot 2. */
-extern "C" StateFunc data_ov065_0211d7fc[3] = {
+extern "C" StateFunc sDossyStates[3] = {
     &daDossy_c::UpdateSwim,
     &daDossy_c::UpdateHeadDown,
     &daDossy_c::UpdateHeadUp,
@@ -629,7 +621,7 @@ extern "C" StateFunc data_ov065_0211d7fc[3] = {
    the table that picks one per platform. Platforms 0..2 select blocks 5..3,
    whose third word is 0x00041fc0 (a different wall property); the others
    select the 0x00000fc0 blocks. */
-CLPS_Block data_ov065_0211cec4[7] = {
+CLPS_Block sDorriePlatformClpsBlocks[7] = {
     {
         0x53504c43,
         0x0008,
@@ -671,8 +663,8 @@ CLPS_Block data_ov065_0211cec4[7] = {
      0x0001,
      {{0x00000fc0, 0x000000ff}, {0xffffffff, 0xffffffff}, {0xffffffff, 0xffffffff}}}};
 
-CLPS_Block *data_ov065_0211cd68[7] = {
-    &data_ov065_0211cec4[5], &data_ov065_0211cec4[4], &data_ov065_0211cec4[3],
-    &data_ov065_0211cec4[2], &data_ov065_0211cec4[1], &data_ov065_0211cec4[0],
-    &data_ov065_0211cec4[6],
+CLPS_Block *sDorriePlatformClps[7] = {
+    &sDorriePlatformClpsBlocks[5], &sDorriePlatformClpsBlocks[4], &sDorriePlatformClpsBlocks[3],
+    &sDorriePlatformClpsBlocks[2], &sDorriePlatformClpsBlocks[1], &sDorriePlatformClpsBlocks[0],
+    &sDorriePlatformClpsBlocks[6],
 };

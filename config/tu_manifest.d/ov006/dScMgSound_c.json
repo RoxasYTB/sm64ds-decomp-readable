@@ -704,14 +704,14 @@
       "evidence": "compiler PMF literal for &dScMgSound_c::Pop10_Update (0x0211a2c4), emitted by __sinit_d_s_mg_sound.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
-      "symbol": "data_ov006_0213f544",
+      "symbol": "sSoundPopsSprite1",
       "address": "0x0213f544",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "pop sprite OamAttr {0x8000, 0x8000, 0x002e, 0}; ROM words 80008000 0000002e; sSoundPopsSprites[1] (0x0213f6f4 relocation)"
     },
     {
-      "symbol": "data_ov006_0213f54c",
+      "symbol": "sSoundPopsSprite0",
       "address": "0x0213f54c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -949,7 +949,7 @@
       "evidence": "compiler PMF literal for &dScMgSound_c::Pop06_Fly (0x0211a910), emitted by __sinit_d_s_mg_sound.cpp; paired by its consumer relocation and by its own {fn, 0} relocation target"
     },
     {
-      "symbol": "data_ov006_0213f65c",
+      "symbol": "sSoundPopsSprite2",
       "address": "0x0213f65c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -1147,49 +1147,49 @@
       "evidence": "Full native152-byte storage begins0213f83c; public36-slot address point0213f844 covers144bytes. Complete range stops0213f8d4 before the following Teresa PMF."
     },
     {
-      "symbol": "data_ov006_02133be0",
+      "symbol": "sSoundNotesSprite5",
       "address": "0x02133be0",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "Two-sprite note OAM list; attr3 0xffff ends it."
     },
     {
-      "symbol": "data_ov006_02133bf0",
+      "symbol": "sSoundNotesSprite4",
       "address": "0x02133bf0",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "Two-sprite note OAM list; attr3 0xffff ends it."
     },
     {
-      "symbol": "data_ov006_02133c00",
+      "symbol": "sSoundNotesSprite6",
       "address": "0x02133c00",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "Two-sprite note OAM list; attr3 0xffff ends it."
     },
     {
-      "symbol": "data_ov006_02133c10",
+      "symbol": "sSoundNotesSprite2",
       "address": "0x02133c10",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "Three-sprite note OAM list; attr3 0xffff ends it."
     },
     {
-      "symbol": "data_ov006_02133c28",
+      "symbol": "sSoundNotesSprite3",
       "address": "0x02133c28",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "Three-sprite note OAM list; attr3 0xffff ends it."
     },
     {
-      "symbol": "data_ov006_02133c40",
+      "symbol": "sSoundNotesSprite1",
       "address": "0x02133c40",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "Three-sprite note OAM list; attr3 0xffff ends it."
     },
     {
-      "symbol": "data_ov006_02133c58",
+      "symbol": "sSoundNotesSprite0",
       "address": "0x02133c58",
       "size": "0x18",
       "binding": "STB_GLOBAL",
@@ -3467,7 +3467,7 @@
       "source": "0x213f6f0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213f54c",
+      "symbol": "sSoundPopsSprite0",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x213f54c"
@@ -3477,7 +3477,7 @@
       "source": "0x213f6f4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213f544",
+      "symbol": "sSoundPopsSprite1",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x213f544"
@@ -3487,7 +3487,7 @@
       "source": "0x213f6f8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213f65c",
+      "symbol": "sSoundPopsSprite2",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x213f65c"
@@ -3527,7 +3527,7 @@
       "source": "0x213f730",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02133c58",
+      "symbol": "sSoundNotesSprite0",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x2133c58"
@@ -3537,7 +3537,7 @@
       "source": "0x213f734",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02133c40",
+      "symbol": "sSoundNotesSprite1",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x2133c40"
@@ -3547,7 +3547,7 @@
       "source": "0x213f738",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02133c10",
+      "symbol": "sSoundNotesSprite2",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x2133c10"
@@ -3557,7 +3557,7 @@
       "source": "0x213f73c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02133c28",
+      "symbol": "sSoundNotesSprite3",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x2133c28"
@@ -3567,7 +3567,7 @@
       "source": "0x213f740",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02133bf0",
+      "symbol": "sSoundNotesSprite4",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x2133bf0"
@@ -3577,7 +3577,7 @@
       "source": "0x213f744",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02133be0",
+      "symbol": "sSoundNotesSprite5",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x2133be0"
@@ -3587,7 +3587,7 @@
       "source": "0x213f748",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02133c00",
+      "symbol": "sSoundNotesSprite6",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x2133c00"

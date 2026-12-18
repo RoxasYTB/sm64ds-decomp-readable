@@ -7,7 +7,7 @@
 //   approaches through mSpeed.x/mSpeed.z, and 19c selects the entry.
 // - CollectMinigameKey, StartMinigameMenu and Vec3_VertAngle are arm9
 //   helpers no header declares yet.
-// - The model handle data_ov085_021305d8 is constructed by daMip_c.
+// - The model handle gMipKeyModelFile is constructed by daMip_c.
 //   g_profile stays with the registry.
 
 #include "daObj_Mip_Key_c.h"
@@ -31,16 +31,16 @@ extern u8 gMsgBoxOpen;
 extern u8 gMsgChoiceResult;
 /* MIPS's model-file handle, owned and constructed by d_a_mip.cpp's static
  * init. */
-extern ModelFile data_ov085_021305d8;
+extern ModelFile gMipKeyModelFile;
 extern MipKeyState data_ov085_0213071c;
 extern MipKeyState data_ov085_0213072c;
 
 /* PMF literals in unowned .data; the initializer copies them pairwise
  * into the two state records below. */
-extern MipKeyPMF data_ov085_02130184;
-extern MipKeyPMF data_ov085_0213018c;
-extern MipKeyPMF data_ov085_0213017c;
-extern MipKeyPMF data_ov085_02130174;
+extern MipKeyPMF sStateLooseEnterPmf;
+extern MipKeyPMF sStateLoosePmf;
+extern MipKeyPMF sStateCarriedEnterPmf;
+extern MipKeyPMF sStateCarriedPmf;
 
 #pragma defer_codegen off
 
@@ -252,7 +252,7 @@ void daObj_Mip_Key_c::UpdateModelAndShadow() {
 
 
 int daObj_Mip_Key_c::CleanupResources() {
-    data_ov085_021305d8.Release();
+    gMipKeyModelFile.Release();
     return 1;
 }
 
@@ -288,7 +288,7 @@ int daObj_Mip_Key_c::Behavior() {
 
 
 int daObj_Mip_Key_c::InitResources() {
-    BMD_File *f = dExtSimpleModel_c::LoadFile(data_ov085_021305d8);
+    BMD_File *f = dExtSimpleModel_c::LoadFile(gMipKeyModelFile);
     if (mModel.SetFile(f, 1, -1) == 0)
         return 0;
     mShadowModel.InitCylinder();
@@ -319,5 +319,5 @@ extern "C" SpawnInfo<daObj_Mip_Key_c> g_profile_OBJ_MIP_KEY = {daObj_Mip_Key_c_c
 /* Static-init globals (was the handwritten __sinit_ov085_0212f9bc shard).
  * Each 16-byte state record takes its enter/execute PMFs from the .data
  * literals above. */
-MipKeyState data_ov085_0213071c = {data_ov085_02130184, data_ov085_0213018c};
-MipKeyState data_ov085_0213072c = {data_ov085_0213017c, data_ov085_02130174};
+MipKeyState data_ov085_0213071c = {sStateLooseEnterPmf, sStateLoosePmf};
+MipKeyState data_ov085_0213072c = {sStateCarriedEnterPmf, sStateCarriedPmf};

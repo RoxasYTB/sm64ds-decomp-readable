@@ -1,15 +1,5 @@
 /* Boom-box minigame (MG_SOUND). Each round deals note slots on the
  * touch screen; a touch plays the note and pops a bouncing icon.
- *
- * RTTI: dScMgSound_c : dScMgSingle3DBase_c (tools/rtti_extract.py). SIZE
- * 0x562c, from classInit's fBase_c::operator new(0x562c).
- * dScMgSound_c_classInit is reconstructed (historical alias
- * MgBoomBox_Spawn) and installs the vtable for the MG_SOUND registry
- * profile. Retail does not store that spelling.
- *
- * The destructor is defined inline and declared first. mwccarm 2004/b56
- * emits D1 then D0 for an in-class body and D2/D0/D1 for an out-of-line
- * one, and ov006 puts D1 at 0x02119904 below D0 at 0x02119958.
  */
 #ifndef DSCMGSOUND_C_H
 #define DSCMGSOUND_C_H
@@ -84,7 +74,7 @@ struct dScMgSound_c : dScMgSingle3DBase_c {
     dMgSoundSprite_c mSpriteA;       /* 0x55e8 frame limit 2 */
     dMgSoundSprite_c mSpriteB;       /* 0x55f8 frame limit 3 */
     s32 mState;                      /* 0x5608 */
-    u32 mBank;                       /* 0x560c passed to PlayCharVoice2D */
+    u32 mBank;
     u16 mQueue[2];                   /* 0x5610 (slot << 8) | (note + 1) */
     u16 mQueueTimer;                 /* 0x5614 */
     u16 mResultTimer;                /* 0x5616 */

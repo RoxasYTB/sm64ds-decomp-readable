@@ -6,32 +6,10 @@
 /* A 2D fx32 vector, the 8-byte sibling of types.h's Vector3. The name is
    coined (Vector3's pattern; the SM64DS hacking headers spell it the same).
 
-   THE ARM9 2-VECTOR LIBRARY IS WHERE ITS STRUCTORS LIVE. 0x0203d388..0x0203d738
-   is one translation unit (src/Vector2.cpp) of {x, y} fx32 members: Rotate by
-   an angle (0x0203d388), Normalize (0x0203d434) and SetNormalized
-   (0x0203d480), Cross (0x0203d524), Dot (0x0203d570), LenSq (0x0203d5bc),
-   Dist (0x0203d5dc), Len (0x0203d614), Scale (0x0203d630), SetScaled
-   (0x0203d680), SetDiff (0x0203d6d0) and SetSum (0x0203d704). The member
-   names are coined; the ROM records none. What the bytes do establish is
-   that each takes the vector as its first (this) argument and that this
-   run is one unit: it owns the one 8-byte static, data_020a0ec8, built by
-   an initializer that registers ~Vector2() with __register_global_object,
-   and it emits that destructor itself, 0x0203d47c, inside the run, right
-   after Normalize (whose local Vector2 is the first user of the inline
-   destructor). func_0203d4d0 sits between SetNormalized and Cross but is
-   not a member: it takes an unused first argument and two int[2] arrays.
-
-   The empty constructor callback the ROM passes for arrays of an 8-byte
-   element, Vector2_EmptyConstructor, is the vague-linkage copy of Vector2's inline
-   constructor from a TU after this one (the three empty bodies at
-   0x0203d738..0x0203d744 are one run). Vector3's pair has the same shape:
-   Vector3_EmptyConstructor, the constructor copy, ends the run before this one.
-
    Every array of this element the ROM builds or tears down holds fx32
    positions or velocities (dScMgBSC_c's card positions, read back `>> 12`
    for the meter; the amida, cup, smartball and snowball scenes'
-   position/velocity arrays). Each one goes through __cxa_vec_ctor(...,
-   Vector2_EmptyConstructor, Vector2::~Vector2) and __cxa_vec_cleanup(...,
+   position/velocity arrays). Each one goes through __cxa_vec_ctor and __cxa_vec_cleanup(...,
    Vector2::~Vector2), and global ones register Vector2::~Vector2 with
    __register_global_object.
 
@@ -42,21 +20,11 @@
    global of this type call no constructor first, so the constructor cannot
    be out of line. A declared, empty constructor is still what makes mwccarm
    pass a callback to __cxa_vec_ctor, and a declared destructor is what makes
-   an array of it need __cxa_vec_cleanup at all.
-
-   Each TU that builds an array emits its own vague-linkage copies,
-   _ZN7Vector2C1Ev and _ZN7Vector2D1Ev. They are the cartridge's arm9 bodies
-   at 0x0203d738 and 0x0203d47c (the destructor's symbol is now the real
-   _ZN7Vector2D1Ev), so the TU's manifest discards them as deadstrip-duplicate
-   rows against those two addresses (as daDpLift_c's does for
-   _ZN7Vector3C1Ev). */
+   an array of it need __cxa_vec_cleanup at all. */
 typedef struct Vector2 {
     fx32 x, y;
 #ifdef __cplusplus
     Vector2() {}
-    /* Statics initialised with a value spell it `Vector2(x, y)`, as Vector3's
-       do: the inline member ctor gives the retail shape, two stores and then
-       the ~Vector2() registration (unit020b2c84's banner effect origins). */
     Vector2(fx32 x_, fx32 y_) : x(x_), y(y_) {}
     ~Vector2() {}
 

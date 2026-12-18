@@ -1,10 +1,4 @@
-/* class cMgSmartball_propeller_c, real ROM name confirmed by
- * tools/rtti_extract.py (build/rtti.json). Own vtable ov006:0x0213ece8, RTTI
- * ov006:0x0213ec34.
- * One of eleven direct children of cMgSmartball_object_c -- see that header
- * for the family's shape (a root, three slots, no virtual destructor).
- *
- * SIZE 0x78, from operator new(0x78) in dScMgSmartball_c::SpawnObjects. The
+/* SIZE 0x78, from operator new(0x78) in dScMgSmartball_c::SpawnObjects. The
  * base's data ends at 0x31, so this class adds 0x47 bytes, starting with
  * mAngle at 0x32 in the base's tail padding.
  *

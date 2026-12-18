@@ -136,7 +136,7 @@
       "ordinal": 12
     },
     {
-      "symbol": "_Z19func_ov002_020b18f0Pc",
+      "symbol": "_Z20SpawnHundredCoinStarPc",
       "address": "0x020b18f0",
       "size": "0x000000ec",
       "legacy_source": "src/func_ov002_020b18f0.c",
@@ -267,55 +267,55 @@
       "symbol": "@1543",
       "address": "0x02108730",
       "size": "0x00000008",
-      "evidence": "compiler-emitted pointer-to-member image element for the sinit copy into data_ov002_0210dc70; content relocates to _ZN8daCoin_c19func_ov002_020b2150Ev"
+      "evidence": "compiler-emitted pointer-to-member image element for the sinit copy into sCoinStates; content relocates to _ZN8daCoin_c19func_ov002_020b2150Ev"
     },
     {
       "symbol": "@1559",
       "address": "0x02108738",
       "size": "0x00000008",
-      "evidence": "compiler-emitted pointer-to-member image element for the sinit copy into data_ov002_0210dc70; content relocates to _ZN8daCoin_c19func_ov002_020b1a60Ev"
+      "evidence": "compiler-emitted pointer-to-member image element for the sinit copy into sCoinStates; content relocates to _ZN8daCoin_c19func_ov002_020b1a60Ev"
     },
     {
       "symbol": "@1551",
       "address": "0x02108740",
       "size": "0x00000008",
-      "evidence": "compiler-emitted pointer-to-member image element for the sinit copy into data_ov002_0210dc70; content relocates to _ZN8daCoin_c19func_ov002_020b2070Ev"
+      "evidence": "compiler-emitted pointer-to-member image element for the sinit copy into sCoinStates; content relocates to _ZN8daCoin_c19func_ov002_020b2070Ev"
     },
     {
       "symbol": "@1547",
       "address": "0x02108748",
       "size": "0x00000008",
-      "evidence": "compiler-emitted pointer-to-member image element for the sinit copy into data_ov002_0210dc70; content relocates to _ZN8daCoin_c19func_ov002_020b1cc0Ev"
+      "evidence": "compiler-emitted pointer-to-member image element for the sinit copy into sCoinStates; content relocates to _ZN8daCoin_c19func_ov002_020b1cc0Ev"
     },
     {
       "symbol": "@1555",
       "address": "0x02108750",
       "size": "0x00000008",
-      "evidence": "compiler-emitted pointer-to-member image element for the sinit copy into data_ov002_0210dc70; content relocates to _ZN8daCoin_c19func_ov002_020b1cc0Ev"
+      "evidence": "compiler-emitted pointer-to-member image element for the sinit copy into sCoinStates; content relocates to _ZN8daCoin_c19func_ov002_020b1cc0Ev"
     },
     {
       "symbol": "@1553",
       "address": "0x02108758",
       "size": "0x00000008",
-      "evidence": "compiler-emitted pointer-to-member image element for the sinit copy into data_ov002_0210dc70; content relocates to _ZN8daCoin_c19func_ov002_020b1ad4Ev"
+      "evidence": "compiler-emitted pointer-to-member image element for the sinit copy into sCoinStates; content relocates to _ZN8daCoin_c19func_ov002_020b1ad4Ev"
     },
     {
       "symbol": "@1549",
       "address": "0x02108760",
       "size": "0x00000008",
-      "evidence": "compiler-emitted pointer-to-member image element for the sinit copy into data_ov002_0210dc70; content relocates to _ZN8daCoin_c19func_ov002_020b1bfcEv"
+      "evidence": "compiler-emitted pointer-to-member image element for the sinit copy into sCoinStates; content relocates to _ZN8daCoin_c19func_ov002_020b1bfcEv"
     },
     {
       "symbol": "@1557",
       "address": "0x02108768",
       "size": "0x00000008",
-      "evidence": "compiler-emitted pointer-to-member image element for the sinit copy into data_ov002_0210dc70; content relocates to _ZN8daCoin_c19func_ov002_020b20b4Ev"
+      "evidence": "compiler-emitted pointer-to-member image element for the sinit copy into sCoinStates; content relocates to _ZN8daCoin_c19func_ov002_020b20b4Ev"
     },
     {
       "symbol": "@1545",
       "address": "0x02108770",
       "size": "0x00000008",
-      "evidence": "compiler-emitted pointer-to-member image element for the sinit copy into data_ov002_0210dc70; content relocates to _ZN8daCoin_c19func_ov002_020b20b4Ev"
+      "evidence": "compiler-emitted pointer-to-member image element for the sinit copy into sCoinStates; content relocates to _ZN8daCoin_c19func_ov002_020b20b4Ev"
     },
     {
       "symbol": "_ZTS8daCoin_c",
@@ -358,7 +358,7 @@
   ],
   "bss": [
     {
-      "symbol": "data_ov002_0210dc70",
+      "symbol": "sCoinStates",
       "address": "0x0210dc70",
       "size": "0x48",
       "binding": "STB_GLOBAL",
@@ -639,7 +639,7 @@
       "source": "0x02100d40",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov002_0210dc70",
+      "symbol": "sCoinStates",
       "addend": 0,
       "target_module": "ov002",
       "target_address": "0x0210dc70"
@@ -1523,7 +1523,7 @@
       "size": "0xc"
     },
     {
-      "symbol": "data_ov002_020ff078",
+      "symbol": "sSlopeAccelByFloorClass",
       "address": "0x020ff078",
       "size": "0x18"
     }

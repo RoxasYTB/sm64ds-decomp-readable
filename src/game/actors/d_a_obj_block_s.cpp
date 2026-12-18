@@ -1004,7 +1004,7 @@ void daObjBlockS_c::UpdateMeshCollider() {
 /* dExtSimpleModel_c matrix. When mHoldingPlayer is set, mFlags bit 0x4000 is set and the
  * player's mCarryMatrix is nonzero, the
  * crate follows the player's hand: it picks a row r5 of the carry-offset
- * table (data_ov098_0213bf60, one Vector3 per row) -- 0 normally, 1 if the
+ * table (sWbmCarryOffsets, one Vector3 per row) -- 0 normally, 1 if the
  * player is front-sliding, or if it has lost its grabbed
  * object and the player's current body model (daPly_c::GetBodyModel) is
  * before whole frame 14 of its animation, plus 2 if the player's param1 is 2 -- eases
@@ -1033,9 +1033,9 @@ void daObjBlockS_c::UpdateModelMatrix() {
             if (mHoldingPlayer->param1 == 2) {
                 r5 = (r5 + 2) & 0xff;
             }
-            Math_Function_0203b14c(&mCarryOffset.x, data_ov098_0213bf60[r5].x, 0x800, 0x3e8000, 4);
-            Math_Function_0203b14c(&mCarryOffset.y, data_ov098_0213bf60[r5].y, 0x800, 0x3e8000, 4);
-            Math_Function_0203b14c(&mCarryOffset.z, data_ov098_0213bf60[r5].z, 0x800, 0x3e8000, 4);
+            Math_Function_0203b14c(&mCarryOffset.x, sWbmCarryOffsets[r5].x, 0x800, 0x3e8000, 4);
+            Math_Function_0203b14c(&mCarryOffset.y, sWbmCarryOffsets[r5].y, 0x800, 0x3e8000, 4);
+            Math_Function_0203b14c(&mCarryOffset.z, sWbmCarryOffsets[r5].z, 0x800, 0x3e8000, 4);
             {
                 Matrix4x3 *carry = UpdateCarry(*mHoldingPlayer, mCarryOffset);
                 mModel.mat4x3 = *carry;

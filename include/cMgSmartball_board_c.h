@@ -1,14 +1,8 @@
-/* class cMgSmartball_board_c, real ROM name confirmed by tools/rtti_extract.py
- * (build/rtti.json). Own vtable ov006:0x0213ed60, RTTI ov006:0x0213ec58
- * (_ZTI20cMgSmartball_board_c), _ZTS20cMgSmartball_board_c ov006:0x0213ee20.
- * The eleventh and last direct child of cMgSmartball_object_c -- see that
- * header for the family's shape (a root, three slots, no virtual destructor).
- *
- * SIZE 0x9c, from operator new(0x9c) in dScMgSmartball_c::SpawnObjects immediately before the
+/* SIZE 0x9c, from operator new(0x9c) in dScMgSmartball_c::SpawnObjects immediately before the
  * call to this class's constructor. The base's data
  * ends at 0x31, so this class adds 0x6b bytes.
  *
- * FIELD EVIDENCE. RestoreInitial (ov006:0x0210f914) is exhaustive: it
+ * FIELD EVIDENCE. RestoreInitial is exhaustive: it
  * zeroes every field this class owns, in address order, with the loop bounds
  * and store widths below, and the region it walks ends at exactly 0x9c. Every
  * bound and width here comes from that pass, not from a guess. SaveSnapshot

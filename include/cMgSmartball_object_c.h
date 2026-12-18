@@ -1,7 +1,4 @@
-/* class cMgSmartball_object_c, real ROM name confirmed by
- * tools/rtti_extract.py (build/rtti.json). Own vtable ov006:0x0213ed10.
- *
- * A ROOT. It has no RTTI base at all -- this is a separate hierarchy from
+/* A ROOT. It has no RTTI base at all -- this is a separate hierarchy from
  * the fBase_c/dScene_c tree that the rest of this directory models, and the
  * first class in it anyone has touched. Eleven direct children:
  * ball, pakkun, dokan, kinoko, pushswitch, propeller, wing, ana, board,
@@ -17,7 +14,7 @@
  *
  * The constructor takes the incoming pair by value and writes it into both
  * position slots, then zeroes radius and velocity and sets mIsActive. The
- * cartridge keeps one copy (0x0211474c), the C2 every child constructor
+ * cartridge keeps one copy, the C2 every child constructor
  * calls; C1 is deadstripped since nothing builds a bare cMgSmartball_object_c.
  *
  * SIZE 0x34, DATA SIZE 0x31. The constructor's last write is the u8 at 0x30

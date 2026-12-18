@@ -7,7 +7,7 @@
  * vanished), or after 150 frames.
  *
  * ov071 is mixed (COFFIN / SCUTTLEBUG / MR_I / BIG_MR_I / MR_I_PROJECTILE).
- * RTTI at ov071:0x02122db8 names this class daEyBm_c. Historical project
+ * Its RTTI names this class daEyBm_c. Historical project
  * aliases: MrI_Projectile_Spawn and MrI_Projectile_SpawnInfo. Private helper
  * spellings are inferred; class ownership, bodies, calls and ordering are
  * proven.
@@ -17,8 +17,8 @@
  *   OnYoshiTryEat last. InitResources is the key function; the inline
  *   destructor emits D1 then D0, the RTTI/vtable, and no D2.
  * - The UpdateDiscreteNoLava veneer stays because
- *   the named method is WRONG-DEST (ROM 0x02038420).
- * - data_ov071_021230b8 is this TU's sinit-constructed bss;
+ *   the named method is not the ROM's call target.
+ * - sEyBmColliderOffset is this TU's sinit-constructed bss;
  *   g_profile_EYEKUN_BEAM is overlay data outside its .text.
  * - UpdateCollision takes R10dBgCh_Actr: a pointer would emit identical
  *   ARM.
@@ -35,9 +35,9 @@
 #include "math/MtxStack.h"
 #include "nitro/fx/fx.h"
 
-/* The collider offset at 0x021230b8: Vector3's constructor keeps the three
+/* The collider offset at sEyBmColliderOffset: Vector3's constructor keeps the three
  * stores in the sinit (bss, not .data). */
-extern Vector3 data_ov071_021230b8;
+extern Vector3 sEyBmColliderOffset;
 
 /* dActor_c::mFlags bits 0x20000 and 0x40000 are the two yoshi-mouth states:
  * Yoshi is eating the actor, then has it in his mouth. Actor ID 0xbf is
@@ -61,7 +61,7 @@ daEyBm_c *daEyBm_c_classInit() {
     return new daEyBm_c();
 }
 
-/* The actor-table descriptor, at ov071:0x02122dc4. */
+/* The actor-table descriptor. */
 extern "C" SpawnInfo<daEyBm_c> g_profile_EYEKUN_BEAM = {
     daEyBm_c_classInit, 0x0108, 0x007a, 0x00000002, 0, 0x00019000, 0x01000000, 0x01000000};
 
@@ -69,7 +69,7 @@ int daEyBm_c::InitResources() {
     if (!mShadowModel.InitCylinder())
         return 0;
 
-    mdCcAcPos_c.Init(this, data_ov071_021230b8, 0x23000, 0x3c000, 0x200002, 0x8000);
+    mdCcAcPos_c.Init(this, sEyBmColliderOffset, 0x23000, 0x3c000, 0x200002, 0x8000);
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
@@ -90,9 +90,9 @@ int daEyBm_c::Behavior() {
         return 1;
 
     if (!IsBeingEaten(this)) {
-        offset.x = data_ov071_021230b8.x;
-        offset.y = data_ov071_021230b8.y;
-        offset.z = data_ov071_021230b8.z;
+        offset.x = sEyBmColliderOffset.x;
+        offset.y = sEyBmColliderOffset.y;
+        offset.z = sEyBmColliderOffset.z;
         mdCcAcPos_c.SetPosRelativeToActor(offset);
 
         velocity.z = mHorzSpeed;
@@ -103,7 +103,7 @@ int daEyBm_c::Behavior() {
         MTX_MultVec43(&velocity, &gScratchMtx, &mSpeed);
 
         /* Retail retains a typed whole-vector writeback after the transform.
-           Kept (#821 r82): dropping it -> Behavior 0x11c of 0x134. */
+           Kept: dropping it -> Behavior 0x11c of 0x134. */
         mSpeed = mSpeed;
 
         UpdatePosWithOnlySpeed(&mdCcAcPos_c);
@@ -149,7 +149,7 @@ void daEyBm_c::UpdateShadow() {
 }
 
 /*
- * 0x02121ba4, size 0xc8. */
+ * daEyBm_c::HurtPlayer, size 0xc8. */
 
 void daEyBm_c::HurtPlayer() {
     u32 ownerID = mdCcAcPos_c.otherOwner;
@@ -176,7 +176,7 @@ void daEyBm_c::HurtPlayer() {
 }
 
 /*
- * 0x02121b50, size 0x54. The coined mangling uses a reference; a pointer
+ * daEyBm_c::UpdateCollision, size 0x54. The coined mangling uses a reference; a pointer
  * would generate identical ARM. The retail caller passes the owned
  * collision subobject explicitly in r1. */
 void daEyBm_c::UpdateCollision(dBgCh_Actr &collision) {
@@ -185,7 +185,7 @@ void daEyBm_c::UpdateCollision(dBgCh_Actr &collision) {
         SpawnDestroyEffect();
 }
 
-/* 0x02121b08, size 0x48. */
+/* daEyBm_c::SpawnDestroyEffect, size 0x48. */
 void daEyBm_c::SpawnDestroyEffect() {
     mParticle1 = Particle::System::New(0, kPtclMrIBeamBurst, mPos.x, mPos.y, mPos.z, 0, 0);
     MarkForDestruction();
@@ -195,5 +195,5 @@ int daEyBm_c::OnYoshiTryEat() {
     return 4;
 }
 
-Vector3 data_ov071_021230b8(0, -0x19000, 0);
+Vector3 sEyBmColliderOffset(0, -0x19000, 0);
 /* The inline class destructor and InitResources vtable instantiation emit both naturally. */

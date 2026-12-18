@@ -88,7 +88,7 @@
   ],
   "data": [
     {
-      "symbol": "data_ov002_0210abb8",
+      "symbol": "sTreeModelFileIds",
       "address": "0x0210abb8",
       "size": "0xa",
       "evidence": "compiler-emitted object at its configured address"
@@ -122,7 +122,7 @@
   ],
   "bss": [
     {
-      "symbol": "data_ov002_02110a48",
+      "symbol": "sTreeListByVariant",
       "address": "0x02110a48",
       "size": "0x14",
       "evidence": "compiler-emitted object at its configured address"

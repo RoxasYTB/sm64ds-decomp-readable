@@ -41,7 +41,7 @@ struct daShark_c : dEnemyBase_c {
     dBgCh_Actr mWithMeshClsn; /* 0x150 */
     dExtAnmModel_c mAnmModel; /* 0x30c */
     /* The state pointer. SetState sets it (InitResources passes
-       data_ov090_021345cc) and Behavior calls the pointer-to-member-function
+       sSharkStates) and Behavior calls the pointer-to-member-function
        at +8 through it. */
     StateFn *mState;     /* 0x370 */
     Vector3 mClsnOffset; /* 0x374 */

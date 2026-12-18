@@ -2,16 +2,6 @@
 /* Two-player curling. mPiece falls from the top of the screen and wraps
  * once y passes 0xc8. mValue is the number SpawnValue drops between two
  * stones when they collide.
- *
- * The whole class TU, .text 0x020e3854..0x020e6c28: 52 member functions
- * in ROM order from the destructor to InitResources, then the registry
- * factory dScMgCurling2_c_classInit. Behavior state machine: BeginRound
- * seeds a round into Play, Play ticks the drag table and every live stone
- * and hands off to NextThrow once all eleven rest, NextThrow either deals
- * the next stone or goes to EndRound, and Idle is the terminal state. The
- * stones themselves run a second machine -- StoneWait (armed, thrown when
- * the dragged stylus reaches them), StoneSlide, StoneRest and StoneSteer
- * -- dispatched through the same pointer-to-member table shape.
  */
 
 // The drag controls are declared in dScMgCurling2_c.h; this consolidated
@@ -88,8 +78,8 @@ extern u8 gSubScreenLayers;
 extern const unsigned char sCurling2StepXPicks[2] = {1, 2};
 extern const unsigned char sCurling2StepXFastPicks[2] = {1, 2};
 extern const int sCurling2StepModes[2] = {1, 2};
-extern const int data_ov006_0212e504[6] = {98, 128, 158, 113, 143, 128};
-extern const int data_ov006_0212e51c[6] = {124, 124, 124, 96, 96, 68};
+extern const int sCurling2SeedStoneX[6] = {98, 128, 158, 113, 143, 128};
+extern const int sCurling2SeedStoneY[6] = {124, 124, 124, 96, 96, 68};
 extern const int sCurling2ScrollX[8] = {128, 128, 128, 0, 0, 256, 128, 256};
 extern const int sCurling2ScrollY[8] = {96, 96, 0, 96, 56, 56, 0, 96};
 extern OamAttr *sCurlingBitSprites[];
@@ -1215,8 +1205,8 @@ void dScMgCurling2_c::SeedStones() {
     for (i = 0; i < 6; i++) {
         mStone[i + 5].active = 1;
         mStone[i + 5].visible = 1;
-        mStone[i + 5].x = data_ov006_0212e504[i] << 0xc;
-        mStone[i + 5].y = (-(data_ov006_0212e51c[i] + 0x20)) << 0xc;
+        mStone[i + 5].x = sCurling2SeedStoneX[i] << 0xc;
+        mStone[i + 5].y = (-(sCurling2SeedStoneY[i] + 0x20)) << 0xc;
         mStone[i + 5].state = 2;
         mStone[i + 5].speed = 0;
         mStone[i + 5].target = 1;
@@ -1557,11 +1547,6 @@ s32 dScMgCurling2_c::InitResources() {
     return 1;
 }
 
-/* Reconstructed source-style name: SM64DS proves the dScMgCurling2_c RTTI
- * identity, MG_CURLING_J registry ID, base-profile/factory relationship,
- * allocation size, and vtable identity; later EAD lineage supplies the
- * classInit spelling prior. Exact original SM64DS spelling is not preserved.
- * Historical project alias: func_ov006_020e6bf4. */
 void *dScMgCurling2_c_classInit() {
     return new dScMgCurling2_c;
 }

@@ -111,31 +111,31 @@
       "end": "0x021350dc"
     },
     {
-      "name": ".data.data_ov006_021350dc",
+      "name": ".data.sLuigiCurtainOam",
       "input_section": ".data",
       "start": "0x021350dc",
       "end": "0x021350fc"
     },
     {
-      "name": ".data.data_ov006_0213aba8",
+      "name": ".data.sLuigiPictureSprite3",
       "input_section": ".data",
       "start": "0x0213aba8",
       "end": "0x0213abb0"
     },
     {
-      "name": ".data.data_ov006_0213abb0",
+      "name": ".data.sLuigiPictureSprite2",
       "input_section": ".data",
       "start": "0x0213abb0",
       "end": "0x0213abb8"
     },
     {
-      "name": ".data.data_ov006_0213abb8",
+      "name": ".data.sLuigiPictureSprite1",
       "input_section": ".data",
       "start": "0x0213abb8",
       "end": "0x0213abc0"
     },
     {
-      "name": ".data.data_ov006_0213abc0",
+      "name": ".data.sLuigiPictureSprite0",
       "input_section": ".data",
       "start": "0x0213abc0",
       "end": "0x0213abc8"
@@ -758,35 +758,35 @@
       "evidence": "initialized ROM object"
     },
     {
-      "symbol": "data_ov006_021350dc",
+      "symbol": "sLuigiCurtainOam",
       "address": "0x021350dc",
       "size": "0x20",
       "binding": "STB_GLOBAL",
       "evidence": "initialized ROM object"
     },
     {
-      "symbol": "data_ov006_0213aba8",
+      "symbol": "sLuigiPictureSprite3",
       "address": "0x0213aba8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "initialized ROM object"
     },
     {
-      "symbol": "data_ov006_0213abb0",
+      "symbol": "sLuigiPictureSprite2",
       "address": "0x0213abb0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "initialized ROM object"
     },
     {
-      "symbol": "data_ov006_0213abb8",
+      "symbol": "sLuigiPictureSprite1",
       "address": "0x0213abb8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "initialized ROM object"
     },
     {
-      "symbol": "data_ov006_0213abc0",
+      "symbol": "sLuigiPictureSprite0",
       "address": "0x0213abc0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -1205,35 +1205,35 @@
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_021350dc",
+          "section": ".data.sLuigiCurtainOam",
           "start": "0x021350dc",
           "end": "0x021350fc",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_0213aba8",
+          "section": ".data.sLuigiPictureSprite3",
           "start": "0x0213aba8",
           "end": "0x0213abb0",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_0213abb0",
+          "section": ".data.sLuigiPictureSprite2",
           "start": "0x0213abb0",
           "end": "0x0213abb8",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_0213abb8",
+          "section": ".data.sLuigiPictureSprite1",
           "start": "0x0213abb8",
           "end": "0x0213abc0",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_0213abc0",
+          "section": ".data.sLuigiPictureSprite0",
           "start": "0x0213abc0",
           "end": "0x0213abc8",
           "differingBytes": 0,
@@ -1472,7 +1472,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_021350dc",
+            "section": ".data.sLuigiCurtainOam",
             "original": [
               33
             ],
@@ -1481,7 +1481,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_0213aba8",
+            "section": ".data.sLuigiPictureSprite3",
             "original": [
               78
             ],
@@ -1490,7 +1490,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_0213abb0",
+            "section": ".data.sLuigiPictureSprite2",
             "original": [
               77
             ],
@@ -1499,7 +1499,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_0213abb8",
+            "section": ".data.sLuigiPictureSprite1",
             "original": [
               76
             ],
@@ -1508,7 +1508,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_0213abc0",
+            "section": ".data.sLuigiPictureSprite0",
             "original": [
               75
             ],
@@ -2585,7 +2585,7 @@
       "source": "0x021350d8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_021350dc",
+      "symbol": "sLuigiCurtainOam",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x021350dc"
@@ -2595,7 +2595,7 @@
       "source": "0x0213abd4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213aba8",
+      "symbol": "sLuigiPictureSprite3",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213aba8"
@@ -2605,7 +2605,7 @@
       "source": "0x0213abd0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213abb0",
+      "symbol": "sLuigiPictureSprite2",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213abb0"
@@ -2615,7 +2615,7 @@
       "source": "0x0213abcc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213abb8",
+      "symbol": "sLuigiPictureSprite1",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213abb8"
@@ -2625,7 +2625,7 @@
       "source": "0x0213abc8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_0213abc0",
+      "symbol": "sLuigiPictureSprite0",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x0213abc0"

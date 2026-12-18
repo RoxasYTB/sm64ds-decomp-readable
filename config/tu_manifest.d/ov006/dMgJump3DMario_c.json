@@ -34,13 +34,13 @@
       "end": "0x021404c4"
     },
     {
-      "name": ".data.data_ov006_02134d1c",
+      "name": ".data.sJump3DMarkerSprite",
       "input_section": ".data",
       "start": "0x02134d1c",
       "end": "0x02134d20"
     },
     {
-      "name": ".data.data_ov006_02134d20",
+      "name": ".data.sJump3DMarkerOam",
       "input_section": ".data",
       "start": "0x02134d20",
       "end": "0x02134d28"
@@ -391,18 +391,18 @@
   ],
   "data": [
     {
-      "symbol": "data_ov006_02134d1c",
+      "symbol": "sJump3DMarkerSprite",
       "address": "0x02134d1c",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "initialized ROM object"
     },
     {
-      "symbol": "data_ov006_02134d20",
+      "symbol": "sJump3DMarkerOam",
       "address": "0x02134d20",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "Draw's single sprite record; data_ov006_02134d1c points at it and OAM::Render walks it, attr3 == 0xffff terminating"
+      "evidence": "Draw's single sprite record; sJump3DMarkerSprite points at it and OAM::Render walks it, attr3 == 0xffff terminating"
     },
     {
       "symbol": "sJump3DBounceVy",
@@ -577,7 +577,7 @@
   ],
   "bss": [
     {
-      "symbol": "data_ov006_02140400",
+      "symbol": "sJump3DInputEnabled",
       "address": "0x02140400",
       "size": "0x1",
       "binding": "STB_GLOBAL",
@@ -933,14 +933,14 @@
           "comparison": "NOBITS -- symbol/module gates"
         },
         {
-          "section": ".data.data_ov006_02134d1c",
+          "section": ".data.sJump3DMarkerSprite",
           "start": "0x02134d1c",
           "end": "0x02134d20",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02134d20",
+          "section": ".data.sJump3DMarkerOam",
           "start": "0x02134d20",
           "end": "0x02134d28",
           "differingBytes": 0,
@@ -1102,7 +1102,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02134d1c",
+            "section": ".data.sJump3DMarkerSprite",
             "original": [
               19
             ],
@@ -1111,7 +1111,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02134d20",
+            "section": ".data.sJump3DMarkerOam",
             "original": [
               161
             ],
@@ -1950,11 +1950,11 @@
       "target_address": "0x0212f52c"
     },
     {
-      "section": ".data.data_ov006_02134d1c",
+      "section": ".data.sJump3DMarkerSprite",
       "source": "0x02134d1c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02134d20",
+      "symbol": "sJump3DMarkerOam",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02134d20"

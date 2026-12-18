@@ -1,38 +1,7 @@
 //cpp
-/* The owl actor, daOwl_c (registry profile OWL). It waits unrendered until the
- * player comes near, then hovers around an anchor point, talks to the player
- * (message 0xa2) and, once the talk is over, can pick the player up and carry
- * it.
- * 22 functions, .text 0x02135700..0x021367e8.
- *
- * NAME: _ZTS7daOwl_c is "7daOwl_c" at ov094 0x02136a10; _ZTI at 0x02136a28
- * reads [__si_class_type_info, that string, _ZTI12dEnemyBase_c]. The vtable's
- * address point is 0x02136a58, and slots 16/17 hold D1/D0 below. The tree
- * previously called the class HootTheOwl (coined; vtable address only).
- *
- * STATES: the actor's state is a pointer to a pair of pointers-to-member
+/* STATES: the actor's state is a pointer to a pair of pointers-to-member
  * (enter, main). ov094's __sinit builds five of them from constants in .data.
  * Names are read off what each main handler does:
- *
- *     0x02136b40  dormant   invisible (Render skips it); waits for the player
- *     0x02136b60  hover     bobs at the anchor, wanders, starts the talk
- *     0x02136b50  talk      faces the player until the message ends
- *     0x02136b70  carry     pinned to the rider's matrix
- *     0x02136b30  return    fades out, reappears above the anchor, fades in
- *
- * The out-of-line destructor is the key function, so this TU emits _ZTV/_ZTI/
- * _ZTS. Under `#pragma defer_codegen off` it comes out D1 (0x02135700), D0
- * (0x02135748), then a D2 the cartridge has no home for (manifest: deadstrip);
- * the same pragma lays .text down in source order, so this file is ROM-ascending.
- * daOwl_c_classInit (0x02136798..0x021367e8, historical alias
- * HootTheOwl_Spawn) now appends after InitResources, at the end of source
- * order:
- * fBase_c::operator new(size_t) forwards `return new daOwl_c();` to the same
- * _ZN7fBase_cnwEm(1016) allocator the loose factory called by hand, and
- * daOwl_c has no user-declared constructor, so the inherited dEnemyBase_c
- * ctor plus the vtable store plus the four member subobjects in field order
- * (dCcAcPos_c, dBgCh_Actr, dExtAnmModel_c, dExtShadowModel_c) come from the implicit
- * default constructor with zero mangled calls.
  *
  * The fourteen functions whose first parameter was the owl are non-static
  * methods. The cartridge keeps no English spelling. Each Enter/Update pair is
@@ -54,7 +23,7 @@
  *   Writing them as mAnmModel members hoists the base.
  * Note: UpdateHover holds `player->mStateFlags & 0x800` in a u16 local; the
  *   ROM masks, then shifts the result through 16 bits. The plain mask test
- *   is 0x234 of 0x23c (ands, no shift; #821 r82).
+ *   is 0x234 of 0x23c (ands, no shift).
  * Leftover: RandomIntInternal returns int (math/CalcLib.h); UpdateHover and
  *   EnterHover shift it as u32, the ROM's logical shift. Behavior tests the
  *   carry state twice; the else is what the ROM emits.
@@ -73,7 +42,7 @@ enum daOwl_c_AssetId {
 #include "decl_common.h"
 
 /* Spawn offset. 20.12. The middle word is -32.0. */
-int data_ov094_02136a1c[3] = {0, 0xfffe0000, 0};
+int sOwlRiderOffset[3] = {0, 0xfffe0000, 0};
 #include "daOwl_c.h"
 #include "nitro/fx/fx_trig.h"
 #include "SharedFilePtr.h"
@@ -96,15 +65,15 @@ struct OwlState {
 
 typedef char OwlState_size_must_be_0x10[sizeof(OwlState) == 0x10 ? 1 : -1];
 
-extern ModelFile data_ov094_02136ae0;
-extern AnimFile data_ov094_02136ae8;
-extern AnimFile data_ov094_02136af0;
-extern AnimFile data_ov094_02136af8;
-extern OwlState data_ov094_02136b30;
-extern OwlState data_ov094_02136b40;
-extern OwlState data_ov094_02136b50;
-extern OwlState data_ov094_02136b60;
-extern OwlState data_ov094_02136b70;
+extern ModelFile gOwlModelFile;
+extern AnimFile gOwlFly2AnimationFile;
+extern AnimFile gOwlFlyFreeAnimationFile;
+extern AnimFile gOwlFly1AnimationFile;
+extern OwlState sOwlReturnState;
+extern OwlState sDormantState;
+extern OwlState sOwlTalkState;
+extern OwlState sOwlHoverState;
+extern OwlState sCarryingState;
 
 enum {
     ACTOR_PLAYER = 0xbf,
@@ -115,11 +84,11 @@ enum {
 };
 
 #define OWL_STATE(sym)      ((daOwl_c::State *)&(sym))
-#define OWL_STATE_DORMANT   OWL_STATE(data_ov094_02136b40)
-#define OWL_STATE_HOVER     OWL_STATE(data_ov094_02136b60)
-#define OWL_STATE_TALK      OWL_STATE(data_ov094_02136b50)
-#define OWL_STATE_CARRY     OWL_STATE(data_ov094_02136b70)
-#define OWL_STATE_RETURN    OWL_STATE(data_ov094_02136b30)
+#define OWL_STATE_DORMANT   OWL_STATE(sDormantState)
+#define OWL_STATE_HOVER     OWL_STATE(sOwlHoverState)
+#define OWL_STATE_TALK      OWL_STATE(sOwlTalkState)
+#define OWL_STATE_CARRY     OWL_STATE(sCarryingState)
+#define OWL_STATE_RETURN    OWL_STATE(sOwlReturnState)
 
 #define OWL_TIMER(o)        ((o)->mStateTimer)
 
@@ -156,9 +125,9 @@ daOwl_c::~daOwl_c()
 void daOwl_c::TryPickUpRider() {
     Vector3 st;
     Vector3 offset;
-    offset.x = data_ov094_02136a1c[0];
-    offset.y = data_ov094_02136a1c[1];
-    offset.z = data_ov094_02136a1c[2];
+    offset.x = sOwlRiderOffset[0];
+    offset.y = sOwlRiderOffset[1];
+    offset.z = sOwlRiderOffset[2];
     mdCcAcPos_c.SetPosRelativeToActor(offset);
     if (mdCcAcPos_c.otherOwner == 0)
         return;
@@ -216,12 +185,12 @@ int daOwl_c::UpdateReturn() {
 }
 
 /* Enter of the return state: restart the fade and play the animation
- * data_ov094_02136af8[1] at double speed. */
+ * gOwlFly1AnimationFile[1] at double speed. */
 int daOwl_c::EnterReturn() {
     unk_3e8 = 0;
     mStateTimer = 0;
     mAnimSpeed = 0x2000;
-    mAnmModel.SetAnim((BCA_File *)data_ov094_02136af8.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gOwlFly1AnimationFile.filePtr, 0, 0x1000, 0);
     return 1;
 }
 
@@ -233,7 +202,7 @@ int daOwl_c::UpdateCarrying() {
     daPly_c *rider;
 
     if (OWL_TIMER(this) == 1) {
-        mAnmModel.SetAnim((BCA_File *)data_ov094_02136ae8.filePtr, 0, 0x1000, 0);
+        mAnmModel.SetAnim((BCA_File *)gOwlFly2AnimationFile.filePtr, 0, 0x1000, 0);
         mAnimSpeed = 0x1000;
     }
 
@@ -254,7 +223,7 @@ int daOwl_c::UpdateCarrying() {
     rider = mRider;
     if (rider != 0 && (rider)->func_ov002_020df7f4() == 1) {
         OWL_TIMER(this) = 0xa;
-        mAnmModel.SetAnim((BCA_File *)data_ov094_02136af8.filePtr, 0, 0x1000, 0);
+        mAnmModel.SetAnim((BCA_File *)gOwlFly1AnimationFile.filePtr, 0, 0x1000, 0);
     }
 
     ApproachAngle(&mPrevAngle.x, 0, 0xa, 0x200, 0x100);
@@ -282,11 +251,11 @@ int daOwl_c::UpdateCarrying() {
     return 1;
 }
 
-/* Enter of the carry state: 30-frame timer, animation data_ov094_02136af8[1] at double speed. */
+/* Enter of the carry state: 30-frame timer, animation gOwlFly1AnimationFile[1] at double speed. */
 int daOwl_c::EnterCarrying() {
     mStateTimer = 30;
     unk_3e8 = 0;
-    mAnmModel.SetAnim((BCA_File *)data_ov094_02136af8.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gOwlFly1AnimationFile.filePtr, 0, 0x1000, 0);
     mAnimSpeed = 0x2000;
     return 1;
 }
@@ -328,8 +297,8 @@ int daOwl_c::UpdateHover() {
     ApproachAngle(&mPrevAngle.x, 0, 0xa, 0x200, 0x100);
 
     /* The forward step rotated into the speed, and a zero vector nothing
-       reads. Without it the function is 0x230 of 0x23c (#821 r49).
-       Kept (#821 r84): as a `speed` local the transform writes, copied to mSpeed -> 0x254. */
+       reads. Without it the function is 0x230 of 0x23c.
+       Kept: as a `speed` local the transform writes, copied to mSpeed -> 0x254. */
     Vector3 step(0, 0, 0x5000);
     Vector3 unused(0, 0, 0);
 
@@ -341,10 +310,10 @@ int daOwl_c::UpdateHover() {
     return 1;
 }
 
-/* Enter of the hover state: animation data_ov094_02136af0[1] at normal speed, random heading and a
+/* Enter of the hover state: animation gOwlFlyFreeAnimationFile[1] at normal speed, random heading and a
  * 50..113 frame wander timer. */
 int daOwl_c::EnterHover() {
-    mAnmModel.SetAnim((BCA_File *)data_ov094_02136af0.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gOwlFlyFreeAnimationFile.filePtr, 0, 0x1000, 0);
     mWanderAngleY = (((u32)RandomIntInternal(&gActorRng.value) >> 8) << 0xc);
     mStateTimer = (((u32)RandomIntInternal(&gActorRng.value) >> 8) & 0x3f) + 50;
     mAnimSpeed = 0x1000;
@@ -359,7 +328,7 @@ int daOwl_c::UpdateTalk() {
         ChangeState(OWL_STATE_HOVER);
         return 1;
     }
-    /* Kept (#821 r76): `Vector3 v = mTalkTarget->mPos;` is three ldr/str (UpdateTalk 0x100, 9 words
+    /* Kept: `Vector3 v = mTalkTarget->mPos;` is three ldr/str (UpdateTalk 0x100, 9 words
        off); the ROM's ldm/stm needs a POD source. */
     VecFx32 v = *(VecFx32 *)&mTalkTarget->mPos;
     Vector3 w;
@@ -380,12 +349,12 @@ int daOwl_c::UpdateTalk() {
     return 1;
 }
 
-/* Enter of the talk state: stop, and play the animation data_ov094_02136af0[1]. */
+/* Enter of the talk state: stop, and play the animation gOwlFlyFreeAnimationFile[1]. */
 int daOwl_c::EnterTalk() {
     mSpeed.x = 0;
     mSpeed.y = 0;
     mSpeed.z = 0;
-    mAnmModel.SetAnim((BCA_File *)data_ov094_02136af0.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gOwlFlyFreeAnimationFile.filePtr, 0, 0x1000, 0);
     return 1;
 }
 
@@ -428,9 +397,9 @@ int daOwl_c::UpdateDormant() {
     return 1;
 }
 
-/* Enter of the dormant state: animation data_ov094_02136af0[1]. */
+/* Enter of the dormant state: animation gOwlFlyFreeAnimationFile[1]. */
 int daOwl_c::EnterDormant() {
-    mAnmModel.SetAnim((BCA_File *)data_ov094_02136af0.filePtr, 0, 0x1000, 0);
+    mAnmModel.SetAnim((BCA_File *)gOwlFlyFreeAnimationFile.filePtr, 0, 0x1000, 0);
     return 1;
 }
 
@@ -484,10 +453,10 @@ void daOwl_c::FollowRiderMatrix() {
 
 int daOwl_c::CleanupResources()
 {
-    data_ov094_02136ae0.Release();
-    data_ov094_02136af8.Release();
-    data_ov094_02136ae8.Release();
-    data_ov094_02136af0.Release();
+    gOwlModelFile.Release();
+    gOwlFly1AnimationFile.Release();
+    gOwlFly2AnimationFile.Release();
+    gOwlFlyFreeAnimationFile.Release();
     return 1;
 }
 
@@ -564,15 +533,15 @@ int daOwl_c::InitResources()
     Vector3 v0;
     void *f;
 
-    f = dExtSimpleModel_c::LoadFile(data_ov094_02136ae0);
+    f = dExtSimpleModel_c::LoadFile(gOwlModelFile);
     mAnmModel.SetFile((BMD_File *)f, 1, -1);
     mShadowModel.InitCylinder();
-    dExtFrameCtrl_c::LoadFile(data_ov094_02136af8);
-    dExtFrameCtrl_c::LoadFile(data_ov094_02136ae8);
-    dExtFrameCtrl_c::LoadFile(data_ov094_02136af0);
-    v0.x = data_ov094_02136a1c[0];
-    v0.y = data_ov094_02136a1c[1];
-    v0.z = data_ov094_02136a1c[2];
+    dExtFrameCtrl_c::LoadFile(gOwlFly1AnimationFile);
+    dExtFrameCtrl_c::LoadFile(gOwlFly2AnimationFile);
+    dExtFrameCtrl_c::LoadFile(gOwlFlyFreeAnimationFile);
+    v0.x = sOwlRiderOffset[0];
+    v0.y = sOwlRiderOffset[1];
+    v0.z = sOwlRiderOffset[2];
     mdCcAcPos_c.Init(this, v0, 0x64000, 0x64000, 0x800004, 0);
 
     mRider = 0;
@@ -600,13 +569,13 @@ daOwl_c *daOwl_c_classInit() {
  * Definition order is the retail initializer's construction order. The
  * registration nodes and the pointer-to-member descriptors are compiler
  * temporaries. */
-ModelFile data_ov094_02136ae0(ASSET_OWL_BMD);
-AnimFile data_ov094_02136af8(ASSET_OWL_FLY_1_BCA);
-AnimFile data_ov094_02136ae8(ASSET_OWL_FLY_2_BCA);
-AnimFile data_ov094_02136af0(ASSET_OWL_FLY_FREE_BCA);
+ModelFile gOwlModelFile(ASSET_OWL_BMD);
+AnimFile gOwlFly1AnimationFile(ASSET_OWL_FLY_1_BCA);
+AnimFile gOwlFly2AnimationFile(ASSET_OWL_FLY_2_BCA);
+AnimFile gOwlFlyFreeAnimationFile(ASSET_OWL_FLY_FREE_BCA);
 
-OwlState data_ov094_02136b40(&daOwl_c::EnterDormant, &daOwl_c::UpdateDormant);
-OwlState data_ov094_02136b50(&daOwl_c::EnterTalk, &daOwl_c::UpdateTalk);
-OwlState data_ov094_02136b60(&daOwl_c::EnterHover, &daOwl_c::UpdateHover);
-OwlState data_ov094_02136b70(&daOwl_c::EnterCarrying, &daOwl_c::UpdateCarrying);
-OwlState data_ov094_02136b30(&daOwl_c::EnterReturn, &daOwl_c::UpdateReturn);
+OwlState sDormantState(&daOwl_c::EnterDormant, &daOwl_c::UpdateDormant);
+OwlState sOwlTalkState(&daOwl_c::EnterTalk, &daOwl_c::UpdateTalk);
+OwlState sOwlHoverState(&daOwl_c::EnterHover, &daOwl_c::UpdateHover);
+OwlState sCarryingState(&daOwl_c::EnterCarrying, &daOwl_c::UpdateCarrying);
+OwlState sOwlReturnState(&daOwl_c::EnterReturn, &daOwl_c::UpdateReturn);

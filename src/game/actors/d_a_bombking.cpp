@@ -9,15 +9,14 @@
  * Behavior still use the raw offset on that other actor.
  * dBgCh_Actr::SetWaterTrackFlag is the call
  * that ORs 0x4000 into dBgCh_Actr::mFlags; inlining the or deletes the call.
- * func_02012694 plays bank 3 at mCamSpacePos. It is not Sound::PlayBank3
- * (that body is 0x02012664). dCamera_c::ShakeFromPoint shakes the camera.
+ * func_02012694 plays bank 3 at mCamSpacePos. It is not Sound::PlayBank3. dCamera_c::ShakeFromPoint shakes the camera.
  * BeThrown launches the grabbed player; GrabbedBy
  * starts the hold state. LightFuse arms a bob-omb fuse;
  * ChaseClosestPlayer makes it chase. GetHealth in TickGrabPlayer is
  * called with no receiver: r0 is whatever the previous call left.
  * The resource handles, the carry offsets and the eighteen state records
  * are this TU's statics; mwcc emits their initializer,
- * __sinit_d_a_bombking.cpp (0x02126660). The records keep their
+ * __sinit_d_a_bombking.cpp. The records keep their
  * data_ov078_* address names, as their handlers keep func_ov078_*.
  */
 
@@ -82,7 +81,7 @@ enum BombkingAssetId {
     ASSET_BOMB_KING_BMD = 0x02c7
 };
 
-/* This TU's statics, in the order the retail initializer (0x02126660)
+/* This TU's statics, in the order the retail initializer
  * builds them. */
 ModelFile gBombkingModelFile(ASSET_BOMB_KING_BMD);
 AnimFile gBombkingGetupAnimationFile(ASSET_BOMBKING_GETUP_BCA);
@@ -100,7 +99,7 @@ AnimFile gBombkingStartAnimationFile(ASSET_BOMBKING_START_BCA);
 
 /* Carry offsets for the held player: AttachHeldPlayer uses the second
  * when daPly_c::param1 is 2. */
-Vector3 data_ov078_0212711c[2] = {
+Vector3 sHeldPlayerCarryOffsets[2] = {
     Vector3(0x2c000, -0x19000, 0x34000),
     Vector3(0x44000, -0x19000, 0x34000),
 };
@@ -108,29 +107,29 @@ Vector3 data_ov078_0212711c[2] = {
 /* Offset of both collision spheres from the king's position, read
  * field by field in InitResources and Behavior. Initialized data, not
  * built by the initializer. */
-VecFx32 data_ov078_02126e00 = {0, 0x3c000, 0};
+VecFx32 sCollisionSphereOffset = {0, 0x3c000, 0};
 
 /* State records: {enter, tick}. KingBobOmb_SetState runs the first and
  * Behavior the second. The handlers keep their address names, so the
  * records keep theirs. */
-PMF data_ov078_0212710c[2] = {&daBombking_c::EnterInactive, &daBombking_c::TickInactive};
-PMF data_ov078_0212700c[2] = {&daBombking_c::EnterIntroTalk, &daBombking_c::TickIntroTalk};
-PMF data_ov078_0212701c[2] = {&daBombking_c::EnterActivate, &daBombking_c::TickActivate};
-PMF data_ov078_0212703c[2] = {&daBombking_c::EnterChase, &daBombking_c::TickChase};
-PMF data_ov078_0212704c[2] = {&daBombking_c::EnterThrowBomb, &daBombking_c::TickThrowBomb};
-PMF data_ov078_0212707c[2] = {&daBombking_c::EnterHeldByPlayer, &daBombking_c::TickHeldByPlayer};
-PMF data_ov078_0212708c[2] = {&daBombking_c::EnterThrown, &daBombking_c::TickThrown};
-PMF data_ov078_021270ac[2] = {&daBombking_c::EnterBounceOffHill, &daBombking_c::TickBounceOffHill};
-PMF data_ov078_021270bc[2] = {&daBombking_c::EnterReturnHome, &daBombking_c::TickReturnHome};
-PMF data_ov078_021270dc[2] = {&daBombking_c::EnterHomeTalk, &daBombking_c::TickHomeTalk};
-PMF data_ov078_021270ec[2] = {&daBombking_c::EnterDamaged, &daBombking_c::TickDamaged};
-PMF data_ov078_02126ffc[2] = {&daBombking_c::EnterKnockback, &daBombking_c::TickKnockback};
-PMF data_ov078_0212702c[2] = {&daBombking_c::EnterGetUp, &daBombking_c::TickGetUp};
-PMF data_ov078_0212706c[2] = {&daBombking_c::EnterGrabPlayer, &daBombking_c::TickGrabPlayer};
-PMF data_ov078_0212709c[2] = {&daBombking_c::EnterCarryPlayer, &daBombking_c::TickCarryPlayer};
-PMF data_ov078_021270cc[2] = {&daBombking_c::EnterThrowPlayer, &daBombking_c::TickThrowPlayer};
-PMF data_ov078_021270fc[2] = {&daBombking_c::EnterWalkHome, &daBombking_c::TickWalkHome};
-PMF data_ov078_0212705c[2] = {&daBombking_c::EnterDefeated, &daBombking_c::TickDefeated};
+PMF sInactiveState[2] = {&daBombking_c::EnterInactive, &daBombking_c::TickInactive};
+PMF sIntroTalkState[2] = {&daBombking_c::EnterIntroTalk, &daBombking_c::TickIntroTalk};
+PMF sActivateState[2] = {&daBombking_c::EnterActivate, &daBombking_c::TickActivate};
+PMF sBombkingChaseState[2] = {&daBombking_c::EnterChase, &daBombking_c::TickChase};
+PMF sThrowBombState[2] = {&daBombking_c::EnterThrowBomb, &daBombking_c::TickThrowBomb};
+PMF sHeldByPlayerState[2] = {&daBombking_c::EnterHeldByPlayer, &daBombking_c::TickHeldByPlayer};
+PMF sThrownState[2] = {&daBombking_c::EnterThrown, &daBombking_c::TickThrown};
+PMF sBounceOffHillState[2] = {&daBombking_c::EnterBounceOffHill, &daBombking_c::TickBounceOffHill};
+PMF sReturnHomeState[2] = {&daBombking_c::EnterReturnHome, &daBombking_c::TickReturnHome};
+PMF sHomeTalkState[2] = {&daBombking_c::EnterHomeTalk, &daBombking_c::TickHomeTalk};
+PMF sDamagedState[2] = {&daBombking_c::EnterDamaged, &daBombking_c::TickDamaged};
+PMF sKnockbackState[2] = {&daBombking_c::EnterKnockback, &daBombking_c::TickKnockback};
+PMF sGetUpState[2] = {&daBombking_c::EnterGetUp, &daBombking_c::TickGetUp};
+PMF sGrabPlayerState[2] = {&daBombking_c::EnterGrabPlayer, &daBombking_c::TickGrabPlayer};
+PMF sCarryPlayerState[2] = {&daBombking_c::EnterCarryPlayer, &daBombking_c::TickCarryPlayer};
+PMF sThrowPlayerState[2] = {&daBombking_c::EnterThrowPlayer, &daBombking_c::TickThrowPlayer};
+PMF sWalkHomeState[2] = {&daBombking_c::EnterWalkHome, &daBombking_c::TickWalkHome};
+PMF sDefeatedState[2] = {&daBombking_c::EnterDefeated, &daBombking_c::TickDefeated};
 
 extern "C" {
 /* Canonical single declaration per ROM data symbol -- the generated
@@ -150,8 +149,6 @@ extern "C" void Sound_SetRange0(void);
  */
 #pragma defer_codegen off
 
-/* Out of line, and FIRST in this ROM-ascending file: that is what puts D1 and
- * D0 at 0x02123740 / 0x02123798, the two lowest addresses in the run. */
 daBombking_c::~daBombking_c() {}
 
 int daBombking_c::CheckKnockbackHit() {
@@ -159,7 +156,7 @@ int daBombking_c::CheckKnockbackHit() {
     if (v == 0) return 0;
     if (dActor_c::FindWithID(v) == 0) return 0;
     if ((this->mdCcAcPos_c2.hitFlags & 0x4000) == 0) return 0;
-    KingBobOmb_SetState(data_ov078_02126ffc);
+    KingBobOmb_SetState(sKnockbackState);
     return 1;
 }
 
@@ -247,7 +244,7 @@ int daBombking_c::TickWalkHome() {
         VecFx32 v = p->mPos;
         if (Vec3_Dist(&this->mArenaPos, &v) < 0x640000) {
             if (this->mArenaPos.y - 0x64000 < v.y) {
-                KingBobOmb_SetState(data_ov078_0212703c);
+                KingBobOmb_SetState(sBombkingChaseState);
                 return 1;
             }
         }
@@ -259,7 +256,7 @@ int daBombking_c::TickWalkHome() {
     ApproachAngle(&this->mPrevAngle.y, ang, 5, 0x1000, 0x100);
     this->mAngle.y = this->mPrevAngle.y;
     if (Vec3_Dist(&this->mPos, &this->mHomePos) < 0x32000) {
-        KingBobOmb_SetState(data_ov078_0212710c);
+        KingBobOmb_SetState(sInactiveState);
     }
     return 1;
 }
@@ -294,7 +291,7 @@ int daBombking_c::TickThrowPlayer() {
         }
     }
     if ((&this->mBlendAnmModel)->Finished()) {
-        KingBobOmb_SetState(data_ov078_021270fc);
+        KingBobOmb_SetState(sWalkHomeState);
     }
     return 1;
 }
@@ -353,7 +350,7 @@ int daBombking_c::TickCarryPlayer() {
     }
 
     if (this->mStateTimer == 0)
-        KingBobOmb_SetState(&data_ov078_021270cc);
+        KingBobOmb_SetState(&sThrowPlayerState);
     return 1;
 }
 
@@ -378,7 +375,7 @@ int daBombking_c::TickGrabPlayer() {
         return 1;
     }
     if ((&this->mBlendAnmModel)->Finished()) {
-        KingBobOmb_SetState(data_ov078_0212709c);
+        KingBobOmb_SetState(sCarryPlayerState);
     }
     return 1;
 }
@@ -399,7 +396,7 @@ int daBombking_c::TickGetUp() {
     ApproachAngle(&this->mPrevAngle.y, ang, 1, 0x500, 0x500);
     this->mAngle.y = this->mPrevAngle.y;
     if ((&this->mBlendAnmModel)->Finished()) {
-        KingBobOmb_SetState(data_ov078_0212703c);
+        KingBobOmb_SetState(sBombkingChaseState);
     }
     return 1;
 }
@@ -447,7 +444,7 @@ int daBombking_c::TickKnockback() {
                     Sound::ChangeMusicVolume(0x14, 0x15666);
                     if (pl->ShowMessage(*this, msg, &mPos, 0, 0) != 0) {
                         func_02012694(0x12a, &mCamSpacePos);
-                        KingBobOmb_SetState(&data_ov078_0212705c);
+                        KingBobOmb_SetState(&sDefeatedState);
                     }
                 }
             }
@@ -462,7 +459,7 @@ int daBombking_c::TickKnockback() {
         }
         if (mStateTimer == 0) {
             mSpawnSlot = 0;
-            KingBobOmb_SetState(&data_ov078_0212702c);
+            KingBobOmb_SetState(&sGetUpState);
             return 1;
         }
         if (Vec3_Dist(&mArenaPos, &mPos) < 0x258000) {
@@ -523,7 +520,7 @@ int daBombking_c::TickDamaged() {
     ApproachAngle(&this->mPrevAngle.y, ang, 1, 0x500, 0x500);
     this->mAngle.y = this->mPrevAngle.y;
     if (this->mStateTimer == 0)
-        KingBobOmb_SetState(&data_ov078_0212702c);
+        KingBobOmb_SetState(&sGetUpState);
     return 1;
 }
 
@@ -607,7 +604,7 @@ int daBombking_c::TickHomeTalk() {
     }
     cam->mFlags &= ~8;
     if ((&this->mBlendAnmModel)->Finished()) {
-        KingBobOmb_SetState(&data_ov078_0212703c);
+        KingBobOmb_SetState(&sBombkingChaseState);
     }
     return 1;
 }
@@ -678,7 +675,7 @@ int daBombking_c::TickReturnHome() {
                 this->mSpeed.x = 0;
                 this->mSpeed.y = 0;
                 this->mSpeed.z = 0;
-                KingBobOmb_SetState(&data_ov078_021270fc);
+                KingBobOmb_SetState(&sWalkHomeState);
                 return 1;
             }
         }
@@ -708,7 +705,7 @@ int daBombking_c::TickReturnHome() {
                 if (pl2->ShowMessage(*this, 0x94, &E, 0, 0) != 0) {
                     gCamera->SetFlag_3();
                     func_02012694(0x12a, &this->mCamSpacePos);
-                    KingBobOmb_SetState(&data_ov078_021270dc);
+                    KingBobOmb_SetState(&sHomeTalkState);
                 }
             }
         }
@@ -740,7 +737,7 @@ int daBombking_c::TickBounceOffHill() {
     if (this->mStateTimer != 0)
         return 1;
     if (*&gLevelMinY > this->mPos.y) {
-        KingBobOmb_SetState(data_ov078_021270bc);
+        KingBobOmb_SetState(sReturnHomeState);
         return 1;
     }
     if (this->mWithMeshClsn.IsOnGround() != 0) {
@@ -753,7 +750,7 @@ int daBombking_c::TickBounceOffHill() {
             this->mHorzSpeed = 0xa000;
             this->mActionStep = 1;
         } else {
-            KingBobOmb_SetState(data_ov078_021270bc);
+            KingBobOmb_SetState(sReturnHomeState);
         }
     }
     return 1;
@@ -779,7 +776,7 @@ int daBombking_c::TickThrown() {
         this->mHorzSpeed = 0;
         if ((this->mArenaPos.y - 0x28000) > this->mPos.y) {
             func_02012694(0x128, &this->mCamSpacePos);
-            KingBobOmb_SetState(&data_ov078_021270ac);
+            KingBobOmb_SetState(&sBounceOffHillState);
         } else {
             if (this->mActionStep == 0) {
                 func_02012694(0x128, &this->mCamSpacePos);
@@ -790,7 +787,7 @@ int daBombking_c::TickThrown() {
                 this->mHealth -= 1;
             }
             if (this->mHealth > 0) {
-                KingBobOmb_SetState(&data_ov078_021270ec);
+                KingBobOmb_SetState(&sDamagedState);
             } else {
                 daPly_c *other = this->mTalkingPlayer;
                 if (other != 0 && (unsigned short)(other->mStateFlags & 0x800) == 0 &&
@@ -805,7 +802,7 @@ int daBombking_c::TickThrown() {
 
                     if (other->ShowMessage(*this, msg, &this->mPos, 0, 0) != 0) {
                         func_02012694(0x12a, &this->mCamSpacePos);
-                        KingBobOmb_SetState(&data_ov078_0212705c);
+                        KingBobOmb_SetState(&sDefeatedState);
                     }
                 }
             }
@@ -841,7 +838,7 @@ int daBombking_c::TickHeldByPlayer() {
 
     daPly_c *obj = this->mHeldActor;
     if (obj == 0) {
-        KingBobOmb_SetState(&data_ov078_0212708c);
+        KingBobOmb_SetState(&sThrownState);
         return 1;
     }
     /* A Vector3 copy of obj->mPos is memberwise: 0x1a8 -> 0x1b0. */
@@ -849,7 +846,7 @@ int daBombking_c::TickHeldByPlayer() {
     if (Vec3_Dist(&this->mArenaPos, &copy) > 0x640000 || this->mArenaPos.y - 0xa000 > copy.y) {
         this->mHeldActor->DropActor();
         this->mHeldActor = 0;
-        KingBobOmb_SetState(&data_ov078_0212708c);
+        KingBobOmb_SetState(&sThrownState);
         return 1;
     }
 
@@ -858,7 +855,7 @@ int daBombking_c::TickHeldByPlayer() {
             this->mPrevAngle.y = this->mHeldActor->mAngle.y;
         this->mAngle.y = this->mPrevAngle.y;
         this->mdCcAcPos_c.flags &= ~2;
-        KingBobOmb_SetState(&data_ov078_0212708c);
+        KingBobOmb_SetState(&sThrownState);
         daPly_c *p = this->mHeldActor;
         if (p != 0 && p->param1 == 2) {
             this->mSpeed.y = 0x32000;
@@ -945,7 +942,7 @@ int daBombking_c::TickThrowBomb() {
                 this->mThrowCooldown = 100;
             }
         }
-        KingBobOmb_SetState(&data_ov078_0212703c);
+        KingBobOmb_SetState(&sBombkingChaseState);
     }
     return 1;
 }
@@ -1006,7 +1003,7 @@ int daBombking_c::TickChase() {
         VecFx32 v = p->mPos;
         if (Vec3_Dist(&this->mArenaPos, &v) > 0x640000 || (this->mArenaPos.y - 0xa000) > v.y) {
             this->mHorzSpeed = 0;
-            KingBobOmb_SetState(data_ov078_021270fc);
+            KingBobOmb_SetState(sWalkHomeState);
             return 1;
         }
 
@@ -1030,13 +1027,13 @@ int daBombking_c::TickChase() {
                             if (player->TryGrab(*this) != 0) {
                                 this->mHeldActor = player;
                                 this->mHorzSpeed = 0;
-                                KingBobOmb_SetState(data_ov078_0212707c);
+                                KingBobOmb_SetState(sHeldByPlayerState);
                             }
                         }
                     } else if ((player)->GrabbedBy(this) != 0) {
                         this->mHeldActor = player;
                         this->mHorzSpeed = 0;
-                        KingBobOmb_SetState(data_ov078_0212706c);
+                        KingBobOmb_SetState(sGrabPlayerState);
                     }
                 }
             }
@@ -1067,7 +1064,7 @@ int daBombking_c::TickChase() {
                         v4a0 = this->mPhase;
                         if ((v4a0 == 2 && this->mSpawnedId[1] == 0)
                             || (v4a0 == 1 && empty == 2)) {
-                            KingBobOmb_SetState(data_ov078_0212704c);
+                            KingBobOmb_SetState(sThrowBombState);
                             return 1;
                         }
                     }
@@ -1118,7 +1115,7 @@ int daBombking_c::TickActivate() {
         this->HugeLandingDustAt(v, 1);
     }
     if ((&this->mBlendAnmModel)->Finished()) {
-        KingBobOmb_SetState(&data_ov078_0212703c);
+        KingBobOmb_SetState(&sBombkingChaseState);
     }
     return 1;
 }
@@ -1152,7 +1149,7 @@ int daBombking_c::TickIntroTalk() {
         Message::EndTalk();
         Sound_SetRange2();
         Sound::LoadAndSetMusic_Layer3(0x2d);
-        KingBobOmb_SetState(&data_ov078_0212701c);
+        KingBobOmb_SetState(&sActivateState);
     }
     return 1;
 }
@@ -1208,7 +1205,7 @@ int daBombking_c::TickInactive() {
                     if (player->ShowMessage(*this, b, &v, 0, 0)) {
                         func_02012694(0x12a, &this->mCamSpacePos);
                         this->mIntroTalked = 1;
-                        KingBobOmb_SetState(&data_ov078_0212700c);
+                        KingBobOmb_SetState(&sIntroTalkState);
                     }
                 }
             }
@@ -1216,7 +1213,7 @@ int daBombking_c::TickInactive() {
             dist = Vec3_Dist(&this->mPos, &ppos);
             if (dist < 0x258000) {
                 if (this->mArenaPos.y - 0xa000 < ppos.y) {
-                    KingBobOmb_SetState(&data_ov078_0212701c);
+                    KingBobOmb_SetState(&sActivateState);
                 }
             }
         }
@@ -1329,7 +1326,7 @@ void daBombking_c::AttachHeldPlayer() {
     int idx = 0;
     if (player == 0) return;
     if (player->param1 == 2) idx = 1;
-    Matrix4x3 *res = this->UpdateCarry(*player, data_ov078_0212711c[idx]);
+    Matrix4x3 *res = this->UpdateCarry(*player, sHeldPlayerCarryOffsets[idx]);
     this->mBlendAnmModel.mat4x3 = *res;
 }
 
@@ -1389,7 +1386,7 @@ int daBombking_c::Behavior()
     mBlendAnmModel.UpdateVerts();
     mBlendAnmModel.Advance();
 
-    if (mState == data_ov078_0212707c) {
+    if (mState == sHeldByPlayerState) {
         daPly_c *held = mHeldActor;
         if (held == 0 || !IsFlagSet(this, 0x4000) || held->mCarryMatrix == 0)
             UpdateHandMatrix();
@@ -1401,35 +1398,35 @@ int daBombking_c::Behavior()
     DecIfAbove0_Byte(&mSoundCooldown);
     DecIfAbove0_Byte(&mThrowCooldown);
 
-    if (mState != data_ov078_021270bc) {
+    if (mState != sReturnHomeState) {
         UpdatePos(&mdCcAcPos_c);
     } else {
         UpdatePosWithOnlySpeed(&mdCcAcPos_c);
     }
 
-    if (mState != data_ov078_021270bc || mActionStep == 1) {
+    if (mState != sReturnHomeState || mActionStep == 1) {
         UpdateWMClsn(mWithMeshClsn, 0);
     }
 
-    if (mState == data_ov078_0212703c || mState == data_ov078_021270fc) {
+    if (mState == sBombkingChaseState || mState == sWalkHomeState) {
         if (mWithMeshClsn.IsOnWall() != 0 || mWithMeshClsn.IsOnGround() == 0 ||
             (mArenaPos.y - 0x28000) > mPos.y) {
-            KingBobOmb_SetState(data_ov078_021270bc);
+            KingBobOmb_SetState(sReturnHomeState);
         }
     }
 
     {
         Vector3 v;
-        v.x = data_ov078_02126e00.x;
-        v.y = data_ov078_02126e00.y;
-        v.z = data_ov078_02126e00.z;
+        v.x = sCollisionSphereOffset.x;
+        v.y = sCollisionSphereOffset.y;
+        v.z = sCollisionSphereOffset.z;
         mdCcAcPos_c.SetPosRelativeToActor(v);
     }
     {
         Vector3 v;
-        v.x = data_ov078_02126e00.x;
-        v.y = data_ov078_02126e00.y;
-        v.z = data_ov078_02126e00.z;
+        v.x = sCollisionSphereOffset.x;
+        v.y = sCollisionSphereOffset.y;
+        v.z = sCollisionSphereOffset.z;
         mdCcAcPos_c2.SetPosRelativeToActor(v);
     }
     mdCcAcPos_c.Clear();
@@ -1468,13 +1465,13 @@ int daBombking_c::InitResources()
     dExtFrameCtrl_c::LoadFile(gBombkingStartAnimationFile);
     mVertAccel = -0x2000;
     mTerminalVelocity = -0x3c000;
-    v0.x = data_ov078_02126e00.x;
-    v0.y = data_ov078_02126e00.y;
-    v0.z = data_ov078_02126e00.z;
+    v0.x = sCollisionSphereOffset.x;
+    v0.y = sCollisionSphereOffset.y;
+    v0.z = sCollisionSphereOffset.z;
     mdCcAcPos_c.Init(this, v0, 0x78000, 0xc8000, 0x200004, 0x206000);
-    v1.x = data_ov078_02126e00.x;
-    v1.y = data_ov078_02126e00.y;
-    v1.z = data_ov078_02126e00.z;
+    v1.x = sCollisionSphereOffset.x;
+    v1.y = sCollisionSphereOffset.y;
+    v1.z = sCollisionSphereOffset.z;
     mdCcAcPos_c2.Init(this, v1, 0xc8000, 0xc8000, 0x200000, 0x207000);
     unk_498 = 0x1f;
     mHomePos.x = mPos.x;
@@ -1496,7 +1493,7 @@ int daBombking_c::InitResources()
     mPhase = ((unsigned int)RandomIntInternal(&gActorRng.value) >> 0x1e) & 1;
     mPhase = mPhase + 1;
     mInitAngleY = mAngle.y;
-    KingBobOmb_SetState(&data_ov078_0212710c);
+    KingBobOmb_SetState(&sInactiveState);
     return 1;
 }
 

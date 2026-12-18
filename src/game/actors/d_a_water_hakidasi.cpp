@@ -1,38 +1,12 @@
 //cpp
-/* daWater_Hakidasi_c: a water spout that spawns WATER_RING actors (registry profile
- * WATER_HAKIDASI, ov064).
- * 12 functions, .text 0x02119330..0x02119a58. The last is the registry
- * factory daWater_Hakidasi_c_classInit (0x02119a18), `new daWater_Hakidasi_c()`.
- *
- * ROM evidence: _ZTS18daWater_Hakidasi_c is "18daWater_Hakidasi_c" at ov064
- * 0x0211c2f8; _ZTI at 0x0211c2ec reads [__si_class_type_info, that string,
- * _ZTI12dEnemyBase_c]. The vtable's address point is 0x0211c334; the word
- * before it is that _ZTI. The tree previously called the class JetStream
- * (coined; the actors it spawns are WATER_RINGs, not jets).
- *
- * The out-of-line destructor is the key function, so this TU emits _ZTV/_ZTI/
- * _ZTS. Under `#pragma defer_codegen off` it comes out D1 (0x02119330), D0
- * (0x02119368), then a D2 the cartridge has no home for (manifest: deadstrip);
+/* The out-of-line destructor is the key function, so this TU emits _ZTV/_ZTI/
+ * _ZTS. Under `#pragma defer_codegen off` it comes out D1, D0, then a D2 the cartridge has no home for (manifest: deadstrip);
  * the same pragma lays .text down in source order, so this file is
  * ROM-ascending.
  *
- * The class has one state (data_ov064_0211c934): InitState0 (0x021197fc)
- * enters it, State0 (0x021193b4) runs it every frame. SetState (0x0211982c)
+ * The class has one state: InitState0
+ * enters it, State0 runs it every frame. SetState
  * installs it from InitResources.
- *
- * What stays:
- * - State0 copy-initializes the ring's spawn angle from mAngle: the
- *   cartridge loads it with ldrh, and assigning it (or its fields) to an
- *   already-declared Vector3_16 sign-extends instead (measured).
- * - The playerPos and posp pointers stay: reading player->mPos / hit->mPos
- *   field by field without them changes the function's size (measured).
- * - The ring-spawn test reads mStateTimer as u16; the s16 test is one word
- *   off.
- * - The state table is two plain copies of the .data member-pointer
- *   constants, so InitResources casts it to State.
- * - The empty member at 0x0211987c keeps its address name: Behavior calls it
- *   where sibling actors rebuild their model matrix, but its body is empty and
- *   says nothing about its role.
  */
 
 #include "daWater_Hakidasi_c.h"
@@ -52,7 +26,7 @@
 /* The state table (defined at the end of this file). Its initializer names
  * the two non-virtual handlers; mwcc emits those as .data constants and
  * __sinit copies them here. InitResources hands the table to SetState. */
-extern daWater_Hakidasi_c::State data_ov064_0211c934;
+extern daWater_Hakidasi_c::State sHakidasiState;
 
 extern "C" {
 extern int SublevelToLevel(int);
@@ -236,7 +210,7 @@ int daWater_Hakidasi_c::SetState(State *state) {
     return (this->*(s->mInit))();
 }
 
-void daWater_Hakidasi_c::func_ov064_0211987c() {}
+void daWater_Hakidasi_c::EmptyHakidasiStep() {}
 
 /* Gives back the two shared files the spout renders from. Both live in ov002,
  * not in this overlay: the class borrows models the always-resident module
@@ -268,7 +242,7 @@ s32 daWater_Hakidasi_c::Behavior() {
     mAngle.x = mPrevAngle.x;
     mAngle.y = mPrevAngle.y;
     mAngle.z = mPrevAngle.z;
-    func_ov064_0211987c();
+    EmptyHakidasiStep();
     return 1;
 }
 
@@ -284,14 +258,10 @@ s32 daWater_Hakidasi_c::InitResources() {
         return 0;
     }
     mdCcAc_c.Init(this, 0xc8000, 0x190000, 0x800004, 0);
-    SetState((State *)&data_ov064_0211c934);
+    SetState((State *)&sHakidasiState);
     return 1;
 }
 
-/* Reconstructed source-style name: SM64DS proves daWater_Hakidasi_c through
- * RTTI, allocation size, vtable identity, and the WATER_HAKIDASI registry
- * profile; later EAD lineage supplies classInit. Exact original spelling is
- * not preserved. Historical alias: JetStream_Spawn. */
 daWater_Hakidasi_c *daWater_Hakidasi_c_classInit() {
     return new daWater_Hakidasi_c();
 }
@@ -300,7 +270,7 @@ daWater_Hakidasi_c *daWater_Hakidasi_c_classInit() {
  * InitState0 then State0, plain-copied from the .data member-pointer
  * constants. Retail stores State0's constant first; the manifest reorders
  * the two equal-sized .data sections to that address order. */
-daWater_Hakidasi_c::State data_ov064_0211c934 = {
+daWater_Hakidasi_c::State sHakidasiState = {
     &daWater_Hakidasi_c::InitState0,
     &daWater_Hakidasi_c::State0,
 };

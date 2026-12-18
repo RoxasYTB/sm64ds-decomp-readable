@@ -514,14 +514,14 @@
       "evidence": "the four daPicGate_c::State rows (twelve PMF descriptors) copied by the initializer"
     },
     {
-      "symbol": "data_ov080_02128688",
+      "symbol": "sPictureTextureRecords",
       "address": "0x02128688",
       "size": "0x14",
       "binding": "STB_GLOBAL",
       "evidence": "per-picture Ov080Mat slot written by daPicGate_c::LoadTexture"
     },
     {
-      "symbol": "data_ov080_0212869c",
+      "symbol": "sPictureTextureLoaded",
       "address": "0x0212869c",
       "size": "0x1bc",
       "binding": "STB_GLOBAL",
@@ -2625,28 +2625,28 @@
       "evidence": "default wave parameters"
     },
     {
-      "symbol": "data_ov080_0212771c",
+      "symbol": "sGateTexCoordMatrix",
       "address": "0x0212771c",
       "size": "0x40",
       "binding": "STB_GLOBAL",
       "evidence": "flat 4x4 texcoord matrix installed by G3_LoadTexMtxEnv"
     },
     {
-      "symbol": "data_ov080_0212775c",
+      "symbol": "sPictureModelFiles",
       "address": "0x0212775c",
       "size": "0x4c",
       "binding": "STB_GLOBAL",
       "evidence": "picture id to SharedFilePtr handle, one relocation per picture"
     },
     {
-      "symbol": "data_ov080_021277a8",
+      "symbol": "sWaveParamsByShape",
       "address": "0x021277a8",
       "size": "0x8c",
       "binding": "STB_GLOBAL",
       "evidence": "wave table for picture shapes"
     },
     {
-      "symbol": "data_ov080_02127848",
+      "symbol": "sWaveParamsByShapeRest",
       "address": "0x02127848",
       "size": "0x78",
       "binding": "STB_GLOBAL",

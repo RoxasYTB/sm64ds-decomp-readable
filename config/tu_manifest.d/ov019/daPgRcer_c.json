@@ -256,84 +256,84 @@
   ],
   "data": [
     {
-      "symbol": "data_ov019_02113270",
+      "symbol": "sInitStateShowFinalTextPmf",
       "address": "0x02113270",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into the state table; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov019_02113278",
+      "symbol": "sInitStatePrepareForRacePmf",
       "address": "0x02113278",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into the state table; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov019_02113280",
+      "symbol": "sStateWaitForMarioPmf",
       "address": "0x02113280",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into the state table; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov019_02113288",
+      "symbol": "sInitStateFinishRacePmf",
       "address": "0x02113288",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into the state table; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov019_02113290",
+      "symbol": "sStatePrepareForRacePmf",
       "address": "0x02113290",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into the state table; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov019_02113298",
+      "symbol": "sStateFinishRacePmf",
       "address": "0x02113298",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into the state table; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov019_021132a0",
+      "symbol": "sStateRacePmf",
       "address": "0x021132a0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into the state table; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov019_021132a8",
+      "symbol": "sInitStateShowInitTextPmf",
       "address": "0x021132a8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into the state table; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov019_021132b0",
+      "symbol": "sStateShowInitTextPmf",
       "address": "0x021132b0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into the state table; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov019_021132b8",
+      "symbol": "sInitStateWaitForMarioPmf",
       "address": "0x021132b8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into the state table; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov019_021132c0",
+      "symbol": "sInitStateRacePmf",
       "address": "0x021132c0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into the state table; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov019_021132c8",
+      "symbol": "sStateShowFinalTextPmf",
       "address": "0x021132c8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -445,112 +445,112 @@
       "evidence": "texture-sequence handle constructed with asset 0x404 through _ZN10TexSeqFileC1Ej and registered with _ZN10TexSeqFileD1Ev, as in retail"
     },
     {
-      "symbol": "data_ov019_021134b8",
+      "symbol": "sPenguinSliderTextureSequenceFileDtorNode",
       "address": "0x021134b8",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated destructor-registration node, the third __register_global_object argument at the matching retail initializer site"
     },
     {
-      "symbol": "data_ov019_021134c4",
+      "symbol": "sOV019PenguinWait1TextureSequenceFileDtorNode",
       "address": "0x021134c4",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated destructor-registration node, the third __register_global_object argument at the matching retail initializer site"
     },
     {
-      "symbol": "data_ov019_021134d0",
+      "symbol": "sRaceGoalPosDtorNode",
       "address": "0x021134d0",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated destructor-registration node, the third __register_global_object argument at the matching retail initializer site"
     },
     {
-      "symbol": "data_ov019_021134dc",
+      "symbol": "sOV019PenguinModelFileDtorNode",
       "address": "0x021134dc",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated destructor-registration node, the third __register_global_object argument at the matching retail initializer site"
     },
     {
-      "symbol": "data_ov019_021134e8",
+      "symbol": "sRaceGoalPos",
       "address": "0x021134e8",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "file-scope Vector3 finish volume (-0x18c28a1, -0x164c644, -0x18f1a11); retail stores it and registers ~Vector3()"
     },
     {
-      "symbol": "data_ov019_021134f4",
+      "symbol": "sOV019PenguinWait1AnimationFileDtorNode",
       "address": "0x021134f4",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated destructor-registration node, the third __register_global_object argument at the matching retail initializer site"
     },
     {
-      "symbol": "data_ov019_02113500",
+      "symbol": "sOV019PenguinWalkAnimationFileDtorNode",
       "address": "0x02113500",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated destructor-registration node, the third __register_global_object argument at the matching retail initializer site"
     },
     {
-      "symbol": "data_ov019_0211350c",
+      "symbol": "sPenguinJumpStAnimationFileDtorNode",
       "address": "0x0211350c",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated destructor-registration node, the third __register_global_object argument at the matching retail initializer site"
     },
     {
-      "symbol": "data_ov019_02113518",
+      "symbol": "sRaceTalkPosDtorNode",
       "address": "0x02113518",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated destructor-registration node, the third __register_global_object argument at the matching retail initializer site"
     },
     {
-      "symbol": "data_ov019_02113524",
+      "symbol": "sPenguinJumpEdAnimationFileDtorNode",
       "address": "0x02113524",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated destructor-registration node, the third __register_global_object argument at the matching retail initializer site"
     },
     {
-      "symbol": "data_ov019_02113530",
+      "symbol": "sPenguinDiveAnimationFileDtorNode",
       "address": "0x02113530",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated destructor-registration node, the third __register_global_object argument at the matching retail initializer site"
     },
     {
-      "symbol": "data_ov019_0211353c",
+      "symbol": "sRaceTalkPos",
       "address": "0x0211353c",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "file-scope Vector3 cheat volume (-0x1290000, 0x600000, 0); retail stores it and registers ~Vector3()"
     },
     {
-      "symbol": "data_ov019_02113548",
+      "symbol": "sPenguinSliderAnimationFileDtorNode",
       "address": "0x02113548",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated destructor-registration node, the third __register_global_object argument at the matching retail initializer site"
     },
     {
-      "symbol": "data_ov019_02113554",
+      "symbol": "sPenguinStandUpAnimationFileDtorNode",
       "address": "0x02113554",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated destructor-registration node, the third __register_global_object argument at the matching retail initializer site"
     },
     {
-      "symbol": "data_ov019_02113560",
+      "symbol": "sOV019PenguinAngryTextureSequenceFileDtorNode",
       "address": "0x02113560",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated destructor-registration node, the third __register_global_object argument at the matching retail initializer site"
     },
     {
-      "symbol": "data_ov019_0211356c",
+      "symbol": "sPgRcerStates",
       "address": "0x0211356c",
       "size": "0x60",
       "binding": "STB_GLOBAL",
@@ -559,14 +559,14 @@
   ],
   "rodata": [
     {
-      "symbol": "data_ov019_0211277c",
+      "symbol": "sPgRcerModelFiles",
       "address": "0x0211277c",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "Three BTP SharedFilePtr pointers. Each word relocates to a handle this TU constructs."
     },
     {
-      "symbol": "data_ov019_02112788",
+      "symbol": "sPgRcerAnimFiles",
       "address": "0x02112788",
       "size": "0x1c",
       "binding": "STB_GLOBAL",
@@ -625,7 +625,7 @@
     "30/30 MATCH, objisolate clean, reloc-destinations clean. Generated by the repaired create (typedef-name fix in this same PR kept its anonymous typedefs apart). #pragma opt_common_subs off carried WHOLE-TU (file-global last-wins per the ov020 measurement); all 30 members byte-verify under CSE-off. The merger's forward-decl-vs-full-definition false conflict on struct C restored by hand (second create follow-up of this family). TU-local C++ class per the daObjWc_Obj03_c recipe reproduces the deleting destructor.",
     "tubuild reconcile note: the conflict markers the warnings above were frozen against are no longer present in the promoted source src/game/actors/d_a_pg_rcer.cpp. They were reconciled in place and the notes were not updated at the time, so the entry claimed open conflicts that no longer existed. Marked (RESOLVED) rather than deleted, so the record that two legacy files disagreed about these names survive. Checked by tools/check_tubuild_conflicts.py.",
     "daPgRcer_c_classInit is a reconstructed C spelling (historical alias RacingPenguin_Spawn). Class ownership, factory shape, allocation size 0x398, vtable identity and the PENGUIN_RACER registry profile are proven; the exact original English name is not. No coined member mangling encodes a parameter type.",
-    "Static initializer folded: the model, seven animation and three texture-sequence handles gain declared constructors and destructors, and the six-row state table and both Vector3 volumes are real definitions in d_a_pg_rcer.cpp, replacing the handwritten src/unnamed/ov019/__sinit_ov019_021127a4.cpp. mwcc emits __sinit_d_a_pg_rcer.cpp (0x370), its .ctor word, the twelve PMF literals and the thirteen registration nodes itself; all are byte- and relocation-identical to retail. Ownership: the ov019 .ctor words run in .text TU order (0x02112b64 pg_rcer, 0x02112b68 d_a_sld_mng), and this initializer constructs asset 0x3fb (the penguin model) and fills the table only this TU's func_ov019_021122dc reads. Naming a handler in the table needs a member, so the eleven extern \"C\" state handlers that took daPgRcer_c *self are now daPgRcer_c members; each reproduces its retail body byte for byte (tubuild verify), and their symbols.txt rows and attribution overrides take the mangled names. daPgRcerStateMethod becomes int-returning, as every handler is. The same change licenses the TU's .data run 0x02113270..0x0211338c (PMF literals, _ZTI/_ZTS, the new typed g_profile_PENGUIN_RACER and the vtable, whose storage starts at 0x02113308) and makes it intact-object; the module's earlier .data (0x02112b80..0x02113270) and the .rodata handle tables stay ROM gap bytes. The state table data_ov019_0211356c is the TU's last .bss object, so symbols.txt gives it an explicit size (0x60).",
+    "Static initializer folded: the model, seven animation and three texture-sequence handles gain declared constructors and destructors, and the six-row state table and both Vector3 volumes are real definitions in d_a_pg_rcer.cpp, replacing the handwritten src/unnamed/ov019/__sinit_ov019_021127a4.cpp. mwcc emits __sinit_d_a_pg_rcer.cpp (0x370), its .ctor word, the twelve PMF literals and the thirteen registration nodes itself; all are byte- and relocation-identical to retail. Ownership: the ov019 .ctor words run in .text TU order (0x02112b64 pg_rcer, 0x02112b68 d_a_sld_mng), and this initializer constructs asset 0x3fb (the penguin model) and fills the table only this TU's func_ov019_021122dc reads. Naming a handler in the table needs a member, so the eleven extern \"C\" state handlers that took daPgRcer_c *self are now daPgRcer_c members; each reproduces its retail body byte for byte (tubuild verify), and their symbols.txt rows and attribution overrides take the mangled names. daPgRcerStateMethod becomes int-returning, as every handler is. The same change licenses the TU's .data run 0x02113270..0x0211338c (PMF literals, _ZTI/_ZTS, the new typed g_profile_PENGUIN_RACER and the vtable, whose storage starts at 0x02113308) and makes it intact-object; the module's earlier .data (0x02112b80..0x02113270) and the .rodata handle tables stay ROM gap bytes. The state table sPgRcerStates is the TU's last .bss object, so symbols.txt gives it an explicit size (0x60).",
     "Collision property member calls replace local helper declarations. Reconciled 25 compiler-local source identities after complete before/after objects proved equal allocated payloads/types/flags/sizes/alignments, symbol attributes/order and relocation destinations (82 sections, 309 relocations). Retail destination identities are unchanged; see notes/collision-readability-1027.md.",
     "#821 batch 37: the six states are InitStateX/StateX members named after N64 racing_penguin_act_* (WaitForMario, ShowInitText, PrepareForRace, Race, FinishRace, ShowFinalText), driven by SetState (021122dc), CallStateInit (021122a4) and CallStateBehavior (02112268) as in daPgDfdr_c; the helpers are GetTargetSpeed, IsNearPathNode, CheckFallCheat, FollowPath, AdvancePathNode, UpdateFloorAndWalls and UpdateModelMatrix. Byte-identical; @NNN re-keyed by -2."
   ],
@@ -1073,127 +1073,127 @@
   "defined_symbol_renames": [
     {
       "from": "@581",
-      "to": "data_ov019_021134dc",
+      "to": "sOV019PenguinModelFileDtorNode",
       "evidence": "compiler temp mapped to 0x021134dc by the retail initializer relocation at the same pool offset; no bytes or relocations change | re-keyed when func_ov019_021114ec became a daPgRcer_c member: every raw @N moved to @N-1 (measured: all 25 compiler-numbered objects keep their size, relocation targets and .init use site, +0x298..+0x36c, between the old and new objects) | re-keyed when #821 batch 37 turned func_ov019_02111254 and func_ov019_0211140c (extern \"C\" helpers declared with named parameters) into daPgRcer_c members, lowering the per-TU @NNN uniquifier by 2 (measured: verify reported @552..@562 and @587/@588 as EXTRA and @563 as a 0-symbol rename source) Re-keyed from @552 to @498 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @498 to @491 when d_a_pg_rcer dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @491 to @479 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @479 to @516 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @516 to @518 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @518 to @522 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @522 to @613 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @613 to @612 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @612 to @618 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @618 to @581 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@582",
-      "to": "data_ov019_021134f4",
+      "to": "sOV019PenguinWait1AnimationFileDtorNode",
       "evidence": "compiler temp mapped to 0x021134f4 by the retail initializer relocation at the same pool offset; no bytes or relocations change | re-keyed when func_ov019_021114ec became a daPgRcer_c member: every raw @N moved to @N-1 (measured: all 25 compiler-numbered objects keep their size, relocation targets and .init use site, +0x298..+0x36c, between the old and new objects) | re-keyed when #821 batch 37 turned func_ov019_02111254 and func_ov019_0211140c (extern \"C\" helpers declared with named parameters) into daPgRcer_c members, lowering the per-TU @NNN uniquifier by 2 (measured: verify reported @552..@562 and @587/@588 as EXTRA and @563 as a 0-symbol rename source) Re-keyed from @553 to @499 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @499 to @492 when d_a_pg_rcer dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @492 to @480 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @480 to @517 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @517 to @519 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @519 to @523 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @523 to @614 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @614 to @613 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @613 to @619 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @619 to @582 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@583",
-      "to": "data_ov019_02113500",
+      "to": "sOV019PenguinWalkAnimationFileDtorNode",
       "evidence": "compiler temp mapped to 0x02113500 by the retail initializer relocation at the same pool offset; no bytes or relocations change | re-keyed when func_ov019_021114ec became a daPgRcer_c member: every raw @N moved to @N-1 (measured: all 25 compiler-numbered objects keep their size, relocation targets and .init use site, +0x298..+0x36c, between the old and new objects) | re-keyed when #821 batch 37 turned func_ov019_02111254 and func_ov019_0211140c (extern \"C\" helpers declared with named parameters) into daPgRcer_c members, lowering the per-TU @NNN uniquifier by 2 (measured: verify reported @552..@562 and @587/@588 as EXTRA and @563 as a 0-symbol rename source) Re-keyed from @554 to @500 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @500 to @493 when d_a_pg_rcer dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @493 to @481 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @481 to @518 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @518 to @520 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @520 to @524 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @524 to @615 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @615 to @614 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @614 to @620 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @620 to @583 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@584",
-      "to": "data_ov019_0211350c",
+      "to": "sPenguinJumpStAnimationFileDtorNode",
       "evidence": "compiler temp mapped to 0x0211350c by the retail initializer relocation at the same pool offset; no bytes or relocations change | re-keyed when func_ov019_021114ec became a daPgRcer_c member: every raw @N moved to @N-1 (measured: all 25 compiler-numbered objects keep their size, relocation targets and .init use site, +0x298..+0x36c, between the old and new objects) | re-keyed when #821 batch 37 turned func_ov019_02111254 and func_ov019_0211140c (extern \"C\" helpers declared with named parameters) into daPgRcer_c members, lowering the per-TU @NNN uniquifier by 2 (measured: verify reported @552..@562 and @587/@588 as EXTRA and @563 as a 0-symbol rename source) Re-keyed from @555 to @501 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @501 to @494 when d_a_pg_rcer dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @494 to @482 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @482 to @519 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @519 to @521 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @521 to @525 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @525 to @616 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @616 to @615 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @615 to @621 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @621 to @584 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@585",
-      "to": "data_ov019_02113524",
+      "to": "sPenguinJumpEdAnimationFileDtorNode",
       "evidence": "compiler temp mapped to 0x02113524 by the retail initializer relocation at the same pool offset; no bytes or relocations change | re-keyed when func_ov019_021114ec became a daPgRcer_c member: every raw @N moved to @N-1 (measured: all 25 compiler-numbered objects keep their size, relocation targets and .init use site, +0x298..+0x36c, between the old and new objects) | re-keyed when #821 batch 37 turned func_ov019_02111254 and func_ov019_0211140c (extern \"C\" helpers declared with named parameters) into daPgRcer_c members, lowering the per-TU @NNN uniquifier by 2 (measured: verify reported @552..@562 and @587/@588 as EXTRA and @563 as a 0-symbol rename source) Re-keyed from @556 to @502 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @502 to @495 when d_a_pg_rcer dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @495 to @483 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @483 to @520 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @520 to @522 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @522 to @526 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @526 to @617 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @617 to @616 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @616 to @622 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @622 to @585 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@586",
-      "to": "data_ov019_02113530",
+      "to": "sPenguinDiveAnimationFileDtorNode",
       "evidence": "compiler temp mapped to 0x02113530 by the retail initializer relocation at the same pool offset; no bytes or relocations change | re-keyed when func_ov019_021114ec became a daPgRcer_c member: every raw @N moved to @N-1 (measured: all 25 compiler-numbered objects keep their size, relocation targets and .init use site, +0x298..+0x36c, between the old and new objects) | re-keyed when #821 batch 37 turned func_ov019_02111254 and func_ov019_0211140c (extern \"C\" helpers declared with named parameters) into daPgRcer_c members, lowering the per-TU @NNN uniquifier by 2 (measured: verify reported @552..@562 and @587/@588 as EXTRA and @563 as a 0-symbol rename source) Re-keyed from @557 to @503 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @503 to @496 when d_a_pg_rcer dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @496 to @484 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @484 to @521 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @521 to @523 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @523 to @527 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @527 to @618 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @618 to @617 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @617 to @623 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @623 to @586 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@587",
-      "to": "data_ov019_02113548",
+      "to": "sPenguinSliderAnimationFileDtorNode",
       "evidence": "compiler temp mapped to 0x02113548 by the retail initializer relocation at the same pool offset; no bytes or relocations change | re-keyed when func_ov019_021114ec became a daPgRcer_c member: every raw @N moved to @N-1 (measured: all 25 compiler-numbered objects keep their size, relocation targets and .init use site, +0x298..+0x36c, between the old and new objects) | re-keyed when #821 batch 37 turned func_ov019_02111254 and func_ov019_0211140c (extern \"C\" helpers declared with named parameters) into daPgRcer_c members, lowering the per-TU @NNN uniquifier by 2 (measured: verify reported @552..@562 and @587/@588 as EXTRA and @563 as a 0-symbol rename source) Re-keyed from @558 to @504 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @504 to @497 when d_a_pg_rcer dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @497 to @485 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @485 to @522 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @522 to @524 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @524 to @528 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @528 to @619 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @619 to @618 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @618 to @624 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @624 to @587 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@588",
-      "to": "data_ov019_02113554",
+      "to": "sPenguinStandUpAnimationFileDtorNode",
       "evidence": "compiler temp mapped to 0x02113554 by the retail initializer relocation at the same pool offset; no bytes or relocations change | re-keyed when func_ov019_021114ec became a daPgRcer_c member: every raw @N moved to @N-1 (measured: all 25 compiler-numbered objects keep their size, relocation targets and .init use site, +0x298..+0x36c, between the old and new objects) | re-keyed when #821 batch 37 turned func_ov019_02111254 and func_ov019_0211140c (extern \"C\" helpers declared with named parameters) into daPgRcer_c members, lowering the per-TU @NNN uniquifier by 2 (measured: verify reported @552..@562 and @587/@588 as EXTRA and @563 as a 0-symbol rename source) Re-keyed from @559 to @505 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @505 to @498 when d_a_pg_rcer dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @498 to @486 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @486 to @523 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @523 to @525 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @525 to @529 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @529 to @620 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @620 to @619 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @619 to @625 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @625 to @588 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@589",
-      "to": "data_ov019_02113560",
+      "to": "sOV019PenguinAngryTextureSequenceFileDtorNode",
       "evidence": "compiler temp mapped to 0x02113560 by the retail initializer relocation at the same pool offset; no bytes or relocations change | re-keyed when func_ov019_021114ec became a daPgRcer_c member: every raw @N moved to @N-1 (measured: all 25 compiler-numbered objects keep their size, relocation targets and .init use site, +0x298..+0x36c, between the old and new objects) | re-keyed when #821 batch 37 turned func_ov019_02111254 and func_ov019_0211140c (extern \"C\" helpers declared with named parameters) into daPgRcer_c members, lowering the per-TU @NNN uniquifier by 2 (measured: verify reported @552..@562 and @587/@588 as EXTRA and @563 as a 0-symbol rename source) Re-keyed from @560 to @506 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @506 to @499 when d_a_pg_rcer dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @499 to @487 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @487 to @524 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @524 to @526 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @526 to @530 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @530 to @621 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @621 to @620 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @620 to @626 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @626 to @589 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@590",
-      "to": "data_ov019_021134b8",
+      "to": "sPenguinSliderTextureSequenceFileDtorNode",
       "evidence": "compiler temp mapped to 0x021134b8 by the retail initializer relocation at the same pool offset; no bytes or relocations change | re-keyed when func_ov019_021114ec became a daPgRcer_c member: every raw @N moved to @N-1 (measured: all 25 compiler-numbered objects keep their size, relocation targets and .init use site, +0x298..+0x36c, between the old and new objects) | re-keyed when #821 batch 37 turned func_ov019_02111254 and func_ov019_0211140c (extern \"C\" helpers declared with named parameters) into daPgRcer_c members, lowering the per-TU @NNN uniquifier by 2 (measured: verify reported @552..@562 and @587/@588 as EXTRA and @563 as a 0-symbol rename source) Re-keyed from @561 to @507 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @507 to @500 when d_a_pg_rcer dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @500 to @488 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @488 to @525 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @525 to @527 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @527 to @531 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @531 to @622 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @622 to @621 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @621 to @627 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @627 to @590 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@591",
-      "to": "data_ov019_021134c4",
+      "to": "sOV019PenguinWait1TextureSequenceFileDtorNode",
       "evidence": "compiler temp mapped to 0x021134c4 by the retail initializer relocation at the same pool offset; no bytes or relocations change | re-keyed when func_ov019_021114ec became a daPgRcer_c member: every raw @N moved to @N-1 (measured: all 25 compiler-numbered objects keep their size, relocation targets and .init use site, +0x298..+0x36c, between the old and new objects) | re-keyed when #821 batch 37 turned func_ov019_02111254 and func_ov019_0211140c (extern \"C\" helpers declared with named parameters) into daPgRcer_c members, lowering the per-TU @NNN uniquifier by 2 (measured: verify reported @552..@562 and @587/@588 as EXTRA and @563 as a 0-symbol rename source) Re-keyed from @562 to @508 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @508 to @501 when d_a_pg_rcer dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @501 to @489 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @489 to @526 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @526 to @528 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @528 to @532 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @532 to @623 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @623 to @622 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @622 to @628 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @628 to @591 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@593",
-      "to": "data_ov019_021132b8",
+      "to": "sInitStateWaitForMarioPmf",
       "evidence": "compiler temp mapped to 0x021132b8 by the retail initializer relocation at the same pool offset; no bytes or relocations change | re-keyed when func_ov019_021114ec became a daPgRcer_c member: every raw @N moved to @N-1 (measured: all 25 compiler-numbered objects keep their size, relocation targets and .init use site, +0x298..+0x36c, between the old and new objects) | re-keyed when #821 batch 37 turned func_ov019_02111254 and func_ov019_0211140c (extern \"C\" helpers declared with named parameters) into daPgRcer_c members, lowering the per-TU @NNN uniquifier by 2 (measured: verify reported @552..@562 and @587/@588 as EXTRA and @563 as a 0-symbol rename source) Re-keyed from @564 to @510 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @510 to @503 when d_a_pg_rcer dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @503 to @491 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @491 to @528 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @528 to @530 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @530 to @534 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @534 to @625 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @625 to @624 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @624 to @630 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @630 to @593 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@595",
-      "to": "data_ov019_02113280",
+      "to": "sStateWaitForMarioPmf",
       "evidence": "compiler temp mapped to 0x02113280 by the retail initializer relocation at the same pool offset; no bytes or relocations change | re-keyed when func_ov019_021114ec became a daPgRcer_c member: every raw @N moved to @N-1 (measured: all 25 compiler-numbered objects keep their size, relocation targets and .init use site, +0x298..+0x36c, between the old and new objects) | re-keyed when #821 batch 37 turned func_ov019_02111254 and func_ov019_0211140c (extern \"C\" helpers declared with named parameters) into daPgRcer_c members, lowering the per-TU @NNN uniquifier by 2 (measured: verify reported @552..@562 and @587/@588 as EXTRA and @563 as a 0-symbol rename source) Re-keyed from @566 to @512 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @512 to @505 when d_a_pg_rcer dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @505 to @493 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @493 to @530 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @530 to @532 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @532 to @536 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @536 to @627 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @627 to @626 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @626 to @632 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @632 to @595 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@597",
-      "to": "data_ov019_021132a8",
+      "to": "sInitStateShowInitTextPmf",
       "evidence": "compiler temp mapped to 0x021132a8 by the retail initializer relocation at the same pool offset; no bytes or relocations change | re-keyed when func_ov019_021114ec became a daPgRcer_c member: every raw @N moved to @N-1 (measured: all 25 compiler-numbered objects keep their size, relocation targets and .init use site, +0x298..+0x36c, between the old and new objects) | re-keyed when #821 batch 37 turned func_ov019_02111254 and func_ov019_0211140c (extern \"C\" helpers declared with named parameters) into daPgRcer_c members, lowering the per-TU @NNN uniquifier by 2 (measured: verify reported @552..@562 and @587/@588 as EXTRA and @563 as a 0-symbol rename source) Re-keyed from @568 to @514 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @514 to @507 when d_a_pg_rcer dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @507 to @495 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @495 to @532 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @532 to @534 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @534 to @538 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @538 to @629 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @629 to @628 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @628 to @634 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @634 to @597 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@599",
-      "to": "data_ov019_021132b0",
+      "to": "sStateShowInitTextPmf",
       "evidence": "compiler temp mapped to 0x021132b0 by the retail initializer relocation at the same pool offset; no bytes or relocations change | re-keyed when func_ov019_021114ec became a daPgRcer_c member: every raw @N moved to @N-1 (measured: all 25 compiler-numbered objects keep their size, relocation targets and .init use site, +0x298..+0x36c, between the old and new objects) | re-keyed when #821 batch 37 turned func_ov019_02111254 and func_ov019_0211140c (extern \"C\" helpers declared with named parameters) into daPgRcer_c members, lowering the per-TU @NNN uniquifier by 2 (measured: verify reported @552..@562 and @587/@588 as EXTRA and @563 as a 0-symbol rename source) Re-keyed from @570 to @516 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @516 to @509 when d_a_pg_rcer dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @509 to @497 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @497 to @534 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @534 to @536 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @536 to @540 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @540 to @631 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @631 to @630 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @630 to @636 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @636 to @599 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@601",
-      "to": "data_ov019_02113278",
+      "to": "sInitStatePrepareForRacePmf",
       "evidence": "compiler temp mapped to 0x02113278 by the retail initializer relocation at the same pool offset; no bytes or relocations change | re-keyed when func_ov019_021114ec became a daPgRcer_c member: every raw @N moved to @N-1 (measured: all 25 compiler-numbered objects keep their size, relocation targets and .init use site, +0x298..+0x36c, between the old and new objects) | re-keyed when #821 batch 37 turned func_ov019_02111254 and func_ov019_0211140c (extern \"C\" helpers declared with named parameters) into daPgRcer_c members, lowering the per-TU @NNN uniquifier by 2 (measured: verify reported @552..@562 and @587/@588 as EXTRA and @563 as a 0-symbol rename source) Re-keyed from @572 to @518 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @518 to @511 when d_a_pg_rcer dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @511 to @499 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @499 to @536 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @536 to @538 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @538 to @542 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @542 to @633 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @633 to @632 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @632 to @638 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @638 to @601 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@603",
-      "to": "data_ov019_02113290",
+      "to": "sStatePrepareForRacePmf",
       "evidence": "compiler temp mapped to 0x02113290 by the retail initializer relocation at the same pool offset; no bytes or relocations change | re-keyed when func_ov019_021114ec became a daPgRcer_c member: every raw @N moved to @N-1 (measured: all 25 compiler-numbered objects keep their size, relocation targets and .init use site, +0x298..+0x36c, between the old and new objects) | re-keyed when #821 batch 37 turned func_ov019_02111254 and func_ov019_0211140c (extern \"C\" helpers declared with named parameters) into daPgRcer_c members, lowering the per-TU @NNN uniquifier by 2 (measured: verify reported @552..@562 and @587/@588 as EXTRA and @563 as a 0-symbol rename source) Re-keyed from @574 to @520 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @520 to @513 when d_a_pg_rcer dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @513 to @501 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @501 to @538 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @538 to @540 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @540 to @544 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @544 to @635 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @635 to @634 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @634 to @640 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @640 to @603 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@605",
-      "to": "data_ov019_021132c0",
+      "to": "sInitStateRacePmf",
       "evidence": "compiler temp mapped to 0x021132c0 by the retail initializer relocation at the same pool offset; no bytes or relocations change | re-keyed when func_ov019_021114ec became a daPgRcer_c member: every raw @N moved to @N-1 (measured: all 25 compiler-numbered objects keep their size, relocation targets and .init use site, +0x298..+0x36c, between the old and new objects) | re-keyed when #821 batch 37 turned func_ov019_02111254 and func_ov019_0211140c (extern \"C\" helpers declared with named parameters) into daPgRcer_c members, lowering the per-TU @NNN uniquifier by 2 (measured: verify reported @552..@562 and @587/@588 as EXTRA and @563 as a 0-symbol rename source) Re-keyed from @576 to @522 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @522 to @515 when d_a_pg_rcer dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @515 to @503 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @503 to @540 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @540 to @542 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @542 to @546 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @546 to @637 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @637 to @636 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @636 to @642 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @642 to @605 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@607",
-      "to": "data_ov019_021132a0",
+      "to": "sStateRacePmf",
       "evidence": "compiler temp mapped to 0x021132a0 by the retail initializer relocation at the same pool offset; no bytes or relocations change | re-keyed when func_ov019_021114ec became a daPgRcer_c member: every raw @N moved to @N-1 (measured: all 25 compiler-numbered objects keep their size, relocation targets and .init use site, +0x298..+0x36c, between the old and new objects) | re-keyed when #821 batch 37 turned func_ov019_02111254 and func_ov019_0211140c (extern \"C\" helpers declared with named parameters) into daPgRcer_c members, lowering the per-TU @NNN uniquifier by 2 (measured: verify reported @552..@562 and @587/@588 as EXTRA and @563 as a 0-symbol rename source) Re-keyed from @578 to @524 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @524 to @517 when d_a_pg_rcer dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @517 to @505 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @505 to @542 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @542 to @544 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @544 to @548 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @548 to @639 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @639 to @638 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @638 to @644 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @644 to @607 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@609",
-      "to": "data_ov019_02113288",
+      "to": "sInitStateFinishRacePmf",
       "evidence": "compiler temp mapped to 0x02113288 by the retail initializer relocation at the same pool offset; no bytes or relocations change | re-keyed when func_ov019_021114ec became a daPgRcer_c member: every raw @N moved to @N-1 (measured: all 25 compiler-numbered objects keep their size, relocation targets and .init use site, +0x298..+0x36c, between the old and new objects) | re-keyed when #821 batch 37 turned func_ov019_02111254 and func_ov019_0211140c (extern \"C\" helpers declared with named parameters) into daPgRcer_c members, lowering the per-TU @NNN uniquifier by 2 (measured: verify reported @552..@562 and @587/@588 as EXTRA and @563 as a 0-symbol rename source) Re-keyed from @580 to @526 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @526 to @519 when d_a_pg_rcer dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @519 to @507 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @507 to @544 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @544 to @546 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @546 to @550 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @550 to @641 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @641 to @640 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @640 to @646 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @646 to @609 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@611",
-      "to": "data_ov019_02113298",
+      "to": "sStateFinishRacePmf",
       "evidence": "compiler temp mapped to 0x02113298 by the retail initializer relocation at the same pool offset; no bytes or relocations change | re-keyed when func_ov019_021114ec became a daPgRcer_c member: every raw @N moved to @N-1 (measured: all 25 compiler-numbered objects keep their size, relocation targets and .init use site, +0x298..+0x36c, between the old and new objects) | re-keyed when #821 batch 37 turned func_ov019_02111254 and func_ov019_0211140c (extern \"C\" helpers declared with named parameters) into daPgRcer_c members, lowering the per-TU @NNN uniquifier by 2 (measured: verify reported @552..@562 and @587/@588 as EXTRA and @563 as a 0-symbol rename source) Re-keyed from @582 to @528 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @528 to @521 when d_a_pg_rcer dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @521 to @509 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @509 to @546 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @546 to @548 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @548 to @552 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @552 to @643 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @643 to @642 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @642 to @648 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @648 to @611 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@613",
-      "to": "data_ov019_02113270",
+      "to": "sInitStateShowFinalTextPmf",
       "evidence": "compiler temp mapped to 0x02113270 by the retail initializer relocation at the same pool offset; no bytes or relocations change | re-keyed when func_ov019_021114ec became a daPgRcer_c member: every raw @N moved to @N-1 (measured: all 25 compiler-numbered objects keep their size, relocation targets and .init use site, +0x298..+0x36c, between the old and new objects) | re-keyed when #821 batch 37 turned func_ov019_02111254 and func_ov019_0211140c (extern \"C\" helpers declared with named parameters) into daPgRcer_c members, lowering the per-TU @NNN uniquifier by 2 (measured: verify reported @552..@562 and @587/@588 as EXTRA and @563 as a 0-symbol rename source) Re-keyed from @584 to @530 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @530 to @523 when d_a_pg_rcer dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @523 to @511 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @511 to @548 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @548 to @550 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @550 to @554 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @554 to @645 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @645 to @644 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @644 to @650 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @650 to @613 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@615",
-      "to": "data_ov019_021132c8",
+      "to": "sStateShowFinalTextPmf",
       "evidence": "compiler temp mapped to 0x021132c8 by the retail initializer relocation at the same pool offset; no bytes or relocations change | re-keyed when func_ov019_021114ec became a daPgRcer_c member: every raw @N moved to @N-1 (measured: all 25 compiler-numbered objects keep their size, relocation targets and .init use site, +0x298..+0x36c, between the old and new objects) | re-keyed when #821 batch 37 turned func_ov019_02111254 and func_ov019_0211140c (extern \"C\" helpers declared with named parameters) into daPgRcer_c members, lowering the per-TU @NNN uniquifier by 2 (measured: verify reported @552..@562 and @587/@588 as EXTRA and @563 as a 0-symbol rename source) Re-keyed from @586 to @532 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @532 to @525 when d_a_pg_rcer dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @525 to @513 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @513 to @550 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @550 to @552 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @552 to @556 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @556 to @647 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @647 to @646 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @646 to @652 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @652 to @615 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@616",
-      "to": "data_ov019_021134d0",
+      "to": "sRaceGoalPosDtorNode",
       "evidence": "compiler temp mapped to 0x021134d0 by the retail initializer relocation at the same pool offset; no bytes or relocations change | re-keyed when func_ov019_021114ec became a daPgRcer_c member: every raw @N moved to @N-1 (measured: all 25 compiler-numbered objects keep their size, relocation targets and .init use site, +0x298..+0x36c, between the old and new objects) | re-keyed when #821 batch 37 turned func_ov019_02111254 and func_ov019_0211140c (extern \"C\" helpers declared with named parameters) into daPgRcer_c members, lowering the per-TU @NNN uniquifier by 2 (measured: verify reported @552..@562 and @587/@588 as EXTRA and @563 as a 0-symbol rename source) Re-keyed from @587 to @533 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @533 to @526 when d_a_pg_rcer dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @526 to @514 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @514 to @551 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @551 to @553 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @553 to @557 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @557 to @648 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @648 to @647 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @647 to @653 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @653 to @616 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@617",
-      "to": "data_ov019_02113518",
+      "to": "sRaceTalkPosDtorNode",
       "evidence": "compiler temp mapped to 0x02113518 by the retail initializer relocation at the same pool offset; no bytes or relocations change | re-keyed when func_ov019_021114ec became a daPgRcer_c member: every raw @N moved to @N-1 (measured: all 25 compiler-numbered objects keep their size, relocation targets and .init use site, +0x298..+0x36c, between the old and new objects) | re-keyed when #821 batch 37 turned func_ov019_02111254 and func_ov019_0211140c (extern \"C\" helpers declared with named parameters) into daPgRcer_c members, lowering the per-TU @NNN uniquifier by 2 (measured: verify reported @552..@562 and @587/@588 as EXTRA and @563 as a 0-symbol rename source) Re-keyed from @588 to @534 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @534 to @527 when d_a_pg_rcer dropped its local copies of the math/CalcLib.h helpers for the header (measured from the compiled object). Re-keyed from @527 to @515 when the unused declarations kept only to hold the count were removed (measured from the compiled object). Re-keyed from @515 to @552 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @552 to @554 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @554 to @558 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @558 to @649 r110: the file's local copies of math/CalcLib.h and math/MtxStack.h declarations gave way to the headers, which renumbers its @NNN literals. (measured from the compiled object). Re-keyed from @649 to @648 when this TU's folded C helpers became methods (measured from the compiled object). Re-keyed from @648 to @654 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @654 to @617 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ],
@@ -1211,151 +1211,151 @@
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"
     },
     {
-      "symbol": "data_ov019_02113270",
+      "symbol": "sInitStateShowFinalTextPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov019_02113278",
+      "symbol": "sInitStatePrepareForRacePmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov019_02113280",
+      "symbol": "sStateWaitForMarioPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov019_02113288",
+      "symbol": "sInitStateFinishRacePmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov019_02113290",
+      "symbol": "sStatePrepareForRacePmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov019_02113298",
+      "symbol": "sStateFinishRacePmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov019_021132a0",
+      "symbol": "sStateRacePmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov019_021132a8",
+      "symbol": "sInitStateShowInitTextPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov019_021132b0",
+      "symbol": "sStateShowInitTextPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov019_021132b8",
+      "symbol": "sInitStateWaitForMarioPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov019_021132c0",
+      "symbol": "sInitStateRacePmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov019_021132c8",
+      "symbol": "sStateShowFinalTextPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov019_021134b8",
+      "symbol": "sPenguinSliderTextureSequenceFileDtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov019_021134c4",
+      "symbol": "sOV019PenguinWait1TextureSequenceFileDtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov019_021134d0",
+      "symbol": "sRaceGoalPosDtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov019_021134dc",
+      "symbol": "sOV019PenguinModelFileDtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov019_021134f4",
+      "symbol": "sOV019PenguinWait1AnimationFileDtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov019_02113500",
+      "symbol": "sOV019PenguinWalkAnimationFileDtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov019_0211350c",
+      "symbol": "sPenguinJumpStAnimationFileDtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov019_02113518",
+      "symbol": "sRaceTalkPosDtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov019_02113524",
+      "symbol": "sPenguinJumpEdAnimationFileDtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov019_02113530",
+      "symbol": "sPenguinDiveAnimationFileDtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov019_02113548",
+      "symbol": "sPenguinSliderAnimationFileDtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov019_02113554",
+      "symbol": "sPenguinStandUpAnimationFileDtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov019_02113560",
+      "symbol": "sOV019PenguinAngryTextureSequenceFileDtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
@@ -1727,7 +1727,7 @@
       "source": "0x02112a3c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov019_021134dc",
+      "symbol": "sOV019PenguinModelFileDtorNode",
       "addend": 0,
       "target_module": "ov019",
       "target_address": "0x021134dc"
@@ -1757,7 +1757,7 @@
       "source": "0x02112a4c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov019_021134f4",
+      "symbol": "sOV019PenguinWait1AnimationFileDtorNode",
       "addend": 0,
       "target_module": "ov019",
       "target_address": "0x021134f4"
@@ -1777,7 +1777,7 @@
       "source": "0x02112a58",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov019_02113500",
+      "symbol": "sOV019PenguinWalkAnimationFileDtorNode",
       "addend": 0,
       "target_module": "ov019",
       "target_address": "0x02113500"
@@ -1797,7 +1797,7 @@
       "source": "0x02112a64",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov019_0211350c",
+      "symbol": "sPenguinJumpStAnimationFileDtorNode",
       "addend": 0,
       "target_module": "ov019",
       "target_address": "0x0211350c"
@@ -1817,7 +1817,7 @@
       "source": "0x02112a70",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov019_02113524",
+      "symbol": "sPenguinJumpEdAnimationFileDtorNode",
       "addend": 0,
       "target_module": "ov019",
       "target_address": "0x02113524"
@@ -1837,7 +1837,7 @@
       "source": "0x02112a78",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov019_02113530",
+      "symbol": "sPenguinDiveAnimationFileDtorNode",
       "addend": 0,
       "target_module": "ov019",
       "target_address": "0x02113530"
@@ -1857,7 +1857,7 @@
       "source": "0x02112a84",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov019_02113548",
+      "symbol": "sPenguinSliderAnimationFileDtorNode",
       "addend": 0,
       "target_module": "ov019",
       "target_address": "0x02113548"
@@ -1877,7 +1877,7 @@
       "source": "0x02112a90",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov019_02113554",
+      "symbol": "sPenguinStandUpAnimationFileDtorNode",
       "addend": 0,
       "target_module": "ov019",
       "target_address": "0x02113554"
@@ -1907,7 +1907,7 @@
       "source": "0x02112aa0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov019_02113560",
+      "symbol": "sOV019PenguinAngryTextureSequenceFileDtorNode",
       "addend": 0,
       "target_module": "ov019",
       "target_address": "0x02113560"
@@ -1927,7 +1927,7 @@
       "source": "0x02112aac",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov019_021134b8",
+      "symbol": "sPenguinSliderTextureSequenceFileDtorNode",
       "addend": 0,
       "target_module": "ov019",
       "target_address": "0x021134b8"
@@ -1947,7 +1947,7 @@
       "source": "0x02112ab8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov019_021134c4",
+      "symbol": "sOV019PenguinWait1TextureSequenceFileDtorNode",
       "addend": 0,
       "target_module": "ov019",
       "target_address": "0x021134c4"
@@ -1957,7 +1957,7 @@
       "source": "0x02112abc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov019_0211356c",
+      "symbol": "sPgRcerStates",
       "addend": 0,
       "target_module": "ov019",
       "target_address": "0x0211356c"
@@ -1967,7 +1967,7 @@
       "source": "0x02112ac0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov019_021132b8",
+      "symbol": "sInitStateWaitForMarioPmf",
       "addend": 0,
       "target_module": "ov019",
       "target_address": "0x021132b8"
@@ -1977,7 +1977,7 @@
       "source": "0x02112ac4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov019_02113280",
+      "symbol": "sStateWaitForMarioPmf",
       "addend": 0,
       "target_module": "ov019",
       "target_address": "0x02113280"
@@ -1987,7 +1987,7 @@
       "source": "0x02112ac8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov019_021132a8",
+      "symbol": "sInitStateShowInitTextPmf",
       "addend": 0,
       "target_module": "ov019",
       "target_address": "0x021132a8"
@@ -1997,7 +1997,7 @@
       "source": "0x02112acc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov019_021132b0",
+      "symbol": "sStateShowInitTextPmf",
       "addend": 0,
       "target_module": "ov019",
       "target_address": "0x021132b0"
@@ -2007,7 +2007,7 @@
       "source": "0x02112ad0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov019_02113278",
+      "symbol": "sInitStatePrepareForRacePmf",
       "addend": 0,
       "target_module": "ov019",
       "target_address": "0x02113278"
@@ -2017,7 +2017,7 @@
       "source": "0x02112ad4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov019_02113290",
+      "symbol": "sStatePrepareForRacePmf",
       "addend": 0,
       "target_module": "ov019",
       "target_address": "0x02113290"
@@ -2027,7 +2027,7 @@
       "source": "0x02112ad8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov019_021132c0",
+      "symbol": "sInitStateRacePmf",
       "addend": 0,
       "target_module": "ov019",
       "target_address": "0x021132c0"
@@ -2037,7 +2037,7 @@
       "source": "0x02112adc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov019_021132a0",
+      "symbol": "sStateRacePmf",
       "addend": 0,
       "target_module": "ov019",
       "target_address": "0x021132a0"
@@ -2047,7 +2047,7 @@
       "source": "0x02112ae0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov019_02113288",
+      "symbol": "sInitStateFinishRacePmf",
       "addend": 0,
       "target_module": "ov019",
       "target_address": "0x02113288"
@@ -2057,7 +2057,7 @@
       "source": "0x02112ae4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov019_02113298",
+      "symbol": "sStateFinishRacePmf",
       "addend": 0,
       "target_module": "ov019",
       "target_address": "0x02113298"
@@ -2067,7 +2067,7 @@
       "source": "0x02112ae8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov019_02113270",
+      "symbol": "sInitStateShowFinalTextPmf",
       "addend": 0,
       "target_module": "ov019",
       "target_address": "0x02113270"
@@ -2077,7 +2077,7 @@
       "source": "0x02112aec",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov019_021132c8",
+      "symbol": "sStateShowFinalTextPmf",
       "addend": 0,
       "target_module": "ov019",
       "target_address": "0x021132c8"
@@ -2087,7 +2087,7 @@
       "source": "0x02112af4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov019_021134e8",
+      "symbol": "sRaceGoalPos",
       "addend": 0,
       "target_module": "ov019",
       "target_address": "0x021134e8"
@@ -2107,7 +2107,7 @@
       "source": "0x02112b04",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov019_021134d0",
+      "symbol": "sRaceGoalPosDtorNode",
       "addend": 0,
       "target_module": "ov019",
       "target_address": "0x021134d0"
@@ -2117,7 +2117,7 @@
       "source": "0x02112b0c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov019_0211353c",
+      "symbol": "sRaceTalkPos",
       "addend": 0,
       "target_module": "ov019",
       "target_address": "0x0211353c"
@@ -2127,7 +2127,7 @@
       "source": "0x02112b10",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov019_02113518",
+      "symbol": "sRaceTalkPosDtorNode",
       "addend": 0,
       "target_module": "ov019",
       "target_address": "0x02113518"

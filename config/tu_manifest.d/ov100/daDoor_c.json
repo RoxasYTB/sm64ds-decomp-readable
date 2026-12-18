@@ -279,112 +279,112 @@
   ],
   "data": [
     {
-      "symbol": "data_ov100_021480d0",
+      "symbol": "sKeyModelCharacters",
       "address": "0x021480d0",
       "size": "0x4",
       "binding": "STB_GLOBAL",
       "evidence": "key-model index bytes; mKeyModelIdx-1 indexes this four-entry table"
     },
     {
-      "symbol": "data_ov100_021480d4",
+      "symbol": "sOpenCloseMainPmf",
       "address": "0x021480d4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "pointer-to-member image of daDoor_c::func_ov100_02144730 copied into the state records by this TU's static initializer"
     },
     {
-      "symbol": "data_ov100_021480dc",
+      "symbol": "sTalkingToPlayerInitPmf",
       "address": "0x021480dc",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "pointer-to-member image of daDoor_c::func_ov100_02144ccc copied into the state records by this TU's static initializer"
     },
     {
-      "symbol": "data_ov100_021480e4",
+      "symbol": "sTalkingToPlayerMainPmf",
       "address": "0x021480e4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "pointer-to-member image of daDoor_c::func_ov100_02144c6c copied into the state records by this TU's static initializer"
     },
     {
-      "symbol": "data_ov100_021480ec",
+      "symbol": "sUnlockingWithStarMainPmf",
       "address": "0x021480ec",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "pointer-to-member image of daDoor_c::func_ov100_02144bf4 copied into the state records by this TU's static initializer"
     },
     {
-      "symbol": "data_ov100_021480f4",
+      "symbol": "sUnlockingWithStarInitPmf",
       "address": "0x021480f4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "pointer-to-member image of daDoor_c::func_ov100_02144c64 copied into the state records by this TU's static initializer"
     },
     {
-      "symbol": "data_ov100_021480fc",
+      "symbol": "sUnlockingWithKeyMainPmf",
       "address": "0x021480fc",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "pointer-to-member image of daDoor_c::func_ov100_021449c8 copied into the state records by this TU's static initializer"
     },
     {
-      "symbol": "data_ov100_02148104",
+      "symbol": "sDoorOpenCloseMainPmf",
       "address": "0x02148104",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "pointer-to-member image of daDoor_c::func_ov100_02144730 copied into the state records by this TU's static initializer"
     },
     {
-      "symbol": "data_ov100_0214810c",
+      "symbol": "sUnlockingWithKeyInitPmf",
       "address": "0x0214810c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "pointer-to-member image of daDoor_c::func_ov100_02144a38 copied into the state records by this TU's static initializer"
     },
     {
-      "symbol": "data_ov100_02148114",
+      "symbol": "sCharIntroMainPmf",
       "address": "0x02148114",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "pointer-to-member image of daDoor_c::func_ov100_02144468 copied into the state records by this TU's static initializer"
     },
     {
-      "symbol": "data_ov100_0214811c",
+      "symbol": "sOpenCloseInitPmf",
       "address": "0x0214811c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "pointer-to-member image of daDoor_c::func_ov100_02144950 copied into the state records by this TU's static initializer"
     },
     {
-      "symbol": "data_ov100_02148124",
+      "symbol": "sCharChangeInitPmf",
       "address": "0x02148124",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "pointer-to-member image of daDoor_c::func_ov100_021446f8 copied into the state records by this TU's static initializer"
     },
     {
-      "symbol": "data_ov100_0214812c",
+      "symbol": "sCharChangeMainPmf",
       "address": "0x0214812c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "pointer-to-member image of daDoor_c::func_ov100_02144528 copied into the state records by this TU's static initializer"
     },
     {
-      "symbol": "data_ov100_02148134",
+      "symbol": "sDoorWaitMainPmf",
       "address": "0x02148134",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "pointer-to-member image of daDoor_c::func_ov100_021444e8 copied into the state records by this TU's static initializer"
     },
     {
-      "symbol": "data_ov100_0214813c",
+      "symbol": "sStayClosedMainPmf",
       "address": "0x0214813c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "pointer-to-member image of daDoor_c::func_ov100_02144cf8 copied into the state records by this TU's static initializer"
     },
     {
-      "symbol": "data_ov100_02148144",
+      "symbol": "sOpenCloseInitNearEndPmf",
       "address": "0x02148144",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -694,63 +694,63 @@
       "evidence": "compiler-generated destructor-registration node for the 0x444 resource handle"
     },
     {
-      "symbol": "data_ov100_021488a4",
+      "symbol": "sCharIntroState",
       "address": "0x021488a4",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "a door state record -- a {enter, execute} pointer-to-member pair filled in by the static initializer"
     },
     {
-      "symbol": "data_ov100_021488b4",
+      "symbol": "sStayClosedState",
       "address": "0x021488b4",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "a door state record -- a {enter, execute} pointer-to-member pair filled in by the static initializer"
     },
     {
-      "symbol": "data_ov100_021488c4",
+      "symbol": "sTalkingToPlayerState",
       "address": "0x021488c4",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "a door state record -- a {enter, execute} pointer-to-member pair filled in by the static initializer"
     },
     {
-      "symbol": "data_ov100_021488d4",
+      "symbol": "sUnlockingWithStarState",
       "address": "0x021488d4",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "a door state record -- a {enter, execute} pointer-to-member pair filled in by the static initializer"
     },
     {
-      "symbol": "data_ov100_021488e4",
+      "symbol": "sUnlockingWithKeyState",
       "address": "0x021488e4",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "a door state record -- a {enter, execute} pointer-to-member pair filled in by the static initializer"
     },
     {
-      "symbol": "data_ov100_021488f4",
+      "symbol": "sOpenCloseState",
       "address": "0x021488f4",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "a door state record -- a {enter, execute} pointer-to-member pair filled in by the static initializer"
     },
     {
-      "symbol": "data_ov100_02148904",
+      "symbol": "sCharChangeState",
       "address": "0x02148904",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "a door state record -- a {enter, execute} pointer-to-member pair filled in by the static initializer"
     },
     {
-      "symbol": "data_ov100_02148914",
+      "symbol": "sOpenCloseNearEndState",
       "address": "0x02148914",
       "size": "0x10",
       "binding": "STB_GLOBAL",
       "evidence": "a door state record -- a {enter, execute} pointer-to-member pair filled in by the static initializer"
     },
     {
-      "symbol": "data_ov100_02148924",
+      "symbol": "sWaitState",
       "address": "0x02148924",
       "size": "0x10",
       "binding": "STB_GLOBAL",
@@ -763,7 +763,7 @@
     "The per-shard extern blocks are merged into one declaration per callee. Where shards disagreed (SetState's argument types, the int/void* return of func_ov100_02145370, data_0209caa0 as bytes, words or a three-word struct, data_ov100_02148204 as bytes or a 16-byte entry) the TU keeps one spelling and casts at the call sites; every caller reproduces with it. The nine state tables are declared as the int include/decl_common.h gives two of them, and the helpers' daPly_c calls are member calls through include/daPly_c.h.",
     "Eighteen of the helpers, InitResources and the factory were C sources; they compile as C++ here. Their stack vectors stay a plain three-word struct so they carry no destructor. The six static offsets are function-local Vector3s. InitResources copies the door matrix into both models through a twelve-word array struct (the struct-copy lever of notes/cpp-class-form.md).",
     "InitResources is now the real daDoor_c::InitResources method rather than a C free function taking the object explicitly; the redundant (u32) cast on the param1 shift is still what keeps the offset folded into both accesses.",
-    "Fourteen helpers (the St_* members, 0x02144468..0x02144cf8) are the enter/execute members of the door's nine states: pointer-to-member constants at ov100 0x021480d4..0x02148144, copied by the module's static initializer into the 16-byte tables data_ov100_021488a4..data_ov100_02148924. SetState stores a state at +0x140 and calls its enter half; Behavior calls the execute half.",
+    "Fourteen helpers (the St_* members, 0x02144468..0x02144cf8) are the enter/execute members of the door's nine states: pointer-to-member constants at ov100 0x021480d4..0x02148144, copied by the module's static initializer into the 16-byte tables sCharIntroState..sWaitState. SetState stores a state at +0x140 and calls its enter half; Behavior calls the execute half.",
     "Folded __sinit_ov100_02147698: the eleven model-flavor and one animation SharedFilePtr-flavored resource handles, their twelve compiler-generated registration nodes and the nine {enter, execute} state records now emit from this TU. The six function-local Vector3 statics are declared in the functions that construct them; their guards extend this TU's .bss claim down to 0x0214870c.",
     "LOCAL WORKER NOTE: this machine's stock dump is the EU image (gamecode ASMP), so the scratch link built ROM sha256 ddab9300b24aeae254192c2a30d812b07ece3adff83230e75c865ed915c9de40 -- byte-identical to this tree's stock build -- while the recorded rom.sha256 carries the fleet-canonical stock SHA-256 that every other intact entry on main shares (d1506e90...c478e8). The divergent bytes are NDS container/packaging fields outside every module range; the content proof is identical either way.",
     "Collision property member calls replace local helper declarations. Reconciled 18 compiler-local source identities after complete before/after objects proved equal allocated payloads/types/flags/sizes/alignments, symbol attributes/order and relocation destinations (96 sections, 326 relocations). Retail destination identities are unchanged; see notes/collision-readability-1027.md."
@@ -1621,91 +1621,91 @@
       "evidence": "compiler-local destructor-registration node; DSD requires a configured global symbol at 0x02148850"
     },
     {
-      "symbol": "data_ov100_021480d4",
+      "symbol": "sOpenCloseMainPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local pointer-to-member image; it is the configured __sinit_d_a_door.cpp relocation destination at 0x021480d4"
     },
     {
-      "symbol": "data_ov100_021480dc",
+      "symbol": "sTalkingToPlayerInitPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local pointer-to-member image; it is the configured __sinit_d_a_door.cpp relocation destination at 0x021480dc"
     },
     {
-      "symbol": "data_ov100_021480e4",
+      "symbol": "sTalkingToPlayerMainPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local pointer-to-member image; it is the configured __sinit_d_a_door.cpp relocation destination at 0x021480e4"
     },
     {
-      "symbol": "data_ov100_021480ec",
+      "symbol": "sUnlockingWithStarMainPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local pointer-to-member image; it is the configured __sinit_d_a_door.cpp relocation destination at 0x021480ec"
     },
     {
-      "symbol": "data_ov100_021480f4",
+      "symbol": "sUnlockingWithStarInitPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local pointer-to-member image; it is the configured __sinit_d_a_door.cpp relocation destination at 0x021480f4"
     },
     {
-      "symbol": "data_ov100_021480fc",
+      "symbol": "sUnlockingWithKeyMainPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local pointer-to-member image; it is the configured __sinit_d_a_door.cpp relocation destination at 0x021480fc"
     },
     {
-      "symbol": "data_ov100_02148104",
+      "symbol": "sDoorOpenCloseMainPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local pointer-to-member image; it is the configured __sinit_d_a_door.cpp relocation destination at 0x02148104"
     },
     {
-      "symbol": "data_ov100_0214810c",
+      "symbol": "sUnlockingWithKeyInitPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local pointer-to-member image; it is the configured __sinit_d_a_door.cpp relocation destination at 0x0214810c"
     },
     {
-      "symbol": "data_ov100_02148114",
+      "symbol": "sCharIntroMainPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local pointer-to-member image; it is the configured __sinit_d_a_door.cpp relocation destination at 0x02148114"
     },
     {
-      "symbol": "data_ov100_0214811c",
+      "symbol": "sOpenCloseInitPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local pointer-to-member image; it is the configured __sinit_d_a_door.cpp relocation destination at 0x0214811c"
     },
     {
-      "symbol": "data_ov100_02148124",
+      "symbol": "sCharChangeInitPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local pointer-to-member image; it is the configured __sinit_d_a_door.cpp relocation destination at 0x02148124"
     },
     {
-      "symbol": "data_ov100_0214812c",
+      "symbol": "sCharChangeMainPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local pointer-to-member image; it is the configured __sinit_d_a_door.cpp relocation destination at 0x0214812c"
     },
     {
-      "symbol": "data_ov100_02148134",
+      "symbol": "sDoorWaitMainPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local pointer-to-member image; it is the configured __sinit_d_a_door.cpp relocation destination at 0x02148134"
     },
     {
-      "symbol": "data_ov100_0214813c",
+      "symbol": "sStayClosedMainPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local pointer-to-member image; it is the configured __sinit_d_a_door.cpp relocation destination at 0x0214813c"
     },
     {
-      "symbol": "data_ov100_02148144",
+      "symbol": "sOpenCloseInitNearEndPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local pointer-to-member image; it is the configured __sinit_d_a_door.cpp relocation destination at 0x02148144"
@@ -2227,7 +2227,7 @@
       "source": "0x02147a10",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov100_021488b4",
+      "symbol": "sStayClosedState",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x021488b4"
@@ -2237,7 +2237,7 @@
       "source": "0x02147a14",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov100_0214813c",
+      "symbol": "sStayClosedMainPmf",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x0214813c"
@@ -2247,7 +2247,7 @@
       "source": "0x02147a18",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov100_021488c4",
+      "symbol": "sTalkingToPlayerState",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x021488c4"
@@ -2257,7 +2257,7 @@
       "source": "0x02147a1c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov100_021480dc",
+      "symbol": "sTalkingToPlayerInitPmf",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x021480dc"
@@ -2267,7 +2267,7 @@
       "source": "0x02147a20",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov100_021480e4",
+      "symbol": "sTalkingToPlayerMainPmf",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x021480e4"
@@ -2277,7 +2277,7 @@
       "source": "0x02147a24",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov100_021488d4",
+      "symbol": "sUnlockingWithStarState",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x021488d4"
@@ -2287,7 +2287,7 @@
       "source": "0x02147a28",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov100_021480f4",
+      "symbol": "sUnlockingWithStarInitPmf",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x021480f4"
@@ -2297,7 +2297,7 @@
       "source": "0x02147a2c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov100_021480ec",
+      "symbol": "sUnlockingWithStarMainPmf",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x021480ec"
@@ -2307,7 +2307,7 @@
       "source": "0x02147a30",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov100_021488e4",
+      "symbol": "sUnlockingWithKeyState",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x021488e4"
@@ -2317,7 +2317,7 @@
       "source": "0x02147a34",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov100_0214810c",
+      "symbol": "sUnlockingWithKeyInitPmf",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x0214810c"
@@ -2327,7 +2327,7 @@
       "source": "0x02147a38",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov100_021480fc",
+      "symbol": "sUnlockingWithKeyMainPmf",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x021480fc"
@@ -2337,7 +2337,7 @@
       "source": "0x02147a3c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov100_021488f4",
+      "symbol": "sOpenCloseState",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x021488f4"
@@ -2347,7 +2347,7 @@
       "source": "0x02147a40",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov100_0214811c",
+      "symbol": "sOpenCloseInitPmf",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x0214811c"
@@ -2357,7 +2357,7 @@
       "source": "0x02147a44",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov100_02148104",
+      "symbol": "sDoorOpenCloseMainPmf",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x02148104"
@@ -2367,7 +2367,7 @@
       "source": "0x02147a48",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov100_02148904",
+      "symbol": "sCharChangeState",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x02148904"
@@ -2377,7 +2377,7 @@
       "source": "0x02147a4c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov100_02148124",
+      "symbol": "sCharChangeInitPmf",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x02148124"
@@ -2387,7 +2387,7 @@
       "source": "0x02147a50",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov100_0214812c",
+      "symbol": "sCharChangeMainPmf",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x0214812c"
@@ -2397,7 +2397,7 @@
       "source": "0x02147a54",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov100_02148914",
+      "symbol": "sOpenCloseNearEndState",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x02148914"
@@ -2407,7 +2407,7 @@
       "source": "0x02147a58",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov100_02148144",
+      "symbol": "sOpenCloseInitNearEndPmf",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x02148144"
@@ -2417,7 +2417,7 @@
       "source": "0x02147a5c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov100_021480d4",
+      "symbol": "sOpenCloseMainPmf",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x021480d4"
@@ -2427,7 +2427,7 @@
       "source": "0x02147a60",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov100_02148924",
+      "symbol": "sWaitState",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x02148924"
@@ -2437,7 +2437,7 @@
       "source": "0x02147a64",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov100_02148134",
+      "symbol": "sDoorWaitMainPmf",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x02148134"
@@ -2447,7 +2447,7 @@
       "source": "0x02147a68",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov100_021488a4",
+      "symbol": "sCharIntroState",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x021488a4"
@@ -2457,7 +2457,7 @@
       "source": "0x02147a6c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov100_02148114",
+      "symbol": "sCharIntroMainPmf",
       "addend": 0,
       "target_module": "ov100",
       "target_address": "0x02148114"
@@ -3096,77 +3096,77 @@
     },
     {
       "from": "@627",
-      "to": "data_ov100_0214813c",
+      "to": "sStayClosedMainPmf",
       "evidence": "compiler temporary; the state initializer's relocation names daDoor_c::func_ov100_02144cf8, whose address is the ROM word at 0x0214813c Re-keyed -4 after the origin/main merge (uniform on bare @ and static $ uniquifiers, measured on the object). Re-keyed from @660 to @658 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @658 to @664 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @664 to @627 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@628",
-      "to": "data_ov100_021480dc",
+      "to": "sTalkingToPlayerInitPmf",
       "evidence": "compiler temporary; the state initializer's relocation names daDoor_c::func_ov100_02144ccc, whose address is the ROM word at 0x021480dc Re-keyed -4 after the origin/main merge (uniform on bare @ and static $ uniquifiers, measured on the object). Re-keyed from @661 to @659 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @659 to @665 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @665 to @628 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@629",
-      "to": "data_ov100_021480e4",
+      "to": "sTalkingToPlayerMainPmf",
       "evidence": "compiler temporary; the state initializer's relocation names daDoor_c::func_ov100_02144c6c, whose address is the ROM word at 0x021480e4 Re-keyed -4 after the origin/main merge (uniform on bare @ and static $ uniquifiers, measured on the object). Re-keyed from @662 to @660 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @660 to @666 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @666 to @629 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@630",
-      "to": "data_ov100_021480f4",
+      "to": "sUnlockingWithStarInitPmf",
       "evidence": "compiler temporary; the state initializer's relocation names daDoor_c::func_ov100_02144c64, whose address is the ROM word at 0x021480f4 Re-keyed -4 after the origin/main merge (uniform on bare @ and static $ uniquifiers, measured on the object). Re-keyed from @663 to @661 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @661 to @667 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @667 to @630 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@631",
-      "to": "data_ov100_021480ec",
+      "to": "sUnlockingWithStarMainPmf",
       "evidence": "compiler temporary; the state initializer's relocation names daDoor_c::func_ov100_02144bf4, whose address is the ROM word at 0x021480ec Re-keyed -4 after the origin/main merge (uniform on bare @ and static $ uniquifiers, measured on the object). Re-keyed from @664 to @662 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @662 to @668 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @668 to @631 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@632",
-      "to": "data_ov100_0214810c",
+      "to": "sUnlockingWithKeyInitPmf",
       "evidence": "compiler temporary; the state initializer's relocation names daDoor_c::func_ov100_02144a38, whose address is the ROM word at 0x0214810c Re-keyed -4 after the origin/main merge (uniform on bare @ and static $ uniquifiers, measured on the object). Re-keyed from @665 to @663 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @663 to @669 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @669 to @632 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@633",
-      "to": "data_ov100_021480fc",
+      "to": "sUnlockingWithKeyMainPmf",
       "evidence": "compiler temporary; the state initializer's relocation names daDoor_c::func_ov100_021449c8, whose address is the ROM word at 0x021480fc Re-keyed -4 after the origin/main merge (uniform on bare @ and static $ uniquifiers, measured on the object). Re-keyed from @666 to @664 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @664 to @670 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @670 to @633 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@634",
-      "to": "data_ov100_0214811c",
+      "to": "sOpenCloseInitPmf",
       "evidence": "compiler temporary; the state initializer's relocation names daDoor_c::func_ov100_02144950, whose address is the ROM word at 0x0214811c Re-keyed -4 after the origin/main merge (uniform on bare @ and static $ uniquifiers, measured on the object). Re-keyed from @667 to @665 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @665 to @671 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @671 to @634 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@635",
-      "to": "data_ov100_02148104",
+      "to": "sDoorOpenCloseMainPmf",
       "evidence": "compiler temporary; the state initializer's relocation names daDoor_c::func_ov100_02144730, whose address is the ROM word at 0x02148104 Re-keyed -4 after the origin/main merge (uniform on bare @ and static $ uniquifiers, measured on the object). Re-keyed from @668 to @666 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @666 to @672 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @672 to @635 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@636",
-      "to": "data_ov100_02148124",
+      "to": "sCharChangeInitPmf",
       "evidence": "compiler temporary; the state initializer's relocation names daDoor_c::func_ov100_021446f8, whose address is the ROM word at 0x02148124 Re-keyed -4 after the origin/main merge (uniform on bare @ and static $ uniquifiers, measured on the object). Re-keyed from @669 to @667 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @667 to @673 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @673 to @636 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@637",
-      "to": "data_ov100_0214812c",
+      "to": "sCharChangeMainPmf",
       "evidence": "compiler temporary; the state initializer's relocation names daDoor_c::func_ov100_02144528, whose address is the ROM word at 0x0214812c Re-keyed -4 after the origin/main merge (uniform on bare @ and static $ uniquifiers, measured on the object). Re-keyed from @670 to @668 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @668 to @674 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @674 to @637 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@638",
-      "to": "data_ov100_02148144",
+      "to": "sOpenCloseInitNearEndPmf",
       "evidence": "compiler temporary; the state initializer's relocation names daDoor_c::func_ov100_0214491c, whose address is the ROM word at 0x02148144 Re-keyed -4 after the origin/main merge (uniform on bare @ and static $ uniquifiers, measured on the object). Re-keyed from @671 to @669 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @669 to @675 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @675 to @638 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@639",
-      "to": "data_ov100_021480d4",
+      "to": "sOpenCloseMainPmf",
       "evidence": "compiler temporary; the state initializer's relocation names daDoor_c::func_ov100_02144730, whose address is the ROM word at 0x021480d4 Re-keyed -4 after the origin/main merge (uniform on bare @ and static $ uniquifiers, measured on the object). Re-keyed from @672 to @670 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @670 to @676 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @676 to @639 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@640",
-      "to": "data_ov100_02148134",
+      "to": "sDoorWaitMainPmf",
       "evidence": "compiler temporary; the state initializer's relocation names daDoor_c::func_ov100_021444e8, whose address is the ROM word at 0x02148134 Re-keyed -4 after the origin/main merge (uniform on bare @ and static $ uniquifiers, measured on the object). Re-keyed from @673 to @671 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @671 to @677 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @677 to @640 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@641",
-      "to": "data_ov100_02148114",
+      "to": "sCharIntroMainPmf",
       "evidence": "compiler temporary; the state initializer's relocation names daDoor_c::func_ov100_02144468, whose address is the ROM word at 0x02148114 Re-keyed -4 after the origin/main merge (uniform on bare @ and static $ uniquifiers, measured on the object). Re-keyed from @674 to @672 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @672 to @678 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @678 to @641 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ],

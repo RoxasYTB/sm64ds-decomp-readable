@@ -47,23 +47,23 @@ extern ModelFile gDosuneModelFile;
 extern ClsnFile gDosuneCollisionFile;
 extern TexSeqFile gDosuneTextureSequenceFile;
 
-/* data_ov091_02135138 is the six-word table daDsnBase_c::Init reads out of
+/* sDosuneFileTable is the six-word table daDsnBase_c::Init reads out of
    the pointer this leaf stores:
      +0x00 SharedFilePtr * BMD      +0x0c SharedFilePtr * BTP
      +0x04 SharedFilePtr * KCL      +0x10 shadow extent X
      +0x08 CLPS block (not a file)  +0x14 shadow extent Z */
 /* Collision properties: the 'CLPS' tag, the 8-byte stride header with two
  * entries, then the default entries. */
-CLPS_Block data_ov091_02135100 = {
+CLPS_Block sDosuneClpsBlock = {
     0x53504c43,
     0x0008,
     0x0002,
     {{0x01001fc4, 0x000000ff}, {0x01000fc4, 0x000000ff}, {0xffffffff, 0xffffffff}},
 };
-DsnBaseFileTable data_ov091_02135138 = {
+DsnBaseFileTable sDosuneFileTable = {
     &gDosuneModelFile,
     &gDosuneCollisionFile,
-    &data_ov091_02135100,
+    &sDosuneClpsBlock,
     &gDosuneTextureSequenceFile,
     0x140000,
     0xe6000,
@@ -88,10 +88,10 @@ daDsn_c *daDsn_c_classInit() {
 }
 
 /* Vtable slot 0. Stores this leaf's file table and starts the cycle at rest.
-   data_ov091_02135138 is the table daDsnBase_c::Init reads: model, KCL,
+   sDosuneFileTable is the table daDsnBase_c::Init reads: model, KCL,
    CLPS, BTP, then the two shadow extents. Overlay .data owns the bytes. */
 int daDsn_c::InitResources() {
-    mFileTable = &data_ov091_02135138;
+    mFileTable = &sDosuneFileTable;
     int result = Init();
     mState = 0;
     mHoldTimer = 0;

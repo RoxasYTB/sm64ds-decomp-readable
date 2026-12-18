@@ -1,0 +1,1381 @@
+module	addr	old	new	evidence
+ov002	0x02110b50	data_ov002_02110b50	gDemoPeachLetterModelFile	ov0 file 0x49b is data/normal_obj/opening/EUR/peach_letter_US.bmd
+ov002	0x02110b98	data_ov002_02110b98	gDemoPeachHighModelFile	ov0 file 0x3ef is data/enemy/peach/peach_high.bmd
+ov002	0x02110c18	data_ov002_02110c18	gDemoPeachLowModelFile	ov0 file 0x3f3 is data/enemy/peach/peach_low.bmd
+ov002	0x02110bf8	data_ov002_02110bf8	gDemoPeachOpeningWaitAnimationFile	ov0 file 0x3f4 is data/enemy/peach/peach_op_wait.bca
+ov002	0x02110c10	data_ov002_02110c10	gDemoPeachEndingEnterWaitAnimationFile	ov0 file 0x3d6 is data/enemy/peach/peach_ed_enter_wait.bca
+ov002	0x02110bd0	data_ov002_02110bd0	gDemoPeachEndingLandingAnimationFile	ov0 file 0x3da is data/enemy/peach/peach_ed_landing.bca
+ov002	0x02110b28	data_ov002_02110b28	gDemoPeachEndingWaitAnimationFile	ov0 file 0x3ea is data/enemy/peach/peach_ed_wait.bca
+ov002	0x02110bf0	data_ov002_02110bf0	gDemoPeachEndingLookAboutAnimationFile	ov0 file 0x3e0 is data/enemy/peach/peach_ed_look_about.bca
+ov002	0x02110b68	data_ov002_02110b68	gDemoPeachEndingNoticeMarioAnimationFile	ov0 file 0x3e2 is data/enemy/peach/peach_ed_notice_mario.bca
+ov002	0x02110ba0	data_ov002_02110ba0	gDemoPeachEndingNoticeYoshiAnimationFile	ov0 file 0x3e4 is data/enemy/peach/peach_ed_notice_yoshi.bca
+ov002	0x02110bb0	data_ov002_02110bb0	gDemoPeachEndingLookupAnimationFile	ov0 file 0x3dc is data/enemy/peach/peach_ed_lookup.bca
+ov002	0x02110b48	data_ov002_02110b48	gDemoPeachEndingLookupToWaitAnimationFile	ov0 file 0x3de is data/enemy/peach/peach_ed_lookup_to_wait.bca
+ov002	0x02110b30	data_ov002_02110b30	gDemoPeachEndingStepUpAnimationFile	ov0 file 0x3e6 is data/enemy/peach/peach_ed_step_up.bca
+ov002	0x02110be8	data_ov002_02110be8	gDemoPeachEndingKissAnimationFile	ov0 file 0x3d8 is data/enemy/peach/peach_ed_kiss.bca
+ov002	0x02110c08	data_ov002_02110c08	gDemoPeachEndingTurnAnimationFile	ov0 file 0x3e8 is data/enemy/peach/peach_ed_turn.bca
+ov002	0x02110c00	data_ov002_02110c00	gDemoPeachEndingWalkAnimationFile	ov0 file 0x3ec is data/enemy/peach/peach_ed_walk.bca
+ov002	0x02110bd8	data_ov002_02110bd8	gDemoPeachEndingWaveAnimationFile	ov0 file 0x3ed is data/enemy/peach/peach_ed_wave.bca
+ov002	0x02110b60	data_ov002_02110b60	gDemoPeachEndingEnterWaitTextureSequenceFile	ov0 file 0x3d7 is data/enemy/peach/peach_ed_enter_wait.btp
+ov002	0x02110be0	data_ov002_02110be0	gDemoPeachEndingKissTextureSequenceFile	ov0 file 0x3d9 is data/enemy/peach/peach_ed_kiss.btp
+ov002	0x02110b90	data_ov002_02110b90	gDemoPeachEndingLandingTextureSequenceFile	ov0 file 0x3db is data/enemy/peach/peach_ed_landing.btp
+ov002	0x02110bc0	data_ov002_02110bc0	gDemoPeachEndingLookupTextureSequenceFile	ov0 file 0x3dd is data/enemy/peach/peach_ed_lookup.btp
+ov002	0x02110b80	data_ov002_02110b80	gDemoPeachEndingLookupToWaitTextureSequenceFile	ov0 file 0x3df is data/enemy/peach/peach_ed_lookup_to_wait.btp
+ov002	0x02110b88	data_ov002_02110b88	gDemoPeachEndingLookAboutTextureSequenceFile	ov0 file 0x3e1 is data/enemy/peach/peach_ed_look_about.btp
+ov002	0x02110b38	data_ov002_02110b38	gDemoPeachEndingNoticeMarioTextureSequenceFile	ov0 file 0x3e3 is data/enemy/peach/peach_ed_notice_mario.btp
+ov002	0x02110ba8	data_ov002_02110ba8	gDemoPeachEndingNoticeYoshiTextureSequenceFile	ov0 file 0x3e5 is data/enemy/peach/peach_ed_notice_yoshi.btp
+ov002	0x02110b20	data_ov002_02110b20	gDemoPeachEndingStepUpTextureSequenceFile	ov0 file 0x3e7 is data/enemy/peach/peach_ed_step_up.btp
+ov002	0x02110b40	data_ov002_02110b40	gDemoPeachEndingTurnTextureSequenceFile	ov0 file 0x3e9 is data/enemy/peach/peach_ed_turn.btp
+ov002	0x02110b58	data_ov002_02110b58	gDemoPeachEndingWaitTextureSequenceFile	ov0 file 0x3eb is data/enemy/peach/peach_ed_wait.btp
+ov002	0x02110bb8	data_ov002_02110bb8	gDemoPeachEndingWaveTextureSequenceFile	ov0 file 0x3ee is data/enemy/peach/peach_ed_wave.btp
+ov002	0x02110b10	data_ov002_02110b10	gDemoPeachOpeningWinkTextureSequenceFile	ov0 file 0x3f5 is data/enemy/peach/peach_op_wink.btp
+ov002	0x02110bc8	data_ov002_02110bc8	gDemoPeachWaitTextureSequenceFile	ov0 file 0x3f8 is data/enemy/peach/peach_wait.btp
+ov002	0x02110b18	data_ov002_02110b18	gDemoPeachWalkTextureSequenceFile	ov0 file 0x3fa is data/enemy/peach/peach_walk.btp
+ov002	0x02110b70	data_ov002_02110b70	gDemoPipeModelFile	ov0 file 0x461 is data/normal_obj/obj_dokan/obj_dokan.bmd
+ov002	0x02110b78	data_ov002_02110b78	gDemoCloudModelFile	ov0 file 0x475 is data/normal_obj/obj_kumo/obj_kumo.bmd
+ov002	0x021000b8	data_ov002_021000b8	sStarStep6ArrivalHeadings	StarStep6FlyInAndOrbit sets stars[j].heading from it
+ov002	0x021000c0	data_ov002_021000c0	sStarStep8ArrivalHeadings	StarStep8FlyInAndOrbit sets stars[j].heading from it
+ov002	0x021000c8	data_ov002_021000c8	sStarStep4ArrivalHeadings	StarStep4FlyInAndOrbit sets stars[j].heading from it
+ov002	0x021000d0	data_ov002_021000d0	sStarStep2ArrivalHeadings	StarStep2FlyInAndOrbit sets stars[j].heading from it
+ov002	0x021000d8	data_ov002_021000d8	sStarOrbitStartHeadings	RearmStarOrbit sets stars[i].heading from it
+ov002	0x021000e0	data_ov002_021000e0	sStarStep3OrbitArcs	orbitTravel a star covers in step 3 before it leaves
+ov002	0x021000f0	data_ov002_021000f0	sStarStep3ReturnOrder	delay = order << 6 when step 3 ends
+ov002	0x02100100	data_ov002_02100100	sStarStep5OrbitArcs	orbitTravel a star covers in step 5 before it leaves
+ov002	0x02100110	data_ov002_02100110	sStarStep5ReturnOrder	delay = order << 6 when step 5 ends
+ov002	0x02100120	data_ov002_02100120	sStarStep7OrbitArcs	orbitTravel a star covers in step 7 before it leaves
+ov002	0x02100130	data_ov002_02100130	sStarStep7ReturnOrder	delay = order << 6 when step 7 ends
+ov002	0x02100140	data_ov002_02100140	sStarBurstTimes	UpdateBurst fires when burstTimer equals entry burstPeriods & 3
+ov002	0x02100150	data_ov002_02100150	sStarStep1OrbitArcs	orbitTravel a star covers in step 1 before it leaves
+ov002	0x02100160	data_ov002_02100160	sStarStep1ReturnOrder	delay = order << 6 when step 1 ends
+ov002	0x02100170	data_ov002_02100170	sStarFlyInVelocities	StartStarFlyIn speed/speedY pairs per star
+ov002	0x02100190	data_ov002_02100190	sStarFlyInTargets	MoveStarToTarget x/y pairs per star: top, bottom, left, right
+ov002	0x021001b0	data_ov002_021001b0	sDollLayout2Characters	PlaceDolls rows when CountUnlockedCharacters() <= 2
+ov002	0x02100200	data_ov002_02100200	sDollLayout3Characters	PlaceDolls rows when CountUnlockedCharacters() == 3
+ov002	0x02100250	data_ov002_02100250	sDollLayout4Characters	PlaceDolls rows when CountUnlockedCharacters() == 4
+ov002	0x021002a0	data_ov002_021002a0	sStarFrameTiles	UpdateStarFrame reads the tile for stars[idx].frame
+ov002	0x0210b600	data_ov002_0210b600	sDemoPeachOpeningTexSeqList	param1 0x13 BTP list: peach_op_wink
+ov002	0x0210b604	data_ov002_0210b604	sDemoBirdAnimList	param1 0x1a..0x2d BCA list: the bird animation
+ov002	0x0210b608	data_ov002_0210b608	sDemoLakituTexSeqList	param1 0x12 BTP list: Lakitu
+ov002	0x0210b60c	data_ov002_0210b60c	sDemoLakituAnimList	param1 0x12 BCA list: Lakitu
+ov002	0x0210b610	data_ov002_0210b610	sDemoPeachOpeningAnimList	param1 0x13 BCA list: peach_op_wait
+ov002	0x0210b614	data_ov002_0210b614	sLastCameraFlightSoundFrame	FlyFromCamera plays sound 0x6a once per start frame
+ov002	0x0210b630	data_ov002_0210b630	sStarSprite1	second entry of sStarSprites
+ov002	0x0210b638	data_ov002_0210b638	sStarSprite2	third entry of sStarSprites
+ov002	0x0210b658	data_ov002_0210b658	sStarSprite0	first entry of sStarSprites
+ov002	0x0210b6e8	data_ov002_0210b6e8	sStarSprite3	fourth entry of sStarSprites
+ov002	0x0210b6a8	data_ov002_0210b6a8	sSparkleSprites	DrawSparkles picks one of the two
+ov002	0x0210b768	data_ov002_0210b768	sSparkleSprite0	first entry of sSparkleSprites
+ov002	0x0210b868	data_ov002_0210b868	sSparkleSprite1	second entry of sSparkleSprites
+ov002	0x0210b958	data_ov002_0210b958	sCameraFlightViewTarget	view-space point FlyFromCamera steers to
+ov002	0x0210b964	data_ov002_0210b964	sOrbitCenter	UpdateOrbit turns the actor around it
+ov002	0x0210b970	data_ov002_0210b970	sFlyOutCameraOffset	FlyOutBehindPlayer places the actor at this offset from the camera
+ov002	0x0210b97c	data_ov002_0210b97c	sDollLayoutByCharacterCount	PlaceDolls index CountUnlockedCharacters() - 2
+ov002	0x0210b988	data_ov002_0210b988	sTheEndSpritesByLanguage	DrawTheEnd: English, German, French/Spanish, Italian
+ov002	0x0210b998	data_ov002_0210b998	sStarSprites	DrawStars renders entry i for star i
+ov002	0x0210b9cc	data_ov002_0210b9cc	sTheEndSpritesFrenchSpanish	sTheEndSpritesByLanguage[2], 3 sprites (FIN)
+ov002	0x0210ba7c	data_ov002_0210ba7c	sTheEndSpritesGerman	sTheEndSpritesByLanguage[1]
+ov002	0x0210ba9c	data_ov002_0210ba9c	sTheEndSpritesItalian	sTheEndSpritesByLanguage[3]
+ov002	0x0210bb5c	data_ov002_0210bb5c	sTheEndSpritesEnglish	sTheEndSpritesByLanguage[0]
+ov002	0x02110ddc	data_ov002_02110ddc	sOrbitOffset	UpdateOrbit writes the radius in [2] and rotates it around sOrbitCenter
+ov002	0x02110e24	data_ov002_02110e24	sWidenWindowSteps	UpdateWidenWindow dispatch
+ov002	0x02110e34	data_ov002_02110e34	sStarSwoopSteps	UpdateStarSwoop dispatch
+ov002	0x02110e4c	data_ov002_02110e4c	sWindowSteps	UpdateWindow dispatch by window[0].kind
+ov002	0x02110e64	data_ov002_02110e64	sStarFlyInSteps	UpdateStarFlyIn dispatch
+ov002	0x02110e7c	data_ov002_02110e7c	sStarStates	UpdateStars dispatch by stars[i].state
+ov002	0x02110e9c	data_ov002_02110e9c	sOpenWindowSteps	UpdateOpenWindow dispatch
+ov002	0x02110ebc	data_ov002_02110ebc	sCreditSteps	UpdateCredit dispatch by credit[0].step
+ov002	0x02110eec	data_ov002_02110eec	sStarOrbitSteps	UpdateStarOrbit dispatch by stars[idx].step
+ov002	0x02110f34	data_ov002_02110f34	sStarCues	SetCue dispatch
+ov002	0x02110f9c	data_ov002_02110f9c	sWindowCues	ApplyCue dispatch
+ov002	0x020f3de4	_ZN8daDemo_c9StaffRoll19func_ov002_020f3de4Ei	_ZN8daDemo_c9StaffRoll22StarStep8FlyInAndOrbitEi	sStarOrbitSteps[8]; loops back to step 1
+ov002	0x020f40fc	_ZN8daDemo_c9StaffRoll19func_ov002_020f40fcEi	_ZN8daDemo_c9StaffRoll22StarStep7OrbitAndLeaveEi	sStarOrbitSteps[7]
+ov002	0x020f43cc	_ZN8daDemo_c9StaffRoll19func_ov002_020f43ccEi	_ZN8daDemo_c9StaffRoll22StarStep6FlyInAndOrbitEi	sStarOrbitSteps[6]
+ov002	0x020f4710	_ZN8daDemo_c9StaffRoll19func_ov002_020f4710Ei	_ZN8daDemo_c9StaffRoll22StarStep5OrbitAndLeaveEi	sStarOrbitSteps[5]
+ov002	0x020f4a2c	_ZN8daDemo_c9StaffRoll19func_ov002_020f4a2cEi	_ZN8daDemo_c9StaffRoll22StarStep4FlyInAndOrbitEi	sStarOrbitSteps[4]
+ov002	0x020f4d70	_ZN8daDemo_c9StaffRoll19func_ov002_020f4d70Ei	_ZN8daDemo_c9StaffRoll22StarStep3OrbitAndLeaveEi	sStarOrbitSteps[3]
+ov002	0x020f5010	_ZN8daDemo_c9StaffRoll19func_ov002_020f5010Ei	_ZN8daDemo_c9StaffRoll22StarStep2FlyInAndOrbitEi	sStarOrbitSteps[2]
+ov002	0x020f5328	_ZN8daDemo_c9StaffRoll19func_ov002_020f5328Ei	_ZN8daDemo_c9StaffRoll22StarStep1OrbitAndLeaveEi	sStarOrbitSteps[1]: orbit, then fly off sideways for 96 frames
+ov002	0x020f5b88	_ZN8daDemo_c9StaffRoll19func_ov002_020f5b88Ev	_ZN8daDemo_c9StaffRoll13EmptyStarCue8Ev	sStarCues[8], empty
+ov002	0x020f5b84	_ZN8daDemo_c9StaffRoll19func_ov002_020f5b84Ev	_ZN8daDemo_c9StaffRoll13EmptyStarCue9Ev	sStarCues[9], empty
+ov002	0x020f5b80	_ZN8daDemo_c9StaffRoll19func_ov002_020f5b80Ev	_ZN8daDemo_c9StaffRoll14EmptyStarCue10Ev	sStarCues[10], empty
+ov002	0x020f5b7c	_ZN8daDemo_c9StaffRoll19func_ov002_020f5b7cEv	_ZN8daDemo_c9StaffRoll14EmptyStarCue11Ev	sStarCues[11], empty
+ov002	0x020f5ee4	_ZN8daDemo_c9StaffRoll19func_ov002_020f5ee4Ev	_ZN8daDemo_c9StaffRoll15SetupWindowCue2Ev	sWindowCues[2], calls SetupWindow
+ov002	0x020f5ed8	_ZN8daDemo_c9StaffRoll19func_ov002_020f5ed8Ev	_ZN8daDemo_c9StaffRoll15SetupWindowCue3Ev	sWindowCues[3], calls SetupWindow
+ov002	0x020f6c60	_ZN8daDemo_c19func_ov002_020f6c60EPvii	_ZN8daDemo_c13FlyFromCameraEPvii	handler 11: starts at the camera, steers to a fixed or view-space point
+ov002	0x020f7780	_ZN8daDemo_c19func_ov002_020f7780EPvi	_ZN8daDemo_c18FlyOutBehindPlayerEPvi	handler 2: placed behind the player relative to the camera, then pitches away
+ov032	0x02113a50	data_ov032_02113a50	gBakubakuSwimAnimationFile	ov0 file 0x297 is data/enemy/bakubaku/bakubaku_swim.bca (d_a_bakubaku.cpp)
+ov032	0x02113a48	data_ov032_02113a48	gBakubakuAttackAnimationFile	ov0 file 0x296 is data/enemy/bakubaku/bakubaku_attack.bca (d_a_bakubaku.cpp)
+ov065	0x0211d698	data_ov065_0211d698	gBasabasaModelFile	ov0 file 0x298 is data/enemy/basabasa/basabasa.bmd (d_a_basabasa.cpp)
+ov065	0x0211d6a8	data_ov065_0211d6a8	gBasabasaWaitModelFile	ov0 file 0x29b is data/enemy/basabasa/basabasa_wait.bmd (d_a_basabasa.cpp)
+ov065	0x0211d690	data_ov065_0211d690	gBasabasaFlyAnimationFile	ov0 file 0x299 is data/enemy/basabasa/basabasa_fly.bca (d_a_basabasa.cpp)
+ov065	0x0211d6a0	data_ov065_0211d6a0	gBasabasaWaitAnimationFile	ov0 file 0x29a is data/enemy/basabasa/basabasa_wait.bca (d_a_basabasa.cpp)
+ov020	0x02114aa0	data_ov020_02114aa0	gBookModelFile	ov0 file 0x2c8 is data/enemy/book/book.bmd (d_a_book.cpp)
+ov020	0x02114ab8	data_ov020_02114ab8	gNomBookModelFile	ov0 file 0x2cb is data/enemy/book/nom_book.bmd (d_a_book.cpp)
+ov020	0x02114aa8	data_ov020_02114aa8	gBookAttackAnimationFile	ov0 file 0x2c9 is data/enemy/book/book_attack.bca (d_a_book.cpp)
+ov020	0x02114ab0	data_ov020_02114ab0	gBookAttackLoopAnimationFile	ov0 file 0x2ca is data/enemy/book/book_attack_loop.bca (d_a_book.cpp)
+ov070	0x021235fc	data_ov070_021235fc	gBirikyuModelFile	ov0 file 0x2b1 is data/enemy/birikyu/birikyu.bmd (d_a_brq.cpp)
+ov070	0x02123604	data_ov070_02123604	gBirikyuElecModelFile	ov0 file 0x2b3 is data/enemy/birikyu/birikyu_elec.bmd (d_a_brq.cpp)
+ov070	0x021235f4	data_ov070_021235f4	gBirikyuElecAnimationFile	ov0 file 0x2b2 is data/enemy/birikyu/birikyu_elec.bca (d_a_brq.cpp)
+ov070	0x0212360c	data_ov070_0212360c	gBirikyuElecStopAnimationFile	ov0 file 0x2b5 is data/enemy/birikyu/birikyu_elec_stop.bca (d_a_brq.cpp)
+ov070	0x021235ec	data_ov070_021235ec	gBirikyuElecTextureSequenceFile	ov0 file 0x2b4 is data/enemy/birikyu/birikyu_elec.btp (d_a_brq.cpp)
+ov079	0x02128170	data_ov079_02128170	gBattanModelFile	ov0 file 0x29c is data/enemy/battan/battan.bmd (d_a_btn.cpp)
+ov079	0x02128168	data_ov079_02128168	gBattanKingModelFile	ov0 file 0x2a3 is data/enemy/battan_king/battan_king.bmd (d_a_btn.cpp)
+ov079	0x02128178	data_ov079_02128178	gBattanKingTextureSequenceFile	ov0 file 0x2a4 is data/enemy/battan_king/battan_king.btp (d_a_btn.cpp)
+ov079	0x021281b0	data_ov079_021281b0	gBattanKingDamageAnimationFile	ov0 file 0x2a8 is data/enemy/battan_king/battan_king_damage.bca (d_a_btn.cpp)
+ov085	0x0213074c	data_ov085_0213074c	gCJugemModelFile	ov0 file 0x2d7 is data/enemy/c_jugem/c_jugem.bmd (d_a_c_jugem.cpp)
+ov085	0x02130744	data_ov085_02130744	gCJugemWaitAnimationFile	ov0 file 0x2d8 is data/enemy/c_jugem/c_jugem_wait.bca (d_a_c_jugem.cpp)
+ov085	0x0213073c	data_ov085_0213073c	gCJugemWaitCTextureSequenceFile	ov0 file 0x2d9 is data/enemy/c_jugem/c_jugem_wait_c.btp (d_a_c_jugem.cpp)
+ov020	0x02114af0	data_ov020_02114af0	gChairModelFile	ov0 file 0x2d0 is data/enemy/chair/chair.bmd (d_a_chair.cpp)
+ov080	0x021283c0	data_ov080_021283c0	gChoropuModelFile	ov0 file 0x2d1 is data/enemy/choropu/choropu.bmd (d_a_choropu.cpp)
+ov080	0x021283c8	data_ov080_021283c8	gRockModelFile	ov0 file 0x2d6 is data/enemy/choropu/rock.bmd (d_a_choropu.cpp)
+ov080	0x021283e8	data_ov080_021283e8	gChoropuEndAnimationFile	ov0 file 0x2d2 is data/enemy/choropu/choropu_end.bca (d_a_choropu.cpp)
+ov080	0x021283d0	data_ov080_021283d0	gChoropuSearchAnimationFile	ov0 file 0x2d3 is data/enemy/choropu/choropu_search.bca (d_a_choropu.cpp)
+ov080	0x021283d8	data_ov080_021283d8	gChoropuStartAnimationFile	ov0 file 0x2d4 is data/enemy/choropu/choropu_start.bca (d_a_choropu.cpp)
+ov080	0x021283e0	data_ov080_021283e0	gChoropuThrowAnimationFile	ov0 file 0x2d5 is data/enemy/choropu/choropu_throw.bca (d_a_choropu.cpp)
+ov098	0x0213c8e8	data_ov098_0213c8e8	gHoudaiModelFile	ov0 file 0x45e is data/normal_obj/obj_cannon/houdai.bmd (d_a_cnn.cpp)
+ov025	0x02113a68	data_ov025_02113a68	gDonguruModelFile	ov0 file 0x2da is data/enemy/donguru/donguru.bmd (d_a_dgr.cpp)
+ov025	0x02113a60	data_ov025_02113a60	gDonguruCollisionFile	ov0 file 0x2db is data/enemy/donguru/donguru.kcl (d_a_dgr.cpp)
+ov065	0x0211d720	data_ov065_0211d720	gDossyModelFile	ov0 file 0x2e9 is data/enemy/dossy/dossy.bmd (d_a_dossy.cpp)
+ov065	0x0211d768	data_ov065_0211d768	gDossyHeadDownAnimationFile	ov0 file 0x2ee is data/enemy/dossy/dossy_head_down.bca (d_a_dossy.cpp)
+ov065	0x0211d748	data_ov065_0211d748	gDossyHeadUpAnimationFile	ov0 file 0x2ef is data/enemy/dossy/dossy_head_up.bca (d_a_dossy.cpp)
+ov065	0x0211d770	data_ov065_0211d770	gDossySwimAnimationFile	ov0 file 0x2f3 is data/enemy/dossy/dossy_swim.bca (d_a_dossy.cpp)
+ov025	0x02113ae0	data_ov025_02113ae0	gDpLiftModelFile	ov0 file 0x5e1 is data/special_obj/dp_lift/dp_lift.bmd (d_a_dp_lift.cpp)
+ov025	0x02113ad8	data_ov025_02113ad8	gDpLiftCollisionFile	ov0 file 0x5e2 is data/special_obj/dp_lift/dp_lift.kcl (d_a_dp_lift.cpp)
+ov060	0x0211b208	data_ov060_0211b208	gKpaShwaveModelFile	ov0 file 0x384 is data/enemy/kpa_shwave/kpa_shwave.bmd (d_a_f_ring.cpp)
+ov060	0x0211b1f8	data_ov060_0211b1f8	gKpaShwaveAnimationFile	ov0 file 0x383 is data/enemy/kpa_shwave/kpa_shwave.bca (d_a_f_ring.cpp)
+ov060	0x0211b200	data_ov060_0211b200	gKpaShwaveTextureSequenceFile	ov0 file 0x385 is data/enemy/kpa_shwave/kpa_shwave.btp (d_a_f_ring.cpp)
+ov100	0x021489cc	data_ov100_021489cc	gFishWaitAnimationFile	ov0 file 0x44c is data/normal_obj/fish/fish_wait.bca (d_a_fish.cpp)
+ov081	0x02128ed4	data_ov081_02128ed4	gGamaguchiModelFile	ov0 file 0x2fd is data/enemy/gamaguchi/gamaguchi.bmd (d_a_gmch.cpp)
+ov081	0x02128edc	data_ov081_02128edc	gGamaguchiWalkAnimationFile	ov0 file 0x300 is data/enemy/gamaguchi/gamaguchi_walk.bca (d_a_gmch.cpp)
+ov021	0x02114a50	data_ov021_02114a50	gCvGoroRockModelFile	ov0 file 0x5d4 is data/special_obj/cv_goro_rock/cv_goro_rock.bmd (d_a_grock.cpp)
+ov091	0x02135674	data_ov091_02135674	gHyuhyuModelFile	ov0 file 0x32f is data/enemy/hyuhyu/hyuhyu.bmd (d_a_hyuhyu.cpp)
+ov091	0x0213567c	data_ov091_0213567c	gHyuhyuAttackAnimationFile	ov0 file 0x330 is data/enemy/hyuhyu/hyuhyu_attack.bca (d_a_hyuhyu.cpp)
+ov091	0x02135684	data_ov091_02135684	gHyuhyuWaitAnimationFile	ov0 file 0x331 is data/enemy/hyuhyu/hyuhyu_wait.bca (d_a_hyuhyu.cpp)
+ov066	0x0211aeb4	data_ov066_0211aeb4	gIwanteLhandModelFile	ov0 file 0x33a is data/enemy/iwante/iwante_lhand.bmd (d_a_iwante.cpp)
+ov066	0x0211ae4c	data_ov066_0211ae4c	gIwanteRhandModelFile	ov0 file 0x33f is data/enemy/iwante/iwante_rhand.bmd (d_a_iwante.cpp)
+ov066	0x0211ae6c	data_ov066_0211ae6c	gIwanteDummyModelFile	ov0 file 0x339 is data/enemy/iwante/iwante_dummy.bmd (d_a_iwante.cpp)
+ov066	0x0211ae5c	data_ov066_0211ae5c	gIwanteDamageLAnimationFile	ov0 file 0x335 is data/enemy/iwante/iwante_damage_l.bca (d_a_iwante.cpp)
+ov066	0x0211ae84	data_ov066_0211ae84	gIwanteDamageRAnimationFile	ov0 file 0x336 is data/enemy/iwante/iwante_damage_r.bca (d_a_iwante.cpp)
+ov066	0x0211aea4	data_ov066_0211aea4	gIwanteDeadLAnimationFile	ov0 file 0x337 is data/enemy/iwante/iwante_dead_l.bca (d_a_iwante.cpp)
+ov066	0x0211ae8c	data_ov066_0211ae8c	gIwanteDeadRAnimationFile	ov0 file 0x338 is data/enemy/iwante/iwante_dead_r.bca (d_a_iwante.cpp)
+ov066	0x0211ae54	data_ov066_0211ae54	gIwanteWaitEndLAnimationFile	ov0 file 0x340 is data/enemy/iwante/iwante_wait_end_l.bca (d_a_iwante.cpp)
+ov066	0x0211ae94	data_ov066_0211ae94	gIwanteWaitEndRAnimationFile	ov0 file 0x341 is data/enemy/iwante/iwante_wait_end_r.bca (d_a_iwante.cpp)
+ov066	0x0211ae64	data_ov066_0211ae64	gIwanteWaitLAnimationFile	ov0 file 0x342 is data/enemy/iwante/iwante_wait_l.bca (d_a_iwante.cpp)
+ov066	0x0211ae44	data_ov066_0211ae44	gIwanteWaitRAnimationFile	ov0 file 0x344 is data/enemy/iwante/iwante_wait_r.bca (d_a_iwante.cpp)
+ov066	0x0211ae74	data_ov066_0211ae74	gIwanteWakeUpLAnimationFile	ov0 file 0x346 is data/enemy/iwante/iwante_wake_up_l.bca (d_a_iwante.cpp)
+ov066	0x0211ae7c	data_ov066_0211ae7c	gIwanteWakeUpRAnimationFile	ov0 file 0x347 is data/enemy/iwante/iwante_wake_up_r.bca (d_a_iwante.cpp)
+ov066	0x0211ae3c	data_ov066_0211ae3c	gIwanteCloseLTextureSequenceFile	ov0 file 0x333 is data/enemy/iwante/iwante_close_l.btp (d_a_iwante.cpp)
+ov066	0x0211aebc	data_ov066_0211aebc	gIwanteCloseRTextureSequenceFile	ov0 file 0x334 is data/enemy/iwante/iwante_close_r.btp (d_a_iwante.cpp)
+ov066	0x0211ae2c	data_ov066_0211ae2c	gIwanteOpenLTextureSequenceFile	ov0 file 0x33d is data/enemy/iwante/iwante_open_l.btp (d_a_iwante.cpp)
+ov066	0x0211ae9c	data_ov066_0211ae9c	gIwanteOpenRTextureSequenceFile	ov0 file 0x33e is data/enemy/iwante/iwante_open_r.btp (d_a_iwante.cpp)
+ov066	0x0211ae24	data_ov066_0211ae24	gIwanteCollisionFile	ov0 file 0x332 is data/enemy/iwante/iwante.kcl (d_a_iwante.cpp)
+ov066	0x0211aeac	data_ov066_0211aeac	gIwanteMoveLCollisionFile	ov0 file 0x33b is data/enemy/iwante/iwante_move_l.kcl (d_a_iwante.cpp)
+ov066	0x0211ae14	data_ov066_0211ae14	gIwanteMoveRCollisionFile	ov0 file 0x33c is data/enemy/iwante/iwante_move_r.kcl (d_a_iwante.cpp)
+ov066	0x0211ae1c	data_ov066_0211ae1c	gIwanteWaitLCollisionFile	ov0 file 0x343 is data/enemy/iwante/iwante_wait_l.kcl (d_a_iwante.cpp)
+ov066	0x0211ae34	data_ov066_0211ae34	gIwanteWaitRCollisionFile	ov0 file 0x345 is data/enemy/iwante/iwante_wait_r.kcl (d_a_iwante.cpp)
+ov062	0x0211e0fc	data_ov062_0211e0fc	gJangoModelFile	ov0 file 0x348 is data/enemy/jango/jango.bmd (d_a_jango.cpp)
+ov062	0x0211e114	data_ov062_0211e114	gJangoAttackAnimationFile	ov0 file 0x349 is data/enemy/jango/jango_attack.bca (d_a_jango.cpp)
+ov062	0x0211e10c	data_ov062_0211e10c	gJangoDamageAnimationFile	ov0 file 0x34a is data/enemy/jango/jango_damage.bca (d_a_jango.cpp)
+ov062	0x0211e104	data_ov062_0211e104	gJangoFlyAnimationFile	ov0 file 0x34b is data/enemy/jango/jango_fly.bca (d_a_jango.cpp)
+ov077	0x02127b50	data_ov077_02127b50	gJugemModelFile	ov0 file 0x34c is data/enemy/jugem/jugem.bmd (d_a_jgm.cpp)
+ov077	0x02127b48	data_ov077_02127b48	gPaipoModelFile	ov0 file 0x429 is data/enemy/togezo/paipo.bmd (d_a_jgm.cpp)
+ov077	0x02127b38	data_ov077_02127b38	gTogezoModelFile	ov0 file 0x42a is data/enemy/togezo/togezo.bmd (d_a_jgm.cpp)
+ov077	0x02127b28	data_ov077_02127b28	gJugemWaitAnimationFile	ov0 file 0x34f is data/enemy/jugem/jugem_wait.bca (d_a_jgm.cpp)
+ov077	0x02127b40	data_ov077_02127b40	gJugemThrowAnimationFile	ov0 file 0x34d is data/enemy/jugem/jugem_throw.bca (d_a_jgm.cpp)
+ov077	0x02127b20	data_ov077_02127b20	gJugemWaitTextureSequenceFile	ov0 file 0x350 is data/enemy/jugem/jugem_wait.btp (d_a_jgm.cpp)
+ov077	0x02127b30	data_ov077_02127b30	gJugemThrowTextureSequenceFile	ov0 file 0x34e is data/enemy/jugem/jugem_throw.btp (d_a_jgm.cpp)
+ov060	0x0211b1c4	data_ov060_0211b1c4	gKoopaBombModelFile	ov0 file 0x382 is data/enemy/koopa_bomb/koopa_bomb.bmd (d_a_kirai.cpp)
+ov060	0x0211ac88	data_ov060_0211ac88	gKoopaDamageAnimationFile	ov0 file 0x35f is data/enemy/koopa/koopa_damage.bca (d_a_kpa.cpp)
+ov060	0x0211ac50	data_ov060_0211ac50	gKoopaDamage2StAnimationFile	ov0 file 0x362 is data/enemy/koopa/koopa_damage2_st.bca (d_a_kpa.cpp)
+ov060	0x0211ac58	data_ov060_0211ac58	gKoopaDamage2EdAnimationFile	ov0 file 0x360 is data/enemy/koopa/koopa_damage2_ed.bca (d_a_kpa.cpp)
+ov060	0x0211ac60	data_ov060_0211ac60	gKoopaDeadAnimationFile	ov0 file 0x364 is data/enemy/koopa/koopa_dead.bca (d_a_kpa.cpp)
+ov060	0x0211ac18	data_ov060_0211ac18	gKoopaDeadEdAnimationFile	ov0 file 0x366 is data/enemy/koopa/koopa_dead_ed.bca (d_a_kpa.cpp)
+ov060	0x0211acd0	data_ov060_0211acd0	gKoopaDeadStAnimationFile	ov0 file 0x367 is data/enemy/koopa/koopa_dead_st.bca (d_a_kpa.cpp)
+ov060	0x0211ac68	data_ov060_0211ac68	gKoopaFireAnimationFile	ov0 file 0x36b is data/enemy/koopa/koopa_fire.bca (d_a_kpa.cpp)
+ov060	0x0211ac70	data_ov060_0211ac70	gKoopaFireEdAnimationFile	ov0 file 0x370 is data/enemy/koopa/koopa_fire_ed.bca (d_a_kpa.cpp)
+ov060	0x0211ac20	data_ov060_0211ac20	gKoopaFireStAnimationFile	ov0 file 0x371 is data/enemy/koopa/koopa_fire_st.bca (d_a_kpa.cpp)
+ov060	0x0211ac80	data_ov060_0211ac80	gKoopaHoldAnimationFile	ov0 file 0x372 is data/enemy/koopa/koopa_hold.bca (d_a_kpa.cpp)
+ov060	0x0211abe8	data_ov060_0211abe8	gKoopaHoldStAnimationFile	ov0 file 0x374 is data/enemy/koopa/koopa_hold_st.bca (d_a_kpa.cpp)
+ov060	0x0211ac48	data_ov060_0211ac48	gKoopaJump1AnimationFile	ov0 file 0x375 is data/enemy/koopa/koopa_jump1.bca (d_a_kpa.cpp)
+ov060	0x0211ac38	data_ov060_0211ac38	gKoopaJump2AnimationFile	ov0 file 0x376 is data/enemy/koopa/koopa_jump2.bca (d_a_kpa.cpp)
+ov060	0x0211ac90	data_ov060_0211ac90	gKoopaStandUpAnimationFile	ov0 file 0x378 is data/enemy/koopa/koopa_stand_up.bca (d_a_kpa.cpp)
+ov060	0x0211ac98	data_ov060_0211ac98	gKoopaThrowAnimationFile	ov0 file 0x37a is data/enemy/koopa/koopa_throw.bca (d_a_kpa.cpp)
+ov060	0x0211abf8	data_ov060_0211abf8	gKoopaVexingAnimationFile	ov0 file 0x37c is data/enemy/koopa/koopa_vexing.bca (d_a_kpa.cpp)
+ov060	0x0211aca8	data_ov060_0211aca8	gKoopaWait1AnimationFile	ov0 file 0x37e is data/enemy/koopa/koopa_wait1.bca (d_a_kpa.cpp)
+ov060	0x0211acb0	data_ov060_0211acb0	gKoopaWalkAnimationFile	ov0 file 0x37f is data/enemy/koopa/koopa_walk.bca (d_a_kpa.cpp)
+ov060	0x0211ac00	data_ov060_0211ac00	gKoopaWalkEdAnimationFile	ov0 file 0x380 is data/enemy/koopa/koopa_walk_ed.bca (d_a_kpa.cpp)
+ov060	0x0211ac08	data_ov060_0211ac08	gKoopaWalkStAnimationFile	ov0 file 0x381 is data/enemy/koopa/koopa_walk_st.bca (d_a_kpa.cpp)
+ov060	0x0211abe0	data_ov060_0211abe0	gKoopaFire2AnimationFile	ov0 file 0x36c is data/enemy/koopa/koopa_fire2.bca (d_a_kpa.cpp)
+ov060	0x0211acd8	data_ov060_0211acd8	gKoopaFire3AnimationFile	ov0 file 0x36d is data/enemy/koopa/koopa_fire3.bca (d_a_kpa.cpp)
+ov060	0x0211acf0	data_ov060_0211acf0	gKoopaFire3StAnimationFile	ov0 file 0x36f is data/enemy/koopa/koopa_fire3_st.bca (d_a_kpa.cpp)
+ov060	0x0211ace8	data_ov060_0211ace8	gKoopaFire3EdAnimationFile	ov0 file 0x36e is data/enemy/koopa/koopa_fire3_ed.bca (d_a_kpa.cpp)
+ov060	0x0211ace0	data_ov060_0211ace0	gKoopaDushStAnimationFile	ov0 file 0x36a is data/enemy/koopa/koopa_dush_st.bca (d_a_kpa.cpp)
+ov060	0x0211aca0	data_ov060_0211aca0	gKoopaDushAnimationFile	ov0 file 0x368 is data/enemy/koopa/koopa_dush.bca (d_a_kpa.cpp)
+ov060	0x0211acc8	data_ov060_0211acc8	gKoopaDushEdAnimationFile	ov0 file 0x369 is data/enemy/koopa/koopa_dush_ed.bca (d_a_kpa.cpp)
+ov060	0x0211acc0	data_ov060_0211acc0	gKoopaStretchAnimationFile	ov0 file 0x379 is data/enemy/koopa/koopa_stretch.bca (d_a_kpa.cpp)
+ov060	0x0211ac40	data_ov060_0211ac40	gKoopaDamage2StTextureSequenceFile	ov0 file 0x363 is data/enemy/koopa/koopa_damage2_st.btp (d_a_kpa.cpp)
+ov060	0x0211acb8	data_ov060_0211acb8	gKoopaDamage2EdTextureSequenceFile	ov0 file 0x361 is data/enemy/koopa/koopa_damage2_ed.btp (d_a_kpa.cpp)
+ov060	0x0211ac10	data_ov060_0211ac10	gKoopaDeadTextureSequenceFile	ov0 file 0x365 is data/enemy/koopa/koopa_dead.btp (d_a_kpa.cpp)
+ov060	0x0211abf0	data_ov060_0211abf0	gKoopaThrowTextureSequenceFile	ov0 file 0x37b is data/enemy/koopa/koopa_throw.btp (d_a_kpa.cpp)
+ov060	0x0211ac28	data_ov060_0211ac28	gKoopaWaitTextureSequenceFile	ov0 file 0x37d is data/enemy/koopa/koopa_wait.btp (d_a_kpa.cpp)
+ov060	0x0211ac30	data_ov060_0211ac30	gKoopaHoldTextureSequenceFile	ov0 file 0x373 is data/enemy/koopa/koopa_hold.btp (d_a_kpa.cpp)
+ov060	0x0211b06c	data_ov060_0211b06c	gKb3AModelFile	ov0 file 0x625 is data/special_obj/kb3_stage/kb3_a.bmd (d_a_kpa3_bg.cpp)
+ov060	0x0211b034	data_ov060_0211b034	gKb3BModelFile	ov0 file 0x627 is data/special_obj/kb3_stage/kb3_b.bmd (d_a_kpa3_bg.cpp)
+ov060	0x0211b0a4	data_ov060_0211b0a4	gKb3CModelFile	ov0 file 0x629 is data/special_obj/kb3_stage/kb3_c.bmd (d_a_kpa3_bg.cpp)
+ov060	0x0211b03c	data_ov060_0211b03c	gKb3DModelFile	ov0 file 0x62b is data/special_obj/kb3_stage/kb3_d.bmd (d_a_kpa3_bg.cpp)
+ov060	0x0211b0b4	data_ov060_0211b0b4	gKb3EModelFile	ov0 file 0x62d is data/special_obj/kb3_stage/kb3_e.bmd (d_a_kpa3_bg.cpp)
+ov060	0x0211b044	data_ov060_0211b044	gKb3FModelFile	ov0 file 0x62f is data/special_obj/kb3_stage/kb3_f.bmd (d_a_kpa3_bg.cpp)
+ov060	0x0211b094	data_ov060_0211b094	gKb3GModelFile	ov0 file 0x631 is data/special_obj/kb3_stage/kb3_g.bmd (d_a_kpa3_bg.cpp)
+ov060	0x0211b09c	data_ov060_0211b09c	gKb3HModelFile	ov0 file 0x633 is data/special_obj/kb3_stage/kb3_h.bmd (d_a_kpa3_bg.cpp)
+ov060	0x0211b054	data_ov060_0211b054	gKb3IModelFile	ov0 file 0x635 is data/special_obj/kb3_stage/kb3_i.bmd (d_a_kpa3_bg.cpp)
+ov060	0x0211b024	data_ov060_0211b024	gKb3JModelFile	ov0 file 0x637 is data/special_obj/kb3_stage/kb3_j.bmd (d_a_kpa3_bg.cpp)
+ov060	0x0211b0ac	data_ov060_0211b0ac	gKb3ACollisionFile	ov0 file 0x626 is data/special_obj/kb3_stage/kb3_a.kcl (d_a_kpa3_bg.cpp)
+ov060	0x0211b02c	data_ov060_0211b02c	gKb3BCollisionFile	ov0 file 0x628 is data/special_obj/kb3_stage/kb3_b.kcl (d_a_kpa3_bg.cpp)
+ov060	0x0211b05c	data_ov060_0211b05c	gKb3CCollisionFile	ov0 file 0x62a is data/special_obj/kb3_stage/kb3_c.kcl (d_a_kpa3_bg.cpp)
+ov060	0x0211b064	data_ov060_0211b064	gKb3DCollisionFile	ov0 file 0x62c is data/special_obj/kb3_stage/kb3_d.kcl (d_a_kpa3_bg.cpp)
+ov060	0x0211b07c	data_ov060_0211b07c	gKb3ECollisionFile	ov0 file 0x62e is data/special_obj/kb3_stage/kb3_e.kcl (d_a_kpa3_bg.cpp)
+ov060	0x0211b01c	data_ov060_0211b01c	gKb3FCollisionFile	ov0 file 0x630 is data/special_obj/kb3_stage/kb3_f.kcl (d_a_kpa3_bg.cpp)
+ov060	0x0211b074	data_ov060_0211b074	gKb3GCollisionFile	ov0 file 0x632 is data/special_obj/kb3_stage/kb3_g.kcl (d_a_kpa3_bg.cpp)
+ov060	0x0211b084	data_ov060_0211b084	gKb3HCollisionFile	ov0 file 0x634 is data/special_obj/kb3_stage/kb3_h.kcl (d_a_kpa3_bg.cpp)
+ov060	0x0211b08c	data_ov060_0211b08c	gKb3ICollisionFile	ov0 file 0x636 is data/special_obj/kb3_stage/kb3_i.kcl (d_a_kpa3_bg.cpp)
+ov060	0x0211b04c	data_ov060_0211b04c	gKb3JCollisionFile	ov0 file 0x638 is data/special_obj/kb3_stage/kb3_j.kcl (d_a_kpa3_bg.cpp)
+ov084	0x02130cf8	data_ov084_02130cf8	gKuriboModelModelFile	ov0 file 0x386 is data/enemy/kuribo/kuribo_model.bmd (d_a_krb.cpp)
+ov084	0x02130ce8	data_ov084_02130ce8	gKuriboWalkAnimationFile	ov0 file 0x38d is data/enemy/kuribo/kuribo_walk.bca (d_a_krb.cpp)
+ov084	0x02130ce0	data_ov084_02130ce0	gKuriboRollingAnimationFile	ov0 file 0x388 is data/enemy/kuribo/kuribo_rolling.bca (d_a_krb.cpp)
+ov084	0x02130cd0	data_ov084_02130cd0	gKuriboStretchAnimationFile	ov0 file 0x38a is data/enemy/kuribo/kuribo_stretch.bca (d_a_krb.cpp)
+ov084	0x02130cc0	data_ov084_02130cc0	gKuriboUnbalanceAnimationFile	ov0 file 0x38b is data/enemy/kuribo/kuribo_unbalance.bca (d_a_krb.cpp)
+ov084	0x02130cc8	data_ov084_02130cc8	gKuriboWaitAnimationFile	ov0 file 0x38c is data/enemy/kuribo/kuribo_wait.bca (d_a_krb.cpp)
+ov084	0x02130cf0	data_ov084_02130cf0	gKuriboRunAnimationFile	ov0 file 0x389 is data/enemy/kuribo/kuribo_run.bca (d_a_krb.cpp)
+ov074	0x02123030	data_ov074_02123030	gKurikingWaitAnimationFile	ov0 file 0x399 is data/enemy/kuriking/kuriking_wait.bca (d_a_kuri_king.cpp)
+ov009	0x02113eb8	data_ov009_02113eb8	gMcFlagModelFile	ov0 file 0x68d is data/special_obj/mc_flag/mc_flag.bmd (d_a_mc_flag.cpp)
+ov009	0x02113eb0	data_ov009_02113eb0	gMcFlagWaitAnimationFile	ov0 file 0x68e is data/special_obj/mc_flag/mc_flag_wait.bca (d_a_mc_flag.cpp)
+ov090	0x021344a0	data_ov090_021344a0	gMenboModelFile	ov0 file 0x39f is data/enemy/menbo/menbo.bmd (d_a_menbo.cpp)
+ov090	0x02134488	data_ov090_02134488	gMenboMove1AnimationFile	ov0 file 0x3a0 is data/enemy/menbo/menbo_move1.bca (d_a_menbo.cpp)
+ov090	0x02134480	data_ov090_02134480	gMenboMove2AnimationFile	ov0 file 0x3a1 is data/enemy/menbo/menbo_move2.bca (d_a_menbo.cpp)
+ov090	0x02134490	data_ov090_02134490	gMenboWait1AnimationFile	ov0 file 0x3a2 is data/enemy/menbo/menbo_wait1.bca (d_a_menbo.cpp)
+ov090	0x02134498	data_ov090_02134498	gMenboWait2AnimationFile	ov0 file 0x3a3 is data/enemy/menbo/menbo_wait2.bca (d_a_menbo.cpp)
+ov085	0x021305d8	data_ov085_021305d8	gMipKeyModelFile	ov0 file 0x452 is data/normal_obj/mip_key/mip_key.bmd (d_a_mip.cpp)
+ov085	0x021305e0	data_ov085_021305e0	gMipModelFile	ov0 file 0x3a4 is data/enemy/mip/mip.bmd (d_a_mip.cpp)
+ov085	0x021305b8	data_ov085_021305b8	gMipHoldAnimationFile	ov0 file 0x3a5 is data/enemy/mip/mip_hold.bca (d_a_mip.cpp)
+ov085	0x021305b0	data_ov085_021305b0	gMipRunEdAnimationFile	ov0 file 0x3a7 is data/enemy/mip/mip_run_ed.bca (d_a_mip.cpp)
+ov085	0x021305c8	data_ov085_021305c8	gMipRunStAnimationFile	ov0 file 0x3a8 is data/enemy/mip/mip_run_st.bca (d_a_mip.cpp)
+ov085	0x021305c0	data_ov085_021305c0	gMipWaitAnimationFile	ov0 file 0x3a9 is data/enemy/mip/mip_wait.bca (d_a_mip.cpp)
+ov030	0x02115d00	data_ov030_02115d00	gMonkeyModelFile	ov0 file 0x3aa is data/enemy/monkey/monkey.bmd (d_a_mky.cpp)
+ov030	0x02115cf0	data_ov030_02115cf0	gMonkeyWait1AnimationFile	ov0 file 0x3b1 is data/enemy/monkey/monkey_wait1.bca (d_a_mky.cpp)
+ov016	0x02114d38	data_ov016_02114d38	gMorayModelFile	ov0 file 0x3b5 is data/enemy/moray/moray.bmd (d_a_moray.cpp)
+ov016	0x02114d20	data_ov016_02114d20	gMoraySearchAnimationFile	ov0 file 0x3b6 is data/enemy/moray/moray_search.bca (d_a_moray.cpp)
+ov016	0x02114d30	data_ov016_02114d30	gMoraySwimAnimationFile	ov0 file 0x3b7 is data/enemy/moray/moray_swim.bca (d_a_moray.cpp)
+ov016	0x02114d28	data_ov016_02114d28	gMoraySwimStartAnimationFile	ov0 file 0x3b8 is data/enemy/moray/moray_swim_start.bca (d_a_moray.cpp)
+ov094	0x02136ae0	data_ov094_02136ae0	gOwlModelFile	ov0 file 0x3cb is data/enemy/owl/owl.bmd (d_a_owl.cpp)
+ov094	0x02136af8	data_ov094_02136af8	gOwlFly1AnimationFile	ov0 file 0x3cc is data/enemy/owl/owl_fly_1.bca (d_a_owl.cpp)
+ov094	0x02136ae8	data_ov094_02136ae8	gOwlFly2AnimationFile	ov0 file 0x3cd is data/enemy/owl/owl_fly_2.bca (d_a_owl.cpp)
+ov094	0x02136af0	data_ov094_02136af0	gOwlFlyFreeAnimationFile	ov0 file 0x3ce is data/enemy/owl/owl_fly_free.bca (d_a_owl.cpp)
+ov027	0x02113c7c	data_ov027_02113c7c	gPenguinModelFile	ov0 file 0x3fb is data/enemy/penguin/penguin.bmd (d_a_pg_dfdr.cpp)
+ov027	0x02113c84	data_ov027_02113c84	gPgDfdrPenguinWait1AnimationFile	ov0 file 0x406 is data/enemy/penguin/penguin_wait1.bca (d_a_pg_dfdr.cpp)
+ov027	0x02113c74	data_ov027_02113c74	gPenguinWalk2AnimationFile	ov0 file 0x409 is data/enemy/penguin/penguin_walk2.bca (d_a_pg_dfdr.cpp)
+ov027	0x02113c8c	data_ov027_02113c8c	gPenguinBackAnimationFile	ov0 file 0x3fe is data/enemy/penguin/penguin_back.bca (d_a_pg_dfdr.cpp)
+ov027	0x02113c94	data_ov027_02113c94	gPgDfdrPenguinWait1TextureSequenceFile	ov0 file 0x407 is data/enemy/penguin/penguin_wait1.btp (d_a_pg_dfdr.cpp)
+ov027	0x02113c6c	data_ov027_02113c6c	gPenguinCollisionFile	ov0 file 0x3fc is data/enemy/penguin/penguin.kcl (d_a_pg_dfdr.cpp)
+ov018	0x02113c00	data_ov018_02113c00	gPgMthrPenguinModelFile	ov0 file 0x3fb is data/enemy/penguin/penguin.bmd (d_a_pg_mthr.cpp)
+ov084	0x02130dfc	data_ov084_02130dfc	gPakkunModelModelFile	ov0 file 0x3d3 is data/enemy/pakkun/pakkun_model.bmd (d_a_pkn.cpp)
+ov084	0x02130e14	data_ov084_02130e14	gPakkunAttackAnimationFile	ov0 file 0x3cf is data/enemy/pakkun/pakkun_attack.bca (d_a_pkn.cpp)
+ov084	0x02130e24	data_ov084_02130e24	gPakkunDeadAnimationFile	ov0 file 0x3d0 is data/enemy/pakkun/pakkun_dead.bca (d_a_pkn.cpp)
+ov084	0x02130e0c	data_ov084_02130e0c	gPakkunSleepAnimationFile	ov0 file 0x3d4 is data/enemy/pakkun/pakkun_sleep.bca (d_a_pkn.cpp)
+ov084	0x02130df4	data_ov084_02130df4	gPakkunSleepLoopAnimationFile	ov0 file 0x3d5 is data/enemy/pakkun/pakkun_sleep_loop.bca (d_a_pkn.cpp)
+ov084	0x02130e04	data_ov084_02130e04	gPakkunFireAnimationFile	ov0 file 0x3d1 is data/enemy/pakkun/pakkun_fire.bca (d_a_pkn.cpp)
+ov084	0x02130e1c	data_ov084_02130e1c	gPakkunFireEdAnimationFile	ov0 file 0x3d2 is data/enemy/pakkun/pakkun_fire_ed.bca (d_a_pkn.cpp)
+ov077	0x02127c88	data_ov077_02127c88	gPopoiModelFile	ov0 file 0x40d is data/enemy/popoi/popoi.bmd (d_a_popoi.cpp)
+ov077	0x02127ca0	data_ov077_02127ca0	gPopoiAttackAnimationFile	ov0 file 0x40e is data/enemy/popoi/popoi_attack.bca (d_a_popoi.cpp)
+ov077	0x02127c90	data_ov077_02127c90	gPopoiMove1AnimationFile	ov0 file 0x40f is data/enemy/popoi/popoi_move1.bca (d_a_popoi.cpp)
+ov077	0x02127c98	data_ov077_02127c98	gPopoiMove2AnimationFile	ov0 file 0x410 is data/enemy/popoi/popoi_move2.bca (d_a_popoi.cpp)
+ov070	0x02123530	data_ov070_02123530	gPropellerHeyhoModelFile	ov0 file 0x411 is data/enemy/propeller_heyho/propeller_heyho.bmd (d_a_propeller_heyho.cpp)
+ov070	0x02123520	data_ov070_02123520	gPropellerHeyhoWaitAnimationFile	ov0 file 0x417 is data/enemy/propeller_heyho/propeller_heyho_wait.bca (d_a_propeller_heyho.cpp)
+ov070	0x02123518	data_ov070_02123518	gPropellerHeyhoAttack01AnimationFile	ov0 file 0x412 is data/enemy/propeller_heyho/propeller_heyho_attack01.bca (d_a_propeller_heyho.cpp)
+ov070	0x02123510	data_ov070_02123510	gPropellerHeyhoAttack02AnimationFile	ov0 file 0x413 is data/enemy/propeller_heyho/propeller_heyho_attack02.bca (d_a_propeller_heyho.cpp)
+ov070	0x02123528	data_ov070_02123528	gPropellerHeyhoAttack03AnimationFile	ov0 file 0x414 is data/enemy/propeller_heyho/propeller_heyho_attack03.bca (d_a_propeller_heyho.cpp)
+ov070	0x02123508	data_ov070_02123508	gPropellerHeyhoAttack04AnimationFile	ov0 file 0x415 is data/enemy/propeller_heyho/propeller_heyho_attack04.bca (d_a_propeller_heyho.cpp)
+ov070	0x02123500	data_ov070_02123500	gPropellerHeyhoFireAttackAnimationFile	ov0 file 0x416 is data/enemy/propeller_heyho/propeller_heyho_fire_attack.bca (d_a_propeller_heyho.cpp)
+ov090	0x02134564	data_ov090_02134564	gPukupukuModelFile	ov0 file 0x418 is data/enemy/pukupuku/pukupuku.bmd (d_a_pukupuku.cpp)
+ov090	0x0213455c	data_ov090_0213455c	gPukupukuSwimAnimationFile	ov0 file 0x419 is data/enemy/pukupuku/pukupuku_swim.bca (d_a_pukupuku.cpp)
+ov062	0x0211e0d4	data_ov062_0211e0d4	gObjRaceFlagModelFile	ov0 file 0x488 is data/normal_obj/obj_race_flag/obj_race_flag.bmd (d_a_r_flag.cpp)
+ov062	0x0211e0dc	data_ov062_0211e0dc	gObjRaceFlagWaitAnimationFile	ov0 file 0x489 is data/normal_obj/obj_race_flag/obj_race_flag_wait.bca (d_a_r_flag.cpp)
+ov062	0x0211e014	data_ov062_0211e014	gRNkNokonokoWalkStAnimationFile	ov0 file 0x3c6 is data/enemy/nokonoko/nokonoko_walk_st.bca (d_a_r_nk.cpp)
+ov062	0x0211e024	data_ov062_0211e024	gRNkNokonokoWalkAnimationFile	ov0 file 0x3c4 is data/enemy/nokonoko/nokonoko_walk.bca (d_a_r_nk.cpp)
+ov062	0x0211e02c	data_ov062_0211e02c	gNokonokoJumpStAnimationFile	ov0 file 0x3bf is data/enemy/nokonoko/nokonoko_jump_st.bca (d_a_r_nk.cpp)
+ov062	0x0211e004	data_ov062_0211e004	gNokonokoJumpEdAnimationFile	ov0 file 0x3be is data/enemy/nokonoko/nokonoko_jump_ed.bca (d_a_r_nk.cpp)
+ov009	0x02113c20	data_ov009_02113c20	gBirdModelFile	ov0 file 0x438 is data/normal_obj/bird/bird.bmd (d_a_s_bird.cpp)
+ov009	0x02113c28	data_ov009_02113c28	gBirdFlyAnimationFile	ov0 file 0x439 is data/normal_obj/bird/bird_fly.bca (d_a_s_bird.cpp)
+ov090	0x021345a4	data_ov090_021345a4	gHojiroModelFile	ov0 file 0x325 is data/enemy/hojiro/hojiro.bmd (d_a_shark.cpp)
+ov090	0x021345ac	data_ov090_021345ac	gHojiroSwimAnimationFile	ov0 file 0x326 is data/enemy/hojiro/hojiro_swim.bca (d_a_shark.cpp)
+ov081	0x02128d90	data_ov081_02128d90	gSnowBallModelFile	ov0 file 0x424 is data/enemy/snowman/snow_ball.bmd (d_a_snowman.cpp)
+ov081	0x02128db0	data_ov081_02128db0	gSnowmanModelModelFile	ov0 file 0x420 is data/enemy/snowman/snowman_model.bmd (d_a_snowman.cpp)
+ov081	0x02128db8	data_ov081_02128db8	gSnowmanThrowAnimationFile	ov0 file 0x422 is data/enemy/snowman/snowman_throw.bca (d_a_snowman.cpp)
+ov081	0x02128da8	data_ov081_02128da8	gSnowmanSleepAnimationFile	ov0 file 0x421 is data/enemy/snowman/snowman_sleep.bca (d_a_snowman.cpp)
+ov071	0x02122f80	data_ov071_02122f80	gSpiderModelFile	ov0 file 0x425 is data/enemy/spider/spider.bmd (d_a_spd.cpp)
+ov002	0x0211093c	data_ov002_0211093c	gStarBaseModelFile	ov0 file 0x4a0 is data/normal_obj/star/star_base.bmd (d_a_star.cpp)
+ov063	0x0211edc4	data_ov063_0211edc4	gTeresaModelFile	ov0 file 0x427 is data/enemy/teresa/teresa.bmd (d_a_trs.cpp)
+ov063	0x0211edec	data_ov063_0211edec	gTBasketModelFile	ov0 file 0x6c9 is data/special_obj/t_basket/t_basket.bmd (d_a_trs.cpp)
+ov063	0x0211edf4	data_ov063_0211edf4	gBossTeresaModelFile	ov0 file 0x2cc is data/enemy/boss_teresa/boss_teresa.bmd (d_a_trs.cpp)
+ov063	0x0211eddc	data_ov063_0211eddc	gTeresaWaitAnimationFile	ov0 file 0x428 is data/enemy/teresa/teresa_wait.bca (d_a_trs.cpp)
+ov063	0x0211ede4	data_ov063_0211ede4	gBossTeresaWaitAnimationFile	ov0 file 0x2cf is data/enemy/boss_teresa/boss_teresa_wait.bca (d_a_trs.cpp)
+ov063	0x0211edd4	data_ov063_0211edd4	gBossTeresaFireAnimationFile	ov0 file 0x2cd is data/enemy/boss_teresa/boss_teresa_fire.bca (d_a_trs.cpp)
+ov063	0x0211edcc	data_ov063_0211edcc	gBossTeresaFireStAnimationFile	ov0 file 0x2ce is data/enemy/boss_teresa/boss_teresa_fire_st.bca (d_a_trs.cpp)
+ov098	0x0213c91c	data_ov098_0213c91c	gWaterBombModelFile	ov0 file 0x42c is data/enemy/water_bomb/water_bomb.bmd (d_a_wbm.cpp)
+ov065	0x0211d610	data_ov065_0211d610	gYureiMuchoBallModelFile	ov0 file 0x42f is data/enemy/yurei_mucho/yurei_mucho_ball.bmd (d_a_yurei_mucho.cpp)
+ov100	0x02148668	data_ov100_02148668	gIronBallModelFile	archive file 0x9c00 is data/enemy/iron_ball/iron_ball.bmd (d_a_ibl.cpp)
+ov002	0x02110954	data_ov002_02110954	gSilverStarModelFile	archive file 0x8019 is data/normal_obj/star/obj_star_silver.bmd (d_a_star.cpp)
+ov002	0x0211092c	data_ov002_0211092c	gStarBoxModelFile	archive file 0x801c is data/normal_obj/star_box/star_box.bmd (d_a_star.cpp)
+ov002	0x02110944	data_ov002_02110944	gPowerStarGetAnimationFile	archive file 0x8016 is data/normal_obj/star/obj_star_get.bca (d_a_star.cpp)
+ov002	0x02110924	data_ov002_02110924	gPowerStarSwimGetAnimationFile	archive file 0x801a is data/normal_obj/star/obj_star_swim_get.bca (d_a_star.cpp)
+ov002	0x02110964	data_ov002_02110964	gPowerStarWaitAnimationFile	archive file 0x801b is data/normal_obj/star/obj_star_wait.bca (d_a_star.cpp)
+ov002	0x02110934	data_ov002_02110934	gPowerStarOpenAnimationFile	archive file 0x8018 is data/normal_obj/star/obj_star_open.bca (d_a_star.cpp)
+ov014	0x02114968	data_ov014_02114968	gWanwanModelFile	archive file 0x9c02 is data/enemy/wanwan/wanwan.bmd (d_a_wanwan.cpp)
+ov014	0x02114978	data_ov014_02114978	gWanwanChainModelFile	archive file 0x9c01 is data/enemy/wanwan/chain.bmd (d_a_wanwan.cpp)
+ov014	0x02114980	data_ov014_02114980	gWanwanWaitAnimationFile	archive file 0x9c04 is data/enemy/wanwan/wanwan_wait.bca (d_a_wanwan.cpp)
+ov014	0x02114970	data_ov014_02114970	gWanwanAttackAnimationFile	archive file 0x9c03 is data/enemy/wanwan/wanwan_attack.bca (d_a_wanwan.cpp)
+ov100	0x021486bc	data_ov100_021486bc	gWanwan2ModelFile	archive file 0x9c02 is data/enemy/wanwan/wanwan.bmd (d_a_wanwan2.cpp)
+ov100	0x021486a4	data_ov100_021486a4	gWanwan2ChainModelFile	archive file 0x9c01 is data/enemy/wanwan/chain.bmd (d_a_wanwan2.cpp)
+ov100	0x021486ac	data_ov100_021486ac	gWanwan2WaitAnimationFile	archive file 0x9c04 is data/enemy/wanwan/wanwan_wait.bca (d_a_wanwan2.cpp)
+ov100	0x021486b4	data_ov100_021486b4	gWanwan2AttackAnimationFile	archive file 0x9c03 is data/enemy/wanwan/wanwan_attack.bca (d_a_wanwan2.cpp)
+ov070	0x02121fb0	_ZN8daKpFr_c19func_ov070_02121fb0Ev	_ZN8daKpFr_c9InitChaseEv	state 0 init: speed 10.0, 105-frame timer
+ov070	0x02121f18	_ZN8daKpFr_c19func_ov070_02121f18Ev	_ZN8daKpFr_c5ChaseEv	state 0 behavior: turns toward the closest visible player until the timer runs out
+ov070	0x02121ef8	_ZN8daKpFr_c19func_ov070_02121ef8Ev	_ZN8daKpFr_c9InitEatenEv	state 1 init: collision cleared, mStateResult 1
+ov070	0x02121eb0	_ZN8daKpFr_c19func_ov070_02121eb0Ev	_ZN8daKpFr_c5EatenEv	state 1 behavior: goes out once it is neither being eaten nor in Yoshi's mouth
+ov070	0x02121be4	_ZN8daKpFr_c19func_ov070_02121be4Ev	_ZN8daKpFr_c13UndoLedgeStepEv	restores mPrevPos when no ground lies within 50.0 below
+ov070	0x02121c8c	_ZN8daKpFr_c19func_ov070_02121c8cEv	_ZN8daKpFr_c6PutOutEv	sound 0x166, small poof, MarkForDestruction
+ov070	0x02121cbc	_ZN8daKpFr_c19func_ov070_02121cbcEv	_ZN8daKpFr_c17BurnTouchedPlayerEv	burns the player it touched, or enters state 1 while being eaten
+ov070	0x02121d50	_ZN8daKpFr_c19func_ov070_02121d50EP10dBgCh_Actr	_ZN8daKpFr_c12FollowGroundEP10dBgCh_Actr	matches the slope's vertical speed; goes out against a wall
+ov070	0x021236ec	data_ov070_021236ec	sKpFrStates	SetState(idx) reads entry idx: {InitChase, Chase}, {InitEaten, Eaten}
+ov074	0x0212087c	_ZN12daKuriKing_c19func_ov074_0212087cEi	_ZN12daKuriKing_c14GoombaSpawnPosEi	UpdateSummonGoombas spawns goomba mSpawnedCount at the returned position
+ov074	0x02121270	_Z19func_ov074_02121270P7Vector3P12daKuriKing_ci	_Z24KuriKing_GetBoneWorldPosP7Vector3P12daKuriKing_ci	world position of model bone `bone` through mBodyMatrix
+ov074	0x02122d80	data_ov074_02122d80	sGoombasToSummonBySize	UpdateSummonGoombas: how many goombas to spawn for mSizeIndex
+ov074	0x0211fc34	_ZN12daKuriKing_c19func_ov074_0211fc34Ev	_ZN12daKuriKing_c18EnterMegaKnockbackEv	empty enter half of state 8 (UpdateMegaKnockback)
+ov074	0x0211ffcc	_ZN12daKuriKing_c19func_ov074_0211ffccEv	_ZN12daKuriKing_c18UpdatePlayerBehindEv	state 4, entered from UpdateWalk when the near player is behind
+ov074	0x0212007c	_Z19func_ov074_0212007cv	_Z26KuriKing_EnterPlayerBehindv	empty enter half of state 4
+ov074	0x021203e0	_Z19func_ov074_021203e0v	_Z23KuriKing_EnterIntroTalkv	empty enter half of state 0 (UpdateIntroTalk)
+ov074	0x021201ec	_Z19func_ov074_021201ecv	_Z26KuriKing_EnterIntroTalkEndv	empty enter half of state 1 (UpdateIntroTalkEnd)
+ov074	0x02122d9c	data_ov074_02122d9c	sPlayerBehindEnter	holds KuriKing_EnterPlayerBehind for the state table
+ov074	0x02122dbc	data_ov074_02122dbc	sIntroTalkEnter	holds KuriKing_EnterIntroTalk for the state table
+ov074	0x02122e0c	data_ov074_02122e0c	sIntroTalkEndEnter	holds KuriKing_EnterIntroTalkEnd for the state table
+ov072	0x02121640	_ZN9daPgBby_c19func_ov072_02121640Ev	_ZN9daPgBby_c15StateEatenEnterEv	state 4 enter: stops and clears the cylinder while Yoshi holds it
+ov072	0x021214dc	_ZN9daPgBby_c19func_ov072_021214dcEv	_ZN9daPgBby_c16StateEatenUpdateEv	state 4 update: message 0xb2 from the carrier, then wait to be put down or spat out
+ov072	0x02121368	_ZN9daPgBby_c19func_ov072_02121368Ev	_ZN9daPgBby_c17StateSpatOutEnterEv	state 5 enter: placed 0x50 units in front of the player that spat it out
+ov072	0x021212c0	_ZN9daPgBby_c19func_ov072_021212c0Ev	_ZN9daPgBby_c18StateSpatOutUpdateEv	state 5 update: falls, bounces once at 40% and returns to state 0
+ov100	0x021435e8	_ZN11daWanwan2_c19func_ov100_021435e8Ev	_ZN11daWanwan2_c19UpdateChainEndActorEv	spawns the star at the chain's last link and keeps it there
+ov100	0x021437d4	_ZN11daWanwan2_c19func_ov100_021437d4Ev	_ZN11daWanwan2_c11UpdateChainEv	steps the six chain links behind the chomp
+ov100	0x02143aa4	_Z19func_ov100_02143aa4P11daWanwan2_c	_Z19Wanwan2_ExecuteWalkP11daWanwan2_c	walk state's execute: animation, chain, contact, chain-end actor
+ov100	0x02143ae0	_Z19func_ov100_02143ae0P11daWanwan2_c	_Z17Wanwan2_EnterWalkP11daWanwan2_c	walk state's enter: starts the walk animation
+ov100	0x02147ff8	data_ov100_02147ff8	sWalkExecutePmf	holds Wanwan2_ExecuteWalk, copied into sWanwan2WalkState
+ov100	0x02148000	data_ov100_02148000	sWalkEnterPmf	holds Wanwan2_EnterWalk, copied into sWanwan2WalkState
+ov100	0x02148008	data_ov100_02148008	sContactBodyOffset	collision body offset from the chomp: 160 units down
+ov100	0x021486f4	data_ov100_021486f4	sWanwan2WalkState	the only state: {Wanwan2_EnterWalk, Wanwan2_ExecuteWalk}
+ov014	0x0211476c	data_ov014_0211476c	sWanwanStates	SetState/UpdateState rows {enter, update, name} indexed by mState
+ov014	0x02114688	data_ov014_02114688	sWalkStateName	"WALK", name of state row 1
+ov014	0x02114690	data_ov014_02114690	sWaitStateName	"WAIT", name of state row 0
+ov014	0x02114698	data_ov014_02114698	sAttackStateName	"ATTACK", name of state row 2
+ov014	0x0211470c	data_ov014_0211470c	sEscapeDemoStateName	"ESCAPE_DEMO", name of state row 3
+ov014	0x02114724	data_ov014_02114724	sBombDamageStateName	"BOMB_DAMAGE", name of state row 4
+ov014	0x02114730	data_ov014_02114730	sGiantDamageStateName	"GIANT_DAMAGE", name of state row 5
+ov014	0x02114700	data_ov014_02114700	sWanwanContactOffset	InitResources: collision body offset {0, -200 units, 0}
+ov084	0x02130204	data_ov084_02130204	sHurtDamageByType	ReactToCollision passes entry mGoombaType to daPly_c::Hurt
+ov084	0x02130208	data_ov084_02130208	sHitHeightByType	InitResources: mdCcAc_c height for mGoombaType
+ov084	0x02130218	data_ov084_02130218	sDeathSoundByType	sound played on death for mGoombaType
+ov084	0x02130228	data_ov084_02130228	sWalkSpeedByType	target walk speed for mGoombaType
+ov084	0x02130238	data_ov084_02130238	sGravityByType	InitResources: mVertAccel for mGoombaType
+ov084	0x02130248	data_ov084_02130248	sJumpSpeedByType	BeginJump/UpdateMinionWalk vertical launch speed
+ov084	0x02130258	data_ov084_02130258	sScaleByType	Render multiplies mScale by entry mGoombaType
+ov084	0x02130268	data_ov084_02130268	sRunSpeedByType	faster target speed once it speeds up
+ov034	0x02113820	data_ov034_02113820	sTalkMessageIds	ShowMessage ids, one per hit taken (index 4 - mHealth)
+ov034	0x02113838	data_ov034_02113838	sSegmentModelFiles	head and four body segment models
+ov034	0x0211384c	data_ov034_0211384c	sSegmentTexSeqFiles	head and body segment texture sequences
+ov034	0x02113860	data_ov034_02113860	sSegmentWaitAnims	hanachan_*_wait.bca per segment
+ov034	0x02113874	data_ov034_02113874	sSegmentWalkAnims	hanachan_*_walk.bca per segment
+ov034	0x02113888	data_ov034_02113888	sSegmentWalkStartAnims	hanachan_*_walk_start.bca per segment
+ov034	0x0211389c	data_ov034_0211389c	sSegmentWalkEndAnims	hanachan_*_walk_end.bca per segment
+ov034	0x021138b0	data_ov034_021138b0	sSegmentDamageAnims	hanachan_*_damage.bca per segment
+ov034	0x021138c4	data_ov034_021138c4	sSegmentSpacing	InitResources: mSegmentSpacing[i] from entry i
+ov034	0x021138d8	data_ov034_021138d8	sSegmentClipRadius	InitResources: clip radius of segment i
+ov034	0x0211433c	data_ov034_0211433c	sDemoWaitTimeByHealth	StateDemoWaitMain: mStateTimer from entry mHealth
+ov034	0x02114488	data_ov034_02114488	sWalkSpeedByIndex	target walk speeds (16.0, 20.0, 24.0, 4.0)
+ov002	0x0210dc00	data_ov002_0210dc00	s1upStates	state table: UpdatePopOutDrift, UpdatePopOutFlee, UpdateWaitThenAccelerate, UpdateStationary, UpdateWaitThenFaceAway, UpdateHiddenFlee, UpdateTriggerFor5, UpdateHi
+ov032	0x02113a8c	data_ov032_02113a8c	sWanderState	state record {EnterWander, ExecuteWander}
+ov032	0x02113a9c	data_ov032_02113a9c	sBakubakuPauseState	state record {EnterPause, ExecutePause}
+ov032	0x02113aac	data_ov032_02113aac	sChaseState	state record {EnterChase, ExecuteChase}
+ov032	0x02113abc	data_ov032_02113abc	sDiveState	state record {EnterDive, ExecuteDive}
+ov032	0x02113a7c	data_ov032_02113a7c	sSurfaceState	state record {EnterSurface, ExecuteSurface}
+ov065	0x0211d700	data_ov065_0211d700	sPerchState	state record {EnterPerch, ExecutePerch}
+ov065	0x0211d710	data_ov065_0211d710	sDropState	state record {EnterDrop, ExecuteDrop}
+ov065	0x0211d6e0	data_ov065_0211d6e0	sBasabasaChaseState	state record {EnterChase, ExecuteChase}
+ov065	0x0211d6f0	data_ov065_0211d6f0	sBasabasaReturnState	state record {EnterReturn, ExecuteReturn}
+ov064	0x0211c7b8	data_ov064_0211c7b8	sFountainState	state record {EnterFountain, ExecuteFountain}
+ov064	0x0211c7c8	data_ov064_0211c7c8	sJumpState	state record {EnterJump, ExecuteJump}
+ov078	0x0212710c	data_ov078_0212710c	sInactiveState	state record {EnterInactive, TickInactive}
+ov078	0x0212700c	data_ov078_0212700c	sIntroTalkState	state record {EnterIntroTalk, TickIntroTalk}
+ov078	0x0212701c	data_ov078_0212701c	sActivateState	state record {EnterActivate, TickActivate}
+ov078	0x0212703c	data_ov078_0212703c	sBombkingChaseState	state record {EnterChase, TickChase}
+ov078	0x0212704c	data_ov078_0212704c	sThrowBombState	state record {EnterThrowBomb, TickThrowBomb}
+ov078	0x0212707c	data_ov078_0212707c	sHeldByPlayerState	state record {EnterHeldByPlayer, TickHeldByPlayer}
+ov078	0x0212708c	data_ov078_0212708c	sThrownState	state record {EnterThrown, TickThrown}
+ov078	0x021270ac	data_ov078_021270ac	sBounceOffHillState	state record {EnterBounceOffHill, TickBounceOffHill}
+ov078	0x021270bc	data_ov078_021270bc	sReturnHomeState	state record {EnterReturnHome, TickReturnHome}
+ov078	0x021270dc	data_ov078_021270dc	sHomeTalkState	state record {EnterHomeTalk, TickHomeTalk}
+ov078	0x021270ec	data_ov078_021270ec	sDamagedState	state record {EnterDamaged, TickDamaged}
+ov078	0x02126ffc	data_ov078_02126ffc	sKnockbackState	state record {EnterKnockback, TickKnockback}
+ov078	0x0212702c	data_ov078_0212702c	sGetUpState	state record {EnterGetUp, TickGetUp}
+ov078	0x0212706c	data_ov078_0212706c	sGrabPlayerState	state record {EnterGrabPlayer, TickGrabPlayer}
+ov078	0x0212709c	data_ov078_0212709c	sCarryPlayerState	state record {EnterCarryPlayer, TickCarryPlayer}
+ov078	0x021270cc	data_ov078_021270cc	sThrowPlayerState	state record {EnterThrowPlayer, TickThrowPlayer}
+ov078	0x021270fc	data_ov078_021270fc	sWalkHomeState	state record {EnterWalkHome, TickWalkHome}
+ov078	0x0212705c	data_ov078_0212705c	sDefeatedState	state record {EnterDefeated, TickDefeated}
+ov070	0x02123668	data_ov070_02123668	sBrqStates	state table: EnterCooldownState, UpdateCooldownState, EnterActiveState, UpdateActiveState, EnterDefeatedState, UpdateDefeatedState
+ov100	0x02148628	data_ov100_02148628	sBtflyStates	state table: State0, State1, State2, State3, State4, State5, State6, State7
+ov079	0x02128280	data_ov079_02128280	sBtnStates	state table: UpdateWaiting, UpdateWalking, UpdateKingWalking, UpdateLeaningIn, UpdateFallingOnFace, UpdateSlammingDown, UpdateGettingUp, UpdateTurningBack, UpdateD
+ov080	0x0212847c	data_ov080_0212847c	sBttBkStates	state table: StateFallInit, StateFallMain, StateCarriedInit, StateCarriedMain, StateYoshiMouthInit, StateYoshiMouthMain
+ov085	0x0213025c	data_ov085_0213025c	sStateHoverInitPmf	ROM word is &daC_Jugem_c::StateHoverInit (pointer-to-member constant)
+ov085	0x021302d4	data_ov085_021302d4	sStateHoverMainPmf	ROM word is &daC_Jugem_c::StateHoverMain (pointer-to-member constant)
+ov085	0x021302bc	data_ov085_021302bc	sStateHiddenInitPmf	ROM word is &daC_Jugem_c::StateHiddenInit (pointer-to-member constant)
+ov085	0x0213026c	data_ov085_0213026c	sStateHiddenMainPmf	ROM word is &daC_Jugem_c::StateHiddenMain (pointer-to-member constant)
+ov085	0x02130254	data_ov085_02130254	sStateFlyToPlayerInitPmf	ROM word is &daC_Jugem_c::StateFlyToPlayerInit (pointer-to-member constant)
+ov085	0x021302dc	data_ov085_021302dc	sStateFlyToPlayerMainPmf	ROM word is &daC_Jugem_c::StateFlyToPlayerMain (pointer-to-member constant)
+ov085	0x021302a4	data_ov085_021302a4	sStateTalkInitPmf	ROM word is &daC_Jugem_c::StateTalkInit (pointer-to-member constant)
+ov085	0x02130294	data_ov085_02130294	sStateTalkMainPmf	ROM word is &daC_Jugem_c::StateTalkMain (pointer-to-member constant)
+ov085	0x02130264	data_ov085_02130264	sStateLeaveInitPmf	ROM word is &daC_Jugem_c::StateLeaveInit (pointer-to-member constant)
+ov085	0x021302f4	data_ov085_021302f4	sStateLeaveMainPmf	ROM word is &daC_Jugem_c::StateLeaveMain (pointer-to-member constant)
+ov085	0x021302cc	data_ov085_021302cc	sStateArriveInitPmf	ROM word is &daC_Jugem_c::StateArriveInit (pointer-to-member constant)
+ov085	0x021302fc	data_ov085_021302fc	sStateArriveMainPmf	ROM word is &daC_Jugem_c::StateArriveMain (pointer-to-member constant)
+ov085	0x021302ec	data_ov085_021302ec	sStateTurnInitPmf	ROM word is &daC_Jugem_c::StateTurnInit (pointer-to-member constant)
+ov085	0x0213028c	data_ov085_0213028c	sStateTurnMainPmf	ROM word is &daC_Jugem_c::StateTurnMain (pointer-to-member constant)
+ov085	0x021302e4	data_ov085_021302e4	sStateGuideInitPmf	ROM word is &daC_Jugem_c::StateGuideInit (pointer-to-member constant)
+ov085	0x021302b4	data_ov085_021302b4	sStateGuideMainPmf	ROM word is &daC_Jugem_c::StateGuideMain (pointer-to-member constant)
+ov085	0x021302c4	data_ov085_021302c4	sStateBobInitPmf	ROM word is &daC_Jugem_c::StateBobInit (pointer-to-member constant)
+ov085	0x0213027c	data_ov085_0213027c	sStateBobMainPmf	ROM word is &daC_Jugem_c::StateBobMain (pointer-to-member constant)
+ov085	0x021302ac	data_ov085_021302ac	sStateApproachInitPmf	ROM word is &daC_Jugem_c::StateApproachInit (pointer-to-member constant)
+ov085	0x02130284	data_ov085_02130284	sStateApproachMainPmf	ROM word is &daC_Jugem_c::StateApproachMain (pointer-to-member constant)
+ov085	0x0213029c	data_ov085_0213029c	sStateIntroInitPmf	ROM word is &daC_Jugem_c::StateIntroInit (pointer-to-member constant)
+ov085	0x02130274	data_ov085_02130274	sStateIntroMainPmf	ROM word is &daC_Jugem_c::StateIntroMain (pointer-to-member constant)
+ov085	0x021307d0	data_ov085_021307d0	sHoverState	state record {StateHoverInit, StateHoverMain}
+ov085	0x021307e0	data_ov085_021307e0	sHiddenState	state record {StateHiddenInit, StateHiddenMain}
+ov085	0x02130800	data_ov085_02130800	sFlyToPlayerState	state record {StateFlyToPlayerInit, StateFlyToPlayerMain}
+ov085	0x02130810	data_ov085_02130810	sTalkState	state record {StateTalkInit, StateTalkMain}
+ov085	0x02130830	data_ov085_02130830	sLeaveState	state record {StateLeaveInit, StateLeaveMain}
+ov085	0x02130790	data_ov085_02130790	sArriveState	state record {StateArriveInit, StateArriveMain}
+ov085	0x021307b0	data_ov085_021307b0	sTurnState	state record {StateTurnInit, StateTurnMain}
+ov085	0x021307c0	data_ov085_021307c0	sGuideState	state record {StateGuideInit, StateGuideMain}
+ov085	0x021307f0	data_ov085_021307f0	sBobState	state record {StateBobInit, StateBobMain}
+ov085	0x02130820	data_ov085_02130820	sApproachState	state record {StateApproachInit, StateApproachMain}
+ov085	0x021307a0	data_ov085_021307a0	sIntroState	state record {StateIntroInit, StateIntroMain}
+ov080	0x02128438	data_ov080_02128438	sChoropuStates	state table: UpdateSetup, UpdateHidden, UpdateEmerge, UpdateThrowRock, UpdateWait, UpdateLeap
+ov002	0x0210dc70	data_ov002_0210dc70	sCoinStates	state table: StateDrop, StateIdle, StateBounce, StateSlideAwayFromMario, StateRest, StateLaunchNearPlayer, StateBounce, StateIdle, StateFollowTarget
+ov100	0x021488b4	data_ov100_021488b4	sStayClosedState	state record {St_StayClosed_Main}
+ov100	0x021488c4	data_ov100_021488c4	sTalkingToPlayerState	state record {St_TalkingToPlayer_Init, St_TalkingToPlayer_Main}
+ov100	0x021488d4	data_ov100_021488d4	sUnlockingWithStarState	state record {St_UnlockingWithStar_Init, St_UnlockingWithStar_Main}
+ov100	0x021488e4	data_ov100_021488e4	sUnlockingWithKeyState	state record {St_UnlockingWithKey_Init, St_UnlockingWithKey_Main}
+ov100	0x021488f4	data_ov100_021488f4	sOpenCloseState	state record {St_OpenClose_Init, St_OpenClose_Main}
+ov100	0x02148904	data_ov100_02148904	sCharChangeState	state record {St_CharChange_Init, St_CharChange_Main}
+ov100	0x02148924	data_ov100_02148924	sWaitState	state record {St_Wait_Main}
+ov100	0x021488a4	data_ov100_021488a4	sCharIntroState	state record {St_CharIntro_Main}
+ov100	0x02148a1c	data_ov100_02148a1c	sFishStates	state table: StateWaitForPlayer, StateWaitSchoolGone, StateIdle, StateFlee, StateWander, StateTurnAbout
+ov081	0x02128f40	data_ov081_02128f40	sGmchStates	state table: EnterState0, UpdateState0, EnterState1, UpdateState1, EnterState2, UpdateState2, EnterState3, UpdateState3, EnterState4, UpdateState4, EnterState5, Up
+ov034	0x02114538	data_ov034_02114538	sHanachanStates	state table: StateDemoWaitInit, StateDemoWaitMain, StateDemoCallInit, StateDemoCallMain, StateMoveStopInit, StateMoveStopMain, StateMoveStartInit, StateMoveStartMa
+ov062	0x0211ded0	data_ov062_0211ded0	sTurnHomeState	state record {St_TurnHome_Init, St_TurnHome_Main}
+ov062	0x0211dee0	data_ov062_0211dee0	sWalkState	state record {St_Walk_Init, St_Walk_Main}
+ov062	0x0211df00	data_ov062_0211df00	sWallTurnState	state record {St_WallTurn_Init, St_WallTurn_Main}
+ov062	0x0211de70	data_ov062_0211de70	sSlopeTurnState	state record {St_SlopeTurn_Init, St_SlopeTurn_Main}
+ov062	0x0211de90	data_ov062_0211de90	sChargeState	state record {St_Charge_Init, St_Charge_Main}
+ov062	0x0211dea0	data_ov062_0211dea0	sGrabbedState	state record {St_Grabbed_Init, St_Grabbed_Main}
+ov062	0x0211dec0	data_ov062_0211dec0	sHolheiThrownState	state record {St_Thrown_Init, St_Thrown_Main}
+ov062	0x0211def0	data_ov062_0211def0	sLiftState	state record {St_Lift_Init, St_Lift_Main}
+ov062	0x0211de80	data_ov062_0211de80	sLiftLoopState	state record {St_LiftLoop_Init, St_LiftLoop_Main}
+ov062	0x0211deb0	data_ov062_0211deb0	sThrowState	state record {St_Throw_Init, St_Throw_Main}
+ov066	0x0211abe8	data_ov066_0211abe8	sHandPattern4ExecutePmf	ROM word is &daIwante_c::HandPattern4Execute (pointer-to-member constant)
+ov066	0x0211abf0	data_ov066_0211abf0	sHandWaitingExecutePmf	ROM word is &daIwante_c::HandWaitingExecute (pointer-to-member constant)
+ov066	0x0211abf8	data_ov066_0211abf8	sBodyPatternRunningExecutePmf	ROM word is &daIwante_c::BodyPatternRunningExecute (pointer-to-member constant)
+ov066	0x0211ac00	data_ov066_0211ac00	sHandPattern9ExecutePmf	ROM word is &daIwante_c::HandPattern9Execute (pointer-to-member constant)
+ov066	0x0211ac08	data_ov066_0211ac08	sHandRiseExecutePmf	ROM word is &daIwante_c::HandRiseExecute (pointer-to-member constant)
+ov066	0x0211ac10	data_ov066_0211ac10	sHandDefeatEnterPmf	ROM word is &daIwante_c::HandDefeatEnter (pointer-to-member constant)
+ov066	0x0211ac18	data_ov066_0211ac18	sHandPattern8ExecutePmf	ROM word is &daIwante_c::HandPattern8Execute (pointer-to-member constant)
+ov066	0x0211ac20	data_ov066_0211ac20	sHandPattern8EnterPmf	ROM word is &daIwante_c::HandPattern8Enter (pointer-to-member constant)
+ov066	0x0211ac28	data_ov066_0211ac28	sBodyPattern8ExecutePmf	ROM word is &daIwante_c::BodyPattern8Execute (pointer-to-member constant)
+ov066	0x0211ac30	data_ov066_0211ac30	sHandPattern4EnterPmf	ROM word is &daIwante_c::HandPattern4Enter (pointer-to-member constant)
+ov066	0x0211ac38	data_ov066_0211ac38	sBodyPatternRunningEnterPmf	ROM word is &daIwante_c::BodyPatternRunningEnter (pointer-to-member constant)
+ov066	0x0211ac40	data_ov066_0211ac40	sHandRiseEnterPmf	ROM word is &daIwante_c::HandRiseEnter (pointer-to-member constant)
+ov066	0x0211ac48	data_ov066_0211ac48	sBodyDormantExecutePmf	ROM word is &daIwante_c::BodyDormantExecute (pointer-to-member constant)
+ov066	0x0211ac50	data_ov066_0211ac50	sBodyDormantEnterPmf	ROM word is &daIwante_c::BodyDormantEnter (pointer-to-member constant)
+ov066	0x0211ac58	data_ov066_0211ac58	sBodyPattern6ExecutePmf	ROM word is &daIwante_c::BodyPattern6Execute (pointer-to-member constant)
+ov066	0x0211ac60	data_ov066_0211ac60	sHandPattern5EnterPmf	ROM word is &daIwante_c::HandPattern5Enter (pointer-to-member constant)
+ov066	0x0211ac68	data_ov066_0211ac68	sBodyTalkExecutePmf	ROM word is &daIwante_c::BodyTalkExecute (pointer-to-member constant)
+ov066	0x0211ac70	data_ov066_0211ac70	sBodyPattern7ExecutePmf	ROM word is &daIwante_c::BodyPattern7Execute (pointer-to-member constant)
+ov066	0x0211ac78	data_ov066_0211ac78	sHandDefeatExecutePmf	ROM word is &daIwante_c::HandDefeatExecute (pointer-to-member constant)
+ov066	0x0211ac80	data_ov066_0211ac80	sHandWaitingEnterPmf	ROM word is &daIwante_c::HandWaitingEnter (pointer-to-member constant)
+ov066	0x0211ac88	data_ov066_0211ac88	sBodyPattern7EnterPmf	ROM word is &daIwante_c::BodyPattern7Enter (pointer-to-member constant)
+ov066	0x0211ac90	data_ov066_0211ac90	sHandPattern5ExecutePmf	ROM word is &daIwante_c::HandPattern5Execute (pointer-to-member constant)
+ov066	0x0211ac98	data_ov066_0211ac98	sHandPattern9EnterPmf	ROM word is &daIwante_c::HandPattern9Enter (pointer-to-member constant)
+ov066	0x0211aca0	data_ov066_0211aca0	sBodyPattern9ExecutePmf	ROM word is &daIwante_c::BodyPattern9Execute (pointer-to-member constant)
+ov066	0x0211aca8	data_ov066_0211aca8	sBodyPattern9EnterPmf	ROM word is &daIwante_c::BodyPattern9Enter (pointer-to-member constant)
+ov066	0x0211acb0	data_ov066_0211acb0	sBodyDecisionEnterPmf	ROM word is &daIwante_c::BodyDecisionEnter (pointer-to-member constant)
+ov066	0x0211acb8	data_ov066_0211acb8	sBodyPattern8EnterPmf	ROM word is &daIwante_c::BodyPattern8Enter (pointer-to-member constant)
+ov066	0x0211acc0	data_ov066_0211acc0	sHandPattern7ExecutePmf	ROM word is &daIwante_c::HandPattern7Execute (pointer-to-member constant)
+ov066	0x0211acc8	data_ov066_0211acc8	sBodyPattern6EnterPmf	ROM word is &daIwante_c::BodyPattern6Enter (pointer-to-member constant)
+ov066	0x0211acd0	data_ov066_0211acd0	sHandPattern7EnterPmf	ROM word is &daIwante_c::HandPattern7Enter (pointer-to-member constant)
+ov066	0x0211acd8	data_ov066_0211acd8	sBodyPattern5ExecutePmf	ROM word is &daIwante_c::BodyPattern5Execute (pointer-to-member constant)
+ov066	0x0211ace0	data_ov066_0211ace0	sBodyDecisionExecutePmf	ROM word is &daIwante_c::BodyDecisionExecute (pointer-to-member constant)
+ov066	0x0211ace8	data_ov066_0211ace8	sHandPattern6EnterPmf	ROM word is &daIwante_c::HandPattern6Enter (pointer-to-member constant)
+ov066	0x0211acf0	data_ov066_0211acf0	sBodyPattern4EnterPmf	ROM word is &daIwante_c::BodyPattern4Enter (pointer-to-member constant)
+ov066	0x0211acf8	data_ov066_0211acf8	sBodyPattern4ExecutePmf	ROM word is &daIwante_c::BodyPattern4Execute (pointer-to-member constant)
+ov066	0x0211ad00	data_ov066_0211ad00	sHandPattern6ExecutePmf	ROM word is &daIwante_c::HandPattern6Execute (pointer-to-member constant)
+ov066	0x0211ad08	data_ov066_0211ad08	sBodyPattern5EnterPmf	ROM word is &daIwante_c::BodyPattern5Enter (pointer-to-member constant)
+ov066	0x0211ad10	data_ov066_0211ad10	sBodyTalkEnterPmf	ROM word is &daIwante_c::BodyTalkEnter (pointer-to-member constant)
+ov066	0x0211b09c	data_ov066_0211b09c	sBodyDormantState	state record {BodyDormantEnter, BodyDormantExecute}
+ov066	0x0211b0ac	data_ov066_0211b0ac	sBodyTalkState	state record {BodyTalkEnter, BodyTalkExecute}
+ov066	0x0211b0cc	data_ov066_0211b0cc	sBodyDecisionState	state record {BodyDecisionEnter, BodyDecisionExecute}
+ov066	0x0211b0dc	data_ov066_0211b0dc	sBodyPattern4State	state record {BodyPattern4Enter, BodyPattern4Execute}
+ov066	0x0211afcc	data_ov066_0211afcc	sBodyPattern5State	state record {BodyPattern5Enter, BodyPattern5Execute}
+ov066	0x0211afdc	data_ov066_0211afdc	sBodyPattern6State	state record {BodyPattern6Enter, BodyPattern6Execute}
+ov066	0x0211affc	data_ov066_0211affc	sBodyPattern7State	state record {BodyPattern7Enter, BodyPattern7Execute}
+ov066	0x0211b00c	data_ov066_0211b00c	sBodyPattern8State	state record {BodyPattern8Enter, BodyPattern8Execute}
+ov066	0x0211b02c	data_ov066_0211b02c	sBodyPattern9State	state record {BodyPattern9Enter, BodyPattern9Execute}
+ov066	0x0211b03c	data_ov066_0211b03c	sBodyPatternRunningState	state record {BodyPatternRunningEnter, BodyPatternRunningExecute}
+ov066	0x0211b05c	data_ov066_0211b05c	sHandRiseState	state record {HandRiseEnter, HandRiseExecute}
+ov066	0x0211b06c	data_ov066_0211b06c	sHandWaitingState	state record {HandWaitingEnter, HandWaitingExecute}
+ov066	0x0211b08c	data_ov066_0211b08c	sHandPattern4State	state record {HandPattern4Enter, HandPattern4Execute}
+ov066	0x0211b0bc	data_ov066_0211b0bc	sHandPattern5State	state record {HandPattern5Enter, HandPattern5Execute}
+ov066	0x0211b0ec	data_ov066_0211b0ec	sHandPattern6State	state record {HandPattern6Enter, HandPattern6Execute}
+ov066	0x0211afec	data_ov066_0211afec	sHandPattern7State	state record {HandPattern7Enter, HandPattern7Execute}
+ov066	0x0211b01c	data_ov066_0211b01c	sHandPattern8State	state record {HandPattern8Enter, HandPattern8Execute}
+ov066	0x0211b04c	data_ov066_0211b04c	sHandPattern9State	state record {HandPattern9Enter, HandPattern9Execute}
+ov066	0x0211b07c	data_ov066_0211b07c	sHandDefeatState	state record {HandDefeatEnter, HandDefeatExecute}
+ov077	0x02127bc4	data_ov077_02127bc4	sJgmStates	state table: EnterHoverState, UpdateHoverState, EnterThrowState, UpdateThrowState, EnterYoshiMouthState, UpdateYoshiMouthState, EnterSpitState, UpdateSpitState, En
+ov073	0x02123330	data_ov073_02123330	sKingDonketuIntroTalkState	state record {EnterIntroTalk, UpdateIntroTalk}
+ov073	0x02123350	data_ov073_02123350	sIntroTalkEndState	state record {EnterIntroTalkEnd, UpdateIntroTalkEnd}
+ov073	0x02123360	data_ov073_02123360	sKingDonketuChaseState	state record {EnterChase, UpdateChase}
+ov073	0x02123390	data_ov073_02123390	sTurnToSpawnState	state record {EnterTurnToSpawn, UpdateTurnToSpawn}
+ov073	0x021233a0	data_ov073_021233a0	sHitReactionState	state record {EnterHitReaction, UpdateHitReaction}
+ov073	0x021233c0	data_ov073_021233c0	sKnockedOffEdgeState	state record {EnterKnockedOffEdge, UpdateKnockedOffEdge}
+ov073	0x021233d0	data_ov073_021233d0	sEdgeWobbleState	state record {EnterEdgeWobble, UpdateEdgeWobble}
+ov073	0x021233f0	data_ov073_021233f0	sDefeatFallState	state record {EnterDefeatFall, UpdateDefeatFall}
+ov073	0x02123400	data_ov073_02123400	sFirstWaypointHopState	state record {EnterFirstWaypointHop, UpdateFirstWaypointHop}
+ov073	0x02123320	data_ov073_02123320	sWaypointHopState	state record {EnterWaypointHop, UpdateWaypointHop}
+ov073	0x02123340	data_ov073_02123340	sLeapToSpawnState	state record {EnterLeapToSpawn, UpdateLeapToSpawn}
+ov073	0x02123380	data_ov073_02123380	sJumpEndState	state record {EnterJumpEnd, UpdateJumpEnd}
+ov073	0x021233b0	data_ov073_021233b0	sDefeatCutscene1State	state record {UpdateDefeatCutscene1}
+ov073	0x021233e0	data_ov073_021233e0	sDefeatCutscene2State	state record {EnterDefeatCutscene2, UpdateDefeatCutscene2}
+ov073	0x02123410	data_ov073_02123410	sDefeatCutscene3State	state record {EnterDefeatCutscene3, UpdateDefeatCutscene3}
+ov073	0x02123370	data_ov073_02123370	sDefeatState	state record {EnterDefeat, UpdateDefeat}
+ov085	0x0212fe88	data_ov085_0212fe88	sKinopioStates	state table: St_Idle_Init, St_Idle_Main, St_Talk_Init, St_Talk_Main
+ov060	0x0211b1d8	data_ov060_0211b1d8	sKiraiStates	state table: StateArmed, StateSwelling, StateExploding, StateSpent
+ov079	0x021282e0	data_ov079_021282e0	sKlrStates	state table: StateFly, StateShotDown
+ov060	0x0211b1ac	data_ov060_0211b1ac	sKpa3BgStates	state table: StateStart, StateCheck, StateFall
+ov060	0x0211a734	data_ov060_0211a734	sInitBouncePmf	ROM word is &daKpaFire_c::InitBounce (pointer-to-member constant)
+ov060	0x0211a73c	data_ov060_0211a73c	sInitFlightPmf	ROM word is &daKpaFire_c::InitFlight (pointer-to-member constant)
+ov060	0x0211a744	data_ov060_0211a744	sUpdateFallAndBurnPmf	ROM word is &daKpaFire_c::UpdateFallAndBurn (pointer-to-member constant)
+ov060	0x0211a74c	data_ov060_0211a74c	sInitNoCylinderPmf	ROM word is &daKpaFire_c::InitNoCylinder (pointer-to-member constant)
+ov060	0x0211a754	data_ov060_0211a754	sInitGrowPmf	ROM word is &daKpaFire_c::InitGrow (pointer-to-member constant)
+ov060	0x0211a75c	data_ov060_0211a75c	sInitNoCylinderPmf2	ROM word is &daKpaFire_c::InitNoCylinder (pointer-to-member constant)
+ov060	0x0211a764	data_ov060_0211a764	sUpdateBouncePmf	ROM word is &daKpaFire_c::UpdateBounce (pointer-to-member constant)
+ov060	0x0211a76c	data_ov060_0211a76c	sUpdateFlightPmf	ROM word is &daKpaFire_c::UpdateFlight (pointer-to-member constant)
+ov060	0x0211a774	data_ov060_0211a774	sUpdateSprayPmf	ROM word is &daKpaFire_c::UpdateSpray (pointer-to-member constant)
+ov060	0x0211a77c	data_ov060_0211a77c	sUpdateScatterPmf	ROM word is &daKpaFire_c::UpdateScatter (pointer-to-member constant)
+ov060	0x0211a784	data_ov060_0211a784	sUpdateFallAndBurnPmf2	ROM word is &daKpaFire_c::UpdateFallAndBurn (pointer-to-member constant)
+ov060	0x0211a78c	data_ov060_0211a78c	sUpdateGrowAndSplitPmf	ROM word is &daKpaFire_c::UpdateGrowAndSplit (pointer-to-member constant)
+ov060	0x0211a794	data_ov060_0211a794	sUpdateRideMouthPmf	ROM word is &daKpaFire_c::UpdateRideMouth (pointer-to-member constant)
+ov060	0x0211a79c	data_ov060_0211a79c	sInitTossUpPmf	ROM word is &daKpaFire_c::InitTossUp (pointer-to-member constant)
+ov060	0x0211a7a4	data_ov060_0211a7a4	sInitFallPmf	ROM word is &daKpaFire_c::InitFall (pointer-to-member constant)
+ov060	0x0211a7ac	data_ov060_0211a7ac	sInitSprayPmf	ROM word is &daKpaFire_c::InitSpray (pointer-to-member constant)
+ov084	0x02130d74	data_ov084_02130d74	sKrbStates	state table: ActWalk, ActAttackedMario, ActJump, ActTumble, ActPause
+ov070	0x021236ac	data_ov070_021236ac	sKrpaStates	state table: EnterIdle, ExecuteIdle, EnterSpit, ExecuteSpit, EnterEaten, ExecuteEaten, EnterKnockedAway, ExecuteKnockedAway
+ov055	0x02111b70	data_ov055_02111b70	sMirrorState	state record {EnterMirror, ExecuteMirror}
+ov090	0x0213454c	data_ov090_0213454c	sSwimState	state record {EnterSwim, ExecuteSwim}
+ov090	0x021344f4	data_ov090_021344f4	sWaterChaseState	state record {St_WaterChase_Init, St_WaterChase_Main}
+ov090	0x02134504	data_ov090_02134504	sWaterRestState	state record {St_WaterRest_Init, St_WaterRest_Main}
+ov090	0x02134514	data_ov090_02134514	sPatrolState	state record {St_Patrol_Init, St_Patrol_Main}
+ov090	0x021344e4	data_ov090_021344e4	sIdleState	state record {St_Idle_Init, St_Idle_Main}
+ov085	0x02130074	data_ov085_02130074	sStateIdleInitPmf	ROM word is &daMip_c::StateIdleInit (pointer-to-member constant)
+ov085	0x02130044	data_ov085_02130044	sStateIdleMainPmf	ROM word is &daMip_c::StateIdleMain (pointer-to-member constant)
+ov085	0x02130084	data_ov085_02130084	sStateStartleInitPmf	ROM word is &daMip_c::StateStartleInit (pointer-to-member constant)
+ov085	0x02130094	data_ov085_02130094	sStateStartleMainPmf	ROM word is &daMip_c::StateStartleMain (pointer-to-member constant)
+ov085	0x021300b4	data_ov085_021300b4	sStateFleeInitPmf	ROM word is &daMip_c::StateFleeInit (pointer-to-member constant)
+ov085	0x0213003c	data_ov085_0213003c	sStateFleeMainPmf	ROM word is &daMip_c::StateFleeMain (pointer-to-member constant)
+ov085	0x0213005c	data_ov085_0213005c	sStateRestInitPmf	ROM word is &daMip_c::StateRestInit (pointer-to-member constant)
+ov085	0x02130064	data_ov085_02130064	sStateRestMainPmf	ROM word is &daMip_c::StateRestMain (pointer-to-member constant)
+ov085	0x0213007c	data_ov085_0213007c	sStateCaughtInitPmf	ROM word is &daMip_c::StateCaughtInit (pointer-to-member constant)
+ov085	0x0213008c	data_ov085_0213008c	sStateCaughtMainPmf	ROM word is &daMip_c::StateCaughtMain (pointer-to-member constant)
+ov085	0x02130054	data_ov085_02130054	sStateReleasedInitPmf	ROM word is &daMip_c::StateReleasedInit (pointer-to-member constant)
+ov085	0x0213009c	data_ov085_0213009c	sStateReleasedMainPmf	ROM word is &daMip_c::StateReleasedMain (pointer-to-member constant)
+ov085	0x0213006c	data_ov085_0213006c	sMipStateTalkInitPmf	ROM word is &daMip_c::StateTalkInit (pointer-to-member constant)
+ov085	0x0213004c	data_ov085_0213004c	sMipStateTalkMainPmf	ROM word is &daMip_c::StateTalkMain (pointer-to-member constant)
+ov085	0x021300ac	data_ov085_021300ac	sStateSaveTalkInitPmf	ROM word is &daMip_c::StateSaveTalkInit (pointer-to-member constant)
+ov085	0x021300a4	data_ov085_021300a4	sStateSaveTalkMainPmf	ROM word is &daMip_c::StateSaveTalkMain (pointer-to-member constant)
+ov085	0x021306cc	data_ov085_021306cc	sMipIdleState	state record {StateIdleInit, StateIdleMain}
+ov085	0x0213066c	data_ov085_0213066c	sStartleState	state record {StateStartleInit, StateStartleMain}
+ov085	0x0213067c	data_ov085_0213067c	sFleeState	state record {StateFleeInit, StateFleeMain}
+ov085	0x0213069c	data_ov085_0213069c	sRestState	state record {StateRestInit, StateRestMain}
+ov085	0x021306ac	data_ov085_021306ac	sCaughtState	state record {StateCaughtInit, StateCaughtMain}
+ov085	0x021306bc	data_ov085_021306bc	sReleasedState	state record {StateReleasedInit, StateReleasedMain}
+ov085	0x021306dc	data_ov085_021306dc	sMipTalkState	state record {StateTalkInit, StateTalkMain}
+ov085	0x0213068c	data_ov085_0213068c	sSaveTalkState	state record {StateSaveTalkInit, StateSaveTalkMain}
+ov016	0x02114d8c	data_ov016_02114d8c	sDenWaitState	state record {StateDenWaitInit, StateDenWaitMain}
+ov016	0x02114d9c	data_ov016_02114d9c	sLungeState	state record {StateLungeInit, StateLungeMain}
+ov016	0x02114dac	data_ov016_02114dac	sSwimOutState	state record {StateSwimOutInit, StateSwimOutMain}
+ov016	0x02114dbc	data_ov016_02114dbc	sPathSwimState	state record {StatePathSwimInit, StatePathSwimMain}
+ov016	0x02114d7c	data_ov016_02114d7c	sRetreatState	state record {StateRetreatInit, StateRetreatMain}
+ov071	0x02122e74	data_ov071_02122e74	sWaitInitPmf	ROM word is &daObjCasket_c::St_Wait_Init (pointer-to-member constant)
+ov071	0x02122e7c	data_ov071_02122e7c	sStandUpMainPmf	ROM word is &daObjCasket_c::St_StandUp_Main (pointer-to-member constant)
+ov071	0x02122e84	data_ov071_02122e84	sStandUpInitPmf	ROM word is &daObjCasket_c::St_StandUp_Init (pointer-to-member constant)
+ov071	0x02122e8c	data_ov071_02122e8c	sWaitMainPmf	ROM word is &daObjCasket_c::St_Wait_Main (pointer-to-member constant)
+ov085	0x02130184	data_ov085_02130184	sStateLooseEnterPmf	ROM word is &daObj_Mip_Key_c::StateLooseEnter (pointer-to-member constant)
+ov085	0x0213018c	data_ov085_0213018c	sStateLoosePmf	ROM word is &daObj_Mip_Key_c::StateLoose (pointer-to-member constant)
+ov085	0x0213017c	data_ov085_0213017c	sStateCarriedEnterPmf	ROM word is &daObj_Mip_Key_c::StateCarriedEnter (pointer-to-member constant)
+ov085	0x02130174	data_ov085_02130174	sStateCarriedPmf	ROM word is &daObj_Mip_Key_c::StateCarried (pointer-to-member constant)
+ov085	0x0213055c	data_ov085_0213055c	sPeachStates	state table: State4, InitState3, InitState1, State3, State1, InitState4, InitState2, State2, State0, InitState0
+ov027	0x02113ce4	data_ov027_02113ce4	sPgDfdrStates	state table: InitStateTurn, StateTurn, InitStateWalk, StateWalk
+ov018	0x02113c4c	data_ov018_02113c4c	sPgMthrStates	state table: StateStandEnter, StateStandUpdate, StateTalkEnter, StateTalkUpdate, StateFollowEnter, StateFollowUpdate
+ov019	0x0211356c	data_ov019_0211356c	sPgRcerStates	state table: InitStateWaitForMario, StateWaitForMario, InitStateShowInitText, StateShowInitText, InitStatePrepareForRace, StatePrepareForRace, InitStateRace, State
+ov063	0x0211efbc	data_ov063_0211efbc	sPianoStates	state table: InitStateSearch, StateSearch, InitStateAttack, StateAttack
+ov084	0x02130e80	data_ov084_02130e80	sPknStates	state table: StateWait, StateSleep, StateBite, StateWake, StateDoze, StateDie, StateShrink, StateGone, StateRegrow
+ov077	0x02127ce8	data_ov077_02127ce8	sPopoiWanderState	state record {EnterWanderState, UpdateWanderState}
+ov077	0x02127cf8	data_ov077_02127cf8	sPopoiPauseState	state record {EnterPauseState, UpdatePauseState}
+ov077	0x02127d08	data_ov077_02127d08	sPopoiChaseState	state record {EnterChaseState, UpdateChaseState}
+ov077	0x02127cd8	data_ov077_02127cd8	sGrabState	state record {EnterGrabState, UpdateGrabState}
+ov070	0x021230e8	data_ov070_021230e8	sWanderInitPmf	ROM word is &daPropeller_Heyho_c::St_Wander_Init (pointer-to-member constant)
+ov070	0x021230c8	data_ov070_021230c8	sWanderMainPmf	ROM word is &daPropeller_Heyho_c::St_Wander_Main (pointer-to-member constant)
+ov070	0x021230d8	data_ov070_021230d8	sChaseInitPmf	ROM word is &daPropeller_Heyho_c::St_Chase_Init (pointer-to-member constant)
+ov070	0x021230f0	data_ov070_021230f0	sChaseMainPmf	ROM word is &daPropeller_Heyho_c::St_Chase_Main (pointer-to-member constant)
+ov070	0x021230c0	data_ov070_021230c0	sDiveInitPmf	ROM word is &daPropeller_Heyho_c::St_Dive_Init (pointer-to-member constant)
+ov070	0x02123118	data_ov070_02123118	sDiveMainPmf	ROM word is &daPropeller_Heyho_c::St_Dive_Main (pointer-to-member constant)
+ov070	0x02123108	data_ov070_02123108	sSettleInitPmf	ROM word is &daPropeller_Heyho_c::St_Settle_Init (pointer-to-member constant)
+ov070	0x021230d0	data_ov070_021230d0	sSettleMainPmf	ROM word is &daPropeller_Heyho_c::St_Settle_Main (pointer-to-member constant)
+ov070	0x02123110	data_ov070_02123110	sFireInitPmf	ROM word is &daPropeller_Heyho_c::St_Fire_Init (pointer-to-member constant)
+ov070	0x021230e0	data_ov070_021230e0	sFireMainPmf	ROM word is &daPropeller_Heyho_c::St_Fire_Main (pointer-to-member constant)
+ov070	0x021230f8	data_ov070_021230f8	sKnockedInitPmf	ROM word is &daPropeller_Heyho_c::St_Knocked_Init (pointer-to-member constant)
+ov070	0x02123100	data_ov070_02123100	sKnockedMainPmf	ROM word is &daPropeller_Heyho_c::St_Knocked_Main (pointer-to-member constant)
+ov070	0x0212359c	data_ov070_0212359c	sPropellerHeyhoWanderState	state record {St_Wander_Init, St_Wander_Main}
+ov070	0x021235ac	data_ov070_021235ac	sPropellerHeyhoChaseState	state record {St_Chase_Init, St_Chase_Main}
+ov070	0x021235cc	data_ov070_021235cc	sPropellerHeyhoDiveState	state record {St_Dive_Init, St_Dive_Main}
+ov070	0x021235dc	data_ov070_021235dc	sSettleState	state record {St_Settle_Init, St_Settle_Main}
+ov070	0x0212358c	data_ov070_0212358c	sFireState	state record {St_Fire_Init, St_Fire_Main}
+ov070	0x021235bc	data_ov070_021235bc	sKnockedState	state record {St_Knocked_Init, St_Knocked_Main}
+ov090	0x02134594	data_ov090_02134594	sPukupukuSwimState	state record {InitStateSwim, StateSwim}
+ov090	0x02134584	data_ov090_02134584	sPukupukuPauseState	state record {InitStatePause, StatePause}
+ov062	0x0211e0a4	data_ov062_0211e0a4	sRNkStates	state table: StateWaitBeforeRace, StateShowInitText, StateRace, StateDecelerate, StateStop, StateAfterRace
+ov084	0x02130dc4	data_ov084_02130dc4	sRedBombheiStates	state table: EnterIdle, UpdateIdle, EnterTalk, UpdateTalk, EnterCannonOpening, UpdateCannonOpening
+ov096	0x02137b48	data_ov096_02137b48	sSanboStates	state table: EnterStacked, UpdateStackedBody, EnterLeader, UpdateLeader, EnterKnockback, UpdateKnockback, EnterInMouth, UpdateInMouth, EnterStackedGrowing, UpdateS
+ov090	0x021343a0	data_ov090_021343a0	sInitStateSwimPmf	holds &daShark_c::InitStateSwim
+ov090	0x021343a8	data_ov090_021343a8	sStateSwimPmf	holds &daShark_c::StateSwim
+ov071	0x02122fa8	data_ov071_02122fa8	sSpdStates	state table: St_Wait_Init, St_Wait_Main, St_Drop_Init, St_Drop_Main, St_Walk_Init, St_Walk_Main, St_Leap_Init, St_Leap_Main, St_Recoil_Init, St_Recoil_Main, St_Ret
+ov002	0x021109d8	data_ov002_021109d8	sPowerStarStates	state table: StateLaunch, StateRise, StateFlyToMarker, StateLand, StateIdle, StateCollectBegin, StateCollectHold, StateCollectTalk, StateBounce, StateWaitMarker, S
+ov063	0x0211ef38	data_ov063_0211ef38	sTrsTrapStates	state table: UpdateStaircase, UpdateTiltingTrap, UpdateBookshelf, UpdateMerryGoRound
+ov095	0x02137910	data_ov095_02137910	sUdliftStates	state table: StateWait, StateMoveUp, StateMoveDown, StateStop, StateStopAtBottom
+ov014	0x021146e0	data_ov014_021146e0	sStateWaitInitPmf	ROM word is &daWanwan_c::StateWaitInit (pointer-to-member constant)
+ov014	0x021146b8	data_ov014_021146b8	sStateWaitMainPmf	ROM word is &daWanwan_c::StateWaitMain (pointer-to-member constant)
+ov014	0x021146f0	data_ov014_021146f0	sStateWalkInitPmf	ROM word is &daWanwan_c::StateWalkInit (pointer-to-member constant)
+ov014	0x021146c0	data_ov014_021146c0	sStateWalkMainPmf	ROM word is &daWanwan_c::StateWalkMain (pointer-to-member constant)
+ov014	0x021146a8	data_ov014_021146a8	sStateAttackInitPmf	ROM word is &daWanwan_c::StateAttackInit (pointer-to-member constant)
+ov014	0x021146a0	data_ov014_021146a0	sStateAttackMainPmf	ROM word is &daWanwan_c::StateAttackMain (pointer-to-member constant)
+ov014	0x021146f8	data_ov014_021146f8	sStateEscapeDemoInitPmf	ROM word is &daWanwan_c::StateEscapeDemoInit (pointer-to-member constant)
+ov014	0x021146b0	data_ov014_021146b0	sStateEscapeDemoMainPmf	ROM word is &daWanwan_c::StateEscapeDemoMain (pointer-to-member constant)
+ov014	0x021146d8	data_ov014_021146d8	sStateBombDamageInitPmf	ROM word is &daWanwan_c::StateBombDamageInit (pointer-to-member constant)
+ov014	0x021146c8	data_ov014_021146c8	sStateBombDamageMainPmf	ROM word is &daWanwan_c::StateBombDamageMain (pointer-to-member constant)
+ov014	0x021146e8	data_ov014_021146e8	sStateGiantDamageInitPmf	ROM word is &daWanwan_c::StateGiantDamageInit (pointer-to-member constant)
+ov014	0x021146d0	data_ov014_021146d0	sStateGiantDamageMainPmf	ROM word is &daWanwan_c::StateGiantDamageMain (pointer-to-member constant)
+ov064	0x0211c954	data_ov064_0211c954	sActiveState	state record {InitStateActive, StateActive}
+ov064	0x0211c944	data_ov064_0211c944	sPassedState	state record {InitStatePassed, StatePassed}
+ov002	0x02110a5c	data_ov002_02110a5c	sYeggStates	state table: EnterFollowPlayer, ExecuteFollowPlayer, EnterSeek, ExecuteSeek, EnterWobble, ExecuteWobble, EnterDrop, ExecuteDrop
+ov065	0x0211d670	data_ov065_0211d670	sYureiMuchoIdleState	state record {EnterIdle, UpdateIdle}
+ov065	0x0211d680	data_ov065_0211d680	sYureiMuchoChaseState	state record {EnterChase, UpdateChase}
+ov065	0x0211d650	data_ov065_0211d650	sShootState	state record {EnterShoot, UpdateShoot}
+ov065	0x0211d660	data_ov065_0211d660	sBumpedState	state record {EnterBumped, UpdateBumped}
+ov072	0x02120e50	_ZN9daPgBby_c19func_ov072_02120e50Ev	_ZN9daPgBby_c19CheckCarrierContactEv	a touching player that is eating it -> state 4; one that grabs it -> state 2
+ov100	0x02143370	_ZN11daWanwan2_c19func_ov100_02143370Ev	_ZN11daWanwan2_c15ProbeFloorBelowEv	line from 10 units above to 184 units below the chomp; 1 on a hit
+ov100	0x0214344c	_ZN11daWanwan2_c19func_ov100_0214344cEv	_ZN11daWanwan2_c17CheckChompContactEv	explosion, mega or egg hits halt it at scale 2.0; a player it touches is hurt
+ov100	0x02143b68	_ZN11daWanwan2_c19func_ov100_02143b68Ev	_ZN11daWanwan2_c25UpdateBodyAndLinkMatricesEv	body and link model matrices and drop shadows
+ov002	0x020e7eb4	_ZN8daStar_c19func_ov002_020e7eb4Ev	_ZN8daStar_c20EmptyCollectTalkStepEv	STATE_COLLECT_TALK calls it while the pose animation runs; empty
+ov002	0x020e8244	_ZN8daStar_c19func_ov002_020e8244Ev	_ZN8daStar_c17ComputeStarCenterEv	the star's centre from its first bone, cached in mCenter
+ov002	0x020e9630	_ZN8daStar_c19func_ov002_020e9630Ev	_ZN8daStar_c18IsCollectTalkLevelEv	levels 0xf-0x14 and 0x1d, where a collected Power Star starts a talk
+ov002	0x020ec654	_ZN8daYegg_c19func_ov002_020ec654Ev	_ZN8daYegg_c18IsEvenParamVariantEv	nonzero when mParamHigh & 3 is 0 or 2 (cuboid shadow variant)
+ov002	0x020ed63c	_ZN8daYegg_c19func_ov002_020ed63cEi	_ZN8daYegg_c15ChangeYeggStateEi	sets mState and runs that state's enter handler
+ov002	0x020edca4	_ZN8daYegg_c19func_ov002_020edca4Ev	_ZN8daYegg_c14BurstAndPayOutEv	pays out, spawns the silver star if any, particles, destroys the egg
+ov002	0x020aefa4	_ZN7da1up_c19func_ov002_020aefa4Ev	_ZN7da1up_c17OpenToYoshiTongueEv	sets CC_VULN_YOSHI_TONGUE on the mushroom's collision
+ov002	0x020b18f0	_Z19func_ov002_020b18f0Pc	_Z20SpawnHundredCoinStarPc	spawns the 100-coin STAR above the player once his coins reach 100
+ov026	0x02112324	_ZN17daWater_Suikomi_c19func_ov026_02112324Ev	_ZN17daWater_Suikomi_c16EmptySuikomiStepEv	empty in the ROM; Behavior calls it
+ov055	0x02111264	_ZN9daLuigi_c19func_ov055_02111264Ev	_ZN9daLuigi_c17RequestAppearFadeEv	sets the fade request and plays the appear sound
+ov002	0x0210c010	data_ov002_0210c010	sPlaySmallSecretSoundStarter	{&Sound::PlaySmallSecretSound, 0}, starter for param 1
+ov002	0x0210c040	data_ov002_0210c040	sPlaySecretSoundStarter	{&Sound::PlaySecretSound, 0}, starter for param 0
+ov002	0x0211110c	data_ov002_0211110c	sSoundObjStartersByParam	Behavior runs entry param1 each frame
+ov063	0x021169c4	_ZN11daTBasket_c19func_ov063_021169c4Ev	_ZN11daTBasket_c18UpdateBasketShadowEv	model matrix at mPos and the basket's drop shadow
+ov063	0x0211a960	_ZN7daTrs_c19func_ov063_0211a960Ev	_ZN7daTrs_c18EmptyOscillateStepEv	empty; Oscillate and the Boo updates call it
+ov063	0x0211cae8	_ZN11daTrsTrap_c19func_ov063_0211cae8Ei	_ZN11daTrsTrap_c12OnBookSwitchEi	ORs the book's bit into mBookFlags, then the right or wrong chime
+ov064	0x0211616c	_ZN7daOts_c19func_ov064_0211616cEv	_ZN7daOts_c15UpdateDeathSinkEv	death tick: sinks 5 units a frame with two particles, destroyed after 30 frames
+ov064	0x0211987c	_ZN18daWater_Hakidasi_c19func_ov064_0211987cEv	_ZN18daWater_Hakidasi_c17EmptyHakidasiStepEv	empty in the ROM; Behavior calls it
+ov070	0x0211f0a4	_ZN19daPropeller_Heyho_c19func_ov070_0211f0a4Ev	_ZN19daPropeller_Heyho_c15DefeatIntoCoinsEv	poof, mExtraCoinCount + 1 coins, killed and recorded in the death table
+ov092	0x02131578	_ZN8daOnms_c19func_ov092_02131578Ev	_ZN8daOnms_c13StateSitStillEv	state 1: sits still, takes the next move after 20 frames, watches for a hit
+ov092	0x02131a88	_ZN8daOnms_c19func_ov092_02131a88Ev	_ZN8daOnms_c19SyncColliderToModelEv	copies the model matrix to the collider with mPos as translation
+ov098	0x0213b6e0	_ZN7daWbm_c19func_ov098_0213b6e0Ev	_ZN7daWbm_c13CheckBurstHitEv	a touched player is hurt and the bomb bursts; 1 when it burst
+ov074	0x0212290c	data_ov074_0212290c	sQuakeBySize	Behavior: footstep quake strength for mSizeIndex
+ov074	0x0212291c	data_ov074_0212291c	sWalkAnimDivisorBySize	CalcWalkAnimSpeed: divisor base for mSizeIndex
+ov074	0x02122dfc	data_ov074_02122dfc	sMaxWalkSpeedBySize	UpdateMaxWalkSpeed: mMaxWalkSpeed = mDirection * entry mSizeIndex
+ov074	0x02122e04	data_ov074_02122e04	sMaterialFrames	EnterDefeat/AdvanceMaterialChanger material animation frames
+ov074	0x02122e24	data_ov074_02122e24	sCylinderBones	UpdateCylindersAndFootsteps: the three bones the cylinders follow
+ov074	0x02122e4c	data_ov074_02122e4c	sScaleBySize	model scales 3.0, 2.33, 1.67, 1.0
+ov074	0x02122f34	data_ov074_02122f34	sKuriKingAnims	PlayAnim/IsAnimPlaying entries
+ov074	0x021230f8	data_ov074_021230f8	sKuriKingStateTable	ChangeState/UpdateState: the nine {enter, update} rows
+ov063	0x0211e26c	data_ov063_0211e26c	sStaircaseSettleOffsets	SettleStaircase adds entry frame to mPos.y
+ov063	0x0211e270	data_ov063_0211e270	sStaircaseStepLimits	UpdateStaircase: limit for mStepIndex
+ov063	0x0211e27c	data_ov063_0211e27c	sTrapModelFiles	model file of trap kind mIndex
+ov063	0x0211e28c	data_ov063_0211e28c	sTrapCollisionFiles	collision file of trap kind mIndex
+ov063	0x0211e9e8	data_ov063_0211e9e8	sTrapClpsBlocks	InitResources: CLPS block for trap kind m
+ov081	0x02128998	data_ov081_02128998	sCylinderOffset	CheckAttacks: collision cylinder offset from the snowman
+ov081	0x021289a4	data_ov081_021289a4	sTurnParams	RotateTowardPlayer: ApproachAngle divisor, band and max step per mode
+ov094	0x02136b40	data_ov094_02136b40	sDormantState	state record {EnterDormant, UpdateDormant}
+ov094	0x02136b50	data_ov094_02136b50	sOwlTalkState	state record {EnterTalk, UpdateTalk}
+ov094	0x02136b60	data_ov094_02136b60	sOwlHoverState	state record {EnterHover, UpdateHover}
+ov094	0x02136b70	data_ov094_02136b70	sCarryingState	state record {EnterCarrying, UpdateCarrying}
+ov094	0x02136b30	data_ov094_02136b30	sOwlReturnState	state record {EnterReturn, UpdateReturn}
+ov081	0x02128e54	data_ov081_02128e54	sSnowmanWalkState	state record {StateWalkEnter, StateWalkExecute}
+ov081	0x02128e74	data_ov081_02128e74	sHopState	state record {StateHopEnter, StateHopExecute}
+ov081	0x02128e84	data_ov081_02128e84	sHideUnhideState	state record {StateHideUnhideEnter, StateHideUnhideExecute}
+ov081	0x02128ea4	data_ov081_02128ea4	sRiseFromGroundState	state record {StateRiseFromGroundEnter, StateRiseFromGroundExecute}
+ov081	0x02128e14	data_ov081_02128e14	sRotateState	state record {StateRotateEnter, StateRotateExecute}
+ov081	0x02128e34	data_ov081_02128e34	sSpawnSnowballState	state record {StateSpawnSnowballEnter, StateSpawnSnowballExecute}
+ov081	0x02128e44	data_ov081_02128e44	sThrowSnowballState	state record {StateThrowSnowballEnter, StateThrowSnowballExecute}
+ov081	0x02128e64	data_ov081_02128e64	sBurrowState	state record {StateBurrowEnter, StateBurrowExecute}
+ov081	0x02128e94	data_ov081_02128e94	sDeathState	state record {StateDeathEnter, StateDeathExecute}
+ov081	0x02128e24	data_ov081_02128e24	sMeltState	state record {StateMeltEnter, StateMeltExecute}
+ov063	0x0211e1c0	data_ov063_0211e1c0	sKeyBooTurnSpeedByHitPoints	UpdateKeyBooAttack: turn step toward the player for mHitPoints - 1
+ov063	0x0211e1c8	data_ov063_0211e1c8	sKeyBooTalkMessages	UpdateKeyBooTalk: message id per character (talk player param1)
+ov063	0x0211e1d0	data_ov063_0211e1d0	sBigBooClsnScaleByVariant	UpdateBigBooInactive: mClsnScale for variants 0xc..0xe
+ov063	0x0211e1dc	data_ov063_0211e1dc	sKeyBooIntroMessages	UpdateKeyBooIntro: message id per character
+ov063	0x0211e1e4	data_ov063_0211e1e4	sKeyBooIntroMessagesAlt	UpdateKeyBooIntro: message ids used when the flag is set
+ov063	0x0211e1ec	data_ov063_0211e1ec	sHurtDamageByVariant	InitResources: mHurtDamage for mVariant
+ov063	0x0211e22c	data_ov063_0211e22c	sDeathModeByVariant	InitResources: mDeathMode for mVariant
+ov080	0x0212766c	data_ov080_0212766c	sChoropuAnimFiles	the four animation handles InitResources loads
+ov079	0x021275dc	data_ov079_021275dc	sWalkSpeedByKind	UpdateWalking: mHorzSpeed for Whomp (0) or Whomp King (1)
+ov079	0x021275e4	data_ov079_021275e4	sFallSpeedByKind	UpdateFallingOnFace: mSpeed.y by mIsKing
+ov079	0x02127bf0	data_ov079_02127bf0	sBtnCollisionFiles	InitResources: collision file per kind
+ov079	0x02127cfc	data_ov079_02127cfc	sTipLiftCurve	UpdateGettingUp: mTipLift by phase
+ov066	0x0211abe0	data_ov066_0211abe0	sHandsAlive	bit per hand still alive; 0 means the fight is won
+ov066	0x0211abe4	data_ov066_0211abe4	sSpecialPatternThreshold	pattern 8/9 once mPickCount exceeds this + 3
+ov066	0x0211ad18	data_ov066_0211ad18	sHandHitVolumeOffset	offset of a hand's hit volume from its position
+ov066	0x0211ae00	data_ov066_0211ae00	sPattern8Hands	bit per hand that has entered pattern 8
+ov066	0x0211ae04	data_ov066_0211ae04	sFightPhase	the fight phase (PHASE_* / PATTERN_*)
+ov066	0x0211ae08	data_ov066_0211ae08	sCompletionCount	frames in the trigger area, then hands finished with the pattern
+ov066	0x0211ae0c	data_ov066_0211ae0c	sHandsReady	handshake: bit per ready hand, then the picked hand's part number
+ov066	0x0211ae10	data_ov066_0211ae10	sPickedHandToggle	alternates the picked hand between turns of patterns 5..7
+ov092	0x02132294	data_ov092_02132294	sMoveSequences	InitResources: mMoveSeq for mMoveKind
+ov070	0x0212365c	data_ov070_0212365c	sBrqCylinderOffset	InitResources: collision cylinder offset (40 units down)
+ov070	0x021222e0	data_ov070_021222e0	sBrqAnimFiles	animation handles loaded and released in a loop
+ov100	0x02148914	data_ov100_02148914	sOpenCloseNearEndState	state record {St_OpenClose_InitNearEnd, St_OpenClose_Main}
+ov100	0x021480d0	data_ov100_021480d0	sKeyModelCharacters	character for mKeyModelIdx - 1
+ov084	0x021302ec	data_ov084_021302ec	sPoseBones	UpdatePose adds the rotY of these bones
+ov084	0x021302f4	data_ov084_021302f4	sPknAnimFiles	the six animation handles InitResources loads
+ov084	0x0213030c	data_ov084_0213030c	sDieSlideCurve	StateDie: forward slide per frame along mAngle.y
+ov084	0x02130334	data_ov084_02130334	sDieRiseCurve	StateDie: mPos.y change per frame
+ov065	0x0211c078	data_ov065_0211c078	sPlatformBones	UpdatePlatformMatrices: the bones the platforms follow
+ov065	0x0211c080	data_ov065_0211c080	sDossyAnimFiles	animation handles loaded and released in a loop
+ov065	0x0211c08c	data_ov065_0211c08c	sDossyCollisionFiles	collision handles loaded and released in a loop
+ov065	0x0211d7fc	data_ov065_0211d7fc	sDossyStates	Behavior runs entry mState
+ov102	0x0214d70c	data_ov102_0214d70c	sShlModelFiles	model handle for mModelIndex
+ov062	0x0211ced8	data_ov062_0211ced8	sNknkModelFiles	model handle for mModelIndex
+ov062	0x0211cee8	data_ov062_0211cee8	sNknkAnimFiles	animation handles loaded and released in a loop
+ov062	0x0211cf0c	data_ov062_0211cf0c	sNknkAnimFlags	SetAnimByIndex: SetAnim flags for animation idx
+ov060	0x0211934c	data_ov060_0211934c	sTerminalVelocityBySubVariant	InitFlight: mTerminalVelocity for mSubVariant
+ov060	0x02119358	data_ov060_02119358	sFlightParticleBySubVariant	UpdateFlight: particle kept for mSubVariant
+ov060	0x0211af74	data_ov060_0211af74	sInitByVariant	InitResources runs entry mVariant
+ov060	0x0211afb4	data_ov060_0211afb4	sUpdateByVariant	Behavior runs entry mVariant
+ov060	0x02119264	data_ov060_02119264	sHealthByVariant	InitFightState: mHealth for mVariantID
+ov060	0x02119268	data_ov060_02119268	sStateKeepsOnStage	FreeUpdate: states whose byte is 1 are kept on the ground they left
+ov060	0x0211a4e0	data_ov060_0211a4e0	sIntroTalkMessages	RunIntroTalk: message for mVariantID
+ov090	0x02134524	data_ov090_02134524	gMantaModelFile	ov0 file 0x39d is data/enemy/manta/manta.bmd
+ov090	0x0213452c	data_ov090_0213452c	gMantaSwimAnimationFile	ov0 file 0x39e is data/enemy/manta/manta_swim.bca
+ov090	0x02134200	data_ov090_02134200	sMantaHurtOffset	HurtTouchingPlayer: collision offset from the manta
+ov092	0x02132568	data_ov092_02132568	sOnmsStates	Behavior runs entry mState
+ov084	0x021302c4	data_ov084_021302c4	sDeathBurstHeights	SpawnDeathBurst: burst height per frame, scaled by mScale
+ov084	0x0213029c	data_ov084_0213029c	sDeathBurstReach	SpawnDeathBurst: burst reach per frame
+ov019	0x0211277c	data_ov019_0211277c	sPgRcerModelFiles	model handles loaded and released in a loop
+ov019	0x02112788	data_ov019_02112788	sPgRcerAnimFiles	animation handles loaded and released in a loop
+ov019	0x021134e8	data_ov019_021134e8	sRaceGoalPos	StateRace: the penguin finishes within 25 units of it
+ov019	0x0211353c	data_ov019_0211353c	sRaceTalkPos	StateRace: talk is offered within 40 units of it
+ov060	0x02119514	data_ov060_02119514	sKpa3BgModelFiles	model handle for mVariant
+ov060	0x0211953c	data_ov060_0211953c	sKpa3BgCollisionFiles	collision handle for mVariant
+ov060	0x02119564	data_ov060_02119564	sFallPieceRows	StateFall: angle and x of each falling row
+ov060	0x0211a980	data_ov060_0211a980	sKpa3BgClpsBlocks	InitResources: CLPS block for mVariant
+ov098	0x0213bf60	data_ov098_0213bf60	sWbmCarryOffsets	carry offsets per character
+ov098	0x0213bf90	data_ov098_0213bf90	sBurstFragmentAngles	Burst: mPrevAngle.y of fragment i
+ov098	0x0213c930	data_ov098_0213c930	sWbmStates	Behavior runs entry mState
+ov016	0x02114908	data_ov016_02114908	sMorayRenderSteps	Render walks these steps
+ov016	0x02114d4c	data_ov016_02114d4c	sMorayCylinderOffset	InitResources: first cylinder offset
+ov077	0x02127230	data_ov077_02127230	sJgmTexSeqFiles	texture sequence handles loaded and released in a loop
+ov077	0x02127238	data_ov077_02127238	sJgmAnimFiles	animation handles loaded and released in a loop
+ov077	0x02127b88	data_ov077_02127b88	sJgmCylinderOffset	collision cylinder offset (InitResources, UpdateHoverState)
+ov078	0x0212711c	data_ov078_0212711c	sHeldPlayerCarryOffsets	AttachHeldPlayer: UpdateCarry offset, second for param1 2
+ov078	0x02126e00	data_ov078_02126e00	sCollisionSphereOffset	both collision spheres' offset from the king (InitResources, Behavior)
+ov070	0x021234c4	data_ov070_021234c4	sKrpaIdleAnimation	BCA template EnterIdle sets (100 frames)
+ov070	0x021234dc	data_ov070_021234dc	sKrpaSpitAnimation	BCA template EnterSpit sets (70 frames)
+ov070	0x021222e8	data_ov070_021222e8	sKrpaSpitScaleCurve	EnterSpit: mFrameController frames copied into mScale
+ov070	0x02122404	data_ov070_02122404	sKrpaIdleScaleCurve	EnterIdle: mFrameController frames copied into mScale
+ov070	0x02122594	data_ov070_02122594	sKrpaIdleRotationKeys	idle BCA rotation keys
+ov070	0x02122598	data_ov070_02122598	sKrpaSpitTranslationKeys	spit BCA translation keys
+ov070	0x0212259c	data_ov070_0212259c	sKrpaIdleBoneTracks	idle BCA per-bone tracks
+ov070	0x021225e4	data_ov070_021225e4	sKrpaSpitBoneTracks	spit BCA per-bone tracks
+ov070	0x0212262c	data_ov070_0212262c	sKrpaSpitRotationKeys	spit BCA rotation keys
+ov070	0x021226bc	data_ov070_021226bc	sKrpaScaleTranslationKeys	shared scale/translation pool both BCA templates index
+ov080	0x0212771c	data_ov080_0212771c	sGateTexCoordMatrix	DrawRippleEnvMapped: G3_LoadTexMtxEnv matrix
+ov080	0x0212775c	data_ov080_0212775c	sPictureModelFiles	LoadTexture: picture id to model-file handle
+ov080	0x021277a8	data_ov080_021277a8	sWaveParamsByShape	BeginWave: wave row per picture shape
+ov080	0x02127848	data_ov080_02127848	sWaveParamsByShapeRest	continuation of sWaveParamsByShape (indexes 7..12)
+ov080	0x02128688	data_ov080_02128688	sPictureTextureRecords	LoadTexture: per-picture texture record
+ov080	0x0212869c	data_ov080_0212869c	sPictureTextureLoaded	LoadTexture: per-picture loaded flag, same stride
+ov070	0x02122244	data_ov070_02122244	sBrqElecTexScaleKeys	texture-SRT scale keys of the BTA template
+ov070	0x02122248	data_ov070_02122248	sBrqElecTexTranslationKeys	texture-SRT translation keys of the BTA template
+ov070	0x0212224c	data_ov070_0212224c	sBrqElecTexMaterials	material record of the BTA template
+ov070	0x02122268	data_ov070_02122268	sBrqElecTexRotationKeys	texture-SRT rotation keys (60 frames)
+ov070	0x021231e4	data_ov070_021231e4	sBrqElecTexMaterialName	"mat_bilikyu2"
+ov070	0x021231f4	data_ov070_021231f4	sBrqElecTexAnimation	BTA template InitResources prepares on the elec model
+ov077	0x02127a5c	data_ov077_02127a5c	sPopoiSensorOffset	InitResources: mdCcAcPos_c offset
+ov077	0x02127d18	data_ov077_02127d18	sPopoiTurnAwayState	TurnAway state record ChangeState takes
+ov091	0x021356d0	data_ov091_021356d0	sHyuhyuWaitState	{StateWaitInit, StateWaitMain}
+ov091	0x021356b0	data_ov091_021356b0	sHyuhyuBlowState	{StateBlowInit, StateBlowMain}
+ov091	0x021356c0	data_ov091_021356c0	sHyuhyuGustFlyState	{StateGustFlyInit, StateGustFlyMain}
+ov002	0x02100320	data_ov002_02100320	sTrailHeightByVariant	UpdateVisuals: pos.y lift per mVariant
+ov002	0x02100334	data_ov002_02100334	sTrailParticleByVariant	UpdateVisuals: NewCleanParticle id per mVariant
+ov002	0x02100348	data_ov002_02100348	sSparkParticleByVariant	UpdateVisuals: Particle::System::New id per mVariant
+ov084	0x02130174	data_ov084_02130174	sKuriboTumbleMaterialKeys	BMA keys of sKuriboTumbleMaterialAnimation
+ov084	0x02130178	data_ov084_02130178	sKuriboEatenMaterialKeys	BMA keys of sKuriboEatenMaterialAnimation
+ov084	0x0213018c	data_ov084_0213018c	sKuriboEatenMaterialRecord	BMA material record
+ov084	0x021301c8	data_ov084_021301c8	sKuriboTumbleMaterialRecord	BMA material record
+ov084	0x02130880	data_ov084_02130880	sKuriboMaterialName	"kuribo_all"
+ov084	0x0213088c	data_ov084_0213088c	sKuriboEatenMaterialAnimation	UpdateYoshiEatAndHit: set when the cap is eaten off
+ov084	0x0213089c	data_ov084_0213089c	sKuriboTumbleMaterialAnimation	ActTumble and KuriKing InitVanishResources
+ov063	0x0211e9f8	data_ov063_0211e9f8	sBookSwitchSpawnOffsets	InitResources: x/y pairs of the three book switches
+ov063	0x0211ebf8	data_ov063_0211ebf8	sThTrapClpsBlock	sTrapClpsBlocks[1], th_trap
+ov063	0x0211ec18	data_ov063_0211ec18	sThMeryGoClpsBlock	sTrapClpsBlocks[3], th_mery_go
+ov063	0x0211ec58	data_ov063_0211ec58	sThKaidanClpsBlock	sTrapClpsBlocks[0], th_kaidan
+ov063	0x0211ec78	data_ov063_0211ec78	sThHondanaClpsBlock	sTrapClpsBlocks[2], th_hondana
+ov092	0x02132220	data_ov092_02132220	sOnimasuClpsBlock	CLPS block handed to SetFile
+ov092	0x0213246c	data_ov092_0213246c	sMoveSequence0	sMoveSequences[0]
+ov092	0x02132350	data_ov092_02132350	sMoveSequence1	sMoveSequences[1]
+ov092	0x021323dc	data_ov092_021323dc	sMoveSequence2	sMoveSequences[2]
+ov074	0x02122e5c	data_ov074_02122e5c	sKurikingTexSrtAnimations	InitResources prepares all seven on the king's model
+ov079	0x021275ec	data_ov079_021275ec	sBattanAnimationFiles	plain Whomp animation handles
+ov079	0x02127600	data_ov079_02127600	sBattanKingAnimationFiles	Whomp King animation handles
+ov079	0x02127ba0	data_ov079_02127ba0	sBattanClpsBlock	moving-mesh CLPS block
+ov073	0x021231bc	data_ov073_021231bc	sEwbIceModelColumn	model column of the 0xc-byte per-variant rows
+ov073	0x021231c0	data_ov073_021231c0	sEwbIceCollisionColumn	KCL column of the per-variant rows
+ov073	0x021231c4	data_ov073_021231c4	sEwbIceClpsColumn	CLPS column of the per-variant rows
+ov002	0x021000a0	data_ov002_021000a0	sEggModelFiles	the two egg models
+ov002	0x021000a8	data_ov002_021000a8	sEggWobbleDirections	ExecuteWobble: (x, z) angle pairs
+ov026	0x02113f4c	data_ov026_02113f4c	sSuikomiColliderOffset	InitResources: mdCcAcPos_c offset
+ov026	0x02113f58	data_ov026_02113f58	sSuikomiState	InitResources SetState
+ov095	0x02136f68	data_ov095_02136f68	sUdliftModelFiles	per-variant model handles
+ov095	0x02136f74	data_ov095_02136f74	sUdliftCollisionFiles	per-variant KCL handles
+ov002	0x0210abb8	data_ov002_0210abb8	sTreeModelFileIds	per-variant tree model file ids
+ov002	0x02110a48	data_ov002_02110a48	sTreeListByVariant	per-variant TreeNode list heads
+ov100	0x02148390	data_ov100_02148390	sStarGateInfos	gate rows indexed by param1 >> 16
+ov100	0x02148948	data_ov100_02148948	sStarGateLocalSpeed	St_OpenClose_Main: x gets mHorzSpeed, rotated into mSpeed
+ov063	0x0211ecb8	data_ov063_0211ecb8	sPianoClpsBlock	InitResources SetFile CLPS block
+ov027	0x02112ca4	data_ov027_02112ca4	sPgDfdrAnimationFiles	the three animation handles
+ov027	0x02113a1c	data_ov027_02113a1c	sPgDfdrPatrolSteps	patrol steps (distance, speed, headings)
+ov030	0x02115ddc	data_ov030_02115ddc	sMkyCarryOffsets	UpdateCarry offset by slide and param1
+ov030	0x02115e0c	data_ov030_02115e0c	sMkyStates	ChangeState table
+ov085	0x021305ac	data_ov085_021305ac	sGlowingRabbitsFound	initialised from SaveData::NumGlowingRabbitsFound
+ov085	0x021306ec	data_ov085_021306ec	sMipCarryOffsets	UpdateCarry offset by slide and param1
+ov034	0x02113828	data_ov034_02113828	sSegmentParticleIds	Behavior: particle id per part
+ov081	0x021280d8	data_ov081_021280d8	sGamaguchiAnimationFiles	the four animation handles
+ov081	0x02128ef8	data_ov081_02128ef8	sGmchDrawPivot	UpdateDrawMatrices translation
+ov060	0x0211ab20	data_ov060_0211ab20	sShockwaveBandScales	Behavior: reach multipliers of the two shock bands
+ov100	0x021473a4	data_ov100_021473a4	sFishModelFiles	per-model-index handles
+ov100	0x021473b0	data_ov100_021473b0	sFishSwimAnimationFiles	per-model-index swim animations
+ov091	0x02135100	data_ov091_02135100	sDosuneClpsBlock	CLPS of the file table
+ov091	0x02135138	data_ov091_02135138	sDosuneFileTable	daDsnBase_c file table
+ov065	0x0211cec4	data_ov065_0211cec4	sDorriePlatformClpsBlocks	the seven CLPS blocks
+ov065	0x0211cd68	data_ov065_0211cd68	sDorriePlatformClps	CLPS block per platform
+ov085	0x02130840	data_ov085_02130840	sJugemHomePos	StateApproachInit: mPos
+ov085	0x0213084c	data_ov085_0213084c	sJugemApproachTarget	StateApproachMain target
+ov102	0x0214e514	data_ov102_0214e514	sThrowHorzSpeeds	BeginThrown: horizontal speed by carrier param1
+ov102	0x0214e524	data_ov102_0214e524	sThrowVertSpeeds	BeginThrown: vertical speed by carrier param1
+ov032	0x021137cc	data_ov032_021137cc	sBakubakuBodyOffset	body cylinder offset
+ov032	0x021137d8	data_ov032_021137d8	sBakubakuHeadOffset	head cylinder offset
+ov002	0x020ff040	data_ov002_020ff040	sCollisionEnabledByType	0 disables the cylinder
+ov002	0x020ff050	data_ov002_020ff050	sClipTestByType	0 clears the clip-test flag
+ov064	0x0211c934	data_ov064_0211c934	sHakidasiState	InitResources SetState
+ov081	0x02128eb4	data_ov081_02128eb4	sSnowballState	InitResources SetState
+ov027	0x02113d10	data_ov027_02113d10	sSnowmanBreathOrigin	breath particle spawn point
+ov019	0x021135d8	data_ov019_021135d8	sSldMngPos	InitResources: mPos
+ov090	0x021345cc	data_ov090_021345cc	sSharkStates	InitResources SetState table
+ov002	0x0210b498	data_ov002_0210b498	sSetSeSoundIds	Behavior: sound id per param1
+ov009	0x02113c48	data_ov009_02113c48	sSBirdStates	Behavior: state table by mState
+ov090	0x021342d8	data_ov090_021342d8	sPukupukuColliderOffset	mdCcAcPos_c offset
+ov084	0x02130294	data_ov084_02130294	sClsnRotationBones	UpdateClsnOffset sums these bones' rotations
+ov071	0x021230b8	data_ov071_021230b8	sEyBmColliderOffset	mdCcAcPos_c offset
+ov073	0x02123040	data_ov073_02123040	sKingDonketuCylinderOffset	Behavior cylinder offset
+ov085	0x0212f280	data_ov085_0212f280	sPeachAnimationFiles	the seven animation handles
+ov085	0x0212f27c	data_ov085_0212f27c	sStarRequirements	star counts by mStarReqIndex
+ov062	0x0211cee0	data_ov062_0211cee0	sNknkShellModelFiles	green and red shell model handles
+ov014	0x021145c4	data_ov014_021145c4	sSwitchDoorResources	InitResourcesFrom descriptor
+ov014	0x02114558	data_ov014_02114558	sWanwanShutterClpsBlock	SetFile CLPS block
+ov060	0x02119364	data_ov060_02119364	sMouthPoseRows	UpdateRideMouth pose rows
+ov002	0x020ff078	data_ov002_020ff078	sSlopeAccelByFloorClass	StateBounce: slope acceleration per floor class
+ov072	0x02121ffc	data_ov072_02121ffc	sBigSnowmanTextureSequenceFiles	cry and smile BTP handles
+ov094	0x02136a1c	data_ov094_02136a1c	sOwlRiderOffset	TryPickUpRider offset
+ov020	0x02114828	data_ov020_02114828	sBookPushOrder	push order checked per param1
+ov027	0x021138f4	data_ov027_021138f4	sIDonketuFileTable	bully file table
+ov062	0x0211df10	data_ov062_0211df10	sHolheiCarryOffsets	HomeCarryOffset target per index
+ov002	0x02111190	data_ov002_02111190	sPropellerHeyhoFireState	InitResources SetState
+ov025	0x02113814	data_ov025_02113814	sDonkakuFileTable	daDsnBase_c file table
+ov072	0x02122c70	data_ov072_02122c70	sBigSnowmanBodyOffset	cylinder offset
+ov090	0x0213412c	data_ov090_0213412c	sMenboCylinderOffset	HandleContact cylinder offset
+ov098	0x0213c8fc	data_ov098_0213c8fc	sCnnStates	Behavior: state by mState
+type	-	unk_6a8	mMuteSoundTimer	counted down by Behavior; floor-hit and coin-spawn sounds play only at 0
+type	-	unk_37c	mCurrentStateId	Stand/Talk/Follow enter store 0/1/2, their sPgMthrStates index
+type	-	unk_358	mFireVariant	param1 & 0xff, clamped to 0..1 by InitResources
+ov002	0x0210b618	data_ov002_0210b618	sFlyOutBehindPlayerPmf	ROM word is &daDemo_c::FlyOutBehindPlayer (pointer-to-member constant the static initializer copies)
+ov002	0x0210b620	data_ov002_0210b620	sUpdateViewSpaceSlidePmf	ROM word is &daDemo_c::UpdateViewSpaceSlide (pointer-to-member constant the static initializer copies)
+ov002	0x0210b628	data_ov002_0210b628	sUpdateRiseOrSinkPmf	ROM word is &daDemo_c::UpdateRiseOrSink (pointer-to-member constant the static initializer copies)
+ov002	0x0210b640	data_ov002_0210b640	sUpdateViewSpaceMessagePmf	ROM word is &daDemo_c::UpdateViewSpaceMessage (pointer-to-member constant the static initializer copies)
+ov002	0x0210b648	data_ov002_0210b648	sUpdateSpinPmf	ROM word is &daDemo_c::UpdateSpin (pointer-to-member constant the static initializer copies)
+ov002	0x0210b650	data_ov002_0210b650	sSetHoldOrbitPmf	ROM word is &daDemo_c::StaffRoll::SetHoldOrbit (pointer-to-member constant the static initializer copies)
+ov002	0x0210b660	data_ov002_0210b660	sSetupWindowPlaceDolls3Pmf	ROM word is &daDemo_c::StaffRoll::SetupWindowPlaceDolls3 (pointer-to-member constant the static initializer copies)
+ov002	0x0210b668	data_ov002_0210b668	sEaseStarSparklePmf	ROM word is &daDemo_c::StaffRoll::EaseStarSparkle (pointer-to-member constant the static initializer copies)
+ov002	0x0210b670	data_ov002_0210b670	sStaffRollSetupWindowPlaceDolls3Pmf	ROM word is &daDemo_c::StaffRoll::SetupWindowPlaceDolls3 (pointer-to-member constant the static initializer copies)
+ov002	0x0210b678	data_ov002_0210b678	sUpdateOrbitPmf	ROM word is &daDemo_c::UpdateOrbit (pointer-to-member constant the static initializer copies)
+ov002	0x0210b680	data_ov002_0210b680	sCenterStar2Pmf	ROM word is &daDemo_c::StaffRoll::CenterStar2 (pointer-to-member constant the static initializer copies)
+ov002	0x0210b688	data_ov002_0210b688	sSetupWindowPlaceDolls1Pmf	ROM word is &daDemo_c::StaffRoll::SetupWindowPlaceDolls1 (pointer-to-member constant the static initializer copies)
+ov002	0x0210b690	data_ov002_0210b690	sOpenWindowCuePmf	ROM word is &daDemo_c::StaffRoll::OpenWindowCue (pointer-to-member constant the static initializer copies)
+ov002	0x0210b698	data_ov002_0210b698	sStaffRollSetupWindowPlaceDolls1Pmf	ROM word is &daDemo_c::StaffRoll::SetupWindowPlaceDolls1 (pointer-to-member constant the static initializer copies)
+ov002	0x0210b6a0	data_ov002_0210b6a0	sSetupWindowCue2Pmf	ROM word is &daDemo_c::StaffRoll::SetupWindowCue2 (pointer-to-member constant the static initializer copies)
+ov002	0x0210b6b0	data_ov002_0210b6b0	sBeginOpenWindowPmf	ROM word is &daDemo_c::StaffRoll::BeginOpenWindow (pointer-to-member constant the static initializer copies)
+ov002	0x0210b6b8	data_ov002_0210b6b8	sCenterStar0Pmf	ROM word is &daDemo_c::StaffRoll::CenterStar0 (pointer-to-member constant the static initializer copies)
+ov002	0x0210b6c0	data_ov002_0210b6c0	sUpdateWidenWindowPmf	ROM word is &daDemo_c::StaffRoll::UpdateWidenWindow (pointer-to-member constant the static initializer copies)
+ov002	0x0210b6c8	data_ov002_0210b6c8	sHoldStarFramesPmf	ROM word is &daDemo_c::StaffRoll::HoldStarFrames (pointer-to-member constant the static initializer copies)
+ov002	0x0210b6d0	data_ov002_0210b6d0	sOrbitActiveStarsPmf	ROM word is &daDemo_c::StaffRoll::OrbitActiveStars (pointer-to-member constant the static initializer copies)
+ov002	0x0210b6d8	data_ov002_0210b6d8	sFlyStarToTargetPmf	ROM word is &daDemo_c::StaffRoll::FlyStarToTarget (pointer-to-member constant the static initializer copies)
+ov002	0x0210b6e0	data_ov002_0210b6e0	sFinishCreditPmf	ROM word is &daDemo_c::StaffRoll::FinishCredit (pointer-to-member constant the static initializer copies)
+ov002	0x0210b6f0	data_ov002_0210b6f0	sWaitCreditBeforeFinishPmf	ROM word is &daDemo_c::StaffRoll::WaitCreditBeforeFinish (pointer-to-member constant the static initializer copies)
+ov002	0x0210b6f8	data_ov002_0210b6f8	sFadeInCreditPmf	ROM word is &daDemo_c::StaffRoll::FadeInCredit (pointer-to-member constant the static initializer copies)
+ov002	0x0210b700	data_ov002_0210b700	sUpdateStarSwoopPmf	ROM word is &daDemo_c::StaffRoll::UpdateStarSwoop (pointer-to-member constant the static initializer copies)
+ov002	0x0210b708	data_ov002_0210b708	sMoveAlongSplinesPmf	ROM word is &daDemo_c::MoveAlongSplines (pointer-to-member constant the static initializer copies)
+ov002	0x0210b710	data_ov002_0210b710	sStarStep1OrbitAndLeavePmf	ROM word is &daDemo_c::StaffRoll::StarStep1OrbitAndLeave (pointer-to-member constant the static initializer copies)
+ov002	0x0210b718	data_ov002_0210b718	sLoadFontCuePmf	ROM word is &daDemo_c::StaffRoll::LoadFontCue (pointer-to-member constant the static initializer copies)
+ov002	0x0210b720	data_ov002_0210b720	sCenterStar3Pmf	ROM word is &daDemo_c::StaffRoll::CenterStar3 (pointer-to-member constant the static initializer copies)
+ov002	0x0210b728	data_ov002_0210b728	sStarStep7OrbitAndLeavePmf	ROM word is &daDemo_c::StaffRoll::StarStep7OrbitAndLeave (pointer-to-member constant the static initializer copies)
+ov002	0x0210b730	data_ov002_0210b730	sStarStep5OrbitAndLeavePmf	ROM word is &daDemo_c::StaffRoll::StarStep5OrbitAndLeave (pointer-to-member constant the static initializer copies)
+ov002	0x0210b738	data_ov002_0210b738	sStarStep4FlyInAndOrbitPmf	ROM word is &daDemo_c::StaffRoll::StarStep4FlyInAndOrbit (pointer-to-member constant the static initializer copies)
+ov002	0x0210b740	data_ov002_0210b740	sStarStep3OrbitAndLeavePmf	ROM word is &daDemo_c::StaffRoll::StarStep3OrbitAndLeave (pointer-to-member constant the static initializer copies)
+ov002	0x0210b748	data_ov002_0210b748	sStarStep2FlyInAndOrbitPmf	ROM word is &daDemo_c::StaffRoll::StarStep2FlyInAndOrbit (pointer-to-member constant the static initializer copies)
+ov002	0x0210b750	data_ov002_0210b750	sPlayBank3SoundPmf	ROM word is &daDemo_c::PlayBank3Sound (pointer-to-member constant the static initializer copies)
+ov002	0x0210b758	data_ov002_0210b758	sRearmStarOrbitPmf	ROM word is &daDemo_c::StaffRoll::RearmStarOrbit (pointer-to-member constant the static initializer copies)
+ov002	0x0210b760	data_ov002_0210b760	sWidenWindowPmf	ROM word is &daDemo_c::StaffRoll::WidenWindow (pointer-to-member constant the static initializer copies)
+ov002	0x0210b770	data_ov002_0210b770	sSetupWidenWindowPmf	ROM word is &daDemo_c::StaffRoll::SetupWidenWindow (pointer-to-member constant the static initializer copies)
+ov002	0x0210b778	data_ov002_0210b778	sDimStarSparklePmf	ROM word is &daDemo_c::StaffRoll::DimStarSparkle (pointer-to-member constant the static initializer copies)
+ov002	0x0210b780	data_ov002_0210b780	sMoveStarToTargetPmf	ROM word is &daDemo_c::StaffRoll::MoveStarToTarget (pointer-to-member constant the static initializer copies)
+ov002	0x0210b788	data_ov002_0210b788	sStartStarFlyInPmf	ROM word is &daDemo_c::StaffRoll::StartStarFlyIn (pointer-to-member constant the static initializer copies)
+ov002	0x0210b790	data_ov002_0210b790	sWaitCreditStartPmf	ROM word is &daDemo_c::StaffRoll::WaitCreditStart (pointer-to-member constant the static initializer copies)
+ov002	0x0210b798	data_ov002_0210b798	sShrinkWindowTopUnusedPmf	ROM word is &daDemo_c::StaffRoll::ShrinkWindowTopUnused (pointer-to-member constant the static initializer copies)
+ov002	0x0210b7a0	data_ov002_0210b7a0	sShrinkWindowTopPmf	ROM word is &daDemo_c::StaffRoll::ShrinkWindowTop (pointer-to-member constant the static initializer copies)
+ov002	0x0210b7a8	data_ov002_0210b7a8	sUpdateStarFlyInPmf	ROM word is &daDemo_c::StaffRoll::UpdateStarFlyIn (pointer-to-member constant the static initializer copies)
+ov002	0x0210b7b0	data_ov002_0210b7b0	sGrowWindowPmf	ROM word is &daDemo_c::StaffRoll::GrowWindow (pointer-to-member constant the static initializer copies)
+ov002	0x0210b7b8	data_ov002_0210b7b8	sEndStaffRollPmf	ROM word is &daDemo_c::StaffRoll::EndStaffRoll (pointer-to-member constant the static initializer copies)
+ov002	0x0210b7c0	data_ov002_0210b7c0	sEmptyStarCue11Pmf	ROM word is &daDemo_c::StaffRoll::EmptyStarCue11 (pointer-to-member constant the static initializer copies)
+ov002	0x0210b7c8	data_ov002_0210b7c8	sEmptyStarCue8Pmf	ROM word is &daDemo_c::StaffRoll::EmptyStarCue8 (pointer-to-member constant the static initializer copies)
+ov002	0x0210b7d0	data_ov002_0210b7d0	sUpdateOpenWindowPmf	ROM word is &daDemo_c::StaffRoll::UpdateOpenWindow (pointer-to-member constant the static initializer copies)
+ov002	0x0210b7d8	data_ov002_0210b7d8	sResetWindowStepPmf	ROM word is &daDemo_c::StaffRoll::ResetWindowStep (pointer-to-member constant the static initializer copies)
+ov002	0x0210b7e0	data_ov002_0210b7e0	sSetupWindowPlaceDolls4Pmf	ROM word is &daDemo_c::StaffRoll::SetupWindowPlaceDolls4 (pointer-to-member constant the static initializer copies)
+ov002	0x0210b7e8	data_ov002_0210b7e8	sCenterStar1Pmf	ROM word is &daDemo_c::StaffRoll::CenterStar1 (pointer-to-member constant the static initializer copies)
+ov002	0x0210b7f0	data_ov002_0210b7f0	sSetupWindowPlaceDolls0Pmf	ROM word is &daDemo_c::StaffRoll::SetupWindowPlaceDolls0 (pointer-to-member constant the static initializer copies)
+ov002	0x0210b7f8	data_ov002_0210b7f8	sActivateStarsPmf	ROM word is &daDemo_c::StaffRoll::ActivateStars (pointer-to-member constant the static initializer copies)
+ov002	0x0210b800	data_ov002_0210b800	sOrbitStarAtSwoopEndPmf	ROM word is &daDemo_c::StaffRoll::OrbitStarAtSwoopEnd (pointer-to-member constant the static initializer copies)
+ov002	0x0210b808	data_ov002_0210b808	sStaffRollSetupWindowPlaceDolls4Pmf	ROM word is &daDemo_c::StaffRoll::SetupWindowPlaceDolls4 (pointer-to-member constant the static initializer copies)
+ov002	0x0210b810	data_ov002_0210b810	sStartStarSwoopPmf	ROM word is &daDemo_c::StaffRoll::StartStarSwoop (pointer-to-member constant the static initializer copies)
+ov002	0x0210b818	data_ov002_0210b818	sEmptyStarCue9Pmf	ROM word is &daDemo_c::StaffRoll::EmptyStarCue9 (pointer-to-member constant the static initializer copies)
+ov002	0x0210b820	data_ov002_0210b820	sEmptyStarCue10Pmf	ROM word is &daDemo_c::StaffRoll::EmptyStarCue10 (pointer-to-member constant the static initializer copies)
+ov002	0x0210b828	data_ov002_0210b828	sSetupWindowPlaceDolls4Pmf2	ROM word is &daDemo_c::StaffRoll::SetupWindowPlaceDolls4 (pointer-to-member constant the static initializer copies)
+ov002	0x0210b830	data_ov002_0210b830	sSetupWindowPlaceDolls1Pmf2	ROM word is &daDemo_c::StaffRoll::SetupWindowPlaceDolls1 (pointer-to-member constant the static initializer copies)
+ov002	0x0210b838	data_ov002_0210b838	sWidenWindowPlaceDolls4Pmf	ROM word is &daDemo_c::StaffRoll::WidenWindowPlaceDolls4 (pointer-to-member constant the static initializer copies)
+ov002	0x0210b840	data_ov002_0210b840	sSetupWindowPlaceDolls2Pmf	ROM word is &daDemo_c::StaffRoll::SetupWindowPlaceDolls2 (pointer-to-member constant the static initializer copies)
+ov002	0x0210b848	data_ov002_0210b848	sUpdateStarOrbitPmf	ROM word is &daDemo_c::StaffRoll::UpdateStarOrbit (pointer-to-member constant the static initializer copies)
+ov002	0x0210b850	data_ov002_0210b850	sSetupWindowCue3Pmf	ROM word is &daDemo_c::StaffRoll::SetupWindowCue3 (pointer-to-member constant the static initializer copies)
+ov002	0x0210b858	data_ov002_0210b858	sSetupWindowPlaceDolls3Pmf2	ROM word is &daDemo_c::StaffRoll::SetupWindowPlaceDolls3 (pointer-to-member constant the static initializer copies)
+ov002	0x0210b860	data_ov002_0210b860	sStaffRollSetupWindowPlaceDolls2Pmf	ROM word is &daDemo_c::StaffRoll::SetupWindowPlaceDolls2 (pointer-to-member constant the static initializer copies)
+ov002	0x0210b870	data_ov002_0210b870	sFadeOutCreditPmf	ROM word is &daDemo_c::StaffRoll::FadeOutCredit (pointer-to-member constant the static initializer copies)
+ov002	0x0210b878	data_ov002_0210b878	sWaitCreditBeforeFadeOutPmf	ROM word is &daDemo_c::StaffRoll::WaitCreditBeforeFadeOut (pointer-to-member constant the static initializer copies)
+ov002	0x0210b880	data_ov002_0210b880	sSetupWindowPlaceDolls2Pmf2	ROM word is &daDemo_c::StaffRoll::SetupWindowPlaceDolls2 (pointer-to-member constant the static initializer copies)
+ov002	0x0210b890	data_ov002_0210b890	sStarStep8FlyInAndOrbitPmf	ROM word is &daDemo_c::StaffRoll::StarStep8FlyInAndOrbit (pointer-to-member constant the static initializer copies)
+ov002	0x0210b898	data_ov002_0210b898	sStaffRollSetupWindowPlaceDolls1Pmf2	ROM word is &daDemo_c::StaffRoll::SetupWindowPlaceDolls1 (pointer-to-member constant the static initializer copies)
+ov002	0x0210b8a0	data_ov002_0210b8a0	sStaffRollSetupWindowPlaceDolls2Pmf2	ROM word is &daDemo_c::StaffRoll::SetupWindowPlaceDolls2 (pointer-to-member constant the static initializer copies)
+ov002	0x0210b8a8	data_ov002_0210b8a8	sStaffRollSetupWindowPlaceDolls4Pmf2	ROM word is &daDemo_c::StaffRoll::SetupWindowPlaceDolls4 (pointer-to-member constant the static initializer copies)
+ov002	0x0210b8b0	data_ov002_0210b8b0	sStarStep6FlyInAndOrbitPmf	ROM word is &daDemo_c::StaffRoll::StarStep6FlyInAndOrbit (pointer-to-member constant the static initializer copies)
+ov002	0x0210b8b8	data_ov002_0210b8b8	sStaffRollSetupWindowPlaceDolls3Pmf2	ROM word is &daDemo_c::StaffRoll::SetupWindowPlaceDolls3 (pointer-to-member constant the static initializer copies)
+ov002	0x0210b8c0	data_ov002_0210b8c0	sUpdateFadeInPmf	ROM word is &daDemo_c::UpdateFadeIn (pointer-to-member constant the static initializer copies)
+ov002	0x0210b8c8	data_ov002_0210b8c8	sSetCuePmf	ROM word is &daDemo_c::SetCue (pointer-to-member constant the static initializer copies)
+ov002	0x0210b8d0	data_ov002_0210b8d0	sStartScrollPmf	ROM word is &daDemo_c::StartScroll (pointer-to-member constant the static initializer copies)
+ov002	0x0210b8d8	data_ov002_0210b8d8	sSetStaffRollCuePmf	ROM word is &daDemo_c::SetStaffRollCue (pointer-to-member constant the static initializer copies)
+ov002	0x0210b8e0	data_ov002_0210b8e0	sCreateStaffRollPmf	ROM word is &daDemo_c::CreateStaffRoll (pointer-to-member constant the static initializer copies)
+ov002	0x0210b8e8	data_ov002_0210b8e8	sDespawnPmf	ROM word is &daDemo_c::Despawn (pointer-to-member constant the static initializer copies)
+ov002	0x0210b8f0	data_ov002_0210b8f0	sPlayBank1SoundPmf	ROM word is &daDemo_c::PlayBank1Sound (pointer-to-member constant the static initializer copies)
+ov002	0x0210b8f8	data_ov002_0210b8f8	sPlayLongSoundPmf	ROM word is &daDemo_c::PlayLongSound (pointer-to-member constant the static initializer copies)
+ov002	0x0210b900	data_ov002_0210b900	sUpdateDescentPmf	ROM word is &daDemo_c::UpdateDescent (pointer-to-member constant the static initializer copies)
+ov002	0x0210b908	data_ov002_0210b908	sFaceTargetAndMovePmf	ROM word is &daDemo_c::FaceTargetAndMove (pointer-to-member constant the static initializer copies)
+ov002	0x0210b910	data_ov002_0210b910	sSetPoseFromRecordPmf	ROM word is &daDemo_c::SetPoseFromRecord (pointer-to-member constant the static initializer copies)
+ov002	0x0210b918	data_ov002_0210b918	sSetOpacityPmf	ROM word is &daDemo_c::SetOpacity (pointer-to-member constant the static initializer copies)
+ov002	0x0210b920	data_ov002_0210b920	sPlayAnimationEntryPmf	ROM word is &daDemo_c::PlayAnimationEntry (pointer-to-member constant the static initializer copies)
+ov002	0x0210b928	data_ov002_0210b928	sFlyFromCameraPmf	ROM word is &daDemo_c::FlyFromCamera (pointer-to-member constant the static initializer copies)
+ov002	0x0210b930	data_ov002_0210b930	sPlaceFromRecordPmf	ROM word is &daDemo_c::PlaceFromRecord (pointer-to-member constant the static initializer copies)
+ov002	0x0210b938	data_ov002_0210b938	sDisableRenderClipPmf	ROM word is &daDemo_c::DisableRenderClip (pointer-to-member constant the static initializer copies)
+ov002	0x0210d5f8	data_ov002_0210d5f8	sState0Pmf	ROM word is &daPropeller_Heyho_Fire_c::State0 (pointer-to-member constant the static initializer copies)
+ov002	0x0210d600	data_ov002_0210d600	sInitState0Pmf	ROM word is &daPropeller_Heyho_Fire_c::InitState0 (pointer-to-member constant the static initializer copies)
+ov009	0x021138fc	data_ov009_021138fc	sStateLaunchFlockPmf	ROM word is &daSBird_c::StateLaunchFlock (pointer-to-member constant the static initializer copies)
+ov019	0x02113270	data_ov019_02113270	sInitStateShowFinalTextPmf	ROM word is &daPgRcer_c::InitStateShowFinalText (pointer-to-member constant the static initializer copies)
+ov019	0x02113278	data_ov019_02113278	sInitStatePrepareForRacePmf	ROM word is &daPgRcer_c::InitStatePrepareForRace (pointer-to-member constant the static initializer copies)
+ov019	0x02113280	data_ov019_02113280	sStateWaitForMarioPmf	ROM word is &daPgRcer_c::StateWaitForMario (pointer-to-member constant the static initializer copies)
+ov019	0x02113288	data_ov019_02113288	sInitStateFinishRacePmf	ROM word is &daPgRcer_c::InitStateFinishRace (pointer-to-member constant the static initializer copies)
+ov019	0x02113290	data_ov019_02113290	sStatePrepareForRacePmf	ROM word is &daPgRcer_c::StatePrepareForRace (pointer-to-member constant the static initializer copies)
+ov019	0x02113298	data_ov019_02113298	sStateFinishRacePmf	ROM word is &daPgRcer_c::StateFinishRace (pointer-to-member constant the static initializer copies)
+ov019	0x021132a0	data_ov019_021132a0	sStateRacePmf	ROM word is &daPgRcer_c::StateRace (pointer-to-member constant the static initializer copies)
+ov019	0x021132a8	data_ov019_021132a8	sInitStateShowInitTextPmf	ROM word is &daPgRcer_c::InitStateShowInitText (pointer-to-member constant the static initializer copies)
+ov019	0x021132b0	data_ov019_021132b0	sStateShowInitTextPmf	ROM word is &daPgRcer_c::StateShowInitText (pointer-to-member constant the static initializer copies)
+ov019	0x021132b8	data_ov019_021132b8	sInitStateWaitForMarioPmf	ROM word is &daPgRcer_c::InitStateWaitForMario (pointer-to-member constant the static initializer copies)
+ov019	0x021132c0	data_ov019_021132c0	sInitStateRacePmf	ROM word is &daPgRcer_c::InitStateRace (pointer-to-member constant the static initializer copies)
+ov019	0x021132c8	data_ov019_021132c8	sStateShowFinalTextPmf	ROM word is &daPgRcer_c::StateShowFinalText (pointer-to-member constant the static initializer copies)
+ov027	0x021139c4	data_ov027_021139c4	sStateWalkPmf	ROM word is &daPgDfdr_c::StateWalk (pointer-to-member constant the static initializer copies)
+ov027	0x021139cc	data_ov027_021139cc	sStateTurnPmf	ROM word is &daPgDfdr_c::StateTurn (pointer-to-member constant the static initializer copies)
+ov027	0x021139d4	data_ov027_021139d4	sInitStateTurnPmf	ROM word is &daPgDfdr_c::InitStateTurn (pointer-to-member constant the static initializer copies)
+ov027	0x021139dc	data_ov027_021139dc	sInitStateWalkPmf	ROM word is &daPgDfdr_c::InitStateWalk (pointer-to-member constant the static initializer copies)
+ov034	0x02114358	data_ov034_02114358	sStateDamageWaitInitPmf	ROM word is &daHanachan_c::StateDamageWaitInit (pointer-to-member constant the static initializer copies)
+ov034	0x02114360	data_ov034_02114360	sStateDemoCallMainPmf	ROM word is &daHanachan_c::StateDemoCallMain (pointer-to-member constant the static initializer copies)
+ov034	0x02114368	data_ov034_02114368	sStateMoveMainPmf	ROM word is &daHanachan_c::StateMoveMain (pointer-to-member constant the static initializer copies)
+ov034	0x02114370	data_ov034_02114370	sStateDemoWaitInitPmf	ROM word is &daHanachan_c::StateDemoWaitInit (pointer-to-member constant the static initializer copies)
+ov034	0x02114378	data_ov034_02114378	sStateMoveStopInitPmf	ROM word is &daHanachan_c::StateMoveStopInit (pointer-to-member constant the static initializer copies)
+ov034	0x02114380	data_ov034_02114380	sStateMoveStartMainPmf	ROM word is &daHanachan_c::StateMoveStartMain (pointer-to-member constant the static initializer copies)
+ov034	0x02114388	data_ov034_02114388	sStateDamageInitPmf	ROM word is &daHanachan_c::StateDamageInit (pointer-to-member constant the static initializer copies)
+ov034	0x02114390	data_ov034_02114390	sStateMoveInitPmf	ROM word is &daHanachan_c::StateMoveInit (pointer-to-member constant the static initializer copies)
+ov034	0x02114398	data_ov034_02114398	sStateDamageStartMainPmf	ROM word is &daHanachan_c::StateDamageStartMain (pointer-to-member constant the static initializer copies)
+ov034	0x021143a0	data_ov034_021143a0	sStateDamageStartInitPmf	ROM word is &daHanachan_c::StateDamageStartInit (pointer-to-member constant the static initializer copies)
+ov034	0x021143a8	data_ov034_021143a8	sStateDamageStopMainPmf	ROM word is &daHanachan_c::StateDamageStopMain (pointer-to-member constant the static initializer copies)
+ov034	0x021143b0	data_ov034_021143b0	sStateDemoWaitMainPmf	ROM word is &daHanachan_c::StateDemoWaitMain (pointer-to-member constant the static initializer copies)
+ov034	0x021143b8	data_ov034_021143b8	sStateDeadMainPmf	ROM word is &daHanachan_c::StateDeadMain (pointer-to-member constant the static initializer copies)
+ov034	0x021143c0	data_ov034_021143c0	sStateDemoCallInitPmf	ROM word is &daHanachan_c::StateDemoCallInit (pointer-to-member constant the static initializer copies)
+ov034	0x021143c8	data_ov034_021143c8	sStateDamageStopInitPmf	ROM word is &daHanachan_c::StateDamageStopInit (pointer-to-member constant the static initializer copies)
+ov034	0x021143d0	data_ov034_021143d0	sStateDamageWaitMainPmf	ROM word is &daHanachan_c::StateDamageWaitMain (pointer-to-member constant the static initializer copies)
+ov034	0x021143d8	data_ov034_021143d8	sStateMoveStopMainPmf	ROM word is &daHanachan_c::StateMoveStopMain (pointer-to-member constant the static initializer copies)
+ov034	0x021143e0	data_ov034_021143e0	sStateDeadInitPmf	ROM word is &daHanachan_c::StateDeadInit (pointer-to-member constant the static initializer copies)
+ov034	0x021143e8	data_ov034_021143e8	sStateMoveStartInitPmf	ROM word is &daHanachan_c::StateMoveStartInit (pointer-to-member constant the static initializer copies)
+ov034	0x021143f0	data_ov034_021143f0	sStateDamageTalkMainPmf	ROM word is &daHanachan_c::StateDamageTalkMain (pointer-to-member constant the static initializer copies)
+ov034	0x021143f8	data_ov034_021143f8	sStateDamageTalkInitPmf	ROM word is &daHanachan_c::StateDamageTalkInit (pointer-to-member constant the static initializer copies)
+ov034	0x02114400	data_ov034_02114400	sStateDamageMainPmf	ROM word is &daHanachan_c::StateDamageMain (pointer-to-member constant the static initializer copies)
+ov062	0x0211d900	data_ov062_0211d900	sChargeInitPmf	ROM word is &daHolhei_c::St_Charge_Init (pointer-to-member constant the static initializer copies)
+ov062	0x0211d908	data_ov062_0211d908	sSlopeTurnMainPmf	ROM word is &daHolhei_c::St_SlopeTurn_Main (pointer-to-member constant the static initializer copies)
+ov062	0x0211d910	data_ov062_0211d910	sLiftMainPmf	ROM word is &daHolhei_c::St_Lift_Main (pointer-to-member constant the static initializer copies)
+ov062	0x0211d918	data_ov062_0211d918	sChargeMainPmf	ROM word is &daHolhei_c::St_Charge_Main (pointer-to-member constant the static initializer copies)
+ov062	0x0211d920	data_ov062_0211d920	sSlopeTurnInitPmf	ROM word is &daHolhei_c::St_SlopeTurn_Init (pointer-to-member constant the static initializer copies)
+ov062	0x0211d928	data_ov062_0211d928	sLiftLoopMainPmf	ROM word is &daHolhei_c::St_LiftLoop_Main (pointer-to-member constant the static initializer copies)
+ov062	0x0211d930	data_ov062_0211d930	sThrownMainPmf	ROM word is &daHolhei_c::St_Thrown_Main (pointer-to-member constant the static initializer copies)
+ov062	0x0211d938	data_ov062_0211d938	sTurnHomeMainPmf	ROM word is &daHolhei_c::St_TurnHome_Main (pointer-to-member constant the static initializer copies)
+ov062	0x0211d940	data_ov062_0211d940	sTurnHomeInitPmf	ROM word is &daHolhei_c::St_TurnHome_Init (pointer-to-member constant the static initializer copies)
+ov062	0x0211d948	data_ov062_0211d948	sThrowInitPmf	ROM word is &daHolhei_c::St_Throw_Init (pointer-to-member constant the static initializer copies)
+ov062	0x0211d950	data_ov062_0211d950	sWalkMainPmf	ROM word is &daHolhei_c::St_Walk_Main (pointer-to-member constant the static initializer copies)
+ov062	0x0211d958	data_ov062_0211d958	sWallTurnInitPmf	ROM word is &daHolhei_c::St_WallTurn_Init (pointer-to-member constant the static initializer copies)
+ov062	0x0211d960	data_ov062_0211d960	sWallTurnMainPmf	ROM word is &daHolhei_c::St_WallTurn_Main (pointer-to-member constant the static initializer copies)
+ov062	0x0211d968	data_ov062_0211d968	sLiftLoopInitPmf	ROM word is &daHolhei_c::St_LiftLoop_Init (pointer-to-member constant the static initializer copies)
+ov062	0x0211d970	data_ov062_0211d970	sThrowMainPmf	ROM word is &daHolhei_c::St_Throw_Main (pointer-to-member constant the static initializer copies)
+ov062	0x0211d978	data_ov062_0211d978	sLiftInitPmf	ROM word is &daHolhei_c::St_Lift_Init (pointer-to-member constant the static initializer copies)
+ov062	0x0211d980	data_ov062_0211d980	sGrabbedInitPmf	ROM word is &daHolhei_c::St_Grabbed_Init (pointer-to-member constant the static initializer copies)
+ov062	0x0211d988	data_ov062_0211d988	sThrownInitPmf	ROM word is &daHolhei_c::St_Thrown_Init (pointer-to-member constant the static initializer copies)
+ov062	0x0211d990	data_ov062_0211d990	sGrabbedMainPmf	ROM word is &daHolhei_c::St_Grabbed_Main (pointer-to-member constant the static initializer copies)
+ov062	0x0211d998	data_ov062_0211d998	sWalkInitPmf	ROM word is &daHolhei_c::St_Walk_Init (pointer-to-member constant the static initializer copies)
+ov062	0x0211dcd0	data_ov062_0211dcd0	sUpdateSwoopStatePmf	ROM word is &daJango_c::UpdateSwoopState (pointer-to-member constant the static initializer copies)
+ov064	0x0211be90	data_ov064_0211be90	sExecuteFountainPmf	ROM word is &daBbl_c::ExecuteFountain (pointer-to-member constant the static initializer copies)
+ov064	0x0211be98	data_ov064_0211be98	sExecuteJumpPmf	ROM word is &daBbl_c::ExecuteJump (pointer-to-member constant the static initializer copies)
+ov064	0x0211bea0	data_ov064_0211bea0	sEnterFountainPmf	ROM word is &daBbl_c::EnterFountain (pointer-to-member constant the static initializer copies)
+ov064	0x0211bea8	data_ov064_0211bea8	sEnterJumpPmf	ROM word is &daBbl_c::EnterJump (pointer-to-member constant the static initializer copies)
+ov064	0x0211c2dc	data_ov064_0211c2dc	sWaterHakidasiState0Pmf	ROM word is &daWater_Hakidasi_c::State0 (pointer-to-member constant the static initializer copies)
+ov064	0x0211c2e4	data_ov064_0211c2e4	sWaterHakidasiInitState0Pmf	ROM word is &daWater_Hakidasi_c::InitState0 (pointer-to-member constant the static initializer copies)
+ov064	0x0211c3b0	data_ov064_0211c3b0	sInitStateActivePmf	ROM word is &daWater_Ring_c::InitStateActive (pointer-to-member constant the static initializer copies)
+ov064	0x0211c3b8	data_ov064_0211c3b8	sStatePassedPmf	ROM word is &daWater_Ring_c::StatePassed (pointer-to-member constant the static initializer copies)
+ov064	0x0211c3c0	data_ov064_0211c3c0	sInitStatePassedPmf	ROM word is &daWater_Ring_c::InitStatePassed (pointer-to-member constant the static initializer copies)
+ov064	0x0211c3c8	data_ov064_0211c3c8	sStateActivePmf	ROM word is &daWater_Ring_c::StateActive (pointer-to-member constant the static initializer copies)
+ov065	0x0211cb20	data_ov065_0211cb20	sEnterChasePmf	ROM word is &daYurei_Mucho_c::EnterChase (pointer-to-member constant the static initializer copies)
+ov065	0x0211cb28	data_ov065_0211cb28	sEnterShootPmf	ROM word is &daYurei_Mucho_c::EnterShoot (pointer-to-member constant the static initializer copies)
+ov065	0x0211cb30	data_ov065_0211cb30	sEnterIdlePmf	ROM word is &daYurei_Mucho_c::EnterIdle (pointer-to-member constant the static initializer copies)
+ov065	0x0211cb38	data_ov065_0211cb38	sEnterBumpedPmf	ROM word is &daYurei_Mucho_c::EnterBumped (pointer-to-member constant the static initializer copies)
+ov065	0x0211cb40	data_ov065_0211cb40	sUpdateChasePmf	ROM word is &daYurei_Mucho_c::UpdateChase (pointer-to-member constant the static initializer copies)
+ov065	0x0211cb48	data_ov065_0211cb48	sUpdateBumpedPmf	ROM word is &daYurei_Mucho_c::UpdateBumped (pointer-to-member constant the static initializer copies)
+ov065	0x0211cb50	data_ov065_0211cb50	sUpdateShootPmf	ROM word is &daYurei_Mucho_c::UpdateShoot (pointer-to-member constant the static initializer copies)
+ov065	0x0211cb58	data_ov065_0211cb58	sUpdateIdlePmf	ROM word is &daYurei_Mucho_c::UpdateIdle (pointer-to-member constant the static initializer copies)
+ov070	0x0212320c	data_ov070_0212320c	sEnterCooldownStatePmf	ROM word is &daBrq_c::EnterCooldownState (pointer-to-member constant the static initializer copies)
+ov070	0x02123214	data_ov070_02123214	sEnterActiveStatePmf	ROM word is &daBrq_c::EnterActiveState (pointer-to-member constant the static initializer copies)
+ov070	0x0212321c	data_ov070_0212321c	sEnterDefeatedStatePmf	ROM word is &daBrq_c::EnterDefeatedState (pointer-to-member constant the static initializer copies)
+ov070	0x02123224	data_ov070_02123224	sUpdateCooldownStatePmf	ROM word is &daBrq_c::UpdateCooldownState (pointer-to-member constant the static initializer copies)
+ov070	0x0212322c	data_ov070_0212322c	sUpdateDefeatedStatePmf	ROM word is &daBrq_c::UpdateDefeatedState (pointer-to-member constant the static initializer copies)
+ov070	0x02123234	data_ov070_02123234	sUpdateActiveStatePmf	ROM word is &daBrq_c::UpdateActiveState (pointer-to-member constant the static initializer copies)
+ov070	0x021233ec	data_ov070_021233ec	sInitChasePmf	ROM word is &daKpFr_c::InitChase (pointer-to-member constant the static initializer copies)
+ov070	0x021233f4	data_ov070_021233f4	sInitEatenPmf	ROM word is &daKpFr_c::InitEaten (pointer-to-member constant the static initializer copies)
+ov070	0x021233fc	data_ov070_021233fc	sChasePmf	ROM word is &daKpFr_c::Chase (pointer-to-member constant the static initializer copies)
+ov070	0x02123404	data_ov070_02123404	sEatenPmf	ROM word is &daKpFr_c::Eaten (pointer-to-member constant the static initializer copies)
+ov071	0x02122b60	data_ov071_02122b60	sSpdWalkMainPmf	ROM word is &daSpd_c::St_Walk_Main (pointer-to-member constant the static initializer copies)
+ov071	0x02122b68	data_ov071_02122b68	sDropInitPmf	ROM word is &daSpd_c::St_Drop_Init (pointer-to-member constant the static initializer copies)
+ov071	0x02122b70	data_ov071_02122b70	sDropMainPmf	ROM word is &daSpd_c::St_Drop_Main (pointer-to-member constant the static initializer copies)
+ov071	0x02122b78	data_ov071_02122b78	sSpdWalkInitPmf	ROM word is &daSpd_c::St_Walk_Init (pointer-to-member constant the static initializer copies)
+ov071	0x02122b80	data_ov071_02122b80	sSpdWaitMainPmf	ROM word is &daSpd_c::St_Wait_Main (pointer-to-member constant the static initializer copies)
+ov071	0x02122b88	data_ov071_02122b88	sSpdWaitInitPmf	ROM word is &daSpd_c::St_Wait_Init (pointer-to-member constant the static initializer copies)
+ov071	0x02122b90	data_ov071_02122b90	sEatenMainPmf	ROM word is &daSpd_c::St_Eaten_Main (pointer-to-member constant the static initializer copies)
+ov071	0x02122b98	data_ov071_02122b98	sKnockedAwayMainPmf	ROM word is &daSpd_c::St_KnockedAway_Main (pointer-to-member constant the static initializer copies)
+ov071	0x02122ba0	data_ov071_02122ba0	sKnockedAwayInitPmf	ROM word is &daSpd_c::St_KnockedAway_Init (pointer-to-member constant the static initializer copies)
+ov071	0x02122ba8	data_ov071_02122ba8	sSpitMainPmf	ROM word is &daSpd_c::St_Spit_Main (pointer-to-member constant the static initializer copies)
+ov071	0x02122bb0	data_ov071_02122bb0	sSpitInitPmf	ROM word is &daSpd_c::St_Spit_Init (pointer-to-member constant the static initializer copies)
+ov071	0x02122bb8	data_ov071_02122bb8	sEatenInitPmf	ROM word is &daSpd_c::St_Eaten_Init (pointer-to-member constant the static initializer copies)
+ov071	0x02122bc0	data_ov071_02122bc0	sReturnMainPmf	ROM word is &daSpd_c::St_Return_Main (pointer-to-member constant the static initializer copies)
+ov071	0x02122bc8	data_ov071_02122bc8	sReturnInitPmf	ROM word is &daSpd_c::St_Return_Init (pointer-to-member constant the static initializer copies)
+ov071	0x02122bd0	data_ov071_02122bd0	sRecoilMainPmf	ROM word is &daSpd_c::St_Recoil_Main (pointer-to-member constant the static initializer copies)
+ov071	0x02122bd8	data_ov071_02122bd8	sRecoilInitPmf	ROM word is &daSpd_c::St_Recoil_Init (pointer-to-member constant the static initializer copies)
+ov071	0x02122be0	data_ov071_02122be0	sLeapMainPmf	ROM word is &daSpd_c::St_Leap_Main (pointer-to-member constant the static initializer copies)
+ov071	0x02122be8	data_ov071_02122be8	sLeapInitPmf	ROM word is &daSpd_c::St_Leap_Init (pointer-to-member constant the static initializer copies)
+ov072	0x02122720	data_ov072_02122720	sInitState1Pmf	ROM word is &daBgSnmBdy_c::InitState1 (pointer-to-member constant the static initializer copies)
+ov072	0x02122728	data_ov072_02122728	sBgSnmBdyState0Pmf	ROM word is &daBgSnmBdy_c::State0 (pointer-to-member constant the static initializer copies)
+ov072	0x02122730	data_ov072_02122730	sState1Pmf	ROM word is &daBgSnmBdy_c::State1 (pointer-to-member constant the static initializer copies)
+ov072	0x02122738	data_ov072_02122738	sState2Pmf	ROM word is &daBgSnmBdy_c::State2 (pointer-to-member constant the static initializer copies)
+ov072	0x02122740	data_ov072_02122740	sInitState3Pmf	ROM word is &daBgSnmBdy_c::InitState3 (pointer-to-member constant the static initializer copies)
+ov072	0x02122748	data_ov072_02122748	sInitState2Pmf	ROM word is &daBgSnmBdy_c::InitState2 (pointer-to-member constant the static initializer copies)
+ov072	0x02122750	data_ov072_02122750	sBgSnmBdyInitState0Pmf	ROM word is &daBgSnmBdy_c::InitState0 (pointer-to-member constant the static initializer copies)
+ov072	0x02122758	data_ov072_02122758	sState4Pmf	ROM word is &daBgSnmBdy_c::State4 (pointer-to-member constant the static initializer copies)
+ov072	0x02122760	data_ov072_02122760	sState5Pmf	ROM word is &daBgSnmBdy_c::State5 (pointer-to-member constant the static initializer copies)
+ov072	0x02122768	data_ov072_02122768	sInitState5Pmf	ROM word is &daBgSnmBdy_c::InitState5 (pointer-to-member constant the static initializer copies)
+ov072	0x02122770	data_ov072_02122770	sInitState4Pmf	ROM word is &daBgSnmBdy_c::InitState4 (pointer-to-member constant the static initializer copies)
+ov072	0x02122778	data_ov072_02122778	sState3Pmf	ROM word is &daBgSnmBdy_c::State3 (pointer-to-member constant the static initializer copies)
+ov072	0x0212283c	data_ov072_0212283c	sBgSnmHedState3Pmf	ROM word is &daBgSnmHed_c::State3 (pointer-to-member constant the static initializer copies)
+ov072	0x02122844	data_ov072_02122844	sBgSnmHedState2Pmf	ROM word is &daBgSnmHed_c::State2 (pointer-to-member constant the static initializer copies)
+ov072	0x0212284c	data_ov072_0212284c	sBgSnmHedInitState3Pmf	ROM word is &daBgSnmHed_c::InitState3 (pointer-to-member constant the static initializer copies)
+ov072	0x02122854	data_ov072_02122854	sBgSnmHedState0Pmf	ROM word is &daBgSnmHed_c::State0 (pointer-to-member constant the static initializer copies)
+ov072	0x0212285c	data_ov072_0212285c	sBgSnmHedInitState2Pmf	ROM word is &daBgSnmHed_c::InitState2 (pointer-to-member constant the static initializer copies)
+ov072	0x02122864	data_ov072_02122864	sBgSnmHedState1Pmf	ROM word is &daBgSnmHed_c::State1 (pointer-to-member constant the static initializer copies)
+ov072	0x0212286c	data_ov072_0212286c	sBgSnmHedInitState1Pmf	ROM word is &daBgSnmHed_c::InitState1 (pointer-to-member constant the static initializer copies)
+ov072	0x02122874	data_ov072_02122874	sBgSnmHedInitState0Pmf	ROM word is &daBgSnmHed_c::InitState0 (pointer-to-member constant the static initializer copies)
+ov072	0x021229f4	data_ov072_021229f4	sStateSpatOutEnterPmf	ROM word is &daPgBby_c::StateSpatOutEnter (pointer-to-member constant the static initializer copies)
+ov072	0x021229fc	data_ov072_021229fc	sStateKeepDistanceEnterPmf	ROM word is &daPgBby_c::StateKeepDistanceEnter (pointer-to-member constant the static initializer copies)
+ov072	0x02122a04	data_ov072_02122a04	sStateEatenEnterPmf	ROM word is &daPgBby_c::StateEatenEnter (pointer-to-member constant the static initializer copies)
+ov072	0x02122a0c	data_ov072_02122a0c	sStateDiveUpdatePmf	ROM word is &daPgBby_c::StateDiveUpdate (pointer-to-member constant the static initializer copies)
+ov072	0x02122a14	data_ov072_02122a14	sStateKeepDistanceUpdatePmf	ROM word is &daPgBby_c::StateKeepDistanceUpdate (pointer-to-member constant the static initializer copies)
+ov072	0x02122a1c	data_ov072_02122a1c	sStateEatenUpdatePmf	ROM word is &daPgBby_c::StateEatenUpdate (pointer-to-member constant the static initializer copies)
+ov072	0x02122a24	data_ov072_02122a24	sStateSpatOutUpdatePmf	ROM word is &daPgBby_c::StateSpatOutUpdate (pointer-to-member constant the static initializer copies)
+ov072	0x02122a2c	data_ov072_02122a2c	sStateWalkToMotherUpdatePmf	ROM word is &daPgBby_c::StateWalkToMotherUpdate (pointer-to-member constant the static initializer copies)
+ov072	0x02122a34	data_ov072_02122a34	sStateWalkToMotherEnterPmf	ROM word is &daPgBby_c::StateWalkToMotherEnter (pointer-to-member constant the static initializer copies)
+ov072	0x02122a3c	data_ov072_02122a3c	sStateHeldUpdatePmf	ROM word is &daPgBby_c::StateHeldUpdate (pointer-to-member constant the static initializer copies)
+ov072	0x02122a44	data_ov072_02122a44	sStateHeldEnterPmf	ROM word is &daPgBby_c::StateHeldEnter (pointer-to-member constant the static initializer copies)
+ov072	0x02122a4c	data_ov072_02122a4c	sStateDiveEnterPmf	ROM word is &daPgBby_c::StateDiveEnter (pointer-to-member constant the static initializer copies)
+ov077	0x021277e0	data_ov077_021277e0	sEnterHoverStatePmf	ROM word is &daJgm_c::EnterHoverState (pointer-to-member constant the static initializer copies)
+ov077	0x021277e8	data_ov077_021277e8	sUpdateThrowStatePmf	ROM word is &daJgm_c::UpdateThrowState (pointer-to-member constant the static initializer copies)
+ov077	0x021277f0	data_ov077_021277f0	sEnterSpitStatePmf	ROM word is &daJgm_c::EnterSpitState (pointer-to-member constant the static initializer copies)
+ov077	0x021277f8	data_ov077_021277f8	sUpdateFallStatePmf	ROM word is &daJgm_c::UpdateFallState (pointer-to-member constant the static initializer copies)
+ov077	0x02127800	data_ov077_02127800	sUpdateYoshiMouthStatePmf	ROM word is &daJgm_c::UpdateYoshiMouthState (pointer-to-member constant the static initializer copies)
+ov077	0x02127808	data_ov077_02127808	sUpdateSpitStatePmf	ROM word is &daJgm_c::UpdateSpitState (pointer-to-member constant the static initializer copies)
+ov077	0x02127810	data_ov077_02127810	sEnterFallStatePmf	ROM word is &daJgm_c::EnterFallState (pointer-to-member constant the static initializer copies)
+ov077	0x02127818	data_ov077_02127818	sEnterYoshiMouthStatePmf	ROM word is &daJgm_c::EnterYoshiMouthState (pointer-to-member constant the static initializer copies)
+ov077	0x02127820	data_ov077_02127820	sEnterThrowStatePmf	ROM word is &daJgm_c::EnterThrowState (pointer-to-member constant the static initializer copies)
+ov077	0x02127828	data_ov077_02127828	sUpdateHoverStatePmf	ROM word is &daJgm_c::UpdateHoverState (pointer-to-member constant the static initializer copies)
+ov077	0x021278e8	data_ov077_021278e8	sYoshiMouthInitPmf	ROM word is &daTgz_c::St_YoshiMouth_Init (pointer-to-member constant the static initializer copies)
+ov077	0x021278f0	data_ov077_021278f0	sTgzWalkMainPmf	ROM word is &daTgz_c::St_Walk_Main (pointer-to-member constant the static initializer copies)
+ov077	0x021278f8	data_ov077_021278f8	sKnockbackMainPmf	ROM word is &daTgz_c::St_Knockback_Main (pointer-to-member constant the static initializer copies)
+ov077	0x02127900	data_ov077_02127900	sTgzKnockedAwayInitPmf	ROM word is &daTgz_c::St_KnockedAway_Init (pointer-to-member constant the static initializer copies)
+ov077	0x02127908	data_ov077_02127908	sTgzWalkInitPmf	ROM word is &daTgz_c::St_Walk_Init (pointer-to-member constant the static initializer copies)
+ov077	0x02127910	data_ov077_02127910	sSpinMainPmf	ROM word is &daTgz_c::St_Spin_Main (pointer-to-member constant the static initializer copies)
+ov077	0x02127918	data_ov077_02127918	sKnockbackInitPmf	ROM word is &daTgz_c::St_Knockback_Init (pointer-to-member constant the static initializer copies)
+ov077	0x02127920	data_ov077_02127920	sTgzKnockedAwayMainPmf	ROM word is &daTgz_c::St_KnockedAway_Main (pointer-to-member constant the static initializer copies)
+ov077	0x02127928	data_ov077_02127928	sSpinInitPmf	ROM word is &daTgz_c::St_Spin_Init (pointer-to-member constant the static initializer copies)
+ov077	0x02127930	data_ov077_02127930	sTgzSpitMainPmf	ROM word is &daTgz_c::St_Spit_Main (pointer-to-member constant the static initializer copies)
+ov077	0x02127938	data_ov077_02127938	sTgzSpitInitPmf	ROM word is &daTgz_c::St_Spit_Init (pointer-to-member constant the static initializer copies)
+ov077	0x02127940	data_ov077_02127940	sYoshiMouthMainPmf	ROM word is &daTgz_c::St_YoshiMouth_Main (pointer-to-member constant the static initializer copies)
+ov078	0x02126ce0	data_ov078_02126ce0	sTickActivatePmf	ROM word is &daBombking_c::TickActivate (pointer-to-member constant the static initializer copies)
+ov078	0x02126ce8	data_ov078_02126ce8	sEnterActivatePmf	ROM word is &daBombking_c::EnterActivate (pointer-to-member constant the static initializer copies)
+ov078	0x02126cf0	data_ov078_02126cf0	sTickGetUpPmf	ROM word is &daBombking_c::TickGetUp (pointer-to-member constant the static initializer copies)
+ov078	0x02126cf8	data_ov078_02126cf8	sEnterIntroTalkPmf	ROM word is &daBombking_c::EnterIntroTalk (pointer-to-member constant the static initializer copies)
+ov078	0x02126d00	data_ov078_02126d00	sBombkingEnterChasePmf	ROM word is &daBombking_c::EnterChase (pointer-to-member constant the static initializer copies)
+ov078	0x02126d08	data_ov078_02126d08	sEnterKnockbackPmf	ROM word is &daBombking_c::EnterKnockback (pointer-to-member constant the static initializer copies)
+ov078	0x02126d10	data_ov078_02126d10	sEnterGetUpPmf	ROM word is &daBombking_c::EnterGetUp (pointer-to-member constant the static initializer copies)
+ov078	0x02126d18	data_ov078_02126d18	sEnterThrowPlayerPmf	ROM word is &daBombking_c::EnterThrowPlayer (pointer-to-member constant the static initializer copies)
+ov078	0x02126d20	data_ov078_02126d20	sTickReturnHomePmf	ROM word is &daBombking_c::TickReturnHome (pointer-to-member constant the static initializer copies)
+ov078	0x02126d28	data_ov078_02126d28	sEnterThrownPmf	ROM word is &daBombking_c::EnterThrown (pointer-to-member constant the static initializer copies)
+ov078	0x02126d30	data_ov078_02126d30	sEnterDamagedPmf	ROM word is &daBombking_c::EnterDamaged (pointer-to-member constant the static initializer copies)
+ov078	0x02126d38	data_ov078_02126d38	sTickThrownPmf	ROM word is &daBombking_c::TickThrown (pointer-to-member constant the static initializer copies)
+ov078	0x02126d40	data_ov078_02126d40	sTickInactivePmf	ROM word is &daBombking_c::TickInactive (pointer-to-member constant the static initializer copies)
+ov078	0x02126d48	data_ov078_02126d48	sTickThrowPlayerPmf	ROM word is &daBombking_c::TickThrowPlayer (pointer-to-member constant the static initializer copies)
+ov078	0x02126d50	data_ov078_02126d50	sTickBounceOffHillPmf	ROM word is &daBombking_c::TickBounceOffHill (pointer-to-member constant the static initializer copies)
+ov078	0x02126d58	data_ov078_02126d58	sTickDefeatedPmf	ROM word is &daBombking_c::TickDefeated (pointer-to-member constant the static initializer copies)
+ov078	0x02126d60	data_ov078_02126d60	sEnterReturnHomePmf	ROM word is &daBombking_c::EnterReturnHome (pointer-to-member constant the static initializer copies)
+ov078	0x02126d68	data_ov078_02126d68	sEnterDefeatedPmf	ROM word is &daBombking_c::EnterDefeated (pointer-to-member constant the static initializer copies)
+ov078	0x02126d70	data_ov078_02126d70	sEnterHomeTalkPmf	ROM word is &daBombking_c::EnterHomeTalk (pointer-to-member constant the static initializer copies)
+ov078	0x02126d78	data_ov078_02126d78	sEnterInactivePmf	ROM word is &daBombking_c::EnterInactive (pointer-to-member constant the static initializer copies)
+ov078	0x02126d80	data_ov078_02126d80	sTickKnockbackPmf	ROM word is &daBombking_c::TickKnockback (pointer-to-member constant the static initializer copies)
+ov078	0x02126d88	data_ov078_02126d88	sTickHomeTalkPmf	ROM word is &daBombking_c::TickHomeTalk (pointer-to-member constant the static initializer copies)
+ov078	0x02126d90	data_ov078_02126d90	sEnterWalkHomePmf	ROM word is &daBombking_c::EnterWalkHome (pointer-to-member constant the static initializer copies)
+ov078	0x02126d98	data_ov078_02126d98	sEnterBounceOffHillPmf	ROM word is &daBombking_c::EnterBounceOffHill (pointer-to-member constant the static initializer copies)
+ov078	0x02126da0	data_ov078_02126da0	sTickDamagedPmf	ROM word is &daBombking_c::TickDamaged (pointer-to-member constant the static initializer copies)
+ov078	0x02126da8	data_ov078_02126da8	sTickWalkHomePmf	ROM word is &daBombking_c::TickWalkHome (pointer-to-member constant the static initializer copies)
+ov078	0x02126db0	data_ov078_02126db0	sTickCarryPlayerPmf	ROM word is &daBombking_c::TickCarryPlayer (pointer-to-member constant the static initializer copies)
+ov078	0x02126db8	data_ov078_02126db8	sTickIntroTalkPmf	ROM word is &daBombking_c::TickIntroTalk (pointer-to-member constant the static initializer copies)
+ov078	0x02126dc0	data_ov078_02126dc0	sEnterCarryPlayerPmf	ROM word is &daBombking_c::EnterCarryPlayer (pointer-to-member constant the static initializer copies)
+ov078	0x02126dc8	data_ov078_02126dc8	sTickChasePmf	ROM word is &daBombking_c::TickChase (pointer-to-member constant the static initializer copies)
+ov078	0x02126dd0	data_ov078_02126dd0	sTickHeldByPlayerPmf	ROM word is &daBombking_c::TickHeldByPlayer (pointer-to-member constant the static initializer copies)
+ov078	0x02126dd8	data_ov078_02126dd8	sEnterHeldByPlayerPmf	ROM word is &daBombking_c::EnterHeldByPlayer (pointer-to-member constant the static initializer copies)
+ov078	0x02126de0	data_ov078_02126de0	sTickGrabPlayerPmf	ROM word is &daBombking_c::TickGrabPlayer (pointer-to-member constant the static initializer copies)
+ov078	0x02126de8	data_ov078_02126de8	sTickThrowBombPmf	ROM word is &daBombking_c::TickThrowBomb (pointer-to-member constant the static initializer copies)
+ov078	0x02126df0	data_ov078_02126df0	sEnterThrowBombPmf	ROM word is &daBombking_c::EnterThrowBomb (pointer-to-member constant the static initializer copies)
+ov078	0x02126df8	data_ov078_02126df8	sEnterGrabPlayerPmf	ROM word is &daBombking_c::EnterGrabPlayer (pointer-to-member constant the static initializer copies)
+ov079	0x02127bc0	data_ov079_02127bc0	sUpdateFallingOnFacePmf	ROM word is &daBtn_c::UpdateFallingOnFace (pointer-to-member constant the static initializer copies)
+ov079	0x02127bc8	data_ov079_02127bc8	sUpdateSlammingDownPmf	ROM word is &daBtn_c::UpdateSlammingDown (pointer-to-member constant the static initializer copies)
+ov079	0x02127bd0	data_ov079_02127bd0	sUpdateWalkingPmf	ROM word is &daBtn_c::UpdateWalking (pointer-to-member constant the static initializer copies)
+ov079	0x02127bd8	data_ov079_02127bd8	sUpdateLeaningInPmf	ROM word is &daBtn_c::UpdateLeaningIn (pointer-to-member constant the static initializer copies)
+ov079	0x02127be0	data_ov079_02127be0	sUpdateWobblingPmf	ROM word is &daBtn_c::UpdateWobbling (pointer-to-member constant the static initializer copies)
+ov079	0x02127be8	data_ov079_02127be8	sUpdateDefeatedPmf	ROM word is &daBtn_c::UpdateDefeated (pointer-to-member constant the static initializer copies)
+ov079	0x02127bf8	data_ov079_02127bf8	sUpdateKingBeatenPmf	ROM word is &daBtn_c::UpdateKingBeaten (pointer-to-member constant the static initializer copies)
+ov079	0x02127c00	data_ov079_02127c00	sUpdateWaitingPmf	ROM word is &daBtn_c::UpdateWaiting (pointer-to-member constant the static initializer copies)
+ov079	0x02127c08	data_ov079_02127c08	sUpdateKnockedOverPmf	ROM word is &daBtn_c::UpdateKnockedOver (pointer-to-member constant the static initializer copies)
+ov079	0x02127c10	data_ov079_02127c10	sUpdateKingWalkingPmf	ROM word is &daBtn_c::UpdateKingWalking (pointer-to-member constant the static initializer copies)
+ov079	0x02127c18	data_ov079_02127c18	sUpdateGettingUpPmf	ROM word is &daBtn_c::UpdateGettingUp (pointer-to-member constant the static initializer copies)
+ov079	0x02127c20	data_ov079_02127c20	sUpdateTurningBackPmf	ROM word is &daBtn_c::UpdateTurningBack (pointer-to-member constant the static initializer copies)
+ov084	0x021309c4	data_ov084_021309c4	sEnterCannonOpeningPmf	ROM word is &daRedBombhei_c::EnterCannonOpening (pointer-to-member constant the static initializer copies)
+ov084	0x021309cc	data_ov084_021309cc	sEnterTalkPmf	ROM word is &daRedBombhei_c::EnterTalk (pointer-to-member constant the static initializer copies)
+ov084	0x021309d4	data_ov084_021309d4	sUpdateCannonOpeningPmf	ROM word is &daRedBombhei_c::UpdateCannonOpening (pointer-to-member constant the static initializer copies)
+ov084	0x021309dc	data_ov084_021309dc	sRedBombheiEnterIdlePmf	ROM word is &daRedBombhei_c::EnterIdle (pointer-to-member constant the static initializer copies)
+ov084	0x021309e4	data_ov084_021309e4	sUpdateTalkPmf	ROM word is &daRedBombhei_c::UpdateTalk (pointer-to-member constant the static initializer copies)
+ov084	0x021309ec	data_ov084_021309ec	sRedBombheiUpdateIdlePmf	ROM word is &daRedBombhei_c::UpdateIdle (pointer-to-member constant the static initializer copies)
+ov084	0x02130ba4	data_ov084_02130ba4	sStateSleepPmf	ROM word is &daPkn_c::StateSleep (pointer-to-member constant the static initializer copies)
+ov084	0x02130bac	data_ov084_02130bac	sStateWakePmf	ROM word is &daPkn_c::StateWake (pointer-to-member constant the static initializer copies)
+ov084	0x02130bb4	data_ov084_02130bb4	sStateWaitPmf	ROM word is &daPkn_c::StateWait (pointer-to-member constant the static initializer copies)
+ov084	0x02130bbc	data_ov084_02130bbc	sStateBitePmf	ROM word is &daPkn_c::StateBite (pointer-to-member constant the static initializer copies)
+ov084	0x02130bc4	data_ov084_02130bc4	sStateDozePmf	ROM word is &daPkn_c::StateDoze (pointer-to-member constant the static initializer copies)
+ov084	0x02130bcc	data_ov084_02130bcc	sStateDiePmf	ROM word is &daPkn_c::StateDie (pointer-to-member constant the static initializer copies)
+ov084	0x02130bd4	data_ov084_02130bd4	sStateGonePmf	ROM word is &daPkn_c::StateGone (pointer-to-member constant the static initializer copies)
+ov084	0x02130bdc	data_ov084_02130bdc	sStateShrinkPmf	ROM word is &daPkn_c::StateShrink (pointer-to-member constant the static initializer copies)
+ov084	0x02130be4	data_ov084_02130be4	sStateRegrowPmf	ROM word is &daPkn_c::StateRegrow (pointer-to-member constant the static initializer copies)
+ov085	0x0212fe30	data_ov085_0212fe30	sTalkInitPmf	ROM word is &daKinopio_c::St_Talk_Init (pointer-to-member constant the static initializer copies)
+ov085	0x0212fe38	data_ov085_0212fe38	sTalkMainPmf	ROM word is &daKinopio_c::St_Talk_Main (pointer-to-member constant the static initializer copies)
+ov085	0x0212fe40	data_ov085_0212fe40	sIdleInitPmf	ROM word is &daKinopio_c::St_Idle_Init (pointer-to-member constant the static initializer copies)
+ov085	0x0212fe48	data_ov085_0212fe48	sIdleMainPmf	ROM word is &daKinopio_c::St_Idle_Main (pointer-to-member constant the static initializer copies)
+ov085	0x0212ff34	data_ov085_0212ff34	sPeachInitState0Pmf	ROM word is &daPeach_c::InitState0 (pointer-to-member constant the static initializer copies)
+ov085	0x0212ff3c	data_ov085_0212ff3c	sPeachState0Pmf	ROM word is &daPeach_c::State0 (pointer-to-member constant the static initializer copies)
+ov085	0x0212ff44	data_ov085_0212ff44	sPeachInitState1Pmf	ROM word is &daPeach_c::InitState1 (pointer-to-member constant the static initializer copies)
+ov085	0x0212ff4c	data_ov085_0212ff4c	sPeachState1Pmf	ROM word is &daPeach_c::State1 (pointer-to-member constant the static initializer copies)
+ov085	0x0212ff54	data_ov085_0212ff54	sPeachInitState2Pmf	ROM word is &daPeach_c::InitState2 (pointer-to-member constant the static initializer copies)
+ov085	0x0212ff5c	data_ov085_0212ff5c	sPeachState2Pmf	ROM word is &daPeach_c::State2 (pointer-to-member constant the static initializer copies)
+ov085	0x0212ff64	data_ov085_0212ff64	sPeachInitState3Pmf	ROM word is &daPeach_c::InitState3 (pointer-to-member constant the static initializer copies)
+ov085	0x0212ff6c	data_ov085_0212ff6c	sPeachState3Pmf	ROM word is &daPeach_c::State3 (pointer-to-member constant the static initializer copies)
+ov085	0x0212ff74	data_ov085_0212ff74	sPeachInitState4Pmf	ROM word is &daPeach_c::InitState4 (pointer-to-member constant the static initializer copies)
+ov085	0x0212ff7c	data_ov085_0212ff7c	sPeachState4Pmf	ROM word is &daPeach_c::State4 (pointer-to-member constant the static initializer copies)
+ov090	0x021342b8	data_ov090_021342b8	sPukupukuStateSwimPmf	ROM word is &daPukupuku_c::StateSwim (pointer-to-member constant the static initializer copies)
+ov090	0x021342c0	data_ov090_021342c0	sPukupukuInitStateSwimPmf	ROM word is &daPukupuku_c::InitStateSwim (pointer-to-member constant the static initializer copies)
+ov090	0x021342c8	data_ov090_021342c8	sStatePausePmf	ROM word is &daPukupuku_c::StatePause (pointer-to-member constant the static initializer copies)
+ov090	0x021342d0	data_ov090_021342d0	sInitStatePausePmf	ROM word is &daPukupuku_c::InitStatePause (pointer-to-member constant the static initializer copies)
+ov091	0x02134e44	data_ov091_02134e44	sStateForwardPmf	ROM word is &daLinelift2_c::StateForward (pointer-to-member constant the static initializer copies)
+ov091	0x02134e4c	data_ov091_02134e4c	sStateReturnPmf	ROM word is &daLinelift2_c::StateReturn (pointer-to-member constant the static initializer copies)
+ov091	0x02134e54	data_ov091_02134e54	sLinelift2StateWaitPmf	ROM word is &daLinelift2_c::StateWait (pointer-to-member constant the static initializer copies)
+ov095	0x0213757c	data_ov095_0213757c	sStateMoveUpPmf	ROM word is &daUdlift_c::StateMoveUp (pointer-to-member constant the static initializer copies)
+ov095	0x02137584	data_ov095_02137584	sStateMoveDownPmf	ROM word is &daUdlift_c::StateMoveDown (pointer-to-member constant the static initializer copies)
+ov095	0x0213758c	data_ov095_0213758c	sStateStopPmf	ROM word is &daUdlift_c::StateStop (pointer-to-member constant the static initializer copies)
+ov095	0x02137594	data_ov095_02137594	sUdliftStateWaitPmf	ROM word is &daUdlift_c::StateWait (pointer-to-member constant the static initializer copies)
+ov095	0x0213759c	data_ov095_0213759c	sStateStopAtBottomPmf	ROM word is &daUdlift_c::StateStopAtBottom (pointer-to-member constant the static initializer copies)
+ov096	0x02137920	data_ov096_02137920	sUpdateKnockbackPmf	ROM word is &daSanbo_c::UpdateKnockback (pointer-to-member constant the static initializer copies)
+ov096	0x02137928	data_ov096_02137928	sUpdateLeaderPmf	ROM word is &daSanbo_c::UpdateLeader (pointer-to-member constant the static initializer copies)
+ov096	0x02137930	data_ov096_02137930	sSanboEnterKnockbackPmf	ROM word is &daSanbo_c::EnterKnockback (pointer-to-member constant the static initializer copies)
+ov096	0x02137938	data_ov096_02137938	sEnterStackedGrowingPmf	ROM word is &daSanbo_c::EnterStackedGrowing (pointer-to-member constant the static initializer copies)
+ov096	0x02137940	data_ov096_02137940	sUpdateStackedBodyPmf	ROM word is &daSanbo_c::UpdateStackedBody (pointer-to-member constant the static initializer copies)
+ov096	0x02137948	data_ov096_02137948	sEnterStackedPmf	ROM word is &daSanbo_c::EnterStacked (pointer-to-member constant the static initializer copies)
+ov096	0x02137950	data_ov096_02137950	sEnterLeaderPmf	ROM word is &daSanbo_c::EnterLeader (pointer-to-member constant the static initializer copies)
+ov096	0x02137958	data_ov096_02137958	sUpdateMegaKillPmf	ROM word is &daSanbo_c::UpdateMegaKill (pointer-to-member constant the static initializer copies)
+ov096	0x02137960	data_ov096_02137960	sEnterMegaKillPmf	ROM word is &daSanbo_c::EnterMegaKill (pointer-to-member constant the static initializer copies)
+ov096	0x02137968	data_ov096_02137968	sUpdateStackedOnGrowingBodyPmf	ROM word is &daSanbo_c::UpdateStackedOnGrowingBody (pointer-to-member constant the static initializer copies)
+ov096	0x02137970	data_ov096_02137970	sUpdateInMouthPmf	ROM word is &daSanbo_c::UpdateInMouth (pointer-to-member constant the static initializer copies)
+ov096	0x02137978	data_ov096_02137978	sEnterInMouthPmf	ROM word is &daSanbo_c::EnterInMouth (pointer-to-member constant the static initializer copies)
+ov100	0x02147f18	data_ov100_02147f18	sFreeRollBehaviorPmf	ROM word is &daIbl_c::FreeRollBehavior (pointer-to-member constant the static initializer copies)
+ov100	0x02147f20	data_ov100_02147f20	sPathBehaviorPmf	ROM word is &daIbl_c::PathBehavior (pointer-to-member constant the static initializer copies)
+ov100	0x02147f28	data_ov100_02147f28	sIblPathBehaviorPmf	ROM word is &daIbl_c::PathBehavior (pointer-to-member constant the static initializer copies)
+ov100	0x02147f30	data_ov100_02147f30	sRollOffBehaviorPmf	ROM word is &daIbl_c::RollOffBehavior (pointer-to-member constant the static initializer copies)
+ov100	0x02147f38	data_ov100_02147f38	sSpawnerBehaviorPmf	ROM word is &daIbl_c::SpawnerBehavior (pointer-to-member constant the static initializer copies)
+ov100	0x021480d4	data_ov100_021480d4	sOpenCloseMainPmf	ROM word is &daDoor_c::St_OpenClose_Main (pointer-to-member constant the static initializer copies)
+ov100	0x021480dc	data_ov100_021480dc	sTalkingToPlayerInitPmf	ROM word is &daDoor_c::St_TalkingToPlayer_Init (pointer-to-member constant the static initializer copies)
+ov100	0x021480e4	data_ov100_021480e4	sTalkingToPlayerMainPmf	ROM word is &daDoor_c::St_TalkingToPlayer_Main (pointer-to-member constant the static initializer copies)
+ov100	0x021480ec	data_ov100_021480ec	sUnlockingWithStarMainPmf	ROM word is &daDoor_c::St_UnlockingWithStar_Main (pointer-to-member constant the static initializer copies)
+ov100	0x021480f4	data_ov100_021480f4	sUnlockingWithStarInitPmf	ROM word is &daDoor_c::St_UnlockingWithStar_Init (pointer-to-member constant the static initializer copies)
+ov100	0x021480fc	data_ov100_021480fc	sUnlockingWithKeyMainPmf	ROM word is &daDoor_c::St_UnlockingWithKey_Main (pointer-to-member constant the static initializer copies)
+ov100	0x02148104	data_ov100_02148104	sDoorOpenCloseMainPmf	ROM word is &daDoor_c::St_OpenClose_Main (pointer-to-member constant the static initializer copies)
+ov100	0x0214810c	data_ov100_0214810c	sUnlockingWithKeyInitPmf	ROM word is &daDoor_c::St_UnlockingWithKey_Init (pointer-to-member constant the static initializer copies)
+ov100	0x02148114	data_ov100_02148114	sCharIntroMainPmf	ROM word is &daDoor_c::St_CharIntro_Main (pointer-to-member constant the static initializer copies)
+ov100	0x0214811c	data_ov100_0214811c	sOpenCloseInitPmf	ROM word is &daDoor_c::St_OpenClose_Init (pointer-to-member constant the static initializer copies)
+ov100	0x02148124	data_ov100_02148124	sCharChangeInitPmf	ROM word is &daDoor_c::St_CharChange_Init (pointer-to-member constant the static initializer copies)
+ov100	0x0214812c	data_ov100_0214812c	sCharChangeMainPmf	ROM word is &daDoor_c::St_CharChange_Main (pointer-to-member constant the static initializer copies)
+ov100	0x02148134	data_ov100_02148134	sDoorWaitMainPmf	ROM word is &daDoor_c::St_Wait_Main (pointer-to-member constant the static initializer copies)
+ov100	0x0214813c	data_ov100_0214813c	sStayClosedMainPmf	ROM word is &daDoor_c::St_StayClosed_Main (pointer-to-member constant the static initializer copies)
+ov100	0x02148144	data_ov100_02148144	sOpenCloseInitNearEndPmf	ROM word is &daDoor_c::St_OpenClose_InitNearEnd (pointer-to-member constant the static initializer copies)
+ov100	0x02148448	data_ov100_02148448	sStateWaitSchoolGonePmf	ROM word is &daFish_c::StateWaitSchoolGone (pointer-to-member constant the static initializer copies)
+ov100	0x02148450	data_ov100_02148450	sStateWaitForPlayerPmf	ROM word is &daFish_c::StateWaitForPlayer (pointer-to-member constant the static initializer copies)
+ov100	0x02148458	data_ov100_02148458	sStateFleePmf	ROM word is &daFish_c::StateFlee (pointer-to-member constant the static initializer copies)
+ov100	0x02148460	data_ov100_02148460	sStateWaitPlayerAwayPmf	ROM word is &daFish_c::StateWaitPlayerAway (pointer-to-member constant the static initializer copies)
+ov100	0x02148468	data_ov100_02148468	sStateIdlePmf	ROM word is &daFish_c::StateIdle (pointer-to-member constant the static initializer copies)
+ov100	0x02148470	data_ov100_02148470	sStateWanderPmf	ROM word is &daFish_c::StateWander (pointer-to-member constant the static initializer copies)
+ov100	0x02148478	data_ov100_02148478	sStateTurnAboutPmf	ROM word is &daFish_c::StateTurnAbout (pointer-to-member constant the static initializer copies)
+ov019	0x021134b8	data_ov019_021134b8	sPenguinSliderTextureSequenceFileDtorNode	destructor-registration node the static initializer passes with gPenguinSliderTextureSequenceFile
+ov019	0x021134c4	data_ov019_021134c4	sOV019PenguinWait1TextureSequenceFileDtorNode	destructor-registration node the static initializer passes with gOV019PenguinWait1TextureSequenceFile
+ov019	0x021134d0	data_ov019_021134d0	sRaceGoalPosDtorNode	destructor-registration node the static initializer passes with sRaceGoalPos
+ov019	0x021134dc	data_ov019_021134dc	sOV019PenguinModelFileDtorNode	destructor-registration node the static initializer passes with gOV019PenguinModelFile
+ov019	0x021134f4	data_ov019_021134f4	sOV019PenguinWait1AnimationFileDtorNode	destructor-registration node the static initializer passes with gOV019PenguinWait1AnimationFile
+ov019	0x02113500	data_ov019_02113500	sOV019PenguinWalkAnimationFileDtorNode	destructor-registration node the static initializer passes with gOV019PenguinWalkAnimationFile
+ov019	0x0211350c	data_ov019_0211350c	sPenguinJumpStAnimationFileDtorNode	destructor-registration node the static initializer passes with gPenguinJumpStAnimationFile
+ov019	0x02113518	data_ov019_02113518	sRaceTalkPosDtorNode	destructor-registration node the static initializer passes with sRaceTalkPos
+ov019	0x02113524	data_ov019_02113524	sPenguinJumpEdAnimationFileDtorNode	destructor-registration node the static initializer passes with gPenguinJumpEdAnimationFile
+ov019	0x02113530	data_ov019_02113530	sPenguinDiveAnimationFileDtorNode	destructor-registration node the static initializer passes with gPenguinDiveAnimationFile
+ov019	0x02113548	data_ov019_02113548	sPenguinSliderAnimationFileDtorNode	destructor-registration node the static initializer passes with gPenguinSliderAnimationFile
+ov019	0x02113554	data_ov019_02113554	sPenguinStandUpAnimationFileDtorNode	destructor-registration node the static initializer passes with gPenguinStandUpAnimationFile
+ov019	0x02113560	data_ov019_02113560	sOV019PenguinAngryTextureSequenceFileDtorNode	destructor-registration node the static initializer passes with gOV019PenguinAngryTextureSequenceFile
+ov062	0x0211de10	data_ov062_0211de10	sHoruheiModelFileDtorNode	destructor-registration node the static initializer passes with gHoruheiModelFile
+ov062	0x0211de1c	data_ov062_0211de1c	sHoruheiLiftAnimationFileDtorNode	destructor-registration node the static initializer passes with gHoruheiLiftAnimationFile
+ov062	0x0211de28	data_ov062_0211de28	sHoruheiLiftLoopAnimationFileDtorNode	destructor-registration node the static initializer passes with gHoruheiLiftLoopAnimationFile
+ov062	0x0211de34	data_ov062_0211de34	sHoruheiStruggleAnimationFileDtorNode	destructor-registration node the static initializer passes with gHoruheiStruggleAnimationFile
+ov062	0x0211de40	data_ov062_0211de40	sHoruheiThrowAnimationFileDtorNode	destructor-registration node the static initializer passes with gHoruheiThrowAnimationFile
+ov062	0x0211de4c	data_ov062_0211de4c	sHoruheiWalkAnimationFileDtorNode	destructor-registration node the static initializer passes with gHoruheiWalkAnimationFile
+ov062	0x0211de58	data_ov062_0211de58	sHolheiCarryOffsetsDtorNode	destructor-registration node the static initializer passes with sHolheiCarryOffsets
+ov065	0x0211d620	data_ov065_0211d620	sYureiMuchoModelFileDtorNode	destructor-registration node the static initializer passes with gYureiMuchoModelFile
+ov065	0x0211d62c	data_ov065_0211d62c	sYureiMuchoWaitAnimFileDtorNode	destructor-registration node the static initializer passes with gYureiMuchoWaitAnimFile
+ov065	0x0211d638	data_ov065_0211d638	sYureiMuchoAttackAnimFileDtorNode	destructor-registration node the static initializer passes with gYureiMuchoAttackAnimFile
+ov065	0x0211d644	data_ov065_0211d644	sYureiMuchoBallModelFileDtorNode	destructor-registration node the static initializer passes with gYureiMuchoBallModelFile
+ov072	0x02122b28	data_ov072_02122b28	sBgSnmBdyModelFileDtorNode	destructor-registration node the static initializer passes with gBgSnmBdyModelFile
+ov072	0x02122b34	data_ov072_02122b34	sBgSnmBdyReachPointDtorNode	destructor-registration node the static initializer passes with gBgSnmBdyReachPoint
+ov072	0x02122b4c	data_ov072_02122b4c	sBgSnmBdyLandingPointDtorNode	destructor-registration node the static initializer passes with gBgSnmBdyLandingPoint
+ov072	0x02122bdc	data_ov072_02122bdc	sBgSnmHedModelFileDtorNode	destructor-registration node the static initializer passes with gBgSnmHedModelFile
+ov072	0x02122be8	data_ov072_02122be8	sBigSnowmanCryTextureSequenceFileDtorNode	destructor-registration node the static initializer passes with gBigSnowmanCryTextureSequenceFile
+ov072	0x02122bf4	data_ov072_02122bf4	sBigSnowmanSmileTextureSequenceFileDtorNode	destructor-registration node the static initializer passes with gBigSnowmanSmileTextureSequenceFile
+ov077	0x02127c1c	data_ov077_02127c1c	sTgzWalkAnimFileDtorNode	destructor-registration node the static initializer passes with gTgzWalkAnimFile
+ov078	0x02126f48	data_ov078_02126f48	sBombkingModelFileDtorNode	destructor-registration node the static initializer passes with gBombkingModelFile
+ov078	0x02126f54	data_ov078_02126f54	sBombkingGetupAnimationFileDtorNode	destructor-registration node the static initializer passes with gBombkingGetupAnimationFile
+ov078	0x02126f60	data_ov078_02126f60	sBombkingDamageAnimationFileDtorNode	destructor-registration node the static initializer passes with gBombkingDamageAnimationFile
+ov078	0x02126f6c	data_ov078_02126f6c	sBombkingJumpAnimationFileDtorNode	destructor-registration node the static initializer passes with gBombkingJumpAnimationFile
+ov078	0x02126f78	data_ov078_02126f78	sBombkingJumpedAnimationFileDtorNode	destructor-registration node the static initializer passes with gBombkingJumpedAnimationFile
+ov078	0x02126f84	data_ov078_02126f84	sBombkingLiftAnimationFileDtorNode	destructor-registration node the static initializer passes with gBombkingLiftAnimationFile
+ov078	0x02126f90	data_ov078_02126f90	sBombkingStruggleAnimationFileDtorNode	destructor-registration node the static initializer passes with gBombkingStruggleAnimationFile
+ov078	0x02126f9c	data_ov078_02126f9c	sBombkingThrowAnimationFileDtorNode	destructor-registration node the static initializer passes with gBombkingThrowAnimationFile
+ov078	0x02126fa8	data_ov078_02126fa8	sBombkingWait1AnimationFileDtorNode	destructor-registration node the static initializer passes with gBombkingWait1AnimationFile
+ov078	0x02126fb4	data_ov078_02126fb4	sBombkingWait2AnimationFileDtorNode	destructor-registration node the static initializer passes with gBombkingWait2AnimationFile
+ov078	0x02126fc0	data_ov078_02126fc0	sBombkingWalk1AnimationFileDtorNode	destructor-registration node the static initializer passes with gBombkingWalk1AnimationFile
+ov078	0x02126fcc	data_ov078_02126fcc	sBombkingWalk2AnimationFileDtorNode	destructor-registration node the static initializer passes with gBombkingWalk2AnimationFile
+ov078	0x02126fd8	data_ov078_02126fd8	sBombkingStartAnimationFileDtorNode	destructor-registration node the static initializer passes with gBombkingStartAnimationFile
+ov078	0x02126fe4	data_ov078_02126fe4	sHeldPlayerCarryOffsetsDtorNode	destructor-registration node the static initializer passes with sHeldPlayerCarryOffsets
+ov084	0x02130dac	data_ov084_02130dac	sRedBombheiModelFileDtorNode	destructor-registration node the static initializer passes with gRedBombheiModelFile
+ov084	0x02130db8	data_ov084_02130db8	sRedBombheiWaitAnimFileDtorNode	destructor-registration node the static initializer passes with gRedBombheiWaitAnimFile
+ov084	0x02130e2c	data_ov084_02130e2c	sPakkunFireAnimationFileDtorNode	destructor-registration node the static initializer passes with gPakkunFireAnimationFile
+ov084	0x02130e38	data_ov084_02130e38	sPakkunFireEdAnimationFileDtorNode	destructor-registration node the static initializer passes with gPakkunFireEdAnimationFile
+ov084	0x02130e44	data_ov084_02130e44	sPakkunModelModelFileDtorNode	destructor-registration node the static initializer passes with gPakkunModelModelFile
+ov084	0x02130e50	data_ov084_02130e50	sPakkunAttackAnimationFileDtorNode	destructor-registration node the static initializer passes with gPakkunAttackAnimationFile
+ov084	0x02130e5c	data_ov084_02130e5c	sPakkunSleepLoopAnimationFileDtorNode	destructor-registration node the static initializer passes with gPakkunSleepLoopAnimationFile
+ov084	0x02130e68	data_ov084_02130e68	sPakkunDeadAnimationFileDtorNode	destructor-registration node the static initializer passes with gPakkunDeadAnimationFile
+ov084	0x02130e74	data_ov084_02130e74	sPakkunSleepAnimationFileDtorNode	destructor-registration node the static initializer passes with gPakkunSleepAnimationFile
+ov085	0x02130498	data_ov085_02130498	sKinopioModelFileDtorNode	destructor-registration node the static initializer passes with gKinopioModelFile
+ov085	0x021304a4	data_ov085_021304a4	sKinopioIdleAnimFileDtorNode	destructor-registration node the static initializer passes with gKinopioIdleAnimFile
+ov085	0x021304b0	data_ov085_021304b0	sKinopioTalkAnimFileDtorNode	destructor-registration node the static initializer passes with gKinopioTalkAnimFile
+ov085	0x021304fc	data_ov085_021304fc	sPeachRunAnimationFileDtorNode	destructor-registration node the static initializer passes with gPeachRunAnimationFile
+ov085	0x02130508	data_ov085_02130508	sPeachJumpAnimationFileDtorNode	destructor-registration node the static initializer passes with gPeachJumpAnimationFile
+ov085	0x02130514	data_ov085_02130514	sPeachJumpEndAnimationFileDtorNode	destructor-registration node the static initializer passes with gPeachJumpEndAnimationFile
+ov085	0x02130520	data_ov085_02130520	sPeachJumpLoopAnimationFileDtorNode	destructor-registration node the static initializer passes with gPeachJumpLoopAnimationFile
+ov085	0x0213052c	data_ov085_0213052c	sPeachOpWaitAnimationFileDtorNode	destructor-registration node the static initializer passes with gPeachOpWaitAnimationFile
+ov085	0x02130538	data_ov085_02130538	sPeachModelFileDtorNode	destructor-registration node the static initializer passes with gPeachModelFile
+ov085	0x02130544	data_ov085_02130544	sPeachWaitAnimationFileDtorNode	destructor-registration node the static initializer passes with gPeachWaitAnimationFile
+ov085	0x02130550	data_ov085_02130550	sPeachWalkAnimationFileDtorNode	destructor-registration node the static initializer passes with gPeachWalkAnimationFile
+ov100	0x02148670	data_ov100_02148670	sIronBallModelFileDtorNode	destructor-registration node the static initializer passes with gIronBallModelFile
+ov102	0x0214e9d0	data_ov102_0214e9d0	sBmbWalkAnimFileDtorNode	destructor-registration node the static initializer passes with gBmbWalkAnimFile
+ov102	0x0214e9dc	data_ov102_0214e9dc	sBmbCarryAnimFileDtorNode	destructor-registration node the static initializer passes with gBmbCarryAnimFile
+ov102	0x0214ea0c	data_ov102_0214ea0c	sBmbCarryOffsetsDtorNode	destructor-registration node the static initializer passes with gBmbCarryOffsets

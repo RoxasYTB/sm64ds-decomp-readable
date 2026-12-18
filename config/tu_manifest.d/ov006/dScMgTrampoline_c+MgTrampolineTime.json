@@ -54,103 +54,103 @@
       "end": "0x02134d64"
     },
     {
-      "name": ".data.data_ov006_02134d64",
+      "name": ".data.sTrmpPuffGermanSprite1",
       "input_section": ".data",
       "start": "0x02134d64",
       "end": "0x02134d7c"
     },
     {
-      "name": ".data.data_ov006_02134d7c",
+      "name": ".data.sTrmpPuffGermanSprite2",
       "input_section": ".data",
       "start": "0x02134d7c",
       "end": "0x02134d94"
     },
     {
-      "name": ".data.data_ov006_02134d94",
+      "name": ".data.sTrmpPuffItalianSprite1",
       "input_section": ".data",
       "start": "0x02134d94",
       "end": "0x02134dac"
     },
     {
-      "name": ".data.data_ov006_02134dac",
+      "name": ".data.sTrmpPuffFrenchSprite1",
       "input_section": ".data",
       "start": "0x02134dac",
       "end": "0x02134dc4"
     },
     {
-      "name": ".data.data_ov006_02134dc4",
+      "name": ".data.sTrmpPuffEnglishSprite0",
       "input_section": ".data",
       "start": "0x02134dc4",
       "end": "0x02134ddc"
     },
     {
-      "name": ".data.data_ov006_02134ddc",
+      "name": ".data.sTrmpPuffFrenchSprite0",
       "input_section": ".data",
       "start": "0x02134ddc",
       "end": "0x02134df4"
     },
     {
-      "name": ".data.data_ov006_02134df4",
+      "name": ".data.sTrmpPuffFrenchSprite2",
       "input_section": ".data",
       "start": "0x02134df4",
       "end": "0x02134e0c"
     },
     {
-      "name": ".data.data_ov006_02134e0c",
+      "name": ".data.sTrmpPuffSpanishSprite2",
       "input_section": ".data",
       "start": "0x02134e0c",
       "end": "0x02134e24"
     },
     {
-      "name": ".data.data_ov006_02134e24",
+      "name": ".data.sTrmpPuffSpanishSprite1",
       "input_section": ".data",
       "start": "0x02134e24",
       "end": "0x02134e3c"
     },
     {
-      "name": ".data.data_ov006_02134e3c",
+      "name": ".data.sTrmpPuffEnglishSprite2",
       "input_section": ".data",
       "start": "0x02134e3c",
       "end": "0x02134e54"
     },
     {
-      "name": ".data.data_ov006_02134e54",
+      "name": ".data.sTrmpPuffSpanishSprite0",
       "input_section": ".data",
       "start": "0x02134e54",
       "end": "0x02134e6c"
     },
     {
-      "name": ".data.data_ov006_02134e6c",
+      "name": ".data.sTrmpPuffGermanSprite0",
       "input_section": ".data",
       "start": "0x02134e6c",
       "end": "0x02134e84"
     },
     {
-      "name": ".data.data_ov006_02134e84",
+      "name": ".data.sTrmpPuffEnglishSprite1",
       "input_section": ".data",
       "start": "0x02134e84",
       "end": "0x02134e9c"
     },
     {
-      "name": ".data.data_ov006_02134e9c",
+      "name": ".data.sTrmpPuffItalianSprite0",
       "input_section": ".data",
       "start": "0x02134e9c",
       "end": "0x02134eb4"
     },
     {
-      "name": ".data.data_ov006_02134eb4",
+      "name": ".data.sTrmpPuffItalianSprite2",
       "input_section": ".data",
       "start": "0x02134eb4",
       "end": "0x02134ecc"
     },
     {
-      "name": ".data.data_ov006_02134ef0",
+      "name": ".data.sTrmpDoorSignSprite1",
       "input_section": ".data",
       "start": "0x02134ef0",
       "end": "0x02134ef8"
     },
     {
-      "name": ".data.data_ov006_02134ef8",
+      "name": ".data.sTrmpDoorSignSprite0",
       "input_section": ".data",
       "start": "0x02134ef8",
       "end": "0x02134f00"
@@ -168,7 +168,7 @@
       "end": "0x02134f0c"
     },
     {
-      "name": ".data.data_ov006_02134f0c",
+      "name": ".data.sTrmpArrowOam",
       "input_section": ".data",
       "start": "0x02134f0c",
       "end": "0x02134f24"
@@ -180,7 +180,7 @@
       "end": "0x02134f28"
     },
     {
-      "name": ".data.data_ov006_02134f28",
+      "name": ".data.sTrmpRowMarkerOam",
       "input_section": ".data",
       "start": "0x02134f28",
       "end": "0x02134f30"
@@ -641,133 +641,133 @@
       "evidence": "initialized ROM object"
     },
     {
-      "symbol": "data_ov006_02134d64",
+      "symbol": "sTrmpPuffGermanSprite1",
       "address": "0x02134d64",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "initialized ROM object"
     },
     {
-      "symbol": "data_ov006_02134d7c",
+      "symbol": "sTrmpPuffGermanSprite2",
       "address": "0x02134d7c",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "initialized ROM object"
     },
     {
-      "symbol": "data_ov006_02134d94",
+      "symbol": "sTrmpPuffItalianSprite1",
       "address": "0x02134d94",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "initialized ROM object"
     },
     {
-      "symbol": "data_ov006_02134dac",
+      "symbol": "sTrmpPuffFrenchSprite1",
       "address": "0x02134dac",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "initialized ROM object"
     },
     {
-      "symbol": "data_ov006_02134dc4",
+      "symbol": "sTrmpPuffEnglishSprite0",
       "address": "0x02134dc4",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "initialized ROM object"
     },
     {
-      "symbol": "data_ov006_02134ddc",
+      "symbol": "sTrmpPuffFrenchSprite0",
       "address": "0x02134ddc",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "initialized ROM object"
     },
     {
-      "symbol": "data_ov006_02134df4",
+      "symbol": "sTrmpPuffFrenchSprite2",
       "address": "0x02134df4",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "initialized ROM object"
     },
     {
-      "symbol": "data_ov006_02134e0c",
+      "symbol": "sTrmpPuffSpanishSprite2",
       "address": "0x02134e0c",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "initialized ROM object"
     },
     {
-      "symbol": "data_ov006_02134e24",
+      "symbol": "sTrmpPuffSpanishSprite1",
       "address": "0x02134e24",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "initialized ROM object"
     },
     {
-      "symbol": "data_ov006_02134e3c",
+      "symbol": "sTrmpPuffEnglishSprite2",
       "address": "0x02134e3c",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "initialized ROM object"
     },
     {
-      "symbol": "data_ov006_02134e54",
+      "symbol": "sTrmpPuffSpanishSprite0",
       "address": "0x02134e54",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "initialized ROM object"
     },
     {
-      "symbol": "data_ov006_02134e6c",
+      "symbol": "sTrmpPuffGermanSprite0",
       "address": "0x02134e6c",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "initialized ROM object"
     },
     {
-      "symbol": "data_ov006_02134e84",
+      "symbol": "sTrmpPuffEnglishSprite1",
       "address": "0x02134e84",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "initialized ROM object"
     },
     {
-      "symbol": "data_ov006_02134e9c",
+      "symbol": "sTrmpPuffItalianSprite0",
       "address": "0x02134e9c",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "initialized ROM object"
     },
     {
-      "symbol": "data_ov006_02134eb4",
+      "symbol": "sTrmpPuffItalianSprite2",
       "address": "0x02134eb4",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "initialized ROM object"
     },
     {
-      "symbol": "data_ov006_02134ef0",
+      "symbol": "sTrmpDoorSignSprite1",
       "address": "0x02134ef0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "initialized ROM object"
     },
     {
-      "symbol": "data_ov006_02134ef8",
+      "symbol": "sTrmpDoorSignSprite0",
       "address": "0x02134ef8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "initialized ROM object"
     },
     {
-      "symbol": "data_ov006_02134f0c",
+      "symbol": "sTrmpArrowOam",
       "address": "0x02134f0c",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "initialized ROM object"
     },
     {
-      "symbol": "data_ov006_02134f28",
+      "symbol": "sTrmpRowMarkerOam",
       "address": "0x02134f28",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -1340,7 +1340,7 @@
       "source": "0x02134f04",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02134ef0",
+      "symbol": "sTrmpDoorSignSprite1",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02134ef0"
@@ -1350,7 +1350,7 @@
       "source": "0x02134f00",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02134ef8",
+      "symbol": "sTrmpDoorSignSprite0",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02134ef8"
@@ -1360,7 +1360,7 @@
       "source": "0x02134f08",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02134f0c",
+      "symbol": "sTrmpArrowOam",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02134f0c"
@@ -1370,7 +1370,7 @@
       "source": "0x02134f24",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02134f28",
+      "symbol": "sTrmpRowMarkerOam",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02134f28"
@@ -1380,7 +1380,7 @@
       "source": "0x02134d28",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02134e9c",
+      "symbol": "sTrmpPuffItalianSprite0",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02134e9c"
@@ -1390,7 +1390,7 @@
       "source": "0x02134d2c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02134d94",
+      "symbol": "sTrmpPuffItalianSprite1",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02134d94"
@@ -1400,7 +1400,7 @@
       "source": "0x02134d30",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02134eb4",
+      "symbol": "sTrmpPuffItalianSprite2",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02134eb4"
@@ -1410,7 +1410,7 @@
       "source": "0x02134d34",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02134e6c",
+      "symbol": "sTrmpPuffGermanSprite0",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02134e6c"
@@ -1420,7 +1420,7 @@
       "source": "0x02134d38",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02134d64",
+      "symbol": "sTrmpPuffGermanSprite1",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02134d64"
@@ -1430,7 +1430,7 @@
       "source": "0x02134d3c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02134d7c",
+      "symbol": "sTrmpPuffGermanSprite2",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02134d7c"
@@ -1440,7 +1440,7 @@
       "source": "0x02134d40",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02134dc4",
+      "symbol": "sTrmpPuffEnglishSprite0",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02134dc4"
@@ -1450,7 +1450,7 @@
       "source": "0x02134d44",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02134e84",
+      "symbol": "sTrmpPuffEnglishSprite1",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02134e84"
@@ -1460,7 +1460,7 @@
       "source": "0x02134d48",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02134e3c",
+      "symbol": "sTrmpPuffEnglishSprite2",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02134e3c"
@@ -1470,7 +1470,7 @@
       "source": "0x02134d4c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02134e54",
+      "symbol": "sTrmpPuffSpanishSprite0",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02134e54"
@@ -1480,7 +1480,7 @@
       "source": "0x02134d50",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02134e24",
+      "symbol": "sTrmpPuffSpanishSprite1",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02134e24"
@@ -1490,7 +1490,7 @@
       "source": "0x02134d54",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02134e0c",
+      "symbol": "sTrmpPuffSpanishSprite2",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02134e0c"
@@ -1500,7 +1500,7 @@
       "source": "0x02134d58",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02134ddc",
+      "symbol": "sTrmpPuffFrenchSprite0",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02134ddc"
@@ -1510,7 +1510,7 @@
       "source": "0x02134d5c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02134dac",
+      "symbol": "sTrmpPuffFrenchSprite1",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02134dac"
@@ -1520,7 +1520,7 @@
       "source": "0x02134d60",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov006_02134df4",
+      "symbol": "sTrmpPuffFrenchSprite2",
       "addend": 0,
       "target_module": "ov006",
       "target_address": "0x02134df4"
@@ -1745,119 +1745,119 @@
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02134d64",
+          "section": ".data.sTrmpPuffGermanSprite1",
           "start": "0x02134d64",
           "end": "0x02134d7c",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02134d7c",
+          "section": ".data.sTrmpPuffGermanSprite2",
           "start": "0x02134d7c",
           "end": "0x02134d94",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02134d94",
+          "section": ".data.sTrmpPuffItalianSprite1",
           "start": "0x02134d94",
           "end": "0x02134dac",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02134dac",
+          "section": ".data.sTrmpPuffFrenchSprite1",
           "start": "0x02134dac",
           "end": "0x02134dc4",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02134dc4",
+          "section": ".data.sTrmpPuffEnglishSprite0",
           "start": "0x02134dc4",
           "end": "0x02134ddc",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02134ddc",
+          "section": ".data.sTrmpPuffFrenchSprite0",
           "start": "0x02134ddc",
           "end": "0x02134df4",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02134df4",
+          "section": ".data.sTrmpPuffFrenchSprite2",
           "start": "0x02134df4",
           "end": "0x02134e0c",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02134e0c",
+          "section": ".data.sTrmpPuffSpanishSprite2",
           "start": "0x02134e0c",
           "end": "0x02134e24",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02134e24",
+          "section": ".data.sTrmpPuffSpanishSprite1",
           "start": "0x02134e24",
           "end": "0x02134e3c",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02134e3c",
+          "section": ".data.sTrmpPuffEnglishSprite2",
           "start": "0x02134e3c",
           "end": "0x02134e54",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02134e54",
+          "section": ".data.sTrmpPuffSpanishSprite0",
           "start": "0x02134e54",
           "end": "0x02134e6c",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02134e6c",
+          "section": ".data.sTrmpPuffGermanSprite0",
           "start": "0x02134e6c",
           "end": "0x02134e84",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02134e84",
+          "section": ".data.sTrmpPuffEnglishSprite1",
           "start": "0x02134e84",
           "end": "0x02134e9c",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02134e9c",
+          "section": ".data.sTrmpPuffItalianSprite0",
           "start": "0x02134e9c",
           "end": "0x02134eb4",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02134eb4",
+          "section": ".data.sTrmpPuffItalianSprite2",
           "start": "0x02134eb4",
           "end": "0x02134ecc",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02134ef0",
+          "section": ".data.sTrmpDoorSignSprite1",
           "start": "0x02134ef0",
           "end": "0x02134ef8",
           "differingBytes": 0,
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02134ef8",
+          "section": ".data.sTrmpDoorSignSprite0",
           "start": "0x02134ef8",
           "end": "0x02134f00",
           "differingBytes": 0,
@@ -1878,7 +1878,7 @@
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02134f0c",
+          "section": ".data.sTrmpArrowOam",
           "start": "0x02134f0c",
           "end": "0x02134f24",
           "differingBytes": 0,
@@ -1892,7 +1892,7 @@
           "firstDiff": null
         },
         {
-          "section": ".data.data_ov006_02134f28",
+          "section": ".data.sTrmpRowMarkerOam",
           "start": "0x02134f28",
           "end": "0x02134f30",
           "differingBytes": 0,
@@ -1995,7 +1995,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02134d64",
+            "section": ".data.sTrmpPuffGermanSprite1",
             "original": [
               66
             ],
@@ -2004,7 +2004,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02134d7c",
+            "section": ".data.sTrmpPuffGermanSprite2",
             "original": [
               67
             ],
@@ -2013,7 +2013,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02134d94",
+            "section": ".data.sTrmpPuffItalianSprite1",
             "original": [
               68
             ],
@@ -2022,7 +2022,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02134dac",
+            "section": ".data.sTrmpPuffFrenchSprite1",
             "original": [
               69
             ],
@@ -2031,7 +2031,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02134dc4",
+            "section": ".data.sTrmpPuffEnglishSprite0",
             "original": [
               70
             ],
@@ -2040,7 +2040,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02134ddc",
+            "section": ".data.sTrmpPuffFrenchSprite0",
             "original": [
               71
             ],
@@ -2049,7 +2049,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02134df4",
+            "section": ".data.sTrmpPuffFrenchSprite2",
             "original": [
               72
             ],
@@ -2058,7 +2058,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02134e0c",
+            "section": ".data.sTrmpPuffSpanishSprite2",
             "original": [
               73
             ],
@@ -2067,7 +2067,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02134e24",
+            "section": ".data.sTrmpPuffSpanishSprite1",
             "original": [
               74
             ],
@@ -2076,7 +2076,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02134e3c",
+            "section": ".data.sTrmpPuffEnglishSprite2",
             "original": [
               75
             ],
@@ -2085,7 +2085,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02134e54",
+            "section": ".data.sTrmpPuffSpanishSprite0",
             "original": [
               76
             ],
@@ -2094,7 +2094,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02134e6c",
+            "section": ".data.sTrmpPuffGermanSprite0",
             "original": [
               61
             ],
@@ -2103,7 +2103,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02134e84",
+            "section": ".data.sTrmpPuffEnglishSprite1",
             "original": [
               62
             ],
@@ -2112,7 +2112,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02134e9c",
+            "section": ".data.sTrmpPuffItalianSprite0",
             "original": [
               63
             ],
@@ -2121,7 +2121,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02134eb4",
+            "section": ".data.sTrmpPuffItalianSprite2",
             "original": [
               64
             ],
@@ -2130,7 +2130,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02134ef0",
+            "section": ".data.sTrmpDoorSignSprite1",
             "original": [
               25
             ],
@@ -2139,7 +2139,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02134ef8",
+            "section": ".data.sTrmpDoorSignSprite0",
             "original": [
               28
             ],
@@ -2166,7 +2166,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02134f0c",
+            "section": ".data.sTrmpArrowOam",
             "original": [
               65
             ],
@@ -2184,7 +2184,7 @@
             ]
           },
           {
-            "section": ".data.data_ov006_02134f28",
+            "section": ".data.sTrmpRowMarkerOam",
             "original": [
               10
             ],

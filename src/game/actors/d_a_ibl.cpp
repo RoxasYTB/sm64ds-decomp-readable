@@ -5,12 +5,6 @@
  * 0 spawner, 1 free roll, 2 path (slope speed), 3 off-path (breaks at
  * mKillY), 4 path (ramps to the cap). Positions and speeds are 20.12;
  * angles are 0x10000 per turn; model and shadow matrices take pos >> 3.
- *
- * .text 0x02141f04..0x021431c4, between daBtfly_c_classInit and
- * daWanwan2_c's D1. Out-of-line destructor is the key function (D1
- * 0x02141f04, D0 0x02141f4c), so this TU emits the vtable and RTTI.
- * ROM-ascending under defer_codegen off. Factory daIbl_c_classInit
- * at 0x0214316c.
  */
 /* leftovers:
  * - The eight helpers' names (CheckContact through SpawnerBehavior) are
@@ -96,10 +90,16 @@ extern int gLevelMinY;
 
 typedef void (daIbl_c::*IblKindHandler)();
 
-/* This TU's statics, in the order the retail initializer (0x021474e8)
+/* This TU's statics, in the order the retail initializer
  * builds them: the ball's model handle (d_a_btfly.cpp also reads it,
  * through an extern), then one handler per kind. */
-ModelFile data_ov100_02148668(0x9c00);
+/* Runtime asset handles. IDs below 0x8000 index overlay 0's file table;
+   0x9c00 + n is file n of ARCHIVE/ar1.narc. */
+enum daIbl_c_AssetId {
+    ASSET_IRON_BALL_BMD = 0x9c00
+};
+
+ModelFile gIronBallModelFile(ASSET_IRON_BALL_BMD);
 
 IblKindHandler gIblKindHandlers[5] = {
     &daIbl_c::SpawnerBehavior, &daIbl_c::FreeRollBehavior, &daIbl_c::PathBehavior,
@@ -348,9 +348,7 @@ int daIbl_c::AdvancePath() {
 }
 
 /* Kinds 2 and 4, the path followers. First the knock-away death that
- * KillByInvincibleChar starts: UpdateKillByWallOrGround (a sibling of
- * dEnemyBase_c's UpdateKillByInvincibleChar at 0x020ad838, same mDeathState 8
- * check) steps it (0 = not dying, 1 = still spinning, 2 = it just ended; with
+ * KillByInvincibleChar starts: UpdateKillByWallOrGround steps it (0 = not dying, 1 = still spinning, 2 = it just ended; with
  * the flags 3 passed here it also spawns the coin and calls
  * KillAndTrackInDeathTable itself before returning 2) and, on 2, the ball
  * puffs (a Particle) and plays the break sound. Then the contact check, and with mDeathState 8 the handler
@@ -504,20 +502,6 @@ void daIbl_c::RollOffBehavior() {
     mdCcAc_c.Update();
 }
 
-/* Kind 1, the free-rolling ball: after the knock-away death step and the
-   contact check (a mDeathState of 8 ends the handler), it bounces off walls
-   and rolls down slopes. A wall hit reflects the heading and rebuilds the
-   velocity as speed times the sine and cosine table's entries for the new
-   heading (X from the even entry, Z from the odd), then three times the
-   wall normal is subtracted from the velocity. On the ground it adds three times the floor normal's X and Z
-   to the velocity and, on flat ground (normal Y == 0x1000, 1.0), caps its speed at
-   0x1c000 (28 units/frame), pointing the heading along the velocity and
-   advancing the position along it. A touch-down plays the landing sound and
-   dust; otherwise it plays the rolling sound. Its legacy source carried the
-   recovered name Butterfly_Kill ("daBtfly_c::Kill, from vtable slot
-   identity"); no vtable holds it -- its only reference is the
-   pointer-to-member constant at 0x02147f18 that seeds entry 1 of
-   Behavior's table. */
 void daIbl_c::FreeRollBehavior() {
     int r;
     MakeVanishLuigiWork(mdCcAc_c);
@@ -660,7 +644,7 @@ int daIbl_c::CleanupResources()
         (dispenser->mLiveBalls)--;
     }
 
-    data_ov100_02148668.Release();
+    gIronBallModelFile.Release();
     return 1;
 }
 
@@ -703,7 +687,7 @@ int daIbl_c::InitResources()
     int kind;
     int d;
 
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(data_ov100_02148668), 1, -1);
+    mModel.SetFile(dExtSimpleModel_c::LoadFile(gIronBallModelFile), 1, -1);
     if (mShadowModel.InitCylinder() == 0)
         return 0;
     mVertAccel = -0x4000;

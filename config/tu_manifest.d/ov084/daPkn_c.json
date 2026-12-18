@@ -216,67 +216,67 @@
   ],
   "data": [
     {
-      "symbol": "data_ov084_02130ba4",
+      "symbol": "sStateSleepPmf",
       "address": "0x02130ba4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into data_ov084_02130e80; target matched to the retail .data relocation"
+      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into sPknStates; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov084_02130bac",
+      "symbol": "sStateWakePmf",
       "address": "0x02130bac",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into data_ov084_02130e80; target matched to the retail .data relocation"
+      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into sPknStates; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov084_02130bb4",
+      "symbol": "sStateWaitPmf",
       "address": "0x02130bb4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into data_ov084_02130e80; target matched to the retail .data relocation"
+      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into sPknStates; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov084_02130bbc",
+      "symbol": "sStateBitePmf",
       "address": "0x02130bbc",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into data_ov084_02130e80; target matched to the retail .data relocation"
+      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into sPknStates; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov084_02130bc4",
+      "symbol": "sStateDozePmf",
       "address": "0x02130bc4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into data_ov084_02130e80; target matched to the retail .data relocation"
+      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into sPknStates; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov084_02130bcc",
+      "symbol": "sStateDiePmf",
       "address": "0x02130bcc",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into data_ov084_02130e80; target matched to the retail .data relocation"
+      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into sPknStates; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov084_02130bd4",
+      "symbol": "sStateGonePmf",
       "address": "0x02130bd4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into data_ov084_02130e80; target matched to the retail .data relocation"
+      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into sPknStates; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov084_02130bdc",
+      "symbol": "sStateShrinkPmf",
       "address": "0x02130bdc",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into data_ov084_02130e80; target matched to the retail .data relocation"
+      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into sPknStates; target matched to the retail .data relocation"
     },
     {
-      "symbol": "data_ov084_02130be4",
+      "symbol": "sStateRegrowPmf",
       "address": "0x02130be4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
-      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into data_ov084_02130e80; target matched to the retail .data relocation"
+      "evidence": "compiler-generated member-pointer literal (function word plus zero adjustment) that the initializer copies into sPknStates; target matched to the retail .data relocation"
     },
     {
       "symbol": "_ZTS7daPkn_c",
@@ -307,20 +307,20 @@
   ],
   "rodata": [
     {
-      "symbol": "data_ov084_021302ec",
+      "symbol": "sPoseBones",
       "address": "0x021302ec",
       "size": "0x8",
       "binding": "STB_GLOBAL"
     },
     {
-      "symbol": "data_ov084_021302f4",
+      "symbol": "sPknAnimFiles",
       "address": "0x021302f4",
       "size": "0x18",
       "binding": "STB_GLOBAL",
       "evidence": "six shared animation handles, reached indirectly so this TU owns the pointer list"
     },
     {
-      "symbol": "data_ov084_0213030c",
+      "symbol": "sDieSlideCurve",
       "address": "0x0213030c",
       "size": "0x14",
       "binding": "STB_GLOBAL",
@@ -334,7 +334,7 @@
       "evidence": "per-frame particle height"
     },
     {
-      "symbol": "data_ov084_02130334",
+      "symbol": "sDieRiseCurve",
       "address": "0x02130334",
       "size": "0x28",
       "binding": "STB_GLOBAL",
@@ -343,105 +343,105 @@
   ],
   "bss": [
     {
-      "symbol": "data_ov084_02130df4",
+      "symbol": "gPakkunSleepLoopAnimationFile",
       "address": "0x02130df4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with id 0x3d5 through _ZN8AnimFileC1Ej and registered with _ZN8AnimFileD1Ev, as in retail"
     },
     {
-      "symbol": "data_ov084_02130dfc",
+      "symbol": "gPakkunModelModelFile",
       "address": "0x02130dfc",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "model resource handle constructed with id 0x3d3 and registered with _ZN9ModelFileD1Ev, as in retail; d_a_f_pkn.cpp reads it by this name"
     },
     {
-      "symbol": "data_ov084_02130e04",
+      "symbol": "gPakkunFireAnimationFile",
       "address": "0x02130e04",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with id 0x3d1 through _ZN8AnimFileC1Ej and registered with _ZN8AnimFileD1Ev, as in retail"
     },
     {
-      "symbol": "data_ov084_02130e0c",
+      "symbol": "gPakkunSleepAnimationFile",
       "address": "0x02130e0c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with id 0x3d4 through _ZN8AnimFileC1Ej and registered with _ZN8AnimFileD1Ev, as in retail"
     },
     {
-      "symbol": "data_ov084_02130e14",
+      "symbol": "gPakkunAttackAnimationFile",
       "address": "0x02130e14",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with id 0x3cf through _ZN8AnimFileC1Ej and registered with _ZN8AnimFileD1Ev, as in retail"
     },
     {
-      "symbol": "data_ov084_02130e1c",
+      "symbol": "gPakkunFireEdAnimationFile",
       "address": "0x02130e1c",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with id 0x3d2 through _ZN8AnimFileC1Ej and registered with _ZN8AnimFileD1Ev, as in retail"
     },
     {
-      "symbol": "data_ov084_02130e24",
+      "symbol": "gPakkunDeadAnimationFile",
       "address": "0x02130e24",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "animation resource handle constructed with id 0x3d0 through _ZN8AnimFileC1Ej and registered with _ZN8AnimFileD1Ev, as in retail"
     },
     {
-      "symbol": "data_ov084_02130e2c",
+      "symbol": "sPakkunFireAnimationFileDtorNode",
       "address": "0x02130e2c",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated destructor-registration node, the third __register_global_object argument at the matching retail initializer site"
     },
     {
-      "symbol": "data_ov084_02130e38",
+      "symbol": "sPakkunFireEdAnimationFileDtorNode",
       "address": "0x02130e38",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated destructor-registration node, the third __register_global_object argument at the matching retail initializer site"
     },
     {
-      "symbol": "data_ov084_02130e44",
+      "symbol": "sPakkunModelModelFileDtorNode",
       "address": "0x02130e44",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated destructor-registration node, the third __register_global_object argument at the matching retail initializer site"
     },
     {
-      "symbol": "data_ov084_02130e50",
+      "symbol": "sPakkunAttackAnimationFileDtorNode",
       "address": "0x02130e50",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated destructor-registration node, the third __register_global_object argument at the matching retail initializer site"
     },
     {
-      "symbol": "data_ov084_02130e5c",
+      "symbol": "sPakkunSleepLoopAnimationFileDtorNode",
       "address": "0x02130e5c",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated destructor-registration node, the third __register_global_object argument at the matching retail initializer site"
     },
     {
-      "symbol": "data_ov084_02130e68",
+      "symbol": "sPakkunDeadAnimationFileDtorNode",
       "address": "0x02130e68",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated destructor-registration node, the third __register_global_object argument at the matching retail initializer site"
     },
     {
-      "symbol": "data_ov084_02130e74",
+      "symbol": "sPakkunSleepAnimationFileDtorNode",
       "address": "0x02130e74",
       "size": "0xc",
       "binding": "STB_GLOBAL",
       "evidence": "compiler-generated destructor-registration node, the third __register_global_object argument at the matching retail initializer site"
     },
     {
-      "symbol": "data_ov084_02130e80",
+      "symbol": "sPknStates",
       "address": "0x02130e80",
       "size": "0x48",
       "binding": "STB_GLOBAL",
@@ -457,31 +457,31 @@
   ],
   "notes": [
     "Hand-written, not the generator's output. tools/tubuild.py create produced a starting point with 25 declaration CONFLICTs and one truncated declaration; the preamble was replaced wholesale and every conflict resolved (see the notes below and the file's own header comment). Function bodies were carried from the legacy one-function sources. See notes/tu-promotion-conventions.md for the declaration policy and notes/translation-unit-reconstruction-plan.md section 7.3 for what the generator does and does not attempt.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN14dExtAnmModel_c7SetAnimEP8BCA_Filei5Fix12IiEj' differs between the legacy file that used to hold func_ov084_0212ebb4 and the one that held func_ov084_0212ec04; kept the first, the other is commented out for review; resolved by discarding the generated preamble outright and hand-writing the TU under the declaration policy the file header then stated: ONE file-scope extern \"C\" region carrying only what the C++-named members need, spelled to agree with every user in the TU, and every free member wrapped in its own extern \"C\" block. The six shared-file records (data_ov084_02130dfc/02130df4/02130e0c/02130e14/02130e24 and gAbukuModelFile) took one agreed two-word view, `struct PknSharedFile { int id; void *file; }`, so the contradictory `[1]`/`.w[1]`/`&x` spellings all became `.file`; the daPly_c and dActor_c entries took void* so f6d8's void* actor binds without a cast; Sound::PlaySub kept the int return func_ov084_0212fa7c tests. include/decl_common.h was dropped: it contradicts five of this TU's own members. No TUBUILD CONFLICT marker survives in the source. 24/24 byte-match.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN14dExtAnmModel_c7SetAnimEP8BCA_Filei5Fix12IiEj' differs between the legacy file that used to hold func_ov084_0212ebb4 and the one that held func_ov084_0212ef00; kept the first, the other is commented out for review; resolved by discarding the generated preamble outright and hand-writing the TU under the declaration policy the file header then stated: ONE file-scope extern \"C\" region carrying only what the C++-named members need, spelled to agree with every user in the TU, and every free member wrapped in its own extern \"C\" block. The six shared-file records (data_ov084_02130dfc/02130df4/02130e0c/02130e14/02130e24 and gAbukuModelFile) took one agreed two-word view, `struct PknSharedFile { int id; void *file; }`, so the contradictory `[1]`/`.w[1]`/`&x` spellings all became `.file`; the daPly_c and dActor_c entries took void* so f6d8's void* actor binds without a cast; Sound::PlaySub kept the int return func_ov084_0212fa7c tests. include/decl_common.h was dropped: it contradicts five of this TU's own members. No TUBUILD CONFLICT marker survives in the source. 24/24 byte-match.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'func_02012694' differs between the legacy file that used to hold func_ov084_0212ef00 and the one that held func_ov084_0212f33c; kept the first, the other is commented out for review; resolved by discarding the generated preamble outright and hand-writing the TU under the declaration policy the file header then stated: ONE file-scope extern \"C\" region carrying only what the C++-named members need, spelled to agree with every user in the TU, and every free member wrapped in its own extern \"C\" block. The six shared-file records (data_ov084_02130dfc/02130df4/02130e0c/02130e14/02130e24 and gAbukuModelFile) took one agreed two-word view, `struct PknSharedFile { int id; void *file; }`, so the contradictory `[1]`/`.w[1]`/`&x` spellings all became `.file`; the daPly_c and dActor_c entries took void* so f6d8's void* actor binds without a cast; Sound::PlaySub kept the int return func_ov084_0212fa7c tests. include/decl_common.h was dropped: it contradicts five of this TU's own members. No TUBUILD CONFLICT marker survives in the source. 24/24 byte-match.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN15dExtFrameCtrl_c8FinishedEv' differs between the legacy file that used to hold func_ov084_0212f460 and the one that held func_ov084_0212f588; kept the first, the other is commented out for review; resolved by discarding the generated preamble outright and hand-writing the TU under the declaration policy the file header then stated: ONE file-scope extern \"C\" region carrying only what the C++-named members need, spelled to agree with every user in the TU, and every free member wrapped in its own extern \"C\" block. The six shared-file records (data_ov084_02130dfc/02130df4/02130e0c/02130e14/02130e24 and gAbukuModelFile) took one agreed two-word view, `struct PknSharedFile { int id; void *file; }`, so the contradictory `[1]`/`.w[1]`/`&x` spellings all became `.file`; the daPly_c and dActor_c entries took void* so f6d8's void* actor binds without a cast; Sound::PlaySub kept the int return func_ov084_0212fa7c tests. include/decl_common.h was dropped: it contradicts five of this TU's own members. No TUBUILD CONFLICT marker survives in the source. 24/24 byte-match.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN14dExtAnmModel_c7SetAnimEP8BCA_Filei5Fix12IiEj' differs between the legacy file that used to hold func_ov084_0212ebb4 and the one that held func_ov084_0212f588; kept the first, the other is commented out for review; resolved by discarding the generated preamble outright and hand-writing the TU under the declaration policy the file header then stated: ONE file-scope extern \"C\" region carrying only what the C++-named members need, spelled to agree with every user in the TU, and every free member wrapped in its own extern \"C\" block. The six shared-file records (data_ov084_02130dfc/02130df4/02130e0c/02130e14/02130e24 and gAbukuModelFile) took one agreed two-word view, `struct PknSharedFile { int id; void *file; }`, so the contradictory `[1]`/`.w[1]`/`&x` spellings all became `.file`; the daPly_c and dActor_c entries took void* so f6d8's void* actor binds without a cast; Sound::PlaySub kept the int return func_ov084_0212fa7c tests. include/decl_common.h was dropped: it contradicts five of this TU's own members. No TUBUILD CONFLICT marker survives in the source. 24/24 byte-match.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN5Sound7PlaySubEjjj5Fix12IiEb' differs between the legacy file that used to hold func_ov084_0212f460 and the one that held func_ov084_0212f630; kept the first, the other is commented out for review; resolved by discarding the generated preamble outright and hand-writing the TU under the declaration policy the file header then stated: ONE file-scope extern \"C\" region carrying only what the C++-named members need, spelled to agree with every user in the TU, and every free member wrapped in its own extern \"C\" block. The six shared-file records (data_ov084_02130dfc/02130df4/02130e0c/02130e14/02130e24 and gAbukuModelFile) took one agreed two-word view, `struct PknSharedFile { int id; void *file; }`, so the contradictory `[1]`/`.w[1]`/`&x` spellings all became `.file`; the daPly_c and dActor_c entries took void* so f6d8's void* actor binds without a cast; Sound::PlaySub kept the int return func_ov084_0212fa7c tests. include/decl_common.h was dropped: it contradicts five of this TU's own members. No TUBUILD CONFLICT marker survives in the source. 24/24 byte-match.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN15dExtFrameCtrl_c8FinishedEv' differs between the legacy file that used to hold func_ov084_0212f460 and the one that held func_ov084_0212f630; kept the first, the other is commented out for review; resolved by discarding the generated preamble outright and hand-writing the TU under the declaration policy the file header then stated: ONE file-scope extern \"C\" region carrying only what the C++-named members need, spelled to agree with every user in the TU, and every free member wrapped in its own extern \"C\" block. The six shared-file records (data_ov084_02130dfc/02130df4/02130e0c/02130e14/02130e24 and gAbukuModelFile) took one agreed two-word view, `struct PknSharedFile { int id; void *file; }`, so the contradictory `[1]`/`.w[1]`/`&x` spellings all became `.file`; the daPly_c and dActor_c entries took void* so f6d8's void* actor binds without a cast; Sound::PlaySub kept the int return func_ov084_0212fa7c tests. include/decl_common.h was dropped: it contradicts five of this TU's own members. No TUBUILD CONFLICT marker survives in the source. 24/24 byte-match.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN14dExtAnmModel_c7SetAnimEP8BCA_Filei5Fix12IiEj' differs between the legacy file that used to hold func_ov084_0212ebb4 and the one that held func_ov084_0212f630; kept the first, the other is commented out for review; resolved by discarding the generated preamble outright and hand-writing the TU under the declaration policy the file header then stated: ONE file-scope extern \"C\" region carrying only what the C++-named members need, spelled to agree with every user in the TU, and every free member wrapped in its own extern \"C\" block. The six shared-file records (data_ov084_02130dfc/02130df4/02130e0c/02130e14/02130e24 and gAbukuModelFile) took one agreed two-word view, `struct PknSharedFile { int id; void *file; }`, so the contradictory `[1]`/`.w[1]`/`&x` spellings all became `.file`; the daPly_c and dActor_c entries took void* so f6d8's void* actor binds without a cast; Sound::PlaySub kept the int return func_ov084_0212fa7c tests. include/decl_common.h was dropped: it contradicts five of this TU's own members. No TUBUILD CONFLICT marker survives in the source. 24/24 byte-match.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'func_0201267c' differs between the legacy file that used to hold func_ov084_0212ebb4 and the one that held func_ov084_0212f6d8; kept the first, the other is commented out for review; resolved by discarding the generated preamble outright and hand-writing the TU under the declaration policy the file header then stated: ONE file-scope extern \"C\" region carrying only what the C++-named members need, spelled to agree with every user in the TU, and every free member wrapped in its own extern \"C\" block. The six shared-file records (data_ov084_02130dfc/02130df4/02130e0c/02130e14/02130e24 and gAbukuModelFile) took one agreed two-word view, `struct PknSharedFile { int id; void *file; }`, so the contradictory `[1]`/`.w[1]`/`&x` spellings all became `.file`; the daPly_c and dActor_c entries took void* so f6d8's void* actor binds without a cast; Sound::PlaySub kept the int return func_ov084_0212fa7c tests. include/decl_common.h was dropped: it contradicts five of this TU's own members. No TUBUILD CONFLICT marker survives in the source. 24/24 byte-match.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN15dExtFrameCtrl_c8FinishedEv' differs between the legacy file that used to hold func_ov084_0212f460 and the one that held func_ov084_0212f6d8; kept the first, the other is commented out for review; resolved by discarding the generated preamble outright and hand-writing the TU under the declaration policy the file header then stated: ONE file-scope extern \"C\" region carrying only what the C++-named members need, spelled to agree with every user in the TU, and every free member wrapped in its own extern \"C\" block. The six shared-file records (data_ov084_02130dfc/02130df4/02130e0c/02130e14/02130e24 and gAbukuModelFile) took one agreed two-word view, `struct PknSharedFile { int id; void *file; }`, so the contradictory `[1]`/`.w[1]`/`&x` spellings all became `.file`; the daPly_c and dActor_c entries took void* so f6d8's void* actor binds without a cast; Sound::PlaySub kept the int return func_ov084_0212fa7c tests. include/decl_common.h was dropped: it contradicts five of this TU's own members. No TUBUILD CONFLICT marker survives in the source. 24/24 byte-match.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN8dActor_c10FindWithIDEj' differs between the legacy file that used to hold func_ov084_0212ef00 and the one that held func_ov084_0212f6d8; kept the first, the other is commented out for review; resolved by discarding the generated preamble outright and hand-writing the TU under the declaration policy the file header then stated: ONE file-scope extern \"C\" region carrying only what the C++-named members need, spelled to agree with every user in the TU, and every free member wrapped in its own extern \"C\" block. The six shared-file records (data_ov084_02130dfc/02130df4/02130e0c/02130e14/02130e24 and gAbukuModelFile) took one agreed two-word view, `struct PknSharedFile { int id; void *file; }`, so the contradictory `[1]`/`.w[1]`/`&x` spellings all became `.file`; the daPly_c and dActor_c entries took void* so f6d8's void* actor binds without a cast; Sound::PlaySub kept the int return func_ov084_0212fa7c tests. include/decl_common.h was dropped: it contradicts five of this TU's own members. No TUBUILD CONFLICT marker survives in the source. 24/24 byte-match.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN7daPly_c16IncMegaKillCountEv' differs between the legacy file that used to hold func_ov084_0212ef00 and the one that held func_ov084_0212f6d8; kept the first, the other is commented out for review; resolved by discarding the generated preamble outright and hand-writing the TU under the declaration policy the file header then stated: ONE file-scope extern \"C\" region carrying only what the C++-named members need, spelled to agree with every user in the TU, and every free member wrapped in its own extern \"C\" block. The six shared-file records (data_ov084_02130dfc/02130df4/02130e0c/02130e14/02130e24 and gAbukuModelFile) took one agreed two-word view, `struct PknSharedFile { int id; void *file; }`, so the contradictory `[1]`/`.w[1]`/`&x` spellings all became `.file`; the daPly_c and dActor_c entries took void* so f6d8's void* actor binds without a cast; Sound::PlaySub kept the int return func_ov084_0212fa7c tests. include/decl_common.h was dropped: it contradicts five of this TU's own members. No TUBUILD CONFLICT marker survives in the source. 24/24 byte-match.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'func_02012694' differs between the legacy file that used to hold func_ov084_0212ef00 and the one that held func_ov084_0212f6d8; kept the first, the other is commented out for review; resolved by discarding the generated preamble outright and hand-writing the TU under the declaration policy the file header then stated: ONE file-scope extern \"C\" region carrying only what the C++-named members need, spelled to agree with every user in the TU, and every free member wrapped in its own extern \"C\" block. The six shared-file records (data_ov084_02130dfc/02130df4/02130e0c/02130e14/02130e24 and gAbukuModelFile) took one agreed two-word view, `struct PknSharedFile { int id; void *file; }`, so the contradictory `[1]`/`.w[1]`/`&x` spellings all became `.file`; the daPly_c and dActor_c entries took void* so f6d8's void* actor binds without a cast; Sound::PlaySub kept the int return func_ov084_0212fa7c tests. include/decl_common.h was dropped: it contradicts five of this TU's own members. No TUBUILD CONFLICT marker survives in the source. 24/24 byte-match.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN7daPly_c4HurtERK7Vector3j5Fix12IiEjjj' differs between the legacy file that used to hold func_ov084_0212ef00 and the one that held func_ov084_0212f6d8; kept the first, the other is commented out for review; resolved by discarding the generated preamble outright and hand-writing the TU under the declaration policy the file header then stated: ONE file-scope extern \"C\" region carrying only what the C++-named members need, spelled to agree with every user in the TU, and every free member wrapped in its own extern \"C\" block. The six shared-file records (data_ov084_02130dfc/02130df4/02130e0c/02130e14/02130e24 and gAbukuModelFile) took one agreed two-word view, `struct PknSharedFile { int id; void *file; }`, so the contradictory `[1]`/`.w[1]`/`&x` spellings all became `.file`; the daPly_c and dActor_c entries took void* so f6d8's void* actor binds without a cast; Sound::PlaySub kept the int return func_ov084_0212fa7c tests. include/decl_common.h was dropped: it contradicts five of this TU's own members. No TUBUILD CONFLICT marker survives in the source. 24/24 byte-match.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN15dExtFrameCtrl_c8FinishedEv' differs between the legacy file that used to hold func_ov084_0212f460 and the one that held func_ov084_0212fa7c; kept the first, the other is commented out for review; resolved by discarding the generated preamble outright and hand-writing the TU under the declaration policy the file header then stated: ONE file-scope extern \"C\" region carrying only what the C++-named members need, spelled to agree with every user in the TU, and every free member wrapped in its own extern \"C\" block. The six shared-file records (data_ov084_02130dfc/02130df4/02130e0c/02130e14/02130e24 and gAbukuModelFile) took one agreed two-word view, `struct PknSharedFile { int id; void *file; }`, so the contradictory `[1]`/`.w[1]`/`&x` spellings all became `.file`; the daPly_c and dActor_c entries took void* so f6d8's void* actor binds without a cast; Sound::PlaySub kept the int return func_ov084_0212fa7c tests. include/decl_common.h was dropped: it contradicts five of this TU's own members. No TUBUILD CONFLICT marker survives in the source. 24/24 byte-match.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN14dExtAnmModel_c7SetAnimEP8BCA_Filei5Fix12IiEj' differs between the legacy file that used to hold func_ov084_0212ebb4 and the one that held func_ov084_0212fa7c; kept the first, the other is commented out for review; resolved by discarding the generated preamble outright and hand-writing the TU under the declaration policy the file header then stated: ONE file-scope extern \"C\" region carrying only what the C++-named members need, spelled to agree with every user in the TU, and every free member wrapped in its own extern \"C\" block. The six shared-file records (data_ov084_02130dfc/02130df4/02130e0c/02130e14/02130e24 and gAbukuModelFile) took one agreed two-word view, `struct PknSharedFile { int id; void *file; }`, so the contradictory `[1]`/`.w[1]`/`&x` spellings all became `.file`; the daPly_c and dActor_c entries took void* so f6d8's void* actor binds without a cast; Sound::PlaySub kept the int return func_ov084_0212fa7c tests. include/decl_common.h was dropped: it contradicts five of this TU's own members. No TUBUILD CONFLICT marker survives in the source. 24/24 byte-match.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'func_02012694' differs between the legacy file that used to hold func_ov084_0212ef00 and the one that held func_ov084_0212fa7c; kept the first, the other is commented out for review; resolved by discarding the generated preamble outright and hand-writing the TU under the declaration policy the file header then stated: ONE file-scope extern \"C\" region carrying only what the C++-named members need, spelled to agree with every user in the TU, and every free member wrapped in its own extern \"C\" block. The six shared-file records (data_ov084_02130dfc/02130df4/02130e0c/02130e14/02130e24 and gAbukuModelFile) took one agreed two-word view, `struct PknSharedFile { int id; void *file; }`, so the contradictory `[1]`/`.w[1]`/`&x` spellings all became `.file`; the daPly_c and dActor_c entries took void* so f6d8's void* actor binds without a cast; Sound::PlaySub kept the int return func_ov084_0212fa7c tests. include/decl_common.h was dropped: it contradicts five of this TU's own members. No TUBUILD CONFLICT marker survives in the source. 24/24 byte-match.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN5Sound7PlaySubEjjj5Fix12IiEb' differs between the legacy file that used to hold func_ov084_0212f460 and the one that held func_ov084_0212fa7c; kept the first, the other is commented out for review; resolved by discarding the generated preamble outright and hand-writing the TU under the declaration policy the file header then stated: ONE file-scope extern \"C\" region carrying only what the C++-named members need, spelled to agree with every user in the TU, and every free member wrapped in its own extern \"C\" block. The six shared-file records (data_ov084_02130dfc/02130df4/02130e0c/02130e14/02130e24 and gAbukuModelFile) took one agreed two-word view, `struct PknSharedFile { int id; void *file; }`, so the contradictory `[1]`/`.w[1]`/`&x` spellings all became `.file`; the daPly_c and dActor_c entries took void* so f6d8's void* actor binds without a cast; Sound::PlaySub kept the int return func_ov084_0212fa7c tests. include/decl_common.h was dropped: it contradicts five of this TU's own members. No TUBUILD CONFLICT marker survives in the source. 24/24 byte-match.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN14dExtAnmModel_c7SetAnimEP8BCA_Filei5Fix12IiEj' differs between the legacy file that used to hold func_ov084_0212ebb4 and the one that held func_ov084_0212fc10; kept the first, the other is commented out for review; resolved by discarding the generated preamble outright and hand-writing the TU under the declaration policy the file header then stated: ONE file-scope extern \"C\" region carrying only what the C++-named members need, spelled to agree with every user in the TU, and every free member wrapped in its own extern \"C\" block. The six shared-file records (data_ov084_02130dfc/02130df4/02130e0c/02130e14/02130e24 and gAbukuModelFile) took one agreed two-word view, `struct PknSharedFile { int id; void *file; }`, so the contradictory `[1]`/`.w[1]`/`&x` spellings all became `.file`; the daPly_c and dActor_c entries took void* so f6d8's void* actor binds without a cast; Sound::PlaySub kept the int return func_ov084_0212fa7c tests. include/decl_common.h was dropped: it contradicts five of this TU's own members. No TUBUILD CONFLICT marker survives in the source. 24/24 byte-match.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'func_ov084_0212ef00' differs between the legacy file that used to hold func_ov084_0212f630 and the one that held func_ov084_0212fc10; kept the first, the other is commented out for review; resolved by discarding the generated preamble outright and hand-writing the TU under the declaration policy the file header then stated: ONE file-scope extern \"C\" region carrying only what the C++-named members need, spelled to agree with every user in the TU, and every free member wrapped in its own extern \"C\" block. The six shared-file records (data_ov084_02130dfc/02130df4/02130e0c/02130e14/02130e24 and gAbukuModelFile) took one agreed two-word view, `struct PknSharedFile { int id; void *file; }`, so the contradictory `[1]`/`.w[1]`/`&x` spellings all became `.file`; the daPly_c and dActor_c entries took void* so f6d8's void* actor binds without a cast; Sound::PlaySub kept the int return func_ov084_0212fa7c tests. include/decl_common.h was dropped: it contradicts five of this TU's own members. No TUBUILD CONFLICT marker survives in the source. 24/24 byte-match.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov084_02130df4' differs between the legacy file that used to hold func_ov084_0212fa7c and the one that held _ZN7daPkn_c6RenderEv; kept the first, the other is commented out for review; resolved by discarding the generated preamble outright and hand-writing the TU under the declaration policy the file header then stated: ONE file-scope extern \"C\" region carrying only what the C++-named members need, spelled to agree with every user in the TU, and every free member wrapped in its own extern \"C\" block. The six shared-file records (data_ov084_02130dfc/02130df4/02130e0c/02130e14/02130e24 and gAbukuModelFile) took one agreed two-word view, `struct PknSharedFile { int id; void *file; }`, so the contradictory `[1]`/`.w[1]`/`&x` spellings all became `.file`; the daPly_c and dActor_c entries took void* so f6d8's void* actor binds without a cast; Sound::PlaySub kept the int return func_ov084_0212fa7c tests. include/decl_common.h was dropped: it contradicts five of this TU's own members. No TUBUILD CONFLICT marker survives in the source. 24/24 byte-match.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN14dExtAnmModel_c7SetAnimEP8BCA_Filei5Fix12IiEj' differs between the legacy file that used to hold func_ov084_0212ebb4 and the one that held _ZN7daPkn_c13InitResourcesEv; kept the first, the other is commented out for review; resolved by discarding the generated preamble outright and hand-writing the TU under the declaration policy the file header then stated: ONE file-scope extern \"C\" region carrying only what the C++-named members need, spelled to agree with every user in the TU, and every free member wrapped in its own extern \"C\" block. The six shared-file records (data_ov084_02130dfc/02130df4/02130e0c/02130e14/02130e24 and gAbukuModelFile) took one agreed two-word view, `struct PknSharedFile { int id; void *file; }`, so the contradictory `[1]`/`.w[1]`/`&x` spellings all became `.file`; the daPly_c and dActor_c entries took void* so f6d8's void* actor binds without a cast; Sound::PlaySub kept the int return func_ov084_0212fa7c tests. include/decl_common.h was dropped: it contradicts five of this TU's own members. No TUBUILD CONFLICT marker survives in the source. 24/24 byte-match.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov084_02130dfc' differs between the legacy file that used to hold _ZN7daPkn_c16CleanupResourcesEv and the one that held _ZN7daPkn_c13InitResourcesEv; kept the first, the other is commented out for review; resolved by discarding the generated preamble outright and hand-writing the TU under the declaration policy the file header then stated: ONE file-scope extern \"C\" region carrying only what the C++-named members need, spelled to agree with every user in the TU, and every free member wrapped in its own extern \"C\" block. The six shared-file records (data_ov084_02130dfc/02130df4/02130e0c/02130e14/02130e24 and gAbukuModelFile) took one agreed two-word view, `struct PknSharedFile { int id; void *file; }`, so the contradictory `[1]`/`.w[1]`/`&x` spellings all became `.file`; the daPly_c and dActor_c entries took void* so f6d8's void* actor binds without a cast; Sound::PlaySub kept the int return func_ov084_0212fa7c tests. include/decl_common.h was dropped: it contradicts five of this TU's own members. No TUBUILD CONFLICT marker survives in the source. 24/24 byte-match.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'gAbukuModelFile' differs between the legacy file that used to hold _ZN7daPkn_c16CleanupResourcesEv and the one that held _ZN7daPkn_c13InitResourcesEv; kept the first, the other is commented out for review; resolved by discarding the generated preamble outright and hand-writing the TU under the declaration policy the file header then stated: ONE file-scope extern \"C\" region carrying only what the C++-named members need, spelled to agree with every user in the TU, and every free member wrapped in its own extern \"C\" block. The six shared-file records (data_ov084_02130dfc/02130df4/02130e0c/02130e14/02130e24 and gAbukuModelFile) took one agreed two-word view, `struct PknSharedFile { int id; void *file; }`, so the contradictory `[1]`/`.w[1]`/`&x` spellings all became `.file`; the daPly_c and dActor_c entries took void* so f6d8's void* actor binds without a cast; Sound::PlaySub kept the int return func_ov084_0212fa7c tests. include/decl_common.h was dropped: it contradicts five of this TU's own members. No TUBUILD CONFLICT marker survives in the source. 24/24 byte-match.",
-    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'data_ov084_02130df4' differs between the legacy file that used to hold func_ov084_0212fa7c and the one that held _ZN7daPkn_c13InitResourcesEv; kept the first, the other is commented out for review; resolved by discarding the generated preamble outright and hand-writing the TU under the declaration policy the file header then stated: ONE file-scope extern \"C\" region carrying only what the C++-named members need, spelled to agree with every user in the TU, and every free member wrapped in its own extern \"C\" block. The six shared-file records (data_ov084_02130dfc/02130df4/02130e0c/02130e14/02130e24 and gAbukuModelFile) took one agreed two-word view, `struct PknSharedFile { int id; void *file; }`, so the contradictory `[1]`/`.w[1]`/`&x` spellings all became `.file`; the daPly_c and dActor_c entries took void* so f6d8's void* actor binds without a cast; Sound::PlaySub kept the int return func_ov084_0212fa7c tests. include/decl_common.h was dropped: it contradicts five of this TU's own members. No TUBUILD CONFLICT marker survives in the source. 24/24 byte-match.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN14dExtAnmModel_c7SetAnimEP8BCA_Filei5Fix12IiEj' differs between the legacy file that used to hold func_ov084_0212ebb4 and the one that held func_ov084_0212ec04; kept the first, the other is commented out for review; resolved by discarding the generated preamble outright and hand-writing the TU under the declaration policy the file header then stated: ONE file-scope extern \"C\" region carrying only what the C++-named members need, spelled to agree with every user in the TU, and every free member wrapped in its own extern \"C\" block. The six shared-file records (gPakkunModelModelFile/02130df4/02130e0c/02130e14/02130e24 and gAbukuModelFile) took one agreed two-word view, `struct PknSharedFile { int id; void *file; }`, so the contradictory `[1]`/`.w[1]`/`&x` spellings all became `.file`; the daPly_c and dActor_c entries took void* so f6d8's void* actor binds without a cast; Sound::PlaySub kept the int return func_ov084_0212fa7c tests. include/decl_common.h was dropped: it contradicts five of this TU's own members. No TUBUILD CONFLICT marker survives in the source. 24/24 byte-match.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN14dExtAnmModel_c7SetAnimEP8BCA_Filei5Fix12IiEj' differs between the legacy file that used to hold func_ov084_0212ebb4 and the one that held func_ov084_0212ef00; kept the first, the other is commented out for review; resolved by discarding the generated preamble outright and hand-writing the TU under the declaration policy the file header then stated: ONE file-scope extern \"C\" region carrying only what the C++-named members need, spelled to agree with every user in the TU, and every free member wrapped in its own extern \"C\" block. The six shared-file records (gPakkunModelModelFile/02130df4/02130e0c/02130e14/02130e24 and gAbukuModelFile) took one agreed two-word view, `struct PknSharedFile { int id; void *file; }`, so the contradictory `[1]`/`.w[1]`/`&x` spellings all became `.file`; the daPly_c and dActor_c entries took void* so f6d8's void* actor binds without a cast; Sound::PlaySub kept the int return func_ov084_0212fa7c tests. include/decl_common.h was dropped: it contradicts five of this TU's own members. No TUBUILD CONFLICT marker survives in the source. 24/24 byte-match.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'func_02012694' differs between the legacy file that used to hold func_ov084_0212ef00 and the one that held func_ov084_0212f33c; kept the first, the other is commented out for review; resolved by discarding the generated preamble outright and hand-writing the TU under the declaration policy the file header then stated: ONE file-scope extern \"C\" region carrying only what the C++-named members need, spelled to agree with every user in the TU, and every free member wrapped in its own extern \"C\" block. The six shared-file records (gPakkunModelModelFile/02130df4/02130e0c/02130e14/02130e24 and gAbukuModelFile) took one agreed two-word view, `struct PknSharedFile { int id; void *file; }`, so the contradictory `[1]`/`.w[1]`/`&x` spellings all became `.file`; the daPly_c and dActor_c entries took void* so f6d8's void* actor binds without a cast; Sound::PlaySub kept the int return func_ov084_0212fa7c tests. include/decl_common.h was dropped: it contradicts five of this TU's own members. No TUBUILD CONFLICT marker survives in the source. 24/24 byte-match.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN15dExtFrameCtrl_c8FinishedEv' differs between the legacy file that used to hold func_ov084_0212f460 and the one that held func_ov084_0212f588; kept the first, the other is commented out for review; resolved by discarding the generated preamble outright and hand-writing the TU under the declaration policy the file header then stated: ONE file-scope extern \"C\" region carrying only what the C++-named members need, spelled to agree with every user in the TU, and every free member wrapped in its own extern \"C\" block. The six shared-file records (gPakkunModelModelFile/02130df4/02130e0c/02130e14/02130e24 and gAbukuModelFile) took one agreed two-word view, `struct PknSharedFile { int id; void *file; }`, so the contradictory `[1]`/`.w[1]`/`&x` spellings all became `.file`; the daPly_c and dActor_c entries took void* so f6d8's void* actor binds without a cast; Sound::PlaySub kept the int return func_ov084_0212fa7c tests. include/decl_common.h was dropped: it contradicts five of this TU's own members. No TUBUILD CONFLICT marker survives in the source. 24/24 byte-match.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN14dExtAnmModel_c7SetAnimEP8BCA_Filei5Fix12IiEj' differs between the legacy file that used to hold func_ov084_0212ebb4 and the one that held func_ov084_0212f588; kept the first, the other is commented out for review; resolved by discarding the generated preamble outright and hand-writing the TU under the declaration policy the file header then stated: ONE file-scope extern \"C\" region carrying only what the C++-named members need, spelled to agree with every user in the TU, and every free member wrapped in its own extern \"C\" block. The six shared-file records (gPakkunModelModelFile/02130df4/02130e0c/02130e14/02130e24 and gAbukuModelFile) took one agreed two-word view, `struct PknSharedFile { int id; void *file; }`, so the contradictory `[1]`/`.w[1]`/`&x` spellings all became `.file`; the daPly_c and dActor_c entries took void* so f6d8's void* actor binds without a cast; Sound::PlaySub kept the int return func_ov084_0212fa7c tests. include/decl_common.h was dropped: it contradicts five of this TU's own members. No TUBUILD CONFLICT marker survives in the source. 24/24 byte-match.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN5Sound7PlaySubEjjj5Fix12IiEb' differs between the legacy file that used to hold func_ov084_0212f460 and the one that held func_ov084_0212f630; kept the first, the other is commented out for review; resolved by discarding the generated preamble outright and hand-writing the TU under the declaration policy the file header then stated: ONE file-scope extern \"C\" region carrying only what the C++-named members need, spelled to agree with every user in the TU, and every free member wrapped in its own extern \"C\" block. The six shared-file records (gPakkunModelModelFile/02130df4/02130e0c/02130e14/02130e24 and gAbukuModelFile) took one agreed two-word view, `struct PknSharedFile { int id; void *file; }`, so the contradictory `[1]`/`.w[1]`/`&x` spellings all became `.file`; the daPly_c and dActor_c entries took void* so f6d8's void* actor binds without a cast; Sound::PlaySub kept the int return func_ov084_0212fa7c tests. include/decl_common.h was dropped: it contradicts five of this TU's own members. No TUBUILD CONFLICT marker survives in the source. 24/24 byte-match.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN15dExtFrameCtrl_c8FinishedEv' differs between the legacy file that used to hold func_ov084_0212f460 and the one that held func_ov084_0212f630; kept the first, the other is commented out for review; resolved by discarding the generated preamble outright and hand-writing the TU under the declaration policy the file header then stated: ONE file-scope extern \"C\" region carrying only what the C++-named members need, spelled to agree with every user in the TU, and every free member wrapped in its own extern \"C\" block. The six shared-file records (gPakkunModelModelFile/02130df4/02130e0c/02130e14/02130e24 and gAbukuModelFile) took one agreed two-word view, `struct PknSharedFile { int id; void *file; }`, so the contradictory `[1]`/`.w[1]`/`&x` spellings all became `.file`; the daPly_c and dActor_c entries took void* so f6d8's void* actor binds without a cast; Sound::PlaySub kept the int return func_ov084_0212fa7c tests. include/decl_common.h was dropped: it contradicts five of this TU's own members. No TUBUILD CONFLICT marker survives in the source. 24/24 byte-match.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN14dExtAnmModel_c7SetAnimEP8BCA_Filei5Fix12IiEj' differs between the legacy file that used to hold func_ov084_0212ebb4 and the one that held func_ov084_0212f630; kept the first, the other is commented out for review; resolved by discarding the generated preamble outright and hand-writing the TU under the declaration policy the file header then stated: ONE file-scope extern \"C\" region carrying only what the C++-named members need, spelled to agree with every user in the TU, and every free member wrapped in its own extern \"C\" block. The six shared-file records (gPakkunModelModelFile/02130df4/02130e0c/02130e14/02130e24 and gAbukuModelFile) took one agreed two-word view, `struct PknSharedFile { int id; void *file; }`, so the contradictory `[1]`/`.w[1]`/`&x` spellings all became `.file`; the daPly_c and dActor_c entries took void* so f6d8's void* actor binds without a cast; Sound::PlaySub kept the int return func_ov084_0212fa7c tests. include/decl_common.h was dropped: it contradicts five of this TU's own members. No TUBUILD CONFLICT marker survives in the source. 24/24 byte-match.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'func_0201267c' differs between the legacy file that used to hold func_ov084_0212ebb4 and the one that held func_ov084_0212f6d8; kept the first, the other is commented out for review; resolved by discarding the generated preamble outright and hand-writing the TU under the declaration policy the file header then stated: ONE file-scope extern \"C\" region carrying only what the C++-named members need, spelled to agree with every user in the TU, and every free member wrapped in its own extern \"C\" block. The six shared-file records (gPakkunModelModelFile/02130df4/02130e0c/02130e14/02130e24 and gAbukuModelFile) took one agreed two-word view, `struct PknSharedFile { int id; void *file; }`, so the contradictory `[1]`/`.w[1]`/`&x` spellings all became `.file`; the daPly_c and dActor_c entries took void* so f6d8's void* actor binds without a cast; Sound::PlaySub kept the int return func_ov084_0212fa7c tests. include/decl_common.h was dropped: it contradicts five of this TU's own members. No TUBUILD CONFLICT marker survives in the source. 24/24 byte-match.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN15dExtFrameCtrl_c8FinishedEv' differs between the legacy file that used to hold func_ov084_0212f460 and the one that held func_ov084_0212f6d8; kept the first, the other is commented out for review; resolved by discarding the generated preamble outright and hand-writing the TU under the declaration policy the file header then stated: ONE file-scope extern \"C\" region carrying only what the C++-named members need, spelled to agree with every user in the TU, and every free member wrapped in its own extern \"C\" block. The six shared-file records (gPakkunModelModelFile/02130df4/02130e0c/02130e14/02130e24 and gAbukuModelFile) took one agreed two-word view, `struct PknSharedFile { int id; void *file; }`, so the contradictory `[1]`/`.w[1]`/`&x` spellings all became `.file`; the daPly_c and dActor_c entries took void* so f6d8's void* actor binds without a cast; Sound::PlaySub kept the int return func_ov084_0212fa7c tests. include/decl_common.h was dropped: it contradicts five of this TU's own members. No TUBUILD CONFLICT marker survives in the source. 24/24 byte-match.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN8dActor_c10FindWithIDEj' differs between the legacy file that used to hold func_ov084_0212ef00 and the one that held func_ov084_0212f6d8; kept the first, the other is commented out for review; resolved by discarding the generated preamble outright and hand-writing the TU under the declaration policy the file header then stated: ONE file-scope extern \"C\" region carrying only what the C++-named members need, spelled to agree with every user in the TU, and every free member wrapped in its own extern \"C\" block. The six shared-file records (gPakkunModelModelFile/02130df4/02130e0c/02130e14/02130e24 and gAbukuModelFile) took one agreed two-word view, `struct PknSharedFile { int id; void *file; }`, so the contradictory `[1]`/`.w[1]`/`&x` spellings all became `.file`; the daPly_c and dActor_c entries took void* so f6d8's void* actor binds without a cast; Sound::PlaySub kept the int return func_ov084_0212fa7c tests. include/decl_common.h was dropped: it contradicts five of this TU's own members. No TUBUILD CONFLICT marker survives in the source. 24/24 byte-match.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN7daPly_c16IncMegaKillCountEv' differs between the legacy file that used to hold func_ov084_0212ef00 and the one that held func_ov084_0212f6d8; kept the first, the other is commented out for review; resolved by discarding the generated preamble outright and hand-writing the TU under the declaration policy the file header then stated: ONE file-scope extern \"C\" region carrying only what the C++-named members need, spelled to agree with every user in the TU, and every free member wrapped in its own extern \"C\" block. The six shared-file records (gPakkunModelModelFile/02130df4/02130e0c/02130e14/02130e24 and gAbukuModelFile) took one agreed two-word view, `struct PknSharedFile { int id; void *file; }`, so the contradictory `[1]`/`.w[1]`/`&x` spellings all became `.file`; the daPly_c and dActor_c entries took void* so f6d8's void* actor binds without a cast; Sound::PlaySub kept the int return func_ov084_0212fa7c tests. include/decl_common.h was dropped: it contradicts five of this TU's own members. No TUBUILD CONFLICT marker survives in the source. 24/24 byte-match.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'func_02012694' differs between the legacy file that used to hold func_ov084_0212ef00 and the one that held func_ov084_0212f6d8; kept the first, the other is commented out for review; resolved by discarding the generated preamble outright and hand-writing the TU under the declaration policy the file header then stated: ONE file-scope extern \"C\" region carrying only what the C++-named members need, spelled to agree with every user in the TU, and every free member wrapped in its own extern \"C\" block. The six shared-file records (gPakkunModelModelFile/02130df4/02130e0c/02130e14/02130e24 and gAbukuModelFile) took one agreed two-word view, `struct PknSharedFile { int id; void *file; }`, so the contradictory `[1]`/`.w[1]`/`&x` spellings all became `.file`; the daPly_c and dActor_c entries took void* so f6d8's void* actor binds without a cast; Sound::PlaySub kept the int return func_ov084_0212fa7c tests. include/decl_common.h was dropped: it contradicts five of this TU's own members. No TUBUILD CONFLICT marker survives in the source. 24/24 byte-match.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN7daPly_c4HurtERK7Vector3j5Fix12IiEjjj' differs between the legacy file that used to hold func_ov084_0212ef00 and the one that held func_ov084_0212f6d8; kept the first, the other is commented out for review; resolved by discarding the generated preamble outright and hand-writing the TU under the declaration policy the file header then stated: ONE file-scope extern \"C\" region carrying only what the C++-named members need, spelled to agree with every user in the TU, and every free member wrapped in its own extern \"C\" block. The six shared-file records (gPakkunModelModelFile/02130df4/02130e0c/02130e14/02130e24 and gAbukuModelFile) took one agreed two-word view, `struct PknSharedFile { int id; void *file; }`, so the contradictory `[1]`/`.w[1]`/`&x` spellings all became `.file`; the daPly_c and dActor_c entries took void* so f6d8's void* actor binds without a cast; Sound::PlaySub kept the int return func_ov084_0212fa7c tests. include/decl_common.h was dropped: it contradicts five of this TU's own members. No TUBUILD CONFLICT marker survives in the source. 24/24 byte-match.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN15dExtFrameCtrl_c8FinishedEv' differs between the legacy file that used to hold func_ov084_0212f460 and the one that held func_ov084_0212fa7c; kept the first, the other is commented out for review; resolved by discarding the generated preamble outright and hand-writing the TU under the declaration policy the file header then stated: ONE file-scope extern \"C\" region carrying only what the C++-named members need, spelled to agree with every user in the TU, and every free member wrapped in its own extern \"C\" block. The six shared-file records (gPakkunModelModelFile/02130df4/02130e0c/02130e14/02130e24 and gAbukuModelFile) took one agreed two-word view, `struct PknSharedFile { int id; void *file; }`, so the contradictory `[1]`/`.w[1]`/`&x` spellings all became `.file`; the daPly_c and dActor_c entries took void* so f6d8's void* actor binds without a cast; Sound::PlaySub kept the int return func_ov084_0212fa7c tests. include/decl_common.h was dropped: it contradicts five of this TU's own members. No TUBUILD CONFLICT marker survives in the source. 24/24 byte-match.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN14dExtAnmModel_c7SetAnimEP8BCA_Filei5Fix12IiEj' differs between the legacy file that used to hold func_ov084_0212ebb4 and the one that held func_ov084_0212fa7c; kept the first, the other is commented out for review; resolved by discarding the generated preamble outright and hand-writing the TU under the declaration policy the file header then stated: ONE file-scope extern \"C\" region carrying only what the C++-named members need, spelled to agree with every user in the TU, and every free member wrapped in its own extern \"C\" block. The six shared-file records (gPakkunModelModelFile/02130df4/02130e0c/02130e14/02130e24 and gAbukuModelFile) took one agreed two-word view, `struct PknSharedFile { int id; void *file; }`, so the contradictory `[1]`/`.w[1]`/`&x` spellings all became `.file`; the daPly_c and dActor_c entries took void* so f6d8's void* actor binds without a cast; Sound::PlaySub kept the int return func_ov084_0212fa7c tests. include/decl_common.h was dropped: it contradicts five of this TU's own members. No TUBUILD CONFLICT marker survives in the source. 24/24 byte-match.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'func_02012694' differs between the legacy file that used to hold func_ov084_0212ef00 and the one that held func_ov084_0212fa7c; kept the first, the other is commented out for review; resolved by discarding the generated preamble outright and hand-writing the TU under the declaration policy the file header then stated: ONE file-scope extern \"C\" region carrying only what the C++-named members need, spelled to agree with every user in the TU, and every free member wrapped in its own extern \"C\" block. The six shared-file records (gPakkunModelModelFile/02130df4/02130e0c/02130e14/02130e24 and gAbukuModelFile) took one agreed two-word view, `struct PknSharedFile { int id; void *file; }`, so the contradictory `[1]`/`.w[1]`/`&x` spellings all became `.file`; the daPly_c and dActor_c entries took void* so f6d8's void* actor binds without a cast; Sound::PlaySub kept the int return func_ov084_0212fa7c tests. include/decl_common.h was dropped: it contradicts five of this TU's own members. No TUBUILD CONFLICT marker survives in the source. 24/24 byte-match.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN5Sound7PlaySubEjjj5Fix12IiEb' differs between the legacy file that used to hold func_ov084_0212f460 and the one that held func_ov084_0212fa7c; kept the first, the other is commented out for review; resolved by discarding the generated preamble outright and hand-writing the TU under the declaration policy the file header then stated: ONE file-scope extern \"C\" region carrying only what the C++-named members need, spelled to agree with every user in the TU, and every free member wrapped in its own extern \"C\" block. The six shared-file records (gPakkunModelModelFile/02130df4/02130e0c/02130e14/02130e24 and gAbukuModelFile) took one agreed two-word view, `struct PknSharedFile { int id; void *file; }`, so the contradictory `[1]`/`.w[1]`/`&x` spellings all became `.file`; the daPly_c and dActor_c entries took void* so f6d8's void* actor binds without a cast; Sound::PlaySub kept the int return func_ov084_0212fa7c tests. include/decl_common.h was dropped: it contradicts five of this TU's own members. No TUBUILD CONFLICT marker survives in the source. 24/24 byte-match.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN14dExtAnmModel_c7SetAnimEP8BCA_Filei5Fix12IiEj' differs between the legacy file that used to hold func_ov084_0212ebb4 and the one that held func_ov084_0212fc10; kept the first, the other is commented out for review; resolved by discarding the generated preamble outright and hand-writing the TU under the declaration policy the file header then stated: ONE file-scope extern \"C\" region carrying only what the C++-named members need, spelled to agree with every user in the TU, and every free member wrapped in its own extern \"C\" block. The six shared-file records (gPakkunModelModelFile/02130df4/02130e0c/02130e14/02130e24 and gAbukuModelFile) took one agreed two-word view, `struct PknSharedFile { int id; void *file; }`, so the contradictory `[1]`/`.w[1]`/`&x` spellings all became `.file`; the daPly_c and dActor_c entries took void* so f6d8's void* actor binds without a cast; Sound::PlaySub kept the int return func_ov084_0212fa7c tests. include/decl_common.h was dropped: it contradicts five of this TU's own members. No TUBUILD CONFLICT marker survives in the source. 24/24 byte-match.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'func_ov084_0212ef00' differs between the legacy file that used to hold func_ov084_0212f630 and the one that held func_ov084_0212fc10; kept the first, the other is commented out for review; resolved by discarding the generated preamble outright and hand-writing the TU under the declaration policy the file header then stated: ONE file-scope extern \"C\" region carrying only what the C++-named members need, spelled to agree with every user in the TU, and every free member wrapped in its own extern \"C\" block. The six shared-file records (gPakkunModelModelFile/02130df4/02130e0c/02130e14/02130e24 and gAbukuModelFile) took one agreed two-word view, `struct PknSharedFile { int id; void *file; }`, so the contradictory `[1]`/`.w[1]`/`&x` spellings all became `.file`; the daPly_c and dActor_c entries took void* so f6d8's void* actor binds without a cast; Sound::PlaySub kept the int return func_ov084_0212fa7c tests. include/decl_common.h was dropped: it contradicts five of this TU's own members. No TUBUILD CONFLICT marker survives in the source. 24/24 byte-match.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'gPakkunSleepLoopAnimationFile' differs between the legacy file that used to hold func_ov084_0212fa7c and the one that held _ZN7daPkn_c6RenderEv; kept the first, the other is commented out for review; resolved by discarding the generated preamble outright and hand-writing the TU under the declaration policy the file header then stated: ONE file-scope extern \"C\" region carrying only what the C++-named members need, spelled to agree with every user in the TU, and every free member wrapped in its own extern \"C\" block. The six shared-file records (gPakkunModelModelFile/02130df4/02130e0c/02130e14/02130e24 and gAbukuModelFile) took one agreed two-word view, `struct PknSharedFile { int id; void *file; }`, so the contradictory `[1]`/`.w[1]`/`&x` spellings all became `.file`; the daPly_c and dActor_c entries took void* so f6d8's void* actor binds without a cast; Sound::PlaySub kept the int return func_ov084_0212fa7c tests. include/decl_common.h was dropped: it contradicts five of this TU's own members. No TUBUILD CONFLICT marker survives in the source. 24/24 byte-match.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration '_ZN14dExtAnmModel_c7SetAnimEP8BCA_Filei5Fix12IiEj' differs between the legacy file that used to hold func_ov084_0212ebb4 and the one that held _ZN7daPkn_c13InitResourcesEv; kept the first, the other is commented out for review; resolved by discarding the generated preamble outright and hand-writing the TU under the declaration policy the file header then stated: ONE file-scope extern \"C\" region carrying only what the C++-named members need, spelled to agree with every user in the TU, and every free member wrapped in its own extern \"C\" block. The six shared-file records (gPakkunModelModelFile/02130df4/02130e0c/02130e14/02130e24 and gAbukuModelFile) took one agreed two-word view, `struct PknSharedFile { int id; void *file; }`, so the contradictory `[1]`/`.w[1]`/`&x` spellings all became `.file`; the daPly_c and dActor_c entries took void* so f6d8's void* actor binds without a cast; Sound::PlaySub kept the int return func_ov084_0212fa7c tests. include/decl_common.h was dropped: it contradicts five of this TU's own members. No TUBUILD CONFLICT marker survives in the source. 24/24 byte-match.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'gPakkunModelModelFile' differs between the legacy file that used to hold _ZN7daPkn_c16CleanupResourcesEv and the one that held _ZN7daPkn_c13InitResourcesEv; kept the first, the other is commented out for review; resolved by discarding the generated preamble outright and hand-writing the TU under the declaration policy the file header then stated: ONE file-scope extern \"C\" region carrying only what the C++-named members need, spelled to agree with every user in the TU, and every free member wrapped in its own extern \"C\" block. The six shared-file records (gPakkunModelModelFile/02130df4/02130e0c/02130e14/02130e24 and gAbukuModelFile) took one agreed two-word view, `struct PknSharedFile { int id; void *file; }`, so the contradictory `[1]`/`.w[1]`/`&x` spellings all became `.file`; the daPly_c and dActor_c entries took void* so f6d8's void* actor binds without a cast; Sound::PlaySub kept the int return func_ov084_0212fa7c tests. include/decl_common.h was dropped: it contradicts five of this TU's own members. No TUBUILD CONFLICT marker survives in the source. 24/24 byte-match.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'gAbukuModelFile' differs between the legacy file that used to hold _ZN7daPkn_c16CleanupResourcesEv and the one that held _ZN7daPkn_c13InitResourcesEv; kept the first, the other is commented out for review; resolved by discarding the generated preamble outright and hand-writing the TU under the declaration policy the file header then stated: ONE file-scope extern \"C\" region carrying only what the C++-named members need, spelled to agree with every user in the TU, and every free member wrapped in its own extern \"C\" block. The six shared-file records (gPakkunModelModelFile/02130df4/02130e0c/02130e14/02130e24 and gAbukuModelFile) took one agreed two-word view, `struct PknSharedFile { int id; void *file; }`, so the contradictory `[1]`/`.w[1]`/`&x` spellings all became `.file`; the daPly_c and dActor_c entries took void* so f6d8's void* actor binds without a cast; Sound::PlaySub kept the int return func_ov084_0212fa7c tests. include/decl_common.h was dropped: it contradicts five of this TU's own members. No TUBUILD CONFLICT marker survives in the source. 24/24 byte-match.",
+    "tubuild create warning (RESOLVED): CONFLICT: extern declaration 'gPakkunSleepLoopAnimationFile' differs between the legacy file that used to hold func_ov084_0212fa7c and the one that held _ZN7daPkn_c13InitResourcesEv; kept the first, the other is commented out for review; resolved by discarding the generated preamble outright and hand-writing the TU under the declaration policy the file header then stated: ONE file-scope extern \"C\" region carrying only what the C++-named members need, spelled to agree with every user in the TU, and every free member wrapped in its own extern \"C\" block. The six shared-file records (gPakkunModelModelFile/02130df4/02130e0c/02130e14/02130e24 and gAbukuModelFile) took one agreed two-word view, `struct PknSharedFile { int id; void *file; }`, so the contradictory `[1]`/`.w[1]`/`&x` spellings all became `.file`; the daPly_c and dActor_c entries took void* so f6d8's void* actor binds without a cast; Sound::PlaySub kept the int return func_ov084_0212fa7c tests. include/decl_common.h was dropped: it contradicts five of this TU's own members. No TUBUILD CONFLICT marker survives in the source. 24/24 byte-match.",
     "2026-09-08 source-review continuation, input abe07e30645e08fd6f0faf4f49007ba957eb7e3a: state 8 now has a void contract; Behavior uses daPkn_c member pointers and existing real method declarations; state 7/8 access named actor fields. No external function identities, ranges, PMF records or production data ownership changed. The earlier generator-conflict notes describe the original fold. Current compiler probes and finding dispositions are recorded in notes/agents/handoffs/pr-2450-source-review-fixes.md. Remaining scalar call seams are measured candidate constraints, not evidence of original Fix12 signatures or caller ABI differences.",
     "2026-09-25 readability pass: the nine state bodies are members under coined names (state 0 func_ov084_0212fc10 is _ZN7daPkn_c9StateWaitEv, 1 func_ov084_0212fa7c is _ZN7daPkn_c10StateSleepEv, 2 func_ov084_0212f6d8 is _ZN7daPkn_c9StateBiteEv, 3 func_ov084_0212f630 is _ZN7daPkn_c9StateWakeEv, 4 func_ov084_0212f588 is _ZN7daPkn_c9StateDozeEv, 5 func_ov084_0212f460 is _ZN7daPkn_c8StateDieEv, 6 func_ov084_0212f33c is _ZN7daPkn_c11StateShrinkEv, 7 func_ov084_0212f2dc is _ZN7daPkn_c9StateGoneEv, 8 func_ov084_0212f298 is _ZN7daPkn_c11StateRegrowEv); the older notes above use the address names. The .data PMF records at 0x02130ba4 reach them by address, so only the ov084 symbols.txt rows, these symbol fields and the attribution keys were renamed. The six helpers include/decl_common.h declares keep C linkage. The C-linkage bridges for dActor_c::FindWithID, ClosestPlayer, JumpedOnByPlayer and Spawn, daPly_c::IncMegaKillCount, dExtFrameCtrl_c::Finished, WillHitFrame and SetFlags, Sound::PlayLong and ApproachLinear are real calls now, the class's operator new forwarder is gone, and the collision check has no goto. The remaining mangled calls each carry a Fix12<int> by value.",
     "Static initializer folded: the model and six animation handles (ids 0x3cf..0x3d5) and the nine-entry state member-pointer table are real definitions in d_a_pkn.cpp, replacing the handwritten src/unnamed/ov084/__sinit_ov084_02130654.cpp. mwcc emits __sinit_d_a_pkn.cpp (0x20c), its .ctor word, the nine PMF literals and the registration nodes itself; all are byte- and relocation-identical to retail. The handles keep their address names because d_a_f_pkn.cpp reads them. Ownership: ov084 .init, .ctor and .bss run in .text TU order; d_a_pkn is the module's last .text TU, this initializer and its .ctor word 0x02130868 are the module's last, its .bss 0x02130df4..0x02130ec8 starts where d_a_red_bombhei's ends and ends the module, and the literals name only this TU's state handlers. The same change licenses the TU's whole .data run 0x02130ba4..0x02130ca4 (PMF literals, _ZTS/_ZTI, the new typed g_profile_PAKUN and the vtable, whose 0x84-byte storage starts at 0x02130c20, two words ahead of the configured address point) and makes the TU intact-object.",
@@ -1119,82 +1119,82 @@
   "defined_symbol_renames": [
     {
       "from": "@611",
-      "to": "data_ov084_02130e44",
+      "to": "sPakkunModelModelFileDtorNode",
       "evidence": "compiler temp mapped to 0x02130e44 by the retail initializer relocation at the same pool offset; no bytes or relocations change; including math/MtxStack.h in place of local prototypes shifts this local number (#4570); Re-keyed +8 when InitResources, StateDie and UpdatePose read the angle table through nitro/fx/fx_trig.h's FX_SinIdx/FX_CosIdx (#821). Re-keyed from @631 to @577 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @577 to @614 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @614 to @626 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @626 to @631 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @631 to @635 after UpdatePose's angle became a Vector3s (measured from the compiled object). Re-keyed from @638 to @640 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @640 to @644 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @644 to @642 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @642 to @648 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @648 to @611 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@612",
-      "to": "data_ov084_02130e50",
+      "to": "sPakkunAttackAnimationFileDtorNode",
       "evidence": "compiler temp mapped to 0x02130e50 by the retail initializer relocation at the same pool offset; no bytes or relocations change; including math/MtxStack.h in place of local prototypes shifts this local number (#4570); Re-keyed +8 when InitResources, StateDie and UpdatePose read the angle table through nitro/fx/fx_trig.h's FX_SinIdx/FX_CosIdx (#821). Re-keyed from @632 to @578 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @578 to @615 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @615 to @627 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @627 to @632 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @632 to @636 after UpdatePose's angle became a Vector3s (measured from the compiled object). Re-keyed from @639 to @641 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @641 to @645 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @645 to @643 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @643 to @649 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @649 to @612 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@613",
-      "to": "data_ov084_02130e68",
+      "to": "sPakkunDeadAnimationFileDtorNode",
       "evidence": "compiler temp mapped to 0x02130e68 by the retail initializer relocation at the same pool offset; no bytes or relocations change; including math/MtxStack.h in place of local prototypes shifts this local number (#4570); Re-keyed +8 when InitResources, StateDie and UpdatePose read the angle table through nitro/fx/fx_trig.h's FX_SinIdx/FX_CosIdx (#821). Re-keyed from @633 to @579 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @579 to @616 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @616 to @628 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @628 to @633 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @633 to @637 after UpdatePose's angle became a Vector3s (measured from the compiled object). Re-keyed from @640 to @642 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @642 to @646 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @646 to @644 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @644 to @650 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @650 to @613 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@614",
-      "to": "data_ov084_02130e74",
+      "to": "sPakkunSleepAnimationFileDtorNode",
       "evidence": "compiler temp mapped to 0x02130e74 by the retail initializer relocation at the same pool offset; no bytes or relocations change; including math/MtxStack.h in place of local prototypes shifts this local number (#4570); Re-keyed +8 when InitResources, StateDie and UpdatePose read the angle table through nitro/fx/fx_trig.h's FX_SinIdx/FX_CosIdx (#821). Re-keyed from @634 to @580 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @580 to @617 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @617 to @629 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @629 to @634 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @634 to @638 after UpdatePose's angle became a Vector3s (measured from the compiled object). Re-keyed from @641 to @643 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @643 to @647 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @647 to @645 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @645 to @651 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @651 to @614 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@615",
-      "to": "data_ov084_02130e5c",
+      "to": "sPakkunSleepLoopAnimationFileDtorNode",
       "evidence": "compiler temp mapped to 0x02130e5c by the retail initializer relocation at the same pool offset; no bytes or relocations change; including math/MtxStack.h in place of local prototypes shifts this local number (#4570); Re-keyed +8 when InitResources, StateDie and UpdatePose read the angle table through nitro/fx/fx_trig.h's FX_SinIdx/FX_CosIdx (#821). Re-keyed from @635 to @581 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @581 to @618 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @618 to @630 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @630 to @635 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @635 to @639 after UpdatePose's angle became a Vector3s (measured from the compiled object). Re-keyed from @642 to @644 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @644 to @648 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @648 to @646 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @646 to @652 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @652 to @615 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@616",
-      "to": "data_ov084_02130e2c",
+      "to": "sPakkunFireAnimationFileDtorNode",
       "evidence": "compiler temp mapped to 0x02130e2c by the retail initializer relocation at the same pool offset; no bytes or relocations change; including math/MtxStack.h in place of local prototypes shifts this local number (#4570); Re-keyed +8 when InitResources, StateDie and UpdatePose read the angle table through nitro/fx/fx_trig.h's FX_SinIdx/FX_CosIdx (#821). Re-keyed from @636 to @582 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @582 to @619 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @619 to @631 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @631 to @636 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @636 to @640 after UpdatePose's angle became a Vector3s (measured from the compiled object). Re-keyed from @643 to @645 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @645 to @649 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @649 to @647 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @647 to @653 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @653 to @616 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@617",
-      "to": "data_ov084_02130e38",
+      "to": "sPakkunFireEdAnimationFileDtorNode",
       "evidence": "compiler temp mapped to 0x02130e38 by the retail initializer relocation at the same pool offset; no bytes or relocations change; including math/MtxStack.h in place of local prototypes shifts this local number (#4570); Re-keyed +8 when InitResources, StateDie and UpdatePose read the angle table through nitro/fx/fx_trig.h's FX_SinIdx/FX_CosIdx (#821). Re-keyed from @637 to @583 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @583 to @620 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @620 to @632 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @632 to @637 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @637 to @641 after UpdatePose's angle became a Vector3s (measured from the compiled object). Re-keyed from @644 to @646 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @646 to @650 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @650 to @648 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @648 to @654 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @654 to @617 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@619",
-      "to": "data_ov084_02130bb4",
+      "to": "sStateWaitPmf",
       "evidence": "compiler temp mapped to 0x02130bb4 by the retail initializer relocation at the same pool offset; no bytes or relocations change; including math/MtxStack.h in place of local prototypes shifts this local number (#4570); Re-keyed +8 when InitResources, StateDie and UpdatePose read the angle table through nitro/fx/fx_trig.h's FX_SinIdx/FX_CosIdx (#821). Re-keyed from @639 to @585 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @585 to @622 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @622 to @634 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @634 to @639 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @639 to @643 after UpdatePose's angle became a Vector3s (measured from the compiled object). Re-keyed from @646 to @648 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @648 to @652 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @652 to @650 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @650 to @656 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @656 to @619 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@621",
-      "to": "data_ov084_02130ba4",
+      "to": "sStateSleepPmf",
       "evidence": "compiler temp mapped to 0x02130ba4 by the retail initializer relocation at the same pool offset; no bytes or relocations change; including math/MtxStack.h in place of local prototypes shifts this local number (#4570); Re-keyed +8 when InitResources, StateDie and UpdatePose read the angle table through nitro/fx/fx_trig.h's FX_SinIdx/FX_CosIdx (#821). Re-keyed from @641 to @587 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @587 to @624 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @624 to @636 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @636 to @641 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @641 to @645 after UpdatePose's angle became a Vector3s (measured from the compiled object). Re-keyed from @648 to @650 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @650 to @654 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @654 to @652 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @652 to @658 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @658 to @621 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@623",
-      "to": "data_ov084_02130bbc",
+      "to": "sStateBitePmf",
       "evidence": "compiler temp mapped to 0x02130bbc by the retail initializer relocation at the same pool offset; no bytes or relocations change; including math/MtxStack.h in place of local prototypes shifts this local number (#4570); Re-keyed +8 when InitResources, StateDie and UpdatePose read the angle table through nitro/fx/fx_trig.h's FX_SinIdx/FX_CosIdx (#821). Re-keyed from @643 to @589 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @589 to @626 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @626 to @638 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @638 to @643 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @643 to @647 after UpdatePose's angle became a Vector3s (measured from the compiled object). Re-keyed from @650 to @652 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @652 to @656 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @656 to @654 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @654 to @660 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @660 to @623 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@625",
-      "to": "data_ov084_02130bac",
+      "to": "sStateWakePmf",
       "evidence": "compiler temp mapped to 0x02130bac by the retail initializer relocation at the same pool offset; no bytes or relocations change; including math/MtxStack.h in place of local prototypes shifts this local number (#4570); Re-keyed +8 when InitResources, StateDie and UpdatePose read the angle table through nitro/fx/fx_trig.h's FX_SinIdx/FX_CosIdx (#821). Re-keyed from @645 to @591 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @591 to @628 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @628 to @640 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @640 to @645 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @645 to @649 after UpdatePose's angle became a Vector3s (measured from the compiled object). Re-keyed from @652 to @654 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @654 to @658 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @658 to @656 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @656 to @662 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @662 to @625 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@627",
-      "to": "data_ov084_02130bc4",
+      "to": "sStateDozePmf",
       "evidence": "compiler temp mapped to 0x02130bc4 by the retail initializer relocation at the same pool offset; no bytes or relocations change; including math/MtxStack.h in place of local prototypes shifts this local number (#4570); Re-keyed +8 when InitResources, StateDie and UpdatePose read the angle table through nitro/fx/fx_trig.h's FX_SinIdx/FX_CosIdx (#821). Re-keyed from @647 to @593 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @593 to @630 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @630 to @642 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @642 to @647 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @647 to @651 after UpdatePose's angle became a Vector3s (measured from the compiled object). Re-keyed from @654 to @656 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @656 to @660 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @660 to @658 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @658 to @664 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @664 to @627 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@629",
-      "to": "data_ov084_02130bcc",
+      "to": "sStateDiePmf",
       "evidence": "compiler temp mapped to 0x02130bcc by the retail initializer relocation at the same pool offset; no bytes or relocations change; including math/MtxStack.h in place of local prototypes shifts this local number (#4570); Re-keyed +8 when InitResources, StateDie and UpdatePose read the angle table through nitro/fx/fx_trig.h's FX_SinIdx/FX_CosIdx (#821). Re-keyed from @649 to @595 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @595 to @632 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @632 to @644 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @644 to @649 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @649 to @653 after UpdatePose's angle became a Vector3s (measured from the compiled object). Re-keyed from @656 to @658 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @658 to @662 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @662 to @660 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @660 to @666 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @666 to @629 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@631",
-      "to": "data_ov084_02130bdc",
+      "to": "sStateShrinkPmf",
       "evidence": "compiler temp mapped to 0x02130bdc by the retail initializer relocation at the same pool offset; no bytes or relocations change; including math/MtxStack.h in place of local prototypes shifts this local number (#4570); Re-keyed +8 when InitResources, StateDie and UpdatePose read the angle table through nitro/fx/fx_trig.h's FX_SinIdx/FX_CosIdx (#821). Re-keyed from @651 to @597 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @597 to @634 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @634 to @646 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @646 to @651 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @651 to @655 after UpdatePose's angle became a Vector3s (measured from the compiled object). Re-keyed from @658 to @660 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @660 to @664 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @664 to @662 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @662 to @668 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @668 to @631 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@633",
-      "to": "data_ov084_02130bd4",
+      "to": "sStateGonePmf",
       "evidence": "compiler temp mapped to 0x02130bd4 by the retail initializer relocation at the same pool offset; no bytes or relocations change; including math/MtxStack.h in place of local prototypes shifts this local number (#4570); Re-keyed +8 when InitResources, StateDie and UpdatePose read the angle table through nitro/fx/fx_trig.h's FX_SinIdx/FX_CosIdx (#821). Re-keyed from @653 to @599 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @599 to @636 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @636 to @648 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @648 to @653 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @653 to @657 after UpdatePose's angle became a Vector3s (measured from the compiled object). Re-keyed from @660 to @662 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @662 to @666 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @666 to @664 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @664 to @670 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @670 to @633 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     },
     {
       "from": "@635",
-      "to": "data_ov084_02130be4",
+      "to": "sStateRegrowPmf",
       "evidence": "compiler temp mapped to 0x02130be4 by the retail initializer relocation at the same pool offset; no bytes or relocations change; including math/MtxStack.h in place of local prototypes shifts this local number (#4570); Re-keyed +8 when InitResources, StateDie and UpdatePose read the angle table through nitro/fx/fx_trig.h's FX_SinIdx/FX_CosIdx (#821). Re-keyed from @655 to @601 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @601 to @638 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @638 to @650 when math/MtxStack.h gained the MTX_MultVec33/43 Vector3 overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @650 to @655 when MTX_Inverse43 and G3i_LookAt_ took NitroSDK signatures with Matrix4x3 / Vector3 overloads in math/MtxStack.h and nitro/gx/g3_util.h (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @655 to @659 after UpdatePose's angle became a Vector3s (measured from the compiled object). Re-keyed from @662 to @664 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @664 to @668 after the Particle::System callbackFlags union (#821 r92) (measured from the compiled object). Re-keyed from @668 to @666 when the TU's coined SharedFilePtr wrapper types gave way to the real handle classes (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @666 to @672 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @672 to @635 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ],
@@ -1212,97 +1212,97 @@
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"
     },
     {
-      "symbol": "data_ov084_02130ba4",
+      "symbol": "sStateSleepPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov084_02130bac",
+      "symbol": "sStateWakePmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov084_02130bb4",
+      "symbol": "sStateWaitPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov084_02130bbc",
+      "symbol": "sStateBitePmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov084_02130bc4",
+      "symbol": "sStateDozePmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov084_02130bcc",
+      "symbol": "sStateDiePmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov084_02130bd4",
+      "symbol": "sStateGonePmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov084_02130bdc",
+      "symbol": "sStateShrinkPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov084_02130be4",
+      "symbol": "sStateRegrowPmf",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov084_02130e2c",
+      "symbol": "sPakkunFireAnimationFileDtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov084_02130e38",
+      "symbol": "sPakkunFireEdAnimationFileDtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov084_02130e44",
+      "symbol": "sPakkunModelModelFileDtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov084_02130e50",
+      "symbol": "sPakkunAttackAnimationFileDtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov084_02130e5c",
+      "symbol": "sPakkunSleepLoopAnimationFileDtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov084_02130e68",
+      "symbol": "sPakkunDeadAnimationFileDtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
     },
     {
-      "symbol": "data_ov084_02130e74",
+      "symbol": "sPakkunSleepAnimationFileDtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local object is a configured initializer relocation destination; changing the ELF binding preserves storage, relocations and bytes"
@@ -1454,7 +1454,7 @@
       "source": "0x021307e4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov084_02130dfc",
+      "symbol": "gPakkunModelModelFile",
       "addend": 0,
       "target_module": "ov084",
       "target_address": "0x02130dfc"
@@ -1474,7 +1474,7 @@
       "source": "0x021307f0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov084_02130e44",
+      "symbol": "sPakkunModelModelFileDtorNode",
       "addend": 0,
       "target_module": "ov084",
       "target_address": "0x02130e44"
@@ -1484,7 +1484,7 @@
       "source": "0x021307f4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov084_02130e14",
+      "symbol": "gPakkunAttackAnimationFile",
       "addend": 0,
       "target_module": "ov084",
       "target_address": "0x02130e14"
@@ -1504,7 +1504,7 @@
       "source": "0x02130800",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov084_02130e50",
+      "symbol": "sPakkunAttackAnimationFileDtorNode",
       "addend": 0,
       "target_module": "ov084",
       "target_address": "0x02130e50"
@@ -1514,7 +1514,7 @@
       "source": "0x02130804",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov084_02130e24",
+      "symbol": "gPakkunDeadAnimationFile",
       "addend": 0,
       "target_module": "ov084",
       "target_address": "0x02130e24"
@@ -1524,7 +1524,7 @@
       "source": "0x02130808",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov084_02130e68",
+      "symbol": "sPakkunDeadAnimationFileDtorNode",
       "addend": 0,
       "target_module": "ov084",
       "target_address": "0x02130e68"
@@ -1534,7 +1534,7 @@
       "source": "0x0213080c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov084_02130e0c",
+      "symbol": "gPakkunSleepAnimationFile",
       "addend": 0,
       "target_module": "ov084",
       "target_address": "0x02130e0c"
@@ -1544,7 +1544,7 @@
       "source": "0x02130810",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov084_02130e74",
+      "symbol": "sPakkunSleepAnimationFileDtorNode",
       "addend": 0,
       "target_module": "ov084",
       "target_address": "0x02130e74"
@@ -1554,7 +1554,7 @@
       "source": "0x02130814",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov084_02130df4",
+      "symbol": "gPakkunSleepLoopAnimationFile",
       "addend": 0,
       "target_module": "ov084",
       "target_address": "0x02130df4"
@@ -1564,7 +1564,7 @@
       "source": "0x0213081c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov084_02130e5c",
+      "symbol": "sPakkunSleepLoopAnimationFileDtorNode",
       "addend": 0,
       "target_module": "ov084",
       "target_address": "0x02130e5c"
@@ -1574,7 +1574,7 @@
       "source": "0x02130820",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov084_02130e04",
+      "symbol": "gPakkunFireAnimationFile",
       "addend": 0,
       "target_module": "ov084",
       "target_address": "0x02130e04"
@@ -1584,7 +1584,7 @@
       "source": "0x02130828",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov084_02130e2c",
+      "symbol": "sPakkunFireAnimationFileDtorNode",
       "addend": 0,
       "target_module": "ov084",
       "target_address": "0x02130e2c"
@@ -1594,7 +1594,7 @@
       "source": "0x0213082c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov084_02130e1c",
+      "symbol": "gPakkunFireEdAnimationFile",
       "addend": 0,
       "target_module": "ov084",
       "target_address": "0x02130e1c"
@@ -1604,7 +1604,7 @@
       "source": "0x02130834",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov084_02130e38",
+      "symbol": "sPakkunFireEdAnimationFileDtorNode",
       "addend": 0,
       "target_module": "ov084",
       "target_address": "0x02130e38"
@@ -1614,7 +1614,7 @@
       "source": "0x02130838",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov084_02130e80",
+      "symbol": "sPknStates",
       "addend": 0,
       "target_module": "ov084",
       "target_address": "0x02130e80"
@@ -1624,7 +1624,7 @@
       "source": "0x0213083c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov084_02130bb4",
+      "symbol": "sStateWaitPmf",
       "addend": 0,
       "target_module": "ov084",
       "target_address": "0x02130bb4"
@@ -1634,7 +1634,7 @@
       "source": "0x02130840",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov084_02130ba4",
+      "symbol": "sStateSleepPmf",
       "addend": 0,
       "target_module": "ov084",
       "target_address": "0x02130ba4"
@@ -1644,7 +1644,7 @@
       "source": "0x02130844",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov084_02130bbc",
+      "symbol": "sStateBitePmf",
       "addend": 0,
       "target_module": "ov084",
       "target_address": "0x02130bbc"
@@ -1654,7 +1654,7 @@
       "source": "0x02130848",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov084_02130bac",
+      "symbol": "sStateWakePmf",
       "addend": 0,
       "target_module": "ov084",
       "target_address": "0x02130bac"
@@ -1664,7 +1664,7 @@
       "source": "0x0213084c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov084_02130bc4",
+      "symbol": "sStateDozePmf",
       "addend": 0,
       "target_module": "ov084",
       "target_address": "0x02130bc4"
@@ -1674,7 +1674,7 @@
       "source": "0x02130850",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov084_02130bcc",
+      "symbol": "sStateDiePmf",
       "addend": 0,
       "target_module": "ov084",
       "target_address": "0x02130bcc"
@@ -1684,7 +1684,7 @@
       "source": "0x02130854",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov084_02130bdc",
+      "symbol": "sStateShrinkPmf",
       "addend": 0,
       "target_module": "ov084",
       "target_address": "0x02130bdc"
@@ -1694,7 +1694,7 @@
       "source": "0x02130858",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov084_02130bd4",
+      "symbol": "sStateGonePmf",
       "addend": 0,
       "target_module": "ov084",
       "target_address": "0x02130bd4"
@@ -1704,7 +1704,7 @@
       "source": "0x0213085c",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov084_02130be4",
+      "symbol": "sStateRegrowPmf",
       "addend": 0,
       "target_module": "ov084",
       "target_address": "0x02130be4"
@@ -2174,7 +2174,7 @@
       "source": "0x021302f4",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov084_02130e14",
+      "symbol": "gPakkunAttackAnimationFile",
       "addend": 0,
       "target_module": "ov084",
       "target_address": "0x02130e14"
@@ -2184,7 +2184,7 @@
       "source": "0x021302f8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov084_02130e24",
+      "symbol": "gPakkunDeadAnimationFile",
       "addend": 0,
       "target_module": "ov084",
       "target_address": "0x02130e24"
@@ -2194,7 +2194,7 @@
       "source": "0x021302fc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov084_02130e0c",
+      "symbol": "gPakkunSleepAnimationFile",
       "addend": 0,
       "target_module": "ov084",
       "target_address": "0x02130e0c"
@@ -2204,7 +2204,7 @@
       "source": "0x02130300",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov084_02130df4",
+      "symbol": "gPakkunSleepLoopAnimationFile",
       "addend": 0,
       "target_module": "ov084",
       "target_address": "0x02130df4"
@@ -2214,7 +2214,7 @@
       "source": "0x02130304",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov084_02130e04",
+      "symbol": "gPakkunFireAnimationFile",
       "addend": 0,
       "target_module": "ov084",
       "target_address": "0x02130e04"
@@ -2224,7 +2224,7 @@
       "source": "0x02130308",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov084_02130e1c",
+      "symbol": "gPakkunFireEdAnimationFile",
       "addend": 0,
       "target_module": "ov084",
       "target_address": "0x02130e1c"

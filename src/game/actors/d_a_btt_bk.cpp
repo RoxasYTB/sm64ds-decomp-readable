@@ -2,16 +2,10 @@
 /* BATTA_BLOCK crate. Drops onto the ground, falls and bounces, then rides a
  * carrier. A Mega Mario hit, or the flag test in state 1, breaks it into
  * dust and five coins.
- *
- * _ZTS9daBttBk_c ov080:0x0212815c, _ZTI 0x02128168 (base _ZTI8dActor_c
- * 0x0208e390), _ZTV 0x02128198. Key function ~daBttBk_c, written first under
- * defer_codegen off: D1 0x02124a20, D0 0x02124a68, D2 deadstripped. Was
- * CrazedCrate. .text 0x02124a20..0x02125404. The six state bodies are the
- * pointer-to-member constants at 0x0212812c..0x02128158.
  */
 // Notes:
 // - States: 0 fall (bounce on landing), 1 carried, 2 in Yoshi's mouth (mFlags
-//   0x20000 / 0x40000). Each row of data_ov080_0212847c is an Init/Main pair.
+//   0x20000 / 0x40000). Each row of sBttBkStates is an Init/Main pair.
 // - StateYoshiMouthMain clears mEatingPlayer once Yoshi lets go.
 
 /* Runtime asset handles resolved through the overlay 0 file table. */
@@ -34,7 +28,7 @@ enum daBttBk_c_AssetId { ASSET_BATTA_BLOCK_BMD = 0x02ac };
 typedef daBttBk_c::StateRow daBttBk_StateRow;
 
 extern ModelFile gBattaBlockModelFile;
-extern daBttBk_StateRow data_ov080_0212847c[3];
+extern daBttBk_StateRow sBttBkStates[3];
 
 #pragma defer_codegen off
 
@@ -276,7 +270,7 @@ void daBttBk_c::EnterState() {
 
 /* Changes state: points mStateRow at row i of the state table, then enters it. */
 void daBttBk_c::SetState(int i) {
-    mStateRow = &data_ov080_0212847c[i];
+    mStateRow = &sBttBkStates[i];
     EnterState();
 }
 
@@ -362,7 +356,7 @@ daBttBk_c *daBttBk_c_classInit() {
 /* __sinit_d_a_btt_bk.cpp constructs the model handle, then copies the six
  * anonymous pointer-to-member descriptors into this table. */
 ModelFile gBattaBlockModelFile(ASSET_BATTA_BLOCK_BMD);
-daBttBk_StateRow data_ov080_0212847c[3] = {
+daBttBk_StateRow sBttBkStates[3] = {
     {&daBttBk_c::StateFallInit, &daBttBk_c::StateFallMain},
     {&daBttBk_c::StateCarriedInit, &daBttBk_c::StateCarriedMain},
     {&daBttBk_c::StateYoshiMouthInit, &daBttBk_c::StateYoshiMouthMain},

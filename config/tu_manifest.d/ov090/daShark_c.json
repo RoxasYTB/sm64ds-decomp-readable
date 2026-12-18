@@ -6,7 +6,7 @@
   "status": "promoted",
   "boundary_confidence": "medium",
   "boundary_evidence": [
-    "contiguous linker run: 0x0213367c..0x02133ca0, 12 function(s), all complete delinks with no hole. build/tu_map.json names the same run ov090/daPukupuku_c+daShark_c because rtti_vtables.py reads the state-table words at 0x021343a0 and 0x021343a8 as extra daPukupuku_c vtable slots. Those words are not slots: daPukupuku_c's table ends at slot 30 (0x0213439c), and __sinit_ov090_02134020 copies them into data_ov090_021345cc for this class. No daPukupuku_c, daMenbo_c or daManta_c function is in the run.",
+    "contiguous linker run: 0x0213367c..0x02133ca0, 12 function(s), all complete delinks with no hole. build/tu_map.json names the same run ov090/daPukupuku_c+daShark_c because rtti_vtables.py reads the state-table words at 0x021343a0 and 0x021343a8 as extra daPukupuku_c vtable slots. Those words are not slots: daPukupuku_c's table ends at slot 30 (0x0213439c), and __sinit_ov090_02134020 copies them into sSharkStates for this class. No daPukupuku_c, daMenbo_c or daManta_c function is in the run.",
     "class label: daShark_c. Cartridge type name at ov090:0x021343b0 is the bytes 9daShark_c.",
     "daShark_c_classInit at 0x02133ca0..0x02133ce8 abuts this run and is left in src/d_a_shark.c. Same cut daMenbo_c uses for its factory.",
     "module sinit corroboration: 4 sinit(s) / 4 .ctor entries, sinit_vs_tu=ok, corroborated=False (module-wide, not narrowed to this TU).",
@@ -134,14 +134,14 @@
   ],
   "data": [
     {
-      "symbol": "data_ov090_021343a0",
+      "symbol": "sInitStateSwimPmf",
       "address": "0x021343a0",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "free-function descriptor for the enter slot; retail first word is 0x0213387c (InitStateSwim), second word is zero"
     },
     {
-      "symbol": "data_ov090_021343a8",
+      "symbol": "sStateSwimPmf",
       "address": "0x021343a8",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -150,14 +150,14 @@
   ],
   "bss": [
     {
-      "symbol": "data_ov090_021345a4",
+      "symbol": "gHojiroModelFile",
       "address": "0x021345a4",
       "size": "0x8",
       "binding": "STB_GLOBAL",
       "evidence": "model file handle constructed with file ID 0x325; dExtSimpleModel_c::LoadFile consumes it in InitResources and CleanupResources releases it"
     },
     {
-      "symbol": "data_ov090_021345ac",
+      "symbol": "gHojiroSwimAnimationFile",
       "address": "0x021345ac",
       "size": "0x8",
       "binding": "STB_GLOBAL",
@@ -178,7 +178,7 @@
       "evidence": "compiler-generated destructor-registration node for the 0x326 animation handle"
     },
     {
-      "symbol": "data_ov090_021345cc",
+      "symbol": "sSharkStates",
       "address": "0x021345cc",
       "size": "0x14",
       "binding": "STB_GLOBAL",
@@ -606,7 +606,7 @@
       "source": "0x02134098",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov090_021345a4",
+      "symbol": "gHojiroModelFile",
       "addend": 0,
       "target_module": "ov090",
       "target_address": "0x021345a4"
@@ -636,7 +636,7 @@
       "source": "0x021340a8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov090_021345ac",
+      "symbol": "gHojiroSwimAnimationFile",
       "addend": 0,
       "target_module": "ov090",
       "target_address": "0x021345ac"
@@ -666,7 +666,7 @@
       "source": "0x021340b8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov090_021343a0",
+      "symbol": "sInitStateSwimPmf",
       "addend": 0,
       "target_module": "ov090",
       "target_address": "0x021343a0"
@@ -676,7 +676,7 @@
       "source": "0x021340bc",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov090_021343a8",
+      "symbol": "sStateSwimPmf",
       "addend": 0,
       "target_module": "ov090",
       "target_address": "0x021343a8"
@@ -686,7 +686,7 @@
       "source": "0x021340c0",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov090_021345cc",
+      "symbol": "sSharkStates",
       "addend": 0,
       "target_module": "ov090",
       "target_address": "0x021345cc"

@@ -16,7 +16,7 @@
  *
  * Notes (measured spellings that do not match):
  * - UpdateDropShadow keeps the braced mClipRadius clamp. An if-clamp in
- *   that spot is a 64-word DIFF. (#821 r82: the early `s32 *clipRadius`
+ *   that spot is a 64-word DIFF. (the early `s32 *clipRadius`
  *   pointer is gone; `mClipRadius >>= 3` is byte-identical.)
  * - StateSlam keeps `int isDosun` and `if (isDosun != 0)`.
  *   Comparing actorID in the if size-DIFFs 0xf0 -> 0xe4. Combining
@@ -54,7 +54,7 @@ enum {
                                the particle path in StateSlam */
 };
 
-/* ROM ordinals 0 and 1 -- ov091 0x02132d04 (D0, 0x68) and 0x02132d6c (D1,
+/* ROM ordinals 0 and 1 -- ov091 daDsnBase_c (D0, 0x68) and daDsnBase_c (D1,
  * 0x54). No source here: both destructor variants come from the ONE
  * inline body in include/daDsnBase_c.h, which the class's descendants need
  * visible to inline its vptr store.

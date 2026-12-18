@@ -3,20 +3,6 @@
  * the round. Child of dScMgD3DBase_c, size 0x5dc8 from the factory's
  * operator new.
  *
- * RTTI: dScMgTrampoline_c : dScMgD3DBase_c (tools/rtti_extract.py); vtable
- * ov006:0x0213fb34. Factory dScMgTrampoline_c_classInit (historical alias
- * MgTrampolineTime_Spawn) installs it for the MG_TRAMPOLINE profile. The
- * factory is `new dScMgTrampoline_c`: the constructor builds mMarios, mLines
- * and mScorePopups through __cxa_vec_ctor in member order and then clears the
- * door mark; the empty destructor's member teardown runs them through
- * __cxa_vec_cleanup in exact reverse.
- *
- * The destructor is defined in the class body: D1 0x021207dc sits below D0
- * 0x02120880. An out-of-line definition emits D0 before D1, plus a D2 this
- * ROM does not have, so the TU (.text 0x021207dc..0x02122490) could not be
- * linked in address order. InitResources is the first virtual not defined
- * here and stays the key function. dScMgD3DBase_c supplies operator delete.
- *
  * From 0x5d84 the tail is the flashing door mark, the scroll, the stylus
  * sample, and the timer that moves the lit door.
  */
@@ -34,11 +20,11 @@ struct dScMgTrampoline_DoorMark {
     s32 active;         /* 0x04 -- nonzero while that blink is running */
     s32 shown;          /* 0x08 -- toggles with timer / 10 */
 
-    void Init();               /* ov006 0x02120a54 -- the constructor's clear */
-    void Hide();               /* ov006 0x02120a44 -- StartRound's reset */
-    void Show(int side);       /* ov006 0x02120a18 -- starts the blink */
-    void Update();             /* ov006 0x021209ac -- ticks it */
-    void Render(int scrollY);  /* ov006 0x0212093c -- draws it when shown */
+    void Init();
+    void Hide();
+    void Show(int side);
+    void Update();
+    void Render(int scrollY);
 };
 typedef char dScMgTrampoline_DoorMark_size_must_be_0xc[sizeof(dScMgTrampoline_DoorMark) == 0xc ? 1 : -1];
 
@@ -55,9 +41,9 @@ struct dScMgTrampoline_c : dScMgD3DBase_c {
     virtual ~dScMgTrampoline_c() {}
 
     virtual s32 InitResources();     /* slot 0 */
-    virtual s32 CleanupResources();  /* slot 3 -- ov006 0x021212e0 */
-    virtual s32 Behavior();          /* slot 6 -- ov006 0x021214f8 */
-    virtual s32 Render();            /* slot 9 -- ov006 0x021212fc */
+    virtual s32 CleanupResources();
+    virtual s32 Behavior();
+    virtual s32 Render();
     virtual void StartRound(int arg);               /* slot 18 */
     virtual int  CanEndState(int mode);              /* slot 19 */
     virtual int  OnGraphCallback0();                        /* slot 23 */
@@ -65,27 +51,22 @@ struct dScMgTrampoline_c : dScMgD3DBase_c {
     virtual int  OnGraphCallback3();                           /* slot 25 */
     virtual void PaintSquare(int cx, int cy, int colour, int size); /* slot 34 */
 
-    /* State callbacks stored in mState. The PMF descriptors at
-       ov006:0x0213faa0..0x0213fad0 show these are no-argument members of
-       this class; Behavior dispatches the same eight-byte pointer-to-member
-       every frame. The State/Begin/Update names are coined from the
-       matched bodies; the ROM symbols were address-only. */
-    void StateDone();      /* ov006 0x02121774 */
-    void StateWaitExit();  /* ov006 0x02121778 */
-    void StateResults();   /* ov006 0x02121848 */
-    void StatePlay();      /* ov006 0x021218fc */
-    void StateIntro();     /* ov006 0x02121d64 */
+    void StateDone();
+    void StateWaitExit();
+    void StateResults();
+    void StatePlay();
+    void StateIntro();
 
-    void BeginResults();   /* ov006 0x021218c4 */
-    void BeginPlay();      /* ov006 0x02121cf4 */
-    void BeginIntro();     /* ov006 0x02121f04 */
+    void BeginResults();
+    void BeginPlay();
+    void BeginIntro();
 
-    void UpdateTouchInput(); /* ov006 0x0212157c */
-    void UpdateScroll();     /* ov006 0x02121bc8 */
-    void InitDisplay();      /* ov006 0x0212231c -- loads BG/OBJ screens */
-    void InitBrush(int layer); /* ov006 0x02120f18 -- fills the stroke layer */
-    s16  GetDoorSide();        /* ov006 0x02121768 */
-    void SetDoorSide(short v); /* ov006 0x02121750 -- mirrors pick to sTrmpGoalRow */
+    void UpdateTouchInput();
+    void UpdateScroll();
+    void InitDisplay();
+    void InitBrush(int layer);
+    s16  GetDoorSide();
+    void SetDoorSide(short v);
 
     State mState;                       /* 0x5004 */
     dMgTrmpln3DMario_c mMarios[4];      /* 0x500c -- StatePlay launches one */

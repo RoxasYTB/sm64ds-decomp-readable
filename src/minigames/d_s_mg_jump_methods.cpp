@@ -1,6 +1,5 @@
 //cpp
-/* ov006/dScMgJump_c -- all 18 of the class's functions
- * (.text 0x020edec0..0x020eeafc).
+/* ov006/dScMgJump_c -- all 18 of the class's functions.
  *
  * Functions run in REVERSE of ROM order (highest address first); do not
  * reorder. The destructor is inline in the header, which makes
@@ -32,7 +31,7 @@ dScMgJump_c *dScMgJump_c_classInit();
 
 /* Each `mState = &dScMgJump_c::State_*` below emits an eight-byte {fn, 0}
  * member-pointer constant into .data; the cartridge keeps them in one run
- * (0x0213cb4c..0x0213cb8c) with this profile among them. */
+ * with this profile among them. */
 BaseSpawnInfo<dScMgJump_c> g_profile_MG_JUMP = {
     dScMgJump_c_classInit,
     0x174,
@@ -119,16 +118,6 @@ int Heyho_AllIdle(void);
 int Heyho_InitPool(Heyho *ptr, int n);
 void Jump3D_EnableInput(void);
 
-/* dScMgJump_c's factory, ending the object at 0x020eeafc. `new dScMgJump_c`
- * reproduces it: the inline dScMgD3DBase_c constructor (dScMgBase_c's C2, its
- * vtable, mDrawSubScreen, the empty loop over the two cameras, mParticle),
- * then this class's vtable, mModel, the mPlayers array and the mHeyhos array.
- * Defined first so the reverse emission ends the object with it.
- *
- * Reconstructed source-style name: SM64DS proves dScMgJump_c through RTTI,
- * allocation size, vtable identity, and the MG_JUMP registry profile;
- * later EAD lineage supplies classInit. Exact original spelling is not
- * preserved. Historical alias: MgBounceAndPounce_Spawn. */
 dScMgJump_c *dScMgJump_c_classInit(void) {
     return new dScMgJump_c;
 }
@@ -499,12 +488,10 @@ s32 dScMgJump_c::CleanupResources()
     return 1;
 }
 
-/* The destructor (D1 at 0x020edec0, D0 at 0x020edf54) is defined inline in
+/* The destructor is defined inline in
  * dScMgJump_c.h; defining it here would emit D0 before D1 and break the
  * ROM order. */
 
-/* The scene's model file handles, registered in file-ID order; file 0x203
- * sits at 0x02142190, file 0x204 at 0x02142188. */
 ModelFile gJumpBack01ModelFile(0x203);
 ModelFile gJumpBack02ModelFile(0x204);
 

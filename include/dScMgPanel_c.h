@@ -12,13 +12,8 @@
  *
  * The field names are readings of what the code does, not recovered
  * identifiers; the offsets, widths and array counts are ROM facts.
- *
- * The factory dScMgPanel_c_classInit is a reconstruction (historical alias
- * MgPuzzlePanelPuzzlePanic_Spawn); it installs this vtable for MG_PANEL.
- * Only the class name is a cartridge string.
  */
-/* The banner that drops in at the start of a round (func_ov006_02104a84
-   and its state table sPanelBannerStateTable). */
+/* The banner that drops in at the start of a round. */
 struct dScMgPanel_Banner {
     s32 x;      /* +0x00 -- fx32 */
     s32 y;      /* +0x04 */
