@@ -1233,6 +1233,12 @@ extern int Slope_IsSteep(unsigned int sel, int r1);
 #define YOSHI_SPIT_START_FRAME                 3 /* Yoshi spit anim: frame where the head eat-out anim starts */
 #define YOSHI_SPIT_RELEASE_FRAME               4 /* Yoshi spit anim: frame where the object leaves the mouth */
 #define YOSHI_EGG_THROW_FRAME                  6 /* Yoshi egg throw anim: frame where the egg is thrown */
+#define PLY_BONE_FLY_TRAIL_A 14                /* body model bone that emits kPtclFlyJoint while flying */
+#define PLY_BONE_FLY_TRAIL_B 11                /* the other bone that emits kPtclFlyJoint */
+#define FLY_LOOP_PITCH_MAX 0x100               /* St_Fly: cap of the looping sound pitch */
+#define LAND_TIMER_FRAMES 2                    /* St_Land: mStateTimer after the landing checks */
+#define LAND_COMBO_FRAMES 8                    /* GetLandingAnim: mJumpComboTimer set on a fresh landing */
+#define CRAZED_CRATE_BOUNCE_LARGE 2            /* sCrazedCrateBounceHorzSpeeds index of the bounce with the large box sound */
 #define PUNCH_KICK_COOLDOWN_FRAMES 16          /* mPunchKickCooldown after a punch or kick ends */
 #define PUNCH_KICK_INIT_TIMER_FRAMES 2          /* St_PunchKick_Init: mStateTimer */
 #define DCC_STUN_HIT 0x10000                    /* mdCcAcPos_c.hitFlags bit that sends the other player into St_DizzyStars */
@@ -18315,39 +18321,39 @@ void daPly_c::UpdateFlyMotion() {
 
     {
         s16 tval = gControllerInputs[gActivePlayerSlot].ny;
-        int div5 = this->mPrevVertSpeed / 5;
+        int div5 = this->mPrevVertSpeed / 5; // a fifth of the current speed scales the pitch input
         int v = FX_MUL((tval >> 6), div5);
-        if (v < -0x8000) v = -0x8000;
-        if (v >= 0x8000) v = 0x7fff;
+        if (v < -0x8000) v = -0x8000; // clamped to the s16 range
+        if (v >= 0x8000) v = 0x7fff; // clamped to the s16 range
 
         if (v > 0) {
             if (this->mAngleXSpeed < 0) {
-                this->mAngleXSpeed += 0x40;
-                if (this->mAngleXSpeed > 0x20)
-                    this->mAngleXSpeed = 0x20;
+                this->mAngleXSpeed += 0x40; // reverse the pitch spin 0x40 a frame
+                if (this->mAngleXSpeed > 0x20) // ...until it reaches +0x20
+                    this->mAngleXSpeed = 0x20; // ... where it stops
             } else {
                 s16 step;
                 if (this->mAngleXSpeed < v)
-                    step = 0x20;
+                    step = 0x20; // slow step while still below the target
                 else
-                    step = 0x40;
+                    step = 0x40; // fast step otherwise
                 ApproachLinear2(this->mAngleXSpeed, (s16)v, step);
             }
         } else if (v < 0) {
             if (this->mAngleXSpeed > 0) {
-                this->mAngleXSpeed -= 0x40;
-                if (this->mAngleXSpeed < -0x20)
-                    this->mAngleXSpeed = -0x20;
+                this->mAngleXSpeed -= 0x40; // reverse the pitch spin 0x40 a frame
+                if (this->mAngleXSpeed < -0x20) // ...until it reaches -0x20
+                    this->mAngleXSpeed = -0x20; // ... where it stops
             } else {
                 s16 step;
                 if (this->mAngleXSpeed < v)
-                    step = 0x40;
+                    step = 0x40; // fast step while still above the target
                 else
-                    step = 0x20;
+                    step = 0x20; // slow step otherwise
                 ApproachLinear2(this->mAngleXSpeed, (s16)v, step);
             }
         } else {
-            ApproachLinear2(this->mAngleXSpeed, 0, 0x40);
+            ApproachLinear2(this->mAngleXSpeed, 0, 0x40); // the pitch spin decays 0x40 a frame without input
         }
     }
 
@@ -18356,44 +18362,44 @@ void daPly_c::UpdateFlyMotion() {
         s16 tval2 = gControllerInputs[gActivePlayerSlot].nx;
         int quarter = u2 / 4;
         int v2 = 0 - FX_MUL((tval2 >> 6), quarter);
-        if (v2 < -0x8000) v2 = -0x8000;
-        if (v2 >= 0x8000) v2 = 0x7fff;
+        if (v2 < -0x8000) v2 = -0x8000; // clamped to the s16 range
+        if (v2 >= 0x8000) v2 = 0x7fff; // clamped to the s16 range
 
         if (v2 > 0) {
             if (this->mAngleYSpeed < 0) {
-                this->mAngleYSpeed += 0x40;
-                if (this->mAngleYSpeed > 0x10)
-                    this->mAngleYSpeed = 0x10;
+                this->mAngleYSpeed += 0x40; // reverse the yaw spin 0x40 a frame
+                if (this->mAngleYSpeed > 0x10) // ...until it reaches +0x10
+                    this->mAngleYSpeed = 0x10; // ... where it stops
             } else {
                 s16 step;
                 if (this->mAngleYSpeed < v2)
-                    step = 0x10;
+                    step = 0x10; // slow step while still below the target
                 else
-                    step = 0x20;
+                    step = 0x20; // fast step otherwise
                 ApproachLinear2(this->mAngleYSpeed, (s16)v2, step);
             }
         } else if (v2 < 0) {
             if (this->mAngleYSpeed > 0) {
-                this->mAngleYSpeed -= 0x40;
-                if (this->mAngleYSpeed < -0x10)
-                    this->mAngleYSpeed = -0x10;
+                this->mAngleYSpeed -= 0x40; // reverse the yaw spin 0x40 a frame
+                if (this->mAngleYSpeed < -0x10) // ...until it reaches -0x10
+                    this->mAngleYSpeed = -0x10; // ... where it stops
             } else {
                 s16 step;
                 if (this->mAngleYSpeed < v2)
-                    step = 0x20;
+                    step = 0x20; // fast step while still above the target
                 else
-                    step = 0x10;
+                    step = 0x10; // slow step otherwise
                 ApproachLinear2(this->mAngleYSpeed, (s16)v2, step);
             }
         } else {
-            ApproachLinear2(this->mAngleYSpeed, 0, 0x40);
+            ApproachLinear2(this->mAngleYSpeed, 0, 0x40); // the yaw spin decays 0x40 a frame without input
         }
     }
 
     this->mPrevAngle.y += this->mAngleYSpeed;
-    this->mPrevAngle.z = (s16)((0 - this->mAngleYSpeed) * 0x14);
+    this->mPrevAngle.z = (s16)((0 - this->mAngleYSpeed) * 0x14); // the bank angle is 20 times the opposite yaw spin
 
-    this->mPrevVertSpeed -= ((this->mPrevAngle.x >> 1) + 0x100);
+    this->mPrevVertSpeed -= ((this->mPrevAngle.x >> 1) + 0x100); // climbing slows the flight; 0x100 is the constant drag
     if (this->mPrevVertSpeed < 0)
         this->mPrevVertSpeed = -this->mPrevVertSpeed;
 
@@ -18405,18 +18411,18 @@ void daPly_c::UpdateFlyMotion() {
         this->mPrevVertSpeed = 0;
 
     if (this->mPrevVertSpeed > FX32_CONST(16)) {
-        this->mPrevAngle.x += ((this->mPrevVertSpeed - FX32_CONST(32.0)) * 6) >> 12;
+        this->mPrevAngle.x += ((this->mPrevVertSpeed - FX32_CONST(32.0)) * 6) >> 12; // pitching down gains speed 6/4096 of the excess over 32.0 a frame
     } else if (this->mPrevVertSpeed <= FX32_CONST(4)) {
-        this->mPrevAngle.x -= 0x600;
+        this->mPrevAngle.x -= 0x600; // slow flight pitches up 0x600 a frame
     } else {
-        this->mPrevAngle.x += ((this->mPrevVertSpeed - FX32_CONST(32.0)) * 0xa) >> 12;
+        this->mPrevAngle.x += ((this->mPrevVertSpeed - FX32_CONST(32.0)) * 0xa) >> 12; // otherwise 10/4096 of the excess over 32.0
     }
 
     this->mPrevAngle.x += this->mAngleXSpeed;
-    if (this->mPrevAngle.x > 0x2aaa)
-        this->mPrevAngle.x = 0x2aaa;
-    if (this->mPrevAngle.x < -0x2aaa)
-        this->mPrevAngle.x = -0x2aaa;
+    if (this->mPrevAngle.x > 0x2aaa) // pitch limit 0x2aaa, just under 60 degrees
+        this->mPrevAngle.x = 0x2aaa; // pitch limit
+    if (this->mPrevAngle.x < -0x2aaa) // pitch limit
+        this->mPrevAngle.x = -0x2aaa; // pitch limit
 
     this->mSpeed.y =
         FX_MUL(this->mPrevVertSpeed, FX_SinCosTable_[((u16)this->mPrevAngle.x >> 4) * 2]);
@@ -18431,7 +18437,7 @@ void daPly_c::UpdateFlyMotion() {
         int spd = this->mPrevVertSpeed;
         int t = spd >> 5;
         if (t >= FX32_CONST(1)) t = FX32_CONST(1);
-        s16 P = (s16)FX_MUL(t, 0x2aaaU);
+        s16 P = (s16)FX_MUL(t, 0x2aaaU); // body pitch limit 0x2aaa scaled by the speed
         if (r > P) r = P;
         if (r < -P) r = (s16)(-P);
         this->mAngle.x = r;
@@ -18509,13 +18515,13 @@ int daPly_c::St_Fly_Main() {
         if (mPrevAngle.x > DEG(11.25)) {
             if (mStateArg == 0) {
                 Sound::PlayBank0(NCS_SE_PT_GO_UP, mCamSpacePos);
-                PlayJumpSound(2);
+                PlayJumpSound(JUMP_COMBO_TRIPLE);
                 mStateArg++;
             }
             {
                 Matrix4x3 *bone =
                     &mModels.mBodyModels[this->GetBodyModelID(this->param1 & PLAYER_PARAM_CHAR_MASK, 0)]
-                         ->data.transforms[14];
+                         ->data.transforms[PLY_BONE_FLY_TRAIL_A];
                 dExtAnmModel_c *m2 =
                     mModels.mBodyModels[this->GetBodyModelID(this->param1 & PLAYER_PARAM_CHAR_MASK, 0)];
                 MTX_MultVec43(&bone->t, &m2->mat4x3, &jointPos);
@@ -18526,7 +18532,7 @@ int daPly_c::St_Fly_Main() {
             {
                 Matrix4x3 *bone =
                     &mModels.mBodyModels[this->GetBodyModelID(this->param1 & PLAYER_PARAM_CHAR_MASK, 0)]
-                         ->data.transforms[11];
+                         ->data.transforms[PLY_BONE_FLY_TRAIL_B];
                 dExtAnmModel_c *m2 =
                     mModels.mBodyModels[this->GetBodyModelID(this->param1 & PLAYER_PARAM_CHAR_MASK, 0)];
                 MTX_MultVec43(&bone->t, &m2->mat4x3, &jointPos);
@@ -18541,11 +18547,11 @@ int daPly_c::St_Fly_Main() {
 
     {
         s32 v = mPrevVertSpeed;
-        s32 r1 = (v / 0x1000) * 3;
-        if (r1 >= 0x100) {
-            r1 = 0x100;
+        s32 r1 = (v / 0x1000) * 3; // the pitch rises 3 per unit of speed
+        if (r1 >= FLY_LOOP_PITCH_MAX) {
+            r1 = FLY_LOOP_PITCH_MAX;
         }
-        mLoopingSoundHandle = Sound_KeepLoopingAtWithPitch(mLoopingSoundHandle, 0, NCS_SE_PL_FLY_LV, 3, r1, &mCamSpacePos, 0);
+        mLoopingSoundHandle = Sound_KeepLoopingAtWithPitch(mLoopingSoundHandle, 0, NCS_SE_PL_FLY_LV, NCS_SEQARC_SCENE, r1, &mCamSpacePos, 0);
     }
     AdvanceAnims();
     return 1;
@@ -18609,7 +18615,7 @@ int daPly_c::IsFlying() {
 }
 
 void daPly_c::SpawnLandingRunDust() {
-    if (gControllerInputs[gActivePlayerSlot].mag < 0x600)
+    if (gControllerInputs[gActivePlayerSlot].mag < FX32_CONST(0.375))
         return;
     SpawnGroundDust();
 }
@@ -18619,8 +18625,8 @@ int daPly_c::St_Land_Main() {
     extern u16 gControllerInputsHeld[];
     extern s16 gControllerInputsMag[];
     if (ShouldBeginSliding()) {
-        BeginSliding(3);
-        UpdateSliding(0x4000);
+        BeginSliding(SLIDE_BY_FACING);
+        UpdateSliding(FX32_CONST(4));
         return 1;
     }
 
@@ -18743,7 +18749,7 @@ int daPly_c::St_Land_Init() {
         mStateStep = 1;
     }
 
-    mStateTimer = 2;
+    mStateTimer = LAND_TIMER_FRAMES;
     if (CheckFallDamage() != FALL_CHECK_BIG_LANDING && mIsInShallowWater == 0) {
         this->SpawnMegaLandingPuff();
     }
@@ -18753,7 +18759,7 @@ int daPly_c::St_Land_Init() {
 
 int daPly_c::GetLandingAnim() {
     if (IsAnim(PLAYER_ANIM_LAND) == 0)
-        mJumpComboTimer = 8;
+        mJumpComboTimer = LAND_COMBO_FRAMES;
     if (mIsMega != 0)
         return PLAYER_ANIM_SU_JUMP_END;
     return sJumpComboLandAnims[mJumpComboStage];
@@ -18845,7 +18851,7 @@ int daPly_c::St_CrazedCrate_Main() {
         int atan = cstd::atan2(mWallNormal.x, this->mWallNormal.z);
         int diff = AngleDiff(atan, this->mAngle.y);
         if (diff >= DEG(135)) {
-            mAngle.y = (s16)(2 * atan - mAngle.y) + DEG(180);
+            mAngle.y = (s16)(2 * atan - mAngle.y) + DEG(180); // mirror the heading about the wall angle
             mPrevAngle.y = mAngle.y;
             mPos.x += FX_MUL(mHorzSpeed, FX_CosIdx((u16)mPrevAngle.y >> 4));
             mPos.z += FX_MUL(mHorzSpeed, FX_SinIdx((u16)mPrevAngle.y >> 4));
@@ -18867,7 +18873,7 @@ int daPly_c::St_CrazedCrate_Main() {
                 pos.x = mPos.x;
                 pos.y = mPos.y;
                 pos.z = mPos.z;
-                this->SpawnCoins(pos, 5, FX32_CONST(15), 0);
+                this->SpawnCoins(pos, 5, FX32_CONST(15), 0); // spawns 5 coins
                 ClearMouthObject();
             } else {
                 ReleaseHeldActor();
@@ -18890,7 +18896,7 @@ void daPly_c::BounceOnCrazedCrate(int a) {
     mHorzSpeed = sCrazedCrateBounceHorzSpeeds[a];
     if (a != 0)
         LandingDust(true);
-    if (a != 2)
+    if (a != CRAZED_CRATE_BOUNCE_LARGE)
         PlayBank3SoundAt(NCS_SE_SCT_BOXJUMP_S, &mCamSpacePos);
     else
         PlayBank3SoundAt(NCS_SE_SCT_BOXJUMP_L, &mCamSpacePos);
@@ -18966,12 +18972,12 @@ int daPly_c::St_Spin_Init() {
     mTerminalVelocity = -FX32_CONST(16);
     if (mStatePhase) {
         mSpeed.y = FX32_CONST(80);
-        PlayJumpSound(2);
+        PlayJumpSound(JUMP_COMBO_TRIPLE);
     }
     u32 *p = &mdCcAcPos_c.flags;
     int old = *p;
     dCamera_c **cam = &gCamera;
-    *p = old | 0x20;
+    *p = old | DCC_GROUND_POUND;
     unsigned char pid = mPlayerNo;
     (*cam)->SetSpinState(pid);
     return 1;
@@ -19077,7 +19083,7 @@ int daPly_c::St_SideFlip_Main() {
         if (IsState(St_SideFlip)) {
             dExtFrameCtrl_c &anim = *mModels.mBodyModels[GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0)];
             u32 w = anim.currFrame;
-            if ((u16)(w >> 12) == 0x10) {
+            if ((u16)(w >> 12) == 0x10) { // frame 16 of the side flip
                 Sound::PlayBank0(NCS_SE_PT_ROLL_SWING, mCamSpacePos);
             }
         }
@@ -19296,7 +19302,7 @@ void daPly_c::UpdateYoshiFlutter() {
             mHorzSpeed = FX_MUL(mHorzSpeed, FX32_CONST(0.9375));
             if ((mSpeed.y) < 0) {
                 int *p = (&mSpeed.y);
-                *p = *p + 0xc00;
+                *p = *p + FX32_CONST(0.75);
             } else {
                 int *p = (&mSpeed.y);
                 *p = *p + FX32_CONST(1);
@@ -19409,10 +19415,10 @@ int daPly_c::St_Jump_Main() {
     } else {
         {
             if (gControllerInputs[gActivePlayerSlot].cnt != 0) {
-                gControllerInputs[gActivePlayerSlot].cnt = 5;
+                gControllerInputs[gActivePlayerSlot].cnt = 5; // keeps the stick counter at 5 while it is running
             }
             if (gControllerInputs[gActivePlayerSlot].pressed & PLAYER_INPUT_JUMP) {
-                mStateTimer = 5;
+                mStateTimer = 5; // refilled to 5 on every jump press
             }
         }
 
@@ -19430,7 +19436,7 @@ int daPly_c::St_Jump_Main() {
                 dExtFrameCtrl_c &anim = *mModels.mBodyModels[GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0)];
                 u32 w = anim.currFrame;
                 u16 t = (u16)(w >> 12);
-                if (t == 4 || t == 0x18 || t == 0x2c) {
+                if (t == 4 || t == 0x18 || t == 0x2c) { // the swing sound plays at frames 4, 24 and 44 of the anim
                     Sound::PlayBank0(NCS_SE_PT_ROLL_SWING, mCamSpacePos);
                 }
             }
@@ -19471,7 +19477,7 @@ int daPly_c::St_Jump_Init() {
     if (mJumpComboTimer == 0) {
         mJumpComboStage = JUMP_COMBO_SINGLE;
     } else {
-        mJumpComboStage = (mJumpComboStage + 1) % 3;
+        mJumpComboStage = (mJumpComboStage + 1) % (JUMP_COMBO_TRIPLE + 1);
     }
 
     if (mSinkDepth > FX32_CONST(1) || IsHoldingObject(this))
@@ -19519,13 +19525,13 @@ int daPly_c::St_Jump_Init() {
     mUnusedJumpWord = 0;
     PlayJumpSound(mJumpComboStage);
 
-    mHorzSpeed = FX_MUL(mHorzSpeed, 0xccc);
+    mHorzSpeed = FX_MUL(mHorzSpeed, 0xccc); // 0xccc is 0.8 as fx32, truncated
 
     if (AngleDiff(mPrevAngle.y, mAngle.y) >= DEG(90)) {
         mHorzSpeed >>= 2;
     }
 
-    if (IsWallAhead(0x64, 0x32) != 0) {
+    if (IsWallAhead(0x64, 0x32) != 0) { // wall probe: 100 units ahead, 50 up
         mStateFlags |= PLAYER_SF_NO_WALL_SLIDE;
         mHorzSpeed = 0;
     }
