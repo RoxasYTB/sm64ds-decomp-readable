@@ -274,7 +274,7 @@
       "size": "0x84",
       "partition_symbols": [
         {
-          "symbol": "data_ov070_02123184",
+          "symbol": "daPropeller_Heyho_c_vtblSlot7",
           "address": "0x02123184",
           "size": "0x1c",
           "binding": "STB_GLOBAL",
@@ -283,7 +283,7 @@
           "reuse_policy_symbol": "_ZTS12dEnemyBase_c"
         },
         {
-          "symbol": "data_ov070_021231a0",
+          "symbol": "daPropeller_Heyho_c_vtblSlot14",
           "address": "0x021231a0",
           "size": "0x44",
           "binding": "STB_GLOBAL",
@@ -1662,7 +1662,7 @@
               "section": "OV070"
             },
             "splitSymbols": {
-              "data_ov070_02123184": {
+              "daPropeller_Heyho_c_vtblSlot7": {
                 "address": 34746756,
                 "size": 28,
                 "binding": "STB_GLOBAL",
@@ -1671,7 +1671,7 @@
                 "sectionIndex": 147,
                 "section": "OV070"
               },
-              "data_ov070_021231a0": {
+              "daPropeller_Heyho_c_vtblSlot14": {
                 "address": 34746784,
                 "size": 68,
                 "binding": "STB_GLOBAL",
@@ -2562,14 +2562,14 @@
         "aliases": [],
         "partitions": [
           {
-            "symbol": "data_ov070_02123184",
+            "symbol": "daPropeller_Heyho_c_vtblSlot7",
             "donor": "_ZTS12dEnemyBase_c",
             "value": 36,
             "size": 28,
             "section": ".data"
           },
           {
-            "symbol": "data_ov070_021231a0",
+            "symbol": "daPropeller_Heyho_c_vtblSlot14",
             "donor": "_ZTS8dActor_c",
             "value": 64,
             "size": 68,
@@ -2605,7 +2605,7 @@
               "section": "OV070"
             },
             "splitSymbols": {
-              "data_ov070_02123184": {
+              "daPropeller_Heyho_c_vtblSlot7": {
                 "address": 34746756,
                 "size": 28,
                 "binding": "STB_GLOBAL",
@@ -2614,7 +2614,7 @@
                 "sectionIndex": 147,
                 "section": "OV070"
               },
-              "data_ov070_021231a0": {
+              "daPropeller_Heyho_c_vtblSlot14": {
                 "address": 34746784,
                 "size": 68,
                 "binding": "STB_GLOBAL",
@@ -3346,14 +3346,14 @@
         "aliases": [],
         "partitions": [
           {
-            "symbol": "data_ov070_02123184",
+            "symbol": "daPropeller_Heyho_c_vtblSlot7",
             "donor": "_ZTS12dEnemyBase_c",
             "value": 36,
             "size": 28,
             "section": ".data"
           },
           {
-            "symbol": "data_ov070_021231a0",
+            "symbol": "daPropeller_Heyho_c_vtblSlot14",
             "donor": "_ZTS8dActor_c",
             "value": 64,
             "size": 68,
@@ -3389,7 +3389,7 @@
               "section": "OV070"
             },
             "splitSymbols": {
-              "data_ov070_02123184": {
+              "daPropeller_Heyho_c_vtblSlot7": {
                 "address": 34746756,
                 "size": 28,
                 "binding": "STB_GLOBAL",
@@ -3398,7 +3398,7 @@
                 "sectionIndex": 147,
                 "section": "OV070"
               },
-              "data_ov070_021231a0": {
+              "daPropeller_Heyho_c_vtblSlot14": {
                 "address": 34746784,
                 "size": 68,
                 "binding": "STB_GLOBAL",

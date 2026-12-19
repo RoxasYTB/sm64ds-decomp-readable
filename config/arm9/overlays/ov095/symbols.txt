@@ -52,11 +52,11 @@ _ZTI13daObjSeesaw_c kind:data(any) addr:0x021373c0
 _ZTS13daObjSeesaw_c kind:data(any) addr:0x021373cc
 g_profile_SEESAW kind:data(any) addr:0x021373dc ambiguous
 g_profile_KM1_SEESAW kind:data(any) addr:0x021373f8 ambiguous
-data_ov095_021373fc kind:data(any) addr:0x021373fc ambiguous
+g_profile_KM1_SEESAW_behaviorPriorityToFarDistance kind:data(any) addr:0x021373fc ambiguous
 g_profile_KM2_YOKOSEESAW kind:data(any) addr:0x02137414 ambiguous
 g_profile_KM3_SEESAW kind:data(any) addr:0x02137430 ambiguous
 g_profile_KM3_YOKOSEESAW kind:data(any) addr:0x0213744c ambiguous
-data_ov095_02137454 kind:data(any) addr:0x02137454 ambiguous
+g_profile_KM3_YOKOSEESAW_actorFlagsToFarDistance kind:data(any) addr:0x02137454 ambiguous
 g_profile_RC_SEESAW kind:data(any) addr:0x02137468 ambiguous
 g_profile_BOMB_SEESAW kind:data(any) addr:0x02137484 ambiguous
 sSeesawAssets kind:data(any) addr:0x021374a0

@@ -967,7 +967,7 @@
   ],
   "initialized_prefix_aliases": [
     {
-      "symbol": "data_ov029_02113e6c",
+      "symbol": "g_profile_WC_OBJ05_vtblHeader",
       "vtable": "_ZTV15daObjWc_Obj05_c"
     }
   ]

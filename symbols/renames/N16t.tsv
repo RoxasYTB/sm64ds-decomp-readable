@@ -1,0 +1,305 @@
+module	addr	old	new	evidence
+ov020	0x02114874	data_ov020_02114874	g_profile_KILLER_BOOK_clipDistanceToFarDistance	bytes of the g_profile_KILLER_BOOK SpawnInfo (offsets 0x14..0x1c); not referenced separately
+ov020	0x021148e0	data_ov020_021148e0	daBookGen_c_vtblSlot2	4 word(s) of the daBookGen_c vtable from slot 2 (function pointers; no relocation reads them separately)
+ov020	0x021148f0	data_ov020_021148f0	daBookGen_c_vtblSlot6	27 word(s) of the daBookGen_c vtable from slot 6 (function pointers; no relocation reads them separately)
+ov020	0x02114a18	data_ov020_02114a18	daChair_c_vtblSlot1	30 word(s) of the daChair_c vtable from slot 1 (function pointers; no relocation reads them separately)
+ov021	0x02114750	data_ov021_02114750	daObjCvNewsLift_c_typeinfoBase	the base-class typeinfo pointer word of _ZTI17daObjCvNewsLift_c
+ov021	0x021147c4	data_ov021_021147c4	daObjCvNewsLift_c_vtblSlot14	18 word(s) of the daObjCvNewsLift_c vtable from slot 14 (function pointers; no relocation reads them separately)
+ov021	0x02114860	data_ov021_02114860	daGrock_c_vtblSlot6	5 word(s) of the daGrock_c vtable from slot 6 (function pointers; no relocation reads them separately)
+ov021	0x02114874	data_ov021_02114874	daGrock_c_vtblSlot11	2 word(s) of the daGrock_c vtable from slot 11 (function pointers; no relocation reads them separately)
+ov021	0x0211487c	data_ov021_0211487c	daGrock_c_vtblSlot13	4 word(s) of the daGrock_c vtable from slot 13 (function pointers; no relocation reads them separately)
+ov021	0x0211488c	data_ov021_0211488c	daGrock_c_vtblSlot17	3 word(s) of the daGrock_c vtable from slot 17 (function pointers; no relocation reads them separately)
+ov021	0x02114898	data_ov021_02114898	daGrock_c_vtblSlot20	7 word(s) of the daGrock_c vtable from slot 20 (function pointers; no relocation reads them separately)
+ov021	0x021148b4	data_ov021_021148b4	daGrock_c_vtblSlot27	1 word(s) of the daGrock_c vtable from slot 27 (function pointers; no relocation reads them separately)
+ov021	0x021148b8	data_ov021_021148b8	daGrock_c_vtblSlot28	3 word(s) of the daGrock_c vtable from slot 28 (function pointers; no relocation reads them separately)
+ov021	0x021148e0	data_ov021_021148e0	daObjCvShutter_c_typeNameTail0x4	ASCII "ObjCvShutter_c": the type-name string tail of _ZTS16daObjCvShutter_c
+ov021	0x02114a2c	data_ov021_02114a2c	gNewsLiftPlatformOffsetsRow1	element of gNewsLiftPlatformOffsets (12-byte records) at +0xc
+ov021	0x02114a38	data_ov021_02114a38	gNewsLiftPlatformOffsetsRow2	element of gNewsLiftPlatformOffsets (12-byte records) at +0x18
+ov021	0x02114a44	data_ov021_02114a44	gNewsLiftPlatformOffsetsRow3	element of gNewsLiftPlatformOffsets (12-byte records) at +0x24
+ov022	0x02113cec	data_ov022_02113cec	daObjFl_Ring_c_typeNameTail0xc	ASCII "ng_c": the type-name string tail of _ZTS14daObjFl_Ring_c
+ov022	0x02113d30	data_ov022_02113d30	daObjFl_Ring_c_vtblSlot6	24 word(s) of the daObjFl_Ring_c vtable from slot 6 (function pointers; no relocation reads them separately)
+ov022	0x02113d90	data_ov022_02113d90	daObjFl_Ring_c_vtblSlot30	2 word(s) of the daObjFl_Ring_c vtable from slot 30 (function pointers; no relocation reads them separately)
+ov022	0x02113e00	data_ov022_02113e00	daObjFl_Koma_D_c_vtblSlot6	20 word(s) of the daObjFl_Koma_D_c vtable from slot 6 (function pointers; no relocation reads them separately)
+ov022	0x02113e50	data_ov022_02113e50	daObjFl_Koma_D_c_vtblSlot26	6 word(s) of the daObjFl_Koma_D_c vtable from slot 26 (function pointers; no relocation reads them separately)
+ov022	0x02113e6c	data_ov022_02113e6c	daObjFl_Block_c_typeinfoNameAndBase	the type-name pointer (_ZTS) and the base-class typeinfo pointer after _ZTI15daObjFl_Block_c
+ov022	0x02113f20	data_ov022_02113f20	daObjFl_Block_c_vtblSlot29	3 word(s) of the daObjFl_Block_c vtable from slot 29 (function pointers; no relocation reads them separately)
+ov022	0x02113ff4	data_ov022_02113ff4	daObjFl_Seesaw_c_typeinfoNameAndBase	the type-name pointer (_ZTS) and the base-class typeinfo pointer after _ZTI16daObjFl_Seesaw_c
+ov022	0x021140b8	data_ov022_021140b8	daObjFl_Ukiyuka_c_typeinfoNameAndBase	the type-name pointer (_ZTS) and the base-class typeinfo pointer after _ZTI17daObjFl_Ukiyuka_c
+ov022	0x0211417c	data_ov022_0211417c	daObjFl_Ukiyuka_c_vtblSlot20	12 word(s) of the daObjFl_Ukiyuka_c vtable from slot 20 (function pointers; no relocation reads them separately)
+ov022	0x0211433c	data_ov022_0211433c	daObjFl_Fall_Block_c_vtblSlot30	2 word(s) of the daObjFl_Fall_Block_c vtable from slot 30 (function pointers; no relocation reads them separately)
+ov022	0x021143fc	data_ov022_021143fc	daObjFlMaruta_c_vtblSlot22	10 word(s) of the daObjFlMaruta_c vtable from slot 22 (function pointers; no relocation reads them separately)
+ov022	0x02114498	data_ov022_02114498	daObj_volcanoCannon_c_vtblSlot7	24 word(s) of the daObj_volcanoCannon_c vtable from slot 7 (function pointers; no relocation reads them separately)
+ov023	0x02112064	data_ov023_02112064	daObjFm_Battan_c_vtblZeroPadding0x80	zero bytes after _ZTV16daObjFm_Battan_c+0x80; not referenced
+ov023	0x021120a8	data_ov023_021120a8	sFmBattanBssTail	the tail of the TU's .bss run, no reader
+ov024	0x021137e4	data_ov024_021137e4	daObjDlPyramid_c_typeNameTail0xc	ASCII "amid_c": the type-name string tail of _ZTS16daObjDlPyramid_c
+ov024	0x021137f8	data_ov024_021137f8	daObjDlPyramidDummy_c_typeNameTail0xc	ASCII "amidDumm": the type-name string tail of _ZTS21daObjDlPyramidDummy_c
+ov024	0x02113800	data_ov024_02113800	daObjDlPyramidDummy_c_typeNameTail0x14	ASCII "y_c": the type-name string tail of _ZTS21daObjDlPyramidDummy_c
+ov024	0x0211382c	data_ov024_0211382c	g_profile_DL_PYRAMID_DUMMY_clipOffsetYToFarDistanceAndVtblHeader	bytes of the g_profile_DL_PYRAMID_DUMMY SpawnInfo (offsets 0xc..0x24, then the vtable header); not referenced separately
+ov024	0x021138a8	data_ov024_021138a8	daObjDlPyramidDummy_c_vtblSlot25	5 word(s) of the daObjDlPyramidDummy_c vtable from slot 25 (function pointers; no relocation reads them separately)
+ov024	0x021138bc	data_ov024_021138bc	daObjDlPyramidDummy_c_vtblSlot30	2 word(s) of the daObjDlPyramidDummy_c vtable from slot 30 (function pointers; no relocation reads them separately)
+ov024	0x021138c4	data_ov024_021138c4	daObjDlPyramidDummy_c_vtblSlot32	1 word(s) of the daObjDlPyramidDummy_c vtable from slot 32 (function pointers; no relocation reads them separately)
+ov024	0x021138d8	data_ov024_021138d8	daObjDlPyramid_c_vtblSlot4	6 word(s) of the daObjDlPyramid_c vtable from slot 4 (function pointers; no relocation reads them separately)
+ov024	0x021138f0	data_ov024_021138f0	daObjDlPyramid_c_vtblSlot10	3 word(s) of the daObjDlPyramid_c vtable from slot 10 (function pointers; no relocation reads them separately)
+ov024	0x021138fc	data_ov024_021138fc	daObjDlPyramid_c_vtblSlot13	14 word(s) of the daObjDlPyramid_c vtable from slot 13 (function pointers; no relocation reads them separately)
+ov024	0x02113934	data_ov024_02113934	daObjDlPyramid_c_vtblSlot27	11 word(s) of the daObjDlPyramid_c vtable from slot 27 (function pointers; no relocation reads them separately)
+ov024	0x02113988	data_ov024_02113988	sDlPyramidBssTail	the tail of the TU's .bss run, no reader
+ov025	0x021137e4	data_ov025_021137e4	daDkk_c_typeNameTail0x4	ASCII "kk_c": the type-name string tail of _ZTS7daDkk_c
+ov025	0x02113800	data_ov025_02113800	daDsnBase_c_typeinfoBase	the base-class typeinfo pointer word of _ZTI11daDsnBase_c
+ov025	0x021138a8	data_ov025_021138a8	daDkk_c_vtblSlot22	5 word(s) of the daDkk_c vtable from slot 22 (function pointers; no relocation reads them separately)
+ov025	0x021138bc	data_ov025_021138bc	daDkk_c_vtblSlot27	2 word(s) of the daDkk_c vtable from slot 27 (function pointers; no relocation reads them separately)
+ov025	0x021138c4	data_ov025_021138c4	daDkk_c_vtblSlot29	3 word(s) of the daDkk_c vtable from slot 29 (function pointers; no relocation reads them separately)
+ov025	0x021138d8	data_ov025_021138d8	daObjDpBrock_c_typeinfoBase	the base-class typeinfo pointer word of _ZTI14daObjDpBrock_c
+ov025	0x02113934	data_ov025_02113934	daObjDpBrock_c_vtblSlot8	19 word(s) of the daObjDpBrock_c vtable from slot 8 (function pointers; no relocation reads them separately)
+ov025	0x02113980	data_ov025_02113980	daObjDpBrock_c_vtblSlot27	5 word(s) of the daObjDpBrock_c vtable from slot 27 (function pointers; no relocation reads them separately)
+ov025	0x02113998	data_ov025_02113998	daDpLift_c_typeinfoNameAndBase	the type-name pointer (_ZTS) and the base-class typeinfo pointer after _ZTI10daDpLift_c
+ov025	0x021139f4	data_ov025_021139f4	daDpLift_c_vtblSlot8	3 word(s) of the daDpLift_c vtable from slot 8 (function pointers; no relocation reads them separately)
+ov025	0x02113a00	data_ov025_02113a00	daDpLift_c_vtblSlot11	20 word(s) of the daDpLift_c vtable from slot 11 (function pointers; no relocation reads them separately)
+ov025	0x02113a50	data_ov025_02113a50	daDpLift_c_vtblSlot31	4 word(s) of the daDpLift_c vtable from slot 31 (function pointers; no relocation reads them separately)
+ov026	0x02113b10	data_ov026_02113b10	daObjWlPolelift_c_vtblSlot12	7 word(s) of the daObjWlPolelift_c vtable from slot 12 (function pointers; no relocation reads them separately)
+ov026	0x02113b2c	data_ov026_02113b2c	daObjWlPolelift_c_vtblSlot19	9 word(s) of the daObjWlPolelift_c vtable from slot 19 (function pointers; no relocation reads them separately)
+ov026	0x02113b50	data_ov026_02113b50	daObjWlPolelift_c_vtblSlot28	3 word(s) of the daObjWlPolelift_c vtable from slot 28 (function pointers; no relocation reads them separately)
+ov026	0x02113b7c	data_ov026_02113b7c	daObjWlKoopaShutter_c_typeNameTail0x14	ASCII "r_c": the type-name string tail of _ZTS21daObjWlKoopaShutter_c
+ov026	0x02113c08	data_ov026_02113c08	daObjWlKoopaShutter_c_vtblSlot25	3 word(s) of the daObjWlKoopaShutter_c vtable from slot 25 (function pointers; no relocation reads them separately)
+ov026	0x02113c14	data_ov026_02113c14	daObjWlKoopaShutter_c_vtblSlot28	3 word(s) of the daObjWlKoopaShutter_c vtable from slot 28 (function pointers; no relocation reads them separately)
+ov026	0x02113c20	data_ov026_02113c20	daObjWlKoopaShutter_c_vtblSlot31	1 word(s) of the daObjWlKoopaShutter_c vtable from slot 31 (function pointers; no relocation reads them separately)
+ov026	0x02113c28	data_ov026_02113c28	daObjWlSubmarine_c_typeinfoNameAndBase	the type-name pointer (_ZTS) and the base-class typeinfo pointer after _ZTI18daObjWlSubmarine_c
+ov026	0x02113ccc	data_ov026_02113ccc	daObjWlSubmarine_c_vtblSlot24	2 word(s) of the daObjWlSubmarine_c vtable from slot 24 (function pointers; no relocation reads them separately)
+ov026	0x02113cd4	data_ov026_02113cd4	daObjWlSubmarine_c_vtblSlot26	6 word(s) of the daObjWlSubmarine_c vtable from slot 26 (function pointers; no relocation reads them separately)
+ov026	0x02113d90	data_ov026_02113d90	daWater_Tatumaki_c_vtblSlot15	6 word(s) of the daWater_Tatumaki_c vtable from slot 15 (function pointers; no relocation reads them separately)
+ov026	0x02113da8	data_ov026_02113da8	daWater_Tatumaki_c_vtblSlot21	7 word(s) of the daWater_Tatumaki_c vtable from slot 21 (function pointers; no relocation reads them separately)
+ov026	0x02113dc4	data_ov026_02113dc4	daWater_Tatumaki_c_vtblSlot28	3 word(s) of the daWater_Tatumaki_c vtable from slot 28 (function pointers; no relocation reads them separately)
+ov026	0x02113e50	data_ov026_02113e50	daWater_Suikomi_c_vtblSlot11	7 word(s) of the daWater_Suikomi_c vtable from slot 11 (function pointers; no relocation reads them separately)
+ov026	0x02113e6c	data_ov026_02113e6c	daWater_Suikomi_c_vtblSlot18	7 word(s) of the daWater_Suikomi_c vtable from slot 18 (function pointers; no relocation reads them separately)
+ov026	0x02113e88	data_ov026_02113e88	daWater_Suikomi_c_vtblSlot25	6 word(s) of the daWater_Suikomi_c vtable from slot 25 (function pointers; no relocation reads them separately)
+ov027	0x021137f8	data_ov027_021137f8	g_profile_SL_ICEBLOCK_clipDistanceToFarDistance	bytes of the g_profile_SL_ICEBLOCK SpawnInfo (offsets 0x14..0x1c); not referenced separately
+ov027	0x02113804	data_ov027_02113804	g_profile_SL_ICEBLOCK_SHOT_behaviorPriorityToFarDistanceAndVtblHeader	bytes of the g_profile_SL_ICEBLOCK_SHOT SpawnInfo (offsets 0x4..0x20, then the vtable header); not referenced separately
+ov027	0x02113820	data_ov027_02113820	g_profile_SL_ICEBLOCK_SHOT_vtblHeader	the two words before _ZTV of the class: offset to top 0 and &_ZTI
+ov027	0x0211382c	data_ov027_0211382c	daObjSlIceBlock_c_vtblSlot2	30 word(s) of the daObjSlIceBlock_c vtable from slot 2 (function pointers; no relocation reads them separately)
+ov027	0x021138a8	data_ov027_021138a8	daOts_c_typeNameTail0x4	ASCII "ts_c": the type-name string tail of _ZTS7daOts_c
+ov027	0x021138c4	data_ov027_021138c4	daOts_c_typeinfoBase	the base-class typeinfo pointer word of _ZTI7daOts_c
+ov027	0x021138f0	data_ov027_021138f0	g_profile_ICE_DONKETU_farDistance	bytes of the g_profile_ICE_DONKETU SpawnInfo (offsets 0x18..0x1c); not referenced separately
+ov027	0x02113934	data_ov027_02113934	daIDonketu_c_vtblSlot1	19 word(s) of the daIDonketu_c vtable from slot 1 (function pointers; no relocation reads them separately)
+ov027	0x02113980	data_ov027_02113980	daIDonketu_c_vtblSlot20	6 word(s) of the daIDonketu_c vtable from slot 20 (function pointers; no relocation reads them separately)
+ov027	0x02113998	data_ov027_02113998	daIDonketu_c_vtblSlot26	6 word(s) of the daIDonketu_c vtable from slot 26 (function pointers; no relocation reads them separately)
+ov027	0x021139b0	data_ov027_021139b0	daIDonketu_c_vtblSlot32	5 word(s) of the daIDonketu_c vtable from slot 32 (function pointers; no relocation reads them separately)
+ov027	0x021139f4	data_ov027_021139f4	daPgDfdr_c_typeNameTail0x4	ASCII "PgDfdr_c": the type-name string tail of _ZTS10daPgDfdr_c
+ov027	0x02113aa0	data_ov027_02113aa0	daPgDfdr_c_vtblSlot4	7 word(s) of the daPgDfdr_c vtable from slot 4 (function pointers; no relocation reads them separately)
+ov027	0x02113abc	data_ov027_02113abc	daPgDfdr_c_vtblSlot11	21 word(s) of the daPgDfdr_c vtable from slot 11 (function pointers; no relocation reads them separately)
+ov027	0x02113b7c	data_ov027_02113b7c	daSnmBth_c_vtblSlot11	1 word(s) of the daSnmBth_c vtable from slot 11 (function pointers; no relocation reads them separately)
+ov027	0x02113b80	data_ov027_02113b80	daSnmBth_c_vtblSlot12	4 word(s) of the daSnmBth_c vtable from slot 12 (function pointers; no relocation reads them separately)
+ov027	0x02113b90	data_ov027_02113b90	daSnmBth_c_vtblSlot16	15 word(s) of the daSnmBth_c vtable from slot 16 (function pointers; no relocation reads them separately)
+ov027	0x02113bcc	data_ov027_02113bcc	daSnmBth_c_vtblZeroPadding0x7c	zero bytes after _ZTV10daSnmBth_c+0x7c; not referenced
+ov029	0x02113c48	data_ov029_02113c48	daObjWcObj01_c_vtblSlot7	25 word(s) of the daObjWcObj01_c vtable from slot 7 (function pointers; no relocation reads them separately)
+ov029	0x02113cf4	data_ov029_02113cf4	daObjWc_Obj02_c_vtblSlot1	15 word(s) of the daObjWc_Obj02_c vtable from slot 1 (function pointers; no relocation reads them separately)
+ov029	0x02113d30	data_ov029_02113d30	daObjWc_Obj02_c_vtblSlot16	16 word(s) of the daObjWc_Obj02_c vtable from slot 16 (function pointers; no relocation reads them separately)
+ov029	0x02113dc4	data_ov029_02113dc4	daObjWc_Obj03_c_vtblSlot4	15 word(s) of the daObjWc_Obj03_c vtable from slot 4 (function pointers; no relocation reads them separately)
+ov029	0x02113e00	data_ov029_02113e00	daObjWc_Obj03_c_vtblSlot19	12 word(s) of the daObjWc_Obj03_c vtable from slot 19 (function pointers; no relocation reads them separately)
+ov029	0x02113e6c	data_ov029_02113e6c	g_profile_WC_OBJ05_vtblHeader	the two words before _ZTV of the class: offset to top 0 and &_ZTI
+ov029	0x02113f4c	data_ov029_02113f4c	daObjWcObj06_c_vtblSlot2	11 word(s) of the daObjWcObj06_c vtable from slot 2 (function pointers; no relocation reads them separately)
+ov029	0x02113f78	data_ov029_02113f78	daObjWcObj06_c_vtblSlot13	19 word(s) of the daObjWcObj06_c vtable from slot 13 (function pointers; no relocation reads them separately)
+ov029	0x02114010	data_ov029_02114010	g_profile_WC_UKISIMA_vtblHeader	the two words before _ZTV of the class: offset to top 0 and &_ZTI
+ov029	0x021140ec	data_ov029_021140ec	daObjWc_Mizu_c_vtblSlot4	3 word(s) of the daObjWc_Mizu_c vtable from slot 4 (function pointers; no relocation reads them separately)
+ov029	0x021140f8	data_ov029_021140f8	daObjWc_Mizu_c_vtblSlot7	4 word(s) of the daObjWc_Mizu_c vtable from slot 7 (function pointers; no relocation reads them separately)
+ov029	0x02114108	data_ov029_02114108	daObjWc_Mizu_c_vtblSlot11	21 word(s) of the daObjWc_Mizu_c vtable from slot 11 (function pointers; no relocation reads them separately)
+ov029	0x021141cc	data_ov029_021141cc	daObjWc_Obj04_c_vtblSlot11	21 word(s) of the daObjWc_Obj04_c vtable from slot 11 (function pointers; no relocation reads them separately)
+ov030	0x02115de8	data_ov030_02115de8	sMkyCarryOffsetsRow1	element of sMkyCarryOffsets (12-byte records) at +0xc
+ov030	0x02115df4	data_ov030_02115df4	sMkyCarryOffsetsRow2	element of sMkyCarryOffsets (12-byte records) at +0x18
+ov030	0x02115e00	data_ov030_02115e00	sMkyCarryOffsetsRow3	element of sMkyCarryOffsets (12-byte records) at +0x24
+ov031	0x0211192c	data_ov031_0211192c	g_profile_HS_STAR_behaviorPriorityToFarDistance	bytes of the g_profile_HS_STAR SpawnInfo (offsets 0x4..0x1c); not referenced separately
+ov031	0x02111994	data_ov031_02111994	daObjHsBillboard_c_vtblSlot4	27 word(s) of the daObjHsBillboard_c vtable from slot 4 (function pointers; no relocation reads them separately)
+ov031	0x02111a50	data_ov031_02111a50	sHsBillboardBssTail	the tail of the TU's .bss run, no reader
+ov032	0x021138a8	data_ov032_021138a8	daObjTdFuta_c_typeinfoBase	the base-class typeinfo pointer word of _ZTI13daObjTdFuta_c
+ov032	0x021138d8	data_ov032_021138d8	g_profile_TD_FUTA_vtblHeader	the two words before _ZTV of the class: offset to top 0 and &_ZTI
+ov032	0x021139b0	data_ov032_021139b0	daObjTdWater_c_vtblSlot3	17 word(s) of the daObjTdWater_c vtable from slot 3 (function pointers; no relocation reads them separately)
+ov032	0x021139f4	data_ov032_021139f4	daObjTdWater_c_vtblSlot20	3 word(s) of the daObjTdWater_c vtable from slot 20 (function pointers; no relocation reads them separately)
+ov032	0x02113a00	data_ov032_02113a00	daObjTdWater_c_vtblSlot23	9 word(s) of the daObjTdWater_c vtable from slot 23 (function pointers; no relocation reads them separately)
+ov033	0x02112368	data_ov033_02112368	g_profile_TT_FUTA_clipRadiusToFarDistanceAndVtblHeader	bytes of the g_profile_TT_FUTA SpawnInfo (offsets 0x10..0x24, then the vtable header); not referenced separately
+ov033	0x021123e4	data_ov033_021123e4	daObjTtFuta_c_vtblSlot26	4 word(s) of the daObjTtFuta_c vtable from slot 26 (function pointers; no relocation reads them separately)
+ov033	0x021123f4	data_ov033_021123f4	daObjTtFuta_c_vtblSlot30	2 word(s) of the daObjTtFuta_c vtable from slot 30 (function pointers; no relocation reads them separately)
+ov033	0x02112404	data_ov033_02112404	daObjTtWater_c_typeinfoBase	the base-class typeinfo pointer word of _ZTI14daObjTtWater_c
+ov033	0x02112428	data_ov033_02112428	g_profile_TT_WATER_clipOffsetYToClipDistance	bytes of the g_profile_TT_WATER SpawnInfo (offsets 0xc..0x18); not referenced separately
+ov033	0x02112434	data_ov033_02112434	g_profile_TT_WATER_farDistance	bytes of the g_profile_TT_WATER SpawnInfo (offsets 0x18..0x1c); not referenced separately
+ov033	0x02112438	data_ov033_02112438	g_profile_TT_WATER_vtblHeader	the two words before _ZTV of the class: offset to top 0 and &_ZTI
+ov033	0x0211244c	data_ov033_0211244c	daObjTtWater_c_vtblSlot3	6 word(s) of the daObjTtWater_c vtable from slot 3 (function pointers; no relocation reads them separately)
+ov033	0x02112464	data_ov033_02112464	daObjTtWater_c_vtblSlot9	12 word(s) of the daObjTtWater_c vtable from slot 9 (function pointers; no relocation reads them separately)
+ov033	0x02112494	data_ov033_02112494	daObjTtWater_c_vtblSlot21	6 word(s) of the daObjTtWater_c vtable from slot 21 (function pointers; no relocation reads them separately)
+ov033	0x021124ac	data_ov033_021124ac	daObjTtWater_c_vtblSlot27	5 word(s) of the daObjTtWater_c vtable from slot 27 (function pointers; no relocation reads them separately)
+ov035	0x02112aa8	data_ov035_02112aa8	g_profile_CT_MECHA10_behaviorPriorityToFarDistance	bytes of the g_profile_CT_MECHA10 SpawnInfo (offsets 0x4..0x1c); not referenced separately
+ov035	0x02112b08	data_ov035_02112b08	daObjCtMecha10_c_vtblSlot2	30 word(s) of the daObjCtMecha10_c vtable from slot 2 (function pointers; no relocation reads them separately)
+ov035	0x02112bdc	data_ov035_02112bdc	daObjCtMecha11_c_vtblSlot4	4 word(s) of the daObjCtMecha11_c vtable from slot 4 (function pointers; no relocation reads them separately)
+ov035	0x02112bec	data_ov035_02112bec	daObjCtMecha11_c_vtblSlot8	7 word(s) of the daObjCtMecha11_c vtable from slot 8 (function pointers; no relocation reads them separately)
+ov035	0x02112c08	data_ov035_02112c08	daObjCtMecha11_c_vtblSlot15	4 word(s) of the daObjCtMecha11_c vtable from slot 15 (function pointers; no relocation reads them separately)
+ov035	0x02112c18	data_ov035_02112c18	daObjCtMecha11_c_vtblSlot19	11 word(s) of the daObjCtMecha11_c vtable from slot 19 (function pointers; no relocation reads them separately)
+ov035	0x02112c44	data_ov035_02112c44	daObjCtMecha11_c_vtblSlot30	2 word(s) of the daObjCtMecha11_c vtable from slot 30 (function pointers; no relocation reads them separately)
+ov035	0x02112c4c	data_ov035_02112c4c	daObjCtMecha11_c_vtblZeroPadding0x80	zero bytes after _ZTV16daObjCtMecha11_c+0x80; not referenced
+ov035	0x02112c58	data_ov035_02112c58	daObjCtMecha11_c_vtblZeroPadding0x8c	zero bytes after _ZTV16daObjCtMecha11_c+0x8c; not referenced
+ov036	0x02113aa0	data_ov036_02113aa0	daObjRcBuranko_c_vtblSlot2	7 word(s) of the daObjRcBuranko_c vtable from slot 2 (function pointers; no relocation reads them separately)
+ov036	0x02113abc	data_ov036_02113abc	daObjRcBuranko_c_vtblSlot9	21 word(s) of the daObjRcBuranko_c vtable from slot 9 (function pointers; no relocation reads them separately)
+ov036	0x02113b10	data_ov036_02113b10	daObjRcBuranko_c_vtblSlot30	2 word(s) of the daObjRcBuranko_c vtable from slot 30 (function pointers; no relocation reads them separately)
+ov036	0x02113b7c	data_ov036_02113b7c	daObjRc_Kaitendai_c_vtblSlot2	1 word(s) of the daObjRc_Kaitendai_c vtable from slot 2 (function pointers; no relocation reads them separately)
+ov036	0x02113b80	data_ov036_02113b80	daObjRc_Kaitendai_c_vtblSlot3	4 word(s) of the daObjRc_Kaitendai_c vtable from slot 3 (function pointers; no relocation reads them separately)
+ov036	0x02113b90	data_ov036_02113b90	daObjRc_Kaitendai_c_vtblSlot7	25 word(s) of the daObjRc_Kaitendai_c vtable from slot 7 (function pointers; no relocation reads them separately)
+ov036	0x02113c08	data_ov036_02113c08	daObjRc_Hane_c_typeNameTail0x8	ASCII "c_Hane_c": the type-name string tail of _ZTS14daObjRc_Hane_c
+ov036	0x02113c48	data_ov036_02113c48	daObjRc_Hane_c_vtblSlot4	27 word(s) of the daObjRc_Hane_c vtable from slot 4 (function pointers; no relocation reads them separately)
+ov036	0x02113ccc	data_ov036_02113ccc	daObjRc_Tikuwa_c_typeNameTail0xc	ASCII "kuwa_c": the type-name string tail of _ZTS16daObjRc_Tikuwa_c
+ov036	0x02113d30	data_ov036_02113d30	daObjRc_Tikuwa_c_vtblSlot14	18 word(s) of the daObjRc_Tikuwa_c vtable from slot 14 (function pointers; no relocation reads them separately)
+ov036	0x02113dc4	data_ov036_02113dc4	g_profile_RC_GURUGURU_vtblHeader	the two words before _ZTV of the class: offset to top 0 and &_ZTI
+ov036	0x02113ff4	data_ov036_02113ff4	daObjRcCarpet_c_vtblSlot22	7 word(s) of the daObjRcCarpet_c vtable from slot 22 (function pointers; no relocation reads them separately)
+ov036	0x02114010	data_ov036_02114010	daObjRcCarpet_c_vtblSlot29	4 word(s) of the daObjRcCarpet_c vtable from slot 29 (function pointers; no relocation reads them separately)
+ov039	0x02111844	data_ov039_02111844	g_profile_OBJ_KUMO_clipRadiusToFarDistanceAndVtblHeader	bytes of the g_profile_OBJ_KUMO SpawnInfo (offsets 0x10..0x24, then the vtable header); not referenced separately
+ov043	0x02112320	data_ov043_02112320	daObjKm1_Ukishima_c_vtblSlot26	6 word(s) of the daObjKm1_Ukishima_c vtable from slot 26 (function pointers; no relocation reads them separately)
+ov043	0x02112358	data_ov043_02112358	daObjKm1_Kurumajiku_c_typeNameTail0x8	ASCII "m1_Kurumajiku_c": the type-name string tail of _ZTS21daObjKm1_Kurumajiku_c
+ov043	0x021123e4	data_ov043_021123e4	daObjKm1_Kurumajiku_c_vtblSlot22	4 word(s) of the daObjKm1_Kurumajiku_c vtable from slot 22 (function pointers; no relocation reads them separately)
+ov043	0x021123f4	data_ov043_021123f4	daObjKm1_Kurumajiku_c_vtblSlot26	4 word(s) of the daObjKm1_Kurumajiku_c vtable from slot 26 (function pointers; no relocation reads them separately)
+ov043	0x02112404	data_ov043_02112404	daObjKm1_Kurumajiku_c_vtblSlot30	2 word(s) of the daObjKm1_Kurumajiku_c vtable from slot 30 (function pointers; no relocation reads them separately)
+ov043	0x02112428	data_ov043_02112428	daObjKm1_Kuruma_c_typeNameTail0x4	ASCII "ObjKm1_Kurum": the type-name string tail of _ZTS17daObjKm1_Kuruma_c
+ov043	0x02112434	data_ov043_02112434	daObjKm1_Kuruma_c_typeNameTail0x10	ASCII "a_c": the type-name string tail of _ZTS17daObjKm1_Kuruma_c
+ov043	0x02112464	data_ov043_02112464	daObjKm1_Kuruma_c_vtblSlot2	12 word(s) of the daObjKm1_Kuruma_c vtable from slot 2 (function pointers; no relocation reads them separately)
+ov043	0x02112494	data_ov043_02112494	daObjKm1_Kuruma_c_vtblSlot14	6 word(s) of the daObjKm1_Kuruma_c vtable from slot 14 (function pointers; no relocation reads them separately)
+ov043	0x021124ac	data_ov043_021124ac	daObjKm1_Kuruma_c_vtblSlot20	6 word(s) of the daObjKm1_Kuruma_c vtable from slot 20 (function pointers; no relocation reads them separately)
+ov043	0x021124c4	data_ov043_021124c4	daObjKm1_Kuruma_c_vtblSlot26	4 word(s) of the daObjKm1_Kuruma_c vtable from slot 26 (function pointers; no relocation reads them separately)
+ov043	0x021124d4	data_ov043_021124d4	daObjKm1_Kuruma_c_vtblSlot30	2 word(s) of the daObjKm1_Kuruma_c vtable from slot 30 (function pointers; no relocation reads them separately)
+ov043	0x021125dc	data_ov043_021125dc	daObjKm1_Dorifu_c_vtblZeroPadding0x80	zero bytes after _ZTV17daObjKm1_Dorifu_c+0x80; not referenced
+ov045	0x02112cc8	data_ov045_02112cc8	daObjKm2_Agaru_c_typeNameTail0xc	ASCII "garu_c": the type-name string tail of _ZTS16daObjKm2_Agaru_c
+ov045	0x02112d48	data_ov045_02112d48	daObjKm2_Agaru_c_vtblSlot21	11 word(s) of the daObjKm2_Agaru_c vtable from slot 21 (function pointers; no relocation reads them separately)
+ov045	0x02112f58	data_ov045_02112f58	daObjKm2_Ukishima_c_vtblSlot2	9 word(s) of the daObjKm2_Ukishima_c vtable from slot 2 (function pointers; no relocation reads them separately)
+ov045	0x02112f7c	data_ov045_02112f7c	daObjKm2_Ukishima_c_vtblSlot11	21 word(s) of the daObjKm2_Ukishima_c vtable from slot 11 (function pointers; no relocation reads them separately)
+ov045	0x021130cc	data_ov045_021130cc	daObjKm2_Fall_Block_c_typeNameTail0x14	ASCII "k_c": the type-name string tail of _ZTS21daObjKm2_Fall_Block_c
+ov047	0x021124d4	data_ov047_021124d4	daObjKm3_Dorifu_c_typeinfoBase	the base-class typeinfo pointer word of _ZTI17daObjKm3_Dorifu_c
+ov047	0x021124f8	data_ov047_021124f8	g_profile_KM3_DORIFU_clipOffsetY	bytes of the g_profile_KM3_DORIFU SpawnInfo (offsets 0xc..0x10); not referenced separately
+ov047	0x021124fc	data_ov047_021124fc	g_profile_KM3_DORIFU_clipRadiusToFarDistance	bytes of the g_profile_KM3_DORIFU SpawnInfo (offsets 0x10..0x1c); not referenced separately
+ov047	0x02112570	data_ov047_02112570	daObjKm3_Dorifu_c_vtblSlot9	8 word(s) of the daObjKm3_Dorifu_c vtable from slot 9 (function pointers; no relocation reads them separately)
+ov047	0x02112590	data_ov047_02112590	daObjKm3_Dorifu_c_vtblSlot17	15 word(s) of the daObjKm3_Dorifu_c vtable from slot 17 (function pointers; no relocation reads them separately)
+ov047	0x021125cc	data_ov047_021125cc	daObjKm3_Dorifu_c_vtblZeroPadding0x80	zero bytes after _ZTV17daObjKm3_Dorifu_c+0x80; not referenced
+ov052	0x021124f8	data_ov052_021124f8	daObjEmmLog_c_typeNameTail0xc	ASCII "g_c": the type-name string tail of _ZTS13daObjEmmLog_c
+ov052	0x02112530	data_ov052_02112530	daObjEmmLog_c_vtblSlot4	16 word(s) of the daObjEmmLog_c vtable from slot 4 (function pointers; no relocation reads them separately)
+ov052	0x02112570	data_ov052_02112570	daObjEmmLog_c_vtblSlot20	8 word(s) of the daObjEmmLog_c vtable from slot 20 (function pointers; no relocation reads them separately)
+ov052	0x02112590	data_ov052_02112590	daObjEmmLog_c_vtblSlot28	4 word(s) of the daObjEmmLog_c vtable from slot 28 (function pointers; no relocation reads them separately)
+ov052	0x02112610	data_ov052_02112610	daObjEmmYuka_c_vtblSlot8	28 word(s) of the daObjEmmYuka_c vtable from slot 8 (function pointers; no relocation reads them separately)
+ov055	0x02111ad4	data_ov055_02111ad4	g_profile_LUIGI_farDistanceAndVtblHeader	bytes of the g_profile_LUIGI SpawnInfo (offsets 0x18..0x24, then the vtable header); not referenced separately
+ov055	0x02111af4	data_ov055_02111af4	daLuigi_c_vtblSlot5	8 word(s) of the daLuigi_c vtable from slot 5 (function pointers; no relocation reads them separately)
+ov055	0x02111b14	data_ov055_02111b14	daLuigi_c_vtblSlot13	8 word(s) of the daLuigi_c vtable from slot 13 (function pointers; no relocation reads them separately)
+ov055	0x02111b34	data_ov055_02111b34	daLuigi_c_vtblSlot21	4 word(s) of the daLuigi_c vtable from slot 21 (function pointers; no relocation reads them separately)
+ov055	0x02111b44	data_ov055_02111b44	daLuigi_c_vtblSlot25	7 word(s) of the daLuigi_c vtable from slot 25 (function pointers; no relocation reads them separately)
+ov056	0x021133a8	data_ov056_021133a8	daObjEwmIceBlock_c_vtblSlot16	22 word(s) of the daObjEwmIceBlock_c vtable from slot 16 (function pointers; no relocation reads them separately)
+ov058	0x02111a58	data_ov058_02111a58	g_profile_PL_CLOSET_clipOffsetYToFarDistanceAndVtblHeader	bytes of the g_profile_PL_CLOSET SpawnInfo (offsets 0xc..0x24, then the vtable header); not referenced separately
+ov058	0x02111a78	data_ov058_02111a78	daObjCloset_c_vtblSlot2	17 word(s) of the daObjCloset_c vtable from slot 2 (function pointers; no relocation reads them separately)
+ov058	0x02111abc	data_ov058_02111abc	daObjCloset_c_vtblSlot19	6 word(s) of the daObjCloset_c vtable from slot 19 (function pointers; no relocation reads them separately)
+ov058	0x02111ad4	data_ov058_02111ad4	daObjCloset_c_vtblSlot25	8 word(s) of the daObjCloset_c vtable from slot 25 (function pointers; no relocation reads them separately)
+ov062	0x0211d9c0	data_ov062_0211d9c0	g_profile_HOLHEI_behaviorPriorityToFarDistanceAndVtblHeader	bytes of the g_profile_HOLHEI SpawnInfo (offsets 0x4..0x24, then the vtable header); not referenced separately
+ov062	0x0211df14	data_ov062_0211df14	sHolheiCarryOffsetsRow0Y	element of sHolheiCarryOffsets (12-byte records) at +0x4
+ov062	0x0211df18	data_ov062_0211df18	sHolheiCarryOffsetsRow0Z	element of sHolheiCarryOffsets (12-byte records) at +0x8
+ov062	0x0211df1c	data_ov062_0211df1c	sHolheiCarryOffsetsRow1	element of sHolheiCarryOffsets (12-byte records) at +0xc
+ov063	0x0211ee80	data_ov063_0211ee80	sCourtyardBooTripletPositionsRow1	element of sCourtyardBooTripletPositions$2361 (12-byte records) at +0xc
+ov063	0x0211ee8c	data_ov063_0211ee8c	sCourtyardBooTripletPositionsRow2	element of sCourtyardBooTripletPositions$2361 (12-byte records) at +0x18
+ov064	0x0211c610	data_ov064_0211c610	daObjShell_c_vtblSlot18	20 word(s) of the daObjShell_c vtable from slot 18 (function pointers; no relocation reads them separately)
+ov070	0x02123184	data_ov070_02123184	daPropeller_Heyho_c_vtblSlot7	7 word(s) of the daPropeller_Heyho_c vtable from slot 7 (function pointers; no relocation reads them separately)
+ov070	0x021231a0	data_ov070_021231a0	daPropeller_Heyho_c_vtblSlot14	17 word(s) of the daPropeller_Heyho_c vtable from slot 14 (function pointers; no relocation reads them separately)
+ov072	0x02122b0c	data_ov072_02122b0c	daPgBby_c_vtblZeroPadding0x7c	zero bytes after _ZTV9daPgBby_c+0x7c; not referenced
+ov072	0x02122d48	data_ov072_02122d48	gPenguinBabyCarryOffsetsRow1	element of gPenguinBabyCarryOffsets (12-byte records) at +0xc
+ov072	0x02122d54	data_ov072_02122d54	gPenguinBabyCarryOffsetsRow2	element of gPenguinBabyCarryOffsets (12-byte records) at +0x18
+ov072	0x02122d60	data_ov072_02122d60	gPenguinBabyCarryOffsetsRow3	element of gPenguinBabyCarryOffsets (12-byte records) at +0x24
+ov073	0x02123254	data_ov073_02123254	daObjEwbIce_c_vtblSlot27	11 word(s) of the daObjEwbIce_c vtable from slot 27 (function pointers; no relocation reads them separately)
+ov074	0x02122eb0	data_ov074_02122eb0	g_profile_KURIKING_VANISH_vtblHeader	the two words before _ZTV of the class: offset to top 0 and &_ZTI
+ov075	0x0211d72e	data_ov075_0211d72e	sSoundCaptionHalfExtentsEnH	element of sSoundCaptionHalfExtentsByLanguage (4-byte records) at +0x2
+ov075	0x0211d730	data_ov075_0211d730	sSoundCaptionHalfExtentsFr	element of sSoundCaptionHalfExtentsByLanguage (4-byte records) at +0x4
+ov075	0x0211d734	data_ov075_0211d734	sSoundCaptionHalfExtentsDe	element of sSoundCaptionHalfExtentsByLanguage (4-byte records) at +0x8
+ov075	0x0211d738	data_ov075_0211d738	sSoundCaptionHalfExtentsIt	element of sSoundCaptionHalfExtentsByLanguage (4-byte records) at +0xc
+ov075	0x0211d73c	data_ov075_0211d73c	sSoundCaptionHalfExtentsEs	element of sSoundCaptionHalfExtentsByLanguage (4-byte records) at +0x10
+ov075	0x0211d742	data_ov075_0211d742	sBacklightCaptionHalfExtentsEnH	element of sBacklightCaptionHalfExtentsByLanguage (4-byte records) at +0x2
+ov075	0x0211d744	data_ov075_0211d744	sBacklightCaptionHalfExtentsFr	element of sBacklightCaptionHalfExtentsByLanguage (4-byte records) at +0x4
+ov075	0x0211d748	data_ov075_0211d748	sBacklightCaptionHalfExtentsDe	element of sBacklightCaptionHalfExtentsByLanguage (4-byte records) at +0x8
+ov075	0x0211d74c	data_ov075_0211d74c	sBacklightCaptionHalfExtentsIt	element of sBacklightCaptionHalfExtentsByLanguage (4-byte records) at +0xc
+ov075	0x0211d750	data_ov075_0211d750	sBacklightCaptionHalfExtentsEs	element of sBacklightCaptionHalfExtentsByLanguage (4-byte records) at +0x10
+ov075	0x0211d756	data_ov075_0211d756	sCenterButtonHalfExtentsEnH	element of sCenterButtonHalfExtentsByLanguage (4-byte records) at +0x2
+ov075	0x0211d758	data_ov075_0211d758	sCenterButtonHalfExtentsFr	element of sCenterButtonHalfExtentsByLanguage (4-byte records) at +0x4
+ov075	0x0211d75c	data_ov075_0211d75c	sCenterButtonHalfExtentsDe	element of sCenterButtonHalfExtentsByLanguage (4-byte records) at +0x8
+ov075	0x0211d760	data_ov075_0211d760	sCenterButtonHalfExtentsIt	element of sCenterButtonHalfExtentsByLanguage (4-byte records) at +0xc
+ov075	0x0211d764	data_ov075_0211d764	sCenterButtonHalfExtentsEs	element of sCenterButtonHalfExtentsByLanguage (4-byte records) at +0x10
+ov075	0x0211d94a	data_ov075_0211d94a	sIconHalfExtentsEntry0H	element of sIconHalfExtents (4-byte records) at +0x2
+ov075	0x0211d94c	data_ov075_0211d94c	sIconHalfExtentsEntry1	element of sIconHalfExtents (4-byte records) at +0x4
+ov075	0x0211d950	data_ov075_0211d950	sIconHalfExtentsEntry2	element of sIconHalfExtents (4-byte records) at +0x8
+ov075	0x0211d954	data_ov075_0211d954	sIconHalfExtentsEntry3	element of sIconHalfExtents (4-byte records) at +0xc
+ov075	0x0211d958	data_ov075_0211d958	sIconHalfExtentsEntry4	element of sIconHalfExtents (4-byte records) at +0x10
+ov075	0x0211d95c	data_ov075_0211d95c	sIconHalfExtentsEntry5	element of sIconHalfExtents (4-byte records) at +0x14
+ov075	0x0211d960	data_ov075_0211d960	sIconHalfExtentsEntry6	element of sIconHalfExtents (4-byte records) at +0x18
+ov075	0x0211d964	data_ov075_0211d964	sIconHalfExtentsEntry7	element of sIconHalfExtents (4-byte records) at +0x1c
+ov075	0x0211d968	data_ov075_0211d968	sIconHalfExtentsEntry8	element of sIconHalfExtents (4-byte records) at +0x20
+ov075	0x0211d96c	data_ov075_0211d96c	sIconHalfExtentsEntry9	element of sIconHalfExtents (4-byte records) at +0x24
+ov075	0x0211d970	data_ov075_0211d970	sIconHalfExtentsEntry10	element of sIconHalfExtents (4-byte records) at +0x28
+ov075	0x0211d974	data_ov075_0211d974	sIconHalfExtentsEntry11	element of sIconHalfExtents (4-byte records) at +0x2c
+ov075	0x0211d978	data_ov075_0211d978	sIconHalfExtentsEntry12	element of sIconHalfExtents (4-byte records) at +0x30
+ov075	0x0211d97c	data_ov075_0211d97c	sIconHalfExtentsEntry13	element of sIconHalfExtents (4-byte records) at +0x34
+ov078	0x02126ec8	data_ov078_02126ec8	daBombking_c_vtblZeroPadding0x7c	zero bytes after _ZTV12daBombking_c+0x7c; not referenced
+ov079	0x02127fec	data_ov079_02127fec	daObjBkKillerdai_c_vtblSlot13	7 word(s) of the daObjBkKillerdai_c vtable from slot 13 (function pointers; no relocation reads them separately)
+ov079	0x02128008	data_ov079_02128008	daObjBkKillerdai_c_vtblSlot20	12 word(s) of the daObjBkKillerdai_c vtable from slot 20 (function pointers; no relocation reads them separately)
+ov080	0x02128070	data_ov080_02128070	daChoro_Rock_c_vtblSlot17	7 word(s) of the daChoro_Rock_c vtable from slot 17 (function pointers; no relocation reads them separately)
+ov080	0x0212808c	data_ov080_0212808c	daChoro_Rock_c_vtblSlot24	9 word(s) of the daChoro_Rock_c vtable from slot 24 (function pointers; no relocation reads them separately)
+ov084	0x02130ca4	data_ov084_02130ca4	daPkn_c_vtblZeroPadding0x7c	zero bytes after _ZTV7daPkn_c+0x7c; not referenced
+ov085	0x021306f8	data_ov085_021306f8	sMipCarryOffsetsRow1	element of sMipCarryOffsets (12-byte records) at +0xc
+ov085	0x02130704	data_ov085_02130704	sMipCarryOffsetsRow2	element of sMipCarryOffsets (12-byte records) at +0x18
+ov085	0x02130710	data_ov085_02130710	sMipCarryOffsetsRow3	element of sMipCarryOffsets (12-byte records) at +0x24
+ov095	0x021373fc	data_ov095_021373fc	g_profile_KM1_SEESAW_behaviorPriorityToFarDistance	bytes of the g_profile_KM1_SEESAW SpawnInfo (offsets 0x4..0x1c); not referenced separately
+ov095	0x02137454	data_ov095_02137454	g_profile_KM3_YOKOSEESAW_actorFlagsToFarDistance	bytes of the g_profile_KM3_YOKOSEESAW SpawnInfo (offsets 0x8..0x1c); not referenced separately
+ov098	0x0213c78c	data_ov098_0213c78c	daWbm_c_vtblSlot7	29 word(s) of the daWbm_c vtable from slot 7 (function pointers; no relocation reads them separately)
+ov102	0x0214ea1c	data_ov102_0214ea1c	gBmbCarryOffsetsRow0Y	element of gBmbCarryOffsets (12-byte records) at +0x4
+ov102	0x0214ea20	data_ov102_0214ea20	gBmbCarryOffsetsRow0Z	element of gBmbCarryOffsets (12-byte records) at +0x8
+ov102	0x0214ea24	data_ov102_0214ea24	gBmbCarryOffsetsRow1	element of gBmbCarryOffsets (12-byte records) at +0xc
+ov102	0x0214ea30	data_ov102_0214ea30	gBmbCarryOffsetsRow2	element of gBmbCarryOffsets (12-byte records) at +0x18
+ov102	0x0214ea3c	data_ov102_0214ea3c	gBmbCarryOffsetsRow3	element of gBmbCarryOffsets (12-byte records) at +0x24
+ov021	0x021149c0	data_ov021_021149c0	sCvNewsLiftModelFileDtorNode	destructor-registration node the static initializer passes with gCvNewsLiftModelFile
+ov021	0x021149cc	data_ov021_021149cc	sNewsLiftPlatformOffsetsRow3DtorNode	destructor-registration node the static initializer passes with gNewsLiftPlatformOffsetsRow3
+ov021	0x021149d8	data_ov021_021149d8	sNewsLiftPlatformOffsetsRow2DtorNode	destructor-registration node the static initializer passes with gNewsLiftPlatformOffsetsRow2
+ov021	0x021149e4	data_ov021_021149e4	sCvLiftButtonModelFileDtorNode	destructor-registration node the static initializer passes with gCvLiftButtonModelFile
+ov021	0x021149f0	data_ov021_021149f0	sCvLiftButtonCollisionFileDtorNode	destructor-registration node the static initializer passes with gCvLiftButtonCollisionFile
+ov021	0x021149fc	data_ov021_021149fc	sNewsLiftPlatformOffsetsRow0DtorNode	destructor-registration node the static initializer passes with gNewsLiftPlatformOffsetsRow0
+ov021	0x02114a08	data_ov021_02114a08	sNewsLiftPlatformOffsetsRow1DtorNode	destructor-registration node the static initializer passes with gNewsLiftPlatformOffsetsRow1
+ov021	0x02114a14	data_ov021_02114a14	sCvNewsLiftCollisionFileDtorNode	destructor-registration node the static initializer passes with gCvNewsLiftCollisionFile
+ov022	0x02114628	data_ov022_02114628	sFloatingFloorLllBig_ClsnFileDtorNode	destructor-registration node the static initializer passes with FloatingFloorLllBig_ClsnFile
+ov022	0x02114634	data_ov022_02114634	sFloatingFloorLllBig_ModelFileDtorNode	destructor-registration node the static initializer passes with FloatingFloorLllBig_ModelFile
+ov072	0x02122cc4	data_ov072_02122cc4	sPenguinBabyStandUpAnimationFileDtorNode	destructor-registration node the static initializer passes with gPenguinBabyStandUpAnimationFile
+ov072	0x02122cd0	data_ov072_02122cd0	sPenguinBabyCarryOffsetsRow0DtorNode	destructor-registration node the static initializer passes with gPenguinBabyCarryOffsetsRow0
+ov072	0x02122cdc	data_ov072_02122cdc	sPenguinBabyCarryOffsetsRow1DtorNode	destructor-registration node the static initializer passes with gPenguinBabyCarryOffsetsRow1
+ov072	0x02122ce8	data_ov072_02122ce8	sPenguinBabyCarryOffsetsRow2DtorNode	destructor-registration node the static initializer passes with gPenguinBabyCarryOffsetsRow2
+ov072	0x02122cf4	data_ov072_02122cf4	sPenguinBabyCarryOffsetsRow3DtorNode	destructor-registration node the static initializer passes with gPenguinBabyCarryOffsetsRow3
+ov072	0x02122d00	data_ov072_02122d00	sPenguinBabyModelFileDtorNode	destructor-registration node the static initializer passes with gPenguinBabyModelFile
+ov072	0x02122d0c	data_ov072_02122d0c	sPenguinBabyWaitAnimationFileDtorNode	destructor-registration node the static initializer passes with gPenguinBabyWaitAnimationFile
+ov072	0x02122d18	data_ov072_02122d18	sPenguinBabyWalkAnimationFileDtorNode	destructor-registration node the static initializer passes with gPenguinBabyWalkAnimationFile
+ov072	0x02122d24	data_ov072_02122d24	sPenguinBabyDiveAnimationFileDtorNode	destructor-registration node the static initializer passes with gPenguinBabyDiveAnimationFile
+ov072	0x02122d30	data_ov072_02122d30	sPenguinBabySlideAnimationFileDtorNode	destructor-registration node the static initializer passes with gPenguinBabySlideAnimationFile
+ov075	0x0211d5c0	data_ov075_0211d5c0	sIconHalfExtentsEntry9DtorNode	destructor-registration node the static initializer passes with sIconHalfExtentsEntry9
+ov075	0x0211d5cc	data_ov075_0211d5cc	sIconHalfExtentsEntry10DtorNode	destructor-registration node the static initializer passes with sIconHalfExtentsEntry10
+ov075	0x0211d5d8	data_ov075_0211d5d8	sIconHalfExtentsEntry11DtorNode	destructor-registration node the static initializer passes with sIconHalfExtentsEntry11
+ov075	0x0211d5e4	data_ov075_0211d5e4	sIconHalfExtentsEntry13DtorNode	destructor-registration node the static initializer passes with sIconHalfExtentsEntry13
+ov075	0x0211d5f0	data_ov075_0211d5f0	sSoundCaptionHalfExtentsEnDtorNode	destructor-registration node the static initializer passes with sSoundCaptionHalfExtentsEn
+ov075	0x0211d5fc	data_ov075_0211d5fc	sIconHalfExtentsEntry0DtorNode	destructor-registration node the static initializer passes with sIconHalfExtentsEntry0
+ov075	0x0211d608	data_ov075_0211d608	sSoundCaptionHalfExtentsDeDtorNode	destructor-registration node the static initializer passes with sSoundCaptionHalfExtentsDe
+ov075	0x0211d614	data_ov075_0211d614	sSoundCaptionHalfExtentsItDtorNode	destructor-registration node the static initializer passes with sSoundCaptionHalfExtentsIt
+ov075	0x0211d620	data_ov075_0211d620	sSoundCaptionHalfExtentsEsDtorNode	destructor-registration node the static initializer passes with sSoundCaptionHalfExtentsEs
+ov075	0x0211d62c	data_ov075_0211d62c	sBacklightCaptionHalfExtentsEnDtorNode	destructor-registration node the static initializer passes with sBacklightCaptionHalfExtentsEn
+ov075	0x0211d638	data_ov075_0211d638	sBacklightCaptionHalfExtentsFrDtorNode	destructor-registration node the static initializer passes with sBacklightCaptionHalfExtentsFr
+ov075	0x0211d644	data_ov075_0211d644	sBacklightCaptionHalfExtentsDeDtorNode	destructor-registration node the static initializer passes with sBacklightCaptionHalfExtentsDe
+ov075	0x0211d650	data_ov075_0211d650	sBacklightCaptionHalfExtentsEsDtorNode	destructor-registration node the static initializer passes with sBacklightCaptionHalfExtentsEs
+ov075	0x0211d65c	data_ov075_0211d65c	sCenterButtonHalfExtentsEnDtorNode	destructor-registration node the static initializer passes with sCenterButtonHalfExtentsEn
+ov075	0x0211d668	data_ov075_0211d668	sCenterButtonHalfExtentsDeDtorNode	destructor-registration node the static initializer passes with sCenterButtonHalfExtentsDe
+ov075	0x0211d674	data_ov075_0211d674	sCenterButtonHalfExtentsItDtorNode	destructor-registration node the static initializer passes with sCenterButtonHalfExtentsIt
+ov075	0x0211d680	data_ov075_0211d680	sCenterButtonHalfExtentsEsDtorNode	destructor-registration node the static initializer passes with sCenterButtonHalfExtentsEs
+ov075	0x0211d68c	data_ov075_0211d68c	sSoundCaptionHalfExtentsFrDtorNode	destructor-registration node the static initializer passes with sSoundCaptionHalfExtentsFr
+ov075	0x0211d698	data_ov075_0211d698	sIconHalfExtentsEntry8DtorNode	destructor-registration node the static initializer passes with sIconHalfExtentsEntry8
+ov075	0x0211d6a4	data_ov075_0211d6a4	sIconHalfExtentsEntry4DtorNode	destructor-registration node the static initializer passes with sIconHalfExtentsEntry4
+ov075	0x0211d6b0	data_ov075_0211d6b0	sIconHalfExtentsEntry12DtorNode	destructor-registration node the static initializer passes with sIconHalfExtentsEntry12
+ov075	0x0211d6bc	data_ov075_0211d6bc	sIconHalfExtentsEntry1DtorNode	destructor-registration node the static initializer passes with sIconHalfExtentsEntry1
+ov075	0x0211d6c8	data_ov075_0211d6c8	sIconHalfExtentsEntry2DtorNode	destructor-registration node the static initializer passes with sIconHalfExtentsEntry2
+ov075	0x0211d6d4	data_ov075_0211d6d4	sCenterButtonHalfExtentsFrDtorNode	destructor-registration node the static initializer passes with sCenterButtonHalfExtentsFr
+ov075	0x0211d6e0	data_ov075_0211d6e0	sIconHalfExtentsEntry3DtorNode	destructor-registration node the static initializer passes with sIconHalfExtentsEntry3
+ov075	0x0211d6ec	data_ov075_0211d6ec	sIconHalfExtentsEntry5DtorNode	destructor-registration node the static initializer passes with sIconHalfExtentsEntry5
+ov075	0x0211d6f8	data_ov075_0211d6f8	sIconHalfExtentsEntry6DtorNode	destructor-registration node the static initializer passes with sIconHalfExtentsEntry6
+ov075	0x0211d704	data_ov075_0211d704	sBacklightCaptionHalfExtentsItDtorNode	destructor-registration node the static initializer passes with sBacklightCaptionHalfExtentsIt
+ov075	0x0211d710	data_ov075_0211d710	sIconHalfExtentsEntry7DtorNode	destructor-registration node the static initializer passes with sIconHalfExtentsEntry7
+ov079	0x02128310	data_ov079_02128310	sBkKillerDaiCollisionFileDtorNode	destructor-registration node the static initializer passes with gBkKillerDaiCollisionFile
+ov079	0x0212831c	data_ov079_0212831c	sKillerFaceModelFileDtorNode	destructor-registration node the static initializer passes with gKillerFaceModelFile
+ov079	0x02128328	data_ov079_02128328	sKillerBodyModelFileDtorNode	destructor-registration node the static initializer passes with gKillerBodyModelFile
+ov079	0x02128334	data_ov079_02128334	sBkKillerDaiModelFileDtorNode	destructor-registration node the static initializer passes with gBkKillerDaiModelFile
+ov102	0x0214e9e8	data_ov102_0214e9e8	sBmbCarryOffsetsRow3DtorNode	destructor-registration node the static initializer passes with gBmbCarryOffsetsRow3
+ov102	0x0214e9f4	data_ov102_0214e9f4	sBmbCarryOffsetsRow1DtorNode	destructor-registration node the static initializer passes with gBmbCarryOffsetsRow1
+ov102	0x0214ea00	data_ov102_0214ea00	sBmbCarryOffsetsRow2DtorNode	destructor-registration node the static initializer passes with gBmbCarryOffsetsRow2

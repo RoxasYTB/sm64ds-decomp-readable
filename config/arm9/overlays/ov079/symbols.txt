@@ -108,8 +108,8 @@ _ZTI18daObjBkKillerdai_c kind:data(any) addr:0x02127f70
 _ZTS18daObjBkKillerdai_c kind:data(any) addr:0x02127f7c
 g_profile_BK_KILLER_DAI kind:data(any) addr:0x02127f94 ambiguous
 _ZTV18daObjBkKillerdai_c kind:data(any) addr:0x02127fb8
-data_ov079_02127fec kind:data(any) addr:0x02127fec ambiguous
-data_ov079_02128008 kind:data(any) addr:0x02128008 ambiguous
+daObjBkKillerdai_c_vtblSlot13 kind:data(any) addr:0x02127fec ambiguous
+daObjBkKillerdai_c_vtblSlot20 kind:data(any) addr:0x02128008 ambiguous
 _ZTI14daObjBk_Kabe_c kind:data(any) addr:0x02128038
 _ZTS14daObjBk_Kabe_c kind:data(any) addr:0x02128044
 sBkKabeFiles kind:data(any) addr:0x02128058
@@ -156,10 +156,10 @@ gKillerFaceModelFile kind:bss addr:0x021282f0
 gBkKillerDaiCollisionFile kind:bss addr:0x021282f8
 gKillerBodyModelFile kind:bss addr:0x02128300
 gBkKillerDaiModelFile kind:bss addr:0x02128308
-data_ov079_02128310 kind:bss addr:0x02128310
-data_ov079_0212831c kind:bss addr:0x0212831c
-data_ov079_02128328 kind:bss addr:0x02128328
-data_ov079_02128334 kind:bss addr:0x02128334
+sBkKillerDaiCollisionFileDtorNode kind:bss addr:0x02128310
+sKillerFaceModelFileDtorNode kind:bss addr:0x0212831c
+sKillerBodyModelFileDtorNode kind:bss addr:0x02128328
+sBkKillerDaiModelFileDtorNode kind:bss addr:0x02128334
 gBkKabe01ModelFile kind:bss addr:0x02128340
 gBkKabe00CollisionFile kind:bss addr:0x02128348
 gBkKabe00ModelFile kind:bss addr:0x02128350

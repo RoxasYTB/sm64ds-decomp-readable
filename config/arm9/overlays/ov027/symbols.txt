@@ -92,34 +92,34 @@ sSnowLandArea0Objects kind:data(any) addr:0x02113434
 _ZTI17daObjSlIceBlock_c kind:data(any) addr:0x021137c4
 _ZTS17daObjSlIceBlock_c kind:data(any) addr:0x021137d0
 g_profile_SL_ICEBLOCK kind:data(any) addr:0x021137e4 ambiguous
-data_ov027_021137f8 kind:data(any) addr:0x021137f8 ambiguous
+g_profile_SL_ICEBLOCK_clipDistanceToFarDistance kind:data(any) addr:0x021137f8 ambiguous
 g_profile_SL_ICEBLOCK_SHOT kind:data(any) addr:0x02113800 ambiguous
-data_ov027_02113804 kind:data(any) addr:0x02113804 ambiguous
-data_ov027_02113820 kind:data(any) addr:0x02113820 ambiguous
+g_profile_SL_ICEBLOCK_SHOT_behaviorPriorityToFarDistanceAndVtblHeader kind:data(any) addr:0x02113804 ambiguous
+g_profile_SL_ICEBLOCK_SHOT_vtblHeader kind:data(any) addr:0x02113820 ambiguous
 _ZTV17daObjSlIceBlock_c kind:data(any) addr:0x02113824
-data_ov027_0211382c kind:data(any) addr:0x0211382c ambiguous
+daObjSlIceBlock_c_vtblSlot2 kind:data(any) addr:0x0211382c ambiguous
 _ZTS7daOts_c kind:data(any) addr:0x021138a4
-data_ov027_021138a8 kind:data(any) addr:0x021138a8 ambiguous
+daOts_c_typeNameTail0x4 kind:data(any) addr:0x021138a8 ambiguous
 _ZTI12daIDonketu_c kind:data(any) addr:0x021138b0
 _ZTI7daOts_c kind:data(any) addr:0x021138bc
-data_ov027_021138c4 kind:data(any) addr:0x021138c4 ambiguous
+daOts_c_typeinfoBase kind:data(any) addr:0x021138c4 ambiguous
 _ZTS12daIDonketu_c kind:data(any) addr:0x021138c8
 g_profile_ICE_DONKETU kind:data(any) addr:0x021138d8 ambiguous
-data_ov027_021138f0 kind:data(any) addr:0x021138f0 ambiguous
+g_profile_ICE_DONKETU_farDistance kind:data(any) addr:0x021138f0 ambiguous
 sIDonketuFileTable kind:data(any) addr:0x021138f4
 data_ov027_02113928 kind:data(any) addr:0x02113928 ambiguous
 _ZTV12daIDonketu_c kind:data(any) addr:0x02113930
-data_ov027_02113934 kind:data(any) addr:0x02113934 ambiguous
-data_ov027_02113980 kind:data(any) addr:0x02113980 ambiguous
-data_ov027_02113998 kind:data(any) addr:0x02113998 ambiguous
-data_ov027_021139b0 kind:data(any) addr:0x021139b0 ambiguous
+daIDonketu_c_vtblSlot1 kind:data(any) addr:0x02113934 ambiguous
+daIDonketu_c_vtblSlot20 kind:data(any) addr:0x02113980 ambiguous
+daIDonketu_c_vtblSlot26 kind:data(any) addr:0x02113998 ambiguous
+daIDonketu_c_vtblSlot32 kind:data(any) addr:0x021139b0 ambiguous
 sStateWalkPmf kind:data(any) addr:0x021139c4
 sStateTurnPmf kind:data(any) addr:0x021139cc
 sInitStateTurnPmf kind:data(any) addr:0x021139d4
 sInitStateWalkPmf kind:data(any) addr:0x021139dc
 _ZTI10daPgDfdr_c kind:data(any) addr:0x021139e4
 _ZTS10daPgDfdr_c kind:data(any) addr:0x021139f0
-data_ov027_021139f4 kind:data(any) addr:0x021139f4 ambiguous
+daPgDfdr_c_typeNameTail0x4 kind:data(any) addr:0x021139f4 ambiguous
 g_profile_PENGUIN_DEFENDER kind:data(any) addr:0x02113a00 ambiguous
 sPgDfdrPatrolSteps kind:data(any) addr:0x02113a1c
 data_ov027_02113a20 kind:data(any) addr:0x02113a20
@@ -128,16 +128,16 @@ data_ov027_02113a26 kind:data(any) addr:0x02113a26
 data_ov027_02113a50 kind:data(any) addr:0x02113a50 ambiguous
 data_ov027_02113a74 kind:data(any) addr:0x02113a74 ambiguous
 _ZTV10daPgDfdr_c kind:data(any) addr:0x02113a90
-data_ov027_02113aa0 kind:data(any) addr:0x02113aa0 ambiguous
-data_ov027_02113abc kind:data(any) addr:0x02113abc ambiguous
+daPgDfdr_c_vtblSlot4 kind:data(any) addr:0x02113aa0 ambiguous
+daPgDfdr_c_vtblSlot11 kind:data(any) addr:0x02113abc ambiguous
 _ZTI10daSnmBth_c kind:data(any) addr:0x02113b10
 _ZTS10daSnmBth_c kind:data(any) addr:0x02113b1c
 g_profile_SNOWMAN_BREATH kind:data(any) addr:0x02113b2c ambiguous
 _ZTV10daSnmBth_c kind:data(any) addr:0x02113b50
-data_ov027_02113b7c kind:data(any) addr:0x02113b7c ambiguous
-data_ov027_02113b80 kind:data(any) addr:0x02113b80 ambiguous
-data_ov027_02113b90 kind:data(any) addr:0x02113b90 ambiguous
-data_ov027_02113bcc kind:data(any) addr:0x02113bcc
+daSnmBth_c_vtblSlot11 kind:data(any) addr:0x02113b7c ambiguous
+daSnmBth_c_vtblSlot12 kind:data(any) addr:0x02113b80 ambiguous
+daSnmBth_c_vtblSlot16 kind:data(any) addr:0x02113b90 ambiguous
+daSnmBth_c_vtblZeroPadding0x7c kind:data(any) addr:0x02113bcc
 gSlIceBrockCollisionFile kind:bss addr:0x02113be0
 gSlIceBrockModelFile kind:bss addr:0x02113be8
 @672 kind:bss addr:0x02113bf0

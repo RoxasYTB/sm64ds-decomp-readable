@@ -148,7 +148,7 @@ _ZTS7daWbm_c kind:data(any) addr:0x0213c734
 _ZTI7daWbm_c kind:data(any) addr:0x0213c740
 g_profile_WATERBOMB kind:data(any) addr:0x0213c74c ambiguous
 _ZTV7daWbm_c kind:data(any) addr:0x0213c770
-data_ov098_0213c78c kind:data(any) addr:0x0213c78c ambiguous
+daWbm_c_vtblSlot7 kind:data(any) addr:0x0213c78c ambiguous
 gYajirusiLCollisionFile kind:bss addr:0x0213c800
 gYajirusiRModelFile kind:bss addr:0x0213c808
 gYajirusiLModelFile kind:bss addr:0x0213c810

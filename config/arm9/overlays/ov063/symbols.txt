@@ -226,8 +226,8 @@ gBossTeresaModelFile kind:bss addr:0x0211edf4
 @3092 kind:bss addr:0x0211ee5c
 @3093 kind:bss addr:0x0211ee68
 sCourtyardBooTripletPositions$2361 kind:bss addr:0x0211ee74
-data_ov063_0211ee80 kind:bss addr:0x0211ee80
-data_ov063_0211ee8c kind:bss addr:0x0211ee8c
+sCourtyardBooTripletPositionsRow1 kind:bss addr:0x0211ee80
+sCourtyardBooTripletPositionsRow2 kind:bss addr:0x0211ee8c
 gThMeryGoModelFile kind:bss addr:0x0211ee98
 gThKaidanCollisionFile kind:bss addr:0x0211eea0
 gThTrapModelFile kind:bss addr:0x0211eea8

@@ -424,7 +424,7 @@
       "disposition": "deadstrip-data",
       "canonical_module": "ov025",
       "canonical_address": "0x021139d4",
-      "reason": "This class's vtable, emitted because this TU defines the key function (the out-of-line destructor). Section size 0x88 = 2 preamble words + 32 slots; the cartridge's _ZTV symbol at ov025:0x021139d4 is the address point past the [offset-to-top][typeinfo] header, so the ROM interval is 0x021139cc..0x02113a54. config/arm9/overlays/ov025/relocs.txt relocates every word from 0x021139d0 (typeinfo, to _ZTI10daDpLift_c 0x02113994) through 0x02113a50 (slot 31, to ov002:0x020ee55c dBgActor_c::Kill); slots 16/17 point at this TU's D1 0x021120e4 and D0 0x02112148. The data_ov025_021139f4/02113a00/02113a50 rows are ambiguous interior labels, not table ends. It is ov025 .data, outside the .text range this entry claims, so dsd supplies it as ROM data."
+      "reason": "This class's vtable, emitted because this TU defines the key function (the out-of-line destructor). Section size 0x88 = 2 preamble words + 32 slots; the cartridge's _ZTV symbol at ov025:0x021139d4 is the address point past the [offset-to-top][typeinfo] header, so the ROM interval is 0x021139cc..0x02113a54. config/arm9/overlays/ov025/relocs.txt relocates every word from 0x021139d0 (typeinfo, to _ZTI10daDpLift_c 0x02113994) through 0x02113a50 (slot 31, to ov002:0x020ee55c dBgActor_c::Kill); slots 16/17 point at this TU's D1 0x021120e4 and D0 0x02112148. The daDpLift_c_vtblSlot8/02113a00/02113a50 rows are ambiguous interior labels, not table ends. It is ov025 .data, outside the .text range this entry claims, so dsd supplies it as ROM data."
     },
     {
       "symbol": "_ZN10daDpLift_cD2Ev",

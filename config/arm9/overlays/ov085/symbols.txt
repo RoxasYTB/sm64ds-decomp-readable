@@ -274,9 +274,9 @@ sReleasedState kind:bss addr:0x021306bc
 sMipIdleState kind:bss addr:0x021306cc
 sMipTalkState kind:bss addr:0x021306dc
 sMipCarryOffsets kind:bss addr:0x021306ec
-data_ov085_021306f8 kind:bss addr:0x021306f8
-data_ov085_02130704 kind:bss addr:0x02130704
-data_ov085_02130710 kind:bss addr:0x02130710
+sMipCarryOffsetsRow1 kind:bss addr:0x021306f8
+sMipCarryOffsetsRow2 kind:bss addr:0x02130704
+sMipCarryOffsetsRow3 kind:bss addr:0x02130710
 sMipKeyLooseState kind:bss addr:0x0213071c
 sMipKeyCarriedState kind:bss addr:0x0213072c
 gCJugemWaitCTextureSequenceFile kind:bss addr:0x0213073c

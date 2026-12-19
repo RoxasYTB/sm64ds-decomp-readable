@@ -33,12 +33,12 @@ gMirrorLuigiUnusedFade kind:data(any) addr:0x02111a90
 _ZTS9daLuigi_c kind:data(any) addr:0x02111aa4
 _ZTI9daLuigi_c kind:data(any) addr:0x02111ab0
 g_profile_LUIGI kind:data(any) addr:0x02111abc ambiguous
-data_ov055_02111ad4 kind:data(any) addr:0x02111ad4 ambiguous
+g_profile_LUIGI_farDistanceAndVtblHeader kind:data(any) addr:0x02111ad4 ambiguous
 _ZTV9daLuigi_c kind:data(any) addr:0x02111ae0
-data_ov055_02111af4 kind:data(any) addr:0x02111af4 ambiguous
-data_ov055_02111b14 kind:data(any) addr:0x02111b14 ambiguous
-data_ov055_02111b34 kind:data(any) addr:0x02111b34 ambiguous
-data_ov055_02111b44 kind:data(any) addr:0x02111b44 ambiguous
+daLuigi_c_vtblSlot5 kind:data(any) addr:0x02111af4 ambiguous
+daLuigi_c_vtblSlot13 kind:data(any) addr:0x02111b14 ambiguous
+daLuigi_c_vtblSlot21 kind:data(any) addr:0x02111b34 ambiguous
+daLuigi_c_vtblSlot25 kind:data(any) addr:0x02111b44 ambiguous
 gMirrorLuigiUnusedWord kind:bss addr:0x02111b60
 gMirrorLuigiFadeDither kind:bss addr:0x02111b64
 gMirrorLuigiRequest kind:bss addr:0x02111b68
