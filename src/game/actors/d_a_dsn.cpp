@@ -43,6 +43,7 @@ enum daDsn_c_AssetId {
 #include "SharedFilePtr.h"
 #include "Particle__System.h"
 #include "ParticleIds.h"
+#include "dsn_state_ids.h"
 
 extern ModelFile gDosuneModelFile;
 extern ClsnFile gDosuneCollisionFile;
@@ -94,7 +95,7 @@ daDsn_c *daDsn_c_classInit() {
 int daDsn_c::InitResources() {
     mFileTable = &sDosuneFileTable;
     int result = Init();
-    mState = 0;
+    mState = DSN_STATE_RISE;
     mHoldTimer = 0;
     mTriggered = 0;
     return result;
@@ -112,12 +113,12 @@ int daDsn_c::InitResources() {
  * The calls are daDsnBase_c's cycle states plus the shadow update and the
  * egg-proximity wake. */
 int daDsn_c::Behavior() {
-    if (mState < 2) {
+    if (mState < DSN_STATE_SLAM) {
         if (mTriggered != 0)
-            mState = 2;
+            mState = DSN_STATE_SLAM;
     }
     switch (mState) {
-    case 0: {
+    case DSN_STATE_RISE: {
         unsigned short frame = (unsigned short)(mTextureSequence.currFrame >> 12);
         if (frame != 0) {
             /* (frame - 1) << 12, written as << 16 >> 4. One lsl #12 shrinks
@@ -134,10 +135,10 @@ int daDsn_c::Behavior() {
         }
         break;
     }
-    case 1:
+    case DSN_STATE_HOVER:
         StateHover();
         break;
-    case 2:
+    case DSN_STATE_SLAM:
         if (mTriggered != 0) {
             mTextureSequence.currFrame = 0;
             StateSlam();
@@ -153,16 +154,16 @@ int daDsn_c::Behavior() {
             }
         }
         break;
-    case 3:
+    case DSN_STATE_REST:
         StateRest();
-        if (mState == 4) {
+        if (mState == DSN_STATE_RECOVER) {
             if (mTriggered != 0) {
                 mTimer = 0x5a;
                 mTriggered = 0;
             }
         }
         break;
-    case 4:
+    case DSN_STATE_RECOVER:
         if (mTriggered != 0) {
             mTriggered = 0;
             mTimer = 0x5a;

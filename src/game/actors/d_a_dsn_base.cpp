@@ -46,6 +46,7 @@
 #include "LevelRng.h"
 #include "math/CalcLib.h"
 #include "sound_data.h"
+#include "dsn_state_ids.h"
 
 /* Actor IDs this TU compares. No header vocabulary exists (cleaned callers
  * pass raw hex), so they live here, cited to the ROM's own debug table. */
@@ -107,7 +108,7 @@ int daDsnBase_c::WakeNearYoshiEgg() {
 void daDsnBase_c::StateRecover() {
     int timeLeft = DecIfAbove0_Byte(&mTimer);
     if (timeLeft == 0) {
-        mState = 0;
+        mState = DSN_STATE_RISE;
         mTimer = 40;
     }
 }
@@ -117,7 +118,7 @@ void daDsnBase_c::StateRecover() {
 void daDsnBase_c::StateRest() {
     if (DecIfAbove0_Byte(&mTimer) != 0)
         return;
-    mState = 4;
+    mState = DSN_STATE_RECOVER;
     unsigned int roll = RandomIntInternal(&gActorRng.value);
     unsigned int rollHigh = roll >> 16;
     mTimer = (rollHigh % 10 + 20);
@@ -140,7 +141,7 @@ void daDsnBase_c::StateSlam() {
         return;
     mPos.y = mGroundY;
     mSpeed.y = 0;
-    mState = 3;
+    mState = DSN_STATE_REST;
     mTimer = 10;
     if (IsActorID(this, kDosunActorID)) {
         HugeLandingDust(true);
@@ -163,7 +164,7 @@ void daDsnBase_c::StateSlam() {
 void daDsnBase_c::StateHover() {
     int timeLeft = DecIfAbove0_Byte(&mTimer);
     if (timeLeft == 0)
-        mState = 2;
+        mState = DSN_STATE_SLAM;
 }
 
 /* State 0, the rise. Climbs 0xa000 a frame toward the stored top height
@@ -174,7 +175,7 @@ void daDsnBase_c::StateRise() {
     if (mPos.y < mRiseY)
         return;
     mPos.y = mRiseY;
-    mState = 1;
+    mState = DSN_STATE_HOVER;
     mTimer = (((unsigned int)RandomIntInternal(&gActorRng.value) >> 0x10) % 30 + 10);
 }
 

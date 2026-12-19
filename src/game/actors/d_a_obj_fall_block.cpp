@@ -46,6 +46,12 @@ enum { ACTOR_FL_KUZURE = 0x53, ACTOR_KM2_KUZURE = 0x8b, ACTOR_STAR = 0xb2 };
 #include "sound_data.h"
 #include "Sublevel.h"
 
+/* daObjFallBlock_c::mState values. */
+#define STATE_WAIT 0
+#define STATE_SHAKE 1
+#define STATE_FALL 2
+#define STATE_GONE 3
+
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_OFF_SCREEN 0x8
 
@@ -138,7 +144,7 @@ void daObjFallBlock_c::FindLinkedStar() {
 /* Group re-arm. Clears the shake and the fall, and gives case 0 four
    frames before it will accept another stand. */
 void daObjFallBlock_c::ResetMotion() {
-    mState = 0;
+    mState = STATE_WAIT;
     mAngle.x = 0;
     mAngle.z = 0;
     mShakeX = 0;
@@ -200,7 +206,7 @@ void daObjFallBlock_c::OnHitByMegaChar(daPly_c &player) {
         return;
     Kill();
     mRespawnDelay = 10;
-    mState = 3;
+    mState = STATE_GONE;
     mStateTimer = 60;
 }
 
@@ -217,7 +223,7 @@ s32 daObjFallBlock_c::CleanupResourcesFrom(ResourceDescriptor *files) {
 s32 daObjFallBlock_c::Render() {
     if (mSuppressed)
         return 1;
-    if (mState == 3)
+    if (mState == STATE_GONE)
         return 1;
     mModel.Render(0);
     return 1;
@@ -282,7 +288,7 @@ s32 daObjFallBlock_c::Behavior() {
     }
 
     switch (mState) {
-    case 0:
+    case STATE_WAIT:
         if (mShakeRequested != 0) {
             mReady = 0;
             mStateTimer = 4;
@@ -290,7 +296,7 @@ s32 daObjFallBlock_c::Behavior() {
         }
         break;
 
-    case 1:
+    case STATE_SHAKE:
         if (DecIfAbove0_Short(&mStateTimer) == 0) {
             mState++;
             Sound::PlayBank3(NCS_SE_SCT_BRIDGEFALL, mCamSpacePos);
@@ -304,7 +310,7 @@ s32 daObjFallBlock_c::Behavior() {
         }
         break;
 
-    case 2:
+    case STATE_FALL:
         if (mAngle.x < 0x400) {
             mShakeX += 0x80;
         } else {
@@ -336,7 +342,7 @@ s32 daObjFallBlock_c::Behavior() {
         }
         break;
 
-    case 3:
+    case STATE_GONE:
         mPos.x = mRestPos.x;
         mPos.y = mRestPos.y;
         mPos.z = mRestPos.z;
@@ -358,7 +364,7 @@ s32 daObjFallBlock_c::Behavior() {
     }
 
     ApplyModelXyz();
-    if (mState <= 1) {
+    if (mState <= STATE_SHAKE) {
         if (IsClsnInRange(0, 0) != 0)
             UpdateClsnPosAndRot();
     }
