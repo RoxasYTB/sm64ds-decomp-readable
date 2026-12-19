@@ -53,6 +53,10 @@ enum d_a_krpa_AssetId { ASSET_KERONPA_BMD = 0x0351 };
 
 /* Opacity (0..31) of the drop shadow. */
 #define KRPA_SHADOW_ALPHA 15
+#define KRPA_IDLE_CURVE_FRAMES 100 /* frames of sKrpaIdleScaleCurve */
+#define KRPA_SPIT_CURVE_FRAMES 71 /* frames of sKrpaSpitScaleCurve */
+#define KRPA_SPIT_FIRE_FRAME 30 /* spit scale-curve frame on which the fireball leaves */
+#define KRPA_SHADOW_RADIUS 70 /* shadow radius per unit of scale */
 
 /* sKrpaStates indices: the state ChangeState installs. */
 #define STATE_IDLE 0
@@ -276,7 +280,7 @@ extern const u32 sKrpaIdleScaleCurve[] = {
 
 int daKrpa_c::EnterIdle() {
     this->mAnmModel.SetAnim(&sKrpaIdleAnimation, ANIM_LOOP, FX32_ONE, 0);
-    this->mFrameController.SetFrames(sKrpaIdleScaleCurve, 0x64, 1);
+    this->mFrameController.SetFrames(sKrpaIdleScaleCurve, KRPA_IDLE_CURVE_FRAMES, 1);
     this->mStateTimer = KRPA_ENTER_IDLE_STATE_TIMER_FRAMES;
     this->mStateIndex = STATE_IDLE;
     return 1;
@@ -303,12 +307,12 @@ int daKrpa_c::ExecuteIdle() {
 }
 int daKrpa_c::EnterSpit() {
     this->mAnmModel.SetAnim(&sKrpaSpitAnimation, ANIM_PLAY_ONCE, FX32_ONE, 0);
-    this->mFrameController.SetFrames(sKrpaSpitScaleCurve, 0x47, 0);
+    this->mFrameController.SetFrames(sKrpaSpitScaleCurve, KRPA_SPIT_CURVE_FRAMES, 0);
     this->mStateIndex = STATE_SPIT;
     return 1;
 }
 int daKrpa_c::ExecuteSpit() {
-    if (this->mFrameController.cursor == 0x1e) {
+    if (this->mFrameController.cursor == KRPA_SPIT_FIRE_FRAME) {
         Vector3 firePos;
         int cosv = FX_CosIdx((u16)this->mAngle.y >> 4);
         int sinv = FX_SinIdx((u16)this->mAngle.y >> 4);
@@ -396,7 +400,7 @@ void daKrpa_c::UpdateModelAndShadow() {
     this->mMatrix.t.x = this->mPos.x >> 3;
     this->mMatrix.t.y = this->mPos.y >> 3;
     this->mMatrix.t.z = this->mPos.z >> 3;
-    DropShadowRadHeight(this->mShadowModel, this->mMatrix, this->mScale.x * 0x46,
+    DropShadowRadHeight(this->mShadowModel, this->mMatrix, this->mScale.x * KRPA_SHADOW_RADIUS,
                         this->mGroundDistance, KRPA_SHADOW_ALPHA);
 }
 
