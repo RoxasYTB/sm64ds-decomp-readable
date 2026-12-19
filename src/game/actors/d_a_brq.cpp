@@ -172,7 +172,7 @@ int daBrq_c::Behavior() {
 int daBrq_c::Render() {
     mAnmModel.Render(0);
 
-    if (mState != 0 && mState != 2) {
+    if (mState != STATE_COOLDOWN && mState != STATE_DEFEATED) {
         mTextureSequence.Update(mModel.data);
         mTextureTransformer.Update(mModel.data);
         mModel.Render(&mScale);
@@ -215,7 +215,7 @@ void daBrq_c::UpdateState() {
 s32 daBrq_c::EnterCooldownState() {
     mAnmModel.SetAnim((BCA_File *)gBirikyuElecStopAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
     mStateTimer = 60;
-    mState = 0;
+    mState = STATE_COOLDOWN;
     return 1;
 }
 
@@ -241,7 +241,7 @@ s32 daBrq_c::EnterActiveState() {
     mScale.x = FX32_ONE;
     mScale.y = FX32_ONE;
     mScale.z = FX32_ONE;
-    mState = 1;
+    mState = STATE_ACTIVE;
     return 1;
 }
 
@@ -299,7 +299,7 @@ s32 daBrq_c::EnterDefeatedState() {
     mAnmModel.SetAnim((BCA_File *)gBirikyuElecStopAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
     Particle::System::NewSimple(kPtclKnockAwayA, mPos.x, mPos.y, mPos.z);
     Particle::System::NewSimple(kPtclKnockAwayB, mPos.x, mPos.y, mPos.z);
-    mState = 2;
+    mState = STATE_DEFEATED;
     return 1;
 }
 
@@ -320,7 +320,7 @@ s32 daBrq_c::UpdateDefeatedState() {
 void daBrq_c::UpdateModelTransform() {
     int shadowDepth;
 
-    if (mState == 2) {
+    if (mState == STATE_DEFEATED) {
         Matrix4x3_FromRotationXYZExt(&mAnmModel.mat4x3, mAngle.x, mAngle.y, mAngle.z);
         mAnmModel.mat4x3.t.x = mPos.x >> 3;
         mAnmModel.mat4x3.t.y = mPos.y >> 3;

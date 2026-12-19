@@ -343,7 +343,7 @@ int daSanbo_c::EnterKnockback() {
     UnlinkSegment();
     mPrevAngle.y = Vec3_HorzAngle(&mHitActor->mPos, &mPos);
     mSpeed.y = FX32_CONST(20);
-    if (mHitActor->param1 == 2)
+    if (mHitActor->param1 == PLAYER_CHAR_WARIO)
         mHorzSpeed = FX32_CONST(40);
     else
         mHorzSpeed = FX32_CONST(20);

@@ -27,6 +27,12 @@
 /* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_SBIRD 343
 
+/* daSBird_c::mState, the index into sSBirdStates. */
+#define SBIRD_STATE_SPAWN_FLOCK 0
+#define SBIRD_STATE_WAIT_FOR_PLAYER 1
+#define SBIRD_STATE_LAUNCH_FLOCK 2
+#define SBIRD_STATE_FLY 3
+
 typedef void (daSBird_c::*BirdState)();
 
 struct SBirdStateTable {
@@ -141,7 +147,7 @@ void daSBird_c::StateLaunchFlock() {
     mPrevAngle.x = 5000 - Random() % 4000;
     mPrevAngle.y = Random() >> 16;
     mFlySpeed = FX32_CONST(40);
-    mState = 3;
+    mState = SBIRD_STATE_FLY;
     mFlags &= ~MFLAG_THINK_WHILE_INVISIBLE;
 }
 
@@ -170,12 +176,12 @@ void daSBird_c::StateWaitForPlayer() {
             MarkForDestruction();
             return;
         }
-        if (leader->mState != 3)
+        if (leader->mState != SBIRD_STATE_FLY)
             return;
     }
     mPrevAngle.x = 5000 - Random() % 4000;
     mFlySpeed = FX32_CONST(40);
-    mState = 3;
+    mState = SBIRD_STATE_FLY;
     mFlags &= ~MFLAG_THINK_WHILE_INVISIBLE;
 }
 
@@ -201,7 +207,7 @@ void daSBird_c::StateSpawnFlock() {
         mTargetPos.x = -FX32_CONST(20);
         mTargetPos.z = 0xff06a000;
     }
-    mState = 1;
+    mState = SBIRD_STATE_WAIT_FOR_PLAYER;
 }
 
 s32 daSBird_c::CleanupResources() {
@@ -245,7 +251,7 @@ s32 daSBird_c::InitResources() {
     mTargetPos.x = mPos.x;
     mTargetPos.y = mPos.y;
     mTargetPos.z = mPos.z;
-    mState = 0;
+    mState = SBIRD_STATE_SPAWN_FLOCK;
     return 1;
 }
 

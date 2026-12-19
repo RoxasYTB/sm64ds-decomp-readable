@@ -233,8 +233,7 @@ void daTgz_c::HandlePlayerCollision() {
         return;
     }
 
-    /* 0x403c0 = punch | kick | breakdance | slide kick | fire. */
-    if ((this->mdCcAc_c.hitFlags & 0x403c0) || player->IsOnShell() != 0 || player->mIsMetal != 0) {
+    if ((this->mdCcAc_c.hitFlags & (DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_FIRE)) || player->IsOnShell() != 0 || player->mIsMetal != 0) {
         if (this->mState != STATE_WALK)
             return;
         Sound::PlayBank0(NCS_SE_PT_ENEMY_HIT, this->mCamSpacePos);

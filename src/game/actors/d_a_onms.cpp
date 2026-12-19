@@ -402,7 +402,7 @@ void daOnms_c::Launch(dActor_c *player, u32 how)
     u8 f = mOrientBits;
     int t = (f & 0xf) + ((f >> 4) & 3);
     if ((t & 3) != 0) return;
-    if ((player->param1 & 3) != 2) return;
+    if ((player->param1 & 3) != PLAYER_CHAR_WARIO) return;
     if (Vec3_HorzDist(ActorPos(this), ActorPos(player)) >= FX32_CONST(210)) return;
     PlayBank3SoundAtPosition(NCS_SE_SCT_ONM_JUMP, CamPos(this));
     mMoveDir = kDirKnocked;
