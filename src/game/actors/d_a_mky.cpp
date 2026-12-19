@@ -674,7 +674,7 @@ int daMky_c::EnterState7()
     u16 ang;
     s16 s;
     int mul = 0x4b000;
-    mFlags &= ~0x80000;
+    mFlags &= ~ACTOR_FLAG_SPAT_OUT;
     this->mAnmModel.SetAnim((BCA_File *)gMonkeyJumpStAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
     this->mHorzSpeed = FX32_CONST(10);
     this->mSpeed.y = 0;
@@ -778,7 +778,7 @@ int daMky_c::St_StarEaten_Main() {
 }
 int daMky_c::EnterState6()
 {
-    this->mFlags &= ~0x80000;
+    this->mFlags &= ~ACTOR_FLAG_SPAT_OUT;
     if (Vec3_Dist(&this->mPerchPos, &this->mPos) < FX32_CONST(1300) && mPos.y > mPerchPos.y - FX32_CONST(300)) {
         mSubState = STAR_EATEN_STEP_WAIT_IN_MOUTH;
         this->SpawnSoundObj(1);
@@ -855,7 +855,7 @@ int daMky_c::St_ThiefEaten_Main() {
     return 1;
 }
 int daMky_c::EnterState5() {
-    this->mFlags &= ~0x80000;
+    this->mFlags &= ~ACTOR_FLAG_SPAT_OUT;
     mSubState = THIEF_EATEN_STEP_WAIT_IN_MOUTH;
     this->mHorzSpeed = 0;
     this->mdCcAc_c.Clear();

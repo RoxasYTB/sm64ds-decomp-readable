@@ -247,7 +247,7 @@ int daShl_c::St_Idle_Init() {
     mHorzSpeed = 0;
 
     if (mVariant != 0) {
-        mFlags |= 0x80;
+        mFlags |= ACTOR_FLAG_GRABBABLE;
         mdCc_c.vulnFlags |= DCC_GRAB;
         mVertAccel = 0;
     }

@@ -450,7 +450,7 @@ int daTgz_c::St_Spit_Init() {
     Vector3 v;
     int one;
 
-    mFlags &= ~0x80000;
+    mFlags &= ~ACTOR_FLAG_SPAT_OUT;
     mHorzSpeed = FX32_CONST(10);
     mSpeed.y = 0;
 

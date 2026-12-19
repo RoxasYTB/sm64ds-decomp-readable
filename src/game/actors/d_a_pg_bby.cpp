@@ -393,7 +393,7 @@ int daPgBby_c::StateEatenUpdate()
             PlayBank3SoundAt(NCS_SE_SCT_SPN_VOICE, &mCamSpacePos);
             mSubState++;
         }
-        int spat = (mFlags & 0x80000) != 0;
+        int spat = (mFlags & ACTOR_FLAG_SPAT_OUT) != 0;
         if (spat) {
             ChangeState(STATE_SPAT_OUT);
         }
@@ -407,7 +407,7 @@ int daPgBby_c::StateEatenUpdate()
         break;
     case 3:
     {
-        int spat = (mFlags & 0x80000) != 0;
+        int spat = (mFlags & ACTOR_FLAG_SPAT_OUT) != 0;
         if (spat) {
             ChangeState(STATE_SPAT_OUT);
         }
@@ -438,7 +438,7 @@ int daPgBby_c::StateSpatOutEnter()
     int z;
     int aboveY;
 
-    mFlags &= ~0x80000;
+    mFlags &= ~ACTOR_FLAG_SPAT_OUT;
     mHorzSpeed = FX32_CONST(10);
     mSpeed.y = 0;
 

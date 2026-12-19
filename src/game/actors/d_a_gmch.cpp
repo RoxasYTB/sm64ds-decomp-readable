@@ -414,7 +414,7 @@ int daGmch_c::EnterState7()
     int angleIdx;
     s16 trig;
 
-    mFlags &= ~0x80000;
+    mFlags &= ~ACTOR_FLAG_SPAT_OUT;
     zero = 0;
     holder = mEatingPlayer;
     mHorzSpeed = holder->mHorzSpeed + FX32_CONST(7);
@@ -468,7 +468,7 @@ int daGmch_c::UpdateState6()
         mPos.y = sv[1];
         mPos.z = sv[2];
     }
-    flagSet = (mFlags & 0x80000) != 0;
+    flagSet = (mFlags & ACTOR_FLAG_SPAT_OUT) != 0;
     if (flagSet) {
         SetState(7);
     } else {

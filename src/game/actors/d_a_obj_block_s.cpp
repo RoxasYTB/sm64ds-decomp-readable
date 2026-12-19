@@ -304,7 +304,7 @@ void daObjBlockS_c::UpdateBouncing() {
 void daObjBlockS_c::EnterBouncing() {
     mClsnYOffsetTarget = 0;
     mClsnYOffset = 0;
-    mFlags &= ~0x80000;
+    mFlags &= ~ACTOR_FLAG_SPAT_OUT;
     mBounceCount = 3;
     mSpeed.y = mBounceCount * 0xa000;
     mHorzSpeed = mBounceCount * 0x5000;
@@ -373,7 +373,7 @@ void daObjBlockS_c::EnterSpitOut() {
     zw = FX_CosIdx((unsigned short)mAngle.y >> 4);
     mPos.z += FX_MUL(zw, 0x50000);
 
-    mFlags &= ~0x80000;
+    mFlags &= ~ACTOR_FLAG_SPAT_OUT;
 
     mHorzSpeed = FX32_CONST(30);
     mSpeed.y = FX32_CONST(15);

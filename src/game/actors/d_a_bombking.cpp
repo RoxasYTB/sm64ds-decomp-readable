@@ -1040,7 +1040,7 @@ int daBombking_c::TickChase() {
         {
             s16 ang = this->mPrevAngle.y;
             this->mAngle.y = ang;
-            this->mFlags &= ~0x80;
+            this->mFlags &= ~ACTOR_FLAG_GRABBABLE;
         }
 
         id = this->mdCcAcPos_c2.otherOwner;
@@ -1052,7 +1052,7 @@ int daBombking_c::TickChase() {
                     daPly_c *player = static_cast<daPly_c *>(a);
                     if (AngleDiff(this->HorzAngleToCPlayer(), this->mAngle.y) > 0x2800) {
                         if ((this->mdCcAcPos_c2.hitFlags & DCC_GRAB) != 0) {
-                            this->mFlags |= 0x80;
+                            this->mFlags |= ACTOR_FLAG_GRABBABLE;
                             if (player->TryGrab(*this) != 0) {
                                 this->mHeldActor = player;
                                 this->mHorzSpeed = 0;

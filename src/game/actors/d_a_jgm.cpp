@@ -310,7 +310,7 @@ s32 daJgm_c::UpdateYoshiMouthState()
 
 s32 daJgm_c::EnterSpitState()
 {
-    mFlags &= ~0x80000;
+    mFlags &= ~ACTOR_FLAG_SPAT_OUT;
 
     mHorzSpeed = mEatingPlayer->mHorzSpeed + FX32_CONST(10);
     mPrevAngle.y = mEatingPlayer->mAngle.y;
