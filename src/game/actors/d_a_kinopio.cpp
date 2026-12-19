@@ -169,8 +169,8 @@ void daKinopio_c::St_Talk_Main()
         if (ApproachLinear(mAngle.y, angleToPlayer, 0x800) == 0)
             return;
         if (gCurrentSublevel == SUBLEVEL_PLAYROOM) {
-            if ((gSaveBlock.file.flags1 & 0x40000000) == 0)
-                gSaveBlock.file.flags1 |= 0x40000000;
+            if ((gSaveBlock.file.flags1 & FILE_FLAGS1_PLAYROOM_TOAD_TALK_DONE) == 0)
+                gSaveBlock.file.flags1 |= FILE_FLAGS1_PLAYROOM_TOAD_TALK_DONE;
         }
         if (Sound::PlaySub(NCS_BGM_KINOPIO, 20, 127, FX32_CONST(21.4), 1) == 0)
             return;

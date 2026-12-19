@@ -124,7 +124,7 @@ void daObjFallBlock_c::PollLinkedStar() {
         MarkForDestruction();
         return;
     }
-    if (static_cast<daStar_c *>(a)->mState == 4)
+    if (static_cast<daStar_c *>(a)->mState == daStar_c::STATE_IDLE)
         mSuppressed = 0;
 }
 

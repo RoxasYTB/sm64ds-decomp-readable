@@ -1085,7 +1085,7 @@ int daMip_c::Behavior()
         mIsDisabled = 0;
     }
 
-    if (mRabbitId == 7 && !(gSaveBlock.file.flags1 & 0x40))
+    if (mRabbitId == 7 && !(gSaveBlock.file.flags1 & FILE_FLAGS1_RABBIT_7_KEY_TAKEN))
         gCastleKeyRabbit = this;
 
     if (mIsGlowing != 0) {
@@ -1256,7 +1256,7 @@ int daMip_c::InitResources()
 
     rabbitId = mRabbitId;
     if (rabbitId != 7) {
-        if (!(gSaveBlock.file.flags1 & 0x40000000))
+        if (!(gSaveBlock.file.flags1 & FILE_FLAGS1_PLAYROOM_TOAD_TALK_DONE))
             return 0;
     }
 
@@ -1286,7 +1286,7 @@ int daMip_c::InitResources()
     mScale.y = mScale.z;
 
     if (mRabbitId == 7) {
-        if (gSaveBlock.file.flags1 & 0x40)
+        if (gSaveBlock.file.flags1 & FILE_FLAGS1_RABBIT_7_KEY_TAKEN)
             return 0;
         mIsDisabled = 1;
     } else {

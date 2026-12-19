@@ -175,7 +175,7 @@ int daObj_Mip_Key_c::StateCarriedEnter() {
             mPlayer->SetNoControlState(PLAYER_NOCTRL_COLLECT, 0x189, 1);
             mTalkState = TALK_STEP_START_JINGLE;
         } else {
-            gSaveBlock.file.flags1 |= 0x40;
+            gSaveBlock.file.flags1 |= FILE_FLAGS1_RABBIT_7_KEY_TAKEN;
             mPlayer->SetNoControlState(PLAYER_NOCTRL_COLLECT, 0x18c, 1);
             mTalkState = TALK_STEP_JINGLE_AND_CHOICE;
         }

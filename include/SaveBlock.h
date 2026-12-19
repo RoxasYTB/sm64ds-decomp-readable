@@ -86,6 +86,11 @@ enum FileSaveFlags2 {
 #define FILE_FLAGS2_LAKITU_TALK_DONE          0x20000   /* daC_Jugem_c::StateTalkInit; wakes daMip_c */
 #define FILE_FLAGS2_BASEMENT_WATER_DRAINED    0x80000   /* daObjC0_Switch_c, the basement switch pillar */
 
+/* FileSaveData::flags1 bits, named by their writer. */
+#define FILE_FLAGS1_RABBIT_7_KEY_TAKEN        0x40         /* daObj_Mip_Key_c: the castle key of rabbit 7 */
+#define FILE_FLAGS1_PLAYROOM_TOAD_TALK_DONE   0x40000000   /* daKinopio_c; daMip_c's rabbits wait for it */
+#define FILE_FLAGS1_QUESTION_SWITCH_PRESSED   0x80000000   /* daObjHatenaSwitch_c; daObjC1Hikari_c reads it */
+
 #ifdef __cplusplus
 /* The minigame block: 0x2e4 bytes at block + 0x44, saved to cart slot 3. */
 struct MinigameSaveData {
