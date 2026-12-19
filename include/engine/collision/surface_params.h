@@ -3,7 +3,7 @@
 
 #include "base_types.h"
 
-struct CLPS {
+struct SurfaceParams {
     u32 w0;
     u32 w1;
 
@@ -67,97 +67,97 @@ struct CLPS {
 #define CLPS_DEFAULT_W0 0xfc0
 #define CLPS_DEFAULT_W1 CLPS_NO_PATH
 
-typedef char CLPSSizeMustBe0x8[sizeof(struct CLPS) == 0x8 ? 1 : -1];
+typedef char CLPSSizeMustBe0x8[sizeof(struct SurfaceParams) == 0x8 ? 1 : -1];
 
 typedef struct CLPSBlock {
     u32 tag;
     u16 stride;
     u16 count;
-    struct CLPS entries[3];
+    struct SurfaceParams entries[3];
 } CLPSBlock;
 
 typedef struct CLPSBlock64 {
     u32 tag;
     u16 stride;
     u16 count;
-    struct CLPS entries[7];
+    struct SurfaceParams entries[7];
 } CLPSBlock64;
 
 typedef struct CLPSBlock96 {
     u32 tag;
     u16 stride;
     u16 count;
-    struct CLPS entries[11];
+    struct SurfaceParams entries[11];
 } CLPSBlock96;
 
 typedef struct CLPSBlock128 {
     u32 tag;
     u16 stride;
     u16 count;
-    struct CLPS entries[15];
+    struct SurfaceParams entries[15];
 } CLPSBlock128;
 
 typedef struct CLPSBlock160 {
     u32 tag;
     u16 stride;
     u16 count;
-    struct CLPS entries[19];
+    struct SurfaceParams entries[19];
 } CLPSBlock160;
 
 typedef struct CLPSBlock192 {
     u32 tag;
     u16 stride;
     u16 count;
-    struct CLPS entries[23];
+    struct SurfaceParams entries[23];
 } CLPSBlock192;
 
 typedef struct CLPSBlock224 {
     u32 tag;
     u16 stride;
     u16 count;
-    struct CLPS entries[27];
+    struct SurfaceParams entries[27];
 } CLPSBlock224;
 
 typedef struct CLPSBlock256 {
     u32 tag;
     u16 stride;
     u16 count;
-    struct CLPS entries[31];
+    struct SurfaceParams entries[31];
 } CLPSBlock256;
 
 typedef struct CLPSBlock288 {
     u32 tag;
     u16 stride;
     u16 count;
-    struct CLPS entries[35];
+    struct SurfaceParams entries[35];
 } CLPSBlock288;
 
 typedef struct CLPSBlock320 {
     u32 tag;
     u16 stride;
     u16 count;
-    struct CLPS entries[39];
+    struct SurfaceParams entries[39];
 } CLPSBlock320;
 
 typedef struct CLPSBlock448 {
     u32 tag;
     u16 stride;
     u16 count;
-    struct CLPS entries[55];
+    struct SurfaceParams entries[55];
 } CLPSBlock448;
 
 typedef struct CLPSBlock800 {
     u32 tag;
     u16 stride;
     u16 count;
-    struct CLPS entries[99];
+    struct SurfaceParams entries[99];
 } CLPSBlock800;
 
 typedef struct CLPSBlock1376 {
     u32 tag;
     u16 stride;
     u16 count;
-    struct CLPS entries[171];
+    struct SurfaceParams entries[171];
 } CLPSBlock1376;
 
 typedef char CLPSBlockSizeMustBe0x20[sizeof(CLPSBlock) == 0x20 ? 1 : -1];

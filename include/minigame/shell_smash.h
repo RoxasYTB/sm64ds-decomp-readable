@@ -109,7 +109,7 @@ struct dScMgCurling2_c : dScMgBase_c {
     void resolve_stone_collision(int);
 
     void begin_round();
-    void Play();
+    void run_throw();
     void next_throw();
     void end_round();
     void idle();

@@ -57,7 +57,7 @@ void dBgW::set_actor(dActor_c* actor)
 }
 
 bool dBgCh::should_pass_through_impl(
-        void* unused, const CLPS& surface_properties, const dBgCh& query, bool check_type14
+        void* unused, const SurfaceParams& surface_properties, const dBgCh& query, bool check_type14
 )
 {
     int* clps_words = (int*)&surface_properties;

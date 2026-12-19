@@ -85,7 +85,7 @@ struct dScMg3DEsp_c : dScMgSingle3DBase_c {
     s32 render();
 
     void state_waiting();
-    void Play();
+    void run_round();
     void results();
 
     void deal();

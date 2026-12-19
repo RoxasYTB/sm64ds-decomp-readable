@@ -1303,7 +1303,7 @@ void dScMgCurling2_c::next_throw()
     next_stone();
 }
 
-void dScMgCurling2_c::Play()
+void dScMgCurling2_c::run_throw()
 {
     if (m_state_timer != 0) {
         m_state_timer--;
@@ -1571,7 +1571,7 @@ void* d_sc_mg_curling2_c_class_init()
 BaseSpawnInfo<void> g_profile_mg_curling_j = { d_sc_mg_curling2_c_class_init, 375, 375 };
 
 PMF0 s_curling2_behavior_table[5] = {
-    &dScMgCurling2_c::begin_round, &dScMgCurling2_c::Play, &dScMgCurling2_c::next_throw,
+    &dScMgCurling2_c::begin_round, &dScMgCurling2_c::run_throw, &dScMgCurling2_c::next_throw,
     &dScMgCurling2_c::end_round,   &dScMgCurling2_c::idle,
 };
 PMF1 s_curling2_stone_table[4] = {

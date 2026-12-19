@@ -11,7 +11,7 @@
 #include "engine/math/calc.h"
 
 extern "C" {
-extern CLPS g_default_clps;
+extern SurfaceParams g_default_clps;
 }
 int d_bg_s_chk_poly_safe(dBgPi* hit);
 
@@ -570,7 +570,7 @@ dBgPc::dBgPc()
 dBgPc::~dBgPc()
 { }
 
-void surface_info_set(SurfaceProps* info, CLPS clps, FxVec3* normal)
+void surface_info_set(SurfaceProps* info, SurfaceParams clps, FxVec3* normal)
 {
     info->clps.w0 = clps.w0;
     info->clps.w1 = clps.w1;
@@ -579,18 +579,18 @@ void surface_info_set(SurfaceProps* info, CLPS clps, FxVec3* normal)
     info->normal.z = normal->z;
 }
 
-void CLPS::set_default()
+void SurfaceParams::set_default()
 {
     w0 = CLPS_DEFAULT_W0;
     w1 = CLPS_DEFAULT_W1;
 }
 
-int CLPS::get_path_id() const
+int SurfaceParams::get_path_id() const
 {
     return w1 & CLPS_PATH_MASK;
 }
 
-int CLPS::get_sound_type() const
+int SurfaceParams::get_sound_type() const
 {
     return w0 & CLPS_SOUND_TYPE_MASK;
 }
@@ -600,27 +600,27 @@ int surface_info_test_flag0_x20(int* p)
     return p[0] & CLPS_WATER;
 }
 
-int CLPS::get_view_id() const
+int SurfaceParams::get_view_id() const
 {
     return (w0 >> CLPS_VIEW_SHIFT) & CLPS_VIEW_MASK;
 }
 
-int CLPS::get_floor_class() const
+int SurfaceParams::get_floor_class() const
 {
     return (w0 >> CLPS_FLOOR_CLASS_SHIFT) & CLPS_FLOOR_CLASS_MASK;
 }
 
-int CLPS::get_camera_behavior() const
+int SurfaceParams::get_camera_behavior() const
 {
     return (w0 >> CLPS_CAMERA_BEHAVIOR_SHIFT) & CLPS_CAMERA_BEHAVIOR_MASK;
 }
 
-int CLPS::get_surface_type() const
+int SurfaceParams::get_surface_type() const
 {
     return (w0 >> CLPS_SURFACE_TYPE_SHIFT) & CLPS_SURFACE_TYPE_MASK;
 }
 
-int CLPS::is_camera_pass_through() const
+int SurfaceParams::is_camera_pass_through() const
 {
     return w0 & CLPS_CAMERA_PASS_THROUGH;
 }
@@ -630,7 +630,7 @@ extern "C" int clps_is_toxic(int* p)
     return p[0] & CLPS_TOXIC;
 }
 
-int CLPS::is_camera_only() const
+int SurfaceParams::is_camera_only() const
 {
     return w0 & CLPS_CAMERA_ONLY;
 }

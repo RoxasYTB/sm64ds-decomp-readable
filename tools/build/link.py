@@ -12,13 +12,13 @@ import re
 import subprocess
 import sys
 
-sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parents[1] / "modbuild"))
 import layout  # noqa: E402
 
 REPO = layout.REPO
-BUILD = REPO / "build"
-DSD = REPO / "tools" / "bin" / "dsd.exe"
+BUILD = layout.REPO / "build"
+DSD = REPO / "tools/bin/dsd.exe"
 LINKER = REPO / "tools" / "mwccarm" / "1.2" / "sp2p3" / "mwldarm.exe"
 LAUNCH = REPO / "tools" / "readable" / "wine-launch.sh"
 CONFIG_YAML = BUILD / "dsd" / "config.yaml"

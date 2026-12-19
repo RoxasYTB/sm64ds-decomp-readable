@@ -1213,7 +1213,7 @@ void dScMg3DEsp_c::results()
     }
 }
 
-void dScMg3DEsp_c::Play()
+void dScMg3DEsp_c::run_round()
 {
     (this->*s3_d_esp_phase_table[m_phase])();
     update_flash();
@@ -1402,7 +1402,7 @@ TexPatternFileRef g_esp_card_tex_seq_file(ASSET_ESP_CARD_BTP);
 
 d_sc_mg3_d_esp_c_state s3_d_esp_round_table[3] = {
     &dScMg3DEsp_c::state_waiting,
-    &dScMg3DEsp_c::Play,
+    &dScMg3DEsp_c::run_round,
     &dScMg3DEsp_c::results,
 };
 d_sc_mg3_d_esp_c_state s3_d_esp_phase_table[4] = {

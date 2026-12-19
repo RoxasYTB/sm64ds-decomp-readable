@@ -5,7 +5,7 @@
 #include "engine/collision/surface_params.h"
 
 struct SurfaceProps {
-    struct CLPS clps;
+    struct SurfaceParams clps;
     struct FxVec3 normal;
 
     void copy_normal_to(struct FxVec3& out) const;

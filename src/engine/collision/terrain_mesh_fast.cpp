@@ -25,7 +25,7 @@
 extern "C" { }
 s16 d_bg_w_kc_get_tri_index(dBgW_Kc* self, KCLTri* tri);
 void clps_get_entry(void* block, int idx, void** out);
-void surface_info_set(SurfaceProps* info, CLPS clps, FxVec3* normal);
+void surface_info_set(SurfaceProps* info, SurfaceParams clps, FxVec3* normal);
 
 #ifdef SM64DS_MOD_OPT
 static inline bool kc_is_near_zero_divisor(int value)
@@ -137,7 +137,7 @@ extern dBgPc g_kc_scratch_pc;
 
 void dBgW_Kc::get_surface_info(s16 tri_id, SurfaceProps& res)
 {
-    CLPS* entry;
+    SurfaceParams* entry;
     FxVec3 normal;
     KCLTri* tri = &kcl_file->tris[tri_id];
 

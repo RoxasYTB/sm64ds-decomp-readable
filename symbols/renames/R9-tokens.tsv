@@ -790,3 +790,4 @@ token	rom_src	rom_source
 token	sig	significand
 token	text	digits_text
 token	GX	Gfx
+token	CLPS	SurfaceParams
