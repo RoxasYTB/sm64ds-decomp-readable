@@ -28,6 +28,49 @@
 #include "sound_data.h"
 #include "player_talk_ids.h"
 
+/* daMky_c::mSubState in St_PushCage_Main. */
+#define PUSH_STEP_FOLLOW_PATH 0
+#define PUSH_STEP_TURN_TO_PLAYER 1
+#define PUSH_STEP_TALK 2
+#define PUSH_STEP_WAIT_TALK_END 3
+#define PUSH_STEP_TURN_TO_CAGE 4
+#define PUSH_STEP_JUMP 5
+#define PUSH_STEP_LAND 6
+#define PUSH_STEP_PUSH 7
+#define PUSH_STEP_WAIT_JINGLE 8
+#define PUSH_STEP_JUMP_OFF 9
+#define PUSH_STEP_WAIT_BASKET_GONE 10
+
+/* daMky_c::mSubState in St_KeepAway_Main. */
+#define KEEP_STEP_FLEE 0
+#define KEEP_STEP_APPROACH 1
+#define KEEP_STEP_STAND 2
+
+/* daMky_c::mSubState in St_ThiefEaten_Main. */
+#define THIEF_EATEN_STEP_WAIT_IN_MOUTH 0
+#define THIEF_EATEN_STEP_MESSAGE 1
+#define THIEF_EATEN_STEP_WAIT_TALK_END 2
+#define THIEF_EATEN_STEP_WAIT_SPAT 3
+
+/* daMky_c::mSubState in St_StarEaten_Main. */
+#define STAR_EATEN_STEP_WAIT_IN_MOUTH 0
+#define STAR_EATEN_STEP_ASK 1
+#define STAR_EATEN_STEP_WAIT_ANSWER 2
+#define STAR_EATEN_STEP_WAIT_ASK_AGAIN 3
+
+/* daMky_c::mSubState in St_StarGrabbed_Main. */
+#define STAR_GRAB_STEP_ASK 0
+#define STAR_GRAB_STEP_WAIT_ANSWER 1
+#define STAR_GRAB_STEP_WAIT_ASK_AGAIN 2
+
+/* daMky_c::mSubState in St_ThiefGrabbed_Main. */
+#define THIEF_GRAB_STEP_TAKE_CAP 0
+#define THIEF_GRAB_STEP_MESSAGE 1
+#define THIEF_GRAB_STEP_WAIT_TALK_END 2
+#define THIEF_GRAB_STEP_RELEASED 3
+#define THIEF_GRAB_STEP_TOGGLE_CAP 4
+#define THIEF_GRAB_STEP_WAIT_LET_GO 5
+
 /* sMkyStates indices: the state ChangeState takes. */
 #define STATE_FOLLOW 0
 #define STATE_KEEP_AWAY 1
@@ -474,7 +517,7 @@ int daMky_c::St_PushCage_Main() {
     v.z = 0x501;
 
     switch (this->mSubState) {
-    case 0:
+    case PUSH_STEP_FOLLOW_PATH:
         if (FollowPath() != 0) {
             this->mAnmModel.SetAnim((BCA_File *)gMonkeyWait2AnimationFile.filePtr, 0, 0x1000, 0);
             this->mAnmModel.speed = 0x1000;
@@ -483,7 +526,7 @@ int daMky_c::St_PushCage_Main() {
         }
         PlayRunFootstepSound();
         break;
-    case 1:
+    case PUSH_STEP_TURN_TO_PLAYER:
         ApproachLinear(this->mAngle.y, Vec3_HorzAngle(&this->mPos, &player->mPos), 0x300);
         if (Vec3_Dist(&this->mPos, &player->mPos) < 0x96000) {
             if (player->StartTalk(*this, 1) != 0) {
@@ -494,7 +537,7 @@ int daMky_c::St_PushCage_Main() {
         }
         PlayIdleSounds();
         break;
-    case 2: {
+    case PUSH_STEP_TALK: {
         Vector3 sp = this->mPos;
         sp.y += 0x50000;
         if (player->ShowMessage(*this, 0xbd, &sp, 1, 0) != 0) {
@@ -505,14 +548,14 @@ int daMky_c::St_PushCage_Main() {
         }
         break;
     }
-    case 3:
+    case PUSH_STEP_WAIT_TALK_END:
         if (player->GetTalkState() == PLAYER_TALK_HELD) {
             player->HasFinishedTalking();
             this->mAnmModel.SetAnim((BCA_File *)gMonkeyRunAnimationFile.filePtr, 0, 0x1000, 0);
             this->mSubState++;
         }
         break;
-    case 4:
+    case PUSH_STEP_TURN_TO_CAGE:
         if (ApproachLinear(this->mAngle.y, -0x1fb2, 0x400) != 0) {
             this->mAnmModel.SetAnim((BCA_File *)gMonkeyJumpStAnimationFile.filePtr, ANIM_PLAY_ONCE,
                                     0x1000, 0);
@@ -523,7 +566,7 @@ int daMky_c::St_PushCage_Main() {
             this->mSubState++;
         }
         break;
-    case 5:
+    case PUSH_STEP_JUMP:
         if (this->mWithMeshClsn.JustHitGround() != 0) {
             this->mAnmModel.SetAnim((BCA_File *)gMonkeyJumpEdAnimationFile.filePtr, ANIM_PLAY_ONCE,
                                     0x1000, 0);
@@ -531,7 +574,7 @@ int daMky_c::St_PushCage_Main() {
             this->mSubState++;
         }
         break;
-    case 6:
+    case PUSH_STEP_LAND:
         if (this->mAnmModel.Finished() != 0) {
             this->mAnmModel.SetAnim((BCA_File *)gMonkeyWait2AnimationFile.filePtr, 0, 0x1000, 0);
             this->mAnmModel.speed = 0x1000;
@@ -541,7 +584,7 @@ int daMky_c::St_PushCage_Main() {
             this->mSubState++;
         }
         /* fallthrough */
-    case 7: {
+    case PUSH_STEP_PUSH: {
         this->mCagePushProgress += 0x400;
         if (this->mCagePushProgress > 0x17ffd) {
             {
@@ -550,20 +593,20 @@ int daMky_c::St_PushCage_Main() {
         }
     }
         /* fallthrough */
-    case 8:
+    case PUSH_STEP_WAIT_JINGLE:
         if (DecIfAbove0_Byte(&this->mActionTimer) == 0) {
             Sound::PlaySub(NCS_BGM_NAZO, 0x7f, 0, 0x15666, 0);
             this->mSubState++;
         }
         break;
-    case 9:
+    case PUSH_STEP_JUMP_OFF:
         this->mAnmModel.SetAnim((BCA_File *)gMonkeyJumpStAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000,
                                 0);
         cage->mVertAccel = -0x2000;
         cage->mTerminalVelocity = -0x3c000;
         this->mSubState++;
         break;
-    case 10:
+    case PUSH_STEP_WAIT_BASKET_GONE:
         if (dActor_c::FindWithActorID(ACTOR_HM_BASKET, 0) == 0) {
             MarkForDestruction();
         }
@@ -583,7 +626,7 @@ int daMky_c::EnterState8() {
     this->mAnmModel.speed = 0x1000;
     this->mPathPtr.FromID(this->param1 & 0xff);
     mPathNode = 1;
-    mSubState = 0;
+    mSubState = PUSH_STEP_FOLLOW_PATH;
     this->mHorzSpeed = 0x6000;
     mState = STATE_PUSH_CAGE;
     return 1;
@@ -685,13 +728,13 @@ int daMky_c::St_StarEaten_Main() {
         mPos = mPlayer->mPos;
 
     if (IsFlagSet(this, 0x80000)) {
-        this->mPrevState = 1;
+        this->mPrevState = STATE_KEEP_AWAY;
         ChangeState(STATE_LEAVE_MOUTH);
         return 1;
     }
 
     switch (this->mSubState) {
-    case 0: {
+    case STAR_EATEN_STEP_WAIT_IN_MOUTH: {
         if (IsInYoshiMouth(this)) {
             mPos = mPlayer->mPos;
             mSubState++;
@@ -702,7 +745,7 @@ int daMky_c::St_StarEaten_Main() {
         }
         break;
     }
-    case 1:
+    case STAR_EATEN_STEP_ASK:
         if (Vec3_Dist(&this->mPerchPos, &this->mPos) < 0x514000 &&
             this->mPos.y > this->mPerchPos.y - 0x12c000) {
             if (this->mPlayer->ShowMessage(*this, 0xc1, 0, 0, 0) != 0) {
@@ -713,21 +756,21 @@ int daMky_c::St_StarEaten_Main() {
         mPos = mPlayer->mPos;
         mActionTimer = 60;
         break;
-    case 2:
+    case STAR_EATEN_STEP_WAIT_ANSWER:
         if (this->mPlayer->GetTalkState() == PLAYER_TALK_NONE) {
             u8 g = gMsgChoiceResult;
             if (g == 1) {
                 this->mPlayer->DropActor();
-                this->mPrevState = 8;
+                this->mPrevState = STATE_PUSH_CAGE;
                 ChangeState(STATE_LEAVE_MOUTH);
             } else if (g == 2) {
                 this->mSubState++;
             }
         }
         break;
-    case 3:
+    case STAR_EATEN_STEP_WAIT_ASK_AGAIN:
         if (DecIfAbove0_Byte(&this->mActionTimer) == 0) {
-            this->mSubState = 1;
+            this->mSubState = STAR_EATEN_STEP_ASK;
         }
         break;
     }
@@ -737,10 +780,10 @@ int daMky_c::EnterState6()
 {
     this->mFlags &= ~0x80000;
     if (Vec3_Dist(&this->mPerchPos, &this->mPos) < 0x514000 && mPos.y > mPerchPos.y - 0x12c000) {
-        mSubState = 0;
+        mSubState = STAR_EATEN_STEP_WAIT_IN_MOUTH;
         this->SpawnSoundObj(1);
     } else {
-        mSubState = 3;
+        mSubState = STAR_EATEN_STEP_WAIT_ASK_AGAIN;
     }
     mHorzSpeed = 0;
     mActionTimer = 60;
@@ -762,7 +805,7 @@ int daMky_c::St_ThiefEaten_Main() {
     }
 
     switch (this->mSubState) {
-    case 0: {
+    case THIEF_EATEN_STEP_WAIT_IN_MOUTH: {
         if (IsInYoshiMouth(this)) {
             if (this->mHasSpawnedCap != 0) {
                 ::dActor_c *a = ::dActor_c::FindWithID(this->mCapUniqueID);
@@ -777,7 +820,7 @@ int daMky_c::St_ThiefEaten_Main() {
         }
         break;
     }
-    case 1: {
+    case THIEF_EATEN_STEP_MESSAGE: {
         s16 msg = (this->mHasSpawnedCap != 0) ? 0xc2 : 0xc3;
         if (this->mPlayer->ShowMessage(*this, msg, 0, 0, 0) != 0) {
             PlayBank3SoundAt(NCS_SE_SCT_UKY_VOICE0, &this->mCamSpacePos);
@@ -787,13 +830,13 @@ int daMky_c::St_ThiefEaten_Main() {
             ChangeState(STATE_LEAVE_MOUTH);
         break;
     }
-    case 2:
+    case THIEF_EATEN_STEP_WAIT_TALK_END:
         if (this->mPlayer->GetTalkState() == PLAYER_TALK_NONE) {
             this->mPlayer->DropActor();
             this->mSubState++;
         }
         break;
-    case 3: {
+    case THIEF_EATEN_STEP_WAIT_SPAT: {
         if (IsFlagSet(this, 0x80000)) {
             if (this->mHasSpawnedCap != 0) {
                 Spawn(ACTOR_OBJ_MARIO_CAP, (this->mCapPlayerNo << 8) | 5, this->mPlayer->mPos, 0, this->mAreaId,
@@ -801,7 +844,7 @@ int daMky_c::St_ThiefEaten_Main() {
                 ((fBase_c *)::dActor_c::FindWithID(this->mCapUniqueID))->MarkForDestruction();
                 this->mCapUniqueID = 0;
                 this->mHasSpawnedCap = 0;
-                this->mPrevState = 0xa;
+                this->mPrevState = STATE_FLEE;
             }
             ChangeState(STATE_LEAVE_MOUTH);
         }
@@ -813,7 +856,7 @@ int daMky_c::St_ThiefEaten_Main() {
 }
 int daMky_c::EnterState5() {
     this->mFlags &= ~0x80000;
-    mSubState = 0;
+    mSubState = THIEF_EATEN_STEP_WAIT_IN_MOUTH;
     this->mHorzSpeed = 0;
     this->mdCcAc_c.Clear();
     this->mWithMeshClsn.ClearGroundFlag();
@@ -855,7 +898,7 @@ int daMky_c::St_StarGrabbed_Main() {
     }
 
     switch (this->mSubState) {
-    case 0:
+    case STAR_GRAB_STEP_ASK:
         if (Vec3_Dist(&this->mPerchPos, &this->mPos) < 0x514000 &&
             this->mPos.y > this->mPerchPos.y - 0x12c000) {
             if (this->mPlayer->StartTalk(*this, 1) != 0) {
@@ -888,7 +931,7 @@ int daMky_c::St_StarGrabbed_Main() {
         }
         this->mActionTimer = 60;
         break;
-    case 1:
+    case STAR_GRAB_STEP_WAIT_ANSWER:
         if (this->mPlayer->GetTalkState() == PLAYER_TALK_NONE) {
             unsigned char g = gMsgChoiceResult;
             if (g == 1) {
@@ -899,9 +942,9 @@ int daMky_c::St_StarGrabbed_Main() {
             }
         }
         break;
-    case 2:
+    case STAR_GRAB_STEP_WAIT_ASK_AGAIN:
         if (DecIfAbove0_Byte(&this->mActionTimer) == 0)
-            this->mSubState = 0;
+            this->mSubState = STAR_GRAB_STEP_ASK;
         break;
     }
 
@@ -914,10 +957,10 @@ int daMky_c::EnterState4(){
     this->mAnmModel.speed = 0x1000;
     if (Vec3_Dist(&this->mPerchPos, &this->mPos) < 0x514000 &&
         this->mPos.y > mPerchPos.y - 0x12c000) {
-        mSubState = 0;
+        mSubState = STAR_GRAB_STEP_ASK;
         this->SpawnSoundObj(1);
     } else {
-        mSubState = 2;
+        mSubState = STAR_GRAB_STEP_WAIT_ASK_AGAIN;
     }
     mActionTimer = 60;
     mState = STATE_STAR_GRABBED;
@@ -945,7 +988,7 @@ int daMky_c::St_ThiefGrabbed_Main() {
     this->mPrevAngle.y = this->mAngle.y;
 
     switch (this->mSubState) {
-    case 0:
+    case THIEF_GRAB_STEP_TAKE_CAP:
         if (this->mHasSpawnedCap != 0) {
             {
                 daPly_c *p = this->mPlayer;
@@ -973,7 +1016,7 @@ int daMky_c::St_ThiefGrabbed_Main() {
         }
         this->mSubState++;
         /* fall through */
-    case 1: {
+    case THIEF_GRAB_STEP_MESSAGE: {
         s16 ang;
         Vector3 camPos;
         Vector3 msgPos;
@@ -1009,7 +1052,7 @@ int daMky_c::St_ThiefGrabbed_Main() {
         }
         break;
     }
-    case 2:
+    case THIEF_GRAB_STEP_WAIT_TALK_END:
         if (this->mPlayer->GetTalkState() == PLAYER_TALK_NONE) {
             if (this->mHasSpawnedCap != 0) {
                 this->mFlags &= ~0x200u;
@@ -1021,14 +1064,14 @@ int daMky_c::St_ThiefGrabbed_Main() {
             this->mSubState++;
         }
         break;
-    case 3: {
+    case THIEF_GRAB_STEP_RELEASED: {
         if (!IsFlagSet(this, 0x100)) {
             if (this->mHasSpawnedCap != 0) {
                 if (this->mPlayerWasOwnCharacter == 0) {
                     daPly_c *p = this->mPlayer;
                     p->SetNewHatCharacter(p->mCharacter, 0, 0);
                 }
-                this->mPrevState = 1;
+                this->mPrevState = STATE_KEEP_AWAY;
                 ChangeState(STATE_JUMP);
             } else {
                 dActor_c *act = dActor_c::FindWithID(this->mCapUniqueID);
@@ -1046,18 +1089,18 @@ int daMky_c::St_ThiefGrabbed_Main() {
         }
         break;
     }
-    case 4: {
+    case THIEF_GRAB_STEP_TOGGLE_CAP: {
         daPly_c *p = this->mPlayer;
         if (p->mIsMetal == 0 &&
             p->mIsVanish == 0 &&
             p->mHasWings == 0) {
-            this->mSubState = 0;
+            this->mSubState = THIEF_GRAB_STEP_TAKE_CAP;
             this->mHasSpawnedCap ^= 1;
             break;
         }
         /* fall through */
     }
-    case 5:
+    case THIEF_GRAB_STEP_WAIT_LET_GO:
         if (!IsFlagSet(this, 0x100) || IsFlagSet(this, 0x2000)) {
             ChangeState(STATE_FLEE);
             this->mPlayer = 0;
@@ -1076,15 +1119,15 @@ int daMky_c::EnterState3()
     this->mAnmModel.SetAnim((BCA_File *)gMonkeyHoldAnimationFile.filePtr, 0, 0x1000, 0);
     this->mAnmModel.speed = 0x1000;
     if (mHasSpawnedCap == 0 && SaveData::HasPlayerLostCap()) {
-        mSubState = 5;
+        mSubState = THIEF_GRAB_STEP_WAIT_LET_GO;
     } else {
         daPly_c *p = this->mPlayer;
         if (p->mIsMetal != 0 ||
             p->mIsVanish != 0 ||
             p->mHasWings != 0) {
-            mSubState = 4;
+            mSubState = THIEF_GRAB_STEP_TOGGLE_CAP;
         } else {
-            mSubState = 0;
+            mSubState = THIEF_GRAB_STEP_TAKE_CAP;
             this->mHasSpawnedCap ^= 1;
         }
     }
@@ -1160,31 +1203,31 @@ int daMky_c::St_KeepAway_Main() {
 
     if ((IsUkikiStar(this) && Vec3_Dist(&this->mPerchPos, &p->mPos) > 0x514000) ||
         p->mPos.y < this->mPerchPos.y - 0x12c000) {
-        this->mSubState = 2;
+        this->mSubState = KEEP_STEP_STAND;
     }
 
     switch (this->mSubState) {
-    case 0:
+    case KEEP_STEP_FLEE:
         angle = Vec3_HorzAngle(&this->mPos, &p->mPos) + 0x8000;
         this->mHorzSpeed = 0x13000;
         if (dist >= 0x1f4000)
-            this->mSubState = 2;
+            this->mSubState = KEEP_STEP_STAND;
         break;
-    case 1:
+    case KEEP_STEP_APPROACH:
         angle = Vec3_HorzAngle(&this->mPos, &p->mPos);
         this->mHorzSpeed = 0xc000;
         if (dist < 0x190000)
-            this->mSubState = 0;
+            this->mSubState = KEEP_STEP_FLEE;
         else if (dist < 0x1f4000)
-            this->mSubState = 2;
+            this->mSubState = KEEP_STEP_STAND;
         break;
-    case 2:
+    case KEEP_STEP_STAND:
         angle = Vec3_HorzAngle(&this->mPos, &p->mPos);
         this->mHorzSpeed = 0;
         if (dist < 0x190000)
-            this->mSubState = 0;
+            this->mSubState = KEEP_STEP_FLEE;
         else if (dist >= 0x258000)
-            this->mSubState = 1;
+            this->mSubState = KEEP_STEP_APPROACH;
         break;
     }
 
@@ -1211,7 +1254,7 @@ int daMky_c::St_KeepAway_Main() {
 
     if (this->mState == STATE_KEEP_AWAY && onWall && dist < 0x12c000) {
         if (p->mHorzSpeed > 0x9000 || p->IsInAir() != 0) {
-            this->mPrevState = 1;
+            this->mPrevState = STATE_KEEP_AWAY;
             ChangeState(STATE_JUMP);
         }
     }
@@ -1223,7 +1266,7 @@ int daMky_c::St_KeepAway_Main() {
     return 1;
 }
 int daMky_c::EnterState1(){
-    mSubState = 0;
+    mSubState = KEEP_STEP_FLEE;
     mState = STATE_KEEP_AWAY;
     return 1;
 }
