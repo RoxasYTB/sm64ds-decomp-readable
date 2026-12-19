@@ -89,6 +89,8 @@
 #define DSMT_RESULT_VS           6
 #define DSMT_RESULT_MINIGAMES    7
 
+#define DSMT_MUSIC_DELAY_FRAMES 8
+
 extern "C" {
 extern FileSaveData *gDsmtSaveFiles;
 extern u8 gDsmtBootArgsFileUsed[];
@@ -219,14 +221,14 @@ u8 DSMT_MenuCallback(s32 command) {
             failed = 1;
         CopyFileSaveData(1, DSMT_GetFileBuffer(1), -1, &gSaveBlock.file);
     } else if (command == DSMT_CMD_TITLE_MUSIC) {
-        DSMT_SetPendingMusic(NCS_BGM_TITLE, 8);
+        DSMT_SetPendingMusic(NCS_BGM_TITLE, DSMT_MUSIC_DELAY_FRAMES);
     } else if (command == DSMT_CMD_SELECT_MUSIC) {
-        DSMT_SetPendingMusic(NCS_BGM_SELECT, 8);
+        DSMT_SetPendingMusic(NCS_BGM_SELECT, DSMT_MUSIC_DELAY_FRAMES);
     } else if (command == DSMT_CMD_READ_FILES) {
-        FileSaveData *files = new FileSaveData[3];
+        FileSaveData *files = new FileSaveData[NUM_SAVE_FILES];
         u32 saveSlot;
         DSMT_SetFileBuffers(files);
-        for (saveSlot = 0; (s32)saveSlot < 3; saveSlot++, files++) {
+        for (saveSlot = 0; (s32)saveSlot < NUM_SAVE_FILES; saveSlot++, files++) {
             if (SaveData::ReadFileData(saveSlot, files) == 0)
                 failed = 1;
             CopyFileSaveData(saveSlot, files, -1, &gSaveBlock.file);
@@ -237,15 +239,15 @@ u8 DSMT_MenuCallback(s32 command) {
             failed = 1;
     } else if (command == DSMT_CMD_ERASE_UNUSED_FILES) {
         s32 saveSlot;
-        for (saveSlot = 0; saveSlot < 3; saveSlot++) {
+        for (saveSlot = 0; saveSlot < NUM_SAVE_FILES; saveSlot++) {
             FileSaveData *fileBuffer = DSMT_GetFileBuffer(saveSlot);
-            if ((fileBuffer->flags1 & 1) == 0)
+            if ((fileBuffer->flags1 & FILE_FLAGS1_SAVED) == 0)
                 SaveData::EraseSaveFile(saveSlot, (char *)fileBuffer);
         }
     } else if (command == DSMT_CMD_SAVE_MINIGAMES) {
         SaveData::SaveMinigames(&gMinigameSave);
     } else if (command == DSMT_CMD_STOP_MUSIC) {
-        Sound::StopLoadedMusic_Layer1(60);
+        Sound::StopLoadedMusic_Layer1(MUSIC_FADE_FRAMES);
     }
     DSMT_UpdateBootArgs(gSaveBlock.activeFile);
     return failed;
@@ -308,7 +310,7 @@ s32 dScDSMT_c::Behavior() {
                                      Link_GetPlayerKeys(GetLocalPlayerId()));
     }
 
-    if ((unsigned int)(result - 3) <= 2) {
+    if ((unsigned int)(result - DSMT_RESULT_START_FILE_0) <= 2) {
         int saveSlot = 0;
         if (result == DSMT_RESULT_START_FILE_1) {
             saveSlot = 1;
@@ -364,7 +366,7 @@ void DSMT_UpdateBootArgs(u32 saveSlot) {
     }
 
     gDsmtBootArgs.backlightOn = gBacklightEnabled;
-    gDsmtBootArgsFileUsed[saveSlot] = (gSaveBlock.file.flags1 & 1) != 0;
+    gDsmtBootArgsFileUsed[saveSlot] = (gSaveBlock.file.flags1 & FILE_FLAGS1_SAVED) != 0;
 
     highestUnlockedPlusOne = 3;
     character = 2;
@@ -375,7 +377,7 @@ void DSMT_UpdateBootArgs(u32 saveSlot) {
         character--;
     } while (character >= 0);
     gDsmtBootArgsHighestUnlockedPlusOne[saveSlot] = highestUnlockedPlusOne;
-    for (course = 0; course < 0xf; course++) {
+    for (course = 0; course < SAVE_NUM_MAIN_COURSES; course++) {
         gDsmtBootArgs.firstStar[saveSlot][course] = IsStarCollected(course, 0) != 0;
         gDsmtBootArgs.otherStars[saveSlot][course] =
             CountStarsCollectedInLevelToDisplay(course) - gDsmtBootArgs.firstStar[saveSlot][course];

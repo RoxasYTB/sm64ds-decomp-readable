@@ -95,7 +95,7 @@ int SaveData::ReadFileData(u32 fileID, FileSaveData *dest) {
 }
 
 int SaveData::SaveFile(u32 fileID, FileSaveData *data) {
-    data->flags1 |= 1;
+    data->flags1 |= FILE_FLAGS1_SAVED;
     if (SaveData::SaveDataToCart((char *)data, FILE_SAVE_DATA_SIZE, fileID) == 0)
         return 1;
     return 0;

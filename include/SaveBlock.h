@@ -13,6 +13,9 @@
 #define FILE_SAVE_DATA_SIZE     0x44  /* sizeof(FileSaveData) */
 #define MINIGAME_SAVE_DATA_SIZE 0x2e4 /* sizeof(MinigameSaveData) */
 #define SAVE_SLOT_MINIGAMES     3     /* the cart slot after the three files */
+#define NUM_SAVE_FILES          3
+#define FILE_FLAGS1_SAVED       0x01  /* flags1 bit 0: SaveFile has written the file */
+#define SAVE_NUM_MAIN_COURSES   0xf
 #define SAVE_MAGIC_FILE         0x30303038 /* "8000" */
 #define SAVE_MAGIC_MINIGAMES    0x30303035 /* "5000" */
 #define SAVE_CHAR_YOSHI         3     /* mCharacter: a new file starts as Yoshi, who has no cap */
