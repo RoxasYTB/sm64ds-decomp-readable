@@ -43,6 +43,9 @@
 #include "sound_data.h"
 #include "Sublevel.h"
 
+/* Positions are shifted right by this to build a model or shadow matrix translation. */
+#define TGZ_POS_SHIFT 3
+
 /* Collider masks: hit flags this actor reacts to / tests for (see DCC_* in dCc_c.h). */
 #define TGZ_VULN_FLAGS (DCC_MEGA_CHARACTER | DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_EGG | DCC_YOSHI_TONGUE | DCC_FIRE)
 
@@ -313,7 +316,7 @@ void daTgz_c::HandlePlayerCollisionSpinning() {
  * back down by that height, and keep the result on the anim model's matrix. */
 void daTgz_c::UpdateTumbleMatrix() {
     int v[3];
-    Vec3_Asr(reinterpret_cast<Vector3 *>(v), &this->mPos, 3);
+    Vec3_Asr(reinterpret_cast<Vector3 *>(v), &this->mPos, TGZ_POS_SHIFT);
     Matrix4x3_FromTranslation(&gScratchMtx, v[0], v[1], v[2]);
     int aimHeight = this->OnAimedAtWithEgg();
     Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, 0, aimHeight >> 3, 0);

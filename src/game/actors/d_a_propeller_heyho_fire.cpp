@@ -31,6 +31,9 @@
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 
+/* Positions are shifted right by this to build a model or shadow matrix translation. */
+#define PROPELLER_HEYHO_FIRE_POS_SHIFT 3
+
 /* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_PLAYER 191
 
@@ -138,7 +141,7 @@ int daPropeller_Heyho_Fire_c::SetState(State *state) {
    X/Y/Z angles, built in the scratch matrix and copied out. */
 void daPropeller_Heyho_Fire_c::UpdateModelMatrix() {
     Vector3 v;
-    Vec3_Asr(&v, &mPos, 3);
+    Vec3_Asr(&v, &mPos, PROPELLER_HEYHO_FIRE_POS_SHIFT);
     Matrix4x3_FromTranslation(&gScratchMtx, v.x, v.y, v.z);
     Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);
     mModel.mat4x3 = gScratchMtx;

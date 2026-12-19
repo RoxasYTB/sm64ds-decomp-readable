@@ -25,6 +25,9 @@
 #include "nitro/fx/fx_trig.h"
 #include "sound_data.h"
 
+/* Positions are shifted right by this to build a model or shadow matrix translation. */
+#define PKN_POS_SHIFT 3
+
 /* Collider masks: hit flags this actor reacts to / tests for (see DCC_* in dCc_c.h). */
 #define PKN_VULN_FLAGS (DCC_GROUND_POUND | DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_EGG | DCC_FIRE)
 #define PKN_HIT_MASK (DCC_MEGA_CHARACTER | DCC_GROUND_POUND | DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_DIVE | DCC_EGG | DCC_EXPLOSION | 0x20800)
@@ -691,7 +694,7 @@ void daPkn_c::UpdatePose()
     int i;
     int scale;
 
-    Vec3_Asr(&pos, &mPos, 3);
+    Vec3_Asr(&pos, &mPos, PKN_POS_SHIFT);
     Matrix4x3_FromTranslation(&gScratchMtx, pos.x, pos.y, pos.z);
     saved = gScratchMtx;
     Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, mAngle.y);

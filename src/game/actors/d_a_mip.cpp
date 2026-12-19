@@ -53,6 +53,9 @@ enum daMip_c_AssetId {
 #include "Sublevel.h"
 #include "player_talk_ids.h"
 
+/* Positions are shifted right by this to build a model or shadow matrix translation. */
+#define MIP_POS_SHIFT 3
+
 /* Opacity (0..31) of the drop shadow. */
 #define MIP_SHADOW_ALPHA 15
 
@@ -897,7 +900,7 @@ void daMip_c::UpdateMatrixAndShadow()
 {
     Matrix4x3 result;
     Vector3 t;
-    Vec3_Asr(&t, &mPos, 3);
+    Vec3_Asr(&t, &mPos, MIP_POS_SHIFT);
     Matrix4x3_FromTranslation(&gScratchMtx, t.x, t.y, t.z);
     Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);
     mAnmModel.mat4x3 = gScratchMtx;

@@ -45,6 +45,9 @@
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
+/* Positions are shifted right by this to build a model or shadow matrix translation. */
+#define SNOWBALL_POS_SHIFT 3
+
 extern ModelFile gSnowBallModelFile;
 extern daSnowball_StateRec sSnowballState;
 
@@ -201,7 +204,7 @@ int daSnowball_c::SetState(daSnowball_StateRec *p) {
  * to mModel.mat4x3. */
 void daSnowball_c::UpdateModelMatrix() {
     Vector3 v;
-    Vec3_Asr(&v, &mPos, 3);
+    Vec3_Asr(&v, &mPos, SNOWBALL_POS_SHIFT);
     Matrix4x3_FromTranslation(&gScratchMtx, v.x, v.y, v.z);
     Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);
     mModel.mat4x3 = gScratchMtx;

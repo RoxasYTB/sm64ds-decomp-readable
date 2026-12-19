@@ -79,6 +79,9 @@ enum daObjTatefuda_c_AssetId {
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
+/* Positions are shifted right by this to build a model or shadow matrix translation. */
+#define OBJ_TATEFUDA_POS_SHIFT 3
+
 /* Opacity (0..31) of the drop shadow. */
 #define OBJ_TATEFUDA_SHADOW_ALPHA 15
 
@@ -981,7 +984,7 @@ void daObjTatefuda_c::AttachToHolder() {
  * Called by DROPPED's update, and by Behavior while the state is THROWN. */
 void daObjTatefuda_c::RebuildModelMatrix() {
     struct Vector3 v;
-    Vec3_Asr(&v, &mPos, 3);
+    Vec3_Asr(&v, &mPos, OBJ_TATEFUDA_POS_SHIFT);
     Matrix4x3_FromTranslation(&gScratchMtx, v.x, v.y, v.z);
     Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, 0, FX32_CONST(8.75), 0);
     Matrix4x3_ApplyInPlaceToRotationZXYExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);

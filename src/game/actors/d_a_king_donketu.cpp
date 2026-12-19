@@ -132,6 +132,9 @@ enum daKing_Donketu_c_AssetId {
 #include "sound_data.h"
 #include "player_talk_ids.h"
 
+/* Positions are shifted right by this to build a model or shadow matrix translation. */
+#define KING_DONKETU_POS_SHIFT 3
+
 /* Collider masks: hit flags this actor reacts to / tests for (see DCC_* in dCc_c.h). */
 #define KING_DONKETU_HIT_MASK (DCC_GROUND_POUND | DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_DIVE | 0x10000)
 #define KING_DONKETU_HIT_MASK_2 (DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_FIRE | 0x10000)
@@ -1567,7 +1570,7 @@ void daKing_Donketu_c::UpdateModelAndShadow() {
     int i;
     Vector3 *p;
 
-    Vec3_Asr(&v, &mPos, 3);
+    Vec3_Asr(&v, &mPos, KING_DONKETU_POS_SHIFT);
     Matrix4x3_FromTranslation(&gScratchMtx, v.x, v.y, v.z);
     Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);
 

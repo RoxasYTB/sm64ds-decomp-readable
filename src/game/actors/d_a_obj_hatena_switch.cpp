@@ -43,6 +43,9 @@ enum d_a_obj_hatena_switch_AssetId {
 #include "sound_data.h"
 #include "player_talk_ids.h"
 
+/* Positions are shifted right by this to build a model or shadow matrix translation. */
+#define OBJ_HATENA_SWITCH_POS_SHIFT 3
+
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_OFF_SCREEN 0x8
 
@@ -257,7 +260,7 @@ s32 daObjHatenaSwitch_c::CleanupResources() {
 
 void daObjHatenaSwitch_c::UpdateModelTransform() {
     Vector3 shifted;
-    Vec3_Asr(&shifted, &mPos, 3);
+    Vec3_Asr(&shifted, &mPos, OBJ_HATENA_SWITCH_POS_SHIFT);
     Matrix4x3_FromTranslation(&gScratchMtx, shifted.x, shifted.y, shifted.z);
     Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, mAngle.y);
     mAnmModel.mat4x3 = gScratchMtx;

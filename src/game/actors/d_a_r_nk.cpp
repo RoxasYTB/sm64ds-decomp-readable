@@ -42,6 +42,9 @@ enum daRNk_c_AssetId {
 #include "sound_data.h"
 #include "player_talk_ids.h"
 
+/* Positions are shifted right by this to build a model or shadow matrix translation. */
+#define R_NK_POS_SHIFT 3
+
 /* Opacity (0..31) of the drop shadow. */
 #define R_NK_SHADOW_ALPHA 15
 
@@ -298,7 +301,7 @@ int daRNk_c::Render()
    and give DropShadowRadHeight a radius and height of 160 units. */
 void daRNk_c::UpdateModelAndShadow() {
     struct Vector3 v;
-    Vec3_Asr(&v, &this->mPos, 3);
+    Vec3_Asr(&v, &this->mPos, R_NK_POS_SHIFT);
     Matrix4x3_FromTranslation(&gScratchMtx, v.x, v.y, v.z);
     Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, this->mAngle.y);
     this->mAnmModel.mat4x3 = gScratchMtx;

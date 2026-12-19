@@ -52,6 +52,9 @@ enum d_a_nknk_AssetId {
 #include "sound_data.h"
 #include "enemy_death_ids.h"
 
+/* Positions are shifted right by this to build a model or shadow matrix translation. */
+#define NKNK_POS_SHIFT 3
+
 /* Collider masks: hit flags this actor reacts to / tests for (see DCC_* in dCc_c.h). */
 #define NKNK_VULN_FLAGS (DCC_GROUND_POUND | DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_DIVE | DCC_EGG | DCC_EXPLOSION | DCC_YOSHI_TONGUE | DCC_FIRE | DCC_COLLECTABLE | DCC_ENEMY | DCC_PLAYER_INTERACT | 0x20800)
 
@@ -657,7 +660,7 @@ void daNknk_c::UpdateWalkNoShell() {
 
 void daNknk_c::UpdateModelMatrixAndShadow() {
     Vector3 v;
-    Vec3_Asr(&v, &mPos, 3);
+    Vec3_Asr(&v, &mPos, NKNK_POS_SHIFT);
     MtxStack::transS(v.x, v.y, v.z);
     MtxStack::YrotM(mAngle.y);
     mAnmModel.mat4x3 = gScratchMtx;

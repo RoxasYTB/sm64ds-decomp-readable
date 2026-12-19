@@ -97,6 +97,11 @@ enum daKpa_c_AssetId {
 #include "sound_data.h"
 #include "player_talk_ids.h"
 
+/* Positions are shifted right by this to build a model or shadow matrix translation. */
+#define KPA_POS_SHIFT 3
+/* mOpacity of a fully opaque actor. */
+#define KPA_OPACITY_FULL 0xff
+
 /* Opacity (0..31) of the drop shadow. */
 #define KPA_SHADOW_ALPHA 15
 
@@ -866,7 +871,7 @@ void daKpa_c::UpdateModelMatrix() {
         this->mAngle.x = GetPitchAlongHeading(&this->mGroundNormal, this->mAngle.y);
         this->mAngle.z = GetPitchAlongHeading(&this->mGroundNormal, (s16)(this->mAngle.y - 0x4000));
     }
-    Vec3_Asr(&v, &this->mPos, 3);
+    Vec3_Asr(&v, &this->mPos, KPA_POS_SHIFT);
     Matrix4x3_FromTranslation(&gScratchMtx, v.x, v.y, v.z);
     Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, this->mAngle.y);
     Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, this->mAngle.x);
@@ -906,7 +911,7 @@ void daKpa_c::UpdateModelMatrix() {
             pos.y = rc.clsnY;
         else
             pos.y = this->mPos.y;
-        Vec3_Asr(&v2, &pos, 3);
+        Vec3_Asr(&v2, &pos, KPA_POS_SHIFT);
         Matrix4x3_FromTranslation(&gScratchMtx, v2.x, v2.y, v2.z);
         this->mShadowMtx = gScratchMtx;
         DropShadowRadHeight(this->mShadowModel, this->mShadowMtx, FX32_CONST(320), FX32_CONST(100), KPA_SHADOW_ALPHA);
@@ -1428,7 +1433,7 @@ void daKpa_c::ActTeleport() {
 
         case TELEPORT_STEP_FADE_IN:
             this->mHorzSpeed = 0;
-            this->mTargetOpacity = 0xff;
+            this->mTargetOpacity = KPA_OPACITY_FULL;
             if ((this->mOpacity) == 0xff)
             {
                 this->mState = BOWSER_STATE_IDLE;
@@ -2074,7 +2079,7 @@ void daKpa_c::ActJumpOntoStage() {
             this->mSpeed.y = FX32_CONST(40);
             PlayBank3SoundAtPosition(BOWSER_SND_LEAP, &mCamSpacePos);
             this->mVertAccel = 0;
-            this->mTargetOpacity = 0xff;
+            this->mTargetOpacity = KPA_OPACITY_FULL;
             this->mStepCounter = 0;
             (this->mStep)++;
             return;
@@ -2769,7 +2774,7 @@ void daKpa_c::BowserLoop() {
     if (target > cur) {
         int v = cur + 0x14;
         if (v >= 0xff) {
-            this->mOpacity = 0xff;
+            this->mOpacity = KPA_OPACITY_FULL;
             return;
         }
         this->mOpacity += 0x14;
@@ -2792,8 +2797,8 @@ ROM, indexed by variant), state BOWSER_STATE_INTRO_WAIT, no hold, and mUnusedWor
 mAirborne cleared. */
 void daKpa_c::InitFightState() {
     this->mPickToggle = 1;
-    this->mOpacity = 0xff;
-    this->mTargetOpacity = 0xff;
+    this->mOpacity = KPA_OPACITY_FULL;
+    this->mTargetOpacity = KPA_OPACITY_FULL;
     if (this->mVariantID == 3) this->mVariantID = 0;
     this->mHealth = sHealthByVariant[this->mVariantID];
     this->mState = BOWSER_STATE_INTRO_WAIT;

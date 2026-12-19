@@ -48,6 +48,9 @@ enum daMoray_c_AssetId {
 #include "nitro/fx/fx.h"
 #include "nitro/fx/fx_cp.h"
 
+/* Positions are shifted right by this to build a model or shadow matrix translation. */
+#define MORAY_POS_SHIFT 3
+
 #pragma defer_codegen off
 
 
@@ -478,7 +481,7 @@ void daMoray_c::UpdatePose() {
     dActor_c *star;
     u32 starUniqueID;
 
-    Vec3_Asr(&asr, &this->mPos, 3);
+    Vec3_Asr(&asr, &this->mPos, MORAY_POS_SHIFT);
     Matrix4x3_FromTranslation(&gScratchMtx, asr.x, asr.y, asr.z);
     localOffset.z = 0;
     localOffset.z = -FX32_CONST(400);

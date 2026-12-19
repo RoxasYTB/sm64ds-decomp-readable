@@ -35,6 +35,9 @@
 #include "GameMode.h"
 #include "ParticleIds.h"
 
+/* Positions are shifted right by this to build a model or shadow matrix translation. */
+#define STAR_POS_SHIFT 3
+
 /* Runtime asset handles. IDs below 0x8000 index overlay 0's file table;
    0x8000 + n is file n of ARCHIVE/arc0.narc. */
 enum daStar_c_AssetId {
@@ -2166,7 +2169,7 @@ void daStar_c::UpdateModelMatrix() {
     int t;
 
     if (mKind == KIND_8) {
-        Vec3_Asr(&v, &mPos, 3);
+        Vec3_Asr(&v, &mPos, STAR_POS_SHIFT);
         Matrix4x3_FromTranslation(&mAnmModel1.mat4x3, v.x, v.y, v.z);
     } else if (mCarryMatrix != 0) {
         mAnmModel1.mat4x3 = *mCarryMatrix;

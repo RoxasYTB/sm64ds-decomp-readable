@@ -31,6 +31,9 @@ enum d_a_propeller_heyho_AssetId {
 #include "LevelRng.h"
 #include "math/CalcLib.h"
 
+/* Positions are shifted right by this to build a model or shadow matrix translation. */
+#define PROPELLER_HEYHO_POS_SHIFT 3
+
 /* Collider masks: hit flags this actor reacts to / tests for (see DCC_* in dCc_c.h). */
 #define PROPELLER_HEYHO_VULN_FLAGS (DCC_MEGA_CHARACTER | DCC_GROUND_POUND | DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_DIVE | DCC_EGG | DCC_EXPLOSION | DCC_YOSHI_TONGUE | DCC_FIRE | 0x30800)
 
@@ -341,7 +344,7 @@ int daPropeller_Heyho_c::CleanupResources()
  * depth 800.0, opacity 15). Behavior calls it on every exit path. */
 void daPropeller_Heyho_c::UpdateModelAndShadow() {
     Vector3 v;
-    Vec3_Asr(&v, &mPos, 3);
+    Vec3_Asr(&v, &mPos, PROPELLER_HEYHO_POS_SHIFT);
     Matrix4x3_FromTranslation(&gScratchMtx, v.x, v.y, v.z);
     Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);
     mAnmModel.mat4x3 = gScratchMtx;

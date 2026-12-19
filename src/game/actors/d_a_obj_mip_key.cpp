@@ -24,6 +24,9 @@
 #include "SaveBlock.h"
 #include "sound_data.h"
 
+/* Positions are shifted right by this to build a model or shadow matrix translation. */
+#define OBJ_MIP_KEY_POS_SHIFT 3
+
 /* Opacity (0..31) of the drop shadow. */
 #define OBJ_MIP_KEY_SHADOW_ALPHA 15
 
@@ -255,7 +258,7 @@ int daObj_Mip_Key_c::ChangeState(MipKeyState *p) {
 
 void daObj_Mip_Key_c::UpdateModelAndShadow() {
     Vector3 v;
-    Vec3_Asr(&v, &mPos, 3);
+    Vec3_Asr(&v, &mPos, OBJ_MIP_KEY_POS_SHIFT);
     Matrix4x3_FromTranslation(&gScratchMtx, v.x, v.y, v.z);
     Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);
     mModel.mat4x3 = gScratchMtx;

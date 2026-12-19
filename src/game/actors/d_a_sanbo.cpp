@@ -58,6 +58,9 @@ enum daSanbo_c_AssetId {
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 
+/* Positions are shifted right by this to build a model or shadow matrix translation. */
+#define SANBO_POS_SHIFT 3
+
 /* Collider masks: hit flags this actor reacts to / tests for (see DCC_* in dCc_c.h). */
 #define SANBO_VULN_FLAGS (DCC_MEGA_CHARACTER | DCC_GROUND_POUND | DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_DIVE | DCC_EGG | DCC_EXPLOSION | DCC_YOSHI_TONGUE | DCC_FIRE | 0x20800)
 
@@ -481,7 +484,7 @@ void daSanbo_c::UpdateModelAndShadow() {
         if (head) {
             int y;
 
-            Vec3_Asr(&cam, &mPos, 3);
+            Vec3_Asr(&cam, &mPos, SANBO_POS_SHIFT);
             Matrix4x3_FromTranslation(&gScratchMtx, cam.x, cam.y, cam.z);
 
             y = OnAimedAtWithEgg() >> 3;

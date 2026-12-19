@@ -22,6 +22,9 @@ enum daOnms_c_AssetId {
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
+/* Positions are shifted right by this to build a model or shadow matrix translation. */
+#define ONMS_POS_SHIFT 3
+
 /* Collider masks: hit flags this actor reacts to / tests for (see DCC_* in dCc_c.h). */
 #define ONMS_VULN_FLAGS (DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_ENEMY | DCC_PLAYER)
 
@@ -556,7 +559,7 @@ int daOnms_c::InitResources()
     mRestPos.x = mPos.x;
     mRestPos.y = mPos.y;
     mRestPos.z = mPos.z;
-    Vec3_Asr(&scaledPos, ActorPos(this), 3);
+    Vec3_Asr(&scaledPos, ActorPos(this), ONMS_POS_SHIFT);
 
     Matrix4x3_FromTranslation(&gScratchMtx, scaledPos.x, scaledPos.y, scaledPos.z);
     mModel.mat4x3 = gScratchMtx;

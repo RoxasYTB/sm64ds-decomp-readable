@@ -80,6 +80,9 @@ enum daKuriKing_c_AssetId {
 #include "sound_data.h"
 #include "player_talk_ids.h"
 
+/* Positions are shifted right by this to build a model or shadow matrix translation. */
+#define KURI_KING_POS_SHIFT 3
+
 /* Collider masks: hit flags this actor reacts to / tests for (see DCC_* in dCc_c.h). */
 #define KURI_KING_VULN_FLAGS (DCC_GROUND_POUND | DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_DIVE | DCC_EGG | DCC_EXPLOSION | 0x20800)
 
@@ -1262,7 +1265,7 @@ void KuriKing_GetBoneWorldPos(Vector3 *out, daKuriKing_c *self, int bone) {
 extern "C" union Matrix4x3 gScratchMtx;
 void daKuriKing_c::UpdateBodyMatrix() {
     struct Vector3 v;
-    Vec3_Asr(&v, &this->mPos, 3);
+    Vec3_Asr(&v, &this->mPos, KURI_KING_POS_SHIFT);
     Matrix4x3_FromTranslation(&gScratchMtx, v.x, v.y, v.z);
     Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, this->mAngle.y);
     Matrix4x3_ApplyInPlaceToScale(&gScratchMtx, this->mScale.x, this->mScale.y, this->mScale.z);
@@ -1717,7 +1720,7 @@ int daKuriKing_c::CleanupVanishResources() {
  * then back down -- and draw the model if visible. */
 int daKuriKing_c::RenderVanish() {
     Vector3 v;
-    Vec3_Asr(&v, &this->mPos, 3);
+    Vec3_Asr(&v, &this->mPos, KURI_KING_POS_SHIFT);
     Matrix4x3_FromTranslation(&gScratchMtx, v.x, v.y, v.z);
     Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, 0, FX32_CONST(6.25), 0);
     Matrix4x3_ApplyInPlaceToRotationZXYExt(&gScratchMtx, this->mAngle.x, this->mAngle.y,

@@ -23,6 +23,9 @@
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 
+/* Positions are shifted right by this to build a model or shadow matrix translation. */
+#define MANTA_POS_SHIFT 3
+
 /* init at +0, execute at +8. Same shape as daWater_Ring_c::State.
  * The overlay image stores each as (function, this-delta) with delta 0. */
 struct MantaState {
@@ -197,7 +200,7 @@ int daManta_c::ChangeState(MantaState *state) {
  * next ring spawns. */
 void daManta_c::UpdateModelAndRingPos() {
     Vector3 scaled;
-    Vec3_Asr(&scaled, &mPos, 3);
+    Vec3_Asr(&scaled, &mPos, MANTA_POS_SHIFT);
     Matrix4x3_FromTranslation(&gScratchMtx, scaled.x, scaled.y, scaled.z);
     Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);
     mAnmModel.mat4x3 = gScratchMtx;

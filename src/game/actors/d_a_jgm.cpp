@@ -37,6 +37,9 @@ enum d_a_jgm_AssetId {
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
+/* Positions are shifted right by this to build a model or shadow matrix translation. */
+#define JGM_POS_SHIFT 3
+
 /* Collider masks: hit flags this actor reacts to / tests for (see DCC_* in dCc_c.h). */
 #define JGM_VULN_FLAGS (DCC_MEGA_CHARACTER | DCC_GROUND_POUND | DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_DIVE | DCC_EGG | DCC_EXPLOSION | DCC_YOSHI_TONGUE | DCC_FIRE | 0x20800)
 #define JGM_HIT_MASK (DCC_GROUND_POUND | DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_DIVE | DCC_EGG | DCC_EXPLOSION | DCC_FIRE | 0x20800)
@@ -424,7 +427,7 @@ void daJgm_c::UpdateModels()
     mThrowPos.z = gScratchMtx.t.z;
 
     Vec3_LslInPlace(&mThrowPos, 3);
-    Vec3_Asr(&pos, &mThrowPos, 3);
+    Vec3_Asr(&pos, &mThrowPos, JGM_POS_SHIFT);
 
     Matrix4x3_FromTranslation(&gScratchMtx, pos.x, pos.y, pos.z);
     Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, mAngle.y);

@@ -83,6 +83,9 @@ enum Eyerok_AssetId {
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
+/* Positions are shifted right by this to build a model or shadow matrix translation. */
+#define IWANTE_POS_SHIFT 3
+
 /* Opacity (0..31) of the drop shadow. */
 #define IWANTE_SHADOW_ALPHA 15
 
@@ -2210,7 +2213,7 @@ void daIwante_c::UpdateCollisionMatrix() {
  * radius 0x140000 (320.0) and height 0x258000 (600.0). */
 void daIwante_c::UpdateModelMatrices() {
     Vector3 v;
-    Vec3_Asr(&v, &mPos, 3);
+    Vec3_Asr(&v, &mPos, IWANTE_POS_SHIFT);
     Matrix4x3_FromTranslation(&gScratchMtx, v.x, v.y, v.z);
     Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);
     if (mPartIdx == PART_MAIN)

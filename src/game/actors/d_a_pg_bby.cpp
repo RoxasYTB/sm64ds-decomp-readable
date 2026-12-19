@@ -20,6 +20,9 @@
 #include "sound_data.h"
 #include "player_talk_ids.h"
 
+/* Positions are shifted right by this to build a model or shadow matrix translation. */
+#define PG_BBY_POS_SHIFT 3
+
 /* Opacity (0..31) of the drop shadow. */
 #define PG_BBY_SHADOW_ALPHA 15
 
@@ -663,7 +666,7 @@ void daPgBby_c::CheckRespawn() {
             return;
         if (DecIfAbove0_Short(&mRespawnTimer) != 0) return;
     }
-    Vec3_Asr(&scaledPos, &mSpawnPos, 3);
+    Vec3_Asr(&scaledPos, &mSpawnPos, PG_BBY_POS_SHIFT);
     if (gClipper.TransformAndClip(gViewMtx, scaledPos, FX32_CONST(31.25), out) <= 0xc350000)
         return;
     mPos.x = mSpawnPos.x;

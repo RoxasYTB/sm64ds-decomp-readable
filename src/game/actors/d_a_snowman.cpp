@@ -48,6 +48,9 @@ enum daSnowman_c_AssetId {
 #include "sound_data.h"
 #include "enemy_death_ids.h"
 
+/* Positions are shifted right by this to build a model or shadow matrix translation. */
+#define SNOWMAN_POS_SHIFT 3
+
 /* Opacity (0..31) of the drop shadow. */
 #define SNOWMAN_SHADOW_ALPHA 15
 
@@ -743,7 +746,7 @@ void daSnowman_c::UpdateModelMatrices() {
     src.y = t;
     src.z = this->mPos.z;
     src.y = t + this->mSinkOffsetY;
-    Vec3_Asr(&dst, &src, 3);
+    Vec3_Asr(&dst, &src, SNOWMAN_POS_SHIFT);
     Matrix4x3_FromTranslation(&gScratchMtx, dst.x, dst.y, dst.z);
 
     Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, this->mAngle.x, this->mAngle.y,

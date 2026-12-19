@@ -29,6 +29,9 @@
 #include "Sublevel.h"
 #include "enemy_death_ids.h"
 
+/* Positions are shifted right by this to build a model or shadow matrix translation. */
+#define MENBO_POS_SHIFT 3
+
 /* Collider masks: hit flags this actor reacts to / tests for (see DCC_* in dCc_c.h). */
 #define MENBO_VULN_FLAGS (DCC_MEGA_CHARACTER | DCC_GROUND_POUND | DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_DIVE | DCC_EGG | DCC_EXPLOSION | DCC_YOSHI_TONGUE | DCC_FIRE | 0x30800)
 
@@ -568,7 +571,7 @@ void daMenbo_c::UpdateModelMatrix() {
     src[0] = mPos.x;
     src[1] = mPos.y;
     src[2] = mPos.z;
-    Vec3_Asr(dst, src, 3);
+    Vec3_Asr(dst, src, MENBO_POS_SHIFT);
     Matrix4x3_FromTranslation(&gScratchMtx, dst[0], dst[1], dst[2]);
     Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);
     mAnmModel.mat4x3 = gScratchMtx;

@@ -13,6 +13,9 @@
 
 #include "Particle__System.h"
 #include "ParticleIds.h"
+
+/* Positions are shifted right by this to build a model or shadow matrix translation. */
+#define SNM_BTH_POS_SHIFT 3
 #pragma defer_codegen off
 
 #include "daSnmBth_c.h"
@@ -195,7 +198,7 @@ int daSnmBth_c::IsPlayerInRange()
     mTalkPlayer = player;
 
     Vector3 playerPos;
-    Vec3_Asr(&playerPos, &player->mPos, 3);
+    Vec3_Asr(&playerPos, &player->mPos, SNM_BTH_POS_SHIFT);
     gScratchMtx = mInvModelMat;
 
     Vector3 localPos;
@@ -320,7 +323,7 @@ int daSnmBth_c::InitResources()
     mPos.z = 0x46988e;
     mAngle.y = 0x5d30;
     Vector3 pos;
-    Vec3_Asr(&pos, &mPos, 3);
+    Vec3_Asr(&pos, &mPos, SNM_BTH_POS_SHIFT);
     Matrix4x3_FromTranslation(&gScratchMtx, pos.x, pos.y, pos.z);
     Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, mAngle.y);
     MTX_Inverse43(&gScratchMtx, &gScratchMtx);

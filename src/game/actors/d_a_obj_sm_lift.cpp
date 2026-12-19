@@ -38,6 +38,9 @@ enum daObjSm_Lift_c_AssetId { ASSET_SM_LIFT_BMD = 0x06b3, ASSET_SM_LIFT_KCL = 0x
 #include "nitro/fx/fx_trig.h"
 #include "sound_data.h"
 
+/* Positions are shifted right by this to build a model or shadow matrix translation. */
+#define OBJ_SM_LIFT_POS_SHIFT 3
+
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjSm_Lift_c_ActorId {
     ACTOR_PLAYER = 191,
@@ -67,7 +70,7 @@ void daObjSm_Lift_c::OnHitByMegaChar(daPly_c &player) {
 
 void daObjSm_Lift_c::UpdateModelTransform() {
     Vector3 t;
-    Vec3_Asr(&t, &mPos, 3);
+    Vec3_Asr(&t, &mPos, OBJ_SM_LIFT_POS_SHIFT);
     Matrix4x3_FromTranslation(&gScratchMtx, t.x, t.y, t.z);
     Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, mAngle.y);
     Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, mAngle.x);

@@ -26,6 +26,9 @@ enum daKpa2Bg_c_AssetId { ASSET_KB2_STAGE_BMD = 0x0623, ASSET_KB2_STAGE_KCL = 0x
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
+/* Positions are shifted right by this to build a model or shadow matrix translation. */
+#define KPA2_BG_POS_SHIFT 3
+
 struct CLPS_Block;
 
 extern ModelFile daKpa2Bg_c_ModelFile;
@@ -56,7 +59,7 @@ void daKpa2Bg_c::UpdateClsnMatrix() {
    bits. The Y angle is not part of this matrix build. */
 void daKpa2Bg_c::UpdateModelMatrix() {
     Vector3 pos;
-    Vec3_Asr(&pos, &mPos, 3);
+    Vec3_Asr(&pos, &mPos, KPA2_BG_POS_SHIFT);
     Matrix4x3_FromTranslation(&gScratchMtx, pos.x, pos.y, pos.z);
     Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, mAngle.x);
     Matrix4x3_ApplyInPlaceToRotationZ(&gScratchMtx, mAngle.z);

@@ -34,6 +34,9 @@
 #include "math/MtxStack.h"
 #include "LevelRng.h"
 
+/* Positions are shifted right by this to build a model or shadow matrix translation. */
+#define PUKUPUKU_POS_SHIFT 3
+
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_YOSHI_MOUTH_B 0x40000
 
@@ -155,7 +158,7 @@ int daPukupuku_c::CleanupResources() {
  * scratch matrix and copied out. */
 void daPukupuku_c::UpdateModelMatrix() {
     Vector3 v;
-    Vec3_Asr(&v, &mPos, 3);
+    Vec3_Asr(&v, &mPos, PUKUPUKU_POS_SHIFT);
     Matrix4x3_FromTranslation(&gScratchMtx, v.x, v.y, v.z);
     Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);
     mAnmModel.mat4x3 = gScratchMtx;

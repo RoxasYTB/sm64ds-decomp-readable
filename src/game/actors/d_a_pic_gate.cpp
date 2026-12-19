@@ -55,6 +55,9 @@
 #include "nitro/fx/fx_cp.h"
 #include "sound_data.h"
 
+/* Positions are shifted right by this to build a model or shadow matrix translation. */
+#define PIC_GATE_POS_SHIFT 3
+
 #pragma defer_codegen off
 
 /* Locals take the type of the call that fills them: the CalcLib Vec3_* helpers
@@ -107,7 +110,7 @@ void daPicGate_c::LoadMaterial() {
  * mesh sits centred on its position, and mInvMtx maps back into it. */
 void daPicGate_c::BuildGateMatrix() {
     Vector3 v;
-    Vec3_Asr(&v, &mPos, 3);
+    Vec3_Asr(&v, &mPos, PIC_GATE_POS_SHIFT);
     Matrix4x3_FromTranslation(&gScratchMtx, v.x, v.y, v.z);
     Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);
     Matrix4x3_ApplyInPlaceToTranslation(
@@ -170,8 +173,8 @@ void daPicGate_c::HitTest() {
     if (r5 == 0)
         return;
 
-    Vec3_Asr(&a, &r5->mPrevPos, 3);
-    Vec3_Asr(&b, &r5->mPos, 3);
+    Vec3_Asr(&a, &r5->mPrevPos, PIC_GATE_POS_SHIFT);
+    Vec3_Asr(&b, &r5->mPos, PIC_GATE_POS_SHIFT);
     gScratchMtx = mInvMtx;
     MTX_MultVec43(&a, &gScratchMtx, &oa);
     MTX_MultVec43(&b, &gScratchMtx, &ob);

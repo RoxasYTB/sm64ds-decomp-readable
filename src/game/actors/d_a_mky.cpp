@@ -28,6 +28,9 @@
 #include "sound_data.h"
 #include "player_talk_ids.h"
 
+/* Positions are shifted right by this to build a model or shadow matrix translation. */
+#define MKY_POS_SHIFT 3
+
 /* Opacity (0..31) of the drop shadow. */
 #define MKY_SHADOW_ALPHA 15
 
@@ -196,7 +199,7 @@ void daMky_c::ReturnToPerch() {
     rc.SetObjAndLine(a, b, this);
 
     if (this->mPerchPos.y - this->mPos.y > FX32_CONST(150) || rc.DetectClsn()) {
-        Vec3_Asr(&asr, &this->mPerchPos, 3);
+        Vec3_Asr(&asr, &this->mPerchPos, MKY_POS_SHIFT);
 
         if (gClipper.TransformAndClip(gViewMtx, asr, FX32_CONST(31.25), out) > 0xc350000) {
             this->mPos = this->mPerchPos;

@@ -56,6 +56,9 @@ enum daJango_c_AssetId {
 #include "Particle__System.h"
 #include "LevelRng.h"
 #include "nitro/fx/fx_cp.h"
+
+/* Positions are shifted right by this to build a model or shadow matrix translation. */
+#define JANGO_POS_SHIFT 3
 /* decl_common.h deliberately NOT included; AngleDiff is declared locally. */
 extern "C" int AngleDiff(int a, int b);
 #include "PathPtr.h"
@@ -432,7 +435,7 @@ void daJango_c::UpdateModelAndShadow() {
     Vector3 v;
     dActor_c* actor;
 
-    Vec3_Asr(&v, &mPos, 3);
+    Vec3_Asr(&v, &mPos, JANGO_POS_SHIFT);
     Matrix4x3_FromTranslation(&gScratchMtx, v.x, v.y, v.z);
     Matrix4x3_ApplyInPlaceToRotationZXYExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);
     mBlendAnmModel.mat4x3 = gScratchMtx;

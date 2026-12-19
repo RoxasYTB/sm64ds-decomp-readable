@@ -39,6 +39,9 @@
 #include "Sublevel.h"
 #include "sound_data.h"
 
+/* mOpacity of a fully opaque actor. */
+#define KINOPIO_OPACITY_FULL 0xff
+
 /* Opacity (0..31) of the drop shadow. */
 #define KINOPIO_SHADOW_ALPHA 15
 
@@ -402,7 +405,7 @@ int daKinopio_c::Behavior()
         s16 pitchToPlayer = Vec3_VertAngle(&mPos, &lookTarget);
 
         if (horzDist < FX32_CONST(400))
-            mTargetOpacity = 255;
+            mTargetOpacity = KINOPIO_OPACITY_FULL;
         else
             mTargetOpacity = 60;
 
@@ -425,12 +428,12 @@ int daKinopio_c::Behavior()
         u32 id = mCapUniqueID;
         if (id != 0) {
             if (dActor_c::FindWithID(id) != 0)
-                mTargetOpacity = 255;
+                mTargetOpacity = KINOPIO_OPACITY_FULL;
         }
     }
 
     if (gCurrentSublevel == SUBLEVEL_PLAYROOM)
-        mTargetOpacity = 255;
+        mTargetOpacity = KINOPIO_OPACITY_FULL;
 
     ApproachLinear(mHeadYaw, mHeadYawTarget, 0x250);
     ApproachLinear(mHeadPitch, mHeadPitchTarget, 0x100);
@@ -477,8 +480,8 @@ int daKinopio_c::InitResources()
     mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gKinopioModelFile), 1, 0x16);
     mShadowModel.InitCylinder();
     mCollider.Init(this, FX32_CONST(120), FX32_CONST(140), DCC_TOUCH | DCC_ENEMY | DCC_CHAR_PROJECTILE, 0);
-    mOpacity = 255;
-    mTargetOpacity = 255;
+    mOpacity = KINOPIO_OPACITY_FULL;
+    mTargetOpacity = KINOPIO_OPACITY_FULL;
     mMessageID = param1;
     mStarID = (u8)mAngle.x;
     mVariant = (u8)(mAngle.x >> 8);

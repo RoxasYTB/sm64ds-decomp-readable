@@ -51,6 +51,9 @@
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
+/* Positions are shifted right by this to build a model or shadow matrix translation. */
+#define OBJ_CV_NEWS_LIFT_POS_SHIFT 3
+
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjCvNewsLift_c_ActorId {
     ACTOR_PLAYER = 191,
@@ -431,7 +434,7 @@ void daObjCvNewsLift_c::UpdateModelTransforms() {
     Vector3 scaled;
 
     Matrix4x3_FromQuaternion(&mRotation, &tilt);
-    Vec3_Asr(&pos, &mPos, 3);
+    Vec3_Asr(&pos, &mPos, OBJ_CV_NEWS_LIFT_POS_SHIFT);
     Matrix4x3_FromTranslation(&gScratchMtx, pos.x, pos.y, pos.z);
     MtxStack::concat(tilt);
     Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, mAngle.x);
@@ -445,7 +448,7 @@ void daObjCvNewsLift_c::UpdateModelTransforms() {
         if (mLoweredPlatform == i && !mBumped)
             hang.y -= FX32_CONST(30.0);
         gScratchMtx = *mainMat;
-        Vec3_Asr(&scaled, &hang, 3);
+        Vec3_Asr(&scaled, &hang, OBJ_CV_NEWS_LIFT_POS_SHIFT);
         Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, scaled.x, scaled.y, scaled.z);
         Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, sNewsLiftPlatformYaws[i]);
         mPlatformModels[i].mat4x3 = gScratchMtx;

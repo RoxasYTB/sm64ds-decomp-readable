@@ -67,6 +67,11 @@ enum daTrs_c_AssetId {
 #include "daTrsTrap_c.h"
 #include "daFPknBall_c.h"
 
+/* Positions are shifted right by this to build a model or shadow matrix translation. */
+#define TRS_POS_SHIFT 3
+/* mOpacity of a fully opaque actor. */
+#define TRS_OPACITY_FULL 0xff
+
 /* One 0x34-byte runtime bone of mAnmModel.data.bones (ModelComponents types
    the array as BMD_Bone). Same rotX/rotY/rotZ at 0x1a as d_a_moray.cpp's
    MorayBone and d_a_cnn.cpp's CnnBone; the two render paths pose bone 0
@@ -398,7 +403,7 @@ void daTrs_c::UpdatePose() {
     }
 
     if (this->mState == BOO_STATE_DYING) {
-        Vec3_Asr(&t1, &pos, 3);
+        Vec3_Asr(&t1, &pos, TRS_POS_SHIFT);
         Matrix4x3_FromTranslation(&gScratchMtx, t1.x, t1.y, t1.z);
         this->mAnmModel.mat4x3 = gScratchMtx;
         this->mAnmModel.ApplyOpacity((u8)(this->mOpacity >> 3), 1);
@@ -411,7 +416,7 @@ void daTrs_c::UpdatePose() {
         }
         this->mAnmModel.data.UpdateVertsUsingBones();
     } else {
-        Vec3_Asr(&t2, &pos, 3);
+        Vec3_Asr(&t2, &pos, TRS_POS_SHIFT);
         Matrix4x3_FromTranslation(&gScratchMtx, t2.x, t2.y, t2.z);
         Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, ang);
         this->mAnmModel.mat4x3 = gScratchMtx;
@@ -465,7 +470,7 @@ void daTrs_c::UpdateModelAndShadow() {
     }
 
     if (mState == BOO_STATE_DYING || mState == BOO_STATE_DYING || mState == BOO_STATE_DYING || mState == BOO_STATE_DYING) {
-        Vec3_Asr(&t1, &this->mPos, 3);
+        Vec3_Asr(&t1, &this->mPos, TRS_POS_SHIFT);
         Matrix4x3_FromTranslation(&gScratchMtx, t1.x, t1.y, t1.z);
         this->mAnmModel.mat4x3 = gScratchMtx;
         this->mAnmModel.ApplyOpacity((u8)(this->mOpacity >> 3), 1);
@@ -478,7 +483,7 @@ void daTrs_c::UpdateModelAndShadow() {
         }
         this->mAnmModel.data.UpdateVertsUsingBones();
     } else {
-        Vec3_Asr(&t2, &this->mPos, 3);
+        Vec3_Asr(&t2, &this->mPos, TRS_POS_SHIFT);
         Matrix4x3_FromTranslation(&gScratchMtx, t2.x, t2.y, t2.z);
         Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, this->mAngle.y);
         this->mAnmModel.mat4x3 = gScratchMtx;
@@ -708,7 +713,7 @@ void daTrs_c::UpdateCageChase() {
 int daTrs_c::UpdateCageInactive() {
 
     this->mBigBooID = 0;
-    this->mTargetOpacity = 0xff;
+    this->mTargetOpacity = TRS_OPACITY_FULL;
     this->mClsnScale = FX32_CONST(2.0);
     this->mScale.x = FX32_CONST(2);
     this->mScale.y = FX32_CONST(2);
@@ -855,7 +860,7 @@ void daTrs_c::UpdateKeyBooRelocate() {
                 this->mBooFlags.mirrored ^= 1;
             }
             RelocateAwayFromPlayer();
-            this->mTargetOpacity = 0xff;
+            this->mTargetOpacity = TRS_OPACITY_FULL;
             this->mParticle1 = 0;
             this->mParticle0 = this->mParticle1;
             this->mRelocateTimer = 120;
@@ -877,7 +882,7 @@ void daTrs_c::UpdateKeyBooRelocate() {
         this->mParticle0 = Particle::System::New(this->mParticle0, 0x97, pos.x, pos.y, pos.z, 0, 0);
         this->mParticle1 = Particle::System::New(this->mParticle1, 0x98, pos.x, pos.y, pos.z, 0, 0);
     }
-    if (this->mOpacity != 0xff)
+    if (this->mOpacity != TRS_OPACITY_FULL)
         return;
     if (this->mRelocateTimer > 28)
         this->mRelocateTimer = 28;
@@ -1217,7 +1222,7 @@ void daTrs_c::UpdateKeyBooIntro() {
         if (this->mOpacity + 5 < 0xff) {
             this->mOpacity += 5;
         } else {
-            this->mOpacity = 0xff;
+            this->mOpacity = TRS_OPACITY_FULL;
         }
         w.x = this->mPos.x;
         w.y = this->mPos.y;
@@ -1226,9 +1231,9 @@ void daTrs_c::UpdateKeyBooIntro() {
         w.x = w.x * neg;
         w.y = w.y + FX32_CONST(200);
         (this->mTalkPlayer)->SetTalkLookTarget(&w);
-        if (this->mOpacity == 0xff) {
+        if (this->mOpacity == TRS_OPACITY_FULL) {
             this->mSubState += 1;
-            this->mTargetOpacity = 0xff;
+            this->mTargetOpacity = TRS_OPACITY_FULL;
         }
         this->mAngle.y = this->mPrevAngle.y;
         return;
@@ -1715,7 +1720,7 @@ void daTrs_c::UpdateBigBooInactive() {
             this->mState = BIG_BOO_STATE_CHASE;
         }
 
-        this->mTargetOpacity = 0xff;
+        this->mTargetOpacity = TRS_OPACITY_FULL;
         this->mdCcAcPos_c.radius =
             this->mClsnRadius * this->mClsnScale;
         this->mdCcAcPos_c.height =
@@ -2055,7 +2060,7 @@ void daTrs_c::UpdateLeashedInactive() {
     Stop();
     this->mState = BOO_STATE_CHASE;
     this->mClsnScale = FX32_CONST(1.0);
-    this->mTargetOpacity = 0xff;
+    this->mTargetOpacity = TRS_OPACITY_FULL;
 }
 
 void daTrs_c::UpdateInactive() {
@@ -2068,7 +2073,7 @@ void daTrs_c::UpdateInactive() {
         else this->mState = BOO_STATE_CHASE;
     }
     this->mClsnScale = FX32_CONST(1.0);
-    this->mTargetOpacity = 0xff;
+    this->mTargetOpacity = TRS_OPACITY_FULL;
 }
 
 /* Resolve the trap (MERRYGOROUND) once into mCachedActorID, which
@@ -2457,7 +2462,7 @@ int daTrs_c::VanishOrAppear() {
     this->mSpeed.y = 0;
     if (r6 > 0x1568 || r0 < 0x6b58) {
         if (this->mOpacity == 0x28) {
-            this->mTargetOpacity = 0xff;
+            this->mTargetOpacity = TRS_OPACITY_FULL;
             if (this->mVariant != TRS_VARIANT_BIG_KEY)
                 PlayBank3SoundAt(NCS_SE_SCT_TEL_MESSAGE, &this->mCamSpacePos);
             this->mChaseDelay = 30;
@@ -2465,7 +2470,7 @@ int daTrs_c::VanishOrAppear() {
         if (this->mOpacity > 0xb4)
             ret = 1;
     } else {
-        if (this->mOpacity == 0xff)
+        if (this->mOpacity == TRS_OPACITY_FULL)
             this->mTargetOpacity = 0x28;
     }
     return ret;
@@ -2477,7 +2482,7 @@ void daTrs_c::EmptyOscillateStep() {
 
 void daTrs_c::Oscillate(int force) {
 
-    if (mOpacity != 0xff && force == 0)
+    if (mOpacity != TRS_OPACITY_FULL && force == 0)
         return;
     mScale.x = mClsnScale + (FX_SinIdx(mWobblePhase >> 4) << 3) / 100;
     mScale.y = mClsnScale + -(FX_SinIdx(mWobblePhase >> 4) << 3) / 100;
@@ -2507,7 +2512,7 @@ void daTrs_c::ApproachTargetOpacityAndUpdateScale() {
             }
         }
     }
-    if (this->mOpacity == 0xff) {
+    if (this->mOpacity == TRS_OPACITY_FULL) {
         this->mAnmModel.SetPolygonID(1);
     } else if (this->mBooFlags.mirrored) {
         this->mAnmModel.SetPolygonID(2);
@@ -2942,7 +2947,7 @@ int daTrs_c::Behavior()
         mAnmModel.Advance();
     UpdateModelAndShadow();
     mdCcAcPos_c.Clear();
-    if (mOpacity == 0xff) {
+    if (mOpacity == TRS_OPACITY_FULL) {
         mdCcAcPos_c.SetPosRelativeToActor(mClsnOff);
         mdCcAcPos_c.Update();
     }
@@ -3135,7 +3140,7 @@ int daTrs_c::InitResources()
     mScale.x = FX32_ONE;
     mScale.y = FX32_ONE;
     mScale.z = FX32_ONE;
-    mOpacity = 0xff;
+    mOpacity = TRS_OPACITY_FULL;
     mWithMeshClsn.StartIgnoringVanishSurfaces();
     mState = 0;
     mYawSnapshot = mPrevAngle.y;

@@ -21,6 +21,9 @@
 #include "LevelRng.h"
 #include "sound_data.h"
 
+/* Positions are shifted right by this to build a model or shadow matrix translation. */
+#define S_BIRD_POS_SHIFT 3
+
 /* Opacity (0..31) of the drop shadow. */
 #define S_BIRD_SHADOW_ALPHA 15
 
@@ -229,7 +232,7 @@ s32 daSBird_c::Render() {
 s32 daSBird_c::Behavior() {
     (this->*sSBirdStates.slots[mState])();
     Vector3 scaledPos;
-    Vec3_Asr(&scaledPos, &mPos, 3);
+    Vec3_Asr(&scaledPos, &mPos, S_BIRD_POS_SHIFT);
     MtxStack::transS(scaledPos.x, scaledPos.y, scaledPos.z);
     mAngle.y = mPrevAngle.y;
     Matrix4x3_ApplyInPlaceToRotationZ(&MtxStack::get(), mAngle.z);

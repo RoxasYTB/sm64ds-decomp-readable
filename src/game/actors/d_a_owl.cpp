@@ -41,6 +41,9 @@ enum daOwl_c_AssetId {
 
 #include "decl_common.h"
 
+/* Positions are shifted right by this to build a model or shadow matrix translation. */
+#define OWL_POS_SHIFT 3
+
 /* Spawn offset. 20.12. The middle word is -32.0. */
 int sOwlRiderOffset[3] = {0, 0xfffe0000, 0};
 #include "daOwl_c.h"
@@ -422,7 +425,7 @@ int daOwl_c::ChangeState(State *state) {
 void daOwl_c::UpdateModelTransform() {
     Matrix4x3 out;
     Vector3 v;
-    Vec3_Asr(&v, &mPos, 3);
+    Vec3_Asr(&v, &mPos, OWL_POS_SHIFT);
     Matrix4x3_FromTranslation(&gScratchMtx, v.x, v.y, v.z);
     Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);
     mAnmModel.ApplyOpacity(mOpacity, 1);

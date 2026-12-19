@@ -36,6 +36,9 @@ enum daObjC1Peach_c_AssetId {
 #include "math/MtxStack.h"
 #include "nitro/fx/fx_cp.h"
 
+/* mOpacity of a fully opaque actor. */
+#define OBJ_C1_PEACH_OPACITY_FULL 0xff
+
 extern "C" {
 /* Defined at the end of this file so its constructor does not enter .text. */
 extern ModelFile gC1PeachModelFile;
@@ -54,7 +57,7 @@ daObjC1Peach_c *daObjC1Peach_c_classInit() {
 int daObjC1Peach_c::InitResources()
 {
     mModel.SetFile(dExtSimpleModel_c::LoadFile(gC1PeachModelFile), 1, -1);
-    mOpacity = 255;
+    mOpacity = OBJ_C1_PEACH_OPACITY_FULL;
     UpdateModelTransform();
     return 1;
 }
@@ -63,7 +66,7 @@ int daObjC1Peach_c::Behavior()
 {
     int distance = DistToCPlayer();
     if (distance >= FX32_CONST(3600)) {
-        mOpacity = 255;
+        mOpacity = OBJ_C1_PEACH_OPACITY_FULL;
     } else if (distance <= FX32_CONST(3060)) {
         mOpacity = 0;
     } else {
