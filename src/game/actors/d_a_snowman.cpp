@@ -52,6 +52,15 @@ enum daSnowman_c_AssetId {
 #define MFLAG_CLIP_BEHAVIOR 0x1
 #define MFLAG_CLIP_RENDER 0x2
 
+/* mType (param1 bits 8..15): the kinds kSpawnCapWearer / kSpawnWatcher spawn. */
+#define SNOWMAN_TYPE_CAP_WEARER 2   /* wears the lost cap */
+#define SNOWMAN_TYPE_WATCHER 3      /* waits for the cap to be lost */
+
+/* mCapPhase, the watcher's wait in Behavior. */
+#define CAP_PHASE_CHECK 0
+#define CAP_PHASE_CAP_LOST 1
+#define CAP_PHASE_WAIT_LOSS 2
+
 
 namespace cstd {
 s16 atan2(s32, s32);
@@ -155,7 +164,7 @@ void daSnowman_c::ReleaseHeldObjects() {
         Sound_PlayBank2_2D(NCS_SE_SYS_SMALL_HAPPY);
         this->mCapUniqueID = 0;
     }
-    if (this->mType == 2) {
+    if (this->mType == SNOWMAN_TYPE_CAP_WEARER) {
         dActor_c::Spawn(kSnowmanId, kSpawnWatcher, this->mHomePos, 0, this->mAreaId, -1);
     }
 }
@@ -319,7 +328,7 @@ int daSnowman_c::StateMeltExecute() {
         if (this->mStateTimer == 0)
             this->mStateTimer = 20;
         if (this->mScale.y < 0x50) {
-            if (this->mCapPhase == 0) {
+            if (this->mCapPhase == CAP_PHASE_CHECK) {
                 v.x = this->mPos.x;
                 v.y = this->mPos.y;
                 v.z = this->mPos.z;
@@ -356,7 +365,7 @@ int daSnowman_c::StateMeltEnter() {
         Sound_PlayBank2_2D(NCS_SE_SYS_SMALL_HAPPY);
         this->mCapUniqueID = 0;
     }
-    if (this->mType == 2)
+    if (this->mType == SNOWMAN_TYPE_CAP_WEARER)
         dActor_c::Spawn(kSnowmanId, kSpawnWatcher, this->mHomePos, 0, this->mAreaId, -1);
     return 1;
 }
@@ -375,7 +384,7 @@ int daSnowman_c::StateDeathExecute() {
     ApproachAngle(&this->mAngle.x, -0x2800, 1, 0x500, 0x500);
     this->mTimer++;
     if (this->mTimer > 40) {
-        if (this->mCapPhase == 0) {
+        if (this->mCapPhase == CAP_PHASE_CHECK) {
             v.x = this->mPos.x;
             v.y = this->mPos.y;
             v.z = this->mPos.z;
@@ -546,7 +555,7 @@ int daSnowman_c::StateRotateExecute() {
 /* State "face the player", enter. */
 int daSnowman_c::StateRotateEnter() {
     this->mAnmModel.SetAnim((BCA_File *)gSnowmanWaitAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
-    if (this->mType == 2)
+    if (this->mType == SNOWMAN_TYPE_CAP_WEARER)
         this->mFlags = 0x18000002;
     else
         this->mFlags = 0x10000002;
@@ -821,17 +830,17 @@ int daSnowman_c::Behavior()
 {
     daPly_c *p;
     dActor_c *cap;
-    if (mType == 3) {
+    if (mType == SNOWMAN_TYPE_WATCHER) {
         switch (mCapPhase) {
-        case 0:
-            if (SaveData::HasPlayerLostCap()) mCapPhase = 1;
-            else mCapPhase = 2;
+        case CAP_PHASE_CHECK:
+            if (SaveData::HasPlayerLostCap()) mCapPhase = CAP_PHASE_CAP_LOST;
+            else mCapPhase = CAP_PHASE_WAIT_LOSS;
             break;
-        case 1:
-            if (!SaveData::HasPlayerLostCap()) mCapPhase = 2;
+        case CAP_PHASE_CAP_LOST:
+            if (!SaveData::HasPlayerLostCap()) mCapPhase = CAP_PHASE_WAIT_LOSS;
             break;
-        case 2:
-            if (SaveData::HasPlayerLostCap()) mType = 2;
+        case CAP_PHASE_WAIT_LOSS:
+            if (SaveData::HasPlayerLostCap()) mType = SNOWMAN_TYPE_CAP_WEARER;
             break;
         }
         return 1;
@@ -839,7 +848,7 @@ int daSnowman_c::Behavior()
     if (UpdateKillByInvincibleChar(mWithMeshClsn, mAnmModel, 3))
         return 1;
     if (mDeathState != ENEMY_DEATH_NONE) {
-        if (UpdateDeath(mWithMeshClsn) && mType == 2) {
+        if (UpdateDeath(mWithMeshClsn) && mType == SNOWMAN_TYPE_CAP_WEARER) {
             dActor_c::Spawn(kSnowmanId, kSpawnWatcher, mHomePos, 0, mAreaId, -1);
             mType = 0;
         }
@@ -850,7 +859,7 @@ int daSnowman_c::Behavior()
         UpdateModelMatrices();
         return 1;
     }
-    if (mType == 2
+    if (mType == SNOWMAN_TYPE_CAP_WEARER
         && mState != &sDeathState
         && mState != &sMeltState
         && SaveData::HasPlayerLostCap()
@@ -919,14 +928,14 @@ int daSnowman_c::InitResources()
     mHomePos.z = mPos.z;
 
     if (GetBitInDeathTable() != 0) {
-        if (mType == 2) {
+        if (mType == SNOWMAN_TYPE_CAP_WEARER) {
             if (SaveData::HasPlayerLostCap() != 0) {
                 dActor_c::Spawn(kSnowmanId, kSpawnCapWearer, mHomePos, 0, mAreaId, -1);
             } else {
                 dActor_c::Spawn(kSnowmanId, kSpawnWatcher, mHomePos, 0, mAreaId, -1);
             }
         }
-        if (mType != 3)
+        if (mType != SNOWMAN_TYPE_WATCHER)
             return 0;
     }
 
@@ -967,12 +976,12 @@ int daSnowman_c::InitResources()
     } else {
         mPos.y -= FX32_CONST(280);
         SetState(&sHideUnhideState);
-        if (mType == 3) {
+        if (mType == SNOWMAN_TYPE_WATCHER) {
             mCoinType = 0;
             mExtraCoinCount = 0;
             mFlags = MFLAG_CLIP_RENDER;
         }
-        if (mType == 2)
+        if (mType == SNOWMAN_TYPE_CAP_WEARER)
             mFlags = MFLAG_CLIP_RENDER | ACTOR_FLAG_SPAWN_IF_DEAD;
         else
             mFlags = MFLAG_CLIP_BEHAVIOR | MFLAG_CLIP_RENDER;

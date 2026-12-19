@@ -541,17 +541,17 @@ int daC_Jugem_c::StateTalkMain()
         }
         break;
     case 1:
-        if (gMsgState == 7) { mTalkStep += 1; }
+        if (gMsgState == MSG_STATE_WAIT_PAGE) { mTalkStep += 1; }
         break;
     case 2:
-        if (gMsgState == 7)
+        if (gMsgState == MSG_STATE_WAIT_PAGE)
             break;
         Sound_PlayBank2_2D(NCS_SE_SYS_WATCH_LOWER);
         gShowTouchScreenArrows = 1;
         { mTalkStep += 1; }
         break;
     case 3:
-        if (gMsgState == 9) { mTalkStep += 1; }
+        if (gMsgState == MSG_STATE_CLOSED) { mTalkStep += 1; }
         break;
     case 4:
         if (mTalkPlayer->GetTalkState() == PLAYER_TALK_HELD)

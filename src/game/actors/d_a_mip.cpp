@@ -523,7 +523,7 @@ int daMip_c::StateCaughtMain()
         return 1;
 
     if (pl->GetTalkState() != PLAYER_TALK_NONE) {
-        if (gMsgBoxOpen != 0 && gMsgState == 9 &&
+        if (gMsgBoxOpen != 0 && gMsgState == MSG_STATE_CLOSED &&
             (mRabbitId == 7 || IsRabbitCaught(mRabbitId, pl->param1) == 0 || mIsGlowing != 0)) {
             Sound::PlaySub(NCS_BGM_USAGI_1, 0x12, 0, 0x8777, false);
         }
