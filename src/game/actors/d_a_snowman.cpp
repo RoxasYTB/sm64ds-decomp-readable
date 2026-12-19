@@ -71,6 +71,19 @@ enum daSnowman_c_AssetId {
 
 /* Opacity (0..31) of the drop shadow. */
 #define SNOWMAN_SHADOW_ALPHA 15
+#define SNOWMAN_CAP_SPIN_MASK 0xf /* the knocked-off cap gets a random yaw of this many 22.5-degree steps */
+#define SNOWMAN_DEATH_SOUND_PENDING 2 /* mDeathSound: the disappear sound is still owed when the death ends */
+#define SNOWMAN_SINK_STEP 0x199 /* ApproachLinear step of mSinkOffsetY, ~0.1 unit per frame */
+#define SNOWMAN_THROW_FRAME 10 /* frame of the throw animation on which the snowball is let go */
+#define SNOWMAN_WALK_STEP_PRE_JUMP 1 /* mStep: waiting to jump to the next node */
+#define SNOWMAN_WALK_STEP_AIRBORNE 2 /* mStep: in the air */
+#define SNOWMAN_WALK_NUM_STEPS 0xb /* mStep counts landings up to this value, then resets to 0 */
+#define SNOWMAN_NUM_CAP_BONE 5 /* animation transform whose matrix the cap follows */
+#define SNOWMAN_CAP_MATERIAL 2 /* material list index of bone 0 that holds the cap */
+#define SNOWMAN_KILL_MODE 3 /* last argument of UpdateKillByInvincibleChar */
+#define SNOWMAN_CAP_SPAWN_FALL 0xc /* param1 low byte of the OBJ_MARIO_CAP it drops: type FALL */
+#define SNOWMAN_PARAM_KIND_MASK 0xff00 /* param1's high byte is the kind */
+#define SNOWMAN_NO_VALUE 0xff /* mPathId / mType value meaning "unset": both become 0 */
 
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_CLIP_BEHAVIOR 0x1
@@ -175,7 +188,7 @@ void daSnowman_c::ReleaseHeldObjects() {
         a = dActor_c::FindWithID(id);
         if (a) {
             a->mVertAccel = -FX32_CONST(2);
-            unsigned int rv = ((unsigned int)RandomIntInternal(&gActorRng.value) >> 8) & 0xf;
+            unsigned int rv = ((unsigned int)RandomIntInternal(&gActorRng.value) >> 8) & SNOWMAN_CAP_SPIN_MASK;
             a->mPrevAngle.x = 0;
             a->mPrevAngle.y = rv << 0xc;
             a->mPrevAngle.z = 0;
@@ -295,7 +308,7 @@ void daSnowman_c::CheckAttacks() {
         if ((flags & DCC_PUNCH) && found->param1 == PLAYER_CHAR_WARIO) {
             this->mDeathState = ENEMY_DEATH_PUNCH;
             KillByAttack(found, 0);
-            this->mDeathSound = 2;
+            this->mDeathSound = SNOWMAN_DEATH_SOUND_PENDING;
             this->mPrevAngle.y = (this->HorzAngleToCPlayer() + DEG(180));
             hit = 1;
         }
@@ -346,7 +359,7 @@ int daSnowman_c::StateMeltExecute() {
         ApproachLinear(this->mScale.x, FX32_CONST(1.4375), SNOWMAN_SQUASH_STEP);
         ApproachLinear(this->mScale.z, FX32_CONST(1.4375), SNOWMAN_SQUASH_STEP);
         ApproachLinear(this->mScale.y, 0, SNOWMAN_SQUASH_STEP);
-        ApproachLinear(this->mSinkOffsetY, -FX32_CONST(4), 0x199);
+        ApproachLinear(this->mSinkOffsetY, -FX32_CONST(4), SNOWMAN_SINK_STEP);
         /* Every read of mStateTimer here is ldrh: it is counted down
            through DecIfAbove0_Short, which takes it unsigned. */
         if (this->mStateTimer == 0)
@@ -376,7 +389,7 @@ int daSnowman_c::StateMeltEnter() {
         dActor_c *a = dActor_c::FindWithID(this->mCapUniqueID);
         if (a != 0) {
             a->mVertAccel = -FX32_CONST(2);
-            int rv = ((unsigned int)RandomIntInternal(&gActorRng.value) >> 8) & 0xf;
+            int rv = ((unsigned int)RandomIntInternal(&gActorRng.value) >> 8) & SNOWMAN_CAP_SPIN_MASK;
             a->mPrevAngle.x = 0;
             a->mPrevAngle.y = rv << 0xc;
             a->mPrevAngle.z = 0;
@@ -494,7 +507,7 @@ int daSnowman_c::StateThrowSnowballExecute() {
             target->mPos.x = this->mHandPos.x;
             target->mPos.y = this->mHandPos.y;
             target->mPos.z = this->mHandPos.z;
-            if (this->mAnmModel.WillHitFrame(0xa) != 0) {
+            if (this->mAnmModel.WillHitFrame(SNOWMAN_THROW_FRAME) != 0) {
                 in.x = 0; in.y = 0; in.z = FX32_CONST(30);
                 out.x = 0; out.y = 0; out.z = 0;
                 v[0].x = 0; v[0].y = 0; v[0].z = 0;
@@ -580,9 +593,9 @@ int daSnowman_c::StateRotateExecute() {
 int daSnowman_c::StateRotateEnter() {
     this->mAnmModel.SetAnim((BCA_File *)gSnowmanWaitAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     if (this->mType == SNOWMAN_TYPE_CAP_WEARER)
-        this->mFlags = 0x18000002;
+        this->mFlags = SNOWMAN_FLAGS_BASE | ACTOR_FLAG_SPAWN_IF_DEAD | MFLAG_CLIP_RENDER;
     else
-        this->mFlags = 0x10000002;
+        this->mFlags = SNOWMAN_FLAGS_BASE | MFLAG_CLIP_RENDER;
     this->mStateTimer = SNOWMAN_STATE_ROTATE_ENTER_STATE_TIMER_FRAMES;
     return 1;
 }
@@ -629,9 +642,9 @@ int daSnowman_c::StateHideUnhideExecute() {
 /* State "wait buried", enter. */
 int daSnowman_c::StateHideUnhideEnter() {
     int v = this->mType;
-    if (v != 2 && v != 3) {
+    if (v != SNOWMAN_TYPE_CAP_WEARER && v != SNOWMAN_TYPE_WATCHER) {
         this->mFlags = MFLAG_CLIP_BEHAVIOR | MFLAG_CLIP_RENDER;
-    } else if (v == 2) {
+    } else if (v == SNOWMAN_TYPE_CAP_WEARER) {
         this->mFlags = MFLAG_CLIP_RENDER | ACTOR_FLAG_SPAWN_IF_DEAD;
     }
     this->mAnmModel.SetAnim((BCA_File *)gSnowmanWaitAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
@@ -680,10 +693,10 @@ int daSnowman_c::StateWalkExecute() {
     struct Vector3 node;
 
     if (this->mStateTimer == 0) {
-        if (this->mStep == 1) {
+        if (this->mStep == SNOWMAN_WALK_STEP_PRE_JUMP) {
             this->mSpeed.y = FX32_CONST(20);
             this->mVertAccel = -FX32_CONST(4);
-            this->mStep = 2;
+            this->mStep = SNOWMAN_WALK_STEP_AIRBORNE;
             PlayBank3SoundAtPosition(NCS_SE_SCT_SNM_JUMP, &this->mCamSpacePos);
         }
 
@@ -696,10 +709,10 @@ int daSnowman_c::StateWalkExecute() {
             this->mWithMeshClsn.IsOnGround()) {
             int st = this->mStep;
             if (st != 0) {
-                if (st == 1)
+                if (st == SNOWMAN_WALK_STEP_PRE_JUMP)
                     PlayBank3SoundAtPosition(NCS_SE_SCT_NOK_WALK, &this->mCamSpacePos);
                 this->mStep++;
-                if (this->mStep < 0xb)
+                if (this->mStep < SNOWMAN_WALK_NUM_STEPS)
                     return 1;
             }
             this->mStep = 0;
@@ -777,7 +790,7 @@ void daSnowman_c::UpdateModelMatrices() {
         this->mCapPos.z = 0;
         actor = dActor_c::FindWithID(this->mCapUniqueID);
         if (actor != 0) {
-            MTX_Concat43(&this->mAnmModel.data.transforms[5], &this->mAnmModel.mat4x3,
+            MTX_Concat43(&this->mAnmModel.data.transforms[SNOWMAN_NUM_CAP_BONE], &this->mAnmModel.mat4x3,
                          &this->mCapMatrix);
 
             this->mCapPos.x = gScratchMtx.t.x;
@@ -839,12 +852,12 @@ void daSnowman_c::OnPendingDestroy()
 int daSnowman_c::Render()
 {
     int s = mType;
-    if (s == 3) return 1;
-    if (s == 2) {
+    if (s == SNOWMAN_TYPE_WATCHER) return 1;
+    if (s == SNOWMAN_TYPE_CAP_WEARER) {
         if (mCapUniqueID)
-            mAnmModel.HideMaterial(0, 2);
+            mAnmModel.HideMaterial(0, SNOWMAN_CAP_MATERIAL);
         else
-            mAnmModel.ShowMaterial(0, 2);
+            mAnmModel.ShowMaterial(0, SNOWMAN_CAP_MATERIAL);
     }
     mAnmModel.dExtSimpleModel_c::Render(&mScale);
     return 1;
@@ -869,7 +882,7 @@ int daSnowman_c::Behavior()
         }
         return 1;
     }
-    if (UpdateKillByInvincibleChar(mWithMeshClsn, mAnmModel, 3))
+    if (UpdateKillByInvincibleChar(mWithMeshClsn, mAnmModel, SNOWMAN_KILL_MODE))
         return 1;
     if (mDeathState != ENEMY_DEATH_NONE) {
         if (UpdateDeath(mWithMeshClsn) && mType == SNOWMAN_TYPE_CAP_WEARER) {
@@ -891,7 +904,7 @@ int daSnowman_c::Behavior()
 
         p = ClosestPlayer();
         if (p != 0) {
-            int param = 0xc;
+            int param = SNOWMAN_CAP_SPAWN_FALL;
             param = param | (p->mCharacter << 8);
             cap = dActor_c::Spawn(kMarioCapId, param, mPos, 0, mAreaId, -1);
             if (cap != 0) {
@@ -941,10 +954,10 @@ int daSnowman_c::InitResources()
     dExtFrameCtrl_c::LoadFile(gSnowmanJumpEdAnimationFile);
 
     mPathId = param1 & SNOWMAN_PATH_ID_PARAM_MASK;
-    mType = ((s32)param1 & 0xff00) >> 8;
-    if (mPathId == 0xff)
+    mType = ((s32)param1 & SNOWMAN_PARAM_KIND_MASK) >> 8;
+    if (mPathId == SNOWMAN_NO_VALUE)
         mPathId = 0;
-    if (mType == 0xff)
+    if (mType == SNOWMAN_NO_VALUE)
         mType = 0;
 
     mHomePos.x = mPos.x;
