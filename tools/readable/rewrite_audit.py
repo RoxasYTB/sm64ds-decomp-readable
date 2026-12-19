@@ -36,7 +36,7 @@ SDK_PREFIX = re.compile(
     r"^_*(OS|OSi|GX|GXi|GXS|GXx|G2|G2x|G2S|DC|IC|G3|G3X|G3i|FX|FXi|MI|MIi|SVC|CARD|CARDi|FS|FSi|PXI|PXIi|SND|SNDi|"
     r"CP|CPi|CTRDG|CTRDGi|WM|WMi|WMSP|MB|MBi|NNS|NNSi|NNSG2d|NNSG3d|NNSSnd|NNSFnd|WBT|WBTi|PM|PMi|"
     r"TP|TPi|RTC|RTCi|SPI|SPIi|DGT|DGTi|MATH|MATHi|MTX|VEC|CRYPTO|ISD|ISDi|PAD|PADi|OS_|EXI|STD|"
-    r"MBP|DWC|NHTTP|SOC|CPS|SSL|WFS|WCM)_")
+    r"MBP|DWC|NHTTP|SOC|CPS|SSL|WFS|WCM|G3OP|FX16|FX32|FX64|FX64C)_")
 RUNTIME = re.compile(
     r"^(_|__|mem|str|sprintf|vsnprintf|snprintf|printf|abs|labs|sqrt|sin|cos|atan|atan2|fabs|"
     r"frexp|ldexp|copysign|floor|ceil|fmod|exp|log|pow|qsort|bsearch|rand|srand|malloc|free|"
@@ -46,7 +46,7 @@ SDK_TYPE = re.compile(
     r"NVRAM|SND|SNDi|NNS|NNSi|RTC|SPI|DGT|MATH)[A-Z]|^(Vec|Mtx)Fx\d")
 BASIC_TYPES = set("u8 u16 u32 u64 s8 s16 s32 s64 vu8 vu16 vu32 vu64 vs8 vs16 vs32 vs64 f32 f64 fx16 fx32 fx64 fx64c "
                   "size_t intptr_t uintptr_t ptrdiff_t wchar_t va_list FILE BOOL decform".split())
-STANDARD = set("fflush raise wcstombs wctomb sqrt atan2 terminate abort exit".split())
+STANDARD = set("fflush raise wcstombs wctomb sqrt atan2 terminate abort exit abs".split())
 TOOLCHAIN = {
     "BuildInfo": "dsd rom looks it up by name",
     "AutoloadCallback": "dsd rom looks it up by name",
@@ -58,6 +58,12 @@ OPERATORS = re.compile(r"^_Z(nw|na|dl|da)[jmPv]")
 SDK_HW = re.compile(r"^(REG|HW|SDK|reg)_")
 CONSTANTS = {"NULL", "TRUE", "FALSE"}
 SDK_HEADER_DIRS = ("include/nitro/", "include/nnsys/", "include/msl/", "include/runtime/")
+
+
+def rom_actor_names(root):
+    """ACTOR_ names spelled from the actor name table in arm9 (KURIBO, WANWAN, OBJ_KEY...)."""
+    data = (root / "extracted" / "dsd" / "arm9" / "arm9.bin").read_bytes()
+    return {"ACTOR_" + m.group(1).decode() for m in re.finditer(rb"(?<=\x00)([A-Z][A-Z0-9_]{1,30})\x00", data)}
 
 
 def rom_file_names(root):
@@ -150,7 +156,7 @@ def asm_lines(text):
     mask = [False] * len(lines)
     i = 0
     while i < len(lines):
-        if re.match(r"^\s*(static\s+|extern\s+\"C\"\s+)?(inline\s+)?asm\b", lines[i]) or \
+        if re.match(r'^\s*(?:(?:static|extern|inline)\s+|"C"\s+)*asm\b', lines[i]) or \
                 re.match(r"^\s*(asm|__asm)\s*\{", lines[i].strip()):
             depth, j, opened = 0, i, False
             while j < len(lines):
@@ -171,8 +177,10 @@ def module_configs(root, files):
     for rel in files:
         m = re.match(r"config/arm9/(?:(itcm|dtcm)/|overlays/(ov\d+)/)?(delinks|symbols)\.txt$", rel)
         if m:
-            mod = m.group(1) or m.group(2) or "main"
-            mods.setdefault(mod, {})[m.group(3)] = rel
+            mods.setdefault(m.group(1) or m.group(2) or "main", {})[m.group(3)] = rel
+        m = re.match(r"config/rom/(main|itcm|dtcm|ov\d+)/(units|labels)\.txt$", rel)
+        if m:
+            mods.setdefault(m.group(1), {})[{"units": "delinks", "labels": "symbols"}[m.group(2)]] = rel
     return mods
 
 
@@ -198,15 +206,30 @@ def symbols(root, rel):
     return out
 
 
-def rom_strings(root):
+def rom_strings(root, typeinfo_only=False):
+    """Names the cartridge spells: the parts of its typeinfo name strings (7daTrs_c,
+    N5dPa_c7level_cE) and, unless typeinfo_only, its zero-terminated strings that are
+    a whole identifier (debug names)."""
     words = set()
-    for p in list((root / "extracted/dsd").rglob("*.bin")):
-        data = p.read_bytes()
-        for m in re.finditer(rb"[A-Za-z_0-9][A-Za-z0-9_]{3,}", data):
-            w = m.group().decode()
-            words.add(w)
-            for n in re.finditer(r"(?=(\d+)([A-Za-z_]\w*))", w):
-                words.add(n.group(2)[:int(n.group(1))])
+    for p in (root / "extracted/dsd").rglob("*.bin"):
+        for m in re.finditer(rb"(?<![\x21-\x7e])([\x21-\x7e]{2,})\x00", p.read_bytes()):
+            s = m.group(1).decode()
+            if not typeinfo_only and re.fullmatch(r"[A-Za-z_]\w*", s):
+                words.add(s)
+            i, parts = (1 if s.startswith("N") else 0), []
+            while i < len(s) and s[i].isdigit():
+                j = i
+                while j < len(s) and s[j].isdigit():
+                    j += 1
+                w = s[j:j + int(s[i:j])]
+                if len(w) != int(s[i:j]) or not re.fullmatch(r"[A-Za-z_]\w*", w):
+                    parts = []
+                    break
+                parts.append(w)
+                i = j + len(w)
+            whole = i == len(s) and not s.startswith("N") or s.startswith("N") and s[i:] == "E"
+            if parts and whole and all(len(w) >= 2 for w in parts) and max(map(len, parts)) >= 4:
+                words.update(parts)
     return words
 
 
@@ -415,14 +438,18 @@ def main():
         R[label + "_worst"] = [f"{b}/{n} {rel}" for b, n, rel in worst[:25]]
 
     import convention
-    imposed_words = set(convention.KEYWORDS) | rom_file_names(ours) | sdk_fields(ours, of)
+    imposed_words = (set(convention.KEYWORDS) | rom_file_names(ours) | sdk_fields(ours, of)
+                     | rom_strings(ours, typeinfo_only=True) | rom_actor_names(ours))
+    for d in module_configs(ours, of).values():
+        imposed_words.update(n for n in symbols(ours, d["symbols"]).values()
+                             if not n.startswith("_Z") and classify_name(n, romwords) == "sdk")
     srcpred = lambda r: is_code(r) and not r.endswith((".h", ".hpp")) and not r.startswith(("tools/",))
     hdrpred = lambda r: r.endswith((".h", ".hpp")) and not r.startswith("tools/")
     compare(srcpred, srcpred, "code")
     compare(hdrpred, hdrpred, "headers")
     toolpred = lambda r: is_tool(r) or r.endswith((".lcf",)) or r in ("build.sh", "Makefile")
     compare(toolpred, lambda r: is_tool(r) or r.endswith(".lcf"), "tools")
-    cfgpred = lambda r: r.startswith("config/") and not re.search(r"/(relocs|delinks|symbols)\.txt$", r)
+    cfgpred = lambda r: r.startswith("config/") and not re.search(r"/(relocs|delinks|symbols|pointers|units|labels)\.txt$", r)
     compare(cfgpred, cfgpred, "config")
     otherpred = lambda r: r.startswith(("notes/", "docs/", "symbols/", "nearmiss/")) or "/" not in r and not r.endswith(".sh")
     compare(otherpred, otherpred, "docs")
