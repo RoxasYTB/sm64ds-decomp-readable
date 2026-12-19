@@ -67,15 +67,15 @@ int Slope_GetSlideAccel(int sel) {
     switch (sel) {
     case 4:
     case 5:
-        return 0xa000;
+        return FX32_CONST(10);
     case 3:
-        return 0x8000;
+        return FX32_CONST(8);
     case 0:
     default:
-        return 0x7000;
+        return FX32_CONST(7);
     case 1:
     case 2:
-        return 0x5000;
+        return FX32_CONST(5);
     }
 }
 

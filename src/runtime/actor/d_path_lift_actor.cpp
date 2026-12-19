@@ -148,10 +148,10 @@ void dPathLiftActor_c::StateFall()
 void dPathLiftActor_c::StateFallInit() {
     if (IsActorID(this, 0x82)) {
         mVertAccel = -0x1000;
-        mTerminalVelocity = -0x1e000;
+        mTerminalVelocity = -FX32_CONST(30);
     } else {
-        mVertAccel = -0x2000;
-        mTerminalVelocity = -0x3c000;
+        mVertAccel = -FX32_CONST(2);
+        mTerminalVelocity = -FX32_CONST(60);
     }
     mTriggerDelay = 250;
     mPrevAngle.x = mAngle.x;

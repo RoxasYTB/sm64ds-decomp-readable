@@ -13,7 +13,7 @@ extern void Camera_LoadProjection(Ov007Camera *cam);
 extern "C" void Camera_FrameItemViews(void) {
     Ov007Camera *cam = gMenuWork->cameras[1];
     Camera_Reset(cam);
-    cam->distance = 0x8000;
+    cam->distance = FX32_CONST(8);
     cam->fovy = 0x4da;
     cam->scaleW = 0x12bb;
     Camera_PlaceEyeOnOrbit(cam);

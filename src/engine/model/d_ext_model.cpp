@@ -772,8 +772,8 @@ dExtFrameCtrl_c::~dExtFrameCtrl_c() {}
 
 void dExtFrameCtrl_c::Advance() {
     u32 f = numFramesAndFlags;
-    s32 len = f & ~0xc0000000;
-    if ((f & 0xc0000000) == 0) {
+    s32 len = f & ~ANIM_FLAG_MASK;
+    if ((f & ANIM_FLAG_MASK) == 0) {
         currFrame = (currFrame + speed + len) % len;
     } else {
         currFrame += speed;
@@ -793,29 +793,29 @@ void dExtFrameCtrl_c::SetAnimation(u16 numFrames, int flags, fx32 speed, u16 sta
 
 u32 dExtFrameCtrl_c::GetFrameCount() const {
     u32 v = numFramesAndFlags;
-    return ((v & 0x3fffffff) << 4) >> 16;
+    return ((v & ANIM_FRAME_COUNT_MASK) << 4) >> 16;
 }
 
 void dExtFrameCtrl_c::SetFlags(int flags) {
-    numFramesAndFlags = (numFramesAndFlags & 0x3fffffff) | flags;
+    numFramesAndFlags = (numFramesAndFlags & ANIM_FRAME_COUNT_MASK) | flags;
 }
 
 int dExtFrameCtrl_c::GetFlags() {
-    return numFramesAndFlags & 0xC0000000;
+    return numFramesAndFlags & ANIM_FLAG_MASK;
 }
 
 int dExtFrameCtrl_c::Finished() {
     u32 f = numFramesAndFlags;
     int cur = currFrame;
-    return cur >= (int)((f & 0x3fffffff) - 1);
+    return cur >= (int)((f & ANIM_FRAME_COUNT_MASK) - 1);
 }
 
 bool dExtFrameCtrl_c::WillHitFrame(int frame) const {
     s32 f = frame << 12;
     s32 next = currFrame + speed;
-    s32 num = numFramesAndFlags & ~0xc0000000;
+    s32 num = numFramesAndFlags & ~ANIM_FLAG_MASK;
 
-    if ((numFramesAndFlags & 0xc0000000) == 0) {
+    if ((numFramesAndFlags & ANIM_FLAG_MASK) == 0) {
         if (next < 0) {
             next = (next + num) % num;
             if ((f >= 0 && f < currFrame) || (next <= f && f < num))

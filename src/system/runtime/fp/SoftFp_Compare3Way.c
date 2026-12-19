@@ -17,6 +17,7 @@
 // invalid-operation flag, the same bit _ll_ufrom_d sets on overflow); when that trap is
 // enabled the routine leaves through SoftFp_TrapFloatFloatResult or SoftFp_TrapDoubleFloatResult carrying a packed
 // exception code.
+#include "softfp_trap.h"
 
 extern unsigned int *__rt_fp_status_addr(void);
 extern float SoftFp_TrapFloatFloatResult(float a, float b, int op);
@@ -814,12 +815,12 @@ _Lb30:
     bx lr
 _Lb38:
     stmdb sp!, {lr}
-    ldr r2, =0x04000049
+    ldr r2, =SOFTFP_EXC_INVALID | SOFTFP_OP_COMPARE_FLOAT
     bl SoftFp_TrapFloatFloatResult
     ldmia sp!, {lr}
     bx lr
 _Lb4c:
-    ldr ip, =0x040000c9
+    ldr ip, =SOFTFP_EXC_INVALID | SOFTFP_OP_COMPARE_DOUBLE
     stmdb sp!, {r12}
     bl SoftFp_TrapDoubleFloatResult
     add sp, sp, #8

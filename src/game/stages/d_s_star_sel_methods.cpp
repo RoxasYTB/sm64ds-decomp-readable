@@ -418,7 +418,7 @@ s32 dScStarSel_c::Render() {
         /* The plates are 0x18000 apart, centred on x = 0, and sit at y = 0x28000. */
         x = -((mPlateCount - 1) * 0x18000 / 2);
         for (i = 1; i <= mPlateCount; i++) {
-            Matrix4x3_FromTranslation(&gScratchMtx, x, 0x28000, 0);
+            Matrix4x3_FromTranslation(&gScratchMtx, x, FX32_CONST(40), 0);
             if (i - 1 == mSelectedPlate) {
                 Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, (gGlobalTimer * 0x300));
                 Matrix4x3_ApplyInPlaceToScale(&gScratchMtx, 0x1400, 0x1400, 0x1400);
@@ -427,7 +427,7 @@ s32 dScStarSel_c::Render() {
             plate = &models[idx];
             plate->mat4x3 = gScratchMtx;
             plate->Render(0);
-            x += 0x18000;
+            x += FX32_CONST(24);
         }
 
         for (i = 0; i < mPlateCount; i++) {

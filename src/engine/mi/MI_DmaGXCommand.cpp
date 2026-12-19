@@ -62,7 +62,7 @@ void MI_SendGXCommandAsync(u32 dmaNo, const void *src, u32 commandLength, MIDmaC
     }
 
     /* G3X_GetCommandFifoStatus() & GX_FIFOSTAT_UNDERHALF */
-    while (!((REG_GXSTAT & 0x7000000) >> 24 & 2)) {
+    while (!((REG_GXSTAT & REG_G3X_GXSTAT_FIFO_MASK) >> REG_G3X_GXSTAT_FIFO_SHIFT & GX_FIFOSTAT_UNDERHALF)) {
     }
 
     MIi_GXDmaParams.isBusy = 1;

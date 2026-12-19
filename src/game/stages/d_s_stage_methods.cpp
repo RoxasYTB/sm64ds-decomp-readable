@@ -4495,14 +4495,14 @@ void Fog::Init(unsigned short color, fx32 nearv, fx32 farv) {
     this->mColor = color;
     this->mShift = 6;
     this->mOffset = 0;
-    if (dist >= 0x80000)
+    if (dist >= FX32_CONST(128))
         dist = 0x7ffff;
     step = (FX32_CONST(256) - (farv << 4) - dist) >> 5;
     p = this->mDensity;
     for (i = 0; i < 32; i++) {
         if (dist <= 0) {
             *p = 0;
-        } else if (dist > 0x80000) {
+        } else if (dist > FX32_CONST(128)) {
             *p = 0x7f;
         } else {
             *p = (dist >> 12);

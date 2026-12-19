@@ -115,7 +115,7 @@ int dPa_c::level_c::splashCallback_c::OnUpdate(
 
         if (particle->velocityAsr3.y < 0 && (y << 3) < gWaterHeight) {
             particle->age = particle->lifetime;
-            Particle::System::NewRipple(x << 3, gWaterHeight + 0x3000, z << 3);
+            Particle::System::NewRipple(x << 3, gWaterHeight + FX32_CONST(3), z << 3);
         }
         particle = particle->next;
     }
@@ -135,7 +135,7 @@ int dPa_c::level_c::bubbleCallback_c::OnUpdate(
 
         if ((y << 3) > gWaterHeight) {
             particle->age = particle->lifetime;
-            Particle::System::NewRipple(x << 3, gWaterHeight + 0x3000, z << 3);
+            Particle::System::NewRipple(x << 3, gWaterHeight + FX32_CONST(3), z << 3);
         }
         particle = particle->next;
     }
@@ -274,7 +274,7 @@ int dPa_c::level_c::checkWaterRippleCallback_c::OnUpdate(
 
         if (particle->velocityAsr3.y < 0 && (y << 3) < gWaterHeight) {
             particle->age = particle->lifetime;
-            Particle::System::NewRipple(x << 3, gWaterHeight + 0x3000, z << 3);
+            Particle::System::NewRipple(x << 3, gWaterHeight + FX32_CONST(3), z << 3);
         }
         particle = particle->next;
     }

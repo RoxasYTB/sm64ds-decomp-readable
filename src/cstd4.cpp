@@ -19,6 +19,7 @@
 #include "file_struc.h"
 #include "nitro/os/mutex.h"
 #include "msl/stdarg.h"
+#include "softfp_trap.h"
 
 extern "C" {
 // HAND-ASM PRIMITIVE: `swp` atomic swap has no C equivalent under mwccarm, so asm is the source.
@@ -219,29 +220,29 @@ void SoftFp_DispatchTrap(int a0, Pair p1, Pair p2, unsigned int flags)
 {
   FpHandlerTable *table = (FpHandlerTable *) SoftFp_GetHandlerTable();
   DispatchFn fn;
-  if ((flags & 0xc00000) == 0)
+  if ((flags & SOFTFP_ROUNDING_MASK) == 0)
   {
-    flags |= __ieee_status(0, 0) & 0xc00000;
+    flags |= __ieee_status(0, 0) & SOFTFP_ROUNDING_MASK;
   }
-  switch (flags & 0x7c000000)
+  switch (flags & SOFTFP_EXC_MASK)
   {
-    case 0x40000000:
+    case SOFTFP_EXC_INEXACT:
       fn = table->handler[4];
       break;
 
-    case 0x04000000:
+    case SOFTFP_EXC_INVALID:
       fn = table->handler[0];
       break;
 
-    case 0x10000000:
+    case SOFTFP_EXC_OVERFLOW:
       fn = table->handler[2];
       break;
 
-    case 0x20000000:
+    case SOFTFP_EXC_UNDERFLOW:
       fn = table->handler[3];
       break;
 
-    case 0x08000000:
+    case SOFTFP_EXC_DIVBYZERO:
       fn = table->handler[1];
       break;
 

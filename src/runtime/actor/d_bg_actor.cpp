@@ -125,8 +125,8 @@ int BgChEvt::NotifyFrontAttacked2(dActor_c *mover) {
     end.x = x;
     end.z = z;
     start.z = z;
-    start.y = y + 0x3c000;
-    end.y = y + 0x3c000;
+    start.y = y + FX32_CONST(60);
+    end.y = y + FX32_CONST(60);
 
     int reach = 0x64;
     if (mover->param1 == 2)
@@ -164,8 +164,8 @@ int BgChEvt::NotifyFrontKicked(dActor_c *mover) {
     end.x = x;
     end.z = z;
     start.z = z;
-    start.y = y + 0x3c000;
-    end.y = y + 0x3c000;
+    start.y = y + FX32_CONST(60);
+    end.y = y + FX32_CONST(60);
 
     int reach = 0x96;
     if (mover->param1 == 2)
@@ -483,9 +483,9 @@ void dBgActor_c::KillByMegaChar(daPly_c &player) {
     v.z = mPos.z;
     Earthquake(v, FX32_CONST(1500));
     mMegaKnockback = 1;
-    mVertAccel = -0x2000;
-    mTerminalVelocity = -0x3c000;
-    mHorzSpeed = 0x14000;
+    mVertAccel = -FX32_CONST(2);
+    mTerminalVelocity = -FX32_CONST(60);
+    mHorzSpeed = FX32_CONST(20);
     mSpeed.y = FX32_CONST(30);
     mPrevAngle.y = Vec3_HorzAngle(&player.mPos, &mPos);
     mMegaKnockbackTimer = 30;

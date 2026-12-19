@@ -17,6 +17,8 @@
 // flag, and check the enable bits, with the trapping and out-of-range paths leaving
 // through SoftFp_TrapDoubleUnary carrying a packed exception code (0x04c000f8 / 0x40c000f8).
 
+#include "softfp_trap.h"
+
 extern unsigned int *__rt_fp_status_addr(void);
 extern double SoftFp_TrapDoubleUnary(double a, int op);
 
@@ -105,13 +107,13 @@ _L108:
     mvn r0, #0
     bx lr
 _L138:
-    ldr r2, =0x04c000f8
+    ldr r2, =SOFTFP_EXC_INVALID | SOFTFP_ROUND_TOWARD_ZERO | SOFTFP_OP_LL_UFROM_D
     stmdb sp!, {lr}
     bl SoftFp_TrapDoubleUnary
     ldmia sp!, {lr}
     bx lr
 _L14c:
-    ldr r2, =0x40c000f8
+    ldr r2, =SOFTFP_EXC_INEXACT | SOFTFP_ROUND_TOWARD_ZERO | SOFTFP_OP_LL_UFROM_D
     stmdb sp!, {lr}
     bl SoftFp_TrapDoubleUnary
     ldmia sp!, {lr}

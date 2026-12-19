@@ -192,7 +192,7 @@ void dEnemyBase_c::KillByAttack(dActor_c *a, dBgCh_Actr *b) {
     mFlags &= ~0x10000000;
     mDeathTimer = 0;
     (this->*sEnemyDeathStartFuncs[mDeathState - 1])(a, b);
-    mVertAccel = -0x2000;
+    mVertAccel = -FX32_CONST(2);
     mFlags &= ~0x10000000;
 }
 
@@ -234,7 +234,7 @@ void dEnemyBase_c::SetLowKnockback(dActor_c *arg) {
         u16 t = sPlayerKnockbackStrength[(u16)arg->param1];
         mHorzSpeed = (t << 0xf) / 50;
     } else {
-        mHorzSpeed = 0x14000;
+        mHorzSpeed = FX32_CONST(20);
     }
     mFlags &= ~1;
     Sound::PlayBank0(NCS_SE_PT_HIT_S, mCamSpacePos);
@@ -257,7 +257,7 @@ void dEnemyBase_c::SetHighKnockback(dActor_c *arg) {
         mHorzSpeed = d1;
         mSpeed.y = (d2 + 0x20) << 12;
     } else {
-        mHorzSpeed = 0xa000;
+        mHorzSpeed = FX32_CONST(10);
         mSpeed.y = FX32_CONST(40);
     }
     mFlags &= ~1;
@@ -295,7 +295,7 @@ void dEnemyBase_c::StartShortKnockbackDeath(dActor_c *a, dBgCh_Actr *) {
     if (IsPlayerActor(a))
         mHorzSpeed = (sPlayerKnockbackStrength[(unsigned short)a->param1] << 15) / 50;
     else
-        mHorzSpeed = 0x14000;
+        mHorzSpeed = FX32_CONST(20);
 
     mHorzSpeed /= 6;
     mDeathTimer = 8;
@@ -679,15 +679,15 @@ void dEnemyBase_c::SpawnMegaCharParticles(dActor_c &other, char *p) {
 void dEnemyBase_c::KillByInvincibleChar(const Vector3_16 &spin, daPly_c &player, fx32) {
     mFlags &= ~0x10000001;
     mPrevAngle.y = Vec3_HorzAngle(&player.mPos, &mPos);
-    mHorzSpeed = 0xa000;
+    mHorzSpeed = FX32_CONST(10);
     mSpeed.y = FX32_CONST(40);
     mDeathTimer = 30;
     mSpinRateX = spin.x;
     mSpinRateY = spin.y;
     mSpinRateZ = spin.z;
     mDeathState = 8;
-    mVertAccel = -0x2000;
-    mTerminalVelocity = -0x32000;
+    mVertAccel = -FX32_CONST(2);
+    mTerminalVelocity = -FX32_CONST(50);
     Sound::PlayBank0(NCS_SE_PT_HIT_S, mCamSpacePos);
     Vector3 pos = mPos;
     pos.y += OnAimedAtWithEgg();

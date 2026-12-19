@@ -35,6 +35,16 @@
  * phase, not this header's problem.
  */
 
+/* The playback flags in the top two bits of numFramesAndFlags, the flags argument
+   of SetAnimation and of every SetAnim/SetFile that forwards to it: with none set
+   the cursor wraps around (a loop), with ANIM_PLAY_ONCE it stops on the last frame
+   (Advance, WillHitFrame). Plain macros, so that no new header name joins the @NNN
+   numbering. */
+#define ANIM_LOOP             0
+#define ANIM_PLAY_ONCE        0x40000000
+#define ANIM_FLAG_MASK        0xc0000000
+#define ANIM_FRAME_COUNT_MASK 0x3fffffff
+
 struct BCA_File;
 struct SharedFilePtr;
 
