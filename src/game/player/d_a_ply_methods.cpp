@@ -877,6 +877,7 @@ extern int Slope_IsSteep(unsigned int sel, int r1);
 
 /* StartEvent ids (mEventId): the once-per-file explanation messages of the
    power-ups and of the first cap; 7 and up are the level events. */
+#define PLAYER_EVENT_NONE 0
 #define PLAYER_EVENT_WING_CAP 1
 #define PLAYER_EVENT_BALLOON 2
 #define PLAYER_EVENT_VANISH 3
@@ -884,6 +885,14 @@ extern int Slope_IsSteep(unsigned int sel, int r1);
 #define PLAYER_EVENT_FIRE 5
 #define PLAYER_EVENT_FIRST_CAP 6
 #define PLAYER_EVENT_FIRST_LEVEL_EVENT 7
+
+/* UpdateEvent's mEventStep: aim the camera, freeze the other actors, open
+   the explanation, wait for it to close, then for the camera to come back. */
+#define PLAYER_EVENT_STEP_AIM_CAMERA 0
+#define PLAYER_EVENT_STEP_FREEZE 1
+#define PLAYER_EVENT_STEP_OPEN_MESSAGE 2
+#define PLAYER_EVENT_STEP_WAIT_MESSAGE 3
+#define PLAYER_EVENT_STEP_WAIT_CAMERA 4
 
 /* St_LevelEnter's mStateStep: the entry kind, from sLevelEnterKindByEntrance by
    entrance; StartLevelEntry moves it to the LOST_LIFE / WITH_STAR variant on a
@@ -4907,14 +4916,14 @@ int daPly_c::UpdateEvent() {
     extern int gNextActorUpdateMask;
     dCamera_c *p;
 
-    if (mEventId == 0) {
+    if (mEventId == PLAYER_EVENT_NONE) {
         return 0;
     }
 
     p = gCamera;
 
     switch (mEventStep) {
-    case 0:
+    case PLAYER_EVENT_STEP_AIM_CAMERA:
         if (mEventId == PLAYER_EVENT_FIRST_CAP) {
             mEventStep++;
         } else {
@@ -4929,13 +4938,13 @@ int daPly_c::UpdateEvent() {
             }
             return 0;
         }
-    case 1:
+    case PLAYER_EVENT_STEP_FREEZE:
         mFlags |= ACTOR_UPDATE_MASK_TALK;
         gNextActorUpdateMask |= ACTOR_UPDATE_MASK_TALK;
         mEventWait = 10;
         mEventStep++;
         break;
-    case 2:
+    case PLAYER_EVENT_STEP_OPEN_MESSAGE:
         if (mEventWait != 0) {
             mEventWait--;
             break;
@@ -4946,7 +4955,7 @@ int daPly_c::UpdateEvent() {
         }
         mEventStep++;
         break;
-    case 3:
+    case PLAYER_EVENT_STEP_WAIT_MESSAGE:
         if (gMsgBoxOpen != 0) {
             break;
         }
@@ -4954,7 +4963,7 @@ int daPly_c::UpdateEvent() {
         mFlags &= ~ACTOR_UPDATE_MASK_TALK;
         gNextActorUpdateMask &= ~ACTOR_UPDATE_MASK_TALK;
         if (mEventId >= PLAYER_EVENT_FIRST_LEVEL_EVENT) {
-            p->mFlags &= ~8;
+            p->mFlags &= ~CAMERA_FLAG_SCRIPT_HOLD;
         }
         p->SetDefaultState(mPlayerNo);
         if (mEventId == PLAYER_EVENT_FIRST_CAP) {
@@ -4964,12 +4973,12 @@ int daPly_c::UpdateEvent() {
             }
         }
         break;
-    case 4:
-        if (p->mFlags & 0x8000) {
+    case PLAYER_EVENT_STEP_WAIT_CAMERA:
+        if (p->mFlags & CAMERA_FLAG_TALK_RESTORE) {
             break;
         }
-        mEventId = 0;
-        mEventStep = 0;
+        mEventId = PLAYER_EVENT_NONE;
+        mEventStep = PLAYER_EVENT_STEP_AIM_CAMERA;
         mFlags &= ~ACTOR_UPDATE_MASK_TALK;
         gNextActorUpdateMask &= ~ACTOR_UPDATE_MASK_TALK;
         break;
@@ -5013,11 +5022,11 @@ void daPly_c::StartEvent(unsigned int idx) {
             return;
         gSaveBlock.file.flags2 |= FILE_FLAGS2_FIRST_CAP_EVENT_DONE;
         break;
-    case 0:
+    case PLAYER_EVENT_NONE:
         break;
     }
     mEventId = (unsigned char)idx;
-    mEventStep = 0;
+    mEventStep = PLAYER_EVENT_STEP_AIM_CAMERA;
 }
 
 /* First-entry events of a level. Nothing outside VS before the intro is done, nothing once a
