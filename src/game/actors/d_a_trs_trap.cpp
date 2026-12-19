@@ -71,6 +71,9 @@ enum d_a_trs_trap_AssetId {
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
+/* Actor id, from symbols/actor_debug_names.tsv. */
+#define ACTOR_BOOK_SWITCH 0xd5
+
 /* daTrsTrap_c::mState for a staircase step. */
 #define STAIRS_STATE_START 0
 #define STAIRS_STATE_RISE 1
@@ -521,7 +524,7 @@ int daTrsTrap_c::InitResources() {
         v16.y = -0x8000;
         v16.z = 0;
         odd = 1;
-        actorId = 0xd5;
+        actorId = ACTOR_BOOK_SWITCH;
         neg1 = -1;
         for (; j < 3; j++) {
             base.x = mHomePos.x - sBookSwitchSpawnOffsets[even];

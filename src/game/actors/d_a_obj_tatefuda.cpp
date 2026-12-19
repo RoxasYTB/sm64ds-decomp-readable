@@ -395,15 +395,15 @@ void daObjTatefuda_c::Carried()
     int flags = mFlags;
     bool t;
 
-    t = flags & 0x400;
+    t = flags & ACTOR_FLAG_THROWN;
     if (t != false) {
         SetState(STATE_THROWN);
     } else {
-        t = flags & 0x2000;
+        t = flags & ACTOR_FLAG_DROPPED;
         if (t != false) {
             SetState(STATE_DROPPED);
         } else {
-            t = flags & 0x100;
+            t = flags & ACTOR_FLAG_HELD;
             if (t == false) {
                 SetState(STATE_DROPPED);
             }
@@ -872,7 +872,7 @@ void daObjTatefuda_c::OnGroundPounded(dActor_c &other)
     if (mPoundsLeft == 0) return;
     if (mPoundCooldown != 0) return;
     Sound::PlayBank3(NCS_SE_SCT_PILE_HIT, mCamSpacePos);
-    if (other.param1 == 2 || ((daPly_c &)other).mIsMega != 0) {
+    if (other.param1 == PLAYER_CHAR_WARIO || ((daPly_c &)other).mIsMega != 0) {
         mPos.y -= (mPoundsLeft * 0x2d) << 12;
         mPoundsLeft = 0;
         UpdateModelPosAndRotY();

@@ -286,7 +286,7 @@ void daWanwan2_c::UpdateChainEndActor() {
         } else {
             dActor_c *a = dActor_c::FindWithID(this->mChainEndActorID);
             if (a != 0) {
-                if (((daStar_c *)a)->mState == 5) {
+                if (((daStar_c *)a)->mState == daStar_c::STATE_COLLECT_BEGIN) {
                     this->mChainEndDone = 1;
                     this->mChainEndActorID = 0;
                     return;
@@ -310,7 +310,7 @@ void daWanwan2_c::UpdateChainEndActor() {
         } else {
             dActor_c *a = dActor_c::FindWithID(this->mChainEndActorID);
             if (a != 0) {
-                if (((daStar_c *)a)->mState == 5) {
+                if (((daStar_c *)a)->mState == daStar_c::STATE_COLLECT_BEGIN) {
                     this->mChainEndDone = 1;
                     this->mChainEndActorID = 0;
                     return;

@@ -210,7 +210,7 @@ void daObjBlockS_c::EnterBroken() {
 void daObjBlockS_c::UpdateInMouth() {
     unsigned int flags = mFlags;
     int t1;
-    t1 = flags & 0x80000;
+    t1 = flags & ACTOR_FLAG_SPAT_OUT;
     t1 = t1 != 0;
 
     if (t1 != 0) {
@@ -470,15 +470,15 @@ void daObjBlockS_c::UpdateCarried() {
     }
 
     flags = mFlags;
-    t = flags & 0x400;
+    t = flags & ACTOR_FLAG_THROWN;
     if (t != false) {
         SetState(STATE_THROWN);
     } else {
-        t = flags & 0x2000;
+        t = flags & ACTOR_FLAG_DROPPED;
         if (t != false) {
             SetState(STATE_BOUNCING);
         } else {
-            t = flags & 0x100;
+            t = flags & ACTOR_FLAG_HELD;
             if (t == false) {
                 SetState(STATE_IDLE);
             }

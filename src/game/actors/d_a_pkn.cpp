@@ -607,7 +607,7 @@ int daPkn_c::CheckHits()
             if (IsPlayerActor(actor)) {
                 flags = mdCcAc_c1.hitFlags & 0x26ff0;
                 if (flags != 0) {
-                    if (flags & 0x10) {
+                    if (flags & DCC_MEGA_CHARACTER) {
                         actor->IncMegaKillCount();
                         PlayBank3SoundAtPosition(NCS_SE_SCT_HIT_SMALL, &mCamSpacePos);
                     }
@@ -647,7 +647,7 @@ int daPkn_c::CheckHits()
             if (IsPlayerActor(actor)) {
                 flags = mdCcAc_c2.hitFlags & 0x26ff0;
                 if (flags != 0) {
-                    if (flags & 0x10) {
+                    if (flags & DCC_MEGA_CHARACTER) {
                         actor->IncMegaKillCount();
                         PlayBank3SoundAtPosition(NCS_SE_SCT_HIT_SMALL, &mCamSpacePos);
                     }
