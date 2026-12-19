@@ -133,7 +133,7 @@ struct OamAttr;
 #include "sound_data.h"
 
 /* PrepareTalk ducks the music to this volume (of SOUND_VOLUME_MAX) under a dialogue. */
-#define MSG_TALK_MUSIC_VOLUME 0x40
+#define MSG_TALK_MUSIC_VOLUME SOUND_VOLUME_HALF
 
 /* gGameMode (CURRENT_GAMEMODE) is 2 while the fall-in-front-of-castle
  * cutscene runs: ContinueKuppaScriptIfNecessary stores 2 only when the

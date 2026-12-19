@@ -60,6 +60,12 @@
 #define OAM_ATTR01_FLIP_MASK       0x30000000
 #define OAM_ATTR01_SHAPE_SIZE_MASK 0xc000c000
 #define OAM_ATTR01_OFFSCREEN       0xc0 /* y 192: an unused entry, below the screen */
+#define OAM_ATTR0_Y_MASK           0xff  /* attr0's y */
+#define OAM_ATTR1_X_MASK           0x1ff /* attr1's 9-bit x... */
+#define OAM_X_NEGATIVE             0x100 /* ...negative from here on */
+#define OAM_X_RANGE                0x200
+#define OAM_MODE_BITMAP            3     /* GX_OAM_MODE_BITMAPOBJ: no colour-mode bit */
+#define OAM_TABLE_SIZE             0x400 /* OAM_NUM_ATTRS entries of 8 bytes */
 
 extern u8 gOamMainScreenOnly[]; /* sub-OAM suppress flag / single-buffer select */
 /* OBJ width, then height. Each row is stride 4. */
@@ -235,8 +241,8 @@ void OAM::Render(bool sub, struct OamAttr *attr_, int xOff, int yOff, int palett
         {
             int t = attr->x;
             s8 u;
-            if (t >= 0x100)
-                t -= 0x200;
+            if (t >= OAM_X_NEGATIVE)
+                t -= OAM_X_RANGE;
             x = t;
             u = attr->y;
             w = GetObjWidth(attr->shape, attr->size);
@@ -373,24 +379,24 @@ void OAM::Render(bool sub, struct OamAttr *attr_, int xOff, int yOff, int palett
                 maskbits = a01 & OAM_ATTR01_SHAPE_SIZE_MASK;
                 mosaic = (a01 << 19) >> 31;
                 if (ipVal == OAM_ATTR01_AFFINE || ipVal == OAM_ATTR01_AFFINE_DOUBLE) {
-                    if (om == 3)
+                    if (om == OAM_MODE_BITMAP)
                         dst->attr01 =
                             ipVal |
-                            ((maskbits | ((y & 0xff) | (aff << 25) | (om << 10) | (mosaic << 12))) |
-                             ((x & 0x1ff) << 16));
+                            ((maskbits | ((y & OAM_ATTR0_Y_MASK) | (aff << 25) | (om << 10) | (mosaic << 12))) |
+                             ((x & OAM_ATTR1_X_MASK) << 16));
                     else
                         dst->attr01 =
-                            ipVal | ((maskbits | ((y & 0xff) | ((aff << 25) | (color << 13)) |
+                            ipVal | ((maskbits | ((y & OAM_ATTR0_Y_MASK) | ((aff << 25) | (color << 13)) |
                                                   (om << 10) | (mosaic << 12))) |
-                                     ((x & 0x1ff) << 16));
-                } else if (om == 3)
-                    dst->attr01 = ipVal | ((maskbits | ((y & 0xff) | (om << 10) | (mosaic << 12))) |
-                                           ((x & 0x1ff) << 16));
+                                     ((x & OAM_ATTR1_X_MASK) << 16));
+                } else if (om == OAM_MODE_BITMAP)
+                    dst->attr01 = ipVal | ((maskbits | ((y & OAM_ATTR0_Y_MASK) | (om << 10) | (mosaic << 12))) |
+                                           ((x & OAM_ATTR1_X_MASK) << 16));
                 else
                     dst->attr01 =
                         ipVal |
-                        ((maskbits | ((y & 0xff) | (color << 13) | (om << 10) | (mosaic << 12))) |
-                         ((x & 0x1ff) << 16));
+                        ((maskbits | ((y & OAM_ATTR0_Y_MASK) | (color << 13) | (om << 10) | (mosaic << 12))) |
+                         ((x & OAM_ATTR1_X_MASK) << 16));
                 dst->attr2 = (u16)((tile | (priVal << 10)) | (palVal << 12));
             }
         }
@@ -435,15 +441,15 @@ OamAttr *OAM::Render(bool draw, OamAttr *obj_, int px, int py, int pal, int prio
     } else {
         counter = &objCountSub;
         cnt = *counter;
-        if (cnt >= 128) {
+        if (cnt >= OAM_NUM_ATTRS) {
             return 0;
         }
         res = &bufferSub[cnt];
         affctr = &curAffineSetSub;
     }
     x = obj->x;
-    if (x >= 0x100) {
-        x -= 0x200;
+    if (x >= OAM_X_NEGATIVE) {
+        x -= OAM_X_RANGE;
     }
     y = (s8)obj->y;
     w = OAM::GetObjWidth(obj->shape, obj->size);
@@ -518,9 +524,9 @@ OamAttr *OAM::Render(bool draw, OamAttr *obj_, int px, int py, int pal, int prio
                 return 0;
             }
             if (obj->rsMode == 1) {
-                flags = 0x100;
+                flags = OAM_ATTR01_AFFINE;
             } else {
-                flags = 0x300;
+                flags = OAM_ATTR01_AFFINE_DOUBLE;
             }
         } else {
             idx = 0;
@@ -535,30 +541,30 @@ OamAttr *OAM::Render(bool draw, OamAttr *obj_, int px, int py, int pal, int prio
             tiles = obj->charNo;
             {
                 dep = obj->colorMode;
-                mask = obj->attr01 & 0xc000c000;
+                mask = obj->attr01 & OAM_ATTR01_SHAPE_SIZE_MASK;
                 mosaic = obj->mosaic;
                 mode = obj->objMode;
             }
-            if ((flags == 0x100) || (flags == 0x300)) {
-                if (mode == 3) {
+            if ((flags == OAM_ATTR01_AFFINE) || (flags == OAM_ATTR01_AFFINE_DOUBLE)) {
+                if (mode == OAM_MODE_BITMAP) {
                     res->attr01 =
                         flags |
-                        ((mask | ((((y & 0xff) | (idx << 25)) | (mode << 10)) | (mosaic << 12))) |
-                         ((x & 0x1ff) << 16));
+                        ((mask | ((((y & OAM_ATTR0_Y_MASK) | (idx << 25)) | (mode << 10)) | (mosaic << 12))) |
+                         ((x & OAM_ATTR1_X_MASK) << 16));
                 } else {
                     res->attr01 =
                         flags |
-                        ((mask | ((((y & 0xff) | ((idx << 25) | (dep << 13))) | (mode << 10)) |
+                        ((mask | ((((y & OAM_ATTR0_Y_MASK) | ((idx << 25) | (dep << 13))) | (mode << 10)) |
                                   (mosaic << 12))) |
-                         ((x & 0x1ff) << 16));
+                         ((x & OAM_ATTR1_X_MASK) << 16));
                 }
-            } else if (mode == 3) {
-                res->attr01 = flags | ((mask | (((y & 0xff) | (mode << 10)) | (mosaic << 12))) |
-                                       ((x & 0x1ff) << 16));
+            } else if (mode == OAM_MODE_BITMAP) {
+                res->attr01 = flags | ((mask | (((y & OAM_ATTR0_Y_MASK) | (mode << 10)) | (mosaic << 12))) |
+                                       ((x & OAM_ATTR1_X_MASK) << 16));
             } else {
                 res->attr01 =
-                    flags | ((mask | (((y & 0xff) | (dep << 13) | (mode << 10)) | (mosaic << 12))) |
-                             ((x & 0x1ff) << 16));
+                    flags | ((mask | (((y & OAM_ATTR0_Y_MASK) | (dep << 13) | (mode << 10)) | (mosaic << 12))) |
+                             ((x & OAM_ATTR1_X_MASK) << 16));
             }
             res->attr2 = (tiles | (prio << 10)) | (pal << 12);
         }
@@ -587,22 +593,22 @@ void OAM::Render(bool draw, OamAttr *obj_, int px, int py, int pal, int prio, Ma
     if (!draw || gOamMainScreenOnly[0] == 1) {
         counter = &objCountMain;
         cnt = *counter;
-        if (cnt >= 128)
+        if (cnt >= OAM_NUM_ATTRS)
             return;
         res = &bufferMain[cnt];
         affctr = &curAffineSetMain;
     } else {
         counter = &objCountSub;
         cnt = *counter;
-        if (cnt >= 128)
+        if (cnt >= OAM_NUM_ATTRS)
             return;
         res = &bufferSub[cnt];
         affctr = &curAffineSetSub;
     }
 
     x = obj->x;
-    if (x >= 0x100)
-        x -= 0x200;
+    if (x >= OAM_X_NEGATIVE)
+        x -= OAM_X_RANGE;
     y = (s8)obj->y;
     x += px;
     y += py;
@@ -639,9 +645,9 @@ void OAM::Render(bool draw, OamAttr *obj_, int px, int py, int pal, int prio, Ma
             if (idx == -1)
                 return;
             if (obj->rsMode == 1)
-                flags = 0x100;
+                flags = OAM_ATTR01_AFFINE;
             else
-                flags = 0x300;
+                flags = OAM_ATTR01_AFFINE_DOUBLE;
         } else {
             idx = 0;
             flags = obj->attr01 & 0x30000000;
@@ -651,28 +657,28 @@ void OAM::Render(bool draw, OamAttr *obj_, int px, int py, int pal, int prio, Ma
             u32 mode, mosaic, mask, dep, tiles;
             tiles = obj->charNo;
             dep = obj->colorMode;
-            mask = obj->attr01 & 0xc000c000;
+            mask = obj->attr01 & OAM_ATTR01_SHAPE_SIZE_MASK;
             mosaic = obj->mosaic;
             mode = obj->objMode;
 
             if (flags == 0x100 || flags == 0x300) {
-                if (mode == 3)
+                if (mode == OAM_MODE_BITMAP)
                     res->attr01 =
-                        flags | (mask | ((y & 0xff) | (idx << 25) | (mode << 10) | (mosaic << 12)) |
-                                 ((x & 0x1ff) << 16));
+                        flags | (mask | ((y & OAM_ATTR0_Y_MASK) | (idx << 25) | (mode << 10) | (mosaic << 12)) |
+                                 ((x & OAM_ATTR1_X_MASK) << 16));
                 else
                     res->attr01 = flags | (mask |
-                                           ((y & 0xff) | ((idx << 25) | (dep << 13)) |
+                                           ((y & OAM_ATTR0_Y_MASK) | ((idx << 25) | (dep << 13)) |
                                             (mode << 10) | (mosaic << 12)) |
-                                           ((x & 0x1ff) << 16));
+                                           ((x & OAM_ATTR1_X_MASK) << 16));
             } else {
-                if (mode == 3)
-                    res->attr01 = flags | (mask | ((y & 0xff) | (mode << 10) | (mosaic << 12)) |
-                                           ((x & 0x1ff) << 16));
+                if (mode == OAM_MODE_BITMAP)
+                    res->attr01 = flags | (mask | ((y & OAM_ATTR0_Y_MASK) | (mode << 10) | (mosaic << 12)) |
+                                           ((x & OAM_ATTR1_X_MASK) << 16));
                 else
                     res->attr01 =
-                        flags | (mask | ((y & 0xff) | (dep << 13) | (mode << 10) | (mosaic << 12)) |
-                                 ((x & 0x1ff) << 16));
+                        flags | (mask | ((y & OAM_ATTR0_Y_MASK) | (dep << 13) | (mode << 10) | (mosaic << 12)) |
+                                 ((x & OAM_ATTR1_X_MASK) << 16));
             }
             res->attr2 = tiles | (prio << 10) | (pal << 12);
         }
@@ -709,8 +715,8 @@ void OAM::Flush()
     /* Flush the two 0x400-byte staging buffers out of the data cache so the
      * DMA that follows reads what the CPU just wrote. 0x400 is 128 entries
      * of 8 bytes, the full hardware OAM. */
-    DC_FlushRange(bufferMain, 0x400);
-    DC_FlushRange(bufferSub, 0x400);
+    DC_FlushRange(bufferMain, OAM_TABLE_SIZE);
+    DC_FlushRange(bufferSub, OAM_TABLE_SIZE);
 }
 
 /* -------------------------------------------------------------------------- */

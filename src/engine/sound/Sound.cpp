@@ -312,7 +312,7 @@ void LoadAndSetMusic_Layer1(int j)
     } else {
         if (!(gSubSoundID >= 0 && gCurrentMusicID >= 0 && sLayer1Music == j))
             Sound_StartSeq(&sMusicHandle, j);
-        MoveVolumeUnlessMuted(&sMusicHandle, 0x7f, 0);
+        MoveVolumeUnlessMuted(&sMusicHandle, SOUND_VOLUME_MAX, 0);
         NNS_SndPlayerStopSeq(&sSubHandle, 0);
     }
     gCurrentMusicID = j;
@@ -379,8 +379,8 @@ void PauseMusic(void)
         if (sSavedMusicVolume < 0) {
             sSavedMusicVolume = sMusicVolumeTarget;
             sSavedSubVolume = sSubVolumeTarget;
-            sMusicVolumeTarget = 0x40;
-            sSubVolumeTarget = 0x40;
+            sMusicVolumeTarget = SOUND_VOLUME_HALF;
+            sSubVolumeTarget = SOUND_VOLUME_HALF;
             sVolumeRampStep = 0xc999;
         }
     } else {
@@ -414,8 +414,8 @@ extern "C" void DuckMusicVolume(void) {
         return;
     sSavedMusicVolume = sMusicVolumeTarget;
     sSavedSubVolume = sSubVolumeTarget;
-    sMusicVolumeTarget = 0x40;
-    sSubVolumeTarget = 0x40;
+    sMusicVolumeTarget = SOUND_VOLUME_HALF;
+    sSubVolumeTarget = SOUND_VOLUME_HALF;
     sVolumeRampStep = 0xc999;
 }
 
@@ -468,8 +468,8 @@ bool PlaySub(unsigned int a, unsigned int b, unsigned int c, int d, int e) {
         if (x < 0 || e) {
             if (x != a) {
                 gSubSoundID = a;
-                if (a != 0x35 && a != 0x36) {
-                    if (a != 0x2e)
+                if (a != NCS_BGM_MERRY && a != NCS_BGM_PUKKUN) {
+                    if (a != NCS_BGM_MUGEN)
                         gSubVolume = c & 0xff;
                 }
                 Sound_StartSeq(&sSubHandle, a);
