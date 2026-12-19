@@ -47,6 +47,9 @@ enum daObjSm_Lift_c_AssetId { ASSET_SM_LIFT_BMD = 0x06b3, ASSET_SM_LIFT_KCL = 0x
 
 /* Positions are shifted right by this to build a model or shadow matrix translation. */
 #define OBJ_SM_LIFT_POS_SHIFT 3
+#define OBJ_SM_LIFT_MEGA_KILL_ANGLE DEG(45) /* UpdateKillByMegaChar's angle */
+#define OBJ_SM_LIFT_TILT_STEP 0xc0 /* per-frame step of the lift's tilt toward its target (about 1.1 degrees) */
+#define OBJ_SM_LIFT_NO_PATH 0xff /* path id meaning "no path": the lift does not load */
 
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjSm_Lift_c_ActorId {
@@ -104,7 +107,7 @@ int daObjSm_Lift_c::Behavior() {
     s16 target;
     dActor_c *other;
 
-    if (UpdateKillByMegaChar(0x2000, 0, 0, 0) != 0)
+    if (UpdateKillByMegaChar(OBJ_SM_LIFT_MEGA_KILL_ANGLE, 0, 0, 0) != 0)
         return 1;
 
     if (DecIfAbove0_Byte(&mPauseTimer) == 0)
@@ -116,8 +119,7 @@ int daObjSm_Lift_c::Behavior() {
         int dist = Vec3_HorzDist(&mPos, otherPos);
         target =
             (s16)(FX_MUL(dist,
-                         FX_CosIdx((u16)(s16)AngleDiff(Vec3_HorzAngle(&mPos, otherPos), mAngle.y) >>
-                                   4)) /
+                         FX_CosIdx((u16)(s16)AngleDiff(Vec3_HorzAngle(&mPos, otherPos), mAngle.y) >> 4)) /
                   256);
     } else {
         if (mNodeStep > 0 && mNodeIndex == 1) {
@@ -128,7 +130,7 @@ int daObjSm_Lift_c::Behavior() {
         }
         target = 0;
     }
-    ApproachLinear(mAngle.x, target, 0xc0);
+    ApproachLinear(mAngle.x, target, OBJ_SM_LIFT_TILT_STEP);
 
     if (mMoving != 0) {
         int idx2;
@@ -210,7 +212,7 @@ int daObjSm_Lift_c::Behavior() {
 
 s32 daObjSm_Lift_c::InitResources() {
     mPathId = param1 & OBJ_SM_LIFT_PATH_ID_PARAM_MASK;
-    if (mPathId == 0xff)
+    if (mPathId == OBJ_SM_LIFT_NO_PATH)
         return 0;
     BMD_File *f = dExtSimpleModel_c::LoadFile(gSmLiftModelFile);
     mModel.SetFile(f, 1, -1);

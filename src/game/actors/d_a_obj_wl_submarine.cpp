@@ -31,6 +31,7 @@ enum daObjWlSubmarine_c_AssetId {
 
 /* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
 #define OBJ_WL_SUBMARINE_CLSN_SCALE 0x199
+#define OBJ_WL_SUBMARINE_SAVE_FLAGS 0x204 /* gSaveBlock.file.flags1 bits (unnamed): while either is set the collider stays disabled; see d_a_obj_bk_killerdai.cpp */
 
 /* BSS file homes (symbols.txt); Init loads them, Cleanup releases them. */
 extern ModelFile Submarine_ModelFile;
@@ -73,7 +74,7 @@ s32 daObjWlSubmarine_c::InitResources() {
         mMeshCollider.SetFile(k, mClsnMat, OBJ_WL_SUBMARINE_CLSN_SCALE, mAngle.y,
                               *reinterpret_cast<CLPS_Block *>(&sObjWlSubmarineClps));
     }
-    if (gSaveBlock.file.flags1 & 0x204)
+    if (gSaveBlock.file.flags1 & OBJ_WL_SUBMARINE_SAVE_FLAGS)
         return 0;
     mMeshCollider.Enable(this);
     return 1;

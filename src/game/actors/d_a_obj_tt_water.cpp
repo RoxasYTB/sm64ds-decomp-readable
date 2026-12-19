@@ -14,6 +14,8 @@
  */
 
 /* Runtime asset handles resolved through the overlay 0 file table. */
+#define OBJ_TT_WATER_POLYGON_ID 0x14 /* SetFile: the model's polygon ID */
+#define OBJ_TT_WATER_DRAIN_EVENT_BIT 0xe /* Event bit set when the drain lid (d_a_obj_tt_futa) is pounded off; the water and lid read it */
 enum daObjTtWater_c_AssetId { ASSET_TT_OBJ_WATER_BMD = 0x06c7, ASSET_TT_OBJ_WATER_KCL = 0x06c8 };
 
 #include "daObjTtWater_c.h"
@@ -56,7 +58,7 @@ int daObjTtWater_c::Render() {
 }
 
 int daObjTtWater_c::Behavior() {
-    if (Event::GetBit(0xe)) {
+    if (Event::GetBit(OBJ_TT_WATER_DRAIN_EVENT_BIT)) {
         if (mPos.y <= mMinPosY) {
             if (Sound::PlaySecretSound(this, &mSoundTimer))
                 MarkForDestruction();
@@ -78,7 +80,7 @@ int daObjTtWater_c::Behavior() {
 
 int daObjTtWater_c::InitResources() {
     BMD_File *m = dExtSimpleModel_c::LoadFile(gTtObjWaterModelFile);
-    mModel.SetFile(m, 1, 0x14);
+    mModel.SetFile(m, 1, OBJ_TT_WATER_POLYGON_ID);
     dExtAnmTexSRT_c::Prepare(*(BMD_File *)gTtObjWaterModelFile.filePtr, sObjTtWaterTexAnim);
     mTextureTransformer.SetFile(sObjTtWaterTexAnim, ANIM_LOOP, FX32_ONE, 0);
     UpdateModelPosAndRotY();
@@ -87,7 +89,7 @@ int daObjTtWater_c::InitResources() {
     mMeshCollider.SetFile(mc, mClsnMat, FX32_CONST(1.0), mAngle.y, sObjTtWaterClps);
     mMeshCollider.Enable(this);
     mMinPosY = mPos.y - FX32_CONST(60);
-    return Event::GetBit(0xe) == 0;
+    return Event::GetBit(OBJ_TT_WATER_DRAIN_EVENT_BIT) == 0;
 }
 
 /* Reconstructed source-style name: SM64DS proves daObjTtWater_c through

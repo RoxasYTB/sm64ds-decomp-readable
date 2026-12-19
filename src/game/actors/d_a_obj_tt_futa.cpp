@@ -17,6 +17,7 @@ enum daObjTtFuta_c_AssetId { ASSET_TT_OBJ_FUTA_BMD = 0x06c5, ASSET_TT_OBJ_FUTA_K
 #include "sound_data.h"
 
 /* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
+#define OBJ_TT_FUTA_DRAIN_EVENT_BIT 0xe /* Event bit set when the drain lid (d_a_obj_tt_futa) is pounded off; the water and lid read it */
 #define OBJ_TT_FUTA_CLSN_SCALE 0x199
 
 /* BSS file homes; Init loads them, Cleanup releases them. Defined at the
@@ -41,7 +42,7 @@ void daObjTtFuta_c::OnGroundPounded(dActor_c &other) {
     Vector3 *v = &other.mPos;
     Particle::System::NewSimple(kPtclDrainLidPounded, v->x, v->y, v->z);
     Sound::PlayBank3(NCS_SE_SCT_WALLCRASH, mCamSpacePos);
-    Event::SetBit(0xe);
+    Event::SetBit(OBJ_TT_FUTA_DRAIN_EVENT_BIT);
     MarkForDestruction();
 }
 
@@ -71,7 +72,7 @@ s32 daObjTtFuta_c::InitResources() {
     UpdateClsnPosAndRot();
     KCL_File *k = dBgW_Kc::LoadFile(gTtObjFutaCollisionFile);
     mMeshCollider.SetFile(k, mClsnMat, OBJ_TT_FUTA_CLSN_SCALE, mAngle.y, sObjTtFutaClps);
-    return Event::GetBit(0xe) == 0;
+    return Event::GetBit(OBJ_TT_FUTA_DRAIN_EVENT_BIT) == 0;
 }
 
 /* TT_FUTA factory. */
