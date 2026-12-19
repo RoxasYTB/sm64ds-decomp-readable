@@ -34,6 +34,20 @@
 
 /* Opacity (0..31) of the drop shadow. */
 #define PG_BBY_SHADOW_ALPHA 15
+#define PG_BBY_TURN_RATE 0x514 /* ApproachLinear step of its yaw toward the player/target while fleeing and approaching */
+#define PG_BBY_WALK_TURN_RATE 0x2bc /* ... while it walks to its mother */
+#define PG_BBY_FOOT_FRAME_A 9 /* walk-animation frames on which a foot comes down */
+#define PG_BBY_FOOT_FRAME_B 0x15
+#define PG_BBY_CRY_FRAME_A 0x10 /* frames of the idle animation on which it squeaks (param1 0 only) */
+#define PG_BBY_CRY_FRAME_B 0x25
+#define EATEN_STEP_SHOW_MESSAGE 1 /* mSubState while eaten: the carrier says its line... */
+#define EATEN_STEP_WAIT_TALK_END 2 /* ...then lets go once the talk ends... */
+#define EATEN_STEP_WAIT_SPIT 3 /* ...then waits to be spat out */
+#define PG_BBY_PERCENT 100
+#define PG_BBY_IDX_MASK 0xff /* the carry-offset index is a byte */
+#define PG_BBY_BOUNCE_PERCENT 40 /* the spat-out hop keeps this share of the fall speed */
+#define PG_BBY_CARRY_WARIO_OFFSET 2 /* Wario's carry offsets are two entries past Mario's in gPenguinBabyCarryOffsets */
+#define PG_BBY_GROUND_MAX_DROP FX32_CONST(1.5625) /* a step is undone if the ground below it is further than this from the baby */
 
 /* daPgBby_c::mSubState in StateKeepDistance. */
 #define KEEP_STEP_FLEE 0
@@ -195,7 +209,7 @@ int daPgBby_c::StateKeepDistanceUpdate() {
     switch (mSubState) {
     case KEEP_STEP_FLEE:
         angle = (Vec3_HorzAngle(&mPos, &player->mPos) + DEG(180));
-        ApproachLinear(mAngle.y, angle, 0x514);
+        ApproachLinear(mAngle.y, angle, PG_BBY_TURN_RATE);
         mPrevAngle.y = mAngle.y;
         mHorzSpeed = FX32_CONST(5);
         if (dist >= FX32_CONST(450)) {
@@ -204,7 +218,7 @@ int daPgBby_c::StateKeepDistanceUpdate() {
         break;
     case KEEP_STEP_APPROACH:
         angle = Vec3_HorzAngle(&mPos, &player->mPos);
-        ApproachLinear(mAngle.y, angle, 0x514);
+        ApproachLinear(mAngle.y, angle, PG_BBY_TURN_RATE);
         mPrevAngle.y = mAngle.y;
         mHorzSpeed = FX32_CONST(5);
         if (dist > FX32_CONST(900)) {
@@ -241,7 +255,7 @@ int daPgBby_c::StateKeepDistanceUpdate() {
     mCylClsn.Update();
     if (mAnmModel.file == (BCA_File *)gPenguinBabyWalkAnimationFile.filePtr) {
         frame = (((u32)mAnmModel.currFrame << 4) >> 16);
-        if (frame == 9 || frame == 0x15) {
+        if (frame == PG_BBY_FOOT_FRAME_A || frame == PG_BBY_FOOT_FRAME_B) {
             PlayBank3SoundAt(NCS_SE_SCT_SPN_WALK, &mCamSpacePos);
         }
     }
@@ -328,7 +342,7 @@ int daPgBby_c::StateHeldUpdate() {
     mCylClsn.Clear();
     if (param1 == 0) {
         u32 frame = (u32)(mAnmModel.currFrame << 4) >> 16;
-        if (frame == 0x10 || frame == 0x25) {
+        if (frame == PG_BBY_CRY_FRAME_A || frame == PG_BBY_CRY_FRAME_B) {
             PlayBank3SoundAt(NCS_SE_SCT_SPN_VOICE, &mCamSpacePos);
         }
     }
@@ -354,7 +368,7 @@ int daPgBby_c::StateWalkToMotherUpdate() {
     } else if (dist < FX32_CONST(200)) {
         tgt = (Vec3_HorzAngle(&mPos, &mMother->mPos) + DEG(180));
     }
-    ApproachLinear(mAngle.y, tgt, 0x2bc);
+    ApproachLinear(mAngle.y, tgt, PG_BBY_WALK_TURN_RATE);
     mPrevAngle.y = mAngle.y;
     mAnmModel.Advance();
     UpdatePos(&mCylClsn);
@@ -365,7 +379,7 @@ int daPgBby_c::StateWalkToMotherUpdate() {
     mCylClsn.Update();
     {
         int frame = ((unsigned)(mAnmModel.currFrame << 4) >> 16);
-        if (frame == 9 || frame == 0x15) {
+        if (frame == PG_BBY_FOOT_FRAME_A || frame == PG_BBY_FOOT_FRAME_B) {
             PlayBank3SoundAt(NCS_SE_SCT_SPN_WALK, &mCamSpacePos);
         }
     }
@@ -402,7 +416,7 @@ int daPgBby_c::StateEatenUpdate()
         }
         break;
     }
-    case 1:
+    case EATEN_STEP_SHOW_MESSAGE:
     {
         if (mCarrier->ShowMessage(*this, PG_BBY_MSG_STATE_EATEN_UPDATE, 0, 0, 0)) {
             PlayBank3SoundAt(NCS_SE_SCT_SPN_VOICE, &mCamSpacePos);
@@ -414,13 +428,13 @@ int daPgBby_c::StateEatenUpdate()
         }
         break;
     }
-    case 2:
+    case EATEN_STEP_WAIT_TALK_END:
         if (mCarrier->GetTalkState() == PLAYER_TALK_NONE) {
             mCarrier->DropActor();
             mSubState++;
         }
         break;
-    case 3:
+    case EATEN_STEP_WAIT_SPIT:
     {
         int spat = (mFlags & ACTOR_FLAG_SPAT_OUT) != 0;
         if (spat) {
@@ -461,7 +475,7 @@ int daPgBby_c::StateSpatOutEnter()
     posX = &mPos.x;
     angle = eater->mAngle.y;
     dist = FX32_CONST(80);
-    round = 0x800;
+    round = FX32_CONST(0.5);
     mAngle.y = angle;
     angle = mAngle.y;
     posY = &mPos.y;
@@ -511,7 +525,7 @@ int daPgBby_c::StateSpatOutUpdate()
 {
     dBgCh_Actr_UpdateContinuous_Veneer(&mWithMeshClsn);
     if (mWithMeshClsn.JustHitGround()) {
-        mSpeed.y = (mSpeed.y * -0x28) / 100;
+        mSpeed.y = (mSpeed.y * -PG_BBY_BOUNCE_PERCENT) / PG_BBY_PERCENT;
     } else if (mWithMeshClsn.IsOnGround()) {
         mSpeed.y = 0;
         mWithMeshClsn.ClearLimMovFlag();
@@ -539,7 +553,7 @@ void daPgBby_c::UpdateModelAndShadow() {
             idx = 1;
         }
         if (mCarrier->param1 == PLAYER_CHAR_WARIO) {
-            idx = (idx + 2) & 0xff;
+            idx = (idx + PG_BBY_CARRY_WARIO_OFFSET) & PG_BBY_IDX_MASK;
         }
         carry = UpdateCarry(*mCarrier, gPenguinBabyCarryOffsets[idx]);
         mAnmModel.mat4x3 = *carry;
@@ -616,7 +630,7 @@ int daPgBby_c::GuardStepHeight() {
             v.z = z;
         }
         ground.SetObjAndPos(v, this);
-        if (ground.DetectClsn() == 0 || Abs(ground.clsnY - mPos.y) > 0x1900) {
+        if (ground.DetectClsn() == 0 || Abs(ground.clsnY - mPos.y) > PG_BBY_GROUND_MAX_DROP) {
             mPos.x = mPrevPos.x;
             mPos.y = mPrevPos.y;
             mPos.z = mPrevPos.z;
