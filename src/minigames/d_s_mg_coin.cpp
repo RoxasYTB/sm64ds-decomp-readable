@@ -82,6 +82,47 @@ enum dScMgCoin_c_AssetId {
 #define COIN_SCREEN_BYTES     0x800 /* one 32x32 BG screen */
 #define COIN_OBJ_PLTT_BYTES   0x100
 #define COIN_TOP_SCREEN_Y_OFFSET 0x20
+#define COIN_BAG_PARK_FRAMES  0x30  /* the bag waits this long parked before the blocks spawn */
+#define COIN_CAPTION_LOOP_FRAMES 8   /* frames of the looping caption animation */
+#define COIN_CAPTION_RELEASE_FRAME 2 /* count-in frame at which the bag is released and the ready sound plays */
+#define COIN_CAPTION_COUNT_IN_FRAMES 4
+#define COIN_CAPTION_START_SPRITE 3
+#define COIN_POPUP_FRAMES     24
+#define COIN_BURST_SPARKLES   4     /* sparkles spawned per coin */
+#define COIN_NUM_SPARKLES     32
+#define COIN_POPUP_TILE_X     0x10  /* x of the first popup tile */
+#define COIN_SCORE_LABEL_PLAYER 8   /* sCoinScorePlayerSprites entries of the score panels */
+#define COIN_SCORE_LABEL_RIVAL  4
+#define COIN_SCORE_LABEL_CREDITS 1
+#define COIN_SCORE_LABEL_X    128
+#define COIN_SCORE_PLAYER_LABEL_Y 24
+#define COIN_SCORE_PLAYER_ROW_Y 0x28
+#define COIN_SCORE_PLAYER_ICON_X 0x68
+#define COIN_SCORE_PLAYER_CREDITS_X 122
+#define COIN_SCORE_PLAYER_CREDITS_Y 40
+#define COIN_SCORE_PLAYER_NUM_X 0x8c
+#define COIN_SCORE_RIVAL_LABEL_Y 80
+#define COIN_SCORE_RIVAL_ROW_Y 0x60
+#define COIN_SCORE_RIVAL_ICON_X 0x6c
+#define COIN_SCORE_RIVAL_CREDITS_X 126
+#define COIN_SCORE_RIVAL_CREDITS_Y 96
+#define COIN_SCORE_RIVAL_NUM_X 0x90
+#define COIN_SCORE_TICK_FRAMES 8    /* frames between two counts of the shown score */
+#define COIN_HIT_HALF         0x10  /* a tap within this box (px) around a coin touches it */
+#define COIN_CELL_HALF_W      0x10  /* a cell is 32 px wide; its centre is 16 px in */
+#define COIN_BLOCK_FALL_MARGIN 0x20
+#define COIN_FX_FRAMES        0x20
+#define COIN_BLOCK_ROW_BASE   3     /* a block's row field is 3 + the coin row it lands on */
+#define COIN_HIT_LIMIT        2
+#define COIN_HIT_LIMIT_ALT    5
+#define COIN_BLOCK_REACH_PX   6     /* a block this close to a coin column (px) can land on it */
+#define COIN_NUM_BLOCK_HOPS   3     /* entries of sCoinBlockHopVX */
+#define COIN_WALL_MARGIN      8     /* blocks bounce off the walls 8 px from each screen edge */
+#define COIN_SCREEN_W         0x100
+#define COIN_BLOCK_NUM_FRAMES 4
+#define COIN_NUM_BLOCKS       0x28
+#define COIN_NUM_BLOCKS_ALT   0x10
+#define COIN_BG3_PRIORITY     3
 
 /* Indices into sCoinBagStateTable, named after the state each row runs. */
 #define BAG_IDLE        0
@@ -362,7 +403,7 @@ void dScMgCoin_c::Bag_Draw() {
         Matrix2x2 mtx;
         u8 idx_l = mBouncer[0].sprite;
 
-        mtx.m00 = FX_MUL(FX_SinCosTable_[i + 1], 0x1000);
+        mtx.m00 = FX_MUL(FX_SinCosTable_[i + 1], FX32_CONST(1.0));
         mtx.m01 = FX_MUL(FX_SinCosTable_[i], FX32_CONST(1));
         mtx.m10 = -FX_MUL(FX_SinCosTable_[i], FX32_CONST(1));
         mtx.m11 = FX_MUL(FX_SinCosTable_[i + 1], FX32_CONST(1));
@@ -397,7 +438,7 @@ void dScMgCoin_c::Bag_StateBounceDown(int i) {
     if (mBouncer[i].bouncesLeft != 0) {
         if (height < (sCoinBagRowTopY[stageIndex] - sCoinBagRowHeight[stageIndex]))
             return;
-        mBouncer[i].vx = sCoinBagHopVX[MG_RAND(2)];
+        mBouncer[i].vx = sCoinBagHopVX[MG_RAND(COIN_NUM_HOP_SIDES)];
         mBouncer[i].vy = kHopVy;
         mBouncer[i].bouncesLeft--;
         PlayBank2AtScreenX(kSndBounce, mBouncer[i].x);
@@ -428,7 +469,7 @@ void dScMgCoin_c::Bag_StateRise(int index) {
         return;
     mBouncer[index].y = kParkedY;
     mBouncer[index].state = BAG_PARKED;
-    mBouncer[index].countdown = 0x30;
+    mBouncer[index].countdown = COIN_BAG_PARK_FRAMES;
     this->SpawnBlocks();
 }
 
@@ -503,7 +544,7 @@ void dScMgCoin_c::Caption_StateLoop(int index) {
 
     mCaption[index].frameTime = 0;
     mCaption[index].frame++;
-    if (mCaption[index].frame >= 8)
+    if (mCaption[index].frame >= COIN_CAPTION_LOOP_FRAMES)
         mCaption[index].frame = 1;
     else
         mCaption[index].sprite = sCoinCaptionLoopSprites[mCaption[index].frame];
@@ -539,11 +580,11 @@ void dScMgCoin_c::Caption_StateCountIn(int index) {
         return;
     mCaption[index].frameTime = 0;
     mCaption[index].frame++;
-    if (mCaption[index].frame == 2) {
+    if (mCaption[index].frame == COIN_CAPTION_RELEASE_FRAME) {
         Bag_Release();
         Sound::PlayBank2_2D(kSndReady);
     }
-    if (mCaption[index].frame >= 4) {
+    if (mCaption[index].frame >= COIN_CAPTION_COUNT_IN_FRAMES) {
         mCaption[index].delay = kCountInDelay;
         mCaption[index].state = CAPTION_BLINK;
         mCaption[index].frame = 0;
@@ -580,7 +621,7 @@ void dScMgCoin_c::Caption_Show() {
     mCaption[0].visible = 1;
     mCaption[0].delay = kStartDelay;
     mCaption[0].frameTime = 0;
-    mCaption[0].sprite = 3;
+    mCaption[0].sprite = COIN_CAPTION_START_SPRITE;
     mCaption[0].frame = 0;
     mCaption[0].x = kCaptionX;
     mCaption[0].y = kCaptionY;
@@ -631,7 +672,7 @@ void dScMgCoin_c::Popup_Spawn(int index) {
     mPopups[index].y = mCoins[index].y;
     mPopups[index].value = mCoins[index].value;
     mPopups[index].live = 1;
-    mPopups[index].timer = 24;
+    mPopups[index].timer = COIN_POPUP_FRAMES;
 }
 
 void dScMgCoin_c::Sparkle_DrawAll() {
@@ -670,7 +711,7 @@ void dScMgCoin_c::Sparkle_UpdateAll() {
 
 void dScMgCoin_c::Sparkle_Burst(int coinIndex) {
     int i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < COIN_BURST_SPARKLES; i++) {
         if (mSparkles[i].active == 0) {
             mSparkles[i].active = 1;
             mSparkles[i].visible = 1;
@@ -690,7 +731,7 @@ void dScMgCoin_c::Popup_DrawAll() {
     int x, y, j;
     for (i = 0; i < kTileRows; i++) {
         y = sCoinPopupY[i];
-        x = 0x10;
+        x = COIN_POPUP_TILE_X;
         for (j = 0; j < kTileCols; j++) {
             Mg_RenderSpriteBothMtx(sCoinPopupSprites, x, y, 0);
             x += kTileStep;
@@ -704,11 +745,11 @@ void dScMgCoin_c::DrawScorePlayer() {
         return;
 
     lang = GetGameLanguage();
-    RenderOamMainScreen(sCoinScorePlayerSprites[lang][8], 128, 24, -1, -1);
-    Mg_DrawCreditsIcon(0x68, 0x28, 1, -1);
+    RenderOamMainScreen(sCoinScorePlayerSprites[lang][COIN_SCORE_LABEL_PLAYER], COIN_SCORE_LABEL_X, COIN_SCORE_PLAYER_LABEL_Y, -1, -1);
+    Mg_DrawCreditsIcon(COIN_SCORE_PLAYER_ICON_X, COIN_SCORE_PLAYER_ROW_Y, 1, -1);
     lang = GetGameLanguage();
-    DrawOamSprite(sCoinScorePlayerSprites[lang][1], 122, 40, 0);
-    Mg_DrawBigNumber(0x8c, 0x28, mPlayerScore, 1, -1, 2, 0);
+    DrawOamSprite(sCoinScorePlayerSprites[lang][COIN_SCORE_LABEL_CREDITS], COIN_SCORE_PLAYER_CREDITS_X, COIN_SCORE_PLAYER_CREDITS_Y, 0);
+    Mg_DrawBigNumber(COIN_SCORE_PLAYER_NUM_X, COIN_SCORE_PLAYER_ROW_Y, mPlayerScore, 1, -1, 2, 0);
 }
 
 void dScMgCoin_c::DrawScoreRival() {
@@ -718,15 +759,15 @@ void dScMgCoin_c::DrawScoreRival() {
         return;
 
     lang = GetGameLanguage();
-    RenderOamMainScreen(sCoinScorePlayerSprites[lang][4], 128, 80, -1, -1);
-    Mg_DrawCreditsIcon(0x6c, 0x60, 1, -1);
+    RenderOamMainScreen(sCoinScorePlayerSprites[lang][COIN_SCORE_LABEL_RIVAL], COIN_SCORE_LABEL_X, COIN_SCORE_RIVAL_LABEL_Y, -1, -1);
+    Mg_DrawCreditsIcon(COIN_SCORE_RIVAL_ICON_X, COIN_SCORE_RIVAL_ROW_Y, 1, -1);
     lang = GetGameLanguage();
-    DrawOamSprite(sCoinScorePlayerSprites[lang][1], 126, 96, 0);
+    DrawOamSprite(sCoinScorePlayerSprites[lang][COIN_SCORE_LABEL_CREDITS], COIN_SCORE_RIVAL_CREDITS_X, COIN_SCORE_RIVAL_CREDITS_Y, 0);
     if (gMgScene != 0)
         count = gMgScene->mCreditsShown;
     else
         count = 0;
-    Mg_DrawBigNumber(0x90, 0x60, count, 1, -1, 2, 0);
+    Mg_DrawBigNumber(COIN_SCORE_RIVAL_NUM_X, COIN_SCORE_RIVAL_ROW_Y, count, 1, -1, 2, 0);
 }
 
 void dScMgCoin_c::Score_Update() {
@@ -735,7 +776,7 @@ void dScMgCoin_c::Score_Update() {
     if (mScore.total == mScore.shown)
         return;
     mScore.tick++;
-    if (mScore.tick < 8)
+    if (mScore.tick < COIN_SCORE_TICK_FRAMES)
         return;
     mScore.tick = 0;
     mScore.shown++;
@@ -809,7 +850,7 @@ void dScMgCoin_c::Coin_StateWaitTouch(int idx) {
 
     dx = gTouchInfo[gActivePlayerSlot].x - (mCoins[idx].x >> 12);
     dy = gTouchInfo[gActivePlayerSlot].y - (mCoins[idx].y >> 12);
-    if (dx <= -0x10 || dx >= 0x10 || dy <= -0x10 || dy >= 0x10)
+    if (dx <= -COIN_HIT_HALF || dx >= COIN_HIT_HALF || dy <= -COIN_HIT_HALF || dy >= COIN_HIT_HALF)
         return;
 
     mCoins[idx].collected = 1;
@@ -866,13 +907,13 @@ void dScMgCoin_c::LayOutCoins() {
     }
 
     for (k = 0; k < COIN_NUM_ROWS_EMPTY; k++) {
-        b[k] = (a[k] + MG_RAND(6) + 1) & (COIN_COLS - 1);
+        b[k] = (a[k] + MG_RAND(COIN_COLS - 2) + 1) & (COIN_COLS - 1); /* a column other than a[k] */
     }
 
     row = 0;
     col = 0;
     for (i = 0; i < COIN_NUM; i++) {
-        mCoins[i].x = (((col << 5) + 0x10) << 12);
+        mCoins[i].x = (((col << 5) + COIN_CELL_HALF_W) << 12);
         mCoins[i].y = sCoinRowY[row] << 12;
         col++;
         mCoins[i].placed = 1;
@@ -887,8 +928,8 @@ void dScMgCoin_c::LayOutCoins() {
     mCoins[b[0]].keepEmpty = 1;
     mCoins[a[1] + COIN_COLS].keepEmpty = 1;
     mCoins[b[1] + COIN_COLS].keepEmpty = 1;
-    mCoins[a[2] + 2 * COIN_COLS].keepEmpty = 1;
-    mCoins[b[2] + 2 * COIN_COLS].keepEmpty = 1;
+    mCoins[a[2] + (COIN_NUM_ROWS_EMPTY - 1) * COIN_COLS].keepEmpty = 1;
+    mCoins[b[2] + (COIN_NUM_ROWS_EMPTY - 1) * COIN_COLS].keepEmpty = 1;
 }
 
 /* Finds the first resting block (state 4) that belongs to coin id, kicks it
@@ -929,7 +970,7 @@ void dScMgCoin_c::DrawBlocks() {
             unsigned short spriteIndex;
             screenX = posX >> 12;
             screenY = posY >> 12;
-            priority = (state >= 3) ? 1 : 0;
+            priority = (state >= BLOCK_DROP_ON_COIN) ? 1 : 0;
             spriteIndex = sCoinBlockFrameSprites[mBlocks[i].animFrame];
             RenderOamBothScreens(sCoinBlocksSprites[spriteIndex], screenX, screenY, -1, priority,
                                  0);
@@ -965,7 +1006,7 @@ void dScMgCoin_c::Block_StateFallIn(int i) {
         u8 idx = mBlocks[i].row;
         if (mBlocks[i].vy < 0)
             return;
-        if (y <= sCoinBlockFallRowY[idx] - 0x20)
+        if (y <= sCoinBlockFallRowY[idx] - COIN_BLOCK_FALL_MARGIN)
             return;
 
         mBlocks[i].state = BLOCK_RESTING;
@@ -981,7 +1022,7 @@ void dScMgCoin_c::Block_StateFallIn(int i) {
             pa.x = v0;
             pa.y = v1;
         }
-        Mg_SpawnFx(1, 0x20, &pa, &pa, &pb);
+        Mg_SpawnFx(1, COIN_FX_FRAMES, &pa, &pa, &pb);
     }
 }
 
@@ -1037,14 +1078,14 @@ void dScMgCoin_c::Block_StateWander(int i) {
             return;
     }
 
-    first = (row - 3) * 8;
+    first = (row - COIN_BLOCK_ROW_BASE) * COIN_COLS;
     x = mBlocks[i].x >> 12;
     for (j = 0; j < COIN_COLS; j++) {
         int d = (mCoins[first + j].x >> 12) - x;
-        int limit = 2;
+        int limit = COIN_HIT_LIMIT;
         if (IsAltVariant() != 0)
-            limit = 5;
-        if (d <= -6 || d >= 6)
+            limit = COIN_HIT_LIMIT_ALT;
+        if (d <= -COIN_BLOCK_REACH_PX || d >= COIN_BLOCK_REACH_PX)
             continue;
         if (mCoins[first + j].keepEmpty != 0)
             continue;
@@ -1080,7 +1121,7 @@ void dScMgCoin_c::Block_StateHopDown(int i) {
         if (y < sCoinBlockHopRowY[stage] - sCoinBlockHopRowHeight[stage])
             return;
 
-        mBlocks[i].vx = sCoinBlockHopVX[MG_RAND(3)];
+        mBlocks[i].vx = sCoinBlockHopVX[MG_RAND(COIN_NUM_BLOCK_HOPS)];
         mBlocks[i].vy = -FX32_CONST(2.875);
         mBlocks[i].y = (sCoinBlockHopRowY[stage] - sCoinBlockHopRowHeight[stage]) << 12;
         mBlocks[i].hops--;
@@ -1100,7 +1141,7 @@ void dScMgCoin_c::Block_StateHopDown(int i) {
         unsigned int r;
         mBlocks[i].hops = 1;
         r = MG_RAND(COIN_COLS);
-        if (r == 2 || r == 5)
+        if (r == 2 || r == 5) /* 2 of the 8 columns hop twice */
             mBlocks[i].hops++;
     }
 }
@@ -1119,12 +1160,12 @@ void dScMgCoin_c::Block_StateWaiting(int i) {
 
 /* Keeps a block between x 8 and 0xf8, reversing vx at either wall. */
 void dScMgCoin_c::Block_ClampToWalls(int idx) {
-    if ((mBlocks[idx].x >> 12) < 8) {
+    if ((mBlocks[idx].x >> 12) < COIN_WALL_MARGIN) {
         mBlocks[idx].x = FX32_CONST(8);
         mBlocks[idx].vx = -mBlocks[idx].vx;
         return;
     }
-    if ((mBlocks[idx].x >> 12) > 0xf8) {
+    if ((mBlocks[idx].x >> 12) > COIN_SCREEN_W - COIN_WALL_MARGIN) {
         mBlocks[idx].x = FX32_CONST(248);
         mBlocks[idx].vx = -mBlocks[idx].vx;
     }
@@ -1158,7 +1199,7 @@ void dScMgCoin_c::Block_Animate(int index) {
     if (mBlocks[index].animTimer < sCoinBlockFrameTimes[mBlocks[index].animFrame])
         return;
     mBlocks[index].animFrame++;
-    mBlocks[index].animFrame &= 3;
+    mBlocks[index].animFrame &= COIN_BLOCK_NUM_FRAMES - 1;
     mBlocks[index].animTimer = 0;
 }
 
@@ -1169,16 +1210,16 @@ void dScMgCoin_c::SpawnBlocks() {
     int n;
     u8 row = 0;
     int i;
-    n = IsAltVariant() != 0 ? 0x10 : 0x28;
+    n = IsAltVariant() != 0 ? COIN_NUM_BLOCKS_ALT : COIN_NUM_BLOCKS;
     for (i = 0; i < n; i++) {
-        mBlocks[i].x = ((MG_RAND(COIN_COLS) << 5) + 0x10) << 12;
+        mBlocks[i].x = ((MG_RAND(COIN_COLS) << 5) + COIN_CELL_HALF_W) << 12;
         mBlocks[i].y = -FX32_CONST(240);
         mBlocks[i].active = 1;
         mBlocks[i].visible = 1;
-        mBlocks[i].delay = ((i & 0xf) << 3) + (MG_RAND(16) << 4);
-        mBlocks[i].row = row + 3;
+        mBlocks[i].delay = ((i & 0xf) << 3) + (MG_RAND(16) << 4); /* staggered 8 frames per slot, plus 0..15 steps of 16 */
+        mBlocks[i].row = row + COIN_BLOCK_ROW_BASE;
         row++;
-        if (row >= 3)
+        if (row >= COIN_NUM_ROWS_EMPTY)
             row = 0;
     }
 }
@@ -1221,7 +1262,7 @@ void dScMgCoin_c::ResetRound() {
     mScore.shown = 0;
     mScore.tick = 0;
     mScore.running = 0;
-    for (k = 0; k < 32; k++) {
+    for (k = 0; k < COIN_NUM_SPARKLES; k++) {
         mSparkles[k].active = 0;
         mSparkles[k].visible = 0;
     }
@@ -1472,7 +1513,7 @@ int dScMgCoin_c::InitResources() {
     GX_LoadOBJPltt(a, 0, COIN_OBJ_PLTT_BYTES);
 
     gSubScreenLayers |= DISPLAY_LAYER_BG3;
-    G2S_SetBG3Priority(3);
+    G2S_SetBG3Priority(COIN_BG3_PRIORITY);
     G2S_SetBG3ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x9000,
                           GX_BG_CHARBASE_0x10000);
 
