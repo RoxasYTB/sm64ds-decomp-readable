@@ -59,6 +59,21 @@ enum dScGameOver_c_AssetId {
 #include "Sound.h"
 #include "sound_data.h"
 
+#define GAME_OVER_NUM_GLYPHS    8 /* G A M E  O V E R: GAME slides in from the left, OVER from the right */
+#define GAME_OVER_NUM_BUTTONS   2
+#define GAME_OVER_RETRY         0 /* mSelection */
+#define GAME_OVER_QUIT          1
+#define GAME_OVER_CURSOR_CHOOSE 0 /* mCursorState */
+#define GAME_OVER_CURSOR_COMMIT 1 /* the choice flashes, then takes effect */
+#define GAME_OVER_INTRO_SLIDE   0 /* mIntroPhase */
+#define GAME_OVER_INTRO_WAIT    1
+#define GAME_OVER_INTRO_DONE    2
+#define GAME_OVER_GLYPH_Y            96
+#define GAME_OVER_GLYPH_START_DELAY  48
+#define GAME_OVER_GLYPH_SPEED        12
+#define GAME_OVER_GLYPH_PAUSE        10 /* after the first glyph lands, */
+#define GAME_OVER_GLYPH_PAUSE_STEP   4  /* and this much longer for each next one */
+
 /* The archive files this unit loads, named after their ROM file names. An id
  * is the archive (ar0 0x8000, en1 0x8400, c2d 0x9800, ar1 0x9c00, then one archive per
  * language from 0xa000: English, French, German, Italian, Spanish) plus the
@@ -294,15 +309,15 @@ s32 dScGameOver_c::InitResources() {
     Message::DisplayGameOverText(MSG_GAME_OVER);
     UpdateButtonPalettes(1);
 
-    mCursorState = 0;
-    mSelection = 0;
+    mCursorState = GAME_OVER_CURSOR_CHOOSE;
+    mSelection = GAME_OVER_RETRY;
     mCommitTimer = 0;
     mFlashTimer = 0;
-    mIntroPhase = 0;
-    for (i = 0; i < 8; i++) {
+    mIntroPhase = GAME_OVER_INTRO_SLIDE;
+    for (i = 0; i < GAME_OVER_NUM_GLYPHS; i++) {
         mGlyphX[i] = sGameOverGlyphStartX[i];
-        mGlyphY[i] = 96;
-        mGlyphDelay[i] = 48;
+        mGlyphY[i] = GAME_OVER_GLYPH_Y;
+        mGlyphDelay[i] = GAME_OVER_GLYPH_START_DELAY;
         mGlyphUnused[i] = 0;
     }
 
@@ -331,42 +346,42 @@ s32 dScGameOver_c::Behavior() {
     if (gSceneFader->IsAtStart() != 0) {
         UpdateIntro();
 
-        if (mIntroPhase < 2)
+        if (mIntroPhase < GAME_OVER_INTRO_DONE)
             return 1;
 
         switch (mCursorState) {
-        case 0: {
+        case GAME_OVER_CURSOR_CHOOSE: {
             unsigned char idx;
             if (!IsTouchStarted() && !IsButtonInputValid())
                 break;
             idx = gActivePlayerSlot;
             if (((unsigned char)(gTouchInfo[idx].x - 8) < 240 &&
                  (unsigned char)(gTouchInfo[idx].y - 56) < 32) ||
-                (mSelection == 0 && IsButtonInputValid())) {
-                if (mSelection == 0)
+                (mSelection == GAME_OVER_RETRY && IsButtonInputValid())) {
+                if (mSelection == GAME_OVER_RETRY)
                     mFlashTimer = (gFrameStep << 3);
-                mSelection = 0;
+                mSelection = GAME_OVER_RETRY;
                 UpdateButtonPalettes(0);
                 mCommitTimer = (gFrameStep << 4);
                 Sound_PlayBank2_2D(NCS_SE_SYS_GAMEOVER_RETRY);
-                mCursorState = 1;
+                mCursorState = GAME_OVER_CURSOR_COMMIT;
                 break;
             }
             idx = gActivePlayerSlot;
             if (((unsigned char)(gTouchInfo[idx].x - 8) < 240 &&
                  (unsigned char)(gTouchInfo[idx].y - 104) < 32) ||
-                (mSelection == 1 && IsButtonInputValid())) {
-                if (mSelection == 1)
+                (mSelection == GAME_OVER_QUIT && IsButtonInputValid())) {
+                if (mSelection == GAME_OVER_QUIT)
                     mFlashTimer = (gFrameStep << 3);
-                mSelection = 1;
+                mSelection = GAME_OVER_QUIT;
                 UpdateButtonPalettes(0);
                 mCommitTimer = (gFrameStep << 4);
                 Sound_PlayBank2_2D(NCS_SE_SYS_GAMEOVER_QUIT);
-                mCursorState = 1;
+                mCursorState = GAME_OVER_CURSOR_COMMIT;
             }
             break;
         }
-        case 1:
+        case GAME_OVER_CURSOR_COMMIT:
             if (mFlashTimer != 0) {
                 mFlashTimer -= gFrameStep;
                 if (mFlashTimer == 0)
@@ -375,7 +390,7 @@ s32 dScGameOver_c::Behavior() {
             if (mCommitTimer != 0) {
                 mCommitTimer -= gFrameStep;
                 if (mCommitTimer == 0) {
-                    if (mSelection == 0)
+                    if (mSelection == GAME_OVER_RETRY)
                         ContinueAfterGameOver();
                     else
                         dScene_c::StartSceneFade(PROFILE_DSMT, 0, FADE_COLOR_BLACK);
@@ -393,11 +408,11 @@ s32 dScGameOver_c::Behavior() {
  * dScStage_c draw the yes/no bouncing arrows once the cursor is live. */
 s32 dScGameOver_c::Render() {
     int i;
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < GAME_OVER_NUM_GLYPHS; i++) {
         OAM::Render(0, sGameOverGlyphTemplates[i], mGlyphX[i], mGlyphY[i], -1, -1, 0x1000, 0x1000,
                     0, -1);
     }
-    if (mIntroPhase >= 2)
+    if (mIntroPhase >= GAME_OVER_INTRO_DONE)
         dScStage_c::RenderBouncingArrows();
     return 1;
 }
@@ -413,7 +428,7 @@ void dScGameOver_c::OnPendingDestroy() {}
  * and only while the mFlashTimer has run out. */
 void dScGameOver_c::UpdateButtonPalettes(int unselectAll) {
     int i;
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < GAME_OVER_NUM_BUTTONS; i++) {
         unsigned int v;
         int j;
         unsigned short *p = (unsigned short *)G2S_GetBG1ScrPtr();
@@ -452,9 +467,9 @@ void dScGameOver_c::UpdateIntro() {
     int i;
     int ip;
     switch (s) {
-    case 0:
+    case GAME_OVER_INTRO_SLIDE:
         i = 0;
-        ip = 10;
+        ip = GAME_OVER_GLYPH_PAUSE;
         do {
             if (mGlyphDelay[i] != 0) {
                 mGlyphDelay[i]--;
@@ -462,33 +477,33 @@ void dScGameOver_c::UpdateIntro() {
                 short tgt = sGameOverGlyphTargetX[i];
                 short x = mGlyphX[i];
                 if (x != tgt) {
-                    if (i < 4) {
-                        mGlyphX[i] += 12;
+                    if (i < GAME_OVER_NUM_GLYPHS / 2) {
+                        mGlyphX[i] += GAME_OVER_GLYPH_SPEED;
                         if (mGlyphX[i] >= tgt) {
                             mGlyphX[i] = tgt;
                             mGlyphDelay[i] = ip;
                         }
                     } else {
-                        mGlyphX[i] -= 12;
+                        mGlyphX[i] -= GAME_OVER_GLYPH_SPEED;
                         if (mGlyphX[i] <= tgt) {
                             mGlyphX[i] = tgt;
                             mGlyphDelay[i] = ip;
-                            mIntroPhase = 1;
+                            mIntroPhase = GAME_OVER_INTRO_WAIT;
                         }
                     }
                 }
             }
             i++;
-            ip += 4;
-        } while (i < 8);
+            ip += GAME_OVER_GLYPH_PAUSE_STEP;
+        } while (i < GAME_OVER_NUM_GLYPHS);
         break;
 
-    case 1:
+    case GAME_OVER_INTRO_WAIT:
         if (mGlyphDelay[0] != 0) {
             mGlyphDelay[0]--;
             return;
         }
-        this->mIntroPhase = 2;
+        this->mIntroPhase = GAME_OVER_INTRO_DONE;
         gMainScreenLayers |= DISPLAY_LAYER_BG0;
         gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1;
         break;
