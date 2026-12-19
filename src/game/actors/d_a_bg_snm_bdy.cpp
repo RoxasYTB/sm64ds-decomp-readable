@@ -73,6 +73,15 @@
 #define ACTOR_PLAYER 191
 #define ACTOR_BIG_SNOWMAN_HEAD 273
 
+#define SNM_BDY_UNUSED_TIMER_START 0x5a
+#define SNM_BDY_PARAM_MASK 0xff /* param1's low byte: the path id */
+#define SNM_BDY_TALK_WAIT 21
+#define SNM_BDY_MSG_TALK 0xb0 /* ShowMessage id */
+#define SNM_BDY_GROW_STEP 0x11
+#define SNM_BDY_TURN_SHIFT 2 /* UpdateAngle's divisor argument */
+#define SNM_BDY_POS_SHIFT 3
+#define SNM_BDY_SHADOW_ALPHA 0xf
+
 /* Real C++ names. Declared here, not via decl_common.h: that header's
  * other spellings of these symbols collide with this TU. */
 
@@ -118,11 +127,11 @@ Vector3 gBgSnmBdyLandingPoint(-0x1004000, -0x591000, 0x6fe000);
  * product rounded at bit 11; FX_Mul32x64c multiplies by a 32.32 constant
  * and rounds at bit 31. */
 static inline int FX_Mul(int v1, int v2) {
-    return (int)(((s64)v1 * v2 + 0x800) >> 12);
+    return (int)(((s64)v1 * v2 + 0x800) >> 12);  /* + 0x800: half of 1 << 12, rounds to nearest */
 }
 
 static inline int FX_Mul32x64c(int v32, s64 v64c) {
-    return (int)(((s64)v32 * v64c + 0x80000000LL) >> 32);
+    return (int)(((s64)v32 * v64c + 0x80000000LL) >> 32);  /* + 0x80000000: half of 1 << 32, rounds to nearest */
 }
 
 /* pi as a 32.32 constant: 0x3.243f6a89. */
@@ -196,12 +205,12 @@ int daBgSnmBdy_c::InitResources()
     mHomeAngleX = mAngle.x;
     mHomeAngleY = mAngle.y;
     mHomeAngleZ = mAngle.z;
-    mUnusedTimer = 0x5a;
+    mUnusedTimer = SNM_BDY_UNUSED_TIMER_START;
     SetState(SNM_BDY_STATE_WAIT);
     mTalkPlayer = 0;
     mShadowMat = IDENTITY_MATRIX4X3;
     UpdateModel();
-    mPath.FromID(param1 & 0xff);
+    mPath.FromID(param1 & SNM_BDY_PARAM_MASK);
     return 1;
 }
 
@@ -262,7 +271,7 @@ int daBgSnmBdy_c::InitState0()
     mScale.x = FX32_CONST(0.5);
     mScale.y = FX32_CONST(0.5);
     mScale.z = FX32_CONST(0.5);
-    mRadius = FX_Mul(mScale.x, 0x82000);
+    mRadius = FX_Mul(mScale.x, FX32_CONST(130));
     mCylinder.radius = mRadius;
     mCylinder.height = mRadius << 1;
     mWithMeshClsn.SetRadius(mRadius);
@@ -288,7 +297,7 @@ int daBgSnmBdy_c::State0()
 int daBgSnmBdy_c::InitState1()
 {
     mSubstate = 0;
-    mStateTimer = 21;
+    mStateTimer = SNM_BDY_TALK_WAIT;
     mStateValue = SNM_BDY_STATE_TALK;
     return 1;
 }
@@ -302,7 +311,7 @@ int daBgSnmBdy_c::State1()
     messagePos.y += FX32_CONST(150);
     switch (mSubstate) {
     case 0:
-        if (mTalkPlayer->ShowMessage(*this, 0xb0, &messagePos, 0, 0) == 0)
+        if (mTalkPlayer->ShowMessage(*this, SNM_BDY_MSG_TALK, &messagePos, 0, 0) == 0)
             break;
         mSubstate++;
         break;
@@ -311,7 +320,7 @@ int daBgSnmBdy_c::State1()
             break;
         mSubstate++;
         break;
-    case 2:
+    case 2: /* after the message: counts down mStateTimer */
         if (DecIfAbove0_Short(&mStateTimer) == 0)
             SetState(SNM_BDY_STATE_ROLL);
         break;
@@ -337,12 +346,12 @@ int daBgSnmBdy_c::State2()
     ApproachLinear(mHorzSpeed, FX32_CONST(40), FX32_CONST(0.25));
     if (DecIfAbove0_Short(&mStateTimer) == 0) {
         growScale = mScale.x;
-        ApproachLinear(growScale, FX32_CONST(1.5), 0x11);
+        ApproachLinear(growScale, FX32_CONST(1.5), SNM_BDY_GROW_STEP);
         newScale = growScale;
         mScale.x = newScale;
         mScale.y = newScale;
         mScale.z = newScale;
-        mRadius = FX_Mul(growScale, 0x82000);
+        mRadius = FX_Mul(growScale, FX32_CONST(130));
         mCylinder.radius = mRadius;
         mCylinder.height = mRadius << 1;
         mWithMeshClsn.SetRadius(mRadius);
@@ -379,7 +388,7 @@ int daBgSnmBdy_c::State3() {
     switch (mSubstate) {
     case 0: {
         int distToLanding = Vec3_HorzDist(&gBgSnmBdyLandingPoint, &mPos);
-        UpdateAngle(mAngle.y, Vec3_HorzAngle(&mPos, &gBgSnmBdyLandingPoint), 2, DEG(8.4375));
+        UpdateAngle(mAngle.y, Vec3_HorzAngle(&mPos, &gBgSnmBdyLandingPoint), SNM_BDY_TURN_SHIFT, DEG(8.4375));
         mPrevAngle.y = mAngle.y;
         Particle::RunningSlidingDustAt(mPos.x, mPos.y, mPos.z);
         mSoundID = Sound::PlayLong(mSoundID, NCS_SEQARC_SCENE, NCS_SE_SCL_ROCKROLL, mCamSpacePos, 0);
@@ -404,12 +413,12 @@ int daBgSnmBdy_c::State3() {
             mPos.y = gBgSnmBdyLandingPoint.y;
             mPos.z = gBgSnmBdyLandingPoint.z;
             mAngle.x = 0;
-            mAngle.y = -0x4000;
+            mAngle.y = DEG(-90);
             mHorzSpeed = 0;
             mSubstate++;
         }
         break;
-    case 2:
+    case 2: /* and any other substate */
     default:
         break;
     }
@@ -455,8 +464,8 @@ int daBgSnmBdy_c::State5()
         return 1;
     Vector3 clipResult;
     Vector3 homePos;
-    Vec3_Asr(&homePos, &mHomePos, 3);
-    if (gClipper.TransformAndClip(gViewMtx, homePos, FX32_CONST(31.25), clipResult) < 0x1194000)
+    Vec3_Asr(&homePos, &mHomePos, SNM_BDY_POS_SHIFT);
+    if (gClipper.TransformAndClip(gViewMtx, homePos, FX32_CONST(31.25), clipResult) < FX32_CONST(4500))
         return 1;
     mPos.x = mHomePos.x;
     mPos.y = mHomePos.y;
@@ -481,7 +490,7 @@ void daBgSnmBdy_c::UpdateModel()
     mShadowMat.t.x = mPos.x >> 3;
     mShadowMat.t.y = (mPos.y + mRadius) >> 3;
     mShadowMat.t.z = mPos.z >> 3;
-    DropShadowRadHeight(mShadowModel, mShadowMat, mRadius << 1, mRadius << 1, 0xf);
+    DropShadowRadHeight(mShadowModel, mShadowMat, mRadius << 1, mRadius << 1, SNM_BDY_SHADOW_ALPHA);
 }
 
 // The P10dBgCh_Actr in that spelling asserts a POINTER parameter. The bytes
@@ -518,7 +527,7 @@ int daBgSnmBdy_c::HurtPlayer()
         pos.x = mPos.x;
         pos.y = mPos.y;
         pos.z = mPos.z;
-        static_cast<daPly_c *>(actor)->Hurt(pos, 2, FX32_CONST(12), 1, 0, 1);
+        static_cast<daPly_c *>(actor)->Hurt(pos, 2, FX32_CONST(12), 1, 0, 1); /* second argument: hurt strength, above 1 plays the damage voice */
     }
     return 1;
 }
@@ -529,7 +538,7 @@ int daBgSnmBdy_c::AdvancePath()
     int numNodes;
     mPath.GetNode(node, mPathNode);
     int dist = Vec3_HorzDist(&mPos, &node);
-    UpdateAngle(mAngle.y, Vec3_HorzAngle(&mPos, &node), 2, DEG(8.4375));
+    UpdateAngle(mAngle.y, Vec3_HorzAngle(&mPos, &node), SNM_BDY_TURN_SHIFT, DEG(8.4375));
     mPrevAngle.y = mAngle.y;
     if (dist < mRadius) {
         numNodes = mPath.NumNodes();
