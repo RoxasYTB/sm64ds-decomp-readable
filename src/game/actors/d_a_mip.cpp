@@ -1252,7 +1252,7 @@ int daMip_c::InitResources()
 
     mCharacterId = ((s32)param1 & 0xf000) >> 0xc;
     if (mCharacterId == MIP_NO_CHARACTER)
-        mCharacterId = 0;
+        mCharacterId = PLAYER_CHAR_MARIO;
 
     rabbitId = mRabbitId;
     if (rabbitId != 7) {

@@ -2243,7 +2243,7 @@ int daTrs_c::GetAttackStatus() {
 
                 {
                     if (IsPlayerActor((dActor_c *)found)) {
-                        if (((dActor_c *)found)->param1 == 3) {
+                        if (((dActor_c *)found)->param1 == PLAYER_CHAR_YOSHI) {
                             this->mTrsFlags |= TRS_FLAG_HIT_BY_PARAM3_PLAYER;
                         }
                     }
