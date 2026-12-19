@@ -21,6 +21,29 @@
 #include "dScene_c.h"
 #include "nitro/hw/mmap_global.h"
 
+#define CRASH_PRINT_BUFFER_SIZE 0x100
+#define CRASH_NUM_LOOP_PROCS    6      /* fManager_c::m_nowLoopProc 1..5 */
+#define CRASH_NO_ACTOR          0xffff /* no process running, no spawn */
+#define CRASH_NUM_REGISTERS     17     /* r0..r15 and cpsr */
+#define CRASH_SAVED_SPSR_INDEX  0x19   /* then cp15 */
+#define CRASH_SCR_BLANK         0xff
+#define CRASH_SCREEN_SIZE       0x800
+#define CRASH_FONT_CHAR_SIZE    0x2000
+#define CRASH_BACKDROP_COLOR    0x7c00 /* blue */
+#define CRASH_FONT_PLTT_OFFSET  0x1a0
+#define CRASH_FONT_PLTT_SIZE    0x60
+#define CRASH_SCREEN_LINES      192
+
+/* gCrashScreenUnlockStep: L+R+Left+A, release, Down+B, release,
+ * Start+Select; the debug button skips straight to CRASH_STEP_INIT. */
+#define CRASH_STEP_IDLE         0
+#define CRASH_STEP_RELEASE_1    1
+#define CRASH_STEP_DOWN_B       2
+#define CRASH_STEP_RELEASE_2    3
+#define CRASH_STEP_START_SELECT 4
+#define CRASH_STEP_INIT         5
+#define CRASH_STEP_SHOWN        6
+
 extern "C" void PutPrintGlyph(unsigned short *dst, int glyph);
 extern "C" int vsnprintf(char *s, size_t n, const char *format, char *arg);
 extern "C" u64 Tick_GetMilliseconds(void);
@@ -64,7 +87,7 @@ int gCrashAssertLine;
 int *gSavedRegisterValues;
 int gCrashAssertFile;
 u32 gCrashScreenPreviousKeys;
-char gCrashScreenPrintBuffer[0x100];
+char gCrashScreenPrintBuffer[CRASH_PRINT_BUFFER_SIZE];
 
 extern "C" void nds_print(unsigned short *dst, const char *str) {
     while (*str != 0) {
@@ -73,7 +96,7 @@ extern "C" void nds_print(unsigned short *dst, const char *str) {
 }
 
 extern "C" void nds_vprintf(unsigned short *dst, const char *fmt, char *args) {
-    vsnprintf(gCrashScreenPrintBuffer, 256, fmt, args);
+    vsnprintf(gCrashScreenPrintBuffer, CRASH_PRINT_BUFFER_SIZE, fmt, args);
     nds_print(dst, gCrashScreenPrintBuffer);
 }
 
@@ -133,11 +156,11 @@ void ShowCrashScreen(void) {
     nds_printf(scr + 0x80, sCrashRoomNoFormat, gCurrentAreaId);
 
     rr = fManager_c::m_nowLoopProc;
-    if (rr != 0 && rr < 6)
+    if (rr != 0 && rr < CRASH_NUM_LOOP_PROCS)
         nds_printf(scr + 0xc0, sCrashLoopProcFormat, rr, ProcessList::GetLoopProcName(rr));
 
     hp = (gExecutingProcessNode != 0) ? ((fLiNdBaPr_c *)gExecutingProcessNode)->owner->actorID : *&gCurrentSpawnID;
-    if (hp != 0xffff) {
+    if (hp != CRASH_NO_ACTOR) {
         int bb = gBaseCreationState;
         nds_printf(scr + 0xe0, sCrashProfNameFormat, hp, bb, GetActorDebugName(hp));
     }
@@ -162,14 +185,14 @@ void ShowCrashScreen(void) {
             int *tail;
             {
                 i = 0;
-                if (i < 17)
+                if (i < CRASH_NUM_REGISTERS)
                     do {
                         nds_printf(scr + (i + 3) * 0x20 + 0x14, sCrashRegisterFormat, &buf.c[i * 3],
                                    regs[i]);
                         i++;
-                    } while (i < 17);
+                    } while (i < CRASH_NUM_REGISTERS);
             }
-            tail = gSavedRegisterValues + 0x19;
+            tail = gSavedRegisterValues + CRASH_SAVED_SPSR_INDEX;
             nds_printf(scr + 0x294, sCrashSpsrFormat, tail[0]);
             nds_printf(scr + 0x2b4, sCrashCp15Format, tail[1]);
         }
@@ -201,8 +224,8 @@ void ShowCrashScreen(void) {
 
 void ResetCrashScreen(void) {
     void *ptr = G2_GetBG1ScrPtr();
-    volatile unsigned short val = 0xff;
-    MI_CpuFill16(ptr, val, 0x800);
+    volatile unsigned short val = CRASH_SCR_BLANK;
+    MI_CpuFill16(ptr, val, CRASH_SCREEN_SIZE);
 }
 
 void InitCrashScreen(void) {
@@ -213,9 +236,9 @@ void InitCrashScreen(void) {
     GX_SetVisiblePlane(DISPLAY_LAYER_BG1);
     G2_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0xf000,
                      GX_BG_CHARBASE_0x10000, GX_BG_EXTPLTT_01);
-    GX_LoadBG1Char(gDebugFontChars, 0, 0x2000);
-    *(volatile short *)HW_BG_PLTT = 0x7c00;
-    GX_LoadBGPltt(gFont2DNcl, 0x1a0, 0x60);
+    GX_LoadBG1Char(gDebugFontChars, 0, CRASH_FONT_CHAR_SIZE);
+    *(volatile short *)HW_BG_PLTT = CRASH_BACKDROP_COLOR;
+    GX_LoadBGPltt(gFont2DNcl, CRASH_FONT_PLTT_OFFSET, CRASH_FONT_PLTT_SIZE);
     ResetCrashScreen();
     ShowCrashScreen();
     GX_DispOn();
@@ -236,40 +259,40 @@ void RunCrashScreenFrame(void) {
     sel = gCrashScreenUnlockStep;
 
     switch (sel) {
-    case 0:
+    case CRASH_STEP_IDLE:
         if (old & PAD_BUTTON_DEBUG)
-            gCrashScreenUnlockStep = 5;
+            gCrashScreenUnlockStep = CRASH_STEP_INIT;
         if (cur == (PAD_BUTTON_L | PAD_BUTTON_R | PAD_KEY_LEFT | PAD_BUTTON_A))
             gCrashScreenUnlockStep++;
         break;
-    case 1:
+    case CRASH_STEP_RELEASE_1:
         if (cur == 0)
             gCrashScreenUnlockStep = sel + 1;
         break;
-    case 2:
+    case CRASH_STEP_DOWN_B:
         if (cur & ~(PAD_KEY_DOWN | PAD_BUTTON_B)) {
-            gCrashScreenUnlockStep = 0;
+            gCrashScreenUnlockStep = CRASH_STEP_IDLE;
             break;
         }
         if (cur == (PAD_KEY_DOWN | PAD_BUTTON_B))
             gCrashScreenUnlockStep = sel + 1;
         break;
-    case 3:
+    case CRASH_STEP_RELEASE_2:
         if (cur == 0)
             gCrashScreenUnlockStep = sel + 1;
         break;
-    case 4:
+    case CRASH_STEP_START_SELECT:
         if (cur & ~(PAD_BUTTON_START | PAD_BUTTON_SELECT)) {
-            gCrashScreenUnlockStep = 0;
+            gCrashScreenUnlockStep = CRASH_STEP_IDLE;
             break;
         }
         if (cur == (PAD_BUTTON_START | PAD_BUTTON_SELECT))
             gCrashScreenUnlockStep = sel + 1;
         break;
-    case 5:
+    case CRASH_STEP_INIT:
         InitCrashScreen();
         gCrashScreenUnlockStep++;
-    case 6:
+    case CRASH_STEP_SHOWN:
         ShowCrashScreen();
         if ((cur & (PAD_BUTTON_L | PAD_BUTTON_R | PAD_BUTTON_START | PAD_BUTTON_SELECT)) ==
             (PAD_BUTTON_L | PAD_BUTTON_R | PAD_BUTTON_START | PAD_BUTTON_SELECT)) {
@@ -297,8 +320,8 @@ void RunCrashScreenFrame(void) {
     }
 
     /* Wait for the next VBlank (line 192): out of this one, then into it. */
-    while ((int)REG_VCOUNT >= 192) {
+    while ((int)REG_VCOUNT >= CRASH_SCREEN_LINES) {
     }
-    while ((int)REG_VCOUNT < 192) {
+    while ((int)REG_VCOUNT < CRASH_SCREEN_LINES) {
     }
 }
