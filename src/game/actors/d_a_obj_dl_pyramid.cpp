@@ -45,6 +45,17 @@ enum daObjDlPyramid_c_AssetId { ASSET_DL_PYRAMID_BMD = 0x05dd, ASSET_DL_PYRAMID_
 #include "nitro/fx/fx_trig.h"
 #include "sound_data.h"
 
+/* mState. */
+#define STATE_WAIT_TAGS 0
+#define STATE_DESCEND 1
+#define STATE_SETTLE 2
+
+/* The four pyramid-top tags to stand on. */
+#define PYRAMID_TAG_COUNT 4
+
+/* Frames of descent before STATE_SETTLE. */
+#define PYRAMID_DESCEND_FRAMES 150
+
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjDlPyramid_c_ActorId {
     ACTOR_DL_PYRAMID = 85,
@@ -115,8 +126,8 @@ void daObjDlPyramid_c::Descend() {
     }
     mSpinParticleID = Particle::System::New(mSpinParticleID, kPtclPyramidTopSinking, mPos.x, mPos.y,
                                             mPos.z, 0, 0);
-    if (mStateTimer == 150)
-        mState = 2;
+    if (mStateTimer == PYRAMID_DESCEND_FRAMES)
+        mState = STATE_SETTLE;
 }
 
 /* The collider follows the top: yaw matrix, actor position in the
@@ -154,17 +165,17 @@ int daObjDlPyramid_c::Render() {
 int daObjDlPyramid_c::Behavior() {
     u8 state = mState;
     switch (state) {
-    case 0:
-        if (mNumTagsTriggered == 4)
+    case STATE_WAIT_TAGS:
+        if (mNumTagsTriggered == PYRAMID_TAG_COUNT)
             mState++;
         break;
-    case 1:
+    case STATE_DESCEND:
         Sound::PlaySecretSound(this, &mSoundTimer);
         if (mStateTimer == 0)
             Sound::PlayBank3(NCS_SE_SCT_PYRAMID_SHAKE, mCamSpacePos);
         Descend();
         break;
-    case 2:
+    case STATE_SETTLE:
         if (Sound::PlaySecretSound(this, &mSoundTimer)) {
             Sound::PlayBank3(NCS_SE_SCT_PYRAMID_EXPLODE, mCamSpacePos);
             FinishDescent();
@@ -216,7 +227,7 @@ int daObjDlPyramid_c::InitResources() {
     mHomePos.z = mPos.z;
     mAngVelY = 0;
     mNumTagsTriggered = 0;
-    mState = 0;
+    mState = STATE_WAIT_TAGS;
     mSpinParticleID = 0;
     mSoundTimer = 0;
     Event::ClearBit(0xe);
