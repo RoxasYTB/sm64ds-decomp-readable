@@ -860,7 +860,7 @@ void dMeter_c::RenderCoinCount() {
         OAM::Render(true, &OAM::TIMES, sb, 0xa, -1, 1, 0);
         OAM::Render(true, &OAM::COIN, sb - 0x10, 2, -1, 1, 0);
     } else {
-        if (SublevelToLevel(gCurrentSublevel) == 0x1d)
+        if (SublevelToLevel(gCurrentSublevel) == COURSE_CASTLE)
             return;
         int i;
         int sb = 0xf0;
