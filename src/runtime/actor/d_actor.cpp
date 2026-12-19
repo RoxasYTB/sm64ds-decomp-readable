@@ -57,6 +57,10 @@
 #include "Sublevel.h"
 #include "Link.h"
 
+
+#define ACTOR_DIST_MAX 0x7fffffff /* beyond any real distance: the start of a closest-player search, and an unset camera-space position */
+#define ACTOR_DIST_MIN 0x80000000 /* the start of a farthest-player search */
+
 /* The edge of the world on each axis, 32000.0 (ClampPosToWorldBounds). */
 #define ACTOR_WORLD_LIMIT 0x7d00000
 
@@ -234,10 +238,10 @@ int dActor_c::BeforeBehavior()
     signed char areaId = mAreaId;
     if (areaId >= 0 && !IsAreaShowing(areaId)) {
         mFlags |= 0x38;
-        mCamSpacePos.x = 0x7fffffff;
-        mCamSpacePos.y = 0x7fffffff;
-        mCamSpacePos.z = 0x7fffffff;
-        if (gSessionState == SESSION_NONE || (mFlags & 0x10000))
+        mCamSpacePos.x = ACTOR_DIST_MAX;
+        mCamSpacePos.y = ACTOR_DIST_MAX;
+        mCamSpacePos.z = ACTOR_DIST_MAX;
+        if (gSessionState == SESSION_NONE || (mFlags & ACTOR_MFLAG_NO_FORCE_THINK))
             return 0;
     } else {
         if (mClipRadius != 0) {
@@ -247,27 +251,27 @@ int dActor_c::BeforeBehavior()
             scaledPos.z = mPos.z >> 3;
             MTX_MultVec43(&scaledPos, &gViewMtx, &mCamSpacePos);
         }
-        if (mFlags & 0x10003) {
+        if (mFlags & (ACTOR_MFLAG_CLIP_BEHAVIOR | ACTOR_MFLAG_CLIP_RENDER | ACTOR_MFLAG_NO_FORCE_THINK)) {
             int r = gClipper.ClipSphere(mCamSpacePos, mClipRadius, &mClipResult);
             int thresh = mClipDistance;
             if (gInCannonView)
                 thresh <<= 1;
             if (r > thresh) {
-                mFlags |= 0x18;
-                if (mFlags & 0x10000)
+                mFlags |= (ACTOR_MFLAG_OFF_SCREEN | ACTOR_MFLAG_BEYOND_FAR);
+                if (mFlags & ACTOR_MFLAG_NO_FORCE_THINK)
                     return 0;
             } else {
-                mFlags &= ~0x38;
+                mFlags &= ~ACTOR_MFLAG_NOT_VISIBLE;
                 if (r > mFarDistance)
-                    mFlags |= 0x10;
+                    mFlags |= ACTOR_MFLAG_BEYOND_FAR;
             }
         } else {
-            mFlags &= ~0x38;
+            mFlags &= ~ACTOR_MFLAG_NOT_VISIBLE;
         }
     }
 
     if (((gGamePaused | gLevelClearScreenActive | gVsExitScreenActive) & 0xff) != 0 ||
-        (((mFlags & 9) == 9 || (gActorUpdateMask != 0 && (mFlags & gActorUpdateMask) == 0)) &&
+        (((mFlags & (ACTOR_MFLAG_CLIP_BEHAVIOR | ACTOR_MFLAG_OFF_SCREEN)) == (ACTOR_MFLAG_CLIP_BEHAVIOR | ACTOR_MFLAG_OFF_SCREEN) || (gActorUpdateMask != 0 && (mFlags & gActorUpdateMask) == 0)) &&
          gSessionState == SESSION_NONE))
         return 0;
 
@@ -292,7 +296,7 @@ int dActor_c::BeforeRender()
         return 0;
 
     flags = mFlags;
-    if ((flags & 0x20) || ((flags & 8) && (flags & 2)))
+    if ((flags & ACTOR_MFLAG_AREA_HIDDEN) || ((flags & ACTOR_MFLAG_OFF_SCREEN) && (flags & ACTOR_MFLAG_CLIP_RENDER)))
         return 0;
     return 1;
 }
@@ -450,7 +454,7 @@ void dActor_c::DropShadowRadHeight(dExtShadowModel_c &shadow, Matrix4x3 &matrix,
 
 void dActor_c::DropShadowScaleXYZ(dExtShadowModel_c &shadow, Matrix4x3 &matrix, fx32 scaleX,
                                   fx32 scaleY, fx32 scaleZ, u8 opacity) {
-    if (mFlags & 0x10)
+    if (mFlags & ACTOR_MFLAG_BEYOND_FAR)
         return;
     shadow.InitModel(&matrix, scaleX, scaleY, scaleZ, opacity);
 }
@@ -462,8 +466,8 @@ extern daPly_c *gPlayers[];
 
 daPly_c *dActor_c::ClosestPlayer() {
     if (!gClosestPlayerCache) {
-        gClosestPlayerDist = 0x7fffffff;
-        gFarthestPlayerDist = 0x80000000;
+        gClosestPlayerDist = ACTOR_DIST_MAX;
+        gFarthestPlayerDist = ACTOR_DIST_MIN;
         int i;
         for (i = 0; i < gNumPlayers; i++) {
             daPly_c *player = gPlayers[i];
@@ -485,8 +489,8 @@ daPly_c *dActor_c::ClosestPlayer() {
 
 daPly_c *dActor_c::ClosestNonVanishPlayer() {
     if (!gClosestPlayerCache) {
-        gClosestPlayerDist = 0x7fffffff;
-        gFarthestPlayerDist = 0x80000000;
+        gClosestPlayerDist = ACTOR_DIST_MAX;
+        gFarthestPlayerDist = ACTOR_DIST_MIN;
         int i;
         for (i = 0; i < gNumPlayers; i++) {
             daPly_c *player = gPlayers[i];
@@ -547,7 +551,7 @@ dActor_c *dActor_c::ClosestWithActorID(u32 actorID)
 {
     dActor_c *actor = 0;
     dActor_c *closest = 0;
-    fx32 closestDist = 0x7fffffff;
+    fx32 closestDist = ACTOR_DIST_MAX;
 
     for (;;) {
         actor = FindWithActorID(actorID, actor);
@@ -1233,7 +1237,7 @@ void dActor_c::MakeVanishLuigiWorkByPtr(dCc_c *clsn) {
    think, and the closest player is at least threshold away. */
 int dActor_c::IsTooFarAwayFromPlayer(fx32 threshold) {
     if (gSessionState == SESSION_NONE) {
-        int offScreen = (mFlags & 8) != 0;
+        int offScreen = (mFlags & ACTOR_MFLAG_OFF_SCREEN) != 0;
         if (offScreen != 0) {
             if (DistToCPlayer() >= threshold)
                 return 1;

@@ -17,6 +17,19 @@
 
 #define ENTRY_RIPPLE_FRAMES 100
 #define ENTRY_GRID_DIM      20 /* vertices per side */
+/* The BMD material word: texture format (bits 26-28), S size (20-22), T size (23-25). */
+#define ENTRY_MAT_TEX_FMT(p)    (((p) >> 0x1a) & 7)
+#define ENTRY_MAT_TEX_SIZE_S(p) (((p) >> 0x14) & 7)
+#define ENTRY_MAT_TEX_SIZE_T(p) (((p) >> 0x17) & 7)
+#define ENTRY_MESH_POLYGON_ATTR 0x11f0088 /* polygon id 1, alpha 31, front faces only, light 3 */
+#define ENTRY_SMALL_PALETTE_BYTES 8 /* up to this size a palette is allocated from the start of the VRAM, larger ones from the end */
+#define ENTRY_TOUCH_SCALE_SHIFT 3 /* the touch offset is shrunk to 1/8 */
+#define ENTRY_NORMAL_AXIS(c)    ((c) >> 3 & 0x3ff) /* 1.12 fixed to the 10-bit signed field of a packed normal */
+#define ENTRY_RIPPLE_SPEED      0x18444 /* the front advances this far per frame, about 24.27 units */
+#define ENTRY_RIPPLE_AMPLITUDE  0x3a000 /* 58 units at the start, then ... */
+#define ENTRY_RIPPLE_DECAY      0x947 /* ... this much less each frame */
+#define ENTRY_RIPPLE_WAVELENGTH 364
+#define ENTRY_TEX_EXTENT        0x80000 /* the texture's s and t range: 128 texels in 20.12 */
 /* The rows of mState after InitGrid's: UpdateRipple, DrawGrid. */
 #define ENTRY_MESH_HANDLER_BEHAVIOR 1
 #define ENTRY_MESH_HANDLER_RENDER   2
@@ -66,13 +79,13 @@ extern EntryMeshHandler EntryMeshHandlers[3];
 void EntryMesh::SendMaterial() {
     REG_DIF_AMB = mMaterial.difAmb;
     REG_SPE_EMI = mMaterial.speEmi;
-    G3_TexImageParam((GXTexFmt)((mMaterial.param >> 0x1a) & 7), GX_TEXGEN_NONE,
-                     (GXTexSizeS)((mMaterial.param >> 0x14) & 7),
-                     (GXTexSizeT)((mMaterial.param >> 0x17) & 7), GX_TEXREPEAT_NONE,
+    G3_TexImageParam((GXTexFmt)ENTRY_MAT_TEX_FMT(mMaterial.param), GX_TEXGEN_NONE,
+                     (GXTexSizeS)ENTRY_MAT_TEX_SIZE_S(mMaterial.param),
+                     (GXTexSizeT)ENTRY_MAT_TEX_SIZE_T(mMaterial.param), GX_TEXREPEAT_NONE,
                      GX_TEXFLIP_NONE, (GXTexPlttColor0)((mMaterial.param >> 0x1d) & 1),
                      mMaterial.texAddr);
-    G3_TexPlttBase(mMaterial.pltAddr, (GXTexFmt)((mMaterial.param >> 0x1a) & 7));
-    REG_POLYGON_ATTR = 0x11f0088;
+    G3_TexPlttBase(mMaterial.pltAddr, (GXTexFmt)ENTRY_MAT_TEX_FMT(mMaterial.param));
+    REG_POLYGON_ATTR = ENTRY_MESH_POLYGON_ATTR;
 }
 
 /* Build mMtx from mPos (recentred on the 0xfa000 grid middle, in 1/8
@@ -112,7 +125,7 @@ int EntryMesh::LoadTexture(BMD_File *file) {
     mMaterial.texAddr =
         dExtSimpleModel_c::LoadCompressedTextureToVram(tex->data, tex->size, tex->data + tex->size);
     sz = pal->size;
-    if (sz <= 8)
+    if (sz <= ENTRY_SMALL_PALETTE_BYTES)
         mMaterial.pltAddr = Vram_AllocPalette(pal->data, sz);
     else
         mMaterial.pltAddr = Vram_AllocPaletteFromEnd(pal->data, sz);
@@ -134,7 +147,7 @@ void EntryMesh::TouchAt(Vector3 *touch) {
     origin.y = FX32_CONST(350);
     origin.z = -FX32_CONST(800);
     Vec3_Sub(&out, &origin, touch);
-    Vec3_Asr(&r, &out, 3);
+    Vec3_Asr(&r, &out, ENTRY_TOUCH_SCALE_SHIFT);
     r.x = r.x + FX32_CONST(250);
     r.y = r.y + FX32_CONST(250);
     StartRipple(r.x, r.y);
@@ -187,7 +200,7 @@ void EntryMesh::CalcNormals() {
             n.z >>= 1;
             VEC_Normalize(&n, &n);
             p->normal =
-                (n.x >> 3 & 0x3ff) | ((n.y >> 3 & 0x3ff) << 10) | ((n.z >> 3 & 0x3ff) << 20);
+                ENTRY_NORMAL_AXIS(n.x) | (ENTRY_NORMAL_AXIS(n.y) << 10) | (ENTRY_NORMAL_AXIS(n.z) << 20);
             p++;
         }
     }
@@ -212,7 +225,7 @@ int EntryMesh::RippleHeight(int dist) {
     short phase;
     if (cnt == 0)
         return 0;
-    if (dist > (ENTRY_RIPPLE_FRAMES - cnt) * 0x18444)
+    if (dist > (ENTRY_RIPPLE_FRAMES - cnt) * ENTRY_RIPPLE_SPEED)
         return 0;
     phase = RipplePhase(dist);
     amp = RippleAmplitude(ENTRY_RIPPLE_FRAMES - mRippleTimer);
@@ -228,12 +241,12 @@ int EntryMesh::RippleHeight(int dist) {
 
 /* The ripple's amplitude after age frames. */
 int EntryMesh::RippleAmplitude(int age) {
-    return 0x3a000 - age * 0x947;
+    return ENTRY_RIPPLE_AMPLITUDE - age * ENTRY_RIPPLE_DECAY;
 }
 
 /* The sine phase at distance dist, behind the advancing mRipplePhase. */
 short EntryMesh::RipplePhase(int dist) {
-    int t = FX_Div(0xffff, FX32_CONST(364));
+    int t = FX_Div(DEG(360) - 1, FX32_CONST(ENTRY_RIPPLE_WAVELENGTH));
     int v = FX_MUL(dist, t);
     return (v - mRipplePhase);
 }
@@ -316,7 +329,7 @@ void EntryMesh::UpdateRipple() {
     }
     CalcNormals();
     PinBorder();
-    mRipplePhase = mRipplePhase + 0x1111;
+    mRipplePhase = mRipplePhase + DEG(24);
 }
 
 /* The init handler: lay the vertices out on a flat 0x1f4000-wide square,
@@ -333,22 +346,22 @@ void EntryMesh::InitGrid() {
             v->pos.x = x;
             v->pos.y = y;
             v->pos.z = 0;
-            v->normal = GX_VECFX10(0, 0, 0xfff);
-            int du = 0x80000 / (mGridDim[0] - 1);
-            int dv = 0x80000 / (mGridDim[1] - 1);
+            v->normal = GX_VECFX10(0, 0, FX32_ONE - 1);
+            int du = ENTRY_TEX_EXTENT / (mGridDim[0] - 1);
+            int dv = ENTRY_TEX_EXTENT / (mGridDim[1] - 1);
             int s = du * col;
-            int t = 0x80000 - dv * row;
+            int t = ENTRY_TEX_EXTENT - dv * row;
             v->texCoord = GX_ST(s, t);
-            if (col == mGridDim[0] - 2)
+            if (col == mGridDim[0] - 2) // the last cell: snap to the far edge
                 x = FX32_CONST(500);
             else
-                x += 0x1f4000 / (mGridDim[0] - 1);
+                x += FX32_CONST(500) / (mGridDim[0] - 1);
         }
         x = 0;
-        if (row == mGridDim[1] - 2)
+        if (row == mGridDim[1] - 2) // the last cell: snap to the far edge
             y = FX32_CONST(500);
         else
-            y += 0x1f4000 / (mGridDim[1] - 1);
+            y += FX32_CONST(500) / (mGridDim[1] - 1);
     }
 }
 

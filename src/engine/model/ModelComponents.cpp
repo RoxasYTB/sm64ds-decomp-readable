@@ -387,7 +387,7 @@ void ModelComponents::BindMaterial(int idx) {
         mtx.r[2].z = 0;
         mtx.r[3].x = width * (mat.texScaleS - (sSin + sCos)) * 8 -
                      width * (int)(((s64)mat.texScaleS * mat.texTransS) >> 8);
-        mtx.r[3].y = height * (tSin - tCos - mat.texScaleT + 0x2000) * 8 +
+        mtx.r[3].y = height * (tSin - tCos - mat.texScaleT + FX32_CONST(2)) * 8 +
                      height * (int)(((s64)mat.texScaleT * mat.texTransT) >> 8);
         mtx.r[3].z = 0;
         G3_LoadMtx43(&mtx);

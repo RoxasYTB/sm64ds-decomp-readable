@@ -10,6 +10,8 @@ typedef char Ov007Work_transitionMode_must_be_at_0x20[(int)&((Ov007Work *)0)->tr
 
 /* Load-bearing: reading view->item in place instead of through this inline
  * costs 19 mismatches at 2004/b56. */
+#define PICKER_TEX_S_OFFSET 40 /* the exit button's texture offset on the picker, unless the next figure is 1 */
+
 inline Ov007Item *view_item(Ov007ItemView *view) {
     return view->item;
 }
@@ -40,14 +42,14 @@ int ItemView_PickItemState(Ov007ItemView *view) {
         if (entering) {
             int previous = buttons->previousState;
             if (previous == BUTTONS_SETTINGS) {
-                if (kind == 0) {
+                if (kind == ITEM_VIEW_KIND_TITLE) {
                     nextState = ITEM_SLIDE_IN;
-                } else if (kind == 7) {
+                } else if (kind == ITEM_VIEW_KIND_SETTINGS) {
                     nextState = ITEM_SLIDE_OUT;
-                } else if (kind == 6) {
+                } else if (kind == ITEM_VIEW_KIND_TITLE_FADE) {
                     nextState = ITEM_FADE_IN;
                 }
-            } else if ((kind == 0) || (kind == 6)) {
+            } else if ((kind == ITEM_VIEW_KIND_TITLE) || (kind == ITEM_VIEW_KIND_TITLE_FADE)) {
                 nextState = ITEM_SHOWN;
             } else {
                 nextState = ITEM_HIDDEN;
@@ -57,12 +59,12 @@ int ItemView_PickItemState(Ov007ItemView *view) {
 
     case BUTTONS_TITLE:
         if (entering) {
-            if (kind == 0) {
+            if (kind == ITEM_VIEW_KIND_TITLE) {
                 nextState = ITEM_SLIDE_IN;
-            } else if (kind == 6) {
+            } else if (kind == ITEM_VIEW_KIND_TITLE_FADE) {
                 item->fade = 0;
                 nextState = ITEM_FADE_IN;
-            } else if (kind == 7) {
+            } else if (kind == ITEM_VIEW_KIND_SETTINGS) {
                 nextState = ITEM_SLIDE_OUT;
             }
         }
@@ -70,7 +72,7 @@ int ItemView_PickItemState(Ov007ItemView *view) {
 
     case BUTTONS_TITLE_LEAVE:
         if (entering) {
-            if ((kind == 0) || (kind == 6)) {
+            if ((kind == ITEM_VIEW_KIND_TITLE) || (kind == ITEM_VIEW_KIND_TITLE_FADE)) {
                 nextState = ITEM_SLIDE_OUT;
             }
         }
@@ -78,7 +80,7 @@ int ItemView_PickItemState(Ov007ItemView *view) {
 
     case BUTTONS_PICKER_ENTRY:
         if (entering) {
-            if (kind == 2) {
+            if (kind == ITEM_VIEW_KIND_PICKER) {
                 int mode = gMenuWork->transitionMode;
                 if (((mode == 1) && (id == BUTTON_PICKER_DRAW)) || ((mode == 0) && ((id == BUTTON_PICKER_SHOW) || (id == 5)))) {
                     nextState = ITEM_SLIDE_IN;
@@ -89,7 +91,7 @@ int ItemView_PickItemState(Ov007ItemView *view) {
                     if (nextFigure == 1) {
                         view->sprite->texS = 0;
                     } else {
-                        view->sprite->texS = 40;
+                        view->sprite->texS = PICKER_TEX_S_OFFSET;
                     }
                 }
             }
@@ -118,7 +120,7 @@ int ItemView_PickItemState(Ov007ItemView *view) {
 
     case 6:
         if (entering) {
-            if (kind == 2) {
+            if (kind == ITEM_VIEW_KIND_PICKER) {
                 nextState = ITEM_SLIDE_OUT;
             }
         }
@@ -126,9 +128,9 @@ int ItemView_PickItemState(Ov007ItemView *view) {
 
     case BUTTONS_SETTINGS:
         if (entering) {
-            if (kind == 0) {
+            if (kind == ITEM_VIEW_KIND_TITLE) {
                 nextState = ITEM_SLIDE_OUT;
-            } else if (kind == 7) {
+            } else if (kind == ITEM_VIEW_KIND_SETTINGS) {
                 nextState = ITEM_SLIDE_IN;
             }
         }
@@ -138,14 +140,14 @@ int ItemView_PickItemState(Ov007ItemView *view) {
         if (entering) {
             int previousStep = gMenuWork->states[STATES_STEP]->previousState;
             if (previousStep < 0) {
-                if (kind == 3) {
+                if (kind == ITEM_VIEW_KIND_FILE_ACTION) {
                     nextState = ITEM_SHOWN;
                 } else {
                     nextState = ITEM_HIDDEN;
                 }
-            } else if (kind == 3) {
-                nextState = (id != 0x15) ? (5) : (3);
-            } else if (kind == 4) {
+            } else if (kind == ITEM_VIEW_KIND_FILE_ACTION) {
+                nextState = (id != BUTTON_FILE_MENU) ? (ITEM_FADE_IN) : (ITEM_SLIDE_IN);
+            } else if (kind == ITEM_VIEW_KIND_FILE_PAGE) {
                 nextState = ITEM_SLIDE_OUT;
             }
         }
@@ -153,15 +155,15 @@ int ItemView_PickItemState(Ov007ItemView *view) {
 
     case BUTTONS_FILE_SLOTS:
         if (entering) {
-            if (((u32)(id - BUTTON_FILE_A)) <= 2) {
+            if (((u32)(id - BUTTON_FILE_A)) <= BUTTON_FILE_C - BUTTON_FILE_A) {
                 nextState = ITEM_FADE_OUT;
-            } else if (id == 0x15) {
+            } else if (id == BUTTON_FILE_MENU) {
                 nextState = ITEM_SLIDE_OUT;
             }
         } else if (buttonTicks == 1) {
-            if (kind == 4) {
+            if (kind == ITEM_VIEW_KIND_FILE_PAGE) {
                 int previousButtons = buttons->previousState;
-                if (previousButtons == 8) {
+                if (previousButtons == BUTTONS_FILE_ACTIONS) {
                     nextState = ITEM_SLIDE_IN;
                 } else {
                     item->fade = 0;
@@ -177,9 +179,9 @@ int ItemView_PickItemState(Ov007ItemView *view) {
 
     case BUTTONS_ERASE:
         if (entering) {
-            if (kind == 4) {
+            if (kind == ITEM_VIEW_KIND_FILE_PAGE) {
                 nextState = ITEM_SLIDE_OUT;
-            } else if (((u32)(id - BUTTON_FILE_A)) <= 2) {
+            } else if (((u32)(id - BUTTON_FILE_A)) <= BUTTON_FILE_C - BUTTON_FILE_A) {
                 nextState = ITEM_FADE_IN;
             }
         }
@@ -187,7 +189,7 @@ int ItemView_PickItemState(Ov007ItemView *view) {
 
     case BUTTONS_RECORDS:
         if (entering) {
-            if (((u32)(id - BUTTON_FILE_A)) <= 2) {
+            if (((u32)(id - BUTTON_FILE_A)) <= BUTTON_FILE_C - BUTTON_FILE_A) {
                 nextState = ITEM_FADE_OUT;
             }
         }

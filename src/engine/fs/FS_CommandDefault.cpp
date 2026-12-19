@@ -89,6 +89,11 @@ int FSi_StrNICmp(const u8 *str1, const u8 *str2, int len);
 #include "nitro/os/system.h"
 #include "nitro/mi/memory.h"
 
+#define FS_DIR_ID_MASK     0xfff /* a directory id is the index in the FNT, under its 0xf000 tag */
+#define FS_NAME_LEN_MASK   0x7f  /* an FNT entry's name length; bit 7 marks a directory */
+#define FS_PACK_1_CHAR_MAX 0xff   /* an archive name packed in a word: up to this is one character... */
+#define FS_PACK_2_CHARS_MAX 0xff00 /* ...up to this two, and above it three */
+
 extern "C" {
 
 /* The archive is still busy with a synchronous table read. The if/return body
@@ -186,7 +191,7 @@ int FSi_SeekDirCommand(FSFile *p_dir) {
         p_dir->prop.dir.pos.index = fnt_entry.index;
         p_dir->prop.dir.pos.pos = p_arc->fnt + fnt_entry.start;
     }
-    p_dir->prop.dir.parent = fnt_entry.parent & 0xfff;
+    p_dir->prop.dir.parent = fnt_entry.parent & FS_DIR_ID_MASK;
     return FS_RESULT_SUCCESS;
 }
 
@@ -212,7 +217,7 @@ int FSi_ReadDirCommand(FSFile *p_dir) {
     param.pos = p_dir->prop.dir.pos.pos;
     FSi_ReadTable(&param, &head.len, sizeof(head.len));
     len = head.len;
-    name_len = len & 0x7f;
+    name_len = len & FS_NAME_LEN_MASK;
     is_dir = (len >> 7) & 1;
     p_entry->name_len = name_len;
     p_entry->is_directory = is_dir;
@@ -228,7 +233,7 @@ int FSi_ReadDirCommand(FSFile *p_dir) {
     if (p_entry->is_directory) {
         FSi_ReadTable(&param, &head.id, sizeof(head.id));
         p_entry->dir_id.arc = p_dir->arc;
-        p_entry->dir_id.own_id = head.id & 0xfff;
+        p_entry->dir_id.own_id = head.id & FS_DIR_ID_MASK;
         p_entry->dir_id.index = 0;
         p_entry->dir_id.pos = 0;
     } else {
@@ -294,7 +299,7 @@ int FSi_FindPathCommand(FSFile *p_dir) {
             }
         }
 
-        if (len > 127)
+        if (len > FS_NAME_LEN_MASK)
             return FS_RESULT_FAILURE;
 
         p_dir->arg.readdir.p_entry = &entry;
@@ -396,9 +401,9 @@ int FSi_GetPathCommand(FSFile *p_file) {
 
     if (m->total_len == 0) {
         cnt = 0;
-        if (p_arc->name.pack <= 0xff)
+        if (p_arc->name.pack <= FS_PACK_1_CHAR_MAX)
             cnt += 1;
-        else if (p_arc->name.pack <= 0xff00)
+        else if (p_arc->name.pack <= FS_PACK_2_CHARS_MAX)
             cnt += 2;
         else
             cnt += 3;
@@ -445,9 +450,9 @@ int FSi_GetPathCommand(FSFile *p_file) {
             int nb;
 
             pos = 0;
-            if (p_arc->name.pack <= 0xff)
+            if (p_arc->name.pack <= FS_PACK_1_CHAR_MAX)
                 nb = 1;
-            else if (p_arc->name.pack <= 0xff00)
+            else if (p_arc->name.pack <= FS_PACK_2_CHARS_MAX)
                 nb = 2;
             else
                 nb = 3;

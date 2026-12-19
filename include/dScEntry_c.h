@@ -29,6 +29,35 @@ struct dEntObj_c;
 /* The entry screens repaint their BG2 panels by palette (screen entry bits
    12-15), keeping the tile and flip bits. */
 #define ENTRY_SCR_NO_PALETTE      0xfff
+#define ENTRY_SCR_WIDTH_TILES     32
+#define ENTRY_SCR_ROW_1           ENTRY_SCR_WIDTH_TILES /* offsets, in entries, of the screen map rows below a start row */
+#define ENTRY_SCR_ROW_2           (ENTRY_SCR_WIDTH_TILES * 2)
+#define ENTRY_SCR_ROW_3           (ENTRY_SCR_WIDTH_TILES * 3)
+#define ENTRY_BGCNT_SCRBASE_MASK  0x1f00 /* BGxCNT bits 8-12: the screen base */
+#define ENTRY_MAX_PLAYERS         4
+#define ENTRY_NUM_VS_COURSES      4
+#define ENTRY_COURSE_PRESS_FRAMES 8 /* a pressed course icon bounces for this long */
+#define ENTRY_PLAYER_PLTT_BASE    10 /* palette of player slot 0 on the entry screens */
+#define ENTRY_BORDER_DIM_PLTT     4 /* a dim slot border uses the palette this far below */
+#define ENTRY_OAM_TILE_MASK       0x3ff /* attr2's tile number */
+#define ENTRY_SCORE_MODULUS       100
+#define ENTRY_SCORE_BASE          10
+#define ENTRY_ARROW_NUDGE         2 /* a pressed sound arrow moves this many pixels outward */
+#define ENTRY_MARKER_SHOWN_Y      20 /* the course marker's y once its course is picked */
+#define ENTRY_MARKER_HIDDEN_Y     36 /* it slides to -36 when another course is picked */
+#define ENTRY_MARKER_SPEED        8
+#define ENTRY_TOUCH_ON_ENTER      2 /* icon touch kinds, see icon_c::Place */
+#define ENTRY_TOUCH_ON_NEW_TOUCH  1
+#define ENTRY_TOUCH_NEVER         0
+#define ENTRY_SLOT_BORDER_WIDTH   24 /* a player slot's border, in tiles */
+#define ENTRY_SCORE_STRIDE        56 /* distance between two players' scores with all four present */
+#define ENTRY_SCORE_STAR_ROW_Y    152
+#define ENTRY_SCORE_COIN_ROW_Y    176
+#define ENTRY_SCORE_STAR_NUMBER_DX 28
+#define ENTRY_SCORE_COIN_NUMBER_DX 20
+#define ENTRY_DIGIT_ADVANCE       8 /* a drawn digit is 8 px wide */
+#define ENTRY_DIGIT_GAP_ADVANCE   4 /* a skipped leading digit leaves 4 px */
+#define DEBUG_SETTINGS_WIN_COUNT_ADD 0x1d4 /* offset in gDebugSettings of an int added to every displayed win or coin count */
 #define ENTRY_PLTT_BUTTON_OFF     0x1000
 #define ENTRY_PLTT_BUTTON_ON      0x2000
 #define ENTRY_PLTT_LABEL_NORMAL   0x3000 /* the sound settings' row labels */

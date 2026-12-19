@@ -12,6 +12,21 @@
 #include "nitro/fx/fx_cp.h"
 #include "math/ProgressRatio.h"
 
+/* LayerSlot::kind is the layer's index; these are the ones LayerSlot_Update treats apart. */
+#define LAYER_SLOT_FOLLOW_A        1 /* follow the item view's slide with a scroll */
+#define LAYER_SLOT_FOLLOW_B        6
+#define LAYER_FOLLOWED_ITEM_VIEW   8 /* the item view whose slide they follow */
+#define LAYER_SLOT_FILE_BACKDROP   5
+#define LAYER_SLOT_TITLE_SHAKE     2
+#define LAYER_FILL_ROWS            24
+#define LAYER_FILL_TILE            0x300 /* tile of the file select backdrop fill; the second fill uses the next one */
+#define LAYER_PRIORITY_OPENING     3
+#define LAYER_PRIORITY_NORMAL      2
+#define LAYER_SHAKE_LONG_FRAMES    80 /* ten turns of vertical shake */
+#define LAYER_SHAKE_SHORT_FRAMES   8 /* one turn */
+#define LAYER_SHAKE_MIN_AMPLITUDE  0x50
+#define LAYER_SHAKE_PIXELS         25
+
 extern "C" void MenuState_Update(Ov007MenuState *state);
 extern "C" void BgLayer_Scroll(Ov007BgLayer *layer, int x, int y, u16 tile);
 extern "C" void BgScreen_Fill(void *screen, int rows, u16 tile);
@@ -40,31 +55,31 @@ void LayerSlot_Update(Ov007LayerSlot *slot) {
     ticks = slot->state->stateTicks;
 
     switch (slot->kind) {
-    case 1:
-    case 6: {
-        Ov007Item *item = gMenuWork->itemViews[8]->item;
+    case LAYER_SLOT_FOLLOW_A:
+    case LAYER_SLOT_FOLLOW_B: {
+        Ov007Item *item = gMenuWork->itemViews[LAYER_FOLLOWED_ITEM_VIEW]->item;
         s16 itemState = item->state->currentState;
         if (itemState == ITEM_SLIDE_IN || itemState == ITEM_SLIDE_OUT) {
             BgLayer_Scroll(slot->layer, 0, (item->posY >> 12) - item->layout->homeY, 0);
         }
         return;
     }
-    case 5:
+    case LAYER_SLOT_FILE_BACKDROP:
         if (mainState->currentState != SCREEN_FILE_SELECT) {
             return;
         }
         if (mainState->stateTicks == 0) {
-            BgScreen_Fill(slot->layer->screen, 24, 0x300);
+            BgScreen_Fill(slot->layer->screen, LAYER_FILL_ROWS, LAYER_FILL_TILE);
         }
         if (gMenuWork->paletteState->stateTicks != 0) {
             return;
         }
         RequestScreenFade(9, 0, LayerSlot_LoadThemePalette);
-        BgScreen_Fill(slot->layer->screen, 24, 0x301);
+        BgScreen_Fill(slot->layer->screen, LAYER_FILL_ROWS, LAYER_FILL_TILE + 1);
         slot->layer->dirty = 1;
         InputLock_Set(0);
         return;
-    case 2:
+    case LAYER_SLOT_TITLE_SHAKE:
         switch (slot->state->currentState) {
         case 0: {
             s16 titleStep;
@@ -73,9 +88,9 @@ void LayerSlot_Update(Ov007LayerSlot *slot) {
             }
             titleStep = menuState->currentState;
             if (titleStep == TITLE_OPENING && menuState->stateTicks == 0) {
-                slot->layer->priority = 3;
+                slot->layer->priority = LAYER_PRIORITY_OPENING;
             } else if (titleStep == TITLE_SHORT_OPENING && menuState->stateTicks == 0) {
-                slot->layer->priority = 2;
+                slot->layer->priority = LAYER_PRIORITY_NORMAL;
                 slot->state->requestedState = 1;
             }
             if (gMenuWork->figureIndex != 1) {
@@ -86,7 +101,7 @@ void LayerSlot_Update(Ov007LayerSlot *slot) {
             }
             {
                 u16 frame = gMenuWork->altFigure->model->boneAnim->frame;
-                if (frame == 0x11d || frame == 0x12c || frame == 0x13d || frame == 0x163 ||
+                if (frame == 0x11d || frame == 0x12c || frame == 0x13d || frame == 0x163 || // frames of the alternate figure's bone animation where the layer shakes
                     frame == 0x178 || frame == 0x18f) {
                     slot->state->requestedState = 2;
                 }
@@ -95,15 +110,15 @@ void LayerSlot_Update(Ov007LayerSlot *slot) {
         }
         case 1: {
             /* ten turns over the step, dying away as (1 - progress)^4 */
-            int progress = ProgressRatio(ticks, 80);
+            int progress = ProgressRatio(ticks, LAYER_SHAKE_LONG_FRAMES);
             u16 angle = FX_DivS32(FX_MUL(progress, 3600) << 16, 360);
             int remaining = FX32_ONE - progress;
             int amplitude = (fx32)(((fx64)remaining * remaining) >> FX32_SHIFT);
             amplitude = (fx32)(((fx64)amplitude * amplitude) >> FX32_SHIFT);
-            if (amplitude < 0x50) {
+            if (amplitude < LAYER_SHAKE_MIN_AMPLITUDE) {
                 amplitude = 0;
             }
-            slot->layer->scrollY = FX_MUL(amplitude, FX_SinIdx(angle >> 4) * 25);
+            slot->layer->scrollY = FX_MUL(amplitude, FX_SinIdx(angle >> 4) * LAYER_SHAKE_PIXELS);
             if (progress >= FX32_ONE) {
                 slot->state->requestedState = 0;
             }
@@ -111,12 +126,12 @@ void LayerSlot_Update(Ov007LayerSlot *slot) {
         }
         case 2: {
             /* one turn over the step, from full height down to half */
-            int progress = ProgressRatio(ticks, 8);
+            int progress = ProgressRatio(ticks, LAYER_SHAKE_SHORT_FRAMES);
             int remaining = FX32_ONE - progress;
             int remainingSquared = (fx32)(((fx64)remaining * remaining) >> FX32_SHIFT);
-            u16 angle = (u32)(progress * 0xffff) >> 12;
-            slot->layer->scrollY = -FX_MUL(remainingSquared / 2 + 0x800, FX_SinIdx(angle >> 4));
-            if (progress >= 0x1000) {
+            u16 angle = (u32)(progress * (DEG(360) - 1)) >> FX32_SHIFT;
+            slot->layer->scrollY = -FX_MUL(remainingSquared / 2 + FX32_CONST(0.5), FX_SinIdx(angle >> 4));
+            if (progress >= FX32_ONE) {
                 slot->state->requestedState = 0;
             }
             return;

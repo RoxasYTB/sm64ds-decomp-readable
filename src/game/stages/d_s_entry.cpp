@@ -129,17 +129,17 @@ void dScEntry_c::icon_c::Render() {
         spriteIndex = mParamB;
         if (mOn == 0) {
             if (mReady != 0)
-                spriteIndex += 4;
+                spriteIndex += ENTRY_NUM_VS_COURSES; /* the second set of icons: ready courses */
         }
         spriteData = (void *)sChoiceIconSprites[spriteIndex];
 
         scale = mPressTimer;
         if (scale <= 0) {
             scale = FX32_CONST(1.0);
-        } else if (scale < 4) {
-            scale = (scale << 8) + 0x1000;
+        } else if (scale < ENTRY_COURSE_PRESS_FRAMES / 2) {
+            scale = (scale << 8) + FX32_ONE;
         } else {
-            scale = ((8 - scale) << 8) + 0x1000;
+            scale = ((ENTRY_COURSE_PRESS_FRAMES - scale) << 8) + FX32_ONE;
         }
 
         OAM::Render(1, (OamAttr *)spriteData, xy[0], xy[1], -1, -1, scale, scale, 0, -1);
@@ -173,24 +173,24 @@ void dScEntry_c::icon_c::Render() {
                 screenMap[column] = (u16)(paletteBits | (screenMap[column] & ENTRY_SCR_NO_PALETTE));
                 halfWidth = mHalfW;
             }
-            screenMap += 0x20;
+            screenMap += ENTRY_SCR_WIDTH_TILES;
         }
         return;
 
     case ENTRY_ICON_LEFT_ARROW:
         if (mOn != 0)
-            xy[0] = (s16)(xy[0] - 2);
+            xy[0] = (s16)(xy[0] - ENTRY_ARROW_NUDGE);
         sprite = sLeftArrowSprite;
         break;
 
     case ENTRY_ICON_RIGHT_ARROW:
         if (mOn != 0)
-            xy[0] = (s16)(xy[0] + 2);
+            xy[0] = (s16)(xy[0] + ENTRY_ARROW_NUDGE);
         sprite = sRightArrowSprite;
         break;
 
     case ENTRY_ICON_COURSE_MARKER:
-        if (Link_IsNotHost() != 0 && mParamB >= 4)
+        if (Link_IsNotHost() != 0 && mParamB >= ENTRY_MAX_PLAYERS)
             return;
         sprite = sCharacterIconSprites[mParamB];
         break;
@@ -210,9 +210,9 @@ void dScEntry_c::icon_c::Render() {
 void dScEntry_c::icon_c::Behavior() {
     if (mParamA == ENTRY_ICON_COURSE_MARKER) {
         if (mParamB == gVsCourseIndex) {
-            ApproachLinear2(mY, 20, 8);
+            ApproachLinear2(mY, ENTRY_MARKER_SHOWN_Y, ENTRY_MARKER_SPEED);
         } else {
-            if (ApproachLinear2(mY, -36, 8) != 0)
+            if (ApproachLinear2(mY, -ENTRY_MARKER_HIDDEN_Y, ENTRY_MARKER_SPEED) != 0)
                 mParamB = gVsCourseIndex;
         }
     }
@@ -229,9 +229,9 @@ void dScEntry_c::icon_c::Place(int type, int index, s16 x, s16 y) {
     int widthLanguage, heightLanguage;
     mParamA = type;
     mParamB = index;
-    touchKind = (mParamA < ENTRY_ICON_COURSE_CHOICE)   ? 2
-                : (mParamA < ENTRY_ICON_COURSE_MARKER) ? 1
-                                                       : 0;
+    touchKind = (mParamA < ENTRY_ICON_COURSE_CHOICE)   ? ENTRY_TOUCH_ON_ENTER
+                : (mParamA < ENTRY_ICON_COURSE_MARKER) ? ENTRY_TOUCH_ON_NEW_TOUCH
+                                                       : ENTRY_TOUCH_NEVER;
     if (type == ENTRY_ICON_SOUND_CAPTION) {
         widthLanguage = GetLanguageIndex();
         heightLanguage = GetLanguageIndex();
@@ -273,7 +273,7 @@ void dScEntry_c::graphCallback_c::QueueBg2Screen(void *screen) {
 /* On the graph's second stage: sets the BG2 screen base, unpacks a queued BG2 screen
  * and draws the scene's icons. */
 int dScEntry_c::graphCallback_c::GraphCallback2() {
-    u16 value = (u16)(REG_DB_BG2CNT & ~0x1f00);
+    u16 value = (u16)(REG_DB_BG2CNT & ~ENTRY_BGCNT_SCRBASE_MASK);
     REG_DB_BG2CNT = value | (bg2ScreenBase << 8);
 
     if (compressedBg2Screen != 0) {
@@ -340,23 +340,23 @@ static inline void SetPalette(u16 *entry, u16 pal) {
 void dScEntry_c::SetSlotBorderPalette(int slot, int dim) {
     int players = gSessionPlayerCount;
     u16 *map = (u16 *)G2_GetBG1ScrPtr();
-    u16 pal = Session_GetSlotOfRank(slot) + 10;
+    u16 pal = Session_GetSlotOfRank(slot) + ENTRY_PLAYER_PLTT_BASE;
     u16 *p;
     int i;
-    int n = 4 - players;
-    int offset = slot * (n * 0x20 + 0xa0) + (n * 0x40 + 0x84);
+    int n = ENTRY_MAX_PLAYERS - players;
+    int offset = slot * (n * 0x20 + 0xa0) + (n * 0x40 + 0x84); // slot pitch and first slot offset, in map entries; both grow for fewer players
 
     p = map + offset;
     if (dim)
-        pal -= 4;
+        pal -= ENTRY_BORDER_DIM_PLTT;
 
-    SetPalette(&p[0x20], pal);
-    SetPalette(&p[0x40], pal);
-    SetPalette(&p[0x37], pal);
-    SetPalette(&p[0x57], pal);
-    for (i = 0; i < 24; i++) {
+    SetPalette(&p[ENTRY_SCR_ROW_1], pal);
+    SetPalette(&p[ENTRY_SCR_ROW_2], pal);
+    SetPalette(&p[ENTRY_SCR_ROW_1 + ENTRY_SLOT_BORDER_WIDTH - 1], pal);
+    SetPalette(&p[ENTRY_SCR_ROW_2 + ENTRY_SLOT_BORDER_WIDTH - 1], pal);
+    for (i = 0; i < ENTRY_SLOT_BORDER_WIDTH; i++) {
         SetPalette(&p[0], pal);
-        SetPalette(&p[0x60], pal);
+        SetPalette(&p[ENTRY_SCR_ROW_3], pal);
         p++;
     }
 }
@@ -408,62 +408,62 @@ void dScEntry_c::RenderPlayerScores() {
     int tens;
     int hundreds;
     int i;
-    int d = 4 - count;
+    int d = ENTRY_MAX_PLAYERS - count;
     int xbase;
     xbase = sScoreRowStartX[d];
-    stride = (d * 16) + 56;
+    stride = (d * 16) + ENTRY_SCORE_STRIDE;
     for (i = 0; i < count; i++) {
         int *p;
         int pid = EntryPlayerIndex(i);
-        OAM::Render(false, sScoreStarIconSprite, xbase + i * stride, 152, -1, -1, 0x1000, 0x1000, 0,
+        OAM::Render(false, sScoreStarIconSprite, xbase + i * stride, ENTRY_SCORE_STAR_ROW_Y, -1, -1, FX32_ONE, FX32_ONE, 0,
                     -1);
-        p = (int *)OAM::Render(false, sDigitSprite, xbase + 28 + i * stride, 152, -1, -1,
-                               0x1000, 0);
+        p = (int *)OAM::Render(false, sDigitSprite, xbase + ENTRY_SCORE_STAR_NUMBER_DX + i * stride, ENTRY_SCORE_STAR_ROW_Y, -1, -1,
+                               FX32_ONE, 0);
         if (p != 0) {
             int *q = p + 1;
             int val = *q;
-            *q = (val & (~0x3ff)) | ((gNumStageStars[pid] + (((u32)(val << 22)) >> 22)) & 0x3ff);
+            *q = (val & (~ENTRY_OAM_TILE_MASK)) | ((gNumStageStars[pid] + (((u32)(val << 22)) >> 22)) & ENTRY_OAM_TILE_MASK);
         }
-        OAM::Render(false, sScoreCoinIconSprite, xbase + i * stride, 176, -1, -1, 0x1000, 0x1000, 0,
+        OAM::Render(false, sScoreCoinIconSprite, xbase + i * stride, ENTRY_SCORE_COIN_ROW_Y, -1, -1, FX32_ONE, FX32_ONE, 0,
                     -1);
         {
             int n;
-            int dx = 20;
+            int dx = ENTRY_SCORE_COIN_NUMBER_DX;
             int rem;
-            n = (*((int *)(gDebugSettings + 0x1d4))) + gNumCoins[pid];
-            hundreds = n / 100;
-            rem = n % 100;
-            tens = rem / 10;
+            n = (*((int *)(gDebugSettings + DEBUG_SETTINGS_WIN_COUNT_ADD))) + gNumCoins[pid];
+            hundreds = n / ENTRY_SCORE_MODULUS;
+            rem = n % ENTRY_SCORE_MODULUS;
+            tens = rem / ENTRY_SCORE_BASE;
             if (hundreds != 0) {
-                p = (int *)OAM::Render(false, sDigitSprite, xbase + 20 + i * stride, 176, -1,
-                                       -1, 0x1000, 0);
+                p = (int *)OAM::Render(false, sDigitSprite, xbase + ENTRY_SCORE_COIN_NUMBER_DX + i * stride, ENTRY_SCORE_COIN_ROW_Y, -1,
+                                       -1, FX32_ONE, 0);
                 if (p != 0) {
                     int *q = p + 1;
                     int val = *q;
-                    *q = (val & (~0x3ff)) | ((hundreds + (((u32)(val << 22)) >> 22)) & 0x3ff);
+                    *q = (val & (~ENTRY_OAM_TILE_MASK)) | ((hundreds + (((u32)(val << 22)) >> 22)) & ENTRY_OAM_TILE_MASK);
                 }
-                dx = dx + 8;
+                dx = dx + ENTRY_DIGIT_ADVANCE;
             } else {
-                dx = dx + 4;
+                dx = dx + ENTRY_DIGIT_GAP_ADVANCE;
             }
             if ((tens != 0) || (hundreds != 0)) {
-                p = (int *)OAM::Render(false, sDigitSprite, xbase + dx + i * stride, 176, -1,
-                                       -1, 0x1000, 0);
+                p = (int *)OAM::Render(false, sDigitSprite, xbase + dx + i * stride, ENTRY_SCORE_COIN_ROW_Y, -1,
+                                       -1, FX32_ONE, 0);
                 if (p != 0) {
                     int *q = p + 1;
                     int val = *q;
-                    *q = (val & (~0x3ff)) | ((tens + (((u32)(val << 22)) >> 22)) & 0x3ff);
+                    *q = (val & (~ENTRY_OAM_TILE_MASK)) | ((tens + (((u32)(val << 22)) >> 22)) & ENTRY_OAM_TILE_MASK);
                 }
-                dx = dx + 8;
+                dx = dx + ENTRY_DIGIT_ADVANCE;
             } else {
-                dx = dx + 4;
+                dx = dx + ENTRY_DIGIT_GAP_ADVANCE;
             }
-            p = (int *)OAM::Render(false, sDigitSprite, xbase + dx + i * stride, 176, -1, -1,
-                                   0x1000, 0);
+            p = (int *)OAM::Render(false, sDigitSprite, xbase + dx + i * stride, ENTRY_SCORE_COIN_ROW_Y, -1, -1,
+                                   FX32_ONE, 0);
             if (p != 0) {
                 int *q = p + 1;
                 int val = *q;
-                *q = (val & (~0x3ff)) | (((((u32)(val << 22)) >> 22) + (rem % 10)) & 0x3ff);
+                *q = (val & (~ENTRY_OAM_TILE_MASK)) | (((((u32)(val << 22)) >> 22) + (rem % ENTRY_SCORE_BASE)) & ENTRY_OAM_TILE_MASK);
             }
         }
     }

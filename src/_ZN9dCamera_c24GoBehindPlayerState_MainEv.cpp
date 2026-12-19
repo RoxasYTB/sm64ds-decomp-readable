@@ -8,7 +8,7 @@
  * (ApproachDist). */
 int dCamera_c::GoBehindPlayerState_Main() {
     daPly_c *player = (daPly_c *)this->mTargetPlayer;
-    this->UpdateFollowLookAt(&player->mPos, player->mGroundY, (char *)this->mMode, 0x20000);
+    this->UpdateFollowLookAt(&player->mPos, player->mGroundY, (char *)this->mMode, FX32_CONST(32));
     this->ApproachDist(FX32_CONST(128.0));
     return 1;
 }

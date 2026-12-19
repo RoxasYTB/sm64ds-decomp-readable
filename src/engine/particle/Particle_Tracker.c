@@ -112,7 +112,7 @@ void Particle_UpdateTracking(void *sys, TrackingRecord *buf, int count, unsigned
         if (slot != 0) {
             int scale;
 
-            scale = 0x1000 - FX_DivS32(walk->age << 12, walk->lifetime);
+            scale = FX32_CONST(1) - FX_DivS32(walk->age << 12, walk->lifetime);
 
             sp[1] = walk->offset.x + walk->basePosition.x;
             sp[2] = walk->offset.y + walk->basePosition.y;

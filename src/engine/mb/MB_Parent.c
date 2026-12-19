@@ -33,6 +33,7 @@
 #include "private/arm9_a9db8_mb_parent.h"
 #include "private/mb_comm_child_block_header.h"
 #include "private/mb_common.h"
+#include "private/mb_callback.h"
 #include "private/wm_views.h"
 #include "nitro/wm/wm_api.h"
 
@@ -46,17 +47,6 @@ typedef int BOOL;
 #define MB_GAMEINFO_CHILD_FLAG(__child_aid__) (1 << (__child_aid__))
 
 #define MB_SEND_THRESHOLD 2
-
-/* mb_private.h: the WM callback codes MB_WmBase.c passes on. */
-#define MB_CALLBACK_CHILD_CONNECTED 0
-#define MB_CALLBACK_CHILD_DISCONNECTED 1
-#define MB_CALLBACK_MP_PARENT_RECV 3
-#define MB_CALLBACK_END_COMPLETE 0x11
-#define MB_CALLBACK_INIT_COMPLETE 0x15
-#define MB_CALLBACK_MP_SEND_ENABLE 0x19
-#define MB_CALLBACK_BEACON_SENT 0x1c
-#define MB_CALLBACK_API_ERROR 0xff
-#define MB_CALLBACK_ERROR 0x100
 
 /* mb_block.h: the header MBi_MakeParentSendBuffer packs in front of a
  * parent packet: the type byte, then for a block (type 4) its file and

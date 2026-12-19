@@ -4,6 +4,12 @@
 #include "Ov007Settings.h"
 #include "Ov007LayerSlot.h"
 
+#define RECORDS_MSG_EMPTY_FILE        3 /* MessageWindow_Open kind: the picked file is empty */
+#define RECORDS_LAYER_A               6 /* the two BG layers the board's sideways scroll moves */
+#define RECORDS_LAYER_B               7
+#define RECORDS_SCROLL_PX_PER_UNIT    8 /* tween 0 counts 8-pixel tiles */
+#define RECORDS_SWITCH_EMPTY_PENDING  2 /* stateWork in the switch step: the target file is empty and its message is up */
+
 extern int Tween_Update(void *tween);
 extern void InputLock_Clear(int i);
 extern void FileSelect_ResetSlotChoice(void);
@@ -46,7 +52,7 @@ void FileSelect_UpdateRecordBoard(void) {
                     step->requestedState = FILE_RECORDS_SHOW;
                 } else {
                     gMenuWork->selectedSlot = -1;
-                    MessageWindow_Open(3);
+                    MessageWindow_Open(RECORDS_MSG_EMPTY_FILE);
                     step->stateWork = 1;
                 }
             }
@@ -76,10 +82,10 @@ void FileSelect_UpdateRecordBoard(void) {
             tween1->state = TWEEN_RUNNING;
             tween1->mode = TWEEN_STEP;
             tween1->t = 0;
-            tween1->step = 0x2000;
-            tween1->from = 0x30000;
+            tween1->step = FX32_CONST(2.0);
+            tween1->from = FX32_CONST(48);
             *tween1->out = tween1->from;
-            tween1->to = 0x1000;
+            tween1->to = FX32_CONST(1.0);
         } else if (arrived1 != 0) {
             step->requestedState = FILE_RECORDS_WAIT;
         }
@@ -98,19 +104,19 @@ void FileSelect_UpdateRecordBoard(void) {
         }
         break;
     case FILE_RECORDS_SWITCH: {
-        int fromX = 0x20000;
+        int fromX = FX32_CONST(32);
         int target = gMenuWork->targetSlot;
-        int toX = -0x20000;
+        int toX = -FX32_CONST(32);
         if (target < gMenuWork->selectedSlot) {
-            toX = 0x20000;
-            fromX = -0x20000;
+            toX = FX32_CONST(32);
+            fromX = -FX32_CONST(32);
         }
         if (ticks == 0) {
             InputLock_Set(0);
             tween0->state = TWEEN_RUNNING;
             tween0->mode = TWEEN_STEP;
             tween0->t = 0;
-            tween0->step = 0x3000;
+            tween0->step = FX32_CONST(3.0);
             tween0->from = 0;
             *tween0->out = tween0->from;
             tween0->to = toX;
@@ -122,11 +128,11 @@ void FileSelect_UpdateRecordBoard(void) {
                 step->requestedState = FILE_RECORDS_WAIT;
                 break;
             case 0:
-            case 2:
+            case RECORDS_SWITCH_EMPTY_PENDING:
                 if (fileUsed[target] != 0) {
                     if (MessageWindow_IsOpen() == 0) {
                         InputLock_Set(0);
-                        if (step->stateWork == 2) {
+                        if (step->stateWork == RECORDS_SWITCH_EMPTY_PENDING) {
                             RequestScreenFade(8, 0xa, 0);
                             gMenuWork->states[STATES_BUTTONS]->requestedState = BUTTONS_RECORDS;
                         }
@@ -136,17 +142,17 @@ void FileSelect_UpdateRecordBoard(void) {
                         tween0->state = TWEEN_RUNNING;
                         tween0->mode = TWEEN_STEP;
                         tween0->t = 0;
-                        tween0->step = 0x3000;
+                        tween0->step = FX32_CONST(3.0);
                         tween0->from = fromX;
                         *tween0->out = tween0->from;
                         tween0->to = 0;
                         tween1->state = TWEEN_RUNNING;
                         tween1->mode = TWEEN_STEP;
                         tween1->t = 0;
-                        tween1->step = 0x1000;
-                        tween1->from = 0x1000;
+                        tween1->step = FX32_CONST(1.0);
+                        tween1->from = FX32_CONST(1.0);
                         *tween1->out = tween1->from;
-                        tween1->to = 0x1000;
+                        tween1->to = FX32_CONST(1.0);
                         step->stateWork = 1;
                     }
                 } else {
@@ -156,9 +162,9 @@ void FileSelect_UpdateRecordBoard(void) {
                     t = gMenuWork->selectedSlot;
                     gMenuWork->selectedSlot = gMenuWork->targetSlot;
                     gMenuWork->targetSlot = t;
-                    MessageWindow_Open(3);
-                    BgLayer_Scroll(gMenuWork->layerSlots[6]->layer, 0, 0, 0);
-                    step->stateWork = 2;
+                    MessageWindow_Open(RECORDS_MSG_EMPTY_FILE);
+                    BgLayer_Scroll(gMenuWork->layerSlots[RECORDS_LAYER_A]->layer, 0, 0, 0);
+                    step->stateWork = RECORDS_SWITCH_EMPTY_PENDING;
                 }
                 break;
             }
@@ -176,10 +182,10 @@ void FileSelect_UpdateRecordBoard(void) {
                 tween1->state = TWEEN_RUNNING;
                 tween1->mode = TWEEN_STEP;
                 tween1->t = 0;
-                tween1->step = 0x2000;
-                tween1->from = 0x1000;
+                tween1->step = FX32_CONST(2.0);
+                tween1->from = FX32_CONST(1.0);
                 *tween1->out = tween1->from;
-                tween1->to = 0x30000;
+                tween1->to = FX32_CONST(48);
             }
         } else if (arrived1 != 0) {
             if (step->previousState == FILE_RECORDS_WAIT) {
@@ -196,9 +202,9 @@ void FileSelect_UpdateRecordBoard(void) {
     if (MessageWindow_IsOpen() != 0)
         return;
     if (scrollLayers != 0) {
-        BgLayer_Scroll(gMenuWork->layerSlots[6]->layer, (gMenuWork->tweenOut[0] >> 12) * 8, 0,
+        BgLayer_Scroll(gMenuWork->layerSlots[RECORDS_LAYER_A]->layer, (gMenuWork->tweenOut[0] >> FX32_SHIFT) * RECORDS_SCROLL_PX_PER_UNIT, 0,
                             0);
-        BgLayer_Scroll(gMenuWork->layerSlots[7]->layer, (gMenuWork->tweenOut[0] >> 12) * 8, 0,
+        BgLayer_Scroll(gMenuWork->layerSlots[RECORDS_LAYER_B]->layer, (gMenuWork->tweenOut[0] >> FX32_SHIFT) * RECORDS_SCROLL_PX_PER_UNIT, 0,
                             0);
     }
     if (scrollBoard == 0)

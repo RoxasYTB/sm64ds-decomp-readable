@@ -47,6 +47,19 @@
 #include "sound_data.h"
 
 #define ENT_NUM_FIGURES             4  /* one per player slot */
+#define ENT_TURN_STEP               0x800 /* the figure turns 11.25 degrees per frame */
+#define ENT_EXIT_WAIT_BASE          30 /* mWaitTimer = (random + 30) & 15: a wait of 0 to 15 frames before the figure leaves */
+#define ENT_EXIT_WAIT_MASK          15
+#define ENT_CAMERA_RUN_OFF_Z        0x50000
+#define ENT_CAMERA_FINISH_Y         0x2bc00
+#define ENT_CAMERA_FINISH_Y_RATE    0x66
+#define ENT_CAMERA_FINISH_Y_MIN_STEP 0x1c00
+#define ENT_CAMERA_FINISH_Z_STEP    0x4000
+#define ENT_CAMERA_FINISH_Z_MIN_STEP 0x100
+#define ENT_FIRST_COPIED_BONE       2 /* bones 0 and 1 are copied separately: only their translation */
+#define ENT_MARKER_SCALE_SHIFT      3 /* marker position shrunk to 1/8 for its render matrix */
+#define ENT_FOV_IDX                 261 /* FX_SinCosTable_ entry of the half field of view */
+#define ENT_FOG_SHIFT               2
 #define ENT_UNRANKED_COLUMN         3  /* gSessionSlotRank -1 */
 #define ENT_ANIM_BLEND_FRAMES       4
 #define ENT_ANIM_BLEND_FRAMES_SLOW  8
@@ -263,7 +276,7 @@ void UnknownVsPlayer::MovePoseParticles() {
     Vector3 pos;
     Matrix4x3 *bone = &mModel.data.transforms[ENT_POSE_PARTICLE_BONE];
     MTX_MultVec43(&bone->t, &mModel.mat4x3, &pos);
-    Vec3_MulScalarInPlace(&pos, 0x8000);
+    Vec3_MulScalarInPlace(&pos, FX32_CONST(8));
     pos.y += FX32_CONST(40);
     mParticleHandle =
         Particle::System::New(mParticleHandle, ENT_PARTICLE_POSE, pos.x, pos.y, pos.z, (const Vector3_16f *)0,
@@ -389,7 +402,7 @@ void UnknownVsPlayer::MoveWaitForExit() {
 void UnknownVsPlayer::MoveToSlot() {
     if (mPosition.x != mTargetPos.x) {
         short angle = Vec3_HorzAngle(&mPosition, &mTargetPos);
-        if (ApproachLinear(mAngleY, angle, 0x800) == 0)
+        if (ApproachLinear(mAngleY, angle, ENT_TURN_STEP) == 0)
             return;
         mPosition.x += mSpeed;
         if (mSpeed >= 0) {
@@ -401,7 +414,7 @@ void UnknownVsPlayer::MoveToSlot() {
             mPosition.x = mTargetPos.x;
         return;
     }
-    if (ApproachLinear(mAngleY, 0, 0x800) == 0)
+    if (ApproachLinear(mAngleY, 0, ENT_TURN_STEP) == 0)
         return;
     StartIdle();
 }
@@ -427,7 +440,7 @@ int UnknownVsPlayer::IsAtExit() {
  * (movement state 2). */
 void UnknownVsPlayer::GoToExit(int exitX) {
     mModel.SetAnim(*(BCA_File *)sEntObjYWaitAnim.filePtr, ENT_ANIM_BLEND_FRAMES_SLOW, ANIM_PLAY_ONCE, FX32_ONE, 0);
-    mWaitTimer = (((unsigned int)RandomIntInternal(&gActorRng.value) >> 16) + 30) & 15;
+    mWaitTimer = (((unsigned int)RandomIntInternal(&gActorRng.value) >> 16) + ENT_EXIT_WAIT_BASE) & ENT_EXIT_WAIT_MASK;
     mExitPos.x = exitX;
     mExitPos.y = 0;
     mExitPos.z = -FX32_CONST(1000);
@@ -480,13 +493,13 @@ int UnknownVsPlayer::UpdateCamera(Vector3 *at, Vector3 *pos) {
     int state = mMoveState;
     if (state == MOVE_RUN_OFF_STAGE) {
         int back = FX_Div(mPosition.z, FX32_CONST(25));
-        pos->z = back + 0x50000;
+        pos->z = back + ENT_CAMERA_RUN_OFF_Z;
         return 1;
     }
     if (state != MOVE_FINISHED)
         return 0;
-    ApproachAsymptotic(&pos->y, 0x2bc00, 0x66, 0x1c00);
-    ApproachAsymptoticMinStep(&pos->z, at->z, 1, 0x4000, 0x100);
+    ApproachAsymptotic(&pos->y, ENT_CAMERA_FINISH_Y, ENT_CAMERA_FINISH_Y_RATE, ENT_CAMERA_FINISH_Y_MIN_STEP);
+    ApproachAsymptoticMinStep(&pos->z, at->z, 1, ENT_CAMERA_FINISH_Z_STEP, ENT_CAMERA_FINISH_Z_MIN_STEP);
     at->y = pos->y;
     return 1;
 }
@@ -504,9 +517,9 @@ void UnknownVsPlayer::RestoreBoneTranslations() {
     bones->transX = sourceBones->transX;
     bones->transY = sourceBones->transY;
     bones->transZ = sourceBones->transZ;
-    destination = bones + 2;
-    source = sourceBones + 2;
-    for (boneIndex = 2; boneIndex < file->numBones; boneIndex++) {
+    destination = bones + ENT_FIRST_COPIED_BONE;
+    source = sourceBones + ENT_FIRST_COPIED_BONE;
+    for (boneIndex = ENT_FIRST_COPIED_BONE; boneIndex < file->numBones; boneIndex++) {
         destination->transX = source->transX;
         destination->transY = source->transY;
         destination->transZ = source->transZ;
@@ -537,7 +550,7 @@ void UnknownVsPlayer::Render() {
         }
         mModel.dExtSimpleModel_c::Render(0);
         dExtAnmModel_c *animation = &mAnimation;
-        animation->Virtual10(components->transforms[15]);
+        animation->Virtual10(components->transforms[ENT_POSE_PARTICLE_BONE]);
     }
 
     mAnimation.mat4x3 = mModel.mat4x3;
@@ -569,7 +582,7 @@ void UnknownVsPlayer::Behavior() {
     (this->*sVsPlayerAnimStates[mAnimState].state)();
     mModel.Advance();
     mTextureSequence.Advance();
-    mShadow.InitModel(&mModel.mat4x3, FX32_CONST(80), FX32_CONST(500), FX32_CONST(80), 15);
+    mShadow.InitModel(&mModel.mat4x3, FX32_CONST(80), FX32_CONST(500), FX32_CONST(80), ENT_POSE_PARTICLE_BONE);
 }
 
 /* Set up the figure for player slot playerNo at x: both models, the pose
@@ -633,12 +646,12 @@ void dEntObj_c::SendPlayersToExits() {
         player++;
     }
 
-    if (gSessionSlotPresent[2] != 0)
+    if (gSessionSlotPresent[2] != 0) // the focus goes to slot 2 first, then 1, then 3
         mFocusedPlayer = 2;
     else if (gSessionSlotPresent[1] != 0)
         mFocusedPlayer = 1;
     else if (gSessionSlotPresent[3] != 0)
-        mFocusedPlayer = 3;
+        mFocusedPlayer = 3; // slot 3 comes last
     else
         mFocusedPlayer = 0;
     mAnimActive = 0;
@@ -706,7 +719,7 @@ void dEntObj_c::SetMarkerPosition(int playerNo) {
     markerPosition.y = position->y;
     markerPosition.z = position->z;
     markerPosition.y += FX32_CONST(50);
-    Vec3_Asr(&renderPosition, &markerPosition, 3);
+    Vec3_Asr(&renderPosition, &markerPosition, ENT_MARKER_SCALE_SHIFT);
     Matrix4x3_FromTranslation(&gScratchMtx, renderPosition.x, renderPosition.y, renderPosition.z);
     mAnmModel.mat4x3 = gScratchMtx;
 }
@@ -748,11 +761,11 @@ int dEntObj_c::GetStandingX(int playerNo) {
 /* Rebuild the projection and the view from the camera eye and target. */
 void dEntObj_c::SetCamera() {
     Matrix4x3 view;
-    G3i_PerspectiveW_(FX_SinCosTable_[261 * 2], FX_SinCosTable_[261 * 2 + 1], 0x1555, FX32_ONE, FX32_CONST(5000), FX32_ONE, true,
+    G3i_PerspectiveW_(FX_SinCosTable_[ENT_FOV_IDX * 2], FX_SinCosTable_[ENT_FOV_IDX * 2 + 1], FX32_CONST(4.0 / 3.0), FX32_ONE, FX32_CONST(5000), FX32_ONE, true,
                       0);
     G3i_LookAt_(&mCamPos, &sEntObjCameraUp, &mCamTarget, true, &view);
     CopyToViewMat(&view);
-    gClipper.SetProjection(0x1555, DEG(23), FX32_ONE, FX32_CONST(5000));
+    gClipper.SetProjection(FX32_CONST(4.0 / 3.0), DEG(23), FX32_ONE, FX32_CONST(5000));
 }
 
 /* Releases the models and animations InitResources loaded. */
@@ -893,7 +906,7 @@ int dEntObj_c::InitResources() {
 
     dExtAnmTexPat_c::LoadFile(sEntObjYTxWaitTexSeq);
 
-    G3X_SetFog(false, 0, 2, 0x1000);
+    G3X_SetFog(false, 0, ENT_FOG_SHIFT, FX32_ONE);
     dExtShadowModel_c::CleanAll();
 
     mModel.SetFile((BMD_File *)sE3StartMapR00Model.filePtr, 1, -1);

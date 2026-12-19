@@ -10,6 +10,6 @@ extern struct CamMode sCameraModeGrabBowserTailTurn;
  * GrabBowserTailState_Main then eases the offset back to 0. */
 int dCamera_c::GrabBowserTailState_Init() {
     this->mMode = &sCameraModeGrabBowserTailTurn;
-    this->mBaseAngleOffset = (short)(this->mTargetPlayer->mAngle.y + 0x8000) - this->mAngleY;
+    this->mBaseAngleOffset = (short)(this->mTargetPlayer->mAngle.y + DEG(180)) - this->mAngleY;
     return 1;
 }

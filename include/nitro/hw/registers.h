@@ -36,6 +36,9 @@
 #define DISPLAY_LAYER_BG2 (1u << 2)
 #define DISPLAY_LAYER_BG3 (1u << 3)
 #define DISPLAY_LAYER_OBJ (1u << 4)
+#ifndef BLEND_PLANE_BACKDROP
+#define BLEND_PLANE_BACKDROP 0x20 /* BLDCNT bit 5: the backdrop as a blend target */
+#endif
 
 /* BG control: engine A's BG0CNT..BG3CNT are 0x04000008..0x0400000e, engine B's
    0x04001008..0x0400100e. Bits 0-1 are the priority and bit 6 the mosaic enable. */

@@ -20,6 +20,11 @@
 #include "nitro/os/mutex.h"
 #include "msl/critical_regions.h"
 
+
+#define STR_ALIGN_MASK    3          /* the byte offset within a word */
+#define STR_ZERO_BYTE_ADD 0xfefefeff /* -0x01010101: with STR_HIGH_BITS, tests a word for a zero byte (word - 1 in every byte) */
+#define STR_HIGH_BITS     0x80808080 /* the top bit of each byte */
+
 extern "C" {
 unsigned int random_next = 1;
 extern void exit(int status);
@@ -47,8 +52,8 @@ char *strcpy(char *dst, const char *src) {
     u8 *d = (u8 *)dst;
     u8 *d2 = (u8 *)dst;
     u32 a;
-    if (((u32)dst & 3) == ((u32)src & 3)) {
-        a = ((u32)src & 3) & 0xFFFFFFFFFFFFFFFFull;
+    if (((u32)dst & STR_ALIGN_MASK) == ((u32)src & STR_ALIGN_MASK)) {
+        a = ((u32)src & STR_ALIGN_MASK) & 0xFFFFFFFFFFFFFFFFull;
         if (a != 0) {
             *d = *s;
             if (*d == 0) return dst;
@@ -64,14 +69,14 @@ char *strcpy(char *dst, const char *src) {
         }
         {
             u32 w = *(u32 *)s;
-            if (((w + 0xfefefeffu) & 0x80808080u) == 0) {
+            if (((w + STR_ZERO_BYTE_ADD) & STR_HIGH_BITS) == 0) {
                 d2 -= 4;
                 do {
                     d2 += 4;
                     *(u32 *)d2 = w;
                     s += 4;
                     w = *(u32 *)s;
-                } while (((w + 0xfefefeffu) & 0x80808080u) == 0);
+                } while (((w + STR_ZERO_BYTE_ADD) & STR_HIGH_BITS) == 0);
                 d2 += 4;
             }
         }
@@ -139,14 +144,14 @@ int strcmp(const char *a, const char *b) {
         }
 
         wa = *(unsigned int *)a;
-        t = (wa + 0xfefefeff) & 0x80808080;
+        t = (wa + STR_ZERO_BYTE_ADD) & STR_HIGH_BITS;
         wb = *(unsigned int *)b;
         if (t != 0)
             goto scalar_reload;
         while (wa == wb) {
             wa = *(unsigned int *)(a += 4);
             wb = *(unsigned int *)(b += 4);
-            t = (wa + 0xfefefeff) & 0x80808080;
+            t = (wa + STR_ZERO_BYTE_ADD) & STR_HIGH_BITS;
             if (t != 0)
                 goto scalar_reload;
         }

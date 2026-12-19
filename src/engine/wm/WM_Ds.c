@@ -13,6 +13,9 @@
 #include "nitro/wm/wm_api.h"
 #include "private/wm_views.h"
 
+
+#define WM_DS_SEQ_NONE        0xffff /* a data-sharing sequence number nothing has been received with yet */
+
 /* NitroSDK WMPortSendCallback: only the fields read here. */
 typedef struct WMPortSendCallback {
     char pad0[2];
@@ -56,7 +59,7 @@ WMErrCode WM_StartDataSharing(WMDataSharingInfo *dsInfo, u16 port, int aidBitmap
     if (r != WM_ERRCODE_SUCCESS)
         return r;
 
-    DC_InvalidateRange(&sys->status->mp_flag, 4);
+    DC_InvalidateRange(&sys->status->mp_flag, sizeof(u32));
     if (sys->status->mp_flag == 0)
         return WM_ERRCODE_ILLEGAL_STATE;
 
@@ -67,10 +70,10 @@ WMErrCode WM_StartDataSharing(WMDataSharingInfo *dsInfo, u16 port, int aidBitmap
     if (aidBitmap == 0)
         return WM_ERRCODE_INVALID_PARAM;
 
-    DC_InvalidateRange(&sys->status->aid, 2);
+    DC_InvalidateRange(&sys->status->aid, sizeof(u16));
     aid = sys->status->aid;
     if (aid == 0) {
-        DC_InvalidateRange(&sys->status->mp_readyBitmap, 2);
+        DC_InvalidateRange(&sys->status->mp_readyBitmap, sizeof(u16));
         childMask = sys->status->mp_readyBitmap;
     }
 
@@ -127,7 +130,7 @@ WMErrCode WM_StartDataSharing(WMDataSharingInfo *dsInfo, u16 port, int aidBitmap
                                     WM_PRIORITY_HIGH);
 
             if (cr == WM_ERRCODE_NO_CHILD) {
-                dsInfo->seqNum[n] = 0xffff;
+                dsInfo->seqNum[n] = WM_DS_SEQ_NONE;
                 dsInfo->sendIndex = (dsInfo->sendIndex + 1) % WM_DS_DATASET_NUM;
             } else if (cr != WM_ERRCODE_SUCCESS && cr != WM_ERRCODE_OPERATING) {
                 dsInfo->state = WM_DS_STATE_ERROR;
@@ -165,7 +168,7 @@ WMErrCode WM_StepDataSharing(WMDataSharingInfo *dsInfo, const void *sendData,
     if (result != WM_ERRCODE_SUCCESS)
         return result;
 
-    DC_InvalidateRange(&p->status->mp_flag, 4);
+    DC_InvalidateRange(&p->status->mp_flag, sizeof(u32));
     if (p->status->mp_flag == 0)
         return WM_ERRCODE_ILLEGAL_STATE;
 
@@ -176,10 +179,10 @@ WMErrCode WM_StepDataSharing(WMDataSharingInfo *dsInfo, const void *sendData,
     if (receiveData == 0)
         return WM_ERRCODE_INVALID_PARAM;
 
-    DC_InvalidateRange(&p->status->aid, 2);
+    DC_InvalidateRange(&p->status->aid, sizeof(u16));
     aid = p->status->aid;
     if (aid == 0) {
-        DC_InvalidateRange(&p->status->mp_readyBitmap, 2);
+        DC_InvalidateRange(&p->status->mp_readyBitmap, sizeof(u16));
         childMask = p->status->mp_readyBitmap;
     }
 
@@ -204,7 +207,7 @@ WMErrCode WM_StepDataSharing(WMDataSharingInfo *dsInfo, const void *sendData,
                                     dsInfo->dataSetLength, (u16)(dsInfo->aidBitmap & childMask),
                                     dsInfo->port, WM_PRIORITY_HIGH);
             if (cr == WM_ERRCODE_NO_CHILD) {
-                dsInfo->seqNum[n] = 0xffff;
+                dsInfo->seqNum[n] = WM_DS_SEQ_NONE;
                 dsInfo->sendIndex = (u16)((dsInfo->sendIndex + 1) % WM_DS_DATASET_NUM);
             } else if (cr != WM_ERRCODE_SUCCESS && cr != WM_ERRCODE_OPERATING) {
                 dsInfo->state = WM_DS_STATE_ERROR;
@@ -282,7 +285,7 @@ void WmDataSharingSetDataCallback(void *arg) {
     WMPortSendCallback *callback = (WMPortSendCallback *)arg;
     WMArm9Buf *c = WM_GetSystemWork();
     WMDataSharingInfo *r4 = (WMDataSharingInfo *)c->portCallbackArgument[callback->port];
-    DC_InvalidateRange(&c->status->aid, 2);
+    DC_InvalidateRange(&c->status->aid, sizeof(u16));
     u16 v = c->status->aid;
     int kind = callback->errcode;
     if (kind == WM_ERRCODE_SUCCESS) {
@@ -364,7 +367,7 @@ void WmDataSharingReceiveCallback_Child(void *arg) {
             if (r4 > sizeof(WMDataSet))
                 r4 = sizeof(WMDataSet);
         }
-        DC_InvalidateRange(&h->status->aid, 2);
+        DC_InvalidateRange(&h->status->aid, sizeof(u16));
         if (r4 < WM_DS_HEADER_SIZE)
             return;
         src = callback->data;
@@ -438,7 +441,7 @@ void WmDataSharingSendDataSet(WMDataSharingInfo *dsInfo, int excludeParent) {
     saved = OS_DisableInterrupts();
     slot = dsInfo->writeIndex;
     if (dsInfo->ds[slot].aidHeader == 0) {
-        DC_InvalidateRange(&ctx->status->mp_readyBitmap, 2);
+        DC_InvalidateRange(&ctx->status->mp_readyBitmap, sizeof(u16));
 
         prevSlot = dsInfo->writeIndex;
         next = (u16)((prevSlot + 1) % WM_DS_DATASET_NUM);
@@ -462,7 +465,7 @@ void WmDataSharingSendDataSet(WMDataSharingInfo *dsInfo, int excludeParent) {
                                  dsInfo->port, WM_PRIORITY_HIGH);
 
         if (ret == WM_ERRCODE_NO_CHILD) {
-            dsInfo->seqNum[prevSlot] = 0xffff;
+            dsInfo->seqNum[prevSlot] = WM_DS_SEQ_NONE;
             dsInfo->sendIndex = (u16)((dsInfo->sendIndex + 1) % WM_DS_DATASET_NUM);
         } else if (ret != WM_ERRCODE_SUCCESS && ret != WM_ERRCODE_OPERATING) {
             dsInfo->state = WM_DS_STATE_ERROR;

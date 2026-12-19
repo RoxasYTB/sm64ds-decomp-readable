@@ -7,6 +7,10 @@
 #include "nitro/wm/wm_api.h"
 #include "private/wm_views.h"
 
+
+#define WM_BUF_ALIGN          0x20 /* WM's MP buffers are 32-byte aligned */
+#define WM_RECV_BUF_ALIGN     0x40 /* ...and the receive buffer's size a multiple of 64 */
+
 typedef int BOOL;
 #define TRUE 1
 #define FALSE 0
@@ -26,16 +30,16 @@ WMErrCode WM_StartMPEx(WMCallbackFunc callback, u16 *recvBuf, u16 recvBufSize, u
     result = WM_CheckStateEx(2, WM_STATE_PARENT, WM_STATE_CHILD);
     if (result != WM_ERRCODE_SUCCESS)
         return result;
-    DC_InvalidateRange(&p->status->mp_flag, 4);
+    DC_InvalidateRange(&p->status->mp_flag, sizeof(u32));
     if (p->status->mp_flag == TRUE)
         return WM_ERRCODE_ILLEGAL_STATE;
     if (recvBufSize < WM_GetMPReceiveBufferSize())
         return WM_ERRCODE_INVALID_PARAM;
-    if (recvBufSize & 0x3f)
+    if (recvBufSize & (WM_RECV_BUF_ALIGN - 1))
         return WM_ERRCODE_INVALID_PARAM;
     if (sendBufSize < WM_GetMPSendBufferSize())
         return WM_ERRCODE_INVALID_PARAM;
-    if (sendBufSize & 0x1f)
+    if (sendBufSize & (WM_BUF_ALIGN - 1))
         return WM_ERRCODE_INVALID_PARAM;
     WM_SetCallbackTable(WM_APIID_START_MP, callback);
     result =
@@ -82,14 +86,14 @@ WMErrCode WM_SetMPDataToPortEx(WMCallbackFunc callback, void *arg, const u16 *se
     if (result != WM_ERRCODE_SUCCESS)
         return result;
 
-    DC_InvalidateRange(&p->status->mp_maxSendSize, 2);
+    DC_InvalidateRange(&p->status->mp_maxSendSize, sizeof(u16));
     maxSendSize = p->status->mp_maxSendSize;
-    DC_InvalidateRange(&p->status->aid, 2);
+    DC_InvalidateRange(&p->status->aid, sizeof(u16));
     isParent = (p->status->aid == 0) ? TRUE : FALSE;
     if (isParent == TRUE) {
-        DC_InvalidateRange(&p->status->child_bitmap, 2);
+        DC_InvalidateRange(&p->status->child_bitmap, sizeof(u16));
         childBitmap = p->status->child_bitmap;
-        DC_InvalidateRange(&p->status->mp_readyBitmap, 2);
+        DC_InvalidateRange(&p->status->mp_readyBitmap, sizeof(u16));
     }
 
     if (sendData == NULL)

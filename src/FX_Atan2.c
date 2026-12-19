@@ -20,28 +20,28 @@ u16 FX_Atan2(fx32 x, fx32 y) {
             } else if (y < x) {
                 numerator = y;
                 denominator = x;
-                bias = 0x4000;
+                bias = DEG(90);
                 positive = 0;
             } else {
-                return 0x2000;
+                return DEG(45);
             }
         } else if (y < 0) {
             y = -y;
             if (y < x) {
                 numerator = y;
                 denominator = x;
-                bias = 0x4000;
+                bias = DEG(90);
                 positive = 1;
             } else if (y > x) {
                 numerator = x;
                 denominator = y;
-                bias = 0x8000;
+                bias = DEG(180);
                 positive = 0;
             } else {
-                return 0x6000;
+                return DEG(135);
             }
         } else {
-            return 0x4000;
+            return DEG(90);
         }
     } else if (x < 0) {
         x = -x;
@@ -50,21 +50,21 @@ u16 FX_Atan2(fx32 x, fx32 y) {
             if (y > x) {
                 numerator = x;
                 denominator = y;
-                bias = (-0x8000);
+                bias = -DEG(180);
                 positive = 1;
             } else if (y < x) {
                 numerator = y;
                 denominator = x;
-                bias = (-0x4000);
+                bias = -DEG(90);
                 positive = 0;
             } else {
-                return 0xA000;
+                return DEG(225);
             }
         } else if (y > 0) {
             if (y < x) {
                 numerator = y;
                 denominator = x;
-                bias = (-0x4000);
+                bias = -DEG(90);
                 positive = 1;
             } else if (y > x) {
                 numerator = x;
@@ -72,16 +72,16 @@ u16 FX_Atan2(fx32 x, fx32 y) {
                 bias = 0x0;
                 positive = 0;
             } else {
-                return 0xE000;
+                return DEG(315);
             }
         } else {
-            return 0xC000;
+            return DEG(270);
         }
     } else {
         if (y >= 0)
             return 0x0;
         else
-            return 0x8000;
+            return DEG(180);
     }
     if (denominator == 0x0)
         return 0x0;

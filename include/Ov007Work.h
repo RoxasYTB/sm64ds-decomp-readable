@@ -173,6 +173,8 @@ enum MenuButton {
     BUTTON_PICKER_DRAW = 4,
     BUTTON_PICKER_EXIT = 6,
     BUTTON_SETTINGS = 7,
+    BUTTON_SETTINGS_OK = 8,     /* plays MENU_SOUND_OPTION_DECIDE */
+    BUTTON_SOUND_MODE = 9,      /* plays the sound mode sound, as the arrows do */
     BUTTON_SOUND_PREVIOUS = 10, /* the settings' sound option arrows */
     BUTTON_SOUND_NEXT = 11,
     BUTTON_BACKLIGHT_ON = 12,
@@ -183,7 +185,10 @@ enum MenuButton {
     BUTTON_RECORDS = 17,
     BUTTON_COPY = 18,
     BUTTON_ERASE = 19,
-    BUTTON_BACK = 20
+    BUTTON_BACK = 20,
+    BUTTON_FILE_MENU = 21,      /* plays MENU_SOUND_FILEMENU */
+    BUTTON_YES = 22,            /* the copy and erase confirmations; sounds as OW_YES / DEL_YES */
+    BUTTON_NO = 23
 };
 
 /* What the menu hands back to its scene (Ov007Work::pendingChoice, returned

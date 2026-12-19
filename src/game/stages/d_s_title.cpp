@@ -51,6 +51,17 @@
 
 /* The cursor's key repeat: the first step waits longer. */
 #define TITLE_REPEAT_FIRST_FRAMES 8
+#define TITLE_DECIMAL_BASE        10
+#define TITLE_NUMBER_COLUMNS      3 /* the two digits and a blank column before the name */
+#define TITLE_FONT_CHAR_BYTES     0x2000
+#define TITLE_FONT_PLTT_BYTES     0x200
+#define TITLE_BG0_MAP_ENTRIES     0x1800 /* 6 screen maps of 1024 entries, all cleared to blanks */
+#define TITLE_FRAME_STEP          2
+#define TITLE_SOUND_GROUP         2
+#define DEBUG_SETTING_TITLE_CLEARED_A 0x340 /* two gDebugSettings bytes the title clears on entry */
+#define DEBUG_SETTING_TITLE_CLEARED_B 0x341
+#define TITLE_CURSOR_FIRST_ROW    2 /* the cursor's y is its row from the list top + 2, times 8 */
+#define TITLE_CURSOR_X            8 /* the cursor sprite's x, in attr1 (the upper half of attr01) */
 #define TITLE_REPEAT_FRAMES       2
 
 /* SetFaders stores the fade controller here; slot 5 waits for the entrance fade. */
@@ -188,29 +199,29 @@ static inline int IsTouchStarted() {
  * that is the spelling the bytes need. */
 void TitlePrintLevelRow(int level, int row, int col) {
     volatile u16 t0, t1, t2, t3, t4;
-    int tens = level / 10;
-    int ones = level % 10;
+    int tens = level / TITLE_DECIMAL_BASE;
+    int ones = level % TITLE_DECIMAL_BASE;
     short *scr = (short *)G2_GetBG0ScrPtr();
     short *d = scr + (col + (row << 5));
     t0 = tens == 0 ? TITLE_BLANK_TILE : tens + TITLE_DIGIT_TILE_0;
-    MI_CpuFill16(d, t0, 2);
+    MI_CpuFill16(d, t0, sizeof(u16));
     t1 = ones + TITLE_DIGIT_TILE_0;
-    MI_CpuFill16(d + 1, t1, 2);
+    MI_CpuFill16(d + 1, t1, sizeof(u16));
     t2 = TITLE_BLANK_TILE;
     short *d2 = d + 2;
-    d += 3;
-    MI_CpuFill16(d2, t2, 2);
+    d += TITLE_NUMBER_COLUMNS;
+    MI_CpuFill16(d2, t2, sizeof(u16));
     int cnt = TITLE_ROW_END_COL - col;
     const signed char *s = reinterpret_cast<const signed char *>(sTitleLevelEntries[level].name);
     while (*s != 0) {
         t3 = *s++;
-        MI_CpuFill16(d, t3, 2);
+        MI_CpuFill16(d, t3, sizeof(u16));
         d++;
         cnt--;
     }
     for (int i = 0; i < cnt; i++) {
         t4 = TITLE_BLANK_TILE;
-        MI_CpuFill16(d, t4, 2);
+        MI_CpuFill16(d, t4, sizeof(u16));
         d++;
     }
 }
@@ -259,26 +270,26 @@ s32 dScTitle_c::InitResources() {
     G2_SetBG0Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0xf800,
                      GX_BG_CHARBASE_0x00000, GX_BG_EXTPLTT_01);
     G2_BG0Mosaic(0);
-    GX_LoadBG0Char(gDebugFontChars, 0, 0x2000);
-    GX_LoadBGPltt(gFont2DNcl, 0, 0x200);
+    GX_LoadBG0Char(gDebugFontChars, 0, TITLE_FONT_CHAR_BYTES);
+    GX_LoadBGPltt(gFont2DNcl, 0, TITLE_FONT_PLTT_BYTES);
     {
         u16 *scr = (u16 *)G2_GetBG0ScrPtr();
         int i = 0;
         do {
             *scr++ = TITLE_BLANK_TILE;
             i++;
-        } while (i < 0x1800);
+        } while (i < TITLE_BG0_MAP_ENTRIES);
     }
-    GX_LoadOBJ(gDebugLevelSelectArrowNcg, 0, 0x2000);
-    GX_LoadOBJPltt(gFont2DNcl, 0, 0x200);
+    GX_LoadOBJ(gDebugLevelSelectArrowNcg, 0, TITLE_FONT_CHAR_BYTES);
+    GX_LoadOBJPltt(gFont2DNcl, 0, TITLE_FONT_PLTT_BYTES);
     gMainScreenLayers = DISPLAY_LAYER_BG0 | DISPLAY_LAYER_OBJ;
     GX_SetVisiblePlane(DISPLAY_LAYER_BG0 | DISPLAY_LAYER_OBJ);
-    gFrameStep = 2;
+    gFrameStep = TITLE_FRAME_STEP;
     this->TitleScrollLevelList();
     G2_SetBG0Offset(0, 0);
-    gDebugSettings[0x340] = 0;
-    gDebugSettings[0x341] = 0;
-    Sound::LoadInitialGroup(2);
+    gDebugSettings[DEBUG_SETTING_TITLE_CLEARED_A] = 0;
+    gDebugSettings[DEBUG_SETTING_TITLE_CLEARED_B] = 0;
+    Sound::LoadInitialGroup(TITLE_SOUND_GROUP);
     Sound::LoadAndSetMusic_Layer1(NCS_BGM_SELECT);
     return 1;
 }
@@ -348,9 +359,9 @@ s32 dScTitle_c::Render() {
     OAM::EnableSubOAM(&tmp);
     {
         int idx = OAM::objCountMain;
-        unsigned int v = ((gTitleCursor - gTitleListTop + 2) << 3) & 0xff;
+        unsigned int v = ((gTitleCursor - gTitleListTop + TITLE_CURSOR_FIRST_ROW) << 3) & 0xff; // row in 8-px units, as the OAM y byte
         GXOamAttr *p = &OAM::bufferMain[idx];
-        p->attr01 = v | 0x80000;
+        p->attr01 = v | (TITLE_CURSOR_X << 16);
         p->attr2 = 0;
     }
     return 1;

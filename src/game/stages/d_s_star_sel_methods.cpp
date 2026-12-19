@@ -81,6 +81,85 @@ extern const VecFx32 sStarSelectCameraTarget = {0, 0, 0};
 #define STAR_SEL_REPEAT_FIRST_FRAMES 16 /* d-pad auto-repeat: after a press */
 #define STAR_SEL_REPEAT_HELD_FRAMES  8  /* ... and while held */
 #define STAR_SEL_BOUNCE_DELAY_FRAMES 120 /* between two bounces of the TOUCH ME! prompt */
+#define STAR_SEL_NUM_STRIP_CHARS     3 /* Mario, Luigi and Wario on the character strip */
+#define STAR_SEL_STRIP_MODE_ONE_CHAR 2 /* mStripMode - 2 is the strip's last index */
+#define STAR_SEL_STRIP_MODE_TWO_CHARS 3
+#define STAR_SEL_NUM_CHARACTERS      (SEL_CHAR_YOSHI + 1)
+#define STAR_SEL_NUM_DIGITS          3
+#define STAR_SEL_DIGIT_PALETTE       8 /* the palette the digit sprites use */
+#define STAR_SEL_LAST_LEVEL_NUMBER   0xf
+#define STAR_SEL_TWO_DIGIT_LEVEL     10
+#define STAR_SEL_FOV_IDX             0xb /* FX_SinIdx index of the half field of view */
+#define STAR_SEL_FACE_STEP_SHRINK    2 /* mFaceAnimStep: shrinks until the exit delay ends */
+#define STAR_SEL_FACE_STEP_SPIN      3
+#define STAR_SEL_BOUNCE_BELOW        2 /* mBouncePhase bit: below the rest line */
+#define STAR_SEL_BOUNCE_BELOW_TURNED 3 /* below the line, velocity turned positive */
+/* The language archives (en, fr, de, it, es) and the index of the palette in each. */
+#define STAR_SEL_ARCHIVE_EN          0xA000
+#define STAR_SEL_ARCHIVE_FR          0xA400
+#define STAR_SEL_ARCHIVE_DE          0xA800
+#define STAR_SEL_ARCHIVE_IT          0xAC00
+#define STAR_SEL_ARCHIVE_ES          0xB000
+#define STAR_SEL_PLTT_FILE_INDEX     0xA
+#define STAR_SEL_DIGIT_WIDTH         9
+#define STAR_SEL_PICKED_NONE         0xFF /* mPickedChar */
+#define STAR_SEL_STARS_PER_COURSE    7
+#define STAR_SEL_LAST_COURSE_LEVEL   0xE
+#define STAR_SEL_SOUND_GROUP         3
+/* Bottom screen layout, in pixels. */
+#define STAR_SEL_FACE_X              128
+#define STAR_SEL_FACE_Y              96
+#define STAR_SEL_FACE_Y_LOW          136
+#define STAR_SEL_COIN_ROW_Y          76
+#define STAR_SEL_COIN_NUMBER_RIGHT_X 184
+#define STAR_SEL_TIMES_DY            8 /* the 'x' sign sits this far below the digits' row */
+#define STAR_SEL_ICON_DX             16
+#define STAR_SEL_COUNTER_Y           172
+#define STAR_SEL_BOWSER_COUNTER_Y    160 /* the counters sit higher on Bowser's levels */
+#define STAR_SEL_STAR_NUMBER_RIGHT_X 244
+#define STAR_SEL_STAR_NUMBER_RIGHT_X_BOWSER 184
+#define STAR_SEL_LIFE_X              16
+#define STAR_SEL_LIFE_X_BOWSER       80
+#define STAR_SEL_LIFE_DIGITS_DX      24
+#define STAR_SEL_LEVEL_NUM_X         124
+#define STAR_SEL_LEVEL_NUM_X_TWO_DIGITS 119
+#define STAR_SEL_LEVEL_NUM_Y         122
+#define STAR_SEL_BOTTOM_BAR_Y        160
+#define STAR_SEL_PLATE_PITCH         35
+#define STAR_SEL_PLATE_X_EVEN        146
+#define STAR_SEL_PLATE_MARK_Y        24
+#define STAR_SEL_PLATE_NUMBER_Y      8
+#define STAR_SEL_PLATE_POINTER_Y     6
+#define STAR_SEL_CHAR_POINTER_DX     36
+#define STAR_SEL_CHAR_POINTER_DY     8
+#define STAR_SEL_FACE_POINTER_X      80
+#define STAR_SEL_FACE_POINTER_DY     8
+#define STAR_SEL_FACE_TOUCH_X        88
+#define STAR_SEL_FACE_TOUCH_WIDTH    80
+#define STAR_SEL_FACE_TOUCH_HALF_HEIGHT 40
+#define STAR_SEL_FACE_TOUCH_HEIGHT   80
+#define STAR_SEL_CHAR_TOUCH_HALF_WIDTH 24
+#define STAR_SEL_CHAR_TOUCH_WIDTH    48
+#define STAR_SEL_CHAR_TOUCH_HEIGHT   43
+#define STAR_SEL_FACE_PRESS_FRAMES   6
+#define STAR_SEL_PRESS_FRAMES        3
+#define STAR_SEL_PRESS_DEPTH         3 /* a pressed character button sinks this many pixels */
+#define STAR_SEL_PLATE_PITCH_3D      0x18000 /* the 3D plates are 24 units apart */
+#define STAR_SEL_PULSE_MUL           10
+#define STAR_SEL_BOUNCE_LAUNCH       0x400
+#define STAR_SEL_BOUNCE_GRAVITY      0x100
+#define STAR_SEL_BOUNCE_DAMPING      0x80
+#define STAR_SEL_BOUNCE_STOP         0x180
+#define STAR_SEL_FOG_SHIFT           2
+#define STAR_SEL_BG0_PRIORITY        2
+#define STAR_SEL_BG_SCROLL_Y         4
+#define STAR_SEL_BG_PLTT_SIZE        0x1A0
+#define STAR_SEL_SUB_BACKDROP_BYTES  2
+#define STAR_SEL_OBJ_CHAR_OFFSET     0x2000
+#define STAR_SEL_OBJ_LANG_PLTT_SIZE  0x120
+#define STAR_SEL_OBJ_ICON_PLTT_SIZE  0xE0
+#define STAR_SEL_SUB_OBJ_PLTT_SIZE   0x200
+#define STAR_SEL_SUB_OBJ_CHAR_OFFSET 0x4000
 
 /* The archive files this unit loads, named after their ROM file names. An id
  * is the archive (ar0 0x8000, en1 0x8400, c2d 0x9800, ar1 0x9c00, then one archive per
@@ -134,19 +213,19 @@ dScStarSel_c::~dScStarSel_c() {}
 // character index to its strip slot, or 0 when it has none.
 int dScStarSel_c::GetCharacterSlot(unsigned int chr) {
     unsigned char mode = mStripMode;
-    if (mode == 4) {
+    if (mode == STAR_SEL_STRIP_FIXED_ORDER) {
         unsigned char *p = sStarSelectCharacterOrder;
         int i;
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < STAR_SEL_NUM_STRIP_CHARS; i++) {
             if (chr == *p) {
                 return i;
             }
             p++;
         }
-    } else if (mode >= 2) {
+    } else if (mode >= STAR_SEL_STRIP_MODE_ONE_CHAR) {
         int slot = 0;
         int other;
-        for (other = 0; other < 3; other++) {
+        for (other = 0; other < STAR_SEL_NUM_STRIP_CHARS; other++) {
             if (SaveData::IsCharacterUnlocked(other) != 0) {
                 if (other == chr) {
                     return slot;
@@ -163,13 +242,13 @@ int dScStarSel_c::GetCharacterSlot(unsigned int chr) {
 // mCharCursor-th unlocked character when mStripMode is 2 or more; else 0.
 int dScStarSel_c::GetCursorCharacter() {
     unsigned char mode = mStripMode;
-    if (mode == 4) {
+    if (mode == STAR_SEL_STRIP_FIXED_ORDER) {
         return sStarSelectCharacterOrder[mCharCursor];
     }
-    if (mode >= 2) {
+    if (mode >= STAR_SEL_STRIP_MODE_ONE_CHAR) {
         int slot = 0;
         int chr = 0;
-        for (; chr < 3; chr++) {
+        for (; chr < STAR_SEL_NUM_STRIP_CHARS; chr++) {
             if (SaveData::IsCharacterUnlocked(chr) != 0) {
                 if (slot == mCharCursor) {
                     return chr;
@@ -185,20 +264,20 @@ int dScStarSel_c::GetCursorCharacter() {
 // (SaveData::GetCoinRecord) as three digits drawn right to left, then the
 // TIMES and COIN sprites.
 void dScStarSel_c::RenderCoinScore() {
-    int x = 184;
+    int x = STAR_SEL_COIN_NUMBER_RIGHT_X;
     int lvl = SublevelToLevel(gNextSublevel);
     int coin = SaveData::GetCoinRecord(lvl);
     CalculateDigits(coin);
     int i;
-    for (i = 2; i >= 0; i--) {
+    for (i = STAR_SEL_NUM_DIGITS - 1; i >= 0; i--) {
         signed char d = mDigits[i];
         if (d >= 0) {
-            OAM::Render(0, OAM::NUMBERS[d], x, 76, 8, -1, 0);
-            x -= 9;
+            OAM::Render(0, OAM::NUMBERS[d], x, STAR_SEL_COIN_ROW_Y, STAR_SEL_DIGIT_PALETTE, -1, 0);
+            x -= STAR_SEL_DIGIT_WIDTH;
         }
     }
-    OAM::Render(0, &OAM::TIMES, x, 84, -1, -1, 0);
-    OAM::Render(0, &OAM::COIN, x - 16, 76, -1, -1, 0);
+    OAM::Render(0, &OAM::TIMES, x, STAR_SEL_COIN_ROW_Y + STAR_SEL_TIMES_DY, -1, -1, 0);
+    OAM::Render(0, &OAM::COIN, x - STAR_SEL_ICON_DX, STAR_SEL_COIN_ROW_Y, -1, -1, 0);
 }
 
 // Draws the power-star count: NumStars() as three
@@ -207,26 +286,26 @@ void dScStarSel_c::RenderStarCount() {
     int x;
     int y;
     if (SublevelToLevel(gNextSublevel) >= COURSE_KOOPA1) {
-        y = 160;
-        x = 184;
+        y = STAR_SEL_BOWSER_COUNTER_Y;
+        x = STAR_SEL_STAR_NUMBER_RIGHT_X_BOWSER;
     } else {
-        y = 172;
-        x = 244;
+        y = STAR_SEL_COUNTER_Y;
+        x = STAR_SEL_STAR_NUMBER_RIGHT_X;
     }
     CalculateDigits(NumStars());
     {
-        int i = 2;
+        int i = STAR_SEL_NUM_DIGITS - 1;
         do {
             signed char d = mDigits[i];
             if (d >= 0) {
-                OAM::Render(0, OAM::NUMBERS[d], x, y, 8, -1, 0);
-                x -= 9;
+                OAM::Render(0, OAM::NUMBERS[d], x, y, STAR_SEL_DIGIT_PALETTE, -1, 0);
+                x -= STAR_SEL_DIGIT_WIDTH;
             }
             i--;
         } while (i >= 0);
     }
-    OAM::Render(0, &OAM::TIMES, x, y + 8, -1, -1, 0);
-    OAM::Render(0, &OAM::POWER_STAR, x - 16, y + 8, -1, -1, 0);
+    OAM::Render(0, &OAM::TIMES, x, y + STAR_SEL_TIMES_DY, -1, -1, 0);
+    OAM::Render(0, &OAM::POWER_STAR, x - STAR_SEL_ICON_DX, y + STAR_SEL_TIMES_DY, -1, -1, 0);
 }
 
 // Splits value into three decimal digits in
@@ -235,10 +314,10 @@ void dScStarSel_c::RenderStarCount() {
 void dScStarSel_c::CalculateDigits(int value) {
     int found = 0;
     int i;
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < STAR_SEL_NUM_DIGITS; i++) {
         unsigned short place = sStarSelectDecimalDivisors[i];
         int digit = value / place;
-        if (digit == 0 && found == 0 && i != 2) {
+        if (digit == 0 && found == 0 && i != STAR_SEL_NUM_DIGITS - 1) {
             mDigits[i] = -1;
         } else {
             found = 1;
@@ -254,26 +333,26 @@ void dScStarSel_c::RenderLifeCount() {
     int x;
     int y;
     if (SublevelToLevel(gNextSublevel) >= COURSE_KOOPA1) {
-        y = 160;
-        x = 80;
+        y = STAR_SEL_BOWSER_COUNTER_Y;
+        x = STAR_SEL_LIFE_X_BOWSER;
     } else {
-        x = 16;
-        y = 172;
+        x = STAR_SEL_LIFE_X;
+        y = STAR_SEL_COUNTER_Y;
     }
-    OAM::Render(0, OAM::LIFE_ICONS[mLifeIcon], x, y + 8, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
-    OAM::Render(0, &OAM::TIMES, x + 16, y + 8, -1, -1, 0);
+    OAM::Render(0, OAM::LIFE_ICONS[mLifeIcon], x, y + STAR_SEL_TIMES_DY, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+    OAM::Render(0, &OAM::TIMES, x + STAR_SEL_ICON_DX, y + STAR_SEL_TIMES_DY, -1, -1, 0);
     CalculateDigits((unsigned short)gNumLives);
     {
         int i = 0;
-        x += 24;
+        x += STAR_SEL_LIFE_DIGITS_DX;
         do {
             signed char d = mDigits[i];
             if (d >= 0) {
-                OAM::Render(0, OAM::NUMBERS[d], x, y, 8, -1, 0);
-                x += 9;
+                OAM::Render(0, OAM::NUMBERS[d], x, y, STAR_SEL_DIGIT_PALETTE, -1, 0);
+                x += STAR_SEL_DIGIT_WIDTH;
             }
             i++;
-        } while (i < 3);
+        } while (i < STAR_SEL_NUM_DIGITS);
     }
 }
 
@@ -313,11 +392,11 @@ void dScStarSel_c::UpdateCharacterSelect() {
         valid = gTouchInfo[idx].edge != 0;
     }
     if (valid != 0) {
-        if ((((unsigned char)(gTouchInfo[idx].x - 88)) < 80) &&
-            (((unsigned char)((gTouchInfo[idx].y - mFaceY) + 40)) < 80)) {
+        if ((((unsigned char)(gTouchInfo[idx].x - STAR_SEL_FACE_TOUCH_X)) < STAR_SEL_FACE_TOUCH_WIDTH) &&
+            (((unsigned char)((gTouchInfo[idx].y - mFaceY) + STAR_SEL_FACE_TOUCH_HALF_HEIGHT)) < STAR_SEL_FACE_TOUCH_HEIGHT)) {
             mCursorTarget = STAR_SEL_CURSOR_FACE;
             mPickedChar = STAR_SEL_PICKED_FACE;
-            mPickPressTimer = (gFrameStep * 6);
+            mPickPressTimer = (gFrameStep * STAR_SEL_FACE_PRESS_FRAMES);
             mAnimMode = STAR_SEL_ANIM_FACE;
             mExitDelay = STAR_SEL_EXIT_DELAY_FRAMES;
             Sound_PlayBank2_2D(gSaveBlock.file.mCharacter + NCS_SE_SYS_LETS_GO);
@@ -329,17 +408,17 @@ void dScStarSel_c::UpdateCharacterSelect() {
         if (gSaveBlock.file.mCharacter != SEL_CHAR_YOSHI) {
             return;
         }
-        for (i = 0; i < 3; i++) {
+        for (i = 0; i < STAR_SEL_NUM_STRIP_CHARS; i++) {
             if (SaveData::IsCharacterUnlocked(i) != 0) {
                 int ri = gActivePlayerSlot;
-                if (((unsigned short)((gTouchInfo[gActivePlayerSlot].x - mCharX[i]) + 24)) < 48) {
-                    if (((unsigned short)((gTouchInfo[ri].y - mCharY[i]) + 24)) < 43) {
+                if (((unsigned short)((gTouchInfo[gActivePlayerSlot].x - mCharX[i]) + STAR_SEL_CHAR_TOUCH_HALF_WIDTH)) < STAR_SEL_CHAR_TOUCH_WIDTH) {
+                    if (((unsigned short)((gTouchInfo[ri].y - mCharY[i]) + STAR_SEL_CHAR_TOUCH_HALF_WIDTH)) < STAR_SEL_CHAR_TOUCH_HEIGHT) {
                         mCursorTarget = STAR_SEL_CURSOR_CHARS;
                         mCharCursor = GetCharacterSlot(i);
                         gPlayerCharacters[0] = i;
                         gStarSelectPickedCharacter = i;
                         mPickedChar = i;
-                        mPickPressTimer = (gFrameStep * 3);
+                        mPickPressTimer = (gFrameStep * STAR_SEL_PRESS_FRAMES);
                         mAnimMode = STAR_SEL_ANIM_CHARACTER;
                         mExitDelay = STAR_SEL_EXIT_DELAY_FRAMES;
                         Sound_PlayBank2_2D(gSaveBlock.file.mCharacter + NCS_SE_SYS_LETS_GO);
@@ -366,7 +445,7 @@ void dScStarSel_c::UpdateCharacterSelect() {
             if (mCursorTarget != STAR_SEL_CURSOR_CHARS) {
                 return;
             }
-            if (mStripMode < 3) {
+            if (mStripMode < STAR_SEL_STRIP_MODE_TWO_CHARS) {
                 return;
             }
             next = mCharCursor;
@@ -380,7 +459,7 @@ void dScStarSel_c::UpdateCharacterSelect() {
             } else if (ctrl & PAD_KEY_RIGHT) {
                 if (((gPadData[0].pressed & PAD_KEY_RIGHT) != 0) || (timer == 0)) {
                     mCharRepeatTimer = (gPadData[idx].pressed & PAD_KEY_RIGHT) ? (STAR_SEL_REPEAT_FIRST_FRAMES) : (STAR_SEL_REPEAT_HELD_FRAMES);
-                    if (mCharCursor != (mStripMode - 2)) {
+                    if (mCharCursor != (mStripMode - STAR_SEL_STRIP_MODE_ONE_CHAR)) {
                         next = next + 1;
                     }
                 }
@@ -406,7 +485,7 @@ void dScStarSel_c::OnPendingDestroy() {}
 // The two-digit level-number block was the last residue (13 words): the cartridge
 // materialises the tens-digit x (mov r5,#0x77) right before the OAM::Render argument
 // copy, and starts the /10 magic-multiply chain one instruction earlier. Writing the
-// test in its POSITIVE sense -- `if (levelNum >= 10) { render tens; numX += 9; } else numX = 0x7c;`
+// test in its POSITIVE sense -- `if (levelNum >= STAR_SEL_TWO_DIGIT_LEVEL) { render tens; numX += STAR_SEL_DIGIT_WIDTH; } else numX = 0x7c;`
 // instead of `if (levelNum < 10) numX = 0x7c; else { ... }` -- puts the tens branch first in the
 // linearisation and the whole 13-word argument-setup block falls into the cartridge's
 // order. The two branches are otherwise identical, so this is a source-shape fact and
@@ -427,29 +506,29 @@ s32 dScStarSel_c::Render() {
         s32 numX;
         RenderCoinScore();
         levelNum = SublevelToLevel(gNextSublevel) + 1;
-        if (levelNum <= 0xf) {
-            if (levelNum >= 10) {
-                OAM::Render(0, OAM::NUMBERS[levelNum / 10], numX = 119, 122, 8, -1, 0);
-                numX += 9;
+        if (levelNum <= STAR_SEL_LAST_LEVEL_NUMBER) {
+            if (levelNum >= STAR_SEL_TWO_DIGIT_LEVEL) {
+                OAM::Render(0, OAM::NUMBERS[levelNum / STAR_SEL_TWO_DIGIT_LEVEL], numX = STAR_SEL_LEVEL_NUM_X_TWO_DIGITS, STAR_SEL_LEVEL_NUM_Y, STAR_SEL_DIGIT_PALETTE, -1, 0);
+                numX += STAR_SEL_DIGIT_WIDTH;
             } else {
-                numX = 124;
+                numX = STAR_SEL_LEVEL_NUM_X;
             }
-            OAM::Render(0, OAM::NUMBERS[levelNum % 10], numX, 122, 8, -1, 0);
+            OAM::Render(0, OAM::NUMBERS[levelNum % STAR_SEL_TWO_DIGIT_LEVEL], numX, STAR_SEL_LEVEL_NUM_Y, STAR_SEL_DIGIT_PALETTE, -1, 0);
         }
     }
 
     if (SublevelToLevel(gNextSublevel) <= COURSE_RAINBOW_CRUISE) {
-        G3i_PerspectiveW_(FX_SinIdx(0xb), FX_CosIdx(0xb), 0x1555, FX32_ONE, FX32_CONST(5000), FX32_ONE, 1, 0);
+        G3i_PerspectiveW_(FX_SinIdx(STAR_SEL_FOV_IDX), FX_CosIdx(STAR_SEL_FOV_IDX), FX32_CONST(4.0 / 3.0), FX32_ONE, FX32_CONST(5000), FX32_ONE, 1, 0);
         G3i_LookAt_(&sStarSelectCameraPos, &sStarSelectCameraUp, &sStarSelectCameraTarget, true,
                     (MtxFx43 *)&mtx);
         CopyToViewMat(&mtx);
 
         /* The plates are 0x18000 apart, centred on x = 0, and sit at y = 0x28000. */
-        x = -((mPlateCount - 1) * 0x18000 / 2);
+        x = -((mPlateCount - 1) * STAR_SEL_PLATE_PITCH_3D / 2);
         for (i = 1; i <= mPlateCount; i++) {
             Matrix4x3_FromTranslation(&gScratchMtx, x, FX32_CONST(40), 0);
             if (i - 1 == mSelectedPlate) {
-                Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, (gGlobalTimer * 0x300));
+                Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, (gGlobalTimer * DEG(4.21875)));
                 Matrix4x3_ApplyInPlaceToScale(&gScratchMtx, FX32_CONST(1.25), FX32_CONST(1.25), FX32_CONST(1.25));
             }
             idx = IsStarCollectedInLevel(gNextSublevel, i) == 0;
@@ -462,22 +541,22 @@ s32 dScStarSel_c::Render() {
         for (i = 0; i < mPlateCount; i++) {
             if ((mPlateMask >> i) & 1) {
                 if (i == mSelectedPlate) {
-                    OAM::RenderSub(&gStarSelPlateMarkSelected, mPlateX[i], 24);
+                    OAM::RenderSub(&gStarSelPlateMarkSelected, mPlateX[i], STAR_SEL_PLATE_MARK_Y);
                 } else {
-                    OAM::RenderSub(&gStarSelPlateMarkUnselected, mPlateX[i], 24);
+                    OAM::RenderSub(&gStarSelPlateMarkUnselected, mPlateX[i], STAR_SEL_PLATE_MARK_Y);
                 }
             }
-            OAM::Render(0, gStarSelPlateNumbers[i], mPlateX[i], 8, -1, -1, 0);
+            OAM::Render(0, gStarSelPlateNumbers[i], mPlateX[i], STAR_SEL_PLATE_NUMBER_Y, -1, -1, 0);
         }
 
         if (mCursorShown != STAR_SEL_POINTER_HIDDEN) {
             if (mCursorTarget == STAR_SEL_CURSOR_PLATES) {
-                OAM::RenderSub(&OAM::POINTER_DOWN, mPlateX[mSelectedPlate], 6);
+                OAM::RenderSub(&OAM::POINTER_DOWN, mPlateX[mSelectedPlate], STAR_SEL_PLATE_POINTER_Y);
             } else if (mCursorTarget == STAR_SEL_CURSOR_CHARS) {
                 int slot = GetCursorCharacter();
-                OAM::RenderSub(&OAM::POINTER_RIGHT, mCharX[slot] - 36, mCharY[slot] - 8);
+                OAM::RenderSub(&OAM::POINTER_RIGHT, mCharX[slot] - STAR_SEL_CHAR_POINTER_DX, mCharY[slot] - STAR_SEL_CHAR_POINTER_DY);
             } else {
-                OAM::RenderSub(&OAM::POINTER_RIGHT, 80, mFaceY + 8);
+                OAM::RenderSub(&OAM::POINTER_RIGHT, STAR_SEL_FACE_POINTER_X, mFaceY + STAR_SEL_FACE_POINTER_DY);
             }
         }
 
@@ -495,16 +574,16 @@ s32 dScStarSel_c::Render() {
                     mFaceScaleX -= FX32_CONST(0.25);
                     if (mFaceScaleX <= FX32_CONST(1.0)) {
                         mFaceScaleX = FX32_CONST(1.0);
-                        mFaceAnimStep = 2;
+                        mFaceAnimStep = STAR_SEL_FACE_STEP_SHRINK;
                     }
                     break;
-                case 2:
-                    mFaceScaleX -= 0x80;
+                case STAR_SEL_FACE_STEP_SHRINK:
+                    mFaceScaleX -= FX32_CONST(0.03125);
                     if (mExitDelay == 0) {
-                        mFaceAnimStep = 3;
+                        mFaceAnimStep = STAR_SEL_FACE_STEP_SPIN;
                     }
                     break;
-                case 3:
+                case STAR_SEL_FACE_STEP_SPIN:
                     mFaceScaleX += FX32_CONST(0.0625);
                     mFaceAngle += DEG(22.5);
                     break;
@@ -512,9 +591,9 @@ s32 dScStarSel_c::Render() {
                 mFaceScaleY = mFaceScaleX;
             } else if (mAnimMode == STAR_SEL_ANIM_CHARACTER) {
                 mIconScaleX =
-                    (0x1000 - FX_CosIdx((u16)(s16)(mPulseAngle - DEG(90)) >> 4)) * 10 + 0x1000;
+                    (FX32_ONE - FX_CosIdx((u16)(s16)(mPulseAngle - DEG(90)) >> 4)) * STAR_SEL_PULSE_MUL + FX32_ONE;
                 mIconScaleY = FX32_CONST(1.0);
-                mPulseAngle = (mPulseAngle + DEG(22.5)) & 0x7fff;
+                mPulseAngle = (mPulseAngle + DEG(22.5)) & 0x7fff; // 15 bits: the angle wraps every half turn
                 if (mPulseAngle == DEG(90)) {
                     mAnimFlip ^= 1;
                 }
@@ -529,46 +608,46 @@ s32 dScStarSel_c::Render() {
 
         switch (gSaveBlock.file.mCharacter) {
         case SEL_CHAR_MARIO:
-            OAM::Render(1, OAM::PLAYER_SELECT_MARIO, 128, mFaceY, -1, -1, mFaceScaleX, mFaceScaleY,
+            OAM::Render(1, OAM::PLAYER_SELECT_MARIO, STAR_SEL_FACE_X, mFaceY, -1, -1, mFaceScaleX, mFaceScaleY,
                         (u16)mFaceAngle, -1);
             break;
         case SEL_CHAR_LUIGI:
-            OAM::Render(1, OAM::PLAYER_SELECT_LUIGI, 128, mFaceY, -1, -1, mFaceScaleX, mFaceScaleY,
+            OAM::Render(1, OAM::PLAYER_SELECT_LUIGI, STAR_SEL_FACE_X, mFaceY, -1, -1, mFaceScaleX, mFaceScaleY,
                         (u16)mFaceAngle, -1);
             break;
         case SEL_CHAR_WARIO:
-            OAM::Render(1, OAM::PLAYER_SELECT_WARIO, 128, mFaceY, -1, -1, mFaceScaleX, mFaceScaleY,
+            OAM::Render(1, OAM::PLAYER_SELECT_WARIO, STAR_SEL_FACE_X, mFaceY, -1, -1, mFaceScaleX, mFaceScaleY,
                         (u16)mFaceAngle, -1);
             break;
         case SEL_CHAR_YOSHI:
-            OAM::Render(1, OAM::PLAYER_SELECT_YOSHI, 128, mFaceY, -1, -1, mFaceScaleX, mFaceScaleY,
+            OAM::Render(1, OAM::PLAYER_SELECT_YOSHI, STAR_SEL_FACE_X, mFaceY, -1, -1, mFaceScaleX, mFaceScaleY,
                         (u16)mFaceAngle, -1);
-            for (i = 0; i < 3; i++) {
+            for (i = 0; i < STAR_SEL_NUM_STRIP_CHARS; i++) {
                 pressY = 0;
                 if (mPickedChar == i && mPickPressTimer != 0) {
-                    pressY = 3;
+                    pressY = STAR_SEL_PRESS_DEPTH;
                 }
                 if (SaveData::IsCharacterUnlocked(i) != 0) {
                     if (mAnimMode == STAR_SEL_ANIM_CHARACTER) {
                         if (i == GetCursorCharacter()) {
                             if (mAnimFlip == 0) {
-                                OAM::Render(1, gStarSelCharSprites[i + 3], mCharX[i], mCharY[i], -1,
+                                OAM::Render(1, gStarSelCharSprites[i + STAR_SEL_NUM_STRIP_CHARS], mCharX[i], mCharY[i], -1,
                                             -1, mIconScaleX, mIconScaleY, 0, -1);
                                 OAM::Render(1, gStarSelCharSprites[mCharSprite[i]], mCharX[i],
                                             mCharY[i], -1, -1, mIconScaleX, mIconScaleY, 0, -1);
                             } else {
                                 OAM::Render(
-                                    1, gStarSelCharSprites[mCharSprite[i ^ ((i != 0) ? 3 : 0)]],
+                                    1, gStarSelCharSprites[mCharSprite[i ^ ((i != 0) ? 3 : 0)]], // swaps the Luigi and Wario slots: 1 ^ 3 = 2
                                     mCharX[i], mCharY[i], -1, -1, mIconScaleX, mIconScaleY, 0, -1);
                             }
                         } else if (mIdleIconScale != 0) {
-                            OAM::Render(1, gStarSelCharSprites[i + 3], mCharX[i], mCharY[i], -1, -1,
+                            OAM::Render(1, gStarSelCharSprites[i + STAR_SEL_NUM_STRIP_CHARS], mCharX[i], mCharY[i], -1, -1,
                                         mIdleIconScale, mIdleIconScale, 0, -1);
                             OAM::Render(1, gStarSelCharSprites[mCharSprite[i]], mCharX[i],
                                         mCharY[i], -1, -1, mIdleIconScale, mIdleIconScale, 0, -1);
                         }
                     } else {
-                        OAM::RenderSub(gStarSelCharSprites[i + 3], mCharX[i], pressY + mCharY[i]);
+                        OAM::RenderSub(gStarSelCharSprites[i + STAR_SEL_NUM_STRIP_CHARS], mCharX[i], pressY + mCharY[i]);
                         OAM::RenderSub(gStarSelCharSprites[mCharSprite[i]], mCharX[i],
                                        pressY + mCharY[i]);
                     }
@@ -579,9 +658,9 @@ s32 dScStarSel_c::Render() {
 
         if (mStripMode <= 1 || gSaveBlock.file.mCharacter != SEL_CHAR_YOSHI) {
             if (SublevelToLevel(gNextSublevel) <= COURSE_RAINBOW_CRUISE) {
-                OAM::RenderSub(gStarSelBottomBarMainCourse, 128, (mPromptYOffset >> 8) + 160);
+                OAM::RenderSub(gStarSelBottomBarMainCourse, STAR_SEL_FACE_X, (mPromptYOffset >> 8) + STAR_SEL_BOTTOM_BAR_Y);
             } else {
-                OAM::RenderSub(gStarSelBottomBarSecretCourse, 128, (mPromptYOffset >> 8) + 160);
+                OAM::RenderSub(gStarSelBottomBarSecretCourse, STAR_SEL_FACE_X, (mPromptYOffset >> 8) + STAR_SEL_BOTTOM_BAR_Y);
             }
         }
     }
@@ -652,12 +731,12 @@ s32 dScStarSel_c::Behavior() {
                     gPlayerCharacters[0] = num;
                     gStarSelectPickedCharacter = num;
                     mPickedChar = num;
-                    mPickPressTimer = gFrameStep * 3;
+                    mPickPressTimer = gFrameStep * STAR_SEL_PRESS_FRAMES;
                     mAnimMode = STAR_SEL_ANIM_CHARACTER;
                 } else {
                     mCursorTarget = STAR_SEL_CURSOR_FACE;
                     mPickedChar = STAR_SEL_PICKED_FACE;
-                    mPickPressTimer = gFrameStep * 6;
+                    mPickPressTimer = gFrameStep * STAR_SEL_FACE_PRESS_FRAMES;
                     mAnimMode = STAR_SEL_ANIM_FACE;
                 }
                 mExitDelay = STAR_SEL_EXIT_DELAY_FRAMES;
@@ -675,11 +754,11 @@ s32 dScStarSel_c::Behavior() {
                     TouchInfo *touch = &gTouchInfo[idx];
                     tx = touch->x;
                     do {
-                        if ((u8)(tx - mPlateX[i] + 8) < 16 && gTouchInfo[idx].y < 40 &&
+                        if ((u8)(tx - mPlateX[i] + 8) < 16 && gTouchInfo[idx].y < 40 && // a plate's touch zone: 16 px around its centre, in the top 40 px
                             ((mPlateMask >> i) & 1)) {
                             hit = (val != 0 && gTouchInfo[idx].edge != 0);
                             if (hit != 0 || cur != i) {
-                                mPlatePressTimer = gFrameStep * 3;
+                                mPlatePressTimer = gFrameStep * STAR_SEL_PRESS_FRAMES;
                             }
                             if (cur != i) {
                                 cur = i;
@@ -726,7 +805,7 @@ s32 dScStarSel_c::Behavior() {
             if (mSelectedPlate != cur) {
                 mSelectedPlate = cur;
                 Message::DisplayStarNameForStarSelect((s16)cur);
-                mPlatePressTimer = gFrameStep * 3;
+                mPlatePressTimer = gFrameStep * STAR_SEL_PRESS_FRAMES;
             }
             if (mAnimMode == STAR_SEL_ANIM_NONE) {
                 UpdateCharacterSelect();
@@ -803,28 +882,28 @@ s32 dScStarSel_c::Behavior() {
                     mBounceDelay -= 1;
                     if (mBounceDelay == 0) {
                         mPromptYOffset = 0;
-                        mBounceLaunch = -0x400;
+                        mBounceLaunch = -STAR_SEL_BOUNCE_LAUNCH;
                         mBounceVelocity = mBounceLaunch;
                         mBouncePhase = 1;
                     }
                 } else {
-                    if (!(mBouncePhase & 2)) {
-                        mBounceVelocity += 0x100;
+                    if (!(mBouncePhase & STAR_SEL_BOUNCE_BELOW)) {
+                        mBounceVelocity += STAR_SEL_BOUNCE_GRAVITY;
                         if (mBounceVelocity >= 0) {
                             mBouncePhase = 1;
                         }
                     } else {
-                        mBounceVelocity -= 0x100;
+                        mBounceVelocity -= STAR_SEL_BOUNCE_GRAVITY;
                         if (mBounceVelocity >= 0) {
-                            mBouncePhase = 3;
+                            mBouncePhase = STAR_SEL_BOUNCE_BELOW_TURNED;
                         }
                     }
                     mPromptYOffset += mBounceVelocity;
                     if (mBouncePhase == 1 && mPromptYOffset >= 0) {
-                        mBouncePhase = 2;
-                    } else if (mBouncePhase == 3 && mPromptYOffset <= 0) {
-                        mBounceLaunch += 0x80;
-                        if (mBounceLaunch >= -0x180) {
+                        mBouncePhase = STAR_SEL_BOUNCE_BELOW;
+                    } else if (mBouncePhase == STAR_SEL_BOUNCE_BELOW_TURNED && mPromptYOffset <= 0) {
+                        mBounceLaunch += STAR_SEL_BOUNCE_DAMPING;
+                        if (mBounceLaunch >= -STAR_SEL_BOUNCE_STOP) {
                             mBounceDelay = STAR_SEL_BOUNCE_DELAY_FRAMES;
                             mPromptYOffset = 0;
                         } else {
@@ -934,7 +1013,7 @@ s32 dScStarSel_c::InitResources() {
     LoadTextNarcs();
     LoadArchive(ARCHIVE_AR0);
     Enable3dEngines();
-    Sound::LoadInitialGroup(3);
+    Sound::LoadInitialGroup(STAR_SEL_SOUND_GROUP);
     if (gNextSublevel == SUBLEVEL_KOOPA1_BOSS || gNextSublevel == SUBLEVEL_KOOPA2_BOSS ||
         gNextSublevel == SUBLEVEL_KOOPA3_BOSS) {
         Sound::LoadAndSetMusic_Layer1(NCS_BGM_KUPPAMSG);
@@ -961,11 +1040,11 @@ s32 dScStarSel_c::InitResources() {
     GX_SetPower(GX_POWER_ALL);
     GX_DispOn();
     GXS_DispOn();
-    G3X_SetFog(false, 0, 2, 0x1000);
+    G3X_SetFog(false, 0, STAR_SEL_FOG_SHIFT, FX32_ONE);
     InitialiseVramGlobals();
     models[0].LoadAndSetFile(FILE_OBJ_STAR_BMD, 1, -1);
     models[1].LoadAndSetFile(FILE_OBJ_STAR_KARA_BMD, 1, -1);
-    G2_SetBG0Priority(2);
+    G2_SetBG0Priority(STAR_SEL_BG0_PRIORITY);
     gMainScreenLayers = DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG3 | DISPLAY_LAYER_OBJ;
     G2_SetBG3Priority(0);
     G2_SetBG3ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0xb800,
@@ -981,8 +1060,8 @@ s32 dScStarSel_c::InitResources() {
         DecompressLZ16(file, G2_GetBG2CharPtr());
         Deallocate(file);
         file = LoadFile(ASSET_D_2D_PLAYER_SELECT_KOOPA_BG_NCL_BIN);
-        GX_LoadBGPltt(file, 0, 0x1A0);
-        GXS_LoadBGPltt(file, 0, 2);
+        GX_LoadBGPltt(file, 0, STAR_SEL_BG_PLTT_SIZE);
+        GXS_LoadBGPltt(file, 0, STAR_SEL_SUB_BACKDROP_BYTES);
         Deallocate(file);
         file = LoadFile(ASSET_D_2D_PLAYER_SELECT_KOOPA_BG_NSC_BIN);
         DecompressLZ16(file, G2_GetBG2ScrPtr());
@@ -1009,14 +1088,14 @@ s32 dScStarSel_c::InitResources() {
         DecompressLZ16(file, G2_GetBG2CharPtr());
         Deallocate(file);
         file = LoadFile(ASSET_D_2D_SCENARIO_PLAYER_SELECT_COURSE_NUMBER_BG_NCL_BIN);
-        GX_LoadBGPltt(file, 0, 0x1A0);
+        GX_LoadBGPltt(file, 0, STAR_SEL_BG_PLTT_SIZE);
         Deallocate(file);
         file = LoadFile(ASSET_D_2D_SCENARIO_PLAYER_SELECT_COURSE_NUMBER_BG_NSC_BIN);
         DecompressLZ16(file, G2_GetBG2ScrPtr());
         Deallocate(file);
-        SetBg2Offset(0, -4);
+        SetBg2Offset(0, -STAR_SEL_BG_SCROLL_Y);
         gMainScreenLayers |= DISPLAY_LAYER_BG2;
-        GXS_LoadBGPltt(&sStarSelectSubBackdropColor, 0, 2);
+        GXS_LoadBGPltt(&sStarSelectSubBackdropColor, 0, STAR_SEL_SUB_BACKDROP_BYTES);
     }
     if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH) {
         file = LoadFile(ASSET_D_2D_CMN_ICON_S_NCG_BIN);
@@ -1032,23 +1111,23 @@ s32 dScStarSel_c::InitResources() {
     DecompressLZ16(file, G2_GetOBJCharPtr());
     Deallocate(file);
     file = LoadFile(ASSET_D_2D_BTM_ICON_NCG_BIN);
-    DecompressLZ16(file, (u8 *)G2_GetOBJCharPtr() + 0x2000);
+    DecompressLZ16(file, (u8 *)G2_GetOBJCharPtr() + STAR_SEL_OBJ_CHAR_OFFSET);
     Deallocate(file);
     if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH) {
-        file = LoadFile(0xB00A);
+        file = LoadFile(STAR_SEL_ARCHIVE_ES + STAR_SEL_PLTT_FILE_INDEX);
     } else if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN) {
-        file = LoadFile(0xAC0A);
+        file = LoadFile(STAR_SEL_ARCHIVE_IT + STAR_SEL_PLTT_FILE_INDEX);
     } else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN) {
-        file = LoadFile(0xA80A);
+        file = LoadFile(STAR_SEL_ARCHIVE_DE + STAR_SEL_PLTT_FILE_INDEX);
     } else if (GetOwnerLanguage() == OS_LANGUAGE_FRENCH) {
-        file = LoadFile(0xA40A);
+        file = LoadFile(STAR_SEL_ARCHIVE_FR + STAR_SEL_PLTT_FILE_INDEX);
     } else {
-        file = LoadFile(0xA00A);
+        file = LoadFile(STAR_SEL_ARCHIVE_EN + STAR_SEL_PLTT_FILE_INDEX);
     }
-    GX_LoadOBJPltt(file, 0, 0x120);
+    GX_LoadOBJPltt(file, 0, STAR_SEL_OBJ_LANG_PLTT_SIZE);
     Deallocate(file);
     file = LoadFile(ASSET_D_2D_BTM_ICON_NCL_BIN);
-    GX_LoadOBJPltt(file, 0x120, 0xE0);
+    GX_LoadOBJPltt(file, STAR_SEL_OBJ_LANG_PLTT_SIZE, STAR_SEL_OBJ_ICON_PLTT_SIZE);
     Deallocate(file);
     if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH) {
         file = LoadFile(ASSET_D_2D_SCENARIO_PLAYER_SELECT_S_NCG_BIN);
@@ -1064,54 +1143,54 @@ s32 dScStarSel_c::InitResources() {
     DecompressLZ16(file, G2S_GetOBJCharPtr());
     Deallocate(file);
     file = LoadFile(ASSET_D_2D_SCENARIO_PLAYER_SELECT_NCL_BIN);
-    GXS_LoadOBJPltt(file, 0, 0x200);
+    GXS_LoadOBJPltt(file, 0, STAR_SEL_SUB_OBJ_PLTT_SIZE);
     Deallocate(file);
     gPlayerCharacters[0] = gSaveBlock.file.mCharacter;
     switch (gSaveBlock.file.mCharacter) {
     case SEL_CHAR_MARIO:
         file = LoadFile(ASSET_D_2D_PLAYER_SELECT_MARIO_8BIT_NCG_BIN);
-        DecompressLZ16(file, (u8 *)G2S_GetOBJCharPtr() + 0x4000);
+        DecompressLZ16(file, (u8 *)G2S_GetOBJCharPtr() + STAR_SEL_SUB_OBJ_CHAR_OFFSET);
         Deallocate(file);
         file = LoadFile(ASSET_D_2D_PLAYER_SELECT_MARIO_8BIT_NCL_BIN);
         GXS_BeginLoadOBJExtPltt();
-        GXS_LoadOBJExtPltt(file, 0, 0x200);
+        GXS_LoadOBJExtPltt(file, 0, STAR_SEL_SUB_OBJ_PLTT_SIZE);
         GXS_EndLoadOBJExtPltt();
         Deallocate(file);
         break;
     case SEL_CHAR_LUIGI:
         file = LoadFile(ASSET_D_2D_PLAYER_SELECT_LUIGI_8BIT_NCG_BIN);
-        DecompressLZ16(file, (u8 *)G2S_GetOBJCharPtr() + 0x4000);
+        DecompressLZ16(file, (u8 *)G2S_GetOBJCharPtr() + STAR_SEL_SUB_OBJ_CHAR_OFFSET);
         Deallocate(file);
         file = LoadFile(ASSET_D_2D_PLAYER_SELECT_LUIGI_8BIT_NCL_BIN);
         GXS_BeginLoadOBJExtPltt();
-        GXS_LoadOBJExtPltt(file, 0, 0x200);
+        GXS_LoadOBJExtPltt(file, 0, STAR_SEL_SUB_OBJ_PLTT_SIZE);
         GXS_EndLoadOBJExtPltt();
         Deallocate(file);
         break;
     case SEL_CHAR_WARIO:
         file = LoadFile(ASSET_D_2D_PLAYER_SELECT_WARIO_8BIT_NCG_BIN);
-        DecompressLZ16(file, (u8 *)G2S_GetOBJCharPtr() + 0x4000);
+        DecompressLZ16(file, (u8 *)G2S_GetOBJCharPtr() + STAR_SEL_SUB_OBJ_CHAR_OFFSET);
         Deallocate(file);
         file = LoadFile(ASSET_D_2D_PLAYER_SELECT_WARIO_8BIT_NCL_BIN);
         GXS_BeginLoadOBJExtPltt();
-        GXS_LoadOBJExtPltt(file, 0, 0x200);
+        GXS_LoadOBJExtPltt(file, 0, STAR_SEL_SUB_OBJ_PLTT_SIZE);
         GXS_EndLoadOBJExtPltt();
         Deallocate(file);
         break;
     case SEL_CHAR_YOSHI:
         file = LoadFile(ASSET_D_2D_PLAYER_SELECT_YOSHI_8BIT_NCG_BIN);
-        DecompressLZ16(file, (u8 *)G2S_GetOBJCharPtr() + 0x4000);
+        DecompressLZ16(file, (u8 *)G2S_GetOBJCharPtr() + STAR_SEL_SUB_OBJ_CHAR_OFFSET);
         Deallocate(file);
         file = LoadFile(ASSET_D_2D_PLAYER_SELECT_YOSHI_8BIT_NCL_BIN);
         GXS_BeginLoadOBJExtPltt();
-        GXS_LoadOBJExtPltt(file, 0, 0x200);
+        GXS_LoadOBJExtPltt(file, 0, STAR_SEL_SUB_OBJ_PLTT_SIZE);
         GXS_EndLoadOBJExtPltt();
         Deallocate(file);
         break;
     }
 
     level = SublevelToLevel(gNextSublevel);
-    if ((u32)level <= 0xE) {
+    if ((u32)level <= STAR_SEL_LAST_COURSE_LEVEL) {
         collected = 0;
         anyMissing = 0;
         plate = 0;
@@ -1139,7 +1218,7 @@ s32 dScStarSel_c::InitResources() {
             } while ((u32)collected < totalStars);
         }
         mPlateCount = plate;
-        if ((anyMissing == 0) && (totalStars != 7)) {
+        if ((anyMissing == 0) && (totalStars != STAR_SEL_STARS_PER_COURSE)) {
             mPlateCount += 1;
             if (mSelectedPlate == STAR_SEL_PLATE_NONE) {
                 mSelectedPlate = plate;
@@ -1151,13 +1230,13 @@ s32 dScStarSel_c::InitResources() {
         }
         count = mPlateCount;
         if (count & 1)
-            plateX = 128;
+            plateX = STAR_SEL_FACE_X;
         else
-            plateX = 146;
-        plateX -= (count >> 1) * 35;
+            plateX = STAR_SEL_PLATE_X_EVEN;
+        plateX -= (count >> 1) * STAR_SEL_PLATE_PITCH;
         for (i = 0; i < mPlateCount; i++) {
             mPlateX[i] = plateX;
-            plateX += 35;
+            plateX += STAR_SEL_PLATE_PITCH;
         }
     }
 
@@ -1166,7 +1245,7 @@ s32 dScStarSel_c::InitResources() {
         if (SublevelToLevel(gNextSublevel) <= COURSE_RAINBOW_CRUISE) {
             Message::DisplayStarNameForStarSelect(mSelectedPlate);
         }
-        SetBg3Offset(0, -4);
+        SetBg3Offset(0, -STAR_SEL_BG_SCROLL_Y);
     } else {
         gMainScreenLayers &= ~DISPLAY_LAYER_BG3;
     }
@@ -1178,14 +1257,14 @@ s32 dScStarSel_c::InitResources() {
             mStripMode++;
         }
         chr += 1;
-    } while (chr < 4);
+    } while (chr < STAR_SEL_NUM_CHARACTERS);
 
     if (SublevelToLevel(gNextSublevel) <= COURSE_RAINBOW_CRUISE) {
         if ((mStripMode != 1) && (gSaveBlock.file.mCharacter == SEL_CHAR_YOSHI)) {
-            mFaceY = 136;
+            mFaceY = STAR_SEL_FACE_Y_LOW;
             mBounceDelay = 0;
         } else {
-            mFaceY = 96;
+            mFaceY = STAR_SEL_FACE_Y;
             mBounceDelay = 0;
         }
         unlocked = mStripMode;
@@ -1196,7 +1275,7 @@ s32 dScStarSel_c::InitResources() {
             placed = 0;
             nextChr = 0;
             charSprite = sStarSelectCharSpriteStart[row];
-            stepIdx = (unlocked - 2) * 4;
+            stepIdx = (unlocked - 2) * STAR_SEL_NUM_CHARACTERS;
             if (row > 0) {
                 yStep = &sStarSelectCharYStep[stepIdx];
                 do {
@@ -1217,7 +1296,7 @@ s32 dScStarSel_c::InitResources() {
         }
     }
 
-    mPickedChar = 0xFF;
+    mPickedChar = STAR_SEL_PICKED_NONE;
     mCursorShown = 0;
     mCursorTarget = 0;
     mFaceScaleX = FX32_CONST(1.0);
@@ -1231,7 +1310,7 @@ s32 dScStarSel_c::InitResources() {
     mAnimFlip = 0;
     gSubScreenLayers = DISPLAY_LAYER_OBJ;
     GX_SetVisiblePlane(gMainScreenLayers);
-    REG_DISPCNT_SUB = (REG_DISPCNT_SUB & ~0x1f00) | 0x1000;
+    GXS_SetVisiblePlane(DISPLAY_LAYER_OBJ);
     mLifeIcon = gSaveBlock.file.mCharacter;
     gFrameStep = 1;
     return 1;

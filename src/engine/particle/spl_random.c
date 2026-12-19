@@ -3,6 +3,7 @@
 #include "nitro/fx/fx_cp.h"
 #include "nitro/fx/fx_vec.h"
 #include "private/spl_particle_views.h"
+#include "private/spl_internal.h"
 #include "types.h"
 
 extern u32 gSPLRandomState;
@@ -11,13 +12,13 @@ extern u32 gSPLRandomState;
  * for x, y and z, then normalized. The name is pret's SPL's
  * (its spl_random.c, pret-coined). */
 void SPLRandom_VecFx32(VecFx32 *out) {
-    s32 x = gSPLRandomState * 0x5eedf715u + 0x1b0cb173u;
+    s32 x = gSPLRandomState * SPL_RAND_MUL + SPL_RAND_ADD;
     gSPLRandomState = x;
     out->x = x >> 8;
-    s32 y = gSPLRandomState * 0x5eedf715u + 0x1b0cb173u;
+    s32 y = gSPLRandomState * SPL_RAND_MUL + SPL_RAND_ADD;
     gSPLRandomState = y;
     out->y = y >> 8;
-    s32 z = gSPLRandomState * 0x5eedf715u + 0x1b0cb173u;
+    s32 z = gSPLRandomState * SPL_RAND_MUL + SPL_RAND_ADD;
     gSPLRandomState = z;
     out->z = z >> 8;
     VEC_Normalize(out, out);
@@ -28,10 +29,10 @@ void SPLRandom_VecFx32(VecFx32 *out) {
  * SPL's (its spl_random.c, pret-coined); pret's file defines
  * SPLRandom_VecFx32 first, and mwccarm emits in reverse source order. */
 void SPLRandom_VecFx32_XY(VecFx32 *out) {
-    s32 x = gSPLRandomState * 0x5eedf715u + 0x1b0cb173u;
+    s32 x = gSPLRandomState * SPL_RAND_MUL + SPL_RAND_ADD;
     gSPLRandomState = x;
     out->x = x >> 8;
-    s32 y = gSPLRandomState * 0x5eedf715u + 0x1b0cb173u;
+    s32 y = gSPLRandomState * SPL_RAND_MUL + SPL_RAND_ADD;
     gSPLRandomState = y;
     out->y = y >> 8;
     out->z = 0;

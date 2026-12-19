@@ -39,6 +39,14 @@
 
 /* dScMB_c::mStep, the multiboot download; Behavior gives up after
    MB_TIMEOUT_FRAMES short of MB_STEP_DONE. */
+#define MB_SCREEN_CENTER_X       128
+#define MB_WAVE_CENTER_Y         128 /* the wave of letters is centred on the screen */
+#define MB_WAVE_SHIFT            10 /* FX_SinIdx (20.12) >> 10: +-4 px */
+#define MB_BACKDROP_WHITE        0xffff
+#define MB_TILE_BYTES            0x20 /* a 4bpp tile */
+#define MB_OBJ_FIRST_TILE        0x94
+#define MB_PLTT_BYTES            0x20 /* one 16-colour palette */
+#define MB_PLTT5_OFFSET          0xa0 /* palette 5 of the OBJ palettes */
 #define MB_STEP_WAIT_LOAD_SIGNAL 0 /* then the language's OBJ graphics */
 #define MB_STEP_WAIT_JOB         1
 #define MB_STEP_UNUSED_2         2
@@ -161,14 +169,14 @@ int dScMB_c::graphCallback_c::GraphCallback3() {
                 int y;
                 if (spriteAngle >= 0 && spriteAngle < DEG(360)) {
                     u16 angle = spriteAngle;
-                    y = (FX_SinIdx((u16)(s16)angle >> 4) >> 10) + 128;
+                    y = (FX_SinIdx((u16)(s16)angle >> 4) >> MB_WAVE_SHIFT) + MB_WAVE_CENTER_Y;
                     anyOnArc = 1;
                 } else {
-                    y = 128;
+                    y = MB_WAVE_CENTER_Y;
                 }
 
-                OAM::Render(false, sprite, 128, y, -1, -1, FX32_ONE, 0);
-                OAM::Render(true, sprite, 128, y, -1, -1, FX32_ONE, 0);
+                OAM::Render(false, sprite, MB_SCREEN_CENTER_X, y, -1, -1, FX32_ONE, 0);
+                OAM::Render(true, sprite, MB_SCREEN_CENTER_X, y, -1, -1, FX32_ONE, 0);
 
                 if (sprite->attr3 == OAM_ATTR3_LAST)
                     break;
@@ -182,8 +190,8 @@ int dScMB_c::graphCallback_c::GraphCallback3() {
                     mStillTimer = MB_STILL_FRAMES;
             }
         } else {
-            OAM::Render(0, sprite, 128, 128, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
-            OAM::RenderSub(sprite, 128, 128);
+            OAM::Render(0, sprite, MB_SCREEN_CENTER_X, MB_WAVE_CENTER_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+            OAM::RenderSub(sprite, MB_SCREEN_CENTER_X, MB_WAVE_CENTER_Y);
             mStillTimer -= gFrameStep;
             mSpinAngle = 0;
         }
@@ -327,16 +335,16 @@ s32 dScMB_c::InitResources() {
                       GX_BG_CHARBASE_0x08000, GX_BG_EXTPLTT_01);
     G2S_BG1Mosaic(0);
 
-    fillMain = 0xffff;
-    MI_CpuFill16((char *)HW_BG_PLTT, fillMain, 2);
-    fillSub = 0xffff;
-    MI_CpuFill16((char *)HW_DB_BG_PLTT, fillSub, 2);
+    fillMain = MB_BACKDROP_WHITE;
+    MI_CpuFill16((char *)HW_BG_PLTT, fillMain, sizeof(u16));
+    fillSub = MB_BACKDROP_WHITE;
+    MI_CpuFill16((char *)HW_DB_BG_PLTT, fillSub, sizeof(u16));
 
     /* From OBJ tile 0x94 onwards; a 4bpp tile is 0x20 bytes. */
-    DecompressLZ16(&sMultibootObjTilesLz, (u8 *)G2_GetOBJCharPtr() + 0x94 * 0x20);
-    GX_LoadOBJPltt(&sMultibootObjPalette, 0, 0x20);
-    GX_LoadOBJPltt(&sMultibootObjPalette5, 0xa0, 0x20);
-    GXS_LoadOBJPltt(&sMultibootObjPalette, 0, 0x20);
+    DecompressLZ16(&sMultibootObjTilesLz, (u8 *)G2_GetOBJCharPtr() + MB_OBJ_FIRST_TILE * MB_TILE_BYTES);
+    GX_LoadOBJPltt(&sMultibootObjPalette, 0, MB_PLTT_BYTES);
+    GX_LoadOBJPltt(&sMultibootObjPalette5, MB_PLTT5_OFFSET, MB_PLTT_BYTES);
+    GXS_LoadOBJPltt(&sMultibootObjPalette, 0, MB_PLTT_BYTES);
 
     G2_SetBG1Priority(0);
     G2S_SetBG1Priority(0);

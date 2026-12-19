@@ -28,7 +28,7 @@ u8 EH_NextAction(ActionWalk *c) {
         ip = c->iterator.mAction;
         if (ip != 0) {
             op = *ip;
-            m = op & 0x80;
+            m = op & EH_ACTION_END;
             if (m == 0) {
                 break;
             }
@@ -45,92 +45,92 @@ u8 EH_NextAction(ActionWalk *c) {
         goto tail;
     }
 
-    switch (op & 0x1f) {
-    case 2:
+    switch (op & EH_ACTION_OP_MASK) {
+    case EH_ACTION_DESTROY_LOCAL:
         p1 = ReadSignedVarInt(ip + 1, &buf[0]);
-        c->iterator.mAction = p1 + 4;
+        c->iterator.mAction = p1 + sizeof(void *);
         break;
-    case 3:
+    case EH_ACTION_DESTROY_LOCAL_COND:
         p1 = ReadSignedVarInt(ip + 1, &buf[1]);
         p2 = ReadSignedVarInt(p1, &buf[2]);
-        c->iterator.mAction = p2 + 4;
+        c->iterator.mAction = p2 + sizeof(void *);
         break;
-    case 4:
+    case EH_ACTION_DESTROY_LOCAL_POINTER:
         p1 = ReadSignedVarInt(ip + 1, &buf[3]);
-        c->iterator.mAction = p1 + 4;
+        c->iterator.mAction = p1 + sizeof(void *);
         break;
-    case 5:
+    case EH_ACTION_DESTROY_LOCAL_ARRAY:
         p1 = ReadSignedVarInt(ip + 1, &buf[4]);
         p2 = ReadUnsignedVarInt(p1, &buf[5]);
         p3 = ReadUnsignedVarInt(p2, &buf[6]);
-        c->iterator.mAction = p3 + 4;
+        c->iterator.mAction = p3 + sizeof(void *);
         break;
-    case 6:
+    case EH_ACTION_DESTROY_BASE:
         p1 = ReadSignedVarInt(ip + 1, &buf[7]);
         p2 = ReadSignedVarInt(p1, &buf[8]);
-        c->iterator.mAction = p2 + 4;
+        c->iterator.mAction = p2 + sizeof(void *);
         break;
-    case 7:
+    case EH_ACTION_DESTROY_MEMBER:
         p1 = ReadSignedVarInt(ip + 1, &buf[9]);
         p2 = ReadSignedVarInt(p1, &buf[10]);
-        c->iterator.mAction = p2 + 4;
+        c->iterator.mAction = p2 + sizeof(void *);
         break;
-    case 8:
+    case EH_ACTION_DESTROY_MEMBER_COND:
         p1 = ReadSignedVarInt(ip + 1, &buf[11]);
         p2 = ReadSignedVarInt(p1, &buf[12]);
         p3 = ReadSignedVarInt(p2, &buf[13]);
-        c->iterator.mAction = p3 + 4;
+        c->iterator.mAction = p3 + sizeof(void *);
         break;
-    case 9:
+    case EH_ACTION_DESTROY_MEMBER_ARRAY:
         p1 = ReadSignedVarInt(ip + 1, &buf[14]);
         p2 = ReadSignedVarInt(p1, &buf[15]);
         p3 = ReadUnsignedVarInt(p2, &buf[16]);
         p4 = ReadUnsignedVarInt(p3, &buf[17]);
-        c->iterator.mAction = p4 + 4;
+        c->iterator.mAction = p4 + sizeof(void *);
         break;
-    case 10:
+    case EH_ACTION_DELETE_POINTER:
         p1 = ReadSignedVarInt(ip + 1, &buf[18]);
-        c->iterator.mAction = p1 + 4;
+        c->iterator.mAction = p1 + sizeof(void *);
         break;
-    case 11:
+    case EH_ACTION_DELETE_POINTER_COND:
         p1 = ReadSignedVarInt(ip + 1, &buf[19]);
         p2 = ReadSignedVarInt(p1, &buf[20]);
-        c->iterator.mAction = p2 + 4;
+        c->iterator.mAction = p2 + sizeof(void *);
         break;
-    case 12:
+    case EH_ACTION_CATCH_BLOCK:
         p1 = ReadUnsignedVarInt(ip + 5, &buf[21]);
         p2 = ReadSignedVarInt(p1, &buf[22]);
         c->iterator.mAction = p2;
         break;
-    case 13:
+    case EH_ACTION_ACTIVE_CATCH_BLOCK:
         p1 = ReadSignedVarInt(ip + 1, &buf[23]);
         c->iterator.mAction = p1;
         break;
-    case 15:
+    case EH_ACTION_SPECIFICATION:
         p1 = ReadUnsignedVarInt(ip + 1, &buf[24]);
         p2 = ReadUnsignedVarInt(p1, &buf[25]);
         p3 = ReadSignedVarInt(p2, &buf[26]);
         c->iterator.mAction = p3 + (buf[24] * 4);
         break;
-    case 16:
+    case EH_ACTION_CATCH_BLOCK_32:
         p1 = ReadSignedVarInt(ip + 1, &buf[27]);
         p2 = ReadSignedVarInt(p1, &buf[28]);
         buf[30] = ((p2[0] | (p2[1] << 8)) | (p2[2] << 16)) | (p2[3] << 24);
         p3 = ReadSignedVarInt(p2 + 4, &buf[29]);
-        c->iterator.mAction = p3 + 4;
+        c->iterator.mAction = p3 + sizeof(void *);
         break;
     case 17:
         p1 = ReadSignedVarInt(ip + 1, &buf[31]);
         p2 = ReadSignedVarInt(p1, &buf[33]);
         p3 = ReadSignedVarInt(p2 + 1, &buf[32]);
         p4 = ReadSignedVarInt(p3, &buf[34]);
-        c->iterator.mAction = p4 + 4;
+        c->iterator.mAction = p4 + sizeof(void *);
         break;
     case 18:
         p1 = ReadSignedVarInt(ip + 1, &buf[35]);
         p2 = ReadSignedVarInt(p1 + 1, &buf[36]);
         p3 = ReadUnsignedVarInt(p2, &buf[37]);
-        c->iterator.mAction = p3 + 4;
+        c->iterator.mAction = p3 + sizeof(void *);
         break;
     case 19:
         p1 = ReadSignedVarInt(ip + 1, &buf[38]);
@@ -138,14 +138,14 @@ u8 EH_NextAction(ActionWalk *c) {
         break;
     case 0:
     case 1:
-    case 14:
+    case EH_ACTION_TERMINATE:
     default:
-        ((void (*)(int, int))std::terminate)(op & 0x1f, m);
+        ((void (*)(int, int))std::terminate)(op & EH_ACTION_OP_MASK, m);
         break;
     }
 
 tail:
-    op = (*c->iterator.mAction) & 0x1f;
+    op = (*c->iterator.mAction) & EH_ACTION_OP_MASK;
     ctx = c;
     if (op != 1) {
         return op;
@@ -156,7 +156,7 @@ tail:
         do {
             ReadSignedVarInt(ctx->iterator.mAction + 1, pv);
             *curptr = (*curptr) + buf[39];
-            op = (*c->iterator.mAction) & 0x1f;
+            op = (*c->iterator.mAction) & EH_ACTION_OP_MASK;
         } while (op == 1);
     }
     return op;

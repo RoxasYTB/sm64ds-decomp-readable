@@ -220,6 +220,192 @@ enum dScStage_c_AssetId { ASSET_D_2D_UPR_COURSE_CLEAR_MESSAGE_NCL_BIN = 0x025a }
 #define DONT_SAVE_BACK_X     0x88
 #define DONT_SAVE_BUTTON_WIDTH 0x50
 
+/* Screen geometry, in pixels: the DS screens are 256x192. */
+#define STAGE_SCREEN_CENTER_X 128
+#define SCREEN_MAX_X          255
+#define SCREEN_MAX_Y          191
+
+/* The two touch-screen bouncing arrows (or three, with the touch camera). */
+#define BOUNCING_ARROW_Y_UP         0xae
+#define BOUNCING_ARROW_Y_DOWN       0xb0
+#define BOUNCING_ARROW_TOGGLE_SLOW  0x10 /* gGlobalTimer bit that flips the arrow height at one frame per step */
+#define BOUNCING_ARROW_TOGGLE_FAST  8    /* the same when gFrameStep is not 1 */
+#define BOUNCING_ARROW_X_LEFT       64
+#define BOUNCING_ARROW_X_RIGHT      192
+#define BOUNCING_ARROW_X_EDGE_LEFT  12
+#define BOUNCING_ARROW_X_EDGE_RIGHT 244
+
+
+/* The level clear screen's text and message palette. */
+#define LC_PALETTE_CYCLE_FRAMES            12 /* three palettes of the message file, four frames each */
+#define LC_PALETTE_STEP_SHIFT              2
+#define LC_MESSAGE_PLTT_OFFSET             0x1c0 /* OBJ palette byte offset the message colours go to */
+#define LC_MESSAGE_PLTT_SIZE               0x10
+#define LC_CONGRATULATIONS_Y               56
+#define LC_HIGH_SCORE_BELOW_CONGRATS_Y     112
+#define LC_HIGH_SCORE_Y                    128
+#define LC_COIN_COUNTER_Y                  128
+#define LC_COIN_COUNTER_Y_BELOW_CONGRATS   112
+#define LC_NEW_RECORD_SHIFT_Y              16 /* the coin counter moves down under the high score text */
+#define LC_COIN_ICON_X                     104
+#define LC_COIN_TIMES_X                    120
+#define LC_COIN_TIMES_DY                   8
+#define LC_COIN_NUMBER_X                   128
+#define LC_NUM_BUTTONS                     3
+#define VS_EXIT_NUM_BUTTONS                2
+#define PAUSE_NUM_BUTTONS                  4
+#define VS_PAUSE_NUM_BUTTONS               3
+#define CONTROLS_NUM_MODE_ROWS             3
+#define QUIT_NUM_BUTTONS                   3
+#define OPTIONS_NUM_ROWS                   2
+
+/* The page arrows of the castle page (sPressedPauseArrow while one is held)... */
+#define PAUSE_ARROW_PREV_PAGE        1
+#define PAUSE_ARROW_NEXT_PAGE        2
+/* ...and of the sound arrows on the options page, which number them the other way. */
+#define OPTIONS_ARROW_RIGHT          1
+#define OPTIONS_ARROW_LEFT           2
+#define PAUSE_ARROW_PRESS_FRAMES     3
+#define PAUSE_PAGE_UNDERFLOW         0xFF /* the u8 page counter stepped back from 0 */
+#define PAUSE_ARROW_ZONE_WIDTH       56   /* the page arrows' touch zones: top corners of the screen */
+#define PAUSE_ARROW_ZONE_HEIGHT      32
+#define PAUSE_ARROW_RIGHT_ZONE_X     200
+#define PAUSE_ARROW_LEFT_X           20
+#define PAUSE_ARROW_LEFT_X_PRESSED   18
+#define PAUSE_ARROW_RIGHT_X          236
+#define PAUSE_ARROW_RIGHT_X_PRESSED  238
+#define PAUSE_ARROW_Y                96
+#define PAUSE_ARROW_SUB_Y            16
+#define STAR_ROW_X                   80
+#define STAR_ROW_Y                   96
+#define STAR_ROW_STEP                16
+#define RENDER_NUMBER_MAX_DIGITS     3
+#define RENDER_NUMBER_DIGIT_WIDTH    9
+
+/* The controller-mode page (BG2CNT's screen base is the mode row's map, from 13) and
+ * its touch rows: three rows MENU_BUTTON_PITCH apart. */
+#define CONTROLS_BG2_MAP_BASE        0xd
+#define CONTROLS_BG2CNT_KEEP_MASK    0x43
+#define CONTROLS_BG2CNT_CHAR_BASE    0x10
+#define CONTROLS_ROW_Y(n)            (30 + (n) * MENU_BUTTON_PITCH)
+#define CONTROLS_ROW_BUTTON_Y(n)     (32 + (n) * MENU_BUTTON_PITCH)
+#define CONTROLS_ROW_HIT_HEIGHT      36
+#define CONTROLS_LAST_BUTTON(mode)   ((mode) + 1) /* sLastSmallButton: 0 is none */
+/* The OK button's x and width on the controller-mode and options pages, by language. */
+#define CONTROLS_OK_X                0x4c
+#define CONTROLS_OK_WIDTH            0x54
+#define CONTROLS_OK_X_ES             0x44
+#define CONTROLS_OK_WIDTH_ES         0x64
+#define CONTROLS_OK_X_DE             0x3c
+#define CONTROLS_OK_WIDTH_DE         0x74
+#define OPTIONS_OK_X                 0x50
+#define OPTIONS_OK_WIDTH             0x50
+#define OPTIONS_OK_X_ES              0x40
+#define OPTIONS_OK_WIDTH_ES          0x70
+#define OPTIONS_OK_X_DE              0x48
+#define OPTIONS_OK_WIDTH_DE          0x60
+/* sLastSmallButton on the options page. */
+#define OPTIONS_LAST_SOUND_LEFT      1
+#define OPTIONS_LAST_SOUND_RIGHT     2
+#define OPTIONS_LAST_BACKLIGHT_ON    3
+#define OPTIONS_LAST_BACKLIGHT_OFF   4
+#define OPTIONS_LAST_BACKLIGHT_FLIP  5
+#define OPTIONS_SOUND_BOX_FLASH_FRAMES 8
+
+/* VS banners. */
+#define VS_NEW_STAR_BLINK_PERIOD     60
+#define VS_NEW_STAR_BLINK_OFF_FRAMES 10
+#define VS_BANNER_Y                  48 /* "new star appeared" and "get the star" */
+#define VS_COUNTDOWN_Y               80 /* the red numbers and "go" */
+
+/* Tables and counts. */
+#define NUM_LEVEL_RETURN_ENTRIES       8
+#define NUM_DEATH_TABLE_LEVEL_PARTS    3
+#define DEATH_TABLE_WORDS              16
+#define DEATH_TABLE_BIT_MASK           0x1f /* 32 actor ids per word */
+#define MAX_SPIKE_BOMBS                8
+#define NUM_MAP_CAP_ICONS              9
+#define MAX_STAR_MARKERS               12
+#define NUM_STAGE_COMMON_MODEL_FILES   12
+#define NUM_STAGE_WIPES                7
+#define NUM_ACTOR_BANK_OVERLAYS        7
+#define NUM_VS_STAR_SPAWN_ORDERS       6
+#define NUM_PAD_BUTTON_BITS            16
+#define STAGE_SOUND_ENTRIES_PER_LEVEL  3 /* sStageSoundGroups, sStageSoundBanks, sStageMusicIds: one entry per star group */
+#define STAGE_SOUND_BANK_DEFAULT       0x36
+#define STAR_ID_VS_SOUND_GROUP         2 /* VS stage sound groups apply to this star id */
+#define STAGE_BG0_PRIORITY             2
+#define STAGE_BG2_PRIORITY             2
+#define STAGE_START_FRAME_STEP         2
+#define BG_SCREEN_MAP_SIZE             0x800 /* one 256x256 text screen map, in bytes */
+#define BG_SCREEN_MAP_OFFSET(n)        ((n) * BG_SCREEN_MAP_SIZE) /* the n-th map of a screen-map file */
+#define BG_SCREEN_ROW_BYTES            0x40  /* one row of 32 tile entries */
+#define BG1_MAP_SELECT                 BG_SCREEN_MAP_OFFSET(1) /* maps of the pause screens' BG1 file area */
+#define BG1_MAP_SAVE                   BG_SCREEN_MAP_OFFSET(2)
+#define BG1_MAP_PLAY_MODE              BG_SCREEN_MAP_OFFSET(3)
+#define BG1_MAP_OPTION                 BG_SCREEN_MAP_OFFSET(4)
+#define BG1_MAP_GAMEOVER_NO_SAVE       BG_SCREEN_MAP_OFFSET(5)
+#define BG2_MAP_TOUCH_AREA_MODEC       BG_SCREEN_MAP_OFFSET(2)
+#define BG2_MAP_PAGE_OR_TOUCH_TO_SELECT BG_SCREEN_MAP_OFFSET(3)
+#define BG2_MAP_TOUCH_TO_SELECT_CASTLE BG_SCREEN_MAP_OFFSET(5)
+#define BG_SCR_ROW_1                   BG_SCR_WIDTH_TILES /* offsets, in entries, of the rows below a button's top row */
+#define BG_SCR_ROW_2                   (BG_SCR_WIDTH_TILES * 2)
+#define BG_SCR_ROW_3                   (BG_SCR_WIDTH_TILES * 3)
+#define MENU_BACKGROUND_DIM            7 /* brightness taken off the screens behind a menu */
+#define PAUSE_LABEL_Y                  96
+#define NUM_OK_BACK_BUTTONS            2
+#define SAVE_MENU_NUM_BUTTONS          2
+#define SAVE_MENU_BUTTON_TILES         10
+#define OPTIONS_SOUND_BOX_TILES        15
+#define OPTIONS_ROW_TILES              10
+#define OPTIONS_NUM_BACKLIGHT_BUTTONS  2
+#define OPTIONS_BACKLIGHT_BUTTON_TILES 7
+#define OPTIONS_BACKLIGHT_BUTTON_WIDTH 0x38
+#define OPTIONS_BACKLIGHT_FLIP_WIDTH   0x48
+#define RAINBOW_MARIO_RETURN_ENTRANCE  0xa
+#define CASTLE_FALLBACK_ENTRANCE       0xd
+#define STAGE_SOUND_GROUP_BOB_STARS_1_4 4
+#define STAGE_SOUND_GROUP_BOB_STAR_2    5
+#define CLEAR_SCREEN_FILL_TILE         0x10d0
+#define PLAYER_TRG_SEQS_DEFAULT        2
+#define PLAYER_TRG_SEQS_VS             5
+#define PLAYER_SEQS_VS                 3
+#define STAR_CAMERA_SETTINGS_ALL_DEFAULT 0x44444444 /* nibble 4 for every setting */
+#define STAR_CAMERA_SETTING_BITS       4
+#define STAR_CAMERA_SETTING_MASK       0xf
+#define WATER_HEIGHT_NONE              0x80000000 /* below any level */
+#define GX_ALL_DISPLAY_LAYERS          0x1f
+#define SAVE_FLAG2_CASTLE_MUSIC        0x200 /* gSaveBlock.file.flags2 bit tested before the 1F music starts */
+#define TERESA_HOUSE_MAIN_ENTRANCE     4
+#define PLAYROOM_REC_ROOM_ENTRANCE     4
+#define CANNON_WIPE_START_INTERP       0xc00
+#define MINIMAP_ID_UNSET_RAW           0xf /* the loader's "none", read as -1 */
+#define LEVEL_INFO_SKYBOX_WORD         6
+#define LEVEL_INFO_SKYBOX_SHIFT        4
+#define LEVEL_INFO_SKYBOX_MASK         0x1f
+#define SKYBOX_POLYGON_ID              2
+
+/* BMD material flags. */
+#define BMD_MATERIAL_POLYGON_ID_MASK    0x1f0000
+#define BMD_MATERIAL_FLAG_HIDDEN        0x80000000
+#define BMD_MATERIAL_ALPHA_FOG_MASK     0x3f000000
+#define BMD_MATERIAL_ALPHA_FOG_DEFAULT  0x13000000
+
+/* Fog ramps (G3X_SetFogTable takes 32 densities). */
+#define FOG_NUM_DENSITIES                32
+#define FOG_DENSITY_MAX                  0x7f
+#define FOG_COLOR_ALPHA                  31
+#define FOG_DEFAULT_SHIFT                6
+#define FOG_DEFAULT_UNDERWATER_DENSITY   0x28
+#define FOG_NORMAL_DENSITY_STEP          4
+#define FOG_UNDERWATER_DENSITY_STEP      2
+
+/* Touch-screen controls. */
+#define TOUCH_DELAY_FRAMES           5
+#define TOUCH_STICK_RADIUS           0x24 /* the stick's travel, in pixels */
+#define TOUCH_STICK_RADIUS_DUAL_HAND 0x30
+#define TOUCH_STICK_DEAD_ZONE        4
+
 /* VS message ids (Message::OpenMessageVS, DisplayVsExitText). */
 #define MSG_VS_CONNECTION_ERROR 0x13
 #define MSG_VS_EXIT             0x1f
@@ -414,7 +600,7 @@ extern u16 sVsWipeFileIds[7];
 extern u16 sSkyboxFileIds[];
 extern struct LevelReturnEntry sLevelReturnTable[];
 extern s16 sDPadAngles[];
-extern SharedFilePtr *const sStageCommonModelFiles[12];
+extern SharedFilePtr *const sStageCommonModelFiles[NUM_STAGE_COMMON_MODEL_FILES];
 extern const unsigned char sStageSoundGroups[];
 extern u8 sStageSoundBanks[];
 extern s8 sStageMusicIds[];
@@ -444,7 +630,7 @@ s8 gLastCourseSublevel = SUBLEVEL_BOMBHEI_MAP;
 u8 gPlayerCharacters[4] = {0, 1, 2, 3};
 int gLevelMaxY = 0x7fffffff;
 int sLoadedLevelOverlay = -1;
-unsigned int gStarCameraSettings = 0x44444444;
+unsigned int gStarCameraSettings = STAR_CAMERA_SETTINGS_ALL_DEFAULT;
 int gLevelMinY = (int)0x80000000;
 extern u16 *gButtonMapsByControlMode[];
 extern LevelInfo *gLevelInfoTable[];
@@ -893,7 +1079,7 @@ void dScStage_c::VE_Update() {
             sVsExitScreenStep = VS_EXIT_STEP_FADE;
             gVsExitingCourse = 1;
             Sound_PlayBank2_2D(NCS_SE_SYS_GAMEOVER_RETRY);
-            if ((u8)(gTouchInfo[gActivePlayerSlot].x - 40) < 176)
+            if ((u8)(gTouchInfo[gActivePlayerSlot].x - 40) < 176) // unused: both paths return; x 40..215
                 return;
             return;
         } else {
@@ -945,7 +1131,7 @@ void dScStage_c::VE_Init() {
     Message::DisplayVsExitText(MSG_VS_EXIT);
     sMenuButtonTileOffsets[0] = BG_TILE_OFFSET(VS_EXIT_RETRY_Y);
     sMenuButtonTileOffsets[1] = BG_TILE_OFFSET(VS_EXIT_QUIT_Y);
-    sNumMenuButtons = 2;
+    sNumMenuButtons = VS_EXIT_NUM_BUTTONS;
     sSelectedMenuButton = 0;
     dScStage_c::UpdateMenuButtons(true);
     SetBg2Offset(0, 0);
@@ -957,8 +1143,8 @@ void dScStage_c::VE_Init() {
     gActorUpdateMask = gNextActorUpdateMask;
     gVsExitScreenActive = 1;
     sVsExitScreenStep = VS_EXIT_STEP_MENU;
-    G2_SetBlendBrightness(a | 0x20, -7);
-    G2S_SetBlendBrightness(b | 0x20, -7);
+    G2_SetBlendBrightness(a | BLEND_PLANE_BACKDROP, -MENU_BACKGROUND_DIM);
+    G2S_SetBlendBrightness(b | BLEND_PLANE_BACKDROP, -MENU_BACKGROUND_DIM);
 }
 /* Draws the bouncing arrows on the bottom screen: three while paused menus allow
  * it or in the touch-arrow mode, otherwise the two at the screen edges. */
@@ -966,25 +1152,25 @@ void dScStage_c::RenderBouncingArrows() {
     int arrowY;
     unsigned char paused;
     if (gFrameStep == 1) {
-        arrowY = (gGlobalTimer & 0x10) ? 0xae : 0xb0;
+        arrowY = (gGlobalTimer & BOUNCING_ARROW_TOGGLE_SLOW) ? BOUNCING_ARROW_Y_UP : BOUNCING_ARROW_Y_DOWN;
     } else {
-        arrowY = (gGlobalTimer & 8) ? 0xae : 0xb0;
+        arrowY = (gGlobalTimer & BOUNCING_ARROW_TOGGLE_FAST) ? BOUNCING_ARROW_Y_UP : BOUNCING_ARROW_Y_DOWN;
     }
     paused = gGamePaused;
     if ((paused == 0 && gShowTouchScreenArrows != 0 && !IsVsMode()) ||
-        (paused != 0 && (unsigned char)(sPauseState + 0xf7) <= 2u)) {
-        OAM::Render(0, OAM::BOUNCING_ARROW, 64, arrowY, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
-        OAM::Render(0, OAM::BOUNCING_ARROW, 128, arrowY, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
-        OAM::Render(0, OAM::BOUNCING_ARROW, 192, arrowY, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+        (paused != 0 && (unsigned char)(sPauseState + (u8)-PAUSE_STATE_OPTIONS_INIT) <= (unsigned)(PAUSE_STATE_NO_MENU - PAUSE_STATE_OPTIONS_INIT))) {
+        OAM::Render(0, OAM::BOUNCING_ARROW, BOUNCING_ARROW_X_LEFT, arrowY, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+        OAM::Render(0, OAM::BOUNCING_ARROW, STAGE_SCREEN_CENTER_X, arrowY, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+        OAM::Render(0, OAM::BOUNCING_ARROW, BOUNCING_ARROW_X_RIGHT, arrowY, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
     } else {
-        OAM::Render(0, OAM::BOUNCING_ARROW, 12, arrowY, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
-        OAM::Render(0, OAM::BOUNCING_ARROW, 244, arrowY, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+        OAM::Render(0, OAM::BOUNCING_ARROW, BOUNCING_ARROW_X_EDGE_LEFT, arrowY, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+        OAM::Render(0, OAM::BOUNCING_ARROW, BOUNCING_ARROW_X_EDGE_RIGHT, arrowY, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
     }
 }
 /* Draws the level clear screen: the cycling message palette and the course clear text. */
 void dScStage_c::LC_Render() {
     sLevelClearPaletteTimer = sLevelClearPaletteTimer + gFrameStep;
-    if (sLevelClearPaletteTimer >= 12)
+    if (sLevelClearPaletteTimer >= LC_PALETTE_CYCLE_FRAMES)
         sLevelClearPaletteTimer = 0;
 
     if (gLevelClearScreenActive == 0)
@@ -992,48 +1178,48 @@ void dScStage_c::LC_Render() {
 
     {
         void *p = LoadFile(ASSET_D_2D_UPR_COURSE_CLEAR_MESSAGE_NCL_BIN);
-        GX_LoadOBJPltt(((char *)p + (((unsigned int)sLevelClearPaletteTimer >> 2) << 5)), 0x1c0,
-                       0x10);
+        GX_LoadOBJPltt(((char *)p + (((unsigned int)sLevelClearPaletteTimer >> LC_PALETTE_STEP_SHIFT) << 5)), LC_MESSAGE_PLTT_OFFSET,
+                       LC_MESSAGE_PLTT_SIZE);
         Deallocate(p);
     }
 
     if (SublevelToLevel(gLastCourseSublevel) >= COURSE_KOOPA1 &&
         SublevelToLevel(gLastCourseSublevel) < COURSE_PEACH_SLIDER) {
         if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH)
-            OAM::Render(0, &OAM::LC_CONGRATULATIONS_ES, 128, 56, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+            OAM::Render(0, &OAM::LC_CONGRATULATIONS_ES, STAGE_SCREEN_CENTER_X, LC_CONGRATULATIONS_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
         else if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN)
-            OAM::Render(0, &OAM::LC_CONGRATULATIONS_IT, 128, 56, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+            OAM::Render(0, &OAM::LC_CONGRATULATIONS_IT, STAGE_SCREEN_CENTER_X, LC_CONGRATULATIONS_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
         else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN)
-            OAM::Render(0, &OAM::LC_CONGRATULATIONS_DE, 128, 56, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+            OAM::Render(0, &OAM::LC_CONGRATULATIONS_DE, STAGE_SCREEN_CENTER_X, LC_CONGRATULATIONS_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
         else if (GetOwnerLanguage() == OS_LANGUAGE_FRENCH)
-            OAM::Render(0, &OAM::LC_CONGRATULATIONS_FR, 128, 56, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+            OAM::Render(0, &OAM::LC_CONGRATULATIONS_FR, STAGE_SCREEN_CENTER_X, LC_CONGRATULATIONS_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
         else
-            OAM::Render(0, &OAM::LC_CONGRATULATIONS, 128, 56, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+            OAM::Render(0, &OAM::LC_CONGRATULATIONS, STAGE_SCREEN_CENTER_X, LC_CONGRATULATIONS_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
     }
 
     if (sLevelClearNewRecord != 0) {
         if (gLevelClearScreenActive != 0 && SublevelToLevel(gLastCourseSublevel) >= COURSE_KOOPA1) {
             if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH)
-                OAM::Render(0, &OAM::LC_HIGH_SCORE_ES, 128, 112, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+                OAM::Render(0, &OAM::LC_HIGH_SCORE_ES, STAGE_SCREEN_CENTER_X, LC_HIGH_SCORE_BELOW_CONGRATS_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
             else if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN)
-                OAM::Render(0, &OAM::LC_HIGH_SCORE_IT, 128, 112, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+                OAM::Render(0, &OAM::LC_HIGH_SCORE_IT, STAGE_SCREEN_CENTER_X, LC_HIGH_SCORE_BELOW_CONGRATS_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
             else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN)
-                OAM::Render(0, &OAM::LC_HIGH_SCORE_DE, 128, 112, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+                OAM::Render(0, &OAM::LC_HIGH_SCORE_DE, STAGE_SCREEN_CENTER_X, LC_HIGH_SCORE_BELOW_CONGRATS_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
             else if (GetOwnerLanguage() == OS_LANGUAGE_FRENCH)
-                OAM::Render(0, &OAM::LC_HIGH_SCORE_FR, 128, 112, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+                OAM::Render(0, &OAM::LC_HIGH_SCORE_FR, STAGE_SCREEN_CENTER_X, LC_HIGH_SCORE_BELOW_CONGRATS_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
             else
-                OAM::Render(0, &OAM::LC_HIGH_SCORE, 128, 112, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+                OAM::Render(0, &OAM::LC_HIGH_SCORE, STAGE_SCREEN_CENTER_X, LC_HIGH_SCORE_BELOW_CONGRATS_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
         } else {
             if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH)
-                OAM::Render(0, &OAM::LC_HIGH_SCORE_ES, 128, 128, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+                OAM::Render(0, &OAM::LC_HIGH_SCORE_ES, STAGE_SCREEN_CENTER_X, LC_HIGH_SCORE_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
             else if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN)
-                OAM::Render(0, &OAM::LC_HIGH_SCORE_IT, 128, 128, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+                OAM::Render(0, &OAM::LC_HIGH_SCORE_IT, STAGE_SCREEN_CENTER_X, LC_HIGH_SCORE_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
             else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN)
-                OAM::Render(0, &OAM::LC_HIGH_SCORE_DE, 128, 128, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+                OAM::Render(0, &OAM::LC_HIGH_SCORE_DE, STAGE_SCREEN_CENTER_X, LC_HIGH_SCORE_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
             else if (GetOwnerLanguage() == OS_LANGUAGE_FRENCH)
-                OAM::Render(0, &OAM::LC_HIGH_SCORE_FR, 128, 128, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+                OAM::Render(0, &OAM::LC_HIGH_SCORE_FR, STAGE_SCREEN_CENTER_X, LC_HIGH_SCORE_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
             else
-                OAM::Render(0, &OAM::LC_HIGH_SCORE, 128, 128, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+                OAM::Render(0, &OAM::LC_HIGH_SCORE, STAGE_SCREEN_CENTER_X, LC_HIGH_SCORE_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
         }
     }
 
@@ -1059,8 +1245,8 @@ void dScStage_c::LC_Update() {
         Message::DisplayLevelClearText(MSG_LEVEL_CLEAR, SublevelToLevel(gLastCourseSublevel));
         sMenuButtonTileOffsets[0] = MENU_ROW_TILES(MENU_TOP_3_BUTTONS, 0);
         sMenuButtonTileOffsets[1] = MENU_ROW_TILES(MENU_TOP_3_BUTTONS, 1);
-        sMenuButtonTileOffsets[2] = MENU_ROW_TILES(MENU_TOP_3_BUTTONS, 2);
-        sNumMenuButtons = 3;
+        sMenuButtonTileOffsets[LC_BUTTON_NO_SAVE] = MENU_ROW_TILES(MENU_TOP_3_BUTTONS, LC_BUTTON_NO_SAVE);
+        sNumMenuButtons = LC_NUM_BUTTONS;
         sLevelClearNewRecord = 0;
         sSelectedMenuButton = 0;
         dScStage_c::UpdateMenuButtons(1);
@@ -1139,8 +1325,8 @@ void dScStage_c::LC_Update() {
         SetSubBg1Offset(0, 0);
         gMainScreenLayers |= DISPLAY_LAYER_BG2;
         gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1;
-        G2_SetBlendBrightness(t6 | 0x20, -7);
-        G2S_SetBlendBrightness(t5 | 0x20, -7);
+        G2_SetBlendBrightness(t6 | BLEND_PLANE_BACKDROP, -MENU_BACKGROUND_DIM);
+        G2S_SetBlendBrightness(t5 | BLEND_PLANE_BACKDROP, -MENU_BACKGROUND_DIM);
         gLevelClearStep = LC_STEP_MENU;
         return;
     }
@@ -1191,7 +1377,7 @@ void dScStage_c::LC_Update() {
         }
         {
             u8 slot = gActivePlayerSlot;
-            if (!((u8)(gTouchInfo[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(gTouchInfo[slot].y - MENU_ROW_Y(MENU_TOP_3_BUTTONS, 2)) < MENU_BUTTON_HEIGHT) &&
+            if (!((u8)(gTouchInfo[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(gTouchInfo[slot].y - MENU_ROW_Y(MENU_TOP_3_BUTTONS, LC_BUTTON_NO_SAVE)) < MENU_BUTTON_HEIGHT) &&
                 (sSelectedMenuButton != LC_BUTTON_NO_SAVE || IsButtonInputValid() == 0))
                 return;
             if (sSelectedMenuButton == LC_BUTTON_NO_SAVE)
@@ -1275,20 +1461,20 @@ void dScStage_c::CheckCameraInput() {
                 cam->pressed = 0;
                 cam->held = 0;
                 if (gTouchInfo[i].held != 0) {
-                    if (gCamera->mFlags & 0x1000) {
+                    if (gCamera->mFlags & CAMERA_FLAG_USER_TURN) {
                         // cam->mode here builds 32 bytes shorter; the indexed read is the ROM shape.
                         u8 state = gControllerInputs[i].mode;
-                        if ((state == CONTROLLER_MODE_STANDARD && ((gTouchInfo[i].x <= 88 && gTouchInfo[i].y >= 138) ||
-                                            (gTouchInfo[i].x >= 167 && gTouchInfo[i].y >= 138))) ||
-                            (state == CONTROLLER_MODE_DUAL_HAND && gTouchInfo[i].x >= 167 && gTouchInfo[i].y >= 154)) {
+                        if ((state == CONTROLLER_MODE_STANDARD && ((gTouchInfo[i].x <= 88 && gTouchInfo[i].y >= 138) || // standard layout: left (x <= 88) or right (x >= 167) camera strip at the bottom, y >= 138
+                                            (gTouchInfo[i].x >= 167 && gTouchInfo[i].y >= 138))) || // the right camera strip, y >= 138
+                            (state == CONTROLLER_MODE_DUAL_HAND && gTouchInfo[i].x >= 167 && gTouchInfo[i].y >= 154)) { // dual-hand layout: the right camera strip starts lower, y >= 154
                             if (IsTouchJustBegun(i) || *st == CAMERA_TOUCH_ARROWS) {
                                 u16 mask;
-                                if ((state == CONTROLLER_MODE_STANDARD && gTouchInfo[i].x < 43) ||
-                                    (gTouchInfo[i].x >= 167 && gTouchInfo[i].x < 209))
+                                if ((state == CONTROLLER_MODE_STANDARD && gTouchInfo[i].x < 43) || // standard layout: the left camera button is x < 43
+                                    (gTouchInfo[i].x >= 167 && gTouchInfo[i].x < 209)) // the right strip's left button is x 167..208
                                     mask = PAD_BUTTON_L;
-                                else if ((state == CONTROLLER_MODE_STANDARD && gTouchInfo[i].x >= 48 &&
-                                          gTouchInfo[i].x <= 88) ||
-                                         gTouchInfo[i].x >= 214)
+                                else if ((state == CONTROLLER_MODE_STANDARD && gTouchInfo[i].x >= 48 && // standard layout: the right camera button is x 48..88
+                                          gTouchInfo[i].x <= 88) || // upper end (x <= 88) of that right button
+                                         gTouchInfo[i].x >= 214) // the right strip's right button is x >= 214
                                     mask = PAD_BUTTON_R;
                                 else {
                                     mask = sCameraTouchMasks[i];
@@ -1317,17 +1503,17 @@ void dScStage_c::CheckCameraInput() {
                     u8 state2 = gControllerInputs[i].mode;
                     if (state2 != CONTROLLER_MODE_STANDARD) {
                         if (IsTouchJustBegun(i) &&
-                            ((state2 == CONTROLLER_MODE_TOUCH && gTouchInfo[i].x >= 215 && gTouchInfo[i].y >= 141) ||
-                             (state2 == CONTROLLER_MODE_DUAL_HAND && gTouchInfo[i].x >= 215 && gTouchInfo[i].y >= 115 &&
-                              gTouchInfo[i].y < 151))) {
+                            ((state2 == CONTROLLER_MODE_TOUCH && gTouchInfo[i].x >= 215 && gTouchInfo[i].y >= 141) || // touch layout: the zoom button press zone is x >= 215, y >= 141
+                             (state2 == CONTROLLER_MODE_DUAL_HAND && gTouchInfo[i].x >= 215 && gTouchInfo[i].y >= 115 && // dual-hand layout: the zoom press zone is x >= 215, y 115..150
+                              gTouchInfo[i].y < 151))) { // upper end (y < 151) of the dual-hand zoom zone
                             gZoomButtonActiveTimer = ZOOM_BUTTON_ACTIVE_FRAMES;
-                            cam->pressed |= 0x8000;
+                            cam->pressed |= PLAYER_INPUT_CAMERA_VIEW;
                             *st = CAMERA_TOUCH_ZOOM;
                             cam->touching = 0;
                         } else if (*st == CAMERA_TOUCH_ZOOM) {
-                            if ((state2 == CONTROLLER_MODE_TOUCH && gTouchInfo[i].x >= 213 && gTouchInfo[i].y >= 141) ||
-                                (state2 == CONTROLLER_MODE_DUAL_HAND && gTouchInfo[i].x >= 213 && gTouchInfo[i].y >= 115 &&
-                                 gTouchInfo[i].y < 151)) {
+                            if ((state2 == CONTROLLER_MODE_TOUCH && gTouchInfo[i].x >= 213 && gTouchInfo[i].y >= 141) || // keeps the zoom touch while held: the zone is 2 px wider on the left (x >= 213), y >= 141
+                                (state2 == CONTROLLER_MODE_DUAL_HAND && gTouchInfo[i].x >= 213 && gTouchInfo[i].y >= 115 && // dual-hand layout: x >= 213, y 115..150
+                                 gTouchInfo[i].y < 151)) { // upper end (y < 151) of the held zone
                                 cam->touching = 0;
                             } else {
                                 *st = CAMERA_TOUCH_NONE;
@@ -1364,16 +1550,16 @@ void dScStage_c::RenderNumber(unsigned char num, int x, int y, bool b, int p5) {
     Matrix2x2 *mtx = 0;
     int i;
 
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < RENDER_NUMBER_MAX_DIGITS; i++) {
         int digit = num / sDecimalDivisors[i];
-        if (digit != 0 || leading != 0 || i == 2) {
+        if (digit != 0 || leading != 0 || i == RENDER_NUMBER_MAX_DIGITS - 1) {
             if (b == 0) {
                 OAM::Render(true, OAM::NUMBERS[digit], x, y, p5, -1, mtx);
             } else {
                 OAM::Render(false, OAM::NUMBERS[digit], x, y, p5, -1, 0);
             }
             leading = 1;
-            x += 9;
+            x += RENDER_NUMBER_DIGIT_WIDTH;
         }
         num = num % sDecimalDivisors[i];
     }
@@ -1386,7 +1572,7 @@ void dScStage_c::PS_Render() {
     }
 
     if (IsVsMode() && gSessionState == SESSION_NONE) {
-        OAM::Render(0, &OAM::VS_PAUSE, 128, 96, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+        OAM::Render(0, &OAM::VS_PAUSE, STAGE_SCREEN_CENTER_X, PAUSE_LABEL_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
     } else if (sPauseState == PAUSE_STATE_CASTLE || (SublevelToLevel(gCurrentSublevel) == COURSE_CASTLE &&
                                     (sPauseState < (unsigned)PAUSE_STATE_CONTROLS_INIT || sPauseState > (unsigned)PAUSE_STATE_CONTROLS))) {
         int star;
@@ -1401,111 +1587,111 @@ void dScStage_c::PS_Render() {
             starCount -= 1;
         }
         if (sPauseState == PAUSE_STATE_CASTLE && sCourseArrowsHidden == 0) {
-            if (sPressedPauseArrow == 1) {
-                OAM::Render(0, &OAM::ARROW_POINTING_LEFT, 18, 96, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
-                OAM::RenderSub(&OAM::ARROW_POINTING_LEFT, 18, 16);
+            if (sPressedPauseArrow == PAUSE_ARROW_PREV_PAGE) {
+                OAM::Render(0, &OAM::ARROW_POINTING_LEFT, PAUSE_ARROW_LEFT_X_PRESSED, PAUSE_ARROW_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+                OAM::RenderSub(&OAM::ARROW_POINTING_LEFT, PAUSE_ARROW_LEFT_X_PRESSED, PAUSE_ARROW_SUB_Y);
             } else {
-                OAM::Render(0, &OAM::ARROW_POINTING_LEFT, 20, 96, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
-                OAM::RenderSub(&OAM::ARROW_POINTING_LEFT, 20, 16);
+                OAM::Render(0, &OAM::ARROW_POINTING_LEFT, PAUSE_ARROW_LEFT_X, PAUSE_ARROW_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+                OAM::RenderSub(&OAM::ARROW_POINTING_LEFT, PAUSE_ARROW_LEFT_X, PAUSE_ARROW_SUB_Y);
             }
-            if (sPressedPauseArrow == 2) {
-                OAM::Render(0, &OAM::ARROW_POINTING_RIGHT, 238, 96, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
-                OAM::RenderSub(&OAM::ARROW_POINTING_RIGHT, 238, 16);
+            if (sPressedPauseArrow == PAUSE_ARROW_NEXT_PAGE) {
+                OAM::Render(0, &OAM::ARROW_POINTING_RIGHT, PAUSE_ARROW_RIGHT_X_PRESSED, PAUSE_ARROW_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+                OAM::RenderSub(&OAM::ARROW_POINTING_RIGHT, PAUSE_ARROW_RIGHT_X_PRESSED, PAUSE_ARROW_SUB_Y);
             } else {
-                OAM::Render(0, &OAM::ARROW_POINTING_RIGHT, 236, 96, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
-                OAM::RenderSub(&OAM::ARROW_POINTING_RIGHT, 236, 16);
+                OAM::Render(0, &OAM::ARROW_POINTING_RIGHT, PAUSE_ARROW_RIGHT_X, PAUSE_ARROW_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+                OAM::RenderSub(&OAM::ARROW_POINTING_RIGHT, PAUSE_ARROW_RIGHT_X, PAUSE_ARROW_SUB_Y);
             }
         }
         if (sPauseDisplayedCourse != PAUSE_PAGE_TOTAL) {
-            x = 80;
+            x = STAR_ROW_X;
             star = 1;
             if (starCount != 0) {
                 do {
                     if (IsStarCollected(sPauseDisplayedCourse, star) != 0) {
-                        OAM::Render(false, &OAM::MM_SMALL_STAR, x, 96, -1, -1, 0);
-                        shown = (shown + 1) & 0xff;
+                        OAM::Render(false, &OAM::MM_SMALL_STAR, x, STAR_ROW_Y, -1, -1, 0); // y of the stars row on the course page
+                        shown = (shown + 1) & 0xff; // the ROM keeps the count in a byte
                     } else {
-                        OAM::Render(false, &OAM::SMALL_STAR_EMPTY, x, 96, -1, -1, 0);
+                        OAM::Render(false, &OAM::SMALL_STAR_EMPTY, x, STAR_ROW_Y, -1, -1, 0); // y of the stars row on the course page
                         missing = 1;
                     }
-                    x += 16;
+                    x += STAR_ROW_STEP;
                     star += 1;
                 } while (shown != starCount);
             }
             if (missing == 0 && starCount != NUM_STARS_PER_COURSE) {
-                OAM::Render(false, &OAM::SMALL_STAR_EMPTY, x, 96, -1, -1, 0);
+                OAM::Render(false, &OAM::SMALL_STAR_EMPTY, x, STAR_ROW_Y, -1, -1, 0); // y of the stars row on the course page
             }
             unsigned char coinRecord = SaveData::GetCoinRecord(sPauseDisplayedCourse);
-            OAM::Render(false, &OAM::COIN, 112, 112, -1, -1, 0);
-            OAM::Render(false, &OAM::TIMES, 128, 120, -1, -1, 0);
-            RenderNumber(coinRecord, 136, 112, 1, 8);
+            OAM::Render(false, &OAM::COIN, 112, 112, -1, -1, 0); // course page, bottom screen: coin icon at (112, 112)
+            OAM::Render(false, &OAM::TIMES, 128, 120, -1, -1, 0); // the 'x' sign at (128, 120)
+            RenderNumber(coinRecord, 136, 112, 1, 8); // the coin record at (136, 112)
             if (IsStarCollected(sPauseDisplayedCourse, 0) != 0) {
-                OAM::Render(false, &OAM::MM_SMALL_STAR, 176, 120, -1, -1, 0);
+                OAM::Render(false, &OAM::MM_SMALL_STAR, 176, 120, -1, -1, 0); // the star with index 0, when collected, at (176, 120)
             }
         } else {
-            OAM::Render(false, &OAM::MM_SMALL_STAR, 112, 96, -1, -1, 0);
-            OAM::Render(false, &OAM::TIMES, 128, 96, -1, -1, 0);
-            RenderNumber(CountStarsCollectedInLevelToDisplay(COURSE_CASTLE), 136, 88, 1, 8);
+            OAM::Render(false, &OAM::MM_SMALL_STAR, 112, 96, -1, -1, 0); // castle page: star icon at (112, 96)
+            OAM::Render(false, &OAM::TIMES, 128, 96, -1, -1, 0); // the 'x' sign at (128, 96)
+            RenderNumber(CountStarsCollectedInLevelToDisplay(COURSE_CASTLE), 136, 88, 1, 8); // total stars at (136, 88)
         }
     } else if (gMainScreenLayers & DISPLAY_LAYER_BG3) {
-        if (sPauseDisplayedCourse < 0xfU) {
+        if (sPauseDisplayedCourse < PAUSE_PAGE_TOTAL) {
             unsigned char r4v = CountStarsCollectedInLevelToDisplay(sPauseDisplayedCourse);
-            OAM::Render(false, &OAM::MM_SMALL_STAR, 88, 140, -1, -1, 0);
-            OAM::Render(false, &OAM::TIMES, 104, 140, -1, -1, 0);
-            RenderNumber(r4v, 112, 132, 1, 1);
+            OAM::Render(false, &OAM::MM_SMALL_STAR, 88, 140, -1, -1, 0); // sub-page of a course: star icon at (88, 140)
+            OAM::Render(false, &OAM::TIMES, 104, 140, -1, -1, 0); // the 'x' sign at (104, 140)
+            RenderNumber(r4v, 112, 132, 1, 1); // star count at (112, 132)
             unsigned char r4v2 = SaveData::GetCoinRecord(sPauseDisplayedCourse);
-            OAM::Render(false, &OAM::COIN, 136, 132, -1, -1, 0);
-            OAM::Render(false, &OAM::TIMES, 152, 140, -1, -1, 0);
-            RenderNumber(r4v2, 160, 132, 1, 1);
+            OAM::Render(false, &OAM::COIN, 136, 132, -1, -1, 0); // coin icon at (136, 132)
+            OAM::Render(false, &OAM::TIMES, 152, 140, -1, -1, 0); // the 'x' sign at (152, 140)
+            RenderNumber(r4v2, 160, 132, 1, 1); // coin record at (160, 132)
         }
         if (sPauseState == PAUSE_STATE_NO_MENU) {
-            OAM::RenderSub(&OAM::PAUSE, 128, 96);
+            OAM::RenderSub(&OAM::PAUSE, STAGE_SCREEN_CENTER_X, 96); // the PAUSE label, screen centre
         }
     }
 
     unsigned char f248b = sPauseState;
-    if ((unsigned char)(f248b + 0xf9) <= 1) {
+    if ((unsigned char)(f248b + (u8)-PAUSE_STATE_CONTROLS_INIT) <= PAUSE_STATE_CONTROLS - PAUSE_STATE_CONTROLS_INIT) {
         if (sSelectedMenuButton == CONTROLS_ROW_OK_BACK) {
             if (sBackButtonSelected == 0) {
                 if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH) {
-                    OAM::Render(true, &OAM::TINY_STAR, 70, ((sSelectedMenuButton * 5) + 6) * 8, -1,
+                    OAM::Render(true, &OAM::TINY_STAR, 70, ((sSelectedMenuButton * 5) + 6) * 8, -1, // cursor star: x 70 in Spanish; y = (button * 5 + 6) tile rows of 8 px
                                 -1, 0);
                 } else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN) {
-                    OAM::Render(true, &OAM::TINY_STAR, 78, ((sSelectedMenuButton * 5) + 6) * 8, -1,
+                    OAM::Render(true, &OAM::TINY_STAR, 78, ((sSelectedMenuButton * 5) + 6) * 8, -1, // x 78 in German
                                 -1, 0);
                 } else {
-                    OAM::Render(true, &OAM::TINY_STAR, 86, ((sSelectedMenuButton * 5) + 6) * 8, -1,
+                    OAM::Render(true, &OAM::TINY_STAR, 86, ((sSelectedMenuButton * 5) + 6) * 8, -1, // x 86 in the other languages
                                 -1, 0);
                 }
             } else {
-                OAM::Render(true, &OAM::TINY_STAR, 206, ((sSelectedMenuButton * 5) + 6) * 8, -1, -1,
+                OAM::Render(true, &OAM::TINY_STAR, 206, ((sSelectedMenuButton * 5) + 6) * 8, -1, -1, // x 206: the Back button
                             0);
             }
         } else {
-            OAM::Render(true, &OAM::TINY_STAR, 38, ((sSelectedMenuButton * 5) + 6) * 8, -1, -1, 0);
+            OAM::Render(true, &OAM::TINY_STAR, 38, ((sSelectedMenuButton * 5) + 6) * 8, -1, -1, 0); // x 38: a mode row
         }
         if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH) {
-            OAM::Render(0, gControllerModeTextsEs[sSelectedControllerMode], 128, 96, -1, -1, 0x1000,
-                        0x1000, 0, -1);
+            OAM::Render(0, gControllerModeTextsEs[sSelectedControllerMode], STAGE_SCREEN_CENTER_X, PAUSE_LABEL_Y, -1, -1, FX32_ONE,
+                        FX32_ONE, 0, -1);
             return;
         }
         if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN) {
-            OAM::Render(0, gControllerModeTextsIt[sSelectedControllerMode], 128, 96, -1, -1, 0x1000,
-                        0x1000, 0, -1);
+            OAM::Render(0, gControllerModeTextsIt[sSelectedControllerMode], STAGE_SCREEN_CENTER_X, PAUSE_LABEL_Y, -1, -1, FX32_ONE,
+                        FX32_ONE, 0, -1);
             return;
         }
         if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN) {
-            OAM::Render(0, gControllerModeTextsDe[sSelectedControllerMode], 128, 96, -1, -1, 0x1000,
-                        0x1000, 0, -1);
+            OAM::Render(0, gControllerModeTextsDe[sSelectedControllerMode], STAGE_SCREEN_CENTER_X, PAUSE_LABEL_Y, -1, -1, FX32_ONE,
+                        FX32_ONE, 0, -1);
             return;
         }
         if (GetOwnerLanguage() == OS_LANGUAGE_FRENCH) {
-            OAM::Render(0, gControllerModeTextsFr[sSelectedControllerMode], 128, 96, -1, -1, 0x1000,
-                        0x1000, 0, -1);
+            OAM::Render(0, gControllerModeTextsFr[sSelectedControllerMode], STAGE_SCREEN_CENTER_X, PAUSE_LABEL_Y, -1, -1, FX32_ONE,
+                        FX32_ONE, 0, -1);
             return;
         }
-        OAM::Render(0, OAM::CONTROLLER_MODE_TEXTS[sSelectedControllerMode], 128, 96, -1, -1, 0x1000,
-                    0x1000, 0, -1);
+        OAM::Render(0, OAM::CONTROLLER_MODE_TEXTS[sSelectedControllerMode], STAGE_SCREEN_CENTER_X, PAUSE_LABEL_Y, -1, -1, FX32_ONE,
+                    FX32_ONE, 0, -1);
         return;
     }
 
@@ -1516,30 +1702,30 @@ void dScStage_c::PS_Render() {
     if (sSelectedMenuButton == OPTIONS_ROW_OK_BACK) {
         if (sBackButtonSelected == 0) {
             if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH) {
-                OAM::Render(true, &OAM::TINY_STAR, 70, 168, -1, -1, 0);
+                OAM::Render(true, &OAM::TINY_STAR, 70, 168, -1, -1, 0); // cursor star next to OK, x 70 in Spanish, y 168
             } else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN) {
-                OAM::Render(true, &OAM::TINY_STAR, 78, 168, -1, -1, 0);
+                OAM::Render(true, &OAM::TINY_STAR, 78, 168, -1, -1, 0); // x 78 in German
             } else {
-                OAM::Render(true, &OAM::TINY_STAR, 86, 168, -1, -1, 0);
+                OAM::Render(true, &OAM::TINY_STAR, 86, 168, -1, -1, 0); // x 86 in the other languages
             }
         } else {
-            OAM::Render(true, &OAM::TINY_STAR, 206, 168, -1, -1, 0);
+            OAM::Render(true, &OAM::TINY_STAR, 206, 168, -1, -1, 0); // x 206: the Back button
         }
     } else {
-        OAM::Render(true, &OAM::TINY_STAR, 14, ((sSelectedMenuButton * 6) + 7) * 8, -1, -1, 0);
+        OAM::Render(true, &OAM::TINY_STAR, 14, ((sSelectedMenuButton * 6) + 7) * 8, -1, -1, 0); // options rows: y = (button * 6 + 7) tile rows of 8 px, x 14
     }
 
-    if (sPressedPauseArrow == 2) {
-        OAM::Render(true, &OAM::SMALL_ARROW_POINTING_LEFT, 98, 56, -1, -1, 0);
+    if (sPressedPauseArrow == OPTIONS_ARROW_LEFT) {
+        OAM::Render(true, &OAM::SMALL_ARROW_POINTING_LEFT, 98, 56, -1, -1, 0); // left sound arrow, nudged 2 px while pressed
     } else {
-        OAM::Render(true, &OAM::SMALL_ARROW_POINTING_LEFT, 100, 56, -1, -1, 0);
+        OAM::Render(true, &OAM::SMALL_ARROW_POINTING_LEFT, 100, 56, -1, -1, 0); // left sound arrow at rest
     }
 
-    if (sPressedPauseArrow == 1) {
-        OAM::Render(true, &OAM::SMALL_ARROW_POINTING_RIGHT, 246, 56, -1, -1, 0);
+    if (sPressedPauseArrow == OPTIONS_ARROW_RIGHT) {
+        OAM::Render(true, &OAM::SMALL_ARROW_POINTING_RIGHT, 246, 56, -1, -1, 0); // right sound arrow, nudged 2 px while pressed
         return;
     }
-    OAM::Render(true, &OAM::SMALL_ARROW_POINTING_RIGHT, 244, 56, -1, -1, 0);
+    OAM::Render(true, &OAM::SMALL_ARROW_POINTING_RIGHT, 244, 56, -1, -1, 0); // right sound arrow at rest
 }
 /* Lever (notes 6au): TWO coupled changes that only work together.
  *   1. the array object is declared `extern volatile int sOkBackButtonTileWidths[];`
@@ -1565,11 +1751,11 @@ void dScStage_c::PS_UpdateOkAndBackButtons(bool b) {
     int j;
 
     if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH || GetOwnerLanguage() == OS_LANGUAGE_GERMAN)
-        base = 2;
+        base = NUM_OK_BACK_BUTTONS; /* the second set of tile offsets */
     else
         base = 0;
 
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < NUM_OK_BACK_BUTTONS; i++) {
         highlightPalette = MENU_PLTT_HIGHLIGHT;
         normalPalette = MENU_PLTT_NORMAL;
 
@@ -1589,9 +1775,9 @@ void dScStage_c::PS_UpdateOkAndBackButtons(bool b) {
         u16 *scr = (u16 *)G2S_GetBG1ScrPtr() + sOkBackButtonTileOffsets[idx];
         for (j = 0; j < sOkBackButtonTileWidths[idx]; j++) {
             scr[0] = (scr[0] & BG_SCR_TILE_MASK) | sl;
-            scr[0x20] = (scr[0x20] & BG_SCR_TILE_MASK) | sl;
-            scr[0x40] = (scr[0x40] & BG_SCR_TILE_MASK) | sl;
-            scr[0x60] = (scr[0x60] & BG_SCR_TILE_MASK) | sl;
+            scr[BG_SCR_ROW_1] = (scr[BG_SCR_ROW_1] & BG_SCR_TILE_MASK) | sl;
+            scr[BG_SCR_ROW_2] = (scr[BG_SCR_ROW_2] & BG_SCR_TILE_MASK) | sl;
+            scr[BG_SCR_ROW_3] = (scr[BG_SCR_ROW_3] & BG_SCR_TILE_MASK) | sl;
             scr++;
         }
     }
@@ -1600,7 +1786,7 @@ void dScStage_c::PS_UpdateOkAndBackButtons(bool b) {
 void dScStage_c::PS_UpdateSaveMenu(bool b) {
     u16 v;
     int i;
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < SAVE_MENU_NUM_BUTTONS; i++) {
         int j;
         u16 *p;
         if (b != 0) {
@@ -1614,11 +1800,11 @@ void dScStage_c::PS_UpdateSaveMenu(bool b) {
             v = t;
         }
         p = (u16 *)G2S_GetBG1ScrPtr() + sSaveMenuButtonTileOffsets[i];
-        for (j = 0; j < 10; j++) {
+        for (j = 0; j < SAVE_MENU_BUTTON_TILES; j++) {
             p[0] = (p[0] & BG_SCR_TILE_MASK) | v;
-            p[0x20] = (p[0x20] & BG_SCR_TILE_MASK) | v;
-            p[0x40] = (p[0x40] & BG_SCR_TILE_MASK) | v;
-            p[0x60] = (p[0x60] & BG_SCR_TILE_MASK) | v;
+            p[BG_SCR_ROW_1] = (p[BG_SCR_ROW_1] & BG_SCR_TILE_MASK) | v;
+            p[BG_SCR_ROW_2] = (p[BG_SCR_ROW_2] & BG_SCR_TILE_MASK) | v;
+            p[BG_SCR_ROW_3] = (p[BG_SCR_ROW_3] & BG_SCR_TILE_MASK) | v;
             p++;
         }
     }
@@ -1634,34 +1820,34 @@ void dScStage_c::PS_UpdateOptionsMenu() {
 
     sel = (sSoundBoxFlashTimer != 0) ? OPTIONS_PLTT_BOX_NORMAL : OPTIONS_PLTT_BOX_HIGHLIGHT;
     scr = (u16 *)G2S_GetBG1ScrPtr() + OPTIONS_SOUND_BOX_TILE_OFFSET;
-    for (j = 0; j < 15; j++) {
+    for (j = 0; j < OPTIONS_SOUND_BOX_TILES; j++) {
         scr[0] = (scr[0] & BG_SCR_TILE_MASK) | sel;
-        scr[0x20] = (scr[0x20] & BG_SCR_TILE_MASK) | sel;
-        scr[0x40] = (scr[0x40] & BG_SCR_TILE_MASK) | sel;
-        scr[0x60] = (scr[0x60] & BG_SCR_TILE_MASK) | sel;
+        scr[BG_SCR_ROW_1] = (scr[BG_SCR_ROW_1] & BG_SCR_TILE_MASK) | sel;
+        scr[BG_SCR_ROW_2] = (scr[BG_SCR_ROW_2] & BG_SCR_TILE_MASK) | sel;
+        scr[BG_SCR_ROW_3] = (scr[BG_SCR_ROW_3] & BG_SCR_TILE_MASK) | sel;
         scr++;
     }
 
-    for (j = 0; j < 2; j++) {
+    for (j = 0; j < OPTIONS_NUM_ROWS; j++) {
         scr = (u16 *)G2S_GetBG1ScrPtr() + sOptionsMenuButtonTileOffsets[j];
         v = (sSelectedMenuButton == j) ? OPTIONS_PLTT_ROW_HIGHLIGHT : OPTIONS_PLTT_ROW_NORMAL;
         counter = 0;
-        for (; counter < 10; counter++) {
+        for (; counter < OPTIONS_ROW_TILES; counter++) {
             scr[0] = (scr[0] & BG_SCR_TILE_MASK) | v;
-            scr[0x20] = (scr[0x20] & BG_SCR_TILE_MASK) | v;
+            scr[BG_SCR_ROW_1] = (scr[BG_SCR_ROW_1] & BG_SCR_TILE_MASK) | v;
             scr++;
         }
     }
 
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < OPTIONS_NUM_BACKLIGHT_BUTTONS; i++) {
         scr = (u16 *)G2S_GetBG1ScrPtr() + sBacklightButtonTileOffsets[i];
         v = (sSelectedBacklightButton == i && sBacklightFlashTimer == 0) ? OPTIONS_PLTT_BOX_HIGHLIGHT : OPTIONS_PLTT_BOX_NORMAL;
         counter = 0;
-        for (; counter < 7; counter++) {
+        for (; counter < OPTIONS_BACKLIGHT_BUTTON_TILES; counter++) {
             scr[0] = (scr[0] & BG_SCR_TILE_MASK) | v;
-            scr[0x20] = (scr[0x20] & BG_SCR_TILE_MASK) | v;
-            scr[0x40] = (scr[0x40] & BG_SCR_TILE_MASK) | v;
-            scr[0x60] = (scr[0x60] & BG_SCR_TILE_MASK) | v;
+            scr[BG_SCR_ROW_1] = (scr[BG_SCR_ROW_1] & BG_SCR_TILE_MASK) | v;
+            scr[BG_SCR_ROW_2] = (scr[BG_SCR_ROW_2] & BG_SCR_TILE_MASK) | v;
+            scr[BG_SCR_ROW_3] = (scr[BG_SCR_ROW_3] & BG_SCR_TILE_MASK) | v;
             scr++;
         }
     }
@@ -1687,16 +1873,16 @@ void dScStage_c::UpdateMenuButtons(bool b) {
             v = MENU_PLTT_NORMAL;
         }
         if (gGamePaused != GAME_PAUSE_NONE) {
-            u8 t = (sPauseState + 0xf9);
-            if (t <= 1) {
+            u8 t = (sPauseState + (u8)-PAUSE_STATE_CONTROLS_INIT);
+            if (t <= PAUSE_STATE_CONTROLS - PAUSE_STATE_CONTROLS_INIT) {
                 v = (u16)(v + CONTROLS_PLTT_SHIFT);
             }
         }
         for (j = 0; j < BG_SCR_WIDTH_TILES; j++) {
             p[0] = (p[0] & BG_SCR_TILE_MASK) | v;
-            p[0x20] = (p[0x20] & BG_SCR_TILE_MASK) | v;
-            p[0x40] = (p[0x40] & BG_SCR_TILE_MASK) | v;
-            p[0x60] = (p[0x60] & BG_SCR_TILE_MASK) | v;
+            p[BG_SCR_ROW_1] = (p[BG_SCR_ROW_1] & BG_SCR_TILE_MASK) | v;
+            p[BG_SCR_ROW_2] = (p[BG_SCR_ROW_2] & BG_SCR_TILE_MASK) | v;
+            p[BG_SCR_ROW_3] = (p[BG_SCR_ROW_3] & BG_SCR_TILE_MASK) | v;
             p++;
         }
     }
@@ -1758,7 +1944,7 @@ void dScStage_c::PS_Update() {
                 } else if (st == PAUSE_STATE_CONTROLS) {
                     dScStage_c::UpdateMenuButtons(0);
                 }
-            } else if ((u8)(st + 0xef) <= 1) {
+            } else if ((u8)(st + (u8)-PAUSE_STATE_DONT_SAVE) <= PAUSE_STATE_DONT_SAVE_DONE - PAUSE_STATE_DONT_SAVE) {
                 dScStage_c::PS_UpdateSaveMenu(0);
             } else {
                 dScStage_c::UpdateMenuButtons(0);
@@ -1816,9 +2002,9 @@ void dScStage_c::PS_Update() {
         Message::Display(sCourseNameMessageIds[sPauseDisplayedCourse]);
         sMenuButtonTileOffsets[0] = MENU_ROW_TILES(MENU_TOP_CASTLE_PAGE, 0);
         sMenuButtonTileOffsets[1] = MENU_ROW_TILES(MENU_TOP_CASTLE_PAGE, 1);
-        sMenuButtonTileOffsets[2] = MENU_ROW_TILES(MENU_TOP_CASTLE_PAGE, 2);
-        sMenuButtonTileOffsets[3] = MENU_ROW_TILES(MENU_TOP_CASTLE_PAGE, 3);
-        sNumMenuButtons = 4;
+        sMenuButtonTileOffsets[PAUSE_BUTTON_OPTIONS] = MENU_ROW_TILES(MENU_TOP_CASTLE_PAGE, PAUSE_BUTTON_OPTIONS);
+        sMenuButtonTileOffsets[PAUSE_BUTTON_QUIT] = MENU_ROW_TILES(MENU_TOP_CASTLE_PAGE, PAUSE_BUTTON_QUIT);
+        sNumMenuButtons = PAUSE_NUM_BUTTONS;
         sSelectedMenuButton = 0;
         dScStage_c::UpdateMenuButtons(1);
         sOkBackRowPressed = 0;
@@ -1859,7 +2045,7 @@ void dScStage_c::PS_Update() {
                 dScStage_c::UpdateMenuButtons(0);
                 gGamePaused = GAME_PAUSE_CLOSING;
                 Sound_PlayBank2_2D(NCS_SE_SYS_PAUSE_OFF);
-                if ((u8)(gTouchInfo[gActivePlayerSlot].x - 40) < 176)
+                if ((u8)(gTouchInfo[gActivePlayerSlot].x - 40) < 176) // unused: both paths return; x 40..215
                     return;
                 return;
             }
@@ -1882,7 +2068,7 @@ void dScStage_c::PS_Update() {
         }
         {
             u8 slot = gActivePlayerSlot;
-            if (((u8)(gTouchInfo[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(gTouchInfo[slot].y - MENU_ROW_Y(MENU_TOP_CASTLE_PAGE, 2)) < MENU_BUTTON_HEIGHT) ||
+            if (((u8)(gTouchInfo[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(gTouchInfo[slot].y - MENU_ROW_Y(MENU_TOP_CASTLE_PAGE, PAUSE_BUTTON_OPTIONS)) < MENU_BUTTON_HEIGHT) ||
                 (sSelectedMenuButton == PAUSE_BUTTON_OPTIONS && IsButtonInputValid() != 0)) {
                 if (sSelectedMenuButton == PAUSE_BUTTON_OPTIONS)
                     sMenuHighlightDelay = gFrameStep << 2;
@@ -1898,7 +2084,7 @@ void dScStage_c::PS_Update() {
         }
         {
             u8 slot = gActivePlayerSlot;
-            if (((u8)(gTouchInfo[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(gTouchInfo[slot].y - MENU_ROW_Y(MENU_TOP_CASTLE_PAGE, 3)) < MENU_BUTTON_HEIGHT) ||
+            if (((u8)(gTouchInfo[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(gTouchInfo[slot].y - MENU_ROW_Y(MENU_TOP_CASTLE_PAGE, PAUSE_BUTTON_QUIT)) < MENU_BUTTON_HEIGHT) ||
                 (sSelectedMenuButton == PAUSE_BUTTON_QUIT && IsButtonInputValid() != 0)) {
                 if (sSelectedMenuButton == PAUSE_BUTTON_QUIT)
                     sMenuHighlightDelay = gFrameStep << 2;
@@ -1907,7 +2093,7 @@ void dScStage_c::PS_Update() {
                 dScStage_c::UpdateMenuButtons(0);
                 sNextPauseState = PAUSE_STATE_QUIT_INIT;
                 Sound_PlayBank2_2D(NCS_SE_SYS_PAUSE_QUIT);
-                if ((u8)(gTouchInfo[gActivePlayerSlot].x - 40) < 176)
+                if ((u8)(gTouchInfo[gActivePlayerSlot].x - 40) < 176) // unused: both paths return; x 40..215
                     return;
                 return;
             }
@@ -1930,11 +2116,11 @@ void dScStage_c::PS_Update() {
                 if ((a != 0) && (gTouchInfo[sl2].edge != 0)) {
                     pressed = 1;
                 }
-                if ((pressed != 0) && ((vx = gTouchInfo[sl2].x) < 56U) &&
-                    (gTouchInfo[sl2].y < 32U)) {
+                if ((pressed != 0) && ((vx = gTouchInfo[sl2].x) < PAUSE_ARROW_ZONE_WIDTH) &&
+                    (gTouchInfo[sl2].y < PAUSE_ARROW_ZONE_HEIGHT)) {
                     sPauseDisplayedCourse = (sPauseDisplayedCourse - 1);
                     changed = 1;
-                    if (sPauseDisplayedCourse == 0xFF)
+                    if (sPauseDisplayedCourse == PAUSE_PAGE_UNDERFLOW)
                         sPauseDisplayedCourse = PAUSE_PAGE_TOTAL;
                     /* Kept (#821 r84): sPauseArrowPressTimer stored directly -> 8 bytes shorter.
                        Kept (#821 r93): the ROM keeps a dead `cmp #0x38` on vx here; the same
@@ -1942,29 +2128,29 @@ void dScStage_c::PS_Update() {
                     {
                         u8 *p0 = &sPauseArrowPressTimer;
                         u8 *p1 = &sPauseArrowPressTimer;
-                        u8 *p = ((vx & 0xff) < 56) ? p0 : p1;
-                        sPressedPauseArrow = 1;
-                        *p = (gFrameStep * 3);
+                        u8 *p = ((vx & 0xff) < PAUSE_ARROW_ZONE_WIDTH) ? p0 : p1; // vx as a byte, as the ROM compares it
+                        sPressedPauseArrow = PAUSE_ARROW_PREV_PAGE;
+                        *p = (gFrameStep * PAUSE_ARROW_PRESS_FRAMES);
                     }
                 } else {
                     if (IsTouchPressed(a, sl2)) {
-                        if (((u8)(gTouchInfo[sl2].x - 200) < 56U) && (gTouchInfo[sl2].y < 32U)) {
+                        if (((u8)(gTouchInfo[sl2].x - PAUSE_ARROW_RIGHT_ZONE_X) < PAUSE_ARROW_ZONE_WIDTH) && (gTouchInfo[sl2].y < PAUSE_ARROW_ZONE_HEIGHT)) {
                             sPauseDisplayedCourse = (sPauseDisplayedCourse + 1);
-                            sPressedPauseArrow = 2;
+                            sPressedPauseArrow = PAUSE_ARROW_NEXT_PAGE;
                             changed = 1;
                             if (sPauseDisplayedCourse == PAUSE_NUM_PAGES) {
                                 sPauseDisplayedCourse = 0;
                             }
-                            sPauseArrowPressTimer = (gFrameStep * 3);
+                            sPauseArrowPressTimer = (gFrameStep * PAUSE_ARROW_PRESS_FRAMES);
                         }
                     }
                 }
                 if ((sPauseDisplayedCourse == PAUSE_PAGE_TOTAL) ||
                     (CountStarsCollectedInLevelToDisplay(sPauseDisplayedCourse) != 0)) {
                     found = 1;
-                    if (sPressedPauseArrow == 1) {
+                    if (sPressedPauseArrow == PAUSE_ARROW_PREV_PAGE) {
                         Sound_PlayBank2_2D(NCS_SE_SYS_PAUSE_CURSOR_L);
-                    } else if (sPressedPauseArrow == 2) {
+                    } else if (sPressedPauseArrow == PAUSE_ARROW_NEXT_PAGE) {
                         Sound_PlayBank2_2D(NCS_SE_SYS_PAUSE_CURSOR_R);
                     }
                 }
@@ -1985,9 +2171,9 @@ void dScStage_c::PS_Update() {
         Message::DisplayPauseText(MSG_PAUSE_COURSE, sPauseDisplayedCourse);
         sMenuButtonTileOffsets[0] = MENU_ROW_TILES(MENU_TOP_COURSE_PAGE, 0);
         sMenuButtonTileOffsets[1] = MENU_ROW_TILES(MENU_TOP_COURSE_PAGE, 1);
-        sMenuButtonTileOffsets[2] = MENU_ROW_TILES(MENU_TOP_COURSE_PAGE, 2);
-        sMenuButtonTileOffsets[3] = MENU_ROW_TILES(MENU_TOP_COURSE_PAGE, 3);
-        sNumMenuButtons = 4;
+        sMenuButtonTileOffsets[PAUSE_BUTTON_OPTIONS] = MENU_ROW_TILES(MENU_TOP_COURSE_PAGE, PAUSE_BUTTON_OPTIONS);
+        sMenuButtonTileOffsets[PAUSE_BUTTON_EXIT_COURSE] = MENU_ROW_TILES(MENU_TOP_COURSE_PAGE, PAUSE_BUTTON_EXIT_COURSE);
+        sNumMenuButtons = PAUSE_NUM_BUTTONS;
         sSelectedMenuButton = 0;
         dScStage_c::UpdateMenuButtons(1);
         SetBg3Offset(0, 0);
@@ -2052,7 +2238,7 @@ void dScStage_c::PS_Update() {
         }
         {
             u8 slot = gActivePlayerSlot;
-            if (((u8)(gTouchInfo[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(gTouchInfo[slot].y - MENU_ROW_Y(MENU_TOP_COURSE_PAGE, 2)) < MENU_BUTTON_HEIGHT) ||
+            if (((u8)(gTouchInfo[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(gTouchInfo[slot].y - MENU_ROW_Y(MENU_TOP_COURSE_PAGE, PAUSE_BUTTON_OPTIONS)) < MENU_BUTTON_HEIGHT) ||
                 (sSelectedMenuButton == PAUSE_BUTTON_OPTIONS && IsButtonInputValid() != 0)) {
                 if (sSelectedMenuButton == PAUSE_BUTTON_OPTIONS)
                     sMenuHighlightDelay = gFrameStep << 2;
@@ -2068,7 +2254,7 @@ void dScStage_c::PS_Update() {
         }
         {
             u8 slot = gActivePlayerSlot;
-            if (!((u8)(gTouchInfo[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(gTouchInfo[slot].y - MENU_ROW_Y(MENU_TOP_COURSE_PAGE, 3)) < MENU_BUTTON_HEIGHT) &&
+            if (!((u8)(gTouchInfo[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(gTouchInfo[slot].y - MENU_ROW_Y(MENU_TOP_COURSE_PAGE, PAUSE_BUTTON_EXIT_COURSE)) < MENU_BUTTON_HEIGHT) &&
                 (sSelectedMenuButton != PAUSE_BUTTON_EXIT_COURSE || IsButtonInputValid() == 0))
                 return;
             if (sSelectedMenuButton == PAUSE_BUTTON_EXIT_COURSE)
@@ -2090,8 +2276,8 @@ void dScStage_c::PS_Update() {
         Message::DisplayPauseTextVS(0);
         sMenuButtonTileOffsets[0] = MENU_ROW_TILES(MENU_TOP_3_BUTTONS, 0);
         sMenuButtonTileOffsets[1] = MENU_ROW_TILES(MENU_TOP_3_BUTTONS, 1);
-        sMenuButtonTileOffsets[2] = MENU_ROW_TILES(MENU_TOP_3_BUTTONS, 2);
-        sNumMenuButtons = 3;
+        sMenuButtonTileOffsets[VS_PAUSE_BUTTON_QUIT] = MENU_ROW_TILES(MENU_TOP_3_BUTTONS, VS_PAUSE_BUTTON_QUIT);
+        sNumMenuButtons = VS_PAUSE_NUM_BUTTONS;
         sSelectedMenuButton = 0;
         dScStage_c::UpdateMenuButtons(1);
         if (CanLocalPlayerPause() == 0) {
@@ -2155,7 +2341,7 @@ void dScStage_c::PS_Update() {
         }
         {
             u8 slot = gActivePlayerSlot;
-            if (!((u8)(gTouchInfo[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(gTouchInfo[slot].y - MENU_ROW_Y(MENU_TOP_3_BUTTONS, 2)) < MENU_BUTTON_HEIGHT) &&
+            if (!((u8)(gTouchInfo[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(gTouchInfo[slot].y - MENU_ROW_Y(MENU_TOP_3_BUTTONS, VS_PAUSE_BUTTON_QUIT)) < MENU_BUTTON_HEIGHT) &&
                 (sSelectedMenuButton != VS_PAUSE_BUTTON_QUIT || IsButtonInputValid() == 0))
                 return;
             if (sSelectedMenuButton == VS_PAUSE_BUTTON_QUIT)
@@ -2217,8 +2403,8 @@ void dScStage_c::PS_Update() {
         }
         sMenuButtonTileOffsets[0] = MENU_ROW_TILES(MENU_TOP_CASTLE_PAGE, 0);
         sMenuButtonTileOffsets[1] = MENU_ROW_TILES(MENU_TOP_CASTLE_PAGE, 1);
-        sMenuButtonTileOffsets[2] = MENU_ROW_TILES(MENU_TOP_CASTLE_PAGE, 2);
-        sNumMenuButtons = 3;
+        sMenuButtonTileOffsets[CONTROLLER_MODE_DUAL_HAND] = MENU_ROW_TILES(MENU_TOP_CASTLE_PAGE, CONTROLLER_MODE_DUAL_HAND);
+        sNumMenuButtons = CONTROLS_NUM_MODE_ROWS;
         sNextPauseState = PAUSE_STATE_CONTROLS;
         {
             u8 cur = gControllerInputs[gActivePlayerSlot].mode;
@@ -2227,7 +2413,7 @@ void dScStage_c::PS_Update() {
         }
         dScStage_c::UpdateMenuButtons(0);
         Message::DisplayControllerModeText(MSG_CONTROLLER_MODE);
-        REG_BG2CNT = (((sSelectedControllerMode + 0xd) << 8) | (REG_BG2CNT & 0x43)) | 0x10;
+        REG_BG2CNT = (((sSelectedControllerMode + CONTROLS_BG2_MAP_BASE) << 8) | (REG_BG2CNT & CONTROLS_BG2CNT_KEEP_MASK)) | CONTROLS_BG2CNT_CHAR_BASE;
         SetSubBg0Offset(0, 0);
         SetSubBg1Offset(0, 0);
         G2S_SetBG0Offset(0, 0);
@@ -2256,25 +2442,25 @@ void dScStage_c::PS_Update() {
         }
         if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH) {
             slot = gActivePlayerSlot;
-            firstw = 0x64;
+            firstw = CONTROLS_OK_WIDTH_ES;
             tx = gTouchInfo[slot].x;
-            relx = (tx - 0x44);
+            relx = (tx - CONTROLS_OK_X_ES);
         } else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN) {
             slot = gActivePlayerSlot;
-            firstw = 0x74;
+            firstw = CONTROLS_OK_WIDTH_DE;
             tx = gTouchInfo[slot].x;
-            relx = (tx - 0x3c);
+            relx = (tx - CONTROLS_OK_X_DE);
         } else {
             slot = gActivePlayerSlot;
-            firstw = 0x54;
+            firstw = CONTROLS_OK_WIDTH;
             tx = gTouchInfo[slot].x;
-            relx = (tx - 0x4c);
+            relx = (tx - CONTROLS_OK_X);
         }
         ty = gTouchInfo[slot].y;
-        if ((u8)(ty - 0x1e) < 0x24) {
-            if ((u8)(ty - 0x20) >= 0x20)
+        if ((u8)(ty - CONTROLS_ROW_Y(0)) < CONTROLS_ROW_HIT_HEIGHT) {
+            if ((u8)(ty - CONTROLS_ROW_BUTTON_Y(0)) >= MENU_BUTTON_HEIGHT)
                 return;
-            if (sLastSmallButton == 1) {
+            if (sLastSmallButton == CONTROLS_LAST_BUTTON(CONTROLLER_MODE_STANDARD)) {
                 int t = 0;
                 if (gTouchInfo[slot].held != 0) {
                     if (gTouchInfo[slot].edge != 0)
@@ -2283,7 +2469,7 @@ void dScStage_c::PS_Update() {
                 if (t == 0)
                     return;
             }
-            sLastSmallButton = 1;
+            sLastSmallButton = CONTROLS_LAST_BUTTON(CONTROLLER_MODE_STANDARD);
             G2_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16,
                                  GX_BG_SCRBASE_0x6800, GX_BG_CHARBASE_0x10000);
             sMenuHighlightDelay = gFrameStep << 2;
@@ -2305,10 +2491,10 @@ void dScStage_c::PS_Update() {
                 dScStage_c::UpdateMenuButtons(0);
                 return;
             }
-        } else if ((u8)(ty - 0x46) < 0x24) {
-            if ((u8)(ty - 0x48) >= 0x20)
+        } else if ((u8)(ty - CONTROLS_ROW_Y(CONTROLLER_MODE_TOUCH)) < CONTROLS_ROW_HIT_HEIGHT) {
+            if ((u8)(ty - CONTROLS_ROW_BUTTON_Y(CONTROLLER_MODE_TOUCH)) >= MENU_BUTTON_HEIGHT)
                 return;
-            if (sLastSmallButton == 2) {
+            if (sLastSmallButton == CONTROLS_LAST_BUTTON(CONTROLLER_MODE_TOUCH)) {
                 int t = 0;
                 if (gTouchInfo[slot].held != 0) {
                     if (gTouchInfo[slot].edge != 0)
@@ -2317,7 +2503,7 @@ void dScStage_c::PS_Update() {
                 if (t == 0)
                     return;
             }
-            sLastSmallButton = 2;
+            sLastSmallButton = CONTROLS_LAST_BUTTON(CONTROLLER_MODE_TOUCH);
             G2_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16,
                                  GX_BG_SCRBASE_0x7000, GX_BG_CHARBASE_0x10000);
             sMenuHighlightDelay = gFrameStep << 2;
@@ -2339,10 +2525,10 @@ void dScStage_c::PS_Update() {
                 dScStage_c::UpdateMenuButtons(0);
                 return;
             }
-        } else if ((u8)(ty - 0x6e) < 0x24) {
-            if ((u8)(ty - 0x70) >= 0x20)
+        } else if ((u8)(ty - CONTROLS_ROW_Y(CONTROLLER_MODE_DUAL_HAND)) < CONTROLS_ROW_HIT_HEIGHT) {
+            if ((u8)(ty - CONTROLS_ROW_BUTTON_Y(CONTROLLER_MODE_DUAL_HAND)) >= MENU_BUTTON_HEIGHT)
                 return;
-            if (sLastSmallButton == 3) {
+            if (sLastSmallButton == CONTROLS_LAST_BUTTON(CONTROLLER_MODE_DUAL_HAND)) {
                 int t = 0;
                 if (gTouchInfo[slot].held != 0) {
                     if (gTouchInfo[slot].edge != 0)
@@ -2351,7 +2537,7 @@ void dScStage_c::PS_Update() {
                 if (t == 0)
                     return;
             }
-            sLastSmallButton = 3;
+            sLastSmallButton = CONTROLS_LAST_BUTTON(CONTROLLER_MODE_DUAL_HAND);
             G2_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16,
                                  GX_BG_SCRBASE_0x7800, GX_BG_CHARBASE_0x10000);
             sMenuHighlightDelay = gFrameStep << 2;
@@ -2426,7 +2612,7 @@ void dScStage_c::PS_Update() {
         sSelectedHiddenSetting = gOptionsHiddenSetting;
         sPressedPauseArrow = 0;
         Message::DisplayOptionsMenuText(sSelectedSoundMode + MSG_SOUND_MODES);
-        sNumMenuButtons = 2;
+        sNumMenuButtons = OPTIONS_NUM_ROWS;
         sSelectedMenuButton = 0;
         dScStage_c::PS_UpdateOptionsMenu();
         sBackButtonSelected = 0;
@@ -2453,28 +2639,28 @@ void dScStage_c::PS_Update() {
         }
         if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH) {
             slot = gActivePlayerSlot;
-            firstw = 0x70;
+            firstw = OPTIONS_OK_WIDTH_ES;
             tx = gTouchInfo[slot].x;
-            relx = (tx - 0x40);
+            relx = (tx - OPTIONS_OK_X_ES);
         } else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN) {
             slot = gActivePlayerSlot;
-            firstw = 0x60;
+            firstw = OPTIONS_OK_WIDTH_DE;
             tx = gTouchInfo[slot].x;
-            relx = (tx - 0x48);
+            relx = (tx - OPTIONS_OK_X_DE);
         } else {
             slot = gActivePlayerSlot;
-            firstw = 0x50;
+            firstw = OPTIONS_OK_WIDTH;
             tx = gTouchInfo[slot].x;
-            relx = (tx - 0x50);
+            relx = (tx - OPTIONS_OK_X);
         }
-        if ((u8)(tx - 0x5a) < 0x14) {
+        if ((u8)(tx - 0x5a) < 0x14) { // sound left arrow column: x 90..109
             ty = gTouchInfo[slot].y;
-            if ((u8)(ty - 46) < 20) {
-                if ((u8)(tx - 0x5c) >= 0x10)
+            if ((u8)(ty - 46) < 20) { // left arrow row: y 46..65
+                if ((u8)(tx - 0x5c) >= 0x10) // inner box: x 92..107
                     return;
-                if ((u8)(ty - 0x30) >= 0x10)
+                if ((u8)(ty - 0x30) >= 0x10) // inner box: y 48..63
                     return;
-                if (sLastSmallButton == 1) {
+                if (sLastSmallButton == OPTIONS_LAST_SOUND_LEFT) {
                     int t = 0;
                     if (gTouchInfo[slot].held != 0) {
                         if (gTouchInfo[slot].edge != 0)
@@ -2483,19 +2669,19 @@ void dScStage_c::PS_Update() {
                     if (t == 0)
                         return;
                 }
-                sLastSmallButton = 1;
+                sLastSmallButton = OPTIONS_LAST_SOUND_LEFT;
                 sSelectedSoundMode = sSelectedSoundMode - 1;
-                if (sSelectedSoundMode == 0xff)
+                if (sSelectedSoundMode == (u8)-1)
                     sSelectedSoundMode = NUM_SOUND_MODES - 1;
-                sPressedPauseArrow = 2;
-                sPauseArrowPressTimer = gFrameStep * 3;
+                sPressedPauseArrow = OPTIONS_ARROW_LEFT;
+                sPauseArrowPressTimer = gFrameStep * PAUSE_ARROW_PRESS_FRAMES;
                 sSelectedMenuButton = OPTIONS_ROW_SOUND;
                 Message::DisplayOptionsMenuText(sSelectedSoundMode + MSG_SOUND_MODES);
-                sSoundBoxFlashTimer = 8;
+                sSoundBoxFlashTimer = OPTIONS_SOUND_BOX_FLASH_FRAMES;
                 dScStage_c::PS_UpdateOptionsMenu();
                 SetSoundMode(sSelectedSoundMode);
                 Sound_PlayBank2_2D(NCS_SE_SYS_OPTION_SOUNDMODE);
-                if ((u8)(gTouchInfo[gActivePlayerSlot].x - 92) < 16)
+                if ((u8)(gTouchInfo[gActivePlayerSlot].x - 92) < 16) // unused: both paths return; same x range as the inner box
                     return;
                 return;
             }
@@ -2504,14 +2690,14 @@ void dScStage_c::PS_Update() {
             u8 ty2;
             int t6;
             int tmpv;
-            if (((u8)(tx - 234) < 20 && (u8)((ty2 = gTouchInfo[slot].y) - 46) < 20) ||
-                ((u8)(tmpv = tx - 110) < 124 && (u8)((ty2 = gTouchInfo[slot].y) - 38) < 36) ||
-                ((u8)(t6 = tx - 6) < 60 && (u8)((ty2 = gTouchInfo[slot].y) - 38) < 36)) {
-                if (!((u8)(tx - 0xec) < 0x10 && (u8)(ty2 - 0x30) < 0x10) &&
-                    !((u8)(tx - 0x70) < 0x78 && (u8)(ty2 - 40) < 32) &&
-                    ((u8)(tx - 8) >= 0x38 || (u8)(ty2 - 0x28) >= 0x20))
+            if (((u8)(tx - 234) < 20 && (u8)((ty2 = gTouchInfo[slot].y) - 46) < 20) || // right arrow: x 234..253, y 46..65
+                ((u8)(tmpv = tx - 110) < 124 && (u8)((ty2 = gTouchInfo[slot].y) - 38) < 36) || // sound box: x 110..233, y 38..73
+                ((u8)(t6 = tx - 6) < 60 && (u8)((ty2 = gTouchInfo[slot].y) - 38) < 36)) { // left label: x 6..65, y 38..73
+                if (!((u8)(tx - 0xec) < 0x10 && (u8)(ty2 - 0x30) < 0x10) && // pressable right arrow: x 236..251, y 48..63
+                    !((u8)(tx - 0x70) < 0x78 && (u8)(ty2 - 40) < 32) && // pressable box: x 112..231, y 40..71
+                    ((u8)(tx - 8) >= 0x38 || (u8)(ty2 - 0x28) >= 0x20)) // pressable left label: x 8..63, y 40..71
                     return;
-                if (sLastSmallButton == 2) {
+                if (sLastSmallButton == OPTIONS_LAST_SOUND_RIGHT) {
                     int t = 0;
                     if (gTouchInfo[slot].held != 0) {
                         if (gTouchInfo[slot].edge != 0)
@@ -2520,44 +2706,44 @@ void dScStage_c::PS_Update() {
                     if (t == 0)
                         return;
                 }
-                sLastSmallButton = 2;
+                sLastSmallButton = OPTIONS_LAST_SOUND_RIGHT;
                 sSelectedSoundMode = sSelectedSoundMode + 1;
                 if (sSelectedSoundMode == NUM_SOUND_MODES)
                     sSelectedSoundMode = 0;
-                sPressedPauseArrow = 1;
-                sPauseArrowPressTimer = gFrameStep * 3;
+                sPressedPauseArrow = OPTIONS_ARROW_RIGHT;
+                sPauseArrowPressTimer = gFrameStep * PAUSE_ARROW_PRESS_FRAMES;
                 sSelectedMenuButton = OPTIONS_ROW_SOUND;
                 SetSoundMode(sSelectedSoundMode);
                 Sound_PlayBank2_2D(NCS_SE_SYS_OPTION_SOUNDMODE);
-                sSoundBoxFlashTimer = 8;
+                sSoundBoxFlashTimer = OPTIONS_SOUND_BOX_FLASH_FRAMES;
                 dScStage_c::PS_UpdateOptionsMenu();
                 Message::DisplayOptionsMenuText(sSelectedSoundMode + MSG_SOUND_MODES);
                 {
                     u8 s3 = gActivePlayerSlot;
                     u8 x3 = gTouchInfo[s3].x;
-                    if ((u8)(x3 - 0xec) < 0x10) {
-                        if ((u8)(gTouchInfo[s3].y - 40) < 16)
+                    if ((u8)(x3 - 0xec) < 0x10) { // x 236..251
+                        if ((u8)(gTouchInfo[s3].y - 40) < 16) // y 40..55
                             return;
                     }
-                    if ((u8)(x3 - 0x70) < 0x78) {
-                        if ((u8)(gTouchInfo[s3].y - 32) < 32)
+                    if ((u8)(x3 - 0x70) < 0x78) { // x 112..231
+                        if ((u8)(gTouchInfo[s3].y - 32) < 32) // y 32..63
                             return;
                     }
-                    if ((u8)(x3 - 8) < 0x38)
+                    if ((u8)(x3 - 8) < 0x38) // x 8..63
                         return;
                     return;
                 }
             }
-            if ((u8)tmpv < 0x3c) {
+            if ((u8)tmpv < 0x3c) { // backlight-on box, tx - 110 < 60: x 110..169
                 u8 ty2b = gTouchInfo[slot].y;
-                if ((u8)(ty2b - 0x56) < 0x24) {
-                    tmpv = tx - 0x70;
-                    if ((u8)tmpv >= 0x38)
+                if ((u8)(ty2b - 0x56) < 0x24) { // y 86..121
+                    tmpv = tx - 0x70; // button x 112..167
+                    if ((u8)tmpv >= OPTIONS_BACKLIGHT_BUTTON_WIDTH)
                         return;
-                    tmpv = ty2b - 0x58;
-                    if ((u8)tmpv >= 0x20)
+                    tmpv = ty2b - 0x58; // button y 88..119
+                    if ((u8)tmpv >= MENU_BUTTON_HEIGHT)
                         return;
-                    if (sLastSmallButton == 3) {
+                    if (sLastSmallButton == OPTIONS_LAST_BACKLIGHT_ON) {
                         int t = 0;
                         if (gTouchInfo[slot].held != 0) {
                             if (gTouchInfo[slot].edge != 0)
@@ -2566,7 +2752,7 @@ void dScStage_c::PS_Update() {
                         if (t == 0)
                             return;
                     }
-                    sLastSmallButton = 3;
+                    sLastSmallButton = OPTIONS_LAST_BACKLIGHT_ON;
                     if (sSelectedBacklightButton != 0) {
                         Sound_PlayBank2_2D(NCS_SE_SYS_OPTION_BACKLIGHT);
                         TurnBacklightOn();
@@ -2577,21 +2763,21 @@ void dScStage_c::PS_Update() {
                     sSelectedBacklightButton = 0;
                     sSelectedMenuButton = OPTIONS_ROW_BACKLIGHT;
                     dScStage_c::PS_UpdateOptionsMenu();
-                    if ((u8)(gTouchInfo[gActivePlayerSlot].x - 112) < 56)
+                    if ((u8)(gTouchInfo[gActivePlayerSlot].x - 112) < 56) // unused: x 112..167
                         return;
                     return;
                 }
             }
-            if ((u8)(tx - 0xae) < 0x3c) {
+            if ((u8)(tx - 0xae) < 0x3c) { // backlight-off box: x 174..233
                 u8 ty3 = gTouchInfo[slot].y;
-                if ((u8)(ty3 - 0x56) < 0x24) {
-                    tmpv = tx - 0xb0;
-                    if ((u8)tmpv >= 0x38)
+                if ((u8)(ty3 - 0x56) < 0x24) { // y 86..121
+                    tmpv = tx - 0xb0; // button x 176..231
+                    if ((u8)tmpv >= OPTIONS_BACKLIGHT_BUTTON_WIDTH)
                         return;
-                    tmpv = ty3 - 0x58;
-                    if ((u8)tmpv >= 0x20)
+                    tmpv = ty3 - 0x58; // button y 88..119
+                    if ((u8)tmpv >= MENU_BUTTON_HEIGHT)
                         return;
-                    if (sLastSmallButton == 4) {
+                    if (sLastSmallButton == OPTIONS_LAST_BACKLIGHT_OFF) {
                         int t = 0;
                         if (gTouchInfo[slot].held != 0) {
                             if (gTouchInfo[slot].edge != 0)
@@ -2600,7 +2786,7 @@ void dScStage_c::PS_Update() {
                         if (t == 0)
                             return;
                     }
-                    sLastSmallButton = 4;
+                    sLastSmallButton = OPTIONS_LAST_BACKLIGHT_OFF;
                     if (sSelectedBacklightButton == 0) {
                         Sound_PlayBank2_2D(NCS_SE_SYS_OPTION_BACKLIGHT);
                         TurnBacklightOff();
@@ -2611,21 +2797,21 @@ void dScStage_c::PS_Update() {
                     sSelectedBacklightButton = 1;
                     sSelectedMenuButton = OPTIONS_ROW_BACKLIGHT;
                     dScStage_c::PS_UpdateOptionsMenu();
-                    if ((u8)(gTouchInfo[gActivePlayerSlot].x - 176) < 56)
+                    if ((u8)(gTouchInfo[gActivePlayerSlot].x - 176) < 56) // unused: x 176..231
                         return;
                     return;
                 }
             }
-            if ((u8)t6 < 0x4c) {
+            if ((u8)t6 < 0x4c) { // backlight label box, tx - 6 < 76: x 6..81
                 u8 ty4 = gTouchInfo[slot].y;
-                if ((u8)(ty4 - 0x56) < 0x24) {
-                    tmpv = tx - 8;
-                    if ((u8)tmpv >= 0x48)
+                if ((u8)(ty4 - 0x56) < 0x24) { // y 86..121
+                    tmpv = tx - 8; // button x 8..79
+                    if ((u8)tmpv >= OPTIONS_BACKLIGHT_FLIP_WIDTH)
                         return;
-                    tmpv = ty4 - 0x58;
-                    if ((u8)tmpv >= 0x20)
+                    tmpv = ty4 - 0x58; // button y 88..119
+                    if ((u8)tmpv >= MENU_BUTTON_HEIGHT)
                         return;
-                    if (sLastSmallButton == 5) {
+                    if (sLastSmallButton == OPTIONS_LAST_BACKLIGHT_FLIP) {
                         int t = 0;
                         if (gTouchInfo[slot].held != 0) {
                             if (gTouchInfo[slot].edge != 0)
@@ -2634,7 +2820,7 @@ void dScStage_c::PS_Update() {
                         if (t == 0)
                             return;
                     }
-                    sLastSmallButton = 5;
+                    sLastSmallButton = OPTIONS_LAST_BACKLIGHT_FLIP;
                     if (sSelectedMenuButton != OPTIONS_ROW_BACKLIGHT) {
                         sSelectedMenuButton = OPTIONS_ROW_BACKLIGHT;
                         dScStage_c::PS_UpdateOptionsMenu();
@@ -2712,8 +2898,8 @@ void dScStage_c::PS_Update() {
         Message::DisplaySaveMenuText(MSG_QUIT_MENU);
         sMenuButtonTileOffsets[0] = MENU_ROW_TILES(MENU_TOP_3_BUTTONS, 0);
         sMenuButtonTileOffsets[1] = MENU_ROW_TILES(MENU_TOP_3_BUTTONS, 1);
-        sMenuButtonTileOffsets[2] = MENU_ROW_TILES(MENU_TOP_3_BUTTONS, 2);
-        sNumMenuButtons = 3;
+        sMenuButtonTileOffsets[QUIT_BUTTON_DONT_SAVE] = MENU_ROW_TILES(MENU_TOP_3_BUTTONS, QUIT_BUTTON_DONT_SAVE);
+        sNumMenuButtons = QUIT_NUM_BUTTONS;
         sSelectedMenuButton = 0;
         dScStage_c::UpdateMenuButtons(1);
         SetSubBg0Offset(0, 0);
@@ -2768,7 +2954,7 @@ void dScStage_c::PS_Update() {
         }
         {
             u8 slot = gActivePlayerSlot;
-            if (!((u8)(gTouchInfo[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(gTouchInfo[slot].y - MENU_ROW_Y(MENU_TOP_3_BUTTONS, 2)) < MENU_BUTTON_HEIGHT) &&
+            if (!((u8)(gTouchInfo[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(gTouchInfo[slot].y - MENU_ROW_Y(MENU_TOP_3_BUTTONS, QUIT_BUTTON_DONT_SAVE)) < MENU_BUTTON_HEIGHT) &&
                 (sSelectedMenuButton != QUIT_BUTTON_DONT_SAVE || IsButtonInputValid() == 0))
                 return;
             if (sSelectedMenuButton == QUIT_BUTTON_DONT_SAVE)
@@ -2940,8 +3126,8 @@ void dScStage_c::PS_Init() {
     int subBlendTargets;
 
     subLayers = gSubScreenLayers;
-    if (subLayers & 4) {
-        gSubScreenLayers = subLayers & ~4;
+    if (subLayers & DISPLAY_LAYER_BG2) {
+        gSubScreenLayers = subLayers & ~DISPLAY_LAYER_BG2;
         subLayers = gSubScreenLayers;
         GXS_SetVisiblePlane(subLayers);
     }
@@ -2966,7 +3152,7 @@ void dScStage_c::PS_Init() {
     sBackButtonSelected = 0;
     sStopMusicDuringFade = 0;
 
-    mainBlendTargets = mainLayers ^ 0x10;
+    mainBlendTargets = mainLayers ^ DISPLAY_LAYER_OBJ;
     subBlendTargets = subLayers ^ DISPLAY_LAYER_OBJ;
 
     if (specialPauseState != 0) {
@@ -2985,8 +3171,8 @@ void dScStage_c::PS_Init() {
     }
 
     Sound::PauseMusic();
-    G2_SetBlendBrightness(mainBlendTargets | 0x20, -7);
-    G2S_SetBlendBrightness(subBlendTargets | 0x20, -7);
+    G2_SetBlendBrightness(mainBlendTargets | BLEND_PLANE_BACKDROP, -MENU_BACKGROUND_DIM);
+    G2S_SetBlendBrightness(subBlendTargets | BLEND_PLANE_BACKDROP, -MENU_BACKGROUND_DIM);
 }
 
 /* Whether the actor is on the minimap shown now. Always false during the
@@ -3165,7 +3351,7 @@ void StartCannonViewWipe(void) {
     dFdWipe_c *wipe = sWipes + WIPE_CIRCLE;
     entry = (WipeEntry *)wipe;
     gTransitionFader = wipe;
-    entry->currInterp = 0xc00;
+    entry->currInterp = CANNON_WIPE_START_INTERP;
     entry->speed = 0;
     gInCannonView = 1;
 }
@@ -3213,11 +3399,11 @@ void SetNextLevel(int returnState) {
     if (v == SUBLEVEL_RAINBOW_MARIO) {
         if (returnState != LEVEL_RETURN_EXIT) {
             gReturnSublevel = SUBLEVEL_MAIN_CASTLE;
-            gReturnEntranceId = 0xa;
+            gReturnEntranceId = RAINBOW_MARIO_RETURN_ENTRANCE;
         }
     } else {
         p = sLevelReturnTable;
-        for (i = 0; i < 8; i++) {
+        for (i = 0; i < NUM_LEVEL_RETURN_ENTRIES; i++) {
             if (v == p->level) {
                 gReturnSublevel = p->returnLevel;
                 gReturnEntranceId = p->entrance;
@@ -3229,7 +3415,7 @@ void SetNextLevel(int returnState) {
 
     if (gReturnSublevel < 0 || SublevelToLevel(v) == COURSE_CASTLE) {
         gNextSublevel = SUBLEVEL_MAIN_CASTLE;
-        sNextEntranceId = 0xd;
+        sNextEntranceId = CASTLE_FALLBACK_ENTRANCE;
     } else {
         gNextSublevel = gReturnSublevel;
         sNextEntranceId = gReturnEntranceId;
@@ -3278,7 +3464,7 @@ void DeathTable_SetBit(s32 id) {
     u32 *table = sActorDeathTable[level];
     s32 word = id >> 5;
     u32 val = table[word];
-    u32 bitMask = 1u << (id & 0x1f);
+    u32 bitMask = 1u << (id & DEATH_TABLE_BIT_MASK);
     table[word] = val | bitMask;
 }
 
@@ -3289,7 +3475,7 @@ u32 DeathTable_GetBit(s32 id) {
     s32 level = GetLevelPart(gCurrentSublevel);
     u32 *table = sActorDeathTable[level];
     s32 word = id >> 5;
-    s32 bit = id & 0x1f;
+    s32 bit = id & DEATH_TABLE_BIT_MASK;
     u32 bitMask = 1u << bit;
     return table[word] & bitMask;
 }
@@ -3323,17 +3509,17 @@ void dScStage_c::RenderVsModeNewStar() {
     if (gGameOverScreenActive != 0)
         return;
     sVsNewStarTimer = timer - gFrameStep;
-    if (sVsNewStarTimer % 60 >= 10) {
+    if (sVsNewStarTimer % VS_NEW_STAR_BLINK_PERIOD >= VS_NEW_STAR_BLINK_OFF_FRAMES) {
         if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH)
-            OAM::Render(0, &OAM::VS_NEW_STAR_APPEARED_ES, 128, 48, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+            OAM::Render(0, &OAM::VS_NEW_STAR_APPEARED_ES, STAGE_SCREEN_CENTER_X, VS_BANNER_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
         else if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN)
-            OAM::Render(0, &OAM::VS_NEW_STAR_APPEARED_IT, 128, 48, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+            OAM::Render(0, &OAM::VS_NEW_STAR_APPEARED_IT, STAGE_SCREEN_CENTER_X, VS_BANNER_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
         else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN)
-            OAM::Render(0, &OAM::VS_NEW_STAR_APPEARED_DE, 128, 48, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+            OAM::Render(0, &OAM::VS_NEW_STAR_APPEARED_DE, STAGE_SCREEN_CENTER_X, VS_BANNER_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
         else if (GetOwnerLanguage() == OS_LANGUAGE_FRENCH)
-            OAM::Render(0, &OAM::VS_NEW_STAR_APPEARED_FR, 128, 48, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+            OAM::Render(0, &OAM::VS_NEW_STAR_APPEARED_FR, STAGE_SCREEN_CENTER_X, VS_BANNER_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
         else
-            OAM::Render(0, &OAM::VS_NEW_STAR_APPEARED, 128, 48, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+            OAM::Render(0, &OAM::VS_NEW_STAR_APPEARED, STAGE_SCREEN_CENTER_X, VS_BANNER_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
         if (sVsNewStarSoundPlayed != 0)
             return;
         Sound_PlayBank2_2D(NCS_SE_SYS_ATTENTION);
@@ -3356,7 +3542,7 @@ extern "C" void ShowVsNewStarBanner(void) {
 void dScStage_c::RenderVsModeCountdown() {
     int count = 0;
     int i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < NUM_PLAYERS_MAX; i++) {
         if (gPlayers[i]) {
             if (IsLevelEntryDone(gPlayers[i]) == 1)
                 count++;
@@ -3368,31 +3554,31 @@ void dScStage_c::RenderVsModeCountdown() {
         return;
     if (gVsCountdownNumber != 0) {
         if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH)
-            OAM::Render(0, &OAM::VS_GET_THE_STAR_ES, 128, 48, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+            OAM::Render(0, &OAM::VS_GET_THE_STAR_ES, STAGE_SCREEN_CENTER_X, VS_BANNER_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
         else if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN)
-            OAM::Render(0, &OAM::VS_GET_THE_STAR_IT, 128, 48, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+            OAM::Render(0, &OAM::VS_GET_THE_STAR_IT, STAGE_SCREEN_CENTER_X, VS_BANNER_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
         else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN)
-            OAM::Render(0, &OAM::VS_GET_THE_STAR_DE, 128, 48, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+            OAM::Render(0, &OAM::VS_GET_THE_STAR_DE, STAGE_SCREEN_CENTER_X, VS_BANNER_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
         else if (GetOwnerLanguage() == OS_LANGUAGE_FRENCH)
-            OAM::Render(0, &OAM::VS_GET_THE_STAR_FR, 128, 48, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+            OAM::Render(0, &OAM::VS_GET_THE_STAR_FR, STAGE_SCREEN_CENTER_X, VS_BANNER_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
         else
-            OAM::Render(0, &OAM::VS_GET_THE_STAR, 128, 48, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
-        OAM::Render(0, OAM::VS_RED_NUMBERS[3 - gVsCountdownNumber], 128, 80, -1, -1, 0x1000, 0x1000, 0,
+            OAM::Render(0, &OAM::VS_GET_THE_STAR, STAGE_SCREEN_CENTER_X, VS_BANNER_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+        OAM::Render(0, OAM::VS_RED_NUMBERS[VS_COUNTDOWN_START - gVsCountdownNumber], STAGE_SCREEN_CENTER_X, VS_COUNTDOWN_Y, -1, -1, FX32_ONE, FX32_ONE, 0,
                     -1);
         return;
     }
     if (sVsCountdownTimer == 0)
         return;
     if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH)
-        OAM::Render(0, &OAM::VS_GO_ES, 128, 80, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+        OAM::Render(0, &OAM::VS_GO_ES, STAGE_SCREEN_CENTER_X, VS_COUNTDOWN_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
     else if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN)
-        OAM::Render(0, &OAM::VS_GO_IT, 128, 80, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+        OAM::Render(0, &OAM::VS_GO_IT, STAGE_SCREEN_CENTER_X, VS_COUNTDOWN_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
     else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN)
-        OAM::Render(0, &OAM::VS_GO_DE, 128, 80, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+        OAM::Render(0, &OAM::VS_GO_DE, STAGE_SCREEN_CENTER_X, VS_COUNTDOWN_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
     else if (GetOwnerLanguage() == OS_LANGUAGE_FRENCH)
-        OAM::Render(0, &OAM::VS_GO_FR, 128, 80, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+        OAM::Render(0, &OAM::VS_GO_FR, STAGE_SCREEN_CENTER_X, VS_COUNTDOWN_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
     else
-        OAM::Render(0, &OAM::VS_GO, 128, 80, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+        OAM::Render(0, &OAM::VS_GO, STAGE_SCREEN_CENTER_X, VS_COUNTDOWN_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
 }
 
 /* The stars all players have collected in this VS round. */
@@ -3430,7 +3616,7 @@ int dScStage_c::IsPauseDisabled() {
 void ClearSpikeBomb(int idx) {
     if (idx < 0)
         return;
-    if (idx < 8)
+    if (idx < MAX_SPIKE_BOMBS)
         gSpikeBombs[idx] = 0;
 }
 
@@ -3580,7 +3766,7 @@ void SetControllerMode(unsigned char mode) {
  * character. Returns its slot, or -1 when all nine are taken. */
 int ClaimMapCapIconSlot(int owner, unsigned char character) {
     int i;
-    for (i = 0; i < 9; i++) {
+    for (i = 0; i < NUM_MAP_CAP_ICONS; i++) {
         if (gMapCapIconOwners[i] == 0) {
             gMapCapIconOwners[i] = owner;
             gMapCapIconCharacters[i] = character;
@@ -3596,7 +3782,7 @@ int ClaimMapCapIconSlot(int owner, unsigned char character) {
  * `this` -- the call site is the evidence. */
 int dScStage_c::GetSkyboxID() {
     unsigned int *p = (unsigned int *)sLevelInfo;
-    return (p[6] >> 4) & 0x1f;
+    return (p[LEVEL_INFO_SKYBOX_WORD] >> LEVEL_INFO_SKYBOX_SHIFT) & LEVEL_INFO_SKYBOX_MASK;
 }
 
 /* The level's minimap scale. */
@@ -3658,7 +3844,7 @@ void LoadMinimapChangeObject(int idx, fx32 val, s8 h) {
     {
         int hh = h;
         nn->height = val;
-        if (hh == 0xf)
+        if (hh == MINIMAP_ID_UNSET_RAW)
             hh = -1;
         nn->minimapId = hh;
     }
@@ -3779,7 +3965,7 @@ extern "C" void SetPlayerGlobals(void) {
    menu. */
 extern "C" void ExitMinigameMenu(void) {
     if (sReturnToRecRoom) {
-        LoadLevelNoReturn(SUBLEVEL_PLAYROOM, 4, 1, LEVEL_RETURN_NONE);
+        LoadLevelNoReturn(SUBLEVEL_PLAYROOM, PLAYROOM_REC_ROOM_ENTRANCE, 1, LEVEL_RETURN_NONE);
         gCurrentSublevel = SUBLEVEL_BOMBHEI_MAP;
         dScene_c::StartSceneFade(PROFILE_STAGE, 0, FADE_COLOR_WHITE);
     } else {
@@ -3830,7 +4016,7 @@ int StartWithFarCamera(void) {
 
 /* The star camera setting idx: one nibble of gStarCameraSettings. */
 unsigned char GetStarCameraSetting(int idx) {
-    return (gStarCameraSettings >> (idx * 4)) & 0xf;
+    return (gStarCameraSettings >> (idx * STAR_CAMERA_SETTING_BITS)) & STAR_CAMERA_SETTING_MASK;
 }
 
 /* The minimap scale of minimap idx, 0xa00 when it has none. */
@@ -3870,7 +4056,7 @@ int GetMinimapID(dActor_c *actor, int arg) {
             while (node != 0) {
                 int d = val - node->height;
                 if (d > 0) {
-                    if (arg >= 0 && d < 0xc8000)
+                    if (arg >= 0 && d < FX32_CONST(200))
                         return arg;
                     break;
                 }
@@ -3943,7 +4129,7 @@ void dScStage_c::LoadSkybox() {
         return;
     mSkyboxModel = new dExtSimpleModel_c;
     u16 fileID = sSkyboxFileIds[skyboxID - 1];
-    mSkyboxModel->LoadAndSetFile(fileID, 0, 2);
+    mSkyboxModel->LoadAndSetFile(fileID, 0, SKYBOX_POLYGON_ID);
 }
 
 struct Inner {
@@ -3980,10 +4166,10 @@ void dScStage_c::RenderModelTransparent() {
             u16 materialIndex;
             for (materialIndex = 0; materialIndex < bone->numMaterials; materialIndex++) {
                 BMD_Material *material = &components->materials[*materialIds];
-                if ((material->flags & 0x1f0000) != 0x1f0000)
-                    material->flags &= ~0x80000000;
+                if ((material->flags & BMD_MATERIAL_POLYGON_ID_MASK) != BMD_MATERIAL_POLYGON_ID_MASK)
+                    material->flags &= ~BMD_MATERIAL_FLAG_HIDDEN;
                 else
-                    material->flags |= 0x80000000;
+                    material->flags |= BMD_MATERIAL_FLAG_HIDDEN;
                 materialIds++;
             }
         }
@@ -4009,12 +4195,12 @@ void dScStage_c::RenderModel() {
                 BMD_Material *material = &components->materials[materialId];
                 materialIds++;
                 u32 flagsTest = material->flags;
-                if ((flagsTest & 0x1f0000) == 0x1f0000) {
+                if ((flagsTest & BMD_MATERIAL_POLYGON_ID_MASK) == BMD_MATERIAL_POLYGON_ID_MASK) {
                     u32 *flags = &material->flags;
-                    *flags &= ~0x80000000;
+                    *flags &= ~BMD_MATERIAL_FLAG_HIDDEN;
                 } else {
                     u32 *flags = &material->flags;
-                    *flags |= 0x80000000;
+                    *flags |= BMD_MATERIAL_FLAG_HIDDEN;
                 }
             }
             if (area->mTransformer != 0)
@@ -4024,7 +4210,7 @@ void dScStage_c::RenderModel() {
             for (materialIndex = 0; materialIndex < bone->numMaterials; materialIndex++) {
                 u8 materialId = *materialIds;
                 BMD_Material *material = &components->materials[materialId];
-                material->flags |= 0x80000000;
+                material->flags |= BMD_MATERIAL_FLAG_HIDDEN;
                 materialIds++;
             }
         }
@@ -4142,8 +4328,8 @@ void dScStage_c::LoadModel() {
     while (materialIndex < materialCount) {
         unsigned int flags = material->flags;
         materialIndex++;
-        if ((flags & 0x1f0000) != 0x1f0000) {
-            material->flags = (flags & ~0x3f000000) | 0x13000000;
+        if ((flags & BMD_MATERIAL_POLYGON_ID_MASK) != BMD_MATERIAL_POLYGON_ID_MASK) {
+            material->flags = (flags & ~BMD_MATERIAL_ALPHA_FOG_MASK) | BMD_MATERIAL_ALPHA_FOG_DEFAULT;
         }
         material++;
     }
@@ -4163,7 +4349,7 @@ void dScStage_c::RenderFog() {
             fog++;
     }
     G3X_SetFog(fog->mEnabled, 0, fog->mShift, fog->mOffset);
-    G3X_SetFogColor(fog->mColor, 31);
+    G3X_SetFogColor(fog->mColor, FOG_COLOR_ALPHA);
     G3X_SetFogTable(fog);
 }
 
@@ -4172,17 +4358,17 @@ void dScStage_c::RenderFog() {
    any, overwrite them through Fog::Init. */
 void dScStage_c::LoadFog() {
     unsigned char normalDensity = 0;
-    unsigned char underwaterDensity = 0x28;
+    unsigned char underwaterDensity = FOG_DEFAULT_UNDERWATER_DENSITY;
     int densityIndex;
-    for (densityIndex = 0; densityIndex < 32; densityIndex++) {
+    for (densityIndex = 0; densityIndex < FOG_NUM_DENSITIES; densityIndex++) {
         mFog[0].mDensity[densityIndex] = normalDensity;
         mFog[1].mDensity[densityIndex] = underwaterDensity;
-        normalDensity += 4;
-        underwaterDensity += 2;
+        normalDensity += FOG_NORMAL_DENSITY_STEP;
+        underwaterDensity += FOG_UNDERWATER_DENSITY_STEP;
     }
     mFog[0].mEnabled = 0;
     mFog[1].mEnabled = 1;
-    mFog[1].mShift = 6;
+    mFog[1].mShift = FOG_DEFAULT_SHIFT;
     mFog[1].mOffset = 0;
     mFog[1].mColor = GX_RGB(0, 0, 24);
     if (sNumFogObjs == 0) {
@@ -4232,7 +4418,7 @@ extern "C" void Session_DrawLinkIcon(void);
 void CapIconMgr_Update(void);
 /* Draws the stage: area texture animations, particles, fog, skybox and level model. */
 int dScStage_c::Render() {
-    if (((gVsExitScreenActive | (gGamePaused | gLevelClearScreenActive)) & 0xff) == 0) {
+    if (((gVsExitScreenActive | (gGamePaused | gLevelClearScreenActive)) & 0xff) == 0) { // the flags are bytes
         StageArea *area = mAreas;
         int areaIndex;
         for (areaIndex = 0; areaIndex < sLevelInfo->count; areaIndex++, area++) {
@@ -4293,12 +4479,12 @@ int dScStage_c::Render() {
     if (gGamePaused != GAME_PAUSE_NONE) {
         PS_Render();
     } else if (gLevelClearScreenActive != 0 && gLevelClearStep != LC_STEP_INIT) {
-        int coinCounterY = (SublevelToLevel(gLastCourseSublevel) < COURSE_KOOPA1) ? 128 : 112;
+        int coinCounterY = (SublevelToLevel(gLastCourseSublevel) < COURSE_KOOPA1) ? LC_COIN_COUNTER_Y : LC_COIN_COUNTER_Y_BELOW_CONGRATS;
         if (sLevelClearNewRecord != 0)
-            coinCounterY += 16;
-        OAM::Render(0, &OAM::COIN, 104, coinCounterY, -1, -1, 0);
-        OAM::Render(0, &OAM::TIMES, 120, coinCounterY + 8, -1, -1, 0);
-        RenderNumber(sLevelClearCoinCount, 128, coinCounterY, 1, 8);
+            coinCounterY += LC_NEW_RECORD_SHIFT_Y;
+        OAM::Render(0, &OAM::COIN, LC_COIN_ICON_X, coinCounterY, -1, -1, 0);
+        OAM::Render(0, &OAM::TIMES, LC_COIN_TIMES_X, coinCounterY + LC_COIN_TIMES_DY, -1, -1, 0);
+        RenderNumber(sLevelClearCoinCount, LC_COIN_NUMBER_X, coinCounterY, 1, 8); // x 128; 1, 8 as the other RenderNumber calls
     }
     LC_Render();
     return 1;
@@ -4411,7 +4597,7 @@ int dScStage_c::Behavior() {
         int lvl2 = SublevelToLevel(gCurrentSublevel);
         if (!IsCastleFallCutsceneRunning() && lvl <= COURSE_RAINBOW_CRUISE && lvl != lvl2 &&
             gCheckpointSublevel < 0 &&
-            (gNextSublevel != SUBLEVEL_TERESA_HOUSE || sNextEntranceId != 4)) {
+            (gNextSublevel != SUBLEVEL_TERESA_HOUSE || sNextEntranceId != TERESA_HOUSE_MAIN_ENTRANCE)) {
             dScene_c::SetSceneToSpawn(PROFILE_STAR_SELECT, 0);
         } else {
             dScene_c::SetSceneToSpawn(PROFILE_STAGE, 0);
@@ -4521,16 +4707,16 @@ void dScStage_c::CheckInput() {
                         int originX = gTouchInfo[playerIndex].x - control->dx;
                         if (originX < 0)
                             originX = 0;
-                        else if (originX > 255)
-                            originX = 255;
+                        else if (originX > SCREEN_MAX_X)
+                            originX = SCREEN_MAX_X;
                         if (originY < 0)
                             originY = 0;
-                        else if (originY > 191)
-                            originY = 191;
+                        else if (originY > SCREEN_MAX_Y)
+                            originY = SCREEN_MAX_Y;
                         control->tx = originX;
                         control->ty = originY;
                     } else {
-                        control->delay = 5;
+                        control->delay = TOUCH_DELAY_FRAMES;
                     }
                 }
             }
@@ -4558,9 +4744,9 @@ void dScStage_c::CheckInput() {
                     distance = cstd::sqrt(distanceSquared);
                 }
                 if (control->mode == CONTROLLER_MODE_DUAL_HAND)
-                    maxDistance = 0x30;
+                    maxDistance = TOUCH_STICK_RADIUS_DUAL_HAND;
                 else
-                    maxDistance = 0x24;
+                    maxDistance = TOUCH_STICK_RADIUS;
                 if (distance > maxDistance) {
                     int scale = FX_Div(maxDistance, distance);
                     deltaX = FX_MUL(deltaX, scale);
@@ -4568,7 +4754,7 @@ void dScStage_c::CheckInput() {
                     deltaY = FX_MUL(deltaY, scale);
                     control->ty = touchY - deltaY;
                     distance = maxDistance;
-                } else if (distance < 4) {
+                } else if (distance < TOUCH_STICK_DEAD_ZONE) {
                     distance = 0;
                 }
                 control->mag = (distance << 12) / maxDistance;
@@ -4581,7 +4767,7 @@ void dScStage_c::CheckInput() {
             int directionButtons;
             touchEnded = (touched == 0 && gTouchInfo[playerIndex].edge != 0);
             if (touchEnded != false)
-                control->cnt = 5;
+                control->cnt = TOUCH_DELAY_FRAMES;
             DecIfAbove0_Byte(&control->cnt);
             control->touching = 0;
             directionButtons = 0;
@@ -4589,7 +4775,7 @@ void dScStage_c::CheckInput() {
                 directionButtons = gPadData[playerIndex].held & PAD_PLUS_KEY_MASK;
             control->ang = sDPadAngles[directionButtons >> 4];
             if (directionButtons != 0) {
-                control->mag = 0x1000;
+                control->mag = FX32_ONE;
                 control->nx = FX_SinIdx((u16)control->ang >> 4);
                 control->ny = FX_CosIdx((u16)control->ang >> 4);
             } else {
@@ -4611,11 +4797,11 @@ void dScStage_c::CheckInput() {
                     pressed >>= 1;
                     buttonMap++;
                     buttonIndex++;
-                } while (buttonIndex < 16);
+                } while (buttonIndex < NUM_PAD_BUTTON_BITS);
                 if (control->mode != CONTROLLER_MODE_DUAL_HAND && (control->held & (PAD_BUTTON_L | PAD_BUTTON_R)) == (PAD_BUTTON_L | PAD_BUTTON_R)) {
-                    control->held |= 0x4000;
+                    control->held |= PLAYER_INPUT_CAM_CENTER;
                     if (control->pressed & (PAD_BUTTON_L | PAD_BUTTON_R)) {
-                        control->pressed |= 0x4000;
+                        control->pressed |= PLAYER_INPUT_CAM_CENTER;
                     }
                 }
             }
@@ -4638,17 +4824,17 @@ void Fog::Init(unsigned short color, fx32 nearv, fx32 farv) {
     this->mEnabled = 1;
     dist = FX32_CONST(40) - (nearv << 4);
     this->mColor = color;
-    this->mShift = 6;
+    this->mShift = FOG_DEFAULT_SHIFT;
     this->mOffset = 0;
     if (dist >= FX32_CONST(128))
-        dist = 0x7ffff;
+        dist = FX32_CONST(128) - 1;
     step = (FX32_CONST(256) - (farv << 4) - dist) >> 5;
     p = this->mDensity;
-    for (i = 0; i < 32; i++) {
+    for (i = 0; i < FOG_NUM_DENSITIES; i++) {
         if (dist <= 0) {
             *p = 0;
         } else if (dist > FX32_CONST(128)) {
-            *p = 0x7f;
+            *p = FOG_DENSITY_MAX;
         } else {
             *p = (dist >> 12);
         }
@@ -4662,7 +4848,7 @@ void SetTouchScreenDelay(void) {
     ControllerInput *p = gControllerInputs;
     int i;
     for (i = 0; i < gNumPlayers; i++) {
-        p->delay = 5;
+        p->delay = TOUCH_DELAY_FRAMES;
         p++;
     }
 }
@@ -4677,9 +4863,9 @@ void ResetInput(void) {
             mode = p->mode;
         else
             mode = GetControllerMode(i);
-        MI_CpuClear8(p, 0x18);
+        MI_CpuClear8(p, sizeof(ControllerInput));
         p->mode = mode;
-        p->delay = 5;
+        p->delay = TOUCH_DELAY_FRAMES;
         p++;
     }
 }
@@ -4702,7 +4888,7 @@ static inline void DestroyVirt(void **o) {
 int dScStage_c::CleanupResources() {
     u32 fileIndex;
 
-    for (fileIndex = 0; fileIndex < 12; fileIndex++)
+    for (fileIndex = 0; fileIndex < NUM_STAGE_COMMON_MODEL_FILES; fileIndex++)
         sStageCommonModelFiles[fileIndex]->Release();
 
     {
@@ -4770,7 +4956,7 @@ int dScStage_c::CleanupResources() {
         if (mode == CONTROLLER_MODE_TOUCH)
             resetSequenceCounts = 1;
         if (resetSequenceCounts) {
-            Sound::Player::SetPlayableSeqCount(NCS_PLAYER_SE_PLAYER_TRG, 2);
+            Sound::Player::SetPlayableSeqCount(NCS_PLAYER_SE_PLAYER_TRG, PLAYER_TRG_SEQS_DEFAULT);
             Sound::Player::SetPlayableSeqCount(NCS_PLAYER_SE_PLAYER_LEV, 1);
         }
     }
@@ -4828,8 +5014,8 @@ int dScStage_c::InitResources() {
 
     if (mWaitingForLoad == 0) {
         if (IsVsMode()) {
-            Sound::Player::SetPlayableSeqCount(NCS_PLAYER_SE_PLAYER_TRG, 5);
-            int sequenceCount = 3;
+            Sound::Player::SetPlayableSeqCount(NCS_PLAYER_SE_PLAYER_TRG, PLAYER_TRG_SEQS_VS);
+            int sequenceCount = PLAYER_SEQS_VS;
             Sound::Player::SetPlayableSeqCount(sequenceCount, sequenceCount);
         }
         dScene_c::Initialise3dGraphics();
@@ -4842,7 +5028,7 @@ int dScStage_c::InitResources() {
         int nextLevel = SublevelToLevel(gNextSublevel);
         int previousLevel = SublevelToLevel(gCurrentSublevel);
         /* Bit n stands for sublevel SUBLEVEL_KOOPA1_BOSS + n. */
-        u32 sublevelBit = ((u8)gNextSublevel + 0xDC) & 0xFF;
+        u32 sublevelBit = ((u8)gNextSublevel + (u8)-SUBLEVEL_KOOPA1_BOSS) & 0xFF; // a byte: sublevels before the first boss wrap to large bit numbers
         int isBossFight = 0;
         if (sublevelBit <= SUBLEVEL_EX_WARIO - SUBLEVEL_KOOPA1_BOSS) {
             if ((1 << sublevelBit) & BOSS_FIGHT_SUBLEVEL_BITS)
@@ -4858,9 +5044,9 @@ int dScStage_c::InitResources() {
                 do {
                     sActorDeathTable[row][column] = 0;
                     column += 1;
-                } while (column < 16);
+                } while (column < DEATH_TABLE_WORDS);
                 row += 1;
-            } while (row < 3);
+            } while (row < NUM_DEATH_TABLE_LEVEL_PARTS);
 
             if ((s32)gNumPlayers > 0) {
                 int count = gNumPlayers;
@@ -4896,7 +5082,7 @@ int dScStage_c::InitResources() {
         gCurrentStarId = gNextStarId;
         gCurrentAreaId = -1;
         sStageAreas = mAreas;
-        gWaterHeight = 0x80000000;
+        gWaterHeight = WATER_HEIGHT_NONE;
         gInCannonView = 0;
         SublevelToLevel(gCurrentSublevel);
 
@@ -4929,7 +5115,7 @@ int dScStage_c::InitResources() {
             LoadArchive(levelArchive);
         }
 
-        ::Initialise3dGraphics(0x1F);
+        ::Initialise3dGraphics(GX_ALL_DISPLAY_LAYERS);
         GX::DisableAllBanks();
         dScStage_c::SetVramBanks();
 
@@ -4965,20 +5151,20 @@ int dScStage_c::InitResources() {
 
         {
             int i;
-            for (i = 0; i < 12; i++) {
+            for (i = 0; i < MAX_STAR_MARKERS; i++) {
                 STAR_MARKERS[i] = 0;
             }
         }
         {
             int i;
-            for (i = 0; i < 9; i++) {
+            for (i = 0; i < NUM_MAP_CAP_ICONS; i++) {
                 gMapCapIconOwners[i] = 0;
             }
         }
         CapIconMgr_ResetLists();
         {
             int i;
-            for (i = 0; i < 8; i++) {
+            for (i = 0; i < MAX_SPIKE_BOMBS; i++) {
                 gSpikeBombs[i] = 0;
             }
         }
@@ -4989,14 +5175,14 @@ int dScStage_c::InitResources() {
         gNumMinimapTileObjs = 0;
         sNumMinimapScaleObjs = 0;
         gUnusedType13Objs = 0;
-        gStarCameraSettings = 0x44444444;
+        gStarCameraSettings = STAR_CAMERA_SETTINGS_ALL_DEFAULT;
         LoadLevelOverlays(gCurrentSublevel);
 
         if (!IsCastleFallCutsceneRunning()) {
             s8 sublevel = gCurrentSublevel;
             int soundGroup = 0;
-            u8 bank = 0x36;
-            if (gCurrentStarId == 2) {
+            u8 bank = STAGE_SOUND_BANK_DEFAULT;
+            if (gCurrentStarId == STAR_ID_VS_SOUND_GROUP) {
                 if (sublevel == SUBLEVEL_MAIN_CASTLE || sublevel == SUBLEVEL_VS_MAIN)
                     soundGroup = STAGE_SOUND_GROUP_VS_MAIN;
                 else if (sublevel == SUBLEVEL_PEACH_SLIDER)
@@ -5007,19 +5193,19 @@ int dScStage_c::InitResources() {
                     soundGroup = STAGE_SOUND_GROUP_VS_ISLAND;
             }
             if (soundGroup == 0) {
-                int idx = sublevel * 3;
+                int idx = sublevel * STAGE_SOUND_ENTRIES_PER_LEVEL;
                 soundGroup = GetSoundGroupID(sublevel, gCurrentStarId);
                 bank = sStageSoundBanks[idx];
             }
             Sound::LoadGroupAndSetBank(soundGroup, bank);
         }
 
-        G2_SetBG0Priority(2);
+        G2_SetBG0Priority(STAGE_BG0_PRIORITY);
         LoadGraphics2D(gGameMode == GAME_MODE_VS, gCurrentSublevel);
 
         {
             u32 i;
-            for (i = 0; i < 12; i++) {
+            for (i = 0; i < NUM_STAGE_COMMON_MODEL_FILES; i++) {
                 dExtSimpleModel_c::LoadFile(*sStageCommonModelFiles[i]);
             }
         }
@@ -5033,18 +5219,18 @@ int dScStage_c::InitResources() {
             faderFileIds = sWipeFileIds;
         }
 
-        sWipes = new dFdWipe_c[7];
+        sWipes = new dFdWipe_c[NUM_STAGE_WIPES];
         int faderIndex = 0;
         int faderOffset = 0;
         do {
             ((dFdWipe_c *)((char *)sWipes + faderOffset))->LoadAndSetFile(faderFileIds[faderIndex]);
             faderIndex += 1;
-            faderOffset += 0x60;
-        } while (faderIndex < 7);
+            faderOffset += sizeof(dFdWipe_c);
+        } while (faderIndex < NUM_STAGE_WIPES);
 
         sLevelInfo = gLevelInfoTable[gCurrentSublevel];
         LoadModel();
-        gFrameStep = 2;
+        gFrameStep = STAGE_START_FRAME_STEP;
         LVL_Overlay *level = (LVL_Overlay *)sLevelInfo;
         dScStage_c::LoadClsnAndObjects(*level, gCurrentEntranceId, mMeshCollider);
 
@@ -5055,8 +5241,8 @@ int dScStage_c::InitResources() {
                     if (!IsLevelTinyHugeIslandOutside(gCurrentSublevel) ||
                         !IsLevelTinyHugeIslandOutside(previousSublevel)) {
                         if (gCurrentSublevel != SUBLEVEL_CASTLE_1F ||
-                            (gSaveBlock.file.flags2 & 0x200)) {
-                            Sound::LoadAndSetMusic_Layer1(sStageMusicIds[gCurrentSublevel * 3]);
+                            (gSaveBlock.file.flags2 & SAVE_FLAG2_CASTLE_MUSIC)) {
+                            Sound::LoadAndSetMusic_Layer1(sStageMusicIds[gCurrentSublevel * STAGE_SOUND_ENTRIES_PER_LEVEL]);
                             u8 localPlayer = gLocalPlayerId;
                             if (gPlayers[localPlayer]->mHasWings != 0) {
                                 Sound::SetMusic(localPlayer, NCS_BGM_MUTEKI);
@@ -5109,7 +5295,7 @@ int dScStage_c::InitResources() {
     gSessionActive = 0;
     RandomState_Seed(&gActorRng.value, Link_GetFrameCounter());
     gNumVsStarsCollected = 0;
-    u32 idx = Link_GetFrameCounter() % 6;
+    u32 idx = Link_GetFrameCounter() % NUM_VS_STAR_SPAWN_ORDERS;
     gVsStarSpawnOrder = (u8 *)VS_STAR_SPAWN_ORDERS[idx];
 
     return 1;
@@ -5173,8 +5359,8 @@ void dScStage_c::LoadGraphics2D(bool vsMode, int sublevel) {
         LoadFileAt(FILE_D_2D_UPR_PLAY_MODE_SELECT_NCL_BIN, (void *)HW_BG_PLTT);
         screenMap = (char *)G2_GetBG2ScrPtr();
         LoadCompressedFileAt(FILE_D_2D_UPR_PLAY_MODEA_SELECT_NSC_BIN, screenMap);
-        LoadCompressedFileAt(FILE_D_2D_UPR_PLAY_MODEB_SELECT_NSC_BIN, screenMap + 0x800);
-        LoadCompressedFileAt(FILE_D_2D_UPR_PLAY_MODEC_SELECT_NSC_BIN, screenMap + 0x1000);
+        LoadCompressedFileAt(FILE_D_2D_UPR_PLAY_MODEB_SELECT_NSC_BIN, screenMap + BG1_MAP_SELECT);
+        LoadCompressedFileAt(FILE_D_2D_UPR_PLAY_MODEC_SELECT_NSC_BIN, screenMap + BG1_MAP_SAVE);
         LoadControllerModeText(MSG_CONTROLLER_MODE);
     } else {
         LoadFont3D();
@@ -5203,8 +5389,8 @@ void dScStage_c::LoadGraphics2D(bool vsMode, int sublevel) {
         LoadFileAt(ASSET_D_2D_OP_OBJ_CL_NCL_BIN, (void *)HW_DB_OBJ_PLTT);
         {
             char *clearScreenMap = (char *)G2S_GetBG2ScrPtr();
-            volatile u16 fillTile = 0x10d0;
-            MI_CpuFill16(clearScreenMap, fillTile, 0x800);
+            volatile u16 fillTile = CLEAR_SCREEN_FILL_TILE;
+            MI_CpuFill16(clearScreenMap, fillTile, BG_SCREEN_MAP_SIZE);
         }
         gSubScreenLayers =
             DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_OBJ;
@@ -5222,7 +5408,7 @@ void dScStage_c::LoadGraphics2D(bool vsMode, int sublevel) {
     G2S_BG1Mosaic(0);
     G2S_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x6000,
                       GX_BG_CHARBASE_0x00000, GX_BG_EXTPLTT_01);
-    G2S_SetBG2Priority(2);
+    G2S_SetBG2Priority(STAGE_BG2_PRIORITY);
     G2S_BG2Mosaic(0);
     G2S_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x9800,
                           GX_BG_CHARBASE_0x00000);
@@ -5241,34 +5427,34 @@ void dScStage_c::LoadGraphics2D(bool vsMode, int sublevel) {
 
     LoadFileAt(FILE_D_2D_TOUCH_SELECT_4BIT_NCL_BIN, (void *)HW_DB_BG_PLTT);
     screenMap = (char *)G2S_GetBG1ScrPtr();
-    LoadCompressedFileAt(FILE_D_2D_FRAMEWORK_SELECT_NSC_BIN, screenMap + 0x800);
-    LoadCompressedFileAt(FILE_D_2D_FRAMEWORK_SAVE_NSC_BIN, screenMap + 0x1000);
+    LoadCompressedFileAt(FILE_D_2D_FRAMEWORK_SELECT_NSC_BIN, screenMap + BG1_MAP_SELECT);
+    LoadCompressedFileAt(FILE_D_2D_FRAMEWORK_SAVE_NSC_BIN, screenMap + BG1_MAP_SAVE);
 
     if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH) {
         LoadCompressedFileAt(FILE_D_2D_BTM_FRAMEWORK_PLAY_MODE_SELECT_S_NSC_BIN,
-                             screenMap + 0x1800);
-        LoadCompressedFileAt(FILE_D_2D_FRAMEWORK_OPTION_S_NSC_BIN, screenMap + 0x2000);
+                             screenMap + BG1_MAP_PLAY_MODE);
+        LoadCompressedFileAt(FILE_D_2D_FRAMEWORK_OPTION_S_NSC_BIN, screenMap + BG1_MAP_OPTION);
     } else if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN) {
         LoadCompressedFileAt(FILE_D_2D_BTM_FRAMEWORK_PLAY_MODE_SELECT_I_NSC_BIN,
-                             screenMap + 0x1800);
-        LoadCompressedFileAt(FILE_D_2D_FRAMEWORK_OPTION_I_NSC_BIN, screenMap + 0x2000);
+                             screenMap + BG1_MAP_PLAY_MODE);
+        LoadCompressedFileAt(FILE_D_2D_FRAMEWORK_OPTION_I_NSC_BIN, screenMap + BG1_MAP_OPTION);
     } else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN) {
         LoadCompressedFileAt(FILE_D_2D_BTM_FRAMEWORK_PLAY_MODE_SELECT_G_NSC_BIN,
-                             screenMap + 0x1800);
-        LoadCompressedFileAt(FILE_D_2D_FRAMEWORK_OPTION_G_NSC_BIN, screenMap + 0x2000);
+                             screenMap + BG1_MAP_PLAY_MODE);
+        LoadCompressedFileAt(FILE_D_2D_FRAMEWORK_OPTION_G_NSC_BIN, screenMap + BG1_MAP_OPTION);
     } else if (GetOwnerLanguage() == OS_LANGUAGE_FRENCH) {
         LoadCompressedFileAt(FILE_D_2D_BTM_FRAMEWORK_PLAY_MODE_SELECT_F_NSC_BIN,
-                             screenMap + 0x1800);
-        LoadCompressedFileAt(FILE_D_2D_FRAMEWORK_OPTION_F_NSC_BIN, screenMap + 0x2000);
+                             screenMap + BG1_MAP_PLAY_MODE);
+        LoadCompressedFileAt(FILE_D_2D_FRAMEWORK_OPTION_F_NSC_BIN, screenMap + BG1_MAP_OPTION);
     } else {
         LoadCompressedFileAt(FILE_D_2D_BTM_FRAMEWORK_PLAY_MODE_SELECT_E_NSC_BIN,
-                             screenMap + 0x1800);
-        LoadCompressedFileAt(FILE_D_2D_FRAMEWORK_OPTION_E_NSC_BIN, screenMap + 0x2000);
+                             screenMap + BG1_MAP_PLAY_MODE);
+        LoadCompressedFileAt(FILE_D_2D_FRAMEWORK_OPTION_E_NSC_BIN, screenMap + BG1_MAP_OPTION);
     }
 
     subBg2Screen = (char *)G2S_GetBG2ScrPtr();
     LoadCompressedFileAt(FILE_D_2D_TOUCH_AREA_MODEAB_NSC_BIN, subBg2Screen);
-    LoadCompressedFileAt(FILE_D_2D_TOUCH_AREA_MODEC_NSC_BIN, subBg2Screen + 0x1000);
+    LoadCompressedFileAt(FILE_D_2D_TOUCH_AREA_MODEC_NSC_BIN, subBg2Screen + BG2_MAP_TOUCH_AREA_MODEC);
 
     if (vsMode != 0) {
         if (gSessionState != SESSION_NONE) {
@@ -5287,24 +5473,24 @@ void dScStage_c::LoadGraphics2D(bool vsMode, int sublevel) {
         }
         LoadFileAt(FILE_D_2D_UPR_PLAY_MODE_SELECT_NCL_BIN, (void *)HW_BG_PLTT);
         LoadCompressedFileAt(ASSET_D_2D_UPR_TOUCH_TO_SELECT_NSC_BIN,
-                             (char *)G2_GetBG2ScrPtr() + 0x1800);
-        LoadCompressedFileAt(FILE_D_2D_FRAMEWORK_GAMEOVER_NSC_BIN, screenMap + 0x2800);
+                             (char *)G2_GetBG2ScrPtr() + BG2_MAP_PAGE_OR_TOUCH_TO_SELECT);
+        LoadCompressedFileAt(FILE_D_2D_FRAMEWORK_GAMEOVER_NSC_BIN, screenMap + BG1_MAP_GAMEOVER_NO_SAVE);
         return;
     }
 
     if (SublevelToLevel(sublevel) == COURSE_CASTLE) {
         volatile u16 blankTile = 0;
-        MI_CpuFill16(screenMap, blankTile, 0x40);
-        LoadCompressedFileAt(ASSET_D_2D_FRAMEWORK_SELECT_PAUSE_NSC_BIN, screenMap + 0x40);
-        LoadCompressedFileAt(ASSET_D_2D_FRAMEWORK_PAGE_NSC_BIN, (char *)G2_GetBG2ScrPtr() + 0x1800);
+        MI_CpuFill16(screenMap, blankTile, BG_SCREEN_ROW_BYTES);
+        LoadCompressedFileAt(ASSET_D_2D_FRAMEWORK_SELECT_PAUSE_NSC_BIN, screenMap + BG_SCREEN_ROW_BYTES);
+        LoadCompressedFileAt(ASSET_D_2D_FRAMEWORK_PAGE_NSC_BIN, (char *)G2_GetBG2ScrPtr() + BG2_MAP_PAGE_OR_TOUCH_TO_SELECT);
         LoadCompressedFileAt(ASSET_D_2D_UPR_TOUCH_TO_SELECT_NSC_BIN,
-                             (char *)G2_GetBG2ScrPtr() + 0x2800);
-        LoadCompressedFileAt(FILE_D_2D_FRAMEWORK_NO_SAVE_NSC_BIN, screenMap + 0x2800);
+                             (char *)G2_GetBG2ScrPtr() + BG2_MAP_TOUCH_TO_SELECT_CASTLE);
+        LoadCompressedFileAt(FILE_D_2D_FRAMEWORK_NO_SAVE_NSC_BIN, screenMap + BG1_MAP_GAMEOVER_NO_SAVE);
         return;
     }
 
     LoadCompressedFileAt(ASSET_D_2D_UPR_TOUCH_TO_SELECT_NSC_BIN,
-                         (char *)G2_GetBG2ScrPtr() + 0x1800);
+                         (char *)G2_GetBG2ScrPtr() + BG2_MAP_PAGE_OR_TOUCH_TO_SELECT);
     LoadCompressedFileAt(ASSET_D_2D_FRAMEWORK_SELECT_PAUSE_NSC_BIN, screenMap);
 }
 
@@ -5329,13 +5515,13 @@ int IsLevelInsideCastle(int sublevel) {
 
 /* The sound group of sublevel group; Bob-omb Battlefield has its own for stars 1, 2, 4. */
 int GetSoundGroupID(int group, int sub) {
-    unsigned char v = sStageSoundGroups[group * 3];
-    if (group != 6)
+    unsigned char v = sStageSoundGroups[group * STAGE_SOUND_ENTRIES_PER_LEVEL];
+    if (group != SUBLEVEL_BOMBHEI_MAP)
         return v;
-    if (sub == 1 || sub == 4)
-        return 4;
-    if (sub == 2)
-        return 5;
+    if (sub == 1 || sub == 4) // stars 1 and 4 share a sound group
+        return STAGE_SOUND_GROUP_BOB_STARS_1_4;
+    if (sub == 2) // star 2 has its own
+        return STAGE_SOUND_GROUP_BOB_STAR_2;
     return v;
 }
 
@@ -5383,8 +5569,8 @@ void LoadOrUnloadObjectOverlays(void (*fn)(int), int idx) {
     unsigned int i;
     if (IsVsMode())
         return;
-    for (i = 0; i < 7; i++) {
-        if (!IsVsMode() || i == 6) {
+    for (i = 0; i < NUM_ACTOR_BANK_OVERLAYS; i++) {
+        if (!IsVsMode() || i == NUM_ACTOR_BANK_OVERLAYS - 1) {
             unsigned char v = sLevelActorBanks[idx][i];
             if (v != 0) {
                 fn(sActorBankOverlayIds[i].t[v]);
