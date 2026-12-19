@@ -490,7 +490,7 @@ int daPopoi_c::UpdateChaseState() {
     }
 
     ApproachLinear(mPrevAngle.y, mTargetAngleY, mTurnRate);
-    ApproachLinear(mTurnRate, 0x600, 0x100);
+    ApproachLinear(mTurnRate, DEG(8.4375), DEG(1.40625));
 
     mSoundHandle = Sound::PlayLong(mSoundHandle, 3, daPopoi_SND_MOVE_LOOP, mCamSpacePos, 0);
 

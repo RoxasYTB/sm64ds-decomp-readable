@@ -65,7 +65,7 @@ s32 daObjClockHuriko_c::InitResources() {
     BMD_File *f = dExtSimpleModel_c::LoadFile(gC2HurikoModelFile);
     mModel.SetFile(f, 1, -1);
     UpdateModelTransform();
-    mAngSpeed = 0x100;
+    mAngSpeed = DEG(1.40625);
     return 1;
 }
 

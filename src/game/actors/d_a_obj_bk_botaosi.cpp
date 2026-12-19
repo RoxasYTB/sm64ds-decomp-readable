@@ -233,7 +233,7 @@ int daObjBk_Botaosi_c::Behavior() {
         } else {
             mWobbleTimer -= 8;
         }
-        mWobbleAng += 0x400;
+        mWobbleAng += DEG(5.625);
         break;
     }
     case STATE_FALL: {

@@ -88,7 +88,7 @@ void daTor_c::UpdateSpin(s32 scale)
     mScale.y = FX_MUL(heightScale, frameScale);
 
     mScale.z = mScale.x;
-    mSpinPhase += 0x200;
+    mSpinPhase += DEG(2.8125);
     mHorzSpeed = FX32_CONST(14);
     mAngle.y += 0x2c00;
     mdCcAc_c.radius = mScale.x * 0x514;
@@ -178,7 +178,7 @@ void daTor_c::State1()
         mPrevAngle.y = cstd::atan2(normal.x, normal.z);
     }
 
-    UpdateSpin(0x1000);
+    UpdateSpin(DEG(22.5));
 
     mParticleHandle0 =
         Particle::System::New(mParticleHandle0, kPtclTornadoA, mPos.x, mPos.y, mPos.z, 0, 0);

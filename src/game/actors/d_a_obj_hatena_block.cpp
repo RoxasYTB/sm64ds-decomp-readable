@@ -679,7 +679,7 @@ void daObjHatenaBlock_c::UpdateIdle() {
 void daObjHatenaBlock_c::EnterBouncing() {
     Vector3 pos = mPos;
     Earthquake(pos, FX32_CONST(1500));
-    mBounceAng = 0x4000;
+    mBounceAng = DEG(90);
     mBounceTimer = OBJ_HATENA_BLOCK_ENTER_BOUNCING_BOUNCE_TIMER_FRAMES;
 }
 
@@ -729,7 +729,7 @@ void daObjHatenaBlock_c::UpdateBouncing() {
         mScale.x = FX_MUL(0x1000 - FX_SinIdx((u16)mBounceAng >> 4), 0x1000) + FX32_CONST(1.0);
         mScale.z = mScale.x;
         mBounceYOffs = (0x1000 - FX_SinIdx((u16)mBounceAng >> 4)) * 0xd;
-        mBounceAng += 0x1000;
+        mBounceAng += DEG(22.5);
 
         return;
     }

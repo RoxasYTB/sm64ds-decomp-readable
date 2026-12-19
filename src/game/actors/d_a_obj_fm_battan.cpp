@@ -99,7 +99,7 @@ int daObjFm_Battan_c::Behavior() {
     case 1:
         mAngVelX -= 0x40;
         if (mAngVelX <= -FX32_CONST(1.0))
-            mAngVelX = -0x1000;
+            mAngVelX = -DEG(22.5);
         mAngle.x += mAngVelX;
         if (mAngle.x <= -DEG(90)) {
             Vector3 offset;

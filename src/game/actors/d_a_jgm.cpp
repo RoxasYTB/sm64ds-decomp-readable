@@ -351,7 +351,7 @@ s32 daJgm_c::EnterSpitState()
 s32 daJgm_c::UpdateSpitState()
 {
     mAngle.y = (short)(mAngle.y + mAngVelY);
-    ApproachLinear2(mAngVelY, 0, 0x300);
+    ApproachLinear2(mAngVelY, 0, DEG(4.21875));
     UpdatePos(&mdCcAcPos_c);
     UpdateWallAndWater(mWithMeshClsn);
     HandlePlayerCollision();

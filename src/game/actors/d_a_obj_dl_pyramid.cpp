@@ -122,9 +122,9 @@ void daObjDlPyramid_c::Descend() {
             bob = -bob;
         mPos.y = mHomePos.y + bob;
     } else {
-        mAngVelY += 0x100;
+        mAngVelY += DEG(1.40625);
         if (mAngVelY > FX32_CONST(1.5)) {
-            mAngVelY = 0x1800;
+            mAngVelY = DEG(33.75);
             mSpeed.y = FX32_CONST(5);
         }
         mAngle.y += mAngVelY;

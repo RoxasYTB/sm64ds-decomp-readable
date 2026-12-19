@@ -1828,7 +1828,7 @@ State BOWSER_STATE_TURN_IN_PLACE (0xb): TurnOnTimer with 0x3e frames and
 0x200 (2.8 degrees) per frame, about 177 degrees in all (63 calls, mTimer 0 to
 0x3e); BOWSER_STATE_IDLE when it returns 1. */
 void daKpa_c::ActTurnFromEdge() {
-    int finished = TurnOnTimer(0x3e, 0x200);
+    int finished = TurnOnTimer(0x3e, DEG(2.8125));
     if (finished != 0) {
         this->mState = BOWSER_STATE_IDLE;
     }
