@@ -38,6 +38,13 @@ enum d_a_jgm_AssetId {
 #include "sound_data.h"
 
 #define JGM_HURT_DAMAGE 2  /* second argument of daPly_c::Hurt for this actor's attacks */
+#define JGM_NUM_COINS 5 /* coins it is worth when eaten as an egg and when it dies */
+#define JGM_ACTIVE_RANGE_PARAM1 FX32_CONST(4200) /* IsTooFarAwayFromPlayer range when param1 is non-zero */
+#define JGM_ACTIVE_RANGE FX32_CONST(2000) /* the same range when param1 is zero */
+#define JGM_THROW_BALL_FIRST_FRAME 25 /* throw animation frame from which the Spiny ball is drawn and its position tracked */
+#define JGM_THROW_RELEASE_FRAME 58 /* last frame the ball is drawn; the Spiny is thrown on it */
+#define JGM_MAX_SPINIES 4 /* it throws no more while this many exist (CountSpinies) */
+#define JGM_SPIT_OFFSET FX32_CONST(80) /* how far in front of the player the spat-out Jgm appears */
 
 /* Loop bounds: the number of entries each loop walks, named after the array it indexes. */
 #define JGM_NUM_ANIM_FILES 2
@@ -105,9 +112,9 @@ extern "C" SpawnInfo<daJgm_c> g_profile_JUGEM = {
 
 void daJgm_c::OnTurnIntoEgg(daPly_c &player) {
     if (player.IsCollectingCap())
-        GivePlayerCoins(player, 5, 0);
+        GivePlayerCoins(player, JGM_NUM_COINS, 0);
     else
-        player.RegisterEggCoinCount(5, 0, 0);
+        player.RegisterEggCoinCount(JGM_NUM_COINS, 0, 0);
     KillAndTrackInDeathTable();
 }
 
@@ -147,7 +154,7 @@ s32 daJgm_c::InitResources()
 s32 daJgm_c::Behavior()
 {
     int v = param1;
-    if (IsTooFarAwayFromPlayer(v ? 0x1068000 : 0x7d0000))
+    if (IsTooFarAwayFromPlayer(v ? JGM_ACTIVE_RANGE_PARAM1 : JGM_ACTIVE_RANGE))
         return 1;
     UpdateState();
     UpdateModels();
@@ -166,7 +173,7 @@ s32 daJgm_c::Render()
     mAnmModel.Render(0);
     if (mState == STATE_THROW) {
         unsigned int v = ((unsigned int)(mAnmModel.currFrame << 4)) >> 0x10;
-        if (v >= 0x19 && v <= 0x3a)
+        if (v >= JGM_THROW_BALL_FIRST_FRAME && v <= JGM_THROW_RELEASE_FRAME)
             mModel.Render(0);
     }
     return 1;
@@ -229,7 +236,7 @@ s32 daJgm_c::UpdateHoverState()
         daPly_c *p = ClosestNonVanishPlayer();
         if (p != 0) {
             if (p->mPos.y < mPos.y && Vec3_HorzDist(&mPos, &p->mPos) < FX32_CONST(400) &&
-                CountSpinies() < 4)
+                CountSpinies() < JGM_MAX_SPINIES)
                 SetState(STATE_THROW);
             else
                 mTimer = JGM_UPDATE_HOVER_STATE_TIMER_FRAMES;
@@ -273,7 +280,7 @@ s32 daJgm_c::EnterThrowState()
 s32 daJgm_c::UpdateThrowState()
 {
     unsigned int frame = (unsigned int)(mAnmModel.currFrame << 4) >> 16;
-    if (frame == 0x3a) {
+    if (frame == JGM_THROW_RELEASE_FRAME) {
         dActor_c::Spawn(ACTOR_TOGEZO, 0, mThrowPos, &mAngle, mAreaId, -1);
         PlayBank3SoundAt(NCS_SE_SCT_THROW_S, &mCamSpacePos);
     }
@@ -337,11 +344,11 @@ s32 daJgm_c::EnterSpitState()
     mHorzSpeed = mEatingPlayer->mHorzSpeed + FX32_CONST(10);
     mPrevAngle.y = mEatingPlayer->mAngle.y;
     mPos = mEatingPlayer->mPos;
-    mPos.x += FX_MUL(FX_SinIdx((u16)mPrevAngle.y >> 4), 0x50000);
+    mPos.x += FX_MUL(FX_SinIdx((u16)mPrevAngle.y >> 4), JGM_SPIT_OFFSET);
     mPos.y += FX32_CONST(80);
-    mPos.z += FX_MUL(FX_CosIdx((u16)mPrevAngle.y >> 4), 0x50000);
+    mPos.z += FX_MUL(FX_CosIdx((u16)mPrevAngle.y >> 4), JGM_SPIT_OFFSET);
 
-    mAngVelY = 0x7000;
+    mAngVelY = DEG(157.5);
     mTimer = JGM_ENTER_SPIT_STATE_TIMER_FRAMES;
     mEatingPlayer = 0;
     mState = STATE_SPIT;
@@ -423,9 +430,9 @@ void daJgm_c::UpdateModels()
         return;
 
     u32 t = (u32)(mAnmModel.currFrame << 4) >> 0x10;
-    if (t < 0x19)
+    if (t < JGM_THROW_BALL_FIRST_FRAME)
         return;
-    if (t > 0x3a)
+    if (t > JGM_THROW_RELEASE_FRAME)
         return;
 
     Vector3 offset(-FX32_CONST(2), FX32_CONST(1.5), FX32_ONE);
@@ -438,7 +445,7 @@ void daJgm_c::UpdateModels()
     mThrowPos.y = gScratchMtx.t.y;
     mThrowPos.z = gScratchMtx.t.z;
 
-    Vec3_LslInPlace(&mThrowPos, 3);
+    Vec3_LslInPlace(&mThrowPos, JGM_POS_SHIFT);
     Vec3_Asr(&pos, &mThrowPos, JGM_POS_SHIFT);
 
     Matrix4x3_FromTranslation(&gScratchMtx, pos.x, pos.y, pos.z);
@@ -539,7 +546,7 @@ void daJgm_c::HandlePlayerCollision()
 void daJgm_c::DieAndDropCoins()
 {
     Vector3 t = mPos;
-    SpawnCoins(t, 5, FX32_CONST(3), 0);
+    SpawnCoins(t, JGM_NUM_COINS, FX32_CONST(3), 0);
     PoofDust();
     KillAndTrackInDeathTable();
 }
@@ -568,7 +575,7 @@ void daJgm_c::UpdateFlight() {
     }
     int hd = Vec3_HorzDist(&mPos, target);
     short ha = Vec3_HorzAngle(&mPos, target);
-    ApproachLinear(mAngle.y, ha, 0x5e8);
+    ApproachLinear(mAngle.y, ha, 0x5e8); /* turn step per frame, angle units (about 8.3 degrees) */
     if (mTurnDir != 0)
         mPrevAngle.y = (short)(mAngle.y - TurnOffsetFromDist(hd));
     else
@@ -584,9 +591,9 @@ int daJgm_c::TurnOffsetFromDist(int dist)
         return 0;
     int q = FX_Div(FX32_CONST(4), FX32_CONST(200));
     long long m = (long long)q * dist;
-    m += 0x800;
+    m += FX32_CONST(0.5); /* rounds the >> 12 below */
     int r = (int)(m >> 12);
-    r = 0x8000 - r;
+    r = DEG(180) - r;
     return (short)r;
 }
 
@@ -606,8 +613,8 @@ void daJgm_c::UpdateHoverBob()
 {
     unsigned short v = mBobAngle;
     short s = FX_SinIdx(v >> 4);
-    long long prod = (long long)s * 0x27000;
-    mBobOffsetY = (int)((prod + 0x800) >> 12);
+    long long prod = (long long)s * FX32_CONST(39); /* bob amplitude */
+    mBobOffsetY = (int)((prod + FX32_CONST(0.5)) >> 12);
     mBobAngle = (short)(mBobAngle + DEG(9.84375));
 }
 
