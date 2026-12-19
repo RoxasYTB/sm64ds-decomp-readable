@@ -51,6 +51,16 @@ enum d_a_nknk_AssetId {
 #include "LevelRng.h"
 #include "sound_data.h"
 
+/* Indices into sNknkAnimFiles, named after their files. */
+#define ANIM_WALK_ST 0
+#define ANIM_WALK 1
+#define ANIM_WALK_ED 2
+#define ANIM_RUN 3
+#define ANIM_WAIT1 4
+#define ANIM_DIVE_ST 6
+#define ANIM_DIVE 7
+#define ANIM_DIVE_ED 8
+
 /* daNknk_c::mState for a Koopa with its shell (UpdateStateWithShell). */
 #define SHELL_STATE_WAIT_UNTIL_GROUNDED 0
 #define SHELL_STATE_WAIT 1
@@ -185,7 +195,7 @@ int daNknk_c::InitResources()
     mStateTimer = 0;
     mWalkState = WALK_STATE_START;
     mState = 1;
-    SetAnimByIndex(0);
+    SetAnimByIndex(ANIM_WALK_ST);
 
     mCliffState = 0;
     mInvincibleTimer = 0;
@@ -357,7 +367,7 @@ void daNknk_c::UpdateWait() {
     if (mAnimIndex == 2) {
         if (mAnmModel.Finished() == 0)
             return;
-        SetAnimByIndex(4);
+        SetAnimByIndex(ANIM_WAIT1);
         return;
     }
     if (mAnmModel.WillHitFrame((unsigned short)(mAnmModel.GetFrameCount() - 1)) != 0) {
@@ -366,7 +376,7 @@ void daNknk_c::UpdateWait() {
         TryStartRun();
         return;
     }
-    SetAnimByIndex(0);
+    SetAnimByIndex(ANIM_WALK_ST);
     if (mKoopaVariant == 1)
         mState = NOSHELL_STATE_WALK;
     else
@@ -417,7 +427,7 @@ void daNknk_c::UpdateRun() {
             if (ApproachLinear(mHorzSpeed, 0, 0x1000) == 0)
                 return;
             mState = SHELL_STATE_WAIT;
-            SetAnimByIndex(2);
+            SetAnimByIndex(ANIM_WALK_ED);
             return;
         }
         ApproachLinear(mPrevAngle.y, mAimAngle, 0x400);
@@ -433,7 +443,7 @@ void daNknk_c::UpdateRun() {
         if (ApproachLinear(mHorzSpeed, 0, 0x1000) == 0)
             return;
         mState = SHELL_STATE_WAIT;
-        SetAnimByIndex(2);
+        SetAnimByIndex(ANIM_WALK_ED);
         return;
     }
     ApproachLinear(mPrevAngle.y, (s16)(mAimAngle + 0x8000), 0x400);
@@ -456,7 +466,7 @@ void daNknk_c::UpdateShellSlide() {
             mTimer--;
             if (mTimer != 0)
                 return;
-            SetAnimByIndex(8);
+            SetAnimByIndex(ANIM_DIVE_ED);
             return;
         }
     }
@@ -466,7 +476,7 @@ void daNknk_c::UpdateShellSlide() {
     if (mAnmModel.Finished() == 0)
         return;
     mState = SHELL_STATE_WAIT;
-    SetAnimByIndex(2);
+    SetAnimByIndex(ANIM_WALK_ED);
 }
 
 void daNknk_c::WaitUntilGrounded() {
@@ -478,7 +488,7 @@ void daNknk_c::WaitUntilGrounded() {
     } else {
         mState = SHELL_STATE_WALK;
     }
-    SetAnimByIndex(0);
+    SetAnimByIndex(ANIM_WALK_ST);
     SpawnLandingDust();
 }
 
@@ -539,7 +549,7 @@ void daNknk_c::UpdateChaseShell() {
     mState = NOSHELL_STATE_DIVE;
     mHorzSpeed += mHorzSpeed / 5;
     mSpeed.y = dist / 30;
-    SetAnimByIndex(6);
+    SetAnimByIndex(ANIM_DIVE_ST);
     mTimer = 20;
 }
 
@@ -574,7 +584,7 @@ void daNknk_c::UpdateDive() {
             mTimer--;
             if (mTimer != 0)
                 return;
-            SetAnimByIndex(8);
+            SetAnimByIndex(ANIM_DIVE_ED);
             return;
         }
     }
@@ -585,11 +595,11 @@ void daNknk_c::UpdateDive() {
         return;
     if (mModelIndex != 0) {
         mState = NOSHELL_STATE_WALK;
-        SetAnimByIndex(0);
+        SetAnimByIndex(ANIM_WALK_ST);
         return;
     }
     mState = NOSHELL_STATE_CHASE_SHELL;
-    SetAnimByIndex(3);
+    SetAnimByIndex(ANIM_RUN);
 }
 
 void daNknk_c::UpdateWalkNoShell() {
@@ -597,7 +607,7 @@ void daNknk_c::UpdateWalkNoShell() {
     dActor_c *other;
 
     if (mAnmModel.Finished())
-        SetAnimByIndex(1);
+        SetAnimByIndex(ANIM_WALK);
 
     if (mTurning) {
         mTurning = (ApproachLinear(mPrevAngle.y, mTargetAngle, 0x200) ^ 1) != 0;
@@ -619,7 +629,7 @@ void daNknk_c::UpdateWalkNoShell() {
         mState = NOSHELL_STATE_DIVE;
         mHorzSpeed = 0x18000;
         mSpeed.y = dist / 30;
-        SetAnimByIndex(6);
+        SetAnimByIndex(ANIM_DIVE_ST);
         mTimer = 20;
         return;
     }
@@ -676,7 +686,7 @@ void daNknk_c::UpdateWalkStart() {
         return;
     mWalkState++;
     mTimer = (u16)(((unsigned int)RandomIntInternal(&gActorRng.value) >> 0x10) % 70 + 30);
-    SetAnimByIndex(1);
+    SetAnimByIndex(ANIM_WALK);
 }
 
 void daNknk_c::UpdateWalk() {
@@ -687,7 +697,7 @@ void daNknk_c::UpdateWalk() {
     if (mAnmModel.WillHitFrame((unsigned short)(mAnmModel.GetFrameCount() - 1)) == 0)
         return;
     mWalkState++;
-    SetAnimByIndex(2);
+    SetAnimByIndex(ANIM_WALK_ED);
 }
 
 void daNknk_c::UpdateWalkEnd() {
@@ -695,7 +705,7 @@ void daNknk_c::UpdateWalkEnd() {
     int done = mAnmModel.Finished();
     if (!done) return;
     mState = SHELL_STATE_WAIT;
-    SetAnimByIndex(4);
+    SetAnimByIndex(ANIM_WAIT1);
 }
 
 void daNknk_c::TryStartRun() {
@@ -712,7 +722,7 @@ void daNknk_c::TryStartRun() {
         mState = SHELL_STATE_WAIT;
     else
         mState = SHELL_STATE_RUN;
-    SetAnimByIndex(3);
+    SetAnimByIndex(ANIM_RUN);
 }
 
 void daNknk_c::SlideToStop(int a1) {
@@ -850,7 +860,7 @@ void daNknk_c::DropShell() {
     mKoopaVariant = 1;
     mState = NOSHELL_STATE_SHELL_LOST;
     mHorzSpeed = 0x14000;
-    SetAnimByIndex(7);
+    SetAnimByIndex(ANIM_DIVE);
     {
         Vector3 v;
         int z = mPos.z;

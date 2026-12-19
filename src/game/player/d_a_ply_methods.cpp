@@ -6642,11 +6642,11 @@ int daPly_c::TryLoadReturnedKeyModel() {
     extern u8 gPrevReturnState;
     if (gPrevReturnState == 1) {
         switch (gLastCourseSublevel) {
-        case 0x24: mKeyModelId = 0; break;
-        case 0x26: mKeyModelId = 1; break;
-        case 0x2d: mKeyModelId = 2; break;
-        case 0x2f: mKeyModelId = 3; break;
-        case 0x31: mKeyModelId = 4; break;
+        case SUBLEVEL_KOOPA1_BOSS: mKeyModelId = 0; break;
+        case SUBLEVEL_KOOPA2_BOSS: mKeyModelId = 1; break;
+        case SUBLEVEL_EX_MARIO: mKeyModelId = 2; break;
+        case SUBLEVEL_EX_LUIGI: mKeyModelId = 3; break;
+        case SUBLEVEL_EX_WARIO: mKeyModelId = 4; break;
         }
 
         if (mKeyModelId >= 0) {
@@ -7374,7 +7374,7 @@ int daPly_c::UpdateStarExit() {
             sub = mNoCtrlKind;
             if (sub == 0) {
                 if (gCurrentSublevel == SUBLEVEL_METAL_SWITCH) {
-                    gReturnSublevel = 4;
+                    gReturnSublevel = SUBLEVEL_CASTLE_B1;
                     gReturnEntranceId = 7;
                 }
                 ExitLevel();
@@ -7382,23 +7382,23 @@ int daPly_c::UpdateStarExit() {
             } else if (sub == 3) {
                 switch (gCurrentSublevel) {
                 case SUBLEVEL_KOOPA1_BOSS:
-                    gReturnSublevel = 2;
+                    gReturnSublevel = SUBLEVEL_CASTLE_1F;
                     gReturnEntranceId = 0xa;
                     break;
                 case SUBLEVEL_KOOPA2_BOSS:
-                    gReturnSublevel = 4;
+                    gReturnSublevel = SUBLEVEL_CASTLE_B1;
                     gReturnEntranceId = 9;
                     break;
                 case SUBLEVEL_EX_MARIO:
-                    gReturnSublevel = 0x32;
+                    gReturnSublevel = SUBLEVEL_PLAYROOM;
                     gReturnEntranceId = 3;
                     break;
                 case SUBLEVEL_EX_LUIGI:
-                    gReturnSublevel = 3;
+                    gReturnSublevel = SUBLEVEL_MAIN_GARDEN;
                     gReturnEntranceId = 0;
                     break;
                 case SUBLEVEL_EX_WARIO:
-                    gReturnSublevel = 5;
+                    gReturnSublevel = SUBLEVEL_CASTLE_2F;
                     gReturnEntranceId = 0xb;
                     break;
                 }
@@ -8150,7 +8150,7 @@ int daPly_c::TryEnterEndingFromZoom() {
         ang = mHeadRot[2];
         angle = GetAngleToCamera(mPlayerNo);
         if (ang <= 0x1c00 && angle >= -0x1000 && angle <= 0x1000) {
-            LoadLevel(0x1f, 0, 1, 0, 0xe);
+            LoadLevel(SUBLEVEL_HABATAKE, 0, 1, 0, 0xe);
             dScene_c::SetAndStopColorFader();
             gSceneColorFader.color = 0x7fff;
             Sound_PlayBank2_2D(NCS_SE_SYS_DECIDE);
@@ -20388,7 +20388,7 @@ s32 daPly_c::InitResources() {
     rc.SetObjAndPos(pos, this);
     rc.StartDetectingWater();
     if (gCurrentSublevel == SUBLEVEL_PEACH_SLIDER) {
-        gReturnSublevel = 2;
+        gReturnSublevel = SUBLEVEL_CASTLE_1F;
         gReturnEntranceId = 0xe;
     }
     if (StartWithFarCamera() != 0) mUseFarCamera = 1;

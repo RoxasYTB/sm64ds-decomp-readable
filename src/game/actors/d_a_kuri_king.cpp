@@ -79,6 +79,21 @@ enum daKuriKing_c_AssetId {
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
+/* Indices into sKuriKingAnims, the clips PlayAnim and IsAnimPlaying take. */
+#define ANIM_ANGER 0
+#define ANIM_DAMAGE_B 1
+#define ANIM_DAMAGE_F 2
+#define ANIM_DOWN_START 3
+#define ANIM_DOWN 4
+#define ANIM_SEARCH_WAIT 5
+#define ANIM_TURN 6
+#define ANIM_WAIT 7
+#define ANIM_WALK 8
+#define ANIM_WALK_END 9
+#define ANIM_WALK_START 10
+#define ANIM_SPAWN 11
+#define ANIM_WAIT_ONCE 12
+
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_OFF_SCREEN 0x8
 #define MFLAG_YOSHI_MOUTH_B 0x40000
@@ -382,7 +397,7 @@ void daKuriKing_c::UpdateDefeat() {
     player = this->mTalkPlayer;
 
     if (this->mAnmModel.Finished() != 0) {
-        PlayAnim(4);
+        PlayAnim(ANIM_DOWN);
     }
 
     switch (this->mSubState) {
@@ -503,7 +518,7 @@ void daKuriKing_c::EnterDefeat() {
     this->mTextureSequence.currFrame = 0x2000;
     this->mMaterialChanger.currFrame = sMaterialFrames[1] << 0xc;
     this->mSubState = 0;
-    PlayAnim(3);
+    PlayAnim(ANIM_DOWN_START);
     this->mScaleSteps = 3;
 }
 
@@ -514,13 +529,13 @@ void daKuriKing_c::UpdateScaleChange() {
     int b;
     switch (this->mSubState) {
     case 0:
-        if (IsAnimPlaying(6) != 0) {
+        if (IsAnimPlaying(ANIM_TURN) != 0) {
             unsigned char* p;
             b = FinishTurnAround();
             if (b == 0) return;
             p = (unsigned char*)(((int)&this->mSubState));
             *p = *p + 1;
-            PlayAnim(0);
+            PlayAnim(ANIM_ANGER);
             PlayBank3SoundAtPosition(NCS_SE_SCT_KRK_BIG, &this->mCamSpacePos);
             return;
         }
@@ -528,7 +543,7 @@ void daKuriKing_c::UpdateScaleChange() {
             unsigned char* p = (unsigned char*)(((int)&this->mSubState));
             *p = *p + 1;
         }
-        PlayAnim(0);
+        PlayAnim(ANIM_ANGER);
         PlayBank3SoundAtPosition(NCS_SE_SCT_KRK_BIG, &this->mCamSpacePos);
         return;
     case 1:
@@ -575,8 +590,8 @@ void daKuriKing_c::UpdateKnockback() {
             if (player->StartTalk(*this, 1) == 0)
                 return;
             Message::PrepareTalk();
-            if (IsAnimPlaying(1) != 0 || IsAnimPlaying(2) != 0) {
-                PlayAnim(0xc);
+            if (IsAnimPlaying(ANIM_DAMAGE_B) != 0 || IsAnimPlaying(ANIM_DAMAGE_F) != 0) {
+                PlayAnim(ANIM_WAIT_ONCE);
                 return;
             }
             ChangeState(7);
@@ -600,16 +615,16 @@ void daKuriKing_c::EnterKnockback() {
 }
 
 void daKuriKing_c::UpdateSummonGoombas() {
-    if (IsAnimPlaying(6) != 0) {
+    if (IsAnimPlaying(ANIM_TURN) != 0) {
         if (FinishTurnAround() == 0)
             return;
-        PlayAnim(0xb);
+        PlayAnim(ANIM_SPAWN);
         return;
     }
-    if (IsAnimPlaying(0xb) == 0) {
+    if (IsAnimPlaying(ANIM_SPAWN) == 0) {
         if (StopWalking() == 0)
             return;
-        PlayAnim(0xb);
+        PlayAnim(ANIM_SPAWN);
         return;
     }
 
@@ -666,10 +681,10 @@ void daKuriKing_c::EnterSummonGoombas() {
 }
 
 void daKuriKing_c::UpdatePlayerBehind() {
-    if (IsAnimPlaying(5) == 0) {
+    if (IsAnimPlaying(ANIM_SEARCH_WAIT) == 0) {
         if (StopWalking() == 0)
             return;
-        PlayAnim(5);
+        PlayAnim(ANIM_SEARCH_WAIT);
         return;
     }
   if (this->DistToCPlayer() >= 0x4b0000) {
@@ -691,10 +706,10 @@ void daKuriKing_c::UpdateWalk() {
         ChangeState(2);
         return;
     }
-    if (IsAnimPlaying(0xa) != 0) {
+    if (IsAnimPlaying(ANIM_WALK_START) != 0) {
         if (this->mAnmModel.Finished() == 0)
             return;
-        PlayAnim(8);
+        PlayAnim(ANIM_WALK);
         return;
     }
     ApproachAngle(&this->mWalkSpeed, this->mMaxWalkSpeed, 0xa, 0x20, 1);
@@ -707,7 +722,7 @@ void daKuriKing_c::UpdateWalk() {
 }
 
 void daKuriKing_c::EnterWalk() {
-    PlayAnim(0xa);
+    PlayAnim(ANIM_WALK_START);
     UpdateMaxWalkSpeed();
 }
 
@@ -864,17 +879,17 @@ int daKuriKing_c::StepScaleTransition() {
 }
 
 int daKuriKing_c::StopWalking() {
-    if (IsAnimPlaying(8) != 0) {
+    if (IsAnimPlaying(ANIM_WALK) != 0) {
         if (ApproachAngle(&this->mWalkSpeed, 0, 0x1e, 0x20, 1) == 0) {
             if ((unsigned short)(this->mAnmModel.currFrame >> 12) == 0) {
-                PlayAnim(9);
+                PlayAnim(ANIM_WALK_END);
             }
         } else {
             WalkAlongRing();
         }
-    } else if (IsAnimPlaying(0xa) != 0) {
-        PlayAnim(9);
-    } else if (IsAnimPlaying(9) != 0) {
+    } else if (IsAnimPlaying(ANIM_WALK_START) != 0) {
+        PlayAnim(ANIM_WALK_END);
+    } else if (IsAnimPlaying(ANIM_WALK_END) != 0) {
         if (this->mAnmModel.Finished() != 0)
             return 1;
     } else {
@@ -887,7 +902,7 @@ int daKuriKing_c::StopWalking() {
  * a turn and return 1. Otherwise return 0.
  */
 int daKuriKing_c::FinishTurnAround() {
-    if (IsAnimPlaying(6)) {
+    if (IsAnimPlaying(ANIM_TURN)) {
         if (this->mAnmModel.Finished()) {
             this->mAngle.y += 0x8000;
             return 1;
@@ -900,7 +915,7 @@ void daKuriKing_c::TurnIfPlayerBehind() {
     int ang = (short)(this->mWalkAngle + this->mDirection * 0x4500);
     if (AngleDiff(ang, this->HorzAngleToCPlayer()) <= 0x4000)
         return;
-    PlayAnim(6);
+    PlayAnim(ANIM_TURN);
     this->mDirection *= -1;
 }
 
@@ -1131,7 +1146,7 @@ void daKuriKing_c::HandleCylinderHits() {
                         dir = 1;
                         if (AngleDiff(ang, this->mAngle.y) > 0x4000)
                             dir = -1;
-                        PlayAnim(7);
+                        PlayAnim(ANIM_WAIT);
                         ChangeState(8);
                         SpawnHitParticles(pl, cur, 0);
                         PlayBank3SoundAtPosition(NCS_SE_SCT_KRK_MESSAGE, &this->mCamSpacePos);
@@ -1186,7 +1201,7 @@ void daKuriKing_c::HandleCylinderHits() {
             PlayAnim(dir2);
             dir2 = -1;
         } else {
-            PlayAnim(2);
+            PlayAnim(ANIM_DAMAGE_F);
         }
     }
     this->mWalkSpeed = dir2 * (this->mDirection * -0x190);
@@ -1356,9 +1371,9 @@ void daKuriKing_c::UpdateModelMatrix() {
 }
 
 void daKuriKing_c::UpdateAnimation() {
-    if (IsAnimPlaying(8)) {
+    if (IsAnimPlaying(ANIM_WALK)) {
         mAnmModel.speed = CalcWalkAnimSpeed();
-    } else if (IsAnimPlaying(0xb)) {
+    } else if (IsAnimPlaying(ANIM_SPAWN)) {
         if ((((unsigned int)mAnmModel.currFrame << 4) >> 0x10) == 8) {
             PlayBank3SoundAtPosition(NCS_SE_SCT_KRK_GENERATE, &mCamSpacePos);
         }
