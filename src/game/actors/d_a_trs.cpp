@@ -339,8 +339,8 @@ void PlayBank3SoundAtPosition(unsigned int a, const Vector3 *p);
 #define TRS_RELOCATE_Z_HALF 1300
 #define TRS_SHOW_MESSAGE_LAST 2       /* ShowMessage's last argument in the Boo talks; ordinary NPC talks pass 0 */
 #define TRS_KEY_SPAWN_KIND 3          /* param1 (d_a_obj_key kind) of the key the Big Boo drops */
-#define TRS_TRAP_GROUP_MASK 3         /* bits 8..9 of the stairs trap's param1: only group 0 is armed by a Big Boo's defeat */
-#define TRS_TRAP_GROUP_SHIFT 8
+#define TRS_TRAP_STEP_MASK 3          /* bits 8..9 of a stairs trap's param1 are its step index: a Big Boo's defeat triggers step 0 */
+#define TRS_TRAP_STEP_SHIFT 8
 #define TRS_DEATH_MODE_STAR 0         /* mDeathMode: what the defeat does (AwardStar) */
 #define TRS_DEATH_MODE_STAR_AND_TRAP 1 /* AwardStarAndArmTrap */
 #define TRS_DEATH_MODE_VENEER 2       /* AwardStarVeneer */
@@ -1666,7 +1666,7 @@ void daTrs_c::UpdateBigBooDefeated() {
                 trap = dActor_c::FindWithActorID(TRS_ID_KAIDAN, trap);
                 if (trap == 0)
                     break;
-                if ((trap->param1 >> TRS_TRAP_GROUP_SHIFT & TRS_TRAP_GROUP_MASK) == 0) {
+                if ((trap->param1 >> TRS_TRAP_STEP_SHIFT & TRS_TRAP_STEP_MASK) == 0) {
                     ((daTrsTrap_c *)trap)->mTriggered = 1;
                     break;
                 }
