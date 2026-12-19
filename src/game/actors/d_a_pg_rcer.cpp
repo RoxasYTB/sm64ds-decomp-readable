@@ -457,7 +457,7 @@ int daPgRcer_c::StateRace() {
         if (mPlayerCheckpoints > 1) {
             int val = GetTargetSpeed(mPlayerCheckpoints - mPenguinCheckpoints);
             if (mPlayerCheated != 0 || mPlayerFinished != 0) {
-                val = FX32_CONST(404);
+                val = FX32_CONST(101);
             }
             ApproachLinear(mHorzSpeed, val, FX32_CONST(0.5));
         }

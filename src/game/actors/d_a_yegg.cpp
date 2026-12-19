@@ -553,11 +553,11 @@ void daYegg_c::EnterSeek() {
     mHorzSpeed = FX32_CONST(100);
     if (!IsEvenParamVariant()) {
         mVertAccel = 0;
-        r5 = (dActor_c *)FindTarget(0, FX32_CONST(500));
+        r5 = (dActor_c *)FindTarget(0, 0x7d0000); /* search radius, 500 units in fx32 */
         mWithMeshClsn.SetRadius(FX32_CONST(42));
     } else {
         mVertAccel = -FX32_CONST(10);
-        r5 = (dActor_c *)FindTarget(0, FX32_CONST(1000));
+        r5 = (dActor_c *)FindTarget(0, 0xfa0000); /* search radius, 1000 units in fx32 */
     }
     if (r5) {
         mAngle.y = Vec3_HorzAngle(&mPos, &r5->mPos);

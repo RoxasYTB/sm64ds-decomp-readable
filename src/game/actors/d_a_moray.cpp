@@ -174,7 +174,7 @@ void daMoray_c::UpdateHitCylinders() {
         vb.y = -FX32_CONST(296);
         vb.z = FX32_CONST(124);
         va.x = FX32_CONST(5600);
-        va.y = -FX32_CONST(4368);
+        va.y = -FX32_CONST(4464);
         va.z = FX32_CONST(1630);
         Matrix4x3_FromRotationY(&gScratchMtx, this->mAngle.y);
         MTX_MultVec43(&vb, &gScratchMtx, &out);

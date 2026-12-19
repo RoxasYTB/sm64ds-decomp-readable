@@ -1435,7 +1435,7 @@ void daTrs_c::UpdateKeyBooChase() {
     u8 st = this->mHitPoints;
     if (st == TRS_KEY_BOO_FULL_HP) {
         a = 0x180;
-        b = FX32_CONST(0.6);
+        b = 0x999;
     } else if (st == TRS_KEY_BOO_HALF_HP) {
         a = 0x240;
         b = FX32_CONST(1.0);
@@ -1717,7 +1717,7 @@ void daTrs_c::UpdateBigBooChase() {
     mode = this->mHitPoints;
     if (mode == TRS_KEY_BOO_FULL_HP) {
         a2 = 0x180;
-        a3 = FX32_CONST(0.6);
+        a3 = 0x999;
     } else if (mode == TRS_KEY_BOO_HALF_HP) {
         a2 = 0x240;
         a3 = FX32_CONST(1.0);
@@ -2102,7 +2102,7 @@ void daTrs_c::UpdateEmerge() {
         this->mState = BOO_STATE_CHASE;
     } else {
         this->mSpeed.y = 0;
-        this->mHorzSpeed = FX32_CONST(7.8); /* emerging Boo rises at this speed */
+        this->mHorzSpeed = 0x7ccc; /* forward speed of an emerging Boo, about 7.8 */
         Oscillate(0);
     }
     HandleAttackStatus();

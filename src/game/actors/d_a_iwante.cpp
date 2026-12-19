@@ -714,7 +714,7 @@ int daIwante_c::FollowPhase() {
             return 3;
         }
     }
-    if ((unsigned char)(m - PATTERN_4) <= PATTERN_9 - PATTERN_4
+    if ((unsigned char)(m + 0xfc) <= 5 /* m is PATTERN_4 .. PATTERN_9 */
         && mState == &sHandWaitingState) {
         if (m == PATTERN_4) {
             SetState(&sHandPattern4State);

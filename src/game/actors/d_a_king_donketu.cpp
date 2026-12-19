@@ -1477,7 +1477,7 @@ int daKing_Donketu_c::UpdateIntroTalkEnd() {
     la.z = la.z - FX32_CONST(672);
     ps.x = ps.x - FX32_CONST(768);
     ps.y = ps.y + FX32_CONST(32);
-    ps.z = ps.z - FX32_CONST(1485);
+    ps.z = ps.z - FX32_CONST(1484);
 
     cam->SetLookAt(la);
     cam->SetPos(ps);
@@ -1540,7 +1540,7 @@ int daKing_Donketu_c::UpdateIntroTalk() {
     la.z = la.z - FX32_CONST(672);
     ps.x = ps.x - FX32_CONST(768);
     ps.y = ps.y + FX32_CONST(32);
-    ps.z = ps.z - FX32_CONST(1485);
+    ps.z = ps.z - FX32_CONST(1484);
 
     cam->SetLookAt(la);
     cam->SetPos(ps);

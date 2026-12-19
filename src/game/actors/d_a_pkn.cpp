@@ -196,7 +196,7 @@ int daPkn_c::InitResources()
         int cosv = FX_CosIdx(ang);
         int sinv = FX_SinIdx(ang);
         int z = cosv * 0xe0 + z0;
-        int y = y0 + 0x37800;
+        int y = y0 + FX32_CONST(55.5);
         int x = sinv * 0xe0 + mPos.x;
         mBubblePos.x = x;
         mBubblePos.y = y;
@@ -567,11 +567,11 @@ void daPkn_c::StateRegrow()
     v = mScale.x;
     if (mStateTimer == 0)
         v = 0x4cc;
-    if (v < 0x1000) {
+    if (v < FX32_CONST(1)) {
         v += 0x52;
     } else {
         mState = STATE_WAIT;
-        v = 0x1000;
+        v = FX32_CONST(1);
     }
     mScale.x = v;
     mScale.y = v;
@@ -737,7 +737,7 @@ void daPkn_c::UpdatePose()
     /* Still a hand-indexed FX_SinIdx: through the inline the table base loads
        before mHeadClsnOffset.y and ang.x, and no spelling tried (local, index
        local, y read first, split subtraction) gets the ROM's order back. */
-    mHeadClsnOffset.y -= FX_SinCosTable_[((u16)ang.x >> 4) << 1] * 0x14 + 0x32000;
+    mHeadClsnOffset.y -= FX_SinCosTable_[((u16)ang.x >> 4) << 1] * 0x14 + FX32_CONST(50);
     mHeadClsnOffset.z += FX32_CONST(50);
 
     bubblePos = mPos;

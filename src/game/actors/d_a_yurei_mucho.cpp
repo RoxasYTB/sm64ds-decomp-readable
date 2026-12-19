@@ -35,6 +35,8 @@
 #include "sound_data.h"
 #include "enemy_death_ids.h"
 
+#define YUREI_MUCHO_SHADOW_ALPHA 15
+
 
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_YOSHI_MOUTH_B 0x40000
@@ -188,8 +190,8 @@ int daYurei_Mucho_c::Behavior()
         /* The shift must be LOGICAL so the angle wraps -- writing it on the
            signed s16 would read the wrong table entry for negative angles. */
         sine = FX_SinIdx((unsigned short)(short)ang >> 4);
-        result = FX_MUL(sine, 0x46000);
-        ApproachLinear(mPos.y, mHomePos.y + (result + 0xb4000), FX32_CONST(3));
+        result = FX_MUL(sine, FX32_CONST(70));
+        ApproachLinear(mPos.y, mHomePos.y + (result + FX32_CONST(180)), FX32_CONST(3));
     }
     UpdatePosWithOnlySpeed(&mdCcAc_c);
     UpdateWMClsn(mWithMeshClsn, 0);
@@ -275,7 +277,7 @@ void daYurei_Mucho_c::UpdateModelTransform() {
 
     mShadowMat = gScratchMtx;
 
-    DropShadowRadHeight(mShadowModel, mShadowMat, FX32_CONST(100), FX32_CONST(600), 0xf);
+    DropShadowRadHeight(mShadowModel, mShadowMat, FX32_CONST(100), FX32_CONST(600), YUREI_MUCHO_SHADOW_ALPHA);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -478,7 +480,7 @@ int daYurei_Mucho_c::EnterBumped() {
 /* -------------------------------------------------------------------------- */
 int daYurei_Mucho_c::UpdateBumped() {
     ApproachAngle(&mAngle.x, -DEG(90), 0xa, DEG(2.8125), DEG(1.40625));
-    ApproachLinear(mAngle.x, -0x4000, 0x200);
+    ApproachLinear(mAngle.x, -DEG(90), DEG(2.8125));
     if (mStateTimer == 0)
         KillWithCoins();
     return 1;
@@ -527,7 +529,7 @@ void daYurei_Mucho_c::HandleCollision() {
         return;
     }
     if (flags & DCC_MEGA_CHARACTER) {
-        v.x = -0x2000;
+        v.x = -FX32_CONST(2);
         v.y = 0;
         v.z = 0;
         KillByInvincibleChar(v, *p, 0);
