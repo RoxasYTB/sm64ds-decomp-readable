@@ -43,6 +43,7 @@ enum daObjPushblock_c_AssetId {
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
+#define OBJ_PUSHBLOCK_MEGA_KILL_ANGLE 0x1800 /* angle argument of UpdateKillByMegaChar */
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjPushblock_c_ActorId {
     ACTOR_SECRET_COIN = 329,
@@ -132,7 +133,7 @@ int daObjPushblock_c::Behavior() {
     Vector3 pos;
     dActor_c *q;
 
-    if (UpdateKillByMegaChar(0x1800, 0, 0, FX32_CONST(150)) != 0) {
+    if (UpdateKillByMegaChar(OBJ_PUSHBLOCK_MEGA_KILL_ANGLE, 0, 0, FX32_CONST(150)) != 0) {
         return 1;
     }
 

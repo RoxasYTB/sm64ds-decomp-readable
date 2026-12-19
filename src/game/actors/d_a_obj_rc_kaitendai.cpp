@@ -25,6 +25,7 @@ enum d_a_obj_rc_kaitendai_AssetId { ASSET_RC_KAITEN_BMD = 0x06a7, ASSET_RC_KAITE
 
 #include "ResourceDescriptor.h"
 
+#define OBJ_RC_KAITENDAI_VARIANT_MASK 0xff /* param1's low byte picks the spin step; 1 selects the reverse one */
 /* The spinning disc's floor and wall pair. */
 extern CLPS_Block sObjRcKaitendaiClps;
 
@@ -41,7 +42,7 @@ daObjRc_Kaitendai_c *daObjRc_Kaitendai_c_classInit() {
 
 s32 daObjRc_Kaitendai_c::InitResources() {
     s16 angle = sRcKaitendaiSpinStep[0];
-    if ((param1 & 0xff) == 1)
+    if ((param1 & OBJ_RC_KAITENDAI_VARIANT_MASK) == 1)
         angle = sRcKaitendaiReverseSpinStep[0];
     return InitResourcesFrom(&sRcKaitendaiResources, angle);
 }

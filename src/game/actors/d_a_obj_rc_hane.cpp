@@ -65,6 +65,10 @@ enum d_a_obj_rc_hane_AssetId { ASSET_RC_HANE_BMD = 0x06a6 };
 /* Positions are shifted right by this to build a model or shadow matrix translation. */
 #define OBJ_RC_HANE_POS_SHIFT 3
 
+#define OBJ_RC_HANE_MIRROR_PITCH 0x2400 /* mirrored wing's extra pitch (about 50 degrees) */
+#define OBJ_RC_HANE_YAW_SWING 0x2000 /* yaw amplitude of the flap (fx32 multiplier, 2.0) */
+#define OBJ_RC_HANE_PITCH_SWING 0x800 /* pitch amplitude of the flap (fx32 multiplier, 0.5) */
+#define OBJ_RC_HANE_SOUND_FRAMES 64 /* the sounding wing plays its sound and restarts the cycle every this many frames */
 /* Externs: the union of the legacy files', kept at their legacy spelling.
  *
  * gRcHaneModelFile is a real ModelFile in ov036 carrying no coined
@@ -103,7 +107,7 @@ s32 daObjRc_Hane_c::InitResources() {
     mReverseMotion = param1 & 1;
     mPlaySound = (param1 >> 8) & 1;
     if (mReverseMotion != 0) {
-        mAngle.x += 0x2400;
+        mAngle.x += OBJ_RC_HANE_MIRROR_PITCH;
         mAngle.y += DEG(180);
         mAngle.z += DEG(180);
     }
@@ -128,11 +132,11 @@ s32 daObjRc_Hane_c::Behavior() {
        wing sweeps the other way, but still pitches up on the same beat. */
     s16 a = mFrame << 10;
     if (mReverseMotion == 0) {
-        mAngle.y = mBaseAngleY + FX_MUL(FX_SinIdx((u16)a >> 4), 0x2000);
-        mAngle.x = mBaseAngleX + FX_MUL(FX_CosIdx((u16)a >> 4), 0x800);
+        mAngle.y = mBaseAngleY + FX_MUL(FX_SinIdx((u16)a >> 4), OBJ_RC_HANE_YAW_SWING);
+        mAngle.x = mBaseAngleX + FX_MUL(FX_CosIdx((u16)a >> 4), OBJ_RC_HANE_PITCH_SWING);
     } else {
-        mAngle.y = mBaseAngleY - FX_MUL(FX_SinIdx((u16)a >> 4), 0x2000);
-        mAngle.x = mBaseAngleX + FX_MUL(FX_CosIdx((u16)a >> 4), 0x800);
+        mAngle.y = mBaseAngleY - FX_MUL(FX_SinIdx((u16)a >> 4), OBJ_RC_HANE_YAW_SWING);
+        mAngle.x = mBaseAngleX + FX_MUL(FX_CosIdx((u16)a >> 4), OBJ_RC_HANE_PITCH_SWING);
     }
 
     mFrame++;
@@ -141,7 +145,7 @@ s32 daObjRc_Hane_c::Behavior() {
        runs the full 16 bits and wraps on its own -- the table only ever sees
        the low bits either way. */
     if (mPlaySound != 0) {
-        if (mFrame == 64) {
+        if (mFrame == OBJ_RC_HANE_SOUND_FRAMES) {
             Sound::PlayBank3(NCS_SE_SCT_SHIP_ROW, mCamSpacePos);
             mFrame = 0;
         }

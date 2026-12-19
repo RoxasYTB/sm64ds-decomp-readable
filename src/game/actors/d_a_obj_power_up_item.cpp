@@ -84,6 +84,15 @@ enum {
  * otherwise it returns 0. */
 #define FLOWER_PARAM_PERSISTENT 0xffff
 
+#define FLOWER_SCALE 0xfa0 /* resting scale on each axis (fx32, about 0.98) */
+#define FLOWER_WOBBLE_AMPLITUDE 0x332 /* the opening wobble swings the scale by this (fx32, about 0.2) times the fraction of the timer left */
+#define FLOWER_WOBBLE_CENTER 0xffa /* around this (fx32, about 1.0) */
+#define FLOWER_WOBBLE_ANGLE_STEP 0x2000 /* mWobbleAngle advance per frame while opening */
+#define FLOWER_SETTLE_STEP 0x199 /* ApproachLinear step (fx32, about 0.1) of mScale.y back to rest */
+#define FLOWER_SPIN_BASE 0x250 /* angle per frame the launched flower spins at when falling slowly */
+#define FLOWER_LAUNCH_DROP_LIMIT FX32_CONST(100) /* a launched flower more than this above the ground below a body of water is removed */
+#define FLOWER_GRAVITY -0x668 /* mVertAccel (fx32) */
+#define FLOWER_BLINK_FRAMES 45 /* mLifeTimer below this: the flower blinks */
 /* Actor IDs from symbols/actor_debug_names.tsv. */
 enum {
     ACTOR_PLAYER = 0xbf,
@@ -164,21 +173,21 @@ void daObjPowerUpItem_c::StateOpening()
         unsigned short hw = mWobbleAngle;
         signed short odd = FX_CosIdx(hw >> 4);
         int t1 = FX_MUL(odd, fdivResult);
-        int u1 = FX_MUL(t1, 0x332);
-        int v1 = u1 + 0xffa;
-        int w1 = FX_MUL(v1, 0xfa0);
+        int u1 = FX_MUL(t1, FLOWER_WOBBLE_AMPLITUDE);
+        int v1 = u1 + FLOWER_WOBBLE_CENTER;
+        int w1 = FX_MUL(v1, FLOWER_SCALE);
         mScale.y = w1;
         signed short even = FX_SinIdx(hw >> 4);
         int t2 = FX_MUL(even, fdivResult);
-        int u2 = FX_MUL(t2, 0x332);
-        int v2 = u2 + 0xffa;
-        int w2 = FX_MUL(v2, 0xfa0);
+        int u2 = FX_MUL(t2, FLOWER_WOBBLE_AMPLITUDE);
+        int v2 = u2 + FLOWER_WOBBLE_CENTER;
+        int w2 = FX_MUL(v2, FLOWER_SCALE);
         mScale.x = w2;
         // materialized base for halfword at offset >= 0x100
-        short* p = (short*)(((int)this + 0x3c8));
-        *p = *p + 0x2000;
+        short* p = (short*)(((int)this + 0x3c8)); /* mWobbleAngle */
+        *p = *p + FLOWER_WOBBLE_ANGLE_STEP;
     } else {
-        int ret = ApproachLinear(mScale.y, 0xfa0, 0x199);
+        int ret = ApproachLinear(mScale.y, FLOWER_SCALE, FLOWER_SETTLE_STEP);
         if (ret) {
             SetState(FLOWER_STATE_RESTING);
         }
@@ -228,7 +237,7 @@ void daObjPowerUpItem_c::StateLaunched()
     mag = (a < 0) ? -a : a;
     y = FX_MUL(mag, FX32_CONST(288));
     X = (s16)(y / 0x1000);
-    delta = 0x250;
+    delta = FLOWER_SPIN_BASE;
     if (X > 0)
         delta += X;
     if (a > 0)
@@ -253,7 +262,7 @@ void daObjPowerUpItem_c::StateLaunched()
             diff = mPos.y - gy;
             if (diff < 0)
                 diff = -diff;
-            if (diff > 0x64000) {
+            if (diff > FLOWER_LAUNCH_DROP_LIMIT) {
                 SmallPoofDust();
                 MarkForDestruction();
                 return;
@@ -280,7 +289,7 @@ void daObjPowerUpItem_c::BeginLaunched()
 {
     PlayBank3SoundAtPosition(NCS_SE_FLOWER_LAND, &mCamSpacePos);
     mEffectHandle = 0;
-    mVertAccel = 0xfffff998;
+    mVertAccel = FLOWER_GRAVITY;
     mTerminalVelocity = -FX32_CONST(15);
     mSpeed.y = FX32_CONST(13);
 }
@@ -413,7 +422,7 @@ int daObjPowerUpItem_c::Render()
         return 1;
     /* blinks while mLifeTimer is below 0x2d */
     unsigned char st = mLifeTimer;
-    if (st < 45 && (st & 1))
+    if (st < FLOWER_BLINK_FRAMES && (st & 1))
         return 1;
     switch (mState) {
     case FLOWER_STATE_LAUNCHED:
@@ -433,9 +442,9 @@ int daObjPowerUpItem_c::Behavior()
 {
     if (IsInYoshiMouth(this))
         return 1;
-    mScale.x = 0xfa0;
-    mScale.y = 0xfa0;
-    mScale.z = 0xfa0;
+    mScale.x = FLOWER_SCALE;
+    mScale.y = FLOWER_SCALE;
+    mScale.z = FLOWER_SCALE;
     UpdateState();
     CheckPickup();
     UpdateMatrices();
@@ -462,13 +471,13 @@ int daObjPowerUpItem_c::InitResources()
     if (mShadowModel.InitCylinder() == 0)
         return 0;
 
-    mVertAccel = -0x668;
+    mVertAccel = FLOWER_GRAVITY;
     mTerminalVelocity = -FX32_CONST(15);
     UpdateMatrices();
 
-    mScale.x = 0xfa0;
-    mScale.y = 0xfa0;
-    mScale.z = 0xfa0;
+    mScale.x = FLOWER_SCALE;
+    mScale.y = FLOWER_SCALE;
+    mScale.z = FLOWER_SCALE;
 
     mdCcAc_c.Init(this, FX32_CONST(50), FX32_CONST(100), DCC_CHAR_MOVEMENT | DCC_PLAYER_INTERACT, DCC_YOSHI_TONGUE);
     mWithMeshClsn.Init(this, FX32_CONST(60), FX32_CONST(60), 0, 0);
