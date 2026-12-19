@@ -42,6 +42,25 @@
 #include "owner_language_ids.h"
 
 /* Files loaded by id: the ov000 file table and the archives name them. */
+#define MINIGM_NUM_GAMES        36
+#define MINIGM_NUM_GROUPS       4
+#define MINIGM_GAMES_PER_GROUP  9
+#define MINIGM_ALL_UNLOCKED_FLAG 0x80000000 /* gSaveBlock.mg.unlocked: set once every game has been unlocked */
+#define MINIGM_BG_PLTT_BYTES    0x200
+#define MINIGM_OBJ_PLTT_BYTES   0x100
+#define MINIGM_BG0_CHAR_BYTES   0x8000
+#define MINIGM_SCREEN_FILL      0x1f
+#define MINIGM_SCREEN_FILL_BYTES 0x1000
+#define MINIGM_MUSIC_FADE_FRAMES 30
+#define MINIGM_SCROLL_DELAY     30
+#define MINIGM_PAGE_TURN_FRAMES 18
+#define MINIGM_EXIT_FRAMES      28
+#define MINIGM_BLINK_PERIOD     0x40
+#define MINIGM_BLINK_HALF       0x20
+#define MINIGM_TIME_BASE        60u /* record times split into 60-unit minutes/seconds */
+#define MINIGM_CAPTION_X        128
+#define MINIGM_CAPTION_Y        164
+
 #define ASSET_D_2D_MG_BG_MENU1_NCG_BIN     0x004e
 #define ASSET_D_2D_MG_BG_MENU2_NCG_BIN     0x0053
 #define ASSET_D_2D_MG_BG_MENU_1_NCL_BIN    0x0058
@@ -272,20 +291,20 @@ s32 dScMiniGm_c::InitResources()
     Sound::LoadGroupAndSetBank(0x27, 5);
     Disable3dEngines();
 
-    if (!(gSaveBlock.mg.unlocked & 0x80000000)) {
+    if (!(gSaveBlock.mg.unlocked & MINIGM_ALL_UNLOCKED_FLAG)) {
         tbl = sMiniGmRows;
-        for (i = 0; i < 36; i++) {
+        for (i = 0; i < MINIGM_NUM_GAMES; i++) {
             for (j = 0; j < 5; j++) {
                 SetRecord(i, j, tbl->recordDefaults.v[j]);
             }
             tbl++;
         }
-        gSaveBlock.mg.unlocked |= 0x80000000;
+        gSaveBlock.mg.unlocked |= MINIGM_ALL_UNLOCKED_FLAG;
         gMgSaveDirty = 1;
     }
 
     tbl2 = sMiniGmRows;
-    for (i2 = 0; i2 < 36; i2++) {
+    for (i2 = 0; i2 < MINIGM_NUM_GAMES; i2++) {
         flag = 0;
         if (tbl2->scoreCap != 0) {
             if (tbl2->ownRecords == 1) {
@@ -358,8 +377,8 @@ s32 dScMiniGm_c::InitResources()
     Deallocate(f);
 
     f = LoadFile(ASSET_D_2D_MG_BG_MENU_1_NCL_BIN);
-    DC_FlushRange(f, 0x200);
-    GX_LoadBGPltt(f, 0, 0x200);
+    DC_FlushRange(f, MINIGM_BG_PLTT_BYTES);
+    GX_LoadBGPltt(f, 0, MINIGM_BG_PLTT_BYTES);
     Deallocate(f);
 
     f = LoadFile(ASSET_D_2D_MG_BG_MENU_1_NSC_BIN);
@@ -381,8 +400,8 @@ s32 dScMiniGm_c::InitResources()
     Deallocate(f);
 
     f = LoadFile(ASSET_D_2D_MG_MENU_TOUCH_NCL_BIN);
-    DC_FlushRange(f, 0x100);
-    GX_LoadOBJPltt(f, 0, 0x100);
+    DC_FlushRange(f, MINIGM_OBJ_PLTT_BYTES);
+    GX_LoadOBJPltt(f, 0, MINIGM_OBJ_PLTT_BYTES);
     Deallocate(f);
 
     G2S_SetBG2Priority(1);
@@ -404,8 +423,8 @@ s32 dScMiniGm_c::InitResources()
     Deallocate(f);
 
     f = LoadFile(ASSET_D_2D_MG_BG_MENU_2_NCL_BIN);
-    DC_FlushRange(f, 0x200);
-    GXS_LoadBGPltt(f, 0, 0x200);
+    DC_FlushRange(f, MINIGM_BG_PLTT_BYTES);
+    GXS_LoadBGPltt(f, 0, MINIGM_BG_PLTT_BYTES);
     Deallocate(f);
 
     G2S_SetBG0Priority(2);
@@ -417,10 +436,10 @@ s32 dScMiniGm_c::InitResources()
 
     dst = (char *)G2S_GetBG0CharPtr();
     charFill = 0;
-    MI_CpuFill16(dst, charFill, 0x8000);
+    MI_CpuFill16(dst, charFill, MINIGM_BG0_CHAR_BYTES);
     dst = (char *)G2S_GetBG0ScrPtr();
-    scrFill = 0x1f;
-    MI_CpuFill16(dst, scrFill, 0x1000);
+    scrFill = MINIGM_SCREEN_FILL;
+    MI_CpuFill16(dst, scrFill, MINIGM_SCREEN_FILL_BYTES);
 
     LoadGroupIcons();
 
@@ -439,8 +458,8 @@ s32 dScMiniGm_c::InitResources()
     Deallocate(f);
 
     f = LoadFile(ASSET_D_2D_MG_MENU_TOUCH_NCL_BIN);
-    DC_FlushRange(f, 0x100);
-    GXS_LoadOBJPltt(f, 0, 0x100);
+    DC_FlushRange(f, MINIGM_OBJ_PLTT_BYTES);
+    GXS_LoadOBJPltt(f, 0, MINIGM_OBJ_PLTT_BYTES);
     Deallocate(f);
 
     mPageFlipped = 0;
@@ -548,7 +567,7 @@ void dScMiniGm_c::LoadGroupIcons() {
                 } while (col < 6);
                 off += 0x1a;
                 row += 1;
-            } while (row < 9);
+            } while (row < MINIGM_GAMES_PER_GROUP);
         } else {
             int row;
             int destOff;
@@ -560,7 +579,7 @@ void dScMiniGm_c::LoadGroupIcons() {
             int p;
 
             f = LoadFile(sMiniGmIconChars[gMgGroupBase + j]);
-            DecompressLZ16(f, (char *)G2S_GetBG0CharPtr() + 0x8000);
+            DecompressLZ16(f, (char *)G2S_GetBG0CharPtr() + MINIGM_BG0_CHAR_BYTES);
             Deallocate(f);
 
             row = m;
@@ -570,9 +589,9 @@ void dScMiniGm_c::LoadGroupIcons() {
                 ch = (char *)G2S_GetBG0CharPtr();
                 scr = ch + (idx / 4) * 0x2400 + (idx % 4) * 0xc0 + destOff;
                 ch = (char *)G2S_GetBG0CharPtr();
-                MI_CpuCopy32(ch + 0x8000 + destOff, scr, copyLen);
+                MI_CpuCopy32(ch + MINIGM_BG0_CHAR_BYTES + destOff, scr, copyLen);
                 destOff += 0x400;
-            } while (++row < 9);
+            } while (++row < MINIGM_GAMES_PER_GROUP);
 
             f = LoadFile(sMiniGmIconPalettes[gMgGroupBase + j]);
             DC_FlushRange(f, flushSize);
@@ -602,7 +621,7 @@ void dScMiniGm_c::LoadGroupIcons() {
                 off += 0x1a;
                 p += 0x20;
                 rowB += 1;
-            } while (rowB < 9);
+            } while (rowB < MINIGM_GAMES_PER_GROUP);
 
             {
                 mGfxSlot++;
@@ -612,7 +631,7 @@ void dScMiniGm_c::LoadGroupIcons() {
         }
         j += 4;
         i += 1;
-    } while (i < 9);
+    } while (i < MINIGM_GAMES_PER_GROUP);
 }
 
 void dScMiniGm_c::LoadIconPalette(int index) {
@@ -661,15 +680,15 @@ s32 dScMiniGm_c::Behavior()
         if (mExitTimer == 1) {
             dScene_c::SetAndStopColorFader();
             ExitMinigameMenu();
-            Sound::StopLoadedMusic_Layer1(30);
+            Sound::StopLoadedMusic_Layer1(MINIGM_MUSIC_FADE_FRAMES);
             mExiting = 1;
             return 1;
         }
     } else {
         mArrowBobPhase += 1;
-        if (mArrowBobPhase >= 0x40) mArrowBobPhase = 0;
+        if (mArrowBobPhase >= MINIGM_BLINK_PERIOD) mArrowBobPhase = 0;
         mIconBlinkPhase += 1;
-        if (mIconBlinkPhase >= 0x40) mIconBlinkPhase = 0;
+        if (mIconBlinkPhase >= MINIGM_BLINK_PERIOD) mIconBlinkPhase = 0;
     }
     UpdateGroupTabs();
     UpdatePageArrows();
@@ -732,19 +751,19 @@ void dScMiniGm_c::DrawRecords() {
                     x = sMiniGmRecordPos[i].x;
                     val = GetRecord(gMgGroupBase + i * 4, 0);
                     u = val;
-                    major = u / 60u;
+                    major = u / MINIGM_TIME_BASE;
                     DrawNumber(x - 0x10, y, major);
                     OAM::RenderSub(sMiniGmRecordLabels[4], x, y - 8, -1, 0);
 
                     val = GetRecord(gMgGroupBase + i * 4, 0);
                     u = val;
-                    rem = u % 60u;
+                    rem = u % MINIGM_TIME_BASE;
                     pct = rem * 100u;
                     DrawNumber(x + 8, y, pct / 600u);
 
                     val = GetRecord(gMgGroupBase + i * 4, 0);
                     u = val;
-                    rem = u % 60u;
+                    rem = u % MINIGM_TIME_BASE;
                     pct = rem * 100u / 60u;
                     DrawNumber(x + 0x10, y, pct % 10u);
                 }
@@ -778,7 +797,7 @@ void dScMiniGm_c::DrawNumber(int x, int y, int val) {
 }
 
 void dScMiniGm_c::DrawNewBadges() {
-    int g = mIconBlinkPhase >= 0x20;
+    int g = mIconBlinkPhase >= MINIGM_BLINK_HALF;
     int start, end;
     if (gMgMenuPage == 1) {
         start = 6;
@@ -810,21 +829,21 @@ s32 dScMiniGm_c::Render()
     int scale;
 
     if (gMgSaveDirty == 1) {
-        OAM::Render(0, sMiniGmSavingCaption, 128, 164, -1, 0, FX32_ONE, FX32_ONE, 0, -1);
+        OAM::Render(0, sMiniGmSavingCaption, MINIGM_CAPTION_X, MINIGM_CAPTION_Y, -1, 0, FX32_ONE, FX32_ONE, 0, -1);
     } else {
-        OAM::Render(0, sMiniGmCaption, 128, 164, -1, 0, FX32_ONE, FX32_ONE, 0, -1);
+        OAM::Render(0, sMiniGmCaption, MINIGM_CAPTION_X, MINIGM_CAPTION_Y, -1, 0, FX32_ONE, FX32_ONE, 0, -1);
     }
 
     y0 = 0x18;
     y1 = 0x28;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < MINIGM_NUM_GROUPS; i++) {
         int k = i;
         int j;
-        if (mIconBlinkPhase >= 0x20)
+        if (mIconBlinkPhase >= MINIGM_BLINK_HALF)
             blink = 1;
         else
             blink = 0;
-        for (j = 0; j < 9; j++) {
+        for (j = 0; j < MINIGM_GAMES_PER_GROUP; j++) {
             if (IsUnlocked(sMiniGmGroupBases[i] + j * 4) != 0 &&
                 IsNew(j * 4 + sMiniGmGroupBases[i]) != 0) {
                 OAM::RenderSub(sMiniGmNewBadge[blink], 24, y1, -1, 0);
@@ -847,7 +866,7 @@ s32 dScMiniGm_c::Render()
                 scale = (((t - 0xa) << 12) / 16) + 0x1000;
             else
                 scale = (((0x12 - t) << 12) / 16) + 0x1000;
-            if (mArrowBobPhase < 0x20)
+            if (mArrowBobPhase < MINIGM_BLINK_HALF)
                 OAM::Render(1, sMiniGmPageArrows[0], 80 - mArrowBobPhase / 2, 96, -1, 0, scale, 0);
             else
                 OAM::Render(1, sMiniGmPageArrows[0], 80 - (64 - mArrowBobPhase) / 2, 0x60, -1, 0,
@@ -860,7 +879,7 @@ s32 dScMiniGm_c::Render()
                 scale = (((t - 0xa) << 12) / 16) + 0x1000;
             else
                 scale = (((0x12 - t) << 12) / 16) + 0x1000;
-            if (mArrowBobPhase < 0x20)
+            if (mArrowBobPhase < MINIGM_BLINK_HALF)
                 OAM::Render(1, sMiniGmPageArrows[1], mArrowBobPhase / 2 + 224, 96, -1, 0, scale, 0);
             else
                 OAM::Render(1, sMiniGmPageArrows[1], (64 - mArrowBobPhase) / 2 + 224, 0x60, -1, 0,
@@ -907,7 +926,7 @@ void dScMiniGm_c::UpdateGroupTabs() {
             if (f58 != gMgGroupBase) {
                 gMgGroupBase = f58;
                 LoadGroupIcons();
-                mScrollDelay = 30;
+                mScrollDelay = MINIGM_SCROLL_DELAY;
             }
         }
     }
@@ -934,7 +953,7 @@ void dScMiniGm_c::UpdateGroupTabs() {
                         mGroupBase = e;
                         Sound_PlayBank2_2D(NCS_SE_SYS_CURSOR);
                         LoadGroupIcons();
-                        mScrollDelay = 30;
+                        mScrollDelay = MINIGM_SCROLL_DELAY;
                     }
                 }
             }
@@ -957,7 +976,7 @@ void dScMiniGm_c::UpdateGroupTabs() {
                     if (touch->x <= 0x30 && touch->y >= lo && touch->y <= hi) {
                         mGroupBase = e;
                         Sound_PlayBank2_2D(NCS_SE_SYS_CURSOR);
-                        mScrollDelay = 30;
+                        mScrollDelay = MINIGM_SCROLL_DELAY;
                     }
                 }
             }
@@ -998,7 +1017,7 @@ void dScMiniGm_c::UpdatePageArrows() {
             if (gTouchInfo[idx].y > 0x80)
                 return;
             Sound_PlayBank2_2D(NCS_SE_SYS_CURSOR);
-            mNextPageTimer = 18;
+            mNextPageTimer = MINIGM_PAGE_TURN_FRAMES;
             return;
         } else {
             u8 v = gTouchInfo[idx].x;
@@ -1009,7 +1028,7 @@ void dScMiniGm_c::UpdatePageArrows() {
             if (gTouchInfo[idx].y > 0x80)
                 return;
             Sound_PlayBank2_2D(NCS_SE_SYS_CURSOR);
-            mPrevPageTimer = 18;
+            mPrevPageTimer = MINIGM_PAGE_TURN_FRAMES;
             return;
         }
     }
@@ -1082,7 +1101,7 @@ void dScMiniGm_c::UpdateGameSelect()
     gMgMenuRow.level = mStartLevel;
     dScene_c::StartSceneFade(sMiniGmRows[gMgLastSelected[0]].id,
                              sMiniGmRows[gMgLastSelected[0]].sceneParam, 0);
-    Sound::StopLoadedMusic_Layer1(30);
+    Sound::StopLoadedMusic_Layer1(MINIGM_MUSIC_FADE_FRAMES);
     mExiting = 1;
     gMiniGmLaunchedGame = 1;
 }
@@ -1114,7 +1133,7 @@ void dScMiniGm_c::UpdateExitButton() {
     if (y < 0x90) return;
     if (y > 0xb0) return;
     Sound_PlayBank2_2D(NCS_SE_SYS_TITLE_RETBUTTON);
-    mExitTimer = 28;
+    mExitTimer = MINIGM_EXIT_FRAMES;
 }
 
 void dScMiniGm_c::UpdatePageScroll() {
@@ -1151,7 +1170,7 @@ void dScMiniGm_c::UpdatePageScroll() {
 
 int dScMiniGm_c::HasSecondPage() {
     int i, j;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < MINIGM_NUM_GROUPS; i++) {
         for (j = 6; j < 9; j++) {
             if (IsUnlocked(j * 4 + i))
                 return 1;
