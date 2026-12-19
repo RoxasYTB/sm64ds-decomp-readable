@@ -221,8 +221,11 @@ enum ParticleId {
     kPtclPlayerHurtB = 0x0ca,           /* daPly_c::Hurt */
     kPtclPlayerHurtOneA = 0x0cb,        /* daPly_c::Hurt */
     kPtclPlayerHurtOneB = 0x0cc,        /* daPly_c::Hurt */
+    kPtclSwimTrail = 0x0cd,             /* daPly_c::St_Swim_Main */
     kPtclWaterEntryRaised = 0x0ce,      /* daPly_c::SpawnWaterSplash */
     kPtclWaterEntrySurface = 0x0cf,     /* daPly_c::SpawnWaterSplash */
+    kPtclFlyJoint = 0x0d0,              /* daPly_c::St_Fly_Main */
+    kPtclFlyBody = 0x0d1,               /* daPly_c::St_Fly_Main */
     kPtclItemVanish = 0x0d2,            /* da1up_c::CleanupResources */
     kPtclGroundPound = 0x0d3,           /* daPly_c::St_GroundPound_Main */
     kPtclGroundPoundDryA = 0x0d4,       /* daPly_c::St_GroundPound_Main */
