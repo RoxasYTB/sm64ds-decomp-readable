@@ -29,6 +29,9 @@
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 
+/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
+#define OBJ_DORIFU_EVENT_BIT_PARAM_MASK 15
+
 /* Behavior's mState values. What each does is read off the code: 0 and 2 wait
    on Event::GetBit(mEventBit) going set and clear, 1 and 3 step mActivePlank
    down to 0 and back up to 4, one plank each time mStepTimer runs out. */
@@ -162,7 +165,7 @@ s32 daObjDorifu_c::InitResources(daObjDorifuResources *resources) {
 
     mActivePlank = 4;
     mStepTimer = 2;
-    mEventBit = param1 & 15;
+    mEventBit = param1 & OBJ_DORIFU_EVENT_BIT_PARAM_MASK;
     Matrix4x3_FromRotationY(&mPlankModels[0].mat4x3, mAngle.y);
     mPlankModels[0].mat4x3.t.x = mPos.x >> 3;
     mPlankModels[0].mat4x3.t.y = mPos.y >> 3;

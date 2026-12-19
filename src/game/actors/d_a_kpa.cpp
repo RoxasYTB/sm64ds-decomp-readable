@@ -97,6 +97,9 @@ enum daKpa_c_AssetId {
 #include "sound_data.h"
 #include "player_talk_ids.h"
 
+/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
+#define KPA_VARIANT_ID_PARAM_MASK 3
+
 #define KPA_NUM_ANIMATION_FILES 28        /* sKoopaAnimationFiles entries */
 #define KPA_NUM_TEXTURE_SEQUENCE_FILES 6  /* sKoopaTextureSequenceFiles entries */
 #define KPA_CHANCE_DIVISOR 10             /* a chance roll is random % 10, compared with a number of tenths */
@@ -505,7 +508,7 @@ int daKpa_c::InitResources()
     this->mWithMeshClsn.SetLimMovFlag();
 
     this->mState = BOWSER_STATE_IDLE;
-    this->mVariantID = (char)(this->param1 & 3);
+    this->mVariantID = (char)(this->param1 & KPA_VARIANT_ID_PARAM_MASK);
     this->mChooseJumpOnly = (char)((this->param1 >> 2) & 1);
     this->mTimer = 0;
     this->mStep = 0;

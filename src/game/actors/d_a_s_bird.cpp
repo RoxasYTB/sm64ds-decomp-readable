@@ -21,6 +21,9 @@
 #include "LevelRng.h"
 #include "sound_data.h"
 
+/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
+#define S_BIRD_N_PARAM_MASK 0xf
+
 /* Positions are shifted right by this to build a model or shadow matrix translation. */
 #define S_BIRD_POS_SHIFT 3
 
@@ -134,7 +137,7 @@ void daSBird_c::StateLaunchFlock() {
             copy.z = diff.z;
             if (Vec3_HorzLen(&copy) > FX32_CONST(2000))
                 return;
-            int n = param1 & 0xf;
+            int n = param1 & S_BIRD_N_PARAM_MASK;
             if (n > 1) {
                 for (int i = 0; i < n - 1; i++) {
                     daSBird_c *follower =
@@ -195,7 +198,7 @@ void daSBird_c::StateWaitForPlayer() {
    and aims the flock at the fixed target; every bird then waits in state 1. */
 void daSBird_c::StateSpawnFlock() {
     if (mIsLeader) {
-        int n = param1 & 0xf;
+        int n = param1 & S_BIRD_N_PARAM_MASK;
         if (n > 1) {
             Vector3_16 rot = mPrevAngle;
             for (int i = 0; i < n - 1; i++) {

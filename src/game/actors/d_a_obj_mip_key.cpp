@@ -24,6 +24,9 @@
 #include "SaveBlock.h"
 #include "sound_data.h"
 
+/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
+#define OBJ_MIP_KEY_KEY_KIND_PARAM_MASK 0xff
+
 /* Message ids handed to ShowMessage, named after the function that shows each. */
 #define OBJ_MIP_KEY_MSG_STATE_CARRIED 0x18b
 
@@ -314,7 +317,7 @@ int daObj_Mip_Key_c::InitResources() {
     if (mModel.SetFile(f, 1, -1) == 0)
         return 0;
     mShadowModel.InitCylinder();
-    mKeyKind = param1 & 0xff;
+    mKeyKind = param1 & OBJ_MIP_KEY_KEY_KIND_PARAM_MASK;
     mTerminalVelocity = -FX32_CONST(60);
     mMipUniqueId = 0;
     ChangeState(&sMipKeyLooseState);

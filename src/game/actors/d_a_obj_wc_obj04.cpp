@@ -28,6 +28,9 @@ enum d_a_obj_wc_obj04_AssetId { ASSET_WC_OBJ04_BMD = 0x06d1, ASSET_WC_OBJ04_KCL 
 #include "Event.h"
 #include "math/MtxStack.h"
 
+/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
+#define OBJ_WC_OBJ04_EVENT_ID_PARAM_MASK 0x1f
+
 /* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
 #define OBJ_WC_OBJ04_CLSN_SCALE 0x199
 
@@ -68,7 +71,7 @@ int daObjWc_Obj04_c::InitResources() {
     mState = 0;
     mStateTimer = 0;
     mVisible = 0;
-    mEventID = (u8)(param1 & 0x1f);
+    mEventID = (u8)(param1 & OBJ_WC_OBJ04_EVENT_ID_PARAM_MASK);
     return 1;
 }
 

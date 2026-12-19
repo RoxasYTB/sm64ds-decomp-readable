@@ -57,6 +57,9 @@ enum daObjBk_Lift_c_AssetId { ASSET_BK_LIFT01_BMD = 0x0599, ASSET_BK_LIFT01_KCL 
 #include "sound_data.h"
 #include "Sublevel.h"
 
+/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
+#define OBJ_BK_LIFT_KIND_PARAM_MASK 0xff
+
 /* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
 #define OBJ_BK_LIFT_CLSN_SCALE 0x199
 
@@ -135,7 +138,7 @@ int daObjBk_Lift_c::InitResources() {
     mPrevAngle.y = mAngle.y + DEG(180);
     mMoveTimer = 135;
 
-    int kind = param1 & 0xff;
+    int kind = param1 & OBJ_BK_LIFT_KIND_PARAM_MASK;
     if (kind != 2) {
         mHorzSpeed = FX32_CONST(3);
     } else {
@@ -153,7 +156,7 @@ int daObjBk_Lift_c::InitResources() {
 }
 
 int daObjBk_Lift_c::Behavior() {
-    int kind = param1 & 0xff;
+    int kind = param1 & OBJ_BK_LIFT_KIND_PARAM_MASK;
 
     if (kind == 1) {
         if (DecIfAbove0_Byte(&mMoveTimer) == 0) {

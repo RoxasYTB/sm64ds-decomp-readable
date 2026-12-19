@@ -22,6 +22,9 @@ enum daOnms_c_AssetId {
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
+/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
+#define ONMS_MOVE_KIND_PARAM_MASK 3
+
 /* Positions are shifted right by this to build a model or shadow matrix translation. */
 #define ONMS_POS_SHIFT 3
 
@@ -542,7 +545,7 @@ int daOnms_c::InitResources()
     mWithMeshClsn.Init(this, FX32_CONST(250), 0, 0, 0);
     mWithMeshClsn.SetLimMovFlag();
 
-    mMoveKind = param1 & 3;
+    mMoveKind = param1 & ONMS_MOVE_KIND_PARAM_MASK;
     if (mMoveKind != kMoveAlongPath) {
         mMoveSeq = sMoveSequences[mMoveKind];
         mMoveSeqIndex = 0;

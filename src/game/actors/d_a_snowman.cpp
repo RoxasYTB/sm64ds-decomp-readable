@@ -48,6 +48,9 @@ enum daSnowman_c_AssetId {
 #include "sound_data.h"
 #include "enemy_death_ids.h"
 
+/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
+#define SNOWMAN_PATH_ID_PARAM_MASK 0xff
+
 /* Positions are shifted right by this to build a model or shadow matrix translation. */
 #define SNOWMAN_POS_SHIFT 3
 
@@ -922,7 +925,7 @@ int daSnowman_c::InitResources()
     dExtFrameCtrl_c::LoadFile(gSnowmanJumpStAnimationFile);
     dExtFrameCtrl_c::LoadFile(gSnowmanJumpEdAnimationFile);
 
-    mPathId = param1 & 0xff;
+    mPathId = param1 & SNOWMAN_PATH_ID_PARAM_MASK;
     mType = ((s32)param1 & 0xff00) >> 8;
     if (mPathId == 0xff)
         mPathId = 0;

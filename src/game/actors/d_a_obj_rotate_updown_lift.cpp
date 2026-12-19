@@ -62,6 +62,9 @@ enum daObjRotateUpdownLift_c_AssetId {
 #include "sound_data.h"
 #include "Sublevel.h"
 
+/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
+#define OBJ_ROTATE_UPDOWN_LIFT_WAYPOINT_INDEX_PARAM_MASK 15
+
 /* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
 #define OBJ_ROTATE_UPDOWN_LIFT_CLSN_SCALE 0x199
 
@@ -207,7 +210,7 @@ void daObjRotateUpdownLift_c::ResetToHome() {
     mPos.x = mBasePos.x;
     mPos.y = mBasePos.y;
     mPos.z = mBasePos.z;
-    mWaypointIndex = (param1 & 15);
+    mWaypointIndex = (param1 & OBJ_ROTATE_UPDOWN_LIFT_WAYPOINT_INDEX_PARAM_MASK);
     Matrix4x3_FromRotationY(&gScratchMtx, mAngle.y);
     MTX_MultVec43(&sUpdownPaths[mVariant].node[mWaypointIndex], &gScratchMtx, &offset);
     Vec3_Add(&pos, &mBasePos, &offset);
@@ -495,7 +498,7 @@ int daObjRotateUpdownLift_c::InitResources()
             mVariant = 1;
     }
 
-    mWaypointIndex = (param1 & 15);
+    mWaypointIndex = (param1 & OBJ_ROTATE_UPDOWN_LIFT_WAYPOINT_INDEX_PARAM_MASK);
 
     if (mWaypointIndex == 2) {
         Vec3_Add(&spawnAt, &mBasePos, &sUpdownPaths[mVariant].node[0]);

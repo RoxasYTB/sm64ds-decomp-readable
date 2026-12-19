@@ -67,6 +67,16 @@ enum daTrs_c_AssetId {
 #include "daTrsTrap_c.h"
 #include "daFPknBall_c.h"
 
+/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
+#define TRS_VARIANT_PARAM_MASK 0xf
+#define TRS_HAD_BANK1_CAP_PARAM_SHIFT 0xc
+#define TRS_HAD_BANK1_CAP_PARAM_MASK 0xf
+#define TRS_CAP_IDX_PARAM_SHIFT 8
+#define TRS_CAP_IDX_PARAM_MASK 0xf
+#define TRS_PARAM1_PARAM_MASK 0xfff
+#define TRS_STAR_ID_PARAM_SHIFT 8
+#define TRS_STAR_ID_PARAM_MASK 0xf
+
 /* Message ids handed to ShowMessage, named after the function that shows each. */
 #define TRS_MSG_UPDATE_DEFEATED 0xb5
 #define TRS_MSG_UPDATE_DEFEATED_2 0xb4
@@ -3071,7 +3081,7 @@ int daTrs_c::InitResources()
             mWithMeshClsn.Init(this, FX32_CONST(200), FX32_CONST(180), 0, 0);
         }
     } else {
-        mVariant = param1 & 0xf;
+        mVariant = param1 & TRS_VARIANT_PARAM_MASK;
         dExtFrameCtrl_c::LoadFile(gTeresaWaitAnimationFile);
         mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gTeresaModelFile), 1, TRS_POLYGON_ID_TRANSLUCENT);
         mAnmModel.SetAnim((BCA_File *)gTeresaWaitAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
@@ -3126,11 +3136,11 @@ int daTrs_c::InitResources()
     if (actorID == TRS_ID_TERESA) cond = 1;
     if (cond && mVariant != TRS_VARIANT_LEASHED) {
         unsigned char capIdx;
-        mHadBank1Cap = (param1 >> 0xc) & 0xf;
-        capIdx = (param1 >> 8) & 0xf;
+        mHadBank1Cap = (param1 >> TRS_HAD_BANK1_CAP_PARAM_SHIFT) & TRS_HAD_BANK1_CAP_PARAM_MASK;
+        capIdx = (param1 >> TRS_CAP_IDX_PARAM_SHIFT) & TRS_CAP_IDX_PARAM_MASK;
         AddCap(capIdx);
         if ((mCapId & 7) < TRS_NO_CAP) {
-            param1 = GetParam1() & 0xfff;
+            param1 = GetParam1() & TRS_PARAM1_PARAM_MASK;
         }
         if (DestroyIfCapNotNeeded() == 0) {
             return 0;
@@ -3280,7 +3290,7 @@ int daTBasket_c::InitResources()
 
 int daTrsIcon_c::InitResources()
 {
-    mStarID = (param1 >> 8) & 0xf;
+    mStarID = (param1 >> TRS_STAR_ID_PARAM_SHIFT) & TRS_STAR_ID_PARAM_MASK;
     mTrackStarID = -1;
     mTrackStarID = TrackStar(mStarID, 2);
     return 1;

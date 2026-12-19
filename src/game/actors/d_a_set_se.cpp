@@ -36,6 +36,9 @@
 #include "SaveData.h"
 #include "Sublevel.h"
 
+/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
+#define SET_SE_SOUND_ID_PARAM_MASK 15
+
 /* Sound ids indexed by param1. Ten entries; a following zero word is the vtable preamble. */
 int sSetSeSoundIds[] = {
     0x18d, 0x100, 0x101, 0x102, 0x103, 0x81, 0x89, 0x9c, 0x9d, 0x9e,
@@ -86,7 +89,7 @@ int daSetSE_c::InitResources()
     /* The int local is load-bearing: a u32 temporary or `param1 &= 0xf`
        makes CW materialize this + 0x08 into its own base register, where
        the ROM loads and stores [this + 0x08] directly. */
-    int soundID = param1 & 15;
+    int soundID = param1 & SET_SE_SOUND_ID_PARAM_MASK;
     param1 = soundID;
 
     /* The same test as Message.cpp's and dMap_c's: the adventure, before

@@ -53,6 +53,9 @@ enum daMip_c_AssetId {
 #include "Sublevel.h"
 #include "player_talk_ids.h"
 
+/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
+#define MIP_PATH_ID_PARAM_MASK 0xff
+
 /* Message ids handed to ShowMessage, named after the function that shows each. */
 #define MIP_MSG_STATE_SAVE_TALK_MAIN 0x148
 
@@ -1250,7 +1253,7 @@ int daMip_c::InitResources()
     mShadowModel1.InitCylinder();
     mShadowModel2.InitCylinder();
 
-    mPathId = param1 & 0xff;
+    mPathId = param1 & MIP_PATH_ID_PARAM_MASK;
     if (mPathId == 0xff)
         mPathId = 0;
 

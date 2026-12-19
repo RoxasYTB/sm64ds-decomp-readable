@@ -32,6 +32,9 @@
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
+/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
+#define KPA3_BG_VARIANT_PARAM_MASK 15
+
 /* sKpa3BgStates indices: the state mState holds. */
 #define STATE_START 0
 #define STATE_CHECK 1
@@ -105,7 +108,7 @@ void daKpa3Bg_c::OnStoodOn(dActor_c *other) {
 
 s32 daKpa3Bg_c::InitResources()
 {
-    mVariant = (param1 & 15);
+    mVariant = (param1 & KPA3_BG_VARIANT_PARAM_MASK);
     gLoadTexturesOnRegister = 0;
     mModel.SetFile(dExtSimpleModel_c::LoadFile(*sKpa3BgModelFiles[mVariant]), 1, -1);
     CopyTexPalFromLevelModel(&mModel.data);

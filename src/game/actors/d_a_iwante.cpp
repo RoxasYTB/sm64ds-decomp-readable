@@ -83,6 +83,11 @@ enum Eyerok_AssetId {
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
+/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
+#define IWANTE_PART_IDX_PARAM_MASK 0xFF
+#define IWANTE_STAR_ID_PARAM_SHIFT 0xC
+#define IWANTE_STAR_ID_PARAM_MASK 0xF
+
 #define IWANTE_NUM_DUST_PUFFS 20          /* mDustPos / mDustParticle1 / mDustParticle2 entries */
 #define IWANTE_HORZ_ACCEL_STEP_MAX 0x2710 /* mHorzAccelStep stops growing here */
 
@@ -2443,10 +2448,10 @@ int daIwante_c::InitResources() {
     Vector3 v;
     Vector3 w;
 
-    mPartIdx = param1 & 0xFF;
+    mPartIdx = param1 & IWANTE_PART_IDX_PARAM_MASK;
     if (mPartIdx == 0xFF)
         mPartIdx = 0;
-    mStarId = (param1 >> 0xC) & 0xF;
+    mStarId = (param1 >> IWANTE_STAR_ID_PARAM_SHIFT) & IWANTE_STAR_ID_PARAM_MASK;
     mStarTracked = TrackStar(mStarId, 2);
     if (mPartIdx > 2)
         mPartIdx = 0;

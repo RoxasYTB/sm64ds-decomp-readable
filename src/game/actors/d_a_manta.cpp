@@ -23,6 +23,11 @@
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 
+/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
+#define MANTA_PATH_ID_PARAM_MASK 0xff
+#define MANTA_STAR_ID_PARAM_SHIFT 12
+#define MANTA_STAR_ID_PARAM_MASK 15
+
 /* Positions are shifted right by this to build a model or shadow matrix translation. */
 #define MANTA_POS_SHIFT 3
 
@@ -292,8 +297,8 @@ int daManta_c::InitResources() {
     dExtSimpleModel_c::LoadFile(gNumberModelFile);
     dExtFrameCtrl_c::LoadFile(gMantaSwimAnimationFile);
 
-    mPathID = param1 & 0xff;
-    mStarID = (param1 >> 12) & 15;
+    mPathID = param1 & MANTA_PATH_ID_PARAM_MASK;
+    mStarID = (param1 >> MANTA_STAR_ID_PARAM_SHIFT) & MANTA_STAR_ID_PARAM_MASK;
     if (mPathID < 0)
         mPathID = 0;
 

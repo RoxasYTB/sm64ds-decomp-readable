@@ -38,6 +38,9 @@ enum daObjSm_Lift_c_AssetId { ASSET_SM_LIFT_BMD = 0x06b3, ASSET_SM_LIFT_KCL = 0x
 #include "nitro/fx/fx_trig.h"
 #include "sound_data.h"
 
+/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
+#define OBJ_SM_LIFT_PATH_ID_PARAM_MASK 0xff
+
 /* Positions are shifted right by this to build a model or shadow matrix translation. */
 #define OBJ_SM_LIFT_POS_SHIFT 3
 
@@ -202,7 +205,7 @@ int daObjSm_Lift_c::Behavior() {
 }
 
 s32 daObjSm_Lift_c::InitResources() {
-    mPathId = param1 & 0xff;
+    mPathId = param1 & OBJ_SM_LIFT_PATH_ID_PARAM_MASK;
     if (mPathId == 0xff)
         return 0;
     BMD_File *f = dExtSimpleModel_c::LoadFile(gSmLiftModelFile);

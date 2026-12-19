@@ -35,6 +35,13 @@ enum daObjSwitch_c_AssetId {
 #include "sound_data.h"
 #include "Sublevel.h"
 
+/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
+#define OBJ_SWITCH_TIME_LIMIT_PARAM_SHIFT 8
+#define OBJ_SWITCH_TIME_LIMIT_PARAM_MASK 0xff
+#define OBJ_SWITCH_SWITCH_TYPE_PARAM_MASK 3
+#define OBJ_SWITCH_EVENT_BIT_PARAM_SHIFT 3
+#define OBJ_SWITCH_EVENT_BIT_PARAM_MASK 15
+
 /* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
 #define OBJ_SWITCH_CLSN_SCALE 0x199
 
@@ -159,14 +166,14 @@ int daObjSwitch_c::InitResources()
         mStarID = param1;
         if (mStarID == STAR_ID_NONE)
             mStarID = 0;
-        mTimeLimit = (param1 >> 8) & 0xff;
+        mTimeLimit = (param1 >> OBJ_SWITCH_TIME_LIMIT_PARAM_SHIFT) & OBJ_SWITCH_TIME_LIMIT_PARAM_MASK;
         LoadSilverStarAndNumber();
         dExtSimpleModel_c::LoadFile(gStarBoxModelFile);
         mResourceIdx = 1;
     } else {
-        mSwitchType = param1 & 3;
-        mEventBit = (param1 >> 3) & 15;
-        mTimeLimit = (param1 >> 8) & 0xff;
+        mSwitchType = param1 & OBJ_SWITCH_SWITCH_TYPE_PARAM_MASK;
+        mEventBit = (param1 >> OBJ_SWITCH_EVENT_BIT_PARAM_SHIFT) & OBJ_SWITCH_EVENT_BIT_PARAM_MASK;
+        mTimeLimit = (param1 >> OBJ_SWITCH_TIME_LIMIT_PARAM_SHIFT) & OBJ_SWITCH_TIME_LIMIT_PARAM_MASK;
         Event::ClearBit(mEventBit);
         mResourceIdx = 0;
     }

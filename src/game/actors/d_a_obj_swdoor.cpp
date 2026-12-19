@@ -28,6 +28,10 @@
 #include "ResourceDescriptor.h"
 #include "sound_data.h"
 
+/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
+#define OBJ_SWDOOR_EVENT_BIT_PARAM_SHIFT 1
+#define OBJ_SWDOOR_EVENT_BIT_PARAM_MASK 0x1f
+
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_CLIP_BEHAVIOR 0x1
 
@@ -130,7 +134,7 @@ s32 daObjSwdoor_c::InitResourcesFrom(ResourceDescriptor *descriptor) {
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosAndAngs);
     mMeshCollider.Enable(this);
     mTurnDir = param1 & 1;
-    mEventBit = (param1 >> 1) & 0x1f;
+    mEventBit = (param1 >> OBJ_SWDOOR_EVENT_BIT_PARAM_SHIFT) & OBJ_SWDOOR_EVENT_BIT_PARAM_MASK;
     mState = STATE_WAIT_EVENT;
     mTimer = 5;
     return 1;

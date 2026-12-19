@@ -138,6 +138,13 @@ enum daObjMarioCap_c_AssetId {
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 
+/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
+#define OBJ_MARIO_CAP_MODEL_INDEX_PARAM_SHIFT 8
+#define OBJ_MARIO_CAP_MODEL_INDEX_PARAM_MASK 0xf
+#define OBJ_MARIO_CAP_ICON_KIND_PARAM_SHIFT 0xc
+#define OBJ_MARIO_CAP_ICON_KIND_PARAM_MASK 0xf
+#define OBJ_MARIO_CAP_PARAM1_PARAM_MASK 0xfff
+
 /* Positions are shifted right by this to build a model or shadow matrix translation. */
 #define OBJ_MARIO_CAP_POS_SHIFT 3
 
@@ -324,8 +331,8 @@ int daObjMarioCap_c::InitResources()
     unsigned char v;
 
     mType = param1 & CAP_PARAM_TYPE_MASK;
-    mModelIndex = (param1 >> 8) & 0xf;
-    mIconKind = (param1 >> 0xc) & 0xf;
+    mModelIndex = (param1 >> OBJ_MARIO_CAP_MODEL_INDEX_PARAM_SHIFT) & OBJ_MARIO_CAP_MODEL_INDEX_PARAM_MASK;
+    mIconKind = (param1 >> OBJ_MARIO_CAP_ICON_KIND_PARAM_SHIFT) & OBJ_MARIO_CAP_ICON_KIND_PARAM_MASK;
 
     if (mType == 0xff)
         mType = 0;
@@ -497,7 +504,7 @@ int daObjMarioCap_c::InitResources()
     }
 
     /* Keep only the type and character bits (0..11) of param1. */
-    param1 = GetParam1() & 0xfff;
+    param1 = GetParam1() & OBJ_MARIO_CAP_PARAM1_PARAM_MASK;
     return 1;
 }
 

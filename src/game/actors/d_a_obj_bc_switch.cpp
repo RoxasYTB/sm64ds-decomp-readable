@@ -102,6 +102,11 @@ enum d_a_obj_bc_switch_AssetId {
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
+/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
+#define OBJ_BC_SWITCH_EVENT_BIT_PARAM_MASK 15
+#define OBJ_BC_SWITCH_COIN_TIMER_SEED_PARAM_SHIFT 8
+#define OBJ_BC_SWITCH_COIN_TIMER_SEED_PARAM_MASK 0xff
+
 /* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
 #define OBJ_BC_SWITCH_CLSN_SCALE 0x199
 
@@ -198,7 +203,7 @@ int daObjBC_Switch_c::InitResources() {
     bmd = dExtSimpleModel_c::LoadFile(daObjBC_Switch_c_ModelFile);
     mModel.SetFile((BMD_File *)bmd, 1, -1);
 
-    mEventBit = param1 & 15;
+    mEventBit = param1 & OBJ_BC_SWITCH_EVENT_BIT_PARAM_MASK;
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
 
@@ -211,7 +216,7 @@ int daObjBC_Switch_c::InitResources() {
     mPressed = 0;
 
     mStopPosY = mPos.y - FX32_CONST(100);
-    mCoinTimerSeed = (param1 >> 8) & 0xff;
+    mCoinTimerSeed = (param1 >> OBJ_BC_SWITCH_COIN_TIMER_SEED_PARAM_SHIFT) & OBJ_BC_SWITCH_COIN_TIMER_SEED_PARAM_MASK;
     mHomeAreaId = mAreaId;
 
     if (mCoinTimerSeed == 0xff || mCoinTimerSeed == 0) {

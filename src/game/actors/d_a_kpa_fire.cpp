@@ -52,6 +52,11 @@
 #include "math/CalcLib.h"
 #include "Sound.h"
 
+/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
+#define KPA_FIRE_VARIANT_PARAM_MASK 7
+#define KPA_FIRE_SUB_VARIANT_PARAM_SHIFT 4
+#define KPA_FIRE_SUB_VARIANT_PARAM_MASK 3
+
 /* Opacity (0..31) of the drop shadow. */
 #define KPA_FIRE_SHADOW_ALPHA 15
 
@@ -159,14 +164,14 @@ int daKpaFire_c::InitResources()
        units per frame. The variant's init (below) may overwrite both. */
     this->mVertAccel = -FX32_CONST(4);
     this->mTerminalVelocity = -FX32_CONST(30);
-    this->mVariant = this->param1 & 7;
+    this->mVariant = this->param1 & KPA_FIRE_VARIANT_PARAM_MASK;
     this->mFrameCount = 0;
     if (this->mVariant == VARIANT_MOUTH)
         this->mDropsShadow = 0;
     else
         this->mDropsShadow = 1;
     this->mLanded = 0;
-    this->mSubVariant = (this->param1 >> 4) & 3;
+    this->mSubVariant = (this->param1 >> KPA_FIRE_SUB_VARIANT_PARAM_SHIFT) & KPA_FIRE_SUB_VARIANT_PARAM_MASK;
     /* flags bit 0 set = this cylinder is disabled (dCc_c::flags). */
     if (this->mVariant == VARIANT_MOUTH)
         this->mdCcAc_c.flags |= DCC_DISABLED;

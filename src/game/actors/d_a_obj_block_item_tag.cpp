@@ -30,6 +30,9 @@
 #include "daStarBase_c.h"
 #include "math/CalcLib.h"
 
+/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
+#define OBJ_BLOCK_ITEM_TAG_STAR_ID_PARAM_MASK 0x7f
+
 /* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_SILVER_STAR 179
 #define ACTOR_STARBASE 180
@@ -182,7 +185,7 @@ int daObjBlockItemTag_c::Behavior() {
 }
 
 int daObjBlockItemTag_c::InitResources() {
-    mStarID = param1 & 0x7f;
+    mStarID = param1 & OBJ_BLOCK_ITEM_TAG_STAR_ID_PARAM_MASK;
     if (mStarID == 0x7f)
         mStarID = 0;
 

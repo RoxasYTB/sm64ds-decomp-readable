@@ -48,6 +48,13 @@ enum daMoray_c_AssetId {
 #include "nitro/fx/fx.h"
 #include "nitro/fx/fx_cp.h"
 
+/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
+#define MORAY_PATH_ID_PARAM_MASK 0xff
+#define MORAY_VARIANT_PARAM_SHIFT 8
+#define MORAY_VARIANT_PARAM_MASK 15
+#define MORAY_STAR_PARAM_SHIFT 12
+#define MORAY_STAR_PARAM_MASK 15
+
 /* Frames mBlendAnmModel cross-fades into a new animation over (SetAnim's numBlendFrames). */
 #define MORAY_BLEND_FRAMES 8
 
@@ -646,9 +653,9 @@ s32 daMoray_c::InitResources()
     dExtFrameCtrl_c::LoadFile(gMoraySwimAnimationFile);
     dExtFrameCtrl_c::LoadFile(gMoraySwimStartAnimationFile);
 
-    mPathID = param1 & 0xff;
-    mVariant = (param1 >> 8) & 15;
-    mStarParam = (param1 >> 12) & 15;
+    mPathID = param1 & MORAY_PATH_ID_PARAM_MASK;
+    mVariant = (param1 >> MORAY_VARIANT_PARAM_SHIFT) & MORAY_VARIANT_PARAM_MASK;
+    mStarParam = (param1 >> MORAY_STAR_PARAM_SHIFT) & MORAY_STAR_PARAM_MASK;
     if (mVariant == 0xff)
         mVariant = 0;
     if (mPathID < 0)

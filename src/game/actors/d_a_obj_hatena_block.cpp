@@ -128,6 +128,10 @@ enum daObjHatenaBlock_c_AssetId {
 #include "sound_data.h"
 #include "Sublevel.h"
 
+/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
+#define OBJ_HATENA_BLOCK_COUNT_PARAM_SHIFT 8
+#define OBJ_HATENA_BLOCK_COUNT_PARAM_MASK 0xff
+
 /* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
 #define OBJ_HATENA_BLOCK_CLSN_SCALE 0x199
 
@@ -931,7 +935,7 @@ void daObjHatenaBlock_c::SpawnPrizeMarioCap(int p1, int p2) {
 void daObjHatenaBlock_c::SpawnPrizeCoins() {
     Vector3 pos;
     GetPrizeSpawnPos(&pos, this);
-    int count = (param1 >> 8) & 0xff;
+    int count = (param1 >> OBJ_HATENA_BLOCK_COUNT_PARAM_SHIFT) & OBJ_HATENA_BLOCK_COUNT_PARAM_MASK;
     if (count == 0xff)
         count = 1;
     Vector3 from = pos;

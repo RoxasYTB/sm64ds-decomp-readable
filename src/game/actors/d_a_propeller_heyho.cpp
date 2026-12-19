@@ -31,6 +31,9 @@ enum d_a_propeller_heyho_AssetId {
 #include "LevelRng.h"
 #include "math/CalcLib.h"
 
+/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
+#define PROPELLER_HEYHO_CAN_SPIT_FIRE_PARAM_MASK 0xff
+
 /* Positions are shifted right by this to build a model or shadow matrix translation. */
 #define PROPELLER_HEYHO_POS_SHIFT 3
 
@@ -201,7 +204,7 @@ int daPropeller_Heyho_c::InitResources()
     dExtFrameCtrl_c::LoadFile(gPropellerHeyhoAttack03AnimationFile);
     dExtFrameCtrl_c::LoadFile(gPropellerHeyhoAttack04AnimationFile);
     dExtFrameCtrl_c::LoadFile(gPropellerHeyhoFireAttackAnimationFile);
-    mCanSpitFire = param1 & 0xff;
+    mCanSpitFire = param1 & PROPELLER_HEYHO_CAN_SPIT_FIRE_PARAM_MASK;
     if (mCanSpitFire == 0xff) mCanSpitFire = 0;
     mTerminalVelocity = -FX32_CONST(30); /* -30.0 units/frame */
     mdCcAc_c.Init(this, FX32_CONST(60), FX32_CONST(50), DCC_ENEMY, PROPELLER_HEYHO_VULN_FLAGS);

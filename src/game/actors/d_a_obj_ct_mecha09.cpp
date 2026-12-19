@@ -36,6 +36,9 @@ enum daObjCtMecha09_c_AssetId {
 #include "LevelRng.h"
 #include "math/CalcLib.h"
 
+/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
+#define OBJ_CT_MECHA09_DISTANCE_PARAM_MASK 0xff
+
 /* Opacity (0..31) of the drop shadow. */
 #define OBJ_CT_MECHA09_SHADOW_ALPHA 15
 
@@ -145,7 +148,7 @@ int daObjCtMecha09_c::InitResources() {
 
     mStartPosY = mPos.y;
     {
-        int distance = param1 & 0xff;
+        int distance = param1 & OBJ_CT_MECHA09_DISTANCE_PARAM_MASK;
         if (distance != 0xff && distance != 0)
             mEndPosY = distance * FX32_CONST(10) + mStartPosY;
         else

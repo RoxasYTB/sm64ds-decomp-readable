@@ -35,6 +35,10 @@
 #include "GameMode.h"
 #include "ParticleIds.h"
 
+/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
+#define STAR_RAW_PARAM_SHIFT 4
+#define STAR_RAW_PARAM_MASK 0xf
+
 /* Positions are shifted right by this to build a model or shadow matrix translation. */
 #define STAR_POS_SHIFT 3
 
@@ -537,7 +541,7 @@ int daStarBase_c::InitResources()
     u8 kind;
     int r3;
 
-    raw = (param1 >> 4) & 0xf;
+    raw = (param1 >> STAR_RAW_PARAM_SHIFT) & STAR_RAW_PARAM_MASK;
     kind = (u8)raw;
     mFlags = 0;
     v0.x = 0;

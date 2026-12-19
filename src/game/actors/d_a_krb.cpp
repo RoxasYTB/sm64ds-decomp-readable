@@ -81,6 +81,16 @@ enum daKrb_c_AssetId {
 #include "daStar_c.h"
 #include "Sublevel.h"
 
+/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
+#define KRB_PARAM1_PARAM_MASK 0xff0f
+#define KRB_REWARD_TYPE_PARAM_SHIFT 4
+#define KRB_REWARD_TYPE_PARAM_MASK 0xf
+#define KRB_HAD_BANK1_CAP_PARAM_SHIFT 8
+#define KRB_HAD_BANK1_CAP_PARAM_MASK 0xf
+#define KRB_STAR_ID_PARAM_SHIFT 0xc
+#define KRB_STAR_ID_PARAM_MASK 0xf
+#define KRB_PARAM1_2_PARAM_MASK 0xf0ff
+
 /* Collider masks: hit flags this actor reacts to / tests for (see DCC_* in dCc_c.h). */
 #define KRB_VULN_FLAGS (DCC_GROUND_POUND | DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_DIVE | DCC_EGG | DCC_EXPLOSION | DCC_YOSHI_TONGUE | DCC_FIRE | DCC_ENEMY | DCC_PLAYER_INTERACT | 0x20800)
 
@@ -471,7 +481,7 @@ void daKrb_c::PayOutReward() {
             ((daStarBase_c *)starMarker)->LinkSilverStarAndStarMarker((daStar_c *)silverStar);
             SpawnSoundObj(1);
         }
-        param1 = GetParam1() & 0xff0f;
+        param1 = GetParam1() & KRB_PARAM1_PARAM_MASK;
         return;
     }
     if (mRewardType != daKrb_c::REWARD_SILVER_STAR_IF_CURRENT)
@@ -482,7 +492,7 @@ void daKrb_c::PayOutReward() {
     dActor_c::Spawn(ACTOR_STARBASE, mStarID | 0x30, mPos, 0, mAreaId, -1);
     dActor_c::Spawn(ACTOR_SILVER_STAR, mStarID | 0x30, mPos, 0, mAreaId, -1);
     mRewardType = daKrb_c::REWARD_SPENT;
-    param1 = GetParam1() & 0xff0f;
+    param1 = GetParam1() & KRB_PARAM1_PARAM_MASK;
     SpawnSoundObj(1);
 }
 
@@ -1434,7 +1444,7 @@ void daKrb_c::OnTurnIntoEgg(daPly_c &playerRef) {
                 UntrackStar(mStarTracked);
                 b4 = 1;
                 dActor_c::Spawn(ACTOR_STARBASE, 0x50, mHomePos, 0, mAreaId, -1);
-                param1 = GetParam1() & 0xff0f;
+                param1 = GetParam1() & KRB_PARAM1_PARAM_MASK;
             } else if (mRewardType == REWARD_SILVER_STAR_IF_CURRENT) {
                 if (mStarID == gVsStarSpawnOrder[gNumVsStarsCollected]) {
                     UntrackStar(mStarTracked);
@@ -1695,10 +1705,10 @@ int daKrb_c::Behavior() {
 int daKrb_c::InitResources() {
     int i;
 
-    mRewardType = (param1 >> 4) & 0xf;
+    mRewardType = (param1 >> KRB_REWARD_TYPE_PARAM_SHIFT) & KRB_REWARD_TYPE_PARAM_MASK;
     mStarTracked = -1;
-    mHadBank1Cap = (param1 >> 8) & 0xf;
-    mStarID = (param1 >> 0xc) & 0xf;
+    mHadBank1Cap = (param1 >> KRB_HAD_BANK1_CAP_PARAM_SHIFT) & KRB_HAD_BANK1_CAP_PARAM_MASK;
+    mStarID = (param1 >> KRB_STAR_ID_PARAM_SHIFT) & KRB_STAR_ID_PARAM_MASK;
 
     if (mRewardType == REWARD_SILVER_STAR) {
         mStarTracked = TrackStar(mStarID, 1);
@@ -1714,7 +1724,7 @@ int daKrb_c::InitResources() {
     AddCap((unsigned char)(param1 & 0xf));
 
     if ((mCapId & 0xf) < 6)
-        param1 = GetParam1() & 0xf0ff;
+        param1 = GetParam1() & KRB_PARAM1_2_PARAM_MASK;
 
     if (DestroyIfCapNotNeeded() == 0)
         return 0;

@@ -57,6 +57,13 @@ enum daJango_c_AssetId {
 #include "LevelRng.h"
 #include "nitro/fx/fx_cp.h"
 
+/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
+#define JANGO_PATH_ID_PARAM_MASK 0xff
+#define JANGO_CARRIED_ITEM_PARAM_SHIFT 8
+#define JANGO_CARRIED_ITEM_PARAM_MASK 0xf
+#define JANGO_HELD_ITEM_PARAM_SHIFT 0xc
+#define JANGO_HELD_ITEM_PARAM_MASK 0xf
+
 /* Frames mBlendAnmModel cross-fades into a new animation over (SetAnim's numBlendFrames). */
 #define JANGO_BLEND_FRAMES 4
 
@@ -218,9 +225,9 @@ int daJango_c::InitResources()
     dExtSimpleModel_c::LoadFile(gLuigiCapModelFile);
     dExtSimpleModel_c::LoadFile(gWarioCapModelFile);
 
-    mPathId = param1 & 0xff;
-    mCarriedItem = (param1 >> 8) & 0xf;
-    mHeldItemParam = (param1 >> 0xc) & 0xf;
+    mPathId = param1 & JANGO_PATH_ID_PARAM_MASK;
+    mCarriedItem = (param1 >> JANGO_CARRIED_ITEM_PARAM_SHIFT) & JANGO_CARRIED_ITEM_PARAM_MASK;
+    mHeldItemParam = (param1 >> JANGO_HELD_ITEM_PARAM_SHIFT) & JANGO_HELD_ITEM_PARAM_MASK;
     if (mPathId < 0)
         mPathId = 0;
     if (mCarriedItem == 0xff)

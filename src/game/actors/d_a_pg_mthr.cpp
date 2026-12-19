@@ -42,6 +42,9 @@ enum d_a_pg_mthr_AssetId {
 #include "math/MtxStack.h"
 #include "player_talk_ids.h"
 
+/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
+#define PG_MTHR_SLOT_PARAM_MASK 0xf
+
 /* Opacity (0..31) of the drop shadow. */
 #define PG_MTHR_SHADOW_ALPHA 15
 
@@ -271,7 +274,7 @@ int daPgMthr_c::StateTalkUpdate() {
                 unsigned starParam;
                 unsigned char slot;
                 mGaveStar = 1;
-                slot = (unsigned char)(param1 & 0xf);
+                slot = (unsigned char)(param1 & PG_MTHR_SLOT_PARAM_MASK);
                 starParam = slot | 0x40;
                 dActor_c::Spawn(ACTOR_POWER_STAR, starParam, mPos, 0, mAreaId, -1);
             }

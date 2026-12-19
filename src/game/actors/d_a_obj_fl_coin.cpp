@@ -71,6 +71,9 @@ enum daObjFl_Coin_c_AssetId {
 #include "SpawnInfo.h"
 #include "sound_data.h"
 
+/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
+#define OBJ_FL_COIN_TYPE_PARAM_MASK 0xf
+
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjFl_Coin_c_ActorId {
     ACTOR_PLAYER = 191,
@@ -153,7 +156,7 @@ s32 daObjFl_Coin_c::InitResources() {
  * dBgW::SetStoodOnCallback, and starts in PIECE_STATE_INIT with the step marked running
  * and the coin spawn still allowed. */
 int daObjFl_Puzzle_c::InitResources() {
-    mType = param1 & 0xf;
+    mType = param1 & OBJ_FL_COIN_TYPE_PARAM_MASK;
     mModel.SetFile(dExtSimpleModel_c::LoadFile(*sFlCoinModelFiles[mType]), 1, -1);
     UpdateModelMatrix();
     UpdateClsnMatrix();

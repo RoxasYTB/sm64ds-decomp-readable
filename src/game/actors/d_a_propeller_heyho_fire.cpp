@@ -31,6 +31,9 @@
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 
+/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
+#define PROPELLER_HEYHO_FIRE_FIRE_VARIANT_PARAM_MASK 0xff
+
 /* Positions are shifted right by this to build a model or shadow matrix translation. */
 #define PROPELLER_HEYHO_FIRE_POS_SHIFT 3
 
@@ -193,7 +196,7 @@ int daPropeller_Heyho_Fire_c::InitResources() {
     BMD_File *file = dExtSimpleModel_c::LoadFile(gYureiMuchoBallModelFile);
     if (mModel.SetFile(file, 1, -1) == 0)
         return 0;
-    mFireVariant = param1 & 0xff;
+    mFireVariant = param1 & PROPELLER_HEYHO_FIRE_FIRE_VARIANT_PARAM_MASK;
     if (mFireVariant > 1)
         mFireVariant = 0;
     mTerminalVelocity = -FX32_CONST(100);

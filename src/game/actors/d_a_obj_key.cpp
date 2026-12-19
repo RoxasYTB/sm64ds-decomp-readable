@@ -66,6 +66,9 @@ enum daObjKey_c_AssetId {
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 
+/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
+#define OBJ_KEY_KIND_PARAM_MASK 7
+
 #pragma defer_codegen off
 
 /* daObjKey_c::mStep in StateFlyToCenter. */
@@ -830,7 +833,7 @@ int daObjKey_c::InitResources()
 {
     Vector3 offset7;
     Vector3 offset;
-    int kind = param1 & 7;
+    int kind = param1 & OBJ_KEY_KIND_PARAM_MASK;
     mState = kind;
     LoadKeyModels(mState);
     dExtFrameCtrl_c::LoadFile(*&gPowerStarWaitAnimationFile);

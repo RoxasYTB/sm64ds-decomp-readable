@@ -33,6 +33,10 @@
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 
+/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
+#define TREE_VARIANT_PARAM_SHIFT 4
+#define TREE_VARIANT_PARAM_MASK 7
+
 /* One tree instance's list node: the billboard/clip center in
  * matrix-shifted units (>> 3, y lifted by kCanopyLift), its cylinder
  * collision, and the list link. operator new allocates 0x4c = sizeof(this). */
@@ -88,7 +92,7 @@ extern "C" SpawnInfo<daTree_c> g_profile_TREE = {
  * a node to its variant's list. Returns 1 when this tree was first. */
 int daTree_c::InitResources()
 {
-    int variant = (param1 >> 4) & 7;
+    int variant = (param1 >> TREE_VARIANT_PARAM_SHIFT) & TREE_VARIANT_PARAM_MASK;
     TreeNode **slot;
     TreeNode *node;
 

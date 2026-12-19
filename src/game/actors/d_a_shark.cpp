@@ -36,6 +36,9 @@ enum daShark_c_AssetId { ASSET_HOJIRO_BMD = 0x0325, ASSET_HOJIRO_SWIM_BCA = 0x03
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
+/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
+#define SHARK_PATH_ID_PARAM_MASK 0xff
+
 /* Positions are shifted right by this to build a model or shadow matrix translation. */
 #define SHARK_POS_SHIFT 3
 
@@ -232,7 +235,7 @@ int daShark_c::InitResources() {
      * before the cylinder init and the second is after it. */
     mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gHojiroModelFile), 1, -1);
     dExtFrameCtrl_c::LoadFile(gHojiroSwimAnimationFile);
-    mPathID = param1 & 0xff;
+    mPathID = param1 & SHARK_PATH_ID_PARAM_MASK;
     if (mPathID < 0)
         mPathID = 0;
     {
