@@ -190,11 +190,11 @@ void dScMgPanel_c::Particle_UpdateAll() {
             if (mParticles[i].stuck == 0) {
                 mParticles[i].x += mParticles[i].vx;
                 mParticles[i].y += mParticles[i].vy;
-                mParticles[i].vy -= 0x300;
+                mParticles[i].vy -= FX32_CONST(0.1875);
                 if (mParticles[i].vx > 0)
-                    mParticles[i].vx += 0xc00;
+                    mParticles[i].vx += FX32_CONST(0.75);
                 else
-                    mParticles[i].vx -= 0xc00;
+                    mParticles[i].vx -= FX32_CONST(0.75);
             }
             mParticles[i].tick += 1;
             if (mParticles[i].tick >= 4) {
@@ -231,9 +231,9 @@ void dScMgPanel_c::Particle_Spawn(int x, int y, int mode) {
                     ((((u32)RandomIntInternal(&gMinigameRng.value) >> 16) & PANEL_RAND_MASK) << 1) >> 15;
             }
             if (x >= FX32_CONST(128))
-                mParticles[i].vx = -0x100;
+                mParticles[i].vx = -FX32_CONST(0.0625);
             else
-                mParticles[i].vx = 0x100;
+                mParticles[i].vx = FX32_CONST(0.0625);
             return;
         }
     }

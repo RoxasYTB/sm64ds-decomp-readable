@@ -364,8 +364,8 @@ void dScMgTrampoline_c::StartRound(int /* arg */) {
 
     sTrmpAnyOnLedge[0] = 0;
     mLevel = 0;
-    if (mLevel > 0x270e)
-        mLevel = 0x270e;
+    if (mLevel > FX32_CONST(2.4409179688))
+        mLevel = FX32_CONST(2.4409179688);
     /* mLevel is u32 on dScMgBase_c (dScMg3DEsp_c's evidence). This function
        divides and takes a remainder of it, where signedness IS codegen -- it
        reads the field SIGNED, which is what this header used to declare
@@ -488,11 +488,11 @@ void dScMgTrampoline_c::UpdateScroll() {
     int level = sTrmpComboCount / 10;
     int oldLevel = mLevel;
     Trmp3DMario_SetSpawnHeight(mScrollY);
-    Trmp3DMario_SetTuning((level << 8) + 0x1000);
+    Trmp3DMario_SetTuning((level << 8) + FX32_CONST(1));
     if (oldLevel != level) {
         mLevel = level;
-        if (mLevel > 0x270e)
-            mLevel = 0x270e;
+        if (mLevel > FX32_CONST(2.4409179688))
+            mLevel = FX32_CONST(2.4409179688);
         if (mScrollTargetY < DEG(0.44)) {
             mScrollHoldTimer = 120;
             Sound::PlayBank2_2D(NCS_SE_MGS_TGRNDUP);
@@ -501,7 +501,7 @@ void dScMgTrampoline_c::UpdateScroll() {
     if (ApproachLinear(mScrollHoldTimer, 0, 1) != 0) {
         if (mScrollY == mScrollTargetY) {
             int target;
-            mScrollTargetY = (level << 3) + 0x20;
+            mScrollTargetY = (level << 3) + FX32_CONST(0.0078125);
             target = mScrollTargetY;
             if (target > 0x50)
                 target = 0x50;

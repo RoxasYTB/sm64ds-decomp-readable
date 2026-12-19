@@ -398,12 +398,12 @@ void dScMgSound_c::StartRound(int mode) {
 
     if (mode == MG_STATE_ROUND_CLEAR) {
         mLevel = mLevel + 1;
-        if (mLevel > 0x270e)
-            mLevel = 0x270e;
+        if (mLevel > FX32_CONST(2.4409179688))
+            mLevel = FX32_CONST(2.4409179688);
     } else {
         mLevel = 0;
-        if (mLevel > 0x270e)
-            mLevel = 0x270e;
+        if (mLevel > FX32_CONST(2.4409179688))
+            mLevel = FX32_CONST(2.4409179688);
 
         active = gMgScene;
         if (active)

@@ -112,7 +112,7 @@ void Puff::Update() {
         return;
     mAngle += DEG(2.8125);
     mSpread = FX_MUL(mSpread, mScale);
-    mVelY -= 0x40;
+    mVelY -= FX32_CONST(0.015625);
     ApproachLinear(mScale, 0x800, 0x10);
     if (ApproachLinear2(mTimer, 0, 1) != 0) {
         if (mIndex != 2)

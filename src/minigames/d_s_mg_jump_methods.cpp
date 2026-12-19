@@ -151,10 +151,10 @@ void dScMgJump_c::StartRound(int arg)
 
     if (arg == MG_STATE_ROUND_CLEAR) {
         mLevel = mLevel + 1;
-        if (mLevel > 0x270e) mLevel = 0x270e;
+        if (mLevel > FX32_CONST(2.4409179688)) mLevel = FX32_CONST(2.4409179688);
     } else if (arg == MG_STATE_GAME_OVER) {
         mLevel = 0;
-        if (mLevel > 0x270e) mLevel = 0x270e;
+        if (mLevel > FX32_CONST(2.4409179688)) mLevel = FX32_CONST(2.4409179688);
         if (gMgScene != 0)
             gMgScene->mHudScore = 0;
         Mg_SubmitScore(mHudScore);
@@ -182,9 +182,9 @@ void dScMgJump_c::StartRound(int arg)
 
     if (mLevel < 0xf)
         sHeyhoCount = 3;
-    else if (mLevel < 0x14)
+    else if (mLevel < FX32_CONST(0.0048828125))
         sHeyhoCount = 4;
-    else if (mLevel < 0x19)
+    else if (mLevel < FX32_CONST(0.0061035156))
         sHeyhoCount = 5;
     else
         sHeyhoCount = 6;

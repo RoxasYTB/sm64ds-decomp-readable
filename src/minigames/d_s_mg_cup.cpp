@@ -452,7 +452,7 @@ void dScMgCup_c::StateShuffle() {
         int volume;
         if (absoluteSpeed < 0)
             absoluteSpeed = -absoluteSpeed;
-        volume = (absoluteSpeed * 0x1f4) / 0x1000;
+        volume = (absoluteSpeed * FX32_CONST(0.1220703125)) / FX32_CONST(1);
         if (volume >= 0x1f4)
             volume = 0x1f4;
         mShuffleSound = Sound_KeepLoopingWithTrackParams(mShuffleSound, NCS_SEQARC_SYSTEM, NCS_SE_MGS_HIKIZUR, 2, 0, volume, 0, 0);
@@ -710,8 +710,8 @@ void dScMgCup_c::StartRound(int msg) {
     mModel.ResetPose();
 
     mLevel = mHudScore;
-    if (mLevel > 0x270e) {
-        mLevel = 0x270e;
+    if (mLevel > FX32_CONST(2.4409179688)) {
+        mLevel = FX32_CONST(2.4409179688);
     }
     Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0xa0, 1, -1, MG_BANNER_STYLE_AUTO);
 }

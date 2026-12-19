@@ -220,10 +220,10 @@ void dScMgCurling_c::Bit_StateFallSlowDown(int index) {
             mBit[index].fallTimer = 0;
         return;
     }
-    if (mBit[index].vy > 0x100) {
-        mBit[index].vy -= 0x10;
-        if ((s16)mBit[index].vy < 0x100)
-            mBit[index].vy = 0x100;
+    if (mBit[index].vy > FX32_CONST(0.0625)) {
+        mBit[index].vy -= FX32_CONST(0.00390625);
+        if ((s16)mBit[index].vy < FX32_CONST(0.0625))
+            mBit[index].vy = FX32_CONST(0.0625);
         return;
     }
     mBit[index].fallState = BIT_FALL_START;
@@ -231,7 +231,7 @@ void dScMgCurling_c::Bit_StateFallSlowDown(int index) {
 
 void dScMgCurling_c::Bit_StateFallSpeedUp(int index) {
     if (mBit[index].fallSpeed > mBit[index].vy) {
-        mBit[index].vy += 0x10;
+        mBit[index].vy += FX32_CONST(0.00390625);
         if (mBit[index].fallSpeed > mBit[index].vy)
             mBit[index].vy = mBit[index].fallSpeed;
     }
@@ -247,7 +247,7 @@ void dScMgCurling_c::Bit_StateFallSpeedUp(int index) {
 
 void dScMgCurling_c::Bit_StateFallStart(int index) {
     mBit[index].vy = 0;
-    mBit[index].fallSpeed = (CURL_RAND(16) << 4) + 0x300;
+    mBit[index].fallSpeed = (CURL_RAND(16) << 4) + FX32_CONST(0.1875);
     mBit[index].fallState = BIT_FALL_SPEED_UP;
     mBit[index].fallTimer = (u8)(CURL_RAND(32) + 32);
 }
@@ -285,10 +285,10 @@ void dScMgCurling_c::BitA_StateDriftLeft(int index) {
             mBit[index].holdTimer = 0;
         return;
     }
-    if (mBit[index].vx > -0x300) {
+    if (mBit[index].vx > -FX32_CONST(0.1875)) {
         mBit[index].vx -= 8;
-        if (mBit[index].vx <= -0x300)
-            mBit[index].vx = 0x300;
+        if (mBit[index].vx <= -FX32_CONST(0.1875))
+            mBit[index].vx = FX32_CONST(0.1875);
     }
     if (mBit[index].driftTimer != 0) {
         mBit[index].driftTimer--;
@@ -309,10 +309,10 @@ void dScMgCurling_c::BitA_StateDriftRight(int index) {
             mBit[index].holdTimer = 0;
         return;
     }
-    if (mBit[index].vx < 0x300) {
+    if (mBit[index].vx < FX32_CONST(0.1875)) {
         mBit[index].vx += 8;
-        if (mBit[index].vx >= 0x300)
-            mBit[index].vx = 0x300;
+        if (mBit[index].vx >= FX32_CONST(0.1875))
+            mBit[index].vx = FX32_CONST(0.1875);
     }
     if (mBit[index].driftTimer != 0) {
         mBit[index].driftTimer--;
@@ -346,11 +346,11 @@ void dScMgCurling_c::BitB_StateDriftStop(int index) {
     mBit[index].x += mBit[index].vx;
     mBit[index].y += mBit[index].vy;
     if (mBit[index].vx > 0) {
-        mBit[index].vx -= 0x20;
+        mBit[index].vx -= FX32_CONST(0.0078125);
         if ((s16)mBit[index].vx < 0)
             mBit[index].vx = 0;
     } else if (mBit[index].vx < 0) {
-        mBit[index].vx += 0x20;
+        mBit[index].vx += FX32_CONST(0.0078125);
         if (mBit[index].vx > 0)
             mBit[index].vx = 0;
     } else {
@@ -367,10 +367,10 @@ void dScMgCurling_c::BitB_StateDriftLeft(int index) {
             mBit[index].holdTimer = 0;
         return;
     }
-    if (mBit[index].vx > -0x400) {
-        mBit[index].vx -= 0x20;
-        if (mBit[index].vx <= -0x400)
-            mBit[index].vx = 0x400;
+    if (mBit[index].vx > -FX32_CONST(0.25)) {
+        mBit[index].vx -= FX32_CONST(0.0078125);
+        if (mBit[index].vx <= -FX32_CONST(0.25))
+            mBit[index].vx = FX32_CONST(0.25);
     }
     if (mBit[index].driftTimer != 0) {
         mBit[index].driftTimer--;
@@ -390,10 +390,10 @@ void dScMgCurling_c::BitB_StateDriftRight(int index) {
             mBit[index].holdTimer = 0;
         return;
     }
-    if (mBit[index].vx < 0x400) {
-        mBit[index].vx += 0x20;
-        if (mBit[index].vx >= 0x400)
-            mBit[index].vx = 0x400;
+    if (mBit[index].vx < FX32_CONST(0.25)) {
+        mBit[index].vx += FX32_CONST(0.0078125);
+        if (mBit[index].vx >= FX32_CONST(0.25))
+            mBit[index].vx = FX32_CONST(0.25);
     }
     if (mBit[index].driftTimer != 0) {
         mBit[index].driftTimer--;
@@ -412,7 +412,7 @@ void dScMgCurling_c::BitB_StatePause(int idx) {
         return;
     }
     mBit[idx].vx = 0;
-    mBit[idx].vy = (CURL_RAND(32) << 4) + 0x600;
+    mBit[idx].vy = (CURL_RAND(32) << 4) + FX32_CONST(0.375);
     mBit[idx].driftState = sCurlingBitBStates[CURL_RAND(2)];
     mBit[idx].holdTimer = (u8)CURL_RAND(16);
     mBit[idx].driftTimer = (u8)(CURL_RAND(48) + 48);
