@@ -35,6 +35,7 @@ enum dScMgMemory2_c_AssetId { ASSET_D_2D_MG_CARD_NCL_BIN = 0x00bb };
 #include "nitro/gx/gx_load.h"
 #include "nitro/gx/gx_bgcnt.h"
 #include "sound_data.h"
+#include "mg_limits.h"
 
 /* Indices into sMemory2StateTable, named after the state each row runs. */
 #define MEMORY2_SETUP  0
@@ -645,7 +646,7 @@ void dScMgMemory2_c::ResultWait() {
             Mg_SetSharedState(MG_STATE_WIN);
             scene = gMgScene;
             if (scene != 0) {
-                if (scene->mHudScore < 0x270f)
+                if (scene->mHudScore < MG_COUNTER_MAX)
                     scene->mHudScore += 1;
                 if (scene->mHudScore > scene->mBestHudScore)
                     scene->mBestHudScore = scene->mHudScore;
@@ -1143,7 +1144,7 @@ s32 dScMgMemory2_c::InitResources() {
     GXS_LoadOBJPltt(palette, 0, 0x100);
     Deallocate(art);
     Deallocate(palette);
-    gSubScreenLayers = 0x18;
+    gSubScreenLayers = DISPLAY_LAYER_BG3 | DISPLAY_LAYER_OBJ;
     ResetGame();
     /* 0x4660..0x471c is dScMgSingle3DBase_c's minigame camera. */
     Camera_InitDealerView(&mCamera);

@@ -30,6 +30,7 @@
 #include "LevelRng.h"
 #include "sound_data.h"
 #include "dExtFrameCtrl_c.h"
+#include "mg_limits.h"
 
 /* File 0x217 / 0x218 resource handles. The static initializer registers
  * their destructors. */
@@ -1853,7 +1854,7 @@ void Heyho::Settle() {
         a->callbackScale = t;
 
     ApproachLinear(sHeyhoUnsettledCount, 0, 1);
-    ApproachLinear(sJumpComboCount, 9999, 1);
+    ApproachLinear(sJumpComboCount, MG_COUNTER_MAX, 1);
 
     if (sHeyhoScorePopups != 0) {
         if (mPos.y > 0) {

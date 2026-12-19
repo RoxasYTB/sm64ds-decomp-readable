@@ -100,6 +100,7 @@ enum dMeter_c_AssetId {
 #include "owner_language_ids.h"
 #include "meter_ids.h"
 #include "nitro/pad/pad.h"
+#include "nitro/hw/registers.h"
 
 /* Files loaded by id: the ov000 file table and the archives name them. */
 #define ASSET_D_2D_BATTLE_CMN_ICON_E_NCG_BIN 0xa003
@@ -789,7 +790,7 @@ void dMeter_c::UpdateVsTimer() {
             gGameOverScreenActive = 1;
             gVsTimerTickTimer = 60;
             Sound_PlayBank2_2D(NCS_SE_SYS_FINISH);
-            gSubScreenLayers &= ~4;
+            gSubScreenLayers &= ~DISPLAY_LAYER_BG2;
         }
     }
 

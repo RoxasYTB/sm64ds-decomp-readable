@@ -568,7 +568,7 @@ s32 dMap_c::Behavior() {
             gMsgBoxOpen == 0 &&
             ((touching = gControllerInputs[gActivePlayerSlot].touching) != 0 ||
              this->mTouchCircleTimer != 0)) {
-            gSubScreenLayers |= 4;
+            gSubScreenLayers |= DISPLAY_LAYER_BG2;
             if (touching != 0) {
                 this->mTouchCircleTimer = 30;
                 SetSubBg2Offset(256 - gControllerInputs[gActivePlayerSlot].tx,
@@ -583,7 +583,7 @@ s32 dMap_c::Behavior() {
                                       GX_BG_SCRBASE_0xa800, GX_BG_CHARBASE_0x00000);
         } else {
             if (IsVsMode() || (gSaveBlock.file.flags2 & FILE_FLAGS2_INTRO_DONE)) {
-                gSubScreenLayers &= ~4;
+                gSubScreenLayers &= ~DISPLAY_LAYER_BG2;
                 if (!(u8)flagsOr) {
                     GXS_SetVisiblePlane(gSubScreenLayers);
                     G2S_BlendNone();
@@ -593,7 +593,7 @@ s32 dMap_c::Behavior() {
         }
     } else {
         if ((gSaveBlock.file.flags2 & FILE_FLAGS2_INTRO_DONE) || gTransitionFader != 0)
-            gSubScreenLayers &= ~4;
+            gSubScreenLayers &= ~DISPLAY_LAYER_BG2;
     }
 
     if (cam != 0) {

@@ -1448,7 +1448,7 @@ int dScMgCoin_c::InitResources() {
     DecompressLZ16(b, G2_GetOBJCharPtr());
     GX_LoadOBJPltt(a, 0, 0x100);
 
-    gSubScreenLayers |= 8;
+    gSubScreenLayers |= DISPLAY_LAYER_BG3;
     G2S_SetBG3Priority(3);
     G2S_SetBG3ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x9000,
                           GX_BG_CHARBASE_0x10000);

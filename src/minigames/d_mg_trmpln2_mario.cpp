@@ -2,6 +2,7 @@
 
 #include "Particle__System.h"
 #include "ParticleIds.h"
+#include "mg_limits.h"
 #pragma defer_codegen off
 #include "types.h"
 #include "nitro/fx/fx.h"
@@ -1059,7 +1060,7 @@ void dMgTrmpln3DMario_c::StateGoal() {
         return;
 
     PlayBank2AtScreenX(NCS_SE_MGS_GOLSTA, 0x100000);
-    ApproachLinear(sTrmpComboCount, 0x270f, 1);
+    ApproachLinear(sTrmpComboCount, MG_COUNTER_MAX, 1);
     sTrmpMariosInPlay -= 1;
     sTrmpMariosOnLedges -= 1;
 

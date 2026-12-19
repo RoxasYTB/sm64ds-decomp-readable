@@ -38,6 +38,7 @@
 #include "nitro/fx/fx_trig.h"
 #include "sound_data.h"
 #include "mg_banner_ids.h"
+#include "mg_limits.h"
 
 #pragma defer_codegen off
 
@@ -407,14 +408,14 @@ s32 dScMgFlower_c::Behavior() {
                             Mg_ShowBanner(MG_BANNER_LOVE, 0x80, 0x18, 0, -1, MG_BANNER_STYLE_AUTO);
                             Sound::PlayBank2_2D(NCS_SE_MGH_HANA_SUKI);
                             mScore += 3;
-                            if (mScore > 0x270f)
-                                mScore = 0x270f;
+                            if (mScore > MG_COUNTER_MAX)
+                                mScore = MG_COUNTER_MAX;
                         } else {
                             Mg_ShowBanner(MG_BANNER_LIKE, 0x80, 0x18, 0, -1, MG_BANNER_STYLE_AUTO);
                             Sound::PlayBank2_2D(NCS_SE_MGH_HANA_SUKI2);
                             mScore += 1;
-                            if (mScore > 0x270f)
-                                mScore = 0x270f;
+                            if (mScore > MG_COUNTER_MAX)
+                                mScore = MG_COUNTER_MAX;
                         }
                     } else {
                         mFaceSprite = 4;
@@ -510,7 +511,7 @@ s32 dScMgFlower_c::InitResources() {
     G2S_SetBlendAlpha(4, 8, 6, 0xa);
 
     gMainScreenLayers |= DISPLAY_LAYER_BG2;
-    gSubScreenLayers |= 0xc;
+    gSubScreenLayers |= DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3;
 
     fileData = Ov004_LoadFileByPath(&sFlowerNcgPath);
     DecompressLZ16(fileData, G2_GetOBJCharPtr());

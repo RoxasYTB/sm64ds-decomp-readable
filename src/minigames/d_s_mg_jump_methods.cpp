@@ -27,6 +27,7 @@
 #include "math/CalcLib.h"
 #include "SpawnInfo.h"
 #include "mg_banner_ids.h"
+#include "mg_limits.h"
 
 /* Asset ids loaded by id, with the names the other loaders of the same file give them. */
 #define ASSET_D_2D_MG_JUMP_NCL_BIN 0x00d1
@@ -388,7 +389,7 @@ void dScMgJump_c::State_Final()
       return;
   dScMgBase_c *shared = gMgScene;
   if(shared != 0){
-    if(shared->mHudScore < 0x270f){
+    if(shared->mHudScore < MG_COUNTER_MAX){
       shared->mHudScore += 1;
     }
     if(shared->mHudScore > shared->mBestHudScore){

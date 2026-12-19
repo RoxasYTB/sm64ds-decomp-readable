@@ -45,6 +45,7 @@
 #include "sound_data.h"
 #include "mg_banner_ids.h"
 #include "dExtFrameCtrl_c.h"
+#include "mg_limits.h"
 
 /* Files loaded by id: the ov000 file table and the archives name them. */
 #define ASSET_D_2D_MG_3D_ESP_NCG_BIN    0x0008
@@ -1074,7 +1075,7 @@ void dScMg3DEsp_c::Results() {
                     idx -= 5;
                 if (gMgScene != 0) {
                     dScMgBase_c *g = gMgScene;
-                    if (g->mHudScore < 9999)
+                    if (g->mHudScore < MG_COUNTER_MAX)
                         g->mHudScore++;
                     if (g->mHudScore > g->mBestHudScore)
                         g->mBestHudScore = g->mHudScore;
@@ -1241,7 +1242,7 @@ s32 dScMg3DEsp_c::InitResources()
     void *r4v;
 
     gMainScreenLayers = DISPLAY_LAYER_BG0 | DISPLAY_LAYER_OBJ;
-    gSubScreenLayers = 0x10;
+    gSubScreenLayers = DISPLAY_LAYER_OBJ;
     G3X_SetFog(false, 0, 2, 0x1000);
     InitialiseVramGlobals();
 
@@ -1274,7 +1275,7 @@ s32 dScMg3DEsp_c::InitResources()
     mModel1.mat4x3 = sEsp3DIdentityMtx;
     mModel2.mat4x3 = identity;
 
-    gSubScreenLayers |= 4;
+    gSubScreenLayers |= DISPLAY_LAYER_BG2;
     /* sub BG2CNT, then the sub BG2 scroll offsets */
     G2S_SetBG2Priority(0);
     G2S_BG2Mosaic(0);

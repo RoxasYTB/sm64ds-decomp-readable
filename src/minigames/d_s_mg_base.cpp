@@ -46,6 +46,7 @@
 #include "Short2.h"
 #include "mg_display_mode_ids.h"
 #include "owner_language_ids.h"
+#include "mg_limits.h"
 
 /* Files loaded by id: the ov000 file table and the archives name them. */
 #define ASSET_D_2D_MG_COMMON_NCL_BIN 0x00c3
@@ -855,12 +856,12 @@ void Mg_SaveRecordPair(int first, int second) {
         v0 = gMgMenuRow.recordDefaults.v[0];
         v1 = gMgMenuRow.recordDefaults.v[1];
     } else {
-        if (v0 > 9999) v0 = 9999;
+        if (v0 > MG_COUNTER_MAX) v0 = MG_COUNTER_MAX;
     }
     if (v1 <= 0) {
         v1 = gMgMenuRow.recordDefaults.v[1];
     } else {
-        if (v1 > 9999) v1 = 9999;
+        if (v1 > MG_COUNTER_MAX) v1 = MG_COUNTER_MAX;
     }
     if (v0 == Mg_GetSavedRecord0()) {
         if (v1 == Mg_GetSavedRecord1()) return;
@@ -1988,7 +1989,7 @@ void dScMgBase_c::SaveScreenForMenu() {
     Message::OpenMessage(mSceneKind);
 
     gMainScreenLayers = DISPLAY_LAYER_BG1 | DISPLAY_LAYER_OBJ;
-    gSubScreenLayers = 0x10;
+    gSubScreenLayers = DISPLAY_LAYER_OBJ;
 
     if (GetDisplayMode() != MG_DISPLAY_D3D) {
         int *vram = (int *)((u8 *)G2S_GetOBJCharPtr() + 0x6000);
@@ -3329,8 +3330,8 @@ void dScMgBase_c::SubCredits(int val) {
     credits -= val;
     if (credits < 0)
         credits = 0;
-    else if (credits > 9999)
-        credits = 9999;
+    else if (credits > MG_COUNTER_MAX)
+        credits = MG_COUNTER_MAX;
     mCredits = credits;
 }
 
@@ -3339,8 +3340,8 @@ void dScMgBase_c::AddCredits(s32 delta) {
     s32 credits = mCredits + delta;
     if (credits < 0)
         credits = 0;
-    else if (credits > 9999)
-        credits = 9999;
+    else if (credits > MG_COUNTER_MAX)
+        credits = MG_COUNTER_MAX;
     mCredits = credits;
 }
 
@@ -3577,7 +3578,7 @@ void Mg_DrawNumberRotated(int x, int y, int value, int a3, int a4, int scale, u1
     int idx;
     int te, hu, th;
 
-    if (value >= 9999) value = 9999;
+    if (value >= MG_COUNTER_MAX) value = MG_COUNTER_MAX;
     te = hu = th = 0;
     while (value >= 1000) { value -= 1000; th++; }
     while (value >= 100) { value -= 100; hu++; }
@@ -3756,7 +3757,7 @@ void dScMgBase_c::InitEngines() {
     GX_LoadOBJPltt(p, 0x100u, 0x100u);
     GXS_LoadOBJPltt(p, 0x100u, 0x100u);
     Ov004_Deallocate(p);
-    gSubScreenLayers = 0x10;
+    gSubScreenLayers = DISPLAY_LAYER_OBJ;
     sMgGraphCallback.mScene = this;
     gGraphCallback = &sMgGraphCallback;
     Mg_ResetOverlays();
@@ -3823,7 +3824,7 @@ void dScMgBase_c::InitSubScreenBg() {
     G2S_BG1Mosaic(false);
     G2S_SetBG1Priority(0);
     SetSubBg1Offset(0, 0);
-    gSubScreenLayers &= ~2;
+    gSubScreenLayers &= ~DISPLAY_LAYER_BG1;
     f = GetGameLanguage();
     LoadCompressedFileAt(sMgOptionNcgByLanguage[f], (void *)G2S_GetBG1CharPtr());
     LoadCompressedFileAt(ASSET_D_2D_MG_BG_OPTION_NSC_BIN, G2S_GetBG1ScrPtr());

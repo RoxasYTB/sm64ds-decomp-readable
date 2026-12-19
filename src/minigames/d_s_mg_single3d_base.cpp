@@ -74,7 +74,7 @@ void dScMgSingle3DBase_c::InitEngines()
     Mg_ResetBgOffsets(); /* zero all eight BG scroll offsets */
     Mg_DisableAllBanks(); /* GX::DisableAllBanks */
     gMainScreenLayers = DISPLAY_LAYER_OBJ;
-    gSubScreenLayers = 0x10;
+    gSubScreenLayers = DISPLAY_LAYER_OBJ;
     GX_SetBGCharOffset(0);
     GX_SetBGScrOffset(0);
     GX_SetBankForBG(GX_VRAM_BG_128_B);
@@ -154,7 +154,7 @@ int dScMgSingle3DBase_c::GetDisplayMode()
  * buffer. */
 void LoadCard2SubBg3(void *) {
     void *fileData = LoadFile(ASSET_D_2D_MG_BG_CARD2_NCG_BIN);
-    gSubScreenLayers |= 8;
+    gSubScreenLayers |= DISPLAY_LAYER_BG3;
     G2S_SetBG3ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x1000,
                           GX_BG_CHARBASE_0x14000);
     DecompressLZ16(fileData, G2S_GetBG3CharPtr());

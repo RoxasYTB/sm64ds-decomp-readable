@@ -2376,7 +2376,7 @@ s32 dScMgPachinko2_c::InitResources() {
     DecompressLZ16(objChar, G2_GetOBJCharPtr());
     GX_LoadOBJPltt(objPltt, 0, 0x100);
 
-    gSubScreenLayers |= 0xd; /* sub BG0, BG2 and BG3 on */
+    gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3;
     G2S_SetBG2Priority(0);
     G2S_BG2Mosaic(0);
     G2S_SetBG2Offset(0, 0);

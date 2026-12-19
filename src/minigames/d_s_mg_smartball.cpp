@@ -4827,7 +4827,7 @@ s32 dScMgSmartball_c::Behavior() {
         UpdateScores();
         mPromptEnabled = 0;
         if (mResultTimer == 0) {
-            gSubScreenLayers |= 1;
+            gSubScreenLayers |= DISPLAY_LAYER_BG0;
         }
         if (mResultSlideX > 0) {
             mResultSlideX -= 4;
@@ -4889,7 +4889,7 @@ void dScMgSmartball_c::InitSubScreenBg() {
     G2S_BG1Mosaic(0);
     G2S_SetBG1Priority(0);
     SetSubBg1Offset(0, 0);
-    gSubScreenLayers &= ~2;
+    gSubScreenLayers &= ~DISPLAY_LAYER_BG1;
     f = GetGameLanguage();
     LoadCompressedFileAt(sSmartballOptionNcgByLanguage[f], (void *)G2S_GetBG1CharPtr());
     LoadCompressedFileAt(ASSET_D_2D_MG_BG_OPTION_NSC_BIN, G2S_GetBG1ScrPtr());
@@ -5015,7 +5015,7 @@ s32 dScMgSmartball_c::InitResources() {
     }
     gMainScreenLayers &= ~DISPLAY_LAYER_BG0;
     gMainScreenLayers |= DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3;
-    gSubScreenLayers |= 0xd;
+    gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3;
     f = Ov004_LoadFileByPath(&sSmartballNclPath);
     DC_FlushRange(f, 0x100);
     GX_LoadOBJPltt(f, 0, 0x100);

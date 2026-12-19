@@ -23,6 +23,7 @@ enum d_s_mg_bsc_AssetId { ASSET_D_2D_MG_BIG_SMALL_NCL_BIN = 0x00b3 };
 #include "SpawnInfo.h"
 #include "OamAttr.h"
 #include "sound_data.h"
+#include "mg_limits.h"
 
 int sBscBigSmallNcgByLanguage[5] = {178, 180, 175, 176, 177};
 
@@ -389,7 +390,7 @@ void dScMgBSC_c::StateJudgeCards() {
         return;
 
     if (mCardValue[mChosenCard] > mCardValue[mOtherCard]) {
-        if (mHudScore < 0x270f) {
+        if (mHudScore < MG_COUNTER_MAX) {
             score = &mHudScore;
             *score = *score + 1;
         }

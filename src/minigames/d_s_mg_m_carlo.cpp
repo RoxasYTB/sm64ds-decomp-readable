@@ -29,6 +29,7 @@ enum d_s_mg_m_carlo_AssetId { ASSET_D_2D_MG_CARD_NCL_BIN = 0x00bb };
 #include "nitro/gx/gx_bgcnt.h"
 #include "Vector2.h"
 #include "sound_data.h"
+#include "mg_limits.h"
 extern "C" void FreeGfxSlotsById(int);
 extern "C" void Hud_RenderSprite(OamAttr *attr, int, int, int, int);
 extern "C" s32 GetGameLanguage(void);
@@ -327,7 +328,7 @@ s32 dScMgMCarlo_c::Behavior() {
                         {
                             dScMgBase_c *active = gMgScene;
                             if (active != 0) {
-                                if (active->mHudScore < 0x270f)
+                                if (active->mHudScore < MG_COUNTER_MAX)
                                     active->mHudScore = active->mHudScore + 1;
                                 if (active->mHudScore > active->mBestHudScore)
                                     active->mBestHudScore = active->mHudScore;

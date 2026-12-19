@@ -25,6 +25,17 @@
 #include "math/CalcLib.h"
 #include "Vector2.h"
 #include "sound_data.h"
+#include "mg_limits.h"
+
+/* A card's state (mState) and the board's 5x4 slots */
+#define MC2_CARD_WAITING 0
+#define MC2_CARD_DEALING 1
+#define MC2_CARD_IDLE    2
+#define MC2_CARD_PICKED  3
+#define MC2_CARD_SLIDING 4
+#define MC2_CARD_LEAVING 5
+#define MC2_BOARD_SLOTS  0x14
+#define MC2_LAST_SLOT    0x13
 
 /* Asset ids loaded by id, with the names the other loaders of the same file give them. */
 #define ASSET_D_2D_MG_CARD_NCL_BIN 0x00bb
@@ -138,7 +149,7 @@ s32 dScMgMCarlo2_c::InitResources()
     Deallocate(tiles);
     Deallocate(palette);
     gMainScreenLayers = DISPLAY_LAYER_BG0 | DISPLAY_LAYER_OBJ;
-    gSubScreenLayers = 0x18;
+    gSubScreenLayers = DISPLAY_LAYER_BG3 | DISPLAY_LAYER_OBJ;
     G2_SetBG0Priority(1);
     G2S_SetBG1Priority(0);
     Camera_InitDealerView(&mCamera);
@@ -288,8 +299,8 @@ s32 dScMgMCarlo2_c::Render()
     Camera_InitDealerView(&mCamera);
 
     score = sMCarlo2Score;
-    if (score > 0x270f)
-        score = 0x270f;
+    if (score > MG_COUNTER_MAX)
+        score = MG_COUNTER_MAX;
     Mg_DrawNumber(0xe8, 0x28, score, 1, -1, 0, 0);
 
     RenderOamMainScreen(sMCarloHudSprite, 232, 24, -1, -1);
@@ -328,18 +339,18 @@ s32 dScMgMCarlo2_c::CleanupResources()
 
 void dMgMCarlo2CardObj_c::Init(int slot){
     mSlot = slot;
-    if (slot >= 0x14) {
+    if (slot >= MC2_BOARD_SLOTS) {
         mDealDelay = 1;
     } else {
         mDealDelay = (((slot % 5) << 1) + 1);
     }
     mLift = 0;
-    if (slot == 0x13)
+    if (slot == MC2_LAST_SLOT)
         sMCarlo2CardsTail = this;
     mVisible = 1;
     mStep.x = 0;
     mStep.y = 0;
-    mState = 0;
+    mState = MC2_CARD_WAITING;
     mFace = dScMgMCarlo2_c::DrawCardValue();
     mNext = 0;
     mPrev = mNext;
@@ -349,21 +360,21 @@ void dMgMCarlo2CardObj_c::DealIn(int slot)
 {
     Vector2 delta;
 
-    if (slot >= 0x14)
+    if (slot >= MC2_BOARD_SLOTS)
         return;
 
-    if (mSlot >= 0x14) {
+    if (mSlot >= MC2_BOARD_SLOTS) {
         mPos.x = (0x70 - ((sMCarlo2DeckSize >> 2) << 1)) << 12;
         mPos.y = -FX32_CONST(48);
         sMCarlo2CardsTail = this;
-        mState = 1;
-    } else if (mState == 0) {
+        mState = MC2_CARD_DEALING;
+    } else if (mState == MC2_CARD_WAITING) {
         mPos.x = (0x70 - ((sMCarlo2DeckSize >> 2) << 1)) << 12;
         mPos.y = -FX32_CONST(48);
-        mState = 4;
+        mState = MC2_CARD_SLIDING;
         sMCarlo2CardsMoving++;
     } else {
-        mState = 4;
+        mState = MC2_CARD_SLIDING;
         sMCarlo2CardsMoving++;
     }
 
@@ -384,7 +395,7 @@ void dMgMCarlo2CardObj_c::DealIn(int slot)
 
 void dMgMCarlo2CardObj_c::FlipAway(int order) {
     mDealDelay = ((4 - order % 5) * 2);
-    mState = 5;
+    mState = MC2_CARD_LEAVING;
 }
 
 int dMgMCarlo2CardObj_c::IsPairWith(dMgMCarlo2CardObj_c *other)
@@ -435,14 +446,14 @@ int dMgMCarlo2CardObj_c::HitTest()
 void dMgMCarlo2CardObj_c::Update(int slot)
 {
     switch (mState) {
-    case 0:
+    case MC2_CARD_WAITING:
         mDealDelay--;
         if (mDealDelay != 0)
             return;
         sMCarlo2DeckSize--;
         DealIn(slot);
         return;
-    case 2:
+    case MC2_CARD_IDLE:
         if (mSlot != slot) {
             DealIn(slot);
             return;
@@ -451,25 +462,25 @@ void dMgMCarlo2CardObj_c::Update(int slot)
             return;
         if (sMCarlo2FirstPick == 0) {
             sMCarlo2FirstPick = this;
-            mState = 3;
+            mState = MC2_CARD_PICKED;
             Sound::PlayBank2_2D(NCS_SE_MGM_C_TOUCH);
             return;
         }
         if (IsPairWith(sMCarlo2FirstPick) != 0) {
             sMCarlo2SecondPick = this;
             sMCarlo2BoardDelay[0] = 32;
-            mState = 3;
+            mState = MC2_CARD_PICKED;
             Sound::PlayBank2_2D(NCS_SE_MGM_C_SOROU);
             return;
         }
-        sMCarlo2FirstPick->mState = 2;
+        sMCarlo2FirstPick->mState = MC2_CARD_IDLE;
         sMCarlo2FirstPick = 0;
         Sound_PlayBank2_2D(NCS_SE_SYS_BUZZER);
         return;
-    case 3:
+    case MC2_CARD_PICKED:
         if (HitTest() == 0)
             return;
-        mState = 2;
+        mState = MC2_CARD_IDLE;
         if (sMCarlo2FirstPick != this)
             return;
         if (sMCarlo2SecondPick != 0)
@@ -477,8 +488,8 @@ void dMgMCarlo2CardObj_c::Update(int slot)
         Sound::PlayBank2_2D(NCS_SE_MGM_C_CANCEL);
         sMCarlo2FirstPick = 0;
         return;
-    case 1:
-    case 4:
+    case MC2_CARD_DEALING:
+    case MC2_CARD_SLIDING:
         ApproachLinear(mPos.x, mTarget.x, mStep.x);
         ApproachLinear(mPos.y, mTarget.y, mStep.y);
         ApproachLinear(mLift, 0x4000, 0x300);
@@ -486,12 +497,12 @@ void dMgMCarlo2CardObj_c::Update(int slot)
             return;
         if (mLift != 0x4000)
             return;
-        mState = 2;
+        mState = MC2_CARD_IDLE;
         ApproachLinear2(sMCarlo2CardsMoving, 0, 1);
         mStep.x = 0;
         mStep.y = 0;
         return;
-    case 5:
+    case MC2_CARD_LEAVING:
         if (ApproachLinear2(mDealDelay, 0, 1) == 0)
             return;
         ApproachLinear(mPos.x, -0x30000, 0x10000);
@@ -503,8 +514,8 @@ void dMgMCarlo2CardObj_c::Render()
     unsigned char state;
     if (mVisible == 0) return;
     state = mState;
-    if (state == 0) return;
-    if (state == 3) {
+    if (state == MC2_CARD_WAITING) return;
+    if (state == MC2_CARD_PICKED) {
         if ((gGlobalTimer & 8) != 0)
             return;
     }
@@ -590,7 +601,7 @@ int dScMgMCarlo2_c::BoardBusy() {
     int ret = 1;
     int dealt = (sMCarlo2DealProgress << 4) >> 0x10;
     int wanted = sMCarlo2CardsWanted;
-    if (wanted > 0x14) wanted = 0x14;
+    if (wanted > MC2_BOARD_SLOTS) wanted = MC2_BOARD_SLOTS;
     if (dealt == wanted && sMCarlo2CardsMoving == 0) {
         if (sMCarlo2FirstPick == 0 || sMCarlo2SecondPick == 0) {
             ret = 0;
@@ -605,8 +616,8 @@ int dScMgMCarlo2_c::BoardReady() {
     int ready = 0;
     int wanted = sMCarlo2CardsWanted;
 
-    if (wanted > 0x14) {
-        wanted = 0x14;
+    if (wanted > MC2_BOARD_SLOTS) {
+        wanted = MC2_BOARD_SLOTS;
     }
     if (dealt == wanted && sMCarlo2CardsMoving == 0 &&
         (sMCarlo2FirstPick == 0 || sMCarlo2SecondPick == 0)) {
@@ -722,11 +733,11 @@ void dScMgMCarlo2_c::UpdateBoard()
 
             sMCarlo2SecondPick = 0;
             sMCarlo2FirstPick = 0;
-            ApproachLinear2(sMCarlo2Score, 0x270f, 2);
+            ApproachLinear2(sMCarlo2Score, MG_COUNTER_MAX, 2);
             ApproachLinear2(sMCarlo2CardsWanted, 0, 2);
             Mg_SubmitScore(sMCarlo2Score);
 
-            if (sMCarlo2CardsWanted <= 0x14) {
+            if (sMCarlo2CardsWanted <= MC2_BOARD_SLOTS) {
                 {
                     int i = 0;
                     s16 idx = sMCarlo2BoardStep;
@@ -772,8 +783,8 @@ void dScMgMCarlo2_c::UpdateBoard()
                     }
                 }
                 ApproachLinear2(sMCarlo2BoardStep, 9, 1);
-                sMCarlo2DeckSize += 0x14;
-                sMCarlo2CardsWanted += 0x14;
+                sMCarlo2DeckSize += MC2_BOARD_SLOTS;
+                sMCarlo2CardsWanted += MC2_BOARD_SLOTS;
             }
         }
         {
@@ -782,7 +793,7 @@ void dScMgMCarlo2_c::UpdateBoard()
                 return;
             do {
                 if (head == 0) return;
-                if (head->mState == 1)
+                if (head->mState == MC2_CARD_DEALING)
                     head->Update(i);
                 i = i + 1;
                 head = head->mNext;
@@ -790,7 +801,7 @@ void dScMgMCarlo2_c::UpdateBoard()
         }
     } else {
         int v = sMCarlo2CardsWanted;
-        if (v > 0x14) v = 0x14;
+        if (v > MC2_BOARD_SLOTS) v = MC2_BOARD_SLOTS;
         ApproachLinear(sMCarlo2DealProgress, v << 12, 0x800);
         {
             s16 i = 0;

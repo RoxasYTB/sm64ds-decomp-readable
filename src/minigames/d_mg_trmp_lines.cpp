@@ -32,6 +32,7 @@
 #include "MgCamera.h"
 #include "sound_data.h"
 #include "dExtFrameCtrl_c.h"
+#include "mg_limits.h"
 
 #pragma defer_codegen off
 
@@ -543,7 +544,7 @@ void TrmpItem::UpdateWithJumper(TrampolineObjectCallbacks *jumperObject, int arg
         sTrmpItems[itemIndex].ReflectOffLine(jumper);
         if (sTrmpItems[itemIndex].HitTest2D(jumper, arg1) == 0)
             continue;
-        ApproachLinear(sTrmpItemsHit, 0x270f, 1);
+        ApproachLinear(sTrmpItemsHit, MG_COUNTER_MAX, 1);
         hitCount = jumper->mItemHitCount;
         // Double the award for each prior hit, up to six doublings.
         scoreIncrement = 100;

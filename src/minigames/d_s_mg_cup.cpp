@@ -29,6 +29,7 @@ enum dScMgCup_c_AssetId {
 #include "Sound.h"
 #include "nitro/fx/fx_cp.h"
 #include "mg_banner_ids.h"
+#include "mg_limits.h"
 
 /* Indices into sCupStateTable, named after the state each row runs. */
 #define CUP_SETUP           0
@@ -331,7 +332,7 @@ void dScMgCup_c::StateFinish() {
     if (mTimer > 0)
         return;
     if (mCorrect != 0) {
-        if (mHudScore < 0x270f)
+        if (mHudScore < MG_COUNTER_MAX)
             mHudScore += 1;
         if (mHudScore > mBestHudScore)
             mBestHudScore = mHudScore;
@@ -797,14 +798,14 @@ s32 dScMgCup_c::InitResources() {
     G2S_SetBG0Priority(0);
     SetSubBg0Offset(0, 0);
 
-    gSubScreenLayers |= 1;
+    gSubScreenLayers |= DISPLAY_LAYER_BG0;
     G2S_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x2000,
                           GX_BG_CHARBASE_0x14000);
     G2S_BG2Mosaic(false);
     G2S_SetBG2Priority(3);
     SetSubBg2Offset(0, 0);
 
-    gSubScreenLayers |= 4;
+    gSubScreenLayers |= DISPLAY_LAYER_BG2;
 
     LoadCompressedFileAt(ASSET_D_2D_MG_BG_CUP_NCG_BIN, (char *)G2S_GetBG2CharPtr() + 0x4000);
     file = LoadFile(ASSET_D_2D_MG_BG_CUP_NCL_BIN);

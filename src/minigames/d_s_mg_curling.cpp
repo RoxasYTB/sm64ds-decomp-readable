@@ -1405,7 +1405,7 @@ s32 dScMgCurling_c::InitResources() {
         DecompressLZ16(c7, G2_GetOBJCharPtr());
         GX_LoadOBJPltt(c8, 0, 0x100);
 
-        gSubScreenLayers |= 4;
+        gSubScreenLayers |= DISPLAY_LAYER_BG2;
         G2S_SetBG2Priority(2);
         G2S_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x4000,
                               GX_BG_CHARBASE_0x14000);

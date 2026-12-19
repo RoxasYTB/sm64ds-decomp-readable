@@ -50,6 +50,7 @@
 #include "cstd.h"
 #include "nitro/gx/gx_load.h"
 #include "mg_banner_ids.h"
+#include "mg_limits.h"
 
 /* Files loaded by id: the ov000 file table and the archives name them. */
 #define ASSET_D_2D_MG_BG_TERESA1_NCG_BIN     0x009b
@@ -1099,7 +1100,7 @@ void dScMgTeresa_c::Reveal_StateFinish(int idx) {
     mReveal[idx].active = 0;
     Marker_Hide();
     gMainScreenLayers |= DISPLAY_LAYER_BG2;
-    gSubScreenLayers |= 1;
+    gSubScreenLayers |= DISPLAY_LAYER_BG0;
     Sound::PlayBank2_2D(NCS_SE_MGS_TOFF);
     mSceneState = SCENE_PLAY;
     StartBoosHiding();
@@ -2090,7 +2091,7 @@ void dScMgTeresa_c::Scene_StateResult() {
         Mg_SetSharedState(MG_STATE_ROUND_CLEAR);
         scene = gMgScene;
         if (scene != 0) {
-            if (scene->mHudScore < 0x270f) {
+            if (scene->mHudScore < MG_COUNTER_MAX) {
                 scene->mHudScore += 1;
             }
             if (scene->mHudScore > scene->mBestHudScore) {
@@ -2372,7 +2373,7 @@ s32 dScMgTeresa_c::InitResources()
         fc = 0x1111;
         MI_CpuFill16(p, fc, 0x6000);
     }
-    gSubScreenLayers |= 4;
+    gSubScreenLayers |= DISPLAY_LAYER_BG2;
     G2S_SetBG2Priority(1);
     G2S_BG2Mosaic(0);
     G2S_SetBG2Offset(0, 0);

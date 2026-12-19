@@ -34,6 +34,7 @@ enum dScMgSound_c_AssetId {
 #include "Matrix2x2.h"
 #include "sound_data.h"
 #include "mg_banner_ids.h"
+#include "mg_limits.h"
 
 /* mPops[].phase: the row of the pop's own table (sSoundPop00Table to
    sSoundPop12Table) it runs; every table has the same three rows. */
@@ -253,7 +254,7 @@ s32 dScMgSound_c::InitResources() {
     DecompressLZ16(objChars, G2_GetOBJCharPtr());
     GX_LoadOBJPltt(objPltt, 0, 0x100);
 
-    gSubScreenLayers |= 4;
+    gSubScreenLayers |= DISPLAY_LAYER_BG2;
     file = LoadFile(ASSET_D_2D_MG_BG_SOUND2_NCG_BIN);
     G2S_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x1000,
                           GX_BG_CHARBASE_0x14000);
@@ -334,7 +335,7 @@ s32 dScMgSound_c::Behavior() {
                     {
                         dScMgBase_c *active = gMgScene;
                         if (active != 0) {
-                            if (active->mHudScore < 9999)
+                            if (active->mHudScore < MG_COUNTER_MAX)
                                 (active->mHudScore)++;
                             if (active->mHudScore > active->mBestHudScore)
                                 active->mBestHudScore = active->mHudScore;

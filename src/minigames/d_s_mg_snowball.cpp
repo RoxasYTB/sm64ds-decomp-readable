@@ -1797,7 +1797,7 @@ s32 dScMgSnowball_c::InitResources() {
     LoadCompressedFileAt(ASSET_D_2D_MG_BG_YUKA_NSC_BIN, G2S_GetBG3ScrPtr());
 
     gMainScreenLayers |= DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3;
-    gSubScreenLayers |= 0xc;
+    gSubScreenLayers |= DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3;
 
     buf = Ov004_LoadFileByPath(&sSnowballBgNclPath);
     DC_FlushRange(buf, 0x100);

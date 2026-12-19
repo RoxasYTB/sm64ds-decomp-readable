@@ -113,8 +113,8 @@ void D3D_CaptureToMain(void) {
     GX_SetBankForSubBG(GX_VRAM_SUB_BG_128_C);
     GX_SetBankForLCDC(GX_VRAM_LCDC_D);
     REG_DISPCAPCNT = 0x80330010;
-    gSubScreenLayers &= ~0x10;
-    gSubScreenLayers |= 4;
+    gSubScreenLayers &= ~DISPLAY_LAYER_OBJ;
+    gSubScreenLayers |= DISPLAY_LAYER_BG2;
     REG_DISPCNT_SUB = (REG_DISPCNT_SUB & ~0x1f00) | (gSubScreenLayers << 8);
     G2S_SetBG2ControlDCBmp(GX_BG_SCRSIZE_DCBMP_256x256, GX_BG_AREAOVER_XLU,
                            GX_BG_BMPSCRBASE_0x08000);
@@ -129,8 +129,8 @@ void D3D_CaptureToSub(void) {
     GX_SetBankForLCDC(GX_VRAM_LCDC_C);
     REG_DISPCAPCNT = 0x80360010;
     GXS_SetGraphicsMode(GX_BGMODE_5);
-    gSubScreenLayers |= 0x10;
-    gSubScreenLayers &= ~4;
+    gSubScreenLayers |= DISPLAY_LAYER_OBJ;
+    gSubScreenLayers &= ~DISPLAY_LAYER_BG2;
     REG_DISPCNT_SUB = (REG_DISPCNT_SUB & ~0x1f00) | (gSubScreenLayers << 8);
 }
 
@@ -203,7 +203,7 @@ void dScMgD3DBase_c::InitSubScreenBg() {
     G2S_SetBG1Priority(0);
     G2S_BG1Mosaic(false);
     SetSubBg1Offset(0, 0);
-    gSubScreenLayers &= ~2;
+    gSubScreenLayers &= ~DISPLAY_LAYER_BG1;
     {
         s32 language = GetGameLanguage();
         LoadCompressedFileAt(sD3DOptionNcgByLanguage[language], G2S_GetBG1CharPtr());
@@ -221,7 +221,7 @@ void dScMgD3DBase_c::InitEngines()
 
     GXS_DispOn();
     gMainScreenLayers = DISPLAY_LAYER_OBJ;
-    gSubScreenLayers = 0x10;
+    gSubScreenLayers = DISPLAY_LAYER_OBJ;
     Mg_ResetBgOffsets();
     Mg_DisableAllBanks();
     gOamMainScreenOnly = 1;

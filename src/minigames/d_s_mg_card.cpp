@@ -28,6 +28,7 @@
 #include "math/CalcLib.h"
 #include "sound_data.h"
 #include "mg_banner_ids.h"
+#include "mg_limits.h"
 
 /* Files loaded by id: the ov000 file table and the archives name them. */
 #define ASSET_D_2D_MG_CARD_UP_NCG_BIN 0x00bd
@@ -143,7 +144,7 @@ s32 dScMgCard_c::InitResources()
     Mg_SetTopScreenYOffset(0x20);
     LoadCard2SubBg3(this);
     gMainScreenLayers = DISPLAY_LAYER_BG0 | DISPLAY_LAYER_OBJ;
-    gSubScreenLayers = 0x18;
+    gSubScreenLayers = DISPLAY_LAYER_BG3 | DISPLAY_LAYER_OBJ;
     mainTiles = LoadFile(ASSET_D_2D_MG_CARD_UP_NCG_BIN);
     mainPalette = LoadFile(ASSET_D_2D_MG_CARD_UP_NCL_BIN);
     subTiles = LoadFile(sCardNcgByLanguage[GetGameLanguage()]);
@@ -611,7 +612,7 @@ void dScMgCard_c::UpdateState()
                 mDealer.PlayWin();
                 g = gMgScene;
                 if (g != 0) {
-                    if (g->mHudScore < 0x270f) {
+                    if (g->mHudScore < MG_COUNTER_MAX) {
                         g->mHudScore++;
                     }
                     a1 = g->mHudScore;

@@ -53,6 +53,7 @@ enum dScMgLuigi_c_AssetId {
 #include "nitro/gx/gx.h"
 #include "nitro/gx/gx_load.h"
 #include "mg_banner_ids.h"
+#include "mg_limits.h"
 
 /* A random integer in [0, n): the top 15 bits of the shared generator, scaled. */
 #define LUIGI_RAND(n) (((((u32)RandomIntInternal(&gMinigameRng.value) >> 16) & 0x7fff) * (n)) >> 15)
@@ -340,7 +341,7 @@ void dScMgLuigi_c::UpdateReward() {
         {
             dScMgBase_c *scene = gMgScene;
             if (scene != 0) {
-                if (scene->mHudScore < 0x270f)
+                if (scene->mHudScore < MG_COUNTER_MAX)
                     scene->mHudScore += 1;
                 if (scene->mHudScore > scene->mBestHudScore)
                     scene->mBestHudScore = scene->mHudScore;

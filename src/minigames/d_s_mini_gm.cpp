@@ -327,7 +327,8 @@ s32 dScMiniGm_c::InitResources()
 
     gMainScreenLayers &= ~(DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1 | DISPLAY_LAYER_BG2 |
                            DISPLAY_LAYER_BG3 | DISPLAY_LAYER_OBJ);
-    gSubScreenLayers &= ~0x1f;
+    gSubScreenLayers &=
+        ~(DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3 | DISPLAY_LAYER_OBJ);
     GX_SetVisiblePlane(0);
     GXS_SetVisiblePlane(0);
     GX_SetGraphicsMode(GX_DISPMODE_GRAPHICS, GX_BGMODE_0, GX_BG0_AS_3D);
@@ -466,12 +467,12 @@ s32 dScMiniGm_c::InitResources()
 
     gMiniGmLaunchedGame = 0;
     gMainScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_OBJ;
-    gSubScreenLayers |= 0x11;
+    gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_OBJ;
     gMainScreenLayers &= ~DISPLAY_LAYER_BG1;
-    gSubScreenLayers &= ~2;
+    gSubScreenLayers &= ~DISPLAY_LAYER_BG1;
     gMainScreenLayers |= DISPLAY_LAYER_BG2;
     gMainScreenLayers &= ~DISPLAY_LAYER_BG3;
-    gSubScreenLayers |= 0xc;
+    gSubScreenLayers |= DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3;
     Sound::LoadAndSetMusic_Layer1(NCS_BGM_PLAYROOM);
     return 1;
 }
