@@ -831,10 +831,12 @@ def charts(st):
     row(S, "Data symbols with a real name", sy_b.get("data_named", 0), sy_h.get("data_named", 0), "higher",
         total=sy_h.get("data_total"))
     row(S, "func_ names in the source", b["identifiers"]["distinct"].get("function", 0), h["identifiers"]["distinct"].get("function", 0), "lower")
+    row(S, "Data symbols named after their address", sy_b.get("data_placeholder", 0), sy_h.get("data_placeholder", 0), "lower")
     row(S, "data_ names in the source", b["identifiers"]["distinct"].get("data", 0), h["identifiers"]["distinct"].get("data", 0), "lower")
     row(S, "Unknown members (unk_)", b["types"]["members_placeholder"], h["types"]["members_placeholder"], "lower")
     S = "Constants"
     row(S, "Magic numbers in functions", b["constants"]["magic_literals_in_function_bodies"], h["constants"]["magic_literals_in_function_bodies"], "lower")
+    row(S, "Numbers left as commented data", sum(b["constants"].get("data_literals_in_function_bodies", {}).values()), sum(h["constants"].get("data_literals_in_function_bodies", {}).values()), "info")
     row(S, "Named constants", b["constants"]["named_constants_total"], h["constants"]["named_constants_total"], "higher")
     row(S, "Enums", b["types"]["enum_definitions"], h["types"]["enum_definitions"], "higher")
     S = "Addresses"
@@ -886,13 +888,15 @@ def readme_block(st):
         ("Functions still named after their address (`func_`)", sb["functions_placeholder"], sh["functions_placeholder"]),
         ("Data symbols with a real name", sb["data_named"], sh["data_named"]),
         ("Data symbols still named after their address (`data_`)", sb["data_placeholder"], sh["data_placeholder"]),
+        ("Address-named data labels removed (inside a source object, nothing references them)", 0, st["symbols"].get("placeholder_data_removed", 0)),
         ("Distinct `func_` names spelled in the source", b["identifiers"]["distinct"].get("function", 0), h["identifiers"]["distinct"].get("function", 0)),
         ("Distinct `data_` names spelled in the source", b["identifiers"]["distinct"].get("data", 0), h["identifiers"]["distinct"].get("data", 0)),
         ("Identifiers that embed an address", b["identifiers"]["distinct"].get("embeds_address", 0), h["identifiers"]["distinct"].get("embeds_address", 0)),
         ("Unknown members (`unk_...`)", b["types"]["members_placeholder"], h["types"]["members_placeholder"]),
         ("Enums", b["types"]["enum_definitions"], h["types"]["enum_definitions"]),
         ("Named constants (numeric `#define`s, enumerators, `const`s)", b["constants"]["named_constants_total"], h["constants"]["named_constants_total"]),
-        ("Magic numbers in function bodies (trivial literals apart, see above)", b["constants"]["magic_literals_in_function_bodies"], h["constants"]["magic_literals_in_function_bodies"]),
+        ("Magic numbers in function bodies (trivial literals and commented data apart, see above)", b["constants"]["magic_literals_in_function_bodies"], h["constants"]["magic_literals_in_function_bodies"]),
+        ("Numbers left as data on purpose (on a commented line, or in a local table)", sum(b["constants"].get("data_literals_in_function_bodies", {}).values()), sum(h["constants"].get("data_literals_in_function_bodies", {}).values())),
         ("Address literals in the code (RAM, TCM, I/O, VRAM; named hardware definitions apart)", b["addresses"]["source_literals_total_excluding_defs"], h["addresses"]["source_literals_total_excluding_defs"]),
         ("Address-like numbers in comments", b["addresses"]["address_comments"], h["addresses"]["address_comments"]),
         ("Absolute pins in the mod link's linker script", sf["pins_before"], sf["pins_after"]),
@@ -1012,6 +1016,9 @@ def main():
     key = lambda s: (s[0], s[5], s[2])  # noqa: E731
     nb = {key(s): s[1] for s in syms_b}
     renamed = collections.Counter()
+    # address-named data labels of base with no symbol at all at their (module, address) in head
+    at_h = {(s[0], s[5]) for s in syms_h}
+    removed_ph = sum(1 for s in syms_b if s[2] in ("data", "bss") and (P_DATA.search(s[1]) or re.search(r"(?:^|_)(?:bss|data|unk)_?[0-9a-f]{7,8}|_dsd_gap", s[1])) and (s[0], s[5]) not in at_h)
     for s in syms_h:
         k = key(s)
         if k in nb and nb[k] != s[1]:
@@ -1032,7 +1039,7 @@ def main():
         "base": b,
         "head": h,
         "symbols": {"before": symbol_stats(syms_b), "after": symbol_stats(syms_h),
-                    "renamed_same_address": dict(renamed)},
+                    "renamed_same_address": dict(renamed), "placeholder_data_removed": removed_ph},
         "identifier_diff": ident,
         "ledger": ledger(head),
         "files": {"moved_out_of_unnamed": moved_out, "moved_to": dest,

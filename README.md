@@ -71,13 +71,29 @@ main RAM or ITCM, with or without `0x`, not part of a name, and never
 A magic number is a numeric literal in a function body that the reader has to
 decode. Not counted, on both sides alike: 0, 1 and -1; a shift count
 (`x >> 12`); a power-of-two factor, divisor or modulus (`n * 4`, `i / 2`); a
-vector or matrix component index 0 to 3 (`v[2]`); and the number inside
-`FX32_CONST(...)`, the NitroSDK macro that writes a fixed-point tuning value in
-its unit (`FX32_CONST(2.5)` is 2.5 units, where upstream wrote the encoded
-`0x2800`). They are counted apart in `stats.json`
-(`trivial_literals_in_function_bodies`), so the definition can be checked.
-What is left is what still needs a name: states, flags, ids, sizes, durations,
-screen layout, and the long tail of one-off values.
+vector or matrix component index 0 to 3 (`v[2]`); and the numbers inside a unit
+macro of [include/units.h](include/units.h), which write a value in its unit:
+`FX32_CONST(2.5)` is 2.5 units of the 20.12 fixed point (upstream wrote the
+encoded `0x2800`), `DEG(90)` a quarter turn of the 16-bit binary angle (`0x4000`),
+`GX_RGB(31, 16, 0)` a BGR555 colour by channel (`0x21f`). They are counted apart
+in `stats.json` (`trivial_literals_in_function_bodies`), so the definition can be
+checked.
+
+Some numbers are data, not names waiting to be found: a pixel position used
+once, a step of a tuning curve, a row of a local table. They may stay written
+out when the line carries a comment that says what the number is
+(`if (min >= 100) { /* the display tops out at 99:59.99 */`), or when they sit
+in a local table (`T t[] = { ... }`). Those are not counted as magic numbers
+either, but they are not hidden: the table below gives their number on its own
+line, and `stats.json` splits them (`data_literals_in_function_bodies`:
+`commented_line`, `local_table`). Upstream had 39 of them; the rest were written
+in N16, each comment by hand next to its number.
+
+Address-named data symbols (`data_...`) are either renamed after their use, with
+the evidence in `symbols/renames/*.tsv`, or, for the labels the extraction had
+put inside an object a source file defines and that nothing references, removed
+([notes/n16-dead-interior-labels.md](notes/n16-dead-interior-labels.md)); the
+table counts the removed ones on their own line.
 
 An address literal is a 7-8 digit hex number in the code that points into RAM,
 TCM, the shared area, I/O or VRAM. A named definition outside main RAM is not
