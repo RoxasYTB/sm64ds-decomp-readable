@@ -76,6 +76,15 @@
 #include "nitro/gx/g3_util.h"
 #include "math/CalcLib.h"
 
+#define MODEL_TEXIMAGE_SIZE_S_SHIFT 20 /* texImageParam bits 20 to 22: log2 of the width in 8-texel steps */
+#define MODEL_TEXIMAGE_SIZE_T_SHIFT 23 /* bits 23 to 25: the same for the height */
+#define MODEL_TEXIMAGE_SIZE_MASK    7
+#define MODEL_BONE_NONE             0xff   /* a command byte without a bone */
+#define MODEL_TEXGEN_MODE_ENV       2      /* gTexCoordGenMode: environment mapping */
+#define MODEL_GX_DMA_CHANNEL        3      /* the DMA channel the display lists are sent on */
+#define MODEL_SCALE_SHIFT_BASE      12     /* scaleShift is added to the 20.12 fraction width */
+#define MODEL_MATERIAL_HIDDEN       0x80000000 /* materials[].flags: the material is not drawn */
+
 /* The four-pointer block at BMD_File::skin (UpdateFileOffsets rebases all
    four). */
 struct Sub {
@@ -326,7 +335,7 @@ void ModelComponents_UpdateWeightedMatrices(ModelComponents *self) {
     dst = &self->transforms[tbl->numBones];
     for (i = 0; i < tbl->numWeightedMatrices; i++) {
         unsigned short *arr = ((struct Sub *)tbl->skin)->ranges;
-        ModelComponents_BlendWeightedMatrix(self, arr[2 * i], arr[2 * i + 1], dst);
+        ModelComponents_BlendWeightedMatrix(self, arr[2 * i], arr[2 * i + 1], dst); // pairs of (matrix, weight) entries: two words each
         dst++;
     }
 }
@@ -401,8 +410,8 @@ void ModelComponents::BindMaterial(int idx) {
            be a WRONG-DEST). */
         struct Buf8 halfSizes;
         halfSizes = sTextureHalfSizes;
-        int sizeS = (texImageParam >> 20) & 7;
-        int sizeT = (texImageParam >> 23) & 7;
+        int sizeS = (texImageParam >> MODEL_TEXIMAGE_SIZE_S_SHIFT) & MODEL_TEXIMAGE_SIZE_MASK;
+        int sizeT = (texImageParam >> MODEL_TEXIMAGE_SIZE_T_SHIFT) & MODEL_TEXIMAGE_SIZE_MASK;
         gTexGenScaleS = halfSizes.v[sizeS];
         gTexGenScaleT = -halfSizes.v[sizeT];
         G3_TexCoord(mat.texTransS, mat.texTransT);
@@ -443,7 +452,7 @@ void ModelComponents::DrawDisplayList(int index, const VecFx32 *scale) {
         for (j = 0; j < part->count; j++, cmd++) {
             unsigned char b = *cmd;
             int check;
-            if (b == 0xff)
+            if (b == MODEL_BONE_NONE)
                 continue;
 
             fp_index = modelFile->transformBoneMap[b];
@@ -472,7 +481,7 @@ void ModelComponents::DrawDisplayList(int index, const VecFx32 *scale) {
             G3_StoreMtx(j);
         }
 
-        if (gTexCoordGenMode == 2) {
+        if (gTexCoordGenMode == MODEL_TEXGEN_MODE_ENV) {
             int sx;
             int sy;
             MTX_Concat33(lastMat, gModelRenderMatrix, &M);
@@ -489,7 +498,7 @@ void ModelComponents::DrawDisplayList(int index, const VecFx32 *scale) {
             G3_StoreMtx(0);
         }
 
-        MI_SendGXCommand(3, part->dl, part->dlSize);
+        MI_SendGXCommand(MODEL_GX_DMA_CHANNEL, part->dl, part->dlSize);
     }
 }
 
@@ -521,7 +530,7 @@ void ModelComponents::DrawBillboardDisplayList(int index, Matrix4x3 *mtx, const 
             do {
                 Mtx43 mw;
                 Mtx43 m;
-                int out[9];
+                int out[9]; // 3x3 matrix, row-major
                 int t;
                 int ix;
                 ix = part->ids[j];
@@ -577,22 +586,22 @@ void ModelComponents::DrawBillboardDisplayList(int index, Matrix4x3 *mtx, const 
                 G3_MtxMode(GX_MTXMODE_POSITION);
                 G3_LoadMtx43(&m);
                 {
-                    fx32 v = 1 << (modelFile->scaleShift + 12);
+                    fx32 v = 1 << (modelFile->scaleShift + MODEL_SCALE_SHIFT_BASE);
                     G3_Scale(v, v, v);
                 }
                 G3_StoreMtx(j);
                 j++;
             } while (j < part->count);
         }
-        MI_SendGXCommandAsync(3, part->dl, part->dlSize, 0, 0);
-        MI_WaitDma(3);
+        MI_SendGXCommandAsync(MODEL_GX_DMA_CHANNEL, part->dl, part->dlSize, 0, 0);
+        MI_WaitDma(MODEL_GX_DMA_CHANNEL);
         i = i + 1;
         cnt = e->count;
     } while (i < cnt);
 }
 
 void ModelComponents::Render(Matrix4x3 *mat, const VecFx32 *vec) {
-    gModelRenderScale = 1u << (modelFile->scaleShift + 12);
+    gModelRenderScale = 1u << (modelFile->scaleShift + MODEL_SCALE_SHIFT_BASE);
     if (!mat) {
         gModelRenderMatrix = (void *)sIdentityMatrix4x3;
     } else {
@@ -615,7 +624,7 @@ void ModelComponents::Render(Matrix4x3 *mat, const VecFx32 *vec) {
             } else {
                 for (int j = 0; j < node->numMaterials; j++) {
                     u8 idx = node->materialIds[j];
-                    if (!(materials[idx].flags & 0x80000000)) {
+                    if (!(materials[idx].flags & MODEL_MATERIAL_HIDDEN)) {
                         BindMaterial(idx);
                         DrawDisplayList(node->displayListIds[j], vec);
                     }

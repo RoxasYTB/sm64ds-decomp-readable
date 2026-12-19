@@ -17,6 +17,16 @@
 #include "Memory.h"
 #include "Heap.h"
 
+#define OS_LANGUAGE_FRENCH  2 /* NitroSDK OS_LANGUAGE_* order */
+#define OS_LANGUAGE_GERMAN  3
+#define OS_LANGUAGE_ITALIAN 4
+#define OS_LANGUAGE_SPANISH 5
+#define ARCHIVE_ALIGN       16   /* archive blocks are padded to and aligned on 16 bytes (a negative alignment takes them from the heap end) */
+#define LZ77_TAG_SIZE       4    /* the tag precedes the LZ header */
+#define MIN_FILE_LENGTH     8    /* ReadOpenFileToNewBlock ignores files of this length or less */
+#define FILE_ALLOC_ALIGN    4    /* the block is 4-byte aligned; the negative sign takes it from the heap end */
+#define FILE_BLOCK_ALIGN    0x20 /* the allocation alignment of a file copied to a new block */
+
 /* Archive a path lookup mounted for itself. -1 means none. The three zero
    bytes after it are ALIGNALL(4) before the next .data input. */
 signed char gAutoMountedArchive = -1;
@@ -112,8 +122,8 @@ struct S82 *MountArchiveFromPath(char *name, char *path, void *heap) {
     FS_InitFile(&file);
     myFS_OpenFile(&file, path);
     diff = FS_GetLength(&file);
-    aligned = (diff + 15) & ~15;
-    ptr = (struct S82 *)((mHeap::Heap_t *)heap)->_Allocate(aligned + ARCHIVE_HEAD_SIZE, -0x10);
+    aligned = (diff + ARCHIVE_ALIGN - 1) & ~(ARCHIVE_ALIGN - 1);
+    ptr = (struct S82 *)((mHeap::Heap_t *)heap)->_Allocate(aligned + ARCHIVE_HEAD_SIZE, -ARCHIVE_ALIGN);
     p60 = (char *)ptr + ARCHIVE_HEAD_SIZE;
     DC_FlushRange(p60, aligned);
     if (myFS_ReadFile(&file, p60, diff) == diff && NNS_FndMountArchive(ptr, name, p60)) {
@@ -162,16 +172,16 @@ void LoadTextNarcs(void) {
     archiveID = ARCHIVE_CEE;
     lang = GetOwnerLanguage();
     switch (lang) {
-    case 2:
+    case OS_LANGUAGE_FRENCH:
         archiveID = ARCHIVE_CEF;
         break;
-    case 3:
+    case OS_LANGUAGE_GERMAN:
         archiveID = ARCHIVE_CEG;
         break;
-    case 4:
+    case OS_LANGUAGE_ITALIAN:
         archiveID = ARCHIVE_CEI;
         break;
-    case 5:
+    case OS_LANGUAGE_SPANISH:
         archiveID = ARCHIVE_CES;
         break;
     default:
@@ -285,7 +295,7 @@ FSFileID MakeRomFileID(int arg) {
    a + 4 (GetLZDecompressedSize) and decompress from there. The file address is an
    int here, as most of the callers declare it. */
 int IsLZ77Tagged(const void *a) {
-    return memcmp(a, sLZ77Tag, 4) == 0;
+    return memcmp(a, sLZ77Tag, LZ77_TAG_SIZE) == 0;
 }
 
 /* Read up to n bytes of the open file into buf (cache-maintained around the
@@ -336,8 +346,8 @@ void ReadFileByPath(const char *path, void *dst, int size) {
 void *ReadOpenFileToNewBlock(FSFile *file, int flush) {
     void *result = 0;
     unsigned int len = FS_GetLength(file);
-    if (len > 8) {
-        u32 *buf = (u32 *)Memory::Allocate(len, -4);
+    if (len > MIN_FILE_LENGTH) {
+        u32 *buf = (u32 *)Memory::Allocate(len, -FILE_ALLOC_ALIGN);
         DC_FlushRange(buf, len);
         int readLen = myFS_ReadFile(file, buf, len);
         if (readLen != len)
@@ -407,7 +417,7 @@ void *LoadFileToNewBlock(unsigned int id, int flush) {
         unsigned int size;
         void *mem;
         if (IsLZ77Tagged(p)) {
-            unsigned char *q = p + 4;
+            unsigned char *q = p + LZ77_TAG_SIZE;
             size = GetLZDecompressedSize(q);
             mem = Memory::Allocate(size);
             DecompressLZ16(q, mem);
@@ -415,7 +425,7 @@ void *LoadFileToNewBlock(unsigned int id, int flush) {
             OpenGameFile(&obj, id);
             size = FS_GetLength(&obj);
             FS_CloseFile(&obj);
-            mem = Memory::Allocate(size, 0x20);
+            mem = Memory::Allocate(size, FILE_BLOCK_ALIGN);
             MI_CpuCopy8(p, mem, size);
         }
         UnloadAutoMountedArchive();
