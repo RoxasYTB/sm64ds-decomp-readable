@@ -1,5 +1,17 @@
 #ifndef DCAPENEMY_C_H
 #define DCAPENEMY_C_H
+/* mCapId: the low 3 bits index the cap models, 6 is no cap; bits 3 and 7
+ * mark a cap the enemy does not wear. */
+#define CAP_ID_MASK           7
+#define CAP_ID_BANK_MASK      15
+#define CAP_ID_NONE           6
+#define CAPS_PER_BANK         3
+#define CAP_ID_RELEASED_BANK1 0x08
+#define CAP_ID_HIDDEN         0x80 /* not worn: released, or its character is in play */
+/* GetCapState */
+#define CAP_STATE_DORMANT 0
+#define CAP_STATE_WOKEN   1 /* the cap's release bit came up */
+#define CAP_STATE_ACTIVE  2 /* an ordinary enemy */
 
 #include "types.h"
 #include "dEnemyBase_c.h"
