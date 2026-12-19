@@ -191,6 +191,14 @@ enum MenuButton {
     BUTTON_NO = 23
 };
 
+/* MenuGfx_SetBgMode values (Ov007Work::pendingBgMode). */
+#define MENU_BGMODE_TITLE           1 /* BG0 3D scene, BG1/BG3 menu layers; set at boot and on return to the title */
+#define MENU_BGMODE_PICKER_ENTRY    2 /* the picker's background; Title_UpdateZoom sets it */
+#define MENU_BGMODE_PICKER_CAPTURE  3 /* BG3 shows the captured frame as a direct-colour bitmap, alpha-blended */
+#define MENU_BGMODE_PICKER_BG0_TOP  4 /* BG0 raised to priority 1, BG0/BG3/OBJ shown */
+#define MENU_BGMODE_PICKER_LEAVE    5 /* only the visible planes change: BG0, BG3, OBJ */
+#define MENU_BGMODE_FILE_SELECT     6 /* Menu_OpenFileSelect: the file select's layers on both screens */
+
 /* What the menu hands back to its scene (Ov007Work::pendingChoice, returned
  * by Menu_Update once choiceReady is set). dScDSMT_c::Behavior starts the
  * picked save file, the VS entry scene or the minigame menu. */
@@ -202,7 +210,9 @@ enum MenuChoice {
     MENU_CHOICE_VS = 6,             /* the scene loads the VS entry scene */
     MENU_CHOICE_MINIGAMES = 7,      /* the scene opens the minigame menu */
     MENU_CHOICE_REPLAY_OPENING = 8, /* the title idled out: replay the opening */
-    MENU_CHOICE_FILE_SELECT = 9     /* the title's main button: open the file select */
+    MENU_CHOICE_FILE_SELECT = 9,    /* the title's main button: open the file select */
+    MENU_CHOICE_UNUSED_A = 10,      /* no caller issues 10 or 11; Menu_Shutdown fades them to black */
+    MENU_CHOICE_UNUSED_B = 11
 };
 
 /* The commands the menu sends its scene through Ov007Work::callback

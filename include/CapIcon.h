@@ -50,6 +50,24 @@ struct dActor_c;
  * and skipped.
  */
 
+/* mFlags masks, for the bit meanings above. */
+#define CAPICON_FLAG_REAL     0x02 /* bit 1: this node's cap is the real one */
+#define CAPICON_FLAG_UNLINKED 0x04 /* bit 2: not linked */
+#define CAPICON_FLAG_SKIPPED  0x08 /* bit 3: passed over once by the pick */
+
+/* mIconKind values the code branches on. */
+#define CAPICON_KIND_DOSSY    2 /* daDossy_c links its cap node as kind 2; kind 2 and up count as high kinds */
+#define CAPICON_KIND_PRIORITY 3 /* raises request flag 8 on link; always committed */
+#define CAPICON_KIND_RESET    4 /* the one the no-cap reset pass commits */
+
+/* mCharacter of a node that is not in any list. */
+#define CAPICON_NO_CHARACTER 3
+
+/* Frames a committed icon flashes on the map; it toggles every
+ * CAPICON_FLASH_TOGGLE_FRAMES. */
+#define CAPICON_FLASH_FRAMES        60
+#define CAPICON_FLASH_TOGGLE_FRAMES 10
+
 /* Lifecycle declarations have no inline bodies: owners must emit calls
  * to the ROM-owned constructor and destructor rather than duplicating
  * their vtable stores and unlink logic. */
