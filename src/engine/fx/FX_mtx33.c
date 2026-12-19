@@ -5,13 +5,15 @@
 #include "math/Matrix.h"
 #include "nitro/fx/fx_mtx33.h"
 
+#define MTX33_ELEMS 9 /* a 3x3 matrix, row-major: element (row, col) is [row * 3 + col] */
+
 typedef long long s64;
 typedef struct {
     int m[9];
 } Mat9;
 
 void MTX_Concat33(const int *A, const int *B, int *dst) {
-    int tmp[9];
+    int tmp[MTX33_ELEMS];
     int a0, a1, a2;
     int b0, b1, b2;
     int *d = dst;
@@ -22,29 +24,29 @@ void MTX_Concat33(const int *A, const int *B, int *dst) {
     a0 = A[0];
     a1 = A[1];
     a2 = A[2];
-    d[0] = (((s64)a0 * B[0] + (s64)a1 * B[3] + (s64)a2 * B[6]) >> 12);
-    d[1] = (((s64)a0 * B[1] + (s64)a1 * B[4] + (s64)a2 * B[7]) >> 12);
+    d[0] = (((s64)a0 * B[0] + (s64)a1 * B[3] + (s64)a2 * B[6]) >> 12); // row 0 of the result: A row 0 times the columns of B (B[2], B[5], B[8] are read once for column 2)
+    d[1] = (((s64)a0 * B[1] + (s64)a1 * B[4] + (s64)a2 * B[7]) >> 12); // row 0 of the result: A row 0 times the columns of B (B[2], B[5], B[8] are read once for column 2)
     b0 = B[2];
-    b1 = B[5];
-    b2 = B[8];
+    b1 = B[5]; // row 0 of the result: A row 0 times the columns of B (B[2], B[5], B[8] are read once for column 2)
+    b2 = B[8]; // row 0 of the result: A row 0 times the columns of B (B[2], B[5], B[8] are read once for column 2)
     d[2] = (((s64)a0 * b0 + (s64)a1 * b1 + (s64)a2 * b2) >> 12);
 
     a0 = A[3];
-    a1 = A[4];
-    a2 = A[5];
-    d[5] = (((s64)a0 * b0 + (s64)a1 * b1 + (s64)a2 * b2) >> 12);
-    d[4] = (((s64)a0 * B[1] + (s64)a1 * B[4] + (s64)a2 * B[7]) >> 12);
+    a1 = A[4]; // row 1 of the result: A row 1 times the columns of B
+    a2 = A[5]; // row 1 of the result: A row 1 times the columns of B
+    d[5] = (((s64)a0 * b0 + (s64)a1 * b1 + (s64)a2 * b2) >> 12); // row 1 of the result: A row 1 times the columns of B
+    d[4] = (((s64)a0 * B[1] + (s64)a1 * B[4] + (s64)a2 * B[7]) >> 12); // row 1 of the result: A row 1 times the columns of B
     b0 = B[0];
     b1 = B[3];
-    b2 = B[6];
+    b2 = B[6]; // row 1 of the result: A row 1 times the columns of B
     d[3] = (((s64)a0 * b0 + (s64)a1 * b1 + (s64)a2 * b2) >> 12);
 
-    a0 = A[6];
-    a1 = A[7];
-    a2 = A[8];
-    d[6] = (((s64)a0 * b0 + (s64)a1 * b1 + (s64)a2 * b2) >> 12);
-    d[7] = (((s64)a0 * B[1] + (s64)a1 * B[4] + (s64)a2 * B[7]) >> 12);
-    d[8] = (((s64)a0 * B[2] + (s64)a1 * B[5] + (s64)a2 * B[8]) >> 12);
+    a0 = A[6]; // row 2 of the result: A row 2 times the columns of B
+    a1 = A[7]; // row 2 of the result: A row 2 times the columns of B
+    a2 = A[8]; // row 2 of the result: A row 2 times the columns of B
+    d[6] = (((s64)a0 * b0 + (s64)a1 * b1 + (s64)a2 * b2) >> 12); // row 2 of the result: A row 2 times the columns of B
+    d[7] = (((s64)a0 * B[1] + (s64)a1 * B[4] + (s64)a2 * B[7]) >> 12); // row 2 of the result: A row 2 times the columns of B
+    d[8] = (((s64)a0 * B[2] + (s64)a1 * B[5] + (s64)a2 * B[8]) >> 12); // row 2 of the result: A row 2 times the columns of B
 
     if (d == tmp) {
         *(Mat9 *)dst = *(Mat9 *)tmp;
