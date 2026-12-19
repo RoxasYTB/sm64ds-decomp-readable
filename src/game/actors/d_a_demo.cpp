@@ -3075,8 +3075,8 @@ int daDemo_c::UpdateViewSpaceSlide(unsigned char *src, int first) {
     }
 
     /* First call stores each view-space endpoint and registers ~Vector3(). */
-    static Vector3 sViewStart(FX32_CONST(2.5), -FX32_CONST(279.4375), -FX32_CONST(4.125));
-    static Vector3 sViewEnd(FX32_CONST(3.1875), -FX32_CONST(279.4375), -FX32_CONST(5.875));
+    static Vector3 sViewStart(FX32_CONST(2.5), -FX32_CONST(17.4375), -FX32_CONST(4.125));
+    static Vector3 sViewEnd(FX32_CONST(3.1875), -FX32_CONST(17.4375), -FX32_CONST(5.875));
     static Vector3 sViewIdle(FX32_CONST(4.75), -FX32_CONST(15.125), -FX32_CONST(15.9375));
 
     if (f1 != 0) {

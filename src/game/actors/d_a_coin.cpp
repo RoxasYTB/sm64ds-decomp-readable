@@ -637,7 +637,7 @@ void daCoin_c::StateBounce() {
                 bits = (CoinFlagBits *)&mCoinFlags;
                 bits->bounces++;
                 bounces = ((CoinFlagBits *)&mCoinFlags)->bounces;
-                if (bounces < COIN_BOUNCE_LIMIT)
+                if (bounces < (unsigned)COIN_BOUNCE_LIMIT)
                     damping = ((COIN_BOUNCE_LIMIT - bounces) << 12) / COIN_BOUNCE_LIMIT;
                 else
                     damping = FX32_CONST(0.3333);
@@ -669,7 +669,7 @@ void daCoin_c::StateBounce() {
             bits = (CoinFlagBits *)&mCoinFlags;
             bits->bounces++;
             bounces = ((CoinFlagBits *)&mCoinFlags)->bounces;
-            if (bounces < COIN_BOUNCE_LIMIT)
+            if (bounces < (unsigned)COIN_BOUNCE_LIMIT)
                 damping = ((COIN_BOUNCE_LIMIT - bounces) << 12) / COIN_BOUNCE_LIMIT;
             else
                 damping = FX32_CONST(0.3333);

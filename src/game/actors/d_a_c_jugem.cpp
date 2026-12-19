@@ -461,7 +461,7 @@ int daC_Jugem_c::StateTurnInit()
     mAngle.z = 0;
     cam = gCamera;
     cam->SetFlag_3();
-    look.x = -FX32_CONST(1363);
+    look.x = -FX32_CONST(1315);
     look.y = FX32_CONST(382);
     look.z = FX32_CONST(6697);
     pos.x = -FX32_CONST(1452);
@@ -526,7 +526,7 @@ int daC_Jugem_c::StateArriveInit()
     }
     cam = gCamera;
     cam->SetFlag_3();
-    look.x = -FX32_CONST(1912);
+    look.x = -FX32_CONST(1917);
     look.y = FX32_CONST(751);
     look.z = FX32_CONST(6710);
     pos.x = -FX32_CONST(1256);

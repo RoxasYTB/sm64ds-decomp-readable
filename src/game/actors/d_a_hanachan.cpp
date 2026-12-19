@@ -866,7 +866,7 @@ int daHanachan_c::Behavior() {
                 mSegmentScale[i].y =
                     (FX_MUL(FX_CosIdx((u16)mSegmentBouncePhase[i] >> 4), FX32_CONST(3)) + FX32_CONST(12.0)) / 10; /* scale 1.2 plus or minus 0.075, in tenths */
             } else {
-                ApproachLinear(mSegmentScale[i].y, FX32_ONE, FX32_CONST(0.1));
+                ApproachLinear(mSegmentScale[i].y, FX32_ONE, FX32_CONST(0.0999));
             }
         }
     }

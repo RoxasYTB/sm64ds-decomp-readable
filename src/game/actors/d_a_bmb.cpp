@@ -1102,7 +1102,7 @@ void daBmb_c::OnTurnIntoEgg(daPly_c &player) {
  * frames later; variant 3, BeginWalk(); callers are Behavior and UpdateInertVariant
  */
 void daBmb_c::ExplodeWhenFallenBelowHome() {
-    if ((unsigned char)(mVariant - BMB_VARIANT_INERT) > 1)
+    if ((unsigned char)(mVariant + (0x100 - BMB_VARIANT_INERT)) > 1)
         return;
     if (mPos.y >= mHomePos.y - FX32_CONST(300))
         return;

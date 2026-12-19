@@ -812,7 +812,7 @@ void da1up_c::AccelerateOnGround() {
         mHorzSpeed += FX32_CONST(25);
         mSpeed.y = 0;
     } else {
-        int t = FX_MUL(mHorzSpeed, FX32_CONST(0.9795));
+        int t = FX_MUL(mHorzSpeed, FX32_CONST(0.98));
         mHorzSpeed = FX_Div(t, FX32_ONE);
     }
     if (mHorzSpeed > FX32_CONST(40)) {
