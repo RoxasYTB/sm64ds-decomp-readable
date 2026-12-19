@@ -492,9 +492,18 @@ def main():
               f"({ty.get('same_sdk', 0)} SDK, {ty.get('same_rom', 0)} in ROM strings, {ty.get('same_free', 0)} free choice).\n")
     md.append("## Files with the most copied lines\n")
     for k in ("code", "headers", "tools"):
-        md.append(f"\n### {k}\n")
+        md.append(f"\n### {k} (lines holding a word of free choice)\n")
         for w in R[k + "_worst"][:15]:
             md.append(f"- {w}")
+    md.append("\n## Names kept because something outside the source looks them up\n")
+    for name, why in TOOLCHAIN.items():
+        md.append(f"- `{name}`: {why}")
+    md.append("- `SDK_*`: linker symbols the SDK's crt0 and overlay code read (SDK_AUTOLOAD_DTCM_START, SDK_OVERLAY_DIGEST...)")
+    md.append("- the C and C++ standard library and runtime: " + ", ".join(f"`{n}`" for n in sorted(STANDARD))
+              + ", `operator new`/`delete`, `__`-prefixed names, `std::`")
+    md.append("- the SDK API: OS_/GX_/FS_... functions, the OSThread/GXTexFmt/FSFile... types and their members, "
+              "the basic typedefs (" + ", ".join(f"`{n}`" for n in sorted(BASIC_TYPES)[:12]) + "...)")
+    md.append("- every word the cartridge stores as a string: RTTI type names, debug names")
     md.append("\n## Free-choice names still shared (sample)\n")
     md.append(", ".join(f"`{n}`" for n in R["names_free_sample"][:40]) or "none")
     md.append("\n\nTypes: " + (", ".join(f"`{n}`" for n in ty["free_sample"][:40]) or "none"))
