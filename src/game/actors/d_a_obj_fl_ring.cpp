@@ -121,7 +121,7 @@ s32 daObjFl_Ring_c::InitResources() {
 
     /* The ring's own Z channel carries its spin rate, not an angle: it rests
        at -0x100 per frame unless the map row gave it one. */
-    mPrevAngle.z = -0x100;
+    mPrevAngle.z = -DEG(1.40625);
     if (mAngle.z != 0)
         mPrevAngle.z = mAngle.z;
     return 1;

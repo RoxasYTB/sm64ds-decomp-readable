@@ -104,8 +104,8 @@ s32 daObjRc_Hane_c::InitResources() {
     mPlaySound = (param1 >> 8) & 1;
     if (mReverseMotion != 0) {
         mAngle.x += 0x2400;
-        mAngle.y += 0x8000;
-        mAngle.z += 0x8000;
+        mAngle.y += DEG(180);
+        mAngle.z += DEG(180);
     }
 
     /* Behavior rocks AROUND these, so they have to be the placed angles. */

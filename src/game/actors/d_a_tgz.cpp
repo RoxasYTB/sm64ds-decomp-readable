@@ -196,7 +196,7 @@ void daTgz_c::UpdateGroundCollision(dBgCh_Actr *clsn) {
                       FX32_CONST(8));
             }
             this->mAngle.x = this->GetPitchAlongHeading(&normal, this->mAngle.y);
-            this->mAngle.z = this->GetPitchAlongHeading(&normal, (this->mAngle.y - 0x4000));
+            this->mAngle.z = this->GetPitchAlongHeading(&normal, (this->mAngle.y - DEG(90)));
         }
     }
     if (clsn->IsOnWall()) {
@@ -298,7 +298,7 @@ void daTgz_c::HandlePlayerCollisionSpinning() {
     int flags = this->mdCcAc_c.hitFlags;
     if ((flags & DCC_MEGA_CHARACTER) != 0) {
         this->mPrevAngle.y = Vec3_HorzAngle(&player->mPos, &this->mPos);
-        this->mAngle.y = this->mPrevAngle.y + 0x8000;
+        this->mAngle.y = this->mPrevAngle.y + DEG(180);
         player->IncMegaKillCount();
         this->SetState(STATE_KNOCKED_AWAY);
         return;
@@ -363,7 +363,7 @@ void daTgz_c::UpdateMatrixAndShadow() {
 
 /* State 5 update: tumble backward until the ground or the 45-frame timer. */
 int daTgz_c::St_KnockedAway_Main() {
-    mAngle.x = mAngle.x - 0x1000;
+    mAngle.x = mAngle.x - DEG(22.5);
     mAnmModel.dExtFrameCtrl_c::Advance();
     UpdatePos(&mdCcAc_c);
 

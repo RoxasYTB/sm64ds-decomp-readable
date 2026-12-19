@@ -71,7 +71,7 @@ static inline int IsPlayerActor(dActor_c *actor) {
 }
 
 s32 daObjFl_KomaU_c::Behavior() {
-    mAngle.y -= 0x100;
+    mAngle.y -= DEG(1.40625);
 
     if (IsOffScreen(this)) {
         if (mMeshCollider.IsEnabled())

@@ -65,7 +65,7 @@ daObjSm_Lift_c::~daObjSm_Lift_c() {}
 void daObjSm_Lift_c::OnHitByMegaChar(daPly_c &player) {
     player.IncMegaKillCount();
     KillByMegaChar(player);
-    mAngle.y = mPrevAngle.y + 0x4000;
+    mAngle.y = mPrevAngle.y + DEG(90);
 }
 
 void daObjSm_Lift_c::UpdateModelTransform() {
@@ -217,7 +217,7 @@ s32 daObjSm_Lift_c::InitResources() {
     mBasePos.x = mPos.x;
     mBasePos.y = mPos.y;
     mBasePos.z = mPos.z;
-    mAngle.y -= 0x4000;
+    mAngle.y -= DEG(90);
     PathPtr p;
     p.FromID(mPathId);
     mNodeCount = p.NumNodes();

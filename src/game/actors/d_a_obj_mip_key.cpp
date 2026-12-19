@@ -205,7 +205,7 @@ int daObj_Mip_Key_c::StateLoose() {
     daPly_c *player;
     Vector3 *ppos;
 
-    mAngle.x += 0x1000;
+    mAngle.x += DEG(22.5);
     if (mStateTimer != 0) {
         return 1;
     }

@@ -83,7 +83,7 @@ s32 daObjKm1_Ukishima_c::Behavior() {
            for the store, the block gets short enough to if-convert, and the
            ROM's `bne` around it becomes moveq/strbeq/ldrsheq -- 0x70 bytes
            against the cartridge's 0x78. */
-        mPrevAngle.y += 0x4000;
+        mPrevAngle.y += DEG(90);
     }
 
     UpdatePos(0);

@@ -311,7 +311,7 @@ s32 daObjFallBlock_c::Behavior() {
         break;
 
     case STATE_FALL:
-        if (mAngle.x < 0x400) {
+        if (mAngle.x < DEG(5.625)) {
             mShakeX += 0x80;
         } else {
             if (mMeshCollider.IsEnabled() != 0)

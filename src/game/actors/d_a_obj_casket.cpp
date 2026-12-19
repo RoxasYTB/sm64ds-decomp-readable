@@ -229,9 +229,9 @@ void daObjCasket_c::St_StandUp_Init() {
  * mAngle.z alternates between -0xc8 and 0xc8 each frame and sound 0x59 plays
  * every fourth frame. At zero, go back to WAIT and level mAngle.z. */
 void daObjCasket_c::St_StandUp_Main() {
-    if (mAngle.x != 0x4000) {
+    if (mAngle.x != DEG(90)) {
         ApproachLinear(mAngleStep, 0x3e8, 0xc8);
-        ApproachLinear(mAngle.x, 0x4000, mAngleStep);
+        ApproachLinear(mAngle.x, DEG(90), mAngleStep);
         return;
     }
     DecIfAbove0_Short(&mStateTimer);

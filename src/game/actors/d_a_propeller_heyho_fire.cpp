@@ -88,7 +88,7 @@ void daPropeller_Heyho_Fire_c::CheckPlayerHit() {
            becomes 0x1e000 up with -0x4000 acceleration. */
         mDeflected = 1;
         Sound::Play(NCS_SEQARC_PLAYER, NCS_SE_PT_METAL_REBOUND, mCamSpacePos);
-        mPrevAngle.y -= 0x8000;
+        mPrevAngle.y -= DEG(180);
         mSpeed.x = 0;
         mSpeed.y = FX32_CONST(30);
         mSpeed.z = 0;

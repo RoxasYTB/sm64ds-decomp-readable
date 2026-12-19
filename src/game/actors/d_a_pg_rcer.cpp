@@ -496,7 +496,7 @@ int daPgRcer_c::StateFinishRace() {
         mPath.GetNode(node, n - 1);
         mPathDist = Vec3_Dist(&mPos, &node);
         mTargetAngY = Vec3_HorzAngle(&mPos, &node);
-        ApproachLinear(mAngle.y, mTargetAngY, 0x200);
+        ApproachLinear(mAngle.y, mTargetAngY, DEG(2.8125));
         mPrevAngle.y = mAngle.y;
         if (mPathDist < mHorzSpeed) {
             mHorzSpeed = mPathDist;

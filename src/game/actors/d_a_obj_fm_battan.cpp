@@ -98,12 +98,12 @@ int daObjFm_Battan_c::Behavior() {
         if (mAngVelX <= -FX32_CONST(1.0))
             mAngVelX = -0x1000;
         mAngle.x += mAngVelX;
-        if (mAngle.x <= -0x4000) {
+        if (mAngle.x <= -DEG(90)) {
             Vector3 offset;
             Vector3 pos;
             Vector3 dustPos;
 
-            mAngle.x = -0x4000;
+            mAngle.x = -DEG(90);
             mAngVelX = 0;
             mStateTimer = 0;
 

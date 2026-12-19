@@ -56,7 +56,7 @@ s32 daObjBk_Rotebar_c::InitResources() {
 
 s32 daObjBk_Rotebar_c::Behavior() {
     if (DecIfAbove0_Byte(&mPauseTimer) == 0) {
-        mPrevAngle.y += 0x100;
+        mPrevAngle.y += DEG(1.40625);
         mAngle.y = mPrevAngle.y;
         mTurnSound = Sound::PlayLong(mTurnSound, NCS_SEQARC_SCENE, NCS_SE_SCL_CONVEYOR, mCamSpacePos, 0);
         if ((mPrevAngle.y & 0x7fff) == 0)

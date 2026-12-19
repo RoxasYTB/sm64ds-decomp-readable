@@ -149,7 +149,7 @@ int daStarGate_c::Render()
         mModel.mat4x3.t.z = (mPos.z + mSpeed.z) >> 3;
         mModel.Render(0);
 
-        Matrix4x3_FromRotationY(&mModel.mat4x3, (s16)(mAngle.y + 0x8000));
+        Matrix4x3_FromRotationY(&mModel.mat4x3, (s16)(mAngle.y + DEG(180)));
         mModel.mat4x3.t.x = (mPos.x - mSpeed.x) >> 3;
         mModel.mat4x3.t.y = (mPos.y - mSpeed.y) >> 3;
         mModel.mat4x3.t.z = (mPos.z - mSpeed.z) >> 3;
@@ -200,7 +200,7 @@ bool daStarGate_c::IsInFrontOfPlayer(daPly_c *player) {
         if (mScale.z < 0)
             a = mAngle.y;
         else
-            a = mAngle.y + 0x8000;
+            a = mAngle.y + DEG(180);
         if (AngleDiff((short)a, player->mAngle.y) < DEG(45))
             return true;
     }
@@ -215,7 +215,7 @@ void daStarGate_c::TryOpenDoor(daPly_c *player) {
     if (z < 0)
         a = mAngle.y;
     else
-        a = mAngle.y + 0x8000;
+        a = mAngle.y + DEG(180);
     if (player->TryEnterStarDoor(mPos, a))
         ChangeState(&ST_OPEN_CLOSE, player);
     SetTouchScreenDelay();

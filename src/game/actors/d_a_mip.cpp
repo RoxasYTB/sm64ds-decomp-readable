@@ -319,7 +319,7 @@ int daMip_c::StateTalkMain()
         if (mRabbitId == 6) {
             id = 0x13a;
         }
-        if (ApproachLinear(mPrevAngle.y, angle, 0x800)) {
+        if (ApproachLinear(mPrevAngle.y, angle, DEG(11.25))) {
             if (Sound::PlaySub(NCS_BGM_USAGI_0, MIP_VOLUME_DUCKED_JINGLE, SOUND_VOLUME_MAX, 0x15ccc, 0)) {
                 Message::PrepareTalk();
                 player->ShowMessage(*this, id, &pos, 0, 0);
@@ -451,7 +451,7 @@ int daMip_c::StateCaughtMain()
 
         if (mCatchState != 0) {
             s16 ang = Vec3_HorzAngle(&mPos, &pv);
-            ApproachLinear(mPrevAngle.y, ang, 0x800);
+            ApproachLinear(mPrevAngle.y, ang, DEG(11.25));
             if (AngleDiff(mPrevAngle.y, ang) > DEG(2.8125))
                 return 1;
         }

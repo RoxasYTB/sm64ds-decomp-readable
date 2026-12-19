@@ -67,7 +67,7 @@ s32 daObjFl_Seesaw_c::Behavior() {
     mMeshCollider.SetClipRadius(FX32_CONST(1616));
     if (DecIfAbove0_Byte(&mSwingCooldown) == 0) {
         mAngle.x += mSwingStep;
-        if (mAngle.x >= 0x400 || mAngle.x <= -0x400) {
+        if (mAngle.x >= DEG(5.625) || mAngle.x <= -DEG(5.625)) {
             mSwingStep = -mSwingStep;
             mSwingCooldown = 30;
         }

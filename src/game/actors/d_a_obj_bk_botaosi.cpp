@@ -236,8 +236,8 @@ int daObjBk_Botaosi_c::Behavior() {
         mFallAngVel += amt >> 16;
         mAngle.x += mFallAngVel;
         if (mKnockDir == -1) {
-            if (mAngle.x < -0x4000) {
-                mAngle.x = -0x4000;
+            if (mAngle.x < -DEG(90)) {
+                mAngle.x = -DEG(90);
                 mFallAngVel = 0;
                 mState++;
 
@@ -255,8 +255,8 @@ int daObjBk_Botaosi_c::Behavior() {
             if (mPos.y > limit) {
                 mPos.y = limit;
             }
-            if (mAngle.x > 0x4000) {
-                mAngle.x = 0x4000;
+            if (mAngle.x > DEG(90)) {
+                mAngle.x = DEG(90);
                 mFallAngVel = 0;
                 mState++;
 
@@ -295,7 +295,7 @@ int daObjBk_Botaosi_c::InitResources() {
     mMeshCollider.SetFile(dBgW_Kc::LoadFile(gBkBotaosiCollisionFile), mClsnMat, FX32_CONST(1.0), mAngle.y,
                           sObjBkBotaosiClps);
 
-    mAngle.y += 0x8000;
+    mAngle.y += DEG(180);
     a.x = 0;
     a.y = 0;
     a.z = -FX32_CONST(250);

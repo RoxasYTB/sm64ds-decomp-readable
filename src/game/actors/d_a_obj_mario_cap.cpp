@@ -1016,7 +1016,7 @@ int daObjMarioCap_c::Slide()
                         mFloorNormal.y) +
                  FX32_CONST(8));
     pitch = GetPitchAlongHeading(&mFloorNormal, mAngle.y);
-    roll = GetPitchAlongHeading(&mFloorNormal, mAngle.y - 0x4000);
+    roll = GetPitchAlongHeading(&mFloorNormal, mAngle.y - DEG(90));
     UpdateAngle(mAngle.x, pitch, 4, DEG(22.5));
     UpdateAngle(mAngle.z, roll, 4, DEG(22.5));
     return 1;

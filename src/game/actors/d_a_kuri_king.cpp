@@ -942,7 +942,7 @@ int daKuriKing_c::StopWalking() {
 int daKuriKing_c::FinishTurnAround() {
     if (IsAnimPlaying(ANIM_TURN)) {
         if (this->mAnmModel.Finished()) {
-            this->mAngle.y += 0x8000;
+            this->mAngle.y += DEG(180);
             return 1;
         }
     }
@@ -1796,7 +1796,7 @@ int daKuriKing_c::BehaviorVanish() {
         this->UpdatePos(0);
         this->UpdateWMClsn(this->mWithMeshClsn, 0);
 
-        this->mAngle.x += 0x1800;
+        this->mAngle.x += DEG(33.75);
     }
 
     /* One drop shadow, through the first shadow matrix. */

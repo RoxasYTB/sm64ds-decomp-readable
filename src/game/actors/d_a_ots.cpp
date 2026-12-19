@@ -485,7 +485,7 @@ void daOts_c::CheckMarioCollision() {
 
     if (hitPlayer->IsOnShell() != 0) {
         hitPlayer->mHorzSpeed = -this->mHorzSpeed;
-        this->mPrevAngle.y = (s16)(this->mAngle.y + 0x8000);
+        this->mPrevAngle.y = (s16)(this->mAngle.y + DEG(180));
         this->mHorzSpeed = kHitSpeedLight;
         this->mAnmModel.SetAnim((BCA_File *)mFileTable->files[kAnimWalk]->filePtr, ANIM_LOOP,
                                 kAnimSpeedNormal, 0);
@@ -514,7 +514,7 @@ void daOts_c::CheckMarioCollision() {
         }
     }
 
-    this->mPrevAngle.y = (s16)(this->mAngle.y + 0x8000);
+    this->mPrevAngle.y = (s16)(this->mAngle.y + DEG(180));
     {
         if (!IsActorID(this, kBigBullyActorId))
             this->mHorzSpeed = kHurtRecoilSpeed;
@@ -656,11 +656,11 @@ void daOts_c::ActKnockback() {
 void daOts_c::ActBackUp() {
     if (mStateTimer == 0) {
         if (mWithMeshClsn.IsOnGround()) {
-            mPrevAngle.y += 0x8000;
+            mPrevAngle.y += DEG(180);
         }
     }
     mHorzSpeed = kWalkSpeed;
-    ApproachLinear(mAngle.y, mPrevAngle.y, 0x200);
+    ApproachLinear(mAngle.y, mPrevAngle.y, DEG(2.8125));
     if (mStateTimer < 15)
         return;
     mPrevAngle.y = mAngle.y;

@@ -441,7 +441,7 @@ int daSnowman_c::StateBurrowExecute() {
         this->mVertAccel = 0;
         SetState(&sHideUnhideState);
     }
-    this->mPrevAngle.y += 0x2000;
+    this->mPrevAngle.y += DEG(45);
     this->mAngle.y = this->mPrevAngle.y;
     return 1;
 }

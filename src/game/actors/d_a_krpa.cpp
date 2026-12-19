@@ -368,7 +368,7 @@ int daKrpa_c::EnterKnockedAway() {
 /* The collision update veneer is retained because it is the retail call
  * destination; the rest are ordinary real class calls. */
 int daKrpa_c::ExecuteKnockedAway() {
-    this->mAngle.x = this->mAngle.x - 0x1000;
+    this->mAngle.x = this->mAngle.x - DEG(22.5);
     this->mAnmModel.Advance();
     this->UpdatePos(&this->mdCcAcPos_c);
     dBgCh_Actr_UpdateDiscreteNoLava_veneer(&this->mWithMeshClsn);
@@ -406,7 +406,7 @@ void daKrpa_c::TrackClosestPlayer() {
         return;
     }
     this->mPlayer = player;
-    ApproachLinear(this->mAngle.y, Vec3_HorzAngle(&this->mPos, &player->mPos), 0x800);
+    ApproachLinear(this->mAngle.y, Vec3_HorzAngle(&this->mPos, &player->mPos), DEG(11.25));
 }
 static inline int IsBeingEaten(dActor_c *actor) {
     return (actor->mFlags & MFLAG_YOSHI_MOUTH_A) != 0;
@@ -433,7 +433,7 @@ void daKrpa_c::HandlePlayerHit() {
     if ((this->mdCcAcPos_c.hitFlags & DCC_MEGA_CHARACTER) == 0)
         return;
     this->mPrevAngle.y = Vec3_HorzAngle(&player->mPos, &this->mPos);
-    this->mAngle.y = (short)(this->mPrevAngle.y + 0x8000);
+    this->mAngle.y = (short)(this->mPrevAngle.y + DEG(180));
     player->IncMegaKillCount();
     this->ChangeState(STATE_KNOCKED_AWAY);
 }

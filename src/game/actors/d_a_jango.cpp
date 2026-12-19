@@ -666,11 +666,11 @@ int daJango_c::UpdateCircleState() {
 
     if (mTimer != 0) {
         if (mWithMeshClsn.IsOnWall() != 0) {
-            mTargetAngleY = (s16)(mPrevAngle.y + 0x4000);
+            mTargetAngleY = (s16)(mPrevAngle.y + DEG(90));
         } else {
             mTargetAngleY = Vec3_HorzAngle(&mPos, &mSpawnPos);
         }
-        ApproachLinear(mPrevAngle.y, mTargetAngleY, 0x1000);
+        ApproachLinear(mPrevAngle.y, mTargetAngleY, DEG(22.5));
         ApproachLinear(mPrevAngle.x, Vec3_VertAngle(&mPos, &mSpawnPos), 0x500);
         ApproachLinear(mPrevAngle.z, 0, 0x500);
         if (Vec3_Dist(&mPos, &mSpawnPos) < FX32_CONST(500)) {
@@ -693,14 +693,14 @@ int daJango_c::UpdateCircleState() {
     if (gCurrentSublevel == SUBLEVEL_DESERT_LAND) {
         ApproachAngle(&mPrevAngle.x, angV, 0xa, DEG(5.625), DEG(2.8125));
     } else {
-        ApproachLinear(mPrevAngle.x, angV, 0x300);
+        ApproachLinear(mPrevAngle.x, angV, DEG(4.21875));
     }
     ApproachAngle(&mPrevAngle.z, angD, 0xa, DEG(2.8125), DEG(1.40625));
 
     if (gCurrentSublevel == SUBLEVEL_DESERT_LAND || mSilverStarFlag == 2) {
-        mPrevAngle.y -= 0x200;
+        mPrevAngle.y -= DEG(2.8125);
     } else {
-        mPrevAngle.y -= 0x400;
+        mPrevAngle.y -= DEG(5.625);
     }
 
     if (mHeldActorID == 0 && mCarriedItem == CARRIES_NO_STAR) {
@@ -942,8 +942,8 @@ int daJango_c::EnterRiseState() {
    the animation speed to 1.0 and enters CIRCLE. */
 int daJango_c::UpdateRiseState() {
     mSpeed.y = FX32_CONST(20);
-    ApproachLinear(mPrevAngle.x, 0, 0x300);
-    ApproachLinear(mPrevAngle.z, 0, 0x300);
+    ApproachLinear(mPrevAngle.x, 0, DEG(4.21875));
+    ApproachLinear(mPrevAngle.z, 0, DEG(4.21875));
     if (mPos.y >= mPathNodePos.y - FX32_CONST(2)) {
         mSpeed.x = 0;
         mSpeed.y = 0;
@@ -1151,7 +1151,7 @@ void daJango_c::UpdateCircleVelocity() {
     v[0].z = FX32_CONST(20);
     if (mCarriedItem == CARRIES_NO_STAR && mHeldActorID == 0) {
         if (mTimer == 0) {
-            mPrevAngle.y -= 0x100;
+            mPrevAngle.y -= DEG(1.40625);
         }
         v[0].z = FX32_CONST(40);
     }

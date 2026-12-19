@@ -372,7 +372,7 @@ s32 daJgm_c::EnterFallState()
 
 s32 daJgm_c::UpdateFallState()
 {
-    mAngle.x = (short)(mAngle.x - 0x1000);
+    mAngle.x = (short)(mAngle.x - DEG(22.5));
     mAnmModel.Advance();
     UpdatePos(&mdCcAcPos_c);
     dBgCh_Actr_UpdateDiscreteNoLava_veneer(&mWithMeshClsn);
@@ -503,7 +503,7 @@ void daJgm_c::HandlePlayerCollision()
 
     if (mdCcAcPos_c.hitFlags & DCC_MEGA_CHARACTER) {
         mPrevAngle.y = Vec3_HorzAngle(&player->mPos, &mPos);
-        mAngle.y = (short)(mPrevAngle.y + 0x8000);
+        mAngle.y = (short)(mPrevAngle.y + DEG(180));
         player->IncMegaKillCount();
         SetState(STATE_FALL);
         return;

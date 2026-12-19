@@ -1128,7 +1128,7 @@ void daKrb_c::ActJump() {
         mState = STATE_WALK;
         mdCcAc_c.flags &= ~DCC_CHAR_PROJECTILE;
     } else {
-        ApproachLinear(mPrevAngle.y, mTargetAngleY, 0x800);
+        ApproachLinear(mPrevAngle.y, mTargetAngleY, DEG(11.25));
     }
     mAngle.y = mPrevAngle.y;
 }

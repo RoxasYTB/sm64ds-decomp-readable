@@ -533,7 +533,7 @@ int daMky_c::St_PushCage_Main() {
         PlayRunFootstepSound();
         break;
     case PUSH_STEP_TURN_TO_PLAYER:
-        ApproachLinear(this->mAngle.y, Vec3_HorzAngle(&this->mPos, &player->mPos), 0x300);
+        ApproachLinear(this->mAngle.y, Vec3_HorzAngle(&this->mPos, &player->mPos), DEG(4.21875));
         if (Vec3_Dist(&this->mPos, &player->mPos) < FX32_CONST(150)) {
             if (player->StartTalk(*this, 1) != 0) {
                 {
@@ -562,7 +562,7 @@ int daMky_c::St_PushCage_Main() {
         }
         break;
     case PUSH_STEP_TURN_TO_CAGE:
-        if (ApproachLinear(this->mAngle.y, -0x1fb2, 0x400) != 0) {
+        if (ApproachLinear(this->mAngle.y, -0x1fb2, DEG(5.625)) != 0) {
             this->mAnmModel.SetAnim((BCA_File *)gMonkeyJumpStAnimationFile.filePtr, ANIM_PLAY_ONCE,
                                     FX32_ONE, 0);
             this->mPrevAngle.y = this->mAngle.y;

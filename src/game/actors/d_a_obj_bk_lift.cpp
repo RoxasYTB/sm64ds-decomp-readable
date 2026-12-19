@@ -129,7 +129,7 @@ int daObjBk_Lift_c::InitResources() {
 
     UpdateShadow();
 
-    mPrevAngle.y = mAngle.y + 0x8000;
+    mPrevAngle.y = mAngle.y + DEG(180);
     mMoveTimer = 135;
 
     int kind = param1 & 0xff;
@@ -154,7 +154,7 @@ int daObjBk_Lift_c::Behavior() {
 
     if (kind == 1) {
         if (DecIfAbove0_Byte(&mMoveTimer) == 0) {
-            mPrevAngle.y += 0x8000;
+            mPrevAngle.y += DEG(180);
             mMoveTimer = 135;
         }
         UpdatePos(0);

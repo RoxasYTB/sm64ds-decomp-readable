@@ -199,7 +199,7 @@ s32 daRedBombhei_c::Behavior()
         playerPos = *src;
         if (Vec3_HorzDist(&mPos, &playerPos) < FX32_CONST(300)) {
             short angle = Vec3_HorzAngle(&mPos, &playerPos);
-            ApproachLinear(mAngle.y, angle, 0x100);
+            ApproachLinear(mAngle.y, angle, DEG(1.40625));
         }
     }
     mAnmModel.Advance();
@@ -461,7 +461,7 @@ void daRedBombhei_c::UpdateTalk() {
 
     switch (player->GetTalkState()) {
     case PLAYER_TALK_STARTING:
-        if (ApproachLinear(this->mAngle.y, angle, 0x800) != 0) {
+        if (ApproachLinear(this->mAngle.y, angle, DEG(11.25)) != 0) {
             if (IsRedCoinRole() != 0) {
                 if ((gSaveBlock.file.flags2 & FILE_FLAGS2_RED_COIN_BOMB_TALK_DONE) == 0) {
                     gSaveBlock.file.flags2 |= FILE_FLAGS2_RED_COIN_BOMB_TALK_DONE;
@@ -585,7 +585,7 @@ void daRedBombhei_c::UpdateCannonOpening() {
         switch (player->GetTalkState()) {
         case PLAYER_TALK_STARTING: {
             int msg;
-            if (ApproachLinear(this->mAngle.y, angle, 0x800) == 0)
+            if (ApproachLinear(this->mAngle.y, angle, DEG(11.25)) == 0)
                 return;
             msg = gCurrentSublevel == SUBLEVEL_BOMBHEI_MAP ? 0x8f : 0x14a;
             if (this->mShutterID != 0)

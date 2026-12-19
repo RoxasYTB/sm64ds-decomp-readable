@@ -184,7 +184,7 @@ void daKlr_c::StateFly() {
         Particle::System::New(this->mSmokeTrailID, kSmokeParticle, nose.x, nose.y, nose.z, 0, 0);
     this->mHorzSpeed = FX32_CONST(30);
     if (this->DistToCPlayer() > FX32_CONST(300))
-        ApproachLinear(this->mPrevAngle.y, this->HorzAngleToCPlayer(), 0x200);
+        ApproachLinear(this->mPrevAngle.y, this->HorzAngleToCPlayer(), DEG(2.8125));
     this->mAngle.y = this->mPrevAngle.y;
     if (this->mStateTimer == 50) {
         PlayBank3SoundAt(NCS_SE_SCT_TAIHOU, &this->mCamSpacePos);
@@ -222,7 +222,7 @@ void daKlr_c::StateShotDown() {
         this->mHorzSpeed = -FX32_CONST(30);
         this->mCylClsn.flags |= DCC_DISABLED;
     }
-    this->mAngle.x += 0x2000;
+    this->mAngle.x += DEG(45);
     this->mPos.y += FX32_CONST(20);
     if (this->mStateTimer <= 90)
         return;

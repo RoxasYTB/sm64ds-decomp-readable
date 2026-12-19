@@ -539,7 +539,7 @@ s32 daKing_Donketu_c::HandleHit() {
             PlayBank3SoundAtPosition(SND_HIT_REGISTERED, &mCamSpacePos);
             return 1;
         }
-        mPrevAngle.y += 0x8000;
+        mPrevAngle.y += DEG(180);
         PlayBank3SoundAtPosition(SND_REVERSE_AFTER_HURT, &mCamSpacePos);
         ChiefChilly_ChangeState((C *)(this), (PMF *)&sKingDonketuChaseState);
         mBlendAnmModel.SetAnim(*(BCA_File *)gKingIceDonketuHitAnimationFile.filePtr, 4, ANIM_PLAY_ONCE,
@@ -842,10 +842,10 @@ int daKing_Donketu_c::UpdateLeapToSpawn() {
         Vector3 offset;
         Vector3 rotated;
         s16 horz;
-        ApproachLinear(mAngle.x, 0, 0x2000);
+        ApproachLinear(mAngle.x, 0, DEG(45));
         horz = Vec3_HorzAngle(&mPos, &mSpawnPos);
         Vec3_VertAngle(&mPos, &mSpawnPos);
-        ApproachLinear(mPrevAngle.y, horz, 0x800);
+        ApproachLinear(mPrevAngle.y, horz, DEG(11.25));
         offset.x = 0;
         offset.y = 0;
         offset.z = 0;
@@ -949,7 +949,7 @@ int daKing_Donketu_c::UpdateWaypointHop() {
         short vt = Vec3_VertAngle(&mPos, &v);
         Vector3 in;
         Vector3 out;
-        ApproachLinear(mPrevAngle.y, hz, 0x800);
+        ApproachLinear(mPrevAngle.y, hz, DEG(11.25));
         in.x = 0;
         in.y = 0;
         in.z = 0;
@@ -1010,7 +1010,7 @@ int daKing_Donketu_c::UpdateFirstWaypointHop() {
         return 1;
     }
 
-    ApproachLinear(mAngle.x, 0, 0x2000);
+    ApproachLinear(mAngle.x, 0, DEG(45));
     if (mHitsRemaining == 2) {
         v = mWaypointsB[mWaypointCursor];
     } else {
@@ -1068,7 +1068,7 @@ int daKing_Donketu_c::EnterFirstWaypointHop() {
    ground it shakes the camera (0x7d0000), plays SND_BIG_LANDING, zeroes
    mHorzSpeed and goes to ..33b0. */
 int daKing_Donketu_c::UpdateDefeatFall() {
-    ApproachLinear(mAngle.x, -0x4000, 0x400);
+    ApproachLinear(mAngle.x, -DEG(90), DEG(5.625));
     mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCT_KID_DOWN_LV, mCamSpacePos, 0);
     if (mSpawnPos.y > mPos.y && mWithMeshClsn.IsOnGround()) {
         SpawnLandingEffects(0x7d0000);
@@ -1126,14 +1126,14 @@ int daKing_Donketu_c::UpdateEdgeWobble() {
     out.x = 0;
     out.y = 0;
     out.z = 0;
-    Matrix4x3_FromRotationY(&gScratchMtx, (s16)(mAngle.y + 0x8000));
+    Matrix4x3_FromRotationY(&gScratchMtx, (s16)(mAngle.y + DEG(180)));
     MTX_MultVec43(&in, &gScratchMtx, &out);
     in.x = mEdgePos.x + out.x;
     in.y = mEdgePos.y;
     in.z = mEdgePos.z + out.z;
     Vec3_ApproachHorz(&mPos, &in, 0x14000);
     mAngle.y = Vec3_HorzAngle(&mPos, &mSpawnPos);
-    mPrevAngle.y = mAngle.y + 0x8000;
+    mPrevAngle.y = mAngle.y + DEG(180);
     mStateScratch += 0x500;
     ApproachLinear(mAngle.x, FX_MUL(mStateParam, FX_SinIdx((u16)(s16)mStateScratch >> 4)), 0x400);
     if (HandleHit()) {
@@ -1170,7 +1170,7 @@ int daKing_Donketu_c::EnterEdgeWobble() {
    turns to face mSpawnPos (both angles), plays SND_BIG_LANDING and goes to
    ..3400. */
 int daKing_Donketu_c::UpdateKnockedOffEdge() {
-    ApproachLinear(mAngle.x, -0x4000, 0x400);
+    ApproachLinear(mAngle.x, -DEG(90), DEG(5.625));
     if (mSpawnPos.y > mPos.y) {
         if (mWithMeshClsn.IsOnGround()) {
             SpawnLandingEffects(0xfa0000);
@@ -1251,7 +1251,7 @@ int daKing_Donketu_c::EnterHitReaction() {
     mBlendAnmModel.speed = fix;
     ang = HorzAngleToCPlayer();
     mPrevAngle.y = ang;
-    mPrevAngle.y += 0x8000;
+    mPrevAngle.y += DEG(180);
     return 1;
 }
 
@@ -1517,7 +1517,7 @@ int daKing_Donketu_c::UpdateIntroTalk() {
     cam->SetPos(ps);
 
     vmsg.y = vmsg.y + FX32_CONST(100);
-    ApproachLinear(mPrevAngle.y, Vec3_HorzAngle(&mPos, &vplayer), 0x800);
+    ApproachLinear(mPrevAngle.y, Vec3_HorzAngle(&mPos, &vplayer), DEG(11.25));
 
     mTalkPlayer = player;
     p = mTalkPlayer;

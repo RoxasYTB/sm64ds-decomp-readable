@@ -105,7 +105,7 @@ void daObjC1_Trap_c::OnCollision(dActor_c &other) {
 
     if (mState != C1_TRAP_STATE_CLOSED)
         return;
-    if (mAngle.z < -0x3000)
+    if (mAngle.z < -DEG(67.5))
         return;
     spawnerID = mSpawnerID;
     if (spawnerID == 0)
@@ -186,7 +186,7 @@ int daObjC1_Trap_c::InitResources() {
     mState = C1_TRAP_STATE_CLOSED;
 
     if ((param1 & 0xff) == 1) {
-        mAngle.y += 0x8000;
+        mAngle.y += DEG(180);
     }
     return 1;
 }
@@ -295,7 +295,7 @@ void daObjC1_Trap_c::StateOpen() {
 }
 
 void daObjC1_Trap_c::StateClosing() {
-    mAngle.z += 0x400;
+    mAngle.z += DEG(5.625);
     if (mAngle.z > 0) {
         mAngle.z = 0;
         mState = C1_TRAP_STATE_CLOSED;

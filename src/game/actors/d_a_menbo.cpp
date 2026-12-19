@@ -632,7 +632,7 @@ int daMenbo_c::Behavior()
         if (mDeathTumble == 3) {
             ApproachLinear(mAngle.x, -32767, 0x500);
             if (AngleDiff(mAngle.x, -DEG(179.995)) < DEG(22.5)) {
-                mAngle.y += 0x1000;
+                mAngle.y += DEG(22.5);
             }
         }
         if (mDeathState != ENEMY_DEATH_STOMP && mPos.y <= mSurfaceY) {

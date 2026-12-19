@@ -121,7 +121,7 @@ void daPeach_c::UpdateLookAt() {
         mTargetLookHorzAngle = 0;
     }
     ApproachLinear(mLookHorzAngle, mTargetLookHorzAngle, 0x250);
-    ApproachLinear(mLookVertAngle, mTargetLookVertAngle, 0x100);
+    ApproachLinear(mLookVertAngle, mTargetLookVertAngle, DEG(1.40625));
 }
 
 /* The floor normal becomes a pitch at +0xa8 so Peach stands square on a

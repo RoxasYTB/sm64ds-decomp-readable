@@ -342,7 +342,7 @@ void daPkn_c::StateBite()
         PlayBank3SoundAt(NCS_SE_SCT_PKF_ATTACK, &mCamSpacePos);
     }
 
-    ApproachLinear(mPrevAngle.y, mTargetAngleY, 0x800);
+    ApproachLinear(mPrevAngle.y, mTargetAngleY, DEG(11.25));
     mAngle.y = mPrevAngle.y;
 
     if (mAnmModel.Finished() != 0) {

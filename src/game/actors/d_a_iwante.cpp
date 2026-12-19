@@ -998,13 +998,13 @@ int daIwante_c::HandPattern8Execute() {
             mTargetPos.z = -FX32_CONST(1850);
         }
         if (sHandsReady == PART_HAND_1) {
-            mPrevAngle.y = -0x4000;
+            mPrevAngle.y = -DEG(90);
             mTargetPos.x = FX32_CONST(820);
             if (mPartIdx == PART_HAND_1) {
                 mTargetPos.x -= FX32_CONST(242);
             }
         } else {
-            mPrevAngle.y = 0x4000;
+            mPrevAngle.y = DEG(90);
             mTargetPos.x = -FX32_CONST(370);
             if (mPartIdx == PART_HAND_1) {
                 mTargetPos.x -= FX32_CONST(242);
@@ -1206,9 +1206,9 @@ int daIwante_c::HandPattern7Execute() {
                     mTimer1 = 0x24;
                     if (Vec3_HorzDist(&mPos, &v) < FX32_CONST(1024)) {
                         if (v.x < mPos.x)
-                            mPrevAngle.y = -0x4000;
+                            mPrevAngle.y = -DEG(90);
                         else
-                            mPrevAngle.y = 0x4000;
+                            mPrevAngle.y = DEG(90);
                         mHorzAccelStep = 0;
                         mHorzSpeed = 0;
                         mSubState = P7_STEP_SIDEWAYS_RUN;
@@ -1382,9 +1382,9 @@ int daIwante_c::HandPattern6Execute() {
                     mTimer1 = 0x24;
                     if (Vec3_HorzDist(&mPos, &v) < FX32_CONST(1024)) {
                         if (v.x < mPos.x)
-                            mPrevAngle.y = -0x4000;
+                            mPrevAngle.y = -DEG(90);
                         else
-                            mPrevAngle.y = 0x4000;
+                            mPrevAngle.y = DEG(90);
                         mHorzAccelStep = 0;
                         mHorzSpeed = 0;
                         mSubState = P6_STEP_SIDEWAYS_RUN;
@@ -2338,7 +2338,7 @@ int daIwante_c::Behavior() {
             if (mState != &sHandDefeatState) {
                 if (mAngle.y != 0) {
                     vin.z = (0x7e - (((rnd >> 8) & 0x3f) << 2)) << 12;
-                    Matrix4x3_FromRotationY(&gScratchMtx, (s16)(mAngle.y - 0x4000));
+                    Matrix4x3_FromRotationY(&gScratchMtx, (s16)(mAngle.y - DEG(90)));
                     MTX_MultVec43(&vin, &gScratchMtx, &vout);
                     mDustPos[idx].x += vout.x;
                     mDustPos[idx].z += vout.z;
@@ -2353,7 +2353,7 @@ int daIwante_c::Behavior() {
             } else {
                 if (mAngle.y != 0) {
                     vin.z = (0x7e - (((rnd >> 8) & 0x3f) << 2)) << 12;
-                    Matrix4x3_FromRotationY(&gScratchMtx, (s16)(mAngle.y - 0x4000));
+                    Matrix4x3_FromRotationY(&gScratchMtx, (s16)(mAngle.y - DEG(90)));
                     MTX_MultVec43(&vin, &gScratchMtx, &vout);
                     mDustPos[idx].x += vout.x;
                     mDustPos[idx].z += vout.z;

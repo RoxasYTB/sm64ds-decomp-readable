@@ -279,7 +279,7 @@ int daShl_c::St_Sliding_Init() {
 
 /* Sliding: tick. Spin, and keep the second cylinder live. */
 int daShl_c::St_Sliding_Main() {
-    mAngle.y += 0x1000;
+    mAngle.y += DEG(22.5);
     mdCc_c2.Clear();
     mdCc_c2.Update();
     return 1;
@@ -302,7 +302,7 @@ int daShl_c::St_Ridden_Main() {
         return 0;
     }
     mPos = mCarrier->mPos;
-    mAngle.y += 0x1000;
+    mAngle.y += DEG(22.5);
     return 1;
 }
 

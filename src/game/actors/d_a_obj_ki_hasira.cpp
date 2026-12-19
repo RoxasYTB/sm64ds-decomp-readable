@@ -145,7 +145,7 @@ s32 daObjKi_Hasira_c::Behavior() {
     case STATE_TURN: /* turn to face them for ten frames */
         if (mTarget != 0) {
             s16 angle = Vec3_HorzAngle(&mPos, &targetPos);
-            ApproachLinear(mAngle.y, angle, 0x400);
+            ApproachLinear(mAngle.y, angle, DEG(5.625));
             if (DecIfAbove0_Byte(&mTurnTimer) == 0)
                 mState++;
         }

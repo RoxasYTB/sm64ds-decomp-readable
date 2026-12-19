@@ -457,7 +457,7 @@ int daSpd_c::St_Spit_Init() {
 
 int daSpd_c::St_Spit_Main() {
     dBgCh_Actr_UpdateDiscreteNoLava_veneer(&mWithMeshClsn);
-    mAngle.x = mAngle.x + 0x1000;
+    mAngle.x = mAngle.x + DEG(22.5);
     if (mWithMeshClsn.JustHitGround()) {
         if (mWithMeshClsn.GetFloorResult()->surface.clps.GetSurfaceType() == SURFACE_TYPE_DEATH_PIT) {
             KillWithCoins();
@@ -498,7 +498,7 @@ int daSpd_c::St_KnockedAway_Init() {
 }
 
 int daSpd_c::St_KnockedAway_Main() {
-    mAngle.x = mAngle.x - 0x1000;
+    mAngle.x = mAngle.x - DEG(22.5);
     mAnmModel.Advance();
     UpdatePos(&mdCcAc_c);
     dBgCh_Actr_UpdateDiscreteNoLava_veneer(&mWithMeshClsn);
@@ -591,7 +591,7 @@ void daSpd_c::CheckInteractions() {
 
     if (mdCcAc_c.hitFlags & DCC_MEGA_CHARACTER) {
         mPrevAngle.y = Vec3_HorzAngle(&hitPlayer->mPos, &mPos);
-        mAngle.y = (short)(mPrevAngle.y + 0x8000);
+        mAngle.y = (short)(mPrevAngle.y + DEG(180));
         hitPlayer->IncMegaKillCount();
         SetState(STATE_KNOCKED_AWAY);
         return;

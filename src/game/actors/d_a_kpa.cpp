@@ -544,7 +544,7 @@ int daKpaTail_c::Behavior()
     dActor_c* a = dActor_c::FindWithID(mBowserUniqueID);
     if (!a) return 1;
 
-    s16 ang = a->mPrevAngle.y + 0x8000;
+    s16 ang = a->mPrevAngle.y + DEG(180);
     Vector3 pos;
     const Vector3 &p = a->mPos;
     pos = p;
@@ -869,7 +869,7 @@ void daKpa_c::UpdateModelMatrix() {
 
     if (this->mWithMeshClsn.IsOnGround() != 0 && this->mHoldState == BOWSER_HOLD_NONE) {
         this->mAngle.x = GetPitchAlongHeading(&this->mGroundNormal, this->mAngle.y);
-        this->mAngle.z = GetPitchAlongHeading(&this->mGroundNormal, (s16)(this->mAngle.y - 0x4000));
+        this->mAngle.z = GetPitchAlongHeading(&this->mGroundNormal, (s16)(this->mAngle.y - DEG(90)));
     }
     Vec3_Asr(&v, &this->mPos, KPA_POS_SHIFT);
     Matrix4x3_FromTranslation(&gScratchMtx, v.x, v.y, v.z);
@@ -1532,11 +1532,11 @@ void daKpa_c::ActHitMine() {
         this->mSpeed.y = FX32_CONST(80);
         this->mAngle.y = this->mAngleToCenter + DEG(180);
         this->mAirborne = 1;
-        this->mAngle.x = -0xc00;
+        this->mAngle.x = -DEG(16.875);
         PlayBank3SoundAtPosition(BOWSER_SND_LEAP, &mCamSpacePos);
     } else {
-        if ((u16)this->mAngle.x > 0xc00) {
-            this->mAngle.x -= 0xc00;
+        if ((u16)this->mAngle.x > DEG(16.875)) {
+            this->mAngle.x -= DEG(16.875);
         } else {
             this->mAngle.x = 0;
         }
@@ -1849,13 +1849,13 @@ void daKpa_c::ActChargeMario() {
             if (this->mStepCounter > 0xa)
                 this->mStep = CHARGE_STEP_BRAKE;
             if (this->mStepCounter >= 2) {
-                if (this->GetSubtraction(this->mAngleToTarget, this->mAngle.y) > 0x2000) {
+                if (this->GetSubtraction(this->mAngleToTarget, this->mAngle.y) > DEG(45)) {
                     this->mStep = CHARGE_STEP_BRAKE;
                     this->mParticleHandle = 0;
                 }
             }
         }
-        ApproachLinear(this->mAngle.y, this->mAngleToTarget, 0x200);
+        ApproachLinear(this->mAngle.y, this->mAngleToTarget, DEG(2.8125));
         break;
     case CHARGE_STEP_BRAKE:
         this->mStepCounter = 0;
@@ -2064,8 +2064,8 @@ void daKpa_c::ActJumpOntoStage() {
             this->mAngle.z = 0;
             this->mAngle.x = this->mAngle.z;
         }
-        this->mAngle.x += 0x800;
-        this->mAngle.z += 0x800;
+        this->mAngle.x += DEG(11.25);
+        this->mAngle.z += DEG(11.25);
         if ((this->mAngle.x & 0xffff) == 0)
             (this->mStep)++;
         SetGoalInvisible();
@@ -2237,7 +2237,7 @@ int daKpa_c::DeadWaitForMario() {
             v.z = targetPos[2];
             ang = this->mTargetPlayer->mAngle.y;
             if (Vec3_HorzDist(&mPos, &v) < FX32_CONST(600)) {
-                if (this->GetSubtraction(ang, this->mAngleToTarget) > 0x6000) r = 1;
+                if (this->GetSubtraction(ang, this->mAngleToTarget) > DEG(135)) r = 1;
             }
         }
     }

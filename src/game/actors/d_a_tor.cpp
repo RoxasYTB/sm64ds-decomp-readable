@@ -143,12 +143,12 @@ void daTor_c::State1()
             mChaseTimer < 900) {
             angle = Vec3_HorzAngle(&mPos, &playerPos);
             mAngleToPlayer = angle;
-            ApproachLinear(mPrevAngle.y, mAngleToPlayer, 0x200);
+            ApproachLinear(mPrevAngle.y, mAngleToPlayer, DEG(2.8125));
             /* ov002 helper wraps daPly_c::IsState(tornado): still being carried. */
             if (mCaughtActor != 0 && ((daPly_c *)mCaughtActor)->IsTornadoSpinning() != 0)
                 ++mTriggerCount;
         } else {
-            ApproachLinear(mPrevAngle.y, mAngleToHome, 0x200);
+            ApproachLinear(mPrevAngle.y, mAngleToHome, DEG(2.8125));
             if (Vec3_HorzDist(&mHomePos, &mPos) < FX32_CONST(200))
                 mState = TOR_STATE_VANISH;
         }

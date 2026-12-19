@@ -351,9 +351,9 @@ int daPopoi_c::UpdateWanderState() {
         mTargetAngleY = Vec3_HorzAngle(&mPos, &mHomePos);
         if (mStateTimer < 20)
             mStateTimer = 20;
-        ApproachLinear(mPrevAngle.y, mTargetAngleY, 0x400);
+        ApproachLinear(mPrevAngle.y, mTargetAngleY, DEG(5.625));
     }
-    ApproachLinear(mPrevAngle.y, mTargetAngleY, 0x100);
+    ApproachLinear(mPrevAngle.y, mTargetAngleY, DEG(1.40625));
 
     if (mStateTimer < 100)
         mAnmModel.speed = 0x1000 / (0x64 - mStateTimer);
@@ -406,7 +406,7 @@ int daPopoi_c::UpdatePauseState() {
  * mAngle.y + 0x4000 (a quarter turn), animation at normal speed, file 0x40f's
  * animation (gPopoiMove1AnimationFile). Returns 1. */
 int daPopoi_c::EnterTurnAwayState() {
-    mTargetAngleY = mAngle.y + 0x4000;
+    mTargetAngleY = mAngle.y + DEG(90);
     mAnmModel.speed = FX32_ONE;
     mAnmModel.SetAnim((BCA_File *)gPopoiMove1AnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     return 1;
@@ -527,7 +527,7 @@ int daPopoi_c::UpdateGrabState() {
                             if (!IsNoControl(a)) {
                                 if (a->GetHurtState() < 0) {
                                     if ((a)->KnockBack(0x28000, 0x70000,
-                                                       (short)(mAngle.y + 0x8000)) != 0) {
+                                                       (short)(mAngle.y + DEG(180))) != 0) {
                                         mCaughtPlayer = 0;
                                         PlayBank3SoundAtPosition(daPopoi_SND_THROW_PLAYER, &mCamSpacePos);
                                     }

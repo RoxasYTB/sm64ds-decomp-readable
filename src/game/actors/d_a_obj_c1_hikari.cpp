@@ -116,7 +116,7 @@ int daObjC1Hikari_c::Behavior() {
 
         switch (p->GetTalkState()) {
         case PLAYER_TALK_STARTING:
-            if (ApproachLinear(p->mAngle.y, mAngle.y + 0x8000, 0x800)) {
+            if (ApproachLinear(p->mAngle.y, mAngle.y + DEG(180), DEG(11.25))) {
                 Message::PrepareTalk();
                 p->ShowMessage(*this, 0x192, &vRes, 0, 0);
             }

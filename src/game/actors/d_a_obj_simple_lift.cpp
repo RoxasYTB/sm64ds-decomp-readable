@@ -151,7 +151,7 @@ int daObjSimpleLift_c::Behavior() {
     if (DecIfAbove0_Byte(&mPauseTimer) == 0) {
         if (DecIfAbove0_Short(&mMoveTimer) == 0) {
             mMoveTimer = sSimpleLiftMoveTimers[mVariant];
-            mPrevAngle.y += 0x8000;
+            mPrevAngle.y += DEG(180);
             mPauseTimer = 15;
         } else {
             UpdatePos(0);

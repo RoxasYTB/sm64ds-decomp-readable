@@ -81,14 +81,14 @@ s32 daObjFl_London_c::Behavior() {
         if (mFlag == 0) {
             /* MATCH: mPrevAngle.z = mPrevAngle.z - 0x100 size-DIFFs (member
              * addressing CSEs the field). */
-            mPrevAngle.z -= 0x100;
-            if (mPrevAngle.z <= -0x2000) {
-                mPrevAngle.z = -0x2000;
+            mPrevAngle.z -= DEG(1.40625);
+            if (mPrevAngle.z <= -DEG(45)) {
+                mPrevAngle.z = -DEG(45);
                 mCooldown = 15;
                 mFlag = 1;
             }
         } else {
-            mPrevAngle.z += 0x100;
+            mPrevAngle.z += DEG(1.40625);
             if (mPrevAngle.z >= 0) {
                 mPrevAngle.z = 0;
                 mCooldown = 15;

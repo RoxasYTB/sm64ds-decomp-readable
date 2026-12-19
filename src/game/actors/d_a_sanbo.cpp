@@ -454,8 +454,8 @@ int daSanbo_c::EnterMegaKill() {
     UnlinkSegment();
     mPrevAngle.y = Vec3_HorzAngle(&mHitActor->mPos, &mPos);
     rnd = RandomIntInternal(&gActorRng.value);
-    mPrevAngle.y = (mPrevAngle.y + ((rnd & 0x7fff) - 0x4000));
-    mAngle.y = (mPrevAngle.y + 0x8000);
+    mPrevAngle.y = (mPrevAngle.y + ((rnd & 0x7fff) - DEG(90)));
+    mAngle.y = (mPrevAngle.y + DEG(180));
     mSpeed.y = FX32_CONST(40);
     mHorzSpeed = FX32_CONST(10);
     mTimer = 45;
@@ -467,7 +467,7 @@ int daSanbo_c::EnterMegaKill() {
 
 int daSanbo_c::UpdateMegaKill() {
     if (IsActorID(this, SANBO_HEAD))
-        mAngle.x = (mAngle.x - 0x1000);
+        mAngle.x = (mAngle.x - DEG(22.5));
     UpdatePos(&mdCcAc_c);
     mWithMeshClsn.UpdateDiscreteNoLava2Veneer();
     if (mWithMeshClsn.JustHitGround() || !DecIfAbove0_Byte(&mTimer))

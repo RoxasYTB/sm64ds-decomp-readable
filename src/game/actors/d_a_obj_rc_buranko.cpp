@@ -70,7 +70,7 @@ int daObjRcBuranko_c::InitResources() {
 
     /* The pendulum starts a quarter of the way over, not hanging straight
        down, so it is already moving on the frame the player first sees it. */
-    mAngle.z = 0x2000;
+    mAngle.z = DEG(45);
     UpdateModelMatrix();
     UpdateClsnPosAndRot();
 

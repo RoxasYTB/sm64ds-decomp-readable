@@ -79,7 +79,7 @@ int daObjWc_Obj02_c::InitResources() {
         mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, sObjWcObj02Clps);
     }
     {
-        mPrevAngle.y += 0x4000;
+        mPrevAngle.y += DEG(90);
         mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
     }
     mMeshCollider.SetStoodOnCallback((::StoodOnCallback)&StoodOnCallback);
@@ -113,7 +113,7 @@ int daObjWc_Obj02_c::Behavior() {
     case 2:
     case 4:
         if (mStateTimer >= 60) {
-            mPrevAngle.y += 0x8000;
+            mPrevAngle.y += DEG(180);
             if (mState == 4) {
                 mState = 0;
             } else {

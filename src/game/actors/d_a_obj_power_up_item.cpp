@@ -490,7 +490,7 @@ int daObjPowerUpItem_c::InitResources()
     } else {
         SetState(FLOWER_STATE_LAUNCHED);
     }
-    mAngle.y -= 0x4000;
+    mAngle.y -= DEG(90);
     return 1;
 }
 

@@ -409,13 +409,13 @@ void daNknk_c::UpdateWait() {
 
 void daNknk_c::UpdateWalkWithShell() {
     if (mTurning) {
-        mTurning = (ApproachLinear(mPrevAngle.y, mTargetAngle, 0x200) ^ 1) != 0;
+        mTurning = (ApproachLinear(mPrevAngle.y, mTargetAngle, DEG(2.8125)) ^ 1) != 0;
     } else {
         if (mPlayerDist >= NKNK_NO_TARGET_DIST) {
             mTargetAngle = mAimAngle;
         }
         mTurning = AngleAwayFromWallOrCliff(mWithMeshClsn, mTargetAngle);
-        ApproachLinear(mPrevAngle.y, mTargetAngle, 0x200);
+        ApproachLinear(mPrevAngle.y, mTargetAngle, DEG(2.8125));
     }
     if (mAnimIndex == 1) {
         SpawnFootstepDust(2, 8, 0x13, 0x19);
@@ -446,7 +446,7 @@ void daNknk_c::UpdateRun() {
             SetAnimByIndex(ANIM_WALK_ED);
             return;
         }
-        ApproachLinear(mPrevAngle.y, mAimAngle, 0x400);
+        ApproachLinear(mPrevAngle.y, mAimAngle, DEG(5.625));
         ApproachLinear(mHorzSpeed, FX32_CONST(17), FX32_ONE);
         return;
     }
@@ -462,7 +462,7 @@ void daNknk_c::UpdateRun() {
         SetAnimByIndex(ANIM_WALK_ED);
         return;
     }
-    ApproachLinear(mPrevAngle.y, (s16)(mAimAngle + DEG(180)), 0x400);
+    ApproachLinear(mPrevAngle.y, (s16)(mAimAngle + DEG(180)), DEG(5.625));
     ApproachLinear(mHorzSpeed, FX32_CONST(17), FX32_ONE);
 }
 
@@ -516,7 +516,7 @@ void daNknk_c::UpdateChaseShell() {
         SpawnFootstepDust(2, 5, 8, 0xb);
 
     if (mTurning) {
-        mTurning = (ApproachLinear(mPrevAngle.y, mTargetAngle, 0x200) ^ 1) != 0;
+        mTurning = (ApproachLinear(mPrevAngle.y, mTargetAngle, DEG(2.8125)) ^ 1) != 0;
     } else {
         if (mPlayerDist >= NKNK_NO_TARGET_DIST)
             mTargetAngle = mAimAngle;
@@ -544,13 +544,13 @@ void daNknk_c::UpdateChaseShell() {
         }
 
         if (mPlayerDist > FX32_CONST(800) ||
-            (other != 0 && GetSubtraction(mTargetAngle, (mPrevAngle.y + 0x8000)) < 0x2000)) {
-            ApproachLinear(mPrevAngle.y, mTargetAngle, 0x600);
+            (other != 0 && GetSubtraction(mTargetAngle, (mPrevAngle.y + DEG(180))) < DEG(45))) {
+            ApproachLinear(mPrevAngle.y, mTargetAngle, DEG(8.4375));
         } else {
             if (mModelIndex != 0)
-                ApproachLinear(mPrevAngle.y, mAimAngle, 0x600);
+                ApproachLinear(mPrevAngle.y, mAimAngle, DEG(8.4375));
             else
-                ApproachLinear(mPrevAngle.y, (short)(mAimAngle + DEG(180)), 0x600);
+                ApproachLinear(mPrevAngle.y, (short)(mAimAngle + DEG(180)), DEG(8.4375));
         }
     }
 
@@ -558,7 +558,7 @@ void daNknk_c::UpdateChaseShell() {
         return;
     if (dist >= FX32_CONST(200))
         return;
-    if (GetSubtraction(mTargetAngle, mPrevAngle.y) >= 0xc00)
+    if (GetSubtraction(mTargetAngle, mPrevAngle.y) >= DEG(16.875))
         return;
 
     mPrevAngle.y = mTargetAngle;
@@ -626,7 +626,7 @@ void daNknk_c::UpdateWalkNoShell() {
         SetAnimByIndex(ANIM_WALK);
 
     if (mTurning) {
-        mTurning = (ApproachLinear(mPrevAngle.y, mTargetAngle, 0x200) ^ 1) != 0;
+        mTurning = (ApproachLinear(mPrevAngle.y, mTargetAngle, DEG(2.8125)) ^ 1) != 0;
     } else {
         if (mPlayerDist >= NKNK_NO_TARGET_DIST)
             mTargetAngle = mAimAngle;
@@ -637,7 +637,7 @@ void daNknk_c::UpdateWalkNoShell() {
                 mTargetAngle = Vec3_HorzAngle(&mPos, &other->mPos);
         }
         mTurning = AngleAwayFromWallOrCliff(mWithMeshClsn, mTargetAngle);
-        ApproachLinear(mPrevAngle.y, mTargetAngle, 0x200);
+        ApproachLinear(mPrevAngle.y, mTargetAngle, DEG(2.8125));
     }
 
     if (dist < FX32_CONST(200.0) && GetSubtraction(mTargetAngle, mPrevAngle.y) < 0xc00) {
@@ -868,7 +868,7 @@ void daNknk_c::HandleCollision() {
 
     KillByAttack(found, &mWithMeshClsn);
     if (turnAround)
-        mAngle.y = (u16)(mPrevAngle.y + 0x8000);
+        mAngle.y = (u16)(mPrevAngle.y + DEG(180));
 }
 
 void daNknk_c::DropShell() {
@@ -997,7 +997,7 @@ void daNknk_c::SpawnFootstepDust(
         mFootstep = 1;
         PlayBank3SoundAt(NCS_SE_SCT_LNK_WALK, &mCamSpacePos);
         if (mAnimIndex == 1) return;
-        ang = (mAngle.y + 0x4000);
+        ang = (mAngle.y + DEG(90));
         pos.x = mPos.x;
         pos.y = mPos.y;
         pos.z = mPos.z;

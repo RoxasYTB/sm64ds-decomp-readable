@@ -172,7 +172,7 @@ void daKinopio_c::St_Talk_Main()
     talkState = player->GetTalkState();
     switch (talkState) {
     case 0: {
-        if (ApproachLinear(mAngle.y, angleToPlayer, 0x800) == 0)
+        if (ApproachLinear(mAngle.y, angleToPlayer, DEG(11.25)) == 0)
             return;
         if (gCurrentSublevel == SUBLEVEL_PLAYROOM) {
             if ((gSaveBlock.file.flags1 & FILE_FLAGS1_PLAYROOM_TOAD_TALK_DONE) == 0)
@@ -416,7 +416,7 @@ int daKinopio_c::Behavior()
             mHeadYawTarget = 0;
             mHeadPitchTarget = 0;
         } else {
-            ApproachLinear(mAngle.y, yawToPlayer, 0x100);
+            ApproachLinear(mAngle.y, yawToPlayer, DEG(1.40625));
             mHeadYawTarget = 0;
             mHeadPitchTarget = 0;
         }
@@ -436,7 +436,7 @@ int daKinopio_c::Behavior()
         mTargetOpacity = KINOPIO_OPACITY_FULL;
 
     ApproachLinear(mHeadYaw, mHeadYawTarget, 0x250);
-    ApproachLinear(mHeadPitch, mHeadPitchTarget, 0x100);
+    ApproachLinear(mHeadPitch, mHeadPitchTarget, DEG(1.40625));
 
     ApproachLinear2(mOpacity, mTargetOpacity, 6);
 

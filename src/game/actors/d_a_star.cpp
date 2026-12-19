@@ -721,7 +721,7 @@ int daStarBase_c::Behavior()
         }
         Matrix4x3_FromTranslation(&mModel.mat4x3, mPos.x >> 3, mPos.y >> 3, mPos.z >> 3);
     } else {
-        mAngle.y += 0x400;
+        mAngle.y += DEG(5.625);
         Matrix4x3_FromRotationY(&mModel.mat4x3, mAngle.y);
         mModel.mat4x3.t.x = mPos.x >> 3;
         mModel.mat4x3.t.y = mPos.y >> 3;
@@ -1540,7 +1540,7 @@ void daStar_c::StateSpinAndEnd() {
     unsigned short t;
 
     mSeqTimer += 1;
-    mAngle.y += 0x800;
+    mAngle.y += DEG(11.25);
     t = mSeqTimer;
     if (t >= 0x1e) {
         if (t == 0x1e) {
@@ -2068,7 +2068,7 @@ void daStar_c::OnBounceLand() {
             if (mWithMeshClsn.GetFloorResult()->surface.clps.GetFloorClass() != 5)
                 return;
         }
-        mPrevAngle.y += 0x8000;
+        mPrevAngle.y += DEG(180);
     } else {
         dActor_c *q = FarthestPlayer();
         if (q != 0) {

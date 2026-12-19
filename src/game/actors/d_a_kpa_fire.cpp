@@ -522,8 +522,8 @@ void daKpaFire_c::InitSpray() {
 void daKpaFire_c::UpdateSpray() {
     if (mFireScale < FX32_CONST(5.0))
         mFireScale += 0x255;
-    if (mPrevAngle.x > 0x800)
-        mPrevAngle.x -= 0x200;
+    if (mPrevAngle.x > DEG(11.25))
+        mPrevAngle.x -= DEG(2.8125);
 
     mSpeed.x =
         FX_CosIdx((u16)mPrevAngle.y >> 4) * (mHorzSpeed * FX_SinIdx((u16)mPrevAngle.x >> 4)) / 896;

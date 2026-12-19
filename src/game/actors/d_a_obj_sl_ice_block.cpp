@@ -128,7 +128,7 @@ int daObjSlIceBlock_c::InitResources() {
         mMeshCollider.Enable(this);
         mHorzSpeed = FX32_CONST(45);
         mDelayTimer = 100;
-        mPrevAngle.y = -0x4000;
+        mPrevAngle.y = -DEG(90);
         mMinPosY = mPos.y - FX32_CONST(200);
     } else {
         mDelayTimer = mNumToBigIce * 20;

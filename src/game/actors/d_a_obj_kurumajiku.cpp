@@ -85,7 +85,7 @@ s32 daObjKurumajiku_c::Behavior() {
     int i;
     Vector3 mid;
     Vector3 res;
-    mAngle.z += 0x100;
+    mAngle.z += DEG(1.40625);
     // Widening the comparison to int preserves the retail branch sequence.
     int suppressed = (mFlags & MFLAG_OFF_SCREEN) != 0;
     if (suppressed)

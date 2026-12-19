@@ -455,7 +455,7 @@ void daObjTatefuda_c::Thrown()
     daPly_c *found;
     unsigned id;
 
-    mAngle.x += 0x2000;
+    mAngle.x += DEG(45);
     UpdatePos(0);
     dBgCh_Actr_UpdateContinuous_Veneer(&mWithMeshClsn);
 
@@ -525,7 +525,7 @@ void daObjTatefuda_c::InitDropped()
  * water. Otherwise rebuild the model matrix (RebuildModelMatrix) and keep the
  * mesh collider off. */
 void daObjTatefuda_c::Dropped(){
-    ApproachLinear(mAngle.x, 0x4000, 0x1000);
+    ApproachLinear(mAngle.x, DEG(90), DEG(22.5));
     UpdatePos(0);
     dBgCh_Actr_UpdateContinuous_Veneer(&mWithMeshClsn);
     if (mWithMeshClsn.IsOnGround() || mWithMeshClsn.IsOnWall() || mWithMeshClsn.TouchesWater()) {
@@ -666,7 +666,7 @@ void daObjTatefuda_c::Talk()
             if (Vec3_HorzDist(&plPos, &tgt) < FX32_CONST(50)) {
                 talkStep = &mTalkStep;
                 *talkStep = (*talkStep + 1);
-            } else if (ApproachLinear(player->mAngle.y, Vec3_HorzAngle(&plPos, &tgt), 0x800) != 0) {
+            } else if (ApproachLinear(player->mAngle.y, Vec3_HorzAngle(&plPos, &tgt), DEG(11.25)) != 0) {
                 talkStep = &mTalkStep;
                 *talkStep = (*talkStep + 1);
                 player->SetSignAnim(SIGN_ANIM_WALK, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
@@ -679,7 +679,7 @@ void daObjTatefuda_c::Talk()
             }
             break;
         case 2:
-            if (ApproachLinear(player->mAngle.y, (mAngle.y + 0x8000), 0x800) != 0) {
+            if (ApproachLinear(player->mAngle.y, (mAngle.y + DEG(180)), DEG(11.25)) != 0) {
                 if (mPoundsLeft == 1) {
                     if ((player)->IsSignAnim(SIGN_ANIM_WALK) != 0 || (player)->IsSignAnim(SIGN_ANIM_WAIT) != 0) {
                         player->SetSignAnim(SIGN_ANIM_SQUAT_START, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
@@ -944,7 +944,7 @@ void daObjTatefuda_c::AttachToHolder() {
             r4 = 1;
     }
 
-    ApproachLinear(mAngle.x, sTatefudaHeldPoseAnglesX[r4], 0x1000);
+    ApproachLinear(mAngle.x, sTatefudaHeldPoseAnglesX[r4], DEG(22.5));
 
     v.x = 0;
     v.y = 0;

@@ -415,7 +415,7 @@ int daPropeller_Heyho_c::St_Wander_Main() {
     }
     ApproachAngle(&this->mPrevAngle.y, this->mTargetAngY, 0xa, DEG(2.8125), DEG(1.40625));
 
-    ApproachLinear(this->mPrevAngle.x, Vec3_VertAngle(&this->mPos, &this->mHomePos), 0x100);
+    ApproachLinear(this->mPrevAngle.x, Vec3_VertAngle(&this->mPos, &this->mHomePos), DEG(1.40625));
 
     ApproachAngle(&this->mPrevAngle.z, (this->mPrevAngle.y - this->mTargetAngY) / 2, 0xa, DEG(1.40625),
                   DEG(0.44));
@@ -846,7 +846,7 @@ int daPropeller_Heyho_c::St_Knocked_Main() {
             Particle::System::NewCleanParticle(this->mParticle1, kPtclDeathB, v.x, v.y, v.z, 0);
     }
     ApproachAngle(&this->mAngle.x, -DEG(90), 0xa, DEG(2.8125), DEG(1.40625));
-    ApproachLinear(this->mAngle.x, -0x4000, 0x200);
+    ApproachLinear(this->mAngle.x, -DEG(90), DEG(2.8125));
     if (this->mStateTimer == 0)
         this->DefeatIntoCoins();
     return 1;

@@ -98,9 +98,9 @@ s32 daObjSwdoor_c::UpdateShutter() {
     case STATE_TURN:
         if (DecIfAbove0_Byte(&mTimer) != 0) {
             if (mTurnDir != 0) {
-                mAngle.y += 0x100;
+                mAngle.y += DEG(1.40625);
             } else {
-                mAngle.y -= 0x100;
+                mAngle.y -= DEG(1.40625);
             }
         } else {
             mState++;

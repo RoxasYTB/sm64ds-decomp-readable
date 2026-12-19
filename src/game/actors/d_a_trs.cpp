@@ -497,7 +497,7 @@ void daTrs_c::UpdateModelAndShadow() {
         {
             TrsBone *p = (TrsBone *)this->mAnmModel.data.bones;
             p->rotX = this->mAngle.x;
-            p->rotY = this->mAngle.y - 0x4000;
+            p->rotY = this->mAngle.y - DEG(90);
             p->rotZ = this->mAngle.z;
         }
         this->mAnmModel.data.UpdateVertsUsingBones();
@@ -1167,7 +1167,7 @@ void daTrs_c::UpdateKeyBooIntro() {
         v[2] = q[2];
         b = Camera_EaseOutToward(cam, &cam->pos, &this->mTalkCamPos);
         b = b & Camera_EaseOutToward(cam, &cam->lookAt, &this->mTalkCamLook);
-        if (ApproachLinear(v[1], ang, 0x200) != 0 && b != 0) {
+        if (ApproachLinear(v[1], ang, DEG(2.8125)) != 0 && b != 0) {
             this->mSubState += 1;
             this->mStateTimer = 0;
         }
@@ -1342,7 +1342,7 @@ void daTrs_c::UpdateKeyBooAttack() {
             v.x += FX_SinIdx((u16)this->mAngle.y >> 4) * 0x78;
             v.z += FX_CosIdx((u16)this->mAngle.y >> 4) * 0x78;
             dActor_c *fb;
-            this->mAngle.x = 0x1000;
+            this->mAngle.x = DEG(22.5);
             PlayBank3SoundAtPosition(NCS_SE_SCT_KTL_FIRE, &this->mCamSpacePos);
             fb = SpawnFireball(v, &this->mAngle, FX32_CONST(20.0), 0x6999, 4);
             this->mAngle.x = 0;
@@ -1443,8 +1443,8 @@ void daTrs_c::UpdateKeyBooInit() {
     this->mdCcAcPos_c.flags |= DCC_DISABLED;
     this->mBooFlags.mirrored = 1;
     this->mPos.x = -this->mHomePos.x;
-    this->mAngle.y += 0x8000;
-    this->mPrevAngle.y += 0x8000;
+    this->mAngle.y += DEG(180);
+    this->mPrevAngle.y += DEG(180);
     this->mSubState = 0;
     this->mFlags &= ~MFLAG_CLIP_RENDER;
 }
@@ -2333,7 +2333,7 @@ int daTrs_c::GetAttackStatus() {
                         spin.z = 0;
                         KillByInvincibleChar(spin, *found2, 0);
 
-                        this->mAngle.y += 0x8000;
+                        this->mAngle.y += DEG(180);
                         return 1;
                     }
                 } else {
@@ -2392,8 +2392,8 @@ int daTrs_c::UpdateDuringDeath() {
     }
 
     this->mSpeed.y = FX32_CONST(5);
-    this->mAngle.z += 0x800;
-    this->mAngle.y += 0x800;
+    this->mAngle.z += DEG(11.25);
+    this->mAngle.y += DEG(11.25);
     return 0;
 }
 
@@ -2470,7 +2470,7 @@ void daTrs_c::SetMoveYawForDuringHit(int cond) {
     if (FX_CosIdx((u16)(s16)(base - mAngleToPlayer) >> 4) < 0)
         mKnockbackAngleY = base;
     else
-        mKnockbackAngleY = base + 0x8000;
+        mKnockbackAngleY = base + DEG(180);
 }
 
 int daTrs_c::VanishOrAppear() {
