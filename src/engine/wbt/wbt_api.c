@@ -100,7 +100,7 @@ int WBTi_QueueCommand(WBTCommand *thiz) {
         OS_RestoreInterrupts(saved);
         return 0;
     }
-    MI_CpuCopy32(thiz, &sQueuedCommand, 0x9c);
+    MI_CpuCopy32(thiz, &sQueuedCommand, WBT_COMMAND_SIZE);
     OS_RestoreInterrupts(saved);
     return 1;
 }
@@ -141,7 +141,7 @@ int WBT_GetOwnAid(void) {
 
 int WBT_AidbitmapToAid(u16 aid_bmp) {
     int i;
-    for (i = 0; i < 16; i++)
+    for (i = 0; i < WBT_MAX_PEERS; i++)
         if ((aid_bmp >> i) & 1)
             return i;
     return -1;
@@ -150,7 +150,7 @@ int WBT_AidbitmapToAid(u16 aid_bmp) {
 int WBT_CalcPacketbitmapSize(int a) {
     int d = WBTi_GetPeerPacketSize();
     int n = (a % d != 0 ? 1 : 0) + a / d;
-    int r = (n & 0x1f ? 1 : 0) + (n >> 5);
+    int r = (n & WBT_BITMAP_BIT_MASK ? 1 : 0) + (n >> 5);
     return r << 2;
 }
 
@@ -158,8 +158,8 @@ int WBT_SetPacketSize(int a, int b) {
     int x = WBTi_GetWork()->cmd.command;
     if (x == WBT_CMD_REQ_GET_BLOCK || x == WBT_CMD_REQ_GET_BLOCKINFO)
         return 0;
-    WBTi_SetOwnPacketSize(a - 0xe);
-    WBTi_SetPeerPacketSize(b - 0xe);
+    WBTi_SetOwnPacketSize(a - WBT_PACKET_OVERHEAD);
+    WBTi_SetPeerPacketSize(b - WBT_PACKET_OVERHEAD);
     return 1;
 }
 
@@ -301,25 +301,25 @@ int WBTi_MakeParentSendPacket(void *buf, int size) {
     int i;
     WBTWork *work = WBTi_GetWork();
 
-    for (i = 1; i < 16; i++) {
+    for (i = 1; i < WBT_MAX_PEERS; i++) {
         r = WBTi_TryResUserData(work, i, buf, size);
         if (r)
             return r;
     }
 
-    for (i = 1; i < 16; i++) {
+    for (i = 1; i < WBT_MAX_PEERS; i++) {
         r = WBTi_TryResSync(work, i, buf, size);
         if (r)
             return r;
     }
 
-    for (i = 1; i < 16; i++) {
+    for (i = 1; i < WBT_MAX_PEERS; i++) {
         r = WBTi_TryResGetBlockInfo(work, i, buf, size);
         if (r)
             return r;
     }
 
-    for (i = 1; i < 16; i++) {
+    for (i = 1; i < WBT_MAX_PEERS; i++) {
         r = WBTi_TryResGetBlockDone(work, i, buf, size);
         if (r)
             return r;
@@ -336,7 +336,7 @@ int WBTi_MakeParentSendPacket(void *buf, int size) {
     i = sLastServedAid;
     do {
         i = i + 1;
-        if (i > 0xf) {
+        if (i > WBT_MAX_PEERS - 1) {
             i = 1;
         }
         r = WBTi_TryResGetBlock(work, i, buf, size);
@@ -346,7 +346,7 @@ int WBTi_MakeParentSendPacket(void *buf, int size) {
         }
     } while (i != sLastServedAid);
 
-    return WBTi_WriteReqWaitPacket(buf, 0xfffe, 0);
+    return WBTi_WriteReqWaitPacket(buf, WBT_TARGET_BMP_PEERS, 0);
 }
 
 /* Parse a child's packet (aid, buffer, size). */
@@ -387,7 +387,7 @@ int WBTi_MakeChildSendPacket(void *buf, int size) {
     r = WBTi_StartQueuedCommand(work, buf, size);
     if (r)
         return r;
-    return WBTi_WriteReqWaitPacket(buf, 0xffff, 0);
+    return WBTi_WriteReqWaitPacket(buf, WBT_TARGET_BMP_ALL, 0);
 }
 
 /* NitroSDK WBT_InitParent(send_packet_size, recv_packet_size, callback): once
@@ -424,12 +424,12 @@ void WBT_InitParent(int send_packet_size, int recv_packet_size, WBTCallback call
     do {
         work->peer[i].last_cmd_counter = 0;
         i++;
-    } while (i < 16);
+    } while (i < WBT_MAX_PEERS);
     cmd.command = WBT_CMD_REQ_NONE;
     WBTi_QueueCommand(&cmd);
     WBTi_ResetCommandCounter();
-    WBTi_SetOwnPacketSize(send_packet_size - 0xe);
-    WBTi_SetPeerPacketSize(recv_packet_size - 0xe);
+    WBTi_SetOwnPacketSize(send_packet_size - WBT_PACKET_OVERHEAD);
+    WBTi_SetPeerPacketSize(recv_packet_size - WBT_PACKET_OVERHEAD);
     OS_RestoreInterrupts(saved);
 }
 
@@ -459,7 +459,7 @@ void WBT_InitChild(WBTCallback callback) {
     work->system_cmd.target_bmp = 0;
     work->system_cmd.peer_bmp = 0;
     work->system_cmd.callback = callback;
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < WBT_MAX_PEERS; i++) {
         work->peer[i].last_cmd_counter = 0;
     }
     cmd.command = WBT_CMD_REQ_NONE;
@@ -498,7 +498,7 @@ void WBT_End(void) {
     work->system_cmd.target_bmp = 0;
     work->system_cmd.peer_bmp = 0;
     work->system_cmd.callback = 0;
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < WBT_MAX_PEERS; i++) {
         work->peer[i].last_cmd_counter = 0;
     }
     cmd.command = WBT_CMD_REQ_NONE;
@@ -527,7 +527,7 @@ void WBT_MpParentRecvHook(int a, int b, int c) {
         return;
     if (b == 0)
         return;
-    if (b == 0xffff)
+    if (b == WBT_TARGET_BMP_ALL)
         return;
     WBTi_ParentRecvPacket(c, a, b);
 }
@@ -547,7 +547,7 @@ void WBT_MpChildRecvHook(int a, int b) {
         return;
     if (b == 0)
         return;
-    if (b == 0xffff)
+    if (b == WBT_TARGET_BMP_ALL)
         return;
     WBTi_ChildRecvPacket(a, b);
 }

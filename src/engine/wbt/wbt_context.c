@@ -18,17 +18,13 @@
 #define WBT_FIELD_USER_DATA      9
 #define WBT_FIELD_USER_DATA_SIZE 10
 #define WBT_BLOCK_ID_LIST_LIMIT  1000 /* ids below it index the block list; from it up they name a registered block */
-#define WBT_BITMAP_BIT_MASK      0x1f /* the bit of a 32-bit bitmap word; the index >> 5 picks the word */
 #define WBT_PEER_STATE_COMPLETE 2 /* the peer's packet is parsed (1: still parsing) */
-#define WBT_MAX_PEERS           16 /* one record per aid */
 /* the result WBTi_ParsePacket reports with a RES_ERROR callback */
 #define WBT_RESULT_BAD_COMMAND  3 /* the peer's command does not fit the field being read */
 #define WBT_RESULT_BAD_FIELD    4 /* the parser reached a field it does not know */
 #define WBT_RESULT_TRUNCATED    5 /* the packet ended inside a field */
 #define WBT_RESULT_STORE_FAILED 6 /* WBTi_StorePacket refused the data packet */
 #define WBT_SYNC_SIZES_LEN      4 /* the own and peer packet sizes, two halfwords */
-#define WBT_TARGET_BMP_PEERS    0xfffe /* every aid but 0, the parent */
-#define WBT_TARGET_BMP_ALL      0xffff /* every aid */
 
 int WBTi_StartQueuedCommand(WBTWork *work, void *buf, int size);
 int WBTi_ContinueCommand(WBTWork *work, void *buf, int size);
