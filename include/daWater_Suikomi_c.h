@@ -34,7 +34,7 @@ struct daWater_Suikomi_c : dEnemyBase_c {
     dBgCh_Actr mWithMeshClsn; /* 0x150 */
     State *mState;            /* 0x30c */
     u8 pad_310[0x4];
-    s32 unk_314; /* 0x314 */
+    s32 mUnusedParam; /* 0x314 */
 
     /* --- vtable --- */
     virtual ~daWater_Suikomi_c();

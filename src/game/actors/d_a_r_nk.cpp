@@ -6,7 +6,7 @@
 // - daPly_c::ReleaseFromTalk(0x5a), the 0x1f PlaySub pairs, sounds 0x4d and
 //   0xec, and DropShadowRadHeight's last argument 0xf are named only by
 //   when this TU uses them.
-// - unk_3aa is written and never read here.
+// - mUnusedAngle is written and never read here.
 // - ANIM_* names each BCA by when it plays. The animation files were not
 //   opened.
 // - dCcAc_c::Init and dBgCh_Actr::Init: only the radius and height are
@@ -192,7 +192,7 @@ int daRNk_c::InitResources()
     /* Body cylinder: radius 120 units, height 300 units. */
     mdCcAc_c.Init(this, 0x78000, 0x12c000, 0x800004, 0);
     mState = 0;
-    unk_3aa = 0;
+    mUnusedAngle = 0;
     mHasFinished = 0;
     mSpawnPos.x = mPos.x;
     mSpawnPos.y = mPos.y;
@@ -384,7 +384,7 @@ void daRNk_c::StateShowInitText() {
                 this->mState = daRNk_c::STATE_RACE;
                 this->mStateTimer = 50; /* 50 frames; nothing in STATE_RACE reads it */
                 SET_ANIM(this, ANIM_IDLE, kAnimLoop);
-                this->unk_3aa = 0;
+                this->mUnusedAngle = 0;
                 this->mIsTalkingToMario = 0;
             } else if (gMsgChoiceResult == 2) {
                 this->mState = daRNk_c::STATE_WAIT_FOR_PLAYER;

@@ -55,7 +55,7 @@ struct daEykn_c : dActor_c {
     s16 mTurnRefAngleY;        /* 0x20c -- last frame's yaw */
     s16 mDeathSpinSpeed;       /* 0x20e -- target yaw speed while dying */
     u16 mWobblePhase;          /* 0x210 */
-    u8  unk_212;               /* 0x212 -- only ever written (0xf0) */
+    u8  mUnusedTimer;               /* 0x212 -- only ever written (0xf0) */
     u8  mShotTimer;            /* 0x213 -- frames until the next shot */
     u8  mSubState;             /* 0x214 -- eye blink step, or the death step */
     u8  mSubTimer;             /* 0x215 -- death wobble frames */

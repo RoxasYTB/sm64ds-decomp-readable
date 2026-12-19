@@ -1474,7 +1474,7 @@ int daBombking_c::InitResources()
     v1.y = sCollisionSphereOffset.y;
     v1.z = sCollisionSphereOffset.z;
     mdCcAcPos_c2.Init(this, v1, 0xc8000, 0xc8000, 0x200000, 0x207000);
-    unk_498 = 0x1f;
+    mUnusedAlpha = 0x1f;
     mHomePos.x = mPos.x;
     mHomePos.y = mPos.y;
     mHomePos.z = mPos.z;

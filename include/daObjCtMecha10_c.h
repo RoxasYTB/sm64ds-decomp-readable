@@ -33,7 +33,7 @@ struct daObjCtMecha10_c : dBgActor_c {
     u16 mDirTimer; /* 0x320 -- second countdown; gates the direction re-roll under clock setting 2 */
     s16 mTargetAngleY; /* 0x322 -- ApproachLinear target for mAngle.y; stepped by mAngleYStep */
     s16 mAngleYStep;   /* 0x324 -- +/- sTTC2DRotatorSpeeds[mRotationState] */
-    s16 unk_326; /* 0x326 -- InitResources gives it the same table value as mAngleYStep; no matched reader */
+    s16 mUnusedAngleYStep; /* 0x326 -- InitResources gives it the same table value as mAngleYStep; no matched reader */
     u8 pad_328[0x4];
     s32 mRotationState; /* 0x32c */
 

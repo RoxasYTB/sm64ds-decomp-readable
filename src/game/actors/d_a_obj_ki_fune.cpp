@@ -78,7 +78,7 @@ int daObjKi_Fune_c::InitResources() {
     }
     mMeshCollider.Enable(this);
     mSoundHandle = 0;
-    unk_328 = 0;
+    mUnusedTimer = 0;
     if (gCurrentStarId > 1 && IsStarCollected(SublevelToLevel(8), 1) != 0) {
         if (mModelIndex != 0)
             return 0;

@@ -96,6 +96,46 @@ type	-	dScMiniGm_c::unk_060	mUnusedWordA	InitResources zeroes it, never read
 type	-	dScMiniGm_c::unk_0a4	mUnusedWordB	InitResources zeroes it, never read
 type	-	dScMiniGm_c::unk_0a8	mUnusedWordC	InitResources zeroes it, never read
 type	-	dWipe_c::unk_00e	unusedFlag	EnableWindows and Reset store 1, never read
+type	-	daBakubaku_c::unk_429	mUnusedFlag	only cleared, never read
+type	-	daBgSnmBdy_c::unk_3a4	mUnusedTimer	InitResources stores 0x5a (90 frames), never read
+type	-	daBmb_c::unk_3f4	mUnusedState	set to 3 once, never read
+type	-	daBombking_c::unk_498	mUnusedAlpha	Init stores 0x1f (opaque polygon alpha), never read
+type	-	daBtn_c::unk_3cc	mUnusedPitchWordA	zeroed with mPitchSpeed, never read
+type	-	daBtn_c::unk_3d0	mUnusedPitchWordB	zeroed with mPitchSpeed, never read
+type	-	daC_Jugem_c::unk_2e0	mUnusedApproachWord	StateApproachInit writes it once, never read
+type	-	StaffRoll::unk1f0	unusedWordA	Reset clears it, never read
+type	-	StaffRoll::unk1f4	unusedWordB	Reset clears it, never read
+type	-	daEykn_c::unk_212	mUnusedTimer	only ever written 0xf0, never read
+type	-	daFPknBall_c::unk_36a	mUnusedAngle	InitResources zeroes it beside mTargetAngleY, never read
+type	-	daKpa_c::unk_420	mUnusedWord	zeroed at init, never read
+type	-	daMoray_c::unk_400	mUnusedIdleWord	zeroed by the two idle inits, never read
+type	-	daObjCtMecha10_c::unk_326	mUnusedAngleYStep	InitResources stores the same rotator speed as mAngleYStep, never read
+type	-	daObjEwbIce_c::unk_338	mUnusedWord	InitResources clears it, never read
+type	-	daObjFl_Puzzle_c::unk_32c	mUnusedWord	only zeroed, never read
+type	-	daObjKi_Fune_c::unk_328	mUnusedTimer	u16 zeroed at init, never read
+type	-	daObjMarioCap_c::unk_408	mSavedHorzSpeed	the sliding state stores mHorzSpeed in it each airborne frame
+type	-	daObjMcWater_c::unk_31e	pad_31e	alignment before mTexTransformer, untouched
+type	-	daObjMcWater_c::unk_334	pad_334	allocation tail, untouched
+type	-	daPly_c::unk_6cc	mUnusedJumpWord	St_Jump_Init zeroes it, never read
+type	-	daPly_c::unk_6ee	mUnusedYoshiPowerFlag	St_YoshiPower_Main sets it for swallowed kinds 2/4, Init clears it; never read
+type	-	daPopoi_c::unk_41c	mUnusedWord	zeroed as Wander and Chase start, never read
+type	-	daRNk_c::unk_3aa	mUnusedAngle	zeroed beside mTargetAngleY, never read
+type	-	daStar_c::unk_440	mStateAlias	second name of mState's union, kept for the union's shape
+type	-	daStar_c::unk_49d	mStarIDAlias	second name of mStarID's union, kept for the union's shape
+type	-	daStar_c::unk_49f	mInIceBlockAlias	second name of mInIceBlock's union, kept for the union's shape
+type	-	daStar_c::unk_4a2	mStarFlagsAlias	second name of mStarFlags' union, kept for the union's shape
+type	-	daTor_c::unk_352	mUnusedTimer	zeroed by state 0, never read
+type	-	daTrsTrap_c::mUnk154	mUnusedFlag	zeroed by InitResources, never read
+type	-	daTrs_c::unk_5a8	mUnusedDeathWord	set to 10 for death mode 2, zeroed at init, never read
+type	-	daTrs_c::unk_5d3	mUnusedFlag	zeroed at init, never read
+type	-	daWanwan2_c::mUnk_768	mUnusedLinkAngles	six Vector3s beside mLinkPos/mLinkVel, constructed and destroyed only
+type	-	daWanwan2_c::unk_6c9	mUnusedAlpha	InitResources stores 0x1f, never read
+type	-	daWanwan2_c::unk_6cc	mUnusedCount	InitResources stores 3, never read
+type	-	daWanwan2_c::unk_6d4	mUnusedWord	InitResources zeroes it, never read
+type	-	daWanwan_c::unk_600	mUnusedAngle	lunge and release enters store 0 beside mTargetAngY, never read
+type	-	daWater_Suikomi_c::unk_314	mUnusedParam	InitResources stores param1 & 0xff, never read
+type	-	daWater_Tatumaki_c::unk_190	mUnusedWord	only ever zeroed, never read
+type	-	daWbm_c::unk_3b4	mUnusedValue	zeroed twice, never read
 type	-	PlayerInputRecord::unk23	pad23	never read or written
 type	-	MsgTextChar::unk0	escape	control record byte 0: the escape byte (text format, not read)
 type	-	MsgTextChar::unk1	length	control record byte 1: record length (text format, not read)

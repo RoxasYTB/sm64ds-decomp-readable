@@ -64,7 +64,7 @@ struct daBombking_c : dEnemyBase_c {
     u8  pad_464[0x30];
     /* TryGrab / DropActor target. Render also tests its +0xc8 mtx pointer. */
     daPly_c *mHeldActor;              /* 0x494 */
-    u8  unk_498;                      /* 0x498 -- Init stores 0x1f */
+    u8  mUnusedAlpha;                      /* 0x498 -- Init stores 0x1f */
     /* 0/1/2 substep of the current state. */
     u8  mActionStep;                  /* 0x499 */
     u8  pad_49a[0x2];

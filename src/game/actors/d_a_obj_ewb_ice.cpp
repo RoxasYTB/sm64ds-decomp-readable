@@ -357,7 +357,7 @@ int daObjEwbIce_c::InitResources() {
     mMeshCollider.SetStoodOnCallback((::StoodOnCallback)&StoodOnCallback);
     mMeshCollider.Enable(this);
 
-    unk_338 = 0;
+    mUnusedWord = 0;
     mBossID = 0;
     SetState(&sEwbIceReportState);
     return 1;

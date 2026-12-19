@@ -79,9 +79,8 @@ struct daTor_c : dActor_c {
                                      mState changed. State 0 spins up over its
                                      first 0x3c, state 2 shrinks over its own
                                      0x3c and gives up at 0x168. */
-    u16 unk_352;                 /* 0x352 -- zeroed by state 0 and read
-                                     nowhere in the tree. No evidence, so no
-                                     name. */
+    u16 mUnusedTimer;                 /* 0x352 -- zeroed by state 0 and read
+                                     nowhere in the tree. */
     u16 mChaseTimer;             /* 0x354 -- frames since the tornado woke,
                                      counted up by state 1 only. At 0x384 the
                                      chase is over: state 1 drops to state 2

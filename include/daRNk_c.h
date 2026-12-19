@@ -62,7 +62,7 @@ struct daRNk_c : dEnemyBase_c {
        follower write it and ApproachLinear walks mPrevAngle.y (the heading
        Behavior copies into mAngle.y) to it, 0x800 a frame. */
     s16             mTargetAngleY;                   /* 0x3a8 */
-    s16             unk_3aa;                         /* 0x3aa -- zeroed by InitResources and when the race is accepted; no reader */
+    s16             mUnusedAngle;                         /* 0x3aa -- zeroed by InitResources and when the race is accepted; no reader */
     /* Latched once the player has been seen being shot out of a cannon while
        the race runs. A player who wins after that gets a different message
        and no star. */

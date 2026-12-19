@@ -22,7 +22,7 @@
  *    numbers where no name is proven.
  *  - Animation indices stay numbers (only the idle pose is named);
  *    Bowser_Anim lists where each one is used.
- *  - unk_420 and mAirborne are written here and never read; mAirborne is
+ *  - mUnusedWord and mAirborne are written here and never read; mAirborne is
  *    named for when it is set (the hurt hop and the defeat launch).
  */
 
@@ -2711,7 +2711,7 @@ void daKpa_c::BowserLoop() {
 /*
 Fight-start values, called from InitResources: mPickToggle 1, fully opaque, variant
 3 treated as 0, mHealth from the byte table at sHealthByVariant (1, 1, 3 in the
-ROM, indexed by variant), state BOWSER_STATE_INTRO_WAIT, no hold, and unk_420 and
+ROM, indexed by variant), state BOWSER_STATE_INTRO_WAIT, no hold, and mUnusedWord and
 mAirborne cleared. */
 void daKpa_c::InitFightState() {
     this->mPickToggle = 1;
@@ -2721,7 +2721,7 @@ void daKpa_c::InitFightState() {
     this->mHealth = sHealthByVariant[this->mVariantID];
     this->mState = BOWSER_STATE_INTRO_WAIT;
     this->mHoldState = BOWSER_HOLD_NONE;
-    this->unk_420 = 0;
+    this->mUnusedWord = 0;
     this->mAirborne = 0;
 }
 

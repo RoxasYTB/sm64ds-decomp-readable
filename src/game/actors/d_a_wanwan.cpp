@@ -638,7 +638,7 @@ void daWanwan_c::StateWalkMain() {
         mPrevAngle.y = mAngle.y;
         mHorzSpeed = 0xa000;
         mSpeed.y = 0x14000;
-        unk_600 = 0;
+        mUnusedAngle = 0;
         if (d < 0x500000 && AngleDiff(mTargetAngY, mAngle.y) < 0x800 && mActionTimer == 0) {
             SetState(2);
         }
@@ -699,7 +699,7 @@ void daWanwan_c::StateEscapeDemoInit() {
     mHorzSpeed = 0;
     mVertAccel = -0x2000;
     mReleaseStep = 0;
-    unk_600 = 0;
+    mUnusedAngle = 0;
     mActionTimer = 60;
     mFlags &= ~3;
     mPos.y = mSpawnPos.y + kRestLift;

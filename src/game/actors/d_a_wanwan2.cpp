@@ -55,8 +55,8 @@
  *   recovered here. The sound IDs 0x39 and 0x3a are named by when they
  *   play, not by what they sound like.
  * - mMuteSoundTimer is counted down and tested by Behavior but nothing in this
- *   class's source sets it; unk_6c9, unk_6cc and unk_6d4 are set by
- *   InitResources and never read here; mUnk_768 is only constructed and
+ *   class's source sets it; mUnusedAlpha, mUnusedCount and mUnusedWord are set by
+ *   InitResources and never read here; mUnusedLinkAngles is only constructed and
  *   destroyed. The only state in the state table is the walking one, and
  *   the word at +0x440 of the star UpdateChainEndActor spawns is only
  *   known to be tested for 5.
@@ -687,14 +687,14 @@ int daWanwan2_c::InitResources()
                          0x6010); /* radius 170, height 320 units */
     }
 
-    unk_6c9 = 0x1f;
-    unk_6cc = 3;
+    mUnusedAlpha = 0x1f;
+    mUnusedCount = 3;
 
     mAngle.y = mPrevAngle.y;
     mTargetAngle = mAngle.y;
 
     mChainEndActorID = 0;
-    unk_6d4 = 0;
+    mUnusedWord = 0;
 
     /* Every link starts at the position it was placed at. */
     {

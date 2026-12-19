@@ -327,7 +327,7 @@ int daBakubaku_c::ExecuteChase() {
             mDiveStartY = mPos.y;
             mStateTimer = 0;
             mHorzSpeed = 0x14000;
-            unk_429 = 0;
+            mUnusedFlag = 0;
             mAnmModel.SetAnim((BCA_File *)gBakubakuAttackAnimationFile.filePtr, 0x40000000, 0x1000, 0);
             if (mAngTarget > 0)
                 SetState(&sSurfaceState);

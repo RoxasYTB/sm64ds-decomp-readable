@@ -148,7 +148,7 @@ struct daStar_c : dEnemyBase_c {
        @NNN counter of every TU that includes this header. Use the first names. */
     union {
         s32  mState;              /* 0x440 -- a State */
-        s32  unk_440;
+        s32  mStateAlias;
     };
     s32 mHomeState; /* 0x444 -- the State chosen at init; ReturnToHome returns to it; 9 = placed by a marker */
     /* last position it rested at; the aim point when it lands on a bad floor */
@@ -176,18 +176,18 @@ struct daStar_c : dEnemyBase_c {
     u8 mSoundObjMode; /* 0x49c -- 0 none, 1 or 2; at the end StopCollectSoundObj zeroes the sound object's mCounterLimit (1) or destroys it (2) */
     union {
         u8   mStarID;             /* 0x49d -- param1 & 0xf */
-        u8   unk_49d;
+        u8   mStarIDAlias;
     };
     u8 mSoundObj6State; /* 0x49e -- 0xff until SpawnSoundObj6 spawns sound object 6, then 0x78 */
     union {
         u8   mInIceBlock;         /* 0x49f -- an ICE_BLOCK_LL was within 200.0 at spawn (daObjIceBlock clears it) */
-        u8   unk_49f;
+        u8   mInIceBlockAlias;
     };
     u8 mIceChecked;               /* 0x4a0 -- CheckIceBlock has already looked for that ice block */
     u8   mMusicTimer;             /* 0x4a1 -- frames of the KIND_9 music-volume hold */
     union {
         u16  mStarFlags;          /* 0x4a2 -- StarFlag bits */
-        u16  unk_4a2;
+        u16  mStarFlagsAlias;
         StarFlagBits mBits;       /* the same word as bit-fields, for the tests the ROM compiles as shifts */
     };
     u8   pad_4a4[0x4];

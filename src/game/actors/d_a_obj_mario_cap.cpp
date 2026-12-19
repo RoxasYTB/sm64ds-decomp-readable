@@ -91,7 +91,7 @@
  *   Unrecovered meaning: most mType values (only 4, 6..9 and 19 are named in
  *   the header), what the animations behind the 0210de* handles contain (the
  *   file ids 0x8012 / 0x8013 and 0x476..0x480 are in __sinit_ov002_02101064), what Slope_GetSlideLossFactor's result (unused here) is, and the
- *   field unk_408, which is written and never read in this file (mTaken is
+ *   field mSavedHorzSpeed, which is written and never read in this file (mTaken is
  *   likewise only written here; daJango_c reads it).
  *   mStateEntry stays an s32 because the member-pointer record is spelled by
  *   the file-local CapStateRec / CapEnterSelf stand-ins.
@@ -895,7 +895,7 @@ int daObjMarioCap_c::InitSlide()
  * check. The others count mStateTimer down; nothing more happens once it
  * reads 0, and when the decrement leaves it at 1 the cap is removed unless
  * mFlags has a Yoshi-mouth bit (0x20000 or 0x40000) set. While airborne the
- * cap only saves mHorzSpeed in unk_408. On the ground it runs the touch check
+ * cap only saves mHorzSpeed in mSavedHorzSpeed. On the ground it runs the touch check
  * and drives the blink (mBlinkHidden) from the low bits of the timer: bit 2
  * while the timer is under half of mStartTimer, bit 1 once it is under a
  * quarter. Type 18 then stops (speed 0). The rest slide: the floor surface
@@ -940,7 +940,7 @@ int daObjMarioCap_c::Slide()
         }
     }
     if (mWithMeshClsn.IsOnGround() == 0) {
-        unk_408 = mHorzSpeed;
+        mSavedHorzSpeed = mHorzSpeed;
         return 1;
     }
     CheckTouch();

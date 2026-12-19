@@ -20,7 +20,7 @@ comment leftovers:
  *     declared destructor is what keeps those stores and frame slots.
  *     StateHiddenMain's copy of the player position is the exception: the
  *     ROM block-copies it (ldm/stm), which only a POD VecFx32 produces.
- *   - unk_2e0 is written once (StateApproachInit) and never read.
+ *   - mUnusedApproachWord is written once (StateApproachInit) and never read.
  *   - mAuxCounter is per-state scratch: the approach turn rate in
  *     StateApproachMain, the bob phase in StateBobMain, a play-once flag
  *     in StateHoverMain. No single name covers all three.
@@ -254,7 +254,7 @@ int daC_Jugem_c::StateApproachInit()
     mHorzSpeed = 0;
     mTimer = 0;
     mAuxCounter = 0;
-    unk_2e0 = 0;
+    mUnusedApproachWord = 0;
     cam = gCamera;
     cam->SetFlag_3();
     mCamLook.x = -0x399000;

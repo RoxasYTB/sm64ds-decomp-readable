@@ -55,7 +55,7 @@ struct daC_Jugem_c : dEnemyBase_c {
     s32                          mTalkStep;             /* 0x2d8 */
     u8                           mHidden;               /* 0x2dc -- Render returns early while set */
     u8                           pad_2dd[0x3];
-    s32                          unk_2e0;               /* 0x2e0 -- written once, never read */
+    s32                          mUnusedApproachWord;               /* 0x2e0 -- written once, never read */
     u32                          mSfxHandle;            /* 0x2e4 */
 
     /* --- vtable --- */
