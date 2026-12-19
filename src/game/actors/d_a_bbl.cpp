@@ -29,7 +29,7 @@ daBbl_c *daBbl_c_classInit() {
 
 /* Yoshi is told 5 -- the reply a thing made of fire gives. */
 s32 daBbl_c::OnYoshiTryEat() {
-    return 5;
+    return YOSHI_EAT_FIRE;
 }
 
 /* The spawn parameter's low bit picks the variant, inverted: bit set means

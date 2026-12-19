@@ -309,7 +309,7 @@ void daHuwa_c::OnTurnIntoEgg(daPly_c &player) {
 }
 
 s32 daHuwa_c::OnYoshiTryEat() {
-    return 6;
+    return YOSHI_EAT_HOLD;
 }
 
 daHuwa_c *daHuwa_c_classInit() {

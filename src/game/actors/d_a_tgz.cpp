@@ -105,7 +105,7 @@ daTgz_c::~daTgz_c()
 /* Vtable slot 18. */
 int daTgz_c::OnYoshiTryEat()
 {
-    return 6;
+    return YOSHI_EAT_HOLD;
 }
 
 /* Vtable slot 29: the height an egg aims at (30.0). */

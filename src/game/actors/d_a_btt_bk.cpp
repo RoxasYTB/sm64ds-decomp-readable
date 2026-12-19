@@ -53,7 +53,7 @@ extern daBttBk_StateRow sBttBkStates[3];
 daBttBk_c::~daBttBk_c() {}
 
 s32 daBttBk_c::OnYoshiTryEat() {
-    return 1;
+    return YOSHI_EAT_PLAYER;
 }
 
 static inline int IsPlayerActor(dActor_c *actor) {

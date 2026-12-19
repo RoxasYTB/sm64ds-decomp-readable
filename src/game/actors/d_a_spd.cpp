@@ -663,5 +663,5 @@ int daSpd_c::OnAimedAtWithEgg() {
  * the vtable is emitted with it and externalized (see the banner). */
 
 int daSpd_c::OnYoshiTryEat() {
-    return 6;
+    return YOSHI_EAT_HOLD;
 }

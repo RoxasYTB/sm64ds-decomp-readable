@@ -1022,7 +1022,7 @@ void daObjBlockS_c::UpdateModelMatrix() {
     int b;
 
     if (obj != 0) {
-        b = ((mFlags & 0x4000) != 0);
+        b = ((mFlags & ACTOR_FLAG_CARRIED) != 0);
         if (b != 0 && obj->mCarryMatrix != 0) {
             dExtAnmModel_c *body = (dExtAnmModel_c *)obj->GetBodyModel();
             int r5 = 0;
@@ -1224,8 +1224,8 @@ int daObjBlockS_c::OnYoshiTryEat()
 {
     unsigned char v = mBreakTimer;
     if (v != 0)
-        return 0;
-    return 6;
+        return YOSHI_EAT_NONE;
+    return YOSHI_EAT_HOLD;
 }
 
 /* Slot 19. Pays out three coins the first time only, tracked by mCoinsPaid:

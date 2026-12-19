@@ -1003,7 +1003,7 @@ void daCoin_c::OnTurnIntoEgg(daPly_c &player) {
 
 s32 daCoin_c::OnYoshiTryEat()
 {
-    return 4;
+    return YOSHI_EAT_SWALLOW;
 }
 
 /* Blue, red and yellow coin factories, in ROM order. */

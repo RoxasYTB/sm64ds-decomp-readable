@@ -114,7 +114,7 @@ daPropeller_Heyho_c *daPropeller_Heyho_c_classInit(void) {
 /* -------------------------------------------------------------------------- */
 /* Returns 5 to Yoshi's swallow attempt; what the value means is not recovered. */
 s32 daPropeller_Heyho_c::OnYoshiTryEat() {
-    return 5;
+    return YOSHI_EAT_FIRE;
 }
 
 /* -------------------------------------------------------------------------- */

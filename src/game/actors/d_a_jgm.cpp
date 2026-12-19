@@ -621,5 +621,5 @@ extern SharedFilePtr *const sJgmAnimFiles[2] = {
 
 int daJgm_c::OnYoshiTryEat()
 {
-    return 6;
+    return YOSHI_EAT_HOLD;
 }

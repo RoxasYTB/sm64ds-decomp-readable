@@ -807,7 +807,7 @@ void daMenbo_c::OnTurnIntoEgg(daPly_c &player) {
 /* What Yoshi turns this into when he swallows it. */
 s32 daMenbo_c::OnYoshiTryEat()
 {
-    return 4;
+    return YOSHI_EAT_SWALLOW;
 }
 
 /* The five file handles and the four state nodes. mwccarm emits

@@ -437,7 +437,7 @@ void daBasabasa_c::OnTurnIntoEgg(daPly_c &player) {
 }
 
 s32 daBasabasa_c::OnYoshiTryEat() {
-    return 4;
+    return YOSHI_EAT_SWALLOW;
 }
 
 daBasabasa_c *daBasabasa_c_classInit() {

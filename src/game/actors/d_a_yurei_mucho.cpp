@@ -89,7 +89,7 @@ daYurei_Mucho_c *daYurei_Mucho_c_classInit(void) {
 /* dActor_c vtable slot 18. */
 s32 daYurei_Mucho_c::OnYoshiTryEat()
 {
-    return 4;
+    return YOSHI_EAT_SWALLOW;
 }
 
 /* -------------------------------------------------------------------------- */

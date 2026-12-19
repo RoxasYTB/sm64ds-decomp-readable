@@ -245,7 +245,7 @@ int daBmb_c::Behavior()
     if (mDeathState != ENEMY_DEATH_NONE) {
         UpdateDeath(mWithMeshClsn);
         CheckInteractions();
-        flag = mFlags & 0x100;
+        flag = mFlags & ACTOR_FLAG_HELD;
         flag = flag != 0;
         if (flag != false) {
             mDeathState = ENEMY_DEATH_NONE;
@@ -806,7 +806,7 @@ void daBmb_c::UpdateShadow() {
     }
 
     {
-        int b2 = (mFlags & 0x4000) != 0;
+        int b2 = (mFlags & ACTOR_FLAG_CARRIED) != 0;
         if (b2) {
             daPly_c *p = mCarrier;
             if (p != 0) {

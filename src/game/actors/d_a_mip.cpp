@@ -252,7 +252,7 @@ int daMip_c::StateSaveTalkMain()
                 mActionStep++;
             } else if (gb == 2) {
                 Sound_PlayBank2_2D(NCS_SE_SYS_MENU_DECIDE);
-                player->mStateFlags &= ~0x800;
+                player->mStateFlags &= ~PLAYER_SF_HELD_BY_MESSAGE;
                 Message::EndTalk();
                 SetState(&sReleasedState);
             }
@@ -260,7 +260,7 @@ int daMip_c::StateSaveTalkMain()
         break;
     case 2:
         if (gMsgBoxOpen == 0) {
-            player->mStateFlags &= ~0x800;
+            player->mStateFlags &= ~PLAYER_SF_HELD_BY_MESSAGE;
             Message::EndTalk();
             SetState(&sReleasedState);
         }
@@ -563,11 +563,11 @@ int daMip_c::StateCaughtMain()
             }
             Sound_PlayBank2_2D(NCS_SE_SYS_SMALL_HAPPY);
             mTalkState = 0;
-            pl->mStateFlags |= 0x800;
+            pl->mStateFlags |= PLAYER_SF_HELD_BY_MESSAGE;
         }
     } else {
         if (mTalkState == 2) {
-            pl->mStateFlags &= ~0x800;
+            pl->mStateFlags &= ~PLAYER_SF_HELD_BY_MESSAGE;
             mTalkState = 0;
         }
         if (mIsGlowing == 0) {
@@ -581,7 +581,7 @@ int daMip_c::StateCaughtMain()
     if (mIsGlowing == 0 || SaveData::NumGlowingRabbitsFound() == 8) {
         SetState(&sReleasedState);
     } else {
-        pl->mStateFlags |= 0x800;
+        pl->mStateFlags |= PLAYER_SF_HELD_BY_MESSAGE;
         mSaveTalkPlayer = pl;
         SetState(&sSaveTalkState);
     }
@@ -1130,7 +1130,7 @@ int daMip_c::Behavior()
                     } else if (talkStep == 1 && talker->GetTalkState() == PLAYER_TALK_NONE) {
                         talker->DropActor();
                         mTalkState = 2;
-                        talker->mStateFlags |= 0x800;
+                        talker->mStateFlags |= PLAYER_SF_HELD_BY_MESSAGE;
                     }
                 }
             }
@@ -1347,8 +1347,8 @@ int daMip_c::InitResources()
 
 s32 daMip_c::OnYoshiTryEat() {
   unsigned char v = mEatenByYoshi;
-  if (v != 0) return 0;
-  return 7;
+  if (v != 0) return YOSHI_EAT_NONE;
+  return YOSHI_EAT_CARRY;
 }
 
 /* Registry factory for the MIP profile. `return new daMip_c()`. */

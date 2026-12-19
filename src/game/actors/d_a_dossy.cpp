@@ -133,7 +133,7 @@ daDossyCap_c *daDossyCap_c_classInit(void) {
 }
 
 int daDossyCap_c::OnYoshiTryEat() {
-    return 4;
+    return YOSHI_EAT_SWALLOW;
 }
 
 #pragma long_calls on

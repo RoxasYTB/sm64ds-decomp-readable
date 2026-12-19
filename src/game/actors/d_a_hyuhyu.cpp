@@ -115,7 +115,7 @@ daHyuhyu_c *daHyuhyu_c_classInit() {
 }
 
 int daHyuhyu_c::OnYoshiTryEat() {
-    return 4;
+    return YOSHI_EAT_SWALLOW;
 }
 
 void daHyuhyu_c::OnTurnIntoEgg(daPly_c &player) {

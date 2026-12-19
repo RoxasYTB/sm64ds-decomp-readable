@@ -84,7 +84,7 @@ daShl_c *daShl_c_classInit() {
 
 s32 daShl_c::OnYoshiTryEat()
 {
-    return mModelIndex == 0 ? 6 : 5;
+    return mModelIndex == 0 ? YOSHI_EAT_HOLD : YOSHI_EAT_FIRE;
 }
 
 /* Builds the shell: model, shadow, both collision volumes, initial motion,
@@ -309,7 +309,7 @@ int daShl_c::St_Held_Init() {
 
 /* Held: tick. Once the holder lets go (flag 0x100 clears), it breaks. */
 int daShl_c::St_Held_Main() {
-    int b = (mFlags & 0x100) != 0;
+    int b = (mFlags & ACTOR_FLAG_HELD) != 0;
     if (!b) {
         PoofDust();
         MarkForDestruction();
@@ -340,7 +340,7 @@ int daShl_c::OnKicked(dActor_c *kicker) {
    follows the carrier's hands; otherwise it sits at mPos turned by
    mAngle.y. Flag 0x40000 (hidden) skips the shadow. */
 void daShl_c::UpdateModelAndShadow() {
-    int carried = (mFlags & 0x4000) != 0;
+    int carried = (mFlags & ACTOR_FLAG_CARRIED) != 0;
     if (carried) {
         Vector3 offset;
         offset.x = FX32_CONST(30);

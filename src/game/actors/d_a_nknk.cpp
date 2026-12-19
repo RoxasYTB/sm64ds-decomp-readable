@@ -123,13 +123,13 @@ daNknk_c *daNknk_c_classInit_NOKONOKO_S()
 }
 
 s32 daNknk_c::OnYoshiTryEat() {
-  if(mModelIndex==0) return 6;
-  return 5;
+  if(mModelIndex==0) return YOSHI_EAT_HOLD;
+  return YOSHI_EAT_FIRE;
 }
 
 void daNknk_c::OnTurnIntoEgg(daPly_c &player) {
     if (mCoinType == 3) {
-        if (OnYoshiTryEat() == 6 && !player.IsCollectingCap()) {
+        if (OnYoshiTryEat() == YOSHI_EAT_HOLD && !player.IsCollectingCap()) {
             player.RegisterEggCoinCount(0, 0, 1);
         } else {
             GivePlayerCoins(player, 1, 2);

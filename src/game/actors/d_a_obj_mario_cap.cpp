@@ -629,8 +629,8 @@ int daObjMarioCap_c::CleanupResources() {
    overrides on this tree use 0 for "refuse the bite"; what 4 selects is not
    recovered here. */
 s32 daObjMarioCap_c::OnYoshiTryEat() {
-  if (mType == 2) return 0;
-  return 4;
+  if (mType == 2) return YOSHI_EAT_NONE;
+  return YOSHI_EAT_SWALLOW;
 }
 
 /* Slot 19. Gives the player the hat the way CheckTouch does

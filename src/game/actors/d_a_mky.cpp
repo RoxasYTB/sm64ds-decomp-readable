@@ -168,7 +168,7 @@ daMky_c::~daMky_c()
 /* Vtable slot 18.  Two instructions: mov r0,#7; bx lr. */
 s32 daMky_c::OnYoshiTryEat()
 {
-    return 7;
+    return YOSHI_EAT_CARRY;
 }
 
 void daMky_c::ReturnToPerch() {

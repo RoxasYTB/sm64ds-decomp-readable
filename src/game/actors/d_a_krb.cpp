@@ -1414,7 +1414,7 @@ void daKrb_c::OnTurnIntoEgg(daPly_c &playerRef) {
         RespawnIfHasCap();
     }
 
-    if (OnYoshiTryEat() == 6) {
+    if (OnYoshiTryEat() == YOSHI_EAT_HOLD) {
         if (player->IsCollectingCap()) {
             if (mCoinType == COIN_PLAIN)
                 GivePlayerCoins(*player, 1, 0);
@@ -1438,7 +1438,7 @@ void daKrb_c::OnTurnIntoEgg(daPly_c &playerRef) {
             }
             player->RegisterEggCoinCount(b5, b4, 0);
         }
-    } else if (OnYoshiTryEat() == 4) {
+    } else if (OnYoshiTryEat() == YOSHI_EAT_SWALLOW) {
         if (mCoinType == COIN_PLAIN)
             GivePlayerCoins(*player, 1, 0);
     }
@@ -1792,10 +1792,10 @@ int daKrb_c::InitResources() {
 int daKrb_c::OnYoshiTryEat()
 {
     if (IsActorID(this, ACTOR_KURIBO))
-        return 0x6;
+        return YOSHI_EAT_HOLD;
     if (IsActorID(this, ACTOR_KURIBO_S))
-        return 0x4;
-    return 0;
+        return YOSHI_EAT_SWALLOW;
+    return YOSHI_EAT_NONE;
 }
 
 daKrb_c *daKrb_c_classInit_KURIBO_L() {

@@ -670,7 +670,7 @@ void daPgBby_c::CheckRespawn() {
 
 s32 daPgBby_c::OnYoshiTryEat()
 {
-    return 7;
+    return YOSHI_EAT_CARRY;
 }
 
 /* NOT WRITTEN HERE ON PURPOSE. The inline destructor in the header

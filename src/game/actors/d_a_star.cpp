@@ -1368,7 +1368,7 @@ void daStar_c::StateSaveMessage() {
             if (t == 1) {
                 Message::DisplaySaving(0x295);
                 mTalkStep++;
-                mPlayer->mStateFlags |= 0x800;
+                mPlayer->mStateFlags |= PLAYER_SF_HELD_BY_MESSAGE;
             } else if (t == 2) {
                 mTalkStep += 2;
                 Message::EndTalk();
@@ -1394,7 +1394,7 @@ void daStar_c::StateSaveMessage() {
         }
         break;
     case SAVE_STEP_FINISH:
-        mPlayer->mStateFlags &= ~0x800;
+        mPlayer->mStateFlags &= ~PLAYER_SF_HELD_BY_MESSAGE;
         mBits.visible = 0;
         FinishCollection();
         break;
@@ -1810,7 +1810,7 @@ int daStar_c::Collect(daPly_c *player) {
 }
 
 s32 daStar_c::OnYoshiTryEat() {
-    return 4;
+    return YOSHI_EAT_SWALLOW;
 }
 
 void daStar_c::OnTurnIntoEgg(daPly_c &player) {

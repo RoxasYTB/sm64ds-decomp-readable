@@ -249,7 +249,7 @@ int daObjTatefuda_c::Behavior()
 
     {
         void *p = mHoldingPlayer;
-        if (p != 0 && (enum Bool)((mFlags & 0x4000) != 0) != FALSE &&
+        if (p != 0 && (enum Bool)((mFlags & ACTOR_FLAG_CARRIED) != 0) != FALSE &&
             ((dActor_c *)p)->mCarryMatrix != 0) {
             u32 *fp;
             AttachToHolder();
@@ -345,7 +345,7 @@ int daObjTatefuda_c::Render() {
         return 1;
     void *r = mHoldingPlayer;
     if (r != 0) {
-        int b = (mFlags & 0x4000) != 0;
+        int b = (mFlags & ACTOR_FLAG_CARRIED) != 0;
         if (b && ((dActor_c *)r)->mCarryMatrix != 0) {
             AttachToHolder();
         }

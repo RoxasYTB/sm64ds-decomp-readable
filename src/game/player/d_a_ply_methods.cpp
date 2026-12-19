@@ -2012,7 +2012,7 @@ void daPly_c::ReleaseHeldAndMouthObjs(int arg) {
     this->ResetYoshiMouthAnim();
     {
         int r = mObjInMouth->OnYoshiTryEat();
-        if (r == 0) return;
+        if (r == YOSHI_EAT_NONE) return;
     }
     {
         dActor_c *obj = mObjInMouth;
@@ -8093,7 +8093,7 @@ int daPly_c::CanEnterDoor(unsigned char door) {
            daPly_c), he spits it out first; any other code (4 for a coin, a
            cap, a key or a star; 5; ...) just refuses the door. */
         if (mObjInMouth != 0) {
-            if (mObjInMouth->OnYoshiTryEat() == 6 || mObjInMouth->OnYoshiTryEat() == 1) {
+            if (mObjInMouth->OnYoshiTryEat() == YOSHI_EAT_HOLD || mObjInMouth->OnYoshiTryEat() == YOSHI_EAT_PLAYER) {
                 this->ChangeState(St_Swallow);
             }
             return 0;
@@ -11665,14 +11665,14 @@ int daPly_c::St_Wait_Main() {
             {
                 short lvl0 = gControllerInputs[gActivePlayerSlot].mag;
                 if (lvl0 != 0) {
-                    int thr0 = (gControllerInputs[gActivePlayerSlot].mode != 2) ? 0x471 : 0x555;
+                    int thr0 = (gControllerInputs[gActivePlayerSlot].mode != CONTROLLER_MODE_DUAL_HAND) ? 0x471 : 0x555;
                     if (lvl0 < thr0) {
                         mPrevAngle.y = mDesiredAngleY;
                         mAngle.y = mPrevAngle.y;
                     }
                 }
                 {
-                    int thr0b = (gControllerInputs[gActivePlayerSlot].mode != 2) ? 0x471 : 0x555;
+                    int thr0b = (gControllerInputs[gActivePlayerSlot].mode != CONTROLLER_MODE_DUAL_HAND) ? 0x471 : 0x555;
                     CheckWaitCancels(thr0b);
                 }
             }
@@ -11688,14 +11688,14 @@ int daPly_c::St_Wait_Main() {
             {
                 short lvl10 = gControllerInputs[gActivePlayerSlot].mag;
                 if (lvl10 != 0) {
-                    int thr10 = (gControllerInputs[gActivePlayerSlot].mode != 2) ? 0x471 : 0x555;
+                    int thr10 = (gControllerInputs[gActivePlayerSlot].mode != CONTROLLER_MODE_DUAL_HAND) ? 0x471 : 0x555;
                     if (lvl10 < thr10) {
                         mPrevAngle.y = mDesiredAngleY;
                         mAngle.y = mPrevAngle.y;
                     }
                 }
                 {
-                    int thr10b = (gControllerInputs[gActivePlayerSlot].mode != 2) ? 0x471 : 0x555;
+                    int thr10b = (gControllerInputs[gActivePlayerSlot].mode != CONTROLLER_MODE_DUAL_HAND) ? 0x471 : 0x555;
                     CheckWaitCancels(thr10b);
                 }
             }
@@ -12217,7 +12217,7 @@ int daPly_c::St_Walk_Main() {
         }
     } else if (mHorzSpeed == 0 &&
                (gControllerInputs[gActivePlayerSlot].mag <
-                    ((gControllerInputs[gActivePlayerSlot].mode != 2) ? 0x471 : 0x555) -
+                    ((gControllerInputs[gActivePlayerSlot].mode != CONTROLLER_MODE_DUAL_HAND) ? 0x471 : 0x555) -
                         (mIsWalkPace << 7) ||
                 (u16)(mStateFlags & (PLAYER_SF_CAMERA_ZOOM | PLAYER_SF_TELEPORT_REQUEST)) != 0)) {
         if (mIsMega != 0) {
@@ -12255,11 +12255,11 @@ static inline u8 GetB14(void)
     extern unsigned char gControllerInputsTouching[];
     return gControllerInputs[gActivePlayerSlot].touching;
 }
-static inline int StickLo(void) { return (GetMode() != 2) ? 0x471 : 0x555; }
-static inline int StickHi(void) { return (GetMode() != 2) ? 0x955 : 0xAAA; }
-static inline int StickScale(void) { return (GetMode() != 2) ? 0x24 : 0x30; }
-static inline int StickLoSpd(void) { return (GetMode() != 2) ? 0xa : 0x10; }
-static inline int StickHiSpd(void) { return (GetMode() != 2) ? 0x15 : 0x20; }
+static inline int StickLo(void) { return (GetMode() != CONTROLLER_MODE_DUAL_HAND) ? 0x471 : 0x555; }
+static inline int StickHi(void) { return (GetMode() != CONTROLLER_MODE_DUAL_HAND) ? 0x955 : 0xAAA; }
+static inline int StickScale(void) { return (GetMode() != CONTROLLER_MODE_DUAL_HAND) ? 0x24 : 0x30; }
+static inline int StickLoSpd(void) { return (GetMode() != CONTROLLER_MODE_DUAL_HAND) ? 0xa : 0x10; }
+static inline int StickHiSpd(void) { return (GetMode() != CONTROLLER_MODE_DUAL_HAND) ? 0x15 : 0x20; }
 }
 
 int daPly_c::UpdateWalkingSpeed() {
@@ -12594,7 +12594,7 @@ void daPly_c::UpdateWalkAnim() {
         if (!(gControllerInputs[gActivePlayerSlot].held & PLAYER_INPUT_DASH))
             flag = 1;
     } else {
-        int k = (gControllerInputs[gActivePlayerSlot].mode != 2) ? 0xdc7 : 0xe00;
+        int k = (gControllerInputs[gActivePlayerSlot].mode != CONTROLLER_MODE_DUAL_HAND) ? 0xdc7 : 0xe00;
         if (gControllerInputs[gActivePlayerSlot].mag < k + (this->mIsWalkPace << 7))
             flag = 1;
     }
@@ -12628,7 +12628,7 @@ void daPly_c::UpdateWalkAnim() {
         if (gControllerInputs[gActivePlayerSlot].touching != 0) {
             int thr;
             mStateStep++;
-            thr = (gControllerInputs[gActivePlayerSlot].mode != 2) ? 0x955 : 0xaaa;
+            thr = (gControllerInputs[gActivePlayerSlot].mode != CONTROLLER_MODE_DUAL_HAND) ? 0x955 : 0xaaa;
             if (gControllerInputs[gActivePlayerSlot].mag > thr)
                 this->mStateStep = 0;
             if (!IsVsMode() && (!(gSaveBlock.file.flags2 & FILE_FLAGS2_INTRO_DONE) ||
@@ -13456,7 +13456,7 @@ int daPly_c::St_Swallow_Main() {
             } else {
                 p360->OnTurnIntoEgg(*this);
                 void *q = mObjInMouth;
-                if (((dActor_c *)q)->OnYoshiTryEat() != 1 &&
+                if (((dActor_c *)q)->OnYoshiTryEat() != YOSHI_EAT_PLAYER &&
                     (unsigned short)(mStateFlags & PLAYER_SF_FIRE_IN_MOUTH) == 0) {
                     unsigned char flag = 0;
                     if (IsActorID(mObjInMouth, daPly_ACTOR_BLOCK_S) ||
@@ -13488,7 +13488,7 @@ int daPly_c::St_Swallow_Main() {
 int daPly_c::St_Swallow_Init() {
     if (mObjInMouth) {
         void *o = mObjInMouth;
-        if (((dActor_c *)o)->OnYoshiTryEat() == 4) {
+        if (((dActor_c *)o)->OnYoshiTryEat() == YOSHI_EAT_SWALLOW) {
             DisableInteraction();
         }
         if (IsPlayerActor(mObjInMouth)) {
@@ -13516,7 +13516,7 @@ int daPly_c::HasSwallowableMouthObj() {
     dActor_c *o = mObjInMouth;
     if (o == 0)
         return 0;
-    return o->OnYoshiTryEat() == 6;
+    return o->OnYoshiTryEat() == YOSHI_EAT_HOLD;
 }
 
 /* When mMouthHoldTimer runs out: eats, lays an egg, breathes fire, swallows or spits, as the
@@ -13546,11 +13546,11 @@ int daPly_c::ReleaseMouthful() {
 
     o = mObjInMouth;
     switch (o->OnYoshiTryEat()) {
-    case 2:
-    case 4:
+    case YOSHI_EAT_HURTS:
+    case YOSHI_EAT_SWALLOW:
         Player_TurnMouthfulIntoEgg(*this);
         break;
-    case 5: {
+    case YOSHI_EAT_FIRE: {
         if (IsActorID(mObjInMouth, daPly_ACTOR_POWER_UP_ITEM)) {
             InitFire();
         }
@@ -13562,11 +13562,11 @@ int daPly_c::ReleaseMouthful() {
     case 3:
         ChangeState(St_YoshiPower);
         return 1;
-    case 1:
-    case 6:
+    case YOSHI_EAT_PLAYER:
+    case YOSHI_EAT_HOLD:
         ChangeState(St_Swallow);
         return 1;
-    case 7:
+    case YOSHI_EAT_CARRY:
         if (mUseAltBodyModel == 0) {
             mObjInMouth->mFlags |= MFLAG_YOSHI_MOUTH_B;
             mObjInMouth->mFlags &= ~MFLAG_YOSHI_MOUTH_A;
@@ -13610,7 +13610,7 @@ int daPly_c::CheckTongueHit() {
         if (id != 0) {
             other = dActor_c::FindWithID(id);
             if (other != 0 && other != this) {
-                if (IsCollectingCap() == 0 && other->OnYoshiTryEat() != 0) {
+                if (IsCollectingCap() == 0 && other->OnYoshiTryEat() != YOSHI_EAT_NONE) {
                     if (IsPlayerActor(other)) {
                         if (other->param1 == PLAYER_CHAR_YOSHI) {
                             if (TrySwallowPlayer((daPly_c *)other) != 0)
@@ -13644,7 +13644,7 @@ int daPly_c::CheckTongueHit() {
                         int r;
                         if (TakeIntoMouth(other) != 0) {
                             r = other->OnYoshiTryEat();
-                            if (r == 4)
+                            if (r == YOSHI_EAT_SWALLOW)
                                 DisableInteraction();
                             return 1;
                         }
@@ -13904,7 +13904,7 @@ extern "C" {
 /* Hurts Yoshi when the mouthful says so, otherwise turns it into an egg. */
 void Player_TurnMouthfulIntoEgg(daPly_c &player) {
     dActor_c *mouthActor = player.mObjInMouth;
-    if (mouthActor->OnYoshiTryEat() == 2) {
+    if (mouthActor->OnYoshiTryEat() == YOSHI_EAT_HURTS) {
         Vector3 pos;
         pos.x = player.mPos.x;
         pos.y = player.mPos.y;
@@ -13998,7 +13998,7 @@ int daPly_c::St_YoshiPower_Main() {
                 } else {
                     (o)->mFlags |= MFLAG_YOSHI_MOUTH_B;
                     mObjInMouth->mFlags &= ~MFLAG_YOSHI_MOUTH_A;
-                    if (mObjInMouth->OnYoshiTryEat() == 4 || mObjInMouth->OnYoshiTryEat() == 2) {
+                    if (mObjInMouth->OnYoshiTryEat() == YOSHI_EAT_SWALLOW || mObjInMouth->OnYoshiTryEat() == YOSHI_EAT_HURTS) {
                         mStateStep = PLAYER_YOSHI_STEP_SWALLOW;
                         int f2 = 1;
                         mUseAltBodyModel = f2;
@@ -14015,7 +14015,7 @@ int daPly_c::St_YoshiPower_Main() {
                 int id3 = this->GetBodyModelID(this->param1 & PLAYER_PARAM_CHAR_MASK, 0);
                 if (mModels.mBodyModels[id3]->WillHitFrame(0xc) != 0) {
                     mUseAltBodyModel = 1;
-                    if (mObjInMouth->OnYoshiTryEat() == 5) {
+                    if (mObjInMouth->OnYoshiTryEat() == YOSHI_EAT_FIRE) {
                         if (IsActorID(mObjInMouth, daPly_ACTOR_POWER_UP_ITEM)) {
                             InitFire();
                         }
@@ -20934,7 +20934,7 @@ daPly_c::~daPly_c() {}
 daPly_c::daPly_c() {}
 
 int daPly_c::OnYoshiTryEat() {
-    return 1;
+    return YOSHI_EAT_PLAYER;
 }
 
 extern "C" {

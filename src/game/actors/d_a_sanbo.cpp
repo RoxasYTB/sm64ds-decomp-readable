@@ -757,7 +757,7 @@ int daSanbo_c::OnAimedAtWithEgg()
 /* Returns a constant. The body ignores `this`. */
 int daSanbo_c::OnYoshiTryEat()
 {
-    return 4;
+    return YOSHI_EAT_SWALLOW;
 }
 
 /* D1 and D0 come from the inline destructor in include/daSanbo_c.h.

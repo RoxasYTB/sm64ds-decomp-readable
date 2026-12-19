@@ -780,7 +780,7 @@ s32 daBook_c::OnAimedAtWithEgg() {
 
 /* KILLER_BOOK answers 2, the others 0. */
 s32 daBook_c::OnYoshiTryEat() {
-    return IsActorID(this, kKillerBookActorId) ? 2 : 0;
+    return IsActorID(this, kKillerBookActorId) ? YOSHI_EAT_HURTS : YOSHI_EAT_NONE;
 }
 
 daBook_c *daBook_c_classInit_BOOK_SWITCH() {

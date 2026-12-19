@@ -435,7 +435,7 @@ void daKrpa_c::HandlePlayerHit() {
 
 
 int daKrpa_c::OnYoshiTryEat() {
-    return 5;
+    return YOSHI_EAT_FIRE;
 }
 
 

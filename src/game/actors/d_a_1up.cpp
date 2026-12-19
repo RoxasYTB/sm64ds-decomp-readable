@@ -371,7 +371,7 @@ void da1up_c::OnTurnIntoEgg(daPly_c &player) {
 /* Vtable slot 18. Two instructions: mov r0,#4; bx lr. */
 s32 da1up_c::OnYoshiTryEat()
 {
-    return 4;
+    return YOSHI_EAT_SWALLOW;
 }
 
 /* -------------------------------------------------------------------------- */

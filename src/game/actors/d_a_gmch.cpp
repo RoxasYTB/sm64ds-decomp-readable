@@ -143,7 +143,7 @@ daGmch_c::~daGmch_c()
 /* Vtable slot 18.  The ROM body ignores `this` and returns a constant. */
 int daGmch_c::OnYoshiTryEat()
 {
-    return 6;
+    return YOSHI_EAT_HOLD;
 }
 
 /* Vtable slot 29.  The ROM body ignores `this` and returns a constant. */

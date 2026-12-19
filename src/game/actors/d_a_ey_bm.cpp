@@ -200,7 +200,7 @@ void daEyBm_c::SpawnDestroyEffect() {
 }
 
 int daEyBm_c::OnYoshiTryEat() {
-    return 4;
+    return YOSHI_EAT_SWALLOW;
 }
 
 Vector3 sEyBmColliderOffset(0, -0x19000, 0);

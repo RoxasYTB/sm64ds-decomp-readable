@@ -688,7 +688,7 @@ void daObjKey_c::OnTurnIntoEgg(daPly_c &player) {
 }
 
 s32 daObjKey_c::OnYoshiTryEat() {
-    return 4;
+    return YOSHI_EAT_SWALLOW;
 }
 
 void daObjKey_c::UpdateModelTransform()
