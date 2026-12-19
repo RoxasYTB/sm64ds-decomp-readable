@@ -170,7 +170,7 @@ s32 daRedBombhei_c::InitResources()
     }
 
     if (IsCannonRole() != 0 && gCurrentSublevel == SUBLEVEL_KAIZOKU_IRIE &&
-        (gCurrentStarId == 1 || IsStarCollected(SublevelToLevel(8), 1) == 0))
+        (gCurrentStarId == 1 || IsStarCollected(SublevelToLevel(SUBLEVEL_KAIZOKU_IRIE), 1) == 0))
         return 0;
     return 1;
 }

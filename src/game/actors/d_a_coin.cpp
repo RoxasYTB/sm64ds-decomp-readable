@@ -432,7 +432,7 @@ void SpawnHundredCoinStar(char *raw) {
     struct Vector3* playerPos;
     int y;
     if (Event::GetBit(0x1f)) return;
-    if (SublevelToLevel(gCurrentSublevel) >= 0xf)
+    if (SublevelToLevel(gCurrentSublevel) >= COURSE_KOOPA1)
         return;
     if (player == 0) return;
     if (gNumCoins[player->mPlayerNo] < 100)
@@ -900,7 +900,7 @@ s32 daCoin_c::InitResources()
             mSpawnFilter = ((param1 >> 4) & 7);
             dExtSimpleModel_c::LoadFile(gNumberModelFile);
             mCoinType = COIN_RED;
-            if (SublevelToLevel(gCurrentSublevel) == 0x13 || mSpawnFilter == gCurrentStarId) {
+            if (SublevelToLevel(gCurrentSublevel) == COURSE_EX_LUIGI || mSpawnFilter == gCurrentStarId) {
                 if (GetBitInDeathTable() == 0) {
                     for (slot = 0; slot < 12; slot = (slot + 1)) {
                         if (STAR_MARKERS[slot] == 0) {

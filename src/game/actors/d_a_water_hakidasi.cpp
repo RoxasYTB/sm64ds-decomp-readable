@@ -260,7 +260,7 @@ s32 daWater_Hakidasi_c::InitResources() {
     if ((param1 & 0xf) > 1)
         mNoRings = 0;
     if (gCurrentSublevel == SUBLEVEL_KAIZOKU_IRIE &&
-        (gCurrentStarId == 1 || IsStarCollected(SublevelToLevel(8), 1) == 0)) {
+        (gCurrentStarId == 1 || IsStarCollected(SublevelToLevel(SUBLEVEL_KAIZOKU_IRIE), 1) == 0)) {
         return 0;
     }
     mdCcAc_c.Init(this, FX32_CONST(200), FX32_CONST(400), DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);

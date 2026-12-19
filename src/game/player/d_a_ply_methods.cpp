@@ -20467,7 +20467,7 @@ s32 daPly_c::InitResources() {
     pad_6da[0] = sub;
     changed = 0;
     if (!IsVsMode()) {
-        if (SublevelToLevel(gCurrentSublevel) == 0x1d) {
+        if (SublevelToLevel(gCurrentSublevel) == COURSE_CASTLE) {
             gCarriedYoshiEggParams = 0;
             cur = mCharacter;
             if (sub != cur) {
