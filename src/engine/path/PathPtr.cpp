@@ -22,6 +22,10 @@
 #include "PathPtr.h"
 #include "common.h"
 
+#define PATH_FLAGS_PULL_MASK 0x7f /* GetPullFactor: the low seven bits of flags */
+#define PATH_FLAGS_LOOP      0x80 /* Loops: the top bit of flags */
+#define BUILD_TIME_LEN 31 /* characters read from the build time file; the string is zero-terminated after them */
+
 extern "C" {
 void ReadFileByPath(const char *path, void *dst, int size);
 /* ROM path LoadBuildTimeString passes to ReadFileByPath. The twelfth byte is the NUL pad. */
@@ -37,8 +41,8 @@ int gUnusedGlobalTimer;
 }
 
 void LoadBuildTimeString(void) {
-    ReadFileByPath(sBuildTimePath, gBuildTimeString, 31);
-    gBuildTimeString[31] = 0;
+    ReadFileByPath(sBuildTimePath, gBuildTimeString, BUILD_TIME_LEN);
+    gBuildTimeString[BUILD_TIME_LEN] = 0;
 }
 
 PathPtr::PathPtr() : def(0), unusedWord(0) {}
@@ -60,12 +64,12 @@ unsigned int PathPtr::GetUnk004() const
 
 unsigned int PathPtr::GetPullFactor() const
 {
-    return def->flags & 0x7f;
+    return def->flags & PATH_FLAGS_PULL_MASK;
 }
 
 unsigned int PathPtr::Loops() const
 {
-    return def->flags & 0x80;
+    return def->flags & PATH_FLAGS_LOOP;
 }
 
 void PathPtr::GetNode(Vector3 &node, unsigned int idx) const
