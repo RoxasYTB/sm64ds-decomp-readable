@@ -174,7 +174,7 @@ s32 dScBoot_c::InitResources() {
 
     gSceneColorFader.color = 0x7fff;
     Sound::Play2D(NCS_SEQARC_NINTENDO, NCS_SE_SYS_NINTENDO);
-    sBootJobDone = AsyncJob_Start(RunBootJob, 0, 0xf, 0, 0x1000);
+    sBootJobDone = AsyncJob_Start(RunBootJob, 0, ASYNC_JOB_SCENE_PRIORITY, 0, ASYNC_JOB_SCENE_STACK_SIZE);
     return 1;
 }
 

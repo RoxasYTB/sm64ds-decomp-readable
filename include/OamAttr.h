@@ -61,6 +61,8 @@
 #ifndef OAMATTR_H
 #define OAMATTR_H
 
+#define OAM_ATTR3_LAST 0xffff /* attr3 of a sprite list's last entry */
+
 struct OamAttr {
     unsigned short attr0;   /* 0x0 */
     unsigned short attr1;   /* 0x2 */

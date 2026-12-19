@@ -1,6 +1,9 @@
 #ifndef ASYNC_JOB_H
 #define ASYNC_JOB_H
 
+#define ASYNC_JOB_SCENE_PRIORITY   0xf    /* the scenes' loading jobs */
+#define ASYNC_JOB_SCENE_STACK_SIZE 0x1000
+
 #ifdef __cplusplus
 extern "C" {
 #endif

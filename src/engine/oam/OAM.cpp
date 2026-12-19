@@ -50,8 +50,6 @@
 #define OAM_NUM_ATTRS     128
 #define OAM_SCREEN_WIDTH  0x100
 #define OAM_SCREEN_HEIGHT 0xc0
-/* An OamAttr list ends at the entry whose attr3 is this. */
-#define OAM_ATTR3_LAST 0xffff
 /* attr0|attr1 << 16 bits (GX_OAM_ATTR01_*). */
 #define OAM_ATTR01_AFFINE          0x100 /* rotation/scaling */
 #define OAM_ATTR01_AFFINE_DOUBLE   0x300 /* ...with the double-size box */

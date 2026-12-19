@@ -1269,7 +1269,7 @@ void dScEntry_c::RenderResults() {
         do {
             int fix = (i == mStepWork[1]) ? 0xe00 : 0x1000;
             OAM::Render(true, sb, 128, 96, -1, -1, fix, 0);
-            if (sb->attr3 == 0xffff)
+            if (sb->attr3 == OAM_ATTR3_LAST)
                 break;
             sb++;
             i++;
@@ -1422,7 +1422,7 @@ void dScEntry_c::UpdateMatchLoading() {
     if (mStepPhase == MATCH_LOAD_RESOURCES) {
         if (gSessionState != SESSION_NONE) {
             if (EntryCourseLoadStarted == 0) {
-                AsyncJob_Start(&dScEntry_c::LoadCourseResources, gVsCourseIndex, 0xf, 0, 0x1000);
+                AsyncJob_Start(&dScEntry_c::LoadCourseResources, gVsCourseIndex, ASYNC_JOB_SCENE_PRIORITY, 0, ASYNC_JOB_SCENE_STACK_SIZE);
                 EntryCourseLoadStarted = 1;
             }
             if (EntryCourseLoadStarted != 0 && AsyncJob_IsDone() != 0) {
@@ -1745,7 +1745,7 @@ void dScEntry_c::RenderWaitingText() {
                 y = 96;
             }
             OAM::Render(true, glyph, 128, y, -1, -1, FX32_ONE, 0);
-            if (glyph->attr3 == 0xffff)
+            if (glyph->attr3 == OAM_ATTR3_LAST)
                 break;
             ++glyph;
             phase -= 0x2000;
@@ -1894,7 +1894,7 @@ void dScEntry_c::RenderRecruitText() {
 
             OAM::Render(true, attr, 128, y, -1, -1, FX32_ONE, 0);
 
-            if (attr->attr3 == 0xffff)
+            if (attr->attr3 == OAM_ATTR3_LAST)
                 break;
 
             attr += 1;
