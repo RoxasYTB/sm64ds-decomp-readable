@@ -25,6 +25,9 @@
 #include "nitro/snd/command.h"
 #include "nitro/pxi/fifo.h"
 
+#define SND_TAG_HALF_RANGE 0x80000000 /* tags are compared modulo 2^32: a difference below this means "later" */
+#define SND_PXI_POLL_CYCLES 100 /* OS_SpinWait cycles between polls of the ARM7 sound callback */
+
 typedef int BOOL;
 #define FALSE 0
 
@@ -267,9 +270,9 @@ u32 SND_GetCurrentCommandTag(void) {
 
 int SND_IsFinishedCommandTag(u32 tag) {
     if (tag > sFinishedTag)
-        return tag - sFinishedTag >= 0x80000000;
+        return tag - sFinishedTag >= SND_TAG_HALF_RANGE;
     else
-        return sFinishedTag - tag < 0x80000000;
+        return sFinishedTag - tag < SND_TAG_HALF_RANGE;
 }
 
 s32 SND_CountFreeCommand(void) {
@@ -306,7 +309,7 @@ void InitPXI(void) {
         return;
 
     do {
-        OS_SpinWait(100);
+        OS_SpinWait(SND_PXI_POLL_CYCLES);
     } while (!PXI_IsCallbackReady(PXI_FIFO_TAG_SOUND, PXI_PROC_ARM7));
 }
 

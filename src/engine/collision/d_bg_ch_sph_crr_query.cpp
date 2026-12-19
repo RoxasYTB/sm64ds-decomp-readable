@@ -705,5 +705,5 @@ void SurfaceInfo::CopyNormalTo(Vector3 &out) const
 }
 
 int SurfaceInfo_GetNormal(int p) {
-    return p + 8;
+    return p + 8; // the normal is at offset 8 of the SurfaceInfo at p
 }

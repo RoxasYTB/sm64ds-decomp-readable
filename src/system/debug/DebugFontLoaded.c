@@ -1,3 +1,5 @@
+#define DEBUG_FONT_LOADED_OFFSET 0x345 /* the byte of gDebugSettings holding the flag */
+
 extern char gDebugSettings[];
 
 /* Byte 0x345 of gDebugSettings: LoadDebugFont sets it through SetDebugFontLoaded
@@ -5,11 +7,11 @@ extern char gDebugSettings[];
    the minigame scene call it while setting up their screens). No reader of
    the byte is in src/ yet. DebugFontBootStub is empty; InitGame calls it. */
 void SetDebugFontLoaded(void) {
-    gDebugSettings[0x345] = 1;
+    gDebugSettings[DEBUG_FONT_LOADED_OFFSET] = 1;
 }
 
 void ClearDebugFontLoaded(void) {
-    gDebugSettings[0x345] = 0;
+    gDebugSettings[DEBUG_FONT_LOADED_OFFSET] = 0;
 }
 
 void DebugFontBootStub(void) {}

@@ -13,6 +13,7 @@ typedef int s32;
 typedef short s16;
 
 #include "nitro/fx/fx_cp.h"
+#include "units.h"
 
 extern "C" {
 s32 _fflt(s32 a);
@@ -28,32 +29,32 @@ s16 atan2(s32 y, s32 x) {
         if (x >= 0)
             r = 0;
         else
-            r = 0x8000;
+            r = DEG(180);
     } else if (x == 0) {
         if (y >= 0)
-            r = 0x4000;
+            r = DEG(90);
         else
-            r = 0xc000;
+            r = DEG(270);
     } else if (y >= 0) {
         if (x >= 0) {
             if (x >= y)
                 r = gArctanTable[FX_Div(y, x) >> 2];
             else
-                r = 0x4000 - gArctanTable[FX_Div(x, y) >> 2];
+                r = DEG(90) - gArctanTable[FX_Div(x, y) >> 2];
         } else {
             if (-x < y)
-                r = gArctanTable[FX_Div(-x, y) >> 2] + 0x4000;
+                r = gArctanTable[FX_Div(-x, y) >> 2] + DEG(90);
             else
-                r = 0x8000 - gArctanTable[FX_Div(y, -x) >> 2];
+                r = DEG(180) - gArctanTable[FX_Div(y, -x) >> 2];
         }
     } else if (_fls(_fflt(x), 0)) {
         if (x <= y)
-            r = gArctanTable[FX_Div(-y, -x) >> 2] + 0x8000;
+            r = gArctanTable[FX_Div(-y, -x) >> 2] + DEG(180);
         else
-            r = 0xc000 - gArctanTable[FX_Div(-x, -y) >> 2];
+            r = DEG(270) - gArctanTable[FX_Div(-x, -y) >> 2];
     } else {
         if (x < -y)
-            r = gArctanTable[FX_Div(x, -y) >> 2] + 0xc000;
+            r = gArctanTable[FX_Div(x, -y) >> 2] + DEG(270);
         else
             r = -gArctanTable[FX_Div(-y, x) >> 2];
     }

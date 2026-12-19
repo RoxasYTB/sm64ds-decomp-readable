@@ -27,6 +27,11 @@
 #include "types.h"
 #include "nitro/os/printf.h"
 
+#define OSPF_RADIX_DEC      10
+#define OSPF_RADIX_OCT      8
+#define OSPF_RADIX_HEX      16
+#define OSPF_LL_WORDS       2   /* a long long argument takes two argument words */
+
 
 /* OS_VSNPrintf's conversion flags */
 #define OSPF_FLAG_SPACE    0x1    /* ' ' */
@@ -111,7 +116,7 @@ void string_put_string(printfStr *dest, const char *src, int count) {
 /* The variable arguments start on the stack word after format, which is
  * how pret's file spells va_start. */
 int OS_SPrintf(char *buffer, const char *format, ...) {
-    void *args = ((u32 *)((u32)&format & ~3) + 1);
+    void *args = ((u32 *)((u32)&format & ~3) + 1); // the arguments follow the format on the stack: align down to a word, step past the format
     return OS_VSPrintf(buffer, format, args);
 }
 
@@ -161,18 +166,18 @@ int OS_VSNPrintf(char *buffer, int bufsz, const char *fmt, int *args) {
         zch = '0';
         zero = 0;
         neg1 = -1;
-        ten = 0xa;
-        lca = 'a' - 10;
-        eight = 8;
-        uca = 'A' - 10;
-        sixteen = 0x10;
+        ten = OSPF_RADIX_DEC;
+        lca = 'a' - OSPF_RADIX_DEC;
+        eight = OSPF_RADIX_OCT;
+        uca = 'A' - OSPF_RADIX_DEC;
+        sixteen = OSPF_RADIX_HEX;
         one = 1;
         plus = '+';
         minus = '-';
-        two = 2;
+        two = OSPF_LL_WORDS;
         do {
             u8 c = *(u8 *)fmt;
-            if ((u32)((c ^ 0x20) - 0xa1) < 0x3c) {
+            if ((u32)((c ^ 0x20) - 0xa1) < 0x3c) { // Shift-JIS lead byte: 0x81 to 0x9f or 0xe0 to 0xfc
                 s8 c2;
                 string_put_char(&str, c);
                 c2 = *++fmt;
@@ -222,7 +227,7 @@ int OS_VSNPrintf(char *buffer, int bufsz, const char *fmt, int *args) {
                     }
                 } else {
                     while (*fmt >= '0' && *fmt <= '9') {
-                        pf[0] = pf[0] * 10 + *fmt++ - '0';
+                        pf[0] = pf[0] * OSPF_RADIX_DEC + *fmt++ - '0';
                     }
                 }
                 if (*fmt == '.') {
@@ -236,7 +241,7 @@ int OS_VSNPrintf(char *buffer, int bufsz, const char *fmt, int *args) {
                             prec = neg1;
                     } else {
                         while (*fmt >= '0' && *fmt <= '9') {
-                            prec = prec * 10 + *fmt++ - '0';
+                            prec = prec * OSPF_RADIX_DEC + *fmt++ - '0';
                         }
                     }
                 }
@@ -370,21 +375,21 @@ int OS_VSNPrintf(char *buffer, int bufsz, const char *fmt, int *args) {
                                 args++;
                                 v = *(u16 *)&args[-1];
                             } else if (flags & OSPF_FLAG_LONGLONG) {
-                                args += 2;
-                                v = *(s64 *)&args[-2];
+                                args += OSPF_LL_WORDS;
+                                v = *(s64 *)&args[-OSPF_LL_WORDS];
                             } else {
                                 args++;
                                 v = (u32)args[-1];
                             }
                             flags &= ~(OSPF_FLAG_SPACE | OSPF_FLAG_PLUS);
                             if (flags & OSPF_FLAG_ALT) {
-                                if (pf[1] == 0x10) {
+                                if (pf[1] == OSPF_RADIX_HEX) {
                                     if (v != 0) {
                                         prefixbuf[1] = zch;
                                         nprefix = two;
-                                        prefixbuf[0] = pf[2] + 0x21;
+                                        prefixbuf[0] = pf[2] + ('x' - ('a' - 10)); // pf[2] is 'a' - 10 or 'A' - 10: this makes 'x' or 'X'
                                     }
-                                } else if (pf[1] == 8) {
+                                } else if (pf[1] == OSPF_RADIX_OCT) {
                                     prefixbuf[0] = zch;
                                     nprefix = one;
                                 }
@@ -399,13 +404,13 @@ int OS_VSNPrintf(char *buffer, int bufsz, const char *fmt, int *args) {
                                 args++;
                                 v = *(short *)&args[-1];
                             } else if (flags & OSPF_FLAG_LONGLONG) {
-                                args += 2;
-                                v = *(s64 *)&args[-2];
+                                args += OSPF_LL_WORDS;
+                                v = *(s64 *)&args[-OSPF_LL_WORDS];
                             } else {
                                 args++;
                                 v = args[-1];
                             }
-                            if ((((s64)zero << 32 | (u32)(v >> 32)) & 0x80000000) != 0) {
+                            if ((((s64)zero << 32 | (u32)(v >> 32)) & 0x80000000) != 0) { // bit 31 of the high word: the sign of the 64-bit value
                                 prefixbuf[0] = minus;
                                 v = ~v + 1;
                                 nprefix = one;
@@ -425,7 +430,7 @@ int OS_VSNPrintf(char *buffer, int bufsz, const char *fmt, int *args) {
                                 int digit = (v % (u64)pf[1]);
                                 int dch;
                                 v = v / (u64)pf[1];
-                                if (digit < 0xa)
+                                if (digit < OSPF_RADIX_DEC)
                                     dch = digit + '0';
                                 else
                                     dch = digit + pf[2];

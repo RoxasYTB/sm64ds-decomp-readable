@@ -1,6 +1,11 @@
 /* libspl spl_emitter.c: emitter init/update, manager draw traversal and texture binding. mwccarm emits reverse source order. */
 #include "private/spl_internal.h"
 
+#define SPL_DRAW_BILLBOARD 0 /* drawType values */
+#define SPL_DRAW_DIRECTIONAL_BILLBOARD 1
+#define SPL_DRAW_POLYGON   2
+#define SPL_DRAG_BASE      0x180 /* added to data->airResistance in 20.12 */
+
 /* Bind a particle texture record: set its image and palette (texture
    coordinates from the texcoord command, texGen 1), then load a texture
    matrix that scales by its width and height. SPLManager_DoDraw binds the system's
@@ -240,8 +245,8 @@ void SPLEmitter_Update(void *manager, void *self) {
     u16 behaviorCount;
     PtclNode *node;
     u8 time[2];
-    Ent1 table1[4];
-    Ent1 tableB[4];
+    Ent1 table1[4]; // four entries
+    Ent1 tableB[4]; // four entries
     s32 acc[3];
     UpdateData *data;
     int childTime;
@@ -256,7 +261,7 @@ void SPLEmitter_Update(void *manager, void *self) {
     flags = data->flags;
     i = 0;
     n = 0;
-    drag = data->airResistance + 0x180;
+    drag = data->airResistance + SPL_DRAG_BASE;
     emitterLifeTime = data->emitterLifeTime;
     behaviorCount = sb->behaviorCount;
 
@@ -479,7 +484,7 @@ void SPLManager_DoDraw(void *self) {
     case 1:
         draw = SPLDraw_DirectionalBillboard;
         break;
-    case 2:
+    case SPL_DRAW_POLYGON:
         draw = SPLDraw_Polygon;
         break;
     }
@@ -507,7 +512,7 @@ void SPLManager_DoDraw(void *self) {
     case 1:
         draw = SPLDraw_Child_DirectionalBillboard;
         break;
-    case 2:
+    case SPL_DRAW_POLYGON:
         draw = SPLDraw_Child_Polygon;
         break;
     }

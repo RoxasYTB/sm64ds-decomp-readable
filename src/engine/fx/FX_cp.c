@@ -15,6 +15,12 @@
 #include "nitro/cp/sqrt.h"
 #include "nitro/fx/fx_cp.h"
 #include "nitro/fx/fx_vec.h"
+#include "nitro/fx/fx.h"
+
+#define FX_DIV_RESULT_SHIFT  20 /* FX_GetDivResult shifts the 64-bit divider result right by this */
+#define FX_DIV_ROUND         (1 << (FX_DIV_RESULT_SHIFT - 1))
+#define FX_SQRT_RESULT_SHIFT 10
+#define FX_SQRT_ROUND        (1 << (FX_SQRT_RESULT_SHIFT - 1))
 
 fx32 FX_Div(fx32 numerator, fx32 denominator) {
     FX_DivAsync(numerator, denominator);
@@ -50,7 +56,7 @@ fx32 FX_InvSqrt(fx32 x) {
 
         /* The register read, not CP_GetSqrtResultImm32(): the inline's
            return temporary takes a different register pair. */
-        return (s32)((quotient * (s32)REG_SQRT_RESULT + (s64)0x200 * (1LL << 32)) >> (32 + 10));
+        return (s32)((quotient * (s32)REG_SQRT_RESULT + (s64)FX_SQRT_ROUND * (1LL << 32)) >> (32 + FX_SQRT_RESULT_SHIFT));
     }
 
     return 0;
@@ -63,11 +69,11 @@ fx64c FX_GetDivResultFx64c(void) {
 
 fx32 FX_GetDivResult(void) {
     CP_WaitDiv();
-    return (fx32)((CP_GetDivResultImm64() + 0x80000) >> 20);
+    return (fx32)((CP_GetDivResultImm64() + FX_DIV_ROUND) >> FX_DIV_RESULT_SHIFT);
 }
 
 void FX_InvAsync(fx32 a) {
-    CP_SetDiv64_32((u64)0x1000 << 32, (u32)a);
+    CP_SetDiv64_32((u64)FX32_ONE << 32, (u32)a);
 }
 
 void FX_SqrtAsync(fx32 n) {
@@ -80,7 +86,7 @@ void FX_SqrtAsync(fx32 n) {
 
 fx32 FX_GetSqrtResult(void) {
     CP_WaitSqrt();
-    return (fx32)((CP_GetSqrtResultImm32() + 0x200) >> 10);
+    return (fx32)((CP_GetSqrtResultImm32() + FX_SQRT_ROUND) >> FX_SQRT_RESULT_SHIFT);
 }
 
 void FX_DivAsync(fx32 a, fx32 b) {

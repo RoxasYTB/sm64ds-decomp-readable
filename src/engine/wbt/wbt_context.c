@@ -99,7 +99,7 @@ int WBTi_WriteReqSyncPacket(unsigned char *dst, unsigned short b, unsigned char 
     MI_CpuCopy8(&d, p3, sizeof(u16));
     p4 = p3 + sizeof(u16);
     MI_CpuCopy8(&e, p4, sizeof(u16));
-    return (p4 + 2) - dst;
+    return (p4 + sizeof(u16)) - dst;
 }
 
 /* Write a RES_SYNC: command, targets, counter, block count, own then peer packet size.
@@ -120,7 +120,7 @@ int WBTi_WriteResSyncPacket(unsigned char *dst, unsigned short a1, unsigned char
     MI_CpuCopy8(&a4, p4, sizeof(u16));
     p5 = p4 + sizeof(u16);
     MI_CpuCopy8(&a5, p5, sizeof(u16));
-    return (p5 + 2) - dst;
+    return (p5 + sizeof(u16)) - dst;
 }
 
 /* Write a REQ_GET_BLOCK: command, targets, counter, block id, packet number.
@@ -139,7 +139,7 @@ int WBTi_WriteReqGetBlockPacket(unsigned char *dst, unsigned short a1, unsigned 
     MI_CpuCopy8(&a3, p3, sizeof(u32));
     p4 = p3 + sizeof(u32);
     MI_CpuCopy8(&a4, p4, sizeof(u32));
-    return (p4 + 4) - dst;
+    return (p4 + sizeof(u32)) - dst;
 }
 
 /* Write a RES_GET_BLOCK: command, targets, counter, block id, packet number, n payload bytes.
@@ -180,7 +180,7 @@ int WBTi_WriteReqGetBlockInfoPacket(unsigned char *dst, unsigned short a1, unsig
     MI_CpuCopy8(&a3, p3, sizeof(u32));
     p4 = p3 + sizeof(u32);
     MI_CpuCopy8(&a4, p4, sizeof(u32));
-    return (p4 + 4) - dst;
+    return (p4 + sizeof(u32)) - dst;
 }
 
 /* Write a RES_GET_BLOCKINFO: command, targets, counter, list index, packet number, n payload bytes.
@@ -218,7 +218,7 @@ int WBTi_WriteReqGetBlockDonePacket(unsigned char *dst, unsigned short a1, unsig
     MI_CpuCopy8(&a2, p2, 1);
     p3 = p2 + 1;
     MI_CpuCopy8(&a3, p3, sizeof(u32));
-    return (p3 + 4) - dst;
+    return (p3 + sizeof(u32)) - dst;
 }
 
 /* Write a RES_GET_BLOCK_DONE: command, targets, counter, block id.
@@ -234,7 +234,7 @@ int WBTi_WriteResGetBlockDonePacket(unsigned char *dst, unsigned short b, int c,
     MI_CpuCopy8(&c, c2, 1);
     c3 = c2 + 1;
     MI_CpuCopy8(&d, c3, sizeof(u32));
-    return c3 + 4 - dst;
+    return c3 + sizeof(u32) - dst;
 }
 
 /* Write a REQ_USER_DATA: command, targets, counter, size, the 9 user-data bytes.
@@ -298,7 +298,7 @@ int WBTi_ChooseSendSeqNo(unsigned int key, int val) {
                     if (val > q)
                         val = 0;
                     n += 1;
-                    if (n > 2)
+                    if (n > 2) // gives up after the third step
                         break;
                 }
             }
@@ -751,7 +751,7 @@ int WBTi_ParsePacket(WBTWork *work, int aid, int buf, int size) {
             }
             default:
             case 0:
-            case 6:
+            case 6: // tag 6 is not a defined command
                 WBTi_NotifySystemCallback(work, WBT_CMD_RES_ERROR, aid, WBT_RESULT_BAD_FIELD);
                 break;
             }

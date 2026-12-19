@@ -7,6 +7,8 @@
  * d_bg_ch_sph_crr_query.cpp with the other registry scans. */
 #include "dBgCh_Gnd.h"
 
+#define BGCH_GND_NO_FLOOR 0x80000000 /* clsnY value meaning no floor */
+
 dBgCh_Gnd::dBgCh_Gnd() : mProbeHeight(0x1f4000) {}
 
 dBgCh_Gnd::~dBgCh_Gnd()
@@ -35,6 +37,6 @@ void dBgCh_Gnd::SetObjAndPos(const Vector3 &pos, dActor_c *actor)
  * (0x80000000) and clears the hit byte. */
 void dBgCh_Gnd::ResetResult() {
     dBgPi::Reset();
-    clsnY = 0x80000000;
+    clsnY = BGCH_GND_NO_FLOOR;
     hasClsn = 0;
 }

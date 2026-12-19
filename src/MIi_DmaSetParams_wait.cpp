@@ -4,6 +4,8 @@
 #include "nitro/mi/dma.h"
 #include "nitro/os/system.h"
 
+#define GXFIFO_DMA_CHUNK_MAX 0x1d8 /* the most bytes sent to the geometry FIFO per DMA */
+
 extern "C" {
 
 #define DMA_CONTROL_DEST_FIXED (2u << 21)
@@ -24,7 +26,7 @@ void MI_SendGXCommand(u32 dmaNo, const void *src, u32 commandLength) {
 
     currentSrc = (u32)src;
     while (commandLength != 0) {
-        chunk = commandLength > 0x1d8 ? 0x1d8 : commandLength;
+        chunk = commandLength > GXFIFO_DMA_CHUNK_MAX ? GXFIFO_DMA_CHUNK_MAX : commandLength;
         MIi_DmaSetParams(dmaNo, currentSrc, (u32)&REG_GXFIFO, GXFIFO_DMA_CONTROL | (chunk >> 2));
         commandLength -= chunk;
         currentSrc += chunk;

@@ -24,6 +24,8 @@
 #include "math/CalcLib.h"
 #include "nitro/hw/registers.h"
 
+#define G3I_ROUND_HALF_32 0x80000000LL /* half of 2^32: rounds the >> 32 below */
+
 /* The SDK's fx_cp.h inlines: start a 64/32 division without waiting. */
 static inline void FX_DivAsyncImm(fx32 numer, fx32 denom) {
     reg_CP_DIV_NUMER = (u64)(u32)numer << 32;
@@ -93,9 +95,9 @@ void G3i_PerspectiveW_(fx32 fovySin, fx32 fovyCos, fx32 aspect, fx32 n, fx32 f, 
     invNearMinusFar = FX_GetDivResultFx64c();
     if (scaleW != FX32_ONE)
         invNearMinusFar = invNearMinusFar * scaleW / FX32_ONE;
-    zScale = (((f + n) * invNearMinusFar + 0x80000000LL) >> 32);
+    zScale = (((f + n) * invNearMinusFar + G3I_ROUND_HALF_32) >> 32);
     nearFar2 = FX_MUL(n << 1, f);
-    wScale = ((invNearMinusFar * nearFar2 + 0x80000000LL) >> 32);
+    wScale = ((invNearMinusFar * nearFar2 + G3I_ROUND_HALF_32) >> 32);
     if (draw) {
         *port = zScale;
         *port = -scaleW;

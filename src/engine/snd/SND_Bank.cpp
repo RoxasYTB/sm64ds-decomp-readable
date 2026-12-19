@@ -12,6 +12,8 @@
 #include "types.h"
 #include "nitro/os/cache.h"
 
+#define SND_BANK_WAVE_ARC_LINKS 4 /* waveArcLink[] entries of a bank */
+
 extern "C" {
 
 struct SNDWaveArc;
@@ -70,7 +72,7 @@ void SND_AssignWaveArc(SNDBankData *bank, int index, SNDWaveArc *waveArc) {
 /* Unchain each of the bank's links from the archive it points at. */
 void SND_DestroyBank(SNDBankData *bank) {
     int i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < SND_BANK_WAVE_ARC_LINKS; i++) {
         SNDWaveArc *waveArc = bank->waveArcLink[i].waveArc;
         if (waveArc == 0)
             continue;

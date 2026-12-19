@@ -60,6 +60,13 @@
 #include "private/mb_callback.h"
 #include "private/mb_common.h"
 
+#define MB_CHILD_REQ_HEADER_SIZE 2  /* bytes of the child MP size not carrying request data */
+#define MB_ENTRY_REQUEST_SIZE    30 /* bytes of a whole entry request, split into pieces */
+#define MB_SCAN_TIME_MAX         10 /* the maxChannelTime MBi_SetMaxScanTime is given at reset */
+#define MB_MP_WAIT_NOT_CONTINUOUS 1000 /* the (unused) tmptt argument of MBi_SetMPData when mpContinuous is 0 */
+#define MB_SEND_MODE_PARENT 1 /* MBi_SendMP modes */
+#define MB_SEND_MODE_CHILD  2
+
 #define MB_NUM_CHANNELS          16   /* changeScanChannel walks channels 1 to this */
 #define MB_MAX_PARENTS           16   /* the scanned parents the work area keeps (WmWork.parents) */
 #define MB_PARENT_RECORD_SIZE    0xc0 /* sizeof(WmParentRecord): the unit that is cache-invalidated and DMA-copied */
@@ -175,7 +182,7 @@ void MBi_ParentCallback(void *arg) {
             MBi_CheckWmErrcode(WM_APIID_READ_STATUS, WM_ReadStatus(&sWmWork->status));
             MBi_CheckWmErrcode(WM_APIID_INDICATION, WM_SetIndCallback(MBi_ParentCallback));
             MBi_CheckWmErrcode(WM_APIID_SET_LIFETIME,
-                               WM_SetLifeTime(MBi_ParentCallback, MB_LIFETIME_ALL_ENTRIES, 40, 5));
+                               WM_SetLifeTime(MBi_ParentCallback, MB_LIFETIME_ALL_ENTRIES, 40, 5)); // the lifetime values
             return;
         }
         sWmWork->userCallback(MB_CALLBACK_ERROR, arg);
@@ -431,7 +438,7 @@ void MBi_ChildCallback(void *arg) {
             w->userCallback(MB_CALLBACK_INIT_COMPLETE, arg);
             MBi_CheckWmErrcode(WM_APIID_READ_STATUS, WM_ReadStatus(&w->status));
             MBi_CheckWmErrcode(WM_APIID_SET_LIFETIME,
-                               WM_SetLifeTime(MBi_ChildCallback, MB_LIFETIME_ALL_ENTRIES, 40, 5));
+                               WM_SetLifeTime(MBi_ChildCallback, MB_LIFETIME_ALL_ENTRIES, 40, 5)); // the lifetime values, as in the parent callback
             return;
         }
         w->userCallback(MB_CALLBACK_ERROR, arg);
@@ -708,7 +715,7 @@ int MBi_StartCommon(void) {
     sWmWork->childBitmap = 0;
     sWmWork->resetting = 0;
     *(short *)sWmWork->pad_1e48 = 0; /* in WmWork.pad_1e48: no reader here */
-    MBi_SetMaxScanTime(10);
+    MBi_SetMaxScanTime(MB_SCAN_TIME_MAX);
     do {
         ret = WM_Initialize(sWmWork->wmSysBuf, sWmWork->stateCallback, sDmaNo);
     } while (ret == WM_ERRCODE_WM_DISABLE);
@@ -747,8 +754,8 @@ int MB_StartParent(int channel) {
     MB_CommSetParentStateCallback(cb);
 
     mbc->block_size_max = sWmWork->parentMaxSize - MB_COMM_PARENT_HEADER_SIZE;
-    mbc->req_data_piece_size = sWmWork->childMaxSize - 2;
-    mbc->req_data_piece_num = 30 / (sWmWork->childMaxSize - 2);
+    mbc->req_data_piece_size = sWmWork->childMaxSize - MB_CHILD_REQ_HEADER_SIZE;
+    mbc->req_data_piece_num = MB_ENTRY_REQUEST_SIZE / (sWmWork->childMaxSize - MB_CHILD_REQ_HEADER_SIZE);
 
     for (i = 0; i < MB_MAX_CHILDREN; i++) {
         pPwork->p_comm_state[i] = 0;
@@ -832,12 +839,12 @@ int MBi_SendMP(const void *buf, int len, int pollbmp) {
         return 1;
     }
     switch (hdr->mode) {
-    case 1:
+    case MB_SEND_MODE_PARENT:
         if (size < sMinParentSendSize) {
             size = sMinParentSendSize;
         }
         if (hdr->mpContinuous == 0) {
-            wait = 1000;
+            wait = MB_MP_WAIT_NOT_CONTINUOUS;
         } else {
             wait = 0;
         }
@@ -851,7 +858,7 @@ int MBi_SendMP(const void *buf, int len, int pollbmp) {
         }
         return ret;
 
-    case 2:
+    case MB_SEND_MODE_CHILD:
         ret = MBi_SetMPData(MBi_ChildCallback, (const u16 *)buf, size, 0, pollbitmap);
         if (ret == WM_ERRCODE_OPERATING) {
             sWmWork->mpSending = 1;

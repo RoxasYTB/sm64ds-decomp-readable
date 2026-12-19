@@ -1,5 +1,7 @@
 #include "nitro/spi/pm.h"
 
+#define MINIGAME_RNG_SEED 1234 /* the seed gMinigameRng starts from */
+
 /* leftover: LevelRng::~LevelRng() is these four bytes and also emits D2,
    which has no address before OS_Terminate. */
 void LevelRng_Destroy(void) {}
@@ -25,7 +27,7 @@ void InitBacklightAndRandom(void) {
         if (bottom == PM_BACKLIGHT_OFF)
             gBacklightEnabled = 0;
     }
-    RandomState_Seed((int *)&gMinigameRng, 1234);
+    RandomState_Seed((int *)&gMinigameRng, MINIGAME_RNG_SEED);
     SetSoundMode(gSoundMode);
 }
 }

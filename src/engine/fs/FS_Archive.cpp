@@ -32,6 +32,10 @@
 #include "nitro/fs/file.h"
 #include "nitro/fs/archive.h"
 
+#define BITS_PER_BYTE 8
+
+#define FS_TABLE_ALIGN 32 /* the FAT and FNT copies are 32-byte aligned (cache line) */
+
 extern "C" {
 
 #define ALIGN_BYTE(n, a) (((u32)(n) + (a) - 1) & ~((a) - 1))
@@ -121,7 +125,7 @@ u32 FSi_GetPackedName(const char *name, int name_len) {
                     lc = lc + 'A';
                 i++;
                 ret |= lc << shift;
-                shift += 8;
+                shift += BITS_PER_BYTE;
             } while (i < name_len);
         }
     }
@@ -436,9 +440,9 @@ int FS_UnloadArchive(FSArchive *p_arc) {
  * a direct file, point fat and fnt at the copies and switch table reads to
  * memory. Returns the size the tables need. */
 u32 FS_LoadArchiveTables(FSArchive *p_arc, void *p_mem, u32 max_size) {
-    u32 total_size = ALIGN_BYTE(p_arc->fat_size + p_arc->fnt_size + 32, 32);
+    u32 total_size = ALIGN_BYTE(p_arc->fat_size + p_arc->fnt_size + FS_TABLE_ALIGN, FS_TABLE_ALIGN);
     if (total_size <= max_size) {
-        u8 *p_cache = (u8 *)ALIGN_BYTE(p_mem, 32);
+        u8 *p_cache = (u8 *)ALIGN_BYTE(p_mem, FS_TABLE_ALIGN);
         FSFile tmp;
         FS_InitFile(&tmp);
         FS_OpenFileDirect(&tmp, p_arc, p_arc->fat, p_arc->fat + p_arc->fat_size, ~0);

@@ -17,6 +17,8 @@
 #include "nitro/mi/memory.h"
 #include "private/card_backup_spec.h"
 
+#define CARD_PROGRAM_RETRIES 10 /* retries for the program-backup request (the verify below tries once) */
+
 /* card_backup.c's selected-spec state: the table entry CARD_IdentifyBackup
    selected and its sector-size halfword. The remaining 0x18 bytes of the
    range have no reference in the ROM; one trailing array keeps the exact
@@ -107,7 +109,7 @@ void CARDi_WriteAndVerifyBackupCore(CARDiCommon *p) {
         p->cmd->src = (u32)p->backup_cache_page_buf;
         p->cmd->dest = p->dst;
         p->cmd->len = len;
-        if (!CARDi_Request(p, CARD_REQ_PROGRAM_BACKUP, 10))
+        if (!CARDi_Request(p, CARD_REQ_PROGRAM_BACKUP, CARD_PROGRAM_RETRIES))
             break;
         if (!CARDi_Request(p, CARD_REQ_VERIFY_BACKUP, 1))
             break;

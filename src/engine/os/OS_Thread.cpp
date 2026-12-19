@@ -32,6 +32,8 @@
 #include "nitro/hw/mmap_tcm.h"
 #include "nitro/os/systemWork.h"
 
+#define OS_STACK_CHECK_WORDS 2 /* the check words at the top and the bottom of the stack */
+
 /* The SDK's nitro/types.h spellings; include/types.h has no BOOL. */
 typedef int BOOL;
 #define TRUE 1
@@ -194,14 +196,14 @@ void OS_CreateThread(OSThread *thread, void (*func)(void *), void *arg, void *st
     *(u32 *)thread->stackTop = OSi_STACK_CHECKNUM_TOP;
     thread->joinQueue = 0;
 
-    OS_InitContext(&thread->context, (u32)func, (u32)stack - 4);
+    OS_InitContext(&thread->context, (u32)func, (u32)stack - sizeof(u32));
     thread->context.r[0] = (u32)arg;
     thread->context.lr = (u32)OS_ExitThread;
 
     {
         /* MI_CpuClear32's value: the ROM passes it through a stack slot. */
         volatile int fill = 0;
-        MI_CpuFill32((void *)((u32)stack - stackSize + 4), fill, stackSize - 8);
+        MI_CpuFill32((void *)((u32)stack - stackSize + sizeof(u32)), fill, stackSize - OS_STACK_CHECK_WORDS * sizeof(u32));
     }
 
     thread->mutex = 0;

@@ -18,6 +18,16 @@
 #include "nitro/mi/memory.h"
 #include "nitro/mi/swap.h"
 
+#define OS_LOCK_ID_INIT           0x7e   /* held only while the lock words are set up */
+#define OS_LOCK_ID_KEPT           0x7f   /* taken right after, and kept */
+#define OS_LOCK_ID_FLAGS_INIT_0  0xffffffff /* initial HW_LOCK_ID_FLAG_MAIN word 0: every bit set */
+#define OS_LOCK_ID_FLAGS_INIT_1  0xffff0000 /* initial word 1: the upper 16 bits set, the lower 16 clear */
+#define OS_SHARED_LOCK_BUF_SIZE   0x28   /* bytes of HW_SHARED_LOCK_BUF cleared at setup */
+#define OS_EXMEMCNT_CARD_ARM7     0x800  /* EXMEMCNT bit 11: the DS card slot belongs to the ARM7 */
+#define OS_EXMEMCNT_CART_ARM7     0x80   /* EXMEMCNT bit 7: the GBA slot belongs to the ARM7 */
+#define OS_UNLOCK_NOT_OWNER       (-2)   /* OSi_DoUnlockByWord: lockID is not the owner */
+#define OS_SPIN_WAIT_CYCLES       0x1000 /* CPU cycles of one OSi_WaitByLoop */
+
 extern "C" {
 
 u32 sIsLockInitialized; // OS_InitLock's isInitialized
@@ -40,24 +50,24 @@ void OS_InitLock(void)
     lockp = (OSLockWord *)HW_INIT_LOCK_BUF;
     lockp->lockFlag = 0;
 
-    OS_TryLockByWord(0x7e, lockp, 0);
+    OS_TryLockByWord(OS_LOCK_ID_INIT, lockp, 0);
 
     while (lockp->extension) {
         OSi_WaitByLoop();
     }
 
-    ((u32 *)HW_LOCK_ID_FLAG_MAIN)[0] = 0xffffffff;
-    ((u32 *)HW_LOCK_ID_FLAG_MAIN)[1] = 0xffff0000;
+    ((u32 *)HW_LOCK_ID_FLAG_MAIN)[0] = OS_LOCK_ID_FLAGS_INIT_0;
+    ((u32 *)HW_LOCK_ID_FLAG_MAIN)[1] = OS_LOCK_ID_FLAGS_INIT_1;
 
     zero = 0;
-    MI_CpuFill32((void *)HW_SHARED_LOCK_BUF, zero, 0x28);
+    MI_CpuFill32((void *)HW_SHARED_LOCK_BUF, zero, OS_SHARED_LOCK_BUF_SIZE);
 
     // Card and cartridge buses to the ARM7.
-    REG_EXMEMCNT |= 0x800;
-    REG_EXMEMCNT |= 0x80;
+    REG_EXMEMCNT |= OS_EXMEMCNT_CARD_ARM7;
+    REG_EXMEMCNT |= OS_EXMEMCNT_CART_ARM7;
 
-    OS_UnlockByWord(0x7e, lockp, 0);
-    OS_TryLockByWord(0x7f, lockp, 0);
+    OS_UnlockByWord(OS_LOCK_ID_INIT, lockp, 0);
+    OS_TryLockByWord(OS_LOCK_ID_KEPT, lockp, 0);
 }
 
 s32 OSi_DoLockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void), u32 disableFiq)
@@ -81,7 +91,7 @@ s32 OSi_DoUnlockByWord(u16 lockID, OSLockWord *lockp, void (*ctrlFuncp)(void), u
     OSIntrMode lastIntrMode;
 
     if (lockID != lockp->ownerID) {
-        return -2;
+        return OS_UNLOCK_NOT_OWNER;
     }
 
     lastIntrMode = disableFiq ? OS_DisableInterrupts_IrqAndFiq() : OS_DisableInterrupts();
@@ -141,12 +151,12 @@ s32 OS_TryLockCartridge(u16 lockID)
 // EXMEMCNT bit 7 gives the GBA slot to the ARM7 when set, to the ARM9 when clear.
 void OSi_AllocateCartridgeBus(void)
 {
-    REG_EXMEMCNT &= ~0x80;
+    REG_EXMEMCNT &= ~OS_EXMEMCNT_CART_ARM7;
 }
 
 void OSi_FreeCartridgeBus(void)
 {
-    REG_EXMEMCNT |= 0x80;
+    REG_EXMEMCNT |= OS_EXMEMCNT_CART_ARM7;
 }
 
 s32 OS_TryLockCard(u16 lockID)
@@ -162,12 +172,12 @@ s32 OS_UnlockCard(u16 lockID)
 // EXMEMCNT bit 11 does the same for the DS card slot.
 void OSi_AllocateCardBus(void)
 {
-    REG_EXMEMCNT &= ~0x800;
+    REG_EXMEMCNT &= ~OS_EXMEMCNT_CARD_ARM7;
 }
 
 void OSi_FreeCardBus(void)
 {
-    REG_EXMEMCNT |= 0x800;
+    REG_EXMEMCNT |= OS_EXMEMCNT_CARD_ARM7;
 }
 
 u16 OS_ReadOwnerOfLockWord(OSLockWord *lock)
@@ -177,7 +187,7 @@ u16 OS_ReadOwnerOfLockWord(OSLockWord *lock)
 
 void OSi_WaitByLoop(void)
 {
-    OS_SpinWait(0x1000);
+    OS_SpinWait(OS_SPIN_WAIT_CYCLES);
 }
 
 // The SDK's misspelled-name compatibility entry. A compiled forwarder would

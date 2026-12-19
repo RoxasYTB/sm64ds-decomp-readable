@@ -4,6 +4,8 @@
 #include "nitro/os/tick.h"
 #include "Link.h"
 
+#define TICKS_PER_MSEC 33514 /* system ticks per millisecond (33.514 MHz) */
+
 /* The watchdog alarm's handler. While the time since base is under limit it
  * re-arms itself for the rest, provided the rest is at least a millisecond
  * (ticks * 64 / (HW_SYSTEM_CLOCK / 1000), as in Tick_GetMilliseconds). Once the
@@ -16,7 +18,7 @@ extern "C" void Watchdog_AlarmHandler(void *arg) {
 
     if (elapsed < w->limit) {
         unsigned long long rest = w->limit - elapsed;
-        if ((unsigned int)((rest << 6) / 33514) != 0)
+        if ((unsigned int)((rest << 6) / TICKS_PER_MSEC) != 0)
             SetAlarmIfAvailable(&w->alarm, rest, Watchdog_AlarmHandler, w);
     } else {
         if (GetLinkStatus(LINK_STATUS_BUSY) == 0)

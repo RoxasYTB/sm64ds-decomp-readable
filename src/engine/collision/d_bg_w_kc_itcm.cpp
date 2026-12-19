@@ -52,6 +52,15 @@
 #include "nitro/cp/sqrt.h"
 #include "math/CalcLib.h"
 
+#define KC_LEAF_OFFSET_MASK  0x7fffffff /* a tree word with bit 31 clear: the byte offset of a leaf triangle list */
+#define KC_LEAF_FLAG         0x80000000
+#define KC_EDGE_TOLERANCE    FX32_CONST(32) /* a triangle edge test passes up to this far outside the edge */
+#define KC_SEARCH_MARGIN     0x40     /* one grid cell (64 units) added around the sphere on each axis */
+#define KC_NO_STEP           1000000  /* the distance to the next cell boundary before any has been computed */
+#define KC_SHALLOW_DEPTH     FX32_CONST(80)  /* how far behind a face the centre may sit in shallowOnly mode */
+#define KC_DEEP_DEPTH        FX32_CONST(160) /* ...and when the face is not facing depthDir */
+#define KC_TRI_LENGTH_FLAGS  0xf0000000 /* the high nibble of a triangle's length word holds flags, not length */
+
 extern "C" {
 
 /* Shared collider helpers, defined in the arm9 TU (src/engine/collision/d_bg_w_kc.cpp).
@@ -288,7 +297,7 @@ int dBgW_Kc::DetectClsn(dBgCh_Gnd &ray)
 
         /* Negative: bit 31 clear gives the byte offset of a zero-terminated
            u16 triangle list, biased by -2. */
-        leaf = (u16 *)((char *)node + (word & 0x7fffffff));
+        leaf = (u16 *)((char *)node + (word & KC_LEAF_OFFSET_MASK));
         while (*++leaf) {
             tri = &file->tris[*leaf];
             normal = file->normals[tri->normalIdx];
@@ -306,12 +315,12 @@ int dBgW_Kc::DetectClsn(dBgCh_Gnd &ray)
                    2);
 
             en = file->normals[tri->edgeNormal1Idx];
-            if (dx * en[0] + dy * en[1] + dz * en[2] > 0x20000) continue;
+            if (dx * en[0] + dy * en[1] + dz * en[2] > KC_EDGE_TOLERANCE) continue;
             en = file->normals[tri->edgeNormal2Idx];
-            if (dx * en[0] + dy * en[1] + dz * en[2] > 0x20000) continue;
+            if (dx * en[0] + dy * en[1] + dz * en[2] > KC_EDGE_TOLERANCE) continue;
             en = file->normals[tri->edgeNormal3Idx];
             dot = dx * en[0] + dy * en[1] + dz * en[2];
-            if (dot < -0x20000) continue;
+            if (dot < -KC_EDGE_TOLERANCE) continue;
             if (dot > tri->length + FX32_CONST(32)) continue;
 
             /* The probe itself has to be on the front side of the plane. */
@@ -488,23 +497,23 @@ s32 dBgW_Kc::DetectClsn(dBgCh_SphCrr &sphere)
         const Vector3 *origin = &f->origin;
 
         s32 dX = rawX - origin->x;
-        loX = (dX - (rad6 + 0x40)) >> 6;
+        loX = (dX - (rad6 + KC_SEARCH_MARGIN)) >> 6;
         if (loX < 0) loX = 0;
-        hiX = (dX + (rad6 + 0x40)) >> 6;
+        hiX = (dX + (rad6 + KC_SEARCH_MARGIN)) >> 6;
         if (hiX > (s32)~f->xMask) hiX = ~f->xMask;
         if (loX >= hiX) return 0;
 
         s32 dY = rawY - origin->y;
-        loY = (dY - (rad6 + 0x40)) >> 6;
+        loY = (dY - (rad6 + KC_SEARCH_MARGIN)) >> 6;
         if (loY < 0) loY = 0;
-        hiY = (dY + (rad6 + 0x40)) >> 6;
+        hiY = (dY + (rad6 + KC_SEARCH_MARGIN)) >> 6;
         if (hiY > (s32)~f->yMask) hiY = ~f->yMask;
         if (loY >= hiY) return 0;
 
         s32 dZ = rawZ - origin->z;
-        loZ = (dZ - (rad6 + 0x40)) >> 6;
+        loZ = (dZ - (rad6 + KC_SEARCH_MARGIN)) >> 6;
         if (loZ < 0) loZ = 0;
-        hiZ = (dZ + (rad6 + 0x40)) >> 6;
+        hiZ = (dZ + (rad6 + KC_SEARCH_MARGIN)) >> 6;
         if (hiZ > (s32)~f->zMask) hiZ = ~f->zMask;
         if (loZ >= hiZ) return 0;
     }
@@ -526,16 +535,16 @@ s32 dBgW_Kc::DetectClsn(dBgCh_SphCrr &sphere)
     k0 = loPX;
     k1 = 1;
     z154 = loPX;
-    k3 = 3;
-    k2 = 2;
+    k3 = 3; // contact kind 3, kept in a register
+    k2 = 2; // contact kind 2
     z108 = loPX;
 
     z = loZ;
     do {
-        stepZ = 1000000;
+        stepZ = KC_NO_STEP;
         y = loY;
         do {
-            stepY = 1000000;
+            stepY = KC_NO_STEP;
             s1 = z108; s2 = z108; s3 = z108;
             x = loX;
             do {
@@ -555,7 +564,7 @@ s32 dBgW_Kc::DetectClsn(dBgCh_SphCrr &sphere)
                               | ((x >> shift) & 1)];
                 }
 
-                leaf = (u16 *)((u8 *)node + (word & 0x7fffffff));
+                leaf = (u16 *)((u8 *)node + (word & KC_LEAF_OFFSET_MASK));
 
                 size = k1 << shift;
                 mask = size - 1;
@@ -623,7 +632,7 @@ s32 dBgW_Kc::DetectClsn(dBgCh_SphCrr &sphere)
                         /* The depth policy (include/dBgW_Kc.h): how far behind
                            the face the centre may sit. */
                         if (shallowOnly) {
-                            if (faceDot < -0x50000) continue;
+                            if (faceDot < -KC_SHALLOW_DEPTH) continue;
                         } else if (depthByDir) {
                             nrm.x = fn[0] << 2;
                             nrm.y = fn[1] << 2;
@@ -632,7 +641,7 @@ s32 dBgW_Kc::DetectClsn(dBgCh_SphCrr &sphere)
                                 if (faceDot < -f->prismThickness)
                                     continue;
                             } else {
-                                if (faceDot < -0xa0000) continue;
+                                if (faceDot < -KC_DEEP_DEPTH) continue;
                             }
                         } else {
                             if (faceDot < -f->prismThickness)
@@ -827,7 +836,7 @@ s32 dBgW_Kc::DetectClsn(dBgCh_SphCrr &sphere)
                            a `ble` to the reject -- so a triangle that
                            escapes the slab in any component keeps its hit. */
                         if (sphere.mWallRejectHalfExtent > 0 && cls == 1 &&
-                            !(tri->length & 0xf0000000)) {
+                            !(tri->length & KC_TRI_LENGTH_FLAGS)) {
 
                             tp.x = vtx[0] << 6;
                             tp.y = vtx[1] << 6;
@@ -1022,10 +1031,10 @@ s32 dBgW_Kc::DetectClsn(dBgCh_Lin &ray)
 
     z = loZ;
     do {
-        stepZ = 1000000;
+        stepZ = KC_NO_STEP;
         y = loY;
         do {
-            stepY = 1000000;
+            stepY = KC_NO_STEP;
             rowStep = 0;
             x = loX;
             do {
@@ -1048,7 +1057,7 @@ s32 dBgW_Kc::DetectClsn(dBgCh_Lin &ray)
                            | ((y >> shift) & 1) << 1
                            | ((x >> shift) & 1)];
                 }
-                leaf = (u16 *)((u8 *)node + (v & ~0x80000000));
+                leaf = (u16 *)((u8 *)node + (v & ~KC_LEAF_FLAG));
 
                 size = 1 << shift;
                 mask = size - 1;
@@ -1109,12 +1118,12 @@ s32 dBgW_Kc::DetectClsn(dBgCh_Lin &ray)
                         scaled.z = (s32)(((s64)delta.z * t) >> 16);
                         rel.z = d0.z + scaled.z;
 
-                        if (REL_DOT(f->normals[prism->edgeNormal1Idx]) > 0x20000)
+                        if (REL_DOT(f->normals[prism->edgeNormal1Idx]) > KC_EDGE_TOLERANCE)
                             continue;
-                        if (REL_DOT(f->normals[prism->edgeNormal2Idx]) > 0x20000)
+                        if (REL_DOT(f->normals[prism->edgeNormal2Idx]) > KC_EDGE_TOLERANCE)
                             continue;
                         dot = REL_DOT(f->normals[prism->edgeNormal3Idx]);
-                        if (dot < -0x20000)
+                        if (dot < -KC_EDGE_TOLERANCE)
                             continue;
                         if (dot > prism->length + FX32_CONST(32))
                             continue;

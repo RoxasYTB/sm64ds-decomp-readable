@@ -19,6 +19,9 @@
 #include "nitro/mi/memory.h"
 #include "Link.h"
 
+#define SAVE_SUM_SHIFT_MASK 0xFFFE /* the checksum rotates left one bit: the shifted bits 1-15, then bit 15 goes to bit 0 */
+#define SAVE_BYTE_MASK      0xFF
+
 /* A cart block: its checksum, the magic, then the data. Two copies, one per
  * half of the backup. */
 #define SAVE_CHECKSUM_SIZE 2
@@ -115,8 +118,8 @@ int SaveData::SaveDataToCart(char* data, u32 size, u32 fileID)
     {
         u32 i;
         for (i = 0; i < size; i++) {
-            sum = (((sum << 1) & 0xfffe) | ((sum >> 15) & 1));
-            sum = (sum ^ (((u8)data[i]) & 0xff));
+            sum = (((sum << 1) & SAVE_SUM_SHIFT_MASK) | ((sum >> 15) & 1));
+            sum = (sum ^ (((u8)data[i]) & SAVE_BYTE_MASK));
         }
     }
 
@@ -230,9 +233,9 @@ int SaveData::ReadDataFromCart(char* buf, u32 len, u32 slot)
             for (i = 0; i < SAVE_MAGIC_SIZE; i++, pd++)
                 sum = sum + *pd;
             for (j = 0; j < len; j++) {
-                sum = (u16)(((sum << 1) & 0xFFFE) |
+                sum = (u16)(((sum << 1) & SAVE_SUM_SHIFT_MASK) |
                             ((sum >> 15) & 1)) ^
-                      ((u8)buf[j] & 0xFF);
+                      ((u8)buf[j] & SAVE_BYTE_MASK);
             }
             if (sum == crc) {
                 OS_ReleaseLockID(lock);
@@ -261,16 +264,16 @@ int SaveData::ReadDataFromCart(char* buf, u32 len, u32 slot)
     pm = magic;
     for (i = 0; i < SAVE_MAGIC_SIZE; i++, pd++, pm++) {
         if (*pm != *pd)
-            return (ok == 1) ? 1 : 2;
+            return (ok == 1) ? 1 : 2; // 1 when ok == 1, otherwise 2
     }
     sum = 0;
     pm = magic;
     for (i = 0; i < SAVE_MAGIC_SIZE; i++, pm++)
         sum = sum + *pm;
     for (j = 0; j < len; j++) {
-        sum = (u16)(((sum << 1) & 0xFFFE) |
+        sum = (u16)(((sum << 1) & SAVE_SUM_SHIFT_MASK) |
                     ((sum >> 15) & 1)) ^
-              ((u8)buf[j] & 0xFF);
+              ((u8)buf[j] & SAVE_BYTE_MASK);
     }
     if (sum == crc)
         return 0;

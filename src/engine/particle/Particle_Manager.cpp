@@ -27,10 +27,18 @@
 #include "types.h"
 #include "nitro/gx/gx_load.h"
 #include "nitro/gx/g3x.h"
+#include "nitro/gx/g3imm.h"
 #include "Particle__Behavior.h"
 #include "Particle__Manager.h"
 #include "Particle__System.h"
 #include "private/particle_resource_header.h"
+
+#define SPL_PARTICLE_SIZE    0x44 /* one free-list node, see FreeList */
+#define SPL_DEF_DATA_SIZE    0x38 /* SystemDefinition::Data record in the resource */
+#define SPL_DEF_OPTIONAL_SIZE 0xc  /* optional records A, B and D */
+#define SPL_DEF_OPTIONAL_C_SIZE 8
+#define SPL_DEF_CHILD_SIZE   0x14
+#define SPL_TEX_MIN_LOG      3    /* a texture side is 8 << log texels */
 
 extern "C" {
 
@@ -92,10 +100,10 @@ extern "C" char *SPLManager_New(char *(*alloc)(int), int numSystems, int numPart
         SPLList_PushFront(&manager->mFreeSystems, system);
         system += sizeof(Particle::System);
     }
-    particle = alloc(numParticles * 0x44);
+    particle = alloc(numParticles * SPL_PARTICLE_SIZE);
     for (i = 0; i < numParticles; i++) {
         SPLList_PushFront(&manager->mFreeParticles, particle);
-        particle += 0x44;
+        particle += SPL_PARTICLE_SIZE;
     }
     manager->mDefinitions = 0;
     manager->mTextures = 0;
@@ -116,36 +124,36 @@ extern "C" void SPLManager_LoadResources(Particle::Manager *manager, char *resou
     for (i = 0; i < manager->mNumDefinitions; i++) {
         Particle::SystemDefinition *definition = &manager->mDefinitions[i];
         definition->data = (Particle::SystemDefinition::Data *)(resource + offset);
-        offset += 0x38;
+        offset += SPL_DEF_DATA_SIZE;
         DefinitionFlags flags = *(DefinitionFlags *)definition->data;
 
         if (flags.hasOptionalA) {
             definition->optionalA = resource + offset;
-            offset += 0xc;
+            offset += SPL_DEF_OPTIONAL_SIZE;
         } else
             definition->optionalA = 0;
 
         if (flags.hasOptionalB) {
             definition->optionalB = resource + offset;
-            offset += 0xc;
+            offset += SPL_DEF_OPTIONAL_SIZE;
         } else
             definition->optionalB = 0;
 
         if (flags.hasOptionalC) {
             definition->optionalC = resource + offset;
-            offset += 8;
+            offset += SPL_DEF_OPTIONAL_C_SIZE;
         } else
             definition->optionalC = 0;
 
         if (flags.hasOptionalD) {
             definition->optionalD = resource + offset;
-            offset += 0xc;
+            offset += SPL_DEF_OPTIONAL_SIZE;
         } else
             definition->optionalD = 0;
 
         if (flags.hasChild) {
             definition->child = resource + offset;
-            offset += 0x14;
+            offset += SPL_DEF_CHILD_SIZE;
         } else
             definition->child = 0;
 
@@ -205,8 +213,8 @@ extern "C" void SPLManager_LoadResources(Particle::Manager *manager, char *resou
         TextureEntry *texture = &manager->mTextures[i];
         TextureEntry::Resource *record = (TextureEntry::Resource *)(resource + offset);
         texture->resource = record;
-        texture->width = 1 << (record->params.widthLog + 3);
-        texture->height = 1 << (record->params.heightLog + 3);
+        texture->width = 1 << (record->params.widthLog + SPL_TEX_MIN_LOG);
+        texture->height = 1 << (record->params.heightLog + SPL_TEX_MIN_LOG);
         texture->params = record->params;
         offset += record->size;
     }
@@ -219,7 +227,7 @@ extern "C" int SPLManager_UploadTexturesEx(Particle::Manager *manager,
     for (i = 0; i < manager->mNumTextures; i++) {
         TextureEntry *texture = &manager->mTextures[i];
         TextureEntry::Resource *record = texture->resource;
-        u32 isTexel4x4 = record->params.format == 5;
+        u32 isTexel4x4 = record->params.format == GX_TEXFMT_COMP4x4;
         u32 address = allocTexVram(record->texelSize, isTexel4x4);
         /* The texels follow the 0x20-byte record header. */
         GX_LoadTex(texture->resource + 1, address, record->texelSize);
@@ -242,7 +250,7 @@ extern "C" int SPLManager_UploadPalettesEx(Particle::Manager *manager,
         unsigned int address = 0;
 
         if (record->paletteSize != 0) {
-            unsigned int fromLowAddress = record->params.format == 2;
+            unsigned int fromLowAddress = record->params.format == GX_TEXFMT_PLTT4;
             address = allocPalVram(record->paletteSize, fromLowAddress);
             GX_LoadTexPltt((char *)texture->resource + record->paletteOffset, address,
                            record->paletteSize);

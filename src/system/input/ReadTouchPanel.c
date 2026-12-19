@@ -1,6 +1,10 @@
 #include "types.h"
 #include "nitro/spi/tp.h"
 
+#define TOUCH_WINDOW      4    /* the newest samples examined */
+#define TOUCH_RING_SIZE   9    /* the auto-sampling ring gTouchSampleRing */
+#define TOUCH_NO_COORD    0xff /* x and y of a released touch point */
+
 extern volatile TPData gTouchSampleRing[];
 extern TPData gTouchPoint;
 
@@ -13,17 +17,17 @@ extern TPData gTouchPoint;
    the last point.
    Link_Step copies the result into the local input record. */
 void ReadTouchPanel(TPData *out) {
-    TPData samples[4];
+    TPData samples[TOUCH_WINDOW];
     int i;
     int flag;
     int idx;
 
     idx = TP_GetLatestIndexInAuto();
     flag = 0;
-    for (i = 0; i < 4; i++) {
-        int k = idx - 4 + i;
+    for (i = 0; i < TOUCH_WINDOW; i++) {
+        int k = idx - TOUCH_WINDOW + i;
         if (k < 0)
-            k += 9;
+            k += TOUCH_RING_SIZE;
         if (gTouchSampleRing[k].touch != 0)
             flag = 1;
         if (gTouchSampleRing[k].validity != 0) {
@@ -42,8 +46,8 @@ void ReadTouchPanel(TPData *out) {
         TP_GetCalibratedPoint(&gTouchPoint, &samples[1]);
     } else if (flag == 0) {
         gTouchPoint.touch = 0;
-        gTouchPoint.x = 0xff;
-        gTouchPoint.y = 0xff;
+        gTouchPoint.x = TOUCH_NO_COORD;
+        gTouchPoint.y = TOUCH_NO_COORD;
         gTouchPoint.validity = 0;
     }
 

@@ -26,6 +26,28 @@
 #include "GX.h"
 #include "nitro/hw/registers.h"
 
+/* Offsets inside the VRAM blocks the screens load into, in bytes. */
+#define MPS_SUB_BG3_RESULTS_CHAR_OFFSET   0x6000 /* the per-language results characters, in BG3 character memory */
+#define MPS_SUB_BG3_RESULTS_BG2_OFFSET    0x3000 /* the results BG2 characters */
+#define MPS_SUB_BG2_NO_SAVE_OFFSET        0x800  /* the no-save screen, in BG2 screen memory */
+#define MPS_SUB_BG2_LINKING_ERROR_OFFSET  0x2000
+#define MPS_SUB_BG2_WAITING_OFFSET        0x2800
+#define MPS_MAIN_BG2_MODE_B_OFFSET        0x800  /* play-mode screen B, in BG2 screen memory */
+#define MPS_MAIN_BG2_MODE_C_OFFSET        0x1000 /* play-mode screen C */
+#define MPS_MAIN_OBJ_ICON_CHAR_OFFSET     0x2000 /* the top-screen icons, in OBJ character memory */
+#define MPS_MAIN_OBJ_ICON_PLTT_OFFSET     0x120  /* where the icon palette lands in the OBJ palette, bytes */
+#define MPS_MAIN_OBJ_ICON_PLTT_SIZE       0xe0   /* its size, bytes */
+#define MPS_SUB_OBJ_PLAYER_CHAR_OFFSET    0x800  /* the player-select characters, in sub OBJ character memory */
+#define MPS_SUB_OBJ_PLTT_SIZE             0x200  /* the whole sub OBJ palette: 256 colors */
+#define OS_LANGUAGE_FRENCH  2 /* NitroSDK OS_LANGUAGE_* order: 0 Japanese, 1 English, 2 French, 3 German, 4 Italian, 5 Spanish */
+#define OS_LANGUAGE_GERMAN  3
+#define OS_LANGUAGE_ITALIAN 4
+#define OS_LANGUAGE_SPANISH 5
+#define MPS_LANG_INDEX_FRENCH  1 /* the per-language asset tables: English 0, then French, German, Italian, Spanish */
+#define MPS_LANG_INDEX_GERMAN  2
+#define MPS_LANG_INDEX_ITALIAN 3
+#define MPS_LANG_INDEX_SPANISH 4
+
 extern "C" {
 
 s32 GetOwnerLanguage(void);
@@ -136,11 +158,11 @@ void MultiplayerScreens_LoadSubGraphics(void) {
     idx = GetLanguageIndex();
     LoadCompressedFileAt(gTouchSelectCharFiles[idx], G2S_GetBG2CharPtr());
     idx = GetLanguageIndex();
-    LoadCompressedFileAt(gBattleResultsBgCharFiles[idx], (char *)G2S_GetBG3CharPtr() + 0x6000);
-    LoadCompressedFileAt(ASSET_D_2D_BATTLE_COURSE_PLAYER_SELECT_RESULTS_BG2_NCG_BIN, (char *)G2S_GetBG3CharPtr() + 0x3000);
-    LoadCompressedFileAt(ASSET_D_2D_FRAMEWORK_NO_SAVE_NSC_BIN, (char *)G2S_GetBG2ScrPtr() + 0x800);
-    LoadCompressedFileAt(ASSET_D_2D_BATTLE_FRAMEWORK_LINKING_ERROR_NSC_BIN, (char *)G2S_GetBG2ScrPtr() + 0x2000);
-    LoadCompressedFileAt(ASSET_D_2D_BATTLE_FRAMEWORK_WAITING_MIDDLE_NSC_BIN, (char *)G2S_GetBG2ScrPtr() + 0x2800);
+    LoadCompressedFileAt(gBattleResultsBgCharFiles[idx], (char *)G2S_GetBG3CharPtr() + MPS_SUB_BG3_RESULTS_CHAR_OFFSET);
+    LoadCompressedFileAt(ASSET_D_2D_BATTLE_COURSE_PLAYER_SELECT_RESULTS_BG2_NCG_BIN, (char *)G2S_GetBG3CharPtr() + MPS_SUB_BG3_RESULTS_BG2_OFFSET);
+    LoadCompressedFileAt(ASSET_D_2D_FRAMEWORK_NO_SAVE_NSC_BIN, (char *)G2S_GetBG2ScrPtr() + MPS_SUB_BG2_NO_SAVE_OFFSET);
+    LoadCompressedFileAt(ASSET_D_2D_BATTLE_FRAMEWORK_LINKING_ERROR_NSC_BIN, (char *)G2S_GetBG2ScrPtr() + MPS_SUB_BG2_LINKING_ERROR_OFFSET);
+    LoadCompressedFileAt(ASSET_D_2D_BATTLE_FRAMEWORK_WAITING_MIDDLE_NSC_BIN, (char *)G2S_GetBG2ScrPtr() + MPS_SUB_BG2_WAITING_OFFSET);
     LoadCompressedFileAt(ASSET_D_2D_BATTLE_COURSE_PLAYER_SELECT_RESULTS_BG_NSC_BIN, G2S_GetBG3ScrPtr());
 }
 
@@ -152,15 +174,15 @@ void MultiplayerScreens_LoadMainGraphics(void) {
     s32 i = GetLanguageIndex();
     LoadCompressedFileAt(gPlayModeSelectCharFiles[i], G2_GetBG2CharPtr());
     LoadCompressedFileAt(ASSET_D_2D_UPR_PLAY_MODEA_SELECT_NSC_BIN, G2_GetBG2ScrPtr());
-    LoadCompressedFileAt(ASSET_D_2D_UPR_PLAY_MODEB_SELECT_NSC_BIN, (char *)G2_GetBG2ScrPtr() + 0x800);
-    LoadCompressedFileAt(ASSET_D_2D_UPR_PLAY_MODEC_SELECT_NSC_BIN, (char *)G2_GetBG2ScrPtr() + 0x1000);
-    LoadCompressedFileAt(gTopScreenIconCharFiles[GetLanguageIndex()], (u8 *)G2_GetOBJCharPtr() + 0x2000);
+    LoadCompressedFileAt(ASSET_D_2D_UPR_PLAY_MODEB_SELECT_NSC_BIN, (char *)G2_GetBG2ScrPtr() + MPS_MAIN_BG2_MODE_B_OFFSET);
+    LoadCompressedFileAt(ASSET_D_2D_UPR_PLAY_MODEC_SELECT_NSC_BIN, (char *)G2_GetBG2ScrPtr() + MPS_MAIN_BG2_MODE_C_OFFSET);
+    LoadCompressedFileAt(gTopScreenIconCharFiles[GetLanguageIndex()], (u8 *)G2_GetOBJCharPtr() + MPS_MAIN_OBJ_ICON_CHAR_OFFSET);
     void *p = LoadFile(ASSET_D_2D_UPR_ICON_P_NCL_BIN);
-    GX_LoadOBJPltt(p, 0x120, 0xe0);
+    GX_LoadOBJPltt(p, MPS_MAIN_OBJ_ICON_PLTT_OFFSET, MPS_MAIN_OBJ_ICON_PLTT_SIZE);
     Deallocate(p);
-    LoadCompressedFileAt(gBattlePlayerSelectCharFiles[GetLanguageIndex()], (u8 *)G2S_GetOBJCharPtr() + 0x800);
+    LoadCompressedFileAt(gBattlePlayerSelectCharFiles[GetLanguageIndex()], (u8 *)G2S_GetOBJCharPtr() + MPS_SUB_OBJ_PLAYER_CHAR_OFFSET);
     void *q = LoadFile(ASSET_D_2D_BATTLE_BTM_COURSE_PLAYER_SELECT_NCL_BIN);
-    GXS_LoadOBJPltt(q, 0, 0x200);
+    GXS_LoadOBJPltt(q, 0, MPS_SUB_OBJ_PLTT_SIZE);
     Deallocate(q);
 }
 
@@ -169,14 +191,14 @@ void MultiplayerScreens_LoadMainGraphics(void) {
 s32 GetLanguageIndex(void) {
     s32 lang = GetOwnerLanguage();
     switch (lang) {
-    case 2:
-        return 1;
-    case 3:
-        return 2;
-    case 4:
-        return 3;
-    case 5:
-        return 4;
+    case OS_LANGUAGE_FRENCH:
+        return MPS_LANG_INDEX_FRENCH;
+    case OS_LANGUAGE_GERMAN:
+        return MPS_LANG_INDEX_GERMAN;
+    case OS_LANGUAGE_ITALIAN:
+        return MPS_LANG_INDEX_ITALIAN;
+    case OS_LANGUAGE_SPANISH:
+        return MPS_LANG_INDEX_SPANISH;
     default:
         return 0;
     }

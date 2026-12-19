@@ -34,6 +34,8 @@
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 
+#define PA_TRACKING_RECORDS 64 /* trackingRecords in dPa_c */
+
 extern "C" {
 /* local extern: no header in include/ declares these (dClipper.h only
  * mentions the clipper instance, daPly_c.h only the water height). */
@@ -93,7 +95,7 @@ void dPa_c::level_c::scaleCallback_c::SpawnParticles(Particle::System& system)
     system.callbackScale = scale;
     system.callbackVelocity = velocity;
     simpleCallback_c::SpawnParticles(system);
-    timer = 16;
+    timer = 16; // timer start value, counted down by DecIfAbove0_Byte
 }
 
 int dPa_c::level_c::scaleCallback_c::OnUpdate(Particle::System& system,
@@ -171,7 +173,7 @@ void dPa_c::level_c::checkYoganCallback_c::SpawnParticles(
         int sy = particle->offsetAsr3.y + particle->positionAsr3.y;
         int sz = particle->offsetAsr3.z + particle->positionAsr3.z;
         dBgCh_Gnd rg;
-        int vy = (sy << 3) + 0x12c000;
+        int vy = (sy << 3) + FX32_CONST(300);
         Vector3 v;
         v.x = vy ? sx << 3 : sx << 3;
         v.y = vy;
@@ -203,10 +205,10 @@ dPa_c::level_c::edStarKiraCallback_c::edStarKiraCallback_c()
         ParticleTrack_Clear((char *)record);
         ++i;
         ++record;
-    } while (i < 64);
+    } while (i < PA_TRACKING_RECORDS);
 
-    mDefinitionCallbackParam = 0x1000;
-    mSystemCallbackParam = 0x200;
+    mDefinitionCallbackParam = FX32_ONE;
+    mSystemCallbackParam = 0x200; // 0x200: 0.125 in 20.12 fixed point
 }
 
 /* The projection Particle_UpdateTracking runs for each tracked particle in place of
@@ -228,7 +230,7 @@ void dPa_c::level_c::edStarKiraCallback_c::SpawnParticles(
 int dPa_c::level_c::edStarKiraCallback_c::OnUpdate(Particle::System& system,
                                                     bool active)
 {
-    Particle_UpdateTracking(&system, trackingRecords, 0x40, 0, (void *)ParticleTrack_ScreenProjection);
+    Particle_UpdateTracking(&system, trackingRecords, PA_TRACKING_RECORDS, 0, (void *)ParticleTrack_ScreenProjection);
     return simpleCallback_c::OnUpdate(system, active);
 }
 
@@ -329,7 +331,7 @@ int dPa_c::level_c::clipCallback_c::OnUpdate(
         worldPos.z = particle->offsetAsr3.z + particle->positionAsr3.z;
 
         result = gClipper.TransformAndClip(gViewMtx, worldPos, FX32_CONST(8), clipPos);
-        if (result > 0x100000) {
+        if (result > FX32_CONST(256)) {
             if (clipPos.y < -FX32_CONST(64)) {
                 particle->age = particle->lifetime;
             } else {

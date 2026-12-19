@@ -12,6 +12,8 @@
 #include "nitro/os/thread.h"
 #include "nitro/os/system.h"
 
+#define MYFS_PATH_BUF_SIZE 256 /* the buffer the failing file path is read into */
+
 extern int Link_CheckFileResult(int);
 extern void *gFailedFileCallName;
 char sMyFSOpenFileDirectName[20] = "myFS_OpenFileDirect";
@@ -72,11 +74,11 @@ int myFS_OpenFile(FSFile *p_file, const char *path) {
 }
 
 int myFS_ReadFile(FSFile *p_file, void *dst, int len) {
-    char buf[256];
+    char buf[MYFS_PATH_BUF_SIZE];
     int r = FS_ReadFile(p_file, dst, len);
     if (r != len) {
         myFS_ReportFailure(&sMyFSReadFileName);
-        FS_GetPathName(p_file, buf, 256);
+        FS_GetPathName(p_file, buf, MYFS_PATH_BUF_SIZE);
         OS_Terminate();
     }
     return r;

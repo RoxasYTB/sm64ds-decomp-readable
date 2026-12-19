@@ -4,6 +4,8 @@
 #include "private/wm_views.h"
 #include "nitro/mi/memory.h"
 
+#define MB_GAME_INFO_LEN_NO_USER 0x10 /* gameInfoLength when userGameInfoLength is 0 */
+
 /* On a download-play child, rebuild the parent's WMBssDesc from the
  * MBParentBssDesc the boot loader left in MBParam (nitro/mb/mb.h). This is
  * the SDK's MB_ReadMultiBootParentBssDesc, whose body ntrtwl's NitroSDK has
@@ -18,7 +20,7 @@ void MB_ReadMultiBootParentBssDesc(WMBssDesc *p_desc, u16 parent_max_size, u16 c
     const MBParentBssDesc *parentInfo = MB_GetMultiBootParentBssDesc();
     int flags;
     MI_CpuCopy8(parentInfo, p_desc, sizeof(MBParentBssDesc));
-    p_desc->gameInfoLength = 0x10;
+    p_desc->gameInfoLength = MB_GAME_INFO_LEN_NO_USER;
     p_desc->gameInfo.ggid[0] = p_desc->ssid[0];
     p_desc->gameInfo.ggid[1] = p_desc->ssid[1];
     p_desc->gameInfo.tgid = p_desc->ssid[2];

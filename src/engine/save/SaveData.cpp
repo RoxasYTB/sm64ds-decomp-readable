@@ -49,6 +49,16 @@
 #include "SaveData.h"
 #include "nitro/mi/memory.h"
 
+#define SAVE_FILE_CAP_LOST_FIRST   0x1000000u /* flags1 bits 24 to 27, one per character: the cap is lost */
+#define SAVE_FILE_CAP_TOAD_FIRST   0x8000000u /* flags1 bits 27 to 30, one per character: Toad holds the cap */
+#define SAVE_FILE_ALL_RABBITS      0x80u      /* flags1 bit 7: seven glowing rabbits found */
+#define SAVE_NUM_RABBITS_FOR_FLAG  7
+#define SAVE_RABBIT_ALL_BITS       0xf        /* the four character bits of one rabbit */
+#define SAVE_CHARACTER_BITS        4          /* a rabbit's caught bits: one per character, a nibble each */
+#define SAVE_STARS_PER_COURSE      8          /* bits of gCourseStarBits per course */
+#define SAVE_MINIGAMES_IN_LO_WORD  28         /* minigames 0 to 27 are in mg.seenLo, the rest in seenHi */
+#define SAVE_READ_RESULT_FRESH     2          /* ReadDataFromCart: no valid data, defaults were set up */
+
 extern "C" {
 extern int gMinigameRecords[][5];        /* the minigame record tables, at block + 0x54 */
 extern u8 gGameMode;                  /* gate byte read by CanPlayerHaveCap */
@@ -62,14 +72,14 @@ extern void ClearCapHeldByToad(void); /* forward: called by PlayerRegainCap abov
 extern void UnlockMinigame(int minigame); /* forward: defined at the end of this file */
 
 void ClearSaveBlock(void) {
-    MI_CpuClear8(&gSaveBlock, 0x32c);
+    MI_CpuClear8(&gSaveBlock, sizeof(gSaveBlock));
 }
 
 u32 SaveData::EraseAllSaveData() {
     u32 rc;
     rc = SaveData::EraseSaveFile(0, (char *)&gSaveBlock.file);
     rc |= SaveData::EraseSaveFile(1, (char *)&gSaveBlock.file);
-    rc |= SaveData::EraseSaveFile(2, (char *)&gSaveBlock.file);
+    rc |= SaveData::EraseSaveFile(2, (char *)&gSaveBlock.file); // the third save file slot
     SaveData::SetDefaultValuesMg(&gSaveBlock.mg);
     return rc | SaveData::SaveMinigames(&gSaveBlock.mg);
 }
@@ -86,7 +96,7 @@ int SaveData::ReadFileData(u32 fileID, FileSaveData *dest) {
     s32 result = SaveData::ReadDataFromCart((char *)dest, FILE_SAVE_DATA_SIZE, fileID);
     if (result) {
         SaveData::SetDefaultValues(dest);
-        if (result == 2)
+        if (result == SAVE_READ_RESULT_FRESH)
             return 1;
         return 0;
     }
@@ -126,7 +136,7 @@ int SaveData::ReadMinigameData(MinigameSaveData *dest) {
     s32 result = SaveData::ReadDataFromCart((char *)dest, MINIGAME_SAVE_DATA_SIZE, SAVE_SLOT_MINIGAMES);
     if (result) {
         SaveData::SetDefaultValuesMg(dest);
-        if (result == 2)
+        if (result == SAVE_READ_RESULT_FRESH)
             return 1;
         return 0;
     }
@@ -160,19 +170,19 @@ int SaveData::CanPlayerHaveCap() {
 int SaveData::HasPlayerLostCap() {
     if (!SaveData::CanPlayerHaveCap())
         return 0;
-    return gSaveBlock.file.flags1 & (0x1000000u << gSaveBlock.file.mCharacter);
+    return gSaveBlock.file.flags1 & (SAVE_FILE_CAP_LOST_FIRST << gSaveBlock.file.mCharacter);
 }
 
 void SaveData::PlayerLoseCap() {
     if (!SaveData::CanPlayerHaveCap())
         return;
-    gSaveBlock.file.flags1 |= (0x1000000u << gSaveBlock.file.mCharacter);
+    gSaveBlock.file.flags1 |= (SAVE_FILE_CAP_LOST_FIRST << gSaveBlock.file.mCharacter);
 }
 
 void PlayerRegainCap(void) {
     if (!SaveData::CanPlayerHaveCap())
         return;
-    gSaveBlock.file.flags1 &= ~(0x1000000u << gSaveBlock.file.mCharacter);
+    gSaveBlock.file.flags1 &= ~(SAVE_FILE_CAP_LOST_FIRST << gSaveBlock.file.mCharacter);
     ClearCapHeldByToad();
 }
 
@@ -185,13 +195,13 @@ extern "C" int IsCapHeldByToad(void) {
 void SetCapHeldByToad(void) {
     if (!SaveData::CanPlayerHaveCap())
         return;
-    gSaveBlock.file.flags1 |= (0x8000000u << gSaveBlock.file.mCharacter);
+    gSaveBlock.file.flags1 |= (SAVE_FILE_CAP_TOAD_FIRST << gSaveBlock.file.mCharacter);
 }
 
 void ClearCapHeldByToad(void) {
     if (!SaveData::CanPlayerHaveCap())
         return;
-    gSaveBlock.file.flags1 &= ~(0x8000000u << gSaveBlock.file.mCharacter);
+    gSaveBlock.file.flags1 &= ~(SAVE_FILE_CAP_TOAD_FIRST << gSaveBlock.file.mCharacter);
 }
 
 int SaveData::NumGlowingRabbitsFound() {
@@ -211,9 +221,9 @@ int SaveData::NumGlowingRabbitsFound() {
 /* Sets flags2 bit (0x100000 << rabbit count). At 7 rabbits, also sets flags1 bit 0x80. */
 void MarkGlowingRabbitFound(void) {
     int count = SaveData::NumGlowingRabbitsFound();
-    gSaveBlock.file.flags2 |= (0x100000u << count);
-    if (count >= 7)
-        gSaveBlock.file.flags1 |= 0x80u;
+    gSaveBlock.file.flags2 |= (FILE_FLAGS2_GLOWING_RABBIT_0 << count);
+    if (count >= SAVE_NUM_RABBITS_FOR_FLAG)
+        gSaveBlock.file.flags1 |= SAVE_FILE_ALL_RABBITS;
 }
 
 s32 SaveData::IsCharacterUnlocked(u32 character) {
@@ -238,7 +248,7 @@ int NumRabbitsCaught(void) {
 extern "C" int IsRabbitCaught(int rabbit, int character) {
     if (character < 0) {
         int f = gSaveBlock.file.minigameRabbits;
-        int m = 0xf << (rabbit * 4);
+        int m = SAVE_RABBIT_ALL_BITS << (rabbit * SAVE_CHARACTER_BITS);
         return (f & m) == m;
     } else {
         int f = gSaveBlock.file.minigameRabbits;
@@ -271,7 +281,7 @@ void OpenCannonInLevel(s8 levelID) {
 }
 
 int IsStarCollected(s32 courseID, s32 starID) {
-    return ((1 << starID) & gCourseStarBits[courseID]) & 0xff;
+    return ((1 << starID) & gCourseStarBits[courseID]) & 0xff; // & 0xff: the result is a byte
 }
 
 void CollectStar(int courseID, int starID) {
@@ -282,7 +292,7 @@ void CollectStar(int courseID, int starID) {
 u8 SaveData::CountStarsCollectedInLevel(u32 courseID) {
     u8 count = 0;
     s32 star;
-    for (star = 0; star < 8; star++) {
+    for (star = 0; star < SAVE_STARS_PER_COURSE; star++) {
         if (IsStarCollected(courseID, star))
             count++;
     }
@@ -350,10 +360,10 @@ void UnlockMinigame(int minigame) {
 
 int IsMinigameUnseen(int minigame) {
     int res;
-    if (minigame < 28) {
+    if (minigame < SAVE_MINIGAMES_IN_LO_WORD) {
         res = !(gSaveBlock.mg.seenLo & (1 << minigame));
     } else {
-        res = !(gSaveBlock.mg.seenHi & (1 << (minigame - 28)));
+        res = !(gSaveBlock.mg.seenHi & (1 << (minigame - SAVE_MINIGAMES_IN_LO_WORD)));
     }
     return res;
 }
@@ -361,9 +371,9 @@ int IsMinigameUnseen(int minigame) {
 /* For minigame < 0x1c the byte store below shifts by a negative count, which
  * on ARM sets no bit; only the word store takes effect. */
 void MarkMinigameSeen(int minigame) {
-    if (minigame < 28)
+    if (minigame < SAVE_MINIGAMES_IN_LO_WORD)
         gSaveBlock.mg.seenLo |= 1 << minigame;
-    gSaveBlock.mg.seenHi |= 1 << (minigame - 28);
+    gSaveBlock.mg.seenHi |= 1 << (minigame - SAVE_MINIGAMES_IN_LO_WORD);
 }
 
 int GetMinigameRecord(int table, int index) {

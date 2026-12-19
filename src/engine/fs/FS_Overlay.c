@@ -34,6 +34,8 @@
 #include "nitro/mb/mb.h"
 #include "private/fs_rom.h"
 #include "isdbglib.h"
+
+#define FS_DIGEST_KEY_SIZE 64 /* the HMAC-SHA1 key block size */
 typedef int BOOL;
 #define TRUE  1
 #define FALSE 0
@@ -155,7 +157,7 @@ BOOL FS_LoadOverlayInfo(FSOverlayInfo *p_ovi, MIProcessor target, FSOverlayID id
 int FSi_CompareDigest(const u8 *spec_digest, void *src, int len) {
     int i;
     u8 digest[FS_OVERLAY_DIGEST_SIZE];
-    u8 digest_key[64];
+    u8 digest_key[FS_DIGEST_KEY_SIZE];
 
     MI_CpuFill8(digest, 0, sizeof(digest));
     MI_CpuCopy8(fsi_digest_key_ptr, digest_key, (u32)fsi_digest_key_len);

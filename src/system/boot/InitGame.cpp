@@ -12,6 +12,8 @@
 #include "nitro/mb/mb.h"
 #include "nitro/pxi/init.h"
 
+#define GAME_HEAP_SIZE 0x3b000 /* the size passed to InitializeGameHeap */
+
 /* NitroSDK's inline IME helper (os/common/interrupt.h); returns the previous
  * master enable. */
 static inline int OS_EnableIrq(void) {
@@ -98,7 +100,7 @@ void InitGame(void) {
     if (!isChild)
         LoadBuildTimeString();
     Watchdog_ResetBase(&gWatchdog);
-    mHeap::Heap_t::InitializeGameHeap(0x3b000, 0);
+    mHeap::Heap_t::InitializeGameHeap(GAME_HEAP_SIZE, 0);
     Watchdog_ResetBase(&gWatchdog);
     InitDisplayEngines();
     if (!isChild)
@@ -108,7 +110,7 @@ void InitGame(void) {
     DebugFontBootStub();
     dScene_c::PrepareToSpawnBoot();
     InitBacklightAndRandom();
-    gDebugSettings.f44 = 0x100;
+    gDebugSettings.f44 = 0x100; // 0x100 is the initial value of this debug setting word
     G3_LightVector(GX_LIGHTID_0, 0, -FX16_CONST(0.707), -FX16_CONST(0.707)); /* (0, -1/sqrt2, -1/sqrt2) */
     G3_LightColor(GX_LIGHTID_0, GX_RGB(31, 31, 31));
     REG_DIF_AMB = GX_RGB(31, 31, 31);

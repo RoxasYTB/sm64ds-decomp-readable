@@ -14,6 +14,11 @@
 #include "nitro/gx/g2.h"
 #include "sound_data.h"
 
+#define SESSION_MAX_PLAYERS      4   /* consoles in a session */
+#define SESSION_ICON_X           8   /* x of the link icon, px */
+#define SESSION_ICON_Y           184 /* y of the link icon, px (8 above the bottom edge of the 192-row screen) */
+#define SESSION_ERROR_PLTT_SIZE  0x40 /* bytes of sConnectionErrorPalette: 32 colors */
+
 extern "C" {
 
 /* The link session's state block: present slots, re-ranked slots, player count,
@@ -111,7 +116,7 @@ void Session_SeatPostedPlayers(void) {
         gSessionSlotPresent[i] = 1;
         gSessionSlotRank[i] = i;
     }
-    for (j = n; j < 4; j++) {
+    for (j = n; j < SESSION_MAX_PLAYERS; j++) {
         gSessionSlotPresent[j] = 0;
         gSessionSlotRank[j] = -1;
     }
@@ -142,7 +147,7 @@ void Session_GatherPresentPlayers(void) {
 
     cnt = 0;
     mask = 0;
-    for (k = 0; k < 4; k++) {
+    for (k = 0; k < SESSION_MAX_PLAYERS; k++) {
         if (gSessionSlotPresent[k] != 0) {
             gSessionSlotRank[k] = cnt;
             cnt = cnt + 1;
@@ -167,7 +172,7 @@ void Session_GatherPresentPlayers(void) {
 void Session_CheckPeersPresent(void) {
     int i;
     unsigned char *p = gSessionSlotPresent + 1;
-    for (i = 1; i < 4; i++) {
+    for (i = 1; i < SESSION_MAX_PLAYERS; i++) {
         if (*p != 0 && Link_IsPlayerPresent(i) == 0) {
             gSessionDisconnectBits |= 1 << i;
             Session_EndOnError();
@@ -187,14 +192,14 @@ void Session_SyncHostPlayerMask(void) {
     if (Link_IsHost() != 0) {
         u8 flags = 0;
         int j;
-        for (j = 0; j < 4; j++) {
+        for (j = 0; j < SESSION_MAX_PLAYERS; j++) {
             if (Link_IsPlayerPresent(j) != 0)
                 flags = (u8)(flags | (1 << j));
         }
         SetSessionPlayerMask(flags);
     }
     int i;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < SESSION_MAX_PLAYERS; i++) {
         if (gSessionSlotPresent[i] != 0) {
             if (IsPlayerInSession(i) == 0) {
                 gSessionDisconnectBits = (u8)(gSessionDisconnectBits | (1 << i));
@@ -220,7 +225,7 @@ void Session_Start(int arg) {
     int i;
     Link_SetMode(arg);
     ClearLinkErrors();
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < SESSION_MAX_PLAYERS; i++) {
         gSessionSlotPresent[i] = 0;
         gSessionSlotRank[i] = -1;
     }
@@ -285,7 +290,7 @@ void Session_RankPresentPlayers(void) {
             *dst = -1;
         }
         dst++;
-    } while (i < 4);
+    } while (i < SESSION_MAX_PLAYERS);
     gSessionPlayerCount = acc;
     gSessionDisconnectBits = 0;
     gSessionState = SESSION_WATCH_PEERS;
@@ -301,7 +306,7 @@ int Session_GetSlotOfRank(int val) {
             return i;
         i = i + 1;
         p = p + 1;
-    } while (i < 4);
+    } while (i < SESSION_MAX_PLAYERS);
     return -1;
 }
 
@@ -315,7 +320,7 @@ void Session_SeatLocalPlayers(int n) {
         gSessionSlotRank[i] = i;
         gSessionSlotPresent[i] = 1;
     }
-    for (i = n; i < 4; i++) {
+    for (i = n; i < SESSION_MAX_PLAYERS; i++) {
         gSessionSlotRank[i] = -1;
         gSessionSlotPresent[i] = 0;
     }
@@ -342,7 +347,7 @@ int Session_IsHandshakeDone(void) {
 void Session_DrawLinkIcon(void) {
     if (gSessionState != SESSION_NONE) {
         struct OamAttr *oam = gLinkIconOamTable[Link_GetSignalLevel()];
-        OAM::Render(false, oam, 8, 184, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+        OAM::Render(false, oam, SESSION_ICON_X, SESSION_ICON_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
     }
     Session_DrawStub();
 }
@@ -424,8 +429,8 @@ void ShowConnectionErrorScreen(void) {
     DecompressLZ16(sConnectionErrorChars[GetLanguageIndexVS()], G2_GetBG1CharPtr());
     DecompressLZ16(sConnectionErrorChars[GetLanguageIndexVS()], G2S_GetBG1CharPtr());
 
-    GX_LoadBGPltt(&sConnectionErrorPalette, 0, 0x40);
-    GXS_LoadBGPltt(&sConnectionErrorPalette, 0, 0x40);
+    GX_LoadBGPltt(&sConnectionErrorPalette, 0, SESSION_ERROR_PLTT_SIZE);
+    GXS_LoadBGPltt(&sConnectionErrorPalette, 0, SESSION_ERROR_PLTT_SIZE);
 
     if (gSessionDisconnectBits & SESSION_DISCONNECT_LOST_MASK) {
         p = sConnectionLostScreens[GetLanguageIndexVS()];

@@ -48,8 +48,8 @@ u8 *ThrowContext::FindHandler(struct ActionCursor *src, int *flag) {
         {
             ExCatchBlock catchBlock;
             u8 *cur = buf.iterator.mAction;
-            catchBlock.mCatchType = cur[1] | (cur[2] << 8) | (cur[3] << 16) | (cur[4] << 24);
-            u8 *p = ReadUnsignedVarInt(cur + 5, &catchBlock.mPCOffset);
+            catchBlock.mCatchType = cur[1] | (cur[2] << 8) | (cur[3] << 16) | (cur[4] << 24); // bytes 1 to 4 of the action: the catch type word
+            u8 *p = ReadUnsignedVarInt(cur + 5, &catchBlock.mPCOffset); // the varints follow the opcode byte and the 4-byte word
             p = ReadSignedVarInt(p, &catchBlock.mCatchInfoRef);
             if (!__throw_catch_compare((u8 *)this->mThrowType, (u8 *)catchBlock.mCatchType, flag)) {
                 continue;
@@ -90,9 +90,9 @@ u8 *ThrowContext::FindHandler(struct ActionCursor *src, int *flag) {
         case EH_ACTION_DELETE_POINTER_COND:
         case EH_ACTION_ACTIVE_CATCH_BLOCK:
         case EH_ACTION_CATCH_BLOCK_32:
-        case 17:
-        case 18:
-        case 19:
+        case 17: // unnamed actions 17 to 19: none of them carries a handler
+        case 18: // see case 17
+        case 19: // see case 17
             continue;
         }
         break;

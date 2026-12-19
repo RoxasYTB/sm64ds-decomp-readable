@@ -64,6 +64,16 @@
 #include "sound_data.h"
 #include "enemy_death_ids.h"
 
+#define ENEMY_COIN_SPEED_MIN_PERCENT   100 /* a death coin leaves at 100 to 149 percent of 8 units per frame */
+#define ENEMY_COIN_SPEED_RANGE_PERCENT 50
+#define ENEMY_STOMP_SQUASH_FRAMES      5    /* the stomp death flattens mScale.y from this frame on */
+#define ENEMY_STOMP_MIN_SCALE_Y        0x4cc /* the flattest y scale (0.2998) */
+#define ENEMY_YOSHI_THROW_SPEED        FX32_CONST(20) /* horizontal speed of a spat-out enemy when Yoshi's own is lower */
+#define ENEMY_YOSHI_THROW_BONUS        FX32_CONST(10)
+#define ENEMY_YOSHI_THROW_SCALE        0x14cc /* 1.2998: the factor on the spat-out horizontal speed */
+#define ENEMY_PERCENT                  100
+#define ENEMY_DCC_YOSHI_EATEN          0x20000 /* a dCc_c::flags bit (no DCC_ name) raised while Yoshi is eating the enemy */
+
 /* Actor ids (ProfileId.h) this file tests. */
 #define ENEMY_ACTOR_ID_PLAYER   0xbf
 #define ENEMY_ACTOR_ID_COIN     0x120
@@ -178,7 +188,7 @@ void dEnemyBase_c::SpawnCoin()
             mCoinType = 1;
         for (i = 0; i < mExtraCoinCount + 1; i++) {
             dActor_c *coin =
-                dActor_c::Spawn(sEnemyCoinActorIds[mCoinType - 1], 0xf2, v, 0, mAreaId, -1);
+                dActor_c::Spawn(sEnemyCoinActorIds[mCoinType - 1], 0xf2, v, 0, mAreaId, -1); // daCoin_c param1 0xf2: behavior 2, spawn filter bits 4..6 all set
             if (coin != 0) {
                 u32 rnd1 = RandomIntInternal(&gActorRng.value);
                 u32 rnd2 = RandomIntInternal(&gActorRng.value);
@@ -187,7 +197,7 @@ void dEnemyBase_c::SpawnCoin()
                 coin->mPrevAngle.x = 0;
                 coin->mPrevAngle.y = (s16)(a * i);
                 coin->mPrevAngle.z = 0;
-                coin->mHorzSpeed = (((b % 50) + 100) << 15) / 100;
+                coin->mHorzSpeed = (((b % ENEMY_COIN_SPEED_RANGE_PERCENT) + ENEMY_COIN_SPEED_MIN_PERCENT) << 15) / ENEMY_PERCENT;
             }
         }
     }
@@ -208,11 +218,11 @@ extern DeathStartPMF sEnemyDeathStartFuncs[];
 void dEnemyBase_c::KillByAttack(dActor_c *a, dBgCh_Actr *b) {
     if (mDeathState == ENEMY_DEATH_NONE)
         return;
-    mFlags &= ~0x10000000;
+    mFlags &= ~0x10000000; // 0x10000000: a profile-authored mFlags bit with no recovered consumer; cleared as the kill starts
     mDeathTimer = 0;
     (this->*sEnemyDeathStartFuncs[mDeathState - 1])(a, b);
     mVertAccel = -FX32_CONST(2);
-    mFlags &= ~0x10000000;
+    mFlags &= ~0x10000000; // the same bit, cleared again once the death is set up
 }
 
 void dEnemyBase_c::StartInvincibleCharDeath(dActor_c *, dBgCh_Actr *) {}
@@ -251,7 +261,7 @@ void dEnemyBase_c::SetLowKnockback(dActor_c *arg) {
     mSpeed.y = FX32_CONST(20);
     if (IsPlayerActor(arg)) {
         u16 t = sPlayerKnockbackStrength[(u16)arg->param1];
-        mHorzSpeed = (t << 0xf) / 50;
+        mHorzSpeed = (t << 0xf) / 50; // strength / 50 of 8 units (the << 15 is 8.0 in fx32)
     } else {
         mHorzSpeed = FX32_CONST(20);
     }
@@ -271,10 +281,10 @@ void dEnemyBase_c::SetHighKnockback(dActor_c *arg) {
         u16 t = sPlayerKnockbackStrength[(u16)arg->param1];
         int scaled = t << 3;
         int ip = scaled << 12;
-        int d1 = ip / 100;
-        int d2 = scaled / 100;
+        int d1 = ip / ENEMY_PERCENT;
+        int d2 = scaled / ENEMY_PERCENT;
         mHorzSpeed = d1;
-        mSpeed.y = (d2 + 0x20) << 12;
+        mSpeed.y = (d2 + 0x20) << 12; // (strength * 8 / 100 + 32) whole units upward
     } else {
         mHorzSpeed = FX32_CONST(10);
         mSpeed.y = FX32_CONST(40);
@@ -312,11 +322,11 @@ void dEnemyBase_c::StartShortKnockbackDeath(dActor_c *a, dBgCh_Actr *) {
     mSpeed.y = FX32_CONST(10);
 
     if (IsPlayerActor(a))
-        mHorzSpeed = (sPlayerKnockbackStrength[(unsigned short)a->param1] << 15) / 50;
+        mHorzSpeed = (sPlayerKnockbackStrength[(unsigned short)a->param1] << 15) / 50; // strength / 50 of 8 units (the << 15 is 8.0 in fx32)
     else
         mHorzSpeed = FX32_CONST(20);
 
-    mHorzSpeed /= 6;
+    mHorzSpeed /= 6; // the short knockback is a sixth as fast
     mDeathTimer = ENEMY_SHORT_KNOCKBACK_DEATH_FRAMES;
     mFlags &= ~1;
     Sound::PlayBank0(NCS_SE_PT_HIT_H, mCamSpacePos);
@@ -351,10 +361,10 @@ int dEnemyBase_c::UpdateDeath(dBgCh_Actr &clsn) {
    the parameter unused. */
 int dEnemyBase_c::UpdateStompDeath(dBgCh_Actr &clsn) {
     int x = (int)&clsn;
-    if (mDeathTimer >= 5) {
+    if (mDeathTimer >= ENEMY_STOMP_SQUASH_FRAMES) {
         int v = mScale.y - FX32_CONST(0.14);
-        if (v < 0x4cc)
-            v = 0x4cc;
+        if (v < ENEMY_STOMP_MIN_SCALE_Y)
+            v = ENEMY_STOMP_MIN_SCALE_Y;
         mScale.y = v;
         mScale.z = FX32_CONST(2) - mScale.y;
         mScale.x = mScale.z;
@@ -393,7 +403,7 @@ int dEnemyBase_c::UpdateFireDeath(dBgCh_Actr &clsn) {
         v.z = z;
     } else {
         int z = mPos.z;
-        int y = mPos.y + n * 0x50;
+        int y = mPos.y + n * 0x50; // n steps of 0x50 (0.02 units) above mPos
         int x = mPos.x;
         v.x = x;
         v.y = y;
@@ -456,7 +466,7 @@ int dEnemyBase_c::IsGoingOffCliff(dBgCh_Actr &clsn, fx32 down, s16 maxSlope, boo
             Vector3 normal;
             line.surface.CopyNormalTo(normal);
             if (normal.y < FX_CosIdx((u16)maxSlope >> 4))
-                mCliffState = 2;
+                mCliffState = 2; // cliff state 2: the floor ahead is steeper than the slope limit
         } else {
             mCliffState = 1;
         }
@@ -522,7 +532,7 @@ int dEnemyBase_c::UpdateYoshiEat(dBgCh_Actr &clsn) {
             mPos.y += FX32_CONST(48);
         }
         mEatenByYoshi = 0;
-        return 2;
+        return 2; // result 2: the enemy was released this frame
     }
     if (HasFlag(flags, YOSHI_SWALLOWED)) {
         mEatenByYoshi = 0;
@@ -554,13 +564,13 @@ int dEnemyBase_c::UpdateYoshiEat(dBgCh_Actr &clsn) {
                 }
                 v = mEatingPlayer->mHorzSpeed;
             } else {
-                v = 0x14000;
+                v = ENEMY_YOSHI_THROW_SPEED;
             }
-            if (v >= 0x14000)
-                mHorzSpeed = v + 0xa000;
+            if (v >= ENEMY_YOSHI_THROW_SPEED)
+                mHorzSpeed = v + ENEMY_YOSHI_THROW_BONUS;
             else
                 mHorzSpeed = FX_MUL(v, FX32_CONST(0.5)) + FX32_CONST(20.0);
-            mHorzSpeed = FX_MUL(mHorzSpeed, 0x14cc);
+            mHorzSpeed = FX_MUL(mHorzSpeed, ENEMY_YOSHI_THROW_SCALE);
             mSpeed.y = FX32_CONST(12);
             mEatingPlayer = 0;
         }
@@ -576,7 +586,7 @@ int dEnemyBase_c::UpdateYoshiEat(dBgCh_Actr &clsn) {
                 mEatenByYoshi = 0;
             } else {
                 fr->surface.CopyNormalTo(mFloorNormal);
-                mSpeed.y = FX_Div((mSpeed.y * -50) / 100, mFloorNormal.y);
+                mSpeed.y = FX_Div((mSpeed.y * -50) / 100, mFloorNormal.y); // bounces back at half the downward speed
             }
             mSpeed.x += mFloorNormal.x << 3;
             mSpeed.z += mFloorNormal.z << 3;
@@ -585,7 +595,7 @@ int dEnemyBase_c::UpdateYoshiEat(dBgCh_Actr &clsn) {
         mAngle.y = mPrevAngle.y;
         if (lim == 0)
             clsn.ClearLimMovFlag();
-        return 3;
+        return 3; // result 3: the spat-out enemy bounced
     }
     mEatingPlayer = 0;
     mFlags &= ~(YOSHI_SWALLOWED | YOSHI_HOLDING | YOSHI_SPAT_OUT);
@@ -614,9 +624,9 @@ int dEnemyBase_c::SpawnParticlesIfHitOtherObj(dCc_c &clsn) {
                 }
             }
         }
-        clsn.flags |= 0x20000;
+        clsn.flags |= ENEMY_DCC_YOSHI_EATEN;
     } else {
-        clsn.flags &= ~0x20000;
+        clsn.flags &= ~ENEMY_DCC_YOSHI_EATEN;
     }
     return 0;
 }
@@ -696,7 +706,7 @@ void dEnemyBase_c::SpawnMegaCharParticles(dActor_c &other, char *p) {
    dEnemyBase_c::KillByInvincibleChar because the mangled name was sitting on ov004's unrelated
    function at the same address. */
 void dEnemyBase_c::KillByInvincibleChar(const Vector3_16 &spin, daPly_c &player, fx32) {
-    mFlags &= ~0x10000001;
+    mFlags &= ~0x10000001; // 0x10000001: ACTOR_MFLAG_CLIP_BEHAVIOR and the profile bit 0x10000000, cleared as the kill starts
     mPrevAngle.y = Vec3_HorzAngle(&player.mPos, &mPos);
     mHorzSpeed = FX32_CONST(10);
     mSpeed.y = FX32_CONST(40);
@@ -738,7 +748,7 @@ int dEnemyBase_c::UpdateKillByInvincibleChar(dBgCh_Actr &clsn, dExtAnmModel_c &a
         if (flags & ENEMY_KILL_TRACK_DEATH)
             KillAndTrackInDeathTable();
         mDeathState = ENEMY_DEATH_NONE;
-        return 2;
+        return 2; // result 2: the kill has been set up
     }
 
     UpdatePos(0);
@@ -752,7 +762,7 @@ int dEnemyBase_c::UpdateKillByInvincibleChar(dBgCh_Actr &clsn, dExtAnmModel_c &a
         mAngle.x += mSpinRateX;
         mAngle.y += mSpinRateY;
         mAngle.z += mSpinRateZ;
-        Vec3_Asr(&v, &mPos, 3);
+        Vec3_Asr(&v, &mPos, 3); // scaled down by 8 into the model matrix space
         Matrix4x3_FromTranslation(&gScratchMtx, v.x, v.y, v.z);
         Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, 0, OnAimedAtWithEgg() >> 3, 0);
         Matrix4x3_ApplyInPlaceToRotationZXYExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);

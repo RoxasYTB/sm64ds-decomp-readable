@@ -11,7 +11,7 @@ void __end__catch(int obj)
     void (*fn)(int, int);
     p = *(int*)obj;
     if (p == 0) return;
-    fn = *(void(**)(int, int))(obj + 8);
+    fn = *(void(**)(int, int))(obj + 8); // a function pointer in the object, called below with (p, -1)
     if (fn == 0) return;
     fn(p, -1);
 }

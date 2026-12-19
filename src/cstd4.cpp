@@ -21,6 +21,15 @@
 #include "msl/stdarg.h"
 #include "softfp_trap.h"
 
+#define SIGFPE 2 /* MSL signal numbers: SIGABRT 1, SIGFPE 2 */
+#define SOFTFP_HANDLER_INEXACT 4 /* index in FpHandlerTable::handler */
+#define STD_FILE_COUNT 3 /* stdin, stdout, stderr: the entries of __files */
+#define WCTOMB_BUF_SIZE 4 /* room for one converted wide character */
+#define FILL_BYTE_MASK 0xff
+#define FILL_BLOCK_BYTES 0x20 /* the unrolled loop stores 8 words per pass */
+#define FILL_WORD_ALIGN_MASK 3
+#define FORMAT_INVALID_CHAR 0xFF /* a conversion character that ends up in the invalid branch */
+
 extern "C" {
 // HAND-ASM PRIMITIVE: `swp` atomic swap has no C equivalent under mwccarm, so asm is the source.
 // Store value to *lock and return the word it held. The isdoverlay table
@@ -227,7 +236,7 @@ void SoftFp_DispatchTrap(int a0, Pair p1, Pair p2, unsigned int flags)
   switch (flags & SOFTFP_EXC_MASK)
   {
     case SOFTFP_EXC_INEXACT:
-      fn = table->handler[4];
+      fn = table->handler[SOFTFP_HANDLER_INEXACT];
       break;
 
     case SOFTFP_EXC_INVALID:
@@ -254,7 +263,7 @@ void SoftFp_DispatchTrap(int a0, Pair p1, Pair p2, unsigned int flags)
 
   if (fn == 0)
   {
-    raise(2);
+    raise(SIGFPE);
   }
   fn(a0, p1, p2, flags);
 }
@@ -294,7 +303,7 @@ int __flush_all(void) {
                 result = -1;
             }
         }
-        file = (i < 3) ? &__files[i++] : 0;
+        file = (i < STD_FILE_COUNT) ? &__files[i++] : 0;
     } while (file);
     return result;
 }
@@ -414,7 +423,7 @@ int wctomb(char *s, unsigned short wchar);
 u32 wcstombs(char *dst, u16 *src, u32 max)
 {
     u32 total = 0;
-    char buf[4];
+    char buf[WCTOMB_BUF_SIZE];
     char *bp;
     if (dst == 0 || src == 0)
         return 0;
@@ -585,13 +594,13 @@ extern char sPrintfNullString[];
 void __fill_mem(void *dst, int val, u32 n)
 {
     u8 *p = (u8 *)dst;
-    u32 c = (u32)val & 0xff;
+    u32 c = (u32)val & FILL_BYTE_MASK;
 
-    if (n >= 0x20) {
+    if (n >= FILL_BLOCK_BYTES) {
         u32 k;
         u32 *lp;
 
-        k = (u32)(-(int)p) & 3;
+        k = (u32)(-(int)p) & FILL_WORD_ALIGN_MASK;
         if (k != 0) {
             n -= k;
             do {
@@ -618,7 +627,7 @@ void __fill_mem(void *dst, int val, u32 n)
             } while (--k);
         }
 
-        k = (n & 0x1f) >> 2;
+        k = (n & (FILL_BLOCK_BYTES - 1)) >> 2;
         if (k != 0) {
             do {
                 *lp++ = c;
@@ -626,7 +635,7 @@ void __fill_mem(void *dst, int val, u32 n)
         }
         p = (u8 *)lp;
 
-        n &= 3;
+        n &= FILL_WORD_ALIGN_MASK;
     }
 
     if (n != 0) {
@@ -863,7 +872,7 @@ int __pformatter(int (*WriteProc)(void *, const char *, size_t), void *WriteProc
             n = 1;
             break;
 
-        case 0xFF:
+        case FORMAT_INVALID_CHAR:
         default:
         invalid_conversion:
             num_chars += (n = strlen((const char *)curr_format));

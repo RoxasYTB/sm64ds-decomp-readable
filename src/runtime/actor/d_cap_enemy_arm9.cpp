@@ -30,6 +30,9 @@
 #include "math/CalcLib.h"
 #include "GameMode.h"
 
+#define CAP_POS_TO_MODEL_SHIFT 3 /* the model matrix translation is the position >> 3 */
+#define CAP_SPAWN_PARAM_BASE 0x1012 /* low bits of the cap actor spawn parameter; the cap id goes in bits 8 and up */
+
 #define ACTOR_FLAG_OFF_SCREEN 0x8     /* dActor_c::mFlags, written by the framework */
 #define ACTOR_FLAG_IN_MOUTH   0x20000 /* the object Yoshi holds */
 #define CAP_ACTOR_ID          0x10d
@@ -119,7 +122,7 @@ void dCapEnemy_c::UpdateCapPos(const Vector3& pos, const Vector3_16& rot)
         unsigned char bank : 1;
         unsigned char real : 1;
         unsigned char unlinked : 1;
-        unsigned char rest : 5;
+        unsigned char rest : 5; // the remaining bits of the byte
     };
     if (((CapFlags *)&mCapIcon.mFlags)->unlinked != 0 ||
         ((CapFlags *)&mCapIcon.mFlags)->real == 0) {
@@ -133,7 +136,7 @@ void dCapEnemy_c::UpdateCapPos(const Vector3& pos, const Vector3_16& rot)
 
     Vector3 sum, asr;
     Vec3_Add(&sum, &mPos, &pos);
-    Vec3_Asr(&asr, &sum, 3);
+    Vec3_Asr(&asr, &sum, CAP_POS_TO_MODEL_SHIFT);
     Matrix4x3_FromTranslation(&gScratchMtx, asr.x, asr.y, asr.z);
     Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, rot.x, rot.y, rot.z);
     mModel.mat4x3 = gScratchMtx;
@@ -150,10 +153,10 @@ struct dActor_c *dCapEnemy_c::ReleaseCap(const Vector3 &v) {
 
     if ((mCapId & CAP_ID_MASK) < CAP_ID_NONE) {
         UnlinkCapIcon();
-        if (mCapId < 6u) {
+        if (mCapId < CAP_ID_NONE) {
             Vector3 out;
             Vec3_Add(&out, &mPos, &v);
-            ret = dActor_c::Spawn(CAP_ACTOR_ID, 0x1012 | (mCapId << 8), out, &mAngle, mAreaId, -1);
+            ret = dActor_c::Spawn(CAP_ACTOR_ID, CAP_SPAWN_PARAM_BASE | (mCapId << 8), out, &mAngle, mAreaId, -1);
             if (mCapBank != 0) {
                 mCapId |= CAP_ID_RELEASED_BANK1;
             } else {
@@ -199,7 +202,7 @@ struct dActor_c * dCapEnemy_c::RespawnIfHasCap()
     ((dEnemyBase_c *)r)->mCoinType = 0;
     {
         r->mFlags &= ~1;
-        r->mFlags &= ~0x10000000;
+        r->mFlags &= ~0x10000000; // a profile-authored mFlags bit (see dActor_c); consumer not recovered
     }
     return r;
 }

@@ -24,6 +24,14 @@
 #include "nitro/hw/registers.h"
 #include "private/gxdma.h"
 
+#define GX_DEPTH_MAX 0x7fff /* the largest 15-bit depth value */
+
+#define GX_TOON_TABLE_SIZE   0x40 /* 32 entries of 16 bits */
+#define GX_CLEAR_COLOR_FOG   0x8000 /* REG_CLEAR_COLOR bit 15: fog enable */
+#define GX_EDGE_COLOR_SIZE   0x10 /* 8 entries of 16 bits */
+#define GX_FOG_TABLE_SIZE    0x50 /* from REG_FOG_TABLE_ADDR: the 32-byte fog table, then the first 0x30 bytes of the toon table */
+#define GX_SHININESS_ENTRIES 32   /* writes of REG_SHININESS that fill the whole table */
+
 extern "C" {
 extern int GXi_DmaId;
 void GXi_NopClearFifo128_(unsigned addr);
@@ -60,7 +68,7 @@ void G3X_Init(void) {
     G3X_SetFifoIntrCond(GX_FIFOINTR_COND_EMPTY);
     G3X_InitMtxStack();
     REG_CLEAR_COLOR = 0;
-    REG_CLEAR_DEPTH = 0x7fff;
+    REG_CLEAR_DEPTH = GX_DEPTH_MAX;
     REG_CLRIMAGE_OFFSET = 0;
     REG_FOG_COLOR = 0;
     REG_FOG_OFFSET = 0;
@@ -152,13 +160,13 @@ void G3X_SetFogTable(void *fogTable) {
 }
 
 void G3X_SetToonTable(void *toonTable) {
-    MI_CpuCopy16(toonTable, (void *)REG_TOON_TABLE_ADDR, 0x40);
+    MI_CpuCopy16(toonTable, (void *)REG_TOON_TABLE_ADDR, GX_TOON_TABLE_SIZE);
 }
 
 void G3X_SetClearColor(unsigned short color, int alpha, int depth, int polygonID, int fog) {
     unsigned int val = (color | (alpha << 16)) | (polygonID << 24);
     if (fog)
-        val |= 0x8000;
+        val |= GX_CLEAR_COLOR_FOG;
     REG_CLEAR_COLOR = val;
     REG_CLEAR_DEPTH = (unsigned short)depth;
 }
@@ -166,16 +174,16 @@ void G3X_SetClearColor(unsigned short color, int alpha, int depth, int polygonID
 void G3X_InitTable(void) {
     int i;
     if (GXi_DmaId != GX_DMA_NOT_USE) {
-        MI_DmaClear32Async(GXi_DmaId, (void *)REG_EDGE_COLOR_ADDR, 0x10, 0, 0);
-        MI_DmaClear32(GXi_DmaId, (void *)REG_FOG_TABLE_ADDR, 0x50);
+        MI_DmaClear32Async(GXi_DmaId, (void *)REG_EDGE_COLOR_ADDR, GX_EDGE_COLOR_SIZE, 0, 0);
+        MI_DmaClear32(GXi_DmaId, (void *)REG_FOG_TABLE_ADDR, GX_FOG_TABLE_SIZE);
     } else {
         volatile int a = 0;
         volatile int b;
-        MI_CpuFill32((void *)REG_EDGE_COLOR_ADDR, a, 0x10);
+        MI_CpuFill32((void *)REG_EDGE_COLOR_ADDR, a, GX_EDGE_COLOR_SIZE);
         b = 0;
-        MI_CpuFill32((void *)REG_FOG_TABLE_ADDR, b, 0x50);
+        MI_CpuFill32((void *)REG_FOG_TABLE_ADDR, b, GX_FOG_TABLE_SIZE);
     }
-    for (i = 0; i < 32; i++)
+    for (i = 0; i < GX_SHININESS_ENTRIES; i++)
         REG_SHININESS = 0;
 }
 

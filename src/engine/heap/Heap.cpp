@@ -37,6 +37,13 @@
 #include "nnsys/fnd.h"
 #include "Memory.h"
 
+#define HEAP_FLAG_FAIL_FAST   0x4000 /* Heap_t::flags: Allocate terminates the program when it finds no block */
+#define HEAP_HEADER_SIZE      0x18   /* sizeof(ExpandingHeap) and sizeof(SolidHeap): the header in front of the managed area */
+#define HEAP_FND_OPTIONS      3      /* NNS_FndCreate*HeapEx option bits 0 and 1: zero clear and debug fill */
+#define HEAP_DEFAULT_ALIGN    4      /* the alignment of Allocate(size) and of the allocatable-size queries */
+#define ROOT_HEAP_ALIGN       0x20   /* the root heap starts on a cache line */
+#define ROOT_HEAP_ALIGN_MASK  (ROOT_HEAP_ALIGN - 1)
+
 /* Placement new, as <new> declares it. The factories construct each heap
    in a block they have already carved out, and the null test the ROM
    makes before every one of those constructor calls is this operator's:
@@ -145,13 +152,13 @@ Heap_t* Heap_t::SetupRootHeap()
     int lo = OS_GetArenaLo(ROOT_HEAP_ARENA_ID);
     int hi = OS_GetArenaHi(ROOT_HEAP_ARENA_ID);
 
-    lo = (int)OS_InitAlloc(ROOT_HEAP_ARENA_ID, (void *)lo, (void *)hi, 4);
+    lo = (int)OS_InitAlloc(ROOT_HEAP_ARENA_ID, (void *)lo, (void *)hi, 4); // the last argument is the number of OS heaps the arena can hold
     OS_SetArenaLo(ROOT_HEAP_ARENA_ID, lo);
 
     int top = OS_GetArenaHi(ROOT_HEAP_ARENA_ID);
-    int sz = top - ((lo + 0x1f) & ~0x1f);
+    int sz = top - ((lo + ROOT_HEAP_ALIGN_MASK) & ~ROOT_HEAP_ALIGN_MASK);
 
-    void *mem = OS_AllocFromArenaLo(ROOT_HEAP_ARENA_ID, sz, 0x20);
+    void *mem = OS_AllocFromArenaLo(ROOT_HEAP_ARENA_ID, sz, ROOT_HEAP_ALIGN);
     /* The failure return stays last. The ROM branches (`beq') to a tail block
        holding its own `mov r0,#0 / pop / bx'; an early `if (mem == 0) return 0;'
        is predicated in place instead (`moveq/popeq/bxeq'), four bytes short. */
@@ -182,7 +189,7 @@ void Heap_t::InitializeRootHeap()
 Heap_t::Heap_t(void* start, u32 size, Heap_t* root)
     : heapStart(start), heapSize(size), parentHeap(root), flags(0)
 {
-    flags = 0x4000;
+    flags = HEAP_FLAG_FAIL_FAST;
 }
 
 ExpHeap_t::ExpHeap_t(void *start, u32 size, Heap_t *root, NNSFndHeapHandle allocator_)
@@ -233,10 +240,10 @@ Heap_t* Heap_t::CreateRootHeap(void* mem, u32 size)
     ExpandingHeap* heap = (ExpandingHeap*)mem;
 
     heap->heapStart = heap + 1;
-    heap->allocator = NNS_FndCreateExpHeapEx(heap->heapStart, size - 0x18, 3);
+    heap->allocator = NNS_FndCreateExpHeapEx(heap->heapStart, size - HEAP_HEADER_SIZE, HEAP_FND_OPTIONS);
     if (heap->allocator != 0)
     {
-        heap->heapSize = size - 0x18;
+        heap->heapSize = size - HEAP_HEADER_SIZE;
         new (heap) ExpHeap_t(heap->heapStart, heap->heapSize, 0, heap->allocator);
         return heap;
     }
@@ -259,11 +266,11 @@ Heap_t* Heap_t::CreateExpandingHeap(u32 size, Heap_t* root, int align)
     if (root == 0)
         parent = Memory::defaultHeapPtr;
 
-    ExpandingHeap* heap = (ExpandingHeap*)parent->Allocate(size + 0x18, align);
+    ExpandingHeap* heap = (ExpandingHeap*)parent->Allocate(size + HEAP_HEADER_SIZE, align);
     if (heap != 0)
     {
         heap->heapStart = heap + 1;
-        heap->allocator = NNS_FndCreateExpHeapEx(heap->heapStart, size, 3);
+        heap->allocator = NNS_FndCreateExpHeapEx(heap->heapStart, size, HEAP_FND_OPTIONS);
         if (heap->allocator == 0)
         {
             parent->Deallocate(heap);
@@ -307,11 +314,11 @@ Heap_t* Heap_t::CreateSolidHeap(u32 size, Heap_t* root, int align)
     if (root == 0)
         parent = Memory::defaultHeapPtr;
 
-    SolidHeap* heap = (SolidHeap*)parent->Allocate(size + 0x18, align);
+    SolidHeap* heap = (SolidHeap*)parent->Allocate(size + HEAP_HEADER_SIZE, align);
     if (heap != 0)
     {
         heap->heapStart = heap + 1;
-        heap->allocator = NNS_FndCreateFrmHeapEx(heap->heapStart, size, 3);
+        heap->allocator = NNS_FndCreateFrmHeapEx(heap->heapStart, size, HEAP_FND_OPTIONS);
         if (heap->allocator == 0)
         {
             parent->Deallocate(heap);
@@ -415,7 +422,7 @@ void SolidHeap_t::VDestroy()
 void* Heap_t::Allocate(u32 size, int align)
 {
     void* block = VAllocate(size, align);
-    if (block == 0 && (flags & 0x4000))
+    if (block == 0 && (flags & HEAP_FLAG_FAIL_FAST))
         OS_Terminate();
     return block;
 }
@@ -570,7 +577,7 @@ u32 Heap_t::MaxAllocationUnitSize()
 
 u32 ExpHeap_t::VMaxAllocationUnitSize()
 {
-    return NNS_FndGetAllocatableSizeForExpHeapEx(allocator, 4);
+    return NNS_FndGetAllocatableSizeForExpHeapEx(allocator, HEAP_DEFAULT_ALIGN);
 }
 
 /* SolidHeap::VMaxAllocationUnitSize() -- Heap vtable slot 10.
@@ -578,7 +585,7 @@ u32 ExpHeap_t::VMaxAllocationUnitSize()
 
 u32 SolidHeap_t::VMaxAllocationUnitSize()
 {
-    return NNS_FndGetAllocatableSizeForFrmHeapEx(allocator, 4);
+    return NNS_FndGetAllocatableSizeForFrmHeapEx(allocator, HEAP_DEFAULT_ALIGN);
 }
 
 /* ExpandingHeap::VMaxAllocatableSize() -- Heap vtable slot 11.
@@ -590,7 +597,7 @@ u32 SolidHeap_t::VMaxAllocationUnitSize()
 
 u32 ExpHeap_t::VMaxAllocatableSize()
 {
-    return NNS_FndGetAllocatableSizeForExpHeapEx(allocator, 4);
+    return NNS_FndGetAllocatableSizeForExpHeapEx(allocator, HEAP_DEFAULT_ALIGN);
 }
 
 /* SolidHeap::VMaxAllocatableSize() -- Heap vtable slot 11.
@@ -598,7 +605,7 @@ u32 ExpHeap_t::VMaxAllocatableSize()
 
 u32 SolidHeap_t::VMaxAllocatableSize()
 {
-    return NNS_FndGetAllocatableSizeForFrmHeapEx(allocator, 4);
+    return NNS_FndGetAllocatableSizeForFrmHeapEx(allocator, HEAP_DEFAULT_ALIGN);
 }
 
 /* ExpandingHeap::VMemoryLeft() -- Heap vtable slot 12. The SUM of
@@ -624,7 +631,7 @@ u32 ExpHeap_t::VMemoryLeft()
 
 u32 SolidHeap_t::VMemoryLeft()
 {
-    return NNS_FndGetAllocatableSizeForFrmHeapEx(allocator, 4);
+    return NNS_FndGetAllocatableSizeForFrmHeapEx(allocator, HEAP_DEFAULT_ALIGN);
 }
 
 /* Heap::Reallocate(void*, u32) -- forwards to slot 8 and hands
@@ -787,7 +794,7 @@ void SolidHeap_t::VDeallocateAll()
 int Heap_t::Sizeof(void* ptr)
 {
     int size = VSizeof(ptr);
-    if (size == -1 && (flags & 0x4000))
+    if (size == -1 && (flags & HEAP_FLAG_FAIL_FAST))
         OS_Terminate();
     return size;
 }
@@ -911,7 +918,7 @@ u32 Heap_t::ResizeToFit()
     u32 shrunk = VResizeToFit();
     if (!shrunk)
     {
-        if (flags & 0x4000)
+        if (flags & HEAP_FLAG_FAIL_FAST)
         {
             Rescue();
             OS_Terminate();
@@ -955,7 +962,7 @@ u32 SolidHeap_t::VResizeToFit()
     if (!used)
         return 0;
 
-    u32 total = used + 0x18;
+    u32 total = used + HEAP_HEADER_SIZE;
     if (!parentHeap->Reallocate(this, total))
         return 0;
 
@@ -1019,7 +1026,7 @@ void* Heap_t::_Allocate(u32 size, int align)
    alignment of 4. */
 void* Heap_t::Allocate(u32 size)
 {
-    return Allocate(size, 4);
+    return Allocate(size, HEAP_DEFAULT_ALIGN);
 }
 
 /* Three-word tail-call veneer to Deallocate. */
@@ -1038,7 +1045,7 @@ int Heap_t::_Sizeof(void* ptr)
    here; callers do not get a say. */
 void Heap_t::InitializeGameHeap(u32 size, Heap_t* root)
 {
-    GAME_HEAP_PTR = CreateExpandingHeap(size, root, 4);
+    GAME_HEAP_PTR = CreateExpandingHeap(size, root, HEAP_DEFAULT_ALIGN);
 }
 
 /* Memory::Allocate / Deallocate.
@@ -1069,7 +1076,7 @@ void *Allocate(u32 size, int align)
 
 void *Allocate(u32 size)
 {
-    return Allocate(size, 4, 0);
+    return Allocate(size, HEAP_DEFAULT_ALIGN, 0);
 }
 
 void Deallocate(void *ptr)

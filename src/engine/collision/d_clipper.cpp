@@ -32,6 +32,10 @@
 #include "math/MtxStack.h"
 #include "math/CalcLib.h"
 
+#define DCLIPPER_SIDE_PLANE_MASK 3 /* the four side planes of the frustum are indexed 0-3 */
+#define DCLIPPER_NOT_VISIBLE     0x7FFFFFFF /* the depth returned when the sphere is outside */
+#define DCLIPPER_ASPECT_4_3      0x1555 /* 4/3 in 20.12 fixed point */
+
 /* Signed distance of (x, y, z) from a frustum side plane, each product rounded to fx32. */
 static inline int PlaneDistance(const VecFx32 &n, long long x, long long y, long long z) {
     return FX_MUL(z, n.z) + (FX_MUL(x, n.x) + FX_MUL(y, n.y));
@@ -55,7 +59,7 @@ int dClipper::ClipSphere(Vector3 &viewPos, fx32 radius, u8 *cachedPlane) {
 
         depth = -viewPos.z;
         if (depth >= this->mNearZ - radius && depth <= this->mFarZ + radius) {
-            firstPlane = *cachedPlane & 3;
+            firstPlane = *cachedPlane & DCLIPPER_SIDE_PLANE_MASK;
             x = viewPos.x;
             wideMargin = radius;
             firstPlaneDistance =
@@ -67,7 +71,7 @@ int dClipper::ClipSphere(Vector3 &viewPos, fx32 radius, u8 *cachedPlane) {
                shrinks it (0x46c), and testing planeDistance > wideMargin in the loop shrinks it to 0x45c */
             outside = wideMargin < firstPlaneDistance;
             if (outside == 0) {
-                planeIndex = (firstPlane + 1) & 3;
+                planeIndex = (firstPlane + 1) & DCLIPPER_SIDE_PLANE_MASK;
                 /* Re-read through an unsigned view: a plain `y = viewPos.y`
                    reorders the loop's register web (57 words). */
                 y = (int)*(unsigned int *)&viewPos.y;
@@ -78,19 +82,19 @@ int dClipper::ClipSphere(Vector3 &viewPos, fx32 radius, u8 *cachedPlane) {
                     planeDistance = (z * this->mPlaneNormals[planeIndex].z +
                                      (x * this->mPlaneNormals[planeIndex].x +
                                       y * this->mPlaneNormals[planeIndex].y) +
-                                     0x800) >>
-                                    12;
+                                     FX32_CONST(0.5)) >>
+                                    FX32_SHIFT;
                     insidePlane = planeDistance <= wideMargin ? one : zero;
                     if (insidePlane == 0)
                         break;
-                    planeIndex = (planeIndex + 1) & 3;
+                    planeIndex = (planeIndex + 1) & DCLIPPER_SIDE_PLANE_MASK;
                     if (planeIndex == firstPlane)
                         return depth;
                 }
                 *cachedPlane = planeIndex;
             }
         }
-        return 0x7FFFFFFF;
+        return DCLIPPER_NOT_VISIBLE;
     } else {
         // This path rounds each product separately; the cached path rounds the sum.
         int depth;
@@ -107,7 +111,7 @@ int dClipper::ClipSphere(Vector3 &viewPos, fx32 radius, u8 *cachedPlane) {
                 PlaneDistance(this->mPlaneNormals[3], x, y, z) <= radius)
                 return depth;
         }
-        return 0x7FFFFFFF;
+        return DCLIPPER_NOT_VISIBLE;
     }
 }
 
@@ -182,5 +186,5 @@ void dClipper_EmitDestructor(dClipper *p) {
  * the half-angle UpdateFrustumPlanes takes the tangent of), near plane 1.0 and
  * far plane 5000.0. */
 dClipper::dClipper() {
-    SetProjection(0x1555, DEG(19.995), FX32_ONE, FX32_CONST(5000));
+    SetProjection(DCLIPPER_ASPECT_4_3, DEG(19.995), FX32_ONE, FX32_CONST(5000));
 }

@@ -82,8 +82,8 @@ struct dScene_c : dBase_c {
 
 inline dScene_c::dScene_c()
 {
-    pauseFlags |= 1;
-    pauseFlags |= 4;
+    pauseFlags |= FBASE_PAUSE_CHILDREN;
+    pauseFlags |= FBASE_HIDE_CHILDREN;
 }
 
 /* Holds fBase_c, dBase_c and dScene_c to the layout the paragraph above

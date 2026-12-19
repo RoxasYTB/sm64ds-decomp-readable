@@ -60,6 +60,10 @@ extern Matrix4x3 gViewMtx;
 /* local extern: no header declares it; sizes the transforms buffer from the file */
 extern "C" int BMD_GetTransformBufferSize(void *file);
 #include "Dst.h"
+
+#define EXTMODEL_MATFLAG_FOG    0x8000     /* material flags are POLYGON_ATTR bits: bit 15 enables fog */
+#define EXTMODEL_MATFLAG_HIDDEN 0x80000000 /* the material is not drawn (MODEL_MATERIAL_HIDDEN) */
+#define EXTMODEL_POLYID_MASK    0xff
 /* defined below; dExtCommonModel_c and dExtShadowModel_c take their pooled
    components from it */
 ModelComponents *GetCommonModelComponents(BMD_File *file);
@@ -219,7 +223,7 @@ ModelComponents *GetCommonModelComponents(BMD_File *file) {
 
     e = (CommonModelData *)dExtSimpleModel_c::AddToCommonModelDataArr(*file);
     if (e->components == 0) {
-        e->components = (ModelComponents *)::operator new(0x14);
+        e->components = (ModelComponents *)::operator new(sizeof(ModelComponents));
         if (e->components == 0)
             return 0;
         e->buffer = ::operator new[](BMD_GetTransformBufferSize(file));
@@ -284,10 +288,10 @@ int dExtSimpleModel_c::DoSetFile(char *file_, int a, int b) {
     ((RuntimeModel *)&data)->BuildFromBmd((Desc *)file, (ElemA *)buffer);
     data.UpdateVertsUsingBones();
     if (a != 0)
-        SetMaterialFlags(0x8000);
+        SetMaterialFlags(EXTMODEL_MATFLAG_FOG);
     if (b < 0)
         return 1;
-    SetPolygonID(b & 0xff);
+    SetPolygonID(b & EXTMODEL_POLYID_MASK);
     return 1;
 }
 
@@ -344,14 +348,14 @@ void dExtSimpleModel_c::HideMaterial(int boneID, int listIdx) {
     BMD_File *file = data.modelFile;
     BMD_Material *mats = data.materials;
     u8 *ids = file->bones[boneID].materialIds;
-    mats[ids[listIdx]].flags |= 0x80000000;
+    mats[ids[listIdx]].flags |= EXTMODEL_MATFLAG_HIDDEN;
 }
 
 void dExtSimpleModel_c::ShowMaterial(int boneID, int listIdx) {
     BMD_File *file = data.modelFile;
     BMD_Material *mats = data.materials;
     u8 *ids = file->bones[boneID].materialIds;
-    mats[ids[listIdx]].flags &= 0x7fffffff;
+    mats[ids[listIdx]].flags &= ~EXTMODEL_MATFLAG_HIDDEN;
 }
 
 void dExtSimpleModel_c::SetDiffuseColor(int color) {
@@ -605,10 +609,10 @@ int dExtCommonModel_c::DoSetFile(char *file, int a, int b) {
         return 0;
     data->UpdateVertsUsingBones();
     if (a != 0)
-        SetMaterialFlags(0x8000);
+        SetMaterialFlags(EXTMODEL_MATFLAG_FOG);
     if (b < 0)
         return 1;
-    SetPolygonID(b & 0xff);
+    SetPolygonID(b & EXTMODEL_POLYID_MASK);
     return 1;
 }
 
@@ -682,7 +686,7 @@ int dExtShadowModel_c::DoSetFile(char *file, int a, int b) {
         BMD_Material *mat = data->materials;
         u32 i;
         for (i = 0; i < n; i++) {
-            mat->flags |= 0x8000;
+            mat->flags |= EXTMODEL_MATFLAG_FOG;
             mat++;
         }
     }

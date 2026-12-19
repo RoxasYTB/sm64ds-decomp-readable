@@ -40,6 +40,13 @@
 #include "nitro/hw/mmap_shared.h"
 #include "nitro/hw/mmap_tcm.h"
 
+#define BOOT_CARD_PAGE_SIZE       0x200 /* the page-read command fetches 512 bytes */
+#define BOOT_CARD_MASTERCNT_OFS   0x1a1 /* from HW_REG_BASE: the high byte of the card control halfword (REG_MCCNT0) */
+#define BOOT_CARD_CNT_OFS         0x1a4 /* the card ROM control word (REG_MCCNT1) */
+#define BOOT_CARD_CMD_OFS         0x1a8 /* the eight command bytes (REG_MCCMD) */
+#define BOOT_CARD_DATA_OFS        0x100010 /* the data FIFO (REG_MCD1) */
+#define BOOT_HDR_GAME_CTRL_OFS    0x60  /* the game ROM control word in the header copy */
+
 #define OSi_HW_DTCM SDK_AUTOLOAD_DTCM_START
 #define REG_IPCSYNC_ADDR (HW_REG_BASE + 0x180) /* REG_IPCSYNC, as an address for ldr = */
 
@@ -99,22 +106,22 @@ _wait_release:
  * (HW_ROM_HEADER_BUF + 0x60), with its block-size field set to one page.
  */
 void OSReadROMArea(u32 src, void *dst, int len) {
-    vu8 *const reg_CARD_MASTERCNT = (vu8 *)(HW_REG_BASE + 0x1a1);
-    vu8 *const reg_CARD_CMD = (vu8 *)(HW_REG_BASE + 0x1a8);
-    vu32 *const reg_CARD_CNT = (vu32 *)(HW_REG_BASE + 0x1a4);
-    vu32 *const reg_CARD_DATA = (vu32 *)(HW_REG_BASE + 0x100010);
-    vu32 *const hdr_GAME_BUF = (vu32 *)(HW_ROM_HEADER_BUF + 0x60);
+    vu8 *const reg_CARD_MASTERCNT = (vu8 *)(HW_REG_BASE + BOOT_CARD_MASTERCNT_OFS);
+    vu8 *const reg_CARD_CMD = (vu8 *)(HW_REG_BASE + BOOT_CARD_CMD_OFS);
+    vu32 *const reg_CARD_CNT = (vu32 *)(HW_REG_BASE + BOOT_CARD_CNT_OFS);
+    vu32 *const reg_CARD_DATA = (vu32 *)(HW_REG_BASE + BOOT_CARD_DATA_OFS);
+    vu32 *const hdr_GAME_BUF = (vu32 *)(HW_ROM_HEADER_BUF + BOOT_HDR_GAME_CTRL_OFS);
 
     enum {
         CARD_MASTER_SELECT_ROM = 0x00,
-        CARD_MASTER_ENABLE = 0x80,
-        CARD_CMD_READ_PAGE = 0xb7,
-        CARD_CTRL_CMD_MASK = 0x07000000,
-        CARD_CTRL_CMD_PAGE = 0x01000000,
+        CARD_MASTER_ENABLE = 0x80, // enable bit of the master control byte
+        CARD_CMD_READ_PAGE = 0xb7, // the ROM page-read command byte
+        CARD_CTRL_CMD_MASK = 0x07000000, // the command field of the control word
+        CARD_CTRL_CMD_PAGE = 0x01000000, // the page-read command, written into that field
         CARD_CTRL_READ = 0x00000000,
-        CARD_CTRL_RESET_HI = 0x20000000,
-        CARD_CTRL_START = 0x80000000,
-        CARD_CTRL_READY = 0x00800000,
+        CARD_CTRL_RESET_HI = 0x20000000, // bit 29 of the control word
+        CARD_CTRL_START = 0x80000000, // bit 31: start the transfer, clear when done
+        CARD_CTRL_READY = 0x00800000, // bit 23: a data word is ready
         CARD_ENUM_END
     };
 
@@ -122,21 +129,21 @@ void OSReadROMArea(u32 src, void *dst, int len) {
         (u32)((*hdr_GAME_BUF & ~CARD_CTRL_CMD_MASK) |
               (CARD_CTRL_CMD_PAGE | CARD_CTRL_READ | CARD_CTRL_START | CARD_CTRL_RESET_HI));
 
-    int pos = -(int)(src & (0x200 - 1));
+    int pos = -(int)(src & (BOOT_CARD_PAGE_SIZE - 1));
 
     while ((*reg_CARD_CNT & CARD_CTRL_START) != 0) {
     }
     *reg_CARD_MASTERCNT = (u32)(CARD_MASTER_SELECT_ROM | CARD_MASTER_ENABLE);
 
-    for (src = (u32)(src + pos); pos < len; src += 0x200) {
+    for (src = (u32)(src + pos); pos < len; src += BOOT_CARD_PAGE_SIZE) {
         reg_CARD_CMD[0] = (u8)(CARD_CMD_READ_PAGE);
         reg_CARD_CMD[1] = (u8)(src >> 24);
         reg_CARD_CMD[2] = (u8)(src >> 16);
         reg_CARD_CMD[3] = (u8)(src >> 8);
-        reg_CARD_CMD[4] = (u8)(src >> 0);
-        reg_CARD_CMD[5] = (u8)(0);
-        reg_CARD_CMD[6] = (u8)(0);
-        reg_CARD_CMD[7] = (u8)(0);
+        reg_CARD_CMD[4] = (u8)(src >> 0); // the address bytes of the command: byte 4 is the low byte
+        reg_CARD_CMD[5] = (u8)(0); // the command bytes after the address are zero
+        reg_CARD_CMD[6] = (u8)(0); // zero
+        reg_CARD_CMD[7] = (u8)(0); // zero
 
         *reg_CARD_CNT = ctrl_start;
         for (;;) {

@@ -80,6 +80,8 @@ extern fBase_c::ProcessFunction gCreateProcessFunction, gExecuteProcessFunction,
 
 #include "fManager_c.h"
 
+#define LIFECYCLE_CONTINUE 2 /* the state an entry returns when the next entry may run */
+
 ProcessTree::Thing fManager_c::m_connectManage(gConnectProcessFunction);
 ProcessList fManager_c::m_createManage(gCreateProcessFunction);
 ProcessList fManager_c::m_executeManage(gExecuteProcessFunction);
@@ -171,13 +173,13 @@ int LifecycleSequence::RunEntries(int flag) {
     void **arr = this->arr;
     s16 i;
 
-    if (arr == 0 || this->state == 2)
-        return 2;
+    if (arr == 0 || this->state == LIFECYCLE_CONTINUE)
+        return LIFECYCLE_CONTINUE;
 
     i = this->idx;
     while (this->arr[this->idx] != 0) {
         this->state = this->v08(arr[i]);
-        if (this->state != 2)
+        if (this->state != LIFECYCLE_CONTINUE)
             break;
         this->idx++;
         this->f12 = 0;

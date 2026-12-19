@@ -111,6 +111,10 @@ void SetSoundMode(int mode);
 int RunCameraCommand(dCamera_c *camera, u8 *command, int first, int last);
 #include "Message.h"
 #include "GameMode.h"
+#include "Sublevel.h"
+
+#define KS_CMD_BYTE_8      8 /* KS_LOAD_LEVEL: the byte after KS_CMD_ENTRANCE, passed as the third LoadLevelNoReturn value */
+#define KS_CASTLE_FALL_FLAGS1_CLEAR 0x204 /* flags1 bits cleared when the castle-fall cutscene starts */
 void RestoreSoundPlayerLimits();
 void CollectStarInLevel(s8 levelID, s32 starID);
 void DisableSoundPlayersForCredits();
@@ -4557,7 +4561,7 @@ dActor_c *KuppaScript::SpawnScriptPlayer(u32 character) {
     dActor_c *player;
     if (gKuppaScriptPlayerIDs[character] != 0)
         return 0;
-    flags = 0x11;
+    flags = 0x11; // the spawn parameter flags (bits 8 and up); 0 during the castle-fall cutscene
     if (IsCastleFallCutsceneRunning()) {
         if (SaveData::IsCharacterUnlocked(character) == 0)
             return 0;
@@ -4690,7 +4694,7 @@ void KuppaScript::Process() {
                     gMsgScriptCloseRequest = 1;
                 }
             } else if (command == KS_LOAD_LEVEL) {
-                LoadLevelNoReturn((s8)s[KS_CMD_ARG], s[KS_CMD_ENTRANCE], (s8)s[8], 0);
+                LoadLevelNoReturn((s8)s[KS_CMD_ARG], s[KS_CMD_ENTRANCE], (s8)s[KS_CMD_BYTE_8], 0);
                 gSavedKuppaScript = (u8 *)ReadUnalignedInt(s + KS_CMD_NEXT_SCRIPT);
                 if (!IsCastleFallCutsceneRunning())
                     Sound::StopLoadedMusic_Layer1(MUSIC_FADE_FRAMES);
@@ -4801,9 +4805,9 @@ int KuppaScript::ContinueIfNecessary() {
     if (saved == sCutsceneEndingMarioFall) {
         gGameMode = GAME_MODE_CASTLE_FALL;
         Sound::LoadInitialGroup(KS_SOUND_GROUP_CASTLE_FALL);
-        gSaveBlock.file.flags1 &= ~0x204;
-        CollectStarInLevel(7, 1);
-        CollectStarInLevel(8, 1);
+        gSaveBlock.file.flags1 &= ~KS_CASTLE_FALL_FLAGS1_CLEAR;
+        CollectStarInLevel(SUBLEVEL_BATTAN_KING_MAP, 1);
+        CollectStarInLevel(SUBLEVEL_KAIZOKU_IRIE, 1);
     } else if (saved == sCutsceneCreditsBoB) {
         DisableSoundPlayersForCredits();
     }

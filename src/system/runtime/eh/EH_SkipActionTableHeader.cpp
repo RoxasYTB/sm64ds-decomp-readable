@@ -1,3 +1,5 @@
+#define EH_TABLE_HEADER_SKIP   2    /* the flag byte and the byte after it */
+#define EH_TABLE_FLAG_VARINT_2 0x40 /* a second varint follows the first */
 unsigned char *ReadUnsignedVarInt(unsigned char *p, int *out);
 
 /* EH runtime: skip the header of an exception action table and return the
@@ -7,9 +9,9 @@ unsigned char *ReadUnsignedVarInt(unsigned char *p, int *out);
 unsigned char *EH_SkipActionTableHeader(unsigned char *p) {
     int skipped;
     unsigned char flags = *p;
-    p += 2;
+    p += EH_TABLE_HEADER_SKIP;
     p = ReadUnsignedVarInt(p, &skipped);
-    if (flags & 0x40) {
+    if (flags & EH_TABLE_FLAG_VARINT_2) {
         p = ReadUnsignedVarInt(p, &skipped);
     }
     return p;

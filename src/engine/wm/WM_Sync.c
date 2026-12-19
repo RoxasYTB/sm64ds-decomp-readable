@@ -11,6 +11,10 @@
 #include "nitro/wm/wm_api.h"
 #include "private/wm_views.h"
 
+#define WM_CDATA_SIZE     2 /* sizeof WMMpRecvData::cdata[1] */
+#define WM_MP_ENTRY_EXTRA 2 /* bytes added to each child block in the size formula */
+#define WM_RECV_DATA_SIZE sizeof(((WMMpRecvBuf *)0)->data) /* the data[2] of WMMpRecvBuf */
+
 
 #define WM_BUF_ALIGN          0x20 /* WM's MP buffers are 32-byte aligned */
 
@@ -91,7 +95,7 @@ int WM_GetMPSendBufferSize(void) {
     int maxSendSize;
     WMArm9Buf *p = WM_GetSystemWork();
 
-    result = WM_CheckStateEx(2, WM_STATE_PARENT, WM_STATE_CHILD);
+    result = WM_CheckStateEx(2, WM_STATE_PARENT, WM_STATE_CHILD); // two states follow
     if (result != WM_ERRCODE_SUCCESS)
         return 0;
 
@@ -115,7 +119,7 @@ int WM_GetMPReceiveBufferSize(void) {
     int maxEntry;
     WMArm9Buf *p = WM_GetSystemWork();
 
-    result = WM_CheckStateEx(2, WM_STATE_PARENT, WM_STATE_CHILD);
+    result = WM_CheckStateEx(2, WM_STATE_PARENT, WM_STATE_CHILD); // two states follow
     if (result != WM_ERRCODE_SUCCESS)
         return 0;
 
@@ -132,11 +136,11 @@ int WM_GetMPReceiveBufferSize(void) {
         DC_InvalidateRange(&(p->status->pparam.maxEntry), sizeof(u16));
         maxEntry = p->status->pparam.maxEntry;
         return (int)((sizeof(WMMpRecvHeader) - sizeof(WMMpRecvData) +
-                      ((sizeof(WMMpRecvData) + maxReceiveSize - 2 + 2) * maxEntry) + 0x1f) &
-                     ~0x1f) *
+                      ((sizeof(WMMpRecvData) + maxReceiveSize - WM_CDATA_SIZE + WM_MP_ENTRY_EXTRA) * maxEntry) + WM_BUF_ALIGN - 1) &
+                     ~(WM_BUF_ALIGN - 1)) *
                2;
     } else {
-        return (int)((sizeof(WMMpRecvBuf) + maxReceiveSize - 4 + 0x1f) & ~0x1f) * 2;
+        return (int)((sizeof(WMMpRecvBuf) + maxReceiveSize - WM_RECV_DATA_SIZE + WM_BUF_ALIGN - 1) & ~(WM_BUF_ALIGN - 1)) * 2;
     }
 }
 

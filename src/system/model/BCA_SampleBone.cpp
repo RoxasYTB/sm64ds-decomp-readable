@@ -2,6 +2,10 @@
 #include "types.h"
 #include "msl/stdlib.h"
 
+#define BCA_ANGLE_RANGE 0x1000 /* a 12-bit angle track value wraps at this */
+#define BCA_ANGLE_MASK  0xfff
+#define BCA_SCALE_ONE   0x1000 /* a scale of 1.0 in 20.12 fixed point (the default) */
+
 typedef struct {
     unsigned char b[3];
 } B3;
@@ -125,12 +129,12 @@ unsigned short BCA_InterpolateAngle(int a0, int a1, int shift, int a3, short *tb
     if (sfrac == 0)
         return lo;
 
-    if (abs(lo - hi) >= 0x800) {
+    if (abs(lo - hi) >= BCA_ANGLE_RANGE / 2) {
         if (lo > hi)
-            hi = (short)(hi + 0x1000);
+            hi = (short)(hi + BCA_ANGLE_RANGE);
         else
-            lo = (short)(lo + 0x1000);
-        return (unsigned short)((unsigned short)((hi * sfrac + lo * srange) >> shift) & 0xfff);
+            lo = (short)(lo + BCA_ANGLE_RANGE);
+        return (unsigned short)((unsigned short)((hi * sfrac + lo * srange) >> shift) & BCA_ANGLE_MASK);
     }
     return (unsigned short)((lo * srange + hi * sfrac) >> shift);
 }
@@ -147,9 +151,9 @@ void BCA_SampleBone(Ctx *ctx, Src *s, int a2, Dst *d) {
     d->f18 |= s->b9;
 
     if (d->f18 == 0) {
-        d->fC = 0x1000;
-        d->f10 = 0x1000;
-        d->f14 = 0x1000;
+        d->fC = BCA_SCALE_ONE;
+        d->f10 = BCA_SCALE_ONE;
+        d->f14 = BCA_SCALE_ONE;
     } else {
         d->fC = BCA_InterpolateTrack(v, a2, s->b0, s->b1, ctx->p8 + s->h2);
         d->f10 = BCA_InterpolateTrack(v, a2, s->b4, s->b5, ctx->p8 + s->h6);

@@ -7,6 +7,10 @@
 #include "nitro/wm/wm_api.h"
 #include "private/wm_views.h"
 
+#define WM_APIID_SET_MP_PARENT_FLAG 0x23 /* see WMi_SetMPParentFlag */
+#define WM_MP_PARENT_OVERHEAD 4 /* bytes counted against maxSendSize on top of the data, for a parent */
+#define WM_MP_CHILD_OVERHEAD  2 /* ...and for a child */
+
 
 #define WM_BUF_ALIGN          0x20 /* WM's MP buffers are 32-byte aligned */
 #define WM_RECV_BUF_ALIGN     0x40 /* ...and the receive buffer's size a multiple of 64 */
@@ -27,7 +31,7 @@ WMErrCode WM_StartMPEx(WMCallbackFunc callback, u16 *recvBuf, u16 recvBufSize, u
     WMErrCode result;
 
     p = WM_GetSystemWork();
-    result = WM_CheckStateEx(2, WM_STATE_PARENT, WM_STATE_CHILD);
+    result = WM_CheckStateEx(2, WM_STATE_PARENT, WM_STATE_CHILD); // two states follow
     if (result != WM_ERRCODE_SUCCESS)
         return result;
     DC_InvalidateRange(&p->status->mp_flag, sizeof(u32));
@@ -43,7 +47,7 @@ WMErrCode WM_StartMPEx(WMCallbackFunc callback, u16 *recvBuf, u16 recvBufSize, u
         return WM_ERRCODE_INVALID_PARAM;
     WM_SetCallbackTable(WM_APIID_START_MP, callback);
     result =
-        WM_SendCommand(WM_APIID_START_MP, 10, (u32)recvBuf, (u32)recvBufSize / 2, (u32)sendBuf,
+        WM_SendCommand(WM_APIID_START_MP, 10, (u32)recvBuf, (u32)recvBufSize / 2, (u32)sendBuf, // 10 arguments follow
                        (u32)sendBufSize, (u32)mpFreq, (u32)defaultRetryCount, (u32)minPollBmpMode,
                        (u32)singlePacketMode, (u32)fixFreqMode, (u32)ignoreFatalError);
     if (result == WM_ERRCODE_SUCCESS)
@@ -61,8 +65,8 @@ WMErrCode WMi_SetMPParentFlag(WMCallbackFunc callback, u32 param) {
     result = WM_CheckStateEx(1, WM_STATE_MP_PARENT);
     if (result != WM_ERRCODE_SUCCESS)
         return result;
-    WM_SetCallbackTable(0x23, callback);
-    result = WM_SendCommand(0x23, 1, param);
+    WM_SetCallbackTable(WM_APIID_SET_MP_PARENT_FLAG, callback);
+    result = WM_SendCommand(WM_APIID_SET_MP_PARENT_FLAG, 1, param);
     if (result == WM_ERRCODE_SUCCESS)
         result = WM_ERRCODE_OPERATING;
     return result;
@@ -82,7 +86,7 @@ WMErrCode WM_SetMPDataToPortEx(WMCallbackFunc callback, void *arg, const u16 *se
 
     childBitmap = 0x0001;
     p = WM_GetSystemWork();
-    result = WM_CheckStateEx(2, WM_STATE_MP_PARENT, WM_STATE_MP_CHILD);
+    result = WM_CheckStateEx(2, WM_STATE_MP_PARENT, WM_STATE_MP_CHILD); // two states follow
     if (result != WM_ERRCODE_SUCCESS)
         return result;
 
@@ -100,13 +104,13 @@ WMErrCode WM_SetMPDataToPortEx(WMCallbackFunc callback, void *arg, const u16 *se
         return WM_ERRCODE_INVALID_PARAM;
     if (childBitmap == 0)
         return WM_ERRCODE_NO_CHILD;
-    if (sendDataSize + (isParent ? 4 : 2) > maxSendSize)
+    if (sendDataSize + (isParent ? WM_MP_PARENT_OVERHEAD : WM_MP_CHILD_OVERHEAD) > maxSendSize)
         return WM_ERRCODE_INVALID_PARAM;
     if (sendDataSize == 0)
         return WM_ERRCODE_INVALID_PARAM;
 
     DC_StoreRange((void *)sendData, sendDataSize);
-    result = WM_SendCommand(WM_APIID_SET_MP_DATA, 7, (u32)sendData, (u32)sendDataSize,
+    result = WM_SendCommand(WM_APIID_SET_MP_DATA, 7, (u32)sendData, (u32)sendDataSize, // 7 arguments follow
                             (u32)destBitmap, (u32)port, (u32)prio, (u32)callback, (u32)arg);
     if (result != WM_ERRCODE_SUCCESS)
         return result;

@@ -43,6 +43,12 @@
 #include "private/mb_common.h"
 #include "nitro/wm/wm_api.h"
 
+#define MB_SEQ_MASK        0xff /* the player count wraps at 8 bits */
+#define MB_BEACON_NOP      6    /* beacon send state that does nothing */
+#define MB_DATA_ATTR_VOLATILE 2 /* dataAttr value: the beacon carries volatile data */
+#define MB_CHILD_FLAG(i)   (2 << (i)) /* playerFlag bit of child i: bit 0 is the parent */
+#define MB_MEMBER_HI_NIBBLE 0xf0
+
 
 #define MB_GAME_INFO_SIZE        0x4b8 /* sizeof(MBGameInfo): icon, fixed part and member list */
 #define MB_ICON_CHAR_SIZE        0x200 /* the icon's character data */
@@ -211,8 +217,8 @@ void MB_UpdateGameInfoMember(char *self, void *src, unsigned int flags, int s) {
     cnt = 1;
     MI_CpuCopy16(src, gameInfo->volat.member, MB_MAX_CHILDREN * sizeof(MBUserInfo));
     for (i = 0; i < MB_MAX_CHILDREN; i++) {
-        if (flags & (2 << i))
-            cnt = (cnt + 1) & 0xff;
+        if (flags & MB_CHILD_FLAG(i))
+            cnt = (cnt + 1) & MB_SEQ_MASK;
     }
     gameInfo->volat.nowPlayerNum = (unsigned char)cnt;
     gameInfo->volat.nowPlayerFlag = (short)(flags | 1);
@@ -300,7 +306,7 @@ void MB_SendGameInfoBeacon(void) {
         case MB_BEACON_SEND_VOLAT:
             MBi_SendVolatBeacon();
             return;
-        case 6:
+        case MB_BEACON_NOP:
             break;
         }
     }
@@ -351,7 +357,7 @@ int MBi_ReadyBeaconSendStatus(void) {
  * (MBi_SendFixedBeacon). Then go to state 3. */
 void MBi_InitSendFixedBeacon(void) {
     MBGameInfo *p;
-    if (mbss.state != 2)
+    if (mbss.state != MB_BEACON_INIT_FIXED)
         return;
     p = mbss.nowGameInfop;
     if (p->dataAttr == 0) {
@@ -446,7 +452,7 @@ void MBi_SendVolatBeacon(void) {
     }
 
     ptr = mbss.nowGameInfop;
-    bsendBuf.dataAttr = 2;
+    bsendBuf.dataAttr = MB_DATA_ATTR_VOLATILE;
     bsendBuf.seqNoFixed = ptr->seqNoFixed;
     bsendBuf.seqNoVolat = mbss.seqNoVolat;
     bsendBuf.ggid = ptr->ggid;
@@ -466,11 +472,11 @@ void MBi_SendVolatBeacon(void) {
     count = 0;
     dst = bsendBuf.data.volat.member[0];
     for (i = 0; i < MB_MAX_CHILDREN; i++) {
-        if (mask & (2 << i)) {
+        if (mask & MB_CHILD_FLAG(i)) {
             MI_CpuCopy16(&mbss.nowGameInfop->volat.member[i], dst, sizeof(MBUserInfo));
             count++;
             dst += sizeof(MBUserInfo);
-            mbss.nowGameInfop->volat.broadcastedPlayerFlag |= 2 << i;
+            mbss.nowGameInfop->volat.broadcastedPlayerFlag |= MB_CHILD_FLAG(i);
             if (count == MB_VOLAT_MEMBERS_PER_BEACON) {
                 break;
             }
@@ -478,7 +484,7 @@ void MBi_SendVolatBeacon(void) {
     }
 
     if (count < MB_VOLAT_MEMBERS_PER_BEACON) {
-        bsendBuf.data.volat.member[count][0] &= ~0xf0;
+        bsendBuf.data.volat.member[count][0] &= ~MB_MEMBER_HI_NIBBLE; // clears the high nibble of the first byte of the first unused entry
     }
 
     bsendBuf.data.volat.sum = 0;

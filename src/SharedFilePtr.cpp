@@ -42,6 +42,11 @@ void Deallocate(void *ptr);
 #include "nitro/os/system.h"
 #include "nitro/fs/file.h"
 
+#define FILE_ALLOC_ALIGN  0x20 /* alignment of the file buffers */
+#define LZ77_TAG_SIZE     4    /* the tag precedes the LZ header */
+#define LZ77_MIN_FILE     8    /* the tag and the LZ header: a smaller file has no payload */
+#define SHARED_REF_MAX    255  /* numRefs is a byte */
+
 extern "C" {
 /* The last file ID any handle touched: every entry point stores it first,
    so a crash mid-load names the file. */
@@ -86,7 +91,7 @@ void *SharedFilePtr::Load() {
         unsigned int size;
         void *mem;
         if (IsLZ77Tagged(p)) {
-            unsigned char *q = p + 4;
+            unsigned char *q = p + LZ77_TAG_SIZE;
             size = GetLZDecompressedSize(q);
             mem = Memory::Allocate(size);
             DecompressLZ16(q, mem);
@@ -95,7 +100,7 @@ void *SharedFilePtr::Load() {
             OpenGameFile(&obj, fileID);
             size = FS_GetLength(&obj);
             FS_CloseFile(&obj);
-            mem = Memory::Allocate(size, 0x20);
+            mem = Memory::Allocate(size, FILE_ALLOC_ALIGN);
             MI_CpuCopy8(p, mem, size);
         }
         UnloadAutoMountedArchive();
@@ -112,9 +117,9 @@ void *SharedFilePtr::Load() {
 
     OpenGameFile(&obj2, fileID);
     fsize = FS_GetLength(&obj2);
-    if (fsize <= 8)
+    if (fsize <= LZ77_MIN_FILE)
         OS_Terminate();
-    raw = (unsigned char *)Memory::Allocate(fsize, 0x20);
+    raw = (unsigned char *)Memory::Allocate(fsize, FILE_ALLOC_ALIGN);
     DC_FlushRange(raw, fsize);
     int r = myFS_ReadFile(&obj2, raw, fsize);
     if (r != fsize)
@@ -123,9 +128,9 @@ void *SharedFilePtr::Load() {
     UnloadAutoMountedArchive();
     if (IsLZ77Tagged(raw) != 0) {
         unsigned int t;
-        cp = raw + 4;
+        cp = raw + LZ77_TAG_SIZE;
         t = GetLZDecompressedSize(cp);
-        csize = fsize - 4;
+        csize = fsize - LZ77_TAG_SIZE;
         fsize = t;
         void *compressed = Memory::Allocate(csize);
         MI_CpuCopy8(cp, compressed, csize);
@@ -156,7 +161,7 @@ void *SharedFilePtr::LoadFile() {
             return 0;
     }
 
-    if (numRefs >= 255) {
+    if (numRefs >= SHARED_REF_MAX) {
         return 0;
     }
 

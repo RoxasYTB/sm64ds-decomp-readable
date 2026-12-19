@@ -37,6 +37,10 @@
 #include "private/wm_views.h"
 #include "nitro/wm/wm_api.h"
 
+#define MB_AID_LIMIT      16 /* aids 1 to 15 are children; this and above are rejected */
+#define MB_MSG_LEN_NONE   0xffff /* the length value that stands for "no data" in a received message and in the dummy message */
+#define MB_CHILD_REQ_HEADER_SIZE 2 /* bytes of MBi_GetParentMaxSize() the piece buffer size does not count */
+
 typedef int BOOL;
 #define TRUE 1
 #define FALSE 0
@@ -197,7 +201,7 @@ void MBi_CommParentCallback(u16 type, void *arg) {
         if (sparg->aid == 0)
             break;
 
-        if (sparg->aid >= 16) {
+        if (sparg->aid >= MB_AID_LIMIT) {
             break;
         }
 
@@ -209,7 +213,7 @@ void MBi_CommParentCallback(u16 type, void *arg) {
         if (sparg->aid == 0)
             break;
 
-        if (sparg->aid >= 16) {
+        if (sparg->aid >= MB_AID_LIMIT) {
             break;
         }
 
@@ -219,7 +223,7 @@ void MBi_CommParentCallback(u16 type, void *arg) {
 
         /* MBi_ClearParentPieceBuffer */
         MI_CpuClear8(pPwork->req_data_buf.data_buf[sparg->aid - 1],
-                     (MBi_GetParentMaxSize() - 2) * (MB_COMM_REQ_DATA_SIZE + 1) / (MBi_GetParentMaxSize() - 2));
+                     (MBi_GetParentMaxSize() - MB_CHILD_REQ_HEADER_SIZE) * (MB_COMM_REQ_DATA_SIZE + 1) / (MBi_GetParentMaxSize() - MB_CHILD_REQ_HEADER_SIZE));
         pPwork->req_data_buf.data_bmp[sparg->aid - 1] = 0;
 
         if (pPwork->fileid_of_child[sparg->aid - 1] != -1) {
@@ -477,7 +481,7 @@ static void MBi_CommParentRecvData(void *arg) {
         datap = WM_ReadMPData(mpHeader, i);
 
         if (datap != NULL) {
-            if (datap->length == 0xffff) {
+            if (datap->length == MB_MSG_LEN_NONE) {
             } else if (datap->length != 0) {
                 MBi_CommParentRecvDataPerChild(datap, i);
             }
@@ -656,7 +660,7 @@ static int MBi_CommParentSendData(void) {
     }
 
     if (MB_SENDFUNC_STATE_ERR == errcode) {
-        errcode = MBi_CommParentSendMsg(MB_COMM_TYPE_DUMMY, 0xffff);
+        errcode = MBi_CommParentSendMsg(MB_COMM_TYPE_DUMMY, MB_MSG_LEN_NONE);
     }
 
     return errcode;

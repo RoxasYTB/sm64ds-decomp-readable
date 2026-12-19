@@ -2,6 +2,8 @@
 #include "private/controller_input.h"
 #include "nitro/pad/pad_keys.h"
 
+#define PAD_PLAYERS 4 /* gPadData has one record per player */
+
 #define PAD_KEYS_LEFT_RIGHT (PAD_KEY_RIGHT | PAD_KEY_LEFT)
 #define PAD_KEYS_UP_DOWN    (PAD_KEY_UP | PAD_KEY_DOWN)
 #define PAD_SOFT_RESET_COMBO (PAD_BUTTON_L | PAD_BUTTON_R | PAD_BUTTON_START | PAD_BUTTON_SELECT)
@@ -17,7 +19,7 @@ void UpdatePadData(void) {
     PadData *p = gPadData;
     int i;
     gSoftResetComboPressed = 0;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < PAD_PLAYERS; i++) {
         u16 keys = Link_GetPlayerKeys(i);
         u16 old;
         int changed;

@@ -4,6 +4,8 @@
 #include "nitro/fx/fx_cp.h"
 #include "math/CalcLib.h"
 
+#define QUAT_DIV_MIN 4 /* |r4| must exceed this raw value before it is divided by */
+
 extern "C" {
 
 typedef struct {
@@ -33,7 +35,7 @@ void Quaternion_FromVector3(Quat *out, Vector3 *a, Vector3 *b) {
         vb.y = vcross.y;
         vb.z = vcross.z;
         absr4 = (r4 < 0) ? -r4 : r4;
-        if (absr4 > 4) {
+        if (absr4 > QUAT_DIV_MIN) {
             q = FX_Div(FX32_ONE, r4);
             out->x = FX_MUL(vb.x, q);
             out->y = FX_MUL(vb.y, q);

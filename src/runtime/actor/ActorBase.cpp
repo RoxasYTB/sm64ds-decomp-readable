@@ -32,6 +32,14 @@
 #include "Memory.h"
 #include "msl/string.h"
 
+#define BASE_HEAP_ALIGN          0x20 /* the third argument of InitializeSolidHeapAsDefault; also the rounding of the heap size */
+#define BASE_HEAP_ALIGN_MASK     (BASE_HEAP_ALIGN - 1)
+#define BASE_HEAP_ODD_ALIGN_BIT  0x10 /* heapStart bit 4: the start sits 16 bytes off a 32-byte boundary, so a probe block is allocated first */
+#define BASE_HEAP_PROBE_SIZE     0x10 /* the probe allocation made after OnHeapCreated, to check there is room left */
+#define BASE_HEAP_PROBE_ALIGN    4
+#define BASE_HEAP_UNIT_MASK      15   /* the largest allocation is rounded to 16 bytes */
+#define BASE_HEAP_HEADER_SIZE    0x30 /* added to the rounded size to get the heap the actor needs */
+
 struct fBaseActorInfo {
     fBase_c *(*classInit)();
     u16 behaviorPriority;
@@ -510,17 +518,17 @@ int fBase_c::Virtual34(u32 a, u32 b)
         return 1;
 
     if (a != 0) {
-        h = Heap::InitializeSolidHeapAsDefault(a, (Heap *)b, 0x20);
+        h = Heap::InitializeSolidHeapAsDefault(a, (Heap *)b, BASE_HEAP_ALIGN);
         if (h != 0) {
-            u32 flagA = (u32)((Heap *)h)->heapStart & 0x10;
+            u32 flagA = (u32)((Heap *)h)->heapStart & BASE_HEAP_ODD_ALIGN_BIT;
             if (flagA != 0)
-                Memory::Allocate(0x10, 4, 0);
+                Memory::Allocate(BASE_HEAP_PROBE_SIZE, BASE_HEAP_PROBE_ALIGN, 0);
             int res = OnHeapCreated();
             u32 okA;
             if (flagA != 0) {
                 okA = res;
             } else {
-                void *allocRes = Memory::Allocate(0x10, 4, 0);
+                void *allocRes = Memory::Allocate(BASE_HEAP_PROBE_SIZE, BASE_HEAP_PROBE_ALIGN, 0);
                 okA = (allocRes != 0) ? res : 0;
             }
             Heap::RestoreFromTemporary();
@@ -530,7 +538,7 @@ int fBase_c::Virtual34(u32 a, u32 b)
             } else {
                 u32 topA = ((Heap *)h)->heapSize;
                 avail = topA - ((Heap *)h)->MaxAllocationUnitSize();
-                avail = (avail + 0x1f) & ~0x1f;
+                avail = (avail + BASE_HEAP_ALIGN_MASK) & ~BASE_HEAP_ALIGN_MASK;
                 if (a == avail) {
                     ((Heap *)h)->ResizeToFit();
                     heap = h;
@@ -541,13 +549,13 @@ int fBase_c::Virtual34(u32 a, u32 b)
     }
 
     if (h == 0) {
-        h = Heap::InitializeSolidHeapAsDefault((u32)-1, (Heap *)b, 0x20);
-        u32 flagB = (u32)((Heap *)h)->heapStart & 0x10;
+        h = Heap::InitializeSolidHeapAsDefault((u32)-1, (Heap *)b, BASE_HEAP_ALIGN);
+        u32 flagB = (u32)((Heap *)h)->heapStart & BASE_HEAP_ODD_ALIGN_BIT;
         if (flagB != 0)
-            Memory::Allocate(0x10, 4, 0);
+            Memory::Allocate(BASE_HEAP_PROBE_SIZE, BASE_HEAP_PROBE_ALIGN, 0);
         a = OnHeapCreated();
         if (flagB == 0) {
-            void *allocRes2 = Memory::Allocate(0x10, 4, 0);
+            void *allocRes2 = Memory::Allocate(BASE_HEAP_PROBE_SIZE, BASE_HEAP_PROBE_ALIGN, 0);
             if (allocRes2 == 0)
                 a = 0;
         }
@@ -559,16 +567,16 @@ int fBase_c::Virtual34(u32 a, u32 b)
         }
         u32 topB = ((Heap *)h)->heapSize;
         avail = topB - ((Heap *)h)->MaxAllocationUnitSize();
-        avail = (avail + 0x1f) & ~0x1f;
+        avail = (avail + BASE_HEAP_ALIGN_MASK) & ~BASE_HEAP_ALIGN_MASK;
     }
 
     if (h != 0) {
         u32 topH = ((Heap *)h)->heapSize;
         void *h2 = 0;
         u32 availInH = topH - ((Heap *)h)->MaxAllocationUnitSize();
-        u32 needed = ((availInH + 15) & ~15) + 0x30;
+        u32 needed = ((availInH + BASE_HEAP_UNIT_MASK) & ~BASE_HEAP_UNIT_MASK) + BASE_HEAP_HEADER_SIZE;
         if (needed < ((Heap *)b)->MaxAllocationUnitSize()) {
-            h2 = Heap::InitializeSolidHeapAsDefault(avail, (Heap *)b, 0x20);
+            h2 = Heap::InitializeSolidHeapAsDefault(avail, (Heap *)b, BASE_HEAP_ALIGN);
         }
         if (h2 != 0) {
             if ((u32)h2 < (u32)h) {
@@ -613,15 +621,15 @@ int fBase_c::Virtual38(u32 a, u32 b)
     if (heap != 0)
         return 1;
     if (a != 0) {
-        void *h = Heap::InitializeSolidHeapAsDefault(a, (Heap *)b, 0x20);
+        void *h = Heap::InitializeSolidHeapAsDefault(a, (Heap *)b, BASE_HEAP_ALIGN);
         if (h != 0) {
             int ok;
-            int flag = (int)((Heap *)h)->heapStart & 0x10;
+            int flag = (int)((Heap *)h)->heapStart & BASE_HEAP_ODD_ALIGN_BIT;
             if (flag != 0)
-                Memory::Allocate(0x10, 4, 0);
+                Memory::Allocate(BASE_HEAP_PROBE_SIZE, BASE_HEAP_PROBE_ALIGN, 0);
             ok = OnHeapCreated();
             if (flag == 0) {
-                if (Memory::Allocate(0x10, 4, 0) == 0)
+                if (Memory::Allocate(BASE_HEAP_PROBE_SIZE, BASE_HEAP_PROBE_ALIGN, 0) == 0)
                     ok = 0;
             }
             ((Heap *)h)->MaxAllocationUnitSize();
@@ -648,7 +656,7 @@ bool fBase_c::OnHeapCreated()
 /* Actor-heap allocation, cleared before construction. Every `new` of a
  * process class lands here. */
 void *fBase_c::operator new(size_t size) {
-    void *p = Memory::Allocate(size, -4, GAME_HEAP_PTR);
+    void *p = Memory::Allocate(size, -4, GAME_HEAP_PTR); // a negative alignment takes the block from the end of the heap, 4-byte aligned
     if (!p)
         return 0;
     memset(p, 0, size);

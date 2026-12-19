@@ -5,6 +5,21 @@
 #include "Decimal.h"
 #include "msl/string.h"
 
+#define MSL_BASE_OCT           8
+#define MSL_BASE_DEC           10
+#define MSL_BASE_HEX           16
+#define MSL_BYTE_MASK          0xff
+#define MSL_NIBBLE_MASK        0xf
+#define MSL_HEX_DIGIT_BITS     4    /* bits per hex digit of a %a mantissa */
+#define MSL_DOUBLE_HEADER_BITS 12   /* the sign and 11 exponent bits that precede the mantissa */
+#define MSL_DOUBLE_BITS        64
+#define MSL_DOUBLE_LAST_BYTE   7    /* index of the last byte of an 8-byte double */
+#define MSL_DOUBLE_HALF_BYTES  4    /* the swap of the double's bytes to big-endian runs over half of them */
+#define MSL_BYTE_LAST_BIT      7    /* bit index of a byte's top bit; ~ of it clears the bit-in-byte part of a bit position */
+#define MSL_ROUND_HALF         5    /* the decimal digit that is exactly half of a unit in the last place kept */
+#define MSL_GENERAL_MIN_EXP    4    /* %g uses the e style below 10^-this */
+#define MSL_EXP_MIN_DIGITS     2    /* an e-style exponent has at least two digits */
+
 
 #define MSL_PRINTF_MAX_DIGITS  509  /* the most characters one converted number may take */
 #define MSL_INVALID_CONVERSION 0xFF /* conversion_char of a specifier the length modifier does not allow */
@@ -145,7 +160,7 @@ unsigned char *parse_format(unsigned char *format_string, char **arg, print_form
         c = *++s;
     } else {
         while (isdigit_(c)) {
-            f.field_width = (f.field_width * 10) + (c - '0');
+            f.field_width = (f.field_width * MSL_BASE_DEC) + (c - '0');
             c = *++s;
         }
     }
@@ -171,7 +186,7 @@ unsigned char *parse_format(unsigned char *format_string, char **arg, print_form
             c = *++s;
         } else {
             while (isdigit_(c)) {
-                f.precision = (f.precision * 10) + (c - '0');
+                f.precision = (f.precision * MSL_BASE_DEC) + (c - '0');
                 c = *++s;
             }
         }
@@ -236,7 +251,7 @@ unsigned char *parse_format(unsigned char *format_string, char **arg, print_form
     case 'f':
     case 'F':
         if (f.argument_options == short_argument ||
-            (unsigned char)(f.argument_options + 0xFC) <= (long_long_argument - intmax_argument)) {
+            (unsigned char)(f.argument_options + 0xFC) <= (long_long_argument - intmax_argument)) { // 0xFC: adds -4 (mod 256) to argument_options, so this tests the four options after short_argument
             f.conversion_char = MSL_INVALID_CONVERSION;
             break;
         }
@@ -321,23 +336,23 @@ char *long2str(long num, char *buff_end, print_format format) {
     switch (format.conversion_char) {
     case 'd':
     case 'i':
-        base = 10;
+        base = MSL_BASE_DEC;
         if (num < 0) {
             minus_sign = 1;
             unsigned_num = -unsigned_num;
         }
         break;
     case 'o':
-        base = 8;
+        base = MSL_BASE_OCT;
         format.sign_options = only_minus;
         break;
     case 'u':
-        base = 10;
+        base = MSL_BASE_DEC;
         format.sign_options = only_minus;
         break;
     case 'x':
     case 'X':
-        base = 16;
+        base = MSL_BASE_HEX;
         format.sign_options = only_minus;
         break;
     }
@@ -345,17 +360,17 @@ char *long2str(long num, char *buff_end, print_format format) {
     do {
         n = unsigned_num % base;
         unsigned_num /= base;
-        if (n < 10)
+        if (n < MSL_BASE_DEC)
             n += '0';
         else if (format.conversion_char == 'x')
-            n += 'a' - 10;
+            n += 'a' - MSL_BASE_DEC;
         else
-            n += 'A' - 10;
+            n += 'A' - MSL_BASE_DEC;
         *--p = n;
         ++digits;
     } while (unsigned_num != 0);
 
-    if (base == 8 && format.alternate_form && *(unsigned char *)p != '0') {
+    if (base == MSL_BASE_OCT && format.alternate_form && *(unsigned char *)p != '0') {
         *--p = '0';
         ++digits;
     }
@@ -364,7 +379,7 @@ char *long2str(long num, char *buff_end, print_format format) {
         format.precision = format.field_width;
         if (minus_sign || format.sign_options != only_minus)
             --format.precision;
-        if (base == 16 && format.alternate_form)
+        if (base == MSL_BASE_HEX && format.alternate_form)
             format.precision -= MSL_HEX_PREFIX_LEN;
     }
 
@@ -376,7 +391,7 @@ char *long2str(long num, char *buff_end, print_format format) {
         ++digits;
     }
 
-    if (base == 16 && format.alternate_form) {
+    if (base == MSL_BASE_HEX && format.alternate_form) {
         *--p = format.conversion_char;
         *--p = '0';
     }
@@ -408,23 +423,23 @@ char *longlong2str(long long num, char *buff_end, print_format format) {
     switch (format.conversion_char) {
     case 'd':
     case 'i':
-        base = 10;
+        base = MSL_BASE_DEC;
         if (num < 0) {
             minus_sign = 1;
             num = -num;
         }
         break;
     case 'o':
-        base = 8;
+        base = MSL_BASE_OCT;
         format.sign_options = only_minus;
         break;
     case 'u':
-        base = 10;
+        base = MSL_BASE_DEC;
         format.sign_options = only_minus;
         break;
     case 'x':
     case 'X':
-        base = 16;
+        base = MSL_BASE_HEX;
         format.sign_options = only_minus;
         break;
     }
@@ -432,17 +447,17 @@ char *longlong2str(long long num, char *buff_end, print_format format) {
     do {
         n = num % base;
         num /= base;
-        if (n < 10)
+        if (n < MSL_BASE_DEC)
             n += '0';
         else if (format.conversion_char == 'x')
-            n += 'a' - 10;
+            n += 'a' - MSL_BASE_DEC;
         else
-            n += 'A' - 10;
+            n += 'A' - MSL_BASE_DEC;
         *--p = n;
         ++digits;
     } while (num != 0);
 
-    if (base == 8 && format.alternate_form && (unsigned char)*p != '0') {
+    if (base == MSL_BASE_OCT && format.alternate_form && (unsigned char)*p != '0') {
         *--p = '0';
         ++digits;
     }
@@ -451,7 +466,7 @@ char *longlong2str(long long num, char *buff_end, print_format format) {
         format.precision = format.field_width;
         if (minus_sign || format.sign_options != only_minus)
             --format.precision;
-        if (base == 16 && format.alternate_form)
+        if (base == MSL_BASE_HEX && format.alternate_form)
             format.precision -= MSL_HEX_PREFIX_LEN;
     }
 
@@ -463,7 +478,7 @@ char *longlong2str(long long num, char *buff_end, print_format format) {
         ++digits;
     }
 
-    if (base == 16 && format.alternate_form) {
+    if (base == MSL_BASE_HEX && format.alternate_form) {
         *--p = format.conversion_char;
         *--p = '0';
     }
@@ -558,10 +573,10 @@ char *double2hex(double x, char *buff_end, print_format format) {
 
     q = (unsigned char *)&x;
 
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < MSL_DOUBLE_HALF_BYTES; i++) {
         digit = q[i];
-        q[i] = q[7 - i];
-        q[7 - i] = digit;
+        q[i] = q[MSL_DOUBLE_LAST_BYTE - i];
+        q[MSL_DOUBLE_LAST_BYTE - i] = digit;
     }
 
     exponent = (((unsigned char *)&x)[0] << 25 | ((unsigned char *)&x)[1] << 17);
@@ -574,30 +589,30 @@ char *double2hex(double x, char *buff_end, print_format format) {
     else
         *--p = 'P';
 
-    bitpos = prec * 4 + 11;
+    bitpos = prec * MSL_HEX_DIGIT_BITS + (MSL_DOUBLE_HEADER_BITS - 1);
     r = (unsigned char *)&x;
 
     for (n = prec; n >= 1; n--) {
-        if (bitpos < 64) {
-            digit = r[bitpos >> 3] >> (7 - (bitpos & 7));
+        if (bitpos < MSL_DOUBLE_BITS) {
+            digit = r[bitpos >> 3] >> (MSL_BYTE_LAST_BIT - (bitpos & MSL_BYTE_LAST_BIT));
 
-            if ((bitpos & ~7) != ((bitpos - 4) & ~7))
-                digit |= (r[(bitpos >> 3) - 1] << 8) >> (7 - (bitpos & 7));
+            if ((bitpos & ~MSL_BYTE_LAST_BIT) != ((bitpos - MSL_HEX_DIGIT_BITS) & ~MSL_BYTE_LAST_BIT))
+                digit |= (r[(bitpos >> 3) - 1] << 8) >> (MSL_BYTE_LAST_BIT - (bitpos & MSL_BYTE_LAST_BIT));
 
-            digit &= 15;
+            digit &= MSL_NIBBLE_MASK;
 
-            if (digit < 10)
+            if (digit < MSL_BASE_DEC)
                 digit += '0';
             else if (code == 'a')
-                digit += 'a' - 10;
+                digit += 'a' - MSL_BASE_DEC;
             else
-                digit += 'A' - 10;
+                digit += 'A' - MSL_BASE_DEC;
         } else {
             digit = '0';
         }
 
         *--p = digit;
-        bitpos -= 4;
+        bitpos -= MSL_HEX_DIGIT_BITS;
     }
 
     if (prec || alt)
@@ -645,8 +660,8 @@ void round_decimal(Decimal *dec, int new_length) {
 
     digits = &dec->sig.text[0];
     q = digits + new_length + 1;
-    d = (*--q - '0') & 0xff;
-    if (d == 5) {
+    d = (*--q - '0') & MSL_BYTE_MASK;
+    if (d == MSL_ROUND_HALF) {
         end = digits + len;
         do {
             end--;
@@ -656,13 +671,13 @@ void round_decimal(Decimal *dec, int new_length) {
         else
             carry = 1;
     } else {
-        carry = (d > 5);
+        carry = (d > MSL_ROUND_HALF);
     }
 
     if (new_length != 0) {
         do {
-            e = ((*--q - '0') + carry) & 0xff;
-            carry = (e > 9);
+            e = ((*--q - '0') + carry) & MSL_BYTE_MASK;
+            carry = (e > (MSL_BASE_DEC - 1));
             if (carry != 0 || e == 0) {
                 new_length--;
             } else {
@@ -673,7 +688,7 @@ void round_decimal(Decimal *dec, int new_length) {
     }
 
     if (carry != 0) {
-        short *pc = (short *)((int)dec + 2);
+        short *pc = (short *)((int)dec + 2); // dec + 2: the exp field of the decimal record
         *pc = *pc + 1;
         dec->sig.length = 1;
         dec->sig.text[0] = '1';
@@ -766,7 +781,7 @@ char *float2str(double x, char *buff_end, print_format format) {
         if (dec.sig.length > prec)
             round_decimal(&dec, prec);
 
-        if (dec.exp < -4 || dec.exp >= prec) {
+        if (dec.exp < -MSL_GENERAL_MIN_EXP || dec.exp >= prec) {
             if (alt)
                 --prec;
             else
@@ -801,9 +816,9 @@ char *float2str(double x, char *buff_end, print_format format) {
             sign = '-';
         }
 
-        for (n = 0; power || n < 2;) {
-            *--p = power % 10 + '0';
-            power /= 10;
+        for (n = 0; power || n < MSL_EXP_MIN_DIGITS;) {
+            *--p = power % MSL_BASE_DEC + '0';
+            power /= MSL_BASE_DEC;
             ++n;
         }
 
@@ -814,7 +829,7 @@ char *float2str(double x, char *buff_end, print_format format) {
             return 0;
 
         if (dec.sig.length < prec + 1) {
-            n = prec + 2 - dec.sig.length;
+            n = prec + 2 - dec.sig.length; // while (--n) below runs n - 1 = prec + 1 - length times
 
             while (--n)
                 *--p = '0';

@@ -22,6 +22,8 @@
 #include "daPly_c.h"
 #include "nitro/fx/fx_cp.h"
 
+#define DCC_BIT_28 0x10000000 /* not in the table of dCc_c.h: when set on either collider, the symmetric push-apart branch is skipped */
+
 /* C2, the base-subobject constructor. The vptr store is the compiler's; the
  * body is only what the ROM's constructor actually writes -- both intrusive
  * list links zeroed, an unlinked node. */
@@ -158,14 +160,14 @@ void dCc_c::Process() {
 
             {
                 u32 flags = listHead->flags;
-                if (flags & 2)
+                if (flags & DCC_CHAR_MOVEMENT)
                     continue;
                 u32 otherFlags = other->flags;
-                if (otherFlags & 2)
+                if (otherFlags & DCC_CHAR_MOVEMENT)
                     continue;
 
-                if (flags & 4) {
-                    if (otherFlags & 4) {
+                if (flags & DCC_CHAR_PROJECTILE) {
+                    if (otherFlags & DCC_CHAR_PROJECTILE) {
                         if (separation.y < 0) {
                             fx32 halfVerticalOverlap = verticalOverlap >> 1;
                             listHead->pushback.y = halfVerticalOverlap;
@@ -182,7 +184,7 @@ void dCc_c::Process() {
                             other->pushback.y = -verticalOverlap;
                         else
                             other->pushback.y = verticalOverlap;
-                        if (listHead->flags & 8) {
+                        if (listHead->flags & DCC_CHAR_BODY) {
                             fx32 radius = listHead->radius;
                             fx32 adjustedOverlap =
                                 overlap - (radius - (((radius << 1) + radius) >> 3));
@@ -198,12 +200,12 @@ void dCc_c::Process() {
                     }
                     listHead->pushback.x = 0;
                     listHead->pushback.z = 0;
-                } else if (otherFlags & 4) {
+                } else if (otherFlags & DCC_CHAR_PROJECTILE) {
                     if (separation.y < 0)
                         listHead->pushback.y = verticalOverlap;
                     else
                         listHead->pushback.y = -verticalOverlap;
-                    if (other->flags & 8) {
+                    if (other->flags & DCC_CHAR_BODY) {
                         fx32 radius = listHead->radius;
                         fx32 adjustedOverlap = overlap - (radius - (((radius << 1) + radius) >> 3));
                         if (adjustedOverlap < 0)
@@ -217,7 +219,7 @@ void dCc_c::Process() {
                     listHead->pushback.z = -FX_MUL(separation.z, overlap);
                     other->pushback.x = 0;
                     other->pushback.z = 0;
-                } else if (!(flags & 0x10000000) && !(otherFlags & 0x10000000)) {
+                } else if (!(flags & DCC_BIT_28) && !(otherFlags & DCC_BIT_28)) {
                     if (separation.y < 0) {
                         fx32 halfVerticalOverlap = verticalOverlap >> 1;
                         listHead->pushback.y = halfVerticalOverlap;

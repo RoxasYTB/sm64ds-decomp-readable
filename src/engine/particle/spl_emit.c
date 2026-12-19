@@ -1,6 +1,23 @@
 /* libspl spl_emit.c: particle and child emission. mwccarm emits reverse source order. */
 #include "private/spl_internal.h"
 
+#define SPL_CIRCLE_AXIS_Z      0 /* def->circleAxis: the circle lies in the XY plane */
+#define SPL_CIRCLE_AXIS_Y      1 /* ...in the XZ plane */
+#define SPL_CIRCLE_AXIS_X      2 /* ...in the YZ plane */
+#define SPL_CIRCLE_AXIS_BASIS  3 /* ...in the plane of the emitter's basisU and basisV */
+#define SPL_EMIT_POINT         0 /* def->emissionType */
+#define SPL_EMIT_SPHERE        1 /* a random vector times emitRadius */
+#define SPL_EMIT_CIRCLE        2 /* a random XY vector times emitRadius, tilted by circleAxis */
+#define SPL_EMIT_RING          3 /* evenly spaced angles around a circle, tilted by circleAxis */
+#define SPL_EMIT_SPHERE_RANDOM_RADIUS 4 /* as SPL_EMIT_SPHERE, each axis scaled again by a random factor */
+#define SPL_EMIT_CIRCLE_RANDOM_RADIUS 5 /* as SPL_EMIT_CIRCLE, each axis scaled again by a random factor */
+#define SPL_ROT_FRESH          0 /* def->flags.rotationType: the angle and angular speed start from the emitter values eB */
+#define SPL_ROT_INHERIT_ANGLE  1 /* the angle follows the parent, the speed starts at eA */
+#define SPL_ROT_INHERIT_ALL    2 /* angle and angular speed follow the parent */
+#define SPL_FX_FRACTION_MASK   0xfff /* the fractional part of a 20.12 value */
+#define SPL_ALPHA_MAX          0x1f  /* animAlpha at full: 5-bit alpha */
+#define SPL_NUM_COLORS         3     /* start, definition and end color of arr[] */
+
 
 #define SPL_FACTOR_ONE 0xffff     /* 1.0 in the 16-bit loop-time and life-rate factors */
 
@@ -14,7 +31,7 @@ static inline u32 RandVal(void) {
 }
 
 static inline int RandScale(void) {
-    return (int)(((RandVal() >> 0x17) << 12) - 0x100000) >> 8;
+    return (int)(((RandVal() >> 0x17) << 12) - 0x100000) >> 8; // top 9 random bits minus 256 as a 20.12 value, divided by 256: a random fx32 in [-1, 1)
 }
 
 static inline int FMul(int a, int b) {
@@ -45,7 +62,7 @@ void SPLEmitter_ComputeOrthogonalAxes(ParticleSystem *sys) {
 
 void SPLUtil_TiltCoordinates(VecFx32 *out, VecFx32 *in, int sel, ParticleSystem *sys) {
     switch (sel) {
-    case 2:
+    case SPL_CIRCLE_AXIS_X:
         out->x = 0;
         out->y = in->x;
         out->z = in->y;
@@ -60,7 +77,7 @@ void SPLUtil_TiltCoordinates(VecFx32 *out, VecFx32 *in, int sel, ParticleSystem 
         out->y = in->y;
         out->z = 0;
         break;
-    case 3:
+    case SPL_CIRCLE_AXIS_BASIS:
         out->x = FX_MUL(in->x, sys->basisU.x) + FX_MUL(in->y, sys->basisV.x);
         out->y = FX_MUL(in->x, sys->basisU.y) + FX_MUL(in->y, sys->basisV.y);
         out->z = FX_MUL(in->x, sys->basisU.z) + FX_MUL(in->y, sys->basisV.z);
@@ -87,11 +104,11 @@ void SPLEmitter_EmitParticles(ParticleSystem *sys, SPLList *list) {
     emitter = sys->mDefinition;
     def = emitter->data;
     acc = def->rate + sys->callbackValue;
-    sys->callbackValue = acc & 0xfff;
+    sys->callbackValue = acc & SPL_FX_FRACTION_MASK;
     count = acc >> 12;
     {
         u32 t = def->emissionType;
-        if ((t == 2 || t == 3 || t == 5) && def->circleAxis == 3)
+        if ((t == SPL_EMIT_CIRCLE || t == SPL_EMIT_RING || t == SPL_EMIT_CIRCLE_RANDOM_RADIUS) && def->circleAxis == SPL_CIRCLE_AXIS_BASIS)
             SPLEmitter_ComputeOrthogonalAxes(sys);
     }
     i = 0;
@@ -113,13 +130,13 @@ void SPLEmitter_EmitParticles(ParticleSystem *sys, SPLList *list) {
             p->offset.y = FX_MUL(p->offset.y, sys->emitRadius);
             p->offset.z = FX_MUL(p->offset.z, sys->emitRadius);
             break;
-        case 2:
+        case SPL_EMIT_CIRCLE:
             SPLRandom_VecFx32_XY(&vecB);
             vecB.x = FX_MUL(vecB.x, sys->emitRadius);
             vecB.y = FX_MUL(vecB.y, sys->emitRadius);
             SPLUtil_TiltCoordinates(&p->offset, &vecB, def->circleAxis, sys);
             break;
-        case 3: {
+        case SPL_EMIT_RING: {
             int q = ringAngle / count;
             fx16 s, c;
             ringAngle += DEG(360);
@@ -131,13 +148,13 @@ void SPLEmitter_EmitParticles(ParticleSystem *sys, SPLList *list) {
             SPLUtil_TiltCoordinates(&p->offset, &vecC, def->circleAxis, sys);
             break;
         }
-        case 4:
+        case SPL_EMIT_SPHERE_RANDOM_RADIUS:
             SPLRandom_VecFx32(&p->offset);
             p->offset.x = FMul(FMul(p->offset.x, sys->emitRadius), RandScale());
             p->offset.y = FMul(FMul(p->offset.y, sys->emitRadius), RandScale());
             p->offset.z = FMul(FMul(p->offset.z, sys->emitRadius), RandScale());
             break;
-        case 5:
+        case SPL_EMIT_CIRCLE_RANDOM_RADIUS:
             SPLRandom_VecFx32_XY(&vecE);
             vecE.x = FMul(FMul(vecE.x, sys->emitRadius), RandScale());
             vecE.y = FMul(FMul(vecE.y, sys->emitRadius), RandScale());
@@ -150,11 +167,11 @@ void SPLEmitter_EmitParticles(ParticleSystem *sys, SPLList *list) {
             s = gSPLRandomState * SPL_RAND_MUL + SPL_RAND_ADD;
             gSPLRandomState = s;
             b = def->velocityRandom;
-            mag1 = (sys->callbackParam * ((b + 0xff) - ((b * (int)(s >> 0x18)) >> 7))) >> 8;
+            mag1 = (sys->callbackParam * ((b + 0xff) - ((b * (int)(s >> 0x18)) >> 7))) >> 8; // s >> 0x18 is a random byte; 0xff is the byte range
             s = gSPLRandomState * SPL_RAND_MUL + SPL_RAND_ADD;
             gSPLRandomState = s;
             b = def->velocityRandom;
-            mag2 = (sys->callbackVelocity * ((b + 0xff) - ((b * (int)(s >> 0x18)) >> 7))) >> 8;
+            mag2 = (sys->callbackVelocity * ((b + 0xff) - ((b * (int)(s >> 0x18)) >> 7))) >> 8; // s >> 0x18 is a random byte; 0xff is the byte range
         }
         if (p->offset.x == 0 && p->offset.y == 0 && p->offset.z == 0)
             SPLRandom_VecFx32(&nrm);
@@ -170,7 +187,7 @@ void SPLEmitter_EmitParticles(ParticleSystem *sys, SPLList *list) {
             s = gSPLRandomState * SPL_RAND_MUL + SPL_RAND_ADD;
             gSPLRandomState = s;
             b = def->scaleRandom;
-            p->scale = (sys->callbackScale * ((b + 0xff) - ((b * (int)(s >> 0x18)) >> 7))) >> 8;
+            p->scale = (sys->callbackScale * ((b + 0xff) - ((b * (int)(s >> 0x18)) >> 7))) >> 8; // s >> 0x18 is a random byte; 0xff is the byte range
         }
         p->animScale = FX32_ONE;
         if (def->hasColorAnim && emitter->colorAnim->flags.randomStartColor) {
@@ -182,7 +199,7 @@ void SPLEmitter_EmitParticles(ParticleSystem *sys, SPLList *list) {
             arr[0] = anim->startColor;
             arr[1] = def->color;
             arr[2] = anim->endColor;
-            p->color = arr[(s >> 0x14) % 3u];
+            p->color = arr[(s >> 0x14) % (unsigned)SPL_NUM_COLORS];
         } else {
             p->color = def->color;
         }
@@ -202,7 +219,7 @@ void SPLEmitter_EmitParticles(ParticleSystem *sys, SPLList *list) {
             p->angularSpeed =
                 (s16)((u32)((def->maxRotation - def->minRotation) * (int)(RandVal() >> 0x14) +
                             (def->minRotation << 12)) >>
-                      12);
+                      12); // the shift back from the 20.12 product
         } else {
             p->angularSpeed = 0;
         }
@@ -210,8 +227,8 @@ void SPLEmitter_EmitParticles(ParticleSystem *sys, SPLList *list) {
             u32 s = gSPLRandomState * SPL_RAND_MUL + SPL_RAND_ADD;
             gSPLRandomState = s;
             p->lifetime = (u16)(((sys->particleLifetime *
-                                  (0xff - ((def->lifetimeRandom * (int)(s >> 0x18)) >> 8))) >>
-                                 8) +
+                                  (0xff - ((def->lifetimeRandom * (int)(s >> 0x18)) >> 8))) >> // 0xff is the byte range; the random byte shortens the life by up to lifetimeRandom / 256
+                                 8) + // the divisor 256 of that fraction
                                 1);
         }
         p->age = 0;
@@ -307,7 +324,7 @@ void SPLEmitter_EmitChildren(ParticleElement *self, SystemListView *sys, SPLList
         {
             Visibility *q = &p->visibility;
             q->baseAlpha = ((self->visibility.baseAlpha * (self->visibility.animAlpha + 1)) >> 5);
-            q->animAlpha = 0x1f;
+            q->animAlpha = SPL_ALPHA_MAX;
         }
 
         {
@@ -321,7 +338,7 @@ void SPLEmitter_EmitChildren(ParticleElement *self, SystemListView *sys, SPLList
                 p->angle = self->angle;
                 p->angularSpeed = eA;
                 break;
-            case 2:
+            case SPL_ROT_INHERIT_ALL:
                 p->angle = self->angle;
                 p->angularSpeed = self->angularSpeed;
                 break;

@@ -20,6 +20,11 @@
 #include "nitro/os/interrupt.h"
 #include "nitro/mi/dma.h"
 
+#define MI_DMA_CNT_TIMING_REPEAT_MASK 0x3a00 /* start timing bits 11-13 and repeat bit 9 */
+#define MI_DMA_CNT_ENABLE             0x8000 /* the channel enable bit */
+#define MI_DMA_CH_HALFWORDS           6      /* halfwords of registers per channel: SAD, DAD, CNT */
+#define MI_DMA_CNT_HI_INDEX           5      /* the high halfword of the control word */
+
 #define MI_CNT_SRC_FIX DMA_CONTROL_SRC_FIXED
 #define MI_CNT_32BIT DMA_CONTROL_32_BIT
 #define MI_CNT_IRQ (1u << 30)
@@ -134,10 +139,10 @@ void MI_WaitDma(u32 dmaNo) {
  * reads the control register twice while the channel winds down. */
 void MI_StopDma(u32 dmaNo) {
     OSIntrMode enabled = OS_DisableInterrupts();
-    vu16 *dmaCntp = &((vu16 *)REG_DMA_BASE)[dmaNo * 6 + 5];
+    vu16 *dmaCntp = &((vu16 *)REG_DMA_BASE)[dmaNo * MI_DMA_CH_HALFWORDS + MI_DMA_CNT_HI_INDEX];
 
-    *dmaCntp &= ~0x3a00;
-    *dmaCntp &= ~0x8000;
+    *dmaCntp &= ~MI_DMA_CNT_TIMING_REPEAT_MASK;
+    *dmaCntp &= ~MI_DMA_CNT_ENABLE;
     (void)*dmaCntp;
     (void)*dmaCntp;
 
