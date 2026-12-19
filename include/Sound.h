@@ -120,6 +120,8 @@ bool PlaySub(u32, u32, u32, fx32, int);
 #define SOUND_VOLUME_MAX    0x7f
 #define SOUND_VOLUME_DUCKED 0x14
 #define SOUND_VOLUME_HALF   0x40 /* PauseMusic and DuckMusicVolume (pause, dialogue) */
+#define SOUND_PAN_MAX       63    /* track pan, right */
+#define SOUND_PAN_MIN       (-64) /* track pan, left */
 #define NUM_SOUND_MODES     3 /* GetSoundMode / SetSoundMode: 0 .. NUM_SOUND_MODES - 1 */
 #define MUSIC_FADE_FRAMES   60 /* StopLoadedMusic_Layer1's usual fade-out, in frames */
 /* A named parameter here numbers @NNN in every includer. */
