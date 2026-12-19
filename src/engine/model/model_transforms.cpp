@@ -144,10 +144,10 @@ int bmd_find_material(const BMDFile* t, const char* name)
 
 extern "C" int bmd_get_transform_buffer_size(void* cursor)
 {
-    BMDFile* s = (BMDFile*)cursor;
-    int a = s->num_bones;
-    int b = s->num_weighted_matrices;
-    int c = s->num_materials;
+    BMDFile* bmd_file = (BMDFile*)cursor;
+    int a = bmd_file->num_bones;
+    int b = bmd_file->num_weighted_matrices;
+    int c = bmd_file->num_materials;
     int t = (int)&((Mat4x3*)0)[a + b];
     t += c * 0x30;
     t += a * 0x34;
@@ -208,7 +208,7 @@ void LiveModel::build_from_bmd(Desc* h, ElemA* arr)
     u32 ix;
     ElemA* cursor;
     SrcB* s2;
-    ElemB* e2;
+    ElemB* elem_b;
 
     cursor = arr;
     this->f0 = h;
@@ -218,17 +218,17 @@ void LiveModel::build_from_bmd(Desc* h, ElemA* arr)
     this->f4 = cursor;
     cursor += h->f24;
     for (ix = 0; ix < h->f24; ix++) {
-        SrcA* s;
+        SrcA* bmd_file;
         ElemA* e;
         u32 shift;
         int idx2;
         int c1;
-        s = &h->f28[ix];
+        bmd_file = &h->f28[ix];
         e = &this->f4[ix];
-        e->f0 = s->f4;
-        e->f4 = s->f8;
+        e->f0 = bmd_file->f4;
+        e->f4 = bmd_file->f8;
         c1 = h->f28[ix].f4;
-        e->f1c = s->f20;
+        e->f1c = bmd_file->f20;
         if (c1 != -1) {
             u32 v = h->f18[c1].f10;
             shift = (v >> 26) & MAT_TEXFMT_MASK;
@@ -236,54 +236,54 @@ void LiveModel::build_from_bmd(Desc* h, ElemA* arr)
         }
         idx2 = h->f28[ix].f8;
         if (idx2 != -1) {
-            u32 v2;
+            u32 word_v2;
             if (h->f20 == 0)
                 OS_Terminate();
-            v2 = h->f20[idx2].fc;
+            word_v2 = h->f20[idx2].fc;
             if (shift == MAT_TEXFMT_PLTT4)
-                e->f20 = v2 >> 3;
+                e->f20 = word_v2 >> 3;
             else
-                e->f20 = v2 >> 4;
+                e->f20 = word_v2 >> 4;
         }
-        e->f24 = s->f24;
-        e->f28 = s->f28;
-        e->f2c = s->f2c;
-        e->f8 = s->fc;
-        e->fc = s->f10;
-        e->f10 = s->f14;
-        e->f14 = s->f18;
-        e->f18 = s->f1c;
+        e->f24 = bmd_file->f24;
+        e->f28 = bmd_file->f28;
+        e->f2c = bmd_file->f2c;
+        e->f8 = bmd_file->fc;
+        e->fc = bmd_file->f10;
+        e->f10 = bmd_file->f14;
+        e->f14 = bmd_file->f18;
+        e->f18 = bmd_file->f1c;
     }
     this->f8 = (ElemB*)cursor;
     for (ix = 0; ix < h->f4; ix++) {
         s2 = &h->f8[ix];
-        e2 = &this->f8[ix];
-        e2->f18 = 0;
+        elem_b = &this->f8[ix];
+        elem_b->f18 = 0;
         if (s2->f10 != FX32_ONE)
-            e2->f18 |= 1;
+            elem_b->f18 |= 1;
         if (s2->f14 != FX32_ONE)
-            e2->f18 |= 1;
+            elem_b->f18 |= 1;
         if (s2->f18 != FX32_ONE)
-            e2->f18 |= 1;
-        e2->f18 |= e2[s2->f8].f18;
-        e2->fc = s2->f10;
-        e2->f10 = s2->f14;
-        e2->f14 = s2->f18;
-        e2->f1a = s2->f1c << 4;
-        e2->f1c = s2->f1e << 4;
-        e2->f1e = s2->f20 << 4;
-        e2->f20 = s2->f24;
-        e2->f24 = s2->f28;
-        e2->f28 = s2->f2c;
-        e2->f2c = 0;
-        e2->f30 = 0;
+            elem_b->f18 |= 1;
+        elem_b->f18 |= elem_b[s2->f8].f18;
+        elem_b->fc = s2->f10;
+        elem_b->f10 = s2->f14;
+        elem_b->f14 = s2->f18;
+        elem_b->f1a = s2->f1c << 4;
+        elem_b->f1c = s2->f1e << 4;
+        elem_b->f1e = s2->f20 << 4;
+        elem_b->f20 = s2->f24;
+        elem_b->f24 = s2->f28;
+        elem_b->f28 = s2->f2c;
+        elem_b->f2c = 0;
+        elem_b->f30 = 0;
     }
 }
 
 extern "C" int bmd_get_blend_buffer_size(void* cursor)
 {
-    BMDFile* s = (BMDFile*)cursor;
-    return (int)&((Mat4x3*)0)[s->num_bones];
+    BMDFile* bmd_file = (BMDFile*)cursor;
+    return (int)&((Mat4x3*)0)[bmd_file->num_bones];
 }
 
 void model_set_blend_buffer(int* cursor, int v)

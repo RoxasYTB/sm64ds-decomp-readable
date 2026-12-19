@@ -269,14 +269,14 @@ enum BowserTailFlag {
 };
 
 enum BowserActorID {
-    BOWSER_ACTOR_KOOPA2BG = 0xa6,
-    BOWSER_ACTOR_PLAYER = 0xbf,
-    BOWSER_ACTOR_OBJ_MARIO_CAP = 0x10d,
-    BOWSER_ACTOR_KOOPATAIL = 0x116,
-    BOWSER_ACTOR_KOOPAFIRE = 0x118,
-    BOWSER_ACTOR_FIRERING = 0x119,
-    BOWSER_ACTOR_OBJ_KEY = 0x11a,
-    BOWSER_ACTOR_LAST_STAR = 0x11b,
+    BOWSER_SPAWN_KOOPA2BG = 0xa6,
+    BOWSER_SPAWN_PLAYER = 0xbf,
+    BOWSER_SPAWN_MARIO_CAP = 0x10d,
+    BOWSER_SPAWN_KOOPATAIL = 0x116,
+    BOWSER_SPAWN_KOOPAFIRE = 0x118,
+    BOWSER_SPAWN_FIRERING = 0x119,
+    BOWSER_SPAWN_OBJ_KEY = 0x11a,
+    BOWSER_SPAWN_LAST_STAR = 0x11b,
     BOWSER_ACTOR_KIRAI = 0x11c
 };
 
@@ -454,10 +454,10 @@ int daKpa_c::init_resources()
     this->m_talk_step = 0;
     this->m_cutscene_step = INTRO_CAM_STEP_START;
 
-    fire = (daKpaFire_c*)dActor_c::spawn(BOWSER_ACTOR_KOOPAFIRE, 0, this->m_pos, 0, this->m_area_id, -1);
+    fire = (daKpaFire_c*)dActor_c::spawn(BOWSER_SPAWN_KOOPAFIRE, 0, this->m_pos, 0, this->m_area_id, -1);
     fire->m_kpa_unique_id = this->unique_id;
 
-    tail = (daKpaTail_c*)dActor_c::spawn(BOWSER_ACTOR_KOOPATAIL, 0, this->m_pos, 0, this->m_area_id, -1);
+    tail = (daKpaTail_c*)dActor_c::spawn(BOWSER_SPAWN_KOOPATAIL, 0, this->m_pos, 0, this->m_area_id, -1);
     this->m_tail_unique_id = tail->unique_id;
     tail->m_bowser_unique_id = this->unique_id;
     this->m_vanish_chance = KPA_VANISH_CHANCE_START;
@@ -514,7 +514,7 @@ int daKpa_c::behavior()
     md_cc_ac_pos_c.set_pos_relative_to_actor(v);
     md_cc_ac_pos_c.refresh_frame();
     if (m_cap_actor_alive != 0) {
-        dActor_c* cap = dActor_c::find_with_actor_id(BOWSER_ACTOR_OBJ_MARIO_CAP, 0);
+        dActor_c* cap = dActor_c::find_with_actor_id(BOWSER_SPAWN_MARIO_CAP, 0);
         if (cap == 0)
             m_cap_actor_alive = 0;
     }
@@ -687,7 +687,7 @@ void daKpa_c::spawn_shockwave()
     v.y = this->m_pos.y;
     v.z = this->m_pos.z;
     earthquake(v, FX32_CONST(2000));
-    dActor_c::spawn(BOWSER_ACTOR_FIRERING, 0, m_pos, 0, this->m_area_id, -1);
+    dActor_c::spawn(BOWSER_SPAWN_FIRERING, 0, m_pos, 0, this->m_area_id, -1);
 }
 
 void daKpa_c::bounce_effects(u16* counter)
@@ -1206,7 +1206,7 @@ void daKpa_c::act_spit_fire_into_sky()
             pos.z += FX_CosIdx((u16)m_prev_angle.y >> 4) * KPA_SKY_FIRE_MOUTH_OFFSET;
             if (frame >= KPA_SKY_FIRE_START_FRAME && frame < KPA_SKY_FIRE_END_FRAME) {
                 dActor_c::spawn(
-                        BOWSER_ACTOR_KOOPAFIRE,
+                        BOWSER_SPAWN_KOOPAFIRE,
                         ((u32)random_int_internal(&g_actor_rng.value) >> 16) % KPA_CHANCE_DIVISOR
                                         << KPA_FIRE_ROW_SHIFT
                                 | KPA_FIRE_PARAM_AIMED,
@@ -1217,7 +1217,7 @@ void daKpa_c::act_spit_fire_into_sky()
                 );
             } else {
                 dActor_c::spawn(
-                        BOWSER_ACTOR_KOOPAFIRE,
+                        BOWSER_SPAWN_KOOPAFIRE,
                         ((u32)random_int_internal(&g_actor_rng.value) >> 16) % KPA_CHANCE_DIVISOR
                                         << KPA_FIRE_ROW_SHIFT
                                 | 1,
@@ -1395,7 +1395,7 @@ void daKpa_c::act_big_jump()
         if (this->m_variant_id == BOWSER_FIGHT_FIRE_SEA) {
             void* a;
             this->m_state = BOWSER_STATE_ARENA_TILT;
-            a = dActor_c::find_with_actor_id(BOWSER_ACTOR_KOOPA2BG, 0);
+            a = dActor_c::find_with_actor_id(BOWSER_SPAWN_KOOPA2BG, 0);
             if (a != 0) {
                 this->m_arena_bg_unique_id = ((dActor_c*)a)->unique_id;
             }
@@ -1769,7 +1769,7 @@ void daKpa_c::act_jump_onto_stage()
                 if (this->m_variant_id == BOWSER_FIGHT_FIRE_SEA) {
                     dActor_c* r;
                     this->m_state = BOWSER_STATE_ARENA_TILT;
-                    r = dActor_c::find_with_actor_id(BOWSER_ACTOR_KOOPA2BG, 0);
+                    r = dActor_c::find_with_actor_id(BOWSER_SPAWN_KOOPA2BG, 0);
                     if (r)
                         this->m_arena_bg_unique_id = r->unique_id;
                     this->m_vert_accel = -FX32_CONST(2);
@@ -1806,12 +1806,12 @@ void daKpa_c::spawn_collectable()
     if (m_variant_id == BOWSER_FIGHT_SKY) {
         FxVec3 pos = m_pos;
         pos.y += FX32_CONST(160);
-        dActor_c::spawn(BOWSER_ACTOR_LAST_STAR, 7, pos, 0, m_area_id, -1);
+        dActor_c::spawn(BOWSER_SPAWN_LAST_STAR, 7, pos, 0, m_area_id, -1);
     } else {
         ParticleFx::EffectSystem::new_simple(PTCL_BOWSER_DEFEAT_A, base.x, base.y, base.z);
         ParticleFx::EffectSystem::new_simple(PTCL_BOWSER_DEFEAT_B, base.x, base.y, base.z);
         daObjKey_c* key
-                = (daObjKey_c*)dActor_c::spawn(BOWSER_ACTOR_OBJ_KEY, m_variant_id, m_pos, 0, m_area_id, -1);
+                = (daObjKey_c*)dActor_c::spawn(BOWSER_SPAWN_OBJ_KEY, m_variant_id, m_pos, 0, m_area_id, -1);
         key->m_spin_speed = m_spin_speed;
         play_bank3_sound_at_position(BOWSER_SND_DEFEATED, &m_cam_space_pos);
     }
@@ -2148,7 +2148,7 @@ int daKpa_c::check_fallen_off_stage()
 
 static inline int is_player_actor(dActor_c* actor)
 {
-    return actor->actor_id_value == BOWSER_ACTOR_PLAYER;
+    return actor->actor_id_value == BOWSER_SPAWN_PLAYER;
 }
 
 void daKpa_c::free_update()

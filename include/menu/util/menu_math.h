@@ -44,6 +44,6 @@ int vec_tween_update(MenuVecTween* vec_tween);
 }
 #endif
 
-int math_split_digits(int value, int digit_count, char* digits, int base);
+int math_split_digits(int value, int digit_count, char* n_digits, int base);
 
 #endif

@@ -13,8 +13,8 @@
 typedef struct MBCommParentBlockHeader {
     u8 type;
     u8 pad1[1];
-    u16 fid;
-    u16 seqno;
+    u16 file_no;
+    u16 seq_number;
 } MBCommParentBlockHeader;
 
 u8* MBi_SetRecvBufferFromChild(u8* source, u8* dst);
@@ -66,10 +66,10 @@ u8* MBi_MakeParentSendBuffer(MBCommParentBlockHeader* source, u8* dst)
     *pointer++ = source->type;
     switch (source->type) {
         case MB_COMM_TYPE_PARENT_DATA:
-            *pointer++ = source->fid;
-            *pointer++ = (source->fid & MB_HIGH_BYTE_MASK) >> 8;
-            *pointer++ = source->seqno;
-            *pointer++ = (source->seqno & MB_HIGH_BYTE_MASK) >> 8;
+            *pointer++ = source->file_no;
+            *pointer++ = (source->file_no & MB_HIGH_BYTE_MASK) >> 8;
+            *pointer++ = source->seq_number;
+            *pointer++ = (source->seq_number & MB_HIGH_BYTE_MASK) >> 8;
             break;
         case MB_COMM_TYPE_PARENT_SENDSTART:
         case MB_COMM_TYPE_PARENT_KICKREQ:

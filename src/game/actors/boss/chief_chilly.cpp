@@ -225,7 +225,7 @@ void daKing_Donketu_c::spawn_landing_effects(int strength)
     FxVec3 bone_pos;
     FxVec3 pos;
     FxVec3 offset;
-    FxVec3 rotated;
+    FxVec3 turned;
     FxVec3 shifted;
     FxVec3 dust_pos;
     g_camera->shake_from_point(&m_pos, strength);
@@ -248,13 +248,13 @@ void daKing_Donketu_c::spawn_landing_effects(int strength)
         offset.y = 0;
         offset.z = 0;
         offset.z = -FX32_CONST(230);
-        rotated.x = 0;
-        rotated.y = 0;
-        rotated.z = 0;
+        turned.x = 0;
+        turned.y = 0;
+        turned.z = 0;
         matrix4_x3_from_rotation_y(&g_scratch_mtx, m_angle.y);
-        MTX_MultVec43(&offset, &g_scratch_mtx, &rotated);
-        pos.x += rotated.x;
-        pos.z += rotated.z;
+        MTX_MultVec43(&offset, &g_scratch_mtx, &turned);
+        pos.x += turned.x;
+        pos.z += turned.z;
     }
     ParticleFx::EffectSystem::new_simple(PTCL_CHIEF_CHILLY_STEP_A, pos.x, pos.y, pos.z);
     ParticleFx::EffectSystem::new_simple(PTCL_CHIEF_CHILLY_STEP_B, pos.x, pos.y, pos.z);
@@ -702,7 +702,7 @@ int daKing_Donketu_c::update_leap_to_spawn()
     }
     if (m_state_scratch == 0) {
         FxVec3 offset;
-        FxVec3 rotated;
+        FxVec3 turned;
         s16 horz;
         approach_linear(m_angle.x, 0, DEG(45));
         horz = vec3_horz_angle(&m_pos, &m_spawn_pos);
@@ -711,18 +711,18 @@ int daKing_Donketu_c::update_leap_to_spawn()
         offset.x = 0;
         offset.y = 0;
         offset.z = 0;
-        rotated.x = 0;
-        rotated.y = 0;
-        rotated.z = 0;
+        turned.x = 0;
+        turned.y = 0;
+        turned.z = 0;
         if (m_hits_remaining == KING_DONKETU_HITS_PHASE_B) {
             offset.z = FX32_CONST(50);
         } else {
             offset.z = FX32_CONST(30);
         }
         matrix4_x3_from_rotation_y(&g_scratch_mtx, horz);
-        MTX_MultVec43(&offset, &g_scratch_mtx, &rotated);
-        m_speed.x = rotated.x;
-        m_speed.z = rotated.z;
+        MTX_MultVec43(&offset, &g_scratch_mtx, &turned);
+        m_speed.x = turned.x;
+        m_speed.z = turned.z;
         if (m_speed.y < 0) {
             int id = md_cc_ac_pos_c.other_owner;
             if (id != 0) {
@@ -1485,7 +1485,7 @@ int daKing_Donketu_c::behavior()
     FxVec3 start;
     FxVec3 end;
     FxVec3 dir;
-    FxVec3 ray;
+    FxVec3 ray_dir;
     FxVec3 shifted;
     FxVec3 dust_pos;
     FxVec3 offset;
@@ -1540,9 +1540,9 @@ int daKing_Donketu_c::behavior()
         dir.x = 0;
         dir.y = 0;
         dir.z = 0;
-        ray.x = 0;
-        ray.y = 0;
-        ray.z = 0;
+        ray_dir.x = 0;
+        ray_dir.y = 0;
+        ray_dir.z = 0;
         start = m_pos;
         pitch = DEG(45);
         start.y += FX32_CONST(120);
@@ -1552,11 +1552,11 @@ int daKing_Donketu_c::behavior()
             dir.z = FX32_CONST(300);
         matrix4_x3_from_rotation_y(&g_scratch_mtx, m_prev_angle.y);
         matrix4_x3_apply_in_place_to_rotation_x(&g_scratch_mtx, pitch);
-        MTX_MultVec43(&dir, &g_scratch_mtx, &ray);
+        MTX_MultVec43(&dir, &g_scratch_mtx, &ray_dir);
         end = start;
-        end.x += ray.x;
-        end.y += ray.y;
-        end.z += ray.z;
+        end.x += ray_dir.x;
+        end.y += ray_dir.y;
+        end.z += ray_dir.z;
         line.set_obj_and_line(start, end, this);
         if (!line.detect_clsn()) {
             if (m_horz_speed > FX32_CONST(10))

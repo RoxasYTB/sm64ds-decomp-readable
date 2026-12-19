@@ -23,8 +23,8 @@
 void menu_gfx_reset_vram(void)
 {
     volatile int a;
-    volatile int b;
-    volatile int c;
+    volatile int dummy_b;
+    volatile int dummy_c;
 
     GX_ResetBankForBG();
     GX_ResetBankForOBJ();
@@ -34,16 +34,16 @@ void menu_gfx_reset_vram(void)
     GX_ResetBankForSubOBJ();
     GX_SetBankForLCDC(GX_VRAM_LCDC_ALL);
 
-    b = 0;
-    MI_CpuFill32((void*)HW_LCDC_VRAM, b, HW_LCDC_VRAM_SIZE);
+    dummy_b = 0;
+    MI_CpuFill32((void*)HW_LCDC_VRAM, dummy_b, HW_LCDC_VRAM_SIZE);
 
     GX_DisableBankForLCDC();
 
     a = MENUGFX_OAM_HIDDEN_Y;
     MI_CpuFillFast((void*)HW_OAM, a, HW_OAM_SIZE);
 
-    c = 0;
-    MI_CpuFill32((void*)HW_PLTT, c, HW_PLTT_SIZE);
+    dummy_c = 0;
+    MI_CpuFill32((void*)HW_PLTT, dummy_c, HW_PLTT_SIZE);
 }
 
 void menu_gfx_set_bg_mode(int mode)

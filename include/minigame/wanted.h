@@ -64,21 +64,21 @@ struct dScMgLuigi_c : dScMgBase_c {
     enum SceneMode {
         STATE_SETUP = 0,
         STATE_PLACE,
-        STATE_PLAY,
+        STEP_PLAY_ROUND,
         STATE_CATCH
     };
 
     enum WantedPictureState {
-        PICTURE_RESTART = 0,
-        PICTURE_STOP,
-        PICTURE_DRIFT_FIXED,
-        PICTURE_DRIFT_BY_LEVEL,
-        PICTURE_DRIFT_BY_COLUMN,
-        PICTURE_DRIFT_BY_ROW,
-        PICTURE_DRIFT_RANDOM,
-        PICTURE_SWAY,
-        PICTURE_BOUNCE,
-        PICTURE_FLASH
+        PIC_RESTART = 0,
+        PIC_STOP,
+        PIC_DRIFT_FIXED,
+        PIC_DRIFT_BY_LEVEL,
+        PIC_DRIFT_BY_COLUMN,
+        PIC_DRIFT_BY_ROW,
+        PIC_DRIFT_RANDOM,
+        PIC_SWAY,
+        PIC_BOUNCE,
+        PIC_FLASH
     };
 
     enum CurtainMode {

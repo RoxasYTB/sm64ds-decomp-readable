@@ -235,7 +235,7 @@ void mg_coins_start_payout(int);
 void mg_coins_update(void);
 void mg_coins_reset(void);
 void roulette_results_draw(void);
-void roulette_strip_add_racer(RouletteStrip* strip, RouletteRunner* racer);
+void roulette_strip_add_racer(RouletteStrip* strip, RouletteRunner* runner);
 void roulette_strip_reset(RouletteStrip* strip);
 void roulette_board_update(RouletteWheel* board);
 int roulette_board_load_models(RouletteWheel*);
@@ -245,18 +245,18 @@ void roulette_board_start_slowdown(RouletteWheel* board);
 void roulette_board_set_state_spin(RouletteWheel* board);
 int roulette_board_free_models(RouletteWheel* board);
 short roulette_tile_at(int x, int y);
-int roulette_racer_get_payout(RouletteRunner* racer, int tile);
-void roulette_racer_check_landing_b(RouletteRunner* racer);
-int roulette_racer_check_landing_a(RouletteRunner* racer);
-void roulette_racer_update(RouletteRunner* racer);
-void roulette_racer_release(RouletteRunner* racer);
+int roulette_racer_get_payout(RouletteRunner* runner, int tile);
+void roulette_racer_check_landing_b(RouletteRunner* runner);
+int roulette_racer_check_landing_a(RouletteRunner* runner);
+void roulette_racer_update(RouletteRunner* runner);
+void roulette_racer_release(RouletteRunner* runner);
 void roulette_racer_draw(RouletteRunner*);
-void roulette_racer_init(RouletteRunner* racer);
-void roulette_racer_place_at_start(RouletteRunner* racer);
-void roulette_racer_move_to_tile(RouletteRunner* racer, int tile);
-void roulette_racer_set_target(RouletteRunner* racer, FxVec2* target);
-void roulette_racer_set_velocity_toward(RouletteRunner* racer, FxVec2* target, int scale);
-void roulette_racer_aim_at(RouletteRunner* racer, FxVec2* target);
+void roulette_racer_init(RouletteRunner* runner);
+void roulette_racer_place_at_start(RouletteRunner* runner);
+void roulette_racer_move_to_tile(RouletteRunner* runner, int tile);
+void roulette_racer_set_target(RouletteRunner* runner, FxVec2* target);
+void roulette_racer_set_velocity_toward(RouletteRunner* runner, FxVec2* target, int scale);
+void roulette_racer_aim_at(RouletteRunner* runner, FxVec2* target);
 void roulette_strip_draw_racers(RouletteStrip* strip);
 void roulette_strip_draw(RouletteStrip* strip, int y);
 
@@ -615,7 +615,7 @@ int dScMgRoulette_c::can_end_state(int)
 void dScMgRoulette_c::start_round(int)
 {
     int i;
-    RouletteRunner* racer;
+    RouletteRunner* runner;
     int count;
 
     roulette_strip_reset_all();
@@ -624,10 +624,10 @@ void dScMgRoulette_c::start_round(int)
     m_score = 0;
     m_phase_timer = ROULETTE_START_DELAY;
 
-    racer = m_racers;
+    runner = m_racers;
     for (i = 0; i < ROULETTE_MAX_RACERS; i++) {
-        roulette_racer_place_at_start(racer);
-        racer++;
+        roulette_racer_place_at_start(runner);
+        runner++;
     }
 
     m_deal_index = 0;
@@ -656,51 +656,51 @@ void dScMgRoulette_c::start_round(int)
     g_mg_coins_show_delta = 1;
 }
 
-void roulette_racer_aim_at(RouletteRunner* racer, FxVec2* target)
+void roulette_racer_aim_at(RouletteRunner* runner, FxVec2* target)
 {
-    racer->home.x = target->x;
-    racer->home.y = target->y;
-    roulette_racer_set_velocity_toward(racer, target, ROULETTE_RACER_SCALE_SLOW);
+    runner->home.x = target->x;
+    runner->home.y = target->y;
+    roulette_racer_set_velocity_toward(runner, target, ROULETTE_RACER_SCALE_SLOW);
 }
 
-void roulette_racer_set_velocity_toward(RouletteRunner* racer, FxVec2* target, int scale)
+void roulette_racer_set_velocity_toward(RouletteRunner* runner, FxVec2* target, int scale)
 {
     FxVec2 delta;
     FxVec2 step;
-    racer->target.x = target->x;
-    racer->target.y = target->y;
-    delta.set_diff(&racer->target, &racer->pos);
+    runner->target.x = target->x;
+    runner->target.y = target->y;
+    delta.set_diff(&runner->target, &runner->pos);
     step.set_scaled(&delta, scale);
-    racer->step.x = step.x;
-    racer->step.y = step.y;
-    if (racer->step.x < 0)
-        racer->step.x = -racer->step.x;
-    if (racer->step.y < 0)
-        racer->step.y = -racer->step.y;
+    runner->step.x = step.x;
+    runner->step.y = step.y;
+    if (runner->step.x < 0)
+        runner->step.x = -runner->step.x;
+    if (runner->step.y < 0)
+        runner->step.y = -runner->step.y;
 }
 
-void roulette_racer_set_target(RouletteRunner* racer, FxVec2* target)
+void roulette_racer_set_target(RouletteRunner* runner, FxVec2* target)
 {
     FxVec2 delta;
-    racer->target.x = target->x;
-    racer->target.y = target->y;
-    delta.set_diff(&racer->target, &racer->pos);
-    racer->step.x = delta.x;
-    racer->step.y = delta.y;
-    if (racer->step.normalize()) {
-        racer->step.scale_by(FX32_CONST(24));
+    runner->target.x = target->x;
+    runner->target.y = target->y;
+    delta.set_diff(&runner->target, &runner->pos);
+    runner->step.x = delta.x;
+    runner->step.y = delta.y;
+    if (runner->step.normalize()) {
+        runner->step.scale_by(FX32_CONST(24));
     }
-    if (racer->step.x < 0)
-        racer->step.x = -racer->step.x;
-    if (racer->step.y < 0)
-        racer->step.y = -racer->step.y;
+    if (runner->step.x < 0)
+        runner->step.x = -runner->step.x;
+    if (runner->step.y < 0)
+        runner->step.y = -runner->step.y;
 }
 
-void roulette_racer_move_to_tile(RouletteRunner* racer, int tile)
+void roulette_racer_move_to_tile(RouletteRunner* runner, int tile)
 {
     FxVec2 goal;
-    goal.x = racer->target.x;
-    goal.y = racer->target.y;
+    goal.x = runner->target.x;
+    goal.y = runner->target.y;
     if ((unsigned short)(short)(tile - ROULETTE_HALF_LOW) <= 1) {
         FxVec2 centre = s_roulette_tiles[tile];
         int lo = centre.x + FX32_CONST(8);
@@ -719,10 +719,10 @@ void roulette_racer_move_to_tile(RouletteRunner* racer, int tile)
             lo = hi;
         }
         goal.y = lo;
-        roulette_racer_set_velocity_toward(racer, &goal, ROULETTE_RACER_SCALE_FAST);
+        roulette_racer_set_velocity_toward(runner, &goal, ROULETTE_RACER_SCALE_FAST);
         return;
     }
-    if (!roulette_is_single_tile(racer->tile))
+    if (!roulette_is_single_tile(runner->tile))
         return;
     FxVec2 centre = s_roulette_tiles[tile];
     int lo = centre.x - FX32_CONST(16);
@@ -741,116 +741,116 @@ void roulette_racer_move_to_tile(RouletteRunner* racer, int tile)
         lo = hi;
     }
     goal.y = lo;
-    roulette_racer_set_velocity_toward(racer, &goal, ROULETTE_RACER_SCALE_FAST);
+    roulette_racer_set_velocity_toward(runner, &goal, ROULETTE_RACER_SCALE_FAST);
 }
 
-void roulette_racer_init(RouletteRunner* racer)
+void roulette_racer_init(RouletteRunner* runner)
 {
     static FxVec2 s_roulette_racer_goal(FX32_CONST(12), FX32_CONST(12));
-    roulette_racer_set_velocity_toward(racer, &s_roulette_racer_goal, ROULETTE_RACER_SCALE_SLOW);
-    racer->state = RACER_RETURN;
+    roulette_racer_set_velocity_toward(runner, &s_roulette_racer_goal, ROULETTE_RACER_SCALE_SLOW);
+    runner->state = RACER_RETURN;
 }
 
-void roulette_racer_place_at_start(RouletteRunner* racer)
+void roulette_racer_place_at_start(RouletteRunner* runner)
 {
-    racer->pos.x = FX32_CONST(12);
-    racer->pos.y = FX32_CONST(12);
-    racer->target.x = racer->pos.x;
-    racer->target.y = racer->pos.y;
-    racer->step.x = 0;
-    racer->step.y = 0;
-    racer->state = RACER_HIDDEN;
-    racer->tile = ROULETTE_NO_TILE;
-    racer->payout = 0;
-    racer->priority = 1;
+    runner->pos.x = FX32_CONST(12);
+    runner->pos.y = FX32_CONST(12);
+    runner->target.x = runner->pos.x;
+    runner->target.y = runner->pos.y;
+    runner->step.x = 0;
+    runner->step.y = 0;
+    runner->state = RACER_HIDDEN;
+    runner->tile = ROULETTE_NO_TILE;
+    runner->payout = 0;
+    runner->priority = 1;
 }
 
-void roulette_racer_release(RouletteRunner* racer)
+void roulette_racer_release(RouletteRunner* runner)
 {
-    racer->tile = ROULETTE_NO_TILE;
-    racer->state = RACER_FREE;
-    roulette_racer_set_velocity_toward(racer, &racer->home, ROULETTE_RACER_SCALE_FAST);
+    runner->tile = ROULETTE_NO_TILE;
+    runner->state = RACER_FREE;
+    roulette_racer_set_velocity_toward(runner, &runner->home, ROULETTE_RACER_SCALE_FAST);
 }
 
-void roulette_racer_update(RouletteRunner* racer)
+void roulette_racer_update(RouletteRunner* runner)
 {
     u8 state;
     s16 type;
 
-    state = racer->state;
+    state = runner->state;
     if (state == RACER_MOVE || state == RACER_PLACED) {
-        approach_linear(racer->pos.x, racer->target.x, racer->step.x);
-        approach_linear(racer->pos.y, racer->target.y, racer->step.y);
+        approach_linear(runner->pos.x, runner->target.x, runner->step.x);
+        approach_linear(runner->pos.y, runner->target.y, runner->step.y);
     }
 
-    state = racer->state;
+    state = runner->state;
     if (state == RACER_FREE) {
-        roulette_racer_check_landing_a(racer);
-        approach_linear(racer->pos.x, racer->target.x, racer->step.x);
-        approach_linear(racer->pos.y, racer->target.y, racer->step.y);
+        roulette_racer_check_landing_a(runner);
+        approach_linear(runner->pos.x, runner->target.x, runner->step.x);
+        approach_linear(runner->pos.y, runner->target.y, runner->step.y);
     } else if (state == RACER_RETURN) {
         FxVec2 out;
-        approach_linear(racer->pos.x, racer->target.x, racer->step.x);
-        approach_linear(racer->pos.y, racer->target.y, racer->step.y);
-        out.set_diff(&racer->target, &racer->pos);
+        approach_linear(runner->pos.x, runner->target.x, runner->step.x);
+        approach_linear(runner->pos.y, runner->target.y, runner->step.y);
+        out.set_diff(&runner->target, &runner->pos);
         if (out.x != 0)
             return;
         if (out.y != 0)
             return;
-        racer->state = RACER_HIDDEN;
+        runner->state = RACER_HIDDEN;
         mg_gain_credits(1);
     } else if (state == RACER_TO_PAYOUT) {
         FxVec2 out;
-        approach_linear(racer->pos.x, racer->target.x, racer->step.x);
-        approach_linear(racer->pos.y, racer->target.y, racer->step.y);
-        out.set_diff(&racer->target, &racer->pos);
+        approach_linear(runner->pos.x, runner->target.x, runner->step.x);
+        approach_linear(runner->pos.y, runner->target.y, runner->step.y);
+        out.set_diff(&runner->target, &runner->pos);
         if (out.x != 0)
             return;
         if (out.y == 0) {
-            racer->hop = ROULETTE_HOP_FRAMES;
-            racer->state = RACER_PAYOUT_HOP;
+            runner->hop = ROULETTE_HOP_FRAMES;
+            runner->state = RACER_PAYOUT_HOP;
         }
     } else if (state == RACER_PAYOUT_HOP) {
         s32 d;
         s32 q;
         d = s_mg_coin_rise_frames;
-        q = -((racer->hop - (d >> 1)) << 12) / d - FX32_CONST(0.375);
-        racer->pos.y += (s32)((((s64)q << 14) + FX32_CONST(0.5)) >> 12);
-        racer->hop -= 1;
-        if (racer->hop == 0)
-            racer->state = RACER_HIDDEN;
+        q = -((runner->hop - (d >> 1)) << 12) / d - FX32_CONST(0.375);
+        runner->pos.y += (s32)((((s64)q << 14) + FX32_CONST(0.5)) >> 12);
+        runner->hop -= 1;
+        if (runner->hop == 0)
+            runner->state = RACER_HIDDEN;
     } else if (state == RACER_DRAGGED) {
         FxVec2 vec;
         u8 idx = g_active_player_slot;
         if (g_touch_info[idx].held != 0) {
             vec.x = g_touch_info[idx].x << 12;
             vec.y = g_touch_info[idx].y << 12;
-            roulette_racer_set_target(racer, &vec);
+            roulette_racer_set_target(runner, &vec);
         } else {
-            type = roulette_tile_at(racer->target.x >> 12, racer->target.y >> 12);
-            racer->tile = type;
+            type = roulette_tile_at(runner->target.x >> 12, runner->target.y >> 12);
+            runner->tile = type;
             if (type != ROULETTE_NO_TILE) {
-                type = racer->tile;
+                type = runner->tile;
                 if (roulette_is_pair_tile(type) || roulette_is_quad_tile(type))
                     roulette_racer_set_velocity_toward(
-                            racer, &s_roulette_tiles[type], ROULETTE_RACER_SCALE_FAST
+                            runner, &s_roulette_tiles[type], ROULETTE_RACER_SCALE_FAST
                     );
                 else
-                    roulette_racer_move_to_tile(racer, type);
+                    roulette_racer_move_to_tile(runner, type);
                 Audio::play_bank2_2_d(NCS_SE_MGM_RL_CO_DROP_OK);
             } else {
                 Audio::play_bank2_2_d(NCS_SE_MGM_RL_CO_DROP_NG);
-                roulette_racer_release(racer);
+                roulette_racer_release(runner);
             }
             s_roulette_landed_racer = 0;
-            racer->state = RACER_FREE;
+            runner->state = RACER_FREE;
         }
-        approach_linear(racer->pos.x, racer->target.x, racer->step.x);
-        approach_linear(racer->pos.y, racer->target.y, racer->step.y);
+        approach_linear(runner->pos.x, runner->target.x, runner->step.x);
+        approach_linear(runner->pos.y, runner->target.y, runner->step.y);
     }
 }
 
-int roulette_racer_check_landing_a(RouletteRunner* racer)
+int roulette_racer_check_landing_a(RouletteRunner* runner)
 {
     int idx;
     int flag;
@@ -870,21 +870,21 @@ int roulette_racer_check_landing_a(RouletteRunner* racer)
         return 0;
     }
     idx = g_active_player_slot;
-    dx = (racer->pos.x >> 0xc) - g_touch_info[idx].x;
-    dy = (racer->pos.y >> 0xc) - g_touch_info[idx].y;
+    dx = (runner->pos.x >> 0xc) - g_touch_info[idx].x;
+    dy = (runner->pos.y >> 0xc) - g_touch_info[idx].y;
     if ((((dx >= (-ROULETTE_GRAB_RADIUS)) && (dx < ROULETTE_GRAB_RADIUS)) && (dy >= (-ROULETTE_GRAB_RADIUS)))
         && (dy < ROULETTE_GRAB_RADIUS)) {
         Audio::play_bank2_2_d(NCS_SE_MGM_RL_CO_DRAG);
-        s_roulette_landed_racer = (void*)racer;
-        racer->state = RACER_DRAGGED;
-        racer->grab_x = dx << 0xc;
-        racer->grab_y = dy << 0xc;
+        s_roulette_landed_racer = (void*)runner;
+        runner->state = RACER_DRAGGED;
+        runner->grab_x = dx << 0xc;
+        runner->grab_y = dy << 0xc;
         return 1;
     }
     return 0;
 }
 
-void roulette_racer_check_landing_b(RouletteRunner* racer)
+void roulette_racer_check_landing_b(RouletteRunner* runner)
 {
     int idx;
     int flag;
@@ -903,13 +903,13 @@ void roulette_racer_check_landing_b(RouletteRunner* racer)
     }
     if (flag == 0)
         return;
-    if (racer->state != RACER_FREE)
+    if (runner->state != RACER_FREE)
         return;
     idx = g_active_player_slot;
-    px = racer->pos.x;
-    py = racer->pos.y;
+    px = runner->pos.x;
+    py = runner->pos.y;
     touch_x = g_touch_info[idx].x;
-    tile = racer->tile;
+    tile = runner->tile;
     px >>= 12;
     touch_y = g_touch_info[idx].y;
     py >>= 12;
@@ -920,25 +920,25 @@ void roulette_racer_check_landing_b(RouletteRunner* racer)
     if (roulette_tile_at(touch_x, touch_y) == ROULETTE_NO_TILE)
         return;
     Audio::play_bank2_2_d(NCS_SE_MGM_RL_CO_DRAG);
-    s_roulette_landed_racer = (void*)racer;
-    racer->state = RACER_DRAGGED;
-    racer->grab_x = dx << 12;
-    racer->grab_y = dy << 12;
+    s_roulette_landed_racer = (void*)runner;
+    runner->state = RACER_DRAGGED;
+    runner->grab_x = dx << 12;
+    runner->grab_y = dy << 12;
 }
 
-void roulette_racer_draw(RouletteRunner* racer)
+void roulette_racer_draw(RouletteRunner* runner)
 {
-    if (racer->state == RACER_HIDDEN)
+    if (runner->state == RACER_HIDDEN)
         return;
     render_oam_both_screens(
-            s_roulette_racer_sprites, racer->pos.x >> 0xc, racer->pos.y >> 0xc, -1, racer->priority, 0
+            s_roulette_racer_sprites, runner->pos.x >> 0xc, runner->pos.y >> 0xc, -1, runner->priority, 0
     );
-    racer->priority = 1;
+    runner->priority = 1;
 }
 
-int roulette_racer_get_payout(RouletteRunner* racer, int tile)
+int roulette_racer_get_payout(RouletteRunner* runner, int tile)
 {
-    int landed = racer->tile;
+    int landed = runner->tile;
     int payout = 0;
 
     if (roulette_is_single_tile(landed)) {
@@ -958,7 +958,7 @@ int roulette_racer_get_payout(RouletteRunner* racer, int tile)
                || (landed == ROULETTE_HALF_HIGH && tile >= ROULETTE_NUM_NUMBERS / 2)) {
         payout = ROULETTE_PAYOUT_HALF;
     }
-    racer->payout = payout;
+    runner->payout = payout;
     return payout;
 }
 
@@ -1288,13 +1288,13 @@ void roulette_strip_reset(RouletteStrip* strip)
     strip->count = 0;
 }
 
-void roulette_strip_add_racer(RouletteStrip* strip, RouletteRunner* racer)
+void roulette_strip_add_racer(RouletteStrip* strip, RouletteRunner* runner)
 {
     int i;
     strip->count += 1;
     for (i = 0; i < ROULETTE_MAX_RACERS; i++) {
         if (strip->racers[i] == 0) {
-            strip->racers[i] = racer;
+            strip->racers[i] = runner;
             return;
         }
     }
@@ -1327,13 +1327,13 @@ void roulette_strip_draw_racers(RouletteStrip* strip)
 {
     int i;
     for (i = 0; i < ROULETTE_MAX_RACERS; i++) {
-        RouletteRunner* racer = strip->racers[i];
+        RouletteRunner* runner = strip->racers[i];
         int tile, frame, payout_index, x, y;
-        if (racer == 0)
+        if (runner == 0)
             return;
-        racer->priority = 0;
+        runner->priority = 0;
         payout_index = strip->payout_index;
-        tile = racer->tile;
+        tile = runner->tile;
         frame = s_roulette_strip_sprite_base[payout_index];
         if (g_global_timer & ROULETTE_BLINK_BIT)
             frame++;

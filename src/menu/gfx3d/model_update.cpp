@@ -34,19 +34,19 @@ void model_update(MenuModel* self, void* other)
         model->transforms = self->transforms;
         while (i < model->model_file->num_bones) {
             Mat4x3* a = &self->transforms[i];
-            Mat4x3* b = &self->next_transforms[i];
-            a->r.m[0][0] = (a->r.m[0][0] + b->r.m[0][0]) / 2;
-            a->r.m[0][1] = (a->r.m[0][1] + b->r.m[0][1]) / 2;
-            a->r.m[0][2] = (a->r.m[0][2] + b->r.m[0][2]) / 2;
-            a->r.m[1][0] = (a->r.m[1][0] + b->r.m[1][0]) / 2;
-            a->r.m[1][1] = (a->r.m[1][1] + b->r.m[1][1]) / 2;
-            a->r.m[1][2] = (a->r.m[1][2] + b->r.m[1][2]) / 2;
-            a->r.m[2][0] = (a->r.m[2][0] + b->r.m[2][0]) / 2;
-            a->r.m[2][1] = (a->r.m[2][1] + b->r.m[2][1]) / 2;
-            a->r.m[2][2] = (a->r.m[2][2] + b->r.m[2][2]) / 2;
-            a->t.x = (a->t.x + b->t.x) / 2;
-            a->t.y = (a->t.y + b->t.y) / 2;
-            a->t.z = (a->t.z + b->t.z) / 2;
+            Mat4x3* other_mtx = &self->next_transforms[i];
+            a->r.m[0][0] = (a->r.m[0][0] + other_mtx->r.m[0][0]) / 2;
+            a->r.m[0][1] = (a->r.m[0][1] + other_mtx->r.m[0][1]) / 2;
+            a->r.m[0][2] = (a->r.m[0][2] + other_mtx->r.m[0][2]) / 2;
+            a->r.m[1][0] = (a->r.m[1][0] + other_mtx->r.m[1][0]) / 2;
+            a->r.m[1][1] = (a->r.m[1][1] + other_mtx->r.m[1][1]) / 2;
+            a->r.m[1][2] = (a->r.m[1][2] + other_mtx->r.m[1][2]) / 2;
+            a->r.m[2][0] = (a->r.m[2][0] + other_mtx->r.m[2][0]) / 2;
+            a->r.m[2][1] = (a->r.m[2][1] + other_mtx->r.m[2][1]) / 2;
+            a->r.m[2][2] = (a->r.m[2][2] + other_mtx->r.m[2][2]) / 2;
+            a->t.x = (a->t.x + other_mtx->t.x) / 2;
+            a->t.y = (a->t.y + other_mtx->t.y) / 2;
+            a->t.z = (a->t.z + other_mtx->t.z) / 2;
             i++;
         }
     }

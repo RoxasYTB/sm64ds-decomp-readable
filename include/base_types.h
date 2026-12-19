@@ -14,8 +14,8 @@ typedef unsigned long size_t;
 
 typedef signed int intptr_t;
 
-#ifndef NITRO_FX_SCALAR_TYPES
-#define NITRO_FX_SCALAR_TYPES
+#ifndef FIXED_POINT_SCALARS_DEFINED
+#define FIXED_POINT_SCALARS_DEFINED
 typedef signed int fx32;
 typedef signed long long fx64;
 typedef signed long long fx64c;

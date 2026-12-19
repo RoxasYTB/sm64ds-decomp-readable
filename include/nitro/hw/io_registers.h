@@ -187,7 +187,7 @@
 
 #define REG_POWCNT1 (*(volatile u16 *)0x04000304)
 
-#define POWER_CONTROL_ENABLE (1u << 0)
+#define LCD_POWER_ON (1u << 0)
 
 #define REG_DMA_BASE ((volatile u32 *)0x040000b0)
 #define REG_DMA0SAD_ADDR 0x040000b0

@@ -44,7 +44,7 @@ extern dCamera_c* g_camera;
 extern signed char g_current_sublevel;
 extern "C" int angle_delta(int a, int b);
 
-enum HolheiAssetId {
+enum ChuckyaAsset {
     ASSET_HORUHEI_BMD = 0x0327,
     ASSET_HORUHEI_LIFT_BCA = 0x0328,
     ASSET_HORUHEI_LIFT_LOOP_BCA = 0x0329,

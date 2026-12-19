@@ -131,7 +131,7 @@ void daPicGate_c::hit_test()
 {
     FxVec3 a;
     FxVec3 b;
-    FxVec3 ob;
+    FxVec3 end_b;
     FxVec3 oa;
     daPly_c* r5;
     int x, y;
@@ -147,13 +147,13 @@ void daPicGate_c::hit_test()
     vec3_asr(&b, &r5->m_pos, PIC_GATE_POS_SHIFT);
     g_scratch_mtx = m_inv_mtx;
     MTX_MultVec43(&a, &g_scratch_mtx, &oa);
-    MTX_MultVec43(&b, &g_scratch_mtx, &ob);
+    MTX_MultVec43(&b, &g_scratch_mtx, &end_b);
 
-    if ((oa.z > 0 && ob.z <= 0) || (oa.z < 0 && ob.z >= 0)) {
-        x = ob.x << 3;
-        y = ob.y << 3;
-        ob.x = x;
-        ob.y = y;
+    if ((oa.z > 0 && end_b.z <= 0) || (oa.z < 0 && end_b.z >= 0)) {
+        x = end_b.x << 3;
+        y = end_b.y << 3;
+        end_b.x = x;
+        end_b.y = y;
         if (x < 0)
             return;
         raw = param1;
@@ -173,14 +173,14 @@ void daPicGate_c::hit_test()
 
     if (oa.z <= FX32_CONST(10))
         return;
-    if (ob.z > FX32_CONST(10))
+    if (end_b.z > FX32_CONST(10))
         return;
     if (m_wave_timer != 0)
         return;
-    x = ob.x << 3;
-    y = ob.y << 3;
-    ob.x = x;
-    ob.y = y;
+    x = end_b.x << 3;
+    y = end_b.y << 3;
+    end_b.x = x;
+    end_b.y = y;
     if (x < -FX32_CONST(70))
         return;
     raw = param1;
@@ -511,13 +511,13 @@ void daPicGate_c::draw_ripple_env_mapped()
     for (i = 0; i < m_cols - 1; i++) {
         G3_Begin(GX_BEGIN_TRIANGLE_STRIP);
         for (j = 0; j < m_rows; j++) {
-            PaintingVertex* v1 = &m_cells[i + j * m_rows];
-            PaintingVertex* v2 = &m_cells[(i + 1) + j * m_rows];
+            PaintingVertex* vert_1 = &m_cells[i + j * m_rows];
+            PaintingVertex* vert_2 = &m_cells[(i + 1) + j * m_rows];
 
-            REG_NORMAL = v1->normal;
-            G3_Vtx(v1->pos.x >> 7, v1->pos.y >> 7, v1->pos.z >> 7);
-            REG_NORMAL = v2->normal;
-            G3_Vtx(v2->pos.x >> 7, v2->pos.y >> 7, v2->pos.z >> 7);
+            REG_NORMAL = vert_1->normal;
+            G3_Vtx(vert_1->pos.x >> 7, vert_1->pos.y >> 7, vert_1->pos.z >> 7);
+            REG_NORMAL = vert_2->normal;
+            G3_Vtx(vert_2->pos.x >> 7, vert_2->pos.y >> 7, vert_2->pos.z >> 7);
         }
         G3_End();
     }

@@ -150,7 +150,7 @@ void VsEntryPlayer::anim_fast_gait()
         m_model.set_anim(
                 *(BCAFile*)s_ent_obj_y_walk_anim.file_ptr, ENT_ANIM_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0
         );
-        m_anim_state = ANIM_SLOW_GAIT;
+        m_anim_state = ANIMATION_SLOW_GAIT;
     }
     m_model.speed = FX_Div(m_speed, m_max_speed) + FX32_ONE;
     if (!m_model.will_hit_frame(ENT_STEP_FRAME_1)) {
@@ -168,7 +168,7 @@ void VsEntryPlayer::anim_slow_gait()
         m_model.set_anim(
                 *(BCAFile*)s_ent_obj_y_run_anim.file_ptr, ENT_ANIM_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0
         );
-        m_anim_state = ANIM_FAST_GAIT;
+        m_anim_state = ANIMATION_FAST_GAIT;
     }
     m_model.speed = FX_Div(m_speed, m_max_speed) + FX32_ONE;
     if (!m_model.will_hit_frame(ENT_STEP_FRAME_1)) {
@@ -187,7 +187,7 @@ void VsEntryPlayer::anim_wait_for_idle()
     m_model.set_anim(
             *(BCAFile*)s_ent_obj_y_vs_handup_wait_anim.file_ptr, ENT_ANIM_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0
     );
-    m_anim_state = ANIM_NONE;
+    m_anim_state = ANIMATION_NONE;
 }
 
 void VsEntryPlayer::anim_wait_for_next()
@@ -201,7 +201,7 @@ void VsEntryPlayer::anim_wait_for_next()
             FX32_ONE,
             0
     );
-    m_anim_state = ANIM_WAIT_FOR_IDLE;
+    m_anim_state = ANIMATION_WAIT_IDLE;
 }
 
 void VsEntryPlayer::anim_walk_sounds()
@@ -247,7 +247,7 @@ void VsEntryPlayer::move_wait_for_pose_sound()
         return;
     }
     play_char_voice2_d(m_player_no, NCS_SE_VO_JOY);
-    m_move_state = MOVE_IDLE;
+    m_move_state = MOTION_IDLE;
 }
 
 void VsEntryPlayer::move_choose_pose()
@@ -260,13 +260,13 @@ void VsEntryPlayer::move_choose_pose()
     if (g_vs_round_winners[m_player_no] != 0) {
         m_model.set_anim(*(BCAFile*)s_ent_obj_y_vs_win_wait_anim.file_ptr, 0, ANIM_LOOP, FX32_ONE, 0);
         texture_file = (BTPFile*)s_ent_obj_y_tx_wait_tex_seq.file_ptr;
-        m_move_state = MOVE_WAIT_FOR_POSE_SOUND;
+        m_move_state = MOTION_WAIT_POSE_SOUND;
     } else {
         m_model.set_anim(
                 *s_lose_pose_anims[s_pose_pattern & ENT_POSE_INDEX_MASK]->file, 0, ANIM_LOOP, FX32_ONE, 0
         );
         texture_file = (BTPFile*)s_ent_obj_y_tx_sleep_wait_tex_seq.file_ptr;
-        m_move_state = MOVE_POSE_PARTICLES;
+        m_move_state = MOTION_POSE_PARTICLES;
         s_pose_pattern >>= 2;
     }
     dExtAnmTexPat_c::prepare(*(BMDFile*)s_ent_obj_yoshi_head_model.file_ptr, *texture_file);
@@ -286,7 +286,7 @@ void VsEntryPlayer::move_run_off_stage()
         m_model.set_anim(
                 *(BCAFile*)s_ent_obj_jump_anim.file_ptr, ENT_ANIM_BLEND_FRAMES, ANIM_PLAY_ONCE, FX32_ONE, 0
         );
-        m_anim_state = ANIM_NONE;
+        m_anim_state = ANIMATION_NONE;
     }
 
     m_position.x += FX_MUL(m_speed, FX_SinIdx((unsigned short)m_angle_y >> 4));
@@ -318,8 +318,8 @@ void VsEntryPlayer::move_run_off_stage()
     }
 
     if (m_position.z < -FX32_CONST(1000)) {
-        m_move_state = MOVE_FINISHED;
-        m_anim_state = ANIM_NONE;
+        m_move_state = MOTION_FINISHED;
+        m_anim_state = ANIMATION_NONE;
     }
 }
 
@@ -329,8 +329,8 @@ void VsEntryPlayer::move_turn_to_exit()
     unsigned char player_no = m_player_no;
     short step = s_turn_rate_by_player[player_no];
     if (approach_linear(m_angle_y, angle, step)) {
-        m_move_state = MOVE_AT_EXIT;
-        m_anim_state = ANIM_NONE;
+        m_move_state = MOTION_AT_EXIT;
+        m_anim_state = ANIMATION_NONE;
     }
 }
 
@@ -340,8 +340,8 @@ void VsEntryPlayer::move_wait_for_exit()
     if (waiting)
         return;
     m_angle_y = 0;
-    m_move_state = MOVE_TURN_TO_EXIT;
-    m_anim_state = ANIM_SLOW_GAIT;
+    m_move_state = MOTION_TURN_TO_EXIT;
+    m_anim_state = ANIMATION_SLOW_GAIT;
 }
 
 void VsEntryPlayer::move_to_slot()
@@ -375,14 +375,14 @@ void VsEntryPlayer::start_run_off_stage()
     m_model.set_anim(
             *(BCAFile*)s_ent_obj_y_walk_anim.file_ptr, ENT_ANIM_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0
     );
-    m_move_state = MOVE_RUN_OFF_STAGE;
-    m_anim_state = ANIM_SLOW_GAIT;
+    m_move_state = MOTION_RUN_OFF_STAGE;
+    m_anim_state = ANIMATION_SLOW_GAIT;
     m_in_air = 0;
 }
 
 int VsEntryPlayer::is_at_exit()
 {
-    return m_move_state == MOVE_AT_EXIT;
+    return m_move_state == MOTION_AT_EXIT;
 }
 
 void VsEntryPlayer::go_to_exit(int exitX)
@@ -395,8 +395,8 @@ void VsEntryPlayer::go_to_exit(int exitX)
     m_exit_pos.x = exitX;
     m_exit_pos.y = 0;
     m_exit_pos.z = -FX32_CONST(1000);
-    m_move_state = MOVE_WAIT_FOR_EXIT;
-    m_anim_state = ANIM_NONE;
+    m_move_state = MOTION_WAIT_FOR_EXIT;
+    m_anim_state = ANIMATION_NONE;
 }
 
 int VsEntryPlayer::play_select_anim()
@@ -408,8 +408,8 @@ int VsEntryPlayer::play_select_anim()
             FX32_ONE,
             0
     );
-    m_anim_state = ANIM_WAIT_FOR_IDLE;
-    return ANIM_WAIT_FOR_IDLE;
+    m_anim_state = ANIMATION_WAIT_IDLE;
+    return ANIMATION_WAIT_IDLE;
 }
 
 void VsEntryPlayer::walk_to_slot(int target_x)
@@ -421,15 +421,15 @@ void VsEntryPlayer::walk_to_slot(int target_x)
         m_speed = FX32_CONST(8);
     else
         m_speed = -FX32_CONST(8);
-    m_move_state = MOVE_TO_SLOT;
-    m_anim_state = ANIM_WALK_SOUNDS;
+    m_move_state = MOTION_TO_SLOT;
+    m_anim_state = ANIMATION_WALK_SOUNDS;
     m_model.set_anim(*(BCAFile*)s_ent_obj_y_run_anim.file_ptr, ENT_ANIM_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0);
     m_model.speed = FX32_ONE;
 }
 
 int VsEntryPlayer::is_idle()
 {
-    return m_move_state == MOVE_IDLE;
+    return m_move_state == MOTION_IDLE;
 }
 
 int VsEntryPlayer::start_idle()
@@ -437,20 +437,20 @@ int VsEntryPlayer::start_idle()
     unsigned char player_no = m_player_no;
     m_model.set_anim(*s_wait_anims_by_player[player_no]->file, ENT_ANIM_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0);
     m_model.speed = FX32_ONE;
-    m_move_state = MOVE_IDLE;
-    m_anim_state = ANIM_NONE;
+    m_move_state = MOTION_IDLE;
+    m_anim_state = ANIMATION_NONE;
     return 0;
 }
 
 int VsEntryPlayer::update_camera(FxVec3* at, FxVec3* pos)
 {
     int state = m_move_state;
-    if (state == MOVE_RUN_OFF_STAGE) {
+    if (state == MOTION_RUN_OFF_STAGE) {
         int back = FX_Div(m_position.z, FX32_CONST(25));
         pos->z = back + ENT_CAMERA_RUN_OFF_Z;
         return 1;
     }
-    if (state != MOVE_FINISHED)
+    if (state != MOTION_FINISHED)
         return 0;
     approach_asymptotic(&pos->y, ENT_CAMERA_FINISH_Y, ENT_CAMERA_FINISH_Y_RATE, ENT_CAMERA_FINISH_Y_MIN_STEP);
     approach_asymptotic_min_step(&pos->z, at->z, 1, ENT_CAMERA_FINISH_Z_STEP, ENT_CAMERA_FINISH_Z_MIN_STEP);
@@ -548,11 +548,11 @@ int VsEntryPlayer::init(unsigned char kind, unsigned char player_no, int x)
     if (kind == ENT_OBJ_PLAYER_SELECT || kind == ENT_OBJ_COURSE_SELECT) {
         m_model.set_anim(*s_wait_anims_by_player[player_no]->file, 0, ANIM_LOOP, FX32_ONE, 0);
         texture_file = (BTPFile*)s_ent_obj_y_tx_wait_tex_seq.file_ptr;
-        m_move_state = MOVE_IDLE;
+        m_move_state = MOTION_IDLE;
     } else {
         m_model.set_anim(*(BCAFile*)s_ent_obj_y_vs_win_wait_anim.file_ptr, 0, ANIM_LOOP, FX32_ONE, 0);
         texture_file = (BTPFile*)s_ent_obj_y_tx_wait_tex_seq.file_ptr;
-        m_move_state = MOVE_CHOOSE_POSE;
+        m_move_state = MOTION_CHOOSE_POSE;
     }
 
     dExtAnmTexPat_c::prepare(*(BMDFile*)s_ent_obj_yoshi_head_model.file_ptr, *texture_file);
@@ -574,7 +574,7 @@ int VsEntryPlayer::init(unsigned char kind, unsigned char player_no, int x)
     m_target_pos.y = m_position.y;
     m_target_pos.z = m_position.z;
     m_max_speed = s_vs_player_max_speeds[player_no];
-    m_anim_state = ANIM_NONE;
+    m_anim_state = ANIMATION_NONE;
     m_player_no = player_no;
     return 1;
 }

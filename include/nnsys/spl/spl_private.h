@@ -61,7 +61,7 @@ struct SplColorAnim {
     u8 stop1;
     u8 stop2;
     u8 stop3;
-    u8 pad7;
+    u8 pad_byte_07;
     union {
         u16 all;
         struct {

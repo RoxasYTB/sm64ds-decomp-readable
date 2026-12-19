@@ -343,14 +343,14 @@ void wf_si_port_callback(void* arg);
 void wf_si_on_set_mp_data_done(void* arg);
 void wf_si_set_mp_data(void);
 void wf_si_read_request(FSFile* file);
-void wf_si_from_busy_to_free(WFSParentContext* area, WFSiFileList* item);
-void wf_si_from_alive_to_busy(WFSParentContext* area, WFSiFileList* item);
-void wf_si_from_busy_to_alive(WFSParentContext* area, WFSiFileList* item);
-WFSiFileList* wf_si_from_free_to_busy(WFSParentContext* area);
+void wf_si_from_busy_to_free(WFSParentContext* parent_ctx, WFSiFileList* item);
+void wf_si_from_alive_to_busy(WFSParentContext* parent_ctx, WFSiFileList* item);
+void wf_si_from_busy_to_alive(WFSParentContext* parent_ctx, WFSiFileList* item);
+WFSiFileList* wf_si_from_free_to_busy(WFSParentContext* parent_ctx);
 void wf_si_move_list(WFSiFileList** from, WFSiFileList** to, WFSiFileList* item);
-WFSiFileList* wf_si_find_alive_for_id(WFSParentContext* area, int blockId);
-WFSiFileList* wf_si_find_busy(WFSParentContext* area, int offset, int size);
-WFSiFileList* wf_si_find_alive(WFSParentContext* area, int offset, int size);
+WFSiFileList* wf_si_find_alive_for_id(WFSParentContext* parent_ctx, int blockId);
+WFSiFileList* wf_si_find_busy(WFSParentContext* parent_ctx, int offset, int size);
+WFSiFileList* wf_si_find_alive(WFSParentContext* parent_ctx, int offset, int size);
 void wf_si_send_open_ack(char* r7, WFSiFileList* item, int);
 void wf_si_send_ack(void);
 void wf_si_on_send_message_done(void* arg);
@@ -572,20 +572,20 @@ void wf_si_task_thread(void)
 
     while (1) {
         OSIntrMode saved_irq = OS_DisableInterrupts();
-        WFSParentContext* area = (WFSParentContext*)base;
-        item = area->busy_list;
+        WFSParentContext* parent_ctx = (WFSParentContext*)base;
+        item = parent_ctx->busy_list;
         while (item == 0) {
             if (work->state == 0) {
                 OS_RestoreInterrupts(saved_irq);
                 return;
             }
             OS_SleepThread(0);
-            item = area->busy_list;
+            item = parent_ctx->busy_list;
         }
         OS_RestoreInterrupts(saved_irq);
 
         if (item->stat == 1) {
-            FS_OpenFileDirect(&item->file, arc, item->rom_src, item->rom_src + item->rom_len, item->own_id);
+            FS_OpenFileDirect(&item->file, arc, item->rom_source, item->rom_source + item->rom_len, item->own_id);
             index = 0;
             {
                 int val_value = 0;
@@ -606,7 +606,7 @@ void wf_si_task_thread(void)
         } else {
             FS_CloseFile(&item->file);
             saved_irq = OS_DisableInterrupts();
-            wf_si_from_busy_to_free(area, item);
+            wf_si_from_busy_to_free(parent_ctx, item);
             OS_RestoreInterrupts(saved_irq);
         }
     }
@@ -654,32 +654,32 @@ void wf_si_on_send_message_done(void* arg)
 
 void wf_si_send_ack(void)
 {
-    WFSParentContext* area = &FILE_SHARE_WORK->context.parent;
+    WFSParentContext* parent_ctx = &FILE_SHARE_WORK->context.parent;
     WFSiMessage resize_msg;
     WFSiMessage reply_msg;
 
     if (g_wfs_work.m_is_parent == 0) {
         return;
     }
-    if (area->msg_busy != 0) {
+    if (parent_ctx->msg_busy != 0) {
         return;
     }
 
-    area->ack_bitmap &= area->all_bitmap;
-    area->sync_bitmap &= area->all_bitmap;
-    area->busy_bitmap &= area->all_bitmap;
-    area->deny_bitmap &= area->all_bitmap;
+    parent_ctx->ack_bitmap &= parent_ctx->all_bitmap;
+    parent_ctx->sync_bitmap &= parent_ctx->all_bitmap;
+    parent_ctx->busy_bitmap &= parent_ctx->all_bitmap;
+    parent_ctx->deny_bitmap &= parent_ctx->all_bitmap;
 
-    if (area->is_changing != 0 && area->busy_count == 0) {
-        int new_size = area->new_packet_size;
+    if (parent_ctx->is_changing != 0 && parent_ctx->busy_count == 0) {
+        int new_size = parent_ctx->new_packet_size;
         int child_size = g_wfs_work.child_packet_size;
         int children;
 
-        area->is_changing = 0;
+        parent_ctx->is_changing = 0;
         g_wfs_work.parent_packet_size = new_size;
         WBT_SetPacketSize(new_size, child_size);
 
-        children = area->deny_bitmap;
+        children = parent_ctx->deny_bitmap;
         if (children == 0) {
             return;
         }
@@ -689,34 +689,34 @@ void wf_si_send_ack(void)
         resize_msg.pck_h = (u8)(g_wfs_work.parent_packet_size >> 8);
         resize_msg.pck_l = (u8)g_wfs_work.parent_packet_size;
         WBT_PutUserData(children, &resize_msg, WBT_SIZE_USER_DATA, wf_si_on_send_message_done);
-        area->msg_busy = 1;
-        area->deny_bitmap = 0;
+        parent_ctx->msg_busy = 1;
+        parent_ctx->deny_bitmap = 0;
     } else {
         int mask;
-        WFSiMessage* first;
-        int grouped;
+        WFSiMessage* first_msg;
+        int is_grouped;
         int index;
-        int group;
+        int group_bits;
         int bit;
         WFSiMessage* message;
         u8 kind;
         int packet_size;
-        s32 fileId;
+        s32 sound_file_id;
 
-        mask = area->ack_bitmap;
+        mask = parent_ctx->ack_bitmap;
         if (mask == 0) {
             return;
         }
-        group = area->sync_bitmap;
-        first = 0;
-        grouped = (group != 0 && group == (group & mask));
-        if (grouped) {
-            mask = group;
+        group_bits = parent_ctx->sync_bitmap;
+        first_msg = 0;
+        is_grouped = (group_bits != 0 && group_bits == (group_bits & mask));
+        if (is_grouped) {
+            mask = group_bits;
         } else {
-            mask &= ~group;
+            mask &= ~group_bits;
         }
 
-        message = (WFSiMessage*)area->recv_msg;
+        message = (WFSiMessage*)parent_ctx->recv_msg;
         index = 0;
         for (;;) {
             bit = 1 << index;
@@ -724,9 +724,9 @@ void wf_si_send_ack(void)
                 break;
             }
             if (bit & mask) {
-                if (first == 0) {
-                    first = message;
-                } else if (first->type != message->type || first->arg != message->arg) {
+                if (first_msg == 0) {
+                    first_msg = message;
+                } else if (first_msg->type != message->type || first_msg->arg != message->arg) {
                     mask &= ~bit;
                 }
             }
@@ -734,34 +734,34 @@ void wf_si_send_ack(void)
             index++;
         }
 
-        if (grouped && mask != group) {
-            area->sync_bitmap = 0;
+        if (is_grouped && mask != group_bits) {
+            parent_ctx->sync_bitmap = 0;
         }
-        if (first == 0) {
+        if (first_msg == 0) {
             return;
         }
 
-        switch (first->type) {
+        switch (first_msg->type) {
             case 0:
-                first->type = 1;
+                first_msg->type = 1;
                 break;
             case WFS_MSG_RELEASE_REQUEST:
-                first->type = WFS_MSG_RELEASE_REPLY;
-                area->busy_bitmap &= ~mask;
+                first_msg->type = WFS_MSG_RELEASE_REPLY;
+                parent_ctx->busy_bitmap &= ~mask;
                 break;
         }
 
-        kind = first->type;
-        fileId = first->arg;
+        kind = first_msg->type;
+        sound_file_id = first_msg->arg;
         packet_size = g_wfs_work.parent_packet_size;
         reply_msg.type = kind;
         reply_msg.flag = 1;
-        reply_msg.arg = fileId;
+        reply_msg.arg = sound_file_id;
         reply_msg.pck_h = (u8)(packet_size >> 8);
         reply_msg.pck_l = (u8)packet_size;
         WBT_PutUserData(mask, &reply_msg, WBT_SIZE_USER_DATA, wf_si_on_send_message_done);
-        area->msg_busy = 1;
-        area->ack_bitmap &= ~mask;
+        parent_ctx->msg_busy = 1;
+        parent_ctx->ack_bitmap &= ~mask;
     }
 }
 
@@ -776,12 +776,12 @@ void wf_si_send_open_ack(char* r7, WFSiFileList* item, int)
         mask = item->req_bitmap;
         item->req_bitmap = 0;
         *q |= mask;
-        if (item->ref <= 0) {
+        if (item->ref_value <= 0) {
             unsigned int difference = FS_GetLength(&item->file);
-            int fileId = item->own_id;
+            int sound_file_id = item->own_id;
             WBT_RegisterBlock(
                     &item->info,
-                    fileId,
+                    sound_file_id,
                     g_wbt_block_user_data,
                     (difference <= WFS_PAGE_SIZE) ? item->cache[0] : 0,
                     difference,
@@ -794,7 +794,7 @@ void wf_si_send_open_ack(char* r7, WFSiFileList* item, int)
                 break;
             }
             if ((1 << bit) & mask) {
-                item->ref++;
+                item->ref_value++;
                 ((WFSiMessage*)r7)->arg = item->own_id;
             }
             r7 += sizeof(WFSiMessage);
@@ -803,9 +803,9 @@ void wf_si_send_open_ack(char* r7, WFSiFileList* item, int)
     OS_RestoreInterrupts(saved);
 }
 
-WFSiFileList* wf_si_find_alive(WFSParentContext* area, int offset, int size)
+WFSiFileList* wf_si_find_alive(WFSParentContext* parent_ctx, int offset, int size)
 {
-    WFSiFileList* item = area->alive_list;
+    WFSiFileList* item = parent_ctx->alive_list;
     if (item == 0)
         return item;
     do {
@@ -817,29 +817,29 @@ WFSiFileList* wf_si_find_alive(WFSParentContext* area, int offset, int size)
     return item;
 }
 
-WFSiFileList* wf_si_find_busy(WFSParentContext* area, int offset, int size)
+WFSiFileList* wf_si_find_busy(WFSParentContext* parent_ctx, int offset, int size)
 {
     WFSiFileList* item;
-    item = area->busy_list;
+    item = parent_ctx->busy_list;
     while (item != 0) {
-        if (item->stat == 1 && item->rom_src == offset && item->rom_len == size) {
+        if (item->stat == 1 && item->rom_source == offset && item->rom_len == size) {
             break;
         }
         item = item->next;
     }
     if (item == 0) {
-        item = wf_si_from_free_to_busy(area);
-        item->ref = 0;
-        item->rom_src = offset;
+        item = wf_si_from_free_to_busy(parent_ctx);
+        item->ref_value = 0;
+        item->rom_source = offset;
         item->rom_len = size;
         wf_si_notify_busy();
     }
     return item;
 }
 
-WFSiFileList* wf_si_find_alive_for_id(WFSParentContext* area, int blockId)
+WFSiFileList* wf_si_find_alive_for_id(WFSParentContext* parent_ctx, int blockId)
 {
-    WFSiFileList* item = area->alive_list;
+    WFSiFileList* item = parent_ctx->alive_list;
     if (item == 0)
         return item;
     do {
@@ -871,33 +871,33 @@ void wf_si_move_list(WFSiFileList** from, WFSiFileList** to, WFSiFileList* item)
     OS_RestoreInterrupts(saved);
 }
 
-WFSiFileList* wf_si_from_free_to_busy(WFSParentContext* area)
+WFSiFileList* wf_si_from_free_to_busy(WFSParentContext* parent_ctx)
 {
     WFSiFileList* item;
-    item = area->free_list;
-    wf_si_move_list(&area->free_list, &area->busy_list, item);
+    item = parent_ctx->free_list;
+    wf_si_move_list(&parent_ctx->free_list, &parent_ctx->busy_list, item);
     item->stat = 1;
-    area->busy_count += 1;
+    parent_ctx->busy_count += 1;
     return item;
 }
 
-void wf_si_from_busy_to_alive(WFSParentContext* area, WFSiFileList* item)
+void wf_si_from_busy_to_alive(WFSParentContext* parent_ctx, WFSiFileList* item)
 {
-    wf_si_move_list(&area->busy_list, &area->alive_list, item);
+    wf_si_move_list(&parent_ctx->busy_list, &parent_ctx->alive_list, item);
     item->stat = WFS_NODE_READY;
 }
 
-void wf_si_from_alive_to_busy(WFSParentContext* area, WFSiFileList* item)
+void wf_si_from_alive_to_busy(WFSParentContext* parent_ctx, WFSiFileList* item)
 {
-    wf_si_move_list(&area->alive_list, &area->busy_list, item);
+    wf_si_move_list(&parent_ctx->alive_list, &parent_ctx->busy_list, item);
     item->stat = WFS_NODE_RELEASING;
 }
 
-void wf_si_from_busy_to_free(WFSParentContext* area, WFSiFileList* item)
+void wf_si_from_busy_to_free(WFSParentContext* parent_ctx, WFSiFileList* item)
 {
-    wf_si_move_list(&area->busy_list, &area->free_list, item);
+    wf_si_move_list(&parent_ctx->busy_list, &parent_ctx->free_list, item);
     item->stat = 0;
-    area->busy_count -= 1;
+    parent_ctx->busy_count -= 1;
 }
 
 void wf_si_read_request(FSFile* file)
@@ -1000,14 +1000,14 @@ void wf_si_port_callback(void* arg)
 void WFSi_ForceWakeupCard(void)
 {
     OSIntrMode state;
-    u32 ie;
-    u32 iflags;
+    u32 irq_enable;
+    u32 irq_flags;
 
     state = OS_DisableInterrupts();
-    ie = REG_IE;
-    iflags = REG_IF;
+    irq_enable = REG_IE;
+    irq_flags = REG_IF;
 
-    if ((iflags & OS_IE_CARD_DATA) && !(ie & OS_IE_CARD_DATA)) {
+    if ((irq_flags & OS_IE_CARD_DATA) && !(irq_enable & OS_IE_CARD_DATA)) {
         OS_EnableIrqMask(OS_IE_CARD_DATA);
         OS_PutString(s_force_wakeup_card_message);
         g_wfs_stat = 0x80000000;
@@ -1042,21 +1042,21 @@ void wf_si_on_parent_system_callback(void* arg)
             r6 = sb * sizeof(WFSiMessage);
             raw_msg* m = (raw_msg*)cmd->u.user_data.data;
             char* base = g_wfs_work_context;
-            WFSParentContext* area = (WFSParentContext*)base;
+            WFSParentContext* parent_ctx = (WFSParentContext*)base;
             int kind;
 
             *(int*)(base + r6) = *(int*)m;
             *(int*)(g_wfs_recv_msg_args + r6) = m->w1;
             g_wfs_recv_msg_packet_lows[r6] = m->b8;
             {
-                u8* b9b = g_wfs_recv_msg_tail_bytes;
-                u8* d9 = b9b + r6;
-                u8 b9v = m->b9;
-                u8 bav = m->ba;
-                b9b = b9b ? b9b : b9b;
-                b9b[r6] = b9v;
-                d9[1] = bav;
-                d9[2] = m->bb;
+                u8* dst_bytes = g_wfs_recv_msg_tail_bytes;
+                u8* dst_d9 = dst_bytes + r6;
+                u8 byte_b9 = m->b9;
+                u8 byte_ba = m->ba;
+                dst_bytes = dst_bytes ? dst_bytes : dst_bytes;
+                dst_bytes[r6] = byte_b9;
+                dst_d9[1] = byte_ba;
+                dst_d9[2] = m->bb;
             }
 
             kind = m->unk_0;
@@ -1067,23 +1067,23 @@ void wf_si_on_parent_system_callback(void* arg)
                     u32 unk18v = m->w1;
                     int val_value = (m->unk_4 << 8) | m->b8;
 
-                    if (area->is_changing != 0 || val_value != g_wfs_work.parent_packet_size) {
-                        area->is_changing = 1;
-                        area->deny_bitmap |= (1 << sb);
-                        area->busy_bitmap |= (1 << sb);
+                    if (parent_ctx->is_changing != 0 || val_value != g_wfs_work.parent_packet_size) {
+                        parent_ctx->is_changing = 1;
+                        parent_ctx->deny_bitmap |= (1 << sb);
+                        parent_ctx->busy_bitmap |= (1 << sb);
                     } else {
-                        WFSiFileList* p = wf_si_find_alive(area, unk18v, nib1);
+                        WFSiFileList* p = wf_si_find_alive(parent_ctx, unk18v, nib1);
 
                         if (p != 0) {
-                            area->ack_bitmap |= (1 << sb);
+                            parent_ctx->ack_bitmap |= (1 << sb);
                             *(int*)(base + r6 + 4) = p->own_id;
-                            p->ref += 1;
+                            p->ref_value += 1;
                         } else {
-                            WFSiFileList* q = wf_si_find_busy(area, unk18v, nib1);
+                            WFSiFileList* q = wf_si_find_busy(parent_ctx, unk18v, nib1);
                             q->req_bitmap |= (1 << sb);
                         }
 
-                        area->busy_bitmap |= (1 << sb);
+                        parent_ctx->busy_bitmap |= (1 << sb);
                     }
                     break;
                 }
@@ -1091,12 +1091,12 @@ void wf_si_on_parent_system_callback(void* arg)
                     OSIntrMode saved = OS_DisableInterrupts();
                     WFSiFileList* p;
 
-                    area->ack_bitmap |= (1 << sb);
+                    parent_ctx->ack_bitmap |= (1 << sb);
                     p = wf_si_find_alive_for_id((WFSParentContext*)base, m->w1);
 
                     if (p != 0) {
-                        p->ref -= 1;
-                        if (p->ref <= 0) {
+                        p->ref_value -= 1;
+                        if (p->ref_value <= 0) {
                             p->req_bitmap = 0;
                             WBT_UnregisterBlock(m->w1);
                             wf_si_from_alive_to_busy((WFSParentContext*)base, p);
@@ -1336,7 +1336,7 @@ void WFS_Init(
         void* allocArg
 )
 {
-    WFSWork* G = &g_wfs_work;
+    WFSWork* wfs_state = &g_wfs_work;
     OSIntrMode state = OS_DisableInterrupts();
     if (g_wfs_initialized != 0) {
         OS_RestoreInterrupts(state);
@@ -1344,27 +1344,27 @@ void WFS_Init(
         g_wfs_initialized = 1;
         OS_RestoreInterrupts(state);
 
-        G->m_is_parent = is_parent;
-        G->port = port;
-        G->send_idle = 0;
-        G->is_running = 0;
-        G->state = 1;
-        G->m_state_func = stateCallback;
-        G->alloc_func = allocFunc;
-        G->alloc_arg = allocArg;
-        G->target_file = 0;
-        G->table_size = 0;
-        G->table = 0;
-        G->parent_packet_size = 0;
-        G->child_packet_size = WFS_PACKET_OVERHEAD;
+        wfs_state->m_is_parent = is_parent;
+        wfs_state->port = port;
+        wfs_state->send_idle = 0;
+        wfs_state->is_running = 0;
+        wfs_state->state = 1;
+        wfs_state->m_state_func = stateCallback;
+        wfs_state->alloc_func = allocFunc;
+        wfs_state->alloc_arg = allocArg;
+        wfs_state->target_file = 0;
+        wfs_state->table_size = 0;
+        wfs_state->table = 0;
+        wfs_state->parent_packet_size = 0;
+        wfs_state->child_packet_size = WFS_PACKET_OVERHEAD;
         g_wfs_unused_flag = 0;
         if (WM_SetPortCallback((u16)port, wf_si_port_callback, 0) != 0)
             OS_Terminate();
         FS_Init(FS_DMA_NOT_USE);
 
-        if (G->m_is_parent != 0) {
+        if (wfs_state->m_is_parent != 0) {
             {
-                char* base = (char*)&G->context;
+                char* base = (char*)&wfs_state->context;
                 WFSiFileList* item;
                 WFSiFileList* next;
                 WFSiFileList* saved;
@@ -1383,53 +1383,53 @@ void WFS_Init(
                     do {
                         item->next = item + 1;
                         FS_InitFile(&item->file);
-                        item->ref = (int)zero;
+                        item->ref_value = (int)zero;
                         item->stat = (int)zero;
                         item->own_id = (((int)item + 0xcc00cc0) - (int)saved) / FILE_SHARE_NODE_SIZE;
                         item += 1;
                     } while (item + 1 < end);
                 }
                 item->next = 0;
-                WFSParentContext* area = (WFSParentContext*)base;
-                area->sync_bitmap = 0;
-                area->ack_bitmap = 0;
-                area->msg_busy = 0;
-                area->alive_list = 0;
-                area->busy_list = 0;
-                G->parent_packet_size = WFS_PARENT_PACKET_SIZE;
-                area->all_bitmap = 1;
-                area->busy_bitmap = 0;
-                area->is_changing = 0;
-                area->deny_bitmap = 0;
-                area->busy_count = 0;
-                area->new_packet_size = G->parent_packet_size;
+                WFSParentContext* parent_ctx = (WFSParentContext*)base;
+                parent_ctx->sync_bitmap = 0;
+                parent_ctx->ack_bitmap = 0;
+                parent_ctx->msg_busy = 0;
+                parent_ctx->alive_list = 0;
+                parent_ctx->busy_list = 0;
+                wfs_state->parent_packet_size = WFS_PARENT_PACKET_SIZE;
+                parent_ctx->all_bitmap = 1;
+                parent_ctx->busy_bitmap = 0;
+                parent_ctx->is_changing = 0;
+                parent_ctx->deny_bitmap = 0;
+                parent_ctx->busy_count = 0;
+                parent_ctx->new_packet_size = wfs_state->parent_packet_size;
                 flush_file_share_area(base, sizeof(WFSParentContext));
                 DC_WaitWriteBufferEmpty();
-                WBT_InitParent(G->parent_packet_size, G->child_packet_size, wf_si_on_parent_system_callback);
+                WBT_InitParent(wfs_state->parent_packet_size, wfs_state->child_packet_size, wf_si_on_parent_system_callback);
                 wf_si_load_tables();
             }
             {
-                WFSParentContext* area = &G->context.parent;
+                WFSParentContext* parent_ctx = &wfs_state->context.parent;
                 WFSiFileList* nd;
-                nd = area->free_list;
-                area->free_list = nd->next;
+                nd = parent_ctx->free_list;
+                parent_ctx->free_list = nd->next;
                 MI_CpuClear8(nd, FILE_SHARE_NODE_SIZE);
 
                 WBT_RegisterBlock(
                         &nd->info,
                         WFS_TABLE_BLOCK_ID,
                         g_wbt_block_user_data,
-                        G->table,
+                        wfs_state->table,
                         g_wfs_work.table_size,
                         0
                 );
-                nd->next = area->alive_list;
-                area->alive_list = nd;
-                nd->ref = 1;
+                nd->next = parent_ctx->alive_list;
+                parent_ctx->alive_list = nd;
+                nd->ref_value = 1;
                 wf_si_create_task_thread();
             }
         } else {
-            char* base = (char*)&G->context;
+            char* base = (char*)&wfs_state->context;
             WFSChildContext* arr = (WFSChildContext*)base;
             int index;
             char* p;
@@ -1444,10 +1444,10 @@ void WFS_Init(
             }
             arr->recv_pkt_bmp_buf = 0;
             arr->block_id = 0;
-            G->parent_packet_size = WFS_CHILD_INIT_PACKET_SIZE;
+            wfs_state->parent_packet_size = WFS_CHILD_INIT_PACKET_SIZE;
             arr->max_file_size = WFS_MAX_FILE_SIZE;
             wf_si_realloc_bitmap(arr, -1);
-            G->parent_packet_size = 0;
+            wfs_state->parent_packet_size = 0;
             wf_si_load_tables();
             wf_si_realloc_bitmap(arr, g_wfs_work.table_size);
             flush_file_share_area(base, sizeof(WFSChildContext));
@@ -2250,8 +2250,8 @@ void* link_allocate_or_free(void* arg, unsigned int size, void* ptr)
 
 void link_step_wireless(void)
 {
-    s32 timeout;
-    s32 synced;
+    s32 timeout_ticks;
+    s32 synced_count;
     u16(*mac)[3];
     s32 slot;
     MBUserInfo* user;
@@ -2286,12 +2286,12 @@ void link_step_wireless(void)
         link_allocate_buffers(2);
         g_link_needs_buffers = 0;
     }
-    synced = 0;
-    timeout = g_link_initialized != 0 ? LINK_STEP_TIMEOUT : LINK_START_TIMEOUT;
+    synced_count = 0;
+    timeout_ticks = g_link_initialized != 0 ? LINK_STEP_TIMEOUT : LINK_START_TIMEOUT;
     g_link_status_flags |= LINK_STATUS_BUSY;
     g_link_status_flags &= (u16)~LINK_STATUS_CHANNEL_MASK;
     g_link_status_flags |= (g_link_channel << 8) & LINK_STATUS_CHANNEL_MASK;
-    while (!synced && timeout != 0) {
+    while (!synced_count && timeout_ticks != 0) {
         if (g_profile_exchange_countdown != 0) {
             if (g_link_status_flags & LINK_STATUS_RECEIVED) {
                 g_profile_exchange_countdown--;
@@ -2338,45 +2338,45 @@ void link_step_wireless(void)
                     wireless_start_as_child();
                     WFS_Init(0, 1, &link_on_wfs_state_changed, &link_allocate_or_free, 0);
                 }
-                synced = 0;
+                synced_count = 0;
                 break;
             case WIRELESS_ERROR:
-                synced = 0;
+                synced_count = 0;
                 break;
             case WIRELESS_STARTING:
-                synced = 0;
+                synced_count = 0;
                 break;
             case WIRELESS_PARENT:
-                synced = wireless_step_data_sharing(g_link_send_packet, &send_status);
-                if (synced != 0) {
+                synced_count = wireless_step_data_sharing(g_link_send_packet, &send_status);
+                if (synced_count != 0) {
                     g_link_status_flags |= LINK_STATUS_RECEIVED | LINK_STATUS_SHARING;
                 }
                 if (g_player_input_records[0].flags & INPUT_RECORD_LOAD_SIGNAL) {
-                    synced = 1;
+                    synced_count = 1;
                 }
                 break;
             case WIRELESS_CHILD:
                 if ((g_local_input_record.flags & INPUT_RECORD_LOAD_REQUEST)
                     && (g_player_input_records[0].flags & INPUT_RECORD_LOAD_SIGNAL)) {
-                    synced = 1;
+                    synced_count = 1;
                 } else {
-                    synced = wireless_step_data_sharing(g_link_send_packet, &send_status);
-                    if (synced != 0) {
+                    synced_count = wireless_step_data_sharing(g_link_send_packet, &send_status);
+                    if (synced_count != 0) {
                         g_link_status_flags |= LINK_STATUS_RECEIVED | LINK_STATUS_SHARING;
                     }
                     if (g_local_input_record.flags & INPUT_RECORD_LOAD_REQUEST) {
-                        synced = 1;
+                        synced_count = 1;
                     }
                 }
                 break;
             default:
-                synced = 0;
+                synced_count = 0;
                 break;
         }
         if (g_link_status_flags & LINK_STATUS_RECEIVED) {
             g_link_local_player_id = wireless_get_aid();
             g_link_present_player_count = 0;
-            timeout = LINK_STEP_TIMEOUT;
+            timeout_ticks = LINK_STEP_TIMEOUT;
             host_pkt = (u8*)wireless_get_shared_data(0);
             if (host_pkt != 0) {
                 MI_CpuCopy8(host_pkt, &g_player_input_records[0].flags, sizeof(u16));
@@ -2422,7 +2422,7 @@ void link_step_wireless(void)
                                     break;
                             }
                         }
-                        synced = 0;
+                        synced_count = 0;
                     } else {
                         for (aid = 0; aid < LINK_MAX_PLAYERS; aid++) {
                             pkt = (u8*)wireless_get_shared_data(aid);
@@ -2559,26 +2559,26 @@ void link_step_wireless(void)
                                     g_local_input_record.frame = g_player_input_records[0].frame;
                                     g_link_status_flags |= LINK_STATUS_FRAME_MISMATCH;
                                     if (g_link_resync_countdown == 0) {
-                                        synced = 0;
+                                        synced_count = 0;
                                     }
                                     break;
                                 }
                             }
                         } else {
-                            synced = 0;
+                            synced_count = 0;
                         }
                     }
                 } else {
-                    synced = 0;
+                    synced_count = 0;
                 }
             } else {
-                synced = 0;
+                synced_count = 0;
             }
         }
-        if (timeout != 0) {
-            timeout--;
+        if (timeout_ticks != 0) {
+            timeout_ticks--;
         }
-        if (synced == 0) {
+        if (synced_count == 0) {
             wait_for_v_blank_veneer();
             if (g_link_status_flags & LINK_STATUS_RECEIVED) {
                 wait_for_v_blank_veneer();
@@ -2586,7 +2586,7 @@ void link_step_wireless(void)
         }
     }
     g_link_status_flags &= (u16)~LINK_STATUS_BUSY;
-    if (timeout != 0) {
+    if (timeout_ticks != 0) {
         own = &g_player_input_records[g_link_local_player_id];
         for (ver_idx = 0, ver_rec = g_player_input_records; ver_idx < LINK_MAX_PLAYERS;
              ver_idx++, ver_rec++) {

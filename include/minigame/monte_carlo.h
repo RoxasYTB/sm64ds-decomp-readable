@@ -35,14 +35,14 @@ typedef char DMgMCarloCardObjCSizeMustBe0x30[sizeof(dMgMCarloCardObj_c) == 0x30 
 
 struct dScMgMCarlo_c : dScMgSingle3DBase_c {
     enum MatchRoundState {
-        STATE_START_PROMPT = 1,
-        STATE_INITIAL_DEAL,
-        STATE_PLAY,
-        STATE_FREE_GFX,
-        STATE_WAIT_DEALER,
-        STATE_HIDE_CARDS,
-        STATE_FLIP_CARDS,
-        STATE_EXIT_DELAY
+        STEP_START_PROMPT = 1,
+        STEP_INITIAL_DEAL,
+        STEP_PLAY_ROUND,
+        STEP_FREE_GFX,
+        STEP_WAIT_DEALER,
+        STEP_HIDE_CARDS,
+        STEP_FLIP_CARDS,
+        STEP_EXIT_DELAY
     };
 
     virtual ~dScMgMCarlo_c()

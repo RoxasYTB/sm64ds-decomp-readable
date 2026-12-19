@@ -65,19 +65,19 @@ int OS_TryLockMutex(OSMutex* mutex)
 {
     OSIntrMode saved = OS_DisableInterrupts();
     OSThread* current = OSi_ThreadInfo.current;
-    int locked;
+    int was_locked;
     if (mutex->thread == 0) {
         mutex->thread = current;
         mutex->count++;
-        locked = 1;
+        was_locked = 1;
     } else if (mutex->thread == current) {
         mutex->count++;
-        locked = 1;
+        was_locked = 1;
     } else {
-        locked = 0;
+        was_locked = 0;
     }
     OS_RestoreInterrupts(saved);
-    return locked;
+    return was_locked;
 }
 
 void OSi_EnqueueTail(OSThread* thread, OSMutex* mutex)

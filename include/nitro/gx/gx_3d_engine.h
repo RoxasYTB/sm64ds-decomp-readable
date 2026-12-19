@@ -104,13 +104,13 @@ static inline void G3X_EdgeMarking(bool enable)
     }
 }
 
-#define G3X_AlphaTest(enable, ref)                                                     \
+#define G3X_AlphaTest(enable, ref_alpha)                                                     \
     do {                                                                               \
         if (enable) {                                                                  \
             REG_DISP3DCNT = (u16)(REG_DISP3DCNT & ~(REG_G3X_DISP3DCNT_RO_MASK |         \
                                                     REG_G3X_DISP3DCNT_GO_MASK) |        \
                                   REG_G3X_DISP3DCNT_ATE_MASK);                          \
-            REG_ALPHA_TEST_REF = (u16)(ref);                                           \
+            REG_ALPHA_TEST_REF = (u16)(ref_alpha);                                           \
         } else {                                                                       \
             REG_DISP3DCNT &= (u16) ~(REG_G3X_DISP3DCNT_ATE_MASK |                      \
                                      REG_G3X_DISP3DCNT_RO_MASK |                       \
@@ -118,6 +118,6 @@ static inline void G3X_EdgeMarking(bool enable)
         }                                                                              \
     } while (0)
 
-#define G3X_SetFogColor(rgb, alpha) (REG_FOG_COLOR = (u32)((rgb) | ((alpha) << 16)))
+#define G3X_SetFogColor(fog_rgb_value, alpha) (REG_FOG_COLOR = (u32)((fog_rgb_value) | ((alpha) << 16)))
 
 #endif

@@ -1,10 +1,10 @@
 #include "engine/math/vector3.h"
-void vec3_asr(FxVec3* d, FxVec3* s, int sh)
+void vec3_asr(FxVec3* d, FxVec3* src_v3, int shift_bits)
 {
-    int a = s->x;
-    int b = s->y;
-    int c = s->z;
-    d->x = a >> sh;
-    d->y = b >> sh;
-    d->z = c >> sh;
+    int a = src_v3->x;
+    int b = src_v3->y;
+    int c = src_v3->z;
+    d->x = a >> shift_bits;
+    d->y = b >> shift_bits;
+    d->z = c >> shift_bits;
 }

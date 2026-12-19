@@ -3,14 +3,14 @@
 dM3dGLin::~dM3dGLin()
 { }
 
-void dM3dGLin::assign_from(const FxVec3& start_, const FxVec3& end_)
+void dM3dGLin::assign_from(const FxVec3& start_in, const FxVec3& end_in)
 {
-    start.x = start_.x;
-    start.y = start_.y;
-    start.z = start_.z;
-    end.x = end_.x;
-    end.y = end_.y;
-    end.z = end_.z;
+    start.x = start_in.x;
+    start.y = start_in.y;
+    start.z = start_in.z;
+    end.x = end_in.x;
+    end.y = end_in.y;
+    end.z = end_in.z;
 }
 
 FxVec3 dM3dGLin::get_start() const

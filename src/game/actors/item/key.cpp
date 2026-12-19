@@ -67,53 +67,53 @@ void load_and_set_music_layer3(unsigned int music_id);
 
 enum {
     ACTOR_OBJ_KEY = 0x11a,
-    KEY_KIND_STAR = 7,
-    ANIM_CARRY = 3,
-    EVENT_KEY = 0x1d,
-    FLAG_CAM_TAKEOVER = 0x4000000,
-    FLAG_HIDE = 0x40000,
-    HIT_PLAYER = 0x400000,
-    CC_DISABLED = 1,
+    KEY_KIND_POWER_STAR = 7,
+    KEY_ANIM_CARRY = 3,
+    KEY_EVENT = 0x1d,
+    KEY_FLAG_CAMERA_TAKEOVER = 0x4000000,
+    KEY_FLAG_HIDDEN = 0x40000,
+    KEY_HIT_PLAYER = 0x400000,
+    KEY_HITBOX_OFF = 1,
     FX_FALL = 0x81,
     FX_BURST_A = 0x82,
     FX_BURST_B = 0x83,
     SND_LAND = 0x36,
     SND_APPEAR = 0x57,
-    MUSIC_KEY = 0x17,
-    Y_LOOK = 0x64000,
-    Y_SPARK = 0x1c000,
-    Y_BONE = 0x48000,
+    KEY_MUSIC = 0x17,
+    KEY_LOOK_Y = 0x64000,
+    KEY_SPARK_Y = 0x1c000,
+    KEY_BONE_Y = 0x48000,
     SPIN_FAST = 0x400,
     SPIN_STEP = 0x100,
-    SCALE_STAR = 0x2000,
-    SCALE_KEY = 0x3000,
-    GRAVITY = -0x2000,
-    TERMINAL_VY = -0x32000,
-    POP_VY = 0x23000,
-    STAR_CLSN_R = 0xa0000,
-    KEY_CLSN_R = 0x48000,
-    STAR_CC_H = 0xfa000,
-    KEY_CC_H = 0x64000,
-    CC_R = 0x50000,
-    CC_FLAGS = 0x800003,
-    CC_VULN = 0x8000,
-    SHADOW_R = 0x96000,
-    SHADOW_DEPTH = 0x3e8000,
-    SHADOW_OPACITY = 15,
-    BONE_Y_MUL = 35,
-    ANIM_FLAGS = 0x40000000,
-    ANIM_SPEED = 0x1000,
-    JUMP_FRAMES = 30,
-    JUMP_HEIGHT = 0x190000,
-    JUMP_TARGET_Y = 0x64000,
-    CAM_Y = 0x78000,
-    LAND_Y = 0xa000,
+    KEY_SCALE_STAR = 0x2000,
+    KEY_SCALE_KEY = 0x3000,
+    KEY_GRAVITY = -0x2000,
+    KEY_TERMINAL_SPEED_Y = -0x32000,
+    KEY_POP_SPEED_Y = 0x23000,
+    KEY_STAR_COLLISION_RADIUS = 0xa0000,
+    KEY_COLLISION_RADIUS = 0x48000,
+    KEY_STAR_HITBOX_HEIGHT = 0xfa000,
+    KEY_HITBOX_HEIGHT = 0x64000,
+    KEY_HITBOX_RADIUS = 0x50000,
+    KEY_HITBOX_FLAGS = 0x800003,
+    KEY_HITBOX_VULNERABLE = 0x8000,
+    KEY_SHADOW_RADIUS = 0x96000,
+    KEY_SHADOW_DEPTH = 0x3e8000,
+    KEY_SHADOW_OPACITY = 15,
+    KEY_BONE_Y_FACTOR = 35,
+    KEY_ANIM_FLAGS = 0x40000000,
+    KEY_ANIM_SPEED = 0x1000,
+    KEY_JUMP_FRAMES = 30,
+    KEY_JUMP_HEIGHT = 0x190000,
+    KEY_JUMP_TARGET_Y = 0x64000,
+    KEY_CAMERA_Y = 0x78000,
+    KEY_LAND_Y = 0xa000,
     SND_FLY = 0x73,
     SND_BOUNCE = 0x74,
-    FLY_VY = 0x50000,
-    BOUNCE_VY = 0x41000,
-    HOVER_Y = 0xc8000,
-    CAM_STEP = 0x28000,
+    KEY_FLY_SPEED_Y = 0x50000,
+    KEY_BOUNCE_SPEED_Y = 0x41000,
+    KEY_HOVER_Y = 0xc8000,
+    KEY_CAMERA_STEP = 0x28000,
     FX_TRAIL_A = 0xb4,
     FX_TRAIL_B = 0xb5,
     FX_TRAIL_C = 0xb6
@@ -177,12 +177,12 @@ void daObjKey_c::aim_arc_to(FxVec3* target, int height)
         int s0 = CoreLib::sqrt(height);
         int s1 = CoreLib::sqrt(height + dy);
         int s2 = CoreLib::sqrt(height);
-        dy = (s0 * JUMP_FRAMES) / (s1 + s2);
+        dy = (s0 * KEY_JUMP_FRAMES) / (s1 + s2);
     }
     {
         int left = -(height << 1);
         int den = dy * dy;
-        height = JUMP_FRAMES - dy;
+        height = KEY_JUMP_FRAMES - dy;
         m_vert_accel = left / den;
     }
     if (target->y >= m_pos.y) {
@@ -196,8 +196,8 @@ void daObjKey_c::aim_arc_to(FxVec3* target, int height)
             a = -a;
         m_speed.y = (dy + 1) * a;
     }
-    m_terminal_velocity = TERMINAL_VY;
-    m_horz_speed = vec3_horz_dist(&m_pos, target) / JUMP_FRAMES;
+    m_terminal_velocity = KEY_TERMINAL_SPEED_Y;
+    m_horz_speed = vec3_horz_dist(&m_pos, target) / KEY_JUMP_FRAMES;
     m_prev_angle.y = vec3_horz_angle(&m_pos, target);
 }
 
@@ -230,7 +230,7 @@ void daObjKey_c::set_collect_anim(int anim)
         return;
     }
     m_anim_id = anim;
-    m_anm_model.set_anim((BCAFile*)(s_key_animation_files[anim]->file_ptr), ANIM_FLAGS, ANIM_SPEED, 0);
+    m_anm_model.set_anim((BCAFile*)(s_key_animation_files[anim]->file_ptr), KEY_ANIM_FLAGS, KEY_ANIM_SPEED, 0);
 }
 
 void daObjKey_c::state_fly_to_center()
@@ -245,8 +245,8 @@ void daObjKey_c::state_fly_to_center()
             FxVec3* lookAt;
             FxVec3* pos;
             FxVec3* cam_look_at;
-            m_flags |= FLAG_CAM_TAKEOVER;
-            g_next_actor_update_mask |= FLAG_CAM_TAKEOVER;
+            m_flags |= KEY_FLAG_CAMERA_TAKEOVER;
+            g_next_actor_update_mask |= KEY_FLAG_CAMERA_TAKEOVER;
             lookAt = &cam->lookAt;
             cam_look_at = &m_cam_look_at;
             m_cam_look_at.x = lookAt->x;
@@ -275,11 +275,11 @@ void daObjKey_c::state_fly_to_center()
             center1.x = 0;
             center1.y = 0;
             center1.z = 0;
-            m_speed.y = FLY_VY;
+            m_speed.y = KEY_FLY_SPEED_Y;
             m_horz_speed = vec3_horz_dist(&m_pos, &center1) / OBJ_KEY_FLY_FRAMES;
             m_prev_angle.y = vec3_horz_angle(&m_pos, &center1);
             m_bounce_count = 0;
-            m_vert_accel = GRAVITY;
+            m_vert_accel = KEY_GRAVITY;
             DialogMessage::end_talk();
             break;
         }
@@ -288,8 +288,8 @@ void daObjKey_c::state_fly_to_center()
             v.x = m_pos.x;
             v.y = m_pos.y;
             v.z = m_pos.z;
-            v.y = v.y + Y_LOOK;
-            approach_linear(m_cam_look_at, v, CAM_STEP);
+            v.y = v.y + KEY_LOOK_Y;
+            approach_linear(m_cam_look_at, v, KEY_CAMERA_STEP);
             cam->set_look_at(m_cam_look_at);
             center2.x = 0;
             center2.y = 0;
@@ -300,7 +300,7 @@ void daObjKey_c::state_fly_to_center()
                     int floor = m_home_pos.y;
                     if (m_pos.y < floor) {
                         m_pos.y = floor;
-                        m_speed.y = BOUNCE_VY;
+                        m_speed.y = KEY_BOUNCE_SPEED_Y;
                         m_horz_speed = 0;
                         m_bounce_count++;
                         Audio::play_bank3(SND_BOUNCE, m_cam_space_pos);
@@ -308,17 +308,17 @@ void daObjKey_c::state_fly_to_center()
                 }
             } else {
                 if (m_speed.y < 0) {
-                    int hover = m_home_pos.y + HOVER_Y;
+                    int hover = m_home_pos.y + KEY_HOVER_Y;
                     if (m_pos.y < hover) {
                         m_pos.y = hover;
                         m_speed.y = 0;
                         m_vert_accel = 0;
                         m_step++;
                         m_state_timer = 0;
-                        md_cc_ac_pos_c.flags &= ~CC_DISABLED;
+                        md_cc_ac_pos_c.flags &= ~KEY_HITBOX_OFF;
                         cam->m_flags &= ~CAMERA_FLAG_SCRIPT_HOLD;
-                        m_flags &= ~FLAG_CAM_TAKEOVER;
-                        g_next_actor_update_mask &= ~FLAG_CAM_TAKEOVER;
+                        m_flags &= ~KEY_FLAG_CAMERA_TAKEOVER;
+                        g_next_actor_update_mask &= ~KEY_FLAG_CAMERA_TAKEOVER;
                     }
                 }
             }
@@ -332,7 +332,7 @@ void daObjKey_c::state_fly_to_center()
             found = dActor_c::find_with_id(id);
             if (found == 0)
                 break;
-            if ((md_cc_ac_pos_c.hit_flags & HIT_PLAYER) == 0)
+            if ((md_cc_ac_pos_c.hit_flags & KEY_HIT_PLAYER) == 0)
                 break;
             collect_last_key((daPly_c&)*found);
             return;
@@ -364,7 +364,7 @@ void daObjKey_c::state_star_jump()
         v.x = m_pos.x;
         v.y = m_pos.y;
         v.z = m_pos.z;
-        v.y = v.y + Y_SPARK;
+        v.y = v.y + KEY_SPARK_Y;
         mParticleID[0] = ParticleFx::EffectSystem::New(mParticleID[0], FX_FALL, v.x, v.y, v.z, 0, 0);
     }
     if (m_step >= JUMP_STEP_LAND)
@@ -376,8 +376,8 @@ void daObjKey_c::state_star_jump()
             FxVec3* pos;
             daPly_c* player;
             s32* player_pos;
-            m_flags |= FLAG_CAM_TAKEOVER;
-            g_next_actor_update_mask |= FLAG_CAM_TAKEOVER;
+            m_flags |= KEY_FLAG_CAMERA_TAKEOVER;
+            g_next_actor_update_mask |= KEY_FLAG_CAMERA_TAKEOVER;
             lookAt = &cam->lookAt;
             m_saved_cam_look_at.x = lookAt->x;
             pos = &cam->pos;
@@ -390,18 +390,18 @@ void daObjKey_c::state_star_jump()
             v.x = m_pos.x;
             v.y = m_pos.y;
             v.z = m_pos.z;
-            v.y = v.y + Y_LOOK;
+            v.y = v.y + KEY_LOOK_Y;
             cam->set_look_at(v);
             player = closest_player();
             player_pos = &player->m_pos.x;
             v.x = player_pos[0];
             v.y = player_pos[1];
             v.z = player_pos[2];
-            v.y = v.y + CAM_Y;
+            v.y = v.y + KEY_CAMERA_Y;
             cam->set_pos(v);
             m_jump_target.x = v.x;
             m_jump_target.z = -v.z;
-            m_jump_target.y = JUMP_TARGET_Y;
+            m_jump_target.y = KEY_JUMP_TARGET_Y;
             if (v.x >= -FX32_CONST(500))
                 m_jump_target.x = v.x - FX32_CONST(300);
             else
@@ -421,7 +421,7 @@ void daObjKey_c::state_star_jump()
             target.x = m_jump_target.x;
             target.y = m_jump_target.y;
             target.z = m_jump_target.z;
-            aim_arc_to(&target, JUMP_HEIGHT);
+            aim_arc_to(&target, KEY_JUMP_HEIGHT);
             m_step++;
             return;
         }
@@ -433,9 +433,9 @@ void daObjKey_c::state_star_jump()
             m_pos.x = m_jump_target.x;
             m_pos.y = m_jump_target.y;
             m_pos.z = m_jump_target.z;
-            m_pos.y += LAND_Y;
-            m_speed.y = POP_VY;
-            m_vert_accel = GRAVITY;
+            m_pos.y += KEY_LAND_Y;
+            m_speed.y = KEY_POP_SPEED_Y;
+            m_vert_accel = KEY_GRAVITY;
             m_horz_speed = 0;
             m_step++;
             return;
@@ -450,7 +450,7 @@ void daObjKey_c::state_star_jump()
             if (m_with_mesh_clsn.is_on_ground() == 0)
                 return;
             m_step++;
-            md_cc_ac_pos_c.flags &= ~CC_DISABLED;
+            md_cc_ac_pos_c.flags &= ~KEY_HITBOX_OFF;
             mParticleID[0] = 0;
             m_state_timer = 0;
             g_mirror_luigi_request = 1;
@@ -463,8 +463,8 @@ void daObjKey_c::state_star_jump()
             cam->set_look_at(m_saved_cam_look_at);
             cam->set_pos(m_saved_cam_pos);
             cam->m_flags &= ~CAMERA_FLAG_SCRIPT_HOLD;
-            m_flags &= ~FLAG_CAM_TAKEOVER;
-            g_next_actor_update_mask &= ~FLAG_CAM_TAKEOVER;
+            m_flags &= ~KEY_FLAG_CAMERA_TAKEOVER;
+            g_next_actor_update_mask &= ~KEY_FLAG_CAMERA_TAKEOVER;
             m_step++;
             return;
         }
@@ -477,7 +477,7 @@ void daObjKey_c::state_star_jump()
             found = dActor_c::find_with_id(id);
             if (found == 0)
                 return;
-            if ((md_cc_ac_pos_c.hit_flags & HIT_PLAYER) == 0)
+            if ((md_cc_ac_pos_c.hit_flags & KEY_HIT_PLAYER) == 0)
                 return;
             start_collect((daPly_c&)*found);
             m_step++;
@@ -509,8 +509,8 @@ void daObjKey_c::state_drop()
         case DROP_STEP_TAKE_CAMERA: {
             FxVec3* lookAt = &cam->lookAt;
             FxVec3* pos = &cam->pos;
-            m_flags |= FLAG_CAM_TAKEOVER;
-            g_next_actor_update_mask |= FLAG_CAM_TAKEOVER;
+            m_flags |= KEY_FLAG_CAMERA_TAKEOVER;
+            g_next_actor_update_mask |= KEY_FLAG_CAMERA_TAKEOVER;
             m_saved_cam_look_at.x = lookAt->x;
             m_saved_cam_look_at.y = lookAt->y;
             m_saved_cam_look_at.z = lookAt->z;
@@ -521,7 +521,7 @@ void daObjKey_c::state_drop()
             v.x = m_pos.x;
             v.y = m_pos.y;
             v.z = m_pos.z;
-            v.y = v.y + Y_LOOK;
+            v.y = v.y + KEY_LOOK_Y;
             cam->set_look_at(v);
             m_step++;
             return;
@@ -531,12 +531,12 @@ void daObjKey_c::state_drop()
             v.x = m_pos.x;
             v.y = m_pos.y;
             v.z = m_pos.z;
-            v.y = v.y + Y_LOOK;
+            v.y = v.y + KEY_LOOK_Y;
             cam->set_look_at(v);
             v.x = m_pos.x;
             v.y = m_pos.y;
             v.z = m_pos.z;
-            v.y = v.y + Y_SPARK;
+            v.y = v.y + KEY_SPARK_Y;
             mParticleID[0] = ParticleFx::EffectSystem::New(mParticleID[0], FX_FALL, v.x, v.y, v.z, 0, 0);
             if (m_with_mesh_clsn.just_hit_ground()) {
                 m_speed.y = -m_speed.y >> 1;
@@ -548,10 +548,10 @@ void daObjKey_c::state_drop()
             cam->set_look_at(m_saved_cam_look_at);
             cam->set_pos(m_saved_cam_pos);
             cam->m_flags &= ~CAMERA_FLAG_SCRIPT_HOLD;
-            m_flags &= ~FLAG_CAM_TAKEOVER;
-            g_next_actor_update_mask &= ~FLAG_CAM_TAKEOVER;
+            m_flags &= ~KEY_FLAG_CAMERA_TAKEOVER;
+            g_next_actor_update_mask &= ~KEY_FLAG_CAMERA_TAKEOVER;
             m_step++;
-            md_cc_ac_pos_c.flags &= ~CC_DISABLED;
+            md_cc_ac_pos_c.flags &= ~KEY_HITBOX_OFF;
             mParticleID[0] = 0;
             return;
 
@@ -563,7 +563,7 @@ void daObjKey_c::state_drop()
             found = dActor_c::find_with_id(id);
             if (found == 0)
                 return;
-            if ((md_cc_ac_pos_c.hit_flags & HIT_PLAYER) == 0)
+            if ((md_cc_ac_pos_c.hit_flags & KEY_HIT_PLAYER) == 0)
                 return;
             start_collect((daPly_c&)*found);
             m_step++;
@@ -575,7 +575,7 @@ void daObjKey_c::state_drop()
 void daObjKey_c::collect_last_key(daPly_c& player)
 {
     (&player)->start_ending_fly();
-    Event::set_bit(EVENT_KEY);
+    Event::set_bit(KEY_EVENT);
     mark_for_destruction();
 }
 
@@ -591,13 +591,13 @@ void daObjKey_c::start_collect(daPly_c& p)
 
     if (m_state <= 1) {
         player->set_no_control_state(PLAYER_NOCTRL_KEY_EXIT, -1, 0);
-        Audio::load_and_set_music_layer3(MUSIC_KEY);
-    } else if (m_state != KEY_KIND_STAR) {
+        Audio::load_and_set_music_layer3(KEY_MUSIC);
+    } else if (m_state != KEY_KIND_POWER_STAR) {
         player->set_no_control_state(PLAYER_NOCTRL_KEY_EXIT, -1, 0);
-        Audio::load_and_set_music_layer3(MUSIC_KEY);
+        Audio::load_and_set_music_layer3(KEY_MUSIC);
     }
 
-    set_collect_anim(ANIM_CARRY);
+    set_collect_anim(KEY_ANIM_CARRY);
     m_player = player;
     {
         s32* pos = &m_player->m_pos.x;
@@ -605,8 +605,8 @@ void daObjKey_c::start_collect(daPly_c& p)
         m_pos.y = pos[1];
         m_pos.z = pos[2];
         m_angle.y = m_player->m_angle.y;
-        m_flags &= ~FLAG_HIDE;
-        Event::set_bit(EVENT_KEY);
+        m_flags &= ~KEY_FLAG_HIDDEN;
+        Event::set_bit(KEY_EVENT);
     }
 }
 
@@ -632,7 +632,7 @@ void daObjKey_c::update_model_transform()
     if (s_key_model_files[m_state] != 0 && m_anim_id == 0) {
         matrix4_x3_from_rotation_y(&m_model.mat4x3, m_angle.y);
         m_model.mat4x3.t.x = m_pos.x >> 3;
-        m_model.mat4x3.t.y = (m_pos.y + Y_LOOK) >> 3;
+        m_model.mat4x3.t.y = (m_pos.y + KEY_LOOK_Y) >> 3;
         m_model.mat4x3.t.z = m_pos.z >> 3;
     }
     m_shadow_matrix = g_identity_matrix4x3;
@@ -640,26 +640,26 @@ void daObjKey_c::update_model_transform()
     m_shadow_matrix.t.y = m_pos.y >> 3;
     m_shadow_matrix.t.z = m_pos.z >> 3;
     if (m_anm_model.file == g_power_star_wait_animation_file.file_ptr)
-        drop_shadow_rad_height(m_shadow_model, m_shadow_matrix, SHADOW_R, SHADOW_DEPTH, SHADOW_OPACITY);
+        drop_shadow_rad_height(m_shadow_model, m_shadow_matrix, KEY_SHADOW_RADIUS, KEY_SHADOW_DEPTH, KEY_SHADOW_OPACITY);
 }
 
 int daObjKey_c::cleanup_resources()
 {
     unload_key_models(m_state);
     (&g_power_star_wait_animation_file)->release();
-    if (m_state != KEY_KIND_STAR) {
+    if (m_state != KEY_KIND_POWER_STAR) {
         (&g_koopa_key_get_animation_file)->release();
         (&g_koopa_key_get_demo_animation_file)->release();
         (&g_koopa_key_open_animation_file)->release();
         (&g_koopa_key_w_get_animation_file)->release();
     }
-    Event::clear_bit(EVENT_KEY);
+    Event::clear_bit(KEY_EVENT);
     return 1;
 }
 
 int daObjKey_c::render()
 {
-    int hidden = (m_flags & FLAG_HIDE) != 0;
+    int hidden = (m_flags & KEY_FLAG_HIDDEN) != 0;
     if (hidden)
         return 1;
     if (m_anim_id != 0) {
@@ -685,7 +685,7 @@ int daObjKey_c::behavior()
     int animID = m_anim_id;
 
     if (animID != 0) {
-        if (animID == ANIM_CARRY) {
+        if (animID == KEY_ANIM_CARRY) {
             daPly_c* player = m_player;
             if (player != 0) {
                 s32* pos = &player->m_pos.x;
@@ -704,8 +704,8 @@ int daObjKey_c::behavior()
                 VEC_Subtract(&vec, &m_pos, &vec);
                 vec3_lsl_in_place(&vec, OBJ_KEY_TRAIL_OFFSET_SHIFT);
                 VEC_Add(&vec, &m_pos, &vec);
-                vec.y = m_anm_model.data.bones->scale_x * BONE_Y_MUL + vec.y;
-                vec.y = vec.y - Y_BONE;
+                vec.y = m_anm_model.data.bones->scale_x * KEY_BONE_Y_FACTOR + vec.y;
+                vec.y = vec.y - KEY_BONE_Y;
                 mParticleID[0] = ParticleFx::EffectSystem::New(mParticleID[0], FX_BURST_A, vec.x, vec.y, vec.z, 0, 0);
                 mParticleID[1] = ParticleFx::EffectSystem::New(mParticleID[1], FX_BURST_B, vec.x, vec.y, vec.z, 0, 0);
             }
@@ -737,7 +737,7 @@ int daObjKey_c::behavior()
     (this->*s_key_states.slots[m_state])();
     update_model_transform();
     md_cc_ac_pos_c.clear();
-    if (m_state == KEY_KIND_STAR) {
+    if (m_state == KEY_KIND_POWER_STAR) {
         offset7.x = s_key_star_collider_offset.x;
         offset7.y = s_key_star_collider_offset.y;
         offset7.z = s_key_star_collider_offset.z;
@@ -761,18 +761,18 @@ int daObjKey_c::init_resources()
     load_key_models(m_state);
     dExtFrameCtrl_c::load_file(*&g_power_star_wait_animation_file);
 
-    if (m_state == KEY_KIND_STAR) {
+    if (m_state == KEY_KIND_POWER_STAR) {
         if (m_anm_model.set_file((BMDFile*)g_power_star_model_file.file_ptr, 1, 1) == 0)
             return 0;
-        m_anm_model.set_anim((BCAFile*)g_power_star_wait_animation_file.file_ptr, ANIM_FLAGS, ANIM_SPEED, 0);
-        m_scale.x = SCALE_STAR;
-        m_scale.y = SCALE_STAR;
-        m_scale.z = SCALE_STAR;
+        m_anm_model.set_anim((BCAFile*)g_power_star_wait_animation_file.file_ptr, KEY_ANIM_FLAGS, KEY_ANIM_SPEED, 0);
+        m_scale.x = KEY_SCALE_STAR;
+        m_scale.y = KEY_SCALE_STAR;
+        m_scale.z = KEY_SCALE_STAR;
         offset7.x = s_key_star_collider_offset.x;
         offset7.y = s_key_star_collider_offset.y;
         offset7.z = s_key_star_collider_offset.z;
-        md_cc_ac_pos_c.init(this, offset7, CC_R, STAR_CC_H, CC_FLAGS, CC_VULN);
-        m_with_mesh_clsn.init(this, STAR_CLSN_R, 0, 0, 0);
+        md_cc_ac_pos_c.init(this, offset7, KEY_HITBOX_RADIUS, KEY_STAR_HITBOX_HEIGHT, KEY_HITBOX_FLAGS, KEY_HITBOX_VULNERABLE);
+        m_with_mesh_clsn.init(this, KEY_STAR_COLLISION_RADIUS, 0, 0, 0);
         m_spin_speed = SPIN_FAST;
         m_vert_accel = 0;
         Audio::play_bank3(SND_APPEAR, m_cam_space_pos);
@@ -790,17 +790,17 @@ int daObjKey_c::init_resources()
                     return 0;
             }
         }
-        m_anm_model.set_anim((BCAFile*)g_power_star_wait_animation_file.file_ptr, ANIM_FLAGS, ANIM_SPEED, 0);
-        m_scale.x = SCALE_KEY;
-        m_scale.y = SCALE_KEY;
-        m_scale.z = SCALE_KEY;
-        m_speed.y = POP_VY;
+        m_anm_model.set_anim((BCAFile*)g_power_star_wait_animation_file.file_ptr, KEY_ANIM_FLAGS, KEY_ANIM_SPEED, 0);
+        m_scale.x = KEY_SCALE_KEY;
+        m_scale.y = KEY_SCALE_KEY;
+        m_scale.z = KEY_SCALE_KEY;
+        m_speed.y = KEY_POP_SPEED_Y;
         offset.x = s_key_collider_offset.x;
         offset.y = s_key_collider_offset.y;
         offset.z = s_key_collider_offset.z;
-        md_cc_ac_pos_c.init(this, offset, CC_R, KEY_CC_H, CC_FLAGS, CC_VULN);
-        m_with_mesh_clsn.init(this, KEY_CLSN_R, 0, 0, 0);
-        m_vert_accel = GRAVITY;
+        md_cc_ac_pos_c.init(this, offset, KEY_HITBOX_RADIUS, KEY_HITBOX_HEIGHT, KEY_HITBOX_FLAGS, KEY_HITBOX_VULNERABLE);
+        m_with_mesh_clsn.init(this, KEY_COLLISION_RADIUS, 0, 0, 0);
+        m_vert_accel = KEY_GRAVITY;
         m_spin_speed = 0;
     }
 
@@ -813,12 +813,12 @@ int daObjKey_c::init_resources()
     m_state_timer = 0;
     m_step = 0;
     m_bounce_count = 0;
-    m_terminal_velocity = TERMINAL_VY;
+    m_terminal_velocity = KEY_TERMINAL_SPEED_Y;
     m_anim_id = 0;
     m_player = 0;
     mParticleID[0] = mParticleID[1] = mParticleID[2] = 0;
     if (g_stage_resources_ready == 0)
-        Event::clear_bit(EVENT_KEY);
+        Event::clear_bit(KEY_EVENT);
     return 1;
 }
 

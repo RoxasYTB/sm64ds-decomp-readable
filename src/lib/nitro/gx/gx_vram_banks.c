@@ -22,9 +22,9 @@
 #define REG_GX_VRAMCNT_E_MASK    0x80
 #define REG_GX_VRAMCNT_OFS_SHIFT 3
 #define REG_GX_VRAMCNT_MST_SHIFT 0
-#define GX_VRAMCNT(mst, ofs)                                                                      \
-    (REG_GX_VRAMCNT_E_MASK | ((ofs) << REG_GX_VRAMCNT_OFS_SHIFT) |                              \
-     ((mst) << REG_GX_VRAMCNT_MST_SHIFT))
+#define GX_VRAMCNT(bank_mst, bank_offset)                                                                      \
+    (REG_GX_VRAMCNT_E_MASK | ((bank_offset) << REG_GX_VRAMCNT_OFS_SHIFT) |                              \
+     ((bank_mst) << REG_GX_VRAMCNT_MST_SHIFT))
 
 void GX_VRAMCNT_SetLCDC_(int bit_mask)
 {

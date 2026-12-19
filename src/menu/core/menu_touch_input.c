@@ -31,11 +31,11 @@ void touch_destroy(void* p)
     menu_mem_free(p);
 }
 
-void touch_update(MenuTouch* a, TPData* b)
+void touch_update(MenuTouch* a, TPData* touch_sample)
 {
     a->prev = a->cur;
     a->cur = a->raw;
-    if (b == 0) {
+    if (touch_sample == 0) {
         TPData tp;
 
         TP_RequestCalibratedSampling(&tp);
@@ -44,7 +44,7 @@ void touch_update(MenuTouch* a, TPData* b)
         a->raw.touch = tp.touch;
         a->raw.validity = tp.validity;
     } else {
-        a->raw = *b;
+        a->raw = *touch_sample;
     }
     a->cur = a->raw;
 

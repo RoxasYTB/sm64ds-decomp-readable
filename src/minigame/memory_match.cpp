@@ -75,7 +75,7 @@ namespace CoreLib {
 s16 atan2(s32, s32);
 }
 
-enum MemoryCardState {
+enum MemoryCardPhase {
     CARD_MOVING = 0,
     CARD_IDLE = 1,
     CARD_SELECTABLE = 2,
@@ -680,7 +680,7 @@ void dScMgMemory_c::round_reveal()
     for (card_index = 0; card_index < CARD_NUM; card_index++) {
         m_cards[card_index].state = CARD_SELECTABLE;
     }
-    m_substate = ROUND_START;
+    m_substate = ROUND_STEP_START;
     m_state = STATE_JUDGE_PAIRS;
 }
 
@@ -700,7 +700,7 @@ void dScMgMemory_c::round_wait_deal()
     for (int card_index = 0; card_index < CARD_NUM; card_index++) {
         m_cards[card_index].state = CARD_SELECTABLE;
     }
-    m_substate = ROUND_START;
+    m_substate = ROUND_STEP_START;
     m_state = STATE_JUDGE_PAIRS;
 }
 
@@ -711,7 +711,7 @@ void dScMgMemory_c::round_deal_hard()
     m_cards[CARD_NUM - 1 - m_cards_dealt].active = 1;
     ++m_cards_dealt;
     if (m_cards_dealt >= CARD_NUM)
-        m_substate = ROUND_WAIT_DEAL;
+        m_substate = ROUND_STEP_WAIT_DEAL;
 }
 
 void dScMgMemory_c::round_deal_normal()
@@ -724,15 +724,15 @@ void dScMgMemory_c::round_deal_normal()
     difficulty = m_difficulty;
     if (difficulty == 1) {
         if (m_cards_dealt >= MEMORY_PAIR_SIZE * MEMORY_PAIRS_MEDIUM)
-            m_substate = ROUND_WAIT_DEAL;
+            m_substate = ROUND_STEP_WAIT_DEAL;
         return;
     }
     if (m_cards_dealt < MEMORY_PAIR_SIZE * MEMORY_PAIRS_EASY)
         return;
     if (difficulty != 0)
-        m_substate = ROUND_DEAL_HARD;
+        m_substate = ROUND_STEP_DEAL_HARD;
     else
-        m_substate = ROUND_WAIT_DEAL;
+        m_substate = ROUND_STEP_WAIT_DEAL;
 }
 
 void dScMgMemory_c::round_deal_easy()
@@ -743,10 +743,10 @@ void dScMgMemory_c::round_deal_easy()
     ++m_cards_dealt;
     if (m_difficulty == 1) {
         if (m_cards_dealt >= MEMORY_PAIRS_MEDIUM)
-            m_substate = ROUND_DEAL_NORMAL;
+            m_substate = ROUND_STEP_DEAL_NORMAL;
     } else {
         if (m_cards_dealt >= MEMORY_PAIRS_EASY)
-            m_substate = ROUND_DEAL_NORMAL;
+            m_substate = ROUND_STEP_DEAL_NORMAL;
     }
 }
 
@@ -759,7 +759,7 @@ void dScMgMemory_c::round_start()
     else
         m_dealer.start_shuffle(MEMORY_SHUFFLE_ROUNDS, MEMORY_DEAL_SIGNALS_NORMAL, &m_deal_signals);
     m_dealer.m_reserved = 1;
-    m_substate = ROUND_DEAL_EASY;
+    m_substate = ROUND_STEP_DEAL_EASY;
     if (m_prompt_blink_count == 0) {
         m_prompt_enabled = 1;
         m_prompt_blink_count = 1;
@@ -872,7 +872,7 @@ void dScMgMemory_c::reset_game()
     m_cursor.enabled = 0;
     m_cursor.frame = 0;
     m_state = STATE_SETUP;
-    m_substate = ROUND_START;
+    m_substate = ROUND_STEP_START;
     m_round_timer = 0;
     m_card_timer = 0;
     m_result_timer = 0;
@@ -926,7 +926,7 @@ void dScMgMemory_c::state_setup()
     shuffle_cards();
     free_gfx_slots_by_id(MG_BANNER_NONE);
     m_dealer.play_idle();
-    m_state = STATE_PLAY;
+    m_state = STEP_PLAY_ROUND;
 }
 
 void dScMgMemory_c::setup_difficulty()

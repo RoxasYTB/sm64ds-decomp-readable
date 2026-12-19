@@ -118,13 +118,13 @@ BOOL PXI_IsCallbackReady(int fifotag, PXIProc proc)
 
 int PXI_SendWordByFifo(int fifotag, u32 data, BOOL err)
 {
-    PXIFifoMessage fifomsg;
+    PXIFifoMessage fifo_msg;
 
-    fifomsg.e.tag = fifotag;
-    fifomsg.e.err = err;
-    fifomsg.e.data = data;
+    fifo_msg.e.tag = fifotag;
+    fifo_msg.e.err = err;
+    fifo_msg.e.data = data;
 
-    return PXIi_SetToFifo(fifomsg.raw);
+    return PXIi_SetToFifo(fifo_msg.raw);
 }
 
 static inline PXIFifoStatus PXIi_SetToFifo(u32 data)
@@ -170,29 +170,29 @@ static inline PXIFifoStatus PXIi_GetFromFifo(u32* data_buf)
 
 void PXIi_HandlerRecvFifoNotEmpty(void)
 {
-    PXIFifoMessage fifomsg;
-    PXIFifoStatus ret_code;
+    PXIFifoMessage fifo_msg;
+    PXIFifoStatus fifo_status;
     PXIFifoTag tag;
 
     while (1) {
-        ret_code = PXIi_GetFromFifo(&fifomsg.raw);
+        fifo_status = PXIi_GetFromFifo(&fifo_msg.raw);
 
-        if (ret_code == PXI_FIFO_FAIL_RECV_EMPTY)
+        if (fifo_status == PXI_FIFO_FAIL_RECV_EMPTY)
             break;
 
-        if (ret_code == PXI_FIFO_FAIL_RECV_ERR)
+        if (fifo_status == PXI_FIFO_FAIL_RECV_ERR)
             continue;
 
-        tag = fifomsg.e.tag;
+        tag = fifo_msg.e.tag;
 
         if (tag) {
             if (s_fifo_recv_callbacks[tag]) {
-                (s_fifo_recv_callbacks[tag])(tag, fifomsg.e.data, fifomsg.e.err);
+                (s_fifo_recv_callbacks[tag])(tag, fifo_msg.e.data, fifo_msg.e.err);
             } else {
-                if (fifomsg.e.err) {
+                if (fifo_msg.e.err) {
                 } else {
-                    fifomsg.e.err = TRUE;
-                    PXIi_SetToFifo(fifomsg.raw);
+                    fifo_msg.e.err = TRUE;
+                    PXIi_SetToFifo(fifo_msg.raw);
                 }
             }
         }

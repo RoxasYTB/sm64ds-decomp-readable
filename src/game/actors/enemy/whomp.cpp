@@ -802,12 +802,12 @@ void daBtn_c::play_sfx_from_pound_animation()
 
         {
             s16 a0 = m_angle.y;
-            s16 a1 = m_body_yaw;
+            s16 angle_b = m_body_yaw;
             s32 py;
             px = m_pos.x;
             v[0].x = px;
             py = m_pos.y;
-            t = (a0 + a1 + DEG(90));
+            t = (a0 + angle_b + DEG(90));
             v[0].y = py;
             pz = m_pos.z;
             v[0].z = pz;
@@ -1537,11 +1537,11 @@ extern "C" void btn_get_body_center(FxVec3* out, daBtn_c* self)
 int daBtn_c::push_nearest_player()
 {
     int v[6];
-    int dist, rangle, idx, hc, hs, idx2, nx, nz;
+    int dist, raw_angle, idx, horiz, hs, idx2, nx, nz;
     daPly_c* player;
     s32* p;
-    s16 cosv, sinv, sin2, cos2;
-    int a0, a1, a2, raw, ang;
+    s16 cos_ang, sinv, sin2, cos2;
+    int a0, angle_b, angle_c, raw, ang;
     player = m_players[m_nearest_player];
     p = &player->m_pos.x;
     v[0] = p[0];
@@ -1551,16 +1551,16 @@ int daBtn_c::push_nearest_player()
         return 0;
     dist = ::vec3_horz_dist((const ::FxVec3*)v, &m_pos);
     a0 = m_angle.y;
-    a1 = m_body_yaw;
-    a2 = m_target_angle;
-    raw = (a0 + a1) << 16;
-    ang = a2 + (raw >> 16);
-    rangle = raw >> 16;
-    cosv = FX_CosIdx((u16)(s16)ang >> 4);
-    hc = FX_MUL(dist, cosv);
-    if (hc < 0)
-        hc = -hc;
-    if (hc <= FX32_CONST(60)) {
+    angle_b = m_body_yaw;
+    angle_c = m_target_angle;
+    raw = (a0 + angle_b) << 16;
+    ang = angle_c + (raw >> 16);
+    raw_angle = raw >> 16;
+    cos_ang = FX_CosIdx((u16)(s16)ang >> 4);
+    horiz = FX_MUL(dist, cos_ang);
+    if (horiz < 0)
+        horiz = -horiz;
+    if (horiz <= FX32_CONST(60)) {
         sinv = FX_SinIdx((u16)(s16)ang >> 4);
         hs = FX_MUL(dist, sinv);
         if (hs < 0)
@@ -1568,8 +1568,8 @@ int daBtn_c::push_nearest_player()
         if (hs <= FX32_CONST(225)) {
             int vel_x, vel_y, vel_z;
             int i;
-            sin2 = FX_SinIdx((u16)rangle >> 4);
-            cos2 = FX_CosIdx((u16)rangle >> 4);
+            sin2 = FX_SinIdx((u16)raw_angle >> 4);
+            cos2 = FX_CosIdx((u16)raw_angle >> 4);
             vel_x = v[0];
             vel_y = v[1];
             vel_z = v[2];
@@ -1633,7 +1633,7 @@ inline s32 daBtn_c::get_state() const
 void daBtn_c::on_hit_by_egg(dActor_c* other)
 {
     FxVec3 v;
-    s16 sinv, cosv;
+    s16 sinv, cos_ang;
     int ang;
 
     {
@@ -1644,9 +1644,9 @@ void daBtn_c::on_hit_by_egg(dActor_c* other)
     }
 
     sinv = FX_SinIdx((u16)other->m_prev_angle.y >> 4);
-    cosv = FX_CosIdx(other->m_prev_angle.y >> 4);
+    cos_ang = FX_CosIdx(other->m_prev_angle.y >> 4);
     v.x = v.x - sinv * BTN_APPROACH_DIST;
-    v.z = v.z - cosv * BTN_APPROACH_DIST;
+    v.z = v.z - cos_ang * BTN_APPROACH_DIST;
 
     ang = ::vec3_horz_angle(&m_pos, &v);
 

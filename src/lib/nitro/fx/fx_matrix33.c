@@ -9,42 +9,42 @@ typedef struct {
     int m[9];
 } mat9;
 
-void MTX_Concat33(const int* A, const int* B, int* dest)
+void MTX_Concat33(const int* mat_a, const int* mat_b, int* dest)
 {
     int temp[MTX33_ELEMS];
-    int a0, a1, a2;
+    int a0, a1, a_2;
     int b0, b1, b2;
     int* d = dest;
 
-    if (dest == B)
+    if (dest == mat_b)
         d = temp;
 
-    a0 = A[0];
-    a1 = A[1];
-    a2 = A[2];
-    d[0] = (((s64)a0 * B[0] + (s64)a1 * B[3] + (s64)a2 * B[6]) >> 12);
-    d[1] = (((s64)a0 * B[1] + (s64)a1 * B[4] + (s64)a2 * B[7]) >> 12);
-    b0 = B[2];
-    b1 = B[5];
-    b2 = B[8];
-    d[2] = (((s64)a0 * b0 + (s64)a1 * b1 + (s64)a2 * b2) >> 12);
+    a0 = mat_a[0];
+    a1 = mat_a[1];
+    a_2 = mat_a[2];
+    d[0] = (((s64)a0 * mat_b[0] + (s64)a1 * mat_b[3] + (s64)a_2 * mat_b[6]) >> 12);
+    d[1] = (((s64)a0 * mat_b[1] + (s64)a1 * mat_b[4] + (s64)a_2 * mat_b[7]) >> 12);
+    b0 = mat_b[2];
+    b1 = mat_b[5];
+    b2 = mat_b[8];
+    d[2] = (((s64)a0 * b0 + (s64)a1 * b1 + (s64)a_2 * b2) >> 12);
 
-    a0 = A[3];
-    a1 = A[4];
-    a2 = A[5];
-    d[5] = (((s64)a0 * b0 + (s64)a1 * b1 + (s64)a2 * b2) >> 12);
-    d[4] = (((s64)a0 * B[1] + (s64)a1 * B[4] + (s64)a2 * B[7]) >> 12);
-    b0 = B[0];
-    b1 = B[3];
-    b2 = B[6];
-    d[3] = (((s64)a0 * b0 + (s64)a1 * b1 + (s64)a2 * b2) >> 12);
+    a0 = mat_a[3];
+    a1 = mat_a[4];
+    a_2 = mat_a[5];
+    d[5] = (((s64)a0 * b0 + (s64)a1 * b1 + (s64)a_2 * b2) >> 12);
+    d[4] = (((s64)a0 * mat_b[1] + (s64)a1 * mat_b[4] + (s64)a_2 * mat_b[7]) >> 12);
+    b0 = mat_b[0];
+    b1 = mat_b[3];
+    b2 = mat_b[6];
+    d[3] = (((s64)a0 * b0 + (s64)a1 * b1 + (s64)a_2 * b2) >> 12);
 
-    a0 = A[6];
-    a1 = A[7];
-    a2 = A[8];
-    d[6] = (((s64)a0 * b0 + (s64)a1 * b1 + (s64)a2 * b2) >> 12);
-    d[7] = (((s64)a0 * B[1] + (s64)a1 * B[4] + (s64)a2 * B[7]) >> 12);
-    d[8] = (((s64)a0 * B[2] + (s64)a1 * B[5] + (s64)a2 * B[8]) >> 12);
+    a0 = mat_a[6];
+    a1 = mat_a[7];
+    a_2 = mat_a[8];
+    d[6] = (((s64)a0 * b0 + (s64)a1 * b1 + (s64)a_2 * b2) >> 12);
+    d[7] = (((s64)a0 * mat_b[1] + (s64)a1 * mat_b[4] + (s64)a_2 * mat_b[7]) >> 12);
+    d[8] = (((s64)a0 * mat_b[2] + (s64)a1 * mat_b[5] + (s64)a_2 * mat_b[8]) >> 12);
 
     if (d == temp) {
         *(mat9*)dest = *(mat9*)temp;

@@ -43,7 +43,7 @@ typedef union {
         u32 dummy : 5;
     } e;
     u32 raw;
-    u16 halfs[2];
+    u16 half_words[2];
 } spi_tp_data;
 
 #define GX_LCD_SIZE_X 256
@@ -137,8 +137,8 @@ static inline void TPi_CopyTpFromSystemWork(TPData* outcome)
 {
     spi_tp_data spi_tp;
 
-    spi_tp.halfs[0] = *(u16*)(&(OS_GetSystemWork()->touch_panel[0]));
-    spi_tp.halfs[1] = *(u16*)(&(OS_GetSystemWork()->touch_panel[2]));
+    spi_tp.half_words[0] = *(u16*)(&(OS_GetSystemWork()->touch_panel[0]));
+    spi_tp.half_words[1] = *(u16*)(&(OS_GetSystemWork()->touch_panel[2]));
 
     outcome->x = spi_tp.e.x;
     outcome->y = spi_tp.e.y;
@@ -416,8 +416,8 @@ u32 TP_CalcCalibrateParam(
         u16 dy2
 )
 {
-    s32 rx_width, dx_width, ry_width, dy_width;
-    s32 tmp32;
+    s32 rx_span, dx_width, ry_span, dy_span;
+    s32 div_tmp;
     OSIntrMode saved_irq;
 
     if (raw_x1 >= TP_RAW_MAX || raw_y1 >= TP_RAW_MAX || raw_x2 >= TP_RAW_MAX || raw_y2 >= TP_RAW_MAX) {
@@ -430,47 +430,47 @@ u32 TP_CalcCalibrateParam(
         return 1;
     }
 
-    rx_width = raw_x1 - raw_x2;
+    rx_span = raw_x1 - raw_x2;
     dx_width = dx1 - dx2;
 
     saved_irq = OS_DisableInterrupts();
 
-    CP_SetDiv32_32((rx_width) << TP_CALIBRATE_DOT_SCALE_SHIFT, dx_width);
+    CP_SetDiv32_32((rx_span) << TP_CALIBRATE_DOT_SCALE_SHIFT, dx_width);
 
-    ry_width = raw_y1 - raw_y2;
-    dy_width = dy1 - dy2;
+    ry_span = raw_y1 - raw_y2;
+    dy_span = dy1 - dy2;
 
-    tmp32 = CP_GetDivResult32();
-    CP_SetDiv32_32((ry_width) << TP_CALIBRATE_DOT_SCALE_SHIFT, dy_width);
+    div_tmp = CP_GetDivResult32();
+    CP_SetDiv32_32((ry_span) << TP_CALIBRATE_DOT_SCALE_SHIFT, dy_span);
 
-    if (!IN_S16_RANGE(tmp32)) {
+    if (!IN_S16_RANGE(div_tmp)) {
         OS_RestoreInterrupts(saved_irq);
         return 1;
     }
-    calibrate->xDotSize = tmp32;
-    tmp32 = (s16)((((raw_x1 + raw_x2) << TP_CALIBRATE_DOT_SCALE_SHIFT) - ((dx1 + dx2) * calibrate->xDotSize))
+    calibrate->xDotSize = div_tmp;
+    div_tmp = (s16)((((raw_x1 + raw_x2) << TP_CALIBRATE_DOT_SCALE_SHIFT) - ((dx1 + dx2) * calibrate->xDotSize))
                   >> (TP_CALIBRATE_DOT_SCALE_SHIFT - TP_CALIBRATE_ORIGIN_SCALE_SHIFT + 1));
-    if (!IN_S16_RANGE(tmp32)) {
+    if (!IN_S16_RANGE(div_tmp)) {
         OS_RestoreInterrupts(saved_irq);
         return 1;
     }
-    calibrate->x0 = tmp32;
+    calibrate->x0 = div_tmp;
 
-    tmp32 = CP_GetDivResult32();
+    div_tmp = CP_GetDivResult32();
     OS_RestoreInterrupts(saved_irq);
 
-    if (!IN_S16_RANGE(tmp32)) {
+    if (!IN_S16_RANGE(div_tmp)) {
         return 1;
     }
 
-    calibrate->yDotSize = tmp32;
-    tmp32 = (s16)((((raw_y1 + raw_y2) << TP_CALIBRATE_DOT_SCALE_SHIFT) - ((dy1 + dy2) * calibrate->yDotSize))
+    calibrate->yDotSize = div_tmp;
+    div_tmp = (s16)((((raw_y1 + raw_y2) << TP_CALIBRATE_DOT_SCALE_SHIFT) - ((dy1 + dy2) * calibrate->yDotSize))
                   >> (TP_CALIBRATE_DOT_SCALE_SHIFT - TP_CALIBRATE_ORIGIN_SCALE_SHIFT + 1));
-    if (!IN_S16_RANGE(tmp32)) {
+    if (!IN_S16_RANGE(div_tmp)) {
         return 1;
     }
 
-    calibrate->y0 = tmp32;
+    calibrate->y0 = div_tmp;
 
     return 0;
 }

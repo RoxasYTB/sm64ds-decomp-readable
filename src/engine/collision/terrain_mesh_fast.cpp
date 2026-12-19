@@ -365,9 +365,9 @@ s32 dBgW_Kc::detect_clsn(dBgCh_SphCrr& sphere)
     s32 vz;
     s32 face_dot;
     s32 v;
-    s32 dot1;
-    s32 dot2;
-    s32 dot3;
+    s32 dot_1;
+    s32 dot_2;
+    s32 dot_3;
     ShortVec3 cr;
     VecFx32 nrm;
     s16* en1;
@@ -378,13 +378,13 @@ s32 dBgW_Kc::detect_clsn(dBgCh_SphCrr& sphere)
     s16 tri_id;
     s32 cls;
     s32 contact_kind;
-    s32 hyp1;
-    s32 hyp2;
-    s32 hyp3;
-    s32 den12;
-    s32 den23;
-    s32 den31;
-    const FxVec3* c;
+    s32 hyp_1;
+    s32 hyp_2;
+    s32 hyp_3;
+    s32 denom_12;
+    s32 denom_23;
+    s32 denom_31;
+    const FxVec3* center_vec;
     s32 rsc;
     s32 raw_x;
     s32 raw_y;
@@ -392,14 +392,14 @@ s32 dBgW_Kc::detect_clsn(dBgCh_SphCrr& sphere)
     FxVec3 sn;
     FxVec3 tp;
     FxVec3 vec_b;
-    FxVec3 vc;
+    FxVec3 vertex_c;
 
-    c = &sphere.centre;
+    center_vec = &sphere.centre;
     f = kcl_file;
     {
-        raw_x = c->x >> 6;
-        raw_y = c->y >> 6;
-        raw_z = c->z >> 6;
+        raw_x = center_vec->x >> 6;
+        raw_y = center_vec->y >> 6;
+        raw_z = center_vec->z >> 6;
         s32 rad6 = sphere.radius >> 6;
         const FxVec3* origin = &f->origin;
 
@@ -518,17 +518,17 @@ s32 dBgW_Kc::detect_clsn(dBgCh_SphCrr& sphere)
                             s32 dy = raw_y - vtx[1];
                             s32 delta_z = raw_z - vtx[2];
                             en1 = f->normals[tri->edge_normal1_idx];
-                            dot1 = dx * en1[0] + dy * en1[1] + delta_z * en1[2];
-                            if (dot1 >= rsc)
+                            dot_1 = dx * en1[0] + dy * en1[1] + delta_z * en1[2];
+                            if (dot_1 >= rsc)
                                 continue;
                             en2 = f->normals[tri->edge_normal2_idx];
-                            dot2 = dx * en2[0] + dy * en2[1] + delta_z * en2[2];
-                            if (dot2 >= rsc)
+                            dot_2 = dx * en2[0] + dy * en2[1] + delta_z * en2[2];
+                            if (dot_2 >= rsc)
                                 continue;
                             en3 = f->normals[tri->edge_normal3_idx];
                             tlen = tri->length;
-                            dot3 = dx * en3[0] + dy * en3[1] + delta_z * en3[2] - tlen;
-                            if (dot3 >= rsc)
+                            dot_3 = dx * en3[0] + dy * en3[1] + delta_z * en3[2] - tlen;
+                            if (dot_3 >= rsc)
                                 continue;
 
                             fn = f->normals[tri->normal_idx];
@@ -569,100 +569,100 @@ s32 dBgW_Kc::detect_clsn(dBgCh_SphCrr& sphere)
                             ))
                             continue;
 
-                        if (dot1 > dot2) {
-                            if (dot1 > dot3)
-                                goto feat1;
-                        } else if (dot2 > dot3) {
-                            goto feat2;
+                        if (dot_1 > dot_2) {
+                            if (dot_1 > dot_3)
+                                goto on_face_1;
+                        } else if (dot_2 > dot_3) {
+                            goto on_face_2;
                         }
-                        goto feat3;
-                    feat1:
-                        if (dot1 <= 0)
-                            goto face;
+                        goto on_face_3;
+                    on_face_1:
+                        if (dot_1 <= 0)
+                            goto face_test;
                         if (!edge_contacts)
                             continue;
-                        if (dot2 > dot3) {
+                        if (dot_2 > dot_3) {
                             normal_len = EDGENORMAL_DOT(en1, en2);
-                            d1h = dot1 >> 31;
+                            d1h = dot_1 >> 31;
                             nnh = normal_len >> 31;
-                            if (MUL10(normal_len, dot1) > dot2)
+                            if (MUL10(normal_len, dot_1) > dot_2)
                                 goto edge1;
                             goto v12;
                         } else {
                             normal_len = EDGENORMAL_DOT(en1, en3);
-                            d1h = dot1 >> 31;
+                            d1h = dot_1 >> 31;
                             nnh = normal_len >> 31;
-                            if (MUL10(normal_len, dot1) > dot3)
+                            if (MUL10(normal_len, dot_1) > dot_3)
                                 goto edge1;
                             goto v31;
                         }
 
-                    feat2:
-                        if (dot2 <= 0)
-                            goto face;
+                    on_face_2:
+                        if (dot_2 <= 0)
+                            goto face_test;
                         if (!edge_contacts)
                             continue;
-                        if (dot3 > dot1) {
+                        if (dot_3 > dot_1) {
                             normal_len = EDGENORMAL_DOT(en2, en3);
-                            d2h = dot2 >> 31;
+                            d2h = dot_2 >> 31;
                             nnh = normal_len >> 31;
-                            if (MUL10(normal_len, dot2) > dot3)
+                            if (MUL10(normal_len, dot_2) > dot_3)
                                 goto edge2;
-                            goto v23;
+                            goto on_vertex_23;
                         } else {
                             normal_len = EDGENORMAL_DOT(en2, en1);
-                            d2h = dot2 >> 31;
+                            d2h = dot_2 >> 31;
                             nnh = normal_len >> 31;
-                            if (MUL10(normal_len, dot2) > dot1)
+                            if (MUL10(normal_len, dot_2) > dot_1)
                                 goto edge2;
                             goto v12;
                         }
 
-                    feat3:
-                        if (dot3 <= 0)
-                            goto face;
+                    on_face_3:
+                        if (dot_3 <= 0)
+                            goto face_test;
                         if (!edge_contacts)
                             continue;
-                        if (dot1 > dot2) {
+                        if (dot_1 > dot_2) {
                             normal_len = EDGENORMAL_DOT(en3, en1);
-                            d3h = dot3 >> 31;
+                            d3h = dot_3 >> 31;
                             nnh = normal_len >> 31;
-                            if (MUL10(normal_len, dot3) > dot1)
-                                goto edge3;
+                            if (MUL10(normal_len, dot_3) > dot_1)
+                                goto on_edge_3;
                             goto v31;
                         } else {
                             normal_len = EDGENORMAL_DOT(en3, en2);
-                            d3h = dot3 >> 31;
+                            d3h = dot_3 >> 31;
                             nnh = normal_len >> 31;
-                            if (MUL10(normal_len, dot3) > dot2)
-                                goto edge3;
-                            goto v23;
+                            if (MUL10(normal_len, dot_3) > dot_2)
+                                goto on_edge_3;
+                            goto on_vertex_23;
                         }
 
                     edge1:
-                        EDGE_FILTER(dot1, hyp1)
-                        d1h = dot1 >> 31;
-                        dsq = rsq - (s64)dot1 * dot1;
+                        EDGE_FILTER(dot_1, hyp_1)
+                        d1h = dot_1 >> 31;
+                        dsq = rsq - (s64)dot_1 * dot_1;
                         goto tail;
 
                     edge2:
-                        EDGE_FILTER(dot2, hyp2)
-                        d2h = dot2 >> 31;
-                        dsq = rsq - (s64)dot2 * dot2;
+                        EDGE_FILTER(dot_2, hyp_2)
+                        d2h = dot_2 >> 31;
+                        dsq = rsq - (s64)dot_2 * dot_2;
                         goto tail;
 
-                    edge3:
-                        EDGE_FILTER(dot3, hyp3)
-                        d3h = dot3 >> 31;
-                        dsq = rsq - (s64)dot3 * dot3;
+                    on_edge_3:
+                        EDGE_FILTER(dot_3, hyp_3)
+                        d3h = dot_3 >> 31;
+                        dsq = rsq - (s64)dot_3 * dot_3;
                         goto tail;
 
                     v12:
-                        VERTEX_BLOCK(normal_len, nnh, den12, en1, en2, dot1, dot2)
-                    v23:
-                        VERTEX_BLOCK(normal_len, nnh, den23, en2, en3, dot2, dot3)
+                        VERTEX_BLOCK(normal_len, nnh, denom_12, en1, en2, dot_1, dot_2)
+                    on_vertex_23:
+                        VERTEX_BLOCK(normal_len, nnh, denom_23, en2, en3, dot_2, dot_3)
                     v31:
-                        VERTEX_BLOCK(normal_len, nnh, den31, en3, en1, dot3, dot1)
+                        VERTEX_BLOCK(normal_len, nnh, denom_31, en3, en1, dot_3, dot_1)
 
                     vtail:
                         if (sphere.flags & SPHCRR_WATER_TRACK)
@@ -690,7 +690,7 @@ s32 dBgW_Kc::detect_clsn(dBgCh_SphCrr& sphere)
                         if (!contact_kind)
                             contact_kind = k2;
 
-                    face:
+                    face_test:
                         if (sphere.m_max_normal_y < sn.y)
                             continue;
 
@@ -700,25 +700,25 @@ s32 dBgW_Kc::detect_clsn(dBgCh_SphCrr& sphere)
                             tp.y = vtx[1] << 6;
                             tp.z = vtx[2] << 6;
                             KCL_VERTEX(&vec_b.x, en2, tp.x, tp.y, tp.z)
-                            KCL_VERTEX(&vc.x, en1, tp.x, tp.y, tp.z)
+                            KCL_VERTEX(&vertex_c.x, en1, tp.x, tp.y, tp.z)
 
                             {
-                                s32 da, db, dc;
-                                tp.x -= c->x;
-                                tp.y -= c->y;
-                                tp.z -= c->z;
-                                da = AXIS_DOT0(tp);
-                                vec_b.x -= c->x;
-                                vec_b.y -= c->y;
-                                vec_b.z -= c->z;
+                                s32 dist_a, db, dc;
+                                tp.x -= center_vec->x;
+                                tp.y -= center_vec->y;
+                                tp.z -= center_vec->z;
+                                dist_a = AXIS_DOT0(tp);
+                                vec_b.x -= center_vec->x;
+                                vec_b.y -= center_vec->y;
+                                vec_b.z -= center_vec->z;
                                 db = AXIS_DOT0(vec_b);
-                                vc.x -= c->x;
-                                vc.y -= c->y;
-                                vc.z -= c->z;
-                                dc = AXIS_DOT0(vc);
+                                vertex_c.x -= center_vec->x;
+                                vertex_c.y -= center_vec->y;
+                                vertex_c.z -= center_vec->z;
+                                dc = AXIS_DOT0(vertex_c);
                                 s32 ext = sphere.m_wall_reject_half_extent;
                                 s32 rad = sphere.radius;
-                                if (da >= -(ext + rad) && da <= ext - rad && db >= -(ext + rad)
+                                if (dist_a >= -(ext + rad) && dist_a <= ext - rad && db >= -(ext + rad)
                                     && db <= ext - rad && dc >= -(ext + rad) && dc <= ext - rad)
                                     continue;
                             }
@@ -779,7 +779,7 @@ s32 dBgW_Kc::detect_clsn(dBgCh_SphCrr& sphere)
     return 0;
 }
 
-#define REL_DOT(n) ((n)[0] * rel.x + (n)[1] * rel.y + (n)[2] * rel.z)
+#define REL_DOT(n) ((n)[0] * relative.x + (n)[1] * relative.y + (n)[2] * relative.z)
 
 s32 dBgW_Kc::detect_clsn(dBgCh_Lin& ray)
 {
@@ -795,7 +795,7 @@ s32 dBgW_Kc::detect_clsn(dBgCh_Lin& ray)
     u32 y, x, z;
     FxVec3 s;
     FxVec3 e, minimum, maximum, best;
-    FxVec3 d0, d1, delta, scaled, rel;
+    FxVec3 d0, d1, edge_delta, scaled, relative;
     FxVec3 hit;
 
     const FxVec3* line_start = &ray.start;
@@ -948,15 +948,15 @@ s32 dBgW_Kc::detect_clsn(dBgCh_Lin& ray)
                             continue;
                         t = FX_Div(dot_s >> 4, denom) << 4;
 
-                        delta.x = d1.x - d0.x;
-                        scaled.x = (s32)(((s64)delta.x * t) >> 16);
-                        rel.x = d0.x + scaled.x;
-                        delta.y = d1.y - d0.y;
-                        scaled.y = (s32)(((s64)delta.y * t) >> 16);
-                        rel.y = d0.y + scaled.y;
-                        delta.z = d1.z - d0.z;
-                        scaled.z = (s32)(((s64)delta.z * t) >> 16);
-                        rel.z = d0.z + scaled.z;
+                        edge_delta.x = d1.x - d0.x;
+                        scaled.x = (s32)(((s64)edge_delta.x * t) >> 16);
+                        relative.x = d0.x + scaled.x;
+                        edge_delta.y = d1.y - d0.y;
+                        scaled.y = (s32)(((s64)edge_delta.y * t) >> 16);
+                        relative.y = d0.y + scaled.y;
+                        edge_delta.z = d1.z - d0.z;
+                        scaled.z = (s32)(((s64)edge_delta.z * t) >> 16);
+                        relative.z = d0.z + scaled.z;
 
                         if (REL_DOT(f->normals[prism->edge_normal1_idx]) > KC_EDGE_TOLERANCE)
                             continue;
@@ -968,9 +968,9 @@ s32 dBgW_Kc::detect_clsn(dBgCh_Lin& ray)
                         if (dot > prism->length + FX32_CONST(32))
                             continue;
 
-                        hit.x = rel.x + v0[0];
-                        hit.y = rel.y + v0[1];
-                        hit.z = rel.z + v0[2];
+                        hit.x = relative.x + v0[0];
+                        hit.y = relative.y + v0[1];
+                        hit.z = relative.z + v0[2];
                         dist = vec3_dist(&hit, &s) >> 6;
                         if (best_dist <= dist)
                             continue;

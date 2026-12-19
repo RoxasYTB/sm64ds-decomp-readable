@@ -14663,10 +14663,10 @@ void daPly_c::clear_mouth_object()
 
 void daPly_c::reset_yoshi_mouth_anim()
 {
-    struct G {
+    struct wfs_state {
         int w[2];
     };
-    extern struct G g_y_head_eat_animation_file;
+    extern struct wfs_state g_y_head_eat_animation_file;
     this->m_use_alt_body_model = 0;
     ((dExtAnmModel_c*)m_models.m_head_models[3])
             ->set_anim(
@@ -20588,14 +20588,14 @@ void daPly_c::on_pending_destroy()
 
 int daPly_c::render()
 {
-    struct VObj {
-        virtual void d00();
-        virtual void d04();
-        virtual void d08();
-        virtual void d0c();
-        virtual void d10();
-        virtual void m14(void* a);
-        virtual void m18(void* a, void* b);
+    struct VtableShape {
+        virtual void slot_00();
+        virtual void slot_04();
+        virtual void slot_08();
+        virtual void slot_0c();
+        virtual void slot_10();
+        virtual void slot_14(void* a);
+        virtual void slot_18(void* a, void* b);
     };
     extern Mat4x3 g_scratch_mtx;
     if (IsVsMode()) {
@@ -20643,7 +20643,7 @@ int daPly_c::render()
                     matrix4_x3_from_translation(&g_scratch_mtx, -FX32_CONST(1.7), -FX32_CONST(0.4), 0);
                     matrix4_x3_apply_in_place_to_rotation_z(&g_scratch_mtx, DEG(90));
                     MTX_Concat43(&g_scratch_mtx, &body_mdl->data.transforms[PLY_BONE_SPINE], &g_scratch_mtx);
-                    ((VObj*)((char*)&m_models.m_anm_model2))->m18(&g_scratch_mtx, &m_scale);
+                    ((VtableShape*)((char*)&m_models.m_anm_model2))->slot_18(&g_scratch_mtx, &m_scale);
                 } else {
                     m_models.m_anm_model2.virtual18((u32)&body_mdl->data.transforms[PLY_BONE_HEAD], &m_scale);
                 }
@@ -20677,7 +20677,7 @@ int daPly_c::render()
                     Mat4x3* dst = m_models.m_head_models[index]->data.transforms;
                     Mat4x3* src = &body_mdl->data.transforms[PLY_BONE_HEAD];
                     *dst = *src;
-                    ((VObj*)(char*)m_models.m_head_models[index])->m14(&m_scale);
+                    ((VtableShape*)(char*)m_models.m_head_models[index])->slot_14(&m_scale);
                 }
                 if (param1 == PLAYER_CHAR_LUIGI) {
                     m_models.m_tex_seq_player[1].refresh_frame(m_models.m_head_models[1]->data);
@@ -22000,7 +22000,7 @@ unsigned int s_script_commands_ready;
 anim_script_step s_anim_script_ed_kiss_wait[1];
 }
 
-enum PlayerAssetId {
+enum PlayerAsset {
     ASSET_B_MARIO_ALL_BMD = 0x04be,
     ASSET_B_MARIO_BODY_BMD = 0x04bf,
     ASSET_B_MARIO_HEAD_CAP_BMD = 0x04c0,

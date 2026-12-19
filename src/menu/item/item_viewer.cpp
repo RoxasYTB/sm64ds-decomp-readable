@@ -711,7 +711,7 @@ void MenuItemView::draw_number(int number)
     int width;
     int i;
     int x;
-    char digits[ITEMVIEW_NUM_DIGITS + 1];
+    char n_digits[ITEMVIEW_NUM_DIGITS + 1];
 
     G3_PushMtx();
     sprite->load_transform();
@@ -725,16 +725,16 @@ void MenuItemView::draw_number(int number)
         x = lead->screen_x;
         base_s = digit->tex_s;
         width = 0;
-        math_split_digits(number, ITEMVIEW_NUM_DIGITS, digits, ITEMVIEW_DIGIT_BASE);
+        math_split_digits(number, ITEMVIEW_NUM_DIGITS, n_digits, ITEMVIEW_DIGIT_BASE);
         for (i = 0; i < ITEMVIEW_NUM_DIGITS; i++) {
-            if (digits[i] >= 0)
-                width += g_digit_widths[digits[i]];
+            if (n_digits[i] >= 0)
+                width += g_digit_widths[n_digits[i]];
         }
 
         widths = (unsigned char*)g_digit_widths;
         x = x + ((-width / 2) << 12);
         digit->screen_x = x + FX32_CONST(10);
-        d = &digits[ITEMVIEW_NUM_DIGITS - 1];
+        d = &n_digits[ITEMVIEW_NUM_DIGITS - 1];
         for (j = ITEMVIEW_NUM_DIGITS - 1; j >= 0; j--) {
             if (*d >= 0) {
                 digit->screen_x += ((unsigned)widths[*d] >> 1) << 12;

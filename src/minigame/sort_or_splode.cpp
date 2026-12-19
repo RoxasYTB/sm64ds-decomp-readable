@@ -175,7 +175,7 @@
 #define BOMB_MARCH       6
 
 #define ROUND_SETUP     0
-#define ROUND_START     1
+#define ROUND_STEP_START     1
 #define ROUND_PLAY      2
 #define ROUND_END       3
 #define ROUND_GAME_OVER 4
@@ -2088,7 +2088,7 @@ void dScMgBomroom_c::round_state_setup()
     hatch_panel_show_all();
     pen_gate_show_all();
     top_door_show();
-    m_scene_state = ROUND_START;
+    m_scene_state = ROUND_STEP_START;
 }
 
 void dScMgBomroom_c::reset_round()
@@ -2245,7 +2245,7 @@ s32 dScMgBomroom_c::init_resources()
     hatch_panel_show_all();
     pen_gate_show_all();
     top_door_show();
-    m_scene_state = ROUND_START;
+    m_scene_state = ROUND_STEP_START;
     m_tally_count = 0;
     mg_set_top_screen_y_offset(BOMROOM_TOP_SCREEN_Y_OFFSET);
     mg_submit_score(0);

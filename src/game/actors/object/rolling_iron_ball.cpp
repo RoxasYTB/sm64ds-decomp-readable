@@ -201,65 +201,65 @@ int daIbl_c::advance_path()
     int px = m_next_node_pos.x;
     int ax = m_pos.x;
     int prevx = m_prev_node_pos.x;
-    int A = px - prevx;
+    int coef_a = px - prevx;
     int pz = m_next_node_pos.z;
     int az = m_pos.z;
     int prevz = m_prev_node_pos.z;
     int py = m_next_node_pos.y;
     int prevy = m_prev_node_pos.y;
-    int B = py - prevy;
-    int C8 = pz - prevz;
+    int coef_b = py - prevy;
+    int coef_c8 = pz - prevz;
     int ay = m_pos.y;
-    int C7 = py - ay;
-    int C6 = px - ax;
-    int Csl = pz - az;
-    int sin_a, s_b, s8, s7, s6, ssl;
+    int coef_c7 = py - ay;
+    int coef_c6 = px - ax;
+    int coef_csl = pz - az;
+    int sin_a, s_b, s8, sign_7, sign_6, sign_sl;
     int dot;
 
-    m_heading_to_node = CoreLib::atan2(C6, Csl);
+    m_heading_to_node = CoreLib::atan2(coef_c6, coef_csl);
 
-    if (A != 0) {
-        if (A < 0)
-            s6 = -1;
+    if (coef_a != 0) {
+        if (coef_a < 0)
+            sign_6 = -1;
         else
-            s6 = 1;
+            sign_6 = 1;
     } else {
-        s6 = 0;
+        sign_6 = 0;
     }
-    if (B != 0) {
-        if (B < 0)
-            s7 = -1;
+    if (coef_b != 0) {
+        if (coef_b < 0)
+            sign_7 = -1;
         else
-            s7 = 1;
+            sign_7 = 1;
     } else {
-        s7 = 0;
+        sign_7 = 0;
     }
-    if (C8 != 0) {
-        if (C8 < 0)
+    if (coef_c8 != 0) {
+        if (coef_c8 < 0)
             s8 = -1;
         else
             s8 = 1;
     } else {
         s8 = 0;
     }
-    if (C6 != 0) {
-        if (C6 < 0)
+    if (coef_c6 != 0) {
+        if (coef_c6 < 0)
             sin_a = -1;
         else
             sin_a = 1;
     } else {
         sin_a = 0;
     }
-    if (C7 != 0) {
-        if (C7 < 0)
-            ssl = -1;
+    if (coef_c7 != 0) {
+        if (coef_c7 < 0)
+            sign_sl = -1;
         else
-            ssl = 1;
+            sign_sl = 1;
     } else {
-        ssl = 0;
+        sign_sl = 0;
     }
-    if (Csl != 0) {
-        if (Csl < 0)
+    if (coef_csl != 0) {
+        if (coef_csl < 0)
             s_b = -1;
         else
             s_b = 1;
@@ -267,7 +267,7 @@ int daIbl_c::advance_path()
         s_b = 0;
     }
 
-    dot = s6 * sin_a + s7 * ssl + s8 * s_b;
+    dot = sign_6 * sin_a + sign_7 * sign_sl + s8 * s_b;
     if (dot <= 0) {
         int v = m_next_node_pos.x;
         m_prev_node_pos.x = v;

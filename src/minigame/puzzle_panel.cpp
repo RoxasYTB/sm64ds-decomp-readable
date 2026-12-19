@@ -625,10 +625,10 @@ void dScMgPanel_c::answer_state_flip_solution()
 {
     int index;
     int w;
-    int col;
+    int column;
     int row;
-    int hq;
-    int wq;
+    int half_h;
+    int half_w;
     int y;
     int x;
 
@@ -648,25 +648,25 @@ void dScMgPanel_c::answer_state_flip_solution()
 
     index = m_flip_at[m_replay_step];
     w = m_width;
-    hq = PANEL_FLIP_LARGE;
-    wq = hq;
+    half_h = PANEL_FLIP_LARGE;
+    half_w = half_h;
 
-    col = index % w;
+    column = index % w;
     row = index / w;
 
-    if (col == 0 || col == w - 1)
-        wq = PANEL_FLIP_SMALL;
+    if (column == 0 || column == w - 1)
+        half_w = PANEL_FLIP_SMALL;
     if (row == 0 || row == w - 1)
-        hq = PANEL_FLIP_SMALL;
+        half_h = PANEL_FLIP_SMALL;
 
-    if (--col < 0)
-        col = 0;
+    if (--column < 0)
+        column = 0;
     if (--row < 0)
         row = 0;
 
-    for (y = 0; y < hq; y++) {
-        for (x = 0; x < wq; x++) {
-            int cell = m_width * (row + y) + (col + x);
+    for (y = 0; y < half_h; y++) {
+        for (x = 0; x < half_w; x++) {
+            int cell = m_width * (row + y) + (column + x);
 
             m_kind[cell] = PANEL_KIND_FLIP;
             m_face[cell] ^= 1;
@@ -690,9 +690,9 @@ void dScMgPanel_c::answer_state_find_solution()
     int li;
     int arr[PANEL_NUM_CELLS];
     int idx;
-    int wq;
-    int hq;
-    int col;
+    int half_w;
+    int half_h;
+    int column;
     int row;
     int y;
     int x;
@@ -731,25 +731,25 @@ void dScMgPanel_c::answer_state_find_solution()
 
     for (li = 0; li < m_flip_count; li++) {
         idx = m_flip_at[li];
-        wq = PANEL_FLIP_LARGE;
-        hq = PANEL_FLIP_LARGE;
-        col = idx % m_width;
+        half_w = PANEL_FLIP_LARGE;
+        half_h = PANEL_FLIP_LARGE;
+        column = idx % m_width;
         row = idx / m_width;
-        if (col == 0 || col == m_width - 1) {
-            wq = PANEL_FLIP_SMALL;
+        if (column == 0 || column == m_width - 1) {
+            half_w = PANEL_FLIP_SMALL;
         }
         if (row == 0 || row == m_width - 1) {
-            hq = PANEL_FLIP_SMALL;
+            half_h = PANEL_FLIP_SMALL;
         }
-        if (--col < 0) {
-            col = 0;
+        if (--column < 0) {
+            column = 0;
         }
         if (--row < 0) {
             row = 0;
         }
-        for (y = 0; y < hq; y++) {
-            for (x = 0; x < wq; x++) {
-                arr[m_width * (row + y) + (col + x)] ^= 1;
+        for (y = 0; y < half_h; y++) {
+            for (x = 0; x < half_w; x++) {
+                arr[m_width * (row + y) + (column + x)] ^= 1;
             }
         }
     }
@@ -877,26 +877,26 @@ void dScMgPanel_c::update_moves()
 
     {
         u8 slot = m_touch_count;
-        int hq = PANEL_FLIP_LARGE;
+        int half_h = PANEL_FLIP_LARGE;
         int index = m_touch_log[slot];
         int w = m_width;
-        int wq = PANEL_FLIP_LARGE;
-        int col = index % w;
+        int half_w = PANEL_FLIP_LARGE;
+        int column = index % w;
         int row = index / w;
         int x, y;
 
-        if (col == 0 || col == w - 1)
-            wq = PANEL_FLIP_SMALL;
+        if (column == 0 || column == w - 1)
+            half_w = PANEL_FLIP_SMALL;
         if (row == 0 || row == w - 1)
-            hq = PANEL_FLIP_SMALL;
-        if (--col < 0)
-            col = 0;
+            half_h = PANEL_FLIP_SMALL;
+        if (--column < 0)
+            column = 0;
         if (--row < 0)
             row = 0;
 
-        for (y = 0; y < hq; y++) {
-            for (x = 0; x < wq; x++) {
-                int cell = m_width * (row + y) + (col + x);
+        for (y = 0; y < half_h; y++) {
+            for (x = 0; x < half_w; x++) {
+                int cell = m_width * (row + y) + (column + x);
                 m_kind[cell] = PANEL_KIND_FLIP;
                 m_face[cell] ^= 1;
                 m_flip_delay[cell] = PANEL_FLIP_DELAY_FRAMES;
@@ -915,7 +915,7 @@ void dScMgPanel_c::draw_panels()
     int y;
     int sprite_priority;
     int kind;
-    int face;
+    int face_test;
     int sprite_index;
     int panel;
 
@@ -928,14 +928,14 @@ void dScMgPanel_c::draw_panels()
             }
 
             kind = m_kind[panel];
-            face = m_face[panel];
+            face_test = m_face[panel];
             x = m_x[panel] >> 12;
             y = m_y[panel] >> 12;
 
-            sprite_index = face * PANEL_FACE_FRAMES;
+            sprite_index = face_test * PANEL_FACE_FRAMES;
             if (kind == 1) {
                 int flip_frame = m_flip_frame[panel];
-                sprite_index = s_panel_flip_frame_sprites[face * PANEL_FLIP_FRAMES + flip_frame];
+                sprite_index = s_panel_flip_frame_sprites[face_test * PANEL_FLIP_FRAMES + flip_frame];
             }
 
             mg_render_sub_sprite_pal_mtx(s_panel_sprites[sprite_index], x, y, -1, sprite_priority, 0);
@@ -1044,21 +1044,21 @@ void dScMgPanel_c::update_touch()
             && dy <= PANEL_CELL_HIT_HALF) {
             int flip_width = PANEL_FLIP_LARGE;
             int flip_height = PANEL_FLIP_LARGE;
-            int grid_width, col, row;
+            int grid_width, column, row;
 
             m_touch_log[m_touch_count] = i;
             m_touch_count++;
             grid_width = m_width;
-            col = i % grid_width;
+            column = i % grid_width;
             row = i / grid_width;
 
-            if (col == 0 || col == grid_width - 1)
+            if (column == 0 || column == grid_width - 1)
                 flip_width = PANEL_FLIP_SMALL;
             if (row == 0 || row == grid_width - 1)
                 flip_height = PANEL_FLIP_SMALL;
 
-            if (--col < 0)
-                col = 0;
+            if (--column < 0)
+                column = 0;
             if (--row < 0)
                 row = 0;
 
@@ -1067,7 +1067,7 @@ void dScMgPanel_c::update_touch()
                 for (y = 0; y < flip_height; y++) {
                     int x;
                     for (x = 0; x < flip_width; x++) {
-                        int index = m_width * (row + y) + (col + x);
+                        int index = m_width * (row + y) + (column + x);
                         m_kind[index] = PANEL_KIND_FLIP;
                         m_face[index] ^= 1;
                         m_flip_delay[index] = PANEL_FLIP_DELAY_FRAMES;
@@ -1096,24 +1096,24 @@ void dScMgPanel_c::show_all_panels()
 void dScMgPanel_c::flip_at(int index)
 {
     int w = m_width;
-    int wq = PANEL_FLIP_LARGE;
-    int hq = PANEL_FLIP_LARGE;
-    int col = index % w;
+    int half_w = PANEL_FLIP_LARGE;
+    int half_h = PANEL_FLIP_LARGE;
+    int column = index % w;
     int row = index / w;
-    if (col == 0 || col == w - 1)
-        wq = PANEL_FLIP_SMALL;
+    if (column == 0 || column == w - 1)
+        half_w = PANEL_FLIP_SMALL;
     if (row == 0 || row == w - 1)
-        hq = PANEL_FLIP_SMALL;
-    col = col - 1;
-    if (col < 0)
-        col = 0;
+        half_h = PANEL_FLIP_SMALL;
+    column = column - 1;
+    if (column < 0)
+        column = 0;
     row = row - 1;
     if (row < 0)
         row = 0;
     int y, x;
-    for (y = 0; y < hq; y++) {
-        for (x = 0; x < wq; x++) {
-            m_face[m_width * (row + y) + (col + x)] ^= 1;
+    for (y = 0; y < half_h; y++) {
+        for (x = 0; x < half_w; x++) {
+            m_face[m_width * (row + y) + (column + x)] ^= 1;
         }
     }
 }
@@ -1355,21 +1355,21 @@ void dScMgPanel_c::panel_state_fall(int index)
         if (*flag != 0)
             return;
         {
-            int col = index;
+            int column = index;
             int row = 0;
             int div = m_width;
             if (index >= div) {
                 do {
-                    col -= div;
+                    column -= div;
                     row++;
-                } while (col >= div);
+                } while (column >= div);
             }
             if (row == div - 1) {
                 *flag = 1;
                 return;
             }
             {
-                int nxt = (row + 1) * div + col;
+                int nxt = (row + 1) * div + column;
                 if (((m_y[nxt] - m_y[index]) >> 12) > 0)
                     return;
                 *flag = 1;

@@ -113,14 +113,14 @@ int FSi_StrNICmp(const u8* str1, const u8* str2, int len)
 {
     int ix;
     for (ix = 0; ix < len; ix++) {
-        u32 c = str1[ix] - 'A';
-        u32 d = str2[ix] - 'A';
-        if (c <= 'Z' - 'A')
-            c += 'a' - 'A';
-        if (d <= 'Z' - 'A')
-            d += 'a' - 'A';
-        if (c != d)
-            return c - d;
+        u32 upper_c = str1[ix] - 'A';
+        u32 upper_d = str2[ix] - 'A';
+        if (upper_c <= 'Z' - 'A')
+            upper_c += 'a' - 'A';
+        if (upper_d <= 'Z' - 'A')
+            upper_d += 'a' - 'A';
+        if (upper_c != upper_d)
+            return upper_c - upper_d;
     }
     return 0;
 }
@@ -211,10 +211,10 @@ int FSi_ReadDirCommand(FSFile* dir_ptr)
     return FS_RESULT_SUCCESS;
 }
 
-static inline int FSi_IsNameChar(int c)
+static inline int FSi_IsNameChar(int upper_c)
 {
     int f = 0;
-    if (c != '\0' && c != '/' && c != '\\')
+    if (upper_c != '\0' && upper_c != '/' && upper_c != '\\')
         f = 1;
     return f;
 }
@@ -223,27 +223,27 @@ int FSi_FindPathCommand(FSFile* dir_ptr)
 {
     int find_dir = dir_ptr->arg.findpath.find_directory;
     const u8* path = (const u8*)dir_ptr->arg.findpath.path;
-    u8 c;
+    u8 upper_c;
 
-    int want_dir;
+    int name_char;
     int len;
 
     FSDirEntry entry;
 
     FSi_TranslateCommand(dir_ptr, FS_COMMAND_SEEKDIR);
 
-    for (c = *path; c != '\0'; path += (*path != '\0') ? 1 : 0, c = *path) {
+    for (upper_c = *path; upper_c != '\0'; path += (*path != '\0') ? 1 : 0, upper_c = *path) {
         len = 0;
-        while (FSi_IsNameChar(want_dir = path[len]))
+        while (FSi_IsNameChar(name_char = path[len]))
             len = len + 1;
 
-        if (want_dir != 0 || find_dir != 0)
-            want_dir = 1;
+        if (name_char != 0 || find_dir != 0)
+            name_char = 1;
 
         if (len == 0)
             return FS_RESULT_FAILURE;
 
-        if (c == '.') {
+        if (upper_c == '.') {
             if (len == 1) {
                 path = path + 1;
                 continue;
@@ -266,7 +266,7 @@ int FSi_FindPathCommand(FSFile* dir_ptr)
         for (;;) {
             if (FSi_TranslateCommand(dir_ptr, FS_COMMAND_READDIR) != FS_RESULT_SUCCESS)
                 return FS_RESULT_FAILURE;
-            if (want_dir != entry.is_directory)
+            if (name_char != entry.is_directory)
                 continue;
             if (len != entry.name_len)
                 continue;
@@ -275,7 +275,7 @@ int FSi_FindPathCommand(FSFile* dir_ptr)
             break;
         }
 
-        if (want_dir != 0) {
+        if (name_char != 0) {
             FSi_CopyDirPos(&dir_ptr->arg.seekdir.pos, &entry.dir_id);
             path = path + len;
             FSi_TranslateCommand(dir_ptr, FS_COMMAND_SEEKDIR);

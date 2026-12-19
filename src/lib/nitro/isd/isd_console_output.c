@@ -16,13 +16,13 @@
 
 #pragma optimize_for_size on
 
-struct Ring {
+struct RingBuffer {
     u16 head;
     u16 pad;
     volatile u16 tail;
 };
 
-struct Csl {
+struct Console {
     int unk_0;
     int max_length;
     int char_count;
@@ -43,10 +43,10 @@ void Isd_BeginBusAccess(void* s);
 void Isd_EndBusAccess(void* s);
 void Isd_UnlockCartridge(u32 flags);
 void ISDi_PutCartridgeRingByte(void* obj, int val);
-void ISDi_PutMainRingByte(struct Ring* r, int val);
-void ISDi_WriteToDebugRing(struct Csl* sl, u8* sb, int count);
+void ISDi_PutMainRingByte(struct RingBuffer* r, int val);
+void ISDi_WriteToDebugRing(struct Console* sl, u8* sb, int count);
 
-void ISDi_WriteToDebugRing(struct Csl* sl, u8* sb, int count)
+void ISDi_WriteToDebugRing(struct Console* sl, u8* sb, int count)
 {
     struct DebuggerArea* sh = (struct DebuggerArea*)HW_ISD_RESERVED;
     void* base;
@@ -120,7 +120,7 @@ void ISDi_PutCartridgeRingByte(void* obj, int val)
     }
 }
 
-void ISDi_PutMainRingByte(struct Ring* r, int val)
+void ISDi_PutMainRingByte(struct RingBuffer* r, int val)
 {
     struct DebuggerArea* sh = (struct DebuggerArea*)HW_ISD_RESERVED;
     u16 head = r->head;

@@ -34,13 +34,13 @@ struct StreamPlayer;
 
 typedef short s16;
 
-typedef void (*SndHeapDisposeCallback)(void* mem, u32 size, u32 data1, u32 data2);
+typedef void (*SndHeapDisposeCallback)(void* mem, u32 size, u32 data1, u32 alloc_user_data);
 struct SndHeapBlock {
     NNSFndLink link;
     u32 size;
     SndHeapDisposeCallback callback;
     u32 data1;
-    u32 data2;
+    u32 alloc_user_data;
     u8 pad18[8];
     u8 mem[1];
 };
@@ -121,9 +121,9 @@ struct NNSSndArc {
     int file_image_offset;
     int file_image_size;
     FSFile file;
-    FSFileID fileId;
+    FSFileID sound_file_id;
     struct Hdr84* file_table;
-    void* symbols;
+    void* symbol_block;
     void* info;
 };
 
@@ -142,7 +142,7 @@ struct SndInfoBlock {
 };
 
 struct SndArchiveInfo {
-    u32 fileId;
+    u32 sound_file_id;
 };
 
 struct SndPlayerInfo {
@@ -345,7 +345,7 @@ extern void NNS_SndUnlockChannel(unsigned int bit_mask);
 extern int NNS_SndLockChannel(unsigned int a);
 extern void NNSi_SndInitResourceMgr(void);
 extern void set_player_priority(NNSSndSeqPlayer* player, int prio);
-extern void player_heap_dispose_callback(void* mem, u32 size, u32 data1, u32 data2);
+extern void player_heap_dispose_callback(void* mem, u32 size, u32 data1, u32 alloc_user_data);
 extern void shutdown_player(NNSSndSeqPlayer* obj);
 extern NNSSndSeqPlayer* alloc_seq_player(int prio);
 extern void force_stop_seq(NNSSndSeqPlayer* player);
@@ -404,12 +404,12 @@ extern void NNS_SndCaptureStopEffect(void);
 extern int NNS_SndCaptureStartEffect(void* a0, unsigned int a1, int a2, int a3, int a4, void* a5, void* a6);
 extern void NNSi_SndCaptureMain(void);
 extern void NNSi_SndCaptureInit(void);
-extern void symbol_dispose_callback(void* mem, u32 size, u32 arc, u32 data2);
-extern void fat_dispose_callback(void* mem, u32 size, u32 arc, u32 data2);
-extern void info_dispose_callback(void* mem, u32 size, u32 arc, u32 data2);
-extern void NNS_SndArcSetFileAddress(u32 fileId, void* address);
-extern void* NNS_SndArcGetFileAddress(u32 fileId);
-extern int NNS_SndArcReadFile(u32 fileId, void* buffer, u32 size, u32 offset);
+extern void symbol_dispose_callback(void* mem, u32 size, u32 arc, u32 alloc_user_data);
+extern void fat_dispose_callback(void* mem, u32 size, u32 arc, u32 alloc_user_data);
+extern void info_dispose_callback(void* mem, u32 size, u32 arc, u32 alloc_user_data);
+extern void NNS_SndArcSetFileAddress(u32 sound_file_id, void* address);
+extern void* NNS_SndArcGetFileAddress(u32 sound_file_id);
+extern int NNS_SndArcReadFile(u32 sound_file_id, void* buffer, u32 size, u32 offset);
 extern int NNS_SndArcGetFileSize(unsigned int i);
 extern struct List* NNS_SndArcGetGroupInfo(int id);
 extern struct SndPlayerInfo* NNS_SndArcGetPlayerInfo(int id);
@@ -428,29 +428,29 @@ extern u32 NNS_SndHeapGetFreeSize(struct SndHeap* heap);
 extern void NNS_SndHeapLoadState(struct SndHeap* heap, int level);
 extern s32 NNS_SndHeapSaveState(struct SndHeap* heap);
 extern void*
-NNS_SndHeapAlloc(struct SndHeap* heap, u32 size, SndHeapDisposeCallback callback, u32 data1, u32 data2);
+NNS_SndHeapAlloc(struct SndHeap* heap, u32 size, SndHeapDisposeCallback callback, u32 data1, u32 alloc_user_data);
 extern void NNS_SndHeapClear(struct SndHeap* heap);
 extern void NNS_SndHeapDestroy(struct SndHeap* heap);
 extern struct SndHeap* NNS_SndHeapCreate(u32 addr, u32 size);
-extern void wave_arc_dispose_callback(void* mem, u32 size, u32 arc, u32 fileId);
-extern void bank_dispose_callback(void* mem, u32 size, u32 arc, u32 fileId);
-extern void seq_dispose_callback(void* mem, u32 size, u32 arc, u32 fileId);
-extern void dispose_callback(void* mem, int arc, u32 fileId);
-extern void* load_wave_arc(u32 fileId, struct SndHeap* heap);
-extern void* load_bank(u32 fileId, struct SndHeap* heap);
-extern void* load_seq_arc(u32 fileId, struct SndHeap* heap);
-extern void* load_seq(u32 fileId, struct SndHeap* heap);
+extern void wave_arc_dispose_callback(void* mem, u32 size, u32 arc, u32 sound_file_id);
+extern void bank_dispose_callback(void* mem, u32 size, u32 arc, u32 sound_file_id);
+extern void seq_dispose_callback(void* mem, u32 size, u32 arc, u32 sound_file_id);
+extern void dispose_callback(void* mem, int arc, u32 sound_file_id);
+extern void* load_wave_arc(u32 sound_file_id, struct SndHeap* heap);
+extern void* load_bank(u32 sound_file_id, struct SndHeap* heap);
+extern void* load_seq_arc(u32 sound_file_id, struct SndHeap* heap);
+extern void* load_seq(u32 sound_file_id, struct SndHeap* heap);
 extern void*
-NNSi_SndArcLoadFile(u32 fileId, SndHeapDisposeCallback callback, u32 data1, u32 data2, struct SndHeap* heap);
+NNSi_SndArcLoadFile(u32 sound_file_id, SndHeapDisposeCallback callback, u32 data1, u32 alloc_user_data, struct SndHeap* heap);
 extern int NNS_SndArcLoadBankEx(unsigned int id, int flags, struct SndHeap* heap);
 extern int NNS_SndArcLoadSeqEx(unsigned int id, int flags, struct SndHeap* heap);
 extern int NNS_SndArcLoadWaveArc(u32 id, struct SndHeap* heap);
 extern int NNS_SndArcLoadSeqArc(u32 id, struct SndHeap* heap);
 extern int NNS_SndArcLoadGroup(unsigned int id, struct SndHeap* heap);
 extern struct SndHeap* alloc_cleared_player_heap(int player_no, NNSSndSeqPlayer* player);
-extern void loaded_wave_arc_dispose_callback(void* mem, u32 size, u32 data1, u32 data2);
-extern void loaded_bank_dispose_callback(void* mem, u32 size, u32 data1, u32 data2);
-extern void loaded_seq_dispose_callback(void* mem, u32 size, u32 data1, u32 data2);
+extern void loaded_wave_arc_dispose_callback(void* mem, u32 size, u32 data1, u32 alloc_user_data);
+extern void loaded_bank_dispose_callback(void* mem, u32 size, u32 data1, u32 alloc_user_data);
+extern void loaded_seq_dispose_callback(void* mem, u32 size, u32 data1, u32 alloc_user_data);
 extern int snd_arc_player_start_seq_arc(
         NNSSndHandle* handle,
         int player_no,
@@ -703,7 +703,7 @@ extern "C" int NNS_SndArcPlayerStartSeqArc(void* handle, u32 seqArcNo, int index
     info = NNS_SndArcGetSeqArcInfo(seqArcNo);
     if (info == 0)
         return 0;
-    arc = (struct ElemTable*)NNS_SndArcGetFileAddress(info->fileId);
+    arc = (struct ElemTable*)NNS_SndArcGetFileAddress(info->sound_file_id);
     if (arc == 0)
         return 0;
     seq = NNSi_SndSeqArcGetSeqInfo(arc, index);
@@ -731,7 +731,7 @@ extern "C" int NNS_SndArcPlayerStartSeqArcEx(
     info = NNS_SndArcGetSeqArcInfo(seqArcNo);
     if (info == 0)
         return 0;
-    arc = (struct ElemTable*)NNS_SndArcGetFileAddress(info->fileId);
+    arc = (struct ElemTable*)NNS_SndArcGetFileAddress(info->sound_file_id);
     if (arc == 0)
         return 0;
     seq = NNSi_SndSeqArcGetSeqInfo(arc, index);
@@ -771,14 +771,14 @@ extern "C" int snd_arc_player_start_seq(
     if (player == 0)
         return 0;
 
-    bank_data = NNS_SndArcGetFileAddress(bank->fileId);
+    bank_data = NNS_SndArcGetFileAddress(bank->sound_file_id);
     if (bank_data == 0) {
         heap = alloc_cleared_player_heap(player_no, player);
         if (heap == 0) {
             NNSi_SndPlayerFreeSeqPlayer(player);
             return 0;
         }
-        bank_data = NNSi_SndArcLoadFile(bank->fileId, loaded_bank_dispose_callback, 0, 0, heap);
+        bank_data = NNSi_SndArcLoadFile(bank->sound_file_id, loaded_bank_dispose_callback, 0, 0, heap);
         if (bank_data == 0) {
             NNSi_SndPlayerFreeSeqPlayer(player);
             return 0;
@@ -794,7 +794,7 @@ extern "C" int snd_arc_player_start_seq(
                 NNSi_SndPlayerFreeSeqPlayer(player);
                 return 0;
             }
-            wave_arc = NNS_SndArcGetFileAddress(wave_arc_info->fileId);
+            wave_arc = NNS_SndArcGetFileAddress(wave_arc_info->sound_file_id);
             if (wave_arc == 0) {
                 if (heap == 0) {
                     heap = alloc_cleared_player_heap(player_no, player);
@@ -804,7 +804,7 @@ extern "C" int snd_arc_player_start_seq(
                     }
                 }
                 wave_arc = NNSi_SndArcLoadFile(
-                        wave_arc_info->fileId, loaded_wave_arc_dispose_callback, 0, 0, heap
+                        wave_arc_info->sound_file_id, loaded_wave_arc_dispose_callback, 0, 0, heap
                 );
                 if (wave_arc == 0) {
                     NNSi_SndPlayerFreeSeqPlayer(player);
@@ -815,7 +815,7 @@ extern "C" int snd_arc_player_start_seq(
         }
     }
 
-    seq_data = NNS_SndArcGetFileAddress(info->fileId);
+    seq_data = NNS_SndArcGetFileAddress(info->sound_file_id);
     if (seq_data == 0) {
         if (heap == 0) {
             heap = alloc_cleared_player_heap(player_no, player);
@@ -824,7 +824,7 @@ extern "C" int snd_arc_player_start_seq(
                 return 0;
             }
         }
-        seq_data = NNSi_SndArcLoadFile(info->fileId, loaded_seq_dispose_callback, 0, 0, heap);
+        seq_data = NNSi_SndArcLoadFile(info->sound_file_id, loaded_seq_dispose_callback, 0, 0, heap);
         if (seq_data == 0) {
             NNSi_SndPlayerFreeSeqPlayer(player);
             return 0;
@@ -862,7 +862,7 @@ extern "C" int snd_arc_player_start_seq_arc(
     player = NNSi_SndPlayerAllocSeqPlayer(handle, player_no, player_prio);
     if (player == 0)
         return 0;
-    bank_data = NNS_SndArcGetFileAddress(bank->fileId);
+    bank_data = NNS_SndArcGetFileAddress(bank->sound_file_id);
     if (bank_data == 0) {
         NNSi_SndPlayerFreeSeqPlayer(player);
         return 0;
@@ -877,7 +877,7 @@ extern "C" int snd_arc_player_start_seq_arc(
                 NNSi_SndPlayerFreeSeqPlayer(player);
                 return 0;
             }
-            wave_arc = NNS_SndArcGetFileAddress(info->fileId);
+            wave_arc = NNS_SndArcGetFileAddress(info->sound_file_id);
             if (wave_arc == 0) {
                 NNSi_SndPlayerFreeSeqPlayer(player);
                 return 0;
@@ -894,18 +894,18 @@ extern "C" int snd_arc_player_start_seq_arc(
     return 1;
 }
 
-extern "C" void loaded_seq_dispose_callback(void* mem, u32 size, u32 data1, u32 data2)
+extern "C" void loaded_seq_dispose_callback(void* mem, u32 size, u32 data1, u32 alloc_user_data)
 {
     SND_InvalidateSeqData(mem, (u8*)mem + size);
 }
 
-extern "C" void loaded_bank_dispose_callback(void* mem, u32 size, u32 data1, u32 data2)
+extern "C" void loaded_bank_dispose_callback(void* mem, u32 size, u32 data1, u32 alloc_user_data)
 {
     SND_InvalidateBankData(mem, (u8*)mem + size);
     SND_DestroyBank((struct SNDBankData*)mem);
 }
 
-extern "C" void loaded_wave_arc_dispose_callback(void* mem, u32 size, u32 data1, u32 data2)
+extern "C" void loaded_wave_arc_dispose_callback(void* mem, u32 size, u32 data1, u32 alloc_user_data)
 {
     SND_InvalidateWaveData(mem, (u8*)mem + size);
     SND_DestroyWaveArc((struct SNDWaveArc*)mem);
@@ -965,7 +965,7 @@ extern "C" int NNS_SndArcLoadSeqArc(u32 id, struct SndHeap* heap)
     struct SndArchiveInfo* info = NNS_SndArcGetSeqArcInfo(id);
     if (info == 0)
         return 0;
-    return load_seq_arc(info->fileId, heap) != 0;
+    return load_seq_arc(info->sound_file_id, heap) != 0;
 }
 
 extern "C" int NNS_SndArcLoadWaveArc(u32 id, struct SndHeap* heap)
@@ -973,7 +973,7 @@ extern "C" int NNS_SndArcLoadWaveArc(u32 id, struct SndHeap* heap)
     struct SndArchiveInfo* info = NNS_SndArcGetWaveArcInfo(id);
     if (info == 0)
         return 0;
-    return load_wave_arc(info->fileId, heap) != 0;
+    return load_wave_arc(info->sound_file_id, heap) != 0;
 }
 
 extern "C" int NNS_SndArcLoadSeqEx(unsigned int id, int flags, struct SndHeap* heap)
@@ -991,7 +991,7 @@ extern "C" int NNS_SndArcLoadSeqEx(unsigned int id, int flags, struct SndHeap* h
         return 0;
 
     if (flags & 2) {
-        bank_data = load_bank(bank->fileId, heap);
+        bank_data = load_bank(bank->sound_file_id, heap);
         if (!bank_data)
             return 0;
     }
@@ -1003,7 +1003,7 @@ extern "C" int NNS_SndArcLoadSeqEx(unsigned int id, int flags, struct SndHeap* h
                 void* wave_arc;
                 if (!info)
                     return 0;
-                wave_arc = load_wave_arc(info->fileId, heap);
+                wave_arc = load_wave_arc(info->sound_file_id, heap);
                 if (!wave_arc)
                     return 0;
                 if (bank_data != 0)
@@ -1012,7 +1012,7 @@ extern "C" int NNS_SndArcLoadSeqEx(unsigned int id, int flags, struct SndHeap* h
         }
     }
     if (flags & 1) {
-        void* seq_data = load_seq(seq->fileId, heap);
+        void* seq_data = load_seq(seq->sound_file_id, heap);
         if (!seq_data)
             return 0;
     }
@@ -1031,7 +1031,7 @@ extern "C" int NNS_SndArcLoadBankEx(unsigned int id, int flags, struct SndHeap* 
         return 0;
 
     if (flags & 2) {
-        bank_data = load_bank(entry->fileId, heap);
+        bank_data = load_bank(entry->sound_file_id, heap);
         if (bank_data == 0)
             return 0;
     }
@@ -1044,7 +1044,7 @@ extern "C" int NNS_SndArcLoadBankEx(unsigned int id, int flags, struct SndHeap* 
                 info = NNS_SndArcGetWaveArcInfo(entry->wave_archive_ids[i]);
                 if (info == 0)
                     return 0;
-                wave_arc = load_wave_arc(info->fileId, heap);
+                wave_arc = load_wave_arc(info->sound_file_id, heap);
                 if (wave_arc == 0)
                     return 0;
                 if (bank_data != 0) {
@@ -1057,98 +1057,98 @@ extern "C" int NNS_SndArcLoadBankEx(unsigned int id, int flags, struct SndHeap* 
 }
 
 extern "C" void*
-NNSi_SndArcLoadFile(u32 fileId, SndHeapDisposeCallback callback, u32 data1, u32 data2, struct SndHeap* heap)
+NNSi_SndArcLoadFile(u32 sound_file_id, SndHeapDisposeCallback callback, u32 data1, u32 alloc_user_data, struct SndHeap* heap)
 {
-    int size = NNS_SndArcGetFileSize(fileId);
+    int size = NNS_SndArcGetFileSize(sound_file_id);
     void* buffer;
     if (size == 0)
         return 0;
-    buffer = NNS_SndHeapAlloc(heap, size + 0x20, callback, data1, data2);
+    buffer = NNS_SndHeapAlloc(heap, size + 0x20, callback, data1, alloc_user_data);
     if (buffer == 0)
         return 0;
-    if (size != NNS_SndArcReadFile(fileId, buffer, size, 0))
+    if (size != NNS_SndArcReadFile(sound_file_id, buffer, size, 0))
         return 0;
     DC_StoreRange(buffer, size);
     return buffer;
 }
 
-extern "C" void* load_seq(u32 fileId, struct SndHeap* heap)
+extern "C" void* load_seq(u32 sound_file_id, struct SndHeap* heap)
 {
-    void* data = NNS_SndArcGetFileAddress(fileId);
+    void* data = NNS_SndArcGetFileAddress(sound_file_id);
     if (data == 0) {
-        data = NNSi_SndArcLoadFile(fileId, seq_dispose_callback, NNS_SndArcGetCurrent(), fileId, heap);
+        data = NNSi_SndArcLoadFile(sound_file_id, seq_dispose_callback, NNS_SndArcGetCurrent(), sound_file_id, heap);
         if (data != 0) {
-            NNS_SndArcSetFileAddress(fileId, data);
+            NNS_SndArcSetFileAddress(sound_file_id, data);
         }
     }
     return data;
 }
 
-extern "C" void* load_seq_arc(u32 fileId, struct SndHeap* heap)
+extern "C" void* load_seq_arc(u32 sound_file_id, struct SndHeap* heap)
 {
-    void* data = NNS_SndArcGetFileAddress(fileId);
+    void* data = NNS_SndArcGetFileAddress(sound_file_id);
     if (data == 0) {
-        data = NNSi_SndArcLoadFile(fileId, seq_dispose_callback, NNS_SndArcGetCurrent(), fileId, heap);
+        data = NNSi_SndArcLoadFile(sound_file_id, seq_dispose_callback, NNS_SndArcGetCurrent(), sound_file_id, heap);
         if (data != 0) {
-            NNS_SndArcSetFileAddress(fileId, data);
+            NNS_SndArcSetFileAddress(sound_file_id, data);
         }
     }
     return data;
 }
 
-extern "C" void* load_bank(u32 fileId, struct SndHeap* heap)
+extern "C" void* load_bank(u32 sound_file_id, struct SndHeap* heap)
 {
-    void* data = NNS_SndArcGetFileAddress(fileId);
+    void* data = NNS_SndArcGetFileAddress(sound_file_id);
     if (data == 0) {
-        data = NNSi_SndArcLoadFile(fileId, bank_dispose_callback, NNS_SndArcGetCurrent(), fileId, heap);
+        data = NNSi_SndArcLoadFile(sound_file_id, bank_dispose_callback, NNS_SndArcGetCurrent(), sound_file_id, heap);
         if (data != 0) {
-            NNS_SndArcSetFileAddress(fileId, data);
+            NNS_SndArcSetFileAddress(sound_file_id, data);
         }
     }
     return data;
 }
 
-extern "C" void* load_wave_arc(u32 fileId, struct SndHeap* heap)
+extern "C" void* load_wave_arc(u32 sound_file_id, struct SndHeap* heap)
 {
-    void* data = NNS_SndArcGetFileAddress(fileId);
+    void* data = NNS_SndArcGetFileAddress(sound_file_id);
     if (data == 0) {
-        data = NNSi_SndArcLoadFile(fileId, wave_arc_dispose_callback, NNS_SndArcGetCurrent(), fileId, heap);
+        data = NNSi_SndArcLoadFile(sound_file_id, wave_arc_dispose_callback, NNS_SndArcGetCurrent(), sound_file_id, heap);
         if (data != 0) {
-            NNS_SndArcSetFileAddress(fileId, data);
+            NNS_SndArcSetFileAddress(sound_file_id, data);
         }
     }
     return data;
 }
 
-extern "C" void dispose_callback(void* mem, int arc, u32 fileId)
+extern "C" void dispose_callback(void* mem, int arc, u32 sound_file_id)
 {
     int prev;
     OSIntrMode saved_irq;
     saved_irq = OS_DisableInterrupts();
     prev = NNS_SndArcSetCurrent(arc);
-    if (mem == NNS_SndArcGetFileAddress(fileId)) {
-        NNS_SndArcSetFileAddress(fileId, 0);
+    if (mem == NNS_SndArcGetFileAddress(sound_file_id)) {
+        NNS_SndArcSetFileAddress(sound_file_id, 0);
     }
     NNS_SndArcSetCurrent(prev);
     OS_RestoreInterrupts(saved_irq);
 }
 
-extern "C" void seq_dispose_callback(void* mem, u32 size, u32 arc, u32 fileId)
+extern "C" void seq_dispose_callback(void* mem, u32 size, u32 arc, u32 sound_file_id)
 {
-    dispose_callback(mem, arc, fileId);
+    dispose_callback(mem, arc, sound_file_id);
     SND_InvalidateSeqData(mem, (u8*)mem + size);
 }
 
-extern "C" void bank_dispose_callback(void* mem, u32 size, u32 arc, u32 fileId)
+extern "C" void bank_dispose_callback(void* mem, u32 size, u32 arc, u32 sound_file_id)
 {
-    dispose_callback(mem, arc, fileId);
+    dispose_callback(mem, arc, sound_file_id);
     SND_InvalidateBankData(mem, (u8*)mem + size);
     SND_DestroyBank((struct SNDBankData*)mem);
 }
 
-extern "C" void wave_arc_dispose_callback(void* mem, u32 size, u32 arc, u32 fileId)
+extern "C" void wave_arc_dispose_callback(void* mem, u32 size, u32 arc, u32 sound_file_id)
 {
-    dispose_callback(mem, arc, fileId);
+    dispose_callback(mem, arc, sound_file_id);
     SND_InvalidateWaveData(mem, (u8*)mem + size);
     SND_DestroyWaveArc((struct SNDWaveArc*)mem);
 }
@@ -1182,16 +1182,16 @@ extern "C" void NNS_SndHeapDestroy(struct SndHeap* heap)
 extern "C" void NNS_SndHeapClear(struct SndHeap* heap)
 {
     NNSFndList* level;
-    struct SndHeapBlock* block;
+    struct SndHeapBlock* heap_block;
     level = (NNSFndList*)NNS_FndGetPrevListObject(&heap->levels, 0);
     if (level != 0) {
         do {
-            block = (struct SndHeapBlock*)NNS_FndGetPrevListObject(level, 0);
-            while (block != 0) {
-                if (block->callback != 0) {
-                    block->callback(block->mem, block->size, block->data1, block->data2);
+            heap_block = (struct SndHeapBlock*)NNS_FndGetPrevListObject(level, 0);
+            while (heap_block != 0) {
+                if (heap_block->callback != 0) {
+                    heap_block->callback(heap_block->mem, heap_block->size, heap_block->data1, heap_block->alloc_user_data);
                 }
-                block = (struct SndHeapBlock*)NNS_FndGetPrevListObject(level, block);
+                heap_block = (struct SndHeapBlock*)NNS_FndGetPrevListObject(level, heap_block);
             }
             NNS_FndRemoveListObject(&heap->levels, level);
             level = (NNSFndList*)NNS_FndGetPrevListObject(&heap->levels, 0);
@@ -1203,25 +1203,25 @@ extern "C" void NNS_SndHeapClear(struct SndHeap* heap)
 }
 
 extern "C" void*
-NNS_SndHeapAlloc(struct SndHeap* heap, u32 size, SndHeapDisposeCallback callback, u32 data1, u32 data2)
+NNS_SndHeapAlloc(struct SndHeap* heap, u32 size, SndHeapDisposeCallback callback, u32 data1, u32 alloc_user_data)
 {
-    struct SndHeapBlock* block;
+    struct SndHeapBlock* heap_block;
     NNSFndList* level;
 
-    block = (struct SndHeapBlock*)NNS_FndAllocFromFrmHeapEx(
+    heap_block = (struct SndHeapBlock*)NNS_FndAllocFromFrmHeapEx(
             heap->frm_heap, ((size + 0x1f) & ~0x1fu) + 0x20, 0x20
     );
-    if (block == 0)
+    if (heap_block == 0)
         return 0;
 
     level = (NNSFndList*)NNS_FndGetPrevListObject(&heap->levels, 0);
-    block->size = size;
-    block->callback = callback;
-    block->data1 = data1;
-    block->data2 = data2;
-    NNS_FndAppendListObject(level, block);
+    heap_block->size = size;
+    heap_block->callback = callback;
+    heap_block->data1 = data1;
+    heap_block->alloc_user_data = alloc_user_data;
+    NNS_FndAppendListObject(level, heap_block);
 
-    return block->mem;
+    return heap_block->mem;
 }
 
 extern "C" s32 NNS_SndHeapSaveState(struct SndHeap* heap)
@@ -1240,10 +1240,10 @@ extern "C" s32 NNS_SndHeapSaveState(struct SndHeap* heap)
 
 extern "C" void NNS_SndHeapLoadState(struct SndHeap* heap, int level)
 {
-    struct SndHeapBlock* block;
+    struct SndHeapBlock* heap_block;
     NNSFndList* top;
 
-    block = 0;
+    heap_block = 0;
     if (level == 0) {
         NNS_SndHeapClear(heap);
         return;
@@ -1251,12 +1251,12 @@ extern "C" void NNS_SndHeapLoadState(struct SndHeap* heap, int level)
     if (level < heap->levels.numObjects) {
         do {
             top = (NNSFndList*)NNS_FndGetPrevListObject(&heap->levels, 0);
-            block = (struct SndHeapBlock*)NNS_FndGetPrevListObject(top, block);
-            while (block != 0) {
-                if (block->callback != 0) {
-                    block->callback(block->mem, block->size, block->data1, block->data2);
+            heap_block = (struct SndHeapBlock*)NNS_FndGetPrevListObject(top, heap_block);
+            while (heap_block != 0) {
+                if (heap_block->callback != 0) {
+                    heap_block->callback(heap_block->mem, heap_block->size, heap_block->data1, heap_block->alloc_user_data);
                 }
-                block = (struct SndHeapBlock*)NNS_FndGetPrevListObject(top, block);
+                heap_block = (struct SndHeapBlock*)NNS_FndGetPrevListObject(top, heap_block);
             }
             NNS_FndRemoveListObject(&heap->levels, top);
         } while (level < heap->levels.numObjects);
@@ -1315,10 +1315,10 @@ extern "C" void NNS_SndArcInit(NNSSndArc* arc, const char* path, struct SndHeap*
 {
     arc->info = 0;
     arc->file_table = 0;
-    arc->symbols = 0;
-    FS_ConvertPathToFileID(&arc->fileId, path);
+    arc->symbol_block = 0;
+    FS_ConvertPathToFileID(&arc->sound_file_id, path);
     FS_InitFile(&arc->file);
-    FS_OpenFileFast(&arc->file, arc->fileId);
+    FS_OpenFileFast(&arc->file, arc->sound_file_id);
     FS_ReadFile(&arc->file, arc, 0x30);
     if (heap != 0)
         snd_arc_load_info_tables(arc, heap, load_symbols);
@@ -1337,8 +1337,8 @@ extern "C" int snd_arc_load_info_tables(NNSSndArc* arc, struct SndHeap* heap, in
     if (arc->file_table == 0)
         return 0;
     if (load_symbols != 0 && (sz = arc->symbol_size) != 0) {
-        arc->symbols = NNS_SndHeapAlloc(heap, sz, symbol_dispose_callback, (u32)arc, 0);
-        if (arc->symbols == 0)
+        arc->symbol_block = NNS_SndHeapAlloc(heap, sz, symbol_dispose_callback, (u32)arc, 0);
+        if (arc->symbol_block == 0)
             return 0;
     }
     if (FS_SeekFile(&arc->file, arc->info_offset, FS_SEEK_SET) == 0)
@@ -1354,7 +1354,7 @@ extern "C" int snd_arc_load_info_tables(NNSSndArc* arc, struct SndHeap* heap, in
     if (load_symbols != 0 && arc->symbol_size != 0) {
         if (FS_SeekFile(&arc->file, arc->symbol_offset, FS_SEEK_SET) == 0)
             return 0;
-        r = FS_ReadFile(&arc->file, arc->symbols, arc->symbol_size);
+        r = FS_ReadFile(&arc->file, arc->symbol_block, arc->symbol_size);
         if (r != arc->symbol_size)
             return 0;
     }
@@ -1382,7 +1382,7 @@ extern "C" void* NNS_SndArcGetSeqArcParam(int a, int idx)
     info = NNS_SndArcGetSeqArcInfo(a);
     if (info == 0)
         return 0;
-    o = (struct ElemTable*)NNS_SndArcGetFileAddress(info->fileId);
+    o = (struct ElemTable*)NNS_SndArcGetFileAddress(info->sound_file_id);
     if (o == 0)
         return 0;
     e = NNSi_SndSeqArcGetSeqInfo(o, idx);
@@ -1507,20 +1507,20 @@ extern "C" int NNS_SndArcGetFileSize(unsigned int i)
     return h->entries[i].size;
 }
 
-extern "C" int NNS_SndArcReadFile(u32 fileId, void* buffer, u32 size, u32 offset)
+extern "C" int NNS_SndArcReadFile(u32 sound_file_id, void* buffer, u32 size, u32 offset)
 {
     NNSSndArc* arc = s_current;
     struct Hdr84* fat = arc->file_table;
     struct FatEntry* entry;
-    u32 avail;
+    u32 available;
 
-    if (fileId >= (u32)fat->count)
+    if (sound_file_id >= (u32)fat->count)
         return -1;
 
-    entry = &fat->entries[fileId];
-    avail = (u32)entry->size - offset;
-    if (size > avail)
-        size = avail;
+    entry = &fat->entries[sound_file_id];
+    available = (u32)entry->size - offset;
+    if (size > available)
+        size = available;
 
     if (FS_SeekFile(&arc->file, entry->offset + offset, FS_SEEK_SET) == 0)
         return -1;
@@ -1528,32 +1528,32 @@ extern "C" int NNS_SndArcReadFile(u32 fileId, void* buffer, u32 size, u32 offset
     return FS_ReadFile(&arc->file, buffer, size);
 }
 
-extern "C" void* NNS_SndArcGetFileAddress(u32 fileId)
+extern "C" void* NNS_SndArcGetFileAddress(u32 sound_file_id)
 {
     struct Hdr84* h = s_current->file_table;
-    if (fileId >= (unsigned int)h->count)
+    if (sound_file_id >= (unsigned int)h->count)
         return 0;
-    return h->entries[fileId].address;
+    return h->entries[sound_file_id].address;
 }
 
-extern "C" void NNS_SndArcSetFileAddress(u32 fileId, void* address)
+extern "C" void NNS_SndArcSetFileAddress(u32 sound_file_id, void* address)
 {
-    s_current->file_table->entries[fileId].address = address;
+    s_current->file_table->entries[sound_file_id].address = address;
 }
 
-extern "C" void info_dispose_callback(void* mem, u32 size, u32 arc, u32 data2)
+extern "C" void info_dispose_callback(void* mem, u32 size, u32 arc, u32 alloc_user_data)
 {
     ((NNSSndArc*)arc)->info = 0;
 }
 
-extern "C" void fat_dispose_callback(void* mem, u32 size, u32 arc, u32 data2)
+extern "C" void fat_dispose_callback(void* mem, u32 size, u32 arc, u32 alloc_user_data)
 {
     ((NNSSndArc*)arc)->file_table = 0;
 }
 
-extern "C" void symbol_dispose_callback(void* mem, u32 size, u32 arc, u32 data2)
+extern "C" void symbol_dispose_callback(void* mem, u32 size, u32 arc, u32 alloc_user_data)
 {
-    ((NNSSndArc*)arc)->symbols = 0;
+    ((NNSSndArc*)arc)->symbol_block = 0;
 }
 
 extern "C" void NNSi_SndCaptureInit(void)
@@ -1650,7 +1650,7 @@ extern "C" int NNSi_SndCaptureStart(
     int dd;
     s32 pp8;
     s32 pp10;
-    u32 qlen;
+    u32 queue_words;
     s32 stereo;
     int handle;
     s32 chunk;
@@ -1700,11 +1700,11 @@ extern "C" int NNSi_SndCaptureStart(
             NNS_SndUnlockCapture(3);
             return 0;
         }
-        qlen = (u32)dd >> 2;
-        SND_SetupChannelPcm(1, fmt1, (void*)b, pp8 != 0 ? 1 : 2, 0, qlen, pp10, 0, align, p11);
-        SND_SetupCapture(0, fmt2, (void*)b, qlen, pp8, p6, p7);
-        SND_SetupChannelPcm(3, fmt1, (void*)c, pp8 != 0 ? 1 : 2, 0, qlen, pp10, 0, align, p12);
-        SND_SetupCapture(1, fmt2, (void*)c, qlen, pp8, p6, p7);
+        queue_words = (u32)dd >> 2;
+        SND_SetupChannelPcm(1, fmt1, (void*)b, pp8 != 0 ? 1 : 2, 0, queue_words, pp10, 0, align, p11);
+        SND_SetupCapture(0, fmt2, (void*)b, queue_words, pp8, p6, p7);
+        SND_SetupChannelPcm(3, fmt1, (void*)c, pp8 != 0 ? 1 : 2, 0, queue_words, pp10, 0, align, p12);
+        SND_SetupCapture(1, fmt2, (void*)c, queue_words, pp8, p6, p7);
         if (handle >= 0) {
             SND_SetupAlarm(handle, total + chunk, total, alarm_fired_callback, green);
         }
@@ -1765,18 +1765,18 @@ extern "C" void NNSi_SndCaptureStop(void)
 
 extern "C" void NNSi_SndCaptureBeginSleep(void)
 {
-    struct T* G = &s_capture_stream;
+    struct T* wfs_state = &s_capture_stream;
     int sh;
     int bit_mask;
     u32 cursor;
-    if (G->unk_0 == 0)
+    if (wfs_state->unk_0 == 0)
         return;
-    sh = G->unk_28;
+    sh = wfs_state->unk_28;
     if (sh >= 0)
         bit_mask = 1 << sh;
     else
         bit_mask = 0;
-    SND_StopTimer(G->unk_20, G->unk_24, bit_mask, 0);
+    SND_StopTimer(wfs_state->unk_20, wfs_state->unk_24, bit_mask, 0);
     cursor = SND_GetCurrentCommandTag();
     SND_FlushCommand(1);
     SND_WaitForCommandProc(cursor);
@@ -2015,21 +2015,21 @@ void Audio::SeqPlayer::set_playable_seq_count(int index, int count)
 
 extern "C" int NNS_SndPlayerCreateHeap(int player_no, struct SndHeap* heap, u32 size)
 {
-    NNSSndPlayerHeap* block;
+    NNSSndPlayerHeap* heap_block;
     struct SndHeap* seq_heap;
-    block = (NNSSndPlayerHeap*)NNS_SndHeapAlloc(
+    heap_block = (NNSSndPlayerHeap*)NNS_SndHeapAlloc(
             heap, size + sizeof(NNSSndPlayerHeap), player_heap_dispose_callback, 0, 0
     );
-    if (!block)
+    if (!heap_block)
         return 0;
-    block->player = 0;
-    block->player_index = player_no;
-    block->heap = 0;
-    seq_heap = NNS_SndHeapCreate((u32)(block + 1), size);
+    heap_block->player = 0;
+    heap_block->player_index = player_no;
+    heap_block->heap = 0;
+    seq_heap = NNS_SndHeapCreate((u32)(heap_block + 1), size);
     if (!seq_heap)
         return 0;
-    block->heap = seq_heap;
-    NNS_FndAppendListObject(&s_player[player_no].m_lists[1], block);
+    heap_block->heap = seq_heap;
+    NNS_FndAppendListObject(&s_player[player_no].m_lists[1], heap_block);
     return 1;
 }
 
@@ -2246,13 +2246,13 @@ extern "C" void NNSi_SndPlayerPause(NNSSndSeqPlayer* player, int flag)
 extern "C" struct SndHeap* NNSi_SndPlayerAllocHeap(int player_no, NNSSndSeqPlayer* player)
 {
     SoundPlaybackRecord* record = &s_player[player_no];
-    NNSSndPlayerHeap* block = (NNSSndPlayerHeap*)NNS_FndGetNextListObject(&record->m_lists[1], 0);
-    if (block == 0)
+    NNSSndPlayerHeap* heap_block = (NNSSndPlayerHeap*)NNS_FndGetNextListObject(&record->m_lists[1], 0);
+    if (heap_block == 0)
         return 0;
-    NNS_FndRemoveListObject(&record->m_lists[1], block);
-    block->player = player;
-    player->heap = block;
-    return block->heap;
+    NNS_FndRemoveListObject(&record->m_lists[1], heap_block);
+    heap_block->player = player;
+    player->heap = heap_block;
+    return heap_block->heap;
 }
 
 extern "C" void init_player(NNSSndSeqPlayer* player)
@@ -2342,7 +2342,7 @@ extern "C" void shutdown_player(NNSSndSeqPlayer* obj)
     obj->status = 0;
 }
 
-extern "C" void player_heap_dispose_callback(void* mem, u32 size, u32 data1, u32 data2)
+extern "C" void player_heap_dispose_callback(void* mem, u32 size, u32 data1, u32 alloc_user_data)
 {
     NNSSndPlayerHeap* ph = (NNSSndPlayerHeap*)mem;
     struct SndHeap* heap = ph->heap;
@@ -2501,8 +2501,8 @@ extern "C" int NNS_FndMountArchive(struct S82* self, char* name, char* cursor)
     i = 0;
     if (n > 0) {
         do {
-            NitroBlockHeader* block = (NitroBlockHeader*)cur;
-            unsigned int m = block->kind;
+            NitroBlockHeader* heap_block = (NitroBlockHeader*)cur;
+            unsigned int m = heap_block->kind;
             switch (m) {
                 case SND_FOURCC_FATB:
                     fatb = cur;
@@ -2514,7 +2514,7 @@ extern "C" int NNS_FndMountArchive(struct S82* self, char* name, char* cursor)
                     fimg = cur;
                     break;
             }
-            cur += block->size;
+            cur += heap_block->size;
             i++;
         } while (i < n);
     }

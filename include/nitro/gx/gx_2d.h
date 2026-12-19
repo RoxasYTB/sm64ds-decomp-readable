@@ -22,12 +22,12 @@ void G2x_ChangeBlendBrightness_(volatile unsigned short*, int);
 #define G2S_SetBG2Affine(mtx, center_x, center_y, x1, y1)     G2x_SetBGyAffine_(&REG_DB_BG2PA, (mtx), (center_x), (center_y), (x1), (y1))
 #define G2S_SetBG3Affine(mtx, center_x, center_y, x1, y1)     G2x_SetBGyAffine_(&REG_DB_BG3PA, (mtx), (center_x), (center_y), (x1), (y1))
 
-#define G2_SetBlendAlpha(plane1, plane2, ev1, ev2)     G2x_SetBlendAlpha_(&REG_BLDCNT, (plane1), (plane2), (ev1), (ev2))
-#define G2S_SetBlendAlpha(plane1, plane2, ev1, ev2)     G2x_SetBlendAlpha_(&REG_DB_BLDCNT, (plane1), (plane2), (ev1), (ev2))
-#define G2_SetBlendBrightness(plane, brightness)     G2x_SetBlendBrightness_(&REG_BLDCNT, (plane), (brightness))
-#define G2S_SetBlendBrightness(plane, brightness)     G2x_SetBlendBrightness_(&REG_DB_BLDCNT, (plane), (brightness))
-#define G2_ChangeBlendBrightness(brightness)     G2x_ChangeBlendBrightness_(&REG_BLDCNT, (brightness))
-#define G2S_ChangeBlendBrightness(brightness)     G2x_ChangeBlendBrightness_(&REG_DB_BLDCNT, (brightness))
+#define G2_SetBlendAlpha(plane1, dst_planes, ev1, ev2)     G2x_SetBlendAlpha_(&REG_BLDCNT, (plane1), (dst_planes), (ev1), (ev2))
+#define G2S_SetBlendAlpha(plane1, dst_planes, ev1, ev2)     G2x_SetBlendAlpha_(&REG_DB_BLDCNT, (plane1), (dst_planes), (ev1), (ev2))
+#define G2_SetBlendBrightness(plane, blend_fade)     G2x_SetBlendBrightness_(&REG_BLDCNT, (plane), (blend_fade))
+#define G2S_SetBlendBrightness(plane, blend_fade)     G2x_SetBlendBrightness_(&REG_DB_BLDCNT, (plane), (blend_fade))
+#define G2_ChangeBlendBrightness(blend_fade)     G2x_ChangeBlendBrightness_(&REG_BLDCNT, (blend_fade))
+#define G2S_ChangeBlendBrightness(blend_fade)     G2x_ChangeBlendBrightness_(&REG_DB_BLDCNT, (blend_fade))
 
 #define G2_BlendNone() (REG_BLDCNT = 0)
 #define G2S_BlendNone() (REG_DB_BLDCNT = 0)
@@ -49,21 +49,21 @@ void G2x_ChangeBlendBrightness_(volatile unsigned short*, int);
 #define GX_WND_PLANEMASK_OBJ  0x10
 #define GX_BLEND_PLANEMASK_BD 0x20
 
-#define G2x_SetWndPlane_(reg, mask, shift, wnd, effect) \
+#define G2x_SetWndPlane_(reg, mask, shift, window_mask, effect) \
     do { \
-        u32 wnd_tmp = (u32)(((reg) & ~(mask)) | ((u32)(wnd) << (shift))); \
+        u32 wnd_tmp = (u32)(((reg) & ~(mask)) | ((u32)(window_mask) << (shift))); \
         if (effect) \
             wnd_tmp |= 0x20 << (shift); \
         (reg) = (u16)wnd_tmp; \
     } while (0)
-#define G2_SetWnd0InsidePlane(wnd, effect)    G2x_SetWndPlane_(REG_WININ, 0x3f, 0, (wnd), (effect))
-#define G2_SetWnd1InsidePlane(wnd, effect)    G2x_SetWndPlane_(REG_WININ, 0x3f00, 8, (wnd), (effect))
-#define G2_SetWndOutsidePlane(wnd, effect)    G2x_SetWndPlane_(REG_WINOUT, 0x3f, 0, (wnd), (effect))
-#define G2_SetWndOBJInsidePlane(wnd, effect)  G2x_SetWndPlane_(REG_WINOUT, 0x3f00, 8, (wnd), (effect))
-#define G2S_SetWnd0InsidePlane(wnd, effect)   G2x_SetWndPlane_(REG_DB_WININ, 0x3f, 0, (wnd), (effect))
-#define G2S_SetWnd1InsidePlane(wnd, effect)   G2x_SetWndPlane_(REG_DB_WININ, 0x3f00, 8, (wnd), (effect))
-#define G2S_SetWndOutsidePlane(wnd, effect)   G2x_SetWndPlane_(REG_DB_WINOUT, 0x3f, 0, (wnd), (effect))
-#define G2S_SetWndOBJInsidePlane(wnd, effect) G2x_SetWndPlane_(REG_DB_WINOUT, 0x3f00, 8, (wnd), (effect))
+#define G2_SetWnd0InsidePlane(window_mask, effect)    G2x_SetWndPlane_(REG_WININ, 0x3f, 0, (window_mask), (effect))
+#define G2_SetWnd1InsidePlane(window_mask, effect)    G2x_SetWndPlane_(REG_WININ, 0x3f00, 8, (window_mask), (effect))
+#define G2_SetWndOutsidePlane(window_mask, effect)    G2x_SetWndPlane_(REG_WINOUT, 0x3f, 0, (window_mask), (effect))
+#define G2_SetWndOBJInsidePlane(window_mask, effect)  G2x_SetWndPlane_(REG_WINOUT, 0x3f00, 8, (window_mask), (effect))
+#define G2S_SetWnd0InsidePlane(window_mask, effect)   G2x_SetWndPlane_(REG_DB_WININ, 0x3f, 0, (window_mask), (effect))
+#define G2S_SetWnd1InsidePlane(window_mask, effect)   G2x_SetWndPlane_(REG_DB_WININ, 0x3f00, 8, (window_mask), (effect))
+#define G2S_SetWndOutsidePlane(window_mask, effect)   G2x_SetWndPlane_(REG_DB_WINOUT, 0x3f, 0, (window_mask), (effect))
+#define G2S_SetWndOBJInsidePlane(window_mask, effect) G2x_SetWndPlane_(REG_DB_WINOUT, 0x3f00, 8, (window_mask), (effect))
 
 #define G2x_SetWndPosition_(reg_h, reg_v, x1, y1, x2, y2) \
     ((reg_h) = (u16)((((x1) << 8) & 0xff00) | ((x2) & 0xff)), \

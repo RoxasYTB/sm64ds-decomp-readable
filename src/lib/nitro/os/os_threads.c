@@ -55,36 +55,36 @@ s32 OSi_GetUnusedThreadId(void)
 void OSi_InsertThreadToList(OSThread* thread)
 {
     OSThread* t = OSi_ThreadInfo.list;
-    OSThread* pre = 0;
+    OSThread* prev_thread = 0;
 
     while (t != 0 && t->priority < thread->priority) {
-        pre = t;
+        prev_thread = t;
         t = t->next;
     }
 
-    if (pre == 0) {
+    if (prev_thread == 0) {
         thread->next = OSi_ThreadInfo.list;
         OSi_ThreadInfo.list = thread;
     } else {
-        thread->next = pre->next;
-        pre->next = thread;
+        thread->next = prev_thread->next;
+        prev_thread->next = thread;
     }
 }
 
 void OSi_RemoveThreadFromList(OSThread* thread)
 {
     OSThread* t = OSi_ThreadInfo.list;
-    OSThread* pre = 0;
+    OSThread* prev_thread = 0;
 
     while (t != 0 && t != thread) {
-        pre = t;
+        prev_thread = t;
         t = t->next;
     }
 
-    if (pre == 0) {
+    if (prev_thread == 0) {
         OSi_ThreadInfo.list = thread->next;
     } else {
-        pre->next = thread->next;
+        prev_thread->next = thread->next;
     }
 }
 
@@ -149,7 +149,7 @@ void OS_InitThread(void)
     OSi_IdleThread.state = OS_THREAD_STATE_READY;
 }
 
-void OS_CreateThread(OSThread* thread, void (*func)(void*), void* arg, void* stack, u32 stack_size, u32 prio)
+void OS_CreateThread(OSThread* thread, void (*irq_handler)(void*), void* arg, void* stack, u32 stack_size, u32 prio)
 {
     OSIntrMode saved_irq = OS_DisableInterrupts();
     s32 index = OSi_GetUnusedThreadId();
@@ -172,7 +172,7 @@ void OS_CreateThread(OSThread* thread, void (*func)(void*), void* arg, void* sta
     *(u32*)thread->stackTop = OSi_STACK_CHECKNUM_TOP;
     thread->joinQueue = 0;
 
-    OS_InitContext(&thread->context, (u32)func, (u32)stack - sizeof(u32));
+    OS_InitContext(&thread->context, (u32)irq_handler, (u32)stack - sizeof(u32));
     thread->context.r[0] = (u32)arg;
     thread->context.lr = (u32)OS_ExitThread;
 
@@ -303,11 +303,11 @@ void OS_SetThreadStackWarningOffset(OSThread* thread, u32 offset)
 BOOL OS_SetThreadPriority(OSThread* thread, u32 prio)
 {
     OSThread* t = OSi_ThreadInfo.list;
-    OSThread* pre = 0;
+    OSThread* prev_thread = 0;
     OSIntrMode saved_irq = OS_DisableInterrupts();
 
     while (t != 0 && t != thread) {
-        pre = t;
+        prev_thread = t;
         t = t->next;
     }
 
@@ -317,10 +317,10 @@ BOOL OS_SetThreadPriority(OSThread* thread, u32 prio)
     }
 
     if (t->priority != prio) {
-        if (pre == 0) {
+        if (prev_thread == 0) {
             OSi_ThreadInfo.list = thread->next;
         } else {
-            pre->next = thread->next;
+            prev_thread->next = thread->next;
         }
         thread->priority = prio;
         OSi_InsertThreadToList(thread);

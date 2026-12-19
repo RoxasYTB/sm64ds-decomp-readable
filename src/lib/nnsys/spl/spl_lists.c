@@ -17,17 +17,17 @@ void spl_list_push_front(SplList* list, SplNode* item)
 
 SplNode* spl_list_pop_front(SplList* list)
 {
-    SplNode* popped = 0;
+    SplNode* popped_node = 0;
     SplNode* head = list->head;
     if (head != 0) {
-        popped = head;
+        popped_node = head;
         list->head = head->next;
         if (list->head != 0) {
             head->next->prev = 0;
         }
         list->count--;
     }
-    return popped;
+    return popped_node;
 }
 
 SplNode* spl_list_erase(SplList* l, SplNode* num_items)

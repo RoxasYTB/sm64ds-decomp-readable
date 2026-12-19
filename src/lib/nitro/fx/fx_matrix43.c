@@ -74,58 +74,58 @@ int MTX_Inverse43(const MtxFx43* source, MtxFx43* dst)
 
 typedef long long s64;
 
-void MTX_Concat43(const Mat4x3* A, const Mat4x3* B, Mat4x3* dst)
+void MTX_Concat43(const Mat4x3* mat_a, const Mat4x3* mat_b, Mat4x3* dst)
 {
     Mat4x3 tmp;
     int a0, a1, a2;
     int b0, b1, b2;
-    Mat4x3* d = dst;
+    Mat4x3* dst_mat = dst;
 
-    if (dst == B)
-        d = &tmp;
+    if (dst == mat_b)
+        dst_mat = &tmp;
 
-    a0 = A->r.m[0][0];
-    a1 = A->r.m[0][1];
-    a2 = A->r.m[0][2];
-    d->r.m[0][0] = (((s64)a0 * B->r.m[0][0] + (s64)a1 * B->r.m[1][0] + (s64)a2 * B->r.m[2][0]) >> 12);
-    d->r.m[0][1] = (((s64)a0 * B->r.m[0][1] + (s64)a1 * B->r.m[1][1] + (s64)a2 * B->r.m[2][1]) >> 12);
-    b0 = B->r.m[0][2];
-    b1 = B->r.m[1][2];
-    b2 = B->r.m[2][2];
-    d->r.m[0][2] = (((s64)a0 * b0 + (s64)a1 * b1 + (s64)a2 * b2) >> 12);
+    a0 = mat_a->r.m[0][0];
+    a1 = mat_a->r.m[0][1];
+    a2 = mat_a->r.m[0][2];
+    dst_mat->r.m[0][0] = (((s64)a0 * mat_b->r.m[0][0] + (s64)a1 * mat_b->r.m[1][0] + (s64)a2 * mat_b->r.m[2][0]) >> 12);
+    dst_mat->r.m[0][1] = (((s64)a0 * mat_b->r.m[0][1] + (s64)a1 * mat_b->r.m[1][1] + (s64)a2 * mat_b->r.m[2][1]) >> 12);
+    b0 = mat_b->r.m[0][2];
+    b1 = mat_b->r.m[1][2];
+    b2 = mat_b->r.m[2][2];
+    dst_mat->r.m[0][2] = (((s64)a0 * b0 + (s64)a1 * b1 + (s64)a2 * b2) >> 12);
 
-    a0 = A->r.m[1][0];
-    a1 = A->r.m[1][1];
-    a2 = A->r.m[1][2];
-    d->r.m[1][2] = (((s64)a0 * b0 + (s64)a1 * b1 + (s64)a2 * b2) >> 12);
-    d->r.m[1][1] = (((s64)a0 * B->r.m[0][1] + (s64)a1 * B->r.m[1][1] + (s64)a2 * B->r.m[2][1]) >> 12);
-    b0 = B->r.m[0][0];
-    b1 = B->r.m[1][0];
-    b2 = B->r.m[2][0];
-    d->r.m[1][0] = (((s64)a0 * b0 + (s64)a1 * b1 + (s64)a2 * b2) >> 12);
+    a0 = mat_a->r.m[1][0];
+    a1 = mat_a->r.m[1][1];
+    a2 = mat_a->r.m[1][2];
+    dst_mat->r.m[1][2] = (((s64)a0 * b0 + (s64)a1 * b1 + (s64)a2 * b2) >> 12);
+    dst_mat->r.m[1][1] = (((s64)a0 * mat_b->r.m[0][1] + (s64)a1 * mat_b->r.m[1][1] + (s64)a2 * mat_b->r.m[2][1]) >> 12);
+    b0 = mat_b->r.m[0][0];
+    b1 = mat_b->r.m[1][0];
+    b2 = mat_b->r.m[2][0];
+    dst_mat->r.m[1][0] = (((s64)a0 * b0 + (s64)a1 * b1 + (s64)a2 * b2) >> 12);
 
-    a0 = A->r.m[2][0];
-    a1 = A->r.m[2][1];
-    a2 = A->r.m[2][2];
-    d->r.m[2][0] = (((s64)a0 * b0 + (s64)a1 * b1 + (s64)a2 * b2) >> 12);
-    d->r.m[2][1] = (((s64)a0 * B->r.m[0][1] + (s64)a1 * B->r.m[1][1] + (s64)a2 * B->r.m[2][1]) >> 12);
-    b0 = B->r.m[0][2];
-    b1 = B->r.m[1][2];
-    b2 = B->r.m[2][2];
-    d->r.m[2][2] = (((s64)a0 * b0 + (s64)a1 * b1 + (s64)a2 * b2) >> 12);
+    a0 = mat_a->r.m[2][0];
+    a1 = mat_a->r.m[2][1];
+    a2 = mat_a->r.m[2][2];
+    dst_mat->r.m[2][0] = (((s64)a0 * b0 + (s64)a1 * b1 + (s64)a2 * b2) >> 12);
+    dst_mat->r.m[2][1] = (((s64)a0 * mat_b->r.m[0][1] + (s64)a1 * mat_b->r.m[1][1] + (s64)a2 * mat_b->r.m[2][1]) >> 12);
+    b0 = mat_b->r.m[0][2];
+    b1 = mat_b->r.m[1][2];
+    b2 = mat_b->r.m[2][2];
+    dst_mat->r.m[2][2] = (((s64)a0 * b0 + (s64)a1 * b1 + (s64)a2 * b2) >> 12);
 
-    a0 = A->t.x;
-    a1 = A->t.y;
-    a2 = A->t.z;
-    d->t.z = ((s64)B->t.z + (((s64)a0 * b0 + (s64)a1 * b1 + (s64)a2 * b2) >> 12));
-    d->t.y
-            = ((s64)B->t.y
-               + (((s64)a0 * B->r.m[0][1] + (s64)a1 * B->r.m[1][1] + (s64)a2 * B->r.m[2][1]) >> 12));
-    d->t.x
-            = ((s64)B->t.x
-               + (((s64)a0 * B->r.m[0][0] + (s64)a1 * B->r.m[1][0] + (s64)a2 * B->r.m[2][0]) >> 12));
+    a0 = mat_a->t.x;
+    a1 = mat_a->t.y;
+    a2 = mat_a->t.z;
+    dst_mat->t.z = ((s64)mat_b->t.z + (((s64)a0 * b0 + (s64)a1 * b1 + (s64)a2 * b2) >> 12));
+    dst_mat->t.y
+            = ((s64)mat_b->t.y
+               + (((s64)a0 * mat_b->r.m[0][1] + (s64)a1 * mat_b->r.m[1][1] + (s64)a2 * mat_b->r.m[2][1]) >> 12));
+    dst_mat->t.x
+            = ((s64)mat_b->t.x
+               + (((s64)a0 * mat_b->r.m[0][0] + (s64)a1 * mat_b->r.m[1][0] + (s64)a2 * mat_b->r.m[2][0]) >> 12));
 
-    if (d == &tmp) {
+    if (dst_mat == &tmp) {
         *dst = tmp;
     }
 }

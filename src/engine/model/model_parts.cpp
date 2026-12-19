@@ -440,7 +440,7 @@ void ModelParts::draw_billboard_display_list(int index, Mat4x3* matrix, const Ve
     const VecFx32* dir_entry;
     struct MeshPart* part;
     int inner;
-    MtxFx43Raw* mp;
+    MtxFx43Raw* matrix_in;
     struct MeshEntry* base;
     int cnt;
 
@@ -467,25 +467,25 @@ void ModelParts::draw_billboard_display_list(int index, Mat4x3* matrix, const Ve
                 int ix;
                 ix = part->ids[inner];
                 ix = model_file->transform_bone_map[ix];
-                mp = (MtxFx43Raw*)&transforms[ix];
+                matrix_in = (MtxFx43Raw*)&transforms[ix];
                 if (matrix) {
                     MTX_Scale43_((Mat4x3*)&mw, dir_entry->x, dir_entry->y, dir_entry->z);
                     MTX_Concat43((const Mat4x3*)&mw, matrix, (Mat4x3*)&mw);
-                    MTX_Concat43((const Mat4x3*)mp, (const Mat4x3*)&mw, (Mat4x3*)&mw);
-                    mp = &mw;
+                    MTX_Concat43((const Mat4x3*)matrix_in, (const Mat4x3*)&mw, (Mat4x3*)&mw);
+                    matrix_in = &mw;
                 }
                 m.r[2].y = m.r[2].x = 0;
                 m.r[2].z = dir_entry->z;
-                m.r[3].x = mp->r[3].x;
-                m.r[3].y = mp->r[3].y;
-                m.r[3].z = mp->r[3].z;
+                m.r[3].x = matrix_in->r[3].x;
+                m.r[3].y = matrix_in->r[3].y;
+                m.r[3].z = matrix_in->r[3].z;
                 if (matrix) {
                     MTX_Concat43(&transforms[ix], matrix, (Mat4x3*)&mw);
-                    mp = &mw;
+                    matrix_in = &mw;
                 }
-                if (mp->r[1].x * mp->r[1].x + mp->r[1].y * mp->r[1].y > FX32_CONST(4)) {
-                    m.r[1].x = mp->r[1].x;
-                    m.r[1].y = mp->r[1].y;
+                if (matrix_in->r[1].x * matrix_in->r[1].x + matrix_in->r[1].y * matrix_in->r[1].y > FX32_CONST(4)) {
+                    m.r[1].x = matrix_in->r[1].x;
+                    m.r[1].y = matrix_in->r[1].y;
                     m.r[1].z = 0;
                     VEC_Normalize(&m.r[1], &m.r[1]);
                     t = FX_MUL(m.r[1].x, dir_entry->x);
@@ -500,8 +500,8 @@ void ModelParts::draw_billboard_display_list(int index, Mat4x3* matrix, const Ve
                     m.r[0].x = t;
                     m.r[0].z = 0;
                 } else {
-                    m.r[0].x = mp->r[0].x;
-                    m.r[0].y = mp->r[0].y;
+                    m.r[0].x = matrix_in->r[0].x;
+                    m.r[0].y = matrix_in->r[0].y;
                     m.r[0].z = 0;
                     VEC_Normalize(&m.r[0], &m.r[0]);
                     m.r[0].x = FX_MUL(m.r[0].x, dir_entry->x);

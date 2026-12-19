@@ -43,17 +43,17 @@ void update_angle(short& angle, short target, int divisor, short max_step)
 int approach_linear2(unsigned char& value, int target, int step)
 {
     int current;
-    int ip;
+    int cur_value;
     if (step != 0) {
         current = value;
         if (current > target)
             step = (short)(-step);
-        ip = (short)(current + step);
-        if (step * (ip - target) >= 0) {
+        cur_value = (short)(current + step);
+        if (step * (cur_value - target) >= 0) {
             value = target;
             return 1;
         }
-        value = ip;
+        value = cur_value;
     } else if (value == target) {
         return 1;
     }
@@ -76,17 +76,17 @@ int approach_linear2(short& x, short target, short step)
     return 0;
 }
 
-int approach_linear(int& ref, int target, int step)
+int approach_linear(int& ref_value, int target, int step)
 {
     if (step != 0) {
-        if (ref > target)
+        if (ref_value > target)
             step = -step;
-        ref = ref + step;
-        if ((long long)step * (ref - target) >= 0) {
-            ref = target;
+        ref_value = ref_value + step;
+        if ((long long)step * (ref_value - target) >= 0) {
+            ref_value = target;
             return 1;
         }
-    } else if (ref == target) {
+    } else if (ref_value == target) {
         return 1;
     }
     return 0;
@@ -95,12 +95,12 @@ int approach_linear(int& ref, int target, int step)
 bool approach_linear(short& x, short target, short step)
 {
     if (step != 0) {
-        short d = (x - target);
-        if (d > 0)
+        short diff = (x - target);
+        if (diff > 0)
             step = -step;
         x += step;
-        d = (x - target);
-        if (step * d >= 0) {
+        diff = (x - target);
+        if (step * diff >= 0) {
             x = target;
             return true;
         }

@@ -143,14 +143,14 @@ void daObjBlockS_c::update_in_mouth()
     if (t1 != 0) {
         set_state(STATE_SPIT_OUT);
     } else {
-        int t2;
-        t2 = flags & ACTOR_FLAG_YOSHI_MOUTH_A;
-        t2 = t2 != 0;
-        if (t2 == 0) {
-            int t3;
-            t3 = flags & ACTOR_FLAG_YOSHI_MOUTH_B;
-            t3 = t3 != 0;
-            if (t3 == 0) {
+        int mouth_a;
+        mouth_a = flags & ACTOR_FLAG_YOSHI_MOUTH_A;
+        mouth_a = mouth_a != 0;
+        if (mouth_a == 0) {
+            int mouth_b;
+            mouth_b = flags & ACTOR_FLAG_YOSHI_MOUTH_B;
+            mouth_b = mouth_b != 0;
+            if (mouth_b == 0) {
                 set_state(STATE_BOUNCING);
             }
         }

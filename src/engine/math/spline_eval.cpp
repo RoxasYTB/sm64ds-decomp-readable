@@ -7,33 +7,33 @@
 
 #define TERM(p, w) ((FX_MUL(p, w) + 8) >> 4)
 
-int slope_is_steep(unsigned int sel, int normal_y)
+int slope_is_steep(unsigned int segment, int normal_y)
 {
-    s32 threshold;
-    switch (sel) {
+    s32 wrap_limit;
+    switch (segment) {
         case 4:
-            threshold = 0xff0;
+            wrap_limit = 0xff0;
             break;
         case 5:
-            threshold = 0xfff;
+            wrap_limit = 0xfff;
             break;
         case 3:
-            threshold = 0xfc1;
+            wrap_limit = 0xfc1;
             break;
         default:
-            threshold = 0xf74;
+            wrap_limit = 0xf74;
             break;
         case 1:
         case 2:
-            threshold = 0xf08;
+            wrap_limit = 0xf08;
             break;
     }
-    return normal_y <= threshold;
+    return normal_y <= wrap_limit;
 }
 
-int slope_get_slide_loss_factor(int sel)
+int slope_get_slide_loss_factor(int segment)
 {
-    switch (sel) {
+    switch (segment) {
         case 4:
         case 5:
             return 0xfae;
@@ -48,9 +48,9 @@ int slope_get_slide_loss_factor(int sel)
     }
 }
 
-int slope_get_slide_accel(int sel)
+int slope_get_slide_accel(int segment)
 {
-    switch (sel) {
+    switch (segment) {
         case 4:
         case 5:
             return FX32_CONST(10);

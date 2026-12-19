@@ -1231,24 +1231,24 @@ extern void mg_render_sprite_on_no_mtx(OamEntry* a0, int a1, int a2, int a3, int
 void MinigameFx::draw_sparkle()
 {
     if ((s_mg_sparkle_sprites_guard & 1) == 0) {
-        OamEntry** s = s_mg_sparkle_source_sprites;
+        OamEntry** src_entries = s_mg_sparkle_source_sprites;
         OamEntry** d = s_mg_sparkle_sprites;
-        d[0] = s[0];
-        d[1] = s[0];
-        d[2] = s[0];
-        d[3] = s[0];
-        d[4] = s[0];
-        d[5] = s[4];
-        d[6] = s[4];
-        d[7] = s[3];
-        d[8] = s[2];
-        d[9] = s[1];
-        d[10] = s[2];
-        d[11] = s[2];
-        d[12] = s[3];
-        d[13] = s[4];
-        d[14] = s[4];
-        d[15] = s[0];
+        d[0] = src_entries[0];
+        d[1] = src_entries[0];
+        d[2] = src_entries[0];
+        d[3] = src_entries[0];
+        d[4] = src_entries[0];
+        d[5] = src_entries[4];
+        d[6] = src_entries[4];
+        d[7] = src_entries[3];
+        d[8] = src_entries[2];
+        d[9] = src_entries[1];
+        d[10] = src_entries[2];
+        d[11] = src_entries[2];
+        d[12] = src_entries[3];
+        d[13] = src_entries[4];
+        d[14] = src_entries[4];
+        d[15] = src_entries[0];
         s_mg_sparkle_sprites_guard |= 1;
     }
     {
@@ -1287,15 +1287,15 @@ void MinigameFx::update_fly_to()
         }
         int a = m_timer;
         int b = m_duration;
-        int s = FX_Div(a << 0xc, b << 0xc);
+        int src_entries = FX_Div(a << 0xc, b << 0xc);
         int c3 = m_duration;
         int c2 = m_timer;
         int t = FX_Div((c3 - c2) << 0xc, c3 << 0xc);
         int v8 = m_vec_a.x;
         int v10 = m_vec_b.x;
-        long long m1 = inline_fn(v8) * inline_fn(s);
+        long long m1 = inline_fn(v8) * inline_fn(src_entries);
         long long m2 = inline_fn(v10) * inline_fn(t);
-        long long m3 = inline_fn(s) * inline_fn(s);
+        long long m3 = inline_fn(src_entries) * inline_fn(src_entries);
         long long m4 = inline_fn((int)((m3 + MG_FX_ROUND) >> 0xc)) * inline_fn(m_vec_a.y - m_vec_b.y);
         m_pos.x = ((int)((m1 + MG_FX_ROUND) >> 0xc)) + ((int)((m2 + MG_FX_ROUND) >> 0xc));
         m_pos.y = m_vec_b.y + ((int)((m4 + MG_FX_ROUND) >> 0xc));
@@ -3580,23 +3580,23 @@ extern void mg_render_sprite_on_no_mtx(OamEntry* a0, int a1, int a2, int a3, int
 void mg_draw_big_number(int a1, int a2, int num, int a4, int a5, int sel, int idx)
 {
     unsigned t = num;
-    int digits = 0;
+    int n_digits = 0;
     int off;
     if (num != 0) {
         do {
             t /= MG_RADIX;
-            digits++;
+            n_digits++;
         } while (t != 0);
     }
     off = 0;
     switch (sel) {
         case 0:
-            off = (digits << 3) - MG_DIGIT_PITCH;
+            off = (n_digits << 3) - MG_DIGIT_PITCH;
             break;
         case 1:
             break;
         case MG_ALIGN_START:
-            off = (digits << 4) - MG_BIG_DIGIT_PITCH;
+            off = (n_digits << 4) - MG_BIG_DIGIT_PITCH;
             break;
     }
     if (num == 0) {

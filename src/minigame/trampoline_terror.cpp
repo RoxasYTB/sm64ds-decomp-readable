@@ -616,10 +616,10 @@ int trmp2_column_for_kind(int x)
     return 0;
 }
 
-unsigned short trmp2_occupancy_bits(int sel, int b)
+unsigned short trmp2_occupancy_bits(int sel_index, int b)
 {
     unsigned short r = 0;
-    switch (sel) {
+    switch (sel_index) {
         case 0:
             if (b == 0)
                 r |= 4;

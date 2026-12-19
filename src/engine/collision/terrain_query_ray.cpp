@@ -14,17 +14,17 @@ dBgCh_Lin::~dBgCh_Lin()
 
 void dBgCh_Lin::set_obj_and_line(const FxVec3& start, const FxVec3& end, dActor_c* actor)
 {
-    FxVec3 midpoint;
+    FxVec3 middle;
     dM3dGLin::assign_from(start, end);
     set_actor(actor);
     reset_result();
-    midpoint.x = start.x + end.x;
-    midpoint.y = start.y + end.y;
-    midpoint.z = start.z + end.z;
-    midpoint.x >>= 1;
-    midpoint.y >>= 1;
-    midpoint.z >>= 1;
-    m_bound_sphere.assign_from(midpoint, (clsn_dist >> 1) + FX32_ONE);
+    middle.x = start.x + end.x;
+    middle.y = start.y + end.y;
+    middle.z = start.z + end.z;
+    middle.x >>= 1;
+    middle.y >>= 1;
+    middle.z >>= 1;
+    m_bound_sphere.assign_from(middle, (clsn_dist >> 1) + FX32_ONE);
 }
 
 void dBgCh_Lin::reset_result()

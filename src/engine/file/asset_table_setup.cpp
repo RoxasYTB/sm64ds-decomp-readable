@@ -2079,9 +2079,9 @@ void initialize_asset_handle_table(void)
 
     int handle;
     for (handle = 0; handle < ASSET_HANDLE_COUNT; handle++) {
-        int fileId = convert_path_to_file_id(s_asset_paths[handle]);
-        if (fileId != 0) {
-            set_asset_handle_file_id(handle, fileId);
+        int sound_file_id = convert_path_to_file_id(s_asset_paths[handle]);
+        if (sound_file_id != 0) {
+            set_asset_handle_file_id(handle, sound_file_id);
         }
     }
 

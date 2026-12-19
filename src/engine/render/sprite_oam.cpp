@@ -183,13 +183,13 @@ void g_oam::render(
                     if (scale_y != FX32_CONST(1.0))
                         y = FX_Div(y, scale_y);
                     if (rotation != 0) {
-                        s16 s, c;
-                        s = FX_SinCosTable_[sin_idx];
-                        c = FX_SinCosTable_[cos_idx];
-                        tcy = (s64)c * y;
-                        tcx = (s64)c * x;
-                        tsy = (s64)s * y;
-                        tsx = (s64)s * x;
+                        s16 sin_v, cos_v;
+                        sin_v = FX_SinCosTable_[sin_idx];
+                        cos_v = FX_SinCosTable_[cos_idx];
+                        tcy = (s64)cos_v * y;
+                        tcx = (s64)cos_v * x;
+                        tsy = (s64)sin_v * y;
+                        tsx = (s64)sin_v * x;
                         x = (((int)((tcx + FX32_CONST(0.5)) >> 12) - (int)((tsy + FX32_CONST(0.5)) >> 12))
                              >> 12)
                                 - half_w;
@@ -376,16 +376,16 @@ OamEntry* g_oam::render(bool draw, OamEntry* obj_, int px, int py, int pal, int 
     w = g_oam::get_obj_width(obj->shape, obj->size);
     h = g_oam::get_obj_height(obj->shape, obj->size);
     if (rot != 0) {
-        int sy;
-        int sx;
-        int c;
-        int s;
-        s = FX_SinIdx((u16)(s16)rot >> 4);
-        c = FX_CosIdx((u16)(s16)rot >> 4);
-        sy = y + (h >> 1);
-        sx = x + (w >> 1);
-        x = (((sx * c) - (sy * s)) >> 12) - (w >> 1);
-        y = (((sy * c) + (sx * s)) >> 12) - (h >> 1);
+        int centre_y;
+        int centre_x;
+        int cos_v;
+        int sin_v;
+        sin_v = FX_SinIdx((u16)(s16)rot >> 4);
+        cos_v = FX_CosIdx((u16)(s16)rot >> 4);
+        centre_y = y + (h >> 1);
+        centre_x = x + (w >> 1);
+        x = (((centre_x * cos_v) - (centre_y * sin_v)) >> 12) - (w >> 1);
+        y = (((centre_y * cos_v) + (centre_x * sin_v)) >> 12) - (h >> 1);
     }
     if ((scale != FX32_CONST(1.0)) || (rot != 0)) {
         if (obj->rsMode != 1) {
@@ -424,10 +424,10 @@ OamEntry* g_oam::render(bool draw, OamEntry* obj_, int px, int py, int pal, int 
     {
         u32 flags;
         if ((scale != FX32_CONST(1.0)) || (rot != 0)) {
-            int s = FX_SinIdx(rot >> 4);
-            int c = FX_CosIdx(rot >> 4);
-            int cs = ((c * scale) + FX32_CONST(0.5)) >> 12;
-            int ss = ((s * scale) + FX32_CONST(0.5)) >> 12;
+            int sin_v = FX_SinIdx(rot >> 4);
+            int cos_v = FX_CosIdx(rot >> 4);
+            int cs = ((cos_v * scale) + FX32_CONST(0.5)) >> 12;
+            int ss = ((sin_v * scale) + FX32_CONST(0.5)) >> 12;
             matrix.m00 = cs;
             matrix.m10 = -ss;
             matrix.m11 = cs;

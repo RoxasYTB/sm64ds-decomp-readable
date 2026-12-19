@@ -19,25 +19,25 @@
 
 struct VsEntryPlayer {
     enum EntryMoveState {
-        MOVE_IDLE = 0,
-        MOVE_TO_SLOT,
-        MOVE_WAIT_FOR_EXIT,
-        MOVE_TURN_TO_EXIT,
-        MOVE_AT_EXIT,
-        MOVE_RUN_OFF_STAGE,
-        MOVE_FINISHED,
-        MOVE_CHOOSE_POSE,
-        MOVE_WAIT_FOR_POSE_SOUND,
-        MOVE_POSE_PARTICLES
+        MOTION_IDLE = 0,
+        MOTION_TO_SLOT,
+        MOTION_WAIT_FOR_EXIT,
+        MOTION_TURN_TO_EXIT,
+        MOTION_AT_EXIT,
+        MOTION_RUN_OFF_STAGE,
+        MOTION_FINISHED,
+        MOTION_CHOOSE_POSE,
+        MOTION_WAIT_POSE_SOUND,
+        MOTION_POSE_PARTICLES
     };
 
     enum EntryAnimPhase {
-        ANIM_NONE = 0,
-        ANIM_WALK_SOUNDS,
-        ANIM_WAIT_FOR_NEXT,
-        ANIM_WAIT_FOR_IDLE,
-        ANIM_SLOW_GAIT,
-        ANIM_FAST_GAIT
+        ANIMATION_NONE = 0,
+        ANIMATION_WALK_SOUNDS,
+        ANIMATION_WAIT_NEXT,
+        ANIMATION_WAIT_IDLE,
+        ANIMATION_SLOW_GAIT,
+        ANIMATION_FAST_GAIT
     };
 
     dExtBlendAnmModel_c m_model;

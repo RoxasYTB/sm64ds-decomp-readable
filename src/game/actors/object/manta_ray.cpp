@@ -29,20 +29,20 @@ struct MantaState {
 };
 
 enum {
-    MANTA_MODEL_FILE = 0x39d,
-    MANTA_SWIM_ANIMATION_FILE = 0x39e,
-    MANTA_STAR = 0xb2,
-    MANTA_PLAYER = 0xbf,
-    MANTA_WATER_RING = 0xf4,
-    MANTA_RING_GOAL = 5,
-    MANTA_RING_SLOTS = 20,
-    MANTA_RING_INTERVAL = 39,
-    MANTA_STAR_WAIT = 30,
-    MANTA_STAR_SPAWNED = 10,
-    MANTA_COLLECT_JINGLE = 0x25,
-    MANTA_NODE_REACH = 0x258000,
-    MANTA_FORWARD = 0xa000,
-    MANTA_STAR_FLAG = 0x40
+    RAY_MODEL_FILE = 0x39d,
+    RAY_SWIM_ANIMATION_FILE = 0x39e,
+    RAY_STAR = 0xb2,
+    RAY_PLAYER = 0xbf,
+    RAY_WATER_RING = 0xf4,
+    RAY_RING_GOAL = 5,
+    RAY_RING_SLOTS = 20,
+    RAY_RING_INTERVAL = 39,
+    RAY_STAR_WAIT = 30,
+    RAY_STAR_SPAWNED = 10,
+    RAY_COLLECT_JINGLE = 0x25,
+    RAY_NODE_REACH = 0x258000,
+    RAY_FORWARD = 0xa000,
+    RAY_STAR_FLAG = 0x40
 };
 
 extern ModelFileRef g_manta_model_file;
@@ -63,7 +63,7 @@ daManta_c::~daManta_c()
 
 static inline int is_player_actor(dActor_c* actor)
 {
-    return actor->actor_id_value == MANTA_PLAYER;
+    return actor->actor_id_value == RAY_PLAYER;
 }
 
 void daManta_c::hurt_touching_player()
@@ -97,29 +97,29 @@ int daManta_c::execute_swim()
     m_anm_model.advance();
     hurt_touching_player();
 
-    if (m_ring_count < MANTA_RING_GOAL) {
+    if (m_ring_count < RAY_RING_GOAL) {
         if (m_state_timer == 0) {
-            spawned = dActor_c::spawn(MANTA_WATER_RING, 1, m_ring_pos, &m_angle, m_area_id, -1);
+            spawned = dActor_c::spawn(RAY_WATER_RING, 1, m_ring_pos, &m_angle, m_area_id, -1);
             if (spawned != 0) {
                 m_ring_i_ds[m_ring_write] = spawned->unique_id;
                 m_ring_write += 1;
-                if (m_ring_write >= MANTA_RING_SLOTS)
+                if (m_ring_write >= RAY_RING_SLOTS)
                     m_ring_write = 0;
                 ((daWater_Ring_c*)spawned)->m_spawner = this;
             }
-            m_state_timer = MANTA_RING_INTERVAL;
+            m_state_timer = RAY_RING_INTERVAL;
         }
 
         if (m_hit_ring != 0) {
             if (m_ring_count == 0) {
                 int i;
                 int key = m_hit_ring->unique_id;
-                for (i = 0; i < MANTA_RING_SLOTS; i++) {
+                for (i = 0; i < RAY_RING_SLOTS; i++) {
                     int slot = m_ring_i_ds[i];
                     if (slot == key) {
                         m_ring_read = i;
                         m_ring_count += 1;
-                        sound_play_bank2_2_d(MANTA_COLLECT_JINGLE);
+                        sound_play_bank2_2_d(RAY_COLLECT_JINGLE);
                         num1 = m_hit_ring->m_pos;
                         spawn_number(num1, m_ring_count, 0, 0, 0);
                         m_hit_ring = 0;
@@ -128,7 +128,7 @@ int daManta_c::execute_swim()
                 }
             } else {
                 m_ring_read += 1;
-                if (m_ring_read >= MANTA_RING_SLOTS)
+                if (m_ring_read >= RAY_RING_SLOTS)
                     m_ring_read = 0;
 
                 int slot = m_ring_read;
@@ -138,7 +138,7 @@ int daManta_c::execute_swim()
                 slot = ids[slot];
                 if (slot == ring_id) {
                     m_ring_count += 1;
-                    sound_play_bank2_2_d(MANTA_COLLECT_JINGLE);
+                    sound_play_bank2_2_d(RAY_COLLECT_JINGLE);
                     num2 = m_hit_ring->m_pos;
                     spawn_number(num2, m_ring_count, 0, 0, 0);
                     m_hit_ring = 0;
@@ -151,11 +151,11 @@ int daManta_c::execute_swim()
         }
     }
 
-    if (m_ring_count == MANTA_RING_GOAL) {
+    if (m_ring_count == RAY_RING_GOAL) {
         m_star_delay += 1;
-        if (m_star_delay > MANTA_STAR_WAIT) {
-            dActor_c::spawn(MANTA_STAR, mStarID | MANTA_STAR_FLAG, m_pos, &m_angle, m_area_id, -1);
-            m_ring_count = MANTA_STAR_SPAWNED;
+        if (m_star_delay > RAY_STAR_WAIT) {
+            dActor_c::spawn(RAY_STAR, mStarID | RAY_STAR_FLAG, m_pos, &m_angle, m_area_id, -1);
+            m_ring_count = RAY_STAR_SPAWNED;
         }
     }
     return 1;
@@ -169,7 +169,7 @@ int daManta_c::enter_swim()
     m_ring_read = 0;
     m_anm_model.speed = FX32_ONE;
     int i;
-    for (i = 0; i < MANTA_RING_SLOTS; i++)
+    for (i = 0; i < RAY_RING_SLOTS; i++)
         m_ring_i_ds[i] = 0;
     return 1;
 }
@@ -240,7 +240,7 @@ int daManta_c::behavior()
         path.get_node(node, m_path_node);
         vec3_sub(&diff, &m_pos, &node);
         len = VEC_Mag(&diff);
-        if (len == 0 || len <= MANTA_NODE_REACH) {
+        if (len == 0 || len <= RAY_NODE_REACH) {
             m_path_node++;
             if (m_path_node >= m_num_nodes)
                 m_path_node = 0;
@@ -251,7 +251,7 @@ int daManta_c::behavior()
         m_angle.y = m_prev_angle.y;
         m_angle.z = m_prev_angle.z;
         forward.y = forward.x = forward.z = 0;
-        forward.z = MANTA_FORWARD;
+        forward.z = RAY_FORWARD;
         matrix4_x3_from_rotation_y(&g_scratch_mtx, m_prev_angle.y);
         matrix4_x3_apply_in_place_to_rotation_x(&g_scratch_mtx, m_prev_angle.x);
         MTX_MultVec43(&forward, &g_scratch_mtx, &m_speed);
@@ -336,8 +336,8 @@ daManta_c* da_manta_c_class_init()
     return new daManta_c();
 }
 
-ModelFileRef g_manta_model_file(MANTA_MODEL_FILE);
-AnimationFileRef g_manta_swim_animation_file(MANTA_SWIM_ANIMATION_FILE);
+ModelFileRef g_manta_model_file(RAY_MODEL_FILE);
+AnimationFileRef g_manta_swim_animation_file(RAY_SWIM_ANIMATION_FILE);
 MantaState s_swim_state = {
     &daManta_c::enter_swim,
     &daManta_c::execute_swim,

@@ -59,7 +59,7 @@ struct dScMgMemory2_c : dScMgSingle3DBase_c {
 
     enum SceneMode {
         STATE_SETUP = 0,
-        STATE_PLAY,
+        STEP_PLAY_ROUND,
         STATE_JUDGE_PAIRS,
         STATE_RESULT,
         STATE_EXIT
@@ -82,16 +82,16 @@ struct dScMgMemory2_c : dScMgSingle3DBase_c {
     };
 
     enum MatchRoundState {
-        ROUND_START = 0,
-        ROUND_DEAL_EASY,
-        ROUND_DEAL_NORMAL,
-        ROUND_DEAL_HARD,
-        ROUND_DEAL_FOURTH,
-        ROUND_SHOW_CARDS,
-        ROUND_HIDE_CARDS,
-        ROUND_READY_CARDS,
-        ROUND_WAIT_DEAL,
-        ROUND_REVEAL
+        ROUND_STEP_START = 0,
+        ROUND_STEP_DEAL_EASY,
+        ROUND_STEP_DEAL_NORMAL,
+        ROUND_STEP_DEAL_HARD,
+        ROUND_STEP_DEAL_FOURTH,
+        ROUND_STEP_SHOW_CARDS,
+        ROUND_STEP_HIDE_CARDS,
+        ROUND_STEP_READY_CARDS,
+        ROUND_STEP_WAIT_DEAL,
+        ROUND_STEP_REVEAL
     };
 
     enum MatchResultState {

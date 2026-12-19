@@ -175,7 +175,7 @@ typedef struct SndRegEntry {
     int id;
     short fade_frames;
     unsigned char in_use;
-    unsigned char pad7[1];
+    unsigned char pad_byte_07[1];
     NNSSndHandle handle;
     struct SndRegEntry* prev;
     struct SndRegEntry* next;

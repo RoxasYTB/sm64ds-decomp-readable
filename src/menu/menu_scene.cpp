@@ -111,9 +111,9 @@ void dsmt_menu_max_alloc_size(void)
 
 #pragma long_calls on
 extern "C" void* load_file(int);
-void* dsmt_menu_load_file(int fileId)
+void* dsmt_menu_load_file(int sound_file_id)
 {
-    return load_file(fileId);
+    return load_file(sound_file_id);
 }
 void dsmt_menu_release_file(void* file)
 {

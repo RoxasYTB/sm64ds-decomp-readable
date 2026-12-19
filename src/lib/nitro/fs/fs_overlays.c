@@ -72,25 +72,25 @@ BOOL FSi_LoadOverlayInfoCore(
         u32 len_arm7
 )
 {
-    CARDRomRegion pr[1];
+    CARDRomRegion overlay_rec[1];
     u32 position;
 
     if (target == MI_PROCESSOR_ARM9) {
-        pr->offset = offset_arm9;
-        pr->length = len_arm9;
+        overlay_rec->offset = offset_arm9;
+        overlay_rec->length = len_arm9;
     } else {
-        pr->offset = offset_arm7;
-        pr->length = len_arm7;
+        overlay_rec->offset = offset_arm7;
+        overlay_rec->length = len_arm7;
     }
 
     position = (u32)id * sizeof(FSOverlayInfoHeader);
 
-    if (position >= pr->length) {
+    if (position >= overlay_rec->length) {
         return FALSE;
     } else {
         FSFile file_ptr[1];
         FS_InitFile(file_ptr);
-        FS_OpenFileDirect(file_ptr, arc_ptr, pr->offset + position, pr->offset + pr->length, (u32)~0);
+        FS_OpenFileDirect(file_ptr, arc_ptr, overlay_rec->offset + position, overlay_rec->offset + overlay_rec->length, (u32)~0);
         FS_ReadFile(file_ptr, ovi_ptr, sizeof(FSOverlayInfoHeader));
         FS_CloseFile(file_ptr);
         ovi_ptr->target = target;
@@ -101,15 +101,15 @@ BOOL FSi_LoadOverlayInfoCore(
 
 BOOL FS_LoadOverlayInfo(FSOverlayInfo* ovi_ptr, MIProcessor target, FSOverlayID id)
 {
-    CARDRomRegion* const pr = (target == MI_PROCESSOR_ARM9) ? &g_fs_overlay_table9 : &g_fs_overlay_table7;
+    CARDRomRegion* const overlay_rec = (target == MI_PROCESSOR_ARM9) ? &g_fs_overlay_table9 : &g_fs_overlay_table7;
 
-    if (pr->offset) {
+    if (overlay_rec->offset) {
         const u32 position = (u32)id * sizeof(FSOverlayInfoHeader);
 
-        if (position >= pr->length) {
+        if (position >= overlay_rec->length) {
             return FALSE;
         } else {
-            MI_CpuCopy8((const void*)(pr->offset + position), ovi_ptr, sizeof(FSOverlayInfoHeader));
+            MI_CpuCopy8((const void*)(overlay_rec->offset + position), ovi_ptr, sizeof(FSOverlayInfoHeader));
             ovi_ptr->target = target;
             return TRUE;
         }
@@ -264,7 +264,7 @@ BOOL FS_UnloadOverlay(MIProcessor target, FSOverlayID id)
 
 void FS_AttachOverlayTable(MIProcessor target, const void* pointer, u32 len_value)
 {
-    CARDRomRegion* const pr = (target == MI_PROCESSOR_ARM9) ? &g_fs_overlay_table9 : &g_fs_overlay_table7;
+    CARDRomRegion* const overlay_rec = (target == MI_PROCESSOR_ARM9) ? &g_fs_overlay_table9 : &g_fs_overlay_table7;
 
     if ((pointer != NULL) && (target == MI_PROCESSOR_ARM9)) {
         int bak_ovt_mode = DGT_SetOverlayTableMode(TRUE);
@@ -277,8 +277,8 @@ void FS_AttachOverlayTable(MIProcessor target, const void* pointer, u32 len_valu
     {
         OSIntrMode saved_psr = OS_DisableInterrupts();
 
-        pr->offset = (u32)pointer;
-        pr->length = len_value;
+        overlay_rec->offset = (u32)pointer;
+        overlay_rec->length = len_value;
 
         OS_RestoreInterrupts(saved_psr);
     }

@@ -1,8 +1,8 @@
 #ifndef NITRO_FX_FX_H
 #define NITRO_FX_FX_H
 
-#ifndef NITRO_FX_SCALAR_TYPES
-#define NITRO_FX_SCALAR_TYPES
+#ifndef FIXED_POINT_SCALARS_DEFINED
+#define FIXED_POINT_SCALARS_DEFINED
 typedef signed int fx32;
 typedef signed long long fx64;
 typedef signed long long fx64c;
@@ -33,7 +33,7 @@ typedef struct MtxFx44 {
 #define FX32_ONE   ((fx32)0x00001000L)
 #define FX32_CAST(x) ((fx32)(x))
 
-#define FX_MUL(v1, v2) FX32_CAST(((fx64)(v1) * (v2) + 0x800LL) >> FX32_SHIFT)
+#define FX_MUL(v1, rhs) FX32_CAST(((fx64)(v1) * (rhs) + 0x800LL) >> FX32_SHIFT)
 
 #ifdef __cplusplus
 extern "C" {

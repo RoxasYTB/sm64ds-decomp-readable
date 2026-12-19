@@ -22,7 +22,7 @@ namespace Audio {
 void play_bank3(u32 id, const FxVec3& pos);
 
 struct SoundSeqInfoEntry {
-    u32 fileId;
+    u32 sound_file_id;
     u16 bank_id;
     u8 volume;
     u8 channel_priority;
@@ -33,7 +33,7 @@ struct SoundSeqInfoEntry {
 };
 
 struct SoundBankInfoEntry {
-    u32 fileId;
+    u32 sound_file_id;
     u16 wave_archive_ids[4];
 
     static SoundBankInfoEntry* get_with_id(int id);

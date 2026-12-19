@@ -48,14 +48,14 @@ void init_save_card(int type, unsigned char* magic)
 int SaveImage::save_data_to_cart(char* data, u32 size, u32 fileID)
 {
     int lockID;
-    u16 sum = 0;
+    u16 checksum = 0;
     u32 freeVal;
-    int retry;
+    int attempt;
     u32 hdr_off, data_off;
     u32 need;
     u32 new_base;
     u32 hdr_off2, data_off2;
-    int retry2;
+    int attempt_b;
 
     if (link_get_mode() == LINK_MODE_CHILD)
         return 1;
@@ -67,7 +67,7 @@ int SaveImage::save_data_to_cart(char* data, u32 size, u32 fileID)
     if (size > freeVal - need - SAVE_HEADER_SIZE)
         return 1;
 
-    sum = 0;
+    checksum = 0;
     {
         int i = 0;
         u16 acc = 0;
@@ -78,14 +78,14 @@ int SaveImage::save_data_to_cart(char* data, u32 size, u32 fileID)
             acc = (acc + c);
             t++;
         } while (i < SAVE_MAGIC_SIZE);
-        sum = acc;
+        checksum = acc;
     }
 
     {
         u32 i;
         for (i = 0; i < size; i++) {
-            sum = (((sum << 1) & SAVE_SUM_SHIFT_MASK) | ((sum >> 15) & 1));
-            sum = (sum ^ (((u8)data[i]) & SAVE_BYTE_MASK));
+            checksum = (((checksum << 1) & SAVE_SUM_SHIFT_MASK) | ((checksum >> 15) & 1));
+            checksum = (checksum ^ (((u8)data[i]) & SAVE_BYTE_MASK));
         }
     }
 
@@ -95,14 +95,14 @@ int SaveImage::save_data_to_cart(char* data, u32 size, u32 fileID)
 
     CARD_LockBackup(lockID);
 
-    retry = 0;
+    attempt = 0;
     hdr_off = need + SAVE_CHECKSUM_SIZE;
     data_off = need + SAVE_HEADER_SIZE;
-    while (CARDi_WriteAndVerifyBackup(need, &sum, SAVE_CHECKSUM_SIZE, 0, 0, 0) != 1
+    while (CARDi_WriteAndVerifyBackup(need, &checksum, SAVE_CHECKSUM_SIZE, 0, 0, 0) != 1
            || CARDi_WriteAndVerifyBackup(hdr_off, g_save_magic, SAVE_MAGIC_SIZE, 0, 0, 0) != 1
            || CARDi_WriteAndVerifyBackup(data_off, data, size, 0, 0, 0) != 1) {
-        retry++;
-        if (retry > 0) {
+        attempt++;
+        if (attempt > 0) {
             CARD_UnlockBackup(lockID);
             OS_ReleaseLockID(lockID);
             return 1;
@@ -112,15 +112,15 @@ int SaveImage::save_data_to_cart(char* data, u32 size, u32 fileID)
     CARD_UnlockBackup(lockID);
     CARD_LockBackup(lockID);
 
-    retry2 = 0;
+    attempt_b = 0;
     new_base = freeVal + need;
     hdr_off2 = new_base + SAVE_CHECKSUM_SIZE;
     data_off2 = new_base + SAVE_HEADER_SIZE;
-    while (CARDi_WriteAndVerifyBackup(new_base, &sum, SAVE_CHECKSUM_SIZE, 0, 0, 0) != 1
+    while (CARDi_WriteAndVerifyBackup(new_base, &checksum, SAVE_CHECKSUM_SIZE, 0, 0, 0) != 1
            || CARDi_WriteAndVerifyBackup(hdr_off2, g_save_magic, SAVE_MAGIC_SIZE, 0, 0, 0) != 1
            || CARDi_WriteAndVerifyBackup(data_off2, data, size, 0, 0, 0) != 1) {
-        retry2++;
-        if (retry2 > 0) {
+        attempt_b++;
+        if (attempt_b > 0) {
             CARD_UnlockBackup(lockID);
             OS_ReleaseLockID(lockID);
             return 1;
@@ -134,19 +134,19 @@ int SaveImage::save_data_to_cart(char* data, u32 size, u32 fileID)
 
 int SaveImage::read_data_from_cart(char* buf, u32 len, u32 slot)
 {
-    u16 sum;
+    u16 checksum;
     int lock;
     u32 half;
     int ok;
     u16 crc;
     u8 magic[SAVE_MAGIC_SIZE];
-    s32 retry;
+    s32 attempt;
     u32 a2;
     u32 a10;
     u32 off;
-    u32 off2;
+    u32 offset_b;
     u32 b2;
-    s32 retry2;
+    s32 attempt_b;
     u32 b10;
     int i;
     u32 j;
@@ -166,18 +166,18 @@ int SaveImage::read_data_from_cart(char* buf, u32 len, u32 slot)
     if (lock == OS_LOCK_ID_ERROR)
         return 1;
     CARD_LockBackup(lock);
-    retry = 0;
+    attempt = 0;
     a2 = off + SAVE_CHECKSUM_SIZE;
     a10 = off + SAVE_HEADER_SIZE;
     while (CARDi_ReadBackup(off, &crc, SAVE_CHECKSUM_SIZE, 0, 0, 0) != 1
            || CARDi_ReadBackup(a2, magic, SAVE_MAGIC_SIZE, 0, 0, 0) != 1
            || CARDi_ReadBackup(a10, buf, len, 0, 0, 0) != 1) {
-        retry++;
-        if (retry > 0)
+        attempt++;
+        if (attempt > 0)
             break;
     }
     CARD_UnlockBackup(lock);
-    if (retry <= 0) {
+    if (attempt <= 0) {
         ok = 1;
         pd = g_save_magic;
         pm = magic;
@@ -188,30 +188,30 @@ int SaveImage::read_data_from_cart(char* buf, u32 len, u32 slot)
             }
         }
         if (ok == 1) {
-            sum = 0;
+            checksum = 0;
             pd = g_save_magic;
             for (i = 0; i < SAVE_MAGIC_SIZE; i++, pd++)
-                sum = sum + *pd;
+                checksum = checksum + *pd;
             for (j = 0; j < len; j++) {
-                sum = (u16)(((sum << 1) & SAVE_SUM_SHIFT_MASK) | ((sum >> 15) & 1))
+                checksum = (u16)(((checksum << 1) & SAVE_SUM_SHIFT_MASK) | ((checksum >> 15) & 1))
                         ^ ((u8)buf[j] & SAVE_BYTE_MASK);
             }
-            if (sum == crc) {
+            if (checksum == crc) {
                 OS_ReleaseLockID(lock);
                 return 0;
             }
         }
     }
     CARD_LockBackup(lock);
-    retry2 = 0;
-    off2 = half + off;
-    b2 = off2 + SAVE_CHECKSUM_SIZE;
-    b10 = off2 + SAVE_HEADER_SIZE;
-    while (CARDi_ReadBackup(off2, &crc, SAVE_CHECKSUM_SIZE, 0, 0, 0) != 1
+    attempt_b = 0;
+    offset_b = half + off;
+    b2 = offset_b + SAVE_CHECKSUM_SIZE;
+    b10 = offset_b + SAVE_HEADER_SIZE;
+    while (CARDi_ReadBackup(offset_b, &crc, SAVE_CHECKSUM_SIZE, 0, 0, 0) != 1
            || CARDi_ReadBackup(b2, magic, SAVE_MAGIC_SIZE, 0, 0, 0) != 1
            || CARDi_ReadBackup(b10, buf, len, 0, 0, 0) != 1) {
-        retry2++;
-        if (retry2 > 0) {
+        attempt_b++;
+        if (attempt_b > 0) {
             CARD_UnlockBackup(lock);
             OS_ReleaseLockID(lock);
             return 1;
@@ -225,14 +225,14 @@ int SaveImage::read_data_from_cart(char* buf, u32 len, u32 slot)
         if (*pm != *pd)
             return (ok == 1) ? 1 : 2;
     }
-    sum = 0;
+    checksum = 0;
     pm = magic;
     for (i = 0; i < SAVE_MAGIC_SIZE; i++, pm++)
-        sum = sum + *pm;
+        checksum = checksum + *pm;
     for (j = 0; j < len; j++) {
-        sum = (u16)(((sum << 1) & SAVE_SUM_SHIFT_MASK) | ((sum >> 15) & 1)) ^ ((u8)buf[j] & SAVE_BYTE_MASK);
+        checksum = (u16)(((checksum << 1) & SAVE_SUM_SHIFT_MASK) | ((checksum >> 15) & 1)) ^ ((u8)buf[j] & SAVE_BYTE_MASK);
     }
-    if (sum == crc)
+    if (checksum == crc)
         return 0;
     return 1;
 }

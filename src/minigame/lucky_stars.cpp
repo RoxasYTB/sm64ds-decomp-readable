@@ -135,7 +135,7 @@ s32 dScMgBSC_c::render()
     int card_index;
 
     camera_init_dealer_view(&m_camera);
-    if (m_state >= STATE_WAIT_DEAL) {
+    if (m_state >= STEP_WAIT_DEAL) {
         for (card_index = 0; card_index < BSC_NUM_CARDS; card_index++) {
             if (m_card_frame[card_index] < BSC_FLIP_FRAMES) {
                 hud_render_sprite(
@@ -171,29 +171,29 @@ void dScMgBSC_c::start_round(int mode)
     }
     mg_coins_reset();
     g_mg_coins_show_delta = 1;
-    m_state = STATE_DEAL_CARDS;
+    m_state = STEP_DEAL_CARDS;
 }
 
 s32 dScMgBSC_c::can_end_state(int mode)
 {
     int state;
-    if (m_state == STATE_WAIT_RESULT) {
+    if (m_state == STEP_WAIT_RESULT) {
         if (m_dealer.is_idle() != 0) {
             if (mode == MG_STATE_WIN) {
                 free_gfx_slots_by_id(MG_BANNER_NONE);
-                m_state = STATE_WAIT_WIN;
+                m_state = STEP_WAIT_WIN;
             } else if (mode == MG_STATE_LOSE) {
                 free_gfx_slots_by_id(MG_BANNER_NONE);
-                m_state = STATE_WAIT_LOSE;
+                m_state = STEP_WAIT_LOSE;
             }
         } else {
             return 0;
         }
     }
     state = m_state;
-    if (state < STATE_WAIT_COINS || g_mg_coins_status != 1)
+    if (state < STEP_WAIT_COINS || g_mg_coins_status != 1)
         return 0;
-    if (state == STATE_WAIT_COINS && g_mg_coins_status == 1)
+    if (state == STEP_WAIT_COINS && g_mg_coins_status == 1)
         mg_save_record_pair(m_credits, m_hud_score);
     return 1;
 }
@@ -387,7 +387,7 @@ void dScMgBSC_c::state_judge_cards()
         mg_submit_score(m_hud_score);
         mg_set_shared_state(MG_STATE_WIN);
         m_dealer.play_win();
-        m_state = STATE_WAIT_RESULT;
+        m_state = STEP_WAIT_RESULT;
     } else {
         if (m_hud_score > 0) {
             score = &m_hud_score;
@@ -395,18 +395,18 @@ void dScMgBSC_c::state_judge_cards()
         }
         mg_set_shared_state(MG_STATE_LOSE);
         m_dealer.play_lose();
-        m_state = STATE_WAIT_RESULT;
+        m_state = STEP_WAIT_RESULT;
     }
 }
 
 void dScMgBSC_c::state_table_reaction()
 {
-    if (m_state == STATE_WIN_REACTION) {
+    if (m_state == STEP_WIN_REACTION) {
         m_dealer.play_win();
-        m_state = STATE_WAIT_WIN;
+        m_state = STEP_WAIT_WIN;
     } else {
         m_dealer.play_lose();
-        m_state = STATE_WAIT_LOSE;
+        m_state = STEP_WAIT_LOSE;
     }
 }
 
@@ -414,12 +414,12 @@ void dScMgBSC_c::state_wait_table()
 {
     if (m_dealer.is_idle() == 0)
         return;
-    if (m_state == STATE_WAIT_WIN) {
+    if (m_state == STEP_WAIT_WIN) {
         mg_coins_start_payout(g_mg_coins_in_play << 1);
-        m_state = STATE_WAIT_COINS;
+        m_state = STEP_WAIT_COINS;
     } else {
         mg_coins_start_lose();
-        m_state = STATE_RETURN_CARDS;
+        m_state = STEP_RETURN_CARDS;
     }
 }
 
@@ -457,7 +457,7 @@ void dScMgBSC_c::state_return_cards()
         }
     }
     mg_resume_shared_state();
-    m_state = STATE_WAIT_COINS;
+    m_state = STEP_WAIT_COINS;
 }
 
 void dScMgBSC_c::state_done()

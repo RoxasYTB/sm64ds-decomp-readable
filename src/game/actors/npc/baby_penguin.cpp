@@ -691,7 +691,7 @@ s32 daPgBby_c::on_yoshi_try_eat()
     return YOSHI_EAT_CARRY;
 }
 
-enum PenguinBabyAssetId {
+enum BabyPenguinAsset {
     ASSET_PENGUIN_CHILD_BMD = 0x03ff,
     ASSET_PENGUIN_DIVE_BCA = 0x0400,
     ASSET_PENGUIN_SLIDER_BCA = 0x0403,

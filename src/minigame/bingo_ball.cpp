@@ -1021,8 +1021,8 @@ void cMgSmartball_board_c::refresh_frame()
 
 void cMgSmartball_board_c::paint_cell(int idx, int* pos)
 {
-    int cx;
-    int cy;
+    int cell_x;
+    int cell_y;
     int base;
     int ix;
     char* p;
@@ -1031,20 +1031,20 @@ void cMgSmartball_board_c::paint_cell(int idx, int* pos)
     int b0;
     int b1;
     int kk;
-    volatile u16 t1;
-    volatile u16 t2;
-    volatile u16 t3;
-    volatile u16 t4;
-    volatile u16 t5;
+    volatile u16 scratch1;
+    volatile u16 scratch2;
+    volatile u16 scratch3;
+    volatile u16 scratch4;
+    volatile u16 scratch5;
 
-    cx = (pos[0] >> 12) / 8;
-    cy = (pos[1] >> 12) / 8;
+    cell_x = (pos[0] >> 12) / 8;
+    cell_y = (pos[1] >> 12) / 8;
 
     b1 = SMARTBALL_TILE_CELL_NEXT;
     b0 = SMARTBALL_TILE_CELL_FIRST;
 
     for (ix = -1; ix <= 1; ix++) {
-        int row = (cy + ix) << 6;
+        int row = (cell_y + ix) << 6;
         jj = -1;
         kk = -SMARTBALL_TILE_BYTES;
         do {
@@ -1054,8 +1054,8 @@ void cMgSmartball_board_c::paint_cell(int idx, int* pos)
                 tile = (u16)(jj + b1);
             }
             p = (char*)G2S_GetBG3ScrPtr();
-            t1 = tile | SMARTBALL_TILE_PALETTE;
-            MI_CpuFill16(p + row + cx * SMARTBALL_TILE_BYTES + kk, t1, SMARTBALL_TILE_BYTES);
+            scratch1 = tile | SMARTBALL_TILE_PALETTE;
+            MI_CpuFill16(p + row + cell_x * SMARTBALL_TILE_BYTES + kk, scratch1, SMARTBALL_TILE_BYTES);
             kk += SMARTBALL_TILE_BYTES;
             jj++;
         } while (jj <= 0);
@@ -1072,18 +1072,18 @@ void cMgSmartball_board_c::paint_cell(int idx, int* pos)
     {
         int i2;
         for (i2 = -1; i2 <= 1; i2++) {
-            p = (char*)G2S_GetBG3ScrPtr() + ((cy + i2) << 6);
-            t2 = (base + SMARTBALL_TILE_ROW_STEP * i2) | SMARTBALL_TILE_PALETTE;
-            MI_CpuFill16(p + cx * SMARTBALL_TILE_BYTES - SMARTBALL_LINK_LEFT_BYTES, t2, SMARTBALL_TILE_BYTES);
+            p = (char*)G2S_GetBG3ScrPtr() + ((cell_y + i2) << 6);
+            scratch2 = (base + SMARTBALL_TILE_ROW_STEP * i2) | SMARTBALL_TILE_PALETTE;
+            MI_CpuFill16(p + cell_x * SMARTBALL_TILE_BYTES - SMARTBALL_LINK_LEFT_BYTES, scratch2, SMARTBALL_TILE_BYTES);
         }
     }
 
     if (idx == SMARTBALL_NUM_CELLS - 1) {
         int i3;
         for (i3 = -1; i3 <= 0; i3++) {
-            p = (char*)G2S_GetBG3ScrPtr() + ((cy + i3) << 6);
-            t3 = (SMARTBALL_TILE_LINK_END + SMARTBALL_TILE_ROW_STEP * i3) | SMARTBALL_TILE_PALETTE;
-            MI_CpuFill16(p + cx * SMARTBALL_TILE_BYTES + SMARTBALL_TILE_BYTES, t3, SMARTBALL_TILE_BYTES);
+            p = (char*)G2S_GetBG3ScrPtr() + ((cell_y + i3) << 6);
+            scratch3 = (SMARTBALL_TILE_LINK_END + SMARTBALL_TILE_ROW_STEP * i3) | SMARTBALL_TILE_PALETTE;
+            MI_CpuFill16(p + cell_x * SMARTBALL_TILE_BYTES + SMARTBALL_TILE_BYTES, scratch3, SMARTBALL_TILE_BYTES);
         }
         return;
     }
@@ -1091,9 +1091,9 @@ void cMgSmartball_board_c::paint_cell(int idx, int* pos)
     if (m_cells[s_smartball_cell_order[idx + 1]] == 1) {
         int i4;
         for (i4 = -1; i4 <= 1; i4++) {
-            p = (char*)G2S_GetBG3ScrPtr() + ((cy + i4) << 6);
-            t4 = (SMARTBALL_TILE_LINK_CLAIMED + SMARTBALL_TILE_ROW_STEP * i4) | SMARTBALL_TILE_PALETTE;
-            MI_CpuFill16(p + cx * SMARTBALL_TILE_BYTES + SMARTBALL_TILE_BYTES, t4, SMARTBALL_TILE_BYTES);
+            p = (char*)G2S_GetBG3ScrPtr() + ((cell_y + i4) << 6);
+            scratch4 = (SMARTBALL_TILE_LINK_CLAIMED + SMARTBALL_TILE_ROW_STEP * i4) | SMARTBALL_TILE_PALETTE;
+            MI_CpuFill16(p + cell_x * SMARTBALL_TILE_BYTES + SMARTBALL_TILE_BYTES, scratch4, SMARTBALL_TILE_BYTES);
         }
         return;
     }
@@ -1101,9 +1101,9 @@ void cMgSmartball_board_c::paint_cell(int idx, int* pos)
     {
         int i5;
         for (i5 = -1; i5 <= 1; i5++) {
-            p = (char*)G2S_GetBG3ScrPtr() + ((cy + i5) << 6);
-            t5 = (SMARTBALL_TILE_LINK_OPEN_RIGHT + SMARTBALL_TILE_ROW_STEP * i5) | SMARTBALL_TILE_PALETTE;
-            MI_CpuFill16(p + cx * SMARTBALL_TILE_BYTES + SMARTBALL_TILE_BYTES, t5, SMARTBALL_TILE_BYTES);
+            p = (char*)G2S_GetBG3ScrPtr() + ((cell_y + i5) << 6);
+            scratch5 = (SMARTBALL_TILE_LINK_OPEN_RIGHT + SMARTBALL_TILE_ROW_STEP * i5) | SMARTBALL_TILE_PALETTE;
+            MI_CpuFill16(p + cell_x * SMARTBALL_TILE_BYTES + SMARTBALL_TILE_BYTES, scratch5, SMARTBALL_TILE_BYTES);
         }
     }
 }
@@ -1688,8 +1688,8 @@ int cMgSmartball_pakkun_c::check_ball(int* pos)
 {
     FxVec2* v = (FxVec2*)pos;
     FxVec2 d;
-    FxVec2 p, t1, t2, t3;
-    FxVec2 p2, t4, t5, t6;
+    FxVec2 p, scratch1, scratch2, scratch3;
+    FxVec2 p2, scratch4, scratch5, t6;
     int t;
     int r;
     int yv, xv;
@@ -1716,17 +1716,17 @@ int cMgSmartball_pakkun_c::check_ball(int* pos)
                 p.y = v->y;
                 yv = m_current.y - FX32_CONST(12);
                 xv = m_current.x - FX32_CONST(20);
-                t1.x = xv;
-                t1.y = yv;
+                scratch1.x = xv;
+                scratch1.y = yv;
                 yv = m_current.y - FX32_CONST(12);
                 xv = m_current.x - FX32_CONST(10);
-                t2.x = xv;
-                t2.y = yv;
+                scratch2.x = xv;
+                scratch2.y = yv;
                 yv = m_current.y - FX32_ONE;
                 xv = m_current.x - FX32_CONST(10);
-                t3.x = xv;
-                t3.y = yv;
-                r = point_in_triangle(&p, &t1, &t2, &t3);
+                scratch3.x = xv;
+                scratch3.y = yv;
+                r = point_in_triangle(&p, &scratch1, &scratch2, &scratch3);
                 if (r != 0)
                     return 0;
                 return 1;
@@ -1736,17 +1736,17 @@ int cMgSmartball_pakkun_c::check_ball(int* pos)
                 p2.y = v->y;
                 yv2 = m_current.y - FX32_CONST(12);
                 xv2 = m_current.x + FX32_CONST(20);
-                t4.x = xv2;
-                t4.y = yv2;
+                scratch4.x = xv2;
+                scratch4.y = yv2;
                 yv2 = m_current.y - FX32_CONST(12);
                 xv2 = m_current.x + FX32_CONST(10);
-                t5.x = xv2;
-                t5.y = yv2;
+                scratch5.x = xv2;
+                scratch5.y = yv2;
                 yv2 = m_current.y - FX32_ONE;
                 xv2 = m_current.x + FX32_CONST(10);
                 t6.x = xv2;
                 t6.y = yv2;
-                r = point_in_triangle(&p2, &t4, &t5, &t6);
+                r = point_in_triangle(&p2, &scratch4, &scratch5, &t6);
                 if (r != 0)
                     return 0;
                 return 1;
@@ -1988,7 +1988,7 @@ int cMgSmartball_propeller_c::hit_test(FxVec2* p)
 {
     FxVec2 d;
     FxVec2 s0, s1, s2, s3;
-    FxVec2 t0, t1, t2, t3;
+    FxVec2 t0, scratch1, scratch2, scratch3;
     FxVec2 u0, u1, u2, u3;
     FxVec2 v0, v1, v2, v3;
 
@@ -2012,13 +2012,13 @@ int cMgSmartball_propeller_c::hit_test(FxVec2* p)
 
     t0.x = p->x;
     t0.y = p->y;
-    t1.x = m_vertices[SMARTBALL_PROP_TIP_B].x;
-    t1.y = m_vertices[SMARTBALL_PROP_TIP_B].y;
-    t2.x = m_vertices[SMARTBALL_PROP_WAIST_L].x;
-    t2.y = m_vertices[SMARTBALL_PROP_WAIST_L].y;
-    t3.x = m_vertices[SMARTBALL_PROP_WAIST_R].x;
-    t3.y = m_vertices[SMARTBALL_PROP_WAIST_R].y;
-    if (point_in_triangle(&t0, &t1, &t2, &t3))
+    scratch1.x = m_vertices[SMARTBALL_PROP_TIP_B].x;
+    scratch1.y = m_vertices[SMARTBALL_PROP_TIP_B].y;
+    scratch2.x = m_vertices[SMARTBALL_PROP_WAIST_L].x;
+    scratch2.y = m_vertices[SMARTBALL_PROP_WAIST_L].y;
+    scratch3.x = m_vertices[SMARTBALL_PROP_WAIST_R].x;
+    scratch3.y = m_vertices[SMARTBALL_PROP_WAIST_R].y;
+    if (point_in_triangle(&t0, &scratch1, &scratch2, &scratch3))
         return 1;
 
     u0.x = p->x;
@@ -3729,17 +3729,17 @@ cMgSmartball_ball_c::cMgSmartball_ball_c(dScMgSmartball_c* manager, int index, F
 int cMgSmartball_object_c::point_in_triangle(FxVec2* p, FxVec2* q0, FxVec2* q1, FxVec2* q2)
 {
     int v0[2], v1[2], v2[2];
-    FxVec2 t0, t1, t2;
+    FxVec2 t0, scratch1, scratch2;
     long long d0, d1, d2;
     t0.set_diff(p, q0);
     v0[0] = t0.x;
     v0[1] = t0.y;
-    t1.set_diff(p, q1);
-    v1[0] = t1.x;
-    v1[1] = t1.y;
-    t2.set_diff(p, q2);
-    v2[0] = t2.x;
-    v2[1] = t2.y;
+    scratch1.set_diff(p, q1);
+    v1[0] = scratch1.x;
+    v1[1] = scratch1.y;
+    scratch2.set_diff(p, q2);
+    v2[0] = scratch2.x;
+    v2[1] = scratch2.y;
     d0 = vector2_cross_product(p, v0, v1);
     d1 = vector2_cross_product(p, v1, v2);
     d2 = vector2_cross_product(p, v2, v0);

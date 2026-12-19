@@ -174,7 +174,7 @@ int WBT_NumOfRegisteredBlock(void)
 }
 
 int WBT_RegisterBlock(
-        WBTBlockInfoList* block_info_list,
+        WBTBlockInfoList* info_list,
         u32 block_id,
         const void* user_id,
         const void* data_ptr,
@@ -184,7 +184,7 @@ int WBT_RegisterBlock(
 {
     OSIntrMode saved_irq = OS_DisableInterrupts();
     if (WBTi_GetBlockInfoListHead() == 0) {
-        WBTi_SetBlockInfoListHead(block_info_list);
+        WBTi_SetBlockInfoListHead(info_list);
     } else {
         WBTBlockInfoList* cursor = WBTi_GetBlockInfoListHead();
         WBTBlockInfoList* nx = cursor->next;
@@ -194,19 +194,19 @@ int WBT_RegisterBlock(
                 nx = nx->next;
             } while (nx != 0);
         }
-        cursor->next = block_info_list;
+        cursor->next = info_list;
     }
     if (data_ptr == 0) {
-        block_info_list->block_type = WBT_BLOCK_LIST_TYPE_USER;
+        info_list->block_type = WBT_BLOCK_LIST_TYPE_USER;
     } else {
-        block_info_list->data_ptr = (void*)data_ptr;
-        block_info_list->block_type = WBT_BLOCK_LIST_TYPE_COMMON;
+        info_list->data_ptr = (void*)data_ptr;
+        info_list->block_type = WBT_BLOCK_LIST_TYPE_COMMON;
     }
-    block_info_list->next = 0;
-    block_info_list->data_info.id = block_id;
-    block_info_list->data_info.block_size = data_size;
-    block_info_list->permission_bmp = permission_bmp;
-    MI_CpuCopy8(user_id, block_info_list->data_info.user_id, WBT_USER_ID_LEN);
+    info_list->next = 0;
+    info_list->data_info.id = block_id;
+    info_list->data_info.block_size = data_size;
+    info_list->permission_bmp = permission_bmp;
+    MI_CpuCopy8(user_id, info_list->data_info.user_id, WBT_USER_ID_LEN);
     OS_RestoreInterrupts(saved_irq);
     return 1;
 }
@@ -267,7 +267,7 @@ void WBT_GetBlock(
         u16 target_bmp,
         u32 block_id,
         const void* recv_buf_table,
-        u32 recv_size,
+        u32 recv_bytes,
         const void* pkt_bmp_table,
         WBTCallback callback
 )
@@ -277,7 +277,7 @@ void WBT_GetBlock(
     cmd.target_bmp = target_bmp;
     cmd.callback = callback;
     cmd.u.get.block_id = block_id;
-    cmd.u.get.recv_data_size = recv_size;
+    cmd.u.get.recv_data_size = recv_bytes;
     MI_CpuCopy32(recv_buf_table, cmd.u.get.recv_buf_table, sizeof(cmd.u.get.recv_buf_table));
     MI_CpuCopy32(pkt_bmp_table, cmd.u.get.pkt_bmp_table, sizeof(cmd.u.get.pkt_bmp_table));
     WBTi_QueueCommand(&cmd);

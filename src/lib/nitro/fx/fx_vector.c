@@ -37,79 +37,79 @@ void VEC_CrossProduct(const VecFx32* a, const VecFx32* b, VecFx32* output)
 
 fx32 VEC_Mag(const VecFx32* v)
 {
-    s64 sq = (s64)v->x * v->x;
-    sq += (s64)v->y * v->y;
-    sq += (s64)v->z * v->z;
-    sq <<= 2;
-    CP_SetSqrt64((u64)sq);
+    s64 square = (s64)v->x * v->x;
+    square += (s64)v->y * v->y;
+    square += (s64)v->z * v->z;
+    square <<= 2;
+    CP_SetSqrt64((u64)square);
     return ((s32)CP_GetSqrtResult32() + 1) >> 1;
 }
 
 fx32 VEC_Fx16Mag(const VecFx16* v)
 {
-    s64 sq = v->x * v->x;
-    sq += v->y * v->y;
-    sq += v->z * v->z;
-    sq <<= 2;
-    CP_SetSqrt64(sq);
+    s64 square = v->x * v->x;
+    square += v->y * v->y;
+    square += v->z * v->z;
+    square <<= 2;
+    CP_SetSqrt64(square);
     return ((s32)CP_GetSqrtResult32() + 1) >> 1;
 }
 
 void VEC_Normalize(const VecFx32* v, VecFx32* output)
 {
-    s64 sq;
+    s64 square;
     int length;
-    s64 recip;
+    s64 reciprocal;
     s64 scale;
-    s64 prod;
+    s64 product;
 
-    sq = (s64)v->x * v->x;
-    sq += (s64)v->y * v->y;
-    sq += (s64)v->z * v->z;
+    square = (s64)v->x * v->x;
+    square += (s64)v->y * v->y;
+    square += (s64)v->z * v->z;
 
-    CP_SetDiv64_64((u64)FX32_ONE * FX32_ONE << 32, sq);
-    sq <<= 2;
-    CP_SetSqrt64(sq);
+    CP_SetDiv64_64((u64)FX32_ONE * FX32_ONE << 32, square);
+    square <<= 2;
+    CP_SetSqrt64(square);
 
     length = CP_GetSqrtResult32();
-    recip = CP_GetDivResult64();
+    reciprocal = CP_GetDivResult64();
 
-    scale = recip * length;
+    scale = reciprocal * length;
 
-    prod = scale * v->x;
-    output->x = ((prod + (1LL << 44)) >> 45);
-    prod = scale * v->y;
-    output->y = ((prod + (1LL << 44)) >> 45);
-    prod = scale * v->z;
-    output->z = ((prod + (1LL << 44)) >> 45);
+    product = scale * v->x;
+    output->x = ((product + (1LL << 44)) >> 45);
+    product = scale * v->y;
+    output->y = ((product + (1LL << 44)) >> 45);
+    product = scale * v->z;
+    output->z = ((product + (1LL << 44)) >> 45);
 }
 
 void VEC_Fx16Normalize(const VecFx16* input, VecFx16* output)
 {
-    u64 sq;
+    u64 square;
     int sqrtResult;
     s64 div_result;
     s64 scale;
-    s64 prod;
+    s64 product;
 
-    sq = (input->x * input->x);
-    sq += (input->y * input->y);
-    sq += (input->z * input->z);
+    square = (input->x * input->x);
+    square += (input->y * input->y);
+    square += (input->z * input->z);
 
-    CP_SetDiv64_64((u64)FX32_ONE * FX32_ONE << 32, sq);
-    CP_SetSqrt64(sq << 2);
+    CP_SetDiv64_64((u64)FX32_ONE * FX32_ONE << 32, square);
+    CP_SetSqrt64(square << 2);
 
     sqrtResult = CP_GetSqrtResult32();
     div_result = CP_GetDivResult64();
 
     scale = div_result * (s64)sqrtResult;
 
-    prod = scale * (s64)input->x;
-    output->x = ((prod + (1LL << 44)) >> 45);
-    prod = scale * (s64)input->y;
-    output->y = ((prod + (1LL << 44)) >> 45);
-    prod = scale * (s64)input->z;
-    output->z = ((prod + (1LL << 44)) >> 45);
+    product = scale * (s64)input->x;
+    output->x = ((product + (1LL << 44)) >> 45);
+    product = scale * (s64)input->y;
+    output->y = ((product + (1LL << 44)) >> 45);
+    product = scale * (s64)input->z;
+    output->z = ((product + (1LL << 44)) >> 45);
 }
 
 void VEC_MultAdd(fx32 s, const VecFx32* a, const VecFx32* b, VecFx32* output)
@@ -122,13 +122,13 @@ void VEC_MultAdd(fx32 s, const VecFx32* a, const VecFx32* b, VecFx32* output)
 fx32 VEC_Distance(const VecFx32* a, const VecFx32* b)
 {
     fx32 delta_x = a->x - b->x;
-    long long sq = (long long)delta_x * delta_x;
+    long long square = (long long)delta_x * delta_x;
     fx32 delta_y = a->y - b->y;
     fx32 delta_z;
-    sq += (long long)delta_y * delta_y;
+    square += (long long)delta_y * delta_y;
     delta_z = a->z - b->z;
-    sq += (long long)delta_z * delta_z;
-    sq <<= 2;
-    CP_SetSqrt64((u64)sq);
+    square += (long long)delta_z * delta_z;
+    square <<= 2;
+    CP_SetSqrt64((u64)square);
     return ((s32)CP_GetSqrtResult32() + 1) >> 1;
 }

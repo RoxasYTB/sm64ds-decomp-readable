@@ -74,10 +74,10 @@ void __exit(int status)
 
 #pragma push
 #pragma defer_codegen off
-typedef void (*exit_proc)(void);
+typedef void (*ExitHandler)(void);
 
 extern int __aborting;
-extern exit_proc __stdio_exit;
+extern ExitHandler __stdio_exit;
 void __destroy_global_chain(void);
 
 void exit(int status)
@@ -95,7 +95,7 @@ void exit(int status)
 
 #pragma push
 #pragma defer_codegen off
-s32 raise(s32 sig);
+s32 raise(s32 significand);
 extern int __aborting;
 
 void abort(void)
@@ -106,24 +106,24 @@ void abort(void)
 }
 #pragma pop
 
-typedef union Pair {
+typedef union IntOrFloat {
     double d;
-    float f;
+    float as_float;
     struct {
         int x, y;
     } w;
-} Pair;
-void SoftFp_DispatchTrap(int a0, Pair p1, Pair p2, unsigned int flags);
+} IntOrFloat;
+void SoftFp_DispatchTrap(int a0, IntOrFloat p1, IntOrFloat p2, unsigned int flags);
 
 #pragma push
 #pragma defer_codegen off
 float SoftFp_TrapDoubleFloatResult(double a, double b, int op)
 {
-    Pair u1, u2, out;
+    IntOrFloat u1, u2, out;
     u1.d = a;
     u2.d = b;
     SoftFp_DispatchTrap((int)&out, u1, u2, op);
-    return out.f;
+    return out.as_float;
 }
 #pragma pop
 
@@ -131,7 +131,7 @@ float SoftFp_TrapDoubleFloatResult(double a, double b, int op)
 #pragma defer_codegen off
 double SoftFp_TrapDoubleDoubleResult(double a, double b, int op)
 {
-    Pair u1, u2, out;
+    IntOrFloat u1, u2, out;
     u1.d = a;
     u2.d = b;
     SoftFp_DispatchTrap((int)&out, u1, u2, op);
@@ -143,11 +143,11 @@ double SoftFp_TrapDoubleDoubleResult(double a, double b, int op)
 #pragma defer_codegen off
 float SoftFp_TrapFloatFloatResult(float a, float b, int op)
 {
-    Pair u1, u2, out;
-    u1.f = a;
-    u2.f = b;
+    IntOrFloat u1, u2, out;
+    u1.as_float = a;
+    u2.as_float = b;
     SoftFp_DispatchTrap((int)&out, u1, u2, op);
-    return out.f;
+    return out.as_float;
 }
 #pragma pop
 
@@ -155,7 +155,7 @@ float SoftFp_TrapFloatFloatResult(float a, float b, int op)
 #pragma defer_codegen off
 double SoftFp_TrapDoubleUnary(double a, int op)
 {
-    Pair u1, out;
+    IntOrFloat u1, out;
     u1.d = a;
     SoftFp_DispatchTrap((int)&out, u1, u1, op);
     return out.d;
@@ -166,10 +166,10 @@ double SoftFp_TrapDoubleUnary(double a, int op)
 #pragma defer_codegen off
 float SoftFp_TrapFloatUnary(float a, int op)
 {
-    Pair u1, out;
-    u1.f = a;
+    IntOrFloat u1, out;
+    u1.as_float = a;
     SoftFp_DispatchTrap((int)&out, u1, u1, op);
-    return out.f;
+    return out.as_float;
 }
 #pragma pop
 
@@ -177,9 +177,9 @@ float SoftFp_TrapFloatUnary(float a, int op)
 #pragma defer_codegen off
 
 extern unsigned int __ieee_status(unsigned int mask, unsigned int flags);
-extern int raise(int sig);
+extern int raise(int significand);
 
-typedef void (*DispatchFn)(int a0, Pair p1, Pair p2, unsigned int flags);
+typedef void (*DispatchFn)(int a0, IntOrFloat p1, IntOrFloat p2, unsigned int flags);
 
 typedef struct FpHandlerTable {
     unsigned int head;
@@ -187,7 +187,7 @@ typedef struct FpHandlerTable {
 } FpHandlerTable;
 extern void* SoftFp_GetHandlerTable(void);
 
-void SoftFp_DispatchTrap(int a0, Pair p1, Pair p2, unsigned int flags)
+void SoftFp_DispatchTrap(int a0, IntOrFloat p1, IntOrFloat p2, unsigned int flags)
 {
     FpHandlerTable* table = (FpHandlerTable*)SoftFp_GetHandlerTable();
     DispatchFn fn;
@@ -304,7 +304,7 @@ int __flush_all(void)
     FILE* file_ptr = &__files[0];
     int i = 1;
     do {
-        if (file_ptr->mode.file_kind != __closed_file) {
+        if (file_ptr->mode.file_type != __closed_file) {
             if (fflush(file_ptr)) {
                 result = -1;
             }
@@ -338,7 +338,7 @@ int __flush_buffer(FILE* file_ptr, size_t* bytes_flushed)
     if (buffer_len != 0) {
         int ioresult;
         file_ptr->buffer_len = buffer_len;
-        if (!file_ptr->mode.binary_io) {
+        if (!file_ptr->mode.binary_mode) {
             __convert_from_newlines(file_ptr->buffer, &file_ptr->buffer_len);
         }
         ioresult = (*file_ptr->write_proc)(file_ptr->handle, file_ptr->buffer, &file_ptr->buffer_len, file_ptr->idle_proc);
@@ -381,20 +381,20 @@ int fflush(FILE* file_ptr)
         return __flush_all();
     }
 
-    if (file_ptr->state.error != 0 || file_ptr->mode.file_kind == __closed_file)
+    if (file_ptr->state.error != 0 || file_ptr->mode.file_type == __closed_file)
         return -1;
 
-    if (file_ptr->mode.io_mode == __read)
+    if (file_ptr->mode.io_direction == __read)
         return 0;
 
-    if (file_ptr->state.io_state >= __rereading)
-        file_ptr->state.io_state = __reading;
+    if (file_ptr->state.io_status >= __rereading)
+        file_ptr->state.io_status = __reading;
 
-    if (file_ptr->state.io_state == __reading)
+    if (file_ptr->state.io_status == __reading)
         file_ptr->buffer_len = 0;
 
-    if (file_ptr->state.io_state != __writing) {
-        file_ptr->state.io_state = __neutral;
+    if (file_ptr->state.io_status != __writing) {
+        file_ptr->state.io_status = __neutral;
         return 0;
     }
 
@@ -403,7 +403,7 @@ int fflush(FILE* file_ptr)
         file_ptr->buffer_len = 0;
         return -1;
     }
-    file_ptr->state.io_state = __neutral;
+    file_ptr->state.io_status = __neutral;
     file_ptr->position = 0;
     file_ptr->buffer_len = 0;
     return 0;
@@ -549,7 +549,7 @@ typedef struct {
     u8 argument_options;
     u8 conversion_char;
     char fill_char;
-    char pad7;
+    char pad_byte_07;
     s32 field_width;
     s32 precision;
 } print_format;
@@ -565,19 +565,19 @@ enum {
     zero_fill = 2
 };
 enum {
-    normal_argument = 0,
-    char_argument,
-    short_argument,
-    long_argument,
-    intmax_argument,
-    size_t_argument,
-    ptrdiff_argument,
-    long_long_argument,
-    long_double_argument,
-    wchar_argument
+    ARG_NORMAL = 0,
+    ARG_CHAR,
+    ARG_SHORT,
+    ARG_LONG,
+    bits_k,
+    ARG_SIZE_T,
+    ARG_PTRDIFF,
+    ARG_LONG_LONG,
+    ARG_LONG_DOUBLE,
+    ARG_WCHAR
 };
 
-#define MAX_BUFF 512
+#define EXIT_BUFFER_SIZE 512
 
 extern unsigned char* parse_conversion(unsigned char* format_string, char** argument, print_format* format);
 
@@ -611,43 +611,43 @@ void __fill_mem(void* dest, int val, u32 num_items)
     u32 c = (u32)val & FILL_BYTE_MASK;
 
     if (num_items >= FILL_BLOCK_BYTES) {
-        u32 k;
-        u32* lp;
+        u32 ARG_INTMAX;
+        u32* word_ptr;
 
-        k = (u32)(-(int)p) & FILL_WORD_ALIGN_MASK;
-        if (k != 0) {
-            num_items -= k;
+        ARG_INTMAX = (u32)(-(int)p) & FILL_WORD_ALIGN_MASK;
+        if (ARG_INTMAX != 0) {
+            num_items -= ARG_INTMAX;
             do {
                 *p++ = (u8)c;
-            } while (--k);
+            } while (--ARG_INTMAX);
         }
 
         if (c != 0) {
             c |= (c << 24) | (c << 16) | (c << 8);
         }
 
-        lp = (u32*)p;
-        k = num_items >> 5;
-        if (k != 0) {
+        word_ptr = (u32*)p;
+        ARG_INTMAX = num_items >> 5;
+        if (ARG_INTMAX != 0) {
             do {
-                *lp++ = c;
-                *lp++ = c;
-                *lp++ = c;
-                *lp++ = c;
-                *lp++ = c;
-                *lp++ = c;
-                *lp++ = c;
-                *lp++ = c;
-            } while (--k);
+                *word_ptr++ = c;
+                *word_ptr++ = c;
+                *word_ptr++ = c;
+                *word_ptr++ = c;
+                *word_ptr++ = c;
+                *word_ptr++ = c;
+                *word_ptr++ = c;
+                *word_ptr++ = c;
+            } while (--ARG_INTMAX);
         }
 
-        k = (num_items & (FILL_BLOCK_BYTES - 1)) >> 2;
-        if (k != 0) {
+        ARG_INTMAX = (num_items & (FILL_BLOCK_BYTES - 1)) >> 2;
+        if (ARG_INTMAX != 0) {
             do {
-                *lp++ = c;
-            } while (--k);
+                *word_ptr++ = c;
+            } while (--ARG_INTMAX);
         }
-        p = (u8*)lp;
+        p = (u8*)word_ptr;
 
         num_items &= FILL_WORD_ALIGN_MASK;
     }
@@ -717,7 +717,7 @@ int __pformatter(
     u8 fill_char = ' ';
     char blank;
     print_format format;
-    char conv_buff[MAX_BUFF];
+    char conv_buff[EXIT_BUFFER_SIZE];
 
     num_chars = 0;
 
@@ -740,66 +740,66 @@ int __pformatter(
         switch (format.conversion_char) {
             case 'd':
             case 'i':
-                if (format.argument_options == long_argument)
+                if (format.argument_options == ARG_LONG)
                     long_num = va_arg(argument, long);
-                else if (format.argument_options == long_long_argument)
+                else if (format.argument_options == ARG_LONG_LONG)
                     long_long_num = va_arg(argument, long long);
-                else if (format.argument_options == intmax_argument)
+                else if (format.argument_options == bits_k)
                     long_num = (long)va_arg(argument, long long);
-                else if (format.argument_options == size_t_argument)
+                else if (format.argument_options == ARG_SIZE_T)
                     long_num = va_arg(argument, long);
-                else if (format.argument_options == ptrdiff_argument)
+                else if (format.argument_options == ARG_PTRDIFF)
                     long_num = va_arg(argument, long);
                 else
                     long_num = va_arg(argument, int);
 
-                if (format.argument_options == short_argument)
+                if (format.argument_options == ARG_SHORT)
                     long_num = (short)long_num;
-                if (format.argument_options == char_argument)
+                if (format.argument_options == ARG_CHAR)
                     long_num = (signed char)long_num;
 
-                if (format.argument_options == long_long_argument) {
+                if (format.argument_options == ARG_LONG_LONG) {
                     if (!(buff_ptr
-                          = (unsigned char*)format_long_long(long_long_num, conv_buff + MAX_BUFF, format)))
+                          = (unsigned char*)format_long_long(long_long_num, conv_buff + EXIT_BUFFER_SIZE, format)))
                         goto invalid_conversion;
                 } else {
-                    if (!(buff_ptr = (unsigned char*)format_long(long_num, conv_buff + MAX_BUFF, format)))
+                    if (!(buff_ptr = (unsigned char*)format_long(long_num, conv_buff + EXIT_BUFFER_SIZE, format)))
                         goto invalid_conversion;
                 }
-                num_items = &conv_buff[MAX_BUFF - 1] - (char*)buff_ptr;
+                num_items = &conv_buff[EXIT_BUFFER_SIZE - 1] - (char*)buff_ptr;
                 break;
 
             case 'o':
             case 'u':
             case 'x':
             case 'X':
-                if (format.argument_options == long_argument)
+                if (format.argument_options == ARG_LONG)
                     long_num = va_arg(argument, long);
-                else if (format.argument_options == long_long_argument)
+                else if (format.argument_options == ARG_LONG_LONG)
                     long_long_num = va_arg(argument, long long);
-                else if (format.argument_options == intmax_argument)
+                else if (format.argument_options == bits_k)
                     long_num = (long)va_arg(argument, long long);
-                else if (format.argument_options == size_t_argument)
+                else if (format.argument_options == ARG_SIZE_T)
                     long_num = va_arg(argument, long);
-                else if (format.argument_options == ptrdiff_argument)
+                else if (format.argument_options == ARG_PTRDIFF)
                     long_num = va_arg(argument, long);
                 else
                     long_num = va_arg(argument, int);
 
-                if (format.argument_options == short_argument)
+                if (format.argument_options == ARG_SHORT)
                     long_num = (unsigned short)long_num;
-                if (format.argument_options == char_argument)
+                if (format.argument_options == ARG_CHAR)
                     long_num = (unsigned char)long_num;
 
-                if (format.argument_options == long_long_argument) {
+                if (format.argument_options == ARG_LONG_LONG) {
                     if (!(buff_ptr
-                          = (unsigned char*)format_long_long(long_long_num, conv_buff + MAX_BUFF, format)))
+                          = (unsigned char*)format_long_long(long_long_num, conv_buff + EXIT_BUFFER_SIZE, format)))
                         goto invalid_conversion;
                 } else {
-                    if (!(buff_ptr = (unsigned char*)format_long(long_num, conv_buff + MAX_BUFF, format)))
+                    if (!(buff_ptr = (unsigned char*)format_long(long_num, conv_buff + EXIT_BUFFER_SIZE, format)))
                         goto invalid_conversion;
                 }
-                num_items = &conv_buff[MAX_BUFF - 1] - (char*)buff_ptr;
+                num_items = &conv_buff[EXIT_BUFFER_SIZE - 1] - (char*)buff_ptr;
                 break;
 
             case 'f':
@@ -808,32 +808,32 @@ int __pformatter(
             case 'E':
             case 'g':
             case 'G':
-                if (format.argument_options == long_double_argument)
+                if (format.argument_options == ARG_LONG_DOUBLE)
                     long_double_num = va_arg(argument, long double);
                 else
                     long_double_num = va_arg(argument, double);
-                if (!(buff_ptr = (unsigned char*)format_float(long_double_num, conv_buff + MAX_BUFF, format)))
+                if (!(buff_ptr = (unsigned char*)format_float(long_double_num, conv_buff + EXIT_BUFFER_SIZE, format)))
                     goto invalid_conversion;
-                num_items = &conv_buff[MAX_BUFF - 1] - (char*)buff_ptr;
+                num_items = &conv_buff[EXIT_BUFFER_SIZE - 1] - (char*)buff_ptr;
                 break;
 
             case 'a':
             case 'A':
-                if (format.argument_options == long_double_argument)
+                if (format.argument_options == ARG_LONG_DOUBLE)
                     long_double_num = va_arg(argument, long double);
                 else
                     long_double_num = va_arg(argument, double);
-                if (!(buff_ptr = (unsigned char*)format_double_hex(long_double_num, conv_buff + MAX_BUFF, format)))
+                if (!(buff_ptr = (unsigned char*)format_double_hex(long_double_num, conv_buff + EXIT_BUFFER_SIZE, format)))
                     goto invalid_conversion;
-                num_items = &conv_buff[MAX_BUFF - 1] - (char*)buff_ptr;
+                num_items = &conv_buff[EXIT_BUFFER_SIZE - 1] - (char*)buff_ptr;
                 break;
 
             case 's':
-                if (format.argument_options == wchar_argument) {
+                if (format.argument_options == ARG_WCHAR) {
                     unsigned short* ws = va_arg(argument, unsigned short*);
                     if (ws == 0)
                         ws = sPrintfNullWideString;
-                    if ((int)wcstombs(conv_buff, ws, MAX_BUFF) < 0)
+                    if ((int)wcstombs(conv_buff, ws, EXIT_BUFFER_SIZE) < 0)
                         goto invalid_conversion;
                     buff_ptr = (unsigned char*)conv_buff;
                 } else {
@@ -858,16 +858,16 @@ int __pformatter(
             case 'n': {
                 void* p = va_arg(argument, void*);
                 switch (format.argument_options) {
-                    case normal_argument:
+                    case ARG_NORMAL:
                         *(int*)p = num_chars;
                         break;
-                    case short_argument:
+                    case ARG_SHORT:
                         *(short*)p = num_chars;
                         break;
-                    case long_argument:
+                    case ARG_LONG:
                         *(long*)p = num_chars;
                         break;
-                    case long_long_argument:
+                    case ARG_LONG_LONG:
                         *(long long*)p = num_chars;
                         break;
                 }

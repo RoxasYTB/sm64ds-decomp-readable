@@ -631,13 +631,13 @@ extern s8 g_num_stage_stars_of_player1;
 static StageAreaInfo* s_stage_areas;
 
 dCamera_c* g_camera;
-struct FogObjEntry {
+struct FogEntry {
     u8 enabled;
     u8 red;
-    u8 green;
-    u8 blue;
-    u16 nearv;
-    u16 farv;
+    u8 fog_green;
+    u8 fog_blue;
+    u16 fog_near;
+    u16 fog_far;
 };
 
 static char* s_fog_objs;
@@ -4660,16 +4660,16 @@ void dScStage_c::load_fog()
         return;
     }
     {
-        FogObjEntry* fog_record = (FogObjEntry*)s_fog_objs;
+        FogEntry* fog_record = (FogEntry*)s_fog_objs;
         DistanceFog* fog = m_fog;
         int fog_index;
         for (fog_index = 0; fog_index < s_num_fog_objs; fog_index++) {
             if (fog_record->enabled != 1) {
                 fog->m_enabled = 0;
             } else {
-                unsigned short color = ((fog_record->red >> 3) | ((fog_record->green >> 3) << 5))
-                        | ((fog_record->blue >> 3) << 10);
-                fog->init(color, fog_record->nearv, fog_record->farv);
+                unsigned short color = ((fog_record->red >> 3) | ((fog_record->fog_green >> 3) << 5))
+                        | ((fog_record->fog_blue >> 3) << 10);
+                fog->init(color, fog_record->fog_near, fog_record->fog_far);
             }
             fog_record++;
             fog++;
@@ -4944,25 +4944,25 @@ void dScStage_c::check_input()
         if (is_castle_fall_cutscene_running() || !(g_save_block.file.flags2 & FILE_FLAGS2_INTRO_DONE)
             || (g_msg_box_open == 0 && is_kuppa_script_running())) {
             {
-                PadInputState* control = g_controller_inputs;
+                PadInputState* pad_state = g_controller_inputs;
                 int player_index;
                 for (player_index = 0; player_index < NUM_PLAYERS_MAX; player_index++) {
-                    control->touching = 0;
-                    control->delay = 0;
-                    control->cnt = 0;
-                    control->mag = 0;
-                    control->nx = 0;
-                    control->ny = 0;
-                    control->ang = 0;
-                    control->held = 0;
-                    control->pressed = 0;
-                    control++;
+                    pad_state->touching = 0;
+                    pad_state->delay = 0;
+                    pad_state->cnt = 0;
+                    pad_state->mag = 0;
+                    pad_state->nx = 0;
+                    pad_state->ny = 0;
+                    pad_state->ang = 0;
+                    pad_state->held = 0;
+                    pad_state->pressed = 0;
+                    pad_state++;
                 }
             }
             return;
         }
     }
-    PadInputState* control = g_controller_inputs;
+    PadInputState* pad_state = g_controller_inputs;
     int player_index = 0;
     int player_count = g_num_players;
     int touch_x;
@@ -4976,15 +4976,15 @@ void dScStage_c::check_input()
         u32 pressed = g_pad_data[player_index].pressed;
         u8 touched = g_touch_info[player_index].held;
         if ((touched != 0 && g_msg_box_open != 0) || (*player_input_state != 1 && touched != 0)) {
-            control->touching = 1;
-            dec_if_above0_byte(&control->cnt);
+            pad_state->touching = 1;
+            dec_if_above0_byte(&pad_state->cnt);
             {
                 int touch_started
                         = (g_touch_info[player_index].held != 0 && g_touch_info[player_index].edge != 0);
                 if (touch_started != false) {
-                    if (control->cnt != 0) {
-                        int origin_y = g_touch_info[player_index].y - control->dy;
-                        int origin_x = g_touch_info[player_index].x - control->dx;
+                    if (pad_state->cnt != 0) {
+                        int origin_y = g_touch_info[player_index].y - pad_state->dy;
+                        int origin_x = g_touch_info[player_index].x - pad_state->dx;
                         if (origin_x < 0)
                             origin_x = 0;
                         else if (origin_x > SCREEN_MAX_X)
@@ -4993,20 +4993,20 @@ void dScStage_c::check_input()
                             origin_y = 0;
                         else if (origin_y > SCREEN_MAX_Y)
                             origin_y = SCREEN_MAX_Y;
-                        control->tx = origin_x;
-                        control->ty = origin_y;
+                        pad_state->tx = origin_x;
+                        pad_state->ty = origin_y;
                     } else {
-                        control->delay = TOUCH_DELAY_FRAMES;
+                        pad_state->delay = TOUCH_DELAY_FRAMES;
                     }
                 }
             }
-            if (dec_if_above0_byte(&control->delay) != 0) {
-                control->tx = g_touch_info[player_index].x;
-                control->ty = g_touch_info[player_index].y;
-                control->mag = 0;
-                control->nx = 0;
-                control->ny = 0;
-                control->ang = 0;
+            if (dec_if_above0_byte(&pad_state->delay) != 0) {
+                pad_state->tx = g_touch_info[player_index].x;
+                pad_state->ty = g_touch_info[player_index].y;
+                pad_state->mag = 0;
+                pad_state->nx = 0;
+                pad_state->ny = 0;
+                pad_state->ang = 0;
             } else {
                 int delta_x;
                 int delta_y;
@@ -5014,86 +5014,86 @@ void dScStage_c::check_input()
                 int max_distance;
                 touch_x = g_touch_info[player_index].x;
                 touch_y = g_touch_info[player_index].y;
-                delta_x = touch_x - control->tx;
-                delta_y = touch_y - control->ty;
-                control->dx = delta_x;
-                control->dy = delta_y;
+                delta_x = touch_x - pad_state->tx;
+                delta_y = touch_y - pad_state->ty;
+                pad_state->dx = delta_x;
+                pad_state->dy = delta_y;
                 {
                     s64 distance_squared = (s64)delta_x * delta_x;
                     distance_squared += (s64)delta_y * delta_y;
                     distance = CoreLib::sqrt(distance_squared);
                 }
-                if (control->mode == CONTROLLER_MODE_DUAL_HAND)
+                if (pad_state->mode == CONTROLLER_MODE_DUAL_HAND)
                     max_distance = TOUCH_STICK_RADIUS_DUAL_HAND;
                 else
                     max_distance = TOUCH_STICK_RADIUS;
                 if (distance > max_distance) {
                     int scale = FX_Div(max_distance, distance);
                     delta_x = FX_MUL(delta_x, scale);
-                    control->tx = touch_x - delta_x;
+                    pad_state->tx = touch_x - delta_x;
                     delta_y = FX_MUL(delta_y, scale);
-                    control->ty = touch_y - delta_y;
+                    pad_state->ty = touch_y - delta_y;
                     distance = max_distance;
                 } else if (distance < TOUCH_STICK_DEAD_ZONE) {
                     distance = 0;
                 }
-                control->mag = (distance << 12) / max_distance;
-                control->nx = (delta_x << 12) / max_distance;
-                control->ny = (delta_y << 12) / max_distance;
-                control->ang = CoreLib::atan2(delta_x, delta_y);
+                pad_state->mag = (distance << 12) / max_distance;
+                pad_state->nx = (delta_x << 12) / max_distance;
+                pad_state->ny = (delta_y << 12) / max_distance;
+                pad_state->ang = CoreLib::atan2(delta_x, delta_y);
             }
         } else {
             int touch_ended;
             int direction_buttons;
             touch_ended = (touched == 0 && g_touch_info[player_index].edge != 0);
             if (touch_ended != false)
-                control->cnt = TOUCH_DELAY_FRAMES;
-            dec_if_above0_byte(&control->cnt);
-            control->touching = 0;
+                pad_state->cnt = TOUCH_DELAY_FRAMES;
+            dec_if_above0_byte(&pad_state->cnt);
+            pad_state->touching = 0;
             direction_buttons = 0;
-            if (control->mode == CONTROLLER_MODE_STANDARD)
+            if (pad_state->mode == CONTROLLER_MODE_STANDARD)
                 direction_buttons = g_pad_data[player_index].held & PAD_PLUS_KEY_MASK;
-            control->ang = s_d_pad_angles[direction_buttons >> 4];
+            pad_state->ang = s_d_pad_angles[direction_buttons >> 4];
             if (direction_buttons != 0) {
-                control->mag = FX32_ONE;
-                control->nx = FX_SinIdx((u16)control->ang >> 4);
-                control->ny = FX_CosIdx((u16)control->ang >> 4);
+                pad_state->mag = FX32_ONE;
+                pad_state->nx = FX_SinIdx((u16)pad_state->ang >> 4);
+                pad_state->ny = FX_CosIdx((u16)pad_state->ang >> 4);
             } else {
-                control->mag = 0;
-                control->nx = 0;
-                control->ny = 0;
+                pad_state->mag = 0;
+                pad_state->nx = 0;
+                pad_state->ny = 0;
             }
         }
         {
             if (!is_kuppa_script_running()) {
-                u16* button_map = g_button_maps_by_control_mode[control->mode];
+                u16* button_map = g_button_maps_by_control_mode[pad_state->mode];
                 u32 button_index = 0;
                 do {
                     if (held & 1)
-                        control->held |= *button_map;
+                        pad_state->held |= *button_map;
                     held >>= 1;
                     if (pressed & 1)
-                        control->pressed |= *button_map;
+                        pad_state->pressed |= *button_map;
                     pressed >>= 1;
                     button_map++;
                     button_index++;
                 } while (button_index < NUM_PAD_BUTTON_BITS);
-                if (control->mode != CONTROLLER_MODE_DUAL_HAND
-                    && (control->held & (PAD_BUTTON_L | PAD_BUTTON_R)) == (PAD_BUTTON_L | PAD_BUTTON_R)) {
-                    control->held |= PLAYER_INPUT_CAM_CENTER;
-                    if (control->pressed & (PAD_BUTTON_L | PAD_BUTTON_R)) {
-                        control->pressed |= PLAYER_INPUT_CAM_CENTER;
+                if (pad_state->mode != CONTROLLER_MODE_DUAL_HAND
+                    && (pad_state->held & (PAD_BUTTON_L | PAD_BUTTON_R)) == (PAD_BUTTON_L | PAD_BUTTON_R)) {
+                    pad_state->held |= PLAYER_INPUT_CAM_CENTER;
+                    if (pad_state->pressed & (PAD_BUTTON_L | PAD_BUTTON_R)) {
+                        pad_state->pressed |= PLAYER_INPUT_CAM_CENTER;
                     }
                 }
             }
         }
         player_input_state++;
         player_index++;
-        control++;
+        pad_state++;
     } while (player_index < g_num_players);
 }
 
-void DistanceFog::init(unsigned short color, fx32 nearv, fx32 farv)
+void DistanceFog::init(unsigned short color, fx32 fog_near, fx32 fog_far)
 {
     int dist;
     int step;
@@ -5101,13 +5101,13 @@ void DistanceFog::init(unsigned short color, fx32 nearv, fx32 farv)
     u8* p;
 
     this->m_enabled = 1;
-    dist = FX32_CONST(40) - (nearv << 4);
+    dist = FX32_CONST(40) - (fog_near << 4);
     this->m_color = color;
     this->m_shift = FOG_DEFAULT_SHIFT;
     this->m_offset = 0;
     if (dist >= FX32_CONST(128))
         dist = FX32_CONST(128) - 1;
-    step = (FX32_CONST(256) - (farv << 4) - dist) >> 5;
+    step = (FX32_CONST(256) - (fog_far << 4) - dist) >> 5;
     p = this->m_density;
     for (i = 0; i < FOG_NUM_DENSITIES; i++) {
         if (dist <= 0) {

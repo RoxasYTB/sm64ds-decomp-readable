@@ -43,32 +43,32 @@ typedef struct DMAChannelRegs {
 void MIi_DmaSetParams(u32 channel, u32 src, u32 dest, u32 ctrl)
 {
     OSIntrMode state = OS_DisableInterrupts();
-    DMAChannelRegs* reg = (DMAChannelRegs*)REG_DMA_BASE + channel;
+    DMAChannelRegs* dma_regs = (DMAChannelRegs*)REG_DMA_BASE + channel;
 
-    reg->src = src;
-    reg->dest = dest;
-    reg->ctrl = ctrl;
+    dma_regs->src = src;
+    dma_regs->dest = dest;
+    dma_regs->ctrl = ctrl;
 
     OS_RestoreInterrupts(state);
 }
 
-typedef struct DMAChannelRegsWait {
+typedef struct DmaChannelRegsWait {
     u32 src;
     u32 dst;
     u32 cnt;
-} DMAChannelRegsWait;
+} DmaChannelRegsWait;
 
 void MIi_DmaSetParams_wait(u32 channel, u32 src, u32 dst, u32 cnt)
 {
-    volatile DMAChannelRegsWait* reg;
+    volatile DmaChannelRegsWait* dma_regs;
     OSIntrMode saved_state;
 
     saved_state = OS_DisableInterrupts();
 
-    reg = (DMAChannelRegsWait*)REG_DMA_BASE + channel;
-    reg->src = src;
-    reg->dst = dst;
-    reg->cnt = cnt;
+    dma_regs = (DmaChannelRegsWait*)REG_DMA_BASE + channel;
+    dma_regs->src = src;
+    dma_regs->dst = dst;
+    dma_regs->cnt = cnt;
 
     REG_DMA_BASE[0];
     REG_DMA_BASE[0];

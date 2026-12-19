@@ -8,19 +8,19 @@ void OS_IrqDummy(void)
 
 void OSi_IrqCallback(s32 index)
 {
-    OSIrqMask imask = 1UL << OSi_IrqCallbackInfoIndex[index];
-    void (*callback)(void*) = OSi_IrqCallbackInfo[index].func;
+    OSIrqMask irq_mask = 1UL << OSi_IrqCallbackInfoIndex[index];
+    void (*callback)(void*) = OSi_IrqCallbackInfo[index].irq_handler;
 
-    OSi_IrqCallbackInfo[index].func = 0;
+    OSi_IrqCallbackInfo[index].irq_handler = 0;
 
     if (callback) {
         callback(OSi_IrqCallbackInfo[index].arg);
     }
 
-    OS_SetIrqCheckFlag(imask);
+    OS_SetIrqCheckFlag(irq_mask);
 
     if (!OSi_IrqCallbackInfo[index].enable) {
-        OS_DisableIrqMask(imask);
+        OS_DisableIrqMask(irq_mask);
     }
 }
 

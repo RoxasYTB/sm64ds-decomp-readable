@@ -41,7 +41,7 @@ int play_small_secret_sound(dActor_c* actor, u16* counter);
 }
 
 struct SoundObjStarter {
-    int func;
+    int irq_handler;
     int this_adjust;
 };
 

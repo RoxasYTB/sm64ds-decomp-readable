@@ -18,13 +18,13 @@ typedef struct WFSiFileList {
     FSFile file;
     int stat;
 
-    int ref;
+    int ref_value;
 
     int req_bitmap;
 
     int own_id;
 
-    int rom_src;
+    int rom_source;
     int rom_len;
 
     int ack_seq;

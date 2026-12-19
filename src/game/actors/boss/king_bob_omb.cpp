@@ -86,7 +86,7 @@ s16 atan2(s32, s32);
 struct BCAFile;
 typedef daBombking_c::state_function PMF;
 
-enum BombkingAssetId {
+enum KingBobOmbAsset {
     ASSET_BOMBKING_DAMAGE_BCA = 0x02bb,
     ASSET_BOMBKING_GETUP_BCA = 0x02bc,
     ASSET_BOMBKING_JUMP_BCA = 0x02bd,
@@ -475,12 +475,12 @@ int daBombking_c::tick_knockback()
             return 1;
         }
         if (vec3_dist(&m_arena_pos, &m_pos) < FX32_CONST(600)) {
-            short d = (((unsigned)random_int_internal(&g_actor_rng.value) >> 8) & 0xf) << 12;
-            if (d < -DEG(90))
-                d = -DEG(90);
-            else if (d > DEG(90))
-                d = DEG(90);
-            m_target_ang_y += d;
+            short delta = (((unsigned)random_int_internal(&g_actor_rng.value) >> 8) & 0xf) << 12;
+            if (delta < -DEG(90))
+                delta = -DEG(90);
+            else if (delta > DEG(90))
+                delta = DEG(90);
+            m_target_ang_y += delta;
         } else {
             m_target_ang_y = vec3_horz_angle(&m_pos, &m_arena_pos);
         }
@@ -553,7 +553,7 @@ int daBombking_c::tick_home_talk()
     FxVec3 output;
     FxVec3 ppos;
     FxVec3 scaled;
-    FxVec3 dust;
+    FxVec3 dust_pos;
     dCamera_c* cam;
     daPly_c* player;
     int* pp;
@@ -573,12 +573,12 @@ int daBombking_c::tick_home_talk()
         a.z = g_scratch_mtx.t.z;
         vec3_lsl(&scaled, &a, BK_POS_SHIFT);
         a.x = scaled.x;
-        dust.x = scaled.x;
+        dust_pos.x = scaled.x;
         a.y = scaled.y;
-        dust.y = scaled.y;
+        dust_pos.y = scaled.y;
         a.z = scaled.z;
-        dust.z = scaled.z;
-        this->huge_landing_dust_at(dust, 1);
+        dust_pos.z = scaled.z;
+        this->huge_landing_dust_at(dust_pos, 1);
     }
     player = this->m_talking_player;
     if (player->get_talk_state() != PLAYER_TALK_NONE) {
@@ -1111,7 +1111,7 @@ int daBombking_c::enter_chase()
 int daBombking_c::tick_activate()
 {
     FxVec3 s;
-    FxVec3 d;
+    FxVec3 delta;
     FxVec3 v;
     if (check_knockback_hit() == 1)
         return 1;
@@ -1128,13 +1128,13 @@ int daBombking_c::tick_activate()
         s.x = g_scratch_mtx.t.x;
         s.y = g_scratch_mtx.t.y;
         s.z = g_scratch_mtx.t.z;
-        vec3_lsl(&d, &s, BK_POS_SHIFT);
-        s.x = d.x;
-        v.x = d.x;
-        s.y = d.y;
-        v.y = d.y;
-        s.z = d.z;
-        v.z = d.z;
+        vec3_lsl(&delta, &s, BK_POS_SHIFT);
+        s.x = delta.x;
+        v.x = delta.x;
+        s.y = delta.y;
+        v.y = delta.y;
+        s.z = delta.z;
+        v.z = delta.z;
         this->huge_landing_dust_at(v, 1);
     }
     if ((&this->m_blend_anm_model)->finished()) {

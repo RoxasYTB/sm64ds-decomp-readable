@@ -290,7 +290,7 @@ void GardenFlowerFace::play_petal_pulled()
     struct PetalSpawn {
         VecFx32 pos, vel;
         VecFx32 pos2, vel2;
-    } b;
+    } ball;
 
     m_model.set_anim((BCAFile*)m_pick_anim.file_ptr, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
 
@@ -298,22 +298,22 @@ void GardenFlowerFace::play_petal_pulled()
 
     for (i = 0; i < PETAL_NUM; i++) {
         if (m_petals[i].m_active == 0) {
-            b.pos.x = FX32_CONST(2);
-            b.pos.y = FX32_CONST(10);
-            b.pos.z = FX32_ONE;
-            b.vel.x = FX32_CONST(0.375);
-            b.vel.y = FX32_CONST(0.625);
-            b.vel.z = FX32_CONST(0.625);
-            b.vel.x += RAND_FX() >> 2;
-            b.vel.y += RAND_FX() >> 2;
-            b.vel.z += RAND_FX() >> 2;
-            b.pos2.x = b.pos.x;
-            b.pos2.y = b.pos.y;
-            b.pos2.z = b.pos.z;
-            b.vel2.x = b.vel.x;
-            b.vel2.y = b.vel.y;
-            b.vel2.z = b.vel.z;
-            m_petals[i].spawn(&b.pos2, &b.vel2);
+            ball.pos.x = FX32_CONST(2);
+            ball.pos.y = FX32_CONST(10);
+            ball.pos.z = FX32_ONE;
+            ball.vel.x = FX32_CONST(0.375);
+            ball.vel.y = FX32_CONST(0.625);
+            ball.vel.z = FX32_CONST(0.625);
+            ball.vel.x += RAND_FX() >> 2;
+            ball.vel.y += RAND_FX() >> 2;
+            ball.vel.z += RAND_FX() >> 2;
+            ball.pos2.x = ball.pos.x;
+            ball.pos2.y = ball.pos.y;
+            ball.pos2.z = ball.pos.z;
+            ball.vel2.x = ball.vel.x;
+            ball.vel2.y = ball.vel.y;
+            ball.vel2.z = ball.vel.z;
+            m_petals[i].spawn(&ball.pos2, &ball.vel2);
             break;
         }
     }

@@ -48,7 +48,7 @@ struct dScMgHanachan_c : dScMgBase_c {
         u8 alive;
         u8 busy;
         u8 bloom;
-        u8 face;
+        u8 face_test;
         u8 pad96[2];
 
         WigglerCard()

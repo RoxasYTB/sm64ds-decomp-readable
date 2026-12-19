@@ -65,7 +65,7 @@ enum DScMgSoundCAssetId {
 #define POP_FLY    1
 #define POP_FINISH 2
 
-#define ROUND_START      0
+#define ROUND_STEP_START      0
 #define ROUND_PLAY       1
 #define ROUND_RESULT     2
 #define ROUND_LOSS_DELAY 3
@@ -296,7 +296,7 @@ s32 dScMgSound_c::init_resources()
 s32 dScMgSound_c::behavior()
 {
     switch (m_state) {
-        case ROUND_START:
+        case ROUND_STEP_START:
             m_state = ROUND_PLAY;
             break;
         case ROUND_PLAY:
@@ -389,7 +389,7 @@ void dScMgSound_c::start_round(int mode)
     dScMgBase_c* active;
     int total;
 
-    m_state = ROUND_START;
+    m_state = ROUND_STEP_START;
 
     if (mode == MG_STATE_ROUND_CLEAR) {
         m_level = m_level + 1;

@@ -58,7 +58,7 @@ extern const char s_download_play_text_en[];
 typedef struct OwnerInfo {
     u32 head;
     const char* slot;
-    const char* text;
+    const char* digits_text;
     const char* next;
     const char* tail;
     u32 flag;

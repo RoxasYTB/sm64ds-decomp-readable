@@ -148,9 +148,9 @@ extern void* load_file(int);
 }
 int cup_fx_find_free(CupShuffleFx* fx, int kind, int x, int y);
 extern int sound_keep_looping_with_track_params(int a, int b, int c, int d, int e, int f, int g, short h);
-void cup_fx_move_for_cup(CupShuffleFx* fx, int cup, int dx, int dy);
-int cup_fx_spawn(CupShuffleFx* fx, int kind, int x, int y, signed char cup);
-void cup_fx_draw_for_cup(CupShuffleFx* fx, int cup);
+void cup_fx_move_for_cup(CupShuffleFx* fx, int cup_no, int dx, int dy);
+int cup_fx_spawn(CupShuffleFx* fx, int kind, int x, int y, signed char cup_no);
+void cup_fx_draw_for_cup(CupShuffleFx* fx, int cup_no);
 void cup_fx_update_all(CupShuffleFx* fx);
 void cup_fx_clear_all(CupShuffleFx* fx);
 
@@ -172,30 +172,30 @@ int cup_fx_find_free(CupShuffleFx* fx, int, int, int)
     return slot;
 }
 
-void cup_fx_move_for_cup(CupShuffleFx* fx, int cup, int dx, int dy)
+void cup_fx_move_for_cup(CupShuffleFx* fx, int cup_no, int dx, int dy)
 {
     int i;
     for (i = 0; i < CUP_FX_POOL_SIZE; i++) {
-        if (fx[i].active != 0 && cup == fx[i].cup)
+        if (fx[i].active != 0 && cup_no == fx[i].cup_no)
             fx[i].move(dx, dy);
     }
 }
 
-int cup_fx_spawn(CupShuffleFx* fx, int kind, int x, int y, signed char cup)
+int cup_fx_spawn(CupShuffleFx* fx, int kind, int x, int y, signed char cup_no)
 {
     int slot = cup_fx_find_free(fx, kind, x, y);
     if (slot >= 0 && slot < CUP_FX_POOL_SIZE) {
-        fx[slot].init(kind, x, y, cup);
+        fx[slot].init(kind, x, y, cup_no);
         return slot;
     }
     return -1;
 }
 
-void cup_fx_draw_for_cup(CupShuffleFx* fx, int cup)
+void cup_fx_draw_for_cup(CupShuffleFx* fx, int cup_no)
 {
     int i;
     for (i = 0; i < CUP_FX_POOL_SIZE; i++) {
-        if (fx[i].active != 0 && cup == fx[i].cup)
+        if (fx[i].active != 0 && cup_no == fx[i].cup_no)
             fx[i].draw_self();
     }
 }
@@ -253,7 +253,7 @@ void CupShuffleFx::refresh_frame()
         active = 0;
 }
 
-void CupShuffleFx::init(int kind, int x, int y, s8 cup)
+void CupShuffleFx::init(int kind, int x, int y, s8 cup_no)
 {
     if (kind == CUPFX_KIND_SPARKLE) {
         this->kind = 0;
@@ -262,7 +262,7 @@ void CupShuffleFx::init(int kind, int x, int y, s8 cup)
         this->kind = (u8)kind;
         row = 0;
     }
-    this->cup = cup;
+    this->cup_no = cup_no;
     active = 1;
     this->x = x;
     this->y = y;
@@ -275,17 +275,17 @@ void CupShuffleFx::init(int kind, int x, int y, s8 cup)
     delay = CUP_FX_FRAME_DELAY;
 }
 
-void dScMgCup_c::play_anim_sound(int anim, int frame, int cup)
+void dScMgCup_c::play_anim_sound(int anim, int frame, int cup_no)
 {
     if (anim == CUP_ANIM_WIN) {
         if (frame == 4) {
-            play_bank2_at_screen_x(NCS_SE_MGS_YGENKI, m_cup[cup].x);
+            play_bank2_at_screen_x(NCS_SE_MGS_YGENKI, m_cup[cup_no].x);
         } else if (frame == 5 || frame == 0xb) {
-            play_bank2_at_screen_x(NCS_SE_MGS_YKJUMP, m_cup[cup].x);
+            play_bank2_at_screen_x(NCS_SE_MGS_YKJUMP, m_cup[cup_no].x);
         }
     }
-    if (anim == CUP_ANIM_REVEAL_FILLED && frame == 6 && cup == m_reveal_cup) {
-        play_bank2_at_screen_x(NCS_SE_MGS_YFALL, m_cup[cup].x);
+    if (anim == CUP_ANIM_REVEAL_FILLED && frame == 6 && cup_no == m_reveal_cup) {
+        play_bank2_at_screen_x(NCS_SE_MGS_YFALL, m_cup[cup_no].x);
     }
     if (anim != CUP_ANIM_RAISED_EMPTY && anim != CUP_ANIM_RAISED_FILLED)
         return;
@@ -440,7 +440,7 @@ void dScMgCup_c::state_select()
 {
     int touch_pressed = 0;
     unsigned int player_slot = g_active_player_slot;
-    int cup;
+    int cup_no;
     unsigned char touch_x;
     unsigned char touch_y;
     TouchSample* touch;
@@ -454,18 +454,18 @@ void dScMgCup_c::state_select()
     touch_x = touch->x;
     touch_y = touch->y;
 
-    for (cup = 0; cup < CUP_NUM_CUPS; cup++) {
-        int dx = touch_x - (m_cup[cup].x >> 12);
-        int dy = touch_y - (m_cup[cup].y >> 12);
+    for (cup_no = 0; cup_no < CUP_NUM_CUPS; cup_no++) {
+        int dx = touch_x - (m_cup[cup_no].x >> 12);
+        int dy = touch_y - (m_cup[cup_no].y >> 12);
         if (dx > CUP_HIT_RIGHT || dx < -CUP_HIT_LEFT || dy > CUP_HIT_BELOW || dy < -CUP_HIT_ABOVE)
             continue;
 
-        m_reveal_requested[cup] = 1;
-        update_anim(cup);
+        m_reveal_requested[cup_no] = 1;
+        update_anim(cup_no);
 
-        if (m_target_content == m_cup_contents[cup]) {
+        if (m_target_content == m_cup_contents[cup_no]) {
             m_correct = 1;
-            m_anim[cup] = CUP_ANIM_WIN;
+            m_anim[cup_no] = CUP_ANIM_WIN;
         } else {
             m_correct = 0;
         }
@@ -801,7 +801,7 @@ s32 dScMgCup_c::render()
     int current_cup;
     int next_cup;
     int draw_index;
-    int cup;
+    int cup_no;
 
     for (initial_slot = 0; initial_slot < CUP_NUM_CUPS; initial_slot++) {
         order[initial_slot] = initial_slot;
@@ -819,14 +819,14 @@ s32 dScMgCup_c::render()
     }
 
     for (draw_index = 0; draw_index < CUP_NUM_CUPS; draw_index++) {
-        cup = order[draw_index];
-        cup_fx_draw_for_cup(m_fx, (char)cup);
+        cup_no = order[draw_index];
+        cup_fx_draw_for_cup(m_fx, (char)cup_no);
         draw_oam_list(
-                s_cup_anim_table[m_anim[cup]][m_frame[draw_index]].list,
-                m_cup[cup].x,
-                m_cup[cup].y,
-                m_cup_scale[cup],
-                m_cup_contents[cup]
+                s_cup_anim_table[m_anim[cup_no]][m_frame[draw_index]].list,
+                m_cup[cup_no].x,
+                m_cup[cup_no].y,
+                m_cup_scale[cup_no],
+                m_cup_contents[cup_no]
         );
     }
 

@@ -61,9 +61,9 @@ int alloc_asset_handle_table(int n)
     return 1;
 }
 
-void set_asset_handle_file_id(unsigned int i, int fileId)
+void set_asset_handle_file_id(unsigned int i, int sound_file_id)
 {
-    g_asset_handle_table[i] = fileId;
+    g_asset_handle_table[i] = sound_file_id;
 }
 
 unsigned int get_asset_file_id(unsigned int i)
@@ -275,11 +275,11 @@ int read_open_file(FSFile* self, void* buffer, unsigned int n)
     return length;
 }
 
-int read_file_by_id(FSFileID fileId, void* dst, int size)
+int read_file_by_id(FSFileID sound_file_id, void* dst, int size)
 {
     FSFile file;
     FS_InitFile(&file);
-    if (myFS_OpenFileFast(&file, fileId) == 0) {
+    if (myFS_OpenFileFast(&file, sound_file_id) == 0) {
         OS_Terminate();
         return 0;
     }
@@ -288,9 +288,9 @@ int read_file_by_id(FSFileID fileId, void* dst, int size)
 
 void read_file_by_path(const char* path, void* dst, int size)
 {
-    FSFileID fileId;
-    myFS_ConvertPathToFileID(&fileId, path);
-    read_file_by_id(fileId, dst, size);
+    FSFileID sound_file_id;
+    myFS_ConvertPathToFileID(&sound_file_id, path);
+    read_file_by_id(sound_file_id, dst, size);
 }
 
 void* read_open_file_to_new_block(FSFile* file, int flush)
@@ -322,12 +322,12 @@ void* read_open_file_to_new_block(FSFile* file, int flush)
     return result;
 }
 
-void* load_file_by_id(FSFileID fileId, int flush)
+void* load_file_by_id(FSFileID sound_file_id, int flush)
 {
     FSFile file;
     void* result = 0;
     FS_InitFile(&file);
-    if (myFS_OpenFileFast(&file, fileId) == 0)
+    if (myFS_OpenFileFast(&file, sound_file_id) == 0)
         OS_Terminate();
     else
         result = read_open_file_to_new_block(&file, flush);
@@ -336,9 +336,9 @@ void* load_file_by_id(FSFileID fileId, int flush)
 
 void* load_file_by_path(const char* path)
 {
-    FSFileID fileId;
-    myFS_ConvertPathToFileID(&fileId, path);
-    return load_file_by_id(fileId, 1);
+    FSFileID sound_file_id;
+    myFS_ConvertPathToFileID(&sound_file_id, path);
+    return load_file_by_id(sound_file_id, 1);
 }
 
 int load_file_at(int handle, void* dest)
@@ -417,7 +417,7 @@ u32 load_compressed_file_at(int fileID, void* target)
 void load_overlay(int id)
 {
     u32 start;
-    struct OverlaySlot* slot;
+    struct OverlaySlot* free_slot;
     u32 i;
     u32 total;
     FSFileID pair;
@@ -429,24 +429,24 @@ void load_overlay(int id)
         return;
     }
     pair = FS_GetOverlayFileID(&details);
-    slot = 0;
+    free_slot = 0;
     total = details.header.ram_size + details.header.bss_size;
     start = (u32)details.header.ram_address;
     end = start + total;
     for (r = g_loaded_overlays, i = 0; i < NUM_OVERLAY_SLOTS; r++, i++) {
         if (r->id == OVERLAY_SLOT_FREE) {
-            if (slot == 0) {
-                slot = r;
+            if (free_slot == 0) {
+                free_slot = r;
             }
         } else if (((r->start + r->size) > start) && (end > r->start)) {
             OS_Terminate();
         }
     }
 
-    if (slot != 0) {
-        slot->id = id;
-        slot->start = start;
-        slot->size = total;
+    if (free_slot != 0) {
+        free_slot->id = id;
+        free_slot->start = start;
+        free_slot->size = total;
     }
     FS_LoadOverlay(MI_PROCESSOR_ARM9, id);
     link_has_file_read_failed();
@@ -475,18 +475,18 @@ void PoisonOverlayMemory(FSOverlayInfo* details)
 void unload_overlay(int id)
 {
     FSOverlayInfo details;
-    struct OverlaySlot* found = 0;
+    struct OverlaySlot* found_slot = 0;
     unsigned int i;
     struct OverlaySlot* r = g_loaded_overlays;
     for (i = 0; i < NUM_OVERLAY_SLOTS; i++, r++) {
         if (r->id == id) {
             r->id = -1;
             r->start = 0;
-            found = r;
+            found_slot = r;
             r->size = 0;
         }
     }
-    if (found == 0)
+    if (found_slot == 0)
         OS_Terminate();
     FS_UnloadOverlay(MI_PROCESSOR_ARM9, id);
     myFS_LoadOverlayInfo(&details, 0, id);
@@ -495,24 +495,24 @@ void unload_overlay(int id)
     PoisonOverlayMemory(&details);
 }
 
-void unload_overlay_if_loaded(int key)
+void unload_overlay_if_loaded(int overlay_id)
 {
     FSOverlayInfo details;
-    struct OverlaySlot* found = 0;
+    struct OverlaySlot* found_slot = 0;
     unsigned int i;
     for (i = 0; i < NUM_OVERLAY_SLOTS; i++) {
         struct OverlaySlot* e = &g_loaded_overlays[i];
-        if (e->id == key) {
+        if (e->id == overlay_id) {
             e->id = -1;
             e->start = 0;
-            found = e;
+            found_slot = e;
             e->size = 0;
         }
     }
-    if (found == 0)
+    if (found_slot == 0)
         return;
-    FS_UnloadOverlay(MI_PROCESSOR_ARM9, key);
-    myFS_LoadOverlayInfo(&details, 0, key);
+    FS_UnloadOverlay(MI_PROCESSOR_ARM9, overlay_id);
+    myFS_LoadOverlayInfo(&details, 0, overlay_id);
     if (link_has_file_read_failed() != 0)
         return;
     PoisonOverlayMemory(&details);

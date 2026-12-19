@@ -547,12 +547,12 @@ void load_door_objects(LVLOverlay::CourseObjectSubList& table, s8 areaID, u32 pa
         FxVec3 pos(entry->x << 12, entry->y << 12, entry->z << 12);
 
         Vector316 rot;
-        s16 rx = (entry->param >> 8) & 15;
-        s16 ry = entry->angle;
-        s16 rz = (entry->param >> 12) & 15;
-        rot.x = rx;
-        rot.y = ry;
-        rot.z = rz;
+        s16 angle_x16 = (entry->param >> 8) & 15;
+        s16 angle_y16 = entry->angle;
+        s16 angle_z16 = (entry->param >> 12) & 15;
+        rot.x = angle_x16;
+        rot.y = angle_y16;
+        rot.z = angle_z16;
         int door_type = entry->type & DOOR_TYPE_MASK;
         u32 actor_id_value = s_door_actor_ids[door_type];
         u32 spawn_param = entry->param | (s_door_variants[door_type] << 16);

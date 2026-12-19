@@ -62,15 +62,15 @@ void Isd_EndBusAccess(struct CardBusState* s)
 namespace CoreLib {
 void __builtin_trap();
 
-void __assert(const char* file, int line, const char* exp, int stop_value)
+void __assert(const char* file, int line, const char* exponent10, int stop_value)
 {
     if (stop_value) {
-        Isd_AssertPrintf(sAssertFailedFormat, file, line, exp);
+        Isd_AssertPrintf(sAssertFailedFormat, file, line, exponent10);
         __builtin_trap();
         for (;;) {
         }
     } else {
-        Isd_AssertPrintf(sAssertWarningFormat, file, line, exp);
+        Isd_AssertPrintf(sAssertWarningFormat, file, line, exponent10);
     }
 }
 }

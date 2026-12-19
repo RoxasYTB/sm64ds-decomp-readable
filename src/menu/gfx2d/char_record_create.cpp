@@ -4,11 +4,11 @@
 
 MenuCharRecord* MenuCharRecord::create(const void* tiles, int width, int height, int is8bpp)
 {
-    MenuCharRecord* rec = (MenuCharRecord*)menu_mem_alloc(0, sizeof(MenuCharRecord));
-    rec->tiles = tiles;
-    rec->width = width;
-    rec->height = height;
-    rec->is8bpp = is8bpp;
-    rec->reserved = 0;
-    return rec;
+    MenuCharRecord* char_record = (MenuCharRecord*)menu_mem_alloc(0, sizeof(MenuCharRecord));
+    char_record->tiles = tiles;
+    char_record->width = width;
+    char_record->height = height;
+    char_record->is8bpp = is8bpp;
+    char_record->reserved = 0;
+    return char_record;
 }

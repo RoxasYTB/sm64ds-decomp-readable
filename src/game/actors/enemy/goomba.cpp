@@ -127,19 +127,19 @@ enum {
 };
 
 enum {
-    HIT_MEGA = 0x10,
-    HIT_SPIN_OR_POUND = 0x20,
-    HIT_PUNCH = 0x40,
-    HIT_KICK = 0x80,
-    HIT_BREAKDANCE = 0x100,
-    HIT_SLIDE_KICK = 0x200,
-    HIT_DIVE = 0x400,
-    HIT_EGG = 0x2000,
-    HIT_EXPLOSION = 0x4000,
-    HIT_YOSHI_TONGUE = 0x8000,
-    HIT_UNLISTED_20000 = 0x20000,
-    HIT_FIRE = 0x40000,
-    HIT_PLAYER = 0x400000
+    HIT_BY_MEGA = 0x10,
+    HIT_BY_SPIN_OR_POUND = 0x20,
+    HIT_BY_PUNCH = 0x40,
+    HIT_BY_KICK = 0x80,
+    HIT_BY_BREAKDANCE = 0x100,
+    HIT_BY_SLIDE_KICK = 0x200,
+    HIT_BY_DIVE = 0x400,
+    HIT_BY_EGG = 0x2000,
+    HIT_BY_EXPLOSION = 0x4000,
+    HIT_BY_YOSHI_TONGUE = 0x8000,
+    HIT_BY_UNLISTED_20000 = 0x20000,
+    HIT_BY_FIRE = 0x40000,
+    HIT_BY_PLAYER = 0x400000
 };
 
 enum {
@@ -449,7 +449,7 @@ int daKrb_c::update_death_state()
                     }
                 }
             }
-            md_cc_ac_c.flags |= HIT_UNLISTED_20000;
+            md_cc_ac_c.flags |= HIT_BY_UNLISTED_20000;
             md_cc_ac_c.clear();
             md_cc_ac_c.refresh_frame();
         }
@@ -640,7 +640,7 @@ void daKrb_c::react_to_collision()
     turnAround = 0;
     if (m_goomba_type == daKrb_c::GOOMBA_KING_MINION)
         hurt_knockback = 0x5000;
-    if (!is_actor_id(this, ACTOR_KURIBO_S) && (flags & HIT_MEGA)) {
+    if (!is_actor_id(this, ACTOR_KURIBO_S) && (flags & HIT_BY_MEGA)) {
         cap_release_on_hit.x = 0;
         cap_release_on_hit.y = FX32_CONST(108);
         cap_release_on_hit.z = 0;
@@ -659,7 +659,7 @@ void daKrb_c::react_to_collision()
         return;
     }
 
-    if (flags & HIT_SPIN_OR_POUND) {
+    if (flags & HIT_BY_SPIN_OR_POUND) {
         m_death_state = daKrb_c::DEATH_STOMPED;
         if (m_goomba_type == daKrb_c::GOOMBA_LARGE)
             m_coin_type = daKrb_c::COIN_BLUE;
@@ -667,41 +667,41 @@ void daKrb_c::react_to_collision()
         m_scale.y = FX32_ONE;
         m_scale.z = FX32_ONE;
         play_bank3_sound_at_position(SND_STOMPED, &m_cam_space_pos);
-    } else if (flags & HIT_FIRE) {
+    } else if (flags & HIT_BY_FIRE) {
         turnAround = 1;
         m_anm_model.set_anim((BCAFile*)g_kuribo_stretch_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
         m_death_state = daKrb_c::DEATH_FIRE;
     } else {
         if (!is_actor_id(this, ACTOR_KURIBO_L)) {
-            if (flags & HIT_UNLISTED_20000) {
+            if (flags & HIT_BY_UNLISTED_20000) {
                 m_death_state = daKrb_c::DEATH_HIT_20000;
                 m_anm_model.set_anim(
                         (BCAFile*)g_kuribo_rolling_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0
                 );
                 md_cc_ac_c.flags |= DCC_DISABLED;
-            } else if (flags & (HIT_EGG | HIT_DIVE)) {
+            } else if (flags & (HIT_BY_EGG | HIT_BY_DIVE)) {
                 m_death_state = daKrb_c::DEATH_DIVE_OR_EGG;
                 m_anm_model.set_anim(
                         (BCAFile*)g_kuribo_rolling_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0
                 );
-            } else if (flags & HIT_EXPLOSION) {
+            } else if (flags & HIT_BY_EXPLOSION) {
                 m_death_state = daKrb_c::DEATH_EXPLOSION;
                 m_anm_model.set_anim(
                         (BCAFile*)g_kuribo_stretch_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0
                 );
-            } else if (flags & (HIT_KICK | HIT_BREAKDANCE | HIT_SLIDE_KICK)) {
+            } else if (flags & (HIT_BY_KICK | HIT_BY_BREAKDANCE | HIT_BY_SLIDE_KICK)) {
                 turnAround = 1;
                 m_anm_model.set_anim(
                         (BCAFile*)g_kuribo_stretch_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0
                 );
                 m_death_state = daKrb_c::DEATH_KICKED;
-            } else if (flags & HIT_PUNCH) {
+            } else if (flags & HIT_BY_PUNCH) {
                 m_anm_model.set_anim(
                         (BCAFile*)g_kuribo_rolling_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0
                 );
                 m_death_state = daKrb_c::DEATH_PUNCHED;
                 turnAround = 1;
-            } else if (!(flags & HIT_YOSHI_TONGUE)) {
+            } else if (!(flags & HIT_BY_YOSHI_TONGUE)) {
                 if (is_player_actor(other)) {
                     if (other->m_is_metal != 0) {
                         cap_release_on_kill.x = 0;
@@ -746,7 +746,7 @@ void daKrb_c::react_to_collision()
                                 play_bank3_sound_at_position(SND_DEATH_SMALL, &m_cam_space_pos);
                                 return;
                             }
-                            if ((md_cc_ac_c.hit_flags & HIT_PLAYER) == 0)
+                            if ((md_cc_ac_c.hit_flags & HIT_BY_PLAYER) == 0)
                                 return;
                             hurt_origin_repeat = m_pos;
                             other->hurt(
@@ -781,7 +781,7 @@ void daKrb_c::react_to_collision()
                         return;
                     if (m_state == daKrb_c::STATE_WALK) {
                         m_state = daKrb_c::STATE_ATTACKED_MARIO;
-                        if ((md_cc_ac_c.hit_flags & HIT_PLAYER) == 0)
+                        if ((md_cc_ac_c.hit_flags & HIT_BY_PLAYER) == 0)
                             return;
                         hurt_origin_jumped = m_pos;
                         other->hurt(
@@ -811,10 +811,10 @@ void daKrb_c::react_to_collision()
     }
     if (m_goomba_type != daKrb_c::GOOMBA_KING_MINION)
         return;
-    if ((m_last_hit_flags & HIT_PUNCH) || (m_last_hit_flags & (HIT_KICK | HIT_BREAKDANCE | HIT_SLIDE_KICK))) {
+    if ((m_last_hit_flags & HIT_BY_PUNCH) || (m_last_hit_flags & (HIT_BY_KICK | HIT_BY_BREAKDANCE | HIT_BY_SLIDE_KICK))) {
         m_horz_speed += (other)->m_horz_speed;
     }
-    if (m_last_hit_flags & HIT_DIVE) {
+    if (m_last_hit_flags & HIT_BY_DIVE) {
         m_horz_speed += KRB_DIVE_SPEED_BOOST;
     }
 }
@@ -884,7 +884,7 @@ void daKrb_c::act_tumble()
         m_with_mesh_clsn.clear_lim_mov_flag();
         {
             m_prev_angle.y = m_angle.y;
-            md_cc_ac_c.flags &= ~HIT_UNLISTED_20000;
+            md_cc_ac_c.flags &= ~HIT_BY_UNLISTED_20000;
         }
         dExtAnmMaterial_c::prepare(
                 *(BMDFile*)(g_kuribo_model_model_file.file_ptr), s_kuribo_tumble_material_animation
@@ -1517,7 +1517,7 @@ int daKrb_c::init_resources()
     );
 
     if (m_goomba_type == GOOMBA_LARGE)
-        md_cc_ac_c.vuln_flags &= ~HIT_YOSHI_TONGUE;
+        md_cc_ac_c.vuln_flags &= ~HIT_BY_YOSHI_TONGUE;
 
     m_with_mesh_clsn.init(
             this, m_scale.x * KRB_CLSN_UNITS_PER_SCALE, m_scale.x * KRB_CLSN_UNITS_PER_SCALE, 0, 0

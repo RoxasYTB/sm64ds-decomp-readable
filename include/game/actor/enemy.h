@@ -19,11 +19,11 @@ struct daPly_c;
 struct Vector316;
 struct dBgCh_Actr;
 struct dExtSimpleModel_c;
-struct a1_;
-struct a2_;
-struct clsn_;
-struct flags;
-struct mm_;
+struct anchor1;
+struct anchor2;
+struct collision_;
+struct state_flags;
+struct model_;
 struct OutAngle;
 struct ww_;
 
@@ -67,22 +67,22 @@ struct dEnemyBase_c : dActor_c {
         Memory::deallocate(ptr, g_game_heap);
     }
 
-    int angle_away_from_wall_or_cliff(dBgCh_Actr& clsn_, short& OutAngle);
-    int update_death(dBgCh_Actr& clsn_);
-    int update_yoshi_eat(dBgCh_Actr& clsn_);
-    void update_wm_clsn(dBgCh_Actr& clsn_, unsigned int sel);
+    int angle_away_from_wall_or_cliff(dBgCh_Actr& collision_, short& OutAngle);
+    int update_death(dBgCh_Actr& collision_);
+    int update_yoshi_eat(dBgCh_Actr& collision_);
+    void update_wm_clsn(dBgCh_Actr& collision_, unsigned int sel);
 
     int is_going_off_cliff(
-            dBgCh_Actr& clsn_, fx32 down_, s16 max_slope_, bool detect_water_, bool allow_obj_floor_, fx32 up_
+            dBgCh_Actr& collision_, fx32 down_, s16 max_slope_, bool detect_water_, bool allow_obj_floor_, fx32 up_
     );
     void spawn_coin();
-    int spawn_particles_if_hit_other_obj(dCc_c& clsn_);
+    int spawn_particles_if_hit_other_obj(dCc_c& collision_);
 
     void spawn_mega_char_particles(dActor_c& other_, char* p_);
-    int update_kill_by_invincible_char(dBgCh_Actr& clsn_, dExtAnmModel_c& anim_, unsigned int flags_);
+    int update_kill_by_invincible_char(dBgCh_Actr& collision_, dExtAnmModel_c& anim_, unsigned int flags_);
 
     void kill_by_invincible_char(const Vector316& spin_, daPly_c& player_, fx32 unused_);
-    int update_kill_by_wall_or_ground(dBgCh_Actr* clsn, dExtSimpleModel_c* model, int flags);
+    int update_kill_by_wall_or_ground(dBgCh_Actr* clsn, dExtSimpleModel_c* model, int state_flags);
 
     void kill_by_attack(dActor_c*, dBgCh_Actr*);
     void start_stomp_death(dActor_c*, dBgCh_Actr*);

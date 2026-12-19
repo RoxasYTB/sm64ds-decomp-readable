@@ -174,25 +174,25 @@ enum {
     PHASE_DORMANT = 1,
     PHASE_RISE = 2,
     PHASE_REST = 3,
-    PATTERN_4 = 4,
-    PATTERN_5 = 5,
-    PATTERN_6 = 6,
-    PATTERN_7 = 7,
-    PATTERN_8 = 8,
-    PATTERN_9 = 9
+    ATTACK_PATTERN_4 = 4,
+    ATTACK_PATTERN_5 = 5,
+    ATTACK_PATTERN_6 = 6,
+    ATTACK_PATTERN_7 = 7,
+    ATTACK_PATTERN_8 = 8,
+    ATTACK_PATTERN_9 = 9
 };
 
 enum {
-    HIT_MEGA = 0x10,
-    HIT_SPIN_OR_GROUND_POUND = 0x20,
-    HIT_PUNCH = 0x40,
-    HIT_KICK = 0x80,
-    HIT_BREAKDANCE = 0x100,
-    HIT_SLIDE_KICK = 0x200,
-    HIT_DIVE = 0x400,
-    HIT_EGG = 0x2000,
-    HIT_FIRE = 0x40000,
-    HIT_HAND_VULNERABLE = 0x427e0
+    HIT_BY_MEGA = 0x10,
+    HIT_BY_SPIN_OR_POUND = 0x20,
+    HIT_BY_PUNCH = 0x40,
+    HIT_BY_KICK = 0x80,
+    HIT_BY_BREAKDANCE = 0x100,
+    HIT_BY_SLIDE_KICK = 0x200,
+    HIT_BY_DIVE = 0x400,
+    HIT_BY_EGG = 0x2000,
+    HIT_BY_FIRE = 0x40000,
+    HIT_BY_HAND_VULNERABLE = 0x427e0
 };
 
 enum {
@@ -329,7 +329,7 @@ int daIwante_c::check_attacked()
                 (m_hit_points)--;
                 hit = 1;
             }
-            if (flags & HIT_MEGA) {
+            if (flags & HIT_BY_MEGA) {
                 (m_hit_points)--;
                 if (m_hit_points <= 0)
                     actor->inc_mega_kill_count();
@@ -338,12 +338,12 @@ int daIwante_c::check_attacked()
         }
 
         if (hit == 0) {
-            if (flags & HIT_HAND_VULNERABLE) {
-                if (flags & HIT_PUNCH) {
+            if (flags & HIT_BY_HAND_VULNERABLE) {
+                if (flags & HIT_BY_PUNCH) {
                     if (actor->param1 == PLAYER_CHAR_WARIO)
                         (m_hit_points)--;
                 }
-                if (flags & HIT_FIRE)
+                if (flags & HIT_BY_FIRE)
                     m_dust_counter = 1;
                 (m_hit_points)--;
                 hit = 1;
@@ -462,7 +462,7 @@ void daIwante_c::begin_vulnerable()
         return;
     if ((unsigned short)(m_blend_anm_model.curr_frame >> 0xc) != 0)
         return;
-    md_cc_ac_pos_c.vuln_flags |= HIT_HAND_VULNERABLE | HIT_MEGA;
+    md_cc_ac_pos_c.vuln_flags |= HIT_BY_HAND_VULNERABLE | HIT_BY_MEGA;
     m_flags = IWANTE_FLAGS_BASE;
     md_cc_ac_pos_c.flags |= DCC_CHAR_MOVEMENT;
     if (m_part_idx == PART_HAND_2) {
@@ -513,7 +513,7 @@ void daIwante_c::end_vulnerable()
     m_blend_anm_model.speed = FX32_ONE;
     {
         u32* p = &md_cc_ac_pos_c.vuln_flags;
-        *p = *p & (~(HIT_HAND_VULNERABLE | HIT_MEGA) | HIT_SPIN_OR_GROUND_POUND);
+        *p = *p & (~(HIT_BY_HAND_VULNERABLE | HIT_BY_MEGA) | HIT_BY_SPIN_OR_POUND);
         m_flags = 0;
     }
 }
@@ -601,27 +601,27 @@ int daIwante_c::follow_phase()
         }
     }
     if ((unsigned char)(m + 0xfc) <= 5 && m_state == &s_hand_waiting_state) {
-        if (m == PATTERN_4) {
+        if (m == ATTACK_PATTERN_4) {
             set_state(&s_hand_pattern4_state);
             return s_fight_phase;
         }
-        if (m == PATTERN_5) {
+        if (m == ATTACK_PATTERN_5) {
             set_state(&s_hand_pattern5_state);
             return s_fight_phase;
         }
-        if (m == PATTERN_6) {
+        if (m == ATTACK_PATTERN_6) {
             set_state(&s_hand_pattern6_state);
             return s_fight_phase;
         }
-        if (m == PATTERN_7) {
+        if (m == ATTACK_PATTERN_7) {
             set_state(&s_hand_pattern7_state);
             return s_fight_phase;
         }
-        if (m == PATTERN_8) {
+        if (m == ATTACK_PATTERN_8) {
             set_state(&s_hand_pattern8_state);
             return s_fight_phase;
         }
-        if (m == PATTERN_9) {
+        if (m == ATTACK_PATTERN_9) {
             set_state(&s_hand_pattern9_state);
             return s_fight_phase;
         }
@@ -867,7 +867,7 @@ int daIwante_c::hand_pattern9_execute()
             break;
 
         case P9_STEP_WAIT_PHASE_END:
-            if (s_fight_phase != PATTERN_9)
+            if (s_fight_phase != ATTACK_PATTERN_9)
                 set_state(&s_hand_waiting_state);
             break;
     }
@@ -999,7 +999,7 @@ int daIwante_c::hand_pattern8_execute()
             m_sub_state = P8_STEP_WAIT_PHASE_END;
             break;
         case P8_STEP_WAIT_PHASE_END:
-            if (s_fight_phase == PATTERN_8)
+            if (s_fight_phase == ATTACK_PATTERN_8)
                 break;
             m_flags = 0;
             set_state(&s_hand_waiting_state);
@@ -1175,7 +1175,7 @@ int daIwante_c::hand_pattern7_execute()
             }
             break;
         case P7_STEP_WAIT_PHASE_END:
-            if (s_fight_phase != PATTERN_7) {
+            if (s_fight_phase != ATTACK_PATTERN_7) {
                 m_flags = 0;
                 set_state(&s_hand_waiting_state);
             }
@@ -1338,7 +1338,7 @@ int daIwante_c::hand_pattern6_execute()
             }
             break;
         case P6_STEP_WAIT_PHASE_END:
-            if (s_fight_phase != PATTERN_6)
+            if (s_fight_phase != ATTACK_PATTERN_6)
                 set_state(&s_hand_waiting_state);
             break;
     }
@@ -1461,7 +1461,7 @@ int daIwante_c::hand_pattern5_execute()
             break;
 
         case P5_STEP_WAIT_PHASE_END:
-            if (s_fight_phase == PATTERN_5)
+            if (s_fight_phase == ATTACK_PATTERN_5)
                 break;
             m_flags = 0;
             set_state(&s_hand_waiting_state);
@@ -1482,7 +1482,7 @@ int daIwante_c::hand_pattern5_enter()
 
 int daIwante_c::hand_pattern4_execute()
 {
-    if (follow_phase() != 0 && follow_phase() != PATTERN_4) {
+    if (follow_phase() != 0 && follow_phase() != ATTACK_PATTERN_4) {
         m_flags = 0;
         set_rest_hit_volume();
         return 1;
@@ -1824,7 +1824,7 @@ int daIwante_c::body_decision_execute()
     s_hands_ready = 0;
     v = get_player_depth_band();
     if (v == -FX32_CONST(3154)) {
-        s_fight_phase = PATTERN_4;
+        s_fight_phase = ATTACK_PATTERN_4;
         set_state(&s_body_pattern4_state);
         return 1;
     }
@@ -1833,11 +1833,11 @@ int daIwante_c::body_decision_execute()
         if (s_hands_alive == HANDS_BOTH) {
             s_special_pattern_threshold++;
             s_special_pattern_threshold &= 1;
-            s_fight_phase = PATTERN_8;
+            s_fight_phase = ATTACK_PATTERN_8;
             set_state(&s_body_pattern8_state);
         } else {
             s_special_pattern_threshold = -IWANTE_SPECIAL_PATTERN_PICKS;
-            s_fight_phase = PATTERN_9;
+            s_fight_phase = ATTACK_PATTERN_9;
             set_state(&s_body_pattern9_state);
         }
         return 1;
@@ -1845,16 +1845,16 @@ int daIwante_c::body_decision_execute()
 
     v = get_player_depth_band();
     if (v == -FX32_CONST(2896)) {
-        s_fight_phase = PATTERN_5;
+        s_fight_phase = ATTACK_PATTERN_5;
         set_state(&s_body_pattern5_state);
         return 1;
     }
 
     if (coin_flip == 0) {
-        s_fight_phase = PATTERN_7;
+        s_fight_phase = ATTACK_PATTERN_7;
         set_state(&s_body_pattern7_state);
     } else {
-        s_fight_phase = PATTERN_6;
+        s_fight_phase = ATTACK_PATTERN_6;
         set_state(&s_body_pattern6_state);
     }
     return 1;
@@ -2113,24 +2113,24 @@ int daIwante_c::behavior()
         if ((m_dust_counter & 1) == 0) {
             int rnd = random_int_internal(&g_actor_rng.value);
             int idx = m_dust_counter >> 1;
-            FxVec3 vin;
-            FxVec3 vout;
+            FxVec3 vec_in;
+            FxVec3 vec_out;
             m_dust_pos[idx].x = m_pos.x;
             m_dust_pos[idx].y = m_pos.y;
             m_dust_pos[idx].z = m_pos.z;
-            vin.x = 0;
-            vin.y = 0;
-            vin.z = 0;
-            vout.x = 0;
-            vout.y = 0;
-            vout.z = 0;
+            vec_in.x = 0;
+            vec_in.y = 0;
+            vec_in.z = 0;
+            vec_out.x = 0;
+            vec_out.y = 0;
+            vec_out.z = 0;
             if (m_state != &s_hand_defeat_state) {
                 if (m_angle.y != 0) {
-                    vin.z = (IWANTE_DUST_Z_CENTER - (((rnd >> 8) & IWANTE_DUST_Z_RAND_MASK) << 2)) << 12;
+                    vec_in.z = (IWANTE_DUST_Z_CENTER - (((rnd >> 8) & IWANTE_DUST_Z_RAND_MASK) << 2)) << 12;
                     matrix4_x3_from_rotation_y(&g_scratch_mtx, (s16)(m_angle.y - DEG(90)));
-                    MTX_MultVec43(&vin, &g_scratch_mtx, &vout);
-                    m_dust_pos[idx].x += vout.x;
-                    m_dust_pos[idx].z += vout.z;
+                    MTX_MultVec43(&vec_in, &g_scratch_mtx, &vec_out);
+                    m_dust_pos[idx].x += vec_out.x;
+                    m_dust_pos[idx].z += vec_out.z;
                 } else {
                     if (((rnd >> 16) & 1) == 0)
                         m_dust_pos[idx].x
@@ -2144,11 +2144,11 @@ int daIwante_c::behavior()
                         << 12;
             } else {
                 if (m_angle.y != 0) {
-                    vin.z = (IWANTE_DUST_Z_CENTER - (((rnd >> 8) & IWANTE_DUST_Z_RAND_MASK) << 2)) << 12;
+                    vec_in.z = (IWANTE_DUST_Z_CENTER - (((rnd >> 8) & IWANTE_DUST_Z_RAND_MASK) << 2)) << 12;
                     matrix4_x3_from_rotation_y(&g_scratch_mtx, (s16)(m_angle.y - DEG(90)));
-                    MTX_MultVec43(&vin, &g_scratch_mtx, &vout);
-                    m_dust_pos[idx].x += vout.x;
-                    m_dust_pos[idx].z += vout.z;
+                    MTX_MultVec43(&vec_in, &g_scratch_mtx, &vec_out);
+                    m_dust_pos[idx].x += vec_out.x;
+                    m_dust_pos[idx].z += vec_out.z;
                 } else {
                     int a = ((rnd >> 24) & IWANTE_DEATH_DUST_RAND_MASK) * IWANTE_DEATH_DUST_STEP;
                     int b = ((rnd >> 16) & IWANTE_DEATH_DUST_RAND_MASK) * IWANTE_DEATH_DUST_STEP;

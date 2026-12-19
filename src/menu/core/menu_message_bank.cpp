@@ -12,12 +12,12 @@ typedef struct MessageInfo {
     u16 entry_stride_bits;
 } MessageInfo;
 
-enum MessageSectionTag {
-    MESSAGE_INFO = 0x494e4631,
-    MESSAGE_FLOW = 0x464c5731,
-    MESSAGE_DATA = 0x44415431,
-    MESSAGE_STRINGS = 0x53545231,
-    MESSAGE_FLOW_INDEX = 0x464c4931
+enum MsgSectionTag {
+    MSG_SECTION_INFO = 0x494e4631,
+    MSG_SECTION_FLOW = 0x464c5731,
+    MSG_SECTION_DATA = 0x44415431,
+    MSG_SECTION_STRINGS = 0x53545231,
+    MSG_SECTION_FLOW_INDEX = 0x464c4931
 };
 
 char* g_message_info_entries;
@@ -38,18 +38,18 @@ void message_bank_bind(int unused, MessageBank* bank, const char* name)
     section += MESSAGE_FILE_HEADER_SIZE;
     for (section_index = 0; section_index < bank->section_count; section_index++) {
         switch (((MessageSection*)section)->tag) {
-            case MESSAGE_INFO:
+            case MSG_SECTION_INFO:
                 g_message_info = (MessageInfo*)section;
                 g_message_info_entries = section + MESSAGE_INFO_ENTRIES_OFFSET;
                 break;
-            case MESSAGE_FLOW:
+            case MSG_SECTION_FLOW:
                 break;
-            case MESSAGE_DATA:
+            case MSG_SECTION_DATA:
                 g_message_data = section + MESSAGE_DATA_PAYLOAD_OFFSET;
                 break;
-            case MESSAGE_STRINGS:
+            case MSG_SECTION_STRINGS:
                 break;
-            case MESSAGE_FLOW_INDEX:
+            case MSG_SECTION_FLOW_INDEX:
                 break;
         }
         section += ((MessageSection*)section)->size;

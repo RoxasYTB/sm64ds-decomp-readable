@@ -30,14 +30,14 @@ enum DSMgSingle3DBaseAssetId {
 #include "nitro/os/os_cache_ops.h"
 
 extern "C" {
-void* load_file(int fileId);
+void* load_file(int sound_file_id);
 void decompress_lz16(void* src, void* dst);
 void ov004_deallocate(void* p);
 void mg_reset_bg_offsets(void);
 void mg_disable_all_banks(void);
 s32 get_game_language(void);
 
-void* ov004_load_file(int fileId);
+void* ov004_load_file(int sound_file_id);
 void mg_reset_overlays(void);
 void free_gfx_slots_by_id(int id);
 extern u8 g_sub_screen_layers;

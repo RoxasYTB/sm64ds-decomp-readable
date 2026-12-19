@@ -70,7 +70,7 @@ extern void unused_decl_float_board_stood_on_callback(void* collider, void* boar
 extern void unused_decl_iwante_stood_on_callback(void* a, void* b, void* c);
 extern char* particle_alloc_from_heap(int);
 extern char* spl_manager_new(char* (*alloc)(int), int, int, int, unsigned short);
-extern int G;
+extern int wfs_state;
 extern int G1[];
 extern int get_owner_language(void);
 extern int give_health(int, int);

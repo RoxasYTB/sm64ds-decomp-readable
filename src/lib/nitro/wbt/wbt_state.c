@@ -28,13 +28,13 @@ int WBTi_TryResUserData(WBTWork* work, int aid, void* buf, int size);
 int WBTi_TryResGetBlockDone(WBTWork* work, int index, void* buf, int size);
 int WBTi_TryResSync(WBTWork* work, int aid, void* buf, int size);
 int WBTi_ParsePacket(WBTWork* work, int aid, int buf, int size);
-void WBTi_NotifyCommandResponse(WBTWork* self, int r1, int r2);
+void WBTi_NotifyCommandResponse(WBTWork* wbt_work, int wbt_result, int r2);
 void WBTi_NotifySystemCallback(WBTWork* work, int sel, int index, s16 a3);
 int WBTi_StorePacket(WBTPacketBitmap* pkt_bmp, int index, const void* dest);
 int WBTi_FindMissingPacket(WBTPacketBitmap* pkt_bmp);
 void WBTi_MarkPacketReceived(WBTPacketBitmap* pkt_bmp, int value);
 int WBTi_IsPacketReceived(WBTPacketBitmap* p, int i);
-void WBTi_InitPacketBitmap(WBTPacketBitmap* pkt, int length, unsigned int* bitmap, unsigned char* buffer);
+void WBTi_InitPacketBitmap(WBTPacketBitmap* packet, int length, unsigned int* bitmap, unsigned char* buffer);
 char* WBTi_GetPacketData(unsigned int id, int index);
 int WBTi_ChooseSendSeqNo(unsigned int key, int val);
 int WBTi_WriteResUserDataPacket(unsigned char* dest, unsigned short v, unsigned char b);
@@ -328,17 +328,17 @@ char* WBTi_GetPacketData(unsigned int id, int index)
     return 0;
 }
 
-void WBTi_InitPacketBitmap(WBTPacketBitmap* pkt, int length, unsigned int* bitmap, unsigned char* buffer)
+void WBTi_InitPacketBitmap(WBTPacketBitmap* packet, int length, unsigned int* bitmap, unsigned char* buffer)
 {
     int d = WBTi_GetPeerPacketSize();
     int r;
-    pkt->length = length;
-    pkt->next = 0;
-    pkt->current = 0;
-    pkt->recv_count = 0;
-    pkt->count = length / d + (length % d != 0);
-    pkt->bitmap = bitmap;
-    pkt->buffer = buffer;
+    packet->length = length;
+    packet->next = 0;
+    packet->current = 0;
+    packet->recv_count = 0;
+    packet->count = length / d + (length % d != 0);
+    packet->bitmap = bitmap;
+    packet->buffer = buffer;
     r = WBT_CalcPacketbitmapSize(length);
     MI_CpuClear8(bitmap, r);
 }
@@ -461,19 +461,19 @@ void WBTi_NotifySystemCallback(WBTWork* work, int sel, int index, s16 a3)
     }
 }
 
-void WBTi_NotifyCommandResponse(WBTWork* self, int r1, int r2)
+void WBTi_NotifyCommandResponse(WBTWork* wbt_work, int wbt_result, int r2)
 {
-    WBTPeerRecord* e = &self->peer[r2];
+    WBTPeerRecord* e = &wbt_work->peer[r2];
     unsigned short bit_mask = 1 << r2;
 
-    self->cmd.peer_bmp = bit_mask;
-    if (self->cmd.my_cmd_counter != e->cmd_counter)
+    wbt_work->cmd.peer_bmp = bit_mask;
+    if (wbt_work->cmd.my_cmd_counter != e->cmd_counter)
         return;
-    self->cmd.peer_cmd_counter = e->cmd_counter;
-    if ((self->cmd.target_bmp & bit_mask) != 0) {
-        self->cmd.target_bmp &= ~bit_mask;
+    wbt_work->cmd.peer_cmd_counter = e->cmd_counter;
+    if ((wbt_work->cmd.target_bmp & bit_mask) != 0) {
+        wbt_work->cmd.target_bmp &= ~bit_mask;
 
-        switch (r1) {
+        switch (wbt_result) {
             case WBT_CMD_REQ_NONE:
             case WBT_CMD_REQ_WAIT:
             case WBT_CMD_REQ_SYNC:
@@ -487,26 +487,26 @@ void WBTi_NotifyCommandResponse(WBTWork* self, int r1, int r2)
             case WBT_CMD_RES_USER_DATA:
                 break;
             case WBT_CMD_RES_SYNC:
-                self->cmd.u.sync.num_of_list = e->num_of_list;
-                self->cmd.u.sync.peer_packet_size = e->peer_packet_size;
-                self->cmd.u.sync.my_packet_size = e->my_packet_size;
+                wbt_work->cmd.u.sync.num_of_list = e->num_of_list;
+                wbt_work->cmd.u.sync.peer_packet_size = e->peer_packet_size;
+                wbt_work->cmd.u.sync.my_packet_size = e->my_packet_size;
                 break;
         }
 
-        self->cmd.event = r1;
-        if (self->cmd.callback != 0) {
-            self->cmd.callback(&self->cmd);
+        wbt_work->cmd.event = wbt_result;
+        if (wbt_work->cmd.callback != 0) {
+            wbt_work->cmd.callback(&wbt_work->cmd);
         }
     }
-    if (self->cmd.target_bmp == 0)
-        self->cmd.command = WBT_CMD_REQ_NONE;
+    if (wbt_work->cmd.target_bmp == 0)
+        wbt_work->cmd.command = WBT_CMD_REQ_NONE;
 }
 
-static inline int is_targeted(u16 bmp)
+static inline int is_targeted(u16 aid_bits)
 {
     if (WBT_GetOwnAid() == -1) {
         return 0;
-    } else if (bmp & (1 << WBT_GetOwnAid())) {
+    } else if (aid_bits & (1 << WBT_GetOwnAid())) {
         return 1;
     } else {
         return 0;

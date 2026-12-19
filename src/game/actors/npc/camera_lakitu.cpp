@@ -703,8 +703,8 @@ void daC_Jugem_c::update_shadow()
 void daC_Jugem_c::update_shadow_player()
 {
     FxVec3 cursor;
-    FxVec3 z1;
-    FxVec3 off;
+    FxVec3 zero_vec;
+    FxVec3 offset_vec;
     FxVec3 pp;
     FxVec3 t;
     daPly_c* pl;
@@ -732,12 +732,12 @@ void daC_Jugem_c::update_shadow_player()
     cursor.x = 0;
     cursor.y = 0;
     cursor.z = 0;
-    z1.x = 0;
-    z1.y = 0;
-    z1.z = 0;
-    off.x = 0;
-    off.y = 0;
-    off.z = 0;
+    zero_vec.x = 0;
+    zero_vec.y = 0;
+    zero_vec.z = 0;
+    offset_vec.x = 0;
+    offset_vec.y = 0;
+    offset_vec.z = 0;
     ps = &pl->m_pos;
     pp.x = ps->x;
     pp.y = ps->y;
@@ -750,16 +750,16 @@ void daC_Jugem_c::update_shadow_player()
     cursor.y = pp.y;
     cursor.z = pp.z;
 
-    z1.z = ::vec3_horz_dist(&pp, &cursor);
+    zero_vec.z = ::vec3_horz_dist(&pp, &cursor);
     {
         short ang = ::vec3_horz_angle(&pp, &cursor);
         matrix4_x3_from_rotation_y(&g_scratch_mtx, ang);
     }
-    MTX_MultVec43(&z1, &g_scratch_mtx, &off);
+    MTX_MultVec43(&zero_vec, &g_scratch_mtx, &offset_vec);
 
-    cursor.x = cursor.x + off.x;
+    cursor.x = cursor.x + offset_vec.x;
     cursor.y = pp.y;
-    cursor.z = cursor.z + off.z;
+    cursor.z = cursor.z + offset_vec.z;
     matrix4_x3_from_translation(&g_scratch_mtx, cursor.x >> 3, cursor.y >> 3, cursor.z >> 3);
 
     pl->get_shadow_size(&p1, &p2);

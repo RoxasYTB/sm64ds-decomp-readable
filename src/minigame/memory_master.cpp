@@ -707,7 +707,7 @@ void dScMgMemory2_c::round_reveal()
             m_cards[i].state = CARD_SELECT;
         }
     }
-    m_substate = ROUND_START;
+    m_substate = ROUND_STEP_START;
     m_state = STATE_JUDGE_PAIRS;
 }
 
@@ -728,7 +728,7 @@ void dScMgMemory2_c::round_wait_deal()
         return;
     for (j = 0; j < CARD_NUM; j++)
         m_cards[j].state = CARD_SELECT;
-    m_substate = ROUND_START;
+    m_substate = ROUND_STEP_START;
     m_state = STATE_JUDGE_PAIRS;
 }
 
@@ -752,7 +752,7 @@ void dScMgMemory2_c::round_ready_cards()
         }
     }
     if (pending == 0)
-        m_substate = ROUND_WAIT_DEAL;
+        m_substate = ROUND_STEP_WAIT_DEAL;
 }
 
 void dScMgMemory2_c::round_hide_cards()
@@ -783,7 +783,7 @@ void dScMgMemory2_c::round_hide_cards()
     }
 
     if (pending == 0) {
-        m_substate = ROUND_READY_CARDS;
+        m_substate = ROUND_STEP_READY_CARDS;
     }
 }
 
@@ -817,7 +817,7 @@ void dScMgMemory2_c::round_show_cards()
         Audio::play_bank2_2_d(NCS_SE_MGM_C_TURN_ALL2);
     if (queued != 0)
         return;
-    m_substate = ROUND_HIDE_CARDS;
+    m_substate = ROUND_STEP_HIDE_CARDS;
     m_preview_timer = m_difficulty * MEMORY2_PREVIEW_STEP_FRAMES + MEMORY2_PREVIEW_BASE_FRAMES;
 }
 
@@ -832,7 +832,7 @@ void dScMgMemory2_c::round_deal_fourth()
     m_cards[card_index].active = 1;
     m_cards_dealt++;
     if (m_cards_dealt >= s_memory2_fourth_deals_per_difficulty[m_difficulty]) {
-        m_substate = ROUND_SHOW_CARDS;
+        m_substate = ROUND_STEP_SHOW_CARDS;
     }
 }
 
@@ -847,9 +847,9 @@ void dScMgMemory2_c::round_deal_hard()
     m_cards_dealt++;
     if (m_cards_dealt >= s_memory2_hard_deals_per_mode[m_difficulty]) {
         if (m_difficulty == 1)
-            m_substate = ROUND_SHOW_CARDS;
+            m_substate = ROUND_STEP_SHOW_CARDS;
         else
-            m_substate = ROUND_DEAL_FOURTH;
+            m_substate = ROUND_STEP_DEAL_FOURTH;
     }
 }
 
@@ -863,7 +863,7 @@ void dScMgMemory2_c::round_deal_normal()
     m_cards[card_index].active = 1;
     m_cards_dealt++;
     if (m_cards_dealt >= s_memory2_normal_deals_per_difficulty[m_difficulty]) {
-        m_substate = ROUND_DEAL_HARD;
+        m_substate = ROUND_STEP_DEAL_HARD;
     }
 }
 
@@ -877,7 +877,7 @@ void dScMgMemory2_c::round_deal_easy()
     m_cards[card_index].active = 1;
     m_cards_dealt++;
     if (m_cards_dealt >= s_memory2_easy_deals_per_difficulty[m_difficulty]) {
-        m_substate = ROUND_DEAL_NORMAL;
+        m_substate = ROUND_STEP_DEAL_NORMAL;
     }
 }
 
@@ -890,7 +890,7 @@ void dScMgMemory2_c::round_start()
     else
         m_dealer.start_shuffle(MEMORY2_SHUFFLE_ROUNDS, MEMORY2_DEAL_SIGNALS_FOURTH, &m_deal_signals);
     m_dealer.m_reserved = 1;
-    m_substate = ROUND_DEAL_EASY;
+    m_substate = ROUND_STEP_DEAL_EASY;
     if (m_prompt_blink_count == 0) {
         m_prompt_enabled = 1;
         m_prompt_blink_count = 1;
@@ -1090,7 +1090,7 @@ void dScMgMemory2_c::state_setup()
     shuffle_cards();
     free_gfx_slots_by_id(MG_BANNER_NONE);
     m_dealer.play_idle();
-    m_state = STATE_PLAY;
+    m_state = STEP_PLAY_ROUND;
 }
 
 void dScMgMemory2_c::setup_difficulty()

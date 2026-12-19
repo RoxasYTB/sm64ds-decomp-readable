@@ -41,7 +41,7 @@ enum DAFishAssetId {
 #define FISH_WANDER_MIN_FRAMES 60
 
 struct DaFishState {
-    void (daFish_c::*func)();
+    void (daFish_c::*irq_handler)();
 };
 
 extern AnimationFileRef g_fish_wait_animation_file;
@@ -115,13 +115,13 @@ s32 daFish_c::behavior()
     FxVec3 shifted_pos;
     daFish_c* spawner;
     if (m_is_spawner != 0) {
-        (this->*s_fish_states[m_state].func)();
+        (this->*s_fish_states[m_state].irq_handler)();
     } else {
         spawner = (daFish_c*)dActor_c::find_with_id(m_spawner_id);
         if (spawner == 0 || spawner->is_spawner_idle() != 0) {
             mark_for_destruction();
         } else {
-            (this->*s_fish_states[m_state].func)();
+            (this->*s_fish_states[m_state].irq_handler)();
             update_pos(0);
             m_state_timer++;
         }

@@ -72,7 +72,7 @@ extern u32 PMi_LCDCount;
 extern OSMutex PMi_Mutex;
 
 void PMi_CommonCallback(PXIFifoTag tag, u32 data, BOOL err);
-u32 PMi_SendSleepStart(u16 trigger, u16 key_pattern);
+u32 PMi_SendSleepStart(u16 trigger_bits, u16 key_pattern);
 void PMi_SendPxiData(u32 data);
 
 int PMi_Lock(void)
@@ -185,7 +185,7 @@ void PMi_CommonCallback(PXIFifoTag tag, u32 data, BOOL err)
     PMi_CallCallbackAndUnlock(pxi_result);
 }
 
-u32 PMi_SendSleepStart(u16 trigger, u16 key_intr_data)
+u32 PMi_SendSleepStart(u16 trigger_bits, u16 key_intr_data)
 {
     u32 pxi_send_data;
     volatile int* cursor;
@@ -207,7 +207,7 @@ u32 PMi_SendSleepStart(u16 trigger, u16 key_intr_data)
 
     PMi_SetLCDPower(PM_LCD_POWER_OFF, PM_LED_BLINK_LOW, FALSE, FALSE);
 
-    pxi_send_data = PMi_MakeData1(SPI_PXI_START_BIT, 0, SPI_PXI_COMMAND_PM_SLEEP_START, trigger);
+    pxi_send_data = PMi_MakeData1(SPI_PXI_START_BIT, 0, SPI_PXI_COMMAND_PM_SLEEP_START, trigger_bits);
     PMi_SendPxiData(pxi_send_data);
 
     pxi_send_data = PMi_MakeData2(SPI_PXI_END_BIT, 1, key_intr_data);
@@ -386,7 +386,7 @@ void PMi_SendPxiData(u32 data)
     }
 }
 
-void PM_GoSleepMode(PMWakeUpTrigger trigger, PMLogic logic, u16 key_pattern)
+void PM_GoSleepMode(PMWakeUpTrigger trigger_bits, PMLogic logic, u16 key_pattern)
 {
     BOOL prep_irq;
     OSIntrMode prep_intr_mode;
@@ -400,26 +400,26 @@ void PM_GoSleepMode(PMWakeUpTrigger trigger, PMLogic logic, u16 key_pattern)
     OS_RestoreInterrupts(prep_intr_mode);
     OS_EnableIrq();
 
-    if (trigger & PM_TRIGGER_CARD) {
+    if (trigger_bits & PM_TRIGGER_CARD) {
         if (MB_IsMultiBootChild()) {
-            trigger &= ~PM_TRIGGER_CARD;
+            trigger_bits &= ~PM_TRIGGER_CARD;
         }
     }
 
-    if (trigger & PM_TRIGGER_CARTRIDGE) {
+    if (trigger_bits & PM_TRIGGER_CARTRIDGE) {
         if (!CTRDG_IsExisting()) {
-            trigger &= ~PM_TRIGGER_CARTRIDGE;
+            trigger_bits &= ~PM_TRIGGER_CARTRIDGE;
         }
     }
 
-    while (PMi_SendSleepStart(trigger, logic | key_pattern) != PM_SUCCESS) {
+    while (PMi_SendSleepStart(trigger_bits, logic | key_pattern) != PM_SUCCESS) {
     }
 
     OS_Halt();
 
     OS_SpinWait(PM_SPIN_100MS);
 
-    if (trigger & PM_TRIGGER_CARD) {
+    if (trigger_bits & PM_TRIGGER_CARD) {
         if (REG_IF & OS_IE_CARD_IREQ) {
             power_off_flag = TRUE;
         }
@@ -439,7 +439,7 @@ void PM_GoSleepMode(PMWakeUpTrigger trigger, PMLogic logic, u16 key_pattern)
     }
 }
 
-int PMi_SetLCDPower(PMLCDPower sw, PMLEDStatus led, int skip, int is_sync)
+int PMi_SetLCDPower(PMLCDPower sw, PMLEDStatus led_status, int skip, int is_sync)
 {
     switch (sw) {
         case PM_LCD_POWER_ON:
@@ -447,11 +447,11 @@ int PMi_SetLCDPower(PMLCDPower sw, PMLEDStatus led, int skip, int is_sync)
                 return FALSE;
             }
 
-            if (led != PM_LED_NONE) {
+            if (led_status != PM_LED_NONE) {
                 if (is_sync) {
-                    PMi_SetLED(led);
+                    PMi_SetLED(led_status);
                 } else {
-                    PMi_SetLEDAsync(led, NULL, NULL);
+                    PMi_SetLEDAsync(led_status, NULL, NULL);
                 }
             }
 
@@ -462,11 +462,11 @@ int PMi_SetLCDPower(PMLCDPower sw, PMLEDStatus led, int skip, int is_sync)
 
             PMi_LCDCount = OS_GetVBlankCount();
 
-            if (led != PM_LED_NONE) {
+            if (led_status != PM_LED_NONE) {
                 if (is_sync) {
-                    PMi_SetLED(led);
+                    PMi_SetLED(led_status);
                 } else {
-                    PMi_SetLEDAsync(led, NULL, NULL);
+                    PMi_SetLEDAsync(led_status, NULL, NULL);
                 }
             }
             break;

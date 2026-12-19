@@ -13,7 +13,7 @@ struct CupShuffleFx {
     void move(int dx, int dy);
     void draw_self();
     void refresh_frame();
-    void init(int kind, int x, int y, s8 cup);
+    void init(int kind, int x, int y, s8 cup_no);
 
     s32 x;
     s32 y;
@@ -25,7 +25,7 @@ struct CupShuffleFx {
     u8 delay;
     u8 active;
     u8 kind;
-    s8 cup;
+    s8 cup_no;
 };
 
 typedef char CupFxSizeMustBe0x18[sizeof(CupShuffleFx) == 0x18 ? 1 : -1];
@@ -48,9 +48,9 @@ struct dScMgCup_c : dScMgSingle3DBase_c {
     s32 behavior();
     s32 render();
 
-    void play_anim_sound(int anim, int frame, int cup);
+    void play_anim_sound(int anim, int frame, int cup_no);
     void draw_oam_list(OamEntry* list, int x, int y, int scale, int content);
-    void update_anim(int cup);
+    void update_anim(int cup_no);
     void setup_swap();
 
     MinigamePresenter m_model;

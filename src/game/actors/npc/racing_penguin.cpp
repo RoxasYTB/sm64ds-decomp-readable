@@ -76,7 +76,7 @@ extern unsigned char g_msg_choice_result;
 }
 extern unsigned char count_stars(void);
 
-enum PgRcerAssetId {
+enum RacingPenguinAsset {
     ASSET_PENGUIN_BMD = 0x03fb,
     ASSET_PENGUIN_ANGRY_BTP = 0x03fd,
     ASSET_PENGUIN_DIVE_BCA = 0x0400,

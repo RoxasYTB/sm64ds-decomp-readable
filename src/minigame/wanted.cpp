@@ -776,7 +776,7 @@ void dScMgLuigi_c::reset_curtains()
 void dScMgLuigi_c::draw_timer()
 {
     int language;
-    if (m_state < STATE_PLAY)
+    if (m_state < STEP_PLAY_ROUND)
         return;
     language = get_game_language();
     draw_oam_sprite(s_luigi_text_sprites_by_language[language][3], LUIGI_CAPTION_X, LUIGI_CAPTION_Y, 0);
@@ -1226,14 +1226,14 @@ void dScMgLuigi_c::check_touch()
 
     for (picture_index = 0; picture_index < PICTURE_NUM; picture_index++) {
         if (m_active[picture_index] == 1) {
-            if (m_kind[picture_index] != PICTURE_FLASH) {
+            if (m_kind[picture_index] != PIC_FLASH) {
                 int dx2 = g_touch_info[player_slot].x - (m_pos_x[picture_index] >> 12);
                 int dy2 = g_touch_info[player_slot].y - (m_pos_y[picture_index] >> 12);
                 if (dx2 <= LUIGI_HIT_RADIUS && dx2 >= -LUIGI_HIT_RADIUS && dy2 <= LUIGI_HIT_RADIUS
                     && dy2 >= -LUIGI_HIT_RADIUS) {
                     add_penalty(picture_index);
                     m_found = 0;
-                    m_kind[picture_index] = PICTURE_FLASH;
+                    m_kind[picture_index] = PIC_FLASH;
                     m_blink[picture_index] = LUIGI_BLINK_FRAMES;
                     if (m_time != 0) {
                         int target_index = m_target;
@@ -1277,7 +1277,7 @@ void dScMgLuigi_c::place_board_layout()
                 m_pos_x[picture_index] = (LUIGI_GRID2_X0 + column * 0x20) << 12;
                 m_pos_y[picture_index] = (LUIGI_GRID2_Y0 + i * 0x20) << 12;
                 m_active[picture_index] = 1;
-                m_kind[picture_index] = PICTURE_RESTART;
+                m_kind[picture_index] = PIC_RESTART;
                 m_character[picture_index] = (first_character + picture_index) & LUIGI_CHARACTER_MASK;
                 if (m_wanted == m_character[picture_index])
                     m_target = picture_index + 1;
@@ -1297,7 +1297,7 @@ void dScMgLuigi_c::place_board_layout()
                 m_pos_x[picture_index] = (LUIGI_GRID4_X0 + column * 0x20) << 12;
                 m_pos_y[picture_index] = (LUIGI_GRID4_Y0 + i * 0x20) << 12;
                 m_active[picture_index] = 1;
-                m_kind[picture_index] = PICTURE_RESTART;
+                m_kind[picture_index] = PIC_RESTART;
                 randomValue = random_int_internal(&g_minigame_rng.value);
                 m_character[picture_index]
                         = ((randomValue >> 16) & LUIGI_RAND_MASK) * LUIGI_NUM_CHARACTERS >> 15;
@@ -1326,7 +1326,7 @@ void dScMgLuigi_c::place_board_layout()
                 m_pos_x[picture_index] = (LUIGI_GRID_X0 + column * 0x20) << 12;
                 m_pos_y[picture_index] = (LUIGI_GRID_X0 + i * 0x20) << 12;
                 m_active[picture_index] = 1;
-                m_kind[picture_index] = PICTURE_RESTART;
+                m_kind[picture_index] = PIC_RESTART;
                 randomValue = random_int_internal(&g_minigame_rng.value);
                 m_character[picture_index]
                         = ((randomValue >> 16) & LUIGI_RAND_MASK) * LUIGI_NUM_CHARACTERS >> 15;
@@ -1353,7 +1353,7 @@ void dScMgLuigi_c::place_board_layout()
             m_pos_x[picture_index] = (LUIGI_GRID_X0 + i * 0x20) << 12;
             m_pos_y[picture_index] = -(LUIGI_FALL_START_Y << 12);
             m_active[picture_index] = 1;
-            m_kind[picture_index] = PICTURE_RESTART;
+            m_kind[picture_index] = PIC_RESTART;
             randomValue = random_int_internal(&g_minigame_rng.value);
             m_character[picture_index]
                     = ((randomValue >> 16) & LUIGI_RAND_MASK) * (LUIGI_NUM_CHARACTERS - 1) >> 15;
@@ -1427,7 +1427,7 @@ void dScMgLuigi_c::place_next_picture()
             m_pos_x[0] = (col * LUIGI_FIELD_CELL + (jitter_x + LUIGI_FIELD_X0)) << 12;
             m_pos_y[0] = (row * LUIGI_FIELD_CELL + (jitter_y + LUIGI_FIELD_Y0)) << 12;
             m_active[0] = 1;
-            m_kind[0] = PICTURE_RESTART;
+            m_kind[0] = PIC_RESTART;
             m_character[0] = m_wanted;
             m_grid[col][row] = 1;
             m_target++;
@@ -1437,7 +1437,7 @@ void dScMgLuigi_c::place_next_picture()
             m_pos_x[target_index] = (col * LUIGI_FIELD_CELL + LUIGI_FIELD_X0) << 12;
             m_pos_y[target_index] = (row * LUIGI_FIELD_CELL + LUIGI_FIELD_Y0) << 12;
             m_active[target_index] = 1;
-            m_kind[target_index] = PICTURE_RESTART;
+            m_kind[target_index] = PIC_RESTART;
             m_character[target_index] = m_wanted;
             m_grid[col][row] = 1;
         }
@@ -1473,7 +1473,7 @@ void dScMgLuigi_c::place_next_picture()
     }
 
     m_active[picture_index] = 1;
-    m_kind[picture_index] = PICTURE_RESTART;
+    m_kind[picture_index] = PIC_RESTART;
     m_target++;
 
     const u8* target_first = &s_luigi_board_flags[board_index];
@@ -1572,7 +1572,7 @@ void dScMgLuigi_c::reset_board()
         m_pos_y[picture_index] = 0;
         m_vel_x[picture_index] = 0;
         m_vel_y[picture_index] = 0;
-        m_kind[picture_index] = PICTURE_RESTART;
+        m_kind[picture_index] = PIC_RESTART;
         m_active[picture_index] = 0;
         m_character[picture_index] = 0;
         m_blink[picture_index] = 0;
@@ -1632,7 +1632,7 @@ void dScMgLuigi_c::state_catch()
     for (picture_index = 0; picture_index < PICTURE_NUM; picture_index++) {
         if (m_active[picture_index] != 0) {
             int picture_state = m_kind[picture_index];
-            if (picture_state == PICTURE_FLASH) {
+            if (picture_state == PIC_FLASH) {
                 flashing_count++;
                 (this->*s_luigi_slot_handlers[picture_state])(picture_index);
             }
@@ -1688,7 +1688,7 @@ void dScMgLuigi_c::state_place()
         return;
     if (m_filled == 0)
         return;
-    m_state = STATE_PLAY;
+    m_state = STEP_PLAY_ROUND;
     m_board_pending = 0;
     m_unused_timer = 0xa;
     m_unused_count = 0;

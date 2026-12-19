@@ -351,17 +351,17 @@ void dScEntry_c::tally_round_winners()
     int maximum;
     u8 b;
     int t;
-    u8* pb;
+    u8* byte_b;
     int i;
     int num_items;
-    u8* pc;
+    u8* byte_c;
 
     i = 0;
-    pc = g_vs_round_winners;
+    byte_c = g_vs_round_winners;
     do {
         i = i + 1;
-        *pc = 0;
-        pc = pc + 1;
+        *byte_c = 0;
+        byte_c = byte_c + 1;
     } while (i < ENTRY_MAX_PLAYERS);
 
     if (g_num_stage_stars[0] != 0 || g_num_stage_stars[1] != 0 || g_num_stage_stars[2] != 0
@@ -369,99 +369,99 @@ void dScEntry_c::tally_round_winners()
         || g_num_coins[3] != 0) {
         maximum = 0;
         i = maximum;
-        pc = (u8*)g_num_stage_stars;
+        byte_c = (u8*)g_num_stage_stars;
         do {
-            t = (s8)*pc;
+            t = (s8)*byte_c;
             i = i + 1;
-            pc = pc + 1;
+            byte_c = byte_c + 1;
             if (maximum < t) {
                 maximum = t & 0xff;
             }
         } while (i < ENTRY_MAX_PLAYERS);
 
         num_items = 0;
-        pb = (u8*)g_num_stage_stars;
-        pc = g_vs_round_winners;
+        byte_b = (u8*)g_num_stage_stars;
+        byte_c = g_vs_round_winners;
         i = num_items;
         do {
-            t = (s8)*pb;
+            t = (s8)*byte_b;
             i = i + 1;
-            pb = pb + 1;
+            byte_b = byte_b + 1;
             if (t >= maximum) {
-                *pc = 1;
+                *byte_c = 1;
                 num_items = num_items + 1;
             } else {
-                *pc = 0;
+                *byte_c = 0;
             }
-            pc = pc + 1;
+            byte_c = byte_c + 1;
         } while (i < ENTRY_MAX_PLAYERS);
 
         if (num_items >= ENTRY_MIN_PLAYERS) {
             {
                 int w;
                 w = 0;
-                pc = g_vs_round_winners;
+                byte_c = g_vs_round_winners;
                 i = w;
                 do {
-                    if (*pc != 0 && w < g_num_coins[i]) {
+                    if (*byte_c != 0 && w < g_num_coins[i]) {
                         w = g_num_coins[i] & 0xff;
                     }
                     i = i + 1;
-                    pc = pc + 1;
+                    byte_c = byte_c + 1;
                 } while (i < ENTRY_MAX_PLAYERS);
 
-                pc = g_vs_round_winners;
+                byte_c = g_vs_round_winners;
                 i = 0;
                 do {
-                    if (*pc != 0 && g_num_coins[i] < w) {
-                        *pc = 0;
+                    if (*byte_c != 0 && g_num_coins[i] < w) {
+                        *byte_c = 0;
                     }
                     i = i + 1;
-                    pc = pc + 1;
+                    byte_c = byte_c + 1;
                 } while (i < ENTRY_MAX_PLAYERS);
             }
         }
 
-        pc = g_vs_round_winners;
-        pb = g_vs_round_wins;
+        byte_c = g_vs_round_winners;
+        byte_b = g_vs_round_wins;
         i = 0;
         do {
-            if (*pc != 0 && *pb < ENTRY_MAX_ROUND_WINS) {
-                *pb = *pb + 1;
+            if (*byte_c != 0 && *byte_b < ENTRY_MAX_ROUND_WINS) {
+                *byte_b = *byte_b + 1;
             }
             i = i + 1;
-            pc = pc + 1;
-            pb = pb + 1;
+            byte_c = byte_c + 1;
+            byte_b = byte_b + 1;
         } while (i < ENTRY_MAX_PLAYERS);
     }
 
     b = g_vs_round_wins[0];
-    pc = &g_session_slot_present[1];
-    pb = &g_vs_round_wins[1];
+    byte_c = &g_session_slot_present[1];
+    byte_b = &g_vs_round_wins[1];
     i = 1;
     do {
-        if (*pc != 0) {
-            if (*pb > b) {
-                b = *pb;
+        if (*byte_c != 0) {
+            if (*byte_b > b) {
+                b = *byte_b;
             }
         }
         i = i + 1;
-        pc = pc + 1;
-        pb = pb + 1;
+        byte_c = byte_c + 1;
+        byte_b = byte_b + 1;
     } while (i < ENTRY_MAX_PLAYERS);
 
-    pc = g_session_slot_present;
-    pb = g_vs_round_wins;
+    byte_c = g_session_slot_present;
+    byte_b = g_vs_round_wins;
     i = 0;
     do {
-        if (*pc != 0 && *pb >= b && b != 0) {
+        if (*byte_c != 0 && *byte_b >= b && b != 0) {
             m_result_leader_flags[i] = 1;
         } else {
             m_result_leader_flags[i] = 0;
         }
         i = i + 1;
-        pc = pc + 1;
-        pb = pb + 1;
+        byte_c = byte_c + 1;
+        byte_b = byte_b + 1;
     } while (i < ENTRY_MAX_PLAYERS);
 }
 

@@ -724,8 +724,8 @@ s32 dScMgCard_c::render()
     {
         int k;
         for (k = CARD_HAND_SIZE - 1; k >= 0; k--) {
-            unsigned char face = m_array1[k].m_value;
-            if ((this->m_player_hand_face != face && this->m_player_hand_face2 != face)
+            unsigned char face_test = m_array1[k].m_value;
+            if ((this->m_player_hand_face != face_test && this->m_player_hand_face2 != face_test)
                 || (this->m_frame_counter & CARD_BLINK_BIT))
                 m_array1[k].render();
         }
@@ -734,8 +734,8 @@ s32 dScMgCard_c::render()
     {
         int k;
         for (k = CARD_HAND_SIZE - 1; k >= 0; k--) {
-            unsigned char face = m_array2[k].m_value;
-            if ((this->m_dealer_hand_face != face && this->m_dealer_hand_face2 != face)
+            unsigned char face_test = m_array2[k].m_value;
+            if ((this->m_dealer_hand_face != face_test && this->m_dealer_hand_face2 != face_test)
                 || (this->m_frame_counter & CARD_BLINK_BIT))
                 m_array2[k].render();
         }
@@ -1065,9 +1065,9 @@ int dScMgCard_c::arrange_hand(dMgCardObj_c* hand)
                         break;
                     }
                     if (next_face == c) {
-                        s32 face = next_face;
+                        s32 face_test = next_face;
                         next_face = best_face;
-                        best_face = face;
+                        best_face = face_test;
                         break;
                     }
                     p++;

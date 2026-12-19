@@ -7,9 +7,9 @@
 
 typedef struct {
     unsigned char bank : 1;
-    unsigned char real : 1;
-    unsigned char unlinked : 1;
-    unsigned char skipped : 1;
+    unsigned char is_real : 1;
+    unsigned char is_unlinked : 1;
+    unsigned char was_skipped : 1;
     unsigned char : 4;
 } cap_icon_flags;
 
@@ -21,7 +21,7 @@ extern void cap_icon_mgr_clear_dispatched(int character);
 
 void dCapIcon_c::unlink()
 {
-    if (((cap_icon_flags*)&m_flags)->unlinked)
+    if (((cap_icon_flags*)&m_flags)->is_unlinked)
         return;
 
     if (m_slot != -1) {

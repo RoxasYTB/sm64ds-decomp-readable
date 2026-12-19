@@ -194,25 +194,25 @@ struct B72 {
 
 typedef dScMgHanachan_c::WigglerCard WigglerCard;
 
-struct SelfV {
-    virtual void v00();
-    virtual void v01();
-    virtual void v02();
-    virtual void v03();
-    virtual void v04();
-    virtual void v05();
-    virtual void v06();
-    virtual void v07();
-    virtual void v08();
-    virtual void v09();
-    virtual void v10();
-    virtual void v11();
-    virtual void v12();
-    virtual void v13();
-    virtual void v14();
-    virtual void v15();
-    virtual void v16();
-    virtual void v17();
+struct VtableView {
+    virtual void slot_00();
+    virtual void slot_01();
+    virtual void slot_02();
+    virtual void slot_03();
+    virtual void slot_04();
+    virtual void slot_05();
+    virtual void slot_06();
+    virtual void slot_07();
+    virtual void slot_08();
+    virtual void slot_09();
+    virtual void slot_10();
+    virtual void slot_11();
+    virtual void slot_12();
+    virtual void slot_13();
+    virtual void slot_14();
+    virtual void slot_15();
+    virtual void slot_16();
+    virtual void slot_17();
     virtual void v18(s32 a);
     char pad[0xa4];
     int m_credits;
@@ -713,7 +713,7 @@ void dScMgHanachan_c::WigglerCard::draw_field()
 void dScMgHanachan_c::WigglerCard::refresh_frame()
 {
     (this->*sub)();
-    if (face != WIGGLER_FACE_TOUCHED)
+    if (face_test != WIGGLER_FACE_TOUCHED)
         return;
     pop_count += 1;
     {
@@ -739,16 +739,16 @@ void dScMgHanachan_c::WigglerCard::state_hold()
         flash = WIGGLER_HOLD_FLASH;
         speed_target = FX32_CONST(1.0);
         bob_rate = WIGGLER_BOB_RATE_RUN;
-        face = WIGGLER_FACE_HURT;
+        face_test = WIGGLER_FACE_HURT;
     } else {
         (this->*sub)();
         if (hold == WIGGLER_HOLD_NOTICE) {
-            if (face != WIGGLER_FACE_RUSH)
-                face = WIGGLER_FACE_NOTICE;
+            if (face_test != WIGGLER_FACE_RUSH)
+                face_test = WIGGLER_FACE_NOTICE;
         }
     }
 
-    if (face != WIGGLER_FACE_HURT)
+    if (face_test != WIGGLER_FACE_HURT)
         return;
 
     pop_count += 1;
@@ -780,7 +780,7 @@ void dScMgHanachan_c::WigglerCard::state_move_a()
             bloom = 1;
             flower = WIGGLER_BLOOM_START;
             busy = 0;
-            face = WIGGLER_FACE_IDLE;
+            face_test = WIGGLER_FACE_IDLE;
         }
         return;
     }
@@ -795,9 +795,9 @@ void dScMgHanachan_c::WigglerCard::state_move_a()
     {
         short cnt = timer;
         if ((cnt & WIGGLER_BLINK_BIT) == 0 || cnt < WIGGLER_BLINK_AFTER)
-            face = WIGGLER_FACE_BLINK;
+            face_test = WIGGLER_FACE_BLINK;
         else
-            face = WIGGLER_FACE_IDLE;
+            face_test = WIGGLER_FACE_IDLE;
     }
 }
 
@@ -811,7 +811,7 @@ void dScMgHanachan_c::WigglerCard::state_wait()
         busy = 1;
         speed_target = FX32_CONST(1.0);
         bob_rate = WIGGLER_BOB_RATE_RUN;
-        face = WIGGLER_FACE_RUSH;
+        face_test = WIGGLER_FACE_RUSH;
         flash = WIGGLER_RUN_FLASH;
         {
             state = sub;
@@ -823,7 +823,7 @@ void dScMgHanachan_c::WigglerCard::state_wait()
         return;
     if (decoy == 0)
         Audio::play_bank2_2_d(NCS_SE_MGS_HGEKIDO);
-    face = WIGGLER_FACE_NOTICE;
+    face_test = WIGGLER_FACE_NOTICE;
 }
 
 void dScMgHanachan_c::WigglerCard::state_move_b()
@@ -840,13 +840,13 @@ void dScMgHanachan_c::WigglerCard::state_move_b()
             bloom = 1;
             flower = WIGGLER_BLOOM_START;
             busy = 0;
-            face = WIGGLER_FACE_IDLE;
+            face_test = WIGGLER_FACE_IDLE;
         } else {
             bloom = 0;
             busy = 0;
             speed_target = FX32_CONST(0.625);
             bob_rate = WIGGLER_BOB_RATE_CRUISE;
-            face = WIGGLER_FACE_CRUISE;
+            face_test = WIGGLER_FACE_CRUISE;
             voice = 0;
             voice_id = NCS_SE_MGS_HWALK;
         }
@@ -863,9 +863,9 @@ void dScMgHanachan_c::WigglerCard::state_move_b()
     seg[0].y = vb.y;
     cnt = timer;
     if ((cnt & WIGGLER_BLINK_BIT) == 0 || cnt < WIGGLER_BLINK_AFTER)
-        face = WIGGLER_FACE_BLINK;
+        face_test = WIGGLER_FACE_BLINK;
     else
-        face = WIGGLER_FACE_IDLE;
+        face_test = WIGGLER_FACE_IDLE;
 }
 
 void dScMgHanachan_c::WigglerCard::update_sway()
@@ -969,7 +969,7 @@ void dScMgHanachan_c::WigglerCard::on_touched()
             Audio::play_bank2_2_d(NCS_SE_MGS_HAJIKE);
         state = &WigglerCard::state_move_a;
     } else {
-        face = WIGGLER_FACE_TOUCHED;
+        face_test = WIGGLER_FACE_TOUCHED;
         pop_count = 0;
         sub = saved;
         state = &WigglerCard::refresh_frame;
@@ -983,7 +983,7 @@ void dScMgHanachan_c::WigglerCard::set_cruise_speed()
     flash = 0;
     busy = 0;
     bloom = 0;
-    face = WIGGLER_FACE_CRUISE;
+    face_test = WIGGLER_FACE_CRUISE;
 }
 
 void dScMgHanachan_c::WigglerCard::retarget(int v)
@@ -1019,7 +1019,7 @@ int dScMgHanachan_c::WigglerCard::get_frame(int)
         if (flash > WIGGLER_FLASH_FAST) {
             frame = 1;
         } else if (flash > WIGGLER_FLASH_SLOW) {
-            face = WIGGLER_FACE_NOTICE;
+            face_test = WIGGLER_FACE_NOTICE;
             frame = 5;
         } else if (flash > 0) {
             frame = 4;
@@ -1041,7 +1041,7 @@ int dScMgHanachan_c::WigglerCard::get_flag(int n)
 {
     switch (n) {
         case 0:
-            return face;
+            return face_test;
         case 1:
             return ((struct B72*)&color)->unk_0 + WIGGLER_COLOR_SPRITE_BASE;
         case 2:
@@ -1541,7 +1541,7 @@ void dScMgHanachan_c::WigglerCard::start_path_c(int wiggler_index)
 
     bloom = 1;
     flower = WIGGLER_BLOOM_START;
-    face = WIGGLER_FACE_IDLE;
+    face_test = WIGGLER_FACE_IDLE;
     bob_rate = WIGGLER_BOB_RATE_SLOW;
     speed = 0;
     speed_target = 0;
@@ -1606,7 +1606,7 @@ void dScMgHanachan_c::WigglerCard::spawn(int slot, int round_no)
     bob_rate = WIGGLER_BOB_RATE_CRUISE;
     busy = 0;
     bloom = 0;
-    face = WIGGLER_FACE_CRUISE;
+    face_test = WIGGLER_FACE_CRUISE;
     round = round_no;
     alive = 1;
 

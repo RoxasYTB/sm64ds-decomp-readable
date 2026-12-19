@@ -11,7 +11,7 @@ extern "C" {
 
 #define CARD_ROM_PAGE_SIZE 0x200
 
-#define MROMOP_G_READ_PAGE 0xB7000000
+#define MROM_OP_READ_PAGE 0xB7000000
 
 typedef struct CARDRomRegion {
     u32 offset;
