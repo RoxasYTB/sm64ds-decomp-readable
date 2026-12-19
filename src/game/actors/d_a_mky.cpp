@@ -28,6 +28,16 @@
 #include "sound_data.h"
 #include "player_talk_ids.h"
 
+#define MKY_MSG_EATEN_CAP_SPAWNED 0xc2 /* eaten-step message once mHasSpawnedCap is set */
+#define MKY_MSG_EATEN_NO_CAP 0xc3    /* eaten-step message while mHasSpawnedCap is clear */
+#define MKY_MSG_GRAB_CAP_SPAWNED 0xbe      /* grab-step message once mHasSpawnedCap is set */
+#define MKY_MSG_GRAB_NO_CAP 0xbf     /* grab-step message while mHasSpawnedCap is clear */
+#define MKY_TURN_STEP_FAST 0xa28     /* ApproachLinear step per frame when fleeing or chasing */
+#define MKY_TURN_STEP_SLOW 0x514     /* half of that: turn toward the player */
+#define MKY_PATH_ID_MASK 0xff        /* param1 low byte: path id */
+#define MKY_CAGE_PUSH_STEP 0x400     /* mCagePushProgress gained per frame while he pushes the cage */
+#define MKY_CAGE_PUSH_END 0x17ffd    /* mCagePushProgress at which the push is over */
+
 /* Loop bounds: the number of entries each loop walks, named after the array it indexes. */
 #define MKY_NUM_MONKEY_ANIM_FILES 10
 
@@ -461,7 +471,7 @@ void daMky_c::UpdateModelAndCap() {
  * over to state 0 once mActionTimer runs out. */
 int daMky_c::St_Flee_Main() {
     short ang = this->HorzAngleToCPlayer() + DEG(180);
-    ApproachLinear(this->mAngle.y, ang, 0xa28);
+    ApproachLinear(this->mAngle.y, ang, MKY_TURN_STEP_FAST);
     this->mPrevAngle.y = this->mAngle.y;
     if (DecIfAbove0_Byte(&this->mActionTimer) == 0)
         ChangeState(STATE_FOLLOW);
@@ -609,8 +619,8 @@ int daMky_c::St_PushCage_Main() {
         }
         /* fallthrough */
     case PUSH_STEP_PUSH: {
-        this->mCagePushProgress += 0x400;
-        if (this->mCagePushProgress > 0x17ffd) {
+        this->mCagePushProgress += MKY_CAGE_PUSH_STEP;
+        if (this->mCagePushProgress > MKY_CAGE_PUSH_END) {
             {
                 this->mSubState++;
             }
@@ -648,7 +658,7 @@ int daMky_c::St_PushCage_Main() {
 int daMky_c::EnterState8() {
     this->mAnmModel.SetAnim((BCA_File *)gMonkeyRunAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     this->mAnmModel.speed = FX32_ONE;
-    this->mPathPtr.FromID(this->param1 & 0xff);
+    this->mPathPtr.FromID(this->param1 & MKY_PATH_ID_MASK);
     mPathNode = 1;
     mSubState = PUSH_STEP_FOLLOW_PATH;
     this->mHorzSpeed = FX32_CONST(6);
@@ -845,7 +855,7 @@ int daMky_c::St_ThiefEaten_Main() {
         break;
     }
     case THIEF_EATEN_STEP_MESSAGE: {
-        s16 msg = (this->mHasSpawnedCap != 0) ? 0xc2 : 0xc3;
+        s16 msg = (this->mHasSpawnedCap != 0) ? MKY_MSG_EATEN_CAP_SPAWNED : MKY_MSG_EATEN_NO_CAP;
         if (this->mPlayer->ShowMessage(*this, msg, 0, 0, 0) != 0) {
             PlayBank3SoundAt(NCS_SE_SCT_UKY_VOICE0, &this->mCamSpacePos);
             this->mSubState++;
@@ -1046,7 +1056,7 @@ int daMky_c::St_ThiefGrabbed_Main() {
         Vector3 msgPos;
         {
             u8 fl = this->mHasSpawnedCap;
-            msg = fl ? 0xbe : 0xbf;
+            msg = fl ? MKY_MSG_GRAB_CAP_SPAWNED : MKY_MSG_GRAB_NO_CAP;
             dCamera_c *camBase = gCamera;
             Vector3 *src = &camBase->pos;
             camPos.x = src->x;
@@ -1255,7 +1265,7 @@ int daMky_c::St_KeepAway_Main() {
         break;
     }
 
-    ApproachLinear(this->mAngle.y, angle, 0xa28);
+    ApproachLinear(this->mAngle.y, angle, MKY_TURN_STEP_FAST);
     this->mPrevAngle.y = this->mAngle.y;
     if (this->mHorzSpeed != 0)
         this->mAnmModel.SetAnim((BCA_File *)gMonkeyRunAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
@@ -1307,7 +1317,7 @@ int daMky_c::St_Follow_Main() {
         this->mHorzSpeed = 0;
         CycleIdleAnimation();
     }
-    ApproachLinear(this->mAngle.y, this->HorzAngleToCPlayer(), 0x514);
+    ApproachLinear(this->mAngle.y, this->HorzAngleToCPlayer(), MKY_TURN_STEP_SLOW);
     this->mPrevAngle.y = this->mAngle.y;
     this->mAnmModel.speed = FX32_ONE;
     this->mAnmModel.Advance();

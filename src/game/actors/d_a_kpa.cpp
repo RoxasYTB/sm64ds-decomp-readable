@@ -97,6 +97,12 @@ enum daKpa_c_AssetId {
 #include "sound_data.h"
 #include "player_talk_ids.h"
 
+#define KPA_TURN_FROM_EDGE_FRAMES 0x3e /* TurnOnTimer length of ActTurnFromEdge */
+#define KPA_PTCL_DEFEAT_TWIRL 0x99     /* particle spawned while the defeated Bowser twirls up */
+#define KPA_TWIRL_FADE_STEP 2          /* mOpacity lost per frame while it twirls up */
+#define KPA_ENDING_FADE_STEP 4         /* mOpacity lost per frame in the final ending */
+#define KPA_BOUNCE_PERCENT 60          /* share of its fall speed Bowser keeps when it bounces on landing */
+
 #define KPA_HURT_DAMAGE 2  /* second argument of daPly_c::Hurt for this actor's attacks */
 
 /* Timer lengths and thresholds, named after the function and the timer member they belong to. */
@@ -1157,7 +1163,7 @@ void daKpa_c::BitdwActions() {
         this->mPickToggle = 0;
         if (this->mSkipIdleRoll == 0) {
             unsigned int v = (unsigned int)RandomIntInternal(&gActorRng.value) >> 0x10;
-            if (v % 10 == 0)
+            if (v % KPA_CHANCE_DIVISOR == 0)
                 this->mState = BOWSER_STATE_PLAY_ANIM_0F;
             else
                 this->mState = BOWSER_STATE_TURN_TO_TARGET;
@@ -1200,7 +1206,7 @@ void daKpa_c::BitfsActions() {
                 this->mState = BOWSER_STATE_CHARGE;
                 if (this->mDistToCenter > FX32_CONST(500) && this->mDistToCenter < FX32_CONST(1500)) {
                     m = ((unsigned int)RandomIntInternal(&gActorRng.value) >> 0x10) % KPA_CHANCE_DIVISOR;
-                    if (m < 5)
+                    if (m < 5) /* 5 in 10: jump */
                         this->mState = BOWSER_STATE_JUMP;
                 }
             }
@@ -1226,16 +1232,16 @@ void daKpa_c::BitsActionList() {
     dActor_c *a = this;
     if (this->mCondFlags & BOWSER_COND_FACING_TARGET) {
         if (a->DistToCPlayer() < FX32_CONST(1000)) {
-            if (((unsigned)RandomIntInternal(&gActorRng.value) >> 0x10) % KPA_CHANCE_DIVISOR < 4) {
+            if (((unsigned)RandomIntInternal(&gActorRng.value) >> 0x10) % KPA_CHANCE_DIVISOR < 4) { /* 4 in 10: fireballs */
                 this->mState = BOWSER_STATE_FIREBALLS;
-            } else if (((unsigned)RandomIntInternal(&gActorRng.value) >> 0x10) % KPA_CHANCE_DIVISOR < 8) {
+            } else if (((unsigned)RandomIntInternal(&gActorRng.value) >> 0x10) % KPA_CHANCE_DIVISOR < 8) { /* next 4 in 10: fire breath */
                 this->mState = BOWSER_STATE_FIRE_BREATH;
             } else {
                 this->mState = BOWSER_STATE_ANIM_CHAIN;
             }
             this->mFireTimer = 0;
             this->mAnimSpeed = FX32_CONST(1.0);
-        } else if (((unsigned)RandomIntInternal(&gActorRng.value) >> 0x10) % KPA_CHANCE_DIVISOR < 5) {
+        } else if (((unsigned)RandomIntInternal(&gActorRng.value) >> 0x10) % KPA_CHANCE_DIVISOR < 5) { /* 5 in 10: jump, otherwise charge */
             this->mState = BOWSER_STATE_JUMP;
         } else {
             this->mState = BOWSER_STATE_CHARGE;
@@ -1428,7 +1434,7 @@ void daKpa_c::ActTeleport() {
     {
         case TELEPORT_STEP_FADE_OUT:
             this->mTargetOpacity = 0;
-            this->mStepCounter = 0x1e;
+            this->mStepCounter = 0x1e; /* teleport phase length in frames */
             if ((this->mTimer) == 0)
             {
                 PlayBank3SoundAtPosition(BOWSER_SND_VANISH, &mCamSpacePos);
@@ -1854,7 +1860,7 @@ State BOWSER_STATE_TURN_IN_PLACE (0xb): TurnOnTimer with 0x3e frames and
 0x200 (2.8 degrees) per frame, about 177 degrees in all (63 calls, mTimer 0 to
 0x3e); BOWSER_STATE_IDLE when it returns 1. */
 void daKpa_c::ActTurnFromEdge() {
-    int finished = TurnOnTimer(0x3e, DEG(2.8125));
+    int finished = TurnOnTimer(KPA_TURN_FROM_EDGE_FRAMES, DEG(2.8125));
     if (finished != 0) {
         this->mState = BOWSER_STATE_IDLE;
     }
@@ -2304,13 +2310,13 @@ int daKpa_c::DeadTwirlUp() {
     Vector3 pos = mPos;
     pos.y += FX32_CONST(50);
 
-    mParticleHandle = Particle::System::New(mParticleHandle, 0x99, pos.x, pos.y, pos.z, 0, 0);
+    mParticleHandle = Particle::System::New(mParticleHandle, KPA_PTCL_DEFEAT_TWIRL, pos.x, pos.y, pos.z, 0, 0);
 
-    if (this->mScale.x < 0xccc) {
+    if (this->mScale.x < 0xccc) { /* scale.x below ~0.8: keep accelerating the spin */
         this->mSpinSpeed += 0x80; /* spin acceleration per frame, 16-bit angle */
     }
 
-    if (this->mScale.x > 0x334) {
+    if (this->mScale.x > 0x334) { /* scale.x above ~0.2: shrink it sideways */
         this->mScale.x -= FX32_CONST(0.02);
         this->mScale.z -= FX32_CONST(0.02);
     } else {
@@ -2324,8 +2330,8 @@ int daKpa_c::DeadTwirlUp() {
 
     this->mAngle.y += this->mSpinSpeed;
 
-    if (this->mOpacity > 2) {
-        this->mOpacity -= 2; /* opacity lost per frame while it twirls up */
+    if (this->mOpacity > KPA_TWIRL_FADE_STEP) {
+        this->mOpacity -= KPA_TWIRL_FADE_STEP; /* opacity lost per frame while it twirls up */
     }
 
     if (done == 0) {
@@ -2464,12 +2470,12 @@ int daKpa_c::DeadFinalStageEnding() {
             break;
         }
     } else {
-        if (this->mOpacity > 4) {
-            this->mOpacity -= 4; /* opacity lost per frame in the final ending */
+        if (this->mOpacity > KPA_ENDING_FADE_STEP) {
+            this->mOpacity -= KPA_ENDING_FADE_STEP; /* opacity lost per frame in the final ending */
             pos = mPos;
             pos.y += FX32_CONST(50);
             mParticleHandle =
-                Particle::System::New(mParticleHandle, 0x99, pos.x, pos.y, pos.z, 0, 0);
+                Particle::System::New(mParticleHandle, KPA_PTCL_DEFEAT_TWIRL, pos.x, pos.y, pos.z, 0, 0);
         } else {
             DeadHide();
             ret = 1;
@@ -2659,7 +2665,7 @@ void daKpa_c::FreeUpdate() {
         ((dBgPi *)fr)->surface.CopyNormalTo(this->mGroundNormal);
         this->mLastGroundPos = this->mPos;
         if (this->mBounceOnLand != 0 && this->mWithMeshClsn.JustHitGround()) {
-            this->mSpeed.y = (this->mSpeed.y * -60) / 100;
+            this->mSpeed.y = (this->mSpeed.y * -KPA_BOUNCE_PERCENT) / 100;
             if (this->mSpeed.y >= FX32_CONST(20))
                 this->mSpeed.y = FX32_CONST(20);
         } else if (this->mGroundNormal.y != 0) {
@@ -2761,9 +2767,9 @@ void daKpa_c::ThrownDroppedUpdate() {
     v = this->mSwingSpeed;
     if (v < 0)
         v = -v;
-    v = v * 0x46 / 6000;
+    v = v * 0x46 / 6000; /* swing speed to throw speed, 70/6000 */
     if (v > 0x2d)
-        v = v * 0x19 / 10;
+        v = v * 0x19 / 10; /* fast swings are boosted 2.5x */
     this->mHorzSpeed = v * FX_CosIdx((u16)mAngle.x >> 4);
     this->mSpeed.y = -v * FX_SinIdx((u16)mAngle.x >> 4);
     tail = (daKpaTail_c *)dActor_c::FindWithID(this->mTailUniqueID);
@@ -2797,9 +2803,9 @@ void daKpa_c::BowserLoop() {
     int toCenter = this->GetSubtraction(this->mAngle.y, this->mAngleToCenter);
 
     this->mCondFlags &= ~0xff;
-    if (toTarget < 0x2000)
+    if (toTarget < DEG(45))
         this->mCondFlags |= BOWSER_COND_FACING_TARGET;
-    if (toCenter < 0x3800)
+    if (toCenter < DEG(78.75))
         this->mCondFlags |= BOWSER_COND_FACING_CENTER;
     if (this->mDistToCenter < FX32_CONST(1000))
         this->mCondFlags |= BOWSER_COND_NEAR_CENTER;

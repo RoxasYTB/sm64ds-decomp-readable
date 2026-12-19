@@ -52,6 +52,10 @@ enum d_a_nknk_AssetId {
 #include "sound_data.h"
 #include "enemy_death_ids.h"
 
+#define NKNK_SMALL_SCALE 0x599        /* scale (fx32, about 0.35) of the small NOKONOKO_S */
+#define NKNK_TURN_RANDOM_MASK 0x1fff  /* random part of a turn, under 45 degrees (16-bit angle) */
+#define NKNK_FAR_DIST 0x7FFFFFFF      /* starting bestDist of a nearest-target search */
+
 #define NKNK_SLIDE_DECEL 0x4cc       /* SlideToStop's argument while the shell slides */
 #define NKNK_DIVE_SLIDE_DECEL 0x800  /* SlideToStop's argument in UpdateDive */
 #define NKNK_WALK_ACCEL 0x4cc        /* ApproachLinear step of mHorzSpeed while it walks */
@@ -212,9 +216,9 @@ int daNknk_c::InitResources()
     {
         mKoopaVariant = KOOPA_VARIANT_SMALL;
         mAnimSpeed = FX32_CONST(2);
-        mScale.x = 0x599;
-        mScale.y = 0x599;
-        mScale.z = 0x599;
+        mScale.x = NKNK_SMALL_SCALE;
+        mScale.y = NKNK_SMALL_SCALE;
+        mScale.z = NKNK_SMALL_SCALE;
         r = FX32_CONST(30);
         h = FX32_CONST(50);
     }
@@ -404,7 +408,7 @@ int daNknk_c::CleanupResources()
 
 void daNknk_c::UpdateWait() {
     mHorzSpeed = 0;
-    if (mAnimIndex == 2) {
+    if (mAnimIndex == ANIM_WALK_ED) {
         if (mAnmModel.Finished() == 0)
             return;
         SetAnimByIndex(ANIM_WAIT1);
@@ -422,10 +426,10 @@ void daNknk_c::UpdateWait() {
     else
         mState = SHELL_STATE_WALK;
     if (((unsigned int)RandomIntInternal(&gActorRng.value) >> 16) & NKNK_RANDOM_BIT15) {
-        int r = ((unsigned int)RandomIntInternal(&gActorRng.value) >> 16) & 0x1fff;
+        int r = ((unsigned int)RandomIntInternal(&gActorRng.value) >> 16) & NKNK_TURN_RANDOM_MASK;
         mTargetAngle = (s16)(mPrevAngle.y - r);
     } else {
-        int r = ((unsigned int)RandomIntInternal(&gActorRng.value) >> 16) & 0x1fff;
+        int r = ((unsigned int)RandomIntInternal(&gActorRng.value) >> 16) & NKNK_TURN_RANDOM_MASK;
         mTargetAngle = (s16)(mPrevAngle.y + r);
     }
     TryStartRun();
@@ -441,7 +445,7 @@ void daNknk_c::UpdateWalkWithShell() {
         mTurning = AngleAwayFromWallOrCliff(mWithMeshClsn, mTargetAngle);
         ApproachLinear(mPrevAngle.y, mTargetAngle, DEG(2.8125));
     }
-    if (mAnimIndex == 1) {
+    if (mAnimIndex == ANIM_WALK) {
         SpawnFootstepDust(2, 8, 0x13, 0x19);
     }
     switch (mWalkState) {
@@ -459,7 +463,7 @@ void daNknk_c::UpdateWalkWithShell() {
 }
 
 void daNknk_c::UpdateRun() {
-    if (mAnimIndex == 3)
+    if (mAnimIndex == ANIM_RUN)
         SpawnFootstepDust(2, 5, 8, 0xb);
 
     if (mModelIndex != 0) {
@@ -536,7 +540,7 @@ void daNknk_c::UpdateChaseShell() {
     int dist = NKNK_DIST_NONE;
     dActor_c *other;
 
-    if (mAnimIndex == 3)
+    if (mAnimIndex == ANIM_RUN)
         SpawnFootstepDust(2, 5, 8, 0xb);
 
     if (mTurning) {
@@ -558,10 +562,10 @@ void daNknk_c::UpdateChaseShell() {
                 } else {
                     if (((unsigned)RandomIntInternal(&gActorRng.value) >> 16) & NKNK_RANDOM_BIT15)
                         mTargetAngle -=
-                            ((unsigned)RandomIntInternal(&gActorRng.value) >> 16) & 0x1fff;
+                            ((unsigned)RandomIntInternal(&gActorRng.value) >> 16) & NKNK_TURN_RANDOM_MASK;
                     else
                         mTargetAngle +=
-                            ((unsigned)RandomIntInternal(&gActorRng.value) >> 16) & 0x1fff;
+                            ((unsigned)RandomIntInternal(&gActorRng.value) >> 16) & NKNK_TURN_RANDOM_MASK;
                     mTurnTimer = NKNK_UPDATE_CHASE_SHELL_TURN_TIMER_FRAMES;
                 }
             }
@@ -917,7 +921,7 @@ void daNknk_c::DropShell() {
 dActor_c *daNknk_c::FindNearestShell() {
     dActor_c *found = 0;
     dActor_c *best = 0;
-    fx32 bestDist = 0x7FFFFFFF;
+    fx32 bestDist = NKNK_FAR_DIST;
     while (1) {
         found = dActor_c::FindWithActorID(ACTOR_SHELL /* SHELL */, found);
         if (!found) break;

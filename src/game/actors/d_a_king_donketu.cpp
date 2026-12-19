@@ -132,6 +132,12 @@ enum daKing_Donketu_c_AssetId {
 #include "sound_data.h"
 #include "player_talk_ids.h"
 
+#define KING_DONKETU_COINS_FOR_MUSHROOM 30 /* mCoinsSpawned after which, once Wario is unlocked, a SCALEUP_KINOKO is spawned */
+#define KING_DONKETU_MAX_LEAP_HOPS 7       /* mJumpCount after which he leaps to the spawn state */
+#define KING_DONKETU_TURN_WAIT_FRAMES 30   /* mStateTimer set when he turns toward the player */
+#define KING_DONKETU_PTCL_STEP_A 0x77      /* particle pair kept at a bone position (RenewLoopedParticles) */
+#define KING_DONKETU_PTCL_STEP_B 0x78
+
 #define KING_DONKETU_HITS_PHASE_B 2    /* mHitsRemaining while the boss hops toward the second waypoint set */
 
 /* Values this file writes to the same member from several places, named after the member. */
@@ -316,8 +322,8 @@ void daKing_Donketu_c::RenewLoopedParticles() {
     MTX_MultVec43(&in, &gScratchMtx, &out);
     pos.x = pos.x + out.x;
     pos.z = pos.z + out.z;
-    mParticleId0 = Particle::System::New(mParticleId0, 0x77, pos.x, pos.y, pos.z, 0, 0);
-    mParticleId1 = Particle::System::New(mParticleId1, 0x78, pos.x, pos.y, pos.z, 0, 0);
+    mParticleId0 = Particle::System::New(mParticleId0, KING_DONKETU_PTCL_STEP_A, pos.x, pos.y, pos.z, 0, 0);
+    mParticleId1 = Particle::System::New(mParticleId1, KING_DONKETU_PTCL_STEP_B, pos.x, pos.y, pos.z, 0, 0);
     if (mParticleId0 != 0) {
         Particle::System *sys = Particle::System::FromUniqueID(mParticleId0);
         if (sys != 0)
@@ -529,9 +535,9 @@ s32 daKing_Donketu_c::HandleHit() {
                         actor->mPrevAngle.y = (s16)shortY;
                         actor->mPrevAngle.z = 0;
                         actor->mHorzSpeed = FX32_CONST(10);
-                        if (SaveData::IsCharacterUnlocked(2) != 0) {
+                        if (SaveData::IsCharacterUnlocked(PLAYER_CHAR_WARIO) != 0) {
                             mCoinsSpawned += 1;
-                            if (mCoinsSpawned > 30) {
+                            if (mCoinsSpawned > KING_DONKETU_COINS_FOR_MUSHROOM) {
                                 dActor_c *actor2 =
                                     dActor_c::Spawn(ACTOR_SCALEUP_KINOKO, 0, v, 0, mAreaId, -1);
                                 if (actor2 != 0) {
@@ -1001,7 +1007,7 @@ int daKing_Donketu_c::UpdateWaypointHop() {
         SpawnLandingEffects(FX32_CONST(2000));
         PlayBank3SoundAtPosition(SND_HOP_LANDING, &mCamSpacePos);
         mJumpCount++;
-        if (mJumpCount > 7) {
+        if (mJumpCount > KING_DONKETU_MAX_LEAP_HOPS) {
             ChiefChilly_ChangeState((C *)this, (PMF *)&sLeapToSpawnState);
         } else {
             ChiefChilly_ChangeState((C *)this, (PMF *)&sWaypointHopState);
@@ -1347,7 +1353,7 @@ int daKing_Donketu_c::UpdateChase() {
             mTargetAngle = HorzAngleToCPlayer();
             mStateScratch = 0;
             if (AngleDiff(mPrevAngle.y, mTargetAngle) <= DEG(45)) {
-                mStateTimer = 30;
+                mStateTimer = KING_DONKETU_TURN_WAIT_FRAMES;
                 break;
             } else {
                 mStateTimer = 0;
@@ -1421,7 +1427,7 @@ int daKing_Donketu_c::UpdateChase() {
         }
         mHorzSpeed = 0;
         mPrevAngle.y = mAngle.y;
-        mStateTimer = 30;
+        mStateTimer = KING_DONKETU_TURN_WAIT_FRAMES;
         mBlendAnmModel.SetAnim(*(BCA_File *)gKingIceDonketuWalkAnimationFile.filePtr, KING_DONKETU_BLEND_FRAMES, ANIM_LOOP, FX32_ONE,
                                0);
         mBlendAnmModel.speed = FX32_CONST(2);
