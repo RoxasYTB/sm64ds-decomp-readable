@@ -11,6 +11,9 @@
 #include "nitro/wm/wm_api.h"
 #include "private/wm_views.h"
 
+
+#define WM_BUF_ALIGN          0x20 /* WM's MP buffers are 32-byte aligned */
+
 typedef int BOOL;
 #define TRUE 1
 #define FALSE 0
@@ -92,14 +95,14 @@ int WM_GetMPSendBufferSize(void) {
     if (result != WM_ERRCODE_SUCCESS)
         return 0;
 
-    DC_InvalidateRange(&(p->status->mp_flag), 4);
+    DC_InvalidateRange(&(p->status->mp_flag), sizeof(u32));
     if (p->status->mp_flag == TRUE)
         return 0;
 
-    DC_InvalidateRange(&(p->status->mp_maxSendSize), 4);
+    DC_InvalidateRange(&(p->status->mp_maxSendSize), sizeof(u32));
     maxSendSize = p->status->mp_maxSendSize;
 
-    return ((maxSendSize + 0x1f) & ~0x1f);
+    return ((maxSendSize + WM_BUF_ALIGN - 1) & ~(WM_BUF_ALIGN - 1));
 }
 
 /* The receive buffer WM_StartMPEx needs: a parent's holds one block per
@@ -116,17 +119,17 @@ int WM_GetMPReceiveBufferSize(void) {
     if (result != WM_ERRCODE_SUCCESS)
         return 0;
 
-    DC_InvalidateRange(&(p->status->mp_flag), 4);
+    DC_InvalidateRange(&(p->status->mp_flag), sizeof(u32));
     if (p->status->mp_flag == TRUE)
         return 0;
 
-    DC_InvalidateRange(&(p->status->aid), 2);
+    DC_InvalidateRange(&(p->status->aid), sizeof(u16));
     isParent = (p->status->aid == 0) ? TRUE : FALSE;
-    DC_InvalidateRange(&(p->status->mp_maxRecvSize), 2);
+    DC_InvalidateRange(&(p->status->mp_maxRecvSize), sizeof(u16));
     maxReceiveSize = p->status->mp_maxRecvSize;
 
     if (isParent == TRUE) {
-        DC_InvalidateRange(&(p->status->pparam.maxEntry), 2);
+        DC_InvalidateRange(&(p->status->pparam.maxEntry), sizeof(u16));
         maxEntry = p->status->pparam.maxEntry;
         return (int)((sizeof(WMMpRecvHeader) - sizeof(WMMpRecvData) +
                       ((sizeof(WMMpRecvData) + maxReceiveSize - 2 + 2) * maxEntry) + 0x1f) &
@@ -152,7 +155,7 @@ WMMpRecvData *WM_ReadMPData(const WMMpRecvHeader *header, u16 aid) {
     if ((aid < 1) || (aid > WM_NUM_MAX_CHILD))
         return NULL;
 
-    DC_InvalidateRange(&(p->status->child_bitmap), 2);
+    DC_InvalidateRange(&(p->status->child_bitmap), sizeof(u16));
     if (0 == (p->status->child_bitmap & (0x0001 << aid)))
         return NULL;
 
@@ -182,7 +185,7 @@ u16 WM_GetAllowedChannel(void) {
     if (result != WM_ERRCODE_SUCCESS)
         return 0;
 
-    DC_InvalidateRange(&(p->status->allowedChannel), 2);
+    DC_InvalidateRange(&(p->status->allowedChannel), sizeof(u16));
     return p->status->allowedChannel;
 }
 
@@ -196,16 +199,16 @@ WMLinkLevel WM_GetLinkLevel(void) {
     if (result != WM_ERRCODE_SUCCESS)
         return WM_LINK_LEVEL_0;
 
-    DC_InvalidateRange(&(p->status->state), 2);
+    DC_InvalidateRange(&(p->status->state), sizeof(u16));
     switch (p->status->state) {
     case WM_STATE_MP_PARENT:
-        DC_InvalidateRange(&(p->status->child_bitmap), 2);
+        DC_InvalidateRange(&(p->status->child_bitmap), sizeof(u16));
         if (p->status->child_bitmap == 0)
             return WM_LINK_LEVEL_0;
         /* fall through */
     case WM_STATE_MP_CHILD:
     case WM_STATE_DCF_CHILD:
-        DC_InvalidateRange(&(p->status->linkLevel), 2);
+        DC_InvalidateRange(&(p->status->linkLevel), sizeof(u16));
         return (WMLinkLevel)(p->status->linkLevel);
     }
 
