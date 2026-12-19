@@ -8,6 +8,27 @@
  * file, SpriteBank_Destroy frees one, and Work_CreateDisplay keeps six
  * in the display record. */
 
+/* OAM attribute bits, as SpriteBank_CreateFromFile packs them and Oam_WriteCellEntry
+ * rewrites them. attr01 is attr0 | attr1 << 16. */
+#define OAM_ATTR0_AFFINE        0x100  /* attr0 bit 8: rotation/scale */
+#define OAM_ATTR0_AFFINE_DOUBLE 0x300  /* rotation/scale with the double-size bit */
+#define OAM_ATTR0_MOSAIC        0x1000 /* attr0 bit 12 */
+#define OAM_ATTR1_FLIP_H        0x1000 /* attr1 bit 12 (non-affine) */
+#define OAM_ATTR1_FLIP_V        0x2000 /* attr1 bit 13 */
+#define OAM_ATTR2_PRIORITY_MASK 0xc00
+#define OAM_ATTR2_PRIORITY_SHIFT 10
+#define OV007_CELL_COUNT_WORD_BYTES 4 /* each cell's entries in a sprite file follow a count word */
+#define OAM_OBJ_MODE_BITMAP     3      /* attr0 bits 10-11: a bitmap OBJ has no colour-mode bit */
+#define OAM_Y_MASK              0xff   /* attr0 bits 0-7 */
+#define OAM_X_MASK              0x1ff  /* attr1 bits 0-8 */
+#define OAM_X_SHIFT_IN_ATTR01   16
+#define OAM_AFFINE_INDEX_SHIFT_IN_ATTR01 25 /* attr1 bits 9-13 */
+/* attr01 bits kept when the affine flag and index are rewritten / when the
+ * position is: everything except attr0 bits 8-9 and attr1 bits 9-13, and
+ * everything except y and x. */
+#define OAM_KEEP_ALL_BUT_AFFINE   0xc1fffcff
+#define OAM_KEEP_ALL_BUT_POSITION 0xfe00ff00
+
 /* One OAM entry of a cell: its three attribute halfwords, packed by
  * SpriteBank_CreateFromFile and read by Oam_WriteCellEntry. */
 typedef struct Ov007CellEntry {

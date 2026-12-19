@@ -10,6 +10,14 @@
 #define SPRITE_DRAW_SHADOW        0x04 /* Sprite_Draw adds a black shadow pass */
 #define SPRITE_DRAW_TILEMAP       0x08 /* draws the tile map */
 
+/* Sprite_Create's defaults and the POLYGON_ATTR fields Sprite_Draw fills. */
+#define SPRITE_DEFAULT_POLYGON_ID 0x23
+#define SPRITE_SHADOW_POLYGON_ID  0x24
+#define SPRITE_SHADOW_ALPHA_DROP  25   /* subtracted from the 0..31 alpha for the shadow pass */
+#define SPRITE_TEX_REPEAT_BOTH    3    /* BindTexImageParam `repeat`: repeat in S and T */
+#define SPRITE_TILE_EMPTY         0xffff /* a tile map entry that draws no cell */
+#define POLYGON_ALPHA_MASK        0xff
+
 /* Reconstructed layout and name, not recovered class identity (no RTTI, no
  * vtable; plain C helpers). The 0x88-byte screen-space textured quad that
  * Sprite_Create allocates and initialises and Sprite_Destroy frees.

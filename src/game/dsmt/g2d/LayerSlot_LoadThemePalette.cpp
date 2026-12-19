@@ -6,6 +6,17 @@
 
 #include "nitro/os/cache.h"
 
+/* Theme A..D: the display palette that holds its BG colours, and the OBJ palette row it uses. */
+#define THEME_A_BG_PALETTE 2
+#define THEME_B_BG_PALETTE 3
+#define THEME_C_BG_PALETTE 4
+#define THEME_D_BG_PALETTE 5
+#define THEME_A_OBJ_ROW 0xc
+#define THEME_B_OBJ_ROW 0xd
+#define THEME_C_OBJ_ROW 0xe
+#define THEME_D_OBJ_ROW 0xf
+#define THEME_PALETTE_ROW_BYTES 0x20 /* 16 colours */
+
 extern void Palette_Load(Ov007Palette *pal, int target, unsigned int row, int skip);
 
 extern "C" void RequestScreenFade(int kind, int flags, void (*onEnd)(void));
@@ -18,26 +29,26 @@ void LayerSlot_LoadThemePalette(void) {
     Ov007Work *work = gMenuWork;
     short st = work->paletteState->currentState;
     Ov007Display *display = work->display;
-    int n = 0xc;
+    int n = THEME_A_OBJ_ROW;
     switch (st) {
-        case 4:
-            Palette_Load(display->palettes[2], 3, 0, 0);
+        case TOON_PALETTE_THEME_A:
+            Palette_Load(display->palettes[THEME_A_BG_PALETTE], PALETTE_TARGET_SUB_BG, 0, 0);
             break;
-        case 5:
-            Palette_Load(display->palettes[3], 3, 0, 0);
-            n = 0xd;
+        case TOON_PALETTE_THEME_B:
+            Palette_Load(display->palettes[THEME_B_BG_PALETTE], PALETTE_TARGET_SUB_BG, 0, 0);
+            n = THEME_B_OBJ_ROW;
             break;
-        case 6:
-            Palette_Load(display->palettes[4], 3, 0, 0);
-            n = 0xe;
+        case TOON_PALETTE_THEME_C:
+            Palette_Load(display->palettes[THEME_C_BG_PALETTE], PALETTE_TARGET_SUB_BG, 0, 0);
+            n = THEME_C_OBJ_ROW;
             break;
-        case 7:
-            Palette_Load(display->palettes[5], 3, 0, 0);
-            n = 0xf;
+        case TOON_PALETTE_THEME_D:
+            Palette_Load(display->palettes[THEME_D_BG_PALETTE], PALETTE_TARGET_SUB_BG, 0, 0);
+            n = THEME_D_OBJ_ROW;
             break;
     }
     const u16 *dst = display->palettes[1]->colors + n * 16;
-    DC_FlushRange(dst, 0x20);
-    GXS_LoadOBJPltt(dst, 0x180, 0x20);
-    RequestScreenFade(9, 2, LayerSlot_UncoverSubScreen);
+    DC_FlushRange(dst, THEME_PALETTE_ROW_BYTES);
+    GXS_LoadOBJPltt(dst, THEME_A_OBJ_ROW * THEME_PALETTE_ROW_BYTES, THEME_PALETTE_ROW_BYTES);
+    RequestScreenFade(SCREEN_FADE_CROSSFADE, SCREEN_FADE_FORWARD, LayerSlot_UncoverSubScreen);
 }

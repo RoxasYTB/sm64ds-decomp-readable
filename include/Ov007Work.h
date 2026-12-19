@@ -20,6 +20,17 @@
 #define MENU_TEXTURE_COUNT 11
 #define MENU_NUM_SCREEN_SPRITES 3 /* full-screen quads of the figure scene */
 
+/* The menu converts degrees to its 16-bit angles as FX_DivS32(degrees << 16,
+ * DEGREES_PER_TURN), which truncates where DEG() rounds. */
+#define DEGREES_PER_TURN 360
+
+/* The toon palettes (Menu_FadeToonPalette, Ov007Work::paletteState): the file
+ * select's four backdrop themes, which LayerSlot_LoadThemePalette follows. */
+#define TOON_PALETTE_THEME_A 4
+#define TOON_PALETTE_THEME_B 5
+#define TOON_PALETTE_THEME_C 6
+#define TOON_PALETTE_THEME_D 7
+
 /* File-cache slots (FileCache_Get): the BMD holding the menu's textures, and
  * the first of the per-language BMDs (French, then German, Spanish, Italian)
  * that replace textures 2 and 6. */

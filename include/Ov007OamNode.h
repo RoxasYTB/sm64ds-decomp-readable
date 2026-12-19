@@ -4,6 +4,12 @@
 #include "types.h"
 #include "Ov007SpriteBank.h"
 
+/* OAM priorities run 0..3; a priority above that means "none given" (OamList_Draw
+ * passes it down, SpriteGroup_Create's root has it) and OamNode_Draw then takes
+ * the node's own. */
+#define OAM_PRIORITY_MAX  3
+#define OAM_PRIORITY_NONE 4
+
 /* Reconstructed layouts and names, not recovered class identity: the ov007
  * menu's OBJ sprite tree. OamNode_Create allocates a node and
  * OamNode_Reset resets it; OamNode_Draw draws a node and its

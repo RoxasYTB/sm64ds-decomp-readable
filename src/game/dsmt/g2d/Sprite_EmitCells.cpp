@@ -1,5 +1,6 @@
 //cpp
 #include "nitro/fx/fx.h"
+#include "Ov007Sprite.h"
 #include "nitro/fx/fx_cp.h"
 #include "nitro/gx/g3imm_cmd.h"
 
@@ -20,8 +21,8 @@ void Sprite_EmitCells(int width, int height, fx32 texS, fx32 texT, int repeatU, 
                          u16 *tilemap, int texWidth) {
     int cols = width >> 3;
     int rows = height >> 3;
-    long cellWidth = FX_DivS32(0x1000, cols);
-    long cellHeight = FX_DivS32(0x1000, rows);
+    long cellWidth = FX_DivS32(FX32_ONE, cols);
+    long cellHeight = FX_DivS32(FX32_ONE, rows);
 
     if (tilemap == 0) {
         for (int row = 0; row < rows; row++) {
@@ -51,7 +52,7 @@ void Sprite_EmitCells(int width, int height, fx32 texS, fx32 texT, int repeatU, 
             for (int col = 0; col < cols; col++) {
                 u16 tile = tilemap[row * cols + col];
 
-                if (tile != 0xffff && texWidth > 0) {
+                if (tile != SPRITE_TILE_EMPTY && texWidth > 0) {
                     fx32 cellS = FX_ModS32(tile, texWidth >> 3) << 15;
                     fx32 cellT = FX_DivS32(tile, texWidth >> 3) << 15;
 

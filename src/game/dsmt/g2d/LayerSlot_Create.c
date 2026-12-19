@@ -20,31 +20,31 @@ Ov007LayerSlot *LayerSlot_Create(int type, Ov007BgLayer *layer) {
     slot->layer = layer;
     slot->state = MenuState_Create(0);
     switch (type) {
-    case 6:
+    case LAYER_SLOT_MAIN_TEXT:
         layer->screen = MenuText_GetMainScreen();
         layer->source = MenuText_GetSourceScreen();
         BgList_Append(display->bgListMain, layer);
         break;
-    case 7:
+    case LAYER_SLOT_SUB_TEXT:
         layer->screen = MenuText_GetSubScreen();
         layer->source = MenuText_GetSourceScreen();
         BgList_Append(display->bgListSub, layer);
         break;
-    case 1:
+    case LAYER_SLOT_MAIN_FOLLOW:
         layer->source = layer->screen;
-        layer->screen = MenuMem_Alloc(0, 0x800);
+        layer->screen = MenuMem_Alloc(0, LAYER_SCREEN_BYTES);
         BgList_Append(display->bgListMain, layer);
         break;
-    case 2:
+    case LAYER_SLOT_TITLE_SHAKE:
         BgList_Append(display->bgListSub, layer);
         break;
-    case 3:
-    case 4:
+    case LAYER_SLOT_SUB_PLAIN_3:
+    case LAYER_SLOT_SUB_PLAIN_4:
         BgList_Append(display->bgListSub, layer);
         break;
-    case 5:
-        layer->screen = MenuMem_Alloc(0, 0x800);
-        BgScreen_Fill(layer->screen, 24, 0x300);
+    case LAYER_SLOT_FILE_BACKDROP:
+        layer->screen = MenuMem_Alloc(0, LAYER_SCREEN_BYTES);
+        BgScreen_Fill(layer->screen, LAYER_FILL_ROWS, LAYER_FILL_TILE);
         BgList_Append(display->bgListSub, layer);
         break;
     default:

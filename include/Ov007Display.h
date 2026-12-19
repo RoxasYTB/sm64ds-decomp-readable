@@ -10,6 +10,28 @@
 /* Reconstructed layouts and names, not recovered class identity: the ov007
  * menu's 2D display record and the graphics records its tables hold. */
 
+/* CharRecord_Load's targets: the engine's OBJ characters, then BG0..BG3's. */
+#define CHAR_TARGET_MAIN_OBJ 0
+#define CHAR_TARGET_MAIN_BG0 1
+#define CHAR_TARGET_MAIN_BG1 2
+#define CHAR_TARGET_MAIN_BG2 3
+#define CHAR_TARGET_MAIN_BG3 4
+#define CHAR_TARGET_SUB_OBJ  5
+#define CHAR_TARGET_SUB_BG0  6
+#define CHAR_TARGET_SUB_BG1  7
+#define CHAR_TARGET_SUB_BG2  8
+#define CHAR_TARGET_SUB_BG3  9
+
+/* Palette_Load's targets. */
+#define PALETTE_TARGET_MAIN_OBJ 0
+#define PALETTE_TARGET_MAIN_BG  1
+#define PALETTE_TARGET_SUB_OBJ  2
+#define PALETTE_TARGET_SUB_BG   3
+
+/* One engine's OAM buffer: 128 entries of 8 bytes (Display_Create). */
+#define MENU_OAM_ENTRIES 128
+#define MENU_OAM_BYTES   0x400
+
 /* The 8-byte palette record Palette_Create allocates and
  * Palette_CreateFromFile fills from a palette file. Palette_Load loads
  * its colours into palette RAM; Palette_Free frees it. */

@@ -6,9 +6,9 @@
  * none. */
 void PaletteBuf_Reload(Ov007PaletteBuf *buf) {
     if (buf->source != 0) {
-        MI_CpuCopy16(buf->source, buf->colors, 0x40);
+        MI_CpuCopy16(buf->source, buf->colors, sizeof(buf->colors));
     } else {
         volatile unsigned short fill = 0;
-        MI_CpuFill16(buf->colors, fill, 0x40);
+        MI_CpuFill16(buf->colors, fill, sizeof(buf->colors));
     }
 }

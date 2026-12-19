@@ -9,8 +9,8 @@ extern void BgLayer_Upload(Ov007BgLayer *layer, int engines);
  * layer with a valid BG and priority that is visible and in the mask is
  * uploaded (BgLayer_Upload) and its priority written into BGnCNT. */
 void BgList_Apply(Ov007BgList *list) {
-    Ov007BgLayer *layers[4];
-    int shown[4];
+    Ov007BgLayer *layers[OV007_NUM_BGS];
+    int shown[OV007_NUM_BGS];
     Ov007BgLayer **pa;
     int *pb;
     Ov007BgLayer *node;
@@ -35,15 +35,15 @@ void BgList_Apply(Ov007BgList *list) {
     engines = list->engines;
     node = list->head;
     mask = list->mask;
-    toMain = engines & 1;
-    toSub = engines & 2;
+    toMain = engines & BG_ENGINE_MAIN;
+    toSub = engines & BG_ENGINE_SUB;
     if (node == 0)
         return;
 
     do {
         bg = node->bg;
         pri = node->priority;
-        if (bg >= 0 && bg <= 3 && pri >= 0 && pri <= 3 && shown[bg] == 0) {
+        if (bg >= 0 && bg <= OV007_BG3 && pri >= 0 && pri <= BG_PRIORITY_MAX && shown[bg] == 0) {
             layers[bg] = node;
             if (node->visible == 1 && (mask & gBgMaskBits[bg]) != 0) {
                 BgLayer_Upload(node, list->engines);
@@ -55,10 +55,10 @@ void BgList_Apply(Ov007BgList *list) {
                     case 1:
                         G2_SetBG1Priority(pri);
                         break;
-                    case 2:
+                    case OV007_BG2:
                         G2_SetBG2Priority(pri);
                         break;
-                    case 3:
+                    case OV007_BG3:
                         G2_SetBG3Priority(pri);
                         break;
                     }
@@ -71,10 +71,10 @@ void BgList_Apply(Ov007BgList *list) {
                     case 1:
                         G2S_SetBG1Priority(pri);
                         break;
-                    case 2:
+                    case OV007_BG2:
                         G2S_SetBG2Priority(pri);
                         break;
-                    case 3:
+                    case OV007_BG3:
                         G2S_SetBG3Priority(pri);
                         break;
                     }

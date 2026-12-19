@@ -41,14 +41,14 @@ void Oam_WriteCellEntry(GXOamAttr *dst, const Ov007CellEntry *src, int xoff, int
     shape = attr0 >> 14;
     attr2 = src->attr2;
 
-    if (!(attr0 & 0x100) && flip != 0) {
+    if (!(attr0 & OAM_ATTR0_AFFINE) && flip != 0) {
         if (HasOamFlip(flip, FLIP_HORIZONTAL)) {
             x = -(x + gObjWidthTable[shape][size]);
-            attr1 = (attr1 & ~0x1000) | (~attr1 & 0x1000);
+            attr1 = (attr1 & ~OAM_ATTR1_FLIP_H) | (~attr1 & OAM_ATTR1_FLIP_H);
         }
         if (HasOamFlip(flip, FLIP_VERTICAL)) {
             y = -(y + gObjHeightTable[shape][size]);
-            attr1 = (attr1 & ~0x2000) | (~attr1 & 0x2000);
+            attr1 = (attr1 & ~OAM_ATTR1_FLIP_V) | (~attr1 & OAM_ATTR1_FLIP_V);
         }
     }
 
@@ -57,16 +57,16 @@ void Oam_WriteCellEntry(GXOamAttr *dst, const Ov007CellEntry *src, int xoff, int
     dst->attr2 = attr2;
 
     if (affineIdx >= 0) {
-        dst->attr01 = (dst->attr01 & 0xc1fffcff) | 0x100 | (affineIdx << 25);
+        dst->attr01 = (dst->attr01 & OAM_KEEP_ALL_BUT_AFFINE) | OAM_ATTR0_AFFINE | (affineIdx << OAM_AFFINE_INDEX_SHIFT_IN_ATTR01);
     }
     sy = y + yoff;
     sx = x + xoff;
-    dst->attr01 = (dst->attr01 & 0xfe00ff00) | (sy & 0xff) | ((sx & 0x1ff) << 16);
-    dst->attr2 = (dst->attr2 & ~0xc00) | (prio << 10);
+    dst->attr01 = (dst->attr01 & OAM_KEEP_ALL_BUT_POSITION) | (sy & OAM_Y_MASK) | ((sx & OAM_X_MASK) << OAM_X_SHIFT_IN_ATTR01);
+    dst->attr2 = (dst->attr2 & ~OAM_ATTR2_PRIORITY_MASK) | (prio << OAM_ATTR2_PRIORITY_SHIFT);
     if (mosaic) {
-        dst->attr01 |= 0x1000;
+        dst->attr01 |= OAM_ATTR0_MOSAIC;
     } else {
-        dst->attr01 &= ~0x1000;
+        dst->attr01 &= ~OAM_ATTR0_MOSAIC;
     }
 }
 }
