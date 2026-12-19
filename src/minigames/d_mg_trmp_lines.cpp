@@ -34,6 +34,12 @@
 #include "dExtFrameCtrl_c.h"
 #include "mg_limits.h"
 
+/* A jumper's contactState, written when it lands on a line */
+#define TRMP_CONTACT_NONE     0
+#define TRMP_CONTACT_HIT      1
+#define TRMP_CONTACT_HARD_HIT 2
+#define TRMP_CONTACT_LINE_END 3
+
 #pragma defer_codegen off
 
 struct TrampolineObjectCallbacks {
@@ -1262,13 +1268,15 @@ int TrmpLine::PushJumper() {
             }
 
             if (offsetTimesHalfLength < 0x400000) {
-                ((TrampolineContactView *)sTrmpJumpers[jumperIndex])->contactState = 2;
+                ((TrampolineContactView *)sTrmpJumpers[jumperIndex])->contactState =
+                    TRMP_CONTACT_HARD_HIT;
                 D3D_PlaySePannedLoop(NCS_SE_MGS_TRP_SUPER, mCenter.x,
                                      (sTrmpLinePushWeakPitchEnd * edgeRatio +
                                       sTrmpLinePushWeakPitchMid * (0x1000 - edgeRatio)) >>
                                          12);
             } else {
-                ((TrampolineContactView *)sTrmpJumpers[jumperIndex])->contactState = 1;
+                ((TrampolineContactView *)sTrmpJumpers[jumperIndex])->contactState =
+                    TRMP_CONTACT_HIT;
                 D3D_PlaySePannedLoop(NCS_SE_MGS_TRPOL1, mCenter.x,
                                      (sTrmpLinePushStrongPitchEnd * edgeRatio +
                                       sTrmpLinePushStrongPitchMid * (0x1000 - edgeRatio)) >>
@@ -1303,13 +1311,15 @@ int TrmpLine::PushJumper() {
             if (fromStart.y < 0 && fromStart.y > -FX32_CONST(48)) {
                 if (fromStart.x > -FX32_CONST(8) && fromStart.x < 0) {
                     if (movementDelta.x > 0) {
-                        ((TrampolineContactView *)sTrmpJumpers[jumperIndex])->contactState = 3;
+                        ((TrampolineContactView *)sTrmpJumpers[jumperIndex])->contactState =
+                            TRMP_CONTACT_LINE_END;
                     }
                 }
             } else {
                 if (fromEnd.y < 0 && fromEnd.y > -FX32_CONST(48) && fromEnd.x > 0 && fromEnd.x < FX32_CONST(8) &&
                     movementDelta.x < 0) {
-                    ((TrampolineContactView *)sTrmpJumpers[jumperIndex])->contactState = 3;
+                    ((TrampolineContactView *)sTrmpJumpers[jumperIndex])->contactState =
+                        TRMP_CONTACT_LINE_END;
                 }
             }
         }
@@ -1577,13 +1587,13 @@ void TrmpLine::Build(short *startPoint, short *endPoint) {
         absoluteAlong = (selectedAlong < 0) ? (0 - selectedAlong) : selectedAlong;
         offsetTimesHalfLength = FX_MUL(absoluteAlong, halfLength);
         if (offsetTimesHalfLength < 0x400000) {
-            ((TrampolineContactView *)bestObj)->contactState = 2;
+            ((TrampolineContactView *)bestObj)->contactState = TRMP_CONTACT_HARD_HIT;
             D3D_PlaySePannedLoop(NCS_SE_MGS_TRP_SUPER, mCenter.x,
                                  (sTrmpLineWeakPitchEnd * edgeRatio +
                                   sTrmpLineWeakPitchMid * (0x1000 - edgeRatio)) >>
                                      0xC);
         } else {
-            ((TrampolineContactView *)bestObj)->contactState = 1;
+            ((TrampolineContactView *)bestObj)->contactState = TRMP_CONTACT_HIT;
             D3D_PlaySePannedLoop(NCS_SE_MGS_TRPOL1, mCenter.x,
                                  (sTrmpLineStrongPitchEnd * edgeRatio +
                                   sTrmpLineStrongPitchMid * (0x1000 - edgeRatio)) >>

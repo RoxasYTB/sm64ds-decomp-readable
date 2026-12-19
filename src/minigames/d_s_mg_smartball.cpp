@@ -57,6 +57,11 @@ enum dScMgSmartball_c_AssetId { ASSET_D_2D_MG_BG_OPTION_NSC_BIN = 0x005b };
 #include "owner_language_ids.h"
 #include "mg_banner_ids.h"
 
+/* Behavior's phase (mPhase): the balls roll, the table has rested (the result shows), the result was tapped away */
+#define SMARTBALL_ROLLING 0
+#define SMARTBALL_RESULT  1
+#define SMARTBALL_DONE    2
+
 /* Value types the board objects pass around; no shared header declares them. */
 /* Nine-word copy of sSmartballCellStartOrder. Kept (#821 r72): a local
    `int order[9] = {...}` matches ShuffleCells' code but makes its initializer
@@ -512,7 +517,7 @@ void cMgSmartball_board_c::Update() {
     s32 k;
 
     for (i = 0; i < 8; i++) {
-        if (mLineTimer[i] > 0 || (mpManager->mPhase != 0 && mLineScored[i] == 1)) {
+        if (mLineTimer[i] > 0 || (mpManager->mPhase != SMARTBALL_ROLLING && mLineScored[i] == 1)) {
             switch (i) {
             case 0:
             case 1:
@@ -4349,7 +4354,7 @@ void dScMgSmartball_c::SpawnObjects() {
         mDustVel[i].x = 0;
         mDustVel[i].y = 0;
     }
-    mPhase = 0;
+    mPhase = SMARTBALL_ROLLING;
     mResultSlideX = 0x100;
     SetSubBg0Offset(mResultSlideX, 0);
     ResetSparks();
@@ -4382,7 +4387,7 @@ s32 dScMgSmartball_c::Render() {
     SetSubBg0Offset(mResultSlideX, 0);
     col = 0;
 
-    if (mPhase == 1 && mResultSlideX <= 0) {
+    if (mPhase == SMARTBALL_RESULT && mResultSlideX <= 0) {
         xpos = 0x18;
         slot[0] = 0;
 
@@ -4528,7 +4533,7 @@ s32 dScMgSmartball_c::Render() {
         }
 
         /* Continue prompt. */
-        if (mPhase == 1 && mResultTimer >= 300) {
+        if (mPhase == SMARTBALL_RESULT && mResultTimer >= 300) {
             if (col >= 7)
                 DrawBlinkSprite(0x80, 0xa8);
             else if (col == 6)
@@ -4720,7 +4725,7 @@ s32 dScMgSmartball_c::Behavior() {
     }
 
     switch (mPhase) {
-    case 0: {
+    case SMARTBALL_ROLLING: {
         char *o;
         int i;
 
@@ -4775,7 +4780,7 @@ s32 dScMgSmartball_c::Behavior() {
 
         if (IsTableAtRest() != 0) {
             if (mRestFrames >= 60) {
-                mPhase = 1;
+                mPhase = SMARTBALL_RESULT;
             } else {
                 mRestFrames++;
             }
@@ -4823,7 +4828,7 @@ s32 dScMgSmartball_c::Behavior() {
             }
         }
     } break;
-    case 1:
+    case SMARTBALL_RESULT:
         UpdateScores();
         mPromptEnabled = 0;
         if (mResultTimer == 0) {
@@ -4847,13 +4852,13 @@ s32 dScMgSmartball_c::Behavior() {
                         sMgResultsBannerY = -0x30;
                     }
                     Mg_SetSharedState(MG_STATE_RESULTS);
-                    mPhase = 2;
+                    mPhase = SMARTBALL_DONE;
                     Sound_PlayBank2_2D(NCS_SE_SYS_TITLE_BUTTON);
                 }
             }
         }
         break;
-    case 2:
+    case SMARTBALL_DONE:
         UpdateScores();
         break;
     }

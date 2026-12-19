@@ -444,12 +444,12 @@ int dMeter_c::InitResources() {
         mLifeCountX = -0x3A;
         mStarCountX = (s16)(starDigitsWidth + 0x120);
         mStarCountSlideIn = 1;
-    } else if (gPrevReturnState == 2) {
+    } else if (gPrevReturnState == LEVEL_RETURN_DEATH) {
         gMeterCounterSlideState = COUNTER_SLIDE_HIDDEN;
         mLifeCountX = -0x3A;
         mStarCountX = 0xF0;
         mStarCountSlideIn = 0;
-    } else if (gPrevReturnState == 1) {
+    } else if (gPrevReturnState == LEVEL_RETURN_EXIT) {
         gMeterCounterSlideState = COUNTER_SLIDE_START_IN;
         mLifeCountX = -0x3A;
         mStarCountX = (s16)(starDigitsWidth + 0x120);
@@ -500,7 +500,7 @@ int dMeter_c::Behavior() {
             } else {
                 mLifeCountX += 4;
             }
-            if (gPrevReturnState == 1) {
+            if (gPrevReturnState == LEVEL_RETURN_EXIT) {
                 if (mStarCountX <= 0xf0) {
                     mStarCountX = 0xf0;
                     flags |= 2;
@@ -520,7 +520,7 @@ int dMeter_c::Behavior() {
                 } else {
                     mLifeCountX -= 4;
                 }
-                if (gPrevReturnState == 1) {
+                if (gPrevReturnState == LEVEL_RETURN_EXIT) {
                     if (mStarCountX <= n + 0x120) {
                         mStarCountX += 4;
                     } else {
@@ -540,7 +540,7 @@ int dMeter_c::Behavior() {
             } else {
                 mLifeCountX += 4;
             }
-            if (gPrevReturnState == 1 || mStarCountSlideIn != 0) {
+            if (gPrevReturnState == LEVEL_RETURN_EXIT || mStarCountSlideIn != 0) {
                 if (mStarCountX <= 0xf0) {
                     mStarCountX = 0xf0;
                     flags |= 2;
@@ -972,8 +972,9 @@ void dMeter_c::RenderStarCount() {
 
     {
         unsigned char mode = gPrevReturnState;
-        if ((mode != 2 && gMeterCounterSlideState == COUNTER_SLIDE_SHOWN) ||
-            (mode == 1 && gMeterCounterSlideState >= COUNTER_SLIDE_IN && gMeterCounterSlideState < COUNTER_SLIDE_RETURN)) {
+        if ((mode != LEVEL_RETURN_DEATH && gMeterCounterSlideState == COUNTER_SLIDE_SHOWN) ||
+            (mode == LEVEL_RETURN_EXIT && gMeterCounterSlideState >= COUNTER_SLIDE_IN &&
+             gMeterCounterSlideState < COUNTER_SLIDE_RETURN)) {
             if (!StarCountVisible()) {
                 return;
             }

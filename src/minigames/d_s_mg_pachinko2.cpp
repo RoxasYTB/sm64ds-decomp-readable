@@ -52,6 +52,12 @@ enum dScMgPachinko2_c_AssetId {
 #include "nitro/mi/memory.h"
 #include "sound_data.h"
 
+/* Behavior's phase (mPhase) */
+#define PACHINKO2_SETUP   0
+#define PACHINKO2_PLAY    1
+#define PACHINKO2_TIME_UP 2
+#define PACHINKO2_RESULTS 3
+
 /* Indices into sPachinko2CupStateTable, named after the state each row runs. */
 #define CUP_INIT      0
 #define CUP_WAIT      1
@@ -717,13 +723,13 @@ void dScMgPachinko2_c::Spark_Spawn(int x, int y) {
 }
 
 void dScMgPachinko2_c::DrawScore() {
-    if (mPhase < 2)
+    if (mPhase < PACHINKO2_TIME_UP)
         return;
     Mg_DrawTopRightCounter(Mg_GetSubmittedScore(), 6);
 }
 
 void dScMgPachinko2_c::DrawTopRecord() {
-    if (mPhase < 2)
+    if (mPhase < PACHINKO2_TIME_UP)
         return;
     Mg_DrawTopLeftCounter(Mg_GetTopRecord());
 }
@@ -733,7 +739,7 @@ void dScMgPachinko2_c::StartRoundEnd(int a) {
     /* volatile: the ROM spills the fill value to the stack and reloads it;
        a literal 0 or a plain local is 8 bytes shorter (known unsolved). */
     volatile unsigned short v;
-    mPhase = 3;
+    mPhase = PACHINKO2_RESULTS;
     mEndTimer = 64;
     dst = (char *)G2S_GetBG2CharPtr();
     v = 0;
@@ -1555,7 +1561,7 @@ void dScMgPachinko2_c::CheckCountdownEnd() {
     Paddle_Stop(0);
     Paddle_Stop(1);
     Paddle_Stop(2);
-    mPhase = 2;
+    mPhase = PACHINKO2_TIME_UP;
     mEndTimer = 64;
     dst = (char *)G2S_GetBG2CharPtr();
     v = 0;
@@ -2220,7 +2226,7 @@ void dScMgPachinko2_c::UpdateNextBall() {
 void dScMgPachinko2_c::ResetRound() {
     int i;
     int j;
-    mPhase = 0;
+    mPhase = PACHINKO2_SETUP;
     for (i = 0; i < 48; i++) {
         mBalls[i].x = 0;
         mBalls[i].y = 0;
@@ -2259,7 +2265,7 @@ void dScMgPachinko2_c::StartRound(int n) {
        (d_s_mg_pachinko.cpp) keeps the same read. */
     const dScMgPachinko2_c *ro = this;
 
-    mPhase = 0;
+    mPhase = PACHINKO2_SETUP;
     if (n == MG_STATE_RESULTS) {
         mLevel = ro->mLevel + 1;
         if (mLevel > 0x270e)
@@ -2290,14 +2296,14 @@ s32 dScMgPachinko2_c::Render() {
 /* Slot 6. mPhase selects which helpers run this frame. */
 s32 dScMgPachinko2_c::Behavior() {
     switch (mPhase) {
-    case 0:
+    case PACHINKO2_SETUP:
         ChooseLaneConfig();
         Paddle_SpawnForLanes();
         Cup_ShowAll();
         mNextBallDelay = 16;
-        mPhase = 1;
+        mPhase = PACHINKO2_PLAY;
         break;
-    case 1:
+    case PACHINKO2_PLAY:
         if (mPromptBlinkCount == 0) {
             mPromptEnabled = 1;
             mPromptBlinkCount = 1;
@@ -2312,7 +2318,7 @@ s32 dScMgPachinko2_c::Behavior() {
         Spark_UpdateAll();
         CheckCountdownEnd();
         break;
-    case 2:
+    case PACHINKO2_TIME_UP:
         Ball_UpdateAll();
         Paddle_UpdateAll();
         Cup_DrawAll();
@@ -2320,7 +2326,7 @@ s32 dScMgPachinko2_c::Behavior() {
         CheckRoundOver();
         Popup_UpdateAll();
         break;
-    case 3:
+    case PACHINKO2_RESULTS:
         Ball_UpdateAll();
         Paddle_UpdateAll();
         Cup_DrawAll();
@@ -2440,7 +2446,7 @@ s32 dScMgPachinko2_c::InitResources() {
 
     mRunDuringFade = 1;
     mNextBallDelay = 16;
-    mPhase = 1;
+    mPhase = PACHINKO2_PLAY;
     return 1;
 }
 

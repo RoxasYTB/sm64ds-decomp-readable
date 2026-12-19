@@ -52,6 +52,11 @@
 #include "LevelRng.h"
 #include "math/CalcLib.h"
 
+/* Behavior's phase (mPhase) */
+#define PACHINKO_SETUP   0
+#define PACHINKO_PLAY    1
+#define PACHINKO_RESULTS 2
+
 /* Files loaded by id: the ov000 file table and the archives name them. */
 #define ASSET_D_2D_HEI_TOP_DOWN_NSC_BIN        0x0005
 #define ASSET_D_2D_KOOPA_SHIP_UP_NSC_BIN       0x0006
@@ -330,7 +335,7 @@ void dScMgPachinko_c::Bg_StateRiseIn(int i) {
 void dScMgPachinko_c::Bg_StateWaiting(int idx) {
     int x, y;
 
-    if (mPhase == 2)
+    if (mPhase == PACHINKO_RESULTS)
         return;
     if (mBg[idx].timer != 0) {
         mBg[idx].timer--;
@@ -437,9 +442,9 @@ void dScMgPachinko_c::Flyer_CheckHits(int idx) {
             if (mBall[j].active == 0)
                 continue;
             state = mBall[j].state;
-            if (state == 0)
+            if (state == BALL_WAITING)
                 continue;
-            if (state < 5) {
+            if (state < BALL_SPIN_AWAY) {
                 mBall[j].state = BALL_POP;
                 mBall[j].timer = 16;
             }
@@ -667,7 +672,7 @@ void dScMgPachinko_c::CheckTargetsLeft() {
     }
     if (count != 0)
         return;
-    mPhase = 2;
+    mPhase = PACHINKO_RESULTS;
     mEndTimer = 64;
     {
         unsigned chars = (unsigned)G2S_GetBG2CharPtr();
@@ -1278,7 +1283,7 @@ void dScMgPachinko_c::Ball_AimAtTarget(int i) {
         int div40 = (fieldByte * 0x180) / 40;
         int e8ret = ScreenXToPan(*xBase);
         PlayBank2WithTrackParams(NCS_SE_MGM_BOMB_FALL, 6, 0, div40 - 0x80, e8ret);
-        ((dScMgPachinko_ball *)((char *)mBall + n))->state = 4;
+        ((dScMgPachinko_ball *)((char *)mBall + n))->state = BALL_GLIDE;
         ((dScMgPachinko_ball *)((char *)mBall + n))->target = (u8)idx;
     }
 }
@@ -1977,7 +1982,7 @@ void dScMgPachinko_c::UpdateNextBall() {
 void dScMgPachinko_c::ResetRound() {
     int i, j, k, l, m, n;
 
-    mPhase = 0;
+    mPhase = PACHINKO_SETUP;
 
     for (i = 0; i < POPUP_NUM; i++) {
         mPopup[i].x = 0;
@@ -2063,7 +2068,7 @@ void dScMgPachinko_c::StartRound(int n)
        Same lever as dScMgPachinko2_c::StartRound. */
     const dScMgPachinko_c *ro = this;
 
-    mPhase = 0;
+    mPhase = PACHINKO_SETUP;
     if (n == MG_STATE_ROUND_CLEAR_TOP) {
         mLevel = ro->mLevel + 1;
         if (mLevel > 0x270e) mLevel = 0x270e;
@@ -2095,16 +2100,16 @@ s32 dScMgPachinko_c::Render()
 s32 dScMgPachinko_c::Behavior()
 {
     switch (mPhase) {
-    case 0:
+    case PACHINKO_SETUP:
         FreeGfxSlotsById(0x1d);
         ResetRound();
         Pipe_ResetAll();
         Target_ShowAll();
-        mPhase = 1;
+        mPhase = PACHINKO_PLAY;
         mNextBallDelay = 16;
         mWaveTimer = 96;
         break;
-    case 1:
+    case PACHINKO_PLAY:
         if (mPromptBlinkCount == 0) {
             mPromptEnabled = 1;
             mPromptBlinkCount = 1;
@@ -2127,7 +2132,7 @@ s32 dScMgPachinko_c::Behavior()
             Fx_UpdateAll();
         }
         break;
-    case 2:
+    case PACHINKO_RESULTS:
         if (mEndTimer != 0) {
             mEndTimer--;
             if ((s16)mEndTimer <= 0) {
@@ -2266,7 +2271,7 @@ s32 dScMgPachinko_c::InitResources()
     mRunDuringFade = 1;
     mNextBallDelay = 16;
     mWaveTimer = 96;
-    mPhase = 1;
+    mPhase = PACHINKO_PLAY;
     mRunDuringFade = 1;
     return 1;
 }
