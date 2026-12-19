@@ -2955,13 +2955,13 @@ void daKpa_c::InitAnimation(int idx, int animFlags) {
         dExtAnmTexPat_c::Prepare(*(BMD_File *)sKoopaModelFile.filePtr,
                                  *(BTP_File *)gKoopaDeadTextureSequenceFile.filePtr);
         this->mTextureSequence.SetFile(*(BTP_File *)gKoopaDeadTextureSequenceFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
-        this->mTextureSequence.SetFlags(0);
+        this->mTextureSequence.SetFlags(ANIM_LOOP);
         return;
     case ANIM_THROW:
         dExtAnmTexPat_c::Prepare(*(BMD_File *)sKoopaModelFile.filePtr,
                                  *(BTP_File *)gKoopaThrowTextureSequenceFile.filePtr);
         this->mTextureSequence.SetFile(*(BTP_File *)gKoopaThrowTextureSequenceFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
-        this->mTextureSequence.SetFlags(0);
+        this->mTextureSequence.SetFlags(ANIM_LOOP);
         return;
     case ANIM_HOLD_ST:
         dExtAnmTexPat_c::Prepare(*(BMD_File *)sKoopaModelFile.filePtr,
@@ -2974,7 +2974,7 @@ void daKpa_c::InitAnimation(int idx, int animFlags) {
         dExtAnmTexPat_c::Prepare(*(BMD_File *)sKoopaModelFile.filePtr,
                                  *(BTP_File *)gKoopaWaitTextureSequenceFile.filePtr);
         this->mTextureSequence.SetFile(*(BTP_File *)gKoopaWaitTextureSequenceFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
-        this->mTextureSequence.SetFlags(0);
+        this->mTextureSequence.SetFlags(ANIM_LOOP);
         return;
     }
 }

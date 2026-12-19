@@ -542,7 +542,7 @@ int daMky_c::St_PushCage_Main() {
         sp.y += FX32_CONST(80);
         if (player->ShowMessage(*this, 0xbd, &sp, 1, 0) != 0) {
             this->mAnmModel.SetAnim((BCA_File *)gMonkeyWait3AnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
-            this->mAnmModel.SetFlags(0);
+            this->mAnmModel.SetFlags(ANIM_LOOP);
             PlayBank3SoundAt(NCS_SE_SCT_UKY_VOICE0, &this->mCamSpacePos);
             this->mSubState++;
         }

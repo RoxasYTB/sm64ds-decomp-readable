@@ -97,7 +97,7 @@ s16 atan2(s32, s32);
 }
 
 #define SetChompAnim(self, bca) \
-    (self)->mAnmModel.SetAnim((BCA_File *)(bca).filePtr, 0, 0x1000, 0)
+    (self)->mAnmModel.SetAnim((BCA_File *)(bca).filePtr, ANIM_LOOP, FX32_ONE, 0)
 
 daWanwan_c *daWanwan_c_classInit() {
     return new daWanwan_c();
