@@ -31,7 +31,7 @@
 
 /* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_SCALEUP_KINOKO 277
-
+#define OBJ_KINOKO_TAG_MUSHROOM_PARAM 0xd /* spawnParam handed to the spawned mushroom */
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjKinokoTag_c_ActorId {
     ACTOR_PILE = 27,
@@ -142,7 +142,7 @@ void daObjKinokoTag_c::SpawnMegaMushroom() {
             spawnPos.z = tagPos->z;
 
             LandingDustAt(spawnPos, true);
-            dActor_c *mushroom = Spawn(ACTOR_SCALEUP_KINOKO, 0xd, tag->mPos, 0, mAreaId, -1);
+            dActor_c *mushroom = Spawn(ACTOR_SCALEUP_KINOKO, OBJ_KINOKO_TAG_MUSHROOM_PARAM, tag->mPos, 0, mAreaId, -1);
             mushroom->mSpeed.y = FX32_CONST(40);
 
             tag->KillAndTrackInDeathTable();

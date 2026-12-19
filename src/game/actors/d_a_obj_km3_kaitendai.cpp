@@ -47,6 +47,7 @@ ResourceDescriptor sKm3KaitendaiResources = {&gKm3KaitendaiModelFile, &gKm3Kaite
 #include "daObjKm3_Kaitendai_c.h"
 #include "SpawnInfo.h"
 
+#define OBJ_KM3_KAITENDAI_VARIANT_MASK 0xff /* param1's low byte picks the rotation increment; 1 selects the alternate one */
 s16 gKm3KaitendaiRotationIncrement = 312;
 s16 gKm3KaitendaiAlternateRotationIncrement = 624;
 
@@ -66,7 +67,7 @@ extern "C" SpawnInfo<daObjKm3_Kaitendai_c> g_profile_KM3_KAITENDAI = {
 
 s32 daObjKm3_Kaitendai_c::InitResources() {
     s16 rotationIncrement = gKm3KaitendaiRotationIncrement;
-    if ((param1 & 0xff) == 1)
+    if ((param1 & OBJ_KM3_KAITENDAI_VARIANT_MASK) == 1)
         rotationIncrement = gKm3KaitendaiAlternateRotationIncrement;
     return InitResourcesFrom(&sKm3KaitendaiResources, rotationIncrement);
 }

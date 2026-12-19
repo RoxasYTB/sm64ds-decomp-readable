@@ -35,6 +35,9 @@ enum d_a_obj_kumo_AssetId { ASSET_OBJ_KUMO_BMD = 0x0475 };
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 
+#define OBJ_KUMO_MODEL_ARG_B 2 /* SetFile's third argument (opaque scalar) */
+#define OBJ_KUMO_POLY_ID_BASE 2 /* polygon id = this + rank, rank 1 + the number of other clouds nearer the camera */
+#define OBJ_KUMO_POLY_ID_MASK 0xff /* polygon ids are one byte */
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum d_a_obj_kumo_ActorId {
     ACTOR_OBJ_KUMO = 314,
@@ -56,7 +59,7 @@ daObjKumo_c *daObjKumo_c_classInit(void) {
 /* -------------------------------------------------------------------------- */
 int daObjKumo_c::InitResources() {
     BMD_File *f = dExtSimpleModel_c::LoadFile(gOV039ObjKumoModelFile);
-    mModel.SetFile(f, 1, 2);
+    mModel.SetFile(f, 1, OBJ_KUMO_MODEL_ARG_B);
     UpdateModelMatrix();
     sKumoLoadCount++;
     return 1;
@@ -66,7 +69,7 @@ int daObjKumo_c::InitResources() {
 int daObjKumo_c::Behavior() {
     int d = Vec3_Dist(&mCamSpacePos, &mPos);
     int rank = 1;
-    int polyID = 2;
+    int polyID = OBJ_KUMO_POLY_ID_BASE;
     dActor_c *actor = FindWithActorID(ACTOR_OBJ_KUMO, 0);
     while (actor) {
         if (actor != this) {
@@ -77,7 +80,7 @@ int daObjKumo_c::Behavior() {
         actor = FindWithActorID(ACTOR_OBJ_KUMO, actor);
     }
     polyID += rank;
-    mModel.SetPolygonID(polyID & 0xff);
+    mModel.SetPolygonID(polyID & OBJ_KUMO_POLY_ID_MASK);
     return 1;
 }
 

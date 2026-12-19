@@ -26,7 +26,9 @@ enum d_a_obj_ki_fune_AssetId {
 #include "dBgW.h"
 #include "nitro/fx/fx_trig.h"
 #include "sound_data.h"
+#include "Sublevel.h"
 
+#define OBJ_KI_FUNE_STAR_CHECKED 1 /* star index passed to IsStarCollected */
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum d_a_obj_ki_fune_ActorId {
     ACTOR_KI_FUNE_UP = 57,
@@ -80,7 +82,7 @@ int daObjKi_Fune_c::InitResources() {
     mMeshCollider.Enable(this);
     mSoundHandle = 0;
     mUnusedTimer = 0;
-    if (gCurrentStarId > 1 && IsStarCollected(SublevelToLevel(8), 1) != 0) {
+    if (gCurrentStarId > 1 && IsStarCollected(SublevelToLevel(SUBLEVEL_KAIZOKU_IRIE), OBJ_KI_FUNE_STAR_CHECKED) != 0) {
         if (mModelIndex != 0)
             return 0;
     } else if (mModelIndex == 0) {

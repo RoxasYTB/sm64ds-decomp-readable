@@ -31,6 +31,7 @@ enum d_a_obj_ks_water_AssetId { ASSET_KS_MIZU_BMD = 0x0689, ASSET_KS_MIZU_KCL = 
 #include "private/BTA_File.h"
 #include "sound_data.h"
 
+#define OBJ_KS_WATER_TBOX_STATE_OPEN 2 /* daObjTbox_c::mState: 0 closed, 1 opening, 2 open */
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum d_a_obj_ks_water_ActorId {
     ACTOR_TREASURE_BOX = 13,
@@ -85,7 +86,7 @@ int daObjKsWater_c::Behavior() {
             int state = ((daObjTbox_c *)p)->mState;
             int cond = 1;
             if (state != 1) {
-                if (state != 2)
+                if (state != OBJ_KS_WATER_TBOX_STATE_OPEN)
                     cond = 0;
             }
             if (cond == 0)
