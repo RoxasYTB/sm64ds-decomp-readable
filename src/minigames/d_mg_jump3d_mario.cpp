@@ -199,7 +199,7 @@ void Jump3D_SetLowGravity(void) {
     int off;
     i = 0;
     sJump3DGravityStep = 0x100;
-    sJump3DFallSpeed = -0x4800;
+    sJump3DFallSpeed = -FX32_CONST(4.5);
     if (sJump3DMarioCount <= 0)
         return;
     off = 0;

@@ -874,10 +874,10 @@ void dScMgCoin_c::KickBlockUnderCoin(int id) {
     int i;
     for (i = 0; i < BLOCK_NUM; i++) {
         if (mBlocks[i].active != 0 && mBlocks[i].state == BLOCK_RESTING && id == mBlocks[i].coin) {
-            mBlocks[i].y = mCoins[id].y - 0x20000;
+            mBlocks[i].y = mCoins[id].y - FX32_CONST(32);
             mBlocks[i].visible = 1;
             mBlocks[i].state = BLOCK_FALL_IN;
-            mBlocks[i].vy = -0x4800;
+            mBlocks[i].vy = -FX32_CONST(4.5);
             mBlocks[i].delay = 0;
             int pan = ((mCoins[id].x >> 12) - 0x80) >> 1;
             if (pan >= 0x3c)
@@ -1097,12 +1097,12 @@ void dScMgCoin_c::Block_StateWaiting(int i) {
 /* Keeps a block between x 8 and 0xf8, reversing vx at either wall. */
 void dScMgCoin_c::Block_ClampToWalls(int idx) {
     if ((mBlocks[idx].x >> 12) < 8) {
-        mBlocks[idx].x = 0x8000;
+        mBlocks[idx].x = FX32_CONST(8);
         mBlocks[idx].vx = -mBlocks[idx].vx;
         return;
     }
     if ((mBlocks[idx].x >> 12) > 0xf8) {
-        mBlocks[idx].x = 0xf8000;
+        mBlocks[idx].x = FX32_CONST(248);
         mBlocks[idx].vx = -mBlocks[idx].vx;
     }
 }
@@ -1149,7 +1149,7 @@ void dScMgCoin_c::SpawnBlocks() {
     n = IsAltVariant() != 0 ? 0x10 : 0x28;
     for (i = 0; i < n; i++) {
         mBlocks[i].x = ((MG_RAND(8) << 5) + 0x10) << 12;
-        mBlocks[i].y = -0xf0000;
+        mBlocks[i].y = -FX32_CONST(240);
         mBlocks[i].active = 1;
         mBlocks[i].visible = 1;
         mBlocks[i].delay = ((i & 0xf) << 3) + (MG_RAND(16) << 4);

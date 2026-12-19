@@ -188,9 +188,9 @@ s32 dScMgCard_c::InitResources()
         int i;
         for (i = 0; i < 5; i++) {
             pos[0] = y << 12;
-            pos[1] = 0x80000;
+            pos[1] = FX32_CONST(128);
             mArray1[i].DealIn(pos);
-            pos[1] = 0x10000;
+            pos[1] = FX32_CONST(16);
             mArray2[i].DealIn(pos);
             y += 0x28;
         }
@@ -825,7 +825,7 @@ int dScMgCard_c::AllLifted(const dMgCardObj_c *hand)
 {
     int i;
     for (i = 0; i < 5; i++) {
-        if (hand->mLift < 0x4000)
+        if (hand->mLift < FX32_CONST(4))
             return 0;
         hand++;
     }
@@ -1251,14 +1251,14 @@ void dMgCardObj_c::Update()
     }
 
     if (mLiftFlag != 0)
-        ApproachLinear(mLift, 0x4000, 0x200);
+        ApproachLinear(mLift, FX32_CONST(4), FX32_CONST(0.125));
     else
-        ApproachLinear(mLift, 0, 0x200);
+        ApproachLinear(mLift, 0, FX32_CONST(0.125));
 
     {
         int state = mState;
         if (state == CARD_SELECTED) {
-            ApproachLinear(mPos.y, mTarget.y - FX32_CONST(16), 0x2000);
+            ApproachLinear(mPos.y, mTarget.y - FX32_CONST(16), FX32_CONST(2));
         } else if (state == CARD_DEAL) {
             yReached = ApproachLinear(mPos.y, mTarget.y, mStep.y);
             if (ApproachLinear(mPos.x, mTarget.x, mStep.x) != 0 && yReached != 0) {
@@ -1267,19 +1267,19 @@ void dMgCardObj_c::Update()
                 mLiftFlag = 1;
             }
         } else if (state == CARD_IN_HAND) {
-            ApproachLinear(mPos.y, mTarget.y, 0x4000);
+            ApproachLinear(mPos.y, mTarget.y, FX32_CONST(4));
         } else if (state == CARD_DISCARD && mLift == 0) {
             int result = GetOffscreenY();
-            if (ApproachLinear(mPos.y, result, 0x8000) != 0) {
+            if (ApproachLinear(mPos.y, result, FX32_CONST(8)) != 0) {
                 mPos.x = FX32_CONST(128);
                 mState = CARD_AT_DECK;
                 mValue = dScMgCard_c::DrawCardValue();
             }
         } else if (state == CARD_FLY_HOME) {
-            if (ApproachLinear(mPos.x, mHome.x, 0x6000) != 0)
+            if (ApproachLinear(mPos.x, mHome.x, FX32_CONST(6)) != 0)
                 mState = CARD_HOME;
         } else if (state == CARD_SETTLE) {
-            ApproachLinear(mPos.y, 0x80000, 0x6000);
+            ApproachLinear(mPos.y, FX32_CONST(128), FX32_CONST(6));
         } else if (state == CARD_FLY_OFF) {
             if (ApproachLinear2(mFlyDelay, 0, 1) != 0)
                 ApproachLinear(mPos.x, mHome.x, mStep.x);
@@ -1309,7 +1309,7 @@ void dMgCardObj_c::Update()
             unsigned char state = mState;
             if ((unsigned char)(state + 254) > 1)
                 return;
-            if (mLift != 0x4000)
+            if (mLift != FX32_CONST(4))
                 return;
             {
                 int touchDeltaX = gTouchInfo[touchIndex].x - (mPos.x >> 12);
@@ -1442,9 +1442,9 @@ void dMgDilarCardObj_c::Update()
         return;
 
     if (mLiftFlag != 0)
-        ApproachLinear(mLift, 0x4000, 0x200);
+        ApproachLinear(mLift, FX32_CONST(4), FX32_CONST(0.125));
     else
-        ApproachLinear(mLift, 0, 0x200);
+        ApproachLinear(mLift, 0, FX32_CONST(0.125));
 
     u8 state = mState;
 
@@ -1460,7 +1460,7 @@ void dMgDilarCardObj_c::Update()
 
     if (state == CARD_DISCARD && mLift == 0) {
         int v = GetOffscreenY();
-        int r0 = ApproachLinear(mPos.y, v, 0x8000);
+        int r0 = ApproachLinear(mPos.y, v, FX32_CONST(8));
         if (r0 == 0)
             return;
         mPos.x = FX32_CONST(128);
@@ -1470,14 +1470,14 @@ void dMgDilarCardObj_c::Update()
     }
 
     if (state == CARD_FLY_HOME) {
-        int r0 = ApproachLinear(mPos.x, mHome.x, 0x6000);
+        int r0 = ApproachLinear(mPos.x, mHome.x, FX32_CONST(6));
         if (r0 != 0)
             mState = CARD_HOME;
         return;
     }
 
     if (state == CARD_SETTLE) {
-        ApproachLinear(mPos.y, 0x10000, 0x6000);
+        ApproachLinear(mPos.y, FX32_CONST(16), FX32_CONST(6));
         return;
     }
 

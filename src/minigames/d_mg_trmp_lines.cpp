@@ -188,9 +188,9 @@ extern Quaternion gIdentityQuaternion; /* identity */
 extern int gGlobalTimer;
 
 void TrmpItem::GrowScale() {
-    ApproachLinear(mScale.x, 0x1200, 0x80);
-    ApproachLinear(mScale.z, 0x1200, 0x80);
-    ApproachLinear(mScale.y, 0x20000, 0x400);
+    ApproachLinear(mScale.x, FX32_CONST(1.125), 0x80);
+    ApproachLinear(mScale.z, FX32_CONST(1.125), 0x80);
+    ApproachLinear(mScale.y, FX32_CONST(32), FX32_CONST(0.25));
     if (ApproachLinear2(mAlpha, 0, 1) == 0)
         return;
     mActive = 0;
@@ -342,11 +342,11 @@ void TrmpItem::SetMotionSpin() {
 
 void TrmpItem::MotionBob() {
     int y = mPos.y;
-    if (y > 0x80000) {
+    if (y > FX32_CONST(128)) {
         mVel.y = -FX32_ONE;
         return;
     }
-    if (y < -0x60000)
+    if (y < -FX32_CONST(96))
         mVel.y = FX32_ONE;
 }
 
@@ -379,10 +379,10 @@ void TrmpItem::SetMotionStill() {
 }
 
 void TrmpItem::StateAppear() {
-    int yScaleReady = ApproachLinear(mScale.y, 0x1000, 0xc0);
-    int xScaleReady = ApproachLinear(mScale.x, 0x1000, 0x180);
-    int zScaleReady = ApproachLinear(mScale.z, 0x1000, 0x180);
-    int responseScaleReady = ApproachLinear(mAppearScale, 0x800, 0x60);
+    int yScaleReady = ApproachLinear(mScale.y, FX32_ONE, 0xc0);
+    int xScaleReady = ApproachLinear(mScale.x, FX32_ONE, 0x180);
+    int zScaleReady = ApproachLinear(mScale.z, FX32_ONE, 0x180);
+    int responseScaleReady = ApproachLinear(mAppearScale, FX32_CONST(0.5), 0x60);
     if (yScaleReady == 0)
         return;
     if (xScaleReady == 0)
@@ -473,15 +473,15 @@ void TrmpItem::ReflectOffLine(TrampolineObjectCallbacks *jumper) {
     along = VEC_DotProduct(&itemToJumper, &mSide);
     across = VEC_DotProduct(&itemToJumper, &mForward);
 
-    if (negativeEndDistance < 0xE000 && NormalizeVec3IfNonZero(&negativeEndOffset) != 0) {
-        Vec3_MulScalarInPlace(&negativeEndOffset, 0xE000 - negativeEndDistance);
+    if (negativeEndDistance < FX32_CONST(14) && NormalizeVec3IfNonZero(&negativeEndOffset) != 0) {
+        Vec3_MulScalarInPlace(&negativeEndOffset, FX32_CONST(14) - negativeEndDistance);
         negativeEndOffset.y <<= 1;
         Vec3_MulScalar(&negativeEndCorrection, &negativeEndOffset, mAppearScale);
         VEC_Add(position, &negativeEndCorrection, position);
         VEC_Add(&pushSum, &negativeEndOffset, &pushSum);
         ((TrampolineJumperCounts *)jumper)->mItemPushCount += 1;
-    } else if (positiveEndDistance < 0xE000 && NormalizeVec3IfNonZero(&positiveEndOffset) != 0) {
-        Vec3_MulScalarInPlace(&positiveEndOffset, 0xE000 - positiveEndDistance);
+    } else if (positiveEndDistance < FX32_CONST(14) && NormalizeVec3IfNonZero(&positiveEndOffset) != 0) {
+        Vec3_MulScalarInPlace(&positiveEndOffset, FX32_CONST(14) - positiveEndDistance);
         positiveEndOffset.y <<= 1;
         Vec3_MulScalar(&positiveEndCorrection, &positiveEndOffset, mAppearScale);
         VEC_Add(position, &positiveEndCorrection, position);
@@ -1272,7 +1272,7 @@ int TrmpLine::PushJumper() {
                 offsetTimesHalfLength = FX_MUL(absoluteAlong, halfLength);
             }
 
-            if (offsetTimesHalfLength < 0x400000) {
+            if (offsetTimesHalfLength < FX32_CONST(1024)) {
                 ((TrampolineContactView *)sTrmpJumpers[jumperIndex])->contactState =
                     TRMP_CONTACT_HARD_HIT;
                 D3D_PlaySePannedLoop(NCS_SE_MGS_TRP_SUPER, mCenter.x,
@@ -1591,7 +1591,7 @@ void TrmpLine::Build(short *startPoint, short *endPoint) {
         halfLength = mHalfWidth;
         absoluteAlong = (selectedAlong < 0) ? (0 - selectedAlong) : selectedAlong;
         offsetTimesHalfLength = FX_MUL(absoluteAlong, halfLength);
-        if (offsetTimesHalfLength < 0x400000) {
+        if (offsetTimesHalfLength < FX32_CONST(1024)) {
             ((TrampolineContactView *)bestObj)->contactState = TRMP_CONTACT_HARD_HIT;
             D3D_PlaySePannedLoop(NCS_SE_MGS_TRP_SUPER, mCenter.x,
                                  (sTrmpLineWeakPitchEnd * edgeRatio +

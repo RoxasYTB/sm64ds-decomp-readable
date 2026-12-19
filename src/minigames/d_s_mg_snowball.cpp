@@ -220,7 +220,7 @@ int dScMgSnowball_c::IsInWater(int *point) {
     if (x < 0) {
         return 1;
     }
-    if (x >= 0x100000) {
+    if (x >= FX32_CONST(256)) {
         return 1;
     }
 
@@ -346,7 +346,7 @@ int dScMgSnowball_c::HitsWall(int *point) {
     x = point[0];
     if (x < 0)
         return 1;
-    if (x >= 0x100000)
+    if (x >= FX32_CONST(256))
         return 1;
     if (courseY < 0)
         tile = mTileMap[(x >> 12) / 16][0];
@@ -1226,7 +1226,7 @@ void dScMgSnowball_c::ResetScene() {
     mSoundPos = mPos;
     y = mPos.y;
     mScroll.x = 0;
-    mScroll.y = y - 0x190000;
+    mScroll.y = y - FX32_CONST(400);
 
     y = mScroll.y >> 12;
     SetBg2Offset(0x100, y);
@@ -1361,7 +1361,7 @@ s32 dScMgSnowball_c::Render() {
                     break;
                 case 3: {
                     int x = mArray2[i].x;
-                    Mg_RenderSpriteBoth(sSnowballObstacleSideSprites[x < 0x80000],
+                    Mg_RenderSpriteBoth(sSnowballObstacleSideSprites[x < FX32_CONST(128)],
                                         (x - mScroll.x) >> 0xc,
                                         ((mArray2[i].y - mScroll.y) >> 0xc) - 0x110, -1, 1);
                     break;
@@ -1645,8 +1645,8 @@ s32 dScMgSnowball_c::Behavior() {
         if (mCrashTimer < 60) {
             if (mVel.x != 0 || mVel.y != 0) {
                 speed = mVel.Len() + 0x100;
-                if (speed >= 0x8000)
-                    speed = 0x8000;
+                if (speed >= FX32_CONST(8))
+                    speed = FX32_CONST(8);
                 if (mVel.Normalize() != 0)
                     mVel.Scale(speed);
             }

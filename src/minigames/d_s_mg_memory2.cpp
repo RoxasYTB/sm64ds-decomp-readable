@@ -201,8 +201,8 @@ void dScMgMemory2_c::UpdateCursor() {
 void dScMgMemory2_c::ShowCursor() {
     mCursor.visible = 1;
     mCursor.enabled = 1;
-    mCursor.x = 966656;
-    mCursor.y = 688128;
+    mCursor.x = FX32_CONST(236);
+    mCursor.y = FX32_CONST(168);
     mCursor.blinkTimer = 0;
     mCursor.frame = 0;
 }
@@ -247,7 +247,7 @@ void dScMgMemory2_c::PlayerMove(int player) {
         return;
 
     mPlayers[player].x = targetX << 12;
-    mPlayers[player].y = -0x2c000;
+    mPlayers[player].y = -FX32_CONST(44);
     mPlayers[player].state = PLAYER_WAIT;
 }
 
@@ -258,8 +258,8 @@ void dScMgMemory2_c::PlayerDrop(int player) {
             mPlayers[player].delay = 0;
         return;
     }
-    mPlayers[player].x = 0xc000;
-    mPlayers[player].y = 0xc000;
+    mPlayers[player].x = FX32_CONST(12);
+    mPlayers[player].y = FX32_CONST(12);
     mPlayers[player].dropped = 1;
     mPlayers[player].state = PLAYER_MOVE;
     mPlayers[player].speed = 0xc00;
@@ -398,7 +398,7 @@ void dScMgMemory2_c::CardFlyAway(int cardIndex) {
     s32 precedingOffset;
     s32 scanLimit;
 
-    mCards[cardIndex].x -= 0x10000;
+    mCards[cardIndex].x -= FX32_CONST(16);
     if (mCards[cardIndex].flyAwayStarted == 0) {
         rowWidth = sMemory2FlyAwayLimitPerMode[mDifficulty];
         column = cardIndex;
@@ -894,9 +894,9 @@ void dScMgMemory2_c::ShuffleCards() {
         }
         int positionIndex;
         for (positionIndex = 0; positionIndex < 16; positionIndex++) {
-            mCards[positionIndex].x = 0x80000;
-            mCards[positionIndex].y = -0x80000;
-            mCards[positionIndex].speed = 0x8000;
+            mCards[positionIndex].x = FX32_CONST(128);
+            mCards[positionIndex].y = -FX32_CONST(128);
+            mCards[positionIndex].speed = FX32_CONST(8);
             mCards[positionIndex].visible = 1;
             mCards[positionIndex].state = 0;
         }
@@ -917,9 +917,9 @@ void dScMgMemory2_c::ShuffleCards() {
         }
         int positionIndex;
         for (positionIndex = 0; positionIndex < 18; positionIndex++) {
-            mCards[positionIndex].x = 0x80000;
-            mCards[positionIndex].y = -0x80000;
-            mCards[positionIndex].speed = 0x8000;
+            mCards[positionIndex].x = FX32_CONST(128);
+            mCards[positionIndex].y = -FX32_CONST(128);
+            mCards[positionIndex].speed = FX32_CONST(8);
             mCards[positionIndex].visible = 1;
             mCards[positionIndex].state = 0;
         }
@@ -940,9 +940,9 @@ void dScMgMemory2_c::ShuffleCards() {
         }
         int positionIndex;
         for (positionIndex = 0; positionIndex < CARD_NUM; positionIndex++) {
-            mCards[positionIndex].x = 0x80000;
-            mCards[positionIndex].y = -0x80000;
-            mCards[positionIndex].speed = 0x8000;
+            mCards[positionIndex].x = FX32_CONST(128);
+            mCards[positionIndex].y = -FX32_CONST(128);
+            mCards[positionIndex].speed = FX32_CONST(8);
             mCards[positionIndex].visible = 1;
             mCards[positionIndex].state = 0;
         }

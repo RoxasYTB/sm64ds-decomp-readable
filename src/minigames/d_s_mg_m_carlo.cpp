@@ -598,10 +598,10 @@ void dMgMCarloCardObj_c::Update(int slot) {
     case CARD_MOVING:
         ApproachLinear(mPos.x, mTarget.x, mStep.x);
         ApproachLinear(mPos.y, mTarget.y, mStep.y);
-        ApproachLinear(mLift, 0x4000, 0x300);
+        ApproachLinear(mLift, FX32_CONST(4), 0x300);
         if (mPos.Dist(&mTarget) != 0)
             return;
-        if (mLift != 0x4000)
+        if (mLift != FX32_CONST(4))
             return;
         mState = CARD_IDLE;
         ApproachLinear(sMCarloCardsMoving, 0, 1);
@@ -612,7 +612,7 @@ void dMgMCarloCardObj_c::Update(int slot) {
     case CARD_LEAVING:
         if (ApproachLinear2(mDealDelay, 0, 1) == 0)
             return;
-        ApproachLinear(mPos.x, -0x30000, 0x10000);
+        ApproachLinear(mPos.x, -FX32_CONST(48), FX32_CONST(16));
         return;
 
     default:

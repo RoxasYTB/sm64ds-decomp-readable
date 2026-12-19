@@ -868,7 +868,7 @@ extern "C" void FigureScene_Create(void) {
             break;
         case 1:
             sprite->polygonId = 0x15;
-            sprite->depth = -0x32000;
+            sprite->depth = -FX32_CONST(50);
             *sprite->frames = gMenuWork->textures[9];
             sprite->texS = 0x20;
             sprite->repeatU = 4;

@@ -848,7 +848,7 @@ int PickerScene_UpdateIntro(int t) {
         }
         {
             Ov007Camera *o = gMenuWork->cameras[0];
-            Camera_Unproject(o, 0xe8000, 0xa8000, -o->distance, &local);
+            Camera_Unproject(o, FX32_CONST(232), FX32_CONST(168), -o->distance, &local);
         }
         PickerScene_UpdatePicker();
         v = RangeRatio(t, 200, 600);
@@ -869,7 +869,7 @@ int PickerScene_UpdateIntro(int t) {
         }
         {
             int ret =
-                Picker_PullToward(s, &local, (ratio * 0xc8) >> 0xc, 0x2000, ratio * 0x12c, r8arg);
+                Picker_PullToward(s, &local, (ratio * 0xc8) >> 0xc, FX32_CONST(2), ratio * 0x12c, r8arg);
             int dv = FX_DivS32(ret << 0xc, sPickerScene->totalPoints);
             sPickerSprites->sprites[1]->alpha = dv * 0x1f;
             if (dv >= 0x1000) {
@@ -1197,7 +1197,7 @@ extern "C" void PickerScene_Create(int mode, int drawingIndex) {
             sprite->polygonId = 0x18;
         } else {
             sprite->frames[0] = gMenuWork->textures[4];
-            sprite->depth = -0x32000;
+            sprite->depth = -FX32_CONST(50);
             sprite->polygonId = 0x17;
         }
 

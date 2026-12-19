@@ -160,7 +160,7 @@ dScMg3DEsp_c::~dScMg3DEsp_c() {}
 void dMg3DEspAnimSet_c::Render()
 {
     int i;
-    Matrix4x3_FromTranslation(&gScratchMtx, 0x8c000, 0x80000, 0x40000);
+    Matrix4x3_FromTranslation(&gScratchMtx, FX32_CONST(140), FX32_CONST(128), FX32_CONST(64));
     for (i = 0; i < 3; i++) {
         if (mActive[i] != 0) {
             mModels[i].mat4x3 = gScratchMtx;
@@ -825,8 +825,8 @@ void dScMg3DEsp_c::CardSeek(int i) {
             return;
     }
 
-    mCards[i].mX = 0x80000;
-    mCards[i].mY = 0x30000;
+    mCards[i].mX = FX32_CONST(128);
+    mCards[i].mY = FX32_CONST(48);
     mCards[i].mActive = 0;
 
     if (mFlashMode == 0) {

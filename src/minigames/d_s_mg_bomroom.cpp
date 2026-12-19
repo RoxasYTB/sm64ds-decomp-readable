@@ -471,7 +471,7 @@ void dScMgBomroom_c::Marker_UpdateAll() {
 void dScMgBomroom_c::Marker_Show(int idx) {
     mMarkers[idx].state = 1;
     mMarkers[idx].gate = 1;
-    mMarkers[idx].x = 0x80000;
+    mMarkers[idx].x = FX32_CONST(128);
     mMarkers[idx].y = sBomroomMarkerY[idx] << 12;
     mMarkers[idx].timer = 0;
     mMarkers[idx].idx = 0;
@@ -563,8 +563,8 @@ void dScMgBomroom_c::TopDoor_Show() {
     mTopDoor[0].idx = 0;
     mTopDoor[0].level = 1;
     mTopDoor[0].timer = 0;
-    mTopDoor[0].x = 0x80000;
-    mTopDoor[0].y = 0x8000;
+    mTopDoor[0].x = FX32_CONST(128);
+    mTopDoor[0].y = FX32_CONST(8);
 }
 
 void dScMgBomroom_c::TopDoor_Hide() {
@@ -703,7 +703,7 @@ void dScMgBomroom_c::HatchPanel_StateAnimate(int index) {
     if (index == 0) {
         u8 level = mHatchPanels[index].level;
         if (level == 2 || level == 4) {
-            mMarkers[0].y += 0x8000;
+            mMarkers[0].y += FX32_CONST(8);
         }
     }
     if (mHatchPanels[index].level == 3 && index == 1)
@@ -975,18 +975,18 @@ void dScMgBomroom_c::Bomb_PushApart(int index) {
 
     if (x + 12 > 0x100) {
         mBombs[index].angle = 0x8000 - mBombs[index].angle;
-        mBombs[index].x = 0xF4000;
+        mBombs[index].x = FX32_CONST(244);
     } else if (x - 12 < 0) {
         mBombs[index].angle = 0x8000 - mBombs[index].angle;
-        mBombs[index].x = 0xC000;
+        mBombs[index].x = FX32_CONST(12);
     }
 
     if (y + 12 > 0xB8) {
         mBombs[index].angle = 0 - mBombs[index].angle;
-        mBombs[index].y = 0xAC000;
+        mBombs[index].y = FX32_CONST(172);
     } else if (y - 12 < 0) {
         mBombs[index].angle = 0 - mBombs[index].angle;
-        mBombs[index].y = 0xC000;
+        mBombs[index].y = FX32_CONST(12);
     }
 
     px = mBombs[index].x >> 12;
@@ -998,29 +998,29 @@ void dScMgBomroom_c::Bomb_PushApart(int index) {
         dy2 = 0x80 - py;
         if (px <= 0xC0 && py >= 0x40 && py <= 0x80) {
             mBombs[index].angle = 0x8000 - mBombs[index].angle;
-            mBombs[index].x = 0xB4000;
+            mBombs[index].x = FX32_CONST(180);
         } else if (px > 0xC0 && py < 0x40) {
             mBombs[index].angle = 0 - mBombs[index].angle;
-            mBombs[index].y = 0x34000;
+            mBombs[index].y = FX32_CONST(52);
         } else if (px > 0xC0 && py > 0x80) {
             mBombs[index].angle = 0 - mBombs[index].angle;
-            mBombs[index].y = 0x8C000;
+            mBombs[index].y = FX32_CONST(140);
         } else if (px > 0xC0 && py > 0x40 && py < 0x80) {
             if (dy1 < dy2) {
                 if (dx < dy1) {
                     mBombs[index].angle = 0x8000 - mBombs[index].angle;
-                    mBombs[index].x = 0xB4000;
+                    mBombs[index].x = FX32_CONST(180);
                 } else {
                     mBombs[index].angle = 0 - mBombs[index].angle;
-                    mBombs[index].y = 0x34000;
+                    mBombs[index].y = FX32_CONST(52);
                 }
             } else {
                 if (dx < dy2) {
                     mBombs[index].angle = 0x8000 - mBombs[index].angle;
-                    mBombs[index].x = 0xB4000;
+                    mBombs[index].x = FX32_CONST(180);
                 } else {
                     mBombs[index].angle = 0 - mBombs[index].angle;
-                    mBombs[index].y = 0x8C000;
+                    mBombs[index].y = FX32_CONST(140);
                 }
             }
         } else {
@@ -1056,37 +1056,37 @@ void dScMgBomroom_c::Bomb_PushApart(int index) {
     sy = 0x80 - py;
     if (px >= 0x40 && py >= 0x40 && py <= 0x80) {
         mBombs[index].angle = 0x8000 - mBombs[index].angle;
-        mBombs[index].x = 0x4C000;
+        mBombs[index].x = FX32_CONST(76);
         return;
     }
     if (px < 0x40 && py < 0x40) {
         mBombs[index].angle = 0 - mBombs[index].angle;
-        mBombs[index].y = 0x34000;
+        mBombs[index].y = FX32_CONST(52);
         return;
     }
     if (px < 0x40 && py > 0x80) {
         mBombs[index].angle = 0 - mBombs[index].angle;
-        mBombs[index].y = 0x8C000;
+        mBombs[index].y = FX32_CONST(140);
         return;
     }
     if (px < 0x40 && py > 0x40 && py < 0x80) {
         if (dy1 < sy) {
             if (dy2 < dy1) {
                 mBombs[index].angle = 0x8000 - mBombs[index].angle;
-                mBombs[index].x = 0x4C000;
+                mBombs[index].x = FX32_CONST(76);
                 return;
             }
             mBombs[index].angle = 0 - mBombs[index].angle;
-            mBombs[index].y = 0x34000;
+            mBombs[index].y = FX32_CONST(52);
             return;
         }
         if (dy2 < sy) {
             mBombs[index].angle = 0x8000 - mBombs[index].angle;
-            mBombs[index].x = 0x4C000;
+            mBombs[index].x = FX32_CONST(76);
             return;
         }
         mBombs[index].angle = 0 - mBombs[index].angle;
-        mBombs[index].y = 0x8C000;
+        mBombs[index].y = FX32_CONST(140);
         return;
     }
 
@@ -1264,14 +1264,14 @@ void dScMgBomroom_c::BombMarch_Exit(int index) {
     if (color != 0) {
         if (x >= 0x110) {
             mBombs[index].substate = 2;
-            mBombs[index].x = 0x80000;
-            mBombs[index].y = -0xf0000;
+            mBombs[index].x = FX32_CONST(128);
+            mBombs[index].y = -FX32_CONST(240);
         }
     } else {
         if (x <= -0x10) {
             mBombs[index].substate = 2;
-            mBombs[index].x = 0x80000;
-            mBombs[index].y = -0xf0000;
+            mBombs[index].x = FX32_CONST(128);
+            mBombs[index].y = -FX32_CONST(240);
         }
     }
     PenGate_Open(mBombs[index].color);
@@ -1344,32 +1344,32 @@ void dScMgBomroom_c::Bomb_StateInPen(int idx) {
     if (mBombs[idx].color != 0) {
         if (xv + 0xc > 0x100) {
             mBombs[idx].angle = 0x8000 - mBombs[idx].angle;
-            mBombs[idx].x = 0xf4000;
+            mBombs[idx].x = FX32_CONST(244);
         } else if (xv - 0xc < 0xc0) {
             mBombs[idx].angle = 0x8000 - mBombs[idx].angle;
-            mBombs[idx].x = 0xcc000;
+            mBombs[idx].x = FX32_CONST(204);
         }
         if (yv + 0xc > 0x80) {
             mBombs[idx].angle = -mBombs[idx].angle;
-            mBombs[idx].y = 0x74000;
+            mBombs[idx].y = FX32_CONST(116);
         } else if (yv - 0xc < 0x40) {
             mBombs[idx].angle = -mBombs[idx].angle;
-            mBombs[idx].y = 0x4c000;
+            mBombs[idx].y = FX32_CONST(76);
         }
     } else {
         if (xv + 0xc > 0x40) {
             mBombs[idx].angle = 0x8000 - mBombs[idx].angle;
-            mBombs[idx].x = 0x34000;
+            mBombs[idx].x = FX32_CONST(52);
         } else if (xv - 0xc < 0) {
             mBombs[idx].angle = 0x8000 - mBombs[idx].angle;
-            mBombs[idx].x = 0xc000;
+            mBombs[idx].x = FX32_CONST(12);
         }
         if (yv + 0xc > 0x80) {
             mBombs[idx].angle = -mBombs[idx].angle;
-            mBombs[idx].y = 0x74000;
+            mBombs[idx].y = FX32_CONST(116);
         } else if (yv - 0xc < 0x40) {
             mBombs[idx].angle = -mBombs[idx].angle;
-            mBombs[idx].y = 0x4c000;
+            mBombs[idx].y = FX32_CONST(76);
         }
     }
 }
@@ -1610,7 +1610,7 @@ void dScMgBomroom_c::SpawnBombs() {
                 mBombs[j].substate = 0;
                 mBombs[j].lineSlot = 0;
                 mBombs[j].exploded = 0;
-                mBombs[j].x = 0x80000;
+                mBombs[j].x = FX32_CONST(128);
                 mBombs[j].marchDelay = 4;
                 mBombs[j].fuse = 0x200;
                 /* The color is BOMROOM_RAND(2) rolled into rnd first: the
@@ -1634,7 +1634,7 @@ void dScMgBomroom_c::SpawnBombs() {
                         HatchPanel_Activate(0);
                     } else {
                         mBombs[j].angle = step * i + 0xa000;
-                        mBombs[j].y = 0xb8000;
+                        mBombs[j].y = FX32_CONST(184);
                         HatchPanel_Activate(1);
                     }
                 } else if (mSpawnCount & 1) {
@@ -1649,7 +1649,7 @@ void dScMgBomroom_c::SpawnBombs() {
                         mBombs[j].angle = step * (i >> 1) + 0xa800;
                     else
                         mBombs[j].angle = (BOMROOM_RAND(4) << 12) + 0xa000;
-                    mBombs[j].y = 0xb8000;
+                    mBombs[j].y = FX32_CONST(184);
                     HatchPanel_Activate(1);
                 }
                 mSpawnCount++;
@@ -1846,7 +1846,7 @@ void dScMgBomroom_c::RoundEnd_StartMarch() {
             if (mBombs[i].active != 0 && mBombs[i].state != BOMB_MARCH) {
                 mBombs[i].state = BOMB_MARCH;
                 mBombs[i].substate = 0;
-                mBombs[i].speed = 0x4000;
+                mBombs[i].speed = FX32_CONST(4);
                 if (mBombs[i].color != 0)
                     flag = 1;
                 count++;
@@ -1869,7 +1869,7 @@ void dScMgBomroom_c::RoundEnd_StartMarch() {
                 if (mWinColor == mBombs[i].color) {
                     mBombs[i].state = BOMB_MARCH;
                     mBombs[i].substate = 0;
-                    mBombs[i].speed = 0x4000;
+                    mBombs[i].speed = FX32_CONST(4);
                 }
             }
             i++;

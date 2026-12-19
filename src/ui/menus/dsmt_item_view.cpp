@@ -868,7 +868,7 @@ void ItemView_DrawNumber(Ov007ItemView *view, int number) {
          * second loop re-lays it */
         widths = (unsigned char *)gDigitWidths;
         x = x + ((-width / 2) << 12);
-        digit->screenX = x + 0xa000;
+        digit->screenX = x + FX32_CONST(10);
         d = &digits[2];
         for (j = 2; j >= 0; j--) {
             if (*d >= 0) {
