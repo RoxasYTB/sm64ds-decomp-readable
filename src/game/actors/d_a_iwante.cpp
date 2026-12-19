@@ -83,6 +83,9 @@ enum Eyerok_AssetId {
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
+/* Frames mBlendAnmModel cross-fades into a new animation over (SetAnim's numBlendFrames). */
+#define IWANTE_BLEND_FRAMES 4
+
 /* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
 #define IWANTE_CLSN_SCALE 0x199
 
@@ -469,12 +472,12 @@ int daIwante_c::CheckAttacked() {
         if (hit != 0) {
             if (mHitPoints > 0) {
                 if (mPartIdx == PART_HAND_2) {
-                    mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteDamageLAnimationFile.filePtr, 4, ANIM_PLAY_ONCE,
+                    mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteDamageLAnimationFile.filePtr, IWANTE_BLEND_FRAMES, ANIM_PLAY_ONCE,
                                            FX32_ONE, 0);
                     mTextureSequence.SetFile(*(BTP_File *)gIwanteCloseLTextureSequenceFile.filePtr, ANIM_PLAY_ONCE,
                                              FX32_ONE, 0);
                 } else {
-                    mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteDamageRAnimationFile.filePtr, 4, ANIM_PLAY_ONCE,
+                    mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteDamageRAnimationFile.filePtr, IWANTE_BLEND_FRAMES, ANIM_PLAY_ONCE,
                                            FX32_ONE, 0);
                     mTextureSequence.SetFile(*(BTP_File *)gIwanteCloseRTextureSequenceFile.filePtr, ANIM_PLAY_ONCE,
                                              FX32_ONE, 0);
@@ -572,9 +575,9 @@ void daIwante_c::BeginVulnerable() {
     mFlags = 0x10000000;
     mdCcAcPos_c.flags |= DCC_CHAR_MOVEMENT;
     if (mPartIdx == PART_HAND_2) {
-        mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteWaitLAnimationFile.filePtr, 4, ANIM_LOOP, FX32_ONE, 0);
+        mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteWaitLAnimationFile.filePtr, IWANTE_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0);
     } else {
-        mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteWaitRAnimationFile.filePtr, 4, ANIM_LOOP, FX32_ONE, 0);
+        mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteWaitRAnimationFile.filePtr, IWANTE_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0);
     }
     mStateWork1 = 1;
 }
@@ -587,10 +590,10 @@ void daIwante_c::BeginVulnerable() {
  * HIT_SPIN_OR_GROUND_POUND, and sets mFlags to 0. */
 void daIwante_c::EndVulnerable() {
     if (mPartIdx == PART_HAND_2) {
-        mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteWaitEndLAnimationFile.filePtr, 4, ANIM_PLAY_ONCE, FX32_ONE, 0);
+        mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteWaitEndLAnimationFile.filePtr, IWANTE_BLEND_FRAMES, ANIM_PLAY_ONCE, FX32_ONE, 0);
         mTextureSequence.SetFile(*(BTP_File *)gIwanteCloseLTextureSequenceFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
     } else {
-        mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteWaitEndRAnimationFile.filePtr, 4, ANIM_PLAY_ONCE, FX32_ONE, 0);
+        mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteWaitEndRAnimationFile.filePtr, IWANTE_BLEND_FRAMES, ANIM_PLAY_ONCE, FX32_ONE, 0);
         mTextureSequence.SetFile(*(BTP_File *)gIwanteCloseRTextureSequenceFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
     }
     mBlendAnmModel.speed = FX32_ONE;
@@ -611,10 +614,10 @@ void daIwante_c::EndVulnerable() {
 void daIwante_c::SetLoweredPose() {
 
     if (mPartIdx == PART_HAND_2) {
-        mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteWaitEndLAnimationFile.filePtr, 4, ANIM_PLAY_ONCE, FX32_ONE, 0);
+        mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteWaitEndLAnimationFile.filePtr, IWANTE_BLEND_FRAMES, ANIM_PLAY_ONCE, FX32_ONE, 0);
         mTextureSequence.SetFile(*(BTP_File *)gIwanteOpenLTextureSequenceFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
     } else {
-        mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteWaitEndRAnimationFile.filePtr, 4, ANIM_PLAY_ONCE, FX32_ONE, 0);
+        mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteWaitEndRAnimationFile.filePtr, IWANTE_BLEND_FRAMES, ANIM_PLAY_ONCE, FX32_ONE, 0);
         mTextureSequence.SetFile(*(BTP_File *)gIwanteOpenRTextureSequenceFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
     }
 
@@ -815,9 +818,9 @@ int daIwante_c::HandDefeatEnter() {
     mSubState = 0;
     mHorzSpeed = -FX32_CONST(10);
     if (mPartIdx == PART_HAND_2) {
-        mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteDeadLAnimationFile.filePtr, 4, ANIM_PLAY_ONCE, FX32_ONE, 0);
+        mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteDeadLAnimationFile.filePtr, IWANTE_BLEND_FRAMES, ANIM_PLAY_ONCE, FX32_ONE, 0);
     } else {
-        mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteDeadRAnimationFile.filePtr, 4, ANIM_PLAY_ONCE, FX32_ONE, 0);
+        mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteDeadRAnimationFile.filePtr, IWANTE_BLEND_FRAMES, ANIM_PLAY_ONCE, FX32_ONE, 0);
     }
     return 1;
 }
@@ -1744,10 +1747,10 @@ int daIwante_c::HandRiseExecute() {
  * (speed 0) and clears the work words. */
 int daIwante_c::HandRiseEnter() {
     if (mPartIdx == PART_HAND_2) {
-        mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteWakeUpLAnimationFile.filePtr, 4, ANIM_PLAY_ONCE, FX32_ONE, 0);
+        mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteWakeUpLAnimationFile.filePtr, IWANTE_BLEND_FRAMES, ANIM_PLAY_ONCE, FX32_ONE, 0);
         mTextureSequence.SetFile(*(BTP_File *)gIwanteCloseLTextureSequenceFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
     } else {
-        mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteWakeUpRAnimationFile.filePtr, 4, ANIM_PLAY_ONCE, FX32_ONE, 0);
+        mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteWakeUpRAnimationFile.filePtr, IWANTE_BLEND_FRAMES, ANIM_PLAY_ONCE, FX32_ONE, 0);
         mTextureSequence.SetFile(*(BTP_File *)gIwanteCloseRTextureSequenceFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
     }
     mBlendAnmModel.speed = 0;

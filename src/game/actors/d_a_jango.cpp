@@ -57,6 +57,9 @@ enum daJango_c_AssetId {
 #include "LevelRng.h"
 #include "nitro/fx/fx_cp.h"
 
+/* Frames mBlendAnmModel cross-fades into a new animation over (SetAnim's numBlendFrames). */
+#define JANGO_BLEND_FRAMES 4
+
 /* Positions are shifted right by this to build a model or shadow matrix translation. */
 #define JANGO_POS_SHIFT 3
 /* decl_common.h deliberately NOT included; AngleDiff is declared locally. */
@@ -514,7 +517,7 @@ int daJango_c::EnterFlyPathState() {
         mStateTimer = 60;
     }
 
-    mBlendAnmModel.SetAnim(*(BCA_File *)gJangoFlyAnimationFile.filePtr, 4, ANIM_LOOP, FX32_ONE, 0);
+    mBlendAnmModel.SetAnim(*(BCA_File *)gJangoFlyAnimationFile.filePtr, JANGO_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
 
@@ -621,7 +624,7 @@ int daJango_c::EnterCircleState() {
         mHitPlayer = 0;
     }
     mLeaveDelay = 0;
-    mBlendAnmModel.SetAnim(*(BCA_File *)gJangoFlyAnimationFile.filePtr, 4, ANIM_LOOP, FX32_ONE, 0);
+    mBlendAnmModel.SetAnim(*(BCA_File *)gJangoFlyAnimationFile.filePtr, JANGO_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0);
     if (mSilverStarFlag == 2 || (unsigned char)(signed char)(gCurrentSublevel - 0x18) <= 1) {
         mLeaveDelay = 2;
         mStateTimer = 0;
@@ -737,7 +740,7 @@ int daJango_c::UpdateCircleState() {
 
     if (angD < DEG(4.21875)) {
         if (mStateParam == 1) {
-            mBlendAnmModel.SetAnim(*(BCA_File *)gJangoFlyAnimationFile.filePtr, 4, ANIM_LOOP, FX32_ONE, 0);
+            mBlendAnmModel.SetAnim(*(BCA_File *)gJangoFlyAnimationFile.filePtr, JANGO_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0);
             if (mSilverStarFlag == 2 || (unsigned)(u8)(s8)(gCurrentSublevel - 0x18) <= 1u) {
                 mLeaveDelay--;
                 if (mLeaveDelay <= 0) {
@@ -747,7 +750,7 @@ int daJango_c::UpdateCircleState() {
             mStateParam = 2;
         }
     } else if (mStateParam == 0) {
-        mBlendAnmModel.SetAnim(*(BCA_File *)gJangoAttackAnimationFile.filePtr, 4, ANIM_LOOP, FX32_ONE, 0);
+        mBlendAnmModel.SetAnim(*(BCA_File *)gJangoAttackAnimationFile.filePtr, JANGO_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0);
         mStateParam++;
     }
 
@@ -795,7 +798,7 @@ int daJango_c::EnterSwoopState() {
     mSpeed.z = 0;
     PlayBank3SoundAtPosition(SND_AT_SWOOP_ENTER, &mCamSpacePos);
     mStateParam = ((((unsigned)RandomIntInternal(&gActorRng.value) >> 8) & 3) << 8) + 0x300;
-    mBlendAnmModel.SetAnim(*(BCA_File *)gJangoAttackAnimationFile.filePtr, 4, ANIM_LOOP, FX32_ONE, 0);
+    mBlendAnmModel.SetAnim(*(BCA_File *)gJangoAttackAnimationFile.filePtr, JANGO_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
 
@@ -879,7 +882,7 @@ int daJango_c::UpdateSwoopState() {
    the velocity words and mVertAccel. */
 int daJango_c::EnterHurtState() {
     dActor_c* found;
-    mBlendAnmModel.SetAnim(*(BCA_File *)gJangoDamageAnimationFile.filePtr, 4, ANIM_PLAY_ONCE, FX32_ONE, 0);
+    mBlendAnmModel.SetAnim(*(BCA_File *)gJangoDamageAnimationFile.filePtr, JANGO_BLEND_FRAMES, ANIM_PLAY_ONCE, FX32_ONE, 0);
     mStateParam = 1;
     if (mHeldActorID != 0 && (found = dActor_c::FindWithID(mHeldActorID)) != 0) {
         found->mVertAccel = -FX32_CONST(2);
@@ -932,7 +935,7 @@ int daJango_c::EnterRiseState() {
     mSpeed.y = 0;
     mSpeed.z = 0;
     mVertAccel = 0;
-    mBlendAnmModel.SetAnim(*(BCA_File *)gJangoFlyAnimationFile.filePtr, 4, ANIM_LOOP, FX32_ONE, 0);
+    mBlendAnmModel.SetAnim(*(BCA_File *)gJangoFlyAnimationFile.filePtr, JANGO_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
 

@@ -48,6 +48,9 @@ enum daMoray_c_AssetId {
 #include "nitro/fx/fx.h"
 #include "nitro/fx/fx_cp.h"
 
+/* Frames mBlendAnmModel cross-fades into a new animation over (SetAnim's numBlendFrames). */
+#define MORAY_BLEND_FRAMES 8
+
 /* Positions are shifted right by this to build a model or shadow matrix translation. */
 #define MORAY_POS_SHIFT 3
 
@@ -299,7 +302,7 @@ int daMoray_c::StatePathSwimMain() {
 
 /* Path-swim init: the looping swim animation. */
 int daMoray_c::StatePathSwimInit() {
-    this->mBlendAnmModel.SetAnim(*(BCA_File *)gMoraySwimAnimationFile.filePtr, 8, ANIM_LOOP, FX32_ONE, 0);
+    this->mBlendAnmModel.SetAnim(*(BCA_File *)gMoraySwimAnimationFile.filePtr, MORAY_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
 
@@ -337,7 +340,7 @@ int daMoray_c::StateLungeMain() {
 
 /* Lunge init: bite animation with flag bit 30, and the lunge sound. */
 int daMoray_c::StateLungeInit() {
-    this->mBlendAnmModel.SetAnim(*(BCA_File *)gMoraySearchAnimationFile.filePtr, 8, ANIM_PLAY_ONCE, FX32_ONE,
+    this->mBlendAnmModel.SetAnim(*(BCA_File *)gMoraySearchAnimationFile.filePtr, MORAY_BLEND_FRAMES, ANIM_PLAY_ONCE, FX32_ONE,
                                  0);
     PlayBank3SoundAtPosition(NCS_SE_SCT_UTU_VOICE, &this->mCamSpacePos);
     return 1;
@@ -370,7 +373,7 @@ int daMoray_c::StateSwimOutMain() {
 int daMoray_c::StateSwimOutInit() {
     this->mUnusedIdleWord = 0;
     PlayBank3SoundAtPosition(NCS_SE_SCT_UTU_VOICE, &this->mCamSpacePos);
-    this->mBlendAnmModel.SetAnim(*(BCA_File *)gMoraySwimStartAnimationFile.filePtr, 8, ANIM_LOOP, FX32_ONE, 0);
+    this->mBlendAnmModel.SetAnim(*(BCA_File *)gMoraySwimStartAnimationFile.filePtr, MORAY_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
 
@@ -457,7 +460,7 @@ int daMoray_c::StateDenWaitMain() {
 /* Den-wait init: the idle animation. */
 int daMoray_c::StateDenWaitInit() {
     this->mUnusedIdleWord = 0;
-    this->mBlendAnmModel.SetAnim(*(BCA_File *)gMoraySwimStartAnimationFile.filePtr, 8, ANIM_LOOP, FX32_ONE, 0);
+    this->mBlendAnmModel.SetAnim(*(BCA_File *)gMoraySwimStartAnimationFile.filePtr, MORAY_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
 
