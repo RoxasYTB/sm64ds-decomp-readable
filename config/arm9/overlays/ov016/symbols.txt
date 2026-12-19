@@ -116,7 +116,7 @@ _ZTV9daMoray_c kind:data(any) addr:0x02114958
 sKiFuneClpsBlocks kind:data(any) addr:0x021149d4
 _ZTI14daObjKi_Fune_c kind:data(any) addr:0x021149dc
 _ZTS14daObjKi_Fune_c kind:data(any) addr:0x021149e8
-data_ov016_021149f0 kind:data(any) addr:0x021149f0 ambiguous
+TypeNameTail_daObjKi_Fune_c kind:data(any) addr:0x021149f0 ambiguous
 g_profile_KI_FUNE kind:data(any) addr:0x021149fc ambiguous
 g_profile_KI_FUNE_UP kind:data(any) addr:0x02114a18 ambiguous
 _ZTV14daObjKi_Fune_c kind:data(any) addr:0x02114a3c

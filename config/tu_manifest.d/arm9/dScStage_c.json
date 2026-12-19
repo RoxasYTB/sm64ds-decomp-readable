@@ -14,7 +14,7 @@
     "UpdateMessage (0x0201cb7c) is a dScStage_c static that the linker placed with the message system, far below this range; it is not claimed here.",
     "func_02029408, previously described as a foreign helper, is the pause-gate query (daPly_c::CanPause on the current player, gPlayers[gLocalPlayerId]) that PS_Init opens with.",
     "module sinit corroboration: arm9 is one under-segmented unit, so sinit attribution does not narrow this TU.",
-    "static initializer: __sinit_02074e84 (.init 0x02074e84..0x02074edc, .ctor word 0x02086b88) stores _ZTVN8dGraph_c10callback_cE then _ZTVN10dScStage_c15graphCallback_cE into sStageGraphCallback and constructs data_0209f43c with _ZN8dClipperC1Ev, registering _ZN8dClipperD1Ev through the node at gStarMarkerTypesDtorNode. The node, the player list, the graph callback (sStageGraphCallbackMatrix is its +4), the nine cap slots, STAR_MARKERS and the clipper sit inside this TU's .bss. The next initializer, 0x02074edc, is d_scene.cpp.",
+    "static initializer: __sinit_02074e84 (.init 0x02074e84..0x02074edc, .ctor word 0x02086b88) stores _ZTVN8dGraph_c10callback_cE then _ZTVN10dScStage_c15graphCallback_cE into sStageGraphCallback and constructs data_0209f43c with _ZN8dClipperC1Ev, registering _ZN8dClipperD1Ev through the node at gClipperDtorNode. The node, the player list, the graph callback (sStageGraphCallbackMatrix is its +4), the nine cap slots, STAR_MARKERS and the clipper sit inside this TU's .bss. The next initializer, 0x02074edc, is d_scene.cpp.",
     ".bss EDGES: 0x0209f1ec..0x0209f5b8 is one size-sorted run. mwcc places a TU's .bss objects in ascending size, so it climbs from the 1-byte flags at 0x0209f1ec through the u16s (0x0209f300), the words, the u16[4]/u8[9]/u8[12] arrays, the 0x10/0x20/0x24/0x30 tables and dClipper, to the ControllerInput[4] records (0x0209f498) and the 0xc0 death table (0x0209f4f8). BOTTOM: 0x0209f1e8 is d_s_boot's (its only readers are dScBoot_c::InitResources and dScBoot_c::Behavior), and 0x0209f1d8..0x0209f1e8 belongs to the soft-reset TU below it. TOP: the death table ends at 0x0209f5b8, where the size drops back to d_scene.cpp's objects.",
     "All but five objects are read from this TU's .text or .init (config/arm9/relocs.txt); gLastCollectedStarId, gShowRedCoinMarkers, gCameraZoomUnusedFlag, gLevelEntryBand and data_0209f33c are read only by other TUs, and they are claimed because they sit between this TU's own objects in its size-sorted run, and a linker never interleaves two TUs' .bss. 57 have no reader outside it (config/**/relocs.txt, overlays included) and are file-scope statics here, published global through symbol_binding_rewrites; the rest are read by other TUs or overlays and stay global. Interior labels (gNumRedCoinsOfPlayer1, gNumStageStarsOfPlayer1, sStageGraphCallbackMatrix, gControllerInputsHeld..gControllerInputsMode) name addresses inside owned objects and are left as externs."
   ],
@@ -1724,7 +1724,7 @@
       "evidence": "u8[12]. Read here by SetStarMarker. Read outside this TU by dMap_c::Behavior and dMap_c::Render (ov002), so global."
     },
     {
-      "symbol": "gStarMarkerTypesDtorNode",
+      "symbol": "gClipperDtorNode",
       "address": "0x0209f388",
       "size": "0xc",
       "evidence": "compiler-generated destructor-registration node for data_0209f43c (mwcc emits it as @834); retail __sinit_02074e84 passes it as the third __register_global_object argument",
@@ -1793,7 +1793,7 @@
     "The factory's `new dScStage_c()` inlines the base constructor chain, which makes the compiler emit dScene_c's and dBase_c's D2 as standalone fallback bodies; neither has a cartridge home, so both are deadstripped (the same cell as arm9/dScBoot_c_classInit).",
     "The free functions keep their unmangled C names through extern \"C\"; Event's accessors stay in `namespace Event`; Fog::Init stays a mangled-name extern \"C\" definition (Fix12 by value).",
     "LOCAL WORKER NOTE: this machine's stock dump is the EU image (gamecode ASMP), so the scratch link built ROM sha256 d1506e90efae5e2d2cf119926a4ac2a291bd5ca78349d09d5024e1a918c478e8 -- byte-identical to this tree's stock build and to the strict baseline control -- while the recorded rom.sha256 carries the fleet-canonical stock SHA-256 that every other intact entry on main shares (d1506e90efae5e2d2cf119926a4ac2a291bd5ca78349d09d5024e1a918c478e8). The divergent bytes are NDS container/packaging fields outside every module range; the content proof is identical either way (moduleSetSha256 f9852ffaf80ef19662ab5535df4b13b935188ac3087b5b1d4561c089e4dd802b, symbol inventory and tuRanges all equal the canonical records).",
-    "Static initializer folded: sStageGraphCallback (dScStage_c::graphCallback_c) and data_0209f43c (dClipper) are defined in this TU. mwcc emits __sinit_d_s_stage_methods.cpp, its .ctor word, and the registration node @834, renamed to gStarMarkerTypesDtorNode because ov032 already uses @834. The handwritten src/unnamed/arm9/0207/__sinit_02074e84.cpp is retired."
+    "Static initializer folded: sStageGraphCallback (dScStage_c::graphCallback_c) and data_0209f43c (dClipper) are defined in this TU. mwcc emits __sinit_d_s_stage_methods.cpp, its .ctor word, and the registration node @834, renamed to gClipperDtorNode because ov032 already uses @834. The handwritten src/unnamed/arm9/0207/__sinit_02074e84.cpp is retired."
   ],
   "compiler_only_output": [
     {
@@ -2812,7 +2812,7 @@
   "defined_symbol_renames": [
     {
       "from": "@788",
-      "to": "gStarMarkerTypesDtorNode",
+      "to": "gClipperDtorNode",
       "evidence": "compiler temp: the destructor-registration node for data_0209f43c. mwcc numbers it @834 here, and ov032 already defines @834, so it keeps the configured address name Re-keyed from @837 to @845 when the TU included nitro/fx/fx_trig.h (#821). Re-keyed from @845 to @848 when the TU included nitro/gx/gx_bgcnt.h for the NitroSDK BG getters (measured from the compiled object). Re-keyed from @845 to @861 when the TU's coined G3X/G3i/G2x declarations gave way to the NitroSDK prototypes in nitro/gx/g3x.h, g3_util.h and g2.h (measured from the compiled object). Re-keyed -6 when the coined heap-allocator headers were retired for nnsys/fnd.h. Re-keyed from @845 to @766 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @779 to @782 when G2_GetOBJCharPtr moved into nitro/gx/gx_bgcnt.h beside G2S_GetOBJCharPtr (measured from the compiled object). Re-keyed from @782 to @819 when math/CalcLib.h gained its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @820 to @817 when Matrix4x3 became one flat fx32 m[12] (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @817 to @819 when Matrix4x3 became a union of its twelve words and its r/t rows (#821) (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @819 to @865 when the TU included private/player_input_record.h (and through it nitro/spi/tp.h) for the LINK_SYNC_* indices (measured from the compiled object: same section, value, size and de-numbered name). Re-keyed from @865 to @819 when d_s_stage_methods.cpp took the link settings constants and prototypes from LinkSettings.h instead of private/player_input_record.h (no nitro/spi/tp.h) (measured from the compiled object). Re-keyed from @819 to @825 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @825 to @788 when math/CalcLib.h retired its inline Vector3 VEC_* overloads (#5207) (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ],
@@ -2830,7 +2830,7 @@
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"
     },
     {
-      "symbol": "gStarMarkerTypesDtorNode",
+      "symbol": "gClipperDtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local destructor-registration node is a configured initializer relocation destination at 0x0209f388"
@@ -3254,7 +3254,7 @@
       "source": "0x02074ed8",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "gStarMarkerTypesDtorNode",
+      "symbol": "gClipperDtorNode",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x0209f388"

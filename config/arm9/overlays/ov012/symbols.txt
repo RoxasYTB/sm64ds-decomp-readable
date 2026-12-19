@@ -62,21 +62,21 @@ _ZTI16daObjC0_Switch_c kind:data(any) addr:0x02112300
 _ZTS16daObjC0_Switch_c kind:data(any) addr:0x0211230c
 g_profile_C0_SWITCH kind:data(any) addr:0x02112320 ambiguous
 _ZTV16daObjC0_Switch_c kind:data(any) addr:0x02112344
-data_ov012_02112358 kind:data(any) addr:0x02112358 ambiguous
-data_ov012_02112368 kind:data(any) addr:0x02112368 ambiguous
+VTable_daObjC0_Switch_c_Words5To8 kind:data(any) addr:0x02112358 ambiguous
+VTable_daObjC0_Switch_c_Words9To31 kind:data(any) addr:0x02112368 ambiguous
 _ZTI14daObjC0Water_c kind:data(any) addr:0x021123c4
 _ZTS14daObjC0Water_c kind:data(any) addr:0x021123d0
 g_profile_C0_WATER kind:data(any) addr:0x021123e4 ambiguous
-data_ov012_021123f4 kind:data(any) addr:0x021123f4 ambiguous
-data_ov012_02112404 kind:data(any) addr:0x02112404 ambiguous
+ProfileTail_C0_WATER_Words4To7 kind:data(any) addr:0x021123f4 ambiguous
+ProfileTail_C0_WATER_Words8To8 kind:data(any) addr:0x02112404 ambiguous
 _ZTV14daObjC0Water_c kind:data(any) addr:0x02112408
-data_ov012_0211241c kind:data(any) addr:0x0211241c ambiguous
-data_ov012_02112428 kind:data(any) addr:0x02112428 ambiguous
-data_ov012_02112434 kind:data(any) addr:0x02112434 ambiguous
-data_ov012_02112438 kind:data(any) addr:0x02112438 ambiguous
-data_ov012_0211244c kind:data(any) addr:0x0211244c ambiguous
-data_ov012_02112464 kind:data(any) addr:0x02112464 ambiguous
-data_ov012_02112494 kind:data(any) addr:0x02112494 ambiguous
+VTable_daObjC0Water_c_Words5To7 kind:data(any) addr:0x0211241c ambiguous
+VTable_daObjC0Water_c_Words8To10 kind:data(any) addr:0x02112428 ambiguous
+VTable_daObjC0Water_c_Words11To11 kind:data(any) addr:0x02112434 ambiguous
+VTable_daObjC0Water_c_Words12To16 kind:data(any) addr:0x02112438 ambiguous
+VTable_daObjC0Water_c_Words17To22 kind:data(any) addr:0x0211244c ambiguous
+VTable_daObjC0Water_c_Words23To34 kind:data(any) addr:0x02112464 ambiguous
+VTable_daObjC0Water_c_Words35To37 kind:data(any) addr:0x02112494 ambiguous
 gC0SwitchCollisionFile kind:bss addr:0x021124a0
 gC0SwitchModelFile kind:bss addr:0x021124a8
 @390 kind:bss addr:0x021124b0

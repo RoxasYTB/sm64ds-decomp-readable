@@ -4794,7 +4794,7 @@ sMenuButtonTileOffsets kind:bss addr:0x0209f360
 sCameraTouchMasks kind:bss addr:0x0209f368
 gMapCapIconCharacters kind:bss addr:0x0209f370
 gStarMarkerTypes kind:bss addr:0x0209f37c
-gStarMarkerTypesDtorNode kind:bss addr:0x0209f388
+gClipperDtorNode kind:bss addr:0x0209f388
 gPlayers kind:bss addr:0x0209f394
 gSpikeBombs kind:bss addr:0x0209f3a4
 sStageGraphCallback kind:bss addr:0x0209f3c4
@@ -4894,7 +4894,7 @@ sMBJobDone kind:bss addr:0x020a0c64
 sMBGraphCallback kind:bss addr:0x020a0c68
 gDefaultClps kind:bss addr:0x020a0c78
 gActiveMeshColliders kind:bss addr:0x020a0c80
-gActiveMeshCollidersDtorNode kind:bss addr:0x020a0ce0
+gKcScratchPcDtorNode kind:bss addr:0x020a0ce0
 gKcScratchPc kind:bss addr:0x020a0cec
 @260 kind:bss addr:0x020a0d00
 gKcMbgScratchLine kind:bss addr:0x020a0d0c

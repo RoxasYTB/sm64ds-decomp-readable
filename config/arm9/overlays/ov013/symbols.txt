@@ -57,19 +57,19 @@ sCastle2fArea3Objects kind:data(any) addr:0x02111e18
 sCastle2fPathNodes kind:data(any) addr:0x02111f18
 _ZTI18daObjClockHuriko_c kind:data(any) addr:0x021120e0
 _ZTS18daObjClockHuriko_c kind:data(any) addr:0x021120ec
-data_ov013_021120f8 kind:data(any) addr:0x021120f8 ambiguous
+TypeNameTail_daObjClockHuriko_c kind:data(any) addr:0x021120f8 ambiguous
 g_profile_CLOCK_HURIKO kind:data(any) addr:0x02112104 ambiguous
 _ZTV18daObjClockHuriko_c kind:data(any) addr:0x02112128
-data_ov013_02112138 kind:data(any) addr:0x02112138 ambiguous
-data_ov013_02112158 kind:data(any) addr:0x02112158 ambiguous
-data_ov013_02112178 kind:data(any) addr:0x02112178 ambiguous
-data_ov013_02112198 kind:data(any) addr:0x02112198 ambiguous
+VTable_daObjClockHuriko_c_Words4To11 kind:data(any) addr:0x02112138 ambiguous
+VTable_daObjClockHuriko_c_Words12To19 kind:data(any) addr:0x02112158 ambiguous
+VTable_daObjClockHuriko_c_Words20To27 kind:data(any) addr:0x02112178 ambiguous
+VTable_daObjClockHuriko_c_Words28To30 kind:data(any) addr:0x02112198 ambiguous
 _ZTI12daObjClock_c kind:data(any) addr:0x021121a4
 _ZTS12daObjClock_c kind:data(any) addr:0x021121b0
 g_profile_CLOCK_LONG kind:data(any) addr:0x021121c0 ambiguous
 g_profile_CLOCK_SHORT kind:data(any) addr:0x021121dc ambiguous
 _ZTV12daObjClock_c kind:data(any) addr:0x02112200
-data_ov013_0211227c kind:data(any) addr:0x0211227c ambiguous
+VTable_daObjClock_c_Words31To31 kind:data(any) addr:0x0211227c ambiguous
 gC2HurikoModelFile kind:bss addr:0x02112280
 @282 kind:bss addr:0x02112288
 gC2HariShortModelFile kind:bss addr:0x02112294

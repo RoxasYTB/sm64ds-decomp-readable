@@ -84,12 +84,12 @@ _ZTI10daPgRcer_c kind:data(any) addr:0x021132d0
 _ZTS10daPgRcer_c kind:data(any) addr:0x021132dc
 g_profile_PENGUIN_RACER kind:data(any) addr:0x021132ec ambiguous
 _ZTV10daPgRcer_c kind:data(any) addr:0x02113310
-data_ov019_02113344 kind:data(any) addr:0x02113344 ambiguous
+VTable_daPgRcer_c_Words13To30 kind:data(any) addr:0x02113344 ambiguous
 _ZTI10daSldMng_c kind:data(any) addr:0x0211338c
 _ZTS10daSldMng_c kind:data(any) addr:0x02113398
 g_profile_SLIDER_MANAGER kind:data(any) addr:0x021133a8 ambiguous
 _ZTV10daSldMng_c kind:data(any) addr:0x021133cc
-data_ov019_02113434 kind:data(any) addr:0x02113434 ambiguous
+VTable_daSldMng_c_Words26To36 kind:data(any) addr:0x02113434 ambiguous
 gPenguinJumpEdAnimationFile kind:bss addr:0x02113460
 gOV019PenguinWait1TextureSequenceFile kind:bss addr:0x02113468
 gOV019PenguinWait1AnimationFile kind:bss addr:0x02113470
@@ -119,5 +119,5 @@ sOV019PenguinAngryTextureSequenceFileDtorNode kind:bss addr:0x02113560
 sPgRcerStates kind:bss(size=0x60) addr:0x0211356c
 @203 kind:bss addr:0x021135cc
 sSldMngPos kind:bss addr:0x021135d8
-data_ov019_021135e4 kind:bss addr:0x021135e4 ambiguous
-data_ov019_021135f4 kind:bss addr:0x021135f4 ambiguous
+sSldMngPosTail kind:bss addr:0x021135e4 ambiguous
+sSldMngPosEnd kind:bss addr:0x021135f4 ambiguous
