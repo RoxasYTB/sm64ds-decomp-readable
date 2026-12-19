@@ -51,6 +51,7 @@
 #include "SpawnInfo.h"
 #include "LevelRng.h"
 #include "math/CalcLib.h"
+#include "mg_banner_ids.h"
 
 /* Behavior's phase (mPhase) */
 #define PACHINKO_SETUP   0
@@ -2101,7 +2102,7 @@ s32 dScMgPachinko_c::Behavior()
 {
     switch (mPhase) {
     case PACHINKO_SETUP:
-        FreeGfxSlotsById(0x1d);
+        FreeGfxSlotsById(MG_BANNER_NONE);
         ResetRound();
         Pipe_ResetAll();
         Target_ShowAll();

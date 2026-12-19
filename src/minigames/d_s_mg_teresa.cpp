@@ -1474,7 +1474,7 @@ void dScMgTeresa_c::CheckRevealDone()
     }
     if (found != 0)
         return;
-    FreeGfxSlotsById(0xc);
+    FreeGfxSlotsById(MG_BANNER_START);
     mRevealDone++;
 }
 
@@ -2153,7 +2153,7 @@ void dScMgTeresa_c::Scene_StatePlay() {
     if (mBannerTimer != 0) {
         mBannerTimer -= 1;
         if (mBannerTimer == 0) {
-            FreeGfxSlotsById(0xd);
+            FreeGfxSlotsById(MG_BANNER_LEVEL);
             if (mPromptBlinkCount == 0) {
                 mPromptEnabled = 1;
                 mPromptBlinkCount = 1;
@@ -2245,10 +2245,10 @@ void dScMgTeresa_c::PaintSquare(int cx, int cy, int val, int n)
 #pragma pop
 
 /* Slot 20, OnNewRecord (see dScMgBase_c.h). A thunk:
-   FreeGfxSlotsById(8). */
+   FreeGfxSlotsById(MG_BANNER_GAME_OVER). */
 void dScMgTeresa_c::OnNewRecord()
 {
-    FreeGfxSlotsById(8);
+    FreeGfxSlotsById(MG_BANNER_GAME_OVER);
 }
 
 /* Vtable slot 18, an override of dScMgBase_c::StartRound(int). The
@@ -2282,7 +2282,7 @@ void dScMgTeresa_c::StartRound(int reset) {
     val = 0x1111;
     MI_CpuFill16(dst, val, 0x6000);
     mSceneState = SCENE_INIT;
-    FreeGfxSlotsById(0x1d);
+    FreeGfxSlotsById(MG_BANNER_NONE);
     mBannerTimer = 32;
     Mg_ShowBanner(MG_BANNER_LEVEL, 0x80, 0xa8, 1, -1, MG_BANNER_STYLE_AUTO);
     void *h = LoadFile(ASSET_D_2D_MG_TERESA_NCG_BIN);

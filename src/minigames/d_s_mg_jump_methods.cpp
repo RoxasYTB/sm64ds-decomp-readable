@@ -295,7 +295,7 @@ void dScMgJump_c::State_Intro()
     mStateTimer--;
     left = mStateTimer;
     if (left == 0) {
-        FreeGfxSlotsById(0x1d);
+        FreeGfxSlotsById(MG_BANNER_NONE);
         if (mPromptBlinkCount == 0) {
             mPromptEnabled = 1;
             mPromptBlinkCount = 1;

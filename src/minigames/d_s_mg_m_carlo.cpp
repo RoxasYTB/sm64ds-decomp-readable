@@ -30,6 +30,7 @@ enum d_s_mg_m_carlo_AssetId { ASSET_D_2D_MG_CARD_NCL_BIN = 0x00bb };
 #include "Vector2.h"
 #include "sound_data.h"
 #include "mg_limits.h"
+#include "mg_banner_ids.h"
 extern "C" void FreeGfxSlotsById(int);
 extern "C" void Hud_RenderSprite(OamAttr *attr, int, int, int, int);
 extern "C" s32 GetGameLanguage(void);
@@ -191,7 +192,7 @@ void dScMgMCarlo_c::StartRound(int arg) {
 int dScMgMCarlo_c::CanEndState(int mode) {
     switch (mRoundState) {
     case STATE_FREE_GFX:
-        FreeGfxSlotsById(0x1d);
+        FreeGfxSlotsById(MG_BANNER_NONE);
         mRoundState += 1;
         break;
     case STATE_WAIT_DEALER:

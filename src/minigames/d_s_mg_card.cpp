@@ -256,9 +256,9 @@ int dScMgCard_c::CanEndState(int mode)
     case 0xe: {
         int r = dScMgCard_c::CompareHands(mArray1, mArray2);
         if (r == -1)
-            FreeGfxSlotsById(0xa);
+            FreeGfxSlotsById(MG_BANNER_TOO_BAD);
         else if (r == 1)
-            FreeGfxSlotsById(9);
+            FreeGfxSlotsById(MG_BANNER_YOU_WIN);
         mStateTimer = 0;
         mState += 1;
         break;
@@ -291,7 +291,7 @@ int dScMgCard_c::CanEndState(int mode)
             }
         } else {
             if (ApproachLinear2(mStateTimer, 0, 1) != 0)
-                FreeGfxSlotsById(0x1d);
+                FreeGfxSlotsById(MG_BANNER_NONE);
         }
         break;
     case 0x11: {

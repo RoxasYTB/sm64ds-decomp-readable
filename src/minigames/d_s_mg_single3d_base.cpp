@@ -31,6 +31,7 @@ enum d_s_mg_single3_d_base_AssetId {
 #include "nitro/gx/g2.h"
 #include "nitro/gx/g3x.h"
 #include "mg_display_mode_ids.h"
+#include "mg_banner_ids.h"
 
 /* Files loaded by id: the ov000 file table and the archives name them. */
 #define ASSET_D_2D_MG_COMMON_NCL_BIN 0x00c3
@@ -98,7 +99,7 @@ void dScMgSingle3DBase_c::InitEngines()
     gFrameStep = 1;
     G3X_SetFog(false, 0, 2, 0x1000);
     InitialiseVramGlobals();
-    FreeGfxSlotsById(0x1d);
+    FreeGfxSlotsById(MG_BANNER_NONE);
     sMgGraphCallback.mScene = this;
     gGraphCallback = &sMgGraphCallback;
     G3_LightColor(GX_LIGHTID_0, GX_RGB(31, 31, 31));

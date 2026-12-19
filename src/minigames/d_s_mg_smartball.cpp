@@ -57,7 +57,8 @@ enum dScMgSmartball_c_AssetId { ASSET_D_2D_MG_BG_OPTION_NSC_BIN = 0x005b };
 #include "owner_language_ids.h"
 #include "mg_banner_ids.h"
 
-/* Behavior's phase (mPhase): the balls roll, the table has rested (the result shows), the result was tapped away */
+/* Behavior's phase (mPhase): the balls roll, the table has rested (the
+ * result shows), the result was tapped away. */
 #define SMARTBALL_ROLLING 0
 #define SMARTBALL_RESULT  1
 #define SMARTBALL_DONE    2
@@ -4803,7 +4804,7 @@ s32 dScMgSmartball_c::Behavior() {
             mDrainTimer++;
             if (mDrainTimer == 180) {
                 Mg_RestoreMusic();
-                FreeGfxSlotsById(0x1d);
+                FreeGfxSlotsById(MG_BANNER_NONE);
             }
             t = mDrainTimer;
             if (t >= 0xb4 && t % 0x1e == 0) {

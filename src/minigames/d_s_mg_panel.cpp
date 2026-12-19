@@ -482,7 +482,7 @@ void dScMgPanel_c::IntroCard_StateSlideOut() {
     mSlideStep = INTRO_CARD_DONE;
     mSlide = 0x10000;
     mSlideY = 0x24000;
-    FreeGfxSlotsById(0x1d);
+    FreeGfxSlotsById(MG_BANNER_NONE);
     if (mPromptBlinkCount == 0) {
         mPromptEnabled = 1;
         mPromptBlinkCount = 1;
@@ -1572,7 +1572,7 @@ void dScMgPanel_c::StartRound(int flag) {
         Mg_SubmitScore(gMgScene != 0 ? gMgScene->mHudScore : 0);
     }
 
-    FreeGfxSlotsById(0x1d);
+    FreeGfxSlotsById(MG_BANNER_NONE);
     ResetRound();
     ScramblePanels();
     DealPuzzle();
@@ -1719,7 +1719,7 @@ s32 dScMgPanel_c::InitResources() {
     Deallocate(msgFile);
     Deallocate(file);
 
-    FreeGfxSlotsById(0x1d);
+    FreeGfxSlotsById(MG_BANNER_NONE);
     ResetRound();
     ClearGrid();
 

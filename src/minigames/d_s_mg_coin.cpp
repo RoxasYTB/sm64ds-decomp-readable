@@ -1240,7 +1240,7 @@ void dScMgCoin_c::Phase_StateResult() {
         return;
     mCountdown = 0;
     if (mClearedAll != 0) {
-        FreeGfxSlotsById(6);
+        FreeGfxSlotsById(MG_BANNER_PERFECT);
         Mg_RestoreMusic();
     }
     Mg_SetSharedState(MG_STATE_RESULTS);
@@ -1386,7 +1386,7 @@ void dScMgCoin_c::StartRound(int arg) {
     mCredits = 0;
     mCreditsShown = mCredits;
     this->ResetRound();
-    FreeGfxSlotsById(0x1d);
+    FreeGfxSlotsById(MG_BANNER_NONE);
     this->LayOutCoins();
     this->Caption_Show();
     this->Bag_Show();

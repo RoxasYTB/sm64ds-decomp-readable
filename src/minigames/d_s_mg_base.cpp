@@ -47,6 +47,8 @@
 #include "mg_display_mode_ids.h"
 #include "owner_language_ids.h"
 #include "mg_limits.h"
+#include "mg_profile_ids.h"
+#include "mg_banner_ids.h"
 
 /* Files loaded by id: the ov000 file table and the archives name them. */
 #define ASSET_D_2D_MG_COMMON_NCL_BIN 0x00c3
@@ -1466,7 +1468,7 @@ void Mg_InitMusic(void) {
         return;
     if (Mg_GetMusicMode() == MG_MUSIC_MODE_OFF) {
         Sound::StopLoadedMusic_Layer1(1);
-        if (gMgMenuRow.id != 0x16f)
+        if (gMgMenuRow.id != MG_PROFILE_SOUND)
             return;
         Sound::LoadAndSetMusic_Layer1(Mg_GetMusicTrack());
         return;
@@ -2644,7 +2646,7 @@ void dScMgBase_c::AfterCleanupResources(u32 vfSuccess)
             Mg_CommitRecords();
         gGraphCallback = 0;
         sMgGraphCallback.mScene = 0;
-        FreeGfxSlotsById(0x1d);
+        FreeGfxSlotsById(MG_BANNER_NONE);
         if (sMgWorkBuffer != 0) {
             ::operator delete[](sMgWorkBuffer);
             sMgWorkBuffer = 0;
@@ -2737,12 +2739,12 @@ void FreeGfxSlotsById(int arg)
   int i;
   MgBanner *p;
   i = arg;
-  if (i == 0x1d)
+  if (i == MG_BANNER_NONE)
   {
     p = gMgBanners;
     for (i = 0; i < 3; i++)
     {
-        if (p->mFileIndex != 0x1d) {
+        if (p->mFileIndex != MG_BANNER_NONE) {
             Banner_Free(p);
         }
       p++;
@@ -2860,7 +2862,7 @@ void Mg_ShowBanner(int c, int a1, int a2, int a3, int arg5, short arg6) {
 namespace Mg_ResetOverlaysExterns {
 extern "C" {
 void Mg_ResetOverlays(void) {
-    FreeGfxSlotsById(0x1d);
+    FreeGfxSlotsById(MG_BANNER_NONE);
     int i = 0;
     do {
         sMgFxPool[i].mTimer = 0;
@@ -3761,7 +3763,7 @@ void dScMgBase_c::InitEngines() {
     sMgGraphCallback.mScene = this;
     gGraphCallback = &sMgGraphCallback;
     Mg_ResetOverlays();
-    FreeGfxSlotsById(0x1d);
+    FreeGfxSlotsById(MG_BANNER_NONE);
     gFrameStep = 1;
 }
 
@@ -3916,8 +3918,8 @@ dScMgBase_c::dScMgBase_c() : mRunDuringFade(0), mUnusedPromptFlag(1) {
     mTallyShown = 0;
     mTallyAnimTimer = 0;
 
-    if (actorID == 0x16e || actorID == 0x185 ||
-        actorID == 0x16d || actorID == 0x182)
+    if (actorID == MG_PROFILE_LUIGI || actorID == MG_PROFILE_3DESP ||
+        actorID == MG_PROFILE_SLOT3 || actorID == MG_PROFILE_HANACHAN)
         mTimeLimit = 0x3c;
     else
         mTimeLimit = 0x78;

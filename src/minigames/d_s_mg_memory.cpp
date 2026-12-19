@@ -36,6 +36,7 @@ enum d_s_mg_memory_AssetId {
 #include "nitro/gx/gx_bgcnt.h"
 #include "sound_data.h"
 #include "mg_limits.h"
+#include "mg_banner_ids.h"
 
 namespace cstd {
 s16 atan2(s32, s32);
@@ -865,7 +866,7 @@ void dScMgMemory_c::StatePlay() {
 void dScMgMemory_c::StateSetup() {
     SetupDifficulty();
     ShuffleCards();
-    FreeGfxSlotsById(0x1d);
+    FreeGfxSlotsById(MG_BANNER_NONE);
     mDealer.PlayIdle();
     mState = STATE_PLAY;
 }
@@ -894,7 +895,7 @@ int dScMgMemory_c::CanEndState(int /* mode */) {
         if (mDealer.IsIdle() == 0)
             return 0;
         mSubstate = RESULT_REWARD;
-        FreeGfxSlotsById(0x1d);
+        FreeGfxSlotsById(MG_BANNER_NONE);
     }
     return mState == STATE_EXIT;
 }

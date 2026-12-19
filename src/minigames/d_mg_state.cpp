@@ -696,7 +696,7 @@ void dMgState_c::Results_Update() {
     if (ok == 0)
         return;
     Sound_PlayBank2_2D(NCS_SE_SYS_TITLE_BUTTON);
-    FreeGfxSlotsById(7);
+    FreeGfxSlotsById(MG_BANNER_RESULT_HI_SCORE);
     mRender = __ptmf_null;
     RetryPromptWide_Enter();
 }
@@ -725,7 +725,7 @@ void dMgState_c::ResultsNewRecord_Update() {
                 flag = 1;
         }
         if (flag != 0) {
-            FreeGfxSlotsById(7);
+            FreeGfxSlotsById(MG_BANNER_RESULT_HI_SCORE);
             Sound_PlayBank2_2D(NCS_SE_SYS_TITLE_BUTTON);
             mRender = __ptmf_null;
             RetryPromptWide_Enter();

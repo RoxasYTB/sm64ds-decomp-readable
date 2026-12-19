@@ -456,7 +456,7 @@ void dScMgLuigi_c::CurtainStateSlow(int curtainIndex) {
         mCurtain[curtainIndex].x = FX32_CONST(128);
         mCurtain[curtainIndex].active = 0;
         mCurtain[curtainIndex].phase = CURTAIN_BOUNCE;
-        FreeGfxSlotsById(0xd);
+        FreeGfxSlotsById(MG_BANNER_LEVEL);
     } else {
         mCurtain[curtainIndex].velX += 0x140;
         if (screenX > 0x80)
@@ -535,7 +535,7 @@ void dScMgLuigi_c::CurtainStateHold(int curtainIndex) {
         mCurtain[curtainIndex].x = FX32_CONST(128);
         mCurtain[curtainIndex].active = 0;
         mCurtain[curtainIndex].phase = CURTAIN_BOUNCE;
-        FreeGfxSlotsById(0x1d);
+        FreeGfxSlotsById(MG_BANNER_NONE);
         if (mPromptBlinkCount != 0)
             return;
         mPromptEnabled = 1;
@@ -548,7 +548,7 @@ void dScMgLuigi_c::CurtainStateHold(int curtainIndex) {
         mCurtain[curtainIndex].x = FX32_CONST(128);
         mCurtain[curtainIndex].active = 0;
         mCurtain[curtainIndex].phase = CURTAIN_BOUNCE;
-        FreeGfxSlotsById(0x1d);
+        FreeGfxSlotsById(MG_BANNER_NONE);
         if (mPromptBlinkCount == 0) {
             mPromptEnabled = 1;
             mPromptBlinkCount = 1;
@@ -1594,7 +1594,7 @@ void dScMgLuigi_c::StartRound(int mode) {
         Mg_SubmitScore(gMgScene != 0 ? gMgScene->mHudScore : 0);
     }
 
-    FreeGfxSlotsById(0x1d);
+    FreeGfxSlotsById(MG_BANNER_NONE);
     ResetBoard();
     ChooseBoard();
 

@@ -286,7 +286,7 @@ s32 dScMgFlower_c::Behavior() {
                 }
                 mPetalsLeft = 0;
                 Sound::PlayBank2_2D(NCS_SE_MGH_CHIGIRU_ALL);
-                FreeGfxSlotsById(0x1d);
+                FreeGfxSlotsById(MG_BANNER_NONE);
             }
         } else if (mHeldPetal < 0) {
             int touchPressed;
@@ -311,7 +311,7 @@ s32 dScMgFlower_c::Behavior() {
                             mHeldPetal = attachedIndex;
                             mPetals[attachedIndex].touchStartX = mCursor.x;
                             mPetals[attachedIndex].touchStartY = mCursor.y;
-                            FreeGfxSlotsById(0x1d);
+                            FreeGfxSlotsById(MG_BANNER_NONE);
                             mFaceSprite = 2;
                             break;
                         }
@@ -361,7 +361,7 @@ s32 dScMgFlower_c::Behavior() {
                 if (mPetalToggle == 1) {
                     mPetalToggle = 0;
                     if (mPetalsLeft >= 1) {
-                        FreeGfxSlotsById(0x1d);
+                        FreeGfxSlotsById(MG_BANNER_NONE);
                         Mg_ShowBanner(MG_BANNER_DISLIKE, 0x80, 0x18, 0, -1, MG_BANNER_STYLE_AUTO);
                         mFaceSprite = 3;
                         Sound::PlayBank2_2D(NCS_SE_MGH_HANA_REL_KIRAI);
@@ -369,7 +369,7 @@ s32 dScMgFlower_c::Behavior() {
                 } else {
                     mPetalToggle = 1;
                     if (mPetalsLeft >= 1) {
-                        FreeGfxSlotsById(0x1d);
+                        FreeGfxSlotsById(MG_BANNER_NONE);
                         Mg_ShowBanner(MG_BANNER_LIKE, 0x80, 0x18, 0, -1, MG_BANNER_STYLE_AUTO);
                         mFaceSprite = 1;
                         Sound::PlayBank2_2D(NCS_SE_MGH_HANA_REL_SUKI);
@@ -392,7 +392,7 @@ s32 dScMgFlower_c::Behavior() {
                         mFace.PlayHate();
                 }
             } else {
-                FreeGfxSlotsById(0x1d);
+                FreeGfxSlotsById(MG_BANNER_NONE);
                 if (mHoldTimer > 20) {
                     if (mPetalsSettled == 1) {
                         Sound::PlayBank2_2D(NCS_SE_MGH_HANA_KIRAI2);

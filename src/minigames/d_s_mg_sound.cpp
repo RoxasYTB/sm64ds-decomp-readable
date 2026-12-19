@@ -307,7 +307,7 @@ s32 dScMgSound_c::Behavior() {
         if (mIntroTimer != 0) {
             mIntroTimer--;
             if (mIntroTimer == 0) {
-                FreeGfxSlotsById(0x1d);
+                FreeGfxSlotsById(MG_BANNER_NONE);
                 if (mPromptBlinkCount == 0) {
                     mPromptEnabled = 1;
                     mPromptBlinkCount = 1;

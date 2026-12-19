@@ -1041,7 +1041,7 @@ void dScMg3DEsp_c::Deal() {
     mEspModel.StartIntro();
     DealCards();
     mPhase = ESP_PHASE_FADE;
-    FreeGfxSlotsById(0x1d);
+    FreeGfxSlotsById(MG_BANNER_NONE);
     if (mPromptBlinkCount == 0) {
         mPromptEnabled = 1;
         mPromptBlinkCount = 1;
@@ -1163,7 +1163,7 @@ void dScMg3DEsp_c::Wait()
    shared results state shows a new record. See dScMgBase_c.h. */
 void dScMg3DEsp_c::OnNewRecord()
 {
-    FreeGfxSlotsById(8);
+    FreeGfxSlotsById(MG_BANNER_GAME_OVER);
 }
 
 /* Vtable slot 18. The name is a placeholder borrowed from dActor_c by slot

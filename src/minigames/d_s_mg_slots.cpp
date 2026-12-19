@@ -458,7 +458,7 @@ void dScMgSlot3_c::StateIntro() {
     if (mStateTimer != 0)
         return;
 
-    FreeGfxSlotsById(0x1d);
+    FreeGfxSlotsById(MG_BANNER_NONE);
 
     if (mPromptBlinkCount == 0) {
         mPromptEnabled = 1;

@@ -1760,7 +1760,7 @@ void dScMgHanachan_c::BeginPlay() {
 void dScMgHanachan_c::Phase_WaitIntro() {
     if (ApproachLinear(mDelay, 0, 1) == 0)
         return;
-    FreeGfxSlotsById(0x1d);
+    FreeGfxSlotsById(MG_BANNER_NONE);
     if (mPromptBlinkCount == 0) {
         mPromptEnabled = 1;
         mPromptBlinkCount = 1;

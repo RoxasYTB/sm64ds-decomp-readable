@@ -31,6 +31,7 @@
 #include "sound_data.h"
 #include "dExtFrameCtrl_c.h"
 #include "mg_limits.h"
+#include "mg_profile_ids.h"
 
 /* File 0x217 / 0x218 resource handles. The static initializer registers
  * their destructors. */
@@ -901,7 +902,7 @@ int Heyho::LoadResources() {
     mAnmModel.SetAnim(a, ANIM_LOOP, FX32_CONST(0.5), 0);
     mAnmModel.ClearMaterialFlags(1);
     mAnmModel.SetMaterialFlags(2);
-    int b = gCurrentScene->actorID == 0x175;
+    int b = gCurrentScene->actorID == MG_PROFILE_JUMP2;
     if (b != 0) {
         mAnmModel.SetDiffuseColor(0x7fff);
         mAnmModel.SetAmbientColor(0x7d40);

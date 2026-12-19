@@ -45,6 +45,7 @@ enum dScMgRoulette_c_AssetId {
 #include "nitro/fx/fx_cp.h"
 #include "SpawnInfo.h"
 #include "sound_data.h"
+#include "mg_banner_ids.h"
 
 /* Files loaded by id: the ov000 file table and the archives name them. */
 #define ASSET_ROULETTE_BMD      0x021d
@@ -541,7 +542,7 @@ int dScMgRoulette_c::CanEndState(int /* mode */) {
 
     switch (mPhase) {
     case 5:
-        FreeGfxSlotsById(0x1d);
+        FreeGfxSlotsById(MG_BANNER_NONE);
         if (RouletteResults_Tick() != 0)
             (mPhase)++;
         break;

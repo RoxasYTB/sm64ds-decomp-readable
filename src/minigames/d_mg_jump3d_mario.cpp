@@ -43,6 +43,7 @@
 #include "math/MtxStack.h"
 #include "sound_data.h"
 #include "dExtFrameCtrl_c.h"
+#include "mg_profile_ids.h"
 
 static const int kWallX = 0x6c000;   /* mPos.x clamp: the arena walls */
 static const int kScreenYMax = 0xbc; /* past this mScreenY the Mario damps out */
@@ -869,7 +870,7 @@ int dMgJump3DMario_c::LoadResources()
     if (sMgMainCamera != 0)
         Camera_ProjectToScreen16(sMgMainCamera, &mPos, &mScreenX);
 
-    t = gCurrentScene->actorID == 0x175;
+    t = gCurrentScene->actorID == MG_PROFILE_JUMP2;
     if (t != 0) {
         mAnmModel.SetDiffuseColor(0x7fff);
         mAnmModel.SetAmbientColor(0x210);

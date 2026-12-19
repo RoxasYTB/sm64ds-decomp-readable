@@ -36,6 +36,7 @@ enum dScMgMemory2_c_AssetId { ASSET_D_2D_MG_CARD_NCL_BIN = 0x00bb };
 #include "nitro/gx/gx_bgcnt.h"
 #include "sound_data.h"
 #include "mg_limits.h"
+#include "mg_banner_ids.h"
 
 /* Indices into sMemory2StateTable, named after the state each row runs. */
 #define MEMORY2_SETUP  0
@@ -1052,7 +1053,7 @@ void dScMgMemory2_c::StatePlay() {
 void dScMgMemory2_c::StateSetup() {
     SetupDifficulty();
     ShuffleCards();
-    FreeGfxSlotsById(0x1d);
+    FreeGfxSlotsById(MG_BANNER_NONE);
     mDealer.PlayIdle();
     mState = STATE_PLAY;
 }
@@ -1081,7 +1082,7 @@ int dScMgMemory2_c::CanEndState(int /* mode */) {
         if (mDealer.IsIdle() == 0)
             return 0;
         mSubstate = RESULT_REWARD;
-        FreeGfxSlotsById(0x1d);
+        FreeGfxSlotsById(MG_BANNER_NONE);
     }
     return mState == STATE_EXIT;
 }

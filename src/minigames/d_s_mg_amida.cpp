@@ -1872,7 +1872,7 @@ s32 dScMgAmida_c::Behavior() {
         if (mStartBannerTimer > 0) {
             mStartBannerTimer -= 1;
             if (mStartBannerTimer <= 0) {
-                FreeGfxSlotsById(0xd);
+                FreeGfxSlotsById(MG_BANNER_LEVEL);
                 if (mPromptBlinkCount == 0) {
                     mPromptEnabled = 1;
                     mPromptBlinkCount = 1;

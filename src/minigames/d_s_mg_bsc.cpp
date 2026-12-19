@@ -24,6 +24,7 @@ enum d_s_mg_bsc_AssetId { ASSET_D_2D_MG_BIG_SMALL_NCL_BIN = 0x00b3 };
 #include "OamAttr.h"
 #include "sound_data.h"
 #include "mg_limits.h"
+#include "mg_banner_ids.h"
 
 int sBscBigSmallNcgByLanguage[5] = {178, 180, 175, 176, 177};
 
@@ -191,10 +192,10 @@ s32 dScMgBSC_c::CanEndState(int mode) {
     if (mState == STATE_WAIT_RESULT) {
         if (mDealer.IsIdle() != 0) {
             if (mode == MG_STATE_WIN) {
-                FreeGfxSlotsById(0x1d);
+                FreeGfxSlotsById(MG_BANNER_NONE);
                 mState = STATE_WAIT_WIN;
             } else if (mode == MG_STATE_LOSE) {
-                FreeGfxSlotsById(0x1d);
+                FreeGfxSlotsById(MG_BANNER_NONE);
                 mState = STATE_WAIT_LOSE;
             }
         } else {

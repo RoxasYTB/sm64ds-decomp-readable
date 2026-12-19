@@ -51,6 +51,7 @@ enum dScMgPachinko2_c_AssetId {
 #include "math/CalcLib.h"
 #include "nitro/mi/memory.h"
 #include "sound_data.h"
+#include "mg_banner_ids.h"
 
 /* Behavior's phase (mPhase) */
 #define PACHINKO2_SETUP   0
@@ -2276,7 +2277,7 @@ void dScMgPachinko2_c::StartRound(int n) {
         if (mLevel > 0x270e)
             mLevel = 0x270e;
     }
-    FreeGfxSlotsById(0x1d);
+    FreeGfxSlotsById(MG_BANNER_NONE);
     ResetRound();
 }
 

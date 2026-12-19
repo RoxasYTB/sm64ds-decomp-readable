@@ -1467,7 +1467,7 @@ s32 dScMgSnowball_c::Behavior() {
         if (mCountdownTimer > 0) {
             mCountdownTimer -= 1;
             if (mCountdownTimer == 0)
-                FreeGfxSlotsById(0xc);
+                FreeGfxSlotsById(MG_BANNER_START);
         }
 
         slot = gActivePlayerSlot;

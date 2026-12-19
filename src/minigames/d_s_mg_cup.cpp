@@ -417,7 +417,7 @@ void dScMgCup_c::StateSelect() {
 
         mState = CUP_RESULT;
         mTimer = 60;
-        FreeGfxSlotsById(0x1d);
+        FreeGfxSlotsById(MG_BANNER_NONE);
 
         /* The ROM loads touch y and x before it stores mTouchLocked. Without
            the volatile reads mwcc folds the loads into the stores (8-11 of 97
@@ -646,7 +646,7 @@ void dScMgCup_c::StateSetup() {
     mTimer = 30;
     mRevealCup = 0xff;
     mShuffleSound = 0;
-    FreeGfxSlotsById(0x1d);
+    FreeGfxSlotsById(MG_BANNER_NONE);
 
     rnd = RandomIntInternal(&gActorRng.value);
     fakeOutSwap = (rnd % 10) + 1;
