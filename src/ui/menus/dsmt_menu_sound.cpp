@@ -45,6 +45,28 @@
 #include "menu_sound_ids.h"
 #include "sound_data.h"
 
+/* NNS_SndPlayerSet* arguments. */
+#define MENU_SOUND_ALL_TRACKS     0xf  /* track mask: tracks 0-3 */
+#define MENU_SOUND_MAX_VOLUME     0x7f
+#define MENU_SOUND_STOP_FADE      5    /* frames MenuSound_Destroy fades each sound out over */
+#define MENU_SOUND_TEMPO_NORMAL   0x100 /* tempo ratio 1.0 */
+
+/* The speed loop reads the Q12 length of the smoothed (dx, dy) as a speed. */
+#define SPEEDLOOP_SMOOTH_WEIGHT   1000 /* Q12 weight of the new sample in the smoothing */
+#define SPEEDLOOP_QUIET_SPEED     5000 /* at or below: silent, pitch at its lowest */
+#define SPEEDLOOP_LOUD_SPEED      7000 /* at or above: full loudness */
+#define SPEEDLOOP_PITCH_MAX_SPEED FX32_CONST(5) /* at or above: pitch at its highest */
+#define SPEEDLOOP_PITCH_DROP      0x300 /* pitch drop at rest, 768 = one octave in 1/64 semitones */
+#define SPEEDLOOP_HOLD_FRAMES     3     /* frames the loud/quiet verdict must hold before it flips */
+
+/* The modulation loop's ramps, in frames. */
+#define MODLOOP_DEPTH_RAMP_FRAMES 180
+#define MODLOOP_SPEED_RAMP_FRAMES 120
+#define MODLOOP_FADE_OUT_FRAMES   30
+#define MODLOOP_DEPTH_MAX         0x7f
+#define MODLOOP_SPEED_RANGE       0x23
+#define MODLOOP_SPEED_MIN         5
+
 extern "C" void NNS_SndHandleReleaseSeq(NNSSndHandle *);
 extern "C" void NNS_SndHandleInit(NNSSndHandle *);
 extern "C" void NNS_SndPlayerStopSeq(NNSSndHandle *, int);
@@ -71,8 +93,8 @@ void MenuSound_Create(void) {
     int i;
     int j;
 
-    gMenuSoundHandles = (NNSSndHandle *)MenuMem_Alloc(gMenuSoundHeapName, 0xe4);
-    gMenuSoundLoopRequests = (int *)MenuMem_Alloc(gMenuSoundRequestHeapName, 0x10);
+    gMenuSoundHandles = (NNSSndHandle *)MenuMem_Alloc(gMenuSoundHeapName, MENU_SOUND_COUNT * sizeof(NNSSndHandle));
+    gMenuSoundLoopRequests = (int *)MenuMem_Alloc(gMenuSoundRequestHeapName, MENU_SOUND_LOOP_COUNT * sizeof(int));
 
     for (i = 0; i < MENU_SOUND_COUNT; i++)
         NNS_SndHandleInit(&gMenuSoundHandles[i]);
@@ -85,7 +107,7 @@ void MenuSound_Destroy(void) {
     int i;
     for (i = 0; i < MENU_SOUND_COUNT; i++) {
         if (gMenuSoundHandles[i].player != 0) {
-            NNS_SndPlayerStopSeq(&gMenuSoundHandles[i], 5);
+            NNS_SndPlayerStopSeq(&gMenuSoundHandles[i], MENU_SOUND_STOP_FADE);
         }
         NNS_SndHandleReleaseSeq(&gMenuSoundHandles[i]);
     }
@@ -147,13 +169,13 @@ void MenuSound_KeepLoop(int idx) {
 
 /* Q12 lerp: from at t = 0, to at t = 0x1000. */
 static inline int BlendFx(int from, int to, int t) {
-    return (int)(((s64)(0x1000 - t) * from + (s64)t * to) >> 12);
+    return (int)(((s64)(FX32_CONST(1.0) - t) * from + (s64)t * to) >> 12);
 }
 
 /* Loop 0x35: volume and pitch follow the smoothed speed of (dx, dy). */
 void MenuSound_UpdateSpeedLoop(int dx, int dy) {
-    int x = BlendFx(gSpeedLoopInputX, dx << 12, 0x3e8);
-    int y = BlendFx(gSpeedLoopInputY, dy << 12, 0x3e8);
+    int x = BlendFx(gSpeedLoopInputX, dx << 12, SPEEDLOOP_SMOOTH_WEIGHT);
+    int y = BlendFx(gSpeedLoopInputY, dy << 12, SPEEDLOOP_SMOOTH_WEIGHT);
     int lengthSq;
     int speed;
     int loudness;
@@ -168,12 +190,12 @@ void MenuSound_UpdateSpeedLoop(int dx, int dy) {
 
     speed = FX_Sqrt(lengthSq);
 
-    if (speed <= 0x1388) {
+    if (speed <= SPEEDLOOP_QUIET_SPEED) {
         loudness = 0;
-    } else if (speed >= 0x1b58) {
-        loudness = 0x1000;
+    } else if (speed >= SPEEDLOOP_LOUD_SPEED) {
+        loudness = FX32_CONST(1.0);
     } else {
-        loudness = FX_Div(speed - 0x1388, 0x7d0);
+        loudness = FX_Div(speed - SPEEDLOOP_QUIET_SPEED, SPEEDLOOP_LOUD_SPEED - SPEEDLOOP_QUIET_SPEED);
     }
 
     if (gMenuSoundHandles[MENU_SOUND_TITLE_DRAWLINE].player == 0) {
@@ -181,7 +203,7 @@ void MenuSound_UpdateSpeedLoop(int dx, int dy) {
         gSpeedLoopLoudFrames = 0;
     }
 
-    active = (loudness >= 0x800) ? 0x1000 : 0;
+    active = (loudness >= FX32_CONST(0.5)) ? FX32_CONST(1.0) : 0;
 
     if (active > 0) {
         gSpeedLoopLoudFrames = gSpeedLoopLoudFrames + 1;
@@ -189,30 +211,30 @@ void MenuSound_UpdateSpeedLoop(int dx, int dy) {
         gSpeedLoopQuietFrames = gSpeedLoopQuietFrames + 1;
     }
 
-    if (gSpeedLoopLoudFrames > 3) {
-        gSpeedLoopLoudFrames = 3;
+    if (gSpeedLoopLoudFrames > SPEEDLOOP_HOLD_FRAMES) {
+        gSpeedLoopLoudFrames = SPEEDLOOP_HOLD_FRAMES;
         gSpeedLoopQuietFrames = 0;
-        active = 0x1000;
-    } else if (gSpeedLoopQuietFrames > 3) {
+        active = FX32_CONST(1.0);
+    } else if (gSpeedLoopQuietFrames > SPEEDLOOP_HOLD_FRAMES) {
         active = 0;
-        gSpeedLoopQuietFrames = 3;
+        gSpeedLoopQuietFrames = SPEEDLOOP_HOLD_FRAMES;
         gSpeedLoopLoudFrames = 0;
     }
 
-    volume = (active * 0x7f) >> 12;
+    volume = (active * MENU_SOUND_MAX_VOLUME) >> 12;
 
-    if (speed <= 0x1388) {
+    if (speed <= SPEEDLOOP_QUIET_SPEED) {
         t = 0;
-    } else if (speed >= FX32_CONST(5)) {
-        t = 0x1000;
+    } else if (speed >= SPEEDLOOP_PITCH_MAX_SPEED) {
+        t = FX32_CONST(1.0);
     } else {
-        t = FX_Div(speed - 0x1388, 0x3c78);
+        t = FX_Div(speed - SPEEDLOOP_QUIET_SPEED, SPEEDLOOP_PITCH_MAX_SPEED - SPEEDLOOP_QUIET_SPEED);
     }
 
     handle = &gMenuSoundHandles[MENU_SOUND_TITLE_DRAWLINE];
     MenuSound_KeepLoop(MENU_SOUND_TITLE_DRAWLINE);
     NNS_SndPlayerSetVolume(handle, volume);
-    NNS_SndPlayerSetTrackPitch(handle, 0xf, -(((0x1000 - t) * 0x300) >> 12));
+    NNS_SndPlayerSetTrackPitch(handle, MENU_SOUND_ALL_TRACKS, -(((FX32_CONST(1.0) - t) * SPEEDLOOP_PITCH_DROP) >> 12));
 
     gSpeedLoopUpdateCount = gSpeedLoopUpdateCount + 1;
 }
@@ -229,19 +251,19 @@ void MenuSound_UpdateModulationLoop(int frames, int fadingOut) {
     int depth, speed;
 
     if (fadingOut == 0) {
-        depth = scale_div(frames, 180, 0x7f);
-        speed = scale_div(frames, 120, 0x23) + 5;
+        depth = scale_div(frames, MODLOOP_DEPTH_RAMP_FRAMES, MODLOOP_DEPTH_MAX);
+        speed = scale_div(frames, MODLOOP_SPEED_RAMP_FRAMES, MODLOOP_SPEED_RANGE) + MODLOOP_SPEED_MIN;
     } else {
-        int left = 30 - frames;
-        depth = scale_div(left, 30, 0x7f);
-        speed = scale_div(left, 30, 0x23) + 5;
+        int left = MODLOOP_FADE_OUT_FRAMES - frames;
+        depth = scale_div(left, MODLOOP_FADE_OUT_FRAMES, MODLOOP_DEPTH_MAX);
+        speed = scale_div(left, MODLOOP_FADE_OUT_FRAMES, MODLOOP_SPEED_RANGE) + MODLOOP_SPEED_MIN;
         if (frames == 0) {
-            NNS_SndPlayerMoveVolume(handle, 0, 30);
+            NNS_SndPlayerMoveVolume(handle, 0, MODLOOP_FADE_OUT_FRAMES);
         }
     }
     MenuSound_KeepLoop(MENU_SOUND_FACE_SUCK_LV);
-    NNS_SndPlayerSetTrackModDepth(handle, 0xf, depth);
-    NNS_SndPlayerSetTrackModSpeed(handle, 0xf, speed);
+    NNS_SndPlayerSetTrackModDepth(handle, MENU_SOUND_ALL_TRACKS, depth);
+    NNS_SndPlayerSetTrackModSpeed(handle, MENU_SOUND_ALL_TRACKS, speed);
 }
 
 /* Loop 0x37: tempo ratio and pitch shift with v. */
@@ -249,8 +271,8 @@ void MenuSound_UpdateTempoLoop(int v) {
     NNSSndHandle *handle = &gMenuSoundHandles[MENU_SOUND_FACE_REV_LV];
     MenuSound_KeepLoop(MENU_SOUND_FACE_REV_LV);
     int shift = (v << 8) >> 12;
-    NNS_SndPlayerSetTempoRatio(handle, shift + 0x100);
-    NNS_SndPlayerSetTrackPitch(handle, 0xf, shift);
+    NNS_SndPlayerSetTempoRatio(handle, shift + MENU_SOUND_TEMPO_NORMAL);
+    NNS_SndPlayerSetTrackPitch(handle, MENU_SOUND_ALL_TRACKS, shift);
 }
 
 /* Stops every playing sound with the given fade. */

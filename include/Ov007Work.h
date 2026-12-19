@@ -18,6 +18,7 @@
 #define MENU_ITEM_NODE_COUNT 9   /* the OAM-drawn items */
 #define MENU_LAYER_SLOT_COUNT 8  /* one per BG layer */
 #define MENU_TEXTURE_COUNT 11
+#define MENU_NUM_SCREEN_SPRITES 3 /* full-screen quads of the figure scene */
 
 /* File-cache slots (FileCache_Get): the BMD holding the menu's textures, and
  * the first of the per-language BMDs (French, then German, Spanish, Italian)
@@ -128,7 +129,7 @@ typedef struct Ov007Work {
     struct Ov007Figure *altFigure; /* 0x104 */
     /* the three full-screen quads FigureScene_Create builds: [0] a
      * corner-colour fill, [1] textured, [2] plain white */
-    struct Ov007Sprite *screenSprites[3]; /* 0x108 */
+    struct Ov007Sprite *screenSprites[MENU_NUM_SCREEN_SPRITES]; /* 0x108 */
     /* Work_CreateItemViews, one per ItemView_Create */
     struct Ov007ItemView *itemViews[MENU_ITEM_VIEW_COUNT]; /* 0x114 */
     /* medium confidence: NumberSprite_Create builds them; ItemView_DrawNumber
@@ -198,6 +199,15 @@ enum MenuButton {
 #define MENU_BGMODE_PICKER_BG0_TOP  4 /* BG0 raised to priority 1, BG0/BG3/OBJ shown */
 #define MENU_BGMODE_PICKER_LEAVE    5 /* only the visible planes change: BG0, BG3, OBJ */
 #define MENU_BGMODE_FILE_SELECT     6 /* Menu_OpenFileSelect: the file select's layers on both screens */
+
+/* Ov007Work::cameraPreset 4: Camera_ApplyPreset's framing for the boot opening
+ * (Title_UpdateOpening). */
+#define CAMERA_PRESET_OPENING 4
+
+/* The menu model's bone animations (Title_StartModelAnim). */
+#define MENU_MODEL_ANIM_IDLE   0
+#define MENU_MODEL_ANIM_TAP    1 /* Title_UpdateIdle: the title was left by a stylus tap */
+#define MENU_MODEL_ANIM_DIALOG 2 /* the save-error dialog and the settings panel */
 
 /* What the menu hands back to its scene (Ov007Work::pendingChoice, returned
  * by Menu_Update once choiceReady is set). dScDSMT_c::Behavior starts the
