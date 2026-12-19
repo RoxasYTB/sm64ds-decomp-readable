@@ -21,7 +21,7 @@ BUILD = REPO / "build"
 DSD = REPO / "tools" / "bin" / "dsd.exe"
 LINKER = REPO / "tools" / "mwccarm" / "1.2" / "sp2p3" / "mwldarm.exe"
 LAUNCH = REPO / "tools" / "readable" / "wine-launch.sh"
-CONFIG_YAML = layout.CONFIG / "config.yaml"
+CONFIG_YAML = BUILD / "dsd" / "config.yaml"
 ENTRY = 0x02004800
 SDK_CONSTANTS = (("SDK_SYS_STACKSIZE", 0x0), ("SDK_IRQ_STACKSIZE", 0x600))
 
@@ -51,6 +51,8 @@ def with_sdk_constants(text):
 
 
 def prepare():
+    import dsd_config
+    dsd_config.write(CONFIG_YAML)
     dsd("delink", "-c", str(CONFIG_YAML), quiet=("No module for relocation",))
     dsd("lcf", "-c", str(CONFIG_YAML))
     import lcfsyms
