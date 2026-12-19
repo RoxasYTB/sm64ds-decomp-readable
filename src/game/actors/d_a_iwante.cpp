@@ -83,6 +83,55 @@ enum Eyerok_AssetId {
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
+/* daIwante_c::mSubState in HandPattern9Execute: aim and charge at the player. */
+#define P9_STEP_LOWER 0
+#define P9_STEP_AIM 1
+#define P9_STEP_HIT 2
+#define P9_STEP_RESTORE_COLLISION 3
+#define P9_STEP_RETURN 4
+#define P9_STEP_WAIT_PHASE_END 5
+
+/* daIwante_c::mSubState in HandPattern8Execute: both hands fly to the player, land and hop. */
+#define P8_STEP_PICK_TARGET 0
+#define P8_STEP_FLY 1
+#define P8_STEP_CLOSE_IN 2
+#define P8_STEP_HOP 3
+#define P8_STEP_WAIT_OTHER_HAND 4
+#define P8_STEP_WAIT_PHASE_END 5
+
+/* daIwante_c::mSubState in HandPattern7Execute: one hand flies, comes down and runs sideways, the other waits. */
+#define P7_STEP_PICK_TARGET 0
+#define P7_STEP_FLY 1
+#define P7_STEP_DESCEND 2
+#define P7_STEP_SIDEWAYS_RUN 3
+#define P7_STEP_WAIT_HITTABLE 4
+#define P7_STEP_HIT 5
+#define P7_STEP_RESTORE 6
+#define P7_STEP_RETURN 7
+#define P7_STEP_WAIT_PHASE_END 8
+
+/* daIwante_c::mSubState in HandPattern6Execute: pattern 7 without the descent. */
+#define P6_STEP_PICK_TARGET 0
+#define P6_STEP_WALK 1
+#define P6_STEP_SIDEWAYS_RUN 2
+#define P6_STEP_WAIT_HITTABLE 3
+#define P6_STEP_HIT 4
+#define P6_STEP_RESTORE 5
+#define P6_STEP_RETURN 6
+#define P6_STEP_WAIT_PHASE_END 7
+
+/* daIwante_c::mSubState in HandPattern5Execute: one hand hops, the other waits. */
+#define P5_STEP_HOP 0
+#define P5_STEP_LAND 1
+#define P5_STEP_WAIT_HITTABLE 2
+#define P5_STEP_HIT 3
+#define P5_STEP_RESTORE 4
+#define P5_STEP_WAIT_PHASE_END 5
+
+/* daIwante_c::mSubState in HandPattern4Execute: the hands take turns hopping in place. */
+#define P4_STEP_HOP 0
+#define P4_STEP_LAND 1
+
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_OFF_SCREEN 0x8
 
@@ -786,12 +835,12 @@ int daIwante_c::HandPattern9Execute() {
     int r;
 
     switch (mSubState) {
-    case 0:
+    case P9_STEP_LOWER:
         SetLoweredPose();
-        mSubState = 1;
+        mSubState = P9_STEP_AIM;
         break;
 
-    case 1:
+    case P9_STEP_AIM:
         if (mStateWork1 == 0) {
             daPly_c *p = ClosestPlayer();
             if (p != 0) {
@@ -832,19 +881,19 @@ int daIwante_c::HandPattern9Execute() {
             r = CheckAttacked();
             if (r != 0) {
                 if (r == 1)
-                    mSubState = 2;
+                    mSubState = P9_STEP_HIT;
                 break;
             }
             Vec3_ApproachHorz(&mPos, &mTargetPos, 0x37000);
             if (ClampToArena() == 1 || Vec3_HorzDist(&mPos, &mTargetPos) <= 0x37000) {
                 EndVulnerable();
-                mSubState = 3;
+                mSubState = P9_STEP_RESTORE_COLLISION;
             }
         }
         break;
 
     /* case 3 body before case 2 to match ROM placement */
-    case 3:
+    case P9_STEP_RESTORE_COLLISION:
         if (mBlendAnmModel.Finished() != 0) {
             if (mMeshCollider2.IsEnabled() != 0)
                 mMeshCollider2.Disable();
@@ -858,18 +907,18 @@ int daIwante_c::HandPattern9Execute() {
             mMeshCollider2.SetStoodOnCallback(&StoodOnCallback);
             mMeshCollider2.SetFilterByMoveDir();
             mMeshCollider2.Enable(this);
-            mSubState = 4;
+            mSubState = P9_STEP_RETURN;
         }
         break;
 
-    case 2:
+    case P9_STEP_HIT:
         if (mBlendAnmModel.Finished() != 0) {
             EndVulnerable();
-            mSubState = 3;
+            mSubState = P9_STEP_RESTORE_COLLISION;
         }
         break;
 
-    case 4:
+    case P9_STEP_RETURN:
         SetRestHitVolume();
         ApproachAngle(&mAngle.y, 0, 2, 0x400, 0x200);
         Vec3_ApproachHorz(&mPos, &mRestPos, 0x37000);
@@ -879,11 +928,11 @@ int daIwante_c::HandPattern9Execute() {
             mPos.z = mRestPos.z;
             sCompletionCount = 2;
             mAngle.y = 0;
-            mSubState = 5;
+            mSubState = P9_STEP_WAIT_PHASE_END;
         }
         break;
 
-    case 5:
+    case P9_STEP_WAIT_PHASE_END:
         if (sFightPhase != PATTERN_9)
             SetState(&sHandWaitingState);
         break;
@@ -896,7 +945,7 @@ int daIwante_c::HandPattern9Enter() {
     mStateWork0 = 0;
     mStateWork1 = 0;
     mTimer1 = 0;
-    mSubState = 0;
+    mSubState = P9_STEP_LOWER;
     return 1;
 }
 
@@ -926,7 +975,7 @@ int daIwante_c::HandPattern9Enter() {
 int daIwante_c::HandPattern8Execute() {
 
     switch (mSubState) {
-    case 0: {
+    case P8_STEP_PICK_TARGET: {
         daPly_c *p = ClosestPlayer();
         if (p == 0)
             break;
@@ -957,10 +1006,10 @@ int daIwante_c::HandPattern8Execute() {
         }
         PlayBank3SoundAtPosition(SE_START_MOVING, &mCamSpacePos);
         mTargetPos.y = mRestPos.y + 0x1c2000;
-        mSubState = 1;
+        mSubState = P8_STEP_FLY;
         break;
     }
-    case 1:
+    case P8_STEP_FLY:
         ApproachLinear(mPos, mTargetPos, 0x28000);
         if (Vec3_Dist(&mPos, &mTargetPos) > 0x28000)
             break;
@@ -979,9 +1028,9 @@ int daIwante_c::HandPattern8Execute() {
                 mTimer1 = 0x12;
         }
         mTargetPos.y = mRestPos.y + 0x1a000;
-        mSubState = 2;
+        mSubState = P8_STEP_CLOSE_IN;
         break;
-    case 2:
+    case P8_STEP_CLOSE_IN:
         if (mTimer1 != 0)
             break;
         ApproachLinear(mPos, mTargetPos, 0x32000);
@@ -992,9 +1041,9 @@ int daIwante_c::HandPattern8Execute() {
         mPos.z = mTargetPos.z;
         PoundGround(0x7d0000);
         mTimer1 = 0xf;
-        mSubState = 3;
+        mSubState = P8_STEP_HOP;
         break;
-    case 3: {
+    case P8_STEP_HOP: {
         unsigned short st = mTimer1;
         if (st != 0) {
             if (st != 1)
@@ -1017,12 +1066,12 @@ int daIwante_c::HandPattern8Execute() {
         mTimer1 = 0xf;
         mStateWork0 += 1;
         if (mStateWork0 < 3)
-            mSubState = 3;
+            mSubState = P8_STEP_HOP;
         else
-            mSubState = 4;
+            mSubState = P8_STEP_WAIT_OTHER_HAND;
         break;
     }
-    case 4:
+    case P8_STEP_WAIT_OTHER_HAND:
         if (mTimer1 == 1) {
             sPattern8Hands ^= mPartIdx;
         }
@@ -1036,9 +1085,9 @@ int daIwante_c::HandPattern8Execute() {
         mPos.y = mRestPos.y;
         mPos.z = mRestPos.z;
         sCompletionCount += 1;
-        mSubState = 5;
+        mSubState = P8_STEP_WAIT_PHASE_END;
         break;
-    case 5:
+    case P8_STEP_WAIT_PHASE_END:
         if (sFightPhase == PATTERN_8)
             break;
         mFlags = 0;
@@ -1055,7 +1104,7 @@ int daIwante_c::HandPattern8Enter() {
     mStateWork1 = 0;
     mTimer1 = 0;
     sPattern8Hands = 0;
-    mSubState = 0;
+    mSubState = P8_STEP_PICK_TARGET;
     return 1;
 }
 
@@ -1093,7 +1142,7 @@ int daIwante_c::HandPattern7Execute() {
     Vector3 v;
 
     switch (mSubState) {
-    case 0:
+    case P7_STEP_PICK_TARGET:
         if (sHandsReady == mPartIdx) {
             daPly_c *p = ClosestPlayer();
             if (p != 0) {
@@ -1113,13 +1162,13 @@ int daIwante_c::HandPattern7Execute() {
             }
             PlayBank3SoundAtPosition(SE_START_MOVING, &mCamSpacePos);
             mTargetPos.y = mRestPos.y + 0x1c2000;
-            mSubState = 1;
+            mSubState = P7_STEP_FLY;
         } else if (mTimer1 == 0) {
             SetLoweredPose();
-            mSubState = 4;
+            mSubState = P7_STEP_WAIT_HITTABLE;
         }
         break;
-    case 1:
+    case P7_STEP_FLY:
         ApproachLinear(mPos, mTargetPos, 0x28000);
         if (Vec3_Dist(&mPos, &mTargetPos) <= 0x28000) {
             mTimer1 = 0xa;
@@ -1128,10 +1177,10 @@ int daIwante_c::HandPattern7Execute() {
             mPos.y = mTargetPos.y;
             mPos.z = mTargetPos.z;
             mTargetPos.y = mRestPos.y;
-            mSubState = 2;
+            mSubState = P7_STEP_DESCEND;
         }
         break;
-    case 2:
+    case P7_STEP_DESCEND:
         if (mTimer1 == 0)
             ApproachLinear(mPos, mTargetPos, 0x32000);
         if (Vec3_Dist(&mPos, &mTargetPos) <= 0x32000) {
@@ -1140,7 +1189,7 @@ int daIwante_c::HandPattern7Execute() {
             mPos.y = mTargetPos.y;
             mPos.z = mTargetPos.z;
             mTimer1 = 0xa;
-            mSubState = 7;
+            mSubState = P7_STEP_RETURN;
             if (GetPlayerDepthBand() == 0) {
                 daPly_c *p = ClosestPlayer();
                 if (p != 0) {
@@ -1156,13 +1205,13 @@ int daIwante_c::HandPattern7Execute() {
                             mPrevAngle.y = 0x4000;
                         mHorzAccelStep = 0;
                         mHorzSpeed = 0;
-                        mSubState = 3;
+                        mSubState = P7_STEP_SIDEWAYS_RUN;
                     }
                 }
             }
         }
         break;
-    case 3:
+    case P7_STEP_SIDEWAYS_RUN:
         if (mHorzAccelStep < 0x2710) {
             if (mTimer1 != 0)
                 mHorzAccelStep += 0x1a;
@@ -1173,10 +1222,10 @@ int daIwante_c::HandPattern7Execute() {
         if (ClampToArena() == 1) {
             mHorzSpeed = 0;
             mPrevAngle.y = 0;
-            mSubState = 7;
+            mSubState = P7_STEP_RETURN;
         }
         break;
-    case 4:
+    case P7_STEP_WAIT_HITTABLE:
         BeginVulnerable();
         if ((unsigned short)(mBlendAnmModel.currFrame >> 0xc) == 0)
             PlayBank3SoundAtPosition(SE_ANIM_FRAME_0, &mCamSpacePos);
@@ -1185,22 +1234,22 @@ int daIwante_c::HandPattern7Execute() {
             UpdateTexturePattern();
             if (r != 0) {
                 if (r == 1)
-                    mSubState = 5;
+                    mSubState = P7_STEP_HIT;
                 break;
             }
         }
         if (sCompletionCount != 0) {
             EndVulnerable();
-            mSubState = 6;
+            mSubState = P7_STEP_RESTORE;
         }
         break;
-    case 5:
+    case P7_STEP_HIT:
         if (mBlendAnmModel.Finished() != 0) {
             EndVulnerable();
-            mSubState = 6;
+            mSubState = P7_STEP_RESTORE;
         }
         break;
-    case 6:
+    case P7_STEP_RESTORE:
         if (mBlendAnmModel.Finished() != 0) {
             SetRestHitVolume();
             if (mMeshCollider2.IsEnabled() != 0)
@@ -1216,10 +1265,10 @@ int daIwante_c::HandPattern7Execute() {
             mMeshCollider2.SetFilterByMoveDir();
             mMeshCollider2.Enable(this);
             sCompletionCount += 1;
-            mSubState = 8;
+            mSubState = P7_STEP_WAIT_PHASE_END;
         }
         break;
-    case 7:
+    case P7_STEP_RETURN:
         if (mTimer1 == 0) {
             Vec3_ApproachHorz(&mPos, &mRestPos, 0x28000);
             if (Vec3_HorzDist(&mPos, &mRestPos) <= 0x28000) {
@@ -1230,11 +1279,11 @@ int daIwante_c::HandPattern7Execute() {
                 sCompletionCount += 1;
                 if (sHandsAlive != HANDS_BOTH)
                     sCompletionCount += 1;
-                mSubState = 8;
+                mSubState = P7_STEP_WAIT_PHASE_END;
             }
         }
         break;
-    case 8:
+    case P7_STEP_WAIT_PHASE_END:
         if (sFightPhase != PATTERN_7) {
             mFlags = 0;
             SetState(&sHandWaitingState);
@@ -1249,7 +1298,7 @@ int daIwante_c::HandPattern7Enter() {
     mStateWork0 = 0;
     mStateWork1 = 0;
     mTimer1 = 0;
-    mSubState = 0;
+    mSubState = P7_STEP_PICK_TARGET;
     return 1;
 }
 
@@ -1279,7 +1328,7 @@ int daIwante_c::HandPattern6Execute() {
     Vector3 v;
 
     switch (mSubState) {
-    case 0:
+    case P6_STEP_PICK_TARGET:
         if (sHandsReady == mPartIdx) {
             daPly_c *p = ClosestPlayer();
             if (p != 0) {
@@ -1307,16 +1356,16 @@ int daIwante_c::HandPattern6Execute() {
                 }
             }
             PlayBank3SoundAtPosition(SE_START_MOVING, &mCamSpacePos);
-            mSubState = 1;
+            mSubState = P6_STEP_WALK;
         } else if (mTimer1 == 0) {
             SetLoweredPose();
-            mSubState = 3;
+            mSubState = P6_STEP_WAIT_HITTABLE;
         }
         break;
-    case 1:
+    case P6_STEP_WALK:
         Vec3_ApproachHorz(&mPos, &mTargetPos, 0x28000);
         if (Vec3_HorzDist(&mPos, &mTargetPos) <= 0x28000) {
-            mSubState = 6;
+            mSubState = P6_STEP_RETURN;
             if (GetPlayerDepthBand() == 0) {
                 daPly_c *p = ClosestPlayer();
                 if (p != 0) {
@@ -1332,13 +1381,13 @@ int daIwante_c::HandPattern6Execute() {
                             mPrevAngle.y = 0x4000;
                         mHorzAccelStep = 0;
                         mHorzSpeed = 0;
-                        mSubState = 2;
+                        mSubState = P6_STEP_SIDEWAYS_RUN;
                     }
                 }
             }
         }
         break;
-    case 2:
+    case P6_STEP_SIDEWAYS_RUN:
         if (mHorzAccelStep < 0x2710) {
             if (mTimer1 != 0)
                 mHorzAccelStep += 0x1a;
@@ -1349,10 +1398,10 @@ int daIwante_c::HandPattern6Execute() {
         if (ClampToArena() == 1) {
             mHorzSpeed = 0;
             mPrevAngle.y = 0;
-            mSubState = 6;
+            mSubState = P6_STEP_RETURN;
         }
         break;
-    case 3:
+    case P6_STEP_WAIT_HITTABLE:
         BeginVulnerable();
         if ((unsigned short)(mBlendAnmModel.currFrame >> 0xc) == 0)
             PlayBank3SoundAtPosition(SE_ANIM_FRAME_0, &mCamSpacePos);
@@ -1361,22 +1410,22 @@ int daIwante_c::HandPattern6Execute() {
             UpdateTexturePattern();
             if (r != 0) {
                 if (r == 1)
-                    mSubState = 4;
+                    mSubState = P6_STEP_HIT;
                 break;
             }
         }
         if (sCompletionCount != 0) {
             EndVulnerable();
-            mSubState = 5;
+            mSubState = P6_STEP_RESTORE;
         }
         break;
-    case 4:
+    case P6_STEP_HIT:
         if (mBlendAnmModel.Finished() != 0) {
             EndVulnerable();
-            mSubState = 5;
+            mSubState = P6_STEP_RESTORE;
         }
         break;
-    case 5:
+    case P6_STEP_RESTORE:
         if (mBlendAnmModel.Finished() != 0) {
             SetRestHitVolume();
             if (mMeshCollider2.IsEnabled() != 0)
@@ -1392,10 +1441,10 @@ int daIwante_c::HandPattern6Execute() {
             mMeshCollider2.SetFilterByMoveDir();
             mMeshCollider2.Enable(this);
             sCompletionCount += 1;
-            mSubState = 7;
+            mSubState = P6_STEP_WAIT_PHASE_END;
         }
         break;
-    case 6:
+    case P6_STEP_RETURN:
         Vec3_ApproachHorz(&mPos, &mRestPos, 0x28000);
         if (Vec3_HorzDist(&mPos, &mRestPos) <= 0x28000) {
             sHandsReady ^= mPartIdx;
@@ -1405,10 +1454,10 @@ int daIwante_c::HandPattern6Execute() {
             sCompletionCount += 1;
             if (sHandsAlive != HANDS_BOTH)
                 sCompletionCount += 1;
-            mSubState = 7;
+            mSubState = P6_STEP_WAIT_PHASE_END;
         }
         break;
-    case 7:
+    case P6_STEP_WAIT_PHASE_END:
         if (sFightPhase != PATTERN_6)
             SetState(&sHandWaitingState);
         break;
@@ -1421,7 +1470,7 @@ int daIwante_c::HandPattern6Enter() {
     mStateWork0 = 0;
     mStateWork1 = 0;
     mTimer1 = 0;
-    mSubState = 0;
+    mSubState = P6_STEP_PICK_TARGET;
     return 1;
 }
 
@@ -1443,21 +1492,21 @@ int daIwante_c::HandPattern6Enter() {
 int daIwante_c::HandPattern5Execute() {
 
     switch (mSubState) {
-    case 0:
+    case P5_STEP_HOP:
         if (mTimer1 != 0)
             break;
         if (sHandsReady == mPartIdx) {
             mVertAccel = -0xa000;
             mSpeed.y = 0x64000;
             mFlags = 0x2000000;
-            mSubState = 1;
+            mSubState = P5_STEP_LAND;
         } else {
             SetLoweredPose();
-            mSubState = 2;
+            mSubState = P5_STEP_WAIT_HITTABLE;
         }
         break;
 
-    case 1:
+    case P5_STEP_LAND:
         if (mVertAccel == 0)
             break;
         if (mRestPos.y < mPos.y)
@@ -1469,16 +1518,16 @@ int daIwante_c::HandPattern5Execute() {
         sCompletionCount += 1;
         if (sHandsAlive != HANDS_BOTH)
             sCompletionCount += 1;
-        mSubState = 5;
+        mSubState = P5_STEP_WAIT_PHASE_END;
         break;
 
-    case 2:
+    case P5_STEP_WAIT_HITTABLE:
         if (mStateWork1 == 1) {
             if (sCompletionCount != 0) {
                 if (mStateWork0 > 0x14) {
                     mStateWork0 = 0;
                     EndVulnerable();
-                    mSubState = 4;
+                    mSubState = P5_STEP_RESTORE;
                     break;
                 }
                 mStateWork0 += 1;
@@ -1500,19 +1549,19 @@ int daIwante_c::HandPattern5Execute() {
             if (r == 0)
                 break;
             if (r == 1) {
-                mSubState = 3;
+                mSubState = P5_STEP_HIT;
             }
         }
         break;
 
-    case 3:
+    case P5_STEP_HIT:
         if (mBlendAnmModel.Finished() == 0)
             break;
         EndVulnerable();
-        mSubState = 4;
+        mSubState = P5_STEP_RESTORE;
         break;
 
-    case 4:
+    case P5_STEP_RESTORE:
         if (mBlendAnmModel.Finished() == 0)
             break;
         SetRestHitVolume();
@@ -1533,10 +1582,10 @@ int daIwante_c::HandPattern5Execute() {
         mMeshCollider2.Enable(this);
 
         sCompletionCount += 1;
-        mSubState = 5;
+        mSubState = P5_STEP_WAIT_PHASE_END;
         break;
 
-    case 5:
+    case P5_STEP_WAIT_PHASE_END:
         if (sFightPhase == PATTERN_5)
             break;
         mFlags = 0;
@@ -1552,7 +1601,7 @@ int daIwante_c::HandPattern5Enter() {
     mStateWork0 = 0;
     mStateWork1 = 0;
     mTimer1 = 0;
-    mSubState = 0;
+    mSubState = P5_STEP_HOP;
     return 1;
 }
 
@@ -1576,14 +1625,14 @@ int daIwante_c::HandPattern4Execute() {
     }
     SetPoundHitVolume();
     switch (mSubState) {
-    case 0:
+    case P4_STEP_HOP:
         if (sHandsReady == mPartIdx) {
             mVertAccel = -0x14000;
             mSpeed.y = 0x64000;
             mSubState++;
         }
         break;
-    case 1:
+    case P4_STEP_LAND:
         if (mVertAccel != 0) {
             if (mRestPos.y >= mPos.y) {
                 mPos.y = mRestPos.y;
@@ -1592,7 +1641,7 @@ int daIwante_c::HandPattern4Execute() {
                 PoundGround(0x7d0000);
                 if ((sHandsReady & mPartIdx) != 0)
                     sHandsReady ^= mPartIdx;
-                mSubState = 0;
+                mSubState = P4_STEP_HOP;
             }
         }
         break;
@@ -1605,7 +1654,7 @@ int daIwante_c::HandPattern4Enter() {
     mStateWork0 = 0;
     mStateWork1 = 0;
     mTimer1 = 0;
-    mSubState = 0;
+    mSubState = P4_STEP_HOP;
     return 1;
 }
 
