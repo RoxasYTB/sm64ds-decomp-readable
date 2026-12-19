@@ -38,6 +38,15 @@
 #define OBJ_BLOCK_L_BYTE1_PARAM_SHIFT 8
 #define OBJ_BLOCK_L_BYTE1_PARAM_MASK 0xff
 #define OBJ_BLOCK_L_EVENT_ID_PARAM_MASK 15
+#define OBJ_BLOCK_L_BYTE1_TRACKED_STAR 0xff /* param1 byte 1 value: the star is tracked (TrackStar) and released with UntrackAndSpawnStar; any other value spawns it directly */
+#define OBJ_BLOCK_L_STAR_SPAWN_HOW 4 /* UntrackAndSpawnStar's howToSpawnStar */
+#define OBJ_BLOCK_L_STAR_PARAM_FLAG 0x40 /* or-ed into the star's spawnParam */
+#define OBJ_BLOCK_L_NUM_COINS 3 /* coins SpawnCoins drops from a normal block */
+#define OBJ_BLOCK_L_BREAK_PTCL 0xa /* effect spawned when a block breaks (first spawner: this actor) */
+#define OBJ_BLOCK_L_BREAK_PTCL_LL 0xf /* the same for the large block (BLOCK_LL) */
+#define OBJ_BLOCK_L_BREAK_PTCL_FUTA 0x48 /* the same for BK_FUTA */
+#define OBJ_BLOCK_L_BLINK_FRAMES 45 /* the block blinks (skips every other frame) in the last frames of its switch timer */
+#define OBJ_BLOCK_L_VARIANT_FUTA 2 /* mVariant of BK_FUTA; 0 is BLOCK_L and its relatives, 1 is BLOCK_LL */
 
 /* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
 #define OBJ_BLOCK_L_CLSN_SCALE 0x199
@@ -157,10 +166,10 @@ void daObjBlockL_c::OnKicked(dActor_c &other) {
     if (IsActorID(this, ACTOR_BK_FUTA))
         Kill();
     p1 = other.param1;
-    if (p1 == 3)
+    if (p1 == PLAYER_CHAR_YOSHI)
         return;
     if (IsActorID(this, ACTOR_BLOCK_LL)) {
-        if (p1 != 2)
+        if (p1 != PLAYER_CHAR_WARIO)
             return;
         Kill();
     } else {
@@ -246,10 +255,10 @@ void daObjBlockL_c::Kill() {
         starPos.z = mPos.z;
         starPos.y += FX32_CONST(150);
 
-        if (((param1 >> 8) & 0xff) == 0xff) {
-            UntrackAndSpawnStar(mTrackStarID, mStarID, starPos, 4);
+        if (((param1 >> 8) & OBJ_BLOCK_L_BYTE1_PARAM_MASK) == OBJ_BLOCK_L_BYTE1_TRACKED_STAR) {
+            UntrackAndSpawnStar(mTrackStarID, mStarID, starPos, OBJ_BLOCK_L_STAR_SPAWN_HOW);
         } else {
-            Spawn(ACTOR_STAR, mStarID | 0x40, starPos, 0, mAreaId, -1);
+            Spawn(ACTOR_STAR, mStarID | OBJ_BLOCK_L_STAR_PARAM_FLAG, starPos, 0, mAreaId, -1);
         }
     } else {
         int isF = (actorID == ACTOR_BLOCK_L);
@@ -258,7 +267,7 @@ void daObjBlockL_c::Kill() {
                 coinPos.x = mPos.x;
                 coinPos.y = mPos.y;
                 coinPos.z = mPos.z;
-                SpawnCoins(coinPos, 3, FX32_CONST(15), 0);
+                SpawnCoins(coinPos, OBJ_BLOCK_L_NUM_COINS, FX32_CONST(15), 0);
             }
         }
     }
@@ -272,13 +281,13 @@ void daObjBlockL_c::Kill() {
         pos.y = y;
     }
 
-    u32 kind = 0xa;
+    u32 kind = OBJ_BLOCK_L_BREAK_PTCL;
     if (IsActorID(this, ACTOR_BLOCK_LL)) {
         pos.y = mPos.y + FX32_CONST(150);
-        kind = 0xf;
+        kind = OBJ_BLOCK_L_BREAK_PTCL_LL;
     }
     if (IsActorID(this, ACTOR_BK_FUTA)) {
-        kind = 0x48;
+        kind = OBJ_BLOCK_L_BREAK_PTCL_FUTA;
     }
     Particle::System::NewSimple(kind, pos.x, pos.y, pos.z);
 
@@ -317,7 +326,7 @@ int daObjBlockL_c::Render() {
         } else {
             if (mSwitch != 0) {
                 unsigned short d = (unsigned short)(mSwitch->mTimeLimit - mSwitch->mTimer);
-                if (d < 45) {
+                if (d < OBJ_BLOCK_L_BLINK_FRAMES) {
                     if ((d & 1) != 0)
                         return 1;
                 }
@@ -404,7 +413,7 @@ int daObjBlockL_c::InitResources() {
     case ACTOR_ICE_BLOCK_LL:
         break;
     case ACTOR_BK_FUTA:
-        mVariant = 2;
+        mVariant = OBJ_BLOCK_L_VARIANT_FUTA;
         break;
     }
 
@@ -418,7 +427,7 @@ int daObjBlockL_c::InitResources() {
         byte1 = (param1 >> OBJ_BLOCK_L_BYTE1_PARAM_SHIFT) & OBJ_BLOCK_L_BYTE1_PARAM_MASK;
         if (mStarID == STAR_ID_NONE)
             mStarID = 0;
-        if (mStarID != 0 && byte1 == 0xff)
+        if (mStarID != 0 && byte1 == OBJ_BLOCK_L_BYTE1_TRACKED_STAR)
             mTrackStarID = TrackStar(mStarID, OBJ_BLOCK_L_STAR_MARKER_TYPE);
     }
 
