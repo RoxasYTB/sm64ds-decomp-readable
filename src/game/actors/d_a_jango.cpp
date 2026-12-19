@@ -93,6 +93,10 @@ extern "C" int AngleDiff(int a, int b);
 #include "Sound.h"
 #include "Sublevel.h"
 
+#define JANGO_SILVER_STAR_MODE 2       /* mSilverStarFlag: it carries and drops a silver star (ACTOR_SILVER_STAR) */
+#define JANGO_NUM_PATH_NODES 4         /* mPathNodeCount: nodes of the 4-point route it flies */
+#define JANGO_PATH_PICK_PERIOD 8       /* mPathPickTick wraps at this; the path is re-picked when it wraps to 0 */
+
 /* Collider masks: hit flags this actor reacts to / tests for (see DCC_* in dCc_c.h). */
 #define JANGO_VULN_FLAGS (DCC_MEGA_CHARACTER | DCC_GROUND_POUND | DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_DIVE | DCC_EGG | DCC_EXPLOSION | DCC_YOSHI_TONGUE | 0x30800)
 
@@ -244,13 +248,13 @@ int daJango_c::InitResources()
     if (mCarriedItem == 0xff)
         mCarriedItem = 0;
     if (mCarriedItem == SPAWN_ITEM_SILVER_STAR) {
-        mSilverStarFlag = 2;
+        mSilverStarFlag = JANGO_SILVER_STAR_MODE;
         mCarriedItem = CARRIES_STAR;
     }
 
     PathPtr path1;
     path1.FromID(mPathId);
-    mPathNodeCount = 4;
+    mPathNodeCount = JANGO_NUM_PATH_NODES;
     mTerminalVelocity = -FX32_CONST(30);               /* fall speed capped at 30 units/frame */
     mSpawnPos.x = mPos.x;
     mSpawnPos.y = mPos.y;
@@ -267,7 +271,7 @@ int daJango_c::InitResources()
     mHeldActorID = 0;
 
     if (mCarriedItem == CARRIES_STAR) {
-        if (mSilverStarFlag != 2) {
+        if (mSilverStarFlag != JANGO_SILVER_STAR_MODE) {
             spawned = dActor_c::Spawn(ACTOR_STAR, mHeldItemParam | 0x50, mPos, 0, mAreaId, -1);
         } else {
             spawned = dActor_c::Spawn(ACTOR_SILVER_STAR, 0x50, mPos, 0, mAreaId, -1);
@@ -388,7 +392,7 @@ int daJango_c::Behavior()
             mTimer = JANGO_BEHAVIOR_TIMER_FRAMES;
             ChangeState(sCircleState);
         }
-    } else if (mCarriedItem == CARRIES_STAR && mSilverStarFlag != 2) {
+    } else if (mCarriedItem == CARRIES_STAR && mSilverStarFlag != JANGO_SILVER_STAR_MODE) {
         /* Holding nothing: a star carrier (not the silver-star variant)
            that is off screen removes itself. */
         if (IsOffScreen(this))
@@ -579,10 +583,10 @@ int daJango_c::UpdateFlyPathState() {
     /* len == 0 is already covered by len <= 0x14000, but the ROM keeps
        it as a test of its own. */
     if (len == 0 || len <= FX32_CONST(20)) {
-        mPathPickTick = 7;
-        if (mSilverStarFlag == 2 || (u8)(s8)(gCurrentSublevel - 0x18) <= 1) {
+        mPathPickTick = JANGO_PATH_PICK_PERIOD - 1;
+        if (mSilverStarFlag == JANGO_SILVER_STAR_MODE || (u8)(s8)(gCurrentSublevel - 0x18) <= 1) {
             mPathNodeIndex++;
-            if (mPathNodeIndex >= 4)
+            if (mPathNodeIndex >= JANGO_NUM_PATH_NODES)
                 mPathNodeIndex = 0;
         } else if (ChangeTarget() == 0) {
             u32 r = (u32)RandomIntInternal(&gActorRng.value) >> 8 & 3;
@@ -590,7 +594,7 @@ int daJango_c::UpdateFlyPathState() {
                 mPathNodeIndex = r;
             } else {
                 mPathNodeIndex++;
-                mPathNodeIndex &= 3;
+                mPathNodeIndex &= JANGO_NUM_PATH_NODES - 1;
             }
         }
         mPos.x = node.x;
@@ -643,7 +647,7 @@ int daJango_c::EnterCircleState() {
     }
     mLeaveDelay = 0;
     mBlendAnmModel.SetAnim(*(BCA_File *)gJangoFlyAnimationFile.filePtr, JANGO_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0);
-    if (mSilverStarFlag == 2 || (unsigned char)(signed char)(gCurrentSublevel - 0x18) <= 1) {
+    if (mSilverStarFlag == JANGO_SILVER_STAR_MODE || (unsigned char)(signed char)(gCurrentSublevel - 0x18) <= 1) {
         mLeaveDelay = JANGO_ENTER_CIRCLE_STATE_LEAVE_DELAY_FRAMES;
         mStateTimer = 0;
     }
@@ -718,7 +722,7 @@ int daJango_c::UpdateCircleState() {
     }
     ApproachAngle(&mPrevAngle.z, angD, 0xa, DEG(2.8125), DEG(1.40625));
 
-    if (gCurrentSublevel == SUBLEVEL_DESERT_LAND || mSilverStarFlag == 2) {
+    if (gCurrentSublevel == SUBLEVEL_DESERT_LAND || mSilverStarFlag == JANGO_SILVER_STAR_MODE) {
         mPrevAngle.y -= DEG(2.8125);
     } else {
         mPrevAngle.y -= DEG(5.625);
@@ -759,7 +763,7 @@ int daJango_c::UpdateCircleState() {
     if (angD < DEG(4.21875)) {
         if (mStateParam == 1) {
             mBlendAnmModel.SetAnim(*(BCA_File *)gJangoFlyAnimationFile.filePtr, JANGO_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0);
-            if (mSilverStarFlag == 2 || (unsigned)(u8)(s8)(gCurrentSublevel - 0x18) <= 1u) {
+            if (mSilverStarFlag == JANGO_SILVER_STAR_MODE || (unsigned)(u8)(s8)(gCurrentSublevel - 0x18) <= 1u) {
                 mLeaveDelay--;
                 if (mLeaveDelay <= 0) {
                     mLeaveDelay = 0;
@@ -779,7 +783,7 @@ int daJango_c::UpdateCircleState() {
         }
     }
 
-    if (mSilverStarFlag != 2 && gCurrentSublevel != SUBLEVEL_TIBI_DEKA_D && gCurrentSublevel != SUBLEVEL_TIBI_DEKA_T &&
+    if (mSilverStarFlag != JANGO_SILVER_STAR_MODE && gCurrentSublevel != SUBLEVEL_TIBI_DEKA_D && gCurrentSublevel != SUBLEVEL_TIBI_DEKA_T &&
         (mCarriedItem != CARRIES_NO_STAR || mHeldActorID != 0) && ChangeTarget() != 0 &&
         mStateTimer != 0) {
         mStateTimer = 0;
@@ -908,7 +912,7 @@ int daJango_c::EnterHurtState() {
         found->mCarryMatrix = 0;
         if (mCarriedItem == CARRIES_STAR) {
             ((fBase_c*)found)->MarkForDestruction();
-            if (mSilverStarFlag != 2) {
+            if (mSilverStarFlag != JANGO_SILVER_STAR_MODE) {
                 dActor_c::Spawn(ACTOR_STAR, mHeldItemParam | 0x40, mPos, &mAngle, mAreaId, -1);
             } else {
                 dActor_c::Spawn(ACTOR_SILVER_STAR, 0x10, mPos, &mAngle, mAreaId, -1);
@@ -1081,7 +1085,7 @@ int daJango_c::HandleCylinderHit() {
 
     mHitPlayer = 1;
     flag = 0;
-    if (mSilverStarFlag == 2 || pl->param1 == PLAYER_CHAR_YOSHI)
+    if (mSilverStarFlag == JANGO_SILVER_STAR_MODE || pl->param1 == PLAYER_CHAR_YOSHI)
         flag = 1;
 
     pos.x = mPos.x;
@@ -1112,7 +1116,7 @@ int daJango_c::ChangeTarget() {
     int bestDist;
 
     mPathPickTick++;
-    mPathPickTick &= 7;
+    mPathPickTick &= JANGO_PATH_PICK_PERIOD - 1;
     if (mPathPickTick != 0)
         return 0;
 
@@ -1131,7 +1135,7 @@ int daJango_c::ChangeTarget() {
         ppos.y = pp[1];
         bestDist = FX32_CONST(65536);
         ppos.z = pp[2];
-        while (i < 4) {
+        while (i < JANGO_NUM_PATH_NODES) {
             path.GetNode(node, i);
             if (bestDist > Vec3_HorzDist(&node, &ppos)) {
                 bestIdx = i;

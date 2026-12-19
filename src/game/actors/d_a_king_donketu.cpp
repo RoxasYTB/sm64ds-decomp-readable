@@ -132,6 +132,8 @@ enum daKing_Donketu_c_AssetId {
 #include "sound_data.h"
 #include "player_talk_ids.h"
 
+#define KING_DONKETU_HITS_PHASE_B 2    /* mHitsRemaining while the boss hops toward the second waypoint set */
+
 /* Values this file writes to the same member from several places, named after the member. */
 #define KING_DONKETU_LANDED_WAYPOINT 0xff
 
@@ -876,7 +878,7 @@ int daKing_Donketu_c::UpdateLeapToSpawn() {
         rotated.x = 0;
         rotated.y = 0;
         rotated.z = 0;
-        if (mHitsRemaining == 2) {
+        if (mHitsRemaining == KING_DONKETU_HITS_PHASE_B) {
             offset.z = FX32_CONST(50);
         } else {
             offset.z = FX32_CONST(30);
@@ -954,7 +956,7 @@ int daKing_Donketu_c::UpdateWaypointHop() {
             mSpeed.y = FX32_CONST(90);
             mVertAccel = -FX32_CONST(5);
             mWaypointCursor++;
-            mWaypointCursor &= 7;
+            mWaypointCursor &= KING_DONKETU_NUM_WAYPOINTS - 1;
 
             mBlendAnmModel.SetAnim(*(BCA_File *)gKingIceDonketuDamageAnimationFile.filePtr, KING_DONKETU_BLEND_FRAMES, ANIM_LOOP,
                                    FX32_ONE, 0);
@@ -963,7 +965,7 @@ int daKing_Donketu_c::UpdateWaypointHop() {
         return 1;
     }
 
-    if (mHitsRemaining == 2) {
+    if (mHitsRemaining == KING_DONKETU_HITS_PHASE_B) {
         v = mWaypointsB[mWaypointCursor];
     } else {
         v = mWaypointsA[mWaypointCursor];
@@ -1035,7 +1037,7 @@ int daKing_Donketu_c::UpdateFirstWaypointHop() {
     }
 
     ApproachLinear(mAngle.x, 0, DEG(45));
-    if (mHitsRemaining == 2) {
+    if (mHitsRemaining == KING_DONKETU_HITS_PHASE_B) {
         v = mWaypointsB[mWaypointCursor];
     } else {
         v = mWaypointsA[mWaypointCursor];
