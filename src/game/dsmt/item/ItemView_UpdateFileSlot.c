@@ -4,14 +4,11 @@
 #include "Ov007Work.h"
 #include "Ov007Item.h"
 
-#define FILE_BUTTON_Y_RAISED 0x24  /* screen y, px, of a file button that is listed or picked */
-#define FILE_BUTTON_Y_LOWERED 0x58 /* ... and of one that is not */
-#define FILE_SLIDE_STEP 0xa0       /* slide tween step per frame: about 26 frames for 0..0x1000 */
-#define FILE_SLIDE_ARRIVED 2       /* stateWork once a slide started (stateWork 1) has finished */
+#define FILE_BUTTON_Y_RAISED 0x24
+#define FILE_BUTTON_Y_LOWERED 0x58
+#define FILE_SLIDE_STEP 0xa0
+#define FILE_SLIDE_ARRIVED 2
 
-/* The file buttons: picks where the button sits for the file select's
- * current step (home, raised, lowered; a picked file stays raised) and
- * slides it there over its slide tween. */
 void ItemView_UpdateFileSlot(Ov007ItemView *view) {
     Ov007Item *item;
     Ov007Work *work;

@@ -1,11 +1,6 @@
 #ifndef NITRO_HW_ARMARCH_H
 #define NITRO_HW_ARMARCH_H
 
-/* The ARM program status register fields, under NitroSDK's names
- * (nitro/hw/common/armArch.h). The hand-written asm that switches CPU modes
- * (OS_InitContext, OS_SaveContext, OS_LoadContext) builds its CPSR values
- * from these. */
-
 #define HW_PSR_CPU_MODE_MASK 0x1f
 
 #define HW_PSR_USER_MODE 0x10
@@ -23,8 +18,6 @@
 #define HW_PSR_IRQ_DISABLE 0x80
 #define HW_PSR_IRQ_FIQ_DISABLE 0xc0
 
-/* CP15 c6, a protection region: base | size | enable. The size field is
-   (log2(size) - 1) << 1, as NitroSDK's HW_C6_PR_* spell it. */
 #define HW_C6_PR_ENABLE 0x1
 #define HW_C6_PR_4KB    0x16
 #define HW_C6_PR_16KB   0x1a
@@ -35,4 +28,4 @@
 #define HW_C6_PR_64MB   0x32
 #define HW_C6_PR_128MB  0x34
 
-#endif /* NITRO_HW_ARMARCH_H */
+#endif

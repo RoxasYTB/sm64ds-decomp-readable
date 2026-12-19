@@ -1,22 +1,15 @@
-/* Stage data of level 14, "Fire Land" in the debug stage select (files
- * data/stage/fire_land/: Lethal Lava Land). The level record dScStage_c loads, its
- * object tables (level-wide, per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
 #include "private/BTA_File.h"
 #include "types.h"
 
-/* The level files the record names: model, collision, minimap tiles and
- * palette, named after their ROM paths. */
 enum {
     ASSET_FIRE_LAND_ALL_BMD = 0x0742,
     ASSET_FIRE_LAND_KCL = 0x0740,
     ASSET_FIRE_LAND_ICG_BIN = 0x0743,
     ASSET_FIRE_LAND_ICL_BIN = 0x0744,
 };
-
-/* Definition order is what makes the compiler size sort match address order. */
 
 extern const u16 sFireLandArea0TexAnimRotations[1];
 extern const fx32 sFireLandArea0TexAnimScales[1];
@@ -182,7 +175,6 @@ CLPS_Block64 sFireLandClps = {
 };
 
 StandardEntry sFireLandEntrances[4] = {
-    /* 0: from Castle B1, sCastleB1Exits[1] */
     {0x0000, (s16)0xf15a, 0x073a, 0x1806, 0x0000, 0x4000, 0x0000, 0x0500},
     {0x0000, (s16)0xf1f0, 0x0096, 0x1770, 0x0000, 0x4000, 0x0000, 0x0000},
     {0x0000, (s16)0xf1f0, 0x0096, 0x186a, 0x0000, 0x4000, 0x0000, 0x0000},

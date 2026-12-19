@@ -6,9 +6,6 @@
 extern void *MenuState_Create(int initialState);
 extern Ov007PaletteBuf *PaletteBuf_Create(const void *source);
 
-/* Resets the figure slots and the per-figure stroke stages, then builds the
- * palette state and the three palette buffers: buffer 0 reloads from buffer
- * 2's colours and buffer 1 from buffer 0's. */
 void Work_CreatePalettes(void) {
     int i;
 

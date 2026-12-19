@@ -1,9 +1,6 @@
 #ifndef MG_PROFILE_IDS_H
 #define MG_PROFILE_IDS_H
 
-/* Minigame scene profiles, the values of ProfileId.h's PROFILE_MG_*, for the
-   files that compare a scene's actorID without including that enum (a new
-   enum include renumbers their @NNN symbols). */
 #define MG_PROFILE_SLOT3    0x16d
 #define MG_PROFILE_LUIGI    0x16e
 #define MG_PROFILE_SOUND    0x16f

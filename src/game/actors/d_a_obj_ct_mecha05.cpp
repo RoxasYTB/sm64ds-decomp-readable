@@ -1,26 +1,3 @@
-//cpp
-/* Production translation unit for ov065/daObjCtMecha05_c.
- *
- * What stays, and why:
- * - dBgW::SetBeforeClsnCallback stores dBgW+0x18 (beforeClsnCallback); dBgW::SetClipRadius
- *   stores +0x0c; dBgW::SetClipOffsetY stores +0x10
- * - sTTCMovingBarDelays / sTTCMovingBarRandomDelays; TTC_MovingBar_ModelFile /
- *   TTC_MovingBar_ClsnFile are symbols.txt BSS labels shared with the
- *   neighbouring class
- * - return new emits homeless _ZN10dBgActor_cD2Ev; compiler-only policy
- *   deadstrips it
- *
- * mwccarm emits ordinary functions in reverse source order, so the nine
- * definitions below intentionally run from the highest retail address back
- * toward the compiler-owned destructor group. Keep the factory first.
- *
- * The factory is `return new` in this file.
- *
- * S41: D1 daObjCtMecha05_c::~daObjCtMecha05_c size 0x4c, D0 daObjCtMecha05_c::~daObjCtMecha05_c size 0x60; no separate body,
- * inline virtual destructor + vtable emits D1 then D0, no D2.
- */
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum daObjCtMecha05_c_AssetId {
     ASSET_CT_MECHA_OBJ05_BMD = 0x05c2,
     ASSET_CT_MECHA_OBJ05_KCL = 0x05c3
@@ -38,42 +15,30 @@ enum daObjCtMecha05_c_AssetId {
 #include "LevelRng.h"
 #include "nitro/fx/fx_trig.h"
 
-/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define OBJ_CT_MECHA05_BEHAVIOR_STATE_TIMER_FRAMES 30
 
-/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
 #define OBJ_CT_MECHA05_CLSN_SCALE 0x199
 
-/* Opacity (0..31) of the drop shadow. */
 #define OBJ_CT_MECHA05_SHADOW_ALPHA 15
-#define OBJ_CT_MECHA05_WAIT_RANGE 100 /* the random wait is 0..99 frames */
-#define OBJ_CT_MECHA05_WAIT_MIN_FRAMES 20 /* plus this */
-#define OBJ_CT_MECHA05_PULL_BACK_ACCEL 0xbae /* mHorzSpeed gained per frame while it pulls back (fx32, about 0.7) */
-#define OBJ_CT_MECHA05_REST_SPEED FX32_CONST(8) /* |mHorzSpeed| below this at the end of the travel counts as stopped */
-#define OBJ_CT_MECHA05_RETURN_ACCEL 0x6666 /* mHorzSpeed change per frame toward the midpoint (fx32, about 6.4) */
-#define OBJ_CT_MECHA05_DAMP 0x2599 /* factor (fx32, about 2.3) applied to that change while the speed has the opposite sign */
-#define OBJ_CT_MECHA05_RESET_ODDS_MASK 3 /* it resets to its home when a random value masked by this is 0 */
-#define OBJ_CT_MECHA05_DELAY_MASK 3 /* index mask into sTTCMovingBarRandomDelays */
-#define OBJ_CT_MECHA05_SHADOW_Z (-FX32_CONST(325)) /* z of the shadow, relative to the bar */
+#define OBJ_CT_MECHA05_WAIT_RANGE 100
+#define OBJ_CT_MECHA05_WAIT_MIN_FRAMES 20
+#define OBJ_CT_MECHA05_PULL_BACK_ACCEL 0xbae
+#define OBJ_CT_MECHA05_REST_SPEED FX32_CONST(8)
+#define OBJ_CT_MECHA05_RETURN_ACCEL 0x6666
+#define OBJ_CT_MECHA05_DAMP 0x2599
+#define OBJ_CT_MECHA05_RESET_ODDS_MASK 3
+#define OBJ_CT_MECHA05_DELAY_MASK 3
+#define OBJ_CT_MECHA05_SHADOW_Z (-FX32_CONST(325))
 
-/* mState. */
 #define STATE_WAIT 0
 #define STATE_PULL_BACK 1
 #define STATE_SWING 2
 #define STATE_RETURN 3
 
-/* gLevelEntryBand in TTC: the clock-hand setting the level was entered with. */
 #define CLOCK_SETTING_SLOW 0
 #define CLOCK_SETTING_FAST 1
 #define CLOCK_SETTING_RANDOM 2
 #define CLOCK_SETTING_STOPPED 3
-
-/* File-scope objects at the end of this file construct the two resource
- * handles (model file 0x5c2, collision file 0x5c3). mwcc emits
- * __sinit_d_a_obj_ct_mecha05.cpp from those definitions. The definitions
- * carry the TU's TTC_MovingBar_* names the code already uses; the retired
- * shard's data_ov065_* labels for the same addresses are dropped from
- * symbols.txt, and their stale decl_common.h lines with them (S42). */
 
 extern ModelFile TTC_MovingBar_ModelFile;
 extern ClsnFile TTC_MovingBar_ClsnFile;
@@ -93,18 +58,14 @@ s8 sTTCMovingBarRandomDelays[4] = {
 };
 extern CLPS_Block sObjCtMecha05Clps;
 
-/* CT_MECHA05 is the literal ROM registry ID. The g_profile spelling is a
- * lineage-supported reconstruction. */
 daObjCtMecha05_c *daObjCtMecha05_c_classInit();
 extern "C" SpawnInfo<daObjCtMecha05_c> g_profile_CT_MECHA05 = {
     daObjCtMecha05_c_classInit, 0x0071, 0x00ec, 0x00000002, 0, 0x00600000, 0x01000000, 0x02000000};
 
-/* -------------------------------------------------------------------------- */
 daObjCtMecha05_c *daObjCtMecha05_c_classInit() {
     return new daObjCtMecha05_c();
 }
 
-/* -------------------------------------------------------------------------- */
 int daObjCtMecha05_c::InitResources() {
     BMD_File *modelFile = dExtSimpleModel_c::LoadFile(TTC_MovingBar_ModelFile);
     mModel.SetFile(modelFile, 1, -1);
@@ -135,13 +96,9 @@ int daObjCtMecha05_c::InitResources() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
-/* mHorzSpeed is reused here as a fix12 travel accumulator rather than a
- * physical speed. */
 int daObjCtMecha05_c::Behavior() {
     if (gLevelEntryBand == CLOCK_SETTING_STOPPED) {
         int ang;
-        /* ldrh, not the ldrsh a plain s16 mPrevAngle.y read would emit. */
         ang = (u16)mPrevAngle.y;
         mPos.x = mHomePos.x + FX_MUL(FX_SinIdx(ang >> 4), FX32_CONST(250));
         ang = (u16)mPrevAngle.y;
@@ -228,7 +185,6 @@ int daObjCtMecha05_c::Behavior() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 void daObjCtMecha05_c::ResetToHome() {
     mState = STATE_WAIT;
     mTravel = 0;
@@ -246,13 +202,11 @@ void daObjCtMecha05_c::ResetToHome() {
         sTTCMovingBarRandomDelays[(u16)((u32)RandomIntInternal(&gActorRng.value) >> 16) & OBJ_CT_MECHA05_DELAY_MASK];
 }
 
-/* -------------------------------------------------------------------------- */
 int daObjCtMecha05_c::Render() {
     mModel.Render(0);
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 int daObjCtMecha05_c::CleanupResources() {
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
@@ -261,7 +215,6 @@ int daObjCtMecha05_c::CleanupResources() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 void daObjCtMecha05_c::UpdateShadow() {
     int distance = mPos.y - mGroundY;
     if (distance < 0)
@@ -289,14 +242,6 @@ void daObjCtMecha05_c::UpdateShadow() {
 
     DropShadowScaleXYZ(mShadowModel, mShadowMatrix, FX32_CONST(220), FX32_CONST(50), FX32_CONST(650), OBJ_CT_MECHA05_SHADOW_ALPHA);
 }
-/* -------------------------------------------------------------------------- */
-/* No separate body lives here. The inline virtual destructor in the class
- * declaration and this TU's vtable instantiation make mwccarm emit retail's
- * D1 then D0 order, without the extra D2 produced by an out-of-line body. */
 
-/* Static-init globals (was the handwritten __sinit_ov065_0211c890 shard).
- * Definition order is the retail initializer construction order. These
- * carry the TU's TTC_MovingBar_* names the code already uses; the retired
- * shard's data_ov065_* labels for the same addresses are dropped. */
 ModelFile TTC_MovingBar_ModelFile(ASSET_CT_MECHA_OBJ05_BMD);
 ClsnFile TTC_MovingBar_ClsnFile(ASSET_CT_MECHA_OBJ05_KCL);

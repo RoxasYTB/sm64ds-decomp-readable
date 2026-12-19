@@ -1,57 +1,30 @@
-//cpp
-/* dScMgBase_c keeps one of these by value and drives it once a frame: Behavior
- * counts the state timer down and calls the current state's per-frame handler,
- * Render calls the current state's draw handler, and SetState swaps both out.
- * Every handler is a pointer to a dMgState_c member, so the table below is a
- * table of member pointers rather than of plain function addresses.
- *
-
- *
- * mwccarm emits one .text section per function and lays them out in the reverse
- * of source order, so the functions are written here highest-ROM-address first.
- *
- * The cartridge proves the 0x28-byte layout, the twenty-entry enter table, the
- * construction order and the three callback roles. The class and member names
- * are inferred from the dMg* minigame family; see include/dMgState_c.h.
- *
- * Many states share one shape. The enter handler sets mTimer, shows a
- * graphic through Mg_ShowBanner and installs a
- * behavior. sMgNextBanner replaces the next such file index once;
- * 0x1d there means no override. The behavior waits for mTimer to run out
- * and for the scene's CanEndState(mState) to return nonzero, in several
- * states around a screen fade (SetForwardTime out, then SetBackwardTime
- * once the fader IsAtEnd). It then frees every graphics slot
- * (FreeGfxSlotsById(0x1d)), passes mState to the scene's CallStartRound and
- * returns the machine to idle (mState -1).
- */
-
 #include "mg_number.h"
 #include "ProfileId.h"
 
-#define MG_STATE_CENTRE_X        0x80 /* middle of the 256x192 screen */
+#define MG_STATE_CENTRE_X        0x80
 #define MG_STATE_CENTRE_Y        0x60
-#define MG_STATE_SCREEN_HEIGHT   0xc0 /* one DS screen */
-#define MG_STATE_FADE_FRAMES     0x1e /* scene fader, both directions */
-#define MG_STATE_SOUND_FADE_FRAMES 0x3c /* music and sounds fade out over one second */
+#define MG_STATE_SCREEN_HEIGHT   0xc0
+#define MG_STATE_FADE_FRAMES     0x1e
+#define MG_STATE_SOUND_FADE_FRAMES 0x3c
 #define MG_STATE_SCENE_WIPE_TYPE 2
 #define MG_STATE_HOLD_1S         60
 #define MG_STATE_HOLD_2S         120
 #define MG_STATE_HOLD_3S         180
 #define MG_STATE_HOLD_5S         300
-#define MG_STATE_RESULTS_Y       0x60  /* the results banner starts this far above the screen */
+#define MG_STATE_RESULTS_Y       0x60
 #define MG_STATE_NEXT_ROUND_FRAMES 15
-#define MG_STATE_RESULT_WAIT     100   /* the win and lose banners wait until mTimer is below this */
+#define MG_STATE_RESULT_WAIT     100
 #define MG_STATE_RETRY_WAIT_FRAMES 10
 #define MG_STATE_HI_SCORE_Y      0x14
-#define MG_STATE_COUNT           20    /* entries of sEnterTable */
-#define MG_STATE_HUNDREDS_DX     4     /* x offsets (px) of the score digits and labels from sMgScoreDigitsX */
+#define MG_STATE_COUNT           20
+#define MG_STATE_HUNDREDS_DX     4
 #define MG_STATE_TENS_DX         0x1c
 #define MG_STATE_ONES_DX         0x2c
 #define MG_STATE_LABEL_DX        0x24
 #define MG_STATE_SUFFIX_DX       0x10
-#define MG_STATE_TEXT_LABEL      3 /* entry of sMgStateTextSpritesByLanguage drawn left of the score digits */
-#define MG_STATE_TEXT_SUFFIX     7 /* entry drawn right of the score digits */
-#define MG_STATE_TOP_BANNER_Y    0x1c  /* banners placed on the top screen sit this far above it */
+#define MG_STATE_TEXT_LABEL      3
+#define MG_STATE_TEXT_SUFFIX     7
+#define MG_STATE_TOP_BANNER_Y    0x1c
 #define MG_STATE_BLINK_X         0xe0
 #define MG_STATE_BLINK_Y         0xa0
 
@@ -84,7 +57,7 @@ extern void Mg_DrawBigNumber(int a, int b, int c, int d, int e, int f, int g);
 extern void StopMinigameMusicAndSounds(void *c);
 extern void Mg_SetNextBanner(int);
 
-extern void (dMgState_c::*__ptmf_null)(); /* the null member pointer */
+extern void (dMgState_c::*__ptmf_null)();
 extern dFdBrightness_c *gSceneFader;
 extern int sMgTopScreenYOffset;
 extern int sMgBannerButtonsArmed;
@@ -93,14 +66,14 @@ extern int sMgCoinsDeltaShown;
 
 int sMgScoreX = 0x80;
 int sMgRecordBannerX = 0x80;
-int sMgDrawBannerY = 0x58; /* px */
+int sMgDrawBannerY = 0x58;
 int sMgScoreDigitsX = 0x80;
 int sMgWinBannerY = 0x60;
 int sMgResultsBannerY = -MG_STATE_RESULTS_Y;
 int sMgDrawBannerX = 0x80;
 int sMgQuitX = 0x80;
-int sMgScoreDigitsY = 0x80; /* px */
-int sMgRetryBannerY = 0x28; /* px */
+int sMgScoreDigitsY = 0x80;
+int sMgRetryBannerY = 0x28;
 int sMgLoseBannerX = 0x80;
 int sMgRecordBannerY = 0x60;
 int sMgClearBannerX = 0x80;
@@ -109,14 +82,14 @@ int sMgResultsBannerX = 0x80;
 int sMgWinBannerX = 0x80;
 int sMgLoseBannerY = 0x60;
 int sMgRetryBannerX = 0x80;
-int sMgPlayAgainY = 0x6c; /* px, the retry button */
+int sMgPlayAgainY = 0x6c;
 int sMgScoreY = 0x60;
 int sMgNextBanner = MG_BANNER_NONE;
-int sMgQuitY = 0x9c; /* px, the quit button */
+int sMgQuitY = 0x9c;
 int sMgPlayAgainX = 0x80;
 int sMgTopBannerY = 0x60;
 int sMgTopBannerX = 0x80;
-int sMgMainBannerY = 0x40; /* px */
+int sMgMainBannerY = 0x40;
 int sMgMainBannerX = 0x80;
 extern OamAttr *sMgTextSpritesEnglish[];
 extern OamAttr *sMgTextSpritesSpanish[];
@@ -140,11 +113,11 @@ void Mg_ResetBannerLayout(void) {
     sMgLoseBannerX = MG_STATE_CENTRE_X;
     sMgLoseBannerY = MG_STATE_CENTRE_Y;
     sMgResultsBannerY = -MG_STATE_RESULTS_Y;
-    sMgMainBannerY = 0x40; /* px */
-    sMgDrawBannerY = 0x58; /* px */
-    sMgRetryBannerY = 0x28; /* px */
-    sMgPlayAgainY = 0x6c; /* px, the retry button */
-    sMgQuitY = 0x9c; /* px, the quit button */
+    sMgMainBannerY = 0x40;
+    sMgDrawBannerY = 0x58;
+    sMgRetryBannerY = 0x28;
+    sMgPlayAgainY = 0x6c;
+    sMgQuitY = 0x9c;
     sMgNextBanner = MG_BANNER_NONE;
     sMgBannerButtonsArmed = 1;
     sMgDrawBannerX = MG_STATE_CENTRE_X;
@@ -156,33 +129,33 @@ void Mg_ResetBannerLayout(void) {
     sMgScoreX = MG_STATE_CENTRE_X;
     sMgScoreY = MG_STATE_CENTRE_Y;
     sMgScoreDigitsX = MG_STATE_CENTRE_X;
-    sMgScoreDigitsY = 0x80; /* px */
+    sMgScoreDigitsY = 0x80;
 }
 
 dMgState_c::dMgState_c() : mState(-1), mTimer(0), mUnusedValue(0), mSuspended(0) {}
 
 void dMgState_c::SetState(s32 state) {
     static Callback sEnterTable[MG_STATE_COUNT] = {
-        &dMgState_c::RoundClear_Enter,       /*  0 */
-        &dMgState_c::NextRound_Enter,        /*  1 */
-        &dMgState_c::RoundBanner5_Enter,     /*  2 */
-        &dMgState_c::RetryPrompt_Enter,      /*  3 */
-        &dMgState_c::Win_Enter,              /*  4 */
-        &dMgState_c::Lose_Enter,             /*  5 */
-        &dMgState_c::LoseResume_Enter,       /*  6 */
-        &dMgState_c::Draw_Enter,             /*  7 */
-        &dMgState_c::Tie_Enter,              /*  8 */
-        &dMgState_c::RoundClearTop_Enter,    /*  9 */
-        &dMgState_c::RetryPromptB_Enter,     /* 10 */
-        &dMgState_c::ScoreThenRound_Enter,   /* 11 */
-        &dMgState_c::RetryPromptWide_Enter,  /* 12 */
-        &dMgState_c::RetryPromptWideB_Enter, /* 13 */
-        &dMgState_c::DigitsThenRound_Enter,  /* 14 */
-        &dMgState_c::BannerEThenRound_Enter, /* 15 */
-        &dMgState_c::Results_Enter,          /* 16 */
-        &dMgState_c::ResultsNewRecord_Enter, /* 17 */
-        &dMgState_c::GameOver_Enter,         /* 18 */
-        &dMgState_c::Finished_Enter,         /* 19 */
+        &dMgState_c::RoundClear_Enter,
+        &dMgState_c::NextRound_Enter,
+        &dMgState_c::RoundBanner5_Enter,
+        &dMgState_c::RetryPrompt_Enter,
+        &dMgState_c::Win_Enter,
+        &dMgState_c::Lose_Enter,
+        &dMgState_c::LoseResume_Enter,
+        &dMgState_c::Draw_Enter,
+        &dMgState_c::Tie_Enter,
+        &dMgState_c::RoundClearTop_Enter,
+        &dMgState_c::RetryPromptB_Enter,
+        &dMgState_c::ScoreThenRound_Enter,
+        &dMgState_c::RetryPromptWide_Enter,
+        &dMgState_c::RetryPromptWideB_Enter,
+        &dMgState_c::DigitsThenRound_Enter,
+        &dMgState_c::BannerEThenRound_Enter,
+        &dMgState_c::Results_Enter,
+        &dMgState_c::ResultsNewRecord_Enter,
+        &dMgState_c::GameOver_Enter,
+        &dMgState_c::Finished_Enter,
     };
 
     mState = state;
@@ -445,7 +418,7 @@ void dMgState_c::Lose_Update() {
 void dMgState_c::UpdateGameOverToMenu() {
     dFdBrightness_c *fader;
     int v = mTimer;
-    if (v == MG_STATE_HOLD_3S - 1) { /* one frame after the 3 s hold starts */
+    if (v == MG_STATE_HOLD_3S - 1) {
         Mg_ShowBanner(MG_BANNER_GAME_OVER, sMgMainBannerX, sMgMainBannerY, -1, -1, MG_BANNER_STYLE_AUTO);
         Mg_PlayJingle((void *)NCS_BGM_MINIOVER);
         return;
@@ -868,13 +841,13 @@ void dMgState_c::DrawScoreDigits() {
         return;
 
     r = Mg_GetSubmittedScore();
-    Mg_DrawBigNumber(sMgScoreDigitsX + MG_STATE_HUNDREDS_DX, sMgScoreDigitsY, r / 100, -1, -1, MG_BIGNUM_END, 0); /* hundreds digit */
+    Mg_DrawBigNumber(sMgScoreDigitsX + MG_STATE_HUNDREDS_DX, sMgScoreDigitsY, r / 100, -1, -1, MG_BIGNUM_END, 0);
 
     r = Mg_GetSubmittedScore();
-    Mg_DrawBigNumber(sMgScoreDigitsX + MG_STATE_TENS_DX, sMgScoreDigitsY, r % 100 / 10, -1, -1, MG_BIGNUM_END, 0); /* tens digit */
+    Mg_DrawBigNumber(sMgScoreDigitsX + MG_STATE_TENS_DX, sMgScoreDigitsY, r % 100 / 10, -1, -1, MG_BIGNUM_END, 0);
 
     r = Mg_GetSubmittedScore();
-    Mg_DrawBigNumber(sMgScoreDigitsX + MG_STATE_ONES_DX, sMgScoreDigitsY, r % 10, -1, -1, MG_BIGNUM_END, 0); /* ones digit */
+    Mg_DrawBigNumber(sMgScoreDigitsX + MG_STATE_ONES_DX, sMgScoreDigitsY, r % 10, -1, -1, MG_BIGNUM_END, 0);
 
     idx = GetGameLanguage();
     Mg_RenderSubSpriteMtx(sMgStateTextSpritesByLanguage[idx][MG_STATE_TEXT_LABEL], sMgScoreDigitsX - MG_STATE_LABEL_DX,
@@ -892,7 +865,7 @@ void dMgState_c::DrawRecordTable() {
     scene->DrawRecordTable();
     if (mTimer > 0)
         return;
-    scene->DrawBlinkSprite(MG_STATE_BLINK_X, MG_STATE_BLINK_Y); /* bottom-right corner of the screen */
+    scene->DrawBlinkSprite(MG_STATE_BLINK_X, MG_STATE_BLINK_Y);
 }
 
 void Mg_PlaceBannersOnTopScreen(void) {

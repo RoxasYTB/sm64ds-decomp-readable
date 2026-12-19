@@ -1,35 +1,3 @@
-//cpp
-/* daDsn_c -- DOSUN, the Thwomp (actor 161).
- *
- * The dropping leaf of daDsnBase_c. Grindel (daDkk_c, ov025) is the sibling
- * that slides. The base owns the shared cycle -- rise, hover, slam, rest,
- * recover -- plus the drop-shadow update and the Yoshi-egg wake, as seven
- * helpers in src/game/actors/d_a_dsn_base.cpp. This leaf owns the trigger that
- * cuts that cycle short, the texture-frame countdown in front of the rise
- * and the slam, and the mega-character kill.
- *
- * Ordinary functions are written highest ROM address first. mwccarm emits
- * one .text section per function in reverse source order. ~daDsn_c() is
- * inline in include/daDsn_c.h, which is what places D1 then D0 at the
- * bottom of the section list. The registry factory daDsn_c_classInit is
- * the highest address, so it is written first. g_profile_DOSUN stays
- * overlay data.
- *
- * Notes (measured spellings that do not match):
- * - Behavior: `(frame - 1) << 12` is one lsl #12 and the function shrinks
- *   0x1d4 to 0x1d0. The ROM is lsl #16; lsr #4, which is
- *   `(((unsigned)frame - 1) << 16) >> 4`.
- * - OnHitByMegaChar: `Vector3 poofPosCopy = poofPos` is ldm/stm and shrinks
- *   the function 0x9c to 0x94. The three field stores are the ROM copies.
- * - OnHitByMegaChar: Sound::Play(NCS_SEQARC_SCENE, NCS_SE_SCT_HIT_LARGE, &mCamSpacePos) grows it 0x9c to
- *   0xa0 and the reloc is _ZN5Sound4PlayEjjRK7Vector3, not PlayBank3SoundAtPosition.
- *   PlayBank3SoundAtPosition is the bank-3 veneer the ROM calls.
- * - The seven cycle helpers (StateRise .. StateRecover, UpdateDropShadow,
- *   WakeNearYoshiEgg) are daDsnBase_c members defined in
- *   src/game/actors/d_a_dsn_base.cpp; daDkk_c calls the same ones.
- */
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum daDsn_c_AssetId {
     ASSET_DOSUNE_BMD = 0x02f4,
     ASSET_DOSUNE_BTP = 0x02f5,
@@ -53,13 +21,6 @@ extern ModelFile gDosuneModelFile;
 extern ClsnFile gDosuneCollisionFile;
 extern TexSeqFile gDosuneTextureSequenceFile;
 
-/* sDosuneFileTable is the six-word table daDsnBase_c::Init reads out of
-   the pointer this leaf stores:
-     +0x00 SharedFilePtr * BMD      +0x0c SharedFilePtr * BTP
-     +0x04 SharedFilePtr * KCL      +0x10 shadow extent X
-     +0x08 CLPS block (not a file)  +0x14 shadow extent Z */
-/* Collision properties: the 'CLPS' tag, the 8-byte stride header with two
- * entries, then the default entries. */
 CLPS_Block sDosuneClpsBlock = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
@@ -75,27 +36,12 @@ DsnBaseFileTable sDosuneFileTable = {
     0xe6000,
 };
 
-/* The bank-3 sound veneer (src/engine/sound/Sound.cpp); no shared header. */
 void PlayBank3SoundAtPosition(unsigned int id, const Vector3 *pos);
 
-/* -------------------------------------------------------------------------- */
-
-/* Reconstructed source-style name: SM64DS proves daDsn_c through RTTI,
- * allocation size, vtable identity, and the DOSUN registry profile;
- * later EAD lineage supplies classInit. Exact original spelling is not
- * preserved. Historical alias: Thwomp_Spawn.
- *
- * The whole body falls out of the one `new`: operator new(932 == 0x3a4),
- * dBgActor_c::C2, the mid-construction daDsnBase_c vptr,
- * dExtAnmTexPat_c@0x324, dExtShadowModel_c@0x338 and this class's vptr are the
- * implicit constructor, inlined. */
 daDsn_c *daDsn_c_classInit() {
     return new daDsn_c();
 }
 
-/* Vtable slot 0. Stores this leaf's file table and starts the cycle at rest.
-   sDosuneFileTable is the table daDsnBase_c::Init reads: model, KCL,
-   CLPS, BTP, then the two shadow extents. Overlay .data owns the bytes. */
 int daDsn_c::InitResources() {
     mFileTable = &sDosuneFileTable;
     int result = Init();
@@ -105,17 +51,6 @@ int daDsn_c::InitResources() {
     return result;
 }
 
-/* Vtable slot 6, and this class's key function.
- *
- * A trigger while the countdown (0) or the hover (1) is running skips
- * straight to the wind-up (2). Otherwise:
- *   0  count the texture frame down, hold, then rise
- *   1  hover
- *   2  play the wind-up; a fresh trigger slams immediately
- *   3  rest, and if it ends while still triggered, stretch the timer
- *   4  recover, same stretch
- * The calls are daDsnBase_c's cycle states plus the shadow update and the
- * egg-proximity wake. */
 int daDsn_c::Behavior() {
     if (mState < DSN_STATE_SLAM) {
         if (mTriggered != 0)
@@ -125,8 +60,6 @@ int daDsn_c::Behavior() {
     case DSN_STATE_RISE: {
         unsigned short frame = (unsigned short)(mTextureSequence.currFrame >> 12);
         if (frame != 0) {
-            /* (frame - 1) << 12, written as << 16 >> 4. One lsl #12 shrinks
-               this function (see the file comment). */
             mTextureSequence.currFrame = (((unsigned)frame - 1) << 16) >> 4;
             frame = (unsigned short)(mTextureSequence.currFrame >> 12);
             if (frame == 0)
@@ -182,10 +115,6 @@ int daDsn_c::Behavior() {
     return 1;
 }
 
-/* Vtable slot 27. Credit the mega kill, burst particle 0x48 at the
-   actor position plus OnAimedAtWithEgg's height (real virtual call),
-   poof, remove, and play bank-3 sound 0x1e at the camera-space position.
-   PlayBank3SoundAtPosition is that veneer (src/engine/sound/Sound.cpp -> Sound::Play). */
 void daDsn_c::OnHitByMegaChar(daPly_c &player) {
     player.IncMegaKillCount();
     Vector3 poofPos;
@@ -203,15 +132,10 @@ void daDsn_c::OnHitByMegaChar(daPly_c &player) {
     PlayBank3SoundAtPosition(NCS_SE_SCT_HIT_LARGE, &mCamSpacePos);
 }
 
-/* Vtable slot 29. Constant aim height, 206.0 in 20.12. */
 int daDsn_c::OnAimedAtWithEgg() {
     return FX32_CONST(206);
 }
 
-/* Source order is construction order: model file 0x2f4, collision file 0x2f6,
- * texture-sequence file 0x2f5. __sinit_d_a_dsn.cpp emits the three
- * constructions and registers the destructors; the registration nodes are
- * compiler temporaries. */
 ModelFile gDosuneModelFile(ASSET_DOSUNE_BMD);
 ClsnFile gDosuneCollisionFile(ASSET_DOSUNE_KCL);
 TexSeqFile gDosuneTextureSequenceFile(ASSET_DOSUNE_BTP);

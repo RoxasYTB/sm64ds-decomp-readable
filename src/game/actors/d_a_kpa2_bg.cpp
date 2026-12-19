@@ -1,18 +1,3 @@
-//cpp
-/* daKpa2Bg_c: KOOPA2BG, ov060. Adds mAngleX/Y/ZSpeed to its angles each
- * frame. The model matrix follows X and Z; the moving mesh follows all three.
- *
- * Class name is the ROM RTTI string (include/daKpa2Bg_c.h). .text
- * runs D1 through InitResources, then
- * daKpa2Bg_c_classInit, ROM-ascending under defer_codegen off.
- */
-/* What stays, and why:
- * - dBgW::SetBeforeClsnCallback stores dBgW::UpdatePosAndAngs on the collider.
- * - sKpa2BgClps is the CLPS block SetFile takes. gScratchMtx is
- *   the scratch matrix both matrix helpers write.
- */
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum daKpa2Bg_c_AssetId { ASSET_KB2_STAGE_BMD = 0x0623, ASSET_KB2_STAGE_KCL = 0x0624 };
 
 #pragma defer_codegen off
@@ -26,7 +11,6 @@ enum daKpa2Bg_c_AssetId { ASSET_KB2_STAGE_BMD = 0x0623, ASSET_KB2_STAGE_KCL = 0x
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
-/* Positions are shifted right by this to build a model or shadow matrix translation. */
 #define KPA2_BG_POS_SHIFT 3
 
 struct CLPS_Block;
@@ -39,14 +23,10 @@ int Sound_PlayIfNotActive(int handle, int a, int b, short c);
 
 daKpa2Bg_c::~daKpa2Bg_c() {}
 
-/* Plays sound 0x95 through the handle kept in mSoundHandle. Bowser calls it
-   on odd frames while he tilts the arena. */
 void daKpa2Bg_c::PlayTiltSound() {
     mSoundHandle = Sound_PlayIfNotActive(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_STAGE_SLOPE, 0);
 }
 
-/* Rebuilds the collision matrix from the position and the X and Z angles,
-   then moves the moving mesh collider to it with the Y angle. */
 void daKpa2Bg_c::UpdateClsnMatrix() {
     Matrix4x3_FromTranslation(&gScratchMtx, mPos.x, mPos.y, mPos.z);
     Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, mAngle.x);
@@ -55,8 +35,6 @@ void daKpa2Bg_c::UpdateClsnMatrix() {
     mMovingMeshCollider2.Transform(mClsnMat, mAngle.y);
 }
 
-/* Rebuilds the model matrix the same way from the position shifted down by 3
-   bits. The Y angle is not part of this matrix build. */
 void daKpa2Bg_c::UpdateModelMatrix() {
     Vector3 pos;
     Vec3_Asr(&pos, &mPos, KPA2_BG_POS_SHIFT);
@@ -104,18 +82,12 @@ int daKpa2Bg_c::InitResources() {
     return 1;
 }
 
-/* `new daKpa2Bg_c` is the whole sequence the loose factory spelled by hand:
- * fBase_c::operator new(0x570), dBgActor_c's base constructor, the vptr store,
- * then the dExtSimpleModel_c and dBgW_KcMbg member constructors. */
 daKpa2Bg_c *daKpa2Bg_c_classInit(void) {
     return new daKpa2Bg_c;
 }
 
-/* KOOPA2BG registry row at g_profile_KOOPA2BG. */
 extern "C" SpawnInfo<daKpa2Bg_c> g_profile_KOOPA2BG = {
     daKpa2Bg_c_classInit, 0x00a6, 0x0091, 0, 0, 0x01388000, 0x01388000, 0x01388000};
 
-/* The KOOPA2BG model and collision file handles; the extern block above
- * declares them for CleanupResources / InitResources. */
 ModelFile daKpa2Bg_c_ModelFile(ASSET_KB2_STAGE_BMD);
 ClsnFile daKpa2Bg_c_ClsnFile(ASSET_KB2_STAGE_KCL);

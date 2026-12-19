@@ -1,11 +1,3 @@
-//cpp
-/* The constructor/destructor order retains all five lifecycle variants used
- * by dBgW_KcMbgSclY. The direction-to-world and movement-filter helpers retain C linkage.
- * SetFile and dBgCh_SphCrr::SetObjAndSphere are scalar fx32 methods.
- */
-/* dBgW_KcMbg: KCL mesh under a Matrix4x3, with a uniform scale.
- * RTTI _ZTS10dBgW_KcMbg and _ZTI10dBgW_KcMbg, vtable _ZTV10dBgW_KcMbg.
- */
 #include "types.h"
 #include "dBgW_KcMbg.h"
 #include "dBgCh_Lin.h"
@@ -18,27 +10,12 @@
 #include "math/CalcLib.h"
 #include "nitro/fx/fx_cp.h"
 
-/* The shared scratch line, in collider space. A namespace-scope dBgCh_Lin,
-   so mwcc emits __sinit_d_bg_w_kc_mbg.cpp to construct it and register
-   ~dBgCh_Lin() (was the handwritten __sinit_0207501c). dBgW_KcMbgSclY
-   borrows it by this address name. */
 dBgCh_Lin gKcMbgScratchLine;
 
 dBgW_KcMbg::dBgW_KcMbg() {}
 
 dBgW_KcMbg::~dBgW_KcMbg() {}
 
-/* The scratch aggregate holds two complete matrices and the local up axis.
- * The two matrices are Mtx43 views, cleared through r[3].
- * Measured (#821 r62): as Matrix4x3 members cleared through m[9..11],
- * SetFile is 0x260 of 0x240.
- * The scale and angY parameters shadow the members of the same name, so
- * those stores and the scale reload are spelled through this->.
- * `up` stays the SDK's VecFx32, which WorldToLocalDirection takes as it is. A
- * Vector3 `up` member matches SetFile byte for byte but gives Scratch its own
- * destructor (Scratch$329...D1Ev), a body the ROM does not have; a separate
- * Vector3 local does not match SetFile.
- */
 void dBgW_KcMbg::SetFile(KCL_File *file, const Matrix4x3 &mtx, fx32 scale, s16 angY,
                          CLPS_Block &clps) {
     struct Scratch {
@@ -124,9 +101,6 @@ void dBgW_KcMbg::Transform(const Matrix4x3 &mtx, s16 angle) {
     if (!filterByMoveDir)
         return;
 
-    /* Aim dBgW_Kc's depth policy along the horizontal motion: depthByDir on,
-       depthDir the direction in collider space, depthDirMinDot its threshold.
-       A collider that is not moving sideways sets shallowOnly instead. */
     Vector3 moveDir;
     GetVelocity(moveDir);
     moveDir.y = 0;
@@ -177,7 +151,6 @@ void dBgW_KcMbg::WorldToLocalDirection(const VecFx32 &direction, Vector3 &result
     MTX_MultVec43(&direction, &invRotMat, &result);
 }
 
-/* Transform a direction by mat, leaving out the translation. */
 void dBgW_KcMbg::LocalToWorldDirection(const Vector3 &direction, Vector3 &result) {
     Matrix4x3 rotation;
     rotation = mat;
@@ -220,10 +193,8 @@ int dBgW_KcMbg::DetectClsn(dBgCh_Gnd &ray) {
     return hit;
 }
 
-
 int dBgW_KcMbg::DetectClsn(dBgCh_SphCrr &sphere) {
     Vector3 localCentre;
-    /* The local query's push-out bounds, and the same bounds scaled back out. */
     Vector3 localMin, localMax;
     Vector3 scaledMin, scaledMax;
     dBgCh_SphCrr localSphere;
@@ -270,7 +241,6 @@ int dBgW_KcMbg::DetectClsn(dBgCh_SphCrr &sphere) {
     return hit;
 }
 
-
 int dBgW_KcMbg::DetectClsn(dBgCh_Lin &ray) {
     Vector3 start;
     Vector3 end;
@@ -297,7 +267,6 @@ int dBgW_KcMbg::DetectClsn(dBgCh_Lin &ray) {
     return hit;
 }
 
-/* Out of the previous frame's space, into the current one. */
 int dBgW_KcMbg::TransformPos(const Vector3 &localCentre, Vector3 &res) {
     Vector3 localPos;
     MTX_MultVec43(&localCentre, &invMat, &localPos);
@@ -315,9 +284,6 @@ void dBgW_KcMbg::GetVelocity(Vector3 &res) {
     res.z = velocity.z;
 }
 
-/* Sets filterByMoveDir, which makes Transform aim dBgW_Kc's depth policy
- * along the collider's horizontal motion. Called by actor code (daIwante_c) once
- * the collider starts moving. */
 void dBgW_KcMbg::SetFilterByMoveDir() {
     filterByMoveDir = true;
 }

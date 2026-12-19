@@ -6,10 +6,10 @@
 #include "Ov007LayerSlot.h"
 
 #define RECORDS_MSG_EMPTY_FILE        MSGWIN_EMPTY_FILE
-#define RECORDS_LAYER_A               LAYER_SLOT_MAIN_TEXT /* the two BG layers the board's sideways scroll moves */
+#define RECORDS_LAYER_A               LAYER_SLOT_MAIN_TEXT
 #define RECORDS_LAYER_B               LAYER_SLOT_SUB_TEXT
-#define RECORDS_SCROLL_PX_PER_UNIT    8 /* tween 0 counts 8-pixel tiles */
-#define RECORDS_SWITCH_EMPTY_PENDING  2 /* stateWork in the switch step: the target file is empty and its message is up */
+#define RECORDS_SCROLL_PX_PER_UNIT    8
+#define RECORDS_SWITCH_EMPTY_PENDING  2
 
 extern int Tween_Update(void *tween);
 extern void InputLock_Clear(int i);
@@ -22,10 +22,6 @@ extern void MenuText_DrawRecordBoard(int slot, void *records, int alt);
 extern void BgLayer_Scroll(struct Ov007BgLayer *layer, int x, int y, u16 tile);
 extern void MenuText_ScrollRecordBoard(int n);
 
-/* The record-board steps of the file select: pick a file (an empty one says
- * so), draw its record board and slide it in, then wait for another file and
- * slide sideways over to its board, or slide the board out. Tween 0 drives
- * the sideways scroll of BG layers 6 and 7, tween 1 the board's own scroll. */
 void FileSelect_UpdateRecordBoard(void) {
     Ov007MenuState *step = gMenuWork->states[STATES_STEP];
     unsigned char *fileUsed = gMenuWork->settings->bootArgs->fileUsed;

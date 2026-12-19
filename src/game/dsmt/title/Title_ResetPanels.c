@@ -4,8 +4,6 @@
 
 extern void BgLayer_Scroll(Ov007BgLayer *layer, int x, int y, u16 tile);
 
-/* Resets the scroll of layer slots 6 and 1 and rebuilds both screens from
- * their sources at a y offset of -0xc0 pixels (BgLayer_Scroll). */
 void Title_ResetPanels(void) {
     Ov007Work *work = gMenuWork;
     Ov007BgLayer *mainPanel = work->layerSlots[LAYER_SLOT_MAIN_TEXT]->layer;

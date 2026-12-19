@@ -1,4 +1,3 @@
-//cpp
 #include "Ov007MenuState.h"
 #include "Ov007Work.h"
 #include "Ov007Transition.h"
@@ -18,10 +17,6 @@ extern void Menu_SetupScene3D(int scene);
 extern void Title_ResetPanels(void);
 }
 
-/* Enter handler of the title screen: tears down the screen it came from
- * (at boot, reads the save files and the minigame data instead), starts the
- * full opening, the title call after a soft reset or the fade back in from
- * another screen, and swaps in the other figure (Mario's / Yoshi's face). */
 void Title_Enter(void) {
     switch (gMenuWork->states[STATES_SCREEN]->previousState) {
     case SCREEN_TITLE_RESTART:
@@ -47,7 +42,6 @@ void Title_Enter(void) {
 
     {
         Ov007Work *work = gMenuWork;
-        /* back from the picker exit, the file select or a restart */
         if ((unsigned short)(short)(work->states[STATES_SCREEN]->previousState - SCREEN_PICKER_EXIT) <= SCREEN_TITLE_RESTART - SCREEN_PICKER_EXIT) {
             work->states[STATES_STEP]->requestedState = TITLE_RETURN;
         } else {

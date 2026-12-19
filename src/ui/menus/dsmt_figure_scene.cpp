@@ -1,55 +1,3 @@
-//cpp
-/* dsmt_figure_scene -- ov007 unit: 4 functions, .text only.
- *
- * The title menu's figure scene: the work block's model, its two figures
- * and the three full-screen quads drawn with them. ov007
- * is the title and file-select menu program that dScDSMT_c hosts; outside
- * dScDSMT_c it has no ROM RTTI or vtable, so no class name is claimed and
- * the file keeps the unit<addr> name.
- *
- * What the code does. FigureScene_Create builds the scene for the work
- * block's figureIndex: it tears down the previous one
- * (FigureScene_Destroy), loads the model (FigureScene_LoadModel), builds
- * figure and altFigure around it (Figure_Create), and builds the
- * three screenSprites, then sets modelReady. FigureScene_LoadModel loads the
- * model's file and its two sets of three animation files through the file
- * cache (FileCache_Get), builds the 0xa0-byte model record
- * (Model_Create) and binds the animation sets to it.
- * FigureScene_Destroy releases those files and frees everything
- * FigureScene_Create built. FigureScene_SetScreenBlend sets the corner colours
- * of screenSprites[0] and [1] for a Q12 blend and fades [1]'s alpha with
- * it; the transition functions (Title_UpdateShortOpening, Title_UpdateReturn,
- * Title_UpdateZoom) call it.
- *
- * Which files are loaded: gFaceDemoModelSlots[figureIndex] is the model's
- * file; gFaceDemoAnimSlots[figureIndex] and gFaceDemoAnimSlots[set + 2]
- * hold the two sets of three animation files, and gFaceDemoBtaSets[set] a
- * third set of three already in the overlay. set is figureIndex, except
- * that figure 0 at strokeStage 0 uses set 2.
- *
- * Edges: the .rodata tables of the four functions are interleaved, and one
- * unit's .rodata is contiguous: gFaceDemoModelSlots (FigureScene_Destroy,
- * FigureScene_LoadModel) lies before gScreenBlendColorsFrom and
- * gScreenBlendColorsTo (FigureScene_SetScreenBlend), and those before
- * gFaceDemoAnimSlots (FigureScene_Destroy,
- * FigureScene_LoadModel). FigureScene_Create references no ov007 data; it is
- * the one caller of FigureScene_LoadModel and builds what FigureScene_Destroy
- * frees. FigureScene_LoadModel alone uses the bss words gFaceDemoBcaFiles and
- * gFaceDemoBtpFiles, which end where dsmt_cursor's (sCursor) begin. The previous function, Title_DrawScreenSprites, draws a quad
- * (Sprite_Draw) and references no ov007 data, so it is left out;
- * the next one, Cursor_GetState, starts dsmt_cursor.
- *
- * Emission order: mwccarm 2004/b56 emits one .text section per function in
- * the reverse of source order, so the highest-address function is written
- * first here and the functions come out in ROM order.
- *
- * The callees' declarations keep their definitions' spellings (most are
- * still one-function files taking ints and char *), so the typed values
- * are cast where they are handed over.
- * The FigureScene_ names are coined from the bodies (the file has no
- * struct of its own). The face_demo_* file names are the ROM's
- * (data/DSMT/, through gFileCacheFileIds).
- */
 #include "types.h"
 #include "Ov007Sprite.h"
 #include "Ov007Work.h"
@@ -58,48 +6,41 @@
 #include "Ov007Figure.h"
 #include "private/BTA_File.h"
 
-/* The face demo's animation sets: Mario and Yoshi by figureIndex, and a third (the Mario "F"
- * blend set) that figure 0 uses at stroke stage 0. */
 #define FACE_DEMO_SET_MARIO_F 2
-#define FACE_DEMO_NUM_ANIMS   3 /* animation files per set */
+#define FACE_DEMO_NUM_ANIMS   3
 
-#define FIGURE_AMBIENT_COLOR  GX_RGB(15, 15, 15) /* every material's ambient colour */
-#define FIGURE_POLYGON_MODE_TOON 2 /* SetPolygonMode: toon shading */
-#define FIGURE_LIGHT_MASK     3                  /* lights 0 and 1 */
+#define FIGURE_AMBIENT_COLOR  GX_RGB(15, 15, 15)
+#define FIGURE_POLYGON_MODE_TOON 2
+#define FIGURE_LIGHT_MASK     3
 
-/* The three screen quads (screenSprites indices), centred and 256 px square. */
-#define SCREEN_QUAD_FILL  0 /* corner-colour fill */
-#define SCREEN_QUAD_TILED 1 /* textures[SCREEN_QUAD_TEXTURE] tiled */
-#define SCREEN_QUAD_WHITE 2 /* plain white, alpha-faded */
-#define SCREEN_QUAD_X          FX32_CONST(128) /* centre x, px */
-#define SCREEN_QUAD_Y          FX32_CONST(96)  /* centre y, px */
+#define SCREEN_QUAD_FILL  0
+#define SCREEN_QUAD_TILED 1
+#define SCREEN_QUAD_WHITE 2
+#define SCREEN_QUAD_X          FX32_CONST(128)
+#define SCREEN_QUAD_Y          FX32_CONST(96)
 #define SCREEN_QUAD_SIZE       256
 #define SCREEN_QUAD_FILL_POLYGON_ID  0x14
 #define SCREEN_QUAD_TEXTURE_POLYGON_ID 0x15
 #define SCREEN_QUAD_WHITE_POLYGON_ID 0x16
-#define SCREEN_QUAD_FILL_DEPTH    0x320ff /* camera distance, Q12: just past 50 */
-#define SCREEN_QUAD_WHITE_DEPTH   0x31f01 /* just short of 50 */
-#define SCREEN_QUAD_TEXTURE       9       /* index in Ov007Work::textures of the tiled texture */
-#define SCREEN_QUAD_TEX_WIDTH     0x20    /* texS of the tiled quad */
+#define SCREEN_QUAD_FILL_DEPTH    0x320ff
+#define SCREEN_QUAD_WHITE_DEPTH   0x31f01
+#define SCREEN_QUAD_TEXTURE       9
+#define SCREEN_QUAD_TEX_WIDTH     0x20
 #define SCREEN_QUAD_TEX_REPEAT_U  4
 
-/* SetScreenBlend: the quad's alpha runs from 16 up to 31 (Q12). */
 #define SCREEN_BLEND_ALPHA_MIN    FX32_CONST(16)
 #define SCREEN_BLEND_ALPHA_RANGE  15
 
-/* One sprite's corner-colour pair (BGR555): `outer` feeds cornerColors[0]
- * and [3], `inner` cornerColors[1] and [2]. */
 typedef struct Ov007CornerPair {
     u16 outer;
     u16 inner;
 } Ov007CornerPair;
 
-extern const int gFaceDemoModelSlots[2];             /* [figureIndex]: model file */
-extern const Ov007CornerPair gScreenBlendColorsFrom[3]; /* colours at blend 0 */
-extern const Ov007CornerPair gScreenBlendColorsTo[3]; /* colours at blend 0x1000 */
-extern const int gFaceDemoAnimSlots[][3]; /* [figureIndex] and [set + 2]: animation files */
-/* The three sets of three portable BTA files the model binds directly: the
-   record and the arrays its key ranges index. */
+extern const int gFaceDemoModelSlots[2];
+extern const Ov007CornerPair gScreenBlendColorsFrom[3];
+extern const Ov007CornerPair gScreenBlendColorsTo[3];
+extern const int gFaceDemoAnimSlots[][3];
+
 extern const BTA_File gFaceDemoBlendMarioBta;
 extern const BTA_File gFaceDemoBlendYoshiBta;
 extern const BTA_File gFaceDemoBlendMarioFBta;
@@ -107,11 +48,11 @@ extern const BTA_File gFaceDemoYoshiBta;
 extern const BTA_File gFaceDemoWaitYoshiBta;
 extern const BTA_File gFaceDemoWaitMarioBta;
 extern const BTA_File gFaceDemoMarioBta;
-extern "C" char gFaceDemoNoseMaterialName[]; /* "nose" */
-extern "C" char gFaceDemoEyeLMaterialName[]; /* "eye_L" */
-extern "C" char gFaceDemoEyeRMaterialName[]; /* "eye_R" */
-extern "C" char gFaceDemoMarioEyeLMaterialName[]; /* "m_eye_l" */
-extern "C" char gFaceDemoMarioEyeRMaterialName[]; /* "m_eye_r" */
+extern "C" char gFaceDemoNoseMaterialName[];
+extern "C" char gFaceDemoEyeLMaterialName[];
+extern "C" char gFaceDemoEyeRMaterialName[];
+extern "C" char gFaceDemoMarioEyeLMaterialName[];
+extern "C" char gFaceDemoMarioEyeRMaterialName[];
 extern "C" u16 gFaceDemoWaitYoshiBtaRotations[];
 extern "C" u16 gFaceDemoMarioBtaRotations[];
 extern "C" u16 gFaceDemoYoshiBtaRotations[];
@@ -811,9 +752,9 @@ extern "C" const fx32 gFaceDemoYoshiBtaTranslations[3410] = {
     0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,    0x0,
     0x0,    0x0,
 };
-extern const BTA_File *gFaceDemoBtaSets[3][3]; /* [set]: animation data in the overlay */
-void *gFaceDemoBcaFiles[3];                     /* gFaceDemoAnimSlots[set + 2], loaded */
-void *gFaceDemoBtpFiles[3];                     /* gFaceDemoAnimSlots[figureIndex], loaded */
+extern const BTA_File *gFaceDemoBtaSets[3][3];
+void *gFaceDemoBcaFiles[3];
+void *gFaceDemoBtpFiles[3];
 
 extern "C" void FileCache_Release(int idx);
 extern "C" void *FileCache_Get(int idx);
@@ -829,12 +770,6 @@ extern "C" unsigned short Color_Blend(int t, int a, int b);
 
 extern "C" void FigureScene_Destroy(void);
 
-/* Loads figure figureIndex's model at the given stroke stage and returns
- * its model record: the model file, the two sets of three animation files
- * bound with Model_BindBoneAnims and Model_BindTexPatternAnims, and the overlay's
- * set bound with Model_BindTexSrtAnims. SetAmbient and SetPolygonMode then
- * set 0x3def and 2 (toon) on every material and Model_SetLightMask sets 3 in each
- * one's low four bits. */
 Ov007Model *FigureScene_LoadModel(int figureIndex, int stage) {
     void *file;
     Ov007Model *model;
@@ -863,10 +798,6 @@ Ov007Model *FigureScene_LoadModel(int figureIndex, int stage) {
     return model;
 }
 
-/* Builds the scene for the work block's figureIndex (see the banner) and
- * sets modelReady. The three quads cover the screen at 256 x 256 pixels on
- * camera 1, each a little nearer than the last: [0] a corner-colour fill,
- * [1] textures[SCREEN_QUAD_TEXTURE] tiled four times across, [2] plain white. */
 extern "C" void FigureScene_Create(void) {
     int i;
     Ov007Sprite *sprite;
@@ -918,11 +849,6 @@ extern "C" void FigureScene_Create(void) {
     gMenuWork->modelReady = 1;
 }
 
-/* Tears down what FigureScene_Create built, if modelReady is set: releases
- * the files FigureScene_LoadModel loaded and frees the model, both figures
- * and the three quads. It indexes both animation sets by set; for set 2
- * gFaceDemoAnimSlots[2] is the set the load took from (&gFaceDemoAnimSlots[2])[0],
- * where the load used gFaceDemoAnimSlots[0]. */
 void FigureScene_Destroy(void) {
     int figureIndex;
     int set;
@@ -968,15 +894,10 @@ void FigureScene_Destroy(void) {
     gMenuWork->modelReady = 0;
 }
 
-/* Q12 product, truncated. */
 static inline int MulFx(int a, int b) {
     return (int)(((s64)a * b) >> 12);
 }
 
-/* Blends the corner colours of screenSprites[0] and [1] from
- * gScreenBlendColorsFrom (t = 0) to gScreenBlendColorsTo (t = 0x1000), and
- * fades [1]'s alpha along a curve: 31 (of 31) at either end, 16 at
- * t = 0x800. */
 extern "C" void FigureScene_SetScreenBlend(int t) {
     int i;
     Ov007Sprite *sprite;

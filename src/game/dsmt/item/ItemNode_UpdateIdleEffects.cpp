@@ -1,4 +1,3 @@
-//cpp
 #include "types.h"
 #include "Ov007MenuState.h"
 #include "Ov007Work.h"
@@ -8,21 +7,16 @@
 #include "nitro/fx/fx_cp.h"
 #include "math/ProgressRatio.h"
 
-#define BANNER_WIGGLE_FIRST_TICK 40 /* the banner's wiggle starts this many ticks into its state... */
-#define BANNER_WIGGLE_PERIOD 270    /* ...and repeats every this many */
-#define WIGGLE_FRAMES 60            /* length of the wiggle */
-#define BOBBER_PERIOD_FRAMES 50     /* one sine period of the bobbing node */
-#define BOBBER_PIXELS 3             /* its amplitude, px */
+#define BANNER_WIGGLE_FIRST_TICK 40
+#define BANNER_WIGGLE_PERIOD 270
+#define WIGGLE_FRAMES 60
+#define BOBBER_PERIOD_FRAMES 50
+#define BOBBER_PIXELS 3
 
 extern "C" {
-
 typedef char
     Ov007Work_itemViews_must_be_at_0x114[(int)&((Ov007Work *)0)->itemViews == 0x114 ? 1 : -1];
 
-/* Per-item idle effects, by item id: item 0 bobs its y about the layout'viewItem
- * home row on screen 50-frame sine; item 1 arms screen 60-frame wiggle every 270 frames
- * once the menu is idle; item 7 is visible only while item view 8'viewItem state
- * is 0. */
 void ItemNode_UpdateIdleEffects(Ov007ItemNode *self) {
     Ov007Item *item = self->item;
     u16 id = item->id;

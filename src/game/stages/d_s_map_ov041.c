@@ -1,24 +1,15 @@
-/* Stage data of level 33, "Metal Switch" in the debug stage select (files
- * data/stage/metal_switch/: Cavern of the Metal Cap). The level record dScStage_c
- * loads, its object tables (level-wide, per area, per star) and the blocks its actors
- * use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
 #include "private/BTA_File.h"
 #include "types.h"
 
-/* The level files the record names: model, collision, minimap tiles and
- * palette, named after their ROM paths. */
 enum {
     ASSET_METAL_SWITCH_ALL_BMD = 0x07a1,
     ASSET_METAL_SWITCH_KCL = 0x079f,
     ASSET_METAL_SWITCH_ICG_BIN = 0x07a2,
     ASSET_METAL_SWITCH_ICL_BIN = 0x07a3,
 };
-
-/* Definition order is what makes the compiler's size sort match address order.
- */
 
 extern const u16 sMetalSwitchArea0TexAnimRotations[2];
 extern const fx32 sMetalSwitchArea0TexAnimScales[1];
@@ -126,7 +117,6 @@ ObjSubTable sMetalSwitchObjSubTables[8] = {
 };
 
 StandardEntry sMetalSwitchEntrances[4] = {
-    /* 0: from Cave, sCaveExits[0] */
     {0x0000, (s16)0xef98, 0x01a4, (s16)0xffce, 0x0000, 0x4000, 0x0000, 0x0208},
     {0x0000, (s16)0xeed0, 0x01a4, 0x0064, 0x0000, 0x4000, 0x0000, 0x0278},
     {0x0000, (s16)0xf060, 0x01a4, (s16)0xff38, 0x0000, 0x4000, 0x0000, 0x0278},

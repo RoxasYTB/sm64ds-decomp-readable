@@ -1,7 +1,6 @@
 #include "Ov007Spring.h"
 #include "nitro/fx/fx_vec.h"
 
-/* Re-measures each link of the list between its followers' targets. */
 void PointList_RemeasureLinks(Ov007PointList *list) {
     int n;
     int cnt;

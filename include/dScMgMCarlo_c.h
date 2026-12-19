@@ -1,72 +1,8 @@
-/* SIZE 0x60b0, from the factory's own `_ZN7fBase_cnwEm(0x60b0)`
- * (the classInit factory in src/minigames/d_s_mg_m_carlo.cpp).
- *
- * THE DEALER at 0x4f38: a Dealer (include/Dealer.h, 0x270 bytes), the
- * same record the card, roulette, BSC and memory scenes embed there. This
- * scene writes and tests its mHand and writes its mReserved directly.
- *
- * ONE ARRAY, 0x50 elements of 0x30 bytes, at 0x51a8: the factory builds it
- * with the compiler-spelled element C1 and the scene destructor destroys it
- * with the compiler-spelled element D1, ending exactly on 0x60a8 where the
- * own tail begins. The element type is RECOVERED here, the same
- * treatment dScMgCard_c's conversion gave its two hands: dMgMCarloCardObj_c,
- * confirmed by the cartridge's own RTTI pair, and the member below carries that type, so
- * the board's list walks spell real member access. The board lives on ONE
- * intrusive doubly-linked list threaded through the elements' mPrev/mNext
- * (head sMCarloCards, tail sMCarloCardsTail; sMCarloFirstPick /
- * _02142508 are the first/second pick).
- *
- * OWN TAIL, 0x60a8..0x60b0: the round state, timer and progress counter,
- * named from dScMgMCarlo_c's own methods. Progress counts dealer signals
- * during play and hidden cards during exit. The last field closes on the
- * factory's allocation literal. The two fields the old header declared
- * below 0x4f38 (0x0a8, 0x0ac) are dropped: both are dScMgBase_c's own and
- * are already declared there.
- *
- * LIFECYCLE IS COMPILER-OWNED. The factory is `new dScMgMCarlo_c`, which
- * builds mDealer and the card array in declaration order. The empty inline
- * scene destructor destroys them in reverse: the typed card array, the
- * dealer, then the inherited scene. That produces the cartridge's D1/D0
- * bodies exactly. The card class's real out-of-line constructor and
- * destructor produce the cartridge C1/D1 exactly; mwccarm's unreferenced
- * C2/D2/D0 companions are explicitly proven dead and removed by the TU
- * manifest. InitResources remains the scene key function and Render the card
- * key function, so their ROM RTTI/vtables are emitted by this TU. */
 #ifndef DSCMGMCARLO_C_H
 #define DSCMGMCARLO_C_H
 #include "dScMgSingle3DBase_c.h"
 #include "Dealer.h"
 #include "Vector2.h"
-
-/* --- the board-card element class ------------------------------------------
-   Name RTTI-confirmed. Polymorphic with EXACTLY two vtable slots, measured off the
-   cartridge's own table: slot 0 Render, slot 1 Update. NO
-   virtual destructor -- the record is two slots wide and nothing in the
-   range claims a D0.
-
-   The slot names and every field name below are COINED from the matched
-   bodies in src/minigames/d_s_mg_m_carlo.cpp -- the ROM's symbols for these
-   functions were address-only before this conversion renamed them, so no recovered spelling exists to
-   confirm or contradict them. Render draws
-   the card through the Hud_RenderSprite bank table; Update runs the card's
-   own motion/selection state machine. The fields: the 1:4096 fixed-point
-   position pair (mX, mY); the deal/move target pair (mTargetX, mTargetY)
-   with its approach steps (mXStep, mYStep -- Vector2::SetDiff of target minus
-   position, scaled, then clamped by abs, and exactly the step pair
-   ApproachLinear consumes); the raise amount (mLift, 0x4000 meaning fully
-   raised, (mLift >> 12) indexing the flip frames); the deal/flip stagger
-   counter (mDealDelay: seeded (slot%5)*2+1 on Init and (4-slot%5)*2 on
-   FlipAway, counted down in state 0 and approached to 0 in state 5); the
-   board slot index (mSlot, its %5//5 pair driving IsPairWith's adjacency
-   test); the face byte (mFace, the weighted 0..7 draw SetupBoard deals and
-   IsPairWith matches); the state byte (mState: 0 waiting-to-deal, 1/4
-   flying in, 2 idle on the board, 3 selected, 5 flipping away); and the
-   visible flag (mVisible). The board list runs mPrev/mNext through every
-   element -- see the ONE ARRAY paragraph above.
-
-   The objects are constructed and destroyed by the real C1/D1 definitions
-   in the same original TU; the factory's `new` hands both to
-   __cxa_vec_ctor. */
 
 struct dMgMCarloCardObj_c {
     dMgMCarloCardObj_c();
@@ -75,25 +11,24 @@ struct dMgMCarloCardObj_c {
     virtual void Render();
     virtual void Update(int event);
 
-    /* board helpers reached on one card (not virtual, no table entry) */
     int HitTest();
     int IsPairWith(dMgMCarloCardObj_c *other);
     void FlipAway(int n);
     void DealIn(int m);
     void Init(int n);
 
-    dMgMCarloCardObj_c *mPrev; /* 0x04 -- the board list runs tail-to-head */
-    dMgMCarloCardObj_c *mNext; /* 0x08                                  */
-    Vector2 mPos;              /* 0x0c -- 1:4096 fixed-point */
-    Vector2 mTarget;           /* 0x14 -- board slot m's column/row target */
-    Vector2 mStep;             /* 0x1c -- ApproachLinear's per-axis step */
-    s32 mLift;                 /* 0x24 -- 0x4000 = fully raised */
-    s16 mDealDelay;            /* 0x28 -- deal/flip stagger countdown */
-    s16 mSlot;                 /* 0x2a -- board slot, %5//5 = col/row */
-    u8 mFace;                  /* 0x2c -- weighted 0..7 draw, pair match key */
-    u8 mState;                 /* 0x2d -- 0 wait, 1/4 fly-in, 2 idle, 3 pick, 5 flip-away */
-    u8 mVisible;               /* 0x2e */
-    u8 pad_2f;                 /* 0x2f */
+    dMgMCarloCardObj_c *mPrev;
+    dMgMCarloCardObj_c *mNext;
+    Vector2 mPos;
+    Vector2 mTarget;
+    Vector2 mStep;
+    s32 mLift;
+    s16 mDealDelay;
+    s16 mSlot;
+    u8 mFace;
+    u8 mState;
+    u8 mVisible;
+    u8 pad_2f;
 };
 
 typedef char dMgMCarloCardObj_c_size_must_be_0x30[sizeof(dMgMCarloCardObj_c) == 0x30 ? 1 : -1];
@@ -112,27 +47,12 @@ struct dScMgMCarlo_c : dScMgSingle3DBase_c {
 
     virtual ~dScMgMCarlo_c() {}
 
-    /* This class's own override, read off the ROM's vtable: the one slot where
-       the table differs from dScMgSingle3DBase_c's. Spelled WITHOUT the `virtual`
-       keyword, the way include/daObjMarioCap_c.h and include/daObjRc_Dorifu_c.h
-       spell theirs -- an override of a virtual an ancestor already declares is
-       implicitly virtual either way, so it reuses slot 6 rather than adding one
-       and adds no field, and the 0x60b0 assert below still holds. InitResources,
-       the first of these and the first non-inline virtual declared after the
-       inline destructor, is this class's KEY FUNCTION -- so the TU that defines
-       it is the one that emits _ZTV13dScMgMCarlo_c. */
     s32 InitResources();
     s32 Render();
-    virtual void StartRound(int arg);  /* slot 18 */
-    virtual int CanEndState(int mode); /* slot 19 */
+    virtual void StartRound(int arg);
+    virtual int CanEndState(int mode);
     s32 Behavior();
 
-    /* --- the round state machine's helpers, all static: none reads this.
-       The register shape is the evidence -- r0 is either untouched or
-       carries a hand/board argument, never a scene pointer (RenderHud
-       below is the one member: the ROM passes this and its body never
-       reads it, the honest-parameter form). Names coined from the bodies;
-       see each definition in src/minigames/d_s_mg_m_carlo.cpp. */
     static void UpdateBoard();
     static void FlipDealtCards();
     static int DrawCardValue();
@@ -142,12 +62,12 @@ struct dScMgMCarlo_c : dScMgSingle3DBase_c {
     static void SetupBoard(dMgMCarloCardObj_c *cards);
     void RenderHud();
 
-    Dealer mDealer;                  /* 0x4f38 */
-    dMgMCarloCardObj_c mArray[0x50]; /* 0x51a8..0x60a8 */
-    s16 mRoundState;                 /* 0x60a8 - shared by play and exit handlers */
-    s16 mRoundTimer;                 /* 0x60aa - card-hide interval / final delay */
-    u8 pad_60ac[0x2];                /* 0x60ac */
-    s16 mRoundProgress;              /* 0x60ae - dealer signals, then exit hide index */
+    Dealer mDealer;
+    dMgMCarloCardObj_c mArray[0x50];
+    s16 mRoundState;
+    s16 mRoundTimer;
+    u8 pad_60ac[0x2];
+    s16 mRoundProgress;
 };
 
 typedef char dScMgMCarlo_c_size_must_be_0x60b0[sizeof(dScMgMCarlo_c) == 0x60b0 ? 1 : -1];

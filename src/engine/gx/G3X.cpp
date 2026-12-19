@@ -1,22 +1,3 @@
-//cpp
-/* engine/gx/G3X.cpp -- the 3D engine's setup and register writers (the Nitro
- * SDK's gx_g3x.c), arm9 .text.
- *
- * mwccarm emits .text in reverse source order, so the file reads top-down
- * from G3X_Init at the top of the run. Every function is the SDK's, under
- * its SDK name with C linkage (include/nitro/gx/g3x.h; ntrtwl/NitroSDK
- * libraries/gx/src/g3x.c). The file's last function, the asm FIFO flush
- * GXi_NopClearFifo128_, is its own source: it is an asm primitive.
- * G3X_GetBoxTestResult, G3X_GetVectorMtx, G3X_GetClipMtx,
- * G3X_SetEdgeColorTable, G3X_SetDisp1DotDepth and the position/vector test
- * getters are not in this ROM. pret/pokediamond's GX_g3x.c has no
- * G3X_SetToonTable and calls G3X_Reset and G3X_ResetMtxStack
- * "G3X_ResetMtxStack" and "G3X_ResetMtxStack_2".
- *
- * InitTable's split volatile zeroing (init for a, store for b) is as
- * built: merging b into an init reschedules the body. GXi_DmaId is the
- * shared render DMA channel (named at its GX.cpp use).
- */
 #include "nitro/gx/g3x.h"
 #include "nitro/gx/g3imm.h"
 #include "nitro/gx/g3imm_cmd.h"
@@ -24,22 +5,19 @@
 #include "nitro/hw/registers.h"
 #include "private/gxdma.h"
 
-#define GX_DEPTH_MAX 0x7fff /* the largest 15-bit depth value */
+#define GX_DEPTH_MAX 0x7fff
 
-#define GX_TOON_TABLE_SIZE   0x40 /* 32 entries of 16 bits */
-#define GX_CLEAR_COLOR_FOG   0x8000 /* REG_CLEAR_COLOR bit 15: fog enable */
-#define GX_EDGE_COLOR_SIZE   0x10 /* 8 entries of 16 bits */
-#define GX_FOG_TABLE_SIZE    0x50 /* from REG_FOG_TABLE_ADDR: the 32-byte fog table, then the first 0x30 bytes of the toon table */
-#define GX_SHININESS_ENTRIES 32   /* writes of REG_SHININESS that fill the whole table */
+#define GX_TOON_TABLE_SIZE   0x40
+#define GX_CLEAR_COLOR_FOG   0x8000
+#define GX_EDGE_COLOR_SIZE   0x10
+#define GX_FOG_TABLE_SIZE    0x50
+#define GX_SHININESS_ENTRIES 32
 
 extern "C" {
 extern int GXi_DmaId;
 void GXi_NopClearFifo128_(unsigned addr);
 }
 
-
-/* The SDK's g3x.h inlines this file uses that the shared header leaves out
- * (an inline body there renumbers its includers' @NNN symbols). */
 static inline bool G3X_IsGeometryBusy(void) {
     return (REG_GXSTAT & REG_G3X_GXSTAT_B_MASK) != 0;
 }
@@ -48,7 +26,6 @@ static inline void G3X_SetFifoIntrCond(int cond) {
     REG_GXSTAT = (REG_GXSTAT & ~REG_G3X_GXSTAT_FI_MASK) | (cond << REG_G3X_GXSTAT_FI_SHIFT);
 }
 
-/* POLYGON_ATTR's reset value: opaque (alpha 31), front faces drawn. */
 #define G3X_POLYGON_ATTR_DEFAULT 0x001f0080
 
 void G3X_Init(void) {
@@ -91,14 +68,11 @@ void G3X_Reset(void) {
     reg_G3_TEXPLTT_BASE = 0;
 }
 
-
-// Flushes the geometry FIFO, then waits until the engine is idle.
 void G3X_ClearFifo(void) {
     GXi_NopClearFifo128_(REG_GXFIFO_ADDR);
     while (REG_GXSTAT & REG_G3X_GXSTAT_B_MASK)
         ;
 }
-
 
 void G3X_InitMtxStack(void) {
     int PV_level, PJ_level;
@@ -136,10 +110,6 @@ void G3X_ResetMtxStack(void) {
     REG_MTX_IDENTITY = 0;
 }
 
-/* The Nitro SDK's G3X_SetFog(BOOL enable, GXFogBlend, GXFogSlope, int): the
-   flag is an int. The body tests it the same either way, and dScStage_c's
-   RenderFog passes the stage's fog byte with no 0/1 conversion, which a bool
-   parameter would insert. */
 void G3X_SetFog(int enable, int fogMode, int fogSlope, int fogOffset) {
     if (enable) {
         REG_FOG_OFFSET = (u16)fogOffset;
@@ -201,7 +171,6 @@ int G3X_GetMtxStackLevelPJ(int *level) {
     return 0;
 }
 
-// The 3D layer's horizontal offset (BG0HOFS).
 void G3X_SetHOffset(int hOffset) {
     REG_BG0OFS = hOffset;
 }

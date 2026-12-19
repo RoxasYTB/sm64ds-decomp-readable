@@ -6,8 +6,6 @@ extern void MTX_Identity33_(Matrix3x3 *m);
 extern void Math_RotateXYZ33(Matrix3x3 *out, int ax, int ay, int az);
 extern void G3_MultTransMtx33(int *mtx, int *trans);
 
-/* Loads the sprite's transform: translate to pos + posOffset, rotate by
- * rotX/rotY/rotZ, then scale by scaleX/scaleY (z stays 1.0). */
 void Sprite_LoadTransform(Ov007Sprite *sprite) {
     int vec[3];
     Matrix3x3 mtx;

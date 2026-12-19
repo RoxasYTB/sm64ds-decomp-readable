@@ -1,27 +1,3 @@
-//cpp
-/* Genuine production translation unit for ov002/daObjKinokoTag_c.
- *
- * RTTI names daObjKinokoTag_c.
- * overlay_actors.md maps MEGA_MUSHROOM_CREATE_TAG(319) and
- * MEGA_MUSHROOM_TAG(320); the ROM debug table names those profiles
- * KINOKO_CREATE_TAG and KINOKO_TAG. Both factories construct this class.
- * Historical aliases: MegaMushroomTag_Spawn / MegaMushroomTag_SpawnInfo
- * and daObjKinokoTag_c_Spawn / MegaMushroomCreateTag_SpawnInfo.
- * Private helper spellings are inferred; their class ownership, bodies,
- * calls, and ordering are byte/relocation proven.
- *
- * mwccarm emits ordinary text sections in reverse source order, so the
- * ROM-high factory is defined first. InitResources is the key function;
- * with the inline destructor in the real header, the compiler naturally owns
- * retail D1/D0 plus the class RTTI, type name, and vtable.
- *
- * Notes:
- * - gScaleUpKinokoModelFile is the ov002 ModelFile handle for
- *   scale_up_kinoko.bmd; ov002_handles.cpp owns it.
- * - Behavior links the nearest PILE (actor ID 0x1b) back to this tag through
- *   daObjPile_c::mLinkedTag.
- */
-
 #include "daObjKinokoTag_c.h"
 #include "SpawnInfo.h"
 #include "dExtSimpleModel_c.h"
@@ -29,10 +5,8 @@
 #include "daObjPile_c.h"
 #include "math/CalcLib.h"
 
-/* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_SCALEUP_KINOKO 277
-#define OBJ_KINOKO_TAG_MUSHROOM_PARAM 0xd /* spawnParam handed to the spawned mushroom */
-/* Actor IDs, named after the ROM debug name of their profile. */
+#define OBJ_KINOKO_TAG_MUSHROOM_PARAM 0xd
 enum daObjKinokoTag_c_ActorId {
     ACTOR_PILE = 27,
     ACTOR_KINOKO_CREATE_TAG = 319,
@@ -45,7 +19,6 @@ daObjKinokoTag_c *daObjKinokoTag_c_classInit_KINOKO_TAG() {
     return new daObjKinokoTag_c();
 }
 
-/* The actor profile. */
 extern "C" SpawnInfo<daObjKinokoTag_c> g_profile_KINOKO_TAG = {
     daObjKinokoTag_c_classInit_KINOKO_TAG,
     0x0140,
@@ -60,7 +33,6 @@ daObjKinokoTag_c *daObjKinokoTag_c_classInit_KINOKO_CREATE_TAG() {
     return new daObjKinokoTag_c();
 }
 
-/* The actor profile. */
 extern "C" SpawnInfo<daObjKinokoTag_c> g_profile_KINOKO_CREATE_TAG = {
     daObjKinokoTag_c_classInit_KINOKO_CREATE_TAG, 0x013f, 0x013d, 0, 0, 0, 0, 0};
 

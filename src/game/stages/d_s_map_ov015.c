@@ -1,22 +1,15 @@
-/* Stage data of level 7, "Battan King Map" in the debug stage select (files
- * data/stage/battan_king_map/: Whomp's Fortress). The level record dScStage_c loads,
- * its object tables (level-wide, per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
 #include "private/BTA_File.h"
 #include "types.h"
 
-/* The level files the record names: model, collision, minimap tiles and
- * palette, named after their ROM paths. */
 enum {
     ASSET_BATTAN_KING_MAP_ALL_BMD = 0x06e0,
     ASSET_BATTAN_KING_MAP_KCL = 0x06de,
     ASSET_BATTAN_KING_MAP_ICG_BIN = 0x06e1,
     ASSET_BATTAN_KING_MAP_ICL_BIN = 0x06e2,
 };
-
-/* Definition order is what makes the compiler's size sort match address order. */
 
 extern const u16 sBattanKingMapArea0TexAnimRotations[1];
 extern u16 sBattanKingMapMinimapTiles[1];
@@ -307,7 +300,6 @@ ObjSubTable sBattanKingMapObjSubTables[6] = {
 };
 
 StandardEntry sBattanKingMapEntrances[4] = {
-    /* 0: from Castle 1F, sCastle1fExits[3] */
     {0x0000, 0x0c1c, 0x079e, 0x1130, 0x0000, 0x4000, 0x0000, 0x0508},
     {0x0000, 0x0c1c, 0x079e, 0x11f8, 0x0000, 0x4000, 0x0000, 0x0508},
     {0x0000, 0x0c1c, 0x079e, 0x12c0, 0x0000, 0x4000, 0x0000, 0x0508},

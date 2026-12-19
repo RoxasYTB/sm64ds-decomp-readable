@@ -1,6 +1,3 @@
-//cpp
-/* Life-counter icon lists and the two star-select plate marks. ov001 .data.
- * Each list is one object. attr3 0xffff ends an OamAttr list. */
 #include "OamAttr.h"
 #include "OAM.h"
 

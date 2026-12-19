@@ -1,47 +1,33 @@
-//cpp
-/* The coin stack of the betting minigames: sMgCoins, twenty coin sprites.
- * Each coin runs its own state every frame (MgCoins_Update through
- * Sprite::Update) and is drawn by MgCoins_Draw while visible; the states slide
- * a coin toward a target, then hand it the next state. Over the array runs a
- * second machine, the step function sMgCoinsStep, which MgCoins_Update calls
- * once a frame and each step replaces when it is done. A sequence starts from
- * MgCoins_Reset, MgCoins_StartPayout, MgCoins_StartLose, MgCoins_StartSpend,
- * MgCoins_StartLoseOneMore, MgCoins_StartRefund, MgCoins_RaiseBet or
- * MgCoins_PlaceBet.
- *
- * The compiler emits the functions in reverse source order, so the file
- * lists them from the last one in the cartridge to the first. */
-
-#define MGCOINS_POOL            20  /* coin sprites in play at once */
+#define MGCOINS_POOL            20
 #define MGCOINS_BET_CAP         5
 #define MGCOINS_STATUS_LOSE     2
 #define MGCOINS_STATUS_PAYOUT   3
 #define MGCOINS_STATUS_REFUND   4
-#define MGCOINS_WAIT_SHORT      0x10 /* frames between coin steps; 0x3c is one second */
+#define MGCOINS_WAIT_SHORT      0x10
 #define MGCOINS_WAIT_ONE_SECOND 0x3c
 #define MGCOINS_WAIT_REFUND     0x1e
 #define MGCOINS_WAIT_PAYOUT     0x18
-#define MGCOINS_TOUCH_W         0x40 /* a tap in the top-left corner of this size (px) places a bet coin */
+#define MGCOINS_TOUCH_W         0x40
 #define MGCOINS_TOUCH_H         0x50
-#define MGCOINS_DELTA_PLUS_SPRITE 13 /* sMgCoinsDeltaSprites entries: the + and - signs */
+#define MGCOINS_DELTA_PLUS_SPRITE 13
 #define MGCOINS_DELTA_MINUS_SPRITE 14
-#define MGCOINS_DELTA_PLUS_COLOR 0x14 /* last argument of Mg_DrawBigNumber, per sign */
+#define MGCOINS_DELTA_PLUS_COLOR 0x14
 #define MGCOINS_DELTA_MINUS_COLOR 0x28
 #define MGCOINS_DELTA_ICON_X    0x6e
 #define MGCOINS_DELTA_SIGN_X    0x80
 #define MGCOINS_DELTA_NUMBER_X  0x92
 #define MGCOINS_DELTA_Y         0x60
-#define MGCOINS_BUTTON_BLINK_BIT 0x10 /* gGlobalTimer bit that alternates the two button sprites */
+#define MGCOINS_BUTTON_BLINK_BIT 0x10
 #define MGCOINS_BUTTON_X        0x14
 #define MGCOINS_BUTTON_Y        0x30
-#define MGCOINS_LANE_WIDTH      16 /* each player's column is this wide */
+#define MGCOINS_LANE_WIDTH      16
 #define MGCOINS_LANE_CENTER     8
-#define MGCOINS_SPRITE_HALF     0x10 /* coins are placed this far above the screen top */
+#define MGCOINS_SPRITE_HALF     0x10
 #define MGCOINS_WAIT_LAST_RETURN 0xc
 #define MGCOINS_PAYOUT_STEP     8
-#define MGCOINS_PAYOUT_COLUMNS  5   /* payout coins are laid out 5 per row */
+#define MGCOINS_PAYOUT_COLUMNS  5
 #define MGCOINS_CENTER_X        0x80
-#define MGCOINS_SCORING_CREDITS 2   /* Mg_GetScoringMode: the credits are submitted as the score */
+#define MGCOINS_SCORING_CREDITS 2
 #define MGCOINS_SPRITE_DELAY    20
 
 #include "types.h"
@@ -55,8 +41,6 @@
 #include "Vector2.h"
 #include "sound_data.h"
 
-/* One of the twenty records at sMgCoins. Positions are fx32
-   screen pixels (Draw puts the sprite at mPos >> 12). */
 struct Sprite;
 typedef void (Sprite::*SpriteFn)();
 struct Sprite {
@@ -73,7 +57,6 @@ struct Sprite {
     void Return();
     void PlacePayout(Vector2 *);
 
-    /* The states Update runs through mState. */
     void Move();
     void MoveThenBank();
     void MoveThenRise();
@@ -83,16 +66,15 @@ struct Sprite {
     void MoveThenRefund();
     void FlyToCounter();
 
-    SpriteFn mState;   /* 0x00 run every frame by Update */
-    Vector2 mPos;      /* 0x08 */
-    Vector2 mTarget;   /* 0x10 */
-    Vector2 mStep;     /* 0x18 per-frame step toward mTarget, both positive */
-    s16 mDelay;        /* 0x20 frames to wait; also the rise counter */
-    u8 mVisible;       /* 0x22 drawn while nonzero */
+    SpriteFn mState;
+    Vector2 mPos;
+    Vector2 mTarget;
+    Vector2 mStep;
+    s16 mDelay;
+    u8 mVisible;
 };
 
 typedef char Sprite_size_must_be_0x24[sizeof(Sprite) == 0x24 ? 1 : -1];
-
 
 extern "C" {
 extern int GetGameLanguage(void);
@@ -107,13 +89,12 @@ extern void Mg_SubmitScore(int score);
 extern void Mg_RenderSubSpriteMtx(OamAttr *a, int b, int c, struct Matrix2x2 *d);
 extern void Mg_DrawBigNumber(int a, int b, int c, int d, int e, int f, int g);
 
-/* const folds Coin_Rise and Coin_RiseSpent. This int has to stay a load, in .rodata. */
 #pragma define_section coinframes ".rodata" ".rodata" ".rodata" far_data
 #pragma section coinframes begin
 int sMgCoinRiseFrames = 20;
 #pragma section coinframes end
-int sMgCoinsBetCap = MGCOINS_BET_CAP;    /* cap MgCoins_AddBetCoin raises the count to */
-int gMgCoinsShowDelta = 1; /* nonzero: sequences also show their count */
+int sMgCoinsBetCap = MGCOINS_BET_CAP;
+int gMgCoinsShowDelta = 1;
 extern OamAttr *sMgCoinsButtonSpritesEnglish[];
 extern OamAttr *sMgCoinsButtonSpritesSpanish[];
 extern OamAttr *sMgCoinsButtonSpritesFrench[];
@@ -132,25 +113,24 @@ OamAttr **sMgCoinsDeltaSprites[] = {
     sMgTextSpritesEnglish, sMgTextSpritesSpanish, sMgTextSpritesFrench,
     sMgTextSpritesGerman,  sMgTextSpritesItalian,
 };
-short gMgCoinsStatus;      /* 1 when a sequence finishes; 2, 3, 4 while one runs */
-int sMgCoinsDelta;         /* the count MgCoins_DrawDelta shows */
-int sMgCoinsBetPlaced;     /* set once by MgCoins_PlaceBet */
-int sMgCoinsSoundPending;  /* the sequence's sound is still to play */
-int sMgCoinsLastLostAlt;   /* last sprite MgCoins_StepLoseOneMore stepped */
-int sMgCoinsPayoutLeft;    /* count MgCoins_StartPayout lays out */
-int sMgCoinsToStep;        /* sprites still to step */
-int sMgCoinsIndex;         /* index of the sprite being stepped */
-int sMgCoinsWait;          /* frames until the next step */
-int sMgCoinsLastReturned;  /* last sprite MgCoins_StepRefund stepped */
-int sMgCoinsLastSpent;     /* last sprite MgCoins_StepSpend stepped */
-int sMgCoinsLaunchPending; /* a MgCoins_StepLaunchQuick run is pending */
-int sMgCoinsLastLost;      /* last sprite MgCoins_StepLose stepped */
-int gMgCoinsInPlay;        /* sprites in play */
-int sMgCoinsSlowLaunches;  /* MgCoins_StepLaunchQuick steps this many with a delay */
-void (*sMgCoinsStep)();    /* the current step; 0 when idle */
-int sMgCoinsDeltaShown;    /* nonzero: MgCoins_Draw shows the count */
-/* The address of sMgCoins[0].mVisible; the ROM indexes the
-   array's visible bytes from it. */
+short gMgCoinsStatus;
+int sMgCoinsDelta;
+int sMgCoinsBetPlaced;
+int sMgCoinsSoundPending;
+int sMgCoinsLastLostAlt;
+int sMgCoinsPayoutLeft;
+int sMgCoinsToStep;
+int sMgCoinsIndex;
+int sMgCoinsWait;
+int sMgCoinsLastReturned;
+int sMgCoinsLastSpent;
+int sMgCoinsLaunchPending;
+int sMgCoinsLastLost;
+int gMgCoinsInPlay;
+int sMgCoinsSlowLaunches;
+void (*sMgCoinsStep)();
+int sMgCoinsDeltaShown;
+
 extern unsigned char sMgCoinsVisible[];
 extern int gGlobalTimer;
 }
@@ -168,12 +148,8 @@ extern void MgCoins_StepLaunch(void);
 extern void MgCoins_AddBetCoin(void);
 extern void MgCoins_DrawDelta(int arg);
 
-/* The twenty sprites. mwcc builds them in this file's static initializer
- with __cxa_vec_ctor and registers their cleanup
-   thunk, __arraydtor, which it emits after the initializer. */
 Sprite sMgCoins[0x14];
 
-/* Reset every sprite and the sequence state. */
 void MgCoins_Reset(void) {
     int i;
     for (i = 0; i < MGCOINS_POOL; i++)
@@ -194,9 +170,6 @@ void MgCoins_Reset(void) {
     sMgCoinsStep = 0;
 }
 
-/* One frame. A fresh touch inside the top-left 0x40 x 0x50 box adds a
-   sprite (MgCoins_AddBetCoin) while that is allowed; then every sprite
-   runs its state and the current step runs. */
 void MgCoins_Update(void) {
     int i;
     Sprite *p;
@@ -207,7 +180,7 @@ void MgCoins_Update(void) {
         if (flag) {
             int a = gTouchInfo[idx].x;
             int b = gTouchInfo[idx].y;
-            if (a < MGCOINS_TOUCH_W && b < MGCOINS_TOUCH_H) { /* the corner of the screen that adds a bet coin */
+            if (a < MGCOINS_TOUCH_W && b < MGCOINS_TOUCH_H) {
                 MgCoins_AddBetCoin();
             }
         }
@@ -224,9 +197,6 @@ void MgCoins_Update(void) {
     }
 }
 
-/* Draw the signed count on row 0x60: the sprite icon (Mg_DrawCreditsIcon)
-   at x 0x6e, the per-language +0x34 graphic for arg >= 0 or +0x38 for
-   arg < 0 at x 0x80, then |arg| at x 0x92. */
 void MgCoins_DrawDelta(int arg) {
     int absv;
     int r4;
@@ -249,9 +219,6 @@ void MgCoins_DrawDelta(int arg) {
     Mg_DrawBigNumber(MGCOINS_DELTA_NUMBER_X, MGCOINS_DELTA_Y, absv, 0, -1, MG_BIGNUM_START, r4);
 }
 
-/* Draw: the touch button at (0x14, 0x30) while MgCoins_Update would
-   take a touch, the count while sMgCoinsDeltaShown is set, then every
-   sprite. */
 void MgCoins_Draw(void) {
     int i;
     Sprite *p;
@@ -272,8 +239,6 @@ void MgCoins_Draw(void) {
     }
 }
 
-/* Once: add up to n sprites, capped by the scene's mCredits, and start
-   launching them (MgCoins_StepLaunch). */
 void MgCoins_PlaceBet(int n) {
     dScMgBase_c *p;
     int v;
@@ -289,7 +254,6 @@ void MgCoins_PlaceBet(int n) {
     sMgCoinsBetPlaced = 1;
 }
 
-/* Raise the count toward 5 by c and launch, the first c with a delay. */
 void MgCoins_RaiseBet(int c) {
     sMgCoinsBetCap = MGCOINS_BET_CAP;
     ApproachLinear(gMgCoinsInPlay, MGCOINS_BET_CAP, c);
@@ -300,9 +264,6 @@ void MgCoins_RaiseBet(int c) {
     sMgCoinsStep = MgCoins_StepLaunchQuick;
 }
 
-/* Add one sprite and launch it, or play sound 0xe when the scene's mCredits
-   is 0, the count is at its cap, or MgCoins_PlaceBet has run. Does
-   nothing while a launch is pending (sMgCoinsLaunchPending). */
 void MgCoins_AddBetCoin(void) {
     int x;
     if (gMgScene != 0) {
@@ -328,9 +289,6 @@ void MgCoins_AddBetCoin(void) {
     sMgCoinsStep = MgCoins_StepLaunchQuick;
 }
 
-/* Step: every 0x18 frames send the next sprite to
-   (index * 16 + 8, -Mg_GetTopScreenYOffset() - 16) until all sprites in play
-   are out. */
 void MgCoins_StepLaunch(void) {
     Vector2 in;
     int n;
@@ -340,7 +298,7 @@ void MgCoins_StepLaunch(void) {
     n = -Mg_GetTopScreenYOffset();
     idx = sMgCoinsIndex;
     n = (n - MGCOINS_SPRITE_HALF) << 12;
-    in.x = (idx * 16 + 8) << 12; /* centres of 16 px slots */
+    in.x = (idx * 16 + 8) << 12;
     in.y = n;
     sMgCoins[idx].Launch(&in);
     Sound::PlayBank2_2D(NCS_SE_MGM_COIN_AUTOBET);
@@ -356,9 +314,6 @@ void MgCoins_StepLaunch(void) {
     }
 }
 
-/* Step: as MgCoins_StepLaunch, but only the first sMgCoinsSlowLaunches
-   sprites wait 0x18 frames and play the sound; the rest go one per frame,
-   with no wait or sound. */
 void MgCoins_StepLaunchQuick(void) {
     Vector2 inA;
     Vector2 inB;
@@ -401,7 +356,6 @@ void MgCoins_StepLaunchQuick(void) {
     sMgCoinsIndex = sMgCoinsIndex + 1;
 }
 
-/* Start MgCoins_StepLose over every sprite in play. */
 void MgCoins_StartLose(void) {
     gMgCoinsStatus = MGCOINS_STATUS_LOSE;
     sMgCoinsWait = 0;
@@ -414,7 +368,6 @@ void MgCoins_StartLose(void) {
     sMgCoinsStep = MgCoins_StepLose;
 }
 
-/* Start MgCoins_StepSpend over x sprites. */
 void MgCoins_StartSpend(int x) {
     int cond = gMgCoinsShowDelta;
     gMgCoinsStatus = MGCOINS_STATUS_LOSE;
@@ -428,8 +381,6 @@ void MgCoins_StartSpend(int x) {
     sMgCoinsStep = MgCoins_StepSpend;
 }
 
-/* Start MgCoins_StepLoseOneMore with one more sprite still to step
-   (sMgCoinsToStep + 1; 1 after a finished run). */
 void MgCoins_StartLoseOneMore(void) {
     gMgCoinsStatus = MGCOINS_STATUS_LOSE;
     sMgCoinsWait = 0;
@@ -438,7 +389,6 @@ void MgCoins_StartLoseOneMore(void) {
     sMgCoinsStep = MgCoins_StepLoseOneMore;
 }
 
-/* Start MgCoins_StepRefund over every sprite in play, after 0x1e frames. */
 void MgCoins_StartRefund(void) {
     gMgCoinsStatus = MGCOINS_STATUS_REFUND;
     sMgCoinsWait = MGCOINS_WAIT_REFUND;
@@ -446,9 +396,6 @@ void MgCoins_StartRefund(void) {
     sMgCoinsStep = MgCoins_StepRefund;
 }
 
-/* Step: every 0x10 frames send the current sprite off with
-   Sprite::SendOff, walking the index down; then wait until the last
-   one is hidden (mVisible 0) and hold 0x3c frames (MgCoins_StepHoldThenFinish). */
 void MgCoins_StepLose(void) {
     if (sMgCoinsToStep > 0) {
         if (ApproachLinear(sMgCoinsWait, 0, 1) == 0)
@@ -474,7 +421,6 @@ void MgCoins_StepLose(void) {
     sMgCoinsStep = MgCoins_StepHoldThenFinish;
 }
 
-/* Step: MgCoins_StepLose with a different sound rule. */
 void MgCoins_StepLoseOneMore(void) {
     if (sMgCoinsToStep > 0) {
         if (ApproachLinear(sMgCoinsWait, 0, 1) == 0)
@@ -500,7 +446,6 @@ void MgCoins_StepLoseOneMore(void) {
     sMgCoinsStep = MgCoins_StepHoldThenFinish;
 }
 
-/* Step: wait out sMgCoinsWait, then finish. */
 void MgCoins_StepHoldThenFinish(void) {
     if (ApproachLinear(sMgCoinsWait, 0, 1) == 0)
         return;
@@ -508,10 +453,6 @@ void MgCoins_StepHoldThenFinish(void) {
     sMgCoinsStep = 0;
 }
 
-/* Step: every 0x10 frames bring a sprite in with Sprite::Spend,
-   walking the index up and wrapping at 0x14, while the scene's mCredits is
-   nonzero; then wait until the last one is hidden (mVisible 0) and hold
-   0x3c frames (MgCoins_StepSpendHold). */
 void MgCoins_StepSpend(void) {
     if (sMgCoinsToStep > 0 && (gMgScene ? gMgScene->mCredits : 0) != 0) {
         if (ApproachLinear(sMgCoinsWait, 0, 1) == 0)
@@ -538,7 +479,6 @@ void MgCoins_StepSpend(void) {
     sMgCoinsStep = MgCoins_StepSpendHold;
 }
 
-/* Step: wait out sMgCoinsWait, then finish. */
 void MgCoins_StepSpendHold(void) {
     if (ApproachLinear(sMgCoinsWait, 0, 1) == 0)
         return;
@@ -546,9 +486,6 @@ void MgCoins_StepSpendHold(void) {
     sMgCoinsStep = 0;
 }
 
-/* Step: every 0xc frames send the current sprite back to the corner with
-   Sprite::Return, walking the index down; finish when the last one
-   reaches the corner. */
 void MgCoins_StepRefund() {
     if (sMgCoinsToStep > 0) {
         if (ApproachLinear(sMgCoinsWait, 0, 1) == 0)
@@ -567,7 +504,6 @@ void MgCoins_StepRefund() {
     sMgCoinsStep = 0;
 }
 
-/* Hide every sprite and lay out count of them (MgCoins_StepPayoutLayout). */
 void MgCoins_StartPayout(int count) {
     int i;
     int cond;
@@ -587,9 +523,6 @@ void MgCoins_StartPayout(int count) {
     sMgCoinsStep = MgCoins_StepPayoutLayout;
 }
 
-/* Step: place up to 20 sprites on a grid five wide (rows 16 pixels apart,
-   centred when fewer than five), each with a growing start delay, then
-   hand over to MgCoins_StepPayoutNext. */
 void MgCoins_StepPayoutLayout(void) {
     int step, idx, n, limit;
     int cx, rx;
@@ -634,9 +567,6 @@ void MgCoins_StepPayoutLayout(void) {
     sMgCoinsStep = MgCoins_StepPayoutNext;
 }
 
-/* Step: once no sprite is visible, lay out the next batch the same way
-   (the count is decremented as sprites reach the corner); when none are
-   left, hold 0x3c frames and go to MgCoins_StepPayoutFinish. */
 void MgCoins_StepPayoutNext(void) {
     int step, i, idx, n, limit;
     Sprite* e;
@@ -658,7 +588,6 @@ void MgCoins_StepPayoutNext(void) {
         step = MGCOINS_PAYOUT_STEP;
         if (n > MGCOINS_POOL)
             step >>= 1;
-        /* idx counts the sprites placed; i is the next start delay */
         idx = 0;
         if (limit > 0) {
             e = sMgCoins;
@@ -693,9 +622,6 @@ void MgCoins_StepPayoutNext(void) {
     sMgCoinsStep = MgCoins_StepPayoutFinish;
 }
 
-/* Step: after sMgCoinsWait frames, report the scene's mCredits
-   through Mg_SubmitScore when Mg_GetScoringMode returns 2, then
-   finish. */
 void MgCoins_StepPayoutFinish(void) {
     if (ApproachLinear(sMgCoinsWait, 0, 1) == 0)
         return;
@@ -708,7 +634,6 @@ void MgCoins_StepPayoutFinish(void) {
     sMgCoinsStep = 0;
 }
 
-/* Reset one sprite: hidden, no delay, plain movement state. */
 void Sprite::Reset() {
     Hide();
     mDelay = 0;
@@ -725,13 +650,11 @@ void Sprite::Draw() {
     Mg_DrawCreditsIcon(mPos.x >> 12, mPos.y >> 12, -1, -1);
 }
 
-/* State: move toward the target and stay. */
 void Sprite::Move() {
     ApproachLinear(mPos.x, mTarget.x, mStep.x);
     ApproachLinear(mPos.y, mTarget.y, mStep.y);
 }
 
-/* State: move; on arrival call Mg_GainCredits(1), hide, and stop. */
 void Sprite::MoveThenBank() {
     Vector2 out;
     ApproachLinear(mPos.x, mTarget.x, mStep.x);
@@ -750,9 +673,6 @@ void Sprite::Hide() {
     mVisible = 0;
 }
 
-/* Launch from the corner (12, 12) to `in`, at 1/16 of the distance per
-   frame. Unless the sprite is already in Sprite::MoveThenBank, call
-   Mg_LoseCredits(1). */
 void Sprite::Launch(Vector2 *in) {
     Vector2 loc0;
     Vector2 loc2;
@@ -780,8 +700,6 @@ void Sprite::Launch(Vector2 *in) {
     mState = &Sprite::Move;
 }
 
-/* Send the sprite to x = 128 at 0xc0/0x1000 of the distance per frame
-   (move state Sprite::MoveThenRise, then the rise in Sprite::Rise). */
 void Sprite::SendOff() {
     Vector2 a;
     Vector2 b;
@@ -805,7 +723,6 @@ void Sprite::SendOff() {
     mState = &Sprite::MoveThenRise;
 }
 
-/* State: move; on arrival rise (Sprite::Rise). */
 void Sprite::MoveThenRise() {
     Vector2 v;
     ApproachLinear(mPos.x, mTarget.x, mStep.x);
@@ -817,10 +734,6 @@ void Sprite::MoveThenRise() {
         mState = &Sprite::Rise;
 }
 
-/* State: rise. g = sMgCoinRiseFrames is 0x14 in the ROM; for mDelay
-   0x14 down to 1, y changes by -3.5 px a frame, 0.2 px less each frame,
-   ending near +0.3 px (about 32 px up in all). When mDelay reaches 0 the
-   sprite leaves play and resets. */
 void Sprite::Rise() {
     int g = sMgCoinRiseFrames;
     int n = -((mDelay - (g >> 1)) << 12);
@@ -831,9 +744,6 @@ void Sprite::Rise() {
     Reset();
 }
 
-/* Bring a sprite from the corner (12, 12) to
-   (128, -Mg_GetTopScreenYOffset() - 16) (move state Sprite::MoveThenRiseSpent,
-   then the rise in Sprite::RiseSpent). */
 void Sprite::Spend() {
     Vector2 a;
     Vector2 b;
@@ -862,7 +772,6 @@ void Sprite::Spend() {
     mState = &Sprite::MoveThenRiseSpent;
 }
 
-/* State: move; on arrival rise (Sprite::RiseSpent). */
 void Sprite::MoveThenRiseSpent() {
     Vector2 v;
     ApproachLinear(mPos.x, mTarget.x, mStep.x);
@@ -874,7 +783,6 @@ void Sprite::MoveThenRiseSpent() {
         mState = &Sprite::RiseSpent;
 }
 
-/* State: the same rise as Sprite::Rise. */
 void Sprite::RiseSpent() {
     int g = sMgCoinRiseFrames;
     int n = -((mDelay - (g >> 1)) << 12);
@@ -885,8 +793,6 @@ void Sprite::RiseSpent() {
     Reset();
 }
 
-/* Send the sprite back to the corner (12, 12) at 0xc0/0x1000 of the
-   distance per frame (Sprite::MoveThenRefund). */
 void Sprite::Return() {
     Vector2 v1;
     Vector2 v2;
@@ -908,7 +814,6 @@ void Sprite::Return() {
     mState = &Sprite::MoveThenRefund;
 }
 
-/* State: move; on arrival leave play, call Mg_GainCredits(1), reset. */
 void Sprite::MoveThenRefund() {
     Vector2 v;
     ApproachLinear(mPos.x, mTarget.x, mStep.x);
@@ -923,8 +828,6 @@ void Sprite::MoveThenRefund() {
     Reset();
 }
 
-/* Place a sprite at `in`, visible, aimed at the corner (12, 12) at 1/16 of
-   the distance per frame (Sprite::FlyToCounter). */
 void Sprite::PlacePayout(Vector2 *in) {
     Vector2 a;
     Vector2 b;
@@ -953,8 +856,6 @@ void Sprite::PlacePayout(Vector2 *in) {
     mState = &Sprite::FlyToCounter;
 }
 
-/* State: wait out mDelay, then move; on arrival play sound 0x149, call
-   Mg_GainCredits(1), take one from the layout count, and reset. */
 void Sprite::FlyToCounter() {
     Vector2 t;
     if (ApproachLinear2(mDelay, 0, 1) == 0)
@@ -974,9 +875,6 @@ void Sprite::FlyToCounter() {
     Reset();
 }
 
-/* The constructor and destructor are empty and inline: mwcc emits their used
-   bodies at the end of the object, after __arraydtor, which is where the
-   cartridge has D1 and then C1. */
 inline Sprite::~Sprite() {}
 
 inline Sprite::Sprite() {}

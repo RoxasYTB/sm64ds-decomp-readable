@@ -1,6 +1,3 @@
-/* IS-NITRO debug console byte sinks and the formatter output callback.
- * Isd_AssertPrintf in cstd3.cpp installs ISDi_WriteToDebugRing as the stream callback;
- * it selects the cartridge or main-memory ring from the debugger flags. */
 #include "types.h"
 #include "nitro/hw/mmap_shared.h"
 #include "private/debugger_block.h"
@@ -8,16 +5,15 @@
 
 #define ISD_BYTE_MASK           0xff
 #define ISD_HIGH_BYTE_MASK      0xff00
-#define ISD_RING_BUF_OFFSET     0x90   /* where the console ring buffer starts in the debugger block */
-#define ISD_MAIN_RING_OFFSET    0x8000 /* the main-memory ring inside the block's buffer */
-#define ISD_FLAG_CONSOLE_ENABLED 0x20000 /* Isd_IsDebuggerFlagSet flag that must be set for any output */
-#define ISD_FLAG_CARTRIDGE_RING 1       /* ...output goes through the cartridge ring */
-#define ISD_FLAG_MAIN_RING      4       /* ...through the main-memory ring */
-#define ISD_FLAG_ALT_BANK       0x2000  /* ...the cartridge ring uses the alternate buffer */
-#define ISD_CART_RING_MASK      0x7fff  /* the cartridge ring holds 0x8000 bytes */
-#define ISD_MAIN_RING_MASK      0x3fff  /* the main-memory ring holds 0x4000 bytes */
+#define ISD_RING_BUF_OFFSET     0x90
+#define ISD_MAIN_RING_OFFSET    0x8000
+#define ISD_FLAG_CONSOLE_ENABLED 0x20000
+#define ISD_FLAG_CARTRIDGE_RING 1
+#define ISD_FLAG_MAIN_RING      4
+#define ISD_FLAG_ALT_BANK       0x2000
+#define ISD_CART_RING_MASK      0x7fff
+#define ISD_MAIN_RING_MASK      0x3fff
 
-/* Load-bearing: deleting this changes all three debug-ring bodies. */
 #pragma optimize_for_size on
 
 struct Ring {
@@ -25,9 +21,7 @@ struct Ring {
     u16 pad;
     volatile u16 tail;
 };
-/* The head of the print stream Isd_AssertPrintf passes (cstd3.cpp): +0 is set to 0
- * and not read here, maxLength is -1 (no limit), storedCount the bytes put in
- * the ring, charCount every byte offered. */
+
 struct Csl {
     int f0;
     int maxLength;
@@ -47,11 +41,8 @@ void Isd_LockCartridge(void *c);
 void Isd_BeginBusAccess(void *s);
 void Isd_EndBusAccess(void *s);
 void Isd_UnlockCartridge(u32 flags);
-/* Byte sink for the cartridge-slot debug ring. */
 void ISDi_PutCartridgeRingByte(void *obj, int val);
-/* Byte sink for the main-memory debug ring. */
 void ISDi_PutMainRingByte(struct Ring *r, int val);
-/* Output callback: send a formatted chunk to the selected debug ring. */
 void ISDi_WriteToDebugRing(struct Csl *sl, u8 *sb, int count);
 
 void ISDi_WriteToDebugRing(struct Csl *sl, u8 *sb, int count) {
@@ -101,8 +92,6 @@ void ISDi_WriteToDebugRing(struct Csl *sl, u8 *sb, int count) {
 }
 
 void ISDi_PutCartridgeRingByte(void *obj, int val) {
-    /* Kept (#821 r79): not probed as a launder: the head is rewritten until it reads back,
-       which needs a volatile access to mean anything. */
     volatile u16 *self = obj;
     u16 idx = self[0];
     u16 next = (idx + 1) & ISD_CART_RING_MASK;

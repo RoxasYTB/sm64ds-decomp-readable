@@ -3,44 +3,32 @@
 
 #include "types.h"
 
-/* dMgTrmpObjAdapter_c, the jumper interface a drawn TrmpLine bounces, and
- * dMgTrmpRingObjAdapter_c, the variant that also counts the item rings it hits.
- * dMgTrmpln3DMario_c (Trampoline) is built on the first, dMgTrmpln2Mario_c
- * (Trampoline2) on the second.
- *
- * Both vtables are five slots: four zero words, then Clear. The four zeros are the pure slots the Marios fill. Neither has a destructor slot, so the destructors are not
- * virtual; they are inline and empty, and each derived destructor ends by
- * storing the ring and then the base vptr, which is what they leave behind.
- * The constructors and both Clear methods are
- * out of line in src/minigames/d_mg_trmpln2_mario.cpp. Clear is each class's
- * key function, so that file emits the two vtables and typeinfos; its manifest
- * discards them against the cartridge's copies. */
 struct dMgTrmpObjAdapter_c {
     dMgTrmpObjAdapter_c();
     ~dMgTrmpObjAdapter_c() {}
 
-    virtual Vector3 *GetPos() = 0;      /* slot 0 */
-    virtual Vector3 *GetPrevPos() = 0;  /* slot 1 */
-    virtual Vector3 *GetVelocity() = 0; /* slot 2 */
-    virtual int IsActive() = 0;         /* slot 3 */
-    virtual void Clear();               /* slot 4 -- drops the contact */
+    virtual Vector3 *GetPos() = 0;
+    virtual Vector3 *GetPrevPos() = 0;
+    virtual Vector3 *GetVelocity() = 0;
+    virtual int IsActive() = 0;
+    virtual void Clear();
 
-    Vector3 mContactNormal; /* 0x04 -- the drawn line's normal */
-    s32 mContactOffset;     /* 0x10 -- signed distance from the line's centre */
-    s32 mContactHalfWidth;  /* 0x14 -- the line's half width */
-    u16 mContact;           /* 0x18 -- 0 none, 1 hit, 2 hard hit, 3 the line's end */
-    u8 pad_1a[0x2];         /* 0x1a */
+    Vector3 mContactNormal;
+    s32 mContactOffset;
+    s32 mContactHalfWidth;
+    u16 mContact;
+    u8 pad_1a[0x2];
 };
 
 struct dMgTrmpRingObjAdapter_c : dMgTrmpObjAdapter_c {
     dMgTrmpRingObjAdapter_c();
     ~dMgTrmpRingObjAdapter_c() {}
 
-    virtual void Clear(); /* slot 4 -- also restarts mItemHitCount */
+    virtual void Clear();
 
-    u8 pad_1c[0x4];     /* 0x1c */
-    u16 mItemHitCount;  /* 0x20 -- items hit; doubles the score (TrmpItem_UpdateWithJumper) */
-    s16 mItemPushCount; /* 0x22 -- item-end pushes this frame (TrmpItem_ReflectOffLine) */
+    u8 pad_1c[0x4];
+    u16 mItemHitCount;
+    s16 mItemPushCount;
 };
 
 typedef char dMgTrmpObjAdapter_c_size_must_be_0x1c[sizeof(dMgTrmpObjAdapter_c) == 0x1c ? 1 : -1];

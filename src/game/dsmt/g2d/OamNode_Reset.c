@@ -1,7 +1,5 @@
 #include "Ov007OamNode.h"
 
-/* Resets an OAM node: at the origin, shown, no animation playing, linked
- * to nothing. */
 void OamNode_Reset(Ov007OamNode *n) {
     int i;
     n->y = 0;

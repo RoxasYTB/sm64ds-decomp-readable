@@ -1,21 +1,14 @@
-//cpp
 #include "common.h"
 #include "math/Matrix.h"
 #include "nitro/fx/fx_trig.h"
 #include "nitro/gx/g3imm_cmd.h"
 
-#define RIBBON_MIN_POINTS 2 /* a ribbon needs a segment; fewer points draw a single end cap or nothing */
+#define RIBBON_MIN_POINTS 2
 
 extern "C" {
 extern void MTX_RotZ33_(Matrix3x3 *matrix, int sine, int cosine);
 extern void G3_MultTransMtx33(int *mtx, int *trans);
 
-/* Draws a ribbon `halfWidth` units either side of the point path `points` as one
- * quad strip: at each point it pushes a matrix, turns to the mean of the
- * incoming and outgoing headings and translates there, then emits the pair
- * (0, halfWidth) and (0, -halfWidth). The last point is placed lastFraction
- * of the way from the point before it, 1.0 being the point itself. A one-point path
- * draws a single square at that point. */
 void Stroke_DrawRibbon(int count, VecFx32 *points, int halfWidth, int lastFraction) {
     int width;
     int negWidth;

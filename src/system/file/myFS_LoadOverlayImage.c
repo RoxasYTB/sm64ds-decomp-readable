@@ -1,18 +1,10 @@
 #include "nitro/fs/overlay.h"
 #include "nitro/fs/file.h"
 #include "isdbglib.h"
-/* The game's copy of NitroSDK's FS_LoadOverlayImage, in an older SDK's
- * shape: open the overlay's file by its file_id, clear the overlay's RAM
- * image (FS_ClearOverlayImage), read the whole file to its address
- * (myFS_ReadFile), then register the overlay with the IS-NITRO debugger
- * (_ISDbgLib_RegistOverlayInfo) by its processor, address, ROM offset and
- * image size. */
 
 extern int myFS_OpenFileFast(FSFile *p_file, FSFileID id);
 extern int myFS_ReadFile(FSFile *p_file, void *dst, int len);
 
-/* NitroSDK nitro/fs/file.h: volatile const FSFile *. This header
- * carries FS_GetLength but not this inline yet. */
 static inline u32 FS_GetFileImageTop(volatile const FSFile *p_file) {
     return p_file->prop.file.top;
 }

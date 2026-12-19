@@ -1,14 +1,10 @@
-//cpp
-
 #include "Ov007Mesh.h"
 extern "C" {
 typedef short s16;
 
-#define FACE_B_Y 4         /* in a cell's six s16, the second triangle's y and z */
+#define FACE_B_Y 4
 #define FACE_B_Z 5
 
-/* Sums into `sum` the face normals (two per cell) of the cells around grid
- * point (x, y); which triangles touch it depends on the row's parity. */
 void Mesh_SumPointNormal(s16 *sum, s16 *faceNormals, int cellColumns, int cellRows, int x, int y) {
     int evenRow = (y & 1) == 0;
     int pointIndex = y * cellColumns + x;

@@ -3,10 +3,6 @@
 #include "Ov007StrokePath.h"
 #include "nitro/mi/memory.h"
 
-/* Clears the path for reuse: no points, and every per-point table zeroed
- * for its capacity -- the planar coordinates or the 12-byte point storage,
- * the segment angles (planar only) and lengths, and the progress thresholds
- * when the path has them. */
 void StrokePath_Clear(Ov007StrokePath *strokePath) {
     strokePath->pointCount = 0;
     switch (strokePath->representation) {

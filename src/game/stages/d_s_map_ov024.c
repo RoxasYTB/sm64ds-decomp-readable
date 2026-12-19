@@ -1,22 +1,15 @@
-/* Stage data of level 16, "Desert Land" in the debug stage select (files
- * data/stage/desert_land/: Shifting Sand Land). The level record dScStage_c loads, its
- * object tables (level-wide, per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
 #include "private/BTA_File.h"
 #include "types.h"
 
-/* The level files the record names: model, collision, minimap tiles and
- * palette, named after their ROM paths. */
 enum {
     ASSET_DESERT_LAND_ALL_BMD = 0x0713,
     ASSET_DESERT_LAND_KCL = 0x0711,
     ASSET_DESERT_LAND_ICG_BIN = 0x0714,
     ASSET_DESERT_LAND_ICL_BIN = 0x0715,
 };
-
-/* Definition order is what makes the compiler size sort match address order. */
 
 extern const u16 sTorTexAnimRotations[1];
 extern const fx32 sDesertLandArea0TexAnimScales[1];
@@ -341,7 +334,6 @@ ViewEntry sDesertLandViews[3] = {
     {0x0007, 0x00ff, (s16)0xf830, 0x0000, (s16)0xfc18, {0x0000, 0x0000}, 0x0000, 0x0000}};
 
 StandardEntry sDesertLandEntrances[4] = {
-    /* 0: from Castle B1, sCastleB1Exits[3] */
     {0x0000, 0x02bc, 0x06c9, 0x1806, 0x0000, 0x4000, 0x0000, 0x0508},
     {0x0000, 0x01c2, 0x0025, 0x186a, 0x0000, 0x4000, 0x0000, 0x0008},
     {0x0000, 0x01c2, 0x0025, 0x1964, 0x0000, 0x4000, 0x0000, 0x0008},

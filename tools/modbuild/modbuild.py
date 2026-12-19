@@ -55,6 +55,7 @@ sys.path.insert(0, str(REPO / "tools" / "readable"))
 from elftools.elf.elffile import ELFFile  # noqa: E402
 
 import relative_pins as RPIN  # noqa: E402
+import icf as ICF  # noqa: E402
 
 DSD = REPO / "tools" / "bin" / "dsd.exe"
 MW = REPO / "tools" / "mwccarm"
@@ -91,13 +92,14 @@ LDFLAGS = ["-proc", "arm946e", "-nostdlib", "-interworking", "-m", None,
            "-map", "closure,unused", "-msgstyle", "gcc", "-nodead"]
 
 
-def link(lcf, out, what):
+def link(lcf, out, what, objects_txt=None):
     """mwldarm: the lcf's `> build/x.bin` land in <out's dir>/build/."""
     out = pathlib.Path(out)
     (out.parent / "build").mkdir(parents=True, exist_ok=True)
     launcher = os.environ.get("MWCCARM_LAUNCHER", "").split()
     flags = [entry_symbol() if f is None else f for f in LDFLAGS]
-    run([*launcher, str(LD), *flags, f"@{BUILD / 'objects.txt'}", str(lcf), "-o", str(out)], what)
+    objs = pathlib.Path(objects_txt) if objects_txt else (BUILD / "objects.txt")
+    run([*launcher, str(LD), *flags, f"@{objs}", str(lcf), "-o", str(out)], what)
     return out
 
 
@@ -294,6 +296,8 @@ def main():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--shift", default="", help="comma list: text, data, ov, ovdata (the shift test)")
     ap.add_argument("--pad", type=lambda x: int(x, 0), default=0x40)
+    ap.add_argument("--opt", action="store_true",
+                    help="enable intra-module ICF on copies of .o files and report size savings")
     ap.add_argument("--rom-out")
     ap.add_argument("--report", default=str(MOD / "report.json"))
     args = ap.parse_args()
@@ -308,29 +312,63 @@ def main():
             sys.exit(f"!! {p.relative_to(REPO)} missing: run rombuild.py (build.sh does) first")
     shutil.rmtree(MOD, ignore_errors=True)
     (MOD / "ref").mkdir(parents=True)
-    # the retail-layout reference: the stock link rombuild.py just made
-    shutil.copy(BUILD / "arm9.lcf", MOD / "ref" / "arm9.lcf")
-    shutil.copy(BUILD / "final_link.o", MOD / "ref" / "final.o")
-    shutil.copy(BUILD / "final_link.o.xMAP", MOD / "ref" / "final.o.xMAP")
+    retail_ref = BUILD / "retail-ref"
+    use_cached_ref = args.opt and (retail_ref / "reloc.lcf").is_file() and (retail_ref / "final.o").is_file()
+    if use_cached_ref:
+        shutil.copy(retail_ref / "arm9.lcf", MOD / "ref" / "arm9.lcf")
+        shutil.copy(retail_ref / "final.o", MOD / "ref" / "final.o")
+        shutil.copy(retail_ref / "final.o.xMAP", MOD / "ref" / "final.o.xMAP")
+    else:
+        # the retail-layout reference: the stock link rombuild.py just made
+        shutil.copy(BUILD / "arm9.lcf", MOD / "ref" / "arm9.lcf")
+        shutil.copy(BUILD / "final_link.o", MOD / "ref" / "final.o")
+        shutil.copy(BUILD / "final_link.o.xMAP", MOD / "ref" / "final.o.xMAP")
     (MOD / "ref" / "build").mkdir()
     for b in (BUILD / "build").glob("*.bin"):
         shutil.copy(b, MOD / "ref" / "build" / b.name)
     ref_text = (MOD / "ref" / "arm9.lcf").read_text(encoding="utf-8")
-    report = {"shift": sorted(kinds), "pad": args.pad, "pinsBefore": RPIN.count_pins(ref_text)}
+    report = {"shift": sorted(kinds), "pad": args.pad, "opt": bool(args.opt),
+              "pinsBefore": RPIN.count_pins(ref_text)}
 
     print("[mod 1/4] relative pins")
     lcf = MOD / "reloc.lcf"
-    lcf.write_text(ref_text, encoding="utf-8")
+    if use_cached_ref:
+        text = (retail_ref / "reloc.lcf").read_text(encoding="utf-8")
+        lcf.write_text(text, encoding="utf-8")
+        report.update(pinsRelative=report["pinsBefore"] - RPIN.count_pins(text),
+                      pinsKept=RPIN.count_pins(text), pinsKeptNames=[],
+                      paddingReservations=0, pinsAfter=RPIN.count_pins(text),
+                      usedRetailRef=True)
+        print(f"      reused retail-ref reloc.lcf ({report['pinsAfter']} pin(s) kept absolute)")
+    else:
+        lcf.write_text(ref_text, encoding="utf-8")
 
-    def marker_link(path, text):
-        path.write_text(text, encoding="utf-8")
-        return link(path, MOD / "markers" / "markers.o", "mwldarm (pin markers, retail layout)")
-    converted, kept, pads = RPIN.patch(lcf, MOD / "ref" / "final.o.xMAP", marker_link)
-    text = lcf.read_text(encoding="utf-8")
-    report.update(pinsRelative=converted, pinsKept=len(kept), pinsKeptNames=kept[:50],
-                  paddingReservations=pads, pinsAfter=RPIN.count_pins(text))
-    print(f"      {converted} pin(s) made relative, {len(kept)} kept absolute"
-          + (f": {kept[:8]}" if kept else ""))
+        def marker_link(path, text):
+            path.write_text(text, encoding="utf-8")
+            return link(path, MOD / "markers" / "markers.o", "mwldarm (pin markers, retail layout)")
+        converted, kept, pads = RPIN.patch(lcf, MOD / "ref" / "final.o.xMAP", marker_link)
+        text = lcf.read_text(encoding="utf-8")
+        report.update(pinsRelative=converted, pinsKept=len(kept), pinsKeptNames=kept[:50],
+                      paddingReservations=pads, pinsAfter=RPIN.count_pins(text))
+        print(f"      {converted} pin(s) made relative, {len(kept)} kept absolute"
+              + (f": {kept[:8]}" if kept else ""))
+        if not args.opt:
+            retail_ref.mkdir(parents=True, exist_ok=True)
+            shutil.copy(MOD / "ref" / "arm9.lcf", retail_ref / "arm9.lcf")
+            shutil.copy(MOD / "ref" / "final.o", retail_ref / "final.o")
+            shutil.copy(MOD / "ref" / "final.o.xMAP", retail_ref / "final.o.xMAP")
+            shutil.copy(lcf, retail_ref / "reloc.lcf")
+
+    objects_txt = BUILD / "objects.txt"
+    if args.opt and not os.environ.get("SM64DS_NO_ICF"):
+        print("[mod opt] intra-module ICF")
+        icf_report, objects_txt = ICF.run_icf(
+            text, BUILD / "objects.txt", MOD / "icf_objs", MOD / "objects.txt", REPO)
+        report["icf"] = icf_report
+        print(f"      ICF folded {icf_report['functionsFolded']} function(s) across "
+              f"{icf_report['groupsFolded']} group(s): {icf_report['bytesSaved']:,} bytes saved "
+              f"({icf_report['modifiedObjects']} objects rewritten)")
+
     if kinds:
         text, n = insert_padding(text, kinds, args.pad)
         report["insertions"] = n
@@ -338,7 +376,8 @@ def main():
     lcf.write_text(text, encoding="utf-8")
 
     print("[mod 2/4] link with the overlays chained (measures the growth)")
-    first = link(lcf, MOD / "chained" / "final.o", "mwldarm (relocatable, AFTER chain)")
+    first = link(lcf, MOD / "chained" / "final.o", "mwldarm (relocatable, AFTER chain)",
+                 objects_txt=objects_txt)
     ref, new = symbols(MOD / "ref" / "final.o"), symbols(first)
     ovs = overlay_ids(text)
     groups = ambiguity_groups(REPO / "config" / "arm9", ovs)
@@ -359,10 +398,33 @@ def main():
     print("[mod 3/4] final link (overlays at retail + D)")
     final_text = fixed_origins(text, bases)
     (MOD / "arm9.lcf").write_text(final_text, encoding="utf-8")
-    final = link(MOD / "arm9.lcf", MOD / "final.o", "mwldarm (final)")
+    final = link(MOD / "arm9.lcf", MOD / "final.o", "mwldarm (final)",
+                 objects_txt=objects_txt)
     s, itcm_lo = check_layout(final, text)
     report.update(arenaLo=s["SDK_MAIN_ARENA_LO"], itcmFree=ITCM_END - itcm_lo,
                   itcmUsable=ITCM_END - ITCM_SLACK - itcm_lo)
+    if args.opt:
+        def reg_size(symtab, name):
+            return symtab[f"{name}_BSS_END"] - symtab[f"{name}@base"]
+        arm9_delta = reg_size(s, "ARM9") - reg_size(ref, "ARM9")
+        itcm_delta = reg_size(s, "ITCM") - reg_size(ref, "ITCM")
+        ov002_delta = reg_size(s, "OV002") - reg_size(ref, "OV002")
+        ov_deltas = {o: reg_size(s, o) - reg_size(ref, o) for o in ovs}
+        ov_total_delta = sum(ov_deltas.values())
+        report["optSavings"] = {
+            "arm9Delta": arm9_delta,
+            "itcmDelta": itcm_delta,
+            "ov002Delta": ov002_delta,
+            "overlaysTotalDelta": ov_total_delta,
+            "totalDelta": arm9_delta + itcm_delta + ov_total_delta,
+            "nonZeroOverlays": {o: v for o, v in sorted(ov_deltas.items()) if v != 0},
+            "retailBytes": reg_size(ref, "ARM9") + reg_size(ref, "ITCM") + sum(reg_size(ref, o) for o in ovs),
+            "optBytes": reg_size(s, "ARM9") + reg_size(s, "ITCM") + sum(reg_size(s, o) for o in ovs),
+            "overlays": len(ovs),
+        }
+        print(f"      opt size deltas vs retail: ARM9 {arm9_delta:+d} B, ITCM {itcm_delta:+d} B, "
+              f"OV002 {ov002_delta:+d} B, all overlays {ov_total_delta:+d} B, "
+              f"total {arm9_delta + itcm_delta + ov_total_delta:+d} B")
     print(f"      main arena from 0x{s['SDK_MAIN_ARENA_LO']:08x} (retail 0x{ref.get('SDK_MAIN_ARENA_LO', 0x0214eaa0):08x}), "
           f"itcm free {report['itcmFree']} bytes ({report['itcmUsable']} usable), no overlap")
 

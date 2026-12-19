@@ -2,11 +2,6 @@
 
 extern void StrokePath_UpdateSegment(Ov007StrokePath *path, int n);
 
-/* The alternate representation stores one Vector3 per point. */
-
-/* Removes point idx from the path, shifting every later point (and its
- * segment length and progress threshold) down one; a planar path then
- * recomputes the segment that now ends at idx. */
 void StrokePath_RemovePoint(Ov007StrokePath *path, int idx) {
     int *lengths;
     int *xs;
@@ -22,12 +17,6 @@ void StrokePath_RemovePoint(Ov007StrokePath *path, int idx) {
     if (idx == path->pointCount)
         return;
 
-    /* The cast is load-bearing: it gives i its own register apart from idx,
-     * which the plain copy `i = idx;` and a for loop do not (two words each).
-     * It does NOT need the trip through long long the shard used -- (int) on
-     * its own, on an int, reproduces the cartridge.
- * Kept (#821 r81): `int i = idx;` at the declaration and
- * `for (i = idx; ...)` both stay 0x12c with different bytes. */
     i = (int)idx;
     while (i < path->pointCount) {
         switch (path->representation) {

@@ -3,30 +3,20 @@
 
 #include "types.h"
 
-/* A reconstructed layout and name, not recovered class identity. */
-
 struct Ov007Model;
 
-/* The 0x1c-byte figure Figure_Create builds around an Ov007Model:
- * Ov007Work's figure (index 0) and altFigure (index 1);
- * Figure_GetShown returns one of them. */
 typedef struct Ov007Figure Ov007Figure;
 struct Ov007Figure {
-    u8 index;       /* 0x00: 0 for Ov007Work::figure, 1 for altFigure */
-    u8 figureIndex; /* 0x01: a copy of Ov007Work's figureIndex */
-    /* 0x02: Figure_Create seeds it (index != 0);
-     * AimParticles and ParticleSprites_Update hand it to
-     * MenuEffect_GetSystem, the particle system lookup */
+    u8 index;
+    u8 figureIndex;
+
     u8 particleIndex;
     char pad_03;
-    struct Ov007Model *model; /* 0x04: Model_Create */
-    /* 0x08: bone 0's yaw, from FX_Atan2 (atan2) of its third rotation
-     * row; AimParticles refreshes it on the stepped frames */
+    struct Ov007Model *model;
+
     int yaw;
-    Vector3 prevPos; /* 0x0c: bone 0's translation on the last stepped frame */
-    /* 0x18: the per-frame hook PoseFigure calls while it is set;
-     * Title_UpdateOpening installs Title_OpeningFigureHook there, which clears
-     * it when its motion ends */
+    Vector3 prevPos;
+
     void (*update)(Ov007Figure *);
 #ifdef __cplusplus
     void AimParticles();

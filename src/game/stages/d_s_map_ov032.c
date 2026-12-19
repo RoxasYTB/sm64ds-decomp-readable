@@ -1,29 +1,15 @@
-/* Stage data of level 24, "Tibi Deka D" in the debug stage select (files
- * data/stage/tibi_deka_d/: Tiny-Huge Island, huge side). The level record dScStage_c
- * loads, its object tables (level-wide, per area, per star) and the blocks its actors
- * use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
 #include "private/BTA_File.h"
 #include "types.h"
 
-/* The level files the record names: model, collision, minimap tiles and
- * palette, named after their ROM paths. */
 enum {
     ASSET_TIBI_DEKA_D_ALL_BMD = 0x07de,
     ASSET_TIBI_DEKA_D_KCL = 0x07dc,
     ASSET_TIBI_DEKA_D_ICG_BIN = 0x07df,
     ASSET_TIBI_DEKA_D_ICL_BIN = 0x07e0,
 };
-
-/* Definition order is what makes the compiler's size sort match address order.
- */
-
-/* The fixed 0x20-byte collision-property record the water actors hand to
- * dBgW_Kc::SetFile: the 'CLPS' header (entry stride 8 at +4, live-entry count
- * at +6), two entry slots and all-ones filler to the end of the record. A
- * count-1 block carries the filler in its second slot as well. */
 
 extern const u16 sObjTdWaterTexAnimRotations[2];
 extern const u16 sTibiDekaDArea0TexAnimRotations[2];
@@ -212,18 +198,13 @@ ExitEntry sTibiDekaDExits[5] = {
 };
 
 StandardEntry sTibiDekaDEntrances[8] = {
-    /* 0: from Castle 2F, sCastle2fExits[0] */
     {0x0000, (s16)0xe37c, (s16)0xfb50, 0x1c84, 0x0000, 0x5c71, 0x0000, 0x0508},
     {0x0000, (s16)0xe570, (s16)0xfb50, 0x1c84, 0x0000, 0x5c71, 0x0000, 0x0508},
     {0x0000, (s16)0xe570, (s16)0xfb50, 0x1a90, 0x0000, 0x5c71, 0x0000, 0x0508},
     {0x0000, (s16)0xe37c, (s16)0xfb50, 0x1a90, 0x0000, 0x5c71, 0x0000, 0x0508},
-    /* 4: from Tibi Deka In, sTibiDekaInExits[0] */
     {0x0000, 0x0190, (s16)0xfe0c, 0x0384, 0x0000, 0x0000, 0x0000, 0x0028},
-    /* 5: from Tibi Deka T, sTibiDekaTExits[0] */
     {0x0000, (s16)0xe9bc, (s16)0xf830, (s16)0xe958, 0x0000, 0x0000, 0x0000, 0x06b0},
-    /* 6: from Tibi Deka T, sTibiDekaTExits[1] */
     {0x0000, (s16)0xf3e4, 0x01f4, (s16)0xf18c, 0x0000, (s16)0xe38f, 0x0000, 0x06c0},
-    /* 7: from Tibi Deka T, sTibiDekaTExits[2] */
     {0x0000, 0x1900, (s16)0xfa24, (s16)0xe9bc, 0x0000, 0x1c71, 0x0000, 0x06b8},
 };
 

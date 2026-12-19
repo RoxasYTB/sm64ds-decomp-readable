@@ -1,47 +1,3 @@
-//cpp
-/* Production translation unit for ov036/daObjRcBuranko_c, hand-curated.
- * 8 function(s).
- *
- * The Rainbow Ride swinging platform (profile RC_BURANKO, SWINGING_PLATFORM
- * 127): a mesh collider hung like a pendulum, tipped 0x2000 to one side at
- * spawn and swinging back and forth about its Z axis forever.
- *
- * WHAT THE CARTRIDGE PROVES ABOUT THE NAME AND THE SHAPE:
- * _ZTS _ZTS16daObjRcBuranko_c "16daObjRcBuranko_c"
- * _ZTI _ZTI16daObjRcBuranko_c __si_class_type_info; +8 -> _ZTI10dBgActor_c
- * so the DIRECT base is
- *                           dBgActor_c and nothing else.
- * _ZTV _ZTV16daObjRcBuranko_c the ADDRESS POINT itself: V-8 is a zero
- *                           offset-to-top, V-4 is &_ZTI, V+0 is slot 0
- * (InitResources, daObjRcBuranko_c::InitResources). The vptr store is
- *                           addend-0 against this symbol.
- *   size  0x320             daObjRcBuranko_c_classInit's own literal (800),
- *                           the same 0x320 dBgActor_c already rounds up to:
- *                           this class's one field lives in that tail padding.
- * The coined SwingingPlatform alias that used to sit on this vtable is gone;
- * the ROM's own type string is where the class name now comes from.
- *
- * Only slots 0, 3, 6, 9, 16 and 17 of the cartridge's 32-word table point
- * inside ov036; every other slot still holds dBgActor_c's arm9 word, including
- * slot 31 (Kill), so nothing else is overridden.
- *
- * FUNCTION ORDER IS DELIBERATELY THE REVERSE OF THE ROM'S -- mwccarm 2004/b56
- * emits one .text section per function in the REVERSE of source order, so the
- * highest-address ROM function is written FIRST here. Do not reorder. The
- * destructor is not written here at all; it is inline in the header and so
- * emits last, which is where the cartridge has it.
- *
- * UpdateModelMatrix is a coined name; the ROM records none.
- *
- * What stays: Matrix4x3_FromRotationXYZExt has no shared header; declared
- *   locally like every other caller.
- * What stays: gRcBurankoCollisionFile / gRcBurankoModelFile are this overlay's KCL/BMD
- *   handles; sObjRcBurankoClps is the CLPS block. This TU consumes them,
- *   overlay .bss/.data owns them.
- * What stays: g_profile_RC_BURANKO lives outside this TU (S14).
- */
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum d_a_obj_rc_buranko_AssetId { ASSET_RC_BURANKO_BMD = 0x0695, ASSET_RC_BURANKO_KCL = 0x0696 };
 
 #include "common.h"
@@ -50,27 +6,19 @@ enum d_a_obj_rc_buranko_AssetId { ASSET_RC_BURANKO_BMD = 0x0695, ASSET_RC_BURANK
 #include "dBgW.h"
 #include "math/MtxStack.h"
 
-#define OBJ_RC_BURANKO_SWING_ACCEL 4 /* mSwingVelZ change per frame, always toward angle zero */
+#define OBJ_RC_BURANKO_SWING_ACCEL 4
 struct KCL_File;
-extern ClsnFile gRcBurankoCollisionFile;  /* the collision KCL  */
-extern ModelFile gRcBurankoModelFile; /* the platform's BMD */
+extern ClsnFile gRcBurankoCollisionFile;
+extern ModelFile gRcBurankoModelFile;
 extern CLPS_Block sObjRcBurankoClps;
 
-/* -------------------------------------------------------------------------- */
-/* Reconstructed source-style name: SM64DS proves daObjRcBuranko_c through
-   RTTI, allocation size, vtable identity, and the RC_BURANKO registry profile;
-   later EAD lineage supplies classInit. Exact original spelling is not
-   preserved. Historical alias: SwingingPlatform_Spawn. */
 daObjRcBuranko_c *daObjRcBuranko_c_classInit() {
     return new daObjRcBuranko_c();
 }
 
-/* -------------------------------------------------------------------------- */
 int daObjRcBuranko_c::InitResources() {
     mModel.SetFile(dExtSimpleModel_c::LoadFile(gRcBurankoModelFile), 1, -1);
 
-    /* The pendulum starts a quarter of the way over, not hanging straight
-       down, so it is already moving on the frame the player first sees it. */
     mAngle.z = DEG(45);
     UpdateModelMatrix();
     UpdateClsnPosAndRot();
@@ -78,18 +26,12 @@ int daObjRcBuranko_c::InitResources() {
     KCL_File *kcl = dBgW_Kc::LoadFile(gRcBurankoCollisionFile);
     mMeshCollider.SetFile(kcl, mClsnMat, FX32_CONST(1.0), mAngle.y, sObjRcBurankoClps);
 
-    /* A rider is carried by the collider's whole transform, not by a position
-       and a pair of angles: the platform tilts underfoot as it swings. */
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
 
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 int daObjRcBuranko_c::Behavior() {
-    /* The whole pendulum is these four lines: a constant 4-unit acceleration
-       always pointed back at zero, integrated into the angle. There is no
-       damping term, so the swing never decays and never needs re-kicking. */
     if (mAngle.z < 0)
         mSwingVelZ += OBJ_RC_BURANKO_SWING_ACCEL;
     else
@@ -104,13 +46,11 @@ int daObjRcBuranko_c::Behavior() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 int daObjRcBuranko_c::Render() {
     mModel.Render(0);
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 int daObjRcBuranko_c::CleanupResources() {
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
@@ -120,10 +60,6 @@ int daObjRcBuranko_c::CleanupResources() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
-/* Private "put the model where the actor is" helper: rebuilds mModel.mat4x3
- * from the actor's three angles, then writes the actor position >> 3 into
- * that matrix's translation row. */
 void daObjRcBuranko_c::UpdateModelMatrix() {
     Matrix4x3_FromRotationXYZExt(&mModel.mat4x3, mAngle.x, mAngle.y, mAngle.z);
 
@@ -132,25 +68,5 @@ void daObjRcBuranko_c::UpdateModelMatrix() {
     mModel.mat4x3.t.z = mPos.z >> 3;
 }
 
-/* -------------------------------------------------------------------------- */
-/* NOT WRITTEN HERE ON PURPOSE. The destructor body is INLINE in
- * include/daObjRcBuranko_c.h and declared FIRST. Two measurements force that:
- *   - out of line, mwcc emits D0 ahead of D1 and the cartridge has D1 first,
- *     which rombuild refuses outright;
- *   - out of line it also emits the D2 base-object variant, which the ROM
- *     never carried.
- * Declaring it first is what makes this TU the vtable's home, so _ZTV and the
- * RTTI pair land here rather than in whichever other TU happens to name them.
- *
- * Both bodies are short because the chain is short: this class's vptr store,
- * then dBgActor_c's -- inlined, its destructor is defined in its class body --
- * then dBgActor_c's dExtSimpleModel_c and dBgW_KcMbg, then dActor_c. This class adds only
- * an s16, which has no destructor of its own. D0's trailing deallocation is
- * the inherited inline operator delete, which is why nothing here names a
- * heap.
- */
-
-/* Source order is construction order: model file 1685, then the collision
- * file 1686. The compiler registers each destructor beside the object. */
 ModelFile gRcBurankoModelFile(ASSET_RC_BURANKO_BMD);
 ClsnFile gRcBurankoCollisionFile(ASSET_RC_BURANKO_KCL);

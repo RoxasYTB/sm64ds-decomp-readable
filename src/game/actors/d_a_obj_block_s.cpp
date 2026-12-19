@@ -1,67 +1,3 @@
-//cpp
-/* daObjBlockS_c -- small breakable crate (BLOCK_S, ov098).
- * 37 functions, ending with classInit.
- * (registry profile BLOCK_S): it sits where it is placed, can be picked up
- * and thrown by a player, spat out or swallowed, slides and bounces on
- * the floor, sinks into quicksand, and breaks (paying out three coins once)
- * on a kick, a mega character, an explosion, a fire-labelled hit, water,
- * a wall belonging to an actor other than a BLOCK_L, or hitting a wall faster
- * than 20 units per frame (this list is not exhaustive: a ground pound,
- * a fall faster than 11 units per frame, a DOSUN / DONKAKU / DONGURU / BATAN /
- * ONIMASU touching it while idle and the first cylinder's hit bits also
- * kill it; quicksand and the off-screen respawn path send it to STATE_BROKEN
- * directly, without coins).
- *
- * _ZTS13daObjBlockS_c, _ZTI
- * (base _ZTI10dBgActor_c), _ZTV13daObjBlockS_c.
- * The tree previously called the class Crate (coined).
- *
- * Key function ~daObjBlockS_c (out-of-line): D1 daObjBlockS_c::~daObjBlockS_c, D0 daObjBlockS_c::~daObjBlockS_c,
- * D2 homeless. Under `#pragma defer_codegen off` .text is ROM-ascending.
- *
- * STATES. mState (daObjBlockS_c::State) indexes the table at
- * sBlockSStates, built by __sinit_ov098_0213c058 from fourteen
- * member-pointer words in .data into seven
- * {enter, update} pairs. Rows read from the ROM:
- *   0 IDLE       EnterIdle      UpdateIdle
- *   1 CARRIED    EnterCarried   UpdateCarried
- *   2 THROWN     EnterThrown    UpdateThrown
- *   3 SPIT_OUT   EnterSpitOut   UpdateSpitOut
- *   4 BOUNCING   EnterBouncing  UpdateBouncing
- *   5 IN_MOUTH   EnterInMouth   UpdateInMouth
- *   6 BROKEN     EnterBroken    UpdateBroken
- * The names describe what the handlers do; the ROM stores none. The unnamed
- * helpers (reset, hit handling, wall test, slide step, shadow, collider
- * transform, model matrix) are commented where they are defined.
- *
- * Leftover: no member conversion was reverted. Each of the 25 helpers
- *   matched at its original size.
- * Leftover: NotifyWallAttacked1, Slope_GetSlideAccel, Slope_GetSlideLossFactor
- *   and Slope_IsSteep stay calls into ov002.
- * Leftover: mFlags bits 0x100 / 0x400 / 0x2000 / 0x4000 / 0x80000 / 0x4000000 and
- *   dCc_c flags bits 0x2000 / 0x8000 are not named in dActor_c.h / dCc_c.h;
- *   they are written as numbers and described by what reading them does.
- * Leftover: sound banks 0x41 / 0x51, the PlayLong id 0x93 and the particle ids
- *   0xe / 0x13a / 0x13b have no names in the tree.
- * Leftover: what dBgCh_Actr_IsOnCeiling tests beyond being a sibling of IsOnWall, what
- *   NotifyWallAttacked1 computes, the result of
- *   Slope_GetSlideLossFactor (daPly_c.h names it a slide loss factor; the value
- *   is discarded here), the extra arguments of ApproachAsymptoticMinStep and
- *   IsClsnInRangeOnScreen, the 0x199 passed to dBgW_KcMbg::SetFile, and what
- *   daPly_c::Hurt's trailing arguments select.
- * Leftover: SurfaceInfo_TestFlag0x20 is declared here (and at its
- *   definition) as taking int *, so its two callers cast the floor result's
- *   dBgPi::surface to it.
- * Leftover: the state names STATE_IN_MOUTH and STATE_SPIT_OUT rest on how the
- *   handlers use mFlags bit 0x80000 and the 0x20000 / 0x40000 bits (nothing
- *   in this file sets 0x80000); mSlideSoundHandle rests on PlayLong's id
- *   0x93 being played with the sliding-dust particle, and that id has no name.
- * Leftover: EnterThrown clamps its table index to 4 although the two copied
- *   tables hold four words.
- * Leftover: the slide step compares mClsnYOffsetTarget with 0xa0, which the values
- *   stored there never equal.
- */
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum daObjBlockS_c_AssetId {
     ASSET_BROKEN_BLOCK_S_BMD = 0x0458,
     ASSET_BROKEN_BLOCK_S_KCL = 0x0459
@@ -91,25 +27,22 @@ enum daObjBlockS_c_AssetId {
 #include "nitro/fx/fx_cp.h"
 #include "math/CalcLib.h"
 
-/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define OBJ_BLOCK_S_HANDLE_HITS_BREAK_TIMER_FRAMES 60
 #define OBJ_BLOCK_S_HANDLE_WALL_HIT_WALL_COOLDOWN_FRAMES 3
 
-/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
 #define OBJ_BLOCK_S_CLSN_SCALE 0x199
-#define OBJ_BLOCK_S_SLIDE_DECEL 0x555 /* ApproachLinear step of mHorzSpeed toward 0 per frame, fx32 (about 0.33) */
-#define OBJ_BLOCK_S_NUM_BOUNCES 3 /* mBounceCount at the start of a bouncing drop; also scales the first throw speeds */
-#define OBJ_BLOCK_S_NUM_COINS 3 /* coins it pays out (SpawnCoins, GivePlayerCoins, egg count) */
-#define OBJ_BLOCK_S_THROW_TABLE_LAST 4 /* the player's param1 is clamped to this before it indexes the throw-speed tables */
-#define OBJ_BLOCK_S_BREAK_PTCL 0xe /* effect spawned when it breaks */
-#define OBJ_BLOCK_S_LEVEL_ANGLE 0x10 /* angle units: both mAngle.x and mAngle.z must be below this (nearly level) for the landing sound */
-#define OBJ_BLOCK_S_ROLL_TURN_DIV 4 /* UpdateAngle divisor of the tilt toward the floor */
-#define OBJ_BLOCK_S_CARRY_FRAME 0xe /* carry animation frame below which, after the player lost the grabbed object, carry row 1 is used */
-#define OBJ_BLOCK_S_CARRY_WARIO_ROWS 2 /* rows added to sWbmCarryOffsets' index when Wario carries it */
-#define OBJ_BLOCK_S_CARRY_INDEX_MASK 0xff /* the index is kept to a byte */
-#define OBJ_BLOCK_S_CARRY_MIN_STEP 4 /* ApproachAsymptoticMinStep last argument of the carry offset */
+#define OBJ_BLOCK_S_SLIDE_DECEL 0x555
+#define OBJ_BLOCK_S_NUM_BOUNCES 3
+#define OBJ_BLOCK_S_NUM_COINS 3
+#define OBJ_BLOCK_S_THROW_TABLE_LAST 4
+#define OBJ_BLOCK_S_BREAK_PTCL 0xe
+#define OBJ_BLOCK_S_LEVEL_ANGLE 0x10
+#define OBJ_BLOCK_S_ROLL_TURN_DIV 4
+#define OBJ_BLOCK_S_CARRY_FRAME 0xe
+#define OBJ_BLOCK_S_CARRY_WARIO_ROWS 2
+#define OBJ_BLOCK_S_CARRY_INDEX_MASK 0xff
+#define OBJ_BLOCK_S_CARRY_MIN_STEP 4
 
-/* Actor profile IDs this file compares against (symbols/actor_debug_names.tsv). */
 enum {
     ACTOR_BLOCK_L   = 15,
     ACTOR_DOSUN     = 161,
@@ -121,21 +54,15 @@ enum {
     ACTOR_ONIMASU   = 309
 };
 
-/* dActor_c::mFlags bits (include/dActor_c.h): 0x8 is the framework's "off
-   screen" bit; 0x20000 / 0x40000 are the yoshi-mouth bits that include/
-   dActor_c.h says actor code writes. */
 enum {
     ACTOR_FLAG_OFF_SCREEN     = 0x8,
     ACTOR_FLAG_YOSHI_MOUTH_A  = 0x20000,
     ACTOR_FLAG_YOSHI_MOUTH_B  = 0x40000
 };
 
-/* Bits of the first cylinder's hitFlags (dCc_c::hitFlags), read through the
-   best-effort bit table in include/dCc_c.h; only the explosion bit is
-   marked proven there. */
 enum {
     CC_HIT_MEGA_CHAR  = 0x10,
-    CC_HIT_KICKS      = 0x380,      /* kick | breakdance | slide kick */
+    CC_HIT_KICKS      = 0x380,
     CC_HIT_GRAB       = 0x1000,
     CC_HIT_EXPLOSION  = 0x4000,
     CC_HIT_FIRE       = 0x40000
@@ -151,19 +78,14 @@ int SurfaceInfo_TestFlag0x20(int *p);
 #include "BgChEvt.h"
 #include "sound_data.h"
 
-/* Collider masks: hit flags this actor reacts to / tests for (see DCC_* in dCc_c.h). */
 #define OBJ_BLOCK_S_VULN_FLAGS (DCC_MEGA_CHARACTER | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_GRAB | DCC_EXPLOSION | DCC_YOSHI_TONGUE | DCC_FIRE)
 
-/* Opacity (0..31) of the drop shadow. */
 #define OBJ_BLOCK_S_SHADOW_ALPHA 15
 
 int Slope_GetSlideLossFactor(int x);
 
 extern "C" int ApproachAsymptoticMinStep(int *dst, int a, int b, int c, int d);
 
-
-/* The state table: sBlockSStates holds one {enter, update} pair of
-   member pointers per state, indexed by mState. */
 typedef void (daObjBlockS_c::*BlockSStateFn)();
 struct BlockSStateEntry {
     BlockSStateFn enter;
@@ -174,30 +96,16 @@ extern BlockSStateEntry sBlockSStates[];
 extern ModelFile gBrokenBlockSModelFile;
 extern ClsnFile gBrokenBlockSCollisionFile;
 
-/* Throw speeds (20.12) for the four character weights: horizontal and
-   vertical, copied by value in EnterThrown. */
-/* Kept (#821 r72): copied element by element into u32[4] locals, EnterThrown
-   is 0xc8 against 0xa4; u32[4] locals initialised in place match its code but
-   put the tables in .rodata, where the ROM has them in .data. */
 struct BlockSW4 { u32 w[4]; };
 BlockSW4 sBlockSThrowHorzSpeeds = {{0x28000, 0x28000, 0x50000, 0x1e000}};
 BlockSW4 sBlockSThrowVertSpeeds = {{0x14000, 0x14000, 0x14000, 0xf000}};
 
 #pragma defer_codegen off
 
-/* Destroys dCcAcPos_c x2, dExtShadowModel_c and dBgCh_Actr in reverse declaration
- * order, then dBgActor_c's inline destructor stores its own vptr and destroys
- * its dBgW_KcMbg and dExtSimpleModel_c before chaining to dActor_c. D0 then returns the
- * object through the inline operator delete. */
 daObjBlockS_c::~daObjBlockS_c()
 {
 }
 
-/* STATE_BROKEN, update. Every frame it puts the crate back at its home (the
- * reset helper), keeps the collider disabled and refreshes the model matrix
- * and collider transform. Once the crate is off screen (mFlags 0x8) and more
- * than 2000 units (0x7d0000) from the closest player, it respawns as
- * STATE_IDLE. Returns before touching the cylinders in that case. */
 void daObjBlockS_c::UpdateBroken() {
     ResetToHome();
     unsigned b = ((mFlags & ACTOR_FLAG_OFF_SCREEN) != 0);
@@ -213,10 +121,6 @@ void daObjBlockS_c::UpdateBroken() {
         mMeshCollider.Disable();
 }
 
-/* STATE_BROKEN, enter. Disables the collider, resets the crate to its home
- * and refreshes the model matrix and collider transform. Clears mFlags bits
- * 0x20000 / 0x40000 / 0x80000 (the two yoshi-mouth bits and 0x80000, which
- * STATE_IN_MOUTH treats as "spit it out"). */
 void daObjBlockS_c::EnterBroken() {
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
@@ -226,11 +130,6 @@ void daObjBlockS_c::EnterBroken() {
     mFlags &= ~(ACTOR_FLAG_YOSHI_MOUTH_A | ACTOR_FLAG_YOSHI_MOUTH_B | ACTOR_FLAG_SPAT_OUT);
 }
 
-/* STATE_IN_MOUTH, update. mFlags 0x80000 sends the crate to STATE_SPIT_OUT;
- * with both yoshi-mouth bits (0x20000 / 0x40000) clear it goes to
- * STATE_BOUNCING. While 0x20000 is clear and mEatingPlayer is set, the crate
- * copies that player's position. Then clears the first cylinder, refreshes
- * the model matrix and keeps the collider disabled. */
 void daObjBlockS_c::UpdateInMouth() {
     unsigned int flags = mFlags;
     int t1;
@@ -272,9 +171,6 @@ void daObjBlockS_c::UpdateInMouth() {
     mMeshCollider.Disable();
 }
 
-/* STATE_IN_MOUTH, enter. Drops the sink offset and its target to 0, stops
- * the horizontal motion and clears dCc_c flags bit 0x2000 on the first
- * cylinder (the bit the thrown / spit-out enters set). */
 void daObjBlockS_c::EnterInMouth() {
     mClsnYOffsetTarget = 0;
     mClsnYOffset = 0;
@@ -282,15 +178,6 @@ void daObjBlockS_c::EnterInMouth() {
     mdCcAcPos_c1.flags &= ~DCC_EGG;
 }
 
-/* STATE_BOUNCING, update. Moves the crate (UpdatePos, then the
- * collision step) and slows its horizontal speed by 1/3 unit per frame
- * (0x555). Each frame on the ground it plays sound bank 0x51, counts
- * mBounceCount down and relaunches the crate: vertical speed 10 units
- * (0xa000) and horizontal speed 5 units (0x5000) per bounce left. Once the
- * horizontal speed and the count are both 0 it returns to STATE_IDLE. The
- * rest of the frame is the shared tail: slide step, hit handling, wall test,
- * water kill, cylinders, model matrix, and the shadow while airborne and
- * the collider transform while the collider is in range on screen. */
 void daObjBlockS_c::UpdateBouncing() {
     UpdatePos(&mdCcAcPos_c1);
     dBgCh_Actr_UpdateContinuous_Veneer(&mWithMeshClsn);
@@ -321,10 +208,6 @@ void daObjBlockS_c::UpdateBouncing() {
     }
 }
 
-/* STATE_BOUNCING, enter. Zeroes the sink offset and target, clears mFlags
- * bit 0x80000, starts mBounceCount at 3 (vertical speed 30 units, horizontal
- * speed 15 units to begin with) and forgets mEatingPlayer and
- * mHoldingPlayer. Clears dCc_c flags bit 0x2000 on the first cylinder. */
 void daObjBlockS_c::EnterBouncing() {
     mClsnYOffsetTarget = 0;
     mClsnYOffset = 0;
@@ -337,12 +220,6 @@ void daObjBlockS_c::EnterBouncing() {
     mdCcAcPos_c1.flags &= ~DCC_EGG;
 }
 
-/* STATE_SPIT_OUT, update. The same frame as STATE_THROWN's: move, run the
- * slide step, and go to STATE_IDLE as soon as that reports the crate on the
- * ground; otherwise ease the horizontal speed down by 1/3 unit per frame
- * (0x555) and run the shared tail (hit handling, wall test, water kill,
- * cylinders, model matrix, shadow while airborne). The collider is kept
- * disabled throughout. */
 void daObjBlockS_c::UpdateSpitOut() {
     UpdatePos(&mdCcAcPos_c1);
     dBgCh_Actr_UpdateContinuous_Veneer(&mWithMeshClsn);
@@ -367,13 +244,6 @@ void daObjBlockS_c::UpdateSpitOut() {
     }
 }
 
-/* STATE_SPIT_OUT, enter. Zeroes the sink offset and target, then puts the
- * crate 80 units ahead of mEatingPlayer along that player's Y angle (the x
- * offset is FX_SinIdx and the z offset FX_CosIdx of that angle, scaled by
- * 0x50000) and 80 units above it, facing the same way (mAngle.y, mPrevAngle.y). Clears mFlags bit
- * 0x80000, launches it with horizontal speed 30 units (0x1e000) and vertical
- * speed 15 units (0xf000), hands mEatingPlayer over to mPrevHolder and sets
- * dCc_c flags bit 0x2000 on the first cylinder. */
 void daObjBlockS_c::EnterSpitOut() {
     daPly_c *obj;
     short angle;
@@ -406,10 +276,6 @@ void daObjBlockS_c::EnterSpitOut() {
     mdCcAcPos_c1.flags |= DCC_EGG;
 }
 
-/* STATE_THROWN, update. The same frame as STATE_SPIT_OUT's: move, run the
- * slide step and go to STATE_IDLE as soon as that reports the crate on the
- * ground; otherwise ease the horizontal speed down by 1/3 unit per frame
- * (0x555) and run the shared tail. The collider is kept disabled. */
 void daObjBlockS_c::UpdateThrown() {
     UpdatePos(&mdCcAcPos_c1);
     dBgCh_Actr_UpdateContinuous_Veneer(&mWithMeshClsn);
@@ -434,14 +300,6 @@ void daObjBlockS_c::UpdateThrown() {
     }
 }
 
-/* STATE_THROWN, enter. Zeroes the sink offset and target and launches the
- * crate: the player in mHoldingPlayer picks an index (its param1, which
- * daMky_c compares with daPly_c::mCharacter, clamped to 4; 0 when nobody
- * holds the crate) into two four-word tables copied from
- * sBlockSThrowHorzSpeeds (horizontal speed: 40, 40, 80, 30 units) and
- * sBlockSThrowVertSpeeds (vertical speed: 20, 20, 20, 15 units); an index of 4
- * would read one word past each copy. mHoldingPlayer moves to mPrevHolder
- * and is cleared, and dCc_c flags bit 0x2000 is set on the first cylinder. */
 void daObjBlockS_c::EnterThrown() {
     BlockSW4 arr1;
     BlockSW4 arr2;
@@ -470,13 +328,6 @@ void daObjBlockS_c::EnterThrown() {
     mdCcAcPos_c1.flags |= DCC_EGG;
 }
 
-/* STATE_CARRIED, update. Runs the collision step, and kills the crate (after
- * telling the carrying player to drop it) if it is standing on water. Then
- * follows three mFlags bits whose meaning is not recovered: 0x400 set goes
- * to STATE_THROWN, else 0x2000 set goes to STATE_BOUNCING, else 0x100 clear
- * goes back to STATE_IDLE. Clears the
- * first cylinder, refreshes the model matrix and the shadow, and keeps the
- * collider disabled. */
 void daObjBlockS_c::UpdateCarried() {
     int flags;
     bool t;
@@ -517,8 +368,6 @@ void daObjBlockS_c::UpdateCarried() {
     }
 }
 
-/* STATE_CARRIED, enter. Stops the horizontal motion, clears dCc_c flags bit
- * 0x2000 on the first cylinder and zeroes the sink offset and target. */
 void daObjBlockS_c::EnterCarried() {
     mHorzSpeed = 0;
     mdCcAcPos_c1.flags &= ~DCC_EGG;
@@ -526,13 +375,6 @@ void daObjBlockS_c::EnterCarried() {
     mClsnYOffset = 0;
 }
 
-/* STATE_IDLE, update. While off screen (mFlags 0x8) with both speeds at 0
- * there is nothing to do and it returns at once. Otherwise: move, run the
- * collision and slide steps, then hit handling and the wall test. It is
- * killed on water or when IsTouchingCrusher names one of its five
- * actors. Updates both cylinders, the model matrix and
- * the shadow (while airborne), and refreshes the collider transform when
- * IsClsnInRangeOnScreen accepts the arguments (0x600000, 0). */
 void daObjBlockS_c::UpdateIdle() {
     int flag = (mFlags & ACTOR_FLAG_OFF_SCREEN) != 0;
     if (flag) {
@@ -564,30 +406,22 @@ void daObjBlockS_c::UpdateIdle() {
     UpdateMeshCollider();
 }
 
-/* STATE_IDLE, enter. Forgets mHoldingPlayer and mEatingPlayer. */
 void daObjBlockS_c::EnterIdle() {
     mHoldingPlayer = 0;
     mEatingPlayer = 0;
 }
 
-/* Enters state `i`: stores it in mState and calls that row's enter member of
- * the table at sBlockSStates. */
 void daObjBlockS_c::SetState(int state) {
     mState = state;
     int j = mState;
     (this->*sBlockSStates[j].enter)();
 }
 
-/* Runs the update member of the current state's row (called once a frame
- * from the end of Behavior). */
 void daObjBlockS_c::CallStateUpdate() {
     int j = mState;
     (this->*sBlockSStates[j].update)();
 }
 
-/* Returns 1 when the crate is on the ground and the floor's CLPS entry has
- * the water bit set (include/CLPS.h, `w0 & 0x20`); the callers kill the
- * crate on it. */
 int daObjBlockS_c::IsOnWaterFloor() {
     if (mWithMeshClsn.IsOnGround()) {
         if (SurfaceInfo_TestFlag0x20((int *)&mWithMeshClsn.GetFloorResult()->surface))
@@ -600,10 +434,6 @@ static inline int IsActorID(dActor_c *actor, int id) {
     return actor->actorID == id;
 }
 
-/* Returns 1 when dBgCh_Actr_IsOnCeiling (a hit test on the crate's dBgCh_Actr, a
- * sibling of IsOnWall) holds and the actor owning the collision it reports is
- * a DOSUN, DONKAKU, DONGURU, BATAN or ONIMASU; STATE_IDLE kills the crate
- * on it. Which surface dBgCh_Actr_IsOnCeiling tests is not recovered here. */
 int daObjBlockS_c::IsTouchingCrusher()
 {
     dBgPi *r;
@@ -621,16 +451,6 @@ int daObjBlockS_c::IsTouchingCrusher()
     return 1;
 }
 
-/* Puts the crate back in its starting condition: zeroes the sink offset,
- * target, particle handles and mBreakTimer, restores the home position and
- * angles, zeroes horizontal / vertical speed and the two velocity words
- * around mSpeed.y, then initialises both cylinders at the crate's
- * own position:
- *   cylinder 1, radius 60 (0x3c000), height 110 (0x6e000), flags 0x200002,
- *     vulnFlags 0x4d390 -- the bits dCc_c.h labels mega / kick / breakdance /
- *     slide kick / grab / explosion / yoshi tongue / fire, which is what
- *     HandleHits reacts to;
- *   cylinder 2, radius 60, height 30 (0x1e000), flags 0x800004, no vulnFlags. */
 void daObjBlockS_c::ResetToHome() {
     struct Vector3 zero, a1, a2;
 
@@ -665,8 +485,6 @@ void daObjBlockS_c::ResetToHome() {
     mdCcAcPos_c2.Init(this, a2, FX32_CONST(60), FX32_CONST(30), DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
 }
 
-/* Pays out three coins at the crate's position (spread argument 15 units, 0xf000;
- * angle 0), the first time only: mCoinsPaid guards it. */
 void daObjBlockS_c::SpawnBreakCoins() {
     Vector3 v;
     if (mCoinsPaid == 1) return;
@@ -689,22 +507,6 @@ static inline int IsInYoshiMouth(dActor_c *actor) {
     return (actor->mFlags & ACTOR_FLAG_YOSHI_MOUTH_B) != 0;
 }
 
-/* Reacts to what touched the crate, from the first cylinder's hit state.
- * Does nothing while mBreakTimer runs. A set mFlags 0x20000 or 0x40000 (the
- * yoshi-mouth bits) enters STATE_IN_MOUTH. Otherwise, if the cylinder has an
- * otherOwner (the ID of the actor that hit it):
- *   hit bit 0x40000 (labelled fire in dCc_c.h)  starts mBreakTimer at 60 and
- *                                              clears dCc_c flags bit 0x8000;
- *   hit bit 0x4000 (explosion)                  kills the crate;
- * and, if that other actor is the PLAYER profile:
- *   hit bits 0x380 (kick / breakdance / slide kick) or 0x10 (mega
- *                                              character)  kill the crate;
- *   hit bit 0x1000 (grab)                       daPly_c::TryGrab, and on
- *                                              success mHoldingPlayer is set
- *                                              and the crate is CARRIED;
- *   otherwise, in STATE_THROWN, a hit on any player other than mPrevHolder
- *   calls daPly_c::Hurt with the crate's position, 1, 0xc000 (12 units),
- *   1, 0, 1; what those arguments select is not recovered here. */
 void daObjBlockS_c::HandleHits() {
     daPly_c *a;
     u32 fl;
@@ -767,11 +569,6 @@ void daObjBlockS_c::HandleHits() {
     }
 }
 
-/* Slot 31. Runs the one-time coin payout, then puffs a simple particle
- * (id 0xe, the same NewSimple id daObjTatefuda_c and daObjYajirusi_c use)
- * and a dust poof at the crate's own position raised 40 units
- * (0x28000), plays sound bank 0x41 at the camera-space position, and parks
- * the crate in STATE_BROKEN. */
 void daObjBlockS_c::Kill()
 {
     Vector3 vec;
@@ -793,15 +590,6 @@ void daObjBlockS_c::Kill()
     SetState(STATE_BROKEN);
 }
 
-/* Wall test. Returns early while mWallCooldown, decremented by one per call,
- * is still nonzero after the decrement (set to 3, the next two calls return
- * early). If the dBgCh_Actr reports a wall hit: a wall owned by
- * any actor other than BLOCK_L kills the crate (when the wall has no owner
- * ID, or no actor is found for it, that check is skipped). Then NotifyWallAttacked1 (nonzero) restarts
- * mWallCooldown at 3 and ends the test. Otherwise, with a wall hit, the crate
- * is killed if it is faster than 20 units per frame (0x14000), and
- * if not mPrevAngle.y is reflected off the wall's normal (ReflectAngle on the
- * normal's x and z). */
 void daObjBlockS_c::HandleWallHit() {
     if (DecIfAbove0_Byte(&mWallCooldown) != 0)
         return;
@@ -832,40 +620,6 @@ void daObjBlockS_c::HandleWallHit() {
     mPrevAngle.y = ReflectAngle(v.x, v.z, mPrevAngle.y);
 }
 
-/* Ground contact and slide step; returns 1 when it ran to the end, 0 when the
- * crate is airborne or it left early (see below).
- *
- * Reads the floor under the crate. Surface type 6..9 (the quicksand tiers,
- * include/daPly_c.h) sets mClsnYOffsetTarget to 30 / 45 / 60 / 100 units
- * (0x1e000 / 0x2d000 / 0x3c000 / 0x64000); when the 100 unit tier is reached
- * and mClsnYOffset has caught up with it the crate goes to STATE_BROKEN
- * (returns 0). mClsnYOffset then eases toward the target by 0.5 unit per
- * frame (0x800). It returns 0 early, clearing dCc_c flags bit 0x2000 on the
- * first cylinder, when mFloorNormal.y (still the value from the previous
- * call at this point) and mHorzSpeed are both 0. A vertical speed below -11
- * units per frame (-0xb000) calls Kill, and the step carries on.
- *
- * The slide: CopyNormalTo fills mFloorNormal.x/Y/Z, n is the floor's CLPS
- * floor class (CLPS::GetFloorClass; include/daPly_c.h calls it the slipperiness class),
- * hl its slide acceleration (Slope_GetSlideAccel). a1 is the current
- * velocity (mHorzSpeed along mPrevAngle.y, through the sin / cos table at
- * FX_SinCosTable_), a2 is hl in the direction atan2 of the normal's x and z
- * gives (through the same table), scaled by Vec3_HorzLen of the normal;
- * their sum becomes the new mPrevAngle.y and mHorzSpeed (capped at 100 units,
- * 0x64000). mSpeed.y is set to -((normalX * mSpeed.x + normalZ * mSpeed.z)
- * / normalY + 8 units); mSpeed.x / mSpeed.z sit either side of mSpeed.y and
- * are treated here as its x and z companions, which this file does not
- * otherwise confirm. When Slope_IsSteep(n, mFloorNormal.y) (the
- * per-class slope test, include/daPly_c.h) is nonzero, the crate is nearly
- * level (|mAngle.x| and |mAngle.z| below 0x10) and mHorzSpeed is above 5 units
- * (0x5000), sound bank 0x51 plays if mSpeed.y is above 10 units and
- * mSpeed.y is then clamped to a limit derived from the speed. Friction
- * slows mHorzSpeed by 0.5 unit per frame (0x800); while it has not reached
- * 0 and is above 10 units (0xa000) the sliding-dust particle and the slide
- * sound (mSlideSoundHandle) run (the extra compare of mClsnYOffsetTarget
- * with 0xa0 is true for every value this file stores there). Finally mAngle.x / mAngle.z ease (a quarter of the
- * difference, at most 0x1000 per call) toward the angles GetPitchAlongHeading gives
- * for the floor normal, the crate's yaw and the yaw minus a quarter turn. */
 int daObjBlockS_c::UpdateFloorContact() {
     dBgPi *fr;
     int n;
@@ -917,7 +671,6 @@ int daObjBlockS_c::UpdateFloorContact() {
     hl = Slope_GetSlideAccel(n);
     Slope_GetSlideLossFactor(n);
 
-
     {
         int sPrev = (u16)mPrevAngle.y >> 4;
         s32 speed = mHorzSpeed;
@@ -952,7 +705,7 @@ int daObjBlockS_c::UpdateFloorContact() {
             q1 = mAngle.z;
             if (q1 < 0) q1 = ((-q1) << 16) >> 16;
             if (q1 < OBJ_BLOCK_S_LEVEL_ANGLE) {
-                sd = FX_Div(FX_MUL(mHorzSpeed, 8), 0xa); /* 80 percent of the speed */
+                sd = FX_Div(FX_MUL(mHorzSpeed, 8), 0xa);
                 if (sd < 0) sd = -sd;
                 if (mSpeed.y > FX32_CONST(10))
                     Sound::PlayBank3(NCS_SE_SCT_BOX_BOUND, mCamSpacePos);
@@ -962,7 +715,7 @@ int daObjBlockS_c::UpdateFloorContact() {
         }
     }
 
-    if (ApproachLinear(mHorzSpeed, 0, FX32_CONST(0.5)) == 0 && mClsnYOffsetTarget != 0xa0 && /* 0xa0 is never assigned, see the note at the top */
+    if (ApproachLinear(mHorzSpeed, 0, FX32_CONST(0.5)) == 0 && mClsnYOffsetTarget != 0xa0 &&
         mHorzSpeed > FX32_CONST(10)) {
         Particle::RunningSlidingDustAt(mPos.x, mPos.y, mPos.z);
         mSlideSoundHandle = Sound::PlayLong(mSlideSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_BOXSLIDE_S, mCamSpacePos, 0);
@@ -977,16 +730,6 @@ int daObjBlockS_c::UpdateFloorContact() {
     return 1;
 }
 
-/* Drop shadow. Probes for ground 10 units below the crate (0xa000) with
- * dBgCh_Gnd and stores the ground height in mGroundY (the probe's own Y if
- * nothing is found). The height above it, h = mPos.y - mGroundY, is floored
- * at 1 unit (0x1000); the shadow's scale is 100 units minus h * 0x180 / 0x1000
- * (so 3/32 of h), floored at 10 units (0xa000). Builds mShadowMtx from
- * mAngle.y, puts its translation row at the crate's position (y lowered by
- * 20 units, 0x14000; all three >> 3) and calls dActor_c::DropShadowScaleXYZ with it,
- * mShadowModel, that scale twice and h + 40 units (0x28000) in between,
- * and 0xf last (the opacity argument in include/dActor_c.h; the ScaleXYZ in
- * the method name suggests the three before it are per-axis scales). */
 void daObjBlockS_c::UpdateDropShadow() {
     struct Vector3 v;
     int r5;
@@ -1013,10 +756,6 @@ void daObjBlockS_c::UpdateDropShadow() {
     DropShadowScaleXYZ(mShadowModel, mShadowMtx, r4, r5 + FX32_CONST(40), r4, OBJ_BLOCK_S_SHADOW_ALPHA);
 }
 
-/* Collider transform. Copies the model matrix (mModel's mat4x3, at 0xf0)
- * into mClsnMat, overwrites its translation row with the crate's position
- * lowered by mClsnYOffset, and hands it and mAngle.y to dBgW_KcMbg::Transform
- * on mMeshCollider. */
 void daObjBlockS_c::UpdateMeshCollider() {
     Vector3 pos = mPos;
     pos.y -= mClsnYOffset;
@@ -1027,20 +766,6 @@ void daObjBlockS_c::UpdateMeshCollider() {
     mMeshCollider.Transform(mClsnMat, mAngle.y);
 }
 
-/* dExtSimpleModel_c matrix. When mHoldingPlayer is set, mFlags bit 0x4000 is set and the
- * player's mCarryMatrix is nonzero, the
- * crate follows the player's hand: it picks a row r5 of the carry-offset
- * table (sWbmCarryOffsets, one Vector3 per row) -- 0 normally, 1 if the
- * player is front-sliding, or if it has lost its grabbed
- * object and the player's current body model (daPly_c::GetBodyModel) is
- * before whole frame 14 of its animation, plus 2 if the player's param1 is 2 -- eases
- * mCarryOffset toward that row, takes the matrix UpdateCarry returns as the
- * model matrix, and sets mFlags bit 0x4000000. The rows, in units, are
- * (40, 0, 45), (40, 0, 70), (48, 16, 0) and (48, 0, 60).
- * Otherwise it builds the model matrix from the crate's own angles with the
- * translation row at its position lowered by mClsnYOffset (>> 3), zeroes
- * mCarryOffset, and clears mFlags bit 0x4000000 while the crate is on the
- * ground. */
 void daObjBlockS_c::UpdateModelMatrix() {
     daPly_c *obj = mHoldingPlayer;
     int b;
@@ -1086,8 +811,6 @@ void daObjBlockS_c::UpdateModelMatrix() {
     }
 }
 
-/* Disables the collider, then releases the model and collision files of
- * sBlockSResources when the actor is BLOCK_S. Always returns 1. */
 int daObjBlockS_c::CleanupResources()
 {
     ResourceDescriptor *res;
@@ -1103,8 +826,6 @@ int daObjBlockS_c::CleanupResources()
     return 1;
 }
 
-/* Draws the model through dExtSimpleModel_c::Render unless the crate is in
- * STATE_BROKEN or mFlags 0x40000 (a yoshi-mouth bit) is set. Always returns 1. */
 int daObjBlockS_c::Render()
 {
     if (mState == STATE_BROKEN)
@@ -1117,21 +838,6 @@ int daObjBlockS_c::Render()
     return 1;
 }
 
-/* Per-frame update; always returns 1.
- *  - While mFlags bit 0x4000000 is set, gNextActorUpdateMask has bit 0x4000000
- *    (an unrecovered global) and a player is holding the crate, that player
- *    drops it.
- *  - Off screen (mFlags 0x8), not horizontally at home and more than 2000 units
- *    (0x7d0000) from the closest player: STATE_BROKEN, which respawns it at
- *    home, and the frame ends.
- *  - While mBreakTimer is nonzero (a fire-labelled hit sets it to 60), each
- *    frame it spawns the 0x13a / 0x13b particle pair (the same pair
- *    dEnemyBase_c spawns) 80 units above the crate (0x50000) and counts the
- *    timer down; when it reaches 0 it pays out the coins, poofs the crate at
- *    +40 units and enters STATE_BROKEN, like Kill without the particle
- *    and sound, and the frame ends.
- *  - Otherwise both cylinders are moved to the crate's position lowered by
- *    mClsnYOffset and the current state's update runs. */
 int daObjBlockS_c::Behavior()
 {
     struct Vector3 v;
@@ -1195,15 +901,6 @@ int daObjBlockS_c::Behavior()
     return 1;
 }
 
-/* Fails (returns 0) unless the actor is BLOCK_S. Saves the spawn position and
- * angles as the home, then builds the crate from the ResourceDescriptor at
- * sBlockSResources (model file, collision file, CLPS block): model,
- * cuboid shadow, KCL mesh collider (SetFile with mClsnMat, an fx32 0x199
- * (about 0.1), mAngle.y and the CLPS block word) and the dBgCh_Actr (Init with radius 40 and height
- * 40 units, 0x28000 each) with water detection on. Gravity is -2 units per
- * frame^2 (-0x2000) with a terminal velocity of -60 units per frame
- * (-0x3c000). Enters STATE_IDLE, clears mEatingPlayer and resets the crate
- * to its home condition. Returns 1. */
 int daObjBlockS_c::InitResources()
 {
     ResourceDescriptor *res = 0;
@@ -1231,19 +928,11 @@ int daObjBlockS_c::InitResources()
     return 1;
 }
 
-/* Slot 21 (include/dActor_c.h), recovered from vtable slot identity.
- * Ground-pounding the crate just calls its own Kill (slot 31); the
- * `dActor_c &other` parameter is unused, matching the ROM body -- it loads
- * the vtable slot and calls through it without ever touching r1. */
 void daObjBlockS_c::OnGroundPounded(dActor_c &other)
 {
     Kill();
 }
 
-/* Slot 18. Returns 0 while mBreakTimer is running and 6 otherwise.
- * Behavior counts mBreakTimer down once a frame and poofs the crate when it
- * reaches 0, so Yoshi gets 0 while that is under way. What 6 means to the
- * caller is not recovered here. */
 int daObjBlockS_c::OnYoshiTryEat()
 {
     unsigned char v = mBreakTimer;
@@ -1252,11 +941,6 @@ int daObjBlockS_c::OnYoshiTryEat()
     return YOSHI_EAT_HOLD;
 }
 
-/* Slot 19. Pays out three coins the first time only, tracked by mCoinsPaid:
- * handed over directly if the player is mid cap-collect, otherwise banked on
- * the egg. Either way the crate goes to STATE_BROKEN. The shared actor hook
- * returns void, so the method ends after the state change with no invented
- * result. */
 void daObjBlockS_c::OnTurnIntoEgg(daPly_c &player) {
     if (player.IsCollectingCap()) {
         if (mCoinsPaid != 1) {
@@ -1274,16 +958,12 @@ void daObjBlockS_c::OnTurnIntoEgg(daPly_c &player) {
     SetState(STATE_BROKEN);
 }
 
-/* Reconstructed source-style name: SM64DS proves daObjBlockS_c through RTTI,
- * allocation size, vtable identity, and the BLOCK_S registry profile;
- * later EAD lineage supplies classInit. Exact original spelling is not
- * preserved. Historical alias: Crate_Spawn. */
 daObjBlockS_c *daObjBlockS_c_classInit() {
     return new daObjBlockS_c();
 }
 
-ModelFile gBrokenBlockSModelFile(ASSET_BROKEN_BLOCK_S_BMD);    /* model */
-ClsnFile gBrokenBlockSCollisionFile(ASSET_BROKEN_BLOCK_S_KCL); /* collision */
+ModelFile gBrokenBlockSModelFile(ASSET_BROKEN_BLOCK_S_BMD);
+ClsnFile gBrokenBlockSCollisionFile(ASSET_BROKEN_BLOCK_S_KCL);
 
 ResourceDescriptor sBlockSResources = {
     &gBrokenBlockSModelFile,
@@ -1291,12 +971,6 @@ ResourceDescriptor sBlockSResources = {
     &gBlockSClps,
 };
 
-/* The fourteen state member-pointer records live in .data
- * the static initializer copies them into the
- * .bss table below, an enter/update pair per state. A file-scope
- * definition of `&daObjBlockS_c::Method` is a BSS object filled from a
- * compiler temporary, so these stay the ROM descriptors the initializer
- * already loads. */
 extern BlockSStateFn sBlockSEnterIdlePmf;
 extern BlockSStateFn sBlockSUpdateIdlePmf;
 extern BlockSStateFn sBlockSEnterCarriedPmf;
@@ -1313,11 +987,11 @@ extern BlockSStateFn sBlockSEnterBrokenPmf;
 extern BlockSStateFn sBlockSUpdateBrokenPmf;
 
 BlockSStateEntry sBlockSStates[7] = {
-    { sBlockSEnterIdlePmf, sBlockSUpdateIdlePmf },   /* STATE_IDLE */
-    { sBlockSEnterCarriedPmf, sBlockSUpdateCarriedPmf },   /* STATE_CARRIED */
-    { sBlockSEnterThrownPmf, sBlockSUpdateThrownPmf },   /* STATE_THROWN */
-    { sBlockSEnterSpitOutPmf, sBlockSUpdateSpitOutPmf },   /* STATE_SPIT_OUT */
-    { sBlockSEnterBouncingPmf, sBlockSUpdateBouncingPmf },   /* STATE_BOUNCING */
-    { sBlockSEnterInMouthPmf, sBlockSUpdateInMouthPmf },   /* STATE_IN_MOUTH */
-    { sBlockSEnterBrokenPmf, sBlockSUpdateBrokenPmf },   /* STATE_BROKEN */
+    { sBlockSEnterIdlePmf, sBlockSUpdateIdlePmf },
+    { sBlockSEnterCarriedPmf, sBlockSUpdateCarriedPmf },
+    { sBlockSEnterThrownPmf, sBlockSUpdateThrownPmf },
+    { sBlockSEnterSpitOutPmf, sBlockSUpdateSpitOutPmf },
+    { sBlockSEnterBouncingPmf, sBlockSUpdateBouncingPmf },
+    { sBlockSEnterInMouthPmf, sBlockSUpdateInMouthPmf },
+    { sBlockSEnterBrokenPmf, sBlockSUpdateBrokenPmf },
 };

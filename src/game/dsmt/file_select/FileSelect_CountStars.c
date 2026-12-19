@@ -2,8 +2,6 @@
 #include "Ov007Work.h"
 #include "Ov007Settings.h"
 
-/* Counts each save file's stars for its file button: the stars of the 15
- * courses plus the castle's own (-1 for an empty file). */
 void FileSelect_CountStars(void) {
     Ov007Settings *settings;
     int i;

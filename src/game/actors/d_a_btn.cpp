@@ -1,47 +1,3 @@
-//cpp
-/**
- * Whomp and King Whomp (profiles BATAN / BATANKING, RTTI daBtn_c). One class
- * serves both; mIsKing (actor ID 0xa5) picks the model, the animation set,
- * the hit points and most tunings.
- *
- * Behavior runs one handler per mState out of the pointer-to-member table
- * sBtnStates, which the static initializer fills at load:
- *    0 UpdateWaiting  waiting (the king's introduction talk)
- *    1 UpdateWalking  walking
- *    2 UpdateKingWalking  the king walking
- *    3 UpdateLeaningIn  leaning in
- *    4 UpdateFallingOnFace  falling on its face
- *    5 UpdateSlammingDown  slamming down
- *    6 UpdateGettingUp  lying flat, getting up
- *    7 UpdateTurningBack  turning back
- *    8 UpdateDefeated  defeated
- *    9 UpdateKingBeaten  the king beaten, waiting to go
- *   10 UpdateWobbling  wobbling from a hit in front
- *   11 UpdateKnockedOver  knocked over from behind
- * The handler names are coined; EAD's are unknown. Where the N64 Whomp has
- * the same routine (whomp.inc.c in the public n64decomp/sm64), the helper
- * takes its N64 name: PlaySfxFromPoundAnimation, OnGround, KingOnGround.
- *
- * The file tables: sBattanAnimationFiles holds the plain Whomp's five
- * animation handles and, from sBattanKingAnimationFiles on, the king's six, read
- * as [mIsKing * 5 + n] (slot 3 is the walk, slot 2 the getting-up). The
- * model handles are gBattanModelFile (plain) / gBattanKingModelFile (king), the
- * king's face texture gBattanKingTextureSequenceFile, the collision meshes sBtnCollisionFiles[2].
- *
- * Known limits:
- * - OnHitByEgg's one caller is daYegg_c::HandleWallHit, a Yoshi egg hitting
- *   the body; the call's relocation is ambiguous across ov077..ov080.
- * - Btn_GetBodyCenter is really a Vector3-by-value member of daBtn_c, but
- *   that spelling gives the named return local its own stack home (no NRVO,
- *   +0xc): it stays a free function and callers use the vecret view.
- * - StoodOnCallback is the mesh collider's contact-callback trampoline;
- *   its first parameter is the collider, not the object, so it stays free.
- *
- * FUNCTION ORDER IS THE REVERSE OF THE ROM'S -- mwccarm emits one .text
- * section per function in the reverse of source order.
- */
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum d_a_btn_AssetId {
     ASSET_BATTAN_BMD = 0x029c,
     ASSET_BATTAN_KCL = 0x029d,
@@ -81,7 +37,6 @@ enum d_a_btn_AssetId {
 #include "player_talk_ids.h"
 #include "enemy_death_ids.h"
 
-/* daBtn_c::mSubState in UpdateWaiting (the king's greeting). */
 #define INTRO_STEP_WAIT_PLAYER 0
 #define INTRO_STEP_TURN_TO_PLAYER 1
 #define INTRO_STEP_TALK 2
@@ -90,18 +45,15 @@ enum d_a_btn_AssetId {
 #define INTRO_STEP_WAIT_TALK_END 5
 #define INTRO_STEP_START_WALKING 6
 
-/* daBtn_c::mSubState while lying flat (state 6): below LIE_STEP_HURT_DONE the class's own handler runs. */
 #define LIE_STEP_IDLE 0
 #define LIE_STEP_HURT_DONE 10
 #define LIE_STEP_GET_UP 11
 
-/* daBtn_c::mSubState in UpdateDefeated (king only). */
 #define DEFEAT_STEP_START_TALK 0
 #define DEFEAT_STEP_MESSAGE 1
 #define DEFEAT_STEP_WAIT_TALK_END 2
 #define DEFEAT_STEP_SPAWN_STAR 3
 
-/* daBtn_c::mState, the index into sBtnStates. */
 #define STATE_WAITING 0
 #define STATE_WALKING 1
 #define STATE_KING_WALKING 2
@@ -115,40 +67,37 @@ enum d_a_btn_AssetId {
 #define STATE_WOBBLING 10
 #define STATE_KNOCKED_OVER 11
 
-/* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_YOSHI_EGG 9
 #define ACTOR_BATANKING 165
 #define ACTOR_PLAYER 191
 
-/* Animation files: five per kind in sBattanAnimationFiles (six for the king's own list),
-   indexed mIsKing * BATTAN_NUM_ANIMS + slot. */
 #define BATTAN_NUM_ANIMS 5
 #define BATTAN_KING_NUM_ANIMS 6
-#define BATTAN_ANIM_LEAN 0 /* the slot SetAnim plays when it leans in or is knocked over */
+#define BATTAN_ANIM_LEAN 0
 #define BATTAN_ANIM_LIE 1
 #define BATTAN_ANIM_GET_UP 2
 #define BATTAN_ANIM_WALK 3
 #define BATTAN_ANIM_RECOVER 4
 #define BATTAN_KING_HIT_POINTS 3
-#define BATTAN_KING_COINS 4 /* mCoinsLeft at spawn, king */
-#define BATTAN_SMALL_COINS 6 /* mCoinsLeft at spawn, small */
+#define BATTAN_KING_COINS 4
+#define BATTAN_SMALL_COINS 6
 #define BTN_KING_DEFEAT_COINS 5
-#define BTN_STAR_ID_MASK 0xf /* the star number is param1's low nibble */
-#define BTN_STAR_MARKER_TYPE 2 /* TrackStar's markerType */
-#define BTN_STAR_SPAWN_HOW 4   /* UntrackAndSpawnStar's howToSpawnStar */
+#define BTN_STAR_ID_MASK 0xf
+#define BTN_STAR_MARKER_TYPE 2
+#define BTN_STAR_SPAWN_HOW 4
 #define BTN_NUM_PLAYERS 4
 #define BTN_POS_SHIFT 3
-#define BTN_MSG_INTRO 0xa4 /* message the king shows when a player comes near */
-#define BTN_MSG_DEFEAT 0xa5 /* message shown at the king's defeat */
-#define BTN_INTRO_TALK_DIST 215 /* units from the king at which the intro message is placed */
+#define BTN_MSG_INTRO 0xa4
+#define BTN_MSG_DEFEAT 0xa5
+#define BTN_INTRO_TALK_DIST 215
 #define BTN_DEFEAT_TALK_DIST 270
-#define BTN_ACTOR_FLAG_TOPPLING 0x2000000 /* dActor_c::mFlags bit set from the lean-in tip-over until it walks again */
-#define BTN_WALK_HALT_FIRST_END 7 /* walk frames on which it stands still: up to 7 ... */
-#define BTN_WALK_HALT_SECOND_START 0x1e /* ... and 0x1e to 0x26 */
+#define BTN_ACTOR_FLAG_TOPPLING 0x2000000
+#define BTN_WALK_HALT_FIRST_END 7
+#define BTN_WALK_HALT_SECOND_START 0x1e
 #define BTN_WALK_HALT_SECOND_END 0x26
 #define BTN_CHASE_WARMUP_FRAMES 30
 #define BTN_LANDING_DUST_DIST 170
-#define BTN_LEAN_TIP_FRAME 15 /* lean-in frame at which it falls on its face */
+#define BTN_LEAN_TIP_FRAME 15
 #define BTN_FALL_HOP_FRAMES 8
 #define BTN_KING_TIP_LIFT_SLOPE 0x15
 #define BTN_SMALL_TIP_LIFT_SLOPE 0xa
@@ -158,11 +107,11 @@ enum d_a_btn_AssetId {
 #define BTN_MIN_LIE_FRAMES 30
 #define BTN_HURT_RECOVER_FRAMES 30
 #define BTN_GET_UP_DELAY_FRAMES 12
-#define BTN_TIP_LIFT_FRAMES 48 /* entries of sTipLiftCurve per kind */
+#define BTN_TIP_LIFT_FRAMES 48
 #define BTN_TURN_FRAMES 32
 #define BTN_TURN_WALK_FRAMES 42
 #define BTN_WOBBLE_FRAMES 90
-#define BTN_WOBBLE_STILL_FRAMES 0x50 /* at or below this many frames left the wobble tilt is zero */
+#define BTN_WOBBLE_STILL_FRAMES 0x50
 #define BTN_KING_LEAN 400
 #define BTN_SMALL_LEAN 200
 #define BTN_KING_SHADOW_TILT 425
@@ -173,14 +122,11 @@ enum d_a_btn_AssetId {
 #define BTN_MESH_TILT_DIV_SMALL 102
 #define BTN_MESH_SHIFT_SCALE 0x168
 #define BTN_DIST_NONE 0x7fffffff
-#define BTN_PUSH_DIST 5 /* units a player is pushed along the body's heading */
+#define BTN_PUSH_DIST 5
 #define BTN_KING_BODY_TILT 0x11d
 #define BTN_SMALL_BODY_TILT 0x90
 #define BTN_APPROACH_DIST 80
 
-/* local extern: include/Sound.h does not declare the layer-3 pair yet. It
-   sits outside the extern "C" block below, where the names would come out
-   unmangled. */
 namespace Sound {
 void LoadAndSetMusic_Layer3(unsigned int);
 void StopLoadedMusic_Layer3(void);
@@ -189,7 +135,6 @@ void StopLoadedMusic_Layer3(void);
 struct CLPS_Block;
 
 extern "C" {
-/* ---- this TU ---- */
 void Btn_GetBodyCenter(Vector3 *out, daBtn_c *self);
 }
 
@@ -198,7 +143,6 @@ extern "C" void Sound_SetRange0(void);
 void Sound_SetRange3(void);
 void PlayBank3SoundAtPosition(unsigned int a, const Vector3 *p);
 extern "C" {
-/* ---- arm9 / ov002 ---- */
 int AngleDiff(int, int);
 }
 
@@ -206,7 +150,6 @@ extern "C" {
 extern void hold_d_a_btn(void *mc, void *kcl, void *mtx, int fix, s16 s, void *clps);
 }
 
-/* ---- data ---- */
 extern unsigned int gNextActorUpdateMask;
 extern u8 gMsgBoxOpen;
 extern u8 gNumPlayers;
@@ -214,34 +157,29 @@ extern u8 gCurrentStarId;
 extern signed char gCurrentSublevel;
 extern dCamera_c *gCamera;
 extern daPly_c *gPlayers[];
-/* The king's collision mesh takes Whomp's Fortress's own CLPS block. The
-   relocation's target address is shared by 15 level overlays; residency
-   leaves ov015 and ov026, and only ov015 holds a CLPS block there (ov026's
-   words are mid-table), so the data settles it. */
+
 extern CLPS_Block sBtnClps;
 
 extern const int sWalkSpeedByKind[2] = {0x00003000, 0x00002000};
 extern const int sFallSpeedByKind[2] = {0x00028000, 0x00046000};
 
-/* File-scope resource handles, constructed by the static initializer. */
-ModelFile gBattanModelFile(ASSET_BATTAN_BMD);                  /* the plain Whomp's BMD */
-ModelFile gBattanKingModelFile(ASSET_BATTAN_KING_BMD);             /* the king's BMD */
-TexSeqFile gBattanKingTextureSequenceFile(ASSET_BATTAN_KING_BTP);            /* the king's face BTP */
-AnimFile gBattanAttack01AnimationFile(ASSET_BATTAN_ATTACK01_BCA); /* the plain Whomp's BCAs */
+ModelFile gBattanModelFile(ASSET_BATTAN_BMD);
+ModelFile gBattanKingModelFile(ASSET_BATTAN_KING_BMD);
+TexSeqFile gBattanKingTextureSequenceFile(ASSET_BATTAN_KING_BTP);
+AnimFile gBattanAttack01AnimationFile(ASSET_BATTAN_ATTACK01_BCA);
 AnimFile gBattanAttack02AnimationFile(ASSET_BATTAN_ATTACK02_BCA);
 AnimFile gBattanRecoverAnimationFile(ASSET_BATTAN_RECOVER_BCA);
 AnimFile gBattanWalkAnimationFile(ASSET_BATTAN_WALK_BCA);
 AnimFile gBattanWalkstartAnimationFile(ASSET_BATTAN_WALKSTART_BCA);
-AnimFile gBattanKingAttack01AnimationFile(ASSET_BATTAN_KING_ATTACK01_BCA); /* the king's BCAs */
+AnimFile gBattanKingAttack01AnimationFile(ASSET_BATTAN_KING_ATTACK01_BCA);
 AnimFile gBattanKingAttack02AnimationFile(ASSET_BATTAN_KING_ATTACK02_BCA);
 AnimFile gBattanKingRecoverAnimationFile(ASSET_BATTAN_KING_RECOVER_BCA);
 AnimFile gBattanKingWalkAnimationFile(ASSET_BATTAN_KING_WALK_BCA);
 AnimFile gBattanKingWalkstartAnimationFile(ASSET_BATTAN_KING_WALKSTART_BCA);
 AnimFile gBattanKingDamageAnimationFile(ASSET_BATTAN_KING_DAMAGE_BCA);
-ClsnFile gBattanCollisionFile(ASSET_BATTAN_KCL);          /* the plain Whomp's KCL */
-ClsnFile gBattanKingCollisionFile(ASSET_BATTAN_KING_KCL); /* the king's KCL */
+ClsnFile gBattanCollisionFile(ASSET_BATTAN_KCL);
+ClsnFile gBattanKingCollisionFile(ASSET_BATTAN_KING_KCL);
 
-/* Plain Whomp animation handles, then the king's six. */
 extern AnimFile *const sBattanAnimationFiles[5] = {
     &gBattanAttack01AnimationFile, &gBattanAttack02AnimationFile,  &gBattanRecoverAnimationFile,
     &gBattanWalkAnimationFile,     &gBattanWalkstartAnimationFile,
@@ -252,7 +190,6 @@ extern AnimFile *const sBattanKingAnimationFiles[6] = {
     &gBattanKingWalkstartAnimationFile, &gBattanKingDamageAnimationFile,
 };
 
-/* CLPS for the moving mesh, then the two collision handles. */
 CLPS_Block sBattanClpsBlock = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
@@ -279,7 +216,6 @@ int sTipLiftCurve[96] = {
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
 };
 
-/* Twelve state handlers. The initializer copies each member pointer into this table. */
 daBtn_c::StateFunc sBtnStates[12] = {
     &daBtn_c::UpdateWaiting,    &daBtn_c::UpdateWalking,       &daBtn_c::UpdateKingWalking,
     &daBtn_c::UpdateLeaningIn,  &daBtn_c::UpdateFallingOnFace, &daBtn_c::UpdateSlammingDown,
@@ -287,9 +223,6 @@ daBtn_c::StateFunc sBtnStates[12] = {
     &daBtn_c::UpdateKingBeaten, &daBtn_c::UpdateWobbling,      &daBtn_c::UpdateKnockedOver,
 };
 
-/* OnAimedAtWithEggReturnVec's view of Btn_GetBodyCenter: the (out, this)
-   pair of the definition is exactly the hidden-return-pointer shape of a
-   Vector3-by-value call, so this view lets the virtual forward to it. */
 namespace vecret {
 extern "C" Vector3 Btn_GetBodyCenter(void *thiz);
 }
@@ -306,10 +239,6 @@ static inline int IsActorID(dActor_c *actor, int id) {
     return actor->actorID == id;
 }
 
-/* Load the class's model, animations (and the king's face texture), set up
-   the shadow, the collision mesh and the wall probe, record the spawn pose,
-   and start waiting (state 0) on the walk animation. The king claims its
-   star marker, and does not come back once that star is collected. */
 int daBtn_c::InitResources() {
     int animIdx;
     u8 idx;
@@ -451,16 +380,9 @@ int daBtn_c::InitResources() {
     return 1;
 }
 
-/* Per frame: the king claims the camera's target while a player is within
-   0x1770000 (except once beaten), then survey the players, move, keep off
-   ledges, collide with the walls, run the state handler, pose the model and
-   shadow, and pose the collision mesh whenever it is live. */
 int daBtn_c::Behavior() {
     if (mIsKing != 0 && mState != STATE_KING_BEATEN) {
         if (DistToCPlayer() < FX32_CONST(6000)) {
-            /* gCamera is the camera (symbols/verified.tsv: CAMERA).
-               While the player is within 0x1770000 the king asks the camera
-               to frame him each frame, as daBombking_c::Behavior does. */
             gCamera->mFramedActor = this;
         }
     }
@@ -470,7 +392,6 @@ int daBtn_c::Behavior() {
 
     if (mHorzSpeed != 0) {
         if (IsGoingOffCliff(mWithMeshClsn, FX32_CONST(60), DEG(56.997), false, false, FX32_CONST(50))) {
-            /* The step would leave the ledge: rewind to last frame's position. */
             mPos.x = mSafePos.x;
             mPos.y = mSafePos.y;
             mPos.z = mSafePos.z;
@@ -493,8 +414,6 @@ int daBtn_c::Behavior() {
         (this->**step)();
 
         {
-            /* mStateTimer counts frames spent in the current state: it is
-               incremented here and reset the moment the handler changed mState. */
             mStateTimer++;
             if (idx != mState) {
                 mStateTimer = 0;
@@ -540,11 +459,6 @@ int daBtn_c::CleanupResources() {
     return 1;
 }
 
-/* State 0, waiting. A plain Whomp wakes (state 1) when a player comes
-   within 0x3e8000. The king instead holds its introduction: once the
-   nearest player stands close (0x190000) and not far below it, start a
-   talk, turn to face them, show message 0xa4, swap the music while the
-   message box is up, and after the talk ends start walking (state 2). */
 void daBtn_c::UpdateWaiting() {
     Vector3 pos;
 
@@ -633,14 +547,9 @@ void daBtn_c::UpdateWaiting() {
     }
 }
 
-/* State 1, the plain Whomp's walk: advance on the walk cycle (standing
-   still for its first frames), play the footsteps, and head back (state 7)
-   once 0x2bc000 from the spawn point -- 0xc8000 in level 0x27. A player
-   dead ahead within 0xc8000 starts the lean (state 3); within 0x5dc000 the
-   pace picks up. */
 void daBtn_c::UpdateWalking() {
     unsigned int frame;
-    int king; /* an int copy of idx: indexing sWalkSpeedByKind by the u8 changes the code */
+    int king;
     u8 idx;
     unsigned int q;
     AnimFile *walk;
@@ -656,7 +565,7 @@ void daBtn_c::UpdateWalking() {
     frame = (unsigned short)(q >> 12);
 
     if (cur != want) {
-        if (frame < 3) { /* stands still for the first three frames of the animation it is playing */
+        if (frame < 3) {
             mHorzSpeed = 0;
         } else {
             king = idx;
@@ -709,11 +618,6 @@ void daBtn_c::UpdateWalking() {
     mAnmModel.Advance();
 }
 
-/* State 2, the king's walk: turn toward the nearest player and shove them
-   aside (PushNearestPlayer), speed up within 0x5dc000 and lean (state 3)
-   at a non-mega player dead ahead within 0x190000. If the nearest player
-   ends up more than 0x37f000 below, give up: restore the music and put the
-   king back where and how it spawned, waiting (state 0). */
 void daBtn_c::UpdateKingWalking() {
     daPly_c *r;
 
@@ -790,10 +694,6 @@ void daBtn_c::UpdateKingWalking() {
     }
 }
 
-/* N64: whomp_play_sfx_from_pound_animation. The walk cycle's footfalls: on the walk animation, frames 0..7 and
-   0x1e..0x26 are a foot coming down -- stop, and once per footfall play the
-   step, shake the camera (unless flag 0x800000 of gNextActorUpdateMask is set) and
-   kick up dust beside the body, left or right by the frame. */
 void daBtn_c::PlaySfxFromPoundAnimation() {
     unsigned int frame;
     Vector3 v[2];
@@ -861,8 +761,6 @@ void daBtn_c::PlaySfxFromPoundAnimation() {
     }
 }
 
-/* State 3, the lean: stand still until the topple animation reaches frame
-   15, then start falling (state 4). */
 void daBtn_c::UpdateLeaningIn() {
     mHorzSpeed = 0;
     mAnmModel.Advance();
@@ -872,10 +770,6 @@ void daBtn_c::UpdateLeaningIn() {
     mFlags |= BTN_ACTOR_FLAG_TOPPLING;
 }
 
-/* State 4, the fall: keep the mesh collider live, hop on the first frame,
-   and from frame 8 tip forward with a growing mPitchSpeed until the body is
-   flat (mAngle.x 0x4000), which lands it in state 5. The mesh is raised with
-   the tilt so the face stays on the ground. */
 void daBtn_c::UpdateFallingOnFace() {
     mMovingMeshCollider.ClearShallowOnly();
     mMovingMeshCollider.SetDepthByDir();
@@ -907,10 +801,6 @@ void daBtn_c::UpdateFallingOnFace() {
     }
 }
 
-/* State 5, the slam: once the face hits the ground, stop falling, freeze
-   the mesh collider, shake the camera, start the lying-down animation and
-   move to state 6; from then on the collider's contact callback is the
-   veneer above. The king lands with a heavier dust burst. */
 void daBtn_c::UpdateSlammingDown() {
     Vector3 v;
     Vector3 a;
@@ -940,10 +830,6 @@ void daBtn_c::UpdateSlammingDown() {
     }
 }
 
-/* The mesh collider's contact callback while the body lies flat: drops the
-   collider argument and forwards (actor, other). long_calls emits the pooled
-   `ldr ip,[pc,#8]; bx ip` absolute tail-call; bracketed closed immediately
-   because it is positional. */
 #pragma long_calls on
 void daBtn_c::StoodOnCallback(dBgW *collider, dActor_c *owner, dActor_c *other) {
     static_cast<daBtn_c *>(owner)->OnStoodOn(other);
@@ -954,15 +840,7 @@ static inline int IsPlayerActor(dActor_c *actor) {
     return actor->actorID == ACTOR_PLAYER;
 }
 
-/* Contact from the lying body's back. Only players count. A contact that
-   daPly_c::IsGroundPounding accepts is a hit: it arms mPounded and remembers the
-   player (the king ignores it while a resumed state 0 is pending). Any
-   other touch pays out one coin per contact while mCoinsLeft lasts -- for
-   the king only when the player stands at least 0x2bc000 above it in
-   states 1 and 2. */
 void daBtn_c::OnStoodOn(dActor_c *other) {
-    /* v1/v2 take the player's position; w1/w2 are the copies handed to
-       SpawnCoins. All four are stored, as in the ROM. */
     Vector3 v1, v2;
     Vector3 w1, w2;
     if (!IsPlayerActor(other))
@@ -1006,11 +884,6 @@ void daBtn_c::OnStoodOn(dActor_c *other) {
     }
 }
 
-/* N64: king_whomp_on_ground. The king's lying-down phase of state 6. A ground-pound on its back
-   (mPounded) costs a hit point, with a sound and a burst at the player's
-   feet: the last one defeats it (state 8), any other swaps the face texture
-   and moves on to the hurt shake -- ten frames of bobbing -- before phase
-   10 gets it up. */
 void daBtn_c::KingOnGround() {
     mAnmModel.Advance();
     mCoinGiven = 0;
@@ -1052,12 +925,7 @@ void daBtn_c::KingOnGround() {
     }
 }
 
-/* N64: whomp_on_ground. The plain Whomp's lying-down phase of state 6: a ground-pound on its
-   back (mPounded) pays out five coins and defeats it (state 8); a plain
-   touch only advances the phase, and letting go resets it. */
 void daBtn_c::OnGround() {
-    /* v1 is a second copy of the coin point that the ROM also stores;
-       dropping it shrinks the function 0xe8 -> 0xd8. */
     Vector3 v1;
     Vector3 w1;
     mAnmModel.Advance();
@@ -1091,13 +959,6 @@ void daBtn_c::OnGround() {
     }
 }
 
-/* State 6, lying flat. Phases below 10 belong to the class's own handler
-   (the king's hit counting, the plain Whomp's coin/defeat check); after
-   100 frames (120 for the king), or 30 once mPlayerSquashed is set, the body
-   starts to get up (phase 11). Phase 10, after the king's hurt shake,
-   waits 30 frames and gets up too. Phase 11 pitches back up to level, then
-   either resumes the state a hit interrupted or walks again (state 1, or 2
-   for the king); the mesh lift follows a per-frame table meanwhile. */
 void daBtn_c::UpdateGettingUp() {
     u8 st = mSubState;
 
@@ -1187,9 +1048,6 @@ void daBtn_c::UpdateGettingUp() {
     }
 }
 
-/* State 7, turn back: spin in place 0x400 a frame for 32 frames, then walk
-   off at the class's pace and hand over to state 1 after 42. A hit that
-   interrupted this state resumes it where it left off. */
 void daBtn_c::UpdateTurningBack() {
     if ((unsigned int)(mResumeState - STATE_WOBBLING) <= 1) {
         mSubState = mSavedSubState;
@@ -1216,10 +1074,6 @@ void daBtn_c::UpdateTurningBack() {
     mAnmModel.Advance();
 }
 
-/* State 8, defeat. The plain Whomp just bursts into dust and is gone. The
-   king first talks: start a conversation with the player that beat it,
-   show message 0xa5 beside the nearest player, wait for it to close, then
-   burst, spawn its star (star mStarID, from 0x64000 above it) and go. */
 void daBtn_c::UpdateDefeated() {
     Vector3 pos;
     Vector3 starPos;
@@ -1285,12 +1139,8 @@ void daBtn_c::UpdateDefeated() {
     }
 }
 
-/* State 9: the king has been beaten and is waiting to be destroyed. */
 void daBtn_c::UpdateKingBeaten() {}
 
-/* State 10, the hit wobble: rock about the pitch axis for 10 of the 90
-   frames the hit armed, then sit level, then put back the state the hit
-   interrupted. */
 void daBtn_c::UpdateWobbling() {
     if (mWobbleTimer-- != 0) {
         u32 t = mWobbleTimer;
@@ -1311,9 +1161,6 @@ void daBtn_c::UpdateWobbling() {
     mResumePending = 0;
 }
 
-/* State 11, knocked over from behind: finish the hop, then tip forward like
-   state 4 with variant-specific pitch acceleration until flat, landing in
-   state 5. While the hop plays the body rises. */
 void daBtn_c::UpdateKnockedOver() {
     mAnmModel.Advance();
     if (mAnmModel.Finished()) {
@@ -1342,10 +1189,6 @@ void daBtn_c::UpdateKnockedOver() {
     mPos.y += (mIsKing + 1) << 15;
 }
 
-/* Keep the mesh collider enabled only near a player: always for a hidden
-   body it is off, for the king outside state 0 it is on, otherwise it is on
-   while the closest player is within `range` (default: eight clip radii
-   from the clip centre). Returns 1 when the collider was left off. */
 int daBtn_c::IsClsnOutOfRange(int range) {
     Vector3 v;
     daPly_c *player;
@@ -1387,10 +1230,6 @@ int daBtn_c::IsClsnOutOfRange(int range) {
     return 0;
 }
 
-/* Pose the model from the actor (raised by mTipLift), read the first
-   bone's rotation back into mBodyPitch/Yaw/Roll, and drop the shadow: its
-   matrix sits under the body's centre, pushed out along the tilt, turned
-   to the body's heading. */
 void daBtn_c::UpdateModelAndShadow() {
     Vector3 pos;
     Vector3 asr;
@@ -1444,10 +1283,6 @@ void daBtn_c::UpdateModelAndShadow() {
     return;
 }
 
-/* Pose the collision mesh: the model's matrix turned by the body's bone
-   rotation (yaw always; pitch and half the roll except while walking,
-   states 1 and 7), squashed vertically as the body tilts, and placed at the
-   actor, raised by mTipLift and lowered again by the squash. */
 void daBtn_c::UpdateClsnMatrix() {
     s16 a = (mAngle.x + mBodyPitch);
     int s;
@@ -1485,8 +1320,6 @@ void daBtn_c::UpdateClsnMatrix() {
     mMovingMeshCollider.Transform(mMeshMatrix, mBodyYaw);
 }
 
-/* Survey the watched players: the nearest one (index, distance, bearing into
-   mTargetAngle) and the nearest one ahead, within 0x2000 of the heading. */
 void daBtn_c::TrackNearestPlayers() {
     s16 minAngle;
     int minDist, minDist2;
@@ -1548,13 +1381,6 @@ void daBtn_c::OnHitByMegaChar(daPly_c &player) {
         mMovingMeshCollider.Disable();
 }
 
-/* The point eggs aim at and dust bursts from: the body's centre, pushed out
-   along the tilt (twice as far for the king) and raised by
-   OnAimedAtWithEgg's height. OnAimedAtWithEggReturnVec returns exactly this.
-   The real reading is a Vector3-by-value member, but spelling it that way
-   gives the named local its own stack home (no NRVO, +0xc); the (out, this)
-   free form is the byte-exact shape, and the callers that need the member
-   view reach it through vecret below. */
 extern "C" void Btn_GetBodyCenter(Vector3 *out, daBtn_c *self) {
     out->x = self->mPos.x;
     out->y = self->mPos.y;
@@ -1576,13 +1402,8 @@ extern "C" void Btn_GetBodyCenter(Vector3 *out, daBtn_c *self) {
     }
 }
 
-/* The king shoves the nearest player aside: if that player is no higher
-   than the king and stands inside the band ahead of it (within 0x3c000
-   sideways and 0xe1000 along the line to them, measured on the bearing
-   mTargetAngle), move them 5 units along the body's heading. Returns 1 when
-   it did. */
 int daBtn_c::PushNearestPlayer() {
-    int v[6]; /* v[0..2]: the player's position as a Vector3; v[3..5] unused */
+    int v[6];
     int dist, rangle, idx, hc, hs, idx2, nx, nz;
     daPly_c *player;
     s32 *p;
@@ -1646,8 +1467,6 @@ Vector3 daBtn_c::OnAimedAtWithEggReturnVec() {
     return vecret::Btn_GetBodyCenter(this);
 }
 
-/* The mesh collider also stays on while the nearest actor of ID 9 is within
-   eight clip radii of the egg-aim point. Returns 1 when it did. */
 int daBtn_c::EnableClsnNearEgg() {
     Vector3 v;
 
@@ -1670,30 +1489,15 @@ int daBtn_c::EnableClsnNearEgg() {
     return 0;
 }
 
-/* The saves below read mState through this accessor, so it is loaded again
-   after the state test, as on the cartridge. Measured: a plain read at either
-   save is 0x284 of 0x288 and at both 0x280 (r20: reordered saves, casts,
-   `this->` and the negated test chain are all 0x280; r17: the three saves
-   as an inline helper 0x280, the state test as a predicate 0x298/0x2d0). */
 inline s32 daBtn_c::GetState() const {
     return mState;
 }
 
-/* A hit from `other`, judged by where it stood a frame ago (pulled back
-   0x50 along its heading) against the body's facing. From the front (within
-   0x3c00) the body wobbles (state 10); from behind (beyond 0x4400) it drops
-   a coin at the attacker and is knocked over (state 11). Only a walking or
-   turning body reacts (states 1, 2, 7, 10), or a waiting one (0) -- for the
-   king only before its introduction starts. The interrupted state is saved
-   for resuming. The one caller is daYegg_c::HandleWallHit: `other` is the
-   Yoshi egg that hit the body. */
 void daBtn_c::OnHitByEgg(dActor_c *other) {
     Vector3 v;
     s16 sinv, cosv;
     int ang;
 
-    /* Copied through a pointer: `v = other->mPrevPos` loads the three words
-       in a different order and moves the literal pool. */
     {
         int *q = &other->mPrevPos.x;
         v.x = q[0];
@@ -1765,6 +1569,3 @@ void daBtn_c::OnHitByEgg(dActor_c *other) {
         return;
     }
 }
-
-/* NOT WRITTEN HERE ON PURPOSE. The inline destructor in the header
-   emits D1 then D0 -- the cartridge's order -- and no D2. */

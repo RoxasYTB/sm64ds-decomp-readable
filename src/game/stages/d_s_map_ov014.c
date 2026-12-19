@@ -1,22 +1,15 @@
-/* Stage data of level 6, "BombHei Map" in the debug stage select (files
- * data/stage/bombhei_map/: Bob-omb Battlefield). The level record dScStage_c loads,
- * its object tables (level-wide, per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
 #include "private/BTA_File.h"
 #include "types.h"
 
-/* The level files the record names: model, collision, minimap tiles and
- * palette, named after their ROM paths. */
 enum {
     ASSET_BOMBHEI_MAP_ALL_BMD = 0x06e5,
     ASSET_BOMBHEI_MAP_KCL = 0x06e3,
     ASSET_BOMBHEI_MAP_ICG_BIN = 0x06e6,
     ASSET_BOMBHEI_MAP_ICL_BIN = 0x06e7,
 };
-
-/* Definition order is what makes the compiler size sort match address order. */
 
 extern u16 sBombheiMapMinimapTiles[1];
 extern u32 sBombheiMapStarCamera[1];
@@ -118,7 +111,6 @@ ViewEntry sBombheiMapViews[4] = {
     {0x0007, 0x00ff, 0x0b9f, 0x016d, (s16)0xee28, {0x0000, 0x0000}, 0x0000, 0x0000}};
 
 StandardEntry sBombheiMapEntrances[4] = {
-    /* 0: from Castle 1F, sCastle1fExits[0] */
     {0x0000, (s16)0xe7af, 0x06a4, 0x18d1, 0x0000, 0x6000, 0x0000, 0x0510},
     {0x0000, (s16)0xe611, 0x0000, 0x162b, 0x0000, 0x4000, 0x0000, 0x0078},
     {0x0000, (s16)0xe6ad, 0x0000, 0x12ff, 0x0000, 0x4000, 0x0000, 0x0078},

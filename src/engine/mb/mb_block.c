@@ -1,7 +1,3 @@
-/* NitroSDK mb_block.c: the packet marshalling helpers used by the download
- * parent's block protocol. This cartridge carries only the three entry points
- * below; the child-side marshalling and piece-buffer setup of later SDK
- * revisions are absent. */
 #include "types.h"
 #include "nitro/mi/memory.h"
 #include "private/arm9_a9db8_mb_parent.h"
@@ -10,9 +6,9 @@
 
 #define MB_BYTE_MASK         0xff
 #define MB_HIGH_BYTE_MASK    0xff00
-#define MB_PIECE_HEADER_SIZE 3 /* bytes in front of the piece data in a received file-request packet */
-#define MB_REQ_HEADER_SIZE   2 /* a child file-request packet: the type byte and the piece number */
-#define MB_U16_HEADER_SIZE   3 /* a child packet carrying a u16 request: the type byte and its two bytes */
+#define MB_PIECE_HEADER_SIZE 3
+#define MB_REQ_HEADER_SIZE   2
+#define MB_U16_HEADER_SIZE   3
 
 typedef struct MBCommParentBlockHeader {
     u8 type;
@@ -25,9 +21,6 @@ u8 *MBi_SetRecvBufferFromChild(u8 *src, u8 *dst);
 u8 *MBi_MakeParentSendBuffer(MBCommParentBlockHeader *src, u8 *dst);
 int MBi_ReceiveRequestDataPiece(u8 *a0, int idx);
 
-/* File one piece of a child's entry request. The piece number is a0[2] and
- * the piece bytes start at a0[3]; the return value is whether this completes
- * the child's request. */
 int MBi_ReceiveRequestDataPiece(u8 *a0, int idx) {
     MB_CommPWork *g = pPwork;
     int piece = a0[2];
@@ -66,9 +59,6 @@ int MBi_ReceiveRequestDataPiece(u8 *a0, int idx) {
     }
 }
 
-/* Pack a parent packet header. A data packet is followed by its file id and
- * sequence number; the other valid parent packet types are only their type
- * byte. */
 u8 *MBi_MakeParentSendBuffer(MBCommParentBlockHeader *src, u8 *dst) {
     u8 *ptr = dst;
     *ptr++ = src->type;
@@ -91,10 +81,6 @@ u8 *MBi_MakeParentSendBuffer(MBCommParentBlockHeader *src, u8 *dst) {
     return ptr;
 }
 
-/* Unpack a child packet header. File-request packets carry one piece of the
- * child's entry request; continue packets also carry reserved data. Unlike
- * later SDK revisions, this version leaves filing the request piece to
- * MBi_ReceiveRequestDataPiece's caller. */
 u8 *MBi_SetRecvBufferFromChild(u8 *src, u8 *dst) {
     MBCommChildBlockHeader *hd = (MBCommChildBlockHeader *)dst;
     u8 *ptr;

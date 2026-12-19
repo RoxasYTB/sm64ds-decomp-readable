@@ -1,19 +1,3 @@
-//cpp
-/* ov002/daChScene_c -- EXIT (349), a scene-transition trigger volume.
- *
- * ov002 is mixed. RTTI reads `11daChScene_c`; the debug
- * table names EXIT. Historical coined alias: Exit. Ugly RTTI name is final.
- *
- * mwccarm emits ordinary function sections in reverse source order. Keep the
- * ROM-high factory first. The inline destructor in daChScene_c emits the
- * retail D1/D0 pair first and emits no D2 body. Leaf: its _ZTI is pointed at by exactly one word,
- * this class's own vtable slot.
- *
- * LoadLevel, StartExitFaderWipe and IsStarCollectedInLevel are arm9 C
- * helpers with no shared header yet, so they keep a local extern "C" block. The data_ globals are arm9 data this TU does
- * not own.
- */
-
 #include "common.h"
 #include "daChScene_c.h"
 #include "dScene_c.h"
@@ -27,12 +11,9 @@
 #include "sound_data.h"
 #include "Sublevel.h"
 
-/* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_DOKAN 298
 
 extern "C" {
-/* local extern: these three have no shared header yet. LoadLevel takes the
-   definition's wide spelling; the caller narrows the packed bytes itself. */
 void StartExitFaderWipe(int);
 }
 void LoadLevel(int levelID, u32 entranceID, int starID, u32 arg3, s8 returnState);
@@ -47,31 +28,21 @@ extern unsigned char gCurrentStarId;
 extern dCamera_c *gCamera;
 extern dFdColor_c gSceneColorFader;
 
-/* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
-/* Reconstructed source-style name: SM64DS proves daChScene_c through RTTI,
- * allocation size, vtable identity, and the CH_SCENE registry profile;
- * later EAD lineage supplies classInit. Exact original spelling is not
- * preserved. Historical alias: daChScene_c_Spawn.
- *
- * Every instruction the cartridge has here falls out of the one `new`. */
 daChScene_c *daChScene_c_classInit() {
     return new daChScene_c();
 }
 
 extern "C" SpawnInfo<daChScene_c> g_profile_CH_SCENE = {
     daChScene_c_classInit,
-    0x015d, /* behavior priority */
-    0x015d, /* render priority */
-    0,      /* actorFlags */
+    0x015d,
+    0x015d,
+    0,
     0,
     0,
     0,
     0,
 };
 
-/* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 s32 daChScene_c::InitResources() {
     if (gCurrentSublevel == SUBLEVEL_KAIZOKU_IRIE && gCurrentStarId != 1) {
         if (IsStarCollectedInLevel(SUBLEVEL_KAIZOKU_IRIE, 1) != 0)
@@ -91,8 +62,8 @@ s32 daChScene_c::InitResources() {
         mScale.x = FX32_CONST(16000);
         mScale.y = FX32_CONST(16000);
     } else {
-        mScale.x = (((param1 & 15) + 1) * FX32_CONST(100)) >> 1; /* param1 low nibble: width in steps of 100 units */
-        mScale.y = (((param1 >> 4) & 15) + 1) * FX32_CONST(100); /* param1 second nibble: height in steps of 100 units */
+        mScale.x = (((param1 & 15) + 1) * FX32_CONST(100)) >> 1;
+        mScale.y = (((param1 >> 4) & 15) + 1) * FX32_CONST(100);
     }
 
     if (mAngle.x == 0) {
@@ -110,8 +81,6 @@ s32 daChScene_c::InitResources() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 s32 daChScene_c::Behavior() {
     Vector3 out1;
     Vector3 out2;
@@ -147,21 +116,21 @@ s32 daChScene_c::Behavior() {
                                 dCamera_c *cam;
                                 mAngle.z = 0;
                                 if (out2.y > FX32_CONST(256)) {
-                                    mAngle.z = 2; /* exit band, read by LoadDestinationLevel */
+                                    mAngle.z = 2;
                                 } else if (out2.y > FX32_CONST(96)) {
                                     mAngle.z = 1;
                                 }
                                 cam = gCamera;
                                 if (player->IsInNoControlKind(PLAYER_NOCTRL_ENTER_DOOR)) {
                                     LoadDestinationLevel();
-                                    StartExitFaderWipe(6); /* StartExitFaderWipe's wipe kind: 6 for an entered door, 5 for a warp */
+                                    StartExitFaderWipe(6);
                                     cam->SetFlag_3();
                                 } else {
                                     player->SetNoControlState(PLAYER_NOCTRL_WARP, -1, 0);
                                     if (mAngle.x != 0) {
                                         dActor_c *o;
                                         LoadDestinationLevel();
-                                        StartExitFaderWipe(5); /* wipe kind 5, see above */
+                                        StartExitFaderWipe(5);
                                         cam->SetFlag_3();
                                         o = dActor_c::FindWithActorID(ACTOR_DOKAN, 0);
                                         while (o != 0) {
@@ -199,63 +168,24 @@ s32 daChScene_c::Behavior() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 s32 daChScene_c::Render() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 void daChScene_c::OnPendingDestroy() {}
 
-/* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
 s32 daChScene_c::CleanupResources() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
-/* -------------------------------------------------------------------------- */
-/* Hand the exit band to the next level and load the destination param1
-   names: level in the top byte, entrance in the next, and LoadLevel's last
-   argument in the third (0xff passes as -1). */
 void daChScene_c::LoadDestinationLevel() {
     gLevelEntryBand = (u8)mAngle.z;
     {
         u32 v = param1;
         u32 hi = v >> 24;
-        u32 mid = (v >> 8) & 0xff; /* the byte at bits 8-15 of param1 */
-        if (mid == 0xff /* means -1 */)
+        u32 mid = (v >> 8) & 0xff;
+        if (mid == 0xff )
             mid = -1;
         LoadLevel((s8)hi, (u8)(v >> 16), -1, 0, (s8)mid);
     }
 }
-
-/* recovered: real C++ deleting destructor -- the compiler emits the whole body
- *
- * D0 destroys through this class and its bases, then returns the object to its
- * heap; the deallocation is dActor_c's inline `operator delete`, which is why
- * nothing here mentions a heap. Nobody writes that body -- declaring the
- * destructor is enough.
- *
- * Deleted here twice over. The legacy file carried a hand-written mangled-name
- * D0 free function, which next to a real out-of-line D1 in the same TU is an
- * mwcc internal compiler error (ELFgen.c:483), confirmed on
- * InvisiblePole/daCamTag_c/daChRoom_c; and the out-of-line D1 it sat beside is
- * now gone too, into the class body. With the destructor inline, mwcc emits
- * exactly D1 then D0 and no D2 -- the ROM's shape -- so both variants are
- * licensed functions of this TU and neither needs a deadstrip policy row. */
-
-/* recovered: real C++ destructor -- the compiler emits the whole body
- *
- * One vptr store and the base chain's own destruction, every bit of it a
- * consequence of `struct daChScene_c : dActor_c`. This class adds no member
- * with a destructor of its own; Matrix4x3 is a plain aggregate.
- *
- * The destructor body lives in the class declaration in
- * include/daChScene_c.h. Out of line here, mwcc emitted D2, D0, D1; the ROM
- * has D1 at daChScene_c then D0 at daChScene_c and no D2, and production
- * isolation places .text into the spanning delink in emission order, so the
- * out-of-line spelling fails linkcheck even with every byte matching. Inline
- * in the class body it emits D1, D0 and no D2. */

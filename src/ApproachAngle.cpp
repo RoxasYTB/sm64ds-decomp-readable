@@ -1,16 +1,3 @@
-//cpp
-/* Step an angle toward a target, and the linear approaches beside it.
- * Definitions run high address first so reverse emission is ROM order.
- *
- * leftovers:
- * - ApproachAngle calls __aeabi_idiv by hand and widens diff through
- *   (long long). Measured on 2004/b56: with `/` the function changes size,
- *   and with `/` plus natural short/int locals it is 31 of 56 words off,
- *   all register colouring (the ROM keeps diff in r8 and reuses c's r4 for
- *   maxStep). UpdateAngle's twin shape (`short diff`, then `diff / divisor`)
- *   matches with plain `/`, so the call there is gone.
- */
-
 extern "C" int __aeabi_idiv(int a, int b);
 
 extern "C" int ApproachAngle(short *cur, short target, int divisor, int band, int maxStep)

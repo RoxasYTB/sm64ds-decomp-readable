@@ -1,19 +1,3 @@
-//cpp
-/* The 2-vector library (arm9): the members of Vector2
-   (include/Vector2.h) the cartridge links as one translation unit.
-
-   Source order is the reverse of the ROM's: mwccarm emits one .text section
-   per function in reverse definition order, so SetSum tops this file and
-   Rotate ends it.
-
-   The TU also owns the one static it defines, gVector2Zero, and the
-   initializer mwccarm builds for it: __sinit stores both zero words and
-   registers ~Vector2() with __register_global_object. ~Vector2() is emitted
-   here, between Normalize and SetNormalized, because Normalize's local
-   Vector2 is the first user of the inline destructor. Vector2's empty
-   constructor is inline and nothing in this TU takes its address, so no
-   constructor copy is emitted here (the array-constructor callback,
-   Vector2_EmptyConstructor, belongs to the TU that follows). */
 #include "nitro/fx/fx.h"
 #include "nitro/fx/fx_trig.h"
 #include "nitro/fx/fx_cp.h"

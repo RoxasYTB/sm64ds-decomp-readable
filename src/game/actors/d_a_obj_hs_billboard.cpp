@@ -1,23 +1,3 @@
-//cpp
-/* ov031/daObjHsBillboard_c -- the slide's four decoration billboards.
- *
- * One class, four profiles (HS_MOON / HS_STAR / HS_Y_STAR / HS_B_STAR).
- * D1/D0, a file-local helper, Cleanup/Render/
- * InitResources, then the four factories.
- *
- * mwccarm emits ordinary function sections in reverse source order. Keep the
- * HS_MOON factory first. The inline destructor emits the retail D1/D0 pair
- * first and emits no leaf D2 body.
- *
- * Notes:
- * - sHsBillboardModelFiles is the four-variant SharedFilePtr table
- *   InitResources indexes by mVariant. This TU defines it after the four
- *   gHs*ModelFile handles; the static initializer constructs those.
- * - The actorID switch stays defaultless in matched form; the registry
- *   only spawns the four HS_* profiles (0x12e-0x131).
- */
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum d_a_obj_hs_billboard_AssetId {
     ASSET_HS_B_STAR_BMD = 0x061c,
     ASSET_HS_MOON_BMD = 0x061d,
@@ -30,7 +10,6 @@ enum d_a_obj_hs_billboard_AssetId {
 #include "BMD_File.h"
 #include "math/MtxStack.h"
 
-/* Actor IDs, named after the ROM debug name of their profile. */
 enum d_a_obj_hs_billboard_ActorId {
     ACTOR_HS_MOON = 302,
     ACTOR_HS_STAR = 303,
@@ -38,17 +17,13 @@ enum d_a_obj_hs_billboard_ActorId {
     ACTOR_HS_B_STAR = 305,
 };
 
-/* mVariant, the sHsBillboardModelFiles index. */
 #define HS_BILLBOARD_MOON 0
 #define HS_BILLBOARD_STAR 1
 #define HS_BILLBOARD_Y_STAR 2
 #define HS_BILLBOARD_B_STAR 3
 
-/* The four model handles by mVariant; defined after the handles below. */
 extern SharedFilePtr *const sHsBillboardModelFiles[4];
 
-/* Four C-linkage factories: one `new`, four names. The EAD classInit spelling
- * would collide, so each profile keeps its HS_* suffix. */
 daObjHsBillboard_c *daObjHsBillboard_c_classInit_HS_MOON() {
     return new daObjHsBillboard_c();
 }
@@ -69,16 +44,16 @@ int daObjHsBillboard_c::InitResources() {
     switch (actorID) {
     case ACTOR_HS_MOON:
         mVariant = HS_BILLBOARD_MOON;
-        break; /* HS_MOON */
+        break;
     case ACTOR_HS_STAR:
         mVariant = HS_BILLBOARD_STAR;
-        break; /* HS_STAR */
+        break;
     case ACTOR_HS_Y_STAR:
         mVariant = HS_BILLBOARD_Y_STAR;
-        break; /* HS_Y_STAR */
+        break;
     case ACTOR_HS_B_STAR:
         mVariant = HS_BILLBOARD_B_STAR;
-        break; /* HS_B_STAR */
+        break;
     }
 
     BMD_File *file = dExtSimpleModel_c::LoadFile(*sHsBillboardModelFiles[mVariant]);
@@ -97,25 +72,13 @@ int daObjHsBillboard_c::CleanupResources() {
     return 1;
 }
 
-/* Yaw the model and set its translation to the position >> 3. */
 void daObjHsBillboard_c::UpdateModelTransform() {
     Matrix4x3_FromRotationY(&mModel.mat4x3, mAngle.y);
     mModel.mat4x3.t.x = mPos.x >> 3;
     mModel.mat4x3.t.y = mPos.y >> 3;
     mModel.mat4x3.t.z = mPos.z >> 3;
 }
-/* NOT WRITTEN HERE ON PURPOSE. The inline `~daObjHsBillboard_c() {}` in the
-   header is the whole source of both variants: from an inline body mwcc emits
-   D1 and then D0 -- the cartridge's own order -- and no D2. Written out of
-   line here instead they come out D0-before-D1 and the isolation step rejects
-   the object.
 
-   Both bodies are short because the chain is short: this class's vptr store,
-   then the owned dExtSimpleModel_c at 0xd4, then dActor_c's own teardown, which is where
-   the actor-list unlink lives. D0's trailing deallocation is the inherited
-   inline `operator delete`, which is why nothing here names a heap. */
-
-/* Retail construction order. mwcc emits __sinit_d_a_obj_hs_billboard.cpp. */
 ModelFile gHsMoonModelFile(ASSET_HS_MOON_BMD);
 ModelFile gHsStarModelFile(ASSET_HS_STAR_BMD);
 ModelFile gHsYStarModelFile(ASSET_HS_Y_STAR_BMD);

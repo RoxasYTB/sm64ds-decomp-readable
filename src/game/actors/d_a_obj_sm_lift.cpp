@@ -1,28 +1,3 @@
-//cpp
-/* Production translation unit for ov018/daObjSm_Lift_c.
- * 11 function(s). Cool, Cool Mountain's ski lift
- * (SM_LIFT): it follows a path and turns when a mega mushroom hits it.
- *
- * NAME: _ZTS14daObjSm_Lift_c is "14daObjSm_Lift_c"; _ZTI
- * reads [__si_class_type_info, that string, _ZTI10dBgActor_c].
- * The tree previously called the class SkiLift (coined; vtable address only).
- *
- * The out-of-line destructor is the key function, so this TU emits _ZTV/_ZTI/
- * _ZTS. Under `#pragma defer_codegen off` it comes out D1, D0
- * then a D2 the cartridge has no home for (manifest: deadstrip);
- * the same pragma lays .text down in source order, so this file is ROM-ascending.
- *
- * Notes:
- * - InitResources keeps the param1 mask as an offset read, and the yaw
- *   adjust and node-index add as writes through a pointer to the member.
- *   Plain member arithmetic changed the function size.
- * - AngleDiff, Vec3_Sub, Vec3_MulScalar and ApproachAsymptoticMinStep are arm9 C helpers no header declares yet.
- * The file ends with the mesh-collider hook HandlePlayerContact, the
- * veneer StoodOnCallback that InitResources installs, and the registry
- * factory daObjSm_Lift_c_classInit.
- */
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum daObjSm_Lift_c_AssetId { ASSET_SM_LIFT_BMD = 0x06b3, ASSET_SM_LIFT_KCL = 0x06b4 };
 
 #include "daObjSm_Lift_c.h"
@@ -38,25 +13,20 @@ enum daObjSm_Lift_c_AssetId { ASSET_SM_LIFT_BMD = 0x06b3, ASSET_SM_LIFT_KCL = 0x
 #include "nitro/fx/fx_trig.h"
 #include "sound_data.h"
 
-/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define OBJ_SM_LIFT_BEHAVIOR_PAUSE_TIMER_FRAMES 60
 #define OBJ_SM_LIFT_INIT_RESOURCES_PAUSE_TIMER_FRAMES 60
 
-/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
 #define OBJ_SM_LIFT_PATH_ID_PARAM_MASK 0xff
 
-/* Positions are shifted right by this to build a model or shadow matrix translation. */
 #define OBJ_SM_LIFT_POS_SHIFT 3
-#define OBJ_SM_LIFT_MEGA_KILL_ANGLE DEG(45) /* UpdateKillByMegaChar's angle */
-#define OBJ_SM_LIFT_TILT_STEP 0xc0 /* per-frame step of the lift's tilt toward its target (about 1.1 degrees) */
-#define OBJ_SM_LIFT_NO_PATH 0xff /* path id meaning "no path": the lift does not load */
+#define OBJ_SM_LIFT_MEGA_KILL_ANGLE DEG(45)
+#define OBJ_SM_LIFT_TILT_STEP 0xc0
+#define OBJ_SM_LIFT_NO_PATH 0xff
 
-/* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjSm_Lift_c_ActorId {
     ACTOR_PLAYER = 191,
 };
 
-/* CLPS block the lift hands to its collider; the stage-map TU owns it. */
 extern CLPS_Block sObjSmLiftClps;
 
 extern "C" {
@@ -67,7 +37,6 @@ int ApproachAsymptoticMinStep(void *p, int a, int b, int c, int d);
 extern ModelFile gSmLiftModelFile;
 extern ClsnFile gSmLiftCollisionFile;
 
-/* Emission order is ROM order. The destructor pair must stay first. */
 #pragma defer_codegen off
 
 daObjSm_Lift_c::~daObjSm_Lift_c() {}
@@ -236,35 +205,19 @@ s32 daObjSm_Lift_c::InitResources() {
     return 1;
 }
 
-/* Remembers the player while the player touches the lift (actor ID 0xbf);
-   Behavior clears mTouchingPlayer again at the end of every frame. The
-   comparison is materialised into an int before the test, as the ROM does. */
 void daObjSm_Lift_c::HandlePlayerContact(dActor_c *other) {
     int isPlayer = other->actorID == ACTOR_PLAYER;
     if (isPlayer)
         mTouchingPlayer = other;
 }
 
-/* dBgW callback veneer, armed by dBgW::SetStoodOnCallback in InitResources. Drops the
-   collider and forwards the touching actor to HandlePlayerContact. */
 void daObjSm_Lift_c::StoodOnCallback(dBgW *collider, dActor_c *self, dActor_c *other) {
     static_cast<daObjSm_Lift_c *>(self)->HandlePlayerContact(other);
 }
 
-/* Reconstructed source-style name: SM64DS proves daObjSm_Lift_c through RTTI,
- * allocation size, vtable identity, and the SM_LIFT registry profile; later
- * EAD lineage supplies classInit. Exact original spelling is not preserved.
- * Historical alias: SkiLift_Spawn.
- *
- * `new daObjSm_Lift_c` is the whole sequence the loose factory spelled by
- * hand: fBase_c::operator new(0x354), dBgActor_c's base constructor and the
- * vptr store (the class adds no member with a constructor). */
 daObjSm_Lift_c *daObjSm_Lift_c_classInit(void) {
     return new daObjSm_Lift_c;
 }
 
-/* The ski lift's shared file handles: the model, then the collision map. Their
- * constructors and the destructor registrations make mwcc emit this TU's
- * __sinit. */
 ModelFile gSmLiftModelFile(ASSET_SM_LIFT_BMD);
 ClsnFile gSmLiftCollisionFile(ASSET_SM_LIFT_KCL);

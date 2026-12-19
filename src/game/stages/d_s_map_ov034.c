@@ -1,21 +1,13 @@
-/* Stage data of level 26, "Tibi Deka In" in the debug stage select (files
- * data/stage/tibi_deka_in/: inside Tiny-Huge Island). The level record dScStage_c
- * loads, its object tables (level-wide, per area, per star) and the blocks its actors
- * use. */
 #include "CLPS.h"
 #include "StageMap.h"
 #include "types.h"
 
-/* The level files the record names: model, collision, minimap tiles and
- * palette, named after their ROM paths. */
 enum {
     ASSET_TIBI_DEKA_IN_ALL_BMD = 0x07e5,
     ASSET_TIBI_DEKA_IN_KCL = 0x07e1,
     ASSET_TIBI_DEKA_IN_ICG_BIN = 0x07e6,
     ASSET_TIBI_DEKA_IN_ICL_BIN = 0x07e7,
 };
-
-/* Definition order is what makes the size-sort ties match address order. */
 
 extern ObjTable sTibiDekaInArea0ObjTable;
 extern ObjTable sTibiDekaInObjTable;
@@ -85,12 +77,10 @@ StandardEntry sTibiDekaInEntrances[5] = {
 };
 
 StandardEntry sTibiDekaInArea0Objects[6] = {
-    /* 0: from Tibi Deka D, sTibiDekaDExits[0] */
     {0x0031, (s16)0xf934, 0x076c, (s16)0xfe70, 0, 0, 0, 0x00f3},
     {0x0118, 0x018c, 0x0708, 0, 0, 0, 0, 0xff06},
     {0x0131, (s16)0xfbb4, 0x0514, 0x0546, 0, 0, 0, 0xff00},
     {0x00a1, (s16)0xfe70, 0x0578, 0x0352, 0, 0, 0, 0xffff},
-    /* 4: from Tibi Deka D, sTibiDekaDExits[1] */
     {0x001e, (s16)0xf8f8, 0x060e, 0x0708, 0, 0, 0, 0xff06},
     {0x002c, (s16)0xf9f2, 0x0514, 0x0708, 0, 0, 0, 0x3c07},
 };

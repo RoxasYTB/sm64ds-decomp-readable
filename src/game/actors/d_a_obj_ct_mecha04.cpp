@@ -1,26 +1,3 @@
-//cpp
-/* daObjCtMecha04_c -- the conveyor belt of Tick Tock Clock (CT_MECHA04L/S,
- * ov065). Both spawn entries construct this class, and InitResources picks its
- * model, collision and CLPS row from actorID (0x6f -> row 0, 0x70 -> row 1).
- * Behavior scrolls the belt texture and, through AfterClsnCallback, moves
- * whatever stands on it.
- *
- * UpdateShadow, MoveActorOnBelt, and AfterClsnCallback are descriptive
- * reconstructions. The member/static forms and parameter spellings of the
- * latter two are also inferred; the manifest records the evidence boundary.
- */
-
-// What stays, and why (each measured; simplifying changes the emitted bytes):
-// dBgW::SetStoodOnCallback / dBgW::GetStoodOnCallback store/load dBgW+0x1c --
-// the ROM's own call, not an inlineable assignment.
-// InitResources keeps its two-store animationFiles[2] stack array,
-// the variant reloads, MoveActorOnBelt's &mPos.x-derived pointer chain and flat
-// sin/cos index, and the int-returning IsOffScreen / IsLargeBelt tests --
-// measured bool-widening / pointer-reuse shapes. `return new`
-// emits a homeless _ZN10dBgActor_cD2Ev (compiler-only deadstrip); the header's
-// inline dtor gives the D1/D0 pair, no D2.
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum daObjCtMecha04_c_AssetId {
     ASSET_CT_MECHA_OBJ04L_BMD = 0x05be,
     ASSET_CT_MECHA_OBJ04L_KCL = 0x05bf,
@@ -42,31 +19,25 @@ enum daObjCtMecha04_c_AssetId {
 #include "Sound.h"
 #include "sound_data.h"
 
-/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
 #define OBJ_CT_MECHA04_CLSN_SCALE 0x199
 
-/* Opacity (0..31) of the drop shadow. */
 #define OBJ_CT_MECHA04_SHADOW_ALPHA 15
-#define OBJ_CT_MECHA04_BELT_ACCEL 0xcc /* ApproachLinear step of mBeltSpeed per frame (fx32, about 0.05) */
-#define OBJ_CT_MECHA04_DIR_STEPS 7 /* the direction is held for 0..6 steps */
-#define OBJ_CT_MECHA04_DIR_STEP_FRAMES 20 /* frames per step */
-#define OBJ_CT_MECHA04_DIR_MIN_FRAMES 10 /* plus this */
-#define OBJ_CT_MECHA04_RAND_HALF 0x7fff /* a 16-bit roll at or above this picks the forward direction */
-#define OBJ_CT_MECHA04_SHADOW_Y FX32_CONST(1) /* how far above the ground its shadow is drawn */
+#define OBJ_CT_MECHA04_BELT_ACCEL 0xcc
+#define OBJ_CT_MECHA04_DIR_STEPS 7
+#define OBJ_CT_MECHA04_DIR_STEP_FRAMES 20
+#define OBJ_CT_MECHA04_DIR_MIN_FRAMES 10
+#define OBJ_CT_MECHA04_RAND_HALF 0x7fff
+#define OBJ_CT_MECHA04_SHADOW_Y FX32_CONST(1)
 
-/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_OFF_SCREEN 0x8
 
 enum {
     ACTOR_CT_MECHA04L = 0x6f,
     ACTOR_CT_MECHA04S = 0x70,
-    CLOCK_SETTING_RANDOM = 2, /* Behavior picks a random belt direction */
-    CLOCK_SETTING_STOPPED = 3 /* Behavior skips the belt texture, sound and callback */
+    CLOCK_SETTING_RANDOM = 2,
+    CLOCK_SETTING_STOPPED = 3
 };
 
-/* One 2-row {model, collision, clps} table indexed by mVariant; the three
- * sCtMecha04*Column symbols name row 0's fields, so each column's decl strides by
- * the row size. */
 extern BTA_File sCtMecha04LTextureAnimation;
 extern BTA_File sCtMecha04STextureAnimation;
 BTA_File *sCtMecha04TextureAnimationFiles[2] = {
@@ -84,7 +55,6 @@ extern const int sCtMecha04BeltSpeeds[4] = {
     0x0,
 };
 
-/* mFlags 0x08 is the framework's off-screen bit (dActor_c.h bit table). */
 static inline int IsOffScreen(dActor_c *actor) {
     return (actor->mFlags & MFLAG_OFF_SCREEN) != 0;
 }
@@ -101,17 +71,10 @@ daObjCtMecha04_c *daObjCtMecha04_c_classInit_CT_MECHA04L() {
     return new daObjCtMecha04_c();
 }
 
-/* Inferred descriptive name and observed three-register callback ABI. The
- * wrapper deliberately ignores the collider and tail-calls the owner method. */
 void daObjCtMecha04_c::AfterClsnCallback(dBgW *collider, dActor_c *owner, dActor_c *other) {
     ((daObjCtMecha04_c *)owner)->MoveActorOnBelt(*other);
 }
 
-/* Inferred descriptive name. The collision callback supplies this conveyor as
- * owner and the actor whose X/Z position should advance with the belt. Each
- * axis moves by mBeltSpeed * 4 scaled by one sin/cos pair of FX_SinCosTable_,
- * indexed by (u16)mAngle.y >> 4: [2i] for X, [2i + 1] for Z. Direct
- * actor.mPos.x/mPos.z stores differ; the PosX-derived pointer chain matches. */
 void daObjCtMecha04_c::MoveActorOnBelt(dActor_c &actor) {
     u16 angleForX = mAngle.y;
     int beltStepForX = mBeltSpeed << 2;
@@ -123,7 +86,7 @@ void daObjCtMecha04_c::MoveActorOnBelt(dActor_c &actor) {
 
     u16 angleForZ = mAngle.y;
     int beltStepForZ = mBeltSpeed << 2;
-    s32 *actorPosZ = actorPosX + 2; /* x, y, z: z is the third word */
+    s32 *actorPosZ = actorPosX + 2;
     int cosY = FX_CosIdx(angleForZ >> 4);
     int oldZ = *actorPosZ;
     int deltaZ = FX_MUL(beltStepForZ, cosY);
@@ -206,7 +169,6 @@ int daObjCtMecha04_c::Behavior() {
                     DecIfAbove0_Short(&mDirectionTimer) == 0) {
                     unsigned int randomValue =
                         (u16)((unsigned int)RandomIntInternal(&gActorRng.value) >> 16);
-                    /* New direction, held for 0xa + 0x14 * (0..6) ticks. */
                     mDirectionTimer = (s16)(((int)randomValue % OBJ_CT_MECHA04_DIR_STEPS) * OBJ_CT_MECHA04_DIR_STEP_FRAMES + OBJ_CT_MECHA04_DIR_MIN_FRAMES);
                     if (randomValue >= OBJ_CT_MECHA04_RAND_HALF) {
                         mTargetBeltSpeed = FX32_CONST(1.0);
@@ -246,7 +208,6 @@ int daObjCtMecha04_c::CleanupResources() {
     return 1;
 }
 
-/* Inferred descriptive name. DropShadowScaleXYZ's three sizes are fx32. */
 void daObjCtMecha04_c::UpdateShadow() {
     int heightDiff = mPos.y - mGroundY;
     int absHeightDiff = heightDiff < 0 ? -heightDiff : heightDiff;
@@ -266,14 +227,6 @@ void daObjCtMecha04_c::UpdateShadow() {
     DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(500), FX32_CONST(50), FX32_CONST(800), OBJ_CT_MECHA04_SHADOW_ALPHA);
 }
 
-/* No separate body lives here. The inline virtual destructor in the directly
- * included class header makes mwccarm emit retail's D1 then D0 order without
- * the otherwise homeless D2 variant. */
-
-/* The ROM's initializer constructs both model handles (file IDs 1472 and
- * 1470) then both collision handles (1473 and 1471), registering a
- * destructor node for each. mwcc emits __sinit_d_a_obj_ct_mecha04.cpp from
- * these definitions. */
 ModelFile gCtMechaObj04sModelFile(ASSET_CT_MECHA_OBJ04S_BMD);
 ModelFile gCtMechaObj04lModelFile(ASSET_CT_MECHA_OBJ04L_BMD);
 ClsnFile gCtMechaObj04sCollisionFile(ASSET_CT_MECHA_OBJ04S_KCL);

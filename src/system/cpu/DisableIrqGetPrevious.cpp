@@ -1,15 +1,3 @@
-//cpp
-// HAND-ASM PRIMITIVE: byte-faithful asm-block match (assembly-only primitive:
-// IRQ/CPSR control -- IRQ-disable (I bit, 0x80) toggle with dual entry points
-// and an indirect literal-pool jump to the shared body). No C to decompile to.
-// Per asm policy. Sibling of matched CP15_EnableMPUGetPrev (CP15 variant).
-// The shared body starts at +0x18. mwccarm rejects a local label as an `ldr =`
-// operand ("illegal constant expression"), so the literal names it as an offset
-// from this function's own symbol.
-
-// The C++ entry point IRQ::SetIRQState(bool) is the `ldr`/`bx` at +0x10; the
-// link defines it at its ROM address. The block itself keeps C linkage under its
-// address name.
 extern "C" asm int DisableIrqGetPrevious(void) {
     mov r0, #0
     b lbl

@@ -1,21 +1,6 @@
-//cpp
-/* Option tilemap, loaded by id through LoadCompressedFileAt. */
 enum dScMgSmartball_c_AssetId { ASSET_D_2D_MG_BG_OPTION_NSC_BIN = 0x005b };
 
 #pragma defer_codegen off
-/* Smartball: the minigame scene and the pinball-board objects it spawns --
- * balls, mushrooms, holes, propellers, pipes, piranhas, push switches, the
- * spring, the slot machine, the scoreboard and the wing.
- *
- * SaveSnapshot and RestoreInitial are coined names for slots 0 and 2.
- * Comments marked "Leftover" name a spelling the cartridge's bytes require. */
-
-// Leftovers kept for byte-exactness; each has a note at its site:
-// - several slot-0 overrides repeat the base's SaveSnapshot body inline;
-// - UpdateScores and Render still walk the popup and tally arrays by stepping
-//   `this` and reading element 0, and Behavior reads the
-//   object tables through TableEntry, because indexing changes the
-//   addressing there.
 
 #include "dScMgSmartball_c.h"
 #include "sound_data.h"
@@ -58,79 +43,70 @@ enum dScMgSmartball_c_AssetId { ASSET_D_2D_MG_BG_OPTION_NSC_BIN = 0x005b };
 #include "owner_language_ids.h"
 #include "mg_banner_ids.h"
 
-/* Behavior's phase (mPhase): the balls roll, the table has rested (the
- * result shows), the result was tapped away. */
 #define SMARTBALL_ROLLING 0
 #define SMARTBALL_RESULT  1
 #define SMARTBALL_DONE    2
 
-#define SMARTBALL_SWITCH_RELEASE_FRAMES 10 /* a pressed push switch stays down at least this long */
+#define SMARTBALL_SWITCH_RELEASE_FRAMES 10
 
-/* The scoring board is a 3x3 grid of cells 24 px apart; its eight lines are
- * the three columns, the three rows and the two diagonals, in this order. */
 #define SMARTBALL_GRID 3
 #define SMARTBALL_NUM_CELLS 9
 #define SMARTBALL_CELL_CENTER 4
-#define SMARTBALL_CELL_PITCH 24 /* px between two cells' centres */
+#define SMARTBALL_CELL_PITCH 24
 #define SMARTBALL_NUM_LINES 8
-#define SMARTBALL_POPUP_LEFT_DX 16 /* "score x multiplier": the score is drawn 16 px left of the popup */
-/* sSmartballAnaSprites: the hole, then its warning in two speeds. */
+#define SMARTBALL_POPUP_LEFT_DX 16
 enum { SMARTBALL_ANA_SPRITE_HOLE, SMARTBALL_ANA_SPRITE_WARN_SLOW, SMARTBALL_ANA_SPRITE_WARN_FAST };
-/* Slot-machine results, by what they pay (SMARTBALL_SCORE_SLOT_*): three of a kind on the
- * symbol at offset 0, 1 or 2 symbols. */
+
 enum { SMARTBALL_AWARD_LOW, SMARTBALL_AWARD_MID, SMARTBALL_AWARD_HIGH };
-#define SMARTBALL_SLOT_SYMBOLS 3 /* symbols on a reel's strip */
-#define SMARTBALL_REEL_BRAKE_SYMBOLS 2 /* in its last two symbols a reel brakes at a steady rate */
-#define SMARTBALL_POPUP_MIN_MULTIPLIER 2 /* popups with a multiplier of at least this show "score x multiplier" */
+#define SMARTBALL_SLOT_SYMBOLS 3
+#define SMARTBALL_REEL_BRAKE_SYMBOLS 2
+#define SMARTBALL_POPUP_MIN_MULTIPLIER 2
 #define SMARTBALL_DUST_FRAMES_PER_SPRITE 5
-#define SMARTBALL_LAMP_LEFT_X 24 /* the two gate lamps' x, px, and their shared y */
+#define SMARTBALL_LAMP_LEFT_X 24
 #define SMARTBALL_LAMP_RIGHT_X 232
 #define SMARTBALL_LAMP_Y -144
-#define SMARTBALL_PALETTE_BYTES 0x20 /* one 16-colour palette */
+#define SMARTBALL_PALETTE_BYTES 0x20
 #define SMARTBALL_COLOR_BYTES 2
 #define SMARTBALL_SCREEN_W 256
-#define SMARTBALL_SCORE_OUT 2000 /* per ball counted by CountOut, in the drain and on the result screen */
-#define SMARTBALL_SCORE_DIGITS 6 /* digits of the score counter */
-#define SMARTBALL_DIGIT_PX 8     /* width of a digit of a popup score */
-#define SMARTBALL_RESULT_SLIDE_SPEED 4 /* px per frame the result panel slides in */
-#define SMARTBALL_REST_FRAMES 60       /* the table must stay at rest this long before the result */
-#define SMARTBALL_DRAIN_WAIT_FRAMES 180 /* then one ball is cashed in every 30 frames */
+#define SMARTBALL_SCORE_OUT 2000
+#define SMARTBALL_SCORE_DIGITS 6
+#define SMARTBALL_DIGIT_PX 8
+#define SMARTBALL_RESULT_SLIDE_SPEED 4
+#define SMARTBALL_REST_FRAMES 60
+#define SMARTBALL_DRAIN_WAIT_FRAMES 180
 #define SMARTBALL_DRAIN_STEP_FRAMES 30
-#define SMARTBALL_LAMP_PERIOD 30        /* the gate lamps flash for 15 of every 30 frames */
-#define SMARTBALL_LEVEL_MAX 0x270e      /* mLevel is clamped to this */
-/* The result screen lists one row per kind of score, 24 px apart from y = 24; each
- * row appears 20 frames after the previous one. Columns, in px: the icon, the value
- * of one, a "x" sprite, how many, and the total. */
+#define SMARTBALL_LAMP_PERIOD 30
+#define SMARTBALL_LEVEL_MAX 0x270e
+
 #define SMARTBALL_TALLY_FIRST_Y 24
 #define SMARTBALL_TALLY_ROW_PITCH 24
 #define SMARTBALL_TALLY_REVEAL_FRAMES 20
 #define SMARTBALL_TALLY_ICON_X 48
-#define SMARTBALL_TALLY_ICON_STEP 16 /* the award rows draw three icons, this far apart */
+#define SMARTBALL_TALLY_ICON_STEP 16
 #define SMARTBALL_TALLY_TIMER_ICON_X 64
 #define SMARTBALL_TALLY_VALUE_X 0x80
 #define SMARTBALL_TALLY_TIMES_X 144
 #define SMARTBALL_TALLY_COUNT_X 0xa0
 #define SMARTBALL_TALLY_TOTAL_X 0xe0
-#define SMARTBALL_TEXT_TIMES 21 /* the "x" sprite of sSmartballTextSpritesByLanguage */
-#define SMARTBALL_RESULT_TOTAL_FRAMES 280  /* once the total row shows, mResultTimer is at least this */
-#define SMARTBALL_RESULT_PROMPT_FRAMES 300 /* and the prompt waits for a tap from here */
-#define SMARTBALL_BG_PALETTE_OFFSET 0x60   /* byte offset of the level's palettes in the BG palette */
+#define SMARTBALL_TEXT_TIMES 21
+#define SMARTBALL_RESULT_TOTAL_FRAMES 280
+#define SMARTBALL_RESULT_PROMPT_FRAMES 300
+#define SMARTBALL_BG_PALETTE_OFFSET 0x60
 #define SMARTBALL_BG_PALETTE_BYTES 0x1a0
 #define SMARTBALL_OBJ_PALETTE_BYTES 0x100
 #define SMARTBALL_BG3_PRIORITY 2
-#define SMARTBALL_RESULT_MAP_BYTES 0x1000 /* the result panel's BG0 map, cleared before it is loaded */
-#define SMARTBALL_BLEND_TARGETS (GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ) /* what the translucent shadows blend with */
+#define SMARTBALL_RESULT_MAP_BYTES 0x1000
+#define SMARTBALL_BLEND_TARGETS (GX_PLANEMASK_BG3 | GX_PLANEMASK_OBJ)
 #define SMARTBALL_BLEND_EV1 4
 #define SMARTBALL_BLEND_EV2 10
-#define SMARTBALL_OAM_MODE_SHIFT 10      /* OBJ mode: attr0-1 bits 10-11 */
+#define SMARTBALL_OAM_MODE_SHIFT 10
 #define SMARTBALL_OAM_MODE_MASK 0xc00
-#define SMARTBALL_OAM_CPARAM_MASK 0xf000 /* colour parameter: attr2 bits 12-15 */
-#define SMARTBALL_MAP_TILES 768 /* the 32 x 24 tile maps mBg1Map and mBg2Map */
+#define SMARTBALL_OAM_CPARAM_MASK 0xf000
+#define SMARTBALL_MAP_TILES 768
 #define SMARTBALL_MAP_WIDTH 32
-#define SMARTBALL_MAP_TOP 0xf0 /* px between y = 0 and the top row of mBg1Map, which lies above it */
+#define SMARTBALL_MAP_TOP 0xf0
 #define SMARTBALL_TILE_NUMBER_MASK 0x3ff
 #define SMARTBALL_TILE_VFLIP 0x800
-/* Tile numbers that mark where SpawnObjects puts an object. */
 #define SMARTBALL_MARK_KINOKO 0x2e8
 #define SMARTBALL_MARK_KINOKO_SHELL 0x328
 #define SMARTBALL_MARK_ANA 0x2cb
@@ -138,93 +114,85 @@ enum { SMARTBALL_AWARD_LOW, SMARTBALL_AWARD_MID, SMARTBALL_AWARD_HIGH };
 #define SMARTBALL_MARK_PAKKUN 0x292
 #define SMARTBALL_MARK_PROPELLER 0x84
 #define SMARTBALL_MARK_SLOT 0x57
-#define SMARTBALL_MARK_BOARD 0x4a /* nine marks, one per cell; the board sits on the middle one */
+#define SMARTBALL_MARK_BOARD 0x4a
 #define SMARTBALL_MARK_PUSHSWITCH 0x50
 #define SMARTBALL_MARK_WING 0xab
-#define SMARTBALL_NUM_START_BALLS 9 /* in the variant, balls from this index on start out of play */
-#define SMARTBALL_ZONE_SETTLE_FRAMES 30 /* mZoneDwell: past this the ball counts as at rest (state3b) */
-#define SMARTBALL_ZONE_DWELL_MAX 300    /* and past this it expires */
+#define SMARTBALL_NUM_START_BALLS 9
+#define SMARTBALL_ZONE_SETTLE_FRAMES 30
+#define SMARTBALL_ZONE_DWELL_MAX 300
 #define SMARTBALL_SPARKS_PER_BURST 24
-#define SMARTBALL_SPARK_LIFE 16         /* frames of one burst, four per sprite */
+#define SMARTBALL_SPARK_LIFE 16
 #define SMARTBALL_SPARK_FRAMES_PER_SPRITE 4
-#define SMARTBALL_SPARK_SPEED 0x10      /* initial speed, fx32 per frame */
-#define SMARTBALL_SPARK_BASE_MAIN 8     /* first spark sprite of the main set; the alternate burst is 4 on */
-#define SMARTBALL_SPARK_BASE_ALT 4      /* same, in the alternate set */
+#define SMARTBALL_SPARK_SPEED 0x10
+#define SMARTBALL_SPARK_BASE_MAIN 8
+#define SMARTBALL_SPARK_BASE_ALT 4
 #define SMARTBALL_DUST_LIFE 15
 #define SMARTBALL_DUST_PER_SPAWN 4
-#define SMARTBALL_POPUP_FRAMES 60       /* a score popup shows this long */
+#define SMARTBALL_POPUP_FRAMES 60
 #define SMARTBALL_GATE_LAMP_FRAMES 20
-#define SMARTBALL_BANNER_X 128          /* centre of the screen, px */
+#define SMARTBALL_BANNER_X 128
 #define SMARTBALL_PERFECT_BANNER_Y -96
 #define SMARTBALL_RESULT_BANNER_Y -48
-#define SMARTBALL_TOP_SCREEN_Y_OFFSET 0x30 /* px the top screen is shifted for this minigame */
-#define SMARTBALL_NUM_PROBES 32 /* UpdatePhysics tests a ring of 32 points, DEG(360) / 32 apart */
-#define SMARTBALL_STUCK_FRAMES 120 /* IsFinished: a ball this long without moving is done */
-#define SMARTBALL_SWALLOW_FRAMES 128 /* ArmExpire when a hole swallows the ball */
-#define SMARTBALL_ANA_PULL_DIV 64   /* a ball over a hole is pulled in by 1/64 of the overlap */
-#define SMARTBALL_PASSES_BALLS 0x11 /* the push-out loop tests the other balls in its first 17 passes */
-#define SMARTBALL_PASSES_MAX 0x21   /* and runs at most 33 passes */
-#define SMARTBALL_QUEUE_STEP 15     /* mQueueGap per place in the queue */
-#define SMARTBALL_SPRING_SOUND_COOLDOWN 5 /* soundTimer after the spring launches a ball */
-#define SMARTBALL_VOLUME_ROLL_MIN 0x40 /* the roll sound joins the flick from this volume */
-/* Tiles of the board's collision map, as GetTile reports them. */
-#define SMARTBALL_TILE_WEDGE_RIGHT 0x24d /* half-tile triangle: x + z >= 8, x >= z */
-#define SMARTBALL_TILE_WEDGE_LEFT 0x24e  /* x + z < 8, x < z */
-#define SMARTBALL_TILE_DIAMOND 0x24f     /* the diamond around the tile's centre */
-#define SMARTBALL_TILE_BAR_A 0x28f       /* vertical bar, x from 1 to 6 */
+#define SMARTBALL_TOP_SCREEN_Y_OFFSET 0x30
+#define SMARTBALL_NUM_PROBES 32
+#define SMARTBALL_STUCK_FRAMES 120
+#define SMARTBALL_SWALLOW_FRAMES 128
+#define SMARTBALL_ANA_PULL_DIV 64
+#define SMARTBALL_PASSES_BALLS 0x11
+#define SMARTBALL_PASSES_MAX 0x21
+#define SMARTBALL_QUEUE_STEP 15
+#define SMARTBALL_SPRING_SOUND_COOLDOWN 5
+#define SMARTBALL_VOLUME_ROLL_MIN 0x40
+#define SMARTBALL_TILE_WEDGE_RIGHT 0x24d
+#define SMARTBALL_TILE_WEDGE_LEFT 0x24e
+#define SMARTBALL_TILE_DIAMOND 0x24f
+#define SMARTBALL_TILE_BAR_A 0x28f
 #define SMARTBALL_TILE_BAR_B 0x2af
-#define SMARTBALL_TILE_PX 8              /* a map tile is 8 px square */
+#define SMARTBALL_TILE_PX 8
 #define SMARTBALL_TILE_HALF_PX 4
-#define SMARTBALL_BOTTOM_ROW_START (SMARTBALL_NUM_CELLS - SMARTBALL_GRID) /* index of the bottom row's first cell */
-/* Corners of a wing blade's quad, and of a propeller blade's diamond. */
+#define SMARTBALL_BOTTOM_ROW_START (SMARTBALL_NUM_CELLS - SMARTBALL_GRID)
 enum {
     SMARTBALL_WING_BASE_L, SMARTBALL_WING_BASE_R, SMARTBALL_WING_TIP_L, SMARTBALL_WING_TIP_R
 };
 enum {
     SMARTBALL_PROP_TIP_A, SMARTBALL_PROP_WAIST_L, SMARTBALL_PROP_WAIST_R, SMARTBALL_PROP_TIP_B
 };
-#define SMARTBALL_WING_BLADE_DX 16 /* x offset of each blade sprite from the wing, px */
-#define SMARTBALL_FANFARE_BLINK_MASK 0x3c /* lit cells blink: on while (timer & mask) >= ON */
+#define SMARTBALL_WING_BLADE_DX 16
+#define SMARTBALL_FANFARE_BLINK_MASK 0x3c
 #define SMARTBALL_FANFARE_BLINK_ON 0x1e
-#define SMARTBALL_TILE_BYTES 2 /* a BG map entry is a u16 */
-#define SMARTBALL_LINK_LEFT_BYTES 4 /* the left join tile is two tiles left of the cell's centre */
-/* param1's low byte: nonzero picks the alternate sprite sets. */
+#define SMARTBALL_TILE_BYTES 2
+#define SMARTBALL_LINK_LEFT_BYTES 4
 #define SMARTBALL_VARIANT_MASK 0xff
-/* PlayBank2WithTrackParams's second argument, the same at every call here. */
 #define SMARTBALL_SE_TRACK 5
 #define SMARTBALL_VOLUME_MAX 0x7f
-#define SMARTBALL_HIT_VOLUME_BASE 50       /* volume of a hit at the speed threshold */
-#define SMARTBALL_HIT_SOUND_COOLDOWN 3     /* soundTimer: frames between two hit sounds */
-#define SMARTBALL_PAIR_COOLDOWN 3          /* mCollisionCooldown set on both balls of a pair */
-#define SMARTBALL_PAKKUN_BITE_FRAMES 97    /* mActionTimer: how long a bite lasts */
-#define SMARTBALL_PAKKUN_SHRINK_FRAMES 32  /* the bite's last frames: the mouth shrinks by 32 / timer */
-#define SMARTBALL_PAKKUN_CHEW_PERIOD 16    /* the open frame shows for 4 of every 16 frames */
+#define SMARTBALL_HIT_VOLUME_BASE 50
+#define SMARTBALL_HIT_SOUND_COOLDOWN 3
+#define SMARTBALL_PAIR_COOLDOWN 3
+#define SMARTBALL_PAKKUN_BITE_FRAMES 97
+#define SMARTBALL_PAKKUN_SHRINK_FRAMES 32
+#define SMARTBALL_PAKKUN_CHEW_PERIOD 16
 #define SMARTBALL_PAKKUN_CHEW_OPEN 4
-#define SMARTBALL_PAKKUN_IDLE_FRAMES 60    /* frames between the two idle sprites */
-#define SMARTBALL_DOKAN_TOP_DY 64          /* pipe sprites, px from the pipe's origin: cap above */
+#define SMARTBALL_PAKKUN_IDLE_FRAMES 60
+#define SMARTBALL_DOKAN_TOP_DY 64
 #define SMARTBALL_DOKAN_BODY_ABOVE_DY 48
 #define SMARTBALL_DOKAN_BODY_BELOW_DY 16
 #define SMARTBALL_DOKAN_BOTTOM_DY 32
-#define SMARTBALL_PROPELLER_ACCEL 8        /* mSpinSpeed change per frame, binary angle */
-#define SMARTBALL_PROPELLER_SPEED 0x40     /* mSpinSpeedTarget, binary angle per frame */
-#define SMARTBALL_SPRING_REST_Y 160        /* px: where the spring rests */
-#define SMARTBALL_SPRING_MAX_PULL 56       /* px the spring can be pulled down */
-#define SMARTBALL_ANA_RESPAWN_FRAMES 60    /* a swallowed ball is served again after this */
-#define SMARTBALL_ANA_WARN_SLOW 40         /* the warning sprite shows in the last 40 frames, */
-#define SMARTBALL_ANA_WARN_FAST 20         /* its faster form in the last 20 */
-#define SMARTBALL_KINOKO_HIT_FRAMES 4      /* mHitTimer after a hit (kept while a ball stays on it) */
-#define SMARTBALL_KINOKO_SHELL_HIT_FRAMES 256 /* the turning shell's mHitTimer */
-#define SMARTBALL_BOARD_CLAIM_FRAMES 20 /* ArmExpire: a ball in a slot is claimed, then expires after this */
-/* The strip of nine drop slots below the board: cell k's centre is at
- * x = STRIP_X + k * CELL_PITCH, y = STRIP_Y (px); a ball counts as in it
- * within STRIP_HIT_LEFT..STRIP_HIT_RIGHT px of the slot's left edge. */
+#define SMARTBALL_PROPELLER_ACCEL 8
+#define SMARTBALL_PROPELLER_SPEED 0x40
+#define SMARTBALL_SPRING_REST_Y 160
+#define SMARTBALL_SPRING_MAX_PULL 56
+#define SMARTBALL_ANA_RESPAWN_FRAMES 60
+#define SMARTBALL_ANA_WARN_SLOW 40
+#define SMARTBALL_ANA_WARN_FAST 20
+#define SMARTBALL_KINOKO_HIT_FRAMES 4
+#define SMARTBALL_KINOKO_SHELL_HIT_FRAMES 256
+#define SMARTBALL_BOARD_CLAIM_FRAMES 20
+
 #define SMARTBALL_STRIP_X 16
 #define SMARTBALL_STRIP_Y 120
 #define SMARTBALL_STRIP_HIT_LEFT 12
 #define SMARTBALL_STRIP_HIT_RIGHT 20
-/* sSmartballCellSprites: [0] and [1] are the blank and edge-on cell; the
- * nine claimed-cell faces start at 2, the nine back faces at 0xb and the nine
- * lit faces (blinking while the fanfare plays) at 0x16. */
+
 #define SMARTBALL_SPRITE_CELL_FRONT 2
 #define SMARTBALL_SPRITE_CELL_BACK 0xb
 #define SMARTBALL_SPRITE_CELL_LIT 0x16
@@ -235,69 +203,53 @@ enum {
     SMARTBALL_LINE_ROW_TOP,
     SMARTBALL_LINE_ROW_MID,
     SMARTBALL_LINE_ROW_BOTTOM,
-    SMARTBALL_LINE_DIAGONAL_DOWN, /* cells 0, 4, 8 */
-    SMARTBALL_LINE_DIAGONAL_UP    /* cells 2, 4, 6 */
+    SMARTBALL_LINE_DIAGONAL_DOWN,
+    SMARTBALL_LINE_DIAGONAL_UP
 };
-#define SMARTBALL_LINE_TIMER_FRAMES 541 /* a completed line's banner countdown */
-#define SMARTBALL_LINE_SHOWN_FRAMES 360 /* AnyLineActive: banner counts above this */
-#define SMARTBALL_FANFARE_FRAMES 181    /* the fanfare timer, one jingle per second */
+#define SMARTBALL_LINE_TIMER_FRAMES 541
+#define SMARTBALL_LINE_SHOWN_FRAMES 360
+#define SMARTBALL_FANFARE_FRAMES 181
 #define SMARTBALL_FANFARE_BEAT_FRAMES 60
 
-/* Points: a claimed cell, a completed bingo, and what one of each pickup or
- * slot-machine result is worth (EmitScore's first argument, also the
- * multiplier of the result tally). */
 #define SMARTBALL_SCORE_CELL 100
 #define SMARTBALL_SCORE_BINGO 10000
 #define SMARTBALL_SCORE_KINOKO 300
 #define SMARTBALL_SCORE_ANA 2000
 #define SMARTBALL_SCORE_DOKAN 3000
 #define SMARTBALL_SCORE_MAX 999999
-/* Three of a kind on the reels: the symbol at offset 0, 0x10000 or 0x20000. */
 #define SMARTBALL_SCORE_SLOT_0 5000
 #define SMARTBALL_SCORE_SLOT_1 8000
 #define SMARTBALL_SCORE_SLOT_2 10000
 
-/* Mg_RenderSpriteBoth's last argument is the draw layer, 1 the front-most.
- * An object's plate or shadow sits PLATE_DY px lower, one layer behind. */
 #define SMARTBALL_LAYER_MID 2
 #define SMARTBALL_LAYER_BACK 3
 #define SMARTBALL_PLATE_DY 5
 
-/* Both the wing and the propeller keep two four-vertex quads in mVertices[8];
- * the second starts here. */
 #define SMARTBALL_VERTS_PER_QUAD 4
-#define SMARTBALL_WING_BLADE_Y 0x118 /* y offset of the blade sprites from the wing, px */
-#define SMARTBALL_WING_FIRST_TRIGGER_TIME 20 /* mTriggerTime set by the first trigger */
+#define SMARTBALL_WING_BLADE_Y 0x118
+#define SMARTBALL_WING_FIRST_TRIGGER_TIME 20
 
-/* Slot machine: three reels of three symbols, each symbol 16 px (0x10000)
- * tall, reels 24 px apart. */
 #define SMARTBALL_NUM_REELS 3
 #define SMARTBALL_SLOT_SYMBOL_HEIGHT 0x10000
 #define SMARTBALL_SLOT_SYMBOL_PX 16
 #define SMARTBALL_SLOT_REEL_PITCH 24
-#define SMARTBALL_SPIN_FRAMES 180   /* mSpinTimer: frames until the reels start to stop */
-#define SMARTBALL_SPIN_COOLDOWN 60  /* frames before a queued spin may start */
-#define RAND_15_MASK 0x7fff         /* the random word's top 15 bits, after >> 16 */
+#define SMARTBALL_SPIN_FRAMES 180
+#define SMARTBALL_SPIN_COOLDOWN 60
+#define RAND_15_MASK 0x7fff
 
-/* Board background tiles (BG3 map entries, palette 15). */
 #define SMARTBALL_TILE_PALETTE 0xf000
-#define SMARTBALL_TILE_ROW_STEP 0x20 /* tiles per map row */
-#define SMARTBALL_TILE_CELL_FIRST 0x314 /* PaintCell: first tile of the first cell's frame */
-#define SMARTBALL_TILE_CELL_NEXT 0x31a  /* first tile of every later cell's frame */
-#define SMARTBALL_TILE_LINK_OPEN_LEFT 0x33d  /* left join tile: previous cell not claimed */
-#define SMARTBALL_TILE_LINK_CLAIMED 0x33f    /* join tile beside a claimed neighbour (or the first cell) */
-#define SMARTBALL_TILE_LINK_OPEN_RIGHT 0x33e /* right join tile: next cell not claimed */
-#define SMARTBALL_TILE_LINK_END 0x336        /* right join tile after the ninth cell */
+#define SMARTBALL_TILE_ROW_STEP 0x20
+#define SMARTBALL_TILE_CELL_FIRST 0x314
+#define SMARTBALL_TILE_CELL_NEXT 0x31a
+#define SMARTBALL_TILE_LINK_OPEN_LEFT 0x33d
+#define SMARTBALL_TILE_LINK_CLAIMED 0x33f
+#define SMARTBALL_TILE_LINK_OPEN_RIGHT 0x33e
+#define SMARTBALL_TILE_LINK_END 0x336
 
-/* Value types the board objects pass around; no shared header declares them. */
-/* Nine-word copy of sSmartballCellStartOrder. Kept (#821 r72): a local
-   `int order[9] = {...}` matches ShuffleCells' code but makes its initializer
-   a TU-local .rodata object the ROM does not have in this unit. */
 struct W9 {
     int w[9];
 };
 
-/* First virtual slot, as Behavior dispatches it. */
 typedef void (*VFunc)(void *);
 
 extern "C" {
@@ -408,14 +360,10 @@ extern int Sound_PlayIfNotActive(int a, int b, int c, short d);
 extern int ScreenXToPan(int a);
 extern void PlayBank2WithTrackParams(int a0, int a1, int a2, int a3, int s0);
 
-/* Helpers, some called before their definition. */
 void CopyObjectVel(void *a, void *b);
 void CopyObjectPos(void *a, void *b);
 
-/* Declarations kept out of the common header: three of its parameter views
-   clash with definitions here, which makes an illegal overload if included. */
 extern "C" {
-
 extern int sMgResultsBannerY;
 extern int sMgResultsBannerX;
 extern int sSmartballOptionNcgByLanguage[];
@@ -428,33 +376,21 @@ void GetObjectDelta(Vector2 *a, cMgSmartball_object_c *b);
 
 #define LP(e) ((int *)(e))
 
-/* Byte offset of a member, as a number. mwccarm has no offsetof here, and the
-   cartridge needs these offsets as values rather than as member accesses: see
-   SlotAddress below. */
 #define OFFSET_OF(type, member) ((size_t)&((type *)0)->member)
 
-/* Address of one entry of one of the manager's per-slot arrays. The cartridge
-   forms the address as an integer -- object + index*stride, then the member
-   offset through a register -- so naming the member on the object instead
-   folds the offset into the load and moves bytes. */
 static inline void **SlotAddress(dScMgSmartball_c *object, size_t offset, int index, int stride) {
     return (void **)((intptr_t)object + index * stride + (intptr_t)offset);
 }
 
-/* One entry of a pointer table: mpBalls and its siblings. */
 static inline void *TableEntry(dScMgSmartball_c *object, size_t offset, int index) {
     return *SlotAddress(object, offset, index, sizeof(void *));
 }
 
-/* Fixed-point multiplies, signed/unsigned pair. Leftover: FIX_MUL_SU's inner
-   (s64) is required. */
 #define FIX_MUL_SU(a, b) \
     ((int)(((s64)((u64)(s64)(a) * (b)) + FX32_CONST(0.5)) >> 12))
 #define FIX_MUL_US(a, b) \
     ((int)(((s64)((a) * (u64)(b)) + FX32_CONST(0.5)) >> 12))
 
-/* Both destructor variants come from this one out-of-line body, which tears
-   the four arrays down in reverse construction order. */
 dScMgSmartball_c::~dScMgSmartball_c() {
     __cxa_vec_cleanup(mSparks, SMARTBALL_NUM_SPARKS, sizeof(SmartballSpark), (dtor_t)SmartballObj_ElemDtor);
 }
@@ -587,7 +523,6 @@ int cMgSmartball_wing_c::HitTest(Vector2 *point) {
     return PointInTriangle(&triangle3Point, &triangle3A, &triangle3B, &triangle3C);
 }
 
-/* Slot 1: draws the wing's base sprites and its two mirrored blades. */
 void cMgSmartball_wing_c::Update() {
     if (mTriggerCount <= 1) {
         Mg_RenderSpriteBoth(sSmartballWingBodySprites[0], mCurrent.x >> 12, mCurrent.y >> 12, -1,
@@ -605,8 +540,6 @@ void cMgSmartball_wing_c::Update() {
                 -1, SMARTBALL_LAYER_MID, FX32_ONE, FX32_ONE, (unsigned short)(short)(mAngle - DEG(90)), -1);
 }
 
-/* Slot 0: eases the flap angle toward its 0x3000 stop and rebuilds the
- * collision vertices. */
 void cMgSmartball_wing_c::SaveSnapshot() {
     mSnapshot.x = mCurrent.x;
     mSnapshot.y = mCurrent.y;
@@ -624,7 +557,6 @@ void cMgSmartball_wing_c::SaveSnapshot() {
     RebuildVerts();
 }
 
-/* Slot 2: clears the wing's trigger state and rebuilds the vertices. */
 void cMgSmartball_wing_c::RestoreInitial() {
     cMgSmartball_object_c::RestoreInitial();
     mAngle = 0;
@@ -688,7 +620,6 @@ int cMgSmartball_pushswitch_c::CheckBall(int *p) {
     return 1;
 }
 
-/* Slot 1: draws the switch and the plate under it. */
 void cMgSmartball_pushswitch_c::Update() {
     RenderOamBothScreens(sSmartballPushSwitchSprites[mTriggered], mCurrent.x >> 12,
                          mCurrent.y >> 12, -1, 1, 0);
@@ -696,7 +627,6 @@ void cMgSmartball_pushswitch_c::Update() {
                          -1, SMARTBALL_LAYER_MID, 0);
 }
 
-/* Slot 0: counts down and releases the switch once no ball is on it. */
 void cMgSmartball_pushswitch_c::SaveSnapshot() {
     mSnapshot.x = mCurrent.x;
     mSnapshot.y = mCurrent.y;
@@ -713,7 +643,6 @@ void cMgSmartball_pushswitch_c::SaveSnapshot() {
     }
 }
 
-/* Slot 2: clears the switch's trigger state. */
 void cMgSmartball_pushswitch_c::RestoreInitial() {
     cMgSmartball_object_c::RestoreInitial();
     mTriggered = 0;
@@ -735,9 +664,6 @@ int cMgSmartball_board_c::AnyLineActive() {
     return 0;
 }
 
-/* Slot 1: draws the eight scored lines with their lit cells, the nine cells
- * (a flipping one is sheared from the shared sine table) and the nine slot
- * markers. */
 void cMgSmartball_board_c::Update() {
     s32 i;
     s32 j;
@@ -890,7 +816,6 @@ void cMgSmartball_board_c::PaintCell(int idx, int *pos) {
     int b0;
     int b1;
     int kk;
-    /* volatile: the ROM narrows each fill value through its own stack halfword. */
     volatile u16 t1;
     volatile u16 t2;
     volatile u16 t3;
@@ -1134,9 +1059,6 @@ void cMgSmartball_board_c::ClaimCell(int i) {
     Sound::PlayBank2_2D(NCS_SE_MGM_AB_P_COMP);
 }
 
-/* Slot 0: spends the fanfare timer and replays its jingle, ages the eight
- * line timers, claims the cell the next ball in the drop strip lands on, and
- * spins claimed cells up to their 0x8000 stop. */
 static inline cMgSmartball_ball_c *GetObjBoard(dScMgSmartball_c *g, int i) {
     return i >= SMARTBALL_NUM_BALLS ? 0 : g->mpBalls[i];
 }
@@ -1146,7 +1068,6 @@ static inline void SetV2(Vector2 *p, int x, int y) {
     p->y = y;
 }
 
-/* Leftover: this form reproduces the body; other spellings come out longer. */
 void cMgSmartball_board_c::SaveSnapshot() {
     int i;
     int n;
@@ -1169,13 +1090,13 @@ void cMgSmartball_board_c::SaveSnapshot() {
             case 1:
                 Sound::PlayBank2_2D(NCS_SE_MGM_AB_BINGO1);
                 break;
-            case 2: // two lines
+            case 2:
                 Sound::PlayBank2_2D(NCS_SE_MGM_AB_BINGO2);
                 break;
-            case 3: // three lines
+            case 3:
                 Sound::PlayBank2_2D(NCS_SE_MGM_AB_BINGO3);
                 break;
-            case 4: // four lines or more
+            case 4:
             default:
                 Sound::PlayBank2_2D(NCS_SE_MGM_AB_BINGO4);
                 break;
@@ -1230,7 +1151,6 @@ void cMgSmartball_board_c::SaveSnapshot() {
     }
 }
 
-/* Slot 2: resets the board, reshuffles the cell order and clears all state. */
 void cMgSmartball_board_c::RestoreInitial() {
     int i;
     cMgSmartball_object_c::RestoreInitial();
@@ -1274,7 +1194,6 @@ int cMgSmartball_slot_c::ReelsStopped() {
 }
 
 void cMgSmartball_slot_c::BeginStop() {
-    /* Leftover: the stop counts are stored through a copy of `this`. */
     cMgSmartball_slot_c *c = this;
     int i;
     int *seed;
@@ -1287,7 +1206,7 @@ void cMgSmartball_slot_c::BeginStop() {
     mIsSlowingDown = 1;
     for (i = 0; i < SMARTBALL_NUM_REELS; i++) {
         mReelStopping[i] = 0;
-        c->mReelStopCount[i] = MG_RAND(SMARTBALL_NUM_REELS) + 3; // 3 to 5 symbols still to go
+        c->mReelStopCount[i] = MG_RAND(SMARTBALL_NUM_REELS) + 3;
     }
 }
 
@@ -1311,7 +1230,7 @@ void cMgSmartball_slot_c::UpdateSpin() {
             int ia;
             for (ia = 0; ia < SMARTBALL_NUM_REELS; ia++) {
                 int r = RandomIntInternal(&gMinigameRng.value);
-                mReelVel[ia].y += ((((u32)r >> 16) & RAND_15_MASK) * 0x20 >> 15) * 0x10; // 0 to 31 steps of 0x10 faster
+                mReelVel[ia].y += ((((u32)r >> 16) & RAND_15_MASK) * 0x20 >> 15) * 0x10;
                 if (mReelVel[ia].y >= FX32_CONST(3))
                     mReelVel[ia].y = FX32_CONST(3);
                 else
@@ -1325,12 +1244,12 @@ void cMgSmartball_slot_c::UpdateSpin() {
                 int v = mReelStopCount[ib];
                 if (v > 0) {
                     if (v <= SMARTBALL_REEL_BRAKE_SYMBOLS) {
-                        mReelVel[ib].y -= 0x10; // last two symbols: steady slowdown
+                        mReelVel[ib].y -= 0x10;
                         if (mReelVel[ib].y < FX32_CONST(0.125))
                             mReelVel[ib].y = FX32_CONST(0.125);
                     } else {
                         int r = RandomIntInternal(&gMinigameRng.value);
-                        mReelVel[ib].y -= ((((u32)r >> 16) & RAND_15_MASK) * 0x40 >> 15) + 0x32; // slowdown per frame: 50 to 113
+                        mReelVel[ib].y -= ((((u32)r >> 16) & RAND_15_MASK) * 0x40 >> 15) + 0x32;
                         if (mReelVel[ib].y <= FX32_CONST(0.5)) {
                             mReelStopping[ib] = 1;
                             mReelVel[ib].y = FX32_CONST(0.5);
@@ -1420,11 +1339,6 @@ void cMgSmartball_slot_c::UpdateSpin() {
     mSpinCooldown = SMARTBALL_SPIN_COOLDOWN;
 }
 
-/* Slot 1: draws the reel window and the three reels.
- * Leftover: inline_fn and the x mask are required; the reel loop is a
- * do-while (a for loop is 2 words off).
- * Kept (#821 r82): the empty `if (1) {}` in the first loop was inert and is
- * gone; plain additions for inline_fn -> same size, reel-loop bytes differ. */
 inline int inline_fn(int base, int offset) {
     return base + offset;
 }
@@ -1441,7 +1355,7 @@ void cMgSmartball_slot_c::Update() {
     i = 0;
     x = 0;
     do {
-        xo = (x - SMARTBALL_SLOT_REEL_PITCH) & 0xFFFFFFFFFFFFFFFF; // the all-ones mask is required for a match
+        xo = (x - SMARTBALL_SLOT_REEL_PITCH) & 0xFFFFFFFFFFFFFFFF;
         Mg_RenderSpriteBoth(sSmartballSlotReelEndSprite,
                             inline_fn(inline_fn(mCurrent.x >> 12, mReelOffset[i].x >> 12), xo),
                             inline_fn(mCurrent.y >> 12, mReelOffset[i].y >> 12), -1, SMARTBALL_LAYER_BACK);
@@ -1459,8 +1373,6 @@ void cMgSmartball_slot_c::Update() {
     } while (i < SMARTBALL_NUM_REELS);
 }
 
-/* Slot 0: runs the spin cooldown, the queued spins and the stop timer, then
- * steps the reels. */
 void cMgSmartball_slot_c::SaveSnapshot() {
     mSnapshot.x = mCurrent.x;
     mSnapshot.y = mCurrent.y;
@@ -1479,7 +1391,6 @@ void cMgSmartball_slot_c::SaveSnapshot() {
     UpdateSpin();
 }
 
-/* Slot 2: clears the reels, timers and sound handle. */
 void cMgSmartball_slot_c::RestoreInitial() {
     cMgSmartball_object_c::RestoreInitial();
     for (int i = 0; i < SMARTBALL_NUM_REELS; i++) {
@@ -1504,8 +1415,6 @@ cMgSmartball_slot_c::cMgSmartball_slot_c(dScMgSmartball_c *manager, int index, V
     mRadius = FX32_CONST(40);
 }
 
-/* Ball-vs-piranha test: the closed jaws, or the ring around the head while
- * biting. */
 int cMgSmartball_pakkun_c::CheckBall(int *pos) {
     Vector2 *v = (Vector2 *)pos;
     Vector2 d;
@@ -1580,7 +1489,6 @@ int cMgSmartball_pakkun_c::CheckBall(int *pos) {
     return d.LenSq() < FX32_CONST(20 * 20);
 }
 
-/* Slot 1: draws the chewing frames while biting, otherwise the idle pair. */
 void cMgSmartball_pakkun_c::Update() {
     if (mIsActive == 0)
         return;
@@ -1624,8 +1532,6 @@ void cMgSmartball_pakkun_c::Update() {
     }
 }
 
-/* Slot 0: bites the first ball that comes close, otherwise blinks between
- * the idle frames. */
 inline cMgSmartball_ball_c *GetObjPakkun(dScMgSmartball_c *g, int i) {
     return i >= SMARTBALL_NUM_BALLS ? 0 : g->mpBalls[i];
 }
@@ -1669,7 +1575,6 @@ void cMgSmartball_pakkun_c::SaveSnapshot() {
         mTriggered = 0;
 }
 
-/* Slot 2: clears the piranha's bite state. */
 void cMgSmartball_pakkun_c::RestoreInitial() {
     cMgSmartball_object_c::RestoreInitial();
     mTriggered = 0;
@@ -1697,7 +1602,6 @@ int cMgSmartball_dokan_c::CheckBall(int *b) {
     return 0;
 }
 
-/* Slot 1: draws the pipe as five stacked sprites. */
 void cMgSmartball_dokan_c::Update() {
     int flag = 0;
     if (mpManager->mPhase)
@@ -1713,7 +1617,6 @@ void cMgSmartball_dokan_c::Update() {
                         flag);
 }
 
-/* Slot 0: scores a ball that falls into the pipe mouth. */
 inline cMgSmartball_ball_c *GetObjDokan(dScMgSmartball_c *g, int i) {
     return i >= SMARTBALL_NUM_BALLS ? 0 : g->mpBalls[i];
 }
@@ -1750,7 +1653,6 @@ void cMgSmartball_dokan_c::SaveSnapshot() {
     }
 }
 
-/* Slot 2: forwards to the base reset. */
 void cMgSmartball_dokan_c::RestoreInitial() {
     cMgSmartball_object_c::RestoreInitial();
 }
@@ -1863,7 +1765,6 @@ void cMgSmartball_propeller_c::RebuildVerts() {
     mVertices[SMARTBALL_VERTS_PER_QUAD + SMARTBALL_PROP_TIP_B].y += mCurrent.y;
 }
 
-/* Slot 1: draws the two propeller caps rotated by the base angle. */
 void cMgSmartball_propeller_c::Update() {
     int b = (short)((((long long)FX_SinCosTable_[((unsigned short)mAngle >> 4) * 2 + 1] << 12) +
                      FX32_CONST(0.5)) >>
@@ -1884,10 +1785,6 @@ void cMgSmartball_propeller_c::Update() {
                          -1, SMARTBALL_LAYER_MID, &mtx);
 }
 
-/* Slot 0: steps the spin speed toward its target, advances the angle and
- * rebuilds the blades.
- * Leftover: the step writes through a short pointer; a plain assignment
- * produces a shorter body. */
 void cMgSmartball_propeller_c::SaveSnapshot() {
     mSnapshot.x = mCurrent.x;
     mSnapshot.y = mCurrent.y;
@@ -1906,7 +1803,6 @@ void cMgSmartball_propeller_c::SaveSnapshot() {
     RebuildVerts();
 }
 
-/* Slot 2: stops the propeller, resets its angle and rebuilds the blades. */
 void cMgSmartball_propeller_c::RestoreInitial() {
     cMgSmartball_object_c::RestoreInitial();
     mAngle = 0;
@@ -1921,7 +1817,6 @@ cMgSmartball_propeller_c::cMgSmartball_propeller_c(dScMgSmartball_c *manager, in
     mRadius = FX32_CONST(32);
 }
 
-/* Slot 1: draws the spring pair for the current level mode. */
 void cMgSmartball_spring_c::Update() {
     if ((mpManager->param1 & SMARTBALL_VARIANT_MASK) == 0) {
         Mg_RenderSpriteBoth(sSmartballSpringSprites[0], mCurrent.x >> 12, mCurrent.y >> 12, -1, 1);
@@ -1935,7 +1830,6 @@ void cMgSmartball_spring_c::Update() {
     }
 }
 
-/* Slot 0: touch-controlled spring: grab, drive, release, then fall back. */
 void cMgSmartball_spring_c::SaveSnapshot() {
     int slot;
     int held;
@@ -2003,7 +1897,6 @@ void cMgSmartball_spring_c::SaveSnapshot() {
     }
 }
 
-/* Slot 2: clears the sound handle, the only field this override resets. */
 void cMgSmartball_spring_c::RestoreInitial() {
     cMgSmartball_object_c::RestoreInitial();
     mSoundHandle = 0;
@@ -2033,7 +1926,6 @@ void cMgSmartball_ana_c::Swallow() {
     PlayBank2AtScreenX(NCS_SE_MGT_AMIDA_OK, mCurrent.x);
 }
 
-/* Slot 1: draws the hole, with a warning sprite while it holds a ball. */
 void cMgSmartball_ana_c::Update() {
     if (mHasBall == 1) {
         int v = mRespawnTimer;
@@ -2052,7 +1944,6 @@ void cMgSmartball_ana_c::Update() {
     Mg_RenderSpriteBoth(sSmartballAnaSprites[0], mCurrent.x >> 12, mCurrent.y >> 12, -1, SMARTBALL_LAYER_BACK);
 }
 
-/* Slot 0: counts down a swallowed ball, then serves the next one. */
 void cMgSmartball_ana_c::SaveSnapshot() {
     mSnapshot.x = mCurrent.x;
     mSnapshot.y = mCurrent.y;
@@ -2065,7 +1956,6 @@ void cMgSmartball_ana_c::SaveSnapshot() {
     mServed = 1;
 }
 
-/* Slot 2: clears the hole's state. */
 void cMgSmartball_ana_c::RestoreInitial() {
     cMgSmartball_object_c::RestoreInitial();
     mHasBall = 0;
@@ -2078,7 +1968,6 @@ cMgSmartball_ana_c::cMgSmartball_ana_c(dScMgSmartball_c *manager, int index, Vec
     mRadius = FX32_CONST(16);
 }
 
-/* Slot 1: draws the mushroom (variant 0) or its turning shell (variant 1). */
 void cMgSmartball_kinoko_c::Update() {
     switch (mVariant) {
     case 0:
@@ -2107,7 +1996,6 @@ void cMgSmartball_kinoko_c::Update() {
     }
 }
 
-/* Slot 0: scores a hit, then grows or shrinks the mushroom. */
 void cMgSmartball_kinoko_c::SaveSnapshot() {
     Vector2 pair;
     Vector2 bufA;
@@ -2170,7 +2058,6 @@ void cMgSmartball_kinoko_c::SaveSnapshot() {
     }
 }
 
-/* Slot 2: clears the hit state. */
 void cMgSmartball_kinoko_c::RestoreInitial() {
     cMgSmartball_object_c::RestoreInitial();
     mWasHit = 0;
@@ -2180,7 +2067,7 @@ void cMgSmartball_kinoko_c::RestoreInitial() {
 cMgSmartball_kinoko_c::cMgSmartball_kinoko_c(dScMgSmartball_c *manager, int index, Vector2 pos)
     : cMgSmartball_object_c(manager, index, pos) {
     mRadius = FX32_CONST(7);
-    mVariant = 2; // neither 0 (mushroom) nor 1 (shell): SpawnObjects sets the real one
+    mVariant = 2;
 }
 
 void cMgSmartball_ball_c::PlayHitSound(int a1, Vector2 *vel) {
@@ -2294,8 +2181,6 @@ void cMgSmartball_ball_c::PutInPlay() {
     Burst();
 }
 
-/* Tests the ball against the wing.
- * Leftover: the two wing reads stay member accesses on the manager. */
 int cMgSmartball_ball_c::HitWing(Vector2 *src) {
     cMgSmartball_wing_c *wing = mpManager->mpWing;
     if (wing == 0)
@@ -2629,9 +2514,7 @@ void cMgSmartball_ball_c::QueueBehind() {
     }
 }
 
-/* Leftover: the owner selection keeps its own address computation. */
-extern "C" { /* C linkage, as in the original .c file */
-
+extern "C" {
 void cMgSmartball_ball_c::UpdatePhysics() {
     int hitSlope = 0;
     int hitPropeller = 0;
@@ -2643,8 +2526,7 @@ void cMgSmartball_ball_c::UpdatePhysics() {
     int pass = 0;
     int depth;
     Vector2 work;
-    /* The entry velocity, for the hit sounds at the end. A Vector2 gets the
-       stack home the ROM stores it to and reloads it from. */
+
     Vector2 savedVel;
     Vector2 dist;
     Vector2 delta;
@@ -2656,7 +2538,6 @@ void cMgSmartball_ball_c::UpdatePhysics() {
     Vector2 hazardDelta;
     Vector2 correction;
     Vector2 kinokoPos;
-    /* One copy of the probe point per test: the ROM gives each call its own slot. */
     Vector2 respawnProbe;
     Vector2 slopeProbe;
     Vector2 exitProbe;
@@ -2798,10 +2679,6 @@ void cMgSmartball_ball_c::UpdatePhysics() {
                             hitExit = 1;
                             blocked = 1;
                         } else {
-                            /* Kept (#821 r94): a kinoko hit skips the dokan, pakkun, switch
-                             * and wing probes. `if (nearKinoko == 1 && (kinokoProbe = work,
-                             * HitKinokos(...) != 0)) {...} else {...}` is byte-identical, but
-                             * only through the comma operator, so the goto stays. */
                             if (nearKinoko == 1) {
                                 kinokoProbe = work;
                                 if (HitKinokos(&kinokoProbe) != 0) {
@@ -3140,9 +3017,7 @@ void cMgSmartball_ball_c::DrawMarker() {
     long long sq;
     int v;
     int i;
-    /* s[0] is the offset to the hole, s[2] the hole; s[1] is never read but
-       keeps the ROM's 0x24 frame (two named Vector2 locals give 0x1c and
-       move 11 words, measured). */
+
     Vector2 s[3];
 
     if (mIsActive == 0)
@@ -3186,7 +3061,6 @@ void cMgSmartball_ball_c::DrawMarker() {
                              ((mCurrent.y + FX32_CONST(0.5)) >> 12) + SMARTBALL_PLATE_DY, -1, SMARTBALL_LAYER_MID, 0);
 }
 
-/* Slot 1: draws the ball sprite for the current level mode. */
 void cMgSmartball_ball_c::Update() {
     int r2;
     if (mIsActive == 0)
@@ -3208,14 +3082,11 @@ void cMgSmartball_ball_c::Update() {
     }
 }
 
-/* Leaves `pos - last` in *delta; true when the ball has moved less than
- * 0x8000 since the last check. */
 static inline int HasBarelyMoved(Vector2 *delta, Vector2 *pos, Vector2 *last) {
     delta->SetDiff(pos, last);
     return delta->Len() < FX32_CONST(8);
 }
 
-/* Slot 0: the ball's frame -- expiry, freeze, goal zone, bounce and physics. */
 void cMgSmartball_ball_c::SaveSnapshot() {
     Vector2 vc;
     Vector2 vd;
@@ -3312,10 +3183,7 @@ void cMgSmartball_ball_c::SaveSnapshot() {
         pc.y = FX32_CONST(146);
         pd.x = FX32_CONST(224);
         pd.y = FX32_CONST(150);
-        /* Kept (#821 r94): the two ramp triangles share one bounce. A file-local
-         * InTriangle(obj, x, y, ...) inline joined with `||` is 0x554 against
-         * 0x53c, or the same size with one more saved register and a 0x70
-         * frame when it returns the call unnormalised. */
+
         if (PointInTriangle(&pa, &pb, &pc, &pd) != 0)
             goto bounce;
         pe.x = mCurrent.x;
@@ -3377,7 +3245,6 @@ void cMgSmartball_ball_c::SaveSnapshot() {
     mVel.Scale(dist);
 }
 
-/* Slot 2: resets the ball and every hit-test array. */
 void cMgSmartball_ball_c::RestoreInitial() {
     int i;
 
@@ -3454,7 +3321,6 @@ void cMgSmartball_object_c::SetVel(Vector2 *velocity) {
     mVel.y = velocity->y;
 }
 
-// leftover: member form DIFFs
 void CopyObjectVel(void *a, void *b) {
     int *out = (int *)a;
     cMgSmartball_object_c *object = (cMgSmartball_object_c *)b;
@@ -3466,7 +3332,6 @@ void GetObjectDelta(Vector2 *a, cMgSmartball_object_c *b) {
     a->SetDiff(&b->mCurrent, &b->mSnapshot);
 }
 
-// leftover: member form DIFFs
 void CopyObjectPos(void *a, void *b) {
     int *out = (int *)a;
     cMgSmartball_object_c *object = (cMgSmartball_object_c *)b;
@@ -3474,17 +3339,13 @@ void CopyObjectPos(void *a, void *b) {
     out[1] = object->mCurrent.y;
 }
 
-/* Slot 1: empty here; every child overrides it. */
 void cMgSmartball_object_c::Update() {}
 
-/* Slot 0: stores the current position as the previous one. */
 void cMgSmartball_object_c::SaveSnapshot() {
     mSnapshot.x = mCurrent.x;
     mSnapshot.y = mCurrent.y;
 }
 
-/* Restores the starting position.
-   Leftover: both loads happen before both stores. */
 void cMgSmartball_object_c::RestoreInitial() {
     s32 hi = mInitial.y;
     s32 lo = mInitial.x;
@@ -3510,7 +3371,6 @@ cMgSmartball_object_c::cMgSmartball_object_c(dScMgSmartball_c *manager, int inde
     mIsActive = 1;
 }
 
-/* Slot 25: forwards the graph callback to the minigame base. */
 int dScMgSmartball_c::OnGraphCallback3() {
     void *t = this;
     return ((dScMgBase_c *)t)->dScMgBase_c::OnGraphCallback3() != 0;
@@ -3525,7 +3385,6 @@ int dScMgSmartball_c::SparksActive() {
     return 0;
 }
 
-/* Seeds 0x18 sparks around a point, reusing free slots before random ones. */
 #define SPARK_RAND (((u32)RandomIntInternal(&gMinigameRng.value) >> 16) & RAND_15_MASK)
 void dScMgSmartball_c::EmitSparks(Vector2 *pair, int a3) {
     int count = 0;
@@ -3548,7 +3407,7 @@ void dScMgSmartball_c::EmitSparks(Vector2 *pair, int a3) {
         mSparks[i].mVel[1] = SMARTBALL_SPARK_SPEED;
         mSparks[i].mActive = 1;
         mSparks[i].mFrame = (SPARK_RAND * SMARTBALL_SPARK_LIFE) >> 15;
-        mSparks[i].mBursts = ((SPARK_RAND * 3) >> 15) + 5; // 5 to 7 bursts
+        mSparks[i].mBursts = ((SPARK_RAND * 3) >> 15) + 5;
         count++;
         mSparks[i].mAlt = a3;
         if (count >= SMARTBALL_SPARKS_PER_BURST)
@@ -3570,7 +3429,7 @@ void dScMgSmartball_c::EmitSparks(Vector2 *pair, int a3) {
         mSparks[i].mVel[1] = SMARTBALL_SPARK_SPEED;
         mSparks[i].mActive = 1;
         mSparks[i].mFrame = (SPARK_RAND * SMARTBALL_SPARK_LIFE) >> 15;
-        mSparks[i].mBursts = ((SPARK_RAND * 3) >> 15) + 5; // 5 to 7 bursts
+        mSparks[i].mBursts = ((SPARK_RAND * 3) >> 15) + 5;
         count++;
         mSparks[i].mAlt = a3;
     }
@@ -3583,13 +3442,13 @@ void dScMgSmartball_c::RenderSparks() {
             if ((param1 & SMARTBALL_VARIANT_MASK) == 0) {
                 int idx = mSparks[i].mFrame / SMARTBALL_SPARK_FRAMES_PER_SPRITE + SMARTBALL_SPARK_BASE_MAIN;
                 if (mSparks[i].mAlt != 0)
-                    idx += SMARTBALL_SPARK_FRAMES_PER_SPRITE; // the alternate burst: the next four sprites
+                    idx += SMARTBALL_SPARK_FRAMES_PER_SPRITE;
                 Mg_RenderSpriteBoth(sSmartballSparkSprites[idx], mSparks[i].mPos[0] >> 12,
                                     mSparks[i].mPos[1] >> 12, -1, 0);
             } else {
                 int idx = mSparks[i].mFrame / SMARTBALL_SPARK_FRAMES_PER_SPRITE + SMARTBALL_SPARK_BASE_ALT;
                 if (mSparks[i].mAlt != 0)
-                    idx += SMARTBALL_SPARK_FRAMES_PER_SPRITE; // the alternate burst: the next four sprites
+                    idx += SMARTBALL_SPARK_FRAMES_PER_SPRITE;
                 Mg_RenderSpriteBoth(sSmartballSparkSpritesAlt[idx], mSparks[i].mPos[0] >> 12,
                                     mSparks[i].mPos[1] >> 12, -1, 0);
             }
@@ -3607,7 +3466,7 @@ void dScMgSmartball_c::UpdateSparks() {
             mSparks[i].mPos[0] += mSparks[i].mVel[0];
             mSparks[i].mPos[1] += mSparks[i].mVel[1];
             len = ((const Vector2 *)mSparks[i].mVel)->Len();
-            len = len * 7 / 8; // 7/8 of the speed each frame
+            len = len * 7 / 8;
             if (((Vector2 *)mSparks[i].mVel)->Normalize())
                 ((Vector2 *)mSparks[i].mVel)->Scale(len);
             mSparks[i].mFrame++;
@@ -3727,8 +3586,6 @@ unsigned short dScMgSmartball_c::GetTile(int *pos) {
     return 0;
 }
 
-/* Moves each live dust puff, slows it to three quarters of its speed, and
- * retires it once mDustAge reaches 0xf. */
 void dScMgSmartball_c::UpdateDust() {
     int i;
     for (i = 0; i < SMARTBALL_NUM_DUST; i++) {
@@ -3737,7 +3594,7 @@ void dScMgSmartball_c::UpdateDust() {
             mDustPos[i].y += mDustVel[i].y;
             Vector2 &vel = mDustVel[i];
             int speed = vel.Len();
-            speed = speed * 6 / 8; // 3/4 of the speed each frame
+            speed = speed * 6 / 8;
             if (vel.Normalize()) {
                 vel.Scale(speed);
             }
@@ -3750,9 +3607,6 @@ void dScMgSmartball_c::UpdateDust() {
     }
 }
 
-/* Spawns up to four dust puffs at a point.
- * Leftover: Vector2's empty destructor keeps `v` in memory, and `sa` must be its
- * own assignment before the first product. */
 void dScMgSmartball_c::SpawnDust(int *origin) {
     int i;
     int j;
@@ -3765,8 +3619,8 @@ void dScMgSmartball_c::SpawnDust(int *origin) {
             {
                 u32 rnd1 = RandomIntInternal(&gMinigameRng.value);
                 u32 rnd2 = RandomIntInternal(&gMinigameRng.value);
-                int angB = (((rnd2 >> 16) & RAND_15_MASK) * DEG(180)) >> 16; // 0 to 90 degrees
-                int angA = (((rnd1 >> 16) & RAND_15_MASK) * DEG(720)) >> 16; // 0 to 360 degrees
+                int angB = (((rnd2 >> 16) & RAND_15_MASK) * DEG(180)) >> 16;
+                int angA = (((rnd1 >> 16) & RAND_15_MASK) * DEG(720)) >> 16;
                 s16 sinB = FX_SinCosTable_[(angB >> 4) * 2 + 1];
                 s16 sinA = FX_SinCosTable_[(angA >> 4) * 2 + 1];
                 s16 cosA;
@@ -3792,18 +3646,8 @@ void dScMgSmartball_c::SpawnDust(int *origin) {
 
 #pragma push
 #pragma opt_strength_reduction off
-/* Kept (#821): UpdateScores needs strength reduction off. Without it the
- * body is 0x128, not 0x118; indexed with SR on 0x11c (the ROM forms all
- * six slot addresses at the loop head), pointer locals 0x12c. Also measured
- * with SR on: references or pointers declared above the loop 0x12c, no
- * `continue` 0x128; indexed with a long counter 0x114, unsigned 0x11c,
- * u8 0x120, short or char 0x124. */
+
 void dScMgSmartball_c::UpdateScores() {
-    /* Kept (#821 r72): `&mPopupScore[i]` indexing is 0x128, `mPopupScore + i`
-       with a `Vector2 *popup = mPopupPos + i` is 0x11c, against 0x118.
-       r96: indexed under a block-scoped `for (int i ...)` is 0x11c with
-       or without the pragma; references declared inside the loop are
-       0x128 with it, 0x12c without. */
     char *o = (char *)this;
     int i;
     for (i = 0; i < SMARTBALL_NUM_POPUPS; i++) {
@@ -3916,8 +3760,6 @@ int dScMgSmartball_c::IsTableAtRest() {
 
 void dScMgSmartball_c::ResolveBallPair(int firstIndex, int secondIndex, u8 *firstObject,
                                        u8 *secondObject) {
-    // Leftover: keep the pair materialized in memory; direct casts keep the
-    // register assignment.
     Vector2 delta;
     Vector2 firstPos;
     Vector2 secondPos;
@@ -3983,7 +3825,6 @@ void dScMgSmartball_c::ResolveBallPair(int firstIndex, int secondIndex, u8 *firs
         CopyObjectVel(&secondSavedVelocity, secondObject);
         secondVelocity = secondSavedVelocity;
     }
-    // Rotate into the ball-to-ball line, swap the shared component, rotate back.
     firstVelocity.Rotate(-collisionAngle);
     secondVelocity.Rotate(-collisionAngle);
     {
@@ -4012,8 +3853,6 @@ void dScMgSmartball_c::CollideBalls() {
     }
 }
 
-/* Tears the whole table down and rebuilds it from the two tile maps.
- * Leftover: the spawn counters and the scan stores stay as written. */
 void dScMgSmartball_c::SpawnObjects() {
     Mg_SubmitScore(0);
 
@@ -4585,18 +4424,10 @@ void dScMgSmartball_c::SpawnObjects() {
     ResetSparks();
 }
 
-/* Kept (#821): Render needs strength reduction off (without it the body is
- * larger than the ROM's 0x10c0), and the locals below must stay in this order
- * (each one pins a stack slot). The tally and popup-score pointers still step
- * the byte view `g`: the ROM forms (this + i*4) + offset. */
 #pragma push
 #pragma opt_strength_reduction off
-/* Slot 9: the frame draw. On the result screen it reveals the tally rows one
- * at a time, then draws the side lamps, every board object and the score
- * popups. */
+
 s32 dScMgSmartball_c::Render() {
-    /* Kept (#821 r72): `&mLineTally[row]` and `&mAwardTally[j]` (or `+ row`,
-       `+ j`) give 0x10b8 against 0x10c0. */
     char *g = (char *)this;
     int col;
     int xpos;
@@ -4616,7 +4447,6 @@ s32 dScMgSmartball_c::Render() {
         xpos = SMARTBALL_TALLY_FIRST_Y;
         slot[0] = 0;
 
-        /* Cells row. */
         if (mCellTally > 0) {
             Mg_RenderSpriteBoth(sSmartballTallySprites[0], SMARTBALL_TALLY_ICON_X, xpos, -1, -1);
             Mg_DrawNumber(SMARTBALL_TALLY_VALUE_X, xpos, SMARTBALL_SCORE_CELL, 0, 0, 1, 0);
@@ -4628,7 +4458,6 @@ s32 dScMgSmartball_c::Render() {
             col++;
         }
 
-        /* Line rows. */
         limit = col * SMARTBALL_TALLY_REVEAL_FRAMES;
         for (row = 0; row < SMARTBALL_NUM_LINE_KINDS; row++) {
             if (mResultTimer >= limit && mLineTally[row] > 0) {
@@ -4637,7 +4466,6 @@ s32 dScMgSmartball_c::Render() {
                 Mg_DrawNumber(SMARTBALL_TALLY_VALUE_X, xpos, val, 0, 0, 1, 0);
                 i = GetGameLanguage();
                 Mg_RenderSpriteBoth(sSmartballTextSpritesByLanguage[i][SMARTBALL_TEXT_TIMES], SMARTBALL_TALLY_TIMES_X, xpos, -1, -1);
-                /* Leftover: stepped base, element 0. */
                 pcnt = ((dScMgSmartball_c *)(g + row * 4))->mLineTally;
                 Mg_DrawNumber(SMARTBALL_TALLY_COUNT_X, xpos, *pcnt, 0, 0, 0, 0);
                 Mg_DrawNumber(SMARTBALL_TALLY_TOTAL_X, xpos, val * *pcnt, 0, 0, 1, 0);
@@ -4647,7 +4475,6 @@ s32 dScMgSmartball_c::Render() {
             }
         }
 
-        /* Mushrooms. */
         if (mKinokoTally > 0 && mResultTimer >= col * SMARTBALL_TALLY_REVEAL_FRAMES) {
             Mg_RenderSpriteBoth(sSmartballKinokoSprites[0], SMARTBALL_TALLY_ICON_X, xpos, -1, -1);
             Mg_DrawNumber(SMARTBALL_TALLY_VALUE_X, xpos, SMARTBALL_SCORE_KINOKO, 0, 0, 1, 0);
@@ -4659,7 +4486,6 @@ s32 dScMgSmartball_c::Render() {
             col++;
         }
 
-        /* Pipes. */
         if (mDokanTally > 0 && mResultTimer >= col * SMARTBALL_TALLY_REVEAL_FRAMES) {
             Mg_RenderSpriteBoth(sSmartballDokanTallySprites[0], SMARTBALL_TALLY_ICON_X, xpos, -1, -1);
             Mg_DrawNumber(SMARTBALL_TALLY_VALUE_X, xpos, SMARTBALL_SCORE_DOKAN, 0, 0, 1, 0);
@@ -4671,7 +4497,6 @@ s32 dScMgSmartball_c::Render() {
             col++;
         }
 
-        /* Holes. */
         if (mAnaTally > 0 && mResultTimer >= col * SMARTBALL_TALLY_REVEAL_FRAMES) {
             Mg_RenderSpriteBoth(sSmartballAnaTallySprites[0], SMARTBALL_TALLY_ICON_X, xpos, -1, -1);
             Mg_DrawNumber(SMARTBALL_TALLY_VALUE_X, xpos, SMARTBALL_SCORE_ANA, 0, 0, 1, 0);
@@ -4683,10 +4508,8 @@ s32 dScMgSmartball_c::Render() {
             col++;
         }
 
-        /* Award rows. */
         limG = col * SMARTBALL_TALLY_REVEAL_FRAMES;
         for (j = 0; j < SMARTBALL_NUM_AWARDS; j++) {
-            /* Leftover: stepped base, element 0. */
             slot[1] = ((dScMgSmartball_c *)(g + j * 4))->mAwardTally;
             if (*slot[1] > 0 && mResultTimer >= limG) {
                 int mult;
@@ -4721,7 +4544,6 @@ s32 dScMgSmartball_c::Render() {
             }
         }
 
-        /* Bingos. */
         if (mBingoTally > 0 && mResultTimer >= col * SMARTBALL_TALLY_REVEAL_FRAMES) {
             Mg_RenderSpriteBoth(sSmartballTallySprites[SMARTBALL_NUM_LINE_KINDS + 1], SMARTBALL_TALLY_ICON_X, xpos, -1, -1);
             Mg_DrawNumber(SMARTBALL_TALLY_VALUE_X, xpos, SMARTBALL_SCORE_BINGO, 0, 0, 1, 0);
@@ -4733,7 +4555,6 @@ s32 dScMgSmartball_c::Render() {
             col++;
         }
 
-        /* Balls lost. */
         if (mOutTally > 0 && mResultTimer >= col * SMARTBALL_TALLY_REVEAL_FRAMES) {
             Mg_RenderSpriteBoth(sSmartballBallSprites[0], SMARTBALL_TALLY_ICON_X, xpos, -1, -1);
             Mg_DrawNumber(SMARTBALL_TALLY_VALUE_X, xpos, SMARTBALL_SCORE_ANA, 0, 0, 1, 0);
@@ -4745,7 +4566,6 @@ s32 dScMgSmartball_c::Render() {
             col++;
         }
 
-        /* Timer row. */
         if (mResultTimer >= col * SMARTBALL_TALLY_REVEAL_FRAMES) {
             if ((param1 & SMARTBALL_VARIANT_MASK) == 0)
                 Mg_RenderSpriteBoth(sSmartballTimerSprite[0], SMARTBALL_TALLY_TIMER_ICON_X, xpos, -1, -1);
@@ -4757,26 +4577,22 @@ s32 dScMgSmartball_c::Render() {
                 mResultTimer = SMARTBALL_RESULT_TOTAL_FRAMES;
         }
 
-        /* Continue prompt. */
         if (mPhase == SMARTBALL_RESULT && mResultTimer >= SMARTBALL_RESULT_PROMPT_FRAMES) {
-            if (col >= 7) // seven or more rows: the prompt sits at the bottom centre
-                DrawBlinkSprite(0x80, 0xa8); // prompt position, px: centre, low
-            else if (col == 6) // six rows
-                DrawBlinkSprite(0xe0, 0xa8); // right, low
+            if (col >= 7)
+                DrawBlinkSprite(0x80, 0xa8);
+            else if (col == 6)
+                DrawBlinkSprite(0xe0, 0xa8);
             else
-                DrawBlinkSprite(0xe0, 0xa0); // right, higher
+                DrawBlinkSprite(0xe0, 0xa0);
         }
     }
 
-    /* Sparks, except while draining on the main screen. */
     if ((param1 & SMARTBALL_VARIANT_MASK) != 0 || mDraining == 0)
         RenderSparks();
 
-    /* Score counters at the top of both screens. */
     Mg_DrawTopRightCounter(Mg_GetSubmittedScore(), SMARTBALL_SCORE_DIGITS);
     Mg_DrawTopLeftCounter(Mg_GetTopRecord());
 
-    /* Score popups. */
     {
         int sb;
         for (sb = 0; sb < SMARTBALL_NUM_POPUPS; sb++) {
@@ -4795,7 +4611,7 @@ s32 dScMgSmartball_c::Render() {
                     u = mPopupScore[sb];
                     if (u != 0) {
                         do {
-                            u /= 10; // next decimal digit
+                            u /= 10;
                             nd++;
                         } while (u != 0);
                     }
@@ -4806,7 +4622,7 @@ s32 dScMgSmartball_c::Render() {
                     u = *pcnt;
                     if (u != 0) {
                         do {
-                            u /= 10; // next decimal digit
+                            u /= 10;
                             nd++;
                         } while (u != 0);
                     }
@@ -4820,21 +4636,19 @@ s32 dScMgSmartball_c::Render() {
         }
     }
 
-    /* Dust puffs. */
     {
         int slot;
         for (slot = 0; slot < SMARTBALL_NUM_DUST; slot++) {
             if (mDustActive[slot] == 1) {
                 int idx = mDustAge[slot] / SMARTBALL_DUST_FRAMES_PER_SPRITE;
-                if (idx > 3) /* past sprite 3 the index falls back to 2 */
-                    idx = 2; /* the dust animation falls back to sprite 2 after sprite 3 */
+                if (idx > 3)
+                    idx = 2;
                 Mg_RenderSpriteBoth(sSmartballDustSprites[idx], mDustPos[slot].x >> 12,
                                     mDustPos[slot].y >> 12, -1, 0);
             }
         }
     }
 
-    /* Gate lamp, left. */
     {
         int v = mDrainTimer;
         int flag = 0;
@@ -4851,7 +4665,6 @@ s32 dScMgSmartball_c::Render() {
             Mg_RenderSpriteBoth(sSmartballSideSpritesAlt[flag], SMARTBALL_LAMP_LEFT_X, SMARTBALL_LAMP_Y, -1, 0);
     }
 
-    /* Gate lamp, right. */
     {
         int v = mDrainTimer;
         int flag = 0;
@@ -4868,7 +4681,6 @@ s32 dScMgSmartball_c::Render() {
             Mg_RenderSpriteBoth(sSmartballSideSpritesAlt[flag], SMARTBALL_LAMP_RIGHT_X, SMARTBALL_LAMP_Y, -1, -1);
     }
 
-    /* Draw every board object. */
     {
         int k;
         for (k = 0; k < mPropellerCount; k++)
@@ -4925,21 +4737,9 @@ s32 dScMgSmartball_c::Render() {
 
 #pragma pop
 
-/* Kept (#821): Behavior needs strength reduction off. Without it the body is
- * 0x620, not 0x604. The ROM's seven SaveSnapshot loops keep each table's
- * offset in a register hoisted above the loop, a shape only the integer
- * address below produces. Measured with SR on: mpBalls[i] 0x5e8 (with SR off
- * too; the offset folds into the load), and the same with an unsigned or long
- * counter; a short counter 0x628; `&mpBalls[i]`, a reference to mpBalls[i],
- * `i << 2` and a null-checked mpBalls[i] each 0x620. */
 #pragma push
 #pragma opt_strength_reduction off
-/* Slot 6: the scene's per-frame rules. Phase 0 updates every object, then the
- * score, dust and ball collisions, and advances the serve index; phase 1
- * slides in the result screen and waits for a touch; phase 2 stays there.
- * Leftovers: the slot addresses go through an intptr_t (the ROM keeps the
- * address in a register instead of folding it into an indexed load), and the
- * declarations below must keep C linkage and their `extern` keyword. */
+
 s32 dScMgSmartball_c::Behavior() {
     Vector2 vec;
 
@@ -5104,14 +4904,12 @@ s32 dScMgSmartball_c::Behavior() {
 #include "nitro/gx/g2.h"
 #include "types.h"
 #include "dScMgSmartball_c.h"
-/* Slot 18: starts a round and sets up both screen blends. */
-void dScMgSmartball_c::StartRound(int /* arg */) {
+void dScMgSmartball_c::StartRound(int ) {
     SpawnObjects();
     G2_SetBlendAlpha(0, SMARTBALL_BLEND_TARGETS, SMARTBALL_BLEND_EV1, SMARTBALL_BLEND_EV2);
     G2S_SetBlendAlpha(0, SMARTBALL_BLEND_TARGETS, SMARTBALL_BLEND_EV1, SMARTBALL_BLEND_EV2);
 }
 
-/* Slot 31: loads the option palette and tilemap for the sub screen. */
 void dScMgSmartball_c::InitSubScreenBg() {
     int f;
     G2S_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x0000,
@@ -5125,8 +4923,6 @@ void dScMgSmartball_c::InitSubScreenBg() {
     LoadCompressedFileAt(ASSET_D_2D_MG_BG_OPTION_NSC_BIN, G2S_GetBG1ScrPtr());
 }
 
-/* G2_SetOBJMode/G2_GetOBJColorParam: mode in attr0-1 bits 10-11, colour in
- * attr2 bits 12-15. */
 enum { GX_OAM_MODE_XLU = 1 };
 
 inline int G2_GetOBJColorParam(const OamAttr *oam_) {
@@ -5140,11 +4936,6 @@ inline void G2_SetOBJMode(OamAttr *oam_, int mode, int cParam) {
     oam->attr2 = (u16)((oam->attr2 & ~SMARTBALL_OAM_CPARAM_MASK) | (cParam << 12));
 }
 
-/* Slot 0: scene setup. Clamps the mode byte into mLevel, brings up both
- * screens' BG layers, loads the level's tile and palette sets, and spawns the
- * table.
- * Leftover: the mode byte needs both the mask and the (u8) cast, and the last
- * Pakkun G2_SetOBJMode reads its colour param from [2] instead of [2]+1. */
 s32 dScMgSmartball_c::InitResources() {
     void *f;
     s32 i;
@@ -5164,9 +4955,6 @@ s32 dScMgSmartball_c::InitResources() {
     DecompressLZ16(f, G2S_GetBG0CharPtr());
     Ov004_Deallocate(f);
     {
-        /* volatile: same stack round trip of the fill value as PaintCell.
-           r63: a plain 0, MI_CpuClear16, a u16 local and the SDK's static
-           inline MI_CpuFill16 (u16 data parameter) all give 0x8d4 of 0x8dc. */
         volatile u16 v;
         MI_CpuFill16(G2S_GetBG0ScrPtr(), (u16)(v = 0), SMARTBALL_RESULT_MAP_BYTES);
     }
@@ -5323,7 +5111,6 @@ s32 dScMgSmartball_c::InitResources() {
     return 1;
 }
 
-/* Slot 5: frees every board object, then chains to the base. */
 void dScMgSmartball_c::AfterCleanupResources(u32 vfSuccess) {
     if (vfSuccess != FBASE_PROCESS_SUCCESS)
         return;
@@ -5404,16 +5191,13 @@ void dScMgSmartball_c::AfterCleanupResources(u32 vfSuccess) {
     dScMgBase_c::AfterCleanupResources(vfSuccess);
 }
 
-/* The scene factory and its empty particle-element constructor. */
 void SmartballObj_ElemCtor(void);
 
-/* Builds the four heap arrays the destructor tears down. */
 inline dScMgSmartball_c::dScMgSmartball_c() {
     __cxa_vec_ctor(mSparks, SMARTBALL_NUM_SPARKS, sizeof(SmartballSpark), (ctor_t)SmartballObj_ElemCtor,
                    (dtor_t)SmartballObj_ElemDtor);
 }
 
-/* Allocates and constructs the scene; null if allocation fails. */
 void *dScMgSmartball_c_classInit(void) {
     return new dScMgSmartball_c;
 }

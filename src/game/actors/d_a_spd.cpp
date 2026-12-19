@@ -1,17 +1,3 @@
-//cpp
-/* Source is REVERSE of ROM order (highest address first). Do not reorder.
- *
- * deslop leftovers:
- *  - The state handlers and helpers carry coined names read off their bodies
- *    and the state table; no original names are recovered. SetState was
- *    Scuttlebug_SetState.
- *  - The position temporaries are Vector3 (measured: same object as the old
- *    POD twin).
- *  - The extern "C" preamble is hand-spelt: Vector3 parameters are written
- *    as pointers where the true types break the register convention.
- */
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum Scuttlebug_AssetId {
     ASSET_SPIDER_BMD = 0x0425,
     ASSET_SPIDER_WALK_BCA = 0x0426
@@ -34,21 +20,17 @@ enum Scuttlebug_AssetId {
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
-/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define SPD_INIT_RESOURCES_TIMER_FRAMES 60
 #define SPD_ST_WAIT_INIT_TIMER_FRAMES 30
 #define SPD_ST_LEAP_MAIN_TIMER_FRAMES 60
 #define SPD_ST_RECOIL_MAIN_TIMER_FRAMES 60
 #define SPD_ST_KNOCKED_AWAY_INIT_TIMER_FRAMES 45
 
-/* Collider masks: hit flags this actor reacts to / tests for (see DCC_* in dCc_c.h). */
 #define SPD_VULN_FLAGS (DCC_MEGA_CHARACTER | DCC_GROUND_POUND | DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_DIVE | DCC_EGG | DCC_EXPLOSION | DCC_YOSHI_TONGUE | DCC_FIRE | 0x20800)
 #define SPD_HIT_MASK (DCC_GROUND_POUND | DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_DIVE | DCC_EGG | DCC_EXPLOSION | DCC_FIRE | 0x20800)
 
-/* Opacity (0..31) of the drop shadow. */
 #define SPD_SHADOW_ALPHA 15
 
-/* mState values, named after the function that enters each one. */
 #define STATE_WAIT 0
 #define STATE_DROP 1
 #define STATE_WALK 2
@@ -59,69 +41,37 @@ enum Scuttlebug_AssetId {
 #define STATE_SPIT 7
 #define STATE_KNOCKED_AWAY 8
 
-/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_CLIP_BEHAVIOR 0x1
 #define MFLAG_YOSHI_MOUTH_A 0x20000
 #define MFLAG_YOSHI_MOUTH_B 0x40000
-#define SPD_PROFILE_FLAG_10000000 0x10000000 /* profile-authored mFlags bit (consumer not recovered), cleared while waiting and set once it walks */
-#define SPD_PROFILE_FLAG_80000 0x80000 /* mFlags bit cleared when it is spat out (unrecovered; the Yoshi-mouth bits are 0x20000 and 0x40000) */
+#define SPD_PROFILE_FLAG_10000000 0x10000000
+#define SPD_PROFILE_FLAG_80000 0x80000
 #define SPD_PERCENT 100
-#define SPD_COIN_COUNT 3 /* mCoinCount: coins it pays out when killed */
-#define SPD_DROP_BOUNCE_PERCENT 40 /* the drop bounce keeps this share of the fall speed */
-#define SPD_SPIT_BOUNCE_PERCENT 60 /* the spat-out bounce keeps this share */
-#define SPD_WALK_TURN_RATE 0x2bc /* angle units per frame it turns while walking and returning */
-#define SPD_FOOT_FRAME_B 8 /* walk-animation frames on which a foot comes down (and frame 0) */
+#define SPD_COIN_COUNT 3
+#define SPD_DROP_BOUNCE_PERCENT 40
+#define SPD_SPIT_BOUNCE_PERCENT 60
+#define SPD_WALK_TURN_RATE 0x2bc
+#define SPD_FOOT_FRAME_B 8
 #define SPD_FOOT_FRAME_C 0x17
 #define SPD_FOOT_FRAME_D 0x1f
-#define SPD_STEP_WINDOW 2 /* the leap's footstep sound plays within this many frames of each foot-down frame */
-#define SPD_LEAP_FOOT_B 8 /* first frames of the leap animation's three later windows */
+#define SPD_STEP_WINDOW 2
+#define SPD_LEAP_FOOT_B 8
 #define SPD_LEAP_FOOT_C 0x18
 #define SPD_LEAP_FOOT_D 0x20
 
-
-/* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_PLAYER 191
-
-/* ------------------------------------------------------------------------
- * Local value shapes carried from the legacy one-function files.
- * ------------------------------------------------------------------------ */
-
 
 typedef int (daSpd_c::*PMF)();
 
 typedef struct { PMF enter, run; } ScuttlebugStateRow;
 
-/* ------------------------------------------------------------------------
- * ABI imports.  One declaration per symbol, hand-reconciled: the generated
- * preamble carried these names with contradictory spellings from thirty-odd
- * source files.  By-value Vector3 parameters are spelt as pointers on
- * purpose -- the true type is passed differently and breaks the register
- * convention.
- * ------------------------------------------------------------------------ */
-
 extern "C" int AngleDiff(int a, int b);
 
 void PlayBank3SoundAtPosition(unsigned int id, const Vector3 *pos);
 
-/* dBgCh_Actr::Init's last two parameters are Vector3_16* (the S5_
- * back-references the pointer type). */
+ModelFile gSpiderModelFile(ASSET_SPIDER_BMD);
+AnimFile gSpiderWalkAnimationFile(ASSET_SPIDER_WALK_BCA);
 
-/* Intra-TU forward declarations.  mwccarm lays .text down in reverse source
- * order, so this file is written ROM-descending and nearly every intra-TU call
- * is a forward reference. */
-
-/* ------------------------------------------------------------------------
- * The model handle, the animation handle and the state table's eighteen
- * member pointers (nine {enter, run} rows), in static-initializer order:
- * the initializer constructs each handle, registers its destructor, then
- * copies the pointers from .data. InitResources feeds the model to
- * dExtSimpleModel_c::LoadFile and the animation to dExtFrameCtrl_c::LoadFile.
- * ------------------------------------------------------------------------ */
-ModelFile gSpiderModelFile(ASSET_SPIDER_BMD);          /* model */
-AnimFile gSpiderWalkAnimationFile(ASSET_SPIDER_WALK_BCA); /* anim  */
-
-/* The member pointers the initializer copies into the table. Each record is one
-   eight-byte {fn, adj} pair. */
 PMF sSpdStates[18] = {
     &daSpd_c::St_Wait_Init,   &daSpd_c::St_Wait_Main,        &daSpd_c::St_Drop_Init,
     &daSpd_c::St_Drop_Main,   &daSpd_c::St_Walk_Init,        &daSpd_c::St_Walk_Main,
@@ -134,9 +84,6 @@ PMF sSpdStates[18] = {
 daSpd_c *daSpd_c_classInit(void) {
     return new daSpd_c();
 }
-
-/* Pays the player mCoinCount coins (a cap coin if Yoshi is wearing the cap,
- * an egg coin otherwise). A child (param1 != 0) resets; the original dies. */
 
 void daSpd_c::OnTurnIntoEgg(daPly_c &player) {
     if (player.IsCollectingCap())
@@ -204,24 +151,17 @@ static inline int IsInYoshiMouth(dActor_c *actor) {
 int daSpd_c::Render() {
     if (IsInYoshiMouth(this) || !mState)
         return 1;
-    /* dExtAnmModel_c slot 5. The call stays virtual. */
     mAnmModel.Render(0);
     return 1;
 }
 
-/* Empty: the override exists only to occupy vtable slot 12. */
-
 void daSpd_c::OnPendingDestroy() {}
-
-/* Releases the two shared files. Never touches `this`. */
 
 int daSpd_c::CleanupResources() {
     gSpiderModelFile.Release();
     gSpiderWalkAnimationFile.Release();
     return 1;
 }
-
-/* Points mStateRow at one row of the table and tail-calls its entry handler. */
 
 void daSpd_c::SetState(int idx) {
     mStateRow = (ScuttlebugStateRow *)sSpdStates + idx;
@@ -232,8 +172,6 @@ void daSpd_c::CallStateEnter() {
     PMF *p = (PMF *)mStateRow;
     (this->**p)();
 }
-
-/* Call the state's per-frame handler, one slot further into the row. */
 
 void daSpd_c::RunState() {
     PMF *p = (PMF *)mStateRow + 1;
@@ -681,14 +619,9 @@ void daSpd_c::TryLeapAtPlayer() {
     SetState(STATE_LEAP);
 }
 
-/* Vtable slot 29. Ignores `this` and returns a constant. */
-
 int daSpd_c::OnAimedAtWithEgg() {
     return FX32_CONST(50);
 }
-
-/* Vtable slot 18. First non-inline virtual, so this is the key function:
- * the vtable is emitted with it and externalized (see the banner). */
 
 int daSpd_c::OnYoshiTryEat() {
     return YOSHI_EAT_HOLD;

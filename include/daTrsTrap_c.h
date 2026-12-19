@@ -1,23 +1,11 @@
-/* Big Boo's Haunt animated-furniture traps: the rising staircase (KAIDAN),
- * the tilting trapdoor (TERESAPIT), the sliding bookshelf (BOOKSHELF) and the
- * spinning merry-go-round (MERRYGOROUND). One class, four registry profiles --
- * every factory allocates 852 = 0x354 and stores _ZTV11daTrsTrap_c
- * (ov063), which is what proves a single class rather than four.
- * mIndex (from the spawn profile's actor id) selects the resource row and the
- * per-frame state body; the bodies themselves live in unnamed ov063 shards and
- * are reached through the .bss dispatch table, not through this header. */
 #ifndef DATRSTRAP_C_H
 #define DATRSTRAP_C_H
 
-/* daTrsTrap_c::mState for the bookshelf. */
 #define BOOKSHELF_STATE_WAIT_BOOKS 0
 #define BOOKSHELF_STATE_OPEN_CHIME 1
 #define BOOKSHELF_STATE_SLIDE 2
 #define BOOKSHELF_STATE_WAIT_CHIME_END 3
 
-/* daTrsTrap_c::mBookFlags for the bookshelf: one bit per BOOK_SWITCH pushed
- * (the right order is 1, then 1|2, then ALL), and PLAYER_NEAR once the player
- * has stood in front of the shelf, which makes the book switches retract. */
 #define BOOKSHELF_BOOKS_MASK 7
 #define BOOKSHELF_BOOKS_ALL 7
 #define BOOKSHELF_FLAG_PLAYER_NEAR 8
@@ -27,80 +15,56 @@
 #include "dActor_c.h"
 
 struct daTrsTrap_c : dActor_c {
-    dExtSimpleModel_c mModel;    /* 0x0d4 */
-    /* Set by the mesh-collision callback (LatchStandingActor) while the player
-       (actor 0xbf) stands on the trapdoor; cleared every Behavior frame. The
-       trapdoor state steers off its position, the merry-go-round off nullness. */
-    dActor_c *mStandingActor;    /* 0x124 */
-    /* The KAIDAN step this step follows: the master holds 0 and each child the
-       master's uniqueID, resolved through dActor_c::FindWithID by the rise
-       state. */
-    u32 mParentUniqueID;         /* 0x128 */
-    Vector3 mHomePos; /* 0x12c -- placement snapshot; the rise/slide states move mPos* off it */
-    s16 mAngVelX;     /* 0x138 -- per-frame tilt, added to mAngle.x by the trapdoor state */
-    s16 mAngVelY;     /* 0x13a -- per-frame spin, added to mAngle.y by the merry-go-round state */
-    s16 mAngVelZ;                /* 0x13c -- zeroed with the pair; no state reads it yet */
+    dExtSimpleModel_c mModel;
+
+    dActor_c *mStandingActor;
+
+    u32 mParentUniqueID;
+    Vector3 mHomePos;
+    s16 mAngVelX;
+    s16 mAngVelY;
+    s16 mAngVelZ;
     u8  pad_13e[0x2];
-    /* 0 KAIDAN, 1 TERESAPIT, 2 BOOKSHELF, 3 MERRYGOROUND. Indexes the model,
-       collision and CLPS rows and the Behavior dispatch table. */
-    s32 mIndex;                  /* 0x140 */
-    s32 mRiseProgress;           /* 0x144 -- KAIDAN rise counter, +8/frame toward the per-step limit */
-    u32 mSoundHandle;            /* 0x148 -- Sound::PlayLong in/out handle for the slide/spin loop */
-    u16 mStateTimer;             /* 0x14c -- frames in mState; Behavior bumps it, zeroes it on change */
-    u16 mSoundTimer;             /* 0x14e -- Sound::PlaySecretSound progress counter */
-    u8  mState;                  /* 0x150 */
-    /* (param1 >> 8) & 3: for KAIDAN the step index (0 master, 1-2 children),
-       selecting the rise limit; the secret-chime path is index 2. */
-    u8  mStepIndex;              /* 0x151 */
-    u8  mInitLatch;              /* 0x152 -- merry-go-round skips occupancy once, then latches this */
-    /* Merry-go-round occupancy: a rider stands on the mesh or the area is
-       showing. Written every frame; the Boo (daTrs_c, daTrs_c::IsTrapOccupied) reads it. */
-    u8  mOccupiedFlag;           /* 0x153 */
-    u8 mUnusedFlag;                  /* 0x154 -- zeroed by InitResources, no reader recovered */
-    /* KAIDAN release: the Boo's death path finds the master
-       step and raises this, and the rise state waits on it. */
-    u8  mTriggered;              /* 0x155 */
-    u8  mVisible;                /* 0x156 -- Render skips the model while clear */
-    /* Bookshelf trigger bits: low three ORed in by the book-switch callback
-       (OnBookSwitch), bit 3 set once the player is behind the shelf.
-       All three switches (0x7) starts the slide. */
-    u8  mBookFlags;              /* 0x157 */
-    s8  mSavedAreaId;            /* 0x158 -- bookshelf parks mAreaId here while forcing -1 */
+
+    s32 mIndex;
+    s32 mRiseProgress;
+    u32 mSoundHandle;
+    u16 mStateTimer;
+    u16 mSoundTimer;
+    u8  mState;
+
+    u8  mStepIndex;
+    u8  mInitLatch;
+
+    u8  mOccupiedFlag;
+    u8 mUnusedFlag;
+
+    u8  mTriggered;
+    u8  mVisible;
+
+    u8  mBookFlags;
+    s8  mSavedAreaId;
     u8  pad_159[0x3];
-    dBgW_KcMbg mMovingMeshCollider; /* 0x15c */
-    Matrix4x3 mClsnMat;          /* 0x324 -- rebuilt from placement every frame, handed to SetFile/Transform */
+    dBgW_KcMbg mMovingMeshCollider;
+    Matrix4x3 mClsnMat;
 
-    /* --- vtable ---
-     * Overrides of fBase_c virtuals, so each takes the base's slot whatever the
-     * order here; the destructor stays first-declared because it is the ABI key
-     * function. It is defined out of line at the top of d_a_trs_trap.cpp, so
-     * that TU is the one whose object carries the vtable. */
-    virtual ~daTrsTrap_c();          /* slots 16 (D1), 17 (D0) */
-    virtual s32 InitResources();     /* slot  0 -- ov063 */
-    virtual s32 CleanupResources();  /* slot  3 -- ov063 */
-    virtual s32 Behavior();          /* slot  6 -- ov063 */
-    virtual s32 Render();            /* slot  9 -- ov063 */
-    virtual void OnPendingDestroy(); /* slot 12 -- ov063 */
+    virtual ~daTrsTrap_c();
+    virtual s32 InitResources();
+    virtual s32 CleanupResources();
+    virtual s32 Behavior();
+    virtual s32 Render();
+    virtual void OnPendingDestroy();
 
-    /* The four per-variant state bodies, indexed by mIndex through the .bss
-       dispatch table sTrsTrapStates. Nothing in the ROM names them; three
-       follow N64's bhv_*_loop names for the same objects, the staircase's is
-       coined to match. */
-    void UpdateStaircase();    /* 0 KAIDAN    -- staircase rise */
-    void UpdateTiltingTrap();  /* 1 TERESAPIT -- trapdoor tilt */
-    void UpdateBookshelf();    /* 2 BOOKSHELF -- shelf slide */
-    void UpdateMerryGoRound(); /* 3 MERRYGOROUND -- spin */
+    void UpdateStaircase();
+    void UpdateTiltingTrap();
+    void UpdateBookshelf();
+    void UpdateMerryGoRound();
 
-    /* Called from Behavior and the merry-go-round state: the model matrix
-       refresh and the merry-go-round occupancy test. */
     void UpdateModelTransform();
     void UpdateClsnMatrix();
     int SettleStaircase(int);
     void UpdateOccupiedFlag();
 
-    /* Mesh-collision rider hook, defined in d_a_trs_trap_classinits.cpp.
-       InitResources stores OnMeshClsnTouch as mMovingMeshCollider's
-       callback word; it forwards the colliding actor to LatchStandingActor. */
     static void OnMeshClsnTouch(dBgW *, dActor_c *, dActor_c *);
     void LatchStandingActor(dActor_c *);
     void OnBookSwitch(int m);

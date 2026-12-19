@@ -8,8 +8,6 @@ extern void Sprite_SetAnimation(Ov007OamNode *node, int animIndex, int mode, int
 typedef char
     Ov007Work_selectedSlot_must_be_at_0x58[(int)&((Ov007Work *)0)->selectedSlot == 0x58 ? 1 : -1];
 
-/* While an item node slides in: on the first frame, node 1 (the banner)
- * shows the animation that matches the current button layout. */
 void ItemNode_PlayModeAnim(Ov007ItemNode *icon) {
     Ov007Item *item = icon->item;
     u16 id = item->id;

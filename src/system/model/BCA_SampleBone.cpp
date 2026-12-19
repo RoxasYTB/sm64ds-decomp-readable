@@ -1,10 +1,9 @@
-//cpp
 #include "types.h"
 #include "msl/stdlib.h"
 
-#define BCA_ANGLE_RANGE 0x1000 /* a 12-bit angle track value wraps at this */
+#define BCA_ANGLE_RANGE 0x1000
 #define BCA_ANGLE_MASK  0xfff
-#define BCA_SCALE_ONE   0x1000 /* a scale of 1.0 in 20.12 fixed point (the default) */
+#define BCA_SCALE_ONE   0x1000
 
 typedef struct {
     unsigned char b[3];

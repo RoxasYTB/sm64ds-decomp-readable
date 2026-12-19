@@ -1,7 +1,3 @@
-//cpp
-/* Frame-start/display-commit helpers, BG scroll shadows, 3D engine power
- * switches, and the sound-mode byte. mwccarm emits the bodies in reverse,
- * so the high sound-mode and display-bringup functions come first. */
 #include "types.h"
 #include "OAM.h"
 #include "dGraph_c.h"
@@ -16,8 +12,8 @@
 #include "nitro/hw/mmap_global.h"
 #include "nitro/mi/memory.h"
 
-#define DISPCNT_BG0_3D 8 /* REG_DISPCNT bit 3: BG0 shows the 3D engine */
-#define OAM_HIDDEN_ENTRY 0xc0 /* the fill word: attr0 0x00c0, entries hidden */
+#define DISPCNT_BG0_3D 8
+#define OAM_HIDDEN_ENTRY 0xc0
 
 extern "C" void Sound_SetOutputEffect(int mode);
 extern "C" void DisplayPowerOnStub(void);
@@ -32,8 +28,6 @@ extern "C" int Are3dEnginesPowered(void);
 
 class dFdBrightness_c;
 
-/* 3D engines are powered at boot. The three zero bytes after this are
-   ALIGNALL(4) before the next .data input. */
 u8 g3dEnginesPowered = 1;
 
 u8 gSubScreenLayers;
@@ -77,7 +71,7 @@ extern "C" void SetSoundMode(int mode) {
         Sound_SetOutputEffect(1);
         break;
     case 1:
-        Sound_SetOutputEffect(2); // effect 2 for sound mode 1
+        Sound_SetOutputEffect(2);
         break;
     default:
         Sound_SetOutputEffect(0);

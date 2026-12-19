@@ -3,9 +3,6 @@
 extern void Picker_SnapshotRest(Ov007Picker *picker);
 extern void Picker_TieGroupEnds(Ov007Picker *picker);
 
-/* Rebuilds the picker's links from its rest points (Picker_SnapshotRest,
- * Picker_TieGroupEnds, Picker_MeasureAllRestLinks, Picker_MeasureAllLinks), then
- * stops every point and clears posOffset. */
 void Picker_RebuildLinks(Ov007Picker *picker) {
     int i, j;
     Picker_SnapshotRest(picker);

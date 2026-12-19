@@ -1,9 +1,5 @@
-//cpp
 #include "nitro/fx/fx_cp.h"
 
-/* Splits value into digitCount base-`base` digits, digits[0] the lowest;
- * leading zeros above digits[0] become -1. Returns the count of significant
- * digits (0 for 0). */
 int Math_SplitDigits(int value, int digitCount, char *digits, int base) {
     int significant = 0;
     int foundFirst = 0;

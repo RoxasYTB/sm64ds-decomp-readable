@@ -3,10 +3,6 @@
 
 int Math_FindNearestPoint(VecFx32 *arr, int count, VecFx32 *target, int arg4, int *out);
 
-/* Picks the stroke point nearest target over every group (with flag set,
-   only points before limitGroup/limitIndex). Mode 0 then moves pos onto it,
-   mode 1 keeps the offset from it to pos, and mode 2 moves anchorPos onto
-   it, keeping pos's z, and re-measures `link`. */
 void Picker_Grab(Ov007Picker *self, VecFx32 *target, int flag) {
     self->hitGroup = self->hitIndex = -1;
 
@@ -16,8 +12,7 @@ void Picker_Grab(Ov007Picker *self, VecFx32 *target, int flag) {
     for (i = 0; i < self->groupCount; i++) {
         int best = Math_FindNearestPoint(self->groupPoints[i], self->groups[i]->pointCount, target,
                                        carry, &out);
-        /* The ROM tests flag twice (cmp r7,#0 / beq twice), so the
-           redundant `flag != 0` stays. */
+
         if (best != -1 &&
             (flag == 0 || (flag != 0 && (i < self->limitGroup ||
                                          (i == self->limitGroup && best < self->limitIndex))))) {

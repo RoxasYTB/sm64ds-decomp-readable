@@ -1,6 +1,3 @@
-//cpp
-/* Italian controller-mode texts (gControllerModeTextsIt: standard, touch, dual hand; dScStage_c picks them when GetOwnerLanguage() == 4). ov001 .data.
- * Each list is one object. attr3 0xffff ends an OamAttr list. */
 #include "OamAttr.h"
 #include "OAM.h"
 

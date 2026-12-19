@@ -1,11 +1,6 @@
-/* Load-bearing: the ROM build passes -Cpp_exceptions off. This function's
-   .text matches with exceptions left off, the same as the C body it replaces. */
 #include "types.h"
 #include "private/throw_context.h"
 
-/* CodeWarrior exception runtime: fill the handler's CatchInfo from the throw
- * context. A '*' type string marks a pointer catch: the handler gets a copy
- * of the adjusted pointer in mPointerCopy and mSublocation points at it. */
 void ThrowContext::SetupCatchInfo(int off, int add) {
     CatchInfo *info = (CatchInfo *)(mFP + off);
     info->mLocation = mLocation;

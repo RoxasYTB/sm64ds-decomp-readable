@@ -3,39 +3,17 @@
 
 #include "types.h"
 
-/* Cannon Shutter (CANNON_SHUTTER 14).
- *
- * RTTI _ZTI20daObjCannonShutter_c names the class daObjCannonShutter_c
- * (_ZTS is `20daObjCannonShutter_c`); overlay_actors and the
- * debug table name the profile CANNON_SHUTTER. Base is dBgActor_c
- * (RTTI edge _ZTI10dBgActor_c). The factory spelling
- * daObjCannonShutter_c_classInit (historical alias daObjCannonShutter_c_Spawn)
- * and g_profile_CANNON_SHUTTER (historical alias daObjCannonShutter_c_SpawnInfo)
- * are Tier B reconstructions -- evidence-bounded proposals, not recovered
- * SM64DS symbols.
- *
- * SIZE 0x330. dBgActor_c members end at 0x31e and sizeof rounds to 0x320;
- * pad_31e reuses that tail padding so mHomePos lands at 0x320. pad_31e is
- * not live -- it is alignment, not unk_31e.
- *
- * dBgActor_c.h FIRST so common.h beats dExtSimpleModel_c.h on Matrix4x3.
- */
-
 #ifdef __cplusplus
 
 #include "dBgActor_c.h"
 
 struct daObjCannonShutter_c : dBgActor_c {
     u8 pad_31e[0x2];
-    Vector3 mHomePos; /* 0x320 */
-    u8 mOpening;    /* 0x32c */
-    u8 mOpenPhase;  /* 0x32d */
-    u8 mCannonOpen; /* 0x32e */
+    Vector3 mHomePos;
+    u8 mOpening;
+    u8 mOpenPhase;
+    u8 mCannonOpen;
 
-    /* INLINE IS LOAD-BEARING. Out of line, mwccarm emits D0 before D1
-       (cartridge is D1 then D0) plus a D2 with no ROM
-       home. Empty body: this class adds no member with a destructor; the
-       vptr store and dBgActor_c's two member teardowns are synthesised. */
     virtual ~daObjCannonShutter_c() {}
 
     int Behavior();
@@ -48,6 +26,6 @@ struct daObjCannonShutter_c : dBgActor_c {
 typedef char
     daObjCannonShutter_c_size_must_be_0x330[sizeof(daObjCannonShutter_c) == 0x330 ? 1 : -1];
 
-#endif /* __cplusplus */
+#endif
 
-#endif /* DAOBJCANNONSHUTTER_C_H */
+#endif

@@ -1,75 +1,26 @@
-//cpp
-/* leftovers:
- * - CopyFileSaveData stays `extern "C"` under its cartridge name: callers in
- *   other TUs link it unmangled, and its body forwards to the member SaveFile.
- * - ClearSaveBlock likewise: the save-block wipe is a free function, kept C.
- * - MI_CpuFill8 and MI_CpuCopy8 are assembly
- *   primitives. Their local declarations below use the signatures at their
- *   definitions in src/engine/mi/MI_Memory.c.
- */
-/* arm9/SaveData -- the save-file manager: coin and star records, cannons,
- * character intros, cap-loss flags, file slots and the minigame block,
- * in one .text run. The run also carries the free
- * functions that
- * share this TU's concern: CopyFileSaveData copies a file block and either
- * records the active file or forwards to SaveFile, ClearSaveBlock zeroes the
- * whole save block, and ClearCapHeldByToad..PlayerRegainCap are the cap-flag
- * helpers (clear/set/test the 0x8000000<<character and 0x1000000<<character
- * bits) around NumGlowingRabbitsFound. The 0x8000000<<character bit says a
- * castle Toad holds that character's lost cap: d_a_ply_methods.cpp sets it
- * (SetCapHeldByToad) when a player comes back to the castle capless, the
- * variant-1 Toad in d_a_kinopio.cpp tests it (IsCapHeldByToad) to wear the cap
- * and hand it back, and picking the cap up (PlayerRegainCap, from
- * d_a_obj_mario_cap.cpp) clears it with the lost-cap bit. mwccarm emits .text in reverse source order, so the
- * definitions below run ROM-descending; the roster reads ROM-ascending.
- *
- *   SetMinigameRecord..IsMinigameUnlocked -- minigame record tables, seen and unlock bits.
- *   SetCoinRecordIfHigher..MarkGlowingRabbitFound -- coin and star records, cannons,
- *     minigame keys, character intros, the rabbit-count bit.
- *   NumGlowingRabbitsFound -- rabbit bits 20..27 of the flags word.
- *   ClearCapHeldByToad..PlayerRegainCap -- cap-flag clear/set/test helpers.
- *   PlayerLoseCap..CanPlayerHaveCap -- cap-loss flags on the live block.
- *   SaveCurrentFile..SetDefaultValuesMg -- file and minigame writes.
- *   CopyFileSaveData -- block copy + active-file record / SaveFile forwarder.
- *   EraseSaveFile..EraseAllSaveData -- slot and whole-block resets.
- *   ClearSaveBlock -- zero the save block.
- *
- * Every method is static: the ROM bodies take no `this` and reach the single
- * save block directly, declared here as a SaveBlock object
- * (include/SaveBlock.h): the current file (FileSaveData, 0x44 bytes), the minigame block
- * (MinigameSaveData, 0x2e4 bytes, cart slot 3) and the active-file byte at
- * 0x328. The declaration form matters to the bytes: on an `int[]` view
- * mwccarm keeps the block address in one register across MarkMinigameSeen's
- * branch, while the ROM reloads it per arm, which is what member access on a
- * struct object compiles to. The star bits (0x14), coin records (0x32) and
- * record tables (0x54) are reached through their own data_ symbols, as the
- * ROM's relocations name them.
- */
-
 #include "SaveData.h"
 #include "nitro/mi/memory.h"
 
-#define SAVE_FILE_CAP_LOST_FIRST   0x1000000u /* flags1 bits 24 to 27, one per character: the cap is lost */
-#define SAVE_FILE_CAP_TOAD_FIRST   0x8000000u /* flags1 bits 27 to 30, one per character: Toad holds the cap */
-#define SAVE_FILE_ALL_RABBITS      0x80u      /* flags1 bit 7: seven glowing rabbits found */
+#define SAVE_FILE_CAP_LOST_FIRST   0x1000000u
+#define SAVE_FILE_CAP_TOAD_FIRST   0x8000000u
+#define SAVE_FILE_ALL_RABBITS      0x80u
 #define SAVE_NUM_RABBITS_FOR_FLAG  7
-#define SAVE_RABBIT_ALL_BITS       0xf        /* the four character bits of one rabbit */
-#define SAVE_CHARACTER_BITS        4          /* a rabbit's caught bits: one per character, a nibble each */
-#define SAVE_STARS_PER_COURSE      8          /* bits of gCourseStarBits per course */
-#define SAVE_MINIGAMES_IN_LO_WORD  28         /* minigames 0 to 27 are in mg.seenLo, the rest in seenHi */
-#define SAVE_READ_RESULT_FRESH     2          /* ReadDataFromCart: no valid data, defaults were set up */
+#define SAVE_RABBIT_ALL_BITS       0xf
+#define SAVE_CHARACTER_BITS        4
+#define SAVE_STARS_PER_COURSE      8
+#define SAVE_MINIGAMES_IN_LO_WORD  28
+#define SAVE_READ_RESULT_FRESH     2
 
 extern "C" {
-extern int gMinigameRecords[][5];        /* the minigame record tables, at block + 0x54 */
-extern u8 gGameMode;                  /* gate byte read by CanPlayerHaveCap */
-extern u8 gCourseCoinRecords[];            /* coin records; local extern: no field on the byte array */
-extern unsigned char gCourseStarBits[]; /* star bits per course */
-extern unsigned char gLastCollectedStarId;   /* last collected star id */
-/* local extern: no header declares it */
+extern int gMinigameRecords[][5];
+extern u8 gGameMode;
+extern u8 gCourseCoinRecords[];
+extern unsigned char gCourseStarBits[];
+extern unsigned char gLastCollectedStarId;
 extern int SublevelToLevel(int levelID);
 }
-extern void ClearCapHeldByToad(void); /* forward: called by PlayerRegainCap above its definition */
-extern void UnlockMinigame(int minigame); /* forward: defined at the end of this file */
+extern void ClearCapHeldByToad(void);
+extern void UnlockMinigame(int minigame);
 
 void ClearSaveBlock(void) {
     MI_CpuClear8(&gSaveBlock, sizeof(gSaveBlock));
@@ -79,7 +30,7 @@ u32 SaveData::EraseAllSaveData() {
     u32 rc;
     rc = SaveData::EraseSaveFile(0, (char *)&gSaveBlock.file);
     rc |= SaveData::EraseSaveFile(1, (char *)&gSaveBlock.file);
-    rc |= SaveData::EraseSaveFile(2, (char *)&gSaveBlock.file); // the third save file slot
+    rc |= SaveData::EraseSaveFile(2, (char *)&gSaveBlock.file);
     SaveData::SetDefaultValuesMg(&gSaveBlock.mg);
     return rc | SaveData::SaveMinigames(&gSaveBlock.mg);
 }
@@ -218,7 +169,6 @@ int SaveData::NumGlowingRabbitsFound() {
     return count;
 }
 
-/* Sets flags2 bit (0x100000 << rabbit count). At 7 rabbits, also sets flags1 bit 0x80. */
 void MarkGlowingRabbitFound(void) {
     int count = SaveData::NumGlowingRabbitsFound();
     gSaveBlock.file.flags2 |= (FILE_FLAGS2_GLOWING_RABBIT_0 << count);
@@ -256,8 +206,6 @@ extern "C" int IsRabbitCaught(int rabbit, int character) {
     }
 }
 
-/* A rabbit's minigame key, collected by one character (daObj_Mip_Key_c):
-   marks it in the file and unlocks the minigame of the same index. */
 void CollectMinigameKey(int rabbit, int character) {
     int minigame = (rabbit << 2) | character;
     gSaveBlock.file.minigameRabbits |= 1 << minigame;
@@ -281,7 +229,7 @@ void OpenCannonInLevel(s8 levelID) {
 }
 
 int IsStarCollected(s32 courseID, s32 starID) {
-    return ((1 << starID) & gCourseStarBits[courseID]) & 0xff; // & 0xff: the result is a byte
+    return ((1 << starID) & gCourseStarBits[courseID]) & 0xff;
 }
 
 void CollectStar(int courseID, int starID) {
@@ -343,13 +291,6 @@ void SaveData::SetCoinRecordIfHigher(int courseID, u8 coins) {
         gCourseCoinRecords[courseID] = coins;
 }
 
-/* The minigame block's helpers, at the bottom of the TU's span. mg.unlocked
- * holds the unlocked-minigame bits: CollectMinigameKey sets bit
- * (rabbit << 2) | character there and in the file's minigameRabbits. mg.seenLo/seenHi are the minigame
- * menu's seen bits (ov005 dScMiniGm_c::IsNew reads "not seen", ClearNew sets
- * one). The record tables at block + 0x54, five words each, are what
- * src/minigames/d_s_mg_base.cpp reads and writes. */
-
 int IsMinigameUnlocked(int minigame) {
     return gSaveBlock.mg.unlocked & (1 << minigame);
 }
@@ -368,8 +309,6 @@ int IsMinigameUnseen(int minigame) {
     return res;
 }
 
-/* For minigame < 0x1c the byte store below shifts by a negative count, which
- * on ARM sets no bit; only the word store takes effect. */
 void MarkMinigameSeen(int minigame) {
     if (minigame < SAVE_MINIGAMES_IN_LO_WORD)
         gSaveBlock.mg.seenLo |= 1 << minigame;

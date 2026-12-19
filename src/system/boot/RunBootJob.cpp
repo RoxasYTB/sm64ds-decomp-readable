@@ -1,4 +1,3 @@
-//cpp
 #include "AsyncJob.h"
 #include "Memory.h"
 #include "Sound.h"
@@ -7,20 +6,17 @@
 
 extern void StartLink(void);
 extern "C" {
-
 extern void InitFileSystem(void);
 }
 
 extern void InitSound(void);
 extern "C" {
-
 extern int GetSoundMode(void);
 extern void SetSoundMode(int mode);
 }
 
 extern "C" u32 FS_TryLoadTable(void *p_mem, u32 size);
 extern "C" {
-
 extern void LoadOverlay(int id);
 extern void InitializeAssetHandleTable(void);
 extern void UnloadOverlay(int id);
@@ -32,14 +28,6 @@ extern int OVERLAY_0_ID;
 extern int OVERLAY_1_ID;
 extern char sRomArchiveName[];
 
-/* The boot job (dScBoot_c and the download-play scene start it through
- * AsyncJob_Start). A download-play child first runs the start-up steps
- * InitGame left out: the link start (StartLink), the file system
- * (InitFileSystem) and InitSound, then reapplies the sound mode. A card
- * boot loads the FS table into a heap block for the duration. Overlay 0
- * builds the asset handle table and is unloaded again, and overlay 1 stays.
- * A child loads sound group 0x2f with bank 0x36 and no font; a card boot
- * loads the initial sound group and font 0. */
 extern "C" void RunBootJob(int unused) {
     int isChild = MB_IsMultiBootChild();
     void *ptr;
@@ -64,7 +52,7 @@ extern "C" void RunBootJob(int unused) {
     }
     LoadOverlay((int)&OVERLAY_1_ID);
     if (isChild) {
-        Sound::LoadGroupAndSetBank(0x2f, 0x36); // a download-play child loads sound group 0x2f with bank 0x36
+        Sound::LoadGroupAndSetBank(0x2f, 0x36);
     } else {
         Sound::LoadInitialGroup(0);
     }

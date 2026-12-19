@@ -1,13 +1,6 @@
 #ifndef NITRO_FS_FILE_H
 #define NITRO_FS_FILE_H
 
-/* The file-handle half of the Nitro SDK's nitro/fs/file.h: the FS_FILE_STATUS_*
- * bits of FSFile.stat and the fs_file.c API (src/engine/fs/FS_File.c), under
- * the SDK's names with C linkage. The types are this SDK's layouts in
- * private/fs_views.h. The SDK's BOOL returns are spelled int: no shared header
- * here defines BOOL. Parameters unnamed: a named parameter here renumbers
- * every includer's @NNN. */
-
 #include "types.h"
 #include "private/fs_views.h"
 
@@ -22,7 +15,6 @@ extern "C" {
 #define FS_FILE_STATUS_IS_FILE 0x00000010
 #define FS_FILE_STATUS_IS_DIR 0x00000020
 
-/* FS_Init's DMA channel: none, the card is read by the CPU. */
 #define FS_DMA_NOT_USE ((u32)~0)
 
 void FS_Init(u32);
@@ -42,10 +34,7 @@ int FS_SeekFile(FSFile *, s32, FSSeekFileMode);
 }
 #endif
 
-/* The SDK's accessors as macros rather than its static inlines: a macro costs
- * an includer no @NNN numbers. FS_IsBusy is not here: fs_file.c keeps it as
- * its own static inline, and a macro of that name would rewrite it. */
 #define FS_GetLength(p_file) ((u32)((p_file)->prop.file.bottom - (p_file)->prop.file.top))
 #define FS_IsFile(p_file) (((p_file)->stat & FS_FILE_STATUS_IS_FILE) ? 1 : 0)
 
-#endif /* NITRO_FS_FILE_H */
+#endif

@@ -1,35 +1,11 @@
-//cpp
-/* The ARM9 side of the sound driver's command interface (the Nitro SDK's
- * SND_interface.c), arm9 .text.
- *
- * Each call packs its arguments into one SNDCommand from SND_command.c's
- * pool and queues it for the ARM7 driver. SNDi_SetPlayerParam and
- * SNDi_SetTrackParam write one field of the driver's SNDPlayer or SNDTrack;
- * the player and track setters are those two with the field's offset and
- * size.
- *
- * pret's pokediamond SND_interface.c defines these in this order, with
- * PushCommand_impl last. mwccarm emits the bodies in reverse, so the ROM
- * runs from PushCommand_impl up to SND_StartSeq.
- * The linker dropped what the game never calls. This SDK is older than
- * pret's, and its command numbers are lower (see SND_CMD_* below).
- * SND_SetTrackModDepth and SND_SetTrackModSpeed, which pret's file leaves
- * out, sit after SND_SetTrackPan in the order of pret's SND_interface.h.
- */
 #include "types.h"
 #include "nitro/snd/alarm.h"
 #include "nitro/snd/command.h"
 #include "nitro/snd/interface.h"
 
-#define SND_PARAM_SIZE_16 2 /* bytes of the parameter value */
+#define SND_PARAM_SIZE_16 2
 
 extern "C" {
-
-/* This SDK's command numbers. There is no SND_CMD_PREPARE_SEQ,
- * SND_CMD_START_PREPARED_SEQ or SND_CMD_SKIP_SEQ, so pause is 2 and
- * pret's 6..0x17 are 3 lower here. There is no SND_CMD_MASTER_PAN, so
- * pret's 0x19..0x1d are 4 lower. The invalidate commands are 3 lower
- * again. */
 #define SND_CMD_START_SEQ 0x00
 #define SND_CMD_STOP_SEQ 0x01
 #define SND_CMD_PAUSE_SEQ 0x02
@@ -53,7 +29,6 @@ extern "C" {
 #define SND_CMD_FLAG_BLOCK 0x1
 #define SND_ALARM_COUNT 8
 
-/* SNDPlayer and SNDTrack field offsets, from pret's SND_seq_shared.h. */
 #define SND_PLAYER_PRIO 0x04
 #define SND_PLAYER_EXT_FADER 0x06
 #define SND_PLAYER_TEMPO_RATIO 0x1a

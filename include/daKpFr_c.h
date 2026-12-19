@@ -6,29 +6,6 @@
 #include "dBgCh_Actr.h"
 #include "dActor_c.h"
 
-/* daKpFr_c is the ROM's own RTTI name for this class (this tree once coined it
- * FlameChompFire): the typeinfo _ZTI8daKpFr_c in ov070 names dActor_c as the sole base at offset 0, and the class's
- * vtable (31 slots, same count as dActor_c's) is what pairs it
- * to daKpFr_c_classInit (historical aliases daKpFr_c_Spawn and
- * FlameChompFire_Spawn).
- * The factory is `return new daKpFr_c()`, which calls the inherited
- * fBase_c::operator new (`_ZN7fBase_cnwEm`).
- *
- * The synthesized ctor constructs the three owned subobjects below at
- * 0xd4..0x130 in declaration order; D1 destroys them in exactly the reverse
- * order before chaining to dActor_c::~dActor_c -- two independent witnesses
- * for each member's type and offset.
- *
- * Own vtable slots, from the ROM table diffed against dActor_c's: 0
- * InitResources, 3 CleanupResources, 6 Behavior, 9 Render, 12
- * OnPendingDestroy, 16/17 the destructor pair, 18 OnYoshiTryEat. Every other
- * slot is inherited.
- *
- * The header this replaces was deliberately flat -- a non-deriving struct
- * whose leading "fields" duplicated dActor_c's storage -- because giving a
- * non-derived struct a virtual would have inserted a vptr and shifted every
- * offset. Deriving from dActor_c is what makes the declarations below honest.
- */
 struct daKpFr_c;
 typedef int (daKpFr_c::*daKpFrStateMethod)();
 
@@ -41,34 +18,27 @@ typedef char daKpFrState_size_must_be_0x10[
     sizeof(daKpFrState) == 0x10 ? 1 : -1];
 
 struct daKpFr_c : dActor_c {
-    dExtShadowModel_c        mShadowModel;           /* 0x0d4 */
-    dCcAc_c mdCcAc_c;    /* 0x0fc */
-    dBgCh_Actr       mWithMeshClsn;          /* 0x130 */
-    /* InitResources assigns IDENTITY_MATRIX4X3 into this slot.
-       UpdateShadow, called from Behavior, fills the translation and
-       passes it to DropShadowRadHeight. Render does not drop the shadow. */
-    Matrix4x3          mMatrix;                /* 0x2ec */
-    daKpFrState       *mStateMethods;          /* 0x31c */
-    s32                mStateResult;           /* 0x320 */
-    /* Two particle handles, effects 0x7f and 0x80, both fed back into
-       Particle::System::NewCleanParticle every Render, at mPos.y + 0x4b000.
-       [_ZN8daKpFr_c6RenderEv, now in src/game/actors/d_a_kp_fr.cpp] */
-    u32                mParticle1;             /* 0x324 */
-    u32                mParticle2;             /* 0x328 */
-    u8                 mStateTimer;            /* 0x32c */
+    dExtShadowModel_c        mShadowModel;
+    dCcAc_c mdCcAc_c;
+    dBgCh_Actr       mWithMeshClsn;
+
+    Matrix4x3          mMatrix;
+    daKpFrState       *mStateMethods;
+    s32                mStateResult;
+
+    u32                mParticle1;
+    u32                mParticle2;
+    u8                 mStateTimer;
     u8                 pad_32d[0x3];
 
-    /* Inline plus vtable instantiation is load-bearing: mwcc emits retail's
-       D1 then D0 pair, with no homeless D2. InitResources is the first
-       out-of-line virtual and anchors this TU's vtable/RTTI group. */
     virtual ~daKpFr_c() {}
 
-    virtual s32  InitResources();       /* slot 0 */
-    virtual s32  CleanupResources();    /* slot 3 */
-    virtual s32  Behavior();            /* slot 6 */
-    virtual s32  Render();              /* slot 9 */
-    virtual void OnPendingDestroy();    /* slot 12 */
-    virtual int  OnYoshiTryEat();       /* slot 18 */
+    virtual s32  InitResources();
+    virtual s32  CleanupResources();
+    virtual s32  Behavior();
+    virtual s32  Render();
+    virtual void OnPendingDestroy();
+    virtual int  OnYoshiTryEat();
 
     void UndoLedgeStep();
     void PutOut();
@@ -87,4 +57,4 @@ struct daKpFr_c : dActor_c {
 typedef char daKpFr_c_size_must_be_0x330[
     sizeof(daKpFr_c) == 0x330 ? 1 : -1];
 
-#endif /* DAKPFR_C_H */
+#endif

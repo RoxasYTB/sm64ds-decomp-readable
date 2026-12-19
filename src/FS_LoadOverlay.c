@@ -1,11 +1,9 @@
 #include "nitro/fs/overlay.h"
 #include "nitro/os/system.h"
 extern int myFS_LoadOverlayImage(FSOverlayInfo *info);
-/* The lcf: the end of main's .bss, where the overlay region starts (ov000 and
- * ov001 load there). */
+
 extern char ARM9_BSS_END[];
-/* The lcf: where the main arena starts, past main and every overlay. No overlay may
- * reach into it. */
+
 extern void SDK_MAIN_ARENA_LO(void);
 
 int FS_LoadOverlay(MIProcessor target, FSOverlayID id) {

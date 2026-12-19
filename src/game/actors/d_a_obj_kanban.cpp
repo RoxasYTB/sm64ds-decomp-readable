@@ -1,22 +1,3 @@
-//cpp
-/**
- * Wall sign Mario reads (KANBAN registry).
- *
- * With no player nearby, Behavior offers each colliding Mario a
- * conversation; with one talking, it runs a three-state script by
- * talk state -- approach check, walk-to check, then the message --
- * and releases the player when talk ends. InitResources loads the
- * sign model and lays the collider.
- *
- * What stays: Vec3_ApproachHorz / AngleDiff have no shared header.
- * What stays: daPly_c::SetSignAnim, the player's SetAnim wrapper,
- *   is still named by address. Naming belongs to the daPly_c TU.
- * What stays: Behavior copies the player's position through a scoped
- *   `const Vector3 &`. The ROM holds that base pointer, and a plain
- *   `tpos = tgt->mPos` is a word short.
- */
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum daObjKanban_c_AssetId { ASSET_OBJ_KANBAN_BMD = 0x0474 };
 
 #include "daObjKanban_c.h"
@@ -29,20 +10,15 @@ enum daObjKanban_c_AssetId { ASSET_OBJ_KANBAN_BMD = 0x0474 };
 #include "math/CalcLib.h"
 #include "player_talk_ids.h"
 
-#define OBJ_KANBAN_STAND_DIST FX32_CONST(90) /* the player stands this far in front of the sign */
-#define OBJ_KANBAN_STATE_TURN_TO_SIGN 2 /* talk step: turn the player to face the sign */
-#define OBJ_KANBAN_NO_MESSAGE 0xffff /* param1 when no message id is set */
-/* Actor IDs, named after the ROM debug name of their profile. */
+#define OBJ_KANBAN_STAND_DIST FX32_CONST(90)
+#define OBJ_KANBAN_STATE_TURN_TO_SIGN 2
+#define OBJ_KANBAN_NO_MESSAGE 0xffff
 enum daObjKanban_c_ActorId {
     ACTOR_PLAYER = 191,
 };
 
-/* The sign model's shared file; Cleanup releases it, Init loads it. Defined
- * at the end of this file so the constructor does not enter .text. */
 extern ModelFile gObjKanbanModelFile;
 
-/* Collider offset in .rodata: fx32 0, -40.0 (20.12), 0. A Vector3 global
- * would register ~Vector3() and leave the words for __sinit to store. */
 typedef struct {
     fx32 x;
     fx32 y;
@@ -50,22 +26,14 @@ typedef struct {
 } KanbanColliderOffset;
 extern const KanbanColliderOffset sKanbanColliderOffset = {0, -0x28000, 0};
 
-/* local extern: no shared header declares these. */
 extern "C" {
 extern int AngleDiff(int a, int b);
-
-/* the player side of the conversation */
 }
 
 #pragma defer_codegen off
 
-/* One out-of-line definition; mwccarm emits D1 and D0 from it, in that
- * order: its own vptr, then dCcAcPos_c (0x320), then dBgActor_c's
- * inlined, then dBgActor_c's dBgW_KcMbg and dExtSimpleModel_c, then dActor_c. */
 daObjKanban_c::~daObjKanban_c() {}
 
-/* One release. A wall sign owns exactly one shared file -- the sign
- * model -- and gives it back on the way out. */
 int daObjKanban_c::CleanupResources() {
     gObjKanbanModelFile.Release();
     return 1;
@@ -163,17 +131,10 @@ int daObjKanban_c::InitResources() {
     return 1;
 }
 
-/* The registry factory behind the KANBAN profile. `return new
- * daObjKanban_c()` is the whole body: the synthesized constructor is
- * what runs dBgActor_c's base step, stores the vptr and then
- * constructs the dCcAcPos_c at 0x320, in that order, and `operator
- * new` is fBase_c's. */
 daObjKanban_c *daObjKanban_c_classInit(void) {
     return new daObjKanban_c();
 }
 
-/* KANBAN registry row. Priorities are the registry id and the
- * render id; the clip words are 20.12. */
 extern "C" SpawnInfo<daObjKanban_c> g_profile_KANBAN = {
     daObjKanban_c_classInit, 0x00b7, 0x00a6, 0x00000002, 0x00060000, 0x00300000, 0x01000000, 0};
 

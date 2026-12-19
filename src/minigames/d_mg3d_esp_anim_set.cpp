@@ -1,16 +1,3 @@
-//cpp
-/* The MG_3DESP minigame scene (scene 0x185): dScMg3DEsp_c and
- * the two helper classes it embeds, dMg3DEspModel_c and dMg3DEspAnimSet_c.
- *
- * deslop leftovers:
- * - The scene's cards, rows and slots are the header's Card, Row and Slot
- *   arrays, indexed by element.
- * - EspCardOamAttr stands in for a card sprite's part record; RenderCards walks
- *   the list until f6 is 0xffff.
- * - dMg3DEspModel_c's mUnusedPosX..mUnusedPosZ are set by its constructor
- *   (0x8c000, 0x8c000, 0) and read nowhere in this unit (unused).
- */
-
 #pragma defer_codegen off
 
 #include "common.h"
@@ -49,68 +36,65 @@
 
 #define ESP3D_NUM_ROWS       3
 #define ESP3D_NUM_CARDS      5
-#define ESP3D_IDLE_DELAY_RANGE 16 /* a slot's delay is random in this range... */
-#define ESP3D_IDLE_DELAY_MIN 16   /* ...above this after it finishes... */
-#define ESP3D_START_DELAY_MIN 8   /* ...or this when it starts */
-#define ESP3D_PUSH_TIME_RANGE 32  /* a started slot's push time */
+#define ESP3D_IDLE_DELAY_RANGE 16
+#define ESP3D_IDLE_DELAY_MIN 16
+#define ESP3D_START_DELAY_MIN 8
+#define ESP3D_PUSH_TIME_RANGE 32
 #define ESP3D_PUSH_TIME_MIN 16
-#define ESP3D_MIN_LAYOUT_CARDS 2  /* sEsp3DCardLayoutByCount[0] lays out 2 cards */
-#define ESP3D_LAYOUT_ENTRY_SHORTS 2 /* a layout entry is the card's x then y */
-#define ESP3D_DIFFICULTY_2 2 /* indexes sEsp3DCardsPerDifficulty (0..3) */
+#define ESP3D_MIN_LAYOUT_CARDS 2
+#define ESP3D_LAYOUT_ENTRY_SHORTS 2
+#define ESP3D_DIFFICULTY_2 2
 #define ESP3D_DIFFICULTY_3 3
-#define ESP3D_FADE_MAX       0x10 /* mFade runs 0..0x10, the full range of a blend coefficient */
+#define ESP3D_FADE_MAX       0x10
 #define ESP3D_FADE_TICKS     4
 #define ESP3D_POLY_ID_A      0x1e
 #define ESP3D_POLY_ID_B      0x1f
 #define ESP3D_MAX_LEVEL      9998
 #define ESP3D_START_CREDITS  3
 #define ESP3D_ACCEL_BASE     0x10
-#define ESP3D_CENTER_X       0x80 /* the picked card moves to the screen center */
+#define ESP3D_CENTER_X       0x80
 #define ESP3D_CENTER_Y       0x30
 #define ESP3D_CENTER_RADIUS  6
 
-/* Screen layout, px. */
 #define ESP3D_TALLY_X        0xe0
 #define ESP3D_TALLY_Y        0x14
 #define ESP3D_BANNER_X       0x80
 #define ESP3D_LEVEL_BANNER_Y 0xa8
 #define ESP3D_GAME_OVER_BANNER_Y 0xa0
 
-/* Resource loading. */
 #define ESP3D_BG2_CHAR_OFFSET 0x4000
 #define ESP3D_BG_PLTT_OFFSET  0x1e0
 #define ESP3D_BG_PLTT_BYTES   0x20
-#define ESP3D_SCREEN_BYTES    0x800 /* one 32x32 BG screen */
+#define ESP3D_SCREEN_BYTES    0x800
 #define ESP3D_OBJ_PLTT_BYTES  0x100
 #define ESP3D_TOP_SCREEN_Y_OFFSET 0x20
 #define ESP3D_TOP_SCREEN_Y_OFFSET_ALT 0x10
 #define ESP3D_ANIM_PERIOD_FRAMES 30
-#define ESP3D_FLOAT_SOUND_FRAME_A 0x10 /* animation frames on which the float sound plays while the model waits */
+#define ESP3D_FLOAT_SOUND_FRAME_A 0x10
 #define ESP3D_FLOAT_SOUND_FRAME_B 0x50
 #define ESP3D_WAIT_SOUND_FRAME   0x39
-#define ESP3D_INTRO_SPARK_FRAME  0x1e /* frame of the start animation at which the sparks begin (also their period) */
+#define ESP3D_INTRO_SPARK_FRAME  0x1e
 #define ESP3D_INTRO_BLINK_PERIOD 0xf
 #define ESP3D_INTRO_BLINK_REPEATS 3
 #define ESP3D_SLOT_TYPE_IDLE     3
 #define ESP3D_SLOT_RAND          8
 #define ESP3D_SLOT_LAST_FRAME    7
-#define ESP3D_ROW_DECAYED        2    /* a row that has shrunk to its final size is drawn translucent */
-#define ESP3D_ROUND_RESULT       2    /* mRoundState while the answer is shown */
+#define ESP3D_ROW_DECAYED        2
+#define ESP3D_ROUND_RESULT       2
 #define ESP3D_RESULT_FRAMES      144
 #define ESP3D_WRONG_EXTRA_FRAMES 64
-#define ESP3D_REVEAL_FRAME       64   /* mTimer value at which the result sound and score update happen */
-#define ESP3D_TOUCH_HALF_W       0xa  /* a tap within this box (px) around a card picks it */
+#define ESP3D_REVEAL_FRAME       64
+#define ESP3D_TOUCH_HALF_W       0xa
 #define ESP3D_TOUCH_HALF_H       0x18
 #define ESP3D_PICK_FRAMES        32
-#define ESP3D_CARD_PICKED        2    /* the card was touched and is moving to the center */
+#define ESP3D_CARD_PICKED        2
 #define ESP3D_LEVEL_DIFF1        5
 #define ESP3D_LEVEL_DIFF2        0xa
 #define ESP3D_LEVEL_DIFF3        0xf
 #define ESP3D_NO_FLASH           0xff
 #define ESP3D_ESPER_ROUNDS       2
-#define ESP3D_IDLE_FRAMES        180  /* frames without a touch before the cards clear */
+#define ESP3D_IDLE_FRAMES        180
 
-/* File ids of the models, animations and texture sequences loaded below. */
 #define ASSET_ESP_CARD_BMD           0x01e7
 #define ASSET_ESP_CARD_BTP           0x01e8
 #define ASSET_ESP_CARD_OPEN_BCA      0x01e9
@@ -122,15 +106,12 @@
 #define ASSET_ESP_IRIE_BMD           0x01ef
 #define ASSET_IRIE_BACK_BMD          0x0202
 
-/* Files loaded by id: the ov000 file table and the archives name them. */
 #define ASSET_D_2D_MG_3D_ESP_NCG_BIN    0x0008
 #define ASSET_D_2D_MG_3D_ESP_NCL_BIN    0x0009
 #define ASSET_D_2D_MG_BG_3D_ESP_NCG_BIN 0x0012
 #define ASSET_D_2D_MG_BG_3D_ESP_NCL_BIN 0x0013
 #define ASSET_D_2D_MG_BG_3D_ESP_NSC_BIN 0x0014
 
-
-/* Indices into s3DEspPhaseTable, named after the state each row runs. */
 #define ESP_PHASE_DEAL    0
 #define ESP_PHASE_FADE    1
 #define ESP_PHASE_AWAIT   2
@@ -149,7 +130,6 @@ struct BMD_File;
 struct BTP_File;
 struct ModelComponents;
 
-/* The file handles: word 1 of a SharedFilePtr is its loaded file. */
 extern ModelFileA gEspCardModelFile;
 
 extern AnimFile gEspCardStartAnimFile;
@@ -206,19 +186,9 @@ extern int sMgClearBannerY;
 Matrix4x3 sEsp3DModelHomeMatrix = {0x1000, 0x0, 0x0,    0x0,     0x1000,  0x0,
                                  0x0,    0x0, 0x1000, 0x8c000, 0x8c000, 0x40000};
 
-/* Both models' starting matrix. InitResources copies it through a stack
-   temporary; copying it without the temporary removes 32 bytes. */
 Matrix4x3 sEsp3DIdentityMtx = {0x1000, 0x0, 0x0, 0x0, 0x1000, 0x0, 0x0, 0x0, 0x1000, 0x0, 0x0, 0x0};
 
-/* ---- dScMg3DEsp_c: the destructor (key function) ---------------------- */
-
-/* The body is empty: the members' destructors (reverse declaration order),
-   the vtable stores, mParticle's destruction and the chain to
-   ~dScMgBase_c are all compiler-generated; the deleting variant reaches
-   dScMgBase_c's operator delete. */
 dScMg3DEsp_c::~dScMg3DEsp_c() {}
-
-/* ---- dMg3DEspAnimSet_c ------------------------------------------------- */
 
 void dMg3DEspAnimSet_c::Render()
 {
@@ -297,7 +267,7 @@ void dMg3DEspAnimSet_c::InitResources()
         mModels[i].SetFile(bmd, 1, -1);
         mModels[i].SetAnim(bca, ANIM_PLAY_ONCE, mSpeed, 0);
         mMaterialChangers[i].SetFile(sEsp3DMaterialAnim, ANIM_PLAY_ONCE, mSpeed, 0);
-        mModels[i].SetPolygonID((i + 1) & 0xff) /* polygon IDs 1..3 */;
+        mModels[i].SetPolygonID((i + 1) & 0xff) ;
         mActive[i] = 0;
     }
     mRepeats = 0;
@@ -311,8 +281,6 @@ dMg3DEspAnimSet_c::~dMg3DEspAnimSet_c()
 }
 
 dMg3DEspAnimSet_c::dMg3DEspAnimSet_c() {}
-
-/* ---- dMg3DEspModel_c --------------------------------------------------- */
 
 void dMg3DEspModel_c::ResetTransform()
 {
@@ -468,12 +436,6 @@ dMg3DEspModel_c::dMg3DEspModel_c()
 {
 }
 
-/* ---- the round: helpers and states ------------------------------------- */
-
-/* The scene keeps its state machines in pointer-to-member tables the static
-   init copies into data_ov006_02141fxx: the three round states for
-   Behavior, four play phases for Play, five card states, three row states,
-   two slot states, four slot type handlers and three flash modes. */
 typedef void (dScMg3DEsp_c::*dScMg3DEsp_cState)();
 typedef void (dScMg3DEsp_c::*dScMg3DEsp_cObjState)(int);
 extern dScMg3DEsp_cState s3DEspRoundTable[];
@@ -490,8 +452,6 @@ void dScMg3DEsp_c::DrawBanner()
         DrawScoreTally(ESP3D_TALLY_X, ESP3D_TALLY_Y, 1);
 }
 
-/* Early-out once mFlashStep is set; otherwise set the embedded model's
-   mPolygonID to 0x1e and step mFlashStep. */
 void dScMg3DEsp_c::FlashQuick() {
     if (mFlashStep)
         return;
@@ -642,7 +602,7 @@ void dScMg3DEsp_c::SlotSetup(int idx) {
     mSlots[idx].mVisible = 1;
     mSlots[idx].mDelay = (u8)(MG_RAND(ESP3D_IDLE_DELAY_RANGE) + ESP3D_START_DELAY_MIN);
     mSlots[idx].mPushTime = (u8)(MG_RAND(ESP3D_PUSH_TIME_RANGE) + ESP3D_PUSH_TIME_MIN);
-    mSlots[idx].mType = sEsp3DSlotTypes[MG_RAND(2) /* the first two entries are the ones in use */];
+    mSlots[idx].mType = sEsp3DSlotTypes[MG_RAND(2) ];
 }
 
 void dScMg3DEsp_c::SlotFall(int idx)
@@ -655,7 +615,7 @@ void dScMg3DEsp_c::SlotFall(int idx)
     int sh = mSlots[idx].mLife >> 3;
     if (sh >= ESP3D_SLOT_LAST_FRAME)
         sh = ESP3D_SLOT_LAST_FRAME;
-    mSlots[idx].mFrame = ESP3D_SLOT_LAST_FRAME - sh; /* the sprite shrinks over the last 56 frames of life */
+    mSlots[idx].mFrame = ESP3D_SLOT_LAST_FRAME - sh;
     if (mSlots[idx].mLife != 0) {
         mSlots[idx].mLife -= 1;
         if ((s16)mSlots[idx].mLife < 0)
@@ -672,12 +632,12 @@ void dScMg3DEsp_c::SlotWait(int idx)
         if ((s16)mSlots[idx].mWait < 0)
             mSlots[idx].mWait = 0;
     } else {
-        mSlots[idx].mLife = MG_RAND(32) + 64; /* life in frames */
+        mSlots[idx].mLife = MG_RAND(32) + 64;
         mSlots[idx].mState = 1;
         mSlots[idx].mType = 0;
         mSlots[idx].mVisible = 0;
-        mSlots[idx].mX = MG_RAND(32) << 15; /* x: random column of 8 px, 20.12 */
-        mSlots[idx].mY = ((MG_RAND(16) << 3) + 0x40) << 12; /* y: 64 + random row of 8 px, 20.12 */
+        mSlots[idx].mX = MG_RAND(32) << 15;
+        mSlots[idx].mY = ((MG_RAND(16) << 3) + 0x40) << 12;
         mSlots[idx].mVelY = -FX32_CONST(0.125);
         mSlots[idx].mFrame = 0;
     }
@@ -704,7 +664,7 @@ void dScMg3DEsp_c::ResetSlots() {
         mSlots[i].mState = 0;
         mSlots[i].mType = 0;
         mSlots[i].mLife = 0;
-        mSlots[i].mWait = ((i & 0xf) << 3) << 2; /* slots start 32 frames apart, cycling every 16 */
+        mSlots[i].mWait = ((i & 0xf) << 3) << 2;
     }
 }
 
@@ -842,7 +802,7 @@ void dScMg3DEsp_c::RenderCards() {
                 if (mFade && !mCards[i].mState) {
                     G2_SetOBJMode(oam, GX_OAM_MODE_XLU, oam->cParam);
                 }
-                if (r7->f6 == 0xffff) /* terminator of the sprite list */
+                if (r7->f6 == 0xffff)
                     break;
                 r7++;
             }
@@ -896,7 +856,7 @@ void dScMg3DEsp_c::CardSeek(int i) {
         if (mTarget == mCards[i].mFace) {
             mCorrect = 1;
         } else {
-            if (MG_RAND(2) == 0) { /* a wrong card is accepted half of the time */
+            if (MG_RAND(2) == 0) {
                 mCorrect = 0;
             } else {
                 mTarget = mCards[i].mFace;
@@ -977,11 +937,7 @@ void dScMg3DEsp_c::UpdateCards()
 }
 
 extern const unsigned char sEsp3DCardsPerDifficulty[4] = {2, 3, 4, 5};
-/* Kept volatile (r63): the ROM reloads the layout pointer for mY after the
-   mX store. Typed as a plain int table or as a `[const] unsigned short
-   *[const]` pointer table, it is hoisted out of the deal loop (0x1b4 of 0x1bc). */
-/* Kept (#821 r79): an inline CardLayout(n) at both reads or the mY read only, and an inline
-   CardLayoutWord(n, k), are 0x1b4. */
+
 extern int volatile sEsp3DCardLayoutByCount[];
 
 void dScMg3DEsp_c::DealCards() {
@@ -1007,7 +963,7 @@ void dScMg3DEsp_c::DealCards() {
             k = MG_RAND(ESP3D_NUM_CARDS);
         } while (b[k] != 0);
         b[k] = 1;
-        a[i] = k & 0xff; // a[] holds bytes
+        a[i] = k & 0xff;
     }
     m = MG_RAND(n);
     v = mTarget;
@@ -1052,7 +1008,7 @@ void dScMg3DEsp_c::ClearCards() {
 void dScMg3DEsp_c::SetDifficulty()
 {
     int v = mLevel;
-    int mult = 2; /* flash modes to pick from */
+    int mult = 2;
     if (v >= ESP3D_LEVEL_DIFF3) {
         mDifficulty = ESP3D_DIFFICULTY_3;
     } else if (v >= ESP3D_LEVEL_DIFF2) {
@@ -1061,7 +1017,7 @@ void dScMg3DEsp_c::SetDifficulty()
         mDifficulty = 1;
     } else {
         mDifficulty = 0;
-        mult = 3; /* difficulty 0 picks one more mode */
+        mult = 3;
     }
     mFlashMode = MG_RAND(mult);
 }
@@ -1173,7 +1129,7 @@ void dScMg3DEsp_c::Results() {
                 quot++;
             }
             if (rem == 0 && quot != 0) {
-                if (quot <= ESP3D_ESPER_ROUNDS) /* the first two clears are plain Esper, later ones Super */
+                if (quot <= ESP3D_ESPER_ROUNDS)
                     Mg_SetNextBanner(MG_BANNER_ESPER);
                 else
                     Mg_SetNextBanner(MG_BANNER_SUPER_ESPER);
@@ -1232,18 +1188,11 @@ void dScMg3DEsp_c::Wait()
     mTimer = ESP3D_REVEAL_FRAME;
 }
 
-/* ---- dScMg3DEsp_c ------------------------------------------------------ */
-
-/* Vtable slot 20, OnNewRecord: frees the banner graphic in slot 8 when the
-   shared results state shows a new record. See dScMgBase_c.h. */
 void dScMg3DEsp_c::OnNewRecord()
 {
     FreeGfxSlotsById(MG_BANNER_GAME_OVER);
 }
 
-/* Vtable slot 18. The name is a placeholder borrowed from dActor_c by slot
-   index; see dScMgBase_c.h. The signature repeats the base declaration, or
-   mwcc appends a slot instead of overriding. */
 void dScMg3DEsp_c::StartRound(int a)
 {
     ResetRound();
@@ -1254,15 +1203,13 @@ void dScMg3DEsp_c::StartRound(int a)
     } else if (a == MG_STATE_GAME_OVER) {
         if (gMgScene != 0) gMgScene->mHudScore = 0;
         mLevel = 0;
-        if (mLevel > 9998) mLevel = 9998; /* the ROM keeps this clamp; 16 bytes */
+        if (mLevel > 9998) mLevel = 9998;
     }
     mEspModel.mMuted = 0;
     mEspModel.Reset();
     Mg_ShowBanner(MG_BANNER_LEVEL, ESP3D_BANNER_X, ESP3D_LEVEL_BANNER_Y, 1, -1, MG_BANNER_STYLE_AUTO);
 }
 
-/* Vtable slot 3. Releases the files of the two models; InitResources loads
-   mModel1 from the first handle and mModel2 from the second. */
 s32 dScMg3DEsp_c::CleanupResources()
 {
     gEspIrieModelFile.Release();
@@ -1270,8 +1217,6 @@ s32 dScMg3DEsp_c::CleanupResources()
     return 1;
 }
 
-/* Vtable slot 9. Calls four helpers, resets the camera, then draws the
-   first model, the dMg3DEspModel_c block and the second model. */
 s32 dScMg3DEsp_c::Render()
 {
     DrawBanner();
@@ -1286,7 +1231,6 @@ s32 dScMg3DEsp_c::Render()
     mCamera.mPos.z = FX32_CONST(64);
     mCamera.mFovAngle = DEG(16.875);
     Camera_UpdateMatrices(&mCamera);
-    /* dExtSimpleModel_c::data, at +8. Naming the member makes mwcc add the 8 in a separate instruction. */
     mTextureTransformer.Update(mModel1.data);
     mModel1.Render(0);
     mEspModel.Render();
@@ -1294,9 +1238,6 @@ s32 dScMg3DEsp_c::Render()
     return 1;
 }
 
-/* Vtable slot 6. Runs the current state from the member-function table,
-   indexed by mRoundState, then steps the slot table, the texture animation
-   and the dMg3DEspModel_c block. */
 s32 dScMg3DEsp_c::Behavior()
 {
     (this->*s3DEspRoundTable[mRoundState])();
@@ -1306,9 +1247,6 @@ s32 dScMg3DEsp_c::Behavior()
     return 1;
 }
 
-/* Vtable slot 0. Sets up the camera and both display engines, loads the two
-   models, the texture animation and the dMg3DEspModel_c block, then calls
-   StartRound(-1). */
 s32 dScMg3DEsp_c::InitResources()
 {
     Matrix4x3 identity;
@@ -1318,10 +1256,9 @@ s32 dScMg3DEsp_c::InitResources()
 
     gMainScreenLayers = DISPLAY_LAYER_BG0 | DISPLAY_LAYER_OBJ;
     gSubScreenLayers = DISPLAY_LAYER_OBJ;
-    G3X_SetFog(false, 0, 2 /* fog shift */, 0x1000 /* fog offset */);
+    G3X_SetFog(false, 0, 2 , 0x1000 );
     InitialiseVramGlobals();
 
-    /* main BG0CNT: priority 1 */
     G2_SetBG0Priority(1);
     Mg_SetTopScreenYOffset(ESP3D_TOP_SCREEN_Y_OFFSET_ALT);
 
@@ -1351,7 +1288,6 @@ s32 dScMg3DEsp_c::InitResources()
     mModel2.mat4x3 = identity;
 
     gSubScreenLayers |= DISPLAY_LAYER_BG2;
-    /* sub BG2CNT, then the sub BG2 scroll offsets */
     G2S_SetBG2Priority(0);
     G2S_BG2Mosaic(0);
     G2S_SetBG2Offset(0, 0);
@@ -1394,7 +1330,7 @@ s32 dScMg3DEsp_c::InitResources()
     Mg_ShowBanner(MG_BANNER_LEVEL, ESP3D_BANNER_X, ESP3D_LEVEL_BANNER_Y, 1, -1, MG_BANNER_STYLE_AUTO);
 
     sMgClearBannerX = ESP3D_BANNER_X;
-    sMgClearBannerY = ~0x3f; /* -64: the clear banner starts above the screen */
+    sMgClearBannerY = ~0x3f;
 
     mHudScore = 0;
 
@@ -1405,10 +1341,6 @@ dScMg3DEsp_c *dScMg3DEsp_c_classInit(void) {
     return new dScMg3DEsp_c;
 }
 
-/* Static-init globals (was the handwritten __sinit_ov006_02130a08 shard).
- * Retail order: the four model handles, the five animation handles, the
- * texture sequence, then the seven state tables, which the initializer
- * fills from mwcc's {fn, 0} literal for each &dScMg3DEsp_c member. */
 ModelFileA gEspIrieModelFile(ASSET_ESP_IRIE_BMD);
 ModelFileA gIrieBackModelFile(ASSET_IRIE_BACK_BMD);
 ModelFileA gEspCardModelFile(ASSET_ESP_CARD_BMD);
@@ -1457,5 +1389,4 @@ dScMg3DEsp_cState s3DEspFlashTable[3] = {
     &dScMg3DEsp_c::FlashQuick,
 };
 
-/* Hanachan round state through sHanaUsedIds. The spin angle is the first halfword. */
 unsigned short sHanaSpinAngle[0x26];

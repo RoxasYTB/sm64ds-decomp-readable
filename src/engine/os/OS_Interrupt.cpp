@@ -1,25 +1,9 @@
-//cpp
-/* The interrupt table and its masks (the Nitro SDK's os_interrupt.c), under
- * pret/pokediamond's OS_interrupt.c names.
- * Owns arm9 .text: the table init, the handler
- * setter and getter, the DMA and timer callback hooks and the IE/IF mask
- * setters. mwccarm emits .text in reverse source order, so the file reads
- * top-down from OS_InitIrqTable to OS_ResetRequestIrqMask.
- *
- * OS_IRQTable is the handler table, one entry per IE bit.
- * The four DMA channels (IE bits 8-11) and the four timers (IE bits 3-6) are
- * not handled through it: their handlers live in the callback table
- * OSi_IrqCallbackInfo (DMA 0-3, then timers 0-3), which the stubs in os_irqTable.c
- * (src/engine/os/OS_IrqTable.cpp) dispatch.
- */
-
 #include "nitro/os/interrupt.h"
 #include "nitro/os/thread.h"
 #include "nitro/hw/registers.h"
 
-// The DTCM queue keeps C linkage. The tables are in nitro/os/interrupt.h.
 extern "C" {
-extern OSThreadQueue OSi_IrqThreadQueue; /* os_irqHandler.c, in DTCM */
+extern OSThreadQueue OSi_IrqThreadQueue;
 
 OSIrqFunction OS_IRQTable[OS_IRQ_TABLE_MAX] = {
     OS_IrqDummy,   OS_IrqDummy, OS_IrqDummy, OSi_IrqTimer0, OSi_IrqTimer1, OSi_IrqTimer2,
@@ -29,9 +13,6 @@ OSIrqFunction OS_IRQTable[OS_IRQ_TABLE_MAX] = {
 };
 }
 
-
-// OS_InitThreadQueue(&OSi_IrqThreadQueue): this SDK's thread queue is a u16
-// mask of thread ids, so emptying it is a store of 0.
 extern "C" void OS_InitIrqTable(void) {
     OSi_IrqThreadQueue = 0;
 }
@@ -76,9 +57,6 @@ extern "C" OSIrqFunction OS_GetIrqFunction(OSIrqMask intrBit) {
     return 0;
 }
 
-
-// Installs a DMA channel's completion callback and enables its interrupt.
-// The entry stays armed only if the channel's interrupt was already enabled.
 extern "C" void OSi_EnterDmaCallback(u32 dmaNo, void (*callback)(void *), void *arg) {
     OSIrqMask imask = 1UL << (REG_OS_IE_D0_SHIFT + dmaNo);
 
@@ -87,11 +65,6 @@ extern "C" void OSi_EnterDmaCallback(u32 dmaNo, void (*callback)(void *), void *
     OSi_IrqCallbackInfo[dmaNo].enable = OS_EnableIrqMask(imask) & imask;
 }
 
-
-// Installs a timer's overflow callback and enables its interrupt. The SDK
-// indexes the entry as OSi_IrqCallbackInfo[timerNo + OSi_IRQCALLBACK_NO_TIMER0];
-// the ROM's three literals (table + 0x30 + field) are what this compiler
-// emits only when the offset is applied to the table before the index.
 extern "C" void OSi_EnterTimerCallback(u32 timerNo, void (*callback)(void *), void *arg) {
     OSIrqMask imask = 1UL << (REG_OS_IE_T0_SHIFT + timerNo);
 
@@ -132,8 +105,6 @@ extern "C" OSIrqMask OS_DisableIrqMask(OSIrqMask mask) {
     return old;
 }
 
-// Acknowledges the interrupts in mask and returns the requests that were
-// pending before.
 extern "C" OSIrqMask OS_ResetRequestIrqMask(OSIrqMask mask) {
     u16 ime = REG_IME;
     REG_IME = 0;

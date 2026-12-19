@@ -1,11 +1,3 @@
-//cpp
-/* dExtFrameCtrl_c::UpdateFileOffsets -- the BCA load-time fixup, arm9
- * The four offsets in a freshly loaded BCA file
- * are file-relative; rebase them into pointers.
- *
- * The four words are the scale, rotation and translation value arrays and
- * the per-bone track table; see BCA_File.h for the evidence.
- */
 #include "dExtFrameCtrl_c.h"
 #include "BCA_File.h"
 

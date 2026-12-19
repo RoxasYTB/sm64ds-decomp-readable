@@ -1,7 +1,5 @@
 #include "Ov007Picker.h"
 
-/* Resets the picker to drag mode at the origin: pos, restPos, anchorPos and
- * posOffset zero, an empty bounds rectangle, no hit and no limit. */
 void Picker_Reset(char *o)
 {
     Ov007Picker *picker = (Ov007Picker *)o;

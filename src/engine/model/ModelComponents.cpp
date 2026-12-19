@@ -1,66 +1,3 @@
-//cpp
-/* ModelComponents -- the bone/skeleton half of a loaded model (transforms at
- * +0x0c rebuilt from the BMD bone list),
- * 14 functions: Render, DrawBillboardDisplayList/DrawDisplayList/BindMaterial, UpdateVertsUsingBones,
- * UpdateBones, SampleBoneTree + 10 helpers.
- * The file takes the class name already used in the tree (include/dExtModel_c.h),
- * per Juan 2026-10-11.
- *
- * SCOPE: UndoStarted above Render stays out (a different object, PURE-C).
- * SampleBoneTree is the bone-tree walk UpdateBones forwards to. Next above is
- * BCA_SampleBone.cpp, a dExtSimpleModel_c leftover, and it stays out.
- *
- * mwccarm emits .text in reverse source order here, so definitions run from
- * the highest address (SampleBoneTree) down to the lowest (Render).
- * Descending order defines every in-span callee before its callers, so only
- * out-of-span callees need extern declarations.
- *
- * The two struct Node layouts the shards carried (BMD_ComposeBindPoseTree's full
- * f0..f2c record, ComposeBoneTree's f0..fc prefix) are one shared definition:
- * the short form is an exact prefix of the long one and ComposeBoneTree only
- * touches f0/f8/fa/fc, so every accessed offset is identical. The
- * BuildInverseBindMatrices Matrix4x3 typedef is dropped for include/dExtModel_c.h's; both
- * bodies use it opaquely through pointers. Five helpers are ModelComponents
- * members: under melonDS, r0 at DrawBillboardDisplayList, DrawDisplayList and
- * BindMaterial is always the `this` of the Render that called them, and r0
- * at ComposeBoneTree and SampleBoneTree is the `this` of UpdateVertsUsingBones,
- * UpdateBones or dExtSimpleModel_c::Virtual10's embedded components (or the
- * walk's own, recursing). The rest stay extern "C" under their existing
- * names: Matrix4x3_FromRotationTranslation writes a stack matrix, and the others were not
- * observed. BlendBones's UpdateVertsUsingBones call is spelled as the member
- * it is (dExtModel_c.h); the mangled extern the shard used would be a new
- * local redeclaration of a header member.
- */
-/* leftovers:
- * - Render is the member dExtModel_c.h declares; it walks modelFile->bones as
- *   BMD_Bone and materials as BMD_Material (BMD_File.h).
- * - MeshPart/MeshEntry are DrawBillboardDisplayList's Part/Entry renamed: DrawDisplayList's
- *   same-named records differ. The default scale is a VecFx32 copy-init of
- *   sUnitScale, the ROM's ldm/stm copy; an assignment scalarizes.
- * - DrawBillboardDisplayList walks include/private/mtx43.h's Mtx43 r[] rows. The
- *   Matrix4x3 this file sees through dExtModel_c.h is math/Matrix.h's
- *   rotation-plus-translation pair, with no per-axis rows, so the sites that
- *   view a transform, its local copies or a bone builder's int[12] as an
- *   Mtx43 or a Matrix4x3 carry reinterpret casts that emit no code. Its
- *   VecFx32 argument is Render's scale (sUnitScale, {1.0, 1.0, 1.0}, when
- *   null); callers hand it a Vector3 or a POD snapshot alike.
- * - ComposeBoneTree and SampleBoneTree take the BMD file bone (BMD_Bone) and
- *   read it through the local Node view (0x40 bytes, BMD_Bone's stride, so
- *   the child/sibling slots fa/fc step it as `n + n->fa`); BMD_Bone does not
- *   name the id and the parent/child/sibling offsets yet.
- * - SampleBoneTree passes BCA_SampleBone the bone's BCA_File track record; the
- *   int casts at that call fit the local extern's spelling, which is a banked
- *   declaration disagreement with the Ctx/Src definition.
- * - BindMaterial's halfSizes[] is block-copied from sTextureHalfSizes (the
- *   ROM's +0x284 load relocates against the table, so an init-list's
- *   anonymous .rodata would be a WRONG-DEST), and it reads materials through
- *   the local MaterialState: dExtModel_c.h types the pointer as the file's
- *   BMD_Material, whose layout the runtime record does not share.
- * - Render passes BindMaterial the material index it already holds in r1,
- *   so the call emits no argument move.
- * - DrawBillboardDisplayList's z-prefixed zero temps and the two/three constants keep the
- *   ROM's register schedule; the compact human form does not emit them.
- */
 #include "BCA_File.h"
 #include "dExtModel_c.h"
 #include "types.h"
@@ -76,22 +13,19 @@
 #include "nitro/gx/g3_util.h"
 #include "math/CalcLib.h"
 
-#define MODEL_TEXIMAGE_SIZE_S_SHIFT 20 /* texImageParam bits 20 to 22: log2 of the width in 8-texel steps */
-#define MODEL_TEXIMAGE_SIZE_T_SHIFT 23 /* bits 23 to 25: the same for the height */
+#define MODEL_TEXIMAGE_SIZE_S_SHIFT 20
+#define MODEL_TEXIMAGE_SIZE_T_SHIFT 23
 #define MODEL_TEXIMAGE_SIZE_MASK    7
-#define MODEL_BONE_NONE             0xff   /* a command byte without a bone */
-#define MODEL_TEXGEN_MODE_ENV       2      /* gTexCoordGenMode: environment mapping */
-#define MODEL_GX_DMA_CHANNEL        3      /* the DMA channel the display lists are sent on */
-#define MODEL_SCALE_SHIFT_BASE      12     /* scaleShift is added to the 20.12 fraction width */
-#define MODEL_MATERIAL_HIDDEN       0x80000000 /* materials[].flags: the material is not drawn */
+#define MODEL_BONE_NONE             0xff
+#define MODEL_TEXGEN_MODE_ENV       2
+#define MODEL_GX_DMA_CHANNEL        3
+#define MODEL_SCALE_SHIFT_BASE      12
+#define MODEL_MATERIAL_HIDDEN       0x80000000
 
-/* The four-pointer block at BMD_File::skin (UpdateFileOffsets rebases all
-   four). */
 struct Sub {
     unsigned char *bytes;
     unsigned short *halfs;
-    unsigned short *ranges; /* +8: {count, first} pairs, one per BMD_File::numWeightedMatrices
-                               matrix (ModelComponents_UpdateWeightedMatrices) */
+    unsigned short *ranges; 
     Matrix4x3 *blk;
 };
 
@@ -103,7 +37,6 @@ struct Node {
     int f24, f28, f2c;
     u8 pad_30[0x10];
 };
-
 
 struct Buf8 { s16 v[8]; };
 struct MeshPart {
@@ -118,25 +51,20 @@ struct MeshEntry {
 };
 struct Matrix3x3_Vecs { struct Vector3 v0, v1, v2; };
 
-/* The 0x30-byte runtime material ModelComponents::materials points at.
-   BuildFromBmd (Model4.cpp) builds one from each file BMD_Material, so the
-   layout is not BMD_Material's: dExtModel_c.h types the pointer as the file
-   record, and BTP_ApplyFrame reads the same record as its MaterialState. The
-   texture SRT words at 0x08..0x18 are the ones BTA_ApplyFrame (BTA) animates. */
 struct MaterialState {
-    u32 textureId;     /* 0x00 - index into BMD_File::textures */
-    u32 paletteId;     /* 0x04 - index into BMD_File::palettes */
-    fx32 texScaleS;    /* 0x08 */
-    fx32 texScaleT;    /* 0x0c */
-    u16 texRotation;   /* 0x10 - 4096 to the turn */
-    u16 pad_12;        /* 0x12 */
-    fx32 texTransS;    /* 0x14 */
-    fx32 texTransT;    /* 0x18 */
-    u32 texImageParam; /* 0x1c - the file's word ORed with the texture's flags */
-    u32 texPlttBase;   /* 0x20 */
-    u32 polygonAttr;   /* 0x24 - bit 31 hides the material (Render) */
-    u32 difAmb;        /* 0x28 */
-    u32 speEmi;        /* 0x2c */
+    u32 textureId;
+    u32 paletteId;
+    fx32 texScaleS;
+    fx32 texScaleT;
+    u16 texRotation;
+    u16 pad_12;
+    fx32 texTransS;
+    fx32 texTransT;
+    u32 texImageParam;
+    u32 texPlttBase;
+    u32 polygonAttr;
+    u32 difAmb;
+    u32 speEmi;
 };
 
 extern "C" {
@@ -156,13 +84,11 @@ void Matrix3x3_NormalizeRows(void *src, void *dst);
 void G3_MultMtx33(void *m);
 }
 
-/* Unit scale Render copies, and the half-extent steps BindMaterial copies. */
 #pragma cplusplus off
 VecFx32 sUnitScale = {0x1000, 0x1000, 0x1000};
 struct Buf8 sTextureHalfSizes = {{4, 8, 16, 32, 64, 128, 256, 512}};
 #pragma cplusplus on
 extern int gModelRenderScale;
-/* Identity, used when Render is given no matrix. */
 extern const int sIdentityMatrix4x3[12] = {0x1000, 0, 0, 0, 0x1000, 0, 0, 0, 0x1000, 0, 0, 0};
 extern void *gModelRenderMatrix;
 extern u8 gTexCoordGenMode;
@@ -175,11 +101,6 @@ void MTX_Concat33(void *a, void *b, void *dst);
 void MTX_Copy33To44_(void *a, void *b);
 }
 
-
-/* Bone-tree walk. UpdateBones forwards here. Samples each
- * bone's pose with BCA_SampleBone (which stays out) from the model's
- * animation, or from the bone's own override once one is met, ORs in the
- * parent's scaled flag, and recurses on the node's child and sibling slots. */
 void ModelComponents::SampleBoneTree(BMD_Bone *fileBone, BCA_File *file, int frame) {
     struct Node *node = (struct Node *)fileBone;
     int idx = node->f0;
@@ -197,9 +118,6 @@ void ModelComponents::SampleBoneTree(BMD_Bone *fileBone, BCA_File *file, int fra
         SampleBoneTree(fileBone + node->fc, anim, frame);
 }
 
-/* ModelComponents::UpdateBones(BCA_File*, int) -- apply a bone
- * animation frame. Forwards to SampleBoneTree with this, the BMD bone table
- * (modelFile->bones), the BCA file, and the frame index. */
 void ModelComponents::UpdateBones(BCA_File *file, int frame)
 {
     SampleBoneTree(modelFile->bones, file, frame);
@@ -263,10 +181,6 @@ void ModelComponents::ComposeBoneTree(BMD_Bone *fileBone) {
         ComposeBoneTree((BMD_Bone *)(n + n->fc));
 }
 
-/* ModelComponents::UpdateVertsUsingBones() -- reset the per-bone
- * transform array to identity, then rebuild vertex positions from the BMD
- * bone list via ComposeBoneTree. The bones pointer passed to the helper is
- * modelFile->bones (BMD_File @0x08), not the ModelComponents::bones field. */
 void ModelComponents::UpdateVertsUsingBones()
 {
     MTX_Identity43_(transforms);
@@ -335,15 +249,11 @@ void ModelComponents_UpdateWeightedMatrices(ModelComponents *self) {
     dst = &self->transforms[tbl->numBones];
     for (i = 0; i < tbl->numWeightedMatrices; i++) {
         unsigned short *arr = ((struct Sub *)tbl->skin)->ranges;
-        ModelComponents_BlendWeightedMatrix(self, arr[2 * i], arr[2 * i + 1], dst); // pairs of (matrix, weight) entries: two words each
+        ModelComponents_BlendWeightedMatrix(self, arr[2 * i], arr[2 * i + 1], dst);
         dst++;
     }
 }
 
-/* Material bind, called by Render before each display list:
- * sends material idx's polygon attributes, colours and texture parameters to
- * the geometry engine, keeps the texture-coordinate generation mode in
- * gTexCoordGenMode, and sets up that mode's texture transform. */
 void ModelComponents::BindMaterial(int idx) {
     const MaterialState &mat = ((const MaterialState *)materials)[idx];
 
@@ -357,22 +267,8 @@ void ModelComponents::BindMaterial(int idx) {
     gTexCoordGenMode = texImageParam >> 30;
     switch (gTexCoordGenMode) {
     case GX_TEXGEN_TEXCOORD: {
-        /* Load the texture SRT as the texture matrix: the rotation is
-           corrected for the texture's aspect ratio and the translation is
-           scaled by its size. */
         G3_MtxMode(GX_MTXMODE_TEXTURE);
 
-        /* The volatile read keeps textureId's load ahead of the textures
-           pointer's. Read plainly -- in the subscript, through a named
-           local, beside a named textures/file local, through an inline
-           accessor, or at any statement position tried -- the ROM's
-           `ldr r5,[r7]; ldr r4,[r4,#0x18]; mla r6,r5,r0,r4` at +0xa8 comes
-           out with the two loads and their registers swapped (3 words).
-           Re-measured (#821 r17): the id loaded into the dead texImageParam,
-           a pointer `textures + textureId`, or the rotation index in its own
-           local ahead of tex are each 3 words off; tex after sin/cos is 7. */
-        /* Kept (#821 r79): a static TextureIdOf(mat) accessor in the subscript, textures +
-           textureId, and a BMD_Texture pointer are each 3 words off. */
         u32 textureId = *(volatile const u32 *)&mat.textureId;
         const BMD_Texture &tex = modelFile->textures[textureId];
         s16 sin = FX_SinIdx((u16)(mat.texRotation << 4) >> 4);
@@ -404,10 +300,6 @@ void ModelComponents::BindMaterial(int idx) {
     }
 
     case GX_TEXGEN_NORMAL: {
-        /* Half the texture's S and T sizes, {4, 8, ..., 512}: block-copied
-           from sTextureHalfSizes, since the ROM's load at +0x284 relocates
-           against the table itself (an init-list's anonymous .rodata would
-           be a WRONG-DEST). */
         struct Buf8 halfSizes;
         halfSizes = sTextureHalfSizes;
         int sizeS = (texImageParam >> MODEL_TEXIMAGE_SIZE_S_SHIFT) & MODEL_TEXIMAGE_SIZE_MASK;
@@ -419,7 +311,6 @@ void ModelComponents::BindMaterial(int idx) {
     }
     }
 }
-
 
 struct Part {
     int count;
@@ -530,7 +421,7 @@ void ModelComponents::DrawBillboardDisplayList(int index, Matrix4x3 *mtx, const 
             do {
                 Mtx43 mw;
                 Mtx43 m;
-                int out[9]; // 3x3 matrix, row-major
+                int out[9];
                 int t;
                 int ix;
                 ix = part->ids[j];
@@ -636,8 +527,4 @@ void ModelComponents::Render(Matrix4x3 *mat, const VecFx32 *vec) {
     }
 }
 
-/* The model and render globals: model components, texture sequences, material
-   changers and texture allocator state. gTexCoordGenMode is the texture-image
-   parameter mode this TU writes; the rest are interior labels. The block
-   opens with gActorInfoTable, the actor profile table InitGame installs. */
 u8 gActorInfoTable[0x90];

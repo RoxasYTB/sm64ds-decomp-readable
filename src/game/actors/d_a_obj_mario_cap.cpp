@@ -1,107 +1,3 @@
-//cpp
-/* daObjMarioCap_c -- the lost Mario cap, ov002 (overlay_actors CAP(269);
- * RTTI _ZTI15daObjMarioCap_c names 15daObjMarioCap_c; profile
- * g_profile_OBJ_MARIO_CAP). ov002 is mixed (Yoshi egg, switches, stars, push
- * block, player, ...); this is the cap, not those.
- *
- * A cap is a pickup for one character (mModelIndex 0..2). Its mType, from the
- * low byte of param1, picks one of nine states (below) and a collider size,
- * and decides whether the cap registers a dCapIcon_c. Depending on type it
- * sits still, falls and slides down slopes, plays an animation next to a
- * player, or is a vanish / metal power-up; a player touching it (or Yoshi's
- * egg path, OnTurnIntoEgg) puts it into the taken state, where it follows the
- * player until its animation ends. A cap in the sliding state blinks through the last
- * half of its timer and is destroyed when the timer ends (unless bit 0x20000 or 0x40000
- * of mFlags, the Yoshi-mouth states, is set).
- *
- * The whole cap unit of ov002, 31 functions:
- * the D1/D0 pair, the state helpers and methods, InitResources and the
- * registry factory daObjMarioCap_c_classInit (`return new`, through the
- * inherited fBase_c::operator new). OnYoshiTryEat is the key function -- the first
- * out-of-line virtual daObjMarioCap_c declares after the inline destructor in
- * daObjMarioCap_c.h -- so the compiler owns retail's D1/D0 pair and the
- * complete RTTI/vtable group, and no D2 is retained.
- *
- * STATES. InitResources' switch hands EnterState one of nine
- * {enter, per-frame} records (sMarioCapTouchWaitState .. df84, filled in by
- * __sinit_ov002_02101064 from 8-byte member-pointer constants).
- * EnterState stores the record in mStateEntry and runs its enter
- * function; Behavior then runs the per-frame one.
- *
- *   record  enter          per-frame   mType            what the per-frame function does
- *   df64    InitWait       Wait        0                no override matrix and the player has not
- *                                                       lost the cap: once on the ground, spawns
- *                                                       OBJ_MARIO_CAP with 0x12 ORed into param1 and
- *                                                       removes itself a frame later. Otherwise:
- *                                                       touch check, and PlayerLoseCap + removal
- *                                                       below the kill height (gLevelMinY)
- *   df84    InitTimedWait  TimedWait   1                200-frame timer; removed when it runs out,
- *                                                       on touching the ground, below the kill
- *                                                       height, or off screen (mFlags & 8)
- *   df04    InitTouchWait  TouchWait   2                touch check only
- *   df24    InitTimedWait2 TimedWait2  3                same removal rules as df84
- *   df34    InitSlide      Slide       4..9, 11,        the sliding / blinking state (types 4, 6, 8,
- *                                      16..18           16, 17 only run the touch check; param1
- *                                                       type 14 is rewritten to 4 by InitResources,
- *                                                       so no handler sees mType 14)
- *   df54    InitTaken      Taken       19, and any      the taken state: follows the player, plays
- *                                      type once        the pickup animation, removes the cap when
- *                                      touched or       it ends; hands the hat over itself only on
- *                                      turned into      the mTakenStep 1 path (see the function)
- *                                      an egg
- *   df74    InitAnim       Anim        10, 15, 20..22   plays the type's animation, tracking the
- *                                                       player for types 10 and 15; removed when it
- *                                                       ends (types 10, 15, 22)
- *   df14    InitFall       Fall        12               enter zeroes mVertAccel; the per-frame body
- *                                                       only does anything while mVertAccel is
- *                                                       nonzero; below the kill height it calls
- *                                                       PlayerLoseCap and removes the cap
- *   df44    InitDormant    Dormant     13               enter clears mBlinkHidden; per-frame does
- *                                                       nothing
- *
- * fx32 reads throughout: 0x1000 is 1.0, and positions / sizes shown as "N
- * units" are the raw value >> 12. Angles: 0x10000 is a full turn.
- *
- * DO NOT "TIDY" THESE -- each one is load-bearing:
- *
- *   The functions are written in REVERSE ROM order, because mwccarm 2004/b56
- *   emits one .text section per function in the reverse of source order.
- *
- *   The PMF stand-ins (CapStateSelf / CapStateRec / CapEnterSelf). A PMF on
- *   the real dEnemyBase_c makes mwccarm ICE rather than give a diagnostic.
- *
- *   FX_MUL's 64-bit product in Slide's 20.12 multiplies is the matching
- *   form; plain member addressing does not match.
- *
- *   CheckTouch's angle copy keeps `a = b ? a : a` through a Vector3_16.
- *
- *   Reading the player's angles / position as plain members (`closest->mAngle.x`)
- *   misses in InitAnim (0x19c vs 0x1a0 bytes) and Taken
- *   (0x224 vs 0x21c); taking `&player->mAngle.x` / `&player->mPos.x` and indexing
- *   the pointer matches. mStateTimer is s16 in dEnemyBase_c but the helpers
- *   read it unsigned, hence CAP_TIMER.
- *
- * leftovers:
- *   InitResources rewrites param1 through GetParam1(); spelled plainly,
- *   2004/b56 materialises the param1 address once for each read-modify-write
- *   and the body grows from 0x4c8 to 0x4d0 (see the accessor).
- *   The data_ov002_0210de* / 0210df* handles have no recovered names in
- *   symbols.txt, so none are coined; the sixteen-byte state records are only
- *   described above.
- *   Unrecovered meaning: most mType values (only 4, 6..9 and 19 are named in
- *   the header), what the animations behind the 0210de* handles contain (the
- *   file ids 0x8012 / 0x8013 and 0x476..0x480 are in __sinit_ov002_02101064), what Slope_GetSlideLossFactor's result (unused here) is, and the
- *   field mSavedHorzSpeed, which is written and never read in this file (mTaken is
- *   likewise only written here; daJango_c reads it).
- *   mStateEntry stays an s32 because the member-pointer record is spelled by
- *   the file-local CapStateRec / CapEnterSelf stand-ins.
- *   dBgCh_Gnd stays a 0x50 stack blob: its C1/D1 only run on the airborne
- *   path (UpdateMatrix).
- *   The carrier's matrix is dActor_c::mCarryMatrix; this file never sets it.
- */
-
-/* Runtime asset handles: below 0x8000 resolved through the overlay 0 file table,
- * from 0x8000 file n of ARCHIVE/arc0.narc. */
 enum daObjMarioCap_c_AssetId {
     ASSET_MARIO_CAP_ED_L_CAP_OFF_BCA = 0x0476,
     ASSET_MARIO_CAP_ED_L_CAP_OFF_WAIT_BCA = 0x0477,
@@ -138,55 +34,33 @@ enum daObjMarioCap_c_AssetId {
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 
-/* CAP_TIMER countdowns InitSlide starts, by the types that use them. */
-#define CAP_COUNTDOWN_VS_FRAMES 210      /* types 5, 7, 9 in VS mode */
-#define CAP_COUNTDOWN_FRAMES 120         /* types 5, 7, 9 otherwise */
-#define CAP_COUNTDOWN_TYPE18_FRAMES 300  /* type 0x12 */
-#define CAP_COUNTDOWN_TYPE11_FRAMES 180  /* type 0xb */
-#define CAP_MODEL_INDEX_MASK 0xff        /* mModelIndex as handed to SetNewHatCharacter and the cap icon */
+#define CAP_COUNTDOWN_VS_FRAMES 210
+#define CAP_COUNTDOWN_FRAMES 120
+#define CAP_COUNTDOWN_TYPE18_FRAMES 300
+#define CAP_COUNTDOWN_TYPE11_FRAMES 180
+#define CAP_MODEL_INDEX_MASK 0xff
 
-/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define OBJ_MARIO_CAP_INIT_TIMED_WAIT_STATE_TIMER_FRAMES 200
 #define OBJ_MARIO_CAP_INIT_TIMED_WAIT2_STATE_TIMER_FRAMES 200
 #define OBJ_MARIO_CAP_INIT_TAKEN_STATE_TIMER_FRAMES 150
 
-/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
 #define OBJ_MARIO_CAP_MODEL_INDEX_PARAM_SHIFT 8
 #define OBJ_MARIO_CAP_MODEL_INDEX_PARAM_MASK 0xf
 #define OBJ_MARIO_CAP_ICON_KIND_PARAM_SHIFT 0xc
 #define OBJ_MARIO_CAP_ICON_KIND_PARAM_MASK 0xf
 #define OBJ_MARIO_CAP_PARAM1_PARAM_MASK 0xfff
 
-/* Positions are shifted right by this to build a model or shadow matrix translation. */
 #define OBJ_MARIO_CAP_POS_SHIFT 3
 
-/* Opacity (0..31) of the drop shadow. */
 #define OBJ_MARIO_CAP_SHADOW_ALPHA 15
 
-/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_OFF_SCREEN 0x8
 #define MFLAG_YOSHI_MOUTH_A 0x20000
 #define MFLAG_YOSHI_MOUTH_B 0x40000
 
-
-/* --------------------------------------------------------------------------
- * Local shapes the merged members need.
- * ------------------------------------------------------------------------ */
-
-/* A state record: the enter pointer-to-member at +0 (run by EnterState on
- * install) and the per-frame one at +8 (run by Behavior). The 18 source
- * records the initializer copies from are ov002 .data;
- * a member-pointer initializer is not static here, so the nine state records
- * copy their bytes at load. */
 typedef int (daObjMarioCap_c::*McapStatePmf)();
 struct McapStateRec { McapStatePmf enter; McapStatePmf exec; };
 
-/* Behavior walks a pointer-to-member stashed at +0x3bc. NOT the real
- * dEnemyBase_c: a PMF on a non-polymorphic single-base class is laid out
- * differently from one on the real class, so the stand-in shape here is
- * codegen, not decoration. Letting the PMF bind to the real dEnemyBase_c
- * makes mwccarm abort with an internal compiler error rather than a
- * diagnostic. */
 struct CapStateSelf {};
 typedef void (CapStateSelf::*CapStatePmf)();
 struct CapStateRec {
@@ -194,15 +68,10 @@ struct CapStateRec {
     CapStatePmf fn;
 };
 
-/* EnterState's member pointers (the record's enter slot) return a result, so
- * they get their own empty stand-in class; the record itself is stored in
- * mStateEntry. */
 struct CapEnterSelf;
 typedef int (CapEnterSelf::*CapEnterPmf)();
 struct CapEnterSelf {};
 
-/* Bit view of dCapIcon_c::mFlags (bits documented in CapIcon.h). Behavior
- * watches `real`, the bit dCapIcon_c's GetCapState tests. */
 struct Flags3eb {
     u8 bank : 1;
     u8 real : 1;
@@ -210,77 +79,57 @@ struct Flags3eb {
 
 #define CAP_TIMER(cap) ((cap)->mStateTimer)
 
-/* mType is param1's low byte; mIconKind is CAP_ICON_NONE when the cap
-   registers no dCapIcon_c. */
 #define CAP_PARAM_TYPE_MASK 0xff
 #define CAP_ICON_NONE 0xff
 
-#define CAP_ICON_KIND_RESPAWNING_LARGE 2 /* mIconKind of TYPE_RESPAWNING_LARGE */
-#define CAP_ICON_KIND_SLIDING 3 /* mIconKind of the sliding caps (TYPE_SLIDE_TOUCH_A and TYPE_SLIDE_SPAWNED) */
-#define CAP_ICON_KIND_RESTING 4 /* mIconKind of the caps that wait, fall or lie dormant */
-#define CAP_MAX_ICON_KIND_WIDE 2 /* highest icon kind types 17 and 4 accept (the others stop at 1) */
-#define CAP_SPAWN_COOLDOWN_FRAMES 3 /* Wait: timer value set after it spawns its landed cap */
-#define CAP_SHADOW_LIFT_BASE_MODELS -10 /* shadow height offset (whole units, shifted by 12) for models 0 and 1 */
-#define CAP_BLINK_SLOW_MASK 4 /* timer bit that toggles the blink in the first half of the countdown */
-#define CAP_BLINK_FAST_MASK 2 /* timer bit that toggles the blink in the last quarter */
-#define CAP_TILT_UPDATE_RATE 4 /* UpdateAngle's third argument for the floor pitch and roll */
-#define CAP_ONE_UP_LOGO_PARAM 8 /* spawnParam of the 1-up logo shown when Yoshi takes the cap */
-#define TAKEN_STEP_PUT_ON 1 /* player puts the cap back on */
-#define TAKEN_STEP_WAIT_ANIM 2 /* wait for the put-on animation to finish, then destroy */
-/* The other mType values, by the state InitResources enters (see the top;
-   the header's enum names 4, 6..9 and 19). 5, 11 and 16..18 slide as well. */
+#define CAP_ICON_KIND_RESPAWNING_LARGE 2
+#define CAP_ICON_KIND_SLIDING 3
+#define CAP_ICON_KIND_RESTING 4
+#define CAP_MAX_ICON_KIND_WIDE 2
+#define CAP_SPAWN_COOLDOWN_FRAMES 3
+#define CAP_SHADOW_LIFT_BASE_MODELS -10
+#define CAP_BLINK_SLOW_MASK 4
+#define CAP_BLINK_FAST_MASK 2
+#define CAP_TILT_UPDATE_RATE 4
+#define CAP_ONE_UP_LOGO_PARAM 8
+#define TAKEN_STEP_PUT_ON 1
+#define TAKEN_STEP_WAIT_ANIM 2
+
 #define TYPE_WAIT 0
 #define TYPE_TIMED_WAIT 1
 #define TYPE_TOUCH_WAIT 2
 #define TYPE_TIMED_WAIT2 3
-#define TYPE_ANIM 10                 /* plays its anim beside the player */
+#define TYPE_ANIM 10
 #define TYPE_FALL 12
 #define TYPE_DORMANT 13
-#define TYPE_RESPAWNING_LARGE 14     /* rewritten to TYPE_RESPAWNING */
-#define TYPE_FIRST_CHANGE 15         /* the first-change anims */
-#define TYPE_ENDING_A 20             /* 20..22: the ending's cap-off anims */
+#define TYPE_RESPAWNING_LARGE 14
+#define TYPE_FIRST_CHANGE 15
+#define TYPE_ENDING_A 20
 #define TYPE_ENDING_B 21
 #define TYPE_ENDING_C 22
-#define TYPE_SLIDE_TIMED 5           /* slides, then times out after CAP_COUNTDOWN_FRAMES */
-#define TYPE_SLIDE_TIMED_LONG 11     /* slides, then times out after CAP_COUNTDOWN_TYPE11_FRAMES */
-#define TYPE_SLIDE_TOUCH_A 16        /* slides; only the touch check runs */
-#define TYPE_SLIDE_TOUCH_B 17        /* slides; only the touch check runs, accepts icon kinds 0..2 */
-#define TYPE_SLIDE_SPAWNED 18        /* the cap a TYPE_WAIT cap spawns when it lands */
-#define CAP_TYPE_UNSET 0xff          /* param1 low byte that means TYPE_WAIT */
-#define CAP_NUM_MODELS 3             /* characters a cap exists for: mModelIndex 0..2 */
+#define TYPE_SLIDE_TIMED 5
+#define TYPE_SLIDE_TIMED_LONG 11
+#define TYPE_SLIDE_TOUCH_A 16
+#define TYPE_SLIDE_TOUCH_B 17
+#define TYPE_SLIDE_SPAWNED 18
+#define CAP_TYPE_UNSET 0xff
+#define CAP_NUM_MODELS 3
 
-/* mCarryMatrix: the actor carrying the cap sets it (daMky_c stores its
- * mCapMtx there for the cap it spawns); this file only tests it and clears
- * it. While it is non-null, UpdateMatrix copies it into the model matrix
- * instead of building one, and the ordinary pickup in CheckTouch is skipped
- * unless mType is 0 (the vanish and metal touches above it still fire). */
-
-/* Actor IDs (symbols/actor_debug_names.tsv). */
 enum {
-    kActorPlayer = 0xbf,        /* PLAYER */
-    kActorMarioCap = 0x10d,     /* OBJ_MARIO_CAP: this class */
-    kActor1UpLogo = 0x14b       /* OBJ_1UPLOGO */
+    kActorPlayer = 0xbf,
+    kActorMarioCap = 0x10d,
+    kActor1UpLogo = 0x14b
 };
 
-/* Sound bank 3: the 1-Up chime (da1up_c plays it for the 1-up mushroom too). */
 enum { kSfx1Up = 0x6e };
 
-/* Sizes in fx32 (0x1000 = 1.0 unit). */
 enum {
-    kClsnSizeSmall = 0x1e000,   /* 30 units: dCcAc_c radius and height at Init */
-    kClsnSizeLarge = 0x32000,   /* 50 units: collider radius and height of the df34 types */
-    kClipFar = 0x1000000        /* 4096 units: SetRanges clip and far distances */
+    kClsnSizeSmall = 0x1e000,
+    kClsnSizeLarge = 0x32000,
+    kClipFar = 0x1000000
 };
 
-/* --------------------------------------------------------------------------
- * ROM symbols. Mangled spellings live inside extern "C" so the C++ front end
- * does not mangle them a second time.
- * ------------------------------------------------------------------------ */
 extern "C" {
-
-/* -- other modules -- */
-
-/* -- data -- */
 extern int gLevelMinY;
 extern u8 gGameMode;
 
@@ -292,8 +141,6 @@ extern AnimFile gMarioCapEdMCapOffWaitAnimationFile, gMarioCapMFirstChangeAnimat
 extern AnimFile gMarioCapWFirstChangeAnimationFile, gMarioCapEdMKissWaitAnimationFile;
 extern AnimFile gMarioCapLFirstChangeAnimationFile;
 
-/* The nine {enter, per-frame} state records EnterState is handed (their
-   .bss is filled by this unit's own static initializer below). */
 extern McapStateRec sMarioCapTouchWaitState, sMarioCapFallState;
 extern McapStateRec sMarioCapTimedWait2State, sMarioCapSlideState;
 extern McapStateRec sMarioCapDormantState, sMarioCapTakenState;
@@ -309,8 +156,6 @@ extern ModelFile gLuigiCapModelFile;
 extern ModelFile gWarioCapModelFile;
 }
 
-/* gGameMode is 1 in VS mode: PrepareVsMode stores it. This int-returning
-   predicate is what makes the ROM materialize 0/1 before testing it. */
 static inline int IsVsMode(void) {
     return gGameMode == GAME_MODE_VS;
 }
@@ -329,36 +174,22 @@ daObjMarioCap_c *daObjMarioCap_c_classInit(void) {
 
 extern "C" SpawnInfo<daObjMarioCap_c> g_profile_OBJ_MARIO_CAP = {
     daObjMarioCap_c_classInit,
-    0x010d,     /* behavior priority */
-    0x0061,     /* render priority */
-    0x00800002, /* actorFlags */
+    0x010d,
+    0x0061,
+    0x00800002,
     0x00032000,
     0x00032000,
     0x01000000,
     0x01000000,
 };
 
-/* InitResources rewrites param1 in place twice (case 14's type fix-up and
-   the final 0xfff mask) with a read through this accessor. Spelt plainly
-   (`param1 = param1 - 0xa;`), both sides of the assignment are the same
-   expression, and 2004/b56 value-numbers them together and materialises the
-   address once (`add r3, r5, #8` at +0x37c, then `ldr r0, [r3]` and
-   `str r2, [r3]`), where the ROM folds the offset into both accesses.
-   Measured: with neither accessor read the body is 0x4d0 and 98 of 308
-   words differ; with both it is the ROM's 0x4c8. Same lever as
-   daDoor_c::GetParam1. */
 inline u32 daObjMarioCap_c::GetParam1() const {
     return param1;
 }
 
-/* Decodes param1 (low byte mType, bits 8..11 mModelIndex, bits 12..15
- * mIconKind), loads the animation files for the type, sets up the model, the
- * two colliders and the gravity, then enters the type's state and registers
- * the cap-icon unless mIconKind is 0xff. Returns 0 (failure) if the character
- * index is 3 or more or the model does not load. */
 int daObjMarioCap_c::InitResources()
 {
-    int flag;   /* 1 only for type 17: the cap-bank bit passed to the icon */
+    int flag;
     unsigned char v;
 
     mType = param1 & CAP_PARAM_TYPE_MASK;
@@ -371,7 +202,6 @@ int daObjMarioCap_c::InitResources()
     if (mModelIndex >= CAP_NUM_MODELS)
         return 0;
 
-    /* Types 17 and 4 accept icon kinds 0..2; every other type only 0..1. */
     if (mType == TYPE_SLIDE_TOUCH_B || mType == TYPE_RESPAWNING) {
         if (mIconKind > CAP_MAX_ICON_KIND_WIDE)
             mIconKind = 0;
@@ -380,9 +210,6 @@ int daObjMarioCap_c::InitResources()
             mIconKind = 0;
     }
 
-    /* dExtFrameCtrl_c files this type will use; CleanupResources releases the same
-       set. Type 15 and types 20..22 load their own sets, every other type the
-       pair at the bottom. */
     switch (mType) {
     case TYPE_FIRST_CHANGE:
         dExtFrameCtrl_c::LoadFile(gMarioCapWFirstChangeAnimationFile);
@@ -417,26 +244,20 @@ int daObjMarioCap_c::InitResources()
 
     mShadowModel.InitCylinder();
 
-    mScale.x = FX32_ONE; /* 1.0 */
+    mScale.x = FX32_ONE;
     mScale.y = FX32_ONE;
     mScale.z = FX32_ONE;
 
     flag = 0;
 
-    /* dCcAc_c collider: radius and height 30 units, flags 0x800002, vulnFlags 0.
-       dBgCh_Actr level-collision: radius 30 units, height 22 units. */
     mdCcAc_c.Init(this, kClsnSizeSmall, kClsnSizeSmall, DCC_CHAR_MOVEMENT | DCC_PLAYER_INTERACT, 0);
     mWithMeshClsn.Init(this, kClsnSizeSmall, FX32_CONST(22), 0, 0);
 
-    /* Remember where the cap was placed. */
     mHomePos = mPos;
 
-    mVertAccel = -FX32_CONST(1.0);       /* gravity: -1 unit a frame each frame */
-    mTerminalVelocity = -FX32_CONST(30);     /* -30 units a frame */
+    mVertAccel = -FX32_CONST(1.0);
+    mTerminalVelocity = -FX32_CONST(30);
 
-    /* Per type: the state record to enter (see the banner), the icon kind and
-       the collider size. 0x8000 in vulnFlags is the bit dCc_c.h labels yoshi
-       tongue (a best-effort reading there). */
     switch (mType) {
     default:
         break;
@@ -467,10 +288,8 @@ int daObjMarioCap_c::InitResources()
     case TYPE_ENDING_A:
     case TYPE_ENDING_B:
     case TYPE_ENDING_C:
-        /* These three run the render-matrix update once here before entering
-           the animation state they share with 10 and 15. */
+
         UpdateMatrix();
-        /* fallthrough */
     case TYPE_ANIM:
     case TYPE_FIRST_CHANGE:
         mIconKind = CAP_ICON_NONE;
@@ -488,7 +307,7 @@ int daObjMarioCap_c::InitResources()
         mIconKind = CAP_ICON_KIND_RESPAWNING_LARGE;
         mdCcAc_c.radius = kClsnSizeLarge;
         mdCcAc_c.height = kClsnSizeLarge;
-        param1 = GetParam1() - 0xa; /* low byte 14 becomes 4, matching mType below */
+        param1 = GetParam1() - 0xa;
         mType = TYPE_RESPAWNING;
         EnterState(&sMarioCapSlideState);
         break;
@@ -510,11 +329,9 @@ int daObjMarioCap_c::InitResources()
     case TYPE_SLIDE_TIMED:
     case TYPE_SLIDE_TIMED_LONG:
     case TYPE_SLIDE_SPAWNED:
-        mAreaId = -1;           /* not bound to an area */
-        /* fallthrough */
+        mAreaId = -1;
     case TYPE_SLIDE_TOUCH_A:
         mIconKind = CAP_ICON_KIND_SLIDING;
-        /* fallthrough */
     case TYPE_RESPAWNING:
         mdCcAc_c.radius = kClsnSizeLarge;
         mdCcAc_c.height = kClsnSizeLarge;
@@ -522,10 +339,8 @@ int daObjMarioCap_c::InitResources()
         break;
     }
 
-    mAnmModel.speed = FX32_ONE; /* animations play at 1.0x */
+    mAnmModel.speed = FX32_ONE;
 
-    /* Register with the cap-icon list for this character; flag is the
-       cap-bank bit. */
     if (mIconKind != CAP_ICON_NONE) {
         if (flag != 0)
             v = 1;
@@ -534,20 +349,10 @@ int daObjMarioCap_c::InitResources()
         mCapIcon.Link(this, mModelIndex & CAP_MODEL_INDEX_MASK, mIconKind, v);
     }
 
-    /* Keep only the type and character bits (0..11) of param1. */
     param1 = GetParam1() & OBJ_MARIO_CAP_PARAM1_PARAM_MASK;
     return 1;
 }
 
-/* Per frame, for a cap with an icon: waits (dormant) while bit 1 of the
- * icon's flags is clear; when it comes on, the cap pops in -- scale reset to 0,
- * thrown up at 15 units a frame (mSpeed.y 0xf000), a puff of dust -- and
- * scales up while it falls: the scale chases a target that starts at 2.0 and eases
- * down to 1.0, so it overshoots to about 1.25 before settling at 1.0. Then: the current
- * state's per-frame function, the render-matrix update, the model animation
- * and bone update, UpdateYoshiEat (which ends the frame early when it returns
- * nonzero), the generic move + collide step (skipped for the types listed at
- * the site), and the collider refresh. Always returns 1. */
 int daObjMarioCap_c::Behavior()
 {
     if (mIconKind != CAP_ICON_NONE) {
@@ -558,9 +363,9 @@ int daObjMarioCap_c::Behavior()
             mScale.y = 0;
             mScale.z = 0;
             mDormant = 0;
-            mPopScale = FX32_CONST(2.0);     /* 2.0 */
+            mPopScale = FX32_CONST(2.0);
             mPopIn = 1;
-            mSpeed.y = FX32_CONST(15); /* 15 units a frame, upward */
+            mSpeed.y = FX32_CONST(15);
             SmallPoofDust();
         }
     }
@@ -569,8 +374,6 @@ int daObjMarioCap_c::Behavior()
         return 1;
     }
 
-    /* Pop-in: the target eases from 2.0 to 1.0 by 0.125 a frame, the scale
-       follows it by 0.25 a frame, and the cap moves and collides meanwhile. */
     if (mIconKind != CAP_ICON_NONE && mPopIn != 0) {
         ApproachLinear(mPopScale, FX32_ONE, FX32_CONST(0.125));
         ApproachLinear(mScale.x, mPopScale, FX32_CONST(0.25));
@@ -585,8 +388,6 @@ int daObjMarioCap_c::Behavior()
         }
     }
 
-    /* Run the current state's per-frame function (the second member pointer
-       of the record in mStateEntry), if it has one. */
     {
         CapStateRec *q = (CapStateRec *)mStateEntry;
         if (q->fn != 0) {
@@ -606,8 +407,6 @@ int daObjMarioCap_c::Behavior()
         return 1;
     }
 
-    /* Types 4, 6, 8, 10, 12, 13, 15, 17, 19, 20, 21 and 22 skip the generic
-       move + collide step. */
     {
         int v = mType;
         if (v != TYPE_RESPAWNING && v != TYPE_SLIDE_TOUCH_B && v != TYPE_VANISH_LUIGI_A && v != TYPE_METAL_WARIO_A && v != TYPE_FALL && v != TYPE_ANIM
@@ -622,10 +421,6 @@ int daObjMarioCap_c::Behavior()
     return 1;
 }
 
-/* Draws the model unless: mFlags bit 0x40000 is set (a Yoshi-mouth bit), the
- * cap is dormant, or its scale is under 0.0625 (0x100). Types 4..9, 11, 16, 17
- * and 18 are also skipped on the frames mBlinkHidden has bit 0 set, except in
- * the taken state. Always returns 1. */
 int daObjMarioCap_c::Render()
 {
     if (IsInYoshiMouth(this))
@@ -644,7 +439,6 @@ int daObjMarioCap_c::Render()
     return 1;
 }
 
-/* Takes the cap off the cap-icon list, if it was on it. */
 void daObjMarioCap_c::OnPendingDestroy()
 {
     if (mIconKind == CAP_ICON_NONE)
@@ -652,8 +446,6 @@ void daObjMarioCap_c::OnPendingDestroy()
     mCapIcon.Unlink();
 }
 
-/* Releases the character's model and the animation files InitResources
- * loaded for this type, in the same grouping. Always returns 1. */
 int daObjMarioCap_c::CleanupResources() {
     int i = mModelIndex;
     if (i >= CAP_NUM_MODELS)
@@ -685,23 +477,11 @@ int daObjMarioCap_c::CleanupResources() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
-/*                                                                            */
-/* The key function: the first out-of-line virtual this class declares after   */
-/* the inline destructor, so the vtable and RTTI group land in this TU.        */
-/* -------------------------------------------------------------------------- */
-/* Returns 0 for type 2 and 4 for every other type. The other OnYoshiTryEat
-   overrides on this tree use 0 for "refuse the bite"; what 4 selects is not
-   recovered here. */
 s32 daObjMarioCap_c::OnYoshiTryEat() {
   if (mType == TYPE_TOUCH_WAIT) return YOSHI_EAT_NONE;
   return YOSHI_EAT_SWALLOW;
 }
 
-/* Slot 19. Gives the player the hat the way CheckTouch does
- * (SetNoControlState(8) then SetNewHatCharacter, but with 1 where the touch
- * passes 0 as the second argument) and starts the 0x8012 animation, then binds
- * the cap to that player and enters the taken state. */
 void daObjMarioCap_c::OnTurnIntoEgg(daPly_c &player) {
     if (player.SetNoControlState(PLAYER_NOCTRL_CHANGE_CAP, -1, 0) == 1) {
         player.SetNewHatCharacter(mModelIndex & CAP_MODEL_INDEX_MASK, 1, 0);
@@ -712,21 +492,6 @@ void daObjMarioCap_c::OnTurnIntoEgg(daPly_c &player) {
     EnterState(&sMarioCapTakenState);
 }
 
-/* -------------------------------------------------------------------------- */
-/*                                                                            */
-/* Render-matrix update, once a frame. Copies the movement angles into the    */
-/* render angles (all types but 5, 7, 9, 11, 16, 18, 20, 21, 22). If an       */
-/* override matrix is set, copies it into the model's matrix and stops.       */
-/* Otherwise (types 6 and 7 first call ApplyOpacity(0, 0)) builds             */
-/* translation (position / 8) * rotation (the render angles) in the scratch   */
-/* matrix and copies that in. Then it places the drop shadow, except in the   */
-/* taken, animation (df74) and idle (df44) states or while the scale is under */
-/* 0.3125 (0x500): the floor height is the cap's own Y on the ground, or the  */
-/* result of a downward probe from 40 units above the cap (that start height  */
-/* if the probe hits nothing) when airborne. The shadow has radius 80 units,  */
-/* depth 50 units, opacity 0xf, and sits 10 units lower for characters 0 and */
-/* 1.                                                                         */
-/* -------------------------------------------------------------------------- */
 void daObjMarioCap_c::UpdateMatrix()
 {
     Vector3 probe;
@@ -747,7 +512,6 @@ void daObjMarioCap_c::UpdateMatrix()
     if ((unsigned int)(mType - TYPE_VANISH_LUIGI_A) <= TYPE_VANISH_LUIGI_B - TYPE_VANISH_LUIGI_A)
         mAnmModel.ApplyOpacity(0, 0);
 
-    /* position / 8: the model matrix's translation scale */
     Vec3_Asr(&v, &mPos, OBJ_MARIO_CAP_POS_SHIFT);
     Matrix4x3_FromTranslation(&gScratchMtx, v.x, v.y, v.z);
     Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);
@@ -794,9 +558,6 @@ void daObjMarioCap_c::UpdateMatrix()
     }
 }
 
-/* Enter a state: stores the record in mStateEntry and calls its first member
- * pointer (the enter function) on the cap, returning its result, or returns 0
- * if that member pointer is null. */
 int daObjMarioCap_c::EnterState(void *rec)
 {
     mStateEntry = (int)rec;
@@ -805,22 +566,11 @@ int daObjMarioCap_c::EnterState(void *rec)
     return (((CapEnterSelf *)this)->**q)();
 }
 
-/* df64's enter function: nothing to do. */
 int daObjMarioCap_c::InitWait()
 {
     return 1;
 }
 
-/* df64's per-frame function (type 0). While there is no override matrix and
- * the player has not lost the cap: once on the ground with the timer at 0,
- * spawns OBJ_MARIO_CAP with 0x12 ORed into param1 at the cap's position and
- * sets the timer to 3; the timer counts down and the cap is removed when it
- * reads 1, the frame after the spawn. Otherwise: if there is no override
- * matrix, widens the clip ranges (clip offset and radius 50 units, clip and
- * far distance 4096 units); runs the touch check; and below the kill height
- * (STAR_CAP_MIN_POS_Y, gLevelMinY) marks the cap lost for the player
- * (SaveData::PlayerLoseCap) and removes it. The spawn arguments pass the
- * cap's own area ID. */
 int daObjMarioCap_c::Wait() {
     if (mCarryMatrix == 0 && !SaveData::HasPlayerLostCap()) {
         if (CAP_TIMER(this) == 0 && mWithMeshClsn.IsOnGround()) {
@@ -844,16 +594,12 @@ int daObjMarioCap_c::Wait() {
     return 1;
 }
 
-/* df84's enter function (type 1): 200-frame timer. */
 int daObjMarioCap_c::InitTimedWait()
 {
     mStateTimer = OBJ_MARIO_CAP_INIT_TIMED_WAIT_STATE_TIMER_FRAMES;
     return 1;
 }
 
-/* df84's per-frame function (type 1): removes the cap when it is below the
- * kill height, on the ground, out of timer, or off screen (mFlags & 8).
- * Returns 1. */
 int daObjMarioCap_c::TimedWait()
 {
     if (gLevelMinY > mPos.y || mWithMeshClsn.IsOnGround() || !DecIfAbove0_Short(&mStateTimer) ||
@@ -864,14 +610,11 @@ int daObjMarioCap_c::TimedWait()
     return 1;
 }
 
-/* df04's enter function (type 2): nothing to do. */
 int daObjMarioCap_c::InitTouchWait()
 {
     return 1;
 }
 
-/* df04's per-frame function (type 2): the touch check, unless an override
- * matrix is set. */
 int daObjMarioCap_c::TouchWait()
 {
     if (mCarryMatrix == 0)
@@ -879,15 +622,12 @@ int daObjMarioCap_c::TouchWait()
     return 1;
 }
 
-/* df24's enter function (type 3): 200-frame timer. */
 int daObjMarioCap_c::InitTimedWait2()
 {
     mStateTimer = OBJ_MARIO_CAP_INIT_TIMED_WAIT2_STATE_TIMER_FRAMES;
     return 1;
 }
 
-/* df24's per-frame function (type 3): the same removal rules as
- * TimedWait. Returns 1. */
 int daObjMarioCap_c::TimedWait2()
 {
     if (gLevelMinY > mPos.y || mWithMeshClsn.IsOnGround() || !DecIfAbove0_Short(&mStateTimer) ||
@@ -898,18 +638,12 @@ int daObjMarioCap_c::TimedWait2()
     return 1;
 }
 
-/* df14's enter function (type 12): switches gravity off. */
 int daObjMarioCap_c::InitFall()
 {
     mVertAccel = 0;
     return 1;
 }
 
-/* df14's per-frame function (type 12). While mVertAccel is nonzero (enter
- * zeroes it, so not from this file's states): moves and collides, sets the
- * 0x8000 vulnFlags bit, and on landing stops its horizontal speed, runs the
- * touch check and widens the clip ranges. Below the kill height it marks the
- * cap lost for the player (SaveData::PlayerLoseCap) and removes it. */
 int daObjMarioCap_c::Fall() {
   if (mVertAccel != 0) {
     UpdatePos(&mdCcAc_c);
@@ -928,12 +662,6 @@ int daObjMarioCap_c::Fall() {
   return 1;
 }
 
-/* df34's enter function (types 4..9, 11, 16..18). Loads the countdown
- * for the types that use one -- types 5, 7 and 9: 210 frames in game mode 1
- * (CURRENT_GAMEMODE, the mode dMeter_c draws its VS icons for), 120 frames in
- * other modes; type 18: 300 frames; type 11: 180 frames -- and keeps a copy in
- * mStartTimer for the blink. Then sets the 0x8000 vulnFlags bit for every type.
- * Returns 1. */
 int daObjMarioCap_c::InitSlide()
 {
     int state;
@@ -962,23 +690,6 @@ int daObjMarioCap_c::InitSlide()
     return 1;
 }
 
-/* df34's per-frame function. Types 4, 6, 8, 16 and 17 just run the touch
- * check. The others count mStateTimer down; nothing more happens once it
- * reads 0, and when the decrement leaves it at 1 the cap is removed unless
- * mFlags has a Yoshi-mouth bit (0x20000 or 0x40000) set. While airborne the
- * cap only saves mHorzSpeed in mSavedHorzSpeed. On the ground it runs the touch check
- * and drives the blink (mBlinkHidden) from the low bits of the timer: bit 2
- * while the timer is under half of mStartTimer, bit 1 once it is under a
- * quarter. Type 18 then stops (speed 0). The rest slide: the floor surface
- * (CLPS::GetFloorClass on the floor result's surface info picks a push of
- * 0x5000..0xa000 (5..10 units a frame; Slope_GetSlideAccel, which maps the
- * surface value to it), aimed along mSlopeAngle and scaled by the horizontal
- * length of the floor normal. That is added to the cap's own velocity
- * (mHorzSpeed along mPrevAngle.y) and the sum becomes the new heading and
- * speed, capped at 0xf000 (15 units a frame). mSpeed.y is set from the floor
- * normal and the words at 0x0a4 / 0x0ac, with 0x8000 (8 units a frame) of
- * extra downward bias, and mAngle.x / mAngle.z move toward the floor's tilt
- * along and across mAngle.y (UpdateAngle with arguments 4 and 0x1000). Returns 1. */
 int daObjMarioCap_c::Slide()
 {
     struct Vector3 ownVel;
@@ -1033,8 +744,7 @@ int daObjMarioCap_c::Slide()
     spd = mHorzSpeed;
     s = FX_SinIdx((u16)mPrevAngle.y >> 4);
     co = FX_CosIdx((u16)mPrevAngle.y >> 4);
-    /* Velocity in the plane: the cap's own speed along its heading, plus the
-       floor's push along the slope. */
+
     ownVel.x = FX_MUL(spd, s);
     ownVel.y = 0;
     ownVel.z = FX_MUL(spd, co);
@@ -1060,14 +770,6 @@ int daObjMarioCap_c::Slide()
     return 1;
 }
 
-/* df54's enter function: the taken state. Zeroes the velocity words and
- * mVertAccel, clears mTakenStep, mBlinkHidden and the override matrix, sets
- * mTaken, drops the Yoshi-mouth bit 0x40000 from mFlags and the 0x8000 bit
- * from vulnFlags, and binds the nearest player if none is bound yet. In
- * modes other than 1 (CURRENT_GAMEMODE), when that player's mCharacter is 3
- * and mModelIndex equals the player's param1, plays the 1-up sound, gives one
- * life and spawns the 1-up logo actor 100 units above the cap. Finally
- * starts the 150-frame removal timer and resets the scale to 1.0. Returns 1. */
 int daObjMarioCap_c::InitTaken()
 {
     mSpeed.x = 0;
@@ -1109,15 +811,6 @@ int daObjMarioCap_c::InitTaken()
     return 1;
 }
 
-/* df54's per-frame function: the taken state. Removes the cap when the
- * timer set by the enter function runs out; binds the nearest player if there
- * is none yet. Otherwise it copies the player's angles and position every
- * frame. mTakenStep 1: once daPly_c::SetNoControlState(0xf) succeeds, hands
- * the hat over (SetNewHatCharacter), plays the animation gMarioCapPutonTrueAnimationFile
- * and moves to step 2; step 2: removes the cap when that animation has
- * finished. With mTakenStep 0: plays gMarioCapPutonAnimationFile when
- * daPly_c::IsInNoControlKind(8) says 1, and when it has finished removes the cap,
- * first spawning a new OBJ_MARIO_CAP at mHomePos if mType is 4. Returns 1. */
 int daObjMarioCap_c::Taken() {
     if (DecIfAbove0_Short(&mStateTimer) == 0) {
         MarkForDestruction();
@@ -1187,16 +880,8 @@ int daObjMarioCap_c::Taken() {
     return 1;
 }
 
-/* df74's enter function: the animation state. Clears mBlinkHidden and
- * mAnimStarted. Types 10 and 15 bind the nearest player (if any) and take
- * over its angles. Then starts the animation for the type: 10, 15, 20, 21 or
- * 22 each play their own (the animation tables are unrecovered; 15 and 20
- * index them by mModelIndex). Returns 1. */
 int daObjMarioCap_c::InitAnim()
 {
-    /* Reading the angles through closest->mAngle.x / &mAnmModel methods
-       changes the size; the pointer-to-first-member form below is the one
-       that matches. */
     int state;
 
     mBlinkHidden = 0;
@@ -1240,11 +925,6 @@ int daObjMarioCap_c::InitAnim()
     return 1;
 }
 
-/* df74's per-frame function. Types 10 and 15 copy the bound player's angles
- * and position onto the cap every frame. Once the animation has finished,
- * types 10, 15 and 22 remove the cap; type 21 does nothing more; type 20
- * starts its second animation (the file sMarioCapEndingCapOffWaitAnimationFiles holds) once, setting
- * mAnimStarted. Returns 1. */
 int daObjMarioCap_c::Anim()
 {
     short* sp;
@@ -1291,14 +971,12 @@ int daObjMarioCap_c::Anim()
     return 1;
 }
 
-/* df44's enter function: clears mBlinkHidden. Returns 1. */
 int daObjMarioCap_c::InitDormant()
 {
     mBlinkHidden = 0;
     return 1;
 }
 
-/* df44's per-frame function: does nothing. Returns 1. */
 int daObjMarioCap_c::Dormant()
 {
     return 1;
@@ -1308,18 +986,6 @@ static inline int IsPlayerActor(dActor_c *actor) {
     return actor->actorID == kActorPlayer;
 }
 
-/* The touch check shared by the states that let the player pick the cap up.
- * If the cap is against a wall, reflects mPrevAngle.y off the wall normal.
- * Then it proceeds only if the collider's other owner is a daPly_c (actor ID
- * kActorPlayer), hitFlags bit 0x8000 is clear, the player is not collecting
- * a cap, and it is not a player with param1 3 that has an object in its
- * mouth. Types 6/7 then turn that player into vanish-Luigi and types 8/9
- * into metal-Wario, removing the cap; with an override matrix set, any other
- * nonzero type is ignored; if the save says the cap was lost, the cap goes
- * to the taken state with mTakenStep 1; otherwise, once
- * daPly_c::SetNoControlState(8) succeeds, it hands over the hat
- * (SetNewHatCharacter(mModelIndex)), copies the player's angles and enters
- * the taken state. */
 void daObjMarioCap_c::CheckTouch()
 {
     Vector3_16 v;
@@ -1377,8 +1043,6 @@ void daObjMarioCap_c::CheckTouch()
         mModelIndex & CAP_MODEL_INDEX_MASK, 0, 0);
 
     {
-        /* `a = b ? a : a` through a Vector3_16 is the MATCH form.
-           Kept (#821 r76): `v = found->mAngle;` (POD Vector3_16 assignment) is 0x204 of 0x21c. */
         daPly_c *found = mPlayer;
         int a = *(u16 *)&found->mAngle.x;
         int b = *(u16 *)&found->mAngle.y;
@@ -1397,13 +1061,6 @@ void daObjMarioCap_c::CheckTouch()
     EnterState(&sMarioCapTakenState);
 }
 
-/* ---- the static initializer's objects. __sinit_d_a_obj_mario_cap.cpp, emitted
- * from these definitions at the bottom of the file, constructs the 13 file
- * handles and registers each with its destructor through __register_global_object, then
- * copies the 18 pointer-to-member records into the nine {enter, per-frame}
- * state records. The records and handles are in the initializer's own order. */
-
-/* The 13 file handles, in construct order. */
 AnimFile gMarioCapPutonAnimationFile(ASSET_MARIO_CAP_PUTON_BCA);
 AnimFile gMarioCapPutonTrueAnimationFile(ASSET_MARIO_CAP_PUTON_TRUE_BCA);
 AnimFile gMarioCapWFirstChangeAnimationFile(ASSET_MARIO_CAP_W_FIRST_CHANGE_BCA);
@@ -1418,8 +1075,6 @@ AnimFile gMarioCapEdWCapOffWaitAnimationFile(ASSET_MARIO_CAP_ED_W_CAP_OFF_WAIT_B
 AnimFile gMarioCapEdMKissWaitAnimationFile(ASSET_MARIO_CAP_ED_M_KISS_WAIT_BCA);
 AnimFile gMarioCapEdMKissToPoseAnimationFile(ASSET_MARIO_CAP_ED_M_KISS_TO_POSE_BCA);
 
-/* The nine state records, in copy order: { enter, per-frame }.
-   Each &member materializes its own 8-byte .data constant. */
 McapStateRec sMarioCapWaitState = {&daObjMarioCap_c::InitWait, &daObjMarioCap_c::Wait};
 McapStateRec sMarioCapTimedWaitState = {&daObjMarioCap_c::InitTimedWait, &daObjMarioCap_c::TimedWait};
 McapStateRec sMarioCapTouchWaitState = {&daObjMarioCap_c::InitTouchWait, &daObjMarioCap_c::TouchWait};
@@ -1430,7 +1085,6 @@ McapStateRec sMarioCapAnimState = {&daObjMarioCap_c::InitAnim, &daObjMarioCap_c:
 McapStateRec sMarioCapFallState = {&daObjMarioCap_c::InitFall, &daObjMarioCap_c::Fall};
 McapStateRec sMarioCapDormantState = {&daObjMarioCap_c::InitDormant, &daObjMarioCap_c::Dormant};
 
-/* Initialized data this file is the only complete referrer for. */
 SharedFilePtr *const sMarioCapFirstChangeAnimationFiles[3] = {
     &gMarioCapMFirstChangeAnimationFile,
     &gMarioCapLFirstChangeAnimationFile,

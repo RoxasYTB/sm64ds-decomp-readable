@@ -1,7 +1,3 @@
-/* MSL printf.c's conversion helpers. The cartridge keeps only this
- * contiguous helper run from the file; __pformatter and the output wrappers
- * immediately precede it in the legacy cstd4 reconstruction. Source order is
- * the reverse of the ROM because mwcc emits functions in reverse order. */
 #include "Decimal.h"
 #include "msl/string.h"
 
@@ -10,29 +6,28 @@
 #define MSL_BASE_HEX           16
 #define MSL_BYTE_MASK          0xff
 #define MSL_NIBBLE_MASK        0xf
-#define MSL_HEX_DIGIT_BITS     4    /* bits per hex digit of a %a mantissa */
-#define MSL_DOUBLE_HEADER_BITS 12   /* the sign and 11 exponent bits that precede the mantissa */
+#define MSL_HEX_DIGIT_BITS     4
+#define MSL_DOUBLE_HEADER_BITS 12
 #define MSL_DOUBLE_BITS        64
-#define MSL_DOUBLE_LAST_BYTE   7    /* index of the last byte of an 8-byte double */
-#define MSL_DOUBLE_HALF_BYTES  4    /* the swap of the double's bytes to big-endian runs over half of them */
-#define MSL_BYTE_LAST_BIT      7    /* bit index of a byte's top bit; ~ of it clears the bit-in-byte part of a bit position */
-#define MSL_ROUND_HALF         5    /* the decimal digit that is exactly half of a unit in the last place kept */
-#define MSL_GENERAL_MIN_EXP    4    /* %g uses the e style below 10^-this */
-#define MSL_EXP_MIN_DIGITS     2    /* an e-style exponent has at least two digits */
+#define MSL_DOUBLE_LAST_BYTE   7
+#define MSL_DOUBLE_HALF_BYTES  4
+#define MSL_BYTE_LAST_BIT      7
+#define MSL_ROUND_HALF         5
+#define MSL_GENERAL_MIN_EXP    4
+#define MSL_EXP_MIN_DIGITS     2
 
-
-#define MSL_PRINTF_MAX_DIGITS  509  /* the most characters one converted number may take */
-#define MSL_INVALID_CONVERSION 0xFF /* conversion_char of a specifier the length modifier does not allow */
-#define MSL_DEFAULT_PRECISION  6    /* digits after the point when none is given: f, e, g */
-#define MSL_HEXFLOAT_PRECISION 13   /* hex digits of a double's 52-bit mantissa, %a's default */
-#define MSL_POINTER_PRECISION  8    /* %p prints a 32-bit pointer as 8 hex digits */
-#define MSL_DECIMAL_DIGITS     32   /* significant digits __num2dec is asked for */
+#define MSL_PRINTF_MAX_DIGITS  509
+#define MSL_INVALID_CONVERSION 0xFF
+#define MSL_DEFAULT_PRECISION  6
+#define MSL_HEXFLOAT_PRECISION 13
+#define MSL_POINTER_PRECISION  8
+#define MSL_DECIMAL_DIGITS     32
 #define MSL_DOUBLE_EXP_BIAS    1023
 #define MSL_DOUBLE_EXP_MASK    0x7ff
-#define MSL_HEX_PREFIX_LEN     2    /* the "0x" of the alternate form */
-#define MSL_INF_BUF            4    /* "INF" or "NAN", with the NUL, written back from the buffer end */
-#define MSL_NEG_INF_BUF        5    /* "-INF" or "-NAN" with the NUL */
-#define MSL_HEX_ZERO_BUF       6    /* sHexZeroString */
+#define MSL_HEX_PREFIX_LEN     2
+#define MSL_INF_BUF            4
+#define MSL_NEG_INF_BUF        5
+#define MSL_HEX_ZERO_BUF       6
 
 typedef struct {
     unsigned char justification_options;
@@ -78,8 +73,7 @@ extern double fabs(double x);
 extern const unsigned short __msl_ctype_map[132];
 extern char sNegInfUpperString[];
 extern char sNegInfLowerString[];
-/* The four specials whose sizes ascend. The signed forms on either side
-   are shorter or longer and would sort out of address order. */
+
 char sInfUpperString[4] = "INF";
 char sInfLowerString[4] = "inf";
 char sNegNanUpperString[8] = "-NAN";
@@ -98,7 +92,6 @@ char *double2hex(double x, char *buff_end, print_format format);
 void round_decimal(Decimal *dec, int new_length);
 char *float2str(double x, char *buff_end, print_format format);
 
-/* Parse one printf conversion specification into a print_format. */
 unsigned char *parse_format(unsigned char *format_string, char **arg, print_format *format) {
     print_format f;
     unsigned char *s = format_string;
@@ -145,7 +138,6 @@ unsigned char *parse_format(unsigned char *format_string, char **arg, print_form
             flag_found = 0;
             break;
         }
-
     } while (flag_found && (c = *++s, 1));
 
     if (c == '*') {
@@ -251,7 +243,7 @@ unsigned char *parse_format(unsigned char *format_string, char **arg, print_form
     case 'f':
     case 'F':
         if (f.argument_options == short_argument ||
-            (unsigned char)(f.argument_options + 0xFC) <= (long_long_argument - intmax_argument)) { // 0xFC: adds -4 (mod 256) to argument_options, so this tests the four options after short_argument
+            (unsigned char)(f.argument_options + 0xFC) <= (long_long_argument - intmax_argument)) {
             f.conversion_char = MSL_INVALID_CONVERSION;
             break;
         }
@@ -318,7 +310,6 @@ unsigned char *parse_format(unsigned char *format_string, char **arg, print_form
     return s + 1;
 }
 
-/* Format a long integer backwards from buff_end. */
 char *long2str(long num, char *buff_end, print_format format) {
     unsigned long unsigned_num, base;
     char *p;
@@ -406,7 +397,6 @@ char *long2str(long num, char *buff_end, print_format format) {
     return p;
 }
 
-/* Format a long long integer backwards from buff_end. */
 char *longlong2str(long long num, char *buff_end, print_format format) {
     unsigned long long base;
     char *p;
@@ -493,7 +483,6 @@ char *longlong2str(long long num, char *buff_end, print_format format) {
     return p;
 }
 
-/* Format a double in C99 hexadecimal floating-point notation. */
 char *double2hex(double x, char *buff_end, print_format format) {
     decform form;
     print_format exp_format;
@@ -637,7 +626,6 @@ char *double2hex(double x, char *buff_end, print_format format) {
     return p;
 }
 
-/* Round a decimal to new_length digits, half to even. */
 void round_decimal(Decimal *dec, int new_length) {
     unsigned char *digits;
     unsigned char *q;
@@ -688,7 +676,7 @@ void round_decimal(Decimal *dec, int new_length) {
     }
 
     if (carry != 0) {
-        short *pc = (short *)((int)dec + 2); // dec + 2: the exp field of the decimal record
+        short *pc = (short *)((int)dec + 2);
         *pc = *pc + 1;
         dec->sig.length = 1;
         dec->sig.text[0] = '1';
@@ -699,7 +687,6 @@ void round_decimal(Decimal *dec, int new_length) {
     dec->sig.length = new_length;
 }
 
-/* Format a double backwards from buff_end for %e/%f/%g. */
 char *float2str(double x, char *buff_end, print_format format) {
     int int_digits;
     int code;
@@ -725,7 +712,7 @@ char *float2str(double x, char *buff_end, print_format format) {
 
     __num2dec(&form, x, &dec);
 
-    p = dec.sig.text + dec.sig.length; /* strip off trailing zeroes */
+    p = dec.sig.text + dec.sig.length;
 
     while (dec.sig.length > 1 && *--p == '0') {
         --dec.sig.length;
@@ -734,7 +721,7 @@ char *float2str(double x, char *buff_end, print_format format) {
 
     switch (*dec.sig.text) {
     case '0':
-        dec.exp = 0; /* kill spurious exponent */
+        dec.exp = 0;
         break;
 
     case 'I':
@@ -770,7 +757,7 @@ char *float2str(double x, char *buff_end, print_format format) {
         return (char *)p;
     }
 
-    dec.exp += dec.sig.length - 1; /* shift decimal point to right of sig */
+    dec.exp += dec.sig.length - 1;
 
     p = (unsigned char *)buff_end;
     *--p = 0;
@@ -829,7 +816,7 @@ char *float2str(double x, char *buff_end, print_format format) {
             return 0;
 
         if (dec.sig.length < prec + 1) {
-            n = prec + 2 - dec.sig.length; // while (--n) below runs n - 1 = prec + 1 - length times
+            n = prec + 2 - dec.sig.length;
 
             while (--n)
                 *--p = '0';
@@ -875,15 +862,15 @@ char *float2str(double x, char *buff_end, print_format format) {
 
         q = dec.sig.text + dec.sig.length;
 
-        for (n = 0; n < prec - digits; ++n) /* trailing fractional zeroes */
+        for (n = 0; n < prec - digits; ++n)
             *--p = '0';
 
         {
             int i;
-            for (i = 0; i < digits && i < dec.sig.length; ++i) /* fractional digits */
+            for (i = 0; i < digits && i < dec.sig.length; ++i)
                 *--p = *--q;
 
-            for (; i < digits; ++i) /* fractional zeroes */
+            for (; i < digits; ++i)
                 *--p = '0';
         }
 
@@ -892,10 +879,10 @@ char *float2str(double x, char *buff_end, print_format format) {
 
         if (int_digits) {
             int i;
-            for (i = 0; i < int_digits - dec.sig.length; ++i) /* integral zeroes */
+            for (i = 0; i < int_digits - dec.sig.length; ++i)
                 *--p = '0';
 
-            for (; i < int_digits; ++i) /* integral digits */
+            for (; i < int_digits; ++i)
                 *--p = *--q;
         } else
             *--p = '0';

@@ -1,34 +1,3 @@
-//cpp
-/* dsmt_file_cache -- ov007 unit: 4 functions and the file-cache bss
- * (gFileCacheLoadHook up to gChoiceState).
- *
- * The title menu's file cache. ov007 is the title and file-select menu
- * program that dScDSMT_c hosts; outside dScDSMT_c it has no ROM RTTI or
- * vtable, so no class name is claimed; the file is named after
- * its module.
- *
- * What the code does. The module keeps 0x2e file slots,
- * gFileCacheSlots, and the pair of callbacks that load and release a
- * file, gFileCacheLoadHook and gFileCacheReleaseHook. FileCache_Init
- * empties the slots and installs the callbacks; FileCache_Get returns
- * slot idx, loading it on first use through the load callback with the
- * file id from gFileCacheFileIds[idx]. On a load it prepares the file:
- * slots 0x26..0x2a and 0x2c are LZ16-compressed and are decompressed into
- * a new buffer (the compressed file is released), and the model,
- * animation and texture-pattern slots have their file offsets resolved.
- * FileCache_Release releases one slot and FileCache_ReleaseAll releases
- * them all and clears the callbacks.
- *
- * Edges: the bss words are referenced by these
- * four functions and nothing else in the overlay. The previous function,
- * Cursor_TouchItem, belongs to the module of bss sCursor (dsmt_cursor); the next one, ItemView_DrawNumber, touches none of this
- * module's data.
- *
- * Emission order: mwccarm 2004/b56 emits one .text section per function in
- * the reverse of source order, so the highest-address function is written
- * first here and the functions come out in ROM order.
- *
- */
 #include "types.h"
 #include "nitro/os/cache.h"
 #include "dExtSimpleModel_c.h"
@@ -43,14 +12,12 @@ typedef void (*Ov007FileRelease)(void *file);
 Ov007FileLoad gFileCacheLoadHook;
 Ov007FileRelease gFileCacheReleaseHook;
 void *gFileCacheSlots[FILE_CACHE_SLOT_COUNT];
-/* the file id each slot loads */
 extern const u16 gFileCacheFileIds[];
 
 extern "C" void DecompressLZ16(void *src, void *dst);
 
 extern "C" void FileCache_Release(int idx);
 
-/* Empties every slot and installs the caller's load and release hooks. */
 void FileCache_Init(int load, int release) {
     int i;
     for (i = 0; i < FILE_CACHE_SLOT_COUNT; i++) {
@@ -60,7 +27,6 @@ void FileCache_Init(int load, int release) {
     gFileCacheReleaseHook = (Ov007FileRelease)release;
 }
 
-/* Releases every slot and clears both hooks. */
 void FileCache_ReleaseAll(void) {
     int i;
     for (i = 0; i < FILE_CACHE_SLOT_COUNT; i++)
@@ -69,7 +35,6 @@ void FileCache_ReleaseAll(void) {
     gFileCacheReleaseHook = 0;
 }
 
-/* Returns file-cache slot idx, loading and preparing it on first use (slot 0 is none). */
 extern "C" void *FileCache_Get(int idx) {
     if (idx == FILE_CACHE_NONE) {
         return 0;
@@ -85,7 +50,6 @@ extern "C" void *FileCache_Get(int idx) {
         case FILE_CACHE_D_2D_TOUCH_SELECT_4BIT_S_NCG_BIN:
         case FILE_CACHE_D_2D_TOUCH_SELECT_4BIT_I_NCG_BIN:
         case FILE_CACHE_D_2D_BTM_ICON_NCG_BIN: {
-            /* LZ16 header: the decompressed size in the top 24 bits */
             u32 hv = (*((u32 *)obj)) >> 8;
             void *dst = MenuMem_Alloc(0, hv);
             DecompressLZ16(obj, dst);
@@ -137,7 +101,6 @@ extern "C" void *FileCache_Get(int idx) {
     return gFileCacheSlots[idx];
 }
 
-/* Releases slot idx if it is loaded. */
 void FileCache_Release(int idx) {
     void *file = gFileCacheSlots[idx];
     if (file == 0)

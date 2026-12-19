@@ -1,13 +1,3 @@
-//cpp
-/* Enemy creation and event-switch actors. The cartridge RTTI names both
- * classes; their adjacent, interleaved methods support this combined TU.
- * The original source boundary remains an inference.
- *
- * daECreate_c spawns actor 0xce when its event bit rises and hands it to
- * daBmb_c::ChaseClosestPlayer, the Bob-omb's chase start (src/game/actors/
- * d_a_bmb.cpp).
- * gBombheiModelFile is the ov002 model handle daECreate_c loads.
- */
 #include "EnemySwitchTag.h"
 #include "EnemySpawner.h"
 #include "SharedFilePtr.h"
@@ -15,10 +5,10 @@
 #include "Event.h"
 #include "daBmb_c.h"
 
-#define ESWITCH_EVENT_MASK 0x1f /* event bit id: param1's low five bits, or mAngle.z's */
+#define ESWITCH_EVENT_MASK 0x1f
 #define ESWITCH_DEFAULT_HOLD 150
 #define ESWITCH_ACTOR_BOMBHEI 0xce
-#define ESWITCH_SPAWN_PARAM 4 /* spawnParam */
+#define ESWITCH_SPAWN_PARAM 4
 
 extern ModelFile gBombheiModelFile;
 
@@ -31,7 +21,7 @@ daECreate_c *daECreate_c_classInit() {
 }
 
 int daESwitch_c::InitResources() {
-    mdCcAc_c.Init(this, ((mAngle.x + 1) * 100) << 12 /* collision radius in units: 100 per step of mAngle.x */, ((mAngle.y + 1) * 200) << 12, DCC_CHAR_MOVEMENT, DCC_PLAYER);
+    mdCcAc_c.Init(this, ((mAngle.x + 1) * 100) << 12 , ((mAngle.y + 1) * 200) << 12, DCC_CHAR_MOVEMENT, DCC_PLAYER);
     mEventID = param1 & ESWITCH_EVENT_MASK;
     mIsReusable = (param1 >> 5) & 1;
     if (mAngle.z <= 0)

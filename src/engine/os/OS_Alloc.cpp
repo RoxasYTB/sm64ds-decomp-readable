@@ -1,14 +1,3 @@
-//cpp
-/* Heaps inside an arena (the Nitro SDK's os_alloc.c), in arm9 .text.
- *
- * pret/pokediamond's NitroSDK OS_alloc.c has, in this order, DLAddFront,
- * DLExtract, DLInsert, OS_AllocFromHeap and OS_FreeToHeap. pret leaves out
- * OS_InitAlloc, which comes after them in the SDK's file; the first function
- * of this run is it by body. mwccarm defers the bodies and emits them in reverse, so the ROM runs
- * bottom-up: OS_InitAlloc, DLAddFront. The SDK's
- * other heap functions (OS_CreateHeap, OS_SetCurrentHeap, ...) are not called
- * and were dropped by the linker.
- */
 #include "nitro/os/system.h"
 #include "nitro/os/alloc.h"
 
@@ -16,37 +5,32 @@
 #define ROUND(n, a) (((u32)(n) + (a) - 1) & ~((a) - 1))
 #define TRUNC(n, a) (((u32)(n)) & ~((a) - 1))
 
-/* A Cell heads every block, free or allocated; the caller's memory starts
- * HEADERSIZE past it. */
 typedef struct Cell {
-    struct Cell *prev; /* 0x0 */
-    struct Cell *next; /* 0x4 */
-    long size;         /* 0x8 -- header included */
+    struct Cell *prev;
+    struct Cell *next;
+    long size;
 } Cell;
 
 typedef struct HeapDesc {
-    long size;       /* 0x0 -- -1 while the heap is not created */
-    Cell *free;      /* 0x4 -- by address */
-    Cell *allocated; /* 0x8 */
+    long size;
+    Cell *free;
+    Cell *allocated;
 } HeapDesc;
 
 typedef struct OSHeapInfo {
-    int currentHeap;     /* 0x00 -- the heap a negative handle means */
-    int numHeaps;        /* 0x04 */
-    void *arenaStart;    /* 0x08 */
-    void *arenaEnd;      /* 0x0c */
-    HeapDesc *heapArray; /* 0x10 */
+    int currentHeap;
+    int numHeaps;
+    void *arenaStart;
+    void *arenaEnd;
+    HeapDesc *heapArray;
 } OSHeapInfo;
 
 #define HEADERSIZE ROUND(sizeof(Cell), ALIGNMENT)
 #define MINOBJSIZE (HEADERSIZE + ALIGNMENT)
 
 extern "C" {
-
-/* One heap-info pointer per arena id. The table is nine pointers. */
 OSHeapInfo *OSiHeapInfo[9];
 
-/* Push cell onto the front of list. */
 Cell *DLAddFront(Cell *list, Cell *cell) {
     cell->next = list;
     cell->prev = 0;
@@ -55,7 +39,6 @@ Cell *DLAddFront(Cell *list, Cell *cell) {
     return cell;
 }
 
-/* Unlink cell from list; return the new head. */
 Cell *DLExtract(Cell *list, Cell *cell) {
     if (cell->next != 0)
         cell->next->prev = cell->prev;
@@ -65,8 +48,6 @@ Cell *DLExtract(Cell *list, Cell *cell) {
     return list;
 }
 
-/* Insert inserted into the address-ordered list original, merging it with
- * the neighbours it touches; return the new head. */
 Cell *DLInsert(Cell *original, Cell *inserted) {
     Cell *prevCell = 0;
     Cell *nextCell = original;
@@ -101,9 +82,6 @@ Cell *DLInsert(Cell *original, Cell *inserted) {
     return inserted;
 }
 
-/* First fit on the heap's free list (heap < 0: the current heap). A
- * remainder under MINOBJSIZE goes with the block; a larger one is split off
- * and stays free. */
 void *OS_AllocFromHeap(int id, OSHeapHandle heap, u32 size) {
     OSHeapInfo *heapInfo;
     HeapDesc *hd;
@@ -179,8 +157,6 @@ void OS_FreeToHeap(int id, OSHeapHandle heap, void *ptr) {
     OS_RestoreInterrupts(enabled);
 }
 
-/* Lay out arena id's OSHeapInfo and maxHeaps empty heap descriptors at
- * arenaStart; return the 32-aligned start of the memory after them. */
 void *OS_InitAlloc(int id, void *arenaStart, void *arenaEnd, int maxHeaps) {
     OSHeapInfo *heapInfo;
     u32 arraySize;

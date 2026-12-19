@@ -1,17 +1,9 @@
-//cpp
 #include "common.h"
 #include "Ov007Fixed.h"
 #include "nitro/cp/divider.h"
 #include "nitro/cp/sqrt.h"
 
 extern "C" {
-/* Normalises a run of Vector3_16s to unit length using the DS hardware divider
-   and square-root units, pipelined: the length of vector n+1 is queued into the
-   square-root unit while the reciprocal for vector n is still in flight, so the
-   loop body always consumes the results started on the previous pass. That is
-   why the first length is set up before the loop and the last one is consumed
-   after it. */
-
 void Math_NormalizeVectors16(Vector3_16 *v, int count, int clamp) {
     int i;
     s64 len2;

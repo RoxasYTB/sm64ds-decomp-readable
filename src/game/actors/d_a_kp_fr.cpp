@@ -1,21 +1,3 @@
-//cpp
-/* daKpFr_c -- the chasing flame (KERONPA_FIRE).
- *
- * It runs at 10.0 toward the closest visible player, turning 0x180 a frame,
- * and goes out (PutOut) after 105 frames or against a wall. It will not run
- * off a ledge: a step that finds no ground within 50.0 below is undone
- * (UndoLedgeStep). A player it touches is burnt (daPly_c::Burn) unless he is
- * vanished; while Yoshi eats it, it enters state 1 (InitEaten / Eaten).
- *
- * Matching notes:
- *   mwcc emits one .text section per ordinary definition in reverse source
- *   order; the inline destructor group comes out D1 then D0, no D2.
- *   fx32[3] locals instead of Vector3, which declares its own destructor.
- *   FX_MUL's 64-bit product (one smull) in FollowGround is the matching
- *   form, and FollowGround calls dBgCh_Actr_UpdateContinuous_Veneer, as the
- *   ROM does, not UpdateContinuous.
- */
-
 #include "daKpFr_c.h"
 #include "nitro/fx/fx.h"
 #include "SpawnInfo.h"
@@ -28,15 +10,12 @@
 #include "math/CalcLib.h"
 #include "nitro/fx/fx_cp.h"
 
-/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define KP_FR_INIT_CHASE_STATE_TIMER_FRAMES 105
 
-/* The registry factory behind the KERONPA_FIRE profile. */
 daKpFr_c *daKpFr_c_classInit(void) {
     return new daKpFr_c();
 }
 
-/* The actor profile. */
 SpawnInfo<daKpFr_c> g_profile_KERONPA_FIRE = {
     daKpFr_c_classInit, 0x010f, 0x0082, 0x00000006, 0x0001e000, 0x0003c000, 0x01000000, 0x01000000};
 
@@ -44,19 +23,14 @@ SpawnInfo<daKpFr_c> g_profile_KERONPA_FIRE = {
 #include "dBgCh_Actr.h"
 #include "sound_data.h"
 
-/* Opacity (0..31) of the drop shadow. */
 #define KP_FR_SHADOW_ALPHA 15
 
-/* sKpFrStates indices: the state SetState installs. */
 #define STATE_CHASE 0
 #define STATE_EATEN 1
 
-
-/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_YOSHI_MOUTH_A 0x20000
 #define MFLAG_YOSHI_MOUTH_B 0x40000
 
-/* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_PLAYER 191
 
 int daKpFr_c::InitResources()
@@ -82,9 +56,6 @@ int daKpFr_c::Behavior()
     return 1;
 }
 
-/* Particle__System.h owns Vector3_16f but does not yet declare this member;
- * retain its typed, exact-spelling ABI import rather than widening that
- * shared header in a class-source lane. */
 int daKpFr_c::Render()
 {
   int hidden = (mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
@@ -96,11 +67,9 @@ int daKpFr_c::Render()
   return 1;
 }
 
-
 void daKpFr_c::OnPendingDestroy()
 {
 }
-
 
 int daKpFr_c::CleanupResources()
 {
@@ -108,8 +77,6 @@ int daKpFr_c::CleanupResources()
 }
 
 extern daKpFrState sKpFrStates[];
-/* The ROM PMF constants the state table copies from (unlicensed .data):
- * the init/behavior halves of the two states, in retail copy order. */
 
 void daKpFr_c::SetState(int idx) {
     mStateMethods = &sKpFrStates[idx];
@@ -134,7 +101,6 @@ int daKpFr_c::InitChase()
     return 1;
 }
 
-
 int daKpFr_c::Chase() {
     daPly_c *player;
     if (DecIfAbove0_Byte(&mStateTimer) == 0)
@@ -142,7 +108,7 @@ int daKpFr_c::Chase() {
     player = ClosestNonVanishPlayer();
     if (player) {
         short angleToPlayer = Vec3_HorzAngle(&mPos, &player->mPos);
-        ApproachLinear(mAngle.y, angleToPlayer, 0x180); /* turn step per frame, angle units (about 2.1 degrees) */
+        ApproachLinear(mAngle.y, angleToPlayer, 0x180);
         mPrevAngle.y = mAngle.y;
     }
   UpdatePos(&mdCcAc_c);
@@ -188,10 +154,6 @@ void daKpFr_c::UpdateShadow() {
         shadowDepth = FX32_CONST(300);
     DropShadowRadHeight(mShadowModel, mMatrix, FX32_CONST(100), shadowDepth, KP_FR_SHADOW_ALPHA);
 }
-
-/* GetFloorResult is not declared in the shared header yet; keep only that
- * proven typed ABI seam. ROM calls the UpdateContinuous veneer, not the
- * method. FX_MUL's 64-bit product is the smull the ROM uses. */
 
 void daKpFr_c::FollowGround(dBgCh_Actr *clsn) {
     Vector3 normal;
@@ -261,23 +223,11 @@ void daKpFr_c::UndoLedgeStep()
     }
 }
 
-
 int daKpFr_c::OnYoshiTryEat()
 {
     return YOSHI_EAT_FIRE;
 }
 
-
-/* No separate body: the inline class destructor plus vtable instantiation
- * makes mwcc emit the retail deleting variant after D1. */
-
-
-/* No separate body: the inline class destructor emits this complete variant
- * first, through the class vtable instantiated in this TU. */
-
-/* Static-init globals (was the handwritten __sinit_ov070_02123030 shard).
- * The two-entry state table plain-copied from the ROM PMF constants, in
- * retail copy order: state 0's init/behavior halves, then state 1's. */
 daKpFrState sKpFrStates[2] = {
     {&daKpFr_c::InitChase, &daKpFr_c::Chase},
     {&daKpFr_c::InitEaten, &daKpFr_c::Eaten},

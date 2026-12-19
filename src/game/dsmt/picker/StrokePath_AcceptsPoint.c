@@ -1,9 +1,6 @@
 #include "Ov007StrokePath.h"
 #include "nitro/fx/fx_vec.h"
 
-/* Whether a point at a may follow the last point, at b: always while the path
- * is empty or either bound is negative; otherwise only with room left and
- * the distance within minLen .. maxLen (whole units, compared in Q12). */
 int StrokePath_AcceptsPoint(Ov007StrokePath *path, const VecFx32 *point, const VecFx32 *last, int minLen,
                         int maxLen) {
     fx32 dist;

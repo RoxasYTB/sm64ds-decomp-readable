@@ -1,15 +1,6 @@
 #ifndef NITRO_MB_MB_H
 #define NITRO_MB_MB_H
 
-/* The download-play boot parameters, under NitroSDK's names (nitro/mb/mb.h;
- * pret/pokediamond MB_mb.h has the same layout). A download-play child's
- * boot loader leaves an MBParam at HW_WM_BOOT_BUF: the boot type, then the
- * parent's beacon, which MB_ReadMultiBootParentBssDesc rebuilds into a
- * WMBssDesc.
- *
- * Only the files that read the parameters include this. Its inline bodies
- * would renumber the @NNN symbols of every C++ includer of a wider header. */
-
 #include "types.h"
 #include "nitro/hw/mmap_shared.h"
 
@@ -33,11 +24,11 @@ typedef struct {
     u16 channel;
     u16 cfpPeriod;
     u16 cfpMaxDuration;
-} MBParentBssDesc; /* 0x3c */
+} MBParentBssDesc;
 
 typedef struct {
-    u16 boot_type;                   /* 0x00 */
-    MBParentBssDesc parent_bss_desc; /* 0x02 */
+    u16 boot_type;
+    MBParentBssDesc parent_bss_desc;
 } MBParam;
 
 #define MB_BSSDESC_SIZE (sizeof(MBParentBssDesc))
@@ -54,13 +45,6 @@ static inline const MBParentBssDesc *MB_GetMultiBootParentBssDesc(void) {
     return MB_IsMultiBootChild() ? &MB_GetMultiBootParam()->parent_bss_desc : 0;
 }
 
-/* The download-play parent's public interface (the SDK's mb_parent.c).
- * The SDK writes these typedefs untagged; they carry their own names as
- * tags here, because an anonymous type in a shared header takes an @NNN
- * number in every C++ includer. */
-
-/* the parent's view of each child, as the state callback
- * reports it. */
 typedef enum MBCommPState {
     MB_COMM_PSTATE_NONE,
     MB_COMM_PSTATE_INIT_COMPLETE,
@@ -79,7 +63,6 @@ typedef enum MBCommPState {
     MB_COMM_PSTATE_WAIT_TO_SEND
 } MBCommPState;
 
-/* the application's answers to MB_CommResponseRequest. */
 typedef enum MBCommResponseRequestType {
     MB_COMM_RESPONSE_REQUEST_KICK,
     MB_COMM_RESPONSE_REQUEST_ACCEPT,
@@ -87,7 +70,6 @@ typedef enum MBCommResponseRequestType {
     MB_COMM_RESPONSE_REQUEST_BOOT
 } MBCommResponseRequestType;
 
-/* the errors an MB_COMM_PSTATE_ERROR report carries. */
 typedef enum MBErrCode {
     MB_ERRCODE_SUCCESS = 0,
     MB_ERRCODE_INVALID_PARAM,
@@ -101,13 +83,10 @@ typedef enum MBErrCode {
     MB_ERRCODE_FATAL
 } MBErrCode;
 
-/* the argument of an MB_COMM_PSTATE_ERROR report. */
 typedef struct MBErrorStatus {
     u16 errcode;
 } MBErrorStatus;
 
-/* The state callback MB_CommSetParentStateCallback stores: the child's
- * AID, its new MBCommPState, and that state's argument. */
 typedef void (*MBCommPStateCallback)(u16, u32, void *);
 
 #ifdef __cplusplus
@@ -119,7 +98,6 @@ struct MBUserInfo;
 
 void MB_ReadMultiBootParentBssDesc(struct WMBssDesc *, u16, u16, int, int);
 
-/* The SDK returns BOOL from the last two; this tree has no BOOL yet. */
 void MB_CommSetParentStateCallback(MBCommPStateCallback);
 int MB_CommGetParentState(u16);
 const struct MBUserInfo *MB_CommGetChildUser(u16);
@@ -131,4 +109,4 @@ int MB_CommResponseRequest(u16, MBCommResponseRequestType);
 }
 #endif
 
-#endif /* NITRO_MB_MB_H */
+#endif

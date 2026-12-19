@@ -3,8 +3,6 @@
 
 extern void PointList_Destroy(Ov007PointList *list);
 
-/* Frees a Grid_Create grid: every row list, then every column list
- * (PointList_Destroy), both list arrays and the grid itself. */
 void Grid_Destroy(Ov007Grid *grid) {
     int i;
     for (i = 0; i < grid->rows; i++)

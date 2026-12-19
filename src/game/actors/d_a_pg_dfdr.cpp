@@ -1,27 +1,3 @@
-//cpp
-/* daPgDfdr_c -- Penguin Defender (PENGUIN_DEFENDER 258), ov027.
- *
- * A solid penguin (it carries a KCL mesh) placed at a fixed spot that ignores
- * its spawn position. InitResources drops it onto the ground at
- * (0x6c4000, 0xcb2000, 0x182bb8) facing 0xdd30. It then patrols nine steps
- * from the stride-0xc table at sPgDfdrPatrolSteps (distance, speed, start
- * heading, end heading). State 1 walks the current step; when the distance
- * is spent it advances the step and enters state 0, which waits 20 frames
- * and turns onto that step's end heading. Equal headings play the straight
- * walk clip (rate follows the step speed); a heading change plays the turn
- * clip. Footsteps are sound 0xf3.
- *
- * ov027 is mixed (sliding ice / chill bully / Bubba / snowman breath).
- * RTTI names this class daPgDfdr_c; the debug table names PENGUIN_DEFENDER.
- *
- * What stays:
- * - Sound::Play(NCS_SEQARC_SCENE, NCS_SE_SCT_SPN_WALK, pos) is +8 bytes in StateWalk (0x104 -> 0x10c).
- *   The ROM calls PlayBank3SoundAt.
- * - Assigning mMeshCollider.beforeClsnCallback is -4 bytes in
- *   InitResources (0x1c8 -> 0x1c4). The ROM calls dBgW::SetBeforeClsnCallback.
- */
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum daPgDfdr_c_AssetId {
     ASSET_PENGUIN_BMD = 0x03fb,
     ASSET_PENGUIN_KCL = 0x03fc,
@@ -46,26 +22,21 @@ enum daPgDfdr_c_AssetId {
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 
-/* Loop bounds: the number of entries each loop walks, named after the array it indexes. */
 #define PG_DFDR_NUM_ANIMATION_FILES 3
 
-/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define PG_DFDR_INIT_STATE_TURN_TIMER_FRAMES 20
 
-/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
 #define PG_DFDR_CLSN_SCALE 0x199
-#define PG_DFDR_START_ANGLE_Y 0xdd30 /* InitResources places the penguin at a fixed spot and heading */
+#define PG_DFDR_START_ANGLE_Y 0xdd30
 #define PG_DFDR_START_POS_Z 0x182bb8
-#define PG_DFDR_TURN_STEP 0x514 /* per-frame step of the turn toward a step's end heading (about 7.1 degrees) */
-#define PG_DFDR_WALK2_STEP_FRAME_A 10 /* animation frames on which the walk plays a footstep sound */
+#define PG_DFDR_TURN_STEP 0x514
+#define PG_DFDR_WALK2_STEP_FRAME_A 10
 #define PG_DFDR_WALK2_STEP_FRAME_B 22
-#define PG_DFDR_BACK_STEP_FRAME_A 9 /* same for the backwards walk */
+#define PG_DFDR_BACK_STEP_FRAME_A 9
 #define PG_DFDR_BACK_STEP_FRAME_B 22
 
 struct BMD_File;
 struct BTP_File;
-
-/* Stage collision-property blocks are defined by d_s_map_ov027.c. */
 
 extern CLPS_Block sPgDfdrClps;
 
@@ -73,7 +44,6 @@ enum {
     kStateTurn = 0,
     kStateWalk = 1,
     kStepCount = 9,
-    /* dActor_c::mFlags 0x2: with the clip test, skip Render. */
     kSkipRender = 2
 };
 
@@ -86,8 +56,7 @@ extern TexSeqFile gPgDfdrPenguinWait1TextureSequenceFile;
 extern AnimFile gPgDfdrPenguinWait1AnimationFile;
 extern AnimFile gPenguinWalk2AnimationFile;
 extern AnimFile gPenguinBackAnimationFile;
-/* The three animation handles InitResources loads, in order; const, so the
-   table lands in .rodata as the cartridge has it. */
+
 extern SharedFilePtr *const sPgDfdrAnimationFiles[3] = {
     &gPgDfdrPenguinWait1AnimationFile,
     &gPenguinWalk2AnimationFile,
@@ -194,7 +163,6 @@ s32 daPgDfdr_c::CleanupResources() {
     return 1;
 }
 
-/* Select state idx and run its enter function. */
 void daPgDfdr_c::SetState(int idx) {
     mStateTable = &sPgDfdrStates[idx];
     CallStateInit();
@@ -210,7 +178,6 @@ void daPgDfdr_c::CallStateBehavior() {
     (this->**fn)();
 }
 
-/* State 0 enter: pause-and-turn clip, 20 frames, mIsWalking = 0. */
 int daPgDfdr_c::InitStateTurn() {
     mAnmModel.SetAnim((BCA_File *)gPgDfdrPenguinWait1AnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     mAnmModel.speed = FX32_ONE;
@@ -219,7 +186,6 @@ int daPgDfdr_c::InitStateTurn() {
     return 1;
 }
 
-/* State 0 tick: after the pause, turn mAngle.y toward this step's end heading. */
 int daPgDfdr_c::StateTurn() {
     if (DecIfAbove0_Byte(&mTimer) == 0) {
         unsigned char step = mStepIndex;
@@ -231,8 +197,6 @@ int daPgDfdr_c::StateTurn() {
     return 1;
 }
 
-/* State 1 enter: distance, speed and start heading of this step, then the
-   straight-walk clip when the headings match and the turn clip when they do not. */
 void daPgDfdr_c::InitStateWalk() {
     mDistanceLeft = sPgDfdrPatrolSteps[mStepIndex].distance;
     mHorzSpeed = sPgDfdrPatrolSteps[mStepIndex].speed;
@@ -248,13 +212,9 @@ void daPgDfdr_c::InitStateWalk() {
     mIsWalking = 1;
 }
 
-/* State 1 tick: spend mDistanceLeft. At zero, wrap the step and enter the turn.
-   Otherwise update position and play 0xf3 on the walk clip's footstep frames. */
 int daPgDfdr_c::StateWalk() {
     int distLeft = mDistanceLeft;
     if (distLeft == 0) {
-        /* `mStepIndex = mStepIndex + 1` folds into ldrb [this, #0x3d9] and
-           drops the pooled add (0x104 -> 0xf8); the increment does not. */
         mStepIndex++;
         if (mStepIndex >= kStepCount)
             mStepIndex = 0;
@@ -286,8 +246,6 @@ int daPgDfdr_c::StateWalk() {
     return 1;
 }
 
-/* dExtSimpleModel_c matrix from mAngle.y plus position >> 3; collider copy keeps the
-   full position. */
 void daPgDfdr_c::UpdateModelMatrix() {
     Matrix4x3_FromRotationY(&mAnmModel.mat4x3, mAngle.y);
     mAnmModel.mat4x3.t.x = mPos.x >> 3;
@@ -299,24 +257,7 @@ void daPgDfdr_c::UpdateModelMatrix() {
     mClsnMat.t.z = mPos.z;
     mMeshCollider.Transform(mClsnMat, mAngle.y);
 }
-/* -------------------------------------------------------------------------- */
-/*                                                                            */
-/* The destructor is defined INLINE in include/daPgDfdr_c.h; see change (1) in */
-/* this file's header for why. One vtable store and three member teardowns     */
-/* come out of that one empty body: its own vptr, then -- in reverse           */
-/* declaration order -- dCcAc_c at +0x398, dExtAnmTexPat_c at +0x384 and       */
-/* dExtAnmModel_c at +0x320, then dBgActor_c's own teardown inlined (its destructor */
-/* is defined in its class body too), which is dBgW_KcMbg at +0x124 and dExtSimpleModel_c  */
-/* at +0x0d4, then dActor_c. D0 is that plus the inherited inline `operator    */
-/* delete` found by ordinary lookup on dActor_c two levels up; slot 17 is the  */
-/* deleting variant.                                                          */
-/* -------------------------------------------------------------------------- */
 
-/* Static-init globals (was the handwritten __sinit_ov027_02112df8 shard).
- * Definition order is the retail initializer's construction order: the model
- * handle (file 0x3fb), the three animation handles (files 0x406, 0x409,
- * 0x3fe), the texture-sequence handle (file 0x407), the collision handle
- * (file 0x3fc), then the four state words copied into the state table. */
 ModelFile gPenguinModelFile(ASSET_PENGUIN_BMD);
 AnimFile gPgDfdrPenguinWait1AnimationFile(ASSET_PENGUIN_WAIT1_BCA);
 AnimFile gPenguinWalk2AnimationFile(ASSET_PENGUIN_WALK2_BCA);

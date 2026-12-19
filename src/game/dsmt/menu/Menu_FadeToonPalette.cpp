@@ -1,4 +1,3 @@
-//cpp
 #include "types.h"
 #include "Ov007MenuState.h"
 #include "Ov007Work.h"
@@ -6,7 +5,6 @@
 #include "nitro/fx/fx_cp.h"
 #include "math/ProgressRatio.h"
 
-/* 32-colour palettes, 0x40 bytes each */
 extern char gToonPalettes[];
 
 extern "C" {
@@ -16,11 +14,6 @@ extern void PaletteBuf_Blend(int fraction, Ov007PaletteBuf *from, Ov007PaletteBu
                                 Ov007PaletteBuf *out);
 }
 
-/* Fades the menu palette to toon palette `palette` over `frames` frames: on
- * entry it loads that palette into buffer 2, and snapshots the shown colours (buffer 0) into
- * buffer 1, or with frames 0 copies it straight into buffer 0. While the
- * fade runs buffer 0 is blended from 1 to 2 and the state's stateWork is
- * 1. */
 extern "C" void Menu_FadeToonPalette(short palette, int frames) {
     int ticks;
 

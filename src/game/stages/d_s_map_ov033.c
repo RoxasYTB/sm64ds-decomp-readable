@@ -1,23 +1,15 @@
-/* Stage data of level 25, "Tibi Deka T" in the debug stage select (files
- * data/stage/tibi_deka_t/: Tiny-Huge Island, tiny side). The level record dScStage_c
- * loads, its object tables (level-wide, per area, per star) and the blocks its actors
- * use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
 #include "private/BTA_File.h"
 #include "types.h"
 
-/* The level files the record names: model, collision, minimap tiles and
- * palette, named after their ROM paths. */
 enum {
     ASSET_TIBI_DEKA_T_ALL_BMD = 0x07ea,
     ASSET_TIBI_DEKA_T_KCL = 0x07e8,
     ASSET_TIBI_DEKA_T_ICG_BIN = 0x07eb,
     ASSET_TIBI_DEKA_T_ICL_BIN = 0x07ec,
 };
-
-/* Definition order is what makes the compiler's size sort match address order. */
 
 extern const u16 sObjTtWaterTexAnimRotations[2];
 extern const u16 sTibiDekaTArea0TexAnimRotations[2];
@@ -289,16 +281,12 @@ PathNode sTibiDekaTPathNodes[17] = {
 };
 
 StandardEntry sTibiDekaTEntrances[7] = {
-    /* 0: from Castle 2F, sCastle2fExits[4] */
     {0x0000, (s16)0xf7cc, 0x033e, 0x076c, 0x0000, 0x5c71, 0x0000, 0x0508},
     {0x0000, (s16)0xf8f8, 0x033e, 0x076c, 0x0000, 0x5c71, 0x0000, 0x0508},
     {0x0000, (s16)0xf7cc, 0x033e, 0x0898, 0x0000, 0x5c71, 0x0000, 0x0508},
     {0x0000, (s16)0xf8f8, 0x033e, 0x0898, 0x0000, 0x5c71, 0x0000, 0x0508},
-    /* 4: from Tibi Deka D, sTibiDekaDExits[2] */
     {0x0000, (s16)0xf934, (s16)0xfda8, (s16)0xf90c, 0x0000, 0x0000, 0x0000, 0x0698},
-    /* 5: from Tibi Deka D, sTibiDekaDExits[3] */
     {0x0000, (s16)0xfc20, 0x00a0, (s16)0xfb73, 0x0000, (s16)0xe38f, 0x0000, 0x06a8},
-    /* 6: from Tibi Deka D, sTibiDekaDExits[4] */
     {0x0000, 0x076c, (s16)0xfe0c, (s16)0xf95c, 0x0000, 0x238e, 0x0000, 0x06a0},
 };
 

@@ -1,4 +1,3 @@
-//cpp
 #include "types.h"
 #include "nitro/gx/gx_load.h"
 #include "nitro/os/cache.h"
@@ -6,14 +5,8 @@
 #include "Ov007BgLayer.h"
 
 extern "C" {
-
-/* local extern: nitro/gx/gx_load.h leaves GX_LoadBG3Scr out until
- * decl_common.h's non-const spelling of it goes. */
 extern void GX_LoadBG3Scr(void *dst, u32 offset, u32 len);
 
-/* Shows a BG layer on the engines in `engines` (&1 main, &2 sub): re-uploads
- * screen to its BG while it is dirty, then writes the scroll (fine + coarse,
- * in pixels) to BGnHOFS/BGnVOFS. */
 void BgLayer_Upload(Ov007BgLayer *layer, int engines) {
     int x = (layer->scrollX + layer->fineScrollX) >> 12;
     int y = (layer->scrollY + layer->fineScrollY) >> 12;

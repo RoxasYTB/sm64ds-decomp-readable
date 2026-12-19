@@ -1,25 +1,7 @@
-//cpp
-/* Jolly Roger Bay treasure chest (TREASURE_BOX, actor 0x0d). Each chest
- * has a 1-based order. The wrong order shocks the player and resets the
- * room. The last chest spawns the star.
- *
- * _ZTS _ZTS11daObjTbox_c, _ZTI _ZTI11daObjTbox_c (base _ZTI8dActor_c),
- * _ZTV _ZTV11daObjTbox_c. Was TreasureChest..
- * The destructor is inline in daObjTbox_c.h: D1 then D0, no D2.
- * Highest address first.
- */
-// Notes:
-// - Sound_PlayBank2_2D (Sound.h) and PlayBank3SoundAtPosition keep their linker names. State0
-//   calls them with a sound id, and the second also takes a position.
-// - gNumberModelFile and gAbukuModelFile are ov002 handles this TU
-//   borrows.
-// - g_profile_TREASURE_BOX stays, outside this text span.
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum daObjTbox_c_AssetId { ASSET_T_BOX_BMD = 0x04a6, ASSET_T_BOX_OPEN_BCA = 0x04a7 };
-#define OBJ_TBOX_ACTOR_PLAYER 0xbf /* actor id of a player */
-#define OBJ_TBOX_REVEAL_FRAME 0x14 /* frame of the opening animation where the content appears */
-#define OBJ_TBOX_STAR_HOW_TO_SPAWN 4 /* UntrackAndSpawnStar's howToSpawnStar */
+#define OBJ_TBOX_ACTOR_PLAYER 0xbf
+#define OBJ_TBOX_REVEAL_FRAME 0x14
+#define OBJ_TBOX_STAR_HOW_TO_SPAWN 4
 
 #include "daObjTbox_c.h"
 #include "daPly_c.h"
@@ -29,18 +11,14 @@ enum daObjTbox_c_AssetId { ASSET_T_BOX_BMD = 0x04a6, ASSET_T_BOX_OPEN_BCA = 0x04
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
-#define OBJ_TBOX_STAR_MARKER_TYPE 2 /* TrackStar's marker type */
+#define OBJ_TBOX_STAR_MARKER_TYPE 2
 
-/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define OBJ_TBOX_STATE0_STATE_TIMER_FRAMES_LIMIT 88
 #define OBJ_TBOX_STATE0_STATE_TIMER_FRAMES 90
 #define OBJ_TBOX_INIT_STATE1_STATE_TIMER_FRAMES 45
 
-
-/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_CLIP_BEHAVIOR 0x1
 
-/* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjTbox_c_ActorId {
     ACTOR_TREASURE_BOX = 13,
     ACTOR_OBJ_ABUKU = 291,
@@ -51,15 +29,12 @@ s32 AngleDiff(s32 a, s32 b);
 }
 void PlayBank3SoundAtPosition(u32 code, const Vector3 *pos);
 
-/* The overlay's three {init, behavior} pointer-to-member pairs, filled by the
- * static initializer this TU now carries. */
 extern daObjTbox_c::StateFunc sTboxStates[][2];
 extern ModelFile gTBoxModelFile;
 extern AnimFile gTBoxOpenAnimationFile;
 extern ModelFile gNumberModelFile;
 extern ModelFile gAbukuModelFile;
 
-/* TREASURE_BOX factory. */
 daObjTbox_c *daObjTbox_c_classInit() {
     return new daObjTbox_c();
 }
@@ -91,9 +66,6 @@ int daObjTbox_c::Render() {
     return 1;
 }
 
-/* Four releases: two handles live in this
- * overlay and two in ov002, borrowed from the always-resident module. The
- * ROM's order is own-first, borrowed-after. */
 int daObjTbox_c::CleanupResources() {
     gTBoxModelFile.Release();
     gTBoxOpenAnimationFile.Release();
@@ -107,8 +79,6 @@ void daObjTbox_c::CallStateBehavior() {
     (this->*sTboxStates[index][1])();
 }
 
-/* daObjTbox_c::mState, the index into sTboxStates: a chest opened out of
- * order sends the others back to CLOSED. */
 #define TBOX_STATE_CLOSED 0
 #define TBOX_STATE_OPENING 1
 #define TBOX_STATE_OPEN 2
@@ -267,16 +237,9 @@ void daObjTbox_c::UpdateModelTransform() {
     mAnmModel.mat4x3.t.z = mPos.z >> 3;
 }
 
-/* D1 and D0 come from the inline destructor in daObjTbox_c.h. */
-
-/* The two file-scope resource handles, in retail initializer order: the
-   model file, then the animation file. */
 ModelFile gTBoxModelFile(ASSET_T_BOX_BMD);
 AnimFile gTBoxOpenAnimationFile(ASSET_T_BOX_OPEN_BCA);
 
-/* One {init, behavior} pointer-to-member pair per state. mwcc cannot
-   link-time-initialize them, so the initializer copies six descriptor
-   records in. */
 daObjTbox_c::StateFunc sTboxStates[3][2] = {
     {&daObjTbox_c::InitState0, &daObjTbox_c::State0},
     {&daObjTbox_c::InitState1, &daObjTbox_c::State1},

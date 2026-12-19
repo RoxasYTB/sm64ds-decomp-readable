@@ -1,15 +1,6 @@
 #ifndef NITRO_GX_GX_LOAD_H
 #define NITRO_GX_GX_LOAD_H
 
-/* NitroSDK's VRAM loads (gx_load.h). The 2D loads are defined in
- * src/engine/gx/GXS.cpp (pret pokediamond arm9/lib/NitroSDK/src/GX_load2d.c),
- * the texture and texture-palette loads in src/engine/gx/GX.cpp
- * (GX_load3d.c). Each copies size bytes from src to offset bytes into its
- * target. Only the functions this game links are declared, less
- * GX_LoadBG3Scr: its callers declare the source non-const, and a second
- * spelling here would not compile beside theirs. Parameters stay unnamed: a name in a shared header takes an
- * @NNN in every includer. */
-
 #ifdef __cplusplus
 extern "C" {
 #endif

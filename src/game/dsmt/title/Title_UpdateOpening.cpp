@@ -1,4 +1,3 @@
-//cpp
 #include "types.h"
 #include "nitro/fx/fx.h"
 #include "Ov007MenuState.h"
@@ -22,11 +21,6 @@ extern "C" int MenuSound_Play(int idx);
 extern void MenuSound_Stop(int idx, int arg);
 extern "C" void Title_ResetPanels(void);
 
-/* TITLE_OPENING, the figure's opening animation at boot: fades in, sets the
- * opening camera, installs Title_OpeningFigureHook and starts animation 1;
- * on a first boot with no save the figure also shrinks into place. Once a
- * save exists, any new key or tap from frame 4 skips to the end. Near the end
- * it fades and hands over to the title call (TITLE_SHORT_OPENING). */
 extern "C" void Title_UpdateOpening(void) {
     Ov007Model *model;
     int ticks;
@@ -69,7 +63,6 @@ extern "C" void Title_UpdateOpening(void) {
         if (model->boneAnim->state != 0) {
             gMenuWork->figure->StartAnim(1, 0);
         } else if (noSaveFiles != 0) {
-            /* scale falls from 0x1770 to 0xdac over frames 0x10..0x14 */
             int shrink = RangeRatio(model->boneAnim->frame, 0x10, 0x14);
             model->scale.z = 0x1770 - FX_MUL(shrink, 0x9C4);
             model->scale.y = model->scale.z;

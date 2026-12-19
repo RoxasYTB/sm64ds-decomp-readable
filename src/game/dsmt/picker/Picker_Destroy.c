@@ -7,8 +7,6 @@ void Follower_Free(void* picker);
 void Link_Free(void* picker);
 void StrokePath_Destroy(void* picker);
 
-/* Frees the picker Picker_Create built: its per-group tables, the two
- * points and the link between them, the stroke path, and the picker. */
 void Picker_Destroy(Ov007Picker *picker) {
     Picker_Clear(picker, 1);
     MenuMem_Free(picker->groupPoints);

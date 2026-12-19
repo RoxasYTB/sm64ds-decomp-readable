@@ -1,23 +1,14 @@
-/* Stage data of level 23, "High Slider" in the debug stage select (files
- * data/stage/high_slider/: the Tall, Tall Mountain slide). The level record dScStage_c
- * loads, its object tables (level-wide, per area, per star) and the blocks its actors
- * use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
 #include "types.h"
 
-/* The level files the record names: model, collision, minimap tiles and
- * palette, named after their ROM paths. */
 enum {
     ASSET_HIGH_SLIDER_ALL_BMD = 0x0757,
     ASSET_HIGH_SLIDER_KCL = 0x0755,
     ASSET_HIGH_SLIDER_ICG_BIN = 0x0758,
     ASSET_HIGH_SLIDER_ICL_BIN = 0x0759,
 };
-
-/* Definition order is what makes the compiler's size sort match address order.
- */
 
 extern u16 sHighSliderMinimapTiles[1];
 extern u32 sHighSliderStarCamera[1];
@@ -87,7 +78,6 @@ ObjSubTable sHighSliderObjSubTables[6] = {
 };
 
 StandardEntry sHighSliderEntrances[4] = {
-    /* 0: from Hight Mt, sHighMtExits[0] */
     {0x0000, 0x2c6d, 0x3473, 0x30fb, 0x0000, (s16)0x9c72, 0x0000, 0x0200},
     {0x0000, 0x2c09, 0x322d, 0x31c3, 0x0000, (s16)0x9c72, 0x0000, 0x0000},
     {0x0000, 0x2d67, 0x321b, 0x30c9, 0x0000, (s16)0x9c72, 0x0000, 0x0000},

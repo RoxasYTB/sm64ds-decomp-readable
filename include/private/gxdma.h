@@ -1,16 +1,9 @@
 #ifndef PRIVATE_GXDMA_H
 #define PRIVATE_GXDMA_H
 
-/* The gx library's DMA helpers, shared by its VRAM loaders (gx_load2d.c,
- * src/engine/gx/GXS.cpp, and gx_load3d.c, src/engine/gx/GX.cpp). Each takes
- * the loader DMA channel, GXi_DmaId, and falls back to the matching CPU copy
- * when no channel is set. Only those two files include this header: its
- * inline bodies would renumber any other C++ includer's @NNN symbols. */
-
 #include "nitro/mi/memory.h"
 #include "nitro/mi/dma.h"
 
-/* GXi_DmaId's "no DMA" value. */
 #define GX_DMA_NOT_USE ((u32)~0)
 
 static inline void GXi_DmaCopy16(u32 dmaNo, const void *src, void *dest, u32 size) {

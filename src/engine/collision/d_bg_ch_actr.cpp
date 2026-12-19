@@ -1,24 +1,3 @@
-//cpp
-/* dBgCh_Actr -- an actor's mesh-collision query: the sphere-plus-raycast pair
- * every actor embeds (vtable _ZTV10dBgCh_Actr, type name _ZTS10dBgCh_Actr).
- * Derives from dBgCh; nothing derives from it, so no D2/C2 ever
- * emitted.
- *
- * Owns the contiguous text run, between dBgCh's own
- * functions below and dBgCh_Gnd's workers above. Deferred codegen emits the
- * lifecycle group at the tail -- D0, then D1, then C1 --
- * so the ctor and dtor are defined first and the plain functions land in
- * reverse definition order. The func_0203* workers inside the run are its
- * unnamed mFlags plumbing, sub-object accessors, and step helpers; the ROM
- * gives them no member name, so they keep address names. CommitFloorHit, the
- * floor-result commit, and UpdateContinuousExceptSlot0 are members; the rest
- * stay extern "C" free functions taking the object by raw pointer, the
- * spelling their callers in other files still use. */
-// leftovers: the checker-family helpers stay local
-// externs (no non-generated header declares them). The func_0203* workers keep
-// address names (no member evidence names them); five of them keep raw-pointer
-// params because other TUs declare them with int/char pointer types.
-
 #include "types.h"
 #include "common.h"
 #include "dBgCh_Actr.h"
@@ -27,27 +6,20 @@
 #include "dActor_c.h"
 #include "daPly_c.h"
 
-#define DBGCH_FLOOR_FLAT_NORMAL_Y 0xf20 /* mGroundNormal.y of 0.945 (cos 19 degrees): flatter than this counts as flat */
-#define DBGCH_NORMAL_WALL         1 /* dBgW_Kc::ClassifyNormalY: a wall */
-#define DBGCH_NORMAL_UNDERSIDE    2 /* ...a downward face: the actor hits it from underneath */
-#define DBGCH_SPHERE_FLAG_BIT1    2 /* mSphereClsn.flags bit 1 (no SPHCRR_ name), set while DBGCH_ACTR_FLAG_200 is */
-#define DBGCH_ACTR_FLAG_200       0x200 /* mFlags: SetFlag200/ClearFlag200/TestFlag200 */
-#define DBGCH_ACTR_FLAG_400       0x400 /* mFlags: SetFlag400/ClearFlag400/TestFlag400 */
-#define DBGCH_ACTR_FLAG_800       0x800 /* mFlags: while set, the ground update is skipped (IsFlag800Clear) */
+#define DBGCH_FLOOR_FLAT_NORMAL_Y 0xf20
+#define DBGCH_NORMAL_WALL         1
+#define DBGCH_NORMAL_UNDERSIDE    2
+#define DBGCH_SPHERE_FLAG_BIT1    2
+#define DBGCH_ACTR_FLAG_200       0x200
+#define DBGCH_ACTR_FLAG_400       0x400
+#define DBGCH_ACTR_FLAG_800       0x800
 
 extern "C" {
-
-/* Checker-family helpers shared across the collision TUs, spelled as
-   defined. */
 }
-int SurfaceInfo_GetNormal(int p); /* SurfaceInfo * -> Vector3 * (the hit normal) */
+int SurfaceInfo_GetNormal(int p);
 void dBgS_RideCallBack(dBgPi *hit, dActor_c *rider);
 void dBgS_MoveBgCrrPos(dBgPi *hit, Vector3 *pos, Vector3_16 *motionAng, Vector3_16 *ang);
 int  SurfaceInfo_TestFlag0x20(int *p);
-
-/* Lifecycle first; the group emits at the run's tail. Both bodies are empty:
-   the class header supplies the base step, the vtable store, the two typed
-   member constructions, and the collision-heap delete. */
 
 dBgCh_Actr::dBgCh_Actr() {}
 
@@ -65,9 +37,6 @@ void dBgCh_Actr::Init(dActor_c *actor, fx32 radius, fx32 height, Vector3_16 *a, 
     mMaxNormalY = FX32_ONE;
 }
 
-/* Latch the sphere query's floor normal (the floor contact with the greatest
-   Y, see dBgCh_SphCrr.h) into mGroundNormal on a grounded frame. Flag 0x100
-   marks the latched normal valid; SnapToGroundOnLanding reads it. */
 void dBgCh_Actr_LatchGroundNormal(dBgCh_Actr *clsn) {
     const int *src;
 
@@ -83,9 +52,6 @@ void dBgCh_Actr_LatchGroundNormal(dBgCh_Actr *clsn) {
     clsn->mGroundNormal.z = src[2];
 }
 
-/* The ground-snap step run once per landing: when the sphere query flagged a
-   floor hit and the actor is close to a dBgCh_Gnd probed surface, snap the
-   actor's position onto it and raise the on-ground state. */
 void dBgCh_Actr::SnapToGroundOnLanding() {
     if ((mSphereClsn.flags & SPHCRR_HIT) == 0)
         return;
@@ -118,10 +84,6 @@ void dBgCh_Actr::SnapToGroundOnLanding() {
     }
 }
 
-/* Floor-result commit: hand the hit record to the actor, raise on-ground,
-   and kill vertical speed unless limited movement is set. `wasOnGround` is
-   the frame's ground state on entry, so the just-hit flag only fires on the
-   transition. */
 void dBgCh_Actr::CommitFloorHit(s32 wasOnGround) {
     if (wasOnGround == 0)
         SetJustHitGroundFlag();
@@ -215,12 +177,6 @@ void dBgCh_Actr::UpdateDiscreteNoLava_2()
         return;
     SetLeftGroundFlag();
 }
-
-/* UpdateContinuous's twin: the same wall/floor probing sequence, but running
-   the DetectClsnExceptSlot0 variants, which skip the stage mesh in collider
-   slot 0 and test only actor-owned colliders. Coined name, after the
-   DetectClsnExceptSlot0 queries it is built on. Its only caller is the
-   tail-call veneer dBgCh_Actr_UpdateContinuousExceptSlot0_Veneer. */
 
 void dBgCh_Actr::UpdateContinuousExceptSlot0() {
     bool hitFloor;
@@ -345,8 +301,6 @@ void dBgCh_Actr::UpdateContinuousExceptSlot0() {
     if (onGround && IsOnGround() == 0)
         SetLeftGroundFlag();
 }
-
-
 
 void dBgCh_Actr::UpdateContinuous()
 {
@@ -473,8 +427,6 @@ void dBgCh_Actr::UpdateContinuous()
         SetLeftGroundFlag();
 }
 
-
-
 void dBgCh_Actr::UpdateContinuousNoLava()
 {
     bool hitFloor;
@@ -593,16 +545,9 @@ void dBgCh_Actr::UpdateContinuousNoLava()
         SetLeftGroundFlag();
 }
 
-
-/* Vector copy (V3C) and copy-with-Y-offset (V3D) through scalar temporaries:
-   the ROM loads z, y, x in that order before storing, which a plain struct
-   copy or member-wise assignment does not reproduce. */
 #define V3D(v, p, dy) { s32 _x, _y, _z; _z = (p)->z; _y = (p)->y; _x = (p)->x; _y = _y + (dy); (v).x = _x; (v).y = _y; (v).z = _z; }
 #define V3C(v, p) { s32 _x, _y, _z; _z = (p)->z; _y = (p)->y; _x = (p)->x; (v).x = _x; (v).y = _y; (v).z = _z; }
 
-
-/* The full three-result variant: raycast first for wall/floor/ceiling, then
-   the sphere, then a follow-up raycast past the displacement. */
 void dBgCh_Actr::UpdateExtraContinous()
 {
     bool hitFloor, hitWall, hitUnderside;
@@ -860,13 +805,11 @@ void dBgCh_Actr::UpdateExtraContinous()
     }
 }
 
-
 void dBgCh_Actr::ResetSphereQuery()
 {
     mSphereClsn.ResetQuery();
 }
 
-/* Copy a vector into the actor's current and previous position fields. */
 void dBgCh_Actr_SetActorPos(dBgCh_Actr *self, const Vector3 *src) {
     dActor_c *base = self->mActor;
     struct Vector3 *d1 = &base->mPos;
@@ -879,15 +822,12 @@ void dBgCh_Actr_SetActorPos(dBgCh_Actr *self, const Vector3 *src) {
     d2->z = src->z;
 }
 
-/* Forwards to both sub-objects' dBgCh bases, the dBgCh_Lin at 0x134 first and
-   the dBgCh_SphCrr at 0x20 second -- that is the ROM's order. */
 void dBgCh_Actr::StartDetectingWater()
 {
     mRaycastLine.StartDetectingWater();
     mSphereClsn.StartDetectingWater();
 }
 
-/* Mirror of StartDetectingWater: the line sub-object first, then the sphere. */
 void dBgCh_Actr::StopDetectingWater()
 {
     mRaycastLine.StopDetectingWater();
@@ -944,7 +884,6 @@ void dBgCh_Actr::ClearJustHitGroundFlag()
     mFlags &= ~BGCH_ACTR_JUST_HIT_GROUND;
 }
 
-/* Returns 0 or 0x20, the mask itself -- no normalisation. */
 s32 dBgCh_Actr::JustHitGround() const
 {
     return mFlags & BGCH_ACTR_JUST_HIT_GROUND;
@@ -960,7 +899,6 @@ void dBgCh_Actr::ClearGroundFlag()
     mFlags &= ~BGCH_ACTR_ON_GROUND;
 }
 
-/* Returns 0 or 0x10, the mask itself -- no normalisation. */
 s32 dBgCh_Actr::IsOnGround() const
 {
     return mFlags & BGCH_ACTR_ON_GROUND;
@@ -984,7 +922,6 @@ void dBgCh_Actr::ClearLimMovFlag()
     mFlags &= ~BGCH_ACTR_LIMITED_MOVEMENT;
 }
 
-/* The limited-movement flag: 0 or 0x80, the mask itself. */
 s32 dBgCh_Actr::GetLimMovFlag() const
 {
     return mFlags & BGCH_ACTR_LIMITED_MOVEMENT;
@@ -999,7 +936,7 @@ void dBgCh_Actr::SetHeight(fx32 height) {
 }
 
 dBgPi *dBgCh_Actr::GetSphereResult() {
-    return &mSphereClsn; /* its dBgPi base, at +0x10 */
+    return &mSphereClsn;
 }
 
 dBgPi *dBgCh_Actr::GetFloorResult() const {
@@ -1015,20 +952,18 @@ extern "C" void *dBgCh_Actr_GetUnderResult(void *p) {
 }
 
 void dBgCh_Actr_SetWallRejectionHalfExtent(int *p, int v) {
-    p[67] = v; /* mSphereClsn's wall-rejection half extent (its +0xec) */
+    p[67] = v;
 }
 
 extern "C" int dBgCh_Actr_IsOnCeiling(dBgCh_Actr *clsn) {
-    return clsn->mSphereClsn.flags & SPHCRR_UNDERSIDE; /* the ceiling bit */
+    return clsn->mSphereClsn.flags & SPHCRR_UNDERSIDE;
 }
 
-/* Returns 0 or 8, the mask itself -- no normalisation. */
 s32 dBgCh_Actr::IsOnWall() const
 {
     return mSphereClsn.flags & SPHCRR_WALL;
 }
 
-/* True when the sphere query found any collision at all: mClsnFlags & 1. */
 s32 dBgCh_Actr::GetResultFlag1() const
 {
     return mSphereClsn.flags & SPHCRR_HIT;
@@ -1067,13 +1002,11 @@ void dBgCh_Actr::SetNoUpdatePosYFlag() {
     mFlags |= BGCH_ACTR_NO_UPDATE_POS_Y;
 }
 
-/* The inverse of the no-update-pos-Y flag, normalised to 0/1. */
 s32 dBgCh_Actr::ShouldUpdatePosY() const
 {
     return (mFlags & BGCH_ACTR_NO_UPDATE_POS_Y) == 0;
 }
 
-/* The inverse of the no-update-pos flag, normalised to 0/1. */
 s32 dBgCh_Actr::ShouldUpdatePos() const
 {
     return (mFlags & BGCH_ACTR_NO_UPDATE_POS) == 0;

@@ -1,4 +1,3 @@
-//cpp
 #include "types.h"
 #include "Link.h"
 #include "nitro/os/system.h"
@@ -7,7 +6,7 @@
 #include "nitro/spi/pm.h"
 #include "nitro/pxi/fifo.h"
 
-#define CARD_PXI_PULLED_OUT 2 /* the word sent to the ARM7 on a pulled-out card */
+#define CARD_PXI_PULLED_OUT 2
 
 #define FALSE 0
 
@@ -53,10 +52,6 @@ void CardPulledOutThread(void *arg) {
     SignalArm7AndHalt();
 }
 
-/* The thread and its stack reuse the 0x4000-byte sin/cos table
-   FX_SinCosTable_, which ends where FX_AtanTable_
-   begins: the OSThread takes the table's top 0x94 bytes and its
-   0x3f6c-byte stack runs down from there to the table's start. */
 extern "C" int OnCardPulledOut(void) {
     OSThread *thread = (OSThread *)FX_AtanTable_ - 1;
     OS_CreateThread(thread, CardPulledOutThread, 0, thread, 0x3f6c, 0);

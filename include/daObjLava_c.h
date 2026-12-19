@@ -4,24 +4,14 @@
 #include "types.h"
 #include "dActor_c.h"
 
-/**
- * Popping lava bubbles. No model: every frame it (re)issues particle
- * 0xb7 at the closest player's position, feeding last frame's handle
- * back so the emitter is recycled instead of stacked.
- *
- * SIZE 0xd8 from the factory's own `operator new` argument. The last
- * field closes on it.
- */
 struct daObjLava_c : dActor_c {
-    u32 mEffectHandle; /* 0x0d4 -- live particle handle */
+    u32 mEffectHandle;
 
-    /* Inline and first: out-of-line mwccarm emits D0 before D1; retail
-       has D1 below D0. */
     virtual ~daObjLava_c() {}
-    virtual s32 InitResources(); /* slot 0 */
-    virtual s32 Behavior();      /* slot 6 */
+    virtual s32 InitResources();
+    virtual s32 Behavior();
 };
 
 typedef char daObjLava_c_size_must_be_0xd8[sizeof(daObjLava_c) == 0xd8 ? 1 : -1];
 
-#endif /* DAOBJLAVA_C_H */
+#endif

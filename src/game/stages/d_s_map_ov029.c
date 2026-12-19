@@ -1,28 +1,15 @@
-/* Stage data of level 21, "Water City" in the debug stage select (files
- * data/stage/water_city/: Wet-Dry World). The level record dScStage_c loads, its
- * object tables (level-wide, per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
 #include "private/BTA_File.h"
 #include "types.h"
 
-/* The level files the record names: model, collision, minimap tiles and
- * palette, named after their ROM paths. */
 enum {
     ASSET_WATER_CITY_ALL_BMD = 0x07f0,
     ASSET_WATER_CITY_KCL = 0x07ed,
     ASSET_WATER_CITY_ICG_BIN = 0x07f1,
     ASSET_WATER_CITY_ICL_BIN = 0x07f2,
 };
-
-/* Definition order is what makes the compiler's size sort match address order.
- */
-
-/* The fixed 0x20-byte collision-property record the water actors hand to
- * dBgW_Kc::SetFile: the 'CLPS' header (entry stride 8 at +4, live-entry count
- * at +6), two entry slots and all-ones filler to the end of the record. A
- * count-1 block carries the filler in its second slot as well. */
 
 extern const u16 sObjWcMizuTexAnimRotations[2];
 extern const fx32 sObjWcMizuTexAnimScales[1];
@@ -239,7 +226,6 @@ ViewEntry sWaterCityViews[4] = {
 };
 
 StandardEntry sWaterCityEntrances[4] = {
-    /* 0: from Castle 2F, sCastle2fExits[1] */
     {0x0000, 0x0cef, 0x0dac, 0x015e, 0x0000, (s16)0x8000, 0x0000, 0x0508},
     {0x0000, 0x0ea6, 0x03e8, (s16)0xff06, 0x0000, (s16)0x8000, 0x0000, 0x0008},
     {0x0000, 0x0cb2, 0x03e8, (s16)0xff06, 0x0000, (s16)0x8000, 0x0000, 0x0008},

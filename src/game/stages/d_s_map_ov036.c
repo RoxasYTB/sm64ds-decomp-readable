@@ -1,25 +1,14 @@
-/* Stage data of level 28, "Rainbow Cruise" in the debug stage select (files
- * data/stage/rainbow_cruise/: Rainbow Ride). The level record dScStage_c loads, its
- * object tables (level-wide, per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
 #include "types.h"
 
-/* The level files the record names: model, collision, minimap tiles and
- * palette, named after their ROM paths. */
 enum {
     ASSET_RAINBOW_CRUISE_ALL_BMD = 0x07ab,
     ASSET_RAINBOW_CRUISE_KCL = 0x07a9,
     ASSET_RAINBOW_CRUISE_ICG_BIN = 0x07ac,
     ASSET_RAINBOW_CRUISE_ICL_BIN = 0x07ad,
 };
-
-/* Definition order is what makes the compiler's size sort match address order.
- */
-
-/* The small actor blocks reserve three entry slots. Counts of one or two leave
- * the remaining slots as all-ones padding. */
 
 extern u16 sRainbowCruiseMinimapTiles[1];
 extern u32 sRainbowCruiseStarCamera[1];
@@ -196,7 +185,6 @@ struct PathDef sRainbowCruisePaths[7] = {
 };
 
 StandardEntry sRainbowCruiseEntrances[4] = {
-    /* 0: from Castle 2F, sCastle2fExits[8] */
     {0x0000, 0x09f6, (s16)0xffa6, 0x07d0, 0x0000, 0x4000, 0x0000, 0x0500},
     {0x0000, 0x08ca, (s16)0xf902, 0x0708, 0x0000, 0x4000, 0x0000, 0x0000},
     {0x0000, 0x08ca, (s16)0xf902, 0x0866, 0x0000, 0x4000, 0x0000, 0x0000},

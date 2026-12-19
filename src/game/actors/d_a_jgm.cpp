@@ -1,14 +1,3 @@
-//cpp
-/* *
- * daJgm_c -- Lakitu (`jgm`, JUGEM 265), ov077.
- *
- * Hovers on a cloud and throws Spinies (actor 0x104), but not while four
- * are already out (CountSpinies). Five states: hover, throw, yoshi-mouth, spit, fall. ov077
- * is mixed (HEAVE_HO 238 / SPINY 260 / LAKITU 265). Not daC_Jugem_c
- * (C_JUGEM 235, ov085).
- */
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum d_a_jgm_AssetId {
     ASSET_JUGEM_BMD = 0x034c,
     ASSET_JUGEM_THROW_BCA = 0x034d,
@@ -37,56 +26,41 @@ enum d_a_jgm_AssetId {
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
-#define JGM_HURT_DAMAGE 2  /* second argument of daPly_c::Hurt for this actor's attacks */
-#define JGM_NUM_COINS 5 /* coins it is worth when eaten as an egg and when it dies */
-#define JGM_ACTIVE_RANGE_PARAM1 FX32_CONST(4200) /* IsTooFarAwayFromPlayer range when param1 is non-zero */
-#define JGM_ACTIVE_RANGE FX32_CONST(2000) /* the same range when param1 is zero */
-#define JGM_THROW_BALL_FIRST_FRAME 25 /* throw animation frame from which the Spiny ball is drawn and its position tracked */
-#define JGM_THROW_RELEASE_FRAME 58 /* last frame the ball is drawn; the Spiny is thrown on it */
-#define JGM_MAX_SPINIES 4 /* it throws no more while this many exist (CountSpinies) */
-#define JGM_SPIT_OFFSET FX32_CONST(80) /* how far in front of the player the spat-out Jgm appears */
+#define JGM_HURT_DAMAGE 2
+#define JGM_NUM_COINS 5
+#define JGM_ACTIVE_RANGE_PARAM1 FX32_CONST(4200)
+#define JGM_ACTIVE_RANGE FX32_CONST(2000)
+#define JGM_THROW_BALL_FIRST_FRAME 25
+#define JGM_THROW_RELEASE_FRAME 58
+#define JGM_MAX_SPINIES 4
+#define JGM_SPIT_OFFSET FX32_CONST(80)
 
-/* Loop bounds: the number of entries each loop walks, named after the array it indexes. */
 #define JGM_NUM_ANIM_FILES 2
 #define JGM_NUM_TEX_SEQ_FILES 2
 
-/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define JGM_ENTER_HOVER_STATE_TIMER_FRAMES 150
 #define JGM_UPDATE_HOVER_STATE_TIMER_FRAMES 150
 #define JGM_ENTER_SPIT_STATE_TIMER_FRAMES 30
 #define JGM_ENTER_FALL_STATE_TIMER_FRAMES 45
 
-/* Positions are shifted right by this to build a model or shadow matrix translation. */
 #define JGM_POS_SHIFT 3
 
-/* Collider masks: hit flags this actor reacts to / tests for (see DCC_* in dCc_c.h). */
 #define JGM_VULN_FLAGS (DCC_MEGA_CHARACTER | DCC_GROUND_POUND | DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_DIVE | DCC_EGG | DCC_EXPLOSION | DCC_YOSHI_TONGUE | DCC_FIRE | 0x20800)
 #define JGM_HIT_MASK (DCC_GROUND_POUND | DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_DIVE | DCC_EGG | DCC_EXPLOSION | DCC_FIRE | 0x20800)
 
-/* Opacity (0..31) of the drop shadow. */
 #define JGM_SHADOW_ALPHA 15
 
-/* sJgmStates indices: the state SetState installs. */
 #define STATE_HOVER 0
 #define STATE_THROW 1
 #define STATE_YOSHI_MOUTH 2
 #define STATE_SPIT 3
 #define STATE_FALL 4
 
-
-/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_YOSHI_MOUTH_A 0x20000
 #define MFLAG_YOSHI_MOUTH_B 0x40000
 
-/* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_PLAYER 191
 #define ACTOR_TOGEZO 260
-
-/* File-scope objects at the end of this file construct the seven resource
- * handles (model files 0x34c/0x429/0x42a, animation files 0x34f/0x34d,
- * texture-sequence files 0x350/0x34e), fill the five-pair state table and
- * set the collision-offset vector (0, -0x1e000, 0). mwcc emits
- * __sinit_d_a_jgm.cpp from those definitions. */
 
 extern "C" {
 extern ModelFile gJugemModelFile;
@@ -100,7 +74,6 @@ extern SharedFilePtr *const sJgmAnimFiles[];
 extern TexSeqFile *const sJgmTexSeqFiles[];
 extern DaJgmStateHandlers sJgmStates[];
 extern Vector3 sJgmCylinderOffset;
-
 }
 
 daJgm_c *daJgm_c_classInit() {
@@ -232,7 +205,6 @@ s32 daJgm_c::UpdateHoverState()
 {
     mHorzSpeed = FX32_CONST(12);
     if (DecIfAbove0_Byte(&mTimer) == 0) {
-        /* Nested on purpose: one flat && chain is 12 bytes shorter. */
         daPly_c *p = ClosestNonVanishPlayer();
         if (p != 0) {
             if (p->mPos.y < mPos.y && Vec3_HorzDist(&mPos, &p->mPos) < FX32_CONST(400) &&
@@ -575,7 +547,7 @@ void daJgm_c::UpdateFlight() {
     }
     int hd = Vec3_HorzDist(&mPos, target);
     short ha = Vec3_HorzAngle(&mPos, target);
-    ApproachLinear(mAngle.y, ha, 0x5e8); /* turn step per frame, angle units (about 8.3 degrees) */
+    ApproachLinear(mAngle.y, ha, 0x5e8);
     if (mTurnDir != 0)
         mPrevAngle.y = (short)(mAngle.y - TurnOffsetFromDist(hd));
     else
@@ -591,7 +563,7 @@ int daJgm_c::TurnOffsetFromDist(int dist)
         return 0;
     int q = FX_Div(FX32_CONST(4), FX32_CONST(200));
     long long m = (long long)q * dist;
-    m += FX32_CONST(0.5); /* rounds the >> 12 below */
+    m += FX32_CONST(0.5);
     int r = (int)(m >> 12);
     r = DEG(180) - r;
     return (short)r;
@@ -613,7 +585,7 @@ void daJgm_c::UpdateHoverBob()
 {
     unsigned short v = mBobAngle;
     short s = FX_SinIdx(v >> 4);
-    long long prod = (long long)s * FX32_CONST(39); /* bob amplitude */
+    long long prod = (long long)s * FX32_CONST(39);
     mBobOffsetY = (int)((prod + FX32_CONST(0.5)) >> 12);
     mBobAngle = (short)(mBobAngle + DEG(9.84375));
 }

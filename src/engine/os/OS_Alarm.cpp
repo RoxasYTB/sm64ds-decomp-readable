@@ -1,21 +1,3 @@
-//cpp
-/* OS alarms (the Nitro SDK's os_alarm.c), arm9 .text.
- *
- * pret/pokediamond's NitroSDK OS_alarm.c defines, in this order:
- * OSi_SetTimer, OS_InitAlarm, OS_IsAlarmAvailable, OS_CreateAlarm,
- * OSi_InsertAlarm, OS_SetAlarm, OS_CancelAlarm, OSi_AlarmHandler (asm) and
- * OSi_ArrangeTimer. mwccarm emits an asm function where it stands and
- * defers the C bodies, which come out in reverse. So OSi_AlarmHandler opens
- * the run, and the C bodies follow from OSi_ArrangeTimer up to
- * OSi_SetTimer.
- *
- * Alarms sit in one queue sorted by fire tick. Timer 1 counts down to the
- * head alarm; its IRQ runs OSi_ArrangeTimer, which fires every alarm that is
- * due and re-queues the periodic ones.
- *
- * HAND-ASM PRIMITIVE: OSi_AlarmHandler is an asm function in the SDK's own
- * source, so its asm block is the source here; every other body is C.
- */
 #include "types.h"
 #include "nitro/os/system.h"
 #include "nitro/os/interrupt.h"
@@ -24,13 +6,12 @@
 #include "nitro/os/tick.h"
 #include "nitro/hw/registers.h"
 
-#define OS_ALARM_TIMER_OVERDUE 0xfffe /* timerCount for an alarm already past: fires on the next tick */
-#define OS_ALARM_TIMER_RANGE   0x10000 /* a delta below this fits the 16-bit timer */
+#define OS_ALARM_TIMER_OVERDUE 0xfffe
+#define OS_ALARM_TIMER_RANGE   0x10000
 
-#define OSi_TICK_TIMERCONTROL 0xc1 /* enable, IRQ, prescaler /64 */
+#define OSi_TICK_TIMERCONTROL 0xc1
 
 extern "C" {
-
 typedef struct OSiAlarmQueue {
     OSAlarm *head;
     OSAlarm *tail;
@@ -164,8 +145,6 @@ void OS_CancelAlarm(OSAlarm *alarm) {
     OS_RestoreInterrupts(saved);
 }
 
-/* The timer 1 IRQ entry. It pushes lr alone and calls out with no stack pad,
- * which mwccarm never emits for C: the SDK writes this one as asm. */
 asm void OSi_AlarmHandler(void *arg) {
     stmdb sp!, {lr}
     bl OSi_ArrangeTimer

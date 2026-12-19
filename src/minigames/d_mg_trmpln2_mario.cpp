@@ -1,15 +1,12 @@
-//cpp
-
 #include "Particle__System.h"
 #include "ParticleIds.h"
 #include "mg_limits.h"
 
-/* File ids of the models, animations and texture sequences loaded below. */
 #define ASSET_MARIO_MODEL_MG_BMD 0x0216
 #define TRMP2_BOUNCE_RATIO       0xb4b
 #define TRMP2_SPAWN_SPREAD       0xc0
-#define TRMP2_ANIM_WALL_JUMP     2 /* index into sTrmpBounceAnimTable */
-#define TRMP2_CONTACT_LINE_A     2 /* mContact values: 1 is line B (compared as a bare 1), 2 line A, 3 a side wall */
+#define TRMP2_ANIM_WALL_JUMP     2
+#define TRMP2_CONTACT_LINE_A     2
 #define TRMP2_CONTACT_WALL       3
 #define TRMP2_RESPAWN_WAIT_FRAMES 60
 #define TRMP2_STRUGGLE_FRAMES    40
@@ -52,32 +49,25 @@
 #include "MgCamera.h"
 #include "sound_data.h"
 
-/* Typed view of a pool entry at a char* byte offset. Only the pool walkers
- * below use it; every other function is a member of one of the two classes. */
 #define MARIO2(p) ((dMgTrmpln2Mario_c *)(p))
 #define MARIO3D(p) ((dMgTrmpln3DMario_c *)(p))
 
-#define TRMP2_MARIO_SIZE      0xdc /* sizeof(dMgTrmpln2Mario_c) */
-#define TRMP3D_MARIO_SIZE     0xd0 /* sizeof(dMgTrmpln3DMario_c) */
-#define TRMP2_APPEAR_STAGGER  0x14 /* frames between one Mario appearing and the next */
+#define TRMP2_MARIO_SIZE      0xdc
+#define TRMP3D_MARIO_SIZE     0xd0
+#define TRMP2_APPEAR_STAGGER  0x14
 #define TRMP2_MAX_MARIOS      3
 #define TRMP_START_LIVES      3
-#define TRMP_FOOTSTEP_FRAME_A 0xc  /* walk animation frames that play a footstep */
+#define TRMP_FOOTSTEP_FRAME_A 0xc
 #define TRMP_FOOTSTEP_FRAME_B 0x18
 #define TRMP_WALL_BUMP_FRAMES 5
 #define TRMP_NUM_GOAL_SLOTS   6
 #define TRMP_SCREEN_H         0xc0
 
-/* The animation banks, loaded by the Load methods and released by the
- * destructors; the states select one through sTrmpBounceAnimTable. */
 extern BCA_File *sTrmpAnimJump, *sTrmpAnimDoubleJump1, *sTrmpAnimWallJump, *sTrmpAnimHangUp,
     *sTrmpAnimRollJumpEnd, *sTrmpAnimWalk, *sTrmpAnimDoubleJump2, *sTrmpAnimJumpEnd, *sTrmpAnimTurn,
     *sTrmpAnimTurnEnd, *sTrmpAnimBounce, *sTrmpAnimStruggle, *sTrmpAnimSdown;
 BCA_File **sTrmpBounceAnimTable[] = {&sTrmpAnimJump, &sTrmpAnimDoubleJump1, &sTrmpAnimWallJump};
 
-/* A goal slot. Vector3(x, y, z) matches the first slot of each bank; the
- * other eleven store through an unsigned int*. Every slot registers one
- * destructor. ~TrmpGoal is not defined here. */
 struct TrmpGoal {
     int x, y, z;
     TrmpGoal(int px, int py, int pz, int) {
@@ -91,7 +81,9 @@ struct TrmpGoal {
         p[1] = py;
         p[2] = pz;
     }
+#ifndef SM64DS_MOD_OPT
     ~TrmpGoal();
+#endif
 };
 typedef char TrmpGoal_size[sizeof(TrmpGoal) == 0xc ? 1 : -1];
 
@@ -110,9 +102,6 @@ extern AnimFile sTrmpMarioRollJumpAnimFile;
 extern AnimFile sTrmpMarioStruggleAnimFile;
 extern AnimFile sTrmpMarioSdownAnimFile;
 
-/* One declaration per symbol for the whole unit. The tuning words and pools
- * are defined at the bottom of this file. */
-/* .data / .rodata owned by other units */
 extern Vector3 gZeroVector3;
 extern const VecFx32 sTrmp2MarioScale = {0x2000, 0x2000, 0x2000};
 extern const VecFx32 sTrmp3DMarioScale = {0x2000, 0x2000, 0x2000};
@@ -122,7 +111,6 @@ extern short sTrmpGoalRow[];
 extern int sTrmp2Lives;
 extern int sTrmp3DLives;
 
-/* module state, defined at the bottom of this file */
 extern int sTrmp2MarioCount;
 extern int sTrmp2MarioTarget;
 extern char *sTrmp2Marios;
@@ -150,10 +138,8 @@ extern void *sTrmpJumpers[];
 extern void *sTrmp2MarioPtrs[];
 extern int sTrmpAnyOnLedge[];
 
-/* the goal-slot bank StateGoal walks; a run of separate 12-byte globals */
 extern TrmpGoal sTrmpGoalSlots;
 
-/* C callees owned by other units; no shared header declares them yet. */
 void Sound_PlayBank1Panned(int bank, int id, int panX);
 void Puff_Spawn(int x, int y);
 void Puff_DrawAll();
@@ -164,7 +150,6 @@ Vector3 *dMgTrmpln2Mario_c::GetVelocity() {
     return &mVel;
 }
 
-/* Neither missed nor hidden: the drawn line only bounces a Mario in play. */
 int dMgTrmpln2Mario_c::IsActive() {
     return mState != &dMgTrmpln2Mario_c::StateMissed && mState != &dMgTrmpln2Mario_c::StateHidden;
 }
@@ -196,7 +181,7 @@ void dMgTrmpln2Mario_c::Update() {
     if (mState != 0)
         (this->*mState)();
     ApplyGravity();
-    fx32 v = FX_MUL(mBounceVy, TRMP2_BOUNCE_RATIO); /* mVel.y is compared with this fraction (about 0.706) of mBounceVy */
+    fx32 v = FX_MUL(mBounceVy, TRMP2_BOUNCE_RATIO);
     if (mVel.y > v) {
         if (mAnmModel.file == sTrmpAnimBounce) {
             mParticleId = Particle::System::New(mParticleId, kPtclMgTrampolineTrail, mPos.x << 3,
@@ -338,8 +323,6 @@ void dMgTrmpln2Mario_c::BounceOffLineA() {
     if (alongLine < 0)
         alongLine = -alongLine;
     {
-        /* Kept (#821 r83): normal = mContactNormal and the three member copies
-           move this body or a sibling BounceOffLine body. */
         Vector3 *src = &mContactNormal;
         normal.x = src->x;
         normal.y = src->y;
@@ -381,7 +364,6 @@ void dMgTrmpln2Mario_c::BounceOffLineA() {
         vec16.z = (s16)z;
 
         if (mState != &dMgTrmpln2Mario_c::StateAppearWait) {
-
             Particle::System::New(0, kPtclMgTrampolineBounceA, (mPos.x) << 3, (mPos.y) << 3,
                                   (mPos.z) << 3, (const Vector3_16f *)(&vec16), 0);
             Particle::System::New(0, kPtclMgTrampolineBounceB, (mPos.x) << 3, (mPos.y) << 3,
@@ -506,8 +488,6 @@ void dMgTrmpln2Mario_c::BounceOffLineB() {
     if (alongLine < 0)
         alongLine = -alongLine;
     {
-        /* Kept (#821 r83): normal = mContactNormal and the three member copies
-           move this body or a sibling BounceOffLine body. */
         Vector3 *src = &mContactNormal;
         normal.x = src->x;
         normal.y = src->y;
@@ -581,7 +561,7 @@ void dMgTrmpln2Mario_c::StateRespawnWait() {
     if (mTimer == 0) {
         mPos.y = FX32_CONST(256);
         r = RAND_FX();
-        mPos.x = (r - FX32_CONST(0.5)) * TRMP2_SPAWN_SPREAD; /* x: random spread of +/-96 px */
+        mPos.x = (r - FX32_CONST(0.5)) * TRMP2_SPAWN_SPREAD;
         mVel.y = 0;
         tbl = sTrmp2DriftScale;
         r = RAND_FX();
@@ -608,9 +588,7 @@ void dMgTrmpln2Mario_c::EnterRespawnWait() {
     mState = &dMgTrmpln2Mario_c::StateRespawnWait;
 }
 
-    /* `mTimer = mTimer - 1` comes out 4 bytes short; the decrement matches. */
 void dMgTrmpln2Mario_c::StateMissed() {
-    /* `mTimer = mTimer - 1` comes out 4 bytes short; the decrement matches. */
     mTimer--;
     if (mTimer == 0) {
         Puff_Spawn(mScreenPos[0], TRMP_SCREEN_H);
@@ -786,8 +764,6 @@ int dMgTrmpln2Mario_c::Load() {
     return ret;
 }
 
-/* mAnmModel, then the ring and base adapters (each storing its own vptr
-   back), run after the body. */
 dMgTrmpln2Mario_c::~dMgTrmpln2Mario_c() {
     sTrmpMarioModelFile.Release();
     sTrmpMarioJumpAnimFile.Release();
@@ -818,11 +794,6 @@ dMgTrmpln2Mario_c::~dMgTrmpln2Mario_c() {
     sTrmpAnimSdown = 0;
 }
 
-/* The ring adapter base and mAnmModel are constructed before the (empty)
-   body. The ROM symbol for this constructor was misfiled as
-   _ZN7daPly_c29TryExitCharacterDoorWithIntroEv; it stores the
-   _ZTV17dMgTrmpln2Mario_c vptr and builds a dExtAnmModel_c at +0x78, so it
-   is this class's C1, not a daPly_c method. */
 dMgTrmpln2Mario_c::dMgTrmpln2Mario_c() {}
 
 int Trmp2Mario_Hide(void) {
@@ -915,7 +886,6 @@ void Trmp2Mario_DrawAll(void) {
     Puff_DrawAll();
 }
 
-/* Module-level update step; not a class method. */
 void Trmp2Mario_UpdateAll(void) {
     int i = 0;
     if (sTrmp2MarioCount > 0) {
@@ -995,7 +965,6 @@ Vector3 *dMgTrmpln3DMario_c::GetVelocity() {
     return &mVel;
 }
 
-/* Anything but missed: the drawn line only bounces a Mario in play. */
 int dMgTrmpln3DMario_c::IsActive() {
     return mState != &dMgTrmpln3DMario_c::StateMissed;
 }
@@ -1025,7 +994,7 @@ void dMgTrmpln3DMario_c::Update() {
     if (mState != 0)
         (this->*mState)();
     ApplyGravity();
-    fx32 v = FX_MUL(mBounceVy, TRMP2_BOUNCE_RATIO); /* mVel.y is compared with this fraction (about 0.706) of mBounceVy */
+    fx32 v = FX_MUL(mBounceVy, TRMP2_BOUNCE_RATIO);
     if (mVel.y > v) {
         if (mAnmModel.file == sTrmpAnimBounce) {
             mParticleId = Particle::System::New(mParticleId, kPtclMgTrampolineTrail, mPos.x << 3,
@@ -1077,7 +1046,7 @@ void dMgTrmpln3DMario_c::StateGoal() {
     }
 
     if (mAnmModel.file == sTrmpAnimRollJumpEnd) {
-        UpdateAngle(mRotY, 0, 2, DEG(22.5)); /* divisor 2, at most 22.5 deg per frame */
+        UpdateAngle(mRotY, 0, 2, DEG(22.5));
         if (mAnmModel.Finished() == 0)
             return;
         mAnmModel.SetAnim(sTrmpAnimWalk, ANIM_LOOP, FX32_CONST(0.5), 0);
@@ -1107,7 +1076,7 @@ void dMgTrmpln3DMario_c::StateGoal() {
     } else {
         Camera_ProjectToScreen(sMgMainCamera, &mPos, &va, &vb);
     }
-    vb -= TRMP2_POPUP_DY; /* the combo popup starts this many px above the Mario */
+    vb -= TRMP2_POPUP_DY;
     TrmpFx_Spawn(vb << 12, (short)sTrmpComboCount);
 
     sTrmpGoalSlotCursor += 1;
@@ -1309,8 +1278,6 @@ void dMgTrmpln3DMario_c::BounceOffLineA() {
     if (alongLine < 0)
         alongLine = -alongLine;
     {
-        /* Kept (#821 r83): normal = mContactNormal and the three member copies
-           move this body or a sibling BounceOffLine body. */
         Vector3 *src = &mContactNormal;
         normal.x = src->x;
         normal.y = src->y;
@@ -1475,8 +1442,6 @@ void dMgTrmpln3DMario_c::BounceOffLineB() {
         alongLine = -alongLine;
 
     {
-        /* Kept (#821 r83): normal = mContactNormal and the three member copies
-           move this body or a sibling BounceOffLine body. */
         Vector3 *src = &mContactNormal;
         normal.x = src->x;
         normal.y = src->y;
@@ -1870,8 +1835,6 @@ int dMgTrmpln3DMario_c::Load() {
     return ret;
 }
 
-/* mAnmModel, then the base adapter (storing its vptr back), run after the
-   body. */
 dMgTrmpln3DMario_c::~dMgTrmpln3DMario_c() {
     sTrmpMarioModelFile.Release();
     sTrmpMarioJumpAnimFile.Release();
@@ -1900,7 +1863,6 @@ dMgTrmpln3DMario_c::~dMgTrmpln3DMario_c() {
     sTrmpAnimStruggle = 0;
 }
 
-/* The base adapter and mAnmModel are constructed before the (empty) body. */
 dMgTrmpln3DMario_c::dMgTrmpln3DMario_c() {}
 
 int Trmp3DMario_CountFinished(void) {
@@ -1968,7 +1930,7 @@ void Trmp3DMario_UpdateAll(void) {
 
 void Trmp3DMario_ResetAll(unsigned int n, int spawnHeight) {
     int i;
-    Trmp3DMario_SetTuning((n % 5 + n / 5) * FX32_CONST(0.08203125) + FX32_CONST(1.0)); /* n is the scene's mLevel: n % 5 + n / 5 steps of 0.082 above 1.0 (SetTuning caps it at 2.5) */
+    Trmp3DMario_SetTuning((n % 5 + n / 5) * FX32_CONST(0.08203125) + FX32_CONST(1.0));
     Trmp3DMario_SetSpawnHeight(spawnHeight);
     sTrmp3DLives = TRMP_START_LIVES;
     sTrmpComboCount = 0;
@@ -2019,14 +1981,11 @@ int Trmp3DMario_InitPool(unsigned char *a0, int a1) {
     return 1;
 }
 
-/* The Clear slot each bounce runs also restarts the combo
-   TrmpItem::UpdateWithJumper scores from. */
 void dMgTrmpRingObjAdapter_c::Clear() {
     dMgTrmpObjAdapter_c::Clear();
     mItemHitCount = 0;
 }
 
-/* The base adapter is constructed before the body. */
 dMgTrmpRingObjAdapter_c::dMgTrmpRingObjAdapter_c() {
     mItemHitCount = 0;
 }
@@ -2039,8 +1998,6 @@ dMgTrmpObjAdapter_c::dMgTrmpObjAdapter_c() {
     mContact = 0;
 }
 
-/* Zero-filled .bss in the same span as the handles; none of it is dynamic.
- * The anim pointers are declared above. */
 BCA_File *sTrmpAnimJump;
 BCA_File *sTrmpAnimDoubleJump1;
 BCA_File *sTrmpAnimWallJump;
@@ -2066,8 +2023,6 @@ int sTrmpItemHitsOff;
 int sTrmp2MarioTarget;
 int sTrmp2MarioCount;
 
-/* Tuning words copied into the pools at startup. Address order is not
- * declaration order: mwcc sorts equal sizes with a heapsort. */
 extern const volatile int sTrmp2RiseSpeedMaxDefault = 0x6000;
 extern const volatile int sTrmp3DJumpOffSpeedDefault = 0xc00;
 extern const volatile int sTrmp3DFallSpeedDefault = -0x2400;

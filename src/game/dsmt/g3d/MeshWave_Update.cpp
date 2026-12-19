@@ -1,4 +1,3 @@
-//cpp
 #include "types.h"
 #include "nitro/fx/fx.h"
 #include "nitro/fx/fx_trig.h"
@@ -7,14 +6,14 @@
 #include "nitro/fx/fx_cp.h"
 #include "Ov007MenuMem.h"
 
-#define MESH_WAVE_COUNT 4 /* waves 0..3; only 0 and 1 are stepped */
-#define WAVE_ROWS_A 0 /* waves 0 and 2 run along the rows (count = rows) */
+#define MESH_WAVE_COUNT 4
+#define WAVE_ROWS_A 0
 #define WAVE_COLUMNS_A 1
 #define WAVE_ROWS_B 2
 #define WAVE_COLUMNS_B 3
-#define WAVE_START_JITTER_FRAMES 60 /* a wave's first tick count is random below this */
-#define WAVE_CHANCE_SCALE 10000 /* keepChance and idleChance are per thousand: Math_Random(10000) <= chance * WAVE_CHANCE_PER_UNIT - 1 */
-#define WAVE_CHANCE_PER_UNIT 10 /* WAVE_CHANCE_SCALE / 1000 */
+#define WAVE_START_JITTER_FRAMES 60
+#define WAVE_CHANCE_SCALE 10000
+#define WAVE_CHANCE_PER_UNIT 10
 #define WAVE_IDLE_STATE (-2)
 
 extern "C" int Math_Random(int);
@@ -22,10 +21,6 @@ extern "C" void *MenuState_Create(int initialState);
 extern "C" void MenuState_Free(void *state);
 extern "C" void MenuState_Update(Ov007MenuState *state);
 
-/* Steps wave i over the mesh: while it holds a line and keepChance wins it
- * adds a travelling sine to the z force of every point on that line;
- * otherwise, once any idle time is served, it re-rolls to idle or to a
- * random line. */
 void MeshWave_Step(Ov007MeshWave *wave, Ov007Mesh *mesh, int i) {
     Ov007MenuState *state;
     Ov007MeshWaveParams *params;
@@ -94,8 +89,6 @@ void MeshWave_Step(Ov007MeshWave *wave, Ov007Mesh *mesh, int i) {
     wave->waves[i]->requestedState = Math_Random(lines);
 }
 
-/* Allocates a mesh wave over the template params: four idle waves
- * (MenuState_Create(WAVE_IDLE_STATE)), no delay. */
 Ov007MeshWave *MeshWave_Create(Ov007MeshWaveParams *params) {
     Ov007MeshWave *wave = (Ov007MeshWave *)MenuMem_Alloc(0, sizeof(Ov007MeshWave));
     int i;
@@ -108,7 +101,6 @@ Ov007MeshWave *MeshWave_Create(Ov007MeshWaveParams *params) {
     return wave;
 }
 
-/* Frees a mesh wave and its four wave states. */
 void MeshWave_Destroy(Ov007MeshWave *wave) {
     int i;
     for (i = 0; i < MESH_WAVE_COUNT; i++) {
@@ -117,9 +109,6 @@ void MeshWave_Destroy(Ov007MeshWave *wave) {
     MenuMem_Free(wave);
 }
 
-/* One tick of a mesh wave over mesh: once the delay has run out, ticks the
- * four wave states and steps waves 0 and 1 (MeshWave_Step); counts
- * frame up every call. */
 void MeshWave_Update(Ov007MeshWave *wave, Ov007Mesh *mesh) {
     int i;
     if (wave->delay <= 0) {

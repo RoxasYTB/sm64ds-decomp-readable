@@ -3,134 +3,84 @@
 
 #include "types.h"
 
-/* The BMD0 model file, as the game reads it in place.
- *
- * LAYOUT is read out of the matched code, not out of format docs:
- *
- *   * dExtSimpleModel_c::Virtual10 pins numBones at 0x04 and bones at 0x08, and
- *     dExtSimpleModel_c::HideMaterial indexes bones with a << 6, which pins the bone
- *     record at 0x40 bytes with the per-bone material-ID list at +0x34.
- *   * dExtSimpleModel_c::LoadTexAndPal walks textures (0x14-byte records) through
- *     0x14/0x18 and palettes (0x10-byte records) through 0x1c/0x20, reading
- *     the data pointer at +0x04, the byte size at +0x08, and writing the
- *     VRAM offset it obtains back into the record.
- *   * dExtSimpleModel_c::HideMaterial reaches materials through ModelComponents and
- *     ORs bit 31 into the word at +0x24 of a 0x30-byte record; the header's
- *     own 0x30-stride array at 0x24/0x28 is the same record type.
- *   * dExtSimpleModel_c::UpdateFileOffsets relocates every pointer above plus the ones
- *     still named unk_*, which is where the "is a pointer" evidence for
- *     each slot comes from. It is also what shapes the display-list chain at
- *     0x0c/0x10: a count, a table of {count, pointer} groups, and 0x10-byte
- *     records whose +0x04 and +0x0c are both file-relative.
- *   * Three names here -- BMD_Material::name / textureId / paletteId, and the
- *     matching BMD_Texture::name and BMD_Palette::name -- are Mario's four
- *     materials mat_bm_body / _eye / _head / _head_c and textures mario_body /
- *     _eye_1 / _head. That is empirical rather than read out of matched ARM,
- *     and it is flagged as such in notes/system-provenance.md.
- *
- * Field NAMES are inferred from that behaviour and cannot change codegen.
- * Offsets and strides are pinned by the bytes. Records keep explicit
- * padding for the parts no matched function touches yet.
- */
-
 struct BMD_Bone {
-    u32 id;                /* 0x00 - BMD bone id (format, not read here) */
-    void *name;          /* 0x04 - name string; file-relative, fixed up on load */
+    u32 id;
+    void *name;
     u8 pad_08[0x1c];
-    /* 0x24 - rest-pose translation: BuildFromBmd copies it into the runtime
-       ModelBone (dExtModel_c.h), and RestoreBoneTranslations and
-       UpdateBoneRotations copy it again to put animated bones back at rest */
+
     s32 transX;
     s32 transY;
     s32 transZ;
-    /* 0x30 - length of materialIds: bounds the material walks in
-       dScStage_c::RenderModel and RenderModelTransparent */
+
     u16 numMaterials;
     u8 pad_32[0x2];
-    u8 *materialIds;       /* 0x34 - per-bone material index list */
-    /* 0x38 - file-relative, fixed up on load. Parallel to materialIds:
-       ModelComponents::Render draws displayListGroups[displayListIds[j]]
-       with materials[materialIds[j]] */
+    u8 *materialIds;
+
     u8 *displayListIds;
-    /* 0x3c - bit 0 sends the bone through DrawBillboardDisplayList instead of
-       DrawDisplayList (ModelComponents::Render; read with ldrh) */
+
     u16 flags;
     u8 pad_3e[0x2];
 };
 
-/* One 0x10-byte display-list record. dExtSimpleModel_c::UpdateFileOffsets rebases the
-   words at +0x04 and +0x0c, which is the evidence that both are file-relative
-   offsets. size is the byte length of the command stream at data. */
 struct BMD_DisplayList {
-    u32 numTransforms;     /* 0x00 - length of transformIds (BMD format) */
-    void *transformIds;          /* 0x04 - transform-id list; file-relative, fixed up on load */
-    u32 size;              /* 0x08 - bytes of packed DS commands at data */
-    void *data;            /* 0x0c - file-relative, fixed up on load */
+    u32 numTransforms;
+    void *transformIds;
+    u32 size;
+    void *data;
 };
 
-/* The display lists are grouped: an array of these, one per group. */
 struct BMD_DisplayListGroup {
-    u32 numLists;              /* 0x00 - bounds the loop over lists */
-    struct BMD_DisplayList *lists;  /* 0x04 - file-relative, fixed up on load */
+    u32 numLists;
+    struct BMD_DisplayList *lists;
 };
 
 struct BMD_Material {
-    char *name;            /* 0x00 - file-relative, fixed up on load */
-    u32 textureId;         /* 0x04 - index into BMD_File::textures */
-    u32 paletteId;         /* 0x08 - index into BMD_File::palettes */
+    char *name;
+    u32 textureId;
+    u32 paletteId;
     u8 pad_0c[0x14];
-    u32 texImageParam;     /* 0x20 - ORed with the texture's flags by BTP_ApplyFrame */
-    u32 flags;             /* 0x24 - bit 31 hides the material */
-    /* 0x28/0x2c - BuildFromBmd copies both into the runtime record at the
-       same offsets, and BindMaterial writes them to DIF_AMB (0x040004c0)
-       and SPE_EMI (0x040004c4) */
+    u32 texImageParam;
+    u32 flags;
+
     u32 diffuseAmbient;
     u32 specularEmission;
 };
 
 struct BMD_Texture {
-    char *name;            /* 0x00 - file-relative, fixed up on load */
-    char *data;            /* 0x04 */
-    u32 size;              /* 0x08 */
-    /* 0x0c/0x0e - texels; BindMaterial builds the texture matrix's
-       aspect correction from width / height */
+    char *name;
+    char *data;
+    u32 size;
+
     u16 width;
     u16 height;
-    u32 flags;             /* 0x10 - format in bits 26..28; VRAM offset >> 3
-                                     packed into the low 16 bits on load */
+    u32 flags;             
 };
 
 struct BMD_Palette {
-    char *name;            /* 0x00 - file-relative, fixed up on load */
-    char *data;            /* 0x04 */
-    u32 size;              /* 0x08 */
-    u32 vramOffset;        /* 0x0c - written by dExtSimpleModel_c::LoadTexAndPal */
+    char *name;
+    char *data;
+    u32 size;
+    u32 vramOffset;
 };
 
 struct BMD_File {
-    u8 scaleShift; /* 0x00 - ModelComponents::Render reads it with ldrb */
+    u8 scaleShift;
     u8 pad_01[0x3];
-    u32 numBones;              /* 0x04 */
-    struct BMD_Bone *bones;    /* 0x08 - 0x40-byte records */
-    u32 numDisplayListGroups;  /* 0x0c - bounds the loop over the table below */
-    struct BMD_DisplayListGroup *displayListGroups;  /* 0x10 */
-    u32 numTextures;           /* 0x14 */
-    struct BMD_Texture *textures;   /* 0x18 */
-    u32 numPalettes;           /* 0x1c */
-    struct BMD_Palette *palettes;   /* 0x20 */
-    u32 numMaterials;          /* 0x24 */
-    struct BMD_Material *materials; /* 0x28 */
-    /* 0x2c - fixed up on load. Maps a display list's matrix slot to a bone:
-       ModelComponents::DrawDisplayList and DrawBillboardDisplayList read it with ldrh,
-       indexed by the slot byte of a display-list record, and index
-       ModelComponents::transforms and bones with the result */
+    u32 numBones;
+    struct BMD_Bone *bones;
+    u32 numDisplayListGroups;
+    struct BMD_DisplayListGroup *displayListGroups;
+    u32 numTextures;
+    struct BMD_Texture *textures;
+    u32 numPalettes;
+    struct BMD_Palette *palettes;
+    u32 numMaterials;
+    struct BMD_Material *materials;
+
     u16 *transformBoneMap;
-    /* 0x30 - matrices past numBones in ModelComponents::transforms:
-       BMD_GetTransformBufferSize sizes transforms as numBones + this, and ModelComponents_UpdateWeightedMatrices
-       blends each one from bone matrices. Also guards the block below. */
+
     u32 numWeightedMatrices;
-    /* 0x34 - the four-pointer skinning block ModelComponents_UpdateWeightedMatrices/ModelComponents_BlendWeightedMatrix
-       read (struct Sub in ModelComponents.cpp); all four fixed up on load */
+
     void *skin;
 #ifdef __cplusplus
     void BuildInverseBindMatrices();
@@ -144,4 +94,4 @@ typedef char BMD_Material_size_must_be_0x30[sizeof(struct BMD_Material) == 0x30 
 typedef char BMD_Texture_size_must_be_0x14[sizeof(struct BMD_Texture) == 0x14 ? 1 : -1];
 typedef char BMD_Palette_size_must_be_0x10[sizeof(struct BMD_Palette) == 0x10 ? 1 : -1];
 
-#endif /* BMD_FILE_H */
+#endif

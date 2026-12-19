@@ -1,33 +1,3 @@
-//cpp
-/* VS-mode text. LoadFont3D brings in the font, LoadTextVS picks the language
- * table, and the display entry points draw into the main and sub backgrounds.
- *
- * This is the single-player Message text code built a second time for the VS
- * mode, against its own globals. With relocations masked, nine functions here
- * are word-identical to their single-player twins, in the same order:
- * GetLanguageIndexVS, AddChoiceVS, AddCharPairVS, AddCharVS, LayoutLineVS,
- * SetTextGlobalsVS, DisplayCenteredMessageVS (DisplayCenteredMessage), Message_DrawLineBG2VS and
- * Message_DrawCenteredLineVS. The other functions are VS variants of other
- * sizes. Twins take the single-player name plus `VS` where that name exists.
- *
- * leftovers:
- * - defer_codegen is off so this file emits in source order. The per-function
- *   optimization pragmas are brackets.
- * - gVsMsgLineTiles is a volatile macro in DrawPlayerNameVS only. decl_common.h
- *   spells that byte plain, and the other functions in this file read it plain.
- * - LayoutLineVS calls the handler as (MSG_GEN_TEXT_FUNCS_VS + idx)[-1](), the
- *   spelling of its single-player twin; MSG_GEN_TEXT_FUNCS_VS[idx - 1]() subtracts
- *   first, a 6-word DIFF.
- * - DrawLineVS writes the spill-over store as (&dst[wordIdx])[8] and keeps
- *   the char-cast gVsMsgGlyphBuffer read: dst[wordIdx + 8] grows the function by
- *   4 bytes, and indexing gVsMsgGlyphBuffer shrinks it by 8.
- *   Kept (#821 r82): gVsMsgGlyphBuffer[i + j * MSG_GLYPH_HEIGHT], *(gVsMsgGlyphBuffer + ...) and
- *   (gVsMsgGlyphBuffer + j * 16)[i] -> 0x180 or 55 words off of 0x188.
- * - SetTextGlobalsVS keeps the r2/r3 temps. One expression reorders the load
- *   of *(r2 + 4) against the store of r3.
- * - The func_ helpers have no evidenced name yet.
- */
-
 #pragma defer_codegen off
 #include "types.h"
 #include "nitro/hw/registers.h"
@@ -47,10 +17,6 @@
 struct OamAttr;
 
 extern "C" {
-/* The VS renderer's state, one twin per single-player global of Message.cpp
-   (gVsMsgState for gMsgState, and so on), then the per-glyph width table
-   gVsMsgCharWidths and the 0xf00-byte tile buffer gVsMsgGlyphBuffer the text is
-   composed into. */
 u8 gVsMsgBoxLeft;
 u8 gVsMsgScrollStep;
 u8 gVsMsgBoxWinTop;
@@ -163,7 +129,6 @@ extern const u16 sLatinGlyphToUnicode[256] = {
     0x00a0, 0x00a0, 0x00a0, 0x00a0, 0x00a0, 0x00a0, 0x00a0, 0x00a0, 0x00a0, 0x00a0, 0x00a0, 0x00a0,
     0x00a0, 0x00a0, 0x00a0, 0x00a0,
 };
-/* Declared before the place-value row: equal size 8 emits in reverse. */
 u8 sVsStarGlyphPairs[8] __attribute__((aligned(2))) = {242, 244, 246, 248, 250, 252, 254, 0};
 u16 sVsDecimalPlaceValues[4] = {100, 10, 1, 0};
 u8 gVsPlayerNameGlyphs[12] = {
@@ -191,24 +156,20 @@ extern void *LoadFile(int handle);
 #include "OAM.h"
 #include "nitro/mi/memory.h"
 
-/* Slot 0's nx/ny are gControllerInputsNx/gControllerInputsNy. The record stride is 0x18. */
 extern ControllerInput gControllerInputs[];
 }
 extern u8 NumStars(void);
 extern int NumRabbitsCaught(void);
 void Message_DrawLineBG2VS(void);
 
-/* The text cursor's current control record (gVsMsgTextCursor). Bytes 0..2
- * (escape, length, command) follow the text format and are not read here. Bytes 3 and 4 are
- * a big-endian argument; 5 and 6 are the number-format mode and base. */
 struct MsgTextChar {
     u8 escape;
     u8 length;
     u8 command;
-    u8 indexHi; /* 3 */
-    u8 indexLo; /* 4 */
-    u8 mode;    /* 5 */
-    u8 base;    /* 6 */
+    u8 indexHi;
+    u8 indexLo;
+    u8 mode;
+    u8 base;
 };
 
 inline bool CharDiffers(u16 a, u16 b) {
@@ -231,10 +192,6 @@ s32 GetLanguageIndexVS(void) {
     }
 }
 
-/* LoadPlayerNameVS: reads the MBUserInfo name of the player in gVsNamePlayerSlot and
- * translates each character through the two code tables into the message buffer; callers
- * are AddNumberVS, DrawGlyphRunVS, MeasureLineVS, DisplayPlayerNameVS and DrawPlayerNameVS
- */
 void Message::LoadPlayerNameVS(int arg) {
     MBUserInfo *p;
     int i;
@@ -278,10 +235,10 @@ void Message::LoadPlayerNameVS(int arg) {
 
 void Message::AddChoiceVS() {
     struct S {
-        u8 b[8]; /* the text code: escape, length, command, then its arguments */
+        u8 b[8];
     };
     struct S *p = (struct S *)gVsMsgTextCursor;
-    u16 v = p->b[4] | (p->b[3] << 8); /* its first argument: bytes 3-4, high byte first */
+    u16 v = p->b[4] | (p->b[3] << 8);
     u8 idx;
     switch (v) {
     case 0:
@@ -322,13 +279,13 @@ void Message::AddNumberVS(void) {
     int cnt;
     int n2;
     g = gVsMsgTextCursor;
-    mode = (u16)(g[4] | (g[3] << 8)); /* the code's first argument: bytes 3-4, high byte first */
+    mode = (u16)(g[4] | (g[3] << 8));
     switch (mode) {
     case 0:
-        sub = g[5]; /* what is counted (MSG_NUMBER_*) */
+        sub = g[5];
         num = 0;
         seen = num;
-        cnt = g[6]; /* the count the stars are taken from */
+        cnt = g[6];
         switch (sub) {
         case 0:
             num = (u8)(cnt - NumStars());
@@ -368,13 +325,8 @@ void Message::AddCharPairVS() {
     AddCharVS((u8)(sVsStarGlyphPairs[idx] + 1));
 }
 
-/* opt_common_subs stays off: the ROM re-reads every mask and row word per use
- * and spills the scaled row indices, a CSE-off recompute no spelling reaches.
- * Re-measured (#821 r17): without the bracket it is 0x23c against 0x2b0, the
- * same with the row indices assigned inside the subscripts. */
 #pragma push
-/* Kept (#821 r79): rolled k loops over the four words and a u32 *src row pointer are 0x1ec and
-   0x22c against 0x2b0. */
+
 #pragma opt_common_subs off
 void Message::ScrollTextVS(void) {
     int cnt;
@@ -386,13 +338,12 @@ void Message::ScrollTextVS(void) {
 
     for (i = 0; i < (cnt = ((MessageEntry *)gVsCurrentMsgEntry)->lineCount * 2); i++) {
         for (j = 0; j < gVsMsgLineTiles; j++) {
-            /* scroll the tile up four pixel rows (4 bytes per 4bpp row) */
             MI_CpuCopy32(base + MSG_SCROLL_ROWS, base, MSG_SCROLL_ROWS * sizeof(u32));
             if (i == ((MessageEntry *)gVsCurrentMsgEntry)->lineCount * 2 - 1) {
                 base[MSG_SCROLL_ROWS + 0] = 0;
                 base[MSG_SCROLL_ROWS + 1] = 0;
-                base[MSG_SCROLL_ROWS + 2] = 0; /* clear the vacated rows */
-                base[MSG_SCROLL_ROWS + 3] = 0; /* clear the vacated rows */
+                base[MSG_SCROLL_ROWS + 2] = 0;
+                base[MSG_SCROLL_ROWS + 3] = 0;
             } else {
                 MI_CpuCopy32(base + gVsMsgLineTiles * MSG_TILE_WORDS, base + MSG_SCROLL_ROWS, MSG_SCROLL_ROWS * sizeof(u32));
             }
@@ -429,16 +380,15 @@ void Message::ScrollTextVS(void) {
                 q = &dst[wordIdx];
                 q[0] |= sVsGlyphRowHighMasks[rem] & gVsMsgGlyphBuffer[rowIdx + 0];
                 q[1] |= sVsGlyphRowHighMasks[rem] & gVsMsgGlyphBuffer[rowIdx + 1];
-                i2 = rowIdx + 2; /* glyph row 2 */
-                q[2] |= sVsGlyphRowHighMasks[rem] & gVsMsgGlyphBuffer[i2]; /* glyph row 2 */
-                i3 = rowIdx + 3; /* glyph row 3 */
-                q[3] |= sVsGlyphRowHighMasks[rem] & gVsMsgGlyphBuffer[i3]; /* glyph row 3 */
+                i2 = rowIdx + 2;
+                q[2] |= sVsGlyphRowHighMasks[rem] & gVsMsgGlyphBuffer[i2];
+                i3 = rowIdx + 3;
+                q[3] |= sVsGlyphRowHighMasks[rem] & gVsMsgGlyphBuffer[i3];
                 if (rem != 0) {
-                    /* the next tile's first four rows (8 words on) */
                     q[MSG_TILE_WORDS + 0] = sVsGlyphRowLowMasks[rem] & gVsMsgGlyphBuffer[rowIdx + 0];
                     q[MSG_TILE_WORDS + 1] = sVsGlyphRowLowMasks[rem] & gVsMsgGlyphBuffer[rowIdx + 1];
-                    q[MSG_TILE_WORDS + 2] = sVsGlyphRowLowMasks[rem] & gVsMsgGlyphBuffer[i2]; /* glyph row 2 */
-                    q[MSG_TILE_WORDS + 3] = sVsGlyphRowLowMasks[rem] & gVsMsgGlyphBuffer[i3]; /* glyph row 3 */
+                    q[MSG_TILE_WORDS + 2] = sVsGlyphRowLowMasks[rem] & gVsMsgGlyphBuffer[i2];
+                    q[MSG_TILE_WORDS + 3] = sVsGlyphRowLowMasks[rem] & gVsMsgGlyphBuffer[i3];
                 }
                 col = (u8)(col + *inc);
                 rowIdx += MSG_GLYPH_HEIGHT;
@@ -448,14 +398,10 @@ void Message::ScrollTextVS(void) {
         }
     }
 
-    gVsMsgScrollStep += MSG_SCROLL_ROWS - 1; /* UpdateVS adds the last one */
+    gVsMsgScrollStep += MSG_SCROLL_ROWS - 1;
 }
 #pragma pop
 
-/* BlitGlyphVS: copies one 8x16 glyph c from the font buffer into BG2, sub BG0 or BG3 char
- * memory (by screen) at pixel column x, shifting when x is not tile-aligned; VS twin of
- * DrawGlyphRun's inner blit
- */
 void Message::BlitGlyphVS(int screen, int c, u32 x, void *buf) {
     u32 *chr;
     int pitch;
@@ -517,9 +463,6 @@ void Message::BlitGlyphVS(int screen, int c, u32 x, void *buf) {
     }
 }
 
-/* DrawGlyphRunVS: the VS twin of DrawGlyphRun: the same 0xfd/0xfe/0xff walk over
- * gVsMsgTextCursor; callers are both halves of DrawCenteredLinesVS
- */
 void Message::DrawGlyphRunVS(int sl) {
     int base;
     int acc;
@@ -544,7 +487,7 @@ void Message::DrawGlyphRunVS(int sl) {
             int param = cmd[2];
             int val;
             gVsMsgTextCodeIndex = param;
-            val = (u16)(cmd[4] | (cmd[3] << 8)); /* the code's first argument: bytes 3-4 */
+            val = (u16)(cmd[4] | (cmd[3] << 8));
             if (param == 1 && val == 1) {
                 LoadPlayerNameVS(m);
                 i = z;
@@ -680,7 +623,7 @@ void Message::MeasureLineVS(void *arg) {
             entry = base + i;
             type = entry[2];
             gVsMsgTextCodeIndex = type;
-            v = entry[4] | (entry[3] << 8); /* the code's first argument: bytes 3-4 */
+            v = entry[4] | (entry[3] << 8);
             if (type == 1 && v == 1)
                 LoadPlayerNameVS((int)arg);
             entry = gVsMsgTextCursor + i;
@@ -1027,13 +970,13 @@ void Message::UpdateVS(void) {
                 if (gVsMsgChoiceTouchDragY > 0) {
                     if (gVsMsgChoiceTouchDragY >= MSG_TOUCH_DRAG_MAX) {
                         gVsMsgChoiceIndex += 1;
-                    } else if (gVsMsgChoiceTouchDragY <= 6) { /* dragged back up: the previous choice */
+                    } else if (gVsMsgChoiceTouchDragY <= 6) {
                         gVsMsgChoiceIndex -= 1;
                     }
                 }
                 break;
-            case 2: /* the third choice */
-                if (gVsMsgChoiceTouchDragY > 0 && gVsMsgChoiceTouchDragY <= 14) { /* dragged back up from the last choice */
+            case 2:
+                if (gVsMsgChoiceTouchDragY > 0 && gVsMsgChoiceTouchDragY <= 14) {
                     gVsMsgChoiceIndex -= 1;
                 }
                 break;
@@ -1041,7 +984,7 @@ void Message::UpdateVS(void) {
         } else if (gSaveBlock.file.controllerMode == 0) {
             u16 mask = gPadDataPressed[idx * 2];
             if (mask & (PAD_KEY_UP | PAD_KEY_DOWN)) {
-                u8 target = (mask & PAD_KEY_UP) ? 0 : 2; /* the first or the third choice */
+                u8 target = (mask & PAD_KEY_UP) ? 0 : 2;
                 if (gVsMsgChoiceIndex != target) {
                     if (target != 0) {
                         gVsMsgChoiceIndex += 1;
@@ -1089,21 +1032,6 @@ void Message::UpdateVS(void) {
     }
 }
 
-/* Splits the VS-mode text blob into the four pointers the renderer
- * reads. The blob's own header carries the offset from its second section to the
- * third, so only three of the four are fixed strides:
- *
- *     +0x00  header      -> gVsMessageBankHeader
- *     +0x20  info section -> gVsMessageInfoSection; its sectionSize is the distance
- *                            to the data section
- *     info + sectionSize -> gVsMessageDataSection
- *     +0x30              -> gVsMessageEntries
- *
- * The intermediate infoSection/dataSection locals are kept because the
- * sectionSize load has to happen after infoSection is formed and before
- * dataSection is stored; collapsing them into one expression reorders the
- * loads. Same shape as Message::SetTextGlobals.
- */
 void Message::SetTextGlobalsVS() {
     int bankBase = gVsMessageBankBase;
     int infoSection = bankBase + MSG_BANK_INFO_OFFSET;
@@ -1114,9 +1042,6 @@ void Message::SetTextGlobalsVS() {
     gVsMessageEntries = bankBase + MSG_BANK_ENTRIES_OFFSET;
 }
 
-/* UpdateOpenMessageVS: per-frame hook from dScStage_c::Behavior: while a VS message is
- * open (gVsMsgBoxOpen != 0), UpdateWindowVS and then UpdateVS
- */
 void Message::UpdateOpenMessageVS(void) {
     if (gVsMsgBoxOpen == 0)
         return;
@@ -1125,10 +1050,6 @@ void Message::UpdateOpenMessageVS(void) {
     UpdateVS();
 }
 
-/* Sets VS message 0x20, clears main BG3 and draws the message for player a
-   (gVsNamePlayerSlot) centred on its row 1. The sole caller,
-   dScEntry_c::InitResultResources, passes the round winner TallyRoundWinners
-   found (the local player if he won) and clears the layer when there is none. */
 void Message::DisplayWinnerTextVS(int a) {
     volatile int li;
     volatile unsigned short ls;
@@ -1172,7 +1093,7 @@ void Message::DisplayWinnerTextVS(int a) {
 
     w = MSG_SCREEN_WIDTH - gVsMsgLineWidth;
     gVsMsgLineIndent = ((w >> 1) & MSG_TILE_PX_MASK);
-    q = (u16 *)G2_GetBG3ScrPtr() + MSG_MAP_POS(1, 0) + (u16)(w / 8 >> 1); /* row 1 */
+    q = (u16 *)G2_GetBG3ScrPtr() + MSG_MAP_POS(1, 0) + (u16)(w / 8 >> 1);
     c = gVsMsgLineIndent;
     n = (gVsMsgLineWidth + c + MSG_TILE_PX_MASK) >> 3;
     i = 0;
@@ -1187,7 +1108,7 @@ void Message::DisplayWinnerTextVS(int a) {
     }
 
     gVsMsgAppendToLine = 1;
-    gVsMsgBoxStyle = 4; /* the text colour mask of the winner's line (sVsTextColorMasks[4]) */
+    gVsMsgBoxStyle = 4;
     gVsMsgPenXInTile = c;
     gVsMsgCharCount = 0;
     gVsMsgLineWidth = 0;
@@ -1203,10 +1124,6 @@ void Message::DisplayWinnerTextVS(int a) {
     gVsMsgBg2NextTile = (((gVsMsgLineWidth + MSG_TILE_PX_MASK) >> 3) << 1);
 }
 
-/* DisplayPlayerNameVS: clears sub BG0 and centres the player's name (LoadPlayerNameVS)
- * into a1 tiles at screen offset a0; sole caller is dScEntry_c::EnterResults with the
- * local player's id
- */
 void Message::DisplayPlayerNameVS(int a0, int a1, int a2) {
     volatile int li;
     short *scr;
@@ -1263,9 +1180,6 @@ void Message::DisplayPlayerNameVS(int a0, int a1, int a2) {
     }
 }
 
-/* ClearTextLayerVS: resets the VS globals and clears the char and screen memory of main
- * BG3 (sub != 0) or sub BG0 (sub == 0)
- */
 void Message::ClearTextLayerVS(int sub) {
     gVsMsgBoxOpen = 0;
     ResetGlobalsVS();
@@ -1289,19 +1203,6 @@ void Message::ClearTextLayerVS(int sub) {
     }
 }
 
-/* Draws player arg1's name into a 12-tile, two-row strip: on sub BG0 at row
-   2 * arg0 + 8 when arg2 is 0 (DisplayRecruitTextVS and
-   dScEntry_c::UpdateRecruit fill the recruit list this way), else on main BG3
-   at screen offset arg0 (dScEntry_c::InitResultResources, one per listed
-   player).
-   byte-forced: this function reloads gVsMsgLineTiles at every use;
-   decl_common.h spells it plain. The macro expands each use to a deref
-   through a cast of its address -- the inner name paints blue and resolves to
-   the extern. Measured (#821 r68): without it the function is 0x380 of 0x388. */
-/* Kept (#821 r76): a reload pin; no block-copy or type lever (r72-r75) applies to this scalar pin;
-   r68: 0x380 of 0x388 without it.
-   Kept (#821 r80): getter tried -> a u8 or int accessor on the three reads is 0x380, as plain. */
-/* A name is drawn in a strip VS_NAME_STRIP_COLUMNS tiles wide and two tile rows tall. */
 #define VS_NAME_STRIP_COLUMNS 12
 #define VS_NAME_STRIP_TILES   (VS_NAME_STRIP_COLUMNS * 2)
 #define gVsMsgLineTiles (*(u8 *)&gVsMsgLineTiles)
@@ -1331,12 +1232,12 @@ void Message::DrawPlayerNameVS(int arg0, int arg1, int arg2) {
     MI_CpuFill32(gVsMsgGlyphBuffer, li4, sizeof(gVsMsgGlyphBuffer));
 
     if (arg2 == 0) {
-        x = (arg0 * 2 + 8) << 0x15; /* map row 2 * arg0 + 8, as the high half of a 16.16 index */
+        x = (arg0 * 2 + 8) << 0x15;
         gVsMsgDrawOnSubBg0 = 1;
         t = x >> 16;
-        d = (char *)((u32)G2S_GetBG0ScrPtr() + (((x >> 16) & 0xffe0) << 1)); /* the map row's first entry, 2 bytes an entry */
+        d = (char *)((u32)G2S_GetBG0ScrPtr() + (((x >> 16) & 0xffe0) << 1));
         sv0 = MSG_BLANK_TILE;
-        MI_CpuFill16(d, sv0, MSG_MAP_COLUMNS * 2 * sizeof(u16)); /* two map rows */
+        MI_CpuFill16(d, sv0, MSG_MAP_COLUMNS * 2 * sizeof(u16));
         if (arg1 < 0)
             return;
         LoadPlayerNameVS(0);
@@ -1383,11 +1284,11 @@ void Message::DrawPlayerNameVS(int arg0, int arg1, int arg2) {
         gVsMsgDrawOnSubBg0 = 0;
         d = (char *)G2_GetBG3ScrPtr() + (arg0 << 1);
         sv2 = MSG_BLANK_TILE;
-        MI_CpuFill16(d, sv2, MSG_MAP_COLUMNS * 2 * sizeof(u16)); /* two map rows */
+        MI_CpuFill16(d, sv2, MSG_MAP_COLUMNS * 2 * sizeof(u16));
         LoadPlayerNameVS(0);
         n = gVsPlayerNameLength;
-        gVsMsgLineIndent = 4; /* the main-screen strip's left padding, px */
-        gVsMsgPenXInTile = 4; /* the same 4 pixels, in the tile */
+        gVsMsgLineIndent = 4;
+        gVsMsgPenXInTile = 4;
         gVsMsgLineWidth = 0;
         gVsMsgCharCount = 0;
         i = 0;
@@ -1428,9 +1329,6 @@ void Message::DrawPlayerNameVS(int arg0, int arg1, int arg2) {
 }
 #undef gVsMsgLineTiles
 
-/* DisplayRecruitTextVS: clears sub BG0, draws message 0x18 centred and then player 0's
- * name in the first list row (DrawPlayerNameVS); sole caller is dScEntry_c::EnterRecruit
- */
 void Message::DisplayRecruitTextVS(void) {
     volatile unsigned short v;
     volatile int z;
@@ -1449,15 +1347,11 @@ void Message::DisplayRecruitTextVS(void) {
         MI_CpuFill16(dst, v, MSG_SCREEN_SIZE);
     }
     gVsCurrentMsgId = VS_MSG_RECRUIT;
-    Message_DrawCenteredLineVS(MSG_MAP_POS(20, 0), MSG_MAP_COLUMNS); /* row 20 */
+    Message_DrawCenteredLineVS(MSG_MAP_POS(20, 0), MSG_MAP_COLUMNS);
     gVsMsgBg2NextTile = gVsMsgLineTiles;
     DrawPlayerNameVS(0, 0, 0);
 }
 
-/* DisplayMessageVS: sets the VS message id c and clears sub BG0 (0x3000 bytes for messages
- * 0x13 and 0x15, else 0x2000) before drawing it; callers are dScEntry_c's settings-sync,
- * quit, rematch and course-select entries
- */
 void Message::DisplayMessageVS(int a, int b, short c, int d) {
     int p, s;
     volatile int li0, li1;
@@ -1476,7 +1370,7 @@ void Message::DisplayMessageVS(int a, int b, short c, int d) {
         li0 = 0;
         MI_CpuFill32((void *)p, li0, MSG_GLYPH_CHAR_SIZE_EXTENDED);
         s = (u32)G2S_GetBG0ScrPtr();
-        ls0 = 0x37f; /* the blank tile of this screen's palette-0 map */
+        ls0 = 0x37f;
         MI_CpuFill16((void *)s, ls0, MSG_SCREEN_SIZE);
         break;
     default:
@@ -1507,26 +1401,20 @@ void Message::DisplayVsExitText(unsigned short n) {
     s = (u32)G2S_GetBG0ScrPtr();
     ls = MSG_BLANK_TILE;
     MI_CpuFill16((void *)s, ls, MSG_SCREEN_SIZE);
-    Message_DrawCenteredLineVS(MSG_MAP_POS(8, 0), MSG_MAP_COLUMNS); /* row 8 */
-    gVsCurrentMsgId = 0x22; /* the screen's last line */
-    Message_DrawCenteredLineVS(MSG_MAP_POS(14, 0), MSG_MAP_COLUMNS); /* row 14 */
+    Message_DrawCenteredLineVS(MSG_MAP_POS(8, 0), MSG_MAP_COLUMNS);
+    gVsCurrentMsgId = 0x22;
+    Message_DrawCenteredLineVS(MSG_MAP_POS(14, 0), MSG_MAP_COLUMNS);
 }
 
-/* DisplayCenteredMessageVS: sets the VS message id, resets the VS globals and calls
- * DrawCenteredLinesVS(0xcf, 0x68); the VS twin of DisplayCenteredMessage, and its sole
- * caller is DisplayOptionsMenuTextVS
- */
 void Message::DisplayCenteredMessageVS(int msgID) {
     gVsCurrentMsgId = msgID;
     gVsMsgBoxOpen = 0;
     ResetGlobalsVS();
     gVsMsgDrawOnSubBg0 = 1;
     gVsMsgLineTiles = 0;
-    DrawCenteredLinesVS(MSG_MAP_POS(6, 15), 104); /* map row 6, column 15; a 104-pixel field */
+    DrawCenteredLinesVS(MSG_MAP_POS(6, 15), 104);
 }
 
-/* The VS twin of Message::DisplayOptionsMenuText: the same two option lines and
-   centred footer, drawn from the VS text tables. */
 void Message::DisplayOptionsMenuTextVS(s16 arg) {
     volatile int li;
     volatile unsigned short ls;
@@ -1540,18 +1428,14 @@ void Message::DisplayOptionsMenuTextVS(s16 arg) {
     DisplayCenteredMessageVS(arg);
     gVsCurrentMsgId = VS_MSG_OPTIONS_MENU_LINES;
     gVsMsgDrawnLines = 1;
-    DrawCenteredLinesVS(MSG_MAP_POS(12, 15), 40); /* map row 12, column 15; a 40-pixel field */
+    DrawCenteredLinesVS(MSG_MAP_POS(12, 15), 40);
     gVsCurrentMsgId = gVsCurrentMsgId + 1;
-    DrawCenteredLinesVS(MSG_MAP_POS(12, 23), 40); /* map row 12, column 23; a 40-pixel field */
+    DrawCenteredLinesVS(MSG_MAP_POS(12, 23), 40);
     gVsMsgLineTiles = gVsMsgLineTiles << 1;
     gVsCurrentMsgId = VS_MSG_OPTIONS_MENU_FOOTER;
-    Message_DrawCenteredLineVS(MSG_MAP_POS(20, 0), MSG_MAP_COLUMNS); /* row 20 */
+    Message_DrawCenteredLineVS(MSG_MAP_POS(20, 0), MSG_MAP_COLUMNS);
 }
 
-/* DisplayControlSettingsTextVS: clears sub BG0 and lays out the VS message param0 line by
- * line; sole caller is dScEntry_c::EnterControlSettings (message 5)
- */
-/* n holds the line's character count, a u8 like gVsMsgLineWidth it is read from. */
 void Message::DisplayControlSettingsTextVS(int param0) {
     volatile int li;
     volatile unsigned short sv;
@@ -1593,13 +1477,13 @@ void Message::DisplayControlSettingsTextVS(int param0) {
             i++;
         } while (i < m);
     }
-    DrawCenteredLinesVS(MSG_MAP_POS(5, 9), 112); /* map row 5, column 9; a 112-pixel field */
+    DrawCenteredLinesVS(MSG_MAP_POS(5, 9), 112);
 
     gVsCurrentMsgId++;
     Message_DrawLineBG2VS();
     n = gVsMsgLineWidth;
     m = MSG_PX_TO_TILES(n);
-    scr = (short *)G2_GetBG2ScrPtr() + 0x420 + (MSG_MAP_COLUMNS / 2 - m / 2); /* second line: row 1 of the next 0x400-entry screen block */
+    scr = (short *)G2_GetBG2ScrPtr() + 0x420 + (MSG_MAP_COLUMNS / 2 - m / 2);
     i = 0;
     if (m > 0) {
         int mm = MSG_PX_TO_TILES(n);
@@ -1614,13 +1498,13 @@ void Message::DisplayControlSettingsTextVS(int param0) {
             i++;
         } while (i < mm);
     }
-    DrawCenteredLinesVS(MSG_MAP_POS(10, 9), 112); /* map row 10, column 9; a 112-pixel field */
+    DrawCenteredLinesVS(MSG_MAP_POS(10, 9), 112);
 
     gVsCurrentMsgId++;
     Message_DrawLineBG2VS();
     n = gVsMsgLineWidth;
     m = MSG_PX_TO_TILES(n);
-    scr = (short *)G2_GetBG2ScrPtr() + 0x820 + (MSG_MAP_COLUMNS / 2 - m / 2); /* third line: row 1 of the screen block after */
+    scr = (short *)G2_GetBG2ScrPtr() + 0x820 + (MSG_MAP_COLUMNS / 2 - m / 2);
     i = 0;
     if (m > 0) {
         int mm = MSG_PX_TO_TILES(n);
@@ -1635,18 +1519,18 @@ void Message::DisplayControlSettingsTextVS(int param0) {
             i++;
         } while (i < mm);
     }
-    DrawCenteredLinesVS(MSG_MAP_POS(15, 9), 112); /* map row 15, column 9; a 112-pixel field */
+    DrawCenteredLinesVS(MSG_MAP_POS(15, 9), 112);
 
     gVsMsgLineTiles = (gVsMsgLineTiles << 1);
     gVsCurrentMsgId++;
-    Message_DrawCenteredLineVS(MSG_MAP_POS(20, 0), MSG_MAP_COLUMNS); /* row 20 */
+    Message_DrawCenteredLineVS(MSG_MAP_POS(20, 0), MSG_MAP_COLUMNS);
 }
 
 void Message::DrawCenteredLinesVS(int p0, int p1) {
     int i;
     int idx = gVsCurrentMsgId;
     char *base = (char *)gVsMessageEntries;
-    int n = (u8)(p1 >> 3); /* the field's width in tiles */
+    int n = (u8)(p1 >> 3);
 
     gVsCurrentMsgEntry = (int)(base + idx * 8);
     gVsMsgTextCursor =
@@ -1789,15 +1673,13 @@ void Message::DisplayPauseTextVS(unsigned short n) {
     s = (u32)G2S_GetBG0ScrPtr();
     ls = MSG_BLANK_TILE;
     MI_CpuFill16((void *)s, ls, MSG_SCREEN_SIZE);
-    Message_DrawCenteredLineVS(MSG_MAP_POS(6, 0), MSG_MAP_COLUMNS); /* row 6 */
+    Message_DrawCenteredLineVS(MSG_MAP_POS(6, 0), MSG_MAP_COLUMNS);
     gVsCurrentMsgId = gVsCurrentMsgId + 1;
-    Message_DrawCenteredLineVS(MSG_MAP_POS(11, 0), MSG_MAP_COLUMNS); /* row 11 */
-    gVsCurrentMsgId = 0x22; /* the screen's last line */
-    Message_DrawCenteredLineVS(MSG_MAP_POS(16, 0), MSG_MAP_COLUMNS); /* row 16 */
+    Message_DrawCenteredLineVS(MSG_MAP_POS(11, 0), MSG_MAP_COLUMNS);
+    gVsCurrentMsgId = 0x22;
+    Message_DrawCenteredLineVS(MSG_MAP_POS(16, 0), MSG_MAP_COLUMNS);
 }
 
-/* The VS twin of Message::DisplayDontSaveText: message `n` in the box, then the
-   two centred answer lines. */
 void Message::DisplayDontSaveTextVS(unsigned short n) {
     volatile int li;
     volatile unsigned short ls;
@@ -1813,12 +1695,12 @@ void Message::DisplayDontSaveTextVS(unsigned short n) {
     ls = MSG_BLANK_TILE;
     MI_CpuFill16((void *)s, ls, MSG_SCREEN_SIZE);
     gVsCurrentMsgId = n;
-    DrawCenteredLinesVS(MSG_MAP_POS(8, 5), 176); /* map row 8, column 5; a 176-pixel field */
+    DrawCenteredLinesVS(MSG_MAP_POS(8, 5), 176);
     gVsCurrentMsgId = VS_MSG_YES;
     gVsMsgLineTiles = gVsMsgLineTiles << 1;
-    Message_DrawCenteredLineVS(MSG_MAP_POS(20, 5), 10); /* "yes": row 20, column 5, 10 tiles wide */
+    Message_DrawCenteredLineVS(MSG_MAP_POS(20, 5), 10);
     gVsCurrentMsgId = gVsCurrentMsgId + 1;
-    Message_DrawCenteredLineVS(MSG_MAP_POS(20, 17), 10); /* "no": row 20, column 17, 10 tiles wide */
+    Message_DrawCenteredLineVS(MSG_MAP_POS(20, 17), 10);
 }
 
 void Message::ResetGlobalsVS(void) {
@@ -1864,13 +1746,13 @@ void Message::OpenMessageVS(int msgID) {
     gVsMsgLineTiles = ((((MessageEntry *)gVsCurrentMsgEntry)->width + MSG_TILE_PX_MASK) / MSG_TILE_PX);
     gVsMsgBoxCenterX = MSG_SCREEN_CENTER_X;
     gVsMsgBoxLeft = (((MSG_MAP_COLUMNS - (gVsMsgLineTiles + MSG_BOX_BORDER_TILES)) / 2) * 8);
-    gVsMsgBoxCenterY = 0x63; /* centre y of the box, px */
-    gVsMsgBoxTop = (0x64 - /* top edge, px */ (((((MessageEntry *)gVsCurrentMsgEntry)->lineCount * 2 + 1) * 8) / 2));
+    gVsMsgBoxCenterY = 0x63;
+    gVsMsgBoxTop = (0x64 -  (((((MessageEntry *)gVsCurrentMsgEntry)->lineCount * 2 + 1) * 8) / 2));
     gVsMsgBoxWinLeft = MSG_SCREEN_CENTER_X;
-    gVsMsgBoxWinTop = 0x63; /* the window opens from the box's centre */
+    gVsMsgBoxWinTop = 0x63;
     gVsMsgOpenAnimStep = 0;
     gVsMsgLineIndent = 0;
-    gNextActorUpdateMask |= 0x800000; /* ACTOR_UPDATE_MASK_TALK */
+    gNextActorUpdateMask |= 0x800000;
 
     {
         void *p = (char *)G2_GetBG3CharPtr() + MSG_GLYPH_CHAR_OFFSET;
@@ -1880,12 +1762,12 @@ void Message::OpenMessageVS(int msgID) {
 
     {
         void *s = G2_GetBG3ScrPtr();
-        ls = 0x37f; /* the blank tile of this screen's palette-0 map */
+        ls = 0x37f;
         MI_CpuFill16(s, ls, MSG_SCREEN_SIZE);
     }
 
-    scr = (u16 *)G2_GetBG3ScrPtr() + MSG_MAP_POS(1, 1); /* inside the box's border */
-    SetBg3Offset(-gVsMsgBoxLeft, 4 - gVsMsgBoxTop); /* BG3 scroll, px: the box left, and the box top less 4 */
+    scr = (u16 *)G2_GetBG3ScrPtr() + MSG_MAP_POS(1, 1);
+    SetBg3Offset(-gVsMsgBoxLeft, 4 - gVsMsgBoxTop);
 
     i = 0;
     cols = gVsMsgLineTiles;
@@ -1910,7 +1792,7 @@ void Message::OpenMessageVS(int msgID) {
     }
     gVsMsgStateAfterOpen = t;
 
-    G2_SetBlendBrightness((gMainScreenLayers ^ DISPLAY_LAYER_OBJ) | GX_BLEND_PLANEMASK_BD, -8); /* darken by 8/16 */
+    G2_SetBlendBrightness((gMainScreenLayers ^ DISPLAY_LAYER_OBJ) | GX_BLEND_PLANEMASK_BD, -8);
 
     G2_SetWnd0InsidePlane(gMainScreenLayers | GX_WND_PLANEMASK_BG3, 1);
     G2_SetWndOutsidePlane(GX_WND_PLANEMASK_BG0 | GX_WND_PLANEMASK_BG1 | GX_WND_PLANEMASK_BG2 |
@@ -1925,7 +1807,6 @@ void Message::OpenMessageVS(int msgID) {
     GX_SetVisiblePlane(gMainScreenLayers);
 }
 
-/* The two EUR font character files in c2d.narc. */
 enum LoadFont3D_ArchivedFile {
     ASSET_D_2D_MARIO_3DFONT_16_16_PAL_NCG_BIN = 0x980d,
     ASSET_D_2D_MARIO_3DFONT_PAL_NCG_BIN = 0x980e,
@@ -1936,7 +1817,7 @@ void LoadFont3D(void) {
     void *r4;
 
     r5 = LoadFile(ASSET_D_2D_MARIO_3DFONT_PAL_NCG_BIN);
-    MI_CpuCopy32(r5, G2_GetBG3CharPtr(), 0x4000); /* the font's character file, 0x4000 bytes */
+    MI_CpuCopy32(r5, G2_GetBG3CharPtr(), 0x4000);
 
     r4 = LoadFile(ASSET_D_2D_MARIO_3DFONT_16_16_PAL_NCG_BIN);
     DecompressLZ16(r4, (u8 *)G2_GetBG3CharPtr() + MSG_LARGE_FONT_CHAR_OFFSET);
@@ -1950,11 +1831,6 @@ void LoadFont3D(void) {
     gVsCurrentMsgId = -1;
 }
 
-/* Points the VS-mode text blob at the table for the console's language, then hands
- * to SetTextGlobalsVS to split it into the four pointers the renderer reads.
- * The order is a descending chain rather than a switch, and the final `else` is the
- * default rather than a sixth language -- languages 5..2 have their own tables and
- * everything else falls back to the last table. */
 void Message::LoadTextVS() {
     if (GetOwnerLanguage() == OWNER_LANGUAGE_SPANISH) {
         gVsMessageBankBase = (int)&sVsMessagesSpanish;

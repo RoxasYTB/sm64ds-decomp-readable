@@ -1,6 +1,3 @@
-/* Overlay 0 boot entry: resolve the asset paths into the persistent file-ID table.
- * InitializeAssetHandleTable is a descriptive name, not a recovered ROM name.
- */
 #include "nitro/os/thread.h"
 #include "private/watchdog_alarm.h"
 
@@ -10,9 +7,6 @@ extern void SetAssetHandleFileID(unsigned handle, int fileId);
 
 enum { ASSET_HANDLE_COUNT = 2058, ASSET_LOOKUP_PRIORITY = 31 };
 
-/* The ROM path of every asset handle, indexed by handle. The literals are the
- * strings at the start of the overlay's .data; mwcc places them shortest first,
- * not in table order. */
 static const char *sAssetPaths[ASSET_HANDLE_COUNT] = {
     "MG/casino_back.bmd",
     "MG/d_2d_badwizer_nsc.bin",
@@ -2075,7 +2069,6 @@ static const char *sAssetPaths[ASSET_HANDLE_COUNT] = {
 };
 
 void InitializeAssetHandleTable(void) {
-    /* Suspend the timer callback and allocate the zeroed file-ID table. */
     unsigned char savedTimerState = Watchdog_Suspend(&gWatchdog);
     AllocAssetHandleTable(ASSET_HANDLE_COUNT);
 
@@ -2083,7 +2076,6 @@ void InitializeAssetHandleTable(void) {
     unsigned int savedPriority = OS_GetThreadPriority(currentThread);
     OS_SetThreadPriority(currentThread, ASSET_LOOKUP_PRIORITY);
 
-    /* Resolve each path once so later loads can use numeric file IDs. */
     int handle;
     for (handle = 0; handle < ASSET_HANDLE_COUNT; handle++) {
         int fileId = ConvertPathToFileID(sAssetPaths[handle]);
@@ -2094,7 +2086,6 @@ void InitializeAssetHandleTable(void) {
 
     OS_SetThreadPriority(currentThread, savedPriority);
 
-    /* Reset elapsed time before restoring the timer's previous state. */
     Watchdog_ResetBase(&gWatchdog);
     Watchdog_SetSuspended(&gWatchdog, savedTimerState);
 }

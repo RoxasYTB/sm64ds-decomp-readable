@@ -1,24 +1,3 @@
-//cpp
-/* dCapIcon_c -- the cap-icon list node and its per-character lists, ov001.
- * .text.
- *
- * RTTI names dCapIcon_c. This TU owns Unlink, Link, the list reset, the
- * constructor, and the destructor pair.
- *
- * `#pragma defer_codegen` is positional and load-bearing. Link re-issues
- * the list-head load across the store that follows it; CSE on folds that. Every other member needs CSE on. Deferred codegen reads
- * optimisation pragmas at end of file, last-wins, so the parse-time half
- * (Unlink, Link) is generated with the opt_common_subs bracket bound to
- * Link alone, then defer_codegen on restores default for the
- * deferred half (ctor, dtor, reset) in reverse source order. Do not
- * flatten the split.
- *
- * deslop
- * Leftover: CapIconMgr_SetMapIconShown and CapIconMgr_ClearDispatched are
- *   CapIconMgr's; this TU declares them locally.
- * Shared list state is declared in CapIconMgr.h and defined by the manager.
- * Leftover: gMapCapIconOwners remains an external slot-table linker name.
- */
 #pragma defer_codegen off
 
 #include "CapIconMgr.h"
@@ -26,7 +5,6 @@
 #include "SaveData.h"
 #include "dThIcon_c.h"
 
-/* dCapIcon_c::mFlags, read bit by bit (see include/CapIcon.h). */
 typedef struct {
     unsigned char bank : 1;
     unsigned char real : 1;
@@ -36,7 +14,6 @@ typedef struct {
 } CapIconFlags;
 
 extern "C" {
-
 extern int gMapCapIconOwners[];
 }
 extern void CapIconMgr_SetMapIconShown(dCapIcon_c *icon, int shown);
@@ -78,12 +55,6 @@ void dCapIcon_c::Unlink()
         --gCapIconCounts[mCharacter];
 }
 
-/* Name coined from the body and its six callers (daDossy_c, daObjMarioCap_c,
- * dCapEnemy_c): the inverse of Unlink. It records the owner and its unique
- * ID, pushes this node onto the head of character's list, bumps the list's
- * count, keeps iconKind (kind 3 raises request flag 8) and the bank bit in
- * mFlags bit 0, and clears the list's dispatch state for a bank or kind-3
- * cap. */
 void dCapIcon_c::Link(dActor_c *owner, int character, int iconKind, unsigned char bank) {
     mCharacter = character;
     mOwner = owner;
@@ -104,10 +75,6 @@ void dCapIcon_c::Link(dActor_c *owner, int character, int iconKind, unsigned cha
     mSlot = -1;
 }
 #pragma defer_codegen on
-
-/* Deferred half, descending ROM order: ctor, dtor pair, then reset. The
- * absorbed helper below is defined first so reverse emission puts it
- * highest. */
 
 void dThIcon_c::Press() {
     if (mOn != 0) {
@@ -131,7 +98,6 @@ dCapIcon_c::~dCapIcon_c()
     Unlink();
 }
 
-/* Empties the three cap-icon lists and their flags; an unlocked character starts with request bit 0x10. */
 void CapIconMgr_ResetLists(void) {
     int i;
     for (i = 0; i < CAPICON_NUM_CHARACTERS; i++) {

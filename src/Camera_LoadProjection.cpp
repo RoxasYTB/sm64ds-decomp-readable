@@ -1,18 +1,8 @@
-//cpp
 #include "nitro/gx/g3_util.h"
 #include "nitro/gx/g3imm_cmd.h"
 #include "Ov007Camera.h"
 #include "nitro/fx/fx_trig.h"
 
-/* Camera_LoadProjection (ov007)
- *
- * Ov007Camera perspective setup: sets the viewport from the camera's screen
- * rectangle, then calls G3i_PerspectiveW_ with a sine-table pair for fovy,
- * aspect >> 20, nearZ and farZ into projMatrix, and finally stores the
- * current matrix to stack slot 0.
- *
- * Matched byte-for-byte with mwccarm 2004/b56.
- */
 void Camera_LoadProjection(Ov007Camera *cam) {
     int a;
     G3_ViewPort(cam->viewportMinX, cam->viewportMinY, cam->viewportMaxX, cam->viewportMaxY);

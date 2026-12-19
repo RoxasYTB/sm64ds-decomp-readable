@@ -1,30 +1,3 @@
-//cpp
-/**
- * Tall Tall Mountain's ukiki cage (profile HM_BASKET).
- *
- * Hangs from its mesh collider until something gives it downward
- * acceleration; from then on it falls, and the star actor it spawned at
- * InitResources rides 0x3c000 above it. When the falling cage lands,
- * CheckLanding destroys both it and the star and puffs two particle
- * effects where they were.
- *
- * daObjHmBskt_c_classInit is a reconstructed source-style name: SM64DS proves
- * the RTTI class, the HM_BASKET registry ID, the descriptor/factory
- * relationship, the allocation size and the vtable identity; later EAD lineage
- * supplies the spelling prior. The exact original SM64DS spelling is not
- * preserved. Historical alias: UkikiCage_Spawn. Coined C name; it makes no
- * parameter-type claim.
- *
- * Notes:
- * - Behavior's 16-byte frame is the Vector3 copy of mPos it raises
- *   before handing to the star; the copy itself is optimised away.
- * - sObjHmBsktClps is the CLPS block SetFile is handed, in overlay data
- *   this TU does not own.
- * - g_profile_HM_BASKET lives outside this TU.
- * - The destructor is inline: out of line emits D0 before D1.
- */
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum d_a_obj_hm_bskt_AssetId { ASSET_HM_BASKET_BMD = 0x0618, ASSET_HM_BASKET_KCL = 0x0619 };
 
 #include "CLPS.h"
@@ -33,26 +6,21 @@ enum d_a_obj_hm_bskt_AssetId { ASSET_HM_BASKET_BMD = 0x0618, ASSET_HM_BASKET_KCL
 #include "Particle__System.h"
 #include "ParticleIds.h"
 
-/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
 #define OBJ_HM_BSKT_CLSN_SCALE 0x199
-#define OBJ_HM_BSKT_STAR_ID_PARAM_MASK 15 /* param1's low nibble: the star it holds */
-#define OBJ_HM_BSKT_STAR_PARAM_HELD 0x50 /* or-ed into the star's spawnParam while the basket holds it */
-#define OBJ_HM_BSKT_STAR_PARAM_RELEASED 0x20 /* or-ed into the star's spawnParam when the basket breaks */
+#define OBJ_HM_BSKT_STAR_ID_PARAM_MASK 15
+#define OBJ_HM_BSKT_STAR_PARAM_HELD 0x50
+#define OBJ_HM_BSKT_STAR_PARAM_RELEASED 0x20
 
-/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_CLIP_BEHAVIOR 0x1
 
-/* Actor IDs, named after the ROM debug name of their profile. */
 enum d_a_obj_hm_bskt_ActorId {
     ACTOR_STAR = 178,
 };
 
 struct KCL_File;
-/* This TU hands the stage map's two-entry collision-property block to
-   SetFile. */
 
-extern ClsnFile gHmBasketCollisionFile;  /* the KCL */
-extern ModelFile gHmBasketModelFile; /* the BMD */
+extern ClsnFile gHmBasketCollisionFile;
+extern ModelFile gHmBasketModelFile;
 extern CLPS_Block sObjHmBsktClps;
 
 daObjHmBskt_c *daObjHmBskt_c_classInit() {
@@ -123,10 +91,6 @@ s32 daObjHmBskt_c::CleanupResources() {
     return 1;
 }
 
-/* Step the falling cage's collision. Once it is on the ground, destroy the
- * star it carried, respawn a free star 150.0 above the landing point, puff
- * two particle effects and destroy the cage. The landed path falls off the
- * end without a return value; the caller ignores it. */
 void daObjHmBskt_c::CheckLanding(dBgCh_Actr *clsn) {
     dBgCh_Actr_UpdateContinuous_Veneer(clsn);
     if (!clsn->IsOnGround())
@@ -142,13 +106,5 @@ void daObjHmBskt_c::CheckLanding(dBgCh_Actr *clsn) {
     MarkForDestruction();
 }
 
-/* _ZN13daObjHmBskt_cD1Ev and _ZN13daObjHmBskt_cD0Ev are NOT WRITTEN HERE ON
-   PURPOSE. The inline destructor in
-   include/daObjHmBskt_c.h emits D1 then D0 -- the cartridge's order -- and no
-   D2, and tools/tiers.py scores both through that inline definition. */
-
-/* The ROM's initializer constructs the model handle with file ID 1560 and
- * the collision handle with file ID 1561, registering a destructor node for
- * each. mwcc emits __sinit_d_a_obj_hm_bskt.cpp from these definitions. */
 ModelFile gHmBasketModelFile(ASSET_HM_BASKET_BMD);
 ClsnFile gHmBasketCollisionFile(ASSET_HM_BASKET_KCL);

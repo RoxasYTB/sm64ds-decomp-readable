@@ -1,14 +1,9 @@
-//cpp
 #include "Ov007Mesh.h"
 #include "Ov007MenuMem.h"
 
-/* Link_Free is a long-branch veneer to MenuMem_Free, the
- * free hook. */
 extern "C" void Link_Free(void *block);
 extern "C" void Grid_Destroy(Ov007Grid *grid);
 
-/* Frees the mesh Mesh_Create builds: its buffers, every cell link,
- * the link table, the grid (Grid_Destroy) and the mesh itself. */
 void Mesh_Destroy(Ov007Mesh *mesh) {
     MenuMem_Free(mesh->verts);
     MenuMem_Free(mesh->faceNormals);

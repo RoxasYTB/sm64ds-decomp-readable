@@ -1,16 +1,3 @@
-//cpp
-/* Functions run in ROM order under `#pragma defer_codegen off`; do not
- * reorder. The helpers are all dScMgCurling_c members: the state tables
- * call them through pointers to member, the rest with the scene as r0.
- *
- * Leftovers, each kept because the plain spelling changes codegen:
- * - Stone_Slide keeps its angle/speed/position pointer temporaries; the
- *   angle and speed ones stay `&mStone[0].f + offset`, since
- *   &mStone[idx] moves their address math.
- * - ResolveStoneCollision indexes the sine table by hand; FX_SinIdx and
- *   FX_CosIdx there reallocate registers across the function.
- */
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum dScMgCurling_c_AssetId {
     ASSET_D_2D_MG_BG_CURLING1_LEFT_NSC_BIN = 0x002d,
     ASSET_D_2D_MG_BG_CURLING1_NCL_BIN = 0x002f,
@@ -39,8 +26,7 @@ enum dScMgCurling_c_AssetId {
 #include "nitro/gx/gx_load.h"
 #include "sound_data.h"
 
-/* mSwingState: a drag stroke is ready to sound, has reversed, or is under way */
-#define CURLING_NUM_THROWS      5 /* stones a player throws */
+#define CURLING_NUM_THROWS      5
 #define CURLING_NUM_HOUSES      3
 #define CURLING_NONE            0xff
 #define CURLING_STATE_DELAY     64
@@ -48,37 +34,36 @@ enum dScMgCurling_c_AssetId {
 #define CURLING_SCORE_DELAY     192
 #define CURLING_MAX_VOLUME      0x7f
 #define CURLING_HALF_VOLUME     0x3f
-#define CURLING_BIT_TIMER_RANGE 32 /* falling/drifting snow bits: timers are CURL_RAND(range) + base frames */
+#define CURLING_BIT_TIMER_RANGE 32
 #define CURLING_BIT_TIMER_BASE  32
-#define CURLING_BIT_DRAG        8  /* vx loses this much per frame while a bit settles */
-#define CURLING_BIT_NUM_DRIFT_STATES 2 /* entries in sCurlingBitAStates / sCurlingBitBStates */
+#define CURLING_BIT_DRAG        8
+#define CURLING_BIT_NUM_DRIFT_STATES 2
 #define CURLING_BIT_HOLD_RANGE  16
-#define CURLING_BIT_RESPAWN_Y   0xc8 /* a bit that falls past this y (px) restarts above the screen */
+#define CURLING_BIT_RESPAWN_Y   0xc8
 #define CURLING_BIT_NUM_SPRITES 5
-#define CURLING_AIM_MARKER_ORIGIN_X 32 /* px from the aim point to the marker sprite origin */
+#define CURLING_AIM_MARKER_ORIGIN_X 32
 #define CURLING_AIM_MARKER_ORIGIN_Y 8
-#define CURLING_SWING_REVERSE_PX 10 /* stroke reversal needs a vertical move this long */
-#define CURLING_SWING_SOUND_FRAMES 6 /* mSwingTimer after the grab sound */
-#define CURLING_BIT_FALL_SPEED_RANGE 16  /* a falling bit's speed is random in this range (<< 4) above its base */
-#define CURLING_BIT_DRIFT_SPEED_RANGE 32 /* a drifting bit's likewise */
-#define CURLING_BIT_HOLD_GROUP_MASK 7    /* bits are started in groups of 8, 64 frames apart... */
-#define CURLING_BIT_HOLD_JITTER 48       /* ...each group member jittered by up to this */
-#define CURLING_SWING_SPEED_GAIN 9       /* the swing speed is the pointer's travel times this */
-#define CURLING_SHADOW_PRIORITY 2        /* OAM priority of the shadow sprites (the stones' own is 1) */
-#define CURLING_SLIDE_MARGIN 0x20        /* px past a slide zone's edge where its friction applies */
-#define CURLING_GLIDE_PARAM_MAX 0xfa     /* the glide loop's sixth argument runs 0 .. -0xfa as the stone's speed >> 8 runs 0 .. CURLING_GLIDE_SPEED_FULL */
+#define CURLING_SWING_REVERSE_PX 10
+#define CURLING_SWING_SOUND_FRAMES 6
+#define CURLING_BIT_FALL_SPEED_RANGE 16
+#define CURLING_BIT_DRIFT_SPEED_RANGE 32
+#define CURLING_BIT_HOLD_GROUP_MASK 7
+#define CURLING_BIT_HOLD_JITTER 48
+#define CURLING_SWING_SPEED_GAIN 9
+#define CURLING_SHADOW_PRIORITY 2
+#define CURLING_SLIDE_MARGIN 0x20
+#define CURLING_GLIDE_PARAM_MAX 0xfa
 #define CURLING_GLIDE_SPEED_FULL 0xc0
-#define CURLING_GLIDE_TRACK 7            /* track argument of the stone-glide loop */
-#define CURLING_SHADOW_DY       8  /* the shadow sprite sits this many px below the stone */
-#define CURLING_STONE_MIN_X     0xe  /* a dragged stone is kept within x [14, 242] px */
+#define CURLING_GLIDE_TRACK 7
+#define CURLING_SHADOW_DY       8
+#define CURLING_STONE_MIN_X     0xe
 #define CURLING_STONE_MAX_X     0xf2
 #define CURLING_MAX_SWING_SPEED 0xc000
-#define CURLING_MIN_FRICTION    0x1c   /* the slowest speed loss per frame while sliding */
-#define CURLING_MIN_EDGE_FRICTION 0x180 /* the same near the near edge, on the sin > 0 side */
-#define CURLING_HIT_TRACK       5  /* track argument of the stone-hit sound */
+#define CURLING_MIN_FRICTION    0x1c
+#define CURLING_MIN_EDGE_FRICTION 0x180
+#define CURLING_HIT_TRACK       5
 #define CURLING_BG2_PRIORITY    2
 
-/* Points by distance (px) from the house center. */
 #define CURLING_RING_BULLSEYE   8
 #define CURLING_RING_INNER      0x18
 #define CURLING_RING_MIDDLE     0x28
@@ -88,30 +73,27 @@ enum dScMgCurling_c_AssetId {
 #define CURLING_POINTS_MIDDLE   300
 #define CURLING_POINTS_OUTER    100
 
-/* Stone geometry, px: stones closer than the diameter collide and are pushed apart. */
 #define CURLING_STONE_DIAMETER   0x18
 #define CURLING_STONE_SEPARATION 0x1a
 #define CURLING_STONE_RADIUS     0xc
 #define CURLING_SHEET_W          0x100
 #define CURLING_SHEET_TOP        0xe0
 #define CURLING_SHEET_BOTTOM     0xc0
-#define CURLING_GRAB_HALF_W      0x2e /* a touch this close to the stone grabs it */
+#define CURLING_GRAB_HALF_W      0x2e
 #define CURLING_GRAB_HALF_H      0x14
 
-/* Screen layout, px. */
 #define CURLING_COUNT_X          0x80
 #define CURLING_COUNT_Y          0x60
 #define CURLING_LEFT_STONE_Y     176
 #define CURLING_LEFT_SHADOW_Y    184
 
-/* Resource loading and blending. */
 #define CURLING_BLEND_PLANE2_MAIN 0xd
 #define CURLING_BLEND_PLANE2_SUB  4
 #define CURLING_BLEND_EV1         2
 #define CURLING_BLEND_EV2         0x10
 #define CURLING_BG_PLTT_OFFSET    0x60
 #define CURLING_BG_PLTT_BYTES     0x1a0
-#define CURLING_SCREEN_BYTES      0x800 /* one 32x32 BG screen */
+#define CURLING_SCREEN_BYTES      0x800
 #define CURLING_OBJ_PLTT_BYTES    0x100
 #define CURLING_TOP_SCREEN_Y_OFFSET 0x20
 
@@ -119,48 +101,34 @@ enum dScMgCurling_c_AssetId {
 #define CURLING_SWING_REVERSED 1
 #define CURLING_SWING_STROKE   2
 
-/* Size of mBit[] */
 #define CURLING_BIT_COUNT 50
 
-/* Indices into sCurlingStoneTable, named after the state each row runs. */
 #define CURLING_STONE_WAIT_RELEASE 0
 #define CURLING_STONE_SLIDE        1
 #define CURLING_STONE_COLLIDE      2
 #define CURLING_STONE_DRAG         3
 
-/* Indices into sCurlingSceneTable, named after the state each row runs. */
 #define CURLING_SCENE_START_ROUND 0
 #define CURLING_SCENE_PLAY        1
 #define CURLING_SCENE_SCORE       2
 #define CURLING_SCENE_END         3
 #define CURLING_SCENE_IDLE        4
 
-
-/* mBit[].driftState: indices into sCurlingBitAStateTable and sCurlingBitBStateTable,
-   which have the same four rows. */
 #define BIT_DRIFT_PAUSE 0
 #define BIT_DRIFT_RIGHT 1
 #define BIT_DRIFT_LEFT  2
 #define BIT_DRIFT_STOP  3
 
-/* Indices into sCurlingBitStateTable, named after the state each row runs. */
 #define BIT_FALL_START     0
 #define BIT_FALL_SPEED_UP  1
 #define BIT_FALL_SLOW_DOWN 2
 
-
-/* The state handler shapes the pointer-to-member tables hold. */
 typedef void (dScMgCurling_c::*PMF)(int);
 typedef void (dScMgCurling_c::*PMF0)();
 
-/* A random integer in [0, n): the top 15 bits of the minigame generator,
-   scaled. */
 #define CURL_RAND(n) (((((u32)RandomIntInternal(&gMinigameRng.value) >> 16) & 0x7fff) * (n)) >> 15)
 
-/* Everything this file calls or reads. Class members cannot go inside an
- * `extern "C"` block, so the C-linkage names are collected here in one. */
 extern "C" {
-
 extern int Mg_GetSubmittedScore(void);
 extern void Mg_RenderSubSpriteMtx(OamAttr *a, int b, int c, Matrix2x2 *matrix);
 extern void Mg_RenderSpriteBoth(OamAttr *a, int b, int c, int d, int e);
@@ -200,7 +168,6 @@ extern unsigned char gMainScreenLayers;
 extern unsigned char gSubScreenLayers;
 extern char sCurlingMgDirPath;
 extern char sCurlingBgCurling2NcgPath;
-/* The six state tables, filled at startup by the ov006 static init. */
 extern PMF0 sCurlingAimTable[];
 extern PMF sCurlingBitKindTable[];
 extern PMF sCurlingBitStateTable[];
@@ -208,10 +175,8 @@ extern PMF sCurlingBitBStateTable[];
 extern PMF sCurlingStoneTable[];
 extern PMF sCurlingBitAStateTable[];
 extern PMF0 sCurlingSceneTable[];
+}
 
-} /* extern "C" */
-
-/* The stones-left icon: the stone body and the shadow drawn under it. */
 OamAttr sCurlingStoneLeftSprite = {0x00f0, 0x81f0, 0x2000, 0x0000};
 OamAttr sCurlingStoneLeftShadowSprite = {0x04f0, 0x81f0, 0x3404, 0x0000};
 
@@ -228,8 +193,7 @@ u32 PlayBank2_2D(u32 id);
 }
 
 dScMgCurling_c::~dScMgCurling_c() {}
-/* Draws the falling bits. The functions after this one are the bits'
- * states: each field is 0x24 * index past its base offset. */
+
 void dScMgCurling_c::Bit_DrawAll() {
     int i;
     for (i = 0; i < CURLING_BIT_COUNT; i++) {
@@ -363,7 +327,7 @@ void dScMgCurling_c::BitA_StatePause(int index) {
     mBit[index].vx = 0;
     mBit[index].driftState = sCurlingBitAStates[CURL_RAND(CURLING_BIT_NUM_DRIFT_STATES)];
     mBit[index].holdTimer = (u8)CURL_RAND(CURLING_BIT_HOLD_RANGE);
-    mBit[index].driftTimer = (u8)(CURL_RAND(64) + 96) /* frames the paused bit drifts for */;
+    mBit[index].driftTimer = (u8)(CURL_RAND(64) + 96) ;
 }
 
 void dScMgCurling_c::Bit_RunKindA(int index) {
@@ -444,7 +408,7 @@ void dScMgCurling_c::BitB_StatePause(int idx) {
     mBit[idx].vy = (CURL_RAND(CURLING_BIT_DRIFT_SPEED_RANGE) << 4) + FX32_CONST(0.375);
     mBit[idx].driftState = sCurlingBitBStates[CURL_RAND(CURLING_BIT_NUM_DRIFT_STATES)];
     mBit[idx].holdTimer = (u8)CURL_RAND(CURLING_BIT_HOLD_RANGE);
-    mBit[idx].driftTimer = (u8)(CURL_RAND(48) + 48) /* frames the paused bit drifts for */;
+    mBit[idx].driftTimer = (u8)(CURL_RAND(48) + 48) ;
 }
 
 void dScMgCurling_c::Bit_RunKindB(int idx) {
@@ -452,9 +416,9 @@ void dScMgCurling_c::Bit_RunKindB(int idx) {
 }
 
 void dScMgCurling_c::Bit_PickKind(int idx) {
-    unsigned pick = CURL_RAND(8); /* roll 0..7 */
+    unsigned pick = CURL_RAND(8);
     int k = 0;
-    if (pick == 5) /* only a roll of 5 selects the second entry of sCurlingBitKinds */
+    if (pick == 5)
         k = 1;
     mBit[idx].kind = sCurlingBitKinds[k];
     mBit[idx].driftState = BIT_DRIFT_PAUSE;
@@ -466,7 +430,7 @@ void dScMgCurling_c::Bit_UpdateAll() {
         if (mBit[i].active != 0) {
             (this->*sCurlingBitKindTable[mBit[i].kind])(i);
             if ((mBit[i].y >> 12) >= CURLING_BIT_RESPAWN_Y) {
-                mBit[i].x = CURL_RAND(32) << 15; /* x = random column of 8 px, in 20.12 */
+                mBit[i].x = CURL_RAND(32) << 15;
                 mBit[i].y = -FX32_CONST(8);
                 mBit[i].driftState = BIT_DRIFT_PAUSE;
                 mBit[i].kind = 0;
@@ -476,10 +440,6 @@ void dScMgCurling_c::Bit_UpdateAll() {
     }
 }
 
-/* Clear every bit, then seed it: active, a random x, two sprite indices
- * (the second is the first plus one to four, modulo five) and a y spread
- * over the screen. The first x, the y at -0x8000 and the first holdTimer
- * store are overwritten a few lines later; those dead stores are the ROM's. */
 void dScMgCurling_c::Bit_InitAll() {
     int i;
     unsigned int v;
@@ -502,7 +462,7 @@ void dScMgCurling_c::Bit_InitAll() {
     }
 
     for (i = 0; i < CURLING_BIT_COUNT; i++) {
-        mBit[i].x = CURL_RAND(32) << 15; /* x = random column of 8 px, in 20.12 */
+        mBit[i].x = CURL_RAND(32) << 15;
         mBit[i].y = -FX32_CONST(8);
         mBit[i].active = 1;
         mBit[i].visible = 1;
@@ -512,16 +472,16 @@ void dScMgCurling_c::Bit_InitAll() {
         mBit[i].spriteA = CURL_RAND(CURLING_BIT_NUM_SPRITES);
 
         v = mBit[i].spriteA + CURL_RAND(CURLING_BIT_NUM_SPRITES - 1) + 1;
-        v = v & 0xff; // wraps like a u8
+        v = v & 0xff;
         if (v >= CURLING_BIT_NUM_SPRITES)
-            v = (v - CURLING_BIT_NUM_SPRITES) & 0xff; /* a sprite different from spriteA */
+            v = (v - CURLING_BIT_NUM_SPRITES) & 0xff;
         mBit[i].spriteB = (char)v;
 
         mBit[i].holdTimer = (short)(((i & CURLING_BIT_HOLD_GROUP_MASK) << 6) + CURL_RAND(CURLING_BIT_HOLD_JITTER));
 
-        mBit[i].x = CURL_RAND(32) << 15; /* x = random column of 8 px, in 20.12 */
+        mBit[i].x = CURL_RAND(32) << 15;
 
-        mBit[i].y = ((CURL_RAND(26) << 3) - 8) << 0xc; /* y: random row of 8 px above the screen top, 26 rows */
+        mBit[i].y = ((CURL_RAND(26) << 3) - 8) << 0xc;
         mBit[i].holdTimer = 0;
     }
 }
@@ -592,14 +552,12 @@ void dScMgCurling_c::ScoreStones() {
         else
             mPopup[slot].points = 0;
         top = mPopup[slot].y >> 12;
-        if (top >= -32 && top <= 8) /* popup y (px) range that gets moved off to -40 */
+        if (top >= -32 && top <= 8)
             mPopup[slot].y = -FX32_CONST(40);
         slot++;
     }
 }
 
-/* Draws a sprite at the aimed stone's position (mAimX/mAimY) once the
- * stylus handler has set mAimShown. */
 void dScMgCurling_c::DrawAimMarker() {
     if (mAimShown == 0)
         return;
@@ -608,19 +566,6 @@ void dScMgCurling_c::DrawAimMarker() {
     Mg_RenderSpriteBoth(sCurlingAimMarkerSprites, (x >> 12) - CURLING_AIM_MARKER_ORIGIN_X, (y >> 12) - CURLING_AIM_MARKER_ORIGIN_Y, -1, 0);
 }
 
-/* Stylus handler for the stone being aimed. While the stylus is down, the
- * touch point plus the grab offset becomes the new position, clamped to the
- * 0x20000..0xe0000 by 0x94000..0xb8000 box; a move under two units is undone.
- * Otherwise it updates the swing tracking (mSwingState), turns the move into
- * an angle at mSwingAng clamped to the lower half turn and averaged with the last
- * one, and folds the move length into mSwingSpeed. With the stylus
- * up, two flags are reset.
- *
- * Shapes that must stay: the touch records are read through a `u8 *` cast;
- * dx is computed before dy with no temporaries; the tail's index `j` is
- * wider than a byte; and dx is halved in place before atan2. Spelled
- * `dx >> 1` at both uses, the two shifts are merged into one, which the
- * ROM does not do. */
 void dScMgCurling_c::Aim_Swing() {
     u8 idx;
     int dx, oldx, oldy;
@@ -788,13 +733,6 @@ void dScMgCurling_c::DrawStonesLeft() {
     }
 }
 
-/* Stone separation. Stone idx has just moved: the first other active stone
- * within 24 units is pushed out to 26 units along the line between them,
- * then that stone gets the same check once against the rest (with a bump
- * sound). Only one push each way per call.
- *
- * The rotated offsets need separate temporaries, and the inner scan needs
- * its own displacement, distance and angle; sharing the outer ones changes the registers. */
 void dScMgCurling_c::SeparateStones(int stoneIndex) {
     int hitIndex;
     int nextIndex;
@@ -863,19 +801,6 @@ void dScMgCurling_c::SeparateStones(int stoneIndex) {
     }
 }
 
-/* Stone idx has just moved, so find the first other stone it overlaps and
- * resolve the collision. The two exchange their velocity components along
- * the line between their centres and keep the components across it; the
- * moving stone is then pushed back to one stone width (0x1b000) along that
- * line and clamped to the board, with any overshoot passed on to the stone
- * it hit. Both stones end up moving, the hit stone is flagged fast above
- * 0x3800, and the knock sound plays panned to the x.
- *
- * Shapes that must stay: the contact angle is negated right after atan2,
- * before the velocities are read; the three fields written after a call
- * are reached through pointers taken beside each stone's reads, which puts
- * their addresses in the frame ahead of the temporaries; and the moving
- * stone's new x velocity reuses the outer dx. */
 void dScMgCurling_c::ResolveStoneCollision(int stoneIndex) {
     int hitIndex;
     int dx;
@@ -919,18 +844,14 @@ void dScMgCurling_c::ResolveStoneCollision(int stoneIndex) {
             int hitResultY;
             int hitVelocityY;
 
-            /* Contact line, from the hit stone to the moving one. */
             dx = mStone[stoneIndex].x - mStone[hitIndex].x;
             dy = mStone[stoneIndex].y - mStone[hitIndex].y;
             contactAngle = cstd::atan2(dy, dx);
             relativeAngle = -contactAngle;
-            /* Both velocities as x/y. If the hit stone has zero y velocity,
-             * it takes half the moving stone's y velocity before the exchange. */
+
             pAngle = &mStone[stoneIndex].angle;
             pSpeed = &mStone[stoneIndex].speed;
-            /* The index stays by hand here: FX_SinIdx/FX_CosIdx at these eight
-             * reads, with or without an index local, reallocate registers
-             * across the function (57-99 words). */
+
             angleIndex = (mStone[stoneIndex].angle >> 4) * 2;
             movingVelocityX = FX_MUL(FX_SinCosTable_[angleIndex + 1], mStone[stoneIndex].speed);
             movingVelocityY = FX_MUL(FX_SinCosTable_[angleIndex], mStone[stoneIndex].speed);
@@ -940,8 +861,7 @@ void dScMgCurling_c::ResolveStoneCollision(int stoneIndex) {
             hitVelocityY = FX_MUL(FX_SinCosTable_[angleIndex], mStone[hitIndex].speed);
             if (hitVelocityY == 0)
                 hitVelocityY = movingVelocityY >> 1;
-            /* sin/cos of -contactAngle rotate into the contact frame; sin/cos of
-             * +contactAngle rotate back out. */
+
             angleIndex = (relativeAngle >> 4) * 2;
             inverseContactSin = FX_SinCosTable_[angleIndex];
             inverseContactCos = FX_SinCosTable_[angleIndex + 1];
@@ -950,7 +870,6 @@ void dScMgCurling_c::ResolveStoneCollision(int stoneIndex) {
             contactSin = FX_SinCosTable_[angleIndex];
             contactCos = FX_SinCosTable_[angleIndex + 1];
 
-            /* Normal and tangential components of each velocity. */
             movingNormal = FX_MUL(inverseContactCos, movingVelocityX);
             movingNormal -= FX_MUL(inverseContactSin, movingVelocityY);
             movingTangent = FX_MUL(inverseContactSin, movingVelocityX) +
@@ -959,8 +878,7 @@ void dScMgCurling_c::ResolveStoneCollision(int stoneIndex) {
                 FX_MUL(inverseContactCos, hitVelocityX) - FX_MUL(inverseContactSin, hitVelocityY);
             hitTangent =
                 FX_MUL(inverseContactSin, hitVelocityX) + FX_MUL(inverseContactCos, hitVelocityY);
-            /* Swap the normal components and rotate back: dx/movingResultY for the
-             * moving stone, hitResultX/hitResultY for the one it hit. */
+
             dx = FX_MUL(contactCos, hitNormal) - FX_MUL(contactSin, movingTangent);
             movingResultY = FX_MUL(contactSin, hitNormal) + FX_MUL(contactCos, movingTangent);
             hitResultX = FX_MUL(contactCos, movingNormal) - FX_MUL(contactSin, hitTangent);
@@ -968,8 +886,6 @@ void dScMgCurling_c::ResolveStoneCollision(int stoneIndex) {
             *pAngle = cstd::atan2(movingResultY, dx);
             *pSpeed = cstd::sqrt(((long long)dx * dx + (long long)movingResultY * movingResultY));
 
-            /* Separate the stones along the contact line, then keep the
-             * moving one on the board and hand any overshoot to the other. */
             mStone[stoneIndex].x = mStone[hitIndex].x + FX_MUL(contactCos, FX32_CONST(27));
             mStone[stoneIndex].y = mStone[hitIndex].y + FX_MUL(contactSin, FX32_CONST(27));
             xi = mStone[stoneIndex].x >> 12;
@@ -1004,19 +920,12 @@ void dScMgCurling_c::ResolveStoneCollision(int stoneIndex) {
     }
 }
 
-/* Sets stone i's spin from the x component of its velocity:
- * -(cos(angle) * speed) / 4. */
 void dScMgCurling_c::SetStoneSpin(int stoneIndex) {
     int cosHeading = FX_CosIdx(mStone[stoneIndex].angle >> 4);
     int speed = mStone[stoneIndex].speed;
     mStone[stoneIndex].spin = -FX_MUL(cosHeading, speed) >> 2;
 }
 
-/* Stone i while it is being dragged. With the stylus down the stone
- * follows the touch point plus the grab offset (grabX/grabY), its x kept
- * between 0xe and 0xf2 units, and the offset is recomputed; with the stylus
- * up the drag state clears and, if the aimed stone (mAimX/mAimY) overlaps it, the
- * aimed stone is moved just below it. */
 void dScMgCurling_c::Stone_Drag(int stoneIndex) {
     unsigned char playerSlot = gActivePlayerSlot;
     if (gTouchInfo[playerSlot].held) {
@@ -1047,18 +956,10 @@ void dScMgCurling_c::Stone_Drag(int stoneIndex) {
     }
 }
 
-/* A tail-call veneer to ResolveStoneCollision. */
 void dScMgCurling_c::Stone_Collide(int idx) {
     ResolveStoneCollision(idx);
 }
 
-/* Stone idx while it slides. Moves it by its velocity, adds the spin to
- * the angle, bounces it off the four walls (with a sound), then takes
- * friction off the speed: a base of speed/512 (at least 0x1c), more in the
- * five bands below the house from the sCurlingSlideZoneEdges tables, and a
- * steeper rate while the stone still travels upward above -0x20. At zero
- * speed the stone stops (state 2). The collision and spin helpers run, and
- * the slide sound (slideSnd) is retuned to the speed. */
 void dScMgCurling_c::Stone_Slide(int stoneIndex) {
     int zi;
     int x;
@@ -1153,11 +1054,6 @@ void dScMgCurling_c::Stone_Slide(int stoneIndex) {
                                                 ScreenXToPan(mStone[stoneIndex].x), 0);
 }
 
-/* Releases stone idx if the aimed stone (mAimX/mAimY) overlaps it: it takes
- * the aim angle (mSwingAng, clamped to the lower half turn) and the swing
- * speed (mSwingSpeed), is flagged fast above 0x3800, and starts sliding. The aim is
- * then put away, the stones are separated, and the throw sound plays at a
- * volume that depends on the fast flag. */
 void dScMgCurling_c::Stone_WaitRelease(int idx) {
     int v, w, vol;
 
@@ -1204,9 +1100,6 @@ void dScMgCurling_c::Stone_WaitRelease(int idx) {
     PlayBank2WithTrackParams(NCS_SE_MGS_KORAAT, CURLING_HIT_TRACK, vol, 0, ScreenXToPan(mStone[idx].x));
 }
 
-/* Brings out the next stone once the mStoneDelay delay has run down: it starts
- * active at (0x80000, 0x80000), the stone count mThrown goes up (with a
- * sound from the second stone on), and the aim point resets. */
 void dScMgCurling_c::BringOutNextStone() {
     if (mNextStone == 0)
         return;
@@ -1237,12 +1130,8 @@ void dScMgCurling_c::BringOutNextStone() {
     mAimShown = 1;
 }
 
-/* The scene's idle state. */
 void dScMgCurling_c::Scene_Idle() {}
 
-/* The scene's end state. After the mStateDelay delay it asks the base whether
- * the game is over, moves to state 4 with the base's own end state, and
- * clears the stones' visible flags. */
 void dScMgCurling_c::Scene_End() {
     int i;
     if (mStateDelay != 0) {
@@ -1266,10 +1155,6 @@ void dScMgCurling_c::Scene_End() {
     }
 }
 
-/* The scoring state. Runs the popup countdowns, then after the mStateDelay
- * delay either starts the next stone (state 1) or, once all five have been
- * thrown, ends the round (state 3) with the popups' points summed into the
- * score. The popups are cleared either way. */
 void dScMgCurling_c::Scene_Score() {
     int i;
     int sum;
@@ -1307,11 +1192,6 @@ void dScMgCurling_c::Scene_Score() {
     BringOutNextStone();
 }
 
-/* The playing state. After the mStateDelay delay it shows the HUD once, runs
- * the aim state (mStylusHeld) through its table, then every active stone's own
- * state through the other table, remembering the last position of each.
- * When no stone is still moving, the popups are scored and the scene moves
- * to state 2 with a 0xc0 delay. */
 void dScMgCurling_c::Scene_Play() {
     if (mStateDelay != 0) {
         mStateDelay--;
@@ -1349,8 +1229,6 @@ void dScMgCurling_c::Scene_Play() {
     mStateDelay = CURLING_SCORE_DELAY;
 }
 
-/* Starts a round: clears the stones, brings out the first one and enters
- * the aiming state. */
 void dScMgCurling_c::Scene_StartRound() {
     ClearStones();
     mNextStone = 1;
@@ -1359,10 +1237,6 @@ void dScMgCurling_c::Scene_StartRound() {
     mState = CURLING_SCENE_PLAY;
 }
 
-/* Picks the house (mHouse): a fresh random one of three that differs from
- * the last, or the first one when the slot still holds its 0xff reset.
- * The house centre comes from sCurlingHouseSpots and its background from
- * one of three files. */
 void dScMgCurling_c::PickHouse() {
     int m;
     void *file;
@@ -1390,13 +1264,10 @@ void dScMgCurling_c::PickHouse() {
     Deallocate(file);
 }
 
-/* Marks the house as not chosen yet. */
 void dScMgCurling_c::ResetHouse() {
     mHouse = CURLING_NONE;
 }
 
-/* Zeroes the five stones, the five score popups and the aim fields, and
- * resets the score. */
 void dScMgCurling_c::ClearStones() {
     int i;
     for (i = 0; i < CURLING_NUM_THROWS; i++) {
@@ -1439,11 +1310,7 @@ void dScMgCurling_c::ClearStones() {
     Mg_SubmitScore(0);
 }
 
-/* Slot 18, one of dScMgBase_c's own undeclared slots; the inherited label
- * is the tree-wide mislabel and this is not a destructor. Restarts the
- * scene: state 0, the stones cleared, a house picked, the blend set up
- * again and the base's handle refreshed. */
-void dScMgCurling_c::StartRound(int /* arg */) {
+void dScMgCurling_c::StartRound(int ) {
     mState = CURLING_SCENE_START_ROUND;
     ClearStones();
     PickHouse();
@@ -1452,8 +1319,6 @@ void dScMgCurling_c::StartRound(int /* arg */) {
     mTopRecord = Mg_GetTopRecord();
 }
 
-/* Slot 9. The base's frame, then the popups, the stones, the aim sprite
- * and the falling bits. */
 s32 dScMgCurling_c::Render() {
     Mg_DrawTopLeftCounter(Mg_GetTopRecord());
     Popup_DrawAll();
@@ -1463,7 +1328,6 @@ s32 dScMgCurling_c::Render() {
     return 1;
 }
 
-/* Slot 6. The scene state through its table, then the falling bits. */
 s32 dScMgCurling_c::Behavior() {
     int j = mState;
     (this->*sCurlingSceneTable[j])();
@@ -1471,8 +1335,6 @@ s32 dScMgCurling_c::Behavior() {
     return 1;
 }
 
-/* Slot 0. Loads the board and the stone graphics for both screens, the
- * palettes and the house, then starts the first round with a 0x40 delay. */
 s32 dScMgCurling_c::InitResources() {
     void *a = Ov004_LoadFileByPath(&sCurlingMgDirPath);
     void *b = Ov004_LoadFileByPath(&sCurlingBgCurling2NcgPath);
@@ -1547,11 +1409,6 @@ void *dScMgCurling_c_classInit() {
 
 BaseSpawnInfo<void> g_profile_MG_CURLING = {dScMgCurling_c_classInit, 374, 374};
 
-/* The seven state tables, in retail copy order: the five scene states, the
- * four stone states, the two stylus states, the three kind states, the four
- * kind-B drift states, the four kind-A drift states, then the three fall
- * states. Each &dScMgCurling_c::X is its own {function, adjustment} constant
- * in .data, which the static initializer copies in. */
 PMF0 sCurlingSceneTable[5] = {
     &dScMgCurling_c::Scene_StartRound, &dScMgCurling_c::Scene_Play, &dScMgCurling_c::Scene_Score,
     &dScMgCurling_c::Scene_End,        &dScMgCurling_c::Scene_Idle,

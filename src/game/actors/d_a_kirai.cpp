@@ -1,22 +1,3 @@
-//cpp
-/* daKirai_c: the spike bomb (ov060). Every live bomb registers with the
- * spike-bomb slot table (AddSpikeBomb) and remembers the uniqueIDs of its
- * siblings (actor 0x11c) so that, once they have all gone off, the one
- * nearest the player can re-arm.
- *
- * Behavior dispatches mStateIndex through a table of member pointers at
- * sKiraiStates, filled at static-init time from {fn, 0} records in
- * .data: StateArmed, StateSwelling, StateExploding, StateSpent.
- * The registry factory daKirai_c_classInit closes the file.
- */
-/* Notes:
- * - gKoopaBombModelFile is the model handle (LoadFile / Release).
- * - The armed state tests IsPlayerActor, an int-returning predicate: a bool
- *   local there misses.
- * - PlayBank3SoundAtPosition plays sound 0x2f at mCamSpacePos.
- */
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum daKirai_c_AssetId { ASSET_KOOPA_BOMB_BMD = 0x0382 };
 
 #include "daKirai_c.h"
@@ -31,43 +12,33 @@ enum daKirai_c_AssetId { ASSET_KOOPA_BOMB_BMD = 0x0382 };
 #include "nitro/fx/fx.h"
 #include "sound_data.h"
 
-#define KIRAI_HURT_DAMAGE 2  /* second argument of daPly_c::Hurt for this actor's attacks */
+#define KIRAI_HURT_DAMAGE 2
 
-/* Loop bounds: the number of entries each loop walks, named after the array it indexes. */
 #define KIRAI_NUM_OTHER_BOMB_IDS 8
 
-/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define KIRAI_STATE_EXPLODING_TIMER_FRAMES_LIMIT 28
 #define KIRAI_STATE_SWELLING_TIMER_FRAMES_LIMIT 28
 
-/* mOpacity of a fully opaque actor. */
 #define KIRAI_OPACITY_FULL 0xff
-#define KIRAI_ACTOR_ID 0x11c /* the spike bombs it looks for to disarm */
-#define KIRAI_HOME_HORZ_MARGIN FX32_CONST(300) /* horizontal margin around mHomeHorzDist inside which a bomb counts as home */
-#define KIRAI_SCALE_GROWTH_NUM 9 /* while swelling or exploding the scale is FX32_ONE + mTimer * 9 / 14 */
+#define KIRAI_ACTOR_ID 0x11c
+#define KIRAI_HOME_HORZ_MARGIN FX32_CONST(300)
+#define KIRAI_SCALE_GROWTH_NUM 9
 #define KIRAI_SCALE_GROWTH_DEN 14
-#define KIRAI_FADE_STEP 10 /* mOpacity lost per frame while exploding */
-#define KIRAI_MIN_VISIBLE_OPACITY 8 /* the model is not drawn below this opacity */
+#define KIRAI_FADE_STEP 10
+#define KIRAI_MIN_VISIBLE_OPACITY 8
 
-/* sKiraiStates indices: the state mStateIndex holds. */
 #define STATE_ARMED 0
 #define STATE_SWELLING 1
 #define STATE_SPENT 3
 
-/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_OFF_SCREEN 0x8
 
-
-/* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_PLAYER 191
 
-/* Per-member opt brackets bind only when codegen is not deferred, and that
- * also lays .text down in source order. The file is therefore ROM-ascending. */
 #pragma defer_codegen off
 
 typedef void (daKirai_c::*KiraiState)();
 
-/* arm9 C helpers with no shared header. */
 void ClearSpikeBomb(int idx);
 extern "C" int AddSpikeBomb(dActor_c *p);
 void PlayBank3SoundAtPosition(unsigned int a, const Vector3 *b);
@@ -75,20 +46,16 @@ void PlayBank3SoundAtPosition(unsigned int a, const Vector3 *b);
 extern ModelFile gKoopaBombModelFile;
 extern KiraiState sKiraiStates[4];
 
-/* mFlags 0x08 is the framework's off-screen bit (dActor_c.h bit table). */
 static inline int IsOffScreen(dActor_c *actor) {
     return (actor->mFlags & MFLAG_OFF_SCREEN) != 0;
 }
 
-/* Actor 0xbf is the player. */
 static inline int IsPlayerActor(dActor_c *actor) {
     return actor->actorID == ACTOR_PLAYER;
 }
 
 daKirai_c::~daKirai_c() {}
 
-/* Disarm: give up the spike-bomb slot, stop colliding, and remember every
-   other bomb still in the level. */
 void daKirai_c::Disarm() {
     int i;
     int j;
@@ -116,7 +83,6 @@ void daKirai_c::Disarm() {
     }
 }
 
-/* Is `pos` close enough to set this bomb off? */
 int daKirai_c::IsInTriggerRange(Vector3 *pos) {
     int horz, homeHorz;
     if (mStateIndex != STATE_ARMED)
@@ -130,7 +96,6 @@ int daKirai_c::IsInTriggerRange(Vector3 *pos) {
     return 0;
 }
 
-/* Explode. */
 void daKirai_c::Explode() {
     Vector3 v;
     mStateIndex = STATE_SWELLING;
@@ -148,13 +113,11 @@ void daKirai_c::Explode() {
     Disarm();
 }
 
-/* Place the model and fade it. */
 void daKirai_c::UpdateModelTransform() {
     Matrix4x3_FromTranslation(&mModel.mat4x3, mPos.x >> 3, mPos.y >> 3, mPos.z >> 3);
     mModel.ApplyOpacity((u8)(mOpacity >> 3), 1);
 }
 
-/* Re-arm. */
 void daKirai_c::Rearm() {
     mScale.x = FX32_ONE;
     mScale.y = FX32_ONE;
@@ -166,8 +129,6 @@ void daKirai_c::Rearm() {
     mSlotIndex = AddSpikeBomb(this);
 }
 
-/* Spent: wait until every sibling has gone off, then re-arm whichever bomb
-   (this one or a sibling) is nearest the player. */
 void daKirai_c::StateSpent() {
     Vector3 v;
     daPly_c *player;
@@ -215,7 +176,6 @@ void daKirai_c::StateSpent() {
     bestActor->Rearm();
 }
 
-/* Exploding: swell, fade and rise for 0x1c frames, then disarm. */
 void daKirai_c::StateExploding() {
     int scale = (mTimer * KIRAI_SCALE_GROWTH_NUM << 12) / KIRAI_SCALE_GROWTH_DEN + FX32_ONE;
     mScale.x = scale;
@@ -230,7 +190,6 @@ void daKirai_c::StateExploding() {
     mTimer++;
 }
 
-/* Swell for 0x1c frames without colliding, then disarm. */
 void daKirai_c::StateSwelling() {
     int scale;
     mdCcAcPos_c.flags |= DCC_DISABLED;
@@ -243,8 +202,6 @@ void daKirai_c::StateSwelling() {
     mTimer++;
 }
 
-/* Armed: if the thing that touched us is a player (actor 0xbf), blow up in
-   its face. */
 void daKirai_c::StateArmed() {
     dActor_c *a;
     Vector3 quakePos, hurtPos;
@@ -329,9 +286,6 @@ int daKirai_c::InitResources() {
     return 1;
 }
 
-/* The model handle and the state table are this TU's static-init globals:
- * mwcc emits the initializer that constructs the handle (file 0x382),
- * registers its destructor, and copies the four pointer-to-member records. */
 ModelFile gKoopaBombModelFile(ASSET_KOOPA_BOMB_BMD);
 
 KiraiState sKiraiStates[4] = {
@@ -341,9 +295,6 @@ KiraiState sKiraiStates[4] = {
     &daKirai_c::StateSpent,
 };
 
-/* `new daKirai_c` is the whole sequence the loose factory spelled by hand:
- * fBase_c::operator new(0x1b0), dActor_c's base constructor, the vptr store,
- * then the dExtSimpleModel_c and dCcAcPos_c member constructors. */
 daKirai_c *daKirai_c_classInit(void) {
     return new daKirai_c;
 }

@@ -1,20 +1,9 @@
-//cpp
-/* daBgSnmHed_c -- the snowman's head (BIG_SNOWMAN_HEAD), ov072
- * Its RTTI names dActor_c as the base. The destructor is the key function.
- * defer_codegen off emits D1 at daBgSnmHed_c, D0 at daBgSnmHed_c, then a D2
- * with no ROM home. Source order is ROM order. The factory was
- * SnowmanHead_Spawn; `new daBgSnmHed_c()` is the same sequence.
- */
-
 #pragma defer_codegen off
 
-/* daBgSnmHed_c::mStateValue, the index into gBgSnmHedStates: the head cries
- * and talks while it waits for its body, jumps onto it, then gives the star. */
 #define SNM_HED_STATE_CRY 0
 #define SNM_HED_STATE_TALK 1
 #define SNM_HED_STATE_JUMP_ON_BODY 2
 #define SNM_HED_STATE_GIVE_STAR 3
-
 
 #include "decl_common.h"
 #include "daBgSnmHed_c.h"
@@ -33,17 +22,14 @@
 #include "sound_data.h"
 #include "player_talk_ids.h"
 
-/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_CLIP_BEHAVIOR 0x1
 
-
-/* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_STAR 178
 
-#define SNM_HED_MSG_AFTER_STAR 0xb1 /* ShowMessage ids, as used by each state */
+#define SNM_HED_MSG_AFTER_STAR 0xb1
 #define SNM_HED_MSG_TALK 0xaf
-#define SNM_HED_PARAM_MASK 0xf /* param1's low nibble: the star id */
-#define SNM_HED_STAR_PARAM_FLAG 0x40 /* or-ed into the star's spawnParam */
+#define SNM_HED_PARAM_MASK 0xf
+#define SNM_HED_STAR_PARAM_FLAG 0x40
 #define SNM_HED_TURN_STEP 0x514
 #define SNM_HED_JUMP_WAIT 120
 #define SNM_HED_TALK_WAIT 150
@@ -52,15 +38,12 @@
 struct BMD_File;
 struct BTP_File;
 
-/* Runtime asset handles, distinct from the NitroFS file IDs. */
 enum BgSnmHedAssetId {
     ASSET_BIG_SNOWMAN_CRY_BTP = 0x02ae,
     ASSET_BIG_SNOWMAN_HEAD_BMD = 0x02af,
     ASSET_BIG_SNOWMAN_SMILE_BTP = 0x02b0
 };
 
-/* This TU's statics, in the order the retail initializer
- * builds them. */
 ModelFile gBgSnmHedModelFile(ASSET_BIG_SNOWMAN_HEAD_BMD);
 TexSeqFile gBigSnowmanCryTextureSequenceFile(ASSET_BIG_SNOWMAN_CRY_BTP);
 TexSeqFile gBigSnowmanSmileTextureSequenceFile(ASSET_BIG_SNOWMAN_SMILE_BTP);
@@ -102,10 +85,10 @@ int daBgSnmHed_c::State3() {
         }
         break;
     case 1:
-        if (mTalkPlayer->ShowMessage(*this, SNM_HED_MSG_AFTER_STAR, &pos, 0, 2)) /* the last two arguments of ShowMessage */
+        if (mTalkPlayer->ShowMessage(*this, SNM_HED_MSG_AFTER_STAR, &pos, 0, 2))
             mSubstate++;
         break;
-    case 2: /* waits for the message to end, then spawns the star */
+    case 2:
         if (mTalkPlayer->GetTalkState() == PLAYER_TALK_NONE) {
             u8 starID = param1 & SNM_HED_PARAM_MASK;
             Spawn(ACTOR_STAR, starID | SNM_HED_STAR_PARAM_FLAG, mPos, 0, mAreaId, -1);
@@ -300,10 +283,5 @@ daBgSnmHed_c *daBgSnmHed_c_classInit() {
     return new daBgSnmHed_c();
 }
 
-/* The actor profile, in SpawnInfo's layout (include/SpawnInfo.h): the
- * factory, behavior and render priorities (the behavior priority equals the
- * BIG_SNOWMAN_HEAD registry id), actor flags, then the clip offset Y, clip
- * radius, clip distance and far distance passed to SetRanges. The retail
- * values are unchanged. */
 SpawnInfo<daBgSnmHed_c> g_profile_BIG_SNOWMAN_HEAD = {
     daBgSnmHed_c_classInit, 0x0111, 0x0084, 3, 0x96000, 0x96000, 0x01194000, 0x00bb8000};

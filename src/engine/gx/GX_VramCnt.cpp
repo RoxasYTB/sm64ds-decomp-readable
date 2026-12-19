@@ -1,59 +1,24 @@
-//cpp
-/* GX -- VRAM bank control (the Nitro SDK's gx_vramcnt.c). Owns its arm9
- * .text run: the LCDC mapper, the GX_SetBankFor* setters, the
- * reset and disable families, the bank getters and the bank-size helper.
- * mwccarm emits .text in reverse source order, so the file reads top-down
- * from the mapper to the size getters.
- *
- * Banks are the GX_VRAM_A..GX_VRAM_I bits, and each setter's cases are the
- * SDK's names for the bank sets that user can take (nitro/gx/gx_vramcnt.h).
- * A bank's VRAMCNT byte is GX_VRAMCNT(mst, ofs): enabled, mapped to user
- * MST at slot OFS. MST 0 is the LCDC; the other MST numbers mean a
- * different user on each bank (1 is the main BG on A-D, the sub BG on H).
- *
- * gGXState is the SDK's VRAM state block: which banks each
- * user holds. Every bank not held by a user stays mapped to the LCDC, so a
- * setter first gives its old banks back to lcdc, takes its new ones out,
- * then remaps whatever lcdc now holds. The block itself and its clearing
- * (src/GX_InitGXState.c) live in the file below this one.
- *
- * The setters, the reset and disable families and the getters carry pret's
- * names (pokediamond arm9/lib/NitroSDK/src/GX_vramcnt.c, nitro/gx/gx_vramcnt.h)
- * and, as there, appear in the SDK's source order. The three helpers are the
- * SDK's statics, GX_VRAMCNT_SetLCDC_, resetBankForX_ and disableBankForX_
- * (the same names in pret and in ntrtwl/NitroSDK libraries/gx/src/
- * gx_vramcnt.c); here they keep external C linkage. pret has no
- * GX_GetSizeOf*; GX_GetSizeOfTex and GX_GetSizeOfTexPltt are named from
- * ntrtwl/NitroSDK libraries/gx/src/gx_vramcnt.c, which ends the file with
- * them over the static GX_GetSizeOfX_.
- */
-
 #include "types.h"
 #include "nitro/hw/registers.h"
 #include "private/gx_state.h"
 #include "nitro/gx/g3x.h"
 #include "nitro/gx/gx_vramcnt.h"
 
-
-/* VRAMCNT's MST for each use a bank is put to, as the function that sets it passes it */
-#define GX_VRAMCNT_MST_BG                  1 /* the main BG layers */
-#define GX_VRAMCNT_MST_OBJ                 2 /* the main OBJ layers */
-#define GX_VRAMCNT_MST_TEX                 3 /* the 3D texture image slots */
-#define GX_VRAMCNT_MST_TEX_PLTT            3 /* the 3D texture palette slots (E, F and G) */
-#define GX_VRAMCNT_MST_BG_EXT_PLTT         4 /* the main BG extended palettes (E, F and G) */
+#define GX_VRAMCNT_MST_BG                  1
+#define GX_VRAMCNT_MST_OBJ                 2
+#define GX_VRAMCNT_MST_TEX                 3
+#define GX_VRAMCNT_MST_TEX_PLTT            3
+#define GX_VRAMCNT_MST_BG_EXT_PLTT         4
 #define GX_VRAMCNT_MST_SUB_BG_FROM_C       4
 #define GX_VRAMCNT_MST_SUB_OBJ_FROM_D      4
 #define GX_VRAMCNT_MST_SUB_OBJ_FROM_I      2
 #define GX_VRAMCNT_MST_SUB_BG_EXT_PLTT_FROM_H  2
 #define GX_VRAMCNT_MST_SUB_OBJ_EXT_PLTT_FROM_I 3
-/* the sizes of the banks, bytes */
 #define GX_VRAM_SIZE_ABCD 0x20000
 #define GX_VRAM_SIZE_E    0x10000
 #define GX_VRAM_SIZE_FGI  0x4000
 #define GX_VRAM_SIZE_H    0x8000
 
-/* VRAMCNT's fields: the enable bit, the bank's user (MST) and its slot
- * within that user's space (OFS). */
 #define REG_GX_VRAMCNT_E_MASK    0x80
 #define REG_GX_VRAMCNT_OFS_SHIFT 3
 #define REG_GX_VRAMCNT_MST_SHIFT 0
@@ -62,7 +27,6 @@
      ((mst) << REG_GX_VRAMCNT_MST_SHIFT))
 
 extern "C" {
-
 void GX_VRAMCNT_SetLCDC_(int mask) {
     if (mask & GX_VRAM_A)
         REG_VRAMCNT_A = GX_VRAMCNT(0, 0);
@@ -95,39 +59,32 @@ void GX_SetBankForBG(int bg) {
         break;
     case GX_VRAM_BG_256_CD:
         REG_VRAMCNT_D = GX_VRAMCNT(1, 1);
-        // fallthrough
     case GX_VRAM_BG_128_C:
         REG_VRAMCNT_C = GX_VRAMCNT(1, 0);
         break;
     case GX_VRAM_BG_384_BCD:
-        REG_VRAMCNT_D = GX_VRAMCNT(GX_VRAMCNT_MST_BG, 2); // offset slot 2 of the BG mapping
-        // fallthrough
+        REG_VRAMCNT_D = GX_VRAMCNT(GX_VRAMCNT_MST_BG, 2);
     case GX_VRAM_BG_256_BC:
         REG_VRAMCNT_C = GX_VRAMCNT(1, 1);
-        // fallthrough
     case GX_VRAM_BG_128_B:
         REG_VRAMCNT_B = GX_VRAMCNT(1, 0);
         break;
     case GX_VRAM_BG_512_ABCD:
-        REG_VRAMCNT_D = GX_VRAMCNT(GX_VRAMCNT_MST_BG, 3); // offset slot 3 of the BG mapping
-        // fallthrough
+        REG_VRAMCNT_D = GX_VRAMCNT(GX_VRAMCNT_MST_BG, 3);
     case GX_VRAM_BG_384_ABC:
-        REG_VRAMCNT_C = GX_VRAMCNT(GX_VRAMCNT_MST_BG, 2); // offset slot 2 of the BG mapping
-        // fallthrough
+        REG_VRAMCNT_C = GX_VRAMCNT(GX_VRAMCNT_MST_BG, 2);
     case GX_VRAM_BG_256_AB:
         REG_VRAMCNT_B = GX_VRAMCNT(1, 1);
-        // fallthrough
     case GX_VRAM_BG_128_A:
         REG_VRAMCNT_A = GX_VRAMCNT(1, 0);
         break;
     case GX_VRAM_BG_384_ABD:
         REG_VRAMCNT_A = GX_VRAMCNT(1, 0);
         REG_VRAMCNT_B = GX_VRAMCNT(1, 1);
-        REG_VRAMCNT_D = GX_VRAMCNT(GX_VRAMCNT_MST_BG, 2); // offset slot 2 of the BG mapping
+        REG_VRAMCNT_D = GX_VRAMCNT(GX_VRAMCNT_MST_BG, 2);
         break;
     case GX_VRAM_BG_384_ACD:
-        REG_VRAMCNT_D = GX_VRAMCNT(GX_VRAMCNT_MST_BG, 2); // offset slot 2 of the BG mapping
-        // fallthrough
+        REG_VRAMCNT_D = GX_VRAMCNT(GX_VRAMCNT_MST_BG, 2);
     case GX_VRAM_BG_256_AC:
         REG_VRAMCNT_A = GX_VRAMCNT(1, 0);
         REG_VRAMCNT_C = GX_VRAMCNT(1, 1);
@@ -141,21 +98,18 @@ void GX_SetBankForBG(int bg) {
         REG_VRAMCNT_D = GX_VRAMCNT(1, 1);
         break;
     case GX_VRAM_BG_96_EFG:
-        REG_VRAMCNT_G = GX_VRAMCNT(GX_VRAMCNT_MST_BG, 3); // offset slot 3 of the BG mapping
-        // fallthrough
+        REG_VRAMCNT_G = GX_VRAMCNT(GX_VRAMCNT_MST_BG, 3);
     case GX_VRAM_BG_80_EF:
-        REG_VRAMCNT_F = GX_VRAMCNT(GX_VRAMCNT_MST_BG, 2); // offset slot 2 of the BG mapping
-        // fallthrough
+        REG_VRAMCNT_F = GX_VRAMCNT(GX_VRAMCNT_MST_BG, 2);
     case GX_VRAM_BG_64_E:
         REG_VRAMCNT_E = GX_VRAMCNT(1, 0);
         break;
     case GX_VRAM_BG_80_EG:
-        REG_VRAMCNT_G = GX_VRAMCNT(GX_VRAMCNT_MST_BG, 2); // offset slot 2 of the BG mapping
+        REG_VRAMCNT_G = GX_VRAMCNT(GX_VRAMCNT_MST_BG, 2);
         REG_VRAMCNT_E = GX_VRAMCNT(1, 0);
         break;
     case GX_VRAM_BG_32_FG:
         REG_VRAMCNT_G = GX_VRAMCNT(1, 1);
-        // fallthrough
     case GX_VRAM_BG_16_F:
         REG_VRAMCNT_F = GX_VRAMCNT(1, 0);
         break;
@@ -174,7 +128,6 @@ void GX_SetBankForOBJ(int obj) {
         break;
     case GX_VRAM_OBJ_256_AB:
         REG_VRAMCNT_B = GX_VRAMCNT(GX_VRAMCNT_MST_OBJ, 1);
-        // fallthrough
     case GX_VRAM_OBJ_128_A:
         REG_VRAMCNT_A = GX_VRAMCNT(GX_VRAMCNT_MST_OBJ, 0);
         break;
@@ -182,21 +135,18 @@ void GX_SetBankForOBJ(int obj) {
         REG_VRAMCNT_B = GX_VRAMCNT(GX_VRAMCNT_MST_OBJ, 0);
         break;
     case GX_VRAM_OBJ_96_EFG:
-        REG_VRAMCNT_G = GX_VRAMCNT(GX_VRAMCNT_MST_OBJ, 3); // offset slot 3 of the OBJ mapping
-        // fallthrough
+        REG_VRAMCNT_G = GX_VRAMCNT(GX_VRAMCNT_MST_OBJ, 3);
     case GX_VRAM_OBJ_80_EF:
-        REG_VRAMCNT_F = GX_VRAMCNT(GX_VRAMCNT_MST_OBJ, 2); // offset slot 2 of the OBJ mapping
-        // fallthrough
+        REG_VRAMCNT_F = GX_VRAMCNT(GX_VRAMCNT_MST_OBJ, 2);
     case GX_VRAM_OBJ_64_E:
         REG_VRAMCNT_E = GX_VRAMCNT(GX_VRAMCNT_MST_OBJ, 0);
         break;
     case GX_VRAM_OBJ_80_EG:
-        REG_VRAMCNT_G = GX_VRAMCNT(GX_VRAMCNT_MST_OBJ, 2); // offset slot 2 of the OBJ mapping
+        REG_VRAMCNT_G = GX_VRAMCNT(GX_VRAMCNT_MST_OBJ, 2);
         REG_VRAMCNT_E = GX_VRAMCNT(GX_VRAMCNT_MST_OBJ, 0);
         break;
     case GX_VRAM_OBJ_32_FG:
         REG_VRAMCNT_G = GX_VRAMCNT(GX_VRAMCNT_MST_OBJ, 1);
-        // fallthrough
     case GX_VRAM_OBJ_16_F:
         REG_VRAMCNT_F = GX_VRAMCNT(GX_VRAMCNT_MST_OBJ, 0);
         break;
@@ -207,8 +157,6 @@ void GX_SetBankForOBJ(int obj) {
     GX_VRAMCNT_SetLCDC_(gGXState.lcdc);
 }
 
-/* GX_SetBankForBGExtPltt: the main BG extended palettes, slots 0-3 on E or
- * F/G; DISPCNT bit 30 turns the extended palettes on with them. */
 void GX_SetBankForBGExtPltt(int bgExtPltt) {
     gGXState.lcdc = (u16)((gGXState.lcdc | gGXState.bgExtPltt) & ~bgExtPltt);
     gGXState.bgExtPltt = (u16)bgExtPltt;
@@ -226,7 +174,6 @@ void GX_SetBankForBGExtPltt(int bgExtPltt) {
         break;
     case GX_VRAM_BGEXTPLTT_0123_FG:
         REG_VRAMCNT_G = GX_VRAMCNT(GX_VRAMCNT_MST_BG_EXT_PLTT, 1);
-        // fallthrough
     case GX_VRAM_BGEXTPLTT_01_F:
         REG_VRAMCNT_F = GX_VRAMCNT(GX_VRAMCNT_MST_BG_EXT_PLTT, 0);
         REG_DISPCNT |= DISPLAY_CONTROL_BG_EXT_PALETTE;
@@ -235,7 +182,6 @@ void GX_SetBankForBGExtPltt(int bgExtPltt) {
     GX_VRAMCNT_SetLCDC_(gGXState.lcdc);
 }
 
-/* No texture banks also switches texturing off in DISP3DCNT. */
 void GX_SetBankForTex(int tex) {
     gGXState.lcdc = (u16)((gGXState.lcdc | gGXState.tex) & ~tex);
     gGXState.tex = tex;
@@ -264,40 +210,34 @@ void GX_SetBankForTex(int tex) {
         case GX_VRAM_TEX_012_ABD:
             REG_VRAMCNT_A = GX_VRAMCNT(GX_VRAMCNT_MST_TEX, 0);
             REG_VRAMCNT_B = GX_VRAMCNT(GX_VRAMCNT_MST_TEX, 1);
-            REG_VRAMCNT_D = GX_VRAMCNT(GX_VRAMCNT_MST_TEX, 2); // texture slot 2
+            REG_VRAMCNT_D = GX_VRAMCNT(GX_VRAMCNT_MST_TEX, 2);
             break;
         case GX_VRAM_TEX_012_ACD:
             REG_VRAMCNT_A = GX_VRAMCNT(GX_VRAMCNT_MST_TEX, 0);
             REG_VRAMCNT_C = GX_VRAMCNT(GX_VRAMCNT_MST_TEX, 1);
-            REG_VRAMCNT_D = GX_VRAMCNT(GX_VRAMCNT_MST_TEX, 2); // texture slot 2
+            REG_VRAMCNT_D = GX_VRAMCNT(GX_VRAMCNT_MST_TEX, 2);
             break;
         case GX_VRAM_TEX_0_D:
             REG_VRAMCNT_D = GX_VRAMCNT(GX_VRAMCNT_MST_TEX, 0);
             break;
         case GX_VRAM_TEX_01_CD:
             REG_VRAMCNT_D = GX_VRAMCNT(GX_VRAMCNT_MST_TEX, 1);
-            // fallthrough
         case GX_VRAM_TEX_0_C:
             REG_VRAMCNT_C = GX_VRAMCNT(GX_VRAMCNT_MST_TEX, 0);
             break;
         case GX_VRAM_TEX_012_BCD:
-            REG_VRAMCNT_D = GX_VRAMCNT(GX_VRAMCNT_MST_TEX, 2); // texture slot 2
-            // fallthrough
+            REG_VRAMCNT_D = GX_VRAMCNT(GX_VRAMCNT_MST_TEX, 2);
         case GX_VRAM_TEX_01_BC:
             REG_VRAMCNT_C = GX_VRAMCNT(GX_VRAMCNT_MST_TEX, 1);
-            // fallthrough
         case GX_VRAM_TEX_0_B:
             REG_VRAMCNT_B = GX_VRAMCNT(GX_VRAMCNT_MST_TEX, 0);
             break;
         case GX_VRAM_TEX_0123_ABCD:
-            REG_VRAMCNT_D = GX_VRAMCNT(GX_VRAMCNT_MST_TEX, 3); // texture slot 3
-            // fallthrough
+            REG_VRAMCNT_D = GX_VRAMCNT(GX_VRAMCNT_MST_TEX, 3);
         case GX_VRAM_TEX_012_ABC:
-            REG_VRAMCNT_C = GX_VRAMCNT(GX_VRAMCNT_MST_TEX, 2); // texture slot 2
-            // fallthrough
+            REG_VRAMCNT_C = GX_VRAMCNT(GX_VRAMCNT_MST_TEX, 2);
         case GX_VRAM_TEX_01_AB:
             REG_VRAMCNT_B = GX_VRAMCNT(GX_VRAMCNT_MST_TEX, 1);
-            // fallthrough
         case GX_VRAM_TEX_0_A:
             REG_VRAMCNT_A = GX_VRAMCNT(GX_VRAMCNT_MST_TEX, 0);
             break;
@@ -315,26 +255,21 @@ void GX_SetBankForTexPltt(int texPltt) {
         break;
     case GX_VRAM_TEXPLTT_01_FG:
         REG_VRAMCNT_G = GX_VRAMCNT(GX_VRAMCNT_MST_TEX_PLTT, 1);
-        // fallthrough
     case GX_VRAM_TEXPLTT_0_F:
         REG_VRAMCNT_F = GX_VRAMCNT(GX_VRAMCNT_MST_TEX_PLTT, 0);
         break;
     case GX_VRAM_TEXPLTT_012345_EFG:
-        REG_VRAMCNT_G = GX_VRAMCNT(GX_VRAMCNT_MST_TEX_PLTT, 3); // texture palette slot 3
-        // fallthrough
+        REG_VRAMCNT_G = GX_VRAMCNT(GX_VRAMCNT_MST_TEX_PLTT, 3);
     case GX_VRAM_TEXPLTT_01234_EF:
-        REG_VRAMCNT_F = GX_VRAMCNT(GX_VRAMCNT_MST_TEX_PLTT, 2); // texture palette slot 2
-        // fallthrough
+        REG_VRAMCNT_F = GX_VRAMCNT(GX_VRAMCNT_MST_TEX_PLTT, 2);
     case GX_VRAM_TEXPLTT_0123_E:
         REG_VRAMCNT_E = GX_VRAMCNT(GX_VRAMCNT_MST_TEX_PLTT, 0);
-        // fallthrough
     case GX_VRAM_TEXPLTT_NONE:
         break;
     }
     GX_VRAMCNT_SetLCDC_(gGXState.lcdc);
 }
 
-/* GX_SetBankForLCDC: hand banks straight to the LCDC. */
 void GX_SetBankForLCDC(int lcdc) {
     gGXState.lcdc |= lcdc;
     GX_VRAMCNT_SetLCDC_(lcdc);
@@ -351,7 +286,6 @@ void GX_SetBankForSubBG(int subBg) {
         break;
     case GX_VRAM_SUB_BG_48_HI:
         REG_VRAMCNT_I = GX_VRAMCNT(1, 0);
-        // fallthrough
     case GX_VRAM_SUB_BG_32_H:
         REG_VRAMCNT_H = GX_VRAMCNT(1, 0);
         break;
@@ -403,8 +337,6 @@ void GX_SetBankForSubOBJExtPltt(int subObjExtPltt) {
     GX_VRAMCNT_SetLCDC_(gGXState.lcdc);
 }
 
-/* Give a user's banks back to the LCDC. Returns the banks it held. The
- * GX_ResetBankFor* wrappers that call it follow, BG first. */
 u16 resetBankForX_(u16 *bank) {
     u16 mask = *bank;
     *bank = 0;
@@ -413,8 +345,6 @@ u16 resetBankForX_(u16 *bank) {
     return mask;
 }
 
-/* The eight GX_ResetBankFor* wrappers: each releases exactly one gGXState
- * field. */
 u16 GX_ResetBankForBG(void) {
     return resetBankForX_(&gGXState.bg);
 }
@@ -449,8 +379,6 @@ u16 GX_ResetBankForSubOBJExtPltt(void) {
     return resetBankForX_(&gGXState.sub_objExtPltt);
 }
 
-/* Switch a user's banks off altogether. Returns the banks it held. The
- * GX_DisableBankFor* wrappers that call it follow, BG first. */
 u16 disableBankForX_(u16 *bank) {
     u16 mask = *bank;
     *bank = 0;
@@ -475,8 +403,6 @@ u16 disableBankForX_(u16 *bank) {
     return mask;
 }
 
-/* The thirteen GX_DisableBankFor* wrappers and the four GX_GetBankFor*
- * queries. */
 u16 GX_DisableBankForBG(void) {
     return disableBankForX_(&gGXState.bg);
 }
@@ -533,7 +459,6 @@ u16 GX_DisableBankForSubOBJExtPltt(void) {
     return disableBankForX_(&gGXState.sub_objExtPltt);
 }
 
-/* The banks a user currently holds. */
 int GX_GetBankForTex(void) {
     return gGXState.tex;
 }
@@ -550,9 +475,6 @@ int GX_GetBankForSubOBJ(void) {
     return gGXState.sub_obj;
 }
 
-/* The size in bytes of a set of banks: A-D are 128 KiB, E 64 KiB, F, G
- * and I 16 KiB, H 32 KiB. Of the SDK's GX_GetSizeOf* wrappers this game
- * links only Tex and TexPltt (below). */
 int GX_GetSizeOfX_(int mask) {
     int size = 0;
     if (mask & GX_VRAM_A)
@@ -583,5 +505,4 @@ int GX_GetSizeOfTex(void) {
 int GX_GetSizeOfTexPltt(void) {
     return GX_GetSizeOfX_(gGXState.texPltt);
 }
-
-} // extern "C"
+}

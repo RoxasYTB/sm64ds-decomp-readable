@@ -1,32 +1,3 @@
-//cpp
-/* Production translation unit for ov035/daObjCtMecha11_c.
- * 9 function(s). Tick Tock Clock's spinning
- * platform (profile CT_MECHA11).
- *
- * Behavior adds a clock-setting step to mAngle.x. Setting 2 rolls a sign
- * and, for the first five frames of the burst, adds nothing. InitResources
- * loads the model and the moving mesh, then probes a short way down for the
- * floor the cuboid shadow sits on. UpdateShadow widens the clip as the
- * platform rises and scales the shadow's depth with how flat it is.
- *
- * NAME: _ZTS16daObjCtMecha11_c is "16daObjCtMecha11_c";
- * _ZTI reads [__si_class_type_info, that string,
- * _ZTI10dBgActor_c]. The tree previously called the class SpinningPlatform
- * (coined; vtable address only).
- *
- * The out-of-line destructor is the key function, so this TU emits _ZTV/_ZTI/
- * _ZTS. Under `#pragma defer_codegen off` it comes out D1, D0
- * then a D2 the cartridge has no home for (manifest: deadstrip);
- * the same pragma lays .text down in source order, so this file is ROM-ascending.
- * The registry factory daObjCtMecha11_c_classInit closes the
- * unit and ov035's .text.
- */
-
-// Notes: dBgW::SetClipRadius / dBgW::SetClipOffsetY / dBgW::SetBeforeClsnCallback / dBgW_Kc::SetEdgeToleranceShift are
-// the out-of-line stores into the collider's range fields and callback slot;
-// d_bg_w.cpp defines them.
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum daObjCtMecha11_c_AssetId {
     ASSET_CT_MECHA_OBJ11_BMD = 0x05d0,
     ASSET_CT_MECHA_OBJ11_KCL = 0x05d1
@@ -44,16 +15,14 @@ enum daObjCtMecha11_c_AssetId {
 #include "LevelRng.h"
 #include "nitro/fx/fx_trig.h"
 
-/* Opacity (0..31) of the drop shadow. */
 #define OBJ_CT_MECHA11_SHADOW_ALPHA 15
-#define CLOCK_SETTING_RANDOM 2 /* gLevelEntryBand in TTC: the spinner picks a random direction */
-#define OBJ_CT_MECHA11_CLIP_MAX_DIST FX32_CONST(2000) /* height difference above which the clip volume is left alone */
-#define OBJ_CT_MECHA11_CLIP_BASE FX32_CONST(848) /* clip radius base: the height difference is added to it */
-#define OBJ_CT_MECHA11_RAND_HALF 0x7fff /* a 16-bit roll at or above this spins it forward */
-#define OBJ_CT_MECHA11_PHASE_FRAME_STEP 30 /* a random phase lasts 1..4 steps of this many frames */
-#define OBJ_CT_MECHA11_STOP_FRAMES 5 /* the first frames of a phase, in which the spin is not applied */
+#define CLOCK_SETTING_RANDOM 2
+#define OBJ_CT_MECHA11_CLIP_MAX_DIST FX32_CONST(2000)
+#define OBJ_CT_MECHA11_CLIP_BASE FX32_CONST(848)
+#define OBJ_CT_MECHA11_RAND_HALF 0x7fff
+#define OBJ_CT_MECHA11_PHASE_FRAME_STEP 30
+#define OBJ_CT_MECHA11_STOP_FRAMES 5
 
-/* Resource handles constructed by this TU's static initializer. */
 extern ClsnFile RotatingClockHand_ClsnFile;
 extern ModelFile RotatingClockHand_ModelFile;
 extern unsigned char gLevelEntryBand;
@@ -163,10 +132,6 @@ int daObjCtMecha11_c::InitResources() {
     return 1;
 }
 
-/* Reconstructed source-style name: SM64DS proves daObjCtMecha11_c through
- * RTTI, allocation size, vtable identity, and the CT_MECHA11 registry profile;
- * later EAD lineage supplies classInit. Exact original spelling is not
- * preserved. Historical alias: SpinningPlatform_Spawn. */
 daObjCtMecha11_c *daObjCtMecha11_c_classInit() {
     return new daObjCtMecha11_c();
 }

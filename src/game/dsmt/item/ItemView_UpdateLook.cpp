@@ -1,4 +1,3 @@
-//cpp
 #include "types.h"
 #include "nitro/fx/fx.h"
 #include "nitro/fx/fx_trig.h"
@@ -14,24 +13,13 @@ extern "C" unsigned short Color_Blend(int fraction, int from, int to);
 extern "C" void ItemView_UpdateFileSlot(Ov007ItemView *view);
 extern "C" int Tween_Update(struct Ov007Tween *tween);
 
-#define TITLE_WIGGLE_DEGREES_PER_FRAME 72 /* sine phase advanced per frame of a title button's wiggle */
-#define WIGGLE_TILT_FILE_SELECT 4         /* its peak tilt, degrees, on the file select button */
-#define WIGGLE_TILT_OTHER 8               /* ... and on the other title buttons */
-#define ITEM_DIM_COLOR 0x4210   /* grey, GX_RGB(16, 16, 16) */
-#define ITEM_LIT_COLOR 0x7fff   /* white, GX_RGB(31, 31, 31) */
+#define TITLE_WIGGLE_DEGREES_PER_FRAME 72
+#define WIGGLE_TILT_FILE_SELECT 4
+#define WIGGLE_TILT_OTHER 8
+#define ITEM_DIM_COLOR 0x4210
+#define ITEM_LIT_COLOR 0x7fff
 #define ITEM_FULL_ALPHA (31 << FX32_SHIFT)
 
-/* One frame of a menu item's look. Kind 0 items wiggle: rotZ follows a
- * sine at 72 degrees per frame, decaying over wiggleFrames, 4 degrees deep
- * for item 0 and 8 for the rest. The kind then picks how the item's level
- * shows as the sprite's alpha: fade for kinds 0, 2 and 6; 1 - slideOut for
- * kind 8 in any state and for kinds 3 and 4 in states 3 and 4; otherwise
- * kind 4 fades and kind 3 shows fade as its colour, from grey to white.
- * Kind 7 moves the texture origin by width for the backlight buttons: the one
- * that would change the setting (turn on while the backlight is off, turn off
- * while it is on) always, and item 9 and the button for the current setting
- * only while pressed. The three file buttons also run
- * ItemView_UpdateFileSlot, and the slide tween steps. */
 void ItemView_UpdateLook(Ov007ItemView *view) {
     Ov007Item *item = view->item;
     int dims = 0;
@@ -144,8 +132,7 @@ void ItemView_UpdateLook(Ov007ItemView *view) {
         }
     }
 
-    /* the three file buttons, BUTTON_FILE_A to BUTTON_FILE_C: 0xfff2 is -BUTTON_FILE_A (-14) as a u16 */
-    if ((u32)(u16)(item->id + 0xfff2) <= MENU_NUM_FILES - 1u) { // 0xfff2 is -BUTTON_FILE_A (-14) as a u16
+    if ((u32)(u16)(item->id + 0xfff2) <= MENU_NUM_FILES - 1u) {
         ItemView_UpdateFileSlot(view);
     }
     Tween_Update(view->slideTween);

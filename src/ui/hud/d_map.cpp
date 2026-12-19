@@ -1,28 +1,3 @@
-//cpp
-/* dMap_c -- the touch-screen minimap actor (ov002). It derives from dBase_c; the class
- * name is the cartridge's RTTI spelling (_ZTS6dMap_c, _ZTI6dMap_c,
- * _ZTV6dMap_c).
- *
- * One translation unit, twelve functions, from ~dMap_c up to dMeter_c's: the
- * destructor pair, the two coordinate helpers FixTHIPaintingRoomPos and
- * UpdateLevelSpecific, the five fBase_c/dBase_c virtuals it overrides
- * (InitResources, CleanupResources, OnPendingDestroy, Render, Behavior), the
- * two minimap-space projection helpers (GetPosFromMinimapPos,
- * GetPosOnMinimap), and the MAP registry factory dMap_c_classInit at the
- * tail, written as `return new dMap_c();`. This is dMap_c's key-function TU, so the object also
- * carries the class's vtable and RTTI chain; the manifest licenses those
- * against their ROM homes (config/tu_manifest.d/ov002/dMap_c.json).
- *
- * leftovers:
- * - The camera's follow word is mTargetPlayer in dCamera_c.h, a dActor_c *;
- *   this TU reads it as the object the map follows.
- * - The player-list copy keeps an (int) launder on &o->mPos: the ROM
- *   forms the copy source with `add r, o, #0x5c` plus three offset loads;
- *   a plain `playerPos = o->mPos` uses [r8,#0x5c] addressing and shortens
- *   Behavior by 4 bytes. The focus copy already goes through a pointer
- *   local, so `&focus->mPos` needs no launder.
- * - GetPosFromMinimapPos and GetPosOnMinimap are static fx32 methods.
- */
 #include "dMap_c.h"
 #include "SpawnInfo.h"
 #include "decl_common.h"
@@ -47,15 +22,11 @@
 #include "Sublevel.h"
 
 #pragma defer_codegen off
-/* Codegen is deferred by default in mwccarm 2004/b56. With it off, .text is
- * emitted in SOURCE order, so this file is written in ascending ROM order.
- * Every member now builds under the default optimisation settings. */
 
 struct Event {
     static int GetBit(unsigned int bit);
 };
 
-/* An icon is drawn when it lies within 16 pixels of the 256x192 screen. */
 #define ICON_X_VISIBLE(x) ((u16)((x) + 0x10) < 0x120)
 #define ICON_Y_VISIBLE(y) ((u16)((y) + 0x10) < 0xe0)
 
@@ -75,14 +46,11 @@ extern u8 gLevelClearStep;
 extern u8 gGameMode;
 extern daPly_c *gPlayers[];
 extern s8 gCurrentMinimapID;
-/* Per star-marker slot: the marker type (4 = draw a red-coin icon instead). */
 extern u8 gStarMarkerTypes[];
 extern int gFrameStep;
-/* Set by the red Bob-omb Buddy's red-coin hint (messages 0x15b..0x15f) until
-   that talk ends: type-4 marker slots draw MM_RED_COIN. */
+
 extern u8 gShowRedCoinMarkers;
-/* Per cap slot: the cap icon is shown on the map (written by CapIconMgr's
-   CapIconMgr_SetMapIconShown), and the character it shows (0 M, 1 L, 2 W). */
+
 extern u8 gMapCapIconShown[];
 extern u8 gMapCapIconCharacters[];
 extern u8 gMsgBoxOpen;
@@ -105,9 +73,6 @@ extern dActor_c *gCastleKeyRabbit;
 extern void SetSubBg2Offset(s32 a, s32 b);
 }
 
-/* gGameMode is 0 in the adventure (StartFile stores it), 1 in VS and 2 in
-   the castle-fall cutscene. This int-returning predicate is what makes the
-   ROM materialize 0/1 before testing it. */
 static inline int IsGameMode(int mode) {
     return gGameMode == mode;
 }
@@ -118,14 +83,8 @@ struct MinimapDesc;
 extern void UpdateMinimap(MinimapDesc *a, u32 b, u32 c, u32 d, u32 e);
 Vector3 *Vec3_DivScalarInPlace(Vector3 *v, int s);
 
-/* The centre of the 256x192 touch screen, (128, 96) in 20.12 fixed point:
- * the screen point the minimap is drawn around. A file-scope Vector3 with a
- * non-trivial destructor, so mwcc emits __sinit_d_map.cpp to construct it
- * and register ~Vector3() (was the handwritten __sinit_ov002_0210804c). */
 static Vector3 sMapScreenCenter(0x80000, 0, 0x60000);
 
-/* The minimap, in pixels of the sub screen. The player's icon is held inside a box so the
-   map scrolls instead: the small box on the castle maps, the larger one elsewhere. */
 #define DMAP_SMALL_BOX_LEFT   96
 #define DMAP_SMALL_BOX_RIGHT  160
 #define DMAP_SMALL_BOX_TOP    64
@@ -134,28 +93,24 @@ static Vector3 sMapScreenCenter(0x80000, 0, 0x60000);
 #define DMAP_BOX_RIGHT        220
 #define DMAP_BOX_TOP          36
 #define DMAP_BOX_BOTTOM       156
-#define DMAP_ICON_PRIORITY    2 /* the OAM priority every minimap icon is drawn with */
-/* mInvScale (the map's zoom-out, Q12): the steps it moves by, and the cap while a message box is open. */
+#define DMAP_ICON_PRIORITY    2
 #define DMAP_ZOOM_STEP        0x1c
 #define DMAP_INTRO_ZOOM_STEP  9
 #define DMAP_MSGBOX_INV_SCALE 0xbb8
-#define DMAP_TOUCH_CIRCLE_FRAMES 30 /* the stylus circle lingers this long after a touch */
-#define DMAP_STARS_SHOWN      12 /* gStarMarkerTypes / STAR_MARKERS entries */
+#define DMAP_TOUCH_CIRCLE_FRAMES 30
+#define DMAP_STARS_SHOWN      12
 #define DMAP_CAP_ICONS        9
 #define DMAP_SPIKE_BOMBS      8
 #define DMAP_PLAYERS          4
-#define DMAP_STAR_MARKER_RED_COIN 4 /* gStarMarkerTypes value drawn as MM_RED_COIN */
-#define DMAP_STAR_ANIM_FRAMES 12 /* the star markers' blink loop */
-#define DMAP_LEVEL_CLEAR_STEP_MENU 3 /* gLevelClearStep when the buttons show (LC_STEP_MENU) */
-#define DMAP_EVENT_WATER_GONE 0xe /* the event bit d_a_obj_td_water and d_a_obj_tt_water read */
-#define DMAP_BG3CNT_KEEP      0x43   /* the BG3CNT bits kept: priority and screen size */
-#define DMAP_BG3CNT_CHAR_BASE 0x10   /* BG3CNT: character base block 1 */
-#define DMAP_BG3CNT_EXT_PLTT  0x4000 /* BG3CNT: extended palette slot, on the castle maps */
-#define DMAP_MAP_SCREEN_BASE_BLOCKS 0x1f /* BG3CNT's screen base counts down from here by minimap id */
+#define DMAP_STAR_MARKER_RED_COIN 4
+#define DMAP_STAR_ANIM_FRAMES 12
+#define DMAP_LEVEL_CLEAR_STEP_MENU 3
+#define DMAP_EVENT_WATER_GONE 0xe
+#define DMAP_BG3CNT_KEEP      0x43
+#define DMAP_BG3CNT_CHAR_BASE 0x10
+#define DMAP_BG3CNT_EXT_PLTT  0x4000
+#define DMAP_MAP_SCREEN_BASE_BLOCKS 0x1f
 
-/* UpdateLevelSpecific's tilemap patches, one per sublevel: _BACK is how many bytes below
-   BG3's character base the patch's first entry lies, _TILE the first tile number written,
-   _ROWS the rows; each row writes consecutive tile numbers (DMAP_ROW_n). */
 #define DMAP_BATTAN_KING_BACK 0x734
 #define DMAP_BATTAN_KING_TILE 0x39c
 #define DMAP_BATTAN_KING_ROWS 4
@@ -179,12 +134,11 @@ static Vector3 sMapScreenCenter(0x80000, 0, 0x60000);
 #define DMAP_TIBI_DEKA_D_ROWS 3
 #define DMAP_TIBI_DEKA_T_BACK 0x712
 #define DMAP_TIBI_DEKA_T_TILE 0x3fe
-#define DMAP_PATCH_ROW_ENTRIES   0x10 /* u16 entries from one patch row to the next */
+#define DMAP_PATCH_ROW_ENTRIES   0x10
 #define DMAP_B1_PATCH_ROW_ENTRIES 0x20
-#define DMAP_TILE_SHEET_ROW      0x20 /* tiles in a row of the minimap tile sheet */
-#define DMAP_MIN_STAR_ID         2 /* the patches of the first two sublevels wait for star index 2 */
-#define DMAP_THI_ROOM_MINIMAP_ID 2 /* the minimap id of the painting room */
-/* FixTHIPaintingRoomPos: the two anchors and the per-zone scale factors. */
+#define DMAP_TILE_SHEET_ROW      0x20
+#define DMAP_MIN_STAR_ID         2
+#define DMAP_THI_ROOM_MINIMAP_ID 2
 #define DMAP_THI_FAR_ANCHOR_X (-FX32_CONST(4560))
 #define DMAP_THI_FAR_ANCHOR_Z (-FX32_CONST(2716))
 #define DMAP_THI_NEAR_ANCHOR_Z (-FX32_CONST(2239))
@@ -192,57 +146,33 @@ static Vector3 sMapScreenCenter(0x80000, 0, 0x60000);
 #define DMAP_THI_FAR_Z_SCALE FX32_CONST(0.125)
 #define DMAP_THI_NEAR_X_SCALE FX32_CONST(0.25)
 #define DMAP_THI_NEAR_Z_SCALE FX32_CONST(0.875)
-#define DMAP_BG_PLTT_BYTES       0x200 /* a 256-colour palette */
-#define DMAP_BG_EXT_PLTT_SLOT3   0x6000 /* BG extended palette slot 3: where BG3 reads it */
-#define DMAP_BACKDROP_COLOR_BYTES 2 /* the first colour: the backdrop */
-#define DMAP_SCREEN_BLOCK_SIDE   32 /* tiles on a side of a 32x32 text screen block */
-#define DMAP_BIG_MAP_WIDTH       256 /* the castle maps, and the others */
+#define DMAP_BG_PLTT_BYTES       0x200
+#define DMAP_BG_EXT_PLTT_SLOT3   0x6000
+#define DMAP_BACKDROP_COLOR_BYTES 2
+#define DMAP_SCREEN_BLOCK_SIDE   32
+#define DMAP_BIG_MAP_WIDTH       256
 #define DMAP_SMALL_MAP_WIDTH     128
 #define DMAP_SCALE_DIVISOR       10
-/* The arrow's angle for a player yaw: a half turn minus the yaw. */
 #define DMAP_ARROW_ANGLE(yaw) (((yaw) ^ 0xffff) + 0x8001)
 #define DMAP_ARROW_NONE          0
-#define DMAP_ARROW_FIXED_MAP     1 /* the map does not turn: the arrow shows where the player faces */
-#define DMAP_ARROW_ROTATING_MAP  2 /* the map turns with the camera: the arrow adds its angle */
-#define DMAP_ICONS_PER_CHARACTER 4 /* three caps, then no cap */
+#define DMAP_ARROW_FIXED_MAP     1
+#define DMAP_ARROW_ROTATING_MAP  2
+#define DMAP_ICONS_PER_CHARACTER 4
 #define DMAP_ICON_NO_CAP         3
-#define DMAP_FLICKER_SPAN        10 /* frames of the teleport timer the icon is shown or hidden for */
-#define DMAP_STAR_MARKER_NO_BLINK 3 /* gStarMarkerTypes value drawn without blinking */
+#define DMAP_FLICKER_SPAN        10
+#define DMAP_STAR_MARKER_NO_BLINK 3
 #define DMAP_STAR_KEY_BLINK_FRAMES 5
-#define DMAP_STAR_KEY_LIT_FRAMES 2 /* of those, the frames the lit icon is shown */
-#define DMAP_MSGBOX_BLINK_BIT    8 /* gGlobalTimer bit the star key flashes with under a message box */
-#define DMAP_CIRCLE_CENTER_X     256 /* the circle map is 512x256: its centre */
+#define DMAP_STAR_KEY_LIT_FRAMES 2
+#define DMAP_MSGBOX_BLINK_BIT    8
+#define DMAP_CIRCLE_CENTER_X     256
 #define DMAP_CIRCLE_CENTER_Y     128
 #define DMAP_CIRCLE_BLEND_EV1    4
-#define DMAP_PLANEMASK_BACKDROP  0x20 /* the blend's backdrop plane (no GX_ name) */
+#define DMAP_PLANEMASK_BACKDROP  0x20
 #define DMAP_BG3_PRIORITY        2
 #define DMAP_CIRCLE_BLEND_EV2    0xd
 
-/* The complete-object destructor: store this class's vptr and chain to
- * dBase_c's destructor. dMap_c adds no member with a destructor of its own,
- * so the body is empty and the compiler writes the whole thing.
- */
 dMap_c::~dMap_c() {}
-/* The deleting destructor has no text of its own: the single ~dMap_c() above
- * emits D1, D0 and D2 together, and D0 is D1 plus the inline operator
- * delete. The cartridge keeps D1 and D0 only; the manifest deadstrips D2.
- */
 
-/*
- * Bends a position inside the THI painting room so the minimap draws it in the
- * right place -- the room's real geometry and its map are not the same shape.
- *
- * It only fires on one specific place: level 0x1d, sublevel 5, room 2. Three
- * guards in a row, and any of them failing leaves the position untouched.
- *
- * Two zones, split at p0.z, each anchored on its own reference point and
- * scaled DIFFERENTLY per axis -- the far zone's x scale is even computed from
- * how far past the anchor the point is (`0xc00 - depth/-0x2e60`), so the
- * correction stretches with distance rather than being a fixed factor.
- *
- * No `this`: the ROM keeps r0 (the Vector3) in r4 and clobbers r1 before any
- * use, so the only incoming pointer is the argument. See include/dMap_c.h.
- */
 void dMap_c::FixTHIPaintingRoomPos(Vector3 &v_) {
     struct Vector3 *v = &v_;
     struct Vector3 p0, p1, out, out2;
@@ -276,9 +206,6 @@ void dMap_c::FixTHIPaintingRoomPos(Vector3 &v_) {
     }
 }
 
-/* DMAP_ROW_n(p, tile) writes the n consecutive tile numbers tile .. tile + n - 1
- * into p[0 ..], one store each in order (unrolled: the cartridge's code has no
- * loop here). */
 #define DMAP_TILE_STORE(p, tile, k) (p)[k] = (tile) + (k);
 #define DMAP_ROW_2(p, tile) DMAP_TILE_STORE(p, tile, 0) DMAP_TILE_STORE(p, tile, 1)
 #define DMAP_ROW_3(p, tile) DMAP_ROW_2(p, tile) DMAP_TILE_STORE(p, tile, 2)
@@ -298,14 +225,6 @@ void dMap_c::FixTHIPaintingRoomPos(Vector3 &v_) {
 #define DMAP_ROW_17(p, tile) DMAP_ROW_16(p, tile) DMAP_TILE_STORE(p, tile, 16)
 #define DMAP_ROW_18(p, tile) DMAP_ROW_17(p, tile) DMAP_TILE_STORE(p, tile, 17)
 
-/* Per-sublevel touch-ups to the minimap tilemaps. Each tile object is one
- * 32x32 screen block, the blocks stacked downward from just below BG3's
- * character base (InitResources), so a fixed patch position is a negative
- * offset from G2S_GetBG3CharPtr -- the screen base register itself moves
- * with the active minimap. Each case writes rows of consecutive u16 tile
- * numbers, and only when its condition holds (cases 7 and 8 also need
- * gCurrentStarId >= 2): a star collected, an event bit, or a bit in
- * gSaveBlock. */
 void dMap_c::UpdateLevelSpecific() {
     int sublevel = gCurrentSublevel;
     switch (sublevel) {
@@ -347,7 +266,7 @@ void dMap_c::UpdateLevelSpecific() {
         u16 tile;
         int i;
         u16 *p;
-        if (!(gSaveBlock.file.flags1 & 0x204)) /* two bits of flags1, unnamed: the water-land map's reveal */
+        if (!(gSaveBlock.file.flags1 & 0x204))
             return;
         p = (u16 *)((char *)G2S_GetBG3CharPtr() - DMAP_WATER_LAND_BACK);
         tile = DMAP_WATER_LAND_TILE;
@@ -429,17 +348,10 @@ void dMap_c::UpdateLevelSpecific() {
     }
 }
 
-/* dMap_c::CleanupResources() (ov002) -- vtable slot 3.
- * Returns VS_FAIL (1); the minimap holds no SharedFilePtr/heap resources
- * to release on death. dMap_c : dBase_c : fBase_c.
- */
 s32 dMap_c::CleanupResources() {
     return 1;
 }
 
-/* dMap_c::OnPendingDestroy() (ov002) -- vtable slot 12.
- * Empty override; the minimap does nothing when marked for destruction.
- */
 void dMap_c::OnPendingDestroy() {}
 
 static inline int IsVsMode(void) {
@@ -491,8 +403,7 @@ int dMap_c::Render() {
             }
         } else {
             u16 flickerTimer = player->mTeleportTimer;
-            /* While the timer is nonzero the icon is skipped on alternate
-             * spans of 10. */
+
             if (flickerTimer == 0 || ((flickerTimer / DMAP_FLICKER_SPAN) & 1) == 0) {
                 if (this->mInIntroCutscene == 0) {
                     int icon;
@@ -504,7 +415,7 @@ int dMap_c::Render() {
                                    this->mPlayerIconY[idx], -1, DMAP_ICON_PRIORITY);
                 }
                 if (gSaveBlock.file.flags2 & FILE_FLAGS2_INTRO_DONE) {
-                    u8 s = this->mArrowType; /* DMAP_ARROW_* */
+                    u8 s = this->mArrowType;
                     if (s != 0) {
                         u16 ang;
                         if (s == DMAP_ARROW_FIXED_MAP)
@@ -540,7 +451,7 @@ int dMap_c::Render() {
                                 int flag = 0;
                                 u8 k = *p;
                                 if (k != DMAP_STAR_MARKER_NO_BLINK) {
-                                    if (this->mStarIconAnimFrame[i] % DMAP_STAR_ANIM_FRAMES > 4) /* lit for the first 4 of 12 frames */
+                                    if (this->mStarIconAnimFrame[i] % DMAP_STAR_ANIM_FRAMES > 4)
                                         flag = 1;
                                 }
                                 int icon = flag + k * 2;
@@ -617,9 +528,6 @@ int dMap_c::Render() {
     return 1;
 }
 
-/* One frame of the minimap: pick the map for the focus object, scroll and
- * scale the BG, then project every icon onto the screen.
- */
 s32 dMap_c::Behavior() {
     dActor_c *focus;
     Vector3 miniPos, focusPos, clampedWorld, playerPos, scrollDelta;
@@ -650,7 +558,7 @@ s32 dMap_c::Behavior() {
             gSubScreenLayers |= DISPLAY_LAYER_BG2;
             if (touching != 0) {
                 this->mTouchCircleTimer = DMAP_TOUCH_CIRCLE_FRAMES;
-                SetSubBg2Offset(DMAP_CIRCLE_CENTER_X - gControllerInputs[gActivePlayerSlot].tx, /* the 512x256 circle map's centre follows the stylus */
+                SetSubBg2Offset(DMAP_CIRCLE_CENTER_X - gControllerInputs[gActivePlayerSlot].tx,
                                 DMAP_CIRCLE_CENTER_Y - gControllerInputs[gActivePlayerSlot].ty);
             }
             G2S_SetBlendAlpha(GX_PLANEMASK_BG2, GX_PLANEMASK_BG3 | DMAP_PLANEMASK_BACKDROP, DMAP_CIRCLE_BLEND_EV1, DMAP_CIRCLE_BLEND_EV2);
@@ -690,9 +598,8 @@ s32 dMap_c::Behavior() {
                     gMapIntroRotating = 0;
             }
         } else if (gMsgBoxOpen == 0 && !(cam->mFlags & (CAMERA_FLAG_TALK_RESTORE | CAMERA_FLAG_TALK_SAVED)) && !(cam->mFlags & CAMERA_FLAG_SCRIPT_HOLD)) {
-            this->mAngle = (cam->mAngleY & 0xffe0); /* a multiple of 32: the map's sin/cos index is angle >> 4 */
+            this->mAngle = (cam->mAngleY & 0xffe0);
         }
-        /* The camera's target player is what the map follows. */
         focus = cam->mTargetPlayer;
     }
 
@@ -746,8 +653,6 @@ s32 dMap_c::Behavior() {
             this->mPlayerIconX[p] = (miniPos.x + FX32_CONST(0.5)) >> 12;
             this->mPlayerIconY[p] = (miniPos.z + FX32_CONST(0.5)) >> 12;
 
-            /* The small clamp box. Unlike the other three copies of this level test, the ROM
-             * branches on `!= 1` here, so the 0x1d arm passes for every sublevel. */
             if ((SublevelToLevel(gCurrentSublevel) == COURSE_CASTLE &&
                  (gCurrentSublevel != SUBLEVEL_MAIN_CASTLE || (gCurrentSublevel != SUBLEVEL_VS_MAIN && gCurrentSublevel != SUBLEVEL_MAIN_GARDEN))) ||
                 (SublevelToLevel(gCurrentSublevel) == COURSE_EX_LUIGI && gCurrentSublevel == SUBLEVEL_EX_L_MAP)) {
@@ -784,12 +689,9 @@ s32 dMap_c::Behavior() {
         this->mMapCenterY = this->mMapCenterOffset +
                             ((FX_MUL(this->mMapCenterWorld.z, this->mScale) + FX32_CONST(0.5)) >> 12);
 
-        /* Project each object list onto the map. A missing object gets map id -1. Stars whose
-         * kind byte in gStarMarkerTypes is 4 are the ones Render draws as MM_RED_COIN. */
         for (i = 0; i < DMAP_PLAYERS; i++) {
             daPly_c *o = gPlayers[i];
             if (o != 0) {
-                /* the (int) launder keeps the ROM's precomputed copy source */
                 playerPos = *(Vector3 *)((int)&o->mPos);
                 FixTHIPaintingRoomPos(playerPos);
                 GetPosOnMinimap(&playerPos, &this->mMapCenterWorld, this->mCurrentScale,
@@ -834,7 +736,6 @@ s32 dMap_c::Behavior() {
             }
         }
 
-        /* The star key: Render blinks it under the same two flag tests. */
         if (!(gSaveBlock.file.flags1 & FILE_FLAGS1_RABBIT_7_KEY_TAKEN) && (gSaveBlock.file.flags2 & FILE_FLAGS2_LAKITU_TALK_DONE)) {
             dActor_c *o = gCastleKeyRabbit;
             if (o == 0) {
@@ -864,7 +765,7 @@ s32 dMap_c::Behavior() {
 
     {
         s32 id = GetMinimapID(focus, gCurrentMinimapID);
-        if (id != gCurrentMinimapID && id < 0x10) /* ids 16 and up have no map */ {
+        if (id != gCurrentMinimapID && id < 0x10)  {
             if (id >= 0) {
                 if ((SublevelToLevel(gCurrentSublevel) == COURSE_CASTLE && gCurrentSublevel != SUBLEVEL_MAIN_CASTLE &&
                      gCurrentSublevel != SUBLEVEL_VS_MAIN && gCurrentSublevel != SUBLEVEL_MAIN_GARDEN) ||
@@ -885,11 +786,9 @@ s32 dMap_c::Behavior() {
     }
 
     UpdateMinimap((MinimapDesc *)&this->mBgMatrixA, this->mMapCenterX, this->mMapCenterY,
-                  this->mMapCenterX - 0x80, this->mMapCenterY - 0x60); /* the map's top-left: its centre less half the 256x192 screen */
+                  this->mMapCenterX - 0x80, this->mMapCenterY - 0x60);
     return 1;
 }
-
-/* What InitResources loads the map graphics with. */
 
 int GetMinimapTilesFile(void);
 extern "C" {
@@ -945,8 +844,7 @@ int dMap_c::InitResources() {
     for (i = 0; i < gNumMinimapTileObjs; i++) {
         if (*p != 0) {
             void *f3 = LoadFile(*p);
-            /* Each tile object fills one 32x32 text screen block,
-             * stacked downward from BG3's screen base. */
+
             DecompressLZ16(f3, (char *)G2S_GetBG3ScrPtr() - i * sizeof(u16[DMAP_SCREEN_BLOCK_SIDE][DMAP_SCREEN_BLOCK_SIDE]));
             Deallocate(f3);
         }
@@ -1050,18 +948,13 @@ void dMap_c::GetPosOnMinimap(Vector3 *pos, Vector3 *center, fx32 scale, short an
     Vec3_RotateYAndTranslate(out, &sMapScreenCenter, -angle, &offset);
 }
 
-/* Reconstructed source-style name: SM64DS proves dMap_c through RTTI,
- * allocation size, vtable identity, and the MAP registry profile;
- * later EAD lineage supplies classInit. Exact original spelling is not
- * preserved. Historical alias: Minimap_Spawn. It was once labelled
- * the dMap_c constructor, but it takes no `this`: it is the registry factory. */
 dMap_c *dMap_c_classInit() {
     return new dMap_c();
 }
 
 extern "C" BaseSpawnInfo<dMap_c> g_profile_MAP = {
-    dMap_c_classInit, 0x014f, /* behavior priority */
-    0x014f,                   /* render priority */
+    dMap_c_classInit, 0x014f,
+    0x014f,
 };
 
 OamAttr *OAM::MM_PLAYER_ICONS[17] = {

@@ -1,27 +1,3 @@
-//cpp
-/* Wing cap feather (FEATHER 345) -- ov002/daFeather_c.
- *
- * The collectible feather that gives the player wings: Behavior hands any
- * touching player to daPly_c::InitWingFeathers and destroys itself. Until
- * then it sways down on mDriftSpeed/mSwayAngle float physics shared with the
- * sibling water bubble (daObjAbuku_c), blinking through its last 45 ground
- * frames before it pops.
- *
- * What stays, and why:
- * - dBgCh_Actr_UpdateContinuous_Veneer: arm9's own tail veneer; no method.
- * - Vec3_Asr: its definition takes a plain triple and no header declares it,
- *   so it keeps a local extern "C".
- * - mSwayAngle is an s16 angle: the increment sign-extends it (ldrsh) and
- *   FX_SinIdx((u16)mSwayAngle >> 4) re-reads it zero-extended (ldrh), the
- *   SM64 angle idiom.
- * - dCamera_c::mAngleY (gCamera): the halfword InitResources and Behavior
- *   add 0x4000 to.
- * - gGameMode game-mode flag,
- *   gScratchMtx scratch matrix, gFeatherModelFile file handle: ROM labels.
- * - g_profile_FEATHER is the 0x1c actor descriptor between the typeinfo
- *   and the vtable.
- */
-
 #include "common.h"
 #include "GameMode.h"
 #include "SpawnInfo.h"
@@ -38,15 +14,14 @@
 #include "Particle__System.h"
 #include "ParticleIds.h"
 
-/* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_PLAYER 191
 
-#define FEATHER_FALL_ACCEL 0x199 /* mVertAccel is its negative */
+#define FEATHER_FALL_ACCEL 0x199
 #define FEATHER_LIFE_FRAMES 180
 #define FEATHER_SWAY_STEP 0x50
 #define FEATHER_GROUND_BRAKE 0x555
 #define FEATHER_DRIFT_STEP 0x332
-#define FEATHER_BLINK_FRAMES 0x2d /* it blinks on odd frames while mLifeTimer is below this */
+#define FEATHER_BLINK_FRAMES 0x2d
 #define FEATHER_POS_SHIFT 3
 #define FEATHER_SHADOW_ALPHA 0xf
 #define FEATHER_SHADOW_SHRINK 0x180
@@ -55,40 +30,20 @@ extern ModelFile gFeatherModelFile;
 extern unsigned char gGameMode;
 extern dCamera_c *gCamera;
 
-/* ==========================================================================
- *
- * The registry factory. It is the TOP of the cartridge's contiguous run, so
- * it is written FIRST here: mwccarm lays .text down in reverse source order.
- *
- * C LINKAGE IS LOAD-BEARING -- the ROM symbol is the bare name.
- * `return new daFeather_c()` MATCHES; the synthesized ctor stores
- * `_ZTV11daFeather_c + 2` because this TU defines the vtable. `new` calls
- * the inherited fBase_c::operator new (`_ZN7fBase_cnwEm`).
- *
- * Reconstructed source-style name: SM64DS proves this class through
- * allocation size, vtable identity, and the FEATHER registry profile; later
- * EAD lineage supplies classInit. Exact original spelling is not preserved.
- * Historical alias: daFeather_c_Spawn.
- * ======================================================================== */
-
 daFeather_c *daFeather_c_classInit(void) {
     return new daFeather_c();
 }
 
 extern "C" SpawnInfo<daFeather_c> g_profile_FEATHER = {
     daFeather_c_classInit,
-    0x0159,     /* behavior priority */
-    0x0159,     /* render priority */
-    0x00000002, /* actorFlags */
+    0x0159,
+    0x0159,
+    0x00000002,
     0x00060000,
     0x00200000,
     0x01000000,
     0x01000000,
 };
-
-/* ==========================================================================
- * Vtable slot 0.
- * ======================================================================== */
 
 int daFeather_c::InitResources() {
     BMD_File *bmd;
@@ -110,17 +65,12 @@ int daFeather_c::InitResources() {
     mAngle.z = -DEG(90);
     b = (gGameMode == GAME_MODE_VS);
     if (!b) {
-        /* dCamera_c::mAngleY, the same halfword Behavior re-reads every frame. */
         mAngle.y = gCamera->mAngleY + DEG(90);
     }
     mLifeTimer = FEATHER_LIFE_FRAMES;
     mSpeed.y = FX32_CONST(3);
     return 1;
 }
-
-/* ==========================================================================
- * Vtable slot 6.
- * ======================================================================== */
 
 static inline int IsPlayerActor(dActor_c *actor) {
     return actor->actorID == ACTOR_PLAYER;
@@ -189,10 +139,6 @@ int daFeather_c::Behavior() {
     return 1;
 }
 
-/* ==========================================================================
- * Vtable slot 9.
- * ======================================================================== */
-
 int daFeather_c::Render() {
     u8 b = mLifeTimer;
     if (b < FEATHER_BLINK_FRAMES && (b & 1) != 0)
@@ -201,21 +147,10 @@ int daFeather_c::Render() {
     return 1;
 }
 
-/* ==========================================================================
- * Vtable slot 3. Releases the one shared file the class holds; it never
- * touches `this`, which is why the legacy C form could declare itself
- * nullary and still reproduce.
- * ======================================================================== */
-
 int daFeather_c::CleanupResources() {
     gFeatherModelFile.Release();
     return 1;
 }
-
-/* ==========================================================================
- * Rebuilds mModel.mat4x3 from the position and angles, then drops the
- * shadow: a fixed-size one in game mode 1, a ground-raycast one otherwise.
- * ======================================================================== */
 
 void daFeather_c::UpdateModelAndShadow() {
     Vector3 pos;
@@ -265,13 +200,3 @@ void daFeather_c::UpdateModelAndShadow() {
         DropShadowRadHeight(mShadowModel, mShadowMtx, r4, r5 + FX32_CONST(40), FEATHER_SHADOW_ALPHA);
     }
 }
-
-/* ==========================================================================
- * ROM ordinals 1/0 -- _ZN11daFeather_cD0Ev/_ZN11daFeather_cD1Ev.
- *
- * NOT WRITTEN HERE ON PURPOSE. The destructor body is INLINE in
- * include/daFeather_c.h and declared ahead of the out-of-line virtuals:
- * out of line, mwcc emits D0 ahead of D1 and the cartridge has D1 first,
- * plus a homeless D2. D0's trailing deallocation is the inherited inline
- * operator delete, which is why nothing here names a heap.
- * ======================================================================== */

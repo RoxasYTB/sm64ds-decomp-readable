@@ -1,16 +1,3 @@
-//cpp
-/* ARM9 cache primitives (SDK os_cache.c), .text.
- * HAND-ASM PRIMITIVE: the CP15 cache operations require coprocessor writes.
- * Ordinary C helpers following this range have separate compiler inputs.
- *
- * The names are pret/pokediamond's OS_cache.c ones (declared in
- * nitro/os/cache.h), matched by coprocessor operation and loop stride: Store
- * is clean (c7,c10), Flush is clean and invalidate (c7,c14), Invalidate drops
- * the lines (c7,c6; c7,c5 for the instruction cache). This SDK's DC_FlushAll
- * and DC_FlushRange do not drain the write buffer inside the loop; pret's
- * later revision adds a c7,c10,4 before each line.
- */
-
 #include "nitro/os/cache.h"
 
 asm void DC_StoreAll(void)
@@ -30,9 +17,6 @@ seg:
     bx lr
 }
 
-/* Clean and invalidate the whole data cache by set and way (c7,c14,2). Same
- * traversal as DC_StoreAll: r1 walks the four ways in the top two bits, r0
- * walks the 32 lines of each set; the outer loop ends when r1 wraps to zero. */
 asm void DC_FlushAll(void)
 {
     mov r1, #0

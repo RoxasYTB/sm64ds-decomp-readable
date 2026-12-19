@@ -1,16 +1,3 @@
-// HAND-ASM PRIMITIVE: byte-faithful asm-block match (assembly-only runtime primitive).
-//
-// MIi_UncompressBackward -- NitroSDK crt0. Decompresses an LZ-packed image
-// in place, back to front: r0 is the end of the packed data, the two words below it give
-// the packed size (low 24 bits), the header length (top byte) and how far the output
-// grows past r0. A flag byte selects, bit by bit from the top, a literal byte or a
-// 12-bit-distance back-reference, and the output range is then cleaned from the data
-// cache and invalidated from the instruction cache. _start (src/_start.c) runs it on the
-// static image and FS_StartOverlay (src/engine/fs/FS_Overlay.c) on compressed overlays.
-//
-// The name and the instruction list are pret/pokediamond's crt0.c, where this is an
-// `asm` function too. r4-r7 are pushed by hand and the backward `ldmdb` header read has
-// no C spelling. Per asm policy.
 asm void MIi_UncompressBackward(void *bottom)
 {
     cmp     r0, #0

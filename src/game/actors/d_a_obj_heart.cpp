@@ -1,20 +1,3 @@
-//cpp
-/* Production translation unit for ov002/daObjHeart_c.
- * 8 function(s). The HEART healing pickup.
- *
- * NAME: _ZTS12daObjHeart_c is "12daObjHeart_c";
- * _ZTI12daObjHeart_c reads [__si_class_type_info, that string, _ZTI8dActor_c]. The tree
- * previously called the class HealingHeart (coined; vtable address only).
- *
- * The out-of-line destructor is the key function, so this TU emits _ZTV/_ZTI/
- * _ZTS. Under `#pragma defer_codegen off` it comes out D1, D0
- * then a D2 the cartridge has no home for (manifest: deadstrip);
- * the same pragma lays .text down in source order, so this file is ROM-ascending.
- *
- * UpdateModelMatrix is a coined name; the cartridge records no name for it.
- */
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum daObjHeart_c_AssetId { ASSET_OBJ_HEART_BMD = 0x0470, ASSET_OBJ_HEART_WAIT_BCA = 0x0471 };
 
 #pragma defer_codegen off
@@ -29,16 +12,14 @@ enum daObjHeart_c_AssetId { ASSET_OBJ_HEART_BMD = 0x0470, ASSET_OBJ_HEART_WAIT_B
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
-/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define OBJ_HEART_BEHAVIOR_HEAL_TIMER_FRAMES 90
 #define OBJ_HEART_BEHAVIOR_HEAL_TIMER_FRAMES_LIMIT 45
-#define OBJ_HEART_SPIN_NORMAL FX32_CONST(1) /* mAnimSpeed it settles at */
-#define OBJ_HEART_SPIN_FAST FX32_CONST(8) /* mAnimSpeed it speeds up to just after healing */
-#define OBJ_HEART_HEAL_BASE 0x100 /* Heal amount when the player is slow (a coin heals 0x100) */
-#define OBJ_HEART_FAST_SPEED 8 /* player's horizontal speed (whole units) from which the heal grows */
-#define OBJ_HEART_SPEED_PER_STEP 4 /* each this many extra units of speed add another 0x100 */
+#define OBJ_HEART_SPIN_NORMAL FX32_CONST(1)
+#define OBJ_HEART_SPIN_FAST FX32_CONST(8)
+#define OBJ_HEART_HEAL_BASE 0x100
+#define OBJ_HEART_FAST_SPEED 8
+#define OBJ_HEART_SPEED_PER_STEP 4
 
-/* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjHeart_c_ActorId {
     ACTOR_PLAYER = 191,
 };
@@ -46,7 +27,6 @@ enum daObjHeart_c_ActorId {
 extern ModelFile gObjHeartModelFile;
 extern AnimFile gObjHeartWaitAnimationFile;
 
-/* local extern: no shared header declares it. */
 extern "C" int ApproachAsymptoticMinStep(int *ptr, int target, int rate, int limit, int step);
 
 daObjHeart_c::~daObjHeart_c() {}
@@ -121,23 +101,20 @@ s32 daObjHeart_c::InitResources() {
     return 1;
 }
 
-/* Reconstructed source-style name; historical alias HealingHeart_Spawn. */
 daObjHeart_c *daObjHeart_c_classInit(void) {
     return new daObjHeart_c();
 }
 
 extern "C" SpawnInfo<daObjHeart_c> g_profile_HEART = {
     daObjHeart_c_classInit,
-    0x0129,     /* behavior priority */
-    0x00aa,     /* render priority */
-    0x00000003, /* actorFlags */
+    0x0129,
+    0x00aa,
+    0x00000003,
     0x00060000,
     0x00060000,
     0x01000000,
     0x01000000,
 };
 
-/* Retail initializer order: model 0x470, then animation 0x471. mwcc emits
- * __sinit_d_a_obj_heart.cpp from these two definitions. */
 ModelFile gObjHeartModelFile(ASSET_OBJ_HEART_BMD);
 AnimFile gObjHeartWaitAnimationFile(ASSET_OBJ_HEART_WAIT_BCA);

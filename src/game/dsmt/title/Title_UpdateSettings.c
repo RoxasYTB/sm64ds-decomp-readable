@@ -5,9 +5,6 @@ extern void Title_StartModelAnim(int anim, int startFrame, int fadeFrames);
 extern void Title_ResetPanels(void);
 extern void Settings_Open(void);
 
-/* TITLE_SETTINGS: on its first frame brings in the settings buttons and the
- * figure's animation 2 and marks item 9 chosen; on the next, opens the
- * settings panel. */
 void Title_UpdateSettings(void) {
     Ov007Work *work = gMenuWork;
     int ticks = work->states[STATES_STEP]->stateTicks;

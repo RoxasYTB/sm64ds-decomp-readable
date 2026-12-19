@@ -3,43 +3,18 @@
 
 #include "dBgActor_c.h"
 
-/* daObjIceBoard_c -- Cool Cool Mountain's shatterable ice sheet (profile
- * ICE_BOARD, actor 295, ov018).
- *
- * WHAT THE CARTRIDGE PROVES ABOUT THE NAME AND THE SHAPE:
- *   _ZTS  "15daObjIceBoard_c"
- *   _ZTI  __si_class_type_info; +8 -> _ZTI10dBgActor_c, so the DIRECT base is
- *                           dBgActor_c and nothing else.
- *   _ZTV  _ZTV15daObjIceBoard_c, the ADDRESS POINT itself: V-8 is a zero
- *                           offset-to-top and V-4 is &_ZTI.
- *                           32 slots; slot 31 is this class's own Kill.
- *   size  0x320             daObjIceBoard_c_classInit's own literal, which is
- *                           also dBgActor_c's own size: this class adds no
- *                           fields, and the destructor confirms it -- it
- *                           destroys only the inherited dBgW_KcMbg and dExtSimpleModel_c
- *                           before chaining to dActor_c.
- * The coined `IceSheet` spelling this class used to carry is gone; the ROM's
- * own type string is where the class name now comes from.
- *
- * Nine of the 32 slots point inside ov018 and are listed below; every other
- * slot still holds dBgActor_c's arm9 word, so nothing else is overridden.
- *
- * The destructor is declared LAST and INLINE on purpose. Class instantiation
- * via the factory's `new` emits the retail D1/D0 pair in cartridge order
- * without a separate leaf D2 body; out of line mwccarm emits D0 ahead of D1
- * and adds the D2 the ROM never carried. */
 struct daObjIceBoard_c : dBgActor_c {
-    virtual int InitResources();                   /* slot  0 */
-    virtual int CleanupResources();                /* slot  3 */
-    virtual int Behavior();                        /* slot  6 */
-    virtual int Render();                          /* slot  9 */
-    virtual void OnGroundPounded(dActor_c &other); /* slot 21 */
-    virtual void OnHitByMegaChar(daPly_c &player); /* slot 27 */
-    virtual void Kill();                           /* slot 31 */
+    virtual int InitResources();
+    virtual int CleanupResources();
+    virtual int Behavior();
+    virtual int Render();
+    virtual void OnGroundPounded(dActor_c &other);
+    virtual void OnHitByMegaChar(daPly_c &player);
+    virtual void Kill();
 
-    virtual ~daObjIceBoard_c() {} /* slots 16, 17 */
+    virtual ~daObjIceBoard_c() {}
 };
 
 typedef char daObjIceBoard_c_size_must_be_0x320[sizeof(daObjIceBoard_c) == 0x320 ? 1 : -1];
 
-#endif /* DAOBJICEBOARD_C_H */
+#endif

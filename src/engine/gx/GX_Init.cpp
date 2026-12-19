@@ -1,45 +1,17 @@
-//cpp
-/* GX -- display-engine bring-up and display control (the Nitro SDK's gx.c).
- * Owns arm9 .text: GX_Init, the H/VBlank interrupt
- * toggles, display off/on, the two graphics-mode setters and the
- * master-brightness helper. mwccarm emits .text in reverse source order, so
- * the file reads top-down from GX_Init to the brightness
- * helper.
- *
- * GX_DispOff parks the display mode (DISPCNT bits 16-17) in sDispMode
- * and clears it, which blanks engine A; GX_DispOn puts it back, or selects
- * "graphics" when no mode was parked. sIsDispOn is the display-on flag:
- * while it is clear, GX_SetGraphicsMode records the requested mode but
- * writes mode 0, so a mode change cannot light a display that is off.
- *
- * GXi_DmaId is the GX DMA channel (-1: none), shared by the whole GX
- * library. GX_InitGXState (src/GX_InitGXState.c, the file above) clears the VRAM
- * state block. The empty function just below this run is
- * FX_Init (src/FX_Init.c), which the boot sequence calls just before
- * GX_Init; it belongs to the fixed-point library's fx.c, not to this file.
- *
- * sIsDispOn and sDispMode are this file's. GXi_DmaId is shared with the
- * rest of the GX library and stays declared here. Every function has C
- * linkage and pret's GX.c name, and nitro/gx/gx.h declares them all.
- */
-
 #include "types.h"
 #include "nitro/hw/registers.h"
 #include "nitro/gx/gx.h"
 #include "private/gxdma.h"
 
-#define GX_MAIN_REGS_SIZE 0x60 /* bytes cleared from REG_BG0CNT_ADDR (BG0CNT up to before WIN0H) */
-#define GX_SUB_REGS_SIZE  0x70 /* bytes cleared from REG_DB_DISPCNT_ADDR, the whole sub-engine block */
-#define BG_AFFINE_IDENTITY 0x100 /* 8.8 fixed point 1.0 */
+#define GX_MAIN_REGS_SIZE 0x60
+#define GX_SUB_REGS_SIZE  0x70
+#define BG_AFFINE_IDENTITY 0x100
 
-/* The 2D registers GX_Init clears: engine A 0x60 bytes from BG0CNT, up to
-   (not including) DISP_MMEM_FIFO at 0x04000068; engine B 0x70 bytes from
-   its DISPCNT, through (including) its MASTER_BRIGHT at 0x0400106c. */
 #define REG_BG0CNT_ADDR   ((void *)&REG_BG0CNT)
 #define REG_DB_DISPCNT_ADDR ((void *)&REG_DISPCNT_SUB)
 
 #define POWCNT_DISPLAY_SWAP 0x8000
-#define POWCNT_ALL_ENGINES  0x020e  /* 2D A, 3D render, 3D geometry, 2D B */
+#define POWCNT_ALL_ENGINES  0x020e
 
 #define DISPSTAT_VBLANK_IRQ 0x0008
 #define DISPSTAT_HBLANK_IRQ 0x0010
@@ -57,17 +29,13 @@
 #define MASTER_BRIGHT_DOWN  0x8000
 
 extern "C" {
+extern int GXi_DmaId;
 
-extern int GXi_DmaId; // GX DMA channel, -1 if none. Shared with the other GX TUs.
-
-u16 sIsDispOn = 1;    // display on (TRUE until GX_DispOff)
-extern u16 sDispMode; // parked display mode; 2-byte BSS tail cannot be claimed
+u16 sIsDispOn = 1;
+extern u16 sDispMode;
 
 void GX_InitGXState(void);
 
-// Power the display engines, reset the VRAM state, and clear both
-// engines' 2D registers. The ROM spills each zero of the CPU path to its own
-// stack slot and reloads it for the call; the volatile locals reproduce that.
 void GX_Init(void) {
     REG_POWCNT1 |= POWCNT_DISPLAY_SWAP;
     REG_POWCNT1 = (u16)((REG_POWCNT1 & ~POWCNT_ALL_ENGINES) | POWCNT_ALL_ENGINES);
@@ -90,7 +58,6 @@ void GX_Init(void) {
         MI_CpuFill32(REG_DB_DISPCNT_ADDR, subZero, GX_SUB_REGS_SIZE);
     }
 
-    // Identity scale for the affine BGs of both engines.
     REG_BG2PA = BG_AFFINE_IDENTITY;
     REG_BG2PD = BG_AFFINE_IDENTITY;
     REG_BG3PA = BG_AFFINE_IDENTITY;
@@ -101,7 +68,6 @@ void GX_Init(void) {
     REG_DB_BG3PD = BG_AFFINE_IDENTITY;
 }
 
-// Returns the previous H-blank IRQ enable bit.
 int GX_HBlankIntr(int enable) {
     int old = REG_DISPSTAT & DISPSTAT_HBLANK_IRQ;
     if (enable)
@@ -111,7 +77,6 @@ int GX_HBlankIntr(int enable) {
     return old;
 }
 
-// Returns the previous V-blank IRQ enable bit.
 int GX_VBlankIntr(int enable) {
     int old = REG_DISPSTAT & DISPSTAT_VBLANK_IRQ;
     if (enable)
@@ -152,8 +117,6 @@ void GXS_SetGraphicsMode(int bgMode) {
     REG_DISPCNT_SUB = (REG_DISPCNT_SUB & ~DISPCNT_BGMODE_MASK) | bgMode;
 }
 
-// reg is either engine's MASTER_BRIGHT. Positive
-// levels fade up toward white, negative ones down toward black.
 void GXx_SetMasterBrightness_(volatile u16 *reg, int brightness) {
     if (brightness == 0)
         *reg = 0;
@@ -162,5 +125,4 @@ void GXx_SetMasterBrightness_(volatile u16 *reg, int brightness) {
     else
         *reg = (u16)(MASTER_BRIGHT_DOWN | -brightness);
 }
-
-} // extern "C"
+}

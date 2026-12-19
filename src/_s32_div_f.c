@@ -1,19 +1,3 @@
-// HAND-ASM PRIMITIVE: byte-faithful asm-block match (assembly-only primitive). Per asm policy.
-//
-// _s32_div_f (ITCM), also known as __aeabi_idiv -- the signed 32-bit
-// integer divide the compiler calls for `/` and `%` on ints. Toolchain runtime, shipped
-// as assembly; there is no C for it anywhere in the game's sources.
-//
-// It folds both signs into ip up front (bit 31 = quotient sign, bit 0 = remainder sign),
-// takes absolute values, then runs the same unsigned kernel as _u32_div_f next door --
-// three `lsr` compares to find the leading-zero gap, a computed `add pc, pc, r2, lsl #2`
-// into an unrolled shift-subtract block, and the remainder left in r1 -- before negating
-// the two results back. Two return values in r0 and r1 is outside the C ABI, which is
-// part of why this is a runtime primitive and not a compiled function.
-//
-// Self-contained: no pool words and no branches outside its own 0x20c bytes. _ll_sdiv
-// two functions up tail-calls into it for the 32-bit-operands fast path.
-
 asm int _s32_div_f(int num, int den)
 {
     eor r12, r0, r1

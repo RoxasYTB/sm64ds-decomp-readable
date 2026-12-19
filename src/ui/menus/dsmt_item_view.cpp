@@ -1,56 +1,3 @@
-//cpp
-/* dsmt_item_view -- ov007 unit: 13 functions, .text only.
- *
- * The title menu's items. ov007 is the title and file-select menu program
- * that dScDSMT_c hosts; outside dScDSMT_c it has no ROM RTTI or vtable, so no
- * class name is claimed and the file is named after its module.
- *
- * What the code does. Each menu item is an Ov007ItemView: the 0x2c-byte item
- * record Item_Create allocates and the sprite that places it.
- * ItemView_Create builds a view for an item id from the item tables
- * (layout row, hit box, texture cell) and ItemView_Destroy frees one.
- * ItemView_Update runs a view's frame: it ticks the item's state and
- * runs the state-0 handler (ItemView_UpdateIdle: the B button selects
- * items 8, 0x14 and 0x17) or the state-2 handler (ItemView_UpdateChosen: the
- * pop / nudge / squash animation that then requests the next menu states).
- * ItemView_TryChoose selects an item once it is selectable, and
- * ItemView_HandleTouch does the same for a stylus press or hold.
- * ItemView_ResetSprite resets a view's sprite to its home point and
- * ItemView_Draw re-places a sprite that moved.
- * NumberSprite_Create builds the three number sprites (Ov007Work's
- * numberSprites) and ItemView_DrawNumber draws a number with them on top
- * of a view's sprite. Choice_Open and Choice_GetResult set and
- * read the item-0x16/0x17 choice word, gChoiceState.
- *
- * Edges. The .rodata tables the functions read interleave:
- * NumberSprite_Create reads gNumberSpriteTexS, gNumberSpriteTexT, gNumberSpriteSizes,
- * gNumberSpriteSizesHeight, gNumberSpritePositions and gNumberSpritePositionsY, ItemView_Create reads gItemTexSFiles,
- * gItemTexTFiles, gItemTexTModes and gItemTexSModes, and ItemView_DrawNumber reads gDigitWidths.
- * A TU's .rodata is contiguous, so those three functions are one TU. The
- * bss word gChoiceState is referenced by Choice_Open,
- * Choice_GetResult and ItemView_UpdateChosen and nothing else, so they are
- * one TU too. The two runs overlap and .text is contiguous per TU, so
- * ItemView_DrawNumber up to ItemView_PickItemState is one unit. The previous
- * function, FileCache_Init, ends dsmt_file_cache (bss gFileCacheLoadHook up
- * to gChoiceState). The
- * unit may run on past ItemView_UpdateChosen (ItemView_Update calls
- * ItemView_PickItemState and ItemView_UpdateLook), but calls are not evidence,
- * so those stay one-function sources until a private data reference ties
- * them in.
- *
- * Code generation. The whole unit is compiled with opt_loop_invariants
- * off: ItemView_DrawNumber's digit loop keeps &digit->screenX inside the
- * loop only under it (four bytes short without), and the other twelve
- * functions compile the same either way. Each place where a shape is
- * load-bearing says so.
- *
- * Emission order: mwccarm 2004/b56 emits one .text section per function in
- * the reverse of source order, so the highest-address function is written
- * first here and the functions come out in ROM order.
- *
- * The ItemView_ names are coined from the
- * bodies, after the in-tree Ov007ItemView.
- */
 #include "types.h"
 #include "nitro/fx/fx.h"
 #include "Ov007MenuState.h"
@@ -67,35 +14,28 @@
 #include "nitro/gx/g3imm.h"
 #include "nitro/pad/pad.h"
 
-/* ItemView_UpdateChosen: the press animation lasts 24 frames for the picker's face buttons
- * and 8 frames for the others. */
 #define ITEMVIEW_POP_FRAMES   0x18
 #define ITEMVIEW_PRESS_FRAMES 8
-/* The press curves are piecewise-linear in Q12 (keyframes at 0, 1, 3 of the 0..4 range). */
-#define ITEMVIEW_POP_FIRST_PART   (FX32_CONST(1.0) / 3) /* progress below which the pop shrinks the sprite */
-#define ITEMVIEW_POP_SHRINK       0x4b0 /* how far the first part shrinks it */
-#define ITEMVIEW_POP_GROW         0x640 /* how far the second part grows it */
-#define ITEMVIEW_PRESS_SQUASH     0x514 /* how far a plain button's press squashes it */
-#define ITEMVIEW_PRESS_SLOPE_A    0x2ec /* slope of the second segment of the squash curve */
-#define ITEMVIEW_PRESS_SLOPE_B    0xa28 /* slope (and end value) of the third */
-#define ITEMVIEW_SLIDE_PIXELS     8     /* the sound option arrows nudge this far, px */
+#define ITEMVIEW_POP_FIRST_PART   (FX32_CONST(1.0) / 3)
+#define ITEMVIEW_POP_SHRINK       0x4b0
+#define ITEMVIEW_POP_GROW         0x640
+#define ITEMVIEW_PRESS_SQUASH     0x514
+#define ITEMVIEW_PRESS_SLOPE_A    0x2ec
+#define ITEMVIEW_PRESS_SLOPE_B    0xa28
+#define ITEMVIEW_SLIDE_PIXELS     8
 
-/* menu textures (Ov007Work::textures) the item views draw from */
-#define ITEM_TEXTURE_PICKER       1 /* the picker's face buttons */
-#define ITEM_TEXTURE_FILE_SELECT  2 /* file select panels, yes/no, number sprites */
-#define ITEM_TEXTURE_TITLE        6 /* title buttons and the settings button */
-#define ITEM_TEXTURE_OK_LOCALIZED 7 /* the settings ok button's German and Italian labels */
-#define ITEM_TEXTURE_SETTINGS     8 /* the settings panel's buttons */
+#define ITEM_TEXTURE_PICKER       1
+#define ITEM_TEXTURE_FILE_SELECT  2
+#define ITEM_TEXTURE_TITLE        6
+#define ITEM_TEXTURE_OK_LOCALIZED 7
+#define ITEM_TEXTURE_SETTINGS     8
 
-/* Ov007ItemRow::flags. */
 #define ITEMROW_NEVER_SELECTABLE  1
-#define ITEMROW_SELECTABLE_EARLY  2 /* selectable before the fade-in ends */
+#define ITEMROW_SELECTABLE_EARLY  2
 
-/* ItemView_Update leaves items of this layout kind alone; items with this stateWork are locked. */
 #define ITEM_VIEW_KIND_NONE          0xa
 #define ITEMVIEW_STATE_WORK_LOCKED   0xff
 
-/* ItemView_HandleTouch's fallback touch rectangles, px. */
 #define ITEMVIEW_BACKLIGHT_X_MIN 8
 #define ITEMVIEW_BACKLIGHT_X_MAX 0x66
 #define ITEMVIEW_BACKLIGHT_Y_MIN 0x50
@@ -104,34 +44,26 @@
 #define ITEMVIEW_SOUND_X_MAX     0x48
 #define ITEMVIEW_SOUND_Y_MIN     0x20
 #define ITEMVIEW_SOUND_Y_MAX     0x30
-#define ITEMVIEW_HOLD_CHOOSE_FRAMES 0x3a /* frames a touch is held on a picker button to choose it */
-#define ITEMVIEW_PICKER_DISPLAY_SHOW 5   /* the picker scene's display state in which the buttons answer */
+#define ITEMVIEW_HOLD_CHOOSE_FRAMES 0x3a
+#define ITEMVIEW_PICKER_DISPLAY_SHOW 5
 
-/* Ov007ItemView sprite settings. */
 #define ITEMVIEW_POLYGON_ID           0x1b
 #define ITEMVIEW_POLYGON_ID_FILE_MENU 0x1c
-#define ITEMVIEW_ALT_LANG_WIDTH       72 /* sprite width of the two main buttons that follow the first, in menu language 5 */
-#define ITEMVIEW_ALT_LANG_DEPTH_SHIFT 0xc /* depth nudge of the first main button in menu language 5 */
+#define ITEMVIEW_ALT_LANG_WIDTH       72
+#define ITEMVIEW_ALT_LANG_DEPTH_SHIFT 0xc
 #define ITEMVIEW_NUMBER_DEPTH         0x14
 #define ITEMVIEW_NUM_DIGITS           3
 #define ITEMVIEW_DIGIT_BASE           10
 #define ITEMVIEW_ALPHA_FULL           FX32_CONST(31)
 
-/* The 0xc-byte item rows at gItemRows, one per item id.
- * symbols.txt also names the columns (gItemRowsFlags flags,
- * gItemRowsSpriteMode sprite mode, gItemRowsDepthIndex depth index).
- * The flags: bit 0 never selectable, bit 1 selectable before the fade-in
- * ends. */
 typedef struct Ov007ItemRow {
-    s32 hitBoxIndex; /* into gItemHitBoxes; doubled, into the size pairs */
+    s32 hitBoxIndex;
     u32 flags;
     u8 spriteMode;
     u8 depthIndex;
     char pad_0a[2];
 } Ov007ItemRow;
 
-/* Which of items 0x16 / 0x17 was picked: 1 while the choice is open,
- * 2 for 0x16, 3 for 0x17. */
 int gChoiceState;
 
 extern const Ov007ItemRow gItemRows[];
@@ -141,8 +73,7 @@ extern const Ov007HitBox gItemHitBoxes[];
 extern const Ov007HitBox gItemHitBoxesEs[];
 extern const Ov007HitBox gItem8HitBoxDe;
 extern const Ov007HitBox gItem8HitBoxIt;
-/* { width, height } per hit box; symbols.txt also names the height
- * column gItemSpriteSizesHeight. */
+
 extern const u8 gItemSpriteSizes[][2];
 extern const s32 gItemDepths[];
 extern const u16 gItemTexSFiles[];
@@ -151,14 +82,11 @@ extern const u16 gItemTexSModes[];
 extern const u16 gItemTexTModes[];
 extern const u16 gItemTexSPanel[];
 extern const u16 gItemTexTPanel[];
-/* the number sprites' screen { x, y } and { width, height }, one row per
- * sprite. symbols.txt also names the second columns gNumberSpritePositionsY
- * and gNumberSpriteSizesHeight. */
+
 extern const s16 gNumberSpritePositions[][2];
 extern const u8 gNumberSpriteSizes[][2];
 extern const u8 gNumberSpriteTexS[];
 extern const u8 gNumberSpriteTexT[];
-/* each digit's width in pixels */
 extern const unsigned char gDigitWidths[];
 
 extern "C" void Item_UpdateState(Ov007Item *item);
@@ -186,10 +114,6 @@ extern "C" struct Ov007Tween *Tween_Create(s32 *out);
 
 void ItemView_TryChoose(Ov007ItemView *view);
 
-/* The item's state-2 step: on the state's first tick, sends the follow-up
- * state requests for this item, then over `thresh` ticks pops (ids 3/4),
- * nudges sideways (ids 10/11) or squashes its sprite; when the ticks run out
- * it resets the scale and requests the item's next state. */
 void ItemView_UpdateChosen(Ov007ItemView *view) {
     Ov007Item *item;
     u16 id;
@@ -269,7 +193,7 @@ void ItemView_UpdateChosen(Ov007ItemView *view) {
             if (q < ITEMVIEW_POP_FIRST_PART) {
                 int c;
                 int w;
-                w = q * 3; /* the first third of the progress, stretched to 0..1 (then x4 below) */
+                w = q * 3;
                 w <<= 2;
                 if (w <= FX32_CONST(1.0)) {
                     c = FX_MUL(w, FX32_CONST(1.0));
@@ -282,7 +206,7 @@ void ItemView_UpdateChosen(Ov007ItemView *view) {
             } else {
                 int c;
                 int w;
-                w = ((q * 3 - FX32_CONST(1.0)) / 2) * 4; /* the last two thirds, stretched to 0..4 */
+                w = ((q * 3 - FX32_CONST(1.0)) / 2) * 4;
                 if (w <= FX32_CONST(1.0)) {
                     c = FX_MUL(w, FX32_CONST(0.5));
                 } else if (w <= FX32_CONST(3.0)) {
@@ -424,8 +348,6 @@ void ItemView_UpdateChosen(Ov007ItemView *view) {
     view->item->posX = posX;
 }
 
-/* The item's state-0 step: items 8, 0x14 and 0x17 are selected with the
- * B button (pressed this frame, not held) through ItemView_TryChoose. */
 void ItemView_UpdateIdle(Ov007ItemView *view) {
     u16 id = view->item->id;
     Ov007Pad *pad;
@@ -499,25 +421,25 @@ extern "C" Ov007ItemView *ItemView_Create(int id) {
         }
         switch (id) {
         case BUTTON_SETTINGS:
-            sprite->texS = 0x60; /* texel x of the settings label */
+            sprite->texS = 0x60;
             break;
         case BUTTON_SETTINGS_OK:
-            sprite->texS = 0xc0; /* texel origin of the ok label */
-            sprite->texT = 0x20; /* texel y of the ok label */
+            sprite->texS = 0xc0;
+            sprite->texT = 0x20;
             t = gMenuWork->settings->language;
             switch (t) {
             case MENU_LANGUAGE_GERMAN:
                 sprite->frames[0] = gMenuWork->textures[ITEM_TEXTURE_OK_LOCALIZED];
                 sprite->texS = 0;
                 sprite->texT = 0;
-                sprite->width = 80; /* width of the ok label for German */
+                sprite->width = 80;
                 view->item->hitBox = (Ov007HitBox *)&gItem8HitBoxDe;
                 break;
             case MENU_LANGUAGE_SPANISH:
                 sprite->frames[0] = gMenuWork->textures[ITEM_TEXTURE_OK_LOCALIZED];
-                sprite->texS = 0x50; /* texel x of the ok label for menu language 4 */
+                sprite->texS = 0x50;
                 sprite->texT = 0;
-                sprite->width = 96; /* width of that label */
+                sprite->width = 96;
                 view->item->hitBox = (Ov007HitBox *)&gItem8HitBoxIt;
                 break;
             }
@@ -525,15 +447,15 @@ extern "C" Ov007ItemView *ItemView_Create(int id) {
         case BUTTON_SOUND_MODE:
             break;
         case BUTTON_SOUND_PREVIOUS:
-            sprite->texS = 0x90; /* texel origin of the previous arrow */
-            sprite->texT = 0x20; /* (the next arrow is 0x10 rows lower) */
+            sprite->texS = 0x90;
+            sprite->texT = 0x20;
             break;
         case BUTTON_SOUND_NEXT:
-            sprite->texS = 0x90; /* texel origin of the next arrow */
-            sprite->texT = 0x30; /* texel y of the next arrow */
+            sprite->texS = 0x90;
+            sprite->texT = 0x30;
             break;
         default:
-            sprite->texT = 0x20; /* texel y of the backlight labels */
+            sprite->texT = 0x20;
             break;
         }
     } else if (id >= BUTTON_FILE_A && id <= BUTTON_FILE_MENU) {
@@ -542,14 +464,12 @@ extern "C" Ov007ItemView *ItemView_Create(int id) {
         sprite->texT = gItemTexTPanel[id - BUTTON_FILE_A];
     } else if (id >= BUTTON_YES && id <= BUTTON_NO) {
         sprite->frames[0] = gMenuWork->textures[ITEM_TEXTURE_FILE_SELECT];
-        sprite->texS = (id - BUTTON_YES) * 0x48; /* yes and no labels sit 72 texels apart */
+        sprite->texS = (id - BUTTON_YES) * 0x48;
         sprite->texT = 0x80;
     }
     return view;
 }
 
-/* Frees a view built by ItemView_Create: its slide tween, its item,
- * its sprite, then the view itself. */
 extern "C" void ItemView_Destroy(Ov007ItemView *view) {
     Tween_Free(view->slideTween);
     Item_Destroy(view->item);
@@ -557,9 +477,6 @@ extern "C" void ItemView_Destroy(Ov007ItemView *view) {
     MenuMem_Free(view);
 }
 
-/* Resets the view's sprite to unit scale, full alpha and white, sizes it
- * for `camera` (Sprite_SizeForCamera), puts it at the item's home point
- * and places it in the world (Sprite_PlaceInWorld). */
 extern "C" void ItemView_ResetSprite(Ov007ItemView *view, Ov007Camera *camera) {
     Ov007Sprite *o = view->sprite;
     o->scaleY = FX32_CONST(1.0);
@@ -572,10 +489,6 @@ extern "C" void ItemView_ResetSprite(Ov007ItemView *view, Ov007Camera *camera) {
     Sprite_PlaceInWorld(o, camera);
 }
 
-/* The ROM contains this block twice, verbatim, once per path of
- * ItemView_HandleTouch, and once more as ItemView_TryChoose. `inline` is
- * required, not stylistic: plain `static` is not inlined at -O4 and emits a
- * separate symbol, which breaks the size. */
 static inline int elem_selectable(Ov007ItemView *elem) {
     Ov007Item *obj = elem->item;
     int sel = 0;
@@ -595,8 +508,7 @@ static inline int elem_selectable(Ov007ItemView *elem) {
             int sub = 0;
             if (MessageWindow_IsOpen()) {
                 u16 id2 = elem->item->id;
-                /* NOT a plain `if (id2 == 0x16 || id2 == 0x17) sub = 1;`. That
-                 * compiles four bytes short. */
+
                 int x = ok;
                 if (id2 != BUTTON_YES && id2 != BUTTON_NO)
                     x = sub;
@@ -612,7 +524,6 @@ static inline int elem_selectable(Ov007ItemView *elem) {
     return sel;
 }
 
-/* True on the frame the stylus comes down after at least one frame up. */
 static inline int IsFreshTap(Ov007Touch *tp) {
     int armed = 0;
     int fresh = 0;
@@ -627,46 +538,7 @@ static inline int IsFreshTap(Ov007Touch *tp) {
     return armed;
 }
 
-/* Title/menu per-element stylus hit test.
- *
- * Menu_UpdateScreens calls this once per element per frame, for all 24
- * elements: ItemView_HandleTouch(work->itemViews[i], work->touch). self is
- * the element (an Ov007ItemView), touch is the Ov007Touch record that
- * Touch_Update maintains. A hit acts by calling
- * ItemView_Choose, which parks the chosen item's id in chosenItemId.
- *
- * Two paths; the hold path runs only on frames the press gate stays shut:
- *
- *   1. PRESS. Gated on down-now && !down-last-frame, i.e. the frame the
- *      stylus first touches, plus releasedFrames >= 1. Tests the stylus
- *      point against the item's hitBox, offset by the sprite's 20.12 screen
- *      position >> 12. A hit selects immediately. If that misses, three
- *      element types get a second chance against a hardcoded screen rect:
- *      x 8..0x66, y 0x50..0x60 for type 0xc (when backlightOn is clear) or
- *      type 0xd (when it is set), and x 8..0x48, y 0x20..0x30 for type 9.
- *
- *   2. HOLD. Only while states[0] is in state 3, and only for element types
- *      3 and 6. Requires the stylus merely to be down, not freshly pressed,
- *      and counts frames in the item state's stateWork; past 0x3a it
- *      selects. Any frame the element is not held resets that counter to 0.
- *
- * Two things about the box shape below are load-bearing, not style. Each
- * axis is shifted once into its position local rather than at each of the
- * four edges, and the object and rect pointers are re-dereferenced in every
- * edge expression rather than bound to locals. Neither alone is enough.
- * Measured at 2004/b56 over all four combinations: bound pointers with
- * per-edge shifts scores 37 divergences, re-dereferencing with per-edge
- * shifts also 37, bound pointers with pre-shifted positions 51, and only the
- * two together 0. Binding each pointer on its own: binding the rect costs 49
- * divergences, binding the object costs 14, and binding the transform is
- * FREE at 0; the transform is written out longhand only to keep the four
- * edges reading alike.
- */
 void Ov007ItemView::ItemView_HandleTouch(void *touch) {
-    /* Kept (#821 r103): the body holds `this` in two registers. Every
-     * one-pointer spelling compiles short of 0x4ac with 151 words recoloured:
-     * plain `this` or members, `elem = this`, a typed self, any declaration
-     * order (0x4a0), an inline GetItem() getter for the read below (0x4a8). */
     void *self = this;
     Ov007ItemView *elem = (Ov007ItemView *)self;
     Ov007Touch *tp = (Ov007Touch *)touch;
@@ -707,8 +579,6 @@ void Ov007ItemView::ItemView_HandleTouch(void *touch) {
             }
         }
     } else if (gMenuWork->states[STATES_SCREEN]->currentState == SCREEN_PICKER_DRAW) {
-        /* Through self, not elem: reading it through elem lets the compiler
-         * keep the item in a register for elem_selectable and drops 12 bytes. */
         u16 t0 = ((Ov007ItemView *)self)->item->id;
         if (t0 == BUTTON_PICKER_SHOW || t0 == BUTTON_PICKER_EXIT) {
             if (elem_selectable(elem) && InputLock_IsSet(0) == 0 && tp->cur.touch != 0 &&
@@ -725,9 +595,7 @@ void Ov007ItemView::ItemView_HandleTouch(void *touch) {
                     Ov007MenuState *state = elem->item->state;
                     held = 1;
                     state->stateWork += 1;
-                    /* Re-dereferences the element rather than reusing `state`
-                     * just above it: reusing the bound local compiles eight bytes
-                     * short. */
+
                     if (elem->item->state->stateWork > ITEMVIEW_HOLD_CHOOSE_FRAMES)
                         ItemView_Choose((Ov007ItemView *)self);
                 }
@@ -747,8 +615,6 @@ void Ov007ItemView::ItemView_HandleTouch(void *touch) {
     InputLock_Clear(0);
 }
 
-/* Selects the view's item (ItemView_Choose) if it is selectable: the
- * same test as elem_selectable, written out. */
 void ItemView_TryChoose(Ov007ItemView *view) {
     Ov007Item *p = view->item;
     int call_it = 0;
@@ -786,10 +652,6 @@ void ItemView_TryChoose(Ov007ItemView *view) {
     ItemView_Choose(view);
 }
 
-/* Runs one item view's frame unless its layout kind is 0xa or its state
- * work is 0xff: requests ItemView_PickItemState's state, ticks the item, runs
- * the state-0 or state-2 handler, then ItemView_UpdateLook while the item
- * is visible. */
 void ItemView_Update(Ov007ItemView *view) {
     Ov007Item *o = view->item;
     Ov007ItemLayout *p24 = o->layout;
@@ -823,10 +685,6 @@ void ItemView_Update(Ov007ItemView *view) {
     ItemView_UpdateLook(view);
 }
 
-/* Keeps the view's sprite on its item: when the item's position moved
- * since the last frame the sprite is re-placed for `camera`
- * (Sprite_PlaceInWorld); while the item is visible the sprite is drawn
- * (Sprite_Draw). */
 void ItemView_Draw(Ov007ItemView *view, Ov007Camera *camera) {
     int changed;
     if (view->item->visible == 0) {
@@ -844,17 +702,12 @@ void ItemView_Draw(Ov007ItemView *view, Ov007Camera *camera) {
     Sprite_Draw(view->sprite);
 }
 
-/* The choice word gChoiceState, or 0 while MessageWindow_IsOpen
- * returns nonzero. */
 extern "C" int Choice_GetResult(void) {
     if (MessageWindow_IsOpen())
         return 0;
     return gChoiceState;
 }
 
-/* Opens the 0x16 / 0x17 choice: sets the choice word to 1, requests state 3
- * on both items' views, then opens the message window for `kind` (9 or 0xc
- * at the callers) with MessageWindow_Open. */
 extern "C" void Choice_Open(int kind) {
     gChoiceState = CHOICE_OPEN;
     gMenuWork->itemViews[BUTTON_YES]->item->state->requestedState = ITEM_SLIDE_IN;
@@ -862,9 +715,6 @@ extern "C" void Choice_Open(int kind) {
     MessageWindow_Open(kind);
 }
 
-/* Builds number sprite `index` (Ov007Work's numberSprites): a frame of
- * texture 2 at the row's screen position, texel cell and size, parented to
- * item view 14's sprite for camera 1. */
 Ov007Sprite *NumberSprite_Create(int index) {
     Ov007Sprite *parent = gMenuWork->itemViews[BUTTON_FILE_A]->sprite;
     Ov007Sprite *obj;
@@ -885,11 +735,6 @@ Ov007Sprite *NumberSprite_Create(int index) {
     return obj;
 }
 
-/* Draws `number` (three digits, Math_SplitDigits) on top of the view's
- * sprite: numberSprites[2] is stepped across the digits, each placed by its
- * width from gDigitWidths and given the digit's texel cell, and
- * numberSprites[0] is drawn at the start of the run; a negative number draws
- * numberSprites[1] instead. Bracketed by a matrix push and pop. */
 void ItemView_DrawNumber(Ov007ItemView *view, int number) {
     Ov007Sprite *lead;
     Ov007Sprite *digit;
@@ -916,8 +761,7 @@ void ItemView_DrawNumber(Ov007ItemView *view, int number) {
             if (digits[i] >= 0)
                 width += gDigitWidths[digits[i]];
         }
-        /* through a local: indexing gDigitWidths directly in the
-         * second loop re-lays it */
+
         widths = (unsigned char *)gDigitWidths;
         x = x + ((-width / 2) << 12);
         digit->screenX = x + FX32_CONST(10);

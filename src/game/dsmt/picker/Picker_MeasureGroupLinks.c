@@ -4,11 +4,6 @@
 extern void PointList_SetRestFromPoints(Ov007PointList *list, VecFx32 *rest);
 extern void PointList_RemeasureLinks(Ov007PointList *list);
 
-/* Re-measures group idx's own links and, with more than one group, its head
- * and tail links. With flag set it measures from the rest copies
- * (groupPointCopies): the head link from the group's first point to the
- * point headLinkGroups/headLinkPoints names, the tail link from its last
- * point. Without it, every link is measured between its followers. */
 void Picker_MeasureGroupLinks(Ov007Picker *self, int groupIndex, int flag) {
     Ov007Link *link;
     if (flag) {

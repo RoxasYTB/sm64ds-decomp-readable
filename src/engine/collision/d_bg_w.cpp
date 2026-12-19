@@ -1,10 +1,3 @@
-//cpp
-/* The CLPS water/toxic tests still use free-function interfaces. The
- * enabled-collider table is shared with the query scans. */
-/* dBgW: root of the KCL collider family. RTTI _ZTS4dBgW and _ZTI4dBgW,
- * vtable _ZTV4dBgW, 13 slots. This TU also defines
- * dScStage_c::ResetMeshColliders and dBgCh::ShouldPassThroughImpl.
- */
 #include "dBgW.h"
 #include "dBgW_Kc.h"
 #include "dBgCh.h"
@@ -14,24 +7,14 @@
 #include "decl_common.h"
 
 extern "C" {
-/* local extern: no header declares the CLPS water test (CLPS.h only
-   documents it); d_bg_ch_sph_crr_query.cpp defines it with this
-   signature. */
-
-/* The default CLPS entry (gDefaultClps, 8 bytes) precedes the enabled
-   colliders, one slot per dBgW instance (dBgW.h). The linker defines
-   gActiveMeshColliders, inside this object's .bss run. */
 u8 gDefaultClps[0x68];
 }
 extern int SurfaceInfo_TestFlag0x20(int *clpsWords);
 
-/* Stores dBgW_Kc::depthDirMinDot (+0x44), the sphere query's face-dot threshold. */
 void dBgW_Kc::SetDepthDirMinDot(fx32 value) {
     depthDirMinDot = value;
 }
 
-
-/* Stores dBgW_Kc::edgeToleranceShift (+0x48), clamped at 0. */
 void dBgW_Kc::SetEdgeToleranceShift(int value) {
     if (value < 0)
         value = 0;
@@ -56,8 +39,6 @@ void dBgW::Reset() {
 
 void dBgW::Virtual08() {}
 
-
-/* Binds the collider to its owning actor, or clears the binding. */
 void dBgW::SetActor(dActor_c *actor) {
     if (actor == 0) {
         owner = 0;
@@ -70,13 +51,6 @@ void dBgW::SetActor(dActor_c *actor) {
 
 bool dBgCh::ShouldPassThroughImpl(void *unused, const CLPS &surfaceProperties, const dBgCh &query,
                                   bool checkType14) {
-    /* Each special surface asks whether the query detects its kind, through
-       dBgCh::mDetectFlags: a water surface (CLPS 0x20) needs the water bit
-       (2), a toxic surface (CLPS_IsToxic) needs the toxic bit (8). Surface types 0x11
-       and 0x14 run the other way: the query passes through them when it is
-       ignoring them. A surface no rule covers stops only queries that detect
-       ordinary ground (bit 1). Camera mode skips camera-pass-through
-       surfaces and enables camera-only surfaces. */
     int *clpsWords = (int *)&surfaceProperties;
     bool ruleApplies = false;
 
@@ -105,7 +79,7 @@ bool dBgCh::ShouldPassThroughImpl(void *unused, const CLPS &surfaceProperties, c
         if (query.IsIgnoringVanishSurfaces())
             return true;
     }
-    if (checkType14 && surfaceProperties.GetSurfaceType() == 0x14) { // surface type 0x14 (unnamed; the matching query flag is IsIgnoringType14Walls)
+    if (checkType14 && surfaceProperties.GetSurfaceType() == 0x14) {
         ruleApplies = true;
         if (query.IsIgnoringType14Walls())
             return true;
@@ -162,26 +136,18 @@ int dBgW::IsEnabled() {
     return slotIdx != NUM_MESH_COLLIDERS;
 }
 
-
-/* Sets beforeClsnCallback (+0x18). */
 void dBgW::SetBeforeClsnCallback(BeforeClsnCallback callback) {
     beforeClsnCallback = callback;
 }
 
-
-/* Reads beforeClsnCallback (+0x18). */
 BeforeClsnCallback dBgW::GetBeforeClsnCallback() const {
     return beforeClsnCallback;
 }
 
-
-/* Sets stoodOnCallback (+0x1c). */
 void dBgW::SetStoodOnCallback(StoodOnCallback callback) {
     stoodOnCallback = callback;
 }
 
-
-/* Reads stoodOnCallback (+0x1c). */
 StoodOnCallback dBgW::GetStoodOnCallback() const {
     return stoodOnCallback;
 }
@@ -194,26 +160,18 @@ s32 dBgW::GetActorUniqueID() const {
     return ownerUniqueID;
 }
 
-
-/* Sets clipRadius (+0x0c). */
 void dBgW::SetClipRadius(fx32 radius) {
     clipRadius = radius;
 }
 
-
-/* Reads clipRadius (+0x0c). */
 fx32 dBgW::GetClipRadius() const {
     return clipRadius;
 }
 
-
-/* Sets clipOffsetY (+0x10). */
 void dBgW::SetClipOffsetY(fx32 offsetY) {
     clipOffsetY = offsetY;
 }
 
-
-/* Reads clipOffsetY (+0x10). */
 fx32 dBgW::GetClipOffsetY() const {
     return clipOffsetY;
 }
@@ -224,7 +182,6 @@ void dBgW::UpdatePosWithTransform(dBgW &clsn, dActor_c *clsnActor, dBgPi &res, V
     prevPos.x = pos.x;
     prevPos.y = pos.y;
     prevPos.z = pos.z;
-    /* The ROM still tests the result; nothing follows either way. */
     if (!clsn.TransformPos(prevPos, pos))
         return;
 }

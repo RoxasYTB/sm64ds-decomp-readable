@@ -1,22 +1,15 @@
-/* Stage data of level 27, "Clock Tower" in the debug stage select (files
- * data/stage/clock_tower/: Tick Tock Clock). The level record dScStage_c loads, its
- * object tables (level-wide, per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
 #include "private/BTA_File.h"
 #include "types.h"
 
-/* The level files the record names: model, collision, minimap tiles and
- * palette, named after their ROM paths. */
 enum {
     ASSET_CLOCK_TOWER_ALL_BMD = 0x070e,
     ASSET_CLOCK_TOWER_KCL = 0x070c,
     ASSET_CLOCK_TOWER_ICG_BIN = 0x070f,
     ASSET_CLOCK_TOWER_ICL_BIN = 0x0710,
 };
-
-/* Definition order is what makes the compiler's size sort match address order. */
 
 extern const u16 sCtMecha04STextureAnimKeyRotations[2];
 extern const u16 sCtMecha04LTextureAnimKeyRotations[2];
@@ -275,7 +268,6 @@ SimpleEntry sClockTowerArea0Star7SimpleObjects[6] = {
 };
 
 StandardEntry sClockTowerEntrances[4] = {
-    /* 0: from Castle 2F, sCastle2fExits[5] */
     {0x0000, 0x05be, (s16)0xf43e, 0x0080, 0x0000, (s16)0x9c72, 0x0000, 0x0528},
     {0x0000, 0x06ea, (s16)0xf43e, 0x0080, 0x0000, (s16)0x9c72, 0x0000, 0x0528},
     {0x0000, 0x05be, (s16)0xf43e, 0x01ac, 0x0000, (s16)0x9c72, 0x0000, 0x0528},

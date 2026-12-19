@@ -1,8 +1,6 @@
 #include "nitro/fx/fx.h"
 #include "Ov007Spring.h"
 
-/* One damped Euler step in x and y, as Follower_IntegrateZ does z:
- * damping is the factor, shift the step shift. Force is cleared either way. */
 void Follower_IntegrateXY(Ov007Follower *follower, int damping, int shift) {
     if (!(follower->flags & 1)) {
         if (follower->invMass == FX32_CONST(1.0)) {

@@ -1,7 +1,5 @@
 #include "Ov007StrokePath.h"
 
-/* The path's length: the sum of its segment lengths, taken over all
- * pointCount entries. */
 int StrokePath_GetLength(Ov007StrokePath *path) {
     int i;
     int sum = 0;

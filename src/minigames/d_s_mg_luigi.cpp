@@ -1,27 +1,3 @@
-//cpp
-/* Wanted. A poster names one character; pictures of the cast drift around
- * the touch screen and the player taps the match. A hit adds time and pops
- * a reward, a miss drops a mark and costs ten seconds, and curtains plus an
- * iris close the round. The timer running out fails it. dScMgLuigi_c is the
- * scene. Its state tables and registry profile close the file, and mwcc
- * builds the tables in __sinit_d_s_mg_luigi.cpp.
- *
- * Keep source order.
- *
- * Two places only match through a stepped base:
- * RestartPicture steps by idx (direct mShown[idx] and friends change the
- * code), and the grid cell in PlaceNextPicture steps by col * 9 + row (direct
- * &mGrid[col][row] changes it). Each spells the member through the stepped
- * base. InitResources and ChooseTarget still copy tiles through a volatile
- * u16; a plain local is shorter.
- *
- * The measurements behind the source forms of MovePictureSway,
- * MovePictureDriftRandom, PlaceBoardLayout and PlaceNextPicture (for one,
- * opt_propagation off takes PlaceNextPicture from 219 to 330 aligned
- * instructions) are in notes/experiments/pr2876-source-repair-0920.json.
- */
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum dScMgLuigi_c_AssetId {
     ASSET_D_2D_MG_BG_LUIGI1_NCL_BIN = 0x0048,
     ASSET_D_2D_MG_BG_LUIGI1_NSC_BIN = 0x0049,
@@ -55,10 +31,9 @@ enum dScMgLuigi_c_AssetId {
 #include "mg_banner_ids.h"
 #include "mg_limits.h"
 
-/* A random integer in [0, n): the top 15 bits of the shared generator, scaled. */
-#define LUIGI_RAND_MASK   0x7fff /* RandomIntInternal gives 15 usable bits */
+#define LUIGI_RAND_MASK   0x7fff
 #define LUIGI_MAX_LEVEL   9998
-#define LUIGI_MAX_TIME    0x32 /* mTime never exceeds this many seconds */
+#define LUIGI_MAX_TIME    0x32
 #define LUIGI_START_TIME  10
 #define LUIGI_FRAMES_PER_SECOND 60
 #define LUIGI_ROUNDS_PER_SET 5
@@ -66,15 +41,14 @@ enum dScMgLuigi_c_AssetId {
 #define LUIGI_NUM_CHARACTERS 4
 #define LUIGI_CHARACTER_MASK 3
 #define LUIGI_NUM_DIRECTIONS 2
-#define LUIGI_SPRITE_LIST_END 0xffff /* attr3 of the last sprite of a list */
+#define LUIGI_SPRITE_LIST_END 0xffff
 #define LUIGI_PENALTY_FRAMES       64
 #define LUIGI_PENALTY_FLASH_FRAMES 16
-#define LUIGI_PENALTY_SECONDS      10 /* taken off mTime by a wrong pick */
+#define LUIGI_PENALTY_SECONDS      10
 #define LUIGI_BLINK_FRAMES         0x40
-#define LUIGI_PHASE_STEPS          16 /* a phase is picked in 16 steps of 0x1000 */
+#define LUIGI_PHASE_STEPS          16
 #define LUIGI_PAN_RANGE            0x30
 
-/* Screen layout, px. */
 #define LUIGI_SCREEN_H        0xc0
 #define LUIGI_CENTER_X        0x80
 #define LUIGI_IRIS_HALF_H     96
@@ -98,13 +72,13 @@ enum dScMgLuigi_c_AssetId {
 #define LUIGI_CURTAIN_OFFSCREEN_LEFT_X  0x40
 #define LUIGI_CURTAIN_DELAY   16
 #define LUIGI_CAPTION_X       128
-#define LUIGI_VF_SUCCESS      2  /* AfterCleanupResources: the value of vfSuccess that restores the HBlank handler */
-#define LUIGI_WIN_RECORD_BYTES 4 /* one WIN0H record: left and right edge */
+#define LUIGI_VF_SUCCESS      2
+#define LUIGI_WIN_RECORD_BYTES 4
 #define LUIGI_SCANLINE_TABLES_BYTES 0x600
-#define LUIGI_IRIS_FULL_RADIUS 0xa0 /* radius (px) at which the iris covers the screen */
-#define LUIGI_TEXT_PLUS       13 /* sLuigiTextSpritesByLanguage entries drawn around the time bonus and penalty */
+#define LUIGI_IRIS_FULL_RADIUS 0xa0
+#define LUIGI_TEXT_PLUS       13
 #define LUIGI_TEXT_MINUS      14
-#define LUIGI_DIGIT_BONUS_SECONDS 25 /* sMgDigitSprites entries of the bonus and penalty seconds */
+#define LUIGI_DIGIT_BONUS_SECONDS 25
 #define LUIGI_DIGIT_PENALTY_TENS 41
 #define LUIGI_DIGIT_PENALTY_ONES 40
 #define LUIGI_TIME_BONUS_DX   8
@@ -114,26 +88,26 @@ enum dScMgLuigi_c_AssetId {
 #define LUIGI_REWARD_SPARKS   5
 #define LUIGI_SPARK_FRAMES    4
 #define LUIGI_WINDOW_OBJ_BIT  4
-#define LUIGI_WARNING_SECONDS 2 /* from here on the last-seconds tick sounds */
-#define LUIGI_SFX_TIMEOUT_BASE 0xc0 /* sound id base, plus 8 per wanted character, played when the time runs out */
-#define LUIGI_SFX_PAN_BASE    0xbf /* same scheme, played with a pan on a wrong pick */
+#define LUIGI_WARNING_SECONDS 2
+#define LUIGI_SFX_TIMEOUT_BASE 0xc0
+#define LUIGI_SFX_PAN_BASE    0xbf
 #define LUIGI_PHASE_STOPPED   2
 #define LUIGI_ICON_FRAMES     0x60
 #define LUIGI_CATCH_WAIT_FRAMES 0xc8
 #define LUIGI_CATCH_WAIT_EXTRA  8
 #define LUIGI_CATCH_WAIT_MISS   0x80
-#define LUIGI_TIER1_LEVEL     5  /* levels from which the correct-pick sound tier rises */
+#define LUIGI_TIER1_LEVEL     5
 #define LUIGI_TIER2_LEVEL     0xa
-#define LUIGI_HOLE_COL_MIN    6  /* the first picture is never placed in this block of cells */
+#define LUIGI_HOLE_COL_MIN    6
 #define LUIGI_HOLE_COL_MAX    10
 #define LUIGI_HOLE_ROW_MIN    4
 #define LUIGI_HOLE_ROW_MAX    8
-#define LUIGI_IS_STACKED_BOARD(b) ((b) == 0xe || (b) == 0x10 || (b) == 0x11 || (b) == 0x13) /* boards whose last picture sits above the previous one */
-#define LUIGI_PICKS_PER_BLOCK 10 /* entries of sLuigiWantedPicks per time bracket */
+#define LUIGI_IS_STACKED_BOARD(b) ((b) == 0xe || (b) == 0x10 || (b) == 0x11 || (b) == 0x13)
+#define LUIGI_PICKS_PER_BLOCK 10
 #define LUIGI_PICKS_TIME_MID  0xa
 #define LUIGI_PICKS_TIME_HIGH 0x14
-#define LUIGI_BOARD_FORCED_WANTED 9 /* this board always wants character 1 */
-#define LUIGI_BOARD_REPEAT_FROM 20  /* from this level the boards 10..19 repeat in random order */
+#define LUIGI_BOARD_FORCED_WANTED 9
+#define LUIGI_BOARD_REPEAT_FROM 20
 #define LUIGI_REPEAT_BOARDS   10
 #define LUIGI_REPEAT_BOARD_BASE 0xa
 #define LUIGI_SCAN_COLS       12
@@ -148,7 +122,6 @@ enum dScMgLuigi_c_AssetId {
 #define LUIGI_BANNER_X        0x80
 #define LUIGI_BANNER_Y        0xa8
 
-/* Picture layouts: grids of pictures 0x20 px apart. */
 #define LUIGI_GRID2           2
 #define LUIGI_GRID2_X0        0x70
 #define LUIGI_GRID2_Y0        0x50
@@ -159,8 +132,8 @@ enum dScMgLuigi_c_AssetId {
 #define LUIGI_GRID_COLS       8
 #define LUIGI_GRID_X0         0x10
 #define LUIGI_GRID_Y0         0x10
-#define LUIGI_FALL_START_Y    5 /* pictures start this far above the screen */
-#define LUIGI_FIELD_COLS      13 /* scattered layout: cells of LUIGI_FIELD_CELL px */
+#define LUIGI_FALL_START_Y    5
+#define LUIGI_FIELD_COLS      13
 #define LUIGI_FIELD_ROWS      9
 #define LUIGI_FIELD_CELL      20
 #define LUIGI_FIELD_X0        8
@@ -171,7 +144,6 @@ enum dScMgLuigi_c_AssetId {
 #define LUIGI_PANEL_TILES     8
 #define LUIGI_WANTED_PANEL_OFFSET 0x1d8
 
-/* Resource loading. */
 #define LUIGI_TOP_SCREEN_Y_OFFSET 0x30
 #define LUIGI_BG_PLTT_OFFSET  0x60
 #define LUIGI_BG_PLTT_BYTES   0x1a0
@@ -180,7 +152,7 @@ enum dScMgLuigi_c_AssetId {
 #define LUIGI_SUB_PLTT_OFFSET 0x1e0
 #define LUIGI_SUB_PLTT_BYTES  0x20
 #define LUIGI_OBJ_PLTT_BYTES  0x100
-#define LUIGI_SCREEN_BYTES    0x800 /* one 32x32 BG screen */
+#define LUIGI_SCREEN_BYTES    0x800
 #define LUIGI_BG2_CHAR_OFFSET 0x4000
 #define LUIGI_MAIN_FILL       0x23e1
 #define LUIGI_SUB_FILL        0xf3e1
@@ -190,8 +162,6 @@ enum dScMgLuigi_c_AssetId {
 typedef void (dScMgLuigi_c::*LuigiSlotHandler)(int);
 typedef void (dScMgLuigi_c::*LuigiStateHandler)();
 
-/* NitroSDK's inline IME helpers (os/common/interrupt.h): each returns the
-   previous master enable. */
 static inline int OS_DisableIrq(void) {
     u16 prep = REG_IME;
     REG_IME = 0;
@@ -204,20 +174,15 @@ static inline int OS_EnableIrq(void) {
     return prep;
 }
 
-/* Scanline window record pushed to the iris hardware. */
 struct IrisScanlineTable {
     char _pad[0x300];
 };
 
-/* One row of the iris window table: left and right edges. */
 struct IrisScanline {
     u8 right, left, reserved2, reserved3;
 };
 
-/* C-linkage engine calls and the remaining local helpers. */
 extern "C" {
-/* Functions the members call need C linkage at file scope. Data names do
-   not mangle, so the data_* declarations stay next to their users. */
 extern s32 GetGameLanguage(void);
 extern void Mg_RenderSubSpriteMtx(OamAttr *a, int b, int c, Matrix2x2 *matrix);
 extern int Mg_RenderMainSpriteScaled(OamAttr *attr, int a1, int a2, int a3, int a4, int a5,
@@ -243,15 +208,10 @@ namespace cstd {
 int sqrt(unsigned long long x);
 }
 
-/* One definition, so D1 and D0 come out in that order under defer_codegen
-   off. The extra D2 is not in the ROM; the manifest lets it be deadstripped. */
 dScMgLuigi_c::~dScMgLuigi_c() {}
 
-/* The base cleanup returns void; call it, don't return it. */
 void dScMgLuigi_c::AfterCleanupResources(u32 vfSuccess) {
     if (vfSuccess == LUIGI_VF_SUCCESS && OS_GetIrqFunction(OS_IE_H_BLANK) == Luigi_PrepareScanlines) {
-        /* The ROM reads IME back until it comes back clear, so this is a
-           loop, not the save/restore pair IrisStop uses. */
         while (OS_DisableIrq() != 0) {
         }
         OS_DisableIrqMask(OS_IE_H_BLANK);
@@ -262,8 +222,6 @@ void dScMgLuigi_c::AfterCleanupResources(u32 vfSuccess) {
     dScMgBase_c::AfterCleanupResources(vfSuccess);
 }
 
-/* The HBlank handler (OS_IE_H_BLANK) StartIris installs as a void(*)() callback.
- * It accesses shared scanline state and remains a free function. */
 void Luigi_PrepareScanlines(void) {
     extern int gWipeIrqTableIndex;
     extern int gWipeScanlineTables[][LUIGI_SCREEN_H];
@@ -279,12 +237,9 @@ void Luigi_PrepareScanlines(void) {
     }
 }
 
-/* Latches the pending table index and copies its first four-byte scanline
-   entry to WIN0H and WIN1H (REG_WIN0H_ADDR). The record type retains the table stride. */
 void Luigi_PushScanlineRecord(void) {
     extern u32 gWipeFillTableIndex;
-    /* Kept volatile, measured (#821 r49): the H-blank copy above reads it; as a
-       plain u32 this function is 0x4c of 0x44. */
+
     extern volatile u32 gWipeIrqTableIndex;
     extern struct IrisScanlineTable gWipeScanlineTables[];
     gWipeIrqTableIndex = gWipeFillTableIndex;
@@ -505,7 +460,7 @@ void dScMgLuigi_c::StartReward(int pictureIndex) {
     mReward.timer = LUIGI_REWARD_START_FRAMES;
     mReward.phase = 0;
     mReward.shown = 1;
-    mReward.sparks = LUIGI_REWARD_SPARKS; /* each spark adds a second */
+    mReward.sparks = LUIGI_REWARD_SPARKS;
     mReward.velY = -FX32_CONST(0.9375);
 }
 
@@ -543,7 +498,6 @@ u8 sLuigiBoardMovers[20] = {0, 0, 0, 0, 0, 3, 0, 0, 0, 0, 2, 6, 0, 7, 0, 2, 0, 0
 u8 sLuigiWantedPicks[32] = {0, 3, 1, 2, 0, 3, 1, 2, 3, 0, 2, 0, 3, 1, 2, 0,
                             1, 3, 2, 1, 3, 1, 2, 1, 0, 1, 2, 1, 1, 0, 0, 0};
 
-/* How many pictures fit on each board, indexed by mBoard. */
 u16 sLuigiPlaceLimits[20] = {
     4, 16, 48, 80, 100, 48, 80, 100, 100, 8, 80, 80, 100, 80, 100, 90, 100, 110, 90, 110,
 };
@@ -598,8 +552,6 @@ void dScMgLuigi_c::CurtainStateSlow(int curtainIndex) {
     }
 }
 
-/* The tests on i inside the arm that already tested i stay. Folding them
-   drops code this compiler still emits. */
 void dScMgLuigi_c::CurtainStateFast(int curtainIndex) {
     int screenX;
 
@@ -884,7 +836,6 @@ void dScMgLuigi_c::UpdatePenalties() {
     }
 }
 
-/* First free miss mark, at the picture that was tapped, and ten seconds off. */
 void dScMgLuigi_c::AddPenalty(int pictureIndex) {
     int penaltyIndex;
     for (penaltyIndex = 0; penaltyIndex < PENALTY_NUM; penaltyIndex++) {
@@ -962,8 +913,6 @@ void dScMgLuigi_c::MovePictureBounce(int pictureIndex) {
     }
 }
 
-/* Sway. A new slot takes phase 0 and a signed x speed; a running slot
-   coasts, flips at zero, and wraps at the screen edge. */
 void dScMgLuigi_c::MovePictureSway(int idx) {
     if (mStarted[idx] == 0) {
         mMovePhase[idx] = 0;
@@ -1006,7 +955,6 @@ void dScMgLuigi_c::MovePictureSway(int idx) {
     WrapPicture(idx);
 }
 
-/* Drift on a random angle, one of sixteen steps of 0x1000. */
 void dScMgLuigi_c::MovePictureDriftRandom(int pictureIndex) {
     if (mStarted[pictureIndex] == 0) {
         mMovePhase[pictureIndex] = LUIGI_RAND(LUIGI_PHASE_STEPS) << 12;
@@ -1024,7 +972,6 @@ void dScMgLuigi_c::MovePictureDriftRandom(int pictureIndex) {
     WrapPicture(pictureIndex);
 }
 
-/* Drift left or right from mRowDir of the slot's row. */
 void dScMgLuigi_c::MovePictureDriftByRow(int pictureIndex) {
     int rowIndex;
     int columnIndex;
@@ -1056,7 +1003,6 @@ void dScMgLuigi_c::MovePictureDriftByRow(int pictureIndex) {
     WrapPicture(pictureIndex);
 }
 
-/* Drift up or down from mColDir of the slot's column. */
 void dScMgLuigi_c::MovePictureDriftByColumn(int pictureIndex) {
     if (mStarted[pictureIndex] == 0) {
         mStarted[pictureIndex]++;
@@ -1078,7 +1024,6 @@ void dScMgLuigi_c::MovePictureDriftByColumn(int pictureIndex) {
     WrapPicture(pictureIndex);
 }
 
-/* Drift on the angle stored for this picture's speed. */
 void dScMgLuigi_c::MovePictureDriftByLevel(int pictureIndex) {
     if (mStarted[pictureIndex] == 0) {
         u8 character = mCharacter[pictureIndex];
@@ -1097,7 +1042,6 @@ void dScMgLuigi_c::MovePictureDriftByLevel(int pictureIndex) {
     }
 }
 
-/* Drift on a fixed angle of 0x6000. */
 void dScMgLuigi_c::MovePictureDriftFixed(int pictureIndex) {
     if (mStarted[pictureIndex] == 0) {
         mMovePhase[pictureIndex] = DEG(135);
@@ -1115,7 +1059,6 @@ void dScMgLuigi_c::MovePictureDriftFixed(int pictureIndex) {
     WrapPicture(pictureIndex);
 }
 
-/* Wraps one picture's 20.12 position round the 0x110 x 0xd0 screen. Leaf. */
 void dScMgLuigi_c::WrapPicture(int i) {
     int x = mPosX[i] >> 12;
     int y = mPosY[i] >> 12;
@@ -1198,7 +1141,7 @@ void dScMgLuigi_c::CheckTouch() {
             level = mLevel;
             soundTier = 0;
             if (level >= LUIGI_TIER2_LEVEL)
-                soundTier = 2; /* tiers 0..2, picked by level */
+                soundTier = 2;
             else if (level >= LUIGI_TIER1_LEVEL)
                 soundTier = 1;
             Sound_PlayBank2_2D(NCS_SE_SYS_CORRECT_CHIME);
@@ -1229,7 +1172,7 @@ void dScMgLuigi_c::CheckTouch() {
                             pan = LUIGI_PAN_RANGE;
                         if (pan <= -LUIGI_PAN_RANGE)
                             pan = -LUIGI_PAN_RANGE;
-                        PlaySoundWithTrackPan(NCS_SEQARC_SYSTEM, (mWanted << 3) + LUIGI_SFX_PAN_BASE, 0xffff /* full volume */, pan);
+                        PlaySoundWithTrackPan(NCS_SEQARC_SYSTEM, (mWanted << 3) + LUIGI_SFX_PAN_BASE, 0xffff , pan);
                         Sound_PlayBank2_2D(NCS_SE_SYS_BUZZER);
                     }
                     return;
@@ -1239,9 +1182,6 @@ void dScMgLuigi_c::CheckTouch() {
     }
 }
 
-/* One of four fixed boards, placed in a single call. The randomValue temporary and
-   the per-arm loop locals are the spelling that matches; the tail loops
-   keep the random call inline. */
 void dScMgLuigi_c::PlaceBoardLayout() {
     int layout;
     u32 randomValue;
@@ -1270,7 +1210,7 @@ void dScMgLuigi_c::PlaceBoardLayout() {
                 pictureIndex++;
             }
         }
-    } else if (layout == 2) { /* board mode 2 */
+    } else if (layout == 2) {
         int i;
         int pictureIndex;
         int column;
@@ -1297,7 +1237,7 @@ void dScMgLuigi_c::PlaceBoardLayout() {
                 pictureIndex++;
             }
         }
-    } else if (layout == 3) { /* board mode 3 */
+    } else if (layout == 3) {
         int i;
         int pictureIndex;
         int column;
@@ -1358,8 +1298,6 @@ void dScMgLuigi_c::PlaceBoardLayout() {
     mFilled++;
 }
 
-/* One picture per call, or a whole fixed board. character and targetFirst
-   stay as pointers: character selection and the final capacity test reload them. */
 void dScMgLuigi_c::PlaceNextPicture() {
     int boardIndex;
     int pictureIndex;
@@ -1367,7 +1305,7 @@ void dScMgLuigi_c::PlaceNextPicture() {
     int col;
     int row;
     int attempts;
-    u32 randomValue; /* LUIGI_RAND(4) for the first roll: PlaceNextPicture 49 words off */
+    u32 randomValue;
 
     if (mFilled != 0)
         return;
@@ -1428,7 +1366,7 @@ void dScMgLuigi_c::PlaceNextPicture() {
     while (1) {
         if (attempts >= LUIGI_MAX_PLACE_ATTEMPTS) {
             col++;
-            if (col >= LUIGI_SCAN_COLS) { /* the fallback scan walks a 12 x 11 grid */
+            if (col >= LUIGI_SCAN_COLS) {
                 row++;
                 col = 0;
                 if (row >= LUIGI_SCAN_ROWS)
@@ -1487,7 +1425,6 @@ void dScMgLuigi_c::ChooseTarget() {
     u16 sourceTile;
     u16 t;
     s32 tileColumn;
-    /* A plain u16 here is 8 bytes short of the tile copy. */
     volatile u16 tile;
 
     t = mTime;
@@ -1666,7 +1603,7 @@ void dScMgLuigi_c::StatePlace() {
         return;
     mState = STATE_PLAY;
     mBoardPending = 0;
-    mUnusedTimer = 0xa; /* never read */
+    mUnusedTimer = 0xa;
     mUnusedCount = 0;
 }
 
@@ -1677,19 +1614,13 @@ void dScMgLuigi_c::StateSetup() {
     ChooseTarget();
 }
 
-/* Engine calls used by scene setup and rendering. */
-
 extern "C" {
-/* dScMgLuigi_c::StartRound */
 extern void FreeGfxSlotsById(int arg);
 extern void Mg_SubmitScore(int);
 extern void Mg_ShowBanner(int, int, int, int, int, short);
 extern unsigned char gMainScreenLayers;
 extern unsigned char gSubScreenLayers;
-/* dScMgLuigi_c::Render */
-/* dScMgLuigi_c::Behavior */
 extern LuigiStateHandler sLuigiStateTable[];
-/* dScMgLuigi_c::InitResources */
 extern const char sLuigiBg1NcgPath[];
 extern void *Ov004_LoadFileByPath(const char *path);
 extern void DecompressLZ16(void *src, void *dst);
@@ -1702,7 +1633,6 @@ extern int sMgResultsBannerX;
 extern int sMgResultsBannerY;
 }
 
-/* Same signature as dScMgBase_c::StartRound, or this stops overriding it. */
 void dScMgLuigi_c::StartRound(int mode) {
     if (mFound != 0) {
         mClears += 1;
@@ -1745,7 +1675,6 @@ s32 dScMgLuigi_c::Render() {
     return 1;
 }
 
-/* One step of the round: setup, place, play, or catch. */
 s32 dScMgLuigi_c::Behavior() {
     int state = mState;
     (this->*sLuigiStateTable[state])();
@@ -1754,7 +1683,6 @@ s32 dScMgLuigi_c::Behavior() {
 
 s32 dScMgLuigi_c::InitResources() {
     char *screenMap;
-    /* Plain u16 fills are 16 bytes short of these two tile copies. */
     volatile u16 fillMain;
     volatile u16 fillSub;
     void *arc;
@@ -1852,18 +1780,15 @@ s32 dScMgLuigi_c::InitResources() {
     mTime = LUIGI_START_TIME;
     Mg_ShowBanner(MG_BANNER_LEVEL, LUIGI_BANNER_X, LUIGI_BANNER_Y, 1, -1, MG_BANNER_STYLE_AUTO);
     sMgResultsBannerX = LUIGI_BANNER_X;
-    sMgResultsBannerY = ~0x1b; /* -28: the results banner starts above the screen */
+    sMgResultsBannerY = ~0x1b;
     mHudScore = 0;
     return 1;
 }
 
-/* Allocates the scene. The ROM has no spelling for this factory. */
 dScMgLuigi_c *dScMgLuigi_c_classInit(void) {
     return new dScMgLuigi_c;
 }
 
-/* The state tables, in the order the static initializer fills them. Each
-   entry's {function, 0} record is a compiler temporary in .data. */
 LuigiStateHandler sLuigiStateTable[4] = {
     &dScMgLuigi_c::StateSetup,
     &dScMgLuigi_c::StatePlace,
@@ -1893,13 +1818,10 @@ LuigiSlotHandler sLuigiIrisTable[3] = {
     &dScMgLuigi_c::IrisStop,
 };
 
-/* MG_LUIGI's base profile: the factory, then the same priority in both
-   halfwords. */
 BaseSpawnInfo<dScMgLuigi_c> g_profile_MG_LUIGI = {
     dScMgLuigi_c_classInit,
     0x16e,
     0x16e,
 };
 
-/* ChooseTarget's tile-number table, indexed by the wanted character. */
 u16 sLuigiWantedPosterTiles[4] = {0x0308, 0x0300, 0x0318, 0x0310};

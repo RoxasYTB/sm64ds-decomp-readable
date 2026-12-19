@@ -1,6 +1,5 @@
 #include "Ov007Spring.h"
 
-/* Clears a follower: at rest, no target, unit inverse mass, no flags. */
 void Follower_Clear(Ov007Follower *follower) {
     follower->force.z = 0;
     follower->force.y = follower->force.z;

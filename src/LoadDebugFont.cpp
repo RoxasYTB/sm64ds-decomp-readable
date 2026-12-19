@@ -1,13 +1,11 @@
-//cpp
 #include "types.h"
 #include "nitro/gx/gx_load.h"
 
-#define DEBUG_FONT_CHAR_SIZE 0x2000 /* bytes of gDebugFontChars */
-#define DEBUG_FONT_PLTT_OFFSET 0x1a0 /* where in BG palette memory the font palette goes */
-#define DEBUG_FONT_PLTT_SIZE 0x60 /* bytes of gFont2DNcl loaded */
+#define DEBUG_FONT_CHAR_SIZE 0x2000
+#define DEBUG_FONT_PLTT_OFFSET 0x1a0
+#define DEBUG_FONT_PLTT_SIZE 0x60
 
 extern "C" {
-
 extern void SetDebugFontLoaded(void);
 
 extern u8 gDebugFontChars[];

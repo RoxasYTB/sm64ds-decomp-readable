@@ -1,6 +1,5 @@
 #include "Ov007OamNode.h"
 
-/* Appends node to the list. */
 void OamList_Append(Ov007OamList *list, Ov007OamNode *node) {
     if (list->head == 0) {
         list->tail = node;

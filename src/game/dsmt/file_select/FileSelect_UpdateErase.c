@@ -13,16 +13,13 @@ extern void InputLock_Set(int i);
 extern int MessageWindow_IsShown(void);
 extern void FileSelect_CountStars(void);
 
-/* The erase steps of the file select. FILE_ERASE_PICK waits for a slot
- * (an empty one says so, a used one asks yes/no); FILE_ERASE_RUN erases it,
- * re-counts the stars and shows the outcome, then picks again. */
-enum ErasePhase { /* stateWork */
+enum ErasePhase {
     ERASE_PICK = 0,
     ERASE_EMPTY_NOTICE = 1,
     ERASE_CONFIRM = 2
 };
 
-enum EraseRunPhase { /* stateWork */
+enum EraseRunPhase {
     ERASE_RUN_START = 0,
     ERASE_RUN_DONE = 1,
     ERASE_RUN_FAILED = 2,
@@ -111,7 +108,7 @@ void FileSelect_UpdateErase(void) {
             return;
         case ERASE_RUN_WAIT_CLOSE:
             if (MessageWindow_IsOpen() == 0) {
-                step->requestedState = FILE_ACTION_BUTTONS; /* overwritten at once */
+                step->requestedState = FILE_ACTION_BUTTONS;
                 step->requestedState = FILE_ERASE_PICK;
             }
             return;

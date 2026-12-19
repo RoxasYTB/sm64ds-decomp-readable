@@ -1,34 +1,3 @@
-//cpp
-/* Production translation unit for ov065/daObjCtRotateBlock_c.
- * 11 function(s). The rotating cube on Tick
- * Tock Clock (profiles CT_MECHA01 and CT_MECHA02).
- *
- * NAME: _ZTS20daObjCtRotateBlock_c is "20daObjCtRotateBlock_c" at ov065
- * _ZTS20daObjCtRotateBlock_c; _ZTI reads [__si_class_type_info, that string,
- * _ZTI10dBgActor_c]. The tree previously called the class TtcRotatingCube
- * (coined; vtable address only).
- *
- * The out-of-line destructor is the key function, so this TU emits _ZTV/_ZTI/
- * _ZTS. Under `#pragma defer_codegen off` it comes out D1, D0
- * then a D2 the cartridge has no home for (manifest: deadstrip);
- * the same pragma lays .text down in source order, so this file is ROM-ascending.
- */
-
-// Notes: UpdateShadow is void: its early exit leaves no value, and Behavior
-// ignores it.
-
-/* The two registry factories close the run in ROM order:
- * daObjCtRotateBlock_c_classInit_CT_MECHA02 (historical alias
- * TtcRotatingPrism_Spawn) and daObjCtRotateBlock_c_classInit_CT_MECHA01
- * (daObjCtRotateBlock_c_classInit_CT_MECHA01, historical alias TtcRotatingCube_Spawn). Each is operator
- * new(0x3d8), the dBgActor_c constructor, the vtable store and the dExtSimpleModel_c and
- * dExtShadowModel_c constructors, which is exactly `new daObjCtRotateBlock_c()`.
- * Their names are reconstructed from the profiles; retail does not store
- * them. The new-expression also emits dBgActor_c's base-object destructor,
- * which has no ROM home (manifest: deadstrip).
- */
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum daObjCtRotateBlock_c_AssetId {
     ASSET_CT_MECHA_OBJ01_BMD = 0x05b6,
     ASSET_CT_MECHA_OBJ01_KCL = 0x05b7,
@@ -40,10 +9,8 @@ enum daObjCtRotateBlock_c_AssetId {
 
 #include "decl_common.h"
 
-/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define OBJ_CT_ROTATE_BLOCK_BEHAVIOR_WAIT_TIMER_FRAMES 6
 
-/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
 #define OBJ_CT_ROTATE_BLOCK_CLSN_SCALE 0x199
 u8 sTTCRotatingSolidInitialDelays[4] = {
     120,
@@ -67,33 +34,28 @@ s16 sCtRotateBlockTurnSteps[2] = {
 #include "nitro/fx/fx_trig.h"
 #include "sound_data.h"
 
-/* Opacity (0..31) of the drop shadow. */
 #define OBJ_CT_ROTATE_BLOCK_SHADOW_ALPHA 15
 
-/* gLevelEntryBand in TTC: the clock-hand setting the level was entered with. */
 #define CLOCK_SETTING_SLOW 0
 #define CLOCK_SETTING_FAST 1
 #define CLOCK_SETTING_RANDOM 2
 #define CLOCK_SETTING_STOPPED 3
-#define OBJ_CT_ROTATE_BLOCK_ACTOR_A 0x6c /* actorID that makes mVariant 0 */
-#define OBJ_CT_ROTATE_BLOCK_ACTOR_B 0x6d /* actorID that makes mVariant 1 */
-#define OBJ_CT_ROTATE_BLOCK_STATE_WAIT_DROP 0 /* wait, then drop with the chair-down sound */
-#define OBJ_CT_ROTATE_BLOCK_STATE_FALL 1 /* fall to its resting height */
-#define OBJ_CT_ROTATE_BLOCK_STATE_TURN 2 /* wait, then turn about mAngle.z, over and over */
-#define OBJ_CT_ROTATE_BLOCK_MAX_FLOOR_DIST 0x9c4000 /* height above the floor beyond which no shadow is drawn (fx32, about 2500) */
-#define OBJ_CT_ROTATE_BLOCK_SHADOW_RADIUS FX32_CONST(50) /* shadow size over even ground */
-#define OBJ_CT_ROTATE_BLOCK_SHADOW_RADIUS_UNEVEN 0x17c000 /* shadow size and extent over uneven ground (fx32, about 380) */
-#define OBJ_CT_ROTATE_BLOCK_SHADOW_Y FX32_CONST(1) /* how far above the floor the shadow is drawn */
-#define OBJ_CT_ROTATE_BLOCK_TURN_STEP 0x4b0 /* ApproachLinear step of mAngle.z toward the target, angle units (about 6.6 degrees) */
-#define OBJ_CT_ROTATE_BLOCK_WAIT_STEPS 7 /* the random wait is 0..6 steps */
-#define OBJ_CT_ROTATE_BLOCK_WAIT_STEP_FRAMES 20 /* frames per step */
-#define OBJ_CT_ROTATE_BLOCK_WAIT_MIN_FRAMES 5 /* plus this */
+#define OBJ_CT_ROTATE_BLOCK_ACTOR_A 0x6c
+#define OBJ_CT_ROTATE_BLOCK_ACTOR_B 0x6d
+#define OBJ_CT_ROTATE_BLOCK_STATE_WAIT_DROP 0
+#define OBJ_CT_ROTATE_BLOCK_STATE_FALL 1
+#define OBJ_CT_ROTATE_BLOCK_STATE_TURN 2
+#define OBJ_CT_ROTATE_BLOCK_MAX_FLOOR_DIST 0x9c4000
+#define OBJ_CT_ROTATE_BLOCK_SHADOW_RADIUS FX32_CONST(50)
+#define OBJ_CT_ROTATE_BLOCK_SHADOW_RADIUS_UNEVEN 0x17c000
+#define OBJ_CT_ROTATE_BLOCK_SHADOW_Y FX32_CONST(1)
+#define OBJ_CT_ROTATE_BLOCK_TURN_STEP 0x4b0
+#define OBJ_CT_ROTATE_BLOCK_WAIT_STEPS 7
+#define OBJ_CT_ROTATE_BLOCK_WAIT_STEP_FRAMES 20
+#define OBJ_CT_ROTATE_BLOCK_WAIT_MIN_FRAMES 5
 
-/* dActor_c::mFlags bit: off screen. */
 #define MFLAG_OFF_SCREEN 0x8
 
-/* One record per mVariant: the base model's and the collision mesh's file
- * handles, and the CLPS block SetFile gets with that mesh. */
 struct CtRotateBlockFiles {
     ModelFile *model;
     ClsnFile *collision;
@@ -306,11 +268,6 @@ daObjCtRotateBlock_c *daObjCtRotateBlock_c_classInit_CT_MECHA01() {
     return new daObjCtRotateBlock_c();
 }
 
-/* The six resource handles (model files 0x5b6/0x5b9/0x5b8/0x5bb, collision
- * files 0x5b7/0x5ba), in the retail initializer's construction order: mwcc
- * emits __sinit_d_a_obj_ct_rotate_block.cpp from these definitions. No
- * function names them directly; the variant records and the table below
- * point at them. */
 ModelFile gCtMechaObj01ModelFile(ASSET_CT_MECHA_OBJ01_BMD);
 ModelFile gCtMechaObj02ModelFile(ASSET_CT_MECHA_OBJ02_BMD);
 ModelFile gCtMechaObj01aModelFile(ASSET_CT_MECHA_OBJ01A_BMD);

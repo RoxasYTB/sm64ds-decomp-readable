@@ -1,8 +1,5 @@
 #include "MWCPlusLib.h"
 
-/* EH runtime: binary search of count index entries for the one whose
-   [start, start + (sizeFlags & ~1)] range holds key. Returns 0 when none does.
-   EH_FindActionTable calls it. */
 struct EHIndexEntry *EH_SearchIndexTable(struct EHIndexEntry *base, int count, unsigned int key) {
     int lo = 0, hi = count - 1;
     while (lo <= hi) {

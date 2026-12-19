@@ -1,18 +1,3 @@
-//cpp
-/* leftovers:
- * - GetFloorResult and GetWallResult are not on the header.
- * - PlayBank3SoundAt is Sound::Play(NCS_SEQARC_SCENE, id, pos).
- * - data_ov018_* handles are constructed by the sinit. g_profile is
- *   not this TU.
- * - CheckFollow keeps the (int) actorID compare. UpdateModelAndShadow
- *   keeps the bone store. The follow state reloads mPlayer.
- *
- * daPgMthr_c, the Cool Cool Mountain mother penguin (PENGUIN_MOTHER).
- * She talks from the actor in the player's hand and, after giving
- * the star, walks toward whoever still holds her own baby.
- * State pairs are sPgMthrStates: stand, talk, follow.
- */
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum d_a_pg_mthr_AssetId {
     ASSET_PENGUIN_BMD = 0x03fb,
     ASSET_PENGUIN_ANGRY_BTP = 0x03fd,
@@ -42,34 +27,28 @@ enum d_a_pg_mthr_AssetId {
 #include "math/MtxStack.h"
 #include "player_talk_ids.h"
 
-/* Loop bounds: the number of entries each loop walks, named after the array it indexes. */
 #define PG_MTHR_NUM_ANIM_FILES 2
 #define PG_MTHR_NUM_TEX_PAT_FILES 2
 
-/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define PG_MTHR_STATE_TALK_ENTER_TALK_TIMER_FRAMES 60
 
-/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
 #define PG_MTHR_SLOT_PARAM_MASK 0xf
 
-/* Opacity (0..31) of the drop shadow. */
 #define PG_MTHR_SHADOW_ALPHA 15
-#define PG_MTHR_TURN_RATE 0x514 /* ApproachLinear step of its yaw toward the player, angle units per frame */
-#define PG_MTHR_LOOK_RATE 0x250 /* ... of its head toward the look target */
-#define PG_MTHR_FOOT_FRAME_A 9 /* walk-animation frames on which a foot comes down */
+#define PG_MTHR_TURN_RATE 0x514
+#define PG_MTHR_LOOK_RATE 0x250
+#define PG_MTHR_FOOT_FRAME_A 9
 #define PG_MTHR_FOOT_FRAME_B 0x15
-#define PG_MTHR_CRY_FRAME_A 0x10 /* frames of the idle animation on which it calls out */
+#define PG_MTHR_CRY_FRAME_A 0x10
 #define PG_MTHR_CRY_FRAME_B 0x25
-#define PG_MTHR_STAR_PARAM_NO_MARKER 0x40 /* the star's param1 flag: spawned without a map marker, ORed with the slot */
-#define TALK_STEP_TURN_AND_SPEAK 1 /* mTalkStep: faces the player, then shows its message */
-#define TALK_STEP_WAIT_END 2 /* ...then gives the star (own baby) and lets go once the talk ends */
-#define TALK_STEP_COOLDOWN 3 /* ...then waits mTalkTimer frames */
+#define PG_MTHR_STAR_PARAM_NO_MARKER 0x40
+#define TALK_STEP_TURN_AND_SPEAK 1
+#define TALK_STEP_WAIT_END 2
+#define TALK_STEP_COOLDOWN 3
 
-/* sPgMthrStates indices: the state ChangeState installs. */
 #define STATE_STAND 0
 #define STATE_TALK 1
 #define STATE_FOLLOW 2
-
 
 enum {
     ACTOR_PLAYER = 0xbf,
@@ -81,29 +60,14 @@ enum {
     MSG_OTHER_BABY = 0xae,
     BABY_OWN = 0,
     BABY_OTHER = 1,
-    /* 1500.0 and 450.0 in 20.12. The look test also wants the player in
-       front (angle within 0x1400 of mAngle.y). */
+
     HOME_RANGE = 0x5dc000,
     LOOK_RANGE = 0x1c2000,
-    /* transforms[5]: 5 * sizeof(Matrix4x3) == 0xf0, the bone
-       UpdateModelAndShadow rotates and TurnHeadToward aims from. */
+
     LOOK_BONE = 5,
-    /* dCc hit bit both the touch test and the new-player scan use. */
     HIT_TOUCH = 0x8000000
 };
 
-/* __sinit_d_a_pg_mthr.cpp constructs the five file handles defined at the
-   end of this file, and the two tables below point at them:
-     gPgMthrPenguinModelFile  file 0x3fb  BMD   model
-     gPenguinWait1AnimationFile  file 0x406  BCA   stand/talk
-     gPenguinWalkAnimationFile  file 0x408  BCA   walk
-     gPenguinAngryTextureSequenceFile  file 0x3fd  BTP   walk
-     gPenguinWait1TextureSequenceFile  file 0x407  BTP   stand/talk
-     texture sequences = { &gPenguinAngryTextureSequenceFile, &gPenguinWait1TextureSequenceFile }
-     animations        = { &gPenguinWait1AnimationFile, &gPenguinWalkAnimationFile } */
-
-/* The three {enter, update} state pairs __sinit_d_a_pg_mthr.cpp copies
-   from their PMF literals. */
 typedef daPgMthr_c::State PgMthrState;
 extern "C" {
 extern int AngleDiff(int a, int b);
@@ -134,7 +98,6 @@ int daPgMthr_c::InitResources()
     }
     if (mShadowModel.InitCylinder() == 0)
         return 0;
-    /* Cylinder 260 x 300. Flags 0x4800004 / vuln 0x900000. */
     mdCcAc_c.Init(this, FX32_CONST(260), FX32_CONST(300), DCC_TOUCH | DCC_PLAYER_INTERACT | DCC_CHAR_PROJECTILE, DCC_COLLECTABLE | DCC_PLAYER_INTERACT);
     ChangeState(STATE_STAND);
     mVertAccel = -FX32_CONST(2);
@@ -142,7 +105,6 @@ int daPgMthr_c::InitResources()
     mScale.x = FX32_ONE;
     mScale.y = FX32_ONE;
     mScale.z = FX32_ONE;
-    /* Mesh radius and height 50.0. */
     mWithMeshClsn.Init(this, FX32_CONST(50), FX32_CONST(50), 0, 0);
     Vector3 pos;
     pos.x = mPos.x;
@@ -176,7 +138,6 @@ int daPgMthr_c::Behavior()
 int daPgMthr_c::Render()
 {
     mTextureSequence.Update(mAnmModel.data);
-    /* dExtAnmModel_c overrides Render. Qualifying it is the direct bl. */
     mAnmModel.dExtSimpleModel_c::Render(0);
     return 1;
 }
@@ -210,7 +171,6 @@ void daPgMthr_c::CallStateUpdate() {
     (this->**update)();
 }
 
-/* State 0 enter. Idle anim, stopped, not talking. */
 int daPgMthr_c::StateStandEnter() {
     mAnmModel.SetAnim((BCA_File *)gPenguinWait1AnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     mAnmModel.speed = FX32_ONE;
@@ -231,7 +191,6 @@ int daPgMthr_c::StateStandUpdate() {
     toucher = FindNewToucher();
     held = 0;
     if (toucher != 0) {
-        /* Yoshi's baby is in his mouth; this path does not count it. */
         if (toucher->param1 != CHAR_YOSHI)
             held = toucher->mHeldObj;
         BeginTalk(toucher, held);
@@ -396,7 +355,6 @@ void daPgMthr_c::CheckFollow() {
         held = (dActor_c *)p->mHeldObj;
     if (held == 0)
         return;
-    /* (int) of the compare is the longer body. A plain != is 0xa8, ROM is 0xb4. */
     {
         if (!IsActorID(held, ACTOR_BABY_PENGUIN))
             return;
@@ -447,7 +405,6 @@ void daPgMthr_c::TurnHeadToward(char *b) {
 }
 
 void daPgMthr_c::BeginTalk(daPly_c *who, dActor_c *held) {
-
     if (held && IsActorID(held, ACTOR_BABY_PENGUIN) && held->param1 == BABY_OTHER) {
         mPlayer = who;
         mMessageId = MSG_OTHER_BABY;
@@ -485,17 +442,14 @@ daPly_c *daPgMthr_c::FindNewToucher() {
     return newToucher;
 }
 
-/* File-scope objects __sinit_d_a_pg_mthr.cpp initializes: the five resource
-   handles in construction order, then the three {enter, update} state pairs
-   the dispatch helpers index by state. */
-ModelFile gPgMthrPenguinModelFile(ASSET_PENGUIN_BMD);                     /* model */
-AnimFile gPenguinWait1AnimationFile(ASSET_PENGUIN_WAIT1_BCA);         /* stand/talk anim */
-AnimFile gPenguinWalkAnimationFile(ASSET_PENGUIN_WALK_BCA);           /* walk anim */
-TexSeqFile gPenguinAngryTextureSequenceFile(ASSET_PENGUIN_ANGRY_BTP); /* walk texseq */
-TexSeqFile gPenguinWait1TextureSequenceFile(ASSET_PENGUIN_WAIT1_BTP); /* stand/talk texseq */
+ModelFile gPgMthrPenguinModelFile(ASSET_PENGUIN_BMD);
+AnimFile gPenguinWait1AnimationFile(ASSET_PENGUIN_WAIT1_BCA);
+AnimFile gPenguinWalkAnimationFile(ASSET_PENGUIN_WALK_BCA);
+TexSeqFile gPenguinAngryTextureSequenceFile(ASSET_PENGUIN_ANGRY_BTP);
+TexSeqFile gPenguinWait1TextureSequenceFile(ASSET_PENGUIN_WAIT1_BTP);
 
 PgMthrState sPgMthrStates[3] = {
-    {&daPgMthr_c::StateStandEnter, &daPgMthr_c::StateStandUpdate},   /* stand */
-    {&daPgMthr_c::StateTalkEnter, &daPgMthr_c::StateTalkUpdate},     /* talk */
-    {&daPgMthr_c::StateFollowEnter, &daPgMthr_c::StateFollowUpdate}, /* follow */
+    {&daPgMthr_c::StateStandEnter, &daPgMthr_c::StateStandUpdate},
+    {&daPgMthr_c::StateTalkEnter, &daPgMthr_c::StateTalkUpdate},
+    {&daPgMthr_c::StateFollowEnter, &daPgMthr_c::StateFollowUpdate},
 };

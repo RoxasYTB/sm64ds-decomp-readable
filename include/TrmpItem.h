@@ -10,7 +10,6 @@ struct VecFx32;
 
 struct TrampolineObjectCallbacks;
 
-/* TrmpItem::mMotionKind values */
 #define TRMP_MOTION_STILL         0
 #define TRMP_MOTION_PATROL        1
 #define TRMP_MOTION_BOB           2
@@ -20,24 +19,16 @@ struct TrampolineObjectCallbacks;
 #define TRMP_MOTION_HOVER         6
 #define TRMP_MOTION_SPIN_HOVER    7
 #define TRMP_MOTION_SPIN_DRIFT    8
-/* TrmpItem::mSizeIdx values: which of the three ring models the item uses */
 #define TRMP_ITEM_RING_A          0
 #define TRMP_ITEM_RING_B          1
 #define TRMP_ITEM_RING_C          2
 
-/* TrmpItem, one of Trampoline2's floating rings (its three models are
- * ASSET_RINGA/B/C_BMD, sTrmpItemRing*ModelFile): the 0x1d0-byte record whose
- * methods in src/minigames/d_mg_trmp_lines.cpp spawn, move and draw it (the scene
- * builds ten). The name is coined. mMotionKind picks the motion (MotionStill ..
- * MotionSpinDrift); unnamed regions are written in one place only, or sit
- * inside an embedded object. */
 struct TrmpItem {
     typedef void (TrmpItem::*StateFn)();
 
     TrmpItem();
     ~TrmpItem();
 
-    /* Motions and the setters that install them in mState. */
     void GrowScale();
     void ProjectToScreen(unsigned short scoreValue);
     void MotionSpinHover();
@@ -61,7 +52,6 @@ struct TrmpItem {
     void StateAppear();
     void StartAppear();
 
-    /* Per-frame work on one ring. */
     void ReflectOffLine(TrampolineObjectCallbacks *jumper);
     int HitTest2D(TrampolineObjectCallbacks *jumper, int arg);
     void ProjectOnLine(TrampolineObjectCallbacks *jumper, Vector2 *current, Vector2 *previous);
@@ -71,7 +61,6 @@ struct TrmpItem {
     void Hide();
     void Load();
 
-    /* The whole item pool. */
     static void UpdateWithJumper(TrampolineObjectCallbacks *jumper, int arg);
     static void UpdateMatricesAll();
     static void UpdateAll();
@@ -80,38 +69,35 @@ struct TrmpItem {
     static void LoadAll(char *items, int count);
     static TrmpItem *Spawn(const VecFx32 *pos, const Vector3 *normal, int itemType, short motion);
 
-    void (TrmpItem::*mState)(); /* 0x000 -- the current motion */
-    Vector3 mPos;         /* 0x008 */
-    Vector3 mPrevPos;     /* 0x014 -- mPos before this frame's move */
-    Vector3 mSpawnPos;    /* 0x020 -- written once, in TrmpItem::Init, from the spawn position */
-    Vector3 mVel;         /* 0x02c -- added to mPos every frame */
-    Vector3 mForward;     /* 0x038 -- facing; the spin motions turn it */
-    Vector3 mSide;        /* 0x044 -- mForward x the spin axis */
-    Vector3 mPrevForward; /* 0x050 */
-    Vector3 mPrevSide;    /* 0x05c */
-    Vector3 mScale;       /* 0x068 -- grows in TrmpItem::GrowScale */
-    s32 mRotation[4];     /* 0x074 -- quaternion built from mForward */
-    s32 mActive;          /* 0x084 -- updated and drawn only while set */
-    s32 mAppearScale;     /* 0x088 -- grows to 0x800 as the item appears */
-    u8 pad_08c[0x6];      /* 0x08c */
-    /* TrmpItem::Init stores 0x5a here; nothing in either trampoline TU reads
-       it, so the role, and the name, are unknown (as for mUnusedVec). */
-    s16 mUnusedInit;      /* 0x092 */
-    u8 pad_094[0x2];      /* 0x094 */
-    s16 mSizeIdx;         /* 0x096 -- row of the speed, range and hit-width tables */
-    s16 mMotionKind;      /* 0x098 -- 0 still .. 8 spin-drift */
-    u16 mPhase;           /* 0x09a -- the sway and hover motions' phase */
-    u8 mAlpha;            /* 0x09c -- opacity, applied in TrmpItem::UpdateMatrix */
-    u8 pad_09d[0x3];      /* 0x09d */
-    dExtSimpleModel_c mRingA;     /* 0x0a0 */
-    dExtSimpleModel_c mRingB;     /* 0x0f0 */
-    dExtSimpleModel_c mRingC;     /* 0x140 */
-    dExtSimpleModel_c *mModel;    /* 0x190 -- the variant drawn */
-    dExtAnmTexSRT_c mTexAnim;     /* 0x194 */
-    /* Five Vector2s: the constructor builds them and the destructor tears
-       them down through the type's arm9 structors, but nothing in either trampoline TU reads or
-       writes them, so the role, and the name, are unknown. */
-    Vector2 mUnusedVec[5]; /* 0x1a8 */
+    void (TrmpItem::*mState)();
+    Vector3 mPos;
+    Vector3 mPrevPos;
+    Vector3 mSpawnPos;
+    Vector3 mVel;
+    Vector3 mForward;
+    Vector3 mSide;
+    Vector3 mPrevForward;
+    Vector3 mPrevSide;
+    Vector3 mScale;
+    s32 mRotation[4];
+    s32 mActive;
+    s32 mAppearScale;
+    u8 pad_08c[0x6];
+
+    s16 mUnusedInit;
+    u8 pad_094[0x2];
+    s16 mSizeIdx;
+    s16 mMotionKind;
+    u16 mPhase;
+    u8 mAlpha;
+    u8 pad_09d[0x3];
+    dExtSimpleModel_c mRingA;
+    dExtSimpleModel_c mRingB;
+    dExtSimpleModel_c mRingC;
+    dExtSimpleModel_c *mModel;
+    dExtAnmTexSRT_c mTexAnim;
+
+    Vector2 mUnusedVec[5];
 };
 
 typedef char TrmpItem_size_must_be_0x1d0[sizeof(TrmpItem) == 0x1d0 ? 1 : -1];

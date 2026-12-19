@@ -1,29 +1,3 @@
-//cpp
-/* TREE (actor 286) -- ov002/daTree_c.
- *
- * The course trees. Spawn-param bits 4-6 select one of five variants; the
- * first tree of a variant loads that variant's dExtSimpleModel_c, and every tree
- * appends a heap node {render pos, dCcPos_c, next} to its variant's list.
- * Behavior ticks every list's collision, Render billboards each variant's
- * dExtSimpleModel_c at every node with distance-faded opacity, and CleanupResources
- * frees the lists of the variants that loaded.
- *
- * mwccarm emits ordinary function sections in reverse source order, so the
- * factory is written first. InitResources is the key function, so this TU
- * emits the _ZTV/_ZTI/_ZTS group; the inline destructor in daTree_c.h
- * emits the retail D1/D0 pair and no D2.
- *
- * NOTES:
- * - InitResources allocates each node with a plain `new TreeNode`: the
- *   null test and dCcPos_c's C1 call the ROM makes are that expression's
- *   own, so the node's collision cylinder needs no explicit construction.
- * - sTreeListByVariant / sTreeModelFileIds / g_profile_TREE: overlay
- *   bss/data owns them; this file's delinks span is .text-only.
- * - gClipper / gViewMtx: arm9 bss, the dClipper singleton and the
- *   live view matrix it clips against (CopyToViewMat's object); read here,
- *   owned elsewhere.
- */
-
 #include "daTree_c.h"
 #include "SpawnInfo.h"
 #include "dCcPos_c.h"
@@ -33,19 +7,15 @@
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 
-/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
 #define TREE_VARIANT_PARAM_SHIFT 4
 #define TREE_VARIANT_PARAM_MASK 7
-#define TREE_POS_SHIFT 3 /* mPos is shifted down by 3 to get the clipper's node position */
+#define TREE_POS_SHIFT 3
 #define TREE_OPACITY_MASK 0xff
 
-/* One tree instance's list node: the billboard/clip center in
- * matrix-shifted units (>> 3, y lifted by kCanopyLift), its cylinder
- * collision, and the list link. operator new allocates 0x4c = sizeof(this). */
 struct TreeNode {
-    Vector3 pos;      /* 0x00 */
-    dCcPos_c clsn;    /* 0x0c */
-    TreeNode *next;   /* 0x48 */
+    Vector3 pos;
+    dCcPos_c clsn;
+    TreeNode *next;
 };
 
 typedef char TreeNode_size_must_be_0x4c[sizeof(TreeNode) == 0x4c ? 1 : -1];
@@ -53,14 +23,11 @@ typedef char TreeNode_size_must_be_0x4c[sizeof(TreeNode) == 0x4c ? 1 : -1];
 enum {
     kNumVariants = 5,
     kMaxVariant = 4,
-    /* The node-y lift, the clip scale, and the render restore are one
-     * value: nodes float kCanopyLift above the trunk base, and the matrix
-     * translation subtracts it back out. */
+
     kCanopyLift = 0x1e000,
     kClsnRadius = 0x35555,
     kClsnHeight = 0x1f4000,
-    /* dCc_c bit table: char-projectile + char-body + player-interact +
-     * tree + handstand. */
+
     kClsnFlags = 0x380000c,
     kClipNear = 0x11000,
     kClipFar = 0x578000,
@@ -81,8 +48,8 @@ daTree_c *daTree_c_classInit() {
 
 extern "C" SpawnInfo<daTree_c> g_profile_TREE = {
     daTree_c_classInit,
-    0x011e, /* behavior priority */
-    0x0098, /* render priority */
+    0x011e,
+    0x0098,
     0,
     0,
     0,
@@ -90,8 +57,6 @@ extern "C" SpawnInfo<daTree_c> g_profile_TREE = {
     0,
 };
 
-/* First tree of a variant loads that variant's dExtSimpleModel_c; every tree appends
- * a node to its variant's list. Returns 1 when this tree was first. */
 int daTree_c::InitResources()
 {
     int variant = (param1 >> TREE_VARIANT_PARAM_SHIFT) & TREE_VARIANT_PARAM_MASK;
@@ -144,7 +109,6 @@ int daTree_c::Render()
     int i;
 
     for (i = 0; i < kNumVariants; i++) {
-        /* node before mat: the order selects retail's r8/sb assignment. */
         TreeNode *node;
         Matrix4x3 *mat = &model->mat4x3;
 
@@ -157,8 +121,7 @@ int daTree_c::Render()
                 int opacity = kOpacityFull;
                 if (dist < kFadeDist)
                     opacity = ((dist - kFadeBase) >> 12) & TREE_OPACITY_MASK;
-                /* The second argument is the one every retail caller passes;
-                   see notes/experiments/applyopacity-api-0920.md. */
+
                 model->ApplyOpacity(opacity, 0);
                 mat->t.x = node->pos.x;
                 mat->t.y = node->pos.y - kCanopyLift;
@@ -173,7 +136,6 @@ int daTree_c::Render()
     return 1;
 }
 
-/* Empty in the ROM: the override exists only to occupy vtable slot 12. */
 void daTree_c::OnPendingDestroy()
 {
 }
@@ -185,14 +147,11 @@ int daTree_c::CleanupResources()
     int i;
 
     for (i = 0; i < kNumVariants; i++) {
-        /* transformsBuf is allocated by DoSetFile, so it doubles as the
-         * "this variant loaded" flag guarding its list. */
         if (model->transformsBuf != 0) {
             while (*slot != 0) {
                 TreeNode *node = *slot;
                 *slot = node->next;
-                /* Redundant against the while, and retail keeps it: the
-                 * node test and the link store both survive in the ROM. */
+
                 if (node != 0) {
                     node->clsn.dCcPos_c::~dCcPos_c();
                     ::operator delete(node);

@@ -1,24 +1,3 @@
-//cpp
-/* ov002/daObjFire_c -- red and blue flames.
- *
- * RTTI names daObjFire_c. overlay_actors.md lists RED_FLAME(316) and
- * BLUE_FLAME(317); the debug table names those profiles OBJ_RED_FIRE
- * and OBJ_BLUE_FIRE. POPPING_LAVA_BUBBLES(196) is daObjLava_c.
- *
- * One class, two C-linkage factories: EAD would name both
- * daObjFire_c_classInit (not_apply=global_classinit_name_collision).
- *
- * S41: RTTI daObjFire_c; D1 daObjFire_c::~daObjFire_c size 0x30 (slot 16),
- * D0 daObjFire_c::~daObjFire_c size 0x44 (slot 17); inline dtor in daObjFire_c.h
- * emits D1 then D0, no D2.
- *
- * FUNCTION ORDER IS DELIBERATELY THE REVERSE OF THE ROM'S.
- *
- * Particle::System::NewBlueFlame / NewRedFlame are the arm9 blue/red flame
- * particle wrappers (effects 0x117 / 0x118). The names are descriptive;
- * the ROM has none.
- */
-
 #include "daObjFire_c.h"
 #include "SpawnInfo.h"
 #include "daPly_c.h"
@@ -26,25 +5,17 @@
 #include "ParticleIds.h"
 #include "math/CalcLib.h"
 
-/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define OBJ_FIRE_BEHAVIOR_DISAPPEAR_TIMER_FRAMES 30
 
-/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_YOSHI_MOUTH_A 0x20000
 #define MFLAG_YOSHI_MOUTH_B 0x40000
-#define MFLAG_SPAT_OUT 0x80000 /* let out of Yoshi's mouth (ACTOR_FLAG_SPAT_OUT) */
+#define MFLAG_SPAT_OUT 0x80000
 
-
-/* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjFire_c_ActorId {
     ACTOR_PLAYER = 191,
     ACTOR_OBJ_BLUE_FIRE = 317,
 };
 
-/* Actor ID 0x13d is BLUE_FLAME, 0xbf is PLAYER. dActor_c::mFlags bit
- * 0x20000 is the first of the two yoshi-mouth states, set while Yoshi is
- * eating the actor. These int-returning predicates are what make the ROM materialize 0/1 before
- * testing it. */
 static inline int IsBlueFlame(dActor_c *actor) {
     return actor->actorID == ACTOR_OBJ_BLUE_FIRE;
 }
@@ -159,13 +130,3 @@ int daObjFire_c::Behavior() {
     mdCcAc_c.Update();
     return 1;
 }
-/* -------------------------------------------------------------------------- */
-/* Deleting destructor, vtable slot 17. No body here: the destructor is inline in
- * include/daObjFire_c.h, which is what makes mwccarm emit exactly the retail
- * D1/D0 pair in retail order and no D2. dActor_c's inline operator delete
- * supplies the actor-heap release after complete destruction. */
-
-/* -------------------------------------------------------------------------- */
-/* Complete destructor, vtable slot 16. No body here either -- same inline header
- * definition. The only member with a destructor is the dCcAc_c collider, and it
- * is destroyed before the dActor_c base. */

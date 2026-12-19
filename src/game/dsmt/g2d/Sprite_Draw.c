@@ -2,9 +2,6 @@
 #include "common.h"
 #include "nitro/gx/g3imm_cmd.h"
 
-/* Draws the sprite, then, when drawFlags & SPRITE_DRAW_SHADOW, a second black pass scaled
- * by shadowScaleX/Y and shifted by shadowOffset, its alpha lowered by
- * shadowAlphaDrop (medium-confidence "shadow", as Ov007Sprite.h says). */
 void Sprite_Draw(Ov007Sprite *sprite) {
     Vector3_16 v;
     int shadowAlpha;

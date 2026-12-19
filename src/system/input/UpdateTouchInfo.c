@@ -1,11 +1,8 @@
-/* Rebuild the four per-player touch records described in PlayerInput.h from
- * the sample Link_GetPlayerTouch returns for each player: held, edge (old held ^ new
- * held), x and y, each truncated to a byte. */
 #include "types.h"
 #include "PlayerInput.h"
 #include "nitro/spi/tp.h"
 
-#define TOUCH_PLAYERS 4 /* gTouchInfo has one record per player */
+#define TOUCH_PLAYERS 4
 
 extern TPData *Link_GetPlayerTouch(int idx);
 

@@ -1,20 +1,7 @@
-/* HAND-ASM PRIMITIVE: byte-faithful asm-block match. Per asm policy.
-
-   The thread execution context (the Nitro SDK's os_context.c), in arm9
- * .text. All three routines are hand-written assembly in
- * the SDK itself; mwccarm emits asm bodies in source order, the order pret's
- * pokediamond os_context.c writes them in. A later SDK revision adds a
- * `tst newsp, #4 / subne newsp, newsp, #4` 8-byte-alignment fixup to
- * OS_InitContext that this build predates.
- */
 #include "nitro/os/context.h"
 #include "nitro/hw/armArch.h"
 #include "nitro/hw/mmap_tcm.h"
 
-/* Stores the entry pc+4 and the two stack pointers (the SVC stack at the top
-   of the thread's stack, the thread's own sp HW_SVC_STACK_SIZE below it),
-   derives the initial CPSR from the Thumb bit of the entry address, and
-   clears r0-r12 and lr. */
 asm void OS_InitContext(register OSContext *context, register u32 newpc, register u32 newsp)
 {
     add newpc, newpc, #4
@@ -44,9 +31,6 @@ asm void OS_InitContext(register OSContext *context, register u32 newpc, registe
     bx lr
 }
 
-/* Saves the divider and square-root context through CP_SaveContext, then the
-   CPSR, the SVC stack pointer and r0-r14, with the return address set past
-   the `mov r0, #0` so a later OS_LoadContext resumes here returning 1. */
 asm int OS_SaveContext(register OSContext *context)
 {
     stmdb sp!, {r0, lr}
@@ -69,10 +53,6 @@ asm int OS_SaveContext(register OSContext *context)
     bx lr
 }
 
-/* Puts the divider and square-root context back through CPi_RestoreContext,
-   then switches to SVC mode with interrupts off, loads the saved CPSR into
-   the SPSR, the SVC stack pointer and the user registers, and returns into
-   the context with the exception return. */
 asm void OS_LoadContext(register OSContext *context)
 {
     stmdb sp!, {r0, lr}

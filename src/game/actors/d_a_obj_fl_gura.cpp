@@ -1,21 +1,3 @@
-//cpp
-/**
- * Lethal Lava Land's tilting slab.
- *
- * No fields. InitResources / CleanupResources hand this overlay's
- * model and collision files to daObjGuragura_c's shared ov002 helpers.
- * InitResourcesFrom loads slot 0 with dExtSimpleModel_c::LoadFile, slot 1 with
- * dBgW_Kc::LoadFile, slot 2 as CLPS into SetFile. ov064 sinit
- * constructs those SharedFilePtrs as file IDs 1523 / 1524.
- *
- * daObjFl_Gura_c_classInit is reconstructed (RTTI daObjFl_Gura_c,
- * FL_GURA registry). Retail does not store that spelling.
- *
- * What stays: sFlGuraResources is overlay .rodata this TU does not
- * own; the BMD/KCL SharedFilePtrs and CLPS_Block are still data_ov064_*.
- */
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum d_a_obj_fl_gura_AssetId { ASSET_FL_GURA_BMD = 0x05f3, ASSET_FL_GURA_KCL = 0x05f4 };
 
 #include "CLPS.h"
@@ -33,7 +15,7 @@ daObjFl_Gura_c *daObjFl_Gura_c_classInit() {
 
 extern "C" SpawnInfo<daObjFl_Gura_c> g_profile_FL_GURA = {
     daObjFl_Gura_c_classInit,
-    0x0048, /* FL_GURA registry id 72 */
+    0x0048,
     0x0118,
     2,
     0x00080000,
@@ -50,10 +32,8 @@ s32 daObjFl_Gura_c::CleanupResources() {
     return CleanupResourcesFrom((ResourceDescriptor *)&sFlGuraResources);
 }
 
-/* The retail initializer constructs the model first, then the collision
- * file. */
-ModelFile gFlGuraModelFile(ASSET_FL_GURA_BMD);    /* model */
-ClsnFile gFlGuraCollisionFile(ASSET_FL_GURA_KCL); /* collision */
+ModelFile gFlGuraModelFile(ASSET_FL_GURA_BMD);
+ClsnFile gFlGuraCollisionFile(ASSET_FL_GURA_KCL);
 
 CLPS_Block sFlGuraClpsBlock = {
     CLPS_TAG,

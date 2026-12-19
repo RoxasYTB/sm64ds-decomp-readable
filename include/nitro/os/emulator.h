@@ -1,23 +1,12 @@
 #ifndef NITRO_OS_EMULATOR_H
 #define NITRO_OS_EMULATOR_H
 
-/*
- * Console detection, the Nitro SDK's os_emulator.c, under the SDK's own
- * names (ntrtwl/NitroSDK nitro/os/common/emulator.h). The bodies are
- * in src/engine/os/OS_Emulator.cpp.
- *
- * OS_GetConsoleType answers the machine in the high nibble, the device in
- * the GBA slot in bits 24-25 and the main memory size in the low bits.
- * OS_IsRunOnEmulator answers the SDK's BOOL as an int.
- */
-
 #include "types.h"
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-/* OSi_ConsoleTypeCache before the first OS_GetConsoleType. */
 #define OSi_CONSOLE_NOT_DETECT 0xffffffff
 
 #define OS_CONSOLE_ENSATA     0x10000000
@@ -38,4 +27,4 @@ u32 OS_GetConsoleType(void);
 }
 #endif
 
-#endif /* NITRO_OS_EMULATOR_H */
+#endif

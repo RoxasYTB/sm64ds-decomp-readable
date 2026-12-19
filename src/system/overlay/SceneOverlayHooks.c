@@ -1,6 +1,5 @@
 #include "types.h"
 
-/* ProfileId.h values, spelled here so that no enum joins this file: the scenes, then the minigame profiles. */
 #define SCENE_PROFILE_DSMT       1
 #define SCENE_PROFILE_TITLE      2
 #define SCENE_PROFILE_STAGE      3
@@ -10,10 +9,10 @@
 #define SCENE_PROFILE_RESULT     7
 #define SCENE_PROFILE_GAME_OVER  8
 #define SCENE_PROFILE_MULTIBOOT  0x168
-#define MG_PROFILE_FIRST         0x169 /* PROFILE_MG_CUP + 1 .. PROFILE_MG_*: the minigame scenes */
+#define MG_PROFILE_FIRST         0x169
 #define MG_PROFILE_LAST          0x186
-#define SCENE_HOOK_STOP          3 /* the create hook's result that stops the create */
-#define SCENE_HOOK_CONTINUE      2 /* the create hook's result that lets it go on */
+#define SCENE_HOOK_STOP          3
+#define SCENE_HOOK_CONTINUE      2
 
 extern void LoadOverlay(int id);
 extern void UnloadOverlay(int id);
@@ -64,7 +63,6 @@ int GetSceneOverlayID(int id) {
     return -1;
 }
 
-/* Load overlay id, if any (-1 is none); overlay 6 loads overlay 4 first. */
 void LoadOverlayGroup(int id) {
     if (id == -1)
         return;
@@ -73,8 +71,6 @@ void LoadOverlayGroup(int id) {
     LoadOverlay(id);
 }
 
-/* Unload overlay id, if any (-1 is none); overlay 6 takes overlay 4 out
-   with it. */
 void UnloadOverlayGroup(int id) {
     if (id == -1)
         return;
@@ -84,12 +80,6 @@ void UnloadOverlayGroup(int id) {
     UnloadOverlay((int)&OVERLAY_4_ID);
 }
 
-/* The create hook InstallSceneOverlayHooks installs: before process id is created
-   (RunBeforeCreateHook), load its scene overlay (GetSceneOverlayID), unless it
-   is the one the delete hook kept loaded, which is taken over instead.
-   The overlay kept before it is unloaded. Id 6 also loads overlay 75
-   once. A failed load (Link_HasFileReadFailed) returns 3, which stops the create;
-   else 2. */
 int LoadSceneOverlayBeforeCreate(int id) {
     int ov;
     int old;
@@ -120,10 +110,6 @@ int LoadSceneOverlayBeforeCreate(int id) {
     return SCENE_HOOK_CONTINUE;
 }
 
-/* The delete hook InstallSceneOverlayHooks installs (RunAfterDeleteHook, after a process
-   is cleaned up): keep the process's scene overlay loaded in gKeptSceneOverlay
-   for the next create hook, unloading the one kept before. Deleting id 1
-   also unloads overlay 75. */
 void KeepSceneOverlayAfterDelete(int id) {
     if (id == SCENE_PROFILE_DSMT && gOverlay75Loaded != 0) {
         UnloadOverlayGroup((int)&OVERLAY_75_ID);
@@ -139,7 +125,6 @@ void KeepSceneOverlayAfterDelete(int id) {
     gKeptSceneOverlay = id;
 }
 
-/* Run both create hooks for one scene ID. */
 void RunSceneOverlayHooks(int actorID) {
     LoadSceneOverlayBeforeCreate(actorID);
     KeepSceneOverlayAfterDelete(actorID);

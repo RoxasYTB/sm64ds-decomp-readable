@@ -1,13 +1,6 @@
 #ifndef NITRO_SPI_TP_H
 #define NITRO_SPI_TP_H
 
-/*
- * The touch panel API: the Nitro SDK's nitro/spi/ARM9/tp.h, its types and
- * the prototypes of the functions this ROM keeps (src/engine/spi/TP.c), and
- * the synchronous wrappers the SDK header defines inline over them. The
- * SDK's BOOL return is spelled int: no shared header here defines BOOL.
- */
-
 #include "types.h"
 
 #ifdef __cplusplus
@@ -54,24 +47,21 @@ typedef enum {
     TP_STATE_AUTO_WAIT_END
 } TPState;
 
-/* One panel sample: the axes, then TP_TOUCH_* and TP_VALIDITY_*. */
 typedef struct TPData {
-    u16 x;        /* 0x0 */
-    u16 y;        /* 0x2 */
-    u16 touch;    /* 0x4 */
-    u16 validity; /* 0x6 */
+    u16 x;
+    u16 y;
+    u16 touch;
+    u16 validity;
 } TPData;
 
 #define TP_CALIBRATE_DOT_SCALE_SHIFT 8
 #define TP_CALIBRATE_ORIGIN_SCALE_SHIFT 2
 
-/* The screen origin and dot size, in raw panel units, that
-   TP_CalcCalibrateParam derives from two point pairs. */
 typedef struct NvTpData {
-    s16 x0;       /* 0x0 */
-    s16 y0;       /* 0x2 */
-    s16 xDotSize; /* 0x4 */
-    s16 yDotSize; /* 0x6 */
+    s16 x0;
+    s16 y0;
+    s16 xDotSize;
+    s16 yDotSize;
 } TPCalibrateParam;
 
 typedef void (*TPRecvCallback)(TPRequestCommand command, TPRequestResult result, u16 index);
@@ -116,4 +106,4 @@ typedef char TPData_size_must_be_0x8[sizeof(struct TPData) == 0x8 ? 1 : -1];
 }
 #endif
 
-#endif /* NITRO_SPI_TP_H */
+#endif

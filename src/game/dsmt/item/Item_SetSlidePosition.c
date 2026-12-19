@@ -1,7 +1,5 @@
 #include "Ov007Item.h"
 
-/* Puts the item at its home position plus the slide offset scaled by t
- * (Q12, clamped to 0..1). */
 void Item_SetSlidePosition(Ov007Item *item, int t) {
     Ov007ItemLayout *layout = item->layout;
     int dx = layout->slideX << 12;

@@ -4,9 +4,6 @@
 extern void Grid_Clear(Ov007Grid *grid);
 extern Ov007PointList *PointList_Create(int springMode, int count, int pointMass, int flags);
 
-/* Builds a columns x rows grid of points of mass pointMass (Q12). The row
- * lists make the points; each column list shares them, point i of every
- * row. */
 Ov007Grid *Grid_Create(int springMode, int columns, int rows, int pointMass) {
     int i;
     int j;

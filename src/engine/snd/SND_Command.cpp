@@ -1,23 +1,3 @@
-//cpp
-/* The ARM9 sound command queue (the Nitro SDK's SND_command.c), in arm9
- * .text.
- *
- * The 256 SNDCommand records start on the free list. SND_AllocCommand takes
- * one, SND_PushCommand appends it to the reserve list, and
- * SND_FlushCommand hands the whole reserve list to the ARM7 over the sound
- * PXI FIFO and parks it in the waiting queue. SND_RecvCommandReply takes
- * back each list the ARM7 has finished, as counted by the shared work's
- * finished-command tag, and returns its records to the free list.
- *
- * pret's pokediamond SND_command.c defines these fifteen functions in this
- * order. mwccarm emits the bodies in reverse, so the ROM runs from the
- * static AllocCommand up to SND_CommandInit.
- * This SDK is older than pret's. Nothing disables interrupts around the
- * lists, nothing spins with OS_SpinWait while the FIFO is full, and
- * SND_FlushCommand has no SND_CMD_FLAG_IMMEDIATE. There is no
- * IsCommandAvailable: SND_AllocCommand and InitPXI give up when
- * OS_IsRunOnEmulator says so.
- */
 #include "types.h"
 #include "nitro/os/cache.h"
 #include "nitro/os/system.h"
@@ -25,23 +5,19 @@
 #include "nitro/snd/command.h"
 #include "nitro/pxi/fifo.h"
 
-#define SND_TAG_HALF_RANGE 0x80000000 /* tags are compared modulo 2^32: a difference below this means "later" */
-#define SND_PXI_POLL_CYCLES 100 /* OS_SpinWait cycles between polls of the ARM7 sound callback */
+#define SND_TAG_HALF_RANGE 0x80000000
+#define SND_PXI_POLL_CYCLES 100
 
 typedef int BOOL;
 #define FALSE 0
 
 extern "C" {
-
 #define SND_CMD_COUNT 256
 #define SND_CMD_WAIT_QUEUE_COUNT 8
 #define SND_CMD_FLAG_NOBLOCK 0x0
 #define SND_CMD_FLAG_BLOCK 0x1
-/* This SDK's number for pret's SND_CMD_SET_SHARED_WORK (0x1d). */
 #define SND_CMD_SET_SHARED_WORK 0x19
 
-/* ARM7 status block. 32-byte aligned: SND_CommandInit flushes it and the
- * readers invalidate the whole block. */
 typedef struct {
     s16 variable[16];
     u32 tickCounter;
@@ -57,24 +33,23 @@ typedef struct {
     s16 globalVariable[16];
 } SNDSharedWork;
 
-/* C linkage: a C++ definition of these POD objects emits an empty __sinit. */
 #pragma cplusplus off
-SNDCommand *sSndFreeList; /* sFreeList */
-u32 sFinishedTag;         /* sFinishedTag */
-SNDCommand *sReserveList; /* sReserveList */
-SNDCommand *sReserveListEnd; /* sReserveListEnd */
-SNDCommand *sFreeListEnd; /* sFreeListEnd */
-s32 sWaitingCommandListQueueRead;         /* sWaitingCommandListQueueRead */
-s32 sWaitingCommandListQueueWrite;         /* sWaitingCommandListQueueWrite */
-s32 sWaitingCommandListCount;         /* sWaitingCommandListCount */
-u32 sCurrentTag;         /* sCurrentTag */
+SNDCommand *sSndFreeList;
+u32 sFinishedTag;
+SNDCommand *sReserveList;
+SNDCommand *sReserveListEnd;
+SNDCommand *sFreeListEnd;
+s32 sWaitingCommandListQueueRead;
+s32 sWaitingCommandListQueueWrite;
+s32 sWaitingCommandListCount;
+u32 sCurrentTag;
 SNDCommand *sWaitingCommandListQueue[SND_CMD_WAIT_QUEUE_COUNT + 1];
 SNDSharedWork sSharedWork __attribute__((aligned(32)));
 SNDCommand sCommandArray[SND_CMD_COUNT];
 #pragma cplusplus on
 
-extern SNDCommand sCommandArrayLast;     /* sCommandArray[SND_CMD_COUNT - 1] */
-extern SNDSharedWork *SNDi_SharedWork; /* SNDi_SharedWork */
+extern SNDCommand sCommandArrayLast;
+extern SNDSharedWork *SNDi_SharedWork;
 
 void SNDi_CallAlarmHandler(s32 idx);
 void SNDi_InitSharedWork(SNDSharedWork *sw);

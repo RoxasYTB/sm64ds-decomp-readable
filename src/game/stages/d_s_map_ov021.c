@@ -1,22 +1,15 @@
-/* Stage data of level 13, "Cave" in the debug stage select (files data/stage/cave/:
- * Hazy Maze Cave). The level record dScStage_c loads, its object tables (level-wide,
- * per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
 #include "private/BTA_File.h"
 #include "types.h"
 
-/* The level files the record names: model, collision, minimap tiles and
- * palette, named after their ROM paths. */
 enum {
     ASSET_CAVE_ALL_BMD = 0x0709,
     ASSET_CAVE_KCL = 0x0706,
     ASSET_CAVE_ICG_BIN = 0x070a,
     ASSET_CAVE_ICL_BIN = 0x070b,
 };
-
-/* Definition order is what makes the compiler's size sort match address order. */
 
 extern u16 sCaveMinimapTiles[2];
 extern const u16 sCaveArea5TexAnimRotations[2];
@@ -374,7 +367,6 @@ SimpleEntry sCaveArea1SimpleObjects[10] = {
 };
 
 StandardEntry sCaveEntrances[5] = {
-    /* 0: from Castle B1, sCastleB1Exits[4] */
     {0x0000, (s16)0xe428, 0x0ed8, 0x1bda, 0x0000, 0x6000, 0x0000, 0x0500},
     {0x0000, (s16)0xe318, 0x083e, 0x1b8a, 0x0000, 0x6000, 0x0000, 0x0000},
     {0x0000, (s16)0xe3e0, 0x083e, 0x1c20, 0x0000, 0x6000, 0x0000, 0x0000},

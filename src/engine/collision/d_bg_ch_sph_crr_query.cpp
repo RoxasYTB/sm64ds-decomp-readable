@@ -1,20 +1,3 @@
-//cpp
-/* Collision middle run.
- * SurfaceInfo_GetNormal opens it and dBgCh_Gnd::DetectClsn closes it.
- * dBgW::Disable starts the next file.
- * d_bg_ch_lin.cpp and d_bg_ch_sph_crr.cpp stay separate: their this-adjustment
- * thunks are anchored at the end of those files, and this stretch has none.
- *
- * Deferred codegen emits .text in reverse source order, so the definitions
- * below run ROM-descending. dBgPc, dBgPi and CLPS_BlockRef keep the
- * lifecycle order the compiler emits for each class.
- *
- * The query scans keep the spellings that match: int pos rather than a
- * pointer local, the zero/one locals, and gActiveMeshColliders by its address
- * name. SurfaceInfo::CopyFrom copies the five-word surface with a u64 so the
- * loads and stores interleave.
- */
-
 #include "dBgCh_Lin.h"
 #include "dBgCh_SphCrr.h"
 #include "dBgCh_Gnd.h"
@@ -32,23 +15,14 @@ extern CLPS gDefaultClps;
 }
 int dBgS_ChkPolySafe(dBgPi *hit);
 
-#define ACTOR_FLAG_CLIP_RENDER 0x02 /* dActor_c::mFlags: a clip-tested actor */
-/* A CLPS block: its header (entry size at +4), then the 8-byte entries. */
+#define ACTOR_FLAG_CLIP_RENDER 0x02
 #define CLPS_ENTRY_SIZE_OFFSET 4
 #define CLPS_ENTRY_SIZE        8
 #define CLPS_HEADER_SIZE       8
 
-/* The scans test the owner's profile bit 0x02 (clip-tested actor) through
-   an int-returning predicate: the ROM materialises its 0/1 before branching. */
 static inline int IsFlagSet(dActor_c *actor, u32 bit) {
     return (actor->mFlags & bit) != 0;
 }
-
-/* Ground and line scans use the real dBgW virtual interface and dActor_c
-   clip-volume fields, as the sphere scans do below. PFN retains its pending
-   stored-callback reconstruction. Position reads go through a
-   `const Vector3 *` to owner->mPos: direct owner->mPos.x/y/z accesses remove
-   one address-setup instruction from each of three scans. */
 
 int dBgCh_Gnd::DetectClsn()
 {
@@ -93,7 +67,6 @@ int dBgCh_Gnd::DetectClsn()
     return ret;
 }
 
-/* Inferred name: reset the ground query and scan only collider slot zero. */
 int dBgCh_Gnd::DetectClsnSlot0() {
     int r = 0;
     dBgW *o;
@@ -117,8 +90,6 @@ int dBgCh_SphCrr::DetectClsn()
     int result = 0;
     int hits;
 
-    /* slot 0 first, then the rest of the table; e is reused for the sphere
-       centre below -- the one local keeps the compiler's register shape */
     char *e = (char *)gActiveMeshColliders[0];
     if (e != 0) {
         if (!IsOwnedBy(((dBgW *)e)->GetActor())) {
@@ -168,7 +139,6 @@ int dBgCh_SphCrr::DetectClsn()
                     continue;
             }
         }
-        /* the scoped temporary keeps the ROM's register shape */
         {
             int t = o->DetectClsn(*this);
             hits = t;
@@ -188,9 +158,6 @@ int dBgCh_SphCrr::DetectClsn()
     return result;
 }
 
-/* DetectClsn against collider slot 0 only: the stage mesh, which
-   dScStage_c::LoadClsnAndObjects registers first and without an owner.
-   Inferred name, after dBgCh_Gnd::DetectClsnSlot0. */
 int dBgCh_SphCrr::DetectClsnSlot0() {
     dBgW *o = gActiveMeshColliders[0];
     int result = 0;
@@ -209,8 +176,6 @@ int dBgCh_SphCrr::DetectClsnSlot0() {
     return result;
 }
 
-/* DetectClsn without its slot-0 head: the actor-owned colliders in slots
-   1..0x17, never the stage mesh. Inferred name. */
 int dBgCh_SphCrr::DetectClsnExceptSlot0() {
     int reach = ((dM3dGSph &)*this).radius + FX32_ONE;
     int result = 0;
@@ -223,8 +188,6 @@ int dBgCh_SphCrr::DetectClsnExceptSlot0() {
         if (IsOwnedBy(owner))
             continue;
         if (owner != 0 && IsFlagSet(owner, ACTOR_FLAG_CLIP_RENDER)) {
-            /* The address local must stay declared int -- a pointer local
-               diffs. Its value is the dM3dGSph base's centre. */
             int pos = (int)&((dM3dGSph &)*this).centre;
             Vector3 ownerPos;
             Vector3 *src = &owner->mPos;
@@ -320,8 +283,6 @@ bool dBgCh_Lin::DetectClsn()
     return result;
 }
 
-/* The line scan against collider slot 0 only, the stage mesh; the
-   dBgCh_SphCrr and dBgCh_Gnd scans have the same split. Inferred name. */
 int dBgCh_Lin::DetectClsnSlot0() {
     dBgW *e = gActiveMeshColliders[0];
     int result = 0;
@@ -338,8 +299,6 @@ int dBgCh_Lin::DetectClsnSlot0() {
     return result;
 }
 
-/* DetectClsn without its slot-0 head: the actor-owned colliders in slots
-   1..0x17 only. Inferred name. */
 int dBgCh_Lin::DetectClsnExceptSlot0() {
     int result = 0;
     int i;
@@ -390,47 +349,30 @@ int dBgCh_Lin::DetectClsnExceptSlot0() {
     return result;
 }
 
-/* dBgCh_Actr_UpdateDiscreteNoLava_veneer -- tail-call veneer to dBgCh_Actr::UpdateDiscreteNoLava.
- * r0 (the dBgCh_Actr) passes straight through to the member. */
 extern "C" void dBgCh_Actr_UpdateDiscreteNoLava_veneer(dBgCh_Actr *self) {
     self->UpdateDiscreteNoLava();
 }
 
-/* UpdateDiscreteNoLava2Veneer -- tail-call veneer to dBgCh_Actr::UpdateDiscreteNoLava_2.
- * r0 (the dBgCh_Actr) passes straight through to the member. */
 void dBgCh_Actr::UpdateDiscreteNoLava2Veneer() {
     UpdateDiscreteNoLava_2();
 }
 
-/* dBgCh_Actr_UpdateContinuousExceptSlot0_Veneer -- tail-call veneer to dBgCh_Actr::UpdateContinuousExceptSlot0.
- * r0 (the dBgCh_Actr) passes straight through to the member. */
 void dBgCh_Actr_UpdateContinuousExceptSlot0_Veneer(dBgCh_Actr *self) {
     self->UpdateContinuousExceptSlot0();
 }
 
-/* dBgCh_Actr_UpdateContinuous_Veneer -- tail-call veneer to dBgCh_Actr::UpdateContinuous.
- * r0 (the dBgCh_Actr) passes straight through to the member. */
 extern "C" void dBgCh_Actr_UpdateContinuous_Veneer(dBgCh_Actr *self) {
     self->UpdateContinuous();
 }
 
-/* dBgCh_Actr_UpdateContinuousNoLava_Veneer -- tail-call veneer to dBgCh_Actr::UpdateContinuousNoLava.
- * r0 (the dBgCh_Actr) passes straight through to the member. */
 extern "C" void dBgCh_Actr_UpdateContinuousNoLava_Veneer(dBgCh_Actr *self) {
     self->UpdateContinuousNoLava();
 }
 
-/* dBgCh_Actr_UpdateExtraContinous_Veneer -- tail-call veneer to dBgCh_Actr::UpdateExtraContinous.
- * r0 (the dBgCh_Actr) passes straight through to the member. */
 extern "C" void dBgCh_Actr_UpdateExtraContinous_Veneer(dBgCh_Actr *self) {
     self->UpdateExtraContinous();
 }
 
-/* Bound-to dispatch: gates on dBgS_ChkPolySafe, indexes the enabled-collider
-   table with dBgPi's collider index and calls its BeforeClsn virtual method.
-   Named after TWW's dBgS::MoveBgCrrPos, which runs the same guards and calls
-   the collider's position correction; the dBgS_ prefix is coined (there is
-   no dBgS object here, the table is a global). */
 void dBgS_MoveBgCrrPos(dBgPi *hit, Vector3 *pos, Vector3_16 *motionAng, Vector3_16 *ang) {
     int idx;
     dBgW *obj;
@@ -447,10 +389,6 @@ void dBgS_MoveBgCrrPos(dBgPi *hit, Vector3 *pos, Vector3_16 *motionAng, Vector3_
     obj->BeforeClsn(*hit, gActiveMeshColliders[idx]->GetActor(), *pos, motionAng, ang);
 }
 
-/* Enabled-collider gate: the record must be valid, name a live table slot,
-   and re-identify against its entry. Named after TWW's cBgS::ChkPolySafe,
-   same checks in the same order; the dBgS_ prefix is coined. Member-called: the mangled free
-   spellings emit the same bl and read worse under decl agreement. */
 int dBgS_ChkPolySafe(dBgPi *hit) {
     int idx;
     dBgW *collider;
@@ -469,11 +407,6 @@ int dBgS_ChkPolySafe(dBgPi *hit) {
     return hit->IsHitBy(clsnID, owner, collider);
 }
 
-/* The free helper that ends the CLPS_BlockRef run: gates on dBgS_ChkPolySafe,
-   indexes the enabled-collider table with dBgPi's collider index and
-   dispatches the entry's stored callback. Named after
-   TWW's dBgS::RideCallBack (the stored callback is its ride callback); the
-   dBgS_ prefix is coined. */
 void dBgS_RideCallBack(dBgPi *hit, dActor_c *rider) {
     int idx;
     dBgW *entry;
@@ -497,10 +430,6 @@ CLPS_BlockRef &CLPS_BlockRef::operator=(CLPS_Block &block)
     return *this;
 }
 
-/* CLPS entry lookup: hands back entry idx of the block's 8-byte-entry
-   table, or the default entry gDefaultClps (reset by CLPS::SetDefault) when
-   the block is missing or its entries are not 8 bytes. Written first to
-   land last in the ROM (reverse emission). */
 void CLPS_GetEntry(void *block, int idx, void **out) {
     unsigned char *table = *(unsigned char **)block;
     if (table == 0 || *(unsigned short *)(table + CLPS_ENTRY_SIZE_OFFSET) != CLPS_ENTRY_SIZE) {
@@ -545,8 +474,6 @@ void dBgPi::CopyTo(dBgPi &dst) const
 
 dBgPi &dBgPi::operator=(const dBgPi &other)
 {
-    /* CLPS is one 64-bit record. This spelling also preserves its two loads
-       before either store when source and destination might overlap. */
     *reinterpret_cast<u64 *>(&surface.clps) =
         *reinterpret_cast<const u64 *>(&other.surface.clps);
     surface.normal.x = other.surface.normal.x;
@@ -603,15 +530,10 @@ u32 dBgPi::GetClsnID() const
     return clsnID;
 }
 
-/* The owner of the collider that produced this result; it ends the dBgPi
-   run. d_a_mky.cpp is its caller. */
 dActor_c *dBgPi::GetOwner() const {
     return owner;
 }
 
-/* The constructor is defined before the destructor so the deferred
- * emission order lands the D2,D1 group below the C1,C2 group, matching
- * the ROM's layout (mwccarm emits .text in reverse source order). */
 dBgPc::dBgPc()
 {
     surface.clps.w0 = CLPS_DEFAULT_W0;
@@ -625,8 +547,6 @@ dBgPc::~dBgPc()
 {
 }
 
-/* Fill a SurfaceInfo from a CLPS entry, passed by value as its two words,
-   and a face normal. Opens the dBgPc run. */
 void SurfaceInfo_Set(SurfaceInfo *info, CLPS clps, Vector3 *normal) {
     info->clps.w0 = clps.w0;
     info->clps.w1 = clps.w1;
@@ -635,8 +555,6 @@ void SurfaceInfo_Set(SurfaceInfo *info, CLPS clps, Vector3 *normal) {
     info->normal.z = normal->z;
 }
 
-/* The default CLPS entry: the same two words dBgPc's constructor stores.
-   Coined name. */
 void CLPS::SetDefault() {
     w0 = CLPS_DEFAULT_W0;
     w1 = CLPS_DEFAULT_W1;
@@ -682,11 +600,6 @@ int CLPS::IsCameraOnly() const {
     return w0 & CLPS_CAMERA_ONLY;
 }
 
-/* Five-word surface copy: one 64-bit record plus three words. Spelled with
-   the u64 unit (not the C struct-assign the shard used): C++ schedules the
-   struct form load/load/store while the cartridge is load/store
-   interleaved, and the u64 spelling recovers it byte-identically. Coined
-   name; dBgPi::RecordHit is its caller. */
 void SurfaceInfo::CopyFrom(const SurfaceInfo &src) {
     *reinterpret_cast<u64 *>(&clps) = *reinterpret_cast<const u64 *>(&src.clps);
     normal.x = src.normal.x;
@@ -694,9 +607,6 @@ void SurfaceInfo::CopyFrom(const SurfaceInfo &src) {
     normal.z = src.normal.z;
 }
 
-/* SurfaceInfo::CopyNormalTo(Vector3 &out) const -- copy the face normal out.
- * The normal sits at 0x08, after the 8-byte CLPS entry; see include/SurfaceInfo.h
- * for how both halves of this 0x14-byte struct are pinned. */
 void SurfaceInfo::CopyNormalTo(Vector3 &out) const
 {
     out.x = normal.x;
@@ -705,5 +615,5 @@ void SurfaceInfo::CopyNormalTo(Vector3 &out) const
 }
 
 int SurfaceInfo_GetNormal(int p) {
-    return p + 8; // the normal is at offset 8 of the SurfaceInfo at p
+    return p + 8;
 }

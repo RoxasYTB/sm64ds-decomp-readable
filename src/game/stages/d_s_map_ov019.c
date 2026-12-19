@@ -1,24 +1,15 @@
-/* Stage data of level 11, "Snow Slider" in the debug stage select (files
- * data/stage/snow_slider/: the Cool, Cool Mountain slide). The level record dScStage_c
- * loads, its object tables (level-wide, per area, per star) and the blocks its actors
- * use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
 #include "private/BTA_File.h"
 #include "types.h"
 
-/* The level files the record names: model, collision, minimap tiles and
- * palette, named after their ROM paths. */
 enum {
     ASSET_SNOW_SLIDER_ALL_BMD = 0x07c4,
     ASSET_SNOW_SLIDER_KCL = 0x07c2,
     ASSET_SNOW_SLIDER_ICG_BIN = 0x07c5,
     ASSET_SNOW_SLIDER_ICL_BIN = 0x07c6,
 };
-
-/* Definition order is what makes the compiler's size sort match address order.
- */
 
 extern u16 sSnowSliderMinimapTiles[1];
 extern u32 sSnowSliderStarCamera[1];
@@ -80,7 +71,6 @@ StandardEntry sSnowSliderArea0Star3Objects[1] = {
 };
 
 StandardEntry sSnowSliderEntrances[4] = {
-    /* 0: from Snow Mt, sSnowMtExits[0] */
     {0x0000, (s16)0xe9bc, 0x1e3d, (s16)0xe890, 0x0000, 0x4000, 0x0000, 0x0200},
     {0x0000, (s16)0xe9bc, 0x1964, (s16)0xe82c, 0x0000, 0x4000, 0x0000, 0x0000},
     {0x0000, (s16)0xe9bc, 0x1964, (s16)0xe8f4, 0x0000, 0x4000, 0x0000, 0x0000},

@@ -4,11 +4,8 @@
 #include "dActor_c.h"
 #include "dCcAc_c.h"
 
-/**
- * Invisible climbable pole. Mario grabs mClsn.
- */
 struct daBar_c : dActor_c {
-    dCcAc_c mClsn;   /* 0x0d4 climb cylinder */
+    dCcAc_c mClsn;
 
     virtual ~daBar_c() {}
     virtual s32 InitResources();
@@ -20,4 +17,4 @@ struct daBar_c : dActor_c {
 
 typedef char daBar_c_size_must_be_0x108[sizeof(daBar_c) == 0x108 ? 1 : -1];
 
-#endif /* DABAR_C_H */
+#endif

@@ -1,31 +1,5 @@
-//cpp
-/* fBase_c::SceneNode -- the intrusive scene-graph node every actor carries.
- *
- * Six functions, written in descending address order because mwccarm emits
- * .text in reverse source order: the two members, the tree's add and remove,
- * and its two pre-order walk steps. Every one works the node's
- * parent/child/prev/next links. Below the run, LinkedList_InsertAfter and its
- * neighbours are two-word list primitives, a different node shape. Reset
- * clears the four links and deliberately leaves the owner back-pointer at
- * +0x10 alone; fBase_c's own constructor writes that one (see the Manager
- * ctor in include/fBase_c.h).
- *
- * Names: fBase_c::SceneNode is a coined name. The ROM has RTTI for fBase_c
- * but none for the node, and no ROM string names it. The name came in with
- * the project's first import as ActorBase::SceneNode; #1576 renamed the
- * outer class ActorBase to fBase_c, the cartridge's name for it, and kept
- * the node's coined name. The lead for its real
- * name is cLib's cTreeNd_c: if this unit is c_tree.cpp, the add, remove
- * and walk steps below are cTreeMg_c's and cTreeNd_c's.
- *
- * deslop leftovers: the two members are real and fully typed, but the
- * tree's add/remove (AddTreeNode, RemoveTreeNode) still work through
- * shadow structs.
- */
 #include "fBase_c.h"
 
-/* SceneNode's declaration lives in fBase_c.h, which this pass cannot add
-   methods to. TreeNd is that node: parent, child, prev, next, owner. */
 struct TreeNd {
     TreeNd *parent;
     TreeNd *child;
@@ -37,8 +11,6 @@ struct TreeNd {
     TreeNd *GetTreeNextNotChild();
 };
 
-/* Five words: parent, child, prev, next, owner. fBase_c.h asserts the whole
-   0x50 actor root; this pins the nested node itself. */
 typedef char SceneNode_size_must_be_0x14[sizeof(fBase_c::SceneNode) == 0x14 ? 1 : -1];
 
 fBase_c::SceneNode::SceneNode()
@@ -54,17 +26,12 @@ void fBase_c::SceneNode::Reset()
     next = 0;
 }
 
-/* ROM ordinals 2..3 -- the members' backward neighbours, absorbed in descending
- * address order (reverse emission). Each keeps its own namespace so the
- * file-local struct tags do not collide; the functions themselves keep C
- * linkage under their existing names. Bodies as recovered. */
-
 namespace Absorb0203b438 {
 struct N {
-    struct N *f0;   /* 0x0 */
-    struct N *f4;   /* 0x4 */
-    struct N *f8;   /* 0x8 */
-    struct N *fc;   /* 0xc */
+    struct N *f0;
+    struct N *f4;
+    struct N *f8;
+    struct N *fc;
 
     int AddTreeNode(struct N *b, struct N *c);
 };
@@ -93,8 +60,6 @@ int N::AddTreeNode(struct N *b, struct N *c) {
             this->f0 = b;
         }
     } else {
-        /* The else arm places this return ahead of the shared return 1,
-           as the ROM lays it out. */
         return 0;
     }
     return 1;
@@ -131,24 +96,12 @@ int Node::RemoveTreeNode(struct Node *n) {
         n->fc = 0;
         n->f0 = 0;
     } else {
-        /* Same layout as AddTreeNode: return 0 sits before return 1. */
         return 0;
     }
     return 1;
 }
 }
 
-/* The two pre-order walk steps over the same links, at the bottom of the
- * run. fBase_c::checkChildProcessCreateState (ActorBase.cpp) and ProcessTree::Thing::RunCallbacks
- * (fListNode.cpp) walk the scene tree with them. NSMBW's c_tree.cpp has
- * cTreeNd_c::getTreeNext and getTreeNextNotChild with the same two bodies,
- * last in a file whose six functions (ctor, forcedClear, addTreeNode,
- * removeTreeNode, getTreeNext, getTreeNextNotChild) are this run in reverse
- * emission order; nothing in this ROM names them, so they take cLib's
- * names. */
-
-/* The pre-order successor of this node: its first child, else the first node
- * after its subtree (GetTreeNextNotChild). */
 TreeNd *TreeNd::GetTreeNext() {
     TreeNd *p = child;
     if (p == 0)
@@ -156,8 +109,6 @@ TreeNd *TreeNd::GetTreeNext() {
     return p;
 }
 
-/* The first node after this node's subtree: its next sibling, else the next
- * sibling of the nearest ancestor that has one; 0 past the root. */
 TreeNd *TreeNd::GetTreeNextNotChild() {
     TreeNd *n;
     if (next)

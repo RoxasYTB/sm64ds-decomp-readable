@@ -4,9 +4,6 @@
 void Stroke_SetPolygonStyle(int color, int alpha);
 void Stroke_DrawRibbon(int count, VecFx32 *points, int halfWidth, int lastFraction);
 
-/* Draws every committed stroke but group `highlighted`, and the stroke being
- * drawn, in the normal colour; then the highlighted group on top in its own
- * colour. Strokes are ribbons `halfWidth` wide on each side. */
 void Picker_DrawHighlighted(Ov007Picker *self, int halfWidth, int color, int alpha, int highlighted,
                          unsigned short highlightColor, int highlightAlpha) {
     int i;

@@ -1,4 +1,3 @@
-/* libspl spl_random.c: random unit vectors. mwccarm emits reverse source order. */
 #include "nitro/fx/fx.h"
 #include "nitro/fx/fx_cp.h"
 #include "nitro/fx/fx_vec.h"
@@ -8,9 +7,6 @@
 
 extern u32 gSPLRandomState;
 
-/* A random unit vector: three draws from the SPL LCG, each shifted down 8,
- * for x, y and z, then normalized. The name is pret's SPL's
- * (its spl_random.c, pret-coined). */
 void SPLRandom_VecFx32(VecFx32 *out) {
     s32 x = gSPLRandomState * SPL_RAND_MUL + SPL_RAND_ADD;
     gSPLRandomState = x;
@@ -24,10 +20,6 @@ void SPLRandom_VecFx32(VecFx32 *out) {
     VEC_Normalize(out, out);
 }
 
-/* A random unit vector in the XY plane: two draws from the SPL LCG, each
- * shifted down 8, for x and y, z = 0, then normalized. The name is pret's
- * SPL's (its spl_random.c, pret-coined); pret's file defines
- * SPLRandom_VecFx32 first, and mwccarm emits in reverse source order. */
 void SPLRandom_VecFx32_XY(VecFx32 *out) {
     s32 x = gSPLRandomState * SPL_RAND_MUL + SPL_RAND_ADD;
     gSPLRandomState = x;

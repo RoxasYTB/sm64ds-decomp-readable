@@ -2,7 +2,7 @@
 #include "private/controller_input.h"
 #include "nitro/pad/pad_keys.h"
 
-#define PAD_PLAYERS 4 /* gPadData has one record per player */
+#define PAD_PLAYERS 4
 
 #define PAD_KEYS_LEFT_RIGHT (PAD_KEY_RIGHT | PAD_KEY_LEFT)
 #define PAD_KEYS_UP_DOWN    (PAD_KEY_UP | PAD_KEY_DOWN)
@@ -27,7 +27,6 @@ void UpdatePadData(void) {
             keys &= ~PAD_KEYS_LEFT_RIGHT;
         if ((keys & PAD_KEYS_UP_DOWN) == PAD_KEYS_UP_DOWN)
             keys &= ~PAD_KEYS_UP_DOWN;
-        /* L+R+START+SELECT: the soft reset combo (SoftReset.cpp). */
         if (keys == PAD_SOFT_RESET_COMBO)
             gSoftResetComboPressed = 1;
         old = gPreviousKeys[i];

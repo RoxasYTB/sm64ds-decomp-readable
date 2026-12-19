@@ -1,21 +1,13 @@
-/* Stage data of level 29, "Peach Slider Map" in the debug stage select (model and
- * collision in the vs3 archive, /ARCHIVE/vs3.narc). The level record dScStage_c loads,
- * its object tables (level-wide, per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "StageMap.h"
 #include "types.h"
 
-/* The level files the record names: model, collision, minimap tiles and
- * palette, named after their ROM paths. */
 enum {
     FILE_PEACH_SLIDER_ALL_BMD = 0x9002,
     FILE_PEACH_SLIDER_KCL = 0x9000,
     FILE_PEACH_SLIDER_ICG_BIN = 0x9003,
     FILE_PEACH_SLIDER_ICL_BIN = 0x9004,
 };
-
-/* Definition order is what makes the compiler's size sort match address order.
- */
 
 extern u16 sPeachSliderMinimapTiles[1];
 extern u32 sPeachSliderStarCamera[1];
@@ -85,12 +77,10 @@ ViewEntry sPeachSliderViews[5] = {
 };
 
 StandardEntry sPeachSliderEntrances[5] = {
-    /* 0: from Castle 1F, sCastle1fExits[9] */
     {0x0000, 0x157c, 0x1770, (s16)0xe9ee, 0x0000, (s16)0xc000, 0x0000, 0x0008},
     {0x0000, 0x157c, 0x1770, (s16)0xeb1a, 0x0000, (s16)0xc000, 0x00b6, 0x0010},
     {0x0000, 0x157c, 0x1770, (s16)0xe8c2, 0x0000, (s16)0xc000, 0x00b6, 0x0018},
     {0x0000, 0x157c, 0x1770, (s16)0xec46, 0x0000, (s16)0xc000, 0x00b6, 0x0020},
-    /* 4: from Play Room, sPlayroomExits[1] */
     {0x0000, 0x13ec, 0x1ce8, (s16)0xea84, 0x0000, (s16)0xc000, 0x0000, 0x0200},
 };
 

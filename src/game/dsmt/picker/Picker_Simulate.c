@@ -8,16 +8,10 @@ extern void Link_SpringXY(struct Ov007Link *link, int stiffness, int damping);
 extern void Follower_IntegrateXY(Ov007Follower *follower, int damping, int shift);
 extern void Follower_IntegrateXYZ(Ov007Follower *follower, int damping, int shift);
 
-/* A point clamped to the bounds keeps about -0.24 of its speed on that axis. */
 #define BOUNCE_BACK(velocity) FX_MUL(velocity, -1000)
 #define POS_LINK_STIFFNESS 3000
-#define PICKER_POS_LINK_DAMPING 2000 /* Q12 (0x7d0) */
+#define PICKER_POS_LINK_DAMPING 2000
 
-/* One simulation frame of the picker, in 1 << shift substeps with pos
- * offset by posOffset: each group's chain, head/tail and radial springs,
- * then its points integrated and clamped to the bounds (a clamped axis
- * bounces back at about -0.24 of its velocity); in mode 2 also `link`
- * and posPoint. */
 void Picker_Simulate(char *picker, int shift) {
     Ov007Picker *self = (Ov007Picker *)picker;
     int substepShift;

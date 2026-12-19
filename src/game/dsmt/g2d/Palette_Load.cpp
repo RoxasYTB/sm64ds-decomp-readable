@@ -1,11 +1,6 @@
-//cpp
 #include "nitro/gx/gx_load.h"
 #include "Ov007Display.h"
 
-/* Loads a palette record's colours into palette RAM at 0x20-byte row
- * `row`: target 0/1 the main engine's OBJ/BG palette, 2/3 the sub
- * engine's. `skip` moves the source on by bytes but shortens the copy by
- * colours; every ov007 caller passes 0. */
 void Palette_Load(Ov007Palette *pal, int target, unsigned int row, int skip) {
     unsigned int offset = row << 5;
     unsigned int size = (pal->colorCount - skip) << 1;

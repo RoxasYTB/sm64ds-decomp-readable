@@ -1,40 +1,3 @@
-//cpp
-/* dsmt_menu_main -- ov007 unit: 5 functions, .text only.
- *
- * The title menu's entry points. ov007 is the title and file-select menu
- * program that dScDSMT_c hosts; outside dScDSMT_c it has no ROM RTTI or
- * vtable, so no class name is claimed; the file is named after
- * its module.
- *
- * What the code does. These are the five functions dScDSMT_c calls into the
- * menu through. StartMenu brings the menu up: it installs the
- * caller's memory and file hooks, builds every module and seeds the work
- * block from the caller's boot flags. Menu_Update runs one frame of
- * input and menu logic and returns the choice once one is made;
- * Menu_Draw runs the frame's drawing; Menu_UpdateDisplay runs the
- * frame's display work (the screen fade, a queued display capture or
- * background mode) under a saved divider and square-root context; Menu_Shutdown fades
- * out, tears every module down and returns the flags to hand back.
- * sFrameReady is cleared as the bring-up, the frame's logic and the
- * teardown start, and set once the bring-up or the frame's drawing is done;
- * Menu_UpdateDisplay does nothing until it is set.
- *
- * Edges: the bss word is referenced by these five functions and
- * nothing else in the overlay, and the range is the one build/tu_map.json
- * cuts between its unattributed ov007 units (LayerSlot_Update up to
- * Menu_UpdateDisplay, and Display_Upload up to ~dScDSMT_c). The previous function, Work_CreateDisplay, is one
- * of the init dispatcher's builders; the next, Display_Upload, is the
- * display hook Menu_UpdateDisplay calls.
- *
- * Emission order: mwccarm 2004/b56 emits one .text section per function in
- * the reverse of source order, so the highest-address function is written
- * first here and the functions come out in ROM order.
- *
- * The five entry points' names (StartMenu, Menu_*) are coined from their
- * bodies; dScDSMT_c calls them. The callee names (Work_Create, MenuGfx_*, MenuSound_*, ScreenFade_*,
- * Display_*, Pad_Update) are coined from their bodies; ov007 records no
- * names.
- */
 #include "types.h"
 #include "nitro/gx/g2.h"
 #include "Ov007Work.h"
@@ -46,18 +9,14 @@
 #include "nitro/gx/gx.h"
 #include "Ov007MenuMem.h"
 
-/* Ov007BootArgs::bootFlags: bit 0 is the figure, bits 1-2 and 3-4 the two stroke stages. */
 #define MENU_BOOT_STROKE0_MASK  0x06
 #define MENU_BOOT_STROKE0_SHIFT 1
 #define MENU_BOOT_STROKE1_MASK  0x18
 #define MENU_BOOT_STROKE1_SHIFT 3
 
-/* G2_SetBlendBrightness: all five planes plus backdrop, and the full brightness step. */
 #define MENU_BLEND_ALL_PLANES 0x3f
 #define MENU_BLEND_FULL       16
 
-/* set once the bring-up or a frame's drawing is done; cleared as the
- * bring-up, the frame's logic and the teardown start */
 int sFrameReady;
 
 void InitialiseRenderState(void);
@@ -95,7 +54,6 @@ extern "C" void Touch_Update(Ov007Touch *touch, TPData *sample);
 extern "C" void Pad_Update(struct Ov007Pad *pad, void *src);
 extern void Menu_StampDataMagic(void);
 
-/* Brings the menu up: installs the caller's hooks, builds every module, seeds the work block from the boot flags. */
 int Ov007MenuHooks::StartMenu(Ov007BootArgs *bootArgs) {
     int flags;
 
@@ -135,7 +93,6 @@ int Ov007MenuHooks::StartMenu(Ov007BootArgs *bootArgs) {
     return 1;
 }
 
-/* One frame of input and menu logic; returns the choice once one is made, else 0. */
 int Menu_Update(u16 x, u16 y, u16 touch, u16 validity, int keys) {
     TPData sample;
     int choice = 0;
@@ -155,7 +112,6 @@ int Menu_Update(u16 x, u16 y, u16 touch, u16 validity, int keys) {
     return choice;
 }
 
-/* The frame's drawing: the menu's 3D and OAM; then the frame counts as ready. */
 extern "C" int Menu_Draw(void) {
     Menu_Draw3D();
     Display_DrawOam(gMenuWork->display);
@@ -164,7 +120,6 @@ extern "C" int Menu_Draw(void) {
     return 1;
 }
 
-/* Sets the closing brightness, tears every module down and returns the boot flags (figure, stroke stages) to hand back. */
 int Menu_Shutdown(void) {
     Ov007Work *work = gMenuWork;
     int flags = work->nextFigureIndex;
@@ -192,7 +147,6 @@ int Menu_Shutdown(void) {
     return flags;
 }
 
-/* The frame's display work once it is ready: screen fade, queued capture or BG mode, upload. */
 int Menu_UpdateDisplay(void) {
     CPContext cpContext;
     if (sFrameReady != 0) {

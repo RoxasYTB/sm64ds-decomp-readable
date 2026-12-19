@@ -1,0 +1,19 @@
+{
+ "retail_code_bytes": 3195008,
+ "opt_code_bytes": 3177280,
+ "overlays": 103,
+ "icf_functions": 537,
+ "icf_groups": 219,
+ "icf_bytes": 17416,
+ "deltas": {
+  "arm9Delta": -3264,
+  "itcmDelta": -96,
+  "overlaysTotalDelta": -14368,
+  "totalDelta": -17728
+ },
+ "speed": {
+  "label": "ARM9 busy time, `mod` vs `mod --opt` (castle grounds replay, frames 4400-6000)",
+  "before": "40.89 %",
+  "after": "40.72 %"
+ }
+}

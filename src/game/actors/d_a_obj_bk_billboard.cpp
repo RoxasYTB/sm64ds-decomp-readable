@@ -1,21 +1,3 @@
-//cpp
-/**
- * Whomp's Fortress pole billboard.
- *
- * Scenery model on a pole. Direct base is dActor_c; the owned
- * member is dExtSimpleModel_c at 0xd4, which closes the class on the factory's
- * literal 0x124.
- *
- * daObjBkBillboard_c_classInit is reconstructed (RTTI
- * daObjBkBillboard_c, BK_BILLBOARD registry). Retail does not store
- * that spelling.
- *
- * Notes:
- * - g_profile_BK_BILLBOARD lives outside this TU (S14).
- * - Inline destructor (out-of-line emits D0 before D1).
- */
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum d_a_obj_bk_billboard_AssetId { ASSET_BK_BILLBORD_BMD = 0x0588 };
 
 #include "daObjBkBillboard_c.h"
@@ -52,18 +34,4 @@ void daObjBkBillboard_c::UpdateModelMatrix() {
     mModel.mat4x3.t.z = mPos.z >> 3;
 }
 
-/* NOT WRITTEN HERE ON PURPOSE. The inline `~daObjBkBillboard_c() {}` in the
-   header is the whole source of both variants: from an inline body mwcc emits
-   D1 and then D0 -- the cartridge's own order -- and no D2. Writing the body
-   out of line here instead flips them to D0-before-D1 and the isolation step
-   rejects the object.
-
-   Their bodies are one vptr store, then mModel destroyed, then ~dActor_c --
-   the direct-base chain the RTTI states. D0's trailing deallocation is the
-   inline `operator delete` it inherits, which is why nothing here names a
-   heap. */
-
-/* The ROM's initializer constructs the BMD handle with file ID 1416, then
- * registers its destructor with the node that follows it in .bss. mwcc
- * emits __sinit_d_a_obj_bk_billboard.cpp from this definition. */
 ModelFile gBkBillbordModelFile(ASSET_BK_BILLBORD_BMD);

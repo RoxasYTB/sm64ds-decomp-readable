@@ -1,10 +1,7 @@
-//cpp
 #include "BMD_File.h"
 
 extern struct Ov007Texture *Texture_Create(int, int, int, int, int, unsigned short);
 
-// Keep the existing address-named caller ABI while decoding the model file
-// through its established texture and palette records.
 extern "C" void *Texture_CreateFromBmd(void *fileData, int index) {
     BMD_File *file = static_cast<BMD_File *>(fileData);
     BMD_Texture *texture = &file->textures[index];

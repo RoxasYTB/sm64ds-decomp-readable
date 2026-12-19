@@ -4,7 +4,6 @@
 
 extern void Tween_StepBlend(void *self);
 
-/* from at t <= 0, to at t >= FX32_CONST(1.0), between them the Q12 blend */
 static inline int TweenLerp(int t, int from, int to) {
     if (t < FX32_CONST(1.0)) {
         if (t <= 0)
@@ -15,9 +14,6 @@ static inline int TweenLerp(int t, int from, int to) {
     return to;
 }
 
-/* One frame of a vector tween: mode 0 blends *out from `from` to `to` by t
- * (then steps t, Tween_StepBlend), mode 1 moves *out toward `to` by
- * at most step. Returns 1 once it has arrived (state 3). */
 int VecTween_Update(Ov007VecTween *vecTween) {
     VecFx32 diff;
     if (vecTween->state == TWEEN_ARRIVED) {
@@ -35,7 +31,7 @@ int VecTween_Update(Ov007VecTween *vecTween) {
         case TWEEN_STEP: {
             VecFx32 *dst = vecTween->out;
             int step = vecTween->step;
-            int ok; /* stays a flag: setting state inside the arm shrinks it (0x170) */
+            int ok;
             VEC_Subtract(&vecTween->to, dst, &diff);
             if (VEC_Mag(&diff) <= step) {
                 *dst = vecTween->to;

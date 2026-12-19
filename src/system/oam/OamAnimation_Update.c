@@ -5,10 +5,6 @@ extern int OamAnimation_Restart(struct OamAnimation *anim);
 
 extern int gFrameStep;
 
-/* Advance an enabled animation by gFrameStep ticks: once elapsed reaches
- * frameDuration, step to the next frame (OamAnimation_SetFrame); past the last one,
- * restart (OamAnimation_Restart) -- forever with loops 0, otherwise until loops
- * counts down to 1, where it stops. */
 void OamAnimation_Update(struct OamAnimation *anim) {
     if (anim->enabled == 0)
         return;

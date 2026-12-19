@@ -3,44 +3,20 @@
 
 #include "types.h"
 
-/* Lethal Lava Land's rolling log.
- *
- * IT DOES NOT DERIVE FROM dBgActor_c. It derives from daObjMaruta_c, which derives
- * from dBgActor_c, and the difference is in the bytes rather than only in the RTTI:
- * its destructor stores THREE vptrs -- its own, daObjMaruta_c's, then dBgActor_c's.
- * A one-level chain emits two.
- *
- * _ZTV15daObjFlMaruta_c (its record sits at V-4)
- *   kind  __si_class_type_info, ONE base, subobject offset 0
- * base daObjMaruta_c, _ZTI13daObjMaruta_c -- whose vtable is in ov080, not ov022
- *
- * SIZE 0x344, from daObjFlMaruta_c_classInit's literal 836. It overrides slots 0
- * (InitResources), 3 (CleanupResources) and 6 (Behavior), all three of which the
- * base leaves null; the base supplies only Render, the two destructors and
- * OnHitByMegaChar.
- *
- * WHAT THIS HEADER USED TO SAY: a `dExtSimpleModel_c mModel` at 0xd4 and a
- * `u8 mMovingMeshCollider` marker at 0x124, over `u8 pad_000[0xd4]`. Both were
- * dBgActor_c's, twice removed, and are inherited now. None of this class's three
- * methods reads either by name -- Behavior reaches the collider as
- * `(char *)this + 0x124` -- so nothing in the tree changes with them.
- */
-
 #ifdef __cplusplus
 
 #include "daObjMaruta_c.h"
 
 struct daObjFlMaruta_c : daObjMaruta_c {
-    /* --- vtable --- */
-    virtual ~daObjFlMaruta_c();          /* slots 16 (D1), 17 (D0) */
+    virtual ~daObjFlMaruta_c();
 
-    int Behavior();                    /* slot  6 */
-    int CleanupResources();            /* slot  3 */
-    int InitResources();               /* slot  0 */
+    int Behavior();
+    int CleanupResources();
+    int InitResources();
 };
 
 typedef char daObjFlMaruta_c_size_must_be_0x344[sizeof(daObjFlMaruta_c) == 0x344 ? 1 : -1];
 
-#endif /* __cplusplus */
+#endif
 
-#endif /* DAOBJFLMARUTA_C_H */
+#endif

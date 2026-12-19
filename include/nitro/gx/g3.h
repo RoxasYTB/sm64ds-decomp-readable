@@ -1,9 +1,6 @@
 #ifndef NITRO_GX_G3_H
 #define NITRO_GX_G3_H
 
-/* NitroSDK's geometry command opcodes (nitro/gx/g3.h): the word written to
- * the geometry FIFO (REG_GXFIFO) ahead of a command's parameters. */
-
 #define G3OP_NOP 0x00
 
 #define G3OP_MTX_MODE 0x10
@@ -50,4 +47,4 @@
 #define G3OP_POS_TEST 0x71
 #define G3OP_VEC_TEST 0x72
 
-#endif /* NITRO_GX_G3_H */
+#endif

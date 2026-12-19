@@ -1,10 +1,8 @@
-/* NitroSDK dgt hmac.c as linked by this older SDK: the SHA-1 keyed-hash
- * helper. It is one emitted function, so source/emission order is trivial. */
 #include "types.h"
 #include "SHA1Context.h"
 
-#define HMAC_IPAD_BYTE 0x36 /* RFC 2104 inner pad */
-#define HMAC_OPAD_BYTE 0x5c /* RFC 2104 outer pad */
+#define HMAC_IPAD_BYTE 0x36
+#define HMAC_OPAD_BYTE 0x5c
 
 extern int SHA1Reset(SHA1Context *context);
 extern int SHA1Input(SHA1Context *context, const u8 *p, int count);

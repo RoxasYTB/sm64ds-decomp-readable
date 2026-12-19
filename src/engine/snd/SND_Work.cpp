@@ -1,46 +1,28 @@
-//cpp
-/* The sound driver's shared work block (the Nitro SDK's SND_work.c), arm9
- * .text.
- *
- * SNDi_SharedWork (SNDi_SharedWork) points at the SNDSharedWork block the ARM7
- * driver writes its status into. SND_CommandInit points it at
- * sSharedWork and SNDi_InitSharedWork clears it. The readers invalidate
- * the cache over the block before they read it.
- *
- * pret's pokediamond SND_work.c defines SND_GetPlayerStatus,
- * SND_GetChannelStatus, SND_GetPlayerTickCounter,
- * SNDi_GetFinishedCommandTag and SNDi_InitSharedWork in this order. mwccarm
- * emits the bodies in reverse, so SNDi_InitSharedWork sits lowest. The
- * linker dropped the two the game never calls. This SDK is older than
- * pret's: each reader invalidates the whole block, not just the word it
- * reads.
- */
 #include "types.h"
 #include "nitro/os/cache.h"
 
 extern "C" {
-
 #define SND_PLAYER_COUNT 16
 #define SND_PLAYER_VARIABLE_COUNT 16
 #define SND_GLOBAL_VARIABLE_COUNT 16
 #define SND_DEFAULT_VARIABLE -1
 
 typedef struct SNDSharedPlayer {
-    s16 variable[SND_PLAYER_VARIABLE_COUNT]; /* 0x00 */
-    u32 tickCounter;                         /* 0x20 */
+    s16 variable[SND_PLAYER_VARIABLE_COUNT];
+    u32 tickCounter;
 } SNDSharedPlayer;
 
 typedef struct SNDSharedWork {
-    u32 finishCommandTag;                          /* 0x000 */
-    u32 playerStatus;                              /* 0x004 */
-    u16 channelStatus;                             /* 0x008 */
-    u16 captureStatus;                             /* 0x00a */
-    u32 padding[5];                                /* 0x00c */
-    SNDSharedPlayer player[SND_PLAYER_COUNT];      /* 0x020 */
-    s16 globalVariable[SND_GLOBAL_VARIABLE_COUNT]; /* 0x260 */
+    u32 finishCommandTag;
+    u32 playerStatus;
+    u16 channelStatus;
+    u16 captureStatus;
+    u32 padding[5];
+    SNDSharedPlayer player[SND_PLAYER_COUNT];
+    s16 globalVariable[SND_GLOBAL_VARIABLE_COUNT];
 } SNDSharedWork;
 
-extern SNDSharedWork *SNDi_SharedWork; /* SNDi_SharedWork */
+extern SNDSharedWork *SNDi_SharedWork;
 
 u32 SND_GetPlayerStatus(void) {
     DC_InvalidateRange(SNDi_SharedWork, sizeof(SNDSharedWork));

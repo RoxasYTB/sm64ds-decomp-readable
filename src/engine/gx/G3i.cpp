@@ -1,21 +1,3 @@
-//cpp
-/* engine/gx/G3i.cpp -- the Nitro SDK's gx_g3_util.c (arm9)
- *
- * The geometry engine's matrix builders, under the SDK's names with C
- * linkage (include/nitro/gx/g3_util.h; ntrtwl/NitroSDK
- * libraries/gx/src/g3_util.c): G3i_LookAt_ builds a camera basis and loads
- * it as the position/vector matrix, G3i_PerspectiveW_ runs the divider to
- * build a perspective projection and loads it as the projection matrix.
- * Both optionally store the matrix to the caller's as well.
- *
- * G3_LoadTexMtxEnv, the TU's first function, selects the texture matrix mode
- * and loads a 4x4 matrix, the first twelve words shifted left by 4.
- *
- * PerspectiveW_ and LookAt_ stream their matrix through a port pointer
- * bound inside the draw branch: the ROM holds that address in a register
- * across the divider and VEC calls, and writing reg_G3_MTX_LOAD_* at each
- * store instead reloads it and grows both functions.
- */
 #include "nitro/gx/g3_util.h"
 #include "math/Matrix.h"
 #include "nitro/fx/fx.h"
@@ -24,9 +6,8 @@
 #include "math/CalcLib.h"
 #include "nitro/hw/registers.h"
 
-#define G3I_ROUND_HALF_32 0x80000000LL /* half of 2^32: rounds the >> 32 below */
+#define G3I_ROUND_HALF_32 0x80000000LL
 
-/* The SDK's fx_cp.h inlines: start a 64/32 division without waiting. */
 static inline void FX_DivAsyncImm(fx32 numer, fx32 denom) {
     reg_CP_DIV_NUMER = (u64)(u32)numer << 32;
     reg_CP_DIV_DENOM = (u32)denom;
@@ -37,9 +18,6 @@ static inline void FX_InvAsyncImm(fx32 denom) {
     reg_CP_DIV_DENOM = (u32)denom;
 }
 
-/* The Nitro SDK's G3i_PerspectiveW_: the draw flag is a BOOL. Spelled bool,
-   the body tests it differently from the ROM; int reproduces it. The matrix
-   is the SDK's MtxFx44, sixteen words. */
 void G3i_PerspectiveW_(fx32 fovySin, fx32 fovyCos, fx32 aspect, fx32 n, fx32 f, fx32 scaleW,
                        int draw, Matrix4x3 *mtxp) {
     MtxFx44 *mtx = (MtxFx44 *)mtxp;
@@ -122,8 +100,6 @@ void G3i_LookAt_(const VecFx32 *camPos, const VecFx32 *camUp, const VecFx32 *tar
     fx32 tz;
     volatile s32 *port;
 
-    /* The view's z axis, from the target back toward the camera (the
-     * camera looks down -z). */
     vLook.x = camPos->x - target->x;
     vLook.y = camPos->y - target->y;
     vLook.z = camPos->z - target->z;

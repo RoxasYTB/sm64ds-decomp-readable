@@ -1,22 +1,12 @@
-/* Stage data of level 41, "Onimasu Test Map" in the debug stage select (files
- * data/stage/test_map_b/: a second unused test stage). The level record dScStage_c
- * loads, its object tables (level-wide, per area, per star) and the blocks its actors
- * use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
 #include "types.h"
 
-/* The level files the record names: model, collision, minimap tiles and
- * palette, named after their ROM paths. This test map has no minimap: both
- * minimap ids are 0. */
 enum {
     ASSET_TEST_MAP_B_ALL_BMD = 0x07db,
     ASSET_TEST_MAP_B_KCL = 0x07da,
 };
-
-/* Definition order is what makes the compiler's size sort match address order.
- */
 
 extern ObjTable sTestMapBArea0ObjTable;
 extern ObjTable sTestMapBObjTable;

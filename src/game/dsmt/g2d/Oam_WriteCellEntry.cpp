@@ -1,22 +1,15 @@
-//cpp
 #include "nitro/gx/gxcommon.h"
 #include "Ov007SpriteBank.h"
 enum { FLIP_HORIZONTAL = 0x10000000, FLIP_VERTICAL = 0x20000000, FLIP_BOTH = 0x30000000 };
-// Keep mode membership integer-valued; mwcc otherwise shares C++ bool tests.
 static inline int HasOamFlip(int mode, int axis) {
     int singleAxis = mode == axis ? 1 : 0;
     int bothAxes = mode == FLIP_BOTH ? 1 : 0;
     return singleAxis | bothAxes;
 }
-// Retain the configured address-named export while its callers are reconstructed.
 extern "C" {
 extern unsigned short gObjWidthTable[][4];
 extern unsigned short gObjHeightTable[][4];
 
-/* Writes one cell OAM entry to dst at its offset plus (xoff, yoff): mirrors
- * a non-affine entry per `flip` (the gObjWidthTable/gObjHeightTable tables give the OBJ width
- * and height), sets the affine matrix when affineIdx >= 0, the priority
- * and the mosaic bit. */
 void Oam_WriteCellEntry(GXOamAttr *dst, const Ov007CellEntry *src, int xoff, int yoff,
                          unsigned char prio, int flip, int mosaic, int affineIdx) {
     unsigned short attr0;

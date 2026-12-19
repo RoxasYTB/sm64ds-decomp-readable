@@ -1,35 +1,3 @@
-//cpp
-/**
- * d_a_obj_c1_hikari.cpp
- * Object - Castle light beam
- *
- * Castle light beam (profile C1_HIKARI / LIGHT_BEAM(37)). ov010 also
- * C1_TRAP / C1_PEACH / ROTATING_COG_BIG. RTTI _ZTI15daObjC1Hikari_c names
- * daObjC1Hikari_c as a direct dActor_c subclass; ugly RTTI name is final.
- *
- * The eight functions are defined in reverse ROM order because mwccarm
- * emits ordinary function sections in reverse source order. InitResources is
- * the class's out-of-line key function; its vtable references the inline
- * destructor in daObjC1Hikari_c.h, which makes the compiler emit retail's D1
- * then D0 pair without a D2 or a forcing helper.
- *
- * What stays, and why:
- * - Behavior's locals take the type of the call that fills them: the NitroSDK
- *   MTX_MultVec43 inputs/outputs are VecFx32, the Vec3_Add results and the
- *   copied position are Vector3. MTX_MultVec43 takes VecFx32 with the SDK's
- *   MtxFx43, or Vector3 with the game's Matrix4x3 (math/MtxStack.h, #5207);
- *   these calls use the game's matrix stack, hence the casts on the VecFx32
- *   side.
- * - gC1HikariModelFile is the model SharedFilePtr this Init LoadFile's,
- *   defined at the end of this file (constructed as file ID 1453)
- * - gSaveBlock.file.flags1 & 0x80000000; this Init is the consumer, no recovered
- *   name for that save-flag bit
- * - Sound::PlaySmallSecretSound stays TU-local; Sound.h has no declaration.
- *   Vec3_Add, AngleDiff and NumStars have no shared header either, so they keep a local extern "C" block.
- * - S14 no g_profile_C1_HIKARI (sinit / data outside this .text)
- */
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum d_a_obj_c1_hikari_AssetId { ASSET_C1_HIKARI_BMD = 0x05ad };
 
 #include "SpawnInfo.h"
@@ -44,22 +12,17 @@ enum d_a_obj_c1_hikari_AssetId { ASSET_C1_HIKARI_BMD = 0x05ad };
 #include "SaveBlock.h"
 #include "player_talk_ids.h"
 
-/* The last argument of each model's SetFile. */
-#define OBJ_C1_HIKARI_C1_HIKARI_POLYGON_ID 0x13 /* SetFile: the model's polygon ID */
-#define OBJ_C1_HIKARI_MIN_STARS 14 /* NumStars() below which the light is not created */
+#define OBJ_C1_HIKARI_C1_HIKARI_POLYGON_ID 0x13
+#define OBJ_C1_HIKARI_MIN_STARS 14
 
-/* Message ids handed to ShowMessage, named after the function that shows each. */
 #define OBJ_C1_HIKARI_MSG_BEHAVIOR 0x192
 
-/* Actor IDs, named after the ROM debug name of their profile. */
 enum d_a_obj_c1_hikari_ActorId {
     ACTOR_PLAYER = 191,
 };
 
-/* Defined at the end of this file so its constructor does not enter .text. */
 extern ModelFile gC1HikariModelFile;
 
-/* local extern: arm9 math and save helpers with no shared header. */
 extern "C" {
 extern int AngleDiff(int a, int b);
 }
@@ -69,15 +32,6 @@ namespace Sound {
 int PlaySmallSecretSound(dActor_c *actor, u16 *counter);
 }
 
-/* Reconstructed source-style name: SM64DS proves daObjC1Hikari_c through RTTI,
- * allocation size, vtable identity, and the C1_HIKARI registry profile;
- * later EAD lineage supplies classInit. Exact original spelling is not
- * preserved. Historical alias: LightBeam_Spawn.
- *
- * Every instruction the cartridge has here falls out of the one `new`.
- * fBase_c::operator new(unsigned long) keeps the allocation on
- * _ZN7fBase_cnwEm; without it the call relocates to the unavailable global
- * `_Znwm`. */
 daObjC1Hikari_c *daObjC1Hikari_c_classInit() {
     return new daObjC1Hikari_c();
 }
@@ -191,9 +145,6 @@ void daObjC1Hikari_c::UpdateModelTransform() {
     mModel.mat4x3.t.z = mPos.z >> 3;
 }
 
-/* The initializer constructs the model handle with file ID 1453 and
- * registers its destructor; the registration node is a compiler
- * temporary. */
 ModelFile gC1HikariModelFile(ASSET_C1_HIKARI_BMD);
 
 extern "C" SpawnInfo<daObjC1Hikari_c> g_profile_C1_HIKARI = {

@@ -3,15 +3,11 @@
 
 #include "types.h"
 
-/* One texture-SRT component's keys: a single constant value at firstKey when
- * numKeys is 1, otherwise the value for frame f at firstKey + f. */
 typedef struct BTAKeyRange {
     u16 numKeys;
     u16 firstKey;
 } BTAKeyRange;
 
-/* A material's texture-SRT animation, resolved by name to a BMD material
- * (BTA_BindToModel) and applied to the runtime material record (BTA_ApplyFrame). */
 typedef struct BTAMaterialRecord {
     u16 materialId;
     u16 pad_02;
@@ -23,11 +19,6 @@ typedef struct BTAMaterialRecord {
     BTAKeyRange transT;
 } BTAMaterialRecord;
 
-/* Pointers in a BTA file are relative until UpdateFileOffsets rebases them.
- * The three key arrays are indexed by BTAKeyRange: scales and translations
- * are fx32, rotations are u16 angles. Layout read from BTA_BindToModel and
- * BTA_ApplyFrame; nothing past materialRecords is established, so do not size
- * or allocate this view. */
 typedef struct BTA_File {
     u16 numFrames;
     u16 pad_02;

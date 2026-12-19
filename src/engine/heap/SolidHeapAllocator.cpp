@@ -1,35 +1,8 @@
-//cpp
-/* arm9/SolidHeapAllocator -- NitroSystem's frame heap (NNS_FND_frameheap.c).
- *
- * The bodies follow the Sonic Rush Adventure decomp's
- * NitroSystem frameheap.c; pret has no copy of this file.
- * mwccarm emits a file's functions in reverse order, and the ROM runs
- * NNS_FndResizeForMBlockFrmHeap up to InitFrameHeap: the source order below
- * reversed. NNSi_FndGetFreeStartForFrmHeap and NNSi_FndGetFreeEndForFrmHeap
- * are not in the cartridge.
- *
- * A frame heap hands memory out from both ends of one free region
- * [headAllocator, tailAllocator) and never frees a single block: it rewinds
- * an end (NNS_FndFreeToFrmHeap) or returns to a restore point
- * (NNS_FndRecordStateForFrmHeap / NNS_FndFreeByStateToFrmHeap), whose
- * record is itself allocated from the heap it describes.
- *
- * Divergences from that source, each forced by this build:
- * - InitFrameHeap, AllocFromHead, AllocFromTail, FreeHead and FreeTail are
- *   static there and have external linkage here, as the expanding heap's
- *   helpers do: the baseline link does not apply symbol_binding_rewrites to
- *   a .text-only TU. AllocFromHead and AllocFromTail would then collide
- *   with the expanding heap's helpers of the same names, so these two keep
- *   C++ linkage, which tells them apart by their NNSiFndFrmHeapHead
- *   parameter.
- * - FillAllocMemory's zero goes through a volatile, as in the expanding
- *   heap. FillFreeMemory is empty in a release build and is left out.
- */
 #include "nnsys/fnd.h"
 #include "msl/stdlib.h"
 #include "nitro/mi/memory.h"
 
-#define HEAP_OPT_SHIFT 0 /* attribute bits 0-7: the option flags */
+#define HEAP_OPT_SHIFT 0
 #define HEAP_OPT_BITS  8
 
 #define MIN_ALIGNMENT 4
@@ -84,7 +57,7 @@ extern "C" NNSiFndHeapHead *InitFrameHeap(void *startAddress, void *endAddress, 
     NNSiFndHeapHead *pHeapHd = (NNSiFndHeapHead *)startAddress;
     NNSiFndFrmHeapHead *pFrmHeapHd = GetFrmHeapHeadPtrFromHeapHead(pHeapHd);
 
-    NNSi_FndInitHeapHead(pHeapHd, 0x46524d48, /* 'FRMH' */
+    NNSi_FndInitHeapHead(pHeapHd, 0x46524d48,
                          AddU32ToPtr(pFrmHeapHd, sizeof(NNSiFndFrmHeapHead)), endAddress, optFlag);
 
     pFrmHeapHd->headAllocator = pHeapHd->heapStart;
@@ -95,7 +68,6 @@ extern "C" NNSiFndHeapHead *InitFrameHeap(void *startAddress, void *endAddress, 
     return pHeapHd;
 }
 
-/* Rounds the head up to the alignment and bumps it past the block. */
 void *AllocFromHead(NNSiFndFrmHeapHead *pFrmHeapHd, u32 size, int alignment) {
     void *newBlock = NNSi_FndRoundUpPtr(pFrmHeapHd->headAllocator, alignment);
     void *endAddress = AddU32ToPtr(newBlock, size);
@@ -112,8 +84,6 @@ void *AllocFromHead(NNSiFndFrmHeapHead *pFrmHeapHd, u32 size, int alignment) {
     return newBlock;
 }
 
-/* Pulls the tail down by the size and rounds it down to the alignment, so
-   the padding lands above the block. */
 void *AllocFromTail(NNSiFndFrmHeapHead *pFrmHeapHd, u32 size, int alignment) {
     void *newBlock = NNSi_FndRoundDownPtr(SubU32ToPtr(pFrmHeapHd->tailAllocator, size), alignment);
 
@@ -130,9 +100,6 @@ void *AllocFromTail(NNSiFndFrmHeapHead *pFrmHeapHd, u32 size, int alignment) {
 }
 
 extern "C" {
-
-/* Frees every block allocated from the head, and every restore point with
-   them: the records live in that space. */
 void FreeHead(NNSiFndHeapHead *pHeapHd) {
     NNSiFndFrmHeapHead *pFrmHeapHd = GetFrmHeapHeadPtrFromHeapHead(pHeapHd);
 
@@ -140,8 +107,6 @@ void FreeHead(NNSiFndHeapHead *pHeapHd) {
     pFrmHeapHd->pState = 0;
 }
 
-/* Frees every block allocated from the tail, and moves each restore
-   point's tail to match so none restores freed space. */
 void FreeTail(NNSiFndHeapHead *pHeapHd) {
     NNSiFndFrmHeapHead *pFrmHeapHd = GetFrmHeapHeadPtrFromHeapHead(pHeapHd);
 
@@ -155,8 +120,6 @@ void FreeTail(NNSiFndHeapHead *pHeapHd) {
     pFrmHeapHd->tailAllocator = pHeapHd->heapEnd;
 }
 
-/* Builds a frame heap in [startAddress, startAddress + size), or returns
-   NULL when the 4-aligned span cannot hold the two heap headers. */
 NNSFndHeapHandle NNS_FndCreateFrmHeapEx(void *startAddress, u32 size, u16 optFlag) {
     void *endAddress;
 
@@ -179,8 +142,6 @@ void NNS_FndDestroyFrmHeap(NNSFndHeapHandle heap) {
     NNSi_FndFinalizeHeap(heap);
 }
 
-/* A non-negative alignment allocates from the head, a negative one from
-   the tail. */
 void *NNS_FndAllocFromFrmHeapEx(NNSFndHeapHandle heap, u32 size, int alignment) {
     void *memory = 0;
     NNSiFndFrmHeapHead *pFrmHeapHd;
@@ -212,7 +173,6 @@ void NNS_FndFreeToFrmHeap(NNSFndHeapHandle heap, int mode) {
     }
 }
 
-/* What a head allocation at this alignment could still get. */
 u32 NNS_FndGetAllocatableSizeForFrmHeapEx(NNSFndHeapHandle heap, int alignment) {
     alignment = abs(alignment);
 
@@ -228,8 +188,6 @@ u32 NNS_FndGetAllocatableSizeForFrmHeapEx(NNSFndHeapHandle heap, int alignment) 
     }
 }
 
-/* Pushes a restore point tagged tagName. Its record is allocated from the
-   head, after the head it records, so restoring it frees the record too. */
 int NNS_FndRecordStateForFrmHeap(NNSFndHeapHandle heap, u32 tagName) {
     {
         NNSiFndFrmHeapHead *pFrmHeapHd = GetFrmHeapHeadPtrFromHeapHead(heap);
@@ -252,8 +210,6 @@ int NNS_FndRecordStateForFrmHeap(NNSFndHeapHandle heap, u32 tagName) {
     }
 }
 
-/* Returns to the restore point tagged tagName, or to the most recent one
-   when tagName is 0. */
 int NNS_FndFreeByStateToFrmHeap(NNSFndHeapHandle heap, u32 tagName) {
     {
         NNSiFndFrmHeapHead *pFrmHeapHd = GetFrmHeapHeadPtrFromHeapHead(heap);
@@ -279,9 +235,6 @@ int NNS_FndFreeByStateToFrmHeap(NNSFndHeapHandle heap, u32 tagName) {
     }
 }
 
-/* Shrinks the heap to its head allocations, giving the rest back to the
-   heap that contains it. Refused (0) while anything is allocated from the
-   tail; otherwise returns the heap's new size. */
 u32 NNS_FndAdjustFrmHeap(NNSFndHeapHandle heap) {
     {
         NNSiFndHeapHead *pHeapHd = heap;
@@ -296,9 +249,6 @@ u32 NNS_FndAdjustFrmHeap(NNSFndHeapHandle heap) {
     }
 }
 
-/* Resizes a block in place, which works only for the most recent head
-   allocation: its end is taken to be the head. Returns the new size, or 0
-   when growing would run into the tail. */
 u32 NNS_FndResizeForMBlockFrmHeap(NNSFndHeapHandle heap, void *memBlock, u32 newSize) {
     NNSiFndHeapHead *pHeapHd = 0;
     NNSiFndFrmHeapHead *pFrmHeapHd = 0;
@@ -332,5 +282,4 @@ u32 NNS_FndResizeForMBlockFrmHeap(NNSFndHeapHandle heap, void *memBlock, u32 new
         return newSize;
     }
 }
-
-} /* extern "C" */
+}

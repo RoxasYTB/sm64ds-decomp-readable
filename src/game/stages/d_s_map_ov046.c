@@ -1,23 +1,14 @@
-/* Stage data of level 38, "Koopa2 Boss" in the debug stage select (files
- * data/stage/koopa2_boss/: the Bowser in the Fire Sea fight). The level record
- * dScStage_c loads, its object tables (level-wide, per area, per star) and the blocks
- * its actors use. */
 #include "CLPS.h"
 #include "StageMap.h"
 #include "private/BTA_File.h"
 #include "types.h"
 
-/* The level files the record names: model, collision, minimap tiles and
- * palette, named after their ROM paths. */
 enum {
     ASSET_KOOPA2_BOSS_ALL_BMD = 0x0777,
     ASSET_KOOPA2_BOSS_KCL = 0x0775,
     ASSET_KOOPA2_BOSS_ICG_BIN = 0x0778,
     ASSET_KOOPA2_BOSS_ICL_BIN = 0x0779,
 };
-
-/* Definition order is what makes the compiler's size sort match address order.
- */
 
 extern const u16 sKoopa2BossArea0TexAnimRotations[2];
 extern const fx32 sKoopa2BossArea0TexAnimScales[1];
@@ -120,7 +111,6 @@ CLPS_Block sKpa2BgClps = {
 };
 
 StandardEntry sKoopa2BossEntrances[4] = {
-    /* 0: from Koopa2 Map, sKoopa2MapExits[0] */
     {0x0000, 0x0000, 0x07d0, 0x0000, 0x0000, (s16)0x8000, 0x0000, 0x0278},
     {0x0000, 0x0000, 0x04b0, 0x01f4, 0x0000, (s16)0x8000, 0x0000, 0x0078},
     {0x0000, (s16)0xfe0c, 0x04b0, 0x0000, 0x0000, (s16)0x8000, 0x0000, 0x0078},

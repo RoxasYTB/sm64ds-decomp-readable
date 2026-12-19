@@ -1,4 +1,3 @@
-//cpp
 #include "nitro/gx/g3x.h"
 #include "Ov007MenuState.h"
 #include "Ov007Work.h"
@@ -22,11 +21,6 @@ extern void MenuEffect_UpdateAndDraw(Matrix4x3 *viewMatrix, int update);
 extern void Title_DrawModels(void);
 extern void ScreenFade_Draw(struct Ov007Camera *camera);
 
-/* The menu's per-frame 3D draw. The title's screen sprites and models are
- * drawn only on the title screen and on the first step of the picker entry.
- * The picker is drawn on the picker screens (the entry from its third step);
- * the file select draws each file's star total on its button; the second
- * light is set only on the title screen. */
 void Menu_Draw3D(void) {
     Ov007MenuState *screen;
     Ov007MenuState *step;

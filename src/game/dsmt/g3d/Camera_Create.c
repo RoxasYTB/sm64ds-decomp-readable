@@ -5,8 +5,6 @@ extern Ov007VecTween *VecTween_Create(VecFx32 *out);
 extern Ov007Tween *Tween_Create(s32 *out);
 extern void Camera_Reset(Ov007Camera *cam);
 
-/* Allocates a camera, binds each of its three tweens to the field it drives
- * and resets it (Camera_Reset). */
 Ov007Camera *Camera_Create(void) {
     Ov007Camera *cam = MenuMem_Alloc(0, sizeof(Ov007Camera));
     cam->eyeTween = VecTween_Create(&cam->eye);

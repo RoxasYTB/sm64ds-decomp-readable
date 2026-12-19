@@ -1,19 +1,3 @@
-//cpp
-/* OS exceptions (the Nitro SDK's os_exception.c), in arm9 .text.
- *
- * pret/pokediamond's NitroSDK OS_exception.c defines, in this order:
- * OS_InitException, OSi_ExceptionHandler (asm), OSi_GetAndDisplayContext
- * (asm), OSi_SetExContext (asm) and OSi_DisplayExContext. This older SDK
- * also has OS_SetUserExceptionHandler after OS_InitException.
- *
- * mwccarm emits an asm function where it stands and defers the C bodies,
- * which come out in reverse. So the three asm functions open the run, and
- * OSi_DisplayExContext, OS_SetUserExceptionHandler and OS_InitException
- * follow.
- *
- * The three asm functions read their frame through ip and switch processor
- * modes; the SDK writes them as asm, and they stay asm here.
- */
 #include "nitro/hw/mmap_shared.h"
 #include "types.h"
 #include "nitro/hw/mmap_tcm.h"
@@ -21,13 +5,9 @@
 #include "nitro/os/exception.h"
 #include "nitro/os/emulator.h"
 
-#define OS_DEBUGGER_HANDLER_MIN 0x2600000 /* a debugger handler address must lie in 0x2600000..0x2800000 */
+#define OS_DEBUGGER_HANDLER_MIN 0x2600000
 #define OS_DEBUGGER_HANDLER_MAX 0x2800000
 
-/* OSi_SetExContext's image. The first 0x64 bytes are the faulted
- * OSContext (cpsr, r0-r12, sp, lr, pc, sp_svc, then the 0x1c-byte CP
- * image). cp15, ex_info, saved_ip, mode_cpsr and spsr are the words that
- * routine stores at 0x64, 0x6c, 0x70, 0x74 and 0x7c. */
 typedef struct OSiExContext {
     u32 cpsr;
     u32 r0;
@@ -65,17 +45,13 @@ typedef struct OSiExContext {
 
 typedef char OSiExContext_size_must_be_0x80[sizeof(OSiExContext) == 0x80 ? 1 : -1];
 
-/* The debugger's exception vector slot in the shared work area
- * (HW_EXCP_VECTOR_MAIN). A debugger that owns exceptions leaves a main-RAM
- * handler address there. */
 #define HW_EXCP_VECTOR_BUF_FOR_DEBUGGER HW_EXCP_VECTOR_MAIN
 
 extern "C" {
-
-u32 OSi_DebuggerHandler;                /* OSi_DebuggerHandler */
-void *OSi_UserExceptionHandlerArg;              /* OSi_UserExceptionHandlerArg */
-OSExceptionHandler OSi_UserExceptionHandler; /* OSi_UserExceptionHandler */
-OSiExContext OSi_ExContext;       /* OSi_ExContext */
+u32 OSi_DebuggerHandler;
+void *OSi_UserExceptionHandlerArg;
+OSExceptionHandler OSi_UserExceptionHandler;
+OSiExContext OSi_ExContext;
 
 void OSi_ExceptionHandler(void);
 void OSi_GetAndDisplayContext(void);
@@ -89,8 +65,6 @@ void OS_InitException(void) {
     else
         OSi_DebuggerHandler = 0;
     if (OSi_DebuggerHandler == 0 || (OS_GetConsoleType() & OS_CONSOLE_ISDEBUGGER) == 0) {
-        /* HW_EXCP_VECTOR_BUF is in DTCM, so the store goes through the
-         * linker's DTCM base: a pool word of base + 0x3000, then #0xfdc. */
         *(void **)HW_EXCP_VECTOR_BUF_FOR_DEBUGGER = (void *)OSi_ExceptionHandler;
         *(void **)HW_EXCP_VECTOR_BUF = (void *)OSi_ExceptionHandler;
     }
@@ -102,9 +76,6 @@ void OS_SetUserExceptionHandler(OSExceptionHandler handler, void *arg) {
     OSi_UserExceptionHandlerArg = arg;
 }
 
-/* Run the debugger's handler if there is one. Otherwise save r0-r3, sp and
- * lr below the end of ITCM, record the context on an abort (mode 0x17) or an
- * undefined instruction (0x1b), and halt. */
 asm void OSi_ExceptionHandler(void) {
     ldr ip, =OSi_DebuggerHandler
     ldr ip, [ip]
@@ -139,8 +110,6 @@ Lspin2:
     bx lr
 }
 
-/* Pushes lr alone and calls out with no stack pad, which mwccarm never
- * emits for C: the SDK writes this one as asm. */
 asm void OSi_GetAndDisplayContext(void) {
     stmdb sp!, {lr}
     bl OSi_SetExContext
@@ -149,9 +118,6 @@ asm void OSi_GetAndDisplayContext(void) {
     bx lr
 }
 
-/* Copy the faulting context into OSi_ExContext: the registers saved at ip,
- * r4-r11, the CP15 and exception-mode words, and the banked sp, lr and spsr
- * of the mode that faulted. */
 asm void OSi_SetExContext(void) {
     ldr r1, =OSi_ExContext
     mrs r2, cpsr
@@ -190,8 +156,6 @@ asm void OSi_SetExContext(void) {
     bx lr
 }
 
-/* Call the user's exception handler in system mode (0x9f) on the current
- * stack, with the protection unit on. */
 void OSi_DisplayExContext(void) {
     if (OSi_UserExceptionHandler == 0)
         return;

@@ -7,7 +7,6 @@ struct Desc;
 struct ElemA;
 struct ElemB;
 
-/* Runtime model built from a BMD file by BuildFromBmd (Model4.cpp). */
 struct RuntimeModel {
     Desc *f0;
     ElemA *f4;

@@ -1,7 +1,6 @@
 #include "private/gx_state.h"
 #include "nitro/hw/registers.h"
 
-/* NitroSDK gx_state.c: no user holds a VRAM bank, and every bank is off. */
 void GX_InitGXState(void) {
     gGXState.lcdc = 0;
     gGXState.bg = 0;

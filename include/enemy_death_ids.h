@@ -1,9 +1,6 @@
 #ifndef ENEMY_DEATH_IDS_H
 #define ENEMY_DEATH_IDS_H
 
-/* dEnemyBase_c::mDeathState: 0 while alive, else the death KillByAttack
- * starts, one past its index into sEnemyDeathStartFuncs (named after those
- * start handlers in src/runtime/actor/d_enemy_base.cpp). */
 #define ENEMY_DEATH_NONE            0
 #define ENEMY_DEATH_STOMP           1
 #define ENEMY_DEATH_PUNCH           2

@@ -1,22 +1,15 @@
-/* Stage data of level 47, "Ex Luigi Boss" in the debug stage select (files
- * data/stage/ex_luigi/). The level record dScStage_c loads, its object tables (level-
- * wide, per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
 #include "private/BTA_File.h"
 #include "types.h"
 
-/* The level files the record names: model, collision, minimap tiles and
- * palette, named after their ROM paths. */
 enum {
     ASSET_EX_LUIGI_ALL_BMD = 0x0720,
     ASSET_EX_LUIGI_KCL = 0x071e,
     ASSET_EX_LUIGI_ICG_BIN = 0x0721,
     ASSET_EX_LUIGI_ICL_BIN = 0x0722,
 };
-
-/* Definition order is what makes the compiler's size sort match address order. */
 
 extern u16 sExLuigiMinimapTiles[1];
 extern u16 sExLuigiMinimapScales[1];
@@ -54,7 +47,6 @@ PathNode sExLuigiPathNodes[2] = {
 };
 
 StandardEntry sExLuigiEntrances[1] = {
-    /* 0: from Ex Luigi Map, sExLMapExits[0] */
     {0x0000, (s16)0xfa24, 0x06a4, 0x0000, 0x0000, 0x4000, 0x0000, 0x0300},
 };
 

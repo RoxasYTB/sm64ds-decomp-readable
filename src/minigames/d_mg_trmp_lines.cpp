@@ -1,16 +1,7 @@
-//cpp
-/* The Trampoline minigames' stylus-drawn trampolines and floating rings.
- * Each line slot in sTrmpLines is a 4x4 patch of positions and normals built
- * from the stroke the player draws; Trampoline 2's rings are TrmpItem records.
- * The per-record helpers are methods of TrmpItem and TrmpLine; the pool
- * walkers are static members.
- *
- * `#pragma defer_codegen off` keeps the bodies in the cartridge's order. */
-
-#define TRMP_LINE_LAST            (TRMP_LINE_GRID - 1) /* index of the last row or column */
-#define TRMP_LINE_NORMAL_COMPONENT 0x3ff              /* a packed normal holds three 10-bit components */
-#define TRMP_LINE_NORMAL_SCALE     0xff8              /* keeps x >> 3 within the 10 bits (1.0 would overflow) */
-#define TRMP_LINE_NORMAL_REG_MASK  0x3fffffff         /* the 30 payload bits of REG_NORMAL */
+#define TRMP_LINE_LAST            (TRMP_LINE_GRID - 1)
+#define TRMP_LINE_NORMAL_COMPONENT 0x3ff
+#define TRMP_LINE_NORMAL_SCALE     0xff8
+#define TRMP_LINE_NORMAL_REG_MASK  0x3fffffff
 #define TRMP_LINE_SCREEN_HALF_W    0x80
 #define TRMP_LINE_NUM_JUMPERS      5
 #define TRMP_LINE_MAX_DOUBLINGS   6
@@ -27,7 +18,7 @@
 #define TRMP_LINE_T1_START_X      0x18
 #define TRMP_LINE_T1_END_X        0xe8
 #define TRMP_LINE_MIN_SPAN_PX     8
-#define TRMP_LINE_MIN_DIRECTION_X 1401 /* |x| of the unit direction (20.12) below which a line is too steep */
+#define TRMP_LINE_MIN_DIRECTION_X 1401
 
 #include "types.h"
 #include "nitro/fx/fx.h"
@@ -56,24 +47,22 @@
 #include "dExtFrameCtrl_c.h"
 #include "mg_limits.h"
 
-/* File ids of the models, animations and texture sequences loaded below. */
 #define ASSET_RINGA_BMD 0x021a
 #define ASSET_RINGB_BMD 0x021b
 #define ASSET_RINGC_BMD 0x021c
 
-#define TRMP_LINE_NUM_SLOTS  4 /* sTrmpLines entries; slot TRMP_LINE_START_SLOT is the start line; the player's lines use the first 3 */
+#define TRMP_LINE_NUM_SLOTS  4
 #define TRMP_LINE_NUM_PLAYER_SLOTS 3
-#define TRMP_LINE_GRID       4 /* a line is a 4 x 4 grid of vertices */
+#define TRMP_LINE_GRID       4
 #define TRMP_LINE_MAX_ALPHA  0x1f
 #define TRMP_LINE_SCREEN_H   0xc0
 #define TRMP_LINE_MAX_SCORE  999999
-#define TRMP_LINE_SCORE_STEP 100 /* base score of a bounce, doubled by each hit up to six */
+#define TRMP_LINE_SCORE_STEP 100
 #define TRMP_LINE_LIFE_FRAMES 600
 #define TRMP_LINE_TEX_BYTES  0x400
 #define TRMP_LINE_PLTT_BYTES 0x20
-#define TRMP_LINE_SIZE       0x32c /* sizeof one sTrmpLines entry */
+#define TRMP_LINE_SIZE       0x32c
 
-/* A jumper's contactState, written when it lands on a line */
 #define TRMP_CONTACT_NONE     0
 #define TRMP_CONTACT_HIT      1
 #define TRMP_CONTACT_HARD_HIT 2
@@ -89,34 +78,25 @@ struct TrampolineObjectCallbacks {
     virtual void Clear();
 };
 
-/* The two item counters on the jumper, named as in dMgTrmpln2Mario_c.h. */
 struct TrampolineJumperCounts : TrampolineObjectCallbacks {
     char pad_04[0x20 - 0x04];
-    u16 mItemHitCount;  /* +0x20 items hit; doubles the score */
-    s16 mItemPushCount; /* +0x22 item pushes this frame */
+    u16 mItemHitCount;
+    s16 mItemPushCount;
 };
 
-/* The jumper fields a caught line writes: the same word prefix as the two
-   Mario records (contact normal at +0x04, offset, half width, contact kind). */
 struct TrampolineContactView : TrampolineObjectCallbacks {
-    Vector3 lineNormal; /* +0x04 */
-    int alongLine;      /* +0x10 dot with the line direction */
-    int lineHalfLength; /* +0x14 */
-    u16 contactState;   /* +0x18 0 none, 1 hit, 2 hard hit, 3 line end */
+    Vector3 lineNormal;
+    int alongLine;
+    int lineHalfLength;
+    u16 contactState;
 };
 
-
-/* The three ring model handles (files 0x21a..0x21c), defined at the end of the
-   file. */
 extern ModelFile sTrmpItemRingAModelFile;
 extern ModelFile sTrmpItemRingBModelFile;
 extern ModelFile sTrmpItemRingCModelFile;
 
-/* The four line slots, defined beside TrmpLine's constructor below. */
 extern TrmpLine sTrmpLines[TRMP_LINE_NUM_SLOTS];
 
-/* This unit's own globals (its .bss claim). sTrmp2MarioPtrs is read only by
-   d_mg_trmpln2_mario. */
 void *sTrmpLinePlttAddr;
 void *sTrmpLineTexAddr;
 int sTrmpItemsHit;
@@ -127,9 +107,8 @@ int sTrmpItemCount;
 void *sTrmp2MarioPtrs[5];
 void *sTrmpJumpers[5];
 
-/* Other units' data. */
 extern MgCamera *sMgSubCamera;
-extern int sTrmpItemHitsOff; /* d_mg_trmpln2_mario: stops item scoring */
+extern int sTrmpItemHitsOff;
 extern const unsigned short sTrmpLineDiffuse[4] = {0x7fff, 0x13ff, 0x011f, 0x0000};
 extern const unsigned short sTrmpLineAmbient[4] = {0x3def, 0x018c, 0x318c, 0x0000};
 extern const int sTrmpItemHitWidths[3] = {0x16000, 0x20000, 0x30000};
@@ -217,8 +196,8 @@ int sTrmpLinePushStrongPitchEnd = 0xfffffeca;
 int sTrmpLinePushWeakPitchMid = 0x118;
 int sTrmpLinePushWeakPitchEnd = 0xfffffeca;
 extern Vector3 gZeroVector3;
-extern Matrix4x3 gViewMtx;       /* the view matrix, Graphics3D.cpp */
-extern Quaternion gIdentityQuaternion; /* identity */
+extern Matrix4x3 gViewMtx;
+extern Quaternion gIdentityQuaternion;
 extern int gGlobalTimer;
 
 void TrmpItem::GrowScale() {
@@ -244,7 +223,6 @@ void TrmpItem::ProjectToScreen(unsigned short scoreValue) {
 }
 
 void TrmpItem::MotionSpinHover() {
-    /* The spin axis and the reference direction, built on first use. */
     static Vector3 sUnitY(0, FX32_ONE, 0);
     static Vector3 sUnitZ(0, 0, FX32_ONE);
 
@@ -269,7 +247,6 @@ void TrmpItem::SetMotionSpinHover() {
 }
 
 void TrmpItem::MotionSpinDrift() {
-    /* The spin axis and the reference direction, built on first use. */
     static Vector3 sUnitY(0, FX32_ONE, 0);
     static Vector3 sUnitZ(0, 0, FX32_ONE);
 
@@ -291,7 +268,6 @@ void TrmpItem::SetMotionSpinDrift() {
 }
 
 void TrmpItem::MotionSpinSway() {
-    /* The spin axis and the reference direction, built on first use. */
     static Vector3 sUnitY(0, FX32_ONE, 0);
     static Vector3 sUnitZ(0, 0, FX32_ONE);
 
@@ -317,7 +293,7 @@ void TrmpItem::SetMotionSpinSway() {
 
 void TrmpItem::MotionHover() {
     mPhase += DEG(1.40625);
-    if (mPhase & 0x8000 /* the half-turn bit of the phase */) {
+    if (mPhase & 0x8000 ) {
         mVel.y = FX32_CONST(0.75);
     } else {
         mVel.y = -FX32_CONST(0.75);
@@ -340,7 +316,7 @@ void TrmpItem::MotionSway() {
         distanceFromCenterY = -distanceFromCenterY;
     xSpeed += FX_Div(distanceFromCenterY, FX32_CONST(76)) >> 3;
 
-    if (mPhase & 0x4000 /* the quarter-turn bit of the phase */)
+    if (mPhase & 0x4000 )
         mVel.x = xSpeed;
     else
         mVel.x = -xSpeed;
@@ -352,7 +328,6 @@ void TrmpItem::SetMotionSway() {
 }
 
 void TrmpItem::MotionSpin() {
-    /* The spin axis and the reference direction, built on first use. */
     static Vector3 sUnitY(0, FX32_ONE, 0);
     static Vector3 sUnitZ(0, 0, FX32_ONE);
 
@@ -567,10 +542,6 @@ void TrmpItem::ReflectOffLine(TrampolineObjectCallbacks *jumper) {
     VEC_Add(velocity, &normalVelocityChange, velocity);
 }
 
-/* The ROM re-reads sTrmpItems and recomputes the element address at each use,
-   so UpdateWithJumper indexes sTrmpItems[itemIndex] afresh each time; caching
-   the element in a local reallocates the whole loop. */
-
 void TrmpItem::UpdateWithJumper(TrampolineObjectCallbacks *jumperObject, int arg1) {
     TrampolineJumperCounts *jumper = (TrampolineJumperCounts *)jumperObject;
     int itemIndex;
@@ -591,7 +562,6 @@ void TrmpItem::UpdateWithJumper(TrampolineObjectCallbacks *jumperObject, int arg
             continue;
         ApproachLinear(sTrmpItemsHit, MG_COUNTER_MAX, 1);
         hitCount = jumper->mItemHitCount;
-        // Double the award for each prior hit, up to six doublings.
         scoreIncrement = TRMP_LINE_SCORE_STEP;
         scoreDoublings = (hitCount > TRMP_LINE_MAX_DOUBLINGS) ? TRMP_LINE_MAX_DOUBLINGS : hitCount;
         for (doubling = 0; doubling < scoreDoublings; doubling++)
@@ -603,13 +573,13 @@ void TrmpItem::UpdateWithJumper(TrampolineObjectCallbacks *jumperObject, int arg
         case 1:
             D3D_PlaySeAtX(NCS_SE_MGM_RING2, sTrmpItems[itemIndex].mPos.x);
             break;
-        case 2: /* the third ring this jumper has hit (ring sounds rise with hitCount) */
+        case 2:
             D3D_PlaySeAtX(NCS_SE_MGM_RING3, sTrmpItems[itemIndex].mPos.x);
             break;
-        case 3: /* the fourth ring hit */
+        case 3:
             D3D_PlaySeAtX(NCS_SE_MGM_RING4, sTrmpItems[itemIndex].mPos.x);
             break;
-        case 4: /* the fifth ring hit and every later one */
+        case 4:
         default:
             D3D_PlaySeAtX(NCS_SE_MGM_RING5, sTrmpItems[itemIndex].mPos.x);
             break;
@@ -621,7 +591,6 @@ void TrmpItem::UpdateWithJumper(TrampolineObjectCallbacks *jumperObject, int arg
     }
 }
 
-// The caller supplies a third argument; this implementation does not read it.
 int TrmpItem::HitTest2D(TrampolineObjectCallbacks *jumper, int) {
     Vector2 currentProjection, previousProjection, lineStart, lineEnd;
     Vector2 testDirection, firstOffset, secondOffset;
@@ -643,7 +612,6 @@ int TrmpItem::HitTest2D(TrampolineObjectCallbacks *jumper, int) {
         lineEnd.y = 0;
     }
 
-    // The projections must straddle the line without lying on it together.
     testDirection.SetDiff(&lineEnd, &lineStart);
     firstOffset.SetDiff(&currentProjection, &lineStart);
     secondOffset.SetDiff(&previousProjection, &lineStart);
@@ -658,8 +626,6 @@ int TrmpItem::HitTest2D(TrampolineObjectCallbacks *jumper, int) {
     else if (previousSide > 1)
         previousSide = 1;
     if (currentSide * previousSide <= 0 && (currentSide != 0 || previousSide != 0)) {
-
-        // Require an intersection strictly between the two line endpoints.
         movementDirection.SetDiff(&currentProjection, &previousProjection);
         testDirection = movementDirection;
         toEnd.SetDiff(&lineEnd, &currentProjection);
@@ -698,7 +664,6 @@ void TrmpItem::ProjectOnLine(TrampolineObjectCallbacks *jumper, Vector2 *current
     previousPosition.z = position->z;
     Vec3_Sub(&currentRelative, &currentPosition, &mPos);
     Vec3_Sub(&previousRelative, &previousPosition, &mPrevPos);
-    // Only the current relative position receives this vertical offset.
     currentRelative.y += FX32_CONST(12);
     across = VEC_DotProduct(&mForward, &currentRelative);
     currentProjection->x = VEC_DotProduct(&mSide, &currentRelative);
@@ -735,7 +700,6 @@ void TrmpItem::Update() {
 }
 
 void TrmpItem::Init(const VecFx32 *pos, const Vector3 *normal, int itemType, short motion) {
-    /* The axis the starting rotation is built about, built on first use. */
     static Vector3 sUnitY(0, FX32_ONE, 0);
 
     mPos.x = pos->x;
@@ -790,7 +754,7 @@ void TrmpItem::Init(const VecFx32 *pos, const Vector3 *normal, int itemType, sho
     mScale.y = gZeroVector3.y;
     mScale.z = gZeroVector3.z;
     mAppearScale = 0;
-    mUnusedInit = 0x5a; /* never read */
+    mUnusedInit = 0x5a;
     StartAppear();
 }
 
@@ -883,9 +847,7 @@ void TrmpLine::PointDistance(Vector3 *referencePoint, const Vector3 *offsetVecto
         for (column = 0; column < TRMP_LINE_GRID; column++) {
             Vector3 delta;
             VEC_Subtract(restVertex, referencePoint, &delta);
-            /* The long long widening is load-bearing (measured 2026-11-06).
-               tools/delaunder.py accepts its removal because it byte-checks only
-               one function of this TU; the per-function gate reports NO-REPRO. */
+
             int halfLength = (long long)(mHalfWidth);
             int distance = VEC_Mag(&delta);
             int distanceWeight = FX_Div(halfLength, halfLength + distance);
@@ -957,11 +919,6 @@ void TrmpLine::ComputeNormals() {
     }
 }
 
-/* Loads the object's placement and scale matrices, then draws its 4x4 vertex
- * patch (positions mVerts, packed normals mPackedNormals) as three triangle
- * strips per face, the back face first with negated normals. Each normal
- * pointer steps in its own statement after the REG_NORMAL write; stepping it
- * inside the write reorders the vertex loads. */
 void TrmpLine::Draw() {
     int i;
     Matrix4x3 m2;
@@ -983,24 +940,18 @@ void TrmpLine::Draw() {
     {
         int polygonId = mSlotIndex;
         const unsigned short *diffuse = sTrmpLineDiffuse;
-        /* Load-bearing launder: a plain mAlpha read reorders the
-           POLYGON_ATTR loads (28 words differ). r63: a const pointer to
-           mAlpha, an int or u8 local, and the attribute bits in SDK
-           order all leave 30 words different. */
-        /* Kept (#821 r79): an inline LineAlpha(this) returning int or unsigned char, held in
-           polygonAlpha or written into the attribute, is 30 words off. */
+
         volatile unsigned char *alpha = &mAlpha;
         int polygonAlpha = *alpha;
-        REG_POLYGON_ATTR = (((polygonId + 1) << 24) | TRMP_LINE_POLY_ATTR) | (polygonAlpha << 16); /* light 1, mode, culling and fog flags of the line polygons */
+        REG_POLYGON_ATTR = (((polygonId + 1) << 24) | TRMP_LINE_POLY_ATTR) | (polygonAlpha << 16);
         {
             unsigned bounce = mBounceCount;
             REG_DIF_AMB = diffuse[bounce] | (sTrmpLineAmbient[bounce] << 16);
         }
     }
-    REG_SPE_EMI = 0x8000; /* bit 15: use the shininess table */
+    REG_SPE_EMI = 0x8000;
 
-    /* back face: row i then row i+1, normals negated */
-    for (i = 0; i < TRMP_LINE_LAST; i++) { /* the 3 quad rows between the 4 vertex rows */
+    for (i = 0; i < TRMP_LINE_LAST; i++) {
         VecFx32 *v0 = &mVerts[i * 4];
         VecFx32 *v1 = &mVerts[(i + 1) * 4];
         int *n0 = &mPackedNormals[i * 4];
@@ -1022,8 +973,7 @@ void TrmpLine::Draw() {
         G3_End();
     }
 
-    /* front face: row i+1 then row i */
-    for (i = 0; i < TRMP_LINE_LAST; i++) { /* the 3 quad rows between the 4 vertex rows */
+    for (i = 0; i < TRMP_LINE_LAST; i++) {
         VecFx32 *v0 = &mVerts[i * 4];
         VecFx32 *v1 = &mVerts[(i + 1) * 4];
         int *n0 = &mPackedNormals[i * 4];
@@ -1106,8 +1056,8 @@ void TrmpLine::StateSettle() {
             position[0] = position[0] + FX_MUL(*amplitude, deflectionX);
             position[1] = position[1] + FX_MUL(*amplitude, deflectionY);
             ApproachLinear(*amplitude, targetAmplitude, decayStep);
-            restPosition += 3; /* xyz */
-            position += 3; /* xyz */
+            restPosition += 3;
+            position += 3;
             amplitude += 1;
         }
     }
@@ -1173,7 +1123,7 @@ void TrmpLine::StateFlex() {
 
     ComputeNormals();
 
-    if (mSlotIndex == TRMP_LINE_START_SLOT) /* the start line never expires */
+    if (mSlotIndex == TRMP_LINE_START_SLOT)
         return;
 
     if (ApproachLinear2(mLifeTimer, 0, 1) == 0)
@@ -1186,29 +1136,7 @@ void TrmpLine::SetStateFlex() {
     mState = &TrmpLine::StateFlex;
 }
 
-/*
- * Per-frame gate-crossing check over the five tracked objects
- * (sTrmpJumpers). For each live object, project its current and
- * previous positions onto the gate frame (line+0x14 / line+0x20 basis,
- * line+0x58 half-width). A segment that crosses the gate records the hit
- * (line+0x38 position, line+0x44
- * direction, state 1 or 2 with a sound whose pitch is lerped from the
- * crossing point), decrements the remaining count at line+0x324 and returns 1
- * when it reaches zero. Segments that miss just outside the gate edges are
- * marked state 3.
- *
- * Shape notes: the +-1 clamps are a ternary macro so the constants rank
- * above the coordinate/index locals in the callee-saved band and still
- * hoist in the compiler's own order; each jumper is read straight out of
- * sTrmpJumpers (no named pool local), so the pool address is a compiler
- * temporary and ranks below currentAlong, as the VEC_DotProduct results
- * returned through math/CalcLib.h's inlines do; the +0x320/+0x324 halfword
- * accesses go through line directly, which yields the ROM's shared
- * line+0x300 base and the copied read.
- */
 #define CLAMP(v, lo, hi) ((v) < (lo) ? (lo) : (v) > (hi) ? (hi) : (v))
-
-// Consumed prefix only; no complete jumper-object size is implied.
 
 int TrmpLine::PushJumper() {
     int jumperIndex;
@@ -1245,7 +1173,6 @@ int TrmpLine::PushJumper() {
         VEC_Subtract(&currentPos, &mCenter, &currentPos);
         VEC_Subtract(&previousPos, &mCenter, &previousPos);
 
-        // Test the previous-to-current segment against the c in its own frame.
         currentAlong = VEC_DotProduct(&mAxis, &currentPos);
         currentAcross = VEC_DotProduct(&mNormal, &currentPos);
         previousAlong = VEC_DotProduct(&mAxis, &previousPos);
@@ -1367,39 +1294,6 @@ int TrmpLine::PushJumper() {
     return 0;
 }
 
-/* The minigame's touch-drawn line becomes a strip of grid points, and the
- * routine then picks the object that line cuts closest.
- *
- *   THE FRAME. The ROM opens with `sub sp, sp, #0xd4`: fourteen scratch words
- *   of which thirteen are ever written, then thirteen twelve-byte objects of
- *   which twelve are ever written. sp+0x34 and sp+0xc8 are reserved and never
- *   touched. In C that frame is unreachable, because an unused local emits
- *   nothing and is given no home (six shapes were measured, among them a dead
- *   struct copy, a guarded dead store and an aliasing pointer). A type with a
- *   DECLARED destructor behaves differently: the frontend still reserves its
- *   stack slot even when the optimiser empties it. Vector3 declares one already,
- *   for the arrays the ROM destroys through __cxa_vec_cleanup. `spareVec` and
- *   `spare4` are those two reservations written down. Their original spelling is
- *   not recoverable from the bytes; an elided copy of a by-value return is the
- *   likely source.
- *
- *   THE SWAP TEST. Its two reads go through a per-site const cast (see
- *   notes/mwccarm-codegen.md 6bk). The ROM re-reads both halfwords from memory
- *   after writing them, and the cast is its own CSE class, so the stores above
- *   do not forward into it.
- *   Kept (#821 r82): plain startPoint[0] > endPoint[0], and the whole swap as
- *   an inline helper, both forward the stores -> 0x7f8 of 0x800.
- *
- * `colWeight += 0x555` sits at the tail of the inner loop with the other two
- * induction steps. Placed between the two `cell->x` statements instead, which is
- * where the earlier drafts had it, the whole 0x340..0x3e4 window schedules one
- * slot early and 35 words differ. Nothing else moves that residue: 246 pragma
- * names at on and off, every declaration order and type name, the loop form, the
- * pointer form and the multiply operand order are all inert on it.
- */
-
-/* Kept (#821 r72): no spare4, or a Vector2 in its place, keeps Build at 0x800
-   but changes its bytes. */
 struct Spare4 {
     s32 v;
     ~Spare4() {}
@@ -1546,7 +1440,7 @@ void TrmpLine::Build(short *startPoint, short *endPoint) {
 
                 column++;
                 colFrac += FX32_CONST(0.0625);
-                colWeight += FX32_CONST(1.0 / 3.0); /* one third (the grid is 4 wide, 3 steps) */
+                colWeight += FX32_CONST(1.0 / 3.0);
                 cell++;
                 mirror++;
             } while (column < TRMP_LINE_GRID);
@@ -1693,7 +1587,6 @@ void TrmpLine::LoadTextures() {
     sTrmpLinePlttAddr = (void *)Vram_AllocPaletteFromEnd(sTrmpLinePltt, TRMP_LINE_PLTT_BYTES);
 }
 
-/* The start line always takes the fourth slot, which TrmpLine::Create never hands out. */
 void TrmpLine::CreateStartLineT2() {
     short start[2];
     short end[2];
@@ -1707,7 +1600,6 @@ void TrmpLine::CreateStartLineT2() {
     sTrmpLines[TRMP_LINE_START_SLOT].mSlotIndex = TRMP_LINE_START_SLOT;
 }
 
-/* The start line always takes the fourth slot, which TrmpLine::Create never hands out. */
 void TrmpLine::CreateStartLineT1() {
     short start[2];
     short end[2];
@@ -1720,24 +1612,6 @@ void TrmpLine::CreateStartLineT1() {
     sTrmpLines[TRMP_LINE_START_SLOT].mBounceCount = 0;
     sTrmpLines[TRMP_LINE_START_SLOT].mSlotIndex = TRMP_LINE_START_SLOT;
 }
-
-/*
- * Try to place a new line segment between two 16-bit points.
- * Rejects an X span shorter than 8, a zero direction, or a normalized
- * direction whose absolute X component is below 1401. When the full
- * vector is shorter than 0x30000, rescale the direction using a length
- * with Y weighted by 0xc00 (0.75), then rewrite the endpoints around
- * the midpoint. Then find the first free slot (mStatus == 0)
- * among the three, rejecting it if the
- * segment crosses any active (state 1) slot's own segment (mStart/mEnd),
- * and initialises the slot through TrmpLine::Build, returning its
- * address (0 when none is free).
- *
- * Shape notes: the midpoint pair needs named x<<12 / y<<12 temps so the
- * y shift lands in place; the re-scale block reads direction.y inline
- * at both the multiply and the two-word copy into scaledDirection
- * (a named copy of it takes r4 ahead of the umull low word).
- */
 
 int TrmpLine::Create(s16 *startPoint, s16 *endPoint) {
     Short2 deltaPixels;
@@ -1904,25 +1778,16 @@ int TrmpLine::Create(s16 *startPoint, s16 *endPoint) {
     return 0;
 }
 
-/* The four line slots. mwcc builds them in this file's static initializer
-   with __cxa_vec_ctor and registers their cleanup thunk, __arraydtor. */
 TrmpLine sTrmpLines[TRMP_LINE_NUM_SLOTS];
 
-/* The constructor and destructor are inline: mwcc emits a used inline body
-   at the end of the file, after the static initializer and __arraydtor, which
-   is where the cartridge has D1 and then C1. Out-of-line bodies would come
-   ahead of __arraydtor and bring a D2/C2 pair with no ROM home. */
 inline TrmpLine::~TrmpLine() {}
 
 inline TrmpLine::TrmpLine() {
     mStatus = 0;
 }
 
-/* The ring model handles. The initializer builds them after sTrmpLines,
-   in this order. */
 ModelFile sTrmpItemRingAModelFile(ASSET_RINGA_BMD);
 ModelFile sTrmpItemRingBModelFile(ASSET_RINGB_BMD);
 ModelFile sTrmpItemRingCModelFile(ASSET_RINGC_BMD);
 
-/* Lane goals, then the saved copy at +0x10 (sAmidaLaneSaved). */
 int sAmidaLaneTargets[8];

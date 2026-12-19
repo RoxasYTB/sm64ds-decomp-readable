@@ -1,4 +1,3 @@
-//cpp
 #include "types.h"
 #include "nitro/fx/fx.h"
 #include "Ov007Mesh.h"
@@ -8,9 +7,6 @@
 
 #include "nitro/gx/g3imm_cmd.h"
 
-/* The NitroSDK immediate-mode commands evaluate their arguments right to
- * left, which is the z, y, x load order the ROM shows for the translate. */
-
 extern "C" void Texture_BindPalette(Ov007Texture *tex);
 extern void Mesh_EmitSmooth(VecFx32 *points, Vector3_16 *normals, s32 *texOffsetS, s32 *texOffsetT,
                             s32 cellColumns, s32 cellRows, s32 texS, s32 texT, s32 texStepS,
@@ -18,12 +14,6 @@ extern void Mesh_EmitSmooth(VecFx32 *points, Vector3_16 *normals, s32 *texOffset
 extern void Mesh_EmitFlat(VecFx32 *points, Vector3_16 *faceNormals, s32 cellColumns, s32 cellRows,
                           s32 shift);
 
-/* Draws the mesh (sMeshScene[0]) with one of its materials
- * ([1] or [2]): sets the material's light colours, texture and polygon
- * attributes, translates by pos and scales z by scaleZ, then emits the
- * grid. With smooth set it is drawn textured with the per-point normals
- * (Mesh_EmitSmooth), otherwise flat with the face normals clamped to
- * NORMAL_COMPONENT_MAX (Mesh_EmitFlat). */
 extern "C" void Mesh_Draw(Ov007Mesh *mesh, Ov007MeshMaterial *mat, VecFx32 *pos,
                                     int scaleZ, int smooth) {
     Ov007Texture *tex = mat->texture;

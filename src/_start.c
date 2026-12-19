@@ -1,17 +1,3 @@
-// HAND-ASM PRIMITIVE: byte-faithful asm-block match (assembly-only runtime primitive).
-// _start -- NitroSDK crt0, the ARM9 entry point the cartridge header names.
-// It disables IME, runs init_cp15, switches CPSR modes (SVC/IRQ/SYS) to set up the mode
-// stacks in DTCM, decompresses the static image and runs the autoloads, clears DTCM,
-// palette and OAM, stores the interrupt-check word, runs _fp_init, NitroStartUp and the
-// static initializers, then jumps to NitroMain with lr set to the reset vector. No C
-// compiler emits msr or a bx with a pooled lr, so there is no C to decompile it to.
-//
-// pret/pokediamond's crt0.c has the same _start, from an SDK a little newer than this
-// one: it clears with its own INITi_CpuClear32 where this calls the MI library's copy
-// (MIi_CpuClear32, the same five instructions), and it aligns sp before the jump.
-// BuildInfo is _start_ModuleParams (the name dsd needs); +0x14 is the end of the
-// compressed static image. Every address below is a link symbol or a fixed hardware
-// address, so the code around them can move.
 #include "nitro/mi/memory.h"
 #include "nitro/hw/mmap_global.h"
 #include "nitro/hw/mmap_tcm.h"
@@ -23,9 +9,7 @@ extern void NitroStartUp(void);
 extern void __call_static_initializers(void);
 extern char BuildInfo[];
 extern void OS_IrqHandler(void);
-/* NitroMain is C++: this C file names it by its mangled name. */
 extern void _Z9NitroMainv(void);
-/* NitroSDK lcf constant: the address is the value (0x600 here). */
 extern void SDK_IRQ_STACKSIZE(void);
 asm void _start(void) {
     mov     ip, #HW_REG_BASE

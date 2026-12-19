@@ -1,18 +1,3 @@
-//cpp
-/* leftovers: Finished and WillHitFrame stay qualified through mAnmModel; a char*
- * view of that member moves a word in St_Fire_Main,
- * St_Settle_Main and St_Dive_Main. daPly_c-position reads
- * through int* in St_Wander_Main, St_Chase_Main and
- * St_Fire_Main, and the Vector3 write through ((int *)&v)[i] in
- * St_Knocked_Main, stay as written. The mPrevAngle triple keeps
- * the base-class names.
- * FlyGuy_ChangeState keeps its C-ABI name. V3w keeps the ldm/stm copy in
- * St_Dive_Main and St_Fire_Main. The six state records and
- * the file handles keep address names; this file's static initializer
- * fills them. daPropeller_Heyho_Fire_c is a separate TU.
- */
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum d_a_propeller_heyho_AssetId {
     ASSET_PROPELLER_HEYHO_BMD = 0x0411,
     ASSET_PROPELLER_HEYHO_ATTACK01_BCA = 0x0412,
@@ -31,40 +16,28 @@ enum d_a_propeller_heyho_AssetId {
 #include "LevelRng.h"
 #include "math/CalcLib.h"
 
-#define PROPELLER_HEYHO_HURT_DAMAGE 2  /* second argument of daPly_c::Hurt for this actor's attacks */
+#define PROPELLER_HEYHO_HURT_DAMAGE 2
 
-/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define PROPELLER_HEYHO_ST_WANDER_MAIN_STATE_TIMER_FRAMES_LIMIT 20
 #define PROPELLER_HEYHO_ST_WANDER_MAIN_STATE_TIMER_FRAMES 20
 #define PROPELLER_HEYHO_ST_DIVE_INIT_STATE_TIMER_FRAMES 63
 #define PROPELLER_HEYHO_ST_KNOCKED_INIT_STATE_TIMER_FRAMES 3
 
-/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
 #define PROPELLER_HEYHO_CAN_SPIT_FIRE_PARAM_MASK 0xff
-#define PROPELLER_HEYHO_NO_FIRE_PARAM 0xff /* param1 low byte meaning "never spits fire" (mCanSpitFire becomes 0) */
-#define PROPELLER_HEYHO_TURN_DIVISOR 0xa /* ApproachAngle divisor of its smooth turns (the small-turn band is the next argument) */
-#define PROPELLER_HEYHO_WANDER_DIRECTION_MASK 0xf /* wander heading: 16 directions, DEG(22.5) apart */
-#define PROPELLER_HEYHO_WANDER_TIMER_RANDOM_MASK 0x1f /* random part of the wander timer: 0..31 frames */
-#define PROPELLER_HEYHO_WANDER_TIMER_MIN 0x32 /* minimum wander timer, 50 frames */
+#define PROPELLER_HEYHO_NO_FIRE_PARAM 0xff
+#define PROPELLER_HEYHO_TURN_DIVISOR 0xa
+#define PROPELLER_HEYHO_WANDER_DIRECTION_MASK 0xf
+#define PROPELLER_HEYHO_WANDER_TIMER_RANDOM_MASK 0x1f
+#define PROPELLER_HEYHO_WANDER_TIMER_MIN 0x32
 
-/* Positions are shifted right by this to build a model or shadow matrix translation. */
 #define PROPELLER_HEYHO_POS_SHIFT 3
 
-/* Collider masks: hit flags this actor reacts to / tests for (see DCC_* in dCc_c.h). */
 #define PROPELLER_HEYHO_VULN_FLAGS (DCC_MEGA_CHARACTER | DCC_GROUND_POUND | DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_DIVE | DCC_EGG | DCC_EXPLOSION | DCC_YOSHI_TONGUE | DCC_FIRE | 0x30800)
 
-/* Opacity (0..31) of the drop shadow. */
 #define PROPELLER_HEYHO_SHADOW_ALPHA 15
 
-
-
-/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_YOSHI_MOUTH_B 0x40000
 
-
-/* The cartridge preserves this descriptor's C-ABI symbol but not its source
- * spelling.  Keep that evidence-bounded alias; all seven scalar words and
- * the factory relocation are covered by the TU's data claim. */
 daPropeller_Heyho_c *daPropeller_Heyho_c_classInit(void);
 
 SpawnInfo<daPropeller_Heyho_c> g_profile_PROPELLER_HEYHO = {daPropeller_Heyho_c_classInit,
@@ -76,54 +49,38 @@ SpawnInfo<daPropeller_Heyho_c> g_profile_PROPELLER_HEYHO = {daPropeller_Heyho_c_
                                                             0x01000000,
                                                             0x01000000};
 
-/* Kept for the two player-position snapshots (measured r57): any Vector3 copy is
- * memberwise; a `VecFx32 tmp =` copy-init stays in registers in daPropeller_Heyho_c::St_Dive_Main and in
- * daPropeller_Heyho_c::St_Fire_Main misses the ROM's posbuf < fp < tmp frame order.
- * Kept: `tmp = player->mPos` gives daPropeller_Heyho_c::St_Dive_Main 0x3a8 (ROM 0x3a0) and
- * `posbuf = pl->mPos` gives daPropeller_Heyho_c::St_Fire_Main 0x160 (ROM 0x164).
- * Kept: re-measured, same sizes; mPos is a non-POD Vector3, so no copy of it
- * is one block. */
 struct V3w {
     int w[3];
 };
 
-/* Named constants.  fx32 values are written as the raw word (0x1000 = 1.0)
- * with the unit value in the comment; frame counts are game-logic frames (the frame rate is not established here). */
 enum {
-    kLevel0x16 = 0x16, /* LEVEL_ID (gCurrentSublevel, declared as a byte here) value at which this
-                                     code skips re-anchoring the home position and the +300.0 home lift,
-                                     and uses the alternate dive aim height / arrival distance */
-    kPlayerActorId = 191, /* PLAYER in symbols/actor_debug_names.tsv */
+    kLevel0x16 = 0x16, 
+
+    kPlayerActorId = 191,
 
     kHomeLiftEscape =
-        0xc8000, /* 200.0 units added to the home Y when the chase loses the player or the dive finds the player underwater */
+        0xc8000,
     kHomeLiftRecover =
-        0x12c000, /* 300.0 units added to the home Y when the settle, or a dive that hurt the player, finishes */
-    kAimAbovePlayer = 0xc8000, /* 200.0 units: the chase aim point is this far above the player */
-    kAttackCooldown = 0x5a,    /* 90 frames: mCooldown reload when an attack/fire/settle ends */
+        0x12c000,
+    kAimAbovePlayer = 0xc8000,
+    kAttackCooldown = 0x5a,
 
-    kWanderTurnBackDist = 0x1f4000,  /* 500.0 units from home: wander turns back toward home */
-    kHomeLeashDist = 0x5dc000,       /* 1500.0 units from home: the leash for wander/chase/dive */
-    kChaseTriggerDist = 0x3e8000,    /* 1000.0 units: a player closer than this starts the chase */
-    kArriveDist = 0x258000,          /* 600.0 units: chase "arrived" distance to the aim point */
-    kArriveDistLevel0x16 = 0x384000, /* 900.0 units: the same distance when LEVEL_ID == 0x16 */
+    kWanderTurnBackDist = 0x1f4000,
+    kHomeLeashDist = 0x5dc000,
+    kChaseTriggerDist = 0x3e8000,
+    kArriveDist = 0x258000,
+    kArriveDistLevel0x16 = 0x384000,
 
-    kFireFrame = 0xd,     /* animation frame 13 of the spit animation: the fireball leaves here */
-    kSndFireSpit = 0x105, /* sound id; daKrpa_c plays the same id for its spit */
-    kSndMegaKill = 0x1d,  /* sound id played with IncMegaKillCount */
+    kFireFrame = 0xd,
+    kSndFireSpit = 0x105,
+    kSndMegaKill = 0x1d,
 
-    /* dCc_c hitFlags bits, read with the table in include/dCc_c.h (only 0x2000 egg and
-       0x4000 explosion are proven there; the rest are its plausible reading) */
     kHitMegaChar = 0x10,
     kHitSpinPound = 0x20,
     kHitFire = 0x40000,
-    kHitAttackMask = 0x67c0 /* 0x40 punch | 0x80 kick | 0x100 breakdance | 0x200 slide kick
-                                     | 0x400 (player's) dive | 0x2000 egg | 0x4000 explosion */
+    kHitAttackMask = 0x67c0 
 };
 
-/* dActor_c::mFlags bit 0x40000 is set while the actor is in Yoshi's mouth.
- * These int-returning predicates are what make the ROM materialize 0/1
- * before testing it. */
 static inline int IsInYoshiMouth(dActor_c *actor) {
     return (actor->mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
 }
@@ -132,36 +89,25 @@ static inline int IsPlayerActor(dActor_c *actor) {
     return actor->actorID == kPlayerActorId;
 }
 
-/* -------------------------------------------------------------------------- */
-/* Registry factory for the PROPELLER_HEYHO profile. */
 daPropeller_Heyho_c *daPropeller_Heyho_c_classInit(void) {
     return new daPropeller_Heyho_c();
 }
 
-/* -------------------------------------------------------------------------- */
-/* Returns 5 to Yoshi's swallow attempt; what the value means is not recovered. */
 s32 daPropeller_Heyho_c::OnYoshiTryEat() {
     return YOSHI_EAT_FIRE;
 }
 
-/* -------------------------------------------------------------------------- */
 #include "daPly_c.h"
 
-/* Turned into an egg: the player is paid mExtraCoinCount + 1 coins
- * (InitResources seeds mExtraCoinCount to 1, so 2 coins here), then this
- * actor is killed and recorded in the death table. */
 void daPropeller_Heyho_c::OnTurnIntoEgg(daPly_c &player) {
     GivePlayerCoins(player, (u8)(mExtraCoinCount + 1), 0);
     KillAndTrackInDeathTable();
 }
 
-/* -------------------------------------------------------------------------- */
-/* Egg-aim query. Returns the fixed height the slot stores. */
 s32 daPropeller_Heyho_c::OnAimedAtWithEgg() {
-    return 0x2b000; /* fx32 egg-aim HEIGHT added to pos.y, per dEnemyBase_c.h slot-29: 43.0 units */
+    return 0x2b000;
 }
 
-/* -------------------------------------------------------------------------- */
 #include "SharedFilePtr.h"
 #include "enemy_death_ids.h"
 
@@ -172,21 +118,9 @@ extern AnimFile gPropellerHeyhoAttack02AnimationFile;
 extern AnimFile gPropellerHeyhoAttack03AnimationFile;
 extern AnimFile gPropellerHeyhoAttack04AnimationFile;
 extern AnimFile gPropellerHeyhoFireAttackAnimationFile;
-/* The six state records (each {init PMF, main PMF}, built by __sinit_ov070_02122afc
- * from PMF literals in .data). The role names below are read off the handler
- * bodies:
- *   sPropellerHeyhoWanderState  wander   init St_Wander_Init   main St_Wander_Main
- *   sPropellerHeyhoChaseState  chase    init St_Chase_Init   main St_Chase_Main
- *   sPropellerHeyhoDiveState  dive     init St_Dive_Init   main St_Dive_Main
- *   sFireState  fire     init St_Fire_Init   main St_Fire_Main
- *   sSettleState  settle   init St_Settle_Init   main St_Settle_Main
- *   sKnockedState  knocked  init St_Knocked_Init   main St_Knocked_Main
- * "dive" is the swoop at the player, "fire" the fireball spit, "settle" the
- * wind-down back to wander after a dive or when the player is lost, "knocked" a
- * short (3-frame) pop-up and tilt that ends in coins and death. */
+
 extern daPropeller_Heyho_c::State sPropellerHeyhoWanderState;
-/* The ROM PMF constants the six state records copy from (unlicensed .data):
- * init slots return int, main slots return void. */
+
 extern int (daPropeller_Heyho_c::*sWanderInitPmf)();
 extern void (daPropeller_Heyho_c::*sWanderMainPmf)();
 extern int (daPropeller_Heyho_c::*sChaseInitPmf)();
@@ -202,11 +136,6 @@ extern void (daPropeller_Heyho_c::*sKnockedMainPmf)();
 
 int FlyGuy_ChangeState(daPropeller_Heyho_c *c, daPropeller_Heyho_c::State *p);
 
-/* Loads the model (shared file gPropellerHeyhoModelFile) and six animation files, then seeds:
- * mCanSpitFire from the low byte of param1 (0xff counts as 0), the terminal fall
- * speed, the collider (dCcAc_c radius 60.0 / height 50.0; dBgCh_Actr::Init gets
- * 80.0 and 60.0), mCoinType and mExtraCoinCount = 1, and the home
- * position = the spawn position, then enters the wander state. */
 int daPropeller_Heyho_c::InitResources()
 {
     mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gPropellerHeyhoModelFile), 1, -1);
@@ -219,7 +148,7 @@ int daPropeller_Heyho_c::InitResources()
     dExtFrameCtrl_c::LoadFile(gPropellerHeyhoFireAttackAnimationFile);
     mCanSpitFire = param1 & PROPELLER_HEYHO_CAN_SPIT_FIRE_PARAM_MASK;
     if (mCanSpitFire == PROPELLER_HEYHO_NO_FIRE_PARAM) mCanSpitFire = 0;
-    mTerminalVelocity = -FX32_CONST(30); /* -30.0 units/frame */
+    mTerminalVelocity = -FX32_CONST(30);
     mdCcAc_c.Init(this, FX32_CONST(60), FX32_CONST(50), DCC_ENEMY, PROPELLER_HEYHO_VULN_FLAGS);
     mWithMeshClsn.Init(this, FX32_CONST(80), FX32_CONST(60), 0, 0);
     mCoinType = ENEMY_COIN_PLAIN;
@@ -231,20 +160,9 @@ int daPropeller_Heyho_c::InitResources()
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
-
 extern daPropeller_Heyho_c::State sPropellerHeyhoDiveState;
 extern daPropeller_Heyho_c::State sKnockedState;
 
-/* Per-frame update. In order: Yoshi-mouth handling, then the death sequence
- * (mDeathState != 0), then the current state's main handler, gravity clamped at
- * the terminal speed, movement and wall collision, the mPrevAngle Y/Z -> mAngle
- * Y/Z copy (skipped in the knocked state; mAngle.x is not copied), the draw
- * matrices, the hit reaction (skipped in the knocked state), the collider refresh
- * (only while a non-vanished player exists) and the animation advance at speed
- * 1.0. mStateTimer is counted down every frame except in the dive state, whose
- * main handler decrements it only in some conditions (see there); mCooldown is
- * counted down every frame. */
 int daPropeller_Heyho_c::Behavior()
 {
     if (UpdateYoshiEat(mWithMeshClsn) != 0) {
@@ -277,8 +195,6 @@ int daPropeller_Heyho_c::Behavior()
     }
 
     {
-        /* Gravity, clamped at terminal velocity. mSpeed.z is read and written
-           back unchanged -- the ROM really does reload and restore it here. */
         int v = mSpeed.y + mVertAccel;
         int hi = mTerminalVelocity;
         if (v >= hi) {
@@ -316,10 +232,6 @@ int daPropeller_Heyho_c::Behavior()
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
-
-/* Draws the model unless mFlags bit 0x40000 is set (dActor_c.h lists 0x020000
- * and 0x040000 as the yoshi-mouth state bits). */
 int daPropeller_Heyho_c::Render()
 {
     if (IsInYoshiMouth(this))
@@ -328,16 +240,9 @@ int daPropeller_Heyho_c::Render()
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
-/* Empty. Four bytes, bx lr. */
-
 void daPropeller_Heyho_c::OnPendingDestroy()
 {
 }
-
-/* -------------------------------------------------------------------------- */
-/* Releases the seven files InitResources claimed. The body does not read this. */
-
 
 int daPropeller_Heyho_c::CleanupResources()
 {
@@ -351,13 +256,9 @@ int daPropeller_Heyho_c::CleanupResources()
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 #include "common.h"
 #include "math/MtxStack.h"
-/* Refreshes the draw matrices: the model matrix from position >> 3 (Vec3_Asr by 3)
- * and the three angles, copied into mAnmModel.mat4x3; the shadow matrix from the
- * position with Y lowered by 10.0 units, then DropShadowRadHeight(radius 118.0,
- * depth 800.0, opacity 15). Behavior calls it on every exit path. */
+
 void daPropeller_Heyho_c::UpdateModelAndShadow() {
     Vector3 v;
     Vec3_Asr(&v, &mPos, PROPELLER_HEYHO_POS_SHIFT);
@@ -369,9 +270,6 @@ void daPropeller_Heyho_c::UpdateModelAndShadow() {
     DropShadowRadHeight(mShadowModel, mShadowMatrix, FX32_CONST(118), FX32_CONST(800), PROPELLER_HEYHO_SHADOW_ALPHA);
 }
 
-/* -------------------------------------------------------------------------- */
-/* Installs a state record and runs its init handler if it has one. Returns the
- * init's result, or 1 with no init. */
 int FlyGuy_ChangeState(daPropeller_Heyho_c *c, daPropeller_Heyho_c::State *p) {
     c->mCurrentState = p;
     daPropeller_Heyho_c::State *q = c->mCurrentState;
@@ -380,11 +278,6 @@ int FlyGuy_ChangeState(daPropeller_Heyho_c *c, daPropeller_Heyho_c::State *p) {
     return (c->*(q->mInit))();
 }
 
-/* -------------------------------------------------------------------------- */
-
-/* Wander init: heading = a random multiple of 0x1000 (one of 16 directions,
- * 22.5 degrees apart), timer = 50 + random 0..31 frames, plays gPropellerHeyhoWaitAnimationFile
- * animation at speed 1.0. */
 int daPropeller_Heyho_c::St_Wander_Init() {
     this->mTargetAngY =
         (short)((((unsigned int)RandomIntInternal(&gActorRng.value) >> 8) & PROPELLER_HEYHO_WANDER_DIRECTION_MASK) << 0xc);
@@ -394,22 +287,12 @@ int daPropeller_Heyho_c::St_Wander_Init() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
-
 typedef short s16;
 int FlyGuy_ChangeState(daPropeller_Heyho_c *c, daPropeller_Heyho_c::State *p);
 
 extern daPropeller_Heyho_c::State sPropellerHeyhoWanderState;
 extern daPropeller_Heyho_c::State sPropellerHeyhoChaseState;
 
-/* Wander main. Heads back toward home (keeping at least 20 frames on the timer)
- * when more than 500 units from it or touching a wall. Smooths the mPrevAngle
- * triple toward the heading (Y), the climb angle to home (X, linear) and a bank of
- * half the turn (Z), then eases the mSpeed velocity words
- * toward a 10.0-unit/frame forward vector rotated by mAngle.y and the X tilt. When
- * the timer reaches 0 the state restarts (new heading). With the cooldown expired
- * and the actor within 1500 units of home, a non-vanished player within 1000 units
- * starts the chase. */
 int daPropeller_Heyho_c::St_Wander_Main() {
     Vector3 in;
     Vector3 out;
@@ -456,7 +339,7 @@ int daPropeller_Heyho_c::St_Wander_Main() {
         if (p) {
             int *pos =
                 &p->mPos
-                     .x; /* int view is load-bearing: plain p->mPos.x reads change this function's size */
+                     .x;
             t.x = pos[0];
             t.y = pos[1];
             t.z = pos[2];
@@ -467,15 +350,11 @@ int daPropeller_Heyho_c::St_Wander_Main() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
-
-/* Chase init: plays gPropellerHeyhoWaitAnimationFile (the wander one) at speed 1.0. */
 int daPropeller_Heyho_c::St_Chase_Init() {
     this->mAnmModel.SetAnim((BCA_File *)gPropellerHeyhoWaitAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 int FlyGuy_ChangeState(daPropeller_Heyho_c *c, daPropeller_Heyho_c::State *p);
 
 extern signed char gCurrentSublevel;
@@ -484,15 +363,6 @@ extern daPropeller_Heyho_c::State sPropellerHeyhoWanderState;
 extern daPropeller_Heyho_c::State sPropellerHeyhoDiveState;
 extern daPropeller_Heyho_c::State sFireState;
 
-/* Chase main. With no non-vanished player: re-anchors home to the current position
- * plus 200 units up (not when LEVEL_ID == 0x16), puts the position back to last
- * frame's, clears the X tilt, timer and vertical speed and goes to the settle
- * state. Otherwise aims at the point 200 units above the player: heading and tilt
- * ease toward it, and the velocity words are set directly to a 15.0-unit/frame
- * forward vector. Beyond 1500 units from home it gives up (wander); within 600
- * units of the aim point (900 when LEVEL_ID == 0x16) it zeroes the velocity words
- * and picks the dive or, when mCanSpitFire is non-zero and a random bit is 1, the
- * fire state. */
 int daPropeller_Heyho_c::St_Chase_Main() {
     daPly_c *player;
     Vector3 vin;
@@ -525,7 +395,7 @@ int daPropeller_Heyho_c::St_Chase_Main() {
     {
         int *q =
             &player->mPos
-                 .x; /* int view is load-bearing: plain player->mPos.x reads change this function's size */
+                 .x;
         vb.x = q[0];
         vb.y = q[1];
         vb.z = q[2];
@@ -577,11 +447,6 @@ int daPropeller_Heyho_c::St_Chase_Main() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
-
-/* Dive init: clears mHitDuringAttack and mStateStep, timer = 63 frames, heading
- * from HorzAngleToCPlayerOrAng, plays gPropellerHeyhoAttack01AnimationFile (flags
- * 0x40000000) at speed 1.0. */
 int daPropeller_Heyho_c::St_Dive_Init() {
     this->mHitDuringAttack = 0;
     this->mStateTimer = PROPELLER_HEYHO_ST_DIVE_INIT_STATE_TIMER_FRAMES;
@@ -590,8 +455,6 @@ int daPropeller_Heyho_c::St_Dive_Init() {
     this->mAnmModel.SetAnim((BCA_File *)gPropellerHeyhoAttack01AnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
     return 1;
 }
-
-/* -------------------------------------------------------------------------- */
 
 typedef int s32;
 typedef short s16;
@@ -605,22 +468,7 @@ extern daPropeller_Heyho_c::State sPropellerHeyhoWanderState;
 extern daPropeller_Heyho_c::State sSettleState;
 extern s32 gWaterHeight;
 int FlyGuy_ChangeState(daPropeller_Heyho_c *c, daPropeller_Heyho_c::State *p);
-/* Dive main. Turns toward mTargetAngY and levels the Z bank. When the animation
- * has finished: the first time (mStateStep == 0) it starts gPropellerHeyhoAttack02AnimationFile
- * animation and sets mStateStep = 1; if mHitDuringAttack == 1 (set by the hit
- * reaction when a contact hurt the player) it raises home by 300 units (not when
- * LEVEL_ID == 0x16), starts the 90-frame cooldown and returns to wander.
- * It goes to the settle state, re-anchoring home at the current position (not
- * when LEVEL_ID == 0x16) with the X tilt cleared, when the timer has run out, the
- * actor touches a wall, or there is no non-vanished player. If the player is
- * flagged underwater and the water height (gWaterHeight) is above this actor's
- * Y, it instead re-anchors home 200 units above the current position (not when
- * LEVEL_ID == 0x16), restores last frame's position and zeroes the timer and
- * vertical speed before settling. Otherwise it tilts toward a point 71.0 units
- * (50.0 when LEVEL_ID == 0x16) above the player's mGroundY and sets the velocity
- * words to a 17.0-unit/frame forward vector; while at or below that point + 5.0,
- * at or below the player's Y + 5.0, or beyond 1500 units from home, the timer
- * counts down and the speed drops to 9.0. */
+
 int daPropeller_Heyho_c::St_Dive_Main() {
     daPly_c *player;
     Vector3 abovePlayer;
@@ -689,7 +537,7 @@ int daPropeller_Heyho_c::St_Dive_Main() {
     }
 
     *(V3w *)&abovePlayer =
-        *(V3w *)&player->mPos.x; /* array-wrapper keeps the ldm/stm block copy under -lang c++ */
+        *(V3w *)&player->mPos.x;
     z = 0;
     v.x = z;
     v.y = z;
@@ -727,10 +575,6 @@ int daPropeller_Heyho_c::St_Dive_Main() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
-
-/* Settle init: mStateStep = 0; plays gPropellerHeyhoAttack04AnimationFile (flags
- * 0x40000000) unless mHitDuringAttack is set. */
 int daPropeller_Heyho_c::St_Settle_Init() {
     this->mStateStep = 0;
     if (this->mHitDuringAttack == 0) {
@@ -739,15 +583,10 @@ int daPropeller_Heyho_c::St_Settle_Init() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
-
 extern signed char gCurrentSublevel;
 int FlyGuy_ChangeState(daPropeller_Heyho_c *c, daPropeller_Heyho_c::State *p);
 extern daPropeller_Heyho_c::State sPropellerHeyhoWanderState;
 
-/* Settle main: once the animation has finished, raises home by 300 units (not
- * when LEVEL_ID == 0x16), clears mStateStep, starts the 90-frame cooldown and
- * returns to wander. */
 int daPropeller_Heyho_c::St_Settle_Main() {
     if (mAnmModel.dExtFrameCtrl_c::Finished() != 0) {
         if (gCurrentSublevel != kLevel0x16)
@@ -759,11 +598,8 @@ int daPropeller_Heyho_c::St_Settle_Main() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 struct BCA_File;
-/* (dExtAnmModel_c: real header type in scope) */
 
-/* Fire init: plays gPropellerHeyhoFireAttackAnimationFile (flags 0x40000000) at speed 1.0. */
 int daPropeller_Heyho_c::St_Fire_Init() {
     unsigned int flags = 0;
     BCA_File *file = (BCA_File *)gPropellerHeyhoFireAttackAnimationFile.filePtr;
@@ -771,19 +607,10 @@ int daPropeller_Heyho_c::St_Fire_Init() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 void PlayBank3SoundAtPosition(unsigned int a, const Vector3 *p);
 int FlyGuy_ChangeState(daPropeller_Heyho_c* c, daPropeller_Heyho_c::State* p);
 extern daPropeller_Heyho_c::State sPropellerHeyhoWanderState;
 
-/* Fire main. While the animation frame (integer part of the 20.12 counter) is
- * below 13 it steers mPrevAngle.y toward mTargetAngY, which is refreshed from the
- * nearest player when there is one. When the animation is about to hit frame 13
- * (WillHitFrame) it spawns the fireball at its own position (SpawnFireball with
- * 30.0 / 10.0 in its two fx32 slots and param1 = 1) with a rotation copied from
- * mAngle.x/.y/.z whose X is the vertical angle to the player, and plays sound 0x105.
- * When the animation has finished it resets the frame to 0, starts the 90-frame
- * cooldown and returns to wander. */
 int daPropeller_Heyho_c::St_Fire_Main() {
     daPly_c *pl;
     struct Vector3 posbuf;
@@ -822,11 +649,6 @@ int daPropeller_Heyho_c::St_Fire_Main() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
-
-/* Knocked init: zeroes the mSpeed velocity words, then
- * mSpeed.y = +50.0 units/frame (upward pop), mVertAccel = -5.0, timer = 3
- * frames and mFlags = 0. */
 short daPropeller_Heyho_c::St_Knocked_Init() {
     this->mSpeed.x = 0;
     this->mSpeed.y = 0;
@@ -838,14 +660,6 @@ short daPropeller_Heyho_c::St_Knocked_Init() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
-
-
-/* Knocked main. While mStateStep is non-zero (normally a fire hit; the
- * mega-character hit leaves it unchanged) it refreshes the effects 0x13a and
- * 0x13b at the position + 80.0 units up each frame (their handles are fed back). Tilts mAngle.x toward
- * -0x4000 (a quarter turn) with ApproachAngle and then ApproachLinear. When the
- * timer reaches 0 it runs the defeat helper DefeatIntoCoins. */
 int daPropeller_Heyho_c::St_Knocked_Main() {
     if (this->mStateStep != 0) {
         Vector3 v;
@@ -868,7 +682,6 @@ int daPropeller_Heyho_c::St_Knocked_Main() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 typedef int s32;
 typedef short s16;
 typedef unsigned int u32;
@@ -882,18 +695,7 @@ extern daPropeller_Heyho_c::State sPropellerHeyhoDiveState;
 
 int FlyGuy_ChangeState(daPropeller_Heyho_c *c, daPropeller_Heyho_c::State *p);
 extern void PlayBank3SoundAtPosition(unsigned int a, const Vector3 *b);
-/* Hit reaction, run once per frame outside the knocked state. Takes the colliding
- * actor from the collider (mdCcAc_c.otherOwner) and reads hitFlags: fire sends it
- * to the knocked state with mStateStep = 1 (particles); 0x20 kills it through
- * KillByAttack with mDeathState = 1; the punch/kick/egg/explosion mask sends it to the knocked
- * state with mStateStep = 0. After that only the player actor counts, and only a
- * non-vanished one: JumpedOnByPlayer bounces the player (SpinBounce 40.0) and
- * kills as above; a mega-character hit spawns the mega particles, counts the
- * kill and plays sound 0x1d before the knocked state; a metal player or one on a
- * shell sends it to the knocked state with mStateStep = 0; any other contact
- * hurts the player (daPly_c::Hurt) and, in the dive state with mHitDuringAttack
- * still 0, plays gPropellerHeyhoAttack03AnimationFile and sets mStateStep =
- * mHitDuringAttack = 1. */
+
 void daPropeller_Heyho_c::HandleContact() {
     daPly_c *hitPlayer;
     s32 hitFlags;
@@ -964,13 +766,6 @@ void daPropeller_Heyho_c::HandleContact() {
     this->mHitDuringAttack = 1;
 }
 
-/* -------------------------------------------------------------------------- */
-
-/* (dActor_c: real header type in scope) */
-
-/* Defeat helper: a small puff of dust, then mExtraCoinCount + 1 coins spread
- * 10.0 units from the actor, then the actor is killed and recorded in the
- * death table. */
 void daPropeller_Heyho_c::DefeatIntoCoins() {
     this->SmallPoofDust();
     Vector3 pos;
@@ -982,11 +777,6 @@ void daPropeller_Heyho_c::DefeatIntoCoins() {
     this->KillAndTrackInDeathTable();
 }
 
-/* Static-init globals (was the handwritten __sinit_ov070_02122afc shard).
- * Definition order is the retail initializer's construction order: the
- * model handle (file 0x411), the six animation handles (files 0x417/0x412/
- * 0x413/0x414/0x415/0x416), then the six state records copied from the ROM
- * PMF constants. */
 ModelFile gPropellerHeyhoModelFile(ASSET_PROPELLER_HEYHO_BMD);
 AnimFile gPropellerHeyhoWaitAnimationFile(ASSET_PROPELLER_HEYHO_WAIT_BCA);
 AnimFile gPropellerHeyhoAttack01AnimationFile(ASSET_PROPELLER_HEYHO_ATTACK01_BCA);

@@ -1,38 +1,13 @@
-//cpp
-/* IRQ entry and thread switch (SDK os_irqHandler.c, the ITCM part).
- *
- * OS_IrqHandler (pret/pokediamond OS_irqHandler.c): read IE & IF,
- * acknowledge the highest-priority (lowest) set bit and jump to its handler
- * in OS_IRQTable (the table OS_SetIrqFunction fills), with lr preloaded so
- * the handler returns into OS_IrqHandler_ThreadSwitch: wake the threads
- * waiting on the DTCM interrupt mask, then, when a reschedule is pending, save the interrupted thread's
- * user-mode registers and switch to the highest-priority ready one.
- *
- * HAND-ASM PRIMITIVE: both are whole-function asm, as in the SDK: `clz`, the
- * banked-register transfers (`stmib ...^`, `ldmib ...^`) and the CPSR/SPSR
- * mode switches have no C expression, and each routine exits through the
- * other's stack frame.
- * Asm-only functions are emitted in source order.
- *
- * The switch addresses the thread, its context and the scheduler head
- * (OSi_ThreadInfo) through the SDK's OS_THREAD_OFFSET_*,
- * OS_CONTEXT_* and OS_THREADINFO_OFFSET_* (nitro/os/thread.h,
- * nitro/os/context.h).
- *
- * leftovers: OS_IRQTable and OSi_ThreadInfo belong to other
- * files and are not claimed here.
- */
 #include "nitro/os/interrupt.h"
-#include "nitro/os/thread.h" /* OSi_ThreadInfo, the thread scheduler head */
+#include "nitro/os/thread.h"
 #include "nitro/hw/armArch.h"
 #include "nitro/hw/mmap_global.h"
 
 extern "C" {
-extern OSThreadQueue OSi_IrqThreadQueue; /* in DTCM: threads waiting on an interrupt */
+extern OSThreadQueue OSi_IrqThreadQueue;
 void OS_IrqHandler_ThreadSwitch(void);
 }
 
-// Dispatch the lowest pending interrupt.
 asm void OS_IrqHandler(void)
 {
     stmdb sp!, {lr}
@@ -59,8 +34,6 @@ _loop:
 }
 
 extern "C" {
-
-// OS_IrqHandler_ThreadSwitch: wake waiters, then switch threads if asked.
 asm void OS_IrqHandler_ThreadSwitch(void)
 {
     ldr ip, =OSi_IrqThreadQueue
@@ -154,5 +127,4 @@ _switch:
     stmda sp!, {r0, r1, r2, r3, r12, lr}
     ldmia sp!, {pc}
 }
-
 }

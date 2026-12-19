@@ -1,9 +1,6 @@
-/* Clear the four per-player key records (gPadData, held and pressed,
-   as UpdatePadData fills them). The soft reset (UpdateSoftReset in
-   SoftReset.cpp) runs it every frame while a reset is pending. */
 #include "private/controller_input.h"
 
-#define PAD_PLAYERS 4 /* gPadData has one record per player */
+#define PAD_PLAYERS 4
 
 extern PadData gPadData[];
 

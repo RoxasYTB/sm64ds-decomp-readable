@@ -1,23 +1,3 @@
-//cpp
-/* daTor_c -- the sand tornado (registry profile TORNADO).
- * 11 function(s), .text daTor_c..daTor_c_classInit.
- *
- * ROM evidence: the _ZTS7daTor_c string, and a _ZTI that reads
- * [__si_class_type_info, that string, _ZTI8dActor_c]. The out-of-line
- * destructor is the key function, so this TU emits _ZTV/_ZTI/_ZTS. Under
- * defer_codegen off it lays down D1, D0, then a deadstripped D2, and .text in
- * source order -- this file is ROM-ascending, with the classInit factory
- * appended last.
- *
- * NOTES:
- * - dBgCh_Actr_UpdateContinuous_Veneer is the ROM's own tail-call thunk, not
- *   UpdateContinuous itself: the reloc points at the veneer symbol.
- * - State1 copies the player position through an s32 pointer to mPos.x:
- *   three named mPos.x/.y/.z loads come out one instruction shorter.
- * - mUnusedTimer: zeroed by state 0 and read nowhere.
- */
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum daTor_c_AssetId {
     ASSET_SAND_TORNADO_BCA = 0x041c,
     ASSET_SAND_TORNADO_BMD = 0x041d
@@ -41,41 +21,28 @@ enum daTor_c_AssetId {
 #include "cstd.h"
 #include "sound_data.h"
 
-/* The last argument of each model's SetFile. */
-#define TOR_SAND_TORNADO_POLYGON_ID 0x15 /* SetFile: the model's polygon ID */
+#define TOR_SAND_TORNADO_POLYGON_ID 0x15
 
-/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define TOR_STATE2_STATE_TIMER_FRAMES_LIMIT 360
 #define TOR_STATE1_CHASE_TIMER_FRAMES_LIMIT 900
 #define TOR_STATE0_CHASE_TIMER_FRAMES_LIMIT 900
 #define TOR_STATE0_STATE_TIMER_FRAMES_LIMIT 60
-#define TOR_SPIN_FRAME_SCALE 0x666 /* UpdateSpin's overall scale factor: 0.4 */
-#define TOR_SPIN_RADIUS_GAIN 0x4cc /* how much the width swells with the spin phase (~0.3) */
-#define TOR_SPIN_HEIGHT_BASE 0x800 /* the height factor never goes below this (0.5) */
-#define TOR_SPIN_YAW_STEP 0x2c00 /* mAngle.y advance per frame */
-#define TOR_CLSN_RADIUS_PER_SCALE 0x514 /* collider radius per unit of scale.x, in units of 1/4096 */
-#define TOR_CLSN_HEIGHT_PER_SCALE 0xfa0 /* collider height per unit of scale.y */
-#define TOR_GROW_FRAMES 60 /* frames the tornado takes to grow, and to shrink when it vanishes */
-#define TOR_MATERIAL_POLYGON_ID 0x16 /* SetMaterialPolygonIdAt: polygon ID of material 1 */
-#define TOR_CHASE_RANGE_UNSET 0xff /* param1 low byte meaning "use the default chase range" */
+#define TOR_SPIN_FRAME_SCALE 0x666
+#define TOR_SPIN_RADIUS_GAIN 0x4cc
+#define TOR_SPIN_HEIGHT_BASE 0x800
+#define TOR_SPIN_YAW_STEP 0x2c00
+#define TOR_CLSN_RADIUS_PER_SCALE 0x514
+#define TOR_CLSN_HEIGHT_PER_SCALE 0xfa0
+#define TOR_GROW_FRAMES 60
+#define TOR_MATERIAL_POLYGON_ID 0x16
+#define TOR_CHASE_RANGE_UNSET 0xff
 
-/* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_ONIMASU 309
 
-/* The texture animation InitResources hands to mTextureTransformer lives in
- * the level overlay, not here. ov096 relocs.txt lists the load
- * as ambiguous between ten level overlays; tools/overlay_residency.py settles
- * it to ov024, the only level whose tables load ov096. */
 extern BTA_File sTorTexAnim;
 
-/* ------------------------------------------------------------------------
- * The model handle and the animation handle, in static-initializer order:
- * the initializer constructs each handle and registers its destructor.
- * InitResources feeds the model to dExtSimpleModel_c::LoadFile and the animation to
- * dExtFrameCtrl_c::LoadFile.
- * ------------------------------------------------------------------------ */
-ModelFile gSandTornadoModelFile(ASSET_SAND_TORNADO_BMD);    /* model */
-AnimFile gSandTornadoAnimationFile(ASSET_SAND_TORNADO_BCA); /* anim  */
+ModelFile gSandTornadoModelFile(ASSET_SAND_TORNADO_BMD);
+AnimFile gSandTornadoAnimationFile(ASSET_SAND_TORNADO_BCA);
 
 daTor_c::~daTor_c()
 {
@@ -107,8 +74,6 @@ void daTor_c::UpdateSpin(s32 scale)
     mScale.z <<= 1;
 }
 
-/* daTor_c::mState: WAIT grows the tornado once the player is near, CHASE
- * follows the player, VANISH shrinks it away and waits to start over. */
 #define TOR_STATE_WAIT 0
 #define TOR_STATE_CHASE 1
 #define TOR_STATE_VANISH 2
@@ -149,7 +114,6 @@ void daTor_c::State1()
 
     daPly_c *player = ClosestPlayer();
     if (player != 0) {
-        /* One pointer, not three named loads: those change codegen; see file header. */
         {
             s32 *pos = &((dActor_c *)player)->mPos.x;
             playerPos.x = pos[0];
@@ -162,7 +126,6 @@ void daTor_c::State1()
             angle = Vec3_HorzAngle(&mPos, &playerPos);
             mAngleToPlayer = angle;
             ApproachLinear(mPrevAngle.y, mAngleToPlayer, DEG(2.8125));
-            /* ov002 helper wraps daPly_c::IsState(tornado): still being carried. */
             if (mCaughtActor != 0 && ((daPly_c *)mCaughtActor)->IsTornadoSpinning() != 0)
                 ++mTriggerCount;
         } else {
@@ -254,10 +217,8 @@ int daTor_c::Behavior()
     if (id != 0 && (mdCcAc_c.hitFlags & DCC_PLAYER) != 0) {
         dActor_c *o = dActor_c::FindWithID(id);
         if (o != 0) {
-            dActor_c *closest = ClosestWithActorID(ACTOR_ONIMASU /* ONIMASU */);
+            dActor_c *closest = ClosestWithActorID(ACTOR_ONIMASU );
             if (closest == 0 || Vec3_Dist(&o->mPos, &closest->mPos) > FX32_CONST(280)) {
-                /* ov002 player-state helper: stores `this` into the player's
-                   tornado slot and switches it into the tornado state. */
                 if (((daPly_c *)o)->EnterTornado(this) != 0)
                     mCaughtActor = o;
             }
@@ -306,5 +267,4 @@ daTor_c *daTor_c_classInit() {
     return new daTor_c();
 }
 
-/* Bound tail of this TU's .bss. One object; interior labels stay in symbols.txt. */
 u8 sTorBssTail[0x10];

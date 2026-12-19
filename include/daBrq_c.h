@@ -10,45 +10,31 @@
 #include "dBgCh_Actr.h"
 #include "dActor_c.h"
 
-/* daBrq_c is the ROM-proven class identity: ov070 owns _ZTS7daBrq_c,
- * _ZTI7daBrq_c, and the public vtable _ZTV7daBrq_c. daBrq_c_classInit (historical alias Amp_Spawn) allocates
- * 0x434 bytes, constructs dActor_c, then
- * constructs the seven owned subobjects below at 0xd4..0x218. D1 destroys
- * those subobjects in reverse order before chaining to dActor_c. Behavior
- * identifies the Vector3 at 0x410 as the moving cylinder's actor-relative
- * offset.
- */
 struct daBrq_c : dActor_c {
-    /* The { enter, update } record the state machine runs; the tables live
-     * in ov070 BSS, initialized natively in d_a_brq.cpp. */
     typedef s32 (daBrq_c::*StateFn)();
     struct State {
         StateFn enter;
         StateFn update;
     };
 
-    dExtAnmModel_c mAnmModel;            /* 0x0d4 */
-    dExtSimpleModel_c mModel;            /* 0x138 */
-    dExtAnmTexPat_c mTextureSequence;    /* 0x188 */
-    dExtAnmTexSRT_c mTextureTransformer; /* 0x19c */
-    dExtShadowModel_c mShadowModel;      /* 0x1b0 */
-    dCcAcPos_c mdCcAcPos_c;              /* 0x1d8 */
-    dBgCh_Actr mWithMeshClsn;            /* 0x218 */
-    /* Matrix4x3, on three witnesses: InitResources block-copies the identity
-       matrix IDENTITY_MATRIX4X3 (0x30 bytes) into it; UpdateModelTransform writes
-       the position (>>3) into its translation
-       and passes &mMat4x3 as the matrix argument of DropShadowRadHeight. Same
-       role as daJgm_c's 0x3f8 translation words. */
-    Matrix4x3 mMat4x3;       /* 0x3d4 */
-    Vector3 mOrbitCenter;    /* 0x404 */
-    Vector3 mCylinderOffset; /* 0x410 */
-    State *mStateHandlers;   /* 0x41c */
-    s32 mState;              /* 0x420 */
-    s32 mTurnSpeed;          /* 0x424 */
-    u32 mSoundHandle;        /* 0x428 */
-    s16 mOrbitAngle;         /* 0x42c */
-    s16 mSpinAngle;          /* 0x42e */
-    u8 mStateTimer;          /* 0x430 */
+    dExtAnmModel_c mAnmModel;
+    dExtSimpleModel_c mModel;
+    dExtAnmTexPat_c mTextureSequence;
+    dExtAnmTexSRT_c mTextureTransformer;
+    dExtShadowModel_c mShadowModel;
+    dCcAcPos_c mdCcAcPos_c;
+    dBgCh_Actr mWithMeshClsn;
+
+    Matrix4x3 mMat4x3;
+    Vector3 mOrbitCenter;
+    Vector3 mCylinderOffset;
+    State *mStateHandlers;
+    s32 mState;
+    s32 mTurnSpeed;
+    u32 mSoundHandle;
+    s16 mOrbitAngle;
+    s16 mSpinAngle;
+    u8 mStateTimer;
     u8 pad_431[0x3];
 
     virtual ~daBrq_c() {}
@@ -59,12 +45,6 @@ struct daBrq_c : dActor_c {
     virtual s32 Render();
     virtual void OnPendingDestroy();
 
-    /* fBase_c::operator new(size_t). No leaf copy: the factory is
-       `return new daBrq_c()`. */
-
-    /* These state-machine spellings are inferred aliases. Class ownership,
-     * bodies, call graph, and the two-PMF table layout are proven; SetState's
-     * signed parameter spelling is not distinguishable from other 32-bit forms. */
     void EnterState();
     void UpdateState();
     void SetState(s32 state);
@@ -81,4 +61,4 @@ struct daBrq_c : dActor_c {
 typedef char daBrq_c_State_size_must_be_0x10[sizeof(daBrq_c::State) == 0x10 ? 1 : -1];
 typedef char daBrq_c_size_must_be_0x434[sizeof(daBrq_c) == 0x434 ? 1 : -1];
 
-#endif /* DABRQ_C_H */
+#endif

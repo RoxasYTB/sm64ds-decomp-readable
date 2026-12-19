@@ -4,37 +4,21 @@
 #include "dActor_c.h"
 #include "dCcAc_c.h"
 
-/* ov002 water bubble. RTTI _ZTI12daObjAbuku_c names daObjAbuku_c
- * (_ZTS12daObjAbuku_c); overlay_actors.md maps profile BUBBLE (291).
- * Not daObjLava_c / LAVA_BUBBLE (#2513). Direct base is dActor_c
- * (_ZTI8dActor_c, offset 0).
- *
- * SIZE 0x114 is the factory's own literal; mParticle at 0x110 closes on it.
- * dActor_c ends at 0x0d4, where dCcAc_c sits. The old "Bubble" alias also
- * names daBbl_c.
- *
- * Vtable vs _ZTV8dActor_c: only slot 0 (InitResources) and slot 6 (Behavior)
- * differ. InitResources is the key function.
- */
 struct daObjAbuku_c : dActor_c {
-    /* Named by the factory C1 and the destructor D1 at +0xd4. */
-    dCcAc_c mdCcAc_c; /* 0x0d4 */
-    /* Same float as daFeather_c: mSwayAngle += 0x400 a frame,
-       its cosine times mDriftSpeed is mHorzSpeed. mDriftSpeed eases toward 0x6000. mLifeTimer starts
-       at 0x12c and pops at 0; mParticle is the System::New handle. */
-    s32 mDriftSpeed; /* 0x108 */
-    s16 mSwayAngle;  /* 0x10c */
-    s16 mLifeTimer;  /* 0x10e */
-    s32 mParticle;   /* 0x110 */
+    dCcAc_c mdCcAc_c;
+
+    s32 mDriftSpeed;
+    s16 mSwayAngle;
+    s16 mLifeTimer;
+    s32 mParticle;
 
     void Pop();
     int IsNearWaterSurface();
 
-    virtual s32 InitResources(); /* slot  0 */
-    virtual s32 Behavior();      /* slot  6 */
+    virtual s32 InitResources();
+    virtual s32 Behavior();
 
-    /* Inline and last so instantiation emits retail D1 then D0 and no D2. */
-    virtual ~daObjAbuku_c() {} /* slots 16 (D1), 17 (D0) */
+    virtual ~daObjAbuku_c() {}
 };
 
 typedef char daObjAbuku_c_size_must_be_0x114[sizeof(daObjAbuku_c) == 0x114 ? 1 : -1];

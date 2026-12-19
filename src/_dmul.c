@@ -1,20 +1,3 @@
-// HAND-ASM PRIMITIVE: byte-faithful asm-block match (assembly-only primitive). Per asm policy.
-//
-// _dmul (ITCM) -- double-precision multiply.
-// The compiler emits a call to this for every `*` on a double; it is the toolchain's own
-// runtime, shipped as assembly, and there is no C source for it in the game.
-//
-// Operands arrive in r0:r1 and r2:r3 and the product comes back in r0:r1, which is
-// already outside the C ABI for doubles. The kernel is a 53x53 -> 106 bit multiply built
-// out of `umull`/`umlal` partial products with the carries chained by hand, then a
-// normalise-and-round step; the special cases (zero, denormal, infinity, NaN) are
-// straight-line tails rather than branches out of a compiled control-flow graph.
-//
-// Every exceptional path reads the FP status word through __rt_fp_status_addr and, when the
-// matching trap is enabled, leaves through SoftFp_TrapDoubleUnary or SoftFp_TrapDoubleDoubleResult with a packed
-// exception code. Those `bl` sites and the five pool words are its only references
-// outside the body. The six eors after the pool are the fallthrough into _dsub.
-
 #include "softfp_trap.h"
 
 extern unsigned int *__rt_fp_status_addr(void);

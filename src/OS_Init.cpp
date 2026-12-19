@@ -1,8 +1,3 @@
-//cpp
-/* OS_Init (the Nitro SDK's os_init.c). The call sequence is pret's, except
- * that this older SDK has no OS_SetIrqStackChecker or
- * OSi_InitVramExclusive step, and it calls MI_SetWramBank(MI_WRAM_ARM7_ALL)
- * directly where pret calls MI_Init. */
 #include "nitro/os/spinLock.h"
 #include "nitro/os/thread.h"
 #include "nitro/os/reset.h"
@@ -10,10 +5,9 @@
 #include "nitro/os/interrupt.h"
 #include "nitro/spi/pm.h"
 
-#define MI_WRAM_ARM7_ALL 3 /* the WRAMCNT mode that gives the whole shared WRAM to the ARM7 */
+#define MI_WRAM_ARM7_ALL 3
 
 extern "C" {
-
 extern void OS_InitArena(void);
 extern void OS_InitArenaEx(void);
 extern void OS_InitException(void);
@@ -37,5 +31,4 @@ void OS_Init(void) {
     CARD_Init();
     PM_Init();
 }
-
-} // extern "C"
+}

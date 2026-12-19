@@ -1,10 +1,3 @@
-//cpp
-/* Sublevel id to course id. SUBLEVEL_LEVEL_TABLE is the lookup.
- * sSublevelInit exists so this file emits its empty initializer (bx lr, no
- * relocations), between GetLevelPart.cpp and Timer.cpp. The object is
- * deadstripped: the initializer never references it, and a .bss byte in this
- * gap would shift every later symbol.
- */
 extern const signed char SUBLEVEL_LEVEL_TABLE[];
 
 extern "C" int SublevelToLevel(int i) {

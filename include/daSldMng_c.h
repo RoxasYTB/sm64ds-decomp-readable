@@ -3,41 +3,14 @@
 
 #include "dActor_c.h"
 
-/* Ice slide manager. ROM debug string is SLIDER_MANAGER (356);
- * overlay_actors.md's project name is ICE_SLIDE_MANAGER. The sibling
- * RACING_PENGUIN (259) is a different class and is not this TU.
- *
- * THE CLASS NAME IS THE CARTRIDGE'S OWN. Measured in
- * extracted/overlays/overlay_0019.bin: the vtable object's preamble is
- * [offset-to-top 0, _ZTI10daSldMng_c], and _ZTI10daSldMng_c reads
- * _ZTVN3abi20__si_class_type_infoE, a typeinfo name whose
- * bytes are the string "10daSldMng_c", and _ZTI8dActor_c. Direct base is
- * dActor_c at offset zero. The vtable has the same 31 slots as
- * that base; only InitResources (slot 0), Behavior (slot 6), and the D1/D0
- * pair (slots 16/17) are overridden.
- *
- * SIZE 0xd8 is daSldMng_c_classInit's own allocation literal. dActor_c ends
- * at 0xd4, where mKillTimer starts. InitResources seeds
- * mKillTimer with 120, and Behavior counts it down before killing the actor.
- * Behavior's two-way switch and byte increment pin mState.
- *
- * SM64DS RTTI names the implementation daSldMng_c. The reconstructed factory
- * daSldMng_c_classInit (historical alias daSldMng_c_Spawn) installs this
- * class's cartridge vtable for the SLIDER_MANAGER registry profile.
- */
 struct daSldMng_c : dActor_c {
-    u16 mKillTimer;       /* 0x0d4 */
-    u8 mState;            /* 0x0d6 */
-    u8 pad_0d7;           /* 0x0d7 -- never dereferenced */
+    u16 mKillTimer;
+    u8 mState;
+    u8 pad_0d7;
 
-    /* THE KEY FUNCTION IS InitResources -- the first DECLARED non-inline
-     * virtual, not the first slot. Whichever TU defines it emits this class's
-     * _ZTV/_ZTI/_ZTS group; that is src/game/actors/d_a_sld_mng.cpp. */
-    virtual int InitResources(); /* slot 0 */
-    virtual int Behavior();      /* slot 6 */
+    virtual int InitResources();
+    virtual int Behavior();
 
-    /* Declared last and inline so class instantiation emits the retail D1/D0
-       pair in that order, with no separate D2 body. */
     virtual ~daSldMng_c() {}
 };
 

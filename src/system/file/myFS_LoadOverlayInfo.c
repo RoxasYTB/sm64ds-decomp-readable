@@ -4,17 +4,12 @@
 #include "nitro/fs/file.h"
 #include "private/fs_rom.h"
 
-#define OVERLAY_HEADER_SIZE 0x20 /* the header of one overlay table entry (index << 5) */
+#define OVERLAY_HEADER_SIZE 0x20
 
 extern int myFS_OpenFileDirect(FSFile *p_file, FSArchive *p_arc, u32 image_top, u32 image_bottom,
                                u32 file_index);
 extern int myFS_ReadFile(FSFile *p_file, void *dst, int len);
 
-/* The card half of myFS_LoadOverlayInfo: read overlay table entry index (0x20
-   bytes) straight out of archive's ROM, the table offset and length coming
-   from the cartridge header (ovt9Offset/ovt9Size or ovt7Offset/ovt7Size,
-   header +0x50..+0x5c).
-   0 past the end. */
 int myFS_LoadOverlayInfoFromCard(FSOverlayInfo *info, int flag, int index, FSArchive *archive, u32 ovt9Offset,
                   u32 ovt9Size, u32 ovt7Offset, u32 ovt7Size) {
     FSFile file;
@@ -39,13 +34,6 @@ int myFS_LoadOverlayInfoFromCard(FSOverlayInfo *info, int flag, int index, FSArc
     return 1;
 }
 
-/* The game's copy of NitroSDK FS_LoadOverlayInfo(info, target, id), which
-   LoadOverlay, UnloadOverlay, UnloadOverlayIfLoaded and FS_LoadOverlay call: fill
-   the 0x24-byte FSOverlayInfo with overlay `index`'s 0x20-byte table entry,
-   then the target processor (0 ARM9, 1 ARM7) at +0x20. The entry comes from the
-   in-memory table if there is one, else from the card, with the table's ROM
-   offset and length from the ROM header's overlay table regions. 0 if index is
-   past the table. */
 int myFS_LoadOverlayInfo(FSOverlayInfo *info, int flag, int index) {
     struct CARDRomRegion *base = (flag == 0) ? &fsi_ovt9 : &fsi_ovt7;
     u32 ptr = base->offset;

@@ -3,25 +3,16 @@
 #include "private/BTA_File.h"
 #include "nitro/os/system.h"
 
-#define BTA_NO_MATERIAL 0xffff /* a record with no material ID is a fatal error */
+#define BTA_NO_MATERIAL 0xffff
 
-/* Texture-SRT (BTA) step: for each material record of the BTA file, write
- * the frame's scale, rotation and translation keys into the runtime material
- * the record drives. dExtAnmTexSRT_c (src/engine/model/d_ext_model.cpp) calls
- * it with the model's ModelComponents, its BTA_File and the integer frame.
- *
- * The 0x30-byte runtime material (MaterialState here, as in BTP_ApplyFrame.c;
- * dExtModel_c.h types ModelComponents::materials as BMD_Material, but its
- * builder in Model4.cpp lays it out differently) holds the texture SRT words
- * at 0x08..0x18. */
 struct MaterialState {
     char pad_00[8];
-    fx32 texScaleS;   /* 0x08 */
-    fx32 texScaleT;   /* 0x0c */
-    u16 texRotation;  /* 0x10 */
+    fx32 texScaleS;
+    fx32 texScaleT;
+    u16 texRotation;
     u16 pad_12;
-    fx32 texTransS; /* 0x14 */
-    fx32 texTransT; /* 0x18 */
+    fx32 texTransS;
+    fx32 texTransT;
     char pad_1c[0x30 - 0x1c];
 };
 

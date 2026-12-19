@@ -1,32 +1,3 @@
-//cpp
-/* daC_Jugem_c -- Lakitu in the level (C_JUGEM). He turns to face Mario,
- * takes his control, and talks through message 0x182 until Mario has
- * finished listening. ov085, 33 functions.
- *
- * Behavior runs a twelve-record state machine: each record is a pair of
- * pointers-to-member (enter, then run), installed by SetState and stored
- * in mState. The variant-1 path opens with StateArrive -> StateTurn ->
- * StateGuide -> StateBob -> StateApproach; both paths then share
- * StateIntro (the camera sweep), StateHidden (wait for the player),
- * StateFlyToPlayer, StateTalk and StateLeave. StateHover is the ambient
- * variant-0 state.
- *
-comment leftovers:
- *   - The SharedFilePtr triple, the eleven state records and the two
- *     carry-offset vectors are file-scope objects at the end of this file. The records stay StateFn[2]; the sinit
- *     pairs they copy from are unlicensed .data descriptors.
- *   - Position locals are Vector3. Several are written and never read
- *     (StateIntroMain's pos, StateApproachInit's look/pos); Vector3's
- *     declared destructor is what keeps those stores and frame slots.
- *     StateHiddenMain's copy of the player position is the exception: the
- *     ROM block-copies it (ldm/stm), which only a POD VecFx32 produces.
- *   - mUnusedApproachWord is written once (StateApproachInit) and never read.
- *   - mAuxCounter is per-state scratch: the approach turn rate in
- *     StateApproachMain, the bob phase in StateBobMain, a play-once flag
- *     in StateHoverMain. No single name covers all three.
- */
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum daC_Jugem_c_AssetId {
     ASSET_C_JUGEM_BMD = 0x02d7,
     ASSET_C_JUGEM_WAIT_BCA = 0x02d8,
@@ -48,23 +19,6 @@ enum daC_Jugem_c_AssetId {
 #include "math/Approach.h"
 #include "math/MtxStack.h"
 
-/* File-scope objects at the end of this file construct the three resource
- * handles (model file 0x2d7, animation file 0x2d8, texture-sequence file
- * 0x2d9), fill the eleven state pairs and build the two carry-offset
- * vectors. mwcc emits __sinit_d_a_c_jugem.cpp from those definitions.
- * JugemVec3's plain overload builds the first vector with ordinary stores;
- * the (int, int, long) overload builds the second through a volatile
- * lvalue, exactly as retail. Both share the one declared-not-defined
- * destructor, aliased to the ROM's canonical ~Vector3. Plain
- * `Vector3(x, y, z)` globals were measured: the first reproduces,
- * but the second hoists its zero x ahead of the address load and __sinit
- * stops matching, so JugemVec3 stays until the second vector's real shape
- * is known. Also measured and ruled out for the second vector:
- * copy-initialisation from a Vector3 temporary, const/static, every literal
- * spelling of the arguments, by-reference, short and long long ctor
- * parameters, a member Set() from the ctor body, and
- * scheduling/peephole/optimisation-level pragmas at end of file. */
-
 struct JugemVec3 {
     int x, y, z;
     JugemVec3(int a, int b, int c)
@@ -75,8 +29,6 @@ struct JugemVec3 {
     }
     JugemVec3(int a, int b, long c)
     {
-        /* Kept: a member initialiser list, the stores in reverse order and a plain
-           int pointer are 6, 8 and 6 words off in the __sinit. */
         volatile int *p = &x;
         p[0] = a;
         p[1] = b;
@@ -86,27 +38,22 @@ struct JugemVec3 {
 };
 
 extern "C" {
-
-/* Helpers not declared by the included headers. */
 int AngleDiff(int a, int b);
 
-/* other overlays / arm9 */
 void Player_WakeUpForOpening(daPly_c *player);
 
-/* globals */
-extern dCamera_c *gCamera;                  /* the camera object */
+extern dCamera_c *gCamera;
 extern u8             gMsgScriptCloseRequest;
 extern u8             gMsgState;
 extern u8 gShowTouchScreenArrows;
 extern s8 gCurrentSublevel;
 
-extern ModelFile gCJugemModelFile;         /* model file */
-extern AnimFile gCJugemWaitAnimationFile;          /* animation file */
-extern TexSeqFile gCJugemWaitCTextureSequenceFile;        /* texture sequence file */
-extern JugemVec3        sJugemHomePos;  /* home position */
-extern JugemVec3        sJugemApproachTarget;  /* approach target */
+extern ModelFile gCJugemModelFile;
+extern AnimFile gCJugemWaitAnimationFile;
+extern TexSeqFile gCJugemWaitCTextureSequenceFile;
+extern JugemVec3        sJugemHomePos;
+extern JugemVec3        sJugemApproachTarget;
 
-/* The twelve state records, {enter, run} pairs written by the module sinit. */
 extern daC_Jugem_c::StateFn sArriveState[2];
 extern daC_Jugem_c::StateFn sIntroState[2];
 extern daC_Jugem_c::StateFn sTurnState[2];
@@ -119,7 +66,6 @@ extern daC_Jugem_c::StateFn sTalkState[2];
 extern daC_Jugem_c::StateFn sApproachState[2];
 extern daC_Jugem_c::StateFn sLeaveState[2];
 
-/* The ROM PMF constants the eleven state pairs copy from (unlicensed .data). */
 extern daC_Jugem_c::StateFn sStateHoverInitPmf;
 extern daC_Jugem_c::StateFn sStateHoverMainPmf;
 extern daC_Jugem_c::StateFn sStateHiddenInitPmf;
@@ -150,59 +96,50 @@ extern daC_Jugem_c::StateFn sStateIntroMainPmf;
 
 #define JUGEM_POS_SHIFT 3
 #define JUGEM_SHADOW_ALPHA 0xf
-#define JUGEM_VARIANT_NONE 0xff /* param1 byte meaning "not set": variant 0 */
-#define JUGEM_NO_STEP_LIMIT 0x10000000 /* ApproachLinear step too large to ever limit it */
+#define JUGEM_VARIANT_NONE 0xff
+#define JUGEM_NO_STEP_LIMIT 0x10000000
 #define JUGEM_INTRO_FRAMES 100
 #define JUGEM_APPROACH_MIN_FRAMES 25
-#define JUGEM_AUX_STEP 5 /* mAuxCounter's step while it approaches */
+#define JUGEM_AUX_STEP 5
 #define JUGEM_AUX_MAX 0x800
 #define JUGEM_BOB_START_PHASE 0xa0
-#define JUGEM_BOB_PHASE_STEP 0x500 /* mAuxCounter's step per frame while it bobs */
+#define JUGEM_BOB_PHASE_STEP 0x500
 #define JUGEM_BOB_WAKE_FRAME 50
 #define JUGEM_BOB_SPEED_LOW 0x4000
 #define JUGEM_BOB_SPEED_HIGH 0x8000
 #define JUGEM_BOB_SPEED_UP_FRAME 75
 #define JUGEM_BOB_FRAMES 120
 #define JUGEM_TURN_WAKE_FRAME 90
-#define JUGEM_TURN_NOD_FIRST 0x57 /* mAngle.x is 0x2000 on frames 0x58 to 0x5a, 0x1000 otherwise */
+#define JUGEM_TURN_NOD_FIRST 0x57
 #define JUGEM_TURN_NOD_END 0x5b
 #define JUGEM_TURN_FRAMES 120
 #define JUGEM_ARRIVE_START_TIMER 121
 #define JUGEM_LEAVE_FRAMES 70
 #define JUGEM_FLY_FRAMES 40
-#define JUGEM_MSG_WAKE_UP 2 /* Message::OpenMessage ids of the scripted talks */
+#define JUGEM_MSG_WAKE_UP 2
 #define JUGEM_MSG_GREETING 3
 #define JUGEM_MSG_ARRIVE 1
-#define JUGEM_MSG_TALK 0x182 /* the message he shows the player */
-/* StateGuideMain's timeline, in mTimer frames. */
+#define JUGEM_MSG_TALK 0x182
 #define JUGEM_GUIDE_OPEN_FIRST_MSG 1
 #define JUGEM_GUIDE_WAKE_PLAYER 20
 #define JUGEM_GUIDE_CLOSE_FIRST_MSG 40
 #define JUGEM_GUIDE_OPEN_SECOND_MSG 140
 #define JUGEM_GUIDE_CLOSE_SECOND_MSG 238
 #define JUGEM_GUIDE_END 240
-/* StateArriveMain's timeline. */
 #define JUGEM_ARRIVE_OPEN_MSG 120
 #define JUGEM_ARRIVE_UNMUTE 130
 #define JUGEM_ARRIVE_CLOSE_MSG 180
 #define JUGEM_ARRIVE_END 210
-/* StateTalkMain's mTalkStep values. */
 #define JUGEM_TALK_WAIT_PAGE 2
 #define JUGEM_TALK_WAIT_CLOSE 3
 #define JUGEM_TALK_WAIT_HELD 4
 
 #pragma defer_codegen off
 
-/* Empty body: one vptr store and the member destructors in reverse
-   declaration order are the whole work, and D0's deallocation is the
-   inline operator delete reached through dEnemyBase_c. */
 daC_Jugem_c::~daC_Jugem_c()
 {
 }
 
-/* The intro camera sweep: pull the look-at and eye down toward the player
-   while the fanfare plays; on the last frame hand the camera back and go
-   wait in StateHidden. */
 int daC_Jugem_c::StateIntroMain() {
     dCamera_c *cam = gCamera;
     Vector3 look, pos;
@@ -246,14 +183,6 @@ int daC_Jugem_c::StateIntroInit()
   return 1;
 }
 
-/* Fly toward the fixed vantage point, camera tracking, until close enough
-   to start the intro sweep.
-   Kept: the approach target sJugemApproachTarget is the coined
-   JugemVec3 (see the note above struct JugemVec3: a plain Vector3 global
-   moves its zero x store and __sinit stops matching), so the four uses below
-   reach the game's Vector3 helpers through casts. Re-measured on this base:
-   the plain `Vector3 sJugemApproachTarget(0, 0x4d8000, -0x104000)` still
-   hoists `mov r2, #0` above the address load (__sinit 0x370 -> 0x374). */
 int daC_Jugem_c::StateApproachMain()
 {
     Vector3 v[3];
@@ -316,8 +245,6 @@ int daC_Jugem_c::StateApproachInit()
     return 1;
 }
 
-/* Bob on a sine wave and pick up speed; at the end of the timer switch to
-   the long approach. */
 int daC_Jugem_c::StateBobMain()
 {
     daPly_c *pl = ClosestPlayer();
@@ -377,8 +304,6 @@ int daC_Jugem_c::StateBobInit()
     return 1;
 }
 
-/* Walk the player into the talking spot on a fixed beat: message steps at
-   0x14 and 0x28..0xee, player angles snapped at 0xf0. */
 int daC_Jugem_c::StateGuideMain()
 {
     daPly_c *p = ClosestPlayer();
@@ -424,8 +349,6 @@ int daC_Jugem_c::StateGuideInit()
     return 1;
 }
 
-/* Turn the player around to face Lakitu while Lakitu pitches up toward
-   him, then move on to StateGuide. */
 int daC_Jugem_c::StateTurnMain()
 {
     daPly_c *p = ClosestPlayer();
@@ -472,8 +395,6 @@ int daC_Jugem_c::StateTurnInit()
     return 1;
 }
 
-/* Face the player and pitch up, stepping through the greeting beats; the
-   last beat hands off to StateTurn. */
 int daC_Jugem_c::StateArriveMain()
 {
     daPly_c *p = ClosestPlayer();
@@ -542,8 +463,6 @@ int daC_Jugem_c::StateArriveInit()
     return 1;
 }
 
-/* Fly to the target point; when the countdown ends and the talk is over,
-   mark for destruction. */
 int daC_Jugem_c::StateLeaveMain() {
     ApproachLinear(mPrevAngle.y, ::Vec3_HorzAngle(&mPos, &mTarget), DEG(11.25));
     ApproachLinear(mAngle.y, mPrevAngle.y, DEG(11.25));
@@ -571,8 +490,6 @@ int daC_Jugem_c::StateLeaveInit()
     return 1;
 }
 
-/* The message 0x182 exchange, step by step; when the talk is done go
-   StateLeave. */
 int daC_Jugem_c::StateTalkMain()
 {
     ApproachLinear(mAngle.y, HorzAngleToCPlayer(), DEG(11.25));
@@ -612,8 +529,6 @@ int daC_Jugem_c::StateTalkInit()
     return 1;
 }
 
-/* Home in on a point above and ahead of the player; once close enough,
-   start the talk. */
 int daC_Jugem_c::StateFlyToPlayerMain()
 {
     Vector3 in;
@@ -666,13 +581,10 @@ int daC_Jugem_c::StateFlyToPlayerInit()
     return 1;
 }
 
-/* Hidden; watch for the player to step inside the trigger volume, then
-   take his control and fly to him. */
 int daC_Jugem_c::StateHiddenMain()
 {
     daPly_c *p = ClosestPlayer();
     if (p != 0) {
-        /* Measured: copied as a Vector3 this is memberwise, not the ROM's ldm/stm. */
         VecFx32 v = *(VecFx32 *)&p->mPos;
         if ((gSaveBlock.file.flags2 & FILE_FLAGS2_KEY_DOOR_5_MESSAGE_SHOWN) != 0 && v.z > -FX32_CONST(40) &&
             p->SetNoControlState(PLAYER_NOCTRL_HEAD_TRACK_TARGET, -1, 0) != 0) {
@@ -695,8 +607,6 @@ int daC_Jugem_c::StateHiddenInit()
     mHidden = 1; return 1;
 }
 
-/* The ambient state: hover in place beside the camera, one shadow tracking
-   the player, one sound trigger behind it. */
 int daC_Jugem_c::StateHoverMain()
 {
     Vector3 in, out, plpos;
@@ -745,7 +655,6 @@ int daC_Jugem_c::StateHoverInit()
     return 1;
 }
 
-/* Install a state record and run its enter slot, if it has one. */
 int daC_Jugem_c::SetState(StateFn *record)
 {
     mState = record;
@@ -754,7 +663,6 @@ int daC_Jugem_c::SetState(StateFn *record)
     return (this->**q)();
 }
 
-/* The single blob shadow, used by the cutscene variant. */
 void daC_Jugem_c::UpdateShadow()
 {
     Vector3 v;
@@ -767,8 +675,6 @@ void daC_Jugem_c::UpdateShadow()
     DropShadowRadHeight(mShadowModel1, mShadowMat1, FX32_CONST(70), FX32_CONST(600), JUGEM_SHADOW_ALPHA);
 }
 
-/* The ambient variant's two shadows: one at Lakitu's own position, one
-   projected ahead of the player. */
 void daC_Jugem_c::UpdateShadowPlayer()
 {
     Vector3 p;
@@ -842,8 +748,6 @@ int daC_Jugem_c::CleanupResources()
     return 1;
 }
 
-/* Empty on purpose: the override suppresses whatever the base does on
-   pending destroy. */
 void daC_Jugem_c::OnPendingDestroy()
 {
 }
@@ -922,12 +826,6 @@ daC_Jugem_c *daC_Jugem_c_classInit(void) {
 extern "C" SpawnInfo<daC_Jugem_c> g_profile_C_JUGEM = {
     daC_Jugem_c_classInit, 0x00eb, 0x005a, 0, 0x00064000, 0x0012c000, 0x01000000, 0x01000000};
 
-/* Static-init globals (was the handwritten __sinit_ov085_0212fa40 shard).
- * Definition order is the retail initializer's construction order: the
- * model handle (file 0x2d7), the animation handle (file 0x2d8), the
- * texture-sequence handle (file 0x2d9), the eleven state pairs copied from
- * the ROM PMF constants, then the two carry-offset vectors (first plain,
- * the second volatile). */
 ModelFile gCJugemModelFile(ASSET_C_JUGEM_BMD);
 AnimFile gCJugemWaitAnimationFile(ASSET_C_JUGEM_WAIT_BCA);
 TexSeqFile gCJugemWaitCTextureSequenceFile(ASSET_C_JUGEM_WAIT_C_BTP);

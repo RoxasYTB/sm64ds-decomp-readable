@@ -4,39 +4,14 @@
 #include "nitro/os/system.h"
 
 #define BTP_NO_MATERIAL 0xffff
-#define BTP_TEXFMT_SHIFT 26 /* the texture format is bits 26-28 of the texture flags */
+#define BTP_TEXFMT_SHIFT 26
 #define BTP_TEXFMT_MASK  7
-#define BTP_TEXFMT_PLTT4 2  /* the 4-colour format: palette offsets count 8-byte units */
+#define BTP_TEXFMT_PLTT4 2
 
-/* Texture-pattern (BTP) step: for each sequence of the BTP file, find the
- * last key whose frame is <= the requested frame, then point the material
- * the sequence drives at that key's texture and palette. dExtAnmTexPat_c
- * (src/engine/model/d_ext_model.cpp) calls it with the model's
- * ModelComponents, its BTP_File and the integer frame.
- *
- * ModelComponents and the BMD views come from dExtModel_c.h and BMD_File.h.
- * BTP_File is shared with dExtAnmTexPat_c.h; this function shows the meaning
- * of its three key-table pointers:
- *   - BTP_File +0x00 is numFrames, the frame count dExtAnmTexPat_c::SetFile
- *     hands to SetAnimation; a frame past it crashes.
- *   - BTP_File +0x10/+0x14/+0x18 are three parallel
- *     u16 key tables: keyFrames (searched for the last frame <= frame),
- *     keyTexIndices (into texRecords) and keyPalIndices (into palRecords).
- *   - a 0xc-byte seqRecords entry is { materialId (BTP_BindToModel resolves
- *     it by name; 0xffff is unresolved), name, numKeys, firstKey }.
- *   - texRecords/palRecords are BTP_BindToModel's 8-byte { resourceId, name }
- *     records; resourceId is the BMD texture or palette index.
- *   - the 0x30-byte runtime material (MaterialState here; dExtModel_c.h types
- *     ModelComponents::materials as BMD_Material, but its builder in
- *     Model4.cpp lays it out differently) gets texImageParam at 0x1c (the
- *     file material's word ORed with the texture's flags) and texPlttBase
- *     at 0x20 (the palette's VRAM offset >> 3 for a 4-colour texture,
- *     format 2 in flags bits 26..28, else >> 4: the NitroSDK palette base
- *     units). */
 struct MaterialState {
     char pad_00[0x1c];
-    u32 texImageParam; /* 0x1c */
-    u32 texPlttBase;   /* 0x20 */
+    u32 texImageParam;
+    u32 texPlttBase;
     char pad_24[0xc];
 };
 typedef char MaterialState_size_must_be_0x30[sizeof(struct MaterialState) == 0x30 ? 1 : -1];

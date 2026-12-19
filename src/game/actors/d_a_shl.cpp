@@ -1,33 +1,3 @@
-//cpp
-/* *
- * Koopa shell (profile SHELL) -- ov102/daShl_c.
- *
- * Idle until the player touches it. dExtSimpleModel_c 0 can be jumped on and ridden
- * (it follows the rider and gets a per-frame surface splash/trail pass and
- * a looping surface sound); model 1 is kicked away by an attack. The
- * variant (param1 bit 4) is picked up and held instead. Yoshi can eat any
- * of them and spit it back out sliding, and a sliding shell that hits a
- * wall breaks.
- *
- *     sShellIdleState  idle     enter daShl_c::St_Idle_Init  tick daShl_c::St_Idle_Main
- *     sShellRiddenState  ridden   enter daShl_c::St_Ridden_Init  tick daShl_c::St_Ridden_Main
- *     sShellHeldState  held     enter daShl_c::St_Held_Init  tick daShl_c::St_Held_Main
- *     sShellSlidingState  sliding  enter daShl_c::St_Sliding_Init  tick daShl_c::St_Sliding_Main
- *
- * FUNCTION ORDER IS THE REVERSE OF THE ROM'S -- mwccarm emits one .text
- * section per function in the reverse of source order.
- *
- * Known limits:
- * - sShlModelFiles (.rodata) points at the two ov002 shell model
- *   handles; it and the four state records (.bss) are defined here.
- *
- * deslop leftovers:
- * - UpdateKillByWallOrGround, daPly_c::StartShellRide and PlayLandingSound are other
- *   TUs' helpers and stay free externs.
- * - daShl_c_classInit stays a free factory and the destructor stays
- *   inline (D1-then-D0 cartridge order).
- */
-
 #include "common.h"
 #include "Particle__System.h"
 #include "ParticleIds.h"
@@ -40,34 +10,27 @@
 #include "Sound.h"
 #include "math/MtxStack.h"
 
-/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define SHL_INIT_RESOURCES_STATE_TIMER_FRAMES 20
 #define SHL_ST_RIDDEN_INIT_DESPAWN_TIMER_FRAMES 100
 
-/* Collider masks: hit flags this actor reacts to / tests for (see DCC_* in dCc_c.h). */
 #define SHL_VULN_FLAGS (DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_YOSHI_TONGUE | DCC_ENEMY | DCC_PLAYER_INTERACT)
 
-/* Opacity (0..31) of the drop shadow. */
 #define SHL_SHADOW_ALPHA 15
-#define SHL_DEATH_FLAGS_COIN_AND_TRACK 3 /* UpdateKillByWallOrGround flags: bit 0 spawns the coin, bit 1 records the kill */
-#define SHL_BLINK_FRAMES 45 /* the shell blinks (skips every other frame) over its last 45 frames of despawn timer */
-#define SHL_RIDE_BLOCK_FLAGS 0x26fe0 /* hitFlags attack bits (spin, punch, kick, slide, dive, egg, explosion...): no ride start while any is set */
-#define SHL_SLIP_SOUND_ICE_TYPE 7 /* CLPS sound type whose shell-slip sound is NCS_SE_PL_KOURA_SLIP_ICE; over lava it still plays the ripple spray */
+#define SHL_DEATH_FLAGS_COIN_AND_TRACK 3
+#define SHL_BLINK_FRAMES 45
+#define SHL_RIDE_BLOCK_FLAGS 0x26fe0
+#define SHL_SLIP_SOUND_ICE_TYPE 7
 
-/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_CLIP_BEHAVIOR 0x1
 #define MFLAG_CLIP_RENDER 0x2
 #define MFLAG_YOSHI_MOUTH_B 0x40000
 
-/* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_PLAYER 191
 
-/* Two 8-byte pointers-to-member. The second word is the this-adjustment;
-   retail stores 0 for every entry. */
 typedef int (daShl_c::*ShlStateFn)();
 struct ShlState {
-    ShlStateFn enter;  /* +0x0 */
-    ShlStateFn tick;   /* +0x8 */
+    ShlStateFn enter;
+    ShlStateFn tick;
 };
 struct ShlStateEnd {
     ShlState rec;
@@ -75,8 +38,6 @@ struct ShlStateEnd {
 };
 
 extern "C" {
-
-/* -- the four state records (.bss, defined below) and the ov002 shell model handles -- */
 extern ShlState sShellRiddenState;
 extern ShlState sShellHeldState;
 extern ShlState sShellIdleState;
@@ -89,7 +50,6 @@ extern SharedFilePtr *const sShlModelFiles[2] = {
 };
 }
 
-/* -- other modules -- */
 int SurfaceInfo_TestFlag0x20(int *si);
 
 daShl_c *daShl_c_classInit() {
@@ -101,13 +61,6 @@ s32 daShl_c::OnYoshiTryEat()
     return mModelIndex == 0 ? YOSHI_EAT_HOLD : YOSHI_EAT_FIRE;
 }
 
-/* Builds the shell: model, shadow, both collision volumes, initial motion,
- * and the starting state. Any failure returns 0 and the spawn is abandoned.
- *
- * One spawn word does double duty. param1 bit 0 picks which of the two
- * shared model files to load and is kept in mModelIndex so CleanupResources
- * can release the same one; bit 4 goes to mVariant.
- */
 s32 daShl_c::InitResources()
 {
     mModelIndex = param1 & 1;
@@ -121,8 +74,8 @@ s32 daShl_c::InitResources()
     mSpawnPos.x = mPos.x;
     mSpawnPos.y = mPos.y;
     mSpawnPos.z = mPos.z;
-    mVertAccel = -FX32_CONST(2);          /* -2.0 */
-    mTerminalVelocity = -FX32_CONST(50);  /* -50.0 */
+    mVertAccel = -FX32_CONST(2);
+    mTerminalVelocity = -FX32_CONST(50);
     mStateTimer = SHL_INIT_RESOURCES_STATE_TIMER_FRAMES;
     mCarrier = 0;
     mMeshClsn.Init(this, FX32_CONST(40), FX32_CONST(40), 0, 0);
@@ -135,9 +88,6 @@ s32 daShl_c::InitResources()
     return 1;
 }
 
-/* One frame of the shell, in five stages: shared enemy pre-pass, Yoshi's
- * mouth, the despawn countdown, the state tick, then movement and terrain.
- */
 s32 daShl_c::Behavior()
 {
     if (this->UpdateKillByWallOrGround(&mMeshClsn, &mModel, SHL_DEATH_FLAGS_COIN_AND_TRACK) != 0)
@@ -155,8 +105,6 @@ s32 daShl_c::Behavior()
         return 1;
     }
 
-    /* The despawn countdown only runs while idle; any other state resets it,
-       so a shell that is picked back up stops expiring. */
     if (mDespawnTimer != 0 && mState == &sShellIdleState) {
         if (DecIfAbove0_Byte(&mDespawnTimer) == 0) {
             MarkForDestruction();
@@ -185,7 +133,6 @@ s32 daShl_c::Behavior()
         UpdatePos(&mdCc_c);
         UpdateWMClsn(mMeshClsn, 0);
         if (mMeshClsn.IsOnGround() != 0 || mMeshClsn.IsOnWall() != 0) {
-            /* Hitting a wall while spat out breaks the shell. */
             if (mMeshClsn.IsOnWall() != 0) {
                 if (mState == &sShellSlidingState.rec) {
                     PoofDust();
@@ -214,9 +161,6 @@ s32 daShl_c::Behavior()
     return 1;
 }
 
-/* Draws the shell, unless it is hidden (flag 0x40000) or blinking: below
- * 0x2d the despawn countdown skips odd frames, so the shell flashes out
- * over its last 45 frames instead of vanishing. */
 s32 daShl_c::Render()
 {
     int b = (mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
@@ -233,20 +177,16 @@ s32 daShl_c::Render()
     return 1;
 }
 
-/* Empty on purpose: the ROM body is a single `bx lr`, overriding whatever
-   the base does on pending destroy with nothing. */
 void daShl_c::OnPendingDestroy()
 {
 }
 
-/* Releases the model file InitResources claimed, picked by the same index. */
 s32 daShl_c::CleanupResources()
 {
     sShlModelFiles[mModelIndex]->Release();
     return 1;
 }
 
-/* Switch state: store the record, then run its `enter` if it has one. */
 int daShl_c::SetState(ShlState *state) {
     mState = state;
     ShlState *st = mState;
@@ -255,8 +195,6 @@ int daShl_c::SetState(ShlState *state) {
     return (this->*st->enter)();
 }
 
-/* Idle: enter. Stop sliding; the variant shell also stops falling and
-   becomes grabbable. */
 int daShl_c::St_Idle_Init() {
     mHorzSpeed = 0;
 
@@ -269,13 +207,10 @@ int daShl_c::St_Idle_Init() {
     return 1;
 }
 
-/* The tick of a state that has nothing to do each frame. */
 int daShl_c::St_Idle_Main() {
     return 1;
 }
 
-/* Sliding: enter. Face mSpawnAngleY -- the kicker's heading, or the one
-   Yoshi spat it along -- slide at 30.0, and arm the second cylinder. */
 int daShl_c::St_Sliding_Init() {
     mPrevAngle.y = mSpawnAngleY;
     mAngle.y = mPrevAngle.y;
@@ -285,7 +220,6 @@ int daShl_c::St_Sliding_Init() {
     return 1;
 }
 
-/* Sliding: tick. Spin, and keep the second cylinder live. */
 int daShl_c::St_Sliding_Main() {
     mAngle.y += DEG(22.5);
     mdCc_c2.Clear();
@@ -293,7 +227,6 @@ int daShl_c::St_Sliding_Main() {
     return 1;
 }
 
-/* Ridden: enter. The body cylinder is re-initialised with no extent. */
 int daShl_c::St_Ridden_Init() {
     mdCc_c.Init(this, 0, 0, DCC_CHAR_MOVEMENT | DCC_COLLECTABLE, 0);
     mFlags &= ~(MFLAG_CLIP_BEHAVIOR | MFLAG_CLIP_RENDER);
@@ -301,8 +234,6 @@ int daShl_c::St_Ridden_Init() {
     return 1;
 }
 
-/* Ridden: tick. Follow the rider while he is still on the shell; once he
-   is off, the shell breaks. */
 int daShl_c::St_Ridden_Main() {
     if (mCarrier == 0 || mCarrier->IsOnShell() == 0) {
         PoofDust();
@@ -314,14 +245,12 @@ int daShl_c::St_Ridden_Main() {
     return 1;
 }
 
-/* Held: enter. */
 int daShl_c::St_Held_Init() {
     mdCc_c.flags |= DCC_CHAR_MOVEMENT;
     mdCc_c.flags &= ~DCC_CHAR_PROJECTILE;
     return 1;
 }
 
-/* Held: tick. Once the holder lets go (flag 0x100 clears), it breaks. */
 int daShl_c::St_Held_Main() {
     int b = (mFlags & ACTOR_FLAG_HELD) != 0;
     if (!b) {
@@ -331,7 +260,6 @@ int daShl_c::St_Held_Main() {
     return 1;
 }
 
-/* The player jumps on: remember him and switch to ridden. */
 int daShl_c::OnJumpedOn(dActor_c *player) {
     if (mCarrier != 0)
         return 0;
@@ -341,7 +269,6 @@ int daShl_c::OnJumpedOn(dActor_c *player) {
     return 1;
 }
 
-/* Kicked: take the kicker's heading and switch to the sliding state. */
 int daShl_c::OnKicked(dActor_c *kicker) {
     if (mState == &sShellSlidingState.rec)
         return 0;
@@ -350,9 +277,6 @@ int daShl_c::OnKicked(dActor_c *kicker) {
     return 1;
 }
 
-/* dExtSimpleModel_c matrix and drop shadow. While carried (flag 0x4000) the model
-   follows the carrier's hands; otherwise it sits at mPos turned by
-   mAngle.y. Flag 0x40000 (hidden) skips the shadow. */
 void daShl_c::UpdateModelAndShadow() {
     int carried = (mFlags & ACTOR_FLAG_CARRIED) != 0;
     if (carried) {
@@ -377,12 +301,6 @@ static inline int IsPlayerActor(dActor_c *actor) {
     return actor->actorID == ACTOR_PLAYER;
 }
 
-/* What touching the player does, read off the body cylinder's last hit.
-   An invincible player (hit flag 0x10) smashes the shell. The variant
-   shell only lets itself be picked up (0x1000) while idle. Otherwise
-   model 1 is kicked away by an attack (0x3c0) and hurts the player while
-   sliding; model 0 hurts while sliding and, idle, can be jumped on and
-   ridden. */
 void daShl_c::HandlePlayerTouch() {
     daPly_c *player;
     s32 hit;
@@ -458,11 +376,6 @@ void daShl_c::HandlePlayerTouch() {
     OnJumpedOn(player);
 }
 
-/* dExtSimpleModel_c 0 only (Behavior gates it). While ridden, probe the ground from
-   50.0 above the shell and pick the trail particles and the looping
-   surface sound from what it finds; otherwise just the idle trail. Water
-   detection is on, so ground.clsnY is the hit height of a water surface
-   or a floor. */
 void daShl_c::UpdateRideTrail() {
     Vector3 trail = mPos;
 
@@ -534,11 +447,6 @@ void daShl_c::UpdateRideTrail() {
                                                 trail.y, trail.z, 0, 0);
 }
 
-/* Landed on a floor whose CLPS entry has bit 0x20 set: poof and go. Bit
-   0x20 is water per CLPS.h, and this file agrees: InitResources turns on
-   mMeshClsn.StartDetectingWater(), and UpdateRideTrail's probe calls
-   StartDetectingWater before it tests the same bit. The floor result is
-   a dBgPi. */
 void daShl_c::VanishOnWater() {
     if (!mMeshClsn.IsOnGround())
         return;
@@ -549,11 +457,6 @@ void daShl_c::VanishOnWater() {
     MarkForDestruction();
 }
 
-/* NOT WRITTEN HERE ON PURPOSE. The inline destructor in the header
-   emits D1 then D0 -- the cartridge's order -- and no D2. */
-
-/* Source order is the retail copy order. Each field is an 8-byte
-   {function, 0} descriptor; __sinit_d_a_shl.cpp copies them in. */
 extern "C" ShlState sShellIdleState = {
     &daShl_c::St_Idle_Init,
     &daShl_c::St_Idle_Main,

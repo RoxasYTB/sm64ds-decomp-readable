@@ -1,24 +1,15 @@
-/* Stage data of level 40, "Koopa3 Boss" in the debug stage select (files
- * data/stage/koopa3_boss/: the Bowser in the Sky fight). The level record dScStage_c
- * loads, its object tables (level-wide, per area, per star) and the blocks its actors
- * use. */
 #include "CLPS.h"
 #include "StageMap.h"
 #include "private/BMA_File.h"
 #include "private/BTA_File.h"
 #include "types.h"
 
-/* The level files the record names: model, collision, minimap tiles and
- * palette, named after their ROM paths. */
 enum {
     ASSET_KOOPA3_BOSS_ALL_BMD = 0x0787,
     ASSET_KOOPA3_BOSS_KCL = 0x0785,
     ASSET_KOOPA3_BOSS_ICG_BIN = 0x0788,
     ASSET_KOOPA3_BOSS_ICL_BIN = 0x0789,
 };
-
-/* Definition order is what makes the compiler's size sort match address order.
- */
 
 extern const u16 sFRingTexAnimRotations[2];
 extern const BTAMaterialRecord sFRingTexAnimMaterials[1];
@@ -214,7 +205,6 @@ CLPS_Block64 sKoopa3BossClps = {
 };
 
 StandardEntry sKoopa3BossEntrances[4] = {
-    /* 0: from Koopa3 Map, sKoopa3MapExits[0] */
     {0x0000, 0x0000, 0x044c, 0x0000, 0x0000, (s16)0x8000, 0x0000, 0x0278},
     {0x0000, 0x0000, 0x012c, 0x012c, 0x0000, (s16)0x8000, 0x0000, 0x0078},
     {0x0000, (s16)0xfed4, 0x012c, 0x0000, 0x0000, (s16)0x8000, 0x0000, 0x0078},

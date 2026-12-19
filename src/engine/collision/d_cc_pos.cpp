@@ -1,72 +1,33 @@
-//cpp
-/* leftovers:
- * PutPrintGlyph is a print helper shared with nds_print.c and
- * nds_printt.cpp, which keep their own declarations and call sites.
- * sPrintGlyphTileBase is ROM data resolved from config/arm9/symbols.txt,
- * defined by no TU.
- */
-/* Positional collision cylinders:
- * dCcPos_c, the dCc_c leaf that carries its own position -- a fixed
- * cylinder, not bound to an actor, which is why GetOwnerID is a constant
- * 0 and GetPos returns the member at +0x30.
- * mwccarm emits .text in reverse source order, so the definitions below
- * run ROM-descending.
- *
- * ~dCcPos_c() is the key function: the vtable _ZTV8dCcPos_c
- * emits from this TU with slots [D1, D0, GetPos, GetOwnerID]. The class's
- * RTTI records exist in the cartridge -- _ZTS8dCcPos_c and _ZTI8dCcPos_c,
- * a __si_class_type_info on dCc_c -- so the records
- * externalize as deadstrip-data at their configured homes; C2 and D2 are
- * the homeless variants, licensed compiler-only.
- */
 #include "dCcPos_c.h"
 
 extern "C" {
-/* local extern: ROM data no TU defines and no header declares -- the
-   font-base halfword the absorbed print helper below adds the glyph index to. */
 extern unsigned short sPrintGlyphTileBase;
 }
 
-/* pos is left uninitialised: the body is empty and the compiler emits the
-   dCc_c base step and the vptr store from the class declaration alone. */
 dCcPos_c::dCcPos_c()
 {
 }
 
-/* Empty body: the vtable store and the dCc_c subobject call are what
-   `struct dCcPos_c : dCc_c` and `virtual ~dCcPos_c()` already mean; the
-   one member is a Vector3, which has no destructor. D0 adds the class
-   operator delete tail. */
 dCcPos_c::~dCcPos_c()
 {
 }
 
-/* The whole body is the reference itself -- `add r0, r0, #0x30'. */
 Vector3 &dCcPos_c::GetPos()
 {
     return pos;
 }
 
-/* A positional cylinder has no owning dActor_c: constant 0 where
-   dCcAc_c's slot reads through its owner pointer. */
 u32 dCcPos_c::GetOwnerID()
 {
     return 0;
 }
 
-/* Scalar fx32 radius and height. The reference is the same address the
-   pointer spelling passed. */
 void dCcPos_c::Init(const Vector3 &pos, fx32 radius, fx32 height, u32 flags, u32 vulnFlags) {
     this->pos.x = pos.x;
     this->pos.y = pos.y;
     this->pos.z = pos.z;
     dCc_c::Init(radius, height, flags, vulnFlags);
 }
-
-/* ROM ordinal 0 -- the run's backward neighbour, absorbed (reverse emission
- * puts the lowest address last). A print helper shared with nds_print.c and
- * nds_printt.cpp, which keep their own matching extern declarations and call
- * sites; only the definition moves. Body as recovered. */
 
 extern "C" void PutPrintGlyph(unsigned short *dst, int glyph) {
     *dst = (sPrintGlyphTileBase + glyph);

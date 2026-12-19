@@ -1,39 +1,28 @@
-/* Game particle tracking helpers: shared tracking records and the default projection. mwccarm emits reverse source order. */
 #include "nitro/fx/fx.h"
 #include "nitro/fx/fx_cp.h"
 #include "nitro/fx/fx_vec.h"
 #include "private/spl_particle_views.h"
 #include "types.h"
 
-#define TRACK_MASK_BITS    3 /* flags bits 0-1: the caller's mask */
-#define TRACK_FLAG_UPDATED 4 /* flags bit 2: set when the record was updated this frame */
-#define TRACK_FULL_WEIGHT  0xfff /* the default projection weight */
+#define TRACK_MASK_BITS    3
+#define TRACK_FLAG_UPDATED 4
+#define TRACK_FULL_WEIGHT  0xfff
 
 extern u32 gSPLRandomState;
 
-/* The default projection for a tracked particle (Particle_UpdateTracking): the
-   screen x and y are the position's whole parts, y negated, and the
-   weight is 0xfff. */
 void ParticleTrack_DefaultProjection(int *src, short *o1, short *o2, int *o3) {
     *o1 = (short)(src[0] >> 12);
     *o2 = (short)((-src[1]) >> 12);
     *o3 = TRACK_FULL_WEIGHT;
 }
 
-/* Clear one 0xc-byte particle tracking record (dPa_c's
- * edStarKiraCallback_c::trackingRecords, and the ov007 sprite list).
- * Particle_UpdateTracking fills them: it binds a record to a particle, has the
- * projection callback (ParticleTrack_DefaultProjection by default) write the screen x / y,
- * stores the callback's weight scaled by the particle's remaining life in
- * fade, keeps the caller's mask in flags bits 0-1 and marks bit 2 for a
- * record it updated this frame. */
 typedef struct ParticleTrack {
-    short x;             /* 0x00 */
-    short y;             /* 0x02 */
-    short fade;          /* 0x04 */
-    unsigned char flags; /* 0x06 */
+    short x;
+    short y;
+    short fade;
+    unsigned char flags;
     unsigned char pad_07;
-    void *particle; /* 0x08 */
+    void *particle;
 } ParticleTrack;
 
 void ParticleTrack_Clear(char *self) {
@@ -47,24 +36,17 @@ void ParticleTrack_Clear(char *self) {
     rec->particle = 0;
 }
 
-/* spl_particle_views.h's record, spelled again so the declaration gate reads
- * TrackingRecord below as a struct tag */
 typedef struct ParticleElement ParticleElement;
 typedef struct TrackingRecord TrackingRecord;
 
-/* One 0xc-byte tracking record (dPa_c's edStarKiraCallback_c::trackingRecords,
- * ParticleSprites_TrackParticles's TrackingRecord): the callback writes the particle's
- * 2D point into screenX/screenY and a 20.12 scale this function multiplies
- * by the particle's remaining life into lifeScale. */
 struct TrackingRecord {
-    short screenX;   /* 0x00 */
-    short screenY;   /* 0x02 */
-    short lifeScale; /* 0x04 */
-    /* 0x06: bits 0-1 the mask the record was claimed with, bit 2 set while
-     * this pass sees the particle */
+    short screenX;
+    short screenY;
+    short lifeScale;
+
     unsigned char flags;
     unsigned char pad_07;
-    ParticleElement *particle; /* 0x08 -- the tracked particle, 0 = free */
+    ParticleElement *particle;
 };
 
 typedef char ParticleElement_size_must_be_0x44[sizeof(ParticleElement) == 0x44 ? 1 : -1];
@@ -73,7 +55,7 @@ typedef char TrackingRecord_size_must_be_0xc[sizeof(TrackingRecord) == 0xc ? 1 :
 extern void ParticleTrack_DefaultProjection(int *src, short *o1, short *o2, int *o3);
 
 void Particle_UpdateTracking(void *sys, TrackingRecord *buf, int count, unsigned int mask, void *cb) {
-    int sp[4]; // [0] the projection weight, [1..3] the world position
+    int sp[4];
     int i;
     int j;
     ParticleElement *walk;

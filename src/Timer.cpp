@@ -1,22 +1,8 @@
-//cpp
-/* leftovers:
- * #pragma defer_codegen off stays. It emits .text in source order, which is
- * the ROM order. OS_GetTick is the SDK tick read
- * (timer 0 at 0x4000100 plus the counter at OSi_TickCounter).
- */
-/* Timer: arm9 stopwatch. mTime is the start tick while running and the
- * frozen elapsed count while stopped.
- */
 #include "Timer.h"
 #include "nitro/os/tick.h"
 
 #pragma defer_codegen off
 
-/* The shared random state the minigames draw from: a second LevelRng,
-   seeded to 1 like gActorRng. The constructor is defined inline here
-   the way StartLink.cpp defines it. The destructor is only declared,
-   so this file does not emit it: retail registers LevelRng_Destroy, the empty
-   destructor defined in InitBacklightAndRandom.cpp. */
 extern "C" void RandomState_Seed(int *p, int v);
 #include "LevelRng.h"
 

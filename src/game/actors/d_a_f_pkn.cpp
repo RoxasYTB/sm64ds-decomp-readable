@@ -1,26 +1,3 @@
-//cpp
-/* daFPkn_c -- the fire piranha plant (PAKUN2 / FIREPAKUN_S / FIREPAKUN),
- * ov084.
- *
- * Behavior dispatches mState: STATE_INIT picks the group leader,
- * STATE_WAIT emerges and idles, STATE_SPIT lobs a fireball, STATE_GROW is
- * the grow-in lunge (PAKUN2 only) and STATE_DEFEATED does nothing.
- * CheckClsnHits runs the body and mouth colliders; a hit spins the plant
- * down in place, and the group leader spawns the star once five members
- * are defeated.
- *
- * `#pragma defer_codegen off` is load-bearing: the destructor defined
- * first emits D1 then D0 in parse order, as the cartridge has them.
- * That destructor is the key function, so this object owns its vtable
- * and RTTI.
- */
-/* leftovers:
- * - CheckClsnHits, StateGrow and StateSpit keep their int locals and
- *   gotos. The direct spelling at each of those sites stops matching.
- * - mFlags bit 0x10000000 and the sound ids stay numeric. They are named
- *   by the site that uses them; no flag or sound table gives them a name.
- */
-
 #include "common.h"
 #include "Vector3s.h"
 #include "daFPkn_c.h"
@@ -38,8 +15,6 @@
 
 #pragma defer_codegen off
 
-
-/* Actor ids, from symbols/actor_debug_names.tsv. */
 enum {
     ACTOR_STAR = 178,
     ACTOR_PLAYER = 191,
@@ -49,8 +24,6 @@ enum {
     ACTOR_PAKUN2 = 253
 };
 
-/* mState, as Behavior dispatches it. State 4 has no case body: StateWait sets
-   it after a group member is defeated with mRespawnMode == 1. */
 enum {
     STATE_INIT = 0,
     STATE_WAIT = 1,
@@ -59,92 +32,75 @@ enum {
     STATE_DEFEATED = 4
 };
 
-#define PKN_NUM_CLSN_BONES 5 /* sClsnRotationBones entries */
+#define PKN_NUM_CLSN_BONES 5
 #define PKN_NUM_ANIMS 6
 #define PKN_POS_SHIFT 3
-#define PKN_BONE_CLSN 6 /* mAnmModel.data.transforms index that positions the collision */
-#define PKN_CLSN_OFFSET 0x32 /* units of collision offset at full tilt */
-#define PKN_SPIN_FRAMES 0xa /* mSpinCount when it is defeated */
-#define PKN_FLAGS_BASE 0x10000000 /* mFlags profile bit (consumer unrecovered), cleared while it is down */
-#define PKN_BITE_FRAME_0 0x10 /* growth animation frames at which it bites */
+#define PKN_BONE_CLSN 6
+#define PKN_CLSN_OFFSET 0x32
+#define PKN_SPIN_FRAMES 0xa
+#define PKN_FLAGS_BASE 0x10000000
+#define PKN_BITE_FRAME_0 0x10
 #define PKN_BITE_FRAME_1 0x20
 #define PKN_BITE_FRAME_2 0x34
 #define PKN_BITE_FRAME_3 0x4b
-#define PKN_NO_REWARD 2 /* mSuppressDeathReward after its lunge target is set */
-#define PKN_FIRE_AIM_FRAMES 58 /* it keeps turning to the player until this state timer */
-#define PKN_FIRE_FRAME 0x3a /* fire animation frame that spawns the fireball */
-#define PKN_MOUTH_FORWARD 0x3c /* fireball start, in units per 1.0 of scale: forward ... */
-#define PKN_MOUTH_HEIGHT 0x5a /* ... and up */
+#define PKN_NO_REWARD 2
+#define PKN_FIRE_AIM_FRAMES 58
+#define PKN_FIRE_FRAME 0x3a
+#define PKN_MOUTH_FORWARD 0x3c
+#define PKN_MOUTH_HEIGHT 0x5a
 #define PKN_DEATH_COINS 2
-#define PKN_GROUP_SIZE 5 /* the fifth defeated member of a group spawns the star */
+#define PKN_GROUP_SIZE 5
 #define PKN_RESPAWN_FRAMES 100
-#define PKN_MARKER_COLLECTED 3 /* SetStarMarker's marker type: star already collected */
+#define PKN_MARKER_COLLECTED 3
 #define PKN_MARKER_UNCOLLECTED 2
 #define PKN_STAR_ID_MASK 0xf
-#define PKN_YOSHI_EAT_RESULT 4 /* OnYoshiTryEat's result for the small fire plant */
-#define PKN_BASE_REACH 100 /* units per 1.0 of scale
+#define PKN_YOSHI_EAT_RESULT 4
+#define PKN_BASE_REACH 100 
 
-/* dActor_c::mFlags bits written by actor code (see the bit table in
-   dActor_c.h). */
 enum {
     MFLAG_YOSHI_MOUTH_A = 0x20000,
     MFLAG_YOSHI_MOUTH_B = 0x40000
 };
 
-/* dCc_c::hitFlags bits, with the names include/dCc_c.h gives its table. */
 enum {
     HIT_MEGA_CHARACTER = 0x10,
-    HIT_DAMAGE = 0x66ff0          /* every hit kind that defeats the plant */
+    HIT_DAMAGE = 0x66ff0
 };
 
-/* Sound ids for PlayBank3SoundAt / PlayBank3SoundAtPosition (bank-3 veneers that play an
-   id at the actor's camera-space position) and Sound::PlayBank0. Named by
-   where they are played; the sounds themselves are not identified. */
 enum {
-    SND_HIT_S = 0xa,             /* bank 0: FIREPAKUN_S hit / squashed */
-    SND_JUMPED_ON = 0xb6,        /* bank 0: FIREPAKUN_S jumped on */
-    SND_GROW_BITE = 0xc0,        /* the attack frames of the grow-in lunge */
-    SND_SPIT_END_S = 0xe3,       /* FIREPAKUN_S finishes its spit */
-    SND_EMERGE_S = 0x104,        /* FIREPAKUN_S emerges */
-    SND_FIREBALL_S = 0x105,      /* FIREPAKUN_S lobs the fireball */
-    SND_SPUN_DOWN = 0x11f,       /* the spin-down ends */
+    SND_HIT_S = 0xa,
+    SND_JUMPED_ON = 0xb6,
+    SND_GROW_BITE = 0xc0,
+    SND_SPIT_END_S = 0xe3,
+    SND_EMERGE_S = 0x104,
+    SND_FIREBALL_S = 0x105,
+    SND_SPUN_DOWN = 0x11f,
     SND_SPIT_END = 0x120,
     SND_EMERGE = 0x121,
     SND_FIREBALL = 0x122,
-    SND_MEGA_KILL = 0x1d,        /* a mega player lands the kill */
-    SND_HIT = 0x1e               /* FIREPAKUN is hit */
+    SND_MEGA_KILL = 0x1d,
+    SND_HIT = 0x1e
 };
-
-
-/* daPkn_c::EnterLunge, declared on the class's own header: hands the
-   spawned PAKUN the grow-in frame. */
 
 void PlayBank3SoundAtPosition(u32 id, const Vector3 *pos);
 int IsStarCollectedInCurLevel(s32 flag);
 void SetStarMarker(int i, dActor_c *self, int v);
 
-extern ModelFile gPakkunModelModelFile;              /* the plant's model */
-extern SharedFilePtr *const sPknAnimFiles[]; /* the six shared animation handles */
-extern ModelFile gAbukuModelFile;              /* the sleep-bubble model, out of ov002 */
-extern AnimFile gPakkunSleepLoopAnimationFile;               /* idle animation */
-extern AnimFile gPakkunFireAnimationFile;               /* spit animation */
-extern AnimFile gPakkunAttackAnimationFile;               /* grow-in lunge animation */
-extern AnimFile gPakkunFireEdAnimationFile;               /* post-spit animation */
-extern AnimFile gPakkunDeadAnimationFile;               /* death animation */
-/* Per-frame SpawnDeathBurst reach and height, and the five bone indices
- * UpdateClsnOffset maps. */
+extern ModelFile gPakkunModelModelFile;
+extern SharedFilePtr *const sPknAnimFiles[];
+extern ModelFile gAbukuModelFile;
+extern AnimFile gPakkunSleepLoopAnimationFile;
+extern AnimFile gPakkunFireAnimationFile;
+extern AnimFile gPakkunAttackAnimationFile;
+extern AnimFile gPakkunFireEdAnimationFile;
+extern AnimFile gPakkunDeadAnimationFile;
+
 extern const int sDeathBurstReach[10] = {0x78, 0x70,  0x40,  0x10,  0,
                                             -8,   -0x20, -0x30, -0x40, -0x40};
 extern const int sDeathBurstHeights[10] = {0x40, 0x80, 0xc0, 0xd0, 0xd0,
                                             0xd0, 0xd0, 0xc8, 0xc0, 0xc0};
 extern const u8 sClsnRotationBones[8] = {0, 3, 4, 5, 6, 0, 0, 0};
 
-/* One vtable store and four destructor calls, every one a consequence of
- * `struct daFPkn_c : dEnemyBase_c` and the members that declaration types,
- * destroyed in reverse declaration order, then dEnemyBase_c::~dEnemyBase_c.
- * That body is the evidence for the header: each member's size closes
- * exactly on the next one's offset. D0 ends in dEnemyBase_c's inline
- * operator delete, reachable because dEnemyBase_c is the immediate base. */
 daFPkn_c::~daFPkn_c()
 {
 }
@@ -181,8 +137,8 @@ void daFPkn_c::SpawnDeathBurst()
 
     if (mAnmModel.file != gPakkunDeadAnimationFile.filePtr)
         return;
-    frame = (unsigned)(mAnmModel.currFrame << 4) >> 16; /* whole frames */
-    if (frame >= 0xa) /* only the first ten frames of the animation act */
+    frame = (unsigned)(mAnmModel.currFrame << 4) >> 16;
+    if (frame >= 0xa)
         return;
 
     pos.x = mPos.x;
@@ -198,7 +154,6 @@ void daFPkn_c::SpawnDeathBurst()
         Particle::System::New(mParticleHandle1, kPtclPiranhaDeathBurst, pos.x, pos.y, pos.z, 0, 0);
 }
 
-/* Empty. StateWait passes this in r0 and nothing reads it. */
 void daFPkn_c::OnGroupMemberDefeated()
 {
 }
@@ -249,7 +204,6 @@ void daFPkn_c::UpdateClsnOffset()
 
     mClsnOffset.x = mClsnOffset.x + FX_MUL(scaledSinAcc0, sinAcc1);
 
-    /* The int isFirepakun keeps the ROM's compare; a direct test DIFFs. */
     isFirepakun = (actorID == ACTOR_FIREPAKUN);
     if (isFirepakun != false) {
         scaledCosAcc0 = FX_CosIdx((u16)rot.x >> 4) * PKN_CLSN_OFFSET;
@@ -276,7 +230,6 @@ void daFPkn_c::CheckClsnHits()
     Vector3 pos2;
     u32 otherId;
 
-    /* The two gotos share the defeat path; a goto-free nesting of it DIFFs. */
     otherId = mdCcAc_c.otherOwner;
     if (otherId == 0)
         goto second;
@@ -291,7 +244,7 @@ void daFPkn_c::CheckClsnHits()
     activate_path:
         cmp = (actorID == ACTOR_FIREPAKUN_S);
         if (cmp != 0) {
-            mCoinType = ENEMY_COIN_PLAIN; /* the coin kind SpawnCoin drops */
+            mCoinType = ENEMY_COIN_PLAIN;
             SpawnCoin();
             KillAndTrackInDeathTable();
             Sound::PlayBank0(SND_HIT_S, mCamSpacePos);
@@ -343,7 +296,7 @@ void daFPkn_c::CheckClsnHits()
     pos1.x = mPos.x;
     pos1.y = mPos.y;
     pos1.z = mPos.z;
-    ((daPly_c *)hitter)->Hurt(pos1, 2, FX32_CONST(12), 1, 0, 1); /* second argument: hurt strength, above 1 plays the damage voice */
+    ((daPly_c *)hitter)->Hurt(pos1, 2, FX32_CONST(12), 1, 0, 1);
 
 second:
     otherId = mdCcAcPos_c.otherOwner;
@@ -386,7 +339,7 @@ second:
     pos2.x = mPos.x;
     pos2.y = mPos.y;
     pos2.z = mPos.z;
-    ((daPly_c *)hitter)->Hurt(pos2, 2, FX32_CONST(12), 1, 0, 1); /* second argument: hurt strength, above 1 plays the damage voice */
+    ((daPly_c *)hitter)->Hurt(pos2, 2, FX32_CONST(12), 1, 0, 1);
 }
 
 void daFPkn_c::StateGrow()
@@ -405,7 +358,6 @@ void daFPkn_c::StateGrow()
 
         targetAngle = mAngle.y;
         player = ClosestPlayer();
-        /* Read through src before the null test; direct member reads DIFF. */
         src = &player->mPos.x;
         playerPos.x = src[0];
         playerPos.y = src[1];
@@ -439,7 +391,6 @@ void daFPkn_c::StateSpit()
     daPly_c *player;
 
     if (ApproachLinear(mScale, mMaxScale, mScaleRate) != 0) {
-        /* The int flag cmp keeps the ROM's compare; a direct test DIFFs. */
         if (mAnmModel.Finished() != 0) {
             cmp = (actorID == ACTOR_FIREPAKUN_S);
             if (cmp != 0)
@@ -471,7 +422,7 @@ void daFPkn_c::StateSpit()
             pos.y += mMaxScale * PKN_MOUTH_HEIGHT;
             mAngle.x = DEG(22.5);
 
-            SpawnFireball(pos, &mAngle, FX32_CONST(30.0), FX32_CONST(10.0), 3); /* horzSpeed 30, targetSpeed 10, param1 3 */
+            SpawnFireball(pos, &mAngle, FX32_CONST(30.0), FX32_CONST(10.0), 3);
         }
     } else if (mScale > (mMaxScale >> 1)) {
         mdCcAc_c.flags &= ~DCC_DISABLED;
@@ -509,7 +460,6 @@ void daFPkn_c::StateWait()
     mFlags &= ~PKN_FLAGS_BASE;
     mdCcAc_c.flags |= DCC_DISABLED;
 
-    /* The int flag cmp keeps the ROM's compares; direct tests DIFF. */
     if (mEmerged != 0) {
         mEmerged = 0;
         cmp = 0;
@@ -530,7 +480,7 @@ void daFPkn_c::StateWait()
                 SpawnCoins(coinPos, PKN_DEATH_COINS, FX32_CONST(10), 0);
             }
             if (leader->mGroupDefeatedCount == PKN_GROUP_SIZE) {
-                dActor_c::Spawn(ACTOR_STAR, mStarID | 0x40, mPos, 0, mAreaId, -1); /* 0x40 is ORed into the star's param */
+                dActor_c::Spawn(ACTOR_STAR, mStarID | 0x40, mPos, 0, mAreaId, -1);
                 leader->KillAndTrackInDeathTable();
                 KillAndTrackInDeathTable();
                 return;
@@ -572,7 +522,7 @@ void daFPkn_c::StateWait()
         return;
     cmp = actorID == ACTOR_FIREPAKUN;
     if (cmp != false) {
-        if (leader->mGroupAliveCount >= 2) /* nothing more while two or more group members are alive */
+        if (leader->mGroupAliveCount >= 2)
             return;
     }
     cmp = actorID == ACTOR_FIREPAKUN_S;
@@ -622,11 +572,11 @@ int daFPkn_c::StateInit()
         mMarkedMemberID = uniqueID;
         mRespawnMode = 1;
         member = 0;
-        for (;;) {  /* a while loop over the assignment DIFFs */
+        for (;;) {
             member = (daFPkn_c *)FindWithActorID(ACTOR_FIREPAKUN, member);
             if (member == 0) break;
             if (member != this) {
-                member->mRespawnMode = 2; /* respawn mode of the other members */
+                member->mRespawnMode = 2;
                 member->mGroupLeaderID = uniqueID;
             }
         }
@@ -645,7 +595,6 @@ int daFPkn_c::CleanupResources()
     return 1;
 }
 
-/* The int inMouth keeps the ROM's flag test; a plain `||` DIFFs. */
 int daFPkn_c::Render()
 {
     int scale = mScale;
@@ -664,7 +613,6 @@ int daFPkn_c::Render()
 int daFPkn_c::Behavior()
 {
     MakeVanishLuigiWork(mdCcAc_c);
-    /* The int flags inYoshiMouth and isFirepakunS keep the ROM's tests; direct tests DIFF. */
     int inYoshiMouth = (mFlags & (MFLAG_YOSHI_MOUTH_A | MFLAG_YOSHI_MOUTH_B)) != 0;
     if (inYoshiMouth != 0) {
         UpdateClsnOffset();
@@ -746,28 +694,27 @@ int daFPkn_c::InitResources()
     mParticleHandle1 = mParticleHandle2;
 
     type = actorID;
-    /* type and cmp keep the ROM's compares; direct tests DIFF. */
     cmp = (type == ACTOR_FIREPAKUN_S);
     if (cmp != 0) {
-        mClsnRadiusFactor = 0x3c; /* collision radius factor */
-        mClsnHeightFactor = 0xaa; /* collision height factor */
+        mClsnRadiusFactor = 0x3c;
+        mClsnHeightFactor = 0xaa;
         mMaxScale = FX32_CONST(0.5);
-        mScaleRate = 0x52; /* scale growth per frame */
+        mScaleRate = 0x52;
         mState = STATE_WAIT;
         mdCcAc_c.vulnFlags |= DCC_YOSHI_TONGUE;
     } else {
         cmp = (type == ACTOR_PAKUN2);
         if (cmp != 0) {
-            mClsnRadiusFactor = 0x28; /* collision radius factor */
-            mClsnHeightFactor = 0xaa; /* collision height factor */
+            mClsnRadiusFactor = 0x28;
+            mClsnHeightFactor = 0xaa;
             mMaxScale = FX32_CONST(1.0);
-            mScaleRate = 0xa4; /* scale growth per frame */
+            mScaleRate = 0xa4;
             mState = STATE_WAIT;
         } else {
-            mClsnRadiusFactor = 0x28; /* collision radius factor */
-            mClsnHeightFactor = 0x96; /* collision height factor */
+            mClsnRadiusFactor = 0x28;
+            mClsnHeightFactor = 0x96;
             mMaxScale = FX32_CONST(2.0);
-            mScaleRate = 0x147; /* scale growth per frame */
+            mScaleRate = 0x147;
             mdCcAcPos_c.radius = FX32_CONST(100);
             mdCcAcPos_c.height = FX32_CONST(100);
             if (GetBitInDeathTable() != 0)
@@ -796,7 +743,6 @@ void daFPkn_c::OnTurnIntoEgg(daPly_c &player) {
     KillAndTrackInDeathTable();
 }
 
-/* Two steps; `return actorID == ACTOR_FIREPAKUN_S ? 4 : 0` DIFFs. */
 s32 daFPkn_c::OnYoshiTryEat() {
     int r;
     if (actorID == ACTOR_FIREPAKUN_S)

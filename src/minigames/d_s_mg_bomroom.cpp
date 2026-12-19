@@ -1,19 +1,4 @@
-//cpp
-/* Bob-omb sorting minigame. Each bomb is one of two colors; a stylus
- * grab carries it by the offset at the touch. Its own pen settles it;
- * the wrong pen explodes it, which knocks that pen's settled bombs and the
- * loose ones back into play. When 40 bombs of one color are settled the
- * round ends, and mWinColor records the color.
- *
- * A bomb is sorted once dropped in its pen: x under 0x40 or over 0xc0, y
- * between 0x40 and 0x80.
- */
-
-// leftovers: the roaming steps read the table into a block-scoped fx16
-// before FX_MUL: FX_CosIdx inside the FX_MUL argument swaps the table and
-// speed registers.
-
-#define BOMROOM_BOMB_SOUND_TRACK 4 /* track of the bombs' looping smoke and drag sounds */
+#define BOMROOM_BOMB_SOUND_TRACK 4
 
 #include "dScMgBomroom_c.h"
 #include "OamAttr.h"
@@ -34,22 +19,16 @@
 #include "SpawnInfo.h"
 #include "sound_data.h"
 
-/* UpdateBg2Lift's state (mBg2State): idle, raising BG2, holding then lowering it */
 #define BG2_LIFT_IDLE  0
 #define BG2_LIFT_RAISE 1
 #define BG2_LIFT_HOLD  2
 
-/* Table sizes (the arrays are in dScMgBomroom_c.h). */
 #define BOMROOM_NUM_BOMBS         112
 #define BOMROOM_NUM_MARKERS       2
 #define BOMROOM_NUM_PEN_GATES     2
 #define BOMROOM_NUM_HATCH_PANELS  2
 #define BOMROOM_MAX_LEVEL         9998
 
-/* Field layout, px. Bombs bounce inside BOMROOM_FIELD_W x BOMROOM_FIELD_H;
- * the right pen (colored bombs) starts at x = BOMROOM_RIGHT_PEN_X, the left
- * pen (plain bombs) ends at x = BOMROOM_LEFT_PEN_X; both span y from
- * BOMROOM_PEN_TOP_Y to BOMROOM_PEN_BOTTOM_Y. */
 #define BOMROOM_FIELD_W        0x100
 #define BOMROOM_FIELD_H        0xb8
 #define BOMROOM_RIGHT_PEN_X    0xc0
@@ -58,8 +37,8 @@
 #define BOMROOM_PEN_BOTTOM_Y   0x80
 #define BOMROOM_PEN_MID_Y      0x60
 #define BOMB_RADIUS            12
-#define BOMB_GATE_TOLERANCE    2 /* px around the gate position */
-#define BOMB_CORNER_PUSH_SCALE 0xf /* raw multiplier on the cos/sin of the push-out angle */
+#define BOMB_GATE_TOLERANCE    2
+#define BOMB_CORNER_PUSH_SCALE 0xf
 #define BOMB_GRAB_HALF_WIDTH   0xc
 #define BOMB_GRAB_HALF_HEIGHT  0xf
 #define BOMB_EXIT_RIGHT_X      0x110
@@ -69,19 +48,17 @@
 #define BOMROOM_ROUND_OVER_Y   192
 #define BOMROOM_TALLY_X        0x80
 #define BOMROOM_TALLY_Y        0xc
-#define BOMROOM_SORT_TARGET    0x28 /* bombs sorted into one pen that end the round */
+#define BOMROOM_SORT_TARGET    0x28
 #define BOMROOM_BLAST_DELAY    96
 #define BOMROOM_TALLY_DELAY    16
 #define BOMROOM_TALLY_TICKS    4
 #define BOMROOM_TALLY_END_DELAY 64
 #define BOMROOM_LINEUP_DELAY   16
-#define BOMROOM_RAND_MASK      0x7fff /* RandomIntInternal gives 15 usable bits */
+#define BOMROOM_RAND_MASK      0x7fff
 
-/* BG2 lift. */
 #define BG2_LIFT_SPEED         FX32_CONST(3)
 #define BG2_LIFT_TOP           0xc0
 
-/* Markers, doors, gates, hatches. */
 #define MARKER_TICKS               4
 #define MARKER_FRAME_MASK          3
 #define TOP_DOOR_TICKS             3
@@ -91,37 +68,32 @@
 #define PEN_GATE_OPEN_TICKS        5
 #define PEN_GATE_LAST_LEVEL        4
 #define PEN_GATE_HOLD_FRAMES       32
-#define BG0_GATE_OPEN_X            0x100 /* BG0 scroll x while a pen gate is open */
+#define BG0_GATE_OPEN_X            0x100
 #define HATCH_REVERT_TICKS         3
 #define HATCH_ANIMATE_TICKS        5
 #define HATCH_LAST_LEVEL           4
-#define HATCH_NUDGE_LEVEL_1        2 /* levels at which the marker is nudged down 8 px */
+#define HATCH_NUDGE_LEVEL_1        2
 #define HATCH_NUDGE_LEVEL_2        4
 #define HATCH_MARKER_SHOW_LEVEL    3
 
-/* mBombs[].type: which animation set the bomb plays. */
-#define BOMB_TYPE_FUSE_LOW   2 /* fuse in its last BOMB_FUSE_LOW_FRAMES */
+#define BOMB_TYPE_FUSE_LOW   2
 #define BOMB_TYPE_EXPLOSION  3
-#define BOMB_PEN_RIGHT       2 /* mBombs[].pen: wrong-pen blast by a plain bomb */
-#define BOMB_ACTIVE_COUNTED  2 /* mBombs[].active: lined up and already tallied */
-#define BOMB_NONE_HELD       0xff /* mHeldColor with no bomb held */
+#define BOMB_PEN_RIGHT       2
+#define BOMB_ACTIVE_COUNTED  2
+#define BOMB_NONE_HELD       0xff
 #define BOMB_WALK_SPEED     0x999
 #define BOMB_FUSE_FRAMES    0x200
 #define BOMB_FUSE_LOW_FRAMES 0x40
-#define BOMB_FUSE_REFUND    0x40 /* added back when a held bomb is let go */
+#define BOMB_FUSE_REFUND    0x40
 #define BOMB_CHAIN_DELAY_FRAMES 32
 
-/* mBombs[].substate while state is BOMB_MARCH (rows of sBombMarchStateTable). */
 #define BOMB_MARCH_OFFSCREEN 2
 #define BOMB_MARCH_TO_LINE   3
 #define BOMB_MARCH_LINED_UP  4
 
-/* mSubState while mSceneState is ROUND_END (rows of the round-end table). */
 #define ROUND_END_TALLY  2
 #define ROUND_END_FINISH 3
 
-/* Lined-up bombs sit on a grid: LINE_SLOTS_PER_ROW slots per row, colored
- * bombs in the first LINE_COLS_PER_COLOR, plain ones in the next. */
 #define LINE_COLS_PER_COLOR 5
 #define LINE_SLOTS_PER_ROW  10
 #define LINE_SLOT_WIDTH     16
@@ -129,7 +101,6 @@
 #define LINE_ROW_HEIGHT     20
 #define LINE_Y0             0xc0
 
-/* SpawnBombs: stages are entered when mSpawnCount reaches SPAWN_STAGE_n_AT. */
 #define SPAWN_STAGE_1_AT   3
 #define SPAWN_STAGE_2_AT   9
 #define SPAWN_STAGE_3_AT   15
@@ -148,26 +119,25 @@
 #define SPAWN_STAGE_4  4
 #define SPAWN_STAGE_5  5
 #define SPAWN_STAGE_6  6
-#define SPAWN_STAGE_7  7  /* pairs from alternating hatches */
-#define SPAWN_STAGE_8  8  /* two or three from alternating hatches */
-#define SPAWN_STAGE_9  9  /* back to one at a time */
-#define SPAWN_STAGE_10 10 /* four at once */
-#define SPAWN_STAGE_11 11 /* three from alternating hatches */
-#define SPAWN_STAGE_12 12 /* six at once */
-#define SPAWN_TWO               2 /* bombs per spawn from stage 5 */
+#define SPAWN_STAGE_7  7
+#define SPAWN_STAGE_8  8
+#define SPAWN_STAGE_9  9
+#define SPAWN_STAGE_10 10
+#define SPAWN_STAGE_11 11
+#define SPAWN_STAGE_12 12
+#define SPAWN_TWO               2
 #define SPAWN_STAGE_10_COUNT    4
 #define SPAWN_STAGE_11_COUNT    3
 #define SPAWN_STAGE_12_COUNT    6
-#define SPAWN_WIDE_STEP         0x3000 /* angle between simultaneous bombs */
+#define SPAWN_WIDE_STEP         0x3000
 #define SPAWN_NARROW_STEP       0x1800
-#define SPAWN_JITTER_STEPS      4 /* random heading offsets of 0x1000 each */
+#define SPAWN_JITTER_STEPS      4
 #define SPAWN_MARCH_DELAY       4
-#define SPAWN_TOP_ANGLE         0x2000 /* base heading for bombs dropped from the top */
-#define SPAWN_BOTTOM_ANGLE      0xa000 /* ... and from the bottom */
+#define SPAWN_TOP_ANGLE         0x2000
+#define SPAWN_BOTTOM_ANGLE      0xa000
 #define SPAWN_TOP_ANGLE_ODD     0x2800
 #define SPAWN_BOTTOM_ANGLE_ODD  0xa800
 
-/* Screen setup. */
 #define BOMROOM_BLEND_PLANE2       0x1c
 #define BOMROOM_BLEND_EV1          4
 #define BOMROOM_BLEND_EV2          3
@@ -175,34 +145,27 @@
 #define BOMROOM_BG3_CHAR_OFFSET    0x4000
 #define BOMROOM_BG_PLTT_OFFSET     0x180
 #define BOMROOM_BG_PLTT_BYTES      0x80
-#define BOMROOM_SCREEN_BYTES       0x800 /* one 32x32 BG screen */
-#define BOMROOM_ELEVATOR_FILL      0xf23f /* tile entry the elevator BG2 is filled with */
+#define BOMROOM_SCREEN_BYTES       0x800
+#define BOMROOM_ELEVATOR_FILL      0xf23f
 #define BOMROOM_ELEVATOR_FILL_BYTES 0x1000
 #define BOMROOM_OBJ_PLTT_BYTES     0x100
 #define BOMROOM_TOP_SCREEN_Y_OFFSET 0x20
 
-/* Indices into sBomroomTopDoorStateTable, named after the state each row runs. */
 #define TOP_DOOR_SHUT    0
 #define TOP_DOOR_OPENING 1
 #define TOP_DOOR_OPEN    2
 #define TOP_DOOR_CLOSING 3
 
-
-/* Indices into sBomroomPenGateStateTable, named after the state each row runs. */
 #define PEN_GATE_SHUT    0
 #define PEN_GATE_OPENING 1
 #define PEN_GATE_HOLD    2
 #define PEN_GATE_CLOSING 3
 
-
-/* Indices into sBomroomHatchPanelStateTable, named after the state each row runs. */
 #define HATCH_IDLE    0
 #define HATCH_ANIMATE 1
 #define HATCH_HELD    2
 #define HATCH_REVERT  3
 
-
-/* Indices into sBomroomBombStateTable, named after the state each row runs. */
 #define BOMB_WAITING     0
 #define BOMB_WALK        1
 #define BOMB_HELD        2
@@ -211,14 +174,11 @@
 #define BOMB_IN_PEN      5
 #define BOMB_MARCH       6
 
-
-/* Indices into sBomroomRoundStateTable, named after the state each row runs. */
 #define ROUND_SETUP     0
 #define ROUND_START     1
 #define ROUND_PLAY      2
 #define ROUND_END       3
 #define ROUND_GAME_OVER 4
-
 
 extern "C" {
 extern void Hud_RenderSprite(OamAttr *a0, int a1, int a2, int a3, int a4);
@@ -460,8 +420,6 @@ extern u8 gSubScreenLayers;
 extern int ScreenXToPan(int a);
 extern int Sound_KeepLoopingWithTrackParams(int a, int b, int c, int d, int e, int f, int g, short h);
 
-/* Runtime asset handles resolved through the overlay 0 file table; the names
-   are the ROM's MG/ file names (tools/asset_catalog.py resolve). */
 enum dScMgBomroom_c_AssetId {
     ASSET_D_2D_BLUE_SHADOW_NSC_BIN = 0x0002,
     ASSET_D_2D_ELEVATOR_NSC_BIN = 0x0003,
@@ -474,20 +432,11 @@ enum dScMgBomroom_c_AssetId {
     ASSET_D_2D_MG_BOMROOM_NCL_BIN = 0x00b6,
 };
 
-/* A random integer in [0, n): the top 15 bits of the minigames' shared
-   generator, scaled (the PACHINKO_RAND of d_s_mg_pachinko.cpp). */
 #define BOMROOM_RAND(n) (((((u32)RandomIntInternal(&gMinigameRng.value) >> 16) & 0x7fff) * (n)) >> 15)
 
-/* The state tables' entry types: the round and round-end states take no
-   argument, the per-slot and per-bomb states take the slot. */
 typedef void (dScMgBomroom_c::*PMF)(int);
 typedef void (dScMgBomroom_c::*PMFv)();
 
-/* Stores the scene's level, held to 9998. The ROM stores the new value and
-   reloads it for the clamp, the shape of an inline setter on the base
-   (d_s_mg_amida.cpp and d_mg3d_esp_anim_set.cpp keep the same clamp, the
-   latter even after a store of 0); taking a dScMgBomroom_c * instead adds
-   two words. */
 static inline void SetSceneLevel(dScMgBase_c *scene, u32 level) {
     scene->mLevel = level;
     if (scene->mLevel > BOMROOM_MAX_LEVEL)
@@ -496,14 +445,9 @@ static inline void SetSceneLevel(dScMgBase_c *scene, u32 level) {
 
 #pragma defer_codegen off
 
-/* No member needs explicit destruction: the empty body is the compiler's
- * own vtable store and base-destructor call. The deleting variant reaches
- * dScMgBase_c's operator delete, its immediate base's. */
 dScMgBomroom_c::~dScMgBomroom_c()
 {
 }
-
-/* Draws the round-over sprite once mRoundOver is set. */
 
 void dScMgBomroom_c::DrawRoundOver() {
     if (mRoundOver == 0)
@@ -514,10 +458,6 @@ void dScMgBomroom_c::DrawRoundOver() {
 void dScMgBomroom_c::SetRoundOver() {
     mRoundOver = 1;
 }
-
-/* Steps the BG2 y offset mBg2Y (fx32): state 1 raises it by 3 a
- * frame to 0xc0, state 2 waits out the mBg2Hold count, then lowers it by 3
- * a frame back to 0. */
 
 void dScMgBomroom_c::UpdateBg2Lift() {
     u8 state = mBg2State;
@@ -580,8 +520,6 @@ void dScMgBomroom_c::ResetBg2Lift() {
     SetBg2Offset(0, 0);
 }
 
-/* Draws the two mMarkers sprite records that are active. */
-
 void dScMgBomroom_c::Marker_DrawAll() {
     int i;
     for (i = 0; i < BOMROOM_NUM_MARKERS; i++) {
@@ -621,9 +559,6 @@ void dScMgBomroom_c::Marker_Show(int idx) {
     mMarkers[idx].idx = 0;
 }
 
-/* The scene keeps its per-slot UI state in the two-entry Slot arrays
- * mHatchPanels, mPenGates and mMarkers. */
-
 void dScMgBomroom_c::Marker_HideAll() {
     int slot;
     for (slot = 0; slot < BOMROOM_NUM_MARKERS; slot++) {
@@ -634,7 +569,7 @@ void dScMgBomroom_c::Marker_HideAll() {
 
 void Bomroom_DrawScore(void)
 {
-    Mg_DrawTopRightCounter(Mg_GetSubmittedScore(), 4 /* digits */);
+    Mg_DrawTopRightCounter(Mg_GetSubmittedScore(), 4 );
 }
 
 void dScMgBomroom_c::TopDoor_Close() {
@@ -651,12 +586,8 @@ void dScMgBomroom_c::TopDoor_Draw() {
     if (mTopDoor[0].level == 0)
         return;
     RenderOamMainScreen(sBomroomTopDoorSprites[mTopDoor[0].idx], mTopDoor[0].x >> 0xc,
-                        mTopDoor[0].y >> 0xc, -1, 2); /* OAM priority 2 */
+                        mTopDoor[0].y >> 0xc, -1, 2);
 }
-
-// The top door is a one-record array: its state handlers take the index the
-// shared PMF signature passes (TopDoor_Update always passes 0), the same way
-// the two-slot mPenGates handlers index theirs.
 
 void dScMgBomroom_c::TopDoor_StateClosing(int index) {
     if (mTopDoor[index].idx != 0) {
@@ -935,11 +866,6 @@ void dScMgBomroom_c::CountSortedBombs() {
     }
 }
 
-/* Bomb `picked` has gone off. Its pen byte is 0 when it
- * was loose: every other live bomb not yet sorted (state 5) is knocked into
- * state 3 for 0x20 frames. Otherwise only the bombs of that pen's color and
- * the idle ones are. The first blast also records its pen in mBlastPen and
- * sets mSceneState to 3. */
 void dScMgBomroom_c::OnBombExploded(int picked) {
     int i;
     for (i = 0; i < BOMROOM_NUM_BOMBS; i++) {
@@ -968,10 +894,6 @@ void dScMgBomroom_c::OnBombExploded(int picked) {
     mSceneState = ROUND_END;
     mSubState = 0;
 }
-
-/* Steps one bomb's animation: the frame advances when its counter
- * reaches the per-type frame time, playing its sound effects, and
- * wraps (or holds, for type 3) at the per-type frame count. */
 
 void dScMgBomroom_c::Bomb_Animate(int index) {
     int type;
@@ -1082,10 +1004,6 @@ void dScMgBomroom_c::Bomb_CheckWrongPen(int index) {
         OnBombExploded(index);
     }
 }
-
-/* Picks up a bomb under the stylus: a touch within 12 units across and 15
- * down of it, while nothing is held (mHeldColor is 0xff). grabX/grabY keep the
- * stylus-minus-bomb offset. */
 
 void dScMgBomroom_c::Bomb_CheckGrab(int index) {
     u8 slot = gActivePlayerSlot;
@@ -1315,7 +1233,6 @@ void dScMgBomroom_c::CheckColorComplete() {
                 } else {
                     int col;
                     int row;
-                    /* The ROM keeps this store, overwritten below. */
                     mBombs[i].lineSlot = (unsigned char)nPlain;
                     mBombs[i].substate = BOMB_MARCH_TO_LINE;
                     col = nPlain;
@@ -1456,20 +1373,11 @@ void dScMgBomroom_c::BombMarch_ToGate(int index) {
     PenGate_Open(mBombs[index].color);
 }
 
-/* Runs the bomb's current handler: its substate indexes the
- * pointer-to-member table sBomroomBombMarchTable. */
-
 extern "C" PMF sBomroomBombMarchTable[];
 void dScMgBomroom_c::Bomb_StateMarch(int index) {
     unsigned char state = mBombs[index].substate;
     (this->*sBomroomBombMarchTable[state])(index);
 }
-
-/* Roaming step: advance x/y along the angle at speed (sine table, fx32),
- * then bounce off the box selected by color (0xc0..0x100 x 0x40..0x80 for
- * color 1, 0..0x40 x 0x40..0x80 for color 0): a vertical wall mirrors the
- * angle (0x8000 - a), a horizontal one negates it, and the coordinate is
- * pinned just inside the wall. */
 
 void dScMgBomroom_c::Bomb_StateInPen(int idx) {
     int xv;
@@ -1540,10 +1448,6 @@ void dScMgBomroom_c::Bomb_StateChainDelay(int idx) {
     }
 }
 
-/* A held bomb follows the stylus less its grab offset, and overPen records
- * whether it is over its own pen. With nothing held (mHeldColor is 0xff) the
- * bomb goes back to state 1 instead. */
-
 void dScMgBomroom_c::Bomb_StateHeld(int idx) {
     if (mHeldColor == BOMB_NONE_HELD) {
         mBombs[idx].state = BOMB_WALK;
@@ -1596,10 +1500,6 @@ void dScMgBomroom_c::Bomb_StateHeld(int idx) {
     }
 }
 
-/* While the bomb's fuse runs it counts down (unless mFusesFrozen is
- * set) and the bomb moves along its angle; once it reaches 0 the bomb goes
- * to state 4 and OnBombExploded takes over. */
-
 void dScMgBomroom_c::Bomb_StateWalk(int idx) {
     if (mBombs[idx].fuse != 0) {
         if (mFusesFrozen == 0) {
@@ -1651,10 +1551,6 @@ void dScMgBomroom_c::Bomb_StateWaiting(int i) {
     }
 }
 
-/* Per-frame bomb pass: with no touch, nothing is held (mHeldColor = 0xff);
- * then every live bomb runs its state handler from the pointer-to-member
- * table sBomroomBombStateTable, indexed by its state, and Bomb_Animate. */
-
 extern PMF sBomroomBombStateTable[];
 void dScMgBomroom_c::UpdateBombs() {
     if (gTouchInfo[gActivePlayerSlot].held == 0)
@@ -1670,10 +1566,6 @@ void dScMgBomroom_c::UpdateBombs() {
     }
 }
 
-/* Spawner: once mSpawnDelay runs out, picks a step from the spawn
- * count mSpawnCount, drops that many new bombs into free records with a
- * random color and angle, and reloads the delay from
- * sBomroomSpawnDelays. */
 void dScMgBomroom_c::SpawnBombs() {
     if (mSpawnDelay != 0) {
         mSpawnDelay--;
@@ -1757,9 +1649,7 @@ void dScMgBomroom_c::SpawnBombs() {
                 mBombs[j].x = FX32_CONST(128);
                 mBombs[j].marchDelay = SPAWN_MARCH_DELAY;
                 mBombs[j].fuse = BOMB_FUSE_FRAMES;
-                /* The color is BOMROOM_RAND(2) rolled into rnd first: the
-                   ROM computes the color's address after the roll, and
-                   the macro inside the store computes it before. */
+
                 u32 rnd = RandomIntInternal(&gMinigameRng.value);
                 mBombs[j].color = (((rnd >> 16) & BOMROOM_RAND_MASK) * 2) >> 15;
                 mBombs[j].speed = BOMB_WALK_SPEED;
@@ -1814,8 +1704,6 @@ void dScMgBomroom_c::HideExplodedBombs() {
     }
 }
 
-/* Zeroes all 0x70 mBombs records: 11 words, 4
- * halfwords and 10 bytes each. */
 void dScMgBomroom_c::ClearBombs() {
     int i;
     for (i = 0; i < BOMROOM_NUM_BOMBS; i++) {
@@ -2035,9 +1923,6 @@ void dScMgBomroom_c::Round_StateGameOver() {
     mPromptEnabled = 0;
 }
 
-/* Runs the mSubState sub-state through the pointer-to-member table
- * sBomroomRoundEndTable, then the three per-frame passes. */
-
 extern "C" PMFv sBomroomRoundEndTable[];
 void dScMgBomroom_c::Round_StateEnd() {
     (this->*sBomroomRoundEndTable[mSubState])();
@@ -2065,9 +1950,6 @@ void dScMgBomroom_c::Round_StateSetup() {
     mSceneState = ROUND_START;
 }
 
-/* Resets the round: clears every bomb record and the round counters
- * from mSpawnCount to mSpawnHatchFlip, then runs the other reset helpers. */
-
 void dScMgBomroom_c::ResetRound() {
     ClearBombs();
     mSpawnDelay = 0;
@@ -2091,10 +1973,7 @@ void dScMgBomroom_c::ResetRound() {
     SetRoundOver();
 }
 
-/* Slot 18 override of dScMgBase_c::StartRound(int); the signature
- * repeats the base declaration exactly, or mwcc appends a slot instead of
- * overriding. */
-void dScMgBomroom_c::StartRound(int /* arg */) {
+void dScMgBomroom_c::StartRound(int ) {
     ResetRound();
     mTallyCount = 0;
     mSceneState = ROUND_SETUP;
@@ -2115,9 +1994,6 @@ s32 dScMgBomroom_c::Render()
     return 1;
 }
 
-/* Waits out mDispatchDelay, then runs the round state mSceneState from
- * the pointer-to-member table sBomroomRoundStateTable and steps the sprite
- * records and the BG2 offset. */
 extern "C" PMFv sBomroomRoundStateTable[];
 s32 dScMgBomroom_c::Behavior()
 {
@@ -2133,14 +2009,9 @@ s32 dScMgBomroom_c::Behavior()
     return 1;
 }
 
-/* Loads the main- and sub-screen backgrounds, palettes and object
- * graphics, sets the blend, then resets the round into state 1. */
 s32 dScMgBomroom_c::InitResources() {
     char *b;
-    /* The ROM spills the BG fill value through the stack (strh/ldrh at sp)
-       before MIi_CpuClear16. A plain u16 compiles InitResources to 0x328
-       against the ROM's 0x330; no non-volatile spelling is known (the same
-       spill as Message.cpp's MIi_CpuClear32 fills). */
+
     volatile u16 fill;
     void *f;
     void *arc;
@@ -2235,10 +2106,6 @@ void *dScMgBomroom_c_classInit() {
 
 BaseSpawnInfo<void> g_profile_MG_BOMROOM = {dScMgBomroom_c_classInit, 0x172, 0x172};
 
-/* The seven state tables. mwcc emits __sinit_d_s_mg_bomroom.cpp from these
- * definitions: each entry is one pointer-to-member, copied from the {fn, 0}
- * constant mwcc emits for each &dScMgBomroom_c:: initializer. Round and
- * round-end take no argument; the other five take the slot. */
 extern "C" PMFv sBomroomRoundStateTable[5] = {
     &dScMgBomroom_c::Round_StateSetup,    &dScMgBomroom_c::Round_StateStart,
     &dScMgBomroom_c::Round_StatePlay,     &dScMgBomroom_c::Round_StateEnd,

@@ -1,27 +1,3 @@
-//cpp
-/**
- * d_a_obj_seesaw.cpp
- * Object - Seesaw platforms
- *
- * SEESAW, BOMB_SEESAW, KM1_SEESAW, KM2_YOKOSEESAW, KM3_SEESAW,
- * KM3_YOKOSEESAW and RC_SEESAW share this body. A ground pound
- * pitches mAngle.x toward the side that was hit; Behavior springs it
- * back to level. mVariant, from actorID, selects the SeesawAssets row
- * (model, collision and CLPS).
- *
- * #pragma defer_codegen off emits the out-of-line destructor as D1
- * then D0. The cartridge has no D2. The g_profile_* rows stay in
- * their own files.
- *
- * What stays:
- * - OnGroundPounded keeps separate locals for the hitter and its
- *   position: mwcc holds them in r8 and r4. Spelling both as
- *   &other.mPos recomputes the add, drops r8 and adds a stack adjust.
- * - Behavior keeps the 0/1 temporary for the off-screen bit; a direct
- *   bit test is three instructions shorter than the ROM.
- */
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum daObjSeesaw_c_AssetId {
     ASSET_OBJ_SEESAW_BMD = 0x048a,
     ASSET_OBJ_SEESAW_KCL = 0x048b,
@@ -51,11 +27,8 @@ enum daObjSeesaw_c_AssetId {
 #include "nitro/fx/fx_trig.h"
 #include "math/CalcLib.h"
 
-/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_OFF_SCREEN 0x8
 
-/* Profile actor ids (symbols/profile_reconstruction_registry.json).
- * param1 on a PLAYER (0xbf) is the character; the low two bits index it. */
 enum {
     ACTOR_SEESAW = 0x1c,
     ACTOR_BOMB_SEESAW = 0x27,
@@ -67,25 +40,21 @@ enum {
     ACTOR_PLAYER = 0xbf
 };
 
-/* dActor_c::mFlags bit written by the framework when the actor is off screen. */
 enum { kFlagOffScreen = 8 };
 
-/* ±45 degrees in the angle units (full circle 0x10000). */
 enum { kMaxPitch = 0x2000 };
 
-/* fx32 2.0. Mega ground pounds use this instead of the character scale. */
 enum { kMegaPoundScale = 0x2000 };
 
-/* PlayLong bank-3 id while |mAngleXSpeed| > 0xa. */
-enum { kTiltSound = NCS_SE_SCL_BRIDGESLOPE }; /* the sound id, 0x8b */
-#define SEESAW_WEIGHT_PARAM_MASK 3 /* param1 & 3 of a player is its character, which indexes the weights */
-#define SEESAW_SPRING_RATE 6 /* SpringAngle arguments: spring rate, damping and the step limit */
+enum { kTiltSound = NCS_SE_SCL_BRIDGESLOPE };
+#define SEESAW_WEIGHT_PARAM_MASK 3
+#define SEESAW_SPRING_RATE 6
 #define SEESAW_SPRING_DAMPING 3
 #define SEESAW_SPRING_LIMIT 3
-#define SEESAW_TILT_SOUND_SPEED 0xa /* the tilt sound plays while |mAngleXSpeed| is above this */
-#define SEESAW_RISE_RATE 0xa3 /* mAngleXSpeed gain factor (Q12) when the load pushes against the current tilt... */
-#define SEESAW_FALL_RATE 0x51 /* ...and when it goes with it */
-#define SEESAW_VARIANT_KM1 2 /* mVariant of each seesaw actor, after SEESAW 0 and BOMB_SEESAW 1 */
+#define SEESAW_TILT_SOUND_SPEED 0xa
+#define SEESAW_RISE_RATE 0xa3
+#define SEESAW_FALL_RATE 0x51
+#define SEESAW_VARIANT_KM1 2
 #define SEESAW_VARIANT_KM2_YOKO 3
 #define SEESAW_VARIANT_KM3 4
 #define SEESAW_VARIANT_KM3_YOKO 5
@@ -93,8 +62,6 @@ enum { kTiltSound = NCS_SE_SCL_BRIDGESLOPE }; /* the sound id, 0x8b */
 
 extern const int sSeesawWeightScales[4] = {0x1000, 0x800, 0x1800, 0x1000};
 
-/* Per-variant asset row: the model file, the collision file and the CLPS block,
- * indexed by mVariant. */
 struct SeesawAssets {
     SharedFilePtr *modelFile;
     SharedFilePtr *clsnFile;
@@ -103,15 +70,8 @@ struct SeesawAssets {
 
 extern SeesawAssets sSeesawAssets[7];
 
-/* D1 stores this vtable, then dBgActor_c's (inlined), then destroys
- * mMeshCollider and mModel. D0 is that plus the inline operator delete.
- * This class adds no member with a destructor. */
 daObjSeesaw_c::~daObjSeesaw_c() {}
 
-/* Weight of the actor that hit or stands on the seesaw. sSeesawWeightScales is
- * four fix12 weights indexed by param1 & 3 (the character on a player:
- * 0x1000, 0x800, 0x1800, 0x1000). A non-player keeps that weight. Mega
- * replaces it with kMegaPoundScale. */
 int daObjSeesaw_c::GetActorWeight(dActor_c *other) {
     int scale = sSeesawWeightScales[other->param1 & SEESAW_WEIGHT_PARAM_MASK];
     unsigned isPlayer = (other->actorID == ACTOR_PLAYER);
@@ -123,8 +83,6 @@ int daObjSeesaw_c::GetActorWeight(dActor_c *other) {
 }
 
 void daObjSeesaw_c::OnGroundPounded(dActor_c &other) {
-    /* b and bPos stay separate locals: mwcc keeps the hitter in r8 and
-     * its position in r4. */
     dActor_c *b = &other;
     Vector3 *bPos = &b->mPos;
     int dist = Vec3_Dist(&mPos, bPos);
@@ -135,8 +93,7 @@ void daObjSeesaw_c::OnGroundPounded(dActor_c &other) {
     mPoundedThisFrame = 1;
     weight = GetActorWeight(b);
     diff = AngleDiff(angle, mAngle.y);
-    /* The kick is weighted by the cosine of the hitter's bearing off the
-     * seesaw's heading. */
+
     mAngle.x += (s16)(FX_MUL(FX_MUL(dist, weight), FX_CosIdx((u16)diff >> 4)) / 0x1000);
     if (mAngle.x > kMaxPitch)
         mAngle.x = kMaxPitch;
@@ -144,11 +101,6 @@ void daObjSeesaw_c::OnGroundPounded(dActor_c &other) {
         mAngle.x = -kMaxPitch;
 }
 
-/* Spring *angle toward target by *speed. Behavior calls this with
- * &mAngle.x, &mAngleXSpeed, target 0, thresh 6, accel 3, mult 3. It reads
- * nothing from the seesaw itself. Returns 1 once the angle has settled.
- * accel is a short: the ROM sign-extends it after the negation and
- * multiplies it with smulbb. */
 int daObjSeesaw_c::SpringAngle(short *angle, short *speed, int target, short thresh, short accel,
                                short mult) {
     short old = *angle;
@@ -167,8 +119,6 @@ int daObjSeesaw_c::SpringAngle(short *angle, short *speed, int target, short thr
     return 0;
 }
 
-/* Model matrix from the actor angles, translation = position >> 3
- * (world fix12 to the model's units). */
 void daObjSeesaw_c::UpdateModelMatrix() {
     Matrix4x3_FromRotationXYZExt(&mModel.mat4x3, mAngle.x, mAngle.y, mAngle.z);
     mModel.mat4x3.t.x = mPos.x >> 3;
@@ -194,8 +144,6 @@ static inline int IsOffScreen(dActor_c *actor) {
 }
 
 int daObjSeesaw_c::Behavior() {
-    /* The 0/1 temporary is the ROM's movne/moveq/cmp. A direct test
-     * of the bit is three instructions shorter. */
     if (IsOffScreen(this)) {
         if (mMeshCollider.IsEnabled())
             mMeshCollider.Disable();
@@ -258,21 +206,12 @@ int daObjSeesaw_c::InitResources() {
         mMeshCollider.SetFile((KCL_File *)f, mClsnMat, FX32_CONST(1.0), mAngle.y,
                               *sSeesawAssets[i].clps);
     }
-    /* dBgW::SetBeforeClsnCallback stores dBgW+0x18 (beforeClsnCallback). dBgW::SetStoodOnCallback
-     * stores dBgW+0x1c, the stood-on callback: StoodOnCallback, the
-     * veneer into OnStoodOn below. Both are calls in the ROM; the
-     * bodies are a single word store. */
+
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
     mMeshCollider.SetStoodOnCallback((::StoodOnCallback)&StoodOnCallback);
     return 1;
 }
 
-/* Stood-on tilt. The mesh collider calls this while another actor rests
- * on the seesaw: mAngle.x keeps integrating mAngleXSpeed, and the stander's
- * weight (GetActorWeight) and off-centre distance drive mAngleXSpeed
- * toward a clamp. Unlike OnGroundPounded it does not kick the pitch
- * directly; it accelerates the tilt speed, hard when pushing into the
- * current lean, soft when pushing out of it. */
 void daObjSeesaw_c::OnStoodOn(dActor_c *other) {
     Vector3 *op = &other->mPos;
     int dist = Vec3_Dist(&mPos, op);
@@ -300,8 +239,6 @@ void daObjSeesaw_c::OnStoodOn(dActor_c *other) {
         mAngleXSpeed = -lim;
 }
 
-/* The collider callback slot gets three arguments; OnStoodOn wants the
- * last two. long_calls keeps the pooled absolute tail call. */
 #pragma push
 #pragma long_calls on
 void daObjSeesaw_c::StoodOnCallback(void *collider, daObjSeesaw_c *self, dActor_c *other) {
@@ -337,8 +274,6 @@ daObjSeesaw_c *daObjSeesaw_c_classInit_SEESAW() {
     return new daObjSeesaw_c();
 }
 
-/* Seven variants, each a model/collision handle pair, reached through the
- * SeesawAssets rows at sSeesawAssets. */
 ModelFile gObjSeesawModelFile(ASSET_OBJ_SEESAW_BMD);
 ModelFile gBSiSoModelFile(ASSET_B_SI_SO_BMD);
 ModelFile gKm1ShisoModelFile(ASSET_KM1_SHISO_BMD);

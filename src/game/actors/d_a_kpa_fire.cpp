@@ -1,37 +1,3 @@
-//cpp
-/* daKpaFire_c -- Bowser's fire (KOOPAFIRE, ov060).
- *
- * Eight variants, param1 & 7. Behavior runs sUpdateByVariant.
- * InitResources runs sInitByVariant, then finishes setup.
- *   0  rides Bowser's mouth and spits variant 5
- *   1  grows, then splits into variant 2
- *   2  flies, then lands as variant 7 or 3
- *   3  one frame: spawns three variant 4
- *   4  bounces; vanishes within 150 units of Bowser while his hold state is
- *      idle, or after 150 frames
- *   5  sprays on a pitch and heading, then lands as variant 6
- *   6  falls, burns on the ground, ends in a burst
- *   7  same handler as 6, tossed straight up
- * FIRE_PARAM packs variant in bits 0..2 and the sub-variant in bits 4..5.
- *
- * Actor creation, lookup, movement and destruction use the native
- * interfaces, as do the ground predicate and daPly_c::Burn. Spawn still
- * views the base actor's contiguous scalar position/angle fields as
- * vectors; that inherited flat-field layout is not reconstructed here.
- *
- * leftovers:
- * - BurnPlayer and UpdateShadow are members; UpdateShadow copies the
- *   scratch matrix into mShadowMat with a Matrix4x3 assignment.
- * - Particle::System::callbackScale and callbackVelocity are named.
- *   The word at +0x44 is Particle::System::emitRadius.
- * - Sound 0x180, player param1 == 3, and the particle kind pairs are
- *   named only by the use-site enums below.
- * - sInitByVariant and sUpdateByVariant are this TU's owned
- *   eight-entry InitResources and Behavior PMF tables, respectively.
- *   sTerminalVelocityBySubVariant / sFlightParticleBySubVariant / sMouthPoseRows and g_profile_KOOPAFIRE
- *   remain external to this TU.
- */
-
 #include "daKpaFire_c.h"
 #include "SpawnInfo.h"
 #include "types.h"
@@ -52,98 +18,80 @@
 #include "math/CalcLib.h"
 #include "Sound.h"
 
-/* Values this file writes to the same member from several places, named after the member. */
 #define KPA_FIRE_SHADOW_RADIUS_MUL 0x10
 
-/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
 #define KPA_FIRE_VARIANT_PARAM_MASK 7
 #define KPA_FIRE_SUB_VARIANT_PARAM_SHIFT 4
 #define KPA_FIRE_SUB_VARIANT_PARAM_MASK 3
 
-/* Opacity (0..31) of the drop shadow. */
 #define KPA_FIRE_SHADOW_ALPHA 15
-#define KPA_FIRE_WOBBLE_PERIOD_MASK 0x3f /* mTickCount + mPhaseOffset wraps every 64 frames */
-#define KPA_FIRE_PARTICLE_SCALE 0xc      /* particle scale per unit of mFireScale */
-#define KPA_FIRE_CALLBACK_SCALE 0x7fff   /* ParticleSystem callbackScale: full */
-#define KPA_FIRE_BOWSER_STATE_BREATH_ANIM 0xf /* Bowser's mState while he plays his fire-breath animation (mouth fire rides along) */
-#define KPA_FIRE_CAP_DROP_CHANCE 2       /* out of 10: chance the burning-out fire drops a cap */
-#define KPA_FIRE_FLIGHT_MAX_FRAMES 0x1c2 /* a flying fire gives up after this many frames */
-#define KPA_FIRE_BOUNCE_MAX_FRAMES 0x96  /* a bouncing fire burns out after this many frames */
-#define KPA_FIRE_SPLIT_DELAY_FRAMES 0x14 /* frames the growing fire waits before it splits */
-#define KPA_FIRE_SPRAY_PITCH_FRAMES 60   /* frames during which a spray fire keeps pitching downward */
-#define KPA_FIRE_SPRAY_LANDING_ODDS 17   /* a landing spray fire spawns a falling fire unless a roll of this is 0 */
-#define KPA_FIRE_TOSS_HORZ_SPEED 30      /* mHorzSpeed of a tossed-up fire */
-#define KPA_FIRE_CAP_MASK 0xff           /* mask of the characters whose cap may still drop */
-#define KPA_FIRE_SOUND_BANK 3            /* Sound::PlayLong's bank argument (the bank PlayBank3SoundAt* use) */
-#define KPA_FIRE_MOUTH_ROW_SHORTS 5      /* halfwords per row of sMouthPoseRows */
-#define KPA_FIRE_MOUTH_FORWARD 0x14      /* units added to a row's forward offset t[2] */
-#define KPA_FIRE_MOUTH_UP 0x5a           /* units subtracted from a row's height t[1] */
-#define KPA_FIRE_MOUTH_PITCH 0x818       /* angle units added to a row's pitch t[4] (about 11.4 degrees) */
-#define KPA_FIRE_MOUTH_YAW 0x4700        /* angle units subtracted from a row's yaw t[3] + Bowser's yaw (about 100 degrees) */
-#define KPA_FIRE_NUM_CHARACTERS 3        /* playable characters: the cap that drops is one of them */
-#define KPA_FIRE_CAP_TYPE 0xb            /* OBJ_MARIO_CAP type 11: slides, then times out */
-#define KPA_FIRE_CAP_CHARACTER_SHIFT 8   /* the cap's character is param bits 8..11 */
-#define KPA_FIRE_RAND_RANGE 10           /* random rolls here are r % 10 */
-#define KPA_FIRE_RAND_FRAC_MASK 0xfff    /* random fraction of FX32_ONE, from the low 12 bits of a roll */
-#define KPA_FIRE_FRAMES_PER_SCALE 10     /* a growing fire splits after mFireScale * 10 / FX32_ONE + 5 frames */
+#define KPA_FIRE_WOBBLE_PERIOD_MASK 0x3f
+#define KPA_FIRE_PARTICLE_SCALE 0xc
+#define KPA_FIRE_CALLBACK_SCALE 0x7fff
+#define KPA_FIRE_BOWSER_STATE_BREATH_ANIM 0xf
+#define KPA_FIRE_CAP_DROP_CHANCE 2
+#define KPA_FIRE_FLIGHT_MAX_FRAMES 0x1c2
+#define KPA_FIRE_BOUNCE_MAX_FRAMES 0x96
+#define KPA_FIRE_SPLIT_DELAY_FRAMES 0x14
+#define KPA_FIRE_SPRAY_PITCH_FRAMES 60
+#define KPA_FIRE_SPRAY_LANDING_ODDS 17
+#define KPA_FIRE_TOSS_HORZ_SPEED 30
+#define KPA_FIRE_CAP_MASK 0xff
+#define KPA_FIRE_SOUND_BANK 3
+#define KPA_FIRE_MOUTH_ROW_SHORTS 5
+#define KPA_FIRE_MOUTH_FORWARD 0x14
+#define KPA_FIRE_MOUTH_UP 0x5a
+#define KPA_FIRE_MOUTH_PITCH 0x818
+#define KPA_FIRE_MOUTH_YAW 0x4700
+#define KPA_FIRE_NUM_CHARACTERS 3
+#define KPA_FIRE_CAP_TYPE 0xb
+#define KPA_FIRE_CAP_CHARACTER_SHIFT 8
+#define KPA_FIRE_RAND_RANGE 10
+#define KPA_FIRE_RAND_FRAC_MASK 0xfff
+#define KPA_FIRE_FRAMES_PER_SCALE 10
 #define KPA_FIRE_MIN_GROW_FRAMES 5
-#define KPA_FIRE_SPRAY_GROWTH 0x255      /* mFireScale gained per frame while spraying, fx32 (about 0.146) */
-#define KPA_FIRE_SPRAY_DIVISOR 896       /* divides the horizontal spray speed after the sin/cos factors */
-#define KPA_FIRE_SPLIT_COUNT 3           /* fires a plain growing fire splits into; also the ring of three spawned after a landing */
-#define KPA_FIRE_SUB_SPLIT_A 1           /* sub-variants of the two flights a sub-variant-1 fire splits into */
+#define KPA_FIRE_SPRAY_GROWTH 0x255
+#define KPA_FIRE_SPRAY_DIVISOR 896
+#define KPA_FIRE_SPLIT_COUNT 3
+#define KPA_FIRE_SUB_SPLIT_A 1
 #define KPA_FIRE_SUB_SPLIT_B 2
-#define PARTICLE_FLAME_A2 0xa2           /* flame particle id that is spawned without a resize */
+#define PARTICLE_FLAME_A2 0xa2
 
-/* The variant tables. Behavior calls sUpdateByVariant[mVariant].pmf and
- * InitResources calls sInitByVariant[mVariant]. Both hold
- * pointer-to-member on dActor_c, which is what the sinit records store. */
 typedef void (dActor_c::*PMF)();
 struct Entry { PMF pmf; };
 
-/* Actor ids, symbols/actor_debug_names.tsv. */
 enum {
     ACTOR_PLAYER = 191,
     ACTOR_OBJ_MARIO_CAP = 269,
-    ACTOR_KOOPA = 279,        /* daKpa_c, the registry profile that classInit names KOOPA */
-    ACTOR_KOOPAFIRE = 280,    /* this class */
+    ACTOR_KOOPA = 279,
+    ACTOR_KOOPAFIRE = 280,
     ACTOR_COIN = 288
 };
 
-/* mVariant values the code compares against directly: 0 (InitResources) and 4
-   (Behavior) have names here; UpdateFallAndBurn also tests for 7 and still
-   spells it as a bare literal. The rest are told apart only by which handler
-   the tables pick (see the banner). */
 enum {
-    VARIANT_MOUTH = 0,        /* cylinder disabled, no shadow, rides Bowser's mouth (its handler starts no particle) */
-    VARIANT_GROW = 1,         /* UpdateGrowAndSplit */
-    VARIANT_FLIGHT = 2,       /* UpdateFlight */
-    VARIANT_SCATTER = 3,      /* UpdateScatter */
-    VARIANT_BOUNCING = 4,     /* the one whose Behavior keeps its gravity after touching ground */
-    VARIANT_SPRAY = 5,        /* UpdateSpray */
-    VARIANT_FALL = 6,         /* UpdateFallAndBurn */
-    VARIANT_TOSS_UP = 7       /* UpdateFallAndBurn too, after InitTossUp */
+    VARIANT_MOUTH = 0,
+    VARIANT_GROW = 1,
+    VARIANT_FLIGHT = 2,
+    VARIANT_SCATTER = 3,
+    VARIANT_BOUNCING = 4,
+    VARIANT_SPRAY = 5,
+    VARIANT_FALL = 6,
+    VARIANT_TOSS_UP = 7
 };
 
-/* The param1 word a spawner hands to a new fire: variant in bits 0..2,
-   sub-variant in bits 4..5 (what InitResources reads back out). */
 #define FIRE_PARAM(variant, sub) (((sub) << 4) | (variant))
 
 enum {
-    /* variants 1 and 5; the one id that also gets the extra +0x44 / +0x4c sizing */
     PARTICLE_SCALED_9A = 0x9a,
-    PARTICLE_VARIANT_4 = 0xa6 /* variant 4 */
+    PARTICLE_VARIANT_4 = 0xa6
 };
 
-/* Sound id variant 0 plays through its mSoundHandle; named by use site, not decoded. */
 enum { SOUND_ID_MOUTH = 0x180 };
 
 extern "C" {
-/* This file's own helpers, defined further down. */
 extern Entry sUpdateByVariant[];
 extern PMF sInitByVariant[];
 
-/* ov060 tables indexed by mSubVariant (sFlightParticleBySubVariant, sTerminalVelocityBySubVariant) and the mouth-pose
- * rows variant 0 reads (sMouthPoseRows); see the handlers below. */
 extern const int sTerminalVelocityBySubVariant[] = {-0x8000, -0x6000, -0x6000};
 extern const int sFlightParticleBySubVariant[] = {0xa2, 0xa4, 0xa4};
 extern const u16 sMouthPoseRows[] = {
@@ -181,12 +129,6 @@ extern "C" SpawnInfo<daKpaFire_c> g_profile_KOOPAFIRE = {daKpaFire_c_classInit,
                                                          0x01000000,
                                                          0x00800000};
 
-/* Sets up collision and state (no files of its own; daKpa_c owns the fight's).
- * The ground probe uses the real dBgCh_Gnd (clsnY is seed on entry, hit on
- * exit); the variant dispatch through sInitByVariant measured
- * byte-identical with the real dActor_c. The `|= 1` sets dCc_c::flags bit 0
- * inside mdCcAc_c when the variant is mouth. The doubled pos.y store is the
- * ROM's own shape. */
 int daKpaFire_c::InitResources()
 {
     Vector3 pos;
@@ -195,13 +137,11 @@ int daKpaFire_c::InitResources()
         return 0;
 
     this->mdCcAc_c.Init(this, FX32_CONST(40), FX32_CONST(80), DCC_CHAR_MOVEMENT | DCC_ENEMY,
-                        0); /* radius 40, height 80 units; flags 0x200002, vulnFlags 0 */
+                        0);
     this->mWithMeshClsn.Init(
         this, FX32_CONST(50), FX32_CONST(50), 0,
-        0); /* radius and height 50 units; the two Vector3_16 * args are null */
+        0);
 
-    /* fx32: gravity -4.0 units per frame per frame, fall speed floor -30.0
-       units per frame. The variant's init (below) may overwrite both. */
     this->mVertAccel = -FX32_CONST(4);
     this->mTerminalVelocity = -FX32_CONST(30);
     this->mVariant = this->param1 & KPA_FIRE_VARIANT_PARAM_MASK;
@@ -212,16 +152,13 @@ int daKpaFire_c::InitResources()
         this->mDropsShadow = 1;
     this->mLanded = 0;
     this->mSubVariant = (this->param1 >> KPA_FIRE_SUB_VARIANT_PARAM_SHIFT) & KPA_FIRE_SUB_VARIANT_PARAM_MASK;
-    /* flags bit 0 set = this cylinder is disabled (dCc_c::flags). */
     if (this->mVariant == VARIANT_MOUTH)
         this->mdCcAc_c.flags |= DCC_DISABLED;
-    this->mFireScale = FX32_CONST(2.0);      /* 2.0 */
+    this->mFireScale = FX32_CONST(2.0);
     this->mParticleHandle2 = 0;
     this->mParticleHandle = this->mParticleHandle2;
     this->mKpaUniqueID = 0;
 
-    /* constructed here (not at function top: the ROM constructs after the
-       collider setup), destroyed at the single exit below -- both synthesized */
     dBgCh_Gnd gnd;
     {
         int y;
@@ -229,7 +166,7 @@ int daKpaFire_c::InitResources()
         y = this->mPos.y;
         pos.y = y;
         pos.z = this->mPos.z;
-        pos.y = y + FX32_CONST(50);        /* search seed: 50 units above the fire */
+        pos.y = y + FX32_CONST(50);
     }
     gnd.SetObjAndPos(pos, 0);
     if (gnd.DetectClsn())
@@ -237,7 +174,6 @@ int daKpaFire_c::InitResources()
     else
         this->mGroundY = this->mPos.y;
 
-    /* the variant's init, from the ROM-filled table */
     (this->*sInitByVariant[this->mVariant])();
 
     this->mSoundHandle = 0;
@@ -245,12 +181,6 @@ int daKpaFire_c::InitResources()
     return 1;
 }
 
-/* Once per frame: bump mTickCount, run the variant's handler from the
- * sUpdateByVariant table, bump mFrameCount, then -- while gravity is still
- * on -- step the mesh collision and, for every variant but the bouncing one,
- * stop the fall (speed and accel zero) the first frame it is on the ground.
- * Then the daPly_c-burn check, the shadow update, and the cylinder's Clear /
- * Update. Always returns 1. */
 int daKpaFire_c::Behavior()
 {
     mTickCount += 1;
@@ -272,25 +202,16 @@ int daKpaFire_c::Behavior()
     return 1;
 }
 
-/* The flame is drawn by the particle system. This slot only reports success. */
 int daKpaFire_c::Render()
 {
     return 1;
 }
 
-/* No files of its own. daKpa_c loads and releases the fight's models. */
 int daKpaFire_c::CleanupResources()
 {
     return 1;
 }
 
-/* Per-frame drop shadow. Does nothing when mDropsShadow is 0. Otherwise it
- * builds a translation matrix in the shared scratch matrix gScratchMtx at
- * the fire's x, its mGroundY and its z (each >> 3), copies it into the
- * Matrix4x3 at 0x32c of the actor, and draws the dExtShadowModel_c at 0x304 with
- * radius mShadowRadiusMul * mFireScale, the second fx32 argument (dActor_c.h
- * calls it `depth`) 30 units (0x1e000), and the `opacity` argument 0xf (what
- * that value means is not decoded; every caller passes 0xf). */
 void daKpaFire_c::UpdateShadow() {
     if (mDropsShadow == 0)
         return;
@@ -299,29 +220,6 @@ void daKpaFire_c::UpdateShadow() {
     DropShadowRadHeight(mShadowModel, mShadowMat, mShadowRadiusMul * mFireScale, FX32_CONST(30), KPA_FIRE_SHADOW_ALPHA);
 }
 
-/* Variant 0 Behavior: ride Bowser's mouth.
- *
- * Looks up the daKpa_c by mKpaUniqueID; if it is gone, destroys this fire.
- * Otherwise it does nothing unless Bowser's mState is 0xf (d_a_kpa.cpp's
- * BOWSER_STATE_ANIM_CHAIN) and GetMouthFireRow returns a row number n --
- * from his animation 8 only once its frame is 0x31 or later (n = frame - 0x31),
- * from his animation 6 always (n = frame + 0xb) -- or -1 when neither is
- * playing. n wraps to 0 when it reaches the frame count of the
- * dExtFrameCtrl_c at Bowser +0x124.
- *
- * Row n of the u16 table sMouthPoseRows (five halfwords per row, t[0..4])
- * gives the mouth pose. In whole units, turned by Bowser's yaw (mAngle.y >> 4,
- * times two, indexes the sine table; s0 and s1 are the two entries there):
- * t[0] sideways, t[2] + 20 forward, and t[1] - 90 up. t[4] + 0x818 becomes
- * the fire's pitch word (0x92) and t[3] + yaw - 0x4700 its heading word
- * (0x94). The fire moves to Bowser's position plus that offset and plays
- * sound SOUND_ID_MOUTH on mSoundHandle (the handle is reset when the id
- * changes). On every second row (n even) it also spawns a variant 5 fire at
- * its own position, passing its own pitch/heading words as the spawn rotation.
- *
- * Bowser's position is copied into kpaPos after the sine entries are read.
- * Yaw is the unsigned half of mAngle.y. Frame count is the dExtFrameCtrl_c
- * inside mAnmModel. */
 void daKpaFire_c::UpdateRideMouth() {
     daKpa_c *koopa;
     int n;
@@ -371,7 +269,7 @@ void daKpaFire_c::UpdateRideMouth() {
     this->mPos.x = kpaPos.x + (fwd * s0 + side * s1);
     this->mPos.y = kpaPos.y + ((t[1] - KPA_FIRE_MOUTH_UP) << 12);
     this->mPos.z = kpaPos.z + (fwd * s1 - side * s0);
-    this->mPrevAngle.x = (short)(t[4] + KPA_FIRE_MOUTH_PITCH); /* t[4]: the row's pitch halfword */
+    this->mPrevAngle.x = (short)(t[4] + KPA_FIRE_MOUTH_PITCH);
     this->mPrevAngle.y = (short)(t[3] + yaw - KPA_FIRE_MOUTH_YAW);
 
     if (n & 1)
@@ -381,22 +279,11 @@ void daKpaFire_c::UpdateRideMouth() {
                     -1);
 }
 
-/* End of a variant 6/7 fire, called once its mFireScale has burnt down to 0 or
- * below: plays the one-shot particle kPtclFlameOutPuff at the fire's position
- * and destroys the fire. Then, with a 2 in 10 chance (random >> 16, % 10 < 2),
- * it leaves something behind:
- *   - if the nearest player's param1 is 3 (not decoded; daFPknBall_c and
- *     daJango_c make the same test), a daKpa_c exists and its mCapActorAlive
- *     is 0: it spawns a Mario-cap object (param = character << 8 | 0xb, the
- *     character drawn at random among those of the first three that are
- *     unlocked), sets the daKpa_c's mCapActorAlive to 1 if the spawn worked,
- *     and stops -- this branch returns whether or not the spawn worked;
- *   - otherwise it spawns a coin and zeroes the coin's three velocity words. */
 void daKpaFire_c::EndBurnOut() {
     Particle::System::NewSimple(kPtclFlameOutPuff, mPos.x, mPos.y, mPos.z);
     this->MarkForDestruction();
 
-    if ((((u32)RandomIntInternal(&gActorRng.value) >> 0x10) % 10) >= KPA_FIRE_CAP_DROP_CHANCE) { /* 2 in 10 drop a cap */
+    if ((((u32)RandomIntInternal(&gActorRng.value) >> 0x10) % 10) >= KPA_FIRE_CAP_DROP_CHANCE) {
         return;
     }
 
@@ -438,15 +325,10 @@ void daKpaFire_c::EndBurnOut() {
     }
 }
 
-/* 1 if more than n Behavior frames have passed (mFrameCount > n), else 0. */
 int daKpaFire_c::FrameCountExceeds(unsigned int n) {
     return mFrameCount > n;
 }
 
-/* Variant 6 init: random heading (16 random bits); vertical speed 30.0 units
- * with a 2 in 10 chance, else 10.0; horizontal speed 5.0 (0x5000); gravity
- * -1.0 (-0x1000) per frame per frame; mFireScale 1.0 plus a random 0..0xfff
- * (so from 1.0 to just under 2.0); shadow multiplier 0x10. */
 void daKpaFire_c::InitFall() {
     unsigned int r;
     this->mPrevAngle.y = (short)((unsigned int)RandomIntInternal(&gActorRng.value) >> 0x10);
@@ -462,9 +344,6 @@ void daKpaFire_c::InitFall() {
     this->mShadowRadiusMul = KPA_FIRE_SHADOW_RADIUS_MUL;
 }
 
-/* Variant 7 init: random heading, vertical speed 10.0 units (0xa000), no
- * horizontal speed, mFireScale 6.0 (0x6000), shadow multiplier 0x10. Gravity
- * is left at the InitResources default. */
 void daKpaFire_c::InitTossUp() {
     unsigned int r = RandomIntInternal(&gActorRng.value);
     this->mPrevAngle.y = r >> 0x10;
@@ -474,34 +353,12 @@ void daKpaFire_c::InitTossUp() {
     this->mShadowRadiusMul = KPA_FIRE_SHADOW_RADIUS_MUL;
 }
 
-/* Sideways wobble, called by the variant 2 handler and the variant 6/7
- * handler. Forms a phase angle ((mTickCount + mPhaseOffset) & KPA_FIRE_WOBBLE_PERIOD_MASK) << 10 --
- * 64 steps of a full turn (0x10000) -- and nudges x by sin(heading) *
- * sin(phase) and z by cos(heading) * cos(phase), each `<< 2` then `/ 0x1000`
- * (the heading is mPrevAngle.y). */
 void daKpaFire_c::ApplySideWobble() {
     s16 phase = ((mTickCount + mPhaseOffset) & KPA_FIRE_WOBBLE_PERIOD_MASK) << 10;
     mPos.x += ((FX_SinIdx((u16)mPrevAngle.y >> 4) * FX_SinIdx((u16)phase >> 4)) << 2) / 0x1000;
     mPos.z += ((FX_CosIdx((u16)mPrevAngle.y >> 4) * FX_CosIdx((u16)phase >> 4)) << 2) / 0x1000;
 }
 
-/* Variant 6 and 7 Behavior: a flame that falls, lands, burns down and bursts.
- *
- * Every frame it moves (UpdatePos), clamps its vertical speed to at least
- * -4.0 (-0x4000), and destroys itself once its y is below 0.
- *
- * While mLanded is 0 (airborne): keeps the kPtclFlameSmall particle at the
- * fire's position, 55 units up (0x37000); sets cylinder flags bit 0 (cylinder
- * disabled); runs the wobble. On the first frame the mesh collision reports the
- * ground it sets mLanded, picks mFireScale (6.0 for variant 7, else 6.0 plus
- * a random even number from 0 to 0x1ffe, so up to just under 8.0), zeroes the
- * horizontal speed, vertical speed and gravity, and forgets both particle
- * handles.
- *
- * Once mLanded is set: shows kPtclFlame scaled by mFireScale (y
- * offset 12 * scale), clears flags bit 0 (cylinder enabled), and once
- * mFrameCount exceeds mFireScale * 10 / 0x1000 + 5 it shrinks mFireScale by
- * 0x266 (about 0.15) per frame; at 0 or below it ends in EndBurnOut. */
 void daKpaFire_c::UpdateFallAndBurn() {
     this->UpdatePos(0);
     if (this->mSpeed.y < -FX32_CONST(4))
@@ -540,30 +397,12 @@ void daKpaFire_c::UpdateFallAndBurn() {
         this->MarkForDestruction();
 }
 
-/* Variant 5 init: horizontal speed is stored as the raw integer 30 (not
- * 30.0 units; variant 5's handler multiplies it straight into the sine
- * table values), mFireScale 2.0 (8192 = 0x2000), shadow multiplier 16. */
 void daKpaFire_c::InitSpray() {
     this->mHorzSpeed = KPA_FIRE_TOSS_HORZ_SPEED;
     this->mFireScale = FX32_CONST(2.0);
     this->mShadowRadiusMul = KPA_FIRE_SHADOW_RADIUS_MUL;
 }
 
-/* Variant 5 Behavior: a spray flame that is thrown along a pitch and heading
- * (the words spawners leave in 0x92 and 0x94, which dActor_c names
- * mPrevAngle.x/.y). It never calls UpdatePos; it moves itself by the three
- * velocity words it writes (the mesh collision step in Behavior is separate).
- *
- * Each frame: mFireScale grows by 0x255 (about 0.146) while below 5.0 (0x5000),
- * and the pitch word (mPrevAngle.x, signed) loses 0x200 while above 0x800.
- * The three velocity words come from the speed (mHorzSpeed), the pitch and the
- * heading: mSpeed.y is -speed * sin(pitch), and mSpeed.x and mSpeed.z are
- * speed * sin(pitch) times cos and -sin of the heading, divided by 896 (0x380,
- * not decoded). Position moves by those velocities. Shows
- * PARTICLE_SCALED_9A scaled by mFireScale (y offset 12 * scale). When the mesh
- * collision reports ground it spawns a variant 6 fire with a 16 in 17 chance
- * (random >> 16, % 17 != 0) and destroys this one; after 60 frames
- * (mFrameCount >= 0x3c) it destroys itself as well. */
 void daKpaFire_c::UpdateSpray() {
     if (mFireScale < FX32_CONST(5.0))
         mFireScale += KPA_FIRE_SPRAY_GROWTH;
@@ -592,12 +431,6 @@ void daKpaFire_c::UpdateSpray() {
     MarkForDestruction();
 }
 
-/* Variant 2 init: random heading (16 random bits) and phase; horizontal speed
- * random (r % 10 in 0.5-unit steps, up to 4.5, when mSubVariant is non-zero;
- * in 3.5-unit steps (0x3800), up to 31.5, when it is 0); vertical speed random 0..9
- * whole units; gravity -1.0 (-0x1000); terminal velocity from
- * sTerminalVelocityBySubVariant[mSubVariant] (-8.0, -6.0, -6.0 for sub-variants 0..2);
- * mFireScale 2.0 (0x2000); shadow multiplier 0x10. */
 void daKpaFire_c::InitFlight() {
     unsigned int r;
     this->mPrevAngle.y = (short)(((unsigned int)RandomIntInternal(&gActorRng.value)) >> 0x10);
@@ -619,13 +452,6 @@ void daKpaFire_c::InitFlight() {
     this->mShadowRadiusMul = KPA_FIRE_SHADOW_RADIUS_MUL;
 }
 
-/* Variant 2 Behavior: a flame in flight. Shows the particle id that
- * sFlightParticleBySubVariant[mSubVariant] picks (0xa2, 0xa4, 0xa4 for sub-variants 0..2)
- * 70 units up (0x46000), unscaled; wobbles; destroys itself once mFrameCount
- * exceeds 450 (0x1c2); moves (UpdatePos). When the mesh collision reports
- * ground it spawns a variant 7 fire (mSubVariant 0) or a variant 3 fire
- * (otherwise) at its position and destroys itself; while still airborne it
- * destroys itself once its y is below 0. */
 void daKpaFire_c::UpdateFlight() {
     KeepParticlePair(sFlightParticleBySubVariant[this->mSubVariant], 0, FX32_CONST(70));
     ApplySideWobble();
@@ -645,9 +471,6 @@ void daKpaFire_c::UpdateFlight() {
     }
 }
 
-/* Variant 1 init: vertical speed 7.0 units (0x7000), horizontal speed 17.5
- * (0x11800), gravity +1.0 (0x1000, upward -- unlike the InitResources
- * default), mFireScale 2.0, random phase, shadow multiplier 0x10. */
 void daKpaFire_c::InitGrow() {
     this->mSpeed.y = FX32_CONST(7);
     this->mHorzSpeed = FX32_CONST(17.5);
@@ -657,15 +480,6 @@ void daKpaFire_c::InitGrow() {
     this->mShadowRadiusMul = KPA_FIRE_SHADOW_RADIUS_MUL;
 }
 
-/* Variant 1 Behavior: grows, then splits and vanishes. mFireScale grows by
- * 0x200 per frame while below 5.0 (0x5000); it moves (UpdatePos) and shows
- * PARTICLE_SCALED_9A at a 120 unit (0x78000) y offset. Once mFrameCount is
- * above 20 (0x14): with mSubVariant 0 it spawns three variant 2 fires
- * (param 2), each with mFireScale set to 5.0; otherwise two, with sub-variants 1
- * and 2 (params 0x12 and 0x22), each with mFireScale 8.0 (0x8000). The
- * children get this fire's pitch/heading words as their spawn rotation and
- * their mFireScale is set after the spawn returns. Then it destroys itself.
- * Before frame 21 it only grows and moves. */
 void daKpaFire_c::UpdateGrowAndSplit() {
     int i;
     daKpaFire_c* child;
@@ -693,8 +507,6 @@ void daKpaFire_c::UpdateGrowAndSplit() {
     this->MarkForDestruction();
 }
 
-/* Variant 4 init. Vertical speed 30.0, horizontal speed 15.0, random
- * phase, SetLimMovFlag on the mesh collision, shadow multiplier 0x10. */
 void daKpaFire_c::InitBounce() {
     this->mSpeed.y = FX32_CONST(30);
     this->mHorzSpeed = FX32_CONST(15);
@@ -703,16 +515,6 @@ void daKpaFire_c::InitBounce() {
     this->mShadowRadiusMul = KPA_FIRE_SHADOW_RADIUS_MUL;
 }
 
-/* Variant 4 Behavior: a bouncing flame that is called off near Bowser.
- *
- * On its first frame it finds the daKpa_c by actor id and remembers its
- * uniqueID in mKpaUniqueID; later frames look it up by that id. Whenever the
- * mesh collision reports it has just hit the ground its vertical speed is
- * set to 30.0 units (0x1e000) -- the bounce. Moves (UpdatePos), shows
- * PARTICLE_VARIANT_4 at a 50 unit (0x32000) y offset, destroys itself once
- * mFrameCount exceeds 150 (0x96). It also destroys itself when Bowser is
- * still there, his hold state is idle, and he is within 150 units.
- */
 void daKpaFire_c::UpdateBounce() {
     daKpa_c* koopa;
     if (this->mFrameCount == 0) {
@@ -737,14 +539,6 @@ void daKpaFire_c::UpdateBounce() {
     this->MarkForDestruction();
 }
 
-/* Variant 3 Behavior: acts on its first frame only (mFrameCount 0; after that
- * it does nothing, and it also does nothing if there is no player). Aims at
- * the nearest player (heading = Vec3_HorzAngle to the player), sets mFireScale
- * to 5.0 (0x5000), spawns three variant 4 fires at its position, each with
- * heading = that heading + 0, 0x5555, 0xaaaa (a third of a turn apart, 0x10000
- * being a full turn) and mFireScale copied from this one, then destroys itself.
- * The children are spawned with no rotation and have their pitch/heading words
- * written afterwards. */
 void daKpaFire_c::UpdateScatter() {
     dActor_c* player;
     if (this->mFrameCount != 0)
@@ -771,8 +565,6 @@ void daKpaFire_c::UpdateScatter() {
     this->MarkForDestruction();
 }
 
-/* Init shared by variants 0 and 3: cylinder flags bit 0 set (cylinder
- * disabled), mFireScale 2.0 (0x2000), shadow multiplier 0x10. */
 void daKpaFire_c::InitNoCylinder() {
     this->mdCcAc_c.flags |= DCC_DISABLED;
     this->mFireScale = FX32_CONST(2.0);
@@ -783,19 +575,13 @@ static inline int IsPlayerActor(dActor_c *actor) {
     return actor->actorID == ACTOR_PLAYER;
 }
 
-/* Burn the player the fire's cylinder touched. Reads mdCcAc_c.otherOwner (the
- * dCc_c field Clear zeroes; here it is used as an actor uniqueID, 0 for none)
- * and looks that actor up; if it is the daPly_c (actor id 0xbf = ACTOR_PLAYER)
- * and neither daPly_c::mIsMetal nor daPly_c::mIsVanish is set it calls
- * daPly_c::Burn. */
 void daKpaFire_c::BurnPlayer() {
     unsigned int id = mdCcAc_c.otherOwner;
     if (id == 0)
         return;
     daPly_c *player = (daPly_c *)dActor_c::FindWithID(id);
     if (player == 0) return;
-    /* Measured: folding this temp into `if (player->actorID != ACTOR_PLAYER)`
-       makes the function 12 bytes shorter than the ROM size, 0x88. */
+
     if (!IsPlayerActor(player))
         return;
     if (player->mIsMetal != 0) return;
@@ -803,18 +589,6 @@ void daKpaFire_c::BurnPlayer() {
     player->Burn();
 }
 
-/* Particle helper. Keeps two particles alive at the fire's position, y raised
- * by yOffset (fx32): `kind` in mParticleHandle and `kind + 1` in
- * mParticleHandle2 (each handle is passed back in, so a live particle is
- * presumably refreshed rather than duplicated). Kinds 0xa2 and 0xa4 start the
- * first one through the NewCleanParticle form of Particle::System::New; the rest use
- * the plain New.
- *
- * With resize non-zero each live particle is resized. callbackScale becomes
- * mFireScale as a halfword (0x7fff once mFireScale reaches 0x8000). Kind
- * 0x9a also writes emitRadius and callbackVelocity from
- * mFireScale * 0x2800 and mFireScale * 0xa66.
- */
 void daKpaFire_c::KeepParticlePair(u32 kind, int resize, int yOffset) {
     Particle::System *sys;
 
@@ -861,37 +635,30 @@ void daKpaFire_c::KeepParticlePair(u32 kind, int resize, int yOffset) {
     sys->callbackVelocity = (short)FX_MUL((this->mFireScale), FX32_CONST(0.65));
 }
 
-extern PMF sInitBouncePmf; /* InitBounce (variant 4 init) */
-extern PMF sInitFlightPmf; /* InitFlight (variant 2 init) */
-extern PMF sUpdateFallAndBurnPmf; /* UpdateFallAndBurn (variant 6 Behavior) */
-extern PMF sInitNoCylinderPmf; /* InitNoCylinder (variant 3 init) */
-extern PMF sInitGrowPmf; /* InitGrow (variant 1 init) */
-extern PMF sInitNoCylinderPmf2; /* InitNoCylinder (variant 0 init) */
-extern PMF sUpdateBouncePmf; /* UpdateBounce (variant 4 Behavior) */
-extern PMF sUpdateFlightPmf; /* UpdateFlight (variant 2 Behavior) */
-extern PMF sUpdateSprayPmf; /* UpdateSpray (variant 5 Behavior) */
-extern PMF sUpdateScatterPmf; /* UpdateScatter (variant 3 Behavior) */
-extern PMF sUpdateFallAndBurnPmf2; /* UpdateFallAndBurn (variant 7 Behavior) */
-extern PMF sUpdateGrowAndSplitPmf; /* UpdateGrowAndSplit (variant 1 Behavior) */
-extern PMF sUpdateRideMouthPmf; /* UpdateRideMouth (variant 0 Behavior) */
-extern PMF sInitTossUpPmf; /* InitTossUp (variant 7 init) */
-extern PMF sInitFallPmf; /* InitFall (variant 6 init) */
-extern PMF sInitSprayPmf; /* InitSpray (variant 5 init) */
+extern PMF sInitBouncePmf;
+extern PMF sInitFlightPmf;
+extern PMF sUpdateFallAndBurnPmf;
+extern PMF sInitNoCylinderPmf;
+extern PMF sInitGrowPmf;
+extern PMF sInitNoCylinderPmf2;
+extern PMF sUpdateBouncePmf;
+extern PMF sUpdateFlightPmf;
+extern PMF sUpdateSprayPmf;
+extern PMF sUpdateScatterPmf;
+extern PMF sUpdateFallAndBurnPmf2;
+extern PMF sUpdateGrowAndSplitPmf;
+extern PMF sUpdateRideMouthPmf;
+extern PMF sInitTossUpPmf;
+extern PMF sInitFallPmf;
+extern PMF sInitSprayPmf;
 
-/* One definition emits D1, then D0, then a D2 the cartridge does not keep.
- * The PMF declarations above stay between the last member function and the
- * pragma: with a function body directly before it, the pragma takes effect
- * early and mwccarm emits every deferred function ahead of the destructor,
- * so D1/D0 no longer come first in .text as they do in the ROM. */
 #pragma defer_codegen off
 daKpaFire_c::~daKpaFire_c() {}
 #pragma defer_codegen on
 
-/* Behavior handler table (mVariant 0..7); one Entry{PMF} per slot. */
 extern "C" Entry sUpdateByVariant[8] = {
     {sUpdateRideMouthPmf}, {sUpdateGrowAndSplitPmf}, {sUpdateFlightPmf}, {sUpdateScatterPmf},
     {sUpdateBouncePmf}, {sUpdateSprayPmf}, {sUpdateFallAndBurnPmf}, {sUpdateFallAndBurnPmf2}};
-/* InitResources handler table (mVariant 0..7); one PMF per slot. */
 extern "C" PMF sInitByVariant[8] = {
     sInitNoCylinderPmf2, sInitGrowPmf, sInitFlightPmf, sInitNoCylinderPmf,
     sInitBouncePmf, sInitSprayPmf, sInitFallPmf, sInitTossUpPmf};

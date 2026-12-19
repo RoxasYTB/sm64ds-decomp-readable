@@ -1,24 +1,6 @@
 #ifndef PROFILE_ID_H
 #define PROFILE_ID_H
 
-/* The ids fBase_c::fBase_make takes: an index into ACTOR_SPAWN_TABLE, the
- * table of the 391 scene and actor profiles (g_profile_*). Ids 0 to 8 are
- * the scenes dScene_c::StartSceneFade switches to; the rest are actors. The
- * names follow the profile symbols, read from the table in the ROM.
- *
- * Ten ids are left out: the table points two ids at one address that two
- * overlays share, and which profile goes with which id is not established:
- *   36: g_profile_C1_TRAP or g_profile_CT_MECHA12L
- *   89: g_profile_MC_METALNET or g_profile_WL_POLELIFT
- *   93: g_profile_BAKUBAKU or g_profile_SL_ICEBLOCK_SHOT
- *   104: g_profile_KM3_KAITENDAI or g_profile_TT_FUTA
- *   121: g_profile_C1_TRAP or g_profile_CT_MECHA12L
- *   134: g_profile_EMM_LOG or g_profile_KM1_DORIFU
- *   156: g_profile_KM3_KAITENDAI or g_profile_TT_FUTA
- *   174: g_profile_EMM_LOG or g_profile_KM1_DORIFU
- *   228: g_profile_BAKUBAKU or g_profile_SL_ICEBLOCK_SHOT
- *   339: g_profile_MC_METALNET or g_profile_WL_POLELIFT
- */
 enum ProfileId {
     PROFILE_BOOT = 0,
     PROFILE_DSMT = 1,

@@ -1,19 +1,6 @@
 #ifndef NITRO_FS_ARCHIVE_H
 #define NITRO_FS_ARCHIVE_H
 
-/* The archive half of the Nitro SDK's nitro/fs/archive.h: the FSResult codes
- * an archive's procedure and callbacks return, the FSCommandType a procedure
- * is handed, the FS_ARCHIVE_FLAG_* bits of FSArchive.flag, the
- * FS_ARCHIVE_PROC_* bits of FSArchive.proc_flag, and the fs_archive.c API
- * (src/engine/fs/FS_Archive.cpp) under the SDK's names with C linkage. The
- * types are this SDK's layouts in private/fs_views.h.
- *
- * The SDK's BOOL returns are spelled int: no shared header here defines BOOL.
- * Its FSResult and FSCommandType parameters are spelled int as well, the way
- * FS_Archive.cpp defines them and FS_ARCHIVE_PROC_FUNC (private/fs_views.h)
- * types a procedure. Parameters unnamed: a named parameter here renumbers
- * every includer's @NNN. */
-
 #include "types.h"
 #include "private/fs_views.h"
 
@@ -24,29 +11,29 @@ extern "C" {
 #define FS_ARCHIVE_NAME_LEN_MAX 3
 
 typedef enum FSResult {
-    FS_RESULT_SUCCESS,      /* 0 */
-    FS_RESULT_FAILURE,      /* 1 */
-    FS_RESULT_BUSY,         /* 2 */
-    FS_RESULT_CANCELED,     /* 3 */
-    FS_RESULT_UNSUPPORTED,  /* 4 */
-    FS_RESULT_ERROR,        /* 5 */
-    FS_RESULT_PROC_ASYNC,   /* 6 -- the procedure finishes it later (FS_NotifyArchiveAsyncEnd) */
-    FS_RESULT_PROC_DEFAULT, /* 7 -- the procedure leaves it to the default command */
-    FS_RESULT_PROC_UNKNOWN  /* 8 -- the procedure does not know the command */
+    FS_RESULT_SUCCESS,
+    FS_RESULT_FAILURE,
+    FS_RESULT_BUSY,
+    FS_RESULT_CANCELED,
+    FS_RESULT_UNSUPPORTED,
+    FS_RESULT_ERROR,
+    FS_RESULT_PROC_ASYNC,
+    FS_RESULT_PROC_DEFAULT,
+    FS_RESULT_PROC_UNKNOWN
 } FSResult;
 
 typedef enum FSCommandType {
-    FS_COMMAND_READFILE,       /* 0 */
-    FS_COMMAND_WRITEFILE,      /* 1 */
-    FS_COMMAND_SEEKDIR,        /* 2 */
-    FS_COMMAND_READDIR,        /* 3 */
-    FS_COMMAND_FINDPATH,       /* 4 */
-    FS_COMMAND_GETPATH,        /* 5 */
-    FS_COMMAND_OPENFILEFAST,   /* 6 */
-    FS_COMMAND_OPENFILEDIRECT, /* 7 */
-    FS_COMMAND_CLOSEFILE,      /* 8 */
-    FS_COMMAND_ACTIVATE,       /* 9 */
-    FS_COMMAND_IDLE            /* 10 */
+    FS_COMMAND_READFILE,
+    FS_COMMAND_WRITEFILE,
+    FS_COMMAND_SEEKDIR,
+    FS_COMMAND_READDIR,
+    FS_COMMAND_FINDPATH,
+    FS_COMMAND_GETPATH,
+    FS_COMMAND_OPENFILEFAST,
+    FS_COMMAND_OPENFILEDIRECT,
+    FS_COMMAND_CLOSEFILE,
+    FS_COMMAND_ACTIVATE,
+    FS_COMMAND_IDLE
 } FSCommandType;
 
 #define FS_ARCHIVE_FLAG_REGISTER 0x00000001
@@ -60,7 +47,6 @@ typedef enum FSCommandType {
 #define FS_ARCHIVE_FLAG_IS_ASYNC 0x00000100
 #define FS_ARCHIVE_FLAG_IS_SYNC 0x00000200
 
-/* Which commands FS_SetArchiveProc hands the procedure. */
 #define FS_ARCHIVE_PROC_READFILE (1 << FS_COMMAND_READFILE)
 #define FS_ARCHIVE_PROC_WRITEFILE (1 << FS_COMMAND_WRITEFILE)
 #define FS_ARCHIVE_PROC_SEEKDIR (1 << FS_COMMAND_SEEKDIR)
@@ -73,7 +59,6 @@ typedef enum FSCommandType {
 #define FS_ARCHIVE_PROC_ACTIVATE (1 << FS_COMMAND_ACTIVATE)
 #define FS_ARCHIVE_PROC_IDLE (1 << FS_COMMAND_IDLE)
 #define FS_ARCHIVE_PROC_ALL (~0)
-/* The commands a caller waits for: SEEKDIR through CLOSEFILE (0x1fc). */
 #define FS_ARCHIVE_PROC_SYNC                                                                     \
     (FS_ARCHIVE_PROC_SEEKDIR | FS_ARCHIVE_PROC_READDIR | FS_ARCHIVE_PROC_FINDPATH |              \
      FS_ARCHIVE_PROC_GETPATH | FS_ARCHIVE_PROC_OPENFILEFAST | FS_ARCHIVE_PROC_OPENFILEDIRECT |   \
@@ -97,4 +82,4 @@ void FS_SetArchiveProc(FSArchive *, FS_ARCHIVE_PROC_FUNC, u32);
 }
 #endif
 
-#endif /* NITRO_FS_ARCHIVE_H */
+#endif

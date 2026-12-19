@@ -1,56 +1,23 @@
-//cpp
-/* Hide and Boo Seek. The player watches the Boo cross the room, the lights
- * go out, and they rub the Touch Screen to uncover every hiding Boo. The
- * first 15 rounds give three seconds; after that the clock is two. This
- * file is all 82 functions of dScMgTeresa_c's ov006 unit: the big Boo's flight, the countdown and the
- * reveal sprites, the 16 hiding Boos (spawn, flight, wall bounce, fade and
- * the touch test against the rubbed-out BG0 tiles), the scene states, and
- * the class's own overrides, and last the factory dScMgTeresa_c_classInit.
- * Below it is dScMgSound_c.
- *
- * Nothing in the ROM names the helpers, so the members keep their
- * func_ov006_ names. InitResources, Behavior, Render and StartRound were
- * named from their vtable slots (see dScMgBase_c.h).
- *
- * Functions run in ROM order, lowest address first, because of
- * `#pragma defer_codegen off` below. Do not reorder, and do not drop that
- * pragma. It makes the out-of-line destructor come out D1, D0 as in the
- * ROM (the unused D2 trails it and is deadstripped), and it is what lets
- * the two push and pop brackets bind. Each bracket was measured: without
- * it, its function stops matching. The destructor is out of line, so it is
- * the key function and this file emits the vtable and RTTI for the whole
- * base chain.
- */
-
-// leftovers:
-// - Reveal_Start clears mReveal[0].unusedFlag (byte 0x1b): nothing in
-//   this TU reads it, so it has no name.
-// - Boo_StateFadeAway and CountRubbedTiles flip a Boo's heading as
-//   `mHeading = mHeading + 0x8000`; `+=` is a word longer in FadeAway
-//   (measured 2026-11-07).
-// - PaintSquare keeps opt_loop_invariants off and a hand-rotated loop; its
-//   comment has the measurements.
-
 #define TERESA_RAND_MASK 0x7fff
-#define TERESA_KIND_SLOW 8 /* Boo::mKind of the slow Boos: they start 0.125 slower, every other kind faster by (kind - 1) / 8 */
-#define TERESA_BIGBOO_FRAME_CLEARED  3 /* Big Boo frames of the result: cheering after a cleared round, */
-#define TERESA_BIGBOO_FRAME_FAILED   4 /* ... and the one it ends on otherwise */
+#define TERESA_KIND_SLOW 8
+#define TERESA_BIGBOO_FRAME_CLEARED  3
+#define TERESA_BIGBOO_FRAME_FAILED   4
 #define TERESA_BIGBOO_FRAME_FAILED_END 6
 #define TERESA_BIGBOO_FRAME_HOVER_END 8
-#define TERESA_BIGBOO_MIRROR_FRAMES  4 /* frames to add in the flipped sprite set (Big Boo heading right) */
-#define TERESA_BIGBOO_FLY_FRAMES     4 /* frames of the flying loop */
-#define TERESA_BIGBOO_TICKS          4 /* frames per animation frame */
+#define TERESA_BIGBOO_MIRROR_FRAMES  4
+#define TERESA_BIGBOO_FLY_FRAMES     4
+#define TERESA_BIGBOO_TICKS          4
 #define TERESA_BIGBOO_FAIL_TICKS     8
-#define TERESA_BIGBOO_FLOOR_Y        0xc0 /* px: the result Big Boo settles at this y */
-#define TERESA_BIGBOO_OFF_RIGHT_X    0x120 /* px: gone off the right edge */
+#define TERESA_BIGBOO_FLOOR_Y        0xc0
+#define TERESA_BIGBOO_OFF_RIGHT_X    0x120
 #define TERESA_BIGBOO_OFF_LEFT_X     (-0x20)
-#define TERESA_BIGBOO_SLOW_RIGHT_X   0xc0 /* it slows down past these x, px */
+#define TERESA_BIGBOO_SLOW_RIGHT_X   0xc0
 #define TERESA_BIGBOO_SLOW_LEFT_X    0x40
 #define TERESA_BIGBOO_MAX_SPEED      FX32_CONST(3)
 #define TERESA_BIGBOO_OFFSCREEN_WAIT 8
 #define TERESA_BIGBOO_HOVER_WAIT     0x30
-#define TERESA_BIGBOO_HOVER_FRAMES   2 /* hover animation frames, counted from frame 8 */
-#define TERESA_BG3_HIDE_Y            0x100 /* BG3 scrolled this far down is off the screen */
+#define TERESA_BIGBOO_HOVER_FRAMES   2
+#define TERESA_BG3_HIDE_Y            0x100
 #define TERESA_REVEAL_SPEED          FX32_CONST(0.5)
 #define TERESA_REVEAL_TICKS          8
 #define TERESA_REVEAL_FRAMES         8
@@ -62,24 +29,24 @@
 #define TERESA_REVEAL_SIDE_SPEED     FX32_CONST(0.375)
 #define TERESA_REVEAL_START_SPEED    FX32_CONST(0.6875)
 #define TERESA_REVEAL_WAIT           64
-#define TERESA_BOO_MIN_XY            8 /* px: a Boo's centre stays within these limits of the edges */
+#define TERESA_BOO_MIN_XY            8
 #define TERESA_BOO_MAX_Y             0xb8
 #define TERESA_BOO_MAX_X             0xb8
 #define TERESA_FOUND_NUM_SPEED       FX32_CONST(0.25)
 #define TERESA_FOUND_STATE_FADE      2
 #define TERESA_FOUND_RISE_FRAMES     16
 #define TERESA_FOUND_HOLD_FRAMES     24
-#define TERESA_FOUND_STAGGER         60 /* frames between two found numbers */
+#define TERESA_FOUND_STAGGER         60
 #define TERESA_FOUND_FIRST_DELAY     16
 #define TERESA_FOUND_GRAVITY         FX32_CONST(0.03125)
 #define TERESA_PUFF_TICKS            4
 #define TERESA_PUFF_FRAMES           5
 #define TERESA_TIMER_SCALE           FX32_CONST(0.5)
-#define TERESA_LEVEL_TIME_STEP       0xf /* from this level on the time limit drops */
+#define TERESA_LEVEL_TIME_STEP       0xf
 #define TERESA_BOO_ANIM_FRAMES       7
 #define TERESA_BOO_STATE_BIAS        0xfd
-#define TERESA_NUM_TOUCH_POINTS      5 /* sTeresaBooTouchOffsets: points of a Boo that are tested against the rubbed area */
-#define TERESA_MIN_COVERED           2 /* ... and how many of them must pass */
+#define TERESA_NUM_TOUCH_POINTS      5
+#define TERESA_MIN_COVERED           2
 #define TERESA_MIN_FOUND             2
 #define TERESA_BOO_SETTLE_FRAMES     64
 #define TERESA_BOO_FLY_FRAME_END     6
@@ -123,39 +90,35 @@
 #include "mg_banner_ids.h"
 #include "mg_limits.h"
 
-/* Files loaded by id: the ov000 file table and the archives name them. */
 #define TERESA_MAX_LEVEL          9998
 #define TERESA_FRAMES_PER_SECOND  60
 #define TERESA_RESULT_DELAY       96
 #define TERESA_BANNER_FRAMES      32
 #define TERESA_BG3_FLASH_STEPS    8
-#define TERESA_FADE_MAX           0x10 /* mFade runs 0..0x10, the full range of a blend coefficient */
+#define TERESA_FADE_MAX           0x10
 #define TERESA_BG3_BLEND_PLANE2   0xc
 #define TERESA_BG3_BLEND_EV1      0xc
 
-/* Boo placement and patterns. */
-#define TERESA_NO_BOO             0xff /* mFirstFoundBoo with nothing found yet */
-#define TERESA_NO_PATTERN         0xff /* mBooPattern before one is picked */
+#define TERESA_NO_BOO             0xff
+#define TERESA_NO_PATTERN         0xff
 #define TERESA_NUM_PATTERNS       0xf
-#define TERESA_NUM_FIXED_PATTERNS 10   /* patterns 0..9 are fixed; the rest are random */
+#define TERESA_NUM_FIXED_PATTERNS 10
 #define TERESA_NUM_RANDOM_PATTERNS 4
-#define TERESA_FIELD_COLS         0xf  /* Boos start on a grid of 16 px cells */
+#define TERESA_FIELD_COLS         0xf
 #define TERESA_FIELD_ROWS         0xb
 #define TERESA_FIELD_X0           0x10
 #define TERESA_FIELD_Y0           0x10
-#define TERESA_HEADING_STEPS      32   /* a heading is picked in 32 steps of 0x800 */
+#define TERESA_HEADING_STEPS      32
 #define TERESA_PHASE_STEPS        16
 #define TERESA_LAG_STEPS          8
 #define TERESA_LAG_BASE           0x60
 
-/* The scratch layer is drawn on the sub screen BG0: 4bpp, 8x8 tiles. */
 #define TERESA_TILE_SIZE          8
 #define TERESA_TILE_MASK          7
 #define TERESA_NIBBLE_MASK        0xf
 #define TERESA_SCREEN_W           0x100
 #define TERESA_SCREEN_H           0xc0
 
-/* Screen layout, px. */
 #define TERESA_BANNER_X           0x80
 #define TERESA_LEVEL_BANNER_Y     0xa8
 #define TERESA_START_BANNER_Y     0x40
@@ -167,13 +130,12 @@
 #define TERESA_CAPTION_X          128
 #define TERESA_CAPTION_Y          72
 
-/* Resource loading. */
 #define TERESA_SUB_FILL           0x1111
 #define TERESA_BG2_BYTES          0x6000
 #define TERESA_BG_FILL_A          0x5300
 #define TERESA_BG_PLTT_OFFSET     0x60
 #define TERESA_BG_PLTT_BYTES      0x1a0
-#define TERESA_SCREEN_BYTES       0x800 /* one 32x32 BG screen */
+#define TERESA_SCREEN_BYTES       0x800
 #define TERESA_OBJ_PLTT_BYTES     0x100
 #define TERESA_TOP_SCREEN_Y_OFFSET 0x20
 
@@ -188,8 +150,6 @@
 #define ASSET_D_2D_MG_TERESA_NCL_BIN         0x0102
 #define ASSET_D_2D_MG_TERESA_TEN_NCG_BIN     0x0103
 
-
-/* Indices into sTeresaBigBooStateTable, named after the state each row runs. */
 #define BIG_BOO_DROP_IN   0
 #define BIG_BOO_HOVER     1
 #define BIG_BOO_FLY_LEFT  2
@@ -200,16 +160,12 @@
 #define BIG_BOO_GONE      7
 #define BIG_BOO_RESULT    8
 
-
-/* Indices into sTeresaRevealStateTable, named after the state each row runs. */
 #define REVEAL_START        0
 #define REVEAL_SLIDE_IN     1
 #define REVEAL_ANIMATE      2
 #define REVEAL_DIP_AND_RISE 3
 #define REVEAL_FINISH       4
 
-
-/* Indices into sTeresaBooStateTable, named after the state each row runs. */
 #define BOO_APPEAR       0
 #define BOO_FLY          1
 #define BOO_FADE_OUT     2
@@ -219,18 +175,13 @@
 #define BOO_FADE_IN      6
 #define BOO_FADE_AWAY    7
 
-
-/* Indices into sTeresaSceneStateTable, named after the state each row runs. */
 #define SCENE_INIT      0
 #define SCENE_REVEAL    1
 #define SCENE_PLAY      2
 #define SCENE_ROUND_END 3
 #define SCENE_RESULT    4
 
-
-/* Everything this file calls or reads that decl_common.h does not declare. */
 extern "C" {
-
 extern void RenderOamMainScreen(void *, int, int, int, int);
 extern void *LoadFile(int handle);
 extern void DecompressLZ16(const void *src, void *dst);
@@ -845,30 +796,24 @@ void *sTeresaBooFrameSprites[] = {
     sTeresaBooFrameSprite8, sTeresaBooFrameSprite9, sTeresaBooFrameSprite10, sTeresaBooFrameSprite11,
     sTeresaBooFrameSprite12, sTeresaBooFrameSprite13,
 };
-/* PaintSquare's stipple shape: eight rows of eight 4-bit columns. */
 int sTeresaPaintMask[8] = {0x00111100, 0x01111110, 0x11111111, 0x11111111,
                            0x11111111, 0x11111111, 0x01111110, 0x00111100};
 extern int            sMgTopScreenYOffset;
 
-/* The four pointer-to-member state tables. Pmf handlers take the Boo/slot
-   index; the scene table in sTeresaSceneStateTable takes none. */
 typedef void (dScMgTeresa_c::*Pmf)(int);
 typedef void (dScMgTeresa_c::*Pmf0)();
 struct PmfEntry { Pmf0 pmf; };
 
-extern Pmf sTeresaBigBooStateTable[];     /* big Boo flight states, by BigBoo::state */
-extern Pmf sTeresaRevealStateTable[];     /* reveal states, by mReveal[0].state */
-extern Pmf sTeresaBooStateTable[];        /* per-Boo states, one call per live row */
-extern PmfEntry sTeresaSceneStateTable[]; /* scene states, by mSceneState */
-
-} /* extern "C" */
+extern Pmf sTeresaBigBooStateTable[];
+extern Pmf sTeresaRevealStateTable[];
+extern Pmf sTeresaBooStateTable[];
+extern PmfEntry sTeresaSceneStateTable[];
+}
 extern int ScreenXToPan(int a);
 extern int Sound_KeepLoopingWithTrackParams(int a, int b, int c, int d, int e, int f, int g, short h);
 
 namespace Sound { void PlayBank2_2D(unsigned int id); }
 
-/* One out-of-line definition; with codegen not deferred it emits D1, then
- * D0, as in the ROM. */
 dScMgTeresa_c::~dScMgTeresa_c()
 {
 }
@@ -895,7 +840,6 @@ void dScMgTeresa_c::BigBoo_SetDone() {
     }
 }
 
-/* decl_common.h declares this one with a `void *` parameter. */
 void dScMgTeresa_c::BigBoo_Draw() {
     int idx, p, q;
     OamAttr *v;
@@ -914,7 +858,6 @@ void dScMgTeresa_c::BigBoo_Draw() {
 }
 
 void dScMgTeresa_c::BigBoo_StateResult(int idx) {
-
     if ((mBigBoo[idx].y >> 12) == TERESA_BIGBOO_FLOOR_Y) {
         mBigBoo[idx].frameTimer++;
         if (mRoundCleared != 0) {
@@ -946,8 +889,6 @@ void dScMgTeresa_c::BigBoo_StateResult(int idx) {
     }
 }
 
-/* State 7 does nothing. It takes the index like every other state in
-   sTeresaBigBooStateTable, and ignores it. */
 void dScMgTeresa_c::BigBoo_StateGone(int) {}
 
 void dScMgTeresa_c::BigBoo_StateRemove(int index) {
@@ -967,12 +908,12 @@ void dScMgTeresa_c::BigBoo_StateExit(int i) {
     int *add;
     int v;
     *p16 = *p16 + 1;
-    if (*p16 >= 8) { /* the big Boo advances a frame every 8 ticks */
+    if (*p16 >= 8) {
         unsigned char *p8;
         *p16 = 0;
         p8 = &mBigBoo[i].frame;
         *p8 = *p8 + 1;
-        if (*p8 >= 4) /* of 4 frames */
+        if (*p8 >= 4)
             *p8 = 0;
     }
     add = &mBigBoo[i].xVel;
@@ -1099,8 +1040,6 @@ void dScMgTeresa_c::BigBoo_StateHover(int i) {
     gMainScreenLayers &= ~DISPLAY_LAYER_BG2;
     SetBg3Offset(0, TERESA_BG3_HIDE_Y);
     {
-        /* The draw lands in its own int: through MG_RAND the pick colours
-           differently (5 words). */
         u32 rnd = RandomIntInternal(&gMinigameRng.value);
         mBigBoo[i].state = sTeresaBigBooHoverPicks[(((rnd >> 16) & TERESA_RAND_MASK) * 2) >> 15];
     }
@@ -1181,14 +1120,12 @@ void dScMgTeresa_c::StepBg3Scroll() {
     }
 }
 
-/* decl_common.h declares this one with a `void *` parameter. */
 void dScMgTeresa_c::Marker_Draw()
 {
   if(mMarker.visible==0) return;
   RenderOamMainScreen(sTeresaMarkerSprites, mMarker.x >> 0xc, mMarker.y >> 0xc, -1, -1);
 }
 
-/* Empty. Scene_StateReveal calls it with the object. */
 void dScMgTeresa_c::Marker_Update()
 {
 }
@@ -1207,7 +1144,6 @@ void dScMgTeresa_c::Marker_Hide()
     mMarker.visible = 0;
 }
 
-/* decl_common.h declares this one with a `void *` parameter. */
 void dScMgTeresa_c::Reveal_Draw()
 {
     if (mReveal[0].visible == 0) return;
@@ -1334,7 +1270,6 @@ void dScMgTeresa_c::Reveal_Start()
     mReveal[0].angle = 0;
     mReveal[0].frameTimer = 0;
     mReveal[0].timer = 0;
-    /* written only here, read nowhere in this TU */
     mReveal[0].unusedFlag = 0;
     mReveal[0].frame = 0;
     mReveal[0].phase = 0;
@@ -1346,8 +1281,6 @@ void dScMgTeresa_c::Reveal_Hide()
     mReveal[0].active = 0;
 }
 
-/* decl_common.h declares this one with a `void *` parameter, and
-   Mg_RenderSubSpriteMtx as `(void *, int, int, Matrix2x2 *)`. */
 void dScMgTeresa_c::FoundNumber_DrawAll() {
     int i;
     for (i = 0; i < FOUND_NUMBER_NUM; i++) {
@@ -1441,7 +1374,6 @@ void dScMgTeresa_c::FoundNumber_SpawnForFound() {
     }
 }
 
-/* decl_common.h declares this one with a `void *` parameter. */
 void dScMgTeresa_c::VanishPuff_DrawAll() {
     int i;
     for (i = 0; i < VANISH_PUFF_NUM; i++) {
@@ -1485,7 +1417,6 @@ void dScMgTeresa_c::VanishPuff_Spawn(int param) {
     }
 }
 
-/* decl_common.h declares this one with a `void *` parameter. */
 void dScMgTeresa_c::DrawCountdown()
 {
     if (mCountdownShown == 0)
@@ -1523,16 +1454,15 @@ void dScMgTeresa_c::StartCountdown() {
     if (mCountdownRunning != 0)
         return;
     if (mLevel >= TERESA_NUM_PATTERNS)
-        mTimeLeft = 2; /* seconds */
+        mTimeLeft = 2;
     else
-        mTimeLeft = 3; /* seconds */
+        mTimeLeft = 3;
     mCountdownFrames = 0;
     mCountdownShown = 1;
     mCountdownRunning = 1;
     Sound::PlayBank2_2D(NCS_SE_MGT_COUNT_TIMER_1);
 }
 
-/* decl_common.h declares this one with a `void *` parameter. */
 void dScMgTeresa_c::Exclaim_DrawAll()
 {
     int i;
@@ -1630,14 +1560,6 @@ void dScMgTeresa_c::CheckRoundEnd()
     }
 }
 
-/* Draws the 16 Boo sprites. Each 0x24-byte slot at +0x4660 holds a position
- * (x, y in 20.12), a translucency flag, a visible flag, an OAM priority and an
- * animation/frame pair that picks the sprite's attribute block from a table of
- * seven frames per animation. Visible slots go through OAM::Render at unit
- * scale, forced semi-transparent (mode 1) when the flag is set and in the
- * attribute's own mode (-1) otherwise. The mode is declared between the frame
- * index and the y read on purpose: that is what puts the -1 where the ROM
- * keeps it. decl_common.h declares this one with a `void *` parameter. */
 void dScMgTeresa_c::DrawBoos()
 {
     int i;
@@ -1668,7 +1590,7 @@ void dScMgTeresa_c::AreBoosSettled()
     int i = 0;
     for (; i < BOO_NUM; i++) {
         if (mBoos[i].mInPlay != 0) {
-            unsigned int t = (mBoos[i].mState + TERESA_BOO_STATE_BIAS) & 0xff; /* u8 wrap */
+            unsigned int t = (mBoos[i].mState + TERESA_BOO_STATE_BIAS) & 0xff;
             if (t <= 1) {
                 mBoos[i].mState = BOO_FADE_IN;
                 mBoos[i].mTimer = 0;
@@ -1822,7 +1744,6 @@ void dScMgTeresa_c::Boo_StateFadeAway(int i) {
 }
 
 void dScMgTeresa_c::Boo_StateFadeIn(int i) {
-
     if (mBoos[i].mDelay != 0) {
         mBoos[i].mDelay--;
         if (mBoos[i].mDelay == 0) {
@@ -2103,7 +2024,6 @@ void dScMgTeresa_c::UpdateRubbing() {
     ReadRubTouch();
 
     if (mRubTouching != 0) {
-        /* Not Vector3: its C++ destructor changes this frame. */
         VecFx32 d;
         int dist;
         d.x = mRubX - mRubPrevX;
@@ -2145,7 +2065,6 @@ void dScMgTeresa_c::ReadRubTouch() {
 }
 
 void dScMgTeresa_c::ResetRound() {
-
     for (int i = 0; i < BOO_NUM; i++) {
         mBoos[i].mX = 0;
         mBoos[i].mY = 0;
@@ -2305,31 +2224,9 @@ void dScMgTeresa_c::Scene_StateInit() {
 }
 
 #pragma push
-/* Kept: with loop invariants hoisted, the constants spill, the stack frame
- * grows and buf moves to another slot. The hand-rotated do/while is kept
- * too: `for (j = 0; j < n; j++)` with y = cy - half + j is the right size
- * but schedules cx - half and cy - half ahead of the n <= 0 exit (12 words
- * off; corner in the for initialiser, a word short; measured 2026-11-07).
- * Re-measured (#821, 2026-11-16): 0x170 without the pragma against the ROM's
- * 0x15c; a ~(0xf << s) mask or a named shift local 0x16c; x = cx - half + i
- * 0x174. Round 64: what loop-invariant motion moves is the row terms
- * (y / 8) * 32 and (y & 7) * 4, hoisted out of the inner loop; a block-scope
- * `yy = y` copy inside the inner loop is copy-propagated away (0x170), and
- * the setting file-wide breaks TouchTestBoo and CountRubbedTiles. */
-/* Kept (#821 r79): y recomputed from the row counter, the inner loop as a do-while and a tile
-   local are 0x164, 0x168 and 0x170 against 0x15c. */
+
 #pragma opt_loop_invariants off
-/* dScMgTeresa_c::PaintSquare - slot 34, a STIPPLED brush.
 
-   Same square walk and the same 4bpp nibble arithmetic as dScMgBase_c's, with
-   one difference that changes what it is for: each cell is painted only if
-   `sTeresaPaintMask[row] & (1 << (col*4))` is set, so the table is a
-   bitmapped shape and this stamps that shape rather than a solid block.
-
-   It also never consults the layer index at +0x6c -- it always draws into sub
-   BG0 -- which is why `this` arrives and is never read.  The comment in
-   include/dScMgTeresa_c.h predicted both of these before the slot was
-   declared. */
 void dScMgTeresa_c::PaintSquare(int cx, int cy, int val, int n)
 {
     int half;
@@ -2368,26 +2265,14 @@ void dScMgTeresa_c::PaintSquare(int cx, int cy, int val, int n)
 }
 #pragma pop
 
-/* Slot 20, OnNewRecord (see dScMgBase_c.h). A thunk:
-   FreeGfxSlotsById(MG_BANNER_GAME_OVER). */
 void dScMgTeresa_c::OnNewRecord()
 {
     FreeGfxSlotsById(MG_BANNER_GAME_OVER);
 }
 
-/* Vtable slot 18, an override of dScMgBase_c::StartRound(int). The
-   signature must repeat the base declaration exactly, or mwcc appends a slot
-   instead of overriding. */
 void dScMgTeresa_c::StartRound(int reset) {
-    /* volatile: the cartridge stores the fill value to the stack and reloads
-       it (strh/ldrh [sp]) before MIi_CpuClear16. Plain locals, by-value and
-       by-reference wrappers all fold the constant; no other spelling found. */
     volatile unsigned short val;
     if (reset == MG_STATE_ROUND_CLEAR) {
-        /* `const` on the read is load-bearing: without it mwcc CSEs the +0xbc
-           field address into its own register (add r2,r4,#0xbc / ldr [r2] /
-           str [r2]) and the function grows a word; the cartridge re-issues
-           ldr r1,[r4,#0xbc]. Same lever as dScMgHanachan_c::StartRound. */
         const unsigned int level = mLevel;
         mLevel = level + 1;
         if (mLevel > TERESA_MAX_LEVEL)
@@ -2414,7 +2299,6 @@ void dScMgTeresa_c::StartRound(int reset) {
     Deallocate(h);
 }
 
-/* Vtable slot 9. */
 s32 dScMgTeresa_c::Render()
 {
     DrawScoreTally(TERESA_TALLY_X, TERESA_TALLY_Y, 1);
@@ -2429,8 +2313,6 @@ s32 dScMgTeresa_c::Render()
     return 1;
 }
 
-/* Vtable slot 6: runs the current state's handler from the pointer-to-member
-   table sTeresaSceneStateTable, indexed by mSceneState. */
 s32 dScMgTeresa_c::Behavior()
 {
     (this->*sTeresaSceneStateTable[mSceneState].pmf)();
@@ -2438,14 +2320,12 @@ s32 dScMgTeresa_c::Behavior()
     return 1;
 }
 
-/* Vtable slot 0. */
 s32 dScMgTeresa_c::InitResources()
 {
     void *f1;
     void *f2;
     void *t;
-    /* volatile: each fill value round-trips through the stack before
-       MIi_CpuClear16, as in StartRound. */
+
     volatile u16 fa;
     volatile u16 fb;
     volatile u16 fc;
@@ -2537,9 +2417,6 @@ void *dScMgTeresa_c_classInit() {
 
 BaseSpawnInfo<void> g_profile_MG_TERESA = {dScMgTeresa_c_classInit, 0x183, 0x183};
 
-/* The four state tables, defined in retail copy order: the scene table,
- * the per-Boo table, the reveal-pair table, then the big-Boo flight table.
- * mwcc emits __sinit_d_s_mg_teresa.cpp from these definitions. */
 PmfEntry sTeresaSceneStateTable[5] = {
     {&dScMgTeresa_c::Scene_StateInit},   {&dScMgTeresa_c::Scene_StateReveal},
     {&dScMgTeresa_c::Scene_StatePlay},   {&dScMgTeresa_c::Scene_StateRoundEnd},

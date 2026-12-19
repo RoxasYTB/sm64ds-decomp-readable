@@ -2,83 +2,65 @@
 #define DSCMGLUIGI_C_H
 #include "dScMgBase_c.h"
 
-/* Luigi's Wanted minigame. A poster names one character; pictures of the
-   cast move on the touch screen and the player taps the match. A miss
-   drops a falling mark and costs time, a hit pops a reward and adds time,
-   and a pair of curtains plus an iris wipe separate the rounds. The timer
-   runs out into a failed catch. dScMgLuigi_c is the ROM name of the scene.
-   Storage below 0x4660 belongs to dScMgBase_c. */
-
-/* One miss mark. Sixteen of them sit at 0x4660. y falls under velY while
-   phase is 0; the timer then holds the mark up before active and shown clear. */
 struct dScMgLuigi_Penalty {
-    fx32 x;      /* +0x00 picture position, in pixels << 12 */
-    fx32 y;      /* +0x04 */
-    fx32 velY;   /* +0x08 starts at 0x1100 and gains 0x100 a frame */
-    u16 timer;   /* +0x0c counts down, then reloads to 0x40; the clamp reads it signed */
+    fx32 x;
+    fx32 y;
+    fx32 velY;
+    u16 timer;
     u8 pad_e[2];
-    u8 active; /* +0x10 UpdatePenalties runs while this is set */
-    u8 shown;  /* +0x11 DrawPenalties */
-    u8 phase;  /* +0x12 0 = falling, then holding */
+    u8 active;
+    u8 shown;
+    u8 phase;
     u8 pad_13;
 };
 typedef char dScMgLuigi_Penalty_size_must_be_0x14[sizeof(dScMgLuigi_Penalty) == 0x14 ? 1 : -1];
 
-/* One curtain panel. Two of them, left then right, stride 0x18 at 0x47a0.
-   x slides toward the middle of the screen; state picks the motion and
-   phase picks the step inside it. */
 struct dScMgLuigi_Curtain {
-    fx32 x;      /* +0x00 */
-    fx32 y;      /* +0x04 parked at 0x60 */
-    fx32 velX;   /* +0x08 */
-    s32 sound;   /* +0x0c handle handed back by Sound_PlayIfNotActive */
-    u16 delay;   /* +0x10 waits out before the panel moves; the clamp reads it signed */
-    u16 count;   /* +0x12 ticks up to the whoosh */
-    u8 active;   /* +0x14 CurtainsDone still has work */
-    u8 shown;    /* +0x15 DrawCurtains */
-    u8 state;    /* +0x16 which motion */
-    u8 phase;    /* +0x17 step within the motion */
+    fx32 x;
+    fx32 y;
+    fx32 velX;
+    s32 sound;
+    u16 delay;
+    u16 count;
+    u8 active;
+    u8 shown;
+    u8 state;
+    u8 phase;
 };
 typedef char dScMgLuigi_Curtain_size_must_be_0x18[sizeof(dScMgLuigi_Curtain) == 0x18 ? 1 : -1];
 
-/* The "got it" pop above the picture that was found. It rises, holds,
-   then ticks sparks times, adding one second each, up to 50. */
 struct dScMgLuigi_Reward {
-    fx32 x;    /* +0x00 */
-    fx32 y;    /* +0x04 */
-    fx32 velY; /* +0x08 starts negative and keeps accelerating up */
+    fx32 x;
+    fx32 y;
+    fx32 velY;
     u8 pad_c[3];
-    u8 timer;  /* +0x0f the clamp after the countdown reads it as s16, like the other timers */
-    u8 active; /* +0x10 UpdateReward */
-    u8 phase;  /* +0x11 0 rising, 1 holding, then the spark count */
-    u8 sparks; /* +0x12 how many +1s ticks are left */
-    u8 shown;  /* +0x13 DrawReward */
+    u8 timer;
+    u8 active;
+    u8 phase;
+    u8 sparks;
+    u8 shown;
 };
 typedef char dScMgLuigi_Reward_size_must_be_0x14[sizeof(dScMgLuigi_Reward) == 0x14 ? 1 : -1];
 
-/* The round-end iris. One record, addressed with the same 0x14 stride as
-   the penalty marks; only index 0 is used. radius opens until it covers
-   the screen. y and scale are stored with it and not read back here. */
 struct dScMgLuigi_Iris {
-    fx32 x;        /* +0x00 center, 128 px */
-    fx32 y;        /* +0x04 center, 96 px */
-    fx32 radius;   /* +0x08 grows by 0x2000 until it passes 0xa0 */
-    s32 scale;     /* +0x0c held at 0x1000 */
-    u8 active;     /* +0x10 */
-    u8 state;      /* +0x11 which iris step is running */
+    fx32 x;
+    fx32 y;
+    fx32 radius;
+    s32 scale;
+    u8 active;
+    u8 state;
     u8 pad[2];
 };
 typedef char dScMgLuigi_Iris_size_must_be_0x14[sizeof(dScMgLuigi_Iris) == 0x14 ? 1 : -1];
 
 struct dScMgLuigi_c : dScMgBase_c {
     virtual ~dScMgLuigi_c();
-    virtual s32 InitResources();                       /* slot 0 */
-    virtual void AfterCleanupResources(u32 vfSuccess); /* slot 5 */
-    virtual s32 Behavior();                            /* slot 6 */
-    virtual s32 Render();                              /* slot 9 */
-    virtual void StartRound(int arg);                  /* slot 18 */
+    virtual s32 InitResources();
+    virtual void AfterCleanupResources(u32 vfSuccess);
+    virtual s32 Behavior();
+    virtual s32 Render();
+    virtual void StartRound(int arg);
 
-    /* Numeric order follows the existing pointer-to-member tables. */
     enum SceneState { STATE_SETUP = 0, STATE_PLACE, STATE_PLAY, STATE_CATCH };
 
     enum PictureState {
@@ -100,11 +82,6 @@ struct dScMgLuigi_c : dScMgBase_c {
 
     enum IrisState { IRIS_HOLD = 0, IRIS_GROW, IRIS_STOP };
 
-    /* Non-virtual members, in ROM address order. Each is a member because a
-       zero-adjustment pointer-to-member record in ov006 .data names it, or because it is only ever reached
-       with this object in r0 from another member of the run. The names are
-       coined: the cartridge carries only the address. See
-       symbols/actor_renames.tsv for the evidence, one row per symbol. */
     void BuildIrisTable(int i);
     void IrisStop(int idx);
     void IrisGrow(int idx);
@@ -155,54 +132,47 @@ struct dScMgLuigi_c : dScMgBase_c {
     void StateSetup();
 
     static const int PENALTY_NUM = 16;
-    dScMgLuigi_Penalty mPenalty[PENALTY_NUM]; /* 0x4660 */
-    dScMgLuigi_Curtain mCurtain[2];  /* 0x47a0 */
-    dScMgLuigi_Reward mReward;       /* 0x47d0 */
-    dScMgLuigi_Iris mIris[1];        /* 0x47e4 -- only [0] is used */
+    dScMgLuigi_Penalty mPenalty[PENALTY_NUM];
+    dScMgLuigi_Curtain mCurtain[2];
+    dScMgLuigi_Reward mReward;
+    dScMgLuigi_Iris mIris[1];
 
-    /* 120 pictures. Positions and velocities are 20.12 and abut mState.
-       mBlink counts down after a miss and toggles mShown. mKind picks the
-       mover (9 while the miss is still playing). mActive is set once the
-       slot has been placed. */
     static const int PICTURE_NUM = 120;
-    fx32 mPosX[PICTURE_NUM]; /* 0x47f8 -- wraps at 0x110 */
-    fx32 mPosY[PICTURE_NUM]; /* 0x49d8 -- wraps at 0xd0 */
-    fx32 mVelX[PICTURE_NUM]; /* 0x4bb8 */
-    fx32 mVelY[PICTURE_NUM]; /* 0x4d98 */
-    s32 mState;          /* 0x4f78 -- 0 setup, 1 place, 2 play, 3 catch */
-    u16 mMovePhase[PICTURE_NUM]; /* 0x4f7c -- sway: 0 slowing, 1 speeding right,
-                                2 speeding left. Drift stores an angle. */
-    u16 mBlink[PICTURE_NUM];     /* 0x506c -- miss flash; (t >> 2) & 1 hides */
-    u16 mLevelPhase[4];  /* 0x515c -- one random angle per speed */
-    u16 mIconOn;         /* 0x5164 -- draw the caught picture while set */
-    u16 mIconX;          /* 0x5166 */
-    u16 mIconY;          /* 0x5168 */
-    u16 mCatchWait;      /* 0x516a -- frames to hold the catch; the stop test reads it signed */
-    s16 mUnusedTimer;        /* 0x516c -- set to 10 as play starts; no read here */
-    s16 mUnusedCount;        /* 0x516e -- cleared as play starts; no read here */
+    fx32 mPosX[PICTURE_NUM];
+    fx32 mPosY[PICTURE_NUM];
+    fx32 mVelX[PICTURE_NUM];
+    fx32 mVelY[PICTURE_NUM];
+    s32 mState;
+    u16 mMovePhase[PICTURE_NUM]; 
+    u16 mBlink[PICTURE_NUM];
+    u16 mLevelPhase[4];
+    u16 mIconOn;
+    u16 mIconX;
+    u16 mIconY;
+    u16 mCatchWait;
+    s16 mUnusedTimer;
+    s16 mUnusedCount;
     u8 pad_5170[2];
-    u16 mTime;       /* 0x5172 -- seconds left; misses take 10, a
-                                reward spark gives 1 back, capped at 50;
-                                the zero clamps read it signed */
-    u16 mBoard;      /* 0x5174 -- which layout and mover set */
-    u16 mPrevBoard;  /* 0x5176 -- last board, so the next one differs */
-    u8 mGrid[13][9]; /* 0x5178 -- cells already used while placing */
-    u8 mColDir[8];   /* 0x51ed -- 0/1, drift up or down per column */
-    u8 mRowDir[6];   /* 0x51f5 -- 0/1, drift left or right per row */
-    u8 mTimeTick;    /* 0x51fb -- counts to 60, then mTime drops */
+    u16 mTime;       
+
+    u16 mBoard;
+    u16 mPrevBoard;
+    u8 mGrid[13][9];
+    u8 mColDir[8];
+    u8 mRowDir[6];
+    u8 mTimeTick;
     u8 pad_51fc;
-    u8 mKind[PICTURE_NUM];      /* 0x51fd -- mover id; 9 means a fresh miss */
-    u8 mStarted[PICTURE_NUM];   /* 0x5275 -- 0 until the slot's first tick */
-    u8 mActive[PICTURE_NUM];    /* 0x52ed -- slot has a picture */
-    u8 mCharacter[PICTURE_NUM]; /* 0x5365 -- which character, and how fast */
-    u8 mShown[PICTURE_NUM];     /* 0x53dd -- DrawPictures while 1 */
-    u8 mFilled;         /* 0x5455 -- the board is full */
-    u8 mTarget;         /* 0x5456 -- 1-based index of the picture to find;
-                                scatter placement also counts slots with it */
-    u8 mClears;         /* 0x5457 -- found pictures; not read back here */
-    u8 mBoardPending; /* 0x5458 -- 1 from ResetBoard until StatePlace has placed the board; no read here */
-    u8 mFound;        /* 0x5459 -- 1 if the catch was the right picture */
-    u8 mWanted; /* 0x545a -- character the poster is asking for */
+    u8 mKind[PICTURE_NUM];
+    u8 mStarted[PICTURE_NUM];
+    u8 mActive[PICTURE_NUM];
+    u8 mCharacter[PICTURE_NUM];
+    u8 mShown[PICTURE_NUM];
+    u8 mFilled;
+    u8 mTarget;         
+    u8 mClears;
+    u8 mBoardPending;
+    u8 mFound;
+    u8 mWanted;
 };
 
 typedef char dScMgLuigi_c_size_must_be_0x545c[sizeof(dScMgLuigi_c) == 0x545c ? 1 : -1];

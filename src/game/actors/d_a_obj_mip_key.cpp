@@ -1,15 +1,3 @@
-//cpp
-/* The key Mip drops. It chases the player, then runs the save conversation.
- * The loose and carried states each have an entry and an update.
- */
-// Notes:
-// - mKeyKind stays the header's name; mMipUniqueId is the spawning Mip's uniqueID. The loose update
-//   approaches through mSpeed.x/mSpeed.z, and 19c selects the entry.
-// - CollectMinigameKey, StartMinigameMenu and Vec3_VertAngle are arm9
-//   helpers no header declares yet.
-// - The model handle gMipKeyModelFile is constructed by daMip_c.
-//   g_profile stays with the registry.
-
 #include "daObj_Mip_Key_c.h"
 #include "SpawnInfo.h"
 #include "common.h"
@@ -24,25 +12,18 @@
 #include "SaveBlock.h"
 #include "sound_data.h"
 
-/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define OBJ_MIP_KEY_STATE_LOOSE_ENTER_STATE_TIMER_FRAMES 10
 
-/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
 #define OBJ_MIP_KEY_KEY_KIND_PARAM_MASK 0xff
 
-/* Message ids handed to ShowMessage, named after the function that shows each. */
 #define OBJ_MIP_KEY_MSG_STATE_CARRIED 0x18b
 
-/* Music volume (of 127) while the jingle plays on the sub channel. */
 #define OBJ_MIP_KEY_VOLUME_DUCKED_JINGLE 18
 
-/* Positions are shifted right by this to build a model or shadow matrix translation. */
 #define OBJ_MIP_KEY_POS_SHIFT 3
 
-/* Opacity (0..31) of the drop shadow. */
 #define OBJ_MIP_KEY_SHADOW_ALPHA 15
 
-/* daObj_Mip_Key_c::mTalkState, the save conversation while the key is carried. */
 #define TALK_STEP_START_JINGLE 0
 #define TALK_STEP_WAIT_CHOICE 1
 #define TALK_STEP_WAIT_SAVED 2
@@ -51,34 +32,29 @@
 #define TALK_STEP_JINGLE_AND_CHOICE 6
 #define TALK_STEP_WAIT_TALK_END 10
 
-#define OBJ_MIP_KEY_MUSIC_FADE_RESTORE 0x7444 /* Sound::PlaySub's fade argument (fx32, about 7.3) when the area music comes back */
-#define OBJ_MIP_KEY_MUSIC_FADE_DUCK 0x15ccc /* fade argument (fx32, about 21.8) when the key jingle starts */
-/* gMsgChoiceResult values of the three-way question (save and quit, save and play the minigame, go on) */
+#define OBJ_MIP_KEY_MUSIC_FADE_RESTORE 0x7444
+#define OBJ_MIP_KEY_MUSIC_FADE_DUCK 0x15ccc
 #define OBJ_MIP_KEY_CHOICE3_SAVE_MINIGAME 2
 #define OBJ_MIP_KEY_CHOICE3_CONTINUE 3
-/* and of the two-way question (save, go on) */
 #define OBJ_MIP_KEY_CHOICE2_CONTINUE 2
-#define OBJ_MIP_KEY_KIND_SPECIAL 0x4d /* mKeyKind with its own save flag and message */
-#define OBJ_MIP_KEY_KIND_RABBIT_7 7 /* mKeyKind of rabbit 7's castle key */
-#define OBJ_MIP_KEY_FLAGS1_SPECIAL_TAKEN 0x80 /* flags1 bit set when the special key is taken */
-#define OBJ_MIP_KEY_MSG_MINIGAME_KEY 0x189 /* message ids said when the key is taken */
+#define OBJ_MIP_KEY_KIND_SPECIAL 0x4d
+#define OBJ_MIP_KEY_KIND_RABBIT_7 7
+#define OBJ_MIP_KEY_FLAGS1_SPECIAL_TAKEN 0x80
+#define OBJ_MIP_KEY_MSG_MINIGAME_KEY 0x189
 #define OBJ_MIP_KEY_MSG_RABBIT_7_KEY 0x18c
 #define OBJ_MIP_KEY_MSG_SPECIAL_KEY 0x149
-#define OBJ_MIP_KEY_CARRIED_SPIN 0x500 /* mAngle.y added each frame while carried */
+#define OBJ_MIP_KEY_CARRIED_SPIN 0x500
 void CollectMinigameKey(int t, int x);
 void StartMinigameMenu(u8 a);
 
 extern dCamera_c *gCamera;
 extern u8 gMsgBoxOpen;
 extern u8 gMsgChoiceResult;
-/* MIPS's model-file handle, owned and constructed by d_a_mip.cpp's static
- * init. */
+
 extern ModelFile gMipKeyModelFile;
 extern MipKeyState sMipKeyLooseState;
 extern MipKeyState sMipKeyCarriedState;
 
-/* PMF literals in unowned .data; the initializer copies them pairwise
- * into the two state records below. */
 extern MipKeyPMF sStateLooseEnterPmf;
 extern MipKeyPMF sStateLoosePmf;
 extern MipKeyPMF sStateCarriedEnterPmf;
@@ -86,10 +62,7 @@ extern MipKeyPMF sStateCarriedPmf;
 
 #pragma defer_codegen off
 
-
 daObj_Mip_Key_c::~daObj_Mip_Key_c() {}
-
-// End the conversation, restore control flags and retire the key.
 
 void daObj_Mip_Key_c::FinishConversation() {
     Sound::PlaySub(NCS_BGM_KAGI, SOUND_VOLUME_MAX, 0, OBJ_MIP_KEY_MUSIC_FADE_RESTORE, 0);
@@ -98,8 +71,6 @@ void daObj_Mip_Key_c::FinishConversation() {
     mPlayer->mStateFlags &= ~PLAYER_SF_HELD_BY_MESSAGE;
     MarkForDestruction();
 }
-
-// Carried update: follow the player and advance the save conversation.
 
 int daObj_Mip_Key_c::StateCarried() {
     daPly_c *other = mPlayer;
@@ -192,8 +163,6 @@ int daObj_Mip_Key_c::StateCarried() {
     return 1;
 }
 
-// Carried entry: stop moving and select the conversation.
-
 int daObj_Mip_Key_c::StateCarriedEnter() {
     int kind;
     mSpeed.x = 0;
@@ -218,8 +187,6 @@ int daObj_Mip_Key_c::StateCarriedEnter() {
     }
     return 1;
 }
-
-// Loose update: turn toward the player and approach until caught.
 
 int daObj_Mip_Key_c::StateLoose() {
     Vector3 v;
@@ -263,15 +230,11 @@ int daObj_Mip_Key_c::StateLoose() {
     return 1;
 }
 
-// Loose entry: wait ten frames before chasing.
-
 int daObj_Mip_Key_c::StateLooseEnter() {
     mStateTimer = OBJ_MIP_KEY_STATE_LOOSE_ENTER_STATE_TIMER_FRAMES;
     mSpeed.y = FX32_CONST(20);
     return 1;
 }
-
-// Install a state and run its entry callback.
 
 int daObj_Mip_Key_c::ChangeState(MipKeyState *p) {
     mState = p;
@@ -279,8 +242,6 @@ int daObj_Mip_Key_c::ChangeState(MipKeyState *p) {
         return 1;
     return (this->*mState->enter)();
 }
-
-// Build the render matrix and place the cylinder shadow.
 
 void daObj_Mip_Key_c::UpdateModelAndShadow() {
     Vector3 v;
@@ -292,15 +253,12 @@ void daObj_Mip_Key_c::UpdateModelAndShadow() {
     DropShadowRadHeight(mShadowModel, mModel.mat4x3, FX32_CONST(35), FX32_CONST(300), OBJ_MIP_KEY_SHADOW_ALPHA);
 }
 
-
 int daObj_Mip_Key_c::CleanupResources() {
     gMipKeyModelFile.Release();
     return 1;
 }
 
-
 void daObj_Mip_Key_c::OnPendingDestroy() {}
-
 
 int daObj_Mip_Key_c::Render() {
     if (mState == &sMipKeyCarriedState) {
@@ -311,7 +269,6 @@ int daObj_Mip_Key_c::Render() {
     return 1;
 }
 
-
 int daObj_Mip_Key_c::Behavior() {
     DecIfAbove0_Short(&mStateTimer);
     if (mState->execute)
@@ -320,14 +277,12 @@ int daObj_Mip_Key_c::Behavior() {
     int capped = mTerminalVelocity;
     if (nextSpeed >= capped)
         capped = nextSpeed;
-    /* The read-back-and-store of mSpeed.z is what the ROM does; it is not dead. */
     int unk0acCopy = mSpeed.z;
     mSpeed.y = capped;
     mSpeed.z = unk0acCopy;
     UpdatePosWithOnlySpeed(0);
     return 1;
 }
-
 
 int daObj_Mip_Key_c::InitResources() {
     BMD_File *f = dExtSimpleModel_c::LoadFile(gMipKeyModelFile);
@@ -341,14 +296,10 @@ int daObj_Mip_Key_c::InitResources() {
     return 1;
 }
 
-// classInit is a lineage-supported project spelling; ROM RTTI proves the class.
-// The exact original factory spelling is unknown (old alias: RabbitKey_Spawn).
-
 daObj_Mip_Key_c *daObj_Mip_Key_c_classInit(void) {
     return new daObj_Mip_Key_c();
 }
 
-/* OBJ_MIP_KEY registry row. */
 extern "C" SpawnInfo<daObj_Mip_Key_c> g_profile_OBJ_MIP_KEY = {daObj_Mip_Key_c_classInit,
                                                                0x00e5,
                                                                0x0054,
@@ -358,8 +309,5 @@ extern "C" SpawnInfo<daObj_Mip_Key_c> g_profile_OBJ_MIP_KEY = {daObj_Mip_Key_c_c
                                                                0x01000000,
                                                                0x01000000};
 
-/* Static-init globals (was the handwritten __sinit_ov085_0212f9bc shard).
- * Each 16-byte state record takes its enter/execute PMFs from the .data
- * literals above. */
 MipKeyState sMipKeyLooseState = {sStateLooseEnterPmf, sStateLoosePmf};
 MipKeyState sMipKeyCarriedState = {sStateCarriedEnterPmf, sStateCarriedPmf};

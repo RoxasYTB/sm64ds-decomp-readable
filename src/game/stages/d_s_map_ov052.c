@@ -1,23 +1,15 @@
-/* Stage data of level 44, "Ex Mario Map" in the debug stage select (files
- * data/stage/ex_m_map/). The level record dScStage_c loads, its object tables (level-
- * wide, per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
 #include "private/BTA_File.h"
 #include "types.h"
 
-/* The level files the record names: model, collision, minimap tiles and
- * palette, named after their ROM paths. */
 enum {
     ASSET_EX_M_MAP_ALL_BMD = 0x0733,
     ASSET_EX_M_MAP_KCL = 0x0731,
     ASSET_EX_M_MAP_ICG_BIN = 0x0734,
     ASSET_EX_M_MAP_ICL_BIN = 0x0735,
 };
-
-/* Definition order is what makes the compiler's size sort match address order.
- */
 
 extern const u16 sExMMapArea0TexAnimRotations[1];
 extern const fx32 sExMMapArea0TexAnimScales[1];
@@ -85,9 +77,7 @@ LevelRec sExMMapLevelInfo = {(struct CLPS_Block *)&sExMMapClps,
                                 0x0640,
                                 0x0000009f};
 StandardEntry sExMMapEntrances[2] = {
-    /* 0: from Play Room, sPlayroomExits[0] */
     {0x0000, (s16)0xf128, 0x1a2c, 0x1d4c, 0x0000, (s16)0x8000, 0x0000, 0x0500},
-    /* 1: back from Ex Mario Boss, sExMMapExits[0] */
     {0x0000, 0x0f6e, 0x1c52, (s16)0xeab6, 0x0000, (s16)0xc000, 0x0000, 0x0418},
 };
 struct PathDef sExMMapPaths[8] = {

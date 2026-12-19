@@ -6,10 +6,6 @@
 #include "Ov007Fixed.h"
 #include "nitro/fx/fx_vec.h"
 
-/* PointList_StepSprings's spring step that holds the link's rest length: adds
- * -stiffness times the stretch along the unit from - to direction into each
- * end's force (opposite signs), then damps each end's velocity along that
- * direction by damping. */
 void Link_SpringToLength(Ov007Link *link, int stiffness, int damping) {
     VecFx32 direction;
     s64 lengthSquared;
@@ -19,7 +15,6 @@ void Link_SpringToLength(Ov007Link *link, int stiffness, int damping) {
 
     VEC_Subtract(link->from->target, link->to->target, &direction);
 
-    /* written x first; the compiler loads y first, as the cartridge does */
     lengthSquared = (s64)(direction.x) * (direction.x);
     lengthSquared += (s64)(direction.y) * (direction.y);
     lengthSquared += (s64)(direction.z) * (direction.z);
@@ -40,8 +35,6 @@ void Link_SpringToLength(Ov007Link *link, int stiffness, int damping) {
     CP_WaitDiv();
 
     {
-        /* The register read, not CP_GetDivResultImm64(): the inline's
-           return temporary takes a different register pair. */
         s64 inverseScale = (s64)doubleLength * *(volatile s64 *)REG_DIV_RESULT_ADDR;
         direction.x = (int)((inverseScale * direction.x + (1LL << 44)) >> 45);
         direction.y = (int)((inverseScale * direction.y + (1LL << 44)) >> 45);

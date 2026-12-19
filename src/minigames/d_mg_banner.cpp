@@ -1,15 +1,3 @@
-//cpp
-/* The minigame banners ("Start!", "Time Over", "Game Over"...): the three
- * MgBanner records in gMgBanners and the 29 files they show.
- * Mg_LoadBannerFiles loads the files for the game language; Banner_Init
- * decompresses one into a graphics slot and sets up a banner to show it. Each
- * banner then runs the setup, behavior and render handlers of its style
- * (spin, drop, wave, squeeze, fall, pop-spin, press, zoom, slide-in) and draws
- * its graphic as a list of OAM records.
- *
- * `#pragma defer_codegen off` keeps the functions in source order, which is
- * the cartridge's order. */
-
 #pragma defer_codegen off
 
 #include "types.h"
@@ -36,29 +24,28 @@
 struct SlotCharNos {
     int v[3];
 };
-/* The banner files: 29 graphics, loaded together. An MgBanner whose mFileIndex
-   is MG_BANNER_FILE_NUM shows nothing. */
+
 #define MG_BANNER_FILE_NUM 29
-#define MG_BANNER_OAM_END       0xffff /* attr3 of the last record of a banner's OAM list */
-#define MG_BANNER_OAM_X_SIGN    0x100  /* an OAM record's x is 9 bits signed: from here on it is negative */
+#define MG_BANNER_OAM_END       0xffff
+#define MG_BANNER_OAM_X_SIGN    0x100
 #define MG_BANNER_OAM_X_WRAP    0x200
-#define MG_BANNER_SQUEEZE_RATE  0xcc   /* squeeze amount gained per fixed-point frame of the timer */
-#define MG_BANNER_DIGIT_W       0x10   /* px width of a level digit */
+#define MG_BANNER_SQUEEZE_RATE  0xcc
+#define MG_BANNER_DIGIT_W       0x10
 #define MG_BANNER_RADIX         10
-#define MG_BANNER_DROP_DELAY    48     /* frames before a dropped banner starts moving */
-#define MG_BANNER_DROP_SPEED    16     /* px per frame of the drop */
-#define MG_BANNER_DROP_START_DY 96     /* px above the top of the screen where it starts */
+#define MG_BANNER_DROP_DELAY    48
+#define MG_BANNER_DROP_SPEED    16
+#define MG_BANNER_DROP_START_DY 96
 #define MG_BANNER_FALL_START_Y  96
-#define MG_BANNER_BURST_PARTICLES 32   /* a full turn in 11.25 degree steps */
-#define MG_BANNER_BURST_LIFE_RAND 60   /* the burst particles live 90 to 150 frames */
+#define MG_BANNER_BURST_PARTICLES 32
+#define MG_BANNER_BURST_LIFE_RAND 60
 #define MG_BANNER_BURST_LIFE_MIN  90
-#define MG_BANNER_ZOOM_HOLD     0x1e   /* frames the zoom holds after one frame per four OAM records */
-#define MG_BANNER_OFFSCREEN_RIGHT 320  /* px where a banner sliding in from the right starts */
+#define MG_BANNER_ZOOM_HOLD     0x1e
+#define MG_BANNER_OFFSCREEN_RIGHT 320
 #define MG_BANNER_OFFSCREEN_LEFT  (-0x40)
 #define MG_BANNER_OFFSCREEN_BOTTOM 200
 #define MG_BANNER_OFFSCREEN_TOP   (-8)
-#define MG_BANNER_SLIDE_X_SPEED 0x10   /* px per frame of a horizontal slide */
-#define MG_BANNER_SLIDE_Y_SPEED 4      /* ... and of a vertical one */
+#define MG_BANNER_SLIDE_X_SPEED 0x10
+#define MG_BANNER_SLIDE_Y_SPEED 4
 
 struct Entry {
     int file;
@@ -81,19 +68,8 @@ int Mg_GetLevel(void);
 void Mg_DrawBigNumber(int a, int b, int c, int d, int e, int f, int g);
 }
 
-/* The first OBJ character number of each graphics slot, {0x380, 0x300, 0x340}
-   (MG_BANNER_SLOTn_CHARS / 32). Banner_Init copies it whole to the stack and
-   indexes the copy: the code of a local `int charNo[3] = {...}`, whose
-   initializer template the ROM keeps here in .data. Written that way, mwccarm
-   emits the same Banner_Init but puts the template in an anonymous .rodata
-   object outside this unit's claimed .data (measured), so the copy stays. */
 SlotCharNos sMgBannerGfxSlotCharNo = {{0x380, 0x300, 0x340}};
 extern "C" {
-/* The per-message banner graphics: one OAM sprite list for each message and
-   language. The pointer cells sit together above the lists; the English
-   cells are named after their message, the rest keep their ROM addresses, as
-   do the lists themselves. Each list ends at the record whose attr3 is
-   0xffff, which is the terminator Mg_CopySpriteList stops on. */
 OamAttr sMgMsgFullHouseFrenchSprite0[4] = {{0x00f8, 0x41e3, 0xc000, 0x0000},
                                   {0x00f8, 0x41f1, 0xc002, 0x0000},
                                   {0x00f8, 0x41ff, 0xc004, 0x0000},
@@ -956,8 +932,7 @@ extern OamAttr *sMgButtonFrameSprites;
 extern int sMgTopScreenYOffset;
 extern int sMgBannerButtonsArmed;
 extern unsigned char sMgBannerGfxSlotUsed[];
-/* Where Banner_Init decompresses a banner for each graphics slot: the byte
-   offset into the OBJ character VRAM of each screen it draws on. */
+
 enum MgBannerCharOffset {
     MG_BANNER_SLOT0_CHARS = 0x7000,
     MG_BANNER_SLOT1_CHARS = 0x6000,
@@ -1092,10 +1067,7 @@ void Mg_FreeBannerFiles(void) {
 
 void Mg_LoadBannerFiles(void) {
     int i;
-    /*       It matters for exactly one entry. Every index except 1 is overwritten below
-       before the loop reads it -- entry 1 is not, so its initial value is live, and
-       it was wrong. Entry 1 is GIVE UP (handle 0x140, msg_give_up_ncg): the one
-       banner with no per-language files. */
+
     EntryTable entries = sMgBannerFileTemplate;
 
     entries.e[MG_BANNER_RETRY].file = sMgMsgRetryNcgByLanguage[GetGameLanguage()];
@@ -1185,9 +1157,6 @@ void Banner_Update(MgBanner *e) {
 
 extern "C" void Banner_Init(MgBanner *e, int file, short x, short y, int screen, int priority,
                             short style) {
-    /* Where the graphic is decompressed: in display mode 2 into the main
-       engine's OBJ VRAM only, otherwise into the sub engine's with a copy in
-       the main engine's. */
     u8 *chars, *mirrorChars;
 
     if (gMgScene->GetDisplayMode() == MG_DISPLAY_D3D) {
@@ -1226,7 +1195,7 @@ extern "C" void Banner_Init(MgBanner *e, int file, short x, short y, int screen,
             DecompressLZ16(sMgBannerFiles[file], chars + MG_BANNER_SLOT2_CHARS);
             if (mirrorChars != 0)
                 DecompressLZ16(sMgBannerFiles[file], mirrorChars + MG_BANNER_SLOT2_CHARS);
-            e->mGfxSlot = 2; // the third banner graphics slot, loaded at MG_BANNER_SLOT2_CHARS
+            e->mGfxSlot = 2;
             sMgBannerGfxSlotUsed[2] = 1;
             break;
         }
@@ -1288,7 +1257,6 @@ void MgBanner::DrawLevelNumber() {
     int x;
     int originX = mX;
     int n;
-    /* the first OAM record's 9-bit signed x, made positive */
     int oamX = mOam->x;
     int w;
     unsigned long left;
@@ -1308,11 +1276,8 @@ void MgBanner::DrawLevelNumber() {
             w += MG_BANNER_DIGIT_W;
         }
     }
-    /* both draws shift left by w/2; w grows 0x10 per power of ten below n */
     x = x - (w >> 1);
-    /* The two-step `left` is load-bearing: `left = originX - (w >> 1)`, an int
-       `left` and a shared `half` all evaluate it after the OAM pointer, 4 words
-       off (measured). */
+
     left = w >> 1;
     left = originX - left;
     Mg_RenderSpriteOn((OamAttr *)mOam, left, mY, mScreen, mPriority);
@@ -1417,9 +1382,6 @@ void MgBanner::StartWaveBurst() {
     Vector2 center(mX << 12, mY << 12);
     Vector2 spawnPos, spawnVel;
 
-    /* The particles' acceleration, which MgFx::UpdateDrift adds to their
-       velocity every frame: built once, on the first burst, then registered
-       for destruction at exit. */
     static Vector2 sBannerWaveFxGravity(0, FX32_CONST(0.046875));
 
     for (i = 0; i < MG_BANNER_BURST_PARTICLES; i++) {
@@ -1832,12 +1794,8 @@ MgBanner::MgBanner() {
     mFileIndex = MG_BANNER_FILE_NUM;
 }
 
-/* __sinit_ov004_020b955c sources: the null member pointer the three
-   per-style tables copy (setup sBannerSetupTable, behavior
-   sBannerUpdateTable, render sBannerDrawTable), and the words the
-   29-entry file-id table copies. */
 extern "C" {
-extern ElemFn __ptmf_null; /* the null member pointer */
+extern ElemFn __ptmf_null;
 }
 
 namespace StaticInitExterns {

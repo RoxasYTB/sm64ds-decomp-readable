@@ -1,12 +1,7 @@
-//cpp
-// Sphere collision query: a dM3dGSph probe sphere (secondary base) swept
-// against the KCL collider registry, with a dBgPi base record for the best
-// hit and mClsnResult1/2/3 holding the floor / wall / underneath hits.
-// DetectClsn and the two registry scans live in d_bg_ch_sph_crr_query.cpp.
 #include "dBgCh_SphCrr.h"
 
-#define SPHCRR_BIT1 2 /* flags bit 1, no SPHCRR_ name */
-#define SPHCRR_CONTACT_MASK (SPHCRR_FLOOR | SPHCRR_WALL | SPHCRR_UNDERSIDE) /* 0x1c */
+#define SPHCRR_BIT1 2
+#define SPHCRR_CONTACT_MASK (SPHCRR_FLOOR | SPHCRR_WALL | SPHCRR_UNDERSIDE)
 
 dBgCh_SphCrr::dBgCh_SphCrr() : mWallRejectHalfExtent(0) {}
 
@@ -15,16 +10,12 @@ dBgCh_SphCrr::~dBgCh_SphCrr()
 }
 
 void dBgCh_SphCrr::SetObjAndSphere(const Vector3 &pos, fx32 radius, dActor_c *actor) {
-    /* through the REFERENCE: a pointer-level upcast makes mwcc emit the
-       null-checked MI adjustment (movs/addne), the ROM's is unconditional */
     ((dM3dGSph &)*this).Set(pos, radius);
     SetActor(actor);
     ResetQuery();
     mMaxNormalY = FX32_ONE;
 }
 
-/* Reset the whole query state: bounds, every flag bit, the base record and
-   all three result slots, then the floor normal (Y back to -0x1000). */
 void dBgCh_SphCrr::ResetQuery() {
     ResetDisplacement();
     flags &= ~SPHCRR_HIT;
@@ -43,7 +34,6 @@ void dBgCh_SphCrr::ResetQuery() {
     mFloorNormal.z = 0;
 }
 
-/* Clear the displacement and the push-out range the scan accumulates. */
 void dBgCh_SphCrr::ResetDisplacement() {
     disp.x = disp.y = disp.z = 0;
     mPushOutMin.x = mPushOutMax.x = 0;
@@ -51,7 +41,6 @@ void dBgCh_SphCrr::ResetDisplacement() {
     mPushOutMin.z = mPushOutMax.z = 0;
 }
 
-/* Widen the push-out range to cover a scan's lowest and highest pushes. */
 void dBgCh_SphCrr::ExpandPushOutBounds(s32 minX, s32 minY, s32 minZ, s32 maxX, s32 maxY, s32 maxZ) {
     if (mPushOutMin.x > minX)
         mPushOutMin.x = minX;
@@ -79,7 +68,6 @@ void dBgCh_SphCrr::ExpandPushOutBounds(s32 minX, s32 minY, s32 minZ, s32 maxX, s
         mPushOutMax.z = maxZ;
 }
 
-/* Commit the accumulated range into the displacement the actor moves by. */
 void dBgCh_SphCrr::UpdateDisplacement() {
     disp.x = mPushOutMin.x + mPushOutMax.x;
     disp.y = mPushOutMin.y + mPushOutMax.y;
@@ -95,8 +83,6 @@ void dBgCh_SphCrr::GetPushOutBounds(Vector3 *outMin, Vector3 *outMax) {
     outMax->z = mPushOutMax.z;
 }
 
-/* Hit-record forwarders for the three result slots (1 = floor, 2 = wall,
-   3 = underneath): one copies the surface hit, one the collider identity. */
 void dBgCh_SphCrr::RecordFloorHit(int triID, SurfaceInfo *src) {
     mClsnResult1.RecordHit(triID, src);
 }
@@ -121,14 +107,12 @@ void dBgCh_SphCrr::SetUnderCollider(int i, int clsnID, dActor_c *owner, dBgW *co
     mClsnResult3.SetCollider(i, clsnID, owner, collider);
 }
 
-/* Save the selected floor normal; the collision scan compares Y first. */
 void dBgCh_SphCrr::SetFloorNormal(const s32 *normal) {
     mFloorNormal.x = normal[0];
     mFloorNormal.y = normal[1];
     mFloorNormal.z = normal[2];
 }
 
-/* Set the query flag byte, dropping the floor/wall/under contact bits (0x1c). */
 void dBgCh_SphCrr::SetQueryFlags(u8 flags_) {
     flags = flags_ & ~SPHCRR_CONTACT_MASK;
 }
@@ -138,9 +122,6 @@ dBgPi *dBgCh_SphCrr::GetFloorResult()
     return &mClsnResult1;
 }
 
-/* Copy a whole hit record into one result slot. The CLPS is copied through
-   a u64 view: a plain struct assignment interleaves its two words with the
-   stores, the ROM loads both first. */
 void dBgCh_SphCrr::SetFloorResult(const dBgPi &result) {
     *reinterpret_cast<u64 *>(&mClsnResult1.surface.clps) =
         *reinterpret_cast<const u64 *>(&result.surface.clps);

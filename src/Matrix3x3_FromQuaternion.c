@@ -1,9 +1,6 @@
 #include "nitro/fx/fx.h"
 #include "math/Matrix.h"
 #include "math/Quaternion.h"
-/* Matrix3x3_FromQuaternion
- * Builds a 3x3 fx32 rotation matrix from quaternion {x,y,z,w}.
- */
 
 void Matrix3x3_FromQuaternion(const struct Quaternion *q, struct Matrix3x3 *mF) {
     mF->m[0][0] = FX32_ONE - ((FX_MUL(q->y, q->y) + FX_MUL(q->z, q->z)) << 1);

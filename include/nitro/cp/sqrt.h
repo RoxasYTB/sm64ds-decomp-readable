@@ -1,21 +1,6 @@
 #ifndef NITRO_CP_SQRT_H
 #define NITRO_CP_SQRT_H
 
-/* NitroSDK's hardware square root (nitro/cp/sqrt.h). CP_SetSqrt* selects the
- * mode and writes the parameter, which starts the root; CP_SetSqrtImm*
- * writes the parameter under the mode already set. CP_GetSqrtResult32 waits
- * on SQRTCNT's busy bit, CP_GetSqrtResultImm32 reads without waiting.
- *
- * Every parameter write in the ROM, mode store included, sits inside an IME
- * bracket: OS_DisableIrq before it, OS_RestoreIrq (a dummy IME read, then the
- * saved value) after it. Divider writes have no bracket. The bracket is
- * spelled on REG_IME here; nitro/os/interrupt.h keeps OS_DisableIrq and
- * OS_RestoreIrq out of its body list so its ~19 includers keep their @NNN
- * numbers.
- *
- * Inline bodies: an includer's compiler-numbered @NNN symbols move with
- * them, so only the files that drive the square-root unit include this. */
-
 #include "types.h"
 #include "nitro/hw/registers.h"
 
@@ -74,4 +59,4 @@ static inline u32 CP_GetSqrtResult32(void) {
     return CP_GetSqrtResultImm32();
 }
 
-#endif /* NITRO_CP_SQRT_H */
+#endif

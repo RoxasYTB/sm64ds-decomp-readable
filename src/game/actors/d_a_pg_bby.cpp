@@ -1,8 +1,3 @@
-//cpp
-/* leftovers:
- * - The state steps stay func_ov072_*. The cartridge has no names
- *   for them.
- */
 #include "daPgBby_c.h"
 #include "SpawnInfo.h"
 #include "daPly_c.h"
@@ -20,46 +15,38 @@
 #include "sound_data.h"
 #include "player_talk_ids.h"
 
-/* Loop bounds: the number of entries each loop walks, named after the array it indexes. */
 #define PG_BBY_NUM_PENGUIN_BABY_ANIMATION_FILES 5
 
-/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define PG_BBY_BEHAVIOR_RESPAWN_TIMER_FRAMES 900
 
-/* Message ids handed to ShowMessage, named after the function that shows each. */
 #define PG_BBY_MSG_STATE_EATEN_UPDATE 0xb2
 
-/* Positions are shifted right by this to build a model or shadow matrix translation. */
 #define PG_BBY_POS_SHIFT 3
 
-/* Opacity (0..31) of the drop shadow. */
 #define PG_BBY_SHADOW_ALPHA 15
-#define PG_BBY_TURN_RATE 0x514 /* ApproachLinear step of its yaw toward the player/target while fleeing and approaching */
-#define PG_BBY_WALK_TURN_RATE 0x2bc /* ... while it walks to its mother */
-#define PG_BBY_FOOT_FRAME_A 9 /* walk-animation frames on which a foot comes down */
+#define PG_BBY_TURN_RATE 0x514
+#define PG_BBY_WALK_TURN_RATE 0x2bc
+#define PG_BBY_FOOT_FRAME_A 9
 #define PG_BBY_FOOT_FRAME_B 0x15
-#define PG_BBY_CRY_FRAME_A 0x10 /* frames of the idle animation on which it squeaks (param1 0 only) */
+#define PG_BBY_CRY_FRAME_A 0x10
 #define PG_BBY_CRY_FRAME_B 0x25
-#define EATEN_STEP_SHOW_MESSAGE 1 /* mSubState while eaten: the carrier says its line... */
-#define EATEN_STEP_WAIT_TALK_END 2 /* ...then lets go once the talk ends... */
-#define EATEN_STEP_WAIT_SPIT 3 /* ...then waits to be spat out */
+#define EATEN_STEP_SHOW_MESSAGE 1
+#define EATEN_STEP_WAIT_TALK_END 2
+#define EATEN_STEP_WAIT_SPIT 3
 #define PG_BBY_PERCENT 100
-#define PG_BBY_IDX_MASK 0xff /* the carry-offset index is a byte */
-#define PG_BBY_BOUNCE_PERCENT 40 /* the spat-out hop keeps this share of the fall speed */
-#define PG_BBY_CARRY_WARIO_OFFSET 2 /* Wario's carry offsets are two entries past Mario's in gPenguinBabyCarryOffsets */
-#define PG_BBY_GROUND_MAX_DROP FX32_CONST(1.5625) /* a step is undone if the ground below it is further than this from the baby */
+#define PG_BBY_IDX_MASK 0xff
+#define PG_BBY_BOUNCE_PERCENT 40
+#define PG_BBY_CARRY_WARIO_OFFSET 2
+#define PG_BBY_GROUND_MAX_DROP FX32_CONST(1.5625)
 
-/* daPgBby_c::mSubState in StateKeepDistance. */
 #define KEEP_STEP_FLEE 0
 #define KEEP_STEP_APPROACH 1
 #define KEEP_STEP_STAND 2
 
-/* daPgBby_c::mSubState in StateDive. */
 #define DIVE_STEP_DIVE 0
 #define DIVE_STEP_SLIDE 1
 #define DIVE_STEP_STAND_UP 2
 
-/* gPenguinBabyStates indices: the state ChangeState installs. */
 #define STATE_KEEP_DISTANCE 0
 #define STATE_DIVE 1
 #define STATE_HELD 2
@@ -67,18 +54,13 @@
 #define STATE_EATEN 4
 #define STATE_SPAT_OUT 5
 
-
-
-/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_YOSHI_MOUTH_A 0x20000
 #define MFLAG_YOSHI_MOUTH_B 0x40000
 
-/* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_PLAYER 191
 #define ACTOR_PENGUIN_MOTHER 257
 
 extern "C" {
-
 extern dClipper gClipper;
 extern Matrix4x3 gViewMtx;
 
@@ -170,25 +152,21 @@ s32 daPgBby_c::CleanupResources()
     return 1;
 }
 
-/* Switch to state `state` and run its enter step. */
 void daPgBby_c::ChangeState(int state) {
     mState = &gPenguinBabyStates[state];
     CallStateEnter();
 }
 
-/* Run the current state's enter step. */
 void daPgBby_c::CallStateEnter() {
     StateFunc *step = &mState->enter;
     (this->**step)();
 }
 
-/* Run the current state's per-frame update step. */
 void daPgBby_c::CallStateUpdate() {
     StateFunc *step = &mState->update;
     (this->**step)();
 }
 
-/* State 0, enter. */
 int daPgBby_c::StateKeepDistanceEnter() {
     mSubState = KEEP_STEP_FLEE;
     mAnmModel.SetAnim((BCA_File *)gPenguinBabyWaitAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
@@ -196,8 +174,6 @@ int daPgBby_c::StateKeepDistanceEnter() {
     return 1;
 }
 
-/* State 0, update: keep a comfortable distance from the closest player,
-   walking away when it comes near and back when it wanders off. */
 int daPgBby_c::StateKeepDistanceUpdate() {
     daPly_c *player;
     int dist;
@@ -262,7 +238,6 @@ int daPgBby_c::StateKeepDistanceUpdate() {
     return 1;
 }
 
-/* State 1, enter: a hop. */
 int daPgBby_c::StateDiveEnter() {
     mHorzSpeed = FX32_CONST(25);
     mSpeed.y = FX32_CONST(12);
@@ -272,7 +247,6 @@ int daPgBby_c::StateDiveEnter() {
     return 1;
 }
 
-/* State 1, update. */
 int daPgBby_c::StateDiveUpdate() {
     switch (mSubState) {
     case DIVE_STEP_DIVE:
@@ -307,7 +281,6 @@ int daPgBby_c::StateDiveUpdate() {
     return 1;
 }
 
-/* State 2, enter: picked up. */
 int daPgBby_c::StateHeldEnter() {
     mAnmModel.SetAnim((BCA_File *)gPenguinBabyWaitAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     mAnmModel.speed = FX32_ONE;
@@ -319,8 +292,6 @@ static inline int IsFlagSet(dActor_c *actor, u32 bit) {
     return (actor->mFlags & bit) != 0;
 }
 
-/* State 2, update: face where the carrier faces; once no longer held, drop
-   to the ground under the carrier and return to state 0. */
 int daPgBby_c::StateHeldUpdate() {
     mAngle.y = mCarrier->mAngle.y;
     mPrevAngle.y = mAngle.y;
@@ -349,7 +320,6 @@ int daPgBby_c::StateHeldUpdate() {
     return 1;
 }
 
-/* State 3, enter. */
 int daPgBby_c::StateWalkToMotherEnter() {
     mAnmModel.SetAnim((BCA_File *)gPenguinBabyWalkAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     mAnmModel.speed = FX32_ONE;
@@ -358,8 +328,6 @@ int daPgBby_c::StateWalkToMotherEnter() {
     return 1;
 }
 
-/* State 3, update: walk to the mother, keeping between 0xc8 and 0xdc
-   units from her. */
 int daPgBby_c::StateWalkToMotherUpdate() {
     int dist = Vec3_Dist(&mPos, &mMother->mPos);
     short tgt = mAngle.y;
@@ -386,7 +354,6 @@ int daPgBby_c::StateWalkToMotherUpdate() {
     return 1;
 }
 
-/* State 4, enter. */
 int daPgBby_c::StateEatenEnter()
 {
     mSubState = 0;
@@ -396,8 +363,6 @@ int daPgBby_c::StateEatenEnter()
     return 1;
 }
 
-/* State 4, update: the carrier's message 0xb2, then wait for the talk to
-   close and be put down. */
 int daPgBby_c::StateEatenUpdate()
 {
     switch (mSubState) {
@@ -446,9 +411,6 @@ int daPgBby_c::StateEatenUpdate()
     return 1;
 }
 
-/* State 5, enter: spat out by Yoshi -- appear 0x50 units in front of the
-   eating player and raycast down from above it. The statement order below
-   is the retail schedule's. */
 int daPgBby_c::StateSpatOutEnter()
 {
     Vector3 from;
@@ -520,7 +482,6 @@ int daPgBby_c::StateSpatOutEnter()
     return 1;
 }
 
-/* State 5, update: fall, bounce once at 40% and settle back into state 0. */
 int daPgBby_c::StateSpatOutUpdate()
 {
     dBgCh_Actr_UpdateContinuous_Veneer(&mWithMeshClsn);
@@ -538,8 +499,6 @@ int daPgBby_c::StateSpatOutUpdate()
     return 1;
 }
 
-/* Place the model: in the carrier's hands (one of four carry offsets) or at
-   the actor, then size the drop shadow by the height above the ground. */
 void daPgBby_c::UpdateModelAndShadow() {
     int idx;
     Matrix4x3 *carry;
@@ -590,7 +549,6 @@ void daPgBby_c::UpdateModelAndShadow() {
     DropShadowRadHeight(mShadowModel, mAnmModel.mat4x3, shadowRadius, shadowHeight, PG_BBY_SHADOW_ALPHA);
 }
 
-/* Wall/floor pass: on a slope, turn horizontal motion into vertical speed. */
 void daPgBby_c::UpdateFloorAndWalls(dBgCh_Actr *clsn) {
     Vector3 floorNormal;
     Vector3 wallNormal;
@@ -614,8 +572,6 @@ static inline int Abs(int v) {
     return v < 0 ? -v : v;
 }
 
-/* Refuse a step onto ground more than 0x1.9 away from the current height:
-   put the actor back where it was last frame. */
 int daPgBby_c::GuardStepHeight() {
     Vector3 v;
 
@@ -640,8 +596,6 @@ int daPgBby_c::GuardStepHeight() {
     return 0;
 }
 
-/* Touched by the player (actor 0xbf): enter state 4 while talking, or
-   state 2 when the player grabs it. */
 int daPgBby_c::CheckCarrierContact()
 {
     daPly_c *a;
@@ -661,14 +615,12 @@ int daPgBby_c::CheckCarrierContact()
     return 1;
 }
 
-/* A diving player nearby startles it into state 1. */
 void daPgBby_c::CheckDive() {
     daPly_c *player = ClosestPlayer();
     if (player->IsDiving())
         ChangeState(STATE_DIVE);
 }
 
-/* Within 0x190 of the mother: state 3. */
 void daPgBby_c::CheckNearMother() {
     dActor_c *mother = mMother;
     if (mother == 0)
@@ -678,8 +630,6 @@ void daPgBby_c::CheckNearMother() {
     ChangeState(STATE_WALK_TO_MOTHER);
 }
 
-/* Respawn: fallen far below the level, or far from home with the timer
-   run out, and off screen -- go back to the spawn position. */
 void daPgBby_c::CheckRespawn() {
     Vector3 out;
     Vector3 scaledPos;
@@ -702,11 +652,6 @@ s32 daPgBby_c::OnYoshiTryEat()
     return YOSHI_EAT_CARRY;
 }
 
-/* NOT WRITTEN HERE ON PURPOSE. The inline destructor in the header
-   emits D1 then D0 -- the cartridge's order -- and no D2. */
-
-/* Runtime asset handles, distinct from NitroFS file IDs. Construction order
- * follows the retail initializer, including each destructor registration. */
 enum PenguinBabyAssetId {
     ASSET_PENGUIN_CHILD_BMD = 0x03ff,
     ASSET_PENGUIN_DIVE_BCA = 0x0400,
@@ -745,7 +690,6 @@ Vector3 gPenguinBabyCarryOffsets[4] = {
     Vector3(0x30000, 0, 0x32000),
 };
 
-/* The registry's typed factory and the actor profile consumed by dActor_c. */
 extern "C" {
 SpawnInfo<daPgBby_c> g_profile_PENGUIN_BABY = {
     daPgBby_c_classInit, 0x0100, 0x0072, 0x00808282, 0x00028000, 0x00028000, 0x01000000, 0x01000000,

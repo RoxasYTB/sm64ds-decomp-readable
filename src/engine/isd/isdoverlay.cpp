@@ -1,69 +1,19 @@
-//cpp
-/* isdoverlay.c: the IS-NITRO debugger's overlay table, from Nintendo's
- * IS-Debugger SDK. It is the only source file the ROM names. The string
- * "isdoverlay.c" is the FILE argument of every assert here,
- * and the assert expressions after it give the
- * field and parameter names this file uses: m_header.m_nInfoCount,
- * m_info[i].m_VMA, m_info[i].m_SIZE, nVMA, nIndex and nWrapSize.
- *
- * The debugger keeps two tables, one for each processor, and sIsdOverlayTables
- * points at them. Only the two editors here read that pointer. FS_LoadOverlayImage
- * (myFS_LoadOverlayImage) records each overlay it loads with _ISDbgLib_RegistOverlayInfo, and
- * FS_EndOverlay removes it again with _ISDbgLib_UnregistOverlayInfo.
- *
- * Why these six functions are one file:
- * - mwccarm emits .text in reverse source order, and the assert line
- *   numbers agree: InsertSlot asserts at line 0x42, DeleteSlot at
- *   0x55, _ISDbgLib_RegistOverlayInfo at 0x121..0x151 and _ISDbgLib_UnregistOverlayInfo at
- *   0x1a9..0x1ca. In ROM order these functions run cf98, d32c, d8c4, d940.
- * - The two editors are the only callers of the other four, and the
- *   isdoverlay.c strings are referenced from these six functions and
- *   nowhere else.
- * - Bottom edge: Isd_IsDebuggerFlagSet tests the debugger flags word for the
- *   print helpers below it. It asserts nothing and nothing here calls it.
- *   Top edge: DisableFiqGetPrevious and DisableIrqGetPrevious are the hand-written IRQ
- *   primitives. CP15 starts.
- *
- * The cartridge has .exceptix records for all six functions, so the
- * original file was built with
- * exceptions on. `#pragma exceptions on` is left out on purpose. rombuild
- * isolates a text-only multi-symbol object like this one and refuses any
- * section other than .text, the same refusal that keeps the pragma out of
- * NMWException.cpp. Without the pragma the records stay ROM bytes. The
- * .text is the same either way.
- *
- * The ROM calls the file .c. This one is .cpp because the shared headers
- * it uses (cstd.h's cstd::__assert, CP15.h's inlines) are C++. The extern
- * "C" block keeps the address names unmangled.
- */
 #include "types.h"
 #include "CP15.h"
 #include "cstd.h"
 #include "isdbglib.h"
 
-#define ISD_NUM_OVERLAY_TABLES 2          /* the ARM9 and ARM7 overlay tables */
-#define ISD_EDIT_MPU_REGION    0x02600029 /* MPU region 7: base 0x02600000, 2 MB (size field 20), enabled */
-#define ISD_OVERLAY_LOCKED     0x80       /* the value written into m_header.lock while a table is edited */
-#define ISD_OVERLAY_EDITING    0x2        /* m_header.flags bit: an edit is in progress */
-#define ISD_ADDR_SPACE_END     0x100000000ULL /* one past the last 32-bit address */
-#define ISD_OVERLAY_MAX_SIZE   0xf0000000 /* an entry at or above this size is rejected */
+#define ISD_NUM_OVERLAY_TABLES 2
+#define ISD_EDIT_MPU_REGION    0x02600029
+#define ISD_OVERLAY_LOCKED     0x80
+#define ISD_OVERLAY_EDITING    0x2
+#define ISD_ADDR_SPACE_END     0x100000000ULL
+#define ISD_OVERLAY_MAX_SIZE   0xf0000000
 
-/* Both editors need these in force: measured, dropping the two opt offs
- * resizes _ISDbgLib_UnregistOverlayInfo and _ISDbgLib_RegistOverlayInfo outright. mwccarm applies a
- * pragma's final state to the whole file, so they cover the four helpers as
- * well, and the helpers compile the same with them. optimize_for_size is the
- * reason DeleteSlot and InsertSlot enter their loops at the test. */
 #pragma opt_common_subs off
 #pragma opt_loop_invariants off
 #pragma optimize_for_size on
 
-/* The table updates below are plain `+=`, `-=` and `&=` on the fields; the
- * (int *) casts they used to go through (LM / LM2, one of them laundering the
- * address through a 64-bit integer) made no difference to the object and are
- * gone. EB(t, n) is entry n of table t, reached as entry 0 of a table based n
- * entries further on; that one is load-bearing -- spelling those updates
- * `t->m_info[n]` instead costs _ISDbgLib_UnregistOverlayInfo ten words and resizes
- * _ISDbgLib_RegistOverlayInfo, so it is the form the ROM's address arithmetic takes. */
 #define EB(t, n) ((struct OverlayTable *)((char *)(t) + ((n) << 4)))
 
 namespace IRQ {
@@ -72,24 +22,13 @@ void SetIRQState(bool);
 }
 
 extern "C" {
-
 struct OverlayInfo {
-    u32 m_VMA;     /* load address */
-    u32 romOffset; /* myFS_LoadOverlayImage passes the overlay's ROM offset */
+    u32 m_VMA;
+    u32 romOffset;
     u32 m_SIZE;
-    u32 unused; /* zeroed on insert, never read */
+    u32 unused;
 };
 
-/* An entry copied whole. C copies any struct with an ldm/stm block move,
- * and so does C++ for a class whose only member is an array. A class of
- * scalar members C++ copies member by member instead (notes/cpp-class-form.md).
- * The block move's register pressure is what gives _ISDbgLib_UnregistOverlayInfo and
- * _ISDbgLib_RegistOverlayInfo their 0x1c- and 0x44-byte frames. Copied as an
- * OverlayInfo, the same source compiles with 0x14 and 0x34, three
- * instructions short in each.
- * Kept (#821 r71): OverlayInfo gives the short frames above. The ROM unit
- * is isdoverlay.c, but this file includes C++ headers, so it cannot be built
- * as C for C's block move. */
 struct OverlayInfoWords {
     u32 w[4];
 };
@@ -98,12 +37,10 @@ inline void CopyInfo(struct OverlayInfo *d, const struct OverlayInfo *s) {
     *(struct OverlayInfoWords *)d = *(const struct OverlayInfoWords *)s;
 }
 
-/* The tag names are coined. The asserts name only m_header,
- * m_nInfoCount and m_info. */
 struct OverlayTableHeader {
     u32 m_nInfoCount;
-    int lock;  /* swp lock word, taken with 0x80 and released with 0 */
-    int flags; /* bit 1 is set while an edit is in progress */
+    int lock;
+    int flags;
     int pad;
 };
 
@@ -125,7 +62,7 @@ struct SavedIntState {
 };
 
 extern struct OverlayTable *sIsdOverlayTables[2];
-extern const char sIsdOverlayFileName[0x15c]; /* the assert strings, starting "isdoverlay.c" */
+extern const char sIsdOverlayFileName[0x15c];
 extern const char sIsdAssertVmaAtOrBelow;
 extern const char sIsdAssertEndAboveVma;
 extern const char sIsdAssertVmaEqual;
@@ -135,16 +72,15 @@ extern const char sIsdAssertSizeInRange[44];
 extern const char sIsdAssertIndexBelowCount[40];
 extern const char sIsdAssertIndexAtMostCount[40];
 
-extern int DisableIrqGetPrevious(void); /* IRQ::SetIRQState(false) entry */
-extern int DisableFiqGetPrevious(void); /* IRQ::SetFIQState(false) entry */
+extern int DisableIrqGetPrevious(void);
+extern int DisableFiqGetPrevious(void);
 extern u32 AtomicSwap(u32 value, void *lock);
 
-/* Open a gap at nIndex: move entries nIndex.. up one and count one more. */
 void OverlayTable::InsertSlot(u32 nIndex) {
     unsigned int n;
     int i;
     if (nIndex > this->m_header.m_nInfoCount) {
-        cstd::__assert(sIsdOverlayFileName, 66, sIsdAssertIndexAtMostCount, 1); /* the assert\'s line in the SDK source */
+        cstd::__assert(sIsdOverlayFileName, 66, sIsdAssertIndexAtMostCount, 1);
     }
     n = this->m_header.m_nInfoCount;
     if (n - nIndex != 0) {
@@ -154,19 +90,16 @@ void OverlayTable::InsertSlot(u32 nIndex) {
     this->m_header.m_nInfoCount++;
 }
 
-/* Delete entry nIndex: move the entries above it down one. */
 void OverlayTable::DeleteSlot(u32 nIndex) {
     unsigned int n;
     if (nIndex >= this->m_header.m_nInfoCount) {
-        cstd::__assert(sIsdOverlayFileName, 85, sIsdAssertIndexBelowCount, 1); /* the assert\'s line in the SDK source */
+        cstd::__assert(sIsdOverlayFileName, 85, sIsdAssertIndexBelowCount, 1);
     }
     this->m_header.m_nInfoCount--;
     for (n = this->m_header.m_nInfoCount; nIndex < n; nIndex++)
         CopyInfo(&this->m_info[nIndex], &this->m_info[nIndex + 1]);
 }
 
-/* Disable IRQ and FIQ, and open MPU data region 7 (0x02600029) for the
- * edit. Saves all three previous states for LeaveEdit. */
 void SavedIntState::EnterEdit() {
     this->irqState = DisableIrqGetPrevious();
     this->fiqState = DisableFiqGetPrevious();
@@ -174,22 +107,12 @@ void SavedIntState::EnterEdit() {
     CP15::MPUDataRegion7(ISD_EDIT_MPU_REGION);
 }
 
-/* Put back what EnterEdit saved. */
 void SavedIntState::LeaveEdit() const {
     CP15::MPUDataRegion7(this->mpuRegion7);
-    /* The saved word is 0 or the previous return, not a normalised bool. */
     ((void (*)(int))IRQ::SetFIQState)(this->fiqState);
     ((void (*)(int))IRQ::SetIRQState)(this->irqState);
 }
 
-/* Record [nVMA, nVMA + size) at ROM offset lma in table type, in address
- * order. Entries it covers are deleted or trimmed, an entry it starts
- * inside is split, and an entry with the same start takes the new ROM
- * offset and size. myFS_LoadOverlayImage (FS_LoadOverlayImage) calls it for each
- * overlay it loads. Returns 0 for a bad type.
- *
- * The asserts index the entries after i as m_info[i + j]. Here j is the
- * absolute index i + 1. */
 int _ISDbgLib_RegistOverlayInfo(OVERLAYPROC type, u32 nVMA, u32 lma, u32 size) {
     unsigned long long end;
     unsigned long long addr64;
@@ -241,16 +164,16 @@ int _ISDbgLib_RegistOverlayInfo(OVERLAYPROC type, u32 nVMA, u32 lma, u32 size) {
                     if (nWrapSize <= 0)
                         break;
                     if (!(pInfo->m_info[j].m_SIZE > (u32)nWrapSize)) {
-                        cstd::__assert(sIsdOverlayFileName, 289, &sIsdAssertSizeAboveWrap, 1); /* the assert\'s line in the SDK source */
+                        cstd::__assert(sIsdOverlayFileName, 289, &sIsdAssertSizeAboveWrap, 1);
                     }
                     EB(pInfo, j)->m_info[0].m_VMA += (u32)nWrapSize;
                     EB(pInfo, j)->m_info[0].romOffset += (u32)nWrapSize;
                     EB(pInfo, j)->m_info[0].m_SIZE -= (u32)nWrapSize;
                     if (!(pInfo->m_info[j].m_SIZE != 0)) {
-                        cstd::__assert(sIsdOverlayFileName, 295, sIsdAssertSizeNonZero, 1); /* the assert\'s line in the SDK source */
+                        cstd::__assert(sIsdOverlayFileName, 295, sIsdAssertSizeNonZero, 1);
                     }
                     if (!(pInfo->m_info[j].m_SIZE < ISD_OVERLAY_MAX_SIZE)) {
-                        cstd::__assert(sIsdOverlayFileName, 296, sIsdAssertSizeInRange, 1); /* the assert\'s line in the SDK source */
+                        cstd::__assert(sIsdOverlayFileName, 296, sIsdAssertSizeInRange, 1);
                     }
                     break;
                 }
@@ -258,11 +181,11 @@ int _ISDbgLib_RegistOverlayInfo(OVERLAYPROC type, u32 nVMA, u32 lma, u32 size) {
         } else if (ea <= nVMA) {
             if (vma64 < (unsigned long long)(u32)ea + pInfo->m_info[i].m_SIZE) {
                 if (!(ea <= nVMA)) {
-                    cstd::__assert(sIsdOverlayFileName, 302, &sIsdAssertVmaAtOrBelow, 1); /* the assert\'s line in the SDK source */
+                    cstd::__assert(sIsdOverlayFileName, 302, &sIsdAssertVmaAtOrBelow, 1);
                 }
                 if (!((unsigned long long)(u32)pInfo->m_info[i].m_VMA + pInfo->m_info[i].m_SIZE >
                       vma64)) {
-                    cstd::__assert(sIsdOverlayFileName, 303, &sIsdAssertEndAboveVma, 1); /* the assert\'s line in the SDK source */
+                    cstd::__assert(sIsdOverlayFileName, 303, &sIsdAssertEndAboveVma, 1);
                 }
                 if (nVMA != pInfo->m_info[i].m_VMA) {
                     u32 ni;
@@ -280,7 +203,7 @@ int _ISDbgLib_RegistOverlayInfo(OVERLAYPROC type, u32 nVMA, u32 lma, u32 size) {
                     srcb->m_info[0].m_SIZE -= dstb->m_info[0].m_SIZE;
                 }
                 if (!(nVMA == pInfo->m_info[i].m_VMA)) {
-                    cstd::__assert(sIsdOverlayFileName, 316, &sIsdAssertVmaEqual, 1); /* the assert\'s line in the SDK source */
+                    cstd::__assert(sIsdOverlayFileName, 316, &sIsdAssertVmaEqual, 1);
                 }
                 if (pInfo->m_info[i].m_SIZE <= size) {
                     found = 1;
@@ -299,7 +222,7 @@ int _ISDbgLib_RegistOverlayInfo(OVERLAYPROC type, u32 nVMA, u32 lma, u32 size) {
                             if (nWrapSize <= 0)
                                 break;
                             if (!(wc > (u32)nWrapSize)) {
-                                cstd::__assert(sIsdOverlayFileName, 337, &sIsdAssertSizeAboveWrap, 1); /* the assert\'s line in the SDK source */
+                                cstd::__assert(sIsdOverlayFileName, 337, &sIsdAssertSizeAboveWrap, 1);
                             }
                             EB(pInfo, k)->m_info[0].m_VMA += (u32)nWrapSize;
                             EB(pInfo, k)->m_info[0].romOffset += (u32)nWrapSize;
@@ -335,11 +258,6 @@ int _ISDbgLib_RegistOverlayInfo(OVERLAYPROC type, u32 nVMA, u32 lma, u32 size) {
     return 1;
 }
 
-/* Remove [nVMA, nVMA + size) from table type (0 or 1; FS_EndOverlay passes
- * its overlay's target processor). An entry inside the range is deleted,
- * and an entry crossing either end is split or trimmed. Interrupts are off
- * and the table's lock word is held for the edit. Returns 0 for a bad
- * type. */
 int _ISDbgLib_UnregistOverlayInfo(OVERLAYPROC type, u32 nVMA, u32 size) {
     unsigned long long end;
     unsigned long long addr64;
@@ -384,10 +302,10 @@ int _ISDbgLib_UnregistOverlayInfo(OVERLAYPROC type, u32 nVMA, u32 size) {
             continue;
 
         if (!(ea <= nVMA)) {
-            cstd::__assert(sIsdOverlayFileName, 425, &sIsdAssertVmaAtOrBelow, 1); /* the assert\'s line in the SDK source */
+            cstd::__assert(sIsdOverlayFileName, 425, &sIsdAssertVmaAtOrBelow, 1);
         }
         if (!((unsigned long long)(u32)pInfo->m_info[i].m_VMA + pInfo->m_info[i].m_SIZE > nVMA)) {
-            cstd::__assert(sIsdOverlayFileName, 426, &sIsdAssertEndAboveVma, 1); /* the assert\'s line in the SDK source */
+            cstd::__assert(sIsdOverlayFileName, 426, &sIsdAssertEndAboveVma, 1);
         }
 
         if (nVMA != pInfo->m_info[i].m_VMA) {
@@ -407,7 +325,7 @@ int _ISDbgLib_UnregistOverlayInfo(OVERLAYPROC type, u32 nVMA, u32 size) {
         }
 
         if (!(nVMA == pInfo->m_info[i].m_VMA)) {
-            cstd::__assert(sIsdOverlayFileName, 439, &sIsdAssertVmaEqual, 1); /* the assert\'s line in the SDK source */
+            cstd::__assert(sIsdOverlayFileName, 439, &sIsdAssertVmaEqual, 1);
         }
 
         if (pInfo->m_info[i].m_SIZE <= size) {
@@ -424,7 +342,7 @@ int _ISDbgLib_UnregistOverlayInfo(OVERLAYPROC type, u32 nVMA, u32 size) {
                     if (nWrapSize <= 0)
                         break;
                     if (!(wc > (u32)nWrapSize)) {
-                        cstd::__assert(sIsdOverlayFileName, 458, &sIsdAssertSizeAboveWrap, 1); /* the assert\'s line in the SDK source */
+                        cstd::__assert(sIsdOverlayFileName, 458, &sIsdAssertSizeAboveWrap, 1);
                     }
                     EB(pInfo, i)->m_info[0].m_VMA += (u32)nWrapSize;
                     EB(pInfo, i)->m_info[0].romOffset += (u32)nWrapSize;
@@ -446,9 +364,6 @@ int _ISDbgLib_UnregistOverlayInfo(OVERLAYPROC type, u32 nVMA, u32 size) {
 }
 }
 
-/* The isdoverlay.c assertion strings: the file name, one message per
-   sanity check, and the compiler's padding between them. The last NUL is
-   the initializer's implicit terminator. */
 extern const char sIsdOverlayFileName[0x15c] =
     "isdoverlay.c\0\0\0\0pInfo->m_info[i].m_VMA <= nVMA\0"
     "\0(u64)pInfo->m_info[i].m_VMA + pInfo->m_info[i].m_SIZE > nVMA\0"

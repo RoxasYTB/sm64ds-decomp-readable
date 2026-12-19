@@ -1,43 +1,3 @@
-/* Hand-edited, against evidence. This file used to carry the
- * "AUTO-GENERATED ... by tools/gen_header.py" banner, which was never true --
- * see notes/runbook-type-reconstruction.md section 2.
- *
- * class ExpandingHeap: 10 matched functions, 1 own field, 16 vtable slots.
- *
- * THE CLASS IS `mHeap::ExpHeap_t', THE ROM'S OWN NAME (RTTI record
- * _ZTIN5mHeap9ExpHeap_tE). `ExpandingHeap' is a typedef
- * kept for the tree's older spelling; see include/Heap.h.
- *
- * ==== IT DERIVES FROM Heap, AND IT DID NOT SAY SO ====
- *
- * The same defect include/SolidHeap.h carried, and the same evidence settles it:
- *
- *   - The RTTI record is kind `si' (single inheritance) with its
- *     base pointing, which is Heap.
- *   - The vtable is a full sixteen slots shadowing Heap's sixteen
- *     one for one: D1, D0, then the fourteen V* in Heap's slot order. Heap's own
- *     2..15 are null, so Heap is abstract and these are its implementations.
- *   - The constructor _ZN5mHeap9ExpHeap_tC1EPvjPNS_6Heap_tEP15NNSiFndHeapHead
- *     calls Heap's constructor first and only then writes 0x14.
- *
- * ==== WHAT AN EXPANDING HEAP IS, NEXT TO A SOLID ONE ====
- *
- * The pair exists because the two allocators trade opposite things. SolidHeap is
- * linear: allocation is a pointer bump, individual blocks can never be freed
- * (VDeallocate crashes), and the three "how much is left" slots all give the
- * same answer because there is only one free region. ExpandingHeap keeps a node
- * list: blocks carry headers, so VSizeof can answer, VDeallocate works, and
- * slots 10/11/12 genuinely differ -- MemoryLeft sums every free node while
- * MaxAllocatableSize reports the largest single one.
- *
- * They also invert on resizing. SolidHeap::VResizeToFit hands its unused tail
- * back to the parent; ExpandingHeap::VResizeToFit returns 0 unconditionally,
- * because a heap whose free space is scattered across a node list has no tail to
- * give.
- *
- * The generator's `fwd' block is dropped -- ExpandingHeap.h's held no stray
- * parameter-name structs, but SolidHeap.h's did, from the same generator.
- */
 #ifndef EXPANDINGHEAP_H
 #define EXPANDINGHEAP_H
 #include "types.h"
@@ -45,41 +5,29 @@
 #include "nnsys/fnd.h"
 
 namespace mHeap {
-
 struct ExpHeap_t : Heap_t {
-    /* The one field of its own. Everything below 0x14 belongs to the base. */
-    NNSFndHeapHandle allocator; /* 0x14 -- the NitroSystem expanded heap that
-                                   hands out this heap's blocks. Its header
-                                   lives inside the arena it manages, at the
-                                   arena's start (NNS_FndCreateExpHeapEx). */
+    NNSFndHeapHandle allocator; 
 
-    /* The constructor's initializer list is the ROM body: construct Heap, then
-       store the allocator pointer. No explicit vtable write belongs in source;
-       CodeWarrior installs this class's vptr between those two steps. */
     ExpHeap_t(void *start, u32 size, Heap_t *root, NNSFndHeapHandle allocator);
 
-    /* Defined as an empty real destructor in the independently enrolled D1 and
-       D0 files. CodeWarrior supplies both this vptr transition and Heap's
-       teardown; objisolate retains the lifecycle variant owned by each file. */
     virtual ~ExpHeap_t();
 
-    virtual void  VDestroy();                       /*  2 */
-    virtual void* VAllocate(u32 size, int align);   /*  3 */
-    virtual void  VDeallocate(void* ptr);           /*  4 */
-    virtual void  VDeallocateAll();                 /*  5 */
-    virtual bool  VIntact();                        /*  6 */
-    virtual void  VRescue();                        /*  7 */
-    virtual u32   VReallocate(void* ptr, u32 size); /*  8 */
-    virtual u32   VSizeof(void* ptr);               /*  9 */
-    virtual u32   VMaxAllocationUnitSize();         /* 10 */
-    virtual u32   VMaxAllocatableSize();            /* 11 */
-    virtual u32   VMemoryLeft();                    /* 12 */
-    virtual u32   VSetNodeID(u32 id);               /* 13 */
-    virtual u32   VGetNodeID();                     /* 14 */
-    virtual u32   VResizeToFit();                   /* 15 */
+    virtual void  VDestroy();
+    virtual void* VAllocate(u32 size, int align);
+    virtual void  VDeallocate(void* ptr);
+    virtual void  VDeallocateAll();
+    virtual bool  VIntact();
+    virtual void  VRescue();
+    virtual u32   VReallocate(void* ptr, u32 size);
+    virtual u32   VSizeof(void* ptr);
+    virtual u32   VMaxAllocationUnitSize();
+    virtual u32   VMaxAllocatableSize();
+    virtual u32   VMemoryLeft();
+    virtual u32   VSetNodeID(u32 id);
+    virtual u32   VGetNodeID();
+    virtual u32   VResizeToFit();
 };
-
-} /* namespace mHeap */
+}
 
 typedef mHeap::ExpHeap_t ExpandingHeap;
 

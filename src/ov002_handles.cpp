@@ -1,9 +1,3 @@
-//cpp
-/* ov002's shared file handles: shells, the Mega Mushroom, the Bob-omb, the
- * Power Flower, the water ring, the number texture and the rest. Defining
- * them here is what emits __sinit_ov002_handles.cpp. Definition order is the
- * retail construction order. */
-
 #include "SharedFilePtr.h"
 
 ModelFile gShellGreenModelFile(0x03c7);
@@ -26,18 +20,11 @@ ModelFile gWarioCapModelFile(0x8014);
 ModelFile gNumberModelFile(0x8009);
 ModelFile gSilverNumberModelFile(0x800b);
 TexSeqFile gNumberTextureSequenceFile(0x800a);
-TexSeqFile gSNumberTextureSequenceFile(0x0453); /* s_number.btp, the silver digits */
+TexSeqFile gSNumberTextureSequenceFile(0x0453);
 ModelFile gAbukuModelFile(0x8004);
 ModelFile gWRingModelFile(0x04aa);
 ModelFile gKokutenModelFile(0x9c0c);
 
-/* First function in ov002. It lives in this file so the TU has a .text section:
- * the handles' initializer is renamed from .text to .init, and a TU with no
- * ordinary function is refused. Defined after the handles so their @ counter
- * is unchanged. Death-state 8, the sibling of
- * dEnemyBase_c::UpdateKillByInvincibleChar: the collision and the model are
- * passed in (either may be null), and the wall test is IsOnWall rather than the
- * ground-and-vertical-speed test. */
 #include "dEnemyBase_c.h"
 #include "dBgCh_Actr.h"
 #include "common.h"
@@ -46,10 +33,10 @@ ModelFile gKokutenModelFile(0x9c0c);
 #include "math/CalcLib.h"
 #include "enemy_death_ids.h"
 
-#define OV002_DEATH_SPAWN_COIN 1 /* flags bit: SpawnCoin on landing */
-#define OV002_DEATH_KILL_TRACK 2 /* flags bit: KillAndTrackInDeathTable on landing */
-#define OV002_DEATH_ENDED     2 /* returned when the death ended this frame */
-#define OV002_POS_TO_MODEL_SHIFT 3 /* the model matrix translation is mPos >> 3 */
+#define OV002_DEATH_SPAWN_COIN 1
+#define OV002_DEATH_KILL_TRACK 2
+#define OV002_DEATH_ENDED     2
+#define OV002_POS_TO_MODEL_SHIFT 3
 
 int dEnemyBase_c::UpdateKillByWallOrGround(dBgCh_Actr *clsn, dExtSimpleModel_c *model, int flags) {
     Vector3 v;

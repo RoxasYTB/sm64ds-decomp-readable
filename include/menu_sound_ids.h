@@ -1,11 +1,6 @@
 #ifndef MENU_SOUND_IDS_H
 #define MENU_SOUND_IDS_H
 
-/* The title menu's sound slots: the index MenuSound_Play, MenuSound_Stop
- * and MenuSound_KeepLoop take, one per entry of gMenuSoundSeqIds
- * (src/ui/menus/dsmt_menu_sound.cpp). Each slot is named after the
- * NCS_SEQARC_SYSTEM sound effect its table entry plays. Slots
- * MENU_SOUND_FIRST_LOOP and up are the looping sounds. */
 #define MENU_SOUND_TITLE_ADVENTURE  0
 #define MENU_SOUND_TITLE_VS         1
 #define MENU_SOUND_TITLE_RECROOM    2
@@ -64,7 +59,7 @@
 #define MENU_SOUND_FACE_REV_LV      55
 #define MENU_SOUND_FACE_EXTEND_LV   56
 
-#define MENU_SOUND_FIRST_LOOP       53 /* MENU_SOUND_TITLE_DRAWLINE */
+#define MENU_SOUND_FIRST_LOOP       53
 #define MENU_SOUND_LOOP_COUNT       4
 #define MENU_SOUND_COUNT            57
 

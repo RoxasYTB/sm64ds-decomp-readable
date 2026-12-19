@@ -1,51 +1,3 @@
-//cpp
-/* daBgSnmBdy_c -- the rolling snowman's body (BIG_SNOWMAN_BODY 274), ov072.
- *
- * A snowball that talks, then rolls. State0 waits for the closest player
- * within 270.0 and starts a talk; State1 shows message 0xb0 and pauses 21
- * frames. State2 rolls along path param1 & 0xff at up to 40.0, growing to
- * scale 1.5, kicking up dust and hurting a Mario it touches while moving.
- * At the path's end it takes State3 if the talker kept up (reached the
- * course point the sinit stores at gBgSnmBdyReachPoint, IsPlayerNearCenter);
- * otherwise State4 rolls on until it falls below Y 0xfe363c80. State3 turns
- * toward the landing point at gBgSnmBdyLandingPoint, and within 380.0 flags
- * BIG_SNOWMAN_HEAD (0x111, mBodyArriving = 1), jumps, and on landing sets off an
- * Earthquake and snaps onto that point. State5 waits until its home is well
- * away from the camera, then respawns there in State0.
- *
- * ov072 is BABY_PENGUIN / BIG_SNOWMAN / SNOWMAN_HEAD / SNOWMAN_BODY. RTTI
- * names this class; the class run is daBgSnmBdy_c..daBgSnmBdy_c_classInit
- * (28 functions), and the factory at daBgSnmBdy_c_classInit allocates exactly
- * sizeof(daBgSnmBdy_c) and ends at the next class's D1.
- *
- * Source is highest-ROM-address first: mwccarm emits ordinary sections in
- * reverse, so the factory leads and the inline destructor, declared last on
- * the class, emits the retail D1/D0 pair at the bottom with no D2. The
- * class-local operator new routes `new daBgSnmBdy_c()` at fBase_c's
- * allocator, so the compiler owns the vptr store.
- *
- * deslop leftovers:
- * - daPly_c::Hurt (HurtPlayer): not declared on daPly_c.h.
- * - dBgCh_Actr_UpdateContinuous_Veneer (UpdateGroundCollision): retail
- *   bl goes to the arm9 veneer, not to UpdateContinuous itself.
- * - GetFloorResult returns an existing polygon through void *. The local
- *   cast names that borrowed dBgPi and accesses its real surface member.
- * - dBgCh_Actr::SetRadius / SetHeight (InitState0, State2) are out of
- *   line. Direct stores to mRadius / mHeight on State2 are 0x1a8 -> 0x1a0
- *   (2 words) and drop those bls.
- * - PlayBank3SoundAt (State3): Sound::Play(NCS_SEQARC_SCENE, id, pos).
- *   Sound::PlayBank3 is the twin, a different function.
- * - gBgSnmBdyModelFile, gBgSnmBdyStates, gBgSnmBdyReachPoint and
- *   gBgSnmBdyLandingPoint are descriptive names. Defining them here makes
- *   mwcc emit the retail initializer itself.
- * - Vec3_Dist, Vec3_HorzDist and Vec3_HorzAngle are declared here on
- *   const void *, so their calls take the address of the X field.
- *
- * The 0/1 values the ROM materializes in HurtPlayer and State5 come from
- * int-returning inline predicates, IsPlayerActor and IsOffScreen.
- * IsPlayerNearCenter's sign-extend/negate/re-extend is the AbsAngle inline.
- */
-
 #include "common.h"
 #include "sound_data.h"
 #include "daBgSnmBdy_c.h"
@@ -64,43 +16,30 @@
 #include "math/CalcLib.h"
 #include "player_talk_ids.h"
 
-/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_CLIP_BEHAVIOR 0x1
 #define MFLAG_OFF_SCREEN 0x8
 
-
-/* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_PLAYER 191
 #define ACTOR_BIG_SNOWMAN_HEAD 273
 
 #define SNM_BDY_UNUSED_TIMER_START 0x5a
-#define SNM_BDY_PARAM_MASK 0xff /* param1's low byte: the path id */
+#define SNM_BDY_PARAM_MASK 0xff
 #define SNM_BDY_TALK_WAIT 21
-#define SNM_BDY_MSG_TALK 0xb0 /* ShowMessage id */
+#define SNM_BDY_MSG_TALK 0xb0
 #define SNM_BDY_GROW_STEP 0x11
-#define SNM_BDY_TURN_SHIFT 2 /* UpdateAngle's divisor argument */
+#define SNM_BDY_TURN_SHIFT 2
 #define SNM_BDY_POS_SHIFT 3
 #define SNM_BDY_SHADOW_ALPHA 0xf
 
-/* Real C++ names. Declared here, not via decl_common.h: that header's
- * other spellings of these symbols collide with this TU. */
-
 extern "C" {
-
-/* arm9 statics this TU reads but does not own. */
 extern dClipper gClipper;
 extern Matrix4x3 gViewMtx;
 }
 
-/* Runtime asset handle, distinct from the NitroFS file ID. */
 enum BgSnmBdyAssetId { ASSET_BIG_SNOWMAN_BODY_BMD = 0x02ad };
 
-/* This TU's statics, in the order the retail initializer builds them. */
 ModelFile gBgSnmBdyModelFile(ASSET_BIG_SNOWMAN_BODY_BMD);
 
-/* daBgSnmBdy_c::mStateValue, the index into gBgSnmBdyStates: the body talks,
- * rolls down its path, jumps onto the head when the player led it there, else
- * rolls off the mountain and comes back home. */
 #define SNM_BDY_STATE_WAIT 0
 #define SNM_BDY_STATE_TALK 1
 #define SNM_BDY_STATE_ROLL 2
@@ -117,32 +56,21 @@ daBgSnmBdy_c::StateEntry gBgSnmBdyStates[6] = {
     {&daBgSnmBdy_c::InitState5, &daBgSnmBdy_c::State5},
 };
 
-/* The course point the talker must reach (State2), and the landing point
- * State3 turns toward and snaps onto (IsPlayerNearCenter measures from it). */
 Vector3 gBgSnmBdyReachPoint(-0xad0000, 0x290000, -0x9d0000);
 Vector3 gBgSnmBdyLandingPoint(-0x1004000, -0x591000, 0x6fe000);
 
-/* The NitroSDK fixed-point products, written as local inlines the way
- * d_s_mg_base.cpp and d_s_mg_pachinko.cpp spell FX_Mul. FX_Mul is a 20.12
- * product rounded at bit 11; FX_Mul32x64c multiplies by a 32.32 constant
- * and rounds at bit 31. */
 static inline int FX_Mul(int v1, int v2) {
-    return (int)(((s64)v1 * v2 + 0x800) >> 12);  /* + 0x800: half of 1 << 12, rounds to nearest */
+    return (int)(((s64)v1 * v2 + 0x800) >> 12);
 }
 
 static inline int FX_Mul32x64c(int v32, s64 v64c) {
-    return (int)(((s64)v32 * v64c + 0x80000000LL) >> 32);  /* + 0x80000000: half of 1 << 32, rounds to nearest */
+    return (int)(((s64)v32 * v64c + 0x80000000LL) >> 32);
 }
 
-/* pi as a 32.32 constant: 0x3.243f6a89. */
 #define FX64C_PI 0x00000003243F6A89LL
 
-/* One full turn of a 16-bit angle, as a 20.12 multiplier. */
 #define ANGLE_FULL_TURN 0xffff
 
-/* dActor_c::mFlags bit 0x08 is written by the framework while the actor is
- * off screen. Actor ID 0xbf is PLAYER. These int-returning predicates are
- * what make the ROM materialize 0/1 before testing it. */
 static inline int IsOffScreen(dActor_c *actor) {
     return (actor->mFlags & MFLAG_OFF_SCREEN) != 0;
 }
@@ -157,18 +85,10 @@ static inline short AbsAngle(short angle) {
     return angle;
 }
 
-/* Reconstructed source-style names. SM64DS preserves this class's RTTI, the
- * BIG_SNOWMAN_BODY registry ID, the descriptor relationship and the factory's
- * behavior; it preserves neither identifier below. */
 daBgSnmBdy_c *daBgSnmBdy_c_classInit() {
     return new daBgSnmBdy_c();
 }
 
-/* The actor profile, in SpawnInfo's layout: fBase_c reads the halfwords at
- * +4/+6 as behavior/render priorities, and dActor_c reads the actor flags at
- * +8 and passes the words at +0xc/+0x10/+0x14/+0x18 to SetRanges as clip
- * offset Y, clip radius, clip distance and far distance. SpawnInfo's field
- * names follow those consumers; the retail values are unchanged. */
 SpawnInfo<daBgSnmBdy_c> g_profile_BIG_SNOWMAN_BODY = {
     daBgSnmBdy_c_classInit,
     0x0112,
@@ -214,9 +134,6 @@ int daBgSnmBdy_c::InitResources()
     return 1;
 }
 
-/* dCc_c comes from the real dCcAc_c chain now that the header types
-   mCylinder; Clear and Update are non-virtual there, so the direct bl is
-   unchanged. */
 int daBgSnmBdy_c::Behavior()
 {
     CallStateBehavior();
@@ -232,22 +149,16 @@ int daBgSnmBdy_c::Render()
     return 1;
 }
 
-/* Vtable slot 12. The ROM body is empty: the override exists only to occupy
- * the slot. */
 void daBgSnmBdy_c::OnPendingDestroy()
 {
 }
 
-/* Vtable slot 3. Releases the one shared file the class holds; it never
- * touches `this`. */
 int daBgSnmBdy_c::CleanupResources()
 {
     gBgSnmBdyModelFile.Release();
     return 1;
 }
 
-/* SetState and its int parameter are inferred spellings. The ROM proves
- * the table indexing, not the original identifier or int-versus-enum type. */
 void daBgSnmBdy_c::SetState(int state)
 {
     mState = &gBgSnmBdyStates[state];
@@ -320,7 +231,7 @@ int daBgSnmBdy_c::State1()
             break;
         mSubstate++;
         break;
-    case 2: /* after the message: counts down mStateTimer */
+    case 2:
         if (DecIfAbove0_Short(&mStateTimer) == 0)
             SetState(SNM_BDY_STATE_ROLL);
         break;
@@ -394,7 +305,7 @@ int daBgSnmBdy_c::State3() {
         mSoundID = Sound::PlayLong(mSoundID, NCS_SEQARC_SCENE, NCS_SE_SCL_ROCKROLL, mCamSpacePos, 0);
         if (distToLanding < FX32_CONST(380)) {
             daBgSnmHed_c *head =
-                (daBgSnmHed_c *)dActor_c::FindWithActorID(ACTOR_BIG_SNOWMAN_HEAD, 0); /* BIG_SNOWMAN_HEAD */
+                (daBgSnmHed_c *)dActor_c::FindWithActorID(ACTOR_BIG_SNOWMAN_HEAD, 0);
             head->mBodyArriving = 1;
             PlayBank3SoundAt(NCS_SE_SCT_GYK_JUMP, &mCamSpacePos);
             mSpeed.y = FX32_CONST(29);
@@ -418,7 +329,7 @@ int daBgSnmBdy_c::State3() {
             mSubstate++;
         }
         break;
-    case 2: /* and any other substate */
+    case 2:
     default:
         break;
     }
@@ -493,9 +404,6 @@ void daBgSnmBdy_c::UpdateModel()
     DropShadowRadHeight(mShadowModel, mShadowMat, mRadius << 1, mRadius << 1, SNM_BDY_SHADOW_ALPHA);
 }
 
-// The P10dBgCh_Actr in that spelling asserts a POINTER parameter. The bytes
-// cannot distinguish a pointer from a reference here -- R10dBgCh_Actr would have
-// matched equally well -- so the parameter type is a disclosed guess.
 void daBgSnmBdy_c::UpdateGroundCollision(dBgCh_Actr *mc)
 {
     Vector3 normal;
@@ -527,7 +435,7 @@ int daBgSnmBdy_c::HurtPlayer()
         pos.x = mPos.x;
         pos.y = mPos.y;
         pos.z = mPos.z;
-        static_cast<daPly_c *>(actor)->Hurt(pos, 2, FX32_CONST(12), 1, 0, 1); /* second argument: hurt strength, above 1 plays the damage voice */
+        static_cast<daPly_c *>(actor)->Hurt(pos, 2, FX32_CONST(12), 1, 0, 1);
     }
     return 1;
 }

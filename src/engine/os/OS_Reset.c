@@ -1,18 +1,3 @@
-/* The reset handshake with the ARM7 (the Nitro SDK's os_reset.c), arm9
- * .text.
- *
- * OS_InitReset installs OSi_CommonCallback on the OS PXI channel. The
- * ARM7's answer to OS_PXI_COMMAND_RESET sets OSi_IsResetOccurred, which
- * OS_ResetSystem spins on; any other command stops the system.
- *
- * pret's pokediamond OS_reset.c defines OS_InitReset, OSi_CommonCallback
- * and OSi_SendToPxi in this order, then OS_ResetSystem and its helpers.
- * mwccarm emits the bodies in reverse, so the ROM runs from OSi_SendToPxi
- * up to OS_InitReset. The rest of the file is
- * ITCM code: config/arm9/itcm/symbols.txt has OSi_DoBoot, OSReadROMArea,
- * OSi_ReloadRomData and OS_ResetSystem, just below MIi_DmaSetParams_wait, and
- * src/OSi_ReloadRomData.c defines OS_ResetSystem.
- */
 #include "types.h"
 #include "nitro/os/system.h"
 #include "nitro/os/reset.h"
@@ -50,9 +35,6 @@ void OSi_CommonCallback(PXIFifoTag tag, u32 data, BOOL err) {
     OS_Terminate();
 }
 
-/* Sends one OS command to the ARM7, retrying until the FIFO takes it.
- * OS_ResetSystem (ITCM, src/OSi_ReloadRomData.c) calls it with
- * OS_PXI_COMMAND_RESET. */
 void OSi_SendToPxi(u16 data) {
     while (PXI_SendWordByFifo(PXI_FIFO_TAG_OS, (u32)data << 8, FALSE))
         ;

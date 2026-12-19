@@ -1,13 +1,9 @@
-//cpp
 #include "types.h"
 #include "msl/string.h"
 #include "BMD_File.h"
 #include "nitro/os/system.h"
 
 extern "C" {
-
-/* The index of the BMD texture called name: the walk over numTextures and
-   the 0x14-byte textures records. */
 int BMD_FindTexture(const BMD_File *tbl, const char *name) {
     u32 count = tbl->numTextures;
     u32 i = 0;

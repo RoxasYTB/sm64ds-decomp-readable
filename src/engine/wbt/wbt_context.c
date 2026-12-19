@@ -1,13 +1,8 @@
-/* NitroSDK wbt_context.c: the wireless-block-transfer protocol state machine,
- * packet bitmaps and packet writers. The library has two translation units;
- * this is the internal context half, with the public API in wbt_api.c. */
 #include "types.h"
 #include "nitro/mi/memory.h"
 #include "private/arm9_wbt.h"
 #include "nitro/wbt.h"
 
-
-/* The receive parser's fields (WBTi_ParsePacket): the byte or word it reads next */
 #define WBT_FIELD_COMMAND        1
 #define WBT_FIELD_TARGET_BMP     2
 #define WBT_FIELD_COUNTER        3
@@ -17,14 +12,13 @@
 #define WBT_FIELD_SEQ_NO         8
 #define WBT_FIELD_USER_DATA      9
 #define WBT_FIELD_USER_DATA_SIZE 10
-#define WBT_BLOCK_ID_LIST_LIMIT  1000 /* ids below it index the block list; from it up they name a registered block */
-#define WBT_PEER_STATE_COMPLETE 2 /* the peer's packet is parsed (1: still parsing) */
-/* the result WBTi_ParsePacket reports with a RES_ERROR callback */
-#define WBT_RESULT_BAD_COMMAND  3 /* the peer's command does not fit the field being read */
-#define WBT_RESULT_BAD_FIELD    4 /* the parser reached a field it does not know */
-#define WBT_RESULT_TRUNCATED    5 /* the packet ended inside a field */
-#define WBT_RESULT_STORE_FAILED 6 /* WBTi_StorePacket refused the data packet */
-#define WBT_SYNC_SIZES_LEN      4 /* the own and peer packet sizes, two halfwords */
+#define WBT_BLOCK_ID_LIST_LIMIT  1000
+#define WBT_PEER_STATE_COMPLETE 2
+#define WBT_RESULT_BAD_COMMAND  3
+#define WBT_RESULT_BAD_FIELD    4
+#define WBT_RESULT_TRUNCATED    5
+#define WBT_RESULT_STORE_FAILED 6
+#define WBT_SYNC_SIZES_LEN      4
 
 int WBTi_StartQueuedCommand(WBTWork *work, void *buf, int size);
 int WBTi_ContinueCommand(WBTWork *work, void *buf, int size);
@@ -59,7 +53,6 @@ int WBTi_WriteResSyncPacket(unsigned char *dst, unsigned short a1, unsigned char
 int WBTi_WriteReqSyncPacket(unsigned char *dst, unsigned short b, unsigned char c, int d, int e);
 int WBTi_WriteReqWaitPacket(void *dst, unsigned short b, char c);
 
-/* wbt_api.c's half of the library. */
 WBTBlockInfoList *WBTi_FindBlockInfo(int key);
 WBTBlockInfoList *WBTi_GetBlockInfoListHead(void);
 void WBTi_SetOwnPacketSize(int v);
@@ -69,8 +62,6 @@ int WBTi_GetPeerPacketSize(void);
 void WBTi_NextCommandCounter(void);
 int WBTi_GetCommandCounter(void);
 
-/* Write a REQ_WAIT: command, target bitmap, counter. The idle packet.
- * Returns the packet length. */
 int WBTi_WriteReqWaitPacket(void *dst, unsigned short b, char c) {
     char *p;
     char *q;
@@ -84,8 +75,6 @@ int WBTi_WriteReqWaitPacket(void *dst, unsigned short b, char c) {
     return q + 1 - dst;
 }
 
-/* Write a REQ_SYNC: command, targets, counter, own then peer packet size.
- * Returns the packet length. */
 int WBTi_WriteReqSyncPacket(unsigned char *dst, unsigned short b, unsigned char c, int d, int e) {
     unsigned char tag = WBT_CMD_REQ_SYNC;
     short val = b;
@@ -102,8 +91,6 @@ int WBTi_WriteReqSyncPacket(unsigned char *dst, unsigned short b, unsigned char 
     return (p4 + sizeof(u16)) - dst;
 }
 
-/* Write a RES_SYNC: command, targets, counter, block count, own then peer packet size.
- * Returns the packet length. */
 int WBTi_WriteResSyncPacket(unsigned char *dst, unsigned short a1, unsigned char a2, short a3, int a4,
                   int a5) {
     unsigned char hdr = WBT_CMD_RES_SYNC;
@@ -123,8 +110,6 @@ int WBTi_WriteResSyncPacket(unsigned char *dst, unsigned short a1, unsigned char
     return (p5 + sizeof(u16)) - dst;
 }
 
-/* Write a REQ_GET_BLOCK: command, targets, counter, block id, packet number.
- * Returns the packet length. */
 int WBTi_WriteReqGetBlockPacket(unsigned char *dst, unsigned short a1, unsigned char a2, unsigned int a3,
                   unsigned int a4) {
     unsigned char hdr = WBT_CMD_REQ_GET_BLOCK;
@@ -142,8 +127,6 @@ int WBTi_WriteReqGetBlockPacket(unsigned char *dst, unsigned short a1, unsigned 
     return (p4 + sizeof(u32)) - dst;
 }
 
-/* Write a RES_GET_BLOCK: command, targets, counter, block id, packet number, n payload bytes.
- * Returns the packet length. */
 int WBTi_WriteResGetBlockPacket(u8 *dst, u16 a, u8 b, int c, int d, const void *p, int n) {
     u32 len;
     u8 kind = WBT_CMD_RES_GET_BLOCK;
@@ -164,8 +147,6 @@ int WBTi_WriteResGetBlockPacket(u8 *dst, u16 a, u8 b, int c, int d, const void *
     return (p5 + len) - dst;
 }
 
-/* Write a REQ_GET_BLOCKINFO: command, targets, counter, list index, packet number.
- * Returns the packet length. */
 int WBTi_WriteReqGetBlockInfoPacket(unsigned char *dst, unsigned short a1, unsigned char a2, unsigned int a3,
                   unsigned int a4) {
     unsigned char hdr = WBT_CMD_REQ_GET_BLOCKINFO;
@@ -183,8 +164,6 @@ int WBTi_WriteReqGetBlockInfoPacket(unsigned char *dst, unsigned short a1, unsig
     return (p4 + sizeof(u32)) - dst;
 }
 
-/* Write a RES_GET_BLOCKINFO: command, targets, counter, list index, packet number, n payload bytes.
- * Returns the packet length. */
 int WBTi_WriteResGetBlockInfoPacket(u8 *dst, u16 a, u8 b, int c, int d, const void *p, int n) {
     u32 len;
     u8 kind = WBT_CMD_RES_GET_BLOCKINFO;
@@ -205,8 +184,6 @@ int WBTi_WriteResGetBlockInfoPacket(u8 *dst, u16 a, u8 b, int c, int d, const vo
     return (p5 + len) - dst;
 }
 
-/* Write a REQ_GET_BLOCK_DONE: command, targets, counter, block id.
- * Returns the packet length. */
 int WBTi_WriteReqGetBlockDonePacket(unsigned char *dst, unsigned short a1, unsigned char a2, unsigned int a3) {
     unsigned char hdr = WBT_CMD_REQ_GET_BLOCK_DONE;
     unsigned short s = a1;
@@ -221,8 +198,6 @@ int WBTi_WriteReqGetBlockDonePacket(unsigned char *dst, unsigned short a1, unsig
     return (p3 + sizeof(u32)) - dst;
 }
 
-/* Write a RES_GET_BLOCK_DONE: command, targets, counter, block id.
- * Returns the packet length. */
 int WBTi_WriteResGetBlockDonePacket(unsigned char *dst, unsigned short b, int c, int d) {
     unsigned char tag = WBT_CMD_RES_GET_BLOCK_DONE;
     short val = b;
@@ -237,8 +212,6 @@ int WBTi_WriteResGetBlockDonePacket(unsigned char *dst, unsigned short b, int c,
     return c3 + sizeof(u32) - dst;
 }
 
-/* Write a REQ_USER_DATA: command, targets, counter, size, the 9 user-data bytes.
- * Returns the packet length. */
 int WBTi_WriteReqUserDataPacket(unsigned char *dst, unsigned short a1, unsigned char a2, const void *a3,
                   unsigned char a4) {
     unsigned char hdr = WBT_CMD_REQ_USER_DATA;
@@ -256,8 +229,6 @@ int WBTi_WriteReqUserDataPacket(unsigned char *dst, unsigned short a1, unsigned 
     return (p4 + WBT_SIZE_USER_DATA) - dst;
 }
 
-/* Write a RES_USER_DATA: command, targets, counter.
- * Returns the packet length. */
 int WBTi_WriteResUserDataPacket(unsigned char *dst, unsigned short v, unsigned char b) {
     unsigned char tag = WBT_CMD_RES_USER_DATA;
     short val = v;
@@ -274,9 +245,6 @@ int sLastSentSeqNo = -1;
 int sLastSentBlockId = -1;
 int sPrevSentSeqNo = -1;
 
-/* The packet of block key to send for a request of packet val: for the block
- * sent last, step past the last two packets sent (wrapping, three tries). Block
- * list indexes (key < 1000) pass through; -1 for an unknown block. */
 int WBTi_ChooseSendSeqNo(unsigned int key, int val) {
     int n;
     WBTBlockInfoList *node;
@@ -298,7 +266,7 @@ int WBTi_ChooseSendSeqNo(unsigned int key, int val) {
                     if (val > q)
                         val = 0;
                     n += 1;
-                    if (n > 2) // gives up after the third step
+                    if (n > 2)
                         break;
                 }
             }
@@ -314,8 +282,6 @@ int WBTi_ChooseSendSeqNo(unsigned int key, int val) {
     return -1;
 }
 
-/* Address of packet idx of block id: in a COMMON block's data, or, for a list
- * index (id < 1000), in that list node itself (the GET_BLOCKINFO payload). */
 char *WBTi_GetPacketData(unsigned int id, int idx) {
     WBTBlockInfoList *node = WBTi_GetBlockInfoListHead();
 
@@ -343,9 +309,6 @@ char *WBTi_GetPacketData(unsigned int id, int idx) {
     return 0;
 }
 
-/* NitroSDK WBT: reset one peer's packet bitmap for a transfer of length
- * bytes into buffer: the packet count (length over the packet size,
- * rounded up), zeroed cursors, then the bitmap words cleared. */
 void WBTi_InitPacketBitmap(WBTPacketBitmap *pkt, int length, unsigned int *bitmap, unsigned char *buffer) {
     int d = WBTi_GetPeerPacketSize();
     int r;
@@ -360,17 +323,12 @@ void WBTi_InitPacketBitmap(WBTPacketBitmap *pkt, int length, unsigned int *bitma
     MI_CpuClear8(bitmap, r);
 }
 
-/* Whether packet i is marked received in the bitmap (WBTi_MarkPacketReceived sets the
- * bit). */
 int WBTi_IsPacketReceived(WBTPacketBitmap *p, int i) {
     int w = p->bitmap[i >> 5];
     i = 1 << (i & WBT_BITMAP_BIT_MASK);
     return (w & i) != 0;
 }
 
-/* Mark packet value received: count it, remember it as the latest, and set
- * its bit. WBTi_ParsePacket calls it once WBTi_StorePacket has copied the packet
- * into the buffer. */
 void WBTi_MarkPacketReceived(WBTPacketBitmap *pkt_bmp, int value) {
     pkt_bmp->recv_count += 1;
     pkt_bmp->current = value;
@@ -378,9 +336,6 @@ void WBTi_MarkPacketReceived(WBTPacketBitmap *pkt_bmp, int value) {
     pkt_bmp->bitmap[value >> 5] |= 1 << (value & WBT_BITMAP_BIT_MASK);
 }
 
-/* The next packet pkt_bmp still lacks, searching on from the one received
- * last (current) and wrapping at count; it is kept in next and returned, or
- * -1 once every bit is set. */
 int WBTi_FindMissingPacket(WBTPacketBitmap *pkt_bmp) {
     int idx = pkt_bmp->current + 1;
     int start;
@@ -391,11 +346,7 @@ int WBTi_FindMissingPacket(WBTPacketBitmap *pkt_bmp) {
     word = pkt_bmp->bitmap + (idx >> 5);
     start = idx;
     bit = idx & WBT_BITMAP_BIT_MASK;
-    /* found/fail gotos kept. The ROM leaves the loop with a forward branch over the found
-       tail to the fail tail, laid out in label order (0x98). Measured: returning from
-       inside the loop, with a for, a break or a do-while, 0x90; breaking to the found
-       tail with `return -1` in the loop, 0x94 (the fail return lands straight after
-       the loop); while (*word & (1 << bit)) with the fail return inside, 0xa0. */
+
     for (;;) {
         if (!(*word & (1 << bit)))
             goto found;
@@ -421,8 +372,6 @@ fail:
     return -1;
 }
 
-/* Copy packet idx (the last one may be short) from dst into the bitmap's
- * receive buffer; 0 if idx is past the packet count. */
 int WBTi_StorePacket(WBTPacketBitmap *pkt_bmp, int idx, const void *dst) {
     int n = WBTi_GetPeerPacketSize();
     int cnt = pkt_bmp->count;
@@ -443,15 +392,6 @@ int WBTi_StorePacket(WBTPacketBitmap *pkt_bmp, int idx, const void *dst) {
     return 1;
 }
 
-/* NitroSDK WBT (wireless block transfer): this raises a system callback for
- * the command a peer sent. `work` is the WBT work area; its system command
- * block (system_cmd, +0x138) is a WBTCommand, named here after the SDK's
- * fields, and `sel` is the peer's command type (PREPARE_SEND_DATA is always
- * raised). The block's command is SYSTEM_CALLBACK.
- *
- * The 0x68-byte per-peer record (peer[], +0x1d4) holds what WBTi_ParsePacket
- * parsed out of that peer's packet; its fields are named after the callback
- * fields they feed. The views are in private/arm9_wbt.h. */
 void WBTi_NotifySystemCallback(WBTWork *work, int sel, int idx, s16 a3) {
     WBTPeerRecord *c = &work->peer[idx];
     WBTCommand *o = &work->system_cmd;
@@ -496,10 +436,6 @@ void WBTi_NotifySystemCallback(WBTWork *work, int sel, int idx, s16 a3) {
     }
 }
 
-/* NitroSDK WBT: peer r2 replied to the running command (self->cmd) with
- * event r1. When the reply carries the command's counter, drop the peer from
- * target_bmp, copy RES_SYNC's sync sizes out of the peer's record and raise the
- * command's callback; once no target is left the command slot is cleared. */
 void WBTi_NotifyCommandResponse(WBTWork *self, int r1, int r2) {
     WBTPeerRecord *e = &self->peer[r2];
     unsigned short mask = 1 << r2;
@@ -540,7 +476,6 @@ void WBTi_NotifyCommandResponse(WBTWork *self, int r1, int r2) {
         self->cmd.command = WBT_CMD_REQ_NONE;
 }
 
-/* Whether this console's aid is set in a packet's target bitmap. */
 static inline int IsTargeted(u16 bmp) {
     if (WBT_GetOwnAid() == -1) {
         return 0;
@@ -551,15 +486,6 @@ static inline int IsTargeted(u16 bmp) {
     }
 }
 
-/* NitroSDK WBT (wireless block transfer): parse one peer's packet into its
- * 0x68-byte record (peer[aid], +0x1d4) and act on it. buf is the packet,
- * size its length; returns the bytes consumed. The parse runs as a field
- * state machine: command (1), target bitmap (2), command counter (3), then by
- * command the list count (4), packet sizes (5), block id (7), sequence number
- * (8), user-data size (10) and the payload address (9). state goes 1 while
- * parsing and 2 once the record is complete. The record's recv is the
- * per-peer packet bitmap that WBTi_IsPacketReceived / WBTi_StorePacket / WBTi_MarkPacketReceived
- * test, store and mark. The views are in private/arm9_wbt.h. */
 int WBTi_ParsePacket(WBTWork *work, int aid, int buf, int size) {
     int consumed;
     int field;
@@ -751,7 +677,7 @@ int WBTi_ParsePacket(WBTWork *work, int aid, int buf, int size) {
             }
             default:
             case 0:
-            case 6: // tag 6 is not a defined command
+            case 6:
                 WBTi_NotifySystemCallback(work, WBT_CMD_RES_ERROR, aid, WBT_RESULT_BAD_FIELD);
                 break;
             }
@@ -761,7 +687,6 @@ int WBTi_ParsePacket(WBTWork *work, int aid, int buf, int size) {
     return consumed;
 }
 
-/* Reply RES_SYNC to peer aid's complete REQ_SYNC, and consume the record. */
 int WBTi_TryResSync(WBTWork *work, int aid, void *buf, int size) {
     WBTPeerRecord *peer;
     unsigned short mask;
@@ -780,9 +705,6 @@ int WBTi_TryResSync(WBTWork *work, int aid, void *buf, int size) {
     return r;
 }
 
-/* NitroSDK WBT: when peer[idx]'s parsed record is a complete
- * REQ_GET_BLOCK_DONE, write the RES_GET_BLOCK_DONE reply (WBTi_WriteResGetBlockDonePacket) for that peer's bit, command counter and block id,
- * and mark the record consumed. */
 int WBTi_TryResGetBlockDone(WBTWork *work, int idx, void *buf, int size) {
     WBTPeerRecord *e;
     unsigned short bit;
@@ -799,7 +721,6 @@ int WBTi_TryResGetBlockDone(WBTWork *work, int idx, void *buf, int size) {
     return r;
 }
 
-/* Reply RES_USER_DATA to peer aid's complete REQ_USER_DATA, and consume the record. */
 int WBTi_TryResUserData(WBTWork *work, int aid, void *buf, int size) {
     WBTPeerRecord *peer = &work->peer[aid];
     unsigned short mask = (1 << aid);
@@ -811,11 +732,6 @@ int WBTi_TryResUserData(WBTWork *work, int aid, void *buf, int size) {
     return ret;
 }
 
-/* NitroSDK WBT: answer a peer's completed GET_BLOCK request (REQ_GET_BLOCK)
- * with one packet of the block. A COMMON block's packet comes straight from
- * the registered data (WBTi_GetPacketData); a USER block's comes from the
- * application, through a PREPARE_SEND_DATA (0xd) system callback on
- * system_cmd. Views are private/arm9_wbt.h's. */
 int WBTi_TryResGetBlock(WBTWork *work, int idx, void *buf, int size) {
     int r6 = 0;
     WBTCommand *sys = &work->system_cmd;
@@ -859,8 +775,6 @@ int WBTi_TryResGetBlock(WBTWork *work, int idx, void *buf, int size) {
     return r6;
 }
 
-/* Reply one packet of the asked block-list entry to peer idx's complete
- * REQ_GET_BLOCKINFO, and consume the record. */
 int WBTi_TryResGetBlockInfo(WBTWork *work, int idx, void *buf, int size) {
     WBTPeerRecord *e = &work->peer[idx];
     int r7 = 0;
@@ -885,13 +799,6 @@ int WBTi_TryResGetBlockInfo(WBTWork *work, int idx, void *buf, int size) {
     return r7;
 }
 
-/* NitroSDK WBT: write the running command's next request packet into buf.
- * SYNC and USER_DATA resend the request. GET_BLOCK and GET_BLOCKINFO ask each
- * target peer for the next packet its receive bitmap still lacks
- * (WBTi_FindMissingPacket), or send it REQ_GET_BLOCK_DONE (WBTi_WriteReqGetBlockDonePacket) once none
- * is missing. The receive state steps a whole peer record at a time, as in
- * WBTi_StartQueuedCommand: indexing work->peer[i] swaps two loop registers, and
- * stepping a WBTPeerRecord pointer adds 0x24 before each call. */
 int WBTi_ContinueCommand(WBTWork *work, void *buf, int size) {
     int ret = 0;
     int i;
@@ -933,16 +840,6 @@ int WBTi_ContinueCommand(WBTWork *work, void *buf, int size) {
     }
     return ret;
 }
-
-/* NitroSDK WBT (wireless block transfer): start the command the application
- * queued. When no command is running (cmd.command == 0) and one is queued,
- * the queued 0x9c-byte WBTCommand is copied over the running one, given the
- * next command counter, and its first request is sent; the queue slot is then
- * cleared. Commands: 2 REQ_SYNC, 4 REQ_GET_BLOCK, 6 REQ_GET_BLOCKINFO,
- * 10 REQ_USER_DATA. A block (or block-info) request first resets each target
- * peer's receive bitmap: GET_BLOCK into the caller's buffer and bitmap
- * tables, GET_BLOCKINFO into the peer record's own bitmap words.
- * The WBTCommand / WBTWork views are in private/arm9_wbt.h. */
 
 int WBTi_StartQueuedCommand(WBTWork *work, void *buf, int size) {
     int t;

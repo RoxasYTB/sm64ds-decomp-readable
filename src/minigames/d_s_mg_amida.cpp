@@ -1,41 +1,3 @@
-//cpp
-/* dScMgAmida_c -- the ladder-lottery (Amida) minigame, ov006, 28 functions.
- *
- * The fifteen functions below Amida_RestoreBgChars came from one-function
- * files. Their bodies are kept as they matched there, with these changes:
- *   - ShuffleGoals, CheckHurryButton, CheckEdgeBoost and StepWalkers
- *     called slot 36 through stand-in vtable structs; they now call
- *     IsVariant2().
- *   - ProbeRung took the two rung ends as int pointers; it now takes them
- *     as by-value Points, the way the pen handler already declared it,
- *     and uses the member names.
- *   - the touch reads index gTouchInfo by player, the form
- *     CheckHurryButton matches under. Indexing the bytes as one flat
- *     array costs it four words.
- *   - each shard's file-wide optimisation pragma is now a push/pop bracket
- *     around its own function.
- *   - StepWalkers was the last to match. It was an unmatched draft from
- *     2026-09-14 and was matched on 2026-10-02.
- *
- * Remaining matching constraints:
- * - StepWalkers steps a char* through the per-walker arrays and spells each
- *   field as element 0 of the stepped pointer
- *   (`((dScMgAmida_c *)p)->mWalkerDelay[0]`). Indexing the member directly
- *   diffs there (see the function). Everything else, Behavior's piece
- *   update included, takes plain members.
- * - StepWalkers keeps both opt pragmas. Without opt_common_subs off the
- *   literal arguments merge; the ROM hoists each one into its own stack
- *   slot ahead of the walker loop. Without opt_strength_reduction off the
- *   delay and walker loops turn index*4 / index*8 into pointer steps.
- * - Amida_RestoreBgChars and Amida_SaveBgChars stay free helpers: the
- *   object pointer they take is never read -- both only copy BG char VRAM --
- *   so membership cannot be proven from the bodies.
- * - The pattern table is five separate
- *   data symbols. mLineColor is named for its only use, the colour
- *   argument of the line-draw helper (always 2).
- */
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum dScMgAmida_c_AssetId {
     ASSET_D_2D_MG_AMIDA_FACE_F_NCG_BIN = 0x000a,
     ASSET_D_2D_MG_AMIDA_FACE_G_NCG_BIN = 0x000b,
@@ -89,17 +51,12 @@ enum dScMgAmida_c_AssetId {
 #include "mg_banner_ids.h"
 #include "mg_limits.h"
 
-/* Behavior's state (mState) and the number of rounds in a game */
 #define AMIDA_SETUP       0
 #define AMIDA_PLAYING     1
 #define AMIDA_RESULT_WAIT 2
 #define AMIDA_FINALE      3
 #define AMIDA_ROUND_COUNT 5
 
-/* The ladder is kept in two byte grids (mInkGrid, mStrokeGrid), one column per
- * screen x and AMIDA_GRID_H rows per column; row = y + AMIDA_GRID_Y_OFFSET, so
- * y runs from -192 to AMIDA_Y_MAX - 1. A cell of mInkGrid holds the number of the line
- * drawn there: 1 and 2 are the lanes, AMIDA_MARK_RUNG_MIN and above the rungs. */
 #define AMIDA_SCREEN_W 256
 #define AMIDA_GRID_H 0x158
 #define AMIDA_GRID_Y_OFFSET 0xc0
@@ -107,21 +64,17 @@ enum dScMgAmida_c_AssetId {
 #define AMIDA_GRID_BYTES (AMIDA_SCREEN_W * AMIDA_GRID_H)
 #define AMIDA_MARK_LANE 2
 #define AMIDA_MARK_RUNG_MIN 3u
-#define AMIDA_MAX_LINES 255 /* mLineCount is a byte */
+#define AMIDA_MAX_LINES 255
 
-/* Four lanes, 64 px apart; a rung joins two neighbours. A stroke that starts
- * and ends within AMIDA_LANE_REACH px of a lane's centre snaps to it. */
 #define AMIDA_NUM_LANES 4
-/* AmidaPattern::rungSkip: how many of the starting rungs the pattern draws. */
 enum { AMIDA_RUNGS_NONE, AMIDA_RUNGS_FIVE, AMIDA_RUNGS_ELEVEN };
-/* AmidaPattern::speedUp: how the speed grows when a round is won. */
 enum { AMIDA_SPEEDUP_NONE, AMIDA_SPEEDUP_EVERY_OTHER, AMIDA_SPEEDUP_EVERY };
 #define AMIDA_BLEND_EV1 6
 #define AMIDA_BLEND_EV2 16
-#define AMIDA_PARAM_MASK 0xff /* param1's low byte picks the variant */
-#define AMIDA_PARAM_VARIANT2 2 /* the low byte of param1 that selects the second Rec Room entry */
-#define AMIDA_SOUND_FADE_FRAMES 5 /* fade-out frames StopMinigameSounds gives the minigame sound player */
-#define AMIDA_PEN_SE_TRACK 4 /* track argument of the pen's scratching sound */
+#define AMIDA_PARAM_MASK 0xff
+#define AMIDA_PARAM_VARIANT2 2
+#define AMIDA_SOUND_FADE_FRAMES 5
+#define AMIDA_PEN_SE_TRACK 4
 #define AMIDA_LANE0_X 0x20
 #define AMIDA_LANE1_X 0x60
 #define AMIDA_LANE2_X 0xa0
@@ -129,83 +82,78 @@ enum { AMIDA_SPEEDUP_NONE, AMIDA_SPEEDUP_EVERY_OTHER, AMIDA_SPEEDUP_EVERY };
 #define AMIDA_LANE_PITCH 0x40
 #define AMIDA_LANE_HALF 0x20
 #define AMIDA_LANE_REACH 0x1f
-#define AMIDA_RUNG_INSET 2 /* a rung's two ends are drawn this far inside the lanes */
-#define AMIDA_MIN_STROKE 16 /* a stroke shorter than this on both axes is not a rung */
-#define AMIDA_BRUSH_WIDE 4   /* PaintSquare brush sizes: while probing and for the lanes, */
-#define AMIDA_BRUSH_NARROW 2 /* and for the rest */
+#define AMIDA_RUNG_INSET 2
+#define AMIDA_MIN_STROKE 16
+#define AMIDA_BRUSH_WIDE 4
+#define AMIDA_BRUSH_NARROW 2
 #define AMIDA_NUM_RUNGS 11
 #define AMIDA_NUM_PIECES 128
-#define AMIDA_RAND_15_MASK 0x7fff /* the random word's top 15 bits, after >> 16 */
+#define AMIDA_RAND_15_MASK 0x7fff
 
-/* Goals at the foot of a lane, in the order of the NCS_SE_MGT_LUIGI_WRONG_x sounds. */
 enum { AMIDA_GOAL_MARIO, AMIDA_GOAL_LUIGI, AMIDA_GOAL_WARIO, AMIDA_GOAL_YOSHI };
 
-/* The 8 neighbours of a grid cell a walker can step to (StepWalker's dir). */
 enum {
     AMIDA_DIR_UP_LEFT, AMIDA_DIR_UP, AMIDA_DIR_UP_RIGHT,
     AMIDA_DIR_LEFT, AMIDA_DIR_RIGHT,
     AMIDA_DIR_DOWN_LEFT, AMIDA_DIR_DOWN, AMIDA_DIR_DOWN_RIGHT
 };
 
-/* Touch areas, px: the hurry button and the two screen-edge zones that speed the walkers up. */
 #define AMIDA_HURRY_LEFT 0x60
 #define AMIDA_HURRY_RIGHT 0xa0
 #define AMIDA_HURRY_TOP 0xa0
 #define AMIDA_HURRY_BOTTOM 0xc0
-#define AMIDA_HURRY_BUTTON_X 128 /* the button sprite's centre */
+#define AMIDA_HURRY_BUTTON_X 128
 #define AMIDA_HURRY_BUTTON_Y 176
 #define AMIDA_EDGE_W 16
 #define AMIDA_EDGE_TOP 0x40
 #define AMIDA_EDGE_BOTTOM 0x80
-#define AMIDA_EDGE_BOOST_FRAMES 5 /* frames in the zone before the boost starts */
-#define AMIDA_SIDE_LEFT_X 8       /* side sprites of the edge zones */
+#define AMIDA_EDGE_BOOST_FRAMES 5
+#define AMIDA_SIDE_LEFT_X 8
 #define AMIDA_SIDE_RIGHT_X 248
 #define AMIDA_SIDE_Y 96
 
-/* Timers and speeds */
-#define AMIDA_WALKER_START_Y 0xd4  /* a walker starts this far above y = 0 */
+#define AMIDA_WALKER_START_Y 0xd4
 #define AMIDA_WALKER_START_Y_V2 0xcc
-#define AMIDA_LANE_TOP_Y_V2 0xb4   /* the lanes are drawn from here down in the second variant */
-#define AMIDA_LINE_END_Y_V2 0x78   /* the lanes end here (mLineEndY) in the second variant, AMIDA_Y_MAX otherwise */
-#define AMIDA_PROGRESS_MAX 500     /* walker progress down the lanes, as 0..500 for the sound's track parameter */
-#define AMIDA_SE_TRACK 6           /* second argument of PlayBank2WithTrackParams, 6 for all walker sounds here */
+#define AMIDA_LANE_TOP_Y_V2 0xb4
+#define AMIDA_LINE_END_Y_V2 0x78
+#define AMIDA_PROGRESS_MAX 500
+#define AMIDA_SE_TRACK 6
 #define AMIDA_SECOND_FRAMES 60
 #define AMIDA_SUCCESS_PAUSE_FRAMES 120
 #define AMIDA_FAIL_PAUSE_FRAMES 30
 #define AMIDA_RESULT_WAIT_FRAMES 60
 #define AMIDA_END_DELAY_FRAMES 180
 #define AMIDA_BANNER_FRAMES 60
-#define AMIDA_SPEED_STEP 5  /* mScrollSpeed grows by this */
-#define AMIDA_SPEED_MAX 100 /* and is capped here */
+#define AMIDA_SPEED_STEP 5
+#define AMIDA_SPEED_MAX 100
 #define AMIDA_SPEED_BASE 0xb
-#define AMIDA_SPEED_UP_FIRST_STAGE 0x13 /* from this level on, the speed also grows every 10 levels */
+#define AMIDA_SPEED_UP_FIRST_STAGE 0x13
 #define AMIDA_STAGES_PER_STEP 10
-#define AMIDA_HURRY_SPEED_BASE 0x20 /* hurry: speed added per frame, plus AMIDA_SPEED_STEP per round */
-#define AMIDA_ACCUM_MASK 0xf        /* mScrollAccum counts 16 per walker step */
-#define AMIDA_LEVEL_LIMIT 0x7cf     /* mLevel stops growing here */
-#define AMIDA_LEVEL_MAX 0x270e      /* and is clamped to this */
-#define AMIDA_PIECE_LIFE 16         /* frames a confetti piece lives */
+#define AMIDA_HURRY_SPEED_BASE 0x20
+#define AMIDA_ACCUM_MASK 0xf
+#define AMIDA_LEVEL_LIMIT 0x7cf
+#define AMIDA_LEVEL_MAX 0x270e
+#define AMIDA_PIECE_LIFE 16
 #define AMIDA_TOP_SCREEN_Y_OFFSET 0x20
-#define AMIDA_LEVEL_SHUFFLE 10      /* level at which the pattern is picked at random */
+#define AMIDA_LEVEL_SHUFFLE 10
 #define AMIDA_V2_LAST_PATTERN 7
-#define AMIDA_RANDOM_PATTERN_FIRST 4 /* the random patterns are 4 to 8 */
+#define AMIDA_RANDOM_PATTERN_FIRST 4
 #define AMIDA_RANDOM_PATTERN_COUNT 5
 #define AMIDA_LAST_PATTERN 9
 #define AMIDA_INK_COLOR 2
-/* Animation, in frames */
-#define AMIDA_ANIM_STEP_FRAMES 6   /* a lane's winner animation shows each frame this long, */
-#define AMIDA_ANIM_FRAMES 14       /* over this many frames */
-#define AMIDA_FLASH_FRAMES 12      /* the board's frames before the pause */
+#define AMIDA_ANIM_STEP_FRAMES 6
+#define AMIDA_ANIM_FRAMES 14
+#define AMIDA_FLASH_FRAMES 12
 #define AMIDA_FLASH_HOLD 6
 #define AMIDA_FLASH_STEP 4
-#define AMIDA_FLASH_HOLD_FAST 5    /* the same once the lane's wrong-goal flash is armed */
+#define AMIDA_FLASH_HOLD_FAST 5
 #define AMIDA_FLASH_STEP_FAST 2
 #define AMIDA_LANE_SPRITE_DY 4
 #define AMIDA_BOARD_SPRITE_Y 184
 #define AMIDA_GOAL_ROW_Y 120
 #define AMIDA_TALLY_X 0xe0
 #define AMIDA_TALLY_Y 0x14
-#define AMIDA_BG_CHAR_BYTES 0x6000   /* one BG0 character block, copied to and from its saved image */
+#define AMIDA_BG_CHAR_BYTES 0x6000
 #define AMIDA_BG_CHAR_SAVE 0xc000
 #define AMIDA_BG_PALETTE_OFFSET 0x60
 #define AMIDA_BG_PALETTE_BYTES 0x1a0
@@ -213,12 +161,11 @@ enum {
 #define AMIDA_BG_PRIORITY_BACK 3
 #define AMIDA_BANNER_X 0x80
 #define AMIDA_BANNER_Y 0x60
-#define AMIDA_RUNG_Y_OFFSET 0x20   /* rungs of the starting pattern are drawn this far above their listed y */
+#define AMIDA_RUNG_Y_OFFSET 0x20
 #define AMIDA_EXTRA_RUNG_MID_Y 0x2d
 #define AMIDA_EXTRA_RUNG_SIDE_Y 0x5a
 
 extern "C" {
-/* --- shared ov004 and main helpers --- */
 extern void Mg_RenderSpriteBoth(OamAttr *a0, int a1, int a2, int a3, int a4);
 extern void FreeGfxSlotsById(int a);
 extern u32 LoadCompressedFileAt(int fileID, void *target);
@@ -226,26 +173,18 @@ extern void *LoadFile(int handle);
 extern void SetSubBg2Offset(int a, int b);
 extern int GetGameLanguage(void);
 
-/* --- the class's own functions defined below --- */
-
-/* --- data --- */
 extern u8 gMainScreenLayers;
 extern u8 gSubScreenLayers;
 extern s32 gFrameStep;
 
-/* One 0x1c-byte pattern record, indexed by mPatternIndex. Every field but
-   walkerStagger also carries a linker label of its own (noted beside it);
-   the readers reach them all through sAmidaPatterns. walkerStagger (+0x14)
-   has none: the round setup multiplies it by 0x3c and the walker index into
-   mWalkerDelay, so it is the seconds between walkers. */
 struct AmidaPattern {
-    s32 walkerCount;   /* 0x00 sAmidaPatterns */
-    s32 goalShuffle;   /* 0x04 sAmidaPatternGoalShuffle */
-    s32 speed;         /* 0x08 sAmidaPatternSpeeds */
-    s32 rungSkip;      /* 0x0c sAmidaPatternRungSkip */
-    s32 extraRungs;    /* 0x10 sAmidaPatternExtraRungs */
-    s32 walkerStagger; /* 0x14 */
-    s32 speedUp;       /* 0x18 sAmidaPatternSpeedUp */
+    s32 walkerCount;
+    s32 goalShuffle;
+    s32 speed;
+    s32 rungSkip;
+    s32 extraRungs;
+    s32 walkerStagger;
+    s32 speedUp;
 };
 typedef char AmidaPattern_size_must_be_0x1c[sizeof(AmidaPattern) == 0x1c ? 1 : -1];
 extern const AmidaPattern sAmidaPatterns[10] = {
@@ -297,37 +236,16 @@ extern AmidaRenderPeriods sAmidaRenderPeriods;
 
 #pragma defer_codegen off
 
-/* Empty: the compiler tears the four member arrays down in reverse
-   declaration order through __cxa_vec_cleanup -- the 0x80 pieces (with
-   dScMgAmida_c_Piece's destructor), then the lane velocities, the lane
-   positions and the cells (with Vector2's, Vector2::~Vector2). D1
-   stores the vptr and ends in dScMgBase_c's D2; D0 repeats the same body and
-   adds the delete. */
 dScMgAmida_c::~dScMgAmida_c() {}
 
-/* dScMgAmida_c_Piece's empty inline destructor (dScMgAmida_c.h), emitted
-   here, after the class destructor that first uses it. */
-
-/* Slot 35, the family's only override of it. The base asks whether the low
-   byte of fBase_c::param1 is nonzero; this asks whether it is exactly 1.
-   Nothing in this class calls it; the callers are in dScMgCoin_c,
-   dScMgPanel_c, dScMgSound_c and dScMgSnowball_c. */
 int dScMgAmida_c::IsAltVariant() {
     return (param1 & AMIDA_PARAM_MASK) == 1;
 }
 
-/* Slot 36, this class's own: whether the low byte of param1 (the menu
-   entry's sceneParam) is 2. The Rec Room lists Amida twice, and its second
-   entry (row 24) passes 2 (notes/minigames/runtime-checks.md, IsAltVariant),
-   so this picks that variant. IsAltVariant above is the == 1 test (the
-   base's own asks only for nonzero). */
 int dScMgAmida_c::IsVariant2() {
     return ((param1) & AMIDA_PARAM_MASK) == AMIDA_PARAM_VARIANT2;
 }
 
-/* Slot 31: the sub screen's BG1 set up for this game. Same shape as the
-   base's, with 4 for the BG1CNT base bits and this class's own language
-   table. Not a Kill; see the slot-31 block in include/dScMgBase_c.h. */
 void dScMgAmida_c::InitSubScreenBg() {
     int language;
     void *chars;
@@ -343,11 +261,6 @@ void dScMgAmida_c::InitSubScreenBg() {
     LoadCompressedFileAt(ASSET_D_2D_MG_BG_OPTION_NSC_BIN, G2S_GetBG1ScrPtr());
 }
 
-/* Refills and shuffles mLaneResult. When IsVariant2() holds, the entries
-   come from the pattern index, are copied to mLaneWants, and the table is
-   reshuffled until it differs somewhere from that copy as seen through
-   mLanePerm; otherwise the first count entries (at most 4) are 1 and
-   the rest 0, shuffled once. */
 void dScMgAmida_c::ShuffleGoals(int count) {
     int i;
     int k;
@@ -364,8 +277,8 @@ void dScMgAmida_c::ShuffleGoals(int count) {
             mLaneResult[3] = AMIDA_GOAL_YOSHI;
             break;
         case 1:
-        case 3: // patterns 1, 3 and 5 share this goal layout
-        case 5: // pattern 5
+        case 3:
+        case 5:
             mLaneResult[0] = AMIDA_GOAL_MARIO;
             mLaneResult[1] = AMIDA_GOAL_MARIO;
             mLaneResult[2] = AMIDA_GOAL_LUIGI;
@@ -415,8 +328,7 @@ void dScMgAmida_c::ClearStroke() {
     int row = 0;
     int col;
     int rowoff = 0;
-    /* Kept: the integer add of rowoff to the loaded base; the plain
-       `mStrokeGrid + rowoff + col` spelling DIFFs here (measured 2026-11-08). */
+
     for (; row < AMIDA_SCREEN_W; row++) {
         for (col = 0; col < AMIDA_GRID_H; col++) {
             unsigned char *base = mStrokeGrid;
@@ -430,15 +342,7 @@ void dScMgAmida_c::ClearStroke() {
     mLineStartSet = 0;
 }
 
-/* Slot 34 probes or paints the ladder grid. Its first coordinate is the
-   horizontal lane position; the grid is stored by x, then by y + 0xc0.
-   In probe mode, a diagonal also tests the two adjacent cells so it cannot
-   slip between occupied cells. Marks of 3 or above are drawn rungs.
-
-   The fourth argument is unused: this override chooses a brush size of 2
-   or 4 before calling the base implementation. */
-void dScMgAmida_c::PaintSquare(int brushX, int brushY, int colour, int /* size */) {
-
+void dScMgAmida_c::PaintSquare(int brushX, int brushY, int colour, int ) {
     u8 lineEndSet;
     u8 setupInk;
     int gridY;
@@ -635,10 +539,6 @@ static inline int Abs(int v) {
     return v < 0 ? -v : v;
 }
 
-/* The pen handler: follows the stylus while it is down, and on release
-   turns the stroke into a rung between two neighbouring lanes, probed with
-   ProbeRung before it is painted. Point's special members are
-   what shape the calls; see include/dScMgAmida_c.h. */
 void dScMgAmida_c::HandlePen() {
     int oldX;
     int oldY;
@@ -880,8 +780,6 @@ void dScMgAmida_c::HandlePen() {
     }
 }
 
-/* Probes the rung from p1 to p2 without painting it: slot 34 runs in probe
-   mode over the line and reports whether any cell it crosses is taken. */
 int dScMgAmida_c::ProbeRung(Point p1, Point p2) {
     int startY, startX;
     this->mProbeHit = 0;
@@ -903,7 +801,6 @@ int dScMgAmida_c::StepWalker(int walker, int dir) {
     gridX = mWalkerCell[walker].x;
     gridY = mWalkerCell[walker].y + AMIDA_GRID_Y_OFFSET;
 
-    // Directions run across a 3x3 neighbourhood, skipping the centre.
     switch (dir) {
     case AMIDA_DIR_UP_LEFT:
         gridX--;
@@ -970,40 +867,11 @@ int dScMgAmida_c::StepWalker(int walker, int dir) {
     }
 }
 
-/* The per-step routine Behavior runs mScrollAccum / 16 times a frame:
-   counts down mWalkerDelay, then steps each walker along the drawn lines
-   with StepWalker; once every walker is in (mWalkersDone reaches
-   mWalkerCount) it closes the round.
-   The `if (mRoundCount >= 5)` arm returns on its own while the
-   0x1e path and the next-round store share the one `return` after the
-   `reachedGoal == 1` if/else. That keeps the two arms in different blocks, so
-   mwccarm keeps the ROM's branch there instead of predicating it
-   (notes/mwccarm-codegen.md 6cn). */
-/* Both kept: measured 2026-11-06, StepWalkers is the only function this
-   bracket reaches and its size changes when EITHER setting goes back on.
-   The `sceneBytes` slot pointers stay too: the ROM forms each one as
-   (this + i*stride) + offset, and &mWalkerDelay[i] / &mWalkerCell[i] /
-   &mWalkerDone[i] put the offset first, 0xe4c against 0xe48 (2026-11-16).
-   Round 18, common subexpressions on (strength reduction still off): 0xe54
-   as written; the eight walker-x pointers as &mWalkerCell[walker].x 0xe14,
-   the literal stack slots then right but each case's x compares sharing the
-   walkerX address; only the two goal-check pointers typed 0xe40. Without
-   strength reduction off it is 0xe8c.
-   Round 20 (2026-11-16, both pragmas kept): the delay loop as a plain
-   `if (mWalkerDelay[i] > 0) mWalkerDelay[i]--;` 0xe4c; `Vector2 &cell =
-   mWalkerCell[walker]` for walkerY / the first walkerX 0xe44, 8 words off
-   (the ROM keeps this + walker * 8 in a register and adds 0x4664 / 0x4660
-   to it; the reference adds 0x4660 first); &mWalkerDone[walker],
-   &mWalkerMark[walker] and &mWalkerDir[walker] alone 0xe48 but 9 words off;
-   every slot pointer typed 0xe4c (s8 * for the two byte arrays the same). */
 #pragma push
 #pragma opt_strength_reduction off
-/* Kept (#821 r79): walker x pointers taken off ent, and the delay loop indexed as
-   mWalkerDelay[delayIndex]--, are 0xe44 and 0xe54 against 0xe48. */
+
 #pragma opt_common_subs off
 void dScMgAmida_c::StepWalkers() {
-    /* Kept (#821 r73): every slot pointer as &mWalkerX[walker] is 0xe4c of
-       0xe48; the ROM forms (this + i * stride) + offset. */
     char *sceneBytes = (char *)this;
     s32 delayIndex;
     s32 walker;
@@ -1377,7 +1245,6 @@ void Amida_RestoreBgChars(void *) {
     MI_CpuCopy16((char *)G2S_GetBG0CharPtr() + AMIDA_BG_CHAR_BYTES, subChars, AMIDA_BG_CHAR_BYTES);
 }
 
-/* The scene pointer its caller passes is never read. */
 void Amida_SaveBgChars(void *) {
     char *mainChars = (char *)G2_GetBG0CharPtr() + AMIDA_BG_CHAR_SAVE;
     MI_CpuCopy16(G2_GetBG0CharPtr(), mainChars, AMIDA_BG_CHAR_BYTES);
@@ -1385,8 +1252,6 @@ void Amida_SaveBgChars(void *) {
     MI_CpuCopy16(G2S_GetBG0CharPtr(), subChars, AMIDA_BG_CHAR_BYTES);
 }
 
-/* Both four-lane shuffles keep the generator's value in `rand` and mask it
- * at the multiply: through MG_RAND the function grows by a word. */
 void dScMgAmida_c::InitWalkers() {
     int i;
     int j;
@@ -1422,8 +1287,8 @@ void dScMgAmida_c::InitWalkers() {
                     this->mLaneWants[3] = AMIDA_GOAL_YOSHI;
                     break;
                 case 1:
-                case 3: // patterns 1, 3 and 5 share this goal layout
-                case 5: // pattern 5
+                case 3:
+                case 5:
                     this->mLaneWants[0] = AMIDA_GOAL_MARIO;
                     this->mLaneWants[1] = AMIDA_GOAL_MARIO;
                     this->mLaneWants[2] = AMIDA_GOAL_LUIGI;
@@ -1611,8 +1476,7 @@ void dScMgAmida_c::SetupRound() {
 
     mSetupInk = 1;
     mLineCount = 1;
-    /* Both buffers are cleared through a raw read of the pointer: indexing
-       mStrokeGrid and mInkGrid as members changes the code. */
+
     {
         int i, j, off;
         for (i = 0, off = 0; i < AMIDA_SCREEN_W; i++, off += AMIDA_GRID_H) {
@@ -1647,7 +1511,7 @@ void dScMgAmida_c::SetupRound() {
 
     if (shuffle == 1) {
         if (IsVariant2() != 0) {
-            int remaining = 3; // rungs left out in the second variant
+            int remaining = 3;
             do {
                 int idx = MG_RAND(AMIDA_NUM_RUNGS);
                 if (skip[idx] == 0) {
@@ -1661,10 +1525,10 @@ void dScMgAmida_c::SetupRound() {
             case AMIDA_RUNGS_NONE:
                 break;
             case AMIDA_RUNGS_FIVE:
-                skip[MG_RAND(5)] = 1; // one of the first five rungs
+                skip[MG_RAND(5)] = 1;
                 break;
             case AMIDA_RUNGS_ELEVEN: {
-                int count = MG_RAND(3) + 1; // skips one to three rungs, picked at random, from the eleven
+                int count = MG_RAND(3) + 1;
                 int j = 0;
                 if (count > 0) {
                     do {
@@ -1686,11 +1550,11 @@ void dScMgAmida_c::SetupRound() {
             switch (mPatternIndex) {
             case 0:
             case 1:
-            case 2: // patterns 0-2 draw every rung
+            case 2:
                 sel2 = AMIDA_RUNGS_NONE;
                 break;
-            case 3: // patterns 3 and 4 may skip one of the first five rungs
-            case 4: // same as pattern 3
+            case 3:
+            case 4:
                 sel2 = AMIDA_RUNGS_FIVE;
                 break;
             default:
@@ -1706,7 +1570,7 @@ void dScMgAmida_c::SetupRound() {
             break;
         case AMIDA_RUNGS_FIVE: {
             int i;
-            for (i = 0; i < 5; i++) { // the first five rungs
+            for (i = 0; i < 5; i++) {
                 if (skip[i] == 0) {
                     int x = rungs.e[i].x;
                     int y = rungs.e[i].y - AMIDA_RUNG_Y_OFFSET;
@@ -1716,7 +1580,7 @@ void dScMgAmida_c::SetupRound() {
             break;
         }
         case AMIDA_RUNGS_ELEVEN:
-        case 3: { // a rungSkip value of 3 draws all eleven rungs like AMIDA_RUNGS_ELEVEN
+        case 3: {
             int i;
             for (i = 0; i < AMIDA_NUM_RUNGS; i++) {
                 if (skip[i] == 0) {
@@ -1948,7 +1812,6 @@ s32 dScMgAmida_c::Behavior() {
             InitWalkers();
         }
         mState = AMIDA_PLAYING;
-        // fall through
     case AMIDA_PLAYING:
         CheckEdgeBoost();
         CheckHurryButton();
@@ -1958,7 +1821,7 @@ s32 dScMgAmida_c::Behavior() {
                 mScrollAccum += mRoundCount * AMIDA_SPEED_STEP + AMIDA_HURRY_SPEED_BASE;
             }
         } else if (mEdgeBoost == 1) {
-            mScrollAccum += AMIDA_SPEED_MAX; // the edge boost runs at top speed
+            mScrollAccum += AMIDA_SPEED_MAX;
         } else {
             mScrollAccum += mScrollSpeed;
         }
@@ -2055,12 +1918,9 @@ s32 dScMgAmida_c::Behavior() {
             if (mPieces[piece].active != 0) {
                 mPieces[piece].pos.x += mPieces[piece].vel.x;
                 mPieces[piece].pos.y += mPieces[piece].vel.y;
-                /* The explicit const conversion is load-bearing: left
-                   implicit, mwcc strength-reduces &mPieces[piece].vel into a
-                   second induction register for this call and Behavior
-                   grows from 0x774 to 0x77c (measured 2026-11-19). */
+
                 speed = ((const Vector2 *)&mPieces[piece].vel)->Len();
-                speed = speed * 7 / 8; // 7/8 of the speed each frame
+                speed = speed * 7 / 8;
                 if (mPieces[piece].vel.Normalize() != 0)
                     mPieces[piece].vel.Scale(speed);
                 mPieces[piece].timer += 1;
@@ -2087,11 +1947,7 @@ s32 dScMgAmida_c::Behavior() {
                             mPieces[slot].pos.y = FX_MUL(cosB, FX_MUL(FX32_CONST(8), sinA));
                             mPieces[slot].pos.x += mLanePos[j].x;
                             mPieces[slot].pos.y += mLanePos[j].y;
-                            /* (int)cosA: without the cast, or with cosA
-                               declared int, Behavior differs by 13 words.
-                               Kept (#821 r81): re-measured, the plain cosA
-                               still differs; cosA is a local, so no accessor
-                               or block-copy lever applies. */
+
                             mPieces[slot].vel.x = FX_MUL(cosB, FX_MUL(FX32_ONE, (int)cosA));
                             mPieces[slot].vel.y = FX_MUL(cosB, FX_MUL(FX32_ONE, sinA));
                         }
@@ -2109,7 +1965,6 @@ s32 dScMgAmida_c::Behavior() {
     return 1;
 }
 
-/* Slot 18: counts a win (arg 0) or resets the score, then sets up the next board. */
 void dScMgAmida_c::StartRound(int arg) {
     if (arg == MG_STATE_ROUND_CLEAR) {
         if (mLevel < AMIDA_LEVEL_LIMIT) {
@@ -2252,12 +2107,11 @@ s32 dScMgAmida_c::InitResources() {
     }
 
     mPatternIndex = 0;
-    mScore = mLevel * AMIDA_ROUND_COUNT; // a round of play completes AMIDA_ROUND_COUNT rounds
+    mScore = mLevel * AMIDA_ROUND_COUNT;
     SetupRound();
     return 1;
 }
 
-/* Returns before the base call too when vfSuccess != 2, as the ROM does. */
 void dScMgAmida_c::AfterCleanupResources(u32 vfSuccess) {
     if (vfSuccess != FBASE_PROCESS_SUCCESS)
         return;
@@ -2266,40 +2120,24 @@ void dScMgAmida_c::AfterCleanupResources(u32 vfSuccess) {
     dScMgBase_c::AfterCleanupResources(vfSuccess);
 }
 
-/* `new` inlines the implicit constructor: dScMgBase_c's C2, this class's
-   vptr, then the four member arrays in declaration order through
-   __cxa_vec_ctor -- the cells, lane positions and lane velocities with
-   Vector2's structors, the pieces with dScMgAmida_c_Piece's. */
 void *dScMgAmida_c_classInit(void) {
     return new dScMgAmida_c;
 }
 
-/* dScMgAmida_c_Piece's empty inline constructor (dScMgAmida_c.h), emitted
-   here, after the factory that first uses it. */
-
-/* Runtime asset handles in GetGameLanguage order. These are IDs in the
- * overlay 0 file table, not NitroFS file numbers. */
 int sAmidaOptionNcgByLanguage[5] = {
     ASSET_D_2D_MG_OPTION_NCG_BIN,   ASSET_D_2D_MG_OPTION_S_NCG_BIN, ASSET_D_2D_MG_OPTION_F_NCG_BIN,
     ASSET_D_2D_MG_OPTION_G_NCG_BIN, ASSET_D_2D_MG_OPTION_I_NCG_BIN,
 };
 
-/* RenderBoard copies all thirteen frame selectors before drawing. */
 AmidaBoardFrames sAmidaBoardAnimationFrames = {{0, 1, 2, 3, 2, 1, 0, 1, 2, 3, 2, 1, 0}};
 
-/* Render copies this entire block, then indexes it by lane. That access
- * and the fourteen-word extent are preserved; the original grouping of
- * these values is not established by the observed lane accesses alone. */
 AmidaRenderPeriods sAmidaRenderPeriods = {{2, 1, 1, 1, 2, 2, 2, 2, 2, 2, 2, 1, 1, 1}};
 
-/* Initial rung endpoints used by the five- and eleven-rung line loops. */
 AmidaInitialRungs sAmidaInitialRungPositions = {{
     {32, -135}, {160, -135}, {96, -90}, {32, -45},  {160, -45}, {96, -120},
     {32, -105}, {160, -105}, {32, -75}, {160, -75}, {96, -60},
 }};
 
-/* Match the existing void* factory declaration; its original return type
- * remains a separate source-reconstruction question. */
 extern "C" {
 BaseSpawnInfo<void> g_profile_MG_AMIDA = {dScMgAmida_c_classInit, 371, 371};
 }

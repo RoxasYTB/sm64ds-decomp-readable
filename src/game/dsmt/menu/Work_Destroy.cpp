@@ -1,4 +1,3 @@
-//cpp
 #include "Ov007MenuState.h"
 #include "Ov007Work.h"
 #include "Ov007MenuMem.h"
@@ -18,7 +17,6 @@ extern "C" void FigureScene_Destroy(void);
 extern "C" void PickerScene_Destroy(void);
 extern "C" void MeshScene_Destroy(void);
 
-/* Frees everything the menu built, then the work block itself. */
 extern "C" void Work_Destroy(void) {
     int i;
 

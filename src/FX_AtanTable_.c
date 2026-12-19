@@ -1,5 +1,3 @@
-/* NitroSDK fx_atan.c's FX_AtanTable_: entry i is atan(i / 128) as a 16-bit
- * game angle (0x10000 per turn), the first octant FX_Atan2 indexes. */
 #include "nitro/fx/fx_trig.h"
 
 const fx16 FX_AtanTable_[128] = {

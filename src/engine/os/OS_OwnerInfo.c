@@ -1,17 +1,3 @@
-/* The owner's firmware settings (the Nitro SDK's os_ownerInfo.c), arm9
- * .text.
- *
- * Both functions read the copy of the firmware's user settings that the
- * boot code leaves in the system work area (OS_GetSystemWork()->
- * nvramUserInfo): the NVRAMConfig, and the MAC address in the next word-
- * aligned slot after it.
- *
- * pret's pokediamond OS_ownerInfo.c defines OS_GetMacAddress,
- * OS_GetOwnerInfo and OS_GetOwnerRtcOffset in this order. mwccarm emits the
- * bodies in reverse, so OS_GetOwnerInfo is lowest and OS_GetMacAddress
- * highest. OS_GetOwnerRtcOffset is not in this ROM: nothing calls it, so
- * the linker dropped it.
- */
 #include "types.h"
 #include "nitro/os/systemWork.h"
 #include "nitro/spi/userInfo.h"
@@ -28,21 +14,17 @@ void OS_GetMacAddress(unsigned char *macAddress) {
     MI_CpuCopy8(src, macAddress, OS_MAC_ADDRESS_SIZE);
 }
 
-/* The older SDK's 0x50-byte OSOwnerInfo: nickName and comment have no
- * terminator slot. */
 typedef struct OSOwnerInfo {
     unsigned char language;
     unsigned char favouriteColour;
     unsigned char birthdayMonth;
     unsigned char birthdayDay;
-    unsigned short nickName[10];   /* 0x04 */
-    unsigned short nickNameLength; /* 0x18 */
-    unsigned short comment[26];    /* 0x1a */
-    unsigned short commentLength;  /* 0x4e */
+    unsigned short nickName[10];
+    unsigned short nickNameLength;
+    unsigned short comment[26];
+    unsigned short commentLength;
 } OSOwnerInfo;
 
-/* Copies the owner fields into an OSOwnerInfo. The parameter stays a byte
- * pointer, the spelling two of its three callers declare. */
 void OS_GetOwnerInfo(unsigned char *dst) {
     NVRAMConfig *src = (NVRAMConfig *)(OS_GetSystemWork()->nvramUserInfo);
     OSOwnerInfo *info = (OSOwnerInfo *)dst;

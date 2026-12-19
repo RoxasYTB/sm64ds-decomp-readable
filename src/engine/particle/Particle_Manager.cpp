@@ -1,29 +1,3 @@
-//cpp
-/* engine/particle/Particle_Manager.cpp -- Particle::Manager.
- *
- * Contiguous manager run, one function per legacy file until this fold.
- * Above it, CaptureEffect_Start is the sound-context
- * switch Sound.cpp calls, not a Manager method. Below it, SPLEmitter_Emit
- * is a tail veneer into SPLEmitter_EmitParticles, and the system update
- * and draw helpers continue from there. SPLList_PopFront / SPLList_PushFront /
- * SPLEmitter_Init, the list and init callees AddSystem names, sit later
- * and are not part of this span.
- * Particle_Behavior.cpp owns, so this run cannot
- * move into Particle.cpp either.
- *
- * mwccarm emits .text in reverse source order, so the definitions below
- * run ROM-descending.
- *
- *   SPLManager_New               construct the 0x3c manager and its free lists
- *   SPLManager_LoadResources     parse the resource into mDefinitions and mTextures
- *   SPLManager_UploadTexturesEx  upload textures
- *   SPLManager_UploadPalettesEx  upload palettes
- *   SPLManager_Update            retire expired systems (dPa_c::Update)
- *   ParticleManager_DrawAll                draw active systems (RenderAll)
- *   AddSystem                    spawn one system
- *   ParticleManager_FreeSystemParticles                return one system's particles and the system itself
- *   ParticleManager_Emit                hand a system the free-particle list
- */
 #include "types.h"
 #include "nitro/gx/gx_load.h"
 #include "nitro/gx/g3x.h"
@@ -33,17 +7,14 @@
 #include "Particle__System.h"
 #include "private/particle_resource_header.h"
 
-#define SPL_PARTICLE_SIZE    0x44 /* one free-list node, see FreeList */
-#define SPL_DEF_DATA_SIZE    0x38 /* SystemDefinition::Data record in the resource */
-#define SPL_DEF_OPTIONAL_SIZE 0xc  /* optional records A, B and D */
+#define SPL_PARTICLE_SIZE    0x44
+#define SPL_DEF_DATA_SIZE    0x38
+#define SPL_DEF_OPTIONAL_SIZE 0xc
 #define SPL_DEF_OPTIONAL_C_SIZE 8
 #define SPL_DEF_CHILD_SIZE   0x14
-#define SPL_TEX_MIN_LOG      3    /* a texture side is 8 << log texels */
+#define SPL_TEX_MIN_LOG      3
 
 extern "C" {
-
-/* local extern: decl_common.h, a C catch-all, declares SPLList_PopFront,
- * SPLList_PushFront and SPLEmitter_Init; no real header declares any of these. */
 void *SPLList_PopFront(void *list);
 void SPLList_PushFront(void *list, void *node);
 void *SPLList_Erase(void *list, void *node);
@@ -56,8 +27,6 @@ void SPLEmitter_Update(void *manager, void *system);
 
 typedef Particle::Manager::TextureEntry TextureEntry;
 
-/* SystemDefinition::Data::flags as SPLManager_LoadResources reads it. Each set bit means
-   one more record follows the 0x38-byte Data record, in bit order. */
 struct DefinitionFlags {
     unsigned : 8;
     unsigned hasOptionalA : 1;
@@ -229,7 +198,6 @@ extern "C" int SPLManager_UploadTexturesEx(Particle::Manager *manager,
         TextureEntry::Resource *record = texture->resource;
         u32 isTexel4x4 = record->params.format == GX_TEXFMT_COMP4x4;
         u32 address = allocTexVram(record->texelSize, isTexel4x4);
-        /* The texels follow the 0x20-byte record header. */
         GX_LoadTex(texture->resource + 1, address, record->texelSize);
         texture->texelAddress = address;
     }
@@ -301,21 +269,7 @@ void ParticleManager_DrawAll(Particle::Manager *manager, Matrix4x3 *matrix) {
     } while (system != 0);
 }
 
-/* Particle::Manager::AddSystem -- spawn a System, arm9
- * SPLList_PopFront pops one off mFreeSystems,
- * SPLEmitter_Init initializes it from the indexed SystemDefinition, the
- * manager's polygon-ID range seeds the system's, SPLList_PushFront pushes
- * it onto mActiveSystems, and a definition whose flags carry the
- * self-destruct bit fails the spawn.
- *
- * leftovers: `(flags << 17) >> 31` stays the arithmetic-shift bit-14 test
- * -- `& 0x4000` emits a different sequence. The polygon-ID names come from
- * the draw routines (SPLDraw_Billboard and its siblings), which put
- * polygonIDs.current into POLYGON_ATTR bits 24-29 and wrap it from max to
- * min; dPa_c::Initialise passes 0x1a and 0x3e, both 6-bit IDs.
- */
 namespace Particle {
-
 System *Manager::AddSystem(int definitionID, Vector3 &position) {
     System *result;
     System *system;
@@ -338,7 +292,6 @@ System *Manager::AddSystem(int definitionID, Vector3 &position) {
 
     return result;
 }
-
 }
 
 void ParticleManager_FreeSystemParticles(Particle::Manager *manager, Particle::System *system) {

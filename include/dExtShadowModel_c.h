@@ -6,72 +6,32 @@
 #include "dExtModel_c.h"
 #include "math/Matrix.h"
 
-/* dExtModel_c sibling for drop shadows, vtable _ZTV17dExtShadowModel_c:
- *
- *   slot 0  ~dExtShadowModel_c (D1)
- *   slot 1  ~dExtShadowModel_c (D0)
- *   slot 2  DoSetFile(char *, int, int)
- *
- * Every live dExtShadowModel_c sits on a global intrusive doubly-linked list
- * (head sShadowModelList): InitModel links in, the destructor unlinks,
- * RenderAll walks it and CleanAll empties it. RenderAll then sets
- * sShadowModelsRendered, and until CleanAll clears it InitModel leaves the
- * list alone.
- *
- * THE DESTRUCTOR IS DECLARED FIRST AND D1 IS A REAL METHOD -- the
- * key-function arrangement from include/dExtModel_c.h, and the objisolate
- * exemption to it recorded there. That matters more than usual here, because
- * D1 carries the unlink logic and is now the only place it is written.
- * D0 and D1 are both retained from that real destructor definition, so the
- * compiler owns their vptr reset, dExtModel_c teardown and deleting-wrapper call.
- * The ROM has no separately enrolled D2 symbol for this class.
- *
- * LAYOUT evidence: C1 calls dExtModel_c::C2, stores the vptr, zeroes mat,
- * prev and next; InitModel fills mat/scale/opacity and links; the D1
- * unlink pins prev at 0x20 and next at 0x24.
- *
- * InitModel is a real method taking fx32 scalars and reproduces the ROM
- * body.
- */
-
 struct dExtShadowModel_c : dExtModel_c {
-    ModelComponents *data;     /* 0x08 - pool entry from GetCommonModelComponents */
-    Matrix4x3 *mat;            /* 0x0c */
-    Vector3 scale;             /* 0x10 */
-    u8 opacity;                /* 0x1c */
+    ModelComponents *data;
+    Matrix4x3 *mat;
+    Vector3 scale;
+    u8 opacity;
     u8 pad_1d;
     u8 pad_1e;
     u8 pad_1f;
-    dExtShadowModel_c *prev;         /* 0x20 */
-    dExtShadowModel_c *next;         /* 0x24 */
+    dExtShadowModel_c *prev;
+    dExtShadowModel_c *next;
 
-    /* DECLARED, NEVER DEFINED HERE -- same reasoning as dExtSimpleModel_c (include/dExtSimpleModel_c.h)
-       and dExtModel_c: undeclared, the compiler synthesises this constructor and
-       INLINES it into every holder; the ROM calls _ZN17dExtShadowModel_cC1Ev
-       out of line instead. */
     dExtShadowModel_c();
 
-    /* --- vtable, in ROM order. Do not reorder. --- */
-    virtual ~dExtShadowModel_c();                           /* slots 0 (D1), 1 (D0) */
-    virtual int DoSetFile(char *file, int a, int b);  /* slot 2 */
+    virtual ~dExtShadowModel_c();
+    virtual int DoSetFile(char *file, int a, int b);
 
-    /* --- non-virtual --- */
-    /* opacity is u8, not the u32 the old name claimed: the body reads the
-       fifth argument with `ldrb r2, [sp, #4]`. */
     void InitModel(Matrix4x3 *m, fx32 sx, fx32 sy, fx32 sz, u8 opacity);
-    /* RETURNS int, not void: the body ends in `bx ip`, a tail call, so the
-       callee's r0 is this function's. Same evidence as dExtModel_c::SetFile. */
+
     int InitCylinder();
-    /* int for the same reason, and by the same evidence: its body also ends in
-       `bx ip`, so SetFile's r0 flows straight out. daYegg_c::InitResources and
-       daDsnBase_c::Init both test the result and bail on 0. */
+
     int InitCuboid();
 
-    /* --- static --- */
     static void RenderAll();
     static void CleanAll();
 };
 
 typedef char dExtShadowModel_c_size_must_be_0x28[sizeof(dExtShadowModel_c) == 0x28 ? 1 : -1];
 
-#endif /* DEXTSHADOWMODEL_C_H */
+#endif

@@ -1,10 +1,6 @@
 #include "Ov007Picker.h"
 #include "nitro/fx/fx_vec.h"
 
-/* Moves the picked point to src: its follower's velocity and force are
- * cleared and its x/y set. Then mode 0 moves pos to src, mode 1 moves it
- * to src plus hitOffset clamped to the bounds on x and y, and mode 2 moves
- * anchorPos to src. */
 void Picker_MoveGrab(Ov007Picker *picker, VecFx32 *src) {
     int i;
     int j;

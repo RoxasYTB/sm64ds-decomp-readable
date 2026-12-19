@@ -3,7 +3,6 @@
 
 #include "nitro/fx/fx.h"
 
-/* POD triple. Vector3's constructor would move the table out of .rodata. */
 struct WbmCarryOffset {
     fx32 x;
     fx32 y;

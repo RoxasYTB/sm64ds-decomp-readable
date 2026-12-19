@@ -1,14 +1,3 @@
-//cpp
-/* Factory is `return new daPkn_c()`, through the inherited
- * fBase_c::operator new. Definitions run in reverse address order for
- * mwccarm 2004/b56. The inline destructor in the header emits the required
- * D1 and D0 pair; `new` odr-uses the class so that pair is emitted here.
- *
- * Boundary, layout and compiler experiments are recorded in
- * notes/data/class-facts/daPkn_c.json and
- * notes/agents/handoffs/pr-2450-source-review-fixes.md.
- */
-
 #include "common.h"
 #include "Vector3s.h"
 #include "Particle__System.h"
@@ -25,45 +14,40 @@
 #include "nitro/fx/fx_trig.h"
 #include "sound_data.h"
 
-#define PKN_DIST_NONE 0x7fffffff /* initial distance: nothing measured yet */
+#define PKN_DIST_NONE 0x7fffffff
 
-#define PKN_FLAGS_BASE 0x10000000 /* dActor_c::mFlags profile bit, consumer unrecovered */
+#define PKN_FLAGS_BASE 0x10000000
 
-#define PKN_HURT_DAMAGE 3  /* second argument of daPly_c::Hurt for this actor's attacks */
+#define PKN_HURT_DAMAGE 3
 
-/* Loop bounds: the number of entries each loop walks, named after the array it indexes. */
 #define PKN_NUM_ANIM_FILES 6
 #define PKN_NUM_POSE_BONES 5
 
-/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define PKN_STATE_WAKE_STATE_TIMER_FRAMES_LIMIT 11
 #define PKN_STATE_DIE_STATE_TIMER_FRAMES_LIMIT 10
 
-/* Positions are shifted right by this to build a model or shadow matrix translation. */
 #define PKN_POS_SHIFT 3
-#define PKN_BUBBLE_DIST 0xe0 /* units in front of the Piranha that its bubble sits */
-#define PKN_KILL_MODE 1 /* last argument of UpdateKillByInvincibleChar */
-#define PKN_KILLED_BY_INVINCIBLE_CHAR 2 /* its result once the Piranha is killed */
-#define PKN_BGM_FADE_RATE 0x1451 /* PlaySub fade rate of the Pukkun music */
-#define PKN_BITE_FRAME_1 0x10 /* frames of the bite animation on which the attack sound plays */
+#define PKN_BUBBLE_DIST 0xe0
+#define PKN_KILL_MODE 1
+#define PKN_KILLED_BY_INVINCIBLE_CHAR 2
+#define PKN_BGM_FADE_RATE 0x1451
+#define PKN_BITE_FRAME_1 0x10
 #define PKN_BITE_FRAME_2 0x20
 #define PKN_BITE_FRAME_3 0x34
 #define PKN_BITE_FRAME_4 0x4b
-#define PKN_SHRINK_STEP 0xa3 /* scale lost per frame while it shrinks away (~0.04) */
-#define PKN_REGROW_START_SCALE 0x4cc /* scale it starts regrowing from (~0.3) */
-#define PKN_REGROW_STEP 0x52 /* scale gained per frame while it regrows (~0.02) */
-#define PKN_HEAD_BONE 6 /* animation transform of the head, which the head collider follows */
-#define PKN_HEAD_LIFT_UNITS 0x14 /* the head collider drops by sin(pitch) times this many units */
-#define PKN_BUBBLE_PEAK_FRAME 0x28 /* animation frame at which the bubble is smallest */
-#define PKN_BUBBLE_GROWTH_DIVISOR 10 /* the bubble grows by a tenth of a unit per frame away from that frame... */
-#define PKN_BUBBLE_BASE_SCALE 0x400 /* ...on top of this base scale (0.25) */
-#define PKN_BUBBLE_RAISE_UNITS 0x18 /* the bubble rises by this times its scale offset */
+#define PKN_SHRINK_STEP 0xa3
+#define PKN_REGROW_START_SCALE 0x4cc
+#define PKN_REGROW_STEP 0x52
+#define PKN_HEAD_BONE 6
+#define PKN_HEAD_LIFT_UNITS 0x14
+#define PKN_BUBBLE_PEAK_FRAME 0x28
+#define PKN_BUBBLE_GROWTH_DIVISOR 10
+#define PKN_BUBBLE_BASE_SCALE 0x400
+#define PKN_BUBBLE_RAISE_UNITS 0x18
 
-/* Collider masks: hit flags this actor reacts to / tests for (see DCC_* in dCc_c.h). */
 #define PKN_VULN_FLAGS (DCC_GROUND_POUND | DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_EGG | DCC_FIRE)
 #define PKN_HIT_MASK (DCC_MEGA_CHARACTER | DCC_GROUND_POUND | DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_DIVE | DCC_EGG | DCC_EXPLOSION | 0x20800)
 
-/* daPkn_c::mState, the index into sPknStates. */
 #define STATE_WAIT 0
 #define STATE_SLEEP 1
 #define STATE_BITE 2
@@ -74,13 +58,10 @@
 #define STATE_GONE 7
 #define STATE_REGROW 8
 
-
-/* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_YOSHI_EGG 9
 #define ACTOR_PLAYER 191
 #define ACTOR_BLUE_COIN 290
 
-/* Runtime asset handles, distinct from the NitroFS file IDs. */
 enum daPkn_c_AssetId {
     ASSET_PAKKUN_ATTACK_BCA = 0x03cf,
     ASSET_PAKKUN_DEAD_BCA = 0x03d0,
@@ -91,23 +72,18 @@ enum daPkn_c_AssetId {
     ASSET_PAKKUN_SLEEP_LOOP_BCA = 0x03d5
 };
 
-/* The piranha plants' shared files, in the order the retail initializer
- builds them. d_a_f_pkn.cpp reads them too. */
-ModelFile gPakkunModelModelFile(ASSET_PAKKUN_MODEL_BMD);     /* the plant's own model */
-AnimFile gPakkunAttackAnimationFile(ASSET_PAKKUN_ATTACK_BCA);     /* lunge animation */
-AnimFile gPakkunDeadAnimationFile(ASSET_PAKKUN_DEAD_BCA);       /* death animation */
-AnimFile gPakkunSleepAnimationFile(ASSET_PAKKUN_SLEEP_BCA);      /* recoil animation */
-AnimFile gPakkunSleepLoopAnimationFile(ASSET_PAKKUN_SLEEP_LOOP_BCA); /* idle animation */
-AnimFile gPakkunFireAnimationFile(ASSET_PAKKUN_FIRE_BCA);       /* spit animation */
-AnimFile gPakkunFireEdAnimationFile(ASSET_PAKKUN_FIRE_ED_BCA);    /* post-spit animation */
+ModelFile gPakkunModelModelFile(ASSET_PAKKUN_MODEL_BMD);
+AnimFile gPakkunAttackAnimationFile(ASSET_PAKKUN_ATTACK_BCA);
+AnimFile gPakkunDeadAnimationFile(ASSET_PAKKUN_DEAD_BCA);
+AnimFile gPakkunSleepAnimationFile(ASSET_PAKKUN_SLEEP_BCA);
+AnimFile gPakkunSleepLoopAnimationFile(ASSET_PAKKUN_SLEEP_LOOP_BCA);
+AnimFile gPakkunFireAnimationFile(ASSET_PAKKUN_FIRE_BCA);
+AnimFile gPakkunFireEdAnimationFile(ASSET_PAKKUN_FIRE_ED_BCA);
 
-extern ModelFile gAbukuModelFile; /* BUBBLE_MODEL_PTR -- sleep bubble, shared out of ov002 */
+extern ModelFile gAbukuModelFile;
 
-/* Six animation handles, held indirectly: the table is pointers, not objects. */
 extern SharedFilePtr *const sPknAnimFiles[6];
 
-/* Behavior calls the current state through this actor's member-pointer
-   table, indexed by state. */
 typedef void (daPkn_c::*PknStatePMF)();
 
 PknStatePMF sPknStates[9] = {
@@ -116,14 +92,9 @@ PknStatePMF sPknStates[9] = {
     &daPkn_c::StateShrink, &daPkn_c::StateGone,  &daPkn_c::StateRegrow,
 };
 
-/* C-linkage declarations for the remaining raw entry points and shared data. */
-
-/* -- other modules -- */
 extern void PlayBank3SoundAtPosition(u32 id, const Vector3 *pos);
 
-/* -- shared tables -- */
 extern const u8 sPoseBones[8] = {0, 3, 4, 5, 6, 0, 0, 0};
-/* The handles the plant loads, in retail order. */
 SharedFilePtr *const sPknAnimFiles[6] = {
     &gPakkunAttackAnimationFile, &gPakkunDeadAnimationFile, &gPakkunSleepAnimationFile,
     &gPakkunSleepLoopAnimationFile, &gPakkunFireAnimationFile, &gPakkunFireEdAnimationFile,
@@ -133,39 +104,21 @@ extern const int sDieUnusedCurve[5] = {-8, -0x20, -0x30, -0x40, -0x40};
 extern const int sDieRiseCurve[10] = {0x40, 0x80, 0xc0, 0xd0, 0xd0,
                                             0xd0, 0xd0, 0xc8, 0xc0, 0xc0};
 
-/* ==========================================================================
- *
- * Allocates sizeof(daPkn_c) (0x47c) through fBase_c::operator new and
- * inlines the implicit constructor: dEnemyBase_c C2, vptr store, then the
- * six member C1s in declaration order.
- * ======================================================================== */
-
 daPkn_c *daPkn_c_classInit() {
     return new daPkn_c();
 }
 
-/* The actor profile, in SpawnInfo's layout (include/SpawnInfo.h). The
- * retail values are unchanged. */
 SpawnInfo<daPkn_c> g_profile_PAKUN = {
-    daPkn_c_classInit, /* classInit */
-    0x00fa,            /* behaviorPriority */
-    0x006c,            /* renderPriority */
-    0x10000002,        /* actorFlags */
-    0x64000,           /* clipOffsetY */
-    0xc8000,           /* clipRadius */
-    0x1000000,         /* clipDistance */
-    0x1000000          /* farDistance */
+    daPkn_c_classInit,
+    0x00fa,
+    0x006c,
+    0x10000002,
+    0x64000,
+    0xc8000,
+    0x1000000,
+    0x1000000
 };
 
-/* -------------------------------------------------------------------------- */
-/*
- * Unlike daFPkn_c's, this one checks its loads: a failed SetFile on either
- * model returns 0.
- *
- * The tail seeds the sleep-bubble position: 0xe0 along the facing angle
- * (FX_SinIdx / FX_CosIdx), and 0x37800 above mPos.y.
- * UpdatePose rewrites mBubblePos every frame.
- */
 int daPkn_c::InitResources()
 {
     int i;
@@ -200,14 +153,10 @@ int daPkn_c::InitResources()
     mHeadClsnOffset.y = mPos.y;
     mHeadClsnOffset.z = mPos.z;
     {
-        /* Copied through a pointer: `mHomePos = mHeadClsnOffset` emits a
-           different copy. */
         Vector3 *home = &mHeadClsnOffset;
         mHomePos = *home;
-        /* The shift must be LOGICAL so the angle wraps -- on the signed s16 it
-           would index the wrong table entry for negative angles. */
+
         int ang = (u16)mAngle.y >> 4;
-        /* Temporaries in the ROM's load order; folding them reorders it. */
         int y0 = mPos.y;
         int z0 = mPos.z;
         int cosv = FX_CosIdx(ang);
@@ -226,7 +175,6 @@ int daPkn_c::InitResources()
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 int daPkn_c::Behavior()
 {
     int r;
@@ -275,11 +223,6 @@ int daPkn_c::Behavior()
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
-/*
- * The bubble is drawn only while the idle animation (gPakkunSleepLoopAnimationFile)
- * is playing.
- */
 int daPkn_c::Render()
 {
     if (mScale.x == 0)
@@ -290,15 +233,10 @@ int daPkn_c::Render()
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
-/*
- * fBase_c slot 12. Empty in the ROM: four bytes, `bx lr`.
- */
 void daPkn_c::OnPendingDestroy()
 {
 }
 
-/* -------------------------------------------------------------------------- */
 int daPkn_c::CleanupResources()
 {
     int i;
@@ -310,7 +248,6 @@ int daPkn_c::CleanupResources()
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 void daPkn_c::StateWait()
 {
     mScale.x = FX32_ONE;
@@ -324,7 +261,6 @@ void daPkn_c::StateWait()
     CheckHits();
 }
 
-/* -------------------------------------------------------------------------- */
 void daPkn_c::StateSleep()
 {
     mClsnEnabled = 1;
@@ -358,7 +294,6 @@ static inline int IsActorID(dActor_c *actor, int id) {
     return actor->actorID == id;
 }
 
-/* -------------------------------------------------------------------------- */
 void daPkn_c::StateBite()
 {
     dActor_c *actor;
@@ -389,7 +324,6 @@ void daPkn_c::StateBite()
             mAnmModel.currFrame = 0;
     }
 
-    /* Body cylinder. */
     if (mdCcAc_c1.otherOwner != 0) {
         actor = dActor_c::FindWithID(mdCcAc_c1.otherOwner);
         if (actor != 0) {
@@ -426,7 +360,6 @@ void daPkn_c::StateBite()
         }
     }
 
-    /* Second body cylinder. Its mega test reads mdCcAc_c1's hit flags. */
     if (mdCcAc_c2.otherOwner != 0) {
         actor = dActor_c::FindWithID(mdCcAc_c2.otherOwner);
         if (actor != 0) {
@@ -455,7 +388,6 @@ void daPkn_c::StateBite()
         }
     }
 
-    /* Head cylinder, players only. */
     if (mdCcAcPos_c.otherOwner == 0)
         return;
     actor = dActor_c::FindWithID(mdCcAcPos_c.otherOwner);
@@ -477,7 +409,6 @@ void daPkn_c::StateBite()
     ((daPly_c *)actor)->Hurt(pos2, PKN_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
 }
 
-/* -------------------------------------------------------------------------- */
 void daPkn_c::StateWake()
 {
     Sound::PlaySub(NCS_BGM_PUKKUN, SOUND_VOLUME_MAX, 0, FX32_CONST(12.7), 0);
@@ -490,7 +421,6 @@ void daPkn_c::StateWake()
     mState = STATE_BITE;
 }
 
-/* -------------------------------------------------------------------------- */
 void daPkn_c::StateDoze()
 {
     mClsnEnabled = 1;
@@ -508,7 +438,6 @@ void daPkn_c::StateDoze()
     }
 }
 
-/* -------------------------------------------------------------------------- */
 void daPkn_c::StateDie()
 {
     Vector3 pos;
@@ -532,7 +461,6 @@ void daPkn_c::StateDie()
     mParticleHandle = mParticleHandle2;
 }
 
-/* -------------------------------------------------------------------------- */
 void daPkn_c::StateShrink()
 {
     int scale;
@@ -565,7 +493,6 @@ void daPkn_c::StateShrink()
     mScale.z = scale;
 }
 
-/* -------------------------------------------------------------------------- */
 void daPkn_c::StateGone()
 {
     mClsnEnabled = 0;
@@ -576,7 +503,6 @@ void daPkn_c::StateGone()
     mAnmModel.SetAnim((BCA_File *)gPakkunSleepAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
 }
 
-/* -------------------------------------------------------------------------- */
 void daPkn_c::StateRegrow()
 {
     int v;
@@ -595,16 +521,12 @@ void daPkn_c::StateRegrow()
     mScale.z = v;
 }
 
-/* -------------------------------------------------------------------------- */
-/* Tracks the closest player: its distance, the yaw toward it and whether it
-   is airborne. */
 void daPkn_c::TrackClosestPlayer()
 {
     Vector3 v;
     mClosestPlayer = ClosestPlayer();
     daPly_c *p = mClosestPlayer;
     if (p != 0) {
-        /* Member by member: `v = *pos` emits a different copy. */
         Vector3 *pos = &p->mPos;
         v.x = pos->x;
         v.y = pos->y;
@@ -618,8 +540,6 @@ void daPkn_c::TrackClosestPlayer()
     }
 }
 
-/* -------------------------------------------------------------------------- */
-/* Is the closest player moving fast enough to wake the plant? */
 int daPkn_c::PlayerMovingFast()
 {
     daPly_c *p = mClosestPlayer;
@@ -629,9 +549,6 @@ int daPkn_c::PlayerMovingFast()
     return p->mHorzSpeed > FX32_CONST(10);
 }
 
-/* -------------------------------------------------------------------------- */
-/* The collision check the idle states share: returns 1 when a hit killed
-   the plant. */
 int daPkn_c::CheckHits()
 {
     daPly_c *actor;
@@ -713,9 +630,6 @@ int daPkn_c::CheckHits()
     return 0;
 }
 
-/* Poses both models and places the head cylinder and the sleep bubble. The
-   bone sum into ang.y is never read; ang is a Vector3s, so it lives on the
-   stack and every store to it is kept. */
 void daPkn_c::UpdatePose()
 {
     Vector3s ang;
@@ -751,9 +665,6 @@ void daPkn_c::UpdatePose()
     Vec3_LslInPlace(&mHeadClsnOffset, PKN_POS_SHIFT);
     VEC_Subtract(&mHeadClsnOffset, &mPos, &mHeadClsnOffset);
 
-    /* Still a hand-indexed FX_SinIdx: through the inline the table base loads
-       before mHeadClsnOffset.y and ang.x, and no spelling tried (local, index
-       local, y read first, split subtraction) gets the ROM's order back. */
     mHeadClsnOffset.y -= FX_SinCosTable_[((u16)ang.x >> 4) << 1] * PKN_HEAD_LIFT_UNITS + FX32_CONST(50);
     mHeadClsnOffset.z += FX32_CONST(50);
 
@@ -782,15 +693,11 @@ void daPkn_c::UpdatePose()
     Matrix4x3_FromTranslation(&mModel.mat4x3, bubblePos.x >> 3, bubblePos.y >> 3, bubblePos.z >> 3);
 }
 
-/* -------------------------------------------------------------------------- */
-/* Vtable slot 29. */
 s32 daPkn_c::OnAimedAtWithEgg()
 {
     return FX32_CONST(70);
 }
 
-/* -------------------------------------------------------------------------- */
-/* Enters state 2 with the lunge animation at `frame`. */
 void daPkn_c::EnterLunge(int frame)
 {
     mState = STATE_BITE;
@@ -798,8 +705,6 @@ void daPkn_c::EnterLunge(int frame)
     mAnmModel.currFrame = (u16)frame << 12;
 }
 
-/* -------------------------------------------------------------------------- */
-/* Kills the plant: death animation and state 5. */
 void daPkn_c::Die()
 {
     PlayBank3SoundAt(NCS_SE_SCT_PKF_DOWN, &mCamSpacePos);
@@ -807,6 +712,4 @@ void daPkn_c::Die()
     mAnmModel.SetAnim((BCA_File *)gPakkunDeadAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
 }
 
-/* Six words of section-tail storage no function reads; the ROM keeps them
- * at the end of this TU's .bss run. */
 u32 sPknBssTail[6];

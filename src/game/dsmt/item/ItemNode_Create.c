@@ -3,7 +3,7 @@
 #include "Ov007Display.h"
 #include "Ov007Item.h"
 #include "Ov007MenuMem.h"
-#define ITEM_NODE_SUB_PRIORITY 2 /* OAM priority of the sub list nodes 3..5 */
+#define ITEM_NODE_SUB_PRIORITY 2
 
 extern const Ov007ItemLayout sItemNodeLayouts[];
 extern const u8 sItemNodeSpritesAnimCount[];
@@ -14,15 +14,8 @@ extern void OamNode_AddChild(Ov007OamNode *parent, Ov007OamNode *child);
 extern void OamList_Append(Ov007OamList *list, Ov007OamNode *node);
 extern void Sprite_SetAnimation(Ov007OamNode *node, int animIndex, int mode, int rev, int frame);
 
-/* One sprite row per item node (Ov007NodeSprites); the second symbol is the
- * same table's animCount byte, which the code reads by its own name. */
 extern const Ov007NodeSprites sItemNodeSprites[];
 
-/* Builds item node `index` (Work_CreateDisplay builds nine): the item, with
- * its layout row from sItemNodeLayouts and no hit box, and its OAM node
- * with its animations. By item id the node goes on the display's sub OAM
- * list (0, 1, 3-5; item 0 also gets a child node) or its main list (7, 8);
- * the nodes of items 2 and 6 go on neither list. */
 Ov007ItemNode *ItemNode_Create(int index) {
     Ov007ItemNode *itemNode = MenuMem_Alloc(0, sizeof(Ov007ItemNode));
     Ov007Display *display = gMenuWork->display;

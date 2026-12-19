@@ -1,16 +1,3 @@
-//cpp
-/* daMenbo_c -- Skeeter, the water strider on the lake.
- *
- * defer_codegen is off, so the bodies are
- * ROM-ascending. No optimization pragma: the file used to compile with
- * opt_strength_reduction off for the sake of UpdateLegRipples alone, whose
- * ripple loop carried a hand-reduced `idx += 3` accumulator. Written as the
- * real `for (i = 0; i < 4; ++i)` with the bone index spelled `6 + i * 3`, the
- * loop reproduces with strength reduction on and the other 24 functions never
- * needed it (measured: with the pragma gone and the accumulator kept, that one
- * function is 0x124 against the ROM's 0x120).
- */
-
 #pragma defer_codegen off
 
 #include "common.h"
@@ -30,51 +17,45 @@
 #include "enemy_death_ids.h"
 #include "GameMode.h"
 
-#define MENBO_TUMBLE_KICKED 3 /* mDeathTumble after a kick-type hit: it spins onto its back while it dies */
+#define MENBO_TUMBLE_KICKED 3
 
-#define MENBO_HURT_DAMAGE 2  /* second argument of daPly_c::Hurt for this actor's attacks */
-#define MENBO_EXTRA_COIN_COUNT 2  /* mExtraCoinCount: SpawnCoin drops this plus one coins */
+#define MENBO_HURT_DAMAGE 2
+#define MENBO_EXTRA_COIN_COUNT 2
 
-/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define MENBO_ST_PATROL_MAIN_TURN_TIMER_FRAMES 10
 #define MENBO_ST_PATROL_MAIN_SPEED_HOLD_TIMER_FRAMES 30
 #define MENBO_ST_PATROL_INIT_WANDER_TIMER_FRAMES 50
 #define MENBO_ST_WATER_CHASE_MAIN_TURN_TIMER_FRAMES 8
 
-/* Positions are shifted right by this to build a model or shadow matrix translation. */
 #define MENBO_POS_SHIFT 3
-#define MENBO_RIPPLE_PARTICLE 0xea /* particle id of the ripple under each of its four legs */
-#define MENBO_NUM_LEGS 4 /* mRippleParticles entries, one per leg */
-#define MENBO_LEG_FIRST_JOINT 6 /* joint of the first leg; the others follow every 3 joints */
+#define MENBO_RIPPLE_PARTICLE 0xea
+#define MENBO_NUM_LEGS 4
+#define MENBO_LEG_FIRST_JOINT 6
 #define MENBO_LEG_JOINT_STRIDE 3
-#define MENBO_IDLE_LOOP_FRAME 0x3b /* idle animation frame from which mAnimLoops counts */
-#define MENBO_IDLE_MAX_LOOPS 2 /* idle animation loops before it starts patrolling */
-#define MENBO_STEP_FRAME_MASK 0xf /* the patrol step sound plays when the frame is a multiple of 16 */
-#define MENBO_HEADING_RAND_MASK 3 /* random 0..3 steps of 0x1000 angle units (22.5 degrees), subtracted from MENBO_HEADING_BIAS */
-#define MENBO_HEADING_BIAS 0x1800 /* angle units (33.75 degrees) added to the heading when it turns away */
-#define MENBO_WANDER_RAND_MASK 0x3f /* wander timer after a heading change: (roll + 50) masked to 0..63 frames */
-#define MENBO_PATROL_LOOP_FRAME 0x10 /* patrol animation frame from which mAnimLoops counts */
-#define MENBO_PATROL_MAX_LOOPS 0x1e /* patrol animation loops before it goes back to idle */
-#define MENBO_CHASE_WANDER_FRAMES 30 /* mWanderTimer while it chases a target */
-#define MENBO_WATER_JITTER_A_MASK 3 /* random 0..3 quarter turns added to the heading in water */
-#define MENBO_WATER_JITTER_B_MASK 7 /* random 0..7 steps of an eighth of a turn added next */
-#define MENBO_WATER_STATE_RAND_MASK 0x1f /* random 0..31 frames added to MENBO_WATER_STATE_MIN_FRAMES */
-#define MENBO_WATER_STATE_MIN_FRAMES 150 /* mStateTimer minimum in the water-rest state */
-#define MENBO_WATER_SWIM_FRAME 4 /* water chase animation frame from which it swims at speed 25, and on which the splash sound plays */
-#define MENBO_WATER_MAX_LOOPS 0x14 /* water chase animation loops before it goes back to rest */
-#define MENBO_KILL_MODE 3 /* last argument of UpdateKillByInvincibleChar */
-#define MENBO_WMCLSN_MODE 2 /* UpdateWMClsn's second argument */
-#define MENBO_SPAWN_HEADING_MASK 0xf /* random 0..15 steps of 0x1000 angle units for the spawn heading */
+#define MENBO_IDLE_LOOP_FRAME 0x3b
+#define MENBO_IDLE_MAX_LOOPS 2
+#define MENBO_STEP_FRAME_MASK 0xf
+#define MENBO_HEADING_RAND_MASK 3
+#define MENBO_HEADING_BIAS 0x1800
+#define MENBO_WANDER_RAND_MASK 0x3f
+#define MENBO_PATROL_LOOP_FRAME 0x10
+#define MENBO_PATROL_MAX_LOOPS 0x1e
+#define MENBO_CHASE_WANDER_FRAMES 30
+#define MENBO_WATER_JITTER_A_MASK 3
+#define MENBO_WATER_JITTER_B_MASK 7
+#define MENBO_WATER_STATE_RAND_MASK 0x1f
+#define MENBO_WATER_STATE_MIN_FRAMES 150
+#define MENBO_WATER_SWIM_FRAME 4
+#define MENBO_WATER_MAX_LOOPS 0x14
+#define MENBO_KILL_MODE 3
+#define MENBO_WMCLSN_MODE 2
+#define MENBO_SPAWN_HEADING_MASK 0xf
 
-/* Collider masks: hit flags this actor reacts to / tests for (see DCC_* in dCc_c.h). */
 #define MENBO_VULN_FLAGS (DCC_MEGA_CHARACTER | DCC_GROUND_POUND | DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_DIVE | DCC_EGG | DCC_EXPLOSION | DCC_YOSHI_TONGUE | DCC_FIRE | 0x30800)
 
-/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_OFF_SCREEN 0x8
 #define MFLAG_YOSHI_MOUTH_B 0x40000
 
-
-/* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_PLAYER 191
 
 struct BMD_File;
@@ -82,11 +63,8 @@ struct BCA_File;
 
 extern "C" void Vec3_Lsl(Vector3 *out, const Vector3 *in, int n);
 extern "C" void Vec3_Asr(void *dst, void *src, int n);
-/* local extern: CalcLib.h clashes with this TU's C Vec3_Asr (void *) and Vec3_Lsl (non-const source) */
 extern "C" int Vec3_Dist(const VecFx32 *a, const VecFx32 *b);
-/* local extern: CalcLib.h clashes with this TU's C Vec3_Asr (void *) and Vec3_Lsl (non-const source) */
 extern "C" int Vec3_HorzDist(const Vector3 *a, const Vector3 *b);
-/* local extern: CalcLib.h clashes with this TU's C Vec3_Asr (void *) and Vec3_Lsl (non-const source) */
 extern "C" s16 Vec3_HorzAngle(const Vector3 *v0, const Vector3 *v1);
 extern "C" int AngleDiff(int a, int b);
 extern "C" int ApproachAngle(s16 *cur, s16 target, int divisor, int band, int maxStep);
@@ -102,29 +80,21 @@ extern unsigned char gGameMode;
 extern signed char gCurrentSublevel;
 extern int gWaterHeight;
 
-/* Cylinder offset (0, 0x1e000, 0): a POD twin, since a Vector3 global
- * would carry its constructor into .bss. */
 struct MenboCylinderOffset {
     fx32 x, y, z;
 };
 extern MenboCylinderOffset sMenboCylinderOffset;
-/* 8-byte file handles: filePtr is the loaded file. */
-extern AnimFile gMenboMove2AnimationFile;  /* patrol anim, file 0x3a1 */
-extern AnimFile gMenboMove1AnimationFile;  /* water-chase anim, file 0x3a0 */
-extern AnimFile gMenboWait1AnimationFile;  /* water-rest anim, file 0x3a2 */
-extern AnimFile gMenboWait2AnimationFile;  /* idle anim, file 0x3a3 */
-extern ModelFile gMenboModelFile; /* model, file 0x39f */
-/* Each node is the (entry, update) PMF pair the Behavior installs.
- * e4 idle, f4 water chase, 504 water rest, 514 patrol. */
+extern AnimFile gMenboMove2AnimationFile;
+extern AnimFile gMenboMove1AnimationFile;
+extern AnimFile gMenboWait1AnimationFile;
+extern AnimFile gMenboWait2AnimationFile;
+extern ModelFile gMenboModelFile;
+
 extern daMenbo_c::StateFn sIdleState[2];
 extern daMenbo_c::StateFn sWaterChaseState[2];
 extern daMenbo_c::StateFn sWaterRestState[2];
 extern daMenbo_c::StateFn sPatrolState[2];
 
-/* dActor_c::mFlags bit 0x08 is written by the framework while the actor is
- * off screen. Actor ID 0xbf is PLAYER. gGameMode is the current game
- * mode. These int-returning predicates are what make the ROM materialize
- * 0/1 before testing it. */
 static inline int IsOffScreen(dActor_c *actor) {
     return (actor->mFlags & MFLAG_OFF_SCREEN) != 0;
 }
@@ -145,9 +115,6 @@ daMenbo_c::~daMenbo_c()
 {
 }
 
-/* One ripple under each of four leg bones. Skipped while the actor is off
- * screen. Bone matrices are transforms[6], [9], [12] and [15], multiplied
- * by the model matrix; the ripple sits on the water line. */
 void daMenbo_c::UpdateLegRipples() {
     int zero;
     int sh;
@@ -183,7 +150,6 @@ void daMenbo_c::UpdateLegRipples() {
     }
 }
 
-/* Contact response, in the order the tests run. */
 void daMenbo_c::HandleContact() {
     Vector3_16 hv;
     Vector3 sv;
@@ -196,8 +162,7 @@ void daMenbo_c::HandleContact() {
 
     if (mdCcAcPos_c.otherOwner == 0)
         return;
-    /* Measured: p or flags declared at the top of the function
-       swaps r4/r5 (26 words); declared where they are first set, both match. */
+
     dActor_c *p = dActor_c::FindWithID(mdCcAcPos_c.otherOwner);
     if (p == 0)
         return;
@@ -264,10 +229,6 @@ void daMenbo_c::HandleContact() {
     ((daPly_c *)p)->Hurt(hurt, MENBO_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
 }
 
-/* Ground probe. Mode 2 on course 0x12 skips it and only spawns ripples.
- * Otherwise a hit below the published water height (gWaterHeight) means
- * the skeeter is on the water: record that line, mark mOnWater, ripple.
- * A higher floor is the line instead, and either way Y is clamped up to it. */
 void daMenbo_c::UpdateSurfaceY() {
     if (IsGameMode(GAME_MODE_CASTLE_FALL) && gCurrentSublevel == SUBLEVEL_WATER_LAND) {
         this->UpdateLegRipples();
@@ -301,9 +262,6 @@ void daMenbo_c::UpdateSurfaceY() {
     }
 }
 
-/* 1 while a player is close and within a quarter turn of the heading.
- * The held target latches; releasing it points the skeeter back at its
- * anchor and sets the patrol speed. */
 int daMenbo_c::UpdateChaseTarget() {
     daPly_c *p = this->ClosestNonVanishPlayer();
     if (p != 0 && AngleDiff(this->mPrevAngle.y, this->HorzAngleToCPlayer()) < DEG(45)) {
@@ -330,8 +288,6 @@ int daMenbo_c::UpdateChaseTarget() {
     return 0;
 }
 
-/* Idle. Speed stays zero. After a few loops of the idle anim, or as soon
- * as a player is in range, start patrolling. On the water, rest instead. */
 int daMenbo_c::St_Idle_Main() {
     unsigned int v;
     mHorzSpeed = 0;
@@ -345,7 +301,6 @@ int daMenbo_c::St_Idle_Main() {
     return 1;
 }
 
-/* Idle entry. */
 int daMenbo_c::St_Idle_Init() {
     mAnimLoops = 0;
     mAnimSpeed = FX32_CONST(1.0);
@@ -353,11 +308,6 @@ int daMenbo_c::St_Idle_Init() {
     return 1;
 }
 
-/* Patrol. A line probe ahead, the distance back to the anchor, and a wall
- * each turn it around, and each latches so the turn only fires on the edge.
- * A turn reloads the three timers and snaps the position back to last
- * frame's. The heading then eases toward mTargetAngleY. Close to a player, the
- * playback rate and the speed both double for a bit. */
 int daMenbo_c::St_Patrol_Main() {
     int dist;
     u32 rnd;
@@ -496,7 +446,6 @@ int daMenbo_c::St_Patrol_Main() {
     return 1;
 }
 
-/* Patrol entry. */
 int daMenbo_c::St_Patrol_Init() {
     mAnimSpeed = FX32_CONST(1.0);
     mSpeedHoldTimer = 0;
@@ -506,10 +455,6 @@ int daMenbo_c::St_Patrol_Init() {
     return 1;
 }
 
-/* Water rest. Bleed the speed off. Once it is gone, and the skeeter is not
- * on the water, drop the anchor here, pick a random heading and go idle.
- * When the rest timer expires, start the water chase. The heading keeps
- * easing either way. */
 int daMenbo_c::St_WaterRest_Main() {
     ApproachLinear(mHorzSpeed, 0, FX32_ONE);
     if (mHorzSpeed > 0) return 1;
@@ -526,8 +471,6 @@ int daMenbo_c::St_WaterRest_Main() {
     return 1;
 }
 
-/* Water-rest entry. Two random draws jitter the heading, a third sets how
- * long the rest lasts, then the rest anim starts. */
 int daMenbo_c::St_WaterRest_Init() {
     unsigned int r;
     short *s;
@@ -544,9 +487,6 @@ int daMenbo_c::St_WaterRest_Init() {
     return 1;
 }
 
-/* Water chase. Full speed after a few frames, and a wall close to the
- * heading kicks the target by a quarter turn. When the anim has looped
- * enough, go back to water rest. Off the water, drop the anchor and idle. */
 int daMenbo_c::St_WaterChase_Main() {
     if ((((unsigned)mAnmModel.currFrame) << 4) >> 16 >= MENBO_WATER_SWIM_FRAME)
         mHorzSpeed = FX32_CONST(25);
@@ -581,7 +521,6 @@ int daMenbo_c::St_WaterChase_Main() {
     return 1;
 }
 
-/* Water-chase entry. The 0x40000000 flag is passed straight through. */
 int daMenbo_c::St_WaterChase_Init() {
     mAnmModel.SetAnim((BCA_File *)gMenboMove1AnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
     mAnimSpeed = FX32_CONST(1.0);
@@ -589,7 +528,6 @@ int daMenbo_c::St_WaterChase_Init() {
     return 1;
 }
 
-/* Install a state and run its entry. A null entry PMF means there is none. */
 int daMenbo_c::SetState(StateFn *state) {
     mState = state;
     if (*mState == 0)
@@ -597,8 +535,6 @@ int daMenbo_c::SetState(StateFn *state) {
     return (this->**mState)();
 }
 
-/* dExtSimpleModel_c matrix from position (shifted down 3, the renderer's scale) and
- * the three rotation halfwords. */
 void daMenbo_c::UpdateModelMatrix() {
     int src[3];
     int dst[3];
@@ -611,7 +547,6 @@ void daMenbo_c::UpdateModelMatrix() {
     mAnmModel.mat4x3 = gScratchMtx;
 }
 
-/* The model and the four anims, released in this order. */
 int daMenbo_c::CleanupResources()
 {
     gMenboModelFile.Release();
@@ -622,12 +557,10 @@ int daMenbo_c::CleanupResources()
     return 1;
 }
 
-/* Empty. The override is what keeps the base from running. */
 void daMenbo_c::OnPendingDestroy()
 {
 }
 
-/* Skip the frame while the Yoshi-mouth flag is set. */
 int daMenbo_c::Render()
 {
     if (IsInYoshiMouth(this))
@@ -636,11 +569,6 @@ int daMenbo_c::Render()
     return 1;
 }
 
-/* Yoshi's mouth, a killing blow, the death tumble, or one ordinary frame.
- * Course 0x15 area 1 treats a water hit on the mesh as a knock into the
- * water: motion zeroed, mDeathState = 1. Dying at or below the water line
- * pays the coins out. The cylinder stays quiet while the closest player
- * is vanished. */
 int daMenbo_c::Behavior()
 {
     if (UpdateYoshiEat(mWithMeshClsn)) {
@@ -664,7 +592,7 @@ int daMenbo_c::Behavior()
         if (mDeathState == ENEMY_DEATH_NONE)
             PoofDust();
         if (mDeathTumble == MENBO_TUMBLE_KICKED) {
-            ApproachLinear(mAngle.x, -32767 /* DEG(180) - 1 */, DEG(7.03125));
+            ApproachLinear(mAngle.x, -32767 , DEG(7.03125));
             if (AngleDiff(mAngle.x, -DEG(179.995)) < DEG(22.5)) {
                 mAngle.y += DEG(22.5);
             }
@@ -738,11 +666,6 @@ int daMenbo_c::Behavior()
     return 1;
 }
 
-/* dExtSimpleModel_c, four anims, both collision volumes, then the water line.
- * Mode 2 on course 0x12 skips the raycast and starts at water chase with
- * the line equal to the spawn height. A surface whose 0x20 flag is set
- * records the hit as the line only and also starts at water chase. Anything
- * else snaps Y to the line, randomises the heading and starts idle. */
 int daMenbo_c::InitResources()
 {
     BMD_File *f;
@@ -833,7 +756,6 @@ int daMenbo_c::InitResources()
     return 1;
 }
 
-/* How far Yoshi's aim leads this target. */
 s32 daMenbo_c::OnAimedAtWithEgg()
 {
     return FX32_CONST(32);
@@ -844,16 +766,11 @@ void daMenbo_c::OnTurnIntoEgg(daPly_c &player) {
     KillAndTrackInDeathTable();
 }
 
-/* What Yoshi turns this into when he swallows it. */
 s32 daMenbo_c::OnYoshiTryEat()
 {
     return YOSHI_EAT_SWALLOW;
 }
 
-/* The five file handles and the four state nodes. mwccarm emits
-   __sinit_d_a_menbo.cpp from these definitions: construct+register for each
-   handle, then the eight PMF descriptor copies. */
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum daMenbo_c_AssetId {
     ASSET_MENBO_BMD = 0x039f,
     ASSET_MENBO_MOVE1_BCA = 0x03a0,
@@ -886,9 +803,6 @@ daMenbo_c::StateFn sIdleState[2] = {
 
 MenboCylinderOffset sMenboCylinderOffset = {0, 0x1e000, 0};
 
-/* `new daMenbo_c` is the whole sequence the loose factory spelled by hand:
- * fBase_c::operator new(0x3b0), dEnemyBase_c's base constructor, the vptr
- * store, then the dCcAcPos_c, dBgCh_Actr and dExtAnmModel_c member constructors. */
 daMenbo_c *daMenbo_c_classInit(void) {
     return new daMenbo_c;
 }

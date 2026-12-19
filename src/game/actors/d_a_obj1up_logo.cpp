@@ -1,22 +1,3 @@
-//cpp
-/* daObj1UpLogo_c -- 1-Up logo popup (OBJ_1UPLOGO 331).
- *
- * _ZTS14daObj1UpLogo_c, _ZTI (base
- * _ZTI8dActor_c). The tree used to call this class OneUpLogo. The
- * out-of-line destructor is the key function: D1, D0
- * (daObj1UpLogo_c::~daObj1UpLogo_c), then a D2 the cartridge does not keep. defer_codegen off
- * lays this file down in ROM order.
- *
- * Notes:
- * - Behavior keeps a volatile read of mPos.y and of pos.z. A plain
- *   read is folded into the add and the stores above it.
- * - The follow target's position is read through &mPos. Naming that
- *   actor's mPos.x/.y/.z DIFFs.
- * - SetFollowTarget is daPly_c::IncMegaKillCount's attach helper; that
- *   caller passes a null owner.
- */
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum daObj1UpLogo_c_AssetId {
     ASSET_BIG_1UP_NUMBER_BMD = 0x0436,
     ASSET_BIG_1UP_NUMBER_BTP = 0x0437
@@ -30,31 +11,24 @@ enum daObj1UpLogo_c_AssetId {
 #include "Particle__System.h"
 #include "math/MtxStack.h"
 
-/* 20.12 launch. Same numbers as daObjNumber_c's score popup. */
 enum {
-    kRiseSpeed = 0x14000,      /* 20.0 */
-    kGravity = -0x2000,        /* -0.5 */
-    kTerminalSpeed = -0x32000, /* -50.0 */
-    kBounceSpeed = 0xf000,     /* 15.0 */
+    kRiseSpeed = 0x14000,
+    kGravity = -0x2000,
+    kTerminalSpeed = -0x32000,
+    kBounceSpeed = 0xf000,
     kPopParticle = 0xd2,
     kBtpFlags = 0x40000000,
     kFrameCountCap = 8,
     kLastFrame = 7
 };
 
-/* File-scope objects at the end of this file construct the two resource
- * handles (model file 0x436, texture-sequence file 0x437). mwcc emits
- * __sinit_d_a_obj1up_logo.cpp from those definitions. */
-extern ModelFile gBig1upNumberModelFile;  /* BMD */
-extern TexSeqFile gBig1upNumberTextureSequenceFile; /* BTP */
+extern ModelFile gBig1upNumberModelFile;
+extern TexSeqFile gBig1upNumberTextureSequenceFile;
 
-/* Emission order is ROM order. Do not reorder. */
 #pragma defer_codegen off
 
 daObj1UpLogo_c::~daObj1UpLogo_c() {}
 
-/* daPly_c::IncMegaKillCount's attach helper. Not a vtable slot. The only
- * caller passes a null owner. */
 void daObj1UpLogo_c::SetFollowTarget(dActor_c *owner) {
     if (owner == 0)
         return;
@@ -78,8 +52,6 @@ s32 daObj1UpLogo_c::Render() {
     return 1;
 }
 
-/* Takes the position by reference, so the call re-reads mPos.y from memory
- * instead of reusing the value Behavior() just added into it. */
 static inline void SpawnPopParticle(const Vector3 &pos) {
     Particle::System::NewSimple(kPopParticle, pos.x, pos.y, pos.z);
 }
@@ -117,7 +89,6 @@ s32 daObj1UpLogo_c::Behavior() {
     if (mOwnerUniqueID != 0) {
         dActor_c *other = FindWithID(mOwnerUniqueID);
         if (other != 0) {
-            /* Naming other's three position scalars DIFFs. */
             Vector3 *otherPos = &other->mPos;
             s32 otherY;
             pos.x = otherPos->x;
@@ -152,25 +123,20 @@ s32 daObj1UpLogo_c::InitResources() {
     return 1;
 }
 
-/* Historical alias OneUpLogo_Spawn. */
 daObj1UpLogo_c *daObj1UpLogo_c_classInit() {
     return new daObj1UpLogo_c();
 }
 
 extern "C" SpawnInfo<daObj1UpLogo_c> g_profile_OBJ_1UPLOGO = {
     daObj1UpLogo_c_classInit,
-    0x014b,     /* behavior priority */
-    0x014d,     /* render priority */
-    ACTOR_UPDATE_MASK_STAR_CUTSCENE | ACTOR_UPDATE_MASK_TALK, /* actorFlags */
+    0x014b,
+    0x014d,
+    ACTOR_UPDATE_MASK_STAR_CUTSCENE | ACTOR_UPDATE_MASK_TALK,
     0,
     0x0000a000,
     0,
     0,
 };
 
-/* Static-init globals (was the handwritten __sinit_ov002_02107298 shard).
- * Definition order is the retail initializer's construction order: the
- * model handle (file 0x436), then the texture-sequence handle
- * (file 0x437). */
 ModelFile gBig1upNumberModelFile(ASSET_BIG_1UP_NUMBER_BMD);
 TexSeqFile gBig1upNumberTextureSequenceFile(ASSET_BIG_1UP_NUMBER_BTP);

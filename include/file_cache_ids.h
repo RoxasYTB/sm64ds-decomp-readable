@@ -1,9 +1,6 @@
 #ifndef FILE_CACHE_IDS_H
 #define FILE_CACHE_IDS_H
 
-/* The title menu's file-cache slots: the index FileCache_Get and
- * FileCache_Release take (src/ui/menus/dsmt_file_cache.cpp), named after the
- * file gFileCacheFileIds gives each slot. FILE_CACHE_NONE loads nothing. */
 #define FILE_CACHE_NONE                             0x00
 #define FILE_CACHE_FACE_DEMO_MARIO_BMD              0x01
 #define FILE_CACHE_FACE_DEMO_YOSHI_BMD              0x02

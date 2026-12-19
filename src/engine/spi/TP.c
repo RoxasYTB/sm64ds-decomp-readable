@@ -1,24 +1,3 @@
-/* The touch panel (the Nitro SDK's spi/ARM9/tp.c), its arm9 .text and .bss.
- *
- * TP_Init installs TPi_TpCallback on PXI tag 6. Each request sends one or
- * two words to the ARM7, which replies through that callback: it copies the
- * sample the ARM7 left in the system work area into tpState.buf (one-shot)
- * or the next slot of the auto-sampling ring, clears the command's bit in
- * command_flg, sets its bit in err_flg on a failure, and calls the user
- * callback. TP_GetCalibratedPoint maps a raw sample to screen dots with the
- * parameters TP_SetCalibrateParam stored, which TP_GetUserInfo derives from
- * the firmware's calibration points.
- *
- * mwccarm emits the bodies in reverse, so TPi_TpCallback sits highest in the
- * ROM and TP_CheckError lowest. The functions nothing calls (TP_SetCallback,
- * TP_WaitRawResult, the auto-sampling stop, the latest-point readers,
- * TP_GetUnCalibratedPoint, TP_WaitAllBusy, TP_CheckBusy) were dead-stripped.
- *
- * This SDK is older than the ntrtwl/NitroSDK copy: TP_RequestSetStabilityAsync
- * sends the retry count and the range as two words, TP_SetCalibrateParam has
- * no zero-dot-size branch, and TP_GetUserInfo returns whether the calibration
- * was accepted instead of clearing it on a failure.
- */
 #include "types.h"
 #include "nitro/cp/divider.h"
 #include "nitro/os/system.h"
@@ -28,17 +7,16 @@
 #include "nitro/pxi/init.h"
 #include "nitro/spi/userInfo.h"
 
-#define TP_RESULT_DATA_MASK     0x00ff /* the PXI result byte: the result code or the data byte */
-#define TP_RESULT_COMMAND_MASK  0x7f00 /* the command echoed in the PXI result */
+#define TP_RESULT_DATA_MASK     0x00ff
+#define TP_RESULT_COMMAND_MASK  0x7f00
 #define TP_RESULT_COMMAND_SHIFT 8
-#define TP_DIV_ONE 0x10000000 /* 1.0 in 4.28 fixed point: the numerator of the dot size inverse */
+#define TP_DIV_ONE 0x10000000
 
 typedef int BOOL;
 #define TRUE 1
 #define FALSE 0
 #define NULL 0
 
-/* The SPI channel's PXI word (the SDK's nitro/spi/common/type.h). */
 #define SPI_PXI_START_BIT 0x02000000
 #define SPI_PXI_END_BIT 0x01000000
 #define SPI_PXI_INDEX_SHIFT 16

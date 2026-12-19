@@ -1,19 +1,18 @@
 extern double copysign(double, double);
 
-#define LDEXP_EXP_MASK     0x7ff00000 /* the exponent of a double, in its high word */
-#define LDEXP_MANT_MASK_HI 0xfffff    /* the top 20 mantissa bits, in the high word */
-#define LDEXP_ABS_MASK_HI  0x7fffffff /* the high word without its sign */
-#define LDEXP_KEEP_MASK_HI 0x800fffff /* the high word without its exponent: sign and mantissa */
+#define LDEXP_EXP_MASK     0x7ff00000
+#define LDEXP_MANT_MASK_HI 0xfffff
+#define LDEXP_ABS_MASK_HI  0x7fffffff
+#define LDEXP_KEEP_MASK_HI 0x800fffff
 #define LDEXP_EXP_SHIFT    20
-#define LDEXP_EXP_INF      0x7ff      /* the all-ones exponent of an infinity or NaN */
-#define LDEXP_EXP_MAX      0x7fe      /* the largest finite exponent */
-#define LDEXP_SUBNORMAL_SHIFT 54      /* a subnormal is scaled by 2^54 to normalise it */
-#define LDEXP_TWO54        1.80143985094819840000e+16 /* 2^54 */
-#define LDEXP_TWOM54       5.55111512312578270212e-17 /* 2^-54 */
-#define LDEXP_HUGE         1.0e+300   /* overflow: huge * copysign(huge, x) */
-#define LDEXP_TINY         1.0e-300   /* underflow */
-#define LDEXP_N_LIMIT      50000      /* |n| beyond this over- or underflows whatever x is */
-/* fpclassify's classes */
+#define LDEXP_EXP_INF      0x7ff
+#define LDEXP_EXP_MAX      0x7fe
+#define LDEXP_SUBNORMAL_SHIFT 54
+#define LDEXP_TWO54        1.80143985094819840000e+16
+#define LDEXP_TWOM54       5.55111512312578270212e-17
+#define LDEXP_HUGE         1.0e+300
+#define LDEXP_TINY         1.0e-300
+#define LDEXP_N_LIMIT      50000
 #define LDEXP_FP_NAN       1
 #define LDEXP_FP_INFINITE  2
 #define LDEXP_FP_ZERO      3
@@ -36,11 +35,6 @@ static inline int fpclassify_(double x) {
     return LDEXP_FP_NORMAL;
 }
 
-/* MSL ldexp (fdlibm scalbn's body): x * 2^n by editing the exponent field.
-   Infinity, NaN and zero (the inlined fpclassify) come back as they are. A
-   subnormal x is first scaled by 2^54. Overflow returns huge * copysign
-   (huge, x) with huge 1e300 and underflow tiny * copysign(tiny, x) with
-   tiny 1e-300, so the soft-float multiply raises the right result. */
 double ldexp(double x, int n) {
     int hx, lx, k;
     if (fpclassify_(x) <= LDEXP_FP_INFINITE || x == 0.0) return x;

@@ -2,9 +2,6 @@
 #include "decl_common.h"
 #include "Ov007Sprite.h"
 
-/* Allocates a 0x88-byte sprite with room for `count` texture frames (all
- * null) and the defaults: unit scale, white, opaque, polygon id 0x23, shadow
- * pass id 0x24 at 25 less alpha. */
 Ov007Sprite *Sprite_Create(int count) {
     Ov007Sprite *sprite = MenuMem_Alloc(0, sizeof(Ov007Sprite));
     int i;

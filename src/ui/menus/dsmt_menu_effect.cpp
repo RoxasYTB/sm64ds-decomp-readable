@@ -1,47 +1,12 @@
-//cpp
-/* dsmt_menu_effect -- ov007 unit: 11 functions, .text only.
- *
- * The title menu's particle-effect module. ov007 is the title and
- * file-select menu program that dScDSMT_c hosts; outside dScDSMT_c it has
- * no ROM RTTI or vtable, so no class name is claimed; the file is named
- * after its module.
- *
- * What the code does. MenuEffect_Create (called from the menu's init
- * dispatcher, StartMenu) takes a 0x3c00-byte block from the
- * "Effect" heap, makes a particle manager whose allocator is the bump
- * allocator MenuEffect_Alloc over that block, clears the two system
- * slots gMenuEffectSystems[0..1] and hands the manager menu file 0x17
- * (FileCache_Get). MenuEffect_Destroy (called from
- * Menu_Shutdown, which tears every menu module down) releases file
- * 0x17 and frees the block.
- * MenuEffect_UploadVram seeds the four counters gMenuEffectPaletteVramHigh..
- * gMenuEffectTextureVramLow and installs MenuEffect_AllocTextureVram / MenuEffect_AllocPaletteVram as manager
- * callbacks; each callback returns one counter and moves it by its
- * argument. MenuEffect_Spawn spawns a system into an empty slot,
- * MenuEffect_Remove / MenuEffect_RemoveAll remove one or both, MenuEffect_GetSystem returns a slot and
- * MenuEffect_UpdateAndDraw runs the manager.
- *
- * Edges: every function here touches this module's bss block
- * (gMenuEffectPaletteVramHigh up to gGlyphSheetFirstTile) or calls one that does, and nothing outside the
- * range touches it. The previous function, Display_Create, is a
- * helper of Work_CreateDisplay and touches none of it; the next one,
- * MenuText_ClearMainPlane, belongs to the module whose bss block starts at
- * gGlyphSheetFirstTile.
- *
- * Emission order: mwccarm 2004/b56 emits one .text section per function in
- * the reverse of source order, so the highest-address function is written
- * first here and the functions come out in ROM order.
- *
- */
 #include "Particle__Manager.h"
 #include "Particle__System.h"
 #include "Ov007MenuMem.h"
 #include "file_cache_ids.h"
 
-#define MENU_EFFECT_HEAP_SIZE      0x3c00 /* bytes of the "Effect" heap block */
-#define MENU_EFFECT_SYSTEMS        2      /* particle systems the manager holds (gMenuEffectSystems) */
-#define MENU_EFFECT_PARTICLES      200    /* particles the manager holds */
-#define MENU_EFFECT_POLYGON_ID_MIN 0x23   /* polygon IDs the particles draw with */
+#define MENU_EFFECT_HEAP_SIZE      0x3c00
+#define MENU_EFFECT_SYSTEMS        2
+#define MENU_EFFECT_PARTICLES      200
+#define MENU_EFFECT_POLYGON_ID_MIN 0x23
 #define MENU_EFFECT_POLYGON_ID_MAX 0x25
 
 extern "C" void SPLManager_Update(Particle::Manager *);
@@ -69,7 +34,6 @@ char *gMenuEffectHeap;
 Particle::Manager *gMenuEffectManager;
 Particle::System *gMenuEffectSystems[2];
 
-/* Texture VRAM for the particle manager: 4x4 texels from the low end, others from the high end. */
 u32 MenuEffect_AllocTextureVram(u32 size, u32 isTexel4x4) {
     int r;
     if (isTexel4x4) {
@@ -82,7 +46,6 @@ u32 MenuEffect_AllocTextureVram(u32 size, u32 isTexel4x4) {
     return r;
 }
 
-/* Palette VRAM for the particle manager: from the low end when asked, else from the high end. */
 u32 MenuEffect_AllocPaletteVram(u32 size, u32 fromLowAddress) {
     int r;
     if (fromLowAddress) {
@@ -95,14 +58,12 @@ u32 MenuEffect_AllocPaletteVram(u32 size, u32 fromLowAddress) {
     return r;
 }
 
-/* The particle manager's allocator: bumps through the effect block. */
 char *MenuEffect_Alloc(int x) {
     char *rv = gMenuEffectHeap + gMenuEffectHeapUsed;
-    gMenuEffectHeapUsed += (x << 1) - (x & ~3); /* x doubled, less x rounded down to a multiple of 4 */
+    gMenuEffectHeapUsed += (x << 1) - (x & ~3);
     return rv;
 }
 
-/* Builds the particle manager over a 0x3c00-byte "Effect" block and loads mdst_kira1_spa.bin (slot 0x17). */
 void MenuEffect_Create(void) {
     int i;
     Particle::System *empty;
@@ -120,7 +81,6 @@ void MenuEffect_Create(void) {
     SPLManager_LoadResources(gMenuEffectManager, static_cast<char *>(FileCache_Get(FILE_CACHE_MDST_KIRA1_SPA_BIN)));
 }
 
-/* Seeds the four VRAM bump counters, then uploads the manager's textures and palettes through them. */
 extern "C" void MenuEffect_UploadVram(void) {
     gMenuEffectTextureVramLow = Texture_GetNextTextureSlot();
     gMenuEffectTextureVramHigh = Vram_GetTexEnd();
@@ -130,7 +90,6 @@ extern "C" void MenuEffect_UploadVram(void) {
     SPLManager_UploadPalettesEx(gMenuEffectManager, MenuEffect_AllocPaletteVram);
 }
 
-/* Releases slot 0x17 and frees the effect block. */
 void MenuEffect_Destroy(void) {
     FileCache_Release(FILE_CACHE_MDST_KIRA1_SPA_BIN);
     if (gMenuEffectHeap == 0)
@@ -139,7 +98,6 @@ void MenuEffect_Destroy(void) {
     gMenuEffectHeap = 0;
 }
 
-/* Spawns a particle system at pos into slot idx if it is empty; it starts with generation stopped. */
 void MenuEffect_Spawn(int idx, void *pos) {
     if (gMenuEffectSystems[idx] == 0) {
         Particle::System *system;
@@ -149,7 +107,6 @@ void MenuEffect_Spawn(int idx, void *pos) {
     }
 }
 
-/* Removes particle system slot c, if any. */
 void MenuEffect_Remove(int c) {
     Particle::System *system = gMenuEffectSystems[c];
     if (!system)
@@ -158,7 +115,6 @@ void MenuEffect_Remove(int c) {
     gMenuEffectSystems[c] = 0;
 }
 
-/* Removes both particle systems. */
 extern "C" void MenuEffect_RemoveAll() {
     int i;
     for (i = 0; i < 2; i++) {
@@ -166,12 +122,10 @@ extern "C" void MenuEffect_RemoveAll() {
     }
 }
 
-/* Particle system slot i, or 0. */
 void *MenuEffect_GetSystem(int i) {
     return gMenuEffectSystems[i];
 }
 
-/* Steps the particle manager when `update` is set, then draws it with the view matrix. */
 void MenuEffect_UpdateAndDraw(Matrix4x3 *viewMatrix, int update) {
     if (update) {
         SPLManager_Update(gMenuEffectManager);

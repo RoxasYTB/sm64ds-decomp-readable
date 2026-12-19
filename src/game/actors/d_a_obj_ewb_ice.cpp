@@ -1,37 +1,3 @@
-//cpp
-/* daObjEwbIce_c -- Chief Chilly's rink ice (EWB_ICE_A/B/C).
- *
- * Actor 0xaa is the arena, 0xab the big pieces, 0xac the small ones.
- * Each reports a point to daKing_Donketu_c, then the arena settles on the
- * course datum and the other two fall away.
- *
- * #pragma defer_codegen off is load-bearing. The out-of-line destructor is
- * the key function, so this TU emits D1, D0, then a D2 the cartridge does
- * not keep. The functions below stay in ROM order. The unit spans ov073
- * and closes with the touch helper, the
- * collision callback InitResources installs, and the three registry
- * factories (EWB_ICE_C, EWB_ICE_B, EWB_ICE_A).
- *
- * The four states are {enter, update} records of member-function pointers:
- *   sEwbIceReportState  Report   StateReport_Enter   StateReport_Update
- *   sEwbIceArenaState  Arena    StateArena_Enter    StateArena_Update
- *   sEwbIceSinkState  Sink     StateSink_Enter     StateSink_Update
- *   sEwbIceSettledState  Settled  StateSettled_Enter  StateSettled_Update
- * (ov073 relocs tie each PMF literal to its body.)
- *
- * Notes (each measured with mwccarm 2004/b56):
- * - StateSettled_Enter: one Vector3 store then pos.y -= kSplashDrop is
- *   0x74 bytes. The cartridge is 0x8c: mPos is stored, stored again, then y
- *   is adjusted.
- * - StateArena_Update: mWobblePhase += 0x800 is 0x114 bytes. The cartridge
- *   is 0x120: the increment adds the pooled offset 0x332, and the sine index
- *   is a second sign-extending load through this+0x300.
- * - StateReport_Update: mWaypointsA[mSpawnIndex] / mWaypointsB component
- *   stores are 0xc8 bytes. The cartridge is 0xb0: one mla, then stores at
- *   +0x3e8 and +0x448. uniqueID is the word at boss+4.
- */
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum daObjEwbIce_c_AssetId {
     ASSET_EWB_ICE_A_BMD = 0x05e7,
     ASSET_EWB_ICE_A_KCL = 0x05e8,
@@ -56,16 +22,13 @@ enum daObjEwbIce_c_AssetId {
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
-/* mVariant, the model and collision column index. */
 #define EWB_ICE_VARIANT_A 0
 #define EWB_ICE_VARIANT_B 1
 #define EWB_ICE_VARIANT_C 2
-#define EWB_ICE_SLOT_STRIDE 0xc /* bytes between the Vector3 slots indexed by mSpawnIndex */
+#define EWB_ICE_SLOT_STRIDE 0xc
 
 struct CLPS_Block;
 
-/* Column of the 0xc-stride file table. sEwbIceModelColumn / sEwbIceCollisionColumn / sEwbIceClpsColumn are
-   the model, collision and CLPS of row 0; each symbol is its own column. */
 struct EwbIceFileSlot {
     SharedFilePtr *file;
     u8 pad[8];
@@ -83,19 +46,13 @@ struct daObjEwbIce_State {
 };
 typedef char daObjEwbIce_State_must_be_0x10[sizeof(daObjEwbIce_State) == 0x10 ? 1 : -1];
 
-/* The six file handles __sinit_d_a_obj_ewb_ice.cpp constructs below, one model
- * and one collision per EWB_ICE variant. */
-extern ModelFile gEwbIceAModelFile;    /* model, file 0x5e7 */
-extern ModelFile gEwbIceBModelFile;    /* model, file 0x5e9 */
-extern ModelFile gEwbIceCModelFile;    /* model, file 0x5eb */
-extern ClsnFile gEwbIceACollisionFile; /* clsn, file 0x5e8 */
-extern ClsnFile gEwbIceBCollisionFile; /* clsn, file 0x5ea */
-extern ClsnFile gEwbIceCCollisionFile; /* clsn, file 0x5ec */
+extern ModelFile gEwbIceAModelFile;
+extern ModelFile gEwbIceBModelFile;
+extern ModelFile gEwbIceCModelFile;
+extern ClsnFile gEwbIceACollisionFile;
+extern ClsnFile gEwbIceBCollisionFile;
+extern ClsnFile gEwbIceCCollisionFile;
 
-/* The four {enter, update} state records __sinit_d_a_obj_ewb_ice.cpp fills
- * from the PMF literals in .data. */
-/* The eight .data member-pointer constants are owned by the state
- * initializers below. */
 extern daObjEwbIce_State sEwbIceReportState;
 extern daObjEwbIce_State sEwbIceSinkState;
 extern daObjEwbIce_State sEwbIceArenaState;
@@ -126,13 +83,11 @@ enum {
 };
 
 extern "C" {
-/* local extern: d_bg_w.cpp defines these; no header declares them. */
 }
 void PlayBank3SoundAtPosition(unsigned int id, const Vector3 *pos);
 
 extern int gLevelMinY;
-/* Per-variant spawn counters. The ROM gives each a four-byte slot even
- * though the code steps a byte. */
+
 u8 sEwbIceCSpawnCount[4];
 u8 sEwbIceBSpawnCount[4];
 extern char sEwbIceModelColumn[];
@@ -142,19 +97,16 @@ extern daObjEwbIce_State sEwbIceSettledState;
 
 daObjEwbIce_c::~daObjEwbIce_c() {}
 
-/* Update after the splash. Nothing left to do. */
 int daObjEwbIce_c::StateSettled_Update() {
     return 1;
 }
 
-/* Enter the settled state: ice-splash particles under the piece, then bank-3 sound 0x172. */
 int daObjEwbIce_c::StateSettled_Enter() {
     Vector3 pos;
     int y;
 
     mWobblePhase = 0;
-    /* Written twice. One assignment then `pos.y -=` is 0x74 against the
-       cartridge's 0x8c: the first copy is a separate store of mPos. */
+
     pos.x = mPos.x;
     pos.y = mPos.y;
     pos.z = mPos.z;
@@ -169,11 +121,9 @@ int daObjEwbIce_c::StateSettled_Enter() {
     return 1;
 }
 
-/* Arena update. Wobble mAngle.x while the timer runs; then drop onto the datum. */
 int daObjEwbIce_c::StateArena_Update() {
     mWobbleAmp = kWobbleAmp;
     if (DecIfAbove0_Short(&mTimer) != 0) {
-        /* The sine index sign-extends a second load of mWobblePhase. */
         s16 angle;
         s32 amp;
         int sine;
@@ -202,14 +152,12 @@ int daObjEwbIce_c::StateArena_Update() {
     return 1;
 }
 
-/* Arena enter: a short timer, then fall no faster than 200 units/frame. */
 int daObjEwbIce_c::StateArena_Enter() {
     mTimer = kArenaFrames;
     mTerminalVelocity = -kDeathBelowVoid;
     return 1;
 }
 
-/* Big/small update. Hold still, creak, tilt, then destroy at the datum. */
 int daObjEwbIce_c::StateSink_Update() {
     UpdatePos(0);
     if (mTimer < kSinkQuietBelow) {
@@ -228,7 +176,6 @@ int daObjEwbIce_c::StateSink_Update() {
     return 1;
 }
 
-/* Big/small enter: long timer, accel and terminal both -20 units/frame. */
 int daObjEwbIce_c::StateSink_Enter() {
     int neg = -kSinkSpeed;
     mTimer = kSinkFrames;
@@ -237,12 +184,8 @@ int daObjEwbIce_c::StateSink_Enter() {
     return 1;
 }
 
-/* Initial update. The frame the timer reads 1, tell Chief Chilly where this piece is. */
 int daObjEwbIce_c::StateReport_Update() {
     if (DecIfAbove0_Short(&mTimer) == 1) {
-        /* mWaypointsA/B[mSpawnIndex] = pos recomputes the address per
-           component (0xb0 -> 0xc8). The cartridge steps one scaled pointer
-           (boss + mSpawnIndex * 0xc) and stores through its slot [0]. */
         char *boss = (char *)dActor_c::FindWithActorID(ACTOR_KING_DONKETU, 0);
         if (boss != 0) {
             switch (actorID) {
@@ -269,12 +212,10 @@ int daObjEwbIce_c::StateReport_Update() {
     return 1;
 }
 
-/* Enter the initial state. The report timer was armed in InitResources. */
 int daObjEwbIce_c::StateReport_Enter() {
     return 1;
 }
 
-/* Installs a state record and runs its enter function, if it has one. */
 int daObjEwbIce_c::SetState(daObjEwbIce_State *state) {
     mState = state;
     if (mState->enter == 0)
@@ -351,8 +292,6 @@ int daObjEwbIce_c::InitResources() {
     mModel.mat4x3.t.z = mPos.z >> 3;
     UpdateClsnPosAndRot();
 
-    /* mVariant reloaded after LoadFile is a second mul (0x1b8 -> 0x1c4).
-       The byte has to stay live in a register across the call. */
     {
         u8 variant = mVariant;
         kcl = dBgW_Kc::LoadFile(*((EwbIceFileSlot *)sEwbIceCollisionColumn)[variant].file);
@@ -369,10 +308,6 @@ int daObjEwbIce_c::InitResources() {
     return 1;
 }
 
-/* Chief Chilly (actor 0xda) stood on a piece that is still in its initial
- * state: post the piece's spawn index to his waypoint cursor, and when it is
- * the waypoint he is after, move the piece on -- the arena (variant 0) and
- * the big/small pieces take different states. */
 void daObjEwbIce_c::OnStoodOn(dActor_c *other) {
     daKing_Donketu_c *boss = static_cast<daKing_Donketu_c *>(other);
     int isBoss = other->actorID == ACTOR_KING_DONKETU;
@@ -389,9 +324,6 @@ void daObjEwbIce_c::OnStoodOn(dActor_c *other) {
         SetState(&sEwbIceArenaState);
 }
 
-/* The stood-on callback InitResources installs in mMeshCollider's slot. The
- * slot passes three arguments; OnStoodOn wants the last two.
- * long_calls keeps the pooled absolute tail call. */
 #pragma push
 #pragma long_calls on
 void daObjEwbIce_c::StoodOnCallback(dBgW *collider, daObjEwbIce_c *ice, dActor_c *other) {
@@ -399,40 +331,18 @@ void daObjEwbIce_c::StoodOnCallback(dBgW *collider, daObjEwbIce_c *ice, dActor_c
 }
 #pragma pop
 
-/* Reconstructed source-style name: SM64DS proves daObjEwbIce_c through RTTI,
- * allocation size, vtable identity, and the EWB_ICE_C registry profile;
- * later EAD lineage supplies classInit. Exact original spelling is not
- * preserved. Historical alias: CccSmallIce_Spawn.
- *
- * `new daObjEwbIce_c` is the whole sequence the loose factory spelled by
- * hand: fBase_c::operator new(0x33c), dBgActor_c's base constructor, then
- * the vptr store. */
 daObjEwbIce_c *daObjEwbIce_c_classInit_EWB_ICE_C(void) {
     return new daObjEwbIce_c;
 }
 
-/* Reconstructed source-style name: SM64DS proves daObjEwbIce_c through RTTI,
- * allocation size, vtable identity, and the EWB_ICE_B registry profile;
- * later EAD lineage supplies classInit. Exact original spelling is not
- * preserved. Historical alias: CccBigIce_Spawn. */
 daObjEwbIce_c *daObjEwbIce_c_classInit_EWB_ICE_B(void) {
     return new daObjEwbIce_c;
 }
 
-/* Reconstructed source-style name: SM64DS proves daObjEwbIce_c through RTTI,
- * allocation size, vtable identity, and the EWB_ICE_A registry profile;
- * later EAD lineage supplies classInit. Exact original spelling is not
- * preserved. Historical alias: CccArena_Spawn. */
 daObjEwbIce_c *daObjEwbIce_c_classInit_EWB_ICE_A(void) {
     return new daObjEwbIce_c;
 }
 
-/* Static-init globals (was the handwritten __sinit_ov073_02122d48 shard).
- * Definition order is the retail initializer's construction order: the
- * three model handles (files 0x5e7, 0x5e9, 0x5eb), the three collision
- * handles (files 0x5e8, 0x5ea, 0x5ec), then the four state records in
- * 234b0, 234c0, 234d0, 234a0 order, each copied from two PMF literals in
- * .data. */
 ModelFile gEwbIceAModelFile(ASSET_EWB_ICE_A_BMD);
 ModelFile gEwbIceBModelFile(ASSET_EWB_ICE_B_BMD);
 ModelFile gEwbIceCModelFile(ASSET_EWB_ICE_C_BMD);

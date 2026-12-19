@@ -1,16 +1,3 @@
-//cpp
-/* dGraph_c::callback_c -- the scene-graph callback base.
- *
- * ROM evidence: the four methods tile; the class's
- * vtable (_ZTVN8dGraph_c10callback_cE) holds them in slots
- * 0..3 (GraphCallback0 .. GraphCallback3) under the canonical {0, _ZTI}
- * header, and the typeinfo pair _ZTI/_ZTS names it a __class_type_info root -- the five
- * per-scene graphCallback_c classes all derive from it. No virtual
- * destructor exists and nothing constructs callback_c directly, so the TU
- * emits no ctor/dtor members.
- *
- * leftovers: none.
- */
 #include "dGraph_c.h"
 
 int dGraph_c::callback_c::GraphCallback0()

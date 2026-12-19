@@ -1,57 +1,27 @@
-//cpp
-/* Which Wiggler? Up to fifteen wigglers, one of them with the star.
- * Touch it before mTimeLeft runs out.
- *
- * The destructor pair and the ten functions from Wiggler's destructor to
- * Wiggler::DrawTarget came from one-function files. Their bodies are kept
- * as they matched there. The two popup arrays are declared once; where a
- * function spelled a record differently, its tag is renamed per function
- * and the access casts. The wiggler array's element destructor
- * (formerly Wiggler_Destroy) is Wiggler's own inline destructor.
- *
- * leftovers:
- * - the popup at sHanaStarPopup is declared as the file-local
- *   HanaStarPopup record, and StarPopup_Update reaches its timer byte
- *   through a separate symbol, sHanaStarPopups.
- * - Wiggler::DrawTarget repeats Wiggler::DrawField's segment
- *   walk with Vector2 points, whose declared destructor is part of
- *   the match.
- * - Wiggler::GetFlag reads the four 2-bit colours in color (+0x74) through
- *   the B72 bitfield view.
- * - Wiggler::DrawField: OAM::Render(int, OamAttr*, int, int, int,
- *   int, int, int) does not typecheck (the sprite table is void*).
- */
-
-/* .text in source order (ROM-ascending; do not reorder) and per-function
-   pragmas bind: one O3, on Wiggler::Update. Without it the 49-function version matched 44/49
-   and failed the order check. */
-/* Runtime asset handles resolved through the overlay 0 file table. */
 #define HANA_NUM_POPUPS        16
-#define HANA_NUM_SEGMENTS      5 /* a wiggler has five body segments */
+#define HANA_NUM_SEGMENTS      5
 #define HANA_MAX_LEVEL         9998
 #define HANA_FRAMES_PER_SECOND 60
-#define HANA_ROUND_SECONDS     20 /* mTimeLeft at the start of a round */
-#define HANA_MISS_PENALTY_SECONDS 10 /* taken off mTimeLeft by a wrong touch */
-#define HANA_COUNT_SOUND_1_ABOVE  2  /* above this the tick is COUNT_TIMER_1, else COUNT_TIMER_0 */
+#define HANA_ROUND_SECONDS     20
+#define HANA_MISS_PENALTY_SECONDS 10
+#define HANA_COUNT_SOUND_1_ABOVE  2
 #define HANA_PLAY_FRAMES       1200
 #define HANA_INTRO_FRAMES      60
 #define HANA_RESULT_FRAMES_HIT  180
 #define HANA_RESULT_FRAMES_MISS 228
-#define HANA_RESULT_HIT_TOUCH_AT 90  /* mPhaseTimer value at which the hit wiggler reacts */
-#define HANA_RESULT_MISS_STOP_AT 138 /* ... and at which the target stops after a miss */
-#define HANA_SCRIPTED_LEVELS    10   /* levels below this use sHanaRoundPatterns */
+#define HANA_RESULT_HIT_TOUCH_AT 90
+#define HANA_RESULT_MISS_STOP_AT 138
+#define HANA_SCRIPTED_LEVELS    10
 #define HANA_ALL_MOVES_WIGGLERS 15
 #define HANA_MIN_RANDOM_WIGGLERS 3
 #define HANA_RANDOM_WIGGLER_SPAN 3
-#define HANA_RAND_MASK          0x7fffffff /* RandomIntInternal result without the sign bit */
+#define HANA_RAND_MASK          0x7fffffff
 
-/* Popups. */
 #define STAR_POPUP_GRAVITY   0x100
 #define HANA_POPUP_FRAMES    0x18
 #define HANA_POPUP_MIN_X     20
 #define HANA_POPUP_MAX_X     240
 
-/* Wiggler keep-in-screen box (fx32 coordinates) and the edge bits it reports. */
 #define WIGGLER_MIN            24
 #define WIGGLER_MAX_X          232
 #define WIGGLER_MAX_Y          168
@@ -61,9 +31,8 @@
 #define WIGGLER_EDGE_BOTTOM    8
 #define WIGGLER_EDGE_MASK      0xff
 #define WIGGLER_TURN_JITTER    0x1e
-#define WIGGLER_TURN_FRAMES    0x3c /* base number of frames before a wiggler picks a new heading */
+#define WIGGLER_TURN_FRAMES    0x3c
 
-/* Screen layout, px. */
 #define HANA_SCREEN_W          0x100
 #define HANA_SCREEN_H          0xc0
 #define HANA_TALLY_X           0xe0
@@ -78,9 +47,9 @@
 #define HANA_OBJ_PLTT_BYTES    0xc0
 #define HANA_BG_PLTT_OFFSET    0x60
 #define HANA_BG_PLTT_BYTES     0x1a0
-#define HANA_SCREEN_BYTES      0x800 /* one 32x32 BG screen */
-#define HANA_BGPART_KEEP_MASK  0xc1fffcff /* bits of the background part's word that are kept */
-#define HANA_BGPART_SET        0x100      /* bit set on each background part's word */
+#define HANA_SCREEN_BYTES      0x800
+#define HANA_BGPART_KEEP_MASK  0xc1fffcff
+#define HANA_BGPART_SET        0x100
 
 enum dScMgHanachan_c_AssetId {
     ASSET_D_2D_MG_BG_HANA_SAGASE1_NCG_BIN = 0x003b,
@@ -93,60 +62,57 @@ enum dScMgHanachan_c_AssetId {
     ASSET_D_2D_MG_HANA_SAGASE_NCL_BIN = 0x00cc
 };
 
-/* Popups: sprite indices in the language's text table and in sMgDigitSprites, and timings. */
-#define HANA_POPUP_STAR_TEXT_SPRITE  13 /* index in the language's text sprite table */
-#define HANA_POPUP_STAR_DIGIT_SPRITE 25 /* index in sMgDigitSprites */
-#define HANA_POPUP_STAR_HALF_GAP     8  /* px between the star popup's two sprites, each side of its x */
-#define HANA_POPUP_HOLD_FRAMES       64 /* frames a popup stays after its rise */
-#define HANA_POPUP_TICK_FRAMES       8  /* frames between two steps of mTimeLeft */
-#define HANA_POPUP_TIME_TARGET       0x32 /* value the scene's mTimeLeft is stepped toward, one per tick */
+#define HANA_POPUP_STAR_TEXT_SPRITE  13
+#define HANA_POPUP_STAR_DIGIT_SPRITE 25
+#define HANA_POPUP_STAR_HALF_GAP     8
+#define HANA_POPUP_HOLD_FRAMES       64
+#define HANA_POPUP_TICK_FRAMES       8
+#define HANA_POPUP_TIME_TARGET       0x32
 #define HANA_STAR_POPUP_NUM_TICKS    5
-#define HANA_STAR_POPUP_RISE_SPEED   FX32_CONST(0.5) /* initial upward speed of the star popup */
-#define HANA_POPUP_TEXT_SPRITE       14 /* index in the language's text sprite table */
-#define HANA_POPUP_DIGIT_SPRITE_A    41 /* indices in sMgDigitSprites of the two sprites right of the text */
+#define HANA_STAR_POPUP_RISE_SPEED   FX32_CONST(0.5)
+#define HANA_POPUP_TEXT_SPRITE       14
+#define HANA_POPUP_DIGIT_SPRITE_A    41
 #define HANA_POPUP_DIGIT_SPRITE_B    40
-#define HANA_POPUP_SPRITE_SPACING    16 /* px between the three sprites of a popup */
+#define HANA_POPUP_SPRITE_SPACING    16
 
-/* Wiggler body: each segment is swayed 33.75 degrees later than the one before it, with
-   an amplitude 0.125 smaller. */
 #define WIGGLER_SWAY_PHASE_STEP    DEG(33.75)
 #define WIGGLER_SWAY_AMP_START     FX32_CONST(1.5)
 #define WIGGLER_SWAY_AMP_STEP      FX32_CONST(0.125)
 #define WIGGLER_TARGET_PULSE_BASE  FX32_CONST(0.75)
-#define WIGGLER_FIRST_GAP          FX32_CONST(2.0) /* extra spacing of the head's segment on the target screen */
-#define WIGGLER_CROWD_MIN          6          /* from this many field wigglers the sprite angle is snapped */
-#define WIGGLER_CROWD_ROT_MASK     0xfc00     /* ... to 64 steps */
-#define WIGGLER_STAR_ROT_MASK      0xf800     /* angle of the hint sprite, 32 steps */
-#define WIGGLER_BLOOM_START        0x3000     /* flower value when the star blooms; >> 12 picks the target sprite */
-#define WIGGLER_BLOOM_DECAY        0x200      /* flower drop per frame */
-#define WIGGLER_HOLD_START         0x31       /* hold value after a wrong touch / on retarget (+ speed / 4) */
-#define WIGGLER_HOLD_NOTICE        0x30       /* hold value at which the wiggler turns alarmed (and growls) */
-#define WIGGLER_HINT_FIRST_HOLD    0x1a       /* hint sprite drawn while hold is in (this, WIGGLER_HOLD_NOTICE) */
-#define WIGGLER_HINT_RISE_HOLD     0x26       /* below this hold the hint rises */
+#define WIGGLER_FIRST_GAP          FX32_CONST(2.0)
+#define WIGGLER_CROWD_MIN          6
+#define WIGGLER_CROWD_ROT_MASK     0xfc00
+#define WIGGLER_STAR_ROT_MASK      0xf800
+#define WIGGLER_BLOOM_START        0x3000
+#define WIGGLER_BLOOM_DECAY        0x200
+#define WIGGLER_HOLD_START         0x31
+#define WIGGLER_HOLD_NOTICE        0x30
+#define WIGGLER_HINT_FIRST_HOLD    0x1a
+#define WIGGLER_HINT_RISE_HOLD     0x26
 #define WIGGLER_HINT_RISE_SPEED    0x600
-#define WIGGLER_RETARGET_FRAMES    96         /* frames of a StateMoveA after a touch */
-#define WIGGLER_BLINK_BIT          0x10       /* bit of the timer that blinks the face */
-#define WIGGLER_BLINK_AFTER        0x38       /* timer below this: always blinking */
-#define WIGGLER_RUN_FLASH          0x78       /* frames the wiggler flashes while running off */
-#define WIGGLER_HOLD_FLASH         0x21       /* ... and after a hold */
-#define WIGGLER_FLASH_FAST         0x20       /* flash above this: frame 1; above 0x10: frame 5; else 4 */
+#define WIGGLER_RETARGET_FRAMES    96
+#define WIGGLER_BLINK_BIT          0x10
+#define WIGGLER_BLINK_AFTER        0x38
+#define WIGGLER_RUN_FLASH          0x78
+#define WIGGLER_HOLD_FLASH         0x21
+#define WIGGLER_FLASH_FAST         0x20
 #define WIGGLER_FLASH_SLOW         0x10
-#define WIGGLER_HOLD_FRAME_NEAR    0x10       /* hold below this: frame 5, below 0x20: frame 4 */
+#define WIGGLER_HOLD_FRAME_NEAR    0x10
 #define WIGGLER_HOLD_FRAME_FAR     0x20
-#define WIGGLER_BOB_RATE_RUN       0x900      /* bob angle step per frame while running */
-#define WIGGLER_BOB_RATE_CRUISE    0x600      /* ... and while cruising */
+#define WIGGLER_BOB_RATE_RUN       0x900
+#define WIGGLER_BOB_RATE_CRUISE    0x600
 #define WIGGLER_VOICE_VOLUME_BUSY  0x1f4
 #define WIGGLER_VOICE_TRACKS       2
-#define WIGGLER_SLOW_SPEED_SHIFT   2          /* below cruise speed the speed step is divided by 4 */
+#define WIGGLER_SLOW_SPEED_SHIFT   2
 #define WIGGLER_MAX_RETRIES        3
 #define WIGGLER_RETARGET_FRAMES_BASE 0x60
 #define WIGGLER_RETARGET_FRAMES_RAND 0x20
-#define WIGGLER_COLOR_SPRITE_BASE  7          /* sWigglerSprites index of the first body colour */
-#define WIGGLER_ASYM_TARGET        0x9800     /* stretch the segments approach after a pop */
+#define WIGGLER_COLOR_SPRITE_BASE  7
+#define WIGGLER_ASYM_TARGET        0x9800
 #define WIGGLER_ASYM_RATE          0x400
 #define WIGGLER_POP_SCALE_STEP     0x140
-#define WIGGLER_POP_SEGMENT_DELAY  3          /* frames between two segments popping */
-#define WIGGLER_FACE_IDLE    0 /* wiggler head sprite indices (sWigglerSprites) */
+#define WIGGLER_POP_SEGMENT_DELAY  3
+#define WIGGLER_FACE_IDLE    0
 #define WIGGLER_FACE_BLINK   1
 #define WIGGLER_FACE_CRUISE  2
 #define WIGGLER_FACE_NOTICE  3
@@ -155,30 +121,30 @@ enum dScMgHanachan_c_AssetId {
 #define WIGGLER_FACE_HURT    6
 
 #define HANA_LAST_SEGMENT          (HANA_NUM_SEGMENTS - 1)
-#define WIGGLER_PATTERN_PATH_C     0 /* sHanaRoundPattern values: how the field wigglers enter */
+#define WIGGLER_PATTERN_PATH_C     0
 #define WIGGLER_PATTERN_PATH_B     1
 #define WIGGLER_PATTERN_BOUNCE     2
 #define WIGGLER_PATTERN_PATH_A     3
-#define WIGGLER_COLOR_ID_MASK      0xff       /* Hana_PickUnused mask for a wiggler's colour word */
-#define WIGGLER_COLOR_SHARED_MASK  0xf        /* low nibble the star wigglers share (sHanaPickedLow) */
-#define WIGGLER_COLOR_OWN_MASK     0xf0       /* high nibble that stays the wiggler's own */
+#define WIGGLER_COLOR_ID_MASK      0xff
+#define WIGGLER_COLOR_SHARED_MASK  0xf
+#define WIGGLER_COLOR_OWN_MASK     0xf0
 #define WIGGLER_HEAD_TURN_DIV      8
 #define WIGGLER_FOLLOW_TURN_DIV    2
-#define WIGGLER_FIRST_FOLLOWER     2          /* segments 0 and 1 are placed first; the rest follow */
+#define WIGGLER_FIRST_FOLLOWER     2
 #define WIGGLER_SEGMENT_SPACING    FX32_CONST(2.0)
-#define WIGGLER_SEGMENT_LENGTH_BASE 16        /* px; a segment's length is 2 px per index more */
+#define WIGGLER_SEGMENT_LENGTH_BASE 16
 #define WIGGLER_TAIL_SPACING       FX32_CONST(8.0)
-#define WIGGLER_PATH_A_GROUP       3          /* path A lines the wigglers up in groups of three */
-#define WIGGLER_PATH_B_TOP_Y       0x28       /* px, row of the first wiggler */
-#define WIGGLER_PATH_B_BOTTOM_Y    0x98       /* px, row of the last wiggler */
-#define WIGGLER_PATH_C_TOP_Y       0x40       /* px, same for path C */
+#define WIGGLER_PATH_A_GROUP       3
+#define WIGGLER_PATH_B_TOP_Y       0x28
+#define WIGGLER_PATH_B_BOTTOM_Y    0x98
+#define WIGGLER_PATH_C_TOP_Y       0x40
 #define WIGGLER_PATH_SPREAD_FROM   2
-#define WIGGLER_FILE_SPACING       FX32_CONST(32.0) /* gap between neighbouring segments when a path starts */
-#define WIGGLER_BOUNCE_FIRST_TURN  30         /* frames before the first heading change of a bounce */
+#define WIGGLER_FILE_SPACING       FX32_CONST(32.0)
+#define WIGGLER_BOUNCE_FIRST_TURN  30
 #define WIGGLER_BOB_RATE_SLOW      0x200
 #define WIGGLER_BOB_PHASE_MASK     0xfff0
-#define HANA_STARS_SCRIPTED 2 /* star wigglers chosen among the field wigglers in the scripted levels */
-#define HANA_STARS_RANDOM   3 /* ... and in the random levels */
+#define HANA_STARS_SCRIPTED 2
+#define HANA_STARS_RANDOM   3
 #define HANA_SUB_BG3_PRIORITY 2
 #define WIGGLER_STRETCH_START      FX32_CONST(16.0)
 #define HANA_TIMER_SCALE           FX32_CONST(0.5)
@@ -207,7 +173,6 @@ enum dScMgHanachan_c_AssetId {
 #include "mg_banner_ids.h"
 #include "mg_limits.h"
 
-/* One bit of the actor RNG decides whether a field Wiggler enters heading left or right. */
 #define WIGGLER_RANDOM_HEADING_BIT 0x08000000
 
 int sHanaStartCredits = 10;
@@ -216,10 +181,6 @@ int sHanaFieldWigglerCount = 3;
 void *dScMgHanachan_c_classInit();
 extern "C" BaseSpawnInfo<void> g_profile_MG_HANACHAN = {dScMgHanachan_c_classInit, 0x182, 0x182};
 
-/* Kept (#821 r72): DrawField's vb0 and s3.vc0 as Vector2 give 0x3d8 against
-   the ROM's 0x3e0; this plain pair keeps the frame. Re-measured 2026-11-19:
-   vb0 as Vector2 still differs by 22 words, while the grouped points in `s`
-   are Vector2 with identical bytes. */
 typedef struct {
     int x, y;
 } Vec2;
@@ -231,21 +192,8 @@ struct B72 {
     unsigned short f3 : 2;
 };
 
-/* The shared record types the three native member-function pointers before
-   the segment coordinates. ang[1] is the movement heading; decoy is cleared
-   when this wiggler becomes the target and set after the result. */
 typedef dScMgHanachan_c::Wiggler Wiggler;
 
-/* Nothing uses this shim: InitResources reaches slot 18 as StartRound and
-   0xa8/0xac as dScMgBase_c's mCredits/mCreditsShown (the names its two
-   fields carry here), which is the same
-   dispatch and the same bytes.  The DECLARATION still has to stay.  mwccarm
-   numbers the TU's compiler-local symbols in declaration order, and the 35
-   native pointer-to-member constants this file emits land on the @NNNN names
-   that dScMgHanachan_c.json's defined_symbol_renames rows are keyed to.
-   Dropping the struct shifts every one of them down by one, which silently
-   renames the wrong constants. Recovering that is matching work, not a
-   rewrite, so the type stays until those rows are re-derived. */
 struct SelfV {
     virtual void v00();
     virtual void v01();
@@ -271,9 +219,6 @@ struct SelfV {
     int mCreditsShown;
 };
 
-/* ROM symbols this TU calls or reads. decl_common.h's declarations are not
-   repeated. The C++ helpers must stay outside the extern "C" block so that
-   they mangle. */
 namespace Sound {
 u32 PlayBank2_2D(u32 id);
 }
@@ -282,8 +227,6 @@ s16 atan2(s32, s32);
 }
 
 extern "C" {
-/* This TU's own functions. */
-
 extern OamAttr *sWigglerSprites[];
 OamAttr sHanaWigglerTargetSprite0[1] = {{0x00f0, 0x81f0, 0x3104, 0xffff}};
 OamAttr sHanaWigglerTargetSprite1[1] = {{0x00f8, 0x41f8, 0x305e, 0xffff}};
@@ -294,7 +237,6 @@ OamAttr sHanaWigglerFieldSprite0[1] = {{0x40f8, 0x81f0, 0x314a, 0xffff}};
 OamAttr sHanaWigglerFieldSprite1[1] = {{0x40f8, 0x81f0, 0x310a, 0xffff}};
 OamAttr *sHanaWigglerFieldSprites[] = {sHanaWigglerFieldSprite0, sHanaWigglerFieldSprite1};
 
-/* The per-language text sprites, in GetGameLanguage order. */
 extern OamAttr *sMgTextSpritesEnglish[];
 extern OamAttr *sMgTextSpritesSpanish[];
 extern OamAttr *sMgTextSpritesFrench[];
@@ -317,13 +259,9 @@ extern const int sHanaFieldWigglerCounts[10] = {3, 4, 5, 4, 6, 3, 4, 5, 15, 15};
 extern u8 gMainScreenLayers;
 extern u8 gSubScreenLayers;
 
-/* sHanaPickedLow is only read where it is unsigned and only written as a
-   halfword, so the unsigned spelling costs the writer nothing. */
 extern unsigned short sHanaPickedLow;
-/* sHanaRoundPattern: Phase_SetupRound spelled it volatile and only ever
-   stores to it (never re-reads), so the plain spelling emits the same strh. */
+
 extern s16 sHanaRoundPattern;
-/* LoadFile returns the buffer; one file typed it int and casts at each use. */
 extern void *LoadFile(int handle);
 extern void DecompressLZ16(void *src, void *dst);
 extern void FreeGfxSlotsById(int x);
@@ -336,15 +274,14 @@ extern int Sound_KeepLoopingWithTrackParams(int a, int b, int c, int d, int e, i
 extern void StarPopup_Start(int x, int y);
 extern void HanaPopup_Spawn(int x, int y);
 
-/* One of the sixteen popups at sHanaPopups, 0x14 bytes each. */
 struct HanaPopup {
-    int x;                 /* +0x00 */
-    int y;                 /* +0x04 */
-    int velY;              /* +0x08 */
-    unsigned short timer;  /* +0x0c */
-    unsigned char active;  /* +0x0e */
-    unsigned char visible; /* +0x0f */
-    unsigned char phase;   /* +0x10 */
+    int x;
+    int y;
+    int velY;
+    unsigned short timer;
+    unsigned char active;
+    unsigned char visible;
+    unsigned char phase;
     unsigned char pad[3];
 };
 
@@ -353,36 +290,22 @@ extern struct HanaPopup sHanaPopups[];
 extern OamAttr *sMgDigitSprites[];
 }
 
-/* Empty: the compiler destroys the fifteen 0x98-byte wigglers at 0x4678
-   through __cxa_vec_cleanup with Wiggler's destructor, as dScMgBase_c's own
-   destructor does for its array. The vptr store, the base destructor call
-   and D0's delete are the compiler's too. */
 dScMgHanachan_c::~dScMgHanachan_c() {}
 
-/* Wiggler's empty inline destructor (dScMgHanachan_c.h), emitted here after
-   the class destructor that first uses it: the compiler tears the five
-   Vector2 segment points at +0x18 down through __cxa_vec_cleanup. */
-
-/* The single popup at sHanaStarPopup, as StarPopup_Start, StarPopup_Update,
-   StarPopup_Draw and StarPopup_Clear use it. Its byte fields differ from the
-   sixteen popups' HanaPopup layout. */
 struct HanaStarPopup {
-    int x;      /* 0x00 fx32; clamped to 0x10000..0xf4000 at start */
-    int y;      /* 0x04 fx32; kept at or above 0x8000 */
-    int vy;     /* 0x08 added to y in phase 0, -0x800 at start, minus 0x100 a frame */
-    u8 timer;   /* 0x0c 0x18 at start, 0x40 for the hold; counts to 8 in phase 2 */
-    u8 active;  /* 0x0d Update skips the popup while clear */
-    u8 phase;   /* 0x0e 0 move, 1 hold and score, 2 count down */
-    u8 ticks;   /* 0x0f 5 at start; one per eight frames in phase 2 */
-    u8 visible; /* 0x10 Draw draws only while this is 1 */
+    int x;
+    int y;
+    int vy;
+    u8 timer;
+    u8 active;
+    u8 phase;
+    u8 ticks;
+    u8 visible;
     u8 pad[3];
 };
 typedef char HanaStarPopup_size_must_be_0x14[sizeof(HanaStarPopup) == 0x14 ? 1 : -1];
 extern "C" HanaStarPopup sHanaStarPopup[];
 
-/* Draws the single popup while its visible flag is 1: a sprite from the
-   language's table 8 pixels left of it and one from sMgDigitSprites
-   8 pixels right. */
 void StarPopup_Draw(void) {
     int x;
     int y;
@@ -398,13 +321,6 @@ void StarPopup_Draw(void) {
     Mg_RenderSubSpriteMtx(sMgDigitSprites[HANA_POPUP_STAR_DIGIT_SPRITE], x + HANA_POPUP_STAR_HALF_GAP, y, 0);
 }
 
-/* Steps the single popup through three phases. Phase 0 moves it by its
-   velocity until its timer runs out, phase 1 holds for 0x40 frames and then
-   adds one to the scene's mHudScore (capped at 9999, raising
-   mBestHudScore to match), and phase 2 counts ticks down every eighth
-   frame, stepping the int behind timeLeft (the scene's mTimeLeft) toward
-   0x32 each time. The compound assignments view the record through (int)f;
-   the plain spelling reuses the field address and changes the object. */
 typedef struct {
     u8 t;
     u8 pad[0x13];
@@ -471,8 +387,6 @@ void StarPopup_Update(int *timeLeft) {
     }
 }
 
-/* Starts the single popup at (x, y), x kept between 0x10000 and 0xf4000,
-   unless it is already active. */
 void StarPopup_Start(int x, int y) {
     HanaStarPopup *g = sHanaStarPopup;
     if (g->active != 0)
@@ -491,15 +405,12 @@ void StarPopup_Start(int x, int y) {
     g->vy = -HANA_STAR_POPUP_RISE_SPEED;
 }
 
-/* Clears the single popup's active and draw flags. */
 unsigned char StarPopup_Clear(void) {
     sHanaStarPopup->active = 0;
     sHanaStarPopup->visible = 0;
     return 0;
 }
 
-/* Draws each of the sixteen visible popups as three sprites 0x10 pixels
-   apart. */
 void HanaPopup_DrawAll(void) {
     Matrix2x2 *a = 0, *b = 0, *c = 0;
     int i;
@@ -517,10 +428,6 @@ void HanaPopup_DrawAll(void) {
     }
 }
 
-/* Steps the sixteen popups: y is kept at or below 0xb8000, phase 0 moves
-   each by its velocity until its timer runs out, and phase 1 holds for 0x40
-   frames and then clears it. The compound assignments go through (int)e,
-   as StarPopup_Update's do. */
 void HanaPopup_UpdateAll(void) {
     int i;
     for (i = 0; i < HANA_NUM_POPUPS; i++) {
@@ -554,9 +461,6 @@ void HanaPopup_UpdateAll(void) {
     }
 }
 
-/* Starts a popup in the first free one of the sixteen slots at (r0, r1),
-   r0 kept between 0x14000 and 0xf0000. */
-
 void HanaPopup_Spawn(int r0, int r1) {
     int i;
     for (i = 0; i < HANA_NUM_POPUPS; i++) {
@@ -577,8 +481,6 @@ void HanaPopup_Spawn(int r0, int r1) {
     }
 }
 
-/* Clears the active and visible flags of every one of the sixteen popups
-   that is already inactive. */
 void HanaPopup_ClearAll(void) {
     int i;
     for (i = 0; i < HANA_NUM_POPUPS; i++) {
@@ -589,10 +491,6 @@ void HanaPopup_ClearAll(void) {
     }
 }
 
-/* Draws a wiggler's five segments from the tail forward, then one more
-   sprite by the head when bloom is set and IsStarVisible agrees. The
-   Vector2's declared destructor and the strength-reduction bracket are
-   both part of the match. */
 void dScMgHanachan_c::Wiggler::DrawTarget() {
     s32 i;
     s16 rot;
@@ -665,14 +563,6 @@ void dScMgHanachan_c::Wiggler::DrawTarget() {
 }
 
 void dScMgHanachan_c::Wiggler::DrawField() {
-    /* The three anonymous groupings set the stack layout: the ROM spills A,
-       B, (u16)rot, the hoisted zero, res and py, and keeps px in a register.
-       Measured 2026-11-16 (#821 r22) against 0x3e0 bytes: plain Vector2
-       locals give 0x3dc, the same locals unnested 0x3d8, DrawTarget's
-       destructor-only point shape 0x3e4, and all 72 declaration orders of A/B with
-       the points as Vector2 miss the size. Inside `s` the points are Vector2
-       (identical bytes; Vector2::Rotate takes a Vector2 *), at the cost of an
-       empty local-class destructor the TU manifest discards. */
     struct {
         int A, B, urot, va0x, res;
     } t;
@@ -767,7 +657,7 @@ void dScMgHanachan_c::Wiggler::DrawField() {
 }
 
 #pragma push
-#pragma O3 /* the default schedule misses */
+#pragma O3
 void dScMgHanachan_c::Wiggler::Update() {
     (this->*sub)();
     if (face != WIGGLER_FACE_TOUCHED)
@@ -1054,8 +944,6 @@ void dScMgHanachan_c::Wiggler::Retarget(int v) {
     }
 }
 
-/* Second parameter unused by the body -- DrawField passes an index
-   this callee ignores; declaring it keeps the caller's argument setup. */
 int dScMgHanachan_c::Wiggler::GetFrame(int) {
     int frame = 0;
     if (busy != 0) {
@@ -1063,15 +951,15 @@ int dScMgHanachan_c::Wiggler::GetFrame(int) {
             frame = 1;
         } else if (flash > WIGGLER_FLASH_SLOW) {
             face = WIGGLER_FACE_NOTICE;
-            frame = 5; /* OAM::Render animation frame */
+            frame = 5;
         } else if (flash > 0) {
-            frame = 4; /* OAM::Render animation frame */
+            frame = 4;
         }
     } else if (state == &Wiggler::StateWait || state == &Wiggler::StateHold) {
         if (hold < WIGGLER_HOLD_FRAME_NEAR)
-            frame = 5; /* OAM::Render animation frame */
+            frame = 5;
         else if (hold < WIGGLER_HOLD_FRAME_FAR)
-            frame = 4; /* OAM::Render animation frame */
+            frame = 4;
         else
             frame = 0;
     } else {
@@ -1086,9 +974,9 @@ int dScMgHanachan_c::Wiggler::GetFlag(int n) {
         return face;
     case 1:
         return ((struct B72 *)&color)->f0 + WIGGLER_COLOR_SPRITE_BASE;
-    case 2: /* colour field f1 of the second body segment */
+    case 2:
         return ((struct B72 *)&color)->f1 + WIGGLER_COLOR_SPRITE_BASE;
-    case 3: /* colour field f2 of the third body segment */
+    case 3:
         return ((struct B72 *)&color)->f2 + WIGGLER_COLOR_SPRITE_BASE;
     default:
         return ((struct B72 *)&color)->f3 + WIGGLER_COLOR_SPRITE_BASE;
@@ -1297,9 +1185,7 @@ void dScMgHanachan_c::Wiggler::StepSegmentsB() {
     headOffset.x = 0;
     headOffset.y = -FX32_CONST(16);
     headOffset.Rotate(ang[0]);
-    /* The (Vector2 *) spelling of the array decay is load-bearing: `&seg[1]`
-       and `seg + 1` both fold the head address differently (-1 instruction,
-       12 words moved, measured). */
+
     headPosition.SetSum((Vector2 *)(seg) + 1, &headOffset);
     seg[0].x = headPosition.x;
     seg[0].y = headPosition.y;
@@ -1435,7 +1321,6 @@ void dScMgHanachan_c::Wiggler::MoveBounce() {
         y = seg[1].y;
         targetX = x;
         targetY = y;
-        /* Keep the matched OR expressions: any boundary hit targets the centre. */
         if (boundaryMask | (WIGGLER_EDGE_RIGHT | WIGGLER_EDGE_LEFT))
             targetX = FX32_CONST(128);
         if (boundaryMask | (WIGGLER_EDGE_TOP | WIGGLER_EDGE_BOTTOM))
@@ -1521,7 +1406,7 @@ void dScMgHanachan_c::Wiggler::StartPathB(int idx) {
     A = FX_Div(idx << 12, n1 << 12);
     B = FX_Div((n1 - idx) << 12, n1 << 12);
 
-    p = (n1 - WIGGLER_PATH_SPREAD_FROM) << 3; /* 8 px more per field wiggler beyond three */
+    p = (n1 - WIGGLER_PATH_SPREAD_FROM) << 3;
     valY = FX_MUL(((WIGGLER_PATH_B_TOP_Y - p) << 12), A) + FX_MUL(((p + WIGGLER_PATH_B_BOTTOM_Y) << 12), B);
 
     pos.y = 0;
@@ -1578,7 +1463,7 @@ void dScMgHanachan_c::Wiggler::StartPathC(int wigglerIndex) {
     lastIndex = sHanaFieldWigglerCount - 1;
     indexWeight = FX_Div(wigglerIndex << 12, lastIndex << 12);
     reverseWeight = FX_Div((lastIndex - wigglerIndex) << 12, lastIndex << 12);
-    spacingOffset = (lastIndex - WIGGLER_PATH_SPREAD_FROM) * 8; /* 8 px more per field wiggler beyond three */
+    spacingOffset = (lastIndex - WIGGLER_PATH_SPREAD_FROM) * 8;
 
     initialHead.y = 0;
     initialHead.y =
@@ -1696,7 +1581,6 @@ s32 dScMgHanachan_c::Render() {
 }
 
 s32 dScMgHanachan_c::Behavior() {
-
     sHanaSpinAngle[0] = sHanaSpinAngle[0] + DEG(11.25);
     (this->*mPhase)();
     int i = 0;
@@ -1964,10 +1848,6 @@ void dScMgHanachan_c::Phase_SetupRound() {
     }
 }
 
-/* StartRound steps the level with a read through this accessor, and the
-   cartridge re-issues ldr r1,[r4,#0xbc] for it. A plain `mLevel + 1` lets
-   mwccarm keep the +0xbc field address in its own register (add r2,r4,#0xbc /
-   ldr [r2] / str [r2]), a word longer. */
 inline u32 dScMgBase_c::GetLevel() const {
     return mLevel;
 }
@@ -2013,18 +1893,18 @@ s32 dScMgHanachan_c::InitResources() {
     mCreditsShown = mCredits;
     Mg_SetTopScreenYOffset(HANA_TOP_SCREEN_Y_OFFSET);
     StartRound(-1);
-    *sHanaBackgroundParts[0] = (*sHanaBackgroundParts[0] & HANA_BGPART_KEEP_MASK) | HANA_BGPART_SET; // part 0 of 12
-    *sHanaBackgroundParts[1] = (*sHanaBackgroundParts[1] & HANA_BGPART_KEEP_MASK) | HANA_BGPART_SET; // part 1 of 12
-    *sHanaBackgroundParts[2] = (*sHanaBackgroundParts[2] & HANA_BGPART_KEEP_MASK) | HANA_BGPART_SET; // part 2 of 12
-    *sHanaBackgroundParts[3] = (*sHanaBackgroundParts[3] & HANA_BGPART_KEEP_MASK) | HANA_BGPART_SET; // part 3 of 12
-    *sHanaBackgroundParts[4] = (*sHanaBackgroundParts[4] & HANA_BGPART_KEEP_MASK) | HANA_BGPART_SET; // part 4 of 12
-    *sHanaBackgroundParts[5] = (*sHanaBackgroundParts[5] & HANA_BGPART_KEEP_MASK) | HANA_BGPART_SET; // part 5 of 12
-    *sHanaBackgroundParts[6] = (*sHanaBackgroundParts[6] & HANA_BGPART_KEEP_MASK) | HANA_BGPART_SET; // part 6 of 12
-    *sHanaBackgroundParts[7] = (*sHanaBackgroundParts[7] & HANA_BGPART_KEEP_MASK) | HANA_BGPART_SET; // part 7 of 12
-    *sHanaBackgroundParts[8] = (*sHanaBackgroundParts[8] & HANA_BGPART_KEEP_MASK) | HANA_BGPART_SET; // part 8 of 12
-    *sHanaBackgroundParts[9] = (*sHanaBackgroundParts[9] & HANA_BGPART_KEEP_MASK) | HANA_BGPART_SET; // part 9 of 12
-    *sHanaBackgroundParts[10] = (*sHanaBackgroundParts[10] & HANA_BGPART_KEEP_MASK) | HANA_BGPART_SET; // part 10 of 12
-    *sHanaBackgroundParts[11] = (*sHanaBackgroundParts[11] & HANA_BGPART_KEEP_MASK) | HANA_BGPART_SET; // part 11 of 12
+    *sHanaBackgroundParts[0] = (*sHanaBackgroundParts[0] & HANA_BGPART_KEEP_MASK) | HANA_BGPART_SET;
+    *sHanaBackgroundParts[1] = (*sHanaBackgroundParts[1] & HANA_BGPART_KEEP_MASK) | HANA_BGPART_SET;
+    *sHanaBackgroundParts[2] = (*sHanaBackgroundParts[2] & HANA_BGPART_KEEP_MASK) | HANA_BGPART_SET;
+    *sHanaBackgroundParts[3] = (*sHanaBackgroundParts[3] & HANA_BGPART_KEEP_MASK) | HANA_BGPART_SET;
+    *sHanaBackgroundParts[4] = (*sHanaBackgroundParts[4] & HANA_BGPART_KEEP_MASK) | HANA_BGPART_SET;
+    *sHanaBackgroundParts[5] = (*sHanaBackgroundParts[5] & HANA_BGPART_KEEP_MASK) | HANA_BGPART_SET;
+    *sHanaBackgroundParts[6] = (*sHanaBackgroundParts[6] & HANA_BGPART_KEEP_MASK) | HANA_BGPART_SET;
+    *sHanaBackgroundParts[7] = (*sHanaBackgroundParts[7] & HANA_BGPART_KEEP_MASK) | HANA_BGPART_SET;
+    *sHanaBackgroundParts[8] = (*sHanaBackgroundParts[8] & HANA_BGPART_KEEP_MASK) | HANA_BGPART_SET;
+    *sHanaBackgroundParts[9] = (*sHanaBackgroundParts[9] & HANA_BGPART_KEEP_MASK) | HANA_BGPART_SET;
+    *sHanaBackgroundParts[10] = (*sHanaBackgroundParts[10] & HANA_BGPART_KEEP_MASK) | HANA_BGPART_SET;
+    *sHanaBackgroundParts[11] = (*sHanaBackgroundParts[11] & HANA_BGPART_KEEP_MASK) | HANA_BGPART_SET;
     return 1;
 }
 
@@ -2059,10 +1939,6 @@ void Hana_LoadBackground(void) {
     Deallocate(ncl);
 }
 
-/* The OamAttr* table OAM::Render indexes: the five scalar attributes, the
- * two sHanaBackgroundPartsB entries, then every third pointer out of the
- * vu32* ring sHanaBackgroundParts. Non-constant initializers, so the
- * compiler emits __sinit_d_s_mg_hanachan_methods.cpp to copy them at load. */
 OamAttr sWigglerSprite0Oam[1] = {{0x80e0, 0xc1f0, 0x0018, 0xffff}};
 OamAttr *sWigglerSprite0 = sWigglerSprite0Oam;
 OamAttr sWigglerSprite1Oam[1] = {{0x80e0, 0xc1f0, 0x0100, 0xffff}};

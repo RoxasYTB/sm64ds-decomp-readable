@@ -1,46 +1,31 @@
-//cpp
-/* What stays:
- * - gKm2AgaruCollisionFile and gKm2AgaruModelFile are this TU's KCL and BMD handles.
- *   sObjKm2AgaruClps, the CLPS block, stays overlay data.
- *
- * daObjKm2_Agaru_c, the Fire Sea rising platform. It waits, pauses 20
- * frames, rises 10.0 a frame to 1500.0, pauses, then sinks back.
- * The mesh carries the rider through dBgW::UpdatePosWithTransform.
- * The aboard test is StoodOnCallback / OnStoodOn (coined names).
- * classInit is reconstructed. Retail does not store that spelling.
- */
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum d_a_obj_km2_agaru_AssetId { ASSET_KM2_AGARU_BMD = 0x065b, ASSET_KM2_AGARU_KCL = 0x065c };
 
 #include "daObjKm2_Agaru_c.h"
 #include "SharedFilePtr.h"
 
-/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
 #define OBJ_KM2_AGARU_CLSN_SCALE 0x199
 
-/* mState. */
 #define STATE_WAIT_RIDER 0
 #define STATE_RISE 1
 #define STATE_LOWER 2
 
 struct KCL_File;
 
-extern ClsnFile gKm2AgaruCollisionFile;  /* the KCL */
-extern ModelFile gKm2AgaruModelFile; /* the BMD */
+extern ClsnFile gKm2AgaruCollisionFile;
+extern ModelFile gKm2AgaruModelFile;
 extern CLPS_Block sObjKm2AgaruClps;
 
 enum {
     kPlayerActorID = 0xbf,
     kWaitFrames = 20,
-    kRideSpeed = 0xa000,    /* 10.0 */
-    kRideHeight = 0x5dc000, /* 1500.0 */
+    kRideSpeed = 0xa000,
+    kRideHeight = 0x5dc000,
 };
 
 daObjKm2_Agaru_c *daObjKm2_Agaru_c_classInit() {
     return new daObjKm2_Agaru_c();
 }
 
-/* The collider's second callback word: drop the collider, forward the pair. */
 void daObjKm2_Agaru_c::StoodOnCallback(dBgW *collider, dActor_c *self, dActor_c *other) {
     static_cast<daObjKm2_Agaru_c *>(self)->OnStoodOn(other);
 }
@@ -119,10 +104,5 @@ s32 daObjKm2_Agaru_c::CleanupResources() {
     return 1;
 }
 
-/* NOT WRITTEN HERE ON PURPOSE. The inline destructor in the header
-   emits D1 then D0 -- the cartridge's order -- and no D2. */
-
-/* The static-init globals -- mwcc emits __sinit_d_a_obj_km2_agaru.cpp
-   from these: one ctor veneer plus destructor registration per handle. */
 ModelFile gKm2AgaruModelFile(ASSET_KM2_AGARU_BMD);
 ClsnFile gKm2AgaruCollisionFile(ASSET_KM2_AGARU_KCL);

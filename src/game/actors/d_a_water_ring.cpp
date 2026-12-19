@@ -1,15 +1,3 @@
-//cpp
-/* Two states, each a daWater_Ring_c::State of member-function pointers:
- * active (InitStateActive / StateActive, sActiveState), installed by
- * InitResources, and passed (InitStatePassed / StatePassed,
- * sPassedState), installed by CheckPlayerPass once the player swims
- * through. SetState installs a state; UpdateModel poses the model each frame.
- *
- * What stays:
- * - The data_ov064_* tables keep address names. The four .data member-pointer
- *   constants are owned here. The collider offset stays an extern Vector3.
- */
-
 #pragma defer_codegen off
 
 #include "common.h"
@@ -24,46 +12,39 @@
 #include "daManta_c.h"
 #include "daWater_Hakidasi_c.h"
 
-/* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_PLAYER 191
-#define WATER_RING_HEAL_AMOUNT 0x100 /* Heal amount when the player swims through (the same as one coin) */
-#define WATER_RING_ALPHA_FULL 0x1f   /* mOpacity is a 5-bit alpha */
-#define WATER_RING_ALPHA_MIN 2       /* the faintest alpha the ring keeps while it fades */
-#define WATER_RING_PASSED_FADE_STEP 2 /* alpha lost per frame once passed */
-#define WATER_RING_PASSED_GROW_STEP 0x199 /* scale gained per frame once passed (~0.1) */
-#define WATER_RING_PASSED_MAX_SCALE 0x2ffd /* the passed ring is removed at this scale (~3.0) */
-#define WATER_RING_PASSED_FRAMES 100 /* mStateTimer of the passed state */
-#define WATER_RING_ACTIVE_FRAMES 200 /* mStateTimer of the active state: the ring lasts this long */
-#define WATER_RING_FADE_START_FRAMES 30 /* the active ring starts to fade when its timer is below this */
-#define WATER_RING_TYPE_MANTA 1      /* mRingType: the ring is a daManta_c's */
-#define WATER_RING_TYPE_HAKIDASI 2   /* ... a daWater_Hakidasi_c's */
-#define WATER_RING_TYPE_PARAM_MASK 0xff /* param1 low byte; 0xff means the plain ring */
-#define WATER_RING_BASE_SCALE_STEP_MANTA 0x333 /* ApproachLinear step of mScaleBase toward 2.0 for the manta ring (~0.2) */
+#define WATER_RING_HEAL_AMOUNT 0x100
+#define WATER_RING_ALPHA_FULL 0x1f
+#define WATER_RING_ALPHA_MIN 2
+#define WATER_RING_PASSED_FADE_STEP 2
+#define WATER_RING_PASSED_GROW_STEP 0x199
+#define WATER_RING_PASSED_MAX_SCALE 0x2ffd
+#define WATER_RING_PASSED_FRAMES 100
+#define WATER_RING_ACTIVE_FRAMES 200
+#define WATER_RING_FADE_START_FRAMES 30
+#define WATER_RING_TYPE_MANTA 1
+#define WATER_RING_TYPE_HAKIDASI 2
+#define WATER_RING_TYPE_PARAM_MASK 0xff
+#define WATER_RING_BASE_SCALE_STEP_MANTA 0x333
 #define WATER_RING_BASE_SCALE_STEP 0x199
-#define WATER_RING_WOBBLE_PHASE_STEP 0x1000 /* mWobblePhase advance per frame, angle units */
-#define WATER_RING_WOBBLE_AMPLITUDE 0x400 /* scale wobble, 20.12: 0.25 */
-#define WATER_RING_SPIN_PHASE_STEP 0x800 /* mSpinPhase advance per frame */
-#define WATER_RING_SPIN_AMPLITUDE 0x100 /* mPrevAngle.x swing per frame, angle units */
+#define WATER_RING_WOBBLE_PHASE_STEP 0x1000
+#define WATER_RING_WOBBLE_AMPLITUDE 0x400
+#define WATER_RING_SPIN_PHASE_STEP 0x800
+#define WATER_RING_SPIN_AMPLITUDE 0x100
 
-/* The two state tables, ov064 .bss; the definitions at the end of this
-   file fill them from .data rows holding these methods' addresses. Each
-   table is one State (init + execute); the descriptors below are the
-   single-handler constants it copies. */
-extern daWater_Ring_c::State sPassedState; /* passed */
-extern daWater_Ring_c::State sActiveState; /* active */
-extern Vector3 sWaterRingColliderOffset; /* the collider offset */
-extern BTA_File gWRingBta; /* the ring's BTA */
+extern daWater_Ring_c::State sPassedState;
+extern daWater_Ring_c::State sActiveState;
+extern Vector3 sWaterRingColliderOffset;
+extern BTA_File gWRingBta;
 
-/* local extern: no shared header declares these. */
 extern "C" {
 int AngleDiff(int a, int b);
 }
 
-extern ModelFile gWRingModelFile; /* the ring's BMD */
+extern ModelFile gWRingModelFile;
 
 daWater_Ring_c::~daWater_Ring_c() {}
 
-/* Checks whether the player swam through the ring this frame. */
 void daWater_Ring_c::CheckPlayerPass() {
     Vector3 otherPos;
     Vector3 offset;
@@ -83,8 +64,7 @@ void daWater_Ring_c::CheckPlayerPass() {
     isPlayer = (other->actorID == ACTOR_PLAYER);
     if (isPlayer == 0)
         return;
-    /* `otherPos = other->mPos` is 4 bytes short: the ROM materializes
-       &other->mPos before the three copies. */
+
     {
         const Vector3 &pos = other->mPos;
         otherPos.x = pos.x;
@@ -104,7 +84,6 @@ void daWater_Ring_c::CheckPlayerPass() {
     }
 }
 
-/* Fading out: grows and fades until it is gone. */
 int daWater_Ring_c::StatePassed() {
     mOpacity -= WATER_RING_PASSED_FADE_STEP;
     if (mOpacity < WATER_RING_ALPHA_MIN)
@@ -117,7 +96,6 @@ int daWater_Ring_c::StatePassed() {
     return 1;
 }
 
-/* Init of the passed state: tells the spawner which ring was hit. */
 int daWater_Ring_c::InitStatePassed() {
     mOpacity = WATER_RING_ALPHA_FULL;
     mStateTimer = WATER_RING_PASSED_FRAMES;
@@ -125,8 +103,6 @@ int daWater_Ring_c::InitStatePassed() {
     if (type == WATER_RING_TYPE_MANTA || type == WATER_RING_TYPE_HAKIDASI) {
         dActor_c *spawner = mSpawner;
         if (spawner != 0) {
-            /* The spawner's passed-ring slot: type 1 rings come from
-               daManta_c, type 2 from daWater_Hakidasi_c. */
             if (type == WATER_RING_TYPE_MANTA) {
                 static_cast<daManta_c *>(spawner)->mHitRing = this;
             } else {
@@ -137,7 +113,6 @@ int daWater_Ring_c::InitStatePassed() {
     return 1;
 }
 
-/* Main of the active state: wobbles, spins and waits for the player. */
 int daWater_Ring_c::StateActive() {
     int spd;
     CheckPlayerPass();
@@ -166,14 +141,12 @@ int daWater_Ring_c::StateActive() {
     return 1;
 }
 
-/* Init of the active state. */
 s32 daWater_Ring_c::InitStateActive() {
     mStateTimer = WATER_RING_ACTIVE_FRAMES;
     mPrevPlayerAngle = HorzAngleToCPlayer();
     return 1;
 }
 
-/* Installs a state and runs its init. */
 int daWater_Ring_c::SetState(const State *state) {
     mState = state;
     if (mState->init == 0)
@@ -181,10 +154,9 @@ int daWater_Ring_c::SetState(const State *state) {
     return (this->*mState->init)();
 }
 
-/* Poses the model: position, rotation and opacity. */
 void daWater_Ring_c::UpdateModel() {
     Vector3 v;
-    Vec3_Asr(&v, &mPos, 3); /* matrix units are position >> 3 */
+    Vec3_Asr(&v, &mPos, 3);
     Matrix4x3_FromTranslation(&gScratchMtx, v.x, v.y, v.z);
     Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);
     mModel.ApplyOpacity(mOpacity, 1);
@@ -249,9 +221,6 @@ daWater_Ring_c *daWater_Ring_c_classInit() {
     return new daWater_Ring_c();
 }
 
-/* Static-init globals (was the handwritten __sinit_ov064_0211b518 shard):
- * active, then passed. Retail stores the constants in a different order;
- * the manifest reorders those equal-sized .data sections. */
 daWater_Ring_c::State sActiveState = {
     &daWater_Ring_c::InitStateActive,
     &daWater_Ring_c::StateActive,

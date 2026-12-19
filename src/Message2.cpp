@@ -1,22 +1,3 @@
-//cpp
-/* Message talk window: EndTalk and PrepareTalk, the three control-code
- * handlers in MSG_GEN_TEXT_FUNCS, the glyph blitters and the line layout
- * pass, then UpdateWindow (the open/close wipe) and Update (the per-frame
- * state machine).
- *
- * leftovers:
- * - defer_codegen is off so this file emits in source order. The definitions
- *   run ROM-ascending.
- * - The G2/G2S getters are declared locally in their namespaces. No
- *   header declares them yet.
- * - gMsgTextCursor is u8 * here. Message.cpp spells the same word int, for
- *   the cursor arithmetic it does there. This TU only reads bytes.
- * - MsgTextChar is local. The bytes at gMsgTextCursor are the text cursor,
- *   and no header describes them.
- * - The ROM has no English name for these helpers. The named ones are
- *   read off their bodies and callers; the func_ ones have no evidence yet.
- */
-
 #pragma defer_codegen off
 #include "types.h"
 #include "nitro/hw/registers.h"
@@ -32,13 +13,12 @@
 extern "C" {
 extern u8 gSubScreenLayers;
 extern u8 gMainScreenLayers;
-/* The message box rectangle: see the comment at Message.cpp's definitions. */
 extern u8 gMsgBoxWinTop;
 extern u8 gMsgBoxLeft;
 extern u8 gMsgBoxWinLeft;
 extern u8 gMsgLineIndent;
 extern u8 gMsgBoxOpen;
-extern u8 gMsgDialogueActive; /* nonzero while a dialogue box is up */
+extern u8 gMsgDialogueActive;
 extern u8 gMsgDrawOnSubBg0;
 extern u8 gMsgScriptCloseRequest;
 extern u8 gMsgClosing;
@@ -46,12 +26,9 @@ extern u8 gMsgBg2NextTile;
 extern u8 gMsgPenXInTile;
 extern u8 gMsgOpenAnimStep;
 extern u8 gMsgChoiceResult;
-/* The line a horizontal (mode 1) choice sits on: AddChoice's arg 0 records
-   the current line, and state 4 draws the cursor on it. */
+
 extern u8 gMsgChoiceLine;
-/* The answer cursor. AddChoice uses it to count the choices as they are
-   recorded; entering a choice state resets it to 0, the D-pad and stylus move
-   it, and confirming stores it + 1 in gMsgChoiceResult. */
+
 extern u8 gMsgChoiceIndex;
 extern u8 gMsgDrawingCredits;
 extern u8 gMsgChoiceMode;
@@ -66,16 +43,14 @@ extern u8 gMsgLineIndex;
 extern u8 gMsgAppendToLine;
 extern u8 gMsgState;
 extern u8 gMsgDrawnLines;
-extern u8 gMsgBoxStyle; /* the box style: see Message.cpp */
+extern u8 gMsgBoxStyle;
 extern u8 gMsgBoxCenterY;
 extern u8 gMsgBoxTop;
 extern u8 gMsgBoxCenterX;
 extern s16 gMsgChoiceTouchAnchorY;
 extern s16 gMsgChoiceTouchDragY;
 extern u16 gMsgCreditLineTile;
-/* Where each choice's cursor goes, recorded by AddChoice: the x column for a
-   mode-1 (horizontal) choice, which state 4 reads, or the line for modes 2 and
-   3, which states 5 and 6 read. */
+
 extern u8 gMsgChoicePositions[];
 extern u8 *gCurrentMsgEntry;
 extern u8 *gMsgTextCursor;
@@ -85,21 +60,16 @@ extern int gMsgGlyphCount;
 extern u8 gMsgCharWidths[];
 extern int gMsgGlyphBuffer[];
 extern s32 gFrameStep;
-/* Place values the decimal number printer divides by. */
 u16 sDecimalPlaceValues[4] = {100, 10, 1, 0};
-/* Star-glyph pairs AddCharPair emits for the star-count print. */
 u8 sStarGlyphPairs[8] = {242, 244, 246, 248, 250, 252, 254, 0};
-/* Digit glyphs the decimal prints index, ten digits and two pad bytes. */
-/* Text-code handlers. Index 0 is reached as (table + idx)[-1] from state 1.
-   Declared before the same-sized digit row: mwccarm emits that pair reversed. */
+
 void (*MSG_GEN_TEXT_FUNCS[3])(void) = {
     (void (*)(void))&Message::AddNumber,
     (void (*)(void))&Message::AddChoice,
     (void (*)(void))&Message::AddCharPair,
 };
 u8 sDigitGlyphs[12] __attribute__((aligned(4))) = {0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 0, 0};
-/* Row masks for the glyph blit: a growing low-nibble mask, its complement
-   shifted down from the top, and the 1/3/5/7/9/b/d/f stripe. */
+
 int sGlyphRowLowMasks[8] = {
     0x00000000, 0x0000000f, 0x000000ff, 0x00000fff, 0x0000ffff, 0x000fffff, 0x00ffffff, 0x0fffffff,
 };
@@ -133,39 +103,26 @@ struct OamAttr;
 #include "nitro/gx/gx.h"
 #include "sound_data.h"
 
-/* PrepareTalk ducks the music to this volume (of SOUND_VOLUME_MAX) under a dialogue. */
-
-/* gGameMode (CURRENT_GAMEMODE) is 2 while the fall-in-front-of-castle
- * cutscene runs: ContinueKuppaScriptIfNecessary stores 2 only when the
- * script it resumes is FALL_IN_FRONT_OF_CASTLE_CUTSCENE (sCutsceneEndingMarioFall),
- * and EndKuppaScript clears it once no script is left to resume. The
- * credits script does not set it. This int-returning predicate is what
- * makes the ROM materialize 0/1 before testing it. */
 static inline int IsCastleFallCutsceneRunning(void) {
     return gGameMode == GAME_MODE_CASTLE_FALL;
 }
 
 void Message::EndTalk() {
-    /* Restore music to SOUND_VOLUME_MAX. Slower ramp than PrepareTalk. */
     Sound::ChangeMusicVolume(SOUND_VOLUME_MAX, MSG_MUSIC_RESTORE_RATE);
     gMsgDialogueActive = 0;
 }
 
 void Message::PrepareTalk() {
-    /* Duck the music to MSG_TALK_MUSIC_VOLUME before dialogue. EndTalk is the inverse. */
     Sound::ChangeMusicVolume(MSG_TALK_MUSIC_VOLUME, MSG_MUSIC_DUCK_RATE);
     gMsgDialogueActive = 1;
 }
 
-/* Text code 2: marks an answer choice. Arg 0 sets the cursor row; 1..3 record
-   the choice position and set the choice mode Update then drives. */
 void Message::AddChoice() {
-
     struct S {
-        u8 b[8]; /* the text code: escape, length, command, then its arguments */
+        u8 b[8];
     };
     struct S *p = (struct S *)gMsgTextCursor;
-    u16 v = p->b[4] | (p->b[3] << 8); /* its first argument: bytes 3-4, high byte first */
+    u16 v = p->b[4] | (p->b[3] << 8);
     u8 idx;
     switch (v) {
     case 0:
@@ -196,15 +153,14 @@ void Message::AddChoice() {
 }
 
 void Message::AddNumber(void) {
-
     struct MsgTextChar {
         u8 escape;
         u8 length;
         u8 command;
-        u8 indexHi; /* 3 */
-        u8 indexLo; /* 4 */
-        u8 mode;    /* 5 */
-        u8 base;    /* 6 */
+        u8 indexHi;
+        u8 indexLo;
+        u8 mode;
+        u8 base;
     };
 
     struct MsgTextChar *state = (struct MsgTextChar *)gMsgTextCursor;
@@ -243,15 +199,12 @@ void Message::AddNumber(void) {
 }
 
 void Message::AddCharPair() {
-    /* Text code 3. Calls AddChar twice with the font byte and the next byte.
-       Index is gMsgTextCursor bytes [3] and [4], looked up in sStarGlyphPairs. */
-
     struct MsgTextChar {
         u8 escape;
         u8 length;
         u8 command;
-        u8 indexHi; /* offset 3 */
-        u8 indexLo; /* offset 4 */
+        u8 indexHi;
+        u8 indexLo;
     };
     struct MsgTextChar *state = (struct MsgTextChar *)gMsgTextCursor;
     u16 idx = state->indexLo | (state->indexHi << 8);
@@ -277,8 +230,8 @@ void Message::ScrollText(void) {
             if (i == ((MessageEntry *)gCurrentMsgEntry)->lineCount * 2 - 1) {
                 p[MSG_SCROLL_ROWS + 0] = 0;
                 p[MSG_SCROLL_ROWS + 1] = 0;
-                p[MSG_SCROLL_ROWS + 2] = 0; /* clear the vacated rows */
-                p[MSG_SCROLL_ROWS + 3] = 0; /* clear the vacated rows */
+                p[MSG_SCROLL_ROWS + 2] = 0;
+                p[MSG_SCROLL_ROWS + 3] = 0;
             } else {
                 MI_CpuCopy32(p + gMsgLineTiles * MSG_TILE_WORDS, p + MSG_SCROLL_ROWS, MSG_SCROLL_ROWS * sizeof(u32));
             }
@@ -311,16 +264,16 @@ void Message::ScrollText(void) {
 
                 p[word << 3] |= *mask & ((u32 *)gMsgGlyphBuffer)[base];
                 q[1] |= *mask & ((u32 *)gMsgGlyphBuffer)[base + 1];
-                q[2] |= *mask & ((u32 *)gMsgGlyphBuffer)[base + 2]; /* glyph row 2 */
-                q[3] |= *mask & ((u32 *)gMsgGlyphBuffer)[base + 3]; /* glyph row 3 */
+                q[2] |= *mask & ((u32 *)gMsgGlyphBuffer)[base + 2];
+                q[3] |= *mask & ((u32 *)gMsgGlyphBuffer)[base + 3];
 
                 if (bit != 0) {
                     int *omask = &sGlyphRowLowMasks[bit];
 
-                    q[8] = ((u32 *)gMsgGlyphBuffer)[base] & *omask; /* glyph row 0 spilling into the next tile */
-                    q[9] = ((u32 *)gMsgGlyphBuffer)[base + 1] & *omask; /* glyph row 1 spilling into the next tile */
-                    q[10] = ((u32 *)gMsgGlyphBuffer)[base + 2] & *omask; /* glyph row 2 spilling into the next tile */
-                    q[11] = ((u32 *)gMsgGlyphBuffer)[base + 3] & *omask; /* glyph row 3 spilling into the next tile */
+                    q[8] = ((u32 *)gMsgGlyphBuffer)[base] & *omask;
+                    q[9] = ((u32 *)gMsgGlyphBuffer)[base + 1] & *omask;
+                    q[10] = ((u32 *)gMsgGlyphBuffer)[base + 2] & *omask;
+                    q[11] = ((u32 *)gMsgGlyphBuffer)[base + 3] & *omask;
                 }
 
                 pos = (u8)(pos + *widths);
@@ -331,14 +284,9 @@ void Message::ScrollText(void) {
         }
     }
 
-    gMsgScrollStep += MSG_SCROLL_ROWS - 1; /* Update adds the last one */
+    gMsgScrollStep += MSG_SCROLL_ROWS - 1;
 }
 
-/* DrawGlyphRun: walks the message bytes at gMsgTextCursor (0xfd and 0xff end the run, 0xfe
- * skips a record) and blits each character's 8x16 tiles into BG2 (mode 1) or sub BG0 (mode
- * 0) char memory, shifting by the pixel column when it is not tile-aligned and advancing
- * by the glyph width table sLargeFontGlyphWidths; callers are both halves of DrawCenteredLines
- */
 void Message::DrawGlyphRun(int mode) {
     int base;
     int opcode;
@@ -427,11 +375,7 @@ void Message::DrawGlyphRun(int mode) {
 }
 
 #pragma push
-/* opt_common_subs stays off: the inner loop reads gMsgGlyphBuffer[j + i * MSG_GLYPH_HEIGHT] once
- * per store the way the cartridge does, and CSE shares the two loads
- * (0x218 against 0x220). */
-/* Kept (#821 r79): a glyph-word pointer local, the commuted index i * 16 + j, mask pointer
-   locals, and inline GlyphWord/LeftMask/RightMask accessors are 0x218 to 0x224 against 0x220. */
+
 #pragma opt_common_subs off
 void Message::DrawLine(int a0) {
     int start;
@@ -556,8 +500,6 @@ void Message::MeasureLine(int mode) {
     }
 }
 
-/* Lays out the next text line: glyphs until 0xfd (line end) or 0xff (message
-   end), 0xfe runs a text code. Then picks the next Update state. */
 void Message::LayoutLine() {
     int added = 0;
 
@@ -743,7 +685,7 @@ int Message::UpdateWindow() {
         return 0;
     }
 
-    gNextActorUpdateMask &= ~0x80000000u; /* ACTOR_UPDATE_MASK_MESSAGE */
+    gNextActorUpdateMask &= ~0x80000000u;
     if (ShouldLowerMusic() != 0) {
         Sound::ChangeMusicVolume(SOUND_VOLUME_MAX, MSG_MUSIC_RESTORE_RATE);
     }
@@ -874,9 +816,7 @@ void Message::Update() {
             return;
         }
         idx = gActivePlayerSlot;
-        /* Stylus down with the edge bit set: the touch began this frame.
-           The ROM keeps this 0/1 in a register; an inline predicate folds
-           it away. */
+
         touchBegan = 0;
         f0 = gTouchInfo[idx].held;
         if (f0 != 0 && gTouchInfo[idx].edge != 0)
@@ -906,14 +846,14 @@ void Message::Update() {
                     if (gMsgChoiceTouchDragY >= MSG_TOUCH_DRAG_MAX) {
                         gMsgChoiceIndex += 1;
                         Sound_PlayBank2_2D(NCS_SE_SYS_MENU_CURSOR);
-                    } else if (gMsgChoiceTouchDragY <= 6) { /* dragged back up: the previous choice */
+                    } else if (gMsgChoiceTouchDragY <= 6) {
                         gMsgChoiceIndex -= 1;
                         Sound_PlayBank2_2D(NCS_SE_SYS_MENU_CURSOR);
                     }
                 }
                 break;
-            case 2: /* the third choice */
-                if (gMsgChoiceTouchDragY > 0 && gMsgChoiceTouchDragY <= 14) { /* dragged back up from the last choice */
+            case 2:
+                if (gMsgChoiceTouchDragY > 0 && gMsgChoiceTouchDragY <= 14) {
                     gMsgChoiceIndex -= 1;
                     Sound_PlayBank2_2D(NCS_SE_SYS_MENU_CURSOR);
                 }
@@ -922,7 +862,7 @@ void Message::Update() {
         } else if (gSaveBlock.file.controllerMode == 0) {
             u16 mask = gPadDataPressed[idx * 2];
             if (mask & (PAD_KEY_UP | PAD_KEY_DOWN)) {
-                u8 target = (mask & PAD_KEY_UP) ? 0 : 2; /* the first or the third choice */
+                u8 target = (mask & PAD_KEY_UP) ? 0 : 2;
                 if (gMsgChoiceIndex != target) {
                     if (target != 0) {
                         gMsgChoiceIndex += 1;

@@ -1,31 +1,3 @@
-//cpp
-/* arm9/dPa_c -- dPa_c::level_c's particle-callback family, folded from 23
- * legacy shards. The run is the callback
- * class block the tree's `dPa_c` name already covers (RTTI _ZTSN5dPa_c7level_c..._cE
- * in config/arm9/symbols.txt): callback_c's two virtuals, simpleCallback_c's
- * pair plus its C1/C2 constructor pair, the scale/edStarKira leaf
- * constructors, and the address-named ParticleTrack_ScreenProjection worker the edStarKira
- * update path funnels through. The span is bounded on both sides by
- * different classes: Particle_SysTracker_Contents ends below,
- * and Particle::SetSelfDestructFlag begins above.
- * mwccarm emits .text in reverse source order, so the definitions below run
- * ROM-descending; the roster reads ROM-ascending.
- *
- *   callback_c::SpawnParticles, callback_c::OnUpdate -- base no-ops.
- *   simpleCallback_c::C1/C2 -- one definition emits both variants.
- *   simpleCallback_c::SpawnParticles, simpleCallback_c::OnUpdate.
- *   scaleCallback_c::C1, scaleCallback_c::SpawnParticles,
- *     scaleCallback_c::OnUpdate.
- *   splashCallback_c::OnUpdate, bubbleCallback_c::OnUpdate,
- *     fitWaterSimpleCallback_c::OnUpdate.
- *   checkYoganCallback_c::SpawnParticles, checkYoganCallback_c::OnUpdate.
- *   edStarKiraCallback_c::C1, ParticleTrack_ScreenProjection, edStarKiraCallback_c::
- *     SpawnParticles, edStarKiraCallback_c::OnUpdate.
- *   checkWaterCallback_c::OnUpdate, checkWaterRippleCallback_c::OnUpdate,
- *     fitWaterCallback_c::OnUpdate, clipCallback_c::OnUpdate,
- *     cleanParticleCallback_c::OnUpdate.
- */
-
 #include "dPa_c.h"
 #include "Particle__System.h"
 #include "dClipper.h"
@@ -34,18 +6,15 @@
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 
-#define PA_TRACKING_RECORDS 64 /* trackingRecords in dPa_c */
+#define PA_TRACKING_RECORDS 64
 
 extern "C" {
-/* local extern: no header in include/ declares these (dClipper.h only
- * mentions the clipper instance, daPly_c.h only the water height). */
 extern dClipper gClipper;
 extern Matrix4x3 gViewMtx;
 extern Matrix4x3 gInvViewMtx;
 extern s32 gWaterHeight;
 void Particle_UpdateTracking(void *system, void *records, int count, u32 mask, void *callback);
-/* This initializer's 0xc-byte layout is evidenced, but its original class
- * name is not. Keep that single unresolved ABI boundary explicit. */
+
 void ParticleTrack_Clear(char *record);
 }
 void ParticleManager_Emit(Particle::Manager *manager, Particle::System *system);
@@ -59,9 +28,6 @@ int dPa_c::level_c::callback_c::OnUpdate(Particle::System&, bool)
     return 1;
 }
 
-/* Complete- and base-object constructors. One definition emits the C1/C2
- * pair; calls from derived callback construction identify which copy
- * is C2; the other is the matching C1 variant. */
 dPa_c::level_c::simpleCallback_c::simpleCallback_c()
     : value(0)
 {
@@ -82,9 +48,6 @@ int dPa_c::level_c::simpleCallback_c::OnUpdate(
     return 1;
 }
 
-/* Four dPa_c member calls identify the complete-object variant. The
- * compiler emits simpleCallback_c C2 and the scaleCallback_c vptr store;
- * the unused C2 twin is a homeless compiler copy with no ROM address. */
 dPa_c::level_c::scaleCallback_c::scaleCallback_c()
     : scale(0x1000), velocity(0)
 {
@@ -95,7 +58,7 @@ void dPa_c::level_c::scaleCallback_c::SpawnParticles(Particle::System& system)
     system.callbackScale = scale;
     system.callbackVelocity = velocity;
     simpleCallback_c::SpawnParticles(system);
-    timer = 16; // timer start value, counted down by DecIfAbove0_Byte
+    timer = 16;
 }
 
 int dPa_c::level_c::scaleCallback_c::OnUpdate(Particle::System& system,
@@ -208,11 +171,9 @@ dPa_c::level_c::edStarKiraCallback_c::edStarKiraCallback_c()
     } while (i < PA_TRACKING_RECORDS);
 
     mDefinitionCallbackParam = FX32_ONE;
-    mSystemCallbackParam = 0x200; // 0x200: 0.125 in 20.12 fixed point
+    mSystemCallbackParam = 0x200;
 }
 
-/* The projection Particle_UpdateTracking runs for each tracked particle in place of
- * its default ParticleTrack_DefaultProjection: the record's 2D point and its 20.12 scale. */
 extern "C" void ParticleTrack_ScreenProjection(int *position, short *screenX, short *screenY, int *scale) {
     *screenX = position[0] >> 9;
     *screenY = position[1] >> 9;

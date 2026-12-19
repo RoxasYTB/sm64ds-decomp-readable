@@ -1,32 +1,3 @@
-//cpp
-/* Bob-omb (BOB_OMB 206 / BOMBHEI) -- ov102/daBmb_c.
- *
- * Leftovers, remeasured in this file:
- * - Behavior skips 4 bytes past GetFloorResult's dBgPi to the SurfaceInfo
- *   and tests CLPS bit 0x20 (water).
- * - States 0, 1 and 3 advance the dExtFrameCtrl_c base of mAnmModel
- *   explicitly. The qualified base call preserves the ROM entry point
- *   without a byte-offset pointer or a dExtAnmModel_c forwarding call.
- * - dActor_c::mCarryMatrix (0xc8) is the matrix daBmb_c::UpdateAttachedPose copies into the
- *   model while mVariant is 2; on the carrier it is only tested nonzero.
- * - Behavior's helpers and the state arms are methods: every caller passes
- *   this Bob-omb as the first argument. The cartridge names none of them;
- *   the names are read off their bodies and callers. Their C callees
- *   come from extern "C" file-scope declarations (this block, Sound.h,
- *   CalcLib.h): a block-scope extern inside a member gets C++ linkage and the
- *   module stops linking.
- * - ChaseClosestPlayer, Explode and LightFuse are called from other overlays
- *   too, as members on a Bob-omb the caller holds or spawned.
- * - The two animation handles are AnimFiles; the loaded BCA is their filePtr.
- * - mWithMeshClsn.SetRadius / SetHeight are out of line. Storing mRadius /
- *   mHeight directly drops the call.
- * - UpdateAttachedPose reads the eating
- *   player (mEatingPlayer, not the carrier): mPos, mAngle.x/.y/.z, mHeadMatrix
- *   and mHeadBoneRot, which d_a_ply_methods.cpp fills from bone 15's
- *   rotX/rotY/rotZ.
- * - ov078/daBombking_c writes mHurtDamage and mDetonate by those names.
- */
-
 #include "common.h"
 #include "GameMode.h"
 #include "daBmb_c.h"
@@ -43,24 +14,13 @@
 #include "math/MtxStack.h"
 #include "nitro/fx/fx_trig.h"
 
-/* The three shared files this actor claims: ov002's model handle here and the
-   two animation handles below.  InitResources loads them and
-   CleanupResources releases them, so both C++-named members need one agreed
-   spelling; the members below that read the loaded handle out of the same bytes
-   take their own view with a cast rather than a second declaration. */
 extern ModelFile gBombheiModelFile;
 
-/* Runtime asset handles, distinct from the NitroFS file IDs. */
 enum daBmb_c_AssetId { ASSET_BOMBHEI_CARRY_BCA = 0x02b7, ASSET_BOMBHEI_WALK_BCA = 0x02b8 };
 
-/* This TU's own handles, in the order the retail initializer
-   builds them. */
 AnimFile gBmbWalkAnimFile(ASSET_BOMBHEI_WALK_BCA);
 AnimFile gBmbCarryAnimFile(ASSET_BOMBHEI_CARRY_BCA);
 
-/* Carry offsets, indexed by the carrier's pose (bit 0: front-sliding or
-   just lost the grab; bit 1: carrier param1 == 2).  The retail initializer
-   constructs and registers each element in turn. */
 Vector3 gBmbCarryOffsets[4] = {
     Vector3(0x1c000, -0x14000, 0x28000),
     Vector3(0x1c000, -0x14000, 0x3c000),
@@ -68,21 +28,10 @@ Vector3 gBmbCarryOffsets[4] = {
     Vector3(0x30000, -0x1e000, 0x3c000),
 };
 
-/* --------------------------------------------------------------------------
- * The one file-scope extern "C" region.  Everything here is reached from a
- * C++-named member, which cannot declare it in its own body.
- * ------------------------------------------------------------------------ */
 extern "C" {
-
-/* -- other modules -- */
-/* Not declared in math/CalcLib.h (a shared header); callers spell it int, int. */
 int AngleDiff(int, int);
-/* The out-of-line stores of mWithMeshClsn's radius and height. */
-/* local extern: no header declares these; each is spelled as its
-   definition is (d_bg_actor.cpp, d_a_ply_methods.cpp, src/). */
+
 int ApproachAsymptoticMinStep(int *out, int a1, int a2, int a3, int a4);
-/* Real definition: PlayBank3SoundAt (arm9). The methods call through it so the
-   name stays unmangled. */
 
 extern signed char gCurrentSublevel;
 extern unsigned char gCurrentStarId;
@@ -95,7 +44,6 @@ int SurfaceInfo_TestFlag0x20(int *si);
 #include "Sublevel.h"
 #include "enemy_death_ids.h"
 
-/* mState values, named after the function that enters each one. */
 #define STATE_WALK 0
 #define STATE_TURN 1
 #define STATE_NOTICE_HOP 2
@@ -103,74 +51,53 @@ int SurfaceInfo_TestFlag0x20(int *si);
 #define STATE_THROWN 4
 #define STATE_RESPAWN 5
 
-/* mVariant, param1 & 7 (0 is the plain walking Bob-omb). */
-#define BMB_VARIANT_STILL 1        /* does not walk */
-#define BMB_VARIANT_INERT 2        /* starts inert; wakes as ACTIVATED */
+#define BMB_VARIANT_STILL 1
+#define BMB_VARIANT_INERT 2
 #define BMB_VARIANT_ACTIVATED 3
 #define BMB_VARIANT_NO_COIN 4
-#define BMB_VARIANT_HOME_BOUND 5   /* keeps turning back to mHomePos */
+#define BMB_VARIANT_HOME_BOUND 5
 
-/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_CLIP_BEHAVIOR 0x1
 #define MFLAG_OFF_SCREEN 0x8
 #define MFLAG_YOSHI_MOUTH_B 0x40000
 
-/* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_COIN 288
 
-#define BMB_VARIANT_MASK 7 /* param1's low three bits pick the variant */
-#define BMB_HIT_MASK 0xa6d380 /* mdCc_c.Init's hit mask */
+#define BMB_VARIANT_MASK 7
+#define BMB_HIT_MASK 0xa6d380
 #define BMB_HURT_DAMAGE 2
-#define BMB_KILL_EXPLODE 2 /* UpdateKillByInvincibleChar's result that sets it off */
-#define BMB_WM_CLSN_MODE 2 /* UpdateWMClsn's second argument */
-#define BMB_WM_CLSN_MODE_FAST 3 /* ... in Bob-omb Battlefield star 3 while it runs at speed 5 */
-#define BMB_FUSE_FRAMES 0x96 /* fuse when lit */
-#define BMB_FUSE_EXPLODE_FRAMES 4 /* the last fuse counts: it swells and explodes */
-#define BMB_FUSE_HURT_FRAME 2 /* fuse count at which the blast starts hurting */
-#define BMB_FUSE_CHAIN_FRAMES 2 /* fuse set when the other actor is King Bob-omb */
+#define BMB_KILL_EXPLODE 2
+#define BMB_WM_CLSN_MODE 2
+#define BMB_WM_CLSN_MODE_FAST 3
+#define BMB_FUSE_FRAMES 0x96
+#define BMB_FUSE_EXPLODE_FRAMES 4
+#define BMB_FUSE_HURT_FRAME 2
+#define BMB_FUSE_CHAIN_FRAMES 2
 #define BMB_FUSE_YOSHI_FRAMES 3
-#define BMB_FUSE_HELD_FRAMES 0x50 /* fuse while Yoshi holds it in his mouth */
-#define BMB_ACTOR_BOMBKING 0xbd /* actorID of King Bob-omb (PROFILE_BOMBKING) */
-#define BMB_STAR_FAST_WALK 3 /* star in Bob-omb Battlefield where UpdateWMClsn uses mode 3 while it runs at speed 5 */
-#define BMB_CARRY_WARIO_ROWS 2 /* gBmbCarryOffsets rows 2 and 3 are Wario's */
+#define BMB_FUSE_HELD_FRAMES 0x50
+#define BMB_ACTOR_BOMBKING 0xbd
+#define BMB_STAR_FAST_WALK 3
+#define BMB_CARRY_WARIO_ROWS 2
 #define BMB_TURN_TIMER 0x200
-#define BMB_MAX_THROW_INDEX 4 /* sThrowHorzSpeeds/sThrowVertSpeeds have five entries */
-#define BMB_FLAGS_BASE 0x10000000 /* mFlags profile bit with unrecovered consumer */
-#define BMB_FLAGS_YOSHI_MOUTH 0xe0000 /* mFlags bits 0x20000, 0x40000 (Yoshi's mouth) and 0x80000 (spat out) */
+#define BMB_MAX_THROW_INDEX 4
+#define BMB_FLAGS_BASE 0x10000000
+#define BMB_FLAGS_YOSHI_MOUTH 0xe0000
 #define BMB_FLAGS_YOSHI_MOUTH_U 0xe0000u
-#define BMB_CARRY_ANIM_FRAME 0xe /* carrier's grab animation frame before which the carry offset is the first row */
+#define BMB_CARRY_ANIM_FRAME 0xe
 #define BMB_POS_SHIFT 3
 #define BMB_EAT_HEAD_DIST 0x3c
 #define BMB_EAT_HEAD_LIFT 0x1e
 #define BMB_SHADOW_SCALE 0x50
 #define BMB_SHADOW_ALPHA 0xf
-#define BMB_RADIUS 0x3c /* collision radius at scale 1.0 */
-#define BMB_HEIGHT 0x50 /* collision height at scale 1.0 */
-#define BMB_HIT_EGG_THROWN 0x20000 /* mdCc_c.hitFlags bit tested with FindEgg */
-#define BMB_MAX_HIT_STATE 2 /* a kick or slide hit only throws it in states 0 to 2 */
-#define BMB_STEP_FRAME 0x10 /* walk frames 0 and 0x10 play the footstep */
+#define BMB_RADIUS 0x3c
+#define BMB_HEIGHT 0x50
+#define BMB_HIT_EGG_THROWN 0x20000
+#define BMB_MAX_HIT_STATE 2
+#define BMB_STEP_FRAME 0x10
 #define BMB_COIN_PARAM 2
 #define BMB_HEAL_AMOUNT 0x100
 #define BMB_SPIT_OUT_FRAMES 5
 #define BMB_UNUSED_STATE_LANDED 3
-
-/* ==========================================================================
- *
- * The registry factory.  It is the TOP of the cartridge's contiguous run
- * (daShl_c's run starts right after it), so it is written FIRST here: mwccarm
- * lays .text down in reverse source order.
- *
- * C linkage preserves the project's existing bare registry-factory label.
- * The address is ROM-proven; the original SM64DS spelling is not preserved.
- * `return new daBmb_c()` MATCHES (size 0x50); the synthesized ctor stores
- * `_ZTV7daBmb_c + 2` because this TU defines the vtable. `new` calls the
- * inherited fBase_c::operator new, the retail `_ZN7fBase_cnwEm` allocator.
- *
- * Reconstructed source-style name: SM64DS proves daBmb_c through RTTI,
- * allocation size, vtable identity, and the BOMBHEI registry profile; later EAD
- * lineage supplies classInit.  Exact original spelling is not preserved.
- * Historical alias: BobOmb_Spawn.
- * ======================================================================== */
 
 daBmb_c *daBmb_c_classInit(void)
 {
@@ -179,7 +106,7 @@ daBmb_c *daBmb_c_classInit(void)
 
 extern "C" SpawnInfo<daBmb_c> g_profile_BOMBHEI = {
     daBmb_c_classInit,
-    0x00ce, /* BOMBHEI registry id 206 */
+    0x00ce,
     0x002d,
     0x10008083,
     0x00032000,
@@ -188,23 +115,9 @@ extern "C" SpawnInfo<daBmb_c> g_profile_BOMBHEI = {
     0x01000000,
 };
 
-/* ==========================================================================
- * Vtable slot 18.  THE KEY FUNCTION: the first out-of-line virtual this class
- * declares, so this TU owns _ZTV7daBmb_c, _ZTI7daBmb_c and _ZTS7daBmb_c.
- * ======================================================================== */
-
 s32 daBmb_c::OnYoshiTryEat() {
-    /* 263 == 0x107, dEnemyBase_c's own byte at that offset. */
     return mEatenByYoshi == 0;
 }
-
-/* ==========================================================================
- * Vtable slot 0.
- *
- * param1's low three bits pick the variant: 2 is the one that starts inert --
- * it sets the collision volume's `hit` bit, clears a behaviour flag and leaves
- * mCoinType clear -- 4 also starts clear, and everything else starts live.
- * ======================================================================== */
 
 int daBmb_c::InitResources()
 {
@@ -225,8 +138,6 @@ int daBmb_c::InitResources()
     mTerminalVelocity = -FX32_CONST(55);
 
     if (mVariant == BMB_VARIANT_INERT) {
-        /* Variant 2 starts inert: set the cylinder's flags bit 2 and clear
-           mFlags bit 0 (the profile clip-enable bit). */
         mdCc_c.flags |= DCC_CHAR_MOVEMENT;
         mFlags &= ~MFLAG_CLIP_BEHAVIOR;
         mCoinType = ENEMY_COIN_NONE;
@@ -256,10 +167,6 @@ int daBmb_c::InitResources()
     mHomeAngleY = mAngle.y;
     return 1;
 }
-
-/* ==========================================================================
- * Vtable slot 6.
- * ======================================================================== */
 
 int daBmb_c::Behavior()
 {
@@ -372,10 +279,6 @@ int daBmb_c::Behavior()
     return 1;
 }
 
-/* ==========================================================================
- * Vtable slot 9.
- * ======================================================================== */
-
 int daBmb_c::Render()
 {
     if (mShouldRender != 0) {
@@ -387,11 +290,6 @@ int daBmb_c::Render()
     return 1;
 }
 
-/* ==========================================================================
- * Vtable slot 3.  Releases the three shared files InitResources claimed and
- * touches no field of its own.
- * ======================================================================== */
-
 int daBmb_c::CleanupResources()
 {
     gBombheiModelFile.Release();
@@ -399,12 +297,6 @@ int daBmb_c::CleanupResources()
     gBmbCarryAnimFile.Release();
     return 1;
 }
-
-/* ==========================================================================
- *
- * Back to mState arm 0: walk animation, walking speed (none for variant 1),
- * mTurnTimer 0x200, gravity on, no carrier.
- * ======================================================================== */
 
 void daBmb_c::BeginWalk() {
     mState = STATE_WALK;
@@ -417,17 +309,6 @@ void daBmb_c::BeginWalk() {
     mVertAccel = -FX32_CONST(2);
     mCarrier = 0;
 }
-
-/* ==========================================================================
- *
- * mState arm 0 (COINED NAME -- ov102 carries this address and no identifier;
- * UpdateState switching on mState is what proves the index): the walk.
- * With nobody to chase, variant 5 steers toward home and the others hand off
- * to arm 1 when mTurnTimer runs out or they stray 0x500000 from home.  A
- * player inside the notice window starts a hop (arm 2); while chasing, it
- * runs at the player.  Variant 1 stands still.  Scalar position members remain borrowed
- * Vector3 views; no owning Vector3 temporaries are introduced.
- * ======================================================================== */
 
 static inline int IsGrabbed(daPly_c *player) {
     return player->mGrabbedByActor != 0;
@@ -459,7 +340,6 @@ void daBmb_c::State0() {
             ApproachLinear(mHorzSpeed, FX32_CONST(16), FX32_ONE);
             s16 target = Vec3_HorzAngle(&mPos, &mChasePlayer->mPos);
             if (mVariant == BMB_VARIANT_ACTIVATED) {
-                /* daPly_c::mGrabbedByActor: stop turning toward a held player. */
                 if (IsGrabbed(mChasePlayer))
                     target = mPrevAngle.y;
             }
@@ -471,11 +351,7 @@ void daBmb_c::State0() {
     mAnmModel.dExtFrameCtrl_c::Advance();
 }
 
-/* ==========================================================================
- * ======================================================================== */
-
 extern "C" {
-
 void daBmb_c::BeginTurn() {
     extern int gActorRng;
 
@@ -494,15 +370,6 @@ void daBmb_c::BeginTurn() {
 }
 }
 
-/* ==========================================================================
- *
- * mState arm 1 (COINED NAME -- ov102 carries this address and no identifier;
- * UpdateState switching on mState is what proves the index): turns the facing angle (+0x94) toward the stored target angle (+0x3ee) at 0x400 a
- * frame with no target actor and 0x800 with one, mirrors it into +0x8e, advances
- * the animation, and once the two angles meet -- and only while mState is not 2 --
- * hands off to BeginWalk.
- * ======================================================================== */
-
 void daBmb_c::State1() {
     if (mChasePlayer == 0) {
         mAnmModel.speed = FX32_CONST(0.5);
@@ -518,12 +385,6 @@ void daBmb_c::State1() {
         return;
     BeginWalk();
 }
-
-/* ==========================================================================
- *
- * mState arm 2. It calls the inherited dActor_c::SpawnGroundPuff at this
- * Bob-omb's position.
- * ======================================================================== */
 
 void daBmb_c::State2() {
     if (mWithMeshClsn.JustHitGround()) {
@@ -543,9 +404,6 @@ void daBmb_c::State2() {
     }
 }
 
-/* ==========================================================================
- * ======================================================================== */
-
 void daBmb_c::BeginCarried() {
     mState = STATE_CARRIED;
     mVertAccel = 0;
@@ -556,27 +414,12 @@ void daBmb_c::BeginCarried() {
     mdCc_c.flags &= ~DCC_CHAR_PROJECTILE;
 }
 
-/* ==========================================================================
- *
- * mState arm 3 (COINED NAME -- ov102 carries this address and no identifier;
- * UpdateState switching on mState is what proves the index): the held arm: on mFlags bit 0x400 it runs Throw (which checks
- * mState == 3, runs BeginThrown, copies the carrier's facing angle and
- * clears mCarrier), on bit 0x100 it does nothing at all, and otherwise it hands off
- * to BeginWalk.  Always advances the animation.
- * ======================================================================== */
-
 static inline int IsFlagSet(dActor_c *actor, u32 bit) {
     return (actor->mFlags & bit) != 0;
 }
 
 void daBmb_c::State3()
 {
-    /* Nothing names these two mFlags bits yet, so they are tested through
-     * IsFlagSet rather than a guessed meaning. The int-returning predicate is
-     * what leaves the cartridge's materialized 0/1 behind each test.
-     *
-     * The empty 0x100 arm is real -- on that bit this state does nothing at all,
-     * and the else-branch is what carries the work. */
     if (IsFlagSet(this, ACTOR_FLAG_THROWN)) {
         Throw();
     } else if (IsFlagSet(this, ACTOR_FLAG_HELD)) {
@@ -586,17 +429,9 @@ void daBmb_c::State3()
     mAnmModel.dExtFrameCtrl_c::Advance();
 }
 
-/* ==========================================================================
- * ======================================================================== */
-
 extern "C" {
-
-/* THE QUAD VIEW AND ITS TWO TABLES SIT AT FILE SCOPE. A function-local class
-   has no linkage, so an extern of that type is ill-formed. Hoisting the type
-   changes nothing the compiler emits. */
 typedef struct { int v[4]; } Quad;
-/* Thrown-bob-omb launch speeds, indexed by the carrier's param1 (clamped to 4):
-   horizontal, then vertical. */
+
 extern "C" Quad sThrowHorzSpeeds = {{0x28000, 0x28000, 0x50000, 0x28000}};
 extern "C" Quad sThrowVertSpeeds = {{0xa000, 0xa000, 0x1a000, 0xa000}};
 }
@@ -618,13 +453,6 @@ void daBmb_c::BeginThrown() {
     mVertAccel = -FX32_CONST(2);
 }
 
-/* ==========================================================================
- *
- * mState arm 4 (COINED NAME -- ov102 carries this address and no identifier;
- * UpdateState switching on mState is what proves the index): the thrown arm: unless the collision actor reports neither ground nor wall contact
- * it calls LightFuse(4) and zeroes the forward speed.
- * ======================================================================== */
-
 int daBmb_c::State4() {
     if (mWithMeshClsn.IsOnGround() == 0) {
         int r = mWithMeshClsn.IsOnWall();
@@ -635,8 +463,6 @@ int daBmb_c::State4() {
     return 0;
 }
 
-/* Void on purpose. An int return keeps r0 live, so the final param1 = 0
-   lands in r1 and the function no longer matches. */
 void daBmb_c::BeginRespawn() {
     u8 variant;
 
@@ -686,15 +512,6 @@ void daBmb_c::BeginRespawn() {
     param1 = 0;
 }
 
-/* ==========================================================================
- *
- * mState arm 5 (COINED NAME -- ov102 carries this address and no identifier;
- * UpdateState switching on mState is what proves the index): the dormant arm, which BeginRespawn puts the actor into after clearing
- * mShouldRender: once the camera player is at least 0x7d0000 away -- or the actor is
- * off-camera and gGameMode is 1 -- it runs BeginWalk, sets mFlags
- * 0x10000001 and turns rendering back on.
- * ======================================================================== */
-
 static inline int IsVsMode(void) {
     return gGameMode == GAME_MODE_VS;
 }
@@ -711,9 +528,6 @@ void daBmb_c::State5()
     mFlags |= BMB_FLAGS_BASE | MFLAG_CLIP_BEHAVIOR;
     mShouldRender = 1;
 }
-
-/* ==========================================================================
- * ======================================================================== */
 
 void daBmb_c::NoticePlayer() {
     daPly_c *pl;
@@ -734,17 +548,6 @@ void daBmb_c::NoticePlayer() {
     LightFuse(BMB_FUSE_FRAMES);
 }
 
-/* ==========================================================================
- *
- * The positions are plain Vector3 locals: its user-declared dtor keeps the
- * never-read eaterPos copy and the zeroing of p. The eater's angle and head
- * rotation are block-scoped Vector3_16 copies, and p is offset x first, then
- * y, then z; declared at function scope they lose the dead stores (0x424
- * against 0x44c). mHeadBoneRot is u16[3] in daPly_c.h, so its copy takes a
- * cast. The shard's chained `& 0xFFFFFFFFu` masks were C-only and were
- * dropped; the plain `&&` MATCHES.
- * ======================================================================== */
-
 static inline int IsInYoshiMouth(dActor_c *actor) {
     return (actor->mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
 }
@@ -756,8 +559,7 @@ void daBmb_c::UpdateAttachedPose() {
     Vector3 eaterPos;
     Vector3 d;
     Matrix4x3 *src;
-    /* Plain short-circuit.  A chain of `& 0xFFFFFFFFu` masks is C-only: under
-     -lang c++ the `&&` is a bool and the mask costs three instructions. */
+
     if ((mVariant == BMB_VARIANT_INERT) && ((src = mCarryMatrix) != 0)) {
         mAnmModel.mat4x3 = *src;
     } else {
@@ -832,9 +634,6 @@ void daBmb_c::UpdateAttachedPose() {
     UpdateShadow();
 }
 
-/* ==========================================================================
- * ======================================================================== */
-
 void daBmb_c::UpdateShadow() {
     int v;
     int b = (mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
@@ -867,11 +666,7 @@ void daBmb_c::UpdateShadow() {
     DropShadowRadHeight(mShadowModel, mMatrix, mScale.x * BMB_SHADOW_SCALE, FX32_CONST(30), BMB_SHADOW_ALPHA);
 }
 
-/* ==========================================================================
- * ======================================================================== */
-
 extern "C" {
-
 void daBmb_c::PickUp(int a1) {
     if (mState == STATE_CARRIED || mState == STATE_THROWN)
         return;
@@ -882,11 +677,7 @@ void daBmb_c::PickUp(int a1) {
 }
 }
 
-/* ==========================================================================
- * ======================================================================== */
-
 extern "C" {
-
 void daBmb_c::Throw() {
     if (mState != STATE_CARRIED)
         return;
@@ -896,12 +687,6 @@ void daBmb_c::Throw() {
 }
 }
 
-/* ==========================================================================
- *
- * CALLED FROM OUTSIDE THIS TU: daBombking_c::TickThrowBomb, and ov102's own
- * daObjHatenaBlock_c run.
- * ======================================================================== */
-
 void daBmb_c::LightFuse(unsigned int count) {
     unsigned int cur = mFuse;
     if (cur == 0 || cur > count) {
@@ -909,14 +694,6 @@ void daBmb_c::LightFuse(unsigned int count) {
     }
     mFlags &= ~MFLAG_CLIP_BEHAVIOR;
 }
-
-/* ==========================================================================
- *
- * The fuse.  Each frame it counts mFuse down and keeps the fuse-tick sound
- * going.  Over the last four counts it swells the body, the hit cylinder and
- * the mesh-collision size; at 1 it detonates and returns 0.  With no fuse lit it
- * hands the frame to the hit reactions (CheckInteractions).
- * ======================================================================== */
 
 int daBmb_c::UpdateFuse() {
     if (DecIfAbove0_Short(&mFuse)) {
@@ -955,9 +732,6 @@ int daBmb_c::UpdateFuse() {
     return 1;
 }
 
-/* ==========================================================================
- * ======================================================================== */
-
 void daBmb_c::CheckInteractions() {
     int t;
     if (FindEgg(mdCc_c) || (mdCc_c.hitFlags & BMB_HIT_EGG_THROWN)) {
@@ -990,9 +764,6 @@ void daBmb_c::CheckInteractions() {
     }
 }
 
-/* ==========================================================================
- * ======================================================================== */
-
 void daBmb_c::UpdateState() {
     if (mState < STATE_NOTICE_HOP && mAnmModel.file == (BCA_File *)gBmbWalkAnimFile.filePtr) {
         if (mAnmModel.WillHitFrame(0) != 0 || mAnmModel.WillHitFrame(BMB_STEP_FRAME) != 0) {
@@ -1020,12 +791,6 @@ void daBmb_c::UpdateState() {
         return;
     }
 }
-
-/* ==========================================================================
- *
- * CALLED FROM OUTSIDE THIS TU: daWanwan_c::HandleCylinderHit and
- * daCnn_c::StateWaitForRider.
- * ======================================================================== */
 
 void daBmb_c::Explode() {
     Vector3 v;
@@ -1055,7 +820,7 @@ void daBmb_c::Explode() {
         w.x = mPos.x;
         w.y = mPos.y;
         w.z = mPos.z;
-        mCarrier->Hurt(w, 2, FX32_CONST(12), 1, 0, 1); /* second argument: hurt strength, above 1 plays the damage voice */
+        mCarrier->Hurt(w, 2, FX32_CONST(12), 1, 0, 1);
         mCarrier = 0;
     } else if (mdCc_c.otherOwner) {
         dActor_c *a = dActor_c::FindWithID(mdCc_c.otherOwner);
@@ -1081,10 +846,6 @@ void daBmb_c::Explode() {
     BeginRespawn();
 }
 
-/* ==========================================================================
- * Vtable slot 19.
- * ======================================================================== */
-
 void daBmb_c::OnTurnIntoEgg(daPly_c &player) {
     if (mCoinType == ENEMY_COIN_PLAIN) {
         Sound::PlayBank3(NCS_SE_SCT_COIN_OUTDOOR, mCamSpacePos);
@@ -1094,15 +855,8 @@ void daBmb_c::OnTurnIntoEgg(daPly_c &player) {
     BeginRespawn();
 }
 
-/* ==========================================================================
- * ======================================================================== */
-
-/* ExplodeWhenFallenBelowHome: variant 2 or 3 more than 0x12c000 below mHomePos, with the
- * fuse not already in its last 4 counts: LightFuse(4), so UpdateFuse detonates it three
- * frames later; variant 3, BeginWalk(); callers are Behavior and UpdateInertVariant
- */
 void daBmb_c::ExplodeWhenFallenBelowHome() {
-    if ((unsigned char)(mVariant + (0x100 - BMB_VARIANT_INERT)) > 1) /* 0x100: u8 wrap, so only variants 2 and 3 pass */
+    if ((unsigned char)(mVariant + (0x100 - BMB_VARIANT_INERT)) > 1)
         return;
     if (mPos.y >= mHomePos.y - FX32_CONST(300))
         return;
@@ -1119,20 +873,11 @@ void daBmb_c::ExplodeWhenFallenBelowHome() {
     BeginWalk();
 }
 
-/* ==========================================================================
- *
- * CALLED FROM OUTSIDE THIS TU: daECreate_c::Behavior, daBombking_c::TickThrowBomb, and
- * ov102's own daObjHatenaBlock_c run.
- * ======================================================================== */
-
 void daBmb_c::ChaseClosestPlayer() {
     LightFuse(BMB_FUSE_FRAMES);
     mChasePlayer = ClosestPlayer();
     BeginWalk();
 }
-
-/* ==========================================================================
- * ======================================================================== */
 
 int daBmb_c::UpdateEatenByYoshi() {
     daPly_c *player;
@@ -1198,14 +943,6 @@ int daBmb_c::UpdateEatenByYoshi() {
     return 0;
 }
 
-/* ==========================================================================
- * ======================================================================== */
-
-/* UpdateInertVariant: runs Behavior's variant-2 branch (the variant that starts inert, per
- * the file header): follows mCarryMatrix while one is set, otherwise falls with its own
- * physics and, once on the ground, becomes variant 3 and BeginWalk()s; sole caller
- * Behavior
- */
 int daBmb_c::UpdateInertVariant() {
     if (mVariant == BMB_VARIANT_INERT) {
         if (mCarryMatrix != 0) {
@@ -1234,13 +971,6 @@ int daBmb_c::UpdateInertVariant() {
     }
     return 0;
 }
-
-/* ==========================================================================
- * Vtable slot 29.
- *
- * Below this, at daBmb_c and daBmb_c, the compiler emits D0 and D1 from
- * the header's inline destructor body.  Nothing is written for them here.
- * ======================================================================== */
 
 s32 daBmb_c::OnAimedAtWithEgg() {
     return FX32_CONST(50);

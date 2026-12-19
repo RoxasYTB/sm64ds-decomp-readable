@@ -1,20 +1,3 @@
-//cpp
-/* Stands in the level turning to face the nearest player. When a player walks
- * into its talk cylinder it starts a conversation. The red-coin variant picks
- * its message from the red coins collected; the cannon variants, while the
- * level's cannon is still closed, run a short cutscene that swings the camera
- * over to the cannon shutter, opens it, waits for it to finish and swings the
- * camera back.
- *
- *   0 EnterIdle / UpdateIdle  idle: wait for a talk
- *   1 EnterTalk / UpdateTalk  talk
- *   2 EnterCannonOpening / UpdateCannonOpening  open the cannon
- *
- * Source order is the reverse of the ROM. The factory is written first.
- */
-/* leftovers: sRedBombheiStates keeps its address name.
- */
-
 #include "daRedBombhei_c.h"
 #include "common.h"
 #include "SharedFilePtr.h"
@@ -33,7 +16,6 @@
 #include "Sublevel.h"
 #include "player_talk_ids.h"
 
-/* Message ids, named after the function that shows each; a _BASE id is added to the player's param1. */
 #define RED_BOMBHEI_MSG_UPDATE_TALK 0x15b
 #define RED_BOMBHEI_MSG_UPDATE_TALK_2 0x15c
 #define RED_BOMBHEI_MSG_UPDATE_TALK_3 0x15d
@@ -44,45 +26,38 @@
 #define RED_BOMBHEI_MSG_UPDATE_TALK_8 0x90
 #define RED_BOMBHEI_MSG_UPDATE_TALK_9 0x14b
 
-/* Opacity (0..31) of the drop shadow. */
 #define RED_BOMBHEI_SHADOW_ALPHA 15
-#define RED_BOMBHEI_MSG_STATE_SCROLL 3 /* gMsgState values (Message.h MSG_STATE_*): scrolling a line up... */
-#define RED_BOMBHEI_MSG_STATE_CLOSED 9 /* ... and the box closed */
-#define RED_BOMBHEI_VARIANT_MASK 0xff /* mAngle.x's low byte picks the role */
-#define RED_BOMBHEI_MSG_CANNON_HINT 0x8a /* the cannon talk whose second page shows the touch-screen arrows */
-#define RED_BOMBHEI_RED_COINS_FEW 3 /* the red-coin talk says "few" up to this many red coins... */
-#define RED_BOMBHEI_RED_COINS_MANY 6 /* ... "many" up to this many... */
-#define RED_BOMBHEI_RED_COINS_ONE_LEFT 7 /* ... and has its own talk at this many */
-#define RED_BOMBHEI_NO_MSG_PARAM 0xffff /* param1 when the buddy carries no message id */
-#define RED_BOMBHEI_SHUTTER_PARAM_MASK 0xff /* a cannon shutter's param1 low byte; 1 is the one this buddy opens */
+#define RED_BOMBHEI_MSG_STATE_SCROLL 3
+#define RED_BOMBHEI_MSG_STATE_CLOSED 9
+#define RED_BOMBHEI_VARIANT_MASK 0xff
+#define RED_BOMBHEI_MSG_CANNON_HINT 0x8a
+#define RED_BOMBHEI_RED_COINS_FEW 3
+#define RED_BOMBHEI_RED_COINS_MANY 6
+#define RED_BOMBHEI_RED_COINS_ONE_LEFT 7
+#define RED_BOMBHEI_NO_MSG_PARAM 0xffff
+#define RED_BOMBHEI_SHUTTER_PARAM_MASK 0xff
 
-/* sRedBombheiStates indices: the state ChangeState installs. */
 #define STATE_IDLE 0
 
-/* mCutsceneStep of the cannon-opening talk: the message, then the camera pans
- * to the shutter, waits for it to open and pans back before the talk ends. */
 #define CANNON_STEP_SHOW_MESSAGE 0
 #define CANNON_STEP_OPEN_SHUTTER 1
 #define CANNON_STEP_WAIT_SHUTTER 2
 #define CANNON_STEP_PAN_BACK 3
 #define CANNON_STEP_FINISH 4
 
-/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_CLIP_BEHAVIOR 0x1
 
 struct BCA_File;
-
 
 enum {
     kPlayerActorID        = 0xbf,
     kCannonShutterActorID = 0x0e,
 };
 
-/* The low byte of the spawn X angle picks what this buddy does. */
 enum {
-    kVariantCannonPan = 1,  /* opens the cannon; the camera pans to the shutter */
-    kVariantCannonCut = 2,  /* opens the cannon; the camera cuts to the shutter */
-    kVariantRedCoins  = 3,  /* explains red coins */
+    kVariantCannonPan = 1,
+    kVariantCannonCut = 2,
+    kVariantRedCoins  = 3,
 };
 
 enum {
@@ -91,26 +66,20 @@ enum {
     kStateCannon = 2,
 };
 
-/* The three character-specific spawn parameters: a buddy placed with one of
-   these only appears for Mario, Luigi or Wario respectively. */
 enum {
     kParamMario = 0xb26,
     kParamLuigi = 0xb27,
     kParamWario = 0xb28,
 };
 
-/* Behavior calls the current state through this member-pointer table. */
 typedef void (daRedBombhei_c::*RedBombheiStatePMF)();
 struct RedBombheiState {
     RedBombheiStatePMF enter;
     RedBombheiStatePMF update;
 };
 
-/* Runtime asset handles, distinct from the NitroFS file IDs. */
 enum daRedBombhei_c_AssetId { ASSET_RED_BOMBHEI_BMD = 0x02b9, ASSET_RED_WAIT_BCA = 0x02ba };
 
-/* This TU's file handles and state table, in the order the retail
-   initializer builds them. */
 ModelFile gRedBombheiModelFile(ASSET_RED_BOMBHEI_BMD);
 AnimFile gRedBombheiWaitAnimFile(ASSET_RED_WAIT_BCA);
 
@@ -121,18 +90,15 @@ RedBombheiState sRedBombheiStates[3] = {
 };
 
 extern "C" {
-
-/* -- globals -- */
-extern dCamera_c *gCamera;                 /* the camera */
-extern s8 gCurrentSublevel;                /* current level */
+extern dCamera_c *gCamera;
+extern s8 gCurrentSublevel;
 extern u8 gCurrentStarId;
 extern u8 gShowTouchScreenArrows;
 extern u8 gShowRedCoinMarkers;
-extern u8  gMsgBoxOpen;               /* nonzero while a message box is open */
-extern u8  gMsgState;               /* message box page state */
-extern s16 gCurrentMsgId;               /* message on screen */
+extern u8  gMsgBoxOpen;
+extern u8  gMsgState;
+extern s16 gCurrentMsgId;
 
-/* -- other modules -- */
 int  IsCannonOpenInCurLevel(void);
 void OpenCannonInCurLevel(void);
 int ObjectMessageIDToActualMessageID(s16);
@@ -144,8 +110,6 @@ int  IsStarCollected(int level, int star);
 s8   NumRedCoins(void);
 void PlayBank3SoundAtPosition(unsigned int soundID, const Vector3 *camSpacePos);
 
-/* This int-returning predicate is what makes the ROM materialize 0/1
- * before testing it. */
 static inline int IsPlayerActor(dActor_c *actor) {
     return actor->actorID == kPlayerActorID;
 }
@@ -154,17 +118,15 @@ daRedBombhei_c *daRedBombhei_c_classInit() {
     return new daRedBombhei_c();
 }
 
-/* The actor profile, in SpawnInfo's layout (include/SpawnInfo.h). The
- * retail values are unchanged. */
 SpawnInfo<daRedBombhei_c> g_profile_RED_BOMBHEI = {
-    daRedBombhei_c_classInit, /* classInit */
-    0x00b5,                   /* behaviorPriority */
-    0x002e,                   /* renderPriority */
-    0x00000003,               /* actorFlags */
-    0x40000,                  /* clipOffsetY */
-    0x80000,                  /* clipRadius */
-    0x01000000,               /* clipDistance */
-    0x01000000                /* farDistance */
+    daRedBombhei_c_classInit,
+    0x00b5,
+    0x002e,
+    0x00000003,
+    0x40000,
+    0x80000,
+    0x01000000,
+    0x01000000
 };
 
 s32 daRedBombhei_c::InitResources()
@@ -206,8 +168,6 @@ s32 daRedBombhei_c::InitResources()
     return 1;
 }
 
-/* Runs the state, keeps turning toward a player within 300.0, and plays
-   sound 0xd7 at the start of each animation loop. */
 s32 daRedBombhei_c::Behavior()
 {
     Vector3 playerPos;
@@ -244,7 +204,6 @@ s32 daRedBombhei_c::CleanupResources()
     return 1;
 }
 
-/* Places the model and drops the shadow under the body. */
 void daRedBombhei_c::UpdateModelTransform() {
     Matrix4x3_FromRotationY(&this->mAnmModel.mat4x3, this->mAngle.y);
     this->mAnmModel.mat4x3.t.x = this->mPos.x >> 3;
@@ -257,8 +216,6 @@ void daRedBombhei_c::UpdateModelTransform() {
     DropShadowRadHeight(this->mShadowModel, this->mShadowMat, FX32_CONST(100), FX32_CONST(50), RED_BOMBHEI_SHADOW_ALPHA);
 }
 
-/* Moves the camera point *cur one step toward target, easing the distance
-   between them down toward zero. Returns 1 once it has arrived. */
 int daRedBombhei_c::StepCameraPoint(Vector3 *cur, Vector3 *target) {
     Vector3 delta;
     int len;
@@ -280,8 +237,6 @@ int daRedBombhei_c::StepCameraPoint(Vector3 *cur, Vector3 *target) {
     return remaining == 0;
 }
 
-/* Cutscene step 3: pan the camera back to where it was before the cutscene.
-   Returns 1 once both points have arrived. */
 int daRedBombhei_c::PanCameraBack() {
     dCamera_c *cam = gCamera;
     int posDone;
@@ -310,9 +265,6 @@ int daRedBombhei_c::PanCameraBack() {
     return 0;
 }
 
-/* Cutscene step 1: pan the camera over to the cannon shutter -- looking at a
-   point 128.0 up and 10.0 behind it from 512.0 up and 200.0 in front. Returns 1
-   once both points have arrived. */
 int daRedBombhei_c::PanCameraToShutter() {
     int posDone, lookAtDone;
     dCamera_c *cam;
@@ -363,11 +315,9 @@ int daRedBombhei_c::PanCameraToShutter() {
             }
         }
     }
-    /* With no shutter, both flags are read uninitialized; the ROM does the same. */
     return lookAtDone != 0 && posDone != 0;
 }
 
-/* Is this the buddy that opens the cannon? */
 int daRedBombhei_c::IsCannonRole() {
     int variant = this->mAngle.x;
     int result = 1;
@@ -377,12 +327,10 @@ int daRedBombhei_c::IsCannonRole() {
     return result;
 }
 
-/* Is this the red-coin tutor? */
 int daRedBombhei_c::IsRedCoinRole() {
     return (this->mAngle.x & RED_BOMBHEI_VARIANT_MASK) == kVariantRedCoins;
 }
 
-/* Was this buddy placed for one character only? */
 int daRedBombhei_c::IsCharacterSpecific() {
     int result = 1;
     int isMarioOrLuigi = result;
@@ -398,7 +346,6 @@ int daRedBombhei_c::IsCharacterSpecific() {
     return result;
 }
 
-/* Opens message msgID on the talking player's screen, with the talk sound. */
 void daRedBombhei_c::ShowTalkMessage(int msgID, u8 msgFlag) {
     daPly_c *player = this->mTalkPlayer;
     Vector3 pos;
@@ -427,7 +374,6 @@ void daRedBombhei_c::EnterIdle() {
     mAnmModel.SetAnim((BCA_File *)gRedBombheiWaitAnimFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
 }
 
-/* State 0 update: start talking when a player walks into the talk cylinder. */
 void daRedBombhei_c::UpdateIdle() {
     dActor_c *other;
     if ((this->mdCcAc_c.hitFlags & DCC_TOUCHED) == 0)
@@ -443,14 +389,11 @@ void daRedBombhei_c::UpdateIdle() {
     ChangeState(kStateTalk);
 }
 
-/* State 1 enter. */
 void daRedBombhei_c::EnterTalk() {
     this->mMsgPage = 0;
     this->mPrevMsgPageState = 0;
 }
 
-/* State 1 update: turn to the player, open the right message, and track the
-   message box to light the hint arrow on the pages that point somewhere. */
 void daRedBombhei_c::UpdateTalk() {
     daPly_c *player = this->mTalkPlayer;
     int msgID = 0;
@@ -571,7 +514,6 @@ void daRedBombhei_c::UpdateTalk() {
     this->mPrevMsgPageState = gMsgState;
 }
 
-/* State 2 enter: find this level's closed cannon shutter. */
 void daRedBombhei_c::EnterCannonOpening() {
     dActor_c *actor;
     actor = dActor_c::FindWithActorID(kCannonShutterActorID, 0);
@@ -586,7 +528,6 @@ void daRedBombhei_c::EnterCannonOpening() {
     this->mCutsceneStep = CANNON_STEP_SHOW_MESSAGE;
 }
 
-/* State 2 update: the cannon-opening cutscene, one step at a time. */
 void daRedBombhei_c::UpdateCannonOpening() {
     daPly_c *player = this->mTalkPlayer;
     dCamera_c *cam = gCamera;
@@ -601,7 +542,6 @@ void daRedBombhei_c::UpdateCannonOpening() {
 
     switch (this->mCutsceneStep) {
     case CANNON_STEP_SHOW_MESSAGE:
-        /* Show the cannon message; on talk state 2 save the camera and take it. */
         switch (player->GetTalkState()) {
         case PLAYER_TALK_STARTING: {
             int msg;
@@ -636,7 +576,6 @@ void daRedBombhei_c::UpdateCannonOpening() {
         }
         return;
     case CANNON_STEP_OPEN_SHUTTER: {
-        /* dCamera_c over to the shutter, then open it. */
         dActor_c *shutter;
         if (this->mShutterID == 0)
             return;
@@ -650,7 +589,6 @@ void daRedBombhei_c::UpdateCannonOpening() {
         return;
     }
     case CANNON_STEP_WAIT_SHUTTER: {
-        /* Wait for the shutter to finish opening. */
         unsigned int id = this->mShutterID;
         if (id == 0)
             return;
@@ -659,12 +597,10 @@ void daRedBombhei_c::UpdateCannonOpening() {
         return;
     }
     case CANNON_STEP_PAN_BACK:
-        /* dCamera_c back. */
         if (PanCameraBack() != 0)
             this->mCutsceneStep += 1;
         return;
     case CANNON_STEP_FINISH: {
-        /* Finish the talk and hand the camera back. */
         int talkState = player->GetTalkState();
         if (talkState == PLAYER_TALK_ACTIVE)
             return;
@@ -682,6 +618,3 @@ void daRedBombhei_c::UpdateCannonOpening() {
     }
     }
 }
-
-/* NOT WRITTEN HERE ON PURPOSE. The inline destructor in the header
-   emits D1 then D0 -- the cartridge's order -- and no D2. */

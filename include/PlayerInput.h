@@ -7,20 +7,11 @@
 extern "C" {
 #endif
 
-/*
-* A read of one field at a variable slot, gTouchInfo[slot].x, puts the
- * field's address in its own literal-pool word (gTouchInfo+2) and scales the
- * slot in the addressing mode; a read through a TouchInfo pointer adds the
- * slot once and takes each field at its offset. Readers use both shapes.
- */
-
-/* One player's touch record. */
 typedef struct TouchInfo {
-    u8 held; /* 0x0: stylus is down this frame */
-    u8 edge; /* 0x1: held changed this frame (old ^ new): with held set the
-                touch just began, with held clear it just ended */
-    u8 x;    /* 0x2: touch x, truncated to u8 */
-    u8 y;    /* 0x3: touch y, truncated to u8 */
+    u8 held;
+    u8 edge; 
+    u8 x;
+    u8 y;
 } TouchInfo;
 
 extern TouchInfo gTouchInfo[4];

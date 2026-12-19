@@ -1,19 +1,3 @@
-//cpp
-/* daBrq_c -- the Amp (BIRIKYU 266), ov070.
- *
- * It circles its spawn point -- radius 180.0 when param1 bit 1 is set,
- * otherwise 360.0, its direction set by param1 bit 0 -- bobbing and pulsing
- * in size, with its loop sound playing. Once its 15-frame start timer runs
- * out, a Mario who touches it is shocked (daPly_c::Shock) and it rests for 60
- * frames (state 0) before circling again. A hit with collider flag 0x10
- * defeats it instead: it counts a mega kill, flies off tumbling and poofs on
- * landing or after 45 frames (state 2).
- *
- * Source is reverse ROM order: the factory first, the destructor group
- * last. InitResources is the key function; the inline destructor in the
- * header emits retail D1 then D0 plus the complete class data group.
- */
-
 #include "common.h"
 #include "daBrq_c.h"
 #include "nitro/fx/fx.h"
@@ -31,17 +15,12 @@
 #include "sound_data.h"
 #include "Sublevel.h"
 
-/* sBrqStates indices: the state SetState installs. */
 #define STATE_COOLDOWN 0
 #define STATE_ACTIVE 1
 #define STATE_DEFEATED 2
 
-
-
-/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_CLIP_BEHAVIOR 0x1
 
-/* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_PLAYER 191
 
 #define BRQ_NUM_ANIMS 2
@@ -50,12 +29,11 @@
 #define BRQ_DEFEAT_FRAMES 45
 #define BRQ_TURN_TARGET 1000
 #define BRQ_TURN_STEP 20
-#define BRQ_SCALE_PULSE 0x555 /* amplitude of the scale pulse, in FX_MUL */
+#define BRQ_SCALE_PULSE 0x555
 #define BRQ_SHADOW_ALPHA 0xf
 
 extern signed char gCurrentSublevel;
 
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum daBrq_c_AssetId {
     ASSET_BIRIKYU_BMD = 0x02b1,
     ASSET_BIRIKYU_ELEC_BCA = 0x02b2,
@@ -70,9 +48,6 @@ AnimFile gBirikyuElecAnimationFile(ASSET_BIRIKYU_ELEC_BCA);
 AnimFile gBirikyuElecStopAnimationFile(ASSET_BIRIKYU_ELEC_STOP_BCA);
 TexSeqFile gBirikyuElecTextureSequenceFile(ASSET_BIRIKYU_ELEC_BTP);
 
-/* Retail stores the six member-pointer constants in .data.brqPmf.
- * Definition order is the initializer's copy order; the manifest reorders
- * the equal-sized .data sections to address order. */
 daBrq_c::State sBrqStates[3] = {
     {&daBrq_c::EnterCooldownState, &daBrq_c::UpdateCooldownState},
     {&daBrq_c::EnterActiveState, &daBrq_c::UpdateActiveState},
@@ -81,8 +56,6 @@ daBrq_c::State sBrqStates[3] = {
 
 Vector3 sBrqCylinderOffset(0, -0x28000, 0);
 
-/* Actor ID 0xbf is PLAYER. This int-returning predicate is what makes the
- * ROM materialize 0/1 before testing it. */
 static inline int IsPlayerActor(dActor_c *actor) {
     return actor->actorID == ACTOR_PLAYER;
 }
@@ -94,8 +67,6 @@ daBrq_c *daBrq_c_classInit() {
 extern "C" SpawnInfo<daBrq_c> g_profile_BIRIKYU = {
     daBrq_c_classInit, 0x010a, 0x007d, 0x00000003, 0, 0x00028000, 0x01000000, 0x00a28000};
 
-/* The BTA's texture-SRT keys: one scale, one translation, sixty rotation
- * keys and the single material record that names its target. */
 extern const fx32 sBrqElecTexScaleKeys[1] = {0x1000};
 extern const fx32 sBrqElecTexTranslationKeys[1] = {0};
 extern char sBrqElecTexMaterialName[16];
@@ -115,7 +86,6 @@ extern SharedFilePtr *const sBrqAnimFiles[2] = {
     &gBirikyuElecStopAnimationFile,
 };
 extern char sBrqElecTexMaterialName[16] = "mat_bilikyu2";
-/* The BTA template Prepare rebases and resolves against the model. */
 BTA_File sBrqElecTexAnimation = {
     60,
     0,
@@ -312,7 +282,6 @@ s32 daBrq_c::EnterDefeatedState() {
     return 1;
 }
 
-
 s32 daBrq_c::UpdateDefeatedState() {
     mAngle.x = (mAngle.x - DEG(22.5));
     mAnmModel.Advance();
@@ -390,5 +359,3 @@ s32 daBrq_c::HandlePlayerCollision() {
     }
     return 1;
 }
-/* The inline destructor and InitResources key function emit the retail D1/D0
- * group without a retained D2 or forcing helper. */

@@ -14,8 +14,6 @@ extern void Title_UpdateShortOpening(void);
 extern void Title_UpdateOpening(void);
 extern void Title_UpdateDialog(void);
 
-/* The title screen's update: runs the handler of its current step;
- * TITLE_CHOICE_READY just hands the choice back to the scene. */
 void Title_Update(void) {
     Ov007Work *work = gMenuWork;
     switch (work->states[STATES_STEP]->currentState) {

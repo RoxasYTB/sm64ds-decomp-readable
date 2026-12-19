@@ -1,21 +1,13 @@
 #include "types.h"
 #include "nitro/spi/tp.h"
 
-#define TOUCH_WINDOW      4    /* the newest samples examined */
-#define TOUCH_RING_SIZE   9    /* the auto-sampling ring gTouchSampleRing */
-#define TOUCH_NO_COORD    0xff /* x and y of a released touch point */
+#define TOUCH_WINDOW      4
+#define TOUCH_RING_SIZE   9
+#define TOUCH_NO_COORD    0xff
 
 extern volatile TPData gTouchSampleRing[];
 extern TPData gTouchPoint;
 
-/* Read the touch panel through the auto-sampling ring InitTouchPanel starts
-   (gTouchSampleRing, nine samples, four samples a frame). Of the four samples
-   before the latest index (TP_GetLatestIndexInAuto), an invalid one counts
-   as untouched. The newest run of three touched samples has its middle one
-   calibrated into gTouchPoint (TP_GetCalibratedPoint); with no touch at
-   all it becomes a release at (0xff, 0xff), and anything in between keeps
-   the last point.
-   Link_Step copies the result into the local input record. */
 void ReadTouchPanel(TPData *out) {
     TPData samples[TOUCH_WINDOW];
     int i;

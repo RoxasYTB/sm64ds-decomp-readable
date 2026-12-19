@@ -3,13 +3,10 @@
 #include "Ov007Camera.h"
 
 extern void Camera_Unproject(Ov007Camera *camera, int screenX, int y, int z, VecFx32 *out);
-/* The index of the first point at each axis minimum and maximum. */
 extern void Math_GetPointBounds(void *points, int pointCount, int *outMinX, int *outMaxX,
                                 int *outMinY, int *outMaxY, int *outMinZ, int *outMaxZ);
 extern int _ll_sdiv(s64 dividend, s64 divisor);
 
-/* Writes the centre of all groups' points' x/y bounding box to out, at the
- * camera's depth. */
 void Picker_GetCenter(Ov007Picker *self, VecFx32 *out) {
     int i;
     int minX, maxX, minY, maxY;
@@ -31,7 +28,6 @@ void Picker_GetCenter(Ov007Picker *self, VecFx32 *out) {
         if (points[maxYIndex].y > maxY)
             maxY = points[maxYIndex].y;
     }
-    /* the 64-bit sums halved with the runtime's 64-bit division */
-    out->x = _ll_sdiv((s64)minX + (s64)maxX, 2); // midpoint: the sum halved
-    out->y = _ll_sdiv((s64)minY + (s64)maxY, 2); // midpoint: the sum halved
+    out->x = _ll_sdiv((s64)minX + (s64)maxX, 2);
+    out->y = _ll_sdiv((s64)minY + (s64)maxY, 2);
 }

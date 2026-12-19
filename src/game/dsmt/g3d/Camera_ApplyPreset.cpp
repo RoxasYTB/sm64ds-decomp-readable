@@ -1,4 +1,3 @@
-//cpp
 #include "types.h"
 #include "Ov007Work.h"
 #include "nitro/gx/g3_util.h"
@@ -9,15 +8,12 @@ extern "C" void Camera_Reset(Ov007Camera *cam);
 extern "C" void Camera_PlaceEyeOnOrbit(Ov007Camera *cam);
 extern void Camera_LoadProjection(Ov007Camera *cam);
 
-#define CAMERA_FOVY_FIGURE_0 15 /* vertical field of view, degrees */
+#define CAMERA_FOVY_FIGURE_0 15
 #define CAMERA_FOVY_FIGURE_1 18
 #define CAMERA_FOVY_MESH_BACKDROP 20
-#define CAMERA_FIGURE_TARGET_Y   (-0x3e8) /* raw Q12: the target sits a little below the origin, over figure 0 */
-#define CAMERA_FIGURE_1_TARGET_Y (-0x7d0) /* the same over figure 1 */
+#define CAMERA_FIGURE_TARGET_Y   (-0x3e8)
+#define CAMERA_FIGURE_1_TARGET_Y (-0x7d0)
 
-/* Resets camera 0 and frames the figure for `preset`, then rebuilds its
- * view matrix and records cameraPreset. */
-/* preset: CAMERA_PRESET_FIGURE (Title_UpdateShortOpening), CAMERA_PRESET_OPENING (Title_UpdateOpening), the picker and the mesh backdrop. */
 extern "C" void Camera_ApplyPreset(int preset) {
     Ov007Camera *cam = gMenuWork->cameras[0];
     Camera_Reset(cam);

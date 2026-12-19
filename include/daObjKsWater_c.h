@@ -4,58 +4,23 @@
 #include "dBgActor_c.h"
 #include "dExtAnmTexSRT_c.h"
 
-/* daObjKsWater_c -- the draining water inside the sunken ship (profile KS_MIZU,
- * actor 62, ov017). It sits still until every treasure chest in the room has
- * been opened, then sinks, frame by frame (mPos.y -= 0x5000), until it has
- * dropped 0x92e000 from where it began.
- *
- * WHAT THE CARTRIDGE PROVES ABOUT THE NAME AND THE SHAPE:
- * _ZTS _ZTS14daObjKsWater_c "14daObjKsWater_c"
- * _ZTI _ZTI14daObjKsWater_c __si_class_type_info; +8 -> _ZTI10dBgActor_c
- * so the DIRECT base is
- *                           dBgActor_c and nothing else.
- * _ZTV _ZTV14daObjKsWater_c the ADDRESS POINT itself: the two words below it
- * are a zero offset-to-top and
- * &_ZTI.
- *   size  0x340             daObjKsWater_c_classInit's own literal (832).
- *                           dBgActor_c ends at 0x31e, so the four fields below
- *                           account for 0x320..0x33f exactly.
- * Ugly RTTI name is final. The coined `ShipWater` spelling this class used to
- * carry is gone; the ROM's own type string is where the class name now comes
- * from. overlay_actors.md: ov017 SHIP_WATER(62).
- *
- * Only slots 0, 3, 6, 9, 16 and 17 of the cartridge's 34-word table point
- * inside ov017; every other slot still holds dBgActor_c's arm9 word -- there is
- * no Kill override and no collision-response override here.
- *
- * The destructor is declared FIRST and INLINE on purpose. Out of line mwccarm
- * emits D0 ahead of D1 and the cartridge has D1 first; defined in the class
- * body, with the factory's `new` instantiating the class, it yields the retail
- * D1/D0 pair and no leaf D2. First non-inline virtual below (InitResources)
- * is then the key function, so this class's TU still homes _ZTV/_ZTI/_ZTS.
- */
-
 struct daObjKsWater_c : dBgActor_c {
-    virtual ~daObjKsWater_c() {}                  /* slots 16, 17 */
+    virtual ~daObjKsWater_c() {}
 
-    virtual int InitResources();                  /* slot 0 */
-    virtual int CleanupResources();               /* slot 3 */
-    virtual int Behavior();                       /* slot 6 */
-    virtual int Render();                         /* slot 9 */
+    virtual int InitResources();
+    virtual int CleanupResources();
+    virtual int Behavior();
+    virtual int Render();
 
     u8  pad_31e[0x2];
-    dExtAnmTexSRT_c mTextureTransformer;          /* 0x320 -- scrolls the water's
-                                                     surface texture every frame */
-    s32 mOriginalPosY;                            /* 0x334 -- the height it starts
-                                                     at, and the one the drain is
-                                                     measured against */
-    u8  mChestsOpen;                              /* 0x338 -- latched once every
-                                                     actor-ID-0xd chest is open */
+    dExtAnmTexSRT_c mTextureTransformer;          
+    s32 mOriginalPosY;                            
+
+    u8  mChestsOpen;                              
     u8  pad_339[0x3];
-    s32 mSoundID;                                 /* 0x33c -- the looping draining-
-                                                     water sound's handle */
+    s32 mSoundID;                                 
 };
 
 typedef char daObjKsWater_c_size_must_be_0x340[sizeof(daObjKsWater_c) == 0x340 ? 1 : -1];
 
-#endif /* DAOBJKSWATER_C_H */
+#endif

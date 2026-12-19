@@ -1,42 +1,3 @@
-//cpp
-/* dsmt_cursor -- ov007 unit: 12 functions, .text only.
- *
- * The title menu's cursor. ov007 is the title and file-select menu program
- * that dScDSMT_c hosts; outside dScDSMT_c it has no ROM RTTI or vtable, so
- * no class name is claimed and the file is named after its module.
- *
- * What the code does. The cursor is one 0x1c-byte record,
- * sCursor, that Cursor_Create (called from the init
- * dispatcher, StartMenu) allocates with its own state machine and
- * sprite, and Cursor_Destroy (called from Menu_Shutdown, which
- * tears every menu module down) frees. Cursor_Update (called from
- * Menu_Update) runs it: it reads the d-pad with key repeat into dirPressed and a fresh A or
- * START into confirm, ticks the cursor state, and runs Cursor_UpdateState,
- * which picks the next cursor state from the menu's own states[0] /
- * states[1] and the cursor's Cursor_NextState (the per-state move
- * table), or Cursor_UpdateParked while the cursor is parked in state 0xff.
- * Cursor_UpdateMode maps the cursor state to one of six sprite modes and
- * re-dresses the sprite through Cursor_SetSpriteMode;
- * Cursor_Draw places the sprite over the current item with the
- * per-mode offset Cursor_GetModeOffset and eases it back from the last
- * move's nudge; Cursor_TouchItem turns a confirm into a stylus touch on
- * the current item.
- *
- * Edges: the bss words (the cursor, sCursor) and gCursorConfirmToggle are
- * referenced only by these functions, and every function here
- * touches the cursor or is called only from one that does
- * (Cursor_GetModeOffset, Cursor_SetSpriteMode). The previous function,
- * FigureScene_LoadModel (gFaceDemoBcaFiles / gFaceDemoBtpFiles), and the
- * next one, FileCache_Release (the file loader's release,
- * gFileCacheReleaseHook / gFileCacheSlots), touch none of it.
- *
- * Emission order: mwccarm 2004/b56 emits one .text section per function in
- * the reverse of source order, so the highest-address function is written
- * first here and the functions come out in ROM order.
- *
- * The Cursor_ names are coined from the
- * bodies, after this file's Ov007Cursor.
- */
 #include "types.h"
 #include "Ov007MenuState.h"
 #include "Ov007Sprite.h"
@@ -52,59 +13,46 @@
 #include "nitro/pad/pad.h"
 #include "menu_pad_ids.h"
 
-/* Cursor states past the item ids: parked (hidden), and the two targets
- * Cursor_NextState resolves (the backlight item by the boot args, a
- * file-select item by states[STATES_STEP]); then the menu's key repeat. */
 #define CURSOR_TO_BACKLIGHT  0xfd
 #define CURSOR_TO_STEP_ITEM  0xfe
 #define CURSOR_PARKED        0xff
 #define MENU_REPEAT_DELAY    20
 #define MENU_REPEAT_INTERVAL 10
 
-/* Cursor_UpdateMode's sprite modes: the cursor state (a MenuButton) picks one. */
-#define CURSOR_MODE_TITLE           0 /* the title's three main buttons */
-#define CURSOR_MODE_SETTINGS_BUTTON 1 /* the settings button */
-#define CURSOR_MODE_SETTINGS        2 /* the settings panel's buttons: no cursor sprite is drawn */
-#define CURSOR_MODE_FILE_SLOT       3 /* the three file slots */
-#define CURSOR_MODE_FILE_MENU       4 /* the file select's records, copy, erase, back and menu buttons */
-#define CURSOR_MODE_CONFIRM         5 /* the yes and no buttons */
+#define CURSOR_MODE_TITLE           0
+#define CURSOR_MODE_SETTINGS_BUTTON 1
+#define CURSOR_MODE_SETTINGS        2
+#define CURSOR_MODE_FILE_SLOT       3
+#define CURSOR_MODE_FILE_MENU       4
+#define CURSOR_MODE_CONFIRM         5
 
-/* Cursor_GetModeOffset: the sprite's offset from the item, px. */
-#define CURSOR_OFFSET_TALL  22 /* above the item: title buttons and file slots */
-#define CURSOR_OFFSET_SHORT 16 /* below the settings button, above the file menu buttons */
-#define CURSOR_OFFSET_RIGHT 32 /* right of the settings panel's buttons */
-#define CURSOR_OFFSET_LEFT  25 /* left of the yes and no buttons */
+#define CURSOR_OFFSET_TALL  22
+#define CURSOR_OFFSET_SHORT 16
+#define CURSOR_OFFSET_RIGHT 32
+#define CURSOR_OFFSET_LEFT  25
 
-/* Sprite depths, Q12 (negative: in front of the camera). */
 #define CURSOR_DEPTH_SETTINGS_BUTTON (-0x10c0)
 #define CURSOR_DEPTH_DEFAULT         (-0x10c8)
-#define CURSOR_DEPTH_INIT            (-0x10ff) /* before the first mode sets it */
+#define CURSOR_DEPTH_INIT            (-0x10ff)
 
 #define CURSOR_POLYGON_ID          0x21
 #define CURSOR_SHADOW_ALPHA_DROP   0x14
-#define CURSOR_NUDGE_FRAMES        4 /* frames the sprite eases back from the last move's nudge */
-#define CURSOR_NUDGE_PIXELS        6 /* the nudge's size at its start, px */
+#define CURSOR_NUDGE_FRAMES        4
+#define CURSOR_NUDGE_PIXELS        6
 
-/* sCursor: the 0x1c-byte cursor Cursor_Create allocates. */
 typedef struct Ov007Cursor {
-    Ov007MenuState *state; /* 0x00: MenuState_Create(CURSOR_PARKED); Cursor_Update ticks it */
-    Ov007Sprite *sprite;   /* 0x04: Sprite_Create(1) */
-    /* 0x08: Cursor_UpdateMode's sprite mode, 0..5; 2 picks the second
-     * move sound in Cursor_NextState */
+    Ov007MenuState *state;
+    Ov007Sprite *sprite;
+
     int mode;
-    /* 0x0c/0x0e: the last move's direction, -1/0/1 per axis;
-     * Cursor_Draw eases the sprite back from it */
+
     s16 nudgeX;
     s16 nudgeY;
-    /* 0x10, medium confidence: Cursor_Update sets it on a fresh A or
-     * START press; states BUTTON_SOUND_MODE and BUTTON_BACKLIGHT_ON/OFF in Cursor_NextState take it as a
-     * step and clear it */
+
     int confirm;
-    /* 0x14: Cursor_Update's key-repeat direction this frame: -1 none,
-     * 0 up, 1 down, 2 right, 3 left */
+
     int dirPressed;
-    /* 0x18: the state Cursor_UpdateState returns to when the cursor leaves
-     * states 0x16/0x17; -1 none */
+
     int returnState;
 } Ov007Cursor;
 
@@ -130,8 +78,6 @@ extern "C" void MenuState_Update(Ov007MenuState *state);
 extern "C" void MenuState_Free(void *state);
 extern "C" void *MenuState_Create(int initialState);
 
-/* Writes a stylus touch at the current item's position, in pixels: touch
- * down, both axes valid. */
 void Cursor_TouchItem(TPData *sample) {
     Ov007Item *item = gMenuWork->itemViews[sCursor->state->currentState]->item;
     int x = item->posX;
@@ -142,7 +88,6 @@ void Cursor_TouchItem(TPData *sample) {
     sample->validity = 0;
 }
 
-/* The sprite offset, in pixels, for each of Cursor_UpdateMode's modes. */
 void Cursor_GetModeOffset(int mode, s16 *dx, s16 *dy) {
     *dy = 0;
     *dx = *dy;
@@ -168,10 +113,6 @@ void Cursor_GetModeOffset(int mode, s16 *dx, s16 *dy) {
     }
 }
 
-/* Sets up `sprite` as entry idx of the gCursorModeShadowPolygonIds..
- * gCursorModeShadowOffsetsY tables: its texture, texel origin, pixel size, shadow
- * polygon id and shadow offset, and its depth; then sizes it in world space
- * through camera 1 (Sprite_SizeForCamera). */
 void Cursor_SetSpriteMode(Ov007Sprite *sprite, int idx) {
     sprite->frames[0] = gMenuWork->textures[gCursorModeTextures[idx]];
     sprite->texS = gCursorModeTexCoords[idx * 2];
@@ -188,8 +129,6 @@ void Cursor_SetSpriteMode(Ov007Sprite *sprite, int idx) {
     Sprite_SizeForCamera(sprite, gMenuWork->cameras[1]);
 }
 
-/* Maps the cursor state to a sprite mode (0..5) and re-dresses the sprite;
- * states 8..0xd also record the state as the chosen item. */
 void Cursor_UpdateMode(void) {
     int mode;
     short st = sCursor->state->currentState;
@@ -234,11 +173,6 @@ void Cursor_UpdateMode(void) {
     Cursor_SetSpriteMode(sCursor->sprite, mode);
 }
 
-/* The per-state move table: returns the state dirPressed (or a confirm, in
- * states BUTTON_SOUND_MODE and BUTTON_BACKLIGHT_ON/OFF) moves the cursor to. 0xfd resolves by the boot
- * args' backlight flag (0xc on, 0xd off) and 0xfe by states[1]. A move
- * records its nudge and plays sound 4 (5 in mode 2) unless it came from a
- * confirm. */
 int Cursor_NextState(void) {
     int cur;
     int playSound = 1;
@@ -475,12 +409,6 @@ int Cursor_NextState(void) {
     return next;
 }
 
-/* Runs the cursor outside state 0xff: re-dresses the sprite on entering a
- * state, then requests Cursor_NextState while the menu (states[0] 0 or 5)
- * lets the cursor move and parks it in 0xff otherwise. Under states[0] 5
- * it also jumps to state 0x17 while item view 0x16 is in state 0 and back
- * to returnState after; it keeps the last of states 0xe..0x10 as
- * returnState. */
 void Cursor_UpdateState(void) {
     Ov007MenuState *p0 = sCursor->state;
 
@@ -604,10 +532,6 @@ void Cursor_UpdateState(void) {
     }
 }
 
-/* On a fresh key press with B not held (and no touch, InputLock_IsSet):
- * from states[0] 0 / states[1] 0 it requests cursor state 0 and plays sound
- * 3; from states[0] 5 (unless states[1] is 0xb or 0xc) cursor state 0xe and
- * sound 3. states[1] 8 requests cursor state 9 at once. */
 void Cursor_UpdateParked(void) {
     Ov007Work *g = gMenuWork;
     int state1 = g->states[STATES_SCREEN]->currentState;
@@ -669,8 +593,6 @@ void Cursor_UpdateParked(void) {
     }
 }
 
-/* Allocates the cursor: state machine in state 0xff, a one-frame sprite
- * with a drop shadow, mode 1, no direction and no return state. */
 void Cursor_Create(void) {
     Ov007Sprite *sprite;
     if (sCursor != 0)
@@ -692,7 +614,6 @@ void Cursor_Create(void) {
     sprite->depth = CURSOR_DEPTH_INIT;
 }
 
-/* Frees the cursor's state machine, its sprite and the cursor. */
 void Cursor_Destroy(void) {
     if (sCursor == 0)
         return;
@@ -702,12 +623,6 @@ void Cursor_Destroy(void) {
     sCursor = 0;
 }
 
-/* Reads the d-pad into dirPressed with key repeat (the press frame, then
- * every 10 frames from frame 20) and a fresh A or START press into confirm,
- * ticks the cursor state, and runs the cursor (Cursor_UpdateState) unless
- * it is in state 0xff; a confirm also flips gCursorConfirmToggle and
- * replaces this frame's touch sample with a touch on the current item
- * (Cursor_TouchItem). */
 void Cursor_Update(TPData *sample) {
     unsigned int *held;
     int dir;
@@ -767,10 +682,6 @@ void Cursor_Update(TPData *sample) {
     Cursor_UpdateParked();
 }
 
-/* Places the cursor sprite over the current item at the mode's offset
- * (Cursor_GetModeOffset), easing it back from the last move's nudge over the
- * first four frames of the state. Not in state 0xff or mode 2, and outside
- * mode 5 only while MessageWindow_IsOpen allows it. */
 void Cursor_Draw(void) {
     int ticks;
     int factor;
@@ -811,7 +722,6 @@ void Cursor_Draw(void) {
     Sprite_Draw(sCursor->sprite);
 }
 
-/* The cursor's state machine. */
 extern "C" Ov007MenuState *Cursor_GetState(void) {
     return sCursor->state;
 }

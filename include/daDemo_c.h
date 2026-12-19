@@ -9,33 +9,7 @@
 
 struct dExtAnmTexPat_c;
 
-/* The nested model helpers below derive from the real model classes, which
- * carry the cartridge's RTTI spellings: dExtSimpleModel_c and dExtAnmModel_c, over the
- * root dExtModel_c. daDemo_c's typeinfo and vtable records
- * are emitted by this translation unit, and their base pointers name those
- * records directly. notes/model-rtti-names.md maps the spellings. */
-
-/* The cutscene-only actor family, vtable _ZTV8daDemo_c.
- *
- * The factory allocates 0x104 bytes, constructs dActor_c, and installs this
- * vtable. The destructor performs no class-local teardown: it changes the
- * vptr, runs dActor_c's destruction, and releases the actor allocation. That
- * is exactly the code generated for an empty destructor on this inheritance
- * graph; none of those operations belongs in the source body.
- *
- * The two owned render objects are selected by param1. InitResources writes a
- * dExtSimpleModel_c pointer at 0xdc for the static variants and a dExtAnmModel_c pointer at
- * 0xe0 for the animated variants; CleanupResources destroys whichever exists.
- */
 struct daDemo_c : dActor_c {
-    /* The model helpers nested in daDemo_c share a scale-bearing base the
-       ROM's RTTI names daDemo_c::param_c. It is declared first so it lands
-       as the non-primary base at the object tail (0x64 in anmModel_c, 0x50
-       in simpleModel_c): bases destroy in reverse declaration order, so the
-       dExtSimpleModel_c/dExtAnmModel_c base runs before the Vector3 array, which is the
-       ROM's order and what its vmi typeinfo records encode. Members a
-       nested class declares land after both bases (simpleModel_c's mFile
-       at 0x5c, anmModel_c's files at 0x70). */
     struct param_c {
         Vector3 mScale[1];
 
@@ -43,41 +17,25 @@ struct daDemo_c : dActor_c {
     };
 
     struct anmModel_c : param_c, dExtAnmModel_c {
-        /* One row of an animation table:
-           SetAnimEntry applies it and UpdateAnim follows
-           `next` when the animation finishes. */
         struct AnimEntry {
-            u8 anim;   /* 0x0 - index into mAnimFiles */
-            s8 texSeq; /* 0x1 - index into mTexSeqFiles; negative for none */
-            /* 0x2 - 0 plays the animation once (SetAnim flag 0x40000000).
-               Medium confidence. */
+            u8 anim;
+            s8 texSeq;
+
             u8 loop;
-            s8 next; /* 0x3 - entry to chain to; negative ends the chain */
+            s8 next;
         };
 
-        /* Stored by LoadFiles, released by the destructor. */
-        SharedFilePtr *mModelFile;    /* 0x70 - BMD handed to SetFile */
-        SharedFilePtr **mAnimFiles;   /* 0x74 - BCA files for SetAnim */
-        SharedFilePtr **mTexSeqFiles; /* 0x78 - BTP files for the dExtAnmTexPat_c */
-        dExtAnmTexPat_c *mTexSeq;     /* 0x7c - allocated only when BTP files are given */
-        u8 mNumAnimFiles;             /* 0x80 */
-        u8 mNumTexSeqFiles;           /* 0x81 */
-        /* Entry of the 4-byte animation table (anim file, BTP file, loop
-           flag, next entry) last applied by SetAnimEntry;
-           UpdateAnim follows the entry's next field when the
-           animation finishes. */
-        u8 mAnimEntry; /* 0x82 */
-        /* LoadFiles's fourth argument (1 for param1 0x12/0x13):
-           while set, Behavior probes for the floor and lifts the actor
-           back onto it when it has sunk below. */
-        u8 mSnapToFloor; /* 0x83 */
+        SharedFilePtr *mModelFile;
+        SharedFilePtr **mAnimFiles;
+        SharedFilePtr **mTexSeqFiles;
+        dExtAnmTexPat_c *mTexSeq;
+        u8 mNumAnimFiles;
+        u8 mNumTexSeqFiles;
 
-        /* No declared constructor: InitResources inlines the implicit one at
-           every new (param_c's constructor on the tail base, dExtAnmModel_c's
-           C2, then both vptr stores). Declaring an empty anmModel_c() moves
-           this class's destructor variants out of ROM order (tubuild verify
-           fails at ordinals 112/113), so both nested classes keep theirs
-           implicit. */
+        u8 mAnimEntry;
+
+        u8 mSnapToFloor;
+
         void UpdateAnim(const AnimEntry *table);
         void SetAnimEntry(const AnimEntry *table, unsigned char entry);
         void UpdateTexSeq();
@@ -88,174 +46,132 @@ struct daDemo_c : dActor_c {
     };
 
     struct simpleModel_c : param_c, dExtSimpleModel_c {
-        /* Stored and loaded by LoadModel, released by the destructor. */
-        SharedFilePtr *mFile; /* 0x5c */
+        SharedFilePtr *mFile;
 
         int LoadModel(SharedFilePtr *fp, int n);
         virtual ~simpleModel_c();
     };
 
-    /* The 0x36-byte block param1 0x2f allocates (CreateScroll) and
-       steps through UpdateScroll's seven states. Names describe what
-       the code does with each field; the source type is not recovered. The
-       sprite arrays have four slots, of which the loops touch three. */
     struct ScrollState {
-        s16 bg0X;            /* 0x00 - SetSubBg0Offset x */
-        s16 bg1X;            /* 0x02 - SetSubBg1Offset x */
-        s16 bg0Y;            /* 0x04 - SetSubBg0Offset y */
-        s16 bg1Y;            /* 0x06 - SetSubBg1Offset y */
+        s16 bg0X;
+        s16 bg1X;
+        s16 bg0Y;
+        s16 bg1Y;
         u16 centerSpriteY[2];
-        s16 spriteX[4];      /* 0x0c */
-        s16 spriteY[4];      /* 0x14 */
-        s16 spriteVelX[4];   /* 0x1c - +1 or -1 */
-        u16 spriteDelay[4];  /* 0x24 - frames until the slot respawns */
-        u16 fadeTimer;       /* 0x2c - counts to 0x18, then fadeLevel steps */
-        u16 fadeLevel;       /* 0x2e - sub-screen blend weight, 0x10 down to 0 */
-        u8 spriteActive[4];  /* 0x30 */
-        u8 state;            /* 0x34 - 0..6 */
+        s16 spriteX[4];
+        s16 spriteY[4];
+        s16 spriteVelX[4];
+        u16 spriteDelay[4];
+        u16 fadeTimer;
+        u16 fadeLevel;
+        u8 spriteActive[4];
+        u8 state;
     };
 
-    /* The 0x518-byte block param1 0x2e allocates (CreateStaffRoll),
-       sets up (Init: the D_2D_STAFF_ROLL_* and D_2D_ED_STAR
-       assets), steps (Update) and draws (Draw). The step handlers and the
-       cue handlers are its members, dispatched through member-pointer
-       tables (the cue tables are sStarCues and
-       sWindowCues). Names describe what the code does with
-       each field; the source type is not recovered. */
     struct StaffRoll {
-        /* One of the four main-screen stars, one per unlocked character
-           (CountUnlockedCharacters counts them). DrawStars draws it,
-           UpdateStarFrame copies its animation frame out of starChars, and
-           UpdateStars runs its state handler and lets it emit the sparkle
-           particle. */
         struct Star {
-            s32 x; /* 0x00 - fix12 screen position */
-            s32 y; /* 0x04 */
-            /* Speed along heading while approaching the target; the x
-               velocity while flying off (x += speed); MoveStarToTarget steps x by it
-               and y by speedY. */
-            s32 speed;       /* 0x08 */
-            s32 speedY;      /* 0x0c - only MoveStarToTarget (and StartStarFlyIn, which sets it) */
-            s32 radius;      /* 0x10 - orbit radius around (0x80, 0x60) */
-            u8 pad_14[8];    /* 0x14 */
-            s32 targetX;     /* 0x1c - approach target, fix12 */
-            s32 targetY;     /* 0x20 */
-            s32 orbitTravel; /* 0x24 - sum of angSpeed; 0x10000 is one turn */
-            /* Handed by UpdateStars to SpawnSparkle, which stores them in
-               the kira callback's mDefinitionCallbackParam/unk30c before spawning the
-               sparkle; they ease up from 0x199 to 0x1000 and 0x800. */
-            s32 kiraDefParam; /* 0x28 */
-            s16 kiraSysParam; /* 0x2c */
-            u16 heading;      /* 0x2e - angle stepped toward the target */
-            u16 delay;        /* 0x30 - frames before the state handler runs */
-            u16 frameTimer;   /* 0x32 - UpdateStarFrame advances frame every 4 frames */
-            u16 kiraTimer;    /* 0x34 - EaseStarSparkle counts it to 0x1e */
-            u16 flyTimer;     /* 0x36 - frames since the fly-off began */
-            u16 pad_38;       /* 0x38 - ActivateStars clears it; nothing reads it */
-            u16 frame;        /* 0x3a - index into sStarFrameTiles */
-            /* Counts the frames on which frame and frameTimer are both 0
-               (40fc, 4d70); the re-arm loops clear it and nothing else
-               reads it. Medium confidence. */
-            u16 loops;       /* 0x3c */
-            u16 kiraPeriods; /* 0x3e - kiraTimer wraps; kiraSysParam grows from 5 */
-            u8 pad_40[2];    /* 0x40 */
-            u16 angSpeed;    /* 0x42 - added to heading while orbiting */
-            u8 active;       /* 0x44 - set by ActivateStars, cleared by DeactivateStars */
-            u8 visible;      /* 0x45 - DrawStars draws the star while set */
-            u8 state;        /* 0x46 - index into sStarStates */
-            u8 step;         /* 0x47 - step index the state handlers dispatch on */
-            u8 phase;        /* 0x48 - 0 approaching, then orbiting or flying off */
-            u8 sparkling;    /* 0x49 - UpdateStars spawns its sparkle while set */
-            u8 holdFrame;    /* 0x4a - UpdateStarFrame holds frame at 0x10, not wrapping at 0x20 */
-            u8 pad_4b;       /* 0x4b */
+            s32 x;
+            s32 y;
+
+            s32 speed;
+            s32 speedY;
+            s32 radius;
+            u8 pad_14[8];
+            s32 targetX;
+            s32 targetY;
+            s32 orbitTravel;
+
+            s32 kiraDefParam;
+            s16 kiraSysParam;
+            u16 heading;
+            u16 delay;
+            u16 frameTimer;
+            u16 kiraTimer;
+            u16 flyTimer;
+            u16 pad_38;
+            u16 frame;
+
+            u16 loops;
+            u16 kiraPeriods;
+            u8 pad_40[2];
+            u16 angSpeed;
+            u8 active;
+            u8 visible;
+            u8 state;
+            u8 step;
+            u8 phase;
+            u8 sparkling;
+            u8 holdFrame;
+            u8 pad_4b;
         };
 
-        /* The sub-screen window over the cake: its BG1/BG2 scroll and the
-           window-1 rectangle written to 0x4001042 (x1 << 8 | x2) and
-           0x4001046 (y1 << 8 | y2). Indexed by the handlers' int
-           argument, which is always 0. */
         struct Window {
-            s32 bgX;      /* 0x00 - fix12, SetSubBg1Offset/SetSubBg2Offset */
-            s32 bgY;      /* 0x04 */
-            u8 pad_08[8]; /* 0x08 */
-            s32 left;     /* 0x10 - fix12 */
-            s32 top;      /* 0x14 */
-            s32 right;    /* 0x18 */
-            s32 bottom;   /* 0x1c */
-            s32 stepX;    /* 0x20 - WidenWindow widens the window by it per frame */
-            s32 stepY;    /* 0x24 */
-            u16 delay;    /* 0x28 - WidenWindow waits it out first */
-            u8 pad_2a[2]; /* 0x2a */
-            u8 active;    /* 0x2c - UpdateWindow does nothing while 0 */
-            u8 kind;      /* 0x2d - index into sWindowSteps */
-            /* step index UpdateWidenWindow and UpdateOpenWindow
-               dispatch on; the step handlers advance it. */
-            u8 step;   /* 0x2e */
-            u8 pad_2f; /* 0x2f */
+            s32 bgX;
+            s32 bgY;
+            u8 pad_08[8];
+            s32 left;
+            s32 top;
+            s32 right;
+            s32 bottom;
+            s32 stepX;
+            s32 stepY;
+            u16 delay;
+            u8 pad_2a[2];
+            u8 active;
+            u8 kind;
+
+            u8 step;
+            u8 pad_2f;
         };
 
-        /* One of the five sub-screen sprites placed on the cake
-           (PlaceDolls, one per unlocked character plus the fixed
-           ones); MoveDolls moves them with the window scroll. */
         struct Doll {
-            s32 x;        /* 0x00 - fix12 */
-            s32 y;        /* 0x04 */
-            u8 pad_08[8]; /* 0x08 */
-            u8 active;    /* 0x10 - MoveDolls moves and AdvanceDollFrames animates it while set */
-            u8 visible;   /* 0x11 - DrawDolls draws it while set */
+            s32 x;
+            s32 y;
+            u8 pad_08[8];
+            u8 active;
+            u8 visible;
             u8 frame;
-            u8 priority;  /* 0x13 - OAM::RenderSub priority */
+            u8 priority;
         };
 
-        /* The credit text on sub BG0: DisplayCreditText shows message
-           `message`, and the step handlers fade it with the BG0 blend at
-           0x4001050. */
         struct Credit {
-            u16 timer;      /* 0x00 */
-            u16 blendTimer; /* 0x02 - blend steps every 2 frames */
-            u8 active;      /* 0x04 - UpdateCredit does nothing while 0 */
-            u8 step;        /* 0x05 - index into sCreditSteps */
-            u8 blend;       /* 0x06 - blend weight, 0..0x10 */
-            u8 message;     /* 0x07 - DisplayCreditText's argument */
+            u16 timer;
+            u16 blendTimer;
+            u8 active;
+            u8 step;
+            u8 blend;
+            u8 message;
         };
 
-        Star stars[4];    /* 0x000 */
-        Window window[1]; /* 0x130 */
-        Doll dolls[5];    /* 0x160 */
-        Credit credit[1]; /* 0x1c4 */
-        /* The language's "The End" sprite (sTheEndSpritesByLanguage), drawn by
-           DrawTheEnd while endVisible is set. */
-        s32 endX;      /* 0x1cc - fix12 */
-        s32 endY;      /* 0x1d0 */
-        u8 pad_1d4[4]; /* 0x1d4 */
-        /* Written with endVisible by ShowTheEnd and HideTheEnd; nothing reads it.
-           Medium confidence. */
-        u8 endActive;   /* 0x1d8 */
-        u8 endVisible;  /* 0x1d9 */
-        u8 pad_1da[10]; /* 0x1da */
-        /* The sparkle burst UpdateBurst emits twice a frame at (0x80, 0x60): the
-           same easing as a star's kira fields. */
-        s32 burstDefParam; /* 0x1e4 */
-        s16 burstSysParam; /* 0x1e8 */
-        u16 burstPeriods;  /* 0x1ea */
-        u8 burstTimer;     /* 0x1ec - wraps at 0x1e */
-        u8 burstActive;    /* 0x1ed */
-        u8 pad_1ee[2];     /* 0x1ee */
-        s32 unusedWordA;        /* 0x1f0 - Reset clears both words; nothing reads them */
-        s32 unusedWordB;        /* 0x1f4 */
-        s32 kiraStar;      /* 0x1f8 - the star whose sparkle UpdateStars spawns this frame, 0..3 */
-        u32 kiraParticle;  /* 0x1fc - Particle::System::New handle */
-        dPa_c::level_c::edStarKiraCallback_c kira; /* 0x200 - the sparkle callback */
-        u8 *starChars; /* 0x510 - the 0x4000-byte D_2D_ED_STAR characters */
-        /* Set by SetHoldOrbit; while set an orbiting star does not start its
-           fly-off. */
-        u8 holdOrbit;  /* 0x514 */
-        u8 pad_515[3]; /* 0x515 */
+        Star stars[4];
+        Window window[1];
+        Doll dolls[5];
+        Credit credit[1];
 
-        /* Named from the bodies, their callers and the dispatch tables.
-           The func_ ones have no name yet: the star state handlers and
-           their steps, the timed credit waits, and the per-slot cue
-           wrappers. */
+        s32 endX;
+        s32 endY;
+        u8 pad_1d4[4];
+
+        u8 endActive;
+        u8 endVisible;
+        u8 pad_1da[10];
+
+        s32 burstDefParam;
+        s16 burstSysParam;
+        u16 burstPeriods;
+        u8 burstTimer;
+        u8 burstActive;
+        u8 pad_1ee[2];
+        s32 unusedWordA;
+        s32 unusedWordB;
+        s32 kiraStar;
+        u32 kiraParticle;
+        dPa_c::level_c::edStarKiraCallback_c kira;
+        u8 *starChars;
+
+        u8 holdOrbit;
+        u8 pad_515[3];
+
         void DrawSparkles();
         void SpawnSparkle(int p1, int p2, int p3, s16 p4);
         int UpdateBurst();
@@ -345,44 +261,29 @@ struct daDemo_c : dActor_c {
         void Draw();
         int Update();
         void Init();
-        /* Begin credit line n (1..0x14) in the first credit slot. */
         void StartCredit(int);
     };
 
-    ScrollState *mScroll;   /* 0x0d4 - param1 0x2f only */
-    StaffRoll *mStaffRoll;  /* 0x0d8 - param1 0x2e only */
-    dExtSimpleModel_c *mModel;  /* 0x0dc */
-    dExtAnmModel_c *mAnmModel;  /* 0x0e0 */
-    u32 mSoundHandle;       /* 0x0e4 - Sound::PlayLong handle, passed back on every call */
-    u32 mParticleID[3];     /* 0x0e8 - Particle::System::New handles, passed back likewise */
-    /* A fix12 magnitude each script handler sets or eases, then scales by:
-       the speed along the model's facing (6c60, 6e48, 6f48) or along
-       mPrevAngle.x (7780), the orbit radius (79c0), the opacity level that
-       mOpacity takes as mMagnitude >> 12 (71c4, 7410, 7538), and the
-       segment progress MovePointAlongSpline advances (MoveAlongSplines). Medium confidence:
-       no single role covers every reader. */
-    s32 mMagnitude; /* 0x0f4 */
-    /* A fix12 rate eased toward a target: the sink speed 7038 subtracts
-       from mPos.y (scaled by 0x199), the x drift 79c0 adds to mPos.x, and
-       the 0..0x1000 blend weight 7538 interpolates two vectors by. */
-    s32 mRate; /* 0x0f8 */
-    /* The handler's phase: the path segment MovePointAlongSpline walks (MoveAlongSplines),
-       the frame count 7780 compares against 0x3c/0x6a/0xa9, and the sine
-       angle 79c0 bobs mPos.y by. */
-    s16 mPhase;     /* 0x0fc */
-    s16 mPhaseStep; /* 0x0fe - 79c0 adds it to mPhase each frame and eases it toward 0x200 */
-    /* Script cue: handlers 20, 21 and 23 copy it from the record's first
-       byte. 23f0 waits for cues 3 and 4; 63f8 and 6424 index the staff-roll
-       block's dispatch tables with it. */
-    u8 mCue;                /* 0x100 */
-    u8 pad_101;             /* 0x101 */
-    u8 mOpacity;            /* 0x102 */
-    /* Bit 0: Behavior lifted the actor back onto the floor (mSnapToFloor);
-       7038 switches the animation to entry 1 once it is set. */
-    u8 mGroundFlags; /* 0x103 */
+    ScrollState *mScroll;
+    StaffRoll *mStaffRoll;
+    dExtSimpleModel_c *mModel;
+    dExtAnmModel_c *mAnmModel;
+    u32 mSoundHandle;
+    u32 mParticleID[3];
 
-    /* Keep the destructor first: it is the class's key function and remains
-       the translation-unit owner selected by the ROM's lifecycle symbols. */
+    s32 mMagnitude;
+
+    s32 mRate;
+
+    s16 mPhase;
+    s16 mPhaseStep;
+
+    u8 mCue;
+    u8 pad_101;
+    u8 mOpacity;
+
+    u8 mGroundFlags;
+
     virtual ~daDemo_c();
     virtual int InitResources();
     virtual int CleanupResources();
@@ -390,8 +291,6 @@ struct daDemo_c : dActor_c {
     virtual int Render();
     virtual void OnPendingDestroy();
 
-    /* Runs one KuppaScript record addressed to this actor: calls handler
-       command[6] of the 24-entry table with (command + 7, first, last). */
     void RunCommand(unsigned char *command, int first, int last);
     void StepFade();
     void StepSprites();
@@ -449,6 +348,6 @@ typedef char daDemo_c_StaffRoll_Window_size_must_be_0x30[sizeof(daDemo_c::StaffR
 typedef char
     daDemo_c_StaffRoll_Doll_size_must_be_0x14[sizeof(daDemo_c::StaffRoll::Doll) == 0x14 ? 1 : -1];
 
-#endif /* __cplusplus */
+#endif
 
-#endif /* DADEMO_C_H */
+#endif

@@ -1,7 +1,6 @@
 #include "types.h"
 #include "Ov007Model.h"
 
-/* Resets the placement: pos and rotation 0, scale 1 (Q12). */
 void Model_ResetPlacement(Ov007Model *model) {
     model->pos.z = 0;
     model->pos.y = model->pos.z;

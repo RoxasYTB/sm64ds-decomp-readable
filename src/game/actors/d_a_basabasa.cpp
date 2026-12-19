@@ -1,13 +1,3 @@
-//cpp
-/* Notes: the shared file handles and the four state records keep address
- * names; their definitions at the bottom are this file's static initializer.
- * actorID and mFlags are tested through an int. ExecutePerch keeps its base
- * pointer. mSpeed.z is reloaded because a named temporary moves a word.
- * EnterDrop's unused Vector3 temporary is built with Vector3's (x, y, z)
- * constructor; three field stores do not schedule the same.
- */
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum daBasabasa_c_AssetId {
     ASSET_BASABASA_BMD = 0x0298,
     ASSET_BASABASA_FLY_BCA = 0x0299,
@@ -27,58 +17,47 @@ enum daBasabasa_c_AssetId {
 #include "sound_data.h"
 #include "enemy_death_ids.h"
 
-/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_CLIP_BEHAVIOR 0x1
 #define MFLAG_CLIP_RENDER 0x2
 #define MFLAG_OFF_SCREEN 0x8
 #define MFLAG_YOSHI_MOUTH_B 0x40000
 
-
-/* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_PLAYER 191
 
-#define BASA_FLAGS_BASE 0x10000000 /* profile bit, consumer unrecovered */
+#define BASA_FLAGS_BASE 0x10000000
 #define BASA_MIN_FLY_TIME 20
 #define BASA_PERCH_TIME 100
 #define BASA_APPROACH_RATE 0xa
-#define BASA_ANG_STEP_SHIFT 0xc /* a random 0..15 times 0x1000 */
+#define BASA_ANG_STEP_SHIFT 0xc
 #define BASA_FLY_TIME_MIN 50
 #define BASA_TURN_STEP 0x500
 #define BASA_LEVEL_PITCH 0x100
 #define BASA_DROP_WAIT 100
 #define BASA_DROP_TIME 25
-#define BASA_DROP_TIME_HIGH 50 /* when mPos.y is exactly 2200.0 */
+#define BASA_DROP_TIME_HIGH 50
 #define BASA_DROP_TIME_NEAR 20
 #define BASA_POS_SHIFT 3
 #define BASA_SHADOW_ALPHA 0xf
-#define BASA_KILL_MODE 3 /* last argument of UpdateKillByInvincibleChar */
+#define BASA_KILL_MODE 3
 #define BASA_FLAP_FRAME_1 3
 #define BASA_FLAP_FRAME_2 0xf
 #define BASA_FLAP_FRAME_3 0x1b
 #define BASA_HIT_FLAGS 0x7eff0
 
-/* arm9 C helpers with no shared header. Vec3_Asr's definition takes a
- * file-local struct, so no shared spelling agrees with it yet. */
-
 void PlayBank3SoundAtPosition(unsigned int id, const Vector3 *pos);
 
-extern AnimFile gBasabasaFlyAnimationFile;  /* flying animation */
-extern ModelFile gBasabasaModelFile; /* flying model */
-extern AnimFile gBasabasaWaitAnimationFile;  /* hanging animation */
-extern ModelFile gBasabasaWaitModelFile; /* hanging model */
+extern AnimFile gBasabasaFlyAnimationFile;
+extern ModelFile gBasabasaModelFile;
+extern AnimFile gBasabasaWaitAnimationFile;
+extern ModelFile gBasabasaWaitModelFile;
 
-/* The four states, by the address of their .bss record. */
-extern daBasabasa_c::State sBasabasaChaseState; /* chase */
-extern daBasabasa_c::State sBasabasaReturnState; /* return */
-extern daBasabasa_c::State sPerchState; /* perch */
-extern daBasabasa_c::State sDropState; /* drop */
+extern daBasabasa_c::State sBasabasaChaseState;
+extern daBasabasa_c::State sBasabasaReturnState;
+extern daBasabasa_c::State sPerchState;
+extern daBasabasa_c::State sDropState;
 
-/* The compiler writes the whole body: the vtable store, the dExtShadowModel_c, both
- * dExtAnmModel_c, the dBgCh_Actr and the dCcAc_c in reverse declaration order,
- * then dEnemyBase_c::~dEnemyBase_c. */
 daBasabasa_c::~daBasabasa_c() {}
 
-/* Reacts to whatever the collision cylinder touched this frame. */
 void daBasabasa_c::CheckTouch() {
     daPly_c *p;
     int flags;
@@ -138,7 +117,6 @@ void daBasabasa_c::CheckTouch() {
         return;
     }
 
-    /* Through an int: testing actorID in the `if` compiles differently. */
     isPlayer = (p->actorID == ACTOR_PLAYER);
     if (isPlayer == 0)
         return;
@@ -181,7 +159,6 @@ int daBasabasa_c::ExecuteReturn() {
     int dist = Vec3_Dist(&mPos, &mHomePos);
     if (dist > FX32_CONST(500) || mWithMeshClsn.IsOnWall() != 0) {
         mTargetAngleY = Vec3_HorzAngle(&mPos, &mHomePos);
-        /* The states read mStateTimer unsigned (ldrh). */
         if (mStateTimer < BASA_MIN_FLY_TIME)
             mStateTimer = BASA_MIN_FLY_TIME;
     }
@@ -217,9 +194,9 @@ int daBasabasa_c::ExecuteReturn() {
 int daBasabasa_c::EnterReturn() {
     unsigned int r;
     r = RandomIntInternal(&gActorRng.value);
-    mTargetAngleY = ((r >> 8) & 0xf) << BASA_ANG_STEP_SHIFT; /* random 0..15 */
+    mTargetAngleY = ((r >> 8) & 0xf) << BASA_ANG_STEP_SHIFT;
     r = RandomIntInternal(&gActorRng.value);
-    mStateTimer = ((r >> 8) & 0x1f) + BASA_FLY_TIME_MIN; /* random 0..31 */
+    mStateTimer = ((r >> 8) & 0x1f) + BASA_FLY_TIME_MIN;
     PlayBank3SoundAtPosition(NCS_SE_SCT_BAT_VOICE, &mCamSpacePos);
     mAnmModel1.speed = FX32_ONE;
     mFlags &= ~MFLAG_CLIP_BEHAVIOR;
@@ -252,7 +229,7 @@ int daBasabasa_c::EnterChase() {
     mStateTimer = BASA_DROP_WAIT;
     mAnmModel1.speed = FX32_CONST(2);
     mAnmModel1.SetAnim((BCA_File *)gBasabasaFlyAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
-    mTargetAngleY = (((u32)RandomIntInternal(&gActorRng.value) >> 8) & 0xf) << BASA_ANG_STEP_SHIFT; /* random 0..15 */
+    mTargetAngleY = (((u32)RandomIntInternal(&gActorRng.value) >> 8) & 0xf) << BASA_ANG_STEP_SHIFT;
     return 1;
 }
 
@@ -290,7 +267,6 @@ int daBasabasa_c::ExecutePerch() {
     daPly_c *p = ClosestNonVanishPlayer();
     if (p) {
         Vector3 v;
-        /* One base pointer: reading p->mPos.x and so on directly compiles differently. */
         int *q = &p->mPos.x;
         v.x = q[0];
         v.y = q[1];
@@ -318,7 +294,6 @@ int daBasabasa_c::SetState(State *state) {
     return (this->*mCurrentState->enter)();
 }
 
-/* Places both models and the drop shadow at the current position. */
 void daBasabasa_c::UpdateModelTransform() {
     Vector3 v;
     Vec3_Asr(&v, &mPos, BASA_POS_SHIFT);
@@ -334,7 +309,6 @@ void daBasabasa_c::UpdateModelTransform() {
     DropShadowRadHeight(mShadowModel, mShadowMatrix, FX32_CONST(50), FX32_CONST(600), BASA_SHADOW_ALPHA);
 }
 
-/* Releases the four files InitResources claimed. */
 int daBasabasa_c::CleanupResources() {
     gBasabasaModelFile.Release();
     gBasabasaWaitModelFile.Release();
@@ -346,7 +320,6 @@ int daBasabasa_c::CleanupResources() {
 void daBasabasa_c::OnPendingDestroy() {}
 
 int daBasabasa_c::Render() {
-    /* Through an int: testing mFlags in the `if` compiles differently. */
     int flag = (mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
     if (flag != 0)
         return 1;
@@ -381,15 +354,12 @@ int daBasabasa_c::Behavior() {
     if (mCurrentState->execute != 0)
         (this->*mCurrentState->execute)();
     if (mCurrentState == &sBasabasaChaseState || mCurrentState == &sBasabasaReturnState) {
-        /* Three wingbeat frames, one flap sound. */
         if (mAnmModel1.WillHitFrame(BASA_FLAP_FRAME_1) != 0 || mAnmModel1.WillHitFrame(BASA_FLAP_FRAME_2) != 0 ||
             mAnmModel1.WillHitFrame(BASA_FLAP_FRAME_3) != 0) {
             PlayBank3SoundAtPosition(NCS_SE_SCT_BAT_FLAP, &mCamSpacePos);
         }
     }
     {
-        /* Gravity, clamped at terminal velocity. mSpeed.z is reloaded and
-           stored back unchanged, as in the ROM. */
         int fallSpeed = mSpeed.y + mVertAccel;
         int clamped = mTerminalVelocity;
         if (fallSpeed >= clamped)
@@ -422,8 +392,6 @@ int daBasabasa_c::Behavior() {
     return 1;
 }
 
-/* Both dExtAnmModel_c are loaded here, the other half of the evidence that 0x300
- * and 0x364 are two members. */
 int daBasabasa_c::InitResources() {
     mAnmModel1.SetFile(dExtSimpleModel_c::LoadFile(gBasabasaModelFile), 1, -1);
     mAnmModel2.SetFile(dExtSimpleModel_c::LoadFile(gBasabasaWaitModelFile), 1, -1);

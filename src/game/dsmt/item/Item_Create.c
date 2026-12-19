@@ -5,9 +5,6 @@
 extern void *MenuState_Create(int initialState);
 extern void Item_ResetPosition(Ov007Item *item);
 
-/* Allocates an item: its id, layout row and hit box; position 0, fade and
- * slideOut at 0x1000, visible; then seeds its position from the
- * layout's home (Item_ResetPosition). */
 Ov007Item *Item_Create(int id, Ov007ItemLayout *layout, Ov007HitBox *hitBox) {
     Ov007Item *item = MenuMem_Alloc(0, sizeof(Ov007Item));
     item->state = MenuState_Create(1);

@@ -1,13 +1,9 @@
 #include "Ov007BgLayer.h"
 #include "nitro/gx/gx_bgcnt.h"
 
-/* Per BG, its bit in Ov007BgList.mask. */
 extern int gBgMaskBits[];
 extern void BgLayer_Upload(Ov007BgLayer *layer, int engines);
 
-/* Shows the list's layers on its engines: for each BG, the first listed
- * layer with a valid BG and priority that is visible and in the mask is
- * uploaded (BgLayer_Upload) and its priority written into BGnCNT. */
 void BgList_Apply(Ov007BgList *list) {
     Ov007BgLayer *layers[OV007_NUM_BGS];
     int shown[OV007_NUM_BGS];
@@ -19,8 +15,6 @@ void BgList_Apply(Ov007BgList *list) {
     int toMain, toSub;
     int engines;
 
-    /* layers is stored but never read. Both arrays are cleared through
-     * pointers; direct stores do not match. */
     pa = (Ov007BgLayer **)(layers);
     pa[0] = 0;
     pa[1] = 0;

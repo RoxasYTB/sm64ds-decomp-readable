@@ -1,24 +1,3 @@
-//cpp
-/* arm9/Particle_Behavior -- the six particle behaviours of the NitroSystem
- * particle library (SPL), folded from six legacy shards at .text
- * SPLManager_LoadResources (Particle_Manager.cpp) pairs each
- * apply function with its record in the particle resource in a definition's
- * SPLBehavior table, and the particle update calls each entry once per
- * particle per frame. Gravity, random and magnet add into the particle's
- * acceleration; spin, collision plane and convergence act on the particle
- * itself. The span is bounded on both sides by C free functions:
- * SPLAnim_Scale below and SPLList_Erase above. mwccarm emits .text in
- * reverse source order, so the definitions below run ROM-descending.
- *
- * Each body is the function pret's pokeplatinum decomp of SPL
- * (pokeplatinum/lib/spl/src/spl_behavior.c) gives the same job, in the same source order,
- * so the names are pret's coinages (see Particle__Behavior.h). This
- * cartridge's SPL is older: no emitter argument, the spin angle is shifted
- * down four bits into a sine-table index, and the collision plane always
- * uses the record's height. SPL is a C library; the file stays C++ because
- * Particle::Element is still a C++ type.
- */
-
 #include "decl_common.h"
 #include "Particle__Behavior.h"
 #include "math/Matrix.h"
@@ -30,15 +9,11 @@
 #define SPL_RANDOM_INCREMENT  0x1b0cb173
 
 extern "C" {
-/* local extern: no header declares these matrix entry points (checked
- * include/math/*.h and decl_*.h). */
 void MTX_RotX33_(Matrix3x3 *matrix, int sin, int cos);
 void MTX_RotY33_(Matrix3x3 *matrix, int sin, int cos);
 void MTX_RotZ33_(Matrix3x3 *matrix, int sin, int cos);
 }
 
-/* SPL's random draw (pret's pokeplatinum/lib/spl/include/spl_random.h);
- * gSPLRandomState is its state, read by the SPLAnim callbacks too. */
 static inline u32 SPLRandom_Next(void) {
     gSPLRandomState = gSPLRandomState * SPL_RANDOM_MULTIPLIER + SPL_RANDOM_INCREMENT;
     return gSPLRandomState;
@@ -48,7 +23,6 @@ static inline u32 SPLRandom_U32(u32 bits) {
     return SPLRandom_Next() >> (sizeof(u32) * 8 - bits);
 }
 
-/* A random number in [-num, num). */
 #define SPLRandom_RangeFX32(num) (((num) * (s32)SPLRandom_U32(9) - ((num) << 8)) >> 8)
 
 void SPLBehavior_ApplyGravity(const void *obj, Particle::Element *, Vector3 *acc) {

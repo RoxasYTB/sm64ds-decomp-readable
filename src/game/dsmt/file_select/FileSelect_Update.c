@@ -9,9 +9,6 @@ extern void FileSelect_UpdateErase(void);
 extern void FileSelect_UpdateLeave(void);
 extern void MeshScene_Update(void);
 
-/* The file select's update: runs the handler of its current step
- * (FILE_CHOICE_READY just hands the choice back), then steps the 3D mesh
- * background (MeshScene_Update). */
 void FileSelect_Update(void)
 {
     Ov007Work *work = gMenuWork;

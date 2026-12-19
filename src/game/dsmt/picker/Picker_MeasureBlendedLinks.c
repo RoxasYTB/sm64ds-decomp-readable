@@ -5,10 +5,6 @@
 #include "Ov007Picker.h"
 #include "nitro/fx/fx_vec.h"
 
-/* Re-measures a group's links at a pose blended between groupPoints (by
- * weight) and groupPointCopies: x and y blended, z from the copies.
- * Each link gets the offset between consecutive blended points as its dir,
- * and that offset's length. */
 void Picker_MeasureBlendedLinks(Ov007Picker *self, int groupIndex, int weight) {
     int i;
     int inverseWeight;

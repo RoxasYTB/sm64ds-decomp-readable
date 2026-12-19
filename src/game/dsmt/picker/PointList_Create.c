@@ -5,10 +5,6 @@ extern void PointList_Clear(Ov007PointList *list);
 extern Ov007Follower *Follower_Create(VecFx32 *target, int mass);
 extern Ov007Link *Link_Create(void);
 
-/* Builds a list of count points and the links between them. With flags bit
- * 0 it makes each point as a follower of mass pointMass (Q12); otherwise
- * the caller fills items in (Grid_Create's column lists share the
- * row lists' points). */
 Ov007PointList *PointList_Create(int springMode, int count, int pointMass, int flags) {
     int i;
     Ov007PointList *list;

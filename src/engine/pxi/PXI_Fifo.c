@@ -1,19 +1,3 @@
-/* The inter-processor FIFO (the Nitro SDK's pxi_fifo.c), its arm9 .text and
- * .bss.
- *
- * Each library registers one callback per PXIFifoTag; a set bit in the
- * system work's pxiHandleChecker tells the ARM7 that the ARM9 listens on
- * that tag. PXIi_HandlerRecvFifoNotEmpty drains the receive FIFO on its IRQ
- * and dispatches each word to its tag's callback; a command no one listens
- * for is echoed back with its error bit set.
- *
- * mwccarm emits the bodies in reverse, so PXI_InitFifo sits highest in the
- * ROM and PXIi_HandlerRecvFifoNotEmpty lowest. PXI_SetFifoSendCallback and
- * the empty PXIi_HandlerSendFifoEmpty were dead-stripped. This SDK is older
- * than the ntrtwl/NitroSDK copy: PXI_InitFifo installs and enables the
- * receive IRQ before it enables the FIFO, and does not reset the IRQ's
- * pending request first.
- */
 #include "types.h"
 #include "nitro/hw/mmap_global.h"
 #include "nitro/os/interrupt.h"
@@ -21,10 +5,10 @@
 #include "nitro/os/systemWork.h"
 #include "nitro/pxi/fifo.h"
 
-#define PXI_INTF_RECV_MASK 15   /* reg_PXI_INTF bits 0-3: the value the other CPU wrote */
-#define PXI_INTF_SEND_SHIFT 8   /* reg_PXI_INTF bits 8-11: the received value is written back here */
-#define PXI_SYNC_STABLE_READS 4 /* polling iterations after which an all-zero value ends the wait */
-#define PXI_SYNC_TIMEOUT 1000   /* polls for a change of the received value */
+#define PXI_INTF_RECV_MASK 15
+#define PXI_INTF_SEND_SHIFT 8
+#define PXI_SYNC_STABLE_READS 4
+#define PXI_SYNC_TIMEOUT 1000
 
 typedef int BOOL;
 #define TRUE 1
@@ -33,7 +17,6 @@ typedef int BOOL;
 
 #define PXI_PROC_ARM PXI_PROC_ARM9
 
-/* The ARM9 side's PXI registers, as nitro/hw/ARM9/ioreg_PXI.h spells them. */
 #define REG_PXI_INTF_OFFSET 0x180
 #define REG_PXI_INTF_ADDR (HW_REG_BASE + REG_PXI_INTF_OFFSET)
 #define reg_PXI_INTF (*(vu16 *)REG_PXI_INTF_ADDR)

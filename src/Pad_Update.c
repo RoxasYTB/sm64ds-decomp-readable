@@ -14,11 +14,8 @@
 #define PADSLOT_R 9
 #define PADSLOT_START 10
 #define PADSLOT_SELECT 11
-#define PADSLOT_COUNT 12 /* one held/released counter per slot above */
+#define PADSLOT_COUNT 12
 
-/* Reads the keys (KEYINPUT and the ARM7's X/Y, or *src when given) into the
- * pad, honours inputLock, sets the three axes and steps each button's held
- * and released frame counts. */
 void Pad_Update(Ov007Pad *pad, u16 *src) {
     int flags[PADSLOT_COUNT];
     int i;

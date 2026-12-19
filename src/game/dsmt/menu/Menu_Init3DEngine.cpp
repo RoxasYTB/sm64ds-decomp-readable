@@ -1,10 +1,7 @@
-//cpp
 #include "types.h"
 #include "nitro/gx/g3x.h"
 #include "nitro/gx/g3imm_cmd.h"
 
-/* 3D engine setup: anti-aliasing, alpha blending, toon shading, W-buffered
- * auto-sorted swaps and the clear colour. */
 void Menu_Init3DEngine(void) {
     G3X_AntiAlias(true);
     G3X_AlphaBlend(true);

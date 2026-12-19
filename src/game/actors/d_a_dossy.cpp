@@ -1,30 +1,3 @@
-//cpp
-/* The platform loops index mPlatforms[i] and compile under the default
- * optimisation: the 0x200-stride pointers the ROM walks are strength
- * reduction's, not the source's.
- */
-// leftovers:
-// - Every method name below is a reconstruction from this TU's own code: the
-//   cartridge records none of them, and symbols/actor_renames.tsv carries the
-//   evidence per address. The three daDossyCap_c helpers (ReleaseCapIfTouched,
-//   UpdateModelMatrix, IsRealCap) are owned methods -- the ROM symbols are
-//   mangled into the class -- but their spellings are ours, not EAD's.
-// - UpdatePlatformMatrices reads each bone's angles z, y, x into a Vector3s
-//   before storing them x, y, z: assigning rot.x/y/z straight from the bone
-//   is 9 words off.
-// - daDossyCap_c::Render tests the cap-icon flag as `(flags << 30) >> 31`.
-//   `>> 1 & 1` selects asr/ands instead of lsl/lsrs.
-// - data_ov065_* keep their address names, including the state table
-//   sDossyStates.
-// - HeadStoodOnCallback and BodyStoodOnCallback are veneers. The first
-//   argument is not the actor: each veneer calls the method on its second
-//   argument, passing the third.
-// - The BOOL/TRUE/FALSE spelling in OnBodyStoodOn and OnHeadStoodOn stays.
-//   `bool isPlayer = other->actorID == 0xbf` shrinks each function 0x28 to
-//   0x1c: the ROM keeps the ternary 0/1 materialization plus the
-//   `cmp r2, #0` re-test.
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum daDossy_c_AssetId {
     ASSET_DOSSY_BMD = 0x02e9,
     ASSET_DOSSY_ARM_L_KCL = 0x02ea,
@@ -55,37 +28,29 @@ enum daDossy_c_AssetId {
 #include "nitro/fx/fx_trig.h"
 #include "sound_data.h"
 
-/* daDossy_c::mStateState while the head is down. */
 #define HEAD_DOWN_STEP_PUSH_DOWN 0
 #define HEAD_DOWN_STEP_SPRING_BACK 1
 
-/* daDossy_c::mStateState while the head comes up. */
 #define HEAD_UP_STEP_RAISE 0
 #define HEAD_UP_STEP_WAIT_RIDER 1
 
-/* mClsnState: which collider the player stood on this frame. */
 #define CLSN_STATE_NONE 0
 #define CLSN_STATE_BODY 1
 #define CLSN_STATE_HEAD 2
 
-/* sDossyStates indices: the state mState holds. */
 #define STATE_SWIM 0
 
-
-
-/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_OFF_SCREEN 0x8
 #define MFLAG_YOSHI_MOUTH_A 0x20000
 
-/* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_DOSSY_CAP 169
 #define ACTOR_PLAYER 191
 #define ACTOR_OBJ_MARIO_CAP 269
 
 #define DOSSY_NUM_ANIMS 3
-#define DOSSY_NUM_PLATFORMS 7 /* one collision platform per body part */
-#define DOSSY_HEAD_PLATFORM 2 /* the platform with the head callback and the neck rotation */
-#define DOSSY_CAP_SPAWN_PARAM 0x1210 /* spawnParam of the dropped cap */
+#define DOSSY_NUM_PLATFORMS 7
+#define DOSSY_HEAD_PLATFORM 2
+#define DOSSY_CAP_SPAWN_PARAM 0x1210
 #define DOSSY_NECK_REACH 0x190
 #define DOSSY_POS_SHIFT 3
 #define DOSSY_CAP_FORWARD_REACH 0x96
@@ -101,9 +66,6 @@ s16 atan2(s32, s32);
 }
 
 typedef enum { FALSE = 0, TRUE = 1 } BOOL;
-
-/* The collision-property block InitResources hands to dBgW_Kc::SetFile: the
-   0x20-byte record whose header and entries dBgW_Kc reads. */
 
 extern ModelFile gDossyModelFile;
 extern AnimFile gDossyHeadDownAnimationFile;
@@ -185,7 +147,7 @@ void daDossy_c::OnHeadStoodOn(dActor_c *other) {
 
 int daDossyCap_c::InitResources() {
     mModel.SetFile((BMD_File *)gWarioCapModelFile.filePtr, 1, -1);
-    mCapIcon.Link(this, 2, 2, 0); /* arguments of CapIcon::Link */
+    mCapIcon.Link(this, 2, 2, 0);
     mdCcAc_c.Init(this, FX32_CONST(150), FX32_CONST(150), DCC_CHAR_MOVEMENT | DCC_COLLECTABLE, DCC_YOSHI_TONGUE);
     mCarrier = 0;
     return 1;
@@ -232,7 +194,7 @@ int daDossy_c::InitResources() {
     mClsnPlayer = 0;
     mRider = 0;
     mPushDownHeight = mSinkHeight = 0;
-    if ((param1 & 0xff) == 1) /* param1's low byte: 1 = the cap starts on her */
+    if ((param1 & 0xff) == 1)
         mHasCap = 1;
     else
         mHasCap = 0;
@@ -272,7 +234,7 @@ int daDossyCap_c::Behavior() {
             mFlags &= ~MFLAG_YOSHI_MOUTH_A;
             mEatingPlayer = 0;
             mCapIcon.Unlink();
-            mCapIcon.Link(this, 2, 0, 0); /* arguments of CapIcon::Link */
+            mCapIcon.Link(this, 2, 0, 0);
         }
         return 1;
     }
@@ -312,8 +274,6 @@ int daDossy_c::Behavior() {
 
     offCenter = AngleDiff(mAngToCenter, mAngle.y);
 
-    /* Her neck's horizontal reach pushes out the inner edge of the ring
-       she swims in, or the outer edge once offCenter is 0x4000 or more. */
     neck = FX_CosIdx((u16)offCenter >> 4) * DOSSY_NECK_REACH;
     neckReach = FX_MUL(neck, FX_SinIdx((u16)mPlatforms[1].mRot.x >> 4));
     if (offCenter < DEG(90)) {
@@ -559,7 +519,7 @@ void daDossy_c::UpdateHeadUp() {
         mAnmModel.SetAnim((BCA_File *)gDossySwimAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
         if (mRider == 0)
             return;
-        ((daPly_c *)mRider)->EndWatchEvent(5 /* argument of EndWatchEvent */);
+        ((daPly_c *)mRider)->EndWatchEvent(5 );
         return;
     case HEAD_UP_STEP_WAIT_RIDER:
         if (mRider != 0) {
@@ -602,8 +562,6 @@ int daDossyCap_c::ReleaseCapIfTouched() {
     daPly_c *player;
     u32 id;
 
-    /* Single exit for the failure path: an early return per check is
-       56 bytes longer. */
     id = this->mdCcAc_c.otherOwner;
     if (id != 0 && (this->mdCcAc_c.hitFlags & DCC_PLAYER)) {
         player = (daPly_c *)dActor_c::FindWithID(id);
@@ -619,7 +577,7 @@ int daDossyCap_c::ReleaseCapIfTouched() {
                 pos.z += FX_MUL(speed, FX_CosIdx(idx));
                 if (dActor_c::Spawn(ACTOR_OBJ_MARIO_CAP, DOSSY_CAP_SPAWN_PARAM, pos, &this->mAngle, this->mAreaId, -1) != 0) {
                     this->mCapIcon.Unlink();
-                    this->mCapIcon.Link(this, 2, 0, 0); /* arguments of CapIcon::Link */
+                    this->mCapIcon.Link(this, 2, 0, 0);
                     this->mCarrier->mRideCooldown = DOSSY_RIDE_COOLDOWN;
                 }
                 return 1;
@@ -631,8 +589,6 @@ int daDossyCap_c::ReleaseCapIfTouched() {
 
 DorriePlatform::~DorriePlatform() {}
 
-/* The eleven file-scope resource handles, in retail initializer order: the
-   model file, three animation files, then seven collision files. */
 ModelFile gDossyModelFile(ASSET_DOSSY_BMD);
 AnimFile gDossyHeadDownAnimationFile(ASSET_DOSSY_HEAD_DOWN_BCA);
 AnimFile gDossyHeadUpAnimationFile(ASSET_DOSSY_HEAD_UP_BCA);
@@ -645,25 +601,12 @@ ClsnFile gDossyNeckCollisionFile(ASSET_DOSSY_NECK_KCL);
 ClsnFile gDossyBodyCollisionFile(ASSET_DOSSY_BODY_KCL);
 ClsnFile gDossyHeadCollisionFile(ASSET_DOSSY_HEAD_KCL);
 
-/* The state table Behavior dispatches through: three pointer-to-member
-   records. Retail stores the records as compiler temporaries in .data
- and the live table in .bss.
-
-   Each handler is named for the animation the previous one installs before
-   advancing mState, which makes the ring closed: InitResources and
-   UpdateHeadUp both set ASSET_DOSSY_SWIM_BCA for slot 0, UpdateSwim sets
-   ASSET_DOSSY_HEAD_DOWN_BCA for slot 1, and UpdateHeadDown sets
-   ASSET_DOSSY_HEAD_UP_BCA for slot 2. */
 extern "C" StateFunc sDossyStates[3] = {
     &daDossy_c::UpdateSwim,
     &daDossy_c::UpdateHeadDown,
     &daDossy_c::UpdateHeadUp,
 };
 
-/* The seven collision-property blocks InitResources gives the platforms, and
-   the table that picks one per platform. Platforms 0..2 select blocks 5..3,
-   whose third word is 0x00041fc0 (a different wall property); the others
-   select the 0x00000fc0 blocks. */
 CLPS_Block sDorriePlatformClpsBlocks[7] = {
     {
         CLPS_TAG,

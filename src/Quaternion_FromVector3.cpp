@@ -1,13 +1,11 @@
-//cpp
 #include "types.h"
 #include "nitro/fx/fx.h"
 #include "nitro/fx/fx_cp.h"
 #include "math/CalcLib.h"
 
-#define QUAT_DIV_MIN 4 /* |r4| must exceed this raw value before it is divided by */
+#define QUAT_DIV_MIN 4
 
 extern "C" {
-
 typedef struct {
     int x, y, z, w;
 } Quat;

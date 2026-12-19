@@ -1,35 +1,3 @@
-//cpp
-/* dScGameOver_c -- the game-over screen, ov003.
- *
- * Mario is out of lives: eight "GAME OVER" glyphs drop in from off screen,
- * then a yes/no continue prompt (stylus or button; left is yes). 10
- * functions: the seven dScene_c slots every
- * direct child overrides (0, 3, 6, 9, 12, 16, 17 -- the class adds no new
- * virtual), two non-virtual helpers that share the TU, and the factory
- * dScGameOver_c_classInit, which abuts InitResources and ends
- * at ov003's .text end. D1/D0 are not
- * written here: the header's inline destructor plus the key function
- * (InitResources) emits them, D1 first, the ROM's order.
- *
- * Source order is the reverse of the ROM's -- mwccarm emits .text in
- * reverse source order. Do not reorder.
- *
- * deslop leftovers:
- * - UpdateIntro and UpdateButtonPalettes are
- *   non-virtual methods under coined names.
- * - G2S_GetBG1ScrPtr comes from nitro/gx/gx_bgcnt.h as `void *` and
- *   UpdateButtonPalettes casts it to u16* for its pointer
- *   arithmetic (typing ergonomics, not a codegen wall -- see
- *   notes/experiments/gameover-2711-bg1scrptr-u16.md).
- * - gSceneFader, the dFdBrightness_c dScene_c::SetFaders installed, gates
- *   Behavior through its IsAtStart virtual (slot 5). The TU-local shadow
- *   vtable this file used to spell out to that slot was measured inert and
- *   dropped for the plain call, so it is no longer a retained substitution
- *   (notes/experiments/gameover-2711-scenegate-virtual-call.md).
- * - mGlyphUnused[8]: zeroed by InitResources, never read back.
- */
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum dScGameOver_c_AssetId {
     ASSET_D_2D_BTM_GAME_OVER_BG_NSC_BIN = 0x0228,
     ASSET_D_2D_GAME_OVER_BG_NCL_BIN = 0x0231,
@@ -59,33 +27,29 @@ enum dScGameOver_c_AssetId {
 #include "Sound.h"
 #include "sound_data.h"
 
-#define GAME_OVER_NUM_GLYPHS    8 /* G A M E  O V E R: GAME slides in from the left, OVER from the right */
+#define GAME_OVER_NUM_GLYPHS    8
 #define GAME_OVER_BG_PLTT_BYTES  0x1a0
 #define GAME_OVER_PLTT_BYTES     0x200
 #define GAME_OVER_SOUND_GROUP    2
-#define GAME_OVER_BUTTON_X       8 /* the Continue and Quit rows on the touch screen: full width */
+#define GAME_OVER_BUTTON_X       8
 #define GAME_OVER_BUTTON_WIDTH   240
 #define GAME_OVER_BUTTON_HEIGHT  32
 #define GAME_OVER_CONTINUE_Y     56
 #define GAME_OVER_QUIT_Y         104
 #define GAME_OVER_NUM_BUTTONS   2
-#define GAME_OVER_RETRY         0 /* mSelection */
+#define GAME_OVER_RETRY         0
 #define GAME_OVER_QUIT          1
-#define GAME_OVER_CURSOR_CHOOSE 0 /* mCursorState */
-#define GAME_OVER_CURSOR_COMMIT 1 /* the choice flashes, then takes effect */
-#define GAME_OVER_INTRO_SLIDE   0 /* mIntroPhase */
+#define GAME_OVER_CURSOR_CHOOSE 0
+#define GAME_OVER_CURSOR_COMMIT 1
+#define GAME_OVER_INTRO_SLIDE   0
 #define GAME_OVER_INTRO_WAIT    1
 #define GAME_OVER_INTRO_DONE    2
 #define GAME_OVER_GLYPH_Y            96
 #define GAME_OVER_GLYPH_START_DELAY  48
 #define GAME_OVER_GLYPH_SPEED        12
-#define GAME_OVER_GLYPH_PAUSE        10 /* after the first glyph lands, */
-#define GAME_OVER_GLYPH_PAUSE_STEP   4  /* and this much longer for each next one */
+#define GAME_OVER_GLYPH_PAUSE        10
+#define GAME_OVER_GLYPH_PAUSE_STEP   4
 
-/* The archive files this unit loads, named after their ROM file names. An id
- * is the archive (ar0 0x8000, en1 0x8400, c2d 0x9800, ar1 0x9c00, then one archive per
- * language from 0xa000: English, French, German, Italian, Spanish) plus the
- * file index inside it. */
 enum GameOverFileId {
     FILE_D_2D_FRAMEWORK_GAMEOVER_NSC_BIN = 0x9801,
     FILE_D_2D_TOUCH_SELECT_4BIT_NCL_BIN = 0x9807,
@@ -101,19 +65,11 @@ enum GameOverFileId {
     FILE_D_2D_TOUCH_SELECT_4BIT_S_NCG_BIN = 0xb00d,
 };
 
-/* SetFaders stores the fade controller here; slot 5 waits for the entrance fade. */
-
-/* Native scene data: prompt selection and the animated GAME OVER sprites. */
 extern "C" {
-/* Screen-map offsets for the two prompt rows, and the glyph animation's
- * off-screen starts and final x positions. The initial-position symbol retains
- * its existing shared declaration in decl_common.h. */
 u16 sGameOverPromptTileOffsets[2] = {224, 416};
 s16 sGameOverGlyphStartX[8] = {-96, -69, -42, -16, 274, 297, 325, 352};
 s16 sGameOverGlyphTargetX[8] = {32, 59, 86, 112, 146, 169, 197, 224};
 
-/* Reconstructed names number the eight display slots; the ROM does not preserve
- * their original identifiers. attr3 terminates each single-sprite template. */
 OamAttr sGameOverGlyph0 = {0x00f0, 0x81f0, 0x0000, 0xffff};
 OamAttr sGameOverGlyph7 = {0x00f0, 0x81f0, 0x0018, 0xffff};
 OamAttr sGameOverGlyph6 = {0x00f0, 0x81f0, 0x000c, 0xffff};
@@ -123,9 +79,6 @@ OamAttr sGameOverGlyph3 = {0x00f0, 0x81f0, 0x000c, 0xffff};
 OamAttr sGameOverGlyph2 = {0x00f0, 0x81f0, 0x0008, 0xffff};
 OamAttr sGameOverGlyph1 = {0x00f0, 0x81f0, 0x0004, 0xffff};
 
-/* The ninth pointer addresses this terminated composite template. Render uses
- * only the first eight pointers. The historical extent beyond its terminator
- * is unknown; the following 24 zero bytes remain outside this TU's range. */
 OamAttr sGameOverCompositeTemplate[8] = {
     {0x00e8, 0x8190, 0x0000, 0}, {0x00e8, 0x81ab, 0x0004, 0},      {0x00e8, 0x81c6, 0x0008, 0},
     {0x00e8, 0x81e0, 0x000c, 0}, {0x00e8, 0x8002, 0x0010, 0},      {0x00e8, 0x8019, 0x0014, 0},
@@ -138,27 +91,18 @@ OamAttr *sGameOverGlyphTemplates[9] = {
 };
 }
 
-/* External scene services not declared by the included headers. */
 extern "C" {
 extern dFdBrightness_c *gSceneFader;
 extern int gFrameStep;
-/* Scalars, not tables: the two BG-enable bit registers, main and sub --
- * the spelling the rest of the tree uses for this pair. */
+
 extern u8 gMainScreenLayers;
 extern u8 gSubScreenLayers;
 extern u8 gGameOverScreenActive;
-/* u16* spelling for UpdateButtonPalettes' `p += ...` and 16-bit stores, no cast needed.
- * Ergonomics, not a constraint: the void* form compiles to identical bytes
- * at both consumers (see notes/experiments/gameover-2711-bg1scrptr-u16.md).
- * Init passes the result to DecompressLZ16's void* param either way. */
 
 void *LoadFile(int handle);
 void DecompressLZ16(void *src, void *dst);
 }
 
-/* The stylus went down this frame: held, with the held state just changed
- * (see PlayerInput.h). Int-returning, so the ROM materializes the 0/1 it
- * tests. */
 static inline int IsTouchStarted() {
     int started = 0;
     unsigned char slot = gActivePlayerSlot;
@@ -167,25 +111,10 @@ static inline int IsTouchStarted() {
     return started;
 }
 
-/* Reconstructed source-style name: SM64DS proves dScGameOver_c through RTTI,
- * allocation size, vtable identity, and the GAME_OVER registry profile;
- * later EAD lineage supplies classInit. Exact original spelling is not
- * preserved. Historical alias: dScGameOver_c_classInit.
- *
- * Every instruction the cartridge has here falls out of the one `new`.
- * loads 0x98 -- the class's own size -- into fBase_c::operator
- * new; the inlined ctor runs fBase_c's C2, stores dBase_c then dScene_c's
- * vptrs, ORs pauseFlags 1 and 4 (dScene_c::dScene_c), then stores this
- * class's vptr. The null check is the one `new` itself emits. */
 dScGameOver_c *dScGameOver_c_classInit(void) {
     return new dScGameOver_c();
 }
 
-/* vtable slot 0, KEY FUNCTION */
-/* Brings both engines up for the game-over screen, loads the
- * language-specific "GAME OVER" art (five language variants on both
- * screens), then zeroes the cursor FSM and lays the eight glyphs out along
- * mGlyphX/mGlyphY with a fixed scale and no rotation. */
 s32 dScGameOver_c::InitResources() {
     void *f;
     int i;
@@ -339,17 +268,10 @@ s32 dScGameOver_c::InitResources() {
     return 1;
 }
 
-/* vtable slot 3. Owns no allocation: everything drawn is
- * OAM data belonging to the overlay, so there is nothing to release. */
 s32 dScGameOver_c::CleanupResources() {
     return 1;
 }
 
-/* vtable slot 6. A two-state cursor FSM over the yes/no
- * prompt: state 0 reads the stylus box and the button, state 1 runs the two
- * countdowns down and commits -- continue (ContinueAfterGameOver) on "yes", or a
- * scene fade back out on "no". mIntroPhase gates all of it until the intro
- * is in. */
 s32 dScGameOver_c::Behavior() {
     if (gSceneFader->IsAtStart() != 0) {
         UpdateIntro();
@@ -411,9 +333,6 @@ s32 dScGameOver_c::Behavior() {
     return 1;
 }
 
-/* vtable slot 9. Draws the eight "GAME OVER" glyph
- * sprites from the per-glyph x/y arrays InitResources laid out, then lets
- * dScStage_c draw the yes/no bouncing arrows once the cursor is live. */
 s32 dScGameOver_c::Render() {
     int i;
     for (i = 0; i < GAME_OVER_NUM_GLYPHS; i++) {
@@ -425,15 +344,8 @@ s32 dScGameOver_c::Render() {
     return 1;
 }
 
-/* vtable slot 12. Nothing to unwind; the slot exists only
- * so dScene_c's teardown has something to call. */
 void dScGameOver_c::OnPendingDestroy() {}
 
-/* repaints the sub-screen BG1 palette bank over the two
- * yes/no boxes: two 0x20-by-4 rectangles whose screen-map origins come from
- * sGameOverPromptTileOffsets. `unselectAll` non-zero forces both back to the unselected
- * bank; zero picks the highlighted bank for whichever box mSelection names,
- * and only while the mFlashTimer has run out. */
 void dScGameOver_c::UpdateButtonPalettes(int unselectAll) {
     int i;
     for (i = 0; i < GAME_OVER_NUM_BUTTONS; i++) {
@@ -455,21 +367,12 @@ void dScGameOver_c::UpdateButtonPalettes(int unselectAll) {
             p[0] = (p[0] & BG_SCR_TILE_MASK) | v;
             p[BG_SCR_WIDTH_TILES] = (p[BG_SCR_WIDTH_TILES] & BG_SCR_TILE_MASK) | v;
             p[BG_SCR_WIDTH_TILES * 2] = (p[BG_SCR_WIDTH_TILES * 2] & BG_SCR_TILE_MASK) | v;
-            p[BG_SCR_WIDTH_TILES * 3] = (p[BG_SCR_WIDTH_TILES * 3] & BG_SCR_TILE_MASK) | v; // fourth row of the column
+            p[BG_SCR_WIDTH_TILES * 3] = (p[BG_SCR_WIDTH_TILES * 3] & BG_SCR_TILE_MASK) | v;
             p += 1;
         }
     }
 }
 
-/* the glyph drop-in step, one frame per call. */
-/* The glyph drop-in animation step, one frame per call, driven off
- * mIntroPhase: phase 0 walks the eight glyphs, counting each one's
- * mGlyphDelay down and then sliding its mGlyphX toward the target in
- * sGameOverGlyphTargetX -- the first four from the left, the last four from
- * the right -- and flips to phase 1 when the last one lands; phase 1 waits
- * out one more mGlyphDelay tick, then reaches phase 2, which is what unblocks
- * Behavior's cursor FSM and Render's bouncing arrows, and enables the two
- * BG layers the prompt lives on. */
 void dScGameOver_c::UpdateIntro() {
     unsigned char s = this->mIntroPhase;
     int i;
@@ -518,16 +421,6 @@ void dScGameOver_c::UpdateIntro() {
     }
 }
 
-/* D0 and D1: neither is written here.
- * The header's inline destructor is what emits the pair, D1 first, the ROM's
- * order (out of line mwccarm emits D2, D0, D1 plus a D2 the ROM never
- * carried). The key function is InitResources -- the first DECLARED
- * non-inline virtual -- and defining it here emits the vtable whose slots
- * 16/17 odr-use both halves. The empty bodies still reproduce all 0x8c
- * bytes: three inlined vptr stores plus fBase_c::~fBase_c, and D0's
- * inherited operator delete. See include/dScGameOver_c.h. */
-
-/* Scene registry priorities use the base profile, without an actor tail. */
 extern "C" {
 BaseSpawnInfo<dScGameOver_c> g_profile_GAME_OVER = {dScGameOver_c_classInit, 8, 11};
 }

@@ -1,30 +1,3 @@
-//cpp
-/* Abstract falling block. Stood on, it shakes, then drops until mKillY,
- * the ground sampled under it at init. Actor ids are the leaf profiles:
- * FL_KUZURE 0x53 (ov022), KM2_KUZURE 0x8b (ov045). BK_DOWN_B and TH_DOWN_B
- * share this body. No factory and no g_profile: slots 0 and 3 are pure,
- * and the leaves construct the object.
- *
- * The file is in ROM order under `#pragma defer_codegen off`, with the two
- * destructors first: the inline destructor
- * emits D1 then D0 under deferred codegen, and the ROM has D0 below D1.
- */
-
-// Notes (each measured with mwccarm 2004/b56):
-// - InitResourcesFrom and CleanupResourcesFrom are the shared bodies of
-//   the four leaves' InitResources and CleanupResources. Each leaf passes
-//   its own ResourceDescriptor; the virtual slots stay pure here.
-// - dBgW::SetStoodOnCallback is `p[7] = v`, the store of StoodOnCallback into
-//   dBgW::stoodOnCallback. The ROM calls it; an inlined store would drop
-//   the bl.
-// - StoodOnCallback keeps long_calls. The ROM tail is the pooled absolute
-//   veneer (size 0x14); a near branch to RequestShake is 0xc.
-// - RequestShake keeps the unused second parameter. The veneer forwards
-//   it, and a 1-arg callee drops `mov r1, r2`.
-// - Behavior case 1 keeps `(long long)sinv * 0x19000` (FX_MUL).
-// - Kill materialises `(actorID == KM2_KUZURE)` into an int before the
-//   branch. Folding the test changes the compare.
-
 #pragma defer_codegen off
 
 #include "common.h"
@@ -36,24 +9,21 @@
 #include "Particle__System.h"
 #include "nitro/fx/fx.h"
 
-/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define OBJ_FALL_BLOCK_RESET_MOTION_STATE_TIMER_FRAMES 4
 #define OBJ_FALL_BLOCK_KILL_STATE_TIMER_FRAMES 30
 #define OBJ_FALL_BLOCK_ON_HIT_BY_MEGA_CHAR_RESPAWN_DELAY_FRAMES 10
 #define OBJ_FALL_BLOCK_ON_HIT_BY_MEGA_CHAR_STATE_TIMER_FRAMES 60
 #define OBJ_FALL_BLOCK_INIT_RESOURCES_FROM_STATE_TIMER_FRAMES 4
 
-/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
 #define OBJ_FALL_BLOCK_CLSN_SCALE 0x199
-#define OBJ_FALL_BLOCK_STAR_ID_PARAM_MASK 0xf /* param1's low nibble: the star it is linked to */
-#define OBJ_FALL_BLOCK_PTCL 0x48 /* effect spawned when it crumbles */
-#define OBJ_FALL_BLOCK_PTCL_KM2 0x49 /* the same for KM2_KUZURE */
-#define OBJ_FALL_BLOCK_SHAKE_FRAMES 4 /* mStateTimer when the shake starts */
-#define OBJ_FALL_BLOCK_FALL_FRAMES 90 /* mStateTimer when it starts to fall */
-#define OBJ_FALL_BLOCK_BOB_PHASE_STEP DEG(67.5) /* mBobPhase advance per frame while it waits */
-#define OBJ_FALL_BLOCK_SHAKE_STEP 0x80 /* mShakeX gained per frame while it tips over */
+#define OBJ_FALL_BLOCK_STAR_ID_PARAM_MASK 0xf
+#define OBJ_FALL_BLOCK_PTCL 0x48
+#define OBJ_FALL_BLOCK_PTCL_KM2 0x49
+#define OBJ_FALL_BLOCK_SHAKE_FRAMES 4
+#define OBJ_FALL_BLOCK_FALL_FRAMES 90
+#define OBJ_FALL_BLOCK_BOB_PHASE_STEP DEG(67.5)
+#define OBJ_FALL_BLOCK_SHAKE_STEP 0x80
 
-/* Profile actor ids (symbols/profile_reconstruction_registry.json). */
 enum { ACTOR_FL_KUZURE = 0x53, ACTOR_KM2_KUZURE = 0x8b, ACTOR_STAR = 0xb2 };
 
 #include "ResourceDescriptor.h"
@@ -63,39 +33,23 @@ enum { ACTOR_FL_KUZURE = 0x53, ACTOR_KM2_KUZURE = 0x8b, ACTOR_STAR = 0xb2 };
 #include "sound_data.h"
 #include "Sublevel.h"
 
-/* daObjFallBlock_c::mState values. */
 #define STATE_WAIT 0
 #define STATE_SHAKE 1
 #define STATE_FALL 2
 #define STATE_GONE 3
 
-/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_OFF_SCREEN 0x8
 
 extern "C" {
 int AngleDiff(int a, int b);
 }
 
-extern signed char gCurrentSublevel; /* current level id */
+extern signed char gCurrentSublevel;
 
-/* No source here: both destructor variants come from the ONE
- * inline body in include/daObjFallBlock_c.h, which the class's descendants need
- * visible to inline its vptr store.
- *
- * The two calls below are never executed. Under `#pragma defer_codegen off`
- * the compiler emits ordinary functions at parse time in source order, so the
- * delete-expression pulls the deleting variant out of line first and the
- * explicit destructor call pulls the complete-object variant out second --
- * the cartridge's D0-then-D1 order, which no deferred form reaches without a
- * D2 the image does not contain. A delete-expression for D0 because
- * dBgActor_c declares Kill, a key function reachable from this class. */
-
-/* Not called. Forces the out-of-line copy of the deleting destructor. */
 void daObjFallBlock_c_EmitDeletingDestructor(daObjFallBlock_c *p) {
     delete p;
 }
 
-/* Not called. Forces the out-of-line copy of the inline destructor. */
 void daObjFallBlock_c_EmitDestructor(daObjFallBlock_c *p) {
     p->~daObjFallBlock_c();
 }
@@ -108,9 +62,6 @@ static inline int IsOffScreen(dActor_c *actor) {
     return (actor->mFlags & MFLAG_OFF_SCREEN) != 0;
 }
 
-/* Once (mGroupLinked). Same-id neighbours closer than 0x96000 become
-   mNextInGroup when they sit within a quarter-turn of mAngle.y, and
-   mPrevInGroup otherwise. Vec3_HorzAngle / Vec3_Dist / AngleDiff. */
 void daObjFallBlock_c::LinkGroup() {
     if (mGroupLinked != 0)
         return;
@@ -132,9 +83,6 @@ void daObjFallBlock_c::LinkGroup() {
     mGroupLinked = 1;
 }
 
-/* mState is daStar_c's state index into sPowerStarStates.
-   Slot 4 is StateIdle. Reaching it clears mSuppressed so
-   this FL_KUZURE block renders and runs. A missing star destroys it. */
 void daObjFallBlock_c::PollLinkedStar() {
     dActor_c *a = dActor_c::FindWithID(mLinkedStarID);
     if (a == 0) {
@@ -145,8 +93,6 @@ void daObjFallBlock_c::PollLinkedStar() {
         mSuppressed = 0;
 }
 
-/* STAR whose mStarID equals param1's low nibble. AddStarMarker passes
-   that byte to IsStarCollectedInCurLevel, so it is the star index. */
 void daObjFallBlock_c::FindLinkedStar() {
     dActor_c *star;
     star = dActor_c::FindWithActorID(ACTOR_STAR, 0);
@@ -158,8 +104,6 @@ void daObjFallBlock_c::FindLinkedStar() {
     }
 }
 
-/* Group re-arm. Clears the shake and the fall, and gives case 0 four
-   frames before it will accept another stand. */
 void daObjFallBlock_c::ResetMotion() {
     mState = STATE_WAIT;
     mAngle.x = 0;
@@ -172,17 +116,6 @@ void daObjFallBlock_c::ResetMotion() {
     mStateTimer = OBJ_FALL_BLOCK_RESET_MOTION_STATE_TIMER_FRAMES;
 }
 
-/* daObjFallBlock_c::Kill(), 0xc0 bytes -- vtable slot 31.
- *
- * The block plays its poof where it stands, 0x32000 -- fifty 20.12 units --
- * above itself, then does NOT destroy itself: it teleports back to mRestPos,
- * clears mReady and sets mStateTimer to 0x1e. That is the respawn.
- *
- * dActor_c id 0x8b (FALL_BLOCK_BFS) gets particle 0x49 instead of 0x48.
- *
- * The second Vector3 is memberwise on purpose: Vector3 declares a destructor
- * (types.h), so a whole-object assignment compiles to an ldm/stm pair, four
- * instructions where the ROM has six. */
 void daObjFallBlock_c::Kill() {
     Vector3 pos;
     Vector3 dustPos;
@@ -207,8 +140,6 @@ void daObjFallBlock_c::Kill() {
     mReady = 0;
 }
 
-/* Full XYZ model matrix. Translation is model space, position >> 3,
-   same row UpdateModelPosAndRotY writes for yaw alone. */
 void daObjFallBlock_c::ApplyModelXyz() {
     Matrix4x3_FromRotationXYZExt(&mModel.mat4x3, mAngle.x, mAngle.y, mAngle.z);
     mModel.mat4x3.t.x = mPos.x >> 3;
@@ -216,8 +147,6 @@ void daObjFallBlock_c::ApplyModelXyz() {
     mModel.mat4x3.t.z = mPos.z >> 3;
 }
 
-/* `player` is never read, matching the ROM body, which only ever takes the
-   one (`this`) argument. */
 void daObjFallBlock_c::OnHitByMegaChar(daPly_c &player) {
     if (mRespawnDelay != 0)
         return;
@@ -227,8 +156,6 @@ void daObjFallBlock_c::OnHitByMegaChar(daPly_c &player) {
     mStateTimer = OBJ_FALL_BLOCK_ON_HIT_BY_MEGA_CHAR_STATE_TIMER_FRAMES;
 }
 
-/* Shared CleanupResources for the four leaves. Slot 0 is the model
-   SharedFilePtr, slot 1 the collision file. */
 s32 daObjFallBlock_c::CleanupResourcesFrom(ResourceDescriptor *files) {
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
@@ -246,10 +173,6 @@ s32 daObjFallBlock_c::Render() {
     return 1;
 }
 
-/* daObjFallBlock_c::Behavior - the whole fall-block state machine; see the
-   class header for the field-by-field account. Kill() is this class's own
-   named virtual (key function). UpdatePos is dActor_c's. dBgW calls go
-   through mMeshCollider. */
 s32 daObjFallBlock_c::Behavior() {
     int all;
     daObjFallBlock_c *p;
@@ -320,8 +243,7 @@ s32 daObjFallBlock_c::Behavior() {
             mStateTimer = OBJ_FALL_BLOCK_FALL_FRAMES;
         } else {
             sinv = FX_SinIdx((u16)mBobPhase >> 4);
-            /* (long long) is load-bearing: a plain int mul changes the code
-               size. */
+
             mPos.y = mRestPos.y + FX_MUL(sinv, FX32_CONST(25));
             mBobPhase += OBJ_FALL_BLOCK_BOB_PHASE_STEP;
         }
@@ -389,9 +311,6 @@ s32 daObjFallBlock_c::Behavior() {
     return 1;
 }
 
-/* Shared InitResources body for the four leaves. Slot 0 is dExtSimpleModel_c::LoadFile,
-   slot 1 is dBgW_Kc::LoadFile, slot 2 is CLPS into SetFile. Ground-raycasts
-   mKillY, copies mRestPos, and arms the StoodOnCallback mesh callback. */
 s32 daObjFallBlock_c::InitResourcesFrom(ResourceDescriptor *fp) {
     Vector3 v;
     int on;
@@ -430,15 +349,10 @@ s32 daObjFallBlock_c::InitResourcesFrom(ResourceDescriptor *fp) {
     return 1;
 }
 
-/* Sets mShakeRequested so Behavior case 0 starts the shake. The actor
-   parameter is the veneer's extra forwarded register -- a 1-arg callee
-   drops mov r1,r2. */
 void daObjFallBlock_c::RequestShake(dActor_c *other) {
     mShakeRequested = 1;
 }
 
-/* dBgW+0x1c callback veneer. Drops the collider and forwards the actor into
-   RequestShake. long_calls is the ROM's pooled absolute tail-call. */
 #pragma long_calls on
 void daObjFallBlock_c::StoodOnCallback(dBgW *collider, dActor_c *block, dActor_c *other) {
     static_cast<daObjFallBlock_c *>(block)->RequestShake(other);

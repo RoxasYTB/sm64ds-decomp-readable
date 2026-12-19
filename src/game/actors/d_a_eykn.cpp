@@ -1,59 +1,3 @@
-//cpp
-/* Enemy - Mr. I (EYEKUN / EYEKUN_BOSS). Not daIwante_c.
- * The small eye and the big one that holds a star turn in place and shoot
- * EYEKUN_BEAM. Circling one of them until the yaw count passes kDizzyYaw
- * makes it die. Wait, attack, and die are the three rows of
- * gEyknStates.
- *
- * deslop leftovers:
- * - daPly_c::Hurt stays a scalar extern; daPly_c.h does not declare it.
- * - PlayBank3SoundAt is the bank-3 veneer around Sound::Play. Sound::Play(NCS_SEQARC_SCENE,
- *   id, Vector3 &) is +4 a call: St_Die_Init 0xd4->0xd8, St_Attack_Main
- *   0x314->0x318, St_Die_Main (two calls) 0x3dc->0x3e4. &mCamSpacePos
- *   does not bind to Vector3 &.
- * - dActor_c::MakeVanishLuigiWorkByPtr clears cylinder +0x18 bit 2 unless the closest
- *   player's byte at +0x6fb is set. No recovered name.
- * - UpdateCircling `if (actorID == kBigMrI)` is 0x154->0x148, so it goes
- *   through IsActorID. CheckAttacks' egg test and its player test go
- *   through IsActorID and IsPlayerActor; written plainly they are each
- *   0x17c->0x170, both at once 0x17c->0x164.
- * - St_Wait_Main `mAngle.y += mHorzSpeed` is 0x44->0x48.
- * - St_Attack_Main `(u16)mAngle.x/.y/.z` is 44 words off at 0x314. The
- *   unsigned-short pun is what loads them with ldrh.
- *   Kept: `rot = mAngle;`, plain field copies in either order and
- *   a Vector3_16 copy-init -> ldrsh, 44 words off (copy-init 0x32c).
- * - St_Die_Main's blue-coin position as plain field copies is 13 words
- *   off at 0x3dc.
- * - St_Attack_Main's three aim points written off mTarget are
- *   0x314->0x32c. LookForPlayer's eye point written off the player is
- *   27 words off at 0xcc.
- * - The shadow matrix is twelve s32s. Assigning a Matrix4x3 in
- *   InitResources is 0x298->0x2b4.
- * - gEyknModelFile and gEyknDeathAnimationFile load eyekun.bmd and
- *   eyekun_dead.bca. gEyknCloseTextureSequenceFile and
- *   gEyknOpenTextureSequenceFile load the close/open BTP animations.
- *   gEyknDeathAnimationFilePtr and gEyknTextureSequenceFiles hold the
- *   readonly resource pointers. gAbukuModelFile is ov002's shared
- *   sleep-bubble model.
- * - gCurrentSublevel is the current sublevel. 0x2e maps through
- *   SUBLEVEL_LEVEL_TABLE to course 19, which is not BBH's entrance
- *   (that is sublevel 0xc). On 0x2e the kill is entered in the death
- *   table; otherwise the eye is only marked for destruction.
- * - Both registry profiles, native state descriptors and readonly resource
- *   pointer tables are compiler-owned alongside the existing initializer.
- *
- * daEykn_c_classInit_EYEKUN_BOSS (daEykn_c_classInit_EYEKUN_BOSS) and daEykn_c_classInit_EYEKUN
- * (daEykn_c_classInit_EYEKUN) are reconstructed names (RTTI daEykn_c, the two registry
- * profiles); retail does not store them. Historical aliases: BigMrI_Spawn
- * and MrI_Spawn. Each hand-called fBase_c::operator new(536) + the inherited
- * dActor_c ctor + this class's vtable store + the four member subobjects in
- * field order (dExtAnmModel_c, dExtAnmTexPat_c, dExtShadowModel_c, dCcAcPos_c).
- * daEykn_c has no user-declared constructor, so both factories are now
- * `new daEykn_c()`. This TU keeps `#pragma defer_codegen off`, so emission
- * follows source order (ROM-ascending); the two factories append after
- * InitResources, in ROM order.
- */
-
 #pragma defer_codegen off
 
 #include "daEykn_c.h"
@@ -74,7 +18,6 @@
 #include "nitro/fx/fx_trig.h"
 #include "math/CalcLib.h"
 
-/* daEykn_c::mSubState outside the death state: the two blinks before a shot. */
 #define BLINK_STEP_IDLE 0
 #define BLINK_STEP_CLOSE_1 1
 #define BLINK_STEP_OPEN_1 2
@@ -84,49 +27,41 @@
 #define BLINK_STEP_WAIT_OPEN_2 6
 #define BLINK_STEP_DONE 7
 
-/* daEykn_c::mSubState in the death state. */
 #define DIE_STEP_WOBBLE 0
 #define DIE_STEP_PLAY_ANIM 1
 #define DIE_STEP_SHRINK 2
 #define DIE_STEP_DESPAWN 3
 
-/* gEyknStates indices: the state SetState installs. */
 #define STATE_WAIT 0
 #define STATE_ATTACK 1
 #define STATE_DIE 2
 
-/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_CLIP_BEHAVIOR 0x1
 
-#define EYKN_SHADOW_SCALE 0xb4 /* shadow radius per 1.0 of scale */
+#define EYKN_SHADOW_SCALE 0xb4
 #define EYKN_SHADOW_ALPHA 0xf
 #define EYKN_DEATH_SPIN_ACCEL 300
-#define EYKN_DEATH_SPIN_TURN 131070 /* the spin counter wraps at this value, a sound plays on each wrap */
+#define EYKN_DEATH_SPIN_TURN 131070
 #define EYKN_DEATH_PTCL_SCALE 0x7fff
 #define EYKN_WOBBLE_DECAY 0x1b
 #define EYKN_SHRINK_TARGET 0xa4
 #define EYKN_SHRINK_STEP 0xa4
-#define EYKN_BODY_RADIUS_SCALE 0x55 /* collision radius per 1.0 of scale */
-#define EYKN_PARAM_MASK 0xf /* param1's low nibble: the star id */
-#define EYKN_STAR_SPAWN_KIND 4 /* howToSpawnStar */
-#define EYKN_STAR_MARKER 2 /* markerType */
+#define EYKN_BODY_RADIUS_SCALE 0x55
+#define EYKN_PARAM_MASK 0xf
+#define EYKN_STAR_SPAWN_KIND 4
+#define EYKN_STAR_MARKER 2
 #define EYKN_DEATH_SPIN_SPEED 0x2500
 #define EYKN_WOBBLE_AMP 0x500
 #define EYKN_SHOT_DELAY 83
 #define EYKN_UNUSED_TIMER_START 0xf0
 #define EYKN_LEVEL_OUT_STEP 0x320
 #define EYKN_TURN_SPEED 0xc8
-#define EYKN_NUM_TEXTURE_SEQUENCES 2 /* close and open */
+#define EYKN_NUM_TEXTURE_SEQUENCES 2
 
-
-ModelFile gEyknModelFile(0x02f7);                 // EYEKUN_BMD
-TexSeqFile gEyknCloseTextureSequenceFile(0x02f8); // EYEKUN_CLOSE_BTP
-TexSeqFile gEyknOpenTextureSequenceFile(0x02fb);  // EYEKUN_OPEN_BTP
-AnimFile gEyknDeathAnimationFile(0x02f9);         // EYEKUN_DEAD_BCA
-
-/* Native member pointers produce the six constant descriptors and initialize
- * the wait/attack/die rows in BSS. Names describe their consumers; the ROM
- * preserves neither these variable names nor the original source spelling. */
+ModelFile gEyknModelFile(0x02f7);
+TexSeqFile gEyknCloseTextureSequenceFile(0x02f8);
+TexSeqFile gEyknOpenTextureSequenceFile(0x02fb);
+AnimFile gEyknDeathAnimationFile(0x02f9);
 
 daEykn_c::State gEyknStates[3] = {
     {&daEykn_c::St_Wait_Init, &daEykn_c::St_Wait_Main},
@@ -137,15 +72,13 @@ daEykn_c::State gEyknStates[3] = {
 extern "C" {
 int AngleDiff(int a, int b);
 
-/* Sine and cosine pairs indexed by (angle >> 4) * 2. */
-extern s8 gCurrentSublevel; /* current sublevel id */
-extern ModelFile gAbukuModelFile; /* sleep-bubble model, out of ov002 */
+extern s8 gCurrentSublevel;
+extern ModelFile gAbukuModelFile;
 extern SharedFilePtr *const gEyknTextureSequenceFiles[2] = {&gEyknCloseTextureSequenceFile,
                                                             &gEyknOpenTextureSequenceFile};
 extern SharedFilePtr *const gEyknDeathAnimationFilePtr = &gEyknDeathAnimationFile;
 }
 
-/* Debug-table actor ids, and the thresholds this file compares against. */
 enum {
     kYoshiEgg = 9,
     kPlayer = 0xbf,
@@ -172,9 +105,6 @@ static inline int IsActorID(dActor_c *actor, int id) {
     return actor->actorID == id;
 }
 
-/* Accumulates the yaw the eye turns while following a player around it in one
- * direction. Turning the other way, or too slowly, for 0x2e frames starts the
- * count again. Returns 1 once the count passes 0x17fff: the eye is dizzy. */
 int daEykn_c::UpdateCircling()
 {
     int delta;
@@ -218,10 +148,6 @@ int daEykn_c::UpdateCircling()
     return 0;
 }
 
-/* Steps the eye's texture animation through two identical blinks: steps 1-3
- * and steps 4-6 each play the gEyknCloseTextureSequenceFile sequence, then the
- * gEyknOpenTextureSequenceFile sequence. Step 7 resets to 0 and returns 1, one call
- * after the second blink finishes. */
 int daEykn_c::UpdateEyeAnim()
 {
     switch (mSubState) {
@@ -234,7 +160,6 @@ int daEykn_c::UpdateEyeAnim()
         mTextureSequence.speed = FX32_ONE;
         mTextureSequence.currFrame = 0;
         mSubState++;
-        /* fall through */
     case BLINK_STEP_OPEN_1:
     case BLINK_STEP_OPEN_2:
         if (mTextureSequence.Finished() != 0) {
@@ -270,7 +195,6 @@ void daEykn_c::ResetEyeAnim()
     mSubState = BLINK_STEP_IDLE;
 }
 
-/* Starts the blink that ends in a shot. Returns 0 if one is already running. */
 int daEykn_c::StartEyeAnim()
 {
     if (mSubState == BLINK_STEP_IDLE) {
@@ -281,8 +205,6 @@ int daEykn_c::StartEyeAnim()
     return 0;
 }
 
-/* Watches for the closest visible player within range, inside the eye's
- * field of view and with a clear line of sight, and starts the attack. */
 void daEykn_c::LookForPlayer()
 {
     daPly_c *p = ClosestNonVanishPlayer();
@@ -310,9 +232,6 @@ static inline int IsPlayerActor(dActor_c *actor) {
     return actor->actorID == kPlayer;
 }
 
-/* An egg (actor 9) or an explosion kills the eye. A player (actor 0xbf)
- * touching it is hurt, unless hit flag 0x40000 is set, which kills the eye
- * with particle systems kDeathPtcl0 and kDeathPtcl1 attached. */
 void daEykn_c::CheckAttacks()
 {
     dActor_c *egg = FindEgg(mdCcAcPos_c);
@@ -343,7 +262,7 @@ void daEykn_c::CheckAttacks()
     hv.x = mPos.x;
     hv.y = mPos.y;
     hv.z = mPos.z;
-    f->Hurt(hv, 2, FX32_CONST(12), 1, 0, 1); /* second argument: hurt strength, above 1 plays the damage voice */
+    f->Hurt(hv, 2, FX32_CONST(12), 1, 0, 1);
 }
 
 void daEykn_c::UpdateModelTransform()
@@ -358,9 +277,6 @@ void daEykn_c::UpdateModelTransform()
     DropShadowRadHeight(mShadowModel, mShadowMat, mScale * EYKN_SHADOW_SCALE, mShadowHeight, EYKN_SHADOW_ALPHA);
 }
 
-/* State 2 exec: spin with a wobble, play the death animation, shrink to scale
- * 0xa4, then despawn, spawning actor 0x122 (small one) or releasing the star
- * (big one). */
 int daEykn_c::St_Die_Main()
 {
     u32 id0;
@@ -427,7 +343,6 @@ int daEykn_c::St_Die_Main()
     }
     case DIE_STEP_DESPAWN: {
         if (IsActorID(this, kSmallMrI)) {
-            /* Plain field copies are 13 words off. */
             int yadj, zcopy, y, z, x;
             Vector3 pos;
             y = mPos.y;
@@ -439,7 +354,7 @@ int daEykn_c::St_Die_Main()
             pos.x = x;
             pos.z = zcopy;
             pos.y = yadj;
-            Spawn(kBlueCoin, 2, pos, 0, mAreaId, -1); /* spawnParam */
+            Spawn(kBlueCoin, 2, pos, 0, mAreaId, -1);
             PoofDust();
         } else {
             if (IsActorID(this, kBigMrI)) {
@@ -462,7 +377,6 @@ int daEykn_c::St_Die_Main()
     return 1;
 }
 
-/* State 2 init: spin on in the direction of the last turn. */
 int daEykn_c::St_Die_Init()
 {
     short diff = mAngle.y - mTurnRefAngleY;
@@ -485,11 +399,6 @@ int daEykn_c::St_Die_Init()
     return 1;
 }
 
-/* State 1 exec: turn toward the target, blink and fire a bullet (actor 0x108)
- * each time the blink reaches step 7, and fall back to waiting when the target
- * leaves range, vanishes or goes behind terrain. The three aim points
- * are built through locals; written off mTarget the function grows
- * 0x314->0x32c. */
 int daEykn_c::St_Attack_Main()
 {
     Vector3_16 rot;
@@ -516,9 +425,9 @@ int daEykn_c::St_Attack_Main()
 
     Vec3_HorzAngle(&mPos, &target1);
     ang = Vec3_VertAngle(&mPos, &target1);
-    UpdateAngle(mAngle.x, ang, 2, DEG(4.395)); /* third argument of UpdateAngle */
+    UpdateAngle(mAngle.x, ang, 2, DEG(4.395));
     ang = Vec3_HorzAngle(&mPos, &target1);
-    UpdateAngle(mAngle.y, ang, 2, DEG(12.634)); /* third argument of UpdateAngle */
+    UpdateAngle(mAngle.y, ang, 2, DEG(12.634));
 
     if ((s16)(mAngle.y - mTurnRefAngleY) == 0) {
         if (DecIfAbove0_Byte(&mShotTimer) == 0 && StartEyeAnim() != 0)
@@ -553,11 +462,10 @@ int daEykn_c::St_Attack_Main()
             pos.x = px;
             pos.y = mPos.y;
             pz = mPos.z;
-            round = 0x800; /* local `round`, the ring size argument below */
+            round = 0x800;
             pos.z = pz;
 
             {
-                /* ldrh. A (u16) cast is 44 words off. */
                 unsigned short rx = *(unsigned short *)&mAngle.x;
                 unsigned short ry = *(unsigned short *)&mAngle.y;
                 rot.y = ry;
@@ -629,7 +537,6 @@ int daEykn_c::St_Attack_Init()
     return 1;
 }
 
-/* State 0 exec: level out, keep turning, and look for a player. */
 int daEykn_c::St_Wait_Main()
 {
     ApproachLinear(mAngle.x, 0, EYKN_LEVEL_OUT_STEP);
@@ -639,7 +546,6 @@ int daEykn_c::St_Wait_Main()
     return 1;
 }
 
-/* State 0 init: drift on in the direction of the last turn. */
 int daEykn_c::St_Wait_Init()
 {
     short v = mAngle.y - mTurnRefAngleY;
@@ -679,8 +585,6 @@ s32 daEykn_c::CleanupResources()
     return 1;
 }
 
-/* daEykn_c::OnPendingDestroy -- vtable slot 12. The ROM body is empty: the
- * override exists only to occupy the slot. */
 void daEykn_c::OnPendingDestroy()
 {
 }
@@ -688,7 +592,6 @@ void daEykn_c::OnPendingDestroy()
 int daEykn_c::Render()
 {
     mTextureSequence.Update(mAnmModel.data);
-    /* Not &mScale: daEykn_c's own s32 mScale hides dActor_c's vector. */
     mAnmModel.Render(&this->dActor_c::mScale);
     return 1;
 }

@@ -2,8 +2,6 @@
 
 extern void Tween_StepBlend(void *tween);
 
-/* One frame of a scalar tween (modes as in Ov007Tween.h). Returns 1 once it
- * has arrived (state 3). */
 int Tween_Update(Ov007Tween *tween) {
     s16 fraction;
     int value;
@@ -35,7 +33,7 @@ int Tween_Update(Ov007Tween *tween) {
             int offset;
             int distance;
             int direction;
-            int arrived; /* kept as a flag: setting the state inside the branch changes the code */
+            int arrived;
 
             current = *tween->out;
             target = tween->to;

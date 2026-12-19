@@ -5,72 +5,48 @@
 #include "math/Matrix.h"
 #include "Ov007Tween.h"
 
-/* The DS screen in pixels; the menu cameras project onto it about its centre,
- * with half the screen height as the focal length. */
 #define SCREEN_WIDTH 256
 #define SCREEN_HEIGHT 192
 #define SCREEN_CENTER_X (SCREEN_WIDTH / 2)
 #define SCREEN_CENTER_Y (SCREEN_HEIGHT / 2)
 
-/* Reconstructed layout and name, not recovered class identity. The 0xd8-byte
- * camera Camera_Create allocates (one per screen, Ov007Work::cameras)
- * and Camera_Reset resets:
- *
- * - Camera_PlaceEyeOnOrbit places the eye `distance` from the target at
- *   elevation/azimuth.
- * - Camera_Load passes eye/up/target to G3i_LookAt_ (into
- *   viewMatrix), and fovy/aspect/nearZ/farZ/scaleW to G3i_PerspectiveW_
- *   (into projMatrix).
- * - Camera_StepTweens steps the three tweens while their `tweening` bits
- *   are set.
- *
- * eye and target are VecFx32 because each is a vector tween's `out`
- * (Ov007Tween.h); up goes to G3i_LookAt_ beside them.
- *
- * word00, half34, wordCC and wordD0 are written only by
- * Camera_Reset; no reader names them. */
-/* Ov007Camera::tweening bits. */
 #define CAMERA_TWEENING_EYE      1
 #define CAMERA_TWEENING_TARGET   2
 #define CAMERA_TWEENING_DISTANCE 4
 
 typedef struct Ov007Camera {
-    int word00;               /* 0x00: cleared on reset; no reader found */
-    unsigned int tweening;    /* 0x04: bit 0 eye, bit 1 target, bit 2 distance */
-    VecFx32 eye;              /* 0x08 */
-    VecFx32 target;           /* 0x14 */
-    VecFx32 up;               /* 0x20 */
-    int distance;             /* 0x2c */
-    unsigned short elevation; /* 0x30 */
-    unsigned short azimuth;   /* 0x32 */
-    unsigned short half34;    /* 0x34: cleared beside the two angles; no reader found */
+    int word00;
+    unsigned int tweening;
+    VecFx32 eye;
+    VecFx32 target;
+    VecFx32 up;
+    int distance;
+    unsigned short elevation;
+    unsigned short azimuth;
+    unsigned short half34;
     char pad_36[2];
-    Ov007VecTween *eyeTween;    /* 0x38: VecTween_Create, bound to eye */
-    Ov007VecTween *targetTween; /* 0x3c: VecTween_Create, bound to target */
-    Ov007Tween *distanceTween;  /* 0x40: Tween_Create, bound to distance */
-    Matrix4x3 viewMatrix;       /* 0x44 */
-    int projMatrix[16];         /* 0x74: a 4x4 */
-    int scaleW;                 /* 0xb4: PerspectiveW_'s scale */
-    /* 0xb8..0xbb: the screen rectangle in pixels; Camera_Reset sets
-     * the whole 256x192 screen, UpdateClampBounds unprojects its corners,
-     * and the viewport register takes minX | minY << 8 | maxX << 16 | maxY << 24 */
+    Ov007VecTween *eyeTween;
+    Ov007VecTween *targetTween;
+    Ov007Tween *distanceTween;
+    Matrix4x3 viewMatrix;
+    int projMatrix[16];
+    int scaleW;
+
     unsigned char viewportMinX;
     unsigned char viewportMaxX;
     unsigned char viewportMinY;
     unsigned char viewportMaxY;
-    long long aspect; /* 0xbc: PerspectiveW_ takes it >> 0x14 */
-    int nearZ;        /* 0xc4 */
-    int farZ;         /* 0xc8 */
-    int wordCC;       /* 0xcc: 0x1000 on reset; no reader found */
-    int wordD0;       /* 0xd0: 0xc00 on reset; no reader found */
-    /* 0xd4: a u16 angle; the sine table is indexed with it >> 4 */
+    long long aspect;
+    int nearZ;
+    int farZ;
+    int wordCC;
+    int wordD0;
     unsigned short fovy;
 #ifdef __cplusplus
     void PlaceScreenFadeModel();
 #endif
 } Ov007Camera;
 
-/* aspect at 0xbc relies on long long taking 4-byte alignment here. */
 typedef char Ov007Camera_aspect_must_be_at_0xbc[(int)&((Ov007Camera *)0)->aspect == 0xbc ? 1 : -1];
 typedef char Ov007Camera_fovy_must_be_at_0xd4[(int)&((Ov007Camera *)0)->fovy == 0xd4 ? 1 : -1];
 typedef char Ov007Camera_size_must_be_0xd8[sizeof(Ov007Camera) == 0xd8 ? 1 : -1];

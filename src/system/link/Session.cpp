@@ -1,4 +1,3 @@
-//cpp
 #include "types.h"
 #include "Sound.h"
 #include "LinkSettings.h"
@@ -14,16 +13,12 @@
 #include "nitro/gx/g2.h"
 #include "sound_data.h"
 
-#define SESSION_MAX_PLAYERS      4   /* consoles in a session */
-#define SESSION_ICON_X           8   /* x of the link icon, px */
-#define SESSION_ICON_Y           184 /* y of the link icon, px (8 above the bottom edge of the 192-row screen) */
-#define SESSION_ERROR_PLTT_SIZE  0x40 /* bytes of sConnectionErrorPalette: 32 colors */
+#define SESSION_MAX_PLAYERS      4
+#define SESSION_ICON_X           8
+#define SESSION_ICON_Y           184
+#define SESSION_ERROR_PLTT_SIZE  0x40
 
 extern "C" {
-
-/* The link session's state block: present slots, re-ranked slots, player count,
-   disconnect bits, a second state word and the session state machine the
-   per-frame dispatcher Session_Update calls through gSessionStateHandlers. */
 u8 gSessionPlayerCount;
 u8 gSessionAbortRequested;
 u8 gSessionDisconnectBits;
@@ -68,14 +63,6 @@ extern s32 Link_GetSignalLevel(void);
 extern void Session_EndOnError(void);
 extern void Session_DrawStub(void);
 
-/* The per-frame session check RunMainLoop runs. In states 1..4 a link
-   error (gLinkStatusFlags bits 0x9d, GetLinkStatus) ends the session
-   (Session_EndOnError). It sets disconnect bit 0x10 for error 4, 0x20 for
-   error 0x80, else all four player bits, plus 0x20 before state 4. In
-   states 3 and 4, losing the parent (slot 0) or the gSessionAbortRequested flag
-   d_s_entry_methods.cpp raises ends it too: player bit 0, 0x20 before
-   state 4, 0x40 for the flag. Then the current state's handler from
-   gSessionStateHandlers runs. Always 1. */
 int Session_Update(void) {
     void (*fn)(void);
     if (gSessionState != SESSION_NONE && gSessionState < SESSION_SYNC_HOST_MASK && GetLinkStatus(LINK_STATUS_ERRORS)) {
@@ -105,9 +92,6 @@ int Session_Update(void) {
     return 1;
 }
 
-/* Session state 1's per-frame handler (gSessionStateHandlers[1]): seat the
-   players the parent posts (Link_GetPostedPlayerCount) in order, as Session_SeatLocalPlayers
-   does for a local game. */
 void Session_SeatPostedPlayers(void) {
     int n = Link_GetPostedPlayerCount();
     int i;
@@ -123,12 +107,6 @@ void Session_SeatPostedPlayers(void) {
     gSessionPlayerCount = n;
 }
 
-/* Session state 3's per-frame handler (gSessionStateHandlers[3]): mark the first
-   gLinkedPlayerCount slots present if the link reports them (Link_IsPlayerPresent).
-   An absent one clears slot 1, not its own slot, as the ROM does. Then
-   rank the present slots, and once their count matches the player count
-   the parent posts (Link_GetPostedPlayerCount) move to state 4 and post their mask
-   (SetSessionPlayerMask). */
 void Session_GatherPresentPlayers(void) {
     int count;
     int i;
@@ -165,10 +143,6 @@ void Session_GatherPresentPlayers(void) {
     SetSessionPlayerMask(mask);
 }
 
-/* Session state 4's per-frame handler (gSessionStateHandlers[4]): a peer slot
-   (1..3) that is seated but no longer present on the link (Link_IsPlayerPresent)
-   gets its disconnect bit in gSessionDisconnectBits and ends the session
-   (Session_EndOnError). */
 void Session_CheckPeersPresent(void) {
     int i;
     unsigned char *p = gSessionSlotPresent + 1;
@@ -181,13 +155,6 @@ void Session_CheckPeersPresent(void) {
     }
 }
 
-/* Session state 5's per-frame handler (gSessionStateHandlers[5]). On the host
-   (Link_IsHost), post a slot mask of the players present on the link
-   (Link_IsPlayerPresent) through SetSessionPlayerMask. A present slot whose bit the
-   posted mask (IsPlayerInSession) no longer has is dropped and gets its
-   disconnect bit in gSessionDisconnectBits. If slot 0 is still present but this
-   console's own slot (GetLocalPlayerId) is not, flag all four and end the
-   session (Session_EndOnError). */
 void Session_SyncHostPlayerMask(void) {
     if (Link_IsHost() != 0) {
         u8 flags = 0;
@@ -215,12 +182,6 @@ void Session_SyncHostPlayerMask(void) {
     Session_EndOnError();
 }
 
-/* Start a session in link mode arg (Link_SetMode; d_s_entry_methods.cpp
-   passes 0, 1 and 3, d_s_mb.cpp 2) and clear the link error bits
-   (ClearLinkErrors). No slot is present yet and no disconnect bit is set.
-   The session state gSessionState starts at 1 for mode 3 and at 3
-   otherwise; gSessionStateHandlers holds the per-frame handler for each state,
-   Session_Update calls it. The skip flag gSoftResetDisabled is raised. */
 void Session_Start(int arg) {
     int i;
     Link_SetMode(arg);
@@ -240,34 +201,21 @@ void Session_Start(int arg) {
     gSoftResetDisabled = 1;
 }
 
-/* Leave the session: local link mode (Link_SetMode(LINK_MODE_LOCAL)) and session state
-   0. dScEntry_c and dScStage_c call it once a disconnect is handled. */
 void Session_Leave(void) {
     Link_SetMode(LINK_MODE_LOCAL);
     gSessionState = SESSION_NONE;
 }
 
-/* Link_ReleaseDownloadPlayWait_Veneer -- tail-call veneer to Link_ReleaseDownloadPlayWait:
- * ldr ip, [pc]; bx ip; then the target's address.
- */
 void Link_ReleaseDownloadPlayWait_Veneer(void) {
     Link_ReleaseDownloadPlayWait();
 }
 
-/* Ask the mode-3 link step to wind down (Link_RequestDownloadPlayStop sets
-   gDownloadPlayStopRequest, which Link_StepDownloadPlayParent reads), then
-   clear the session state gSessionState and the skip flag gSoftResetDisabled. */
 void Session_Stop(void) {
     Link_RequestDownloadPlayStop();
     gSessionState = SESSION_NONE;
     gSoftResetDisabled = 0;
 }
 
-/* Re-rank the present slots once a session is running: each present slot
-   (gSessionSlotPresent) gets the next rank in gSessionSlotRank, an absent one -1.
-   The count goes to gSessionPlayerCount, the disconnect bits gSessionDisconnectBits are
-   cleared, and the session state gSessionState moves to 4. dScEntry_c
-   calls it when the players are settled. */
 void Session_RankPresentPlayers(void) {
     signed char acc;
     int i;
@@ -296,8 +244,6 @@ void Session_RankPresentPlayers(void) {
     gSessionState = SESSION_WATCH_PEERS;
 }
 
-/* The slot whose rank (gSessionSlotRank) is val, or -1. dScEntry_c uses it to
-   map a player to its seat for the palette and score tables. */
 int Session_GetSlotOfRank(int val) {
     signed char i = 0;
     signed char *p = gSessionSlotRank;
@@ -310,9 +256,6 @@ int Session_GetSlotOfRank(int val) {
     return -1;
 }
 
-/* Seat n players for a local game (SetNumPlayers): slots 0..n-1 are
-   present (gSessionSlotPresent) and ranked in order (gSessionSlotRank), the rest
-   absent with rank -1, and gSessionPlayerCount holds the count. */
 void Session_SeatLocalPlayers(int n) {
     int i;
     gSessionPlayerCount = n;
@@ -326,24 +269,15 @@ void Session_SeatLocalPlayers(int n) {
     }
 }
 
-/* Arm the link handshake: clear the passed latch gLinkHandshakePassed
-   (Link_ClearHandshakeLatch), then raise flag 0x1000 in this console's input record
-   (Link_RaiseHandshakeFlag), which every console sees in its copy of the four
-   records. Session_IsHandshakeDone polls it. */
 void Session_ArmHandshake(void) {
     Link_ClearHandshakeLatch();
     Link_RaiseHandshakeFlag();
 }
 
-/* Poll the link handshake Session_ArmHandshake armed (Link_PollHandshake): 1 once
-   Link_StepWireless has seen flag 0x1000 in every present player's record. */
 int Session_IsHandshakeDone(void) {
     return Link_PollHandshake();
 }
 
-/* If gSessionState is non-null, looks up an OamAttr* in a table indexed by
-   Link_GetSignalLevel(), then calls OAM::Render(false, oam, 8, 0xb8, ...).
-   Always calls empty stub Session_DrawStub at end. */
 void Session_DrawLinkIcon(void) {
     if (gSessionState != SESSION_NONE) {
         struct OamAttr *oam = gLinkIconOamTable[Link_GetSignalLevel()];
@@ -352,24 +286,12 @@ void Session_DrawLinkIcon(void) {
     Session_DrawStub();
 }
 
-/* Empty. Session_DrawLinkIcon calls it after drawing the link icon, and
-   RunLinkErrorLoop calls it too. */
 void Session_DrawStub(void) {}
 }
 
 extern s32 GetLanguageIndexVS(void);
 void ShowConnectionErrorScreen(void);
 
-/* End the VS session on an error: session state gSessionState becomes SESSION_CONNECTION_ERROR (6),
-   which dScEntry_c::HandlePlayerDisconnect reads as a connection error. If
-   a session was running (gSessionActive, which d_s_entry_methods.cpp sets),
-   drop to local link mode (Link_SetMode(LINK_MODE_LOCAL)), put the BG1 picture up on
-   both screens (ShowConnectionErrorScreen), and with the link started (gLinkStarted)
-   and gSoundInitialized set, play sound 0x123 and stop the loaded music.
-   Link_RunFrame then runs one more link step with the watchdog held, and
-   RunLinkErrorLoop follows. The state handlers Session_SyncHostPlayerMask
-   and Session_CheckPeersPresent and the error checks in Session_Update call it after
-   setting their disconnect bits in gSessionDisconnectBits. */
 extern "C" void Session_EndOnError(void) {
     gSessionState = SESSION_CONNECTION_ERROR;
     if (gSessionActive == 0)
@@ -387,10 +309,6 @@ extern "C" void Session_EndOnError(void) {
     RunLinkErrorLoop();
 }
 
-/* Put up the same language-indexed BG1 picture on both screens: hide every
-   plane, map the VRAM banks, set engine A to graphics mode 1, load the
-   characters, palette and one of two screen maps (gSessionDisconnectBits bits 4-5
-   choose) on both engines, then show BG1 alone. */
 void ShowConnectionErrorScreen(void) {
     void *p;
 

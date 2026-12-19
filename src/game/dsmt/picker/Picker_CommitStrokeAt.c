@@ -6,10 +6,6 @@ extern void StrokePath_Straighten(Ov007StrokePath *path, int minTurn);
 extern void StrokePath_UpdateSegments(Ov007StrokePath *path);
 extern void StrokePath_UpdateExtrema(Ov007StrokePath *path);
 
-/* Commits the stroke being drawn as group idx: frees what the slot held,
- * copies the path into it, and unless mergeAngle is negative straightens it
- * and recomputes its extrema before building the group's points
- * (Picker_BuildGroup). */
 void Picker_CommitStrokeAt(Ov007Picker *self, int idx) {
     Ov007StrokePath *src;
     Ov007StrokePath *strokePath;

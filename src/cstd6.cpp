@@ -1,35 +1,18 @@
-//cpp
-/* cstd6 -- the MSL C string band plus rand and raise, arm9,
- * 7 functions: rand (MSL rand.c), raise (MSL
- * signal.c), then MSL_Common string.c's strchr, strcmp, strncpy, strcpy and
- * strlen -- that file's order reversed, its unreferenced strcat, strncat and
- * strncmp dead-stripped, as pret pokediamond's arm9/asm/MSL_Common_string.s
- * lists the same run. Below the run, parse_format stays a one-function source:
- * mwccarm keeps its local print_format struct in registers under -lang c++
- * while the ROM spills it to the stack. Above, copysign begins exactly where
- * the run ends.
- */
-// leftovers: rand's seed random_next is MSL's static, declared extern here.
-// strcpy's alignment preamble and word-at-a-time copy stay as built
-// (even the no-op u64 mask colours two words). strcmp keeps MSL's two
-// scalar_reload gotos. Callers of raise sit in the same 0x0206 band,
-// so nothing here belongs to a neighbour's file.
 #include "types.h"
 #include "msl/string.h"
 #include "msl/stdlib.h"
 #include "nitro/os/mutex.h"
 #include "msl/critical_regions.h"
 
-#define STR_WORD_BYTES        4          /* bytes per word copied or compared at a time */
-#define RAISE_MAX_SIGNAL      7          /* raise accepts signal numbers 1 to this */
-#define RAND_MULTIPLIER       0x41c64e6d /* the linear congruential generator behind rand */
+#define STR_WORD_BYTES        4
+#define RAISE_MAX_SIGNAL      7
+#define RAND_MULTIPLIER       0x41c64e6d
 #define RAND_INCREMENT        0x3039
-#define RAND_RESULT_MASK      0x7fff     /* rand returns 15 bits */
+#define RAND_RESULT_MASK      0x7fff
 
-
-#define STR_ALIGN_MASK    3          /* the byte offset within a word */
-#define STR_ZERO_BYTE_ADD 0xfefefeff /* -0x01010101: with STR_HIGH_BITS, tests a word for a zero byte (word - 1 in every byte) */
-#define STR_HIGH_BITS     0x80808080 /* the top bit of each byte */
+#define STR_ALIGN_MASK    3
+#define STR_ZERO_BYTE_ADD 0xfefefeff
+#define STR_HIGH_BITS     0x80808080
 
 extern "C" {
 unsigned int random_next = 1;
@@ -39,7 +22,6 @@ extern sig_func signal_funcs[];
 }
 
 extern "C" {
-
 unsigned int strlen(const char *s)
 {
   int n = -1;
@@ -59,7 +41,7 @@ char *strcpy(char *dst, const char *src) {
     u8 *d2 = (u8 *)dst;
     u32 a;
     if (((u32)dst & STR_ALIGN_MASK) == ((u32)src & STR_ALIGN_MASK)) {
-        a = ((u32)src & STR_ALIGN_MASK) & 0xFFFFFFFFFFFFFFFFull; // the 64-bit mask is compiled as written: it makes the and a long long operation
+        a = ((u32)src & STR_ALIGN_MASK) & 0xFFFFFFFFFFFFFFFFull;
         if (a != 0) {
             *d = *s;
             if (*d == 0) return dst;
@@ -97,7 +79,6 @@ char *strcpy(char *dst, const char *src) {
 }
 
 extern "C" {
-
 char *strncpy(char *dst, const char *src, unsigned int n)
 {
   char *d = dst;
@@ -200,12 +181,6 @@ char *strchr(const char *s, int ch_in) {
 }
 }
 
-/* MSL raise (signal.c), statement for statement with Spirit Tracks' copy:
-   signals 1..7 (__signal_max), the handler table signal_funcs read and
-   reset to SIG_DFL (0) unless it is SIG_IGN (1) inside the inlined
-   signal_funcs_access critical region; SIG_IGN, or SIG_DFL for SIGABRT
-   (1), returns 0, any other SIG_DFL calls exit(0). abort raises 1 and the
-   floating-point dispatcher in cstd4 raises 2, SIGFPE. */
 extern "C" {
 int raise(int sig) {
     sig_func signal_func;

@@ -1,7 +1,5 @@
 #include "Ov007StrokePath.h"
 
-/* Clears a new stroke path (StrokePath_Create calls it on the 0x30-byte
- * allocation); segmentAngles and progressThresholds are left alone. */
 void StrokePath_Init(Ov007StrokePath *path) {
     path->representation = 0;
     path->flags = 0;

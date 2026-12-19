@@ -1,44 +1,14 @@
-//cpp
-/* arm9/NestedHeapIterator -- NitroSystem's foundation list and heap-common
- * code (NNS_FND_list.c, NNS_FND_heapcommon.c).
- *
- * The bodies are pret/pokediamond's arm9/lib/libnns sources as written,
- * and every one reproduces the ROM. mwccarm emits a file's functions in
- * reverse order, and the ROM runs GetPrev..InitList, then FinalizeHeap..
- * FindContainHeap: list.c's order reversed, followed by heapcommon.c's.
- *
- *   NNS_FndInitList and the Append/Prepend/Insert/Remove/GetNext/GetPrev
- *   ListObject calls -- an intrusive doubly-linked list whose objects carry
- *   their NNSFndLink `offset' bytes in.
- *   NNSi_FndInitHeapHead -- stamps a heap header (signature, range, option
- *   bits), sets up its child list, sets up the root list once, and links
- *   the heap into whichever list contains it. The expanding and frame heaps
- *   both call it.
- *   NNSi_FndFinalizeHeap -- unlinks a heap from that list.
- *
- * The two files are folded into one translation unit here. heapcommon.c's
- * root list is this TU's .bss: sRootListInitialized (4) then sRootList (12),
- * which is the size order mwccarm emits. pret's
- * FindContainHeap, FindListContainHeap and SetFirstObject are static; here
- * they have external linkage, as the FS_Archive TU's static helpers do,
- * because dsd cannot record a local symbol in symbols.txt.
- */
 #include "nnsys/fnd.h"
 
-#define NNS_HEAP_OPTION_MASK 0xffu /* the low byte of attribute holds the option flags */
-#define NNS_HEAP_LINK_OFFSET 4     /* offset of the NNSFndLink in a heap, for the child lists */
+#define NNS_HEAP_OPTION_MASK 0xffu
+#define NNS_HEAP_LINK_OFFSET 4
 
 extern "C" {
-
-/* ---- NNS_FND_heapcommon.c ---- */
-
 int sRootListInitialized;
 NNSFndList sRootList;
 
 #define OBJ_TO_LINK(list, obj) ((NNSFndLink *)((char *)(obj) + (list)->offset))
 
-/* The innermost heap in `list' (searched depth-first through each heap's
- * childList) whose [heapStart, heapEnd) contains memBlock. */
 NNSiFndHeapHead *FindContainHeap(NNSFndList *list, const void *memBlock) {
     NNSiFndHeapHead *heap = 0;
 
@@ -53,8 +23,6 @@ NNSiFndHeapHead *FindContainHeap(NNSFndList *list, const void *memBlock) {
     return 0;
 }
 
-/* The list a heap at memBlock belongs in: the child list of the heap that
- * contains it, or the root list. */
 NNSFndList *FindListContainHeap(const void *memBlock) {
     NNSFndList *ret = &sRootList;
     NNSiFndHeapHead *heap = FindContainHeap(&sRootList, memBlock);
@@ -82,8 +50,6 @@ void NNSi_FndInitHeapHead(NNSiFndHeapHead *heap, u32 signature, void *heapStart,
 void NNSi_FndFinalizeHeap(NNSiFndHeapHead *heap) {
     NNS_FndRemoveListObject(FindListContainHeap(heap), heap);
 }
-
-/* ---- NNS_FND_list.c ---- */
 
 void NNS_FndInitList(NNSFndList *list, u16 offset) {
     list->headObject = 0;

@@ -1,4 +1,3 @@
-//cpp
 #include "types.h"
 #include "nitro/fx/fx.h"
 #include "nitro/fx/fx_trig.h"
@@ -6,11 +5,6 @@
 #include "Ov007Camera.h"
 #include "nitro/fx/fx_cp.h"
 
-/* Sizes the sprite in world space for the camera: its pixel width and
- * height times |depth| * sin(fovy) / (cos(fovy) * 0x60), 0x60 being half the
- * screen's 192 lines. Each axis has its own block: with the height half
- * reusing the width half's locals, it schedules the height load early and
- * 25 words differ. */
 extern "C" void Sprite_SizeForCamera(Ov007Sprite *sprite, Ov007Camera *camera) {
     {
         int x = sprite->depth;

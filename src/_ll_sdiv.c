@@ -1,17 +1,3 @@
-// HAND-ASM PRIMITIVE: byte-faithful asm-block match (assembly-only primitive). Per asm policy.
-//
-// _ll_sdiv (ITCM) -- signed 64-bit divide, the runtime helper behind `/`
-// and `%` on `long long`. Arguments arrive in r0:r1 and r2:r3 and both the quotient and
-// the remainder come back, which no C signature can express; like the rest of the block
-// it was assembly in the toolchain's own runtime.
-//
-// r4 carries the sign state (`(a ^ b) >> 1 << 1` keeps the quotient sign in bit 31 and
-// leaves bit 0 free for the "want the remainder" flag the __aeabi_?ldiv entry points set).
-// When both operands sign-extend from 32 bits it drops straight into _s32_div_f and
-// re-widens; otherwise it falls through to the full 64-bit shift-subtract loop.
-//
-// The `bl _s32_div_f` is the only reference outside its own bytes.
-
 extern int _s32_div_f(int num, int den);
 
 asm long long _ll_sdiv(long long num, long long den)

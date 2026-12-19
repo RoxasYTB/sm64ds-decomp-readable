@@ -1,12 +1,3 @@
-/* NitroSDK wm_system.c: the ARM9 half of the WM library. WM_Init takes the
- * system buffer and connects the PXI FIFO to ARM7. WM_SendCommand passes a
- * request through one of ten FIFO blocks. WmReceiveFifo hands each result
- * ARM7 sends back to the callback registered for its API id, to the
- * indication callback or to the port callbacks. This SDK is older than
- * pret's pokediamond: WM_Init carves the buffer itself (there is no
- * WmInitCore or WMi_InitForScan), a command with no parameters sends a copy
- * of the command block its caller filled in, and WmReceiveFifo keeps no
- * connected-AID bitmap. */
 #include "types.h"
 #include "nitro/mi/dma.h"
 #include "nitro/mi/memory.h"
@@ -19,9 +10,9 @@
 #include "nitro/wm/wm_api.h"
 #include "private/wm_views.h"
 
-#define WM_BUF_ALIGN_MASK 0x01f /* the system buffer must be 32-byte aligned */
-#define WM_ARG_WORD_BYTES 4     /* bytes per argument word of the variadic command list */
-#define WM_SEQNO_INIT     0xffff /* the seqNo of the port callback before any packet */
+#define WM_BUF_ALIGN_MASK 0x01f
+#define WM_ARG_WORD_BYTES 4
+#define WM_SEQNO_INIT     0xffff
 
 typedef int BOOL;
 #define FALSE 0
@@ -37,29 +28,23 @@ typedef int BOOL;
 #define WM_SIZE_MACADDR 6
 #define MI_DMA_MAX_NUM 3
 
-/* nitro/wm/common/wm.h: the bit of OS_GetSystemWork()->wm_callback_control
- * ARM7 sets when it delivers a callback from an exception. */
 #define WM_EXCEPTION_CB_MASK 0x0001
 
-/* The result WmReceiveFifo reads past the WMCallback head of a port send. */
 typedef struct WMPortSendCallback {
-    u16 apiid;   /* 0x00 */
-    u16 errcode; /* 0x02 */
+    u16 apiid;
+    u16 errcode;
     u8 reserved[0x10];
-    WMCallbackFunc callback; /* 0x14 -- the one WM_SetMPDataToPort was given */
+    WMCallbackFunc callback;
 } WMPortSendCallback;
 
-/* The CONNECTED and DISCONNECTED notices a parent (WM_StartParent) and a
- * child (WM_StartConnect) receive: this SDK's WmReceiveFifo reads the state,
- * the peer's MAC address and the AID at the same offsets in both. */
 typedef struct WMStartParentCallback {
-    u16 apiid;                      /* 0x00 */
-    u16 errcode;                    /* 0x02 */
-    u16 wlCmdID;                    /* 0x04 */
-    u16 wlResult;                   /* 0x06 */
-    u16 state;                      /* 0x08 */
-    u8 macAddress[WM_SIZE_MACADDR]; /* 0x0a */
-    u16 aid;                        /* 0x10 */
+    u16 apiid;
+    u16 errcode;
+    u16 wlCmdID;
+    u16 wlResult;
+    u16 state;
+    u8 macAddress[WM_SIZE_MACADDR];
+    u16 aid;
 } WMStartParentCallback;
 
 static u16 wmInitialized;
@@ -71,9 +56,6 @@ static u32 fifoBuf[WM_BUF_MSG_NUM][WM_FIFO_BUF_SIZE / sizeof(u32)] __attribute__
 static void WmReceiveFifo(PXIFifoTag tag, u32 fifo_buf_adr, BOOL err);
 static void WmClearFifoRecvFlag(void);
 
-/* Take wmSysBuf (WM_SYSTEM_BUF_SIZE bytes, 32-byte aligned) as the system
- * buffer, once: ARM9's work, ARM7's work, the status block and the two FIFO
- * blocks. */
 WMErrCode WM_Init(void *wmSysBuf, u16 dmaNo) {
     if (wmInitialized)
         return WM_ERRCODE_ILLEGAL_STATE;
@@ -128,8 +110,6 @@ WMErrCode WM_Init(void *wmSysBuf, u16 dmaNo) {
     return WM_ERRCODE_SUCCESS;
 }
 
-/* Once ARM7 has ended WM (WM_STATE_READY), drop the PXI receive callback and
- * forget the system buffer. */
 WMErrCode WM_Finish(void) {
     WMErrCode result;
 
@@ -149,15 +129,10 @@ WMErrCode WM_Finish(void) {
     return WM_ERRCODE_SUCCESS;
 }
 
-/* The callback for request id's result. */
 void WM_SetCallbackTable(WMApiid id, WMCallbackFunc callback) {
     wm9buf->callbackTable[id] = callback;
 }
 
-/* Send request id with paramNum word parameters through a free FIFO block.
- * With no parameters the request is the command block its caller already
- * filled in (WM_StartScan, WM_MeasureChannel), copied into the FIFO block.
- * The parameters are walked by hand, as va_arg does. */
 WMErrCode WM_SendCommand(WMApiid id, u16 paramNum, ...) {
     u32 *tmpAddr;
     char *vlist;
@@ -196,7 +171,6 @@ WMErrCode WMi_CheckInitialized(void) {
     return WM_ERRCODE_SUCCESS;
 }
 
-/* Also ILLEGAL_STATE while ARM7 is still READY or STOP. */
 WMErrCode WMi_CheckIdle(void) {
     WMErrCode result;
 
@@ -211,8 +185,6 @@ WMErrCode WMi_CheckIdle(void) {
     return WM_ERRCODE_SUCCESS;
 }
 
-/* SUCCESS when the current state is one of the paramNum states that follow,
- * ILLEGAL_STATE otherwise. */
 WMErrCode WM_CheckStateEx(s32 paramNum, ...) {
     WMErrCode result;
     u16 now;
@@ -237,9 +209,6 @@ WMErrCode WM_CheckStateEx(s32 paramNum, ...) {
     return result;
 }
 
-/* The PXI receive callback for PXI_FIFO_TAG_WM: fifo_buf_adr is the result
- * ARM7 wrote. A parent's or a child's CONNECTED and DISCONNECTED notices are
- * also passed to every port callback as a port-receive record. */
 static void WmReceiveFifo(PXIFifoTag tag, u32 fifo_buf_adr, BOOL err) {
 #pragma unused(tag)
     WMCallback *callback_p = (WMCallback *)fifo_buf_adr;

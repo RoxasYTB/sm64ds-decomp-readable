@@ -4,117 +4,76 @@
 #include "types.h"
 #include "math/Matrix.h"
 
-/* Reconstructed layouts and names, not recovered class identity: the ov007
- * menu's animated model record and the animation player each of its
- * animation slots holds. */
-
 struct ModelComponents;
 struct BCA_File;
 struct BTA_File;
 struct BTP_File;
 
-/* Ov007AnimPlayer::state, ::loopMode and the speed AnimPlayer_Start is given. */
 #define ANIM_STATE_PLAYING 0
 #define ANIM_STATE_HELD    1
 #define ANIM_STATE_STOPPED 2
 #define ANIM_LOOP_ONCE      0
 #define ANIM_LOOP_WRAP      1
 #define ANIM_LOOP_PING_PONG 2
-#define ANIM_SPEED_NORMAL   0x1000 /* one frame per tick */
+#define ANIM_SPEED_NORMAL   0x1000
 
-/* The 0x1c-byte animation player AnimPlayer_Create allocates,
- * AnimPlayer_Reset resets, AnimPlayer_Start starts and
- * AnimPlayer_Update ticks. */
 typedef struct Ov007AnimPlayer {
-    /* 0x00: 0 playing; 1 held (AnimPlayer_Update leaves the frame alone);
-     * AnimPlayer_Update sets 2 when a one-shot ends */
     s32 state;
-    /* 0x04: what AnimPlayer_Update does at either end: 0 stops (state 2),
-     * 1 wraps to the other end, 2 negates speed and plays back */
+
     s32 loopMode;
-    /* 0x08: bit 0, set by AnimPlayer_Start: AnimPlayer_Update skips
-     * one advance and clears it, so the start frame is shown once */
+
     s32 flags;
-    /* 0x0c: index into the owner's animation table; -1 none. volatile:
-     * Title_UpdateOpening re-reads it for each of its three tests, and
-     * without it mwccarm caches the load and the function is 8 bytes short. */
+
     volatile s16 anim;
-    /* 0x0e: AnimPlayer_Start moves the old anim here before it installs
-     * the new one; no reader */
+
     s16 prevAnim;
-    u16 frame;      /* 0x10: the whole frame AnimPlayer_Update last reached */
-    u16 frameCount; /* 0x12 */
-    /* 0x14: Q12 frame position; AnimPlayer_Update adds speed to it and
-     * clamps it to 0 .. (frameCount - 1) << 12 */
+    u16 frame;
+    u16 frameCount;
+
     s32 framePos;
-    s32 speed; /* 0x18: Q12 frames per tick; AnimPlayer_Start's callers pass 0x1000 */
+    s32 speed;
 } Ov007AnimPlayer;
 
-/* The 0xa0-byte model record Model_Create allocates and
- * Model_Init sets up. The three animation slots are (count, table,
- * player) triples that Model_BindBoneAnims, Model_BindTexSrtAnims and
- * Model_BindTexPatternAnims bind; Model_StepAnims steps them. */
-/* Ov007Model::flags, Model_Create's second argument. */
-#define OV007_MODEL_HALF_RATE_FILL 0x02 /* half-rate animation, in-between frames filled */
-#define OV007_MODEL_CROSSFADE      0x04 /* cross-fade buffers */
-#define OV007_MODEL_SKIP_TEXPAL    0x08 /* skips dExtSimpleModel_c::LoadTexAndPal */
+#define OV007_MODEL_HALF_RATE_FILL 0x02
+#define OV007_MODEL_CROSSFADE      0x04
+#define OV007_MODEL_SKIP_TEXPAL    0x08
 
 typedef struct Ov007Model {
-    struct ModelComponents *model; /* 0x00: Model_Create builds it from the BMD file */
-    /* 0x04: the pose model->transforms points at (one matrix per bone);
-     * sized like dExtSimpleModel_c's transformsBuf */
+    struct ModelComponents *model;
+
     union Matrix4x3 *transforms;
-    /* 0x08: flags & 2 only: the next frame's pose; on in-between frames
-     * Model_Update averages it into transforms */
+
     union Matrix4x3 *nextTransforms;
-    /* 0x0c: flags & 4 only; sized like dExtBlendAnmModel_c's */
     void *blendBuffer;
-    s32 numBoneAnims;              /* 0x10 */
-    struct BCA_File **boneAnims;   /* 0x14: boneAnim->anim indexes it (UpdateBones) */
-    Ov007AnimPlayer *boneAnim;     /* 0x18 */
-    s32 numTexSrtAnims;            /* 0x1c */
-    struct BTA_File **texSrtAnims; /* 0x20: bound as dExtAnmTexSRT_c binds them */
-    Ov007AnimPlayer *texSrtAnim;   /* 0x24 */
-    s32 numTexSeqAnims;            /* 0x28 */
-    struct BTP_File **texSeqAnims; /* 0x2c: bound as dExtAnmTexPat_c binds them */
-    Ov007AnimPlayer *texSeqAnim;   /* 0x30 */
-    Vector3 pos;   /* 0x34: Model_BuildMatrix copies it into the matrix translation */
-    Vector3 scale; /* 0x40: ModelComponents::Render's scale (Model_Render) */
-    u16 rotX;      /* 0x4c: Math_RotateZYX's angles (Model_BuildMatrix) */
-    u16 rotY;      /* 0x4e */
-    u16 rotZ;      /* 0x50 */
+    s32 numBoneAnims;
+    struct BCA_File **boneAnims;
+    Ov007AnimPlayer *boneAnim;
+    s32 numTexSrtAnims;
+    struct BTA_File **texSrtAnims;
+    Ov007AnimPlayer *texSrtAnim;
+    s32 numTexSeqAnims;
+    struct BTP_File **texSeqAnims;
+    Ov007AnimPlayer *texSeqAnim;
+    Vector3 pos;
+    Vector3 scale;
+    u16 rotX;
+    u16 rotY;
+    u16 rotZ;
     char pad_52[2];
-    /* 0x54: what Model_Render renders the model with;
-     * Model_BuildMatrix builds it */
+
     union Matrix4x3 matrix;
-    /* 0x84, medium confidence: one word per BMD material, allocated by
-     * Model_Create; Model_Init copies each material's +0x1c
-     * into it, the word ModelComponents writes to REG_TEXIMAGE_PARAM when it
-     * binds the material. Nothing in ov007 reads it back; Model_Destroy
-     * frees it. */
+
     s32 *materialTexParams;
-    /* 0x88: flags & 4 only; Model_BlendPose's cross-fade source pose */
     Ov007AnimPlayer *blendAnim;
-    /* 0x8c: frames left of the cross-fade; Model_CrossFadeBoneAnim seeds it and
-     * blendFrameCount with the same length */
+
     s16 blendFrames;
-    s16 blendFrameCount; /* 0x8e: the cross-fade's length; blendFrames / it is the weight */
+    s16 blendFrameCount;
     char pad_90[4];
-    /* 0x94: Model_Render renders the model only while it is nonzero.
-     * Set by Model_Init (when it binds the model's file),
-     * StartAnim (with the animation), Title_StartModelAnim,
-     * Title_OpeningFigureHook (when states[1]'s stateTicks is 1) and
-     * ScreenFade_Start (show). Cleared by Title_Enter,
-     * PoseFigure, the fade's constructor ScreenFade_Create,
-     * PlaceScreenFadeModel, ScreenFade_Start (hide) and
-     * ScreenFade_Update (at the end of the transition) */
+
     s32 visible;
-    /* 0x98: 1 on the frames that step the animations; with flags & 3 it
-     * alternates, so they run at half rate (Model_Init seeds 1) */
+
     s32 animTick;
-    /* 0x9c: Model_Create's second argument. 1/2 half-rate animation
-     * (2 also fills the in-between frames), 4 cross-fade buffers, 8 skips
-     * dExtSimpleModel_c::LoadTexAndPal (Model_Init) */
+
     s32 flags;
 } Ov007Model;
 

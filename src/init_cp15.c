@@ -1,35 +1,6 @@
-/* init_cp15 -- NitroSDK crt0, the first call _start makes: the
- * boot-time MPU and cache configuration, and the largest CP15 routine by an
- * order of magnitude.
- *
- * The sequence, for a reader who has not met CP15 before: disable the caches
- * and MPU by clearing bits in the control register; invalidate both caches and
- * drain the write buffer; program all eight MPU data regions (c6,c0 through
- * c6,c7) with packed base/size/enable words; place the DTCM at
- * SDK_AUTOLOAD_DTCM_START with a 32-entry ITCM (c9,c1); set the cacheable,
- * bufferable and access permission masks (c2, c3, c5); then re-enable
- * everything by ORing 0x5707d back into the control register.
- *
- * pret/pokediamond's crt0.c has the same steps as `static asm void
- * init_cp15(void)`, right after _start_AutoloadDoneCallback. The ROM keeps
- * that order: _start, MIi_UncompressBackward, do_autoload,
- * AutoloadCallback (the SDK's _start_AutoloadDoneCallback), then this, then
- * BuildInfo (_start_ModuleParams). It cannot be static here because _start
- * lives in its own source.
- *
- * HAND-ASM PRIMITIVE: `asm void' rather than an `asm { }' block inside an
- * ordinary function because the ROM has no prologue: the function begins
- * directly at `mrc' and runs to its literal pool, so the terminating `bx lr' is
- * written out here instead of being left to the compiler. */
-
-/* The DTCM base, the linker's SDK_AUTOLOAD_DTCM_START: init_cp15 is what puts
-   the DTCM there. */
 #include "nitro/hw/mmap_global.h"
 #include "nitro/hw/armArch.h"
 
-/* c5: one access-permission nibble per protection region, region 0 in the low
-   nibble (1 = read/write for privileged code only, 5 = read-only for privileged
-   code only, 0 = no access). */
 #define CP15_INSTRUCTION_ACCESS_PERMISSIONS 0x05100011
 #define CP15_DATA_ACCESS_PERMISSIONS        0x15111011
 

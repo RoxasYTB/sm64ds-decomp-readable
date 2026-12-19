@@ -1,16 +1,11 @@
-//cpp
 #include "Ov007Work.h"
 #include "nitro/gx/g3_util.h"
 #include "Ov007Camera.h"
 #include "nitro/fx/fx_trig.h"
 
-
 extern "C" void Camera_StepTweens(Ov007Camera *cam);
 extern "C" void Camera_PlaceEyeOnOrbit(Ov007Camera *cam);
 
-/* Loads camera `mode`'s projection and view into the geometry engine:
- * camera 1 also keeps them in its own matrices, camera 0 first steps its
- * tweens and re-places its eye. */
 void Camera_Load(int mode) {
     int a;
 

@@ -1,36 +1,3 @@
-//cpp
-/* One daTrs_c class serves every Boo: mVariant (param1's low nibble, +0xc
- * for BOSS_TERESA) picks the Behavior handler, and each handler keeps its
- * own mState numbering. Each handler has a one-line note above it.
- *
- * One object: its .data holds _ZTS7daTrs_c through
- * _ZTV11daTBasket_c, all three classes' RTTI and vtables with the
- * four registry profiles between them, and __sinit_d_a_trs.cpp
- * constructs the file handles this file loads and releases.
- *
- * The three out-of-line destructors are the key functions, so this TU emits
- * the vtables. `#pragma defer_codegen off` lays .text down in source order
- * (this file is ROM-ascending) and makes each destructor come out D1, D0, then
- * a D2 the cartridge has no home for.
- *
- * The func_ov063_* helpers are methods now (daTrs_c, one on daTBasket_c):
- * r0 is the object, so each one is a member of that class.
- * SpawnTrackedStar stays free (C linkage): its receiver is the
- * ICON_TERESA marker, not the Boo. DeadbandStep is pure math.
- *
- * deslop leftovers:
- * - DropShadowRadHeight, dCcAcPos_c::Init, dCcAc_c::Init, dBgCh_Actr::Init,
- *   UpdateCapPos, dExtAnmModel_c::SetAnim, SpawnFireball, daPly_c::
- *   Bounce/Hurt, KillByInvincibleChar and the Sound/Particle/dCamera_c calls
- *   retain scalar or opaque boundaries. UpdateCapPos has a shared reference
- *   declaration, but the direct call currently changes two argument-address
- *   setup instructions in UpdateModelAndShadow; that source-shape reconstruction remains open.
- * - `*(u16 *)&member` puns stay on mStateTimer and the angle fields: the
- *   header declares s16 but the retail code loads those sites unsigned
- *   (ldrh), and the signed member spelling emits ldrsh.
- */
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum daTrs_c_AssetId {
     ASSET_BOSS_TERESA_BMD = 0x02cc,
     ASSET_BOSS_TERESA_FIRE_BCA = 0x02cd,
@@ -67,15 +34,12 @@ enum daTrs_c_AssetId {
 #include "daTrsTrap_c.h"
 #include "daFPknBall_c.h"
 
-#define TRS_STAR_MARKER_TYPE 2 /* TrackStar's marker type */
+#define TRS_STAR_MARKER_TYPE 2
 
-/* The last argument of each model's SetFile. */
-#define TRS_TERESA_POLYGON_ID 0x16 /* SetFile: the model's polygon ID */
+#define TRS_TERESA_POLYGON_ID 0x16
 
-/* Loop bounds: the number of entries each loop walks, named after the array it indexes. */
 #define TRS_NUM_COURTYARD_BOO_TRIPLET_POSITIONS 3
 
-/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define TRS_BEGIN_DEFEAT_NO_CLSN_TIMER_FRAMES 10
 #define TRS_UPDATE_CHILD_SPAWNER_STATE_TIMER_FRAMES_LIMIT 60
 #define TRS_UPDATE_SCRIPTED_PATH_BOO_STATE_TIMER_FRAMES_LIMIT 6
@@ -89,7 +53,6 @@ enum daTrs_c_AssetId {
 #define TRS_STOP_CHASE_DELAY_FRAMES 30
 #define TRS_BEHAVIOR_SOUND_TIMER_FRAMES_LIMIT 60
 
-/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
 #define TRS_VARIANT_PARAM_MASK 0xf
 #define TRS_HAD_BANK1_CAP_PARAM_SHIFT 0xc
 #define TRS_HAD_BANK1_CAP_PARAM_MASK 0xf
@@ -99,32 +62,22 @@ enum daTrs_c_AssetId {
 #define TRS_STAR_ID_PARAM_SHIFT 8
 #define TRS_STAR_ID_PARAM_MASK 0xf
 
-/* Message ids handed to ShowMessage, named after the function that shows each. */
 #define TRS_MSG_UPDATE_DEFEATED 0xb5
 #define TRS_MSG_UPDATE_DEFEATED_2 0xb4
 #define TRS_MSG_BEHAVIOR 0x15a
 
-/* Positions are shifted right by this to build a model or shadow matrix translation. */
 #define TRS_POS_SHIFT 3
-/* mOpacity of a fully opaque actor. */
 #define TRS_OPACITY_FULL 0xff
 
-/* One 0x34-byte runtime bone of mAnmModel.data.bones (ModelComponents types
-   the array as BMD_Bone). Same rotX/rotY/rotZ at 0x1a as d_a_moray.cpp's
-   MorayBone and d_a_cnn.cpp's CnnBone; the two render paths pose bone 0
-   with the Boo's angles. */
 struct TrsBone {
     u8 pad_00[0x1a];
-    s16 rotX; /* 0x1a */
-    s16 rotY; /* 0x1c */
-    s16 rotZ; /* 0x1e */
+    s16 rotX;
+    s16 rotY;
+    s16 rotZ;
     u8 pad_20[0x14];
 };
 typedef char TrsBone_size_must_be_0x34[sizeof(TrsBone) == 0x34 ? 1 : -1];
 
-/* The 34-step hit-recoil angle table and the typeinfo word that follows it
-   in .data. MoveDuringHit and the spin state index the angles by the state
-   timer. */
 struct TrsAngleTable {
     s16 angles[34];
     const void *typeinfo;
@@ -132,13 +85,8 @@ struct TrsAngleTable {
 typedef char TrsAngleTable_size_must_be_0x48[sizeof(TrsAngleTable) == 0x48 ? 1 : -1];
 
 extern "C" {
-/* shared engine entry points without a header declaration */
-
-/* ABI seams whose header member forms do not reproduce the ROM (see notes) */
-
 extern signed char gCurrentSublevel;
 extern unsigned char gCurrentEntranceId;
-/* Per-variant tables indexed by mVariant: death mode, hurt damage. */
 extern const int sDeathModeByVariant[16] = {
     1, 2, 0, 0, 0, 0, 0, 0, 1, 1, 0, 0, 2, 1, 0, 1,
 };
@@ -152,8 +100,6 @@ unsigned char NumStars(void);
 int IsStarCollectedInCurLevel(int n);
 u8 IsAreaShowing(int idx);
 
-/* The seven file handles __sinit_ov063_0211e29c constructs. The destructor
- * chain records the file ID; actor cleanup releases handles separately. */
 extern ModelFile gTeresaModelFile;
 extern AnimFile gBossTeresaFireStAnimationFile;
 extern AnimFile gBossTeresaFireAnimationFile;
@@ -166,8 +112,6 @@ extern ModelFile gCoinBluePoly32ModelFile;
 extern ModelFile gCoinRedPoly32ModelFile;
 extern ModelFile gCoinYellowPoly32ModelFile;
 
-/* File-local helpers and engine entry points, with the C-linkage spellings
- * these bodies were matched against. */
 extern "C" {
 int Camera_EaseOutToward(void *cam, void *out, void *target);
 unsigned int Sound_PlayBank3_2D(unsigned int a);
@@ -191,57 +135,52 @@ void PlayBank3SoundAtPosition(unsigned int a, const Vector3 *p);
 #include "player_talk_ids.h"
 #include "enemy_death_ids.h"
 
-#define TRS_SHADOW_MIN_OPACITY 0x10 /* mOpacity from which the drop shadow is drawn */
-#define TRS_MAX_LIVE_CHILD_BOOS 2   /* the spawner keeps at most this many of its Boos alive */
-#define TRS_WARP_PTCL_HEIGHT 0xaf   /* particle height above the Boo, per unit of mClsnScale */
-#define TRS_PTCL_VANISH_A 0x95      /* particle pair played while the key Boo fades out to relocate */
+#define TRS_SHADOW_MIN_OPACITY 0x10
+#define TRS_MAX_LIVE_CHILD_BOOS 2
+#define TRS_WARP_PTCL_HEIGHT 0xaf
+#define TRS_PTCL_VANISH_A 0x95
 #define TRS_PTCL_VANISH_B 0x96
-#define TRS_PTCL_REAPPEAR_A 0x97    /* particle pair played while the key Boo fades back in */
+#define TRS_PTCL_REAPPEAR_A 0x97
 #define TRS_PTCL_REAPPEAR_B 0x98
-#define TRS_KEY_DROP_FRAME 0xf      /* mStateTimer frame at which the defeated key Big Boo drops the key */
-#define TRS_HIT_SHRINK 0x255        /* mClsnScale lost when the Boo is hit */
-#define TRS_MUSIC_RESTORE_RATE 0x7222 /* ChangeMusicVolume ramp once the key Boo is beaten */
-#define TRS_INTRO_WAIT_FRAMES 150   /* frames the intro waits before the camera moves */
+#define TRS_KEY_DROP_FRAME 0xf
+#define TRS_HIT_SHRINK 0x255
+#define TRS_MUSIC_RESTORE_RATE 0x7222
+#define TRS_INTRO_WAIT_FRAMES 150
 #define TRS_INTRO_MIRROR_FADE_DELAY_FRAMES 30
 #define TRS_INTRO_PAUSE_FRAMES 30
-#define TRS_MIRROR_LUIGI_FADE_DONE 0x1f000 /* gMirrorLuigiFade once Luigi has fully appeared */
-#define TRS_DEFEAT_STAR_FRAME 15    /* mStateTimer frame at which the star is awarded */
-#define TRS_DEFEAT_TRAP_DELAY_FRAMES 60 /* frames after defeat before the trap is armed */
-#define TRS_BIG_BOO_DEFEAT_COUNT_PREPARED 0xa /* mBooDefeatCount set for a Big Boo so it never waits for children */
-#define TRS_FADE_START_FRAME 5      /* frame at which the defeated Boo starts fading */
-#define TRS_MIN_VISIBLE_OPACITY 8   /* mOpacity below which the Boo is not drawn */
+#define TRS_MIRROR_LUIGI_FADE_DONE 0x1f000
+#define TRS_DEFEAT_STAR_FRAME 15
+#define TRS_DEFEAT_TRAP_DELAY_FRAMES 60
+#define TRS_BIG_BOO_DEFEAT_COUNT_PREPARED 0xa
+#define TRS_FADE_START_FRAME 5
+#define TRS_MIN_VISIBLE_OPACITY 8
 #define TRS_FLY_AWAY_MAX_FRAMES 30
 #define TRS_HIT_SHAKE_START_FRAME 31
-#define TRS_LEASH_TURN_MIN_FRAMES 0x5a /* minimum frames before the leashed Boo picks a new heading */
+#define TRS_LEASH_TURN_MIN_FRAMES 0x5a
 #define TRS_LEASH_TURN_JITTER_MASK 0x3f
-#define TRS_ALWAYS_NEAR_DIST 0x7fffffff /* mDistToPlayer limit meaning "always in range" */
+#define TRS_ALWAYS_NEAR_DIST 0x7fffffff
 
-/* A Boo is fully visible, fading or translucent depending on mOpacity (0..0xff). */
-#define TRS_OPACITY_PARTIAL 0xb4   /* mOpacity a Boo reappears with */
-#define TRS_OPACITY_FADED 0x28     /* mOpacity of a Boo that is not being watched */
-#define TRS_OPACITY_STEP 0x14      /* mOpacity change per frame while fading */
-#define TRS_OPACITY_FADE_IN_STEP 5 /* mOpacity gained per frame while the intro fades the Boo in */
+#define TRS_OPACITY_PARTIAL 0xb4
+#define TRS_OPACITY_FADED 0x28
+#define TRS_OPACITY_STEP 0x14
+#define TRS_OPACITY_FADE_IN_STEP 5
 
-/* SetPolygonID of the Boo's model: it follows opacity and the mirrored copy. */
 #define TRS_POLYGON_ID_OPAQUE 1
 #define TRS_POLYGON_ID_MIRRORED 2
 #define TRS_POLYGON_ID_TRANSLUCENT 0x16
 
-#define TRS_BOOS_TO_DEFEAT 5   /* mBooDefeatCount at which the Big Boo / key Boo is reachable */
-#define TRS_NUM_CHILD_BOOS 5   /* Boos the child spawner releases before it is done */
-#define TRS_STARS_REQUIRED 15  /* NumStars() the star-gated Boos wait for */
-#define TRS_MAX_HIT_POINTS 3   /* mHitPoints a Big Boo or key Boo starts with */
-#define TRS_CAP_ID_MASK 0xf    /* mCapId's low nibble */
-#define TRS_HIT_WOBBLE_SCALE 0x28     /* UpdateDuringNonlethalHit's amplitude argument */
-#define TRS_BOUNCED_WOBBLE_SCALE 0x14 /* UpdateAfterBouncedOn's amplitude argument */
+#define TRS_BOOS_TO_DEFEAT 5
+#define TRS_NUM_CHILD_BOOS 5
+#define TRS_STARS_REQUIRED 15
+#define TRS_MAX_HIT_POINTS 3
+#define TRS_CAP_ID_MASK 0xf
+#define TRS_HIT_WOBBLE_SCALE 0x28
+#define TRS_BOUNCED_WOBBLE_SCALE 0x14
 
-/* Collider masks: hit flags this actor reacts to / tests for (see DCC_* in dCc_c.h). */
 #define TRS_HIT_MASK (DCC_GROUND_POUND | DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_DIVE | 0x20000)
 
-/* Opacity (0..31) of the drop shadow. */
 #define TRS_SHADOW_ALPHA 15
 
-/* daTrs_c::mSubState in UpdateKeyBooIntro. */
 #define INTRO_STEP_WAIT_PLAYER_ENTER 0
 #define INTRO_STEP_WAIT 1
 #define INTRO_STEP_START_TALK 2
@@ -254,13 +193,11 @@ void PlayBank3SoundAtPosition(unsigned int a, const Vector3 *p);
 #define INTRO_STEP_MESSAGE 9
 #define INTRO_STEP_WAIT_TALK_END 10
 
-/* daTrs_c::mSubState in UpdateKeyBooTalk. */
 #define TALK_STEP_START_TALK 0
 #define TALK_STEP_SKIP_FRAME 1
 #define TALK_STEP_MESSAGE 2
 #define TALK_STEP_WAIT_TALK_END 3
 
-/* daTrs_c::mState for the plain, leashed and caged Boos (UpdateBoo, UpdateLeashedBoo, UpdateCageBoo). */
 #define BOO_STATE_INACTIVE 0
 #define BOO_STATE_CHASE 1
 #define BOO_STATE_BOUNCED_ON 2
@@ -269,7 +206,6 @@ void PlayBank3SoundAtPosition(unsigned int a, const Vector3 *p);
 #define BOO_STATE_DEFEATED 5
 #define BOO_STATE_EMERGE 6
 
-/* daTrs_c::mState for the key-carrying Big Boo (UpdateKeyBigBoo). */
 #define KEY_BOO_STATE_INIT 0
 #define KEY_BOO_STATE_CHASE 1
 #define KEY_BOO_STATE_BOUNCED_ON 2
@@ -278,101 +214,95 @@ void PlayBank3SoundAtPosition(unsigned int a, const Vector3 *p);
 #define KEY_BOO_STATE_DEFEATED 5
 #define KEY_BOO_STATE_RELOCATE 6
 
-/* mVariant: param1's low nibble (TERESA) or BIG_GHOST_HUNT plus it
-   (BOSS_TERESA); Behavior dispatches on it. 0, 1 and 9 are plain chasing
-   Boos with a blue coin. */
-#define TRS_VARIANT_GHOST_HUNT 2         /* counted on its Big Boo; blue coin */
+#define TRS_VARIANT_GHOST_HUNT 2
 #define TRS_VARIANT_CHILD_SPAWNER 3
-#define TRS_VARIANT_STAR_GATED_PATH 4    /* needs 15 stars */
-#define TRS_VARIANT_CAGE 5               /* carries the T_BASKET */
+#define TRS_VARIANT_STAR_GATED_PATH 4
+#define TRS_VARIANT_CAGE 5
 #define TRS_VARIANT_COIN 6
 #define TRS_VARIANT_COURTYARD_TRIPLET 7
 #define TRS_VARIANT_LEASHED 8
 #define TRS_VARIANT_RED_COIN 10
-#define TRS_VARIANT_SCRIPTED_PATH 11     /* red coin, between 3 and 14 stars */
-#define TRS_VARIANT_BIG_GHOST_HUNT 0xc   /* spawns the ICON_TERESA marker */
+#define TRS_VARIANT_SCRIPTED_PATH 11
+#define TRS_VARIANT_BIG_GHOST_HUNT 0xc
 #define TRS_VARIANT_BIG_MERRY_GO_ROUND 0xd
 #define TRS_VARIANT_BIG_BALCONY 0xe
-#define TRS_VARIANT_BIG_KEY 0xf          /* leaves the OBJ_KEY */
+#define TRS_VARIANT_BIG_KEY 0xf
 
-/* mCapId when the Boo carries no cap. */
 #define TRS_NO_CAP 6
 
-#define TRS_SPAWN_HIGH_BITS 0xfff0 /* spawn param1 bits above the variant nibble, all set */
-#define TRS_PATH_TURN_RATE 0x5a8   /* angle units per frame a path Boo turns toward its next point */
-#define TRS_KEY_BOO_FULL_HP 3      /* mHitPoints before the first hit */
+#define TRS_SPAWN_HIGH_BITS 0xfff0
+#define TRS_PATH_TURN_RATE 0x5a8
+#define TRS_KEY_BOO_FULL_HP 3
 #define TRS_KEY_BOO_HALF_HP 2
-#define TRS_RELOCATE_RANGE_FRAMES 150 /* range of the random part of mNextRelocateTimer */
-#define TRS_RELOCATE_MIN_FRAMES 300   /* minimum mNextRelocateTimer */
-#define TRS_ATTACK_JITTER_MASK 0x3f   /* random part of mAttackTimer */
-#define TRS_FIRST_ATTACK_FRAMES 60    /* mAttackTimer base when the Boo first starts chasing */
-#define TRS_ATTACK_FRAMES 180         /* mAttackTimer base after the Boo's first fire breath */
-#define TRS_RELOCATE_WARP_IN_FRAMES 28 /* mRelocateTimer once the Boo is fully visible again */
-#define TRS_FIRE_BREATH_FRAME 6        /* frame of the fire animation that launches the fireball */
-#define TRS_FIREBALL_MOUTH_OFFSET 0x78 /* sin/cos scale: how far in front of the Boo the fireball spawns */
-#define TRS_FIREBALL_TARGET_SPEED 0x6999 /* SpawnFireball's targetSpeed */
-#define TRS_FIREBALL_PARAM1 4            /* SpawnFireball's param1 */
+#define TRS_RELOCATE_RANGE_FRAMES 150
+#define TRS_RELOCATE_MIN_FRAMES 300
+#define TRS_ATTACK_JITTER_MASK 0x3f
+#define TRS_FIRST_ATTACK_FRAMES 60
+#define TRS_ATTACK_FRAMES 180
+#define TRS_RELOCATE_WARP_IN_FRAMES 28
+#define TRS_FIRE_BREATH_FRAME 6
+#define TRS_FIREBALL_MOUTH_OFFSET 0x78
+#define TRS_FIREBALL_TARGET_SPEED 0x6999
+#define TRS_FIREBALL_PARAM1 4
 #define TRS_SPEED_JITTER_MASK 0xfff
 #define TRS_SPEED_JITTER_STEP 5
-#define TRS_TURN_RATE_BASE 0x180 /* ChaseMario turn rate before the random jitter is added */
-#define TRS_HIT_SPIN_FRAMES 0x20 /* frames the hit reaction spins for before shaking */
+#define TRS_TURN_RATE_BASE 0x180
+#define TRS_HIT_SPIN_FRAMES 0x20
 #define TRS_HIT_SHAKE_END_FRAME 0x30
-#define TRS_HIT_ROTATION_SCALE 5000 /* sBooHitRotations is in 1/5000ths of the move speed */
+#define TRS_HIT_ROTATION_SCALE 5000
 #define TRS_VARIANT_PLAIN_BOO 9
-#define TRS_BIG_BOO_MUSIC_FRAMES 0x4b /* frames the Merry-Go-Round Big Boo keeps its jingle playing */
-#define TRS_NUM_KEY_MODELS 3 /* LoadKeyModels / UnloadKeyModels count */
-#define FILE_FLAGS1_KEY_BOO_ALT_INTRO 0x10 /* daTrs_c: the key Boo's intro uses the alternate messages and skips the mirror fade */
-#define TRS_COIN_SPAWN_BEHAVIOR 2   /* param1 of the coin a carrying Boo drops: coin behavior 2 */
-#define TRS_RED_COIN_SPAWN_FILTER 0x10 /* ORed in for a red coin: param1 bits 4..6 = 1, so it counts as red coin 1 */
-#define TRS_CHASE_DY_UNITS 100        /* ChaseMario's first argument: height (units) the Boo may sit below the player */
-#define TRS_CAGE_CHASE_TURN_RATE 0x200 /* ChaseMario turn rate of the cage Boo, angle units per frame */
-#define TRS_KEY_BOO_TURN_FULL_HP 0x180 /* ChaseMario turn rate and speed factor of the key Boo and the Big Boos, by mHitPoints */
+#define TRS_BIG_BOO_MUSIC_FRAMES 0x4b
+#define TRS_NUM_KEY_MODELS 3
+#define FILE_FLAGS1_KEY_BOO_ALT_INTRO 0x10
+#define TRS_COIN_SPAWN_BEHAVIOR 2
+#define TRS_RED_COIN_SPAWN_FILTER 0x10
+#define TRS_CHASE_DY_UNITS 100
+#define TRS_CAGE_CHASE_TURN_RATE 0x200
+#define TRS_KEY_BOO_TURN_FULL_HP 0x180
 #define TRS_KEY_BOO_SPEED_FULL_HP 0x999
 #define TRS_KEY_BOO_TURN_HALF_HP 0x240
 #define TRS_KEY_BOO_TURN_LOW_HP 0x380
-#define TRS_LEASH_TURN_RATE DEG(16.875) /* ChaseMarioOnLeash / scripted path turn rate, angle units per frame */
-#define TRS_TURN_JITTER_SCALE 0x80    /* the 12-bit random turn jitter is scaled to x / 32 */
+#define TRS_LEASH_TURN_RATE DEG(16.875)
+#define TRS_TURN_JITTER_SCALE 0x80
 #define TRS_LEASH_CHASE_SPEED_FACTOR FX32_CONST(0.9921875)
-#define TRS_RELOCATE_X_SPAN 1400      /* the courtyard Boo's new x is -TRS_RELOCATE_X_MIN - rand(span), units */
+#define TRS_RELOCATE_X_SPAN 1400
 #define TRS_RELOCATE_X_MIN 400
-#define TRS_RELOCATE_Z_SPAN 2600      /* its new z is rand(span) - TRS_RELOCATE_Z_HALF, units */
+#define TRS_RELOCATE_Z_SPAN 2600
 #define TRS_RELOCATE_Z_HALF 1300
-#define TRS_SHOW_MESSAGE_LAST 2       /* ShowMessage's last argument in the Boo talks; ordinary NPC talks pass 0 */
-#define TRS_KEY_SPAWN_KIND 3          /* param1 (d_a_obj_key kind) of the key the Big Boo drops */
-#define TRS_TRAP_STEP_MASK 3          /* bits 8..9 of a stairs trap's param1 are its step index: a Big Boo's defeat triggers step 0 */
+#define TRS_SHOW_MESSAGE_LAST 2
+#define TRS_KEY_SPAWN_KIND 3
+#define TRS_TRAP_STEP_MASK 3
 #define TRS_TRAP_STEP_SHIFT 8
-#define TRS_DEATH_MODE_STAR 0         /* mDeathMode: what the defeat does (AwardStar) */
-#define TRS_DEATH_MODE_STAR_AND_TRAP 1 /* AwardStarAndArmTrap */
-#define TRS_DEATH_MODE_VENEER 2       /* AwardStarVeneer */
-#define TRS_UNUSED_DEATH_WORD 0xa     /* written, never read */
-#define TRS_STAR_SPAWN_MODE 4         /* UntrackAndSpawnStar's howToSpawnStar for the tracked star */
-#define TRS_LEASH_TURN_RANGE_MASK 0x3fff /* random heading change of a leashed Boo: this minus DEG(45) */
-#define TRS_STARED_AT_MAX_BEARING 0x1568 /* VanishOrAppear: the Boo appears when its heading is further than this from the player's bearing... */
-#define TRS_STARED_AT_MIN_FACING 0x6b58  /* ...or when the player faces it less than this far off: otherwise it fades while stared at */
-#define TRS_WOBBLE_NUMER 8            /* Oscillate: scale wobble is sin * 8 / 100 */
+#define TRS_DEATH_MODE_STAR 0
+#define TRS_DEATH_MODE_STAR_AND_TRAP 1
+#define TRS_DEATH_MODE_VENEER 2
+#define TRS_UNUSED_DEATH_WORD 0xa
+#define TRS_STAR_SPAWN_MODE 4
+#define TRS_LEASH_TURN_RANGE_MASK 0x3fff
+#define TRS_STARED_AT_MAX_BEARING 0x1568
+#define TRS_STARED_AT_MIN_FACING 0x6b58
+#define TRS_WOBBLE_NUMER 8
 #define TRS_WOBBLE_DENOM 100
-#define TRS_FADE_SCALE_BASE 8         /* ApproachTargetOpacityAndUpdateScale: scale is 8/10 of mClsnScale at opacity 0... */
+#define TRS_FADE_SCALE_BASE 8
 #define TRS_FADE_SCALE_DENOM 10
-#define TRS_FADE_SCALE_OPACITY_DENOM 2550 /* ...plus opacity * 2 / 2550, so full size at opacity 255 */
-#define TRS_BIG_BOO_HIDDEN_MATERIAL 2 /* HideMaterial list index of bone 0 hidden on the Big Boos other than the key one */
-#define TRS_KILLED_BY_INVINCIBLE_CHAR 2 /* UpdateKillByInvincibleChar returns 2 once the Boo is killed */
-#define TRS_CHILD_DEATH_VANISHED 2    /* mChildDeaths: 1 while the defeated Boo flies away, 2 once it vanished */
+#define TRS_FADE_SCALE_OPACITY_DENOM 2550
+#define TRS_BIG_BOO_HIDDEN_MATERIAL 2
+#define TRS_KILLED_BY_INVINCIBLE_CHAR 2
+#define TRS_CHILD_DEATH_VANISHED 2
 #define TRS_VARIANT_NUM_WRAP 0x100
 #define TRS_VARIANT_IN(v, lo, hi) ((unsigned)(unsigned char)((v) + (TRS_VARIANT_NUM_WRAP - (lo))) <= (unsigned)((hi) - (lo)))
-#define TRS_MIN_STARS_FOR_RED_COIN 3  /* the red-coin Boos need at least this many stars to exist */
-#define TRS_CAP_TYPE_MASK 7           /* mCapId's low three bits: the cap kind (TRS_NO_CAP is 6) */
-#define TRS_LEASH_PARAM_SHIFT 8       /* param1 bits 8..15 count the leash distance in hundreds of units */
+#define TRS_MIN_STARS_FOR_RED_COIN 3
+#define TRS_CAP_TYPE_MASK 7
+#define TRS_LEASH_PARAM_SHIFT 8
 #define TRS_LEASH_PARAM_MASK 0xff
 #define TRS_LEASH_DIST_UNIT FX32_CONST(100)
-#define TRS_TERESA_SPAWN_AREA 2       /* the one Teresa-house Boo with x = 3000 sits in area 2 */
+#define TRS_TERESA_SPAWN_AREA 2
 #define TRS_YOSHI_EAT_TERESA YOSHI_EAT_CARRY
 
-/* UpdateChildSpawner's mState. */
 #define SPAWNER_STATE_SPAWN 0
 #define SPAWNER_STATE_COOLDOWN 1
 #define SPAWNER_STATE_DONE 2
 
-/* UpdateScriptedPathBoo's mState. */
 #define PATH_BOO_STATE_HIDDEN 0
 #define PATH_BOO_STATE_WAIT_PLAYER 1
 #define PATH_BOO_STATE_FLY_OUT 2
@@ -381,7 +311,6 @@ void PlayBank3SoundAtPosition(unsigned int a, const Vector3 *p);
 #define PATH_BOO_STATE_FLY_AWAY 5
 #define PATH_BOO_STATE_GONE 6
 
-/* UpdateDefeated's mSubState. */
 #define DEFEATED_STEP_START_TALK 0
 #define DEFEATED_STEP_MESSAGE 1
 #define DEFEATED_STEP_COUNT_KILL 2
@@ -389,7 +318,6 @@ void PlayBank3SoundAtPosition(unsigned int a, const Vector3 *p);
 #define KEY_BOO_STATE_INTRO 7
 #define KEY_BOO_STATE_TALK 8
 
-/* daTrs_c::mState for the Big Boo (UpdateBigBoo). */
 #define BIG_BOO_STATE_INACTIVE 0
 #define BIG_BOO_STATE_CHASE 1
 #define BIG_BOO_STATE_BOUNCED_ON 2
@@ -397,16 +325,11 @@ void PlayBank3SoundAtPosition(unsigned int a, const Vector3 *p);
 #define BIG_BOO_STATE_DEFEATED 4
 #define BIG_BOO_STATE_APPROACH 5
 
-
-
-/* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_CLIP_RENDER 0x2
 #define MFLAG_YOSHI_MOUTH_B 0x40000
 
 extern void Sound_SetRange6(void);
 
-/* Actor ids this file spawns, finds or compares (the names are the ones in
-   symbols/actor_debug_names.tsv). */
 enum TrsActorID {
     TRS_ID_KAIDAN        = 0x41,
     TRS_ID_MERRYGOROUND  = 0x9f,
@@ -422,8 +345,6 @@ enum TrsActorID {
     TRS_ID_END_OF        = 0x187
 };
 
-/* mBooFlags' bits as masks on mTrsFlags, the same halfword, for the sites that
-   read-modify-write it whole (see BooFlags16 in daTrs_c.h for what each bit does). */
 enum TrsFlag {
     TRS_FLAG_LIMIT_Z               = 0x1,
     TRS_FLAG_CARRYING              = 0x2,
@@ -455,7 +376,6 @@ int daTrs_c::OnAimedAtWithEgg() {
 }
 
 void daTrs_c::UpdateClsnOffset() {
-
     int *p;
     this->mClsnOff.x = 0;
     this->mClsnOff.y = 0;
@@ -473,7 +393,6 @@ void daTrs_c::UpdateClsnOffset() {
 }
 
 int daTrs_c::IsPlayerBeyondLimit() {
-
     Vector3 vec;
     daPly_c *p;
 
@@ -493,7 +412,6 @@ int daTrs_c::IsPlayerBeyondLimit() {
 }
 
 void daTrs_c::SpawnStarMarker() {
-
     if (this->mBooDefeatCount < TRS_BOOS_TO_DEFEAT) return;
     if (this->mSpawnedActorID != 0) return;
     this->mFoundActor =
@@ -503,7 +421,6 @@ void daTrs_c::SpawnStarMarker() {
 }
 
 void daTrs_c::BeginDefeat() {
-
     if (this->mBooFlags.hitByParam3Player) {
         this->mState = BOO_STATE_NONLETHAL_HIT;
     } else {
@@ -528,7 +445,6 @@ void daTrs_c::BeginDefeat() {
 }
 
 unsigned char daTrs_c::IsTrapOccupied() {
-
     unsigned int id = this->mCachedActorID;
     if(id==0) return 0;
     daTrsTrap_c *a = (daTrsTrap_c *)dActor_c::FindWithID(id);
@@ -537,7 +453,6 @@ unsigned char daTrs_c::IsTrapOccupied() {
 }
 
 void daTrs_c::UpdatePose() {
-
     struct Vector3 pos, t1, t2;
     s16 ang;
 
@@ -593,11 +508,7 @@ static inline int IsActorID(dActor_c *actor, int id) {
     return actor->actorID == id;
 }
 
-/* Per frame, last in Behavior: pose the carried item, the model (bone-driven
-   while dying, state 3) and the drop shadow, then the cap and the collider
-   offset. Variant 0xf uses UpdatePose instead. */
 void daTrs_c::UpdateModelAndShadow() {
-
     Vector3_16 rot;
     Vector3 t1;
     Vector3 t2;
@@ -652,34 +563,22 @@ void daTrs_c::UpdateModelAndShadow() {
     this->mCapPos.y = this->mClsnOff.y + FX_MUL(this->mScale.x, FX32_CONST(96));
     pos = this->mCapPos;
     {
-        /* The angle triple copies as two halfword loads, then two stores, then
-           the third pair: two named u16 temps for x and y reproduce that; a
-           Vector3_16 struct copy or three direct member copies alternate
-           load/store (and the s16-typed copy sign-extends, ldrsh).
-           Kept: `rot = this->mAngle;` is memberwise ldrsh/strh, 4 words off. */
         u16 ax = *(u16 *)&this->mAngle.x;
         u16 ay = *(u16 *)&this->mAngle.y;
         rot.y = ay;
         rot.x = ax;
         rot.z = *(u16 *)&this->mAngle.z;
     }
-    /* equal-arm ternary: the rot address (r2) is set up before pos (r1), as in the ROM */
     UpdateCapPos(pos, this ? rot : rot);
     UpdateClsnOffset();
 }
 
-
 void daTBasket_c::UpdateBasketShadow() {
-
     Matrix4x3_FromTranslation(&this->mModel.mat4x3, this->mPos.x >> 3, this->mPos.y >> 3,
                               this->mPos.z >> 3);
     DropShadowRadHeight(this->mShadowModel, this->mModel.mat4x3, FX32_CONST(100), FX32_CONST(100), TRS_SHADOW_ALPHA);
 }
 
-
-/* Behavior handler for variant 4 (needs 15 stars): the scripted-path Boo.
-   Hidden until canAppear, then waits for the player within 0x3e8000, flies
-   a fixed path and fades. */
 void daTrs_c::UpdateStarGatedPathBoo() {
     Vector3 v;
     int a;
@@ -721,8 +620,6 @@ void daTrs_c::UpdateStarGatedPathBoo() {
         v.x = -t;
         v.z = -FX32_CONST(9000);
         if (this->mPos.z < -FX32_CONST(5000)) {
-            /* invert: laundered RMW as THEN, plain zero as ELSE
-               -> movls/strbls + bls + unpredicated RMW */
             if (this->mOpacity > TRS_OPACITY_STEP) {
                 this->mOpacity -= TRS_OPACITY_STEP;
             } else {
@@ -736,16 +633,9 @@ void daTrs_c::UpdateStarGatedPathBoo() {
     Oscillate(1);
 }
 
-/* N64: obj_set_secondary_camera_focus (gSecondCameraFocus = o). Empty here.
-   Its one caller is UpdateBigBooInactive's branch for variants 0xc and 0xf,
-   which then sets the kill count to 10, as N64 big_boo_act_0 does for the
-   balcony Big Boo. */
 void daTrs_c::SetSecondaryCameraFocus() {}
 
-/* Behavior handler for variant 3: spawns TERESA children (param 0xfff1)
-   while fewer than two are alive, five at most. */
 void daTrs_c::UpdateChildSpawner() {
-
     unsigned char st;
 
     this->mTrsFlags &= ~TRS_FLAG_VISIBLE;
@@ -782,9 +672,7 @@ void daTrs_c::UpdateChildSpawner() {
     }
 }
 
-/* Behavior handler for variant 5: the Boo carrying the cage (T_BASKET). */
 void daTrs_c::UpdateCageBoo() {
-
     switch(this->mState){
     case BOO_STATE_INACTIVE:
         UpdateCageInactive();
@@ -812,7 +700,6 @@ void daTrs_c::UpdateCageNonlethalHit() {
 }
 
 void daTrs_c::UpdateCageDying() {
-
     if (UpdateDuringDeath() == 0)
         return;
     this->MarkForDestruction();
@@ -826,7 +713,6 @@ void daTrs_c::UpdateCageBouncedOn() {
 }
 
 void daTrs_c::UpdateCageChase() {
-
     this->mBooFlags.hitByParam3Player = 0;
     if (this->mChaseDelay == 0) {
         ChaseMario(TRS_CHASE_DY_UNITS, TRS_CAGE_CHASE_TURN_RATE, FX32_CONST(0.5));
@@ -861,7 +747,6 @@ void daTrs_c::UpdateCageChase() {
 }
 
 int daTrs_c::UpdateCageInactive() {
-
     this->mBigBooID = 0;
     this->mTargetOpacity = TRS_OPACITY_FULL;
     this->mClsnScale = FX32_CONST(2.0);
@@ -875,11 +760,7 @@ int daTrs_c::UpdateCageInactive() {
     return r;
 }
 
-/* Behavior handler for variant 0xb: the scripted-path Boo. Hidden until
-   canAppear, then waits for the player within 0x258000, flies a fixed path
-   (hopping in state 4), then vanishes (opacity 0, hidden). */
 void daTrs_c::UpdateScriptedPathBoo() {
-
     Vector3 target = this->mHomePos;
     s16 r4 = TRS_LEASH_TURN_RATE;
 
@@ -953,7 +834,6 @@ void daTrs_c::UpdateScriptedPathBoo() {
     Oscillate(1);
 }
 
-/* Behavior handler for variant 0xf: the Big Boo that leaves the OBJ_KEY. */
 void daTrs_c::UpdateKeyBigBoo() {
     switch (this->mState) {
     case KEY_BOO_STATE_INIT:
@@ -996,7 +876,6 @@ void daTrs_c::UpdateKeyBigBoo() {
 }
 
 void daTrs_c::UpdateKeyBooRelocate() {
-
     Vector3 pos = this->mPos;
 
     if (this->mRelocateTimer != 0)
@@ -1049,7 +928,6 @@ void daTrs_c::UpdateKeyBooRelocate() {
 #undef New
 
 void daTrs_c::RelocateAwayFromPlayer() {
-
     struct Vector3 ppos;
     struct Vector3 npos;
     char *p;
@@ -1086,7 +964,6 @@ void daTrs_c::RelocateAwayFromPlayer() {
 }
 
 void daTrs_c::UpdateKeyBooDefeated() {
-
     Stop();
     unsigned short v = this->mStateTimer;
     if (v > TRS_KEY_DROP_FRAME)
@@ -1098,7 +975,6 @@ void daTrs_c::UpdateKeyBooDefeated() {
 }
 
 void daTrs_c::UpdateKeyBooHit() {
-
     if (this->mStateTimer == 0)
         this->mHitPoints--;
 
@@ -1184,7 +1060,6 @@ void daTrs_c::UpdateKeyBooHit() {
 }
 
 void daTrs_c::UpdateKeyBooTalk() {
-
     Vector3 v;
 
     switch (this->mSubState) {
@@ -1236,7 +1111,6 @@ void daTrs_c::UpdateKeyBooTalk() {
 }
 
 void daTrs_c::UpdateKeyBooIntro() {
-
     s16 v[3];
     Vector3 w;
     dCamera_c *cam;
@@ -1276,7 +1150,7 @@ void daTrs_c::UpdateKeyBooIntro() {
         this->mTalkCamPos.z = w.z;
         this->mTalkCamPos.x -= FX32_CONST(60) - (w.x / 8);
         this->mTalkCamPos.y = FX32_CONST(100);
-        this->mTalkCamPos.z -= FX32_CONST(100) - (w.x / 6); /* the camera trails the player by a sixth of its x */
+        this->mTalkCamPos.z -= FX32_CONST(100) - (w.x / 6);
         this->mTalkCamLook.x = w.x;
         this->mTalkCamLook.y = w.y;
         this->mTalkCamLook.z = w.z;
@@ -1336,9 +1210,9 @@ void daTrs_c::UpdateKeyBooIntro() {
             }
         }
         w = this->mTalkPlayer->mPos;
-        this->mTalkCamLook.z += FX32_CONST(80) - (w.x / 3); /* ...and a third of it here */
+        this->mTalkCamLook.z += FX32_CONST(80) - (w.x / 3);
         this->mPos.x = w.x - FX32_CONST(200);
-        this->mPos.z = (this->mTalkCamLook.z + FX32_CONST(300)) - ((w.x * 2) / 3); /* the Boo trails by two thirds */
+        this->mPos.z = (this->mTalkCamLook.z + FX32_CONST(300)) - ((w.x * 2) / 3);
         this->mTalkCamPos.x = w.x - FX32_CONST(130);
         this->mTalkCamPos.z = w.z - FX32_CONST(50);
         this->mStateTimer = 0;
@@ -1368,7 +1242,6 @@ void daTrs_c::UpdateKeyBooIntro() {
         return;
     }
     case INTRO_STEP_FADE_IN:
-        /* invert so ELSE (=0xff) is predicated and THEN (RMW) is branched (codegen 6c) */
         if (this->mOpacity + TRS_OPACITY_FADE_IN_STEP < TRS_OPACITY_FULL) {
             this->mOpacity += TRS_OPACITY_FADE_IN_STEP;
         } else {
@@ -1497,7 +1370,6 @@ void daTrs_c::UpdateKeyBooAttack() {
 }
 
 void daTrs_c::UpdateKeyBooChase() {
-
     short a;
     int b;
     int r;
@@ -1549,13 +1421,12 @@ void daTrs_c::UpdateKeyBooChase() {
     this->mAnmModel.SetAnim((BCA_File *)gBossTeresaFireStAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
     {
         unsigned int rnd = RandomIntInternal(&gActorRng.value);
-        this->mAttackRepeats = (u8)((rnd >> 0x10) % 3); /* fire breaths in a row: 0 to 2 extra */
+        this->mAttackRepeats = (u8)((rnd >> 0x10) % 3);
     }
     this->mHorzSpeed = 0;
 }
 
 void daTrs_c::UpdateKeyBooInit() {
-
     s32 scale;
 
     this->mState = KEY_BOO_STATE_INTRO;
@@ -1580,10 +1451,7 @@ void daTrs_c::UpdateKeyBooInit() {
     this->mFlags &= ~MFLAG_CLIP_RENDER;
 }
 
-
-/* Behavior handler for variants 0xc/0xd/0xe: the Big Boo. */
 void daTrs_c::UpdateBigBoo() {
-
     if (this->mSoundCount != 0) {
         if (this->mVariant == TRS_VARIANT_BIG_MERRY_GO_ROUND) {
             if (this->mSoundCount < TRS_BIG_BOO_MUSIC_FRAMES) {
@@ -1681,7 +1549,6 @@ void daTrs_c::UpdateBigBooDefeated() {
 }
 
 void daTrs_c::UpdateBigBooHit() {
-
     if (this->mStateTimer == 0) {
         if (!this->mBooFlags.hitByParam3Player) {
             this->mHitPoints--;
@@ -1708,7 +1575,6 @@ void daTrs_c::UpdateBigBooHit() {
 }
 
 void daTrs_c::SpawnKey() {
-
     struct Vector3 v;
     v.x = this->mPos.x;
     int y = this->mPos.y;
@@ -1724,7 +1590,6 @@ void daTrs_c::SpawnKey() {
 }
 
 void daTrs_c::AwardStarAndArmTrap() {
-
     AwardStar();
     unsigned int id = this->mCachedActorID;
     if (id == 0) return;
@@ -1738,12 +1603,10 @@ void daTrs_c::AwardStarAndArmTrap() {
 }
 
 void daTrs_c::AwardStarVeneer() {
-
     AwardStar();
 }
 
 void daTrs_c::AwardStar() {
-
     Vector3 v;
     void *p;
     unsigned int id;
@@ -1770,13 +1633,11 @@ void daTrsIcon_c::SpawnTrackedStar(const Vector3 &pos) {
 }
 
 void daTrs_c::UpdateBigBooBouncedOn() {
-
     if (UpdateAfterBouncedOn(TRS_BOUNCED_WOBBLE_SCALE))
         this->mState = BIG_BOO_STATE_CHASE;
 }
 
 void daTrs_c::UpdateBigBooChase() {
-
     short a2;
     int a3;
     int r5v;
@@ -1821,8 +1682,6 @@ void daTrs_c::UpdateBigBooChase() {
 }
 
 void daTrs_c::UpdateBigBooInactive() {
-
-    /* ROM: beq body on ==0xc; bne after on !=0xf  =>  body when 0xc OR 0xf */
     if (this->mVariant == TRS_VARIANT_BIG_GHOST_HUNT ||
         this->mVariant == TRS_VARIANT_BIG_KEY) {
         SetSecondaryCameraFocus();
@@ -1844,7 +1703,6 @@ void daTrs_c::UpdateBigBooInactive() {
         this->mClsnScale =
             sBigBooClsnScaleByVariant[this->mVariant - TRS_VARIANT_BIG_GHOST_HUNT];
         scale = this->mClsnScale;
-        /* the Vector3 temporary's stack home is the frame's 12 spare bytes */
         this->mScale = Vector3(scale, scale, scale);
 
         this->mAnmModel.SetPolygonID(TRS_POLYGON_ID_TRANSLUCENT);
@@ -1883,10 +1741,7 @@ void daTrs_c::UpdateBigBooInactive() {
     }
 }
 
-/* Behavior handler for variant 8, the leashed Boo: its own inactive (0) and
-   chase (1) states, then UpdateBoo's states 2..4. */
 void daTrs_c::UpdateLeashedBoo() {
-
     switch(this->mState){
     case BOO_STATE_INACTIVE:
         UpdateLeashedInactive();
@@ -1907,10 +1762,7 @@ void daTrs_c::UpdateLeashedBoo() {
     ApproachTargetOpacityAndUpdateScale();
 }
 
-
-/* Behavior handler for variants 0/1/2/6/9/10: the chasing Boo. */
 void daTrs_c::UpdateBoo() {
-
     switch (this->mState) {
     case BOO_STATE_INACTIVE:
         UpdateInactive();
@@ -1937,14 +1789,7 @@ void daTrs_c::UpdateBoo() {
     ApproachTargetOpacityAndUpdateScale();
 }
 
-/* UpdateBoo's state 5, entered after the death spin. A variant 2 Boo with a
-   talk player talks first, as N64 boo_act_4's Ghost Hunt Boo does: it counts
-   the kill on its Big Boo, shows message 0xb5 at the fifth kill and 0xb4
-   before that, and at five has the Big Boo spawn its star marker and plays
-   the secret sound. Any other Boo is killed into the death table. Then a
-   Boo carrying a cap (mCapId below 6) is put back at home with the cap. */
 void daTrs_c::UpdateDefeated() {
-
     void *r4;
     u8 st;
 
@@ -1954,7 +1799,7 @@ void daTrs_c::UpdateDefeated() {
         PlayBank3SoundAt(NCS_SE_SCT_CHO_DOWN, &this->mCamSpacePos);
         if ((this->mCapId & TRS_CAP_ID_MASK) >= TRS_NO_CAP)
             return;
-        
+
         {
             void *cap;
             this->mPos.x = this->mHomePos.x;
@@ -1964,8 +1809,7 @@ void daTrs_c::UpdateDefeated() {
             this->mPrevAngle.x = this->mHomeAngleX;
             this->mPrevAngle.y = this->mHomeAngleY;
             this->mPrevAngle.z = this->mHomeAngleZ;
-            /* Kept: mAngle = mPrevAngle and the three member copies
-               each come out a word short of the ROM. */
+
             s16 *src = &this->mPrevAngle.x;
             this->mAngle.x = src[0];
             this->mAngle.y = src[1];
@@ -2031,7 +1875,7 @@ void daTrs_c::UpdateDefeated() {
             this->MarkForDestruction();
             if ((this->mCapId & TRS_CAP_ID_MASK) >= TRS_NO_CAP)
                 return;
-            
+
         {
             void *cap2;
             this->mPos.x = this->mHomePos.x;
@@ -2056,7 +1900,7 @@ void daTrs_c::UpdateDefeated() {
         this->MarkForDestruction();
         if ((this->mCapId & TRS_CAP_ID_MASK) >= TRS_NO_CAP)
             return;
-        
+
         {
             void *cap3;
             this->mPos.x = this->mHomePos.x;
@@ -2081,7 +1925,6 @@ void daTrs_c::UpdateDefeated() {
 }
 
 void daTrs_c::UpdateDying() {
-
     if (!UpdateDuringDeath())
         return;
     if (this->mDeathMode != 0) {
@@ -2095,8 +1938,7 @@ void daTrs_c::UpdateDying() {
         this->mPrevAngle.x = this->mHomeAngleX;
         this->mPrevAngle.y = this->mHomeAngleY;
         this->mPrevAngle.z = this->mHomeAngleZ;
-        /* Kept: mAngle = mPrevAngle and the three member copies
-           each come out a word short of the ROM. */
+
         s16 *src = &this->mPrevAngle.x;
         this->mAngle.x = src[0];
         this->mAngle.y = src[1];
@@ -2115,14 +1957,11 @@ void daTrs_c::UpdateDying() {
 }
 
 void daTrs_c::UpdateBouncedOn() {
-
     if (UpdateAfterBouncedOn(TRS_BOUNCED_WOBBLE_SCALE))
         this->mState = BOO_STATE_CHASE;
 }
 
-/* Variant 8's state 1: UpdateChase, moving by ChaseMarioOnLeash. */
 void daTrs_c::UpdateLeashedChase() {
-
     this->mBooFlags.hitByParam3Player = 0;
     if (this->mStateTimer == 0) {
         unsigned r0 = RandomIntInternal(&gActorRng.value);
@@ -2139,9 +1978,7 @@ void daTrs_c::UpdateLeashedChase() {
     HandleAttackStatus();
 }
 
-
 void daTrs_c::UpdateChase() {
-
     this->mTrsFlags &= ~TRS_FLAG_HIT_BY_PARAM3_PLAYER;
     if (this->mStateTimer == 0) {
         u32 r0 = RandomIntInternal(&gActorRng.value);
@@ -2159,26 +1996,23 @@ void daTrs_c::UpdateChase() {
 #undef M
 
 void daTrs_c::UpdateNonlethalHit() {
-
     if (UpdateDuringNonlethalHit(TRS_HIT_WOBBLE_SCALE))
         this->mState = BOO_STATE_CHASE;
 }
 
 void daTrs_c::UpdateEmerge() {
-
     this->mBooFlags.hitByParam3Player = 0;
     if (this->mStateTimer >= TRS_UPDATE_EMERGE_STATE_TIMER_FRAMES_LIMIT) {
         this->mState = BOO_STATE_CHASE;
     } else {
         this->mSpeed.y = 0;
-        this->mHorzSpeed = 0x7ccc; /* forward speed of an emerging Boo, about 7.8 */
+        this->mHorzSpeed = 0x7ccc;
         Oscillate(0);
     }
     HandleAttackStatus();
 }
 
 void daTrs_c::UpdateCarriedItemPos() {
-
     if (!this->mBooFlags.carrying)
         return;
 
@@ -2192,7 +2026,6 @@ void daTrs_c::UpdateCarriedItemPos() {
 }
 
 void daTrs_c::HandleAttackStatus() {
-
     int r4 = GetAttackStatus();
     if (ShouldBeStopped() != 0)
         this->mState = BOO_STATE_INACTIVE;
@@ -2204,9 +2037,7 @@ void daTrs_c::HandleAttackStatus() {
     BeginDefeat();
 }
 
-/* Variant 8's state 0: stop and start chasing at once. */
 void daTrs_c::UpdateLeashedInactive() {
-
     Stop();
     this->mState = BOO_STATE_CHASE;
     this->mClsnScale = FX32_CONST(1.0);
@@ -2214,7 +2045,6 @@ void daTrs_c::UpdateLeashedInactive() {
 }
 
 void daTrs_c::UpdateInactive() {
-
     if (this->mDeathMode == TRS_DEATH_MODE_VENEER) this->mUnusedDeathWord = TRS_UNUSED_DEATH_WORD;
     Stop();
     FindParentBigBoo();
@@ -2226,10 +2056,7 @@ void daTrs_c::UpdateInactive() {
     this->mTargetOpacity = TRS_OPACITY_FULL;
 }
 
-/* Resolve the trap (MERRYGOROUND) once into mCachedActorID, which
-   IsTrapOccupied and AwardStarAndArmTrap read. */
 void daTrs_c::FindTrap(unsigned int id) {
-
     void* r = (void*)this->mCachedActorID;
     if (r != 0) return;
     void *a = dActor_c::FindWithActorID(id, 0);
@@ -2241,7 +2068,6 @@ void daTrs_c::FindTrap(unsigned int id) {
 }
 
 void daTrs_c::FindParentBigBoo() {
-
     unsigned int id;
     dActor_c *a;
     if (this->mBigBooID != 0) return;
@@ -2257,9 +2083,6 @@ void daTrs_c::FindParentBigBoo() {
     this->mBigBooID = a->uniqueID;
 }
 
-/* ChaseMario on the mLeashDist leash. Past the leash, head home. With the
-   player inside the leash, turn to the player. Otherwise wander, picking a
-   new heading every 90..153 frames. */
 void daTrs_c::ChaseMarioOnLeash(int unused, s16 a2, int a3) {
     if (VanishOrAppear() != 0) {
         if (Vec3_HorzDist(&this->mPos, &this->mHomePos) >= this->mLeashDist) {
@@ -2295,7 +2118,6 @@ void daTrs_c::ChaseMarioOnLeash(int unused, s16 a2, int a3) {
 }
 
 void daTrs_c::ChaseMario(int a1, short a2, int a3) {
-
     int thresh;
     short angle;
 
@@ -2313,7 +2135,7 @@ void daTrs_c::ChaseMario(int a1, short a2, int a3) {
         {
             unsigned char st = this->mVariant;
             if (st == TRS_VARIANT_BIG_KEY || st == TRS_VARIANT_PLAIN_BOO)
-                thresh = 0x7fffffff; /* never gives up the chase */
+                thresh = 0x7fffffff;
             else
                 thresh = FX32_CONST(1500);
         }
@@ -2358,7 +2180,6 @@ void daTrs_c::ChaseMario(int a1, short a2, int a3) {
 }
 
 void daTrs_c::SetVelFromPlayerVel(int a, int b) {
-
     int h = b >> 1;
     int pv = this->mClosestPlayer->mHorzSpeed;
     int m = FX_MUL(a, h);
@@ -2386,7 +2207,6 @@ static inline int IsPlayerActor(dActor_c *actor) {
 }
 
 int daTrs_c::GetAttackStatus() {
-
     dActor_c *actor;
     daPly_c *player;
     u32 id;
@@ -2480,7 +2300,6 @@ int daTrs_c::GetAttackStatus() {
 }
 
 int daTrs_c::UpdateDuringDeath() {
-
     Vector3 v, w;
 
     if (this->mStateTimer == 0) {
@@ -2567,7 +2386,6 @@ int daTrs_c::UpdateAfterBouncedOn(int arg) {
 }
 
 void daTrs_c::ResetAfterHit() {
-
     this->mPrevAngle.y = this->mPreKnockbackAngleY;
     this->mBooFlags.followHeading = 1;
 }
@@ -2605,7 +2423,6 @@ void daTrs_c::SetMoveYawForDuringHit(int cond) {
 }
 
 int daTrs_c::VanishOrAppear() {
-
     int r6 = GetSubtraction(this->mAngleToPlayer, this->mPrevAngle.y);
     int r0 = GetSubtraction(this->mPrevAngle.y, this->mClosestPlayer->mAngle.y);
     int ret = 0;
@@ -2627,11 +2444,9 @@ int daTrs_c::VanishOrAppear() {
 }
 
 void daTrs_c::EmptyOscillateStep() {
-
 }
 
 void daTrs_c::Oscillate(int force) {
-
     if (mOpacity != TRS_OPACITY_FULL && force == 0)
         return;
     mScale.x = mClsnScale + (FX_SinIdx(mWobblePhase >> 4) << 3) / TRS_WOBBLE_DENOM;
@@ -2643,7 +2458,6 @@ void daTrs_c::Oscillate(int force) {
 }
 
 void daTrs_c::ApproachTargetOpacityAndUpdateScale() {
-
     u8 cur = this->mOpacity;
     u8 tgt = this->mTargetOpacity;
     int v;
@@ -2678,11 +2492,7 @@ void daTrs_c::ApproachTargetOpacityAndUpdateScale() {
     this->mdCcAcPos_c.height = this->mClsnHeight * v;
 }
 
-/* Behavior handler for variant 7: spawns three TERESA (param 0xfff6, random
-   yaw) at fixed offsets and removes itself; below 15 stars it only removes
-   itself. */
 void daTrs_c::SpawnCourtyardBooTriplet() {
-
     Vector3 pos;
     Vector3 spawnPos;
     Vector3_16 rot;
@@ -2716,7 +2526,6 @@ static inline int IsInYoshiMouth(dActor_c *actor) {
 }
 
 int daTrs_c::ShouldBeActive() {
-
     int r4;
     int v;
     if (IsActorID(this, TRS_ID_BOSS_TERESA) && this->mVariant != TRS_VARIANT_BIG_KEY) {
@@ -2739,7 +2548,6 @@ int daTrs_c::ShouldBeActive() {
 }
 
 int daTrs_c::ShouldBeStopped() {
-
     unsigned char v = this->mVariant;
     if (v == TRS_VARIANT_BIG_MERRY_GO_ROUND || v == 1) {
         return IsTrapOccupied() == 0;
@@ -2748,7 +2556,6 @@ int daTrs_c::ShouldBeStopped() {
 }
 
 void daTrs_c::Stop() {
-
     this->mHorzSpeed = 0;
     this->mSpeed.y = 0;
     this->mVertAccel = 0;
@@ -2918,8 +2725,6 @@ int daTrs_c::Behavior()
 
     mAreaId = -1;
     if (mSoundCount == 0) {
-        /* Area-reset: when the home area is not showing or the leave test
-           (daTrs_c::IsPlayerBeyondLimit) passes, an undefeated Boo goes back to its home. */
         if ((IsAreaShowing(mAreaIdx) == 0) || (IsPlayerBeyondLimit() != 0)) {
             if (mBooFlags.defeated == 0) {
                 prev = &mPrevAngle;
@@ -3104,7 +2909,6 @@ int daTrs_c::Behavior()
     return 1;
 }
 
-
 int daTBasket_c::Behavior()
 {
     int onGround = 0;
@@ -3147,10 +2951,6 @@ int daTBasket_c::Behavior()
     return 1;
 }
 
-/* InitResources drops param1's cap nibble with a read through this
-   accessor. A plain `param1 &= 0xfff` lets mwccarm CSE the field address
-   (addlt r2,r4,#8 + [r2], 0x9a4 of 0x9a0); the cartridge stores to
-   [r4,#8] directly. */
 inline u32 daTrs_c::GetParam1() const {
     return param1;
 }
@@ -3183,9 +2983,9 @@ int daTrs_c::InitResources()
         mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gBossTeresaModelFile), 1, 1);
         mAnmModel.SetAnim((BCA_File *)gBossTeresaWaitAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
         mHitPoints = TRS_MAX_HIT_POINTS;
-        mClsnRadius = 0xc8; /* collision radius, units */
-        mClsnHeight = 0x104; /* collision height, units */
-        mClsnZBias = -0x14000; /* collision depth offset */
+        mClsnRadius = 0xc8;
+        mClsnHeight = 0x104;
+        mClsnZBias = -0x14000;
         zBias = mClsnZBias;
         mClsnOff.x = 0;
         mClsnOff.y = 0;
@@ -3203,21 +3003,21 @@ int daTrs_c::InitResources()
         mAnmModel.SetAnim((BCA_File *)gTeresaWaitAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
         mHitPoints = 1;
         if (mVariant == TRS_VARIANT_CAGE) {
-            mClsnZBias = -0x24000; /* collision depth offset */
+            mClsnZBias = -0x24000;
             zBias = mClsnZBias;
             mClsnOff.x = 0;
             mClsnOff.y = 0;
             mClsnOff.z = zBias;
-            mClsnRadius = 0x43; /* collision radius, units */
-            mClsnHeight = 0x5a; /* collision height, units */
+            mClsnRadius = 0x43;
+            mClsnHeight = 0x5a;
         } else {
-            mClsnZBias = -0x14000; /* collision depth offset */
+            mClsnZBias = -0x14000;
             zBias = mClsnZBias;
             mClsnOff.x = 0;
             mClsnOff.y = 0;
             mClsnOff.z = zBias;
-            mClsnRadius = 0x4a; /* collision radius, units */
-            mClsnHeight = 0x64; /* collision height, units */
+            mClsnRadius = 0x4a;
+            mClsnHeight = 0x64;
         }
         mdCcAcPos_c.Init(this, mClsnOff, mClsnRadius << 0xc, mClsnHeight << 0xc, DCC_ENEMY, TRS_HIT_MASK);
         if (gCurrentSublevel == SUBLEVEL_TERESA_HOUSE && mPos.x == FX32_CONST(3000) && mAreaId == TRS_TERESA_SPAWN_AREA) {
@@ -3323,9 +3123,7 @@ int daTrs_c::InitResources()
             MarkForDestruction();
             return 1;
         }
-        /* gCurrentEntranceId is LAST_ENTRANCE_ID. When it is 0 the cage (mCarriedID
-           is T_BASKET here) is spawned at once, muted; if that Spawn succeeds
-           this Boo is removed. */
+
         if (gCurrentEntranceId == 0) {
             spawned = dActor_c::Spawn(mCarriedID, 0, mPos, 0, mAreaIdx, -1);
             if (spawned != 0) {
@@ -3385,7 +3183,6 @@ int daTrs_c::InitResources()
     return 1;
 }
 
-
 int daTBasket_c::InitResources()
 {
     BMD_File *bmd = dExtSimpleModel_c::LoadFile(gTBasketModelFile);
@@ -3436,10 +3233,6 @@ daTrs_c *daTrs_c_classInit_TERESA() {
     return new daTrs_c();
 }
 
-/* File-scope objects in the order __sinit_ov063_0211e29c builds them: the
- * three model-file handles first, then the four animation-file handles. Each
- * definition emits one construct-and-register pair into .init plus a
- * registration cell in .bss. */
 ModelFile gTeresaModelFile(ASSET_TERESA_BMD);
 ModelFile gTBasketModelFile(ASSET_T_BASKET_BMD);
 ModelFile gBossTeresaModelFile(ASSET_BOSS_TERESA_BMD);
@@ -3448,7 +3241,6 @@ AnimFile gBossTeresaWaitAnimationFile(ASSET_BOSS_TERESA_WAIT_BCA);
 AnimFile gBossTeresaFireAnimationFile(ASSET_BOSS_TERESA_FIRE_BCA);
 AnimFile gBossTeresaFireStAnimationFile(ASSET_BOSS_TERESA_FIRE_ST_BCA);
 
-/* The recoil angle ramp and the trailing class typeinfo pointer. */
 extern char daTrs_c_typeinfo[];
 TrsAngleTable sBooHitRotations = {
     {

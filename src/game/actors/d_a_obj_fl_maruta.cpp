@@ -1,18 +1,3 @@
-//cpp
-/**
- * Lethal Lava Land's rolling log (daObjFlMaruta_c).
- *
- * The volcano flame is the next unit,
- * src/game/actors/d_a_obj_volcano_cannon.cpp, and does not share a function
- * with this one. The 0x80-byte vtable ends; the two words
- * there are the flame's state handlers, not slots of this vtable.
- *
- * _ZTS15daObjFlMaruta_c. _ZTI15daObjFlMaruta_c,
- * one base daObjMaruta_c. _ZTV15daObjFlMaruta_c.
- * Key function is the out-of-line destructor: D1, D0
- * (daObjFlMaruta_c::~daObjFlMaruta_c), under defer_codegen off. D2 is not in the ROM.
- */
-
 #include "SpawnInfo.h"
 #include "decl_Actor.h"
 #include "decl_ActorBase.h"
@@ -30,9 +15,6 @@ extern "C" const ResourceDescriptor sFlMarutaResources;
 
 #pragma defer_codegen off
 
-/* One out-of-line definition; D1 and D0 in cartridge order. THREE vptr
- * stores: its own, daObjMaruta_c's inlined, then dBgActor_c's, then
- * dBgActor_c's dBgW_KcMbg and dExtSimpleModel_c, then dActor_c. */
 daObjFlMaruta_c::~daObjFlMaruta_c()
 {
 }
@@ -45,7 +27,7 @@ int daObjFlMaruta_c::CleanupResources()
 int daObjFlMaruta_c::Behavior()
 {
     mMeshCollider.SetClipRadius(FX32_CONST(1280));
-    return this->UpdateRolling(sFlMarutaMaxRollDistance) & 0xff; /* the state handler returns a byte */
+    return this->UpdateRolling(sFlMarutaMaxRollDistance) & 0xff;
 }
 
 int daObjFlMaruta_c::InitResources()
@@ -57,8 +39,6 @@ daObjFlMaruta_c *daObjFlMaruta_c_classInit(void) {
     return new daObjFlMaruta_c;
 }
 
-/* Definition order is the retail initializer's construction order. */
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum daObjFlMaruta_c_AssetId {
     ASSET_FL_LOG_BMD = 0x05fb,
     ASSET_FL_LOG_KCL = 0x05fc

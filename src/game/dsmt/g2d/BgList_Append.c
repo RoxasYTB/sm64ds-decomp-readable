@@ -1,6 +1,5 @@
 #include "Ov007BgLayer.h"
 
-/* Appends layer to the list. */
 void BgList_Append(Ov007BgList *list, Ov007BgLayer *layer) {
     if (list->head == 0) {
         list->tail = layer;

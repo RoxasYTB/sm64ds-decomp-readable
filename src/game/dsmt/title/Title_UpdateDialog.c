@@ -17,11 +17,6 @@ extern void MessageWindow_Close(void);
 extern int MessageWindow_IsOpen(void);
 extern void Menu_Choose(int choice);
 
-/* TITLE_DIALOG, the save-error dialog: opens the message window picked by
- * dialogKind. Once it is shown, any new key press or a fresh tap answers it:
- * a failed file read (only on the way to the file select) erases the files
- * not in use, a failed minigame read writes the minigame data afresh. When
- * the window has closed, the pending choice is replayed. */
 void Title_UpdateDialog(void) {
     if (gMenuWork->states[STATES_STEP]->stateTicks == 0) {
         BgLayer_Scroll(gMenuWork->layerSlots[LAYER_SLOT_MAIN_TEXT]->layer, 0, 0, 0);
@@ -36,7 +31,7 @@ void Title_UpdateDialog(void) {
             return;
         {
             Ov007Pad *pad = gMenuWork->pad;
-            if ((pad->keys & ~pad->prevKeys) == 0) { /* no key newly pressed */
+            if ((pad->keys & ~pad->prevKeys) == 0) {
                 Ov007Touch *touch = gMenuWork->touch;
                 if (touch->cur.touch == 0)
                     return;

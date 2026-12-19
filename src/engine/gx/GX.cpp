@@ -1,39 +1,25 @@
-/* GX -- 3D VRAM uploads (the Nitro SDK's gx_load3d.c).
- * Owns .text: the texture and texture-palette upload
- * family (GX_EndLoadTexPltt .. GX_BeginLoadTex). Below sits GX_LoadBGPltt,
- * the last function of gx_load2d.c (src/engine/gx/GXS.cpp);
- * above is GX_SendFifo48B.
- *
- * A Begin call takes the texture (or texture-palette) banks into LCDC mode and
- * records where their slots appear there; Load copies into that window; End
- * waits for the copy and gives the banks back.
- */
 #include "types.h"
 #include "nitro/gx/gx_load.h"
 #include "nitro/gx/gx_vramcnt.h"
 #include "private/gxdma.h"
 
-/* One row per texture-bank combination (GX_ResetBankForTex's result): the
- * LCDC addresses of the texture slots' first and second blocks and the size of
- * the first block, all in 4 KiB units. */
 typedef struct {
     u16 blk1;
     u16 blk2;
     u16 szBlk1;
 } GXTexStartAddr;
 
-extern int GXi_DmaId;                        // RENDER_DMA_CHANNEL: DMA channel number, -1 if none
-extern const u16 sTexPlttStartAddrTable[8];           // texture-palette LCDC block, by bank combination
-extern const GXTexStartAddr sTexStartAddrTable[]; // texture blocks, by bank combination
+extern int GXi_DmaId;
+extern const u16 sTexPlttStartAddrTable[8];
+extern const GXTexStartAddr sTexStartAddrTable[];
 
 extern "C" {
-
-u32 sTexLCDCBlk1; // texture slots' first LCDC block
-u32 sSzTexBlk1; // size of the first block
-u32 sTexLCDCBlk2; // texture slots' second LCDC block, 0 if contiguous
-u32 sTex; // texture banks taken by BeginLoadTex
-int sTexPltt; // texture-palette banks taken by BeginLoadTexPltt
-u32 sTexPlttLCDCBlk; // texture-palette slots' LCDC block
+u32 sTexLCDCBlk1;
+u32 sSzTexBlk1;
+u32 sTexLCDCBlk2;
+u32 sTex;
+int sTexPltt;
+u32 sTexPlttLCDCBlk;
 
 void GX_BeginLoadTex() {
     sTex = GX_ResetBankForTex();
@@ -42,9 +28,6 @@ void GX_BeginLoadTex() {
     sSzTexBlk1 = sTexStartAddrTable[sTex].szBlk1 << 12;
 }
 
-// A copy that straddles the end of the first block is split into two. That
-// branch tests the DMA channel once for both halves rather than going
-// through the GXi_ helpers, which would test it again before the second.
 void GX_LoadTex(const void *pSrc, u32 destSlotAddr, u32 szByte) {
     void *pLCDC;
     if (sTexLCDCBlk2 == 0) {
@@ -91,15 +74,11 @@ void GX_EndLoadTexPltt() {
     sTexPltt = 0;
     sTexPlttLCDCBlk = 0;
 }
-
-} // extern "C"
-/* Texture-palette VRAM bases, indexed by the bank nibble. */
+}
 extern const u16 sTexPlttStartAddrTable[8] = {
     0, 0x6880, 0x6890, 0x6880, 0x6894, 0, 0x6890, 0x6880,
 };
 
-/* Where each texture-bank combination's two slots live in LCDC space, in
-   4 KiB units, indexed by GX_ResetBankForTex's result. */
 const GXTexStartAddr sTexStartAddrTable[16] = {
     {0x0000, 0x0000, 0x0000}, {0x6800, 0x0000, 0x0000}, {0x6820, 0x0000, 0x0000},
     {0x6800, 0x0000, 0x0000}, {0x6840, 0x0000, 0x0000}, {0x6800, 0x6840, 0x0020},

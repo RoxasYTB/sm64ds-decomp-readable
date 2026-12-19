@@ -1,18 +1,3 @@
-//cpp
-/* The turntable platforms' shared base -- ov002/daObjKaitendai_c.
- * Abstract: slots 0 (InitResources) and 3 (CleanupResources) are pure.
- * Five leaves call InitResourcesFrom / CleanupResourcesFrom with their
- * own file tables. Setup seeds mPrevAngle.z from arg 3 (or mAngle.z when
- * that is non-zero); Behavior advances mPrevAngle.y by that increment.
- * No fields of its own; all five factories pass 0x320.
- *
- * InitResourcesFrom / CleanupResourcesFrom are coined names (slots 0 and 3
- * are pure virtual; the five leaves call these). Nothing in the ROM names
- * them.
- *
- * What stays: abstract class -- no factory, no g_profile row (S14).
- */
-
 #pragma defer_codegen off
 
 #include "daObjKaitendai_c.h"
@@ -21,32 +6,16 @@
 
 #include "ResourceDescriptor.h"
 
-/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
 #define OBJ_KAITENDAI_CLSN_SCALE 0x199
 
-/* No source here: both destructor variants come from the ONE
- * inline body in include/daObjKaitendai_c.h, which the class's descendants need
- * visible to inline its vptr store.
- *
- * The two calls below are never executed. Under `#pragma defer_codegen off`
- * the compiler emits ordinary functions at parse time in source order, so the
- * delete-expression pulls the deleting variant out of line first and the
- * explicit destructor call pulls the complete-object variant out second --
- * the cartridge's D0-then-D1 order, which no deferred form reaches without a
- * D2 the image does not contain. A delete-expression for D0 because
- * dBgActor_c declares Kill, a key function reachable from this class. */
-
-/* Not called. Forces the out-of-line copy of the deleting destructor. */
 void daObjKaitendai_c_EmitDeletingDestructor(daObjKaitendai_c *p) {
     delete p;
 }
 
-/* Not called. Forces the out-of-line copy of the inline destructor. */
 void daObjKaitendai_c_EmitDestructor(daObjKaitendai_c *p) {
     p->~daObjKaitendai_c();
 }
 
-/* Teardown half the five leaves call. */
 int daObjKaitendai_c::CleanupResourcesFrom(ResourceDescriptor *descriptor) {
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
@@ -69,9 +38,6 @@ s32 daObjKaitendai_c::Behavior() {
     return 1;
 }
 
-/* Shared resource setup the five leaves call. Slot 0 is dExtSimpleModel_c::LoadFile,
- * slot 1 is dBgW_Kc::LoadFile, slot 2 is CLPS into SetFile; then bind
- * UpdatePosAndAngs and seed mPrevAngle.z. */
 int daObjKaitendai_c::InitResourcesFrom(ResourceDescriptor *descriptor, s16 angle) {
     s16 y;
 

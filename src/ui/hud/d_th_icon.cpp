@@ -1,38 +1,12 @@
-//cpp
-/* dThIcon_c -- the polymorphic touch-screen icon base, ov001.
- *
- * RTTI names dThIcon_c. Both virtuals are defined out of line here;
- * constructor and destructor are inline in include/dThIcon_c.h, so this
- * TU anchors the vague-linkage group and emits no C1/C2/D0/D1/D2.
- * The unit spans ov001 .text: Select, the pen
- * test TouchArea_Update, Render, Behavior, then Place. The press pulse,
- * dThIcon_c::Press, just below it is defined in d_cap_icon.cpp.
- *
- * FUNCTION ORDER IS THE REVERSE OF THE ROM'S. mwccarm emits one .text
- * section per function, and with codegen deferred -- the default, which
- * this unit leaves alone -- every body is generated at end of file in
- * the reverse of source order. Behavior before Render puts Render first
- * in the object. No optimisation pragma is needed.
- *
- * The field names are coined (see include/dThIcon_c.h); the cartridge
- * carries none. TouchArea_Update is dThIcon_c::TouchArea_Update.
- */
-
 #include "dThIcon_c.h"
 #include "PlayerInput.h"
 #include "LinkSettings.h"
 
 extern int gFrameStep;
 
-/* mTouchKind values TouchArea_Update fires on. */
-#define DTHICON_TOUCH_ON_BEGIN 1 /* a touch that begins inside the box */
-#define DTHICON_TOUCH_ON_ENTER 2 /* the pen moves into the box */
+#define DTHICON_TOUCH_ON_BEGIN 1
+#define DTHICON_TOUCH_ON_ENTER 2
 
-/* Place an icon: store its touch kind, centre and half extents, clear
- * mPressTimer, mOn and mPenInside, arm it at once when the kind is
- * touchable (the latch Behavior applies), and set the press reload to
- * ten. The highest address in this unit, so first in the file. The
- * derived icons in ov004/ov006/ov075 call it from their own Place. */
 void dThIcon_c::Place(int kind, s16 x, s16 y, s16 halfW, s16 halfH) {
     mTouchKind = kind;
     mX = x;
@@ -44,7 +18,7 @@ void dThIcon_c::Place(int kind, s16 x, s16 y, s16 halfW, s16 halfH) {
     mPenInside = 0;
     if (mTouchKind >= 1)
         mReady = 1;
-    mPressTime = 10; /* frames the press pulse lasts */
+    mPressTime = 10;
 }
 
 void dThIcon_c::Behavior() {
@@ -66,9 +40,6 @@ void dThIcon_c::Behavior() {
 
 void dThIcon_c::Render() {}
 
-/* Test player `player`'s pen (the local player when negative) against the
- * icon's box. Fires per mTouchKind: 1 on a touch that begins inside, 2 when
- * the pen enters. Records whether the pen is inside for the next frame. */
 int dThIcon_c::TouchArea_Update(int player) {
     int fired;
     int inside;
@@ -89,7 +60,6 @@ int dThIcon_c::TouchArea_Update(int player) {
     }
     if (inside != 0) {
         kind = this->mTouchKind;
-        /* The unsigned index is load-bearing; a signed one DIFFs. */
         if ((kind == DTHICON_TOUCH_ON_BEGIN && gTouchInfo[player].edge != 0) ||
             (kind == DTHICON_TOUCH_ON_ENTER && this->mPenInside == 0))
             fired = 1;
@@ -98,8 +68,6 @@ int dThIcon_c::TouchArea_Update(int player) {
     return fired;
 }
 
-/* Light the icon a menu has just picked: an unlit icon simply turns on, a
- * lit one plays the press pulse. The lowest address in this unit. */
 void dThIcon_c::Select() {
     if (mOn == 0) {
         mOn = 1;

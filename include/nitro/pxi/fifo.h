@@ -1,24 +1,6 @@
 #ifndef NITRO_PXI_FIFO_H
 #define NITRO_PXI_FIFO_H
 
-/*
- * The inter-processor FIFO, under the Nitro SDK's own names
- * (nitro/pxi/common/fifo.h and regname.h). The bodies are pxi_fifo.c, in
- * src/engine/pxi/PXI_Fifo.c.
- *
- * A FIFO word packs a PXIFifoTag, an error/reply bit and 26 bits of data
- * (PXIFifoMessage). Each library registers one PXIFifoCallback for its tag
- * and polls PXI_IsCallbackReady until the ARM7 side has registered too.
- *
- * This SDK's card library still talks on PXI_FIFO_TAG_FS (11); the later
- * SDK gives it PXI_FIFO_TAG_CARD.
- *
- * The SDK header's inline readiness helpers are left out, the parameters
- * are unnamed and every typedef carries a tag: an inline body, a named
- * parameter or an anonymous type in a shared header costs every including
- * C++ file an @NNN number.
- */
-
 #include "types.h"
 
 #ifdef __cplusplus
@@ -67,7 +49,6 @@ typedef union PXIFifoMessage {
     u32 raw;
 } PXIFifoMessage;
 
-/* (tag, data, err): err is the word's error/reply bit. */
 typedef void (*PXIFifoCallback)(PXIFifoTag, u32, int);
 
 void PXI_InitFifo(void);
@@ -80,4 +61,4 @@ void PXIi_HandlerRecvFifoNotEmpty(void);
 }
 #endif
 
-#endif /* NITRO_PXI_FIFO_H */
+#endif

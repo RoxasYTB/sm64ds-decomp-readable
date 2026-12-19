@@ -1,22 +1,14 @@
-/* Stage data of level 42, "Vs Cross" in the debug stage select (model and collision in
- * the vs4 archive, /ARCHIVE/vs4.narc). The level record dScStage_c loads, its object
- * tables (level-wide, per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
 #include "types.h"
 
-/* The level files the record names: model, collision, minimap tiles and
- * palette, named after their ROM paths. */
 enum {
     FILE_VS_CROSS_ALL_BMD = 0x9402,
     FILE_VS_CROSS_KCL = 0x9400,
     FILE_VS_CROSS_ICG_BIN = 0x9403,
     FILE_VS_CROSS_ICL_BIN = 0x9404,
 };
-
-/* Definition order is what makes the compiler's size sort match address order.
- */
 
 extern u16 sVsCrossMinimapTiles[1];
 extern ObjTable sVsCrossArea0ObjTable;
@@ -99,7 +91,6 @@ ViewEntry sVsCrossViews[4] = {
 };
 
 StandardEntry sVsCrossEntrances[4] = {
-    /* 0: from Main Garden Map, sMainGardenExits[1] */
     {0x0000, (s16)0xf6a0, 0x09c4, (s16)0xf95c, 0x0000, 0x2000, 0x0000, 0x0518},
     {0x0000, (s16)0xfaba, 0x09c4, (s16)0xf736, 0x0000, 0x2000, 0x0000, 0x0510},
     {0x0000, (s16)0xf95c, 0x09c4, (s16)0xf6a0, 0x0000, 0x2000, 0x0000, 0x0508},

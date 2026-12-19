@@ -1,30 +1,9 @@
-//cpp
-/* OS arenas (the Nitro SDK's os_arena.c), arm9 .text.
- *
- * pret/pokediamond's NitroSDK OS_arena.c defines, in this order:
- * OS_InitArena, OS_InitArenaEx, OS_GetArenaHi, OS_GetArenaLo,
- * OS_GetInitArenaHi, OS_GetInitArenaLo, OS_SetArenaHi, OS_SetArenaLo,
- * OS_AllocFromArenaLo, OS_AllocFromArenaHi. mwccarm defers C bodies and emits
- * them in reverse, so the ROM runs bottom-up from OS_AllocFromArenaLo to
- * OS_InitArena. Nothing calls
- * OS_AllocFromArenaHi, so the linker dropped it.
- *
- * The arena bounds live in the OSArenaInfo block shared with the ARM7
- * (HW_ARENA_INFO_BUF): lo[9], then hi[9].
- *
- * This SDK is older than pret's. Its OS_InitArenaEx sets up the main-ex
- * arena only on an 8 MB console and opens protection region 1 over it; its
- * OS_GetInitArenaLo / OS_GetInitArenaHi return the bounds the hardware and the
- * link give: fixed memory-map addresses, and the lcf's SDK_MAIN_ARENA_LO and
- * SDK_SECTION_ARENA_*_START, where main and its overlays, the ITCM and the DTCM end.
- */
 #include "types.h"
 #include "nitro/os/protectionRegion.h"
 #include "nitro/hw/mmap_tcm.h"
 #include "nitro/hw/mmap_shared.h"
 #include "nitro/os/emulator.h"
 
-/* OSArenaId */
 #define OS_ARENA_MAIN 0
 #define OS_ARENA_MAINEX 2
 #define OS_ARENA_ITCM 3
@@ -32,19 +11,14 @@
 #define OS_ARENA_SHARED 5
 #define OS_ARENA_WRAM_MAIN 6
 
-/* This SDK's main arena ceiling (the game maps its DTCM at the same address). */
 #define OSi_MAIN_ARENA_HI_DEFAULT (HW_MAIN_MEM + 0x003c0000)
 
 #define OSi_ARENA_LO ((unsigned int *)HW_ARENA_INFO_BUF)
 #define OSi_ARENA_HI ((unsigned int *)(HW_ARENA_INFO_BUF + 9 * sizeof(unsigned int)))
 
 extern "C" {
-
-/* NitroSDK linker constants: the address is the value (the LCF assigns
- * SDK_SYS_STACKSIZE = 0 and SDK_IRQ_STACKSIZE = 0x600). */
 extern void SDK_IRQ_STACKSIZE(void);
 extern void SDK_SYS_STACKSIZE(void);
-/* ...and the arena starts the LCF defines (tools/modbuild/lcfsyms.py). */
 extern void SDK_MAIN_ARENA_LO(void);
 extern void SDK_SECTION_ARENA_ITCM_START(void);
 extern void SDK_SECTION_ARENA_DTCM_START(void);
@@ -81,7 +55,7 @@ void OS_InitArenaEx(void) {
         return;
     OS_SetArenaHi(OS_ARENA_MAINEX, OS_GetInitArenaHi(OS_ARENA_MAINEX));
     OS_SetArenaLo(OS_ARENA_MAINEX, OS_GetInitArenaLo(OS_ARENA_MAINEX));
-    OS_SetProtectionRegion1(0x200002d); /* main RAM, 8 MB, enabled */
+    OS_SetProtectionRegion1(0x200002d);
 }
 
 unsigned int OS_GetArenaHi(int id) {
@@ -164,5 +138,4 @@ void *OS_AllocFromArenaLo(int id, unsigned int size, unsigned int align) {
     OS_SetArenaLo(id, arenaHi);
     return (void *)arenaLo;
 }
-
-} // extern "C"
+}

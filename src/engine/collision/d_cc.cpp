@@ -1,20 +1,3 @@
-//cpp
-/* The cylinder-collision root: dCc_c, the
- * intrusive-list node that dCcPos_c, dCcAc_c and dCcAcPos_c derive from.
- * Process() walks the global list whose head is listHead, finds pairs
- * whose flags interlock, and writes per-node pushback; the two file-static
- * helpers resolve a flag-8 hit's owner to the player actor and hand it the
- * collider through daPly_c::StartClimb.
- * mwccarm emits .text in reverse source order, so the definitions below run
- * ROM-descending.
- *
- * ~dCc_c() is the key function: mwcc emits D2, D0 and D1 from the one
- * definition and the cartridge keeps all three. The complete-object ctor variant C1 is the homeless copy --
- * the ROM keeps only C2, which every derived constructor
- * enters through the base chain. The vtable/RTTI records land in .data as
- * compiler-emitted output externalized to the canonical bytes
- * (_ZTS5dCc_c, _ZTI5dCc_c, _ZTV5dCc_c).
- */
 #include "dCc_c.h"
 #include "dActor_c.h"
 #include "nitro/fx/fx.h"
@@ -22,18 +5,13 @@
 #include "daPly_c.h"
 #include "nitro/fx/fx_cp.h"
 
-#define DCC_BIT_28 0x10000000 /* not in the table of dCc_c.h: when set on either collider, the symmetric push-apart branch is skipped */
+#define DCC_BIT_28 0x10000000
 
-/* C2, the base-subobject constructor. The vptr store is the compiler's; the
- * body is only what the ROM's constructor actually writes -- both intrusive
- * list links zeroed, an unlinked node. */
 dCc_c::dCc_c() {
     prev = 0;
     next = 0;
 }
 
-/* One definition emits D2, D0 and D1: the destructor body's only obligation
-   is the intrusive-list unlink, and D0 follows it with operator delete. */
 dCc_c::~dCc_c() {
     Unlink();
 }
@@ -53,8 +31,6 @@ void dCc_c::Clear() {
     hitFlags = 0;
 }
 
-/* Link this node in at the head of the active list. The mirror of the unlink
-   that the destructors run; see include/dCc_c.h. */
 void dCc_c::Update() {
     if (flags & 1)
         return;
@@ -64,9 +40,6 @@ void dCc_c::Update() {
     listHead = this;
 }
 
-/* Removes this collision node from the global intrusive list. The member role
- * is proven by the prev/next rewiring; the original spelling `Unlink` is an
- * evidence-bounded reconstruction. */
 void dCc_c::Unlink() {
     if (prev)
         prev->next = next;
@@ -80,9 +53,6 @@ void dCc_c::Unlink() {
     next = 0;
 }
 
-/* Resolve a collider hit owner and, only when it is the player, offer it the
- * collider to climb. IsPlayer returns int: the ROM materialises the 0/1 before
- * testing it, and a bool predicate or a direct compare folds that away. */
 #define PLAYER_ACTOR_ID 0xbf
 static inline int IsPlayer(dActor_c *actor) {
     return actor->actorID == PLAYER_ACTOR_ID;
@@ -120,8 +90,14 @@ void dCc_c::Process() {
                 (listHead->flags & other->vulnFlags) | (listHead->vulnFlags & other->flags);
             if (sharedFlags == 0)
                 continue;
+#ifdef SM64DS_MOD_OPT
+            u32 otherOwnerID = other->GetOwnerID();
+            if (ownerID != 0 && ownerID == otherOwnerID)
+                continue;
+#else
             if (ownerID != 0 && ownerID == other->GetOwnerID())
                 continue;
+#endif
 
             Vector3 &otherPosition = other->GetPos();
             separation.y = otherPosition.y - position->y;
@@ -134,8 +110,13 @@ void dCc_c::Process() {
 
             separation.x = otherPosition.x - position->x;
             separation.z = otherPosition.z - position->z;
+#ifdef SM64DS_MOD_OPT
+            fx32 sumR = listHead->radius + other->radius;
+            if (separation.x >= sumR || separation.x <= -sumR ||
+                separation.z >= sumR || separation.z <= -sumR)
+                continue;
+#endif
             horizontalDistance = Vec3_HorzLen(&separation);
-            // Coincident centers need a nonzero separation for division.
             if (horizontalDistance == 0) {
                 horizontalDistance = FX32_ONE;
                 separation.x = FX32_ONE;
@@ -147,8 +128,13 @@ void dCc_c::Process() {
 
             listHead->hitFlags = other->flags;
             other->hitFlags = listHead->flags;
+#ifdef SM64DS_MOD_OPT
+            listHead->otherOwner = otherOwnerID;
+            other->otherOwner = ownerID;
+#else
             listHead->otherOwner = other->GetOwnerID();
             other->otherOwner = listHead->GetOwnerID();
+#endif
 
             if (sharedFlags & DCC_TOUCH) {
                 listHead->hitFlags |= DCC_TOUCHED;

@@ -1,4 +1,3 @@
-//cpp
 #include "dExtSimpleModel_c.h"
 #include "Ov007Model.h"
 
@@ -6,12 +5,8 @@
 void Model_SetBlendBuffer(int *model, int blendBuffer);
 extern "C" void Model_ResetPlacement(Ov007Model *model);
 
-#define MATERIAL_TEX_PARAM_OFFSET 0x1c /* a word inside BMD_Material's unnamed pad_0c */
+#define MATERIAL_TEX_PARAM_OFFSET 0x1c
 
-/* Binds the model's file, loads its textures and palettes unless flags & 8,
-   resets the placement, snapshots each BMD material's +0x1c word (no name in
-   BMD_File.h's pad) into materialTexParams, and shows the model with no
-   cross-fade running. */
 extern "C" void Model_Init(Ov007Model *self) {
     ModelComponents *components = self->model;
 

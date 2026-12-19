@@ -1,27 +1,8 @@
 #include "types.h"
 #include "Ov007MenuState.h"
 #include "Ov007Item.h"
-/* Per-frame state step for a menu item. Before ticking the item's state
- * (MenuState_Update) it retires requests: request 3 while idle or request
- * 4 while in state 1 becomes -1, request 7 in state 1 becomes 3. On the frame
- * a state is entered (stateTicks == 0) the wiggle timer is cleared and the
- * state drives the item: 0 shows it; 1 hides it, resets fade to 0x1000 and
- * slideOut to 0 and re-seeds the position through Item_ResetPosition; 3/4/7
- * show it and ease slideOut toward the end chosen by the state (3 opens) over
- * 15 frames, feed its square to Item_SetSlidePosition, and request 0 when fully
- * open (slideOut 0), or 1 (3 for state 7) when fully closed (slideOut
- * 0x1000); 5/6 show it and ease fade
- * over 20 frames the same way and request 0 at the far end. The wiggle timer
- * counts down at the tail.
- *
- * Codegen notes: the request retirement is one OR-merged condition so both
- * arms share the -1 store; the switch covers 0..7 with an empty case 2; the
- * 3/4/7 body uses two sequential guarded ifs (flag && ..., !flag && ...) with
- * a break in the first, while the 5/6 body needs the two arms merged into
- * one OR so the request-0 store is emitted once; the function is void.
- */
 
-#define ITEM_SLIDE_FRAMES 15 /* a slide takes this many frames */
+#define ITEM_SLIDE_FRAMES 15
 #define ITEM_FADE_FRAMES  20
 
 extern void MenuState_Update(Ov007MenuState *state);

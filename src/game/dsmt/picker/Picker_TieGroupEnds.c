@@ -3,11 +3,6 @@
 extern int Math_FindNearestPointXY(int *xs, int *ys, int count, int x, int y, int maxDist, int *dist);
 extern void Link_Connect(Ov007Link *link, Ov007Follower *from, Ov007Follower *to);
 
-/* Ties each group's ends to the other groups: the head link joins its first
- * point to the nearest point of any other group, the tail link its last
- * point. Math_FindNearestPointXY returns the point of a stroke nearest (x, y)
- * no farther than maxDist (any distance when it is negative) and stores
- * that distance, so each search narrows the next. */
 void Picker_TieGroupEnds(Ov007Picker *picker) {
     int i;
     Ov007StrokePath *stroke;

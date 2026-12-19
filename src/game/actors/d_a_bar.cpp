@@ -1,27 +1,17 @@
-//cpp
-/**
- * Invisible climbable pole.
- *
- * No model. Mario grabs a cylinder. Height is 10 * (param1 low byte - 10)
- * in 20.12, floored at 1.0. Bit 8 of param1 makes the cylinder hurt.
- * daBar_c_classInit and g_profile_BAR are reconstructed from RTTI daBar_c
- * and the BAR registry. Retail does not store those spellings.
- */
-
 #include "daBar_c.h"
 #include "SpawnInfo.h"
 
-#define BAR_PARAM_MASK 0xff /* param1's low byte is the height */
+#define BAR_PARAM_MASK 0xff
 
 enum {
-    kHeightParamBias = 10, /* subtracted from the param byte first */
-    kHeightMul = 10,       /* then x10 */
-    kMinHeight = 0x1000,   /* 1.0 if that underflowed */
-    kClipPad = 0x640000,   /* extra clip past half-height */
+    kHeightParamBias = 10,
+    kHeightMul = 10,
+    kMinHeight = 0x1000,
+    kClipPad = 0x640000,
     kCylinderRadius = 0x35555,
-    kParamHurtBit = 0x100, /* param1 bit 8: cylinder hurts */
+    kParamHurtBit = 0x100,
     kClsnFlags = 0x0080000c,
-    kClsnHurtBit = 0x02000000, /* the one extra bit on the hurt cylinder */
+    kClsnHurtBit = 0x02000000,
     kClsnFlagsHurt = kClsnFlags | kClsnHurtBit
 };
 
@@ -31,9 +21,9 @@ daBar_c *daBar_c_classInit() {
 
 extern "C" SpawnInfo<daBar_c> g_profile_BAR = {
     daBar_c_classInit,
-    0x011f,     /* behavior/execute priority */
-    0x0099,     /* render priority */
-    0x00000003, /* actorFlags */
+    0x011f,
+    0x0099,
+    0x00000003,
     0,
     0,
     0,

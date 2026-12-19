@@ -362,7 +362,126 @@ def init_section_sources():
     return {rel for (_d, _name, rel, _addr, _size, sec) in cands if sec == ".init"}
 
 
-def _isolate(obj, rel, syms, data_sink=None, compiler_only=None, intact_tus=None):
+def _mod_opt_weaken_duplicates(objects_txt, lcf_path):
+    """`mod --opt` only: SM64DS_MOD_OPT changes which inline copies mwcc emits, so
+    a vague-linkage function the retail policy strips may now survive in two
+    source objects. One copy stays strong and the others become weak (the bodies
+    are the same inline function). The strong one must be resident: a copy in
+    main or the ITCM, or, when every copy is in the same overlay, that overlay's.
+    Copies spread over overlays with none resident are left for the link to
+    refuse: a call into an overlay that is not loaded is worse than an error.
+    delinks/ are never touched."""
+    sys.path.insert(0, str(REPO / "tools" / "modbuild"))
+    import icf as ICF  # noqa: PLC0415
+    from elftools.elf.elffile import ELFFile
+    region = {b: r for b, (r, _pin, _boot) in
+              ICF.parse_lcf_regions(pathlib.Path(lcf_path).read_text(encoding="latin-1")).items()}
+    defs = {}
+    for line in pathlib.Path(objects_txt).read_text().splitlines():
+        p = pathlib.Path(line.strip().strip('"'))
+        if not line.strip() or "delinks" in p.parts:
+            continue
+        with open(p, "rb") as f:
+            st = ELFFile(f).get_section_by_name(".symtab")
+            for s in (st.iter_symbols() if st else ()):
+                # STB_LOPROC is mwcc's vague-linkage copy; mwldarm refuses it next
+                # to a STB_GLOBAL definition of the same function
+                if s["st_info"]["type"] == "STT_FUNC" \
+                        and s["st_info"]["bind"] in ("STB_GLOBAL", "STB_LOPROC") \
+                        and s["st_shndx"] not in ("SHN_UNDEF", "SHN_ABS") and s.name:
+                    defs.setdefault(s.name, []).append((p, s["st_info"]["bind"]))
+    todo = {}
+    for name, rows in defs.items():
+        if len(rows) < 2 or all(b == "STB_LOPROC" for _p, b in rows):
+            continue
+        regs = [region.get(p.name) for p, _b in rows]
+        resident = [(p, b) for (p, b), r in zip(rows, regs) if r in ("ARM9", "ITCM")]
+        if resident:
+            keep = sorted(resident, key=lambda pb: pb[1] != "STB_GLOBAL")[0][0]
+        elif len(set(regs)) == 1 and regs[0]:
+            keep = rows[0][0]
+        else:
+            continue
+        for p, b in rows:
+            if p != keep:
+                todo.setdefault(p, {})[name] = (b, "STB_WEAK")
+    for p, names in todo.items():
+        out, plan = OI.rewrite_symbol_bindings(p.read_bytes(), names)
+        if out is None:
+            raise BuildError("mod --opt duplicate copies", 1, f"{p.name}: {plan.get('error')}")
+        p.write_bytes(out)
+    if todo:
+        print(f"      mod --opt: {sum(map(len, todo.values()))} duplicate inline copie(s) made weak")
+
+
+def _mod_opt_retail_rows(lcf_path, objects_txt):
+    """`mod --opt` only: the interior labels the stock link defined in its lcf
+    (`name = 0x...;`, a label inside a data object a source owns) that this link
+    neither defines nor got from the boundary proof, copied from the last stock
+    lcf into the same output section. Returns [(name, addr)]."""
+    ref = BUILD / "retail-ref" / "arm9.lcf"
+    if not ref.is_file():
+        return []
+    text = lcf_path.read_text(encoding="latin-1")
+    defined = LI._link_inventory(objects_txt)[0]
+    head = re.compile(r"^    (\.\w+) : \{")
+    row = re.compile(r"^\s+([A-Za-z_]\w*) = (0x[0-9a-fA-F]+);\s*$")
+    have = set(re.findall(r"^\s+([A-Za-z_]\w*) = ", text, re.M))
+    want, sec = {}, None
+    for line in ref.read_text(encoding="latin-1").splitlines():
+        m = head.match(line)
+        if m:
+            sec = m.group(1)
+            continue
+        m = row.match(line)
+        if m and sec and m.group(1) not in have and m.group(1) not in defined:
+            want.setdefault(sec, []).append((m.group(1), m.group(2)))
+    if not want:
+        return []
+    nl = "\r\n" if "\r\n" in text else "\n"
+    out, added = [], []
+    for line in text.split(nl):
+        out.append(line)
+        m = head.match(line)
+        if m and m.group(1) in want:
+            for name, addr in want.pop(m.group(1)):
+                out.append(f"        {name} = {addr};")
+                added.append((name, int(addr, 16)))
+    lcf_path.write_text(nl.join(out), encoding="latin-1")
+    if added:
+        print(f"      mod --opt: {len(added)} interior label(s) from the stock lcf "
+              f"({', '.join(n for n, _a in added[:8])})")
+    return added
+
+
+def _mod_opt_vtable_rebase(raw):
+    """`mod --opt` only: take the Itanium preamble (+8) off every vptr store in code
+    to an undefined `_ZTV`, the ROM's slot-array convention that deadstrip applies."""
+    from elftools.elf.elffile import ELFFile
+    from elftools.elf.relocation import RelocationSection
+    elf = ELFFile(io.BytesIO(raw))
+    secs = list(elf.iter_sections())
+    symtab = elf.get_section_by_name(".symtab")
+    rebase = set()
+    for s in secs:
+        if not isinstance(s, RelocationSection) or not s.is_RELA():
+            continue
+        src = secs[s.header["sh_info"]]
+        if not src.header["sh_flags"] & 4:          # SHF_EXECINSTR
+            continue
+        for r in s.iter_relocations():
+            sym = symtab.get_symbol(r["r_info_sym"])
+            if sym.name.startswith("_ZTV") and sym["st_shndx"] == "SHN_UNDEF" \
+                    and r["r_addend"] >= OI.VTABLE_PREAMBLE:
+                rebase.add(s.header["sh_info"])
+    if not rebase:
+        return raw
+    return OI._apply(raw, {"keep": None, "drop": [], "externalise": [], "dead": [],
+                           "referenced": [], "rebase": sorted(rebase)}, None)
+
+
+def _isolate(obj, rel, syms, data_sink=None, compiler_only=None, intact_tus=None,
+             mod_opt=False):
     """Reduce a compiled `src/` object to its declared function(s).
 
     A legacy source owns one function and takes the unchanged singular isolation path.
@@ -396,7 +515,10 @@ def _isolate(obj, rel, syms, data_sink=None, compiler_only=None, intact_tus=None
             return "intact TU policy requires one or more enrolled function symbols"
         try:
             import tu_production as TP  # noqa: PLC0415 - only intact TUs need it
-            prepared, _evidence = TP.prepare_intact_object(obj.read_bytes(), intact)
+            if mod_opt:
+                prepared, _evidence = TP.prepare_intact_object_mod_opt(obj.read_bytes(), intact)
+            else:
+                prepared, _evidence = TP.prepare_intact_object(obj.read_bytes(), intact)
         except Exception as exc:  # noqa: BLE001 - one source gets one build verdict
             return f"intact TU preparation refused: {exc}"
         obj.write_bytes(prepared)
@@ -411,7 +533,41 @@ def _isolate(obj, rel, syms, data_sink=None, compiler_only=None, intact_tus=None
             plan = OI.isolate(obj, selected[0])
         else:
             dead = pol.get("deadstrip") or []
-            if dead:
+            if dead and mod_opt:
+                raw_bytes = obj.read_bytes()
+                from elftools.elf.elffile import ELFFile
+                elf = ELFFile(io.BytesIO(raw_bytes))
+                st = elf.get_section_by_name(".symtab")
+                def_names = ({s.name for s in st.iter_symbols()
+                              if s.name and s["st_shndx"] not in ("SHN_UNDEF", "SHN_ABS")}
+                             if st else set())
+                present_dead = [d for d in dead if d in def_names]
+                reduced = raw_bytes
+                stripped = False
+                if present_dead:
+                    import tu_production as TP  # noqa: PLC0415
+                    r2, _kept = TP.deadstrip_lenient(reduced, present_dead)
+                    if r2 is not None:
+                        reduced, stripped = r2, True
+                if not stripped:
+                    # The deadstrip also moves vptr stores to the ROM's slot-array
+                    # convention (-8). Nothing was stripped here (SM64DS_MOD_OPT
+                    # emitted no copy to drop), so that rewrite is done on its own.
+                    reduced = _mod_opt_vtable_rebase(reduced)
+                canonical = pol.get("canonical", [])
+                if canonical:
+                    r2, _ = OI.rename_undefined_symbols(
+                        reduced, {r["symbol"]: r["canonical_symbol"] for r in canonical})
+                    if r2 is not None:
+                        reduced = r2
+                retarget = pol.get("retarget") or []
+                if retarget:
+                    r2, _ = OI.rename_undefined_symbols(
+                        reduced, {r["symbol"]: r["canonical_symbol"] for r in retarget})
+                    if r2 is not None:
+                        reduced = r2
+                obj.write_bytes(reduced)
+            elif dead:
                 canonical = pol.get("canonical", [])
                 if canonical:
                     import tubuild as TB
@@ -462,6 +618,12 @@ def _isolate(obj, rel, syms, data_sink=None, compiler_only=None, intact_tus=None
                     else OI.isolate_many(
                         obj, selected, rtti_rebased=bool(dead),
                         public_vtables=bool(dead)))
+            if mod_opt and len(selected) > 1 and str(plan.get("error") or "").startswith(
+                    "unlicensed content in text-only multi-symbol object"):
+                # `mod --opt` has no byte contract: the extra inline copies
+                # SM64DS_MOD_OPT makes mwcc emit stay in the object (weak, so the
+                # linker keeps one).
+                return None
     else:
         plan = OI.isolate(obj, selected)
     if plan.get("kind") == OI.NOT_A_FUNCTION:
@@ -1304,7 +1466,8 @@ def _empty_table(rel, obj):
 
 
 def compile_one(rel, vers=None, cache=None, init_srcs=None, syms=None, build_root=None,
-                data_sink=None, prebuilt=None, compiler_only=None, intact_tus=None):
+                data_sink=None, prebuilt=None, compiler_only=None, intact_tus=None,
+                mod_opt=False):
     """Compile one enrolled source file to the object path dsd's objects.txt names.
 
     Returns (rel, error-or-None, outcome), where outcome is how the object was
@@ -1340,6 +1503,8 @@ def compile_one(rel, vers=None, cache=None, init_srcs=None, syms=None, build_roo
             flags = flags.replace("-lang c99", "-lang c++")
     except OSError:
         pass
+    if mod_opt:
+        flags = flags + " -DSM64DS_MOD_OPT"
 
     exe = MW / version / "mwccarm.exe"
     key = (cache.source_key(rel, version, flags, exe, source_path=src)
@@ -1348,7 +1513,7 @@ def compile_one(rel, vers=None, cache=None, init_srcs=None, syms=None, build_roo
         deps = cache.manifest(key)
         prep = None
         if deps is not None and os.environ.get("SM64DS_FAST_CHECK") == "1" \
-                and data_sink is None:
+                and data_sink is None and not mod_opt:
             prep = _prepared_path(cache, _prepared_key(
                 cache.object_key(key, deps), rel, syms, compiler_only, intact_tus,
                 init_srcs))
@@ -1359,7 +1524,7 @@ def compile_one(rel, vers=None, cache=None, init_srcs=None, syms=None, build_roo
             err = _retarget(obj, rel, init_srcs)
             if err:
                 return rel, f"retarget: {err}", "error"
-            err = _isolate(obj, rel, syms, data_sink, compiler_only, intact_tus)
+            err = _isolate(obj, rel, syms, data_sink, compiler_only, intact_tus, mod_opt=mod_opt)
             if err:
                 return rel, f"isolate: {err}", "error"
             err = _empty_table(rel, obj)
@@ -1401,14 +1566,14 @@ def compile_one(rel, vers=None, cache=None, init_srcs=None, syms=None, build_roo
         if err:
             return rel, f"retarget: {err}", "error"
         if key is None:
-            err = _isolate(obj, rel, syms, data_sink, compiler_only, intact_tus)
+            err = _isolate(obj, rel, syms, data_sink, compiler_only, intact_tus, mod_opt=mod_opt)
             if err:
                 return rel, f"isolate: {err}", "error"
             err = _empty_table(rel, obj)
             return (rel, err, "error") if err else (rel, None, "miss")
         deps = cache.deps_from(scratch)
         if deps is None:
-            err = _isolate(obj, rel, syms, data_sink, compiler_only, intact_tus)
+            err = _isolate(obj, rel, syms, data_sink, compiler_only, intact_tus, mod_opt=mod_opt)
             if err:
                 return rel, f"isolate: {err}", "error"
             err = _empty_table(rel, obj)
@@ -1421,7 +1586,7 @@ def compile_one(rel, vers=None, cache=None, init_srcs=None, syms=None, build_roo
         if err:
             return rel, err, "error"
         cache.put(key, deps, obj)
-        err = _isolate(obj, rel, syms, data_sink, compiler_only, intact_tus)
+        err = _isolate(obj, rel, syms, data_sink, compiler_only, intact_tus, mod_opt=mod_opt)
         return (rel, f"isolate: {err}", "error") if err else (rel, None, "miss")
     finally:
         if scratch:
@@ -1455,7 +1620,8 @@ def _worker_compile(job):
     rel, err, outcome = compile_one(rel, kw["vers"], cache, kw["init_srcs"], kw["syms"],
                                     data_sink=sink, prebuilt=prebuilt,
                                     compiler_only=kw["compiler_only"],
-                                    intact_tus=kw["intact_tus"])
+                                    intact_tus=kw["intact_tus"],
+                                    mod_opt=kw["mod_opt"])
     return rel, err, outcome, sink
 
 
@@ -1496,6 +1662,9 @@ def main():
                     help="readable fork: skip the strict stock control (a second, "
                          "ROM-gap build that the intact-TU gates compare against). "
                          "build.sh check uses it; the retail SHA-1 is the gate instead")
+    ap.add_argument("--mod-opt", action="store_true",
+                    help="compile with -DSM64DS_MOD_OPT (for `build.sh mod --opt`; "
+                         "never used by `matching` or `check`)")
     args = ap.parse_args()
     if args.fast:
         os.environ["SM64DS_FAST_CHECK"] = "1"   # read by tubuild in the compile workers
@@ -1673,7 +1842,8 @@ def main():
         if srcs:
             inputs = {"vers": vers, "init_srcs": init_srcs, "syms": syms,
                       "compiler_only": compiler_only, "intact_tus": intact_tus,
-                      "data_check": data_sink is not None}
+                      "data_check": data_sink is not None,
+                      "mod_opt": bool(args.mod_opt)}
             jobs = [(s, tu_overrides.get(s.replace("\\", "/"))) for s in srcs]
             with concurrent.futures.ProcessPoolExecutor(
                     max_workers=min(args.jobs, len(jobs)), initializer=_worker_init,
@@ -1701,15 +1871,35 @@ def main():
         report["phases"].append("mwccarm")
 
         t_prep = time.monotonic()
-        try:
-            boundaries = IB.link_plan(list(intact_tus.values()), BUILD / "objects.txt",
-                                      BUILD / "arm9.lcf", config_root)
-            report["initializedBoundaries"] = boundaries
+        if args.mod_opt:
+            # the boundary proof is retail's; under SM64DS_MOD_OPT it is a best effort
+            try:
+                boundaries = IB.link_plan(list(intact_tus.values()), BUILD / "objects.txt",
+                                          BUILD / "arm9.lcf", config_root)
+                prefixes = boundaries["prefixes"]
+            except (OSError, KeyError, TypeError, ValueError) as exc:
+                # the proof needs retail-prepared objects: reuse the last stock build's
+                saved = BUILD / "retail-ref" / "initialized-prefixes.json"
+                prefixes = json.loads(saved.read_text()) if saved.is_file() else ()
+                print(f"      mod --opt: initialized boundaries from the stock build "
+                      f"({len(prefixes)} prefix(es); proof: {exc})")
             t_ib = time.monotonic() - t_prep
             defined_interior = LI.patch(BUILD / "arm9.lcf", BUILD / "objects.txt", config_root,
-                                        initialized_prefixes=boundaries["prefixes"])
-        except (OSError, KeyError, TypeError, ValueError) as exc:
-            raise BuildError("initialized boundary proof", 1, str(exc)) from exc
+                                        initialized_prefixes=prefixes)
+            defined_interior += _mod_opt_retail_rows(BUILD / "arm9.lcf", BUILD / "objects.txt")
+        else:
+            try:
+                boundaries = IB.link_plan(list(intact_tus.values()), BUILD / "objects.txt",
+                                          BUILD / "arm9.lcf", config_root)
+                report["initializedBoundaries"] = boundaries
+                (BUILD / "retail-ref").mkdir(parents=True, exist_ok=True)
+                (BUILD / "retail-ref" / "initialized-prefixes.json").write_text(
+                    json.dumps(boundaries["prefixes"]))
+                t_ib = time.monotonic() - t_prep
+                defined_interior = LI.patch(BUILD / "arm9.lcf", BUILD / "objects.txt", config_root,
+                                            initialized_prefixes=boundaries["prefixes"])
+            except (OSError, KeyError, TypeError, ValueError) as exc:
+                raise BuildError("initialized boundary proof", 1, str(exc)) from exc
         if defined_interior:
             print(f"      lcf: defined {len(defined_interior)} interior row(s) at their ROM "
                   f"address ({', '.join(n for n, _a in defined_interior)})")
@@ -1736,6 +1926,8 @@ def main():
         sys.path.insert(0, str(REPO / "tools" / "modbuild"))
         import lcfsyms as LCFSYMS
         LCFSYMS.apply(BUILD / "arm9.lcf")
+        if args.mod_opt:
+            _mod_opt_weaken_duplicates(BUILD / "objects.txt", BUILD / "arm9.lcf")
         print("[4/6] mwldarm")
         run([*launcher(), str(MW / LD_VERSION / "mwldarm.exe"), *LDFLAGS.split(),
              f"@{BUILD / 'objects.txt'}", str(BUILD / "arm9.lcf"),

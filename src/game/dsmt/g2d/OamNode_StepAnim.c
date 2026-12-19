@@ -1,8 +1,5 @@
 #include "Ov007OamNode.h"
 
-/* Steps the node's animation one tick forwards (or backwards when rev is
- * 1): past a frame's duration it moves to the next frame, and past either
- * end it wraps (looping) or clamps (once) and sets `changed`. */
 void OamNode_StepAnim(Ov007OamNode *node, Ov007CellAnim *anim) {
     int loop;
     int step;

@@ -1,30 +1,3 @@
-//cpp
-/* Monty Mole (daChoropu_c) and the rock it throws (daChoro_Rock_c), ov080.
- * The mole stays underground until the nearest daPly_c is 250..1500 units
- * away and it holds the turn, then emerges, throws, leaps, and dives,
- * passing the turn on. A group's knock-backs (mTimesHit) spawn a 1-Up
- * (actor 0x114) at 7. Behavior indexes sChoropuStates by mState.
- */
-// leftovers:
-//   its first argument is the rock. The two classes each have their own
-// - Throw's spawn id stays `py ? 0x137 : 0x137`.
-// - LAUND() in KnockUnderground keeps the cylinder flags, mFlags and
-//   mTimesHit addresses opaque.
-// - Throw reads mAngle.x/.y/.z as unsigned short. Hidden reads mHasTurn as
-//   signed char.
-// - The model and animation handles take SharedFilePtr's fileID, numRefs
-//   and filePtr. File ids: mole model
-//   0x2d1, rock model 0x2d6, animations 0x2d2..0x2d5.
-// - SetAnim's flag word is 0 in InitResources and 0x40000000 in the state
-//   handlers. Collision words 0x200000 (mole) and 0x200004 (rock), and
-//   daPly_c::Hurt's (2, 0xc000, 1, 0, 1) / (1, 0xc000, 1, 0, 1), are still
-//   literals. Sound ids 0xd2, 0xd5, 0x116, 0x1d and particles 0x29, 0x2a,
-//   0x2b are named only by when they fire.
-// - sChoropuLeapCylinderHeights and sChoropuEmergeCylinderHeights
-//   (leap and emerge cylinder heights) are read as int arrays. The
-//   hit-flag mask 0x66fe0 stays a literal.
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum daChoropu_c_AssetId {
     ASSET_CHOROPU_BMD = 0x02d1,
     ASSET_CHOROPU_END_BCA = 0x02d2,
@@ -50,17 +23,8 @@ enum daChoropu_c_AssetId {
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
-
-/* daChoropu_c's state table: one pointer-to-member per state, indexed by
- * the state number at +0x17c. */
 typedef void (daChoropu_c::*ChoropuStateFn)();
 struct ChoropuStateRow { ChoropuStateFn fn[1]; };
-
-/* Static-init ownership (was the handwritten __sinit_ov080_021278c0 shard).
- * The file-scope objects at the end of this file construct the six
- * resource handles (model files 0x2d1, 0x2d6, animation files 0x2d2, 0x2d3,
- * 0x2d4, 0x2d5) and fill the six one-entry state rows. mwcc emits
- * __sinit_d_a_choropu.cpp from those definitions. */
 
 extern ModelFile gChoropuModelFile;
 extern ModelFile gRockModelFile;
@@ -72,20 +36,20 @@ extern ChoropuStateRow sChoropuStates[6];
 
 #define LAUND(p) ((void*)(p))
 
-#define CHOROPU_LEAP_LAST_FRAME 15 /* the frame where the leap ends: flags change and the particles spawn */
-#define CHOROPU_THROW_FRAME 10 /* animation frame that throws the rock */
-#define CHOROPU_ROCK_OFFSET 80 /* the rock starts this far to her side, at her angle minus 90 degrees */
+#define CHOROPU_LEAP_LAST_FRAME 15
+#define CHOROPU_THROW_FRAME 10
+#define CHOROPU_ROCK_OFFSET 80
 #define CHOROPU_ROCK_RANGE_DIV 100
 #define CHOROPU_ROCK_LIFT 0x4000
 #define CHOROPU_EMERGE_FIRST_FRAME 6
 #define CHOROPU_EMERGE_END_FRAME 26
 #define CHOROPU_ROCK_ODDS 3
-#define CHOROPU_MAX_PARTNERS 4 /* size of mPartnerIDs */
-#define CHOROPU_HITS_TO_SPAWN_1UP 7 /* hits from her and her partners together */
+#define CHOROPU_MAX_PARTNERS 4
+#define CHOROPU_HITS_TO_SPAWN_1UP 7
 #define CHOROPU_HITS_AFTER_1UP 8
 #define CHOROPU_HIT_FLAGS 0x66fe0
-#define CHOROPU_NUM_ANIMS 4 /* size of sChoropuAnimFiles */
-#define CHOROPU_NIBBLE_MASK 15 /* param1's low nibble is the group mode, the next one the group id */
+#define CHOROPU_NUM_ANIMS 4
+#define CHOROPU_NIBBLE_MASK 15
 
 void PlayBank3SoundAtPosition(unsigned int a, const Vector3 *p);
 
@@ -113,28 +77,16 @@ daChoro_Rock_c::~daChoro_Rock_c()
 {
 }
 
-/* Returns the constant 0x28000 (40.0 read as an fx32). What the caller does with it is
- * not recovered here. */
 s32 daChoropu_c::OnAimedAtWithEgg()
 {
     return FX32_CONST(40);
 }
 
-/* State 5 (Leap) update handler (table row 5, data_ov080_02127f90).
- *
- * dExtFrameCtrl_c file 0x2d2 (gChoropuEndAnimationFile). The collision cylinder's height follows
- * a table of whole units indexed by frame (sChoropuLeapCylinderHeights, 18 words: 90, 78,
- * 62, 116, 176, 228, 252, 264, 288, 288, 288, 248, 208, 128, 32, 0, 0, 0; frames 15 to 17
- * read 0, and the handler does not bound the index). From
- * frame 15 on the cylinder is disabled and the mFlags bit is cleared; on frame 15
- * exactly it also spawns particle effects 0x2a at the mole's position and 0x2b
- * 30 units (0x1e000) above it. When the animation finishes the mole is back in
- * state 1 (Hidden) and hands its turn on. */
 void daChoropu_c::UpdateLeap() {
     unsigned int idx;
 
     mAnmModel.Advance();
-    idx = (unsigned int)(mAnmModel.currFrame << 4) >> 16; /* whole frame number */
+    idx = (unsigned int)(mAnmModel.currFrame << 4) >> 16;
     if (idx >= CHOROPU_LEAP_LAST_FRAME) {
         mdCcAc_c.flags |= daChoropu_CC_DISABLED;
         mFlags &= ~daChoropu_FLAG_EMERGED;
@@ -155,13 +107,6 @@ void daChoropu_c::UpdateLeap() {
     PassTurn();
 }
 
-/* State 4 (Wait) update handler (table row 4, data_ov080_02127f98).
- *
- * dExtFrameCtrl_c file 0x2d3 (gChoropuSearchAnimationFile). Plays the animation out and then
- * goes to state 5 (Leap); it goes there early when the nearest daPly_c is within a
- * quarter turn (< 0x4000 = 90 degrees) of the way the mole faces (mAngle.y) and
- * less than 500 units (0x1f4000) away horizontally. With no daPly_c it just waits for the
- * animation to end. */
 void daChoropu_c::UpdateWait() {
     mAnmModel.Advance();
     if (mAnmModel.Finished()) {
@@ -187,20 +132,6 @@ void daChoropu_c::UpdateWait() {
     }
 }
 
-/* State 3 (ThrowRock) update handler (table row 3, data_ov080_02127f80).
- *
- * dExtFrameCtrl_c file 0x2d5 (gChoropuThrowAnimationFile). When the animation steps across
- * frame 10 it spawns a daChoro_Rock_c (actor 0x137, spawn parameter 0 = the big
- * rock) 80 units out from the mole along (mAngle.y - 0x4000), a quarter turn off the way it
- * faces, looked up in the
- * sine/cosine pair table FX_SinCosTable_ (entries are fx16, indexed by angle >> 4),
- * 10 units (0xa000) above its position, with the angle triple (mAngle.x, mAngle.y +
- * 0x400, mAngle.z) and the mole's area. The rock is then given horizontal speed
- * 30 units/frame (0x1e000) and vertical speed 4 units (0x4000) plus 4% of the
- * distance to the nearest daPly_c (that distance capped at 600 units = 0x258000),
- * and the sound effect 0xd2 plays at the mole.
- * When the animation finishes: daPly_c closer than 1000 units (0x3e8000) -> state 5
- * (Leap), otherwise state 4 (Wait). */
 void daChoropu_c::UpdateThrowRock() {
     mAnmModel.Advance();
     if (mAnmModel.WillHitFrame(CHOROPU_THROW_FRAME)) {
@@ -262,20 +193,6 @@ void daChoropu_c::UpdateThrowRock() {
     }
 }
 
-/* State 2 (Emerge) update handler (table row 2, data_ov080_02127fa8).
- *
- * dExtFrameCtrl_c file 0x2d4 (gChoropuStartAnimationFile). The collision cylinder's height is 0
- * for frames 0..5; the cylinder is already enabled and the mFlags bit already set from
- * the start of Emerge (UpdateHidden does both), and frame 6 does both again. From
- * frame 6 through 25 the height follows sChoropuEmergeCylinderHeights (24, 32, 40, 48, 56, 68,
- * 76, 80, 88, 94, 100, 100 x8, 90, 80 whole units, indexed by frame - 6) and particle
- * effect 0x29 is refreshed at the mole's position every frame (its ID is kept in
- * mEmergeSystemID); from frame 26 on the height is 80 units (0x50000).
- * When the animation finishes, the effect ID is cleared and the next state is picked:
- *   - mGroupMode == 2: random, one in three each: state 3 (ThrowRock), 4 (Wait),
- *     5 (Leap);
- *   - otherwise state 3 when there is no daPly_c or the daPly_c is within a quarter turn
- *     (< 0x4000) of the way the mole faces, state 4 (Wait) when it is behind. */
 void daChoropu_c::UpdateEmerge() {
     int amt;
     unsigned int state;
@@ -284,7 +201,7 @@ void daChoropu_c::UpdateEmerge() {
     mAnmModel.Advance();
     raw = mAnmModel.currFrame;
     amt = 0;
-    state = (raw << 4) >> 16; /* whole frame number */
+    state = (raw << 4) >> 16;
 
     if (state == CHOROPU_EMERGE_FIRST_FRAME) {
         u32 *p150 = (u32 *)((int)&mdCcAc_c.flags);
@@ -312,7 +229,7 @@ void daChoropu_c::UpdateEmerge() {
 
     if (mGroupMode == daChoropu_GROUP_RANDOM) {
         unsigned int rv = (unsigned int)RandomIntInternal(&gActorRng.value) >> 8;
-        unsigned int rem = (rv % CHOROPU_ROCK_ODDS /* one throw in three */) & 0xff;
+        unsigned int rem = (rv % CHOROPU_ROCK_ODDS ) & 0xff;
         if (rem == 0) {
             mState = daChoropu_ST_THROW_ROCK;
             mAnmModel.SetAnim((BCA_File *)gChoropuThrowAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
@@ -356,15 +273,6 @@ void daChoropu_c::UpdateEmerge() {
     }
 }
 
-/* State 1 (Hidden) update handler (table row 1, data_ov080_02127f88).
- *
- * The mole is underground. Nothing happens unless the nearest daPly_c is within 1500
- * units (0x5dc000) horizontally (no daPly_c counts as exactly 1500, so no) and this
- * mole holds the turn (mHasTurn == 1). Then:
- *   - daPly_c 250 units (0xfa000) or more away: start emerging -- state 2, animation
- *     file 0x2d4, face the daPly_c (mAngle.y and mPrevAngle.y), enable the collision
- *     cylinder, set the mFlags bit, sound effect 0x116 at the mole;
- *   - daPly_c closer than 250 units: stay hidden and pass the turn on (PassTurn). */
 void daChoropu_c::UpdateHidden() {
     daPly_c *p = ClosestPlayer();
     int dist;
@@ -372,7 +280,7 @@ void daChoropu_c::UpdateHidden() {
     else
         dist = Vec3_HorzDist(&mPos, &p->mPos);
     if (dist >= FX32_CONST(1500)) return;
-    if (*(signed char *)&mHasTurn != 1) return;   /* read signed, as the ROM does (ldrsb) */
+    if (*(signed char *)&mHasTurn != 1) return;
     if (dist >= FX32_CONST(250)) {
         mState = daChoropu_ST_EMERGE;
         mAnmModel.SetAnim((BCA_File *)gChoropuStartAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
@@ -391,13 +299,6 @@ void daChoropu_c::UpdateHidden() {
     PassTurn();
 }
 
-/* State 0 (Setup) update handler (table row 0, data_ov080_02127fa0); the state
- * InitResources installs.
- *
- * Disables the collision cylinder and clears the mFlags bit (the mole starts
- * underground). A mole with mGroupMode != 0 then collects the unique IDs of the other
- * daChoropu_c actors with the same mGroupId into mPartnerIDs (at most four,
- * counted in mNumPartners). Either way the next state is 1 (Hidden). */
 void daChoropu_c::UpdateSetup() {
     {
         u32 *p150 = (u32 *)((int)&mdCcAc_c.flags);
@@ -424,19 +325,6 @@ void daChoropu_c::UpdateSetup() {
     mState = daChoropu_ST_HIDDEN;
 }
 
-/* The mole has been knocked back underground (called from HandleCollision on a
- * hit, a stomp, or contact while the daPly_c is Metal or Mega).
- *
- * Back to state 1 (Hidden) with animation file 0x2d4 at frame 0, collision cylinder
- * disabled, mFlags bit cleared, sound effect 0xd5 at the mole, and a dust puff
- * (dActor_c::PoofDustAt) at the mole's position with y raised by its cylinder height
- * minus 80 units (0x50000). The turn is passed on (PassTurn).
- *
- * Then the group's hits are tallied: acc is this mole's mTimesHit plus that of every
- * partner that can still be found. While acc < 7 this mole's mTimesHit is incremented.
- * When acc == 7 exactly (this is the eighth hit counted) it spawns actor 0x114
- * (ONEUPKINOKO) 100 units (0x64000) above itself and sets mTimesHit to 8; with
- * acc > 7 nothing more happens. */
 void daChoropu_c::KnockUnderground() {
     Vector3 v1;
     Vector3 v3;
@@ -507,21 +395,6 @@ void daChoropu_c::KnockUnderground() {
     }
 }
 
-/* Reacts to what touched the mole's collision cylinder this frame; run after the
- * state handler by Behavior. Does nothing without an otherOwner (mdCcAc_c.otherOwner
- * is the unique ID of whatever hit it) or when that actor cannot be found. With the
- * hit flags (mdCcAc_c.hitFlags):
- *   - any bit of 0x66fe0, the vulnerability mask InitResources registers: the mole is
- *     knocked underground (KnockUnderground);
- *   - otherwise nothing unless bit 0x400000 (the daPly_c) is set;
- *   - daPly_c stomped the mole (JumpedOnByPlayer): knocked underground, then
- *     daPly_c::Bounce is called with 0x28000 (40.0 read as an fx32);
- *   - daPly_c is Vanish (mIsVanish): no effect;
- *   - daPly_c is Metal (mIsMetal): knocked underground;
- *   - hit by a Mega daPly_c (bit 0x10): sound effect 0x1d, IncMegaKillCount, knocked
- *     underground;
- *   - anything else: daPly_c::Hurt, with the mole's position and the arguments
- *     (2, 0xc000, 1, 0, 1), which are not decoded here. */
 void daChoropu_c::HandleCollision() {
     daPly_c *p;
     unsigned int id = mdCcAc_c.otherOwner;
@@ -567,14 +440,10 @@ void daChoropu_c::HandleCollision() {
         pos.x = mPos.x;
         pos.y = mPos.y;
         pos.z = mPos.z;
-        p->Hurt(pos, 2, FX32_CONST(12), 1, 0, 1); /* second argument: hurt strength, above 1 plays the damage voice */
+        p->Hurt(pos, 2, FX32_CONST(12), 1, 0, 1);
     }
 }
 
-/* Passes the turn to another mole of the group. A mole with mGroupMode == 0 returns
- * 0 and keeps its turn. Otherwise it clears its own mHasTurn and picks partners at
- * random (mPartnerIDs[r % mNumPartners]) until it finds one that still exists and does
- * not hold the turn; that one gets mHasTurn = 1 and is returned. */
 void *daChoropu_c::PassTurn() {
     unsigned char n = mGroupMode;
     daChoropu_c *obj;
@@ -596,9 +465,6 @@ void *daChoropu_c::PassTurn() {
     }
 }
 
-/* Rebuilds the model's matrix (mAnmModel.mat4x3): a rotation about Y by mAngle.y,
- * with the translation (words 9..11) set to
- * the actor's position >> 3. */
 void daChoropu_c::UpdateModelMatrix() {
     Matrix4x3_FromRotationY(&mAnmModel.mat4x3, mAngle.y);
     mAnmModel.mat4x3.t.x = mPos.x >> 3;
@@ -606,7 +472,6 @@ void daChoropu_c::UpdateModelMatrix() {
     mAnmModel.mat4x3.t.z = mPos.z >> 3;
 }
 
-/* Same as daChoropu_c::UpdateModelMatrix, for the rock's model (mModel.mat4x3). */
 void daChoro_Rock_c::UpdateModelMatrix() {
     Matrix4x3_FromRotationY(&this->mModel.mat4x3, this->mAngle.y);
     this->mModel.mat4x3.t.x = this->mPos.x >> 3;
@@ -614,10 +479,6 @@ void daChoro_Rock_c::UpdateModelMatrix() {
     this->mModel.mat4x3.t.z = this->mPos.z >> 3;
 }
 
-/* Releases the shared model and animation files; never touches `this`: the model file
- * shared from ov002 (gOneUpMushroomModelFile), the mole model (gChoropuModelFile = file
- * 0x2d1), the rock model (gRockModelFile = 0x2d6), then the four animation slots through
- * sChoropuAnimFiles (files 0x2d2, 0x2d3, 0x2d4, 0x2d5). */
 s32 daChoropu_c::CleanupResources()
 {
     gOneUpMushroomModelFile.Release();
@@ -631,31 +492,24 @@ s32 daChoropu_c::CleanupResources()
     return 1;
 }
 
-/* Releases the rock model file (gRockModelFile = file 0x2d6). */
 s32 daChoro_Rock_c::CleanupResources()
 {
     gRockModelFile.Release();
     return 1;
 }
 
-/* Draws the mole's model (mAnmModel) with no scale argument. */
 s32 daChoropu_c::Render()
 {
     mAnmModel.Render(0);
     return 1;
 }
 
-/* Draws the rock's model, scaled by mScale. */
 s32 daChoro_Rock_c::Render()
 {
     mModel.Render(&mScale);
     return 1;
 }
 
-/* The mole's per-frame update (vtable slot 6): Luigi-vanish bookkeeping for the
- * cylinder, the current state's update handler through the state table, then
- * HandleCollision (react to whatever touched the cylinder), UpdateModelMatrix
- * (rebuild the model matrix), and the cylinder's Clear and Update. */
 s32 daChoropu_c::Behavior()
 {
     MakeVanishLuigiWork(mdCcAc_c);
@@ -667,17 +521,6 @@ s32 daChoropu_c::Behavior()
     return 1;
 }
 
-/* The rock's per-frame update (vtable slot 6).
- *
- * If the daPly_c touches the rock (otherOwner found, hitFlags bit 0x400000) it is hurt
- * with daPly_c::Hurt (arguments (1, 0xc000, 1, 0, 1), not decoded here -- the mole
- * passes 2 for the first one) when it is Metal, or when it is not Vanish. On the
- * ground (mWithMeshClsn.IsOnGround) a big rock (mIsSmall == 0) first spawns two
- * small rocks (actor 0x137, spawn parameter 1) at its own position, each with a
- * random heading (RandomIntInternal >> 8 as mPrevAngle.y), half its horizontal speed
- * and vertical speed 5 units (0x5000); then, big or small, it is marked for
- * destruction. After that: UpdatePos, UpdateWMClsn, the model matrix
- * (UpdateModelMatrix), and the cylinder's Clear and Update. */
 s32 daChoro_Rock_c::Behavior()
 {
     MakeVanishLuigiWork(mdCcAc_c);
@@ -704,7 +547,6 @@ s32 daChoro_Rock_c::Behavior()
 
     if (mWithMeshClsn.IsOnGround()) {
         if (!mIsSmall) {
-            /* A big rock breaks into two small ones on landing. */
             dActor_c *s;
             u32 r;
 
@@ -739,16 +581,6 @@ s32 daChoro_Rock_c::Behavior()
     return 1;
 }
 
-/* Loads the four animation files through sChoropuAnimFiles, the ov002 shared model
- * file, the rock model and the mole model (gChoropuModelFile, set on mAnmModel with
- * flags 1 and -1). Starts animation file 0x2d4 (gChoropuStartAnimationFile) with flags 0, speed
- * 1.0 (0x1000) from frame 0, and initialises the collision cylinder: radius 80 units
- * (0x50000), height 100 units (0x64000), flags 0x200000 (not decoded here), vulnerability
- * mask 0x66fe0. Then unpacks param1:
- *   bits 0..3  mGroupMode (0 = solo)
- *   bits 4..7  mGroupId
- *   bit  8     initial mHasTurn for a grouped mole (a solo mole always starts with it)
- * and starts in state 0 (Setup) with no hits tallied, no partners and no particle ID. */
 s32 daChoropu_c::InitResources()
 {
     int i;
@@ -770,12 +602,6 @@ s32 daChoropu_c::InitResources()
     return 1;
 }
 
-/* Fails (returns 0) if the rock model cannot be set. Otherwise: collision cylinder with
- * radius 30 units and height 30 units (0x1e000), flags 0x200004 (not decoded here) and
- * no vulnerability mask; mIsSmall = param1 & 1; the mesh collision object with both size
- * arguments 30 units; gravity -2 units/frame^2 (mVertAccel -0x2000) and terminal fall
- * speed -60 units/frame (-0x3c000); scale 1.0 (0x1000) on all three axes for a big rock,
- * 0.5 (0x800) for a small one. */
 s32 daChoro_Rock_c::InitResources()
 {
     if (!mModel.SetFile(dExtSimpleModel_c::LoadFile(gRockModelFile), 1, -1))
@@ -797,20 +623,14 @@ s32 daChoro_Rock_c::InitResources()
     return 1;
 }
 
-/* Registry factory for the CHORO_ROCK profile. */
 daChoro_Rock_c *daChoro_Rock_c_classInit() {
     return new daChoro_Rock_c();
 }
 
-/* Registry factory for the CHOROPU profile. */
 daChoropu_c *daChoropu_c_classInit() {
     return new daChoropu_c();
 }
 
-/* Static-init globals (was the handwritten __sinit_ov080_021278c0 shard).
- * Definition order is the retail initializer's construction order: the two
- * model handles, then the four animation handles, then the six state rows in
- * Setup, Hidden, Emerge, ThrowRock, Wait, Leap order. */
 ModelFile gChoropuModelFile(ASSET_CHOROPU_BMD);
 ModelFile gRockModelFile(ASSET_ROCK_BMD);
 AnimFile gChoropuEndAnimationFile(ASSET_CHOROPU_END_BCA);
@@ -819,10 +639,10 @@ AnimFile gChoropuStartAnimationFile(ASSET_CHOROPU_START_BCA);
 AnimFile gChoropuThrowAnimationFile(ASSET_CHOROPU_THROW_BCA);
 
 ChoropuStateRow sChoropuStates[6] = {
-    {{&daChoropu_c::UpdateSetup}},     /* 0 daChoropu_ST_SETUP,      data_ov080_02127fa0 */
-    {{&daChoropu_c::UpdateHidden}},    /* 1 daChoropu_ST_HIDDEN,     data_ov080_02127f88 */
-    {{&daChoropu_c::UpdateEmerge}},    /* 2 daChoropu_ST_EMERGE,     data_ov080_02127fa8 */
-    {{&daChoropu_c::UpdateThrowRock}}, /* 3 daChoropu_ST_THROW_ROCK, data_ov080_02127f80 */
-    {{&daChoropu_c::UpdateWait}},      /* 4 daChoropu_ST_WAIT,       data_ov080_02127f98 */
-    {{&daChoropu_c::UpdateLeap}},      /* 5 daChoropu_ST_LEAP,       data_ov080_02127f90 */
+    {{&daChoropu_c::UpdateSetup}},
+    {{&daChoropu_c::UpdateHidden}},
+    {{&daChoropu_c::UpdateEmerge}},
+    {{&daChoropu_c::UpdateThrowRock}},
+    {{&daChoropu_c::UpdateWait}},
+    {{&daChoropu_c::UpdateLeap}},
 };

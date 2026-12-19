@@ -1,6 +1,3 @@
-/* Stage data of level 45, "Ex Mario Boss" in the debug stage select (files
- * data/stage/ex_mario/). The level record dScStage_c loads, its object tables (level-
- * wide, per area, per star) and the blocks its actors use. */
 #include "CLPS.h"
 #include "PathPtr.h"
 #include "StageMap.h"
@@ -8,17 +5,12 @@
 #include "private/BTA_File.h"
 #include "types.h"
 
-/* The level files the record names: model, collision, minimap tiles and
- * palette, named after their ROM paths. */
 enum {
     ASSET_EX_MARIO_ALL_BMD = 0x072e,
     ASSET_EX_MARIO_KCL = 0x072c,
     ASSET_EX_MARIO_ICG_BIN = 0x072f,
     ASSET_EX_MARIO_ICL_BIN = 0x0730,
 };
-
-/* Definition order is what makes the compiler's size sort match address order.
- */
 
 extern const u16 sKurikingDownTexSrtAnimKeyRotations[2];
 extern const u16 sKurikingAngerTexSrtAnimKeyRotations[2];
@@ -132,7 +124,6 @@ char sKurikingEyeRMaterialName[12] = "mat_eye_r";
 Area sExMarioAreas = {&sExMarioArea0ObjTable, &sExMarioArea0TexAnim, 0x00, {0x00, 0x40, 0x06}};
 
 StandardEntry sExMarioEntrances[1] = {
-    /* 0: from Ex Mario Map, sExMMapExits[0] */
     {0x0000, 0x0000, 0x03e8, 0x0546, 0x0000, (s16)0x8000, 0x0000, 0x0578},
 };
 

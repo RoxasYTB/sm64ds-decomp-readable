@@ -2,10 +2,8 @@
 #include "dExtModel_c.h"
 #include "BMD_File.h"
 
-#define MATERIAL_LIGHT_MASK 15 /* the four light-enable bits of a material's flags */
+#define MATERIAL_LIGHT_MASK 15
 
-/* Sets the light-enable bits (low four of each material's flags) on every
- * material. */
 void Model_SetLightMask(Ov007Model *self, unsigned int lights) {
     int i;
     struct ModelComponents *m = self->model;

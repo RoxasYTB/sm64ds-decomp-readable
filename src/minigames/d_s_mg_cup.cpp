@@ -1,12 +1,3 @@
-//cpp
-/* Shell game (MG_CUP). Three cups shuffle on the sub screen; touch the cup
- * containing the requested item.
- */
-
-// leftovers:
-// StateShuffle's fake-out angle bump keeps the full assignment; += changes its address calculation.
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum dScMgCup_c_AssetId {
     ASSET_D_2D_MG_BG_CUP2_1_NSC_BIN = 0x0029,
     ASSET_D_2D_MG_BG_CUP2_2_NSC_BIN = 0x002a,
@@ -19,46 +10,44 @@ enum dScMgCup_c_AssetId {
 #define CUP_NUM_CUPS         3
 #define CUP_FX_POOL_SIZE     32
 #define CUP_FX_FRAMES_PER_ROW 6
-#define CUP_FX_RISE          6       /* row 1 effects drift up this many Q12 units a frame */
+#define CUP_FX_RISE          6
 #define CUP_FX_FRAME_DELAY   3
-#define CUP_FX_FIRST_FRAME   5       /* row 0 plays frames 5 down to 0 */
-#define CUP_FX_FIRST_FRAME_ROW1 7    /* row 1 plays frames 7 down to 0 */
+#define CUP_FX_FIRST_FRAME   5
+#define CUP_FX_FIRST_FRAME_ROW1 7
 #define CUP_NO_REVEAL        0xff
-#define CUP_OAM_LIST_END     0xffff  /* attr3 that ends a DrawOamList run */
-#define CUP_HIT_RIGHT        0x10    /* a touch this far (pixels) from a cup's position still hits it */
+#define CUP_OAM_LIST_END     0xffff
+#define CUP_HIT_RIGHT        0x10
 #define CUP_HIT_LEFT         0x28
 #define CUP_HIT_BELOW        0x18
 #define CUP_HIT_ABOVE        0x20
 #define CUP_SHUFFLE_VOLUME_MAX 0x1f4
-#define CUP_SHUFFLE_LIFT     FX32_CONST(20) /* the cups swing this far (Q12) around the middle */
+#define CUP_SHUFFLE_LIFT     FX32_CONST(20)
 #define CUP_DELAY_HALF_S     30
 #define CUP_DELAY_1S         60
 #define CUP_DELAY_2_5S       150
-#define CUP_NUM_SHUFFLE_OFFSETS 8 /* entries of sCupShuffleOffsets; the sparkle index wraps through them */
-#define CUPFX_KIND_SPARKLE   2  /* CupFx_Spawn kind that becomes row 1 (the rising sparkle) */
-/* mAnim: indices into sCupAnimTable */
-#define CUP_ANIM_SHOW_FILLED     3  /* a cup that holds something, shown at the start */
-#define CUP_BUTTON_ROW_Y 0xa0 /* retry and quit buttons share this y, px */
-#define CUP_ANIM_RAISED_EMPTY    1  /* the empty cup lifts (GOTORI sound on frame 4) */
-#define CUP_ANIM_REVEAL_EMPTY    2  /* revealing an empty cup */
-#define CUP_ANIM_RAISED_FILLED   4  /* the filled cup lifts (GOTORI sound on frame 4) */
-#define CUP_ANIM_REVEAL_FILLED   5  /* revealing a filled cup (YFALL sound on frame 6) */
-#define CUP_ANIM_WIN             6  /* the chosen cup was right (YGENKI and YKJUMP sounds) */
-/* mCupContents: 0 is empty; 1 and 2 are the two things the player may be asked to find */
-#define CUP_CONTENT_SECOND       2  /* the content drawn with the recoloured sprite parts */
-#define CUP_OAM_COLOR_FIRST      3  /* cParam of the sprite parts recoloured for CUP_CONTENT_SECOND ... */
-#define CUP_OAM_COLOR_SECOND     4  /* ... and the cParam they get */
-#define CUP_FAKEOUT_ROW          7  /* sCupRoundTable row from which a swap may be a fake-out */
+#define CUP_NUM_SHUFFLE_OFFSETS 8
+#define CUPFX_KIND_SPARKLE   2
+#define CUP_ANIM_SHOW_FILLED     3
+#define CUP_BUTTON_ROW_Y 0xa0
+#define CUP_ANIM_RAISED_EMPTY    1
+#define CUP_ANIM_REVEAL_EMPTY    2
+#define CUP_ANIM_RAISED_FILLED   4
+#define CUP_ANIM_REVEAL_FILLED   5
+#define CUP_ANIM_WIN             6
+#define CUP_CONTENT_SECOND       2
+#define CUP_OAM_COLOR_FIRST      3
+#define CUP_OAM_COLOR_SECOND     4
+#define CUP_FAKEOUT_ROW          7
 #define CUP_SWAP_GAP_RANGE       24
-#define CUP_MAX_SCRIPTED_SCORE   10 /* below this mHudScore the round row is the score; later rows are random */
-#define CUP_RANDOM_ROWS          5  /* random rows are 5..9 */
+#define CUP_MAX_SCRIPTED_SCORE   10
+#define CUP_RANDOM_ROWS          5
 #define CUP_RANDOM_ROW_BASE      5
-#define CUP_TWO_CONTENT_SCORE    3  /* from this mHudScore on, the second content is in play */
-#define CUP_START_STOCK          2  /* mCredits (the stock counter) at the start of a game */
+#define CUP_TWO_CONTENT_SCORE    3
+#define CUP_START_STOCK          2
 #define CUP_BANNER_X             0x80
 #define CUP_WHERE_BANNER_Y       0x38
 #define CUP_LEVEL_BANNER_Y       0xa0
-#define CUP_HINT_X               0x92 /* the "find this one" sprite */
+#define CUP_HINT_X               0x92
 #define CUP_HINT_Y               0x20
 #define CUP_HINT_SECOND_FRAME    4
 #define CUP_TALLY_X              0xe0
@@ -84,7 +73,6 @@ enum dScMgCup_c_AssetId {
 #include "mg_banner_ids.h"
 #include "mg_limits.h"
 
-/* Indices into sCupStateTable, named after the state each row runs. */
 #define CUP_SETUP           0
 #define CUP_PREPARE_SHUFFLE 1
 #define CUP_SHUFFLE         2
@@ -94,29 +82,22 @@ enum dScMgCup_c_AssetId {
 #define CUP_FINISH          6
 #define CUP_IDLE            7
 
-
-/* sCupRoundTable: swap count, then two speed-row nibbles.
-   StateSetup reads .swaps; SetupSwap reads .lo / .hi. */
 typedef struct {
     u8 swaps;
     u8 lo : 4;
     u8 hi : 4;
 } RoundRow;
 
-/* The three rest positions, in Q12 screen coordinates. */
 struct RestPos {
     s32 x, y;
 };
 
-/* The three possible pairs of slots to swap. */
 struct IdxPair {
     s32 a, b;
 };
 
 typedef void (dScMgCup_c::*PMF)();
 
-/* One step of sCupAnimTable. list is an OamAttr run ending at attr3
-   0xffff (DrawOamList). ticks == 0 means Behavior does not advance. */
 struct AnimStep {
     OamAttr *list;
     int ticks;
@@ -175,15 +156,9 @@ void CupFx_UpdateAll(CupFx *fx);
 void CupFx_ClearAll(CupFx *fx);
 
 #pragma defer_codegen off
-/* Emit each function as it is read, so D1 lands ahead of D0. */
 
-/* The body is empty: the compiler destroys mCup, mFx and mModel in reverse
-   of the factory. The tracker and the base chain are the inlined
-   dScMgSingle3DBase_c destructor. */
 dScMgCup_c::~dScMgCup_c() {}
 
-/* The effect slot's destructor, which __cxa_vec_cleanup runs on each of
-   mFx. Empty, like its constructor. */
 CupFx::~CupFx() {}
 
 int CupFx_FindFree(CupFx *fx, int, int, int) {
@@ -283,18 +258,18 @@ void CupFx::Init(int kind, int x, int y, s8 cup) {
 
 void dScMgCup_c::PlayAnimSound(int anim, int frame, int cup) {
     if (anim == CUP_ANIM_WIN) {
-        if (frame == 4) { /* win animation frame that plays YGENKI */
+        if (frame == 4) {
             PlayBank2AtScreenX(NCS_SE_MGS_YGENKI, mCup[cup].x);
-        } else if (frame == 5 || frame == 0xb) { /* the two jump frames of the win animation */
+        } else if (frame == 5 || frame == 0xb) {
             PlayBank2AtScreenX(NCS_SE_MGS_YKJUMP, mCup[cup].x);
         }
     }
-    if (anim == CUP_ANIM_REVEAL_FILLED && frame == 6 /* the cup lands */ && cup == mRevealCup) {
+    if (anim == CUP_ANIM_REVEAL_FILLED && frame == 6  && cup == mRevealCup) {
         PlayBank2AtScreenX(NCS_SE_MGS_YFALL, mCup[cup].x);
     }
     if (anim != CUP_ANIM_RAISED_EMPTY && anim != CUP_ANIM_RAISED_FILLED)
         return;
-    if (frame != 4) /* the lift frame that plays GOTORI */
+    if (frame != 4)
         return;
     Sound::PlayBank2_2D(NCS_SE_MGS_GOTORI);
 }
@@ -357,12 +332,12 @@ void dScMgCup_c::SetupSwap() {
     }
 
     speedIndex = speedIndex * 2;
-    if (bits & 2) /* second random bit picks the odd entry of the speed pair */
+    if (bits & 2)
         speedIndex += 1;
 
     mShuffleSpeed = sCupShuffleSpeeds[speedIndex];
 
-    swapPair = (rnd >> 24) % CUP_NUM_CUPS; /* which cup pair swaps first */
+    swapPair = (rnd >> 24) % CUP_NUM_CUPS;
     mSwapSlotA = sCupSwapFirst[swapPair].a;
     mSwapSlotB = sCupSwapFirst[swapPair].b;
 
@@ -372,7 +347,7 @@ void dScMgCup_c::SetupSwap() {
     mShuffleAngle = 0;
 
     if ((mRoundRow == CUP_FAKEOUT_ROW && mSwapsRemaining == mFakeOutAt) ||
-        (mRoundRow >= CUP_FAKEOUT_ROW && (((u32)RandomIntInternal(&gActorRng.value) >> 16) & 7) == 0)) /* later rows fake out 1 swap in 8 */
+        (mRoundRow >= CUP_FAKEOUT_ROW && (((u32)RandomIntInternal(&gActorRng.value) >> 16) & 7) == 0))
         mFakeOut = 1;
     else
         mFakeOut = 0;
@@ -472,10 +447,6 @@ void dScMgCup_c::StateSelect() {
         mTimer = CUP_DELAY_1S;
         FreeGfxSlotsById(MG_BANNER_NONE);
 
-        /* The ROM loads touch y and x before it stores mTouchLocked. Without
-           the volatile reads mwcc folds the loads into the stores (8-11 of 97
-           words differ for every statement order, by-value and by-reference
-           inline setters on Presenter tried too). */
         {
             unsigned int currentPlayerSlot = gActivePlayerSlot;
             unsigned char lockedTouchY = gTouchInfo[currentPlayerSlot].y;
@@ -508,7 +479,7 @@ void dScMgCup_c::StateShuffle() {
         volume = (absoluteSpeed * FX32_CONST(0.1220703125)) / FX32_CONST(1);
         if (volume >= CUP_SHUFFLE_VOLUME_MAX)
             volume = CUP_SHUFFLE_VOLUME_MAX;
-        mShuffleSound = Sound_KeepLoopingWithTrackParams(mShuffleSound, NCS_SEQARC_SYSTEM, NCS_SE_MGS_HIKIZUR, 2 /* track of the dragging loop */, 0, volume, 0, 0);
+        mShuffleSound = Sound_KeepLoopingWithTrackParams(mShuffleSound, NCS_SEQARC_SYSTEM, NCS_SE_MGS_HIKIZUR, 2 , 0, volume, 0, 0);
     }
 
     mShuffleAngle += mShuffleSpeed;
@@ -573,14 +544,12 @@ void dScMgCup_c::StateShuffle() {
                 mState = CUP_WAIT_FOR_INPUT;
             } else {
                 u32 delayRoll = RandomIntInternal(&gActorRng.value);
-                mTimer = (delayRoll >> 8) % CUP_SWAP_GAP_RANGE + 1; /* 1..24 frames between swaps */
+                mTimer = (delayRoll >> 8) % CUP_SWAP_GAP_RANGE + 1;
                 mState = CUP_PREPARE_SHUFFLE;
             }
         } else if (mFakeOut != 0) {
             s16 speed = mShuffleSpeed;
             if ((speed >= 0 && angle >= DEG(120)) || (speed < 0 && angle <= DEG(240))) {
-                /* Keep the angle bump as a full assignment: += changes
-                   the address calculation in this path. */
                 speed = -speed;
                 mShuffleSpeed = speed;
                 mShuffleAngle = mShuffleAngle + DEG(180);
@@ -597,7 +566,7 @@ void dScMgCup_c::StateShuffle() {
 
     if (mSparkleShuffles != 0) {
         int effectTick = mTimer;
-        if ((effectTick & 3) == 0) { /* a sparkle every 4 ticks, the offset advancing each time */
+        if ((effectTick & 3) == 0) {
             int effectOffsetIndex;
             {
                 int slot = mCupAtSlot[mSwapSlotA];
@@ -627,7 +596,7 @@ void dScMgCup_c::StateShuffle() {
                             mCup[slot].y + (sCupShuffleOffsets[effectOffsetIndex].y << 12), slot);
             }
         }
-        if ((mTimer & 3) == 0) { /* every 4th tick */
+        if ((mTimer & 3) == 0) {
             {
                 int slot = mCupAtSlot[mSwapSlotA];
                 CupFx_Spawn(mFx, 0, mCup[slot].x - FX32_CONST(14), mCup[slot].y + FX32_CONST(28), slot);
@@ -702,7 +671,7 @@ void dScMgCup_c::StateSetup() {
     FreeGfxSlotsById(MG_BANNER_NONE);
 
     rnd = RandomIntInternal(&gActorRng.value);
-    fakeOutSwap = (rnd % 10) + 1; /* which of the first 10 swaps is the fake-out */
+    fakeOutSwap = (rnd % 10) + 1;
     mFakeOutAt = (unsigned char)fakeOutSwap;
 
     if (mPromptBlinkCount == 0) {
@@ -712,7 +681,6 @@ void dScMgCup_c::StateSetup() {
     }
 }
 
-/* Slot 20: the win animation on mModel. */
 void dScMgCup_c::OnNewRecord() {
     mModel.PlayCheer();
 }
@@ -769,8 +737,6 @@ void dScMgCup_c::StartRound(int msg) {
     Mg_ShowBanner(MG_BANNER_LEVEL, CUP_BANNER_X, CUP_LEVEL_BANNER_Y, 1, -1, MG_BANNER_STYLE_AUTO);
 }
 
-/* Slot 9: submits cups in descending screen-y order. The animation frame
- * index follows draw order, while position/content follow the cup index. */
 s32 dScMgCup_c::Render() {
     int order[3];
     int initialSlot;
@@ -813,8 +779,6 @@ s32 dScMgCup_c::Render() {
     return 1;
 }
 
-/* Slot 6: runs the current state, then advances each cup's animation
-   according to the duration stored in its current frame. */
 s32 dScMgCup_c::Behavior() {
     int cupIndex;
     (this->*sCupStateTable[mState])();
@@ -835,8 +799,6 @@ s32 dScMgCup_c::Behavior() {
     return 1;
 }
 
-/* Slot 0: sets up the sub-screen backgrounds, loads the board graphics,
-   places the three cups and starts a game through StartRound(MG_STATE_RETRY_PROMPT). */
 s32 dScMgCup_c::InitResources() {
     void *file;
 
@@ -874,10 +836,10 @@ s32 dScMgCup_c::InitResources() {
     gFrameStep = 1;
     Mg_ResetRecordBannerPos();
     sMgClearBannerX = CUP_BANNER_X;
-    sMgClearBannerY = 0x88; /* y of the clear banner, px */
-    sMgPlayAgainX = 0x40; /* retry button, px */
+    sMgClearBannerY = 0x88;
+    sMgPlayAgainX = 0x40;
     sMgPlayAgainY = CUP_BUTTON_ROW_Y;
-    sMgQuitX = 0xc0; /* quit button, px */
+    sMgQuitX = 0xc0;
     sMgQuitY = CUP_BUTTON_ROW_Y;
 
     {
@@ -895,23 +857,15 @@ s32 dScMgCup_c::InitResources() {
     CupFx_ClearAll(mFx);
     return 1;
 }
-/* The constructor is inline, so the factory below holds it. The body is
-   empty: the base constructors, mParticle, mModel and the two arrays
-   (through __cxa_vec_ctor) are all the compiler's. */
+
 inline dScMgCup_c::dScMgCup_c() {}
 
 void *dScMgCup_c_classInit() {
     return new dScMgCup_c;
 }
 
-/* The effect slot's constructor, which __cxa_vec_ctor runs on each of mFx.
-   Empty, like its destructor. */
 CupFx::CupFx() {}
 
-/* Static-init globals (was the handwritten __sinit_ov006_021303d0 shard).
- * The compiler materializes and copies eight native member-pointer constants;
- * Behavior indexes this table by mState. Definition order is the retail
- * initializer's copy order. */
 PMF sCupStateTable[8] = {
     &dScMgCup_c::StateSetup,        &dScMgCup_c::StatePrepareShuffle, &dScMgCup_c::StateShuffle,
     &dScMgCup_c::StateWaitForInput, &dScMgCup_c::StateSelect,         &dScMgCup_c::StateResult,
@@ -919,8 +873,6 @@ PMF sCupStateTable[8] = {
 };
 
 extern "C" {
-/* One sprite list per animation frame, in ROM address order; each run ends
- * at the entry whose attr3 is 0xffff. */
 OamAttr sCupFrameSprite0[2] = {
     {0x00c6, 0xc1d9, 0x0500, 0x0000},
     {0x00e9, 0x8000, 0x251c, 0xffff},
@@ -1045,16 +997,13 @@ AnimStep *sCupAnimTable[7] = {
     sCupAnim4, sCupAnim5, sCupAnim6,
 };
 
-/* Single-sprite effect templates in sCupFxSprites index order. */
 OamAttr sCupFxTemplate0 = {0x00f8, 0x41f8, 0x15d2, 0xffff};
 OamAttr sCupFxTemplate1 = {0x00f8, 0x41f8, 0x15d4, 0xffff};
 OamAttr sCupFxTemplate2 = {0x00fc, 0x01fc, 0x15f6, 0xffff};
 OamAttr sCupFxTemplate3 = {0x00fc, 0x01fc, 0x15f7, 0xffff};
 OamAttr *sCupFxSprites[4] = {&sCupFxTemplate0, &sCupFxTemplate1, &sCupFxTemplate2,
                              &sCupFxTemplate3};
-/* Retail places this byte table on a four-byte boundary. */
 u8 sCupFxFrameSprites[14] = {3, 2, 1, 0, 1, 2, 0, 0, 0, 0, 0, 0, 1, 2};
-/* Eight signed pixel offsets used by the shuffle sparkle effects. */
 CupShuffleOffset sCupShuffleOffsets[CUP_NUM_SHUFFLE_OFFSETS] = {{-40, 16}, {0, 24},   {15, 9},  {-30, 18},
                                           {5, 19},   {-20, 20}, {10, 14}, {-10, 22}};
 s16 sCupShuffleSpeeds[16] = {512,  -512,  1024, -1024, 1536, -1536, 2048, -2048,

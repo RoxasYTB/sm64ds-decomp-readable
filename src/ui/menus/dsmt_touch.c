@@ -1,14 +1,3 @@
-/* dsmt_touch -- ov007 unit: 4 functions, .text + .data.
- *
- * The title menu's touch-panel record: once-per-frame sampling and button-like
- * press/release/drag state, plus its create, clear and destroy entry points.
- * The allocation tag "touch_panel" belongs to this unit. Pad_ClearFrameCounts
- * begins the pad-record unit and is the end edge.
- *
- * Emission order: mwccarm 2004/b56 emits one .text section per function in
- * the reverse of source order, so the highest-address function is written
- * first here and the functions come out in ROM order.
- */
 #include "types.h"
 #include "nitro/spi/tp.h"
 #include "Ov007Touch.h"
@@ -17,16 +6,12 @@
 extern char gTouchHeapName[];
 void Touch_Reset(Ov007Touch *t);
 
-/* Allocates ("touch_panel") and clears a touch record. */
-// @symbol Touch_Create
 Ov007Touch *Touch_Create(void) {
     Ov007Touch *t = MenuMem_Alloc(gTouchHeapName, sizeof(Ov007Touch));
     Touch_Reset(t);
     return t;
 }
 
-/* Clears a touch record's counters, points and flags. */
-// @symbol Touch_Reset
 void Touch_Reset(Ov007Touch *t) {
     t->heldFrames = 0;
     t->releasedFrames = 0;
@@ -41,21 +26,16 @@ void Touch_Reset(Ov007Touch *t) {
     t->pad_40 = -1;
 }
 
-/* Frees a touch record. */
-// @symbol Touch_Destroy
 void Touch_Destroy(void *p) {
     MenuMem_Free(p);
 }
 
-/* Samples the touch panel (or takes `b`) once per frame and updates press, hold, release and drag. */
-// @symbol Touch_Update
 void Touch_Update(Ov007Touch *a, TPData *b) {
     a->prev = a->cur;
     a->cur = a->raw;
     if (b == 0) {
         TPData tp;
-        /* Copied field by field: `a->raw = tp` compiles to a word copy, 6
-         * words off the ROM. */
+
         TP_RequestCalibratedSampling(&tp);
         a->raw.x = tp.x;
         a->raw.y = tp.y;
@@ -66,9 +46,6 @@ void Touch_Update(Ov007Touch *a, TPData *b) {
     }
     a->cur = a->raw;
 
-    /* The clear reads flags through a const view so it reloads the word, as
-     * the ROM does; plain `a->flags &= ~1` keeps the tested word live and
-     * compiles 4 bytes long. */
     if (a->flags & 1) {
         if (a->cur.touch == 0)
             a->flags = ((const Ov007Touch *)a)->flags & ~1;
@@ -83,7 +60,7 @@ void Touch_Update(Ov007Touch *a, TPData *b) {
             else
                 a->cur.touch = 0;
         }
-        if (a->cur.validity & 2) { /* validity bit 1: y sample bad, keep the previous y */
+        if (a->cur.validity & 2) {
             if (a->prev.touch != 0)
                 a->cur.y = a->prev.y;
             else

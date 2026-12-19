@@ -3,34 +3,21 @@
 
 #include "types.h"
 
-/* The ROM's RTTI identifies daObjC1_Trap_c as a direct dBgActor_c subclass.
- * Its own storage starts at 0x320 with the rendered trap-door model; the
- * inherited dBgActor_c model and moving collider remain at 0x0d4 and 0x124.
- * daObjC1_Trap_c_classInit's 0x3b0 allocation fixes the complete size.
- *
- * SM64DS RTTI names the implementation daObjC1_Trap_c. The reconstructed factory
- * daObjC1_Trap_c_classInit (historical alias Trap_Spawn) installs this class's
- * cartridge vtable for the C1_TRAP registry profile.
- */
-
 #ifdef __cplusplus
 
 #include "dBgActor_c.h"
 #include "dExtSimpleModel_c.h"
 
 struct daObjC1_Trap_c : dBgActor_c {
-    dExtSimpleModel_c mDoorModel; /* 0x320 */
-    Matrix4x3 mDoorMat;           /* 0x370 */
-    s32 mState;                   /* 0x3a0 */
-    s32 mPlayerDist;              /* 0x3a4 */
-    s16 mOpenSpeed;               /* 0x3a8 */
-    u8 mTrapActive;               /* 0x3aa -- set when a player enters the trap */
-    u8 mIsSpawner;                /* 0x3ab -- invisible paired-door controller */
-    s32 mSpawnerID;               /* 0x3ac -- unique ID of the controller */
+    dExtSimpleModel_c mDoorModel;
+    Matrix4x3 mDoorMat;
+    s32 mState;
+    s32 mPlayerDist;
+    s16 mOpenSpeed;
+    u8 mTrapActive;
+    u8 mIsSpawner;
+    s32 mSpawnerID;
 
-    /* --- vtable --- */
-    /* Inline so InitResources can own the vtable and emit retail's D1 then D0
-       pair without an extra D2. */
     virtual ~daObjC1_Trap_c() {}
 
     virtual int InitResources();
@@ -38,12 +25,11 @@ struct daObjC1_Trap_c : dBgActor_c {
     virtual int Behavior();
     virtual int Render();
 
-    /* Behavior runs sC1TrapStates[mState]. */
-    void StateClosed();   /* 0 */
-    void StateOpening();  /* 1 */
-    void StateOpen();     /* 2 */
-    void StateClosing();  /* 3 */
-    void StateHeldOpen(); /* 4: the player is entering the level */
+    void StateClosed();
+    void StateOpening();
+    void StateOpen();
+    void StateClosing();
+    void StateHeldOpen();
     daObjC1_Trap_c *GetSpawner();
     void UpdateCollisionTransform();
     void UpdateModelTransform();
@@ -53,6 +39,6 @@ struct daObjC1_Trap_c : dBgActor_c {
 
 typedef char Trap_size_must_be_0x3b0[sizeof(daObjC1_Trap_c) == 0x3b0 ? 1 : -1];
 
-#endif /* __cplusplus */
+#endif
 
-#endif /* DAOBJC1_TRAP_C_H */
+#endif

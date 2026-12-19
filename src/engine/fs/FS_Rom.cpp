@@ -1,23 +1,3 @@
-//cpp
-/* The ROM archive (the Nitro SDK's FS_rom.c), in arm9 .text.
- *
- * FSi_InitRom sets up the cartridge as the archive "rom" (fsi_arc_rom). It
- * keeps the DMA channel reads use (fsi_default_dma_no) and a card lock id
- * (fsi_card_lock_id), clears the two overlay-table regions (fsi_ovt9 and
- * fsi_ovt7), and loads the archive from the FAT and FNT the ROM header
- * locates. Reads go to the card asynchronously through FSi_ReadRomCallback
- * and end in FSi_OnRomReadDone. Writes fail.
- * FSi_RomArchiveProc locks the card ROM while the archive runs a command
- * and unlocks it when the archive goes idle.
- *
- * These are six of the nine functions in pret's pokediamond FS_rom.c. mwccarm emits them
- * in reverse, so FS_TryLoadTable sits lowest in the ROM and
- * FSi_OnRomReadDone highest. This SDK is older than pret's. FSi_InitRom has
- * no multiboot-child branch, so FSi_ReadDummyCallback and
- * FSi_EmptyArchiveProc are absent. It installs FSi_RomArchiveProc only once
- * the header's tables check out. There is no FS_SetDefaultDMA, and
- * FSi_OnRomReadDone does not ask CARD_IsPulledOut.
- */
 #include "types.h"
 #include "nitro/card/card_rom.h"
 #include "nitro/os/spinLock.h"
@@ -25,15 +5,12 @@
 #include "private/fs_rom.h"
 #include "nitro/fs/archive.h"
 
-#define FS_ROM_NAME_LEN 3 /* "rom" */
-#define CARD_ROM_REGION_UNSET 0xffffffff /* offset of a region the header leaves unset */
+#define FS_ROM_NAME_LEN 3
+#define CARD_ROM_REGION_UNSET 0xffffffff
 
 extern "C" {
-
 char sFsRomArchiveName[] = "rom";
 
-/* The ROM archive state (private/fs_rom.h): the DMA channel and card lock
-   reads use, the two overlay tables, and the archive itself. */
 u32 fsi_default_dma_no;
 s32 fsi_card_lock_id;
 CARDRomRegion fsi_ovt9;
@@ -48,13 +25,11 @@ int FSi_WriteDummyCallback(FSArchive *p_arc, const void *src, u32 dst, u32 len);
 int FSi_RomArchiveProc(FSFile *p_arc, int cmd);
 u32 FS_TryLoadTable(void *p_mem, u32 size);
 
-/* pret's CARD_rom.h inline. */
 static inline void CARD_ReadRomAsync(u32 dma, const void *src, void *dst, u32 len,
                                      MIDmaCallback callback, void *arg) {
     CARDi_ReadRom(dma, src, dst, len, callback, arg, 1);
 }
 
-/* The end of a card read: the archive's command succeeded. */
 void FSi_OnRomReadDone(void *p_arc) {
     FS_NotifyArchiveAsyncEnd((FSArchive *)p_arc, FS_RESULT_SUCCESS);
 }
@@ -64,9 +39,6 @@ int FSi_ReadRomCallback(FSArchive *p_arc, void *dst, u32 src, u32 len) {
     return FS_RESULT_PROC_ASYNC;
 }
 
-/* Writes fail. pret's returns FS_RESULT_UNSUPPORTED; this SDK's returns
-   FS_RESULT_FAILURE. The name rests on FSi_InitRom passing it to
-   FS_LoadArchive as the write callback. */
 int FSi_WriteDummyCallback(FSArchive *p_arc, const void *src, u32 dst, u32 len) {
     return FS_RESULT_FAILURE;
 }
@@ -86,8 +58,6 @@ int FSi_RomArchiveProc(FSFile *p_arc, int cmd) {
     }
 }
 
-/* Set up the "rom" archive. A header whose FNT or FAT offset is 0 or ~0
-   has no tables from the ROM maker, and the archive stays unloaded. */
 void FSi_InitRom(u32 default_dma_no) {
     fsi_default_dma_no = default_dma_no;
     fsi_card_lock_id = OS_GetLockID();
@@ -120,5 +90,4 @@ void FSi_InitRom(u32 default_dma_no) {
 u32 FS_TryLoadTable(void *p_mem, u32 size) {
     return FS_LoadArchiveTables(&fsi_arc_rom, p_mem, size);
 }
-
-} /* extern "C" */
+}

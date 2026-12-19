@@ -1,39 +1,3 @@
-//cpp
-/**
- * daObjCloset_c -- the rec-room cupboard (PL_CLOSET, actor 182), ov058.
- *
- * daObjCloset_c_classInit (historical alias
- * RecRoomCupboard_Spawn) is a reconstructed name (RTTI daObjCloset_c, the
- * sole PL_CLOSET registry profile); retail does not store it. It hand-called
- * fBase_c::operator new(0x21c) + the inherited dActor_c ctor + this class's
- * vtable store + __cxa_vec_ctor over the five dCcAcPos_c mColliders. The
- * class has no user-declared constructor, so `new daObjCloset_c()`
- * reproduces the identical sequence.
- *
- * With nobody talking, Behavior offers talk to a colliding PLAYER (actor
- * 0xbf) standing within a quarter turn of the cupboard's front. With a
- * talker, it turns them to face the cupboard, then runs message 0xb09.
- * gMsgChoiceResult picks the ending: 1 waits out the talk (jingle 0x98),
- * 2 puts up the saving banner (jingle 0x97, text 0x295), and anything
- * else opens the minigame menu while gMsgBoxOpen is clear.
- *
- * InitResources plants all five cylinders on the actor (radius 110.0,
- * height 140.0, flags 0x4800002). Behavior spreads them every frame,
- * 100 units apart across the cupboard's width, centred on it.
- *
- * Notes (each measured with mwccarm 2004/b56):
- * - Behavior: selfPos, frontPos and playerPos are stored and never read.
- *   They are Vector3, whose user-declared destructor keeps mwccarm from
- *   dropping the stores; a POD VecFx32 triple loses them (0x30c against
- *   the ROM's 0x3e0). The same aggregate stores make each FX_SinIdx /
- *   FX_CosIdx re-read mAngle.y, as the ROM does.
- * - Behavior: the player's and the touching actor's positions are copied
- *   through a `const Vector3 &`; a direct `= actor->mPos` is a word short.
- * - Behavior: the jingles call Sound_PlayBank2_2D (Sound.h), the ROM's wrapper
- *   for Sound::Play2D(NCS_SEQARC_SYSTEM, id). Calling Play2D directly is 0x3e8 and
- * relocates to _ZN5Sound6Play2DEjj, not.
- */
-
 #include "daObjCloset_c.h"
 #include "sound_data.h"
 #include "daPly_c.h"
@@ -48,12 +12,12 @@
 enum {
     kPlayerActor = 0xbf,
     kCylinderCount = 5,
-    kCylinderMiddle = 2, /* index of the cylinder centred on the closet */
+    kCylinderMiddle = 2,
     kCylinderSpacing = 100,
-    kCylinderRadius = 110 << 12, /* 110.0 */
-    kCylinderHeight = 140 << 12, /* 140.0 */
+    kCylinderRadius = 110 << 12,
+    kCylinderHeight = 140 << 12,
     kCylinderFlags = 0x4800002,
-    kFrontReach = 90 << 12, /* 90.0, straight ahead */
+    kFrontReach = 90 << 12,
     kQuarterTurn = 0x4000,
     kHalfTurn = 0x8000,
     kTurnStep = 0x800,
@@ -68,20 +32,14 @@ enum {
 
 extern "C" {
 int AngleDiff(int a, int b);
-/* 1: return to the rec room when the menu closes. */
 }
 void StartMinigameMenu(unsigned char returnToRecRoom);
 
 extern u8 gMsgChoiceResult;
 extern u8 gMsgBoxOpen;
 
-/* Emission order is ROM order: the destructor pair must stay first.
- * Do not reorder. */
 #pragma defer_codegen off
 
-/* One out-of-line definition; mwccarm emits D1 and D0 from it, in that
- * order: one vtable store, the five dCcAcPos_c members in reverse,
- * then ~dActor_c. */
 daObjCloset_c::~daObjCloset_c() {}
 
 s32 daObjCloset_c::CleanupResources() {
@@ -110,7 +68,6 @@ s32 daObjCloset_c::Behavior() {
 
         switch (target->GetTalkState()) {
         case PLAYER_TALK_STARTING: {
-            /* Face the cupboard: half a turn off its yaw, stepped by 0x800. */
             short facing = (mAngle.y + kHalfTurn);
             if (ApproachLinear(target->mAngle.y, facing, kTurnStep) != 0) {
                 mMessageID = kMenuMessage;
@@ -120,7 +77,6 @@ s32 daObjCloset_c::Behavior() {
             break;
         }
         case PLAYER_TALK_ACTIVE:
-            /* The message is up. Wait. */
             break;
         default: {
             u8 result = gMsgChoiceResult;

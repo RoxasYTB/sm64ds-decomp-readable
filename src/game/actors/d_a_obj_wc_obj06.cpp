@@ -1,22 +1,3 @@
-//cpp
-/**
- * Wet-Dry World's long floating board.
- *
- * InitResources loads the shared float-board model and collision, then
- * if the board spawned above the water it raycasts down onto the surface
- * (or the first hit under it) and writes that Y into mPos.y. It then
- * copies mPos.x/.y/.z onto mRestPosX, mWaterY, mRestPosZ.
- *
- * daObjWcObj06_c_classInit is reconstructed (RTTI daObjWcObj06_c,
- * WC_OBJ06 registry). Retail does not store that spelling.
- *
- * What stays:
- * - The ray's start and end are written field by field, in the ROM's store
- *   order (start = pos; end = pos; start.y += 20; end.y = waterY).
- * - g_profile_WC_OBJ06 is ov029 data outside this TU (S14).
- */
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum d_a_obj_wc_obj06_AssetId { ASSET_WC_OBJ06_BMD = 0x06d5, ASSET_WC_OBJ06_KCL = 0x06d6 };
 
 #include "daObjWcObj06_c.h"
@@ -35,7 +16,7 @@ daObjFloatBoard_c_Resources sWcObj06Resources = {
 };
 
 enum {
-    kRayStartAbove = 0x14000 /* 20.0 */
+    kRayStartAbove = 0x14000
 };
 
 daObjWcObj06_c *daObjWcObj06_c_classInit() {
@@ -78,7 +59,5 @@ int daObjWcObj06_c::InitResources() {
     return 0;
 }
 
-/* The static-init globals -- mwcc emits __sinit_d_a_obj_wc_obj06.cpp
-   from these: one ctor veneer plus destructor registration per handle. */
 ModelFile gWcObj06ModelFile(ASSET_WC_OBJ06_BMD);
 ClsnFile gWcObj06CollisionFile(ASSET_WC_OBJ06_KCL);

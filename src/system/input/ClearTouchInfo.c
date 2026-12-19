@@ -1,7 +1,3 @@
-/* Clear the held and edge bytes of the touch record (gTouchInfo,
-   PlayerInput.h) of each player present (Link_GetPresentPlayerCount). The
-   soft reset (UpdateSoftReset in SoftReset.cpp) runs it every frame
-   while a reset is pending. */
 #include "PlayerInput.h"
 extern int Link_GetPresentPlayerCount(void);
 void ClearTouchInfo(void) {
@@ -17,6 +13,4 @@ void ClearTouchInfo(void) {
     } while (i < Link_GetPresentPlayerCount());
 }
 
-/* The calibrated touch point and the user calibration record the TP setup
-   writes. One object; gTouchCalibration is an interior label. */
 u8 gTouchPoint[0x10];

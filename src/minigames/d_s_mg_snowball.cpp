@@ -1,29 +1,3 @@
-//cpp
-/* dScMgSnowball_c -- the snowball-rolling minigame scene: 43 functions, the destructor, eight virtual overrides, the
- * constructor and the helpers they call, including the per-element helpers for
- * the 0x32-element array at this+0xbe94, and last the factory
- * dScMgSnowball_c_classInit.
- * The constructor and the 18 functions after it were separate
- * one-function files (the constructor through Bit_InitAll).
- *
- * Functions run in ROM order under `#pragma defer_codegen off`; removing it
- * breaks five functions and the section order. The two bracketed optimizer
- * pragmas are needed too, and so is the include order (see below).
- *
- * The helpers whose first parameter was the scene are now members of
- * dScMgSnowball_c, including the 17 per-element helpers dispatched through
- * the PMF tables sSnowballBitStateTable/38/50/70 (8-byte {function, 0}
- * records). __sinit_d_s_mg_snowball.cpp copies them. GetBG2CharPtr and
- * GetBG3ScrPtr stay spelled.
- */
-
-// leftovers:
-// - Measured residue, each with a note at the site: DrawCourseColumn's
-//   volatile tile locals and SNOW_OFF row arithmetic, and the
-//   opt_common_subs / opt_strength_reduction brackets. Neither pragma can be
-//   stated once for the file (#821 r43): opt_common_subs off from the top
-//   un-matches 18 functions, opt_strength_reduction off from the top 8.
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum dScMgSnowball_c_AssetId {
     ASSET_D_2D_MG_BG_YUKA_NSC_BIN = 0x00ac,
     ASSET_D_2D_MG_BG_YUKIDAMA_NCG_BIN = 0x00ad
@@ -64,7 +38,6 @@ enum dScMgSnowball_c_AssetId {
 #include "sound_data.h"
 #include "mg_banner_ids.h"
 
-/* Behavior's state (mState): count-in, rolling, goal reached, goal end delay, melting, over */
 #define SNOWBALL_COUNT_IN 0
 #define SNOWBALL_ROLLING  1
 #define SNOWBALL_GOAL     2
@@ -72,39 +45,29 @@ enum dScMgSnowball_c_AssetId {
 #define SNOWBALL_MELT     4
 #define SNOWBALL_OVER     5
 
-/* mBits[].driftState: indices into sSnowballBitAStateTable and sSnowballBitBStateTable,
-   which have the same four rows. */
 #define BIT_DRIFT_PAUSE 0
 #define BIT_DRIFT_RIGHT 1
 #define BIT_DRIFT_LEFT  2
 #define BIT_DRIFT_STOP  3
 
-
-/* Indices into sSnowballBitStateTable, named after the state each row runs. */
 #define BIT_FALL_START     0
 #define BIT_FALL_SPEED_UP  1
 #define BIT_FALL_SLOW_DOWN 2
 
-/* Frames in n seconds: the minigame ticks at 60 Hz. */
 #define SNOWBALL_SEC(n) ((n) * 60)
 
-/* The course: SNOWBALL_NUM_LANES tile columns of 16-pixel tiles; world positions are fx32
-   pixels, y growing downward. A tile is described by its in-tile pixel position
-   (x & SNOWBALL_TILE_MASK, y & SNOWBALL_TILE_MASK) and the sums and differences of the two. */
-#define SNOWBALL_TILE_SIZE     16   /* pixels per course tile */
-#define SNOWBALL_TILE_MASK     0xf  /* pixel position inside a tile */
-#define SNOWBALL_TILE_HALF     8    /* half a tile: the right-half bit, and the corner cut */
-#define SNOWBALL_TILE_FAR      0x18 /* x + y from which the bottom-right corner starts */
-#define SNOWBALL_LANE_STRIDE   0x5c0 /* bytes between lanes of mTileMap: SNOWBALL_MAX_ROWS u16s */
-#define SNOWBALL_ROWS_NORMAL   0x178 /* course rows of the normal variant */
-#define SNOWBALL_ROWS_ALT      0x2e0 /* course rows of the alternate variant */
-#define SNOWBALL_START_MARGIN  0x40  /* the ball starts this many pixels above the last row */
-#define SNOWBALL_GOAL_Y        0x190 /* course y of the finish, 25 tiles from the top */
+#define SNOWBALL_TILE_SIZE     16
+#define SNOWBALL_TILE_MASK     0xf
+#define SNOWBALL_TILE_HALF     8
+#define SNOWBALL_TILE_FAR      0x18
+#define SNOWBALL_LANE_STRIDE   0x5c0
+#define SNOWBALL_ROWS_NORMAL   0x178
+#define SNOWBALL_ROWS_ALT      0x2e0
+#define SNOWBALL_START_MARGIN  0x40
+#define SNOWBALL_GOAL_Y        0x190
 #define SNOWBALL_TIME_NORMAL   SNOWBALL_SEC(20)
 #define SNOWBALL_TIME_ALT      SNOWBALL_SEC(40)
 
-/* mTileMap values. The walls are solid on the part of the tile that the name says: the full
-   tile, the left or right half, or all but / only a corner (BR bottom-right, TL top-left, ...). */
 #define SNOWBALL_TILE_EMPTY         0
 #define SNOWBALL_TILE_WALL          1
 #define SNOWBALL_TILE_WALL_LEFT     2
@@ -117,12 +80,10 @@ enum dScMgSnowball_c_AssetId {
 #define SNOWBALL_TILE_WALL_NOT_BL   9
 #define SNOWBALL_TILE_WALL_BR       10
 #define SNOWBALL_TILE_WALL_NOT_TL   11
-#define SNOWBALL_TILE_BREAKABLE     12 /* BuildCourse puts a mArray1 slot on it */
-/* the two goal rows: the empty, left-wall and right-wall tiles recoloured */
+#define SNOWBALL_TILE_BREAKABLE     12
 #define SNOWBALL_TILE_GOAL_EMPTY      13
 #define SNOWBALL_TILE_GOAL_WALL_LEFT  14
 #define SNOWBALL_TILE_GOAL_WALL_RIGHT 15
-/* water: the wall shapes again, 15 higher, plus two more half-tile ones */
 #define SNOWBALL_TILE_WATER         0x10
 #define SNOWBALL_TILE_WATER_LEFT    0x11
 #define SNOWBALL_TILE_WATER_NOT_BR  0x12
@@ -136,63 +97,58 @@ enum dScMgSnowball_c_AssetId {
 #define SNOWBALL_TILE_WATER_NOT_TL  0x1a
 #define SNOWBALL_TILE_WATER_LEFT_B  0x1b
 #define SNOWBALL_TILE_WATER_RIGHT_B 0x1c
-/* decoration tiles that BuildCourse lays over solid ones: DECOR_FIRST .. + SNOWBALL_NUM_DECOR - 1 */
 #define SNOWBALL_TILE_DECOR_FIRST   0x1d
 #define SNOWBALL_NUM_DECOR          4
 
-/* BuildCourse: what a wall edge does on a row (SNOWBALL_EDGE_*), the corridor's limits, the
-   obstacle placement. */
 #define SNOWBALL_EDGE_HOLD 0
-#define SNOWBALL_EDGE_IN   1 /* pull the edge in: the corridor narrows */
-#define SNOWBALL_EDGE_OUT  2 /* push the edge out: the corridor widens */
+#define SNOWBALL_EDGE_IN   1
+#define SNOWBALL_EDGE_OUT  2
 #define SNOWBALL_NUM_EDGE_KINDS 3
-#define SNOWBALL_START_LEFT    2    /* first row's corridor */
+#define SNOWBALL_START_LEFT    2
 #define SNOWBALL_START_RIGHT   0xd
-#define SNOWBALL_MIN_WIDTH     0xa  /* narrowest corridor, normal variant */
-#define SNOWBALL_MAX_WIDTH     0xd  /* widest corridor, normal variant */
-#define SNOWBALL_EDGE_MARGIN   7    /* lanes kept free at each wall, normal variant */
+#define SNOWBALL_MIN_WIDTH     0xa
+#define SNOWBALL_MAX_WIDTH     0xd
+#define SNOWBALL_EDGE_MARGIN   7
 #define SNOWBALL_MIN_WIDTH_ALT 0xb
 #define SNOWBALL_MAX_WIDTH_ALT 0xe
 #define SNOWBALL_EDGE_MARGIN_ALT 6
-#define SNOWBALL_PLAIN_ROWS    8    /* bottom rows without edge movement */
-#define SNOWBALL_GOAL_CLEAR    0x11 /* rows below the finish kept free of obstacles */
-#define SNOWBALL_FIRST_COOLDOWN 0x12 /* rows before the first obstacle */
-#define SNOWBALL_OBSTACLE_GAP  0x10 /* rows between obstacles */
-#define SNOWBALL_WIDE_CORRIDOR 0xd  /* width from which an obstacle may take any lane */
-#define SNOWBALL_MEDIUM_CORRIDOR 0xa /* width from which an obstacle takes a side lane */
-#define SNOWBALL_OBSTACLE_INSET 2   /* an obstacle's lane is this far from the wall */
-#define SNOWBALL_ODDS_ALT      8    /* 1 in n rows gets an obstacle, alternate variant */
-#define SNOWBALL_ODDS          16   /* the same, normal variant */
-#define SNOWBALL_PROP_ODDS     16   /* 1 in n solid tiles is decorated or gets a prop */
-#define SNOWBALL_PROP_PLACE    4    /* the roll that places a mArray2 prop */
-#define SNOWBALL_PROP_PLAIN_A  0    /* mArray2Kind values: three share one sprite */
+#define SNOWBALL_PLAIN_ROWS    8
+#define SNOWBALL_GOAL_CLEAR    0x11
+#define SNOWBALL_FIRST_COOLDOWN 0x12
+#define SNOWBALL_OBSTACLE_GAP  0x10
+#define SNOWBALL_WIDE_CORRIDOR 0xd
+#define SNOWBALL_MEDIUM_CORRIDOR 0xa
+#define SNOWBALL_OBSTACLE_INSET 2
+#define SNOWBALL_ODDS_ALT      8
+#define SNOWBALL_ODDS          16
+#define SNOWBALL_PROP_ODDS     16
+#define SNOWBALL_PROP_PLACE    4
+#define SNOWBALL_PROP_PLAIN_A  0
 #define SNOWBALL_PROP_PLAIN_B  1
 #define SNOWBALL_PROP_PLAIN_C  2
-#define SNOWBALL_PROP_SIDE     3    /* the side-facing sprite */
+#define SNOWBALL_PROP_SIDE     3
 #define SNOWBALL_NUM_PROP_KINDS 4
 
-/* The ball. Radii are fx32 pixels. */
 #define SNOWBALL_SIZE_MIN      FX32_CONST(4)
 #define SNOWBALL_SIZE_MAX      FX32_CONST(55)
-#define SNOWBALL_SIZE_SMALL    FX32_CONST(16) /* below: the small roll sound */
-#define SNOWBALL_SIZE_MEDIUM   FX32_CONST(32) /* below: the medium one */
-#define SNOWBALL_GROW_DIV      128   /* downhill distance per unit of growth */
-#define SNOWBALL_ROLL_RATE     0x2710 /* roll angle per unit of speed / size */
-#define SNOWBALL_ROLL_MIN_SPEED 0x10 /* below this speed the ball does not roll */
-#define SNOWBALL_RAND_MASK     0x7fff /* the random generator's usable bits */
-#define SNOWBALL_BREAKABLE_RADIUS_SQ FX32_CONST(16 * 16) /* a breakable is hit within 16 (8 vertically) */
-#define SNOWBALL_PUSH_STEP     FX32_CONST(0.5) /* length of a probe's push-out */
-#define SNOWBALL_BOUNCE_BREAKABLE FX32_CONST(1.5) /* velocity reflection factors */
+#define SNOWBALL_SIZE_SMALL    FX32_CONST(16)
+#define SNOWBALL_SIZE_MEDIUM   FX32_CONST(32)
+#define SNOWBALL_GROW_DIV      128
+#define SNOWBALL_ROLL_RATE     0x2710
+#define SNOWBALL_ROLL_MIN_SPEED 0x10
+#define SNOWBALL_RAND_MASK     0x7fff
+#define SNOWBALL_BREAKABLE_RADIUS_SQ FX32_CONST(16 * 16)
+#define SNOWBALL_PUSH_STEP     FX32_CONST(0.5)
+#define SNOWBALL_BOUNCE_BREAKABLE FX32_CONST(1.5)
 #define SNOWBALL_BOUNCE_WALL      FX32_CONST(1.125)
-#define SNOWBALL_MAX_PASSES    33    /* ring re-fires per tick, plus one */
-#define SNOWBALL_BUOYANCY      FX32_ONE /* water probes push up this much */
-#define SNOWBALL_CAMERA_ANGLE_IDX 64 /* camera distance = 192 / sin(this index of 4096 per turn) */
-#define SNOWBALL_STEER_DIV     296   /* stylus travel per unit of steering */
-#define SNOWBALL_BRAKE         0x80  /* speed lost per tick near the finish */
-#define SNOWBALL_GOAL_MARGIN   FX32_CONST(16) /* the ball's top passes the finish by this much */
-#define SNOWBALL_MELT_STEP     FX32_ONE /* radius lost per tick while melting */
+#define SNOWBALL_MAX_PASSES    33
+#define SNOWBALL_BUOYANCY      FX32_ONE
+#define SNOWBALL_CAMERA_ANGLE_IDX 64
+#define SNOWBALL_STEER_DIV     296
+#define SNOWBALL_BRAKE         0x80
+#define SNOWBALL_GOAL_MARGIN   FX32_CONST(16)
+#define SNOWBALL_MELT_STEP     FX32_ONE
 
-/* Hit particles: rate = (radius - SNOWBALL_SIZE_MIN) * mul / div + base, per effect field. */
 #define SNOWBALL_HIT_DIV          60
 #define SNOWBALL_HIT_TENTHS       10
 #define SNOWBALL_HIT_A_WORD44_MUL 11
@@ -207,8 +163,7 @@ enum dScMgSnowball_c_AssetId {
 #define SNOWBALL_HIT_B_PARAM_BASE 0x1ccc
 #define SNOWBALL_HIT_B_SCALE_MUL  45
 #define SNOWBALL_HIT_B_SCALE_BASE 0x1800
-/* the melt-away burst's fixed values */
-#define SNOWBALL_PTCL_WORD44_OFF  0x44 /* byte offset of Particle::System's unnamed word */
+#define SNOWBALL_PTCL_WORD44_OFF  0x44
 #define SNOWBALL_MELT_WORD44      0xffff8222
 #define SNOWBALL_MELT_A_PARAM     0x2e14
 #define SNOWBALL_MELT_A_VEL       0x29cf
@@ -216,72 +171,67 @@ enum dScMgSnowball_c_AssetId {
 #define SNOWBALL_MELT_B_PARAM     0x4b17
 #define SNOWBALL_MELT_B_SCALE     0x3999
 
-/* Screen layout: the lower screen shows the course SNOWBALL_SCREEN_DY pixels further down
-   (0xc0 + 0x50, the top screen's Mg_SetTopScreenYOffset). */
 #define SNOWBALL_SCREEN_DY       0x110
 #define SNOWBALL_TOP_YOFFSET     0x50
-#define SNOWBALL_BG2_X_SECOND    0x100 /* x scroll showing BG2's second 256-pixel half */
+#define SNOWBALL_BG2_X_SECOND    0x100
 #define SNOWBALL_CENTER_X        0x80
 #define SNOWBALL_CENTER_Y        0x60
-#define SNOWBALL_CHAR_OFFSET     0x4000 /* where the course tiles go in the BG2 char block */
+#define SNOWBALL_CHAR_OFFSET     0x4000
 #define SNOWBALL_PLTT_SIZE       0x100
 #define SNOWBALL_BG_PLTT_OFFSET  0x100
 #define SNOWBALL_BG2_PRIORITY    2
 #define SNOWBALL_BG3_PRIORITY    3
 #define SNOWBALL_FOG_SLOPE       2
 #define SNOWBALL_FOG_OFFSET      0x1000
-#define SNOWBALL_LAYER_FRONT     1 /* Mg_RenderSpriteBoth's last argument: draw layer */
+#define SNOWBALL_LAYER_FRONT     1
 #define SNOWBALL_LAYER_MID       2
 #define SNOWBALL_METER_X         240
 #define SNOWBALL_METER_TOP       34
 #define SNOWBALL_METER_SPAN      0x7c
 #define SNOWBALL_METER_FRAME_Y   96
-#define SNOWBALL_ANIM_FRAMES     0x20 /* mAnimCounter's wrap */
-#define SNOWBALL_BREAK_FRAMES    8    /* frames of the breakable's animation */
-/* BG2 screen blocks: 32 x 32 u16 entries, the second block 0x800 bytes after the first */
+#define SNOWBALL_ANIM_FRAMES     0x20
+#define SNOWBALL_BREAK_FRAMES    8
 #define SNOWBALL_BG_ROW_ENTRIES  0x20
 #define SNOWBALL_BG_ROW_BYTES    0x40
-#define SNOWBALL_BG_ENTRY_BYTES  2 /* MI_CpuFill16 size of one entry */
-#define SNOWBALL_BG_TILE_ENTRIES 2 /* entries across one course tile */
+#define SNOWBALL_BG_ENTRY_BYTES  2
+#define SNOWBALL_BG_TILE_ENTRIES 2
 #define SNOWBALL_BG_BLOCK2       0x800
 #define SNOWBALL_BG_B2_RIGHT     (SNOWBALL_BG_BLOCK2 + 2)
 #define SNOWBALL_BG_B2_BELOW     (SNOWBALL_BG_BLOCK2 + SNOWBALL_BG_ROW_BYTES)
 #define SNOWBALL_BG_B2_BELOW_RIGHT (SNOWBALL_BG_BLOCK2 + SNOWBALL_BG_ROW_BYTES + 2)
 
-/* Timer and count-in, in frames. */
 #define SNOWBALL_COUNTIN_TOTAL   (SNOWBALL_SEC(SNOWBALL_COUNTIN_SECS) + 1)
-#define SNOWBALL_COUNTIN_SECS    4  /* the count-in runs 4 s: numbers 3, 2, 1, then the banner */
-#define SNOWBALL_BEEP_A          SNOWBALL_SEC(SNOWBALL_COUNTIN_SECS)  /* count-in beeps at these frames left */
+#define SNOWBALL_COUNTIN_SECS    4
+#define SNOWBALL_BEEP_A          SNOWBALL_SEC(SNOWBALL_COUNTIN_SECS)
 #define SNOWBALL_BEEP_B          SNOWBALL_SEC(3)
 #define SNOWBALL_BEEP_C          SNOWBALL_SEC(2)
-#define SNOWBALL_QUICK_TICK_TIME SNOWBALL_SEC(3) /* below this much time left the timer ticks every quarter second */
-#define SNOWBALL_END_DELAY       SNOWBALL_SEC(3) /* frames the finish waits for a stylus tap */
-#define SNOWBALL_NUMBER_ARG      0x800 /* Mg_DrawNumberRotated's sixth argument, 0x800 in every minigame */
-#define SNOWBALL_REDRAW_MARGIN   2  /* tile rows redrawn above the visible window */
-#define SNOWBALL_CAP_WIDTH       2  /* tiles of a wall's end cap */
-#define SNOWBALL_NUM_SIDES       2  /* a coin flip: left or right */
-#define SNOWBALL_COUNT_MAX_NUM   3 /* the largest number the count-in shows */
-#define SNOWBALL_TIMER_Y         0xc    /* resting y of the timer */
-#define SNOWBALL_TIMER_SLIDE     0x110  /* distance it slides in from above */
+#define SNOWBALL_QUICK_TICK_TIME SNOWBALL_SEC(3)
+#define SNOWBALL_END_DELAY       SNOWBALL_SEC(3)
+#define SNOWBALL_NUMBER_ARG      0x800
+#define SNOWBALL_REDRAW_MARGIN   2
+#define SNOWBALL_CAP_WIDTH       2
+#define SNOWBALL_NUM_SIDES       2
+#define SNOWBALL_COUNT_MAX_NUM   3
+#define SNOWBALL_TIMER_Y         0xc
+#define SNOWBALL_TIMER_SLIDE     0x110
 #define SNOWBALL_TIMER_SLIDE_FRAMES 30
-#define SNOWBALL_TIMER_SHOWN     SNOWBALL_SEC(10) /* the timer is fully in at this time left */
+#define SNOWBALL_TIMER_SHOWN     SNOWBALL_SEC(10)
 #define SNOWBALL_TIMER_X_SECS    0x84
 #define SNOWBALL_TIMER_X_TENTHS  0x9c
 #define SNOWBALL_TIMER_X_HUNDREDTHS 0xac
-#define SNOWBALL_TIMER_TEXT_A    3  /* sSnowballTextSpritesByLanguage entries and x */
+#define SNOWBALL_TIMER_TEXT_A    3
 #define SNOWBALL_TIMER_TEXT_A_X  92
 #define SNOWBALL_TIMER_TEXT_B    7
 #define SNOWBALL_TIMER_TEXT_B_X  144
 #define SNOWBALL_CENTISECS       100
 
-/* mBits */
-#define SNOWBALL_BIT_X_COLUMNS   32    /* a bit spawns in one of 32 columns of 8 pixels */
-#define SNOWBALL_BIT_RESPAWN_Y   0xc8  /* below this screen y a bit respawns above the view */
-#define SNOWBALL_BIT_INIT_ROWS   0x18  /* initial vertical spread, in 8-pixel rows */
+#define SNOWBALL_BIT_X_COLUMNS   32
+#define SNOWBALL_BIT_RESPAWN_Y   0xc8
+#define SNOWBALL_BIT_INIT_ROWS   0x18
 #define SNOWBALL_BIT_NUM_SPRITES 5
-#define SNOWBALL_BIT_KIND_ROLL   8     /* 1 in 8 bits is kind B... */
-#define SNOWBALL_BIT_KIND_B_ROLL 5     /* ...the one this roll picks */
-#define SNOWBALL_BIT_FALL_MIN    0x100 /* vy the slow-down state settles at */
+#define SNOWBALL_BIT_KIND_ROLL   8
+#define SNOWBALL_BIT_KIND_B_ROLL 5
+#define SNOWBALL_BIT_FALL_MIN    0x100
 #define SNOWBALL_BIT_FALL_STEP   0x10
 #define SNOWBALL_BIT_FALL_BASE   0x300
 #define SNOWBALL_BIT_FALL_SPREAD 16
@@ -300,16 +250,10 @@ enum dScMgSnowball_c_AssetId {
 #define SNOWBALL_BIT_B_DRIFT_SPREAD 0x30
 #define SNOWBALL_BIT_B_DRIFT_BASE   0x30
 #define SNOWBALL_BIT_NUM_RESUME  2
-#define SNOWBALL_BIT_SPRITE_B_SPREAD 4 /* sprite B is sprite A plus 1 .. 4, wrapped */
+#define SNOWBALL_BIT_SPRITE_B_SPREAD 4
 #define SNOWBALL_BYTE_MASK       0xff
 #define SNOWBALL_DIGIT_BASE      10
 
-
-/* Declarations the recovered sources need that no project header supplies.
- * Each one was checked against include/*.h first; these are the residue. */
-
-/* Byte offset of a dScMgSnowball_c member, for the sites that must keep
-   `pointer + constant` arithmetic because every member spelling moved bytes. */
 #define SNOW_OFF(m) ((int)&((dScMgSnowball_c *)0)->m)
 
 extern "C" {
@@ -340,7 +284,6 @@ extern const u16 sSnowballCourseTiles[33][4] = {
     {0xf2a3, 0xf2a4, 0xf2c3, 0xf2c4},
 };
 
-/* A random integer in [0, n): the generator's top 15 bits, scaled. */
 static inline u32 MgRandom(u32 n) {
     return (((u32)RandomIntInternal(&gMinigameRng.value) >> 16) & SNOWBALL_RAND_MASK) * n >> 15;
 }
@@ -350,7 +293,7 @@ extern void SetBg2Offset(int, int);
 extern void SetBg3Offset(int, int);
 extern void SetSubBg2Offset(int, int);
 extern void SetSubBg3Offset(int, int);
-extern Quaternion gIdentityQuaternion; /* identity */
+extern Quaternion gIdentityQuaternion;
 void Mg_RenderSpriteBoth(OamAttr *a0, int a1, int a2, int a3, int a4);
 void Mg_DrawNumberRotated(int a1, int a2, int a3, int a4, int a5, int a6, u16 a7);
 s32 GetGameLanguage(void);
@@ -362,21 +305,9 @@ void DecompressLZ16(void *src, void *dst);
 extern int gFrameStep;
 extern u8 gMainScreenLayers;
 extern u8 gSubScreenLayers;
-/* Where two recovered declarations disagreed, the more precise one is
-  * kept. */
 }
 
-/* Empty: every call in the ROM's body is compiler-generated. The members go
-   in reverse declaration order -- __cxa_vec_cleanup on mSprays (with
-   SnowSpray's destructor), mArray2 and mArray1 (with Vector2's,
-   Vector2::~Vector2), then ~dExtSimpleModel_c on mModel -- and the rest
-   is the inlined dScMgSingle3DBase_c destructor. */
 dScMgSnowball_c::~dScMgSnowball_c() {}
-
-/* The deleting destructor (D0) has no source of its own: the compiler emits
-   it from the definition above. */
-
-/* SnowSpray's empty inline destructor (dScMgSnowball_c.h), emitted here. */
 
 void dScMgSnowball_c::SnowSpray_DrawAll() {
     int i;
@@ -539,16 +470,6 @@ int dScMgSnowball_c::HitsBreakable(int *point) {
     return 0;
 }
 
-// kept: the ROM recomputes x >> 12 and courseY >> 12 after the tile lookup; with
-// CSE on they are reused and the function is 0x288. A tile-lookup inline helper,
-// u16/unsigned casts or % 16 on the locals, and reading point[0] directly do not
-// break the reuse. Re-measured (#821, 2026-11-16): a ternary tile-row pick 0x264,
-// the two lookup branches swapped 0x288, x / 0x10000 0x1e0, the else branch
-// re-reading point[] 0x288. Re-measured (#821 r43), all 0x288: x and courseY
-// shifted in place after the lookup (`x >>= 12`), the lookup reading point[0],
-// x re-read from point[0] after the lookup, and x/courseY declared long.
-/* Kept (#821 r79): localX/localY taken before the tile lookup, the bit-8 tests on localX, and a
-   column pointer for the lookup are 0x230, 0x288 (not identical) and 0x270 against 0x28c. */
 #pragma opt_common_subs off
 int dScMgSnowball_c::HitsWall(int *point) {
     int courseY = point[1];
@@ -611,37 +532,6 @@ int dScMgSnowball_c::HitsWall(int *point) {
 }
 #pragma opt_common_subs on
 
-/* The collision ring.
- * Once a tick the snowball fires 32 probes around itself, one every 0x800 of
- * angle at the current ball radius. Each probe records three flags -- solid,
- * push-out, in-water -- and the whole ring is re-fired (up to 0x21 times)
- * while anything is still hit, pushing the ball out along the averaged normal
- * each pass. If nothing is hit and the ball started inside water, the water
- * probes instead add buoyancy to the velocity. A breakable hit shrinks the
- * ball, spawns the two 0xf1/0xf2 particle systems scaled by the new radius,
- * and fires the break sound; a fast non-breakable hit fires the bump sound.
- * The tail re-walks the push flags to build the separation vector and
- * reflects the velocity off it.
- *
- * Four spellings are load-bearing, all measured against the ROM on 2004/b56:
- *   - `hit` is a Vector2, whose empty destructor keeps it an
- *     8-byte aggregate in the frame (sample at sp+0x38, hit at sp+0x40, acc at
- *     sp+0x48). As two ints or an int[2] it is scalarised into spill words at
- *     sp+0x18/0x1c and every later slot shifts.
- *   - `part` is Vector3 for the same reason: as three ints or an int[3] the
- *     two Particle::System::New calls keep the scaled coordinates in
- *     callee-saved registers instead of storing them at sp+0x90 and reloading
- *     for the second call (-6 instructions).
- *   - the four Particle rate fields re-read self->mBallSize instead of caching
- *     `mBallSize - 0x4000` in a local: the ROM re-loads 0xba0 for each of the
- *     six assignments.
- *   - `sample[1] += self->mBallSize` (not `0 + mBallSize`): the ROM adds
- *     through the register that just stored the zero, so the add survives.
- * The nine zero/constant scalars before the ring are the ROM's own frame
- * words sp+0x14..0x34 in source order; folding any pair together drops a
- * store the cartridge makes. The push loop divides its own `k * 0x10000`
- * rather than carrying an angle accumulator, which is what stops mwccarm
- * strength-reducing the /32 into a second induction variable. */
 void dScMgSnowball_c::UpdateSnowball() {
     int i;
     int k;
@@ -808,7 +698,6 @@ void dScMgSnowball_c::UpdateSnowball() {
                                         0, 0);
             sys = Particle::System::FromUniqueID(id1);
             if (sys != 0) {
-                /* 0x44 lies in Particle::System's unnamed pad_042. */
                 ((int *)sys)[SNOWBALL_PTCL_WORD44_OFF / 4] = (s16)((mBallSize - SNOWBALL_SIZE_MIN) * SNOWBALL_HIT_A_WORD44_MUL / SNOWBALL_HIT_DIV + SNOWBALL_HIT_A_WORD44_BASE);
                 sys->callbackParam = (s16)((mBallSize - SNOWBALL_SIZE_MIN) * SNOWBALL_HIT_A_PARAM_MUL / SNOWBALL_HIT_TENTHS / SNOWBALL_HIT_DIV + SNOWBALL_HIT_A_PARAM_BASE);
                 sys->callbackVelocity = (s16)((mBallSize - SNOWBALL_SIZE_MIN) * SNOWBALL_HIT_A_VEL_MUL / SNOWBALL_HIT_TENTHS / SNOWBALL_HIT_DIV + SNOWBALL_HIT_A_VEL_BASE);
@@ -920,35 +809,9 @@ void dScMgSnowball_c::RedrawCourse() {
     }
 }
 
-// kept: natural indexing (sSnowballCourseTiles[mTileMap[x][y]][k], scr + x * 2)
-// with strength reduction on reproduces the size, the prologue and the whole
-// flag == 1 loop, but colours the second loop as a register permutation
-// (47 words: x/j/row/line/tiles/2 land in r4/r6/r7/r5/sb/r8 against the ROM
-// r4/r8/sb/r7/r6/r5). Declaration order, block-scoped or per-branch locals,
-// else-vs-return, `long line` and dead initialisers did not move it.
-// Re-measured (#821 r43): mTileMap[i][col] with and without the `row` walk and
-// `j`, 76 of 230 words off in every combination.
 #pragma opt_strength_reduction off
-/* BG2 tile-column writer.
- *
- * Copies one 16-row column of 2x2 BG tiles into the BG2 screen of both the
- * main and the sub engine. Each cell index comes from the u16 grid at
- * self+0x4f38 (row stride 0x5c0, column `col`); its four tiles are the four
- * u16 words of sSnowballCourseTiles[idx], written with MI_CpuFill16 (two
- * halfwords each) at screen offset ((col & 0xf) << 7) + 2*j, +2, +0x40,
- * +0x42. flag == 1 targets the first half of the screen block, anything else
- * the half at +0x800.
- *
- * Three spellings are load-bearing for the second loop's register colouring
- * (notes/mwccarm-codegen.md 6cd and the 6cu addendum): the two dead
- * assignments at the head of the first loop (`tile`, `row`), the dead
- * initialiser on `i`, and `off` declared as long rather than int. The sixteen
- * volatile u16 locals are the ROM's real stack traffic (each tile is stored
- * and reloaded around the screen-pointer call).
- */
+
 void dScMgSnowball_c::DrawCourseColumn(int col, int flag) {
-    /* Kept (#821 r73): row as (char *)&mTileMap[0][col] read through
-       *(u16 *)row is 0x36c of 0x398; the ROM keeps row this-based. */
     char *scene = (char *)this;
     volatile u16 v0, v1, v2, v3, v4, v5, v6, v7;
     volatile u16 w0, w1, w2, w3, w4, w5, w6, w7;
@@ -972,15 +835,7 @@ void dScMgSnowball_c::DrawCourseColumn(int col, int flag) {
         row = scene + (col << 1);
         off = masked << 7;
         n = SNOWBALL_BG_ENTRY_BYTES;
-        /* every member spelling of these mTileMap reads shrinks the function,
-           so they keep the `row + offset` arithmetic, named through SNOW_OFF.
-           Re-measured 2026-11-16 (ROM 0x398), all sixteen reads in both
-           loops: mTileMap[i][col] 0x388; a `u16 *row` walk from
-           &mTileMap[0][col] (or mTileMap[0] + col) stepping 0x2e0 0x36c,
-           with or without the dead `row = scene` kept; a `u16 (*row)[0x2e0]`
-           row pointer with (*row)[col] 0x3bc. Without the SR-off bracket:
-           mTileMap[i][col] is the right size but 76 of 230 words off, the
-           u16 walk 0x36c, the row pointer 0x3b0. */
+
         do {
             idx = *(u16 *)(row + SNOW_OFF(mTileMap));
             tile = sSnowballCourseTiles[idx][0];
@@ -1084,41 +939,6 @@ void dScMgSnowball_c::DrawCourseColumn(int col, int flag) {
 }
 #pragma opt_strength_reduction on
 
-/* The course generator.
- * Paints mTileMap row by row from the bottom of the course upwards, carving a
- * corridor between a left and a right edge cursor that random-walk one lane at
- * a time. Each row draws two kinds (0 hold, 1 pull in, 2 push out), clamps
- * them against the corridor width and against the dead zones at both ends of
- * the course, then paints solid 1 outside the corridor, a two-tile cap at each
- * wall and 0 in between. Obstacle tile 12 drops in on a cooldown and takes an
- * mArray1 slot with it. A second pass recolours the two goal rows, and a third
- * walks every solid tile to seed decoration tiles 0x1d..0x20 and the mArray2
- * props.
- *
- * FIVE SPELLINGS ARE LOAD-BEARING, all measured against the ROM on 2004/b56;
- * every one of them was worth whole blocks of registers, never one or two
- * instructions:
- *   - mArray1 and mArray2 carry their 8-byte stride in the TYPE (the header
- *     now spells them `s32 [0x80][2]`). Written as byte arrays with the
- *     stride in the expression, mwccarm strength-reduces `slot * 8` into a
- *     second induction variable, which costs the third pass the register the
- *     ROM keeps 0x7fff in and spills the constant 1 to the frame: +9 words.
- *   - `row` is declared AFTER rightKind. Declaration order picks the
- *     callee-saved register here: declared earlier it takes sb and rotates
- *     leftKind/rightKind/left/right one register each, 145 wrong words.
- *   - the goal-row pass, the prop pass and the first `left` fill each own
- *     their loop counter (goalRow/j, propRow/col, k). Sharing one `i` with
- *     the rest of the function swaps the counter and the derived row pointer
- *     between r1 and r2 in each of them.
- *   - the wide-corridor obstacle owns `wideLane` rather than sharing `lane`
- *     with the other two obstacle sites, which is what puts the lane in r2
- *     and the mArray1 scan counter in r1 the way the ROM has them.
- *   - `right - left` in the else arm stays an EXPRESSION. As a named local it
- *     is allocated a frame slot ahead of the three induction temporaries and
- *     every later slot shifts; the ROM spills it last, at sp+0x28.
- * The run of literal stores at sp+0x2c..0xc4 is not a table: it is mwccarm
- * hoisting one value per textual constant out of the row loop and spilling
- * all of them, which falls out of writing the constants inline. */
 void dScMgSnowball_c::BuildCourse() {
     int k;
     int i;
@@ -1459,8 +1279,7 @@ void dScMgSnowball_c::ResetScene() {
     G2S_SetBG3Offset(0, (mScroll.y >> 12) + SNOWBALL_SCREEN_DY);
 
     mPrevPos = mPos;
-    /* kept: copied through a pointer; `mDrawPos = mPrevPos;` directly
-       reschedules ResetScene (measured on 2004/b56). */
+
     saved = &mPrevPos;
     mDrawPos = *saved;
     mVel.x = 0;
@@ -1473,8 +1292,6 @@ void dScMgSnowball_c::ResetScene() {
     mPrevAngleY = 0;
     mPrevHeadingAngle = 0;
 
-    /* Constructed on the first call: mwcc emits the guard test, the three
-       stores and the ~Vector3() registration inline here. */
     static Vector3 sUnitY(0, FX32_ONE, 0);
 
     mSpinAxis = sUnitY;
@@ -1511,8 +1328,6 @@ void dScMgSnowball_c::ResetScene() {
     mEndDelayTimer = 0;
 }
 
-/* Slot 9. Draws the course meter, the snowball, and every live mArray1 and
- * mArray2 slot inside the visible scroll window. */
 s32 dScMgSnowball_c::Render() {
     Vector3 light;
     Vector3 scale;
@@ -1637,10 +1452,6 @@ s32 dScMgSnowball_c::Render() {
     return 1;
 }
 
-/* Slot 6. The five-state snowball roll: 0 counts in, 1 steers with the
- * touch screen and grows the ball, 2 and 3 are the crash, 4 is the melt and
- * 5 is over.
- */
 s32 dScMgSnowball_c::Behavior() {
     int scrollStart, scrollMax;
     int speed;
@@ -1810,7 +1621,6 @@ s32 dScMgSnowball_c::Behavior() {
             mEndDelayTimer = SNOWBALL_END_DELAY;
             mState = SNOWBALL_GOAL_END;
         }
-        /* fall through */
 
     case SNOWBALL_GOAL_END:
         mPromptEnabled = 0;
@@ -1887,7 +1697,6 @@ s32 dScMgSnowball_c::Behavior() {
                         Particle::System::New(0, kPtclMgSnowballHitB, part.x << 3, part.y << 3, part.z << 3, 0, 0);
                     p = Particle::System::FromUniqueID(id1);
                     if (p != 0) {
-                        /* 0x44 lies in Particle::System's unnamed pad_042. */
                         ((int *)p)[SNOWBALL_PTCL_WORD44_OFF / 4] = SNOWBALL_MELT_WORD44;
                         p->callbackParam = SNOWBALL_MELT_A_PARAM;
                         p->callbackVelocity = SNOWBALL_MELT_A_VEL;
@@ -1930,7 +1739,6 @@ s32 dScMgSnowball_c::Behavior() {
     return 1;
 }
 
-/* dScMgSnowball_c::OnGraphCallback2, from its vtable slot. */
 int dScMgSnowball_c::OnGraphCallback2() {
     if (mMenuOpen == 0) {
         if (mScreensSwapped == 0) {
@@ -1958,24 +1766,19 @@ int dScMgSnowball_c::OnGraphCallback2() {
     return dScMgBase_c::OnGraphCallback2() != 0;
 }
 
-/* dScMgSnowball_c::OnGraphCallback3, from its vtable slot. */
 int dScMgSnowball_c::OnGraphCallback3() {
     return dScMgBase_c::OnGraphCallback3() != 0;
 }
 
-/* dScMgSnowball_c::OnGraphCallback0, from its vtable slot. */
 int dScMgSnowball_c::OnGraphCallback0() {
     return dScMgBase_c::OnGraphCallback0() != 0;
 }
 
-/* Slot 3. Frees the BMD that InitResources parked in mBallBmd. */
 s32 dScMgSnowball_c::CleanupResources() {
     Ov004_Deallocate(mBallBmd);
     return 1;
 }
 
-/* Slot 18, an override of dScMgBase_c::StartRound(int). The signature must repeat the base
-   declaration exactly, or mwcc appends a slot instead of overriding. */
 void dScMgSnowball_c::StartRound(int i) {
     Mg_SubmitScore(0);
     ResetScene();
@@ -1985,9 +1788,6 @@ void dScMgSnowball_c::StartRound(int i) {
     RedrawCourse();
 }
 
-/* Slot 0. Sets up both screens' BG2 and BG3 layers, loads the palettes and
- * tiles, then loads the snowball BMD into mBallBmd and hands it to mModel.
- * Returning 0 when dExtModel_c::SetFile fails aborts the scene. */
 s32 dScMgSnowball_c::InitResources() {
     void *buf;
 
@@ -2064,13 +1864,7 @@ s32 dScMgSnowball_c::InitResources() {
     return 1;
 }
 
-/* Everything but the `= 0` at 0xabf4 is compiler-generated: the base C2, the
-   two vptr stores (dScMgSingle3DBase_c's, then this class's own, which lands
-   on the cartridge's _ZTV15dScMgSnowball_c), the tracker at 0x471c, mModel,
-   and the three element arrays through __cxa_vec_ctor, in the order ~dScMgSnowball_c unwinds them. */
 dScMgSnowball_c::dScMgSnowball_c() : mBallBmd(0) {}
-
-/* SnowSpray's empty inline constructor (dScMgSnowball_c.h), emitted here. */
 
 void dScMgSnowball_c::Bit_DrawAll() {
     int i;
@@ -2214,7 +2008,6 @@ struct SnowballBitStateEntry {
 };
 extern SnowballBitStateEntry sSnowballBitAStateTable[];
 extern SnowballBitStateEntry sSnowballBitStateTable[];
-/* Through a dScMgSnowball_c * copy of this: bare mBits[i] renumbers @NNN. */
 void dScMgSnowball_c::Bit_RunKindA(int i) {
     (this->*sSnowballBitAStateTable[mBits[i].driftState].pmf)(i);
     (this->*sSnowballBitStateTable[mBits[i].fallState].pmf)(i);
@@ -2332,8 +2125,6 @@ void dScMgSnowball_c::Bit_UpdateAll() {
     }
 }
 
-/* The y and spriteB draws keep the raw value in `r`: through MgRandom the
- * 0x18 multiplier and this + 0xa000 trade registers (11 words). */
 void dScMgSnowball_c::Bit_InitAll() {
     int i;
     int j;
@@ -2378,8 +2169,6 @@ void dScMgSnowball_c::Bit_InitAll() {
     }
 }
 
-/* MG_SNOWBALL's base profile, between the PMF descriptors: classInit, then
- * the same priority (0x179, the registry id) in both halfwords. */
 dScMgSnowball_c *dScMgSnowball_c_classInit(void);
 BaseSpawnInfo<dScMgSnowball_c> g_profile_MG_SNOWBALL = {
     dScMgSnowball_c_classInit,
@@ -2387,8 +2176,6 @@ BaseSpawnInfo<dScMgSnowball_c> g_profile_MG_SNOWBALL = {
     0x179,
 };
 
-/* Source order is copy order. Each entry is a {function, 0} descriptor;
- * __sinit_d_s_mg_snowball.cpp copies them into the tables. */
 extern "C" SnowballBitKindPmf sSnowballBitKindTable[3] = {
     &dScMgSnowball_c::Bit_PickKind,
     &dScMgSnowball_c::Bit_RunKindB,

@@ -10,16 +10,6 @@ extern void Grid_BindLinks(Ov007Grid *grid);
 extern void Link_Connect(Ov007Link *link, Ov007Follower *from, Ov007Follower *to);
 extern void Mesh_UpdateNormals(Ov007Mesh *mesh);
 
-/* Builds a columns x rows mesh `width` wide, centred on the origin, every
- * point at the template's rest z. Rows are cellHeight apart (width *
- * sqrt(2) / 2 over the columns - 1 cells), odd rows shifted half a cell
- * along x, and the border points are pinned. Each cell gets a link across
- * its diagonal, which alternates with the row. The link pass reuses
- * `columns` as the row's first cell index.
- *
- * The link table holds one Ov007Link * per cell but is allocated
- * sizeof(Ov007Link) bytes per cell, six times what it uses. */
-/* The square root of 2 in fixed point. */
 #define FX_SQRT2 0x16a1
 
 Ov007Mesh *Mesh_Create(int columns, int rows, int width, Ov007MeshParams *params) {

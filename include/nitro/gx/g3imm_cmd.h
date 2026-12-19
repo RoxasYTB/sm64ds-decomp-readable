@@ -5,18 +5,6 @@
 #include "nitro/fx/fx.h"
 #include "nitro/hw/registers.h"
 
-/* NitroSDK's immediate-mode geometry commands (g3imm.h) for the matrix stack,
- * the vertex list, the buffer swap and the viewport, with the enums and
- * packing macros they take (g3.h). Bodies as in ntrtwl/NitroSDK
- * include/nitro/gx/g3imm.h, less its asserts; the ports are registers.h's
- * REG_* spelling of the SDK's reg_G3_*.
- *
- * Not in nitro/gx/g3imm.h: any function body there renumbers the pinned @NNN
- * of every file that includes it, some of them in other overlays. Only the
- * files that issue these commands include this one.
- *
- * The SDK's GXRgb is spelled u16 in G3_Color. */
-
 typedef enum {
     GX_MTXMODE_PROJECTION = 0,
     GX_MTXMODE_POSITION = 1,
@@ -34,14 +22,10 @@ typedef enum {
 typedef enum { GX_SORTMODE_AUTO = 0, GX_SORTMODE_MANUAL = 1 } GXSortMode;
 typedef enum { GX_BUFFERMODE_Z = 0, GX_BUFFERMODE_W = 1 } GXBufferMode;
 
-/* GX_VECFX10 is gxcommon.h's: three 1.0.9 fixed-point components, ten bits
- * each, from fx16/fx32 values (12 fraction bits). */
 #define GX_VECFX10(x, y, z)                                                   \
     ((u32)(((((x) >> 3) & 0x3ff) << 0) | ((((y) >> 3) & 0x3ff) << 10) | \
            ((((z) >> 3) & 0x3ff) << 20)))
 
-/* GX_VECVTX10 is g3.h's: three 1.3.6 fixed-point components, ten bits each,
- * from fx16/fx32 values. */
 #define GX_VECVTX10(x, y, z)                                                  \
     ((u32)(((((x) >> 6) & 0x3ff) << 0) | ((((y) >> 6) & 0x3ff) << 10) | \
            ((((z) >> 6) & 0x3ff) << 20)))
@@ -141,4 +125,4 @@ static inline void G3_ViewPort(int x1, int y1, int x2, int y2) {
     REG_VIEWPORT = GX_PACK_VIEWPORT_PARAM(x1, y1, x2, y2);
 }
 
-#endif /* NITRO_GX_G3IMM_CMD_H */
+#endif

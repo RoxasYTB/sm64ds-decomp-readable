@@ -7,44 +7,6 @@
 #include "dCcAc_c.h"
 #include "dBgCh_Actr.h"
 
-/* TWO WITNESSES:
- *
- *   daBttBk_c_classInit  fBase_c::operator new(888 = 0x378),
- *       dActor_c::dActor_c(), stores _ZTV9daBttBk_c, then the four
- *       members below in this order.
- *   _ZN9daBttBk_cD0Ev  the same four members destroyed in reverse,
- *       then ~dActor_c.
- *
- * SIZE 0x378 is the factory's own literal; mCarrier (4 bytes, 0x374) closes
- * exactly on it.
- *
- * Everything below 0x0d4 duplicated dActor_c's own fields under placeholder
- * names -- dActor_c ends at exactly 0x0d4. Two consumer fields were
- * repointed to inherited dActor_c names: unk_09c -> mVertAccel, unk_0a0 ->
- * mTerminalVelocity, unk_0b0 -> mFlags (mPos and mScale already
- * shared dActor_c's names).
- *
- * mWithMeshClsn was mistyped `u8` at 0x180 in the generated header --
- * daBttBk_c_classInit calls _ZN10dBgCh_ActrC1Ev at that offset, so it is the
- * real 0x1bc-byte member (0x180..0x33c). The 0x38 bytes from 0x33c..0x374
- * are named from how d_a_btt_bk.cpp uses them: a shadow matrix at 0x33c
- * (UpdateModelTransform), the current state-table row at 0x36c and its index
- * at 0x370; mCarrier holds the carrier actor (HandleCollision stores it,
- * UpdateModelTransform/StateCarriedMain read it).
- *
- * THE VTABLE was diffed slot by slot against _ZTV8dActor_c. daBttBk_c
- * overrides slot 0 (InitResources), slot 3 (CleanupResources), slot 6
- * (Behavior) and slot 9 (Render) -- all still fBase_c's own slots in
- * dActor_c -- plus slot 12 (OnPendingDestroy, an extern "C" empty-body free
- * function), 18 (OnYoshiTryEat) and 19 (OnTurnIntoEgg). Every other slot
- * holds the base's own word and is inherited, so it is deliberately not
- * redeclared here.
- *
- * SM64DS RTTI names the implementation daBttBk_c. The reconstructed
- * factory daBttBk_c_classInit (historical alias
- * CrazedCrate_Spawn) constructs it for the BATTA_BLOCK
- * registry profile.
- */
 struct daBttBk_c : dActor_c {
     typedef int (daBttBk_c::*StateFunc)();
     struct StateRow {
@@ -52,36 +14,28 @@ struct daBttBk_c : dActor_c {
         StateFunc update;
     };
 
-    /* dExtSimpleModel_c member, named by the class's own destructor calling
-       dExtSimpleModel_c's D1 at +0x0d4. [daBttBk_c D0, src/game/actors/d_a_btt_bk.cpp] */
-    dExtSimpleModel_c mModel; /* 0x0d4 */
-    /* dExtShadowModel_c member, named by the class's own destructor calling
-       dExtShadowModel_c's D1 at +0x124. [daBttBk_c D0, src/game/actors/d_a_btt_bk.cpp] */
-    dExtShadowModel_c mShadowModel; /* 0x124 */
-    /* dCcAc_c member, named by the class's own destructor calling
-       dCcAc_c's D1 at +0x14c. [daBttBk_c D0, src/game/actors/d_a_btt_bk.cpp] */
-    dCcAc_c mdCcAc_c; /* 0x14c */
-    /* dBgCh_Actr member, named by daBttBk_c_classInit's own C1 call and the
-       class's own destructor's D1 call at +0x180.
-       [daBttBk_c_classInit and D0, src/game/actors/d_a_btt_bk.cpp] */
-    dBgCh_Actr mWithMeshClsn; /* 0x180 */
-    Matrix4x3 mShadowMtx;     /* 0x33c -- the drop shadow's matrix (UpdateModelTransform) */
-    StateRow *mStateRow;      /* 0x36c -- current row of the state table */
-    s32 mState;               /* 0x370 -- index stored by each state's enter function */
-    dActor_c *mCarrier;       /* 0x374 -- the actor this crate rides, or null */
+    dExtSimpleModel_c mModel;
 
-    virtual ~daBttBk_c(); /* slots 16 (D1), 17 (D0) */
+    dExtShadowModel_c mShadowModel;
 
-    virtual s32 InitResources();                /* slot  0 */
-    virtual s32 CleanupResources();             /* slot  3 */
-    virtual s32 Behavior();                     /* slot  6 */
-    virtual s32 Render();                       /* slot  9 */
-    virtual void OnPendingDestroy();            /* slot 12 */
-    virtual s32 OnYoshiTryEat();                /* slot 18 */
-    virtual void OnTurnIntoEgg(daPly_c &player); /* slot 19 */
+    dCcAc_c mdCcAc_c;
 
-    /* Non-virtual: the helpers, then the three Init/Main state pairs and the
-       state-table driver. */
+    dBgCh_Actr mWithMeshClsn;
+    Matrix4x3 mShadowMtx;
+    StateRow *mStateRow;
+    s32 mState;
+    dActor_c *mCarrier;
+
+    virtual ~daBttBk_c();
+
+    virtual s32 InitResources();
+    virtual s32 CleanupResources();
+    virtual s32 Behavior();
+    virtual s32 Render();
+    virtual void OnPendingDestroy();
+    virtual s32 OnYoshiTryEat();
+    virtual void OnTurnIntoEgg(daPly_c &player);
+
     void HandleCollision();
     void UpdateModelTransform();
     int StateYoshiMouthMain();

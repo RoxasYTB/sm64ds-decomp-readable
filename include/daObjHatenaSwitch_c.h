@@ -7,25 +7,18 @@
 
 struct daPly_c;
 
-/* daObjHatenaSwitch_c is the ROM-proven class identity: the ov002 RTTI at
- * names this type and dBgActor_c as its sole base. The factory
- * allocates 0x724 bytes. ov002 also has EXCLAMATION_SWITCH(11),
- * STAR_SWITCH(12), and BLUE_COIN_SWITCH(10); this class is QUESTION_SWITCH
- * (HATENA_SWITCH 26). */
 struct daObjHatenaSwitch_c : dBgActor_c {
-    dBgW_KcMbg *mActiveMeshCollider;    /* 0x320 */
-    dBgW_KcMbg mStaticMeshCollider;     /* 0x324 */
-    dBgW_KcMbg mMovingMeshCollider;     /* 0x4ec */
-    dExtAnmModel_c mAnmModel;           /* 0x6b4 */
-    u8 mPressTimer;                     /* 0x718 */
+    dBgW_KcMbg *mActiveMeshCollider;
+    dBgW_KcMbg mStaticMeshCollider;
+    dBgW_KcMbg mMovingMeshCollider;
+    dExtAnmModel_c mAnmModel;
+    u8 mPressTimer;
     u8 pad_719[0x1];
-    u8 mPressedThisFrame;               /* 0x71a */
-    u8 mTalking;                        /* 0x71b */
-    u16 mSoundDelay;                    /* 0x71c */
-    daPly_c *mTalkingPlayer;            /* 0x720 */
+    u8 mPressedThisFrame;
+    u8 mTalking;
+    u16 mSoundDelay;
+    daPly_c *mTalkingPlayer;
 
-    /* Inline plus the out-of-line InitResources key function makes mwccarm
-     * emit retail D1 then D0 without a retained D2 or forcing helper. */
     virtual ~daObjHatenaSwitch_c() {}
 
     virtual s32 InitResources();
@@ -35,8 +28,7 @@ struct daObjHatenaSwitch_c : dBgActor_c {
     virtual void OnGroundPounded(dActor_c &other);
 
 private:
-    /* Class ownership and bodies are proven. These readable private spellings
-     * are inferred aliases because the original English names do not survive. */
+
     s32 UpdateClsnState();
     void UpdateClsnTransform();
     void UpdateModelTransform();
@@ -48,4 +40,4 @@ private:
 typedef char daObjHatenaSwitch_c_size_must_be_0x724[
     sizeof(daObjHatenaSwitch_c) == 0x724 ? 1 : -1];
 
-#endif /* DAOBJHATENASWITCH_C_H */
+#endif

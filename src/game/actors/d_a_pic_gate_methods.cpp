@@ -1,48 +1,3 @@
-//cpp
-/* ov080/daPicGate_c -- picture gate (PICTURE_GATE 307).
- *
- * param1 low nibble is the width in 100-unit steps, minus one. The next
- * nibble is the height. Bits 8-12 are the picture id. Bits 13-14 pick one
- * of the four rows in the state table.
- *
- * State 0 is the ripple mesh: fill the grid, count the wave down, draw a
- * triangle strip. State 1 fills that mesh and pulses the center, then each
- * frame slides picture 7 from mClosedPosX by 2050 once star 1 of level
- * 0x12 is in, and latches bit 0x40000 of gSaveBlock.file.flags2. The same shift
- * is what daChScene_c applies to an exit whose high param byte is 0x12.
- * Picture 4 in state 1 clears the two clip-enable flags. States 2 and 3
- * are the flat 2x2 quad; their other handlers are outside this run.
- *
- * The grid is square (mCols is copied from mRows) and indexed with mRows
- * as the stride. Vertex::normal is the packed GX normal (10 bits per axis): the
- * strip writer stores it to REG_NORMAL.
- *
- * The five handlers are daPicGate_c members bound through the four
- * sStates state rows. Row 0 is N64's proximity-triggered image
- * painting (wall_painting_proximity_rippling, painting_ripple_image), row 1
- * its continuous, environment-mapped one (wall_painting_continuous_rippling,
- * painting_ripple_env_mapped); picture 7's slide is N64's move_ddd_painting.
- * #pragma defer_codegen off keeps .text in
- * source order. The destructor pair and g_profile_PICTURE_GATE are outside
- * this run. The abutting registry factory daPicGate_c_classInit
- * (daPicGate_c_classInit) is written last.
- * SetRanges is a real dActor_c method now (dActor_c.h declares it).
- *
- * deslop leftovers:
- * - UpdateContinuousRipple and UpdateProximityRipple: mWavePhase += phaseStep
- *   differs by 6 words. The add that matches reuses the r5+0x100 base
- *   already formed for mNumCells; += addresses mWavePhase at 0x1b4.
- * - InitResources: a picture-id local, and declaring the default wave
- *   row as a WaveParams, shrank the function from 0x2ec to 0x2b4. The
- *   bit extracts stay written out, and the row stays an untyped object
- *   whose address is cast.
- * - DrawRippleImage: for-loops over the columns and the rows grew
- *   it from 0x23c to 0x24c. The entry test is still n = mCols; i = 0;
- *   n = n - 1, so the subtract consumes that n, and both loops stay
- *   do/while.
- */
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum daPicGate_c_AssetId {
     ASSET_FOR_BH_BMD = 0x04ab,
     ASSET_FOR_BK_BMD = 0x04ac,
@@ -78,14 +33,14 @@ enum daPicGate_c_AssetId {
 #include "math/CalcLib.h"
 
 enum {
-    kCell = 0x64000,         /* 100.0, one width or height step */
-    kSlide = 0x802000,       /* 2050.0 */
+    kCell = 0x64000,
+    kSlide = 0x802000,
     kSlideStep = 0x13e72,
     kOpened = 0x40000,
     kFlatNormal = GX_VECFX10(0, 0, 0xfff),
     kTexSpan = 0x80000,
-    kRangePad = 0xc8000,     /* 200.0, added to the clip radius */
-    kFar = 0x1964000,        /* 6500.0, clip distance and far distance */
+    kRangePad = 0xc8000,
+    kFar = 0x1964000,
     kPicSlide = 7,
     kPicUnclipped = 4,
     kGateLevel = 0x12,
@@ -95,22 +50,16 @@ enum {
 
 extern "C" {
 extern Matrix4x3 gViewMtx;
-/* Rows for widths 3, 4, 5, 6, 7, 8 and 16: 13, 14, 16, 20, 20, 25, 30. */
 extern const u8 sGridRows[8] = {13, 14, 16, 20, 20, 25, 30, 0};
 extern void G3_LoadMtx43(void *mtx);
 extern const daPicGate_c::WaveParams sDefaultWave = {0x3a000, 0x1111, 0x16c000, 0x384000, 0x64};
 }
 extern int IsStarCollectedInLevel(signed char levelID, int starID);
 
-/* The cartridge's vtable label is the address point (slot 0), and the
-   vtable itself is emitted with the destructor, outside this file. */
-/* The helpers are daPicGate_c members declared on the class and defined in
- * src/game/actors/d_a_pic_gate.cpp. */
 #define LoadMtx43 G3_LoadMtx43
 
 extern daPicGate_c::State sStates[];
 
-/* State 1 behavior. Picture 7 slides open; every picture then ripples. */
 void daPicGate_c::UpdateContinuousRipple() {
     if ((u8)((this->param1 >> PIC_GATE_PARAM_KIND_SHIFT) & PIC_GATE_PARAM_KIND_MASK) == kPicSlide && !(gSaveBlock.file.flags2 & kOpened) &&
         IsStarCollectedInLevel(kGateLevel, kGateStar)) {
@@ -129,7 +78,6 @@ void daPicGate_c::UpdateContinuousRipple() {
     this->mWavePhase = this->mWavePhase + this->mWaveParams->phaseStep;
 }
 
-/* State 1 init. Even grid, flat +Z normal, then a wave at the centre. */
 void daPicGate_c::InitContinuousRipple() {
     int x = 0;
     int y = 0;
@@ -142,13 +90,13 @@ void daPicGate_c::InitContinuousRipple() {
             v->pos.y = y;
             v->pos.z = 0;
             v->normal = kFlatNormal;
-            if (col == this->mCols - 2) /* the last interval ends exactly on the gate's full width */
+            if (col == this->mCols - 2)
                 x = ((u8)(this->param1 & PIC_GATE_PARAM_WIDTH_MASK) + 1) * kCell;
             else
                 x += ((u8)(this->param1 & PIC_GATE_PARAM_WIDTH_MASK) + 1) * kCell / (this->mCols - 1);
         }
         x = 0;
-        if (row == this->mRows - 2) /* ...and on its full height */
+        if (row == this->mRows - 2)
             y = ((u8)((this->param1 >> PIC_GATE_PARAM_HEIGHT_SHIFT) & PIC_GATE_PARAM_HEIGHT_MASK) + 1) * kCell;
         else
             y += ((u8)((this->param1 >> PIC_GATE_PARAM_HEIGHT_SHIFT) & PIC_GATE_PARAM_HEIGHT_MASK) + 1) * kCell / (this->mRows - 1);
@@ -161,7 +109,6 @@ void daPicGate_c::InitContinuousRipple() {
     }
 }
 
-/* State 0 render. A dead wave draws the flat quad; otherwise a strip per column. */
 void daPicGate_c::DrawRippleImage() {
     Matrix4x3 modelView;
     int i, j;
@@ -202,7 +149,6 @@ void daPicGate_c::DrawRippleImage() {
     G3_PopMtx(1);
 }
 
-/* State 0 behavior. Ripples only while mWaveTimer is still counting. */
 void daPicGate_c::UpdateProximityRipple() {
     int i;
     daPicGate_c::Vertex *v;
@@ -221,7 +167,6 @@ void daPicGate_c::UpdateProximityRipple() {
     this->mWavePhase = this->mWavePhase + this->mWaveParams->phaseStep;
 }
 
-/* State 0 init. Same grid as state 1, plus a texcoord, and no wave yet. */
 void daPicGate_c::InitProximityRipple() {
     int x = 0;
     int y = 0;
@@ -239,13 +184,13 @@ void daPicGate_c::InitProximityRipple() {
             int s = du * col;
             int t = kTexSpan - dv * row;
             v->texCoord = GX_ST(s, t);
-            if (col == this->mCols - 2) /* the last interval ends exactly on the gate's full width */
+            if (col == this->mCols - 2)
                 x = (u8)(this->param1 & PIC_GATE_PARAM_WIDTH_MASK) * kCell + kCell;
             else
                 x += ((u8)(this->param1 & PIC_GATE_PARAM_WIDTH_MASK) * kCell + kCell) / (this->mCols - 1);
         }
         x = 0;
-        if (row == this->mRows - 2) /* ...and on its full height */
+        if (row == this->mRows - 2)
             y = (u8)((this->param1 >> PIC_GATE_PARAM_HEIGHT_SHIFT) & PIC_GATE_PARAM_HEIGHT_MASK) * kCell + kCell;
         else
             y += ((u8)((this->param1 >> PIC_GATE_PARAM_HEIGHT_SHIFT) & PIC_GATE_PARAM_HEIGHT_MASK) * kCell + kCell) / (this->mRows - 1);
@@ -281,44 +226,44 @@ s32 daPicGate_c::InitResources() {
     } else {
         unsigned int size = (unsigned char)(param1 & PIC_GATE_PARAM_WIDTH_MASK) + 1;
         switch (size) {
-        case 0: /* 1 cell across: no grid */
-        case 1: /* 1 cells across: no grid */
-        case 2: /* 2 cells across: no grid */
+        case 0:
+        case 1:
+        case 2:
             break;
-        case 3: /* 3 cells across */
-            mRows = sGridRows[0]; /* grid size of this width, row 0 of sGridRows */
+        case 3:
+            mRows = sGridRows[0];
             mCols = mRows;
             break;
-        case 4: /* 4 cells across */
-            mRows = sGridRows[1]; /* grid size of this width, row 1 of sGridRows */
+        case 4:
+            mRows = sGridRows[1];
             mCols = mRows;
             break;
-        case 5: /* 5 cells across */
-            mRows = sGridRows[2]; /* grid size of this width, row 2 of sGridRows */
+        case 5:
+            mRows = sGridRows[2];
             mCols = mRows;
             break;
-        case 6: /* 6 cells across */
-            mRows = sGridRows[3]; /* grid size of this width, row 3 of sGridRows */
+        case 6:
+            mRows = sGridRows[3];
             mCols = mRows;
             break;
-        case 7: /* 7 cells across */
-            mRows = sGridRows[4]; /* grid size of this width, row 4 of sGridRows */
+        case 7:
+            mRows = sGridRows[4];
             mCols = mRows;
             break;
-        case 8: /* 8 cells across */
-            mRows = sGridRows[5]; /* grid size of this width, row 5 of sGridRows */
+        case 8:
+            mRows = sGridRows[5];
             mCols = mRows;
             break;
-        case 9: /* 9 cells across: no grid */
-        case 10: /* 10 cells across: no grid */
-        case 11: /* 11 cells across: no grid */
-        case 12: /* 12 cells across: no grid */
-        case 13: /* 13 cells across: no grid */
-        case 14: /* 14 cells across: no grid */
-        case 15: /* 15 cells across: no grid */
+        case 9:
+        case 10:
+        case 11:
+        case 12:
+        case 13:
+        case 14:
+        case 15:
             break;
-        case 16: /* 16 cells across */
-            mRows = sGridRows[6]; /* grid size of this width, row 6 of sGridRows */
+        case 16:
+            mRows = sGridRows[6];
             mCols = mRows;
             break;
         }
@@ -355,11 +300,6 @@ daPicGate_c *daPicGate_c_classInit() {
     return new daPicGate_c;
 }
 
-/* Source order is construction order: the nineteen picture file handles
- * first (sPictureModelFiles indexes them by picture id), then the four
- * state rows. __sinit_d_a_pic_gate_methods.cpp emits the constructions, the
- * destructor registrations and the record copies; the registration nodes
- * are compiler temporaries. */
 ModelFileB gForBhModelFile(ASSET_FOR_BH_BMD);
 ModelFileB gForBkModelFile(ASSET_FOR_BK_BMD);
 ModelFileB gForKiModelFile(ASSET_FOR_KI_BMD);
@@ -380,8 +320,6 @@ ModelFileB gForExWarioModelFile(ASSET_FOR_EX_WARIO_BMD);
 ModelFileB gForVsCrossModelFile(ASSET_FOR_VS_CROSS_BMD);
 ModelFileB gForVsIslandModelFile(ASSET_FOR_VS_ISLAND_BMD);
 
-/* Picture id to its model-file handle. The nineteen handles above are
-   constructed in this order, so the table is a real relocation per name. */
 extern SharedFilePtr *const sPictureModelFiles[19] = {
     &gForBhModelFile,      &gForBkModelFile,      &gForKiModelFile,       &gForSmModelFile,
     &gForCvEx5ModelFile,   &gForFlModelFile,      &gForDlModelFile,       &gForWlModelFile,
@@ -390,12 +328,10 @@ extern SharedFilePtr *const sPictureModelFiles[19] = {
     &gForExWarioModelFile, &gForVsCrossModelFile, &gForVsIslandModelFile,
 };
 
-/* The flat texcoord matrix G3_LoadTexMtxEnv installs for the gate mesh. */
 extern const int sGateTexCoordMatrix[16] = {
     0x00040000, 0, 0, 0, 0, 0xfffc0000, 0, 0, 0, 0, 0x1000, 0, 0, 0, 0, 0x1000,
 };
 
-/* One wave row per picture shape, selected by the low bits of param1. */
 extern const daPicGate_c::WaveParams sWaveParamsByShape[7] = {
     {0x3a000, 0x3333, 0x16c000, 0x1f4000, 60},  {0x3a000, 0x3333, 0x16c000, 0x384000, 60},
     {0x3a000, 0x3333, 0x16c000, 0x384000, 60},  {0x3a000, 0x3333, 0x16c000, 0x384000, 60},
@@ -409,8 +345,6 @@ extern const daPicGate_c::WaveParams sWaveParamsByShapeRest[6] = {
     {0x10000, 0xe38, 0x12c000, 0x384000, 100},  {0x20000, 0xd79, 0x12c000, 0x384000, 100},
 };
 
-/* Per-picture texture state: one 0x18-byte slot of an Ov080Mat followed by
-   the loaded flag. LoadTexture walks both with the same offset. */
 unsigned char sPictureTextureRecords[0x14];
 unsigned char sPictureTextureLoaded[0x1bc];
 u32 sPicGateBssTail[2];

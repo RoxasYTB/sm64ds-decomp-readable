@@ -1,25 +1,10 @@
-//cpp
-/* ov006/dScMgMCarlo_c: the Monte Carlo card minigame. Pairs of matching
- * faces on neighbouring board slots are picked with the stylus and removed,
- * and the board deals itself back in behind them.
- *
- * Functions run in REVERSE of ROM order (highest address first); do not
- * reorder.
- *
- * leftovers:
- *   - the func_ov004_ helpers and the data_ov006_ board globals are
- *     unnamed in symbols.txt. The card methods and the static board
- *     helpers have coined names; the ROM has only addresses for them.
- */
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum d_s_mg_m_carlo_AssetId { ASSET_D_2D_MG_CARD_NCL_BIN = 0x00bb };
 
 #define MCARLO_BOARD_COLS   5
-#define MCARLO_BOARD_CARDS  20 /* the board is 5 columns x 4 rows */
+#define MCARLO_BOARD_CARDS  20
 #define MCARLO_NUM_FACES    8
-#define MCARLO_DECK_CARDS   80 /* faces x copies: every face appears up to 10 times */
-#define MCARLO_CARD_STEP_X  32 /* column spacing of the board, in pixels */
+#define MCARLO_DECK_CARDS   80
+#define MCARLO_CARD_STEP_X  32
 #define MCARLO_BOARD_LEFT   0x30
 #define MCARLO_ROW_STEP_Y   0x30
 #define MCARLO_BOARD_ROWS   4
@@ -27,9 +12,9 @@ enum d_s_mg_m_carlo_AssetId { ASSET_D_2D_MG_CARD_NCL_BIN = 0x00bb };
 #define MCARLO_OBJ_PLTT_BYTES 0x100
 #define MCARLO_FLIP_DELAY_FRAMES 16
 #define MCARLO_HALF_SECOND_FRAMES 30
-#define MCARLO_REVEAL_FROM  10 /* the dealer reveals the deck while 11 to 18 cards are on the board */
+#define MCARLO_REVEAL_FROM  10
 #define MCARLO_REVEAL_TO    18
-#define MCARLO_REVEAL_COUNT 2 /* cards the dealer reveals per StartReveal call */
+#define MCARLO_REVEAL_COUNT 2
 #define MCARLO_CREDITS_X    0xc
 #define MCARLO_CREDITS_Y    0xc
 #define MCARLO_TALLY_X      0xe0
@@ -38,16 +23,16 @@ enum d_s_mg_m_carlo_AssetId { ASSET_D_2D_MG_CARD_NCL_BIN = 0x00bb };
 #define MCARLO_DECK_NUMBER_Y 0x28
 #define MCARLO_DECK_ICON_Y  0x18
 #define MCARLO_DECK_PILE_X  0x70
-#define MCARLO_DEAL_SPEED   0x124 /* the factor (20.12) mStep.Scale applies to the vector to the slot */
-#define MCARLO_ADJACENT     2     /* cards within this many columns and rows form a pair */
-#define MCARLO_TOUCH_X_MIN  7     /* a tap hits a card when (tap - card pos) is within (7, 0x28) in x and (0, 0x31) in y */
+#define MCARLO_DEAL_SPEED   0x124
+#define MCARLO_ADJACENT     2
+#define MCARLO_TOUCH_X_MIN  7
 #define MCARLO_TOUCH_X_END  0x28
 #define MCARLO_TOUCH_Y_END  0x31
 #define MCARLO_PAIR_DELAY_FRAMES 32
-#define MCARLO_BLINK_BIT    8     /* gGlobalTimer bit that makes a selected card flash */
-#define MCARLO_FLIP_FRAMES  5     /* sprite frames per card face */
+#define MCARLO_BLINK_BIT    8
+#define MCARLO_FLIP_FRAMES  5
 #define MCARLO_SPRITE_CENTER 24
-#define MCARLO_MEDIUM_STARS 5     /* mHudScore thresholds of the board sizes */
+#define MCARLO_MEDIUM_STARS 5
 #define MCARLO_HARD_STARS   10
 
 #include "dScMgMCarlo_c.h"
@@ -74,8 +59,6 @@ void MgCoins_Update(void);
 void MgCoins_Draw(void);
 void MgCoins_StartPayout(int);
 
-/* Coined from the card transitions in DealIn and Update. The byte-sized
- * mState field retains its existing layout. */
 enum CardState {
     CARD_WAITING = 0,
     CARD_ENTERING = 1,
@@ -85,17 +68,10 @@ enum CardState {
     CARD_LEAVING = 5
 };
 
-/* Engine helpers; the parameter types are the ones the mangled names
- * encode. */
-
 extern dMgMCarloCardObj_c *sMCarloFirstPick;
-/* first pick */
 extern dMgMCarloCardObj_c *sMCarloCards;
-/* board list head */
 extern dMgMCarloCardObj_c *sMCarloCardsTail;
-/* board list tail */
 extern dMgMCarloCardObj_c *sMCarloSecondPick;
-/* second pick */
 extern short sMCarloBoardDelay[];
 
 extern int sMCarloCardTotal;
@@ -115,7 +91,6 @@ extern int sMCarloDeckSize;
 int sMCarloFaceCounts[8] = {
     10, 10, 10, 10, 10, 10, 10, 10,
 };
-/* the eight face weights */
 extern int gGlobalTimer;
 
 unsigned short sMCarloCardFrameSprites[46] = {
@@ -158,16 +133,10 @@ extern unsigned char gSubScreenLayers;
 
 dMgMCarloCardObj_c::dMgMCarloCardObj_c() : mPrev(0), mNext(0) {}
 
-/* `new` inlines the implicit constructor: the base chain, this class's
-   vptr, then mDealer and the card array in declaration order. */
 void *dScMgMCarlo_c_classInit() {
     return new dScMgMCarlo_c;
 }
 
-/* Slot 0. Loads the language's board graphics and the shared palette
- * (0xbb), sets the engine mode bytes, parks the 3D matrix at the family
- * camera and arms mDealer. The round starts with the virtual
- * StartRound(-1), which deals the first board. */
 s32 dScMgMCarlo_c::InitResources() {
     void *tileData;
     void *paletteData;
@@ -202,15 +171,12 @@ s32 dScMgMCarlo_c::InitResources() {
     return 1;
 }
 
-/* Slot 18: restart the round from a fresh board. SetupBoard deals a new
- * layout, the round state re-arms (mRoundState = 1), and the shared prompt
- * window re-opens watching mRoundProgress. */
 void dScMgMCarlo_c::StartRound(int arg) {
     SetupBoard(mArray);
     sMCarloPickAllowed = 0;
     mRoundProgress = 0;
     mDealer.mReserved = 1;
-    mDealer.StartShuffle(4 /* shuffle rounds */, 4 /* deal signals */, &mRoundProgress);
+    mDealer.StartShuffle(4 , 4 , &mRoundProgress);
     mDealer.mHand = 1;
     mRoundTimer = 0;
     mRoundState = STATE_START_PROMPT;
@@ -218,12 +184,6 @@ void dScMgMCarlo_c::StartRound(int arg) {
     gMgCoinsShowDelta = 1;
 }
 
-/* Slot 19: the egg-exit sequence, run on the same round state (mRoundState)
- * as Behavior. 4 frees the Gfx slots. 5 waits for the shared window, then
- * hands the dealt total on (or plays the wrap-up cue). 6 hides the board
- * one card at a time from the tail. 7 returns 1 while the active scene has
- * credits; otherwise it flips every dealt card away. 8 runs the 0x1e timer
- * out and returns 1 when it reaches zero. */
 int dScMgMCarlo_c::CanEndState(int mode) {
     switch (mRoundState) {
     case STATE_FREE_GFX:
@@ -289,10 +249,6 @@ static inline int HasSelectedPair() {
     return sMCarloFirstPick != 0 && sMCarloSecondPick != 0;
 }
 
-/* Slot 6: the round, on the s16 state at mRoundState. Case 1 arms the prompt
- * blink and falls through into case 2 on purpose. gMgScene is
- * the active scene (dScMgBase_c.h declares it void *), so it is cast at
- * each use. */
 s32 dScMgMCarlo_c::Behavior() {
     switch (mRoundState) {
     case STATE_START_PROMPT:
@@ -302,9 +258,8 @@ s32 dScMgMCarlo_c::Behavior() {
             mPromptBlinkCount = 1;
             mPromptBlinkTimer = 0;
         }
-        /* fall through */
     case STATE_INITIAL_DEAL:
-        sMCarloDealProgress = mRoundProgress * MCARLO_BOARD_COLS << 12; /* a board row is dealt per progress step */
+        sMCarloDealProgress = mRoundProgress * MCARLO_BOARD_COLS << 12;
         if (mRoundProgress == MCARLO_BOARD_ROWS) {
             if (dScMgMCarlo_c::BoardBusy() == 0) {
                 mRoundProgress = 0;
@@ -322,7 +277,7 @@ s32 dScMgMCarlo_c::Behavior() {
                 mDealer.IsIdle() != 0) {
                 mRoundProgress = 0;
                 mDealer.mReserved = 0;
-                mDealer.StartReveal(MCARLO_REVEAL_COUNT, &mRoundProgress); /* with exactly this many cards left in the deck the dealer ends on deal_end */
+                mDealer.StartReveal(MCARLO_REVEAL_COUNT, &mRoundProgress);
                 if (sMCarloDeckSize == MCARLO_REVEAL_COUNT)
                     mDealer.mHand = 0;
             } else {
@@ -395,9 +350,6 @@ s32 dScMgMCarlo_c::Behavior() {
     return 1;
 }
 
-/* Slot 9. The board draws in two passes over the same tail-to-head walk:
- * cards with a positive vertical movement step first, then those with a
- * zero step. mStep.y is an absolute magnitude, not a direction. */
 s32 dScMgMCarlo_c::Render() {
     Camera_InitDealerView(&mCamera);
     DrawCredits(MCARLO_CREDITS_X, MCARLO_CREDITS_Y, 0);
@@ -437,11 +389,6 @@ s32 dScMgMCarlo_c::Render() {
     return 1;
 }
 
-/* The ROM passes `this` and the body never reads it. Draw the deck
- * gauge while cards remain in the deck: the count -- sMCarloDeckSize,
- * seeded with the deck size by SetupBoard and drained one card at a time
- * as the deal proceeds -- drawn as a number at (0xe8, 0x28), with the
- * gauge's frame sprite behind it at (0xe8, 0x18). */
 void dScMgMCarlo_c::RenderHud(void) {
     int deck = sMCarloDeckSize;
     if (deck == 0)
@@ -450,8 +397,6 @@ void dScMgMCarlo_c::RenderHud(void) {
     Hud_RenderSprite(sMCarloHudSprite, MCARLO_DECK_X, MCARLO_DECK_ICON_Y, -1, -1);
 }
 
-/* Reset an unlinked card. The first twenty slots stagger the deal by
- * column; reserve cards wait one frame. Slot 19 marks the last visible card. */
 void dMgMCarloCardObj_c::Init(int slot) {
     mSlot = (short)slot;
     if (slot >= MCARLO_BOARD_CARDS) {
@@ -470,10 +415,6 @@ void dMgMCarloCardObj_c::Init(int slot) {
     mPrev = mNext;
 }
 
-/* Move toward a board slot. Cards coming from reserve start above the
- * board and become the last visible card; waiting cards use the same start.
- * Other cards move from their current position. The target is the slot's
- * column and row, and the absolute scaled delta supplies the movement step. */
 void dMgMCarloCardObj_c::DealIn(int slot) {
     Vector2 delta;
 
@@ -482,12 +423,12 @@ void dMgMCarloCardObj_c::DealIn(int slot) {
     }
 
     if (mSlot >= MCARLO_BOARD_CARDS) {
-        mPos.x = (MCARLO_DECK_PILE_X - ((sMCarloDeckSize >> 2) << 1)) << 12; /* the pile shifts left 2 px per 4 cards */
+        mPos.x = (MCARLO_DECK_PILE_X - ((sMCarloDeckSize >> 2) << 1)) << 12;
         mPos.y = -FX32_CONST(48);
         sMCarloCardsTail = this;
         mState = CARD_ENTERING;
     } else if (mState == CARD_WAITING) {
-        mPos.x = (MCARLO_DECK_PILE_X - ((sMCarloDeckSize >> 2) << 1)) << 12; /* the pile shifts left 2 px per 4 cards */
+        mPos.x = (MCARLO_DECK_PILE_X - ((sMCarloDeckSize >> 2) << 1)) << 12;
         mPos.y = -FX32_CONST(48);
         mState = CARD_MOVING;
         sMCarloCardsMoving++;
@@ -512,17 +453,11 @@ void dMgMCarloCardObj_c::DealIn(int slot) {
     }
 }
 
-/* Leave in reverse column order after the round ends. */
 void dMgMCarloCardObj_c::FlipAway(int slot) {
     mDealDelay = (short)((MCARLO_BOARD_COLS - 1 - slot % MCARLO_BOARD_COLS) * 2);
     mState = CARD_LEAVING;
 }
 
-/* Can this card and that card be removed
- * together? Same face value, and the two board slots within one step in
- * BOTH axes (slot is col = slot%5, row = slot/5) -- the board
- * adjacency test. Called on the second pick against the first in Update,
- * and across the whole board by HasRemovablePair. */
 int dMgMCarloCardObj_c::IsPairWith(dMgMCarloCardObj_c *other) {
     int slot, otherSlot, columnDistance, rowDistance;
     if (other->mFace == mFace) {
@@ -532,7 +467,7 @@ int dMgMCarloCardObj_c::IsPairWith(dMgMCarloCardObj_c *other) {
         rowDistance = slot / MCARLO_BOARD_COLS - otherSlot / MCARLO_BOARD_COLS;
         if (columnDistance < 0)
             columnDistance = -columnDistance;
-        if (columnDistance < MCARLO_ADJACENT) { /* a pair counts when the cards are neighbours */
+        if (columnDistance < MCARLO_ADJACENT) {
             if (rowDistance < 0)
                 rowDistance = -rowDistance;
             if (rowDistance < MCARLO_ADJACENT)
@@ -542,12 +477,6 @@ int dMgMCarloCardObj_c::IsPairWith(dMgMCarloCardObj_c *other) {
     return 0;
 }
 
-/* Is this card the one under the stylus?
- * Only when the round is armed (sMCarloPickAllowed) and the board is
- * settled (no card still flying or flipping in), the touch panel has to
- * report a new press, and this card's on-screen position (fixed-point
- * >> 12) has to fall in the 0x20-by-0x30 window around the reported touch
- * point -- the same 32x48 slot grid DealIn lays the board out on. */
 int dMgMCarloCardObj_c::HitTest(void) {
     u8 touchSlot;
     int touching;
@@ -572,11 +501,6 @@ int dMgMCarloCardObj_c::HitTest(void) {
     return 0;
 }
 
-/* Advance the card toward its current board slot. Touching an idle card
- * selects it; touching a selected card deselects it. A matching second pick
- * starts the pair's removal delay. Incoming cards settle when their position
- * and lift reach the targets. Leaving cards wait out their stagger, then
- * slide left off the board. */
 void dMgMCarloCardObj_c::Update(int slot) {
     switch (mState) {
     case CARD_WAITING:
@@ -655,14 +579,6 @@ void dMgMCarloCardObj_c::Update(int slot) {
     }
 }
 
-/* Draw this card through the dMeter_c sprite bank.
- * Hidden cards (mVisible 0) and ones still waiting to be dealt (mState 0)
- * draw nothing, and a selected card blinks according to bit 3 of
- * gGlobalTimer. The bank index is the face's bank (mFace + 1) of five flip
- * frames -- (mLift >> 12), 0x4000 fully raised = frame 4 -- and the card
- * sits at its fixed-point position shifted to pixels plus a 24-pixel screen
- * offset. Slot 0 of the element vtable; Render is the class's key function,
- * so this TU is what emits _ZTV/_ZTI/_ZTS for the element class. */
 void dMgMCarloCardObj_c::Render(void) {
     unsigned char state;
     if (mVisible == 0)
@@ -682,18 +598,6 @@ void dMgMCarloCardObj_c::Render(void) {
     }
 }
 
-/* Lay out a fresh round. The active
- * base's star count picks the tier -- under 5 stars, 6 face values at 6
- * cards each (36); under 10, 7 at 8 (56); past that, all 8 at 0xa (80) --
- * and both the deck counter and the dealt total start at faces-times-weight.
- * Then, re-dealing until the opening board is playable: the eight face
- * weights are seeded (the first faces get the weight, the rest zero), every
- * one of the 0x50 card elements is reset (Init), the first dealt-total of
- * them takes a fresh weighted face (DrawCardValue), the round state clears,
- * and the dealt cards are threaded onto the board's doubly-linked list in
- * array order. The do-while repeats the whole deal until the twenty board
- * slots hold at least one removable pair (HasRemovablePair never looks past
- * slot 0x13, so the stock behind the board does not count). */
 void dScMgMCarlo_c::SetupBoard(dMgMCarloCardObj_c *cards) {
     int stars;
     dScMgBase_c *active;
@@ -709,17 +613,17 @@ void dScMgMCarlo_c::SetupBoard(dMgMCarloCardObj_c *cards) {
     stars = (active != 0) ? active->mHudScore : 0;
 
     if (stars < MCARLO_MEDIUM_STARS) {
-        sMCarloCols = 6; /* board of 6 x 6, payout 5 */
-        sMCarloRows = 6; /* 6 rows */
-        sMCarloPayout = 5; /* payout passed to MgCoins_StartPayout */
+        sMCarloCols = 6;
+        sMCarloRows = 6;
+        sMCarloPayout = 5;
     } else if (stars < MCARLO_HARD_STARS) {
-        sMCarloCols = 8; /* board of 8 x 7, payout 8 */
-        sMCarloRows = 7; /* 7 rows */
-        sMCarloPayout = 8; /* payout of the 8 x 7 board */
+        sMCarloCols = 8;
+        sMCarloRows = 7;
+        sMCarloPayout = 8;
     } else {
-        sMCarloCols = 10; /* board of 10 x 8, payout 10 */
-        sMCarloRows = 8; /* 8 rows */
-        sMCarloPayout = 10; /* payout of the 10 x 8 board */
+        sMCarloCols = 10;
+        sMCarloRows = 8;
+        sMCarloPayout = 10;
     }
 
     sMCarloDeckSize = sMCarloRows * sMCarloCols;
@@ -769,12 +673,6 @@ void dScMgMCarlo_c::SetupBoard(dMgMCarloCardObj_c *cards) {
     } while (dScMgMCarlo_c::HasRemovablePair() == 0);
 }
 
-/* Does the board still hold two
- * cards that can be removed together (IsPairWith true for some pair)? The
- * walk skips the spare cards past slot 0x13 (they are never on the board),
- * and the inner walk starts one past the outer card so each pair is tested
- * once. SetupBoard re-deals while this is false so a fresh board always has
- * at least one removable pair; Behavior uses it to catch a stuck board. */
 int dScMgMCarlo_c::HasRemovablePair(void) {
     dMgMCarloCardObj_c *first, *second;
     first = sMCarloCards;
@@ -790,8 +688,6 @@ int dScMgMCarlo_c::HasRemovablePair(void) {
     return 0;
 }
 
-/* Busy while the deal count is changing, a card is moving, or both
- * picks are waiting for removal. A single selected card does not block input. */
 int dScMgMCarlo_c::BoardBusy(void) {
     int busy = 1;
     short target;
@@ -809,8 +705,6 @@ int dScMgMCarlo_c::BoardBusy(void) {
     return busy;
 }
 
-/* Ready once the visible count reaches the board size, movement has
- * stopped, and no selected pair is waiting for removal. */
 int dScMgMCarlo_c::BoardReady(void) {
     int ready = 0;
     short target;
@@ -828,12 +722,6 @@ int dScMgMCarlo_c::BoardReady(void) {
     return ready;
 }
 
-/* One weighted draw from the
- * eight-face deck. Roll the seeded RNG scaled by the weight total, then walk
- * the weights subtracting until the running total goes negative -- that face
- * is the draw, and its weight is spent. The same routine dScMgCard_c runs on
- * its six-face deck (src/minigames/d_s_mg_card.cpp); the weights themselves
- * live in this overlay's data and SetupBoard refills them per board size. */
 int dScMgMCarlo_c::DrawCardValue(void) {
     unsigned char drawnFace = 0;
     int total = 0;
@@ -852,10 +740,6 @@ int dScMgMCarlo_c::DrawCardValue(void) {
     return drawnFace;
 }
 
-/* Between rounds, queue every card
- * currently on the board for the flip-out, walking the board list head to
- * tail and numbering the walk so FlipAway's flip stagger mirrors the deal
- * stagger card by card. */
 void dScMgMCarlo_c::FlipDealtCards(void) {
     dMgMCarloCardObj_c *node = sMCarloCards;
     short slot = 0;
@@ -870,10 +754,6 @@ void dScMgMCarlo_c::FlipDealtCards(void) {
     } while (slot < (sMCarloDealProgress >> 12));
 }
 
-/* Resolve a selected pair after its delay, unlink both cards, and restart
- * the deal count at the earlier slot so the remaining cards close the gap.
- * While a pair is selected, update only cards entering from reserve. Otherwise
- * advance the visible-card count and update every card in that prefix. */
 void dScMgMCarlo_c::UpdateBoard(void) {
     dMgMCarloCardObj_c *head = sMCarloCards;
     dMgMCarloCardObj_c *card;
@@ -916,7 +796,7 @@ void dScMgMCarlo_c::UpdateBoard(void) {
 
                 sMCarloSecondPick = 0;
                 sMCarloFirstPick = 0;
-                ApproachLinear(sMCarloCardTotal, 0, 2 /* cards per frame */);
+                ApproachLinear(sMCarloCardTotal, 0, 2 );
             }
             card = head;
             for (slot = 0; slot < (sMCarloDealProgress >> 12); slot++) {
@@ -945,16 +825,8 @@ void dScMgMCarlo_c::UpdateBoard(void) {
     }
 }
 
-/* Empty: the card has no base and nothing to destroy. */
 dMgMCarloCardObj_c::~dMgMCarloCardObj_c() {}
 
-/* D1 and D0 are not written here. The destructor is inline in the header,
- * which makes InitResources the key function; the vtable it emits names
- * D1 and D0, so the compiler emits both, in ROM order. Writing them out
- * here puts D0 ahead of D1 and adds a D2 the ROM does not have. */
-/* The sprite-index remap table. Its initializer reads the retail table, so
- * it is not a constant expression: the compiler emits
- * __sinit_d_s_mg_m_carlo.cpp to copy the 19 words at overlay load. */
 OamAttr *sMCarloCardSprites[19] = {
     sMgCardSprites[0],  sMgCardSprites[1],  sMgCardSprites[2],  sMgCardSprites[11],
     sMgCardSprites[12], sMgCardSprites[13], sMgCardSprites[14], sMgCardSprites[3],
@@ -963,5 +835,4 @@ OamAttr *sMCarloCardSprites[19] = {
     sMgCardSprites[16], sMgCardSprites[17], sMgCardSprites[18],
 };
 
-/* Pair-match board 2, from the delay through sMCarlo2FaceCounts. */
 short sMCarlo2BoardDelay[0x28];

@@ -1,25 +1,3 @@
-//cpp
-/* ov009/daObjMcWater_c -- CASTLE_WATER (338), the castle water plane.
- *
- * ov009 is mixed (DOCK_POLE / CASTLE_WATER / METAL_NET / FLAG / BIRD).
- * RTTI names this class daObjMcWater_c; the debug table names CASTLE_WATER.
- * This is the water plane, not daObjMc_Metalnet_c / daMcFlag_c / daSBird_c.
- *
- * This one file is the production source for the whole class. It licenses
- * the contiguous .text run in ov009
- * (config/tu_manifest.d/ov009/daObjMcWater_c.json).
- *
- * WRITTEN IN REVERSE ROM ORDER. mwccarm emits one .text section per function
- * in the reverse of source order, so the highest-address ROM function is
- * written FIRST. The inline destructor in include/daObjMcWater_c.h emits
- * the retail D1/D0 pair first and emits no D2 body.
- *
- * Notes:
- * - The model/KCL handles, the three spawn tables and the BTA/CLPS blocks
- *   this class loads are defined here.
- * - g_profile_MC_WATER stays outside the licensed .text.
- */
-
 #include "common.h"
 #include "GameMode.h"
 #include "CLPS.h"
@@ -30,9 +8,8 @@
 #include "private/BTA_File.h"
 #include "SpawnInfo.h"
 
-#define OBJ_MC_WATER_MODEL_ARG_B 0x14 /* SetFile's third argument (opaque scalar) */
-#define OBJ_MC_WATER_NUM_WATERFALLS 7 /* entries in each waterfall position table */
-/* Actor IDs, named after the ROM debug name of their profile. */
+#define OBJ_MC_WATER_MODEL_ARG_B 0x14
+#define OBJ_MC_WATER_NUM_WATERFALLS 7
 enum daObjMcWater_c_ActorId {
     ACTOR_WATERFALL = 197,
 };
@@ -43,21 +20,14 @@ struct KCL_File;
 extern unsigned char gGameMode;
 extern int gWaterHeight;
 
-/* Stage data owned by d_s_map_ov009.c: the water texture animation and
- * surface collision properties. */
 extern BTA_File sObjMcWaterTexAnim;
 extern CLPS_Block sObjMcWaterClps;
 
-/* Runtime asset handles, distinct from the NitroFS file IDs. */
 enum daObjMcWater_c_AssetId { ASSET_MC_WATER_BMD = 0x0693, ASSET_MC_WATER_KCL = 0x0694 };
 
-/* This TU's file handles and spawn tables, in the order the retail
-   initializer builds them. */
 ModelFile gMcWaterModelFile(ASSET_MC_WATER_BMD);
 ClsnFile gMcWaterCollisionFile(ASSET_MC_WATER_KCL);
 
-/* SpawnWaterfalls spawns actor 0xc5 at each of the seven positions in one
-   of these tables. Its default table: */
 Vector3 sMcWaterWaterfallPositions[7] = {
     Vector3(-0x16b2000, -0x5a000, -0x9f6000),  Vector3(-0x15e0000, -0x5a000, -0xad2000),
     Vector3(-0x1540000, -0x5a000, -0xbc2000),  Vector3(-0x14aa000, -0x5a000, -0xcbc000),
@@ -65,7 +35,6 @@ Vector3 sMcWaterWaterfallPositions[7] = {
     Vector3(-0x141e000, -0x5a000, -0x100e000),
 };
 
-/* ... when bit 0x80000 of gSaveBlock.file.flags2 is set: */
 Vector3 sMcWaterLoweredWaterfallPositions[7] = {
     Vector3(-0x152c000, -0x320000, -0x97e000), Vector3(-0x1450000, -0x320000, -0xa46000),
     Vector3(-0x13a6000, -0x320000, -0xb2c000), Vector3(-0x1324000, -0x320000, -0xc30000),
@@ -73,7 +42,6 @@ Vector3 sMcWaterLoweredWaterfallPositions[7] = {
     Vector3(-0x1298000, -0x320000, -0xe56000),
 };
 
-/* ... and when gGameMode is 1: */
 Vector3 sMcWaterVsWaterfallPositions[7] = {
     Vector3(-0x14d2000, -0x42e000, -0x960000), Vector3(-0x140a000, -0x42e000, -0xa32000),
     Vector3(-0x136a000, -0x42e000, -0xb18000), Vector3(-0x12f2000, -0x42e000, -0xc12000),
@@ -81,9 +49,6 @@ Vector3 sMcWaterVsWaterfallPositions[7] = {
     Vector3(-0x128e000, -0x42e000, -0xf32000),
 };
 
-/* -------------------------------------------------------------------------- */
-/* Reconstructed source-style name; exact original SM64DS spelling is not
- * preserved. Historical alias: CastleWater_Spawn. */
 daObjMcWater_c *daObjMcWater_c_classInit() {
     return new daObjMcWater_c();
 }
@@ -92,7 +57,6 @@ static inline int IsVsMode(void) {
     return gGameMode == GAME_MODE_VS;
 }
 
-/* -------------------------------------------------------------------------- */
 int daObjMcWater_c::InitResources() {
     if (!IsVsMode()) {
         if (gSaveBlock.file.flags2 & FILE_FLAGS2_BASEMENT_WATER_DRAINED) {
@@ -121,21 +85,18 @@ int daObjMcWater_c::InitResources() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 int daObjMcWater_c::Behavior() {
     mTexTransformer.speed = FX32_ONE;
     mTexTransformer.Advance();
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 int daObjMcWater_c::Render() {
     mTexTransformer.Update(mModel.data);
     mModel.Render(0);
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 int daObjMcWater_c::CleanupResources() {
     gMcWaterModelFile.Release();
     gMcWaterCollisionFile.Release();
@@ -144,7 +105,6 @@ int daObjMcWater_c::CleanupResources() {
     return 1;
 }
 
-/* -------------------------------------------------------------------------- */
 void daObjMcWater_c::SpawnWaterfalls() {
     Vector3 *vec;
     int i;
@@ -159,14 +119,6 @@ void daObjMcWater_c::SpawnWaterfalls() {
         dActor_c::Spawn(ACTOR_WATERFALL, 0, vec[i], 0, mAreaId, -1);
     }
 }
-
-/* -------------------------------------------------------------------------- */
-/* NOT WRITTEN HERE ON PURPOSE. The inline `~daObjMcWater_c() {}` in the
-   header is the whole source of both variants: from an inline body mwcc emits
-   D1 and then D0 -- the cartridge's own order -- and no leaf D2. Writing the
-   body out of line here instead flips them to D0-before-D1 and the isolation
-   step rejects the object.
- */
 
 extern "C" SpawnInfo<daObjMcWater_c> g_profile_MC_WATER = {
     daObjMcWater_c_classInit, 338, 338, 0x00000000, 0x00000000, 0x00320000, 0x01f40000, 0x00050000};

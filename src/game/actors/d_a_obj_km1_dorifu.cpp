@@ -1,33 +1,3 @@
-//cpp
-/**
- * KM1 drifting platforms (`dorifu`).
- *
- * No fields of its own. InitResources / CleanupResources hand this
- * overlay's five-plank file table to daObjDorifu_c's shared
- * overloads. Each daObjDorifuResources row is modelFile, clsnFile,
- * clps: InitResources loads modelFile with dExtSimpleModel_c::LoadFile,
- * clsnFile with dBgW_Kc::LoadFile, clps as CLPS into SetFile.
- * ov043 sinit constructs those SharedFilePtrs as file IDs
- * 1609 / 1610, 1611 / 1612, 1613 / 1614, 1615 / 1616, 1617 / 1618.
- *
- * The five-entry table is defined in this TU (retail places it
- * after the profile, before the vtable).
- *
- * The ten file handles (gKm1Dorifu0ModelFile .. gKm1Dorifu4CollisionFile) are
- * defined here too;
- * mwcc emits __sinit_d_a_obj_km1_dorifu.cpp from the definitions at the
- * bottom (retail initializer order, file IDs 0x649..0x652).
- *
- * daObjKm1_Dorifu_c_classInit is reconstructed (RTTI
- * daObjKm1_Dorifu_c, KM1_DORIFU registry). Retail does not
- * store that spelling.
- *
- * The CLPS names follow the km1_dorifu0..4 collision assets. Each
- * block has two entries, both used by that asset's KCL triangles.
- * These are inferred names; the file handles retain numeric names.
- */
-
-/* Runtime asset handles resolved through the overlay 0 file table. */
 enum d_a_obj_km1_dorifu_AssetId {
     ASSET_KM1_DORIFU0_BMD = 0x0649,
     ASSET_KM1_DORIFU0_KCL = 0x064a,
@@ -67,7 +37,7 @@ daObjKm1_Dorifu_c *daObjKm1_Dorifu_c_classInit() {
 
 extern "C" SpawnInfo<daObjKm1_Dorifu_c> g_profile_KM1_DORIFU = {
     daObjKm1_Dorifu_c_classInit,
-    0x0086, /* KM1_DORIFU registry id 134 */
+    0x0086,
     0x00af,
     0,
     0x00500000,
@@ -90,9 +60,6 @@ s32 daObjKm1_Dorifu_c::CleanupResources() {
     return daObjDorifu_c::CleanupResources(sKm1DorifuResources);
 }
 
-/* Order is the retail initializer: models 0x649/0x64b/0x64d/0x64f/0x651,
- * then collisions 0x64a/0x64c/0x64e/0x650/0x652. mwcc emits
- * __sinit_d_a_obj_km1_dorifu.cpp from these ten definitions. */
 ModelFile gKm1Dorifu0ModelFile(ASSET_KM1_DORIFU0_BMD);
 ModelFile gKm1Dorifu1ModelFile(ASSET_KM1_DORIFU1_BMD);
 ModelFile gKm1Dorifu2ModelFile(ASSET_KM1_DORIFU2_BMD);

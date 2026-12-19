@@ -1,4 +1,3 @@
-//cpp
 #include "types.h"
 #include "nitro/fx/fx.h"
 #include "nitro/fx/fx_trig.h"
@@ -13,18 +12,16 @@
 #include "nitro/fx/fx_cp.h"
 #include "math/ProgressRatio.h"
 
-/* LayerSlot::kind is the layer's index; these are the ones LayerSlot_Update treats apart. */
-#define LAYER_SLOT_FOLLOW_A        1 /* follow the item view's slide with a scroll */
+#define LAYER_SLOT_FOLLOW_A        1
 #define LAYER_SLOT_FOLLOW_B        6
-#define LAYER_FOLLOWED_ITEM_VIEW   8 /* the item view whose slide they follow */
-/* LayerSlot_Update's states for the title shake layer (0 is idle). */
+#define LAYER_FOLLOWED_ITEM_VIEW   8
 #define LAYER_SHAKE_LONG  1
 #define LAYER_SHAKE_SHORT 2
-#define LAYER_SHAKE_TURNS 10 /* turns of the long shake */
+#define LAYER_SHAKE_TURNS 10
 #define LAYER_PRIORITY_OPENING     3
 #define LAYER_PRIORITY_NORMAL      2
-#define LAYER_SHAKE_LONG_FRAMES    80 /* ten turns of vertical shake */
-#define LAYER_SHAKE_SHORT_FRAMES   8 /* one turn */
+#define LAYER_SHAKE_LONG_FRAMES    80
+#define LAYER_SHAKE_SHORT_FRAMES   8
 #define LAYER_SHAKE_MIN_AMPLITUDE  0x50
 #define LAYER_SHAKE_PIXELS         25
 
@@ -35,10 +32,6 @@ extern "C" void RequestScreenFade(int kind, int flags, void (*onEnd)(void));
 extern "C" void InputLock_Set(int a);
 extern void LayerSlot_LoadThemePalette(void);
 
-/* Per-frame update of one BG layer slot (Menu_UpdateScreens runs all eight):
- * slots 1/6 follow item view 8's slide, slot 5 covers the sub screen while the
- * file select swaps palettes, slot 2 shakes as the intro starts and bounces on
- * Yoshi's animation beats. */
 void LayerSlot_Update(Ov007LayerSlot *slot) {
     Ov007MenuState *mainState;
     Ov007MenuState *menuState;
@@ -102,16 +95,14 @@ void LayerSlot_Update(Ov007LayerSlot *slot) {
             }
             {
                 u16 frame = gMenuWork->altFigure->model->boneAnim->frame;
-                /* the alternate figure's bone-animation frames on which the layer shakes */
-                if (frame == 0x11d || frame == 0x12c || frame == 0x13d || frame == 0x163 || // frames 285, 300, 317, 355
-                    frame == 0x178 || frame == 0x18f) { // frames 376, 399
+                if (frame == 0x11d || frame == 0x12c || frame == 0x13d || frame == 0x163 ||
+                    frame == 0x178 || frame == 0x18f) {
                     slot->state->requestedState = LAYER_SHAKE_SHORT;
                 }
             }
             return;
         }
         case LAYER_SHAKE_LONG: {
-            /* ten turns over the step, dying away as (1 - progress)^4 */
             int progress = ProgressRatio(ticks, LAYER_SHAKE_LONG_FRAMES);
             u16 angle = FX_DivS32(FX_MUL(progress, DEGREES_PER_TURN * LAYER_SHAKE_TURNS) << 16, DEGREES_PER_TURN);
             int remaining = FX32_ONE - progress;
@@ -127,7 +118,6 @@ void LayerSlot_Update(Ov007LayerSlot *slot) {
             return;
         }
         case LAYER_SHAKE_SHORT: {
-            /* one turn over the step, from full height down to half */
             int progress = ProgressRatio(ticks, LAYER_SHAKE_SHORT_FRAMES);
             int remaining = FX32_ONE - progress;
             int remainingSquared = (fx32)(((fx64)remaining * remaining) >> FX32_SHIFT);

@@ -1,41 +1,18 @@
-//cpp
-/* The flower-petal minigame scene ("loves me, loves me not"): the player drags
- * petals off a flower with the stylus while a face watches. 11 functions, closing with
- * the factory and the petal record's empty constructor.
- *
- * `#pragma defer_codegen off` carries the codegen: functions are emitted in
- * source order and the destructor variants land where they are written. Do
- * not reorder.
- * The destructor is defined out of line so D1 and D0 come out in cartridge
- * order; the extra D2 is dropped at link. The factory's `new` expands the
- * inline constructor, so it also emits dScMgSingle3DBase_c's D2, likewise
- * dropped.
- *
- * The 0x16-entry petal table at 0x4f38 is an array of the Petal record from
- * dScMgFlower_c.h, and mFace is a FlowerFace member: the compiler builds and
- * tears both down. Petal's empty constructor and destructor are out of line
- * so each lands at its own cartridge address; their extra C2/D2 are dropped
- * at link.
- *
- * The FlowerFace and FallingPetal methods live in
- * src/minigames/d_mg_hosts.cpp.
- */
-
-#define FLOWER_FACE_HAPPY       0 /* indexes sFlowerFaceSprites */
+#define FLOWER_FACE_HAPPY       0
 #define FLOWER_FACE_LIKE        1
 #define FLOWER_FACE_IDLE        2
 #define FLOWER_FACE_DISLIKE     3
 #define FLOWER_FACE_SAD         4
 #define FLOWER_BANNER_X         0x80
 #define FLOWER_BANNER_Y         0x18
-#define FLOWER_STREAK_BONUS     3 /* this many right (or wrong) petals in a row earn the big banner */
-#define FLOWER_STREAK_SCORE     3 /* points for a petal on such a streak, 1 otherwise */
+#define FLOWER_STREAK_BONUS     3
+#define FLOWER_STREAK_SCORE     3
 #define FLOWER_RESULT_FRAMES    60
 #define FLOWER_TOP_SCREEN_Y_OFFSET 0x20
-#define FLOWER_RARE_ROUND_ODDS 10 /* 1 round in this many has 20 or 21 petals */
-#define FLOWER_BUTTON_ROW_Y 0xa0 /* retry and quit buttons share this y, px */
-#define FLOWER_LAST_HOLD        20 /* mHoldTimer counts rounds 0..20; the round at 20 deals only 1-2 petals */
-#define FLOWER_BLEND_PLANE1     4  /* G2S_SetBlendAlpha arguments of the sub screen */
+#define FLOWER_RARE_ROUND_ODDS 10
+#define FLOWER_BUTTON_ROW_Y 0xa0
+#define FLOWER_LAST_HOLD        20
+#define FLOWER_BLEND_PLANE1     4
 #define FLOWER_BLEND_PLANE2     8
 #define FLOWER_BLEND_EV1        6
 #define FLOWER_BLEND_EV2        0xa
@@ -47,8 +24,8 @@
 #define FLOWER_BG_PLTT_OFFSET   0x60
 #define FLOWER_BG_PLTT_BYTES    0x1a0
 #define FLOWER_OBJ_PLTT_BYTES   0x100
-#define FLOWER_ATTR_KEEP_MASK   0xc1fffcff /* clears attr0 bits 8-9 and the attr1 rotation-group/flip bits */
-#define FLOWER_ATTR_ROTSCALE    0x100 /* attr0 bit 8: rotation/scaling on */
+#define FLOWER_ATTR_KEEP_MASK   0xc1fffcff
+#define FLOWER_ATTR_ROTSCALE    0x100
 
 #include "dScMgFlower_c.h"
 #include "nitro/hw/registers.h"
@@ -71,11 +48,9 @@
 
 #pragma defer_codegen off
 
-/* The first two OAM attribute words, copied whole from the petal template. */
 struct SpriteAttr {
     int a, b;
 };
-/* The petal's template. */
 extern SpriteAttr *sFlowerPetalSprite;
 
 extern "C" {
@@ -99,19 +74,10 @@ extern u8 gMainScreenLayers;
 extern u8 gSubScreenLayers;
 }
 
-/* Written first so D1 and D0 are emitted first, as in the cartridge. The
- * body is empty: the compiler destroys mFace, then the petal table, in
- * reverse of construction; the rest of the teardown is the inlined base
- * destructors. */
 dScMgFlower_c::~dScMgFlower_c() {}
 
-/* The petal record's destructor, which __cxa_vec_cleanup runs on each of
- * mPetals. Empty, like its constructor. */
 dScMgFlower_c::Petal::~Petal() {}
 
-/* Per-frame petal update: released petals drift and fall, speeding up to
- * 0x4000, and go inactive once below the screen. mPetalsSettled stays 1 only if
- * no petal is still on the flower, held, or falling. */
 void dScMgFlower_c::UpdatePetals() {
     int i;
 
@@ -141,14 +107,6 @@ void dScMgFlower_c::UpdatePetals() {
     }
 }
 
-/* Round setup, called by InitResources and by StartRound when a round
- * restarts. Clears the cursor, wipes all 0x16 petal records and rolls the
- * petal count (1-2 when the hold counter reads exactly 0x14, else a 1-in-10
- * chance of 20-21, otherwise 8-15). The petals are laid out on a circle
- * (angle = base + i * full turn / count, a (0, 3.0) offset rotated by that
- * angle and moved to (8.0, 6.0)), shuffled by swapping angle and position
- * with random partners, and the round state is reset. The rotation takes
- * the angle signed; the swap moves it as the stored u16. */
 void dScMgFlower_c::DealPetals() {
     int shuffleIndex;
     int petalIndex;
@@ -173,13 +131,13 @@ void dScMgFlower_c::DealPetals() {
         mPetals[clearIndex].fallSpeed = 0;
     }
     if (mHoldTimer == FLOWER_LAST_HOLD) {
-        mPetalsLeft = MG_RAND(2) + 1; /* 1 or 2 petals */
+        mPetalsLeft = MG_RAND(2) + 1;
     } else if (MG_RAND(FLOWER_RARE_ROUND_ODDS) == 0) {
-        mPetalsLeft = MG_RAND(2) + 20; /* 1 round in 10: 20 or 21 petals */
+        mPetalsLeft = MG_RAND(2) + 20;
     } else {
-        mPetalsLeft = MG_RAND(8) + 8; /* otherwise 8 to 15 */
+        mPetalsLeft = MG_RAND(8) + 8;
     }
-    baseAngle = MG_RAND(DEG(360)) /* a random start angle over the full turn */;
+    baseAngle = MG_RAND(DEG(360)) ;
     for (petalIndex = 0; petalIndex < mPetalsLeft; petalIndex++) {
         mPetals[petalIndex].angle = baseAngle + petalIndex * 0x10000 / mPetalsLeft;
         mPetals[petalIndex].pos.x = 0;
@@ -194,10 +152,7 @@ void dScMgFlower_c::DealPetals() {
         swapIndex = MG_RAND(mPetalsLeft);
         if (swapIndex != shuffleIndex) {
             u16 savedAngle;
-            /* Vector2's empty destructor gives this local the 8-byte stack
-               home that makes DealPetals's frame 0x1c (0x14 without it; a
-               plain POD pair, an int[2] and two scalar temps all lose the
-               slot -- measured, 2004/b56). */
+
             Vector2 savedPosition;
             savedAngle = mPetals[shuffleIndex].angle;
             mPetals[shuffleIndex].angle = mPetals[swapIndex].angle;
@@ -222,9 +177,7 @@ void dScMgFlower_c::DealPetals() {
     G2S_SetBlendAlpha(FLOWER_BLEND_PLANE1, FLOWER_BLEND_PLANE2, FLOWER_BLEND_EV1, FLOWER_BLEND_EV2);
 }
 
-/* Slot 18: bump mHoldTimer (reset once it passes 0x14), reset the face
- * object mFace and restart the round. */
-void dScMgFlower_c::StartRound(int /* arg */) {
+void dScMgFlower_c::StartRound(int ) {
     if (mHoldTimer <= FLOWER_LAST_HOLD) {
         mHoldTimer++;
     } else {
@@ -234,15 +187,12 @@ void dScMgFlower_c::StartRound(int /* arg */) {
     DealPetals();
 }
 
-/* Slot 9. Scrolls the two sub-screen background layers off the sine table
- * (mBgScrollPhase steps 0xc0 a frame), draws the face, then one sprite per
- * live petal; the held petal gets a different palette. */
 s32 dScMgFlower_c::Render() {
     int i;
 
     mBgScrollPhase += DEG(1.0546875);
     {
-        int off = (FX_SinIdx(mBgScrollPhase >> 4) + FX32_CONST(0.03125)) / FX32_CONST(0.0625); /* sine scaled down to a +/-16 px scroll, rounded */
+        int off = (FX_SinIdx(mBgScrollPhase >> 4) + FX32_CONST(0.03125)) / FX32_CONST(0.0625);
         SetSubBg2Offset(off, off + FLOWER_BG2_Y_SHIFT);
     }
     {
@@ -269,9 +219,6 @@ s32 dScMgFlower_c::Render() {
     return 1;
 }
 
-/* Slot 6, the whole minigame: pick up a petal within the stylus radius, drag it,
- * drop it, flip "loves me" and "loves me not", and run the end-of-round
- * results. */
 s32 dScMgFlower_c::Behavior() {
     int releaseIndex;
     int playerSlot;
@@ -323,7 +270,6 @@ s32 dScMgFlower_c::Behavior() {
                 touchPressed = 1;
             else
                 touchPressed = 0;
-            /* Prefer attached petals; then allow re-grabbing a falling petal. */
             if (touchPressed != 0) {
                 int attachedIndex;
                 for (attachedIndex = 0; attachedIndex < PETAL_NUM; attachedIndex++) {
@@ -481,9 +427,6 @@ s32 dScMgFlower_c::Behavior() {
     return 1;
 }
 
-/* Slot 0. Sets up BG2 and BG3 on both screens, decompresses their tiles and
- * maps, loads the palettes and the OBJ tiles, then starts the first round.
- * 0x06400000 and 0x06600000 are the two OBJ VRAM banks. */
 s32 dScMgFlower_c::InitResources() {
     void *fileData;
 
@@ -494,19 +437,19 @@ s32 dScMgFlower_c::InitResources() {
     G2_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0xa000,
                          GX_BG_CHARBASE_0x14000);
     G2_BG2Mosaic(0);
-    G2_SetBG2Offset(0, 0); /* BG2OFS */
+    G2_SetBG2Offset(0, 0);
     G2_SetBG2Priority(FLOWER_BG_PRIORITY);
 
     G2S_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0xa000,
                           GX_BG_CHARBASE_0x14000);
     G2S_BG2Mosaic(0);
-    G2S_SetBG2Offset(0, 0); /* DB_BG2OFS */
+    G2S_SetBG2Offset(0, 0);
     G2S_SetBG2Priority(FLOWER_BG_PRIORITY);
 
     G2S_SetBG3ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0xa000,
                           GX_BG_CHARBASE_0x14000);
     G2S_BG3Mosaic(0);
-    G2S_SetBG3Offset(0, 0); /* DB_BG3OFS */
+    G2S_SetBG3Offset(0, 0);
     G2S_SetBG3Priority(FLOWER_BG_PRIORITY);
 
     fileData = Ov004_LoadFileByPath(&sFlowerBgUpNcgPath);
@@ -553,9 +496,9 @@ s32 dScMgFlower_c::InitResources() {
     GXS_LoadOBJPltt(fileData, 0, FLOWER_OBJ_PLTT_BYTES);
     Ov004_Deallocate(fileData);
 
-    sMgPlayAgainX = 0x40; /* retry button, px */
+    sMgPlayAgainX = 0x40;
     sMgPlayAgainY = FLOWER_BUTTON_ROW_Y;
-    sMgQuitX = 0xc0; /* quit button, px */
+    sMgQuitX = 0xc0;
     sMgQuitY = FLOWER_BUTTON_ROW_Y;
 
     mWinStreak = 0;
@@ -571,20 +514,10 @@ s32 dScMgFlower_c::InitResources() {
     return 1;
 }
 
-/* The factory unit: the factory and the empty constructor of the petal
- * records, which follows it in the ROM. */
-/* The body is empty: the compiler builds the petal table (through
- * __cxa_vec_ctor with Petal's own constructor and destructor), then mFace;
- * ~dScMgFlower_c() above tears them down in the reverse order. Everything
- * before them (dScMgBase_c's C2, dScMgSingle3DBase_c's vptr and mParticle,
- * then this class's own vptr) is the compiler's inlining of the base
- * constructors. */
 inline dScMgFlower_c::dScMgFlower_c() {}
 
 void *dScMgFlower_c_classInit() {
     return new dScMgFlower_c;
 }
 
-/* The petal record's constructor, which __cxa_vec_ctor runs on each of
- * mPetals. Empty, like its destructor. */
 dScMgFlower_c::Petal::Petal() {}
