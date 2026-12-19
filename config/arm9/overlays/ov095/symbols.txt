@@ -50,34 +50,34 @@ __sinit_up_down_lift.cpp kind:function(arm,size=0x188) addr:0x0213722c
 .p__sinit_up_down_lift.cpp kind:data(word) addr:0x021373b8
 _ZTI13daObjSeesaw_c kind:data(any) addr:0x021373c0
 _ZTS13daObjSeesaw_c kind:data(any) addr:0x021373cc
-g_profile_SEESAW kind:data(any) addr:0x021373dc ambiguous
-g_profile_KM1_SEESAW kind:data(any) addr:0x021373f8 ambiguous
-g_profile_KM1_SEESAW_behaviorPriorityToFarDistance kind:data(any) addr:0x021373fc ambiguous
-g_profile_KM2_YOKOSEESAW kind:data(any) addr:0x02137414 ambiguous
-g_profile_KM3_SEESAW kind:data(any) addr:0x02137430 ambiguous
-g_profile_KM3_YOKOSEESAW kind:data(any) addr:0x0213744c ambiguous
-g_profile_KM3_YOKOSEESAW_actorFlagsToFarDistance kind:data(any) addr:0x02137454 ambiguous
-g_profile_RC_SEESAW kind:data(any) addr:0x02137468 ambiguous
-g_profile_BOMB_SEESAW kind:data(any) addr:0x02137484 ambiguous
-sSeesawAssets kind:data(any) addr:0x021374a0
-sSeesawAssetsVariant0Collision kind:data(any) addr:0x021374a4
-sSeesawAssetsVariant0ClpsToVariant6ClpsAndVtblHeader kind:data(any) addr:0x021374a8
+g_profile_seesaw kind:data(any) addr:0x021373dc ambiguous
+g_profile_km1_seesaw kind:data(any) addr:0x021373f8 ambiguous
+g_profile_km1_seesaw_behavior_priority_to_far_distance kind:data(any) addr:0x021373fc ambiguous
+g_profile_km2_yokoseesaw kind:data(any) addr:0x02137414 ambiguous
+g_profile_km3_seesaw kind:data(any) addr:0x02137430 ambiguous
+g_profile_km3_yokoseesaw kind:data(any) addr:0x0213744c ambiguous
+g_profile_km3_yokoseesaw_actor_flags_to_far_distance kind:data(any) addr:0x02137454 ambiguous
+g_profile_rc_seesaw kind:data(any) addr:0x02137468 ambiguous
+g_profile_bomb_seesaw kind:data(any) addr:0x02137484 ambiguous
+s_seesaw_assets kind:data(any) addr:0x021374a0
+s_seesaw_assets_variant0_collision kind:data(any) addr:0x021374a4
+s_seesaw_assets_variant0_clps_to_variant6_clps_and_vtbl_header kind:data(any) addr:0x021374a8
 _ZTV13daObjSeesaw_c kind:data(any) addr:0x021374fc
-sStateMoveUpPmf kind:data(any) addr:0x0213757c
-sStateMoveDownPmf kind:data(any) addr:0x02137584
-sStateStopPmf kind:data(any) addr:0x0213758c
-sUdliftStateWaitPmf kind:data(any) addr:0x02137594
-sStateStopAtBottomPmf kind:data(any) addr:0x0213759c
-sUdliftClpsBlocks kind:data(any) addr:0x021375a4
+s_state_move_up_pmf kind:data(any) addr:0x0213757c
+s_state_move_down_pmf kind:data(any) addr:0x02137584
+s_state_stop_pmf kind:data(any) addr:0x0213758c
+s_udlift_state_wait_pmf kind:data(any) addr:0x02137594
+s_state_stop_at_bottom_pmf kind:data(any) addr:0x0213759c
+s_udlift_clps_blocks kind:data(any) addr:0x021375a4
 _ZTI10daUdlift_c kind:data(any) addr:0x021375b0
 _ZTS10daUdlift_c kind:data(any) addr:0x021375bc
-g_profile_UDLIFT_TERESA kind:data(any) addr:0x021375cc ambiguous
-g_profile_UDLIFT kind:data(any) addr:0x021375e8 ambiguous
-g_profile_RC_RIFT02 kind:data(any) addr:0x02137604 ambiguous
+g_profile_udlift_teresa kind:data(any) addr:0x021375cc ambiguous
+g_profile_udlift kind:data(any) addr:0x021375e8 ambiguous
+g_profile_rc_rift02 kind:data(any) addr:0x02137604 ambiguous
 _ZTV10daUdlift_c kind:data(any) addr:0x02137628
 _ZTI19daObjFlamethrower_c kind:data(any) addr:0x021376a8
 _ZTS19daObjFlamethrower_c kind:data(any) addr:0x021376b4
-g_profile_OBJ_FLAMETHROWER kind:data(any) addr:0x021376cc ambiguous
+g_profile_obj_flamethrower kind:data(any) addr:0x021376cc ambiguous
 _ZTV19daObjFlamethrower_c kind:data(any) addr:0x021376f0
 g_b_si_so_model_file kind:bss addr:0x02137780
 g_km3_shiso_model_file kind:bss addr:0x02137788

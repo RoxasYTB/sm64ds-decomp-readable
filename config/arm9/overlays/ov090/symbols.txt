@@ -83,29 +83,29 @@ __sinit_shark.cpp kind:function(arm,size=0xa4) addr:0x02134020
 _ZTS9daMenbo_c kind:data(any) addr:0x02134120
 s_menbo_cylinder_offset kind:data(any) addr:0x0213412c
 _ZTI9daMenbo_c kind:data(any) addr:0x02134138
-g_profile_MENBO kind:data(any) addr:0x02134144 ambiguous
+g_profile_menbo kind:data(any) addr:0x02134144 ambiguous
 _ZTV9daMenbo_c kind:data(any) addr:0x02134168
 @771 kind:data(any) addr:0x021341e4
 @769 kind:data(any) addr:0x021341ec
 _ZTS9daManta_c kind:data(any) addr:0x021341f4
 s_manta_hurt_offset kind:data(any) addr:0x02134200
 _ZTI9daManta_c kind:data(any) addr:0x0213420c
-g_profile_MANTA kind:data(any) addr:0x02134218 ambiguous
+g_profile_manta kind:data(any) addr:0x02134218 ambiguous
 _ZTV9daManta_c kind:data(any) addr:0x0213423c
-sPukupukuStateSwimPmf kind:data(any) addr:0x021342b8
-sPukupukuInitStateSwimPmf kind:data(any) addr:0x021342c0
-sStatePausePmf kind:data(any) addr:0x021342c8
-sInitStatePausePmf kind:data(any) addr:0x021342d0
+s_pukupuku_state_swim_pmf kind:data(any) addr:0x021342b8
+s_pukupuku_init_state_swim_pmf kind:data(any) addr:0x021342c0
+s_state_pause_pmf kind:data(any) addr:0x021342c8
+s_init_state_pause_pmf kind:data(any) addr:0x021342d0
 s_pukupuku_collider_offset kind:data(any) addr:0x021342d8
 _ZTI12daPukupuku_c kind:data(any) addr:0x021342e4
 _ZTS12daPukupuku_c kind:data(any) addr:0x021342f0
-g_profile_PUKUPUKU kind:data(any) addr:0x02134300 ambiguous
+g_profile_pukupuku kind:data(any) addr:0x02134300 ambiguous
 _ZTV12daPukupuku_c kind:data(any) addr:0x02134324
 s_init_state_swim_pmf kind:data(any) addr:0x021343a0
 s_state_swim_pmf kind:data(any) addr:0x021343a8
 _ZTS9daShark_c kind:data(any) addr:0x021343b0
 _ZTI9daShark_c kind:data(any) addr:0x021343bc
-g_profile_SHARK kind:data(any) addr:0x021343c8 ambiguous
+g_profile_shark kind:data(any) addr:0x021343c8 ambiguous
 _ZTV9daShark_c kind:data(any) addr:0x021343ec
 g_menbo_move2_animation_file kind:bss addr:0x02134480
 g_menbo_move1_animation_file kind:bss addr:0x02134488

@@ -84,28 +84,28 @@ s_castle1_f_entrances kind:data(any) addr:0x02112948
 @755 kind:data(any) addr:0x02112a90
 @753 kind:data(any) addr:0x02112a98
 _ZTI14daObjC1_Trap_c kind:data(any) addr:0x02112aa0
-TypeInfo_daObjC1_Trap_c_Words1To1 kind:data(any) addr:0x02112aa4 ambiguous
-TypeInfo_daObjC1_Trap_c_Words2To2 kind:data(any) addr:0x02112aa8 ambiguous
+type_info_da_obj_c1_trap_c_words1_to1 kind:data(any) addr:0x02112aa4 ambiguous
+type_info_da_obj_c1_trap_c_words2_to2 kind:data(any) addr:0x02112aa8 ambiguous
 _ZTS14daObjC1_Trap_c kind:data(any) addr:0x02112aac
 g_profile_c1_trap kind:data(any) addr:0x02112ac0 ambiguous
-ProfileTail_C1_TRAP_Words7To8 kind:data(any) addr:0x02112adc ambiguous
+profile_tail_c1_trap_words7_to8 kind:data(any) addr:0x02112adc ambiguous
 _ZTV14daObjC1_Trap_c kind:data(any) addr:0x02112ae4
 _ZTI15daObjC1Hikari_c kind:data(any) addr:0x02112b64
 _ZTS15daObjC1Hikari_c kind:data(any) addr:0x02112b70
 g_profile_c1_hikari kind:data(any) addr:0x02112b84 ambiguous
 _ZTV15daObjC1Hikari_c kind:data(any) addr:0x02112ba8
-VTable_daObjC1Hikari_c_Words13To16 kind:data(any) addr:0x02112bdc ambiguous
-VTable_daObjC1Hikari_c_Words17To23 kind:data(any) addr:0x02112bec ambiguous
-VTable_daObjC1Hikari_c_Words24To27 kind:data(any) addr:0x02112c08 ambiguous
-VTable_daObjC1Hikari_c_Words28To30 kind:data(any) addr:0x02112c18 ambiguous
+v_table_da_obj_c1_hikari_c_words13_to16 kind:data(any) addr:0x02112bdc ambiguous
+v_table_da_obj_c1_hikari_c_words17_to23 kind:data(any) addr:0x02112bec ambiguous
+v_table_da_obj_c1_hikari_c_words24_to27 kind:data(any) addr:0x02112c08 ambiguous
+v_table_da_obj_c1_hikari_c_words28_to30 kind:data(any) addr:0x02112c18 ambiguous
 _ZTI14daObjC1Peach_c kind:data(any) addr:0x02112c24
 _ZTS14daObjC1Peach_c kind:data(any) addr:0x02112c30
 g_profile_c1_peach kind:data(any) addr:0x02112c44 ambiguous
 _ZTV14daObjC1Peach_c kind:data(any) addr:0x02112c68
-VTable_daObjC1Peach_c_Words8To15 kind:data(any) addr:0x02112c88 ambiguous
-VTable_daObjC1Peach_c_Words16To23 kind:data(any) addr:0x02112ca8 ambiguous
-VTable_daObjC1Peach_c_Words24To25 kind:data(any) addr:0x02112cc8 ambiguous
-VTable_daObjC1Peach_c_Words26To30 kind:data(any) addr:0x02112cd0 ambiguous
+v_table_da_obj_c1_peach_c_words8_to15 kind:data(any) addr:0x02112c88 ambiguous
+v_table_da_obj_c1_peach_c_words16_to23 kind:data(any) addr:0x02112ca8 ambiguous
+v_table_da_obj_c1_peach_c_words24_to25 kind:data(any) addr:0x02112cc8 ambiguous
+v_table_da_obj_c1_peach_c_words26_to30 kind:data(any) addr:0x02112cd0 ambiguous
 s_c1_peach_zero_data kind:data(any) addr:0x02112ce4
 g_c1_trap_collision_file kind:bss addr:0x02112d00
 g_c1_trap_model_file kind:bss addr:0x02112d08

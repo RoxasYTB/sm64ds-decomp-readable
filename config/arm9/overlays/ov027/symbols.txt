@@ -91,53 +91,53 @@ s_snow_land_area0_simple_objects kind:data(any) addr:0x02113344
 s_snow_land_area0_objects kind:data(any) addr:0x02113434
 _ZTI17daObjSlIceBlock_c kind:data(any) addr:0x021137c4
 _ZTS17daObjSlIceBlock_c kind:data(any) addr:0x021137d0
-g_profile_SL_ICEBLOCK kind:data(any) addr:0x021137e4 ambiguous
-g_profile_SL_ICEBLOCK_clipDistanceToFarDistance kind:data(any) addr:0x021137f8 ambiguous
-g_profile_SL_ICEBLOCK_SHOT kind:data(any) addr:0x02113800 ambiguous
-g_profile_SL_ICEBLOCK_SHOT_behaviorPriorityToFarDistanceAndVtblHeader kind:data(any) addr:0x02113804 ambiguous
-g_profile_SL_ICEBLOCK_SHOT_vtblHeader kind:data(any) addr:0x02113820 ambiguous
+g_profile_sl_iceblock kind:data(any) addr:0x021137e4 ambiguous
+g_profile_sl_iceblock_clip_distance_to_far_distance kind:data(any) addr:0x021137f8 ambiguous
+g_profile_sl_iceblock_shot kind:data(any) addr:0x02113800 ambiguous
+g_profile_sl_iceblock_shot_behavior_priority_to_far_distance_and_vtbl_header kind:data(any) addr:0x02113804 ambiguous
+g_profile_sl_iceblock_shot_vtbl_header kind:data(any) addr:0x02113820 ambiguous
 _ZTV17daObjSlIceBlock_c kind:data(any) addr:0x02113824
-daObjSlIceBlock_c_vtblSlot2 kind:data(any) addr:0x0211382c ambiguous
+da_obj_sl_ice_block_c_vtbl_slot2 kind:data(any) addr:0x0211382c ambiguous
 _ZTS7daOts_c kind:data(any) addr:0x021138a4
-daOts_c_typeNameTail0x4 kind:data(any) addr:0x021138a8 ambiguous
+da_ots_c_type_name_tail0_x4 kind:data(any) addr:0x021138a8 ambiguous
 _ZTI12daIDonketu_c kind:data(any) addr:0x021138b0
 _ZTI7daOts_c kind:data(any) addr:0x021138bc
-daOts_c_typeinfoBase kind:data(any) addr:0x021138c4 ambiguous
+da_ots_c_typeinfo_base kind:data(any) addr:0x021138c4 ambiguous
 _ZTS12daIDonketu_c kind:data(any) addr:0x021138c8
-g_profile_ICE_DONKETU kind:data(any) addr:0x021138d8 ambiguous
-g_profile_ICE_DONKETU_farDistance kind:data(any) addr:0x021138f0 ambiguous
+g_profile_ice_donketu kind:data(any) addr:0x021138d8 ambiguous
+g_profile_ice_donketu_far_distance kind:data(any) addr:0x021138f0 ambiguous
 s_i_donketu_file_table kind:data(any) addr:0x021138f4
-daIDonketu_c_vtblHeader kind:data(any) addr:0x02113928 ambiguous
+da_i_donketu_c_vtbl_header kind:data(any) addr:0x02113928 ambiguous
 _ZTV12daIDonketu_c kind:data(any) addr:0x02113930
-daIDonketu_c_vtblSlot1 kind:data(any) addr:0x02113934 ambiguous
-daIDonketu_c_vtblSlot20 kind:data(any) addr:0x02113980 ambiguous
-daIDonketu_c_vtblSlot26 kind:data(any) addr:0x02113998 ambiguous
-daIDonketu_c_vtblSlot32 kind:data(any) addr:0x021139b0 ambiguous
-sStateWalkPmf kind:data(any) addr:0x021139c4
-sStateTurnPmf kind:data(any) addr:0x021139cc
-sInitStateTurnPmf kind:data(any) addr:0x021139d4
-sInitStateWalkPmf kind:data(any) addr:0x021139dc
+da_i_donketu_c_vtbl_slot1 kind:data(any) addr:0x02113934 ambiguous
+da_i_donketu_c_vtbl_slot20 kind:data(any) addr:0x02113980 ambiguous
+da_i_donketu_c_vtbl_slot26 kind:data(any) addr:0x02113998 ambiguous
+da_i_donketu_c_vtbl_slot32 kind:data(any) addr:0x021139b0 ambiguous
+s_state_walk_pmf kind:data(any) addr:0x021139c4
+s_state_turn_pmf kind:data(any) addr:0x021139cc
+s_init_state_turn_pmf kind:data(any) addr:0x021139d4
+s_init_state_walk_pmf kind:data(any) addr:0x021139dc
 _ZTI10daPgDfdr_c kind:data(any) addr:0x021139e4
 _ZTS10daPgDfdr_c kind:data(any) addr:0x021139f0
-daPgDfdr_c_typeNameTail0x4 kind:data(any) addr:0x021139f4 ambiguous
-g_profile_PENGUIN_DEFENDER kind:data(any) addr:0x02113a00 ambiguous
-sPgDfdrPatrolSteps kind:data(any) addr:0x02113a1c
-sPgDfdrPatrolStepsStep0Speed kind:data(any) addr:0x02113a20
-sPgDfdrPatrolStepsStep0StartHeading kind:data(any) addr:0x02113a24
-sPgDfdrPatrolStepsStep0EndHeadingToStep4Distance kind:data(any) addr:0x02113a26
-sPgDfdrPatrolStepsStep4SpeedToStep7Distance kind:data(any) addr:0x02113a50 ambiguous
-sPgDfdrPatrolStepsStep7SpeedToStep9Speed kind:data(any) addr:0x02113a74 ambiguous
+da_pg_dfdr_c_type_name_tail0_x4 kind:data(any) addr:0x021139f4 ambiguous
+g_profile_penguin_defender kind:data(any) addr:0x02113a00 ambiguous
+s_pg_dfdr_patrol_steps kind:data(any) addr:0x02113a1c
+s_pg_dfdr_patrol_steps_step0_speed kind:data(any) addr:0x02113a20
+s_pg_dfdr_patrol_steps_step0_start_heading kind:data(any) addr:0x02113a24
+s_pg_dfdr_patrol_steps_step0_end_heading_to_step4_distance kind:data(any) addr:0x02113a26
+s_pg_dfdr_patrol_steps_step4_speed_to_step7_distance kind:data(any) addr:0x02113a50 ambiguous
+s_pg_dfdr_patrol_steps_step7_speed_to_step9_speed kind:data(any) addr:0x02113a74 ambiguous
 _ZTV10daPgDfdr_c kind:data(any) addr:0x02113a90
-daPgDfdr_c_vtblSlot4 kind:data(any) addr:0x02113aa0 ambiguous
-daPgDfdr_c_vtblSlot11 kind:data(any) addr:0x02113abc ambiguous
+da_pg_dfdr_c_vtbl_slot4 kind:data(any) addr:0x02113aa0 ambiguous
+da_pg_dfdr_c_vtbl_slot11 kind:data(any) addr:0x02113abc ambiguous
 _ZTI10daSnmBth_c kind:data(any) addr:0x02113b10
 _ZTS10daSnmBth_c kind:data(any) addr:0x02113b1c
 g_profile_snowman_breath kind:data(any) addr:0x02113b2c ambiguous
 _ZTV10daSnmBth_c kind:data(any) addr:0x02113b50
-daSnmBth_c_vtblSlot11 kind:data(any) addr:0x02113b7c ambiguous
-daSnmBth_c_vtblSlot12 kind:data(any) addr:0x02113b80 ambiguous
-daSnmBth_c_vtblSlot16 kind:data(any) addr:0x02113b90 ambiguous
-daSnmBth_c_vtblZeroPadding0x7c kind:data(any) addr:0x02113bcc
+da_snm_bth_c_vtbl_slot11 kind:data(any) addr:0x02113b7c ambiguous
+da_snm_bth_c_vtbl_slot12 kind:data(any) addr:0x02113b80 ambiguous
+da_snm_bth_c_vtbl_slot16 kind:data(any) addr:0x02113b90 ambiguous
+da_snm_bth_c_vtbl_zero_padding0_x7_c kind:data(any) addr:0x02113bcc
 g_sl_ice_brock_collision_file kind:bss addr:0x02113be0
 g_sl_ice_brock_model_file kind:bss addr:0x02113be8
 @672 kind:bss addr:0x02113bf0
@@ -167,4 +167,4 @@ g_pg_dfdr_penguin_wait1_texture_sequence_file kind:bss addr:0x02113c94
 s_pg_dfdr_states kind:bss addr:0x02113ce4
 @930 kind:bss addr:0x02113d04
 s_snowman_breath_origin kind:bss addr:0x02113d10
-sSnowmanBreathOriginBssTail kind:bss addr:0x02113d1c
+s_snowman_breath_origin_bss_tail kind:bss addr:0x02113d1c

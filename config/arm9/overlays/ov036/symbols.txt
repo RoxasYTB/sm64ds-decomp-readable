@@ -97,38 +97,38 @@ s_rainbow_cruise_area0_simple_objects kind:data(any) addr:0x0211306c
 s_rainbow_cruise_area0_objects kind:data(any) addr:0x02113384
 _ZTI16daObjRcBuranko_c kind:data(any) addr:0x02113a54
 _ZTS16daObjRcBuranko_c kind:data(any) addr:0x02113a60
-g_profile_RC_BURANKO kind:data(any) addr:0x02113a74 ambiguous
+g_profile_rc_buranko kind:data(any) addr:0x02113a74 ambiguous
 _ZTV16daObjRcBuranko_c kind:data(any) addr:0x02113a98
-daObjRcBuranko_c_vtblSlot2 kind:data(any) addr:0x02113aa0 ambiguous
-daObjRcBuranko_c_vtblSlot9 kind:data(any) addr:0x02113abc ambiguous
-daObjRcBuranko_c_vtblSlot30 kind:data(any) addr:0x02113b10 ambiguous
+da_obj_rc_buranko_c_vtbl_slot2 kind:data(any) addr:0x02113aa0 ambiguous
+da_obj_rc_buranko_c_vtbl_slot9 kind:data(any) addr:0x02113abc ambiguous
+da_obj_rc_buranko_c_vtbl_slot30 kind:data(any) addr:0x02113b10 ambiguous
 s_rc_kaitendai_spin_step kind:data(any) addr:0x02113b18
 s_rc_kaitendai_reverse_spin_step kind:data(any) addr:0x02113b1c
 _ZTI19daObjRc_Kaitendai_c kind:data(any) addr:0x02113b20
 s_rc_kaitendai_resources kind:data(any) addr:0x02113b2c
 _ZTS19daObjRc_Kaitendai_c kind:data(any) addr:0x02113b38
-g_profile_RC_KAITEN kind:data(any) addr:0x02113b50 ambiguous
+g_profile_rc_kaiten kind:data(any) addr:0x02113b50 ambiguous
 _ZTV19daObjRc_Kaitendai_c kind:data(any) addr:0x02113b74
-daObjRc_Kaitendai_c_vtblSlot2 kind:data(any) addr:0x02113b7c ambiguous
-daObjRc_Kaitendai_c_vtblSlot3 kind:data(any) addr:0x02113b80 ambiguous
-daObjRc_Kaitendai_c_vtblSlot7 kind:data(any) addr:0x02113b90 ambiguous
+da_obj_rc_kaitendai_c_vtbl_slot2 kind:data(any) addr:0x02113b7c ambiguous
+da_obj_rc_kaitendai_c_vtbl_slot3 kind:data(any) addr:0x02113b80 ambiguous
+da_obj_rc_kaitendai_c_vtbl_slot7 kind:data(any) addr:0x02113b90 ambiguous
 _ZTI14daObjRc_Hane_c kind:data(any) addr:0x02113bf4
 _ZTS14daObjRc_Hane_c kind:data(any) addr:0x02113c00
-daObjRc_Hane_c_typeNameTail0x8 kind:data(any) addr:0x02113c08 ambiguous
+da_obj_rc_hane_c_type_name_tail0_x8 kind:data(any) addr:0x02113c08 ambiguous
 g_profile_rc_hane kind:data(any) addr:0x02113c14 ambiguous
 _ZTV14daObjRc_Hane_c kind:data(any) addr:0x02113c38
-daObjRc_Hane_c_vtblSlot4 kind:data(any) addr:0x02113c48 ambiguous
+da_obj_rc_hane_c_vtbl_slot4 kind:data(any) addr:0x02113c48 ambiguous
 _ZTI16daObjRc_Tikuwa_c kind:data(any) addr:0x02113cb4
 _ZTS16daObjRc_Tikuwa_c kind:data(any) addr:0x02113cc0
-daObjRc_Tikuwa_c_typeNameTail0xc kind:data(any) addr:0x02113ccc ambiguous
+da_obj_rc_tikuwa_c_type_name_tail0_xc kind:data(any) addr:0x02113ccc ambiguous
 g_profile_rc_tikuwa kind:data(any) addr:0x02113cd4 ambiguous
 _ZTV16daObjRc_Tikuwa_c kind:data(any) addr:0x02113cf8
-daObjRc_Tikuwa_c_vtblSlot14 kind:data(any) addr:0x02113d30 ambiguous
+da_obj_rc_tikuwa_c_vtbl_slot14 kind:data(any) addr:0x02113d30 ambiguous
 s_rc_guruguru_assets kind:data(any) addr:0x02113d78
 _ZTI18daObjRc_Guruguru_c kind:data(any) addr:0x02113d84
 _ZTS18daObjRc_Guruguru_c kind:data(any) addr:0x02113d90
 g_profile_rc_guruguru kind:data(any) addr:0x02113da8 ambiguous
-g_profile_RC_GURUGURU_vtblHeader kind:data(any) addr:0x02113dc4 ambiguous
+g_profile_rc_guruguru_vtbl_header kind:data(any) addr:0x02113dc4 ambiguous
 _ZTV18daObjRc_Guruguru_c kind:data(any) addr:0x02113dcc
 _ZTI16daObjRc_Dorifu_c kind:data(any) addr:0x02113e4c
 _ZTS16daObjRc_Dorifu_c kind:data(any) addr:0x02113e58
@@ -140,8 +140,8 @@ s_rc_carpet_resources kind:data(any) addr:0x02113f58
 _ZTS15daObjRcCarpet_c kind:data(any) addr:0x02113f64
 g_profile_rc_carpet kind:data(any) addr:0x02113f78 ambiguous
 _ZTV15daObjRcCarpet_c kind:data(any) addr:0x02113f9c
-daObjRcCarpet_c_vtblSlot22 kind:data(any) addr:0x02113ff4 ambiguous
-daObjRcCarpet_c_vtblSlot29 kind:data(any) addr:0x02114010 ambiguous
+da_obj_rc_carpet_c_vtbl_slot22 kind:data(any) addr:0x02113ff4 ambiguous
+da_obj_rc_carpet_c_vtbl_slot29 kind:data(any) addr:0x02114010 ambiguous
 g_rc_buranko_collision_file kind:bss addr:0x02114020
 g_rc_buranko_model_file kind:bss addr:0x02114028
 @387 kind:bss addr:0x02114030

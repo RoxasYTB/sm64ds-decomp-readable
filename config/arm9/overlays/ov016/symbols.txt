@@ -116,13 +116,13 @@ _ZTV9daMoray_c kind:data(any) addr:0x02114958
 s_ki_fune_clps_blocks kind:data(any) addr:0x021149d4
 _ZTI14daObjKi_Fune_c kind:data(any) addr:0x021149dc
 _ZTS14daObjKi_Fune_c kind:data(any) addr:0x021149e8
-TypeNameTail_daObjKi_Fune_c kind:data(any) addr:0x021149f0 ambiguous
-g_profile_KI_FUNE kind:data(any) addr:0x021149fc ambiguous
-g_profile_KI_FUNE_UP kind:data(any) addr:0x02114a18 ambiguous
+type_name_tail_da_obj_ki_fune_c kind:data(any) addr:0x021149f0 ambiguous
+g_profile_ki_fune kind:data(any) addr:0x021149fc ambiguous
+g_profile_ki_fune_up kind:data(any) addr:0x02114a18 ambiguous
 _ZTV14daObjKi_Fune_c kind:data(any) addr:0x02114a3c
 _ZTI16daObjKi_Hasira_c kind:data(any) addr:0x02114abc
 _ZTS16daObjKi_Hasira_c kind:data(any) addr:0x02114ac8
-g_profile_KI_HASIRA kind:data(any) addr:0x02114adc ambiguous
+g_profile_ki_hasira kind:data(any) addr:0x02114adc ambiguous
 _ZTV16daObjKi_Hasira_c kind:data(any) addr:0x02114b00
 _ZTI13daObjKi_Ita_c kind:data(any) addr:0x02114b80
 s_ki_ita_resources kind:data(any) addr:0x02114b8c
@@ -131,7 +131,7 @@ g_profile_ki_ita kind:data(any) addr:0x02114ba8
 _ZTV13daObjKi_Ita_c kind:data(any) addr:0x02114bcc
 _ZTI13daSlide_Box_c kind:data(any) addr:0x02114c4c
 _ZTS13daSlide_Box_c kind:data(any) addr:0x02114c58
-g_profile_SLIDE_BOX kind:data(any) addr:0x02114c68
+g_profile_slide_box kind:data(any) addr:0x02114c68
 _ZTV13daSlide_Box_c kind:data(any) addr:0x02114c8c
 g_moray_search_animation_file kind:bss addr:0x02114d20
 g_moray_swim_start_animation_file kind:bss addr:0x02114d28

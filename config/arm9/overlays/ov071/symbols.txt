@@ -97,34 +97,34 @@ __sinit_coffin.cpp kind:function(arm,size=0xcc) addr:0x02122a64
 .p__sinit_mr_i.cpp kind:data(word) addr:0x02122b34
 .p__sinit_mr_i_projectile.cpp kind:data(word) addr:0x02122b38
 .p__sinit_coffin.cpp kind:data(word) addr:0x02122b3c
-sSpdWalkMainPmf kind:data(any) addr:0x02122b60
-sDropInitPmf kind:data(any) addr:0x02122b68
-sDropMainPmf kind:data(any) addr:0x02122b70
-sSpdWalkInitPmf kind:data(any) addr:0x02122b78
-sSpdWaitMainPmf kind:data(any) addr:0x02122b80
-sSpdWaitInitPmf kind:data(any) addr:0x02122b88
-sEatenMainPmf kind:data(any) addr:0x02122b90
-sKnockedAwayMainPmf kind:data(any) addr:0x02122b98
-sKnockedAwayInitPmf kind:data(any) addr:0x02122ba0
-sSpitMainPmf kind:data(any) addr:0x02122ba8
-sSpitInitPmf kind:data(any) addr:0x02122bb0
-sEatenInitPmf kind:data(any) addr:0x02122bb8
-sReturnMainPmf kind:data(any) addr:0x02122bc0
-sReturnInitPmf kind:data(any) addr:0x02122bc8
-sRecoilMainPmf kind:data(any) addr:0x02122bd0
-sRecoilInitPmf kind:data(any) addr:0x02122bd8
-sLeapMainPmf kind:data(any) addr:0x02122be0
-sLeapInitPmf kind:data(any) addr:0x02122be8
+s_spd_walk_main_pmf kind:data(any) addr:0x02122b60
+s_drop_init_pmf kind:data(any) addr:0x02122b68
+s_drop_main_pmf kind:data(any) addr:0x02122b70
+s_spd_walk_init_pmf kind:data(any) addr:0x02122b78
+s_spd_wait_main_pmf kind:data(any) addr:0x02122b80
+s_spd_wait_init_pmf kind:data(any) addr:0x02122b88
+s_eaten_main_pmf kind:data(any) addr:0x02122b90
+s_knocked_away_main_pmf kind:data(any) addr:0x02122b98
+s_knocked_away_init_pmf kind:data(any) addr:0x02122ba0
+s_spit_main_pmf kind:data(any) addr:0x02122ba8
+s_spit_init_pmf kind:data(any) addr:0x02122bb0
+s_eaten_init_pmf kind:data(any) addr:0x02122bb8
+s_return_main_pmf kind:data(any) addr:0x02122bc0
+s_return_init_pmf kind:data(any) addr:0x02122bc8
+s_recoil_main_pmf kind:data(any) addr:0x02122bd0
+s_recoil_init_pmf kind:data(any) addr:0x02122bd8
+s_leap_main_pmf kind:data(any) addr:0x02122be0
+s_leap_init_pmf kind:data(any) addr:0x02122be8
 _ZTS7daSpd_c kind:data(any) addr:0x02122bf0
 _ZTI7daSpd_c kind:data(any) addr:0x02122bfc
-g_profile_SPIDER kind:data(any) addr:0x02122c08 ambiguous
+g_profile_spider kind:data(any) addr:0x02122c08 ambiguous
 _ZTV7daSpd_c kind:data(any) addr:0x02122c2c
-pmf_daEykn_c_St_Attack_Init kind:data(any) addr:0x02122ca8
-pmf_daEykn_c_St_Die_Init kind:data(any) addr:0x02122cb0
-pmf_daEykn_c_St_Wait_Init kind:data(any) addr:0x02122cb8
-pmf_daEykn_c_St_Wait_Main kind:data(any) addr:0x02122cc0
-pmf_daEykn_c_St_Die_Main kind:data(any) addr:0x02122cc8
-pmf_daEykn_c_St_Attack_Main kind:data(any) addr:0x02122cd0
+pmf_da_eykn_c_st_attack_init kind:data(any) addr:0x02122ca8
+pmf_da_eykn_c_st_die_init kind:data(any) addr:0x02122cb0
+pmf_da_eykn_c_st_wait_init kind:data(any) addr:0x02122cb8
+pmf_da_eykn_c_st_wait_main kind:data(any) addr:0x02122cc0
+pmf_da_eykn_c_st_die_main kind:data(any) addr:0x02122cc8
+pmf_da_eykn_c_st_attack_main kind:data(any) addr:0x02122cd0
 _ZTS8daEykn_c kind:data(any) addr:0x02122cd8
 _ZTI8daEykn_c kind:data(any) addr:0x02122ce4
 g_profile_eyekun kind:data(any) addr:0x02122cf0 ambiguous
@@ -136,16 +136,16 @@ g_profile_eyekun_beam kind:data(any) addr:0x02122dc4 ambiguous
 _ZTV8daEyBm_c kind:data(any) addr:0x02122de8
 s_casket_wait_name kind:data(any) addr:0x02122e64
 s_casket_stand_up_name kind:data(any) addr:0x02122e6c
-sWaitInitPmf kind:data(any) addr:0x02122e74
-sWaitInitPmfAdjust kind:data(any) addr:0x02122e78 ambiguous
-sStandUpMainPmf kind:data(any) addr:0x02122e7c
-sStandUpInitPmf kind:data(any) addr:0x02122e84
-sWaitMainPmf kind:data(any) addr:0x02122e8c
+s_wait_init_pmf kind:data(any) addr:0x02122e74
+s_wait_init_pmf_adjust kind:data(any) addr:0x02122e78 ambiguous
+s_stand_up_main_pmf kind:data(any) addr:0x02122e7c
+s_stand_up_init_pmf kind:data(any) addr:0x02122e84
+s_wait_main_pmf kind:data(any) addr:0x02122e8c
 _ZTI13daObjCasket_c kind:data(any) addr:0x02122e94
 _ZTS13daObjCasket_c kind:data(any) addr:0x02122ea0
-g_profile_CASKET kind:data(any) addr:0x02122eb0 ambiguous
+g_profile_casket kind:data(any) addr:0x02122eb0 ambiguous
 s_casket_states kind:data(any) addr:0x02122ecc
-daObjCasket_c_vtblHeader kind:data(any) addr:0x02122ef4
+da_obj_casket_c_vtbl_header kind:data(any) addr:0x02122ef4
 _ZTV13daObjCasket_c kind:data(any) addr:0x02122efc
 g_spider_model_file kind:bss addr:0x02122f80
 g_spider_walk_animation_file kind:bss addr:0x02122f88
@@ -167,4 +167,4 @@ g_casket_model_file kind:bss addr:0x021230d0
 g_casket_collision_file kind:bss addr:0x021230d8
 @645 kind:bss addr:0x021230e0
 @646 kind:bss addr:0x021230ec
-sCasketBssTail kind:bss addr:0x021230f8
+s_casket_bss_tail kind:bss addr:0x021230f8

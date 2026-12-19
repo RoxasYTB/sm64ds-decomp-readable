@@ -28,13 +28,13 @@ s_high_slider_area0_objects kind:data(any) addr:0x02111668
 s_high_slider_area0_simple_objects kind:data(any) addr:0x02111758
 _ZTI18daObjHsBillboard_c kind:data(any) addr:0x021118e8
 _ZTS18daObjHsBillboard_c kind:data(any) addr:0x021118f4
-g_profile_HS_MOON kind:data(any) addr:0x0211190c ambiguous
-g_profile_HS_STAR kind:data(any) addr:0x02111928 ambiguous
-g_profile_HS_STAR_behaviorPriorityToFarDistance kind:data(any) addr:0x0211192c ambiguous
-g_profile_HS_Y_STAR kind:data(any) addr:0x02111944 ambiguous
-g_profile_HS_B_STAR kind:data(any) addr:0x02111960 ambiguous
+g_profile_hs_moon kind:data(any) addr:0x0211190c ambiguous
+g_profile_hs_star kind:data(any) addr:0x02111928 ambiguous
+g_profile_hs_star_behavior_priority_to_far_distance kind:data(any) addr:0x0211192c ambiguous
+g_profile_hs_y_star kind:data(any) addr:0x02111944 ambiguous
+g_profile_hs_b_star kind:data(any) addr:0x02111960 ambiguous
 _ZTV18daObjHsBillboard_c kind:data(any) addr:0x02111984
-daObjHsBillboard_c_vtblSlot4 kind:data(any) addr:0x02111994 ambiguous
+da_obj_hs_billboard_c_vtbl_slot4 kind:data(any) addr:0x02111994 ambiguous
 g_hs_star_model_file kind:bss addr:0x02111a00
 g_hs_moon_model_file kind:bss addr:0x02111a08
 g_hs_y_star_model_file kind:bss addr:0x02111a10
@@ -43,5 +43,5 @@ g_hs_b_star_model_file kind:bss addr:0x02111a18
 @277 kind:bss addr:0x02111a2c
 @275 kind:bss addr:0x02111a38
 @276 kind:bss addr:0x02111a44
-sHsBillboardBssTail kind:bss addr:0x02111a50
-sHsBillboardBssPadding kind:bss addr:0x02111a58 ambiguous
+s_hs_billboard_bss_tail kind:bss addr:0x02111a50
+s_hs_billboard_bss_padding kind:bss addr:0x02111a58 ambiguous

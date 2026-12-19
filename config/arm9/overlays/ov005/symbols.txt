@@ -30,13 +30,13 @@ s_mini_gm_record_pos kind:data(any) addr:0x020c2280
 s_mini_gm_badge_pos kind:data(any) addr:0x020c22c8
 s_mini_gm_icon_palettes kind:data(any) addr:0x020c2310
 s_mini_gm_icon_chars kind:data(any) addr:0x020c23a0
-g_profile_MINIGAME kind:data(any) addr:0x020c2440 ambiguous
+g_profile_minigame kind:data(any) addr:0x020c2440 ambiguous
 _ZTI11dScMiniGm_c kind:data(any) addr:0x020c2448
 _ZTS11dScMiniGm_c kind:data(any) addr:0x020c2454
 s_mini_gm_icon_screen_offsets kind:data(any) addr:0x020c2464
 _ZTV11dScMiniGm_c kind:data(any) addr:0x020c2490
 s_mini_gm_rows kind:data(any) addr:0x020c24d8
-sMiniGmSaveTable kind:data(any) addr:0x020c24dc
+s_mini_gm_save_table kind:data(any) addr:0x020c24dc
 s_mini_gm_group_tabs kind:data(any) addr:0x020c2c28
 s_mini_gm_group_tab6 kind:data(any) addr:0x020c2c48
 s_mini_gm_group_tab1 kind:data(any) addr:0x020c2c90

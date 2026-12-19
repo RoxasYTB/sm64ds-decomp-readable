@@ -114,24 +114,24 @@ s_wl_polelift_collider_offset kind:data(any) addr:0x02113a9c
 _ZTS17daObjWlPolelift_c kind:data(any) addr:0x02113aa8
 g_profile_wl_polelift kind:data(any) addr:0x02113abc ambiguous
 _ZTV17daObjWlPolelift_c kind:data(any) addr:0x02113ae0
-daObjWlPolelift_c_vtblSlot12 kind:data(any) addr:0x02113b10 ambiguous
-daObjWlPolelift_c_vtblSlot19 kind:data(any) addr:0x02113b2c ambiguous
-daObjWlPolelift_c_vtblSlot28 kind:data(any) addr:0x02113b50 ambiguous
+da_obj_wl_polelift_c_vtbl_slot12 kind:data(any) addr:0x02113b10 ambiguous
+da_obj_wl_polelift_c_vtbl_slot19 kind:data(any) addr:0x02113b2c ambiguous
+da_obj_wl_polelift_c_vtbl_slot28 kind:data(any) addr:0x02113b50 ambiguous
 _ZTI21daObjWlKoopaShutter_c kind:data(any) addr:0x02113b5c
 _ZTS21daObjWlKoopaShutter_c kind:data(any) addr:0x02113b68
-daObjWlKoopaShutter_c_typeNameTail0x14 kind:data(any) addr:0x02113b7c ambiguous
+da_obj_wl_koopa_shutter_c_type_name_tail0_x14 kind:data(any) addr:0x02113b7c ambiguous
 g_profile_wl_koopa_shutter kind:data(any) addr:0x02113b80 ambiguous
 _ZTV21daObjWlKoopaShutter_c kind:data(any) addr:0x02113ba4
-daObjWlKoopaShutter_c_vtblSlot25 kind:data(any) addr:0x02113c08 ambiguous
-daObjWlKoopaShutter_c_vtblSlot28 kind:data(any) addr:0x02113c14 ambiguous
-daObjWlKoopaShutter_c_vtblSlot31 kind:data(any) addr:0x02113c20 ambiguous
+da_obj_wl_koopa_shutter_c_vtbl_slot25 kind:data(any) addr:0x02113c08 ambiguous
+da_obj_wl_koopa_shutter_c_vtbl_slot28 kind:data(any) addr:0x02113c14 ambiguous
+da_obj_wl_koopa_shutter_c_vtbl_slot31 kind:data(any) addr:0x02113c20 ambiguous
 _ZTI18daObjWlSubmarine_c kind:data(any) addr:0x02113c24
-daObjWlSubmarine_c_typeinfoNameAndBase kind:data(any) addr:0x02113c28 ambiguous
+da_obj_wl_submarine_c_typeinfo_name_and_base kind:data(any) addr:0x02113c28 ambiguous
 _ZTS18daObjWlSubmarine_c kind:data(any) addr:0x02113c30
 g_profile_wl_submarine kind:data(any) addr:0x02113c48 ambiguous
 _ZTV18daObjWlSubmarine_c kind:data(any) addr:0x02113c6c
-daObjWlSubmarine_c_vtblSlot24 kind:data(any) addr:0x02113ccc ambiguous
-daObjWlSubmarine_c_vtblSlot26 kind:data(any) addr:0x02113cd4 ambiguous
+da_obj_wl_submarine_c_vtbl_slot24 kind:data(any) addr:0x02113ccc ambiguous
+da_obj_wl_submarine_c_vtbl_slot26 kind:data(any) addr:0x02113cd4 ambiguous
 @747 kind:data(any) addr:0x02113cec
 @749 kind:data(any) addr:0x02113cf4
 @751 kind:data(any) addr:0x02113cfc
@@ -140,18 +140,18 @@ _ZTI18daWater_Tatumaki_c kind:data(any) addr:0x02113d0c
 _ZTS18daWater_Tatumaki_c kind:data(any) addr:0x02113d18
 g_profile_water_tatumaki kind:data(any) addr:0x02113d30 ambiguous
 _ZTV18daWater_Tatumaki_c kind:data(any) addr:0x02113d54
-daWater_Tatumaki_c_vtblSlot15 kind:data(any) addr:0x02113d90 ambiguous
-daWater_Tatumaki_c_vtblSlot21 kind:data(any) addr:0x02113da8 ambiguous
-daWater_Tatumaki_c_vtblSlot28 kind:data(any) addr:0x02113dc4 ambiguous
-sSuikomiState0Pmf kind:data(any) addr:0x02113dd0
-sSuikomiInitState0Pmf kind:data(any) addr:0x02113dd8
+da_water_tatumaki_c_vtbl_slot15 kind:data(any) addr:0x02113d90 ambiguous
+da_water_tatumaki_c_vtbl_slot21 kind:data(any) addr:0x02113da8 ambiguous
+da_water_tatumaki_c_vtbl_slot28 kind:data(any) addr:0x02113dc4 ambiguous
+s_suikomi_state0_pmf kind:data(any) addr:0x02113dd0
+s_suikomi_init_state0_pmf kind:data(any) addr:0x02113dd8
 _ZTI17daWater_Suikomi_c kind:data(any) addr:0x02113de0
 _ZTS17daWater_Suikomi_c kind:data(any) addr:0x02113dec
 g_profile_water_suikomi kind:data(any) addr:0x02113e00 ambiguous
 _ZTV17daWater_Suikomi_c kind:data(any) addr:0x02113e24
-daWater_Suikomi_c_vtblSlot11 kind:data(any) addr:0x02113e50 ambiguous
-daWater_Suikomi_c_vtblSlot18 kind:data(any) addr:0x02113e6c ambiguous
-daWater_Suikomi_c_vtblSlot25 kind:data(any) addr:0x02113e88 ambiguous
+da_water_suikomi_c_vtbl_slot11 kind:data(any) addr:0x02113e50 ambiguous
+da_water_suikomi_c_vtbl_slot18 kind:data(any) addr:0x02113e6c ambiguous
+da_water_suikomi_c_vtbl_slot25 kind:data(any) addr:0x02113e88 ambiguous
 g_wl_pole_lift_model_file kind:bss addr:0x02113ea0
 @127 kind:bss addr:0x02113ea8
 bowser_shutter_clsn_file kind:bss addr:0x02113eb4

@@ -24,4 +24,4 @@ g_profile_kb1_billboard kind:data(any) addr:0x021115e0 ambiguous
 _ZTV19daObjKb1Billboard_c kind:data(any) addr:0x02111604
 g_kb1_ball_model_file kind:bss addr:0x02111680
 @231 kind:bss addr:0x02111688
-sKb1BillboardBssTail kind:bss addr:0x02111694
+s_kb1_billboard_bss_tail kind:bss addr:0x02111694

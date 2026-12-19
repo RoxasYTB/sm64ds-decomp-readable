@@ -61,25 +61,25 @@ s_desert_land_clps kind:data(any) addr:0x02113260
 _ZTI21daObjDlPyramidDummy_c kind:data(any) addr:0x021137c0
 _ZTI16daObjDlPyramid_c kind:data(any) addr:0x021137cc
 _ZTS16daObjDlPyramid_c kind:data(any) addr:0x021137d8
-daObjDlPyramid_c_typeNameTail0xc kind:data(any) addr:0x021137e4 ambiguous
+da_obj_dl_pyramid_c_type_name_tail0_xc kind:data(any) addr:0x021137e4 ambiguous
 _ZTS21daObjDlPyramidDummy_c kind:data(any) addr:0x021137ec
-daObjDlPyramidDummy_c_typeNameTail0xc kind:data(any) addr:0x021137f8 ambiguous
-daObjDlPyramidDummy_c_typeNameTail0x14 kind:data(any) addr:0x02113800 ambiguous
-g_profile_DL_PYRAMID kind:data(any) addr:0x02113804 ambiguous
-g_profile_DL_PYRAMID_DUMMY kind:data(any) addr:0x02113820 ambiguous
-g_profile_DL_PYRAMID_DUMMY_clipOffsetYToFarDistanceAndVtblHeader kind:data(any) addr:0x0211382c ambiguous
+da_obj_dl_pyramid_dummy_c_type_name_tail0_xc kind:data(any) addr:0x021137f8 ambiguous
+da_obj_dl_pyramid_dummy_c_type_name_tail0_x14 kind:data(any) addr:0x02113800 ambiguous
+g_profile_dl_pyramid kind:data(any) addr:0x02113804 ambiguous
+g_profile_dl_pyramid_dummy kind:data(any) addr:0x02113820 ambiguous
+g_profile_dl_pyramid_dummy_clip_offset_y_to_far_distance_and_vtbl_header kind:data(any) addr:0x0211382c ambiguous
 _ZTV21daObjDlPyramidDummy_c kind:data(any) addr:0x02113844
-daObjDlPyramidDummy_c_vtblSlot25 kind:data(any) addr:0x021138a8 ambiguous
-daObjDlPyramidDummy_c_vtblSlot30 kind:data(any) addr:0x021138bc ambiguous
-daObjDlPyramidDummy_c_vtblSlot32 kind:data(any) addr:0x021138c4 ambiguous
+da_obj_dl_pyramid_dummy_c_vtbl_slot25 kind:data(any) addr:0x021138a8 ambiguous
+da_obj_dl_pyramid_dummy_c_vtbl_slot30 kind:data(any) addr:0x021138bc ambiguous
+da_obj_dl_pyramid_dummy_c_vtbl_slot32 kind:data(any) addr:0x021138c4 ambiguous
 _ZTV16daObjDlPyramid_c kind:data(any) addr:0x021138c8
-daObjDlPyramid_c_vtblSlot4 kind:data(any) addr:0x021138d8 ambiguous
-daObjDlPyramid_c_vtblSlot10 kind:data(any) addr:0x021138f0 ambiguous
-daObjDlPyramid_c_vtblSlot13 kind:data(any) addr:0x021138fc ambiguous
-daObjDlPyramid_c_vtblSlot27 kind:data(any) addr:0x02113934 ambiguous
+da_obj_dl_pyramid_c_vtbl_slot4 kind:data(any) addr:0x021138d8 ambiguous
+da_obj_dl_pyramid_c_vtbl_slot10 kind:data(any) addr:0x021138f0 ambiguous
+da_obj_dl_pyramid_c_vtbl_slot13 kind:data(any) addr:0x021138fc ambiguous
+da_obj_dl_pyramid_c_vtbl_slot27 kind:data(any) addr:0x02113934 ambiguous
 g_dl_pyramid_collision_file kind:bss addr:0x02113960
 g_dl_pyramid_model_file kind:bss addr:0x02113968
 @593 kind:bss addr:0x02113970
 @594 kind:bss addr:0x0211397c
-sDlPyramidBssTail kind:bss addr:0x02113988 ambiguous
-sDlPyramidBssPadding kind:bss addr:0x02113998 ambiguous
+s_dl_pyramid_bss_tail kind:bss addr:0x02113988 ambiguous
+s_dl_pyramid_bss_padding kind:bss addr:0x02113998 ambiguous

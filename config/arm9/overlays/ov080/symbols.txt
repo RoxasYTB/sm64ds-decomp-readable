@@ -109,11 +109,11 @@ _ZTI14daChoro_Rock_c kind:data(any) addr:0x02127fb0
 _ZTI11daChoropu_c kind:data(any) addr:0x02127fbc
 _ZTS11daChoropu_c kind:data(any) addr:0x02127fc8
 _ZTS14daChoro_Rock_c kind:data(any) addr:0x02127fd8
-g_profile_CHOROPU kind:data(any) addr:0x02127fec ambiguous
-g_profile_CHORO_ROCK kind:data(any) addr:0x02128008 ambiguous
+g_profile_choropu kind:data(any) addr:0x02127fec ambiguous
+g_profile_choro_rock kind:data(any) addr:0x02128008 ambiguous
 _ZTV14daChoro_Rock_c kind:data(any) addr:0x0212802c
-daChoro_Rock_c_vtblSlot17 kind:data(any) addr:0x02128070 ambiguous
-daChoro_Rock_c_vtblSlot24 kind:data(any) addr:0x0212808c ambiguous
+da_choro_rock_c_vtbl_slot17 kind:data(any) addr:0x02128070 ambiguous
+da_choro_rock_c_vtbl_slot24 kind:data(any) addr:0x0212808c ambiguous
 _ZTV11daChoropu_c kind:data(any) addr:0x021280b0
 @858 kind:data(any) addr:0x0212812c
 @860 kind:data(any) addr:0x02128134
@@ -123,7 +123,7 @@ _ZTV11daChoropu_c kind:data(any) addr:0x021280b0
 @856 kind:data(any) addr:0x02128154
 _ZTS9daBttBk_c kind:data(any) addr:0x0212815c
 _ZTI9daBttBk_c kind:data(any) addr:0x02128168
-g_profile_BATTA_BLOCK kind:data(any) addr:0x02128174 ambiguous
+g_profile_batta_block kind:data(any) addr:0x02128174 ambiguous
 _ZTV9daBttBk_c kind:data(any) addr:0x02128198
 @93 kind:data(any) addr:0x02128214
 @94 kind:data(any) addr:0x0212821c
@@ -139,7 +139,7 @@ _ZTV9daBttBk_c kind:data(any) addr:0x02128198
 @221 kind:data(any) addr:0x0212826c
 _ZTI11daPicGate_c kind:data(any) addr:0x02128274
 _ZTS11daPicGate_c kind:data(any) addr:0x02128280
-g_profile_PICTURE_GATE kind:data(any) addr:0x02128290 ambiguous
+g_profile_picture_gate kind:data(any) addr:0x02128290 ambiguous
 _ZTV11daPicGate_c kind:data(any) addr:0x021282b4
 _ZTV13daObjMaruta_c kind:data(any) addr:0x02128338
 g_choropu_model_file kind:bss addr:0x021283c0

@@ -145,7 +145,7 @@ s_ttc_pendulum_initial_accels kind:data(any) addr:0x0211c0b0
 s_ct_mecha04_belt_speeds kind:data(any) addr:0x0211c0b8
 s_ttc_moving_bar_delays kind:data(any) addr:0x0211c0c8
 s_ct_mecha08_lift_motions kind:data(any) addr:0x0211c0d0
-sCtMecha08LiftMotionsMotion0MoveTimerToMotion7MoveTimer kind:data(any) addr:0x0211c0d4
+s_ct_mecha08_lift_motions_motion0_move_timer_to_motion7_move_timer kind:data(any) addr:0x0211c0d4
 __sinit_snufit.cpp kind:function(arm,size=0x198) addr:0x0211c110
 __sinit_swoop.cpp kind:function(arm,size=0x198) addr:0x0211c2a8
 __sinit_dorrie.cpp kind:function(arm,size=0x220) addr:0x0211c440
@@ -166,14 +166,14 @@ __sinit_clockwork_moving_beam.cpp kind:function(arm,size=0x6c) addr:0x0211ca74
 .p__sinit_clockwork_turntable.cpp kind:data(word) addr:0x0211cafc
 .p__sinit_clockwork_moving_cube.cpp kind:data(word) addr:0x0211cb00
 .p__sinit_clockwork_moving_beam.cpp kind:data(word) addr:0x0211cb04
-sEnterChasePmf kind:data(any) addr:0x0211cb20
-sEnterShootPmf kind:data(any) addr:0x0211cb28
-sEnterIdlePmf kind:data(any) addr:0x0211cb30
-sEnterBumpedPmf kind:data(any) addr:0x0211cb38
-sUpdateChasePmf kind:data(any) addr:0x0211cb40
-sUpdateBumpedPmf kind:data(any) addr:0x0211cb48
-sUpdateShootPmf kind:data(any) addr:0x0211cb50
-sUpdateIdlePmf kind:data(any) addr:0x0211cb58
+s_enter_chase_pmf kind:data(any) addr:0x0211cb20
+s_enter_shoot_pmf kind:data(any) addr:0x0211cb28
+s_enter_idle_pmf kind:data(any) addr:0x0211cb30
+s_enter_bumped_pmf kind:data(any) addr:0x0211cb38
+s_update_chase_pmf kind:data(any) addr:0x0211cb40
+s_update_bumped_pmf kind:data(any) addr:0x0211cb48
+s_update_shoot_pmf kind:data(any) addr:0x0211cb50
+s_update_idle_pmf kind:data(any) addr:0x0211cb58
 _ZTI15daYurei_Mucho_c kind:data(any) addr:0x0211cb60
 _ZTS15daYurei_Mucho_c kind:data(any) addr:0x0211cb6c
 g_profile_yurei_mucho kind:data(any) addr:0x0211cb80 ambiguous
@@ -188,7 +188,7 @@ _ZTV15daYurei_Mucho_c kind:data(any) addr:0x0211cba4
 @923 kind:data(any) addr:0x0211cc58
 _ZTI12daBasabasa_c kind:data(any) addr:0x0211cc60
 _ZTS12daBasabasa_c kind:data(any) addr:0x0211cc6c
-g_profile_BASABASA kind:data(any) addr:0x0211cc7c ambiguous
+g_profile_basabasa kind:data(any) addr:0x0211cc7c ambiguous
 _ZTV12daBasabasa_c kind:data(any) addr:0x0211cca0
 @2701 kind:data(any) addr:0x0211cd1c
 @2702 kind:data(any) addr:0x0211cd24
@@ -198,39 +198,39 @@ _ZTI9daDossy_c kind:data(any) addr:0x0211cd40
 _ZTI12daDossyCap_c kind:data(any) addr:0x0211cd4c
 _ZTS12daDossyCap_c kind:data(any) addr:0x0211cd58
 s_dorrie_platform_clps kind:data(any) addr:0x0211cd68
-g_profile_DOSSY kind:data(any) addr:0x0211cd84 ambiguous
-g_profile_DOSSY_CAP kind:data(any) addr:0x0211cda0 ambiguous
+g_profile_dossy kind:data(any) addr:0x0211cd84 ambiguous
+g_profile_dossy_cap kind:data(any) addr:0x0211cda0 ambiguous
 _ZTV12daDossyCap_c kind:data(any) addr:0x0211cdc4
 _ZTV9daDossy_c kind:data(any) addr:0x0211ce48
 s_dorrie_platform_clps_blocks kind:data(any) addr:0x0211cec4
-sDorriePlatformClpsBlock1 kind:data(any) addr:0x0211cee4
-sDorriePlatformClpsBlock2 kind:data(any) addr:0x0211cf04
-sDorriePlatformClpsBlock3 kind:data(any) addr:0x0211cf24
-sDorriePlatformClpsBlock4 kind:data(any) addr:0x0211cf44
-sDorriePlatformClpsBlock5 kind:data(any) addr:0x0211cf64
-sDorriePlatformClpsBlock6 kind:data(any) addr:0x0211cf84
+s_dorrie_platform_clps_block1 kind:data(any) addr:0x0211cee4
+s_dorrie_platform_clps_block2 kind:data(any) addr:0x0211cf04
+s_dorrie_platform_clps_block3 kind:data(any) addr:0x0211cf24
+s_dorrie_platform_clps_block4 kind:data(any) addr:0x0211cf44
+s_dorrie_platform_clps_block5 kind:data(any) addr:0x0211cf64
+s_dorrie_platform_clps_block6 kind:data(any) addr:0x0211cf84
 s_ttc_rotating_solid_initial_delays kind:data(any) addr:0x0211cfa4
 s_ct_rotate_block_turn_steps kind:data(any) addr:0x0211cfa8
 _ZTI20daObjCtRotateBlock_c kind:data(any) addr:0x0211cfac
 _ZTS20daObjCtRotateBlock_c kind:data(any) addr:0x0211cfb8
-sCtRotateBlockFiles kind:data(any) addr:0x0211cfd0
-sCtRotateBlockFilesVariant0Collision kind:data(any) addr:0x0211cfd4
-sCtRotateBlockFilesVariant0ClpsToVariant1Clps kind:data(any) addr:0x0211cfd8
-g_profile_CT_MECHA01 kind:data(any) addr:0x0211cfe8 ambiguous
-g_profile_CT_MECHA02 kind:data(any) addr:0x0211d004 ambiguous
+s_ct_rotate_block_files kind:data(any) addr:0x0211cfd0
+s_ct_rotate_block_files_variant0_collision kind:data(any) addr:0x0211cfd4
+s_ct_rotate_block_files_variant0_clps_to_variant1_clps kind:data(any) addr:0x0211cfd8
+g_profile_ct_mecha01 kind:data(any) addr:0x0211cfe8 ambiguous
+g_profile_ct_mecha02 kind:data(any) addr:0x0211d004 ambiguous
 _ZTV20daObjCtRotateBlock_c kind:data(any) addr:0x0211d028
 _ZTI16daObjCtMecha03_c kind:data(any) addr:0x0211d0a8
 _ZTS16daObjCtMecha03_c kind:data(any) addr:0x0211d0b4
-g_profile_CT_MECHA03 kind:data(any) addr:0x0211d0c8 ambiguous
+g_profile_ct_mecha03 kind:data(any) addr:0x0211d0c8 ambiguous
 _ZTV16daObjCtMecha03_c kind:data(any) addr:0x0211d0ec
 s_ct_mecha04_texture_animation_files kind:data(any) addr:0x0211d16c
 _ZTI16daObjCtMecha04_c kind:data(any) addr:0x0211d174
 _ZTS16daObjCtMecha04_c kind:data(any) addr:0x0211d180
-sCtMecha04ModelColumn kind:data(any) addr:0x0211d194
-sCtMecha04CollisionColumn kind:data(any) addr:0x0211d198
-sCtMecha04ClpsColumn kind:data(any) addr:0x0211d19c
-g_profile_CT_MECHA04S kind:data(any) addr:0x0211d1ac ambiguous
-g_profile_CT_MECHA04L kind:data(any) addr:0x0211d1c8 ambiguous
+s_ct_mecha04_model_column kind:data(any) addr:0x0211d194
+s_ct_mecha04_collision_column kind:data(any) addr:0x0211d198
+s_ct_mecha04_clps_column kind:data(any) addr:0x0211d19c
+g_profile_ct_mecha04_s kind:data(any) addr:0x0211d1ac ambiguous
+g_profile_ct_mecha04_l kind:data(any) addr:0x0211d1c8 ambiguous
 _ZTV16daObjCtMecha04_c kind:data(any) addr:0x0211d1ec
 s_ttc_moving_bar_random_delays kind:data(any) addr:0x0211d26c
 _ZTI16daObjCtMecha05_c kind:data(any) addr:0x0211d270
@@ -240,30 +240,30 @@ _ZTV16daObjCtMecha05_c kind:data(any) addr:0x0211d2b4
 s_ttc_cog_normal_speeds kind:data(any) addr:0x0211d334
 _ZTI18daObjCtKaitendai_c kind:data(any) addr:0x0211d338
 _ZTS18daObjCtKaitendai_c kind:data(any) addr:0x0211d344
-sCtKaitendaiResources kind:data(any) addr:0x0211d35c
-sCtKaitendaiResourcesVariant0Collision kind:data(any) addr:0x0211d360
-sCtKaitendaiResourcesVariant0ClpsToVariant1Clps kind:data(any) addr:0x0211d364
-g_profile_CT_MECHA06 kind:data(any) addr:0x0211d374 ambiguous
-g_profile_CT_MECHA07 kind:data(any) addr:0x0211d390 ambiguous
+s_ct_kaitendai_resources kind:data(any) addr:0x0211d35c
+s_ct_kaitendai_resources_variant0_collision kind:data(any) addr:0x0211d360
+s_ct_kaitendai_resources_variant0_clps_to_variant1_clps kind:data(any) addr:0x0211d364
+g_profile_ct_mecha06 kind:data(any) addr:0x0211d374 ambiguous
+g_profile_ct_mecha07 kind:data(any) addr:0x0211d390 ambiguous
 _ZTV18daObjCtKaitendai_c kind:data(any) addr:0x0211d3b4
 _ZTI16daObjCtMecha08_c kind:data(any) addr:0x0211d434
 _ZTS16daObjCtMecha08_c kind:data(any) addr:0x0211d440
-g_profile_CT_MECHA08A kind:data(any) addr:0x0211d454 ambiguous
-g_profile_CT_MECHA08B kind:data(any) addr:0x0211d470 ambiguous
+g_profile_ct_mecha08_a kind:data(any) addr:0x0211d454 ambiguous
+g_profile_ct_mecha08_b kind:data(any) addr:0x0211d470 ambiguous
 _ZTV16daObjCtMecha08_c kind:data(any) addr:0x0211d494
 _ZTI16daObjCtMecha09_c kind:data(any) addr:0x0211d514
 s_ttc_elevator_speeds kind:data(any) addr:0x0211d520
 _ZTS16daObjCtMecha09_c kind:data(any) addr:0x0211d530
-g_profile_CT_MECHA09 kind:data(any) addr:0x0211d544 ambiguous
+g_profile_ct_mecha09 kind:data(any) addr:0x0211d544 ambiguous
 _ZTV16daObjCtMecha09_c kind:data(any) addr:0x0211d568
 g_yurei_mucho_wait_anim_file kind:bss addr:0x0211d600
 g_yurei_mucho_attack_anim_file kind:bss addr:0x0211d608
 g_yurei_mucho_ball_model_file kind:bss addr:0x0211d610
 g_yurei_mucho_model_file kind:bss addr:0x0211d618
-sYureiMuchoModelFileDtorNode kind:bss addr:0x0211d620
-sYureiMuchoWaitAnimFileDtorNode kind:bss addr:0x0211d62c
-sYureiMuchoAttackAnimFileDtorNode kind:bss addr:0x0211d638
-sYureiMuchoBallModelFileDtorNode kind:bss addr:0x0211d644
+s_yurei_mucho_model_file_dtor_node kind:bss addr:0x0211d620
+s_yurei_mucho_wait_anim_file_dtor_node kind:bss addr:0x0211d62c
+s_yurei_mucho_attack_anim_file_dtor_node kind:bss addr:0x0211d638
+s_yurei_mucho_ball_model_file_dtor_node kind:bss addr:0x0211d644
 s_shoot_state kind:bss addr:0x0211d650
 s_bumped_state kind:bss addr:0x0211d660
 s_yurei_mucho_idle_state kind:bss addr:0x0211d670

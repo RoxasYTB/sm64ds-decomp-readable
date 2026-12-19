@@ -34,6 +34,11 @@ def step(name, t0):
     print(f"      {name} ({time.monotonic() - t0:.1f} s)")
 
 
+def bound_by_address():
+    p = layout.CONFIG / "bound-by-address.txt"
+    return {l.strip() for l in p.read_text().splitlines() if l.strip() and not l.startswith("#")}
+
+
 def fit_all(obj_root, mod_opt):
     errors, published = [], 0
     for u in layout.units():
@@ -43,6 +48,9 @@ def fit_all(obj_root, mod_opt):
         except trim.FitError as e:
             errors.append(f"{u.path}: {e}")
             continue
+        unknown = _fit.unknown_names - bound_by_address()
+        if unknown:
+            errors.append(f"{u.path}: refers to names no ROM symbol has: {', '.join(sorted(unknown)[:6])}")
         published += pub
         dst = (BUILD / u.path).with_suffix(".o")
         dst.parent.mkdir(parents=True, exist_ok=True)

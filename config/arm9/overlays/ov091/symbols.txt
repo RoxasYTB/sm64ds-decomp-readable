@@ -112,56 +112,56 @@ s_rotate_updown_lift_shadow_size_z kind:data(any) addr:0x02134bb8
 _ZTI23daObjRotateUpdownLift_c kind:data(any) addr:0x02134bc4
 s_rotate_updown_lift_shadow_size_x kind:data(any) addr:0x02134bd0
 _ZTS23daObjRotateUpdownLift_c kind:data(any) addr:0x02134bdc
-g_profile_UPDOWN_LIFT kind:data(any) addr:0x02134bf8 ambiguous
-g_profile_HS_UPDOWN_LIFT kind:data(any) addr:0x02134c14 ambiguous
+g_profile_updown_lift kind:data(any) addr:0x02134bf8 ambiguous
+g_profile_hs_updown_lift kind:data(any) addr:0x02134c14 ambiguous
 s_rotate_updown_lift_files kind:data(any) addr:0x02134c30
-sRotateUpdownLiftCollisionColumn kind:data(any) addr:0x02134c34
-sRotateUpdownLiftClpsColumn kind:data(any) addr:0x02134c38
+s_rotate_updown_lift_collision_column kind:data(any) addr:0x02134c34
+s_rotate_updown_lift_clps_column kind:data(any) addr:0x02134c38
 _ZTV23daObjRotateUpdownLift_c kind:data(any) addr:0x02134c5c
 s_updown_paths kind:data(any) addr:0x02134cdc
-sUpdownPathsNode5YToNode29Z kind:data(any) addr:0x02134d1c
-sStateForwardPmf kind:data(any) addr:0x02134e44 local
-sStateReturnPmf kind:data(any) addr:0x02134e4c local
-sLinelift2StateWaitPmf kind:data(any) addr:0x02134e54 local
+s_updown_paths_node5_y_to_node29_z kind:data(any) addr:0x02134d1c
+s_state_forward_pmf kind:data(any) addr:0x02134e44 local
+s_state_return_pmf kind:data(any) addr:0x02134e4c local
+s_linelift2_state_wait_pmf kind:data(any) addr:0x02134e54 local
 g_linelift2_clps_blocks kind:data(any) addr:0x02134e5c
 _ZTI13daLinelift2_c kind:data(any) addr:0x02134e64
 _ZTS13daLinelift2_c kind:data(any) addr:0x02134e70
-g_profile_KM3_LIFT kind:data(any) addr:0x02134e80 ambiguous
-g_profile_KM2_SUSUMU kind:data(any) addr:0x02134e9c ambiguous
+g_profile_km3_lift kind:data(any) addr:0x02134e80 ambiguous
+g_profile_km2_susumu kind:data(any) addr:0x02134e9c ambiguous
 _ZTV13daLinelift2_c kind:data(any) addr:0x02134ec0
 _ZTI17daObjSimpleLift_c kind:data(any) addr:0x02134f40
 _ZTS17daObjSimpleLift_c kind:data(any) addr:0x02134f4c
-g_profile_KM1_DERU kind:data(any) addr:0x02134f60 ambiguous
-g_profile_KM3_DERU01 kind:data(any) addr:0x02134f7c ambiguous
-g_profile_KM3_DERU02 kind:data(any) addr:0x02134f98 ambiguous
-g_profile_RC_RIFT01 kind:data(any) addr:0x02134fb4 ambiguous
-g_profile_KM2_RIFUT01 kind:data(any) addr:0x02134fd0 ambiguous
-g_profile_KM2_RIFUT02 kind:data(any) addr:0x02134fec ambiguous
-g_profile_BK_TRANSBAR kind:data(any) addr:0x02135008 ambiguous
+g_profile_km1_deru kind:data(any) addr:0x02134f60 ambiguous
+g_profile_km3_deru01 kind:data(any) addr:0x02134f7c ambiguous
+g_profile_km3_deru02 kind:data(any) addr:0x02134f98 ambiguous
+g_profile_rc_rift01 kind:data(any) addr:0x02134fb4 ambiguous
+g_profile_km2_rifut01 kind:data(any) addr:0x02134fd0 ambiguous
+g_profile_km2_rifut02 kind:data(any) addr:0x02134fec ambiguous
+g_profile_bk_transbar kind:data(any) addr:0x02135008 ambiguous
 s_simple_lift_assets kind:data(any) addr:0x02135024
-sSimpleLiftAssetsVariant0Collision kind:data(any) addr:0x02135028
-sSimpleLiftAssetsVariant0ClpsToVariant6ClpsAndVtblHeader kind:data(any) addr:0x0213502c
+s_simple_lift_assets_variant0_collision kind:data(any) addr:0x02135028
+s_simple_lift_assets_variant0_clps_to_variant6_clps_and_vtbl_header kind:data(any) addr:0x0213502c
 _ZTV17daObjSimpleLift_c kind:data(any) addr:0x02135080
 s_dosune_clps_block kind:data(any) addr:0x02135100
 _ZTS7daDsn_c kind:data(any) addr:0x02135120
 _ZTI7daDsn_c kind:data(any) addr:0x0213512c
 s_dosune_file_table kind:data(any) addr:0x02135138
-g_profile_DOSUN kind:data(any) addr:0x02135150 ambiguous
+g_profile_dosun kind:data(any) addr:0x02135150 ambiguous
 _ZTV7daDsn_c kind:data(any) addr:0x02135174
 _ZTV11daDsnBase_c kind:data(any) addr:0x021351fc
 _ZTI11daObjPile_c kind:data(any) addr:0x0213527c
 _ZTS11daObjPile_c kind:data(any) addr:0x02135288
-g_profile_PILE kind:data(any) addr:0x02135298 ambiguous
+g_profile_pile kind:data(any) addr:0x02135298 ambiguous
 _ZTV11daObjPile_c kind:data(any) addr:0x021352bc
-sHyuhyuGustFlyMainPmf kind:data(any) addr:0x0213533c
-sHyuhyuGustFlyInitPmf kind:data(any) addr:0x02135344
-sHyuhyuBlowInitPmf kind:data(any) addr:0x0213534c
-sHyuhyuBlowMainPmf kind:data(any) addr:0x02135354
-sHyuhyuWaitMainPmf kind:data(any) addr:0x0213535c
-sHyuhyuWaitInitPmf kind:data(any) addr:0x02135364
+s_hyuhyu_gust_fly_main_pmf kind:data(any) addr:0x0213533c
+s_hyuhyu_gust_fly_init_pmf kind:data(any) addr:0x02135344
+s_hyuhyu_blow_init_pmf kind:data(any) addr:0x0213534c
+s_hyuhyu_blow_main_pmf kind:data(any) addr:0x02135354
+s_hyuhyu_wait_main_pmf kind:data(any) addr:0x0213535c
+s_hyuhyu_wait_init_pmf kind:data(any) addr:0x02135364
 _ZTI10daHyuhyu_c kind:data(any) addr:0x0213536c
 _ZTS10daHyuhyu_c kind:data(any) addr:0x02135378
-g_profile_HYUHYU kind:data(any) addr:0x02135388 ambiguous
+g_profile_hyuhyu kind:data(any) addr:0x02135388 ambiguous
 _ZTV10daHyuhyu_c kind:data(any) addr:0x021353ac
 g_hs_updown_lift_model_file kind:bss addr:0x02135440
 g_obj_updnlift_model_file kind:bss addr:0x02135448

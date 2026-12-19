@@ -68,28 +68,28 @@ s_snow_slider_clps kind:data(any) addr:0x02112d54
 s_snow_slider_area0_obj_sub_tables kind:data(any) addr:0x02112db4
 s_snow_slider_path_nodes kind:data(any) addr:0x02112e24
 s_snow_slider_area0_simple_objects kind:data(any) addr:0x02113028
-sInitStateShowFinalTextPmf kind:data(any) addr:0x02113270
-sInitStatePrepareForRacePmf kind:data(any) addr:0x02113278
-sStateWaitForMarioPmf kind:data(any) addr:0x02113280
-sInitStateFinishRacePmf kind:data(any) addr:0x02113288
-sStatePrepareForRacePmf kind:data(any) addr:0x02113290
-sStateFinishRacePmf kind:data(any) addr:0x02113298
-sStateRacePmf kind:data(any) addr:0x021132a0
-sInitStateShowInitTextPmf kind:data(any) addr:0x021132a8
-sStateShowInitTextPmf kind:data(any) addr:0x021132b0
-sInitStateWaitForMarioPmf kind:data(any) addr:0x021132b8
-sInitStateRacePmf kind:data(any) addr:0x021132c0
-sStateShowFinalTextPmf kind:data(any) addr:0x021132c8
+s_init_state_show_final_text_pmf kind:data(any) addr:0x02113270
+s_init_state_prepare_for_race_pmf kind:data(any) addr:0x02113278
+s_state_wait_for_mario_pmf kind:data(any) addr:0x02113280
+s_init_state_finish_race_pmf kind:data(any) addr:0x02113288
+s_state_prepare_for_race_pmf kind:data(any) addr:0x02113290
+s_state_finish_race_pmf kind:data(any) addr:0x02113298
+s_state_race_pmf kind:data(any) addr:0x021132a0
+s_init_state_show_init_text_pmf kind:data(any) addr:0x021132a8
+s_state_show_init_text_pmf kind:data(any) addr:0x021132b0
+s_init_state_wait_for_mario_pmf kind:data(any) addr:0x021132b8
+s_init_state_race_pmf kind:data(any) addr:0x021132c0
+s_state_show_final_text_pmf kind:data(any) addr:0x021132c8
 _ZTI10daPgRcer_c kind:data(any) addr:0x021132d0
 _ZTS10daPgRcer_c kind:data(any) addr:0x021132dc
 g_profile_penguin_racer kind:data(any) addr:0x021132ec ambiguous
 _ZTV10daPgRcer_c kind:data(any) addr:0x02113310
-VTable_daPgRcer_c_Words13To30 kind:data(any) addr:0x02113344 ambiguous
+v_table_da_pg_rcer_c_words13_to30 kind:data(any) addr:0x02113344 ambiguous
 _ZTI10daSldMng_c kind:data(any) addr:0x0211338c
 _ZTS10daSldMng_c kind:data(any) addr:0x02113398
-g_profile_SLIDER_MANAGER kind:data(any) addr:0x021133a8 ambiguous
+g_profile_slider_manager kind:data(any) addr:0x021133a8 ambiguous
 _ZTV10daSldMng_c kind:data(any) addr:0x021133cc
-VTable_daSldMng_c_Words26To36 kind:data(any) addr:0x02113434 ambiguous
+v_table_da_sld_mng_c_words26_to36 kind:data(any) addr:0x02113434 ambiguous
 g_penguin_jump_ed_animation_file kind:bss addr:0x02113460
 g_ov019_penguin_wait1_texture_sequence_file kind:bss addr:0x02113468
 g_ov019_penguin_wait1_animation_file kind:bss addr:0x02113470
@@ -101,23 +101,23 @@ g_ov019_penguin_model_file kind:bss addr:0x02113498
 g_ov019_penguin_walk_animation_file kind:bss addr:0x021134a0
 g_ov019_penguin_angry_texture_sequence_file kind:bss addr:0x021134a8
 g_penguin_slider_texture_sequence_file kind:bss addr:0x021134b0
-sPenguinSliderTextureSequenceFileDtorNode kind:bss addr:0x021134b8
-sOV019PenguinWait1TextureSequenceFileDtorNode kind:bss addr:0x021134c4
-sRaceGoalPosDtorNode kind:bss addr:0x021134d0
-sOV019PenguinModelFileDtorNode kind:bss addr:0x021134dc
+s_penguin_slider_texture_sequence_file_dtor_node kind:bss addr:0x021134b8
+s_ov019_penguin_wait1_texture_sequence_file_dtor_node kind:bss addr:0x021134c4
+s_race_goal_pos_dtor_node kind:bss addr:0x021134d0
+s_ov019_penguin_model_file_dtor_node kind:bss addr:0x021134dc
 s_race_goal_pos kind:bss addr:0x021134e8
-sOV019PenguinWait1AnimationFileDtorNode kind:bss addr:0x021134f4
-sOV019PenguinWalkAnimationFileDtorNode kind:bss addr:0x02113500
-sPenguinJumpStAnimationFileDtorNode kind:bss addr:0x0211350c
-sRaceTalkPosDtorNode kind:bss addr:0x02113518
-sPenguinJumpEdAnimationFileDtorNode kind:bss addr:0x02113524
-sPenguinDiveAnimationFileDtorNode kind:bss addr:0x02113530
+s_ov019_penguin_wait1_animation_file_dtor_node kind:bss addr:0x021134f4
+s_ov019_penguin_walk_animation_file_dtor_node kind:bss addr:0x02113500
+s_penguin_jump_st_animation_file_dtor_node kind:bss addr:0x0211350c
+s_race_talk_pos_dtor_node kind:bss addr:0x02113518
+s_penguin_jump_ed_animation_file_dtor_node kind:bss addr:0x02113524
+s_penguin_dive_animation_file_dtor_node kind:bss addr:0x02113530
 s_race_talk_pos kind:bss addr:0x0211353c
-sPenguinSliderAnimationFileDtorNode kind:bss addr:0x02113548
-sPenguinStandUpAnimationFileDtorNode kind:bss addr:0x02113554
-sOV019PenguinAngryTextureSequenceFileDtorNode kind:bss addr:0x02113560
+s_penguin_slider_animation_file_dtor_node kind:bss addr:0x02113548
+s_penguin_stand_up_animation_file_dtor_node kind:bss addr:0x02113554
+s_ov019_penguin_angry_texture_sequence_file_dtor_node kind:bss addr:0x02113560
 s_pg_rcer_states kind:bss(size=0x60) addr:0x0211356c
 @203 kind:bss addr:0x021135cc
 s_sld_mng_pos kind:bss addr:0x021135d8
-sSldMngPosTail kind:bss addr:0x021135e4 ambiguous
-sSldMngPosEnd kind:bss addr:0x021135f4 ambiguous
+s_sld_mng_pos_tail kind:bss addr:0x021135e4 ambiguous
+s_sld_mng_pos_end kind:bss addr:0x021135f4 ambiguous

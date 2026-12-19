@@ -60,23 +60,23 @@ s_castle_b1_area2_objects kind:data(any) addr:0x02111ff8
 s_castle_b1_path_nodes kind:data(any) addr:0x02112138
 _ZTI16daObjC0_Switch_c kind:data(any) addr:0x02112300
 _ZTS16daObjC0_Switch_c kind:data(any) addr:0x0211230c
-g_profile_C0_SWITCH kind:data(any) addr:0x02112320 ambiguous
+g_profile_c0_switch kind:data(any) addr:0x02112320 ambiguous
 _ZTV16daObjC0_Switch_c kind:data(any) addr:0x02112344
-VTable_daObjC0_Switch_c_Words5To8 kind:data(any) addr:0x02112358 ambiguous
-VTable_daObjC0_Switch_c_Words9To31 kind:data(any) addr:0x02112368 ambiguous
+v_table_da_obj_c0_switch_c_words5_to8 kind:data(any) addr:0x02112358 ambiguous
+v_table_da_obj_c0_switch_c_words9_to31 kind:data(any) addr:0x02112368 ambiguous
 _ZTI14daObjC0Water_c kind:data(any) addr:0x021123c4
 _ZTS14daObjC0Water_c kind:data(any) addr:0x021123d0
-g_profile_C0_WATER kind:data(any) addr:0x021123e4 ambiguous
-ProfileTail_C0_WATER_Words4To7 kind:data(any) addr:0x021123f4 ambiguous
-ProfileTail_C0_WATER_Words8To8 kind:data(any) addr:0x02112404 ambiguous
+g_profile_c0_water kind:data(any) addr:0x021123e4 ambiguous
+profile_tail_c0_water_words4_to7 kind:data(any) addr:0x021123f4 ambiguous
+profile_tail_c0_water_words8_to8 kind:data(any) addr:0x02112404 ambiguous
 _ZTV14daObjC0Water_c kind:data(any) addr:0x02112408
-VTable_daObjC0Water_c_Words5To7 kind:data(any) addr:0x0211241c ambiguous
-VTable_daObjC0Water_c_Words8To10 kind:data(any) addr:0x02112428 ambiguous
-VTable_daObjC0Water_c_Words11To11 kind:data(any) addr:0x02112434 ambiguous
-VTable_daObjC0Water_c_Words12To16 kind:data(any) addr:0x02112438 ambiguous
-VTable_daObjC0Water_c_Words17To22 kind:data(any) addr:0x0211244c ambiguous
-VTable_daObjC0Water_c_Words23To34 kind:data(any) addr:0x02112464 ambiguous
-VTable_daObjC0Water_c_Words35To37 kind:data(any) addr:0x02112494 ambiguous
+v_table_da_obj_c0_water_c_words5_to7 kind:data(any) addr:0x0211241c ambiguous
+v_table_da_obj_c0_water_c_words8_to10 kind:data(any) addr:0x02112428 ambiguous
+v_table_da_obj_c0_water_c_words11_to11 kind:data(any) addr:0x02112434 ambiguous
+v_table_da_obj_c0_water_c_words12_to16 kind:data(any) addr:0x02112438 ambiguous
+v_table_da_obj_c0_water_c_words17_to22 kind:data(any) addr:0x0211244c ambiguous
+v_table_da_obj_c0_water_c_words23_to34 kind:data(any) addr:0x02112464 ambiguous
+v_table_da_obj_c0_water_c_words35_to37 kind:data(any) addr:0x02112494 ambiguous
 g_c0_switch_collision_file kind:bss addr:0x021124a0
 g_c0_switch_model_file kind:bss addr:0x021124a8
 @390 kind:bss addr:0x021124b0

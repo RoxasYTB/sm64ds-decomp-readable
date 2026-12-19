@@ -121,58 +121,58 @@ __sinit_koopa_shell.cpp kind:function(arm,size=0xf4) addr:0x0214dfac
 .p__sinit_koopa_shell.cpp kind:data(word) addr:0x0214e0ac
 _ZTI15daObjSimpleBg_c kind:data(any) addr:0x0214e0c0
 _ZTS15daObjSimpleBg_c kind:data(any) addr:0x0214e0cc
-g_profile_KI_IWA kind:data(any) addr:0x0214e0e0
-g_profile_KI_HASIRA_DAI kind:data(any) addr:0x0214e0fc
-g_profile_BK_TOWER kind:data(any) addr:0x0214e118
-g_profile_DOKAN kind:data(any) addr:0x0214e134
-g_profile_MC_DODAI kind:data(any) addr:0x0214e150
-g_profile_MC_HAZAD kind:data(any) addr:0x0214e16c
+g_profile_ki_iwa kind:data(any) addr:0x0214e0e0
+g_profile_ki_hasira_dai kind:data(any) addr:0x0214e0fc
+g_profile_bk_tower kind:data(any) addr:0x0214e118
+g_profile_dokan kind:data(any) addr:0x0214e134
+g_profile_mc_dodai kind:data(any) addr:0x0214e150
+g_profile_mc_hazad kind:data(any) addr:0x0214e16c
 s_simple_bg_assets kind:data(byte[72]) addr:0x0214e188
-sSimpleBgCollisionColumn kind:data(byte[0]) addr:0x0214e18c
-sSimpleBgClpsColumn kind:data(byte[0]) addr:0x0214e190
+s_simple_bg_collision_column kind:data(byte[0]) addr:0x0214e18c
+s_simple_bg_clps_column kind:data(byte[0]) addr:0x0214e190
 _ZTV15daObjSimpleBg_c kind:data(any) addr:0x0214e1d8
-sHatenaBlockUpdateBouncingPmf kind:data(any) addr:0x0214e258 local
-sHatenaBlockUpdateIdlePmf kind:data(any) addr:0x0214e260 local
-sHatenaBlockEnterBouncingPmf kind:data(any) addr:0x0214e268 local
-sHatenaBlockSpawnPrizeScaleUpKinokoPmf kind:data(any) addr:0x0214e270 local
-sHatenaBlockEnterIdlePmf kind:data(any) addr:0x0214e278 local
-sHatenaBlockSpawnPrizeShellPmf kind:data(any) addr:0x0214e280 local
-sHatenaBlockSpawnPrize1UpPmf kind:data(any) addr:0x0214e288 local
-sHatenaBlockSpawnPrizeFeatherPmf kind:data(any) addr:0x0214e290 local
-sHatenaBlockSpawnPrizeScaleUpKinokoPmf2 kind:data(any) addr:0x0214e298 local
-sHatenaBlockSpawnPrizeFeatherPmf2 kind:data(any) addr:0x0214e2a0 local
-sHatenaBlockSpawnPrizeScaleUpKinokoPmf3 kind:data(any) addr:0x0214e2a8 local
-sHatenaBlockSpawnPrizeScaleUpKinokoPmf4 kind:data(any) addr:0x0214e2b0 local
-sHatenaBlockSpawnPrizePowerUpItemPmf kind:data(any) addr:0x0214e2b8 local
-sHatenaBlockSpawnPrizeBobOmbPmf kind:data(any) addr:0x0214e2c0 local
-sHatenaBlockSpawnPrizePowerUpItemPmf2 kind:data(any) addr:0x0214e2c8 local
-sHatenaBlockSpawnPrizePowerUpItemPmf3 kind:data(any) addr:0x0214e2d0 local
-sHatenaBlockSpawnPrizePowerUpItemPmf4 kind:data(any) addr:0x0214e2d8 local
-sHatenaBlockSpawnPrizePowerUpItemPmf5 kind:data(any) addr:0x0214e2e0 local
-sHatenaBlockSpawnPrizePowerUpItemPmf6 kind:data(any) addr:0x0214e2e8 local
-sHatenaBlockSpawnPrizePowerUpItemPmf7 kind:data(any) addr:0x0214e2f0 local
-sHatenaBlockSpawnPrizePowerUpItemPmf8 kind:data(any) addr:0x0214e2f8 local
-sHatenaBlockSpawnPrizeFeatherPmf3 kind:data(any) addr:0x0214e300 local
-sHatenaBlockSpawnPrizeFeatherPmf4 kind:data(any) addr:0x0214e308 local
-sHatenaBlockSpawnPrizeFeatherPmf5 kind:data(any) addr:0x0214e310 local
-sHatenaBlockSpawnPrizeShellPmf2 kind:data(any) addr:0x0214e318 local
-sHatenaBlockSpawnPrize1UpPmf2 kind:data(any) addr:0x0214e320 local
-sHatenaBlockSpawnPrizePowerUpItemPmf9 kind:data(any) addr:0x0214e328 local
-sHatenaBlockSpawnPrizeShellPmf3 kind:data(any) addr:0x0214e330 local
-sHatenaBlockSpawnPrizeShellPmf4 kind:data(any) addr:0x0214e338 local
-sHatenaBlockSpawnPrize1UpPmf3 kind:data(any) addr:0x0214e340 local
-sHatenaBlockSpawnPrize1UpPmf4 kind:data(any) addr:0x0214e348 local
-sHatenaBlockSpawnPrizeStarPmf kind:data(any) addr:0x0214e350 local
-sHatenaBlockSpawnPrizeStarPmf2 kind:data(any) addr:0x0214e358 local
-sHatenaBlockSpawnPrizeStarPmf3 kind:data(any) addr:0x0214e360 local
-sHatenaBlockSpawnPrizeStarPmf4 kind:data(any) addr:0x0214e368 local
-sHatenaBlockSpawnPrizeCoinsPmf kind:data(any) addr:0x0214e370 local
-sHatenaBlockSpawnPrizeCoinsPmf2 kind:data(any) addr:0x0214e378 local
-sHatenaBlockSpawnPrizeCoinsPmf3 kind:data(any) addr:0x0214e380 local
-sHatenaBlockSpawnPrizeCoinsPmf4 kind:data(any) addr:0x0214e388 local
-sHatenaBlockSpawnPrizePowerUpItemPmf10 kind:data(any) addr:0x0214e390 local
-sHatenaBlockUpdatePoppedPmf kind:data(any) addr:0x0214e398 local
-sHatenaBlockEnterPoppedPmf kind:data(any) addr:0x0214e3a0 local
+s_hatena_block_update_bouncing_pmf kind:data(any) addr:0x0214e258 local
+s_hatena_block_update_idle_pmf kind:data(any) addr:0x0214e260 local
+s_hatena_block_enter_bouncing_pmf kind:data(any) addr:0x0214e268 local
+s_hatena_block_spawn_prize_scale_up_kinoko_pmf kind:data(any) addr:0x0214e270 local
+s_hatena_block_enter_idle_pmf kind:data(any) addr:0x0214e278 local
+s_hatena_block_spawn_prize_shell_pmf kind:data(any) addr:0x0214e280 local
+s_hatena_block_spawn_prize1_up_pmf kind:data(any) addr:0x0214e288 local
+s_hatena_block_spawn_prize_feather_pmf kind:data(any) addr:0x0214e290 local
+s_hatena_block_spawn_prize_scale_up_kinoko_pmf2 kind:data(any) addr:0x0214e298 local
+s_hatena_block_spawn_prize_feather_pmf2 kind:data(any) addr:0x0214e2a0 local
+s_hatena_block_spawn_prize_scale_up_kinoko_pmf3 kind:data(any) addr:0x0214e2a8 local
+s_hatena_block_spawn_prize_scale_up_kinoko_pmf4 kind:data(any) addr:0x0214e2b0 local
+s_hatena_block_spawn_prize_power_up_item_pmf kind:data(any) addr:0x0214e2b8 local
+s_hatena_block_spawn_prize_bob_omb_pmf kind:data(any) addr:0x0214e2c0 local
+s_hatena_block_spawn_prize_power_up_item_pmf2 kind:data(any) addr:0x0214e2c8 local
+s_hatena_block_spawn_prize_power_up_item_pmf3 kind:data(any) addr:0x0214e2d0 local
+s_hatena_block_spawn_prize_power_up_item_pmf4 kind:data(any) addr:0x0214e2d8 local
+s_hatena_block_spawn_prize_power_up_item_pmf5 kind:data(any) addr:0x0214e2e0 local
+s_hatena_block_spawn_prize_power_up_item_pmf6 kind:data(any) addr:0x0214e2e8 local
+s_hatena_block_spawn_prize_power_up_item_pmf7 kind:data(any) addr:0x0214e2f0 local
+s_hatena_block_spawn_prize_power_up_item_pmf8 kind:data(any) addr:0x0214e2f8 local
+s_hatena_block_spawn_prize_feather_pmf3 kind:data(any) addr:0x0214e300 local
+s_hatena_block_spawn_prize_feather_pmf4 kind:data(any) addr:0x0214e308 local
+s_hatena_block_spawn_prize_feather_pmf5 kind:data(any) addr:0x0214e310 local
+s_hatena_block_spawn_prize_shell_pmf2 kind:data(any) addr:0x0214e318 local
+s_hatena_block_spawn_prize1_up_pmf2 kind:data(any) addr:0x0214e320 local
+s_hatena_block_spawn_prize_power_up_item_pmf9 kind:data(any) addr:0x0214e328 local
+s_hatena_block_spawn_prize_shell_pmf3 kind:data(any) addr:0x0214e330 local
+s_hatena_block_spawn_prize_shell_pmf4 kind:data(any) addr:0x0214e338 local
+s_hatena_block_spawn_prize1_up_pmf3 kind:data(any) addr:0x0214e340 local
+s_hatena_block_spawn_prize1_up_pmf4 kind:data(any) addr:0x0214e348 local
+s_hatena_block_spawn_prize_star_pmf kind:data(any) addr:0x0214e350 local
+s_hatena_block_spawn_prize_star_pmf2 kind:data(any) addr:0x0214e358 local
+s_hatena_block_spawn_prize_star_pmf3 kind:data(any) addr:0x0214e360 local
+s_hatena_block_spawn_prize_star_pmf4 kind:data(any) addr:0x0214e368 local
+s_hatena_block_spawn_prize_coins_pmf kind:data(any) addr:0x0214e370 local
+s_hatena_block_spawn_prize_coins_pmf2 kind:data(any) addr:0x0214e378 local
+s_hatena_block_spawn_prize_coins_pmf3 kind:data(any) addr:0x0214e380 local
+s_hatena_block_spawn_prize_coins_pmf4 kind:data(any) addr:0x0214e388 local
+s_hatena_block_spawn_prize_power_up_item_pmf10 kind:data(any) addr:0x0214e390 local
+s_hatena_block_update_popped_pmf kind:data(any) addr:0x0214e398 local
+s_hatena_block_enter_popped_pmf kind:data(any) addr:0x0214e3a0 local
 _ZTI18daObjHatenaBlock_c kind:data(any) addr:0x0214e3a8
 _ZTS18daObjHatenaBlock_c kind:data(any) addr:0x0214e3b4
 g_profile_vs_item_block kind:data(any) addr:0x0214e3cc
@@ -198,7 +198,7 @@ _ZTV7daBmb_c kind:data(any) addr:0x0214e558
 @754 kind:data(any) addr:0x0214e60c
 _ZTS7daShl_c kind:data(any) addr:0x0214e614
 _ZTI7daShl_c kind:data(any) addr:0x0214e620
-g_profile_SHELL kind:data(any) addr:0x0214e62c
+g_profile_shell kind:data(any) addr:0x0214e62c
 _ZTV7daShl_c kind:data(any) addr:0x0214e650
 g_bk_tower_collision_file kind:bss addr:0x0214e6e0
 g_ki_hasira_dai_model_file kind:bss addr:0x0214e6e8
@@ -245,18 +245,18 @@ s_hatena_block_states kind:bss addr:0x0214e890
 s_hatena_block_prize_spawners kind:bss addr:0x0214e8c0
 g_bmb_walk_anim_file kind:bss addr:0x0214e9c0
 g_bmb_carry_anim_file kind:bss addr:0x0214e9c8
-sBmbWalkAnimFileDtorNode kind:bss addr:0x0214e9d0
-sBmbCarryAnimFileDtorNode kind:bss addr:0x0214e9dc
-sBmbCarryOffsetsRow3DtorNode kind:bss addr:0x0214e9e8
-sBmbCarryOffsetsRow1DtorNode kind:bss addr:0x0214e9f4
-sBmbCarryOffsetsRow2DtorNode kind:bss addr:0x0214ea00
-sBmbCarryOffsetsDtorNode kind:bss addr:0x0214ea0c
+s_bmb_walk_anim_file_dtor_node kind:bss addr:0x0214e9d0
+s_bmb_carry_anim_file_dtor_node kind:bss addr:0x0214e9dc
+s_bmb_carry_offsets_row3_dtor_node kind:bss addr:0x0214e9e8
+s_bmb_carry_offsets_row1_dtor_node kind:bss addr:0x0214e9f4
+s_bmb_carry_offsets_row2_dtor_node kind:bss addr:0x0214ea00
+s_bmb_carry_offsets_dtor_node kind:bss addr:0x0214ea0c
 g_bmb_carry_offsets kind:bss addr:0x0214ea18
-gBmbCarryOffsetsRow0Y kind:bss addr:0x0214ea1c
-gBmbCarryOffsetsRow0Z kind:bss addr:0x0214ea20
-gBmbCarryOffsetsRow1 kind:bss addr:0x0214ea24
-gBmbCarryOffsetsRow2 kind:bss addr:0x0214ea30
-gBmbCarryOffsetsRow3 kind:bss addr:0x0214ea3c
+g_bmb_carry_offsets_row0_y kind:bss addr:0x0214ea1c
+g_bmb_carry_offsets_row0_z kind:bss addr:0x0214ea20
+g_bmb_carry_offsets_row1 kind:bss addr:0x0214ea24
+g_bmb_carry_offsets_row2 kind:bss addr:0x0214ea30
+g_bmb_carry_offsets_row3 kind:bss addr:0x0214ea3c
 s_shell_ridden_state kind:bss addr:0x0214ea48
 s_shell_held_state kind:bss addr:0x0214ea58
 s_shell_idle_state kind:bss addr:0x0214ea68
