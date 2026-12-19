@@ -15,6 +15,13 @@
 #include "private/debugger_block.h"
 #include "nitro/hw/mmap_isd.h"
 
+#define ISD_EXMEMCNT_KEEP 0xffe3 /* REG_EXMEMCNT bits kept while the debugger bus is accessed */
+#define ISD_EXMEMCNT_SLOW 15   /* the bits ORed in: bits 0-3 set */
+
+#define ISD_BUS_CONTROL_ON  0x20 /* written to HW_ISD_BUS_CONTROL and mirrored in the debugger block */
+#define ISD_FLAG_CONSOLE_ENABLED 0x20000 /* Isd_IsDebuggerFlagSet: the console is enabled */
+#define VA_WORD_ALIGN_MASK  3
+
 /* optimize_for_size is this library's own build setting, not a matching lever:
    the ISD debug console and its soft-float helpers were shipped size-optimized. */
 #pragma optimize_for_size on
@@ -40,12 +47,12 @@ extern "C" {
 void Isd_BeginBusAccess(struct CardBusState* s){
   unsigned short v = REG_EXMEMCNT;
   s->exmemcnt = v;
-  REG_EXMEMCNT = (v & 0xffe3) | 15;
+  REG_EXMEMCNT = (v & ISD_EXMEMCNT_KEEP) | ISD_EXMEMCNT_SLOW;
   if(Isd_IsDebuggerFlagSet(1) != 0){
     s->ready = 1;
     s->busMirror = ((struct DebuggerBlock *)HW_ISD_RESERVED)->busMirror;
-    *(volatile unsigned short *)HW_ISD_BUS_CONTROL = 0x20;
-    ((struct DebuggerBlock *)HW_ISD_RESERVED)->busMirror = 0x20;
+    *(volatile unsigned short *)HW_ISD_BUS_CONTROL = ISD_BUS_CONTROL_ON;
+    ((struct DebuggerBlock *)HW_ISD_RESERVED)->busMirror = ISD_BUS_CONTROL_ON;
   }
 }
 }
@@ -98,13 +105,13 @@ void Isd_AssertPrintf(const char *fmt, ...) {
     S s;
     int *p;
 
-    if (Isd_IsDebuggerFlagSet(0x20000) != 0) {
+    if (Isd_IsDebuggerFlagSet(ISD_FLAG_CONSOLE_ENABLED) != 0) {
         s.f0 = 0;
         s.f3 = 0;
         s.f1 = -1;
         s.cb = (void *)ISDi_WriteToDebugRing;
 
-        p = (int *)(((int)&fmt) & ~3) + 1;
+        p = (int *)(((int)&fmt) & ~VA_WORD_ALIGN_MASK) + 1;
         ISDi_VFormat(&s, fmt, &p);
     }
 }

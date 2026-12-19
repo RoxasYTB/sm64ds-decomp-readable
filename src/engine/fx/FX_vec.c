@@ -5,6 +5,8 @@
 #include "nitro/cp/divider.h"
 #include "nitro/cp/sqrt.h"
 #include "nitro/fx/fx_vec.h"
+#include "nitro/fx/fx.h"
+#include "units.h"
 
 /* c = a + b, per axis (NitroSDK fx_vec.c). */
 
@@ -26,7 +28,7 @@ void VEC_Subtract(const VecFx32 *a, const VecFx32 *b, VecFx32 *c) {
 
 fx32 VEC_DotProduct(const VecFx32 *a, const VecFx32 *b) {
     long long sum = (long long)a->x * b->x + (long long)a->y * b->y + (long long)a->z * b->z;
-    return (fx32)((sum + 0x800) >> 12);
+    return (fx32)((sum + FX32_CONST(0.5)) >> FX32_SHIFT);
 }
 
 /* a x b, each component rounded back to 20.12 (NitroSDK fx_vec.c). */
@@ -34,9 +36,9 @@ void VEC_CrossProduct(const VecFx32 *a, const VecFx32 *b, VecFx32 *out) {
     long long cx = (long long)a->y * b->z - (long long)a->z * b->y;
     long long cy = (long long)a->z * b->x - (long long)a->x * b->z;
     long long cz = (long long)a->x * b->y - (long long)a->y * b->x;
-    out->x = (int)((cx + 0x800) >> 12);
-    out->y = (int)((cy + 0x800) >> 12);
-    out->z = (int)((cz + 0x800) >> 12);
+    out->x = (int)((cx + FX32_CONST(0.5)) >> FX32_SHIFT);
+    out->y = (int)((cy + FX32_CONST(0.5)) >> FX32_SHIFT);
+    out->z = (int)((cz + FX32_CONST(0.5)) >> FX32_SHIFT);
 }
 
 /* |v|: the squared length through the hardware square root, rounded back to
@@ -74,7 +76,7 @@ void VEC_Normalize(const VecFx32 *v, VecFx32 *out) {
     sq += (s64)v->y * v->y;
     sq += (s64)v->z * v->z;
 
-    CP_SetDiv64_64((u64)0x1000000 << 32, sq);
+    CP_SetDiv64_64((u64)FX32_ONE * FX32_ONE << 32, sq);
     sq <<= 2;
     CP_SetSqrt64(sq);
 
@@ -103,7 +105,7 @@ void VEC_Fx16Normalize(const VecFx16 *in, VecFx16 *out) {
     sq += (in->y * in->y);
     sq += (in->z * in->z);
 
-    CP_SetDiv64_64((u64)0x1000000 << 32, sq);
+    CP_SetDiv64_64((u64)FX32_ONE * FX32_ONE << 32, sq);
     CP_SetSqrt64(sq << 2);
 
     sqrtResult = CP_GetSqrtResult32();
