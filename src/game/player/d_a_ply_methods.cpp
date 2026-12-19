@@ -1045,6 +1045,43 @@ extern int Slope_IsSteep(unsigned int sel, int r1);
 
 #define PLY_NO_FLOOR_Y 0x80000000 /* floor/water/toxic height probe sentinel: the probe hit nothing */
 
+#define FLOOR_CLASS_NORMAL                     0 /* mFloorClass: default slipperiness */
+#define FLOOR_CLASS_GRIPPY_A                   1 /* mFloorClass: no slope acceleration; the class SetFloorSurfaceInfo latches on */
+#define FLOOR_CLASS_GRIPPY_B                   2 /* mFloorClass: no slope acceleration (a crawling player on a flat floor counts as this) */
+#define FLOOR_CLASS_SLIPPERY                   3 /* mFloorClass: slippery */
+#define FLOOR_CLASS_VERY_SLIPPERY_A            4 /* mFloorClass: very slippery, same tables as B */
+#define FLOOR_CLASS_VERY_SLIPPERY_B            5 /* mFloorClass: very slippery; ShouldBeginSliding slides at once */
+#define QUICKSAND_JUMP_TIMER_FRAMES            2 /* mQuicksandJumpTimer after landing in quicksand */
+#define WATER_ENTRY_WALK_TIMER_FRAMES          15 /* mWalkTimer set when entering water */
+#define SWIM_ENTRY_JUMP_COMBO_FRAMES           20 /* mJumpComboTimer set when entering water to swim */
+#define RACE_TIMER_CLOCK_HZ                    33514000 /* the bus clock, which gRaceTimer's ticks are a 1/64th of */
+#define RACE_STAR_TIME_LIMIT_SECONDS           20 /* the race reward star only appears within this time */
+#define LOW_HEALTH_ALARM_MAX                   2 /* health at or below which the alarm loop plays */
+#define PLAYER_HEALTH_UNIT                     0x100 /* one unit of gPlayerHealth (GetHealth reads it shifted right by 8) */
+#define TOXIC_DAMAGE_INTERVAL_FRAMES           64 /* mDamageTickTimer between toxic gas hurts */
+#define QUICKSAND_RUN_TIMER_FRAMES             30 /* mQuicksandRunTimer */
+#define WATER_RUN_TIMER_FAST_FRAMES            60 /* mWaterRunTimer when entering fast enough */
+#define WATER_RUN_TIMER_SLOW_FRAMES            30 /* mWaterRunTimer when entering slower, and the cap once slow */
+#define SPLINE_NUM_CONTROL_POINTS              4 /* keyframes blended by AnimSplinePoll */
+#define SPLINE_SPEED_DIVISOR                   1000 /* keyframe speed is in thousandths of a keyframe per frame */
+#define JUMBO_STAR_DUST_FRAME_A                0x6d /* jumbo star fly anim: first frame with a dust puff */
+#define JUMBO_STAR_DUST_FRAME_B                0x8d /* jumbo star fly anim: second frame with a dust puff */
+#define JUMBO_STAR_VOICE_FRAME_A               0x77 /* jumbo star fly anim: frame of NCS_SE_VO_JUMP_M0 */
+#define JUMBO_STAR_VOICE_FRAME_B               0x97 /* jumbo star fly anim: frame of NCS_SE_VO_JUMP_B0 */
+#define OPENING_WIPE_WAIT_FRAMES               38 /* mStateWaitTimer after OpenCircleWipe in the opening */
+#define RESPAWN_TIMER_FRAMES                   10 /* mStateTimer when a respawn starts */
+#define PLAYER_EVENT_FREEZE_FRAMES             10 /* mEventWait before the event message opens */
+#define FIRST_CAP_SOUND_OBJ_TYPE               5 /* SpawnSoundObj argument for the first-cap event */
+#define FIRST_CAP_SOUND_ID                     0x2a /* sound object id the first-cap event watches */
+#define KUPPA_MSG_BGM_FRAMES                   30 /* StartKuppaMsgBgm duration */
+#define PLAYER_EVENT_BOMBHEI_MAP               7 /* event of SUBLEVEL_BOMBHEI_MAP */
+#define PLAYER_EVENT_BATTAN_KING_MAP           8 /* event of SUBLEVEL_BATTAN_KING_MAP */
+#define PLAYER_EVENT_SNOW_MT                   9 /* event of SUBLEVEL_SNOW_MT (entrance 0) */
+#define PLAYER_EVENT_FIRE_LAND                 10 /* event of SUBLEVEL_FIRE_LAND (entrance 0) */
+#define PLAYER_EVENT_KOOPA1_MAP                11 /* event of SUBLEVEL_KOOPA1_MAP (entrance 0) */
+#define PLAYER_EVENT_HABATAKE                  12 /* event of SUBLEVEL_HABATAKE */
+
+
 #define ANIM_ED_NOD_PARTICLE_FRAME             0x1e /* PLAYER_ANIM_ED_NOD: frame from which the particle shows */
 #define SCRIPT_WINGS_FRAMES                    408 /* wing cap time given by the Kuppa script command */
 #define SCRIPT_POS_Y_OFFSET                    2 /* script position record: u16 y, in whole units (shifted by 12) */
@@ -2945,19 +2982,19 @@ int daPly_c::GetHealth() {
 int daPly_c::GetSlopeDecel(int decelCoef) {
     int factor;
     switch (GetFloorClass()) {
-    case 4:
-    case 5:
+    case FLOOR_CLASS_VERY_SLIPPERY_A:
+    case FLOOR_CLASS_VERY_SLIPPERY_B:
         factor = 0x199;
         break;
-    case 3:
+    case FLOOR_CLASS_SLIPPERY:
         factor = 0x599;
         break;
     default:
-    case 0:
+    case FLOOR_CLASS_NORMAL:
         factor = FX32_CONST(1);
         break;
-    case 1:
-    case 2:
+    case FLOOR_CLASS_GRIPPY_A:
+    case FLOOR_CLASS_GRIPPY_B:
         factor = FX32_CONST(1);
         break;
     }
@@ -3189,14 +3226,14 @@ int daPly_c::UpdateQuicksand() {
         return 0;
     }
 
-    inc = 0x400;
+    inc = FX32_CONST(0.25);
     if (this->IsState(daPly_c::ST_WAIT) || this->IsState(St_WaitQuicksand)) {
-        inc = 0x800;
+        inc = FX32_CONST(0.5);
     }
 
     if (this->IsState(St_Land)) {
         if (WasState(&St_JumpQuicksand) == 0) {
-            mQuicksandJumpTimer = 2;
+            mQuicksandJumpTimer = QUICKSAND_JUMP_TIMER_FRAMES;
         }
     }
 
@@ -3294,7 +3331,7 @@ int daPly_c::GetFloorClass() {
     int r4 = this->mFloorClass;
     if (this->IsState(St_Crawl) && this->mFloorNormal.y > FX32_CONST(0.5)) {
         if (r4 == 0)
-            r4 = 2;
+            r4 = FLOOR_CLASS_GRIPPY_B;
     }
     return r4;
 }
@@ -3325,7 +3362,7 @@ void daPly_c::BeginSliding(u32 arg) {
 int daPly_c::ShouldBeginSliding() {
     unsigned short aboveSlide = mStateFlags & PLAYER_SF_ON_SLIPPERY_FLOOR;
     if (aboveSlide) {
-        if (mFloorClass == 5)
+        if (mFloorClass == FLOOR_CLASS_VERY_SLIPPERY_B)
             return 1;
         if (this->mHorzSpeed < 0)
             return 1;
@@ -3352,7 +3389,7 @@ int daPly_c::ApplySlopeAccel() {
     angDiff = AngleDiff(mFloorAngle, this->mPrevAngle.y);
 
     if (mWalkTimer != 0) {
-        if (mFloorClass == 0)
+        if (mFloorClass == FLOOR_CLASS_NORMAL)
             return mFloorClass;
     }
 
@@ -3365,24 +3402,24 @@ int daPly_c::ApplySlopeAccel() {
     if (!this->IsState(St_DeadHit))
         sel = GetFloorClass();
     if (this->IsState(St_Shell)) {
-        if (sel == 4)
+        if (sel == FLOOR_CLASS_VERY_SLIPPERY_A)
             sel = 0;
     }
 
     switch (sel) {
-    case 4:
-    case 5:
-        slopeAccel = 0x54cc;
+    case FLOOR_CLASS_VERY_SLIPPERY_A:
+    case FLOOR_CLASS_VERY_SLIPPERY_B:
+        slopeAccel = 0x54cc; // slope accel, very slippery floors
         break;
-    case 3:
-        slopeAccel = 0x2b33;
+    case FLOOR_CLASS_SLIPPERY:
+        slopeAccel = 0x2b33; // slope accel, slippery floors
         break;
-    case 0:
+    case FLOOR_CLASS_NORMAL:
     default:
-        slopeAccel = 0x1b33;
+        slopeAccel = 0x1b33; // slope accel, normal floors
         break;
-    case 1:
-    case 2:
+    case FLOOR_CLASS_GRIPPY_A:
+    case FLOOR_CLASS_GRIPPY_B:
         slopeAccel = 0;
         break;
     }
@@ -3454,7 +3491,7 @@ int daPly_c::UpdateSliding(int arg) {
 
     a = 0;
     b = a;
-    if (gControllerInputs[gActivePlayerSlot].mag >= 0x200) {
+    if (gControllerInputs[gActivePlayerSlot].mag >= FX32_CONST(0.125)) {
         s16 d = (s16)(this->mDesiredAngleY - this->mPrevAngle.y);
         int j = ((u16)d >> 4) * 2;
         a = FX_SinCosTable_[j + 1];
@@ -3462,7 +3499,7 @@ int daPly_c::UpdateSliding(int arg) {
     }
 
     t = Slope_GetSlideLossFactor(this->GetFloorClass());
-    t = t + FX_MUL(gControllerInputs[gActivePlayerSlot].mag, FX_MUL(a, 0x52));
+    t = t + FX_MUL(gControllerInputs[gActivePlayerSlot].mag, FX_MUL(a, 0x52)); // sideways stick push added to the slide loss factor
 
     v = Slope_GetSlideAccel(this->GetFloorClass());
     {
@@ -3476,22 +3513,22 @@ int daPly_c::UpdateSliding(int arg) {
         if (gControllerInputs[gActivePlayerSlot].touching != 0) {
             int m = (b < 0) ? -b : b;
             s16 s2;
-            if (m < 0x100)
+            if (m < FX32_CONST(0.0625))
                 b = 0;
             s2 = gControllerInputs[gActivePlayerSlot].mag;
-            if (s2 < 0x400)
-                mAngleYSpeed = FX_MUL(b, 0x64);
-            else if (s2 < 0x800)
-                mAngleYSpeed = FX_MUL(b, 0xC8);
-            else if (s2 < 0xC00)
-                mAngleYSpeed = FX_MUL(b, 0x190);
+            if (s2 < FX32_CONST(0.25))
+                mAngleYSpeed = FX_MUL(b, 0x64); // turn rate while sliding, stick below 1/4
+            else if (s2 < FX32_CONST(0.5))
+                mAngleYSpeed = FX_MUL(b, 0xC8); // turn rate while sliding, stick below 1/2
+            else if (s2 < FX32_CONST(0.75))
+                mAngleYSpeed = FX_MUL(b, 0x190); // turn rate while sliding, stick below 3/4
             else
-                mAngleYSpeed = FX_MUL(b, 0x300);
+                mAngleYSpeed = FX_MUL(b, 0x300); // turn rate while sliding, stick over 3/4
         } else {
-            mAngleYSpeed = FX_MUL(b, 0x220);
+            mAngleYSpeed = FX_MUL(b, 0x220); // turn rate while sliding without the stick touched
         }
     } else {
-        mAngleYSpeed = (int)((((long long)b << 8) + 0x800) >> 12);
+        mAngleYSpeed = (int)((((long long)b << 8) + 0x800) >> 12); // b / 16, rounded
     }
 
     slide.x = FX_MUL(v, FX_SinCosTable_[((u16)mFloorAngle >> 4) * 2]);
@@ -3578,13 +3615,13 @@ int daPly_c::FloorIsSlippery() {
     if (floorDist >= FX32_CONST(80))
         return 0;
     switch (GetFloorClass()) {
-    case 4: t = 0xfc1; break;
-    case 5: t = 0xfff; break;
-    case 3: t = 0xf04; break;
+    case FLOOR_CLASS_VERY_SLIPPERY_A: t = 0xfc1; break; // floor normal.y at or below which a very slippery floor A is slippery
+    case FLOOR_CLASS_VERY_SLIPPERY_B: t = 0xfff; break; // same threshold, very slippery floor B
+    case FLOOR_CLASS_SLIPPERY: t = 0xf04; break; // same threshold, slippery floor
     default:
-    case 0: t = 0xc9b; break;
-    case 1:
-    case 2: t = 0; break;
+    case FLOOR_CLASS_NORMAL: t = 0xc9b; break; // same threshold, normal floor
+    case FLOOR_CLASS_GRIPPY_A:
+    case FLOOR_CLASS_GRIPPY_B: t = 0; break;
     }
     if (mFloorNormal.y <= t) {
         (this->mStateFlags) |= PLAYER_SF_ON_SLIPPERY_FLOOR;
@@ -3629,12 +3666,12 @@ int daPly_c::CheckWaterEntry(int y) {
 
     if (this->TryNoControlSplash()) return 1;
 
-    this->mWalkTimer = 15;
+    this->mWalkTimer = WATER_ENTRY_WALK_TIMER_FRAMES;
     if (this->mIsMetal != 0 || this->mIsMega != 0) {
         this->ChangeState(St_MetalWaterGround);
     } else {
         this->ChangeState(St_Swim);
-        this->mJumpComboTimer = 20;
+        this->mJumpComboTimer = SWIM_ENTRY_JUMP_COMBO_FRAMES;
     }
 
     SpawnWaterSplash();
@@ -3687,13 +3724,13 @@ int daPly_c::CheckGroundEvents() {
         gRaceTimer.StopTimer();
         {
             unsigned long long t = gRaceTimer.GetTime();
-            if (((t << 6) / 0x1ff6210) > 0x14) {
+            if (((t << 6) / RACE_TIMER_CLOCK_HZ) > RACE_STAR_TIME_LIMIT_SECONDS) {
                 break;
             }
         }
         {
             Vector3 pos(mPos.x, mPos.y + FX32_CONST(130), mPos.z);
-            Spawn(daPly_ACTOR_STAR, 0x42, pos, 0, this->mAreaId, -1);
+            Spawn(daPly_ACTOR_STAR, 0x42, pos, 0, this->mAreaId, -1); // param of the race reward star
         }
         break;
     }
@@ -3778,7 +3815,7 @@ void daPly_c::UpdateToxicDamage() {
                 return;
             if (mIsAirborne != 0)
                 return;
-            if (this->GetHealth() <= 2)
+            if (this->GetHealth() <= LOW_HEALTH_ALARM_MAX)
                 mSurfaceSoundHandle =
                     Sound::PlayLong(mSurfaceSoundHandle, 2, NCS_SE_SYS_ALARM_LV, mCamSpacePos, 0);
             if (mDamageTickTimer != 0) {
@@ -3794,9 +3831,9 @@ void daPly_c::UpdateToxicDamage() {
                     return;
             }
             Sound::PlayCharVoice(mCharacter, NCS_SE_VO_DAMAGE_S, mCamSpacePos);
-            if (TakeDamage(0x100, 0) != 0 && this->GetHealth() == 0)
+            if (TakeDamage(PLAYER_HEALTH_UNIT, 0) != 0 && this->GetHealth() == 0)
                 Die(PLAYER_DEATH_TOXIC_GAS);
-            mDamageTickTimer = 64;
+            mDamageTickTimer = TOXIC_DAMAGE_INTERVAL_FRAMES;
             return;
         }
     }
@@ -3874,7 +3911,7 @@ void daPly_c::SetFloorSurfaceInfo(const dBgPi &hit) {
     mFloorCameraBehavior = hit.surface.clps.GetCameraBehavior();
     mFloorViewID = hit.surface.clps.GetViewID();
     mGroundSoundType = hit.surface.clps.GetSoundType();
-    if (mFloorClass == 1)
+    if (mFloorClass == FLOOR_CLASS_GRIPPY_A)
         return;
     mFloorClass = hit.surface.clps.GetFloorClass();
     hit.surface.CopyNormalTo(v);
@@ -3996,7 +4033,7 @@ int daPly_c::TryEnterOnWall(int ang) {
     a = (int)(a + DEG(180));
     d = AngleDiff(this->mDesiredAngleY, (s16)a);
     if (d < DEG(90)) {
-        if (d < 0x1555) {
+        if (d < DEG(30)) {
             if (this->IsState(St_OnWall)) {
                 if (this->mStateStep == ON_WALL_STEP_PUSH) return 0;
             }
@@ -4167,7 +4204,7 @@ int daPly_c::SnapToFloorAlongLine(Vector3 *p1, Vector3 *p2) {
     dBgCh_Lin line;
     line.SetObjAndLine(*p1, *p2, this);
     if (line.DetectClsn()) {
-        if (line.surface.clps.GetFloorClass() == 1) {
+        if (line.surface.clps.GetFloorClass() == FLOOR_CLASS_GRIPPY_A) {
             ::Vector3 clsnPos = line.GetClsnPos();
             mPos.x = clsnPos.x;
             mPos.y = clsnPos.y;
@@ -4214,7 +4251,7 @@ int daPly_c::SnapToFloor() {
 
     if (this->IsState(St_Walk) || this->IsState(St_TurnAround) || this->IsState(St_Shell) || (this->IsState(St_HoldLight) && (this->IsAnim(PLAYER_ANIM_CARRY_WAIT) | this->IsAnim(PLAYER_ANIM_N_CARRY_WAIT)) == 0) || this->IsState(St_Crouch) || this->IsState(St_Crawl) || this->IsState(St_BurnFire))
     {
-        if (mFloorClass == 1 && mFloorNormal.y < 0xfff) {
+        if (mFloorClass == FLOOR_CLASS_GRIPPY_A && mFloorNormal.y < 0xfff) {
             p644 = mGroundY;
             p60 = this->mPos.y;
             d = p60 - p644;
@@ -4379,10 +4416,10 @@ void daPly_c::ArmQuicksandRunTimer() {
     if ((flags & QUICKSAND_RUN_ON_SAND) && !(flags & QUICKSAND_RUN_LATCHED)) {
         if (this->mHorzSpeed >= ScaleByCharFactor(FX32_CONST(40))) {
             if (this->IsState(St_Walk)) {
-                mQuicksandRunTimer = 30;
+                mQuicksandRunTimer = QUICKSAND_RUN_TIMER_FRAMES;
             } else if (this->IsState(St_Fall) && this->mSpeed.y < 0 &&
                        (this->mPeakY - this->mPos.y) < FX32_CONST(100)) {
-                mQuicksandRunTimer = 30;
+                mQuicksandRunTimer = QUICKSAND_RUN_TIMER_FRAMES;
             }
         }
         mQuicksandRunFlags = QUICKSAND_RUN_LATCHED;
@@ -4419,9 +4456,9 @@ void daPly_c::ArmWaterRunTimer() {
 
         limit = ScaleByCharFactor(FX32_CONST(32));
         if (mHorzSpeed >= limit)
-            mWaterRunTimer = 60;
+            mWaterRunTimer = WATER_RUN_TIMER_FAST_FRAMES;
         else
-            mWaterRunTimer = 30;
+            mWaterRunTimer = WATER_RUN_TIMER_SLOW_FRAMES;
         mWaterRunLatch = 1;
         return;
     }
@@ -4446,8 +4483,8 @@ void daPly_c::ArmWaterRunTimer() {
         int limit2 = ScaleByCharFactor(FX32_CONST(40));
 
         if (mHorzSpeed < limit2) {
-            if (mWaterRunTimer >= 30)
-                mWaterRunTimer = 30;
+            if (mWaterRunTimer >= WATER_RUN_TIMER_SLOW_FRAMES)
+                mWaterRunTimer = WATER_RUN_TIMER_SLOW_FRAMES;
         }
 
         mFloorNormal.z = 0;
@@ -4508,7 +4545,7 @@ void daPly_c::UpdateGroundCollision() {
     if (mSkipGroundUpdate != 0)
         return;
     mSlideType = 0;
-    if (mFloorClass == 5)
+    if (mFloorClass == FLOOR_CLASS_VERY_SLIPPERY_B)
         mSlideType = 1;
     if (SnapToFloor() == 0) {
         dBgCh_Actr_SetMaxNormalY(&mMeshClsn, FX32_CONST(1));
@@ -4592,7 +4629,7 @@ void daPly_c::PlayLandingSoundOnce() {
 /* SM64's anim_spline_poll: blend the current four keyframes into out,
    advance, and return 1 once the path has run out. */
 int daPly_c::AnimSplinePoll(int *out) {
-    fx32 weights[4];
+    fx32 weights[SPLINE_NUM_CONTROL_POINTS];
     int i;
     int ret;
     EndingFlyPoint *row;
@@ -4604,13 +4641,13 @@ int daPly_c::AnimSplinePoll(int *out) {
     SplineGetWeights(weights);
 
     row = &gJumboStarKeyframes[mSplineKeyframe];
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < SPLINE_NUM_CONTROL_POINTS; i++) {
         out[0] += weights[i] * row[i].x;
         out[1] += weights[i] * row[i].y;
         out[2] += weights[i] * row[i].z;
     }
 
-    mSplineKeyframeFraction += (row[0].speed << 12) / 1000;
+    mSplineKeyframeFraction += (row[0].speed << 12) / SPLINE_SPEED_DIVISOR;
     if (mSplineKeyframeFraction >= FX32_CONST(1)) {
         mSplineKeyframe++;
         mSplineKeyframeFraction -= FX32_CONST(1);
@@ -4659,40 +4696,40 @@ void daPly_c::SplineGetWeights(fx32 *out) {
     switch (mSplineState) {
     case 0: break;
     case CURVE_BEGIN_1: {
-        int a = FX(t, 0x3000);
-        int b = FX(t3, 0x1c00);
-        int c = FX(t2, 0x4800);
+        int a = FX(t, 0x3000); // cubic spline basis weight
+        int b = FX(t3, 0x1c00); // cubic spline basis weight
+        int c = FX(t2, 0x4800); // cubic spline basis weight
         out[0] = u3;
         out[1] = a + (b - c);
-        out[2] = FX(t2, 0x1800) - FX(t3, 0xeaa);
-        out[3] = FX(t3, 0x2aa);
+        out[2] = FX(t2, 0x1800) - FX(t3, 0xeaa); // cubic spline basis weight
+        out[3] = FX(t3, 0x2aa); // cubic spline basis weight
         break;
     }
     case CURVE_BEGIN_2: {
-        out[0] = FX(u3, 0x400);
-        out[1] = FX(t, 0x400) + (FX(t3, 0x955) - FX(t2, 0x1400)) + 0x955;
-        out[2] = FX(t, 0x800) + (FX(t2, 0x800) - FX(t3, 0x800)) + 0x2aa;
-        out[3] = FX(t3, 0x2aa);
+        out[0] = FX(u3, 0x400); // cubic spline basis weight
+        out[1] = FX(t, 0x400) + (FX(t3, 0x955) - FX(t2, 0x1400)) + 0x955; // cubic spline basis weight
+        out[2] = FX(t, 0x800) + (FX(t2, 0x800) - FX(t3, 0x800)) + 0x2aa; // cubic spline basis weight
+        out[3] = FX(t3, 0x2aa); // cubic spline basis weight
         break;
     }
     case CURVE_MIDDLE: {
-        out[0] = FX(u3, 0x2aa);
-        out[1] = FX(t3, 0x800) - t2 + 0xaaa;
-        out[2] = FX(t, 0x800) + (FX(t2, 0x800) - FX(t3, 0x800)) + 0x2aa;
-        out[3] = FX(t3, 0x2aa);
+        out[0] = FX(u3, 0x2aa); // cubic spline basis weight
+        out[1] = FX(t3, 0x800) - t2 + 0xaaa; // cubic spline basis weight
+        out[2] = FX(t, 0x800) + (FX(t2, 0x800) - FX(t3, 0x800)) + 0x2aa; // cubic spline basis weight
+        out[3] = FX(t3, 0x2aa); // cubic spline basis weight
         break;
     }
     case CURVE_END_1: {
-        out[0] = FX(u3, 0x2aa);
-        out[1] = FX(u, 0x800) + (FX(u2, 0x800) - FX(u3, 0x800)) + 0x2aa;
-        out[2] = FX(u, 0x400) + (FX(u3, 0x955) - FX(u2, 0x1400)) + 0x955;
-        out[3] = FX(t3, 0x400);
+        out[0] = FX(u3, 0x2aa); // cubic spline basis weight
+        out[1] = FX(u, 0x800) + (FX(u2, 0x800) - FX(u3, 0x800)) + 0x2aa; // cubic spline basis weight
+        out[2] = FX(u, 0x400) + (FX(u3, 0x955) - FX(u2, 0x1400)) + 0x955; // cubic spline basis weight
+        out[3] = FX(t3, 0x400); // cubic spline basis weight
         break;
     }
     case CURVE_END_2: {
-        out[0] = FX(u3, 0x2aa);
-        out[1] = FX(u2, 0x1800) - FX(u3, 0xeaa);
-        out[2] = FX(u, 0x3000) + (FX(u3, 0x1c00) - FX(u2, 0x4800));
+        out[0] = FX(u3, 0x2aa); // cubic spline basis weight
+        out[1] = FX(u2, 0x1800) - FX(u3, 0xeaa); // cubic spline basis weight
+        out[2] = FX(u, 0x3000) + (FX(u3, 0x1c00) - FX(u2, 0x4800)); // cubic spline basis weight
         out[3] = t3;
         break;
     }
@@ -4793,14 +4830,14 @@ int daPly_c::JumboStarCutsceneTakingOff() {
         SpawnJumboStarFlyParticles(&particleOffset);
         dExtFrameCtrl_c &anim = *mModels.mBodyModels[GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0)];
         r5 = (unsigned int)(anim.currFrame << 4) >> 0x10;
-        if (r5 == 0x6d || r5 == 0x8d) {
+        if (r5 == JUMBO_STAR_DUST_FRAME_A || r5 == JUMBO_STAR_DUST_FRAME_B) {
             Particle::RunningSlidingDustAt(this->mPos.x, this->mPos.y, this->mPos.z);
         }
         switch (r5) {
-        case 0x77:
+        case JUMBO_STAR_VOICE_FRAME_A:
             Sound::PlayCharVoice(mCharacter, NCS_SE_VO_JUMP_M0, mCamSpacePos);
             break;
-        case 0x97:
+        case JUMBO_STAR_VOICE_FRAME_B:
             Sound::PlayCharVoice(mCharacter, NCS_SE_VO_JUMP_B0, mCamSpacePos);
             break;
         }
@@ -4924,7 +4961,7 @@ void daPly_c::StartWalk() {
 /* The opening Lakitu (daC_Jugem_c) calls it at its frame 50: plays op_wait. */
 int daPly_c::StartOpeningWait() {
     this->SetAnim(PLAYER_ANIM_OP_WAIT, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
-    mStateStep = 2;
+    mStateStep = OPENING_STEP_STAND_UP;
     return 2;
 }
 
@@ -4956,7 +4993,7 @@ int daPly_c::St_Respawn_Main() {
                 mVertAccel = -FX32_CONST(4);
                 if (mPlayerNo == gLocalPlayerId) {
                     OpenCircleWipe();
-                    mStateWaitTimer = 38;
+                    mStateWaitTimer = OPENING_WIPE_WAIT_FRAMES;
                 }
             }
         } else {
@@ -5013,7 +5050,7 @@ int daPly_c::St_Respawn_Init() {
     mHorzSpeed = 0;
     mSpeed.y = mHorzSpeed;
     mVertAccel = 0;
-    mStateTimer = 10;
+    mStateTimer = RESPAWN_TIMER_FRAMES;
     return 1;
 }
 
@@ -5047,7 +5084,7 @@ int daPly_c::UpdateEvent() {
     case PLAYER_EVENT_STEP_FREEZE:
         mFlags |= ACTOR_UPDATE_MASK_TALK;
         gNextActorUpdateMask |= ACTOR_UPDATE_MASK_TALK;
-        mEventWait = 10;
+        mEventWait = PLAYER_EVENT_FREEZE_FRAMES;
         mEventStep++;
         break;
     case PLAYER_EVENT_STEP_OPEN_MESSAGE:
@@ -5057,7 +5094,7 @@ int daPly_c::UpdateEvent() {
         }
         Message::OpenMessage(sEventMessages[mEventId - 1]);
         if (mEventId == PLAYER_EVENT_FIRST_CAP) {
-            mAttachedActor = SpawnSoundObj(5);
+            mAttachedActor = SpawnSoundObj(FIRST_CAP_SOUND_OBJ_TYPE);
         }
         mEventStep++;
         break;
@@ -5074,7 +5111,7 @@ int daPly_c::UpdateEvent() {
         p->SetDefaultState(mPlayerNo);
         if (mEventId == PLAYER_EVENT_FIRST_CAP) {
             daSoundObj_c *obj = (daSoundObj_c *)mAttachedActor;
-            if (obj->mSoundID == 0x2a) {
+            if (obj->mSoundID == FIRST_CAP_SOUND_ID) {
                 obj->mCounterLimit = 0;
             }
         }
@@ -5164,7 +5201,7 @@ int daPly_c::TryStartLevelEntryEvent() {
             static Vector3 sLevelIntroOff(0, FX32_CONST(150), FX32_CONST(100));
             Vec3_RotateYAndTranslate(&pos, &mPos, this->mAngle.y, &sLevelIntroOff);
             this->ShowMessage(*this, 0x177, &pos, 2, 2);
-            daDoor_c::StartKuppaMsgBgm(0x1e);
+            daDoor_c::StartKuppaMsgBgm(KUPPA_MSG_BGM_FRAMES);
             daDoor_c::UpdateKuppaMsgBgm();
             PlayBank3SoundAtPosition(NCS_SE_SCT_KPP_MESSAGE_MUTE, &mCamSpacePos);
             mPlayMusicAfterTalk = 1;
@@ -5172,24 +5209,24 @@ int daPly_c::TryStartLevelEntryEvent() {
         }
         break;
     case SUBLEVEL_BOMBHEI_MAP:
-        r4val = 7;
+        r4val = PLAYER_EVENT_BOMBHEI_MAP;
         break;
     case SUBLEVEL_BATTAN_KING_MAP:
-        r4val = 8;
+        r4val = PLAYER_EVENT_BATTAN_KING_MAP;
         break;
     case SUBLEVEL_SNOW_MT:
         if (gCurrentEntranceId == 0) {
-            r4val = 9;
+            r4val = PLAYER_EVENT_SNOW_MT;
         }
         break;
     case SUBLEVEL_FIRE_LAND:
         if (gCurrentEntranceId == 0) {
-            r4val = 10;
+            r4val = PLAYER_EVENT_FIRE_LAND;
         }
         break;
     case SUBLEVEL_KOOPA1_MAP:
         if (gCurrentEntranceId == 0) {
-            r4val = 11;
+            r4val = PLAYER_EVENT_KOOPA1_MAP;
             Sound_PlayBank2_2D(NCS_SE_SYS_KUPPA_LAUGH);
         }
         break;
@@ -5197,7 +5234,7 @@ int daPly_c::TryStartLevelEntryEvent() {
         if (gSaveBlock.file.flags1 & FILE_FLAGS1_QUESTION_SWITCH_PRESSED) {
             return 0;
         }
-        r4val = 12;
+        r4val = PLAYER_EVENT_HABATAKE;
         break;
     }
 
@@ -5696,7 +5733,7 @@ int daPly_c::HitByBowserLanding(unsigned char arg) {
     if (this->IsVulnerable() == 0)
         return 0;
     this->mStateStep = arg;
-    if (this->mStateStep == 0 && this->TakeDamage(0x300, 1) != 0) {
+    if (this->mStateStep == 0 && this->TakeDamage(3 * PLAYER_HEALTH_UNIT, 1) != 0) {
         this->ChangeState(St_DeadHit);
         return 1;
     }
@@ -6215,7 +6252,7 @@ int daPly_c::St_Squish_Main() {
                 mStateStep = SQUISH_STEP_FLAT;
                 mStateArg = 1;
                 if (mIsMetal == 0) {
-                    if (TakeDamage(0x300, 1) != 0)
+                    if (TakeDamage(3 * PLAYER_HEALTH_UNIT, 1) != 0)
                         mStateArg = 2;
                 }
                 {
@@ -6981,7 +7018,7 @@ void daPly_c::StartLevelEntry(int i) {
             break;
         }
         Heal(-0x880);
-        Heal(0x100);
+        Heal(PLAYER_HEALTH_UNIT);
     } else if (g == 1) {
         if (mStateStep == LEVEL_ENTER_FALL) {
             mStateStep = LEVEL_ENTER_FALL_WITH_STAR;
@@ -9096,7 +9133,7 @@ int daPly_c::St_Shell_Main() {
     if (mMeshClsn.IsOnWall()) {
         int ang = cstd::atan2(mWallNormal.x, mWallNormal.z);
         if (AngleDiff(ang, mPrevAngle.y) > DEG(135)) {
-            if (mMeshClsn.GetWallResult()->surface.clps.GetFloorClass() != 1) {
+            if (mMeshClsn.GetWallResult()->surface.clps.GetFloorClass() != FLOOR_CLASS_GRIPPY_A) {
                 flag = 1;
             }
         }
@@ -10207,7 +10244,7 @@ int daPly_c::UpdateSwimHealth() {
     if (IsHeadUnderwater() == 0 && snowWater == 0) {
         mAirDrainCounter = 0;
         if (mWalkTimer == 0) {
-            Heal(0x100);
+            Heal(PLAYER_HEALTH_UNIT);
             mWalkTimer = 15;
         }
         return 0;
@@ -10228,7 +10265,7 @@ int daPly_c::UpdateSwimHealth() {
 
     if (mAirDrainCounter >= drainPeriod) {
         mAirDrainCounter = 0;
-        if (TakeDamage(0x100, 0) != 0) {
+        if (TakeDamage(PLAYER_HEALTH_UNIT, 0) != 0) {
             DropHeldObj();
             Die(PLAYER_DEATH_OUT_OF_AIR);
             return 1;
@@ -12795,7 +12832,7 @@ void daPly_c::UpdateWalkAnim() {
         } else if (this->mStateStep >= 0x17) {
             this->mStateStep = 0x17;
             SetAnim(PLAYER_ANIM_SOFT_STEP, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, BodyAnimFrame(this));
-        } else if (this->mFloorClass == 4 && gControllerInputs[gActivePlayerSlot].mag == 0) {
+        } else if (this->mFloorClass == FLOOR_CLASS_VERY_SLIPPERY_A && gControllerInputs[gActivePlayerSlot].mag == 0) {
             Particle::RunningSlidingDustAt(this->mPos.x, this->mPos.y, this->mPos.z);
             SetAnim(PLAYER_ANIM_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
         } else if (this->mIsWalkPace != 0) {
@@ -13032,7 +13069,7 @@ int daPly_c::St_BurnLava_Init() {
     if (WasState(&St_BurnLava) == 0) {
         mStateArg = 0;
     }
-    TakeDamage(0x300, 1);
+    TakeDamage(3 * PLAYER_HEALTH_UNIT, 1);
     Sound::PlayCharVoice(mCharacter, NCS_SE_VO_FIRE, mCamSpacePos);
     return 1;
 }
@@ -13075,7 +13112,7 @@ int daPly_c::St_BurnFire_Main() {
     {
         u16 lvl = mStateTimer;
         if (lvl == 80 || lvl == 50 || lvl == 20) {
-            if (TakeDamage(0x100, 1) != 0) {
+            if (TakeDamage(PLAYER_HEALTH_UNIT, 1) != 0) {
                 Die(PLAYER_DEATH_KNOCKED_DOWN);
                 return 1;
             }
@@ -13159,7 +13196,7 @@ int daPly_c::St_BurnFire_Init() {
     /* mFloorClass == 1 is the class SetFloorSurfaceInfo latches on (see the
        CLPS block in daPly_c.h): on it the player is planted on the ground
        instead of being popped upward by the burn. */
-    if (mFloorClass != 1) {
+    if (mFloorClass != FLOOR_CLASS_GRIPPY_A) {
         mSpeed.y = FX32_CONST(30);
     } else {
         mPos.y = mGroundY;
@@ -14969,7 +15006,7 @@ int daPly_c::TakeDamage(int damage, int doPre) {
     if (GetHealth() != 0)
         return 0;
 
-    Heal(-0x100);
+    Heal(-PLAYER_HEALTH_UNIT);
     return 1;
 }
 
@@ -19406,18 +19443,18 @@ int daPly_c::TrySteepJump() {
     if (IsFacingDownhill())
         return 0;
     switch (GetFloorClass()) {
-    case 4:
-    case 5:
+    case FLOOR_CLASS_VERY_SLIPPERY_A:
+    case FLOOR_CLASS_VERY_SLIPPERY_B:
         thr = 0xf74;
         break;
-    case 3:
+    case FLOOR_CLASS_SLIPPERY:
         thr = 0xf04;
         break;
     default:
         thr = 0xddb;
         break;
-    case 1:
-    case 2:
+    case FLOOR_CLASS_GRIPPY_A:
+    case FLOOR_CLASS_GRIPPY_B:
         thr = 0xddb;
         break;
     }
@@ -19445,7 +19482,7 @@ int daPly_c::CheckFallDamage() {
         mHurtDamage = 0;
         ChangeState(St_Hurt);
 
-        if (TakeDamage(0x400, 1) != 0) {
+        if (TakeDamage(4 * PLAYER_HEALTH_UNIT, 1) != 0) {
             {
                 u8 *p = &mStateStep;
                 *p &= 1;
@@ -19459,7 +19496,7 @@ int daPly_c::CheckFallDamage() {
         Sound::PlayCharVoice(mCharacter, NCS_SE_VO_DAMAGE_H, mCamSpacePos);
     } else if (fallHeight > FX32_CONST(1150)) {
         if (FloorIsSlippery() == 0) {
-            if (TakeDamage(0x200, 1) != 0) {
+            if (TakeDamage(2 * PLAYER_HEALTH_UNIT, 1) != 0) {
                 if (IsState(St_Hurt) != 0) {
                     {
                         u8 *p = &mStateStep;
