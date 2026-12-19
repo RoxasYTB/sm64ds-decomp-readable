@@ -79,36 +79,17 @@ enum daKuriKing_c_AssetId {
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
-/* dExtFrameCtrl_c flags: 0x40000000 plays the animation once, without looping. */
-enum {
-    ANIM_PLAY_ONCE = 0x40000000
-};
-
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
-enum {
-    MFLAG_OFF_SCREEN = 0x8,
-    MFLAG_YOSHI_MOUTH_B = 0x40000
-};
+#define MFLAG_OFF_SCREEN 0x8
+#define MFLAG_YOSHI_MOUTH_B 0x40000
 
-/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
-enum {
-    CC_CHAR_PROJECTILE = 0x4,
-    CC_SPIN_POUND = 0x20,
-    CC_PUNCH = 0x40,
-    CC_KICK = 0x80,
-    CC_BREAKDANCE = 0x100,
-    CC_SLIDE_KICK = 0x200,
-    CC_ENEMY = 0x200000
-};
 
 /* Actor ids, from symbols/actor_debug_names.tsv. */
-enum {
-    ACTOR_PLAYER = 191,
-    ACTOR_KURIKING_VANISH = 199,
-    ACTOR_KURIBO = 200,
-    ACTOR_SCALEUP_KINOKO = 277,
-    ACTOR_OBJ_KEY = 282
-};
+#define ACTOR_PLAYER 191
+#define ACTOR_KURIKING_VANISH 199
+#define ACTOR_KURIBO 200
+#define ACTOR_SCALEUP_KINOKO 277
+#define ACTOR_OBJ_KEY 282
 
 typedef void (daKuriKing_c::*KuriKingStateFn)();
 
@@ -1143,7 +1124,7 @@ void daKuriKing_c::HandleCylinderHits() {
                     }
                 }
                 if (pl->mIsMega != 0) {
-                    if (cur->hitFlags & (CC_PUNCH | CC_KICK | CC_BREAKDANCE | CC_SLIDE_KICK)) {
+                    if (cur->hitFlags & (DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK)) {
                         hit = 1;
                     } else {
                         int ang = Vec3_HorzAngle(&this->mPos, &pl->mPos);
@@ -1158,7 +1139,7 @@ void daKuriKing_c::HandleCylinderHits() {
                     }
                 } else {
                     if (cur == &this->mdCc_cs[1]) {
-                        if (cur->hitFlags & CC_KICK) {
+                        if (cur->hitFlags & DCC_KICK) {
                             if (this->mState == 4)
                                 ChangeState(2);
                             else
@@ -1317,14 +1298,14 @@ void daKuriKing_c::UpdateCylindersAndFootsteps() {
         this->mRightFootSteppedOnGround = 0;
     }
     if (this->mFoot1Latch == 0) {
-        this->mdCc_cs[2].flags |= CC_SPIN_POUND;
+        this->mdCc_cs[2].flags |= DCC_GROUND_POUND;
     } else {
-        this->mdCc_cs[2].flags &= ~CC_SPIN_POUND;
+        this->mdCc_cs[2].flags &= ~DCC_GROUND_POUND;
     }
     if (this->mFoot2Latch == 0) {
-        this->mdCc_cs[3].flags |= CC_SPIN_POUND;
+        this->mdCc_cs[3].flags |= DCC_GROUND_POUND;
     } else {
-        this->mdCc_cs[3].flags &= ~CC_SPIN_POUND;
+        this->mdCc_cs[3].flags &= ~DCC_GROUND_POUND;
     }
 }
 
@@ -1609,7 +1590,7 @@ int daKuriKing_c::InitResources()
 
     k = 0;
     do {
-        mdCc_cs[k].Init(this, mPos, mScale.x * 0xa, mScale.y * 0xa, CC_CHAR_PROJECTILE | CC_ENEMY, 0x26fe0);
+        mdCc_cs[k].Init(this, mPos, mScale.x * 0xa, mScale.y * 0xa, DCC_CHAR_PROJECTILE | DCC_ENEMY, 0x26fe0);
         k++;
     } while (k < 4);
 

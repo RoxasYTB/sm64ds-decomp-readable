@@ -44,9 +44,7 @@
 #include "Sound.h"
 
 /* Actor ids, from symbols/actor_debug_names.tsv. */
-enum {
-    ACTOR_SOUND_OBJ = 359
-};
+#define ACTOR_SOUND_OBJ 359
 
 /* opt_loop_invariants is set once, for the whole file. The one loop in
    the file is InitResources' FindWithActorID walk, whose 0x167 and

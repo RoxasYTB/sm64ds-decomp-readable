@@ -27,22 +27,14 @@ enum daBasabasa_c_AssetId {
 #include "sound_data.h"
 
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
-enum {
-    MFLAG_CLIP_BEHAVIOR = 0x1,
-    MFLAG_CLIP_RENDER = 0x2,
-    MFLAG_OFF_SCREEN = 0x8,
-    MFLAG_YOSHI_MOUTH_B = 0x40000
-};
+#define MFLAG_CLIP_BEHAVIOR 0x1
+#define MFLAG_CLIP_RENDER 0x2
+#define MFLAG_OFF_SCREEN 0x8
+#define MFLAG_YOSHI_MOUTH_B 0x40000
 
-/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
-enum {
-    CC_ENEMY = 0x200000
-};
 
 /* Actor ids, from symbols/actor_debug_names.tsv. */
-enum {
-    ACTOR_PLAYER = 191
-};
+#define ACTOR_PLAYER 191
 
 /* arm9 C helpers with no shared header. Vec3_Asr's definition takes a
  * file-local struct, so no shared spelling agrees with it yet. */
@@ -418,7 +410,7 @@ int daBasabasa_c::InitResources() {
     dExtFrameCtrl_c::LoadFile(gBasabasaFlyAnimationFile);
     dExtFrameCtrl_c::LoadFile(gBasabasaWaitAnimationFile);
     mTerminalVelocity = -0xa000;
-    mdCcAc_c.Init(this, 0x28000, 0x28000, CC_ENEMY, 0x7eff0);
+    mdCcAc_c.Init(this, 0x28000, 0x28000, DCC_ENEMY, 0x7eff0);
     mAngle.y = mPrevAngle.y;
     mPrevAngle.x = -0x8000;
     mAngle.x = mPrevAngle.x;

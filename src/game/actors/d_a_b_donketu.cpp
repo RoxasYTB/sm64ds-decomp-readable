@@ -23,9 +23,7 @@ enum daBDonketu_c_AssetId {
 #include "nitro/fx/fx_trig.h"
 
 /* Actor ids, from symbols/actor_debug_names.tsv. */
-enum {
-    ACTOR_DONKETU = 215
-};
+#define ACTOR_DONKETU 215
 
 /* The Big Bully's resource block (daOts_c.h); overlay .data owns the bytes. */
 extern BullyResourceConfig sBDonketuFileTable;

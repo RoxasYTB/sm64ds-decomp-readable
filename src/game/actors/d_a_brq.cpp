@@ -32,34 +32,17 @@
 #include "Sublevel.h"
 
 /* sBrqStates indices: the state SetState installs. */
-enum {
-    STATE_COOLDOWN = 0,
-    STATE_ACTIVE = 1,
-    STATE_DEFEATED = 2
-};
+#define STATE_COOLDOWN 0
+#define STATE_ACTIVE 1
+#define STATE_DEFEATED 2
 
-/* dExtFrameCtrl_c flags: 0x40000000 plays the animation once, without looping. */
-enum {
-    ANIM_PLAY_ONCE = 0x40000000
-};
 
-/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
-enum {
-    CC_CHAR_MOVE = 0x2,
-    CC_MEGA_CHAR = 0x10,
-    CC_YOSHI_TONGUE = 0x8000,
-    CC_ENEMY = 0x200000
-};
 
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
-enum {
-    MFLAG_CLIP_BEHAVIOR = 0x1
-};
+#define MFLAG_CLIP_BEHAVIOR 0x1
 
 /* Actor ids, from symbols/actor_debug_names.tsv. */
-enum {
-    ACTOR_PLAYER = 191
-};
+#define ACTOR_PLAYER 191
 
 extern signed char gCurrentSublevel;
 
@@ -163,7 +146,7 @@ int daBrq_c::InitResources() {
         SetRanges(0, 0x2c1000, 0x1000000, 0xa28000);
     }
 
-    mdCcAcPos_c.Init(this, sBrqCylinderOffset, 0x2d000, 0x50000, CC_CHAR_MOVE | CC_ENEMY, CC_YOSHI_TONGUE);
+    mdCcAcPos_c.Init(this, sBrqCylinderOffset, 0x2d000, 0x50000, DCC_CHAR_MOVEMENT | DCC_ENEMY, DCC_YOSHI_TONGUE);
     mWithMeshClsn.Init(this, 0x2d000, 0x2d000, 0, 0);
 
     mVertAccel = 0;
@@ -387,7 +370,7 @@ s32 daBrq_c::HandlePlayerCollision() {
     if (player->mIsVanish != 0)
         return 0;
 
-    if (mdCcAcPos_c.hitFlags & CC_MEGA_CHAR) {
+    if (mdCcAcPos_c.hitFlags & DCC_MEGA_CHARACTER) {
         mPrevAngle.y = Vec3_HorzAngle(&player->mPos, &mPos);
         mAngle.y = (mPrevAngle.y + 0x8000);
         player->IncMegaKillCount();

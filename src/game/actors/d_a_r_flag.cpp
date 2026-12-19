@@ -18,14 +18,6 @@ enum daRFlag_c_AssetId { ASSET_OBJ_RACE_FLAG_BMD = 0x0488, ASSET_OBJ_RACE_FLAG_W
 #include "Sound.h"
 #include "math/MtxStack.h"
 
-/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
-enum {
-    CC_CHAR_PROJECTILE = 0x4,
-    CC_CHAR_BODY = 0x8,
-    CC_PLAYER_INTERACT = 0x800000,
-    CC_HANDSTAND = 0x2000000
-};
-
 struct BMD_File;
 struct BCA_File;
 
@@ -103,7 +95,7 @@ int daRFlag_c::Behavior() {
 int daRFlag_c::InitResources() {
     mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gObjRaceFlagModelFile), 1, -1);
     mAnmModel.SetAnim(dExtFrameCtrl_c::LoadFile(gObjRaceFlagWaitAnimationFile), 0, 0x1000, 0);
-    mdCcAc_c.Init(this, 0x35555, 0x294000, CC_CHAR_PROJECTILE | CC_CHAR_BODY | CC_PLAYER_INTERACT | CC_HANDSTAND, 0);
+    mdCcAc_c.Init(this, 0x35555, 0x294000, DCC_CHAR_PROJECTILE | DCC_CHAR_BODY | DCC_PLAYER_INTERACT | DCC_HANDSTAND, 0);
     mHasTouchedFlag = 0xff;
     mVictoryTimer = 0;
     return 1;

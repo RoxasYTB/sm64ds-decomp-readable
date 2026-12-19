@@ -32,29 +32,16 @@ enum daKirai_c_AssetId { ASSET_KOOPA_BOMB_BMD = 0x0382 };
 #include "sound_data.h"
 
 /* sKiraiStates indices: the state mStateIndex holds. */
-enum {
-    STATE_ARMED = 0,
-    STATE_SWELLING = 1,
-    STATE_SPENT = 3
-};
+#define STATE_ARMED 0
+#define STATE_SWELLING 1
+#define STATE_SPENT 3
 
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
-enum {
-    MFLAG_OFF_SCREEN = 0x8
-};
+#define MFLAG_OFF_SCREEN 0x8
 
-/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
-enum {
-    CC_DISABLED = 0x1,
-    CC_CHAR_PROJECTILE = 0x4,
-    CC_EXPLOSION = 0x4000,
-    CC_ENEMY = 0x200000
-};
 
 /* Actor ids, from symbols/actor_debug_names.tsv. */
-enum {
-    ACTOR_PLAYER = 191
-};
+#define ACTOR_PLAYER 191
 
 /* Per-member opt brackets bind only when codegen is not deferred, and that
  * also lays .text down in source order. The file is therefore ROM-ascending. */
@@ -91,7 +78,7 @@ void daKirai_c::Disarm() {
     dActor_c *a;
 
     ClearSpikeBomb(mSlotIndex);
-    mdCcAcPos_c.flags |= CC_DISABLED;
+    mdCcAcPos_c.flags |= DCC_DISABLED;
     mStateIndex = STATE_SPENT;
     a = 0;
     for (i = 0; i < 8; i++)
@@ -156,7 +143,7 @@ void daKirai_c::Rearm() {
     mScale.z = FX32_ONE;
     mOpacity = 0xff;
     mStateIndex = STATE_ARMED;
-    mdCcAcPos_c.flags &= ~CC_DISABLED;
+    mdCcAcPos_c.flags &= ~DCC_DISABLED;
     mTimer = 0;
     mSlotIndex = AddSpikeBomb(this);
 }
@@ -228,7 +215,7 @@ void daKirai_c::StateExploding() {
 /* Swell for 0x1c frames without colliding, then disarm. */
 void daKirai_c::StateSwelling() {
     int scale;
-    mdCcAcPos_c.flags |= CC_DISABLED;
+    mdCcAcPos_c.flags |= DCC_DISABLED;
     scale = (mTimer * 9 << 12) / 14 + 0x1000;
     mScale.x = scale;
     mScale.y = scale;
@@ -304,7 +291,7 @@ int daKirai_c::InitResources() {
     v.x = 0;
     v.y = -0x96000;
     v.z = 0;
-    mdCcAcPos_c.Init(this, v, 0x96000, 0x12c000, CC_CHAR_PROJECTILE | CC_EXPLOSION | CC_ENEMY, 0);
+    mdCcAcPos_c.Init(this, v, 0x96000, 0x12c000, DCC_CHAR_PROJECTILE | DCC_EXPLOSION | DCC_ENEMY, 0);
     mScale.x = FX32_ONE;
     mScale.y = FX32_ONE;
     mScale.z = FX32_ONE;

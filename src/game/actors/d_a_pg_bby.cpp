@@ -20,39 +20,22 @@
 #include "sound_data.h"
 
 /* gPenguinBabyStates indices: the state ChangeState installs. */
-enum {
-    STATE_KEEP_DISTANCE = 0,
-    STATE_DIVE = 1,
-    STATE_HELD = 2,
-    STATE_WALK_TO_MOTHER = 3,
-    STATE_EATEN = 4,
-    STATE_SPAT_OUT = 5
-};
+#define STATE_KEEP_DISTANCE 0
+#define STATE_DIVE 1
+#define STATE_HELD 2
+#define STATE_WALK_TO_MOTHER 3
+#define STATE_EATEN 4
+#define STATE_SPAT_OUT 5
 
-/* dExtFrameCtrl_c flags: 0x40000000 plays the animation once, without looping. */
-enum {
-    ANIM_PLAY_ONCE = 0x40000000
-};
 
-/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
-enum {
-    CC_CHAR_PROJECTILE = 0x4,
-    CC_GRAB = 0x1000,
-    CC_YOSHI_TONGUE = 0x8000,
-    CC_PLAYER_INTERACT = 0x800000
-};
 
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
-enum {
-    MFLAG_YOSHI_MOUTH_A = 0x20000,
-    MFLAG_YOSHI_MOUTH_B = 0x40000
-};
+#define MFLAG_YOSHI_MOUTH_A 0x20000
+#define MFLAG_YOSHI_MOUTH_B 0x40000
 
 /* Actor ids, from symbols/actor_debug_names.tsv. */
-enum {
-    ACTOR_PLAYER = 191,
-    ACTOR_PENGUIN_MOTHER = 257
-};
+#define ACTOR_PLAYER 191
+#define ACTOR_PENGUIN_MOTHER 257
 
 extern "C" {
 
@@ -87,7 +70,7 @@ s32 daPgBby_c::InitResources()
         dExtFrameCtrl_c::LoadFile(*gPenguinBabyAnimationFiles[i]);
     }
     if (mShadowModel.InitCylinder() == 0) return 0;
-    mCylClsn.Init(this, 0x28000, 0x50000, CC_CHAR_PROJECTILE | CC_PLAYER_INTERACT, CC_GRAB | CC_YOSHI_TONGUE);
+    mCylClsn.Init(this, 0x28000, 0x50000, DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, DCC_GRAB | DCC_YOSHI_TONGUE);
     mVertAccel = -0x2000;
     mTerminalVelocity = -0x3c000;
     mSpawnPos.x = mPos.x;
@@ -631,7 +614,7 @@ int daPgBby_c::CheckCarrierContact()
     if (flag) {
         mCarrier = a;
         ChangeState(STATE_EATEN);
-    } else if ((mCylClsn.hitFlags & CC_GRAB) && a->TryGrab(*this)) {
+    } else if ((mCylClsn.hitFlags & DCC_GRAB) && a->TryGrab(*this)) {
         mCarrier = a;
         ChangeState(STATE_HELD);
     }

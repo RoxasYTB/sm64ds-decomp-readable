@@ -31,13 +31,11 @@
 #include "math/CalcLib.h"
 
 /* Actor ids, from symbols/actor_debug_names.tsv. */
-enum {
-    ACTOR_SILVER_STAR = 179,
-    ACTOR_STARBASE = 180,
-    ACTOR_ONEUPKINOKO = 276,
-    ACTOR_SCALEUP_KINOKO = 277,
-    ACTOR_SHELL = 285
-};
+#define ACTOR_SILVER_STAR 179
+#define ACTOR_STARBASE 180
+#define ACTOR_ONEUPKINOKO 276
+#define ACTOR_SCALEUP_KINOKO 277
+#define ACTOR_SHELL 285
 
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjBlockItemTag_c_ActorId {

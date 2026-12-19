@@ -29,9 +29,7 @@
 #include "sound_data.h"
 
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
-enum {
-    MFLAG_CLIP_BEHAVIOR = 0x1
-};
+#define MFLAG_CLIP_BEHAVIOR 0x1
 
 /* No source here: both destructor variants come from the ONE
  * inline body in include/daObjSwdoor_c.h, which the class's descendants need

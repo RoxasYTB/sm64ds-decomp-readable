@@ -47,27 +47,10 @@ enum daSnowman_c_AssetId {
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
-/* dExtFrameCtrl_c flags: 0x40000000 plays the animation once, without looping. */
-enum {
-    ANIM_PLAY_ONCE = 0x40000000
-};
-
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
-enum {
-    MFLAG_CLIP_BEHAVIOR = 0x1,
-    MFLAG_CLIP_RENDER = 0x2,
-    MFLAG_IGNORE_DEATH_TABLE = 0x8000000
-};
+#define MFLAG_CLIP_BEHAVIOR 0x1
+#define MFLAG_CLIP_RENDER 0x2
 
-/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
-enum {
-    CC_CHAR_PROJECTILE = 0x4,
-    CC_MEGA_CHAR = 0x10,
-    CC_PUNCH = 0x40,
-    CC_EGG = 0x2000,
-    CC_FIRE = 0x40000,
-    CC_ENEMY = 0x200000
-};
 
 namespace cstd {
 s16 atan2(s32, s32);
@@ -615,7 +598,7 @@ int daSnowman_c::StateHideUnhideEnter() {
     if (v != 2 && v != 3) {
         this->mFlags = MFLAG_CLIP_BEHAVIOR | MFLAG_CLIP_RENDER;
     } else if (v == 2) {
-        this->mFlags = MFLAG_CLIP_RENDER | MFLAG_IGNORE_DEATH_TABLE;
+        this->mFlags = MFLAG_CLIP_RENDER | ACTOR_FLAG_SPAWN_IF_DEAD;
     }
     this->mAnmModel.SetAnim((BCA_File *)gSnowmanWaitAnimationFile.filePtr, 0, 0x1000, 0);
     return 1;
@@ -963,7 +946,7 @@ int daSnowman_c::InitResources()
     v.x = sCylinderOffset.x;
     v.y = sCylinderOffset.y;
     v.z = sCylinderOffset.z;
-    mdCcAcPos_c.Init(this, v, 0x3c000, 0x96000, CC_CHAR_PROJECTILE | CC_ENEMY, CC_MEGA_CHAR | CC_PUNCH | CC_EGG | CC_FIRE);
+    mdCcAcPos_c.Init(this, v, 0x3c000, 0x96000, DCC_CHAR_PROJECTILE | DCC_ENEMY, DCC_MEGA_CHARACTER | DCC_PUNCH | DCC_EGG | DCC_FIRE);
 
     mAngle.y = mPrevAngle.y;
     mInitAngleY = mAngle.y;
@@ -989,7 +972,7 @@ int daSnowman_c::InitResources()
             mFlags = MFLAG_CLIP_RENDER;
         }
         if (mType == 2)
-            mFlags = MFLAG_CLIP_RENDER | MFLAG_IGNORE_DEATH_TABLE;
+            mFlags = MFLAG_CLIP_RENDER | ACTOR_FLAG_SPAWN_IF_DEAD;
         else
             mFlags = MFLAG_CLIP_BEHAVIOR | MFLAG_CLIP_RENDER;
     }

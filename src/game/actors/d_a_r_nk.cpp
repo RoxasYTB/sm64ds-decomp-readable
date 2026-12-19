@@ -41,12 +41,6 @@ enum daRNk_c_AssetId {
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
-/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
-enum {
-    CC_CHAR_PROJECTILE = 0x4,
-    CC_PLAYER_INTERACT = 0x800000
-};
-
 namespace cstd {
 s16 atan2(s32, s32);
 }
@@ -197,7 +191,7 @@ int daRNk_c::InitResources()
     mScale.y = 0x14cc;
     mScale.z = 0x14cc;
     /* Body cylinder: radius 120 units, height 300 units. */
-    mdCcAc_c.Init(this, 0x78000, 0x12c000, CC_CHAR_PROJECTILE | CC_PLAYER_INTERACT, 0);
+    mdCcAc_c.Init(this, 0x78000, 0x12c000, DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
     mState = 0;
     mUnusedAngle = 0;
     mHasFinished = 0;

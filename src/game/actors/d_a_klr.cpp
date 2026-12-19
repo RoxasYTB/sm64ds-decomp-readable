@@ -33,17 +33,6 @@
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
-/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
-enum {
-    CC_DISABLED = 0x1,
-    CC_CHAR_PROJECTILE = 0x4,
-    CC_PUNCH = 0x40,
-    CC_KICK = 0x80,
-    CC_BREAKDANCE = 0x100,
-    CC_SLIDE_KICK = 0x200,
-    CC_ENEMY = 0x200000
-};
-
 struct BMD_File;
 
 extern ModelFile gKillerBodyModelFile;
@@ -81,7 +70,7 @@ s32 daKlr_c::InitResources() {
         offset.x = 0;
         offset.y = -0x50000;
         offset.z = 0;
-        mCylClsn.Init(this, offset, 0x78000, 0xa0000, CC_DISABLED | CC_CHAR_PROJECTILE | CC_ENEMY, CC_PUNCH | CC_KICK | CC_BREAKDANCE | CC_SLIDE_KICK);
+        mCylClsn.Init(this, offset, 0x78000, 0xa0000, DCC_DISABLED | DCC_CHAR_PROJECTILE | DCC_ENEMY, DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK);
     }
     mState = 0;
     mStateTimer = 0;
@@ -192,7 +181,7 @@ void daKlr_c::StateFly() {
     this->mAngle.y = this->mPrevAngle.y;
     if (this->mStateTimer == 50) {
         PlayBank3SoundAt(NCS_SE_SCT_TAIHOU, &this->mCamSpacePos);
-        this->mCylClsn.flags &= ~CC_DISABLED;
+        this->mCylClsn.flags &= ~DCC_DISABLED;
     }
     {
         int hit = 0;
@@ -224,7 +213,7 @@ void daKlr_c::StateFly() {
 void daKlr_c::StateShotDown() {
     if (this->mStateTimer == 0) {
         this->mHorzSpeed = -0x1e000;
-        this->mCylClsn.flags |= CC_DISABLED;
+        this->mCylClsn.flags |= DCC_DISABLED;
     }
     this->mAngle.x += 0x2000;
     this->mPos.y += 0x14000;

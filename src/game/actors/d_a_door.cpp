@@ -93,11 +93,6 @@ enum daDoor_c_AssetId {
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
-/* dExtFrameCtrl_c flags: 0x40000000 plays the animation once, without looping. */
-enum {
-    ANIM_PLAY_ONCE = 0x40000000
-};
-
 /* The vector temps below are VecFx32: a stack Vector3 would run its destructor. */
 /* One entry of gDoorVariantTable, indexed by param1 (the variant). */
 struct DoorVariantInfo {

@@ -56,13 +56,6 @@ int sOwlRiderOffset[3] = {0, 0xfffe0000, 0};
 #include "sound_data.h"
 #include "Sublevel.h"
 
-/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
-enum {
-    CC_CHAR_MOVE = 0x2,
-    CC_CHAR_PROJECTILE = 0x4,
-    CC_PLAYER_INTERACT = 0x800000
-};
-
 /* One BSS state: two pointer-to-member constants, copied by the initializer. */
 struct OwlState {
     int (daOwl_c::*enter)();
@@ -551,10 +544,10 @@ int daOwl_c::InitResources()
     v0.x = sOwlRiderOffset[0];
     v0.y = sOwlRiderOffset[1];
     v0.z = sOwlRiderOffset[2];
-    mdCcAcPos_c.Init(this, v0, 0x64000, 0x64000, CC_CHAR_PROJECTILE | CC_PLAYER_INTERACT, 0);
+    mdCcAcPos_c.Init(this, v0, 0x64000, 0x64000, DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
 
     mRider = 0;
-    mdCcAcPos_c.flags |= CC_CHAR_MOVE;
+    mdCcAcPos_c.flags |= DCC_CHAR_MOVEMENT;
     mTerminalVelocity = -0x1e000;
     mAnimSpeed = 0x1000;
     mOpacity = OPACITY_MAX;

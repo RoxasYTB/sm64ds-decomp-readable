@@ -29,17 +29,8 @@
 #include "daObjPile_c.h"
 #include "math/CalcLib.h"
 
-/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
-enum {
-    CC_CHAR_MOVE = 0x2,
-    CC_SPIN_POUND = 0x20,
-    CC_PLAYER_INTERACT = 0x800000
-};
-
 /* Actor ids, from symbols/actor_debug_names.tsv. */
-enum {
-    ACTOR_SCALEUP_KINOKO = 277
-};
+#define ACTOR_SCALEUP_KINOKO 277
 
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjKinokoTag_c_ActorId {
@@ -74,7 +65,7 @@ extern "C" SpawnInfo<daObjKinokoTag_c> g_profile_KINOKO_CREATE_TAG = {
     daObjKinokoTag_c_classInit_KINOKO_CREATE_TAG, 0x013f, 0x013d, 0, 0, 0, 0, 0};
 
 s32 daObjKinokoTag_c::InitResources() {
-    mMovingCylinderClsn.Init(this, 0x12c000, 0x32000, CC_CHAR_MOVE | CC_PLAYER_INTERACT, CC_SPIN_POUND);
+    mMovingCylinderClsn.Init(this, 0x12c000, 0x32000, DCC_CHAR_MOVEMENT | DCC_PLAYER_INTERACT, DCC_GROUND_POUND);
     mGroupId = param1;
     dExtSimpleModel_c::LoadFile(gScaleUpKinokoModelFile);
     return 1;
@@ -135,7 +126,7 @@ s32 daObjKinokoTag_c::CleanupResources() {
 void daObjKinokoTag_c::TrySpawnMegaMushroom() {
     if (mMovingCylinderClsn.otherOwner == 0)
         return;
-    if ((mMovingCylinderClsn.hitFlags & CC_SPIN_POUND) == 0)
+    if ((mMovingCylinderClsn.hitFlags & DCC_GROUND_POUND) == 0)
         return;
     SpawnMegaMushroom();
 }

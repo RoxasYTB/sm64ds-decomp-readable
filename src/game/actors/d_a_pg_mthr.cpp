@@ -42,17 +42,10 @@ enum d_a_pg_mthr_AssetId {
 #include "math/MtxStack.h"
 
 /* sPgMthrStates indices: the state ChangeState installs. */
-enum {
-    STATE_STAND = 0,
-    STATE_TALK = 1,
-    STATE_FOLLOW = 2
-};
+#define STATE_STAND 0
+#define STATE_TALK 1
+#define STATE_FOLLOW 2
 
-/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
-enum {
-    CC_COLLECTABLE = 0x100000,
-    CC_PLAYER_INTERACT = 0x800000
-};
 
 enum {
     ACTOR_PLAYER = 0xbf,
@@ -118,7 +111,7 @@ int daPgMthr_c::InitResources()
     if (mShadowModel.InitCylinder() == 0)
         return 0;
     /* Cylinder 260 x 300. Flags 0x4800004 / vuln 0x900000. */
-    mdCcAc_c.Init(this, 0x104000, 0x12c000, 0x4800004, CC_COLLECTABLE | CC_PLAYER_INTERACT);
+    mdCcAc_c.Init(this, 0x104000, 0x12c000, 0x4800004, DCC_COLLECTABLE | DCC_PLAYER_INTERACT);
     ChangeState(STATE_STAND);
     mVertAccel = -0x2000;
     mTerminalVelocity = -0x3c000;

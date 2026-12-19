@@ -83,21 +83,9 @@ enum Eyerok_AssetId {
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
-/* dExtFrameCtrl_c flags: 0x40000000 plays the animation once, without looping. */
-enum {
-    ANIM_PLAY_ONCE = 0x40000000
-};
-
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
-enum {
-    MFLAG_OFF_SCREEN = 0x8
-};
+#define MFLAG_OFF_SCREEN 0x8
 
-/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
-enum {
-    CC_CHAR_MOVE = 0x2,
-    CC_ENEMY = 0x200000
-};
 
 /* Actor ids, from symbols/actor_debug_names.tsv. */
 enum {
@@ -458,7 +446,7 @@ int daIwante_c::CheckAttacked() {
  * 0x64000 (100.0 each), and the volume's offset from the hand,
  * sHandHitVolumeOffset, to (0, 0x20000, -0x10000) = (0, 32.0, -16.0). */
 void daIwante_c::SetRestHitVolume() {
-    mdCcAcPos_c.flags |= CC_CHAR_MOVE;
+    mdCcAcPos_c.flags |= DCC_CHAR_MOVEMENT;
     mdCcAcPos_c.radius = 0x64000;
     mdCcAcPos_c.height = 0x64000;
     sHandHitVolumeOffset[0] = 0;
@@ -471,7 +459,7 @@ void daIwante_c::SetRestHitVolume() {
  * and the offset becomes (+0x55000 = +85.0 for hand 2, -85.0 otherwise;
  * -0xc0000 = -192.0; 0x80000 = 128.0). */
 void daIwante_c::SetPoundHitVolume() {
-    mdCcAcPos_c.flags &= ~CC_CHAR_MOVE;
+    mdCcAcPos_c.flags &= ~DCC_CHAR_MOVEMENT;
     mdCcAcPos_c.radius = 0x9c000;
     mdCcAcPos_c.height = 0x164000;
     if (mPartIdx == PART_HAND_2)
@@ -524,7 +512,7 @@ void daIwante_c::BeginVulnerable() {
         return;
     mdCcAcPos_c.vulnFlags |= HIT_HAND_VULNERABLE | HIT_MEGA;
     mFlags = 0x10000000;
-    mdCcAcPos_c.flags |= CC_CHAR_MOVE;
+    mdCcAcPos_c.flags |= DCC_CHAR_MOVEMENT;
     if (mPartIdx == PART_HAND_2) {
         mBlendAnmModel.SetAnim(*(BCA_File *)gIwanteWaitLAnimationFile.filePtr, 4, 0, 0x1000, 0);
     } else {
@@ -2447,7 +2435,7 @@ int daIwante_c::InitResources() {
         w.x = sHandHitVolumeOffset[0];
         w.y = sHandHitVolumeOffset[1];
         w.z = sHandHitVolumeOffset[2];
-        mdCcAcPos_c.Init(this, w, 0x64000, 0x64000, CC_CHAR_MOVE | CC_ENEMY, 0);
+        mdCcAcPos_c.Init(this, w, 0x64000, 0x64000, DCC_CHAR_MOVEMENT | DCC_ENEMY, 0);
     }
 
     for (int i = 0; i < 20; i++) {

@@ -7,24 +7,12 @@
 #include "Particle__System.h"
 #include "ParticleIds.h"
 
-/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
-enum {
-    CC_DISABLED = 0x1,
-    CC_CHAR_MOVE = 0x2,
-    CC_YOSHI_TONGUE = 0x8000,
-    CC_ENEMY = 0x200000
-};
-
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
-enum {
-    MFLAG_CLIP_BEHAVIOR = 0x1
-};
+#define MFLAG_CLIP_BEHAVIOR 0x1
 
 /* Actor ids, from symbols/actor_debug_names.tsv. */
-enum {
-    ACTOR_PLAYER = 191,
-    ACTOR_BUBBLE = 214
-};
+#define ACTOR_PLAYER 191
+#define ACTOR_BUBBLE 214
 
 /* The two .bss state tables. __sinit copies the .data member-pointer
  * constants into them. */
@@ -54,9 +42,9 @@ s32 daBbl_c::OnYoshiTryEat() {
 int daBbl_c::InitResources() {
     mJumps = (param1 & 1) ^ 1;
     if (mJumps == 0) {
-        mdCcAc_c.Init(this, 0, 0, CC_DISABLED, 0);
+        mdCcAc_c.Init(this, 0, 0, DCC_DISABLED, 0);
     } else {
-        mdCcAc_c.Init(this, 0x32000, 0x50000, CC_CHAR_MOVE | CC_ENEMY, CC_YOSHI_TONGUE);
+        mdCcAc_c.Init(this, 0x32000, 0x50000, DCC_CHAR_MOVEMENT | DCC_ENEMY, DCC_YOSHI_TONGUE);
     }
     mSpawnPos.x = mPos.x;
     mSpawnPos.y = mPos.y;
@@ -119,14 +107,14 @@ int daBbl_c::Behavior() {
     {
         u32 otherID = mdCcAc_c.otherOwner;
         if (otherID != 0) {
-            if ((mdCcAc_c.hitFlags & CC_YOSHI_TONGUE) == 0) {
+            if ((mdCcAc_c.hitFlags & DCC_YOSHI_TONGUE) == 0) {
                 daPly_c *other = static_cast<daPly_c *>(dActor_c::FindWithID(otherID));
                 if (other != 0) {
                     if (IsPlayerActor(other))
                         other->Burn();
                 }
             } else {
-                mdCcAc_c.flags |= CC_DISABLED;
+                mdCcAc_c.flags |= DCC_DISABLED;
             }
         }
     }

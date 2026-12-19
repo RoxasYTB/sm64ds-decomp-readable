@@ -128,9 +128,7 @@ enum daObjHatenaBlock_c_AssetId {
 #include "Sublevel.h"
 
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
-enum {
-    MFLAG_OFF_SCREEN = 0x8
-};
+#define MFLAG_OFF_SCREEN 0x8
 
 struct CLPS_Block;
 struct KCL_File;

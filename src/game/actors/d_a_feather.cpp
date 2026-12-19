@@ -37,16 +37,8 @@
 #include "Particle__System.h"
 #include "ParticleIds.h"
 
-/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
-enum {
-    CC_CHAR_MOVE = 0x2,
-    CC_COLLECTABLE = 0x100000
-};
-
 /* Actor ids, from symbols/actor_debug_names.tsv. */
-enum {
-    ACTOR_PLAYER = 191
-};
+#define ACTOR_PLAYER 191
 
 extern ModelFile gFeatherModelFile;
 extern unsigned char gGameMode;
@@ -99,7 +91,7 @@ int daFeather_c::InitResources() {
 
     mVertAccel = -0x199;
     mTerminalVelocity = -0x28000;
-    mdCcAc_c.Init(this, 0x6e000, 0x6e000, CC_CHAR_MOVE | CC_COLLECTABLE, 0);
+    mdCcAc_c.Init(this, 0x6e000, 0x6e000, DCC_CHAR_MOVEMENT | DCC_COLLECTABLE, 0);
     UpdateModelAndShadow();
     mWithMeshClsn.Init(this, 0x28000, 0xa000, 0, 0);
 

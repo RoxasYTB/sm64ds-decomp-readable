@@ -28,9 +28,7 @@
 #include "Sublevel.h"
 
 /* Actor ids, from symbols/actor_debug_names.tsv. */
-enum {
-    ACTOR_DOKAN = 298
-};
+#define ACTOR_DOKAN 298
 
 extern "C" {
 /* local extern: these three have no shared header yet. LoadLevel takes the

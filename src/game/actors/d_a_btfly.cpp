@@ -46,21 +46,13 @@ enum daBtfly_c_AssetId {
 #include "math/CalcLib.h"
 
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
-enum {
-    MFLAG_THINK_WHILE_INVISIBLE = 0x10000
-};
+#define MFLAG_THINK_WHILE_INVISIBLE 0x10000
 
-/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
-enum {
-    CC_ENEMY = 0x200000
-};
 
 /* Actor ids, from symbols/actor_debug_names.tsv. */
-enum {
-    ACTOR_PLAYER = 191,
-    ACTOR_ONEUPKINOKO = 276,
-    ACTOR_BUTTERFLY = 336
-};
+#define ACTOR_PLAYER 191
+#define ACTOR_ONEUPKINOKO 276
+#define ACTOR_BUTTERFLY 336
 
 /* Lays .text down in source order (see the note at the top). */
 #pragma defer_codegen off
@@ -457,7 +449,7 @@ int daBtfly_c::InitResources()
     v.x = 0;
     v.y = -0x32000;
     v.z = 0;
-    mdCcAcPos_c.Init(this, v, 0x32000, 0x64000, CC_ENEMY, 0);
+    mdCcAcPos_c.Init(this, v, 0x32000, 0x64000, DCC_ENEMY, 0);
 
     int sub = (u8)(param1 & 0x30);
     if (sub != 0x10 && sub != 0x20) {

@@ -96,18 +96,6 @@ enum daKpa_c_AssetId {
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
-/* dExtFrameCtrl_c flags: 0x40000000 plays the animation once, without looping. */
-enum {
-    ANIM_PLAY_ONCE = 0x40000000
-};
-
-/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
-enum {
-    CC_CHAR_PROJECTILE = 0x4,
-    CC_GRAB = 0x1000,
-    CC_ENEMY = 0x200000,
-    CC_PLAYER_INTERACT = 0x800000
-};
 
 /* Names for the numbers this file uses. A name describes what the value does
  * at its use sites here; it is not a recovered symbol. */
@@ -362,7 +350,7 @@ the grab bit of dCc_c's hit-flag table (that table is a best-effort reading, see
 include/dCc_c.h). Always returns 1. */
 int daKpaTail_c::InitResources()
 {
-    mdCcAc_c.Init(this, 0x32000, 0x50000, CC_PLAYER_INTERACT, CC_GRAB);
+    mdCcAc_c.Init(this, 0x32000, 0x50000, DCC_PLAYER_INTERACT, DCC_GRAB);
     return 1;
 }
 
@@ -416,7 +404,7 @@ int daKpa_c::InitResources()
     pos.x = 0;
     pos.y = 0;
     pos.z = 0;
-    this->mdCcAcPos_c.Init(this, pos, 0x78000, 0x118000, CC_CHAR_PROJECTILE | CC_ENEMY, 0);
+    this->mdCcAcPos_c.Init(this, pos, 0x78000, 0x118000, DCC_CHAR_PROJECTILE | DCC_ENEMY, 0);
 
     this->mHomePos = this->mPos;
     /* fx32 gravity and terminal velocity. */
@@ -607,7 +595,7 @@ void daKpaTail_c::ActFree() {
     if (bowser->mState == BOWSER_STATE_DEFEATED) return;
     bowser->SetTangible(1);
     if (this->mdCcAc_c.otherOwner == 0) return;
-    if (!(this->mdCcAc_c.hitFlags & CC_GRAB)) return;
+    if (!(this->mdCcAc_c.hitFlags & DCC_GRAB)) return;
     daPly_c *player = static_cast<daPly_c *>(dActor_c::FindWithID(this->mdCcAc_c.otherOwner));
     if (!player) return;
     if (player->IsCollectingCap())

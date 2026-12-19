@@ -36,11 +36,6 @@ enum daHuwa_c_AssetId { ASSET_HUWAHUWA_MODEL_BMD = 0x032d, ASSET_HUWAHUWA_MOVE_B
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
-/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
-enum {
-    CC_ENEMY = 0x200000
-};
-
 /* dExtSimpleModel_c file (sinit id 813) and animation (sinit id 814). */
 extern ModelFile gHuwahuwaModelModelFile;
 extern AnimFile gHuwahuwaMoveAnimationFile;
@@ -293,7 +288,7 @@ int daHuwa_c::InitResources() {
     mAnmModel.SetAnim((BCA_File *)gHuwahuwaMoveAnimationFile.filePtr, 0, 0x1000, 0);
     if (mShadowModel.InitCylinder() == 0)
         return 0;
-    mdCcAc_c.Init(this, 0x3c000, 0x78000, CC_ENEMY, 0xa6efe0);
+    mdCcAc_c.Init(this, 0x3c000, 0x78000, DCC_ENEMY, 0xa6efe0);
     mWithMeshClsn.Init(this, 0x3c000, 0x3c000, 0, 0);
     mWithMeshClsn.StartDetectingWater();
     mHomePos.x = mPos.x;

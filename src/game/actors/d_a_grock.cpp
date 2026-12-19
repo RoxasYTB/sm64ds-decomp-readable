@@ -46,21 +46,9 @@ enum daGrock_c_AssetId { ASSET_CV_GORO_ROCK_BMD = 0x05d4 };
 #include "LevelRng.h"
 #include "sound_data.h"
 
-/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
-enum {
-    CC_CHAR_PROJECTILE = 0x4,
-    CC_PUNCH = 0x40,
-    CC_KICK = 0x80,
-    CC_BREAKDANCE = 0x100,
-    CC_SLIDE_KICK = 0x200,
-    CC_ENEMY = 0x200000
-};
-
 /* Actor ids, from symbols/actor_debug_names.tsv. */
-enum {
-    ACTOR_PLAYER = 191,
-    ACTOR_GORO_ROCK = 221
-};
+#define ACTOR_PLAYER 191
+#define ACTOR_GORO_ROCK 221
 
 /* Kind in param1's low nibble. */
 enum {
@@ -350,13 +338,13 @@ int daGrock_c::InitResources() {
             offset.x = 0;
             offset.y = 0;
             offset.z = 0;
-            mdCcAcPos_c.Init(this, offset, 0x10e000, 0x226000, CC_CHAR_PROJECTILE | CC_ENEMY, CC_PUNCH | CC_KICK | CC_BREAKDANCE | CC_SLIDE_KICK);
+            mdCcAcPos_c.Init(this, offset, 0x10e000, 0x226000, DCC_CHAR_PROJECTILE | DCC_ENEMY, DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK);
         } else {
             Vector3 offset;
             offset.x = 0;
             offset.y = 0;
             offset.z = 0;
-            mdCcAcPos_c.Init(this, offset, 0xf3000, 0x226000, CC_CHAR_PROJECTILE | CC_ENEMY, CC_PUNCH | CC_KICK | CC_BREAKDANCE | CC_SLIDE_KICK);
+            mdCcAcPos_c.Init(this, offset, 0xf3000, 0x226000, DCC_CHAR_PROJECTILE | DCC_ENEMY, DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK);
 
             if (mType == kGrockStar)
                 mStarID = (u8)((param1 >> 8) & 0xf);

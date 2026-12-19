@@ -64,14 +64,10 @@ enum daObjKi_Hasira_c_AssetId { ASSET_KI_HASIRA_BMD = 0x063d, ASSET_KI_HASIRA_KC
 #include "sound_data.h"
 
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
-enum {
-    MFLAG_OFF_SCREEN = 0x8
-};
+#define MFLAG_OFF_SCREEN 0x8
 
 /* Actor ids, from symbols/actor_debug_names.tsv. */
-enum {
-    ACTOR_KI_HASIRA_DAI = 59
-};
+#define ACTOR_KI_HASIRA_DAI 59
 
 /* This class's model and collision files (ov016 .bss) and the CLPS block
  * dBgW_KcMbg::SetFile is handed (ov016 .data). */

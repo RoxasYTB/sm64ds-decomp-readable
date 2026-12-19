@@ -43,9 +43,7 @@ enum daObjCtMecha04_c_AssetId {
 #include "sound_data.h"
 
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
-enum {
-    MFLAG_OFF_SCREEN = 0x8
-};
+#define MFLAG_OFF_SCREEN 0x8
 
 enum {
     ACTOR_CT_MECHA04L = 0x6f,

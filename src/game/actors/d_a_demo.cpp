@@ -220,9 +220,7 @@ extern struct OamAttr* sTheEndSpritesByLanguage[];
 #include "sound_data.h"
 
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
-enum {
-    MFLAG_CLIP_RENDER = 0x2
-};
+#define MFLAG_CLIP_RENDER 0x2
 
 extern "C" {
 

@@ -35,22 +35,13 @@ enum Scuttlebug_AssetId {
 #include "sound_data.h"
 
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
-enum {
-    MFLAG_CLIP_BEHAVIOR = 0x1,
-    MFLAG_YOSHI_MOUTH_A = 0x20000,
-    MFLAG_YOSHI_MOUTH_B = 0x40000
-};
+#define MFLAG_CLIP_BEHAVIOR 0x1
+#define MFLAG_YOSHI_MOUTH_A 0x20000
+#define MFLAG_YOSHI_MOUTH_B 0x40000
 
-/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
-enum {
-    CC_MEGA_CHAR = 0x10,
-    CC_ENEMY = 0x200000
-};
 
 /* Actor ids, from symbols/actor_debug_names.tsv. */
-enum {
-    ACTOR_PLAYER = 191
-};
+#define ACTOR_PLAYER 191
 
 /* ------------------------------------------------------------------------
  * Local value shapes carried from the legacy one-function files.
@@ -128,7 +119,7 @@ int daSpd_c::InitResources() {
     dExtFrameCtrl_c::LoadFile(gSpiderWalkAnimationFile);
     if (mShadowModel.InitCylinder() == 0)
         return 0;
-    mdCcAc_c.Init(this, 0x46000, 0x64000, CC_ENEMY, 0x6eff0);
+    mdCcAc_c.Init(this, 0x46000, 0x64000, DCC_ENEMY, 0x6eff0);
     mWithMeshClsn.Init(this, 0x50000, 0x50000, (Vector3_16 *)0, (Vector3_16 *)0);
     mWithMeshClsn.StartDetectingWater();
     mHome.x = mPos.x;
@@ -580,7 +571,7 @@ void daSpd_c::CheckInteractions() {
         return;
     }
 
-    if (mdCcAc_c.hitFlags & CC_MEGA_CHAR) {
+    if (mdCcAc_c.hitFlags & DCC_MEGA_CHARACTER) {
         mPrevAngle.y = Vec3_HorzAngle(&hitPlayer->mPos, &mPos);
         mAngle.y = (short)(mPrevAngle.y + 0x8000);
         hitPlayer->IncMegaKillCount();

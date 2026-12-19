@@ -29,18 +29,10 @@
 #include "Sound.h"
 #include "sound_data.h"
 
-/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
-enum {
-    CC_CHAR_MOVE = 0x2,
-    CC_PLAYER_INTERACT = 0x800000
-};
-
 /* Actor ids, from symbols/actor_debug_names.tsv. */
-enum {
-    ACTOR_PLAYER = 191,
-    ACTOR_PENGUIN_DEFENDER = 258,
-    ACTOR_OBJ_MARIO_CAP = 269
-};
+#define ACTOR_PLAYER 191
+#define ACTOR_PENGUIN_DEFENDER 258
+#define ACTOR_OBJ_MARIO_CAP 269
 
 /* This scene owns the position used by the breath effect. */
 extern Vector3 sSnowmanBreathOrigin;
@@ -192,7 +184,7 @@ int SnowmanBreathParticle::TrySpawn(daPly_c &player) {
 SnowmanBreathParticle::SnowmanBreathParticle()
 {
     mPos = sSnowmanBreathOrigin;
-    mCollider.Init(mPos, 0x32000, 0x28000, CC_CHAR_MOVE | CC_PLAYER_INTERACT, CC_PLAYER_INTERACT);
+    mCollider.Init(mPos, 0x32000, 0x28000, DCC_CHAR_MOVEMENT | DCC_PLAYER_INTERACT, DCC_PLAYER_INTERACT);
     mTimer = 0;
 }
 

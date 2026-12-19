@@ -38,11 +38,6 @@
 #include "math/MtxStack.h"
 #include "nitro/fx/fx.h"
 
-/* dExtFrameCtrl_c flags: 0x40000000 plays the animation once, without looping. */
-enum {
-    ANIM_PLAY_ONCE = 0x40000000
-};
-
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjNumber_c_ActorId {
     ACTOR_STAR = 178,

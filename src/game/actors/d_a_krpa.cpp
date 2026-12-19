@@ -47,36 +47,19 @@ enum d_a_krpa_AssetId { ASSET_KERONPA_BMD = 0x0351 };
 #include "sound_data.h"
 
 /* sKrpaStates indices: the state ChangeState installs. */
-enum {
-    STATE_IDLE = 0,
-    STATE_SPIT = 1,
-    STATE_EATEN = 2
-};
+#define STATE_IDLE 0
+#define STATE_SPIT 1
+#define STATE_EATEN 2
 
-/* dExtFrameCtrl_c flags: 0x40000000 plays the animation once, without looping. */
-enum {
-    ANIM_PLAY_ONCE = 0x40000000
-};
 
-/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
-enum {
-    CC_CHAR_MOVE = 0x2,
-    CC_MEGA_CHAR = 0x10,
-    CC_YOSHI_TONGUE = 0x8000,
-    CC_ENEMY = 0x200000
-};
 
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
-enum {
-    MFLAG_CLIP_BEHAVIOR = 0x1,
-    MFLAG_YOSHI_MOUTH_A = 0x20000
-};
+#define MFLAG_CLIP_BEHAVIOR 0x1
+#define MFLAG_YOSHI_MOUTH_A 0x20000
 
 /* Actor ids, from symbols/actor_debug_names.tsv. */
-enum {
-    ACTOR_PLAYER = 191,
-    ACTOR_KERONPA_FIRE = 271
-};
+#define ACTOR_PLAYER 191
+#define ACTOR_KERONPA_FIRE 271
 
 extern int gWaterHeight;
 
@@ -119,7 +102,7 @@ int daKrpa_c::InitResources() {
     offset.x = 0;
     offset.y = -0x32000;
     offset.z = 0;
-    mdCcAcPos_c.Init(this, offset, 0x32000, 0x64000, CC_CHAR_MOVE | CC_ENEMY, CC_YOSHI_TONGUE);
+    mdCcAcPos_c.Init(this, offset, 0x32000, 0x64000, DCC_CHAR_MOVEMENT | DCC_ENEMY, DCC_YOSHI_TONGUE);
     mWithMeshClsn.Init(this, 0x32000, 0x32000, 0, 0);
 
     mVertAccel = 0;
@@ -442,7 +425,7 @@ void daKrpa_c::HandlePlayerHit() {
         this->ChangeState(STATE_EATEN);
         return;
     }
-    if ((this->mdCcAcPos_c.hitFlags & CC_MEGA_CHAR) == 0)
+    if ((this->mdCcAcPos_c.hitFlags & DCC_MEGA_CHARACTER) == 0)
         return;
     this->mPrevAngle.y = Vec3_HorzAngle(&player->mPos, &this->mPos);
     this->mAngle.y = (short)(this->mPrevAngle.y + 0x8000);

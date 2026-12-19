@@ -29,25 +29,14 @@
 #include "sound_data.h"
 
 /* sPgRcerStates indices: the state SetState installs. */
-enum {
-    STATE_WAIT_FOR_MARIO = 0,
-    STATE_SHOW_INIT_TEXT = 1,
-    STATE_PREPARE_FOR_RACE = 2,
-    STATE_RACE = 3,
-    STATE_FINISH_RACE = 4,
-    STATE_SHOW_FINAL_TEXT = 5
-};
+#define STATE_WAIT_FOR_MARIO 0
+#define STATE_SHOW_INIT_TEXT 1
+#define STATE_PREPARE_FOR_RACE 2
+#define STATE_RACE 3
+#define STATE_FINISH_RACE 4
+#define STATE_SHOW_FINAL_TEXT 5
 
-/* dExtFrameCtrl_c flags: 0x40000000 plays the animation once, without looping. */
-enum {
-    ANIM_PLAY_ONCE = 0x40000000
-};
 
-/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
-enum {
-    CC_CHAR_PROJECTILE = 0x4,
-    CC_PLAYER_INTERACT = 0x800000
-};
 
 extern "C" {
 
@@ -141,14 +130,14 @@ int daPgRcer_c::InitResources()
         return 0;
 
     if (NumStars() == 0x96) {
-        mdCcAc_c.Init(this, 0xd0000, 0x12c000, CC_CHAR_PROJECTILE | CC_PLAYER_INTERACT, 0);
+        mdCcAc_c.Init(this, 0xd0000, 0x12c000, DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
         mScale.x = 0x1999;
         mScale.y = 0x1000;
         mScale.z = 0x1999;
         mWithMeshClsn.Init(this, 0xd0000, 0xd0000, 0, 0);
         SetRanges(0xf0000, 0xf0000, 0x1c20000, 0x1c20000);
     } else {
-        mdCcAc_c.Init(this, 0x82000, 0x12c000, CC_CHAR_PROJECTILE | CC_PLAYER_INTERACT, 0);
+        mdCcAc_c.Init(this, 0x82000, 0x12c000, DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
         mScale.x = 0x1000;
         mScale.y = 0x1000;
         mScale.z = 0x1000;

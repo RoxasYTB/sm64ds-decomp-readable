@@ -27,16 +27,8 @@ enum daBgSnwmn_c_AssetId {
 
 #include "math/MtxStack.h"
 
-/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
-enum {
-    CC_CHAR_PROJECTILE = 0x4,
-    CC_PLAYER_INTERACT = 0x800000
-};
-
 /* Actor ids, from symbols/actor_debug_names.tsv. */
-enum {
-    ACTOR_BIG_SNOWMAN_HEAD = 273
-};
+#define ACTOR_BIG_SNOWMAN_HEAD 273
 
 /* arm9 C helper with no shared header. */
 int IsStarCollectedInLevel(s8 levelID, int starID);
@@ -82,7 +74,7 @@ s32 daBgSnwmn_c::InitResources() {
     if (mShadow.InitCylinder() == 0)
         return 0;
 
-    mCylClsn.Init(this, sBigSnowmanBodyOffset, 0xc3000, 0x17c000, CC_CHAR_PROJECTILE | CC_PLAYER_INTERACT, 0);
+    mCylClsn.Init(this, sBigSnowmanBodyOffset, 0xc3000, 0x17c000, DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
 
     pos.x = mPos.x;
     pos.y = mPos.y;

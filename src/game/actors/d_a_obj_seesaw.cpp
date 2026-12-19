@@ -52,9 +52,7 @@ enum daObjSeesaw_c_AssetId {
 #include "math/CalcLib.h"
 
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
-enum {
-    MFLAG_OFF_SCREEN = 0x8
-};
+#define MFLAG_OFF_SCREEN 0x8
 
 /* Profile actor ids (symbols/profile_reconstruction_registry.json).
  * param1 on a PLAYER (0xbf) is the character; the low two bits index it. */

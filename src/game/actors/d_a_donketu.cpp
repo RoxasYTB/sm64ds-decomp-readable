@@ -28,9 +28,7 @@ enum daDonketu_c_AssetId {
 #include "sound_data.h"
 
 /* Actor ids, from symbols/actor_debug_names.tsv. */
-enum {
-    ACTOR_COIN = 288
-};
+#define ACTOR_COIN 288
 
 /* The Bully's resource block (daOts_c.h); overlay .data owns the bytes. */
 extern BullyResourceConfig sDonketuFileTable;

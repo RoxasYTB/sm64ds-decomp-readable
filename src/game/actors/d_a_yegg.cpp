@@ -50,19 +50,9 @@
 #include "sound_data.h"
 
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
-enum {
-    MFLAG_OFF_SCREEN = 0x8,
-    MFLAG_YOSHI_MOUTH_B = 0x40000
-};
+#define MFLAG_OFF_SCREEN 0x8
+#define MFLAG_YOSHI_MOUTH_B 0x40000
 
-/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
-enum {
-    CC_CHAR_MOVE = 0x2,
-    CC_EGG = 0x2000,
-    CC_YOSHI_TONGUE = 0x8000,
-    CC_ENEMY = 0x200000,
-    CC_PLAYER_INTERACT = 0x800000
-};
 
 struct dBgPi;
 
@@ -565,7 +555,7 @@ void daYegg_c::EnterSeek() {
                 this->BurstAndPayOut();
         }
     }
-    mdCcAc_c.Init(this, 0x64000, 0xc8000, CC_EGG | CC_ENEMY, 0);
+    mdCcAc_c.Init(this, 0x64000, 0xc8000, DCC_EGG | DCC_ENEMY, 0);
     mPrevAngle.y = mAngle.y;
 }
 
@@ -1275,14 +1265,14 @@ int daYegg_c::InitResources()
         mScale.x = 0x1000;
         mScale.y = 0x1000;
         mScale.z = 0x1000;
-        mdCcAc_c.Init(this, 0x46000, 0x8c000, CC_CHAR_MOVE | CC_ENEMY, CC_YOSHI_TONGUE | CC_ENEMY | CC_PLAYER_INTERACT);
+        mdCcAc_c.Init(this, 0x46000, 0x8c000, DCC_CHAR_MOVEMENT | DCC_ENEMY, DCC_YOSHI_TONGUE | DCC_ENEMY | DCC_PLAYER_INTERACT);
         mWithMeshClsn.Init(this, 0x28000, 0x28000, 0, 0);
         break;
     case 2:
         mScale.x = 0x2000;
         mScale.y = 0x2000;
         mScale.z = 0x2000;
-        mdCcAc_c.Init(this, 0x78000, 0xa0000, CC_CHAR_MOVE | CC_ENEMY, CC_YOSHI_TONGUE | CC_ENEMY | CC_PLAYER_INTERACT);
+        mdCcAc_c.Init(this, 0x78000, 0xa0000, DCC_CHAR_MOVEMENT | DCC_ENEMY, DCC_YOSHI_TONGUE | DCC_ENEMY | DCC_PLAYER_INTERACT);
         mWithMeshClsn.Init(this, 0x64000, 0x64000, 0, 0);
         break;
     default:

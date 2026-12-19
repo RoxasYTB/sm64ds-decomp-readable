@@ -25,20 +25,11 @@
 #include "sound_data.h"
 
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
-enum {
-    MFLAG_CLIP_BEHAVIOR = 0x1
-};
+#define MFLAG_CLIP_BEHAVIOR 0x1
 
-/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
-enum {
-    CC_CHAR_PROJECTILE = 0x4,
-    CC_PLAYER_INTERACT = 0x800000
-};
 
 /* Actor ids, from symbols/actor_debug_names.tsv. */
-enum {
-    ACTOR_STAR = 178
-};
+#define ACTOR_STAR 178
 
 struct BMD_File;
 struct BTP_File;
@@ -265,7 +256,7 @@ int daBgSnmHed_c::InitResources() {
                                  *(BTP_File *)tex->filePtr);
     }
 
-    mCylinder.Init(this, 0x96000, 0x12c000, CC_CHAR_PROJECTILE | CC_PLAYER_INTERACT, 0);
+    mCylinder.Init(this, 0x96000, 0x12c000, DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
     mScale.x = 0x1800;
     mScale.y = 0x1800;
     mScale.z = 0x1800;

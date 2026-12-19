@@ -33,14 +33,10 @@
 #include "Sublevel.h"
 
 /* sRedBombheiStates indices: the state ChangeState installs. */
-enum {
-    STATE_IDLE = 0
-};
+#define STATE_IDLE 0
 
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
-enum {
-    MFLAG_CLIP_BEHAVIOR = 0x1
-};
+#define MFLAG_CLIP_BEHAVIOR 0x1
 
 struct BCA_File;
 

@@ -25,17 +25,8 @@ enum d_a_obj_wl_polelift_AssetId { ASSET_WL_POLE_LIFT_BMD = 0x06db };
 #include "SaveBlock.h"
 #include "nitro/fx/fx_cp.h"
 
-/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
-enum {
-    CC_CHAR_PROJECTILE = 0x4,
-    CC_CHAR_BODY = 0x8,
-    CC_PLAYER_INTERACT = 0x800000
-};
-
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
-enum {
-    MFLAG_OFF_SCREEN = 0x8
-};
+#define MFLAG_OFF_SCREEN 0x8
 
 extern "C" {
 extern ModelFile gWlPoleLiftModelFile;
@@ -65,7 +56,7 @@ s32 daObjWlPolelift_c::InitResources() {
     offset.x = sWlPoleliftColliderOffset[0];
     offset.y = sWlPoleliftColliderOffset[1];
     offset.z = sWlPoleliftColliderOffset[2];
-    clsn.Init(this, offset, 0x50000, 0x12c000, CC_CHAR_PROJECTILE | CC_CHAR_BODY | CC_PLAYER_INTERACT, 0);
+    clsn.Init(this, offset, 0x50000, 0x12c000, DCC_CHAR_PROJECTILE | DCC_CHAR_BODY | DCC_PLAYER_INTERACT, 0);
     UpdateModelTransform();
     return 1;
 }

@@ -46,31 +46,20 @@
 #pragma defer_codegen off
 
 /* gTgzStates indices: the state SetState installs. */
-enum {
-    STATE_SPIN = 0,
-    STATE_WALK = 1,
-    STATE_KNOCKBACK = 2,
-    STATE_YOSHI_MOUTH = 3,
-    STATE_SPIT = 4,
-    STATE_KNOCKED_AWAY = 5
-};
+#define STATE_SPIN 0
+#define STATE_WALK 1
+#define STATE_KNOCKBACK 2
+#define STATE_YOSHI_MOUTH 3
+#define STATE_SPIT 4
+#define STATE_KNOCKED_AWAY 5
 
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
-enum {
-    MFLAG_YOSHI_MOUTH_A = 0x20000,
-    MFLAG_YOSHI_MOUTH_B = 0x40000
-};
+#define MFLAG_YOSHI_MOUTH_A 0x20000
+#define MFLAG_YOSHI_MOUTH_B 0x40000
 
-/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
-enum {
-    CC_MEGA_CHAR = 0x10,
-    CC_ENEMY = 0x200000
-};
 
 /* Actor ids, from symbols/actor_debug_names.tsv. */
-enum {
-    ACTOR_PLAYER = 191
-};
+#define ACTOR_PLAYER 191
 
 /* The BCA gTgzWalkAnimFile has loaded. */
 #define TGZ_BCA (gTgzWalkAnimFile.filePtr)
@@ -254,7 +243,7 @@ void daTgz_c::HandlePlayerCollision() {
         return;
     }
 
-    if (this->mdCcAc_c.hitFlags & CC_MEGA_CHAR) {
+    if (this->mdCcAc_c.hitFlags & DCC_MEGA_CHARACTER) {
         this->mPrevAngle.y = Vec3_HorzAngle(&player->mPos, &this->mPos);
         player->IncMegaKillCount();
         this->SetState(STATE_KNOCKED_AWAY);
@@ -769,7 +758,7 @@ int daTgz_c::InitResources()
     mAnmModel.SetAnim((BCA_File *)TGZ_BCA, 0, 0x1000, 0);
     if (!mShadowModel.InitCylinder())
         return 0;
-    mdCcAc_c.Init(this, 0x2d000, 0x3c000, CC_ENEMY, 0x4a3d0);
+    mdCcAc_c.Init(this, 0x2d000, 0x3c000, DCC_ENEMY, 0x4a3d0);
     mWithMeshClsn.Init(this, 0x2d000, 0, &mPrevAngle, &mAngle);
     mScale.x = 0x1000;
     mScale.y = 0x1000;

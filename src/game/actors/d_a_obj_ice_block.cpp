@@ -42,14 +42,6 @@ enum d_a_obj_ice_block_AssetId { ASSET_ICE_BLOCK_LL_BMD = 0x045a, ASSET_ICE_BLOC
 #include "nitro/fx/fx_cp.h"
 #include "sound_data.h"
 
-/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
-enum {
-    CC_CHAR_MOVE = 0x2,
-    CC_EXPLOSION = 0x4000,
-    CC_FIRE = 0x40000,
-    CC_PLAYER_INTERACT = 0x800000
-};
-
 struct KCL_File;
 struct CLPS_Block;
 
@@ -76,7 +68,7 @@ daObjIceBlock_c *daObjIceBlock_c_classInit() {
 
 s32 daObjIceBlock_c::InitResources() {
     mModel.SetFile(dExtSimpleModel_c::LoadFile(gIceBlockLlModelFile), 1, 0x17);
-    mCollider.Init(this, 0xc8000, 0x12c000, CC_CHAR_MOVE | CC_PLAYER_INTERACT, CC_EXPLOSION | CC_FIRE);
+    mCollider.Init(this, 0xc8000, 0x12c000, DCC_CHAR_MOVEMENT | DCC_PLAYER_INTERACT, DCC_EXPLOSION | DCC_FIRE);
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
 
@@ -126,12 +118,12 @@ s32 daObjIceBlock_c::Behavior() {
     }
 
     if (mCollider.otherOwner != 0) {
-        if (mCollider.hitFlags & CC_FIRE) { /* fire: start melting */
+        if (mCollider.hitFlags & DCC_FIRE) { /* fire: start melting */
             mMeltTimer = kMeltFrames;
             PlayBank3SoundAtPosition(NCS_SE_ICEBLOCK_MELT, &mCamSpacePos);
             ReleaseStar();
         }
-        if (mCollider.hitFlags & CC_EXPLOSION) /* explosion: shatter */
+        if (mCollider.hitFlags & DCC_EXPLOSION) /* explosion: shatter */
             Kill();
     }
 

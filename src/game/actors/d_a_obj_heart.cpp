@@ -29,13 +29,6 @@ enum daObjHeart_c_AssetId { ASSET_OBJ_HEART_BMD = 0x0470, ASSET_OBJ_HEART_WAIT_B
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
-/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
-enum {
-    CC_CHAR_MOVE = 0x2,
-    CC_YOSHI_TONGUE = 0x8000,
-    CC_COLLECTABLE = 0x100000
-};
-
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjHeart_c_ActorId {
     ACTOR_PLAYER = 191,
@@ -113,7 +106,7 @@ s32 daObjHeart_c::Behavior() {
 s32 daObjHeart_c::InitResources() {
     mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gObjHeartModelFile), 1, -1);
     mAnmModel.SetAnim(dExtFrameCtrl_c::LoadFile(gObjHeartWaitAnimationFile), 0, 0x1000, 0);
-    mdCcAc_c.Init(this, 0x3c000, 0x78000, CC_CHAR_MOVE | CC_COLLECTABLE, CC_YOSHI_TONGUE);
+    mdCcAc_c.Init(this, 0x3c000, 0x78000, DCC_CHAR_MOVEMENT | DCC_COLLECTABLE, DCC_YOSHI_TONGUE);
     mAnimSpeed = 0x1000;
     UpdateModelMatrix();
     return 1;

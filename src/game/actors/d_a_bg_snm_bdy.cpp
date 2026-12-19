@@ -64,22 +64,13 @@
 #include "math/CalcLib.h"
 
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
-enum {
-    MFLAG_CLIP_BEHAVIOR = 0x1,
-    MFLAG_OFF_SCREEN = 0x8
-};
+#define MFLAG_CLIP_BEHAVIOR 0x1
+#define MFLAG_OFF_SCREEN 0x8
 
-/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
-enum {
-    CC_CHAR_PROJECTILE = 0x4,
-    CC_PLAYER_INTERACT = 0x800000
-};
 
 /* Actor ids, from symbols/actor_debug_names.tsv. */
-enum {
-    ACTOR_PLAYER = 191,
-    ACTOR_BIG_SNOWMAN_HEAD = 273
-};
+#define ACTOR_PLAYER 191
+#define ACTOR_BIG_SNOWMAN_HEAD 273
 
 /* Real C++ names. Declared here, not via decl_common.h: that header's
  * other spellings of these symbols collide with this TU. */
@@ -176,7 +167,7 @@ int daBgSnmBdy_c::InitResources()
     mModel.SetFile(file, 1, 1);
     if (mShadowModel.InitCylinder() == 0)
         return 0;
-    mCylinder.Init(this, 0x82000, 0x104000, CC_CHAR_PROJECTILE | CC_PLAYER_INTERACT, 0);
+    mCylinder.Init(this, 0x82000, 0x104000, DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
     mWithMeshClsn.Init(this, 0x82000, 0x82000, 0, 0);
     pos.x = mPos.x;
     pos.y = mPos.y;

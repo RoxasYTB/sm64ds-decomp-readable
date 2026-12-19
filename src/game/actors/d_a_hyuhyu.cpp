@@ -46,33 +46,15 @@ enum d_a_hyuhyu_AssetId {
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
-/* dExtFrameCtrl_c flags: 0x40000000 plays the animation once, without looping. */
-enum {
-    ANIM_PLAY_ONCE = 0x40000000
-};
-
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
-enum {
-    MFLAG_OFF_SCREEN = 0x8,
-    MFLAG_YOSHI_MOUTH_B = 0x40000
-};
+#define MFLAG_OFF_SCREEN 0x8
+#define MFLAG_YOSHI_MOUTH_B 0x40000
 
-/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
-enum {
-    CC_CHAR_MOVE = 0x2,
-    CC_MEGA_CHAR = 0x10,
-    CC_EGG = 0x2000,
-    CC_YOSHI_TONGUE = 0x8000,
-    CC_FIRE = 0x40000,
-    CC_ENEMY = 0x200000
-};
 
 /* Actor ids, from symbols/actor_debug_names.tsv. */
-enum {
-    ACTOR_PLAYER = 191,
-    ACTOR_HYUHYU = 231,
-    ACTOR_OBJ_MARIO_CAP = 269
-};
+#define ACTOR_PLAYER 191
+#define ACTOR_HYUHYU 231
+#define ACTOR_OBJ_MARIO_CAP 269
 
 struct BCA_File;
 struct BMD_File;
@@ -149,13 +131,13 @@ int daHyuhyu_c::InitResources() {
     if (mVariant == 0xff)
         mVariant = 0;
     if (mVariant == 1) {
-        mdCcAc_c.Init(this, 0x3c000, 0x14000, CC_CHAR_MOVE | CC_ENEMY, 0);
+        mdCcAc_c.Init(this, 0x3c000, 0x14000, DCC_CHAR_MOVEMENT | DCC_ENEMY, 0);
         SetState(&sHyuhyuGustFlyState);
         mWithMeshClsn.Init(this, 0x14000, 0, 0, 0);
         mFlags = 0;
         return 1;
     }
-    mdCcAc_c.Init(this, 0x64000, 0x64000, CC_CHAR_MOVE | CC_ENEMY, CC_MEGA_CHAR | CC_EGG | CC_YOSHI_TONGUE | CC_FIRE);
+    mdCcAc_c.Init(this, 0x64000, 0x64000, DCC_CHAR_MOVEMENT | DCC_ENEMY, DCC_MEGA_CHARACTER | DCC_EGG | DCC_YOSHI_TONGUE | DCC_FIRE);
     mFlags = 0x10000000;
     dExtSimpleModel_c::LoadFile(gMarioCapModelFile);
     dExtSimpleModel_c::LoadFile(gLuigiCapModelFile);

@@ -53,17 +53,9 @@
 #include "sound_data.h"
 
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
-enum {
-    MFLAG_YOSHI_MOUTH_A = 0x20000,
-    MFLAG_YOSHI_MOUTH_B = 0x40000
-};
+#define MFLAG_YOSHI_MOUTH_A 0x20000
+#define MFLAG_YOSHI_MOUTH_B 0x40000
 
-/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
-enum {
-    CC_CHAR_MOVE = 0x2,
-    CC_YOSHI_TONGUE = 0x8000,
-    CC_PLAYER_INTERACT = 0x800000
-};
 
 /* One row of the state table: enter action (pmf[0]), per-frame update
  * (pmf[1]) and a name literal. */
@@ -470,7 +462,7 @@ int daObjPowerUpItem_c::InitResources()
     mScale.y = 0xfa0;
     mScale.z = 0xfa0;
 
-    mdCcAc_c.Init(this, 0x32000, 0x64000, CC_CHAR_MOVE | CC_PLAYER_INTERACT, CC_YOSHI_TONGUE);
+    mdCcAc_c.Init(this, 0x32000, 0x64000, DCC_CHAR_MOVEMENT | DCC_PLAYER_INTERACT, DCC_YOSHI_TONGUE);
     mWithMeshClsn.Init(this, 0x3c000, 0x3c000, 0, 0);
     mWithMeshClsn.StartDetectingWater();
 

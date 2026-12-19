@@ -79,16 +79,8 @@ enum daObjTatefuda_c_AssetId {
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
-/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
-enum {
-    CC_GRAB = 0x1000,
-    CC_FIRE = 0x40000
-};
-
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
-enum {
-    MFLAG_OFF_SCREEN = 0x8
-};
+#define MFLAG_OFF_SCREEN 0x8
 
 /* Local shadow declarations carried from the legacy files verbatim.
  * NOT reconciled against real project headers -- check include/*.h for
@@ -189,7 +181,7 @@ int daObjTatefuda_c::InitResources()
     KCL_File *kf = dBgW_Kc::LoadFile(SignPost_ClsnFile);
     mMeshCollider.SetFile(kf, mClsnMat, 0x199, mAngle.y, gTatefudaClps);
 
-    mdCcAc_c.Init(this, 0x64000, 0x64000, 0x4800002, CC_GRAB | CC_FIRE);
+    mdCcAc_c.Init(this, 0x64000, 0x64000, 0x4800002, DCC_GRAB | DCC_FIRE);
 
     mPoundsLeft = 2;
     mHomePos.x = mPos.x;
@@ -780,7 +772,7 @@ void daObjTatefuda_c::CheckGrabOrBreak() {
         if (!IsPlayerActor(other))
             return;
     }
-    if ((mdCcAc_c.hitFlags & CC_FIRE) != 0) {
+    if ((mdCcAc_c.hitFlags & DCC_FIRE) != 0) {
         mBreakTimer = 60;
         return;
     }
@@ -791,7 +783,7 @@ void daObjTatefuda_c::CheckGrabOrBreak() {
         if (AngleDiff(ang, mAngle.y) <= 0x4000)
             return;
     }
-    if ((mdCcAc_c.hitFlags & CC_GRAB) == 0)
+    if ((mdCcAc_c.hitFlags & DCC_GRAB) == 0)
         return;
     if (other->TryGrab(*this) == 0)
         return;
@@ -1032,7 +1024,7 @@ void daObjTatefuda_c::Reset()
   UpdateShadowMatrix();
   SetState(STATE_IDLE);
   mMegaKnockback = 0;
-  mdCcAc_c.Init(this, 0x64000, 0x64000, 0x4800002, CC_GRAB | CC_FIRE);
+  mdCcAc_c.Init(this, 0x64000, 0x64000, 0x4800002, DCC_GRAB | DCC_FIRE);
   if (mMeshCollider.IsEnabled()) {
       mMeshCollider.Disable();
   }

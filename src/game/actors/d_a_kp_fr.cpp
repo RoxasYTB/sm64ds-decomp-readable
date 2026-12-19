@@ -42,34 +42,22 @@ SpawnInfo<daKpFr_c> g_profile_KERONPA_FIRE = {
 #include "sound_data.h"
 
 /* sKpFrStates indices: the state SetState installs. */
-enum {
-    STATE_CHASE = 0,
-    STATE_EATEN = 1
-};
+#define STATE_CHASE 0
+#define STATE_EATEN 1
 
-/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
-enum {
-    CC_CHAR_MOVE = 0x2,
-    CC_YOSHI_TONGUE = 0x8000,
-    CC_ENEMY = 0x200000
-};
 
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
-enum {
-    MFLAG_YOSHI_MOUTH_A = 0x20000,
-    MFLAG_YOSHI_MOUTH_B = 0x40000
-};
+#define MFLAG_YOSHI_MOUTH_A 0x20000
+#define MFLAG_YOSHI_MOUTH_B 0x40000
 
 /* Actor ids, from symbols/actor_debug_names.tsv. */
-enum {
-    ACTOR_PLAYER = 191
-};
+#define ACTOR_PLAYER 191
 
 int daKpFr_c::InitResources()
 {
     if (mShadowModel.InitCylinder() == 0)
         return 0;
-    mdCcAc_c.Init(this, 0x37000, 0x78000, CC_CHAR_MOVE | CC_ENEMY, CC_YOSHI_TONGUE);
+    mdCcAc_c.Init(this, 0x37000, 0x78000, DCC_CHAR_MOVEMENT | DCC_ENEMY, DCC_YOSHI_TONGUE);
     mWithMeshClsn.Init(this, 0x32000, 0x32000, 0, 0);
     mVertAccel = -0x400;
     mTerminalVelocity = -0x5000;

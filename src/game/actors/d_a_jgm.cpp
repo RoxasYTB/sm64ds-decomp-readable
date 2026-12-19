@@ -38,32 +38,20 @@ enum d_a_jgm_AssetId {
 #include "sound_data.h"
 
 /* sJgmStates indices: the state SetState installs. */
-enum {
-    STATE_HOVER = 0,
-    STATE_THROW = 1,
-    STATE_YOSHI_MOUTH = 2,
-    STATE_SPIT = 3,
-    STATE_FALL = 4
-};
+#define STATE_HOVER 0
+#define STATE_THROW 1
+#define STATE_YOSHI_MOUTH 2
+#define STATE_SPIT 3
+#define STATE_FALL 4
 
-/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
-enum {
-    CC_CHAR_MOVE = 0x2,
-    CC_MEGA_CHAR = 0x10,
-    CC_ENEMY = 0x200000
-};
 
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
-enum {
-    MFLAG_YOSHI_MOUTH_A = 0x20000,
-    MFLAG_YOSHI_MOUTH_B = 0x40000
-};
+#define MFLAG_YOSHI_MOUTH_A 0x20000
+#define MFLAG_YOSHI_MOUTH_B 0x40000
 
 /* Actor ids, from symbols/actor_debug_names.tsv. */
-enum {
-    ACTOR_PLAYER = 191,
-    ACTOR_TOGEZO = 260
-};
+#define ACTOR_PLAYER 191
+#define ACTOR_TOGEZO 260
 
 /* File-scope objects at the end of this file construct the seven resource
  * handles (model files 0x34c/0x429/0x42a, animation files 0x34f/0x34d,
@@ -117,7 +105,7 @@ s32 daJgm_c::InitResources()
     }
     if (mShadowModel.InitCylinder() == 0)
         return 0;
-    mdCcAcPos_c.Init(this, sJgmCylinderOffset, 0x41000, 0x78000, CC_CHAR_MOVE | CC_ENEMY, 0x6eff0);
+    mdCcAcPos_c.Init(this, sJgmCylinderOffset, 0x41000, 0x78000, DCC_CHAR_MOVEMENT | DCC_ENEMY, 0x6eff0);
     mWithMeshClsn.Init(this, 0x2d000, 0x2d000, 0, 0);
 
     mVertAccel = 0;
@@ -503,7 +491,7 @@ void daJgm_c::HandlePlayerCollision()
         return;
     }
 
-    if (mdCcAcPos_c.hitFlags & CC_MEGA_CHAR) {
+    if (mdCcAcPos_c.hitFlags & DCC_MEGA_CHARACTER) {
         mPrevAngle.y = Vec3_HorzAngle(&player->mPos, &mPos);
         mAngle.y = (short)(mPrevAngle.y + 0x8000);
         player->IncMegaKillCount();

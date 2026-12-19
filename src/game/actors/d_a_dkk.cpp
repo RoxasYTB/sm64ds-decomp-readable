@@ -37,16 +37,14 @@ enum daDkk_c_AssetId { ASSET_DONKAKU_BMD = 0x02dc, ASSET_DONKAKU_KCL = 0x02dd };
 #include "sound_data.h"
 
 /* daDsnBase_c::mState values, named after the function each one runs. */
-enum {
-    STATE_RISE = 0,
-    STATE_HOVER = 1,
-    STATE_SLAM = 2,
-    STATE_REST = 3,
-    STATE_RECOVER = 4,
-    STATE_FALL = 5,
-    STATE_LAND_PAUSE = 6,
-    STATE_TURN = 7
-};
+#define STATE_RISE 0
+#define STATE_HOVER 1
+#define STATE_SLAM 2
+#define STATE_REST 3
+#define STATE_RECOVER 4
+#define STATE_FALL 5
+#define STATE_LAND_PAUSE 6
+#define STATE_TURN 7
 
 /* Grindel's file table (daDsnBase_c.h); overlay .data owns the bytes.
  * Sound.h declares PlayBank3SoundAt. */

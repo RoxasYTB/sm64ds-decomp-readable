@@ -72,30 +72,19 @@ enum daHanachan_c_AssetId {
 #include "sound_data.h"
 
 /* sHanachanStates indices: the state SetState installs. */
-enum {
-    STATE_DEMOWAIT = 0,
-    STATE_DEMOCALL = 1,
-    STATE_MOVE_STOP = 2,
-    STATE_MOVE_START = 3,
-    STATE_MOVE = 4,
-    STATE_DAMAGE = 5,
-    STATE_DAMAGETALK = 6,
-    STATE_DEAD = 7,
-    STATE_DAMAGE_STOP = 8,
-    STATE_DAMAGE_WAIT = 9,
-    STATE_DAMAGE_START = 10
-};
+#define STATE_DEMOWAIT 0
+#define STATE_DEMOCALL 1
+#define STATE_MOVE_STOP 2
+#define STATE_MOVE_START 3
+#define STATE_MOVE 4
+#define STATE_DAMAGE 5
+#define STATE_DAMAGETALK 6
+#define STATE_DEAD 7
+#define STATE_DAMAGE_STOP 8
+#define STATE_DAMAGE_WAIT 9
+#define STATE_DAMAGE_START 10
 
-/* dExtFrameCtrl_c flags: 0x40000000 plays the animation once, without looping. */
-enum {
-    ANIM_PLAY_ONCE = 0x40000000
-};
 
-/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
-enum {
-    CC_CHAR_PROJECTILE = 0x4,
-    CC_ENEMY = 0x200000
-};
 
 extern daHanachan_c::State sHanachanStates[];
 
@@ -342,7 +331,7 @@ void daHanachan_c::StateDamageInit() {
     mParticle = 0;
     for (int i = 0; i < 5; i++) {
         mAnmModels[i].SetAnim((BCA_File *)sSegmentDamageAnims[i]->filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
-        mdCc_cs1[i].flags |= CC_CHAR_PROJECTILE;
+        mdCc_cs1[i].flags |= DCC_CHAR_PROJECTILE;
     }
     if (mHealth > 1)
         mHealth--;
@@ -474,7 +463,7 @@ void daHanachan_c::StateMoveStartMain() {
 void daHanachan_c::StateMoveStartInit() {
     int i;
     for (i = 0; i < 5; i++)
-        mdCc_cs1[i].flags &= ~CC_CHAR_PROJECTILE;
+        mdCc_cs1[i].flags &= ~DCC_CHAR_PROJECTILE;
     mStateTimer = 0;
     mAnmModels[0].SetAnim((BCA_File *)sSegmentWalkStartAnims[0]->filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
     mAnmModels[1].SetAnim((BCA_File *)sSegmentWalkStartAnims[1]->filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
@@ -1055,7 +1044,7 @@ int daHanachan_c::InitResources() {
         ((daHanachan_c *)posRow)->mSegmentScale[0].z = 0x1000;
         radius = sSegmentClipRadius[i];
         cyl1->Init(this, *segPos, radius + 0xA000, cyl1Height, cyl1Flags, 0x26FE0);
-        cyl2->Init(this, *segPos, radius, cyl2Height, CC_CHAR_PROJECTILE | CC_ENEMY, 0x26FE0);
+        cyl2->Init(this, *segPos, radius, cyl2Height, DCC_CHAR_PROJECTILE | DCC_ENEMY, 0x26FE0);
         texRow += 0x14;
         animRow++;
         cyl1++;

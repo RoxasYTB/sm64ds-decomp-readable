@@ -69,21 +69,9 @@ extern "C" int AngleDiff(int a, int b);
 #include "Sound.h"
 #include "Sublevel.h"
 
-/* dExtFrameCtrl_c flags: 0x40000000 plays the animation once, without looping. */
-enum {
-    ANIM_PLAY_ONCE = 0x40000000
-};
-
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
-enum {
-    MFLAG_OFF_SCREEN = 0x8
-};
+#define MFLAG_OFF_SCREEN 0x8
 
-/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
-enum {
-    CC_CHAR_MOVE = 0x2,
-    CC_ENEMY = 0x200000
-};
 
 /* Static-init ownership (was the handwritten __sinit_ov062_0211d6fc shard).
  * The file-scope objects at the end of this file construct the four
@@ -238,8 +226,8 @@ int daJango_c::InitResources()
     mSpawnPos.y = mPos.y;
     mSpawnPos.z = mPos.z;
     /* Init(radius, height, flags, vulnFlags): radii 100 and 60 units, both 160 high. */
-    mdCcAc_c1.Init(this, 0x64000, 0xa0000, CC_CHAR_MOVE | CC_ENEMY, 0x3eff0);
-    mdCcAc_c2.Init(this, 0x3c000, 0xa0000, CC_ENEMY, 0);
+    mdCcAc_c1.Init(this, 0x64000, 0xa0000, DCC_CHAR_MOVEMENT | DCC_ENEMY, 0x3eff0);
+    mdCcAc_c2.Init(this, 0x3c000, 0xa0000, DCC_ENEMY, 0);
     mWithMeshClsn.Init(this, 0x1e000, 0x1e000, 0, 0);
 
     PathPtr path2;

@@ -32,14 +32,8 @@ enum d_a_propeller_heyho_AssetId {
 #include "math/CalcLib.h"
 
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
-enum {
-    MFLAG_YOSHI_MOUTH_B = 0x40000
-};
+#define MFLAG_YOSHI_MOUTH_B 0x40000
 
-/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
-enum {
-    CC_ENEMY = 0x200000
-};
 
 /* The cartridge preserves this descriptor's C-ABI symbol but not its source
  * spelling.  Keep that evidence-bounded alias; all seven scalar words and
@@ -198,7 +192,7 @@ int daPropeller_Heyho_c::InitResources()
     mCanSpitFire = param1 & 0xff;
     if (mCanSpitFire == 0xff) mCanSpitFire = 0;
     mTerminalVelocity = -0x1e000; /* -30.0 units/frame */
-    mdCcAc_c.Init(this, 0x3c000, 0x32000, CC_ENEMY, 0x7eff0);
+    mdCcAc_c.Init(this, 0x3c000, 0x32000, DCC_ENEMY, 0x7eff0);
     mWithMeshClsn.Init(this, 0x50000, 0x3c000, 0, 0);
     mCoinType = 1;
     mExtraCoinCount = 1;
@@ -332,11 +326,6 @@ int daPropeller_Heyho_c::CleanupResources()
 /* -------------------------------------------------------------------------- */
 #include "common.h"
 #include "math/MtxStack.h"
-
-/* dExtFrameCtrl_c flags: 0x40000000 plays the animation once, without looping. */
-enum {
-    ANIM_PLAY_ONCE = 0x40000000
-};
 
 
 /* Refreshes the draw matrices: the model matrix from position >> 3 (Vec3_Asr by 3)

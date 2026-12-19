@@ -26,21 +26,9 @@ enum daObjTbox_c_AssetId { ASSET_T_BOX_BMD = 0x04a6, ASSET_T_BOX_OPEN_BCA = 0x04
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
-/* dExtFrameCtrl_c flags: 0x40000000 plays the animation once, without looping. */
-enum {
-    ANIM_PLAY_ONCE = 0x40000000
-};
-
-/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
-enum {
-    CC_CHAR_PROJECTILE = 0x4,
-    CC_ENEMY = 0x200000
-};
 
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
-enum {
-    MFLAG_CLIP_BEHAVIOR = 0x1
-};
+#define MFLAG_CLIP_BEHAVIOR 0x1
 
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjTbox_c_ActorId {
@@ -71,7 +59,7 @@ int daObjTbox_c::InitResources() {
     dExtSimpleModel_c::LoadFile(gAbukuModelFile);
     mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gTBoxModelFile), 1, -1);
     mAnmModel.SetAnim(dExtFrameCtrl_c::LoadFile(gTBoxOpenAnimationFile), ANIM_PLAY_ONCE, 0x1000, 0);
-    mCylinder.Init(this, 0x96000, 0x96000, CC_CHAR_PROJECTILE | CC_ENEMY, 0);
+    mCylinder.Init(this, 0x96000, 0x96000, DCC_CHAR_PROJECTILE | DCC_ENEMY, 0);
     UpdateModelTransform();
     mOrder = param1;
     mStarID = param1 >> 8;

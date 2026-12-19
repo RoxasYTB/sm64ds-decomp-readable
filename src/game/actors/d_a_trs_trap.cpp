@@ -72,9 +72,7 @@ enum d_a_trs_trap_AssetId {
 #include "sound_data.h"
 
 /* Actor ids, from symbols/actor_debug_names.tsv. */
-enum {
-    ACTOR_KAIDAN = 65
-};
+#define ACTOR_KAIDAN 65
 
 /* CLPS.h forward-declares the block; these two tables are the plain 8-word
    layout every overlay uses. */

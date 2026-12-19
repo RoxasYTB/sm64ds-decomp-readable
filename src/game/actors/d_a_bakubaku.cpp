@@ -42,17 +42,10 @@ enum daBakubaku_c_AssetId {
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
-/* dExtFrameCtrl_c flags: 0x40000000 plays the animation once, without looping. */
-enum {
-    ANIM_PLAY_ONCE = 0x40000000
-};
-
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
-enum {
-    MFLAG_CLIP_BEHAVIOR = 0x1,
-    MFLAG_CLIP_RENDER = 0x2,
-    MFLAG_YOSHI_MOUTH_B = 0x40000
-};
+#define MFLAG_CLIP_BEHAVIOR 0x1
+#define MFLAG_CLIP_RENDER 0x2
+#define MFLAG_YOSHI_MOUTH_B 0x40000
 
 /* dCc_c bit table: flags/vulnFlags/hitFlags share it. */
 enum {

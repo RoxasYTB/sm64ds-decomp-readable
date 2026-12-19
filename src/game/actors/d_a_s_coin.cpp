@@ -32,22 +32,13 @@
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
-/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
-enum {
-    CC_DISABLED = 0x1,
-    CC_CHAR_MOVE = 0x2,
-    CC_PLAYER_INTERACT = 0x800000
-};
-
 /* Actor ids, from symbols/actor_debug_names.tsv. */
-enum {
-    ACTOR_HATENA_BLOCK = 20,
-    ACTOR_ITEM_BLOCK = 21,
-    ACTOR_STAR = 178,
-    ACTOR_STARBASE = 180,
-    ACTOR_PUSHBLOCK = 192,
-    ACTOR_SECRET_COIN = 329
-};
+#define ACTOR_HATENA_BLOCK 20
+#define ACTOR_ITEM_BLOCK 21
+#define ACTOR_STAR 178
+#define ACTOR_STARBASE 180
+#define ACTOR_PUSHBLOCK 192
+#define ACTOR_SECRET_COIN 329
 
 extern ModelFile gNumberModelFile;
 
@@ -67,7 +58,7 @@ extern "C" SpawnInfo<daSCoin_c> g_profile_SECRET_COIN = {
 
 s32 daSCoin_c::InitResources()
 {
-    mdCcAc_c.Init(this, 0x64000, 0x40000, CC_CHAR_MOVE | CC_PLAYER_INTERACT, 0);
+    mdCcAc_c.Init(this, 0x64000, 0x40000, DCC_CHAR_MOVEMENT | DCC_PLAYER_INTERACT, 0);
     mStarID = param1 & 0xf;
     mGroupId = (param1 >> 8) & 0xf;
     mGroupRole = 0;
@@ -193,7 +184,7 @@ void daSCoin_c::Collect()
         Vector3 v = mPos;
         SpawnNumber(v, leader->mCollectedCount, false, 0, 0);
     }
-    mdCcAc_c.flags |= CC_DISABLED;
+    mdCcAc_c.flags |= DCC_DISABLED;
     if (leader->mCollectedCount == 5) {
         mDeathTimer = 30;
         return;

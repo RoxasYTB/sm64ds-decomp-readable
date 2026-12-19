@@ -13,13 +13,6 @@
 #include "math/CalcLib.h"
 #include "nitro/fx/fx.h"
 
-/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
-enum {
-    CC_CHAR_MOVE = 0x2,
-    CC_CHAR_PROJECTILE = 0x4,
-    CC_PLAYER_INTERACT = 0x800000
-};
-
 /* The ROM member-function-pointer constants the state table copies from
  * (unlicensed .data). */
 extern daWater_Suikomi_c::StateFn sSuikomiInitState0Pmf;
@@ -109,7 +102,7 @@ int daWater_Suikomi_c::InitResources() {
     Vector3 vec;
     mUnusedParam = param1 & 0xff;
     vec = sSuikomiColliderOffset;
-    mdCcAcPos_c.Init(this, vec, 0x64000, 0xa4000, CC_CHAR_MOVE | CC_CHAR_PROJECTILE | CC_PLAYER_INTERACT, 0);
+    mdCcAcPos_c.Init(this, vec, 0x64000, 0xa4000, DCC_CHAR_MOVEMENT | DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
     SetState(&sSuikomiState.state);
     return 1;
 }

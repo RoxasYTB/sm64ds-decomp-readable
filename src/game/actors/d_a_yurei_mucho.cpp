@@ -34,26 +34,13 @@
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
-/* dExtFrameCtrl_c flags: 0x40000000 plays the animation once, without looping. */
-enum {
-    ANIM_PLAY_ONCE = 0x40000000
-};
-
-/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
-enum {
-    CC_ENEMY = 0x200000
-};
 
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
-enum {
-    MFLAG_YOSHI_MOUTH_B = 0x40000
-};
+#define MFLAG_YOSHI_MOUTH_B 0x40000
 
 /* Actor ids, from symbols/actor_debug_names.tsv. */
-enum {
-    ACTOR_PLAYER = 191,
-    ACTOR_PROPELLER_HEYHO_FIRE = 233
-};
+#define ACTOR_PLAYER 191
+#define ACTOR_PROPELLER_HEYHO_FIRE 233
 
 /* Kept for UpdateShoot's playerPos (measured r57): any Vector3 copy is
  * memberwise, and the ROM block-moves the player's position.
@@ -132,7 +119,7 @@ int daYurei_Mucho_c::InitResources()
     dExtFrameCtrl_c::LoadFile(gYureiMuchoWaitAnimFile);
     dExtFrameCtrl_c::LoadFile(gYureiMuchoAttackAnimFile);
     mTerminalVelocity = -0x1e000;
-    mdCcAc_c.Init(this, 0x38000, 0x7e000, CC_ENEMY, 0x7eff0);
+    mdCcAc_c.Init(this, 0x38000, 0x7e000, DCC_ENEMY, 0x7eff0);
     mAngle.y = mPrevAngle.y;
     mWithMeshClsn.Init(this, 0x46000, 0, 0, 0);
     mCoinType = 1;

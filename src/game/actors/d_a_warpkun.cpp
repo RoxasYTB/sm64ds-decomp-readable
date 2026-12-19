@@ -20,12 +20,6 @@
 #include "decl_common.h"
 #include "LinkSettings.h"
 
-/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
-enum {
-    CC_CHAR_MOVE = 0x2,
-    CC_PLAYER = 0x400000
-};
-
 /* actorID 0xbf is the daPly_c: Behavior casts the hit actor to daPly_c * and
    reads mPlayerNo / CanWarp off it. No shared header names the id. */
 static const u16 kPlayerActorID = 0xbf;
@@ -53,7 +47,7 @@ s32 daWarpkun_c::InitResources() {
     fx32 radius = ((param1 & 15) + 1) << 18;
     SetRanges(0, radius, radius + 0x7d0000, 0);
     fx32 height = (((spawnParam >> 4) & 15) + 1) << 18;
-    mdCcAc_c.Init(this, radius, height, CC_CHAR_MOVE, CC_PLAYER);
+    mdCcAc_c.Init(this, radius, height, DCC_CHAR_MOVEMENT, DCC_PLAYER);
     return 1;
 }
 

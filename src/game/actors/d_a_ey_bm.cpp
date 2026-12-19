@@ -36,22 +36,12 @@
 #include "nitro/fx/fx.h"
 
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
-enum {
-    MFLAG_YOSHI_MOUTH_A = 0x20000,
-    MFLAG_YOSHI_MOUTH_B = 0x40000
-};
+#define MFLAG_YOSHI_MOUTH_A 0x20000
+#define MFLAG_YOSHI_MOUTH_B 0x40000
 
-/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
-enum {
-    CC_CHAR_MOVE = 0x2,
-    CC_YOSHI_TONGUE = 0x8000,
-    CC_ENEMY = 0x200000
-};
 
 /* Actor ids, from symbols/actor_debug_names.tsv. */
-enum {
-    ACTOR_PLAYER = 191
-};
+#define ACTOR_PLAYER 191
 
 /* The collider offset at sEyBmColliderOffset: Vector3's constructor keeps the three
  * stores in the sinit (bss, not .data). */
@@ -87,7 +77,7 @@ int daEyBm_c::InitResources() {
     if (!mShadowModel.InitCylinder())
         return 0;
 
-    mdCcAcPos_c.Init(this, sEyBmColliderOffset, 0x23000, 0x3c000, CC_CHAR_MOVE | CC_ENEMY, CC_YOSHI_TONGUE);
+    mdCcAcPos_c.Init(this, sEyBmColliderOffset, 0x23000, 0x3c000, DCC_CHAR_MOVEMENT | DCC_ENEMY, DCC_YOSHI_TONGUE);
     mScale.x = 0x1000;
     mScale.y = 0x1000;
     mScale.z = 0x1000;
@@ -178,7 +168,7 @@ void daEyBm_c::HurtPlayer() {
         return;
     if (!IsPlayerActor(found))
         return;
-    if (mdCcAcPos_c.hitFlags & CC_YOSHI_TONGUE)
+    if (mdCcAcPos_c.hitFlags & DCC_YOSHI_TONGUE)
         return;
 
     daPly_c *player = (daPly_c *)found;

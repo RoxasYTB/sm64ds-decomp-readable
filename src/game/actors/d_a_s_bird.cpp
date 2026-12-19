@@ -22,14 +22,10 @@
 #include "sound_data.h"
 
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
-enum {
-    MFLAG_THINK_WHILE_INVISIBLE = 0x10000
-};
+#define MFLAG_THINK_WHILE_INVISIBLE 0x10000
 
 /* Actor ids, from symbols/actor_debug_names.tsv. */
-enum {
-    ACTOR_SBIRD = 343
-};
+#define ACTOR_SBIRD 343
 
 typedef void (daSBird_c::*BirdState)();
 

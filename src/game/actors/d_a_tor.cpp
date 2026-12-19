@@ -41,18 +41,8 @@ enum daTor_c_AssetId {
 #include "cstd.h"
 #include "sound_data.h"
 
-/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
-enum {
-    CC_DISABLED = 0x1,
-    CC_CHAR_MOVE = 0x2,
-    CC_ENEMY = 0x200000,
-    CC_PLAYER = 0x400000
-};
-
 /* Actor ids, from symbols/actor_debug_names.tsv. */
-enum {
-    ACTOR_ONIMASU = 309
-};
+#define ACTOR_ONIMASU 309
 
 /* The texture animation InitResources hands to mTextureTransformer lives in
  * the level overlay, not here. ov096 relocs.txt lists the load
@@ -106,7 +96,7 @@ void daTor_c::State2()
         UpdateSpin(scale / 60);
         return;
     }
-    mdCcAc_c.flags |= CC_DISABLED;
+    mdCcAc_c.flags |= DCC_DISABLED;
     mCaughtActor = 0;
 
     daPly_c *player = ClosestPlayer();
@@ -199,7 +189,7 @@ void daTor_c::State0()
         if (DistToCPlayer() < 0x5dc000)
             ++mTriggerCount;
         mStateTimer = 0;
-        mdCcAc_c.flags &= ~CC_DISABLED;
+        mdCcAc_c.flags &= ~DCC_DISABLED;
         mChaseTimer = 0;
     } else {
         mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_SANDSTORM, mCamSpacePos, 0);
@@ -237,7 +227,7 @@ int daTor_c::Behavior()
         mTriggerCount = 0;
     }
     unsigned int id = mdCcAc_c.otherOwner;
-    if (id != 0 && (mdCcAc_c.hitFlags & CC_PLAYER) != 0) {
+    if (id != 0 && (mdCcAc_c.hitFlags & DCC_PLAYER) != 0) {
         dActor_c *o = dActor_c::FindWithID(id);
         if (o != 0) {
             dActor_c *closest = ClosestWithActorID(ACTOR_ONIMASU /* ONIMASU */);
@@ -265,7 +255,7 @@ int daTor_c::InitResources()
     mAnmModel.SetAnim((BCA_File *)((void *)gSandTornadoAnimationFile.filePtr), 0, 0x1000, 0);
     dExtAnmTexSRT_c::Prepare(*(BMD_File *)gSandTornadoModelFile.filePtr, sTorTexAnim);
     mTextureTransformer.SetFile(sTorTexAnim, 0, 0x1000, 0);
-    mdCcAc_c.Init(this, 0, 0, CC_CHAR_MOVE | CC_ENEMY, 0);
+    mdCcAc_c.Init(this, 0, 0, DCC_CHAR_MOVEMENT | DCC_ENEMY, 0);
     mWithMeshClsn.Init(this, 0x50000, 0x50000, 0, 0);
 
     mHomePos.x = mPos.x;

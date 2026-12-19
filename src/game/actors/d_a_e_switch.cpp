@@ -15,13 +15,6 @@
 #include "Event.h"
 #include "daBmb_c.h"
 
-/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
-enum {
-    CC_DISABLED = 0x1,
-    CC_CHAR_MOVE = 0x2,
-    CC_PLAYER = 0x400000
-};
-
 extern ModelFile gBombheiModelFile;
 
 daESwitch_c *daESwitch_c_classInit() {
@@ -33,7 +26,7 @@ daECreate_c *daECreate_c_classInit() {
 }
 
 int daESwitch_c::InitResources() {
-    mdCcAc_c.Init(this, ((mAngle.x + 1) * 100) << 12, ((mAngle.y + 1) * 200) << 12, CC_CHAR_MOVE, CC_PLAYER);
+    mdCcAc_c.Init(this, ((mAngle.x + 1) * 100) << 12, ((mAngle.y + 1) * 200) << 12, DCC_CHAR_MOVEMENT, DCC_PLAYER);
     mEventID = param1 & 0x1f;
     mIsReusable = (param1 >> 5) & 1;
     if (mAngle.z <= 0)
@@ -62,12 +55,12 @@ int daESwitch_c::Behavior() {
     if (mHoldTimer != 0) {
         --mHoldTimer;
         if (mHoldTimer == 0) {
-            mdCcAc_c.flags &= ~CC_DISABLED;
+            mdCcAc_c.flags &= ~DCC_DISABLED;
             Event::ClearBit(mEventID);
         }
     }
     if (mdCcAc_c.otherOwner != 0) {
-        mdCcAc_c.flags |= CC_DISABLED;
+        mdCcAc_c.flags |= DCC_DISABLED;
         Event::SetBit(mEventID);
         if (mIsReusable != 0)
             mHoldTimer = mHoldDuration;

@@ -33,9 +33,7 @@
 #include "Sublevel.h"
 
 /* Actor ids, from symbols/actor_debug_names.tsv. */
-enum {
-    ACTOR_STAR = 178
-};
+#define ACTOR_STAR 178
 
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjBlockL_c_ActorId {

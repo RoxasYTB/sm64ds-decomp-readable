@@ -58,25 +58,14 @@ enum daSanbo_c_AssetId {
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 
-/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
-enum {
-    CC_CHAR_PROJECTILE = 0x4,
-    CC_MEGA_CHAR = 0x10,
-    CC_ENEMY = 0x200000
-};
-
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
-enum {
-    MFLAG_YOSHI_MOUTH_A = 0x20000,
-    MFLAG_YOSHI_MOUTH_B = 0x40000
-};
+#define MFLAG_YOSHI_MOUTH_A 0x20000
+#define MFLAG_YOSHI_MOUTH_B 0x40000
 
 /* Actor ids, from symbols/actor_debug_names.tsv. */
-enum {
-    ACTOR_PLAYER = 191,
-    ACTOR_BLUE_COIN = 290,
-    ACTOR_ONIMASU = 309
-};
+#define ACTOR_PLAYER 191
+#define ACTOR_BLUE_COIN 290
+#define ACTOR_ONIMASU 309
 
 enum { SANBO_HEAD = 0xf0, SANBO_BODY = 0xf1 };
 
@@ -134,7 +123,7 @@ int daSanbo_c::InitResources()
     if (mShadowModel.InitCylinder() == 0)
         return 0;
 
-    mdCcAc_c.Init(this, 0x3c000, 0x78000, CC_CHAR_PROJECTILE | CC_ENEMY, 0x6eff0);
+    mdCcAc_c.Init(this, 0x3c000, 0x78000, DCC_CHAR_PROJECTILE | DCC_ENEMY, 0x6eff0);
     mWithMeshClsn.Init(this, 0x3c000, 0x3c000, 0, 0);
 
     mVertAccel = -0x2000;
@@ -621,7 +610,7 @@ void daSanbo_c::HandleAttacks() {
             Sound::PlayBank0(NCS_SE_PT_HIT_S, mCamSpacePos);
             mHitActor = player;
             ChangeState(2);
-        } else if (mdCcAc_c.hitFlags & CC_MEGA_CHAR) {
+        } else if (mdCcAc_c.hitFlags & DCC_MEGA_CHARACTER) {
             mHitActor = player;
             player->IncMegaKillCount();
             ChangeState(5);

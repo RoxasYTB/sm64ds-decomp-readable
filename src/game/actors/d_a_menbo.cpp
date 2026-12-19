@@ -28,26 +28,13 @@
 #include "sound_data.h"
 #include "Sublevel.h"
 
-/* dExtFrameCtrl_c flags: 0x40000000 plays the animation once, without looping. */
-enum {
-    ANIM_PLAY_ONCE = 0x40000000
-};
-
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
-enum {
-    MFLAG_OFF_SCREEN = 0x8,
-    MFLAG_YOSHI_MOUTH_B = 0x40000
-};
+#define MFLAG_OFF_SCREEN 0x8
+#define MFLAG_YOSHI_MOUTH_B 0x40000
 
-/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
-enum {
-    CC_ENEMY = 0x200000
-};
 
 /* Actor ids, from symbols/actor_debug_names.tsv. */
-enum {
-    ACTOR_PLAYER = 191
-};
+#define ACTOR_PLAYER 191
 
 struct BMD_File;
 struct BCA_File;
@@ -734,7 +721,7 @@ int daMenbo_c::InitResources()
     v.x = sMenboCylinderOffset.x;
     v.y = sMenboCylinderOffset.y;
     v.z = sMenboCylinderOffset.z;
-    mdCcAcPos_c.Init(this, v, 0x5a000, 0x5a000, CC_ENEMY, 0x7eff0);
+    mdCcAcPos_c.Init(this, v, 0x5a000, 0x5a000, DCC_ENEMY, 0x7eff0);
 
     mAngle.y = mPrevAngle.y;
     mAnimSpeed = 0x1000;

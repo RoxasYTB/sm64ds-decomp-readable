@@ -79,33 +79,24 @@ enum d_a_btn_AssetId {
 #include "sound_data.h"
 #include "Sublevel.h"
 
-/* dExtFrameCtrl_c flags: 0x40000000 plays the animation once, without looping. */
-enum {
-    ANIM_PLAY_ONCE = 0x40000000
-};
-
 /* daBtn_c::mState, the index into sBtnStates. */
-enum {
-    STATE_WAITING = 0,
-    STATE_WALKING = 1,
-    STATE_KING_WALKING = 2,
-    STATE_LEANING_IN = 3,
-    STATE_FALLING_ON_FACE = 4,
-    STATE_SLAMMING_DOWN = 5,
-    STATE_GETTING_UP = 6,
-    STATE_TURNING_BACK = 7,
-    STATE_DEFEATED = 8,
-    STATE_KING_BEATEN = 9,
-    STATE_WOBBLING = 10,
-    STATE_KNOCKED_OVER = 11
-};
+#define STATE_WAITING 0
+#define STATE_WALKING 1
+#define STATE_KING_WALKING 2
+#define STATE_LEANING_IN 3
+#define STATE_FALLING_ON_FACE 4
+#define STATE_SLAMMING_DOWN 5
+#define STATE_GETTING_UP 6
+#define STATE_TURNING_BACK 7
+#define STATE_DEFEATED 8
+#define STATE_KING_BEATEN 9
+#define STATE_WOBBLING 10
+#define STATE_KNOCKED_OVER 11
 
 /* Actor ids, from symbols/actor_debug_names.tsv. */
-enum {
-    ACTOR_YOSHI_EGG = 9,
-    ACTOR_BATANKING = 165,
-    ACTOR_PLAYER = 191
-};
+#define ACTOR_YOSHI_EGG 9
+#define ACTOR_BATANKING 165
+#define ACTOR_PLAYER 191
 
 /* local extern: include/Sound.h does not declare the layer-3 pair yet. It
    sits outside the extern "C" block below, where the names would come out

@@ -32,9 +32,7 @@
 #include "math/MtxStack.h"
 
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
-enum {
-    MFLAG_OFF_SCREEN = 0x8
-};
+#define MFLAG_OFF_SCREEN 0x8
 
 extern Quaternion gIdentityQuaternion; /* identity */
 

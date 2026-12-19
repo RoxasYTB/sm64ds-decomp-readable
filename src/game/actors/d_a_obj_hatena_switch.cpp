@@ -43,9 +43,7 @@ enum d_a_obj_hatena_switch_AssetId {
 #include "sound_data.h"
 
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
-enum {
-    MFLAG_OFF_SCREEN = 0x8
-};
+#define MFLAG_OFF_SCREEN 0x8
 
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum d_a_obj_hatena_switch_ActorId {

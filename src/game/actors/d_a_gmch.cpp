@@ -44,20 +44,9 @@ enum daGmch_c_AssetId {
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
-/* dExtFrameCtrl_c flags: 0x40000000 plays the animation once, without looping. */
-enum {
-    ANIM_PLAY_ONCE = 0x40000000
-};
-
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
-enum {
-    MFLAG_CLIP_BEHAVIOR = 0x1
-};
+#define MFLAG_CLIP_BEHAVIOR 0x1
 
-/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
-enum {
-    CC_ENEMY = 0x200000
-};
 
 /* Actor ids are from symbols/actor_debug_names.tsv. */
 enum {
@@ -660,7 +649,7 @@ int daGmch_c::UpdateState0()
     switch (mPhase) {
     case 0:
         if (ApproachLinear2(mState, 1, 2) != 0) {
-            mdCcAc_c.Init(this, 0x4b000, 0x73000, CC_ENEMY, 0);
+            mdCcAc_c.Init(this, 0x4b000, 0x73000, DCC_ENEMY, 0);
             mFlags &= ~0x10000000;
             mPhase++;
         }
@@ -674,7 +663,7 @@ int daGmch_c::UpdateState0()
         break;
     case 2:
         if (ApproachLinear2(mState, 0x1f, 2) != 0) {
-            mdCcAc_c.Init(this, 0x4b000, 0x73000, CC_ENEMY, 0x6eff0);
+            mdCcAc_c.Init(this, 0x4b000, 0x73000, DCC_ENEMY, 0x6eff0);
             SetState(3);
         }
         break;
@@ -794,7 +783,7 @@ int daGmch_c::InitResources()
         dExtFrameCtrl_c::LoadFile(*sGamaguchiAnimationFiles[i]);
     if (mShadowModel.InitCylinder() == 0)
         return 0;
-    mdCcAc_c.Init(this, 0x4b000, 0x73000, CC_ENEMY, 0x6eff0);
+    mdCcAc_c.Init(this, 0x4b000, 0x73000, DCC_ENEMY, 0x6eff0);
     mWithMeshClsn.Init(this, 0x4b000, 0x4b000, 0, 0);
     mWithMeshClsn.StartDetectingWater();
     SetState(0);

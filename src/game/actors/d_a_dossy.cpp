@@ -56,36 +56,18 @@ enum daDossy_c_AssetId {
 #include "sound_data.h"
 
 /* sDossyStates indices: the state mState holds. */
-enum {
-    STATE_SWIM = 0
-};
+#define STATE_SWIM 0
 
-/* dExtFrameCtrl_c flags: 0x40000000 plays the animation once, without looping. */
-enum {
-    ANIM_PLAY_ONCE = 0x40000000
-};
 
-/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
-enum {
-    CC_CHAR_MOVE = 0x2,
-    CC_SPIN_POUND = 0x20,
-    CC_YOSHI_TONGUE = 0x8000,
-    CC_COLLECTABLE = 0x100000,
-    CC_PLAYER = 0x400000
-};
 
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
-enum {
-    MFLAG_OFF_SCREEN = 0x8,
-    MFLAG_YOSHI_MOUTH_A = 0x20000
-};
+#define MFLAG_OFF_SCREEN 0x8
+#define MFLAG_YOSHI_MOUTH_A 0x20000
 
 /* Actor ids, from symbols/actor_debug_names.tsv. */
-enum {
-    ACTOR_DOSSY_CAP = 169,
-    ACTOR_PLAYER = 191,
-    ACTOR_OBJ_MARIO_CAP = 269
-};
+#define ACTOR_DOSSY_CAP 169
+#define ACTOR_PLAYER 191
+#define ACTOR_OBJ_MARIO_CAP 269
 
 namespace cstd {
 s16 atan2(s32, s32);
@@ -177,7 +159,7 @@ void daDossy_c::OnHeadStoodOn(dActor_c *other) {
 int daDossyCap_c::InitResources() {
     mModel.SetFile((BMD_File *)gWarioCapModelFile.filePtr, 1, -1);
     mCapIcon.Link(this, 2, 2, 0);
-    mdCcAc_c.Init(this, 0x96000, 0x96000, CC_CHAR_MOVE | CC_COLLECTABLE, CC_YOSHI_TONGUE);
+    mdCcAc_c.Init(this, 0x96000, 0x96000, DCC_CHAR_MOVEMENT | DCC_COLLECTABLE, DCC_YOSHI_TONGUE);
     mCarrier = 0;
     return 1;
 }
@@ -211,12 +193,12 @@ int daDossy_c::InitResources() {
     mSpawnPos = mPos;
     mPos.x += 0x7d0000;
     mWithMeshClsn.Init(this, 0x1e0000, 0xa0000, 0, 0);
-    mCylClsn1.Init(this, 0xdc000, 0xfa000, CC_CHAR_MOVE, CC_SPIN_POUND);
+    mCylClsn1.Init(this, 0xdc000, 0xfa000, DCC_CHAR_MOVEMENT, DCC_GROUND_POUND);
     Vector3 offset;
     offset.x = 0;
     offset.y = 0x50000;
     offset.z = 0x150000;
-    mCylClsn2.Init(this, offset, 0x60000, 0x1b0000, CC_CHAR_MOVE, CC_PLAYER);
+    mCylClsn2.Init(this, offset, 0x60000, 0x1b0000, DCC_CHAR_MOVEMENT, DCC_PLAYER);
     mHomePos = mPos;
     mStateTimer = 0;
     mClsnState = 0;
@@ -596,7 +578,7 @@ int daDossyCap_c::ReleaseCapIfTouched() {
     /* Single exit for the failure path: an early return per check is
        56 bytes longer. */
     id = this->mdCcAc_c.otherOwner;
-    if (id != 0 && (this->mdCcAc_c.hitFlags & CC_PLAYER)) {
+    if (id != 0 && (this->mdCcAc_c.hitFlags & DCC_PLAYER)) {
         player = (daPly_c *)dActor_c::FindWithID(id);
         if (player != 0) {
             if (IsPlayerActor(player) && player->mIsAirborne == 0 && player->IsInNoControlKind(5) == 0) {

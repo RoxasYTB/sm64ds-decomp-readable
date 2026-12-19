@@ -58,17 +58,6 @@ enum daPopoi_c_AssetId {
 #include "math/MtxStack.h"
 #include "Sublevel.h"
 
-/* dExtFrameCtrl_c flags: 0x40000000 plays the animation once, without looping. */
-enum {
-    ANIM_PLAY_ONCE = 0x40000000
-};
-
-/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
-enum {
-    CC_CHAR_PROJECTILE = 0x4,
-    CC_ENEMY = 0x200000,
-    CC_PLAYER_INTERACT = 0x800000
-};
 
 /* Static-init ownership (was the handwritten __sinit_ov077_021275fc shard).
  * The file-scope objects at the end of this file construct the four
@@ -147,11 +136,11 @@ int daPopoi_c::InitResources()
     dExtFrameCtrl_c::LoadFile(gPopoiMove2AnimationFile);
     mVertAccel = -0x1000;
     mTerminalVelocity = -0x1e000;
-    mdCcAc_c.Init(this, 0x52000, 0x52000, CC_CHAR_PROJECTILE | CC_PLAYER_INTERACT, 0);
+    mdCcAc_c.Init(this, 0x52000, 0x52000, DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
     v.x = sPopoiSensorOffset.x;
     v.y = sPopoiSensorOffset.y;
     v.z = sPopoiSensorOffset.z;
-    mdCcAcPos_c.Init(this, v, 0x54000, 0x32000, CC_CHAR_PROJECTILE | CC_ENEMY, 0);
+    mdCcAcPos_c.Init(this, v, 0x54000, 0x32000, DCC_CHAR_PROJECTILE | DCC_ENEMY, 0);
     mAngle.y = mPrevAngle.y;
     mWithMeshClsn.Init(this, 0x64000, 0x64000, 0, 0);
     mCaughtPlayer = 0;

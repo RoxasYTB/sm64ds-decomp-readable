@@ -25,17 +25,9 @@
 
 #pragma defer_codegen off
 
-/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
-enum {
-    CC_CHAR_PROJECTILE = 0x4,
-    CC_PLAYER_INTERACT = 0x800000
-};
-
 /* Actor ids, from symbols/actor_debug_names.tsv. */
-enum {
-    ACTOR_STAR = 178,
-    ACTOR_WATER_RING = 244
-};
+#define ACTOR_STAR 178
+#define ACTOR_WATER_RING 244
 
 /* The state table (defined at the end of this file). Its initializer names
  * the two non-virtual handlers; mwcc emits those as .data constants and
@@ -271,7 +263,7 @@ s32 daWater_Hakidasi_c::InitResources() {
         (gCurrentStarId == 1 || IsStarCollected(SublevelToLevel(8), 1) == 0)) {
         return 0;
     }
-    mdCcAc_c.Init(this, 0xc8000, 0x190000, CC_CHAR_PROJECTILE | CC_PLAYER_INTERACT, 0);
+    mdCcAc_c.Init(this, 0xc8000, 0x190000, DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
     SetState((State *)&sHakidasiState);
     return 1;
 }

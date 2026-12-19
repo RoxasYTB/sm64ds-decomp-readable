@@ -27,33 +27,19 @@ enum daBttBk_c_AssetId { ASSET_BATTA_BLOCK_BMD = 0x02ac };
 #include "sound_data.h"
 
 /* sBttBkStates indices: the state SetState installs. */
-enum {
-    STATE_FALL = 0,
-    STATE_CARRIED = 1,
-    STATE_YOSHI_MOUTH = 2
-};
+#define STATE_FALL 0
+#define STATE_CARRIED 1
+#define STATE_YOSHI_MOUTH 2
 
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
-enum {
-    MFLAG_CLIP_BEHAVIOR = 0x1,
-    MFLAG_CLIP_RENDER = 0x2,
-    MFLAG_YOSHI_MOUTH_A = 0x20000,
-    MFLAG_YOSHI_MOUTH_B = 0x40000
-};
+#define MFLAG_CLIP_BEHAVIOR 0x1
+#define MFLAG_CLIP_RENDER 0x2
+#define MFLAG_YOSHI_MOUTH_A 0x20000
+#define MFLAG_YOSHI_MOUTH_B 0x40000
 
-/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
-enum {
-    CC_CHAR_PROJECTILE = 0x4,
-    CC_MEGA_CHAR = 0x10,
-    CC_GRAB = 0x1000,
-    CC_YOSHI_TONGUE = 0x8000,
-    CC_PLAYER_INTERACT = 0x800000
-};
 
 /* Actor ids, from symbols/actor_debug_names.tsv. */
-enum {
-    ACTOR_PLAYER = 191
-};
+#define ACTOR_PLAYER 191
 
 typedef daBttBk_c::StateRow daBttBk_StateRow;
 
@@ -100,7 +86,7 @@ void daBttBk_c::HandleCollision() {
         SetState(STATE_YOSHI_MOUTH);
         return;
     }
-    if ((mdCcAc_c.hitFlags & CC_MEGA_CHAR) == 0)
+    if ((mdCcAc_c.hitFlags & DCC_MEGA_CHARACTER) == 0)
         return;
     ((daPly_c *)other)->IncMegaKillCount();
     Vector3 v;
@@ -331,7 +317,7 @@ int daBttBk_c::InitResources() {
     BMD_File *file = dExtSimpleModel_c::LoadFile(gBattaBlockModelFile);
     mModel.SetFile(file, 1, 1);
     mShadowModel.InitCuboid();
-    mdCcAc_c.Init(this, 0x64000, 0x78000, CC_CHAR_PROJECTILE | CC_PLAYER_INTERACT, CC_MEGA_CHAR | CC_GRAB | CC_YOSHI_TONGUE);
+    mdCcAc_c.Init(this, 0x64000, 0x78000, DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, DCC_MEGA_CHARACTER | DCC_GRAB | DCC_YOSHI_TONGUE);
     mVertAccel = -0x2000;
     mTerminalVelocity = -0x3c000;
     {

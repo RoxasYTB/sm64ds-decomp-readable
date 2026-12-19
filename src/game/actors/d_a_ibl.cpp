@@ -46,20 +46,8 @@
 #include "nitro/fx/fx_cp.h"
 #include "Sublevel.h"
 
-/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
-enum {
-    CC_CHAR_PROJECTILE = 0x4,
-    CC_PUNCH = 0x40,
-    CC_KICK = 0x80,
-    CC_BREAKDANCE = 0x100,
-    CC_SLIDE_KICK = 0x200,
-    CC_ENEMY = 0x200000
-};
-
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
-enum {
-    MFLAG_CLIP_BEHAVIOR = 0x1
-};
+#define MFLAG_CLIP_BEHAVIOR 0x1
 
 /* The position overload reads mPos through its reference, so the break puff
    reloads mPos.y after the kill-height test (a scalar mPos.y reuses the test's
@@ -741,14 +729,14 @@ int daIbl_c::InitResources()
             mDrawScale.x = 0x800;
             mDrawScale.y = 0x800;
             mDrawScale.z = 0x800;
-            mdCcAc_c.Init(this, 0x1e000, 0x1e000, CC_CHAR_PROJECTILE | CC_ENEMY, CC_PUNCH | CC_KICK | CC_BREAKDANCE | CC_SLIDE_KICK);
+            mdCcAc_c.Init(this, 0x1e000, 0x1e000, DCC_CHAR_PROJECTILE | DCC_ENEMY, DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK);
             mWithMeshClsn.Init(this, 0x1e000, 0x1e000, 0, 0);
             mKillY = -0x640000;        /* -1600 units */
         } else {
             mDrawScale.x = 0x1000;
             mDrawScale.y = 0x1000;
             mDrawScale.z = 0x1000;
-            mdCcAc_c.Init(this, 0x64000, 0x64000, CC_CHAR_PROJECTILE | CC_ENEMY, CC_PUNCH | CC_KICK | CC_BREAKDANCE | CC_SLIDE_KICK);
+            mdCcAc_c.Init(this, 0x64000, 0x64000, DCC_CHAR_PROJECTILE | DCC_ENEMY, DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK);
             mWithMeshClsn.Init(this, 0x64000, 0x64000, 0, 0);
             /* Full size: scale 1.0, collider radius and height 100 units.
                Speed per frame: 25 units in sublevel 0x18, 20 in 6, else 10. */
@@ -775,7 +763,7 @@ int daIbl_c::InitResources()
         mDrawScale.x = 0x1000;
         mDrawScale.y = 0x1000;
         mDrawScale.z = 0x1000;
-        mdCcAc_c.Init(this, 0x64000, 0x64000, CC_CHAR_PROJECTILE | CC_ENEMY, CC_PUNCH | CC_KICK | CC_BREAKDANCE | CC_SLIDE_KICK);
+        mdCcAc_c.Init(this, 0x64000, 0x64000, DCC_CHAR_PROJECTILE | DCC_ENEMY, DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK);
         mWithMeshClsn.Init(this, 0x64000, 0x64000, 0, 0);
         mWithMeshClsn.SetLimMovFlag();
     } else if (kind == daIbl_KIND_SPAWNER) {

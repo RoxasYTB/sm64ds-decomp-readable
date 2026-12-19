@@ -34,9 +34,7 @@
 #include "dBgW.h"
 
 /* Actor ids, from symbols/actor_debug_names.tsv. */
-enum {
-    ACTOR_PLAYER = 191
-};
+#define ACTOR_PLAYER 191
 
 daTrsTrap_c *daTrsTrap_c_classInit_KAIDAN(void) {
     return new daTrsTrap_c();

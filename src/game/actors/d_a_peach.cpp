@@ -23,9 +23,7 @@
 #include "nitro/fx/fx_cp.h"
 
 /* Actor ids, from symbols/actor_debug_names.tsv. */
-enum {
-    ACTOR_PLAYER = 191
-};
+#define ACTOR_PLAYER 191
 
 struct BMD_File;
 struct Vector3_16;

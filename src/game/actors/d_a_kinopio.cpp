@@ -39,17 +39,13 @@
 #include "Sublevel.h"
 
 /* sKinopioStates indices: the state SetState installs. */
-enum {
-    STATE_WAIT = 0,
-    STATE_TALK = 1
-};
+#define STATE_WAIT 0
+#define STATE_TALK 1
 
 /* Actor ids, from symbols/actor_debug_names.tsv. */
-enum {
-    ACTOR_STAR = 178,
-    ACTOR_PLAYER = 191,
-    ACTOR_OBJ_MARIO_CAP = 269
-};
+#define ACTOR_STAR 178
+#define ACTOR_PLAYER 191
+#define ACTOR_OBJ_MARIO_CAP 269
 
 struct BCA_File;
 struct BMD_File;

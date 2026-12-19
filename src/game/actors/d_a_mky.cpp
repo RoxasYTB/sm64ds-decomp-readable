@@ -28,48 +28,30 @@
 #include "sound_data.h"
 
 /* sMkyStates indices: the state ChangeState takes. */
-enum {
-    STATE_FOLLOW = 0,
-    STATE_KEEP_AWAY = 1,
-    STATE_JUMP = 2,
-    STATE_THIEF_GRABBED = 3,
-    STATE_STAR_GRABBED = 4,
-    STATE_THIEF_EATEN = 5,
-    STATE_STAR_EATEN = 6,
-    STATE_LEAVE_MOUTH = 7,
-    STATE_PUSH_CAGE = 8,
-    STATE_WAIT = 9,
-    STATE_FLEE = 10
-};
+#define STATE_FOLLOW 0
+#define STATE_KEEP_AWAY 1
+#define STATE_JUMP 2
+#define STATE_THIEF_GRABBED 3
+#define STATE_STAR_GRABBED 4
+#define STATE_THIEF_EATEN 5
+#define STATE_STAR_EATEN 6
+#define STATE_LEAVE_MOUTH 7
+#define STATE_PUSH_CAGE 8
+#define STATE_WAIT 9
+#define STATE_FLEE 10
 
-/* dExtFrameCtrl_c flags: 0x40000000 plays the animation once, without looping. */
-enum {
-    ANIM_PLAY_ONCE = 0x40000000
-};
 
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
-enum {
-    MFLAG_YOSHI_MOUTH_A = 0x20000,
-    MFLAG_YOSHI_MOUTH_B = 0x40000
-};
+#define MFLAG_YOSHI_MOUTH_A 0x20000
+#define MFLAG_YOSHI_MOUTH_B 0x40000
 
-/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
-enum {
-    CC_CHAR_PROJECTILE = 0x4,
-    CC_GRAB = 0x1000,
-    CC_YOSHI_TONGUE = 0x8000,
-    CC_FIRE = 0x40000,
-    CC_PLAYER_INTERACT = 0x800000
-};
 
 /* Actor ids, from symbols/actor_debug_names.tsv. */
-enum {
-    ACTOR_HM_BASKET = 103,
-    ACTOR_PLAYER = 191,
-    ACTOR_MONKEY_THIEF = 267,
-    ACTOR_MONKEY_STAR = 268,
-    ACTOR_OBJ_MARIO_CAP = 269
-};
+#define ACTOR_HM_BASKET 103
+#define ACTOR_PLAYER 191
+#define ACTOR_MONKEY_THIEF 267
+#define ACTOR_MONKEY_STAR 268
+#define ACTOR_OBJ_MARIO_CAP 269
 
 /* The animation handles, declared here ahead of the members that read
  * them; defined at the bottom in retail __sinit order. */
@@ -257,7 +239,7 @@ int daMky_c::HandleContact() {
     if (this->mdCcAc_c.otherOwner == 0)
         return 0;
 
-    if ((this->mdCcAc_c.hitFlags & CC_FIRE) && this->mState != STATE_JUMP) {
+    if ((this->mdCcAc_c.hitFlags & DCC_FIRE) && this->mState != STATE_JUMP) {
         this->mPlayer = this->ClosestPlayer();
         this->mPrevState = this->mState;
         ChangeState(STATE_JUMP);
@@ -277,7 +259,7 @@ int daMky_c::HandleContact() {
     if (player->mHasWings != 0)
         return 0;
 
-    if (this->mdCcAc_c.hitFlags & CC_GRAB) {
+    if (this->mdCcAc_c.hitFlags & DCC_GRAB) {
         if (player->TryGrab(*this)) {
             this->mPlayer = player;
             if (IsUkikiThief(this))
@@ -1379,7 +1361,7 @@ s32 daMky_c::InitResources()
         return 0;
     mAnmModel.SetAnim((BCA_File *)gMonkeyWait1AnimationFile.filePtr, 0, 0x1000, 0);
     mAnmModel.speed = 0x1000;
-    mdCcAc_c.Init(this, 0x28000, 0x64000, CC_CHAR_PROJECTILE | CC_PLAYER_INTERACT, CC_GRAB | CC_YOSHI_TONGUE | CC_FIRE);
+    mdCcAc_c.Init(this, 0x28000, 0x64000, DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, DCC_GRAB | DCC_YOSHI_TONGUE | DCC_FIRE);
     mWithMeshClsn.Init(this, 0x32000, 0x32000, 0, 0);
     mVertAccel = -0x2000;
     mTerminalVelocity = -0x3c000;

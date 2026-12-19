@@ -45,12 +45,6 @@ enum daObjDlPyramid_c_AssetId { ASSET_DL_PYRAMID_BMD = 0x05dd, ASSET_DL_PYRAMID_
 #include "nitro/fx/fx_trig.h"
 #include "sound_data.h"
 
-/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
-enum {
-    CC_CHAR_MOVE = 0x2,
-    CC_PLAYER = 0x400000
-};
-
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjDlPyramid_c_ActorId {
     ACTOR_DL_PYRAMID = 85,
@@ -238,7 +232,7 @@ s32 daObjDlPyramidDummy_c::InitResources() {
     }
 
     mPyramidTopID = top->uniqueID;
-    mCylinder.Init(this, 0x7d000, 0x28000, CC_CHAR_MOVE, CC_PLAYER);
+    mCylinder.Init(this, 0x7d000, 0x28000, DCC_CHAR_MOVEMENT, DCC_PLAYER);
     return 1;
 }
 

@@ -27,16 +27,8 @@
 #include "math/CalcLib.h"
 
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
-enum {
-    MFLAG_YOSHI_MOUTH_A = 0x20000
-};
+#define MFLAG_YOSHI_MOUTH_A 0x20000
 
-/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
-enum {
-    CC_CHAR_MOVE = 0x2,
-    CC_YOSHI_TONGUE = 0x8000,
-    CC_ENEMY = 0x200000
-};
 
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjFire_c_ActorId {
@@ -97,7 +89,7 @@ s32 daObjFire_c::OnYoshiTryEat() {
 void daObjFire_c::OnTurnIntoEgg(daPly_c &player) {}
 
 int daObjFire_c::InitResources() {
-    mdCcAc_c.Init(this, 0x41000, 0x41000, CC_CHAR_MOVE | CC_ENEMY, CC_YOSHI_TONGUE);
+    mdCcAc_c.Init(this, 0x41000, 0x41000, DCC_CHAR_MOVEMENT | DCC_ENEMY, DCC_YOSHI_TONGUE);
     mFlamePos.x = mPos.x;
     mFlamePos.y = mPos.y;
     mFlamePos.z = mPos.z;
@@ -150,7 +142,7 @@ int daObjFire_c::Behavior() {
             dActor_c *actor = FindWithID(id);
             if (actor != 0) {
                 if (IsPlayerActor(actor)) {
-                    if ((mdCcAc_c.hitFlags & CC_YOSHI_TONGUE) == 0) {
+                    if ((mdCcAc_c.hitFlags & DCC_YOSHI_TONGUE) == 0) {
                         ((daPly_c *)actor)->Burn();
                     }
                 }

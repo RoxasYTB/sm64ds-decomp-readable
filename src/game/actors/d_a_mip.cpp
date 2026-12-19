@@ -52,32 +52,13 @@ enum daMip_c_AssetId {
 #include "sound_data.h"
 #include "Sublevel.h"
 
-/* dExtFrameCtrl_c flags: 0x40000000 plays the animation once, without looping. */
-enum {
-    ANIM_PLAY_ONCE = 0x40000000
-};
-
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
-enum {
-    MFLAG_YOSHI_MOUTH_B = 0x40000
-};
+#define MFLAG_YOSHI_MOUTH_B 0x40000
 
-/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
-enum {
-    CC_CHAR_MOVE = 0x2,
-    CC_CHAR_PROJECTILE = 0x4,
-    CC_GRAB = 0x1000,
-    CC_YOSHI_TONGUE = 0x8000,
-    CC_COLLECTABLE = 0x100000,
-    CC_ENEMY = 0x200000,
-    CC_PLAYER_INTERACT = 0x800000
-};
 
 /* Actor ids, from symbols/actor_debug_names.tsv. */
-enum {
-    ACTOR_PLAYER = 191,
-    ACTOR_OBJ_MIP_KEY = 229
-};
+#define ACTOR_PLAYER 191
+#define ACTOR_OBJ_MIP_KEY 229
 
 /* ground probe / collision */
 int SurfaceInfo_TestFlag0x20(int *);
@@ -207,11 +188,11 @@ void daMip_c::UpdateGrab()
     if (o == 0) return;
     if (!IsPlayerActor(o))
         return;
-    if ((mdCcAc_c.hitFlags & CC_GRAB) == 0) return;
+    if ((mdCcAc_c.hitFlags & DCC_GRAB) == 0) return;
     if (o->TryGrab(*this) == 0)
         return;
     mTalkingPlayer = o;
-    mdCcAc_c.flags |= CC_CHAR_MOVE;
+    mdCcAc_c.flags |= DCC_CHAR_MOVEMENT;
     if (mCatchState == 0) {
         SetState(&sCaughtState);
     } else {
@@ -360,7 +341,7 @@ int daMip_c::StateReleasedMain()
             /* obj is known non-null here; the ROM still re-tests it. */
             if (a && obj != 0)
                 mPrevAngle.y = obj->mAngle.y;
-            mdCcAc_c.flags = mdCcAc_c.flags & ~CC_CHAR_MOVE;
+            mdCcAc_c.flags = mdCcAc_c.flags & ~DCC_CHAR_MOVEMENT;
             mTalkingPlayer = 0;
         }
         if (!IsFlagSet(this, 0x100))
@@ -403,10 +384,10 @@ int daMip_c::StateReleasedInit()
 
     mVertAccel = -0x1000;
     mCatchState = 1;
-    mdCcAc_c.vulnFlags &= ~CC_GRAB;
+    mdCcAc_c.vulnFlags &= ~DCC_GRAB;
     mdCcAc_c.flags |= 0x4000000;
     mdCcAc_c.radius = 0x78000;
-    mdCcAc_c.vulnFlags &= ~CC_YOSHI_TONGUE;
+    mdCcAc_c.vulnFlags &= ~DCC_YOSHI_TONGUE;
     mAnmModel.SetAnim((BCA_File *)gMipWaitAnimationFile.filePtr, 0, 0x1000, 0);
     return 1;
 }
@@ -532,7 +513,7 @@ int daMip_c::StateCaughtMain()
     }
 
     pl->DropActor();
-    mdCcAc_c.flags = mdCcAc_c.flags & ~CC_CHAR_MOVE;
+    mdCcAc_c.flags = mdCcAc_c.flags & ~DCC_CHAR_MOVEMENT;
     mHorzSpeed = 0;
 
     if (mRabbitId == 7) {
@@ -1269,7 +1250,7 @@ int daMip_c::InitResources()
 
     mVertAccel = -0x1000;
     mTerminalVelocity = -0x1e000;
-    mdCcAc_c.Init(this, 0x50000, 0x64000, CC_CHAR_PROJECTILE | CC_COLLECTABLE | CC_ENEMY | CC_PLAYER_INTERACT, CC_GRAB | CC_YOSHI_TONGUE);
+    mdCcAc_c.Init(this, 0x50000, 0x64000, DCC_CHAR_PROJECTILE | DCC_COLLECTABLE | DCC_ENEMY | DCC_PLAYER_INTERACT, DCC_GRAB | DCC_YOSHI_TONGUE);
     mTalkingPlayer = 0;
     mAnmModel.speed = 0x1000;
     mWithMeshClsn.Init(this, 0x28000, 0x28000, 0, 0);

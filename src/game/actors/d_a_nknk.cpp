@@ -52,50 +52,35 @@ enum d_a_nknk_AssetId {
 #include "sound_data.h"
 
 /* daNknk_c::mState for a Koopa with its shell (UpdateStateWithShell). */
-enum {
-    SHELL_STATE_WAIT_UNTIL_GROUNDED = 0,
-    SHELL_STATE_WAIT = 1,
-    SHELL_STATE_WALK = 2,
-    SHELL_STATE_RUN = 3,
-    SHELL_STATE_SHELL_SLIDE = 4
-};
+#define SHELL_STATE_WAIT_UNTIL_GROUNDED 0
+#define SHELL_STATE_WAIT 1
+#define SHELL_STATE_WALK 2
+#define SHELL_STATE_RUN 3
+#define SHELL_STATE_SHELL_SLIDE 4
 
 /* daNknk_c::mState for a shell-less Koopa (UpdateStateNoShell, mKoopaVariant 1). 2 and 3 both run UpdateDive. */
-enum {
-    NOSHELL_STATE_WAIT_UNTIL_GROUNDED = 0,
-    NOSHELL_STATE_CHASE_SHELL = 1,
-    NOSHELL_STATE_DIVE = 2,
-    NOSHELL_STATE_SHELL_LOST = 3,
-    NOSHELL_STATE_WAIT = 4,
-    NOSHELL_STATE_WALK = 5
-};
+#define NOSHELL_STATE_WAIT_UNTIL_GROUNDED 0
+#define NOSHELL_STATE_CHASE_SHELL 1
+#define NOSHELL_STATE_DIVE 2
+#define NOSHELL_STATE_SHELL_LOST 3
+#define NOSHELL_STATE_WAIT 4
+#define NOSHELL_STATE_WALK 5
 
 /* daNknk_c::mWalkState: UpdateWalkStart, UpdateWalk, UpdateWalkEnd. */
-enum {
-    WALK_STATE_START = 0,
-    WALK_STATE_WALK = 1,
-    WALK_STATE_END = 2
-};
+#define WALK_STATE_START 0
+#define WALK_STATE_WALK 1
+#define WALK_STATE_END 2
 
-/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
-enum {
-    CC_ENEMY = 0x200000,
-    CC_PLAYER = 0x400000
-};
 
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
-enum {
-    MFLAG_YOSHI_MOUTH_B = 0x40000
-};
+#define MFLAG_YOSHI_MOUTH_B 0x40000
 
 /* Actor ids, from symbols/actor_debug_names.tsv. */
-enum {
-    ACTOR_PLAYER = 191,
-    ACTOR_NOKONOKO = 203,
-    ACTOR_NOKONOKO_S = 204,
-    ACTOR_SHELL = 285,
-    ACTOR_BLUE_COIN = 290
-};
+#define ACTOR_PLAYER 191
+#define ACTOR_NOKONOKO 203
+#define ACTOR_NOKONOKO_S 204
+#define ACTOR_SHELL 285
+#define ACTOR_BLUE_COIN 290
 
 /* 25000.0: the distance kept while there is nothing to chase. */
 #define NKNK_NO_TARGET_DIST 0x61a8000
@@ -195,7 +180,7 @@ int daNknk_c::InitResources()
         dExtSimpleModel_c::LoadFile(*sNknkShellModelFiles[mModelIndex]);
     }
 
-    mdCc_c.Init(this, r, h, CC_ENEMY, 0xb6efe0);
+    mdCc_c.Init(this, r, h, DCC_ENEMY, 0xb6efe0);
 
     mStateTimer = 0;
     mWalkState = WALK_STATE_START;
@@ -836,7 +821,7 @@ void daNknk_c::HandleCollision() {
                     }
                     ((daPly_c *)found)->Bounce(0x28000);
                     return;
-                } else if (player->mIsVanish == 0 && (mdCc_c.hitFlags & CC_PLAYER) != 0 &&
+                } else if (player->mIsVanish == 0 && (mdCc_c.hitFlags & DCC_PLAYER) != 0 &&
                            mState != 0) {
                     s32 pw;
                     hurtFrom = mPos;

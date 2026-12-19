@@ -46,30 +46,18 @@
 #include "Sublevel.h"
 
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
-enum {
-    MFLAG_OFF_SCREEN = 0x8,
-    MFLAG_YOSHI_MOUTH_B = 0x40000
-};
+#define MFLAG_OFF_SCREEN 0x8
+#define MFLAG_YOSHI_MOUTH_B 0x40000
 
-/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
-enum {
-    CC_DISABLED = 0x1,
-    CC_CHAR_MOVE = 0x2,
-    CC_YOSHI_TONGUE = 0x8000,
-    CC_COLLECTABLE = 0x100000,
-    CC_PLAYER = 0x400000
-};
 
 /* Actor ids, from symbols/actor_debug_names.tsv. */
-enum {
-    ACTOR_BC_SWITCH = 10,
-    ACTOR_BLOCK_L = 15,
-    ACTOR_FL_COIN = 79,
-    ACTOR_STAR = 178,
-    ACTOR_STARBASE = 180,
-    ACTOR_RED_COIN = 289,
-    ACTOR_BLUE_COIN = 290
-};
+#define ACTOR_BC_SWITCH 10
+#define ACTOR_BLOCK_L 15
+#define ACTOR_FL_COIN 79
+#define ACTOR_STAR 178
+#define ACTOR_STARBASE 180
+#define ACTOR_RED_COIN 289
+#define ACTOR_BLUE_COIN 290
 
 namespace Event { s32 GetBit(u32 bit); void SetBit(u32 bit); }
 
@@ -469,7 +457,7 @@ int daCoin_c::CheckPlayerHit() {
     if (playerID != 0) {
         daPly_c *player = (daPly_c *)dActor_c::FindWithID(playerID);
         if (player != 0) {
-            if (mdCc_c.hitFlags & CC_PLAYER) {
+            if (mdCc_c.hitFlags & DCC_PLAYER) {
                 mDisappearTimer = 0;
                 if (mCoinType == COIN_RED)
                     CollectRedCoin(player);
@@ -700,7 +688,7 @@ void daCoin_c::StateIdle() {
     if (Event::GetBit(mSpawnFilter) == 0) return;
     ((CoinFlagBits *)&mCoinFlags)->active = 1;
     mBehaviorType = BEHAVIOR_RESTING;
-    mdCc_c.flags &= ~CC_DISABLED;
+    mdCc_c.flags &= ~DCC_DISABLED;
     found = dActor_c::FindWithActorID(ACTOR_BC_SWITCH, 0);
     if (found) {
         mDisappearTimer = ((daObjBC_Switch_c *)found)->mCoinTimerSeed;
@@ -961,7 +949,7 @@ s32 daCoin_c::InitResources()
         return 0;
     }
 
-    mdCc_c.Init(this, ccRadius, ccHeight, CC_CHAR_MOVE | CC_COLLECTABLE, CC_YOSHI_TONGUE);
+    mdCc_c.Init(this, ccRadius, ccHeight, DCC_CHAR_MOVEMENT | DCC_COLLECTABLE, DCC_YOSHI_TONGUE);
     mWithMeshClsn.Init(this, 0x3c000, 0x3c000, 0, 0);
     mWithMeshClsn.SetLimMovFlag();
     mWithMeshClsn.StartDetectingWater();
@@ -969,10 +957,10 @@ s32 daCoin_c::InitResources()
     behavior = mBehaviorType;
     if (behavior == 8) {
         mDisappearTimer = 45;
-        mdCc_c.flags |= CC_DISABLED;
+        mdCc_c.flags |= DCC_DISABLED;
     } else if (behavior == 6 && !IsVsMode()) {
         mDisappearTimer = 0xffffu;
-        mdCc_c.flags |= CC_DISABLED;
+        mdCc_c.flags |= DCC_DISABLED;
     } else {
         mDisappearTimer = 210;
     }
@@ -990,7 +978,7 @@ s32 daCoin_c::InitResources()
         mNoClsnTimer = 0;
         if (mCoinType == COIN_BLUE && (u32)mSpawnFilter < 8) {
             mCoinFlags &= ~1;
-            mdCc_c.flags |= CC_DISABLED;
+            mdCc_c.flags |= DCC_DISABLED;
         }
     }
 

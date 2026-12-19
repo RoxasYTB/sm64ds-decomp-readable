@@ -46,9 +46,7 @@ enum daUdlift_c_AssetId {
 #include "sound_data.h"
 
 /* Actor ids, from symbols/actor_debug_names.tsv. */
-enum {
-    ACTOR_PLAYER = 191
-};
+#define ACTOR_PLAYER 191
 
 typedef void (daUdlift_c::*State)();
 

@@ -33,16 +33,12 @@
 #include "sound_data.h"
 
 /* sKpa3BgStates indices: the state mState holds. */
-enum {
-    STATE_START = 0,
-    STATE_CHECK = 1,
-    STATE_FALL = 2
-};
+#define STATE_START 0
+#define STATE_CHECK 1
+#define STATE_FALL 2
 
 /* Actor ids, from symbols/actor_debug_names.tsv. */
-enum {
-    ACTOR_KOOPA = 279
-};
+#define ACTOR_KOOPA 279
 
 struct BMD_File;
 struct KCL_File;

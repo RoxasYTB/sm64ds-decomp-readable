@@ -34,22 +34,11 @@
 #include "math/MtxStack.h"
 #include "LevelRng.h"
 
-/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
-enum {
-    CC_CHAR_PROJECTILE = 0x4,
-    CC_YOSHI_TONGUE = 0x8000,
-    CC_ENEMY = 0x200000
-};
-
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
-enum {
-    MFLAG_YOSHI_MOUTH_B = 0x40000
-};
+#define MFLAG_YOSHI_MOUTH_B 0x40000
 
 /* Actor ids, from symbols/actor_debug_names.tsv. */
-enum {
-    ACTOR_PLAYER = 191
-};
+#define ACTOR_PLAYER 191
 
 /* Behavior calls the main PMF, which sits 8 bytes into the state record. */
 typedef void (dEnemyBase_c::*PukuMainPMF)();
@@ -95,7 +84,7 @@ int daPukupuku_c::InitResources() {
     v.x = sPukupukuColliderOffset.x;
     v.y = sPukupukuColliderOffset.y;
     v.z = sPukupukuColliderOffset.z;
-    mdCcAcPos_c.Init(this, v, 0x32000, 0x3c000, CC_CHAR_PROJECTILE | CC_ENEMY, CC_YOSHI_TONGUE);
+    mdCcAcPos_c.Init(this, v, 0x32000, 0x3c000, DCC_CHAR_PROJECTILE | DCC_ENEMY, DCC_YOSHI_TONGUE);
 
     mHomePos.x = mPos.x;
     mHomePos.y = mPos.y;

@@ -36,16 +36,8 @@ enum daShark_c_AssetId { ASSET_HOJIRO_BMD = 0x0325, ASSET_HOJIRO_SWIM_BCA = 0x03
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
-/* dCc_c flags / vulnFlags / hitFlags bits, after the bit table in include/dCc_c.h. */
-enum {
-    CC_CHAR_PROJECTILE = 0x4,
-    CC_ENEMY = 0x200000
-};
-
 /* Actor ids, from symbols/actor_debug_names.tsv. */
-enum {
-    ACTOR_PLAYER = 191
-};
+#define ACTOR_PLAYER 191
 
 /* local extern: no shared header declares these. */
 
@@ -249,7 +241,7 @@ int daShark_c::InitResources() {
     mClsnOffset.x = 0;
     mClsnOffset.y = 0;
     mClsnOffset.z = 0;
-    mdCcAcPos_c.Init(this, mClsnOffset, 0x42000, 0x6e000, CC_CHAR_PROJECTILE | CC_ENEMY, 0);
+    mdCcAcPos_c.Init(this, mClsnOffset, 0x42000, 0x6e000, DCC_CHAR_PROJECTILE | DCC_ENEMY, 0);
     {
         PathPtr path;
         path.FromID(mPathID);

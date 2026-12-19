@@ -63,10 +63,8 @@ enum daObjRotateUpdownLift_c_AssetId {
 #include "Sublevel.h"
 
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
-enum {
-    MFLAG_CLIP_RENDER = 0x2,
-    MFLAG_OFF_SCREEN = 0x8
-};
+#define MFLAG_CLIP_RENDER 0x2
+#define MFLAG_OFF_SCREEN 0x8
 
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjRotateUpdownLift_c_ActorId {
