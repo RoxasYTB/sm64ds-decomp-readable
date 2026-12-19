@@ -769,7 +769,7 @@ int MB_StartParent(int channel) {
     sWmWork->sendBufSize = (sWmWork->parentParam.parentMaxSize + 0x23) & ~0x1f; /* the MP send buffer of the SDK's WM_SIZE_MP_PARENT_SEND_BUFFER: packet + overhead, rounded to 32 bytes */
 
     sWmWork->parentParam.childMaxSize = sWmWork->childMaxSize;
-    sWmWork->recvBufSize = (((sWmWork->parentParam.childMaxSize + 0xe) * 15 + 0x29) & ~0x1f) << 1; /* the MP receive buffer for 15 children, rounded to 32 bytes, doubled for two sets */
+    sWmWork->recvBufSize = (((sWmWork->parentParam.childMaxSize + 0xe) * 15 + 0x29) & ~0x1f) << 1; /* the MP receive buffer for 15 children, rounded to 32 bytes, then doubled */
 
     MB_InitSendGameInfoStatus();
     result = MBi_StartCommon();
