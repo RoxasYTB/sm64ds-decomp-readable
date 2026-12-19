@@ -36,6 +36,14 @@ enum daShark_c_AssetId { ASSET_HOJIRO_BMD = 0x0325, ASSET_HOJIRO_SWIM_BCA = 0x03
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
+#define SHARK_HURT_DAMAGE 3  /* second argument of daPly_c::Hurt for this actor's attacks */
+
+/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
+#define SHARK_PATH_ID_PARAM_MASK 0xff
+
+/* Positions are shifted right by this to build a model or shadow matrix translation. */
+#define SHARK_POS_SHIFT 3
+
 /* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_PLAYER 191
 
@@ -112,7 +120,7 @@ void daShark_c::CheckPlayerHit() {
     pos.x = mPos.x;
     pos.y = mPos.y;
     pos.z = mPos.z;
-    ((daPly_c *)hit)->Hurt(pos, 3, FX32_CONST(12), 1, 0, 1);
+    ((daPly_c *)hit)->Hurt(pos, SHARK_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
 }
 
 /* Swim per-frame: the swim sound at the clip's first frame, the clip, then
@@ -149,7 +157,7 @@ int daShark_c::SetState(StateFn *state) {
 void daShark_c::UpdateModelMatrix() {
     Vector3 pos;
 
-    Vec3_Asr(&pos, &mPos, 3);
+    Vec3_Asr(&pos, &mPos, SHARK_POS_SHIFT);
     Matrix4x3_FromTranslation(&gScratchMtx, pos.x, pos.y, pos.z);
     Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);
     mAnmModel.mat4x3 = gScratchMtx;
@@ -229,7 +237,7 @@ int daShark_c::InitResources() {
      * before the cylinder init and the second is after it. */
     mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gHojiroModelFile), 1, -1);
     dExtFrameCtrl_c::LoadFile(gHojiroSwimAnimationFile);
-    mPathID = param1 & 0xff;
+    mPathID = param1 & SHARK_PATH_ID_PARAM_MASK;
     if (mPathID < 0)
         mPathID = 0;
     {

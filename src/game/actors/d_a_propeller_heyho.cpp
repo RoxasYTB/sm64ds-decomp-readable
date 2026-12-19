@@ -31,6 +31,28 @@ enum d_a_propeller_heyho_AssetId {
 #include "LevelRng.h"
 #include "math/CalcLib.h"
 
+#define PROPELLER_HEYHO_HURT_DAMAGE 2  /* second argument of daPly_c::Hurt for this actor's attacks */
+
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define PROPELLER_HEYHO_ST_WANDER_MAIN_STATE_TIMER_FRAMES_LIMIT 20
+#define PROPELLER_HEYHO_ST_WANDER_MAIN_STATE_TIMER_FRAMES 20
+#define PROPELLER_HEYHO_ST_DIVE_INIT_STATE_TIMER_FRAMES 63
+#define PROPELLER_HEYHO_ST_KNOCKED_INIT_STATE_TIMER_FRAMES 3
+
+/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
+#define PROPELLER_HEYHO_CAN_SPIT_FIRE_PARAM_MASK 0xff
+
+/* Positions are shifted right by this to build a model or shadow matrix translation. */
+#define PROPELLER_HEYHO_POS_SHIFT 3
+
+/* Collider masks: hit flags this actor reacts to / tests for (see DCC_* in dCc_c.h). */
+#define PROPELLER_HEYHO_VULN_FLAGS (DCC_MEGA_CHARACTER | DCC_GROUND_POUND | DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_DIVE | DCC_EGG | DCC_EXPLOSION | DCC_YOSHI_TONGUE | DCC_FIRE | 0x30800)
+
+/* Opacity (0..31) of the drop shadow. */
+#define PROPELLER_HEYHO_SHADOW_ALPHA 15
+
+
+
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_YOSHI_MOUTH_B 0x40000
 
@@ -190,10 +212,10 @@ int daPropeller_Heyho_c::InitResources()
     dExtFrameCtrl_c::LoadFile(gPropellerHeyhoAttack03AnimationFile);
     dExtFrameCtrl_c::LoadFile(gPropellerHeyhoAttack04AnimationFile);
     dExtFrameCtrl_c::LoadFile(gPropellerHeyhoFireAttackAnimationFile);
-    mCanSpitFire = param1 & 0xff;
+    mCanSpitFire = param1 & PROPELLER_HEYHO_CAN_SPIT_FIRE_PARAM_MASK;
     if (mCanSpitFire == 0xff) mCanSpitFire = 0;
     mTerminalVelocity = -FX32_CONST(30); /* -30.0 units/frame */
-    mdCcAc_c.Init(this, FX32_CONST(60), FX32_CONST(50), DCC_ENEMY, 0x7eff0);
+    mdCcAc_c.Init(this, FX32_CONST(60), FX32_CONST(50), DCC_ENEMY, PROPELLER_HEYHO_VULN_FLAGS);
     mWithMeshClsn.Init(this, FX32_CONST(80), FX32_CONST(60), 0, 0);
     mCoinType = ENEMY_COIN_PLAIN;
     mExtraCoinCount = 1;
@@ -327,21 +349,19 @@ int daPropeller_Heyho_c::CleanupResources()
 /* -------------------------------------------------------------------------- */
 #include "common.h"
 #include "math/MtxStack.h"
-
-
 /* Refreshes the draw matrices: the model matrix from position >> 3 (Vec3_Asr by 3)
  * and the three angles, copied into mAnmModel.mat4x3; the shadow matrix from the
  * position with Y lowered by 10.0 units, then DropShadowRadHeight(radius 118.0,
  * depth 800.0, opacity 15). Behavior calls it on every exit path. */
 void daPropeller_Heyho_c::UpdateModelAndShadow() {
     Vector3 v;
-    Vec3_Asr(&v, &mPos, 3);
+    Vec3_Asr(&v, &mPos, PROPELLER_HEYHO_POS_SHIFT);
     Matrix4x3_FromTranslation(&gScratchMtx, v.x, v.y, v.z);
     Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);
     mAnmModel.mat4x3 = gScratchMtx;
     Matrix4x3_FromTranslation(&gScratchMtx, mPos.x >> 3, (mPos.y - FX32_CONST(10)) >> 3, mPos.z >> 3);
     mShadowMatrix = gScratchMtx;
-    DropShadowRadHeight(mShadowModel, mShadowMatrix, FX32_CONST(118), FX32_CONST(800), 0xf);
+    DropShadowRadHeight(mShadowModel, mShadowMatrix, FX32_CONST(118), FX32_CONST(800), PROPELLER_HEYHO_SHADOW_ALPHA);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -401,12 +421,12 @@ int daPropeller_Heyho_c::St_Wander_Main() {
     if (Vec3_Dist(&this->mPos, &this->mHomePos) > kWanderTurnBackDist ||
         this->mWithMeshClsn.IsOnWall()) {
         this->mTargetAngY = Vec3_HorzAngle(&this->mPos, &this->mHomePos);
-        if (this->mStateTimer < 20)
-            this->mStateTimer = 20;
+        if (this->mStateTimer < PROPELLER_HEYHO_ST_WANDER_MAIN_STATE_TIMER_FRAMES_LIMIT)
+            this->mStateTimer = PROPELLER_HEYHO_ST_WANDER_MAIN_STATE_TIMER_FRAMES;
     }
     ApproachAngle(&this->mPrevAngle.y, this->mTargetAngY, 0xa, DEG(2.8125), DEG(1.40625));
 
-    ApproachLinear(this->mPrevAngle.x, Vec3_VertAngle(&this->mPos, &this->mHomePos), 0x100);
+    ApproachLinear(this->mPrevAngle.x, Vec3_VertAngle(&this->mPos, &this->mHomePos), DEG(1.40625));
 
     ApproachAngle(&this->mPrevAngle.z, (this->mPrevAngle.y - this->mTargetAngY) / 2, 0xa, DEG(1.40625),
                   DEG(0.44));
@@ -559,7 +579,7 @@ int daPropeller_Heyho_c::St_Chase_Main() {
  * 0x40000000) at speed 1.0. */
 int daPropeller_Heyho_c::St_Dive_Init() {
     this->mHitDuringAttack = 0;
-    this->mStateTimer = 63;
+    this->mStateTimer = PROPELLER_HEYHO_ST_DIVE_INIT_STATE_TIMER_FRAMES;
     this->mStateStep = 0;
     this->mTargetAngY = this->HorzAngleToCPlayerOrAng();
     this->mAnmModel.SetAnim((BCA_File *)gPropellerHeyhoAttack01AnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
@@ -686,7 +706,7 @@ int daPropeller_Heyho_c::St_Dive_Main() {
     ApproachAngle(&mPrevAngle.x, vAngle, 0xa, DEG(2.8125), DEG(1.40625));
 
     v.z = FX32_CONST(17);
-    if (mPos.y <= abovePlayer.y + 0x5000 || mPos.y <= player->mPos.y + 0x5000 ||
+    if (mPos.y <= abovePlayer.y + FX32_CONST(5) || mPos.y <= player->mPos.y + FX32_CONST(5) ||
         Vec3_Dist(&mPos, &mHomePos) > kHomeLeashDist) {
         DecIfAbove0_Short(&mStateTimer);
         v.z = FX32_CONST(9);
@@ -808,7 +828,7 @@ short daPropeller_Heyho_c::St_Knocked_Init() {
     this->mSpeed.z = 0;
     this->mSpeed.y = FX32_CONST(50);
     this->mVertAccel = -FX32_CONST(5);
-    this->mStateTimer = 3;
+    this->mStateTimer = PROPELLER_HEYHO_ST_KNOCKED_INIT_STATE_TIMER_FRAMES;
     this->mFlags = 0;
     return 1;
 }
@@ -837,7 +857,7 @@ int daPropeller_Heyho_c::St_Knocked_Main() {
             Particle::System::NewCleanParticle(this->mParticle1, kPtclDeathB, v.x, v.y, v.z, 0);
     }
     ApproachAngle(&this->mAngle.x, -DEG(90), 0xa, DEG(2.8125), DEG(1.40625));
-    ApproachLinear(this->mAngle.x, -0x4000, 0x200);
+    ApproachLinear(this->mAngle.x, -DEG(90), DEG(2.8125));
     if (this->mStateTimer == 0)
         this->DefeatIntoCoins();
     return 1;
@@ -927,7 +947,7 @@ void daPropeller_Heyho_c::HandleContact() {
         v.x = this->mPos.x;
         v.y = this->mPos.y;
         v.z = this->mPos.z;
-        hitPlayer->Hurt(v, 2, FX32_CONST(12), 1, 0, 1);
+        hitPlayer->Hurt(v, PROPELLER_HEYHO_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
     }
     if (this->mHitDuringAttack != 0)
         return;

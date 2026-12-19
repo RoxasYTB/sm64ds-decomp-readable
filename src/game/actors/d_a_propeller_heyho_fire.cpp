@@ -31,6 +31,15 @@
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define PROPELLER_HEYHO_FIRE_INIT_STATE0_STATE_TIMER_FRAMES 200
+
+/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
+#define PROPELLER_HEYHO_FIRE_FIRE_VARIANT_PARAM_MASK 0xff
+
+/* Positions are shifted right by this to build a model or shadow matrix translation. */
+#define PROPELLER_HEYHO_FIRE_POS_SHIFT 3
+
 /* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_PLAYER 191
 
@@ -85,7 +94,7 @@ void daPropeller_Heyho_Fire_c::CheckPlayerHit() {
            becomes 0x1e000 up with -0x4000 acceleration. */
         mDeflected = 1;
         Sound::Play(NCS_SEQARC_PLAYER, NCS_SE_PT_METAL_REBOUND, mCamSpacePos);
-        mPrevAngle.y -= 0x8000;
+        mPrevAngle.y -= DEG(180);
         mSpeed.x = 0;
         mSpeed.y = FX32_CONST(30);
         mSpeed.z = 0;
@@ -121,7 +130,7 @@ int daPropeller_Heyho_Fire_c::State0() {
 
 /* The state's init handler. */
 int daPropeller_Heyho_Fire_c::InitState0() {
-    mStateTimer = 200;
+    mStateTimer = PROPELLER_HEYHO_FIRE_INIT_STATE0_STATE_TIMER_FRAMES;
     return 1;
 }
 
@@ -138,7 +147,7 @@ int daPropeller_Heyho_Fire_c::SetState(State *state) {
    X/Y/Z angles, built in the scratch matrix and copied out. */
 void daPropeller_Heyho_Fire_c::UpdateModelMatrix() {
     Vector3 v;
-    Vec3_Asr(&v, &mPos, 3);
+    Vec3_Asr(&v, &mPos, PROPELLER_HEYHO_FIRE_POS_SHIFT);
     Matrix4x3_FromTranslation(&gScratchMtx, v.x, v.y, v.z);
     Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);
     mModel.mat4x3 = gScratchMtx;
@@ -190,7 +199,7 @@ int daPropeller_Heyho_Fire_c::InitResources() {
     BMD_File *file = dExtSimpleModel_c::LoadFile(gYureiMuchoBallModelFile);
     if (mModel.SetFile(file, 1, -1) == 0)
         return 0;
-    mFireVariant = param1 & 0xff;
+    mFireVariant = param1 & PROPELLER_HEYHO_FIRE_FIRE_VARIANT_PARAM_MASK;
     if (mFireVariant > 1)
         mFireVariant = 0;
     mTerminalVelocity = -FX32_CONST(100);

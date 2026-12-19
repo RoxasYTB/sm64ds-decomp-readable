@@ -36,6 +36,16 @@
 #include "Particle__System.h"
 #include "nitro/fx/fx.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_FALL_BLOCK_RESET_MOTION_STATE_TIMER_FRAMES 4
+#define OBJ_FALL_BLOCK_KILL_STATE_TIMER_FRAMES 30
+#define OBJ_FALL_BLOCK_ON_HIT_BY_MEGA_CHAR_RESPAWN_DELAY_FRAMES 10
+#define OBJ_FALL_BLOCK_ON_HIT_BY_MEGA_CHAR_STATE_TIMER_FRAMES 60
+#define OBJ_FALL_BLOCK_INIT_RESOURCES_FROM_STATE_TIMER_FRAMES 4
+
+/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
+#define OBJ_FALL_BLOCK_CLSN_SCALE 0x199
+
 /* Profile actor ids (symbols/profile_reconstruction_registry.json). */
 enum { ACTOR_FL_KUZURE = 0x53, ACTOR_KM2_KUZURE = 0x8b, ACTOR_STAR = 0xb2 };
 
@@ -152,7 +162,7 @@ void daObjFallBlock_c::ResetMotion() {
     mSpeed.x = 0;
     mSpeed.y = 0;
     mSpeed.z = 0;
-    mStateTimer = 4;
+    mStateTimer = OBJ_FALL_BLOCK_RESET_MOTION_STATE_TIMER_FRAMES;
 }
 
 /* daObjFallBlock_c::Kill(), 0xc0 bytes -- vtable slot 31.
@@ -183,7 +193,7 @@ void daObjFallBlock_c::Kill() {
     dustPos.z = pos.z;
     PoofDustAt(dustPos);
     Sound::PlayBank3(NCS_SE_SCT_BLOCK_BURST, mCamSpacePos);
-    mStateTimer = 30;
+    mStateTimer = OBJ_FALL_BLOCK_KILL_STATE_TIMER_FRAMES;
     mPos.x = mRestPos.x;
     mPos.y = mRestPos.y;
     mPos.z = mRestPos.z;
@@ -205,9 +215,9 @@ void daObjFallBlock_c::OnHitByMegaChar(daPly_c &player) {
     if (mRespawnDelay != 0)
         return;
     Kill();
-    mRespawnDelay = 10;
+    mRespawnDelay = OBJ_FALL_BLOCK_ON_HIT_BY_MEGA_CHAR_RESPAWN_DELAY_FRAMES;
     mState = STATE_GONE;
-    mStateTimer = 60;
+    mStateTimer = OBJ_FALL_BLOCK_ON_HIT_BY_MEGA_CHAR_STATE_TIMER_FRAMES;
 }
 
 /* Shared CleanupResources for the four leaves. Slot 0 is the model
@@ -305,13 +315,13 @@ s32 daObjFallBlock_c::Behavior() {
             sinv = FX_SinIdx((u16)mBobPhase >> 4);
             /* (long long) is load-bearing: a plain int mul changes the code
                size. */
-            mPos.y = mRestPos.y + FX_MUL(sinv, 0x19000);
+            mPos.y = mRestPos.y + FX_MUL(sinv, FX32_CONST(25));
             mBobPhase += 0x3000;
         }
         break;
 
     case STATE_FALL:
-        if (mAngle.x < 0x400) {
+        if (mAngle.x < DEG(5.625)) {
             mShakeX += 0x80;
         } else {
             if (mMeshCollider.IsEnabled() != 0)
@@ -349,9 +359,9 @@ s32 daObjFallBlock_c::Behavior() {
         if (!IsActorID(this, ACTOR_FL_KUZURE)) {
             pl = ClosestPlayer();
             dist = Vec3_HorzDist(&mRestPos, &((dActor_c *)pl)->mPos);
-            thresh = 0x28a000;
+            thresh = FX32_CONST(650);
             if (gCurrentSublevel == SUBLEVEL_EX_L_MAP)
-                thresh = 0xa000;
+                thresh = FX32_CONST(10);
             if (IsOffScreen(this) && dist > thresh)
                 mReady = 1;
             else
@@ -383,7 +393,7 @@ s32 daObjFallBlock_c::InitResourcesFrom(ResourceDescriptor *fp) {
     mModel.SetFile(dExtSimpleModel_c::LoadFile(*fp->model), 1, -1);
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
-    mMeshCollider.SetFile(dBgW_Kc::LoadFile(*fp->collision), mClsnMat, 0x199, mAngle.y, *fp->clps);
+    mMeshCollider.SetFile(dBgW_Kc::LoadFile(*fp->collision), mClsnMat, OBJ_FALL_BLOCK_CLSN_SCALE, mAngle.y, *fp->clps);
     mMeshCollider.SetStoodOnCallback(&StoodOnCallback);
     v.x = mPos.x;
     y = mPos.y;
@@ -399,7 +409,7 @@ s32 daObjFallBlock_c::InitResourcesFrom(ResourceDescriptor *fp) {
         mVertAccel = -FX32_CONST(4);
         mTerminalVelocity = -FX32_CONST(200);
         on = 1;
-        mStateTimer = 4;
+        mStateTimer = OBJ_FALL_BLOCK_INIT_RESOURCES_FROM_STATE_TIMER_FRAMES;
         mReady = on;
         mRestPos.x = mPos.x;
         mRestPos.y = mPos.y;

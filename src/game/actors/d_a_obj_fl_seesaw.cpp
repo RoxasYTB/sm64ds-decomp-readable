@@ -27,6 +27,9 @@ enum daObjFl_Seesaw_c_AssetId { ASSET_FL_SHISO_BMD = 0x0610, ASSET_FL_SHISO_KCL 
 #include "math/MtxStack.h"
 #include "SpawnInfo.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_FL_SEESAW_BEHAVIOR_SWING_COOLDOWN_FRAMES 30
+
 /* File-scope objects at the end of this file construct the two resource
  * handles (model file 0x610, collision file 0x611). mwcc emits
  * __sinit_d_a_obj_fl_seesaw.cpp from those definitions. */
@@ -67,9 +70,9 @@ s32 daObjFl_Seesaw_c::Behavior() {
     mMeshCollider.SetClipRadius(FX32_CONST(1616));
     if (DecIfAbove0_Byte(&mSwingCooldown) == 0) {
         mAngle.x += mSwingStep;
-        if (mAngle.x >= 0x400 || mAngle.x <= -0x400) {
+        if (mAngle.x >= DEG(5.625) || mAngle.x <= -DEG(5.625)) {
             mSwingStep = -mSwingStep;
-            mSwingCooldown = 30;
+            mSwingCooldown = OBJ_FL_SEESAW_BEHAVIOR_SWING_COOLDOWN_FRAMES;
         }
     }
     UpdateModelTransform();

@@ -32,6 +32,16 @@
 #include "sound_data.h"
 #include "Sublevel.h"
 
+#define OBJ_BLOCK_L_STAR_MARKER_TYPE 2 /* TrackStar's marker type */
+
+/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
+#define OBJ_BLOCK_L_BYTE1_PARAM_SHIFT 8
+#define OBJ_BLOCK_L_BYTE1_PARAM_MASK 0xff
+#define OBJ_BLOCK_L_EVENT_ID_PARAM_MASK 15
+
+/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
+#define OBJ_BLOCK_L_CLSN_SCALE 0x199
+
 /* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_STAR 178
 #define ACTOR_ICE_BLOCK_LL 18
@@ -405,11 +415,11 @@ int daObjBlockL_c::InitResources() {
     if (IsActorID(this, ACTOR_BLOCK_LL)) {
         int byte1;
         mStarID = param1;
-        byte1 = (param1 >> 8) & 0xff;
+        byte1 = (param1 >> OBJ_BLOCK_L_BYTE1_PARAM_SHIFT) & OBJ_BLOCK_L_BYTE1_PARAM_MASK;
         if (mStarID == STAR_ID_NONE)
             mStarID = 0;
         if (mStarID != 0 && byte1 == 0xff)
-            mTrackStarID = TrackStar(mStarID, 2);
+            mTrackStarID = TrackStar(mStarID, OBJ_BLOCK_L_STAR_MARKER_TYPE);
     }
 
     idx = mVariant;
@@ -423,11 +433,11 @@ int daObjBlockL_c::InitResources() {
         }
     } else {
         KCL_File *kcl = dBgW_Kc::LoadFile(*gBigBrickBlockAssets[idx].clsnFile);
-        mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, *gBigBrickBlockAssets[idx].clps);
+        mMeshCollider.SetFile(kcl, mClsnMat, OBJ_BLOCK_L_CLSN_SCALE, mAngle.y, *gBigBrickBlockAssets[idx].clps);
     }
 
     if (IsActorID(this, ACTOR_SW_BLOCK_L))
-        mEventID = param1 & 15;
+        mEventID = param1 & OBJ_BLOCK_L_EVENT_ID_PARAM_MASK;
     mPrevEventBit = Event::GetBit(mEventID);
 
     {

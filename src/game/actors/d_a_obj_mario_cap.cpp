@@ -138,6 +138,31 @@ enum daObjMarioCap_c_AssetId {
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 
+/* CAP_TIMER countdowns InitSlide starts, by the types that use them. */
+#define CAP_COUNTDOWN_VS_FRAMES 210      /* types 5, 7, 9 in VS mode */
+#define CAP_COUNTDOWN_FRAMES 120         /* types 5, 7, 9 otherwise */
+#define CAP_COUNTDOWN_TYPE18_FRAMES 300  /* type 0x12 */
+#define CAP_COUNTDOWN_TYPE11_FRAMES 180  /* type 0xb */
+#define CAP_MODEL_INDEX_MASK 0xff        /* mModelIndex as handed to SetNewHatCharacter and the cap icon */
+
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_MARIO_CAP_INIT_TIMED_WAIT_STATE_TIMER_FRAMES 200
+#define OBJ_MARIO_CAP_INIT_TIMED_WAIT2_STATE_TIMER_FRAMES 200
+#define OBJ_MARIO_CAP_INIT_TAKEN_STATE_TIMER_FRAMES 150
+
+/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
+#define OBJ_MARIO_CAP_MODEL_INDEX_PARAM_SHIFT 8
+#define OBJ_MARIO_CAP_MODEL_INDEX_PARAM_MASK 0xf
+#define OBJ_MARIO_CAP_ICON_KIND_PARAM_SHIFT 0xc
+#define OBJ_MARIO_CAP_ICON_KIND_PARAM_MASK 0xf
+#define OBJ_MARIO_CAP_PARAM1_PARAM_MASK 0xfff
+
+/* Positions are shifted right by this to build a model or shadow matrix translation. */
+#define OBJ_MARIO_CAP_POS_SHIFT 3
+
+/* Opacity (0..31) of the drop shadow. */
+#define OBJ_MARIO_CAP_SHADOW_ALPHA 15
+
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_OFF_SCREEN 0x8
 #define MFLAG_YOSHI_MOUTH_A 0x20000
@@ -318,8 +343,8 @@ int daObjMarioCap_c::InitResources()
     unsigned char v;
 
     mType = param1 & CAP_PARAM_TYPE_MASK;
-    mModelIndex = (param1 >> 8) & 0xf;
-    mIconKind = (param1 >> 0xc) & 0xf;
+    mModelIndex = (param1 >> OBJ_MARIO_CAP_MODEL_INDEX_PARAM_SHIFT) & OBJ_MARIO_CAP_MODEL_INDEX_PARAM_MASK;
+    mIconKind = (param1 >> OBJ_MARIO_CAP_ICON_KIND_PARAM_SHIFT) & OBJ_MARIO_CAP_ICON_KIND_PARAM_MASK;
 
     if (mType == 0xff)
         mType = 0;
@@ -487,11 +512,11 @@ int daObjMarioCap_c::InitResources()
             v = 1;
         else
             v = 0;
-        mCapIcon.Link(this, mModelIndex & 0xff, mIconKind, v);
+        mCapIcon.Link(this, mModelIndex & CAP_MODEL_INDEX_MASK, mIconKind, v);
     }
 
     /* Keep only the type and character bits (0..11) of param1. */
-    param1 = GetParam1() & 0xfff;
+    param1 = GetParam1() & OBJ_MARIO_CAP_PARAM1_PARAM_MASK;
     return 1;
 }
 
@@ -660,7 +685,7 @@ s32 daObjMarioCap_c::OnYoshiTryEat() {
  * the cap to that player and enters the taken state. */
 void daObjMarioCap_c::OnTurnIntoEgg(daPly_c &player) {
     if (player.SetNoControlState(PLAYER_NOCTRL_CHANGE_CAP, -1, 0) == 1) {
-        player.SetNewHatCharacter(mModelIndex & 0xff, 1, 0);
+        player.SetNewHatCharacter(mModelIndex & CAP_MODEL_INDEX_MASK, 1, 0);
         mAnmModel.SetAnim((BCA_File *)gMarioCapPutonAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
         mAnimStarted = 1;
     }
@@ -704,7 +729,7 @@ void daObjMarioCap_c::UpdateMatrix()
         mAnmModel.ApplyOpacity(0, 0);
 
     /* position / 8: the model matrix's translation scale */
-    Vec3_Asr(&v, &mPos, 3);
+    Vec3_Asr(&v, &mPos, OBJ_MARIO_CAP_POS_SHIFT);
     Matrix4x3_FromTranslation(&gScratchMtx, v.x, v.y, v.z);
     Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);
     mAnmModel.mat4x3 = gScratchMtx;
@@ -746,7 +771,7 @@ void daObjMarioCap_c::UpdateMatrix()
         mShadowMat.t.x = mPos.x >> 3;
         mShadowMat.t.y = (y + (off << 12)) >> 3;
         mShadowMat.t.z = mPos.z >> 3;
-        DropShadowRadHeight(mShadowModel, mShadowMat, FX32_CONST(80), FX32_CONST(50), 0xf);
+        DropShadowRadHeight(mShadowModel, mShadowMat, FX32_CONST(80), FX32_CONST(50), OBJ_MARIO_CAP_SHADOW_ALPHA);
     }
 }
 
@@ -803,7 +828,7 @@ int daObjMarioCap_c::Wait() {
 /* df84's enter function (type 1): 200-frame timer. */
 int daObjMarioCap_c::InitTimedWait()
 {
-    mStateTimer = 200;
+    mStateTimer = OBJ_MARIO_CAP_INIT_TIMED_WAIT_STATE_TIMER_FRAMES;
     return 1;
 }
 
@@ -838,7 +863,7 @@ int daObjMarioCap_c::TouchWait()
 /* df24's enter function (type 3): 200-frame timer. */
 int daObjMarioCap_c::InitTimedWait2()
 {
-    mStateTimer = 200;
+    mStateTimer = OBJ_MARIO_CAP_INIT_TIMED_WAIT2_STATE_TIMER_FRAMES;
     return 1;
 }
 
@@ -896,21 +921,21 @@ int daObjMarioCap_c::InitSlide()
 
     state = mType;
     if (state == 5 || state == 7 || state == 9) {
-        CAP_TIMER(this) = 0xd2;
+        CAP_TIMER(this) = CAP_COUNTDOWN_VS_FRAMES;
         if (!IsVsMode())
-            CAP_TIMER(this) = 0x78;
+            CAP_TIMER(this) = CAP_COUNTDOWN_FRAMES;
         mStartTimer = CAP_TIMER(this);
     }
 
     state = mType;
     if (state == 0x12) {
-        CAP_TIMER(this) = 0x12c;
+        CAP_TIMER(this) = CAP_COUNTDOWN_TYPE18_FRAMES;
         mStartTimer = CAP_TIMER(this);
     }
 
     state = mType;
     if (state == 0xb) {
-        CAP_TIMER(this) = 0xb4;
+        CAP_TIMER(this) = CAP_COUNTDOWN_TYPE11_FRAMES;
         mStartTimer = CAP_TIMER(this);
     }
 
@@ -1010,7 +1035,7 @@ int daObjMarioCap_c::Slide()
                         mFloorNormal.y) +
                  FX32_CONST(8));
     pitch = GetPitchAlongHeading(&mFloorNormal, mAngle.y);
-    roll = GetPitchAlongHeading(&mFloorNormal, mAngle.y - 0x4000);
+    roll = GetPitchAlongHeading(&mFloorNormal, mAngle.y - DEG(90));
     UpdateAngle(mAngle.x, pitch, 4, DEG(22.5));
     UpdateAngle(mAngle.z, roll, 4, DEG(22.5));
     return 1;
@@ -1058,7 +1083,7 @@ int daObjMarioCap_c::InitTaken()
         }
     }
 
-    mStateTimer = 150;
+    mStateTimer = OBJ_MARIO_CAP_INIT_TAKEN_STATE_TIMER_FRAMES;
     mScale.x = FX32_ONE;
     mScale.y = FX32_ONE;
     mScale.z = FX32_ONE;
@@ -1107,7 +1132,7 @@ int daObjMarioCap_c::Taken() {
     switch (mTakenStep) {
     case 1:
         if (mPlayer->SetNoControlState(PLAYER_NOCTRL_PUT_CAP_BACK_ON, -1, 0) == 1) {
-            mPlayer->SetNewHatCharacter(mModelIndex & 0xff, 0, 0);
+            mPlayer->SetNewHatCharacter(mModelIndex & CAP_MODEL_INDEX_MASK, 0, 0);
             PlayerRegainCap();
             mAnmModel.SetAnim((BCA_File *)gMarioCapPutonTrueAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
             mTakenStep = 2;
@@ -1330,7 +1355,7 @@ void daObjMarioCap_c::CheckTouch()
     if (mPlayer->SetNoControlState(PLAYER_NOCTRL_CHANGE_CAP, -1, 0) == 0) return;
 
     mPlayer->SetNewHatCharacter(
-        mModelIndex & 0xff, 0, 0);
+        mModelIndex & CAP_MODEL_INDEX_MASK, 0, 0);
 
     {
         /* `a = b ? a : a` through a Vector3_16 is the MATCH form.

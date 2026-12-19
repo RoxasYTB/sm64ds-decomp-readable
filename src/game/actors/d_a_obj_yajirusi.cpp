@@ -53,6 +53,12 @@
 #include "decl_ShadowModel.h"
 #include "sound_data.h"
 
+/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
+#define OBJ_YAJIRUSI_CLSN_SCALE 0x199
+
+/* Opacity (0..31) of the drop shadow. */
+#define OBJ_YAJIRUSI_SHADOW_ALPHA 15
+
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjYajirusi_c_ActorId {
     ACTOR_BOMBHEI = 206,
@@ -106,7 +112,7 @@ int daObjYajirusi_c::InitResources() {
 
     u32 collisionIndex = mVariant;
     KCL_File *kcl = dBgW_Kc::LoadFile(*sYajirusiAssets[collisionIndex].clsnFile);
-    mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y,
+    mMeshCollider.SetFile(kcl, mClsnMat, OBJ_YAJIRUSI_CLSN_SCALE, mAngle.y,
                           *sYajirusiAssets[collisionIndex].clps);
     return 1;
 }
@@ -116,7 +122,7 @@ int daObjYajirusi_c::Behavior() {
         return 1;
     mMeshCollider.SetClipOffsetY(FX32_CONST(192));
     mMeshCollider.SetClipRadius(FX32_CONST(224));
-    DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(270), FX32_CONST(100), FX32_CONST(70), 15);
+    DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(270), FX32_CONST(100), FX32_CONST(70), OBJ_YAJIRUSI_SHADOW_ALPHA);
     IsClsnInRangeOnScreen(FX32_CONST(1536), 0);
     return 1;
 }

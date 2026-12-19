@@ -26,6 +26,9 @@
 #include "ParticleIds.h"
 #include "math/CalcLib.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_FIRE_BEHAVIOR_DISAPPEAR_TIMER_FRAMES 30
+
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_YOSHI_MOUTH_A 0x20000
 
@@ -128,7 +131,7 @@ int daObjFire_c::Behavior() {
         Particle::System::NewRedFlame(pos.x, pos.y, pos.z);
 
     if (IsBeingEaten(this)) {
-        mDisappearTimer = 30;
+        mDisappearTimer = OBJ_FIRE_BEHAVIOR_DISAPPEAR_TIMER_FRAMES;
         particlePos.x = mFlamePos.x;
         particlePos.y = mFlamePos.y;
         particlePos.z = mFlamePos.z;

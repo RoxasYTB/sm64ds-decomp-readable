@@ -38,6 +38,15 @@ enum daObjCtMecha05_c_AssetId {
 #include "LevelRng.h"
 #include "nitro/fx/fx_trig.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_CT_MECHA05_BEHAVIOR_STATE_TIMER_FRAMES 30
+
+/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
+#define OBJ_CT_MECHA05_CLSN_SCALE 0x199
+
+/* Opacity (0..31) of the drop shadow. */
+#define OBJ_CT_MECHA05_SHADOW_ALPHA 15
+
 /* mState. */
 #define STATE_WAIT 0
 #define STATE_PULL_BACK 1
@@ -94,7 +103,7 @@ int daObjCtMecha05_c::InitResources() {
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
     KCL_File *collisionFile = dBgW_Kc::LoadFile(TTC_MovingBar_ClsnFile);
-    mMeshCollider.SetFile(collisionFile, mClsnMat, 0x199, mAngle.y, sObjCtMecha05Clps);
+    mMeshCollider.SetFile(collisionFile, mClsnMat, OBJ_CT_MECHA05_CLSN_SCALE, mAngle.y, sObjCtMecha05Clps);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
     mMeshCollider.SetClipRadius(FX32_CONST(448));
     mMeshCollider.SetClipOffsetY(FX32_ONE);
@@ -125,9 +134,9 @@ int daObjCtMecha05_c::Behavior() {
         int ang;
         /* ldrh, not the ldrsh a plain s16 mPrevAngle.y read would emit. */
         ang = (u16)mPrevAngle.y;
-        mPos.x = mHomePos.x + FX_MUL(FX_SinIdx(ang >> 4), 0xfa000);
+        mPos.x = mHomePos.x + FX_MUL(FX_SinIdx(ang >> 4), FX32_CONST(250));
         ang = (u16)mPrevAngle.y;
-        mPos.z = mHomePos.z + FX_MUL(FX_CosIdx(ang >> 4), 0xfa000);
+        mPos.z = mHomePos.z + FX_MUL(FX_CosIdx(ang >> 4), FX32_CONST(250));
         UpdateModelPosAndRotY();
         UpdateShadow();
         if (IsClsnInRange(0, 0) != 0)
@@ -166,12 +175,12 @@ int daObjCtMecha05_c::Behavior() {
 
     case STATE_SWING: {
         int d = mTravel;
-        if (d == 0xfa000 || FX_MUL((0xfa000 - d), (0xfa000 - mPrevTravel)) < 0) {
+        if (d == FX32_CONST(250) || FX_MUL((FX32_CONST(250) - d), (FX32_CONST(250) - mPrevTravel)) < 0) {
             int sp = mHorzSpeed;
             if (sp > -0x8000 && sp < 0x8000) {
                 mState++;
                 mHorzSpeed = 0;
-                mStateTimer = 30;
+                mStateTimer = OBJ_CT_MECHA05_BEHAVIOR_STATE_TIMER_FRAMES;
                 break;
             }
         }
@@ -269,7 +278,7 @@ void daObjCtMecha05_c::UpdateShadow() {
     mShadowMatrix.t.y = mGroundY >> 3;
     mShadowMatrix.t.z = shadowPos.z >> 3;
 
-    DropShadowScaleXYZ(mShadowModel, mShadowMatrix, FX32_CONST(220), FX32_CONST(50), FX32_CONST(650), 0xf);
+    DropShadowScaleXYZ(mShadowModel, mShadowMatrix, FX32_CONST(220), FX32_CONST(50), FX32_CONST(650), OBJ_CT_MECHA05_SHADOW_ALPHA);
 }
 /* -------------------------------------------------------------------------- */
 /* No separate body lives here. The inline virtual destructor in the class

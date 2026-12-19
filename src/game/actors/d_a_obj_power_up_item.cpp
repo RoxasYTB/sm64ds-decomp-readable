@@ -52,6 +52,14 @@
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_POWER_UP_ITEM_BEGIN_OPENING_WOBBLE_TIMER_FRAMES 27
+#define OBJ_POWER_UP_ITEM_CHECK_PICKUP_LIFE_TIMER_FRAMES 100
+#define OBJ_POWER_UP_ITEM_INIT_RESOURCES_LIFE_TIMER_FRAMES 180
+
+/* Opacity (0..31) of the drop shadow. */
+#define OBJ_POWER_UP_ITEM_SHADOW_ALPHA 15
+
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_YOSHI_MOUTH_A 0x20000
 #define MFLAG_YOSHI_MOUTH_B 0x40000
@@ -193,7 +201,7 @@ void daObjPowerUpItem_c::BeginOpening()
     PlayBank3SoundAtPosition(NCS_SE_FLOWER_BLOOM, &mCamSpacePos);
     mEffectHandle = 0;
     mAngle.y = gCamera->mAngleY;
-    mWobbleTimer = 27;
+    mWobbleTimer = OBJ_POWER_UP_ITEM_BEGIN_OPENING_WOBBLE_TIMER_FRAMES;
 }
 
 /* Falling update: emits particle 0x103, turns the flower about Y by 0x250 plus
@@ -218,7 +226,7 @@ void daObjPowerUpItem_c::StateLaunched()
 
     a = mSpeed.y;
     mag = (a < 0) ? -a : a;
-    y = FX_MUL(mag, 0x120000);
+    y = FX_MUL(mag, FX32_CONST(288));
     X = (s16)(y / 0x1000);
     delta = 0x250;
     if (X > 0)
@@ -329,7 +337,7 @@ void daObjPowerUpItem_c::CheckPickup() {
     }
 
     if (IsBeingEaten(this)) {
-        mLifeTimer = 100;
+        mLifeTimer = OBJ_POWER_UP_ITEM_CHECK_PICKUP_LIFE_TIMER_FRAMES;
         return;
     }
 
@@ -372,14 +380,14 @@ void daObjPowerUpItem_c::DropShadow() {
         return;
     mShadowMat = mOpenModel.mat4x3;
     mShadowMat.t.y = mGroundY >> 3;
-    r3 = 0x78000;
+    r3 = FX32_CONST(120);
     if (mState == FLOWER_STATE_LAUNCHED) {
         int d = mPos.y - mGroundY;
-        if (d <= 0x1000) d = 0x1000;
-        r3 = FX32_CONST(100) - FX_MUL(d, 0x180);
-        if (r3 < 0x3c000) r3 = 0x3c000;
+        if (d <= FX32_CONST(1)) d = FX32_CONST(1);
+        r3 = FX32_CONST(100) - FX_MUL(d, FX32_CONST(0.09375));
+        if (r3 < FX32_CONST(60)) r3 = FX32_CONST(60);
     }
-    DropShadowRadHeight(mShadowModel, mShadowMat, r3, FX32_CONST(60), 0xf);
+    DropShadowRadHeight(mShadowModel, mShadowMat, r3, FX32_CONST(60), OBJ_POWER_UP_ITEM_SHADOW_ALPHA);
 }
 
 /* dExtSimpleModel_c matrices: rotates mOpenModel's matrix by mAngle.y, sets its translation
@@ -476,7 +484,7 @@ int daObjPowerUpItem_c::InitResources()
     mGroundY = pos.y;
     if (ground.DetectClsn())
         mGroundY = ground.clsnY;
-    mLifeTimer = 180;
+    mLifeTimer = OBJ_POWER_UP_ITEM_INIT_RESOURCES_LIFE_TIMER_FRAMES;
 
     if (param1 == FLOWER_PARAM_PERSISTENT) {
         if (ClosestPlayer()->param1 == CHARACTER_LUIGI && SaveData::HasPlayerLostCap() == 0) {
@@ -487,7 +495,7 @@ int daObjPowerUpItem_c::InitResources()
     } else {
         SetState(FLOWER_STATE_LAUNCHED);
     }
-    mAngle.y -= 0x4000;
+    mAngle.y -= DEG(90);
     return 1;
 }
 

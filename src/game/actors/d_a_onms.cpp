@@ -22,6 +22,19 @@ enum daOnms_c_AssetId {
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define ONMS_STATE_SIT_STILL_STATE_TIMER_FRAMES_LIMIT 20
+#define ONMS_ROLL_STATE_TIMER_FRAMES_LIMIT 7
+
+/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
+#define ONMS_MOVE_KIND_PARAM_MASK 3
+
+/* Positions are shifted right by this to build a model or shadow matrix translation. */
+#define ONMS_POS_SHIFT 3
+
+/* Collider masks: hit flags this actor reacts to / tests for (see DCC_* in dCc_c.h). */
+#define ONMS_VULN_FLAGS (DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_ENEMY | DCC_PLAYER)
+
 /* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_PLAYER 191
 
@@ -292,7 +305,7 @@ void daOnms_c::NextMove()
 void daOnms_c::StateSitStill()
 {
     mTumbling = 0;
-    if (mStateTimer == 20)
+    if (mStateTimer == ONMS_STATE_SIT_STILL_STATE_TIMER_FRAMES_LIMIT)
         NextMove();
     CheckPlayerHit();
 }
@@ -380,7 +393,7 @@ void daOnms_c::Roll(s32 stepZ, s32 stepX, s32 pitch, s16 bank)
         }
     }
 
-    if (mStateTimer != 7)
+    if (mStateTimer != ONMS_ROLL_STATE_TIMER_FRAMES_LIMIT)
         return;
 
     mPrevAngle.x += mAngle.x;
@@ -536,7 +549,7 @@ int daOnms_c::InitResources()
     mWithMeshClsn.Init(this, FX32_CONST(250), 0, 0, 0);
     mWithMeshClsn.SetLimMovFlag();
 
-    mMoveKind = param1 & 3;
+    mMoveKind = param1 & ONMS_MOVE_KIND_PARAM_MASK;
     if (mMoveKind != kMoveAlongPath) {
         mMoveSeq = sMoveSequences[mMoveKind];
         mMoveSeqIndex = 0;
@@ -553,7 +566,7 @@ int daOnms_c::InitResources()
     mRestPos.x = mPos.x;
     mRestPos.y = mPos.y;
     mRestPos.z = mPos.z;
-    Vec3_Asr(&scaledPos, ActorPos(this), 3);
+    Vec3_Asr(&scaledPos, ActorPos(this), ONMS_POS_SHIFT);
 
     Matrix4x3_FromTranslation(&gScratchMtx, scaledPos.x, scaledPos.y, scaledPos.z);
     mModel.mat4x3 = gScratchMtx;
@@ -575,7 +588,7 @@ int daOnms_c::InitResources()
         offset.x = 0;
         offset.y = -FX32_CONST(250);
         offset.z = 0;
-        mdCcAcPos_c.Init(this, offset, FX32_CONST(200), FX32_CONST(400), DCC_CHAR_MOVEMENT, 0x6003c0);
+        mdCcAcPos_c.Init(this, offset, FX32_CONST(200), FX32_CONST(400), DCC_CHAR_MOVEMENT, ONMS_VULN_FLAGS);
     }
 
     mPlayerActor = 0;

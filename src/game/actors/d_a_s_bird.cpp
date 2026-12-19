@@ -21,6 +21,15 @@
 #include "LevelRng.h"
 #include "sound_data.h"
 
+/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
+#define S_BIRD_N_PARAM_MASK 0xf
+
+/* Positions are shifted right by this to build a model or shadow matrix translation. */
+#define S_BIRD_POS_SHIFT 3
+
+/* Opacity (0..31) of the drop shadow. */
+#define S_BIRD_SHADOW_ALPHA 15
+
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_THINK_WHILE_INVISIBLE 0x10000
 
@@ -88,7 +97,7 @@ void daSBird_c::StateFly() {
         s32 hl = Vec3_HorzLen(&diff);
         mTargetPitch = cstd::atan2(hl, -diff.y);
         mTargetYaw = cstd::atan2(diff.z, diff.x);
-        mFlySpeed = VEC_Mag(&diff) / 25 + 0x14000;
+        mFlySpeed = VEC_Mag(&diff) / 25 + FX32_CONST(20);
     }
 
     ApproachLinear(mPrevAngle.x, mTargetPitch, 0x8c);
@@ -128,7 +137,7 @@ void daSBird_c::StateLaunchFlock() {
             copy.z = diff.z;
             if (Vec3_HorzLen(&copy) > FX32_CONST(2000))
                 return;
-            int n = param1 & 0xf;
+            int n = param1 & S_BIRD_N_PARAM_MASK;
             if (n > 1) {
                 for (int i = 0; i < n - 1; i++) {
                     daSBird_c *follower =
@@ -166,7 +175,7 @@ void daSBird_c::StateWaitForPlayer() {
             copy.y = diff.y;
             copy.z = diff.z;
             len = Vec3_HorzLen(&copy);
-            if (len > 0x7d0000)
+            if (len > FX32_CONST(2000))
                 return;
         }
         PlayBank3SoundAt(NCS_SE_SCT_BIRD_FLY, &mCamSpacePos);
@@ -189,14 +198,14 @@ void daSBird_c::StateWaitForPlayer() {
    and aims the flock at the fixed target; every bird then waits in state 1. */
 void daSBird_c::StateSpawnFlock() {
     if (mIsLeader) {
-        int n = param1 & 0xf;
+        int n = param1 & S_BIRD_N_PARAM_MASK;
         if (n > 1) {
             Vector3_16 rot = mPrevAngle;
             for (int i = 0; i < n - 1; i++) {
                 Vector3 pos;
-                pos.x = mPos.x + (int)((Random() % 400) - 160) * 0x1000;
+                pos.x = mPos.x + (int)((Random() % 400) - 160) * FX32_CONST(1);
                 pos.y = mPos.y;
-                pos.z = mPos.z + (int)((Random() % 400) - 160) * 0x1000;
+                pos.z = mPos.z + (int)((Random() % 400) - 160) * FX32_CONST(1);
                 rot.y = (short)(rot.y + (short)(Random() >> 16));
                 daSBird_c *follower =
                     (daSBird_c *)dActor_c::Spawn(ACTOR_SBIRD, 0, pos, &rot, mAreaId, -1);
@@ -226,13 +235,13 @@ s32 daSBird_c::Render() {
 s32 daSBird_c::Behavior() {
     (this->*sSBirdStates.slots[mState])();
     Vector3 scaledPos;
-    Vec3_Asr(&scaledPos, &mPos, 3);
+    Vec3_Asr(&scaledPos, &mPos, S_BIRD_POS_SHIFT);
     MtxStack::transS(scaledPos.x, scaledPos.y, scaledPos.z);
     mAngle.y = mPrevAngle.y;
     Matrix4x3_ApplyInPlaceToRotationZ(&MtxStack::get(), mAngle.z);
     MtxStack::YrotM(mAngle.y);
     mAnmModel.mat4x3 = MtxStack::get();
-    DropShadowRadHeight(mShadowModel, mAnmModel.mat4x3, FX32_CONST(30), FX32_CONST(2000), 0xf);
+    DropShadowRadHeight(mShadowModel, mAnmModel.mat4x3, FX32_CONST(30), FX32_CONST(2000), S_BIRD_SHADOW_ALPHA);
     mAnmModel.Advance();
     return 1;
 }

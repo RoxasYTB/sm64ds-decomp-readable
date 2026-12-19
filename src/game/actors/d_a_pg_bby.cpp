@@ -20,6 +20,21 @@
 #include "sound_data.h"
 #include "player_talk_ids.h"
 
+/* Loop bounds: the number of entries each loop walks, named after the array it indexes. */
+#define PG_BBY_NUM_PENGUIN_BABY_ANIMATION_FILES 5
+
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define PG_BBY_BEHAVIOR_RESPAWN_TIMER_FRAMES 900
+
+/* Message ids handed to ShowMessage, named after the function that shows each. */
+#define PG_BBY_MSG_STATE_EATEN_UPDATE 0xb2
+
+/* Positions are shifted right by this to build a model or shadow matrix translation. */
+#define PG_BBY_POS_SHIFT 3
+
+/* Opacity (0..31) of the drop shadow. */
+#define PG_BBY_SHADOW_ALPHA 15
+
 /* daPgBby_c::mSubState in StateKeepDistance. */
 #define KEEP_STEP_FLEE 0
 #define KEEP_STEP_APPROACH 1
@@ -77,7 +92,7 @@ s32 daPgBby_c::InitResources()
     BMD_File *f = dExtSimpleModel_c::LoadFile(gPenguinBabyModelFile);
     mAnmModel.SetFile(f, 1, -1);
     int i;
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < PG_BBY_NUM_PENGUIN_BABY_ANIMATION_FILES; i++) {
         dExtFrameCtrl_c::LoadFile(*gPenguinBabyAnimationFiles[i]);
     }
     if (mShadowModel.InitCylinder() == 0) return 0;
@@ -105,7 +120,7 @@ s32 daPgBby_c::Behavior()
     } else {
         if (mMother == 0)
             mMother = FindWithActorID(ACTOR_PENGUIN_MOTHER, 0);
-        mRespawnTimer = 900;
+        mRespawnTimer = PG_BBY_BEHAVIOR_RESPAWN_TIMER_FRAMES;
         CallStateUpdate();
         UpdateModelAndShadow();
     }
@@ -136,7 +151,7 @@ s32 daPgBby_c::CleanupResources()
     do {
         gPenguinBabyAnimationFiles[i]->Release();
         i++;
-    } while (i < 5);
+    } while (i < PG_BBY_NUM_PENGUIN_BABY_ANIMATION_FILES);
 
     return 1;
 }
@@ -295,7 +310,7 @@ static inline int IsFlagSet(dActor_c *actor, u32 bit) {
 int daPgBby_c::StateHeldUpdate() {
     mAngle.y = mCarrier->mAngle.y;
     mPrevAngle.y = mAngle.y;
-    if (!IsFlagSet(this, 0x100) || IsFlagSet(this, 0x2000)) {
+    if (!IsFlagSet(this, ACTOR_FLAG_HELD) || IsFlagSet(this, ACTOR_FLAG_DROPPED)) {
         daPly_c *carrier = mCarrier;
         Vector3 from;
         int y = carrier->mPos.y;
@@ -389,7 +404,7 @@ int daPgBby_c::StateEatenUpdate()
     }
     case 1:
     {
-        if (mCarrier->ShowMessage(*this, 0xb2, 0, 0, 0)) {
+        if (mCarrier->ShowMessage(*this, PG_BBY_MSG_STATE_EATEN_UPDATE, 0, 0, 0)) {
             PlayBank3SoundAt(NCS_SE_SCT_SPN_VOICE, &mCamSpacePos);
             mSubState++;
         }
@@ -518,7 +533,7 @@ void daPgBby_c::UpdateModelAndShadow() {
     int shadowHeight;
     int shadowRadius;
 
-    if (mCarrier && IsFlagSet(this, 0x4000) && mCarrier->mCarryMatrix) {
+    if (mCarrier && IsFlagSet(this, ACTOR_FLAG_CARRIED) && mCarrier->mCarryMatrix) {
         idx = 0;
         if (mCarrier->IsFrontSliding() || mCarrier->LostGrabbedObject()) {
             idx = 1;
@@ -541,7 +556,7 @@ void daPgBby_c::UpdateModelAndShadow() {
 
     shadowHeight = FX32_CONST(180);
     shadowRadius = FX32_CONST(90);
-    if (mCarrier && IsFlagSet(this, 0x4000)) {
+    if (mCarrier && IsFlagSet(this, ACTOR_FLAG_CARRIED)) {
         v.x = mPos.x;
         v.y = mPos.y;
         v.z = mPos.z;
@@ -551,21 +566,21 @@ void daPgBby_c::UpdateModelAndShadow() {
         if (ground.DetectClsn()) {
             shadowHeight = mPos.y - ground.clsnY;
             if (shadowHeight < FX32_CONST(1.0)) shadowHeight = FX32_CONST(1.0);
-            shadowRadius = shadowRadius - FX_MUL(shadowHeight, 0x180);
+            shadowRadius = shadowRadius - FX_MUL(shadowHeight, FX32_CONST(0.09375));
             if (shadowRadius < FX32_CONST(1.0)) shadowRadius = FX32_CONST(1.0);
             if (shadowRadius > FX32_CONST(90)) shadowRadius = FX32_CONST(90);
             shadowHeight = shadowHeight + FX32_CONST(40);
         }
     }
 
-    DropShadowRadHeight(mShadowModel, mAnmModel.mat4x3, shadowRadius, shadowHeight, 0xf);
+    DropShadowRadHeight(mShadowModel, mAnmModel.mat4x3, shadowRadius, shadowHeight, PG_BBY_SHADOW_ALPHA);
 }
 
 /* Wall/floor pass: on a slope, turn horizontal motion into vertical speed. */
 void daPgBby_c::UpdateFloorAndWalls(dBgCh_Actr *clsn) {
     Vector3 floorNormal;
     Vector3 wallNormal;
-    if (IsFlagSet(this, 0x4000))
+    if (IsFlagSet(this, ACTOR_FLAG_CARRIED))
         return;
     dBgCh_Actr_UpdateContinuous_Veneer(clsn);
     if (clsn->IsOnGround()) {
@@ -655,13 +670,13 @@ void daPgBby_c::CheckRespawn() {
     Vector3 out;
     Vector3 scaledPos;
     if (mStateId == STATE_WALK_TO_MOTHER) return;
-    if ((unsigned)mPos.y > (unsigned)(-0x1800000)) {
+    if ((unsigned)mPos.y > (unsigned)(-FX32_CONST(6144))) {
         if (Vec3_Dist(&mSpawnPos, &mPos) < FX32_CONST(400))
             return;
         if (DecIfAbove0_Short(&mRespawnTimer) != 0) return;
     }
-    Vec3_Asr(&scaledPos, &mSpawnPos, 3);
-    if (gClipper.TransformAndClip(gViewMtx, scaledPos, FX32_CONST(31.25), out) <= 0xc350000)
+    Vec3_Asr(&scaledPos, &mSpawnPos, PG_BBY_POS_SHIFT);
+    if (gClipper.TransformAndClip(gViewMtx, scaledPos, FX32_CONST(31.25), out) <= FX32_CONST(50000))
         return;
     mPos.x = mSpawnPos.x;
     mPos.y = mSpawnPos.y;

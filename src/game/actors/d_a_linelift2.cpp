@@ -43,6 +43,9 @@ enum d_a_linelift2_AssetId {
 #include "cstd.h"
 #include "nitro/fx/fx_trig.h"
 
+/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
+#define LINELIFT2_CLSN_SCALE 0x199
+
 /* daLinelift2_c::mState, the index into gLinelift2StateFuncs. */
 #define STATE_WAIT 0
 #define STATE_FORWARD 1
@@ -110,7 +113,7 @@ int daLinelift2_c::InitResources() {
     mVariant = param1 >> 8;
     mModel.SetFile(dExtSimpleModel_c::LoadFile(*gLinelift2ModelFiles[mVariant]), 1, -1);
 
-    mMeshCollider.SetFile(dBgW_Kc::LoadFile(*gLinelift2CollisionFiles[mVariant]), mClsnMat, 0x199,
+    mMeshCollider.SetFile(dBgW_Kc::LoadFile(*gLinelift2CollisionFiles[mVariant]), mClsnMat, LINELIFT2_CLSN_SCALE,
                           mAngle.y, *gLinelift2ClpsBlocks[mVariant]);
 
     UpdateClsnPosAndRot();

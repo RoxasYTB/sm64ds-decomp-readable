@@ -29,6 +29,21 @@
 #include "Sublevel.h"
 #include "enemy_death_ids.h"
 
+#define MENBO_HURT_DAMAGE 2  /* second argument of daPly_c::Hurt for this actor's attacks */
+#define MENBO_EXTRA_COIN_COUNT 2  /* mExtraCoinCount: SpawnCoin drops this plus one coins */
+
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define MENBO_ST_PATROL_MAIN_TURN_TIMER_FRAMES 10
+#define MENBO_ST_PATROL_MAIN_SPEED_HOLD_TIMER_FRAMES 30
+#define MENBO_ST_PATROL_INIT_WANDER_TIMER_FRAMES 50
+#define MENBO_ST_WATER_CHASE_MAIN_TURN_TIMER_FRAMES 8
+
+/* Positions are shifted right by this to build a model or shadow matrix translation. */
+#define MENBO_POS_SHIFT 3
+
+/* Collider masks: hit flags this actor reacts to / tests for (see DCC_* in dCc_c.h). */
+#define MENBO_VULN_FLAGS (DCC_MEGA_CHARACTER | DCC_GROUND_POUND | DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_DIVE | DCC_EGG | DCC_EXPLOSION | DCC_YOSHI_TONGUE | DCC_FIRE | 0x30800)
+
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_OFF_SCREEN 0x8
 #define MFLAG_YOSHI_MOUTH_B 0x40000
@@ -194,7 +209,7 @@ void daMenbo_c::HandleContact() {
         return;
     }
     if (flags & DCC_MEGA_CHARACTER) {
-        hv.x = 0x1000;
+        hv.x = FX32_CONST(1);
         hv.y = 0;
         hv.z = 0;
         KillByInvincibleChar(hv, *(daPly_c *)p, 0);
@@ -221,7 +236,7 @@ void daMenbo_c::HandleContact() {
     hurt.x = mPos.x;
     hurt.y = mPos.y;
     hurt.z = mPos.z;
-    ((daPly_c *)p)->Hurt(hurt, 2, FX32_CONST(12), 1, 0, 1);
+    ((daPly_c *)p)->Hurt(hurt, MENBO_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
 }
 
 /* Ground probe. Mode 2 on course 0x12 skips it and only spawns ripples.
@@ -348,7 +363,7 @@ int daMenbo_c::St_Patrol_Main() {
     selfY = mPos.y;
     a.y = selfY;
     a.z = mPos.z;
-    a.y = selfY + 0x64000;
+    a.y = selfY + FX32_CONST(100);
     in.y = FX32_CONST(100);
     in.z = FX32_CONST(500);
 
@@ -420,9 +435,9 @@ int daMenbo_c::St_Patrol_Main() {
     }
 
     if (angleSet == 1) {
-        mTurnTimer = 10;
+        mTurnTimer = MENBO_ST_PATROL_MAIN_TURN_TIMER_FRAMES;
         mWanderTimer = 50;
-        mSpeedHoldTimer = 30;
+        mSpeedHoldTimer = MENBO_ST_PATROL_MAIN_SPEED_HOLD_TIMER_FRAMES;
         mHorzSpeed = FX32_CONST(9);
         mAnimSpeed = FX32_CONST(1.0);
     }
@@ -433,7 +448,7 @@ int daMenbo_c::St_Patrol_Main() {
         mAnimSpeed = FX32_CONST(1.0);
         mHorzSpeed = FX32_CONST(9);
         if (UpdateChaseTarget() == 1) {
-            mSpeedHoldTimer = 30;
+            mSpeedHoldTimer = MENBO_ST_PATROL_MAIN_SPEED_HOLD_TIMER_FRAMES;
             mWanderTimer = 30;
             mAnimSpeed = FX32_CONST(2);
             mHorzSpeed = FX32_CONST(14);
@@ -460,7 +475,7 @@ int daMenbo_c::St_Patrol_Main() {
 int daMenbo_c::St_Patrol_Init() {
     mAnimSpeed = FX32_CONST(1.0);
     mSpeedHoldTimer = 0;
-    mWanderTimer = 50;
+    mWanderTimer = MENBO_ST_PATROL_INIT_WANDER_TIMER_FRAMES;
     mAnimLoops = 0;
     mAnmModel.SetAnim((BCA_File *)gMenboMove2AnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     return 1;
@@ -517,7 +532,7 @@ int daMenbo_c::St_WaterChase_Main() {
     if (mTurnTimer == 0 && mWithMeshClsn.IsOnWall() &&
         AngleDiff(mPrevAngle.y, mTargetAngleY) < DEG(2.8125)) {
         mTargetAngleY += DEG(90);
-        mTurnTimer = 8;
+        mTurnTimer = MENBO_ST_WATER_CHASE_MAIN_TURN_TIMER_FRAMES;
     }
 
     if (mTurnTimer != 0) {
@@ -565,7 +580,7 @@ void daMenbo_c::UpdateModelMatrix() {
     src[0] = mPos.x;
     src[1] = mPos.y;
     src[2] = mPos.z;
-    Vec3_Asr(dst, src, 3);
+    Vec3_Asr(dst, src, MENBO_POS_SHIFT);
     Matrix4x3_FromTranslation(&gScratchMtx, dst[0], dst[1], dst[2]);
     Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);
     mAnmModel.mat4x3 = gScratchMtx;
@@ -626,7 +641,7 @@ int daMenbo_c::Behavior()
         if (mDeathTumble == 3) {
             ApproachLinear(mAngle.x, -32767, 0x500);
             if (AngleDiff(mAngle.x, -DEG(179.995)) < DEG(22.5)) {
-                mAngle.y += 0x1000;
+                mAngle.y += DEG(22.5);
             }
         }
         if (mDeathState != ENEMY_DEATH_STOMP && mPos.y <= mSurfaceY) {
@@ -722,7 +737,7 @@ int daMenbo_c::InitResources()
     v.x = sMenboCylinderOffset.x;
     v.y = sMenboCylinderOffset.y;
     v.z = sMenboCylinderOffset.z;
-    mdCcAcPos_c.Init(this, v, FX32_CONST(90), FX32_CONST(90), DCC_ENEMY, 0x7eff0);
+    mdCcAcPos_c.Init(this, v, FX32_CONST(90), FX32_CONST(90), DCC_ENEMY, MENBO_VULN_FLAGS);
 
     mAngle.y = mPrevAngle.y;
     mAnimSpeed = FX32_CONST(1.0);
@@ -733,7 +748,7 @@ int daMenbo_c::InitResources()
     mWithMeshClsn.SetNoUpdatePosYFlag();
 
     mCoinType = ENEMY_COIN_PLAIN;
-    mExtraCoinCount = 2;
+    mExtraCoinCount = MENBO_EXTRA_COIN_COUNT;
     mVertAccel = -FX32_CONST(3);
 
     if (IsGameMode(2) && gCurrentSublevel == SUBLEVEL_WATER_LAND) {
@@ -796,7 +811,7 @@ int daMenbo_c::InitResources()
 /* How far Yoshi's aim leads this target. */
 s32 daMenbo_c::OnAimedAtWithEgg()
 {
-    return 0x20000;
+    return FX32_CONST(32);
 }
 
 void daMenbo_c::OnTurnIntoEgg(daPly_c &player) {

@@ -43,6 +43,21 @@
 #include "sound_data.h"
 #include "Sublevel.h"
 
+#define TGZ_HURT_DAMAGE 2  /* second argument of daPly_c::Hurt for this actor's attacks */
+
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define TGZ_ST_KNOCKED_AWAY_INIT_ACTION_TIMER_FRAMES 45
+#define TGZ_INIT_RESOURCES_DESPAWN_TIMER_FRAMES 44
+
+/* Positions are shifted right by this to build a model or shadow matrix translation. */
+#define TGZ_POS_SHIFT 3
+
+/* Collider masks: hit flags this actor reacts to / tests for (see DCC_* in dCc_c.h). */
+#define TGZ_VULN_FLAGS (DCC_MEGA_CHARACTER | DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_EGG | DCC_YOSHI_TONGUE | DCC_FIRE)
+
+/* Opacity (0..31) of the drop shadow. */
+#define TGZ_SHADOW_ALPHA 15
+
 #pragma defer_codegen off
 
 /* gTgzStates indices: the state SetState installs. */
@@ -111,7 +126,7 @@ int daTgz_c::OnYoshiTryEat()
 /* Vtable slot 29: the height an egg aims at (30.0). */
 int daTgz_c::OnAimedAtWithEgg()
 {
-    return 122880;
+    return FX32_CONST(30);
 }
 
 /* Until one is found, probe for a water surface below the Spiny and cache
@@ -187,7 +202,7 @@ void daTgz_c::UpdateGroundCollision(dBgCh_Actr *clsn) {
                       FX32_CONST(8));
             }
             this->mAngle.x = this->GetPitchAlongHeading(&normal, this->mAngle.y);
-            this->mAngle.z = this->GetPitchAlongHeading(&normal, (this->mAngle.y - 0x4000));
+            this->mAngle.z = this->GetPitchAlongHeading(&normal, (this->mAngle.y - DEG(90)));
         }
     }
     if (clsn->IsOnWall()) {
@@ -257,7 +272,7 @@ void daTgz_c::HandlePlayerCollision() {
         v.x = this->mPos.x;
         v.y = this->mPos.y;
         v.z = this->mPos.z;
-        player->Hurt(v, 2, FX32_CONST(12), 1, 0, 1);
+        player->Hurt(v, TGZ_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
     }
 }
 
@@ -289,7 +304,7 @@ void daTgz_c::HandlePlayerCollisionSpinning() {
     int flags = this->mdCcAc_c.hitFlags;
     if ((flags & DCC_MEGA_CHARACTER) != 0) {
         this->mPrevAngle.y = Vec3_HorzAngle(&player->mPos, &this->mPos);
-        this->mAngle.y = this->mPrevAngle.y + 0x8000;
+        this->mAngle.y = this->mPrevAngle.y + DEG(180);
         player->IncMegaKillCount();
         this->SetState(STATE_KNOCKED_AWAY);
         return;
@@ -300,14 +315,14 @@ void daTgz_c::HandlePlayerCollisionSpinning() {
     v.x = this->mPos.x;
     v.y = this->mPos.y;
     v.z = this->mPos.z;
-    player->Hurt(v, 2, FX32_CONST(12), 1, 0, 1);
+    player->Hurt(v, TGZ_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
 }
 
 /* Tumble matrix: translate to pos>>3, up by the egg-aim height, rotate, then
  * back down by that height, and keep the result on the anim model's matrix. */
 void daTgz_c::UpdateTumbleMatrix() {
     int v[3];
-    Vec3_Asr(reinterpret_cast<Vector3 *>(v), &this->mPos, 3);
+    Vec3_Asr(reinterpret_cast<Vector3 *>(v), &this->mPos, TGZ_POS_SHIFT);
     Matrix4x3_FromTranslation(&gScratchMtx, v[0], v[1], v[2]);
     int aimHeight = this->OnAimedAtWithEgg();
     Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, 0, aimHeight >> 3, 0);
@@ -349,12 +364,12 @@ void daTgz_c::UpdateMatrixAndShadow() {
     this->mShadowMatrix.t.x = this->mPos.x >> 3;
     this->mShadowMatrix.t.y = this->mPos.y >> 3;
     this->mShadowMatrix.t.z = this->mPos.z >> 3;
-    this->DropShadowRadHeight(this->mShadowModel, this->mShadowMatrix, FX32_CONST(80), FX32_CONST(800), 0xf);
+    this->DropShadowRadHeight(this->mShadowModel, this->mShadowMatrix, FX32_CONST(80), FX32_CONST(800), TGZ_SHADOW_ALPHA);
 }
 
 /* State 5 update: tumble backward until the ground or the 45-frame timer. */
 int daTgz_c::St_KnockedAway_Main() {
-    mAngle.x = mAngle.x - 0x1000;
+    mAngle.x = mAngle.x - DEG(22.5);
     mAnmModel.dExtFrameCtrl_c::Advance();
     UpdatePos(&mdCcAc_c);
 
@@ -383,7 +398,7 @@ int daTgz_c::St_KnockedAway_Init() {
     mSpeed.y = FX32_CONST(40);
     mAngle.x = 0;
     mAngle.z = 0;
-    mActionTimer = 45;
+    mActionTimer = TGZ_ST_KNOCKED_AWAY_INIT_ACTION_TIMER_FRAMES;
     mAnmModel.SetAnim((BCA_File *)TGZ_BCA, ANIM_LOOP, FX32_ONE, 0);
     mAnmModel.speed = FX32_CONST(4);
     int aimHeight = OnAimedAtWithEgg();
@@ -427,7 +442,7 @@ int daTgz_c::St_Spit_Main() {
     }
 
     d = mWaterY ? mPos.y - mWaterY : 0;
-    if (d < -0xc8000) {
+    if (d < -FX32_CONST(200)) {
         PoofDust();
         PlayBank3SoundAtPosition(NCS_SE_SCT_DISAPPEAR, &mCamSpacePos);
         MarkForDestruction();
@@ -469,10 +484,10 @@ int daTgz_c::St_Spit_Init() {
     mPos.z = src[2];
 
     sinv = FX_SinIdx((u16)mAngle.y >> 4);
-    mPos.x = mPos.x + FX_MUL(sinv, 0x3c000);
+    mPos.x = mPos.x + FX_MUL(sinv, FX32_CONST(60));
     mPos.y = mPos.y + FX32_CONST(133);
     cosv = FX_CosIdx((u16)mAngle.y >> 4);
-    mPos.z = mPos.z + FX_MUL(cosv, 0x3c000);
+    mPos.z = mPos.z + FX_MUL(cosv, FX32_CONST(60));
 
     carrier = mEatingPlayer;
     {
@@ -509,7 +524,7 @@ int daTgz_c::St_YoshiMouth_Main() {
         mPos.y = src[1];
         mPos.z = src[2];
     }
-    if (IsFlagSet(this, 0x80000))
+    if (IsFlagSet(this, ACTOR_FLAG_SPAT_OUT))
         this->SetState(STATE_SPIT);
     else if (!IsBeingEaten(this) && !IsInYoshiMouth(this)) {
         mEatingPlayer = 0;
@@ -584,7 +599,7 @@ int daTgz_c::St_Walk_Main() {
         d = mPos.y - mWaterY;
     else
         d = 0;
-    if (d < -0xc8000) {
+    if (d < -FX32_CONST(200)) {
         PoofDust();
         PlayBank3SoundAtPosition(NCS_SE_SCT_DISAPPEAR, &mCamSpacePos);
         MarkForDestruction();
@@ -645,7 +660,7 @@ int daTgz_c::St_Spin_Main() {
     if (mWithMeshClsn.JustHitGround()) {
         mSpeed.y = (mSpeed.y * -0x3c) / 100;
         d = mWaterY ? mPos.y - mWaterY : 0;
-        if (d < -0xc8000) {
+        if (d < -FX32_CONST(200)) {
             PoofDust();
             PlayBank3SoundAtPosition(NCS_SE_SCT_DISAPPEAR, &mCamSpacePos);
             MarkForDestruction();
@@ -757,12 +772,12 @@ int daTgz_c::InitResources()
     mAnmModel.SetAnim((BCA_File *)TGZ_BCA, ANIM_LOOP, FX32_ONE, 0);
     if (!mShadowModel.InitCylinder())
         return 0;
-    mdCcAc_c.Init(this, FX32_CONST(45), FX32_CONST(60), DCC_ENEMY, 0x4a3d0);
+    mdCcAc_c.Init(this, FX32_CONST(45), FX32_CONST(60), DCC_ENEMY, TGZ_VULN_FLAGS);
     mWithMeshClsn.Init(this, FX32_CONST(45.0), 0, &mPrevAngle, &mAngle);
     mScale.x = FX32_ONE;
     mScale.y = FX32_ONE;
     mScale.z = FX32_ONE;
-    mDespawnTimer = 44;
+    mDespawnTimer = TGZ_INIT_RESOURCES_DESPAWN_TIMER_FRAMES;
     this->SetState(STATE_SPIN);
     mShadowMatrix = IDENTITY_MATRIX4X3;
     this->UpdateMatrixAndShadow();

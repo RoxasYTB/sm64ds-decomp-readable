@@ -37,6 +37,28 @@ enum d_a_jgm_AssetId {
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
+#define JGM_HURT_DAMAGE 2  /* second argument of daPly_c::Hurt for this actor's attacks */
+
+/* Loop bounds: the number of entries each loop walks, named after the array it indexes. */
+#define JGM_NUM_ANIM_FILES 2
+#define JGM_NUM_TEX_SEQ_FILES 2
+
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define JGM_ENTER_HOVER_STATE_TIMER_FRAMES 150
+#define JGM_UPDATE_HOVER_STATE_TIMER_FRAMES 150
+#define JGM_ENTER_SPIT_STATE_TIMER_FRAMES 30
+#define JGM_ENTER_FALL_STATE_TIMER_FRAMES 45
+
+/* Positions are shifted right by this to build a model or shadow matrix translation. */
+#define JGM_POS_SHIFT 3
+
+/* Collider masks: hit flags this actor reacts to / tests for (see DCC_* in dCc_c.h). */
+#define JGM_VULN_FLAGS (DCC_MEGA_CHARACTER | DCC_GROUND_POUND | DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_DIVE | DCC_EGG | DCC_EXPLOSION | DCC_YOSHI_TONGUE | DCC_FIRE | 0x20800)
+#define JGM_HIT_MASK (DCC_GROUND_POUND | DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_DIVE | DCC_EGG | DCC_EXPLOSION | DCC_FIRE | 0x20800)
+
+/* Opacity (0..31) of the drop shadow. */
+#define JGM_SHADOW_ALPHA 15
+
 /* sJgmStates indices: the state SetState installs. */
 #define STATE_HOVER 0
 #define STATE_THROW 1
@@ -96,16 +118,16 @@ s32 daJgm_c::InitResources()
     mAnmModel.SetFile(bodyFile, 1, 1);
     BMD_File *heldFile = dExtSimpleModel_c::LoadFile(gPaipoModelFile);
     mModel.SetFile(heldFile, 1, 1);
-    for (int i = 0; i < 2; i++)
+    for (int i = 0; i < JGM_NUM_ANIM_FILES; i++)
         dExtFrameCtrl_c::LoadFile(*sJgmAnimFiles[i]);
-    for (int i = 0; i < 2; i++) {
+    for (int i = 0; i < JGM_NUM_TEX_SEQ_FILES; i++) {
         TexSeqFile *t = sJgmTexSeqFiles[i];
         dExtAnmTexPat_c::LoadFile(*t);
         dExtAnmTexPat_c::Prepare(*(BMD_File *)gJugemModelFile.filePtr, *(BTP_File *)t->filePtr);
     }
     if (mShadowModel.InitCylinder() == 0)
         return 0;
-    mdCcAcPos_c.Init(this, sJgmCylinderOffset, FX32_CONST(65), FX32_CONST(120), DCC_CHAR_MOVEMENT | DCC_ENEMY, 0x6eff0);
+    mdCcAcPos_c.Init(this, sJgmCylinderOffset, FX32_CONST(65), FX32_CONST(120), DCC_CHAR_MOVEMENT | DCC_ENEMY, JGM_VULN_FLAGS);
     mWithMeshClsn.Init(this, FX32_CONST(45), FX32_CONST(45), 0, 0);
 
     mVertAccel = 0;
@@ -160,10 +182,10 @@ s32 daJgm_c::CleanupResources()
     gPaipoModelFile.Release();
     gTogezoModelFile.Release();
 
-    for (int i = 0; i < 2; i++)
+    for (int i = 0; i < JGM_NUM_ANIM_FILES; i++)
         sJgmAnimFiles[i]->Release();
 
-    for (int i = 0; i < 2; i++)
+    for (int i = 0; i < JGM_NUM_TEX_SEQ_FILES; i++)
         sJgmTexSeqFiles[i]->Release();
 
     return 1;
@@ -194,7 +216,7 @@ s32 daJgm_c::EnterHoverState()
     mAnmModel.speed = FX32_ONE;
     mTextureSequence.SetFile(*(BTP_File *)gJugemWaitTextureSequenceFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     mTextureSequence.speed = FX32_ONE;
-    mTimer = 150;
+    mTimer = JGM_ENTER_HOVER_STATE_TIMER_FRAMES;
     mState = STATE_HOVER;
     return 1;
 }
@@ -210,9 +232,9 @@ s32 daJgm_c::UpdateHoverState()
                 CountSpinies() < 4)
                 SetState(STATE_THROW);
             else
-                mTimer = 150;
+                mTimer = JGM_UPDATE_HOVER_STATE_TIMER_FRAMES;
         } else {
-            mTimer = 150;
+            mTimer = JGM_UPDATE_HOVER_STATE_TIMER_FRAMES;
         }
     }
     UpdateFlight();
@@ -301,7 +323,7 @@ s32 daJgm_c::UpdateYoshiMouthState()
         mPos.y = carrierPos[1];
         mPos.z = carrierPos[2];
     }
-    if (IsFlagSet(this, 0x80000))
+    if (IsFlagSet(this, ACTOR_FLAG_SPAT_OUT))
         SetState(STATE_SPIT);
     else if (!IsBeingEaten(this) && !IsInYoshiMouth(this))
         SetState(STATE_HOVER);
@@ -320,7 +342,7 @@ s32 daJgm_c::EnterSpitState()
     mPos.z += FX_MUL(FX_CosIdx((u16)mPrevAngle.y >> 4), 0x50000);
 
     mAngVelY = 0x7000;
-    mTimer = 30;
+    mTimer = JGM_ENTER_SPIT_STATE_TIMER_FRAMES;
     mEatingPlayer = 0;
     mState = STATE_SPIT;
     return 1;
@@ -329,7 +351,7 @@ s32 daJgm_c::EnterSpitState()
 s32 daJgm_c::UpdateSpitState()
 {
     mAngle.y = (short)(mAngle.y + mAngVelY);
-    ApproachLinear2(mAngVelY, 0, 0x300);
+    ApproachLinear2(mAngVelY, 0, DEG(4.21875));
     UpdatePos(&mdCcAcPos_c);
     UpdateWallAndWater(mWithMeshClsn);
     HandlePlayerCollision();
@@ -347,7 +369,7 @@ s32 daJgm_c::EnterFallState()
     mTerminalVelocity = -FX32_CONST(60);
     mHorzSpeed = FX32_CONST(10);
     mSpeed.y = FX32_CONST(40);
-    mTimer = 45;
+    mTimer = JGM_ENTER_FALL_STATE_TIMER_FRAMES;
     mAnmModel.SetAnim((BCA_File *)gJugemWaitAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     mAnmModel.speed = FX32_CONST(4);
     {
@@ -362,7 +384,7 @@ s32 daJgm_c::EnterFallState()
 
 s32 daJgm_c::UpdateFallState()
 {
-    mAngle.x = (short)(mAngle.x - 0x1000);
+    mAngle.x = (short)(mAngle.x - DEG(22.5));
     mAnmModel.Advance();
     UpdatePos(&mdCcAcPos_c);
     dBgCh_Actr_UpdateDiscreteNoLava_veneer(&mWithMeshClsn);
@@ -395,7 +417,7 @@ void daJgm_c::UpdateModels()
     mMatrix.t.y = mPos.y >> 3;
     mMatrix.t.z = mPos.z >> 3;
 
-    DropShadowRadHeight(mShadowModel, mMatrix, FX32_CONST(90), FX32_CONST(800), 0xf);
+    DropShadowRadHeight(mShadowModel, mMatrix, FX32_CONST(90), FX32_CONST(800), JGM_SHADOW_ALPHA);
 
     if (mState != STATE_THROW)
         return;
@@ -406,7 +428,7 @@ void daJgm_c::UpdateModels()
     if (t > 0x3a)
         return;
 
-    Vector3 offset(-0x2000, FX32_CONST(1.5), FX32_ONE);
+    Vector3 offset(-FX32_CONST(2), FX32_CONST(1.5), FX32_ONE);
     Vector3 pos;
 
     gScratchMtx = mAnmModel.mat4x3;
@@ -417,7 +439,7 @@ void daJgm_c::UpdateModels()
     mThrowPos.z = gScratchMtx.t.z;
 
     Vec3_LslInPlace(&mThrowPos, 3);
-    Vec3_Asr(&pos, &mThrowPos, 3);
+    Vec3_Asr(&pos, &mThrowPos, JGM_POS_SHIFT);
 
     Matrix4x3_FromTranslation(&gScratchMtx, pos.x, pos.y, pos.z);
     Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, mAngle.y);
@@ -482,7 +504,7 @@ void daJgm_c::HandlePlayerCollision()
     }
 
     daPly_c *player = (daPly_c *)other;
-    if ((mdCcAcPos_c.hitFlags & 0x66fe0)
+    if ((mdCcAcPos_c.hitFlags & JGM_HIT_MASK)
         || BumpedUnderneathByPlayer(*player) != 0
         || player->IsOnShell() != 0
         || player->mIsMetal != 0) {
@@ -493,7 +515,7 @@ void daJgm_c::HandlePlayerCollision()
 
     if (mdCcAcPos_c.hitFlags & DCC_MEGA_CHARACTER) {
         mPrevAngle.y = Vec3_HorzAngle(&player->mPos, &mPos);
-        mAngle.y = (short)(mPrevAngle.y + 0x8000);
+        mAngle.y = (short)(mPrevAngle.y + DEG(180));
         player->IncMegaKillCount();
         SetState(STATE_FALL);
         return;
@@ -510,7 +532,7 @@ void daJgm_c::HandlePlayerCollision()
 
     {
         Vector3 v = mPos;
-        player->Hurt(v, 2, FX32_CONST(12), 1, 0, 1);
+        player->Hurt(v, JGM_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
     }
 }
 
@@ -527,13 +549,13 @@ void daJgm_c::UpdateFlight() {
     const Vector3 *target;
     int chaseRange;
     if (p != 0) {
-        chaseRange = (param1 != 0) ? 0x1068000 : 0x7d0000;
+        chaseRange = (param1 != 0) ? FX32_CONST(4200) : FX32_CONST(2000);
         for (;;) {
             if (Vec3_HorzDist(&mSpawnPos, &p->mPos) < chaseRange) {
                 int d = mSpawnPos.y - p->mPos.y;
                 if (d < 0)
                     d = -d;
-                if (d < 0x5dc000) {
+                if (d < FX32_CONST(1500)) {
                     target = &p->mPos;
                     break;
                 }
@@ -591,7 +613,7 @@ void daJgm_c::UpdateHoverBob()
 
 int daJgm_c::OnAimedAtWithEgg()
 {
-    return 245760;
+    return FX32_CONST(60);
 }
 
 ModelFile gJugemModelFile(ASSET_JUGEM_BMD);

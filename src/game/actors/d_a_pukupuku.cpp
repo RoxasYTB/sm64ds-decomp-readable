@@ -34,6 +34,12 @@
 #include "math/MtxStack.h"
 #include "LevelRng.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define PUKUPUKU_STATE_SWIM_STATE_TIMER_FRAMES 50
+
+/* Positions are shifted right by this to build a model or shadow matrix translation. */
+#define PUKUPUKU_POS_SHIFT 3
+
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_YOSHI_MOUTH_B 0x40000
 
@@ -155,7 +161,7 @@ int daPukupuku_c::CleanupResources() {
  * scratch matrix and copied out. */
 void daPukupuku_c::UpdateModelMatrix() {
     Vector3 v;
-    Vec3_Asr(&v, &mPos, 3);
+    Vec3_Asr(&v, &mPos, PUKUPUKU_POS_SHIFT);
     Matrix4x3_FromTranslation(&gScratchMtx, v.x, v.y, v.z);
     Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);
     mAnmModel.mat4x3 = gScratchMtx;
@@ -185,7 +191,7 @@ int daPukupuku_c::InitStateSwim() {
  * mTargetAngleY; pause when the timer runs out. */
 int daPukupuku_c::StateSwim() {
     if (Vec3_Dist(&mPos, &mHomePos) > FX32_CONST(1000)) {
-        mStateTimer = 50;
+        mStateTimer = PUKUPUKU_STATE_SWIM_STATE_TIMER_FRAMES;
         mTargetAngleY = Vec3_HorzAngle(&mPos, &mHomePos);
     }
     ApproachAngle(&mPrevAngle.y, mTargetAngleY, 1, DEG(1.40625), DEG(2.8125));

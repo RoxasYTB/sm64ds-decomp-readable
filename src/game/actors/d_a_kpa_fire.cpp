@@ -52,6 +52,17 @@
 #include "math/CalcLib.h"
 #include "Sound.h"
 
+/* Values this file writes to the same member from several places, named after the member. */
+#define KPA_FIRE_SHADOW_RADIUS_MUL 0x10
+
+/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
+#define KPA_FIRE_VARIANT_PARAM_MASK 7
+#define KPA_FIRE_SUB_VARIANT_PARAM_SHIFT 4
+#define KPA_FIRE_SUB_VARIANT_PARAM_MASK 3
+
+/* Opacity (0..31) of the drop shadow. */
+#define KPA_FIRE_SHADOW_ALPHA 15
+
 /* The variant tables. Behavior calls sUpdateByVariant[mVariant].pmf and
  * InitResources calls sInitByVariant[mVariant]. Both hold
  * pointer-to-member on dActor_c, which is what the sinit records store. */
@@ -156,14 +167,14 @@ int daKpaFire_c::InitResources()
        units per frame. The variant's init (below) may overwrite both. */
     this->mVertAccel = -FX32_CONST(4);
     this->mTerminalVelocity = -FX32_CONST(30);
-    this->mVariant = this->param1 & 7;
+    this->mVariant = this->param1 & KPA_FIRE_VARIANT_PARAM_MASK;
     this->mFrameCount = 0;
     if (this->mVariant == VARIANT_MOUTH)
         this->mDropsShadow = 0;
     else
         this->mDropsShadow = 1;
     this->mLanded = 0;
-    this->mSubVariant = (this->param1 >> 4) & 3;
+    this->mSubVariant = (this->param1 >> KPA_FIRE_SUB_VARIANT_PARAM_SHIFT) & KPA_FIRE_SUB_VARIANT_PARAM_MASK;
     /* flags bit 0 set = this cylinder is disabled (dCc_c::flags). */
     if (this->mVariant == VARIANT_MOUTH)
         this->mdCcAc_c.flags |= DCC_DISABLED;
@@ -248,7 +259,7 @@ void daKpaFire_c::UpdateShadow() {
         return;
     Matrix4x3_FromTranslation(&gScratchMtx, mPos.x >> 3, mGroundY >> 3, mPos.z >> 3);
     mShadowMat = gScratchMtx;
-    DropShadowRadHeight(mShadowModel, mShadowMat, mShadowRadiusMul * mFireScale, FX32_CONST(30), 0xf);
+    DropShadowRadHeight(mShadowModel, mShadowMat, mShadowRadiusMul * mFireScale, FX32_CONST(30), KPA_FIRE_SHADOW_ALPHA);
 }
 
 /* Variant 0 Behavior: ride Bowser's mouth.
@@ -411,7 +422,7 @@ void daKpaFire_c::InitFall() {
     this->mVertAccel = -FX32_CONST(1.0);
     this->mFireScale =
         (int)(((unsigned int)RandomIntInternal(&gActorRng.value) >> 16) & 0xfff) + 0x1000;
-    this->mShadowRadiusMul = 0x10;
+    this->mShadowRadiusMul = KPA_FIRE_SHADOW_RADIUS_MUL;
 }
 
 /* Variant 7 init: random heading, vertical speed 10.0 units (0xa000), no
@@ -423,7 +434,7 @@ void daKpaFire_c::InitTossUp() {
     this->mSpeed.y = FX32_CONST(10);
     this->mHorzSpeed = 0;
     this->mFireScale = FX32_CONST(6.0);
-    this->mShadowRadiusMul = 0x10;
+    this->mShadowRadiusMul = KPA_FIRE_SHADOW_RADIUS_MUL;
 }
 
 /* Sideways wobble, called by the variant 2 handler and the variant 6/7
@@ -482,7 +493,7 @@ void daKpaFire_c::UpdateFallAndBurn() {
     } else {
         KeepParticlePair(kPtclFlame, 1, this->mFireScale * 0xc);
         this->mdCcAc_c.flags &= ~DCC_DISABLED;
-        if (this->mFrameCount > this->mFireScale * 0xa / 0x1000 + 5) {
+        if (this->mFrameCount > this->mFireScale * 0xa / FX32_CONST(1) + 5) {
             this->mFireScale -= 0x266;
             if (this->mFireScale <= 0)
                 EndBurnOut();
@@ -498,7 +509,7 @@ void daKpaFire_c::UpdateFallAndBurn() {
 void daKpaFire_c::InitSpray() {
     this->mHorzSpeed = 30;
     this->mFireScale = FX32_CONST(2.0);
-    this->mShadowRadiusMul = 16;
+    this->mShadowRadiusMul = KPA_FIRE_SHADOW_RADIUS_MUL;
 }
 
 /* Variant 5 Behavior: a spray flame that is thrown along a pitch and heading
@@ -519,8 +530,8 @@ void daKpaFire_c::InitSpray() {
 void daKpaFire_c::UpdateSpray() {
     if (mFireScale < FX32_CONST(5.0))
         mFireScale += 0x255;
-    if (mPrevAngle.x > 0x800)
-        mPrevAngle.x -= 0x200;
+    if (mPrevAngle.x > DEG(11.25))
+        mPrevAngle.x -= DEG(2.8125);
 
     mSpeed.x =
         FX_CosIdx((u16)mPrevAngle.y >> 4) * (mHorzSpeed * FX_SinIdx((u16)mPrevAngle.x >> 4)) / 896;
@@ -568,7 +579,7 @@ void daKpaFire_c::InitFlight() {
     this->mPhaseOffset = (short)(((unsigned int)RandomIntInternal(&gActorRng.value)) >> 0x10);
     this->mTerminalVelocity = sTerminalVelocityBySubVariant[this->mSubVariant];
     this->mFireScale = FX32_CONST(2.0);
-    this->mShadowRadiusMul = 0x10;
+    this->mShadowRadiusMul = KPA_FIRE_SHADOW_RADIUS_MUL;
 }
 
 /* Variant 2 Behavior: a flame in flight. Shows the particle id that
@@ -606,7 +617,7 @@ void daKpaFire_c::InitGrow() {
     this->mFireScale = FX32_CONST(2.0);
     this->mVertAccel = FX32_CONST(1.0);
     this->mPhaseOffset = (unsigned int)RandomIntInternal(&gActorRng.value) >> 0x10;
-    this->mShadowRadiusMul = 0x10;
+    this->mShadowRadiusMul = KPA_FIRE_SHADOW_RADIUS_MUL;
 }
 
 /* Variant 1 Behavior: grows, then splits and vanishes. mFireScale grows by
@@ -652,7 +663,7 @@ void daKpaFire_c::InitBounce() {
     this->mHorzSpeed = FX32_CONST(15);
     this->mPhaseOffset = (unsigned int)RandomIntInternal(&gActorRng.value) >> 16;
     this->mWithMeshClsn.SetLimMovFlag();
-    this->mShadowRadiusMul = 0x10;
+    this->mShadowRadiusMul = KPA_FIRE_SHADOW_RADIUS_MUL;
 }
 
 /* Variant 4 Behavior: a bouncing flame that is called off near Bowser.
@@ -728,7 +739,7 @@ void daKpaFire_c::UpdateScatter() {
 void daKpaFire_c::InitNoCylinder() {
     this->mdCcAc_c.flags |= DCC_DISABLED;
     this->mFireScale = FX32_CONST(2.0);
-    this->mShadowRadiusMul = 0x10;
+    this->mShadowRadiusMul = KPA_FIRE_SHADOW_RADIUS_MUL;
 }
 
 static inline int IsPlayerActor(dActor_c *actor) {
@@ -787,7 +798,7 @@ void daKpaFire_c::KeepParticlePair(u32 kind, int resize, int yOffset) {
         }
 
         if (kind == PARTICLE_SCALED_9A) {
-            sys->emitRadius = FX_MUL((this->mFireScale), 0x2800);
+            sys->emitRadius = FX_MUL((this->mFireScale), FX32_CONST(2.5));
             sys->callbackVelocity = (short)FX_MUL((this->mFireScale), 0xa66);
         }
     }
@@ -809,7 +820,7 @@ void daKpaFire_c::KeepParticlePair(u32 kind, int resize, int yOffset) {
     if (kind != PARTICLE_SCALED_9A)
         return;
 
-    sys->emitRadius = FX_MUL((this->mFireScale), 0x2800);
+    sys->emitRadius = FX_MUL((this->mFireScale), FX32_CONST(2.5));
     sys->callbackVelocity = (short)FX_MUL((this->mFireScale), 0xa66);
 }
 

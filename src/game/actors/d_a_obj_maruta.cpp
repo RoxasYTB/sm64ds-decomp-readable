@@ -39,6 +39,11 @@
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_MARUTA_UPDATE_ROLLING_HIT_TIMER_FRAMES 10
+#define OBJ_MARUTA_UPDATE_ROLLING_SOUND_TIMER_FRAMES 14
+#define OBJ_MARUTA_HANDLE_PLAYER_CONTACT_HIT_TIMER_FRAMES 120
+
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_OFF_SCREEN 0x8
 
@@ -192,13 +197,13 @@ int daObjMaruta_c::UpdateRolling(const int *maxDist) {
         mPos.x = mPrevPos.x;
         mPos.y = mPrevPos.y;
         mPos.z = mPrevPos.z;
-        mHitTimer = 10;
+        mHitTimer = OBJ_MARUTA_UPDATE_ROLLING_HIT_TIMER_FRAMES;
     }
     mAngle.x += mRollAngVel;
     if ((mAngle.x & 0x1fff) < 0x210 && mRollAngVel != 0) {
         if (mSoundTimer == 0) {
             Sound::PlayBank3(NCS_SE_SCT_LOGROLL, mCamSpacePos);
-            mSoundTimer = 14;
+            mSoundTimer = OBJ_MARUTA_UPDATE_ROLLING_SOUND_TIMER_FRAMES;
         }
     } else {
         DecIfAbove0_Short(&mSoundTimer);
@@ -251,7 +256,7 @@ void daObjMaruta_c::HandlePlayerContact(dActor_c *other) {
         Vector3 *position = &other->mPos;
         mHitPos = *position;
         mHitByPlayer = 1;
-        mHitTimer = 120;
+        mHitTimer = OBJ_MARUTA_HANDLE_PLAYER_CONTACT_HIT_TIMER_FRAMES;
 
         half = mHorzSpeed >> 1;
         position->x += FX_MUL(half, FX_SinIdx((u16)mAngle.y >> 4));

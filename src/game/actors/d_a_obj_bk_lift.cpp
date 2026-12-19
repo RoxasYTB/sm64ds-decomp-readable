@@ -57,6 +57,18 @@ enum daObjBk_Lift_c_AssetId { ASSET_BK_LIFT01_BMD = 0x0599, ASSET_BK_LIFT01_KCL 
 #include "sound_data.h"
 #include "Sublevel.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_BK_LIFT_INIT_RESOURCES_MOVE_TIMER_FRAMES 135
+
+/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
+#define OBJ_BK_LIFT_KIND_PARAM_MASK 0xff
+
+/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
+#define OBJ_BK_LIFT_CLSN_SCALE 0x199
+
+/* Opacity (0..31) of the drop shadow. */
+#define OBJ_BK_LIFT_SHADOW_ALPHA 15
+
 extern ClsnFile gBkLift01CollisionFile;  /* collision KCL */
 extern ModelFile gBkLift01ModelFile; /* step BMD */
 extern struct CLPS_Block sObjBkLiftClps;
@@ -100,7 +112,7 @@ int daObjBk_Lift_c::InitResources() {
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
 
-    mMeshCollider.SetFile(dBgW_Kc::LoadFile(gBkLift01CollisionFile), mClsnMat, 0x199, mAngle.y,
+    mMeshCollider.SetFile(dBgW_Kc::LoadFile(gBkLift01CollisionFile), mClsnMat, OBJ_BK_LIFT_CLSN_SCALE, mAngle.y,
                           sObjBkLiftClps);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithVelocity);
     mMeshCollider.SetStoodOnCallback(&StoodOnCallback);
@@ -119,17 +131,17 @@ int daObjBk_Lift_c::InitResources() {
 
     u16 angle = mAngle.y;
     int sine = FX_SinIdx(angle >> 4);
-    mShadowOffsetX = FX_MUL(sine, 0xc8000);
+    mShadowOffsetX = FX_MUL(sine, FX32_CONST(200));
     angle = mAngle.y;
     int cosine = FX_CosIdx(angle >> 4);
-    mShadowOffsetY = FX_MUL(cosine, 0xc8000);
+    mShadowOffsetY = FX_MUL(cosine, FX32_CONST(200));
 
     UpdateShadow();
 
-    mPrevAngle.y = mAngle.y + 0x8000;
-    mMoveTimer = 135;
+    mPrevAngle.y = mAngle.y + DEG(180);
+    mMoveTimer = OBJ_BK_LIFT_INIT_RESOURCES_MOVE_TIMER_FRAMES;
 
-    int kind = param1 & 0xff;
+    int kind = param1 & OBJ_BK_LIFT_KIND_PARAM_MASK;
     if (kind != 2) {
         mHorzSpeed = FX32_CONST(3);
     } else {
@@ -147,11 +159,11 @@ int daObjBk_Lift_c::InitResources() {
 }
 
 int daObjBk_Lift_c::Behavior() {
-    int kind = param1 & 0xff;
+    int kind = param1 & OBJ_BK_LIFT_KIND_PARAM_MASK;
 
     if (kind == 1) {
         if (DecIfAbove0_Byte(&mMoveTimer) == 0) {
-            mPrevAngle.y += 0x8000;
+            mPrevAngle.y += DEG(180);
             mMoveTimer = 135;
         }
         UpdatePos(0);
@@ -223,7 +235,7 @@ void daObjBk_Lift_c::UpdateShadow() {
     mShadowMat.t.x = (mPos.x - mShadowOffsetX) >> 3;
     mShadowMat.t.y = mFloorPosY >> 3;
     mShadowMat.t.z = (mPos.z - mShadowOffsetY) >> 3;
-    DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(400), FX32_CONST(40), FX32_CONST(600), 0xf);
+    DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(400), FX32_CONST(40), FX32_CONST(600), OBJ_BK_LIFT_SHADOW_ALPHA);
 }
 
 /* Slot 27. daPly_c::IncMegaKillCount is a real method, and the trailing

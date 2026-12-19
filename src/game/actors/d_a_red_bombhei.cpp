@@ -33,6 +33,20 @@
 #include "Sublevel.h"
 #include "player_talk_ids.h"
 
+/* Message ids, named after the function that shows each; a _BASE id is added to the player's param1. */
+#define RED_BOMBHEI_MSG_UPDATE_TALK 0x15b
+#define RED_BOMBHEI_MSG_UPDATE_TALK_2 0x15c
+#define RED_BOMBHEI_MSG_UPDATE_TALK_3 0x15d
+#define RED_BOMBHEI_MSG_UPDATE_TALK_4 0x15e
+#define RED_BOMBHEI_MSG_UPDATE_TALK_5 0x15f
+#define RED_BOMBHEI_MSG_UPDATE_TALK_6 0x8f
+#define RED_BOMBHEI_MSG_UPDATE_TALK_7 0x14a
+#define RED_BOMBHEI_MSG_UPDATE_TALK_8 0x90
+#define RED_BOMBHEI_MSG_UPDATE_TALK_9 0x14b
+
+/* Opacity (0..31) of the drop shadow. */
+#define RED_BOMBHEI_SHADOW_ALPHA 15
+
 /* sRedBombheiStates indices: the state ChangeState installs. */
 #define STATE_IDLE 0
 
@@ -196,7 +210,7 @@ s32 daRedBombhei_c::Behavior()
         playerPos = *src;
         if (Vec3_HorzDist(&mPos, &playerPos) < FX32_CONST(300)) {
             short angle = Vec3_HorzAngle(&mPos, &playerPos);
-            ApproachLinear(mAngle.y, angle, 0x100);
+            ApproachLinear(mAngle.y, angle, DEG(1.40625));
         }
     }
     mAnmModel.Advance();
@@ -231,7 +245,7 @@ void daRedBombhei_c::UpdateModelTransform() {
     this->mShadowMat.t.x = this->mPos.x >> 3;
     this->mShadowMat.t.y = (this->mPos.y - FX32_CONST(8)) >> 3;
     this->mShadowMat.t.z = this->mPos.z >> 3;
-    DropShadowRadHeight(this->mShadowModel, this->mShadowMat, FX32_CONST(100), FX32_CONST(50), 15);
+    DropShadowRadHeight(this->mShadowModel, this->mShadowMat, FX32_CONST(100), FX32_CONST(50), RED_BOMBHEI_SHADOW_ALPHA);
 }
 
 /* Moves the camera point *cur one step toward target, easing the distance
@@ -245,7 +259,7 @@ int daRedBombhei_c::StepCameraPoint(Vector3 *cur, Vector3 *target) {
     len = VEC_Mag(&delta);
     if (len == 0) return 1;
     newLen = len;
-    remaining = ApproachAsymptoticMinStep(&newLen, 0, 0x400, 0x100000, 0x1000);
+    remaining = ApproachAsymptoticMinStep(&newLen, 0, FX32_CONST(0.25), FX32_CONST(256), FX32_CONST(1));
     Vec3_MulScalarInPlace(&delta, FX_Div(newLen, len));
     {
         Vector3 next;
@@ -458,33 +472,33 @@ void daRedBombhei_c::UpdateTalk() {
 
     switch (player->GetTalkState()) {
     case PLAYER_TALK_STARTING:
-        if (ApproachLinear(this->mAngle.y, angle, 0x800) != 0) {
+        if (ApproachLinear(this->mAngle.y, angle, DEG(11.25)) != 0) {
             if (IsRedCoinRole() != 0) {
                 if ((gSaveBlock.file.flags2 & FILE_FLAGS2_RED_COIN_BOMB_TALK_DONE) == 0) {
                     gSaveBlock.file.flags2 |= FILE_FLAGS2_RED_COIN_BOMB_TALK_DONE;
-                    msg = 0x15b;
+                    msg = RED_BOMBHEI_MSG_UPDATE_TALK;
                 } else if (NumRedCoins() <= 3) {
-                    msg = 0x15c;
+                    msg = RED_BOMBHEI_MSG_UPDATE_TALK_2;
                 } else if (NumRedCoins() <= 6) {
-                    msg = 0x15d;
+                    msg = RED_BOMBHEI_MSG_UPDATE_TALK_3;
                 } else if (NumRedCoins() == 7) {
-                    msg = 0x15e;
+                    msg = RED_BOMBHEI_MSG_UPDATE_TALK_4;
                 } else {
-                    msg = 0x15f;
+                    msg = RED_BOMBHEI_MSG_UPDATE_TALK_5;
                 }
                 ShowTalkMessage(msg, 0);
                 gShowRedCoinMarkers = 1;
             } else if (IsCannonRole() != 0 && IsCannonOpenInCurLevel() != 0) {
                 if (this->mCannonOpened == 0) {
                     if (gCurrentSublevel == SUBLEVEL_BOMBHEI_MAP)
-                        msg = 0x8f;
+                        msg = RED_BOMBHEI_MSG_UPDATE_TALK_6;
                     else
-                        msg = 0x14a;
+                        msg = RED_BOMBHEI_MSG_UPDATE_TALK_7;
                 } else {
                     if (gCurrentSublevel == SUBLEVEL_BOMBHEI_MAP)
-                        msg = 0x90;
+                        msg = RED_BOMBHEI_MSG_UPDATE_TALK_8;
                     else
-                        msg = 0x14b;
+                        msg = RED_BOMBHEI_MSG_UPDATE_TALK_9;
                 }
                 this->mCannonOpened = 1;
                 ShowTalkMessage(msg, 0);
@@ -582,7 +596,7 @@ void daRedBombhei_c::UpdateCannonOpening() {
         switch (player->GetTalkState()) {
         case PLAYER_TALK_STARTING: {
             int msg;
-            if (ApproachLinear(this->mAngle.y, angle, 0x800) == 0)
+            if (ApproachLinear(this->mAngle.y, angle, DEG(11.25)) == 0)
                 return;
             msg = gCurrentSublevel == SUBLEVEL_BOMBHEI_MAP ? 0x8f : 0x14a;
             if (this->mShutterID != 0)

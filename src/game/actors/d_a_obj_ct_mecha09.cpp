@@ -36,6 +36,12 @@ enum daObjCtMecha09_c_AssetId {
 #include "LevelRng.h"
 #include "math/CalcLib.h"
 
+/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
+#define OBJ_CT_MECHA09_DISTANCE_PARAM_MASK 0xff
+
+/* Opacity (0..31) of the drop shadow. */
+#define OBJ_CT_MECHA09_SHADOW_ALPHA 15
+
 /* Resource handles constructed by this TU's static initializer. */
 extern ClsnFile gCtMechaObj09CollisionFile;
 extern ModelFile gCtMechaObj09ModelFile;
@@ -58,13 +64,13 @@ void daObjCtMecha09_c::UpdateShadow() {
     int d = mPos.y - mGroundY;
     if (d < 0)
         d = -d;
-    if (d > 0x7d0000)
+    if (d > FX32_CONST(2000))
         return;
     Matrix4x3_FromRotationY(&mShadowMat, mAngle.y);
     mShadowMat.t.x = mPos.x >> 3;
     mShadowMat.t.y = (mGroundY + 0x1000) >> 3;
     mShadowMat.t.z = mPos.z >> 3;
-    DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(480), FX32_CONST(50), FX32_CONST(250), 15);
+    DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(480), FX32_CONST(50), FX32_CONST(250), OBJ_CT_MECHA09_SHADOW_ALPHA);
 }
 
 int daObjCtMecha09_c::CleanupResources() {
@@ -142,9 +148,9 @@ int daObjCtMecha09_c::InitResources() {
 
     mStartPosY = mPos.y;
     {
-        int distance = param1 & 0xff;
+        int distance = param1 & OBJ_CT_MECHA09_DISTANCE_PARAM_MASK;
         if (distance != 0xff && distance != 0)
-            mEndPosY = distance * 0xa000 + mStartPosY;
+            mEndPosY = distance * FX32_CONST(10) + mStartPosY;
         else
             mEndPosY = mStartPosY + FX32_CONST(500);
     }

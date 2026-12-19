@@ -32,6 +32,14 @@
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define S_COIN_COLLECT_DEATH_TIMER_FRAMES 30
+
+/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
+#define S_COIN_STAR_ID_PARAM_MASK 0xf
+#define S_COIN_GROUP_ID_PARAM_SHIFT 8
+#define S_COIN_GROUP_ID_PARAM_MASK 0xf
+
 /* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_HATENA_BLOCK 20
 #define ACTOR_ITEM_BLOCK 21
@@ -59,8 +67,8 @@ extern "C" SpawnInfo<daSCoin_c> g_profile_SECRET_COIN = {
 s32 daSCoin_c::InitResources()
 {
     mdCcAc_c.Init(this, FX32_CONST(100), FX32_CONST(64), DCC_CHAR_MOVEMENT | DCC_PLAYER_INTERACT, 0);
-    mStarID = param1 & 0xf;
-    mGroupId = (param1 >> 8) & 0xf;
+    mStarID = param1 & S_COIN_STAR_ID_PARAM_MASK;
+    mGroupId = (param1 >> S_COIN_GROUP_ID_PARAM_SHIFT) & S_COIN_GROUP_ID_PARAM_MASK;
     mGroupRole = 0;
     mLeaderUniqueID = 0;
     mCollectedCount = 0;
@@ -186,7 +194,7 @@ void daSCoin_c::Collect()
     }
     mdCcAc_c.flags |= DCC_DISABLED;
     if (leader->mCollectedCount == 5) {
-        mDeathTimer = 30;
+        mDeathTimer = S_COIN_COLLECT_DEATH_TIMER_FRAMES;
         return;
     }
     if (mGroupRole != 2) return;

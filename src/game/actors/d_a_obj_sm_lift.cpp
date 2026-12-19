@@ -38,6 +38,16 @@ enum daObjSm_Lift_c_AssetId { ASSET_SM_LIFT_BMD = 0x06b3, ASSET_SM_LIFT_KCL = 0x
 #include "nitro/fx/fx_trig.h"
 #include "sound_data.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_SM_LIFT_BEHAVIOR_PAUSE_TIMER_FRAMES 60
+#define OBJ_SM_LIFT_INIT_RESOURCES_PAUSE_TIMER_FRAMES 60
+
+/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
+#define OBJ_SM_LIFT_PATH_ID_PARAM_MASK 0xff
+
+/* Positions are shifted right by this to build a model or shadow matrix translation. */
+#define OBJ_SM_LIFT_POS_SHIFT 3
+
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjSm_Lift_c_ActorId {
     ACTOR_PLAYER = 191,
@@ -62,12 +72,12 @@ daObjSm_Lift_c::~daObjSm_Lift_c() {}
 void daObjSm_Lift_c::OnHitByMegaChar(daPly_c &player) {
     player.IncMegaKillCount();
     KillByMegaChar(player);
-    mAngle.y = mPrevAngle.y + 0x4000;
+    mAngle.y = mPrevAngle.y + DEG(90);
 }
 
 void daObjSm_Lift_c::UpdateModelTransform() {
     Vector3 t;
-    Vec3_Asr(&t, &mPos, 3);
+    Vec3_Asr(&t, &mPos, OBJ_SM_LIFT_POS_SHIFT);
     Matrix4x3_FromTranslation(&gScratchMtx, t.x, t.y, t.z);
     Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, mAngle.y);
     Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, mAngle.x);
@@ -113,7 +123,7 @@ int daObjSm_Lift_c::Behavior() {
         if (mNodeStep > 0 && mNodeIndex == 1) {
             if (Vec3_HorzDist(&mPos, &mBasePos) < FX32_CONST(16)) {
                 mMoving = 0;
-                mPauseTimer = 60;
+                mPauseTimer = OBJ_SM_LIFT_BEHAVIOR_PAUSE_TIMER_FRAMES;
             }
         }
         target = 0;
@@ -145,7 +155,7 @@ int daObjSm_Lift_c::Behavior() {
         }
         path.GetNode(nodeB, idx2);
 
-        ApproachAsymptoticMinStep(&mHorzSpeed, 0xa000, 0x200, 0x2000, 0x200);
+        ApproachAsymptoticMinStep(&mHorzSpeed, FX32_CONST(10), FX32_CONST(0.125), FX32_CONST(2), FX32_CONST(0.125));
 
         Vec3_Sub(&diff, &mPos, &nodeA);
         {
@@ -168,7 +178,7 @@ int daObjSm_Lift_c::Behavior() {
                 if (path.Loops() != 0) {
                     mNodeIndex = mNodeCount - 1;
                 } else {
-                    mPauseTimer = 60;
+                    mPauseTimer = OBJ_SM_LIFT_BEHAVIOR_PAUSE_TIMER_FRAMES;
                     mMoving = 0;
                     mNodeStep = 1;
                     mNodeIndex += mNodeStep * 2;
@@ -178,7 +188,7 @@ int daObjSm_Lift_c::Behavior() {
                 if (path.Loops() != 0) {
                     mNodeIndex = 0;
                 } else {
-                    mPauseTimer = 60;
+                    mPauseTimer = OBJ_SM_LIFT_BEHAVIOR_PAUSE_TIMER_FRAMES;
                     mMoving = 0;
                     mNodeStep = -1;
                     mNodeIndex += mNodeStep * 2;
@@ -199,7 +209,7 @@ int daObjSm_Lift_c::Behavior() {
 }
 
 s32 daObjSm_Lift_c::InitResources() {
-    mPathId = param1 & 0xff;
+    mPathId = param1 & OBJ_SM_LIFT_PATH_ID_PARAM_MASK;
     if (mPathId == 0xff)
         return 0;
     BMD_File *f = dExtSimpleModel_c::LoadFile(gSmLiftModelFile);
@@ -210,11 +220,11 @@ s32 daObjSm_Lift_c::InitResources() {
     mMeshCollider.SetFile(kf, mClsnMat, FX32_CONST(1.0), mAngle.y, *(CLPS_Block *)&sObjSmLiftClps);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
     mMeshCollider.SetStoodOnCallback(&StoodOnCallback);
-    mPauseTimer = 60;
+    mPauseTimer = OBJ_SM_LIFT_INIT_RESOURCES_PAUSE_TIMER_FRAMES;
     mBasePos.x = mPos.x;
     mBasePos.y = mPos.y;
     mBasePos.z = mPos.z;
-    mAngle.y -= 0x4000;
+    mAngle.y -= DEG(90);
     PathPtr p;
     p.FromID(mPathId);
     mNodeCount = p.NumNodes();

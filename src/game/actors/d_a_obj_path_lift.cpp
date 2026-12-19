@@ -36,6 +36,12 @@
 #include "nitro/fx/fx_trig.h"
 #include "sound_data.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_PATH_LIFT_INIT_RESOURCES_TIMER_FRAMES 180
+
+/* Opacity (0..31) of the drop shadow. */
+#define OBJ_PATH_LIFT_SHADOW_ALPHA 15
+
 extern CLPS_Block gPathLiftClps;
 extern signed char gCurrentSublevel;
 extern unsigned char gGameMode;
@@ -88,7 +94,7 @@ int daObjPathLift_c::InitResources() {
         mRespawnAfterFall = 1;
         b = (gGameMode == GAME_MODE_VS);
         if (b)
-            mTimer = 180;
+            mTimer = OBJ_PATH_LIFT_INIT_RESOURCES_TIMER_FRAMES;
     }
     return 1;
 }
@@ -163,14 +169,14 @@ void daObjPathLift_c::UpdateShadow() {
     if (mGroundY > mPos.y)
         return;
 
-    groundDepth = (mPos.y - mGroundY) + 0x64000;
+    groundDepth = (mPos.y - mGroundY) + FX32_CONST(100);
 
     sinVal = FX_SinIdx((u16)mAngle.x >> 4);
-    yOff = FX_MUL(sinVal, 0x17c000);
+    yOff = FX_MUL(sinVal, FX32_CONST(380));
     if (yOff < 0)
         yOff = -yOff;
     cosVal = FX_CosIdx((u16)mAngle.x >> 4);
-    scaleZ = FX_MUL(cosVal, 0x17c000);
+    scaleZ = FX_MUL(cosVal, FX32_CONST(380));
     if (scaleZ < 0)
         scaleZ = -scaleZ;
 
@@ -181,9 +187,9 @@ void daObjPathLift_c::UpdateShadow() {
 
     t = gGameMode == GAME_MODE_VS;
     if (t != false) {
-        DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(280), FX32_CONST(2000), scaleZ, 0xf);
+        DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(280), FX32_CONST(2000), scaleZ, OBJ_PATH_LIFT_SHADOW_ALPHA);
     } else {
-        DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(280), groundDepth, scaleZ, 0xf);
+        DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(280), groundDepth, scaleZ, OBJ_PATH_LIFT_SHADOW_ALPHA);
     }
 }
 /* -------------------------------------------------------------------------- */

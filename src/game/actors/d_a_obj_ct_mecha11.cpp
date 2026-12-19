@@ -44,6 +44,9 @@ enum daObjCtMecha11_c_AssetId {
 #include "LevelRng.h"
 #include "nitro/fx/fx_trig.h"
 
+/* Opacity (0..31) of the drop shadow. */
+#define OBJ_CT_MECHA11_SHADOW_ALPHA 15
+
 /* Resource handles constructed by this TU's static initializer. */
 extern ClsnFile RotatingClockHand_ClsnFile;
 extern ModelFile RotatingClockHand_ModelFile;
@@ -76,8 +79,8 @@ void daObjCtMecha11_c::UpdateShadow() {
     mShadowMat.t.z = mPos.z >> 3;
     int s = FX_CosIdx((u16)mAngle.x >> 4);
     int sa = s < 0 ? -s : s;
-    int scaled = FX_MUL(sa, 0x26c000);
-    DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(300), FX32_CONST(50), scaled + FX32_CONST(80.0), 0xf);
+    int scaled = FX_MUL(sa, FX32_CONST(620));
+    DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(300), FX32_CONST(50), scaled + FX32_CONST(80.0), OBJ_CT_MECHA11_SHADOW_ALPHA);
 }
 
 void daObjCtMecha11_c::UpdateModel() {

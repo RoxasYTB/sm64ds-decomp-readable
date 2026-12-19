@@ -29,6 +29,17 @@
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 
+/* Loop bounds: the number of entries each loop walks, named after the array it indexes. */
+#define OBJ_DORIFU_NUM_PLANK_CLSN 5
+#define OBJ_DORIFU_NUM_PLANK_MODELS 5
+
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_DORIFU_BEHAVIOR_STEP_TIMER_FRAMES 2
+#define OBJ_DORIFU_INIT_RESOURCES_STEP_TIMER_FRAMES 2
+
+/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
+#define OBJ_DORIFU_EVENT_BIT_PARAM_MASK 15
+
 /* Behavior's mState values. What each does is read off the code: 0 and 2 wait
    on Event::GetBit(mEventBit) going set and clear, 1 and 3 step mActivePlank
    down to 0 and back up to 4, one plank each time mStepTimer runs out. */
@@ -110,7 +121,7 @@ s32 daObjDorifu_c::Behavior() {
     case STATE_STEP_DOWN:
         if (DecIfAbove0_Byte(&mStepTimer) == 0) {
             mActivePlank--;
-            mStepTimer = 2;
+            mStepTimer = OBJ_DORIFU_BEHAVIOR_STEP_TIMER_FRAMES;
         }
         if (mActivePlank == 0) {
             mActivePlank = 0;
@@ -124,7 +135,7 @@ s32 daObjDorifu_c::Behavior() {
     case STATE_STEP_UP:
         if (DecIfAbove0_Byte(&mStepTimer) == 0) {
             mActivePlank++;
-            mStepTimer = 2;
+            mStepTimer = OBJ_DORIFU_BEHAVIOR_STEP_TIMER_FRAMES;
         }
         if (mActivePlank >= 4) {
             mActivePlank = 4;
@@ -133,7 +144,7 @@ s32 daObjDorifu_c::Behavior() {
         break;
     }
 
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < OBJ_DORIFU_NUM_PLANK_CLSN; i++) {
         if (i == mActivePlank) {
             if (!mPlankClsn[i].IsEnabled())
                 mPlankClsn[i].Enable(this);
@@ -157,12 +168,12 @@ s32 daObjDorifu_c::InitResources(daObjDorifuResources *resources) {
     dBgW_KcMbg *clsn;
     daObjDorifuResources *clsnResource = resources;
 
-    for (i = 0; i < 5; ++i)
+    for (i = 0; i < OBJ_DORIFU_NUM_PLANK_MODELS; ++i)
         mPlankModels[i].SetFile(dExtSimpleModel_c::LoadFile(*resources[i].modelFile), 1, -1);
 
     mActivePlank = 4;
-    mStepTimer = 2;
-    mEventBit = param1 & 15;
+    mStepTimer = OBJ_DORIFU_INIT_RESOURCES_STEP_TIMER_FRAMES;
+    mEventBit = param1 & OBJ_DORIFU_EVENT_BIT_PARAM_MASK;
     Matrix4x3_FromRotationY(&mPlankModels[0].mat4x3, mAngle.y);
     mPlankModels[0].mat4x3.t.x = mPos.x >> 3;
     mPlankModels[0].mat4x3.t.y = mPos.y >> 3;

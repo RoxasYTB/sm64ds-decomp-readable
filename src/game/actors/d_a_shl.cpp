@@ -40,6 +40,16 @@
 #include "Sound.h"
 #include "math/MtxStack.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define SHL_INIT_RESOURCES_STATE_TIMER_FRAMES 20
+#define SHL_ST_RIDDEN_INIT_DESPAWN_TIMER_FRAMES 100
+
+/* Collider masks: hit flags this actor reacts to / tests for (see DCC_* in dCc_c.h). */
+#define SHL_VULN_FLAGS (DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_YOSHI_TONGUE | DCC_ENEMY | DCC_PLAYER_INTERACT)
+
+/* Opacity (0..31) of the drop shadow. */
+#define SHL_SHADOW_ALPHA 15
+
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_CLIP_BEHAVIOR 0x1
 #define MFLAG_CLIP_RENDER 0x2
@@ -103,13 +113,13 @@ s32 daShl_c::InitResources()
         return 0;
     if (mShadowModel.InitCylinder() == 0)
         return 0;
-    mdCc_c.Init(this, FX32_CONST(60), FX32_CONST(70), DCC_CHAR_PROJECTILE | DCC_COLLECTABLE, 0xa083c0);
+    mdCc_c.Init(this, FX32_CONST(60), FX32_CONST(70), DCC_CHAR_PROJECTILE | DCC_COLLECTABLE, SHL_VULN_FLAGS);
     mSpawnPos.x = mPos.x;
     mSpawnPos.y = mPos.y;
     mSpawnPos.z = mPos.z;
     mVertAccel = -FX32_CONST(2);          /* -2.0 */
     mTerminalVelocity = -FX32_CONST(50);  /* -50.0 */
-    mStateTimer = 20;
+    mStateTimer = SHL_INIT_RESOURCES_STATE_TIMER_FRAMES;
     mCarrier = 0;
     mMeshClsn.Init(this, FX32_CONST(40), FX32_CONST(40), 0, 0);
     mMeshClsn.StartDetectingWater();
@@ -133,7 +143,7 @@ s32 daShl_c::Behavior()
         if (mEatenByYoshi != 0) {
             mSpawnAngleY = mPrevAngle.y;
             SetState(&sShellSlidingState.rec);
-            mFlags &= ~0x80000u;
+            mFlags &= ~ACTOR_FLAG_SPAT_OUT;
             mEatenByYoshi = 0;
         }
         UpdateModelAndShadow();
@@ -273,7 +283,7 @@ int daShl_c::St_Sliding_Init() {
 
 /* Sliding: tick. Spin, and keep the second cylinder live. */
 int daShl_c::St_Sliding_Main() {
-    mAngle.y += 0x1000;
+    mAngle.y += DEG(22.5);
     mdCc_c2.Clear();
     mdCc_c2.Update();
     return 1;
@@ -283,7 +293,7 @@ int daShl_c::St_Sliding_Main() {
 int daShl_c::St_Ridden_Init() {
     mdCc_c.Init(this, 0, 0, DCC_CHAR_MOVEMENT | DCC_COLLECTABLE, 0);
     mFlags &= ~(MFLAG_CLIP_BEHAVIOR | MFLAG_CLIP_RENDER);
-    mDespawnTimer = 100;
+    mDespawnTimer = SHL_ST_RIDDEN_INIT_DESPAWN_TIMER_FRAMES;
     return 1;
 }
 
@@ -296,7 +306,7 @@ int daShl_c::St_Ridden_Main() {
         return 0;
     }
     mPos = mCarrier->mPos;
-    mAngle.y += 0x1000;
+    mAngle.y += DEG(22.5);
     return 1;
 }
 
@@ -356,7 +366,7 @@ void daShl_c::UpdateModelAndShadow() {
     int hidden = (mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
     if (hidden)
         return;
-    DropShadowRadHeight(mShadowModel, mModel.mat4x3, FX32_CONST(80), FX32_CONST(80), 15);
+    DropShadowRadHeight(mShadowModel, mModel.mat4x3, FX32_CONST(80), FX32_CONST(80), SHL_SHADOW_ALPHA);
 }
 
 static inline int IsPlayerActor(dActor_c *actor) {
@@ -392,7 +402,7 @@ void daShl_c::HandlePlayerTouch() {
     hit = mdCc_c.hitFlags;
     if (hit & DCC_MEGA_CHARACTER) {
         Vector3_16 dir;
-        dir.x = 0x2000;
+        dir.x = FX32_CONST(2);
         dir.y = 0;
         dir.z = 0;
         KillByInvincibleChar(dir, *player, mdCc_c.height >> 1);

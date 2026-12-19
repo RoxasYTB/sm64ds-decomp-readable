@@ -79,6 +79,24 @@ enum daObjTatefuda_c_AssetId {
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
+/* Values this file writes to the same member from several places, named after the member. */
+#define OBJ_TATEFUDA_POUNDS_LEFT 2
+
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_TATEFUDA_CHECK_GRAB_OR_BREAK_BREAK_TIMER_FRAMES 60
+#define OBJ_TATEFUDA_ON_GROUND_POUNDED_RESPAWN_DELAY_FRAMES 30
+#define OBJ_TATEFUDA_ON_GROUND_POUNDED_POUND_COOLDOWN_FRAMES 15
+#define OBJ_TATEFUDA_RESET_RESPAWN_DELAY_FRAMES 30
+
+/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
+#define OBJ_TATEFUDA_CLSN_SCALE 0x199
+
+/* Positions are shifted right by this to build a model or shadow matrix translation. */
+#define OBJ_TATEFUDA_POS_SHIFT 3
+
+/* Opacity (0..31) of the drop shadow. */
+#define OBJ_TATEFUDA_SHADOW_ALPHA 15
+
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_OFF_SCREEN 0x8
 
@@ -179,11 +197,11 @@ int daObjTatefuda_c::InitResources()
     UpdateShadowMatrix();
 
     KCL_File *kf = dBgW_Kc::LoadFile(SignPost_ClsnFile);
-    mMeshCollider.SetFile(kf, mClsnMat, 0x199, mAngle.y, gTatefudaClps);
+    mMeshCollider.SetFile(kf, mClsnMat, OBJ_TATEFUDA_CLSN_SCALE, mAngle.y, gTatefudaClps);
 
     mdCcAc_c.Init(this, FX32_CONST(100), FX32_CONST(100), DCC_TOUCH | DCC_PLAYER_INTERACT | DCC_CHAR_MOVEMENT, DCC_GRAB | DCC_FIRE);
 
-    mPoundsLeft = 2;
+    mPoundsLeft = OBJ_TATEFUDA_POUNDS_LEFT;
     mHomePos.x = mPos.x;
     mHomePos.y = mPos.y;
     mHomePos.z = mPos.z;
@@ -275,7 +293,7 @@ int daObjTatefuda_c::Behavior()
     if (mPoundsLeft == 0) {
         enum Bool b = (enum Bool)((mFlags & MFLAG_OFF_SCREEN) != 0);
         if (b != FALSE && DecIfAbove0_Byte(&mRespawnDelay) == 0 && DistToCPlayer() > FX32_CONST(2000)) {
-            mPoundsLeft = 2;
+            mPoundsLeft = OBJ_TATEFUDA_POUNDS_LEFT;
             mPos.y = mHomePos.y;
             UpdateModelPosAndRotY();
             UpdateClsnPosAndRot();
@@ -314,7 +332,7 @@ int daObjTatefuda_c::Behavior()
             Reset();
             return 1;
         }
-        DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(80), FX32_CONST(40), FX32_CONST(40), 0xf);
+        DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(80), FX32_CONST(40), FX32_CONST(40), OBJ_TATEFUDA_SHADOW_ALPHA);
         return 1;
     }
 
@@ -329,7 +347,7 @@ int daObjTatefuda_c::Behavior()
         if (s == STATE_THROWN) {
             RebuildModelMatrix();
         } else if (mPoundsLeft == 2 && (u32)s <= 1) {  /* STATE_IDLE or STATE_TALK */
-            DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(80), FX32_CONST(40), FX32_CONST(40), 0xf);
+            DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(80), FX32_CONST(40), FX32_CONST(40), OBJ_TATEFUDA_SHADOW_ALPHA);
         }
     }
     return 1;
@@ -449,7 +467,7 @@ void daObjTatefuda_c::Thrown()
     daPly_c *found;
     unsigned id;
 
-    mAngle.x += 0x2000;
+    mAngle.x += DEG(45);
     UpdatePos(0);
     dBgCh_Actr_UpdateContinuous_Veneer(&mWithMeshClsn);
 
@@ -519,7 +537,7 @@ void daObjTatefuda_c::InitDropped()
  * water. Otherwise rebuild the model matrix (RebuildModelMatrix) and keep the
  * mesh collider off. */
 void daObjTatefuda_c::Dropped(){
-    ApproachLinear(mAngle.x, 0x4000, 0x1000);
+    ApproachLinear(mAngle.x, DEG(90), DEG(22.5));
     UpdatePos(0);
     dBgCh_Actr_UpdateContinuous_Veneer(&mWithMeshClsn);
     if (mWithMeshClsn.IsOnGround() || mWithMeshClsn.IsOnWall() || mWithMeshClsn.TouchesWater()) {
@@ -660,20 +678,20 @@ void daObjTatefuda_c::Talk()
             if (Vec3_HorzDist(&plPos, &tgt) < FX32_CONST(50)) {
                 talkStep = &mTalkStep;
                 *talkStep = (*talkStep + 1);
-            } else if (ApproachLinear(player->mAngle.y, Vec3_HorzAngle(&plPos, &tgt), 0x800) != 0) {
+            } else if (ApproachLinear(player->mAngle.y, Vec3_HorzAngle(&plPos, &tgt), DEG(11.25)) != 0) {
                 talkStep = &mTalkStep;
                 *talkStep = (*talkStep + 1);
                 player->SetSignAnim(SIGN_ANIM_WALK, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
             }
             break;
         case 1:
-            if (Vec3_ApproachHorz(&player->mPos, &tgt, 0xa000) != 0) {
+            if (Vec3_ApproachHorz(&player->mPos, &tgt, FX32_CONST(10)) != 0) {
                 talkStep = &mTalkStep;
                 *talkStep = (*talkStep + 1);
             }
             break;
         case 2:
-            if (ApproachLinear(player->mAngle.y, (mAngle.y + 0x8000), 0x800) != 0) {
+            if (ApproachLinear(player->mAngle.y, (mAngle.y + DEG(180)), DEG(11.25)) != 0) {
                 if (mPoundsLeft == 1) {
                     if ((player)->IsSignAnim(SIGN_ANIM_WALK) != 0 || (player)->IsSignAnim(SIGN_ANIM_WAIT) != 0) {
                         player->SetSignAnim(SIGN_ANIM_SQUAT_START, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
@@ -773,7 +791,7 @@ void daObjTatefuda_c::CheckGrabOrBreak() {
             return;
     }
     if ((mdCcAc_c.hitFlags & DCC_FIRE) != 0) {
-        mBreakTimer = 60;
+        mBreakTimer = OBJ_TATEFUDA_CHECK_GRAB_OR_BREAK_BREAK_TIMER_FRAMES;
         return;
     }
     {
@@ -877,14 +895,14 @@ void daObjTatefuda_c::OnGroundPounded(dActor_c &other)
         mPoundsLeft = 0;
         UpdateModelPosAndRotY();
         UpdateClsnPosAndRot();
-        mRespawnDelay = 30;
+        mRespawnDelay = OBJ_TATEFUDA_ON_GROUND_POUNDED_RESPAWN_DELAY_FRAMES;
     } else {
         mPos.y -= FX32_CONST(45);
         mPoundsLeft -= 1;
         UpdateModelPosAndRotY();
         UpdateClsnPosAndRot();
-        mPoundCooldown = 15;
-        mRespawnDelay = 30;
+        mPoundCooldown = OBJ_TATEFUDA_ON_GROUND_POUNDED_POUND_COOLDOWN_FRAMES;
+        mRespawnDelay = OBJ_TATEFUDA_ON_GROUND_POUNDED_RESPAWN_DELAY_FRAMES;
     }
 }
 
@@ -938,7 +956,7 @@ void daObjTatefuda_c::AttachToHolder() {
             r4 = 1;
     }
 
-    ApproachLinear(mAngle.x, sTatefudaHeldPoseAnglesX[r4], 0x1000);
+    ApproachLinear(mAngle.x, sTatefudaHeldPoseAnglesX[r4], DEG(22.5));
 
     v.x = 0;
     v.y = 0;
@@ -978,7 +996,7 @@ void daObjTatefuda_c::AttachToHolder() {
  * Called by DROPPED's update, and by Behavior while the state is THROWN. */
 void daObjTatefuda_c::RebuildModelMatrix() {
     struct Vector3 v;
-    Vec3_Asr(&v, &mPos, 3);
+    Vec3_Asr(&v, &mPos, OBJ_TATEFUDA_POS_SHIFT);
     Matrix4x3_FromTranslation(&gScratchMtx, v.x, v.y, v.z);
     Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, 0, FX32_CONST(8.75), 0);
     Matrix4x3_ApplyInPlaceToRotationZXYExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);
@@ -1008,7 +1026,7 @@ void daObjTatefuda_c::UpdateShadowMatrix()
 void daObjTatefuda_c::Reset()
 {
   mHidden = 1;
-  mRespawnDelay = 30;
+  mRespawnDelay = OBJ_TATEFUDA_RESET_RESPAWN_DELAY_FRAMES;
   mBreakTimer = 0;
   mParticleHandle1 = 0;
   mParticleHandle2 = 0;
@@ -1018,7 +1036,7 @@ void daObjTatefuda_c::Reset()
   mAngle.x = mHomeAngleX;
   mAngle.y = mHomeAngleY;
   mAngle.z = mHomeAngleZ;
-  mPoundsLeft = 2;
+  mPoundsLeft = OBJ_TATEFUDA_POUNDS_LEFT;
   UpdateModelPosAndRotY();
   UpdateClsnPosAndRot();
   UpdateShadowMatrix();

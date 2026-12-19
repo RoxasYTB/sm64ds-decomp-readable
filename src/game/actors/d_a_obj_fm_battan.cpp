@@ -45,6 +45,12 @@ enum d_a_obj_fm_battan_AssetId { ASSET_FM_BATTAN_BMD = 0x0616, ASSET_FM_BATTAN_K
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_FM_BATTAN_BEHAVIOR_STATE_TIMER_FRAMES_LIMIT 60
+
+/* Opacity (0..31) of the drop shadow. */
+#define OBJ_FM_BATTAN_SHADOW_ALPHA 15
+
 extern CLPS_Block sFmBattanClpsBlock;
 
 /* The retail static initializer constructs these two 8-byte resource handles
@@ -93,14 +99,14 @@ int daObjFm_Battan_c::Behavior() {
     case 1:
         mAngVelX -= 0x40;
         if (mAngVelX <= -FX32_CONST(1.0))
-            mAngVelX = -0x1000;
+            mAngVelX = -DEG(22.5);
         mAngle.x += mAngVelX;
-        if (mAngle.x <= -0x4000) {
+        if (mAngle.x <= -DEG(90)) {
             Vector3 offset;
             Vector3 pos;
             Vector3 dustPos;
 
-            mAngle.x = -0x4000;
+            mAngle.x = -DEG(90);
             mAngVelX = 0;
             mStateTimer = 0;
 
@@ -121,7 +127,7 @@ int daObjFm_Battan_c::Behavior() {
         break;
 
     case 2:
-        if (mStateTimer >= 60) {
+        if (mStateTimer >= OBJ_FM_BATTAN_BEHAVIOR_STATE_TIMER_FRAMES_LIMIT) {
             mAngVelX = 0x80;
             mState++;
             Sound::PlayBank3(NCS_SE_SCT_WALL_UP, mCamSpacePos);
@@ -141,7 +147,7 @@ int daObjFm_Battan_c::Behavior() {
         break;
 
     case 4:
-        if (mStateTimer >= 60)
+        if (mStateTimer >= OBJ_FM_BATTAN_BEHAVIOR_STATE_TIMER_FRAMES_LIMIT)
             mState = 0;
         else
             mStateTimer++;
@@ -176,11 +182,11 @@ void daObjFm_Battan_c::UpdateModelTransform() {
 void daObjFm_Battan_c::UpdateShadow() {
     int tableIndex = (u16)mAngle.x >> 4;
     int sinX = FX_SinIdx(tableIndex);
-    int depth = FX_MUL(sinX, 0x49c000);
+    int depth = FX_MUL(sinX, FX32_CONST(1180));
 
     Matrix4x3_FromRotationY(&mShadowMat, mAngle.y);
     mShadowMat.t.x = mPos.x >> 3;
     mShadowMat.t.y = mPos.y >> 3;
     mShadowMat.t.z = mPos.z >> 3;
-    DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(600), FX32_CONST(50), -depth, 0xf);
+    DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(600), FX32_CONST(50), -depth, OBJ_FM_BATTAN_SHADOW_ALPHA);
 }

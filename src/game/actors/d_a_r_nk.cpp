@@ -42,6 +42,19 @@ enum daRNk_c_AssetId {
 #include "sound_data.h"
 #include "player_talk_ids.h"
 
+#define R_NK_PARAM_PATH_ID_MASK 0xf /* param1 bits holding the path id */
+#define R_NK_STAR_MARKER_TYPE 2 /* TrackStar's marker type */
+
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define R_NK_STATE_SHOW_INIT_TEXT_STATE_TIMER_FRAMES 60
+#define R_NK_STATE_AFTER_RACE_STATE_TIMER_FRAMES 60
+
+/* Positions are shifted right by this to build a model or shadow matrix translation. */
+#define R_NK_POS_SHIFT 3
+
+/* Opacity (0..31) of the drop shadow. */
+#define R_NK_SHADOW_ALPHA 15
+
 /* daRNk_c::mStep in StateShowInitText. */
 #define INIT_TEXT_STEP_TURN 0
 #define INIT_TEXT_STEP_START_TALK 1
@@ -225,7 +238,7 @@ int daRNk_c::InitResources()
     mTerminalVelocity = -FX32_CONST(60);   /* 60 units a frame */
     /* Mesh collision: 120 units by 120 units. */
     mWithMeshClsn.Init(this, FX32_CONST(120), FX32_CONST(120), 0, 0);
-    mPathPtr.FromID(param1 & 0xf);
+    mPathPtr.FromID(param1 & R_NK_PARAM_PATH_ID_MASK);
     mNumPathPts = mPathPtr.NumNodes();
     mCurPathPt = 0;
     mPrevPathPt.x = mPos.x;
@@ -240,7 +253,7 @@ int daRNk_c::InitResources()
     if (mPathPtToJumpAt2 <= 1)
         mPathPtToJumpAt2 = 0xff;
     mStarID = mAngle.x & 0xf;
-    mTrackedStar = TrackStar(mStarID, 2);
+    mTrackedStar = TrackStar(mStarID, R_NK_STAR_MARKER_TYPE);
     mFlagID = 0;
     mPlayer = 0;
     mIsRacing = 0;
@@ -295,11 +308,11 @@ int daRNk_c::Render()
    and give DropShadowRadHeight a radius and height of 160 units. */
 void daRNk_c::UpdateModelAndShadow() {
     struct Vector3 v;
-    Vec3_Asr(&v, &this->mPos, 3);
+    Vec3_Asr(&v, &this->mPos, R_NK_POS_SHIFT);
     Matrix4x3_FromTranslation(&gScratchMtx, v.x, v.y, v.z);
     Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, this->mAngle.y);
     this->mAnmModel.mat4x3 = gScratchMtx;
-    DropShadowRadHeight(this->mShadowModel, this->mAnmModel.mat4x3, FX32_CONST(160), FX32_CONST(160), 0xf);
+    DropShadowRadHeight(this->mShadowModel, this->mAnmModel.mat4x3, FX32_CONST(160), FX32_CONST(160), R_NK_SHADOW_ALPHA);
 }
 
 /* STATE_WAIT_FOR_PLAYER. Count mStateTimer down first (a declined offer sets
@@ -419,7 +432,7 @@ void daRNk_c::StateShowInitText() {
             }
         } else {
             this->mState = daRNk_c::STATE_WAIT_FOR_PLAYER;
-            this->mStateTimer = 60;
+            this->mStateTimer = R_NK_STATE_SHOW_INIT_TEXT_STATE_TIMER_FRAMES;
             this->mPlayer->HasFinishedTalking();
             SET_ANIM(this, ANIM_IDLE, kAnimLoop);
         }
@@ -460,10 +473,10 @@ void daRNk_c::StateRace() {
             this->mStep++;
         return;
     case RACE_STEP_WAIT_TALK_END:
-        Sound::PlaySub(NCS_BGM_GOAL, 0x14, 0x7f, FX32_CONST(107), 0);
+        Sound::PlaySub(NCS_BGM_GOAL, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(107), 0);
         if (this->mPlayer->GetTalkState() != PLAYER_TALK_NONE)
             return;
-        Sound::PlaySub(NCS_BGM_GOAL, 0x7f, 0, FX32_CONST(127), 0);
+        Sound::PlaySub(NCS_BGM_GOAL, SOUND_VOLUME_MAX, 0, FX32_CONST(127), 0);
         PlayBank3SoundAtPosition(kSfx4D, &this->mCamSpacePos);
         Sound::LoadAndSetMusic_Layer2(kMusicRace);
         this->mIsRacing = 1;
@@ -497,8 +510,8 @@ void daRNk_c::StateRace() {
            (135 degrees), scale by normalY * 7 - 6 (1.0 on level ground, less
            on a slope); otherwise full speed (1.0). */
         if (this->GetSubtraction(this->mPrevAngle.y,
-                                 cstd::atan2(this->mFloorNormal.x, this->mFloorNormal.z)) >= 0x6000)
-            speedScale = this->mFloorNormal.y * 7 - 0x6000;
+                                 cstd::atan2(this->mFloorNormal.x, this->mFloorNormal.z)) >= FX32_CONST(6))
+            speedScale = this->mFloorNormal.y * 7 - FX32_CONST(6);
         else
             speedScale = FX32_CONST(1.0);
         if (this->mHasPlayerUsedCannon == 0)
@@ -521,7 +534,7 @@ void daRNk_c::StateRace() {
         {
             /* target = speedMul * 6 units * speedScale (fix12 multiply, rounded);
                the step is speedMul * 0.1 units a frame. */
-            int acc = speedMul * 0x6000;
+            int acc = speedMul * FX32_CONST(6);
             ApproachLinear(this->mHorzSpeed, FX_MUL(acc, speedScale), speedMul * 0x19a);
         }
         ApproachLinear(this->mPrevAngle.y, this->mTargetAngleY, kTurnStep);
@@ -552,7 +565,7 @@ void daRNk_c::StateRace() {
            of his speed, and go to the in-the-air step. */
         SET_ANIM(this, ANIM_JUMP, kAnimPlayOnce);
         this->mSpeed.y = FX32_CONST(10);
-        this->mHorzSpeed = FX_MUL(this->mHorzSpeed, 0xd00);
+        this->mHorzSpeed = FX_MUL(this->mHorzSpeed, FX32_CONST(0.8125));
         this->mStep = RACE_STEP_JUMP;
         return;
     case RACE_STEP_JUMP:
@@ -709,7 +722,7 @@ void daRNk_c::StateAfterRace() {
             return;
         this->mStep++;
         SET_ANIM(this, ANIM_IDLE, kAnimLoop);
-        this->mStateTimer = 60;
+        this->mStateTimer = R_NK_STATE_AFTER_RACE_STATE_TIMER_FRAMES;
         if (this->mPlayerWon != 0) {
             starPos.x = this->mPos.x;
             starPos.y = this->mPos.y;

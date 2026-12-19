@@ -46,6 +46,15 @@ enum daPgDfdr_c_AssetId {
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 
+/* Loop bounds: the number of entries each loop walks, named after the array it indexes. */
+#define PG_DFDR_NUM_ANIMATION_FILES 3
+
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define PG_DFDR_INIT_STATE_TURN_TIMER_FRAMES 20
+
+/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
+#define PG_DFDR_CLSN_SCALE 0x199
+
 struct BMD_File;
 struct BTP_File;
 
@@ -98,7 +107,7 @@ s32 daPgDfdr_c::InitResources() {
     file = dExtSimpleModel_c::LoadFile(gPenguinModelFile);
     mAnmModel.SetFile((BMD_File *)file, 1, -1);
 
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < PG_DFDR_NUM_ANIMATION_FILES; i++) {
         SharedFilePtr *anim = sPgDfdrAnimationFiles[i];
         dExtFrameCtrl_c::LoadFile(*anim);
     }
@@ -116,7 +125,7 @@ s32 daPgDfdr_c::InitResources() {
     UpdateModelMatrix();
 
     file = dBgW_Kc::LoadFile(gPenguinCollisionFile);
-    mMeshCollider.SetFile((KCL_File *)file, mClsnMat, 0x199, mAngle.y, sPgDfdrClps);
+    mMeshCollider.SetFile((KCL_File *)file, mClsnMat, PG_DFDR_CLSN_SCALE, mAngle.y, sPgDfdrClps);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosAndAngs);
 
     mVertAccel = 0;
@@ -167,7 +176,7 @@ void daPgDfdr_c::OnPendingDestroy() {}
 s32 daPgDfdr_c::CleanupResources() {
     int i;
     gPenguinModelFile.Release();
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < PG_DFDR_NUM_ANIMATION_FILES; i++) {
         sPgDfdrAnimationFiles[i]->Release();
     }
     gPgDfdrPenguinWait1TextureSequenceFile.Release();
@@ -198,7 +207,7 @@ void daPgDfdr_c::CallStateBehavior() {
 int daPgDfdr_c::InitStateTurn() {
     mAnmModel.SetAnim((BCA_File *)gPgDfdrPenguinWait1AnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     mAnmModel.speed = FX32_ONE;
-    mTimer = 20;
+    mTimer = PG_DFDR_INIT_STATE_TURN_TIMER_FRAMES;
     mIsWalking = 0;
     return 1;
 }
@@ -227,7 +236,7 @@ void daPgDfdr_c::InitStateWalk() {
         mAnmModel.speed = FX32_ONE;
     } else {
         mAnmModel.SetAnim((BCA_File *)gPenguinWalk2AnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
-        mAnmModel.speed = FX_MUL(sPgDfdrPatrolSteps[mStepIndex].speed, 0x5000);
+        mAnmModel.speed = FX_MUL(sPgDfdrPatrolSteps[mStepIndex].speed, FX32_CONST(5));
     }
     mIsWalking = 1;
 }

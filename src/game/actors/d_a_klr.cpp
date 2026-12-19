@@ -33,6 +33,14 @@
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
+#define KLR_HURT_DAMAGE 3  /* second argument of daPly_c::Hurt for this actor's attacks */
+
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define KLR_STATE_SHOT_DOWN_STATE_TIMER_FRAMES_LIMIT 90
+
+/* Opacity (0..31) of the drop shadow. */
+#define KLR_SHADOW_ALPHA 15
+
 /* daKlr_c::mState, the index into sKlrStates. */
 #define STATE_FLY 0
 #define STATE_SHOT_DOWN 1
@@ -115,7 +123,7 @@ s32 daKlr_c::Behavior() {
                         pos.x = mPos.x;
                         pos.y = mPos.y;
                         pos.z = mPos.z;
-                        ((daPly_c *)o)->Hurt(pos, 3, FX32_CONST(12), 1, 0, 1);
+                        ((daPly_c *)o)->Hurt(pos, KLR_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
                         mState = STATE_SHOT_DOWN;
                         Sound::PlayBank0(NCS_SE_PT_ENEMY_HIT, mCamSpacePos);
                     }
@@ -181,7 +189,7 @@ void daKlr_c::StateFly() {
         Particle::System::New(this->mSmokeTrailID, kSmokeParticle, nose.x, nose.y, nose.z, 0, 0);
     this->mHorzSpeed = FX32_CONST(30);
     if (this->DistToCPlayer() > FX32_CONST(300))
-        ApproachLinear(this->mPrevAngle.y, this->HorzAngleToCPlayer(), 0x200);
+        ApproachLinear(this->mPrevAngle.y, this->HorzAngleToCPlayer(), DEG(2.8125));
     this->mAngle.y = this->mPrevAngle.y;
     if (this->mStateTimer == 50) {
         PlayBank3SoundAt(NCS_SE_SCT_TAIHOU, &this->mCamSpacePos);
@@ -219,9 +227,9 @@ void daKlr_c::StateShotDown() {
         this->mHorzSpeed = -FX32_CONST(30);
         this->mCylClsn.flags |= DCC_DISABLED;
     }
-    this->mAngle.x += 0x2000;
+    this->mAngle.x += DEG(45);
     this->mPos.y += FX32_CONST(20);
-    if (this->mStateTimer <= 90)
+    if (this->mStateTimer <= KLR_STATE_SHOT_DOWN_STATE_TIMER_FRAMES_LIMIT)
         return;
     Particle::System::NewSimple(kBurstParticle, this->mPos.x, this->mPos.y, this->mPos.z);
     PlayBank3SoundAtPosition(NCS_SE_KILLER_BOMB, &this->mCamSpacePos);
@@ -237,7 +245,7 @@ void daKlr_c::UpdateModelAndShadow() {
     /* One 0x30-byte block copy. Matrix4x3's own assignment goes member by
        member through Vector3 and comes out 0x18 bytes longer. */
     mModel2.mat4x3 = mModel.mat4x3;
-    DropShadowRadHeight(mShadow, mModel.mat4x3, FX32_CONST(80), FX32_CONST(80), 15);
+    DropShadowRadHeight(mShadow, mModel.mat4x3, FX32_CONST(80), FX32_CONST(80), KLR_SHADOW_ALPHA);
 }
 
 int daKlr_c::OnAimedAtWithEgg() {

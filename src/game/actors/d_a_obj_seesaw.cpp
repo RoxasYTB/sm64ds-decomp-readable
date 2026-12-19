@@ -281,7 +281,7 @@ void daObjSeesaw_c::OnStoodOn(dActor_c *other) {
 
     s16 dv = acc / 0x1000;
     mAngleXSpeed += dv;
-    s16 lim = FX_MUL(r, 0x32000LL) / 0x1000;
+    s16 lim = FX_MUL(r, FX32_CONST(50)) / FX32_CONST(1);
     if (mAngleXSpeed > lim)
         mAngleXSpeed = lim;
     if (mAngleXSpeed < -lim)

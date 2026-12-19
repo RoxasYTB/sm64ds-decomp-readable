@@ -39,6 +39,13 @@
 #include "ResourceDescriptor.h"
 #include "sound_data.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_BK_DOSSUNBAR_ENTER_WAIT_OUT_STATE_TIMER_FRAMES 20
+#define OBJ_BK_DOSSUNBAR_ENTER_EASE_TO_MID_STATE_TIMER_FRAMES 10
+#define OBJ_BK_DOSSUNBAR_ENTER_WAIT_MID_STATE_TIMER_FRAMES 5
+#define OBJ_BK_DOSSUNBAR_ENTER_EASE_HOME_STATE_TIMER_FRAMES 24
+#define OBJ_BK_DOSSUNBAR_ENTER_WAIT_HOME_STATE_TIMER_FRAMES 10
+
 typedef void (daObjBk_Dossunbar_c::*PMF)();
 struct StateEntry {
     PMF handler;
@@ -161,7 +168,7 @@ void daObjBk_Dossunbar_c::ChangeState(int idx) {
 
 /* State 0 enter: wait at the out position. */
 void daObjBk_Dossunbar_c::EnterWaitOut() {
-    mStateTimer = 20;
+    mStateTimer = OBJ_BK_DOSSUNBAR_ENTER_WAIT_OUT_STATE_TIMER_FRAMES;
 }
 
 /* State 0 body. */
@@ -174,13 +181,13 @@ void daObjBk_Dossunbar_c::ExecuteWaitOut() {
 
 /* State 1 enter. */
 void daObjBk_Dossunbar_c::EnterEaseToMid() {
-    mStateTimer = 10;
+    mStateTimer = OBJ_BK_DOSSUNBAR_ENTER_EASE_TO_MID_STATE_TIMER_FRAMES;
     Sound::PlayBank3(NCS_SE_SCT_OSHIDASHI, mCamSpacePos);
 }
 
 /* State 1 body: ease X towards home minus 0x168000, then wait-mid. */
 void daObjBk_Dossunbar_c::ExecuteEaseToMid() {
-    ApproachAsymptotic(&mPos.x, mHomePos.x - FX32_CONST(360), 0x800, 0x46000);
+    ApproachAsymptotic(&mPos.x, mHomePos.x - FX32_CONST(360), 0x800, FX32_CONST(70));
     mStateTimer -= 1;
     if (mStateTimer > 0)
         return;
@@ -190,7 +197,7 @@ void daObjBk_Dossunbar_c::ExecuteEaseToMid() {
 
 /* State 2 enter. */
 void daObjBk_Dossunbar_c::EnterWaitMid() {
-    mStateTimer = 5;
+    mStateTimer = OBJ_BK_DOSSUNBAR_ENTER_WAIT_MID_STATE_TIMER_FRAMES;
 }
 
 /* State 2 body: small bar -> return-ease, large bar -> return-coast. */
@@ -206,13 +213,13 @@ void daObjBk_Dossunbar_c::ExecuteWaitMid() {
 
 /* State 3 enter. */
 void daObjBk_Dossunbar_c::EnterEaseHome() {
-    mStateTimer = 24;
+    mStateTimer = OBJ_BK_DOSSUNBAR_ENTER_EASE_HOME_STATE_TIMER_FRAMES;
     Sound::PlayBank3(NCS_SE_SCT_OSHIDASHI, mCamSpacePos);
 }
 
 /* State 3 body: ease X back to home, then wait-home. */
 void daObjBk_Dossunbar_c::ExecuteEaseHome() {
-    ApproachAsymptoticMinStep(&mPos.x, mHomePos.x, 0x800, 0xb4000, 0x28000);
+    ApproachAsymptoticMinStep(&mPos.x, mHomePos.x, FX32_CONST(0.5), FX32_CONST(180), FX32_CONST(40));
     mStateTimer -= 1;
     if (mStateTimer > 0)
         return;
@@ -238,7 +245,7 @@ void daObjBk_Dossunbar_c::ExecuteCoastHome() {
 
 /* State 5 enter -- InitResources starts the cycle here. */
 void daObjBk_Dossunbar_c::EnterWaitHome() {
-    mStateTimer = 10;
+    mStateTimer = OBJ_BK_DOSSUNBAR_ENTER_WAIT_HOME_STATE_TIMER_FRAMES;
 }
 
 /* State 5 body. */

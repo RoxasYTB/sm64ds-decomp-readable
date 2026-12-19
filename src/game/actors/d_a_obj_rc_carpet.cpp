@@ -30,6 +30,12 @@ enum d_a_obj_rc_carpet_AssetId {
 #include "math/Approach.h"
 #include "math/MtxStack.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_RC_CARPET_RENDER_WAIT_TIMER_FRAMES_LIMIT 90
+
+/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
+#define OBJ_RC_CARPET_CLSN_SCALE 0x199
+
 struct FlyingCarpetResources {
     SharedFilePtr *model;
     SharedFilePtr *collision;
@@ -79,7 +85,7 @@ int daObjRcCarpet_c::InitResources() {
     UpdateModelTransform();
     UpdateClsnPosAndRot();
     KCL_File *collisionFile = dBgW_Kc::LoadFile(*sRcCarpetResources.collision);
-    mMeshCollider.SetFile(collisionFile, mClsnMat, 0x199, mAngle.y, *sRcCarpetResources.clps);
+    mMeshCollider.SetFile(collisionFile, mClsnMat, OBJ_RC_CARPET_CLSN_SCALE, mAngle.y, *sRcCarpetResources.clps);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosAndAngs);
     mPathSpeed = FX32_CONST(10);
     mHorzSpeed = mPathSpeed;
@@ -91,9 +97,9 @@ int daObjRcCarpet_c::InitResources() {
 
 int daObjRcCarpet_c::Behavior() {
     if (mAfterClsnRan)
-        ApproachLinear(mRideDipY, -0x14000, 0x5000);
+        ApproachLinear(mRideDipY, -FX32_CONST(20), FX32_CONST(5));
     else
-        ApproachLinear(mRideDipY, 0, 0x5000);
+        ApproachLinear(mRideDipY, 0, FX32_CONST(5));
     BaseBehavior();
     mAnmModel.Advance();
     UpdateModelTransform();
@@ -103,7 +109,7 @@ int daObjRcCarpet_c::Behavior() {
 }
 
 int daObjRcCarpet_c::Render() {
-    if (mWaitTimer < 90 && (mWaitTimer & 1))
+    if (mWaitTimer < OBJ_RC_CARPET_RENDER_WAIT_TIMER_FRAMES_LIMIT && (mWaitTimer & 1))
         return 1;
     mAnmModel.Render(0);
     return 1;

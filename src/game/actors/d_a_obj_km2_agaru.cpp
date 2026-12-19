@@ -15,6 +15,9 @@ enum d_a_obj_km2_agaru_AssetId { ASSET_KM2_AGARU_BMD = 0x065b, ASSET_KM2_AGARU_K
 #include "daObjKm2_Agaru_c.h"
 #include "SharedFilePtr.h"
 
+/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
+#define OBJ_KM2_AGARU_CLSN_SCALE 0x199
+
 /* mState. */
 #define STATE_WAIT_RIDER 0
 #define STATE_RISE 1
@@ -54,7 +57,7 @@ s32 daObjKm2_Agaru_c::InitResources() {
     UpdateClsnPosAndRot();
 
     KCL_File *kcl = dBgW_Kc::LoadFile(gKm2AgaruCollisionFile);
-    mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, sObjKm2AgaruClps);
+    mMeshCollider.SetFile(kcl, mClsnMat, OBJ_KM2_AGARU_CLSN_SCALE, mAngle.y, sObjKm2AgaruClps);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
     mMeshCollider.SetStoodOnCallback(&StoodOnCallback);
 

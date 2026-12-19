@@ -45,6 +45,12 @@ enum daObjDlPyramid_c_AssetId { ASSET_DL_PYRAMID_BMD = 0x05dd, ASSET_DL_PYRAMID_
 #include "nitro/fx/fx_trig.h"
 #include "sound_data.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_DL_PYRAMID_DESCEND_STATE_TIMER_FRAMES_LIMIT 60
+
+/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
+#define OBJ_DL_PYRAMID_CLSN_SCALE 0x199
+
 /* mState. */
 #define STATE_WAIT_TAGS 0
 #define STATE_DESCEND 1
@@ -110,15 +116,15 @@ void daObjDlPyramid_c::FinishDescent() {
  * particle alive and moves to state 2 at frame 150. */
 void daObjDlPyramid_c::Descend() {
     mPos.x = FX_SinIdx((u16)(s16)(mStateTimer << 14) >> 4) * 0x28 + mHomePos.x;
-    if (mStateTimer < 60) {
+    if (mStateTimer < OBJ_DL_PYRAMID_DESCEND_STATE_TIMER_FRAMES_LIMIT) {
         int bob = FX_SinIdx((u16)(s16)(mStateTimer << 13) >> 4) * 0xa;
         if (bob < 0)
             bob = -bob;
         mPos.y = mHomePos.y + bob;
     } else {
-        mAngVelY += 0x100;
+        mAngVelY += DEG(1.40625);
         if (mAngVelY > FX32_CONST(1.5)) {
-            mAngVelY = 0x1800;
+            mAngVelY = DEG(33.75);
             mSpeed.y = FX32_CONST(5);
         }
         mAngle.y += mAngVelY;
@@ -219,7 +225,7 @@ int daObjDlPyramid_c::InitResources() {
     UpdateModelMatrix();
     UpdateClsnMatrix();
     KCL_File *kcl = dBgW_Kc::LoadFile(gDlPyramidCollisionFile);
-    mMeshCollider.SetFile(kcl, mClsnMat2, 0x199, mAngle.y, sObjDlPyramidClps);
+    mMeshCollider.SetFile(kcl, mClsnMat2, OBJ_DL_PYRAMID_CLSN_SCALE, mAngle.y, sObjDlPyramidClps);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosAndAngs);
     mMeshCollider.Enable(this);
     mHomePos.x = mPos.x;

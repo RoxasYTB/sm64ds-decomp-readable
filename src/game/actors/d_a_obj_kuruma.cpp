@@ -16,6 +16,9 @@
 #include "SharedFilePtr.h"
 #include "dBgW.h"
 
+/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
+#define OBJ_KURUMA_CLSN_SCALE 0x199
+
 /* No source here: both destructor variants come from the ONE inline
  * body in include/daObjKuruma_c.h, which the two descendants need visible
  * to inline its vptr store.
@@ -66,7 +69,7 @@ int daObjKuruma_c::InitResourcesFrom(Resources *resources) {
     mModel.SetFile(dExtSimpleModel_c::LoadFile(*resources->model), 1, -1);
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
-    mMeshCollider.SetFile(dBgW_Kc::LoadFile(*resources->collision), mClsnMat, 0x199, mAngle.y,
+    mMeshCollider.SetFile(dBgW_Kc::LoadFile(*resources->collision), mClsnMat, OBJ_KURUMA_CLSN_SCALE, mAngle.y,
                           *resources->clps);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithVelocity);
     return 1;

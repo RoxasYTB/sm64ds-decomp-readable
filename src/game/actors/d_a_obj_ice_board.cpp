@@ -30,6 +30,9 @@ enum d_a_obj_ice_board_AssetId {
 #include "ParticleIds.h"
 #include "sound_data.h"
 
+/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
+#define OBJ_ICE_BOARD_CLSN_SCALE 0x199
+
 /* File-scope objects at the end of this file construct the two resource
  * handles (model file 0x472, collision file 0x473). mwcc emits
  * __sinit_d_a_obj_ice_board.cpp from those definitions. The definitions
@@ -60,7 +63,7 @@ int daObjIceBoard_c::InitResources() {
     UpdateClsnPosAndRot();
 
     KCL_File *clsnFile = dBgW_Kc::LoadFile(daObjIceBoard_c_ClsnFile);
-    mMeshCollider.SetFile(clsnFile, mClsnMat, 0x199, mAngle.y, gIceBoardClps);
+    mMeshCollider.SetFile(clsnFile, mClsnMat, OBJ_ICE_BOARD_CLSN_SCALE, mAngle.y, gIceBoardClps);
     return 1;
 }
 

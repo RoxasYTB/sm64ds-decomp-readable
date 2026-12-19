@@ -41,6 +41,16 @@ enum daOwl_c_AssetId {
 
 #include "decl_common.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OWL_ENTER_CARRYING_STATE_TIMER_FRAMES 30
+#define OWL_UPDATE_HOVER_STATE_TIMER_FRAMES 50
+
+/* Message ids handed to ShowMessage, named after the function that shows each. */
+#define OWL_MSG_UPDATE_HOVER 0xa2
+
+/* Positions are shifted right by this to build a model or shadow matrix translation. */
+#define OWL_POS_SHIFT 3
+
 /* Spawn offset. 20.12. The middle word is -32.0. */
 int sOwlRiderOffset[3] = {0, 0xfffe0000, 0};
 #include "daOwl_c.h"
@@ -55,6 +65,9 @@ int sOwlRiderOffset[3] = {0, 0xfffe0000, 0};
 #include "Sound.h"
 #include "sound_data.h"
 #include "Sublevel.h"
+
+/* Opacity (0..31) of the drop shadow. */
+#define OWL_SHADOW_ALPHA 15
 
 /* One BSS state: two pointer-to-member constants, copied by the initializer. */
 struct OwlState {
@@ -255,7 +268,7 @@ int daOwl_c::UpdateCarrying() {
 
 /* Enter of the carry state: 30-frame timer, animation gOwlFly1AnimationFile[1] at double speed. */
 int daOwl_c::EnterCarrying() {
-    mStateTimer = 30;
+    mStateTimer = OWL_ENTER_CARRYING_STATE_TIMER_FRAMES;
     mOwlScratch = 0;
     mAnmModel.SetAnim((BCA_File *)gOwlFly1AnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     mAnimSpeed = FX32_CONST(2);
@@ -275,7 +288,7 @@ int daOwl_c::UpdateHover() {
                 u16 busy = player->mStateFlags & PLAYER_SF_HELD_BY_MESSAGE;
                 if (busy == 0) {
                     if (player->StartTalk(*this, 1) != 0) {
-                        if (mTalkTarget->ShowMessage(*this, 0xa2, &mPos, 0, 0) == 1) {
+                        if (mTalkTarget->ShowMessage(*this, OWL_MSG_UPDATE_HOVER, &mPos, 0, 0) == 1) {
                             PlayBank3SoundAtPosition(NCS_SE_OWL_VOICE, &mCamSpacePos);
                             mTalkState = TALK_TALKING;
                             ChangeState(OWL_STATE_TALK);
@@ -288,7 +301,7 @@ int daOwl_c::UpdateHover() {
     }
 
     if (Vec3_Dist(&mPos, &mAnchor) > FX32_CONST(400)) {
-        mStateTimer = 50;
+        mStateTimer = OWL_UPDATE_HOVER_STATE_TIMER_FRAMES;
         mWanderAngleY = Vec3_HorzAngle(&mPos, &mAnchor);
     } else if (OWL_TIMER(this) == 0) {
         mWanderAngleY = (((u32)RandomIntInternal(&gActorRng.value) >> 8) << 12);
@@ -374,7 +387,7 @@ int daOwl_c::UpdateDormant() {
         pp.x = playerPos->x;
         pp.y = playerPos->y;
         pp.z = playerPos->z;
-        mPos.y = p->mGroundY + 0x190000;
+        mPos.y = p->mGroundY + FX32_CONST(400);
         mTalkTarget = p;
         Vec3_Sub(&d, &mPos, &pp);
         if (VEC_Mag(&d) < FX32_CONST(40)) {
@@ -419,7 +432,7 @@ int daOwl_c::ChangeState(State *state) {
 void daOwl_c::UpdateModelTransform() {
     Matrix4x3 out;
     Vector3 v;
-    Vec3_Asr(&v, &mPos, 3);
+    Vec3_Asr(&v, &mPos, OWL_POS_SHIFT);
     Matrix4x3_FromTranslation(&gScratchMtx, v.x, v.y, v.z);
     Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);
     mAnmModel.ApplyOpacity(mOpacity, 1);
@@ -427,7 +440,7 @@ void daOwl_c::UpdateModelTransform() {
     MTX_Concat43(&mAnmModel.data.transforms[1], &mAnmModel.mat4x3, &out);
     Matrix4x3_FromTranslation(&gScratchMtx, mPos.x >> 3, (mPos.y - FX32_CONST(56)) >> 3, mPos.z >> 3);
     mShadowMat = gScratchMtx;
-    DropShadowRadHeight(mShadowModel, mShadowMat, FX32_CONST(100), FX32_CONST(800), 0xf);
+    DropShadowRadHeight(mShadowModel, mShadowMat, FX32_CONST(100), FX32_CONST(800), OWL_SHADOW_ALPHA);
 }
 
 /* Carry state's placement: take the rider's matrix (pointer at rider + 0xc8),

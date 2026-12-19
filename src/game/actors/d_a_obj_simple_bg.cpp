@@ -57,6 +57,9 @@ enum daObjSimpleBg_c_AssetId {
 #include "SharedFilePtr.h"
 #include "Sublevel.h"
 
+/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
+#define OBJ_SIMPLE_BG_CLSN_SCALE 0x199
+
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjSimpleBg_c_ActorId {
     ACTOR_BK_TOWER = 49,
@@ -129,22 +132,22 @@ int daObjSimpleBg_c::Behavior() {
     int range = 0;
     switch (actorID) {
     case ACTOR_BK_TOWER:
-        range = 0x900000;
+        range = FX32_CONST(2304);
         break;
     case ACTOR_KI_HASIRA_DAI:
-        range = 0x600000;
+        range = FX32_CONST(1536);
         break;
     case ACTOR_KI_IWA:
-        range = 0x600000;
+        range = FX32_CONST(1536);
         break;
     case ACTOR_DOKAN:
-        range = 0x600000;
+        range = FX32_CONST(1536);
         break;
     case ACTOR_MC_DODAI:
-        range = 0x300000;
+        range = FX32_CONST(768);
         break;
     case ACTOR_MC_HAZAD:
-        range = 0x300000;
+        range = FX32_CONST(768);
         break;
     }
     if (IsGameMode(1)) {
@@ -192,7 +195,7 @@ int daObjSimpleBg_c::InitResources() {
         mMeshCollider.SetFile(kcl, mClsnMat, FX32_CONST(1.0), mAngle.y, *sSimpleBgAssets[idx].clps);
     } else {
         KCL_File *kcl = dBgW_Kc::LoadFile(*sSimpleBgAssets[idx].clsnFile);
-        mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, *sSimpleBgAssets[idx].clps);
+        mMeshCollider.SetFile(kcl, mClsnMat, OBJ_SIMPLE_BG_CLSN_SCALE, mAngle.y, *sSimpleBgAssets[idx].clps);
     }
 
     if (IsBkTower(this) && gCurrentSublevel == SUBLEVEL_BATTAN_KING_MAP) {

@@ -17,6 +17,9 @@ enum d_a_obj_td_futa_AssetId { ASSET_TD_OBJ_FUTA_BMD = 0x06b5, ASSET_TD_OBJ_FUTA
 #include "Event.h"
 #include "SpawnInfo.h"
 
+/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
+#define OBJ_TD_FUTA_CLSN_SCALE 0x199
+
 struct KCL_File;
 
 extern ClsnFile gTdObjFutaCollisionFile;
@@ -40,7 +43,7 @@ s32 daObjTdFuta_c::InitResources() {
     UpdateClsnPosAndRot();
 
     KCL_File *kcl = dBgW_Kc::LoadFile(gTdObjFutaCollisionFile);
-    mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, sObjTdFutaClps);
+    mMeshCollider.SetFile(kcl, mClsnMat, OBJ_TD_FUTA_CLSN_SCALE, mAngle.y, sObjTdFutaClps);
 
     return Event::GetBit(0xe) == 0;
 }

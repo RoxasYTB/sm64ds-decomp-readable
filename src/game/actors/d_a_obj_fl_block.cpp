@@ -35,6 +35,9 @@ enum daObjFl_Block_c_AssetId { ASSET_FL_BLOCK_BMD = 0x05f1, ASSET_FL_BLOCK_KCL =
 #include "SharedFilePtr.h"
 #include "dBgW.h"
 
+/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
+#define OBJ_FL_BLOCK_CLSN_SCALE 0x199
+
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjFl_Block_c_ActorId {
     ACTOR_PLAYER = 191,
@@ -88,7 +91,7 @@ s32 daObjFl_Block_c::InitResources() {
     UpdateClsnPosAndRot();
 
     KCL_File *kcl = dBgW_Kc::LoadFile(gFlBlockCollisionFile);
-    mMeshCollider.SetFile(kcl, mClsnMat, 0x199, mAngle.y, sFlBlockClpsBlock);
+    mMeshCollider.SetFile(kcl, mClsnMat, OBJ_FL_BLOCK_CLSN_SCALE, mAngle.y, sFlBlockClpsBlock);
 
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithVelocity);
     mMeshCollider.SetStoodOnCallback(&StoodOnCallback);

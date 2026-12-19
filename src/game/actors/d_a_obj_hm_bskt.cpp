@@ -33,6 +33,9 @@ enum d_a_obj_hm_bskt_AssetId { ASSET_HM_BASKET_BMD = 0x0618, ASSET_HM_BASKET_KCL
 #include "Particle__System.h"
 #include "ParticleIds.h"
 
+/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
+#define OBJ_HM_BSKT_CLSN_SCALE 0x199
+
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_CLIP_BEHAVIOR 0x1
 
@@ -69,7 +72,7 @@ s32 daObjHmBskt_c::InitResources() {
     UpdateClsnPosAndRot();
 
     KCL_File *clsnFile = dBgW_Kc::LoadFile(gHmBasketCollisionFile);
-    mMeshCollider.SetFile(clsnFile, mClsnMat, 0x199, mAngle.y, sObjHmBsktClps);
+    mMeshCollider.SetFile(clsnFile, mClsnMat, OBJ_HM_BSKT_CLSN_SCALE, mAngle.y, sObjHmBsktClps);
 
     Vector3 starPos;
     starPos.x = mPos.x;

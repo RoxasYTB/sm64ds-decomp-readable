@@ -117,4 +117,21 @@ typedef char daPicGate_Vertex_size_must_be_0x18[
     sizeof(daPicGate_c::Vertex) == 0x18 ? 1 : -1];
 typedef char daPicGate_c_size_must_be_0x1bc[sizeof(daPicGate_c) == 0x1bc ? 1 : -1];
 
+/* Fields of param1 and drawing constants shared by the daPicGate_c sources. */
+#define PIC_GATE_CELL_SIZE FX32_CONST(100)   /* one gate cell, in world units; param1 counts cells */
+#define PIC_GATE_PARAM_WIDTH_MASK 15         /* param1 low nibble: cells across, minus one */
+#define PIC_GATE_PARAM_HEIGHT_SHIFT 4        /* param1 bits 4..7: cells high, minus one */
+#define PIC_GATE_PARAM_HEIGHT_MASK 15
+#define PIC_GATE_TEXCOORD_EDGE 0x80000       /* GX_ST texture coordinate of a gate's far edge */
+#define PIC_GATE_NORMAL_FACING -0x1000       /* GX_VECFX10 z of the corner normals, unit length */
+#define PIC_GATE_AMBIENT_WHITE (GX_RGB(31, 31, 31) << 16) /* ambient colour bits (16..30) of DIF_AMB */
+/* Fields of a material's param word. */
+#define PIC_GATE_TEX_FORMAT(param) (((param) >> 26) & 7)
+#define PIC_GATE_TEX_SIZE_S(param) (((param) >> 20) & 7)
+#define PIC_GATE_TEX_SIZE_T(param) (((param) >> 23) & 7)
+#define PIC_GATE_PARAM_KIND_SHIFT 8         /* param1 bits 8..12: texture/behaviour kind */
+#define PIC_GATE_PARAM_KIND_MASK 0x1f
+#define PIC_GATE_PARAM_STATE_SHIFT 13        /* param1 bits 13..14: index into sStates */
+#define PIC_GATE_PARAM_STATE_MASK 3
+
 #endif /* DAPICGATE_C_H */

@@ -98,7 +98,7 @@ int daObjKsWater_c::Behavior() {
         int d = mOriginalPosY - mPos.y;
         if (d < 0)
             d = -d;
-        if (d < 0x92e000) {
+        if (d < FX32_CONST(2350)) {
             mSoundID = Sound::PlayLong(mSoundID, NCS_SEQARC_SCENE, NCS_SE_SCL_WATERLEVEL_UPDOWN, mCamSpacePos, 0);
             mPos.y -= FX32_CONST(5);
         }

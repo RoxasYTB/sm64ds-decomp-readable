@@ -102,6 +102,17 @@ enum d_a_obj_bc_switch_AssetId {
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_BC_SWITCH_INIT_RESOURCES_COIN_TIMER_SEED_FRAMES 250
+
+/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
+#define OBJ_BC_SWITCH_EVENT_BIT_PARAM_MASK 15
+#define OBJ_BC_SWITCH_COIN_TIMER_SEED_PARAM_SHIFT 8
+#define OBJ_BC_SWITCH_COIN_TIMER_SEED_PARAM_MASK 0xff
+
+/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
+#define OBJ_BC_SWITCH_CLSN_SCALE 0x199
+
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum d_a_obj_bc_switch_ActorId {
     ACTOR_PLAYER = 191,
@@ -195,24 +206,24 @@ int daObjBC_Switch_c::InitResources() {
     bmd = dExtSimpleModel_c::LoadFile(daObjBC_Switch_c_ModelFile);
     mModel.SetFile((BMD_File *)bmd, 1, -1);
 
-    mEventBit = param1 & 15;
+    mEventBit = param1 & OBJ_BC_SWITCH_EVENT_BIT_PARAM_MASK;
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
 
     kcl = dBgW_Kc::LoadFile(daObjBC_Switch_c_ClsnFile);
     /* Collision scale 0x199 is 0.1 in 20.12. */
-    mMeshCollider.SetFile((KCL_File *)kcl, mClsnMat, 0x199, mAngle.y, gBcSwitchClps);
+    mMeshCollider.SetFile((KCL_File *)kcl, mClsnMat, OBJ_BC_SWITCH_CLSN_SCALE, mAngle.y, gBcSwitchClps);
 
     mMeshCollider.SetStoodOnCallback(&StoodOnCallback);
 
     mPressed = 0;
 
     mStopPosY = mPos.y - FX32_CONST(100);
-    mCoinTimerSeed = (param1 >> 8) & 0xff;
+    mCoinTimerSeed = (param1 >> OBJ_BC_SWITCH_COIN_TIMER_SEED_PARAM_SHIFT) & OBJ_BC_SWITCH_COIN_TIMER_SEED_PARAM_MASK;
     mHomeAreaId = mAreaId;
 
     if (mCoinTimerSeed == 0xff || mCoinTimerSeed == 0) {
-        mCoinTimerSeed = 250;
+        mCoinTimerSeed = OBJ_BC_SWITCH_INIT_RESOURCES_COIN_TIMER_SEED_FRAMES;
     } else {
         mCoinTimerSeed *= 10;
     }
@@ -249,7 +260,7 @@ s32 daObjBC_Switch_c::Behavior() {
     if (mPressed == 1) {
         mAreaId = -1;
         if (IsAreaShowing(mHomeAreaId) == 0)
-            Sound::ChangeMusicVolume(127, FX32_CONST(63));
+            Sound::ChangeMusicVolume(SOUND_VOLUME_MAX, FX32_CONST(63));
     }
     if (mPressed == 1) {
         if (mPos.y > mStopPosY) {
@@ -265,7 +276,7 @@ s32 daObjBC_Switch_c::Behavior() {
         if (mCoinTimer != 0) {
             if (DecIfAbove0_Short(&mCoinTimer) == 0) {
                 mCoinTimer = 1;
-                if (Sound::ChangeMusicVolume(127, 0x64cc) != 0)
+                if (Sound::ChangeMusicVolume(SOUND_VOLUME_MAX, 0x64cc) != 0)
                     KillAndTrackInDeathTable();
             } else {
                 t = mCoinTimer;
@@ -275,7 +286,7 @@ s32 daObjBC_Switch_c::Behavior() {
                     mTickSound = PlayBank2IfNotActive(mTickSound, NCS_SE_SYS_TIMER_FAST, 0);
                 else
                     mTickSound = PlayBank2IfNotActive(mTickSound, NCS_SE_SYS_TIMER_SLOW, 0);
-                Sound::ChangeMusicVolume(64, 0xc999);
+                Sound::ChangeMusicVolume(SOUND_VOLUME_HALF, 0xc999);
                 if (dActor_c::FindWithActorID(ACTOR_BLUE_COIN, 0) == 0)
                     mCoinTimer = 1;
             }

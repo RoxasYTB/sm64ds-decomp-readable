@@ -52,6 +52,39 @@ enum d_a_nknk_AssetId {
 #include "sound_data.h"
 #include "enemy_death_ids.h"
 
+#define NKNK_SLIDE_DECEL 0x4cc       /* SlideToStop's argument while the shell slides */
+#define NKNK_DIVE_SLIDE_DECEL 0x800  /* SlideToStop's argument in UpdateDive */
+#define NKNK_WALK_ACCEL 0x4cc        /* ApproachLinear step of mHorzSpeed while it walks */
+#define NKNK_VERT_SPEED_DIVISOR 30          /* mSpeed.y = distance / this: the vertical speed to cover it */
+#define NKNK_RANDOM_BIT15 0x8000     /* top bit of the 16-bit random value: a coin flip */
+
+#define NKNK_DIST_NONE 0x7fffffff /* initial distance: nothing measured yet */
+
+#define NKNK_FLAGS_BASE 0x10000000 /* dActor_c::mFlags profile bit, consumer unrecovered */
+
+/* Loop bounds: the number of entries each loop walks, named after the array it indexes. */
+#define NKNK_NUM_ANIM_FILES 9
+
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define NKNK_UPDATE_RUN_STATE_TIMER_FRAMES_LIMIT 30
+#define NKNK_UPDATE_CHASE_SHELL_TURN_TIMER_FRAMES 20
+#define NKNK_UPDATE_CHASE_SHELL_TIMER_FRAMES 20
+#define NKNK_UPDATE_WALK_NO_SHELL_TIMER_FRAMES 20
+#define NKNK_DROP_SHELL_INVINCIBLE_TIMER_FRAMES 10
+#define NKNK_SPAWN_LANDING_DUST_LANDING_DUST_TIMER_FRAMES 10
+
+/* Positions are shifted right by this to build a model or shadow matrix translation. */
+#define NKNK_POS_SHIFT 3
+
+/* Collider masks: hit flags this actor reacts to / tests for (see DCC_* in dCc_c.h). */
+#define NKNK_VULN_FLAGS (DCC_GROUND_POUND | DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_DIVE | DCC_EGG | DCC_EXPLOSION | DCC_YOSHI_TONGUE | DCC_FIRE | DCC_COLLECTABLE | DCC_ENEMY | DCC_PLAYER_INTERACT | 0x20800)
+#define NKNK_HIT_MASK (DCC_DIVE | DCC_EGG | 0x20000)
+#define NKNK_HIT_MASK_2 (DCC_GROUND_POUND | DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_DIVE | DCC_EXPLOSION | DCC_FIRE)
+#define NKNK_HIT_MASK_3 (DCC_DIVE | 0x20000)
+
+/* Opacity (0..31) of the drop shadow. */
+#define NKNK_SHADOW_ALPHA 15
+
 /* Indices into sNknkAnimFiles, named after their files. */
 #define ANIM_WALK_ST 0
 #define ANIM_WALK 1
@@ -148,8 +181,8 @@ void daNknk_c::OnTurnIntoEgg(daPly_c &player) {
 s32 daNknk_c::OnAimedAtWithEgg() {
     unsigned short v = actorID;
     int r;
-    if (v == 0xcb) r = 1; else r = 0;
-    if (r != 0) r = 0x46000; else r = 0x25800;
+    if (v == ACTOR_NOKONOKO) r = 1; else r = 0;
+    if (r != 0) r = FX32_CONST(70); else r = FX32_CONST(37.5);
     return r;
 }
 
@@ -164,7 +197,7 @@ int daNknk_c::InitResources()
     kind = param1 & 1;
     mModelIndex = kind;
 
-    for (i = 0; i < 9; i++)
+    for (i = 0; i < NKNK_NUM_ANIM_FILES; i++)
         dExtFrameCtrl_c::LoadFile(*sNknkAnimFiles[i]);
 
     f = dExtSimpleModel_c::LoadFile(*sNknkModelFiles[mModelIndex]);
@@ -182,8 +215,8 @@ int daNknk_c::InitResources()
         mScale.x = 0x599;
         mScale.y = 0x599;
         mScale.z = 0x599;
-        r = 0x1e000;
-        h = 0x32000;
+        r = FX32_CONST(30);
+        h = FX32_CONST(50);
     }
     else
     {
@@ -192,12 +225,12 @@ int daNknk_c::InitResources()
         mScale.x = FX32_CONST(0.65);
         mScale.y = FX32_CONST(0.65);
         mScale.z = FX32_CONST(0.65);
-        r = 0x3c000;
-        h = 0x64000;
+        r = FX32_CONST(60);
+        h = FX32_CONST(100);
         dExtSimpleModel_c::LoadFile(*sNknkShellModelFiles[mModelIndex]);
     }
 
-    mdCc_c.Init(this, r, h, DCC_ENEMY, 0xb6efe0);
+    mdCc_c.Init(this, r, h, DCC_ENEMY, NKNK_VULN_FLAGS);
 
     mStateTimer = 0;
     mWalkState = WALK_STATE_START;
@@ -232,7 +265,7 @@ int daNknk_c::Behavior()
     MakeVanishLuigiWork(mdCc_c);
 
     if (UpdateYoshiEat(mWithMeshClsn) != 0) {
-        mFlags = mFlags & ~0x10000000;
+        mFlags = mFlags & ~NKNK_FLAGS_BASE;
         if (SpawnParticlesIfHitOtherObj(mdCc_c) != 0) {
             PoofDust();
             SpawnBlueCoin();
@@ -263,7 +296,7 @@ int daNknk_c::Behavior()
         {
             if (mLandingDustTimer != 0)
                 mLandingDustTimer -= 1;
-            mFlags = mFlags | 0x10000000;
+            mFlags = mFlags | NKNK_FLAGS_BASE;
         }
         UpdateClosestPlayer(FX32_CONST(1000));
 
@@ -338,9 +371,9 @@ int daNknk_c::Render()
     }
     Vector3 saved = mScale;
     if (mDeathState == ENEMY_DEATH_STOMP && mKoopaVariant == KOOPA_VARIANT_SMALL) {
-        mScale.x = FX_MUL(mScale.x, 0x800);
-        mScale.y = FX_MUL(mScale.y, 0x800);
-        mScale.z = FX_MUL(mScale.z, 0x800);
+        mScale.x = FX_MUL(mScale.x, FX32_CONST(0.5));
+        mScale.y = FX_MUL(mScale.y, FX32_CONST(0.5));
+        mScale.z = FX_MUL(mScale.z, FX32_CONST(0.5));
     }
     mAnmModel.Render(&mScale);
     mScale = saved;
@@ -361,7 +394,7 @@ int daNknk_c::CleanupResources()
     sNknkShellModelFiles[mModelIndex]->Release();
   }
   sNknkModelFiles[mModelIndex]->Release();
-  for (int i = 0; i < 9; ++i)
+  for (int i = 0; i < NKNK_NUM_ANIM_FILES; ++i)
   {
     sNknkAnimFiles[i]->Release();
   }
@@ -388,7 +421,7 @@ void daNknk_c::UpdateWait() {
         mState = NOSHELL_STATE_WALK;
     else
         mState = SHELL_STATE_WALK;
-    if (((unsigned int)RandomIntInternal(&gActorRng.value) >> 16) & 0x8000) {
+    if (((unsigned int)RandomIntInternal(&gActorRng.value) >> 16) & NKNK_RANDOM_BIT15) {
         int r = ((unsigned int)RandomIntInternal(&gActorRng.value) >> 16) & 0x1fff;
         mTargetAngle = (s16)(mPrevAngle.y - r);
     } else {
@@ -400,13 +433,13 @@ void daNknk_c::UpdateWait() {
 
 void daNknk_c::UpdateWalkWithShell() {
     if (mTurning) {
-        mTurning = (ApproachLinear(mPrevAngle.y, mTargetAngle, 0x200) ^ 1) != 0;
+        mTurning = (ApproachLinear(mPrevAngle.y, mTargetAngle, DEG(2.8125)) ^ 1) != 0;
     } else {
         if (mPlayerDist >= NKNK_NO_TARGET_DIST) {
             mTargetAngle = mAimAngle;
         }
         mTurning = AngleAwayFromWallOrCliff(mWithMeshClsn, mTargetAngle);
-        ApproachLinear(mPrevAngle.y, mTargetAngle, 0x200);
+        ApproachLinear(mPrevAngle.y, mTargetAngle, DEG(2.8125));
     }
     if (mAnimIndex == 1) {
         SpawnFootstepDust(2, 8, 0x13, 0x19);
@@ -430,14 +463,14 @@ void daNknk_c::UpdateRun() {
         SpawnFootstepDust(2, 5, 8, 0xb);
 
     if (mModelIndex != 0) {
-        if (mStateTimer > 30 && DistToClosestPlayer() > FX32_CONST(800)) {
+        if (mStateTimer > NKNK_UPDATE_RUN_STATE_TIMER_FRAMES_LIMIT && DistToClosestPlayer() > FX32_CONST(800)) {
             if (ApproachLinear(mHorzSpeed, 0, FX32_ONE) == 0)
                 return;
             mState = SHELL_STATE_WAIT;
             SetAnimByIndex(ANIM_WALK_ED);
             return;
         }
-        ApproachLinear(mPrevAngle.y, mAimAngle, 0x400);
+        ApproachLinear(mPrevAngle.y, mAimAngle, DEG(5.625));
         ApproachLinear(mHorzSpeed, FX32_CONST(17), FX32_ONE);
         return;
     }
@@ -446,14 +479,14 @@ void daNknk_c::UpdateRun() {
         mAimAngle += DEG(180);
         mPlayerDist = 0;
     }
-    if (mStateTimer > 30 && mPlayerDist > FX32_CONST(800)) {
+    if (mStateTimer > NKNK_UPDATE_RUN_STATE_TIMER_FRAMES_LIMIT && mPlayerDist > FX32_CONST(800)) {
         if (ApproachLinear(mHorzSpeed, 0, FX32_ONE) == 0)
             return;
         mState = SHELL_STATE_WAIT;
         SetAnimByIndex(ANIM_WALK_ED);
         return;
     }
-    ApproachLinear(mPrevAngle.y, (s16)(mAimAngle + DEG(180)), 0x400);
+    ApproachLinear(mPrevAngle.y, (s16)(mAimAngle + DEG(180)), DEG(5.625));
     ApproachLinear(mHorzSpeed, FX32_CONST(17), FX32_ONE);
 }
 
@@ -464,7 +497,7 @@ void daNknk_c::UpdateShellSlide() {
             wall->surface.CopyNormalTo(mWallNormal);
             mPrevAngle.y = ReflectAngle(mWallNormal.x, mWallNormal.z, mPrevAngle.y);
         }
-        SlideToStop(0x4cc);
+        SlideToStop(NKNK_SLIDE_DECEL);
         return;
     }
 
@@ -500,14 +533,14 @@ void daNknk_c::WaitUntilGrounded() {
 }
 
 void daNknk_c::UpdateChaseShell() {
-    int dist = 0x7fffffff;
+    int dist = NKNK_DIST_NONE;
     dActor_c *other;
 
     if (mAnimIndex == 3)
         SpawnFootstepDust(2, 5, 8, 0xb);
 
     if (mTurning) {
-        mTurning = (ApproachLinear(mPrevAngle.y, mTargetAngle, 0x200) ^ 1) != 0;
+        mTurning = (ApproachLinear(mPrevAngle.y, mTargetAngle, DEG(2.8125)) ^ 1) != 0;
     } else {
         if (mPlayerDist >= NKNK_NO_TARGET_DIST)
             mTargetAngle = mAimAngle;
@@ -523,25 +556,25 @@ void daNknk_c::UpdateChaseShell() {
                 if (mTurnTimer != 0) {
                     mTurnTimer--;
                 } else {
-                    if (((unsigned)RandomIntInternal(&gActorRng.value) >> 16) & 0x8000)
+                    if (((unsigned)RandomIntInternal(&gActorRng.value) >> 16) & NKNK_RANDOM_BIT15)
                         mTargetAngle -=
                             ((unsigned)RandomIntInternal(&gActorRng.value) >> 16) & 0x1fff;
                     else
                         mTargetAngle +=
                             ((unsigned)RandomIntInternal(&gActorRng.value) >> 16) & 0x1fff;
-                    mTurnTimer = 20;
+                    mTurnTimer = NKNK_UPDATE_CHASE_SHELL_TURN_TIMER_FRAMES;
                 }
             }
         }
 
         if (mPlayerDist > FX32_CONST(800) ||
-            (other != 0 && GetSubtraction(mTargetAngle, (mPrevAngle.y + 0x8000)) < 0x2000)) {
-            ApproachLinear(mPrevAngle.y, mTargetAngle, 0x600);
+            (other != 0 && GetSubtraction(mTargetAngle, (mPrevAngle.y + DEG(180))) < DEG(45))) {
+            ApproachLinear(mPrevAngle.y, mTargetAngle, DEG(8.4375));
         } else {
             if (mModelIndex != 0)
-                ApproachLinear(mPrevAngle.y, mAimAngle, 0x600);
+                ApproachLinear(mPrevAngle.y, mAimAngle, DEG(8.4375));
             else
-                ApproachLinear(mPrevAngle.y, (short)(mAimAngle + DEG(180)), 0x600);
+                ApproachLinear(mPrevAngle.y, (short)(mAimAngle + DEG(180)), DEG(8.4375));
         }
     }
 
@@ -549,15 +582,15 @@ void daNknk_c::UpdateChaseShell() {
         return;
     if (dist >= FX32_CONST(200))
         return;
-    if (GetSubtraction(mTargetAngle, mPrevAngle.y) >= 0xc00)
+    if (GetSubtraction(mTargetAngle, mPrevAngle.y) >= DEG(16.875))
         return;
 
     mPrevAngle.y = mTargetAngle;
     mState = NOSHELL_STATE_DIVE;
     mHorzSpeed += mHorzSpeed / 5;
-    mSpeed.y = dist / 30;
+    mSpeed.y = dist / NKNK_VERT_SPEED_DIVISOR;
     SetAnimByIndex(ANIM_DIVE_ST);
-    mTimer = 20;
+    mTimer = NKNK_UPDATE_CHASE_SHELL_TIMER_FRAMES;
 }
 
 void daNknk_c::UpdateDive() {
@@ -582,7 +615,7 @@ void daNknk_c::UpdateDive() {
         return;
     }
     if (mHorzSpeed != 0) {
-        SlideToStop(0x800);
+        SlideToStop(NKNK_DIVE_SLIDE_DECEL);
         return;
     }
 
@@ -610,14 +643,14 @@ void daNknk_c::UpdateDive() {
 }
 
 void daNknk_c::UpdateWalkNoShell() {
-    int dist = 0x7fffffff;
+    int dist = NKNK_DIST_NONE;
     dActor_c *other;
 
     if (mAnmModel.Finished())
         SetAnimByIndex(ANIM_WALK);
 
     if (mTurning) {
-        mTurning = (ApproachLinear(mPrevAngle.y, mTargetAngle, 0x200) ^ 1) != 0;
+        mTurning = (ApproachLinear(mPrevAngle.y, mTargetAngle, DEG(2.8125)) ^ 1) != 0;
     } else {
         if (mPlayerDist >= NKNK_NO_TARGET_DIST)
             mTargetAngle = mAimAngle;
@@ -628,30 +661,30 @@ void daNknk_c::UpdateWalkNoShell() {
                 mTargetAngle = Vec3_HorzAngle(&mPos, &other->mPos);
         }
         mTurning = AngleAwayFromWallOrCliff(mWithMeshClsn, mTargetAngle);
-        ApproachLinear(mPrevAngle.y, mTargetAngle, 0x200);
+        ApproachLinear(mPrevAngle.y, mTargetAngle, DEG(2.8125));
     }
 
     if (dist < FX32_CONST(200.0) && GetSubtraction(mTargetAngle, mPrevAngle.y) < 0xc00) {
         mPrevAngle.y = mTargetAngle;
         mState = NOSHELL_STATE_DIVE;
         mHorzSpeed = FX32_CONST(24);
-        mSpeed.y = dist / 30;
+        mSpeed.y = dist / NKNK_VERT_SPEED_DIVISOR;
         SetAnimByIndex(ANIM_DIVE_ST);
-        mTimer = 20;
+        mTimer = NKNK_UPDATE_WALK_NO_SHELL_TIMER_FRAMES;
         return;
     }
 
     if (mKoopaVariant == KOOPA_VARIANT_SMALL)
-        ApproachLinear(mHorzSpeed, FX32_CONST(2), 0x4cc);
+        ApproachLinear(mHorzSpeed, FX32_CONST(2), NKNK_WALK_ACCEL);
     else
-        ApproachLinear(mHorzSpeed, FX32_CONST(3), 0x4cc);
+        ApproachLinear(mHorzSpeed, FX32_CONST(3), NKNK_WALK_ACCEL);
 
     TryStartRun();
 }
 
 void daNknk_c::UpdateModelMatrixAndShadow() {
     Vector3 v;
-    Vec3_Asr(&v, &mPos, 3);
+    Vec3_Asr(&v, &mPos, NKNK_POS_SHIFT);
     MtxStack::transS(v.x, v.y, v.z);
     MtxStack::YrotM(mAngle.y);
     mAnmModel.mat4x3 = gScratchMtx;
@@ -659,7 +692,7 @@ void daNknk_c::UpdateModelMatrixAndShadow() {
     int inMouth = (mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
     if (inMouth != 0)
         return;
-    DropShadowRadHeight(mShadowModel, mAnmModel.mat4x3, FX32_CONST(80), FX32_CONST(80), 0xf);
+    DropShadowRadHeight(mShadowModel, mAnmModel.mat4x3, FX32_CONST(80), FX32_CONST(80), NKNK_SHADOW_ALPHA);
 }
 
 void daNknk_c::UpdateClosestPlayer(int lim) {
@@ -685,9 +718,9 @@ void daNknk_c::UpdateClosestPlayer(int lim) {
 
 void daNknk_c::UpdateWalkStart() {
     if (mKoopaVariant == KOOPA_VARIANT_SMALL) {
-        ApproachLinear(mHorzSpeed, FX32_CONST(2), 0x4cc);
+        ApproachLinear(mHorzSpeed, FX32_CONST(2), NKNK_WALK_ACCEL);
     } else {
-        ApproachLinear(mHorzSpeed, FX32_CONST(3), 0x4cc);
+        ApproachLinear(mHorzSpeed, FX32_CONST(3), NKNK_WALK_ACCEL);
     }
     if (mAnmModel.Finished() == 0)
         return;
@@ -720,7 +753,7 @@ void daNknk_c::TryStartRun() {
     int d = mPlayerDist;
     if (o != 0)
         d = Vec3_Dist(&mPos, &o->mPos);
-    if (d >= 0x12c000)
+    if (d >= FX32_CONST(300))
         return;
     int s = GetSubtraction(mAimAngle, mPrevAngle.y);
     if (s >= 0x3000)
@@ -760,13 +793,13 @@ void daNknk_c::HandleCollision() {
 
     if (flags & DCC_MEGA_CHARACTER) {
         Vector3_16 v;
-        v.x = -0x2000;
+        v.x = -FX32_CONST(2);
         v.y = turnAround;
         v.z = turnAround;
         KillByInvincibleChar(v, *(daPly_c *)found, FX32_CONST(70));
         return;
     }
-    if (flags & 0x22400) {
+    if (flags & NKNK_HIT_MASK) {
         if (mKoopaVariant == KOOPA_VARIANT_SHELL) {
             DropShell();
             return;
@@ -778,7 +811,7 @@ void daNknk_c::HandleCollision() {
     if (flags & DCC_EXPLOSION) {
         mDeathState = ENEMY_DEATH_EXPLOSION;
         turnAround = 1;
-    } else if (flags & 0x447e0) {
+    } else if (flags & NKNK_HIT_MASK_2) {
         if (mKoopaVariant == KOOPA_VARIANT_SHELL) {
             DropShell();
             if (flags & (DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK))
@@ -786,7 +819,7 @@ void daNknk_c::HandleCollision() {
         } else {
             if (flags & (DCC_PUNCH | DCC_FIRE))
                 mDeathState = ENEMY_DEATH_PUNCH;
-            else if (flags & 0x20400)
+            else if (flags & NKNK_HIT_MASK_3)
                 mDeathState = ENEMY_DEATH_DIVE;
             else if (flags & (DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK))
                 mDeathState = ENEMY_DEATH_KICK;
@@ -859,7 +892,7 @@ void daNknk_c::HandleCollision() {
 
     KillByAttack(found, &mWithMeshClsn);
     if (turnAround)
-        mAngle.y = (u16)(mPrevAngle.y + 0x8000);
+        mAngle.y = (u16)(mPrevAngle.y + DEG(180));
 }
 
 void daNknk_c::DropShell() {
@@ -877,7 +910,7 @@ void daNknk_c::DropShell() {
         v.z = z;
         dActor_c::Spawn(ACTOR_SHELL /* SHELL */, mModelIndex, v, 0, mAreaId, -1);
     }
-    mInvincibleTimer = 10;
+    mInvincibleTimer = NKNK_DROP_SHELL_INVINCIBLE_TIMER_FRAMES;
     PlayBank3SoundAt(NCS_SE_SCT_BIGJUMP, &mCamSpacePos);
 }
 
@@ -988,7 +1021,7 @@ void daNknk_c::SpawnFootstepDust(
         mFootstep = 1;
         PlayBank3SoundAt(NCS_SE_SCT_LNK_WALK, &mCamSpacePos);
         if (mAnimIndex == 1) return;
-        ang = (mAngle.y + 0x4000);
+        ang = (mAngle.y + DEG(90));
         pos.x = mPos.x;
         pos.y = mPos.y;
         pos.z = mPos.z;
@@ -1011,9 +1044,9 @@ void daNknk_c::SpawnFootstepDust(
         if (ps == 0) return;
         iscb2 = actorID == ACTOR_NOKONOKO;
         if (iscb2)
-            ps->callbackScale = (short)FX_MUL(ps->callbackScale, 0x800);
+            ps->callbackScale = (short)FX_MUL(ps->callbackScale, FX32_CONST(0.5));
         else
-            ps->callbackScale = (short)FX_MUL(ps->callbackScale, 0x500);
+            ps->callbackScale = (short)FX_MUL(ps->callbackScale, FX32_CONST(0.3125));
     } else {
         mFootstep = 0;
     }
@@ -1032,7 +1065,7 @@ void daNknk_c::SpawnLandingDust() {
     pos.z = mPos.z;
 
     t = actorID;
-    t = t == 0xcb;
+    t = t == ACTOR_NOKONOKO;
     {
         int zArg = pos.z;
         if (t != 0) {
@@ -1048,7 +1081,7 @@ void daNknk_c::SpawnLandingDust() {
 
     Particle::SetSelfDestructFlag(kPtclLandingDust);
 
-    mLandingDustTimer = 10;
+    mLandingDustTimer = NKNK_SPAWN_LANDING_DUST_LANDING_DUST_TIMER_FRAMES;
     if (spawned == 0) return;
 
     particle = Particle::System::FromUniqueID(spawned);
@@ -1056,14 +1089,14 @@ void daNknk_c::SpawnLandingDust() {
 
     {
         int t2 = actorID;
-        t2 = t2 == 0xcb;
+        t2 = t2 == ACTOR_NOKONOKO;
         if (t2 != 0) {
             int v = particle->callbackScale;
-            int r = FX_MUL(v, 0x800);
+            int r = FX_MUL(v, FX32_CONST(0.5));
             particle->callbackScale = (short)r;
         } else {
             int v = particle->callbackScale;
-            int r = FX_MUL(v, 0x500);
+            int r = FX_MUL(v, FX32_CONST(0.3125));
             particle->callbackScale = (short)r;
         }
     }

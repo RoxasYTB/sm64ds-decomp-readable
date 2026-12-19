@@ -28,6 +28,15 @@ enum d_a_obj_wc_obj04_AssetId { ASSET_WC_OBJ04_BMD = 0x06d1, ASSET_WC_OBJ04_KCL 
 #include "Event.h"
 #include "math/MtxStack.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_WC_OBJ04_BEHAVIOR_STATE_TIMER_FRAMES_LIMIT 360
+
+/* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
+#define OBJ_WC_OBJ04_EVENT_ID_PARAM_MASK 0x1f
+
+/* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
+#define OBJ_WC_OBJ04_CLSN_SCALE 0x199
+
 extern ModelFile gWcObj04ModelFile;
 extern ClsnFile gWcObj04CollisionFile;
 
@@ -59,13 +68,13 @@ int daObjWc_Obj04_c::InitResources() {
     UpdateClsnMatrix();
     {
         KCL_File *kcl = dBgW_Kc::LoadFile(gWcObj04CollisionFile);
-        mMeshCollider.SetFile(kcl, mClsnMat2, 0x199, mAngle.y, sObjWcObj04Clps);
+        mMeshCollider.SetFile(kcl, mClsnMat2, OBJ_WC_OBJ04_CLSN_SCALE, mAngle.y, sObjWcObj04Clps);
     }
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
     mState = 0;
     mStateTimer = 0;
     mVisible = 0;
-    mEventID = (u8)(param1 & 0x1f);
+    mEventID = (u8)(param1 & OBJ_WC_OBJ04_EVENT_ID_PARAM_MASK);
     return 1;
 }
 
@@ -89,7 +98,7 @@ int daObjWc_Obj04_c::Behavior() {
         break;
 
     case 1: {
-        if (mStateTimer > 360) {
+        if (mStateTimer > OBJ_WC_OBJ04_BEHAVIOR_STATE_TIMER_FRAMES_LIMIT) {
             mVisible = mStateTimer & 1;
         }
         mStateTimer++;

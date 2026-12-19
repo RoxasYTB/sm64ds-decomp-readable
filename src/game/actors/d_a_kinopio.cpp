@@ -39,6 +39,15 @@
 #include "Sublevel.h"
 #include "sound_data.h"
 
+/* The last argument of each model's SetFile. */
+#define KINOPIO_POLYGON_ID 0x16 /* SetFile: the model's polygon ID */
+
+/* mOpacity of a fully opaque actor. */
+#define KINOPIO_OPACITY_FULL 0xff
+
+/* Opacity (0..31) of the drop shadow. */
+#define KINOPIO_SHADOW_ALPHA 15
+
 /* sKinopioStates indices: the state SetState installs. */
 #define STATE_WAIT 0
 #define STATE_TALK 1
@@ -166,13 +175,13 @@ void daKinopio_c::St_Talk_Main()
     talkState = player->GetTalkState();
     switch (talkState) {
     case 0: {
-        if (ApproachLinear(mAngle.y, angleToPlayer, 0x800) == 0)
+        if (ApproachLinear(mAngle.y, angleToPlayer, DEG(11.25)) == 0)
             return;
         if (gCurrentSublevel == SUBLEVEL_PLAYROOM) {
             if ((gSaveBlock.file.flags1 & FILE_FLAGS1_PLAYROOM_TOAD_TALK_DONE) == 0)
                 gSaveBlock.file.flags1 |= FILE_FLAGS1_PLAYROOM_TOAD_TALK_DONE;
         }
-        if (Sound::PlaySub(NCS_BGM_KINOPIO, 20, 127, FX32_CONST(21.4), 1) == 0)
+        if (Sound::PlaySub(NCS_BGM_KINOPIO, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(21.4), 1) == 0)
             return;
         {
             int z = mPos.z;
@@ -222,7 +231,7 @@ void daKinopio_c::St_Talk_Main()
         }
     }
 
-    if (Sound::PlaySub(NCS_BGM_KINOPIO, 127, 0, 0x7222, 0) == 0)
+    if (Sound::PlaySub(NCS_BGM_KINOPIO, SOUND_VOLUME_MAX, 0, 0x7222, 0) == 0)
         return;
     Message::EndTalk();
     SetState(STATE_WAIT);
@@ -320,7 +329,7 @@ void daKinopio_c::UpdateModelPose()
     mShadowTransform.t.x = mPos.x >> 3;
     mShadowTransform.t.y = (mPos.y - FX32_CONST(8)) >> 3;
     mShadowTransform.t.z = mPos.z >> 3;
-    DropShadowRadHeight(mShadowModel, mShadowTransform, FX32_CONST(80), FX32_CONST(100), 15);
+    DropShadowRadHeight(mShadowModel, mShadowTransform, FX32_CONST(80), FX32_CONST(100), KINOPIO_SHADOW_ALPHA);
 }
 
 /* The three ov002 handles are released only by the variant that took them. */
@@ -377,9 +386,9 @@ int daKinopio_c::Behavior()
 
     daPly_c *player = ClosestPlayer();
     if (player != 0) {
-        s32 threshold = 0xfa000;
+        s32 threshold = FX32_CONST(250);
         if (gCurrentSublevel == SUBLEVEL_PLAYROOM)
-            threshold = 0x1f4000;
+            threshold = FX32_CONST(500);
 
         Vector3 *psrc = &player->mPos;
         Vector3 playerPos;
@@ -399,7 +408,7 @@ int daKinopio_c::Behavior()
         s16 pitchToPlayer = Vec3_VertAngle(&mPos, &lookTarget);
 
         if (horzDist < FX32_CONST(400))
-            mTargetOpacity = 255;
+            mTargetOpacity = KINOPIO_OPACITY_FULL;
         else
             mTargetOpacity = 60;
 
@@ -410,7 +419,7 @@ int daKinopio_c::Behavior()
             mHeadYawTarget = 0;
             mHeadPitchTarget = 0;
         } else {
-            ApproachLinear(mAngle.y, yawToPlayer, 0x100);
+            ApproachLinear(mAngle.y, yawToPlayer, DEG(1.40625));
             mHeadYawTarget = 0;
             mHeadPitchTarget = 0;
         }
@@ -422,15 +431,15 @@ int daKinopio_c::Behavior()
         u32 id = mCapUniqueID;
         if (id != 0) {
             if (dActor_c::FindWithID(id) != 0)
-                mTargetOpacity = 255;
+                mTargetOpacity = KINOPIO_OPACITY_FULL;
         }
     }
 
     if (gCurrentSublevel == SUBLEVEL_PLAYROOM)
-        mTargetOpacity = 255;
+        mTargetOpacity = KINOPIO_OPACITY_FULL;
 
     ApproachLinear(mHeadYaw, mHeadYawTarget, 0x250);
-    ApproachLinear(mHeadPitch, mHeadPitchTarget, 0x100);
+    ApproachLinear(mHeadPitch, mHeadPitchTarget, DEG(1.40625));
 
     ApproachLinear2(mOpacity, mTargetOpacity, 6);
 
@@ -471,11 +480,11 @@ int daKinopio_c::InitResources()
     Vector3 objPos;
     dExtFrameCtrl_c::LoadFile(gKinopioIdleAnimFile);
     dExtFrameCtrl_c::LoadFile(gKinopioTalkAnimFile);
-    mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gKinopioModelFile), 1, 0x16);
+    mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gKinopioModelFile), 1, KINOPIO_POLYGON_ID);
     mShadowModel.InitCylinder();
     mCollider.Init(this, FX32_CONST(120), FX32_CONST(140), DCC_TOUCH | DCC_ENEMY | DCC_CHAR_PROJECTILE, 0);
-    mOpacity = 255;
-    mTargetOpacity = 255;
+    mOpacity = KINOPIO_OPACITY_FULL;
+    mTargetOpacity = KINOPIO_OPACITY_FULL;
     mMessageID = param1;
     mStarID = (u8)mAngle.x;
     mVariant = (u8)(mAngle.x >> 8);

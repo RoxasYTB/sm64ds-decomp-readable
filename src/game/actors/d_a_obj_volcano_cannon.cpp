@@ -27,6 +27,9 @@
 #include "daPly_c.h"
 #include "LevelRng.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_VOLCANO_CANNON_ENTER_FLY_KILL_TIMER_FRAMES 60
+
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_OFF_SCREEN 0x8
 
@@ -97,7 +100,7 @@ int daObj_volcanoCannon_c::ExecuteFly() {
  * horizontal and vertical speed in 12-bit fixed point, under a -4.0 gravity. */
 int daObj_volcanoCannon_c::EnterFly() {
     unsigned int r = (unsigned int)RandomIntInternal(&gActorRng.value) >> 8;
-    mKillTimer = 60;
+    mKillTimer = OBJ_VOLCANO_CANNON_ENTER_FLY_KILL_TIMER_FRAMES;
     mPrevAngle.y = (short)((r & 0xf) << 0xc);
     mHorzSpeed = (r & 0x1f) + 0x14;
     mHorzSpeed <<= 0xc;
