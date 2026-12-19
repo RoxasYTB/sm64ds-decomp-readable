@@ -54,6 +54,20 @@
 #include "nitro/os/system.h"
 #include "nitro/mi/memory.h"
 
+#define SND_ARC_ITEM_SEQ          0 /* the load kinds of an archive entry (e->b0 switch) */
+#define SND_ARC_ITEM_BANK         1
+#define SND_ARC_ITEM_WAVE_ARC     2
+#define SND_ARC_ITEM_SEQ_ARC      3
+#define SND_BANK_NUM_WAVE_ARCS    4      /* wave archive ids in a bank record */
+#define SND_WAVE_ARC_NONE         0xffff /* an unused wave archive slot */
+#define SND_STREAM_FLAG_TIMER_ON  2      /* fc bit 1: the channel timer runs */
+#define SND_DECIBEL_FLOOR         0x2d3  /* the lowest volume in decibel-table units (-723) */
+#define SND_NUM_PLAYERS           32     /* the entries of sPlayer */
+#define SND_NODE_LINK_OFFSET      0xc    /* offset of the NNSFndLink inside a player list node */
+#define SND_FOURCC_FATB           0x46415442 /* "FATB" */
+#define SND_FOURCC_FNTB           0x464e5442 /* "FNTB" */
+#define SND_FOURCC_FIMG           0x46494d47 /* "FIMG" */
+
 struct NNSSndPlayerHeap;
 struct StreamCommand;
 struct StreamPlayer;
@@ -587,8 +601,8 @@ extern "C" void StreamPlayers_Update(void) {
                     if (stream->startReady != 0) {
                         stream->StartChannelTimer();
                         {
-                            stream->uf0 |= 2;
-                            stream->uf0 &= ~4;
+                            stream->uf0 |= 2; // uf0 bit 1 set, bit 2 cleared as the channel timer starts
+                            stream->uf0 &= ~4; // see the line above
                         }
                     }
                 }
@@ -791,7 +805,7 @@ extern "C" int SndArcPlayer_StartSeq(NNSSndHandle *handle, int playerNo, unsigne
 
     for (i = 0; i < 4; i++) {
         u16 waveArcNo = bank->waveArchiveIds[i];
-        if (waveArcNo != 0xffff) {
+        if (waveArcNo != SND_WAVE_ARC_NONE) {
             void *waveArc;
             waveArcInfo = NNS_SndArcGetWaveArcInfo(waveArcNo);
             if (waveArcInfo == 0) {
@@ -864,7 +878,7 @@ extern "C" int SndArcPlayer_StartSeqArc(NNSSndHandle *handle, int playerNo, unsi
         unsigned int waveArcNo = bank->waveArchiveIds[i];
         struct SndArchiveInfo *info;
         void *waveArc;
-        if (waveArcNo != 0xffff) {
+        if (waveArcNo != SND_WAVE_ARC_NONE) {
             info = NNS_SndArcGetWaveArcInfo(waveArcNo);
             if (info == 0) {
                 NNSi_SndPlayerFreeSeqPlayer(player);
@@ -926,7 +940,7 @@ extern "C" int NNS_SndArcLoadGroup(unsigned int id, struct SndHeap *heap) {
                 if (NNS_SndArcLoadSeqEx(e->w, e->b1, heap) == 0)
                     return 0;
                 break;
-            case 3:
+            case SND_ARC_ITEM_SEQ_ARC:
                 if (NNS_SndArcLoadSeqArc(e->w, heap) == 0)
                     return 0;
                 break;
@@ -934,7 +948,7 @@ extern "C" int NNS_SndArcLoadGroup(unsigned int id, struct SndHeap *heap) {
                 if (NNS_SndArcLoadBankEx(e->w, e->b1, heap) == 0)
                     return 0;
                 break;
-            case 2:
+            case SND_ARC_ITEM_WAVE_ARC:
                 if (NNS_SndArcLoadWaveArc(e->w, heap) == 0)
                     return 0;
                 break;
@@ -980,9 +994,9 @@ extern "C" int NNS_SndArcLoadSeqEx(unsigned int id, int flags, struct SndHeap *h
             return 0;
     }
     if (flags & 4) {
-        for (i = 0; i < 4; i++) {
+        for (i = 0; i < SND_BANK_NUM_WAVE_ARCS; i++) {
             u16 id2 = bank->waveArchiveIds[i];
-            if (id2 != 0xffff) {
+            if (id2 != SND_WAVE_ARC_NONE) {
                 struct SndArchiveInfo *info = NNS_SndArcGetWaveArcInfo(id2);
                 void *waveArc;
                 if (!info)
@@ -1020,8 +1034,8 @@ extern "C" int NNS_SndArcLoadBankEx(unsigned int id, int flags, struct SndHeap *
     }
 
     if (flags & 4) {
-        for (i = 0; i < 4; i++) {
-            if (entry->waveArchiveIds[i] != 0xffff) {
+        for (i = 0; i < SND_BANK_NUM_WAVE_ARCS; i++) {
+            if (entry->waveArchiveIds[i] != SND_WAVE_ARC_NONE) {
                 struct SndArchiveInfo *info;
                 void *waveArc;
                 info = NNS_SndArcGetWaveArcInfo(entry->waveArchiveIds[i]);
@@ -1763,7 +1777,7 @@ extern "C" void SoundStream_UnlockChannels(struct C *o) {
 
 void C::StartChannelTimer() {
     SND_StartTimer(f2c, 0, 1 << f28, 0);
-    fc |= 2;
+    fc |= SND_STREAM_FLAG_TIMER_ON;
 }
 
 extern "C" void SoundStream_Stop(struct C *o) {
@@ -1799,7 +1813,7 @@ extern "C" void SoundStream_SetVolume(struct C *c, int volume) {
         do {
             idx = c->chans[i];
             int r = SND_CalcChannelVolume(c->volume + sStreamChannelInfo[idx].volumeOffset);
-            SND_SetChannelVolume(1 << idx, r & 0xff, r >> 8);
+            SND_SetChannelVolume(1 << idx, r & 0xff, r >> 8); // the volume split into its low byte and the byte above
             i++;
         } while (i < c->chanCount);
     }
@@ -1810,7 +1824,7 @@ extern "C" void SoundStream_StopAndRelease(struct C *obj) {
         u32 p;
         int *flags = &obj->fc;
         SND_StopTimer(obj->f2c, 0, 1 << obj->f28, 0);
-        *flags &= ~2;
+        *flags &= ~SND_STREAM_FLAG_TIMER_ON;
         p = SND_GetCurrentCommandTag();
         SND_FlushCommand(1);
         SND_WaitForCommandProc(p);
@@ -1852,7 +1866,7 @@ extern "C" void NNSi_SndPlayerInit(void) {
         NNS_FndAppendListObject(&sFreeList, &sSeqPlayer[i]);
     }
     for (i = 0; i < 32; i++) {
-        NNS_FndInitList(&sPlayer[i].mLists[0], 0xc);
+        NNS_FndInitList(&sPlayer[i].mLists[0], SND_NODE_LINK_OFFSET);
         NNS_FndInitList(&sPlayer[i].mLists[1], 0);
         sPlayer[i].mPlayableSeqCount = 1;
     }
@@ -1886,7 +1900,7 @@ extern "C" void NNSi_SndPlayerMain(void) {
             t3 = SNDi_DecibelTable[NNSi_SndFaderGet(&node->fader) >> 8];
             v = t3 + (t2 + t1);
             if (v < -0x2d3) {
-                v = -0x2d3;
+                v = -SND_DECIBEL_FLOOR;
             } else if (v > 0) {
                 v = 0;
             }
@@ -2386,13 +2400,13 @@ extern "C" int NNS_FndMountArchive(struct S82 *self, char *name, char *p) {
             NitroBlockHeader *block = (NitroBlockHeader *)cur;
             unsigned int m = block->kind;
             switch (m) {
-            case 0x46415442:
+            case SND_FOURCC_FATB:
                 fatb = cur;
                 break;
-            case 0x464e5442:
+            case SND_FOURCC_FNTB:
                 fntb = cur;
                 break;
-            case 0x46494d47:
+            case SND_FOURCC_FIMG:
                 fimg = cur;
                 break;
             }
