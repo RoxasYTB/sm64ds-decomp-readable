@@ -824,6 +824,17 @@ extern int Slope_IsSteep(unsigned int sel, int r1);
 #include "daDoor_c.h"
 #include "Sublevel.h"
 
+/* Die kinds, kept in daPly_c::mStateStep during St_DeadPit (see Die). */
+#define PLAYER_DEATH_FELL_OUT 1
+#define PLAYER_DEATH_KNOCKED_DOWN 2
+#define PLAYER_DEATH_QUICKSAND 3
+#define PLAYER_DEATH_ELECTROCUTED 4
+#define PLAYER_DEATH_TOXIC_GAS 5
+#define PLAYER_DEATH_EATEN 6
+#define PLAYER_DEATH_OUT_OF_AIR 7
+#define PLAYER_DEATH_DROWNED 8
+#define PLAYER_DEATH_WHIRLPOOL 9
+
 /* daPly_c::mPunchKickStep, the index into sPunchKickAnims. */
 #define PUNCH_KICK_STEP_PUNCH 0
 #define PUNCH_KICK_STEP_KICK 2
@@ -2930,7 +2941,7 @@ int daPly_c::UpdateQuicksand() {
             break;
         /* fallthrough */
     case 9:
-        Die(3);
+        Die(PLAYER_DEATH_QUICKSAND);
         return 1;
     default:
         mSinkDepth = 0;
@@ -3508,7 +3519,7 @@ void daPly_c::UpdateToxicDamage() {
             }
             Sound::PlayCharVoice(mCharacter, NCS_SE_VO_DAMAGE_S, mCamSpacePos);
             if (TakeDamage(0x100, 0) != 0 && this->GetHealth() == 0)
-                Die(5);
+                Die(PLAYER_DEATH_TOXIC_GAS);
             mDamageTickTimer = 64;
             return;
         }
@@ -5430,7 +5441,7 @@ int daPly_c::St_DeadPit_Main() {
     switch (mStateStep) {
     case 0:
         break;
-    case 1: {
+    case PLAYER_DEATH_FELL_OUT: {
         if (IsVsMode()) {
             if (mStateWaitTimer == 0) {
                 this->ChangeState(St_Respawn);
@@ -5439,8 +5450,8 @@ int daPly_c::St_DeadPit_Main() {
         }
         return 1;
     }
-    case 2:
-    case 5:
+    case PLAYER_DEATH_KNOCKED_DOWN:
+    case PLAYER_DEATH_TOXIC_GAS:
         if (mIsAirborne == 0) {
             mHorzSpeed = 0;
             mSpeed.y = 0;
@@ -5452,7 +5463,7 @@ int daPly_c::St_DeadPit_Main() {
             }
         }
         break;
-    case 3: {
+    case PLAYER_DEATH_QUICKSAND: {
         ApplyFloorPathPush(0);
         u32 snd = Sound::PlayLong(mLoopingSoundHandle, 0, NCS_SE_PL_SANDSINK, mCamSpacePos, 0);
         int *p = &mSinkDepth;
@@ -5474,7 +5485,7 @@ int daPly_c::St_DeadPit_Main() {
         }
         break;
     }
-    case 6: {
+    case PLAYER_DEATH_EATEN: {
         Vector3 src;
         src.x = 0;
         src.y = -0x1e000;
@@ -5487,14 +5498,14 @@ int daPly_c::St_DeadPit_Main() {
         }
     }
     /* fallthrough */
-    case 4:
+    case PLAYER_DEATH_ELECTROCUTED:
         if (mStateTimer == 1) {
             KillPlayer();
             mOpacity = 0;
         }
         break;
-    case 7:
-    case 8:
+    case PLAYER_DEATH_OUT_OF_AIR:
+    case PLAYER_DEATH_DROWNED:
         FloatToWaterSurface();
         if (mStateWork == 0) {
             if (this->FinishedAnim() != 0) {
@@ -5504,7 +5515,7 @@ int daPly_c::St_DeadPit_Main() {
             }
         }
         break;
-    case 9:
+    case PLAYER_DEATH_WHIRLPOOL:
         break;
     }
 
@@ -5534,7 +5545,7 @@ int daPly_c::St_DeadPit_Init() {
         switch (mStateStep) {
         case 0:
             break;
-        case 1:
+        case PLAYER_DEATH_FELL_OUT:
             if (gGameMode == 1)
                 t = 1;
             if (t == 0) {
@@ -5548,7 +5559,7 @@ int daPly_c::St_DeadPit_Init() {
             }
             mSkipGroundUpdate = 1;
             break;
-        case 2:
+        case PLAYER_DEATH_KNOCKED_DOWN:
             this->SetAnim(PLAYER_ANIM_FALL_DIE, PLAYER_ANIM_FLAG_ONCE, 0x1000, t);
             mSpeed.y = 0xa000;
             mHorzSpeed >>= 1;
@@ -5556,32 +5567,32 @@ int daPly_c::St_DeadPit_Init() {
             mLandSoundPlayed = 0;
             Sound::PlayCharVoice(mCharacter, NCS_SE_VO_DOWN, mCamSpacePos);
             break;
-        case 3:
+        case PLAYER_DEATH_QUICKSAND:
             this->SetAnim(PLAYER_ANIM_FALL_SAND, PLAYER_ANIM_FLAG_ONCE, 0x1000, t);
             mSpeed.y = 0;
             mHorzSpeed = 0;
             mStateArg = 0;
             break;
-        case 4:
+        case PLAYER_DEATH_ELECTROCUTED:
             this->SetAnim(PLAYER_ANIM_E_DOWN, PLAYER_ANIM_FLAG_ONCE, 0x1000, t);
             mStateTimer = 100;
             mSpeed.y = 0;
             mHorzSpeed = 0;
             Sound::PlayCharVoice(mCharacter, NCS_SE_VO_DOWN, mCamSpacePos);
             break;
-        case 5:
+        case PLAYER_DEATH_TOXIC_GAS:
             this->SetAnim(PLAYER_ANIM_GAS_DIE, PLAYER_ANIM_FLAG_ONCE, 0x1000, t);
             mSpeed.y = 0;
             mHorzSpeed = 0;
             Sound::PlayCharVoice(mCharacter, NCS_SE_VO_DOWN, mCamSpacePos);
             break;
-        case 6:
+        case PLAYER_DEATH_EATEN:
             mStateTimer = 60;
             mSpeed.y = t;
             mHorzSpeed = t;
             mVertAccel = t;
             break;
-        case 7:
+        case PLAYER_DEATH_OUT_OF_AIR:
             this->SetAnim(PLAYER_ANIM_DROWN_DIE, PLAYER_ANIM_FLAG_ONCE, 0x1000, t);
             mVertAccel = 0;
             mTerminalVelocity = -0x1800;
@@ -5589,12 +5600,12 @@ int daPly_c::St_DeadPit_Init() {
             mHorzSpeed = 0;
             Sound::PlayCharVoice(mCharacter, NCS_SE_VO_DROWN, mCamSpacePos);
             break;
-        case 8:
+        case PLAYER_DEATH_DROWNED:
             this->SetAnim(PLAYER_ANIM_SWIM_DIE, PLAYER_ANIM_FLAG_ONCE, 0x1000, t);
             mVertAccel = 0;
             mTerminalVelocity = -0x1800;
             break;
-        case 9:
+        case PLAYER_DEATH_WHIRLPOOL:
             Sound::PlayCharVoice(mCharacter, NCS_SE_VO_UZUSHIO, mCamSpacePos);
             break;
         }
@@ -5604,12 +5615,12 @@ int daPly_c::St_DeadPit_Init() {
 
 /* Caught in a whirlpool: death kind 9. */
 void daPly_c::EnterWhirlpool() {
-    ((this))->Die(9);
+    ((this))->Die(PLAYER_DEATH_WHIRLPOOL);
 }
 
 /* Swallowed by Bubba: death kind 6, with Bubba kept as the attached actor. */
 int daPly_c::EatenByBubba(dActor_c *bubba) {
-    if (Die(6)) {
+    if (Die(PLAYER_DEATH_EATEN)) {
         mAttachedActor = bubba;
         return 1;
     }
@@ -5622,7 +5633,7 @@ int daPly_c::CheckDeathBarrier() {
         return 0;
     p = &this->mStateFlags;
     *p |= 0x400;
-    return Die(1);
+    return Die(PLAYER_DEATH_FELL_OUT);
 }
 
 extern "C" {
@@ -5634,7 +5645,7 @@ void daPly_c::CheckFellOutOfWorld() {
     void *c = this;
 
     if (this->IsState(St_DeadPit)) {
-        if (this->mStateStep == 1)
+        if (this->mStateStep == PLAYER_DEATH_FELL_OUT)
             return;
     }
     if (this->mPos.y >= -0x7530000)
@@ -5642,7 +5653,7 @@ void daPly_c::CheckFellOutOfWorld() {
     if (this->IsState(St_InYoshiMouth))
         return;
     (this->mStateFlags) |= 0x400;
-    this->Die(1);
+    this->Die(PLAYER_DEATH_FELL_OUT);
 }
 
 extern "C" {
@@ -5664,7 +5675,7 @@ extern daPly_c::State St_DeadPit;
  * returns 0 and leaves the player alive. */
 int daPly_c::Die(int kind) {
 
-    if (kind != 1) {
+    if (kind != PLAYER_DEATH_FELL_OUT) {
         if (this->mIsNoControl != 0)
             return 0;
     }
@@ -7867,7 +7878,7 @@ int daPly_c::SetNoControlState(unsigned char a_, int b, unsigned char c_) {
 
 int daPly_c::IsFallingOutOfLevel() {
     if (IsState(St_DeadPit)) {
-        if (mStateStep == 1)
+        if (mStateStep == PLAYER_DEATH_FELL_OUT)
             return 1;
     }
     return 0;
@@ -8949,7 +8960,7 @@ int daPly_c::St_HurtWater_Main() {
             if (mHurtDamage)
                 mInvincibleTimer = 36;
         } else {
-            Die(8);
+            Die(PLAYER_DEATH_DROWNED);
             return 1;
         }
     }
@@ -9397,7 +9408,7 @@ int daPly_c::St_Swim_Main() {
         return 1;
     }
     if (this->GetHealth() == 0) {
-        Die(8);
+        Die(PLAYER_DEATH_DROWNED);
         return 1;
     }
     if (this->IsWaterBelowSurface() == 0) {
@@ -9943,7 +9954,7 @@ int daPly_c::UpdateSwimHealth() {
         mAirDrainCounter = 0;
         if (TakeDamage(0x100, 0) != 0) {
             DropHeldObj();
-            Die(7);
+            Die(PLAYER_DEATH_OUT_OF_AIR);
             return 1;
         }
     }
@@ -11422,7 +11433,7 @@ int daPly_c::St_WaitQuicksand_Main() {
         this->SetAnim(PLAYER_ANIM_FALL_SAND, PLAYER_ANIM_FLAG_LOOP, 0x1000, 0);
     }
     if (mSinkDepth >= 0xb4000) {
-        if (Die(3))
+        if (Die(PLAYER_DEATH_QUICKSAND))
             return 1;
     }
     CheckWaitCancels(0);
@@ -12721,7 +12732,7 @@ int daPly_c::St_BurnLava_Main() {
         if (FinishedAnim() != 0) {
             mPrevAngle.y = mAngle.y;
             if (GetHealth() == 0)
-                Die(2);
+                Die(PLAYER_DEATH_KNOCKED_DOWN);
             else
                 this->ChangeState(St_Walk);
         }
@@ -12789,7 +12800,7 @@ int daPly_c::St_BurnFire_Main() {
         u16 lvl = mStateTimer;
         if (lvl == 80 || lvl == 50 || lvl == 20) {
             if (TakeDamage(0x100, 1) != 0) {
-                Die(2);
+                Die(PLAYER_DEATH_KNOCKED_DOWN);
                 return 1;
             }
         }
@@ -12927,10 +12938,10 @@ int daPly_c::St_Electrocute_Main() {
             }
         } else {
             if ((flags & 2) != 0) {
-                Die(8);
+                Die(PLAYER_DEATH_DROWNED);
             } else {
                 mInvincibleTimer = 36;
-                if (Die(4) == 0) {
+                if (Die(PLAYER_DEATH_ELECTROCUTED) == 0) {
                     this->ChangeState(St_Walk);
                 }
             }
@@ -19180,7 +19191,7 @@ int daPly_c::CheckFallDamage() {
                     }
                     ChangeState(St_DeadHit);
                 } else {
-                    Die(2);
+                    Die(PLAYER_DEATH_KNOCKED_DOWN);
                 }
                 return 1;
             }
