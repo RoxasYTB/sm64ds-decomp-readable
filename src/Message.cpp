@@ -247,7 +247,7 @@ void Message::DisplayBootConfirmText(int arg) {
     ls = MSG_BLANK_TILE;
     MI_CpuFill16((void *)s, ls, 0x800);
     gCurrentMsgId = arg;
-    DrawCenteredLines(gCurrentMsgId == 0x29a ? 0x105 : 0xc5, 0xb0);
+    DrawCenteredLines(gCurrentMsgId == MSG_ERASE_ALL_CONFIRM ? 0x105 : 0xc5, 0xb0);
     gCurrentMsgId = MSG_YES;
     gMsgLineTiles = gMsgLineTiles << 1;
     Message_DrawCenteredLine(0x285, 0xa);

@@ -39,6 +39,10 @@
 #define MSG_SAVING          0x295
 #define MSG_SAVED           0x296
 #define MSG_DONT_SAVE       0x297
+#define MSG_ERASE_ALL_CONFIRM       0x29a /* the boot screen's erase prompt */
+#define MSG_ERASE_ALL_FINAL_CONFIRM 0x29b
+#define MSG_ERASING_ALL             0x29c
+#define MSG_ERASED_ALL              0x29d
 /* The screen entry of the cleared message layers: a blank tile. */
 #define MSG_BLANK_TILE      0x2ff
 
