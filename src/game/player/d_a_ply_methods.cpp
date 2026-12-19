@@ -2947,7 +2947,7 @@ void daPly_c::SpawnCurrentFlowParticle(Vector3_16f v) {
 
 void daPly_c::SpawnGroundDust() {
     if (mIsInShallowWater) return;
-    if (gSubSoundID == 0x2e)
+    if (gSubSoundID == NCS_BGM_MUGEN)
         return;
     if (mIsMega)
         Particle::MegaRunningSlidingDustAt(this->mPos.x, this->mPos.y, this->mPos.z);
@@ -2959,7 +2959,7 @@ void daPly_c::PlaySlideSoundAndDust() {
     if (this->mHorzSpeed == 0) return;
     if (mIsAirborne != 0) return;
     if (mIsInShallowWater != 0) return;
-    if (gSubSoundID == 0x2e)
+    if (gSubSoundID == NCS_BGM_MUGEN)
         return;
 
     if (mIsMega != 0)
@@ -2976,7 +2976,7 @@ void daPly_c::PlaySlideSoundAndDust() {
  * St_PunchKick_Main. */
 void daPly_c::SpawnMegaLandingPuff() {
     Vector3 v;
-    if (gSubSoundID == 0x2e)
+    if (gSubSoundID == NCS_BGM_MUGEN)
         return;
     if (mIsMega == 0) {
         SpawnGroundPuffHere(0);
@@ -12601,7 +12601,7 @@ void daPly_c::UpdateRunDust() {
     extern u16 gControllerInputsHeld[];
     if (mIsInShallowWater != 0)
         return;
-    if (gSubSoundID == 0x2e)
+    if (gSubSoundID == NCS_BGM_MUGEN)
         return;
 
     if (mHorzSpeed < ScaleByCharFactor(FX32_CONST(36))) {
@@ -12747,7 +12747,7 @@ void daPly_c::PlayLandingEffects() {
             Sound_PlayAtWithPitch(NCS_SEQARC_PLAYER, NCS_SE_PT_METAL_WALK_W, &mCamSpacePos, mHorzSpeed);
         }
     }
-    if (gSubSoundID == 0x2e)
+    if (gSubSoundID == NCS_BGM_MUGEN)
         return;
     id = -1;
     if (mGroundSoundType != 6) {
