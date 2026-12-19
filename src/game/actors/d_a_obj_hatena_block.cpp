@@ -128,6 +128,8 @@ enum daObjHatenaBlock_c_AssetId {
 #include "sound_data.h"
 #include "Sublevel.h"
 
+#define OBJ_HATENA_BLOCK_NUM_PRIZE_KINDS 4   /* entries of sHatenaBlockPrizeSpawners / sHatenaBlockVsPrizeSpawners rows */
+
 #define OBJ_HATENA_BLOCK_STAR_MARKER_TYPE 2 /* TrackStar's marker type */
 
 /* The last argument of each model's SetFile. */
@@ -755,27 +757,27 @@ void daObjHatenaBlock_c::UpdateBouncing() {
         break;
     }
     ch = mHitterParam;
-    if (ch < 0) ch = 0; else if (ch > 3) ch = 3;
+    if (ch < 0) ch = 0; else if (ch > OBJ_HATENA_BLOCK_NUM_PRIZE_KINDS - 1) ch = OBJ_HATENA_BLOCK_NUM_PRIZE_KINDS - 1;
     typ = actorID;
     switch (typ - ACTOR_HATENA_BLOCK) {
     case BLOCK_KIND_ITEM: {   /* ITEM_BLOCK */
-        PMF (*tbl)[4] = sHatenaBlockPrizeSpawners;
+        PMF (*tbl)[OBJ_HATENA_BLOCK_NUM_PRIZE_KINDS] = sHatenaBlockPrizeSpawners;
         u8 content = mContentType;
         (this->*tbl[content][0])();
         break;
     }
     case BLOCK_KIND_VS_ITEM: {   /* VS_ITEM_BLOCK */
-        PMF (*tbl)[4] = sHatenaBlockVsPrizeSpawners;
+        PMF (*tbl)[OBJ_HATENA_BLOCK_NUM_PRIZE_KINDS] = sHatenaBlockVsPrizeSpawners;
         u8 content = mContentType;
-        if (ch >= 4) ch = 0;
+        if (ch >= OBJ_HATENA_BLOCK_NUM_PRIZE_KINDS) ch = 0;
         (this->*tbl[content][ch])();
         break;
     }
     case BLOCK_KIND_HATENA:     /* HATENA_BLOCK */
         if (SaveData::HasPlayerLostCap() == 0 || gCurrentSublevel == SUBLEVEL_HABATAKE) {
-            PMF (*tbl)[4] = sHatenaBlockPrizeSpawners;
+            PMF (*tbl)[OBJ_HATENA_BLOCK_NUM_PRIZE_KINDS] = sHatenaBlockPrizeSpawners;
             u8 content = mContentType;
-            if (ch >= 4) ch = 0;
+            if (ch >= OBJ_HATENA_BLOCK_NUM_PRIZE_KINDS) ch = 0;
             (this->*tbl[content][ch])();
         } else {
             SpawnPrizeBobOmb();
