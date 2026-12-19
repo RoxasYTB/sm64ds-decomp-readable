@@ -68,6 +68,11 @@ static inline int FS_IsBusy(const FSFile *p_file) {
 
 #define HW_SYSTEM_CLOCK 33514000
 
+/* Link step timeouts, in frames (Link_StepWireless, Link_Init). */
+#define LINK_STEP_TIMEOUT  300  /* a step once the link is up */
+#define LINK_START_TIMEOUT 1200 /* the first step, a download-play child joining */
+#define LINK_WAIT_TIMEOUT  600  /* Link_Init's handshake and load waits */
+
 typedef struct {
     int start;
     int end;
@@ -2457,13 +2462,13 @@ void Link_StepWireless(void) {
         gLinkNeedsBuffers = 0;
     }
     synced = 0;
-    timeout = gLinkInitialized != 0 ? 300 : 1200;
-    gLinkStatusFlags |= 0x2000;
+    timeout = gLinkInitialized != 0 ? LINK_STEP_TIMEOUT : LINK_START_TIMEOUT;
+    gLinkStatusFlags |= LINK_STATUS_BUSY;
     gLinkStatusFlags &= 0xF0FF;
-    gLinkStatusFlags |= (gLinkChannel << 8) & 0xF00;
+    gLinkStatusFlags |= (gLinkChannel << 8) & LINK_STATUS_CHANNEL_MASK;
     while (!synced && timeout != 0) {
         if (gProfileExchangeCountdown != 0) {
-            if (gLinkStatusFlags & 0x4000) {
+            if (gLinkStatusFlags & LINK_STATUS_RECEIVED) {
                 gProfileExchangeCountdown--;
             }
             if (gProfileExchangeCountdown != 0) {
@@ -2472,7 +2477,7 @@ void Link_StepWireless(void) {
                 } else {
                     chunk = gProfileExchangeCountdown - 1;
                 }
-                gLocalInputRecord.flags |= 1;
+                gLocalInputRecord.flags |= INPUT_RECORD_WAITING;
                 MI_CpuCopy8(&gLocalInputRecord.flags, gLinkSendPacket, 2);
                 MI_CpuCopy8(&chunk, &gLinkSendPacket[0x2], 1);
                 MI_CpuCopy8(&gPlayerProfiles[chunk], &gLinkSendPacket[0x3], 0x16);
@@ -2513,21 +2518,21 @@ void Link_StepWireless(void) {
         case WIRELESS_PARENT:
             synced = Wireless_StepDataSharing(gLinkSendPacket, &sendStatus);
             if (synced != 0) {
-                gLinkStatusFlags |= 0xC000;
+                gLinkStatusFlags |= LINK_STATUS_RECEIVED | LINK_STATUS_SHARING;
             }
-            if (gPlayerInputRecords[0].flags & 0x2000) {
+            if (gPlayerInputRecords[0].flags & INPUT_RECORD_LOAD_SIGNAL) {
                 synced = 1;
             }
             break;
         case WIRELESS_CHILD:
-            if ((gLocalInputRecord.flags & 0x4000) && (gPlayerInputRecords[0].flags & 0x2000)) {
+            if ((gLocalInputRecord.flags & INPUT_RECORD_LOAD_REQUEST) && (gPlayerInputRecords[0].flags & INPUT_RECORD_LOAD_SIGNAL)) {
                 synced = 1;
             } else {
                 synced = Wireless_StepDataSharing(gLinkSendPacket, &sendStatus);
                 if (synced != 0) {
-                    gLinkStatusFlags |= 0xC000;
+                    gLinkStatusFlags |= LINK_STATUS_RECEIVED | LINK_STATUS_SHARING;
                 }
-                if (gLocalInputRecord.flags & 0x4000) {
+                if (gLocalInputRecord.flags & INPUT_RECORD_LOAD_REQUEST) {
                     synced = 1;
                 }
             }
@@ -2536,15 +2541,15 @@ void Link_StepWireless(void) {
             synced = 0;
             break;
         }
-        if (gLinkStatusFlags & 0x4000) {
+        if (gLinkStatusFlags & LINK_STATUS_RECEIVED) {
             gLinkLocalPlayerId = Wireless_GetAid();
             gLinkPresentPlayerCount = 0;
-            timeout = 300;
+            timeout = LINK_STEP_TIMEOUT;
             hostPkt = (u8 *)Wireless_GetSharedData(0);
             if (hostPkt != 0) {
                 MI_CpuCopy8(hostPkt, &gPlayerInputRecords[0].flags, 2);
-                if (gPlayerInputRecords[0].flags & 0x8000) {
-                    if (gPlayerInputRecords[0].flags & 1) {
+                if (gPlayerInputRecords[0].flags & INPUT_RECORD_PRESENT) {
+                    if (gPlayerInputRecords[0].flags & INPUT_RECORD_WAITING) {
                         if (gLinkLocalPlayerId != 0) {
                             MI_CpuCopy8(hostPkt + 2, &chunk, 1);
                             switch (chunk) {
@@ -2576,7 +2581,7 @@ void Link_StepWireless(void) {
                             MI_CpuClear8(&gPlayerInputRecords[aid], sizeof(PlayerInputRecord));
                             if (pkt != 0) {
                                 MI_CpuCopy8(pkt, &gPlayerInputRecords[aid].flags, 2);
-                                if (gPlayerInputRecords[aid].flags & 0x8000) {
+                                if (gPlayerInputRecords[aid].flags & INPUT_RECORD_PRESENT) {
                                     gLinkPresentPlayerCount++;
                                     MI_CpuCopy8(pkt + 2, &gPlayerInputRecords[aid].frame, 4);
                                     MI_CpuCopy8(pkt + 6, &gPlayerInputRecords[aid].keys, 2);
@@ -2592,7 +2597,7 @@ void Link_StepWireless(void) {
                                 }
                             }
                         }
-                        if (gPlayerInputRecords[gLinkLocalPlayerId].flags & 0x8000) {
+                        if (gPlayerInputRecords[gLinkLocalPlayerId].flags & INPUT_RECORD_PRESENT) {
                             if (gLinkLocalPlayerId == 0) {
                                 if (gProfileExchangeCountdown == 0) {
                                     peers = gLinkPresentPlayerCount;
@@ -2600,7 +2605,7 @@ void Link_StepWireless(void) {
                                         allReady = 1;
                                         for (rdyRec = &gPlayerInputRecords[1], rdyIdx = 1; rdyIdx < 4;
                                              rdyRec++, rdyIdx++) {
-                                            if ((rdyRec->flags & 0x8000) && !(rdyRec->flags & 1)) {
+                                            if ((rdyRec->flags & INPUT_RECORD_PRESENT) && !(rdyRec->flags & INPUT_RECORD_WAITING)) {
                                                 allReady = 0;
                                                 break;
                                             }
@@ -2627,31 +2632,31 @@ void Link_StepWireless(void) {
                                     allIn = 1;
                                     for (inRec = &gPlayerInputRecords[1], inIdx = 1; inIdx < 4;
                                          inRec++, inIdx++) {
-                                        if ((inRec->flags & 0x8000) && !(inRec->flags & 0x4000)) {
+                                        if ((inRec->flags & INPUT_RECORD_PRESENT) && !(inRec->flags & INPUT_RECORD_LOAD_REQUEST)) {
                                             allIn = 0;
                                             break;
                                         }
                                     }
-                                    if ((allIn != 0) && !(gPlayerInputRecords[0].flags & 0x2000) &&
-                                        !(gLocalInputRecord.flags & 0x2000)) {
+                                    if ((allIn != 0) && !(gPlayerInputRecords[0].flags & INPUT_RECORD_LOAD_SIGNAL) &&
+                                        !(gLocalInputRecord.flags & INPUT_RECORD_LOAD_SIGNAL)) {
                                         if (gLinkPresentPlayerCount > 2) {
                                             WFS_EnableSync(WFS_GetCurrentBitmap());
                                         }
                                         gWirelessEntryOpen = 0;
                                         while (Wireless_SetEntry() != 1) {
                                         }
-                                        gLocalInputRecord.flags |= 0x2000;
+                                        gLocalInputRecord.flags |= INPUT_RECORD_LOAD_SIGNAL;
                                     }
                                     anyIn = 0;
                                     for (anyRec = &gPlayerInputRecords[1], anyIdx = 1; anyIdx < 4;
                                          anyRec++, anyIdx++) {
-                                        if ((anyRec->flags & 0x8000) && (anyRec->flags & 0x4000)) {
+                                        if ((anyRec->flags & INPUT_RECORD_PRESENT) && (anyRec->flags & INPUT_RECORD_LOAD_REQUEST)) {
                                             anyIn = 1;
                                             break;
                                         }
                                     }
-                                    if ((anyIn == 0) && (gPlayerInputRecords[0].flags & 0x2000) &&
-                                        (gLocalInputRecord.flags & 0x2000)) {
+                                    if ((anyIn == 0) && (gPlayerInputRecords[0].flags & INPUT_RECORD_LOAD_SIGNAL) &&
+                                        (gLocalInputRecord.flags & INPUT_RECORD_LOAD_SIGNAL)) {
                                         gWirelessEntryOpen = 1;
                                         while (Wireless_SetEntry() != 1) {
                                         }
@@ -2661,10 +2666,10 @@ void Link_StepWireless(void) {
                             }
                             for (frameRec = gPlayerInputRecords, frameIdx = 0; frameIdx < 4;
                                  frameRec++, frameIdx++) {
-                                if ((frameRec->flags & 0x8000) &&
+                                if ((frameRec->flags & INPUT_RECORD_PRESENT) &&
                                     (frameRec->frame != gPlayerInputRecords[gLinkLocalPlayerId].frame)) {
                                     gLocalInputRecord.frame = gPlayerInputRecords[0].frame;
-                                    gLinkStatusFlags |= 2;
+                                    gLinkStatusFlags |= LINK_STATUS_FRAME_MISMATCH;
                                     if (gLinkResyncCountdown == 0) {
                                         synced = 0;
                                     }
@@ -2687,7 +2692,7 @@ void Link_StepWireless(void) {
         }
         if (synced == 0) {
             WaitForVBlank_Veneer();
-            if (gLinkStatusFlags & 0x4000) {
+            if (gLinkStatusFlags & LINK_STATUS_RECEIVED) {
                 WaitForVBlank_Veneer();
             }
         }
@@ -2696,21 +2701,21 @@ void Link_StepWireless(void) {
     if (timeout != 0) {
         own = &gPlayerInputRecords[gLinkLocalPlayerId];
         for (verIdx = 0, verRec = gPlayerInputRecords; verIdx < 4; verIdx++, verRec++) {
-            if (verRec->flags & 0x8000) {
+            if (verRec->flags & INPUT_RECORD_PRESENT) {
                 if (verRec->settings[LINK_BYTE_SYNC_POSITION] !=
                     own->settings[LINK_BYTE_SYNC_POSITION]) {
-                    gLinkStatusFlags |= 8;
+                    gLinkStatusFlags |= LINK_STATUS_POSITION_DESYNC;
                     break;
                 } else if (verRec->settings[LINK_BYTE_SYNC_WINGS] !=
                            own->settings[LINK_BYTE_SYNC_WINGS]) {
                     /* LINK_BYTE_SYNC_WINGS is LINK_BYTE_SYNC_POSITION on the cartridge
                        (LinkSettings.h), so this never fires. */
-                    gLinkStatusFlags |= 0x10;
+                    gLinkStatusFlags |= LINK_STATUS_WINGS_DESYNC;
                     break;
                 }
             }
         }
-        if ((gPlayerInputRecords[0].flags & 0x2000) || (gLocalInputRecord.flags & 0x4000)) {
+        if ((gPlayerInputRecords[0].flags & INPUT_RECORD_LOAD_SIGNAL) || (gLocalInputRecord.flags & INPUT_RECORD_LOAD_REQUEST)) {
             gLinkResyncCountdown = 3;
         }
         if (gLinkResyncCountdown != 0) {
@@ -2726,12 +2731,12 @@ void Link_StepWireless(void) {
         }
         allEnd = 1;
         for (endIdx = 0, endRec = gPlayerInputRecords; endIdx < 4; endIdx++, endRec++) {
-            if ((endRec->flags & 0x8000) && !(endRec->flags & 0x1000)) {
+            if ((endRec->flags & INPUT_RECORD_PRESENT) && !(endRec->flags & INPUT_RECORD_HANDSHAKE)) {
                 allEnd = 0;
                 break;
             }
         }
-        if (!(gLocalInputRecord.flags & 0x1000)) {
+        if (!(gLocalInputRecord.flags & INPUT_RECORD_HANDSHAKE)) {
             return;
         }
         if (allEnd == 0) {
@@ -2742,7 +2747,7 @@ void Link_StepWireless(void) {
         return;
     }
     gLinkMode = LINK_MODE_LOCAL;
-    gLinkStatusFlags |= 1;
+    gLinkStatusFlags |= LINK_STATUS_FAILED;
 }
 
 /* The parent state callback Link_StepDownloadPlayParent installs
@@ -2814,7 +2819,7 @@ void Link_StepDownloadPlayParent(void) {
          (u32)MB_CommGetChildrenNumber() < 1)) {
         gDownloadPlayStopRequest = 1;
         gDownloadPlayParentStep = 6;
-        gLinkStatusFlags |= 4;
+        gLinkStatusFlags |= LINK_STATUS_PLAYERS_CHANGED;
     }
 
     switch (gDownloadPlayParentStep) {
@@ -3018,7 +3023,7 @@ void Link_StepDownloadPlayParent(void) {
         int i;
 
         gLinkStatusFlags &= 0xF0FF;
-        gLinkStatusFlags |= (gLinkChannel << 8) & 0xF00;
+        gLinkStatusFlags |= (gLinkChannel << 8) & LINK_STATUS_CHANNEL_MASK;
         gPlayerInputRecords[0].flags = gPlayerInputRecords[1].flags = gPlayerInputRecords[2].flags =
             gPlayerInputRecords[3].flags = gLocalInputRecord.flags;
         gPlayerInputRecords[0].keys = gPlayerInputRecords[1].keys = gPlayerInputRecords[2].keys =
@@ -3078,7 +3083,7 @@ void Link_Step(void) {
     gLocalInputRecord.touch.y = sample.y;
     gLocalInputRecord.touch.touch = sample.touch;
     gLocalInputRecord.touch.validity = sample.validity;
-    gLocalInputRecord.flags |= 0x8000;
+    gLocalInputRecord.flags |= INPUT_RECORD_PRESENT;
 
     sel = gLinkMode;
     switch (sel) {
@@ -3163,58 +3168,58 @@ void Link_Init(void *parentParam, const void *gameRegistry) {
         int count;
 
         gLinkMode = LINK_MODE_CHILD;
-        count = 1200;
+        count = LINK_START_TIMEOUT;
         while (!(WFS_GetStatus() == 2 && gLinkPresentPlayerCount == gLinkPostedPlayerCount && gLinkPostedPlayerCount != 0) &&
                count != 0) {
-            gLinkStatusFlags |= 0x2000;
+            gLinkStatusFlags |= LINK_STATUS_BUSY;
             WaitForVBlank_Veneer();
             Link_Step();
             count--;
         }
         if (count == 0) {
-            gLinkStatusFlags |= 1;
+            gLinkStatusFlags |= LINK_STATUS_FAILED;
             Wireless_Shutdown();
             OS_SleepThread(0);
         }
 
-        count = 600;
-        gLocalInputRecord.flags |= 1;
-        while ((gLocalInputRecord.flags & 1) && count != 0) {
-            gLinkStatusFlags |= 0x2000;
+        count = LINK_WAIT_TIMEOUT;
+        gLocalInputRecord.flags |= INPUT_RECORD_WAITING;
+        while ((gLocalInputRecord.flags & INPUT_RECORD_WAITING) && count != 0) {
+            gLinkStatusFlags |= LINK_STATUS_BUSY;
             WaitForVBlank_Veneer();
             Link_Step();
             count--;
         }
         if (count == 0) {
-            gLinkStatusFlags |= 1;
+            gLinkStatusFlags |= LINK_STATUS_FAILED;
             Wireless_Shutdown();
             OS_SleepThread(0);
         }
 
         Link_ClearHandshakeLatch();
-        count = 600;
+        count = LINK_WAIT_TIMEOUT;
         while (Link_PollHandshake() == 0 && count != 0) {
-            gLinkStatusFlags |= 0x2000;
+            gLinkStatusFlags |= LINK_STATUS_BUSY;
             WaitForVBlank_Veneer();
             Link_Step();
             count--;
         }
         if (count == 0) {
-            gLinkStatusFlags |= 1;
+            gLinkStatusFlags |= LINK_STATUS_FAILED;
             Wireless_Shutdown();
             OS_SleepThread(0);
         }
 
         Link_RaiseLoadRequest();
-        count = 600;
+        count = LINK_WAIT_TIMEOUT;
         while (Link_IsLoadSignalRaised() == 0 && count != 0) {
-            gLinkStatusFlags |= 0x2000;
+            gLinkStatusFlags |= LINK_STATUS_BUSY;
             WaitForVBlank_Veneer();
             Link_Step();
             count--;
         }
         if (count == 0) {
-            gLinkStatusFlags |= 1;
+            gLinkStatusFlags |= LINK_STATUS_FAILED;
             Wireless_Shutdown();
             OS_SleepThread(0);
         }
@@ -3365,7 +3370,7 @@ int Link_IsNotHost(void) {
 /* Whether player i's record has flag 0x8000 (Link_Step sets it in each
  * frame's local record, gLocalInputRecord). */
 int Link_IsPlayerPresent(int i) {
-    return (gPlayerInputRecords[i].flags & 0x8000) != 0;
+    return (gPlayerInputRecords[i].flags & INPUT_RECORD_PRESENT) != 0;
 }
 
 /* Drop the load request, flag 0x4000 of this console's input record
@@ -3379,14 +3384,14 @@ void Link_DropLoadRequest(void) {
    (Link_StepWireless), which Link_IsLoadSignalRaised reads. dScEntry_c::EnterMatchLoading
    and Link_Init raise it; Link_DropLoadRequest drops it. */
 void Link_RaiseLoadRequest(void) {
-    gLocalInputRecord.flags |= 0x4000;
+    gLocalInputRecord.flags |= INPUT_RECORD_LOAD_REQUEST;
 }
 
 /* Flag 0x2000 of player 0's input record (gPlayerInputRecords[0].flags): the load
    signal player 0 raises once every present child has posted its load
    request (Link_RaiseLoadRequest), and drops when none has. */
 int Link_IsLoadSignalRaised(void) {
-    return (gPlayerInputRecords[0].flags & 0x2000) != 0;
+    return (gPlayerInputRecords[0].flags & INPUT_RECORD_LOAD_SIGNAL) != 0;
 }
 
 /* Raise gDownloadPlayWaitReleased, the flag the mode-3 link step (Link_StepDownloadPlayParent)
@@ -3424,7 +3429,7 @@ int GetOwnerLanguage(void) {
 /* Raise the link handshake flag, 0x1000 of this console's input record
    (Session_ArmHandshake; Link_PollHandshake polls it). */
 void Link_RaiseHandshakeFlag(void) {
-    gLocalInputRecord.flags |= 0x1000;
+    gLocalInputRecord.flags |= INPUT_RECORD_HANDSHAKE;
 }
 
 /* Clear the link handshake's passed latch (Session_ArmHandshake). */
@@ -3437,7 +3442,7 @@ void Link_ClearHandshakeLatch(void) {
    latch, once Link_StepWireless has set gLinkHandshakePassed -- which it does when every
    present player's record carries 0x1000. */
 int Link_PollHandshake(void) {
-    gLocalInputRecord.flags |= 0x1000;
+    gLocalInputRecord.flags |= INPUT_RECORD_HANDSHAKE;
     if (gLinkHandshakePassed != 0) {
         gLinkHandshakePassed = 0;
         return 1;
@@ -3452,7 +3457,7 @@ int Link_PollHandshake(void) {
 int Link_CheckFileResult(int arg) {
     if (arg != 0)
         return 1;
-    gLinkStatusFlags |= 0x80;
+    gLinkStatusFlags |= LINK_STATUS_FILE_READ_FAILED;
     return MB_IsMultiBootChild() != 0;
 }
 
@@ -3460,7 +3465,7 @@ int Link_CheckFileResult(int arg) {
    set by Link_CheckFileResult). LoadOverlay, UnloadOverlay and UnloadOverlayIfLoaded
    then leave the overlay's RAM alone, and dScMb_c waits on it. */
 int Link_HasFileReadFailed(void) {
-    return (gLinkStatusFlags & 0x80) != 0;
+    return (gLinkStatusFlags & LINK_STATUS_FILE_READ_FAILED) != 0;
 }
 
 } /* extern "C" */

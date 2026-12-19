@@ -8,23 +8,36 @@
 #include "nitro/mi/memory.h"
 #include "nitro/snd/interface.h"
 #include "CaptureEffect.h"
+#include "sound_data.h"
+
+#define CAPTURE_SURROUND_DECAY 0x3000
+#define CAPTURE_SAMPLE_RATE    32000
+
+/* Dynamic music: two track groups per sequence ramp to and from silence. */
+#define NUM_MUSIC_TRACK_FADES  2
+#define MUSIC_TRACK_VOLUME_MAX 0x7f000 /* 0x7f, Q12 */
+#define WATER_TRACKS_BASE   0x0003
+#define WATER_TRACKS_EXTRA  0x3ffc
+#define OBAKE_TRACKS        0x0070
+#define DUNGEON_TRACKS_MAIN 0x0008
+#define DUNGEON_TRACKS_ALT  0x0100
 
 extern "C" int NNS_SndCaptureStartEffect(void *buffer, unsigned int size, int format, int rate,
                                          int interval, void *callback, void *arg);
 
-u16 sTrackFadeTracks[2];
-int sTrackFadeSteps[2];
-int sTrackFadeTargets[2];
-int sTrackFadeVolumes[2];
+u16 sTrackFadeTracks[NUM_MUSIC_TRACK_FADES];
+int sTrackFadeSteps[NUM_MUSIC_TRACK_FADES];
+int sTrackFadeTargets[NUM_MUSIC_TRACK_FADES];
+int sTrackFadeVolumes[NUM_MUSIC_TRACK_FADES];
 CaptureEffect gCaptureEffect;
 
 extern "C" void CaptureEffect_Start(void *buffer, int size, int mode) {
     volatile unsigned short fill = 0;
     MI_CpuFill16(&gCaptureEffect.work, fill, sizeof(gCaptureEffect.work));
     gCaptureEffect.kind = mode;
-    if (mode == 1)
-        SNDi_SetSurroundDecay(0x3000);
-    NNS_SndCaptureStartEffect(buffer, size, 0, 32000, 2, (void *)CaptureEffect_Callback, &gCaptureEffect);
+    if (mode == CAPTURE_EFFECT_SURROUND)
+        SNDi_SetSurroundDecay(CAPTURE_SURROUND_DECAY);
+    NNS_SndCaptureStartEffect(buffer, size, 0, CAPTURE_SAMPLE_RATE, 2, (void *)CaptureEffect_Callback, &gCaptureEffect);
 }
 
 void CaptureEffect_SetKind(int kind) {
@@ -33,7 +46,7 @@ void CaptureEffect_SetKind(int kind) {
     OSIntrMode savedIRQ;
     if (kind == current)
         return;
-    if (current == 1) {
+    if (current == CAPTURE_EFFECT_SURROUND) {
         SNDi_SetSurroundDecay(0);
     }
     savedIRQ = OS_DisableInterrupts();
@@ -41,8 +54,8 @@ void CaptureEffect_SetKind(int kind) {
     MI_CpuFill16(&gCaptureEffect.work, fill, sizeof(gCaptureEffect.work));
     gCaptureEffect.kind = kind;
     OS_RestoreInterrupts(savedIRQ);
-    if (kind == 1) {
-        SNDi_SetSurroundDecay(0x3000);
+    if (kind == CAPTURE_EFFECT_SURROUND) {
+        SNDi_SetSurroundDecay(CAPTURE_SURROUND_DECAY);
     }
 }
 
@@ -51,12 +64,12 @@ extern "C" void CaptureEffect_Callback(s16 *left, s16 *right, unsigned int len, 
     if (ctx->fn)
         ctx->fn(left, right, len, format, ctx->arg);
     switch (ctx->kind) {
-    case 0:
+    case CAPTURE_EFFECT_NONE:
         return;
-    case 1:
+    case CAPTURE_EFFECT_SURROUND:
         CaptureEffect_ApplySurround(left, right, len, ctx);
         return;
-    case 2:
+    case CAPTURE_EFFECT_ECHO:
         CaptureEffect_ApplyEcho(left, right, len, ctx);
         return;
     }
@@ -129,8 +142,8 @@ extern "C" void CaptureEffect_ApplyEcho(s16 *p0, s16 *p1, u32 len, CaptureEffect
     int shift;
     int i;
 
-    while (n > pos + 24) {
-        for (j = 0; j < 24; j++) {
+    while (n > pos + CAPTURE_ECHO_LENGTH) {
+        for (j = 0; j < CAPTURE_ECHO_LENGTH; j++) {
             int idx = j + pos;
             int v0 = p0[idx] + st->work.echo[j].l;
             int v1 = p1[idx] + st->work.echo[j].r;
@@ -152,7 +165,7 @@ extern "C" void CaptureEffect_ApplyEcho(s16 *p0, s16 *p1, u32 len, CaptureEffect
             st->work.echo[j].l = (v1 + 1) >> 2;
             st->work.echo[j].r = (v0 + 1) >> 2;
         }
-        pos += 24;
+        pos += CAPTURE_ECHO_LENGTH;
     }
 
     rem = n - pos;
@@ -192,11 +205,11 @@ extern "C" void CaptureEffect_ApplyEcho(s16 *p0, s16 *p1, u32 len, CaptureEffect
 }
 
 extern "C" void MusicTrackFades_Reset(void) {
-    sTrackFadeVolumes[0] = 0x7f000;
-    sTrackFadeTargets[0] = 0x7f000;
+    sTrackFadeVolumes[0] = MUSIC_TRACK_VOLUME_MAX;
+    sTrackFadeTargets[0] = MUSIC_TRACK_VOLUME_MAX;
     sTrackFadeSteps[0] = 0;
-    sTrackFadeVolumes[1] = 0x7f000;
-    sTrackFadeTargets[1] = 0x7f000;
+    sTrackFadeVolumes[1] = MUSIC_TRACK_VOLUME_MAX;
+    sTrackFadeTargets[1] = MUSIC_TRACK_VOLUME_MAX;
     sTrackFadeSteps[1] = 0;
 }
 
@@ -218,65 +231,65 @@ extern "C" void MusicTrackFades_FadeToMode(NNSSndHandle *a, int mode) {
 
     id = p->seqNo;
 
-    if (mode == 0) {
-        if (id != 0x3b)
+    if (mode == MUSIC_TRACK_MODE_WATER_BASE) {
+        if (id != NCS_BGM_WATER)
             return;
-        sTrackFadeTargets[0] = 0x7f000;
+        sTrackFadeTargets[0] = MUSIC_TRACK_VOLUME_MAX;
         sTrackFadeSteps[0] = sTrackFadeStepModes0And1;
-        sTrackFadeTracks[0] = 3;
+        sTrackFadeTracks[0] = WATER_TRACKS_BASE;
         sTrackFadeTargets[1] = 0;
         sTrackFadeSteps[1] = -sTrackFadeStepModes0And1;
-        sTrackFadeTracks[1] = 0x3ffc;
-    } else if (mode == 1) {
-        if (id != 0x3b)
+        sTrackFadeTracks[1] = WATER_TRACKS_EXTRA;
+    } else if (mode == MUSIC_TRACK_MODE_WATER_SILENT) {
+        if (id != NCS_BGM_WATER)
             return;
         sTrackFadeTargets[0] = 0;
         sTrackFadeSteps[0] = -sTrackFadeStepModes0And1;
-        sTrackFadeTracks[0] = 3;
+        sTrackFadeTracks[0] = WATER_TRACKS_BASE;
         sTrackFadeTargets[1] = 0;
         sTrackFadeSteps[1] = -sTrackFadeStepModes0And1;
-        sTrackFadeTracks[1] = 0x3ffc;
-    } else if (mode == 2) {
-        if (id != 0x3b)
+        sTrackFadeTracks[1] = WATER_TRACKS_EXTRA;
+    } else if (mode == MUSIC_TRACK_MODE_WATER_FULL) {
+        if (id != NCS_BGM_WATER)
             return;
-        sTrackFadeTargets[0] = 0x7f000;
+        sTrackFadeTargets[0] = MUSIC_TRACK_VOLUME_MAX;
         sTrackFadeSteps[0] = sTrackFadeStepMode2;
-        sTrackFadeTracks[0] = 3;
-        sTrackFadeTargets[1] = 0x7f000;
+        sTrackFadeTracks[0] = WATER_TRACKS_BASE;
+        sTrackFadeTargets[1] = MUSIC_TRACK_VOLUME_MAX;
         sTrackFadeSteps[1] = sTrackFadeStepMode2;
-        sTrackFadeTracks[1] = 0x3ffc;
-    } else if (mode == 3) {
-        if (id != 0x3d)
+        sTrackFadeTracks[1] = WATER_TRACKS_EXTRA;
+    } else if (mode == MUSIC_TRACK_MODE_OBAKE_ON) {
+        if (id != NCS_BGM_OBAKE)
             return;
-        sTrackFadeTargets[0] = 0x7f000;
+        sTrackFadeTargets[0] = MUSIC_TRACK_VOLUME_MAX;
         sTrackFadeSteps[0] = sTrackFadeStepMode3;
-        sTrackFadeTracks[0] = 0x70;
-    } else if (mode == 4) {
-        if (id != 0x3d)
+        sTrackFadeTracks[0] = OBAKE_TRACKS;
+    } else if (mode == MUSIC_TRACK_MODE_OBAKE_OFF) {
+        if (id != NCS_BGM_OBAKE)
             return;
         sTrackFadeTargets[0] = 0;
         sTrackFadeSteps[0] = -sTrackFadeStepMode4;
-        sTrackFadeTracks[0] = 0x70;
-    } else if (mode == 5) {
-        if (id != 0x3e)
+        sTrackFadeTracks[0] = OBAKE_TRACKS;
+    } else if (mode == MUSIC_TRACK_MODE_DUNGEON_ALT) {
+        if (id != NCS_BGM_DUNGEON)
             return;
         sTrackFadeTargets[0] = 0;
         sTrackFadeSteps[0] = -sTrackFadeStepModes5And6;
-        sTrackFadeTracks[0] = 8;
-        sTrackFadeTargets[1] = 0x7f000;
+        sTrackFadeTracks[0] = DUNGEON_TRACKS_MAIN;
+        sTrackFadeTargets[1] = MUSIC_TRACK_VOLUME_MAX;
         sTrackFadeSteps[1] = sTrackFadeStepModes5And6;
-        sTrackFadeTracks[1] = 0x100;
+        sTrackFadeTracks[1] = DUNGEON_TRACKS_ALT;
     } else {
-        if (mode != 6)
+        if (mode != MUSIC_TRACK_MODE_DUNGEON_MAIN)
             return;
-        if (id != 0x3e)
+        if (id != NCS_BGM_DUNGEON)
             return;
-        sTrackFadeTargets[0] = 0x7f000;
+        sTrackFadeTargets[0] = MUSIC_TRACK_VOLUME_MAX;
         sTrackFadeSteps[0] = sTrackFadeStepModes5And6;
-        sTrackFadeTracks[0] = 8;
+        sTrackFadeTracks[0] = DUNGEON_TRACKS_MAIN;
         sTrackFadeTargets[1] = 0;
         sTrackFadeSteps[1] = -sTrackFadeStepModes5And6;
-        sTrackFadeTracks[1] = 0x100;
+        sTrackFadeTracks[1] = DUNGEON_TRACKS_ALT;
     }
 }
 
@@ -300,76 +313,76 @@ extern "C" void MusicTrackFades_SetMode(NNSSndHandle *a, int mode) {
 
     id = p->seqNo;
 
-    if (mode == 0) {
-        if (id != 0x3b)
+    if (mode == MUSIC_TRACK_MODE_WATER_BASE) {
+        if (id != NCS_BGM_WATER)
             return;
-        sTrackFadeVolumes[0] = 0x7f000;
+        sTrackFadeVolumes[0] = MUSIC_TRACK_VOLUME_MAX;
         sTrackFadeSteps[0] = 0;
-        sTrackFadeTracks[0] = 3;
+        sTrackFadeTracks[0] = WATER_TRACKS_BASE;
         sTrackFadeVolumes[1] = 0;
         sTrackFadeSteps[1] = 0;
-        sTrackFadeTracks[1] = 0x3ffc;
-    } else if (mode == 1) {
-        if (id != 0x3b)
+        sTrackFadeTracks[1] = WATER_TRACKS_EXTRA;
+    } else if (mode == MUSIC_TRACK_MODE_WATER_SILENT) {
+        if (id != NCS_BGM_WATER)
             return;
         sTrackFadeVolumes[0] = 0;
         sTrackFadeSteps[0] = 0;
-        sTrackFadeTracks[0] = 3;
+        sTrackFadeTracks[0] = WATER_TRACKS_BASE;
         sTrackFadeVolumes[1] = 0;
         sTrackFadeSteps[1] = 0;
-        sTrackFadeTracks[1] = 0x3ffc;
-    } else if (mode == 2) {
-        if (id != 0x3b)
+        sTrackFadeTracks[1] = WATER_TRACKS_EXTRA;
+    } else if (mode == MUSIC_TRACK_MODE_WATER_FULL) {
+        if (id != NCS_BGM_WATER)
             return;
-        sTrackFadeVolumes[0] = 0x7f000;
+        sTrackFadeVolumes[0] = MUSIC_TRACK_VOLUME_MAX;
         sTrackFadeSteps[0] = 0;
-        sTrackFadeTracks[0] = 3;
-        sTrackFadeVolumes[1] = 0x7f000;
+        sTrackFadeTracks[0] = WATER_TRACKS_BASE;
+        sTrackFadeVolumes[1] = MUSIC_TRACK_VOLUME_MAX;
         sTrackFadeSteps[1] = 0;
-        sTrackFadeTracks[1] = 0x3ffc;
-    } else if (mode == 3) {
-        if (id != 0x3d)
+        sTrackFadeTracks[1] = WATER_TRACKS_EXTRA;
+    } else if (mode == MUSIC_TRACK_MODE_OBAKE_ON) {
+        if (id != NCS_BGM_OBAKE)
             return;
-        sTrackFadeVolumes[0] = 0x7f000;
+        sTrackFadeVolumes[0] = MUSIC_TRACK_VOLUME_MAX;
         sTrackFadeSteps[0] = 0;
-        sTrackFadeTracks[0] = 0x70;
+        sTrackFadeTracks[0] = OBAKE_TRACKS;
         sTrackFadeSteps[1] = 0;
         sTrackFadeTracks[1] = 0;
-    } else if (mode == 4) {
-        if (id != 0x3d)
+    } else if (mode == MUSIC_TRACK_MODE_OBAKE_OFF) {
+        if (id != NCS_BGM_OBAKE)
             return;
         sTrackFadeVolumes[0] = 0;
         sTrackFadeSteps[0] = 0;
-        sTrackFadeTracks[0] = 0x70;
+        sTrackFadeTracks[0] = OBAKE_TRACKS;
         sTrackFadeSteps[1] = 0;
         sTrackFadeTracks[1] = 0;
-    } else if (mode == 5) {
-        if (id != 0x3e)
+    } else if (mode == MUSIC_TRACK_MODE_DUNGEON_ALT) {
+        if (id != NCS_BGM_DUNGEON)
             return;
         sTrackFadeVolumes[0] = 0;
         sTrackFadeSteps[0] = 0;
-        sTrackFadeTracks[0] = 8;
-        sTrackFadeVolumes[1] = 0x7f000;
+        sTrackFadeTracks[0] = DUNGEON_TRACKS_MAIN;
+        sTrackFadeVolumes[1] = MUSIC_TRACK_VOLUME_MAX;
         sTrackFadeSteps[1] = 0;
-        sTrackFadeTracks[1] = 0x100;
+        sTrackFadeTracks[1] = DUNGEON_TRACKS_ALT;
     } else {
-        if (mode != 6)
+        if (mode != MUSIC_TRACK_MODE_DUNGEON_MAIN)
             return;
-        if (id != 0x3e)
+        if (id != NCS_BGM_DUNGEON)
             return;
-        sTrackFadeVolumes[0] = 0x7f000;
+        sTrackFadeVolumes[0] = MUSIC_TRACK_VOLUME_MAX;
         sTrackFadeSteps[0] = 0;
-        sTrackFadeTracks[0] = 8;
+        sTrackFadeTracks[0] = DUNGEON_TRACKS_MAIN;
         sTrackFadeVolumes[1] = 0;
         sTrackFadeSteps[1] = 0;
-        sTrackFadeTracks[1] = 0x100;
+        sTrackFadeTracks[1] = DUNGEON_TRACKS_ALT;
     }
 
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < NUM_MUSIC_TRACK_FADES; i++) {
         if (sTrackFadeVolumes[i] < 0)
             sTrackFadeVolumes[i] = 0;
-        else if (sTrackFadeVolumes[i] > 0x7f000)
-            sTrackFadeVolumes[i] = 0x7f000;
+        else if (sTrackFadeVolumes[i] > MUSIC_TRACK_VOLUME_MAX)
+            sTrackFadeVolumes[i] = MUSIC_TRACK_VOLUME_MAX;
         NNS_SndPlayerSetTrackVolume(a, sTrackFadeTracks[i], sTrackFadeVolumes[i] >> 12);
         if (sTrackFadeVolumes[i] == 0)
             NNS_SndPlayerSetTrackMute(a, sTrackFadeTracks[i], 1);
@@ -392,11 +405,11 @@ void MusicTrackFades_Update(NNSSndHandle *c) {
     }
 
     t[0] = 0;
-    t[1] = 0x7f000;
+    t[1] = MUSIC_TRACK_VOLUME_MAX;
     t[2] = 0;
     t[3] = 0;
 
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < NUM_MUSIC_TRACK_FADES; i++) {
         flag = 0;
         a = sTrackFadeSteps[i];
         if (a > 0) {
@@ -420,7 +433,7 @@ void MusicTrackFades_Update(NNSSndHandle *c) {
         }
 
         w = sTrackFadeVolumes[i];
-        if (w > 0x7f000) {
+        if (w > MUSIC_TRACK_VOLUME_MAX) {
             sTrackFadeVolumes[i] = t[1];
         } else if (w < 0) {
             sTrackFadeVolumes[i] = t[2];

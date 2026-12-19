@@ -107,6 +107,7 @@
 
 /* The demo actor (param1) the cutscene script ops follow. */
 #define DEMO_ACTOR_CAMERA_TARGET 0x13
+#define CAM_ACTOR_ID_PLAYER      0xbf /* PROFILE_PLAYER (ProfileId.h), the player actors' actorID */
 
 /* Defined at the bottom of this file; every use here only takes the address. */
 extern dCamera_c::State sCameraDefaultState;
@@ -445,7 +446,7 @@ static inline int IsKuppaScriptRunning() {
 
 /* Actor 0xbf is PLAYER. */
 static inline int IsPlayer(dActor_c *actor) {
-    return actor->actorID == 0xbf;
+    return actor->actorID == CAM_ACTOR_ID_PLAYER;
 }
 
 static inline int IsSnowWeatherLevel() {
@@ -861,7 +862,7 @@ void dCamera_c::StartDanceCutscene(unsigned int playerID, int setting) {
         struct dActor_c *player;
         mOrbitTargetYaw = mAngleY;
         player = mTargetPlayer;
-        player->mFlags |= 0x20000000;
+        player->mFlags |= ACTOR_UPDATE_MASK_KUPPA_SCRIPT;
         KuppaScript::StartDanceCutscene(setting);
     }
 }
@@ -2086,9 +2087,9 @@ void dCamera_c::CalcPauseView(Vector3 *v1, Vector3 *v2, short *out) {
     b = 0;
     {
         signed char g = gCurrentSublevel;
-        if (g == 6) {
+        if (g == SUBLEVEL_BOMBHEI_MAP) {
             b = sPauseViewBoundsBombHei;
-        } else if (g == 0x15) {
+        } else if (g == SUBLEVEL_WATER_CITY) {
             if (mTargetPos.y < 0)
                 return;
             b = sPauseViewBoundsWaterCity;
@@ -3256,7 +3257,7 @@ void dCamera_c::PrepareBgCh(dBgCh &bgCh) {
     enum Bool isType;
     bgCh.StopIgnoringVanishSurfaces();
     owner = (daPly_c *)mTargetPlayer;
-    isType = (enum Bool)(owner->actorID == 0xbf);
+    isType = (enum Bool)(owner->actorID == CAM_ACTOR_ID_PLAYER);
     if (isType && owner->mIsVanish != 0) {
         bgCh.StartIgnoringVanishSurfaces();
     }

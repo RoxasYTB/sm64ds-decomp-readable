@@ -104,16 +104,27 @@ u32 Texture::AllocPalVram(u32 size, bool fromLowAddress)
 
 }
 
+/* The particle heap and SPL manager sizes; the Bowser fights get more. */
+#define PARTICLE_HEAP_SIZE          0x8c00
+#define PARTICLE_NUM_SYSTEMS        40
+#define PARTICLE_NUM_PARTICLES      256
+#define PARTICLE_HEAP_SIZE_BOSS     0xa800
+#define PARTICLE_NUM_SYSTEMS_BOSS   64
+#define PARTICLE_NUM_PARTICLES_BOSS 320
+#define PA_SUBLEVEL_KOOPA1_BOSS     0x24 /* SUBLEVEL_KOOPA1_BOSS */
+#define PA_SUBLEVEL_KOOPA2_BOSS     0x26
+#define PA_SUBLEVEL_KOOPA3_BOSS     0x28
+
 void dPa_c::Initialise() {
     signed char v = gCurrentSublevel;
-    unsigned int allocSize = 0x8c00;
-    int countA = 40;
-    int countB = 256;
+    unsigned int allocSize = PARTICLE_HEAP_SIZE;
+    int countA = PARTICLE_NUM_SYSTEMS;
+    int countB = PARTICLE_NUM_PARTICLES;
 
-    if (v == 0x24 || v == 0x26 || v == 0x28) {
-        countA = 64;
-        countB = 320;
-        allocSize = 0xa800;
+    if (v == PA_SUBLEVEL_KOOPA1_BOSS || v == PA_SUBLEVEL_KOOPA2_BOSS || v == PA_SUBLEVEL_KOOPA3_BOSS) {
+        countA = PARTICLE_NUM_SYSTEMS_BOSS;
+        countB = PARTICLE_NUM_PARTICLES_BOSS;
+        allocSize = PARTICLE_HEAP_SIZE_BOSS;
     }
 
     {

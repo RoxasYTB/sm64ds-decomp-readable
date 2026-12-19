@@ -15,6 +15,12 @@
 #include "nitro/fx/fx_cp.h"
 #include "nitro/fx/fx_trig.h"
 
+#define ENTRY_RIPPLE_FRAMES 100
+#define ENTRY_GRID_DIM      20 /* vertices per side */
+/* The rows of mState after InitGrid's: UpdateRipple, DrawGrid. */
+#define ENTRY_MESH_HANDLER_BEHAVIOR 1
+#define ENTRY_MESH_HANDLER_RENDER   2
+
 /* The archive files this unit loads, named after their ROM file names. An id
  * is the archive (ar0 0x8000, en1 0x8400, c2d 0x9800, ar1 0x9c00, then one archive per
  * language from 0xa000: English, French, German, Italian, Spanish) plus the
@@ -206,10 +212,10 @@ int EntryMesh::RippleHeight(int dist) {
     short phase;
     if (cnt == 0)
         return 0;
-    if (dist > (100 - cnt) * 0x18444)
+    if (dist > (ENTRY_RIPPLE_FRAMES - cnt) * 0x18444)
         return 0;
     phase = RipplePhase(dist);
-    amp = RippleAmplitude(100 - mRippleTimer);
+    amp = RippleAmplitude(ENTRY_RIPPLE_FRAMES - mRippleTimer);
     slope = FX_Div(amp, FX32_CONST(900));
     decay = FX_MUL((-slope), dist);
     envelope = amp + decay;
@@ -255,7 +261,7 @@ void EntryMesh::StartRipple(int x, int y) {
     mRippleCenter.y = y;
     mRippleCenter.z = 0;
     CalcDistances();
-    mRippleTimer = 100;
+    mRippleTimer = ENTRY_RIPPLE_FRAMES;
 }
 
 /* The render handler. Concatenates mMtx with the camera matrix
@@ -354,21 +360,21 @@ int EntryMesh::Destroy() {
 
 /* Run the row's render handler (DrawGrid). */
 int EntryMesh::Render() {
-    (this->*mState[2])();
+    (this->*mState[ENTRY_MESH_HANDLER_RENDER])();
     return 1;
 }
 
 /* Run the row's behavior handler (UpdateRipple). */
 int EntryMesh::Behavior() {
-    (this->*mState[1])();
+    (this->*mState[ENTRY_MESH_HANDLER_BEHAVIOR])();
     return 1;
 }
 
 /* Allocate a 20 x 20 grid, load its texture from the shared mesh file, run
  * the init handler (InitGrid) and place the mesh at pos, turned by angleY. */
 int EntryMesh::Init(const Vector3 *pos, int angleY) {
-    mGridDim[0] = 20;
-    mGridDim[1] = 20;
+    mGridDim[0] = ENTRY_GRID_DIM;
+    mGridDim[1] = ENTRY_GRID_DIM;
     mNumVertices = mGridDim[0] * mGridDim[1];
     mVertices = (EntryMeshVertex *)::operator new[](mNumVertices * sizeof(EntryMeshVertex));
     LoadTexture((BMD_File *)EntryMeshTextureFile.LoadBmdRebased());

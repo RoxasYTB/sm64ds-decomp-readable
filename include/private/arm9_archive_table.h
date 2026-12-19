@@ -16,6 +16,8 @@
  * (Memory::defaultHeapPtr) and mounts it under name (MountArchiveFromPath);
  * UnloadArchive and UnloadArchives give it back (UnmountArchive). Ids below 0x8000 are plain FAT ids
  * (OpenGameFile). Plain C types: the consumers are C. */
+#include "ArchiveIds.h"
+
 struct S82;
 
 typedef struct ArchiveTableEntry {

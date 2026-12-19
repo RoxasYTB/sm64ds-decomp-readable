@@ -24,13 +24,13 @@ void dBgCh_SphCrr::SetObjAndSphere(const Vector3 &pos, fx32 radius, dActor_c *ac
    all three result slots, then the floor normal (Y back to -0x1000). */
 void dBgCh_SphCrr::ResetQuery() {
     ResetDisplacement();
-    flags &= ~1;
-    flags &= ~4;
-    flags &= ~8;
-    flags &= ~0x10;
+    flags &= ~SPHCRR_HIT;
+    flags &= ~SPHCRR_FLOOR;
+    flags &= ~SPHCRR_WALL;
+    flags &= ~SPHCRR_UNDERSIDE;
     flags &= ~2;
-    flags &= ~0x20;
-    flags &= ~0x40;
+    flags &= ~SPHCRR_RISING;
+    flags &= ~SPHCRR_WATER_TRACK;
     dBgPi::Reset();
     mClsnResult1.Reset();
     mClsnResult2.Reset();

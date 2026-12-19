@@ -60,6 +60,8 @@ dFdBrightness_c *gSceneFader;
 extern u16 gNextSceneId;
 /* One past the last profile id: no scene is queued. */
 #define NO_SCENE_PENDING PROFILE_COUNT
+#define SCENE_FADE_FRAMES      30
+#define SOFT_RESET_FADE_FRAMES 16
 
 extern void ClearSoftReset(void);
 
@@ -272,7 +274,7 @@ int dScene_c::BeforeCleanupResources()
 /* After a successful cleanup (2), allows the next scene to spawn. */
 void dScene_c::AfterCleanupResources(u32 vfSuccess)
 {
-    if (vfSuccess == 2)
+    if (vfSuccess == FBASE_PROCESS_SUCCESS)
         gSceneAlive = 0;
     fBase_c::AfterCleanupResources(vfSuccess);
 }
@@ -294,7 +296,7 @@ int dScene_c::BeforeBehavior()
         } else {
             if (gSoftResetFader == 0) {
                 gSoftResetBrightnessFader.currInterp = 0;
-                gSoftResetBrightnessFader.dFdBrightness_c::SetForwardTime(16, 0);
+                gSoftResetBrightnessFader.dFdBrightness_c::SetForwardTime(SOFT_RESET_FADE_FRAMES, 0);
                 gSoftResetFader = &gSoftResetBrightnessFader;
             } else if (gSoftResetBrightnessFader.dFdBrightness_c::IsAtEnd()) {
                 StartSceneFade(PROFILE_DSMT, 0, FADE_COLOR_BLACK);
@@ -307,22 +309,22 @@ int dScene_c::BeforeBehavior()
 
     if (gNextSceneId != NO_SCENE_PENDING) {
         if (gSceneFader->IsAtStart() != 0) {
-            gSceneFader->SetForwardTime(30, 0);
+            gSceneFader->SetForwardTime(SCENE_FADE_FRAMES, 0);
         } else if (gSceneFader->IsAtEnd() != 0) {
             MarkForDestruction();
         }
         return 1;
     }
 
-    if ((pauseFlags & 1) != 0) {
+    if ((pauseFlags & FBASE_PAUSE_CHILDREN) != 0) {
         if (checkChildProcessCreateState() == 0) {
-            pauseFlags &= ~1;
-            pauseFlags &= ~4;
+            pauseFlags &= ~FBASE_PAUSE_CHILDREN;
+            pauseFlags &= ~FBASE_HIDE_CHILDREN;
         }
         return 0;
     } else {
         if (gSceneFader->IsAtEnd() != 0) {
-            gSceneFader->SetBackwardTime(30, 0);
+            gSceneFader->SetBackwardTime(SCENE_FADE_FRAMES, 0);
         }
         return 1;
     }

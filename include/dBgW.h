@@ -1,6 +1,13 @@
 #ifndef DBGW_H
 #define DBGW_H
 
+#define NUM_MESH_COLLIDERS          24      /* gActiveMeshColliders */
+#define BGW_CLIP_RADIUS_FROM_OWNER  (-0x1000) /* clipRadius: use the owner actor's */
+/* What DetectClsn returns for a sphere. */
+#define BGW_HIT_FLOOR 0x1
+#define BGW_HIT_WALL  0x2
+#define BGW_HIT_UNDER 0x4
+
 #include "types.h"
 
 /* The root of the mesh-collision hierarchy, vtable _ZTV4dBgW.

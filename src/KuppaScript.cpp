@@ -80,6 +80,28 @@ enum KuppaScriptCommand {
     KS_DEMO_FIRST = 0x12          /* 0x12 and up: a daDemo_c, by param1 */
 };
 
+/* A command record: its size, type, first and last frames, then arguments. */
+#define KS_CMD_TYPE        1
+#define KS_CMD_FIRST       2
+#define KS_CMD_LAST        4
+#define KS_CMD_ARG         6
+#define KS_CMD_ENTRANCE    7 /* KS_LOAD_LEVEL: the level is KS_CMD_ARG */
+#define KS_CMD_NEXT_SCRIPT 9 /* KS_LOAD_LEVEL: the script resumed there */
+
+#define KS_NUM_SCRIPT_PLAYERS 4
+#define KS_NUM_DEMO_ACTORS    16
+#define KS_ACTOR_ID_PLAYER    0xbf  /* daPly_c */
+#define KS_ACTOR_ID_DEMO      0x160 /* daDemo_c */
+#define KS_CHAR_LUIGI         1
+#define KS_CHAR_WARIO         2
+#define KS_MSG_WITH_FRIENDS   0xd
+#define KS_MSG_NO_FRIENDS     0x16 /* neither Luigi nor Wario unlocked */
+#define KS_WHITE_FADE_FRAMES    14
+#define KS_BLACK_FADE_FRAMES    30
+#define KS_FADE_BACKWARD_FRAMES 80
+#define KS_SOUND_GROUP_INTRO       0x25
+#define KS_SOUND_GROUP_CASTLE_FALL 0x26
+
 extern "C" {
 /* The camera's command dispatcher. */
 void LoadLevelNoReturn(int levelID, u32 entrance, u32 arg2, u32 arg3);
@@ -99,8 +121,8 @@ extern u8 *gRunningKuppaScript;
 extern u8 *gSavedKuppaScript; /* resumed by ContinueIfNecessary */
 u16 gKuppaScriptFrame;
 u8 gKuppaScriptNumPlayers;
-u32 gKuppaScriptPlayerIDs[4];
-u32 gDemoActorIDs[16];
+u32 gKuppaScriptPlayerIDs[KS_NUM_SCRIPT_PLAYERS];
+u32 gDemoActorIDs[KS_NUM_DEMO_ACTORS];
 
 extern u8 gNumPlayers;                 /* NUM_PLAYERS */
 extern s8 gLastCollectedStarId;               /* STAR_OBTAINED_COPY */
@@ -4479,9 +4501,9 @@ static inline int IsTouchJustBegun(u32 slot) {
  * success path falls off the end: the ROM loads 0 only on the spawn-failed
  * return, and nothing reads the result. */
 int KuppaScript::RunDemoCommand(u8 *command, int first, int last) {
-    dActor_c *demo = FindDemoActor(command[1]);
+    dActor_c *demo = FindDemoActor(command[KS_CMD_TYPE]);
     if (demo == 0) {
-        demo = SpawnDemoActor(command[1]);
+        demo = SpawnDemoActor(command[KS_CMD_TYPE]);
         if (demo == 0)
             return 0;
     }
@@ -4494,9 +4516,9 @@ int KuppaScript::RunDemoCommand(u8 *command, int first, int last) {
 dActor_c *KuppaScript::SpawnDemoActor(u32 param1) {
     u32 *slot = gDemoActorIDs;
     int i;
-    for (i = 0; i < 16; i++, slot++) {
+    for (i = 0; i < KS_NUM_DEMO_ACTORS; i++, slot++) {
         if (*slot == 0) {
-            dActor_c *demo = dActor_c::Spawn(0x160, param1, *(const Vector3 *)0, 0, -1, -1);
+            dActor_c *demo = dActor_c::Spawn(KS_ACTOR_ID_DEMO, param1, *(const Vector3 *)0, 0, -1, -1);
             if (demo)
                 *slot = demo->uniqueID;
             return demo;
@@ -4508,7 +4530,7 @@ dActor_c *KuppaScript::SpawnDemoActor(u32 param1) {
 dActor_c *KuppaScript::FindDemoActor(u32 param1) {
     u32 *id = gDemoActorIDs;
     int i;
-    for (i = 0; i < 16; i++, id++) {
+    for (i = 0; i < KS_NUM_DEMO_ACTORS; i++, id++) {
         dActor_c *demo = dActor_c::FindWithID(*id);
         if (demo && param1 == demo->param1)
             return demo;
@@ -4517,9 +4539,9 @@ dActor_c *KuppaScript::FindDemoActor(u32 param1) {
 }
 
 int KuppaScript::RunPlayerCommand(u8 *command, int first, int last) {
-    dActor_c *player = FindScriptPlayer(command[1]);
+    dActor_c *player = FindScriptPlayer(command[KS_CMD_TYPE]);
     if (player == 0) {
-        player = SpawnScriptPlayer(command[1]);
+        player = SpawnScriptPlayer(command[KS_CMD_TYPE]);
         if (player == 0)
             return 0;
     }
@@ -4542,7 +4564,7 @@ dActor_c *KuppaScript::SpawnScriptPlayer(u32 character) {
         flags = 0;
     }
     player = dActor_c::Spawn(
-        0xbf, character | (character << 3) | (gKuppaScriptNumPlayers << 6) | (flags << 8),
+        KS_ACTOR_ID_PLAYER, character | (character << 3) | (gKuppaScriptNumPlayers << 6) | (flags << 8),
         *(const Vector3 *)0, 0, -1, -1);
     if (player != 0) {
         gKuppaScriptPlayerIDs[character] = player->uniqueID;
@@ -4595,7 +4617,7 @@ void KuppaScript::End() {
     }
 
     id = gKuppaScriptPlayerIDs;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < KS_NUM_SCRIPT_PLAYERS; i++) {
         dActor_c *player = dActor_c::FindWithID(*id);
         if (player != 0) {
             player->MarkForDestruction();
@@ -4607,7 +4629,7 @@ void KuppaScript::End() {
     gKuppaScriptNumPlayers = gNumPlayers;
 
     id = gDemoActorIDs;
-    for (i = 0; i < 16; i++) {
+    for (i = 0; i < KS_NUM_DEMO_ACTORS; i++) {
         dActor_c *demo = dActor_c::FindWithID(*id);
         if (demo != 0) {
             demo->MarkForDestruction();
@@ -4631,79 +4653,79 @@ void KuppaScript::Process() {
     next = 0;
     finished = 1;
     while (*s != 0) {
-        int first = ReadUnalignedShort(s + 2);
-        int last = ReadUnalignedShort(s + 4);
+        int first = ReadUnalignedShort(s + KS_CMD_FIRST);
+        int last = ReadUnalignedShort(s + KS_CMD_LAST);
         u16 frame = gKuppaScriptFrame;
         if (first > frame) {
             finished = 0;
         } else if (last < 0 || last >= frame) {
-            u8 command = s[1];
+            u8 command = s[KS_CMD_TYPE];
             if (command == KS_SKIP_ON_INPUT) {
                 if (gSceneFader->IsBetweenStartAndEnd() == 0) {
                     u32 i = gActivePlayerSlot;
                     if (gPadData[i].pressed != 0 || IsTouchJustBegun(i)) {
                         dScene_c::StartSceneFade(1, 0, 0);
-                        Sound::StopLoadedMusic_Layer1(0x3c);
+                        Sound::StopLoadedMusic_Layer1(MUSIC_FADE_FRAMES);
                     }
                 }
                 finished = 0;
             } else if (command == KS_JUMP) {
-                next = (u8 *)ReadUnalignedInt(s + 6);
+                next = (u8 *)ReadUnalignedInt(s + KS_CMD_ARG);
             } else if (command == KS_MUSIC) {
-                Sound::LoadAndSetMusic_Layer1(ReadUnalignedInt(s + 6));
+                Sound::LoadAndSetMusic_Layer1(ReadUnalignedInt(s + KS_CMD_ARG));
             } else if (command == KS_SOUND) {
-                Sound::Play2D(NCS_SEQARC_VOICE, ReadUnalignedInt(s + 6));
+                Sound::Play2D(NCS_SEQARC_VOICE, ReadUnalignedInt(s + KS_CMD_ARG));
             } else if (command == KS_SOUND_2) {
-                Sound_PlayBank2_2D(ReadUnalignedInt(s + 6));
+                Sound_PlayBank2_2D(ReadUnalignedInt(s + KS_CMD_ARG));
             } else if (command == KS_MESSAGE) {
                 if (first == frame) {
                     /* Message 0xd has a variant, 0x16, for a save that has
                        unlocked neither Luigi nor Wario. */
-                    first = ReadUnalignedShort(s + 6);
-                    if (first == 0xd && SaveData::IsCharacterUnlocked(1) == 0 &&
-                        SaveData::IsCharacterUnlocked(2) == 0)
-                        first = 0x16;
+                    first = ReadUnalignedShort(s + KS_CMD_ARG);
+                    if (first == KS_MSG_WITH_FRIENDS && SaveData::IsCharacterUnlocked(KS_CHAR_LUIGI) == 0 &&
+                        SaveData::IsCharacterUnlocked(KS_CHAR_WARIO) == 0)
+                        first = KS_MSG_NO_FRIENDS;
                     Message::OpenMessage(first);
                 } else if (last == frame) {
                     gMsgScriptCloseRequest = 1;
                 }
             } else if (command == KS_LOAD_LEVEL) {
-                LoadLevelNoReturn((s8)s[6], s[7], (s8)s[8], 0);
-                gSavedKuppaScript = (u8 *)ReadUnalignedInt(s + 9);
+                LoadLevelNoReturn((s8)s[KS_CMD_ARG], s[KS_CMD_ENTRANCE], (s8)s[8], 0);
+                gSavedKuppaScript = (u8 *)ReadUnalignedInt(s + KS_CMD_NEXT_SCRIPT);
                 if (!IsCastleFallCutsceneRunning())
-                    Sound::StopLoadedMusic_Layer1(0x3c);
+                    Sound::StopLoadedMusic_Layer1(MUSIC_FADE_FRAMES);
                 dScene_c::SetAndStopColorFader();
                 gTransitionFader = 0;
             } else if (command == KS_WHITE_FADE_FORWARD) {
                 dFdColor_c *f = &gKuppaScriptFader;
                 f->SetToStart();
-                f->color = 0x7fff;
-                f->SetForwardTime(14, 0);
+                f->color = FADE_COLOR_WHITE;
+                f->SetForwardTime(KS_WHITE_FADE_FRAMES, 0);
                 gTransitionFader = f;
             } else if (command == KS_WHITE_FADE_BACKWARD) {
                 dFdColor_c *f = &gKuppaScriptFader;
                 f->SetToEnd();
-                f->color = 0x7fff;
-                f->SetBackwardTime(80, 0);
+                f->color = FADE_COLOR_WHITE;
+                f->SetBackwardTime(KS_FADE_BACKWARD_FRAMES, 0);
                 gTransitionFader = f;
             } else if (command == KS_BLACK_FADE_FORWARD) {
                 dFdColor_c *f = &gKuppaScriptFader;
                 f->SetToStart();
                 f->color = 0;
-                f->SetForwardTime(30, 0);
+                f->SetForwardTime(KS_BLACK_FADE_FRAMES, 0);
                 gTransitionFader = f;
             } else if (command == KS_BLACK_FADE_BACKWARD) {
                 dFdColor_c *f = &gKuppaScriptFader;
                 gMainScreenLayers = DISPLAY_LAYER_OBJ;
                 f->SetToEnd();
                 f->color = 0;
-                f->SetBackwardTime(80, 0);
+                f->SetBackwardTime(KS_FADE_BACKWARD_FRAMES, 0);
                 gTransitionFader = f;
             } else if (command == KS_SCENE_FADE) {
                 dFdColor_c *f = &gKuppaScriptFader;
                 f->SetToEnd();
                 f->color = 0;
-                f->SetForwardTime(30, 0);
+                f->SetForwardTime(KS_BLACK_FADE_FRAMES, 0);
                 dScene_c::SetFaders(f);
             } else if (command == KS_WATERFALL_SOUNDS) {
                 gWaterfallSoundsDisabled[0] = 0;
@@ -4753,7 +4775,7 @@ void KuppaScript::StartEndingCutscene() {
 }
 
 void KuppaScript::StartIntroCutscene() {
-    Sound::LoadInitialGroup(0x25);
+    Sound::LoadInitialGroup(KS_SOUND_GROUP_INTRO);
     KuppaScript::Run(sCutsceneIntroPeachLetter);
 }
 
@@ -4778,7 +4800,7 @@ int KuppaScript::ContinueIfNecessary() {
         return 0;
     if (saved == sCutsceneEndingMarioFall) {
         gGameMode = GAME_MODE_CASTLE_FALL;
-        Sound::LoadInitialGroup(0x26);
+        Sound::LoadInitialGroup(KS_SOUND_GROUP_CASTLE_FALL);
         gSaveBlock.file.flags1 &= ~0x204;
         CollectStarInLevel(7, 1);
         CollectStarInLevel(8, 1);
@@ -4794,10 +4816,10 @@ int KuppaScript::ContinueIfNecessary() {
 void KuppaScript::Reset() {
     int i;
 
-    for (i = 0; i < 4; i++)
+    for (i = 0; i < KS_NUM_SCRIPT_PLAYERS; i++)
         gKuppaScriptPlayerIDs[i] = 0;
     gKuppaScriptNumPlayers = gNumPlayers;
-    for (i = 0; i < 16; i++)
+    for (i = 0; i < KS_NUM_DEMO_ACTORS; i++)
         gDemoActorIDs[i] = 0;
     gRunningKuppaScript = gSavedKuppaScript;
 }

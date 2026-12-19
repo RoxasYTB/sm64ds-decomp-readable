@@ -28,6 +28,11 @@
 #include "nitro/fx/fx.h"
 #include "math/MtxStack.h"
 #include "math/CalcLib.h"
+#include "GameMode.h"
+
+#define ACTOR_FLAG_OFF_SCREEN 0x8     /* dActor_c::mFlags, written by the framework */
+#define ACTOR_FLAG_IN_MOUTH   0x20000 /* the object Yoshi holds */
+#define CAP_ACTOR_ID          0x10d
 
 extern "C" {
 extern SharedFilePtr *gCapModelFiles[];
@@ -40,11 +45,11 @@ extern daPly_c *gPlayers[];
 /* gGameMode is 1 in VS mode: PrepareVsMode stores it. This int-returning
    predicate is what makes the ROM materialize 0/1 before testing it. */
 static inline int IsVsMode(void) {
-    return gGameMode == 1;
+    return gGameMode == GAME_MODE_VS;
 }
 
 static inline int IsOffScreen(dActor_c *actor) {
-    return (actor->mFlags & 8) != 0;
+    return (actor->mFlags & ACTOR_FLAG_OFF_SCREEN) != 0;
 }
 
 dCapEnemy_c::dCapEnemy_c() {}
@@ -61,22 +66,22 @@ inline dCapEnemy_c::~dCapEnemy_c() {}
 
 void dCapEnemy_c::UnloadCapModel()
 {
-    s32 idx = mCapId & 7;
-    if (idx >= 6) return;
+    s32 idx = mCapId & CAP_ID_MASK;
+    if (idx >= CAP_ID_NONE) return;
     gCapModelFiles[idx]->Release();
 }
 
 int dCapEnemy_c::AddCap(unsigned int param)
 {
     mIsDormant = 0;
-    if (param >= 6) {
-        mCapId = 6;
-        return 6;
+    if (param >= CAP_ID_NONE) {
+        mCapId = CAP_ID_NONE;
+        return CAP_ID_NONE;
     }
 
-    mCapId = (int)param % 3;
+    mCapId = (int)param % CAPS_PER_BANK;
 
-    if (param >= 3) {
+    if (param >= CAPS_PER_BANK) {
         mCapBank = 1;
         if (mHadBank1Cap == 0) mHadBank1Cap = 1;
     } else {
@@ -86,7 +91,7 @@ int dCapEnemy_c::AddCap(unsigned int param)
     BMD_File *file = dExtSimpleModel_c::LoadFile(*gCapModelFiles[mCapId]);
     int ok = mModel.SetFile(file, 1, -1);
     if (ok == 0) {
-        mCapId = 6;
+        mCapId = CAP_ID_NONE;
         /* Release is void. The value it leaves in r0 is AddCap's result. */
         gCapModelFiles[mCapId]->Release();
         return;
@@ -98,7 +103,7 @@ int dCapEnemy_c::AddCap(unsigned int param)
     int result = IsCapCharacterInPlay();
     if (result != 0) {
         unsigned char *p = (unsigned char *)(&mCapId);
-        result = *p | 0x80;
+        result = *p | CAP_ID_HIDDEN;
         *p = result;
     }
     return result;
@@ -118,13 +123,13 @@ void dCapEnemy_c::UpdateCapPos(const Vector3& pos, const Vector3_16& rot)
     };
     if (((CapFlags *)&mCapIcon.mFlags)->unlinked != 0 ||
         ((CapFlags *)&mCapIcon.mFlags)->real == 0) {
-        if ((mCapId & 15) < 6) {
-            mCapId |= 0x80;
+        if ((mCapId & CAP_ID_BANK_MASK) < CAP_ID_NONE) {
+            mCapId |= CAP_ID_HIDDEN;
         }
     } else {
-        mCapId &= 7;
+        mCapId &= CAP_ID_MASK;
     }
-    if (mCapId >= 6) return;
+    if (mCapId >= CAP_ID_NONE) return;
 
     Vector3 sum, asr;
     Vec3_Add(&sum, &mPos, &pos);
@@ -136,23 +141,23 @@ void dCapEnemy_c::UpdateCapPos(const Vector3& pos, const Vector3_16& rot)
 
 void dCapEnemy_c::RenderCapModel(const Vector3 * v)
 {
-    if (mCapId >= 6) return;
+    if (mCapId >= CAP_ID_NONE) return;
     mModel.Render(v);
 }
 
 struct dActor_c *dCapEnemy_c::ReleaseCap(const Vector3 &v) {
     struct dActor_c *ret = 0;
 
-    if ((mCapId & 7) < 6) {
+    if ((mCapId & CAP_ID_MASK) < CAP_ID_NONE) {
         UnlinkCapIcon();
         if (mCapId < 6u) {
             Vector3 out;
             Vec3_Add(&out, &mPos, &v);
-            ret = dActor_c::Spawn(0x10d, 0x1012 | (mCapId << 8), out, &mAngle, mAreaId, -1);
+            ret = dActor_c::Spawn(CAP_ACTOR_ID, 0x1012 | (mCapId << 8), out, &mAngle, mAreaId, -1);
             if (mCapBank != 0) {
-                mCapId |= 8;
+                mCapId |= CAP_ID_RELEASED_BANK1;
             } else {
-                mCapId |= 0x80;
+                mCapId |= CAP_ID_HIDDEN;
             }
         } else {
             ret = this;
@@ -169,11 +174,11 @@ int dCapEnemy_c::GetCapEatenOffIt(const Vector3 &v) {
         unsigned char idx;
         p->mEatingPlayer = mEatingPlayer;
         mEatingPlayer->mObjInMouth = p;
-        p->mFlags |= 0x20000;
-        mFlags &= ~0x20000;
+        p->mFlags |= ACTOR_FLAG_IN_MOUTH;
+        mFlags &= ~ACTOR_FLAG_IN_MOUTH;
         mEatingPlayer = 0;
         if (mCapBank == 0) {
-            idx = mCapId & 7;
+            idx = mCapId & CAP_ID_MASK;
             mCapIcon.Link(this, idx, 0, 0);
         }
         return 1;
@@ -185,7 +190,7 @@ struct dActor_c * dCapEnemy_c::RespawnIfHasCap()
 {
     struct dActor_c *r;
     UnlinkCapIcon();
-    if ((mCapId & 15) >= 6)
+    if ((mCapId & CAP_ID_BANK_MASK) >= CAP_ID_NONE)
         return 0;
     r = dActor_c::Spawn(actorID, param1, mPos, &mAngle, mAreaId, -1);
     if (!r) return r;
@@ -201,16 +206,16 @@ struct dActor_c * dCapEnemy_c::RespawnIfHasCap()
 
 int dCapEnemy_c::GetCapState() {
     if (mIsDormant == 0) {
-        return 2;
+        return CAP_STATE_ACTIVE;
     }
 
     if (!IsVsMode()) {
         daPly_c *p = ClosestPlayer();
         if (p != 0) {
-            int s = mCapId & 7;
+            int s = mCapId & CAP_ID_MASK;
             int ps = p->param1;
             if (s == ps) {
-                return 0;
+                return CAP_STATE_DORMANT;
             }
         }
     }
@@ -220,14 +225,14 @@ int dCapEnemy_c::GetCapState() {
     if (b != 0) {
         mIsDormant = 0;
         mFlags = mDormantFlags;
-        mCapId &= 7;
-        return 1;
+        mCapId &= CAP_ID_MASK;
+        return CAP_STATE_WOKEN;
     }
-    return 0;
+    return CAP_STATE_DORMANT;
 }
 
 int dCapEnemy_c::DestroyIfCapNotNeeded() {
-    if (mCapId >= 6)
+    if (mCapId >= CAP_ID_NONE)
         return 1;
     if (IsVsMode())
         return 1;
@@ -272,10 +277,10 @@ int dCapEnemy_c::IsCapCharacterInPlay()
 
 void dCapEnemy_c::RefreshCapOwnership()
 {
-    if (!(mCapId & 0x80)) return;
+    if (!(mCapId & CAP_ID_HIDDEN)) return;
     if (!IsOffScreen(this) && !IsVsMode())
         return;
-    mCapId &= 7;
+    mCapId &= CAP_ID_MASK;
     if (IsCapCharacterInPlay())
-        mCapId |= 0x80;
+        mCapId |= CAP_ID_HIDDEN;
 }

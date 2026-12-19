@@ -81,6 +81,16 @@ static inline int IsActorID(const dActor_c *actor, int id) {
 #include "BgChEvt.h"
 #include "sound_data.h"
 
+#define BG_ACTOR_ID_PLAYER    0xbf  /* PROFILE_PLAYER */
+#define BG_ACTOR_ID_KI_HASIRA 0x3a  /* PROFILE_KI_HASIRA */
+#define BG_ACTOR_ID_SLIDE_BOX 0x139 /* PROFILE_SLIDE_BOX */
+#define BG_CHAR_WARIO         2     /* daPly_c param1 */
+#define BG_PUNCH_REACH        0x64
+#define BG_KICK_REACH         0x96
+#define BG_WARIO_REACH        0x82
+#define ACTOR_FLAG_OFF_SCREEN 0x8   /* dActor_c::mFlags */
+#define BG_MEGA_KNOCKBACK_FRAMES 30
+
 int BgChEvt::NotifyFloorGroundPounded(dActor_c *other) {
     dBgCh_Actr *clsn = (dBgCh_Actr *)this;
     if (clsn->IsOnGround()) {
@@ -128,15 +138,15 @@ int BgChEvt::NotifyFrontAttacked2(dActor_c *mover) {
     start.y = y + FX32_CONST(60);
     end.y = y + FX32_CONST(60);
 
-    int reach = 0x64;
-    if (mover->param1 == 2)
-        reach = 0x82;
+    int reach = BG_PUNCH_REACH;
+    if (mover->param1 == BG_CHAR_WARIO)
+        reach = BG_WARIO_REACH;
     end.x += reach * FX_SinIdx((u16)mover->mAngle.y >> 4);
     end.z += reach * FX_CosIdx((u16)mover->mAngle.y >> 4);
 
     line.SetObjAndLine(start, end, mover);
     if (line.DetectClsn()) {
-        if (IsActorID(mover, 0xbf))
+        if (IsActorID(mover, BG_ACTOR_ID_PLAYER))
             ((daPly_c *)mover)->MarkHitLevelObject();
         dBgPi hit(line);
         if (hit.GetClsnID() != -1) {
@@ -167,9 +177,9 @@ int BgChEvt::NotifyFrontKicked(dActor_c *mover) {
     start.y = y + FX32_CONST(60);
     end.y = y + FX32_CONST(60);
 
-    int reach = 0x96;
-    if (mover->param1 == 2)
-        reach = 0x82;
+    int reach = BG_KICK_REACH;
+    if (mover->param1 == BG_CHAR_WARIO)
+        reach = BG_WARIO_REACH;
 
     end.x += reach * FX_SinIdx((u16)mover->mAngle.y >> 4);
     end.z += reach * FX_CosIdx((u16)mover->mAngle.y >> 4);
@@ -177,7 +187,7 @@ int BgChEvt::NotifyFrontKicked(dActor_c *mover) {
     line.SetObjAndLine(start, end, mover);
 
     if (line.DetectClsn()) {
-        if (IsActorID(mover, 0xbf))
+        if (IsActorID(mover, BG_ACTOR_ID_PLAYER))
             ((daPly_c *)mover)->MarkHitLevelObject();
 
         dBgPi hit(line);
@@ -267,14 +277,14 @@ int BgChEvt::CheckHazardSurfaces(dActor_c *player) {
     dBgCh_Actr *clsn = (dBgCh_Actr *)this;
     dActor_c *owner;
 
-    if (!IsActorID(player, 0xbf))
+    if (!IsActorID(player, BG_ACTOR_ID_PLAYER))
         return 0;
 
     if (dBgCh_Actr_IsOnCeiling(clsn)) {
         dBgPi hit(*(const dBgPi *)dBgCh_Actr_GetUnderResult(clsn));
         if (hit.GetClsnID() != -1) {
             owner = dActor_c::FindWithID(hit.GetClsnID());
-            if (owner != 0 && IsActorID(owner, 0x3a)) {
+            if (owner != 0 && IsActorID(owner, BG_ACTOR_ID_KI_HASIRA)) {
                 Vector3 hurtFrom;
                 {
                     Vector3 *from = &player->mPos;
@@ -292,7 +302,7 @@ int BgChEvt::CheckHazardSurfaces(dActor_c *player) {
         dBgPi *wallHit = clsn->GetWallResult();
         if (wallHit->GetClsnID() != -1) {
             owner = dActor_c::FindWithID(wallHit->GetClsnID());
-            if (owner != 0 && IsActorID(owner, 0x139)) {
+            if (owner != 0 && IsActorID(owner, BG_ACTOR_ID_SLIDE_BOX)) {
                 Vector3 hurtFrom2;
                 {
                     Vector3 *from = &owner->mPos;
@@ -319,7 +329,7 @@ dBgActor_c::dBgActor_c()
  * (mFlags & 8) always drops its collider, and radius 0 unconditionally enables
  * instead of falling back to the clip volume. */
 int dBgActor_c::IsClsnInRangeOnScreen(fx32 radius, fx32 yOffset) {
-    int offScreen = (mFlags & 8) != 0;
+    int offScreen = (mFlags & ACTOR_FLAG_OFF_SCREEN) != 0;
     if (offScreen) {
         if (mMeshCollider.IsEnabled())
             mMeshCollider.Disable();
@@ -488,7 +498,7 @@ void dBgActor_c::KillByMegaChar(daPly_c &player) {
     mHorzSpeed = FX32_CONST(20);
     mSpeed.y = FX32_CONST(30);
     mPrevAngle.y = Vec3_HorzAngle(&player.mPos, &mPos);
-    mMegaKnockbackTimer = 30;
+    mMegaKnockbackTimer = BG_MEGA_KNOCKBACK_FRAMES;
     if (mMeshCollider.IsEnabled())
         mMeshCollider.Disable();
 }

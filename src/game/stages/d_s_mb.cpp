@@ -35,6 +35,7 @@
 #include "nitro/fx/fx_trig.h"
 #include "nitro/mi/memory.h"
 #include "sound_data.h"
+#include "ArchiveIds.h"
 
 /* dScMB_c::mStep, the multiboot download; Behavior gives up after
    MB_TIMEOUT_FRAMES short of MB_STEP_DONE. */
@@ -47,6 +48,8 @@
 #define MB_STEP_WAIT_FILES       6
 #define MB_STEP_WAIT_HANDSHAKE   7 /* then the fade to the VS entry */
 #define MB_STEP_DONE             8
+
+#define MB_STILL_FRAMES 120 /* the text rests between two spins */
 #define MB_TIMEOUT_FRAMES        5400
 
 extern "C" {
@@ -167,7 +170,7 @@ int dScMB_c::graphCallback_c::GraphCallback3() {
                 OAM::Render(false, sprite, 128, y, -1, -1, FX32_ONE, 0);
                 OAM::Render(true, sprite, 128, y, -1, -1, FX32_ONE, 0);
 
-                if (sprite->attr3 == 0xffff)
+                if (sprite->attr3 == OAM_ATTR3_LAST)
                     break;
                 sprite++;
                 spriteAngle -= 0x2000;
@@ -176,7 +179,7 @@ int dScMB_c::graphCallback_c::GraphCallback3() {
             if (mAdvancing != 0) {
                 mSpinAngle += (gFrameStep << 10);
                 if (anyOnArc == 0)
-                    mStillTimer = 120;
+                    mStillTimer = MB_STILL_FRAMES;
             }
         } else {
             OAM::Render(0, sprite, 128, 128, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
@@ -252,7 +255,7 @@ s32 dScMB_c::Behavior() {
         mStep++;
         /* fallthrough */
     case MB_STEP_START_LOAD:
-        AsyncJob_Start(LoadMultiBootResources, 0, 0xf, 0, 0x1000);
+        AsyncJob_Start(LoadMultiBootResources, 0, ASYNC_JOB_SCENE_PRIORITY, 0, ASYNC_JOB_SCENE_STACK_SIZE);
         mStep++;
         /* fallthrough */
     case MB_STEP_WAIT_LOAD:
@@ -290,18 +293,18 @@ s32 dScMB_c::Behavior() {
 
 /* The download job: the archives, the text, the VS overlays and their heaps. */
 void LoadMultiBootResources(int unused) {
-    LoadArchive(0);
+    LoadArchive(ARCHIVE_AR0);
     mHeap::Heap_t *heap = (mHeap::Heap_t *)CreateOverlayGapHeap();
     /* The default heap to restore after each load. */
     static mHeap::Heap_t *sPrevHeap = heap->SetDefault();
     LoadTextNarcs();
-    LoadArchive(1);
+    LoadArchive(ARCHIVE_EN1);
     sPrevHeap->SetDefault();
     RunSceneOverlayHooks(6);
     LoadOverlay((int)&OVERLAY_100_ID);
     LoadOverlay((int)&OVERLAY_102_ID);
     sPrevHeap = ((mHeap::Heap_t *)CreateHeapInSoundMemory())->SetDefault();
-    LoadArchive(7);
+    LoadArchive(ARCHIVE_AR1);
     sPrevHeap->SetDefault();
 }
 
@@ -354,9 +357,9 @@ s32 dScMB_c::InitResources() {
     mTimeout = 0;
     dScene_c::SetFaders(&fader);
 
-    fader.color = 0x7fff;
+    fader.color = FADE_COLOR_WHITE;
     gFrameStep = 1;
-    sMBJobDone = AsyncJob_Start(RunBootJob, 0, 0xf, 0, 0x1000);
+    sMBJobDone = AsyncJob_Start(RunBootJob, 0, ASYNC_JOB_SCENE_PRIORITY, 0, ASYNC_JOB_SCENE_STACK_SIZE);
 
     return 1;
 }

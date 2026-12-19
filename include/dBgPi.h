@@ -7,6 +7,9 @@
  */
 #ifndef DBGPI_H
 #define DBGPI_H
+
+#define BGPI_NO_TRIANGLE 0xffff /* triangleID */
+#define BGPI_NO_COLLIDER 24     /* colliderIdx: NUM_MESH_COLLIDERS */
 #include "dBgPc.h"
 
 struct dActor_c;

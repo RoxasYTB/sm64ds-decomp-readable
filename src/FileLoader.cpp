@@ -21,6 +21,10 @@
    bytes after it are ALIGNALL(4) before the next .data input. */
 signed char gAutoMountedArchive = -1;
 
+#define NUM_OVERLAY_SLOTS   12
+#define OVERLAY_SLOT_FREE   0xffffffff /* an OverlaySlot id of -1 */
+#define OVERLAY_POISON_INSN 0xe6000010 /* an ARM undefined instruction */
+
 extern "C" {
 
 /* The 12 loaded-overlay slots LoadOverlay fills: the overlay id (-1 for a
@@ -57,7 +61,7 @@ FSArchive *gLastPathArchive;
 unsigned short *gAssetHandleTable;
 unsigned int gLastUsedFileID;
 void *gFailedFileCallName;
-struct OverlaySlot gLoadedOverlays[12] = {0};
+struct OverlaySlot gLoadedOverlays[NUM_OVERLAY_SLOTS] = {0};
 
 /* Allocate a zeroed asset handle table of n u16 file ids. Coined name. */
 int AllocAssetHandleTable(int n) {
@@ -80,7 +84,7 @@ void SetAssetHandleFileID(unsigned int i, int fileId) {
 /* The file id for asset handle i (below 0x8000); an id of 0x8000 or more
    (an archived file) passes through unchanged. */
 unsigned int GetAssetFileID(unsigned int i) {
-    return i < 0x8000 ? gAssetHandleTable[i] : i;
+    return i < ARCHIVED_FILE_ID_FIRST ? gAssetHandleTable[i] : i;
 }
 
 /* Resolve a ROM path to its FAT file id, keeping the archive the FSFileID
@@ -152,23 +156,23 @@ void LoadTextNarcs(void) {
     s32 archiveID;
     s32 lang;
 
-    if (!LoadArchive(6))
+    if (!LoadArchive(ARCHIVE_C2D))
         return;
 
-    archiveID = 8;
+    archiveID = ARCHIVE_CEE;
     lang = GetOwnerLanguage();
     switch (lang) {
     case 2:
-        archiveID = 9;
+        archiveID = ARCHIVE_CEF;
         break;
     case 3:
-        archiveID = 10;
+        archiveID = ARCHIVE_CEG;
         break;
     case 4:
-        archiveID = 11;
+        archiveID = ARCHIVE_CEI;
         break;
     case 5:
-        archiveID = 12;
+        archiveID = ARCHIVE_CES;
         break;
     default:
         break;
@@ -205,7 +209,7 @@ void UnloadAutoMountedArchive(void) {
 unsigned char *GetArchivedFileData(unsigned int val) {
     unsigned int i;
     ArchiveTableEntry *e;
-    if (val < 0x8000)
+    if (val < ARCHIVED_FILE_ID_FIRST)
         return 0;
     e = gArchiveTable;
     for (i = 0; i < ARCHIVE_TABLE_COUNT; i++) {
@@ -235,7 +239,7 @@ int OpenGameFile(FSFile *file, unsigned int id) {
 
     FS_InitFile(file);
 
-    if (id < 0x8000) {
+    if (id < ARCHIVED_FILE_ID_FIRST) {
         FSFileID arg;
         arg = MakeRomFileID(id);
         result = myFS_OpenFileFast(file, arg);
@@ -469,8 +473,8 @@ void LoadOverlay(int id) {
     total = info.header.ram_size + info.header.bss_size;
     start = (u32)info.header.ram_address;
     end = start + total;
-    for (r = gLoadedOverlays, i = 0; i < 12; r++, i++) {
-        if (r->id == 0xffffffff) {
+    for (r = gLoadedOverlays, i = 0; i < NUM_OVERLAY_SLOTS; r++, i++) {
+        if (r->id == OVERLAY_SLOT_FREE) {
             if (slot == 0) {
                 slot = r;
             }
@@ -506,7 +510,7 @@ void PoisonOverlayMemory(FSOverlayInfo *info) {
     IC_InvalidateRange(ptr, len);
     DC_InvalidateRange(ptr, len);
 
-    fillVal = 0xe6000010;
+    fillVal = OVERLAY_POISON_INSN;
     MI_CpuFill32(ptr, fillVal, len);
 }
 
@@ -515,7 +519,7 @@ void UnloadOverlay(int id) {
     struct OverlaySlot *found = 0;
     unsigned int i;
     struct OverlaySlot *r = gLoadedOverlays;
-    for (i = 0; i < 12; i++, r++) {
+    for (i = 0; i < NUM_OVERLAY_SLOTS; i++, r++) {
         if (r->id == id) {
             r->id = -1;
             r->start = 0;
@@ -540,7 +544,7 @@ void UnloadOverlayIfLoaded(int key) {
     FSOverlayInfo info;
     struct OverlaySlot *found = 0;
     unsigned int i;
-    for (i = 0; i < 12; i++) {
+    for (i = 0; i < NUM_OVERLAY_SLOTS; i++) {
         struct OverlaySlot *e = &gLoadedOverlays[i];
         if (e->id == key) {
             e->id = -1;
@@ -562,7 +566,7 @@ void UnloadOverlayIfLoaded(int key) {
 void ResetOverlaySlots(void) {
     unsigned int i;
     struct OverlaySlot *p = gLoadedOverlays;
-    for (i = 0; i < 12; i++, p++) {
+    for (i = 0; i < NUM_OVERLAY_SLOTS; i++, p++) {
         p->id = -1;
         p->start = 0;
         p->size = 0;

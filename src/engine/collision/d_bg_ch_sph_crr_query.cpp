@@ -32,6 +32,12 @@ extern CLPS gDefaultClps;
 }
 int dBgS_ChkPolySafe(dBgPi *hit);
 
+#define ACTOR_FLAG_CLIP_RENDER 0x02 /* dActor_c::mFlags: a clip-tested actor */
+/* A CLPS block: its header (entry size at +4), then the 8-byte entries. */
+#define CLPS_ENTRY_SIZE_OFFSET 4
+#define CLPS_ENTRY_SIZE        8
+#define CLPS_HEADER_SIZE       8
+
 /* The scans test the owner's profile bit 0x02 (clip-tested actor) through
    an int-returning predicate: the ROM materialises its 0/1 before branching. */
 static inline int IsFlagSet(dActor_c *actor, u32 bit) {
@@ -54,19 +60,19 @@ int dBgCh_Gnd::DetectClsn()
         ret = 1;
     }
     Vector3 ownerPos;
-    for (int i = 1; i < 24; i++) {
+    for (int i = 1; i < NUM_MESH_COLLIDERS; i++) {
         dBgW *obj = gActiveMeshColliders[i];
         if (obj == 0) continue;
         dActor_c *owner = obj->GetActor();
         if (IsOwnedBy(owner))
             continue;
-        if (owner != 0 && IsFlagSet(owner, 2)) {
+        if (owner != 0 && IsFlagSet(owner, ACTOR_FLAG_CLIP_RENDER)) {
             const Vector3 *position = &owner->mPos;
             ownerPos.x = position->x;
             ownerPos.y = position->y;
             ownerPos.z = position->z;
             int clipDist = obj->GetClipRadius();
-            if (clipDist == -0x1000) {
+            if (clipDist == BGW_CLIP_RADIUS_FROM_OWNER) {
                 int clipRadius = owner->mClipRadius;
                 ownerPos.y = ownerPos.y + owner->mClipOffsetY;
                 clipDist = clipRadius << 3;
@@ -120,13 +126,13 @@ int dBgCh_SphCrr::DetectClsn()
             if (hits != 0) {
                 dBgPi::SetCollider(0, ((dBgW *)e)->GetActorUniqueID(), ((dBgW *)e)->GetActor(),
                                    (dBgW *)e);
-                if (hits & 1)
+                if (hits & BGW_HIT_FLOOR)
                     SetFloorCollider(0, ((dBgW *)e)->GetActorUniqueID(), ((dBgW *)e)->GetActor(),
                                      (dBgW *)e);
-                if (hits & 2)
+                if (hits & BGW_HIT_WALL)
                     SetWallCollider(0, ((dBgW *)e)->GetActorUniqueID(), ((dBgW *)e)->GetActor(),
                                     (dBgW *)e);
-                if (hits & 4)
+                if (hits & BGW_HIT_UNDER)
                     SetUnderCollider(0, ((dBgW *)e)->GetActorUniqueID(), ((dBgW *)e)->GetActor(),
                                      (dBgW *)e);
                 result = 1;
@@ -136,21 +142,21 @@ int dBgCh_SphCrr::DetectClsn()
 
     e = (char *)&((dM3dGSph &)*this).centre;
     int reach = ((dM3dGSph &)*this).radius + FX32_ONE;
-    for (int i = 1; i < 24; i++) {
+    for (int i = 1; i < NUM_MESH_COLLIDERS; i++) {
         dBgW *o = gActiveMeshColliders[i];
         if (o == 0) continue;
         dActor_c *owner = o->GetActor();
         if (IsOwnedBy(owner))
             continue;
         if (owner != 0) {
-            if (IsFlagSet(owner, 2)) {
+            if (IsFlagSet(owner, ACTOR_FLAG_CLIP_RENDER)) {
                 Vector3 ownerPos;
                 Vector3 *src = &owner->mPos;
                 ownerPos.x = src->x;
                 ownerPos.y = src->y;
                 ownerPos.z = src->z;
                 hits = o->GetClipRadius();
-                if (hits == -0x1000) {
+                if (hits == BGW_CLIP_RADIUS_FROM_OWNER) {
                     int clipOffsetY = owner->mClipOffsetY;
                     int clipRadius = owner->mClipRadius;
                     ownerPos.y += clipOffsetY;
@@ -169,11 +175,11 @@ int dBgCh_SphCrr::DetectClsn()
         }
         if (hits != 0) {
             dBgPi::SetCollider(i, o->GetActorUniqueID(), o->GetActor(), o);
-            if (hits & 1)
+            if (hits & BGW_HIT_FLOOR)
                 SetFloorCollider(i, o->GetActorUniqueID(), o->GetActor(), o);
-            if (hits & 2)
+            if (hits & BGW_HIT_WALL)
                 SetWallCollider(i, o->GetActorUniqueID(), o->GetActor(), o);
-            if (hits & 4)
+            if (hits & BGW_HIT_UNDER)
                 SetUnderCollider(i, o->GetActorUniqueID(), o->GetActor(), o);
             result = 1;
         }
@@ -191,11 +197,11 @@ int dBgCh_SphCrr::DetectClsnSlot0() {
     int hits;
     if (o != 0 && !IsOwnedBy(o->GetActor()) && (hits = o->DetectClsn(*this)) != 0) {
         dBgPi::SetCollider(0, o->GetActorUniqueID(), o->GetActor(), o);
-        if (hits & 1)
+        if (hits & BGW_HIT_FLOOR)
             SetFloorCollider(0, o->GetActorUniqueID(), o->GetActor(), o);
-        if (hits & 2)
+        if (hits & BGW_HIT_WALL)
             SetWallCollider(0, o->GetActorUniqueID(), o->GetActor(), o);
-        if (hits & 4)
+        if (hits & BGW_HIT_UNDER)
             SetUnderCollider(0, o->GetActorUniqueID(), o->GetActor(), o);
         result = 1;
     }
@@ -209,14 +215,14 @@ int dBgCh_SphCrr::DetectClsnExceptSlot0() {
     int reach = ((dM3dGSph &)*this).radius + FX32_ONE;
     int result = 0;
     int i;
-    for (i = 1; i < 24; i++) {
+    for (i = 1; i < NUM_MESH_COLLIDERS; i++) {
         dBgW *o = gActiveMeshColliders[i];
         if (o == 0)
             continue;
         dActor_c *owner = o->GetActor();
         if (IsOwnedBy(owner))
             continue;
-        if (owner != 0 && IsFlagSet(owner, 2)) {
+        if (owner != 0 && IsFlagSet(owner, ACTOR_FLAG_CLIP_RENDER)) {
             /* The address local must stay declared int -- a pointer local
                diffs. Its value is the dM3dGSph base's centre. */
             int pos = (int)&((dM3dGSph &)*this).centre;
@@ -227,7 +233,7 @@ int dBgCh_SphCrr::DetectClsnExceptSlot0() {
             ownerPos.y = src->y;
             ownerPos.z = src->z;
             clipDist = o->GetClipRadius();
-            if (clipDist == -0x1000) {
+            if (clipDist == BGW_CLIP_RADIUS_FROM_OWNER) {
                 int clipRadius = owner->mClipRadius;
                 ownerPos.y = ownerPos.y + owner->mClipOffsetY;
                 clipDist = clipRadius << 3;
@@ -241,11 +247,11 @@ int dBgCh_SphCrr::DetectClsnExceptSlot0() {
         if (hits == 0)
             continue;
         dBgPi::SetCollider(i, o->GetActorUniqueID(), o->GetActor(), o);
-        if (hits & 1)
+        if (hits & BGW_HIT_FLOOR)
             SetFloorCollider(i, o->GetActorUniqueID(), o->GetActor(), o);
-        if (hits & 2)
+        if (hits & BGW_HIT_WALL)
             SetWallCollider(i, o->GetActorUniqueID(), o->GetActor(), o);
-        if (hits & 4)
+        if (hits & BGW_HIT_UNDER)
             SetUnderCollider(i, o->GetActorUniqueID(), o->GetActor(), o);
         result = 1;
     }
@@ -277,21 +283,21 @@ bool dBgCh_Lin::DetectClsn()
     dM3dGSph &sphere = mBoundSphere;
     base = &sphere.centre;
     reach = sphere.radius;
-    for (i = 1; i < 24; i++) {
+    for (i = 1; i < NUM_MESH_COLLIDERS; i++) {
         o = gActiveMeshColliders[i];
         if (o == 0) continue;
         owner = o->GetActor();
         if (IsOwnedBy(owner))
             continue;
         if (owner != 0) {
-            if (IsFlagSet(owner, 2)) {
+            if (IsFlagSet(owner, ACTOR_FLAG_CLIP_RENDER)) {
                 Vector3 ownerPos;
                 const Vector3 *position = &owner->mPos;
                 ownerPos.x = position->x;
                 ownerPos.y = position->y;
                 ownerPos.z = position->z;
                 clipDist = o->GetClipRadius();
-                if (clipDist == -0x1000) {
+                if (clipDist == BGW_CLIP_RADIUS_FROM_OWNER) {
                     int clipOffsetY = owner->mClipOffsetY;
                     int clipRadius = owner->mClipRadius;
                     ownerPos.y += clipOffsetY;
@@ -346,7 +352,7 @@ int dBgCh_Lin::DetectClsnExceptSlot0() {
     dM3dGSph &sphere = mBoundSphere;
     base = &sphere.centre;
     reach = sphere.radius;
-    for (i = 1; i < 24; i++) {
+    for (i = 1; i < NUM_MESH_COLLIDERS; i++) {
         o = gActiveMeshColliders[i];
         if (o == 0)
             continue;
@@ -354,14 +360,14 @@ int dBgCh_Lin::DetectClsnExceptSlot0() {
         if (IsOwnedBy(owner))
             continue;
         if (owner != 0) {
-            if (IsFlagSet(owner, 2)) {
+            if (IsFlagSet(owner, ACTOR_FLAG_CLIP_RENDER)) {
                 Vector3 ownerPos;
                 const Vector3 *position = &owner->mPos;
                 ownerPos.x = position->x;
                 ownerPos.y = position->y;
                 ownerPos.z = position->z;
                 clipDist = o->GetClipRadius();
-                if (clipDist == -0x1000) {
+                if (clipDist == BGW_CLIP_RADIUS_FROM_OWNER) {
                     int clipOffsetY = owner->mClipOffsetY;
                     int clipRadius = owner->mClipRadius;
                     ownerPos.y += clipOffsetY;
@@ -453,7 +459,7 @@ int dBgS_ChkPolySafe(dBgPi *hit) {
     if (hit->IsValid() == 0)
         return 0;
     idx = hit->GetColliderIndex();
-    if (idx < 0 || idx >= 24)
+    if (idx < 0 || idx >= NUM_MESH_COLLIDERS)
         return 0;
     collider = gActiveMeshColliders[idx];
     if (collider == 0)
@@ -497,12 +503,12 @@ CLPS_BlockRef &CLPS_BlockRef::operator=(CLPS_Block &block)
    land last in the ROM (reverse emission). */
 void CLPS_GetEntry(void *block, int idx, void **out) {
     unsigned char *table = *(unsigned char **)block;
-    if (table == 0 || *(unsigned short *)(table + 4) != 8) {
+    if (table == 0 || *(unsigned short *)(table + CLPS_ENTRY_SIZE_OFFSET) != CLPS_ENTRY_SIZE) {
         gDefaultClps.SetDefault();
         *out = &gDefaultClps;
         return;
     }
-    *out = table + 8 + (idx << 3);
+    *out = table + CLPS_HEADER_SIZE + (idx << 3);
 }
 
 dBgPi::dBgPi()
@@ -516,8 +522,8 @@ dBgPi::~dBgPi()
 
 void dBgPi::Reset()
 {
-    triangleID = 0xffff;
-    colliderIdx = 24;
+    triangleID = BGPI_NO_TRIANGLE;
+    colliderIdx = BGPI_NO_COLLIDER;
     clsnID = -1;
     owner = 0;
     collider = 0;
@@ -569,12 +575,12 @@ void dBgPi::RecordHit(int triID, SurfaceInfo *src) {
 
 int dBgPi::HasCollider() const
 {
-    return colliderIdx != 24;
+    return colliderIdx != BGPI_NO_COLLIDER;
 }
 
 int dBgPi::IsValid() const
 {
-    return colliderIdx != 24 && triangleID != 0xffff;
+    return colliderIdx != BGPI_NO_COLLIDER && triangleID != BGPI_NO_TRIANGLE;
 }
 
 int dBgPi::IsHitBy(int uid, dActor_c *actor, dBgW *clsn) const

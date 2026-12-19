@@ -19,6 +19,13 @@
 #include "nitro/mi/memory.h"
 #include "Link.h"
 
+/* A cart block: its checksum, the magic, then the data. Two copies, one per
+ * half of the backup. */
+#define SAVE_CHECKSUM_SIZE 2
+#define SAVE_MAGIC_SIZE    8
+#define SAVE_HEADER_SIZE   10
+#define OS_LOCK_ID_ERROR   (-3)
+
 extern "C" {
 int Link_GetMode(void);
 u32 CARD_GetBackupTotalSize(void);
@@ -32,7 +39,7 @@ void CARD_IdentifyBackup(int type);
 
 /* The 8-byte save-block magic this TU alone writes and reads ("ds mario",
    zero-padded). Nothing else in arm9 or the overlays touches it. */
-u8 gSaveMagic[8];
+u8 gSaveMagic[SAVE_MAGIC_SIZE];
 
 /* InitSaveCard(type, magic) -- the cart I/O pair's setup.
  *
@@ -52,9 +59,9 @@ void InitSaveCard(int type, unsigned char *magic) {
         return;
     CARD_Init();
     CARD_IdentifyBackup(type);
-    MI_CpuClear8(gSaveMagic, 8);
+    MI_CpuClear8(gSaveMagic, SAVE_MAGIC_SIZE);
     d = gSaveMagic;
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < SAVE_MAGIC_SIZE; i++) {
         unsigned char c = magic[i];
         if (c == 0)
             return;
@@ -88,7 +95,7 @@ int SaveData::SaveDataToCart(char* data, u32 size, u32 fileID)
     need = fileID << 7;
     if (freeVal <= need)
         return 1;
-    if (size > freeVal - need - 10)
+    if (size > freeVal - need - SAVE_HEADER_SIZE)
         return 1;
 
     sum = 0;
@@ -101,7 +108,7 @@ int SaveData::SaveDataToCart(char* data, u32 size, u32 fileID)
             i++;
             acc = (acc + c);
             t++;
-        } while (i < 8);
+        } while (i < SAVE_MAGIC_SIZE);
         sum = acc;
     }
 
@@ -114,16 +121,16 @@ int SaveData::SaveDataToCart(char* data, u32 size, u32 fileID)
     }
 
     lockID = OS_GetLockID();
-    if (lockID == -3)
+    if (lockID == OS_LOCK_ID_ERROR)
         return 1;
 
     CARD_LockBackup(lockID);
 
     retry = 0;
-    hdrOff = need + 2;
-    dataOff = need + 10;
-    while (CARDi_WriteAndVerifyBackup(need, &sum, 2, 0, 0, 0) != 1 ||
-           CARDi_WriteAndVerifyBackup(hdrOff, gSaveMagic, 8, 0, 0, 0) != 1 ||
+    hdrOff = need + SAVE_CHECKSUM_SIZE;
+    dataOff = need + SAVE_HEADER_SIZE;
+    while (CARDi_WriteAndVerifyBackup(need, &sum, SAVE_CHECKSUM_SIZE, 0, 0, 0) != 1 ||
+           CARDi_WriteAndVerifyBackup(hdrOff, gSaveMagic, SAVE_MAGIC_SIZE, 0, 0, 0) != 1 ||
            CARDi_WriteAndVerifyBackup(dataOff, data, size, 0, 0, 0) != 1) {
         retry++;
         if (retry > 0) {
@@ -138,10 +145,10 @@ int SaveData::SaveDataToCart(char* data, u32 size, u32 fileID)
 
     retry2 = 0;
     newBase = freeVal + need;
-    hdrOff2 = newBase + 2;
-    dataOff2 = newBase + 10;
-    while (CARDi_WriteAndVerifyBackup(newBase, &sum, 2, 0, 0, 0) != 1 ||
-           CARDi_WriteAndVerifyBackup(hdrOff2, gSaveMagic, 8, 0, 0, 0) != 1 ||
+    hdrOff2 = newBase + SAVE_CHECKSUM_SIZE;
+    dataOff2 = newBase + SAVE_HEADER_SIZE;
+    while (CARDi_WriteAndVerifyBackup(newBase, &sum, SAVE_CHECKSUM_SIZE, 0, 0, 0) != 1 ||
+           CARDi_WriteAndVerifyBackup(hdrOff2, gSaveMagic, SAVE_MAGIC_SIZE, 0, 0, 0) != 1 ||
            CARDi_WriteAndVerifyBackup(dataOff2, data, size, 0, 0, 0) != 1) {
         retry2++;
         if (retry2 > 0) {
@@ -170,7 +177,7 @@ int SaveData::ReadDataFromCart(char* buf, u32 len, u32 slot)
     u32 half;
     int ok;
     u16 crc;
-    u8 magic[8];
+    u8 magic[SAVE_MAGIC_SIZE];
     int retry;
     u32 a2;
     u32 a10;
@@ -191,16 +198,16 @@ int SaveData::ReadDataFromCart(char* buf, u32 len, u32 slot)
     off = slot << 7;
     if (half <= off)
         return 1;
-    if (len > half - off - 10)
+    if (len > half - off - SAVE_HEADER_SIZE)
         return 1;
     lock = OS_GetLockID();
-    if (lock == -3)
+    if (lock == OS_LOCK_ID_ERROR)
         return 1;
     CARD_LockBackup(lock);
     retry = 0;
-    a2 = off + 2;
-    a10 = off + 10;
-    while (CARDi_ReadBackup(off, &crc, 2, 0, 0, 0) != 1 || CARDi_ReadBackup(a2, magic, 8, 0, 0, 0) != 1 ||
+    a2 = off + SAVE_CHECKSUM_SIZE;
+    a10 = off + SAVE_HEADER_SIZE;
+    while (CARDi_ReadBackup(off, &crc, SAVE_CHECKSUM_SIZE, 0, 0, 0) != 1 || CARDi_ReadBackup(a2, magic, SAVE_MAGIC_SIZE, 0, 0, 0) != 1 ||
            CARDi_ReadBackup(a10, buf, len, 0, 0, 0) != 1) {
         retry++;
         if (retry > 0)
@@ -211,7 +218,7 @@ int SaveData::ReadDataFromCart(char* buf, u32 len, u32 slot)
         ok = 1;
         pd = gSaveMagic;
         pm = magic;
-        for (i = 0; i < 8; i++, pd++, pm++) {
+        for (i = 0; i < SAVE_MAGIC_SIZE; i++, pd++, pm++) {
             if (*pm != *pd) {
                 ok = 0;
                 break;
@@ -220,7 +227,7 @@ int SaveData::ReadDataFromCart(char* buf, u32 len, u32 slot)
         if (ok == 1) {
             sum = 0;
             pd = gSaveMagic;
-            for (i = 0; i < 8; i++, pd++)
+            for (i = 0; i < SAVE_MAGIC_SIZE; i++, pd++)
                 sum = sum + *pd;
             for (j = 0; j < len; j++) {
                 sum = (u16)(((sum << 1) & 0xFFFE) |
@@ -236,10 +243,10 @@ int SaveData::ReadDataFromCart(char* buf, u32 len, u32 slot)
     CARD_LockBackup(lock);
     retry2 = 0;
     off2 = half + off;
-    b2 = off2 + 2;
-    b10 = off2 + 10;
-    while (CARDi_ReadBackup(off2, &crc, 2, 0, 0, 0) != 1 ||
-           CARDi_ReadBackup(b2, magic, 8, 0, 0, 0) != 1 ||
+    b2 = off2 + SAVE_CHECKSUM_SIZE;
+    b10 = off2 + SAVE_HEADER_SIZE;
+    while (CARDi_ReadBackup(off2, &crc, SAVE_CHECKSUM_SIZE, 0, 0, 0) != 1 ||
+           CARDi_ReadBackup(b2, magic, SAVE_MAGIC_SIZE, 0, 0, 0) != 1 ||
            CARDi_ReadBackup(b10, buf, len, 0, 0, 0) != 1) {
         retry2++;
         if (retry2 > 0) {
@@ -252,13 +259,13 @@ int SaveData::ReadDataFromCart(char* buf, u32 len, u32 slot)
     OS_ReleaseLockID(lock);
     pd = gSaveMagic;
     pm = magic;
-    for (i = 0; i < 8; i++, pd++, pm++) {
+    for (i = 0; i < SAVE_MAGIC_SIZE; i++, pd++, pm++) {
         if (*pm != *pd)
             return (ok == 1) ? 1 : 2;
     }
     sum = 0;
     pm = magic;
-    for (i = 0; i < 8; i++, pm++)
+    for (i = 0; i < SAVE_MAGIC_SIZE; i++, pm++)
         sum = sum + *pm;
     for (j = 0; j < len; j++) {
         sum = (u16)(((sum << 1) & 0xFFFE) |
