@@ -142,7 +142,7 @@ void D3D_CaptureToSub(void) {
     GX_ResetBankForSubBG();
     GX_SetBankForSubOBJ(GX_VRAM_SUB_OBJ_128_D);
     GX_SetBankForLCDC(GX_VRAM_LCDC_C);
-    REG_DISPCAPCNT = 0x80360010; /* same as above with another capture size/offset field */
+    REG_DISPCAPCNT = 0x80360010; /* differs from the other capture word in bits 16-23 (the capture size, source and destination fields) */
     GXS_SetGraphicsMode(GX_BGMODE_5);
     gSubScreenLayers |= DISPLAY_LAYER_OBJ;
     gSubScreenLayers &= ~DISPLAY_LAYER_BG2;
