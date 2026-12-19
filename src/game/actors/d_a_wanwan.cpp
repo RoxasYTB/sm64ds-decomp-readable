@@ -571,7 +571,7 @@ void daWanwan_c::PlayLandingEffects() {
  * accepts the no-control lock. */
 int daWanwan_c::TryStartReleaseCutscene() {
     daObjPile_c *stump = (daObjPile_c *)dActor_c::FindWithID(mStumpUniqueID);
-    if (stump->mStepsLeft == 0 && ClosestPlayer()->SetNoControlState(4, -1, 0) != 0) {
+    if (stump->mStepsLeft == 0 && ClosestPlayer()->SetNoControlState(PLAYER_NOCTRL_FACE_CAMERA, -1, 0) != 0) {
         SetState(STATE_ESCAPE_DEMO);
         mChainBroken = 1;
         return 1;

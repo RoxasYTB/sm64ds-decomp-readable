@@ -172,16 +172,16 @@ int daObj_Mip_Key_c::StateCarriedEnter() {
     if (kind != 0x4d) {
         if (kind != 7) {
             CollectMinigameKey(kind, mPlayer->param1);
-            mPlayer->SetNoControlState(2, 0x189, 1);
+            mPlayer->SetNoControlState(PLAYER_NOCTRL_COLLECT, 0x189, 1);
             mTalkState = TALK_STEP_START_JINGLE;
         } else {
             gSaveBlock.file.flags1 |= 0x40;
-            mPlayer->SetNoControlState(2, 0x18c, 1);
+            mPlayer->SetNoControlState(PLAYER_NOCTRL_COLLECT, 0x18c, 1);
             mTalkState = TALK_STEP_JINGLE_AND_CHOICE;
         }
     } else {
         gSaveBlock.file.flags1 |= 0x80;
-        mPlayer->SetNoControlState(2, 0x149, 1);
+        mPlayer->SetNoControlState(PLAYER_NOCTRL_COLLECT, 0x149, 1);
         mTalkState = TALK_STEP_JINGLE_AND_CHOICE;
     }
     return 1;

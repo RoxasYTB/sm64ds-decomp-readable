@@ -659,7 +659,7 @@ s32 daObjMarioCap_c::OnYoshiTryEat() {
  * passes 0 as the second argument) and starts the 0x8012 animation, then binds
  * the cap to that player and enters the taken state. */
 void daObjMarioCap_c::OnTurnIntoEgg(daPly_c &player) {
-    if (player.SetNoControlState(8, -1, 0) == 1) {
+    if (player.SetNoControlState(PLAYER_NOCTRL_CHANGE_CAP, -1, 0) == 1) {
         player.SetNewHatCharacter(mModelIndex & 0xff, 1, 0);
         mAnmModel.SetAnim((BCA_File *)gMarioCapPutonAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
         mAnimStarted = 1;
@@ -1106,7 +1106,7 @@ int daObjMarioCap_c::Taken() {
 
     switch (mTakenStep) {
     case 1:
-        if (mPlayer->SetNoControlState(0xf, -1, 0) == 1) {
+        if (mPlayer->SetNoControlState(PLAYER_NOCTRL_PUT_CAP_BACK_ON, -1, 0) == 1) {
             mPlayer->SetNewHatCharacter(mModelIndex & 0xff, 0, 0);
             PlayerRegainCap();
             mAnmModel.SetAnim((BCA_File *)gMarioCapPutonTrueAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
@@ -1125,7 +1125,7 @@ int daObjMarioCap_c::Taken() {
     }
 
     if (mAnimStarted == 0) {
-        if (mPlayer->IsInNoControlKind(8) == 1) {
+        if (mPlayer->IsInNoControlKind(PLAYER_NOCTRL_CHANGE_CAP) == 1) {
             mAnmModel.SetAnim((BCA_File *)gMarioCapPutonAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
             mAnimStarted = 1;
         }
@@ -1327,7 +1327,7 @@ void daObjMarioCap_c::CheckTouch()
         return;
     }
 
-    if (mPlayer->SetNoControlState(8, -1, 0) == 0) return;
+    if (mPlayer->SetNoControlState(PLAYER_NOCTRL_CHANGE_CAP, -1, 0) == 0) return;
 
     mPlayer->SetNewHatCharacter(
         mModelIndex & 0xff, 0, 0);

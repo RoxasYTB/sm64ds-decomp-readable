@@ -152,12 +152,12 @@ s32 daChScene_c::Behavior() {
                                     mAngle.z = 1;
                                 }
                                 cam = gCamera;
-                                if (player->IsInNoControlKind(7)) {
+                                if (player->IsInNoControlKind(PLAYER_NOCTRL_ENTER_DOOR)) {
                                     LoadDestinationLevel();
                                     StartExitFaderWipe(6);
                                     cam->SetFlag_3();
                                 } else {
-                                    player->SetNoControlState(6, -1, 0);
+                                    player->SetNoControlState(PLAYER_NOCTRL_WARP, -1, 0);
                                     if (mAngle.x != 0) {
                                         dActor_c *o;
                                         LoadDestinationLevel();

@@ -632,7 +632,7 @@ int daC_Jugem_c::StateHiddenMain()
         /* Measured: copied as a Vector3 this is memberwise, not the ROM's ldm/stm. */
         VecFx32 v = *(VecFx32 *)&p->mPos;
         if ((gSaveBlock.file.flags2 & FILE_FLAGS2_KEY_DOOR_5_MESSAGE_SHOWN) != 0 && v.z > -FX32_CONST(40) &&
-            p->SetNoControlState(0x12, -1, 0) != 0) {
+            p->SetNoControlState(PLAYER_NOCTRL_HEAD_TRACK_TARGET, -1, 0) != 0) {
             p->mStateTarget = mPos;
             *(VecFx32 *)&mPos = v;
             mPos.x -= FX32_CONST(1000);

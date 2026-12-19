@@ -658,10 +658,10 @@ void daObjKey_c::StartCollect(daPly_c &p) {
     gSaveBlock.file.flags1 |= (2 << mState);
 
     if (mState <= 1) {
-        player->SetNoControlState(3, -1, 0);
+        player->SetNoControlState(PLAYER_NOCTRL_KEY_EXIT, -1, 0);
         Sound::LoadAndSetMusic_Layer3(MUSIC_KEY);
     } else if (mState != KEY_KIND_STAR) {
-        player->SetNoControlState(3, -1, 0);
+        player->SetNoControlState(PLAYER_NOCTRL_KEY_EXIT, -1, 0);
         Sound::LoadAndSetMusic_Layer3(MUSIC_KEY);
     }
 

@@ -2060,7 +2060,7 @@ int daIwante_c::BodyTalkExecute() {
         cam->SetFlag_3();
         mTalkPlayer = ClosestPlayer();
         if (mTalkPlayer != 0)
-            mTalkPlayer->SetNoControlState(5, -1, 0);
+            mTalkPlayer->SetNoControlState(PLAYER_NOCTRL_WATCH_EVENT, -1, 0);
         mSubState = 1;
     } else {
         v1.x = mPos.x;

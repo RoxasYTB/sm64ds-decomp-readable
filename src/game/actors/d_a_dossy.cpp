@@ -510,7 +510,7 @@ void daDossy_c::UpdateHeadDown() {
             if (mCap == 0 || mCap->IsRealCap() == 0) {
                 playerPos = mClsnPlayer->mPos;
                 if (playerPos.y >= mHomePos.y && Vec3_HorzDist(&playerPos, &mHomePos) < FX32_CONST(136) &&
-                    ((daPly_c *)mClsnPlayer)->SetNoControlState(5, -1, 0) != 0) {
+                    ((daPly_c *)mClsnPlayer)->SetNoControlState(PLAYER_NOCTRL_WATCH_EVENT, -1, 0) != 0) {
                     mState++;
                     mStateState = HEAD_UP_STEP_RAISE;
                     mAnmModel.SetAnim((BCA_File *)gDossyHeadUpAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE,
@@ -544,7 +544,7 @@ void daDossy_c::UpdateHeadUp() {
         return;
     case HEAD_UP_STEP_WAIT_RIDER:
         if (mRider != 0) {
-            if (((daPly_c *)mRider)->IsInNoControlKind(5) != 0)
+            if (((daPly_c *)mRider)->IsInNoControlKind(PLAYER_NOCTRL_WATCH_EVENT) != 0)
                 return;
         }
         mState = STATE_SWIM;
@@ -589,7 +589,7 @@ int daDossyCap_c::ReleaseCapIfTouched() {
     if (id != 0 && (this->mdCcAc_c.hitFlags & DCC_PLAYER)) {
         player = (daPly_c *)dActor_c::FindWithID(id);
         if (player != 0) {
-            if (IsPlayerActor(player) && player->mIsAirborne == 0 && player->IsInNoControlKind(5) == 0) {
+            if (IsPlayerActor(player) && player->mIsAirborne == 0 && player->IsInNoControlKind(PLAYER_NOCTRL_WATCH_EVENT) == 0) {
                 Vector3 *playerPos = &player->mPos;
                 Vector3 pos = *playerPos;
                 int idx = (u16)player->mAngle.y >> 4;
