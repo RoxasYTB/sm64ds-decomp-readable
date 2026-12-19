@@ -46,6 +46,15 @@
 #include "nitro/mi/memory.h"
 #include "nitro/gx/gx_load.h"
 
+
+#define OAM_NUM_ENTRIES 128   /* the hardware OAM holds 128 sprites... */
+#define OAM_BYTES       0x400 /* ...of 8 bytes each (attr0-2 and a rotation word) */
+/* the attr01 word is attr0 | attr1 << 16 */
+#define OAM_ATTR01_FLIP_H 0x10000000 /* attr1 bit 12 */
+#define OAM_ATTR01_FLIP_V 0x20000000 /* attr1 bit 13 */
+#define OAM_ATTR0_ROTSCALE 0x100     /* attr0 bit 8: rotation/scaling */
+#define OAM_ATTR0_DOUBLE   0x200     /* attr0 bit 9: with rot/scale, the double-size box */
+
 /* The OAM table and the screen the sprites are clipped to. */
 #define OAM_NUM_ATTRS     128
 #define OAM_SCREEN_WIDTH  0x100
@@ -266,9 +275,9 @@ void OAM::Render(bool sub, struct OamAttr *attr_, int xOff, int yOff, int palett
                         tcx = (s64)c * x;
                         tsy = (s64)s * y;
                         tsx = (s64)s * x;
-                        x = (((int)((tcx + 0x800) >> 12) - (int)((tsy + 0x800) >> 12)) >> 12) -
+                        x = (((int)((tcx + FX32_CONST(0.5)) >> 12) - (int)((tsy + FX32_CONST(0.5)) >> 12)) >> 12) -
                             halfW;
-                        y = (((int)((tcy + 0x800) >> 12) + (int)((tsx + 0x800) >> 12)) >> 12) -
+                        y = (((int)((tcy + FX32_CONST(0.5)) >> 12) + (int)((tsx + FX32_CONST(0.5)) >> 12)) >> 12) -
                             halfH;
                     } else {
                         x = (x >> 12) - halfW;
@@ -334,13 +343,13 @@ void OAM::Render(bool sub, struct OamAttr *attr_, int xOff, int yOff, int palett
             u32 ipVal;
             if (scaleX != FX32_CONST(1.0) || scaleY != FX32_CONST(1.0) || rotation != 0) {
                 s16 c2 = FX_SinCosTable_[mtxIdx + 1];
-                m.m00 = (c2 * scaleX + 0x800) >> 12;
+                m.m00 = (c2 * scaleX + FX32_CONST(0.5)) >> 12;
                 {
                     s16 s2 = FX_SinCosTable_[mtxIdx];
-                    m.m01 = (s2 * scaleX + 0x800) >> 12;
-                    m.m10 = -((s2 * scaleY + 0x800) >> 12);
+                    m.m01 = (s2 * scaleX + FX32_CONST(0.5)) >> 12;
+                    m.m10 = -((s2 * scaleY + FX32_CONST(0.5)) >> 12);
                 }
-                m.m11 = (c2 * scaleY + 0x800) >> 12;
+                m.m11 = (c2 * scaleY + FX32_CONST(0.5)) >> 12;
                 if (attr->attr01 & OAM_ATTR01_HFLIP) {
                     m.m00 = -m.m00;
                     m.m01 = -m.m01;
@@ -503,17 +512,17 @@ OamAttr *OAM::Render(bool draw, OamAttr *obj_, int px, int py, int pal, int prio
         if ((scale != FX32_CONST(1.0)) || (rot != 0)) {
             int s = FX_SinIdx(rot >> 4);
             int c = FX_CosIdx(rot >> 4);
-            int cs = ((c * scale) + 0x800) >> 12;
-            int ss = ((s * scale) + 0x800) >> 12;
+            int cs = ((c * scale) + FX32_CONST(0.5)) >> 12;
+            int ss = ((s * scale) + FX32_CONST(0.5)) >> 12;
             mtx.m00 = cs;
             mtx.m10 = -ss;
             mtx.m11 = cs;
             mtx.m01 = ss;
-            if (obj->attr01 & 0x10000000) {
+            if (obj->attr01 & OAM_ATTR01_FLIP_H) {
                 mtx.m01 = -ss;
                 mtx.m00 = -cs;
             }
-            if (obj->attr01 & 0x20000000) {
+            if (obj->attr01 & OAM_ATTR01_FLIP_V) {
                 mtx.m10 = -mtx.m10;
                 mtx.m11 = -mtx.m11;
             }
@@ -528,7 +537,7 @@ OamAttr *OAM::Render(bool draw, OamAttr *obj_, int px, int py, int pal, int prio
             }
         } else {
             idx = 0;
-            flags = obj->attr01 & 0x30000000;
+            flags = obj->attr01 & (OAM_ATTR01_FLIP_H | OAM_ATTR01_FLIP_V);
         }
         {
             u32 mode;
@@ -648,7 +657,7 @@ void OAM::Render(bool draw, OamAttr *obj_, int px, int py, int pal, int prio, Ma
                 flags = OAM_ATTR01_AFFINE_DOUBLE;
         } else {
             idx = 0;
-            flags = obj->attr01 & 0x30000000;
+            flags = obj->attr01 & (OAM_ATTR01_FLIP_H | OAM_ATTR01_FLIP_V);
         }
 
         {
@@ -659,7 +668,7 @@ void OAM::Render(bool draw, OamAttr *obj_, int px, int py, int pal, int prio, Ma
             mosaic = obj->mosaic;
             mode = obj->objMode;
 
-            if (flags == 0x100 || flags == 0x300) {
+            if (flags == OAM_ATTR0_ROTSCALE || flags == (OAM_ATTR0_ROTSCALE | OAM_ATTR0_DOUBLE)) {
                 if (mode == OAM_MODE_BITMAP)
                     res->attr01 =
                         flags | (mask | ((y & OAM_ATTR0_Y_MASK) | (idx << 25) | (mode << 10) | (mosaic << 12)) |
@@ -689,7 +698,7 @@ void OAM::Render(bool draw, OamAttr *obj_, int px, int py, int pal, int prio, Ma
 void OAM::Reset() {
     int i;
     if (gOamMainScreenOnly[0] != 0) {
-        for (i = 0; i < 128; i++) {
+        for (i = 0; i < OAM_NUM_ENTRIES; i++) {
             bufferMain[i].attr01 = OAM_ATTR01_OFFSCREEN;
             bufferMain[i].attr2 = 0;
         }
@@ -698,7 +707,7 @@ void OAM::Reset() {
         bufferMain[0].attr2 = 0;
         MI_CpuCopy32(bufferMain, &bufferMain[1], 0x18);
         MI_CpuCopyFast(bufferMain, &bufferMain[4], 0x3e0);
-        MI_CpuCopyFast(bufferMain, bufferSub, 0x400);
+        MI_CpuCopyFast(bufferMain, bufferSub, OAM_BYTES);
         objCountSub = 0;
         curAffineSetSub = 0;
     }
@@ -727,15 +736,15 @@ void OAM::Load()
      * bit 15: which engine drives the top screen), so each engine gets the
      * buffer assembled for the screen it is currently on. */
     if (gOamMainScreenOnly[0]) {
-        GX_LoadOAM(bufferMain, 0, 0x400);
+        GX_LoadOAM(bufferMain, 0, OAM_BYTES);
         return;
     }
     if (GX_GetDispSelect() == GX_DISP_SELECT_MAIN_SUB) {
-        GX_LoadOAM(bufferMain, 0, 0x400);
-        GXS_LoadOAM(bufferSub, 0, 0x400);
+        GX_LoadOAM(bufferMain, 0, OAM_BYTES);
+        GXS_LoadOAM(bufferSub, 0, OAM_BYTES);
     } else {
-        GX_LoadOAM(bufferSub, 0, 0x400);
-        GXS_LoadOAM(bufferMain, 0, 0x400);
+        GX_LoadOAM(bufferSub, 0, OAM_BYTES);
+        GXS_LoadOAM(bufferMain, 0, OAM_BYTES);
     }
 }
 
@@ -748,7 +757,7 @@ void OAM::RenderSub(OamAttr *data, s32 x, s32 y)
      * in 20.12; -1 in palette/priority/mode means "leave the attribute word
      * alone". The type is `OamAttr`, NOT `OamAttri` -- the extra `i` in
      * `P7OamAttrii` belongs to the parameter list. */
-    OAM::Render(1, data, x, y, -1, -1, 0x1000, 0x1000, 0, -1);
+    OAM::Render(1, data, x, y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
 }
 
 /* -------------------------------------------------------------------------- */
@@ -759,7 +768,7 @@ void OAM::RenderSub(OamAttr *data, s32 x, s32 y, s32 palette, s32 priority)
      * priority given explicitly rather than left as -1. Everything else is
      * still the identity transform -- 0x1000 scale in both axes (1.0 in
      * 20.12), no rotation, mode -1. */
-    OAM::Render(1, data, x, y, palette, priority, 0x1000, 0x1000, 0, -1);
+    OAM::Render(1, data, x, y, palette, priority, FX32_ONE, FX32_ONE, 0, -1);
 }
 
 /* -------------------------------------------------------------------------- */
