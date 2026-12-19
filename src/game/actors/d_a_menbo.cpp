@@ -442,7 +442,7 @@ int daMenbo_c::St_Patrol_Main() {
         mAnimSpeed = FX32_CONST(1.0);
     }
 
-    ApproachLinear(mPrevAngle.y, mTargetAngleY, 0x500);
+    ApproachLinear(mPrevAngle.y, mTargetAngleY, DEG(7.03125));
 
     if (mTurnTimer == 0 && mSpeedHoldTimer == 0) {
         mAnimSpeed = FX32_CONST(1.0);
@@ -639,7 +639,7 @@ int daMenbo_c::Behavior()
         if (mDeathState == ENEMY_DEATH_NONE)
             PoofDust();
         if (mDeathTumble == 3) {
-            ApproachLinear(mAngle.x, -32767, 0x500);
+            ApproachLinear(mAngle.x, -32767, DEG(7.03125));
             if (AngleDiff(mAngle.x, -DEG(179.995)) < DEG(22.5)) {
                 mAngle.y += DEG(22.5);
             }

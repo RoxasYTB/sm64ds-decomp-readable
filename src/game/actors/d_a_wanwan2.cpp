@@ -86,6 +86,9 @@ s16 atan2(s32, s32);
 }
 
 /* Actor IDs from symbols/actor_debug_names.tsv. */
+#define WANWAN2_HALT_FRAMES 90  /* mHaltTimer set by an explosion, mega or egg hit */
+#define WANWAN2_SHADOW_ALPHA 15
+
 enum {
     daWanwan2_ACTOR_YOSHI_EGG   = 9,
     daWanwan2_ACTOR_STAR        = 0xb2,   /* 178, a daStar_c profile */
@@ -184,8 +187,8 @@ int daWanwan2_c::ProbeFloorBelow() {
     yb = mPos.y;
     vb.y = yb;
     vb.z = mPos.z;
-    va.y = ya + 0xa000;
-    vb.y = yb - 0xb8000;
+    va.y = ya + FX32_CONST(10);
+    vb.y = yb - FX32_CONST(184);
     line1.SetObjAndLine(va, vb, (dActor_c *)this);
     if (line1.DetectClsn()) {
         return 1;
@@ -221,14 +224,14 @@ void daWanwan2_c::CheckChompContact() {
     if (other == 0) return;
     flags = this->mdCcAcPos_c.hitFlags;
     if (flags & daWanwan2_HIT_EXPLOSION) {
-        this->mHaltTimer = 90;
+        this->mHaltTimer = WANWAN2_HALT_FRAMES;
         this->mScale.x = FX32_CONST(2); /* 2.0 */
         this->mScale.y = this->mScale.x;
         this->mScale.z = this->mScale.y;
         return;
     }
     if (flags & daWanwan2_HIT_MEGA) {
-        this->mHaltTimer = 90;
+        this->mHaltTimer = WANWAN2_HALT_FRAMES;
         this->mScale.x = FX32_CONST(2); /* 2.0 */
         this->mScale.y = this->mScale.x;
         this->mScale.z = this->mScale.y;
@@ -238,7 +241,7 @@ void daWanwan2_c::CheckChompContact() {
     {
         enum Bool b = (enum Bool)(other->actorID == daWanwan2_ACTOR_YOSHI_EGG);
         if (b != FALSE && (flags & daWanwan2_HIT_EGG)) {
-            this->mHaltTimer = 90;
+            this->mHaltTimer = WANWAN2_HALT_FRAMES;
             this->mScale.x = FX32_CONST(2); /* 2.0 */
             this->mScale.y = this->mScale.x;
             this->mScale.z = this->mScale.y;
@@ -400,7 +403,7 @@ void daWanwan2_c::UpdateChain() {
         delta.x = vel->x + (pos->x - src->x);
         delta.z = vel->z + (pos->z - src->z);
         val = (pos->y + vel->y) - FX32_CONST(2) /* 2 units down */
-              + FX_MUL(FX_SinIdx((u16)(s16)(angOff + (this->mChainTimer << 12)) >> 4), -0xa000);
+              + FX_MUL(FX_SinIdx((u16)(s16)(angOff + (this->mChainTimer << 12)) >> 4), -FX32_CONST(10));
         if (val <= *heights) val = *heights;
         delta.y = val - src->y;
         ang = cstd::atan2(delta.x, delta.z);
@@ -416,7 +419,7 @@ void daWanwan2_c::UpdateChain() {
         Vec3_MulScalar(&v60, &v54, 0xbb8);
         vel->x = v60.x; vel->y = v60.y; vel->z = v60.z;
         *heights = this->mPos.y - FX32_CONST(200); /* 200 units below the chomp */
-        if (*heights - pos->y > 0xc8000) *heights = pos->y;
+        if (*heights - pos->y > FX32_CONST(200)) *heights = pos->y;
         angOff += DEG(45);
         vel++;
         pos++;
@@ -476,7 +479,7 @@ void daWanwan2_c::UpdateBodyAndLinkMatrices() {
     mAnmModel.mat4x3.t.x = mPos.x >> 3;
     mAnmModel.mat4x3.t.y = mPos.y >> 3;
     mAnmModel.mat4x3.t.z = mPos.z >> 3;
-    DropShadowRadHeight(mShadowModel, mAnmModel.mat4x3, FX32_CONST(350), FX32_CONST(500), 0xf);
+    DropShadowRadHeight(mShadowModel, mAnmModel.mat4x3, FX32_CONST(350), FX32_CONST(500), WANWAN2_SHADOW_ALPHA);
     identity = IDENTITY_MATRIX4X3;
     i = 0;
     mdst = mModels;
@@ -485,7 +488,7 @@ void daWanwan2_c::UpdateBodyAndLinkMatrices() {
         mModels[i].mat4x3.t.x = mLinkPos[i].x >> 3;
         mModels[i].mat4x3.t.y = mLinkPos[i].y >> 3;
         mModels[i].mat4x3.t.z = mLinkPos[i].z >> 3;
-        DropShadowRadHeight(mShadowModels[i], mdst->mat4x3, FX32_CONST(120), FX32_CONST(500), 0xf);
+        DropShadowRadHeight(mShadowModels[i], mdst->mat4x3, FX32_CONST(120), FX32_CONST(500), WANWAN2_SHADOW_ALPHA);
         mdst++;
     }
 }
@@ -546,7 +549,7 @@ int daWanwan2_c::Behavior()
     DecIfAbove0_Short(&mCoinTimer);
     DecIfAbove0_Short(&mMuteSoundTimer);
     if (DecIfAbove0_Short(&mHaltTimer) != 0) {
-        ApproachLinear(mScale.x, FX32_ONE, 0x500);
+        ApproachLinear(mScale.x, FX32_ONE, FX32_CONST(0.3125));
         mScale.z = mScale.x;
         mScale.y = mScale.z;
         UpdateBodyAndLinkMatrices();
