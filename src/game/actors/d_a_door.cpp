@@ -688,25 +688,25 @@ int daDoor_c::IsKuppaMsgBgmOver() {
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* Tick the shared countdown (UpdateKuppaMsgBgm); when it is done, call
-   Sound::PlaySub(0x24, 0x7f, 0, 0x7222 = 7.13 as fx32, 0) and return its
+   Sound::PlaySub(NCS_BGM_KUPPAMSG, 0x7f, 0, 0x7222 = 7.13 as fx32, 0) and return its
    result, else 0. */
 int daDoor_c::FadeOutKuppaMsgBgm() {
     int r = daDoor_c::UpdateKuppaMsgBgm();
     if (r == 0)
         return 0;
-    return Sound::PlaySub(0x24, 0x7f, 0, 0x7222, 0);
+    return Sound::PlaySub(NCS_BGM_KUPPAMSG, 0x7f, 0, 0x7222, 0);
 }
 
 /* -------------------------------------------------------------------------- */
 /* -------------------------------------------------------------------------- */
 /* Tick the shared countdown sKuppaMsgBgmCountdown (DecIfAbove0_Short); while
-   the ticked value is still nonzero, call Sound::PlaySub(0x24, 0x14, 0x7f,
+   the ticked value is still nonzero, call Sound::PlaySub(NCS_BGM_KUPPAMSG, 0x14, 0x7f,
    0x15666 = 21.4 as fx32, 0). Returns 1 once the countdown is zero. Was a C
    source. */
 int daDoor_c::UpdateKuppaMsgBgm() {
     int r = DecIfAbove0_Short(sKuppaMsgBgmCountdown);
     if (r) {
-        Sound::PlaySub(0x24, 0x14, 0x7f, 0x15666, 0);
+        Sound::PlaySub(NCS_BGM_KUPPAMSG, 0x14, 0x7f, 0x15666, 0);
     }
     return sKuppaMsgBgmCountdown[0] == 0;
 }
@@ -732,11 +732,11 @@ int daDoor_c::UpdateCharIntro(daPly_c *player) {
     if (param1 != DOOR_LAST_KEY_MODEL) {
         if (mTimer == 0) {
             if ((player)->TryStartCharacterIntro() != 0) {
-                Sound::PlaySub(0x2b, 0, 0x7f, 0x15666, 0);
+                Sound::PlaySub(NCS_BGM_DEBUT, 0, 0x7f, 0x15666, 0);
                 mTimer = 120;
             }
         } else if (DecIfAbove0_Byte(&mTimer) == 0) {
-            Sound::PlaySub(0x2b, 0x7f, 0, 0x7222, 0);
+            Sound::PlaySub(NCS_BGM_DEBUT, 0x7f, 0, 0x7222, 0);
             mTimer += 1;
             return 0;
         }

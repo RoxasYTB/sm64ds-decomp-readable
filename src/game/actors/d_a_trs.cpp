@@ -1367,10 +1367,10 @@ void daTrs_c::UpdateBigBoo() {
     if (this->mSoundCount != 0) {
         if (this->mVariant == 0xd) {
             if (this->mSoundCount < 0x4b) {
-                Sound::PlaySub(0x20, 0x14, 0x7f, 0x6b000, 1);
+                Sound::PlaySub(NCS_BGM_NAZO, 0x14, 0x7f, 0x6b000, 1);
                 this->mSoundCount += 1;
             } else {
-                int r = Sound::PlaySub(0x20, this->mSavedMusicVolume >> 0xc, 0, 0x7f000, 1);
+                int r = Sound::PlaySub(NCS_BGM_NAZO, this->mSavedMusicVolume >> 0xc, 0, 0x7f000, 1);
                 if (r != 0)
                     this->mSoundCount = 0;
             }
@@ -1633,7 +1633,7 @@ void daTrs_c::UpdateBigBooInactive() {
             this->mSavedMusicVolume = gMusicVolume;
 
             if (!this->mBooFlags.soundStarted) {
-                Sound::PlaySub(0x20, 0x14, 0x7f, 0x6b000, 1);
+                Sound::PlaySub(NCS_BGM_NAZO, 0x14, 0x7f, 0x6b000, 1);
                 this->mSoundCount = 1;
                 this->mBooFlags.soundStarted = 1;
             }

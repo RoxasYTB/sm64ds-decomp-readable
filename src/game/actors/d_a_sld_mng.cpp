@@ -20,6 +20,7 @@
 #include "daSldMng_c.h"
 #include "Sound.h"
 #include "math/CalcLib.h"
+#include "sound_data.h"
 
 /* The spawn position, ov019 sSldMngPos. Nothing in the ROM names it.
  * The cartridge's initializer stores the three fields and registers
@@ -57,13 +58,13 @@ int daSldMng_c::Behavior() {
     switch (mState) {
     case 0:
         if (DistToCPlayer() < 0x180000) {
-            Sound::PlaySub(0x20, 0x14, 0x7f, 0x15666, false);
+            Sound::PlaySub(NCS_BGM_NAZO, 0x14, 0x7f, 0x15666, false);
             ++mState;
         }
         break;
     case 1:
         if (DecIfAbove0_Short(&mKillTimer) == 0) {
-            Sound::PlaySub(0x20, 0x7f, 0, 0x15666, false);
+            Sound::PlaySub(NCS_BGM_NAZO, 0x7f, 0, 0x15666, false);
             KillAndTrackInDeathTable();
         }
         break;

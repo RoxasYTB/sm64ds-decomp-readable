@@ -536,7 +536,7 @@ int daMky_c::St_PushCage_Main() {
             this->mAnmModel.SetAnim((BCA_File *)gMonkeyWait2AnimationFile.filePtr, 0, 0x1000, 0);
             this->mAnmModel.speed = 0x1000;
             cage->mHorzSpeed = 0x400;
-            Sound::PlaySub(0x20, 0x14, 0x7f, 0x15666, 0);
+            Sound::PlaySub(NCS_BGM_NAZO, 0x14, 0x7f, 0x15666, 0);
             this->mActionTimer = 120;
             this->mSubState++;
         }
@@ -552,7 +552,7 @@ int daMky_c::St_PushCage_Main() {
         /* fallthrough */
     case 8:
         if (DecIfAbove0_Byte(&this->mActionTimer) == 0) {
-            Sound::PlaySub(0x20, 0x7f, 0, 0x15666, 0);
+            Sound::PlaySub(NCS_BGM_NAZO, 0x7f, 0, 0x15666, 0);
             this->mSubState++;
         }
         break;

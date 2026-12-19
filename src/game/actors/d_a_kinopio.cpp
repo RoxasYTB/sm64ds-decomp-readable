@@ -37,6 +37,7 @@
 #include "Sound.h"
 #include "math/CalcLib.h"
 #include "Sublevel.h"
+#include "sound_data.h"
 
 /* sKinopioStates indices: the state SetState installs. */
 #define STATE_WAIT 0
@@ -171,7 +172,7 @@ void daKinopio_c::St_Talk_Main()
             if ((gSaveBlock.file.flags1 & 0x40000000) == 0)
                 gSaveBlock.file.flags1 |= 0x40000000;
         }
-        if (Sound::PlaySub(0x25, 20, 127, 0x15666, 1) == 0)
+        if (Sound::PlaySub(NCS_BGM_KINOPIO, 20, 127, 0x15666, 1) == 0)
             return;
         {
             int z = mPos.z;
@@ -221,7 +222,7 @@ void daKinopio_c::St_Talk_Main()
         }
     }
 
-    if (Sound::PlaySub(0x25, 127, 0, 0x7222, 0) == 0)
+    if (Sound::PlaySub(NCS_BGM_KINOPIO, 127, 0, 0x7222, 0) == 0)
         return;
     Message::EndTalk();
     SetState(STATE_WAIT);

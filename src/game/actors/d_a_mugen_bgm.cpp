@@ -35,6 +35,7 @@
 #include "daPly_c.h"
 #include "daDoor_c.h"
 #include "math/CalcLib.h"
+#include "sound_data.h"
 
 extern signed char sEndlessStairsFogAreaId;
 extern signed char gCurrentAreaId;
@@ -152,7 +153,7 @@ int daMugenBGM_c::Behavior() {
         mHorzSpeed = 1;
     }
 
-    if (Sound::PlaySub(0x2e, vol, flag, 0x1451, 0) != 0) {
+    if (Sound::PlaySub(NCS_BGM_MUGEN, vol, flag, 0x1451, 0) != 0) {
         if (flag == 0)
             mHorzSpeed = 0;
     }

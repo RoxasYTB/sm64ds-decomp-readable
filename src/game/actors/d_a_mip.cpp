@@ -294,7 +294,7 @@ int daMip_c::StateTalkMain()
             id = 0x13a;
         }
         if (ApproachLinear(mPrevAngle.y, angle, 0x800)) {
-            if (Sound::PlaySub(0x26, 0x12, 0x7f, 0x15ccc, 0)) {
+            if (Sound::PlaySub(NCS_BGM_USAGI_0, 0x12, 0x7f, 0x15ccc, 0)) {
                 Message::PrepareTalk();
                 player->ShowMessage(*this, id, &pos, 0, 0);
             }
@@ -303,7 +303,7 @@ int daMip_c::StateTalkMain()
     case PLAYER_TALK_ACTIVE:
         break;
     default:
-        if (Sound::PlaySub(0x26, 0x7f, 0, 0x7444, 0)) {
+        if (Sound::PlaySub(NCS_BGM_USAGI_0, 0x7f, 0, 0x7444, 0)) {
             Message::EndTalk();
             SetState(&sReleasedState);
         }
@@ -438,7 +438,7 @@ int daMip_c::StateCaughtMain()
                 if (IsRabbitCaught(mRabbitId, pl->param1) == 0) {
                     if (pl->param1 != PLAYER_CHAR_YOSHI) {
                         Message::PrepareTalk();
-                        Sound::PlaySub(0x27, 0x12, 0x7f, 0x15ccc, false);
+                        Sound::PlaySub(NCS_BGM_USAGI_1, 0x12, 0x7f, 0x15ccc, false);
                         if (mRabbitId != 6) {
                             msg = (s16)((s32)pl->param1 + 0x11b);
                             soundId = 0x163;
@@ -456,7 +456,7 @@ int daMip_c::StateCaughtMain()
                     if (pl->param1 != PLAYER_CHAR_YOSHI) {
                         Message::PrepareTalk();
                         if (mIsGlowing == 0) {
-                            Sound::PlaySub(0x26, 0x12, 0x7f, 0x15ccc, false);
+                            Sound::PlaySub(NCS_BGM_USAGI_0, 0x12, 0x7f, 0x15ccc, false);
                             if (mRabbitId != 6) {
                                 msg = (s16)((s32)pl->param1 + 0x11f);
                                 soundId = 0x163;
@@ -465,7 +465,7 @@ int daMip_c::StateCaughtMain()
                                 soundId = 0x161;
                             }
                         } else {
-                            Sound::PlaySub(0x27, 0x12, 0x7f, 0x15ccc, false);
+                            Sound::PlaySub(NCS_BGM_USAGI_1, 0x12, 0x7f, 0x15ccc, false);
                             if (SaveData::NumGlowingRabbitsFound() == 7) {
                                 msg = 0x143;
                                 soundId = 0x160;
@@ -508,7 +508,7 @@ int daMip_c::StateCaughtMain()
     if (pl->GetTalkState() != PLAYER_TALK_NONE) {
         if (gMsgBoxOpen != 0 && gMsgState == 9 &&
             (mRabbitId == 7 || IsRabbitCaught(mRabbitId, pl->param1) == 0 || mIsGlowing != 0)) {
-            Sound::PlaySub(0x27, 0x12, 0, 0x8777, false);
+            Sound::PlaySub(NCS_BGM_USAGI_1, 0x12, 0, 0x8777, false);
         }
         return 1;
     }
@@ -557,7 +557,7 @@ int daMip_c::StateCaughtMain()
             mTalkState = 0;
         }
         if (mIsGlowing == 0) {
-            Sound::PlaySub(0x26, 0x7f, 0, 0x7444, 0);
+            Sound::PlaySub(NCS_BGM_USAGI_0, 0x7f, 0, 0x7444, 0);
             Message::EndTalk();
         }
     }
@@ -1092,20 +1092,20 @@ int daMip_c::Behavior()
                         t = mRabbitId;
                         if (t != 7) {
                             if (IsRabbitCaught(t, talker->param1) == 0) {
-                                Sound::PlaySub(0x27, 0x12, 0x7f, 0x15ccc, 0);
+                                Sound::PlaySub(NCS_BGM_USAGI_1, 0x12, 0x7f, 0x15ccc, 0);
                                 if (mRabbitId != 6) { soundId = 0x162; messageId = 0x11e; }
                                 else { soundId = 0x160; messageId = 0x126; }
                             } else if (mIsGlowing == 0) {
-                                Sound::PlaySub(0x26, 0x12, 0x7f, 0x15ccc, 0);
+                                Sound::PlaySub(NCS_BGM_USAGI_0, 0x12, 0x7f, 0x15ccc, 0);
                                 if (mRabbitId != 6) { soundId = 0x162; messageId = 0x122; }
                                 else { soundId = 0x160; messageId = 0x12a; }
                             } else {
-                                Sound::PlaySub(0x27, 0x12, 0x7f, 0x15ccc, 0);
+                                Sound::PlaySub(NCS_BGM_USAGI_1, 0x12, 0x7f, 0x15ccc, 0);
                                 if (SaveData::NumGlowingRabbitsFound() == 7) { messageId = 0x145; soundId = 0x160; }
                                 else { soundId = 0x162; messageId = 0x144; }
                             }
                         } else {
-                            Sound::PlaySub(0x27, 0x12, 0x7f, 0x15ccc, 0);
+                            Sound::PlaySub(NCS_BGM_USAGI_1, 0x12, 0x7f, 0x15ccc, 0);
                             messageId = 0x13b; soundId = 0x160;
                         }
                         pos.y += 0x64000;

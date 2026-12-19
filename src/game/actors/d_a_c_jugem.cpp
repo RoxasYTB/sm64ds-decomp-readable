@@ -176,7 +176,7 @@ int daC_Jugem_c::StateIntroMain() {
     ::Vec3_Dist(&mCamLook, &look);
     mTimer++;
     if (mTimer > 100) {
-        if (Sound::PlaySub(0x4b, 0x7f, 0, 0x7222, false) != 0) {
+        if (Sound::PlaySub(NCS_BGM_WAKEUP, 0x7f, 0, 0x7222, false) != 0) {
             cam->mFlags &= ~8;
             mHorzSpeed = 0;
             mTimer = 0;
@@ -447,7 +447,7 @@ int daC_Jugem_c::StateArriveMain()
     mAngle.x = 0x1000;
     mAngle.z = 0x800;
     mTimer += 1;
-    Sound::PlaySub(0x4b, 0x14, 0x7f, 0x15666, false);
+    Sound::PlaySub(NCS_BGM_WAKEUP, 0x14, 0x7f, 0x15666, false);
     switch (mTimer) {
     case 1:
         p->mMuteSleepVoice = 1;
@@ -510,7 +510,7 @@ int daC_Jugem_c::StateLeaveMain() {
         ApproachLinear(mPos.y, mTarget.y, 0x1e000);
     }
     if (mStateTimer == 0) {
-        if (Sound::PlaySub(0x4a, 0x7f, 0, 0x7222, 0) != 0) {
+        if (Sound::PlaySub(NCS_BGM_JUGEMU, 0x7f, 0, 0x7222, 0) != 0) {
             if (mTalkPlayer->HasFinishedTalking() == 1) {
                 MarkForDestruction();
                 gShowTouchScreenArrows = 0;
@@ -585,7 +585,7 @@ int daC_Jugem_c::StateFlyToPlayerMain()
     p->mStateTarget = mPos;
 
     if (mStateTimer == 0) {
-        Sound::PlaySub(0x4a, 0x14, 0x7f, 0x15666, 0);
+        Sound::PlaySub(NCS_BGM_JUGEMU, 0x14, 0x7f, 0x15666, 0);
     }
 
     mSfxHandle = Sound::PlayLong(mSfxHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_JGM_FLY, mCamSpacePos, 0);

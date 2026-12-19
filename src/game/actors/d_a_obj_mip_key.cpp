@@ -51,7 +51,7 @@ daObj_Mip_Key_c::~daObj_Mip_Key_c() {}
 // End the conversation, restore control flags and retire the key.
 
 void daObj_Mip_Key_c::FinishConversation() {
-    Sound::PlaySub(0x28, 127, 0, 0x7444, 0);
+    Sound::PlaySub(NCS_BGM_KAGI, 127, 0, 0x7444, 0);
     Message::EndTalk();
     gCamera->mFlags &= ~8;
     mPlayer->mStateFlags &= ~0x800;
@@ -80,7 +80,7 @@ int daObj_Mip_Key_c::StateCarried() {
 
     switch (mTalkState) {
     case 0:
-        if (!Sound::PlaySub(0x28, 18, 127, 0x15ccc, 0))
+        if (!Sound::PlaySub(NCS_BGM_KAGI, 18, 127, 0x15ccc, 0))
             break;
         mTalkState = 1;
     case 1:
@@ -114,7 +114,7 @@ int daObj_Mip_Key_c::StateCarried() {
         break;
     case 3:
         if (gMsgBoxOpen == 0) {
-            Sound::PlaySub(0x28, 127, 0, 0x7444, 0);
+            Sound::PlaySub(NCS_BGM_KAGI, 127, 0, 0x7444, 0);
             StartMinigameMenu(1);
             Message::EndTalk();
             MarkForDestruction();
@@ -129,7 +129,7 @@ int daObj_Mip_Key_c::StateCarried() {
         }
     } break;
     case 6:
-        if (Sound::PlaySub(0x28, 18, 127, 0x15ccc, 0)) {
+        if (Sound::PlaySub(NCS_BGM_KAGI, 18, 127, 0x15ccc, 0)) {
             if (gMsgBoxOpen == 0) {
                 if (mode == 1) {
                     Sound_PlayBank2_2D(NCS_SE_SYS_QUIT_WITH_SAVE);

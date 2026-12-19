@@ -460,10 +460,10 @@ void daRNk_c::StateRace() {
             this->mStep++;
         return;
     case RACE_STEP_WAIT_TALK_END:
-        Sound::PlaySub(0x1f, 0x14, 0x7f, 0x6b000, 0);
+        Sound::PlaySub(NCS_BGM_GOAL, 0x14, 0x7f, 0x6b000, 0);
         if (this->mPlayer->GetTalkState() != PLAYER_TALK_NONE)
             return;
-        Sound::PlaySub(0x1f, 0x7f, 0, 0x7f000, 0);
+        Sound::PlaySub(NCS_BGM_GOAL, 0x7f, 0, 0x7f000, 0);
         PlayBank3SoundAtPosition(kSfx4D, &this->mCamSpacePos);
         Sound::LoadAndSetMusic_Layer2(kMusicRace);
         this->mIsRacing = 1;

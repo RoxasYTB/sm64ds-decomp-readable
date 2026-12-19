@@ -303,10 +303,10 @@ void daPkn_c::StateSleep()
     }
     mLoopSoundHandle = Sound::PlayLong(mLoopSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCT_PKF_SLEEP_LV, mCamSpacePos, 0);
     if (mPlayerDist < 0x352000) {
-        Sound::PlaySub(0x36, 0, 0x7f, 0x1451, 0);
+        Sound::PlaySub(NCS_BGM_PUKKUN, 0, 0x7f, 0x1451, 0);
         mSubSoundFadedOut = 0;
     } else if (mSubSoundFadedOut == 0) {
-        if (Sound::PlaySub(0x36, 0x7f, 0, 0x1451, 0))
+        if (Sound::PlaySub(NCS_BGM_PUKKUN, 0x7f, 0, 0x1451, 0))
             mSubSoundFadedOut = 1;
     }
     CheckHits();
@@ -442,7 +442,7 @@ void daPkn_c::StateBite()
 /* -------------------------------------------------------------------------- */
 void daPkn_c::StateWake()
 {
-    Sound::PlaySub(0x36, 0x7f, 0, 0xcb33, 0);
+    Sound::PlaySub(NCS_BGM_PUKKUN, 0x7f, 0, 0xcb33, 0);
     if (CheckHits() != 0) return;
     if (mStateTimer <= 11)
         return;
@@ -475,7 +475,7 @@ void daPkn_c::StateDie()
 {
     Vector3 pos;
 
-    Sound::PlaySub(0x36, 0x7f, 0, 0xcb33, 0);
+    Sound::PlaySub(NCS_BGM_PUKKUN, 0x7f, 0, 0xcb33, 0);
     mClsnEnabled = 0;
     if (mStateTimer < 10) {
         pos.x = mPos.x;
