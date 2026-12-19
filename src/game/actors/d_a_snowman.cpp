@@ -309,7 +309,7 @@ void daSnowman_c::CheckAttacks() {
 
 /* Distance to the closest player; leaves that player's index behind. */
 int daSnowman_c::FindClosestPlayerDist() {
-    int min = 0x2710000;
+    int min = FX32_CONST(10000);
     int i = 0;
     Vector3 v;
     this->mClosestPlayerIdx = -1;

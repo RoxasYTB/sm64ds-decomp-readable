@@ -434,10 +434,10 @@ int daMoray_c::StateDenWaitMain() {
         playerPos.z = pos->z;
         entrance = gCurrentStarId;
 
-        thrHorz = 0x3e8000;
+        thrHorz = FX32_CONST(1000);
         thrAng = 0x3300;
-        thrVert = 0x418000;
-        thrVert += 0x3e8000;
+        thrVert = FX32_CONST(1048);
+        thrVert += FX32_CONST(1000);
 
         if (entrance == 1) {
             local.z = 0;
@@ -447,8 +447,8 @@ int daMoray_c::StateDenWaitMain() {
             world.x = 0;
             world.y = 0;
             world.z = 0;
-            thrHorz = 0x495000;
-            thrVert = 0x6ee000;
+            thrHorz = FX32_CONST(1173);
+            thrVert = FX32_CONST(1774);
             Matrix4x3_FromRotationY(&gScratchMtx, this->mAngle.y);
             Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, this->mAngle.x);
             MTX_MultVec43(&local, &gScratchMtx, &world);

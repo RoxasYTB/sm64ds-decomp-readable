@@ -744,10 +744,10 @@ int daJango_c::UpdateCircleState() {
                     UpdateCircleVelocity();
                     return 1;
                 }
-                thr = 0x3e8000;
+                thr = FX32_CONST(1000);
                 ppos.y = mPos.y;
                 if (stage != 0x10) {
-                    thr = 0x2bc000;
+                    thr = FX32_CONST(700);
                 }
                 if (Vec3_Dist(&mPos, &ppos) < thr) {
                     if (!IsNoControl(player) && player->mIsVanish == 0)

@@ -313,7 +313,7 @@ void daPkn_c::StateSleep()
     mClsnEnabled = 1;
     if (mAnmModel.Finished() || mAnmModel.WillHitFrame(0))
         mAnmModel.SetAnim((BCA_File *)gPakkunSleepLoopAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
-    int thr = (mPlayerAirborne != 0) ? 0x12c000 : 0x190000;
+    int thr = (mPlayerAirborne != 0) ? FX32_CONST(300) : FX32_CONST(400);
     if (mPlayerDist < thr && PlayerMovingFast()) {
         mAnmModel.SetAnim((BCA_File *)gPakkunSleepAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
         mState = STATE_WAKE;
@@ -362,10 +362,10 @@ void daPkn_c::StateBite()
     if (mAnmModel.Finished() != 0) {
         int thr;
         if (mPlayerAirborne != 0)
-            thr = 0x12c000;
+            thr = FX32_CONST(300);
         else
-            thr = 0x190000;
-        thr = thr + 0x64000;
+            thr = FX32_CONST(400);
+        thr = thr + FX32_CONST(100);
         if (mPlayerDist > thr)
             mState = STATE_DOZE;
         else

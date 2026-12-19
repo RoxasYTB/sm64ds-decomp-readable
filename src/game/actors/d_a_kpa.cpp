@@ -1954,7 +1954,7 @@ void daKpa_c::ActThrown() {
         int base = this->mHomePos.y;
         int zz = this->mPos.z;
         int xx = this->mPos.x;
-        int yy = base + 0x96000;
+        int yy = base + FX32_CONST(150);
         v.x = xx;
         v.y = yy;
         v.z = zz;
@@ -2108,7 +2108,7 @@ void daKpa_c::ActJumpOntoStage() {
     case JUMP_ON_STEP_FALL:
     {
         int thr;
-        if (this->mVariantID == BOWSER_FIGHT_FIRE_SEA) thr = 0x8fc000; else thr = 0x9c4000;
+        if (this->mVariantID == BOWSER_FIGHT_FIRE_SEA) thr = FX32_CONST(2300); else thr = FX32_CONST(2500);
         if (this->mPos.y >= this->mHomePos.y) {
             this->mVertAccel = -FX32_CONST(1.0);
             if (this->mDistToCenter < thr) {
