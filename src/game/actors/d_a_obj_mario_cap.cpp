@@ -138,6 +138,13 @@ enum daObjMarioCap_c_AssetId {
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 
+/* CAP_TIMER countdowns InitSlide starts, by the types that use them. */
+#define CAP_COUNTDOWN_VS_FRAMES 210      /* types 5, 7, 9 in VS mode */
+#define CAP_COUNTDOWN_FRAMES 120         /* types 5, 7, 9 otherwise */
+#define CAP_COUNTDOWN_TYPE18_FRAMES 300  /* type 0x12 */
+#define CAP_COUNTDOWN_TYPE11_FRAMES 180  /* type 0xb */
+#define CAP_MODEL_INDEX_MASK 0xff        /* mModelIndex as handed to SetNewHatCharacter and the cap icon */
+
 /* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define OBJ_MARIO_CAP_INIT_TIMED_WAIT_STATE_TIMER_FRAMES 200
 #define OBJ_MARIO_CAP_INIT_TIMED_WAIT2_STATE_TIMER_FRAMES 200
@@ -505,7 +512,7 @@ int daObjMarioCap_c::InitResources()
             v = 1;
         else
             v = 0;
-        mCapIcon.Link(this, mModelIndex & 0xff, mIconKind, v);
+        mCapIcon.Link(this, mModelIndex & CAP_MODEL_INDEX_MASK, mIconKind, v);
     }
 
     /* Keep only the type and character bits (0..11) of param1. */
@@ -678,7 +685,7 @@ s32 daObjMarioCap_c::OnYoshiTryEat() {
  * the cap to that player and enters the taken state. */
 void daObjMarioCap_c::OnTurnIntoEgg(daPly_c &player) {
     if (player.SetNoControlState(PLAYER_NOCTRL_CHANGE_CAP, -1, 0) == 1) {
-        player.SetNewHatCharacter(mModelIndex & 0xff, 1, 0);
+        player.SetNewHatCharacter(mModelIndex & CAP_MODEL_INDEX_MASK, 1, 0);
         mAnmModel.SetAnim((BCA_File *)gMarioCapPutonAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
         mAnimStarted = 1;
     }
@@ -914,21 +921,21 @@ int daObjMarioCap_c::InitSlide()
 
     state = mType;
     if (state == 5 || state == 7 || state == 9) {
-        CAP_TIMER(this) = 0xd2;
+        CAP_TIMER(this) = CAP_COUNTDOWN_VS_FRAMES;
         if (!IsVsMode())
-            CAP_TIMER(this) = 0x78;
+            CAP_TIMER(this) = CAP_COUNTDOWN_FRAMES;
         mStartTimer = CAP_TIMER(this);
     }
 
     state = mType;
     if (state == 0x12) {
-        CAP_TIMER(this) = 0x12c;
+        CAP_TIMER(this) = CAP_COUNTDOWN_TYPE18_FRAMES;
         mStartTimer = CAP_TIMER(this);
     }
 
     state = mType;
     if (state == 0xb) {
-        CAP_TIMER(this) = 0xb4;
+        CAP_TIMER(this) = CAP_COUNTDOWN_TYPE11_FRAMES;
         mStartTimer = CAP_TIMER(this);
     }
 
@@ -1125,7 +1132,7 @@ int daObjMarioCap_c::Taken() {
     switch (mTakenStep) {
     case 1:
         if (mPlayer->SetNoControlState(PLAYER_NOCTRL_PUT_CAP_BACK_ON, -1, 0) == 1) {
-            mPlayer->SetNewHatCharacter(mModelIndex & 0xff, 0, 0);
+            mPlayer->SetNewHatCharacter(mModelIndex & CAP_MODEL_INDEX_MASK, 0, 0);
             PlayerRegainCap();
             mAnmModel.SetAnim((BCA_File *)gMarioCapPutonTrueAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
             mTakenStep = 2;
@@ -1348,7 +1355,7 @@ void daObjMarioCap_c::CheckTouch()
     if (mPlayer->SetNoControlState(PLAYER_NOCTRL_CHANGE_CAP, -1, 0) == 0) return;
 
     mPlayer->SetNewHatCharacter(
-        mModelIndex & 0xff, 0, 0);
+        mModelIndex & CAP_MODEL_INDEX_MASK, 0, 0);
 
     {
         /* `a = b ? a : a` through a Vector3_16 is the MATCH form.
