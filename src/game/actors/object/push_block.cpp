@@ -115,7 +115,7 @@ int daObjPushblock_c::behavior()
 
     if (vec3_horz_dist(&m_home_pos, &m_pos) >= FX32_CONST(300)) {
         if (m_linked_actor != 0) {
-            if (m_linked_actor->actorID == ACTOR_SECRET_COIN) {
+            if (m_linked_actor->actor_id_value == ACTOR_SECRET_COIN) {
                 const int home_x = m_home_pos.x;
                 pos.x = home_x;
                 const int home_y = m_home_pos.y;

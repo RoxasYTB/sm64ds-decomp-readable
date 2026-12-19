@@ -45,7 +45,7 @@ int* da_obj_yajirusi_c_class_init_yajirusi_r(void)
 
 int daObjYajirusi_c::init_resources()
 {
-    u16 id = actorID;
+    u16 id = actor_id_value;
     if (id != ACTOR_YAJIRUSI_L) {
         if (id == ACTOR_YAJIRUSI_R)
             m_variant = 1;
@@ -111,7 +111,7 @@ void daObjYajirusi_c::on_hit_by_mega_char(daPly_c& player)
 
 void daObjYajirusi_c::on_attacked1(dActor_c& other)
 {
-    unsigned r = (other.actorID == ACTOR_BOMBHEI) ? 1u : 0u;
+    unsigned r = (other.actor_id_value == ACTOR_BOMBHEI) ? 1u : 0u;
     if (r == 0)
         return;
     kill();

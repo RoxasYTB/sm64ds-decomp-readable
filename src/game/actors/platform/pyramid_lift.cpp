@@ -138,7 +138,7 @@ CollisionFileRef g_dp_lift_collision_file(ASSET_DP_LIFT_KCL);
 
 void daDpLift_c::on_stood_on(dActor_c* rider)
 {
-    int isPlayer = rider->actorID == ACTOR_PLAYER;
+    int isPlayer = rider->actor_id_value == ACTOR_PLAYER;
     if (isPlayer)
         m_had_clsn = true;
 }

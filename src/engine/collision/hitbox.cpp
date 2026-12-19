@@ -62,7 +62,7 @@ void dCc_c::unlink()
 #define PLAYER_ACTOR_ID 0xbf
 static inline int IsPlayer(dActor_c* actor)
 {
-    return actor->actorID == PLAYER_ACTOR_ID;
+    return actor->actor_id_value == PLAYER_ACTOR_ID;
 }
 
 void dCc_c::start_player_climb(u32 id)

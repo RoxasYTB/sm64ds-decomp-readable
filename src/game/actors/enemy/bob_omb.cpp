@@ -257,7 +257,7 @@ int daBmb_c::behavior()
                 if (b == BMB_VARIANT_INERT || b == BMB_VARIANT_ACTIVATED) {
                     other = dActor_c::find_with_id(md_cc_c.other_owner);
                     if (other != 0) {
-                        int flag2 = ((dActor_c*)other)->actorID;
+                        int flag2 = ((dActor_c*)other)->actor_id_value;
                         flag2 = flag2 == BMB_ACTOR_BOMBKING;
                         if (flag2 != false) {
                             light_fuse(BMB_FUSE_CHAIN_FRAMES);

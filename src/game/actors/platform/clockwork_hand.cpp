@@ -60,7 +60,7 @@ daObjCtMecha10_c* da_obj_ct_mecha10_c_class_init_ct_mecha12_s()
 
 static inline int is_actor_id(dActor_c* actor, int id)
 {
-    return actor->actorID == id;
+    return actor->actor_id_value == id;
 }
 
 int daObjCtMecha10_c::init_resources()

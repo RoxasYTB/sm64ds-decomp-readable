@@ -46,7 +46,7 @@ daObjHsBillboard_c* da_obj_hs_billboard_c_class_init_hs_b_star()
 
 int daObjHsBillboard_c::init_resources()
 {
-    switch (actorID) {
+    switch (actor_id_value) {
         case ACTOR_HS_MOON:
             m_variant = HS_BILLBOARD_MOON;
             break;

@@ -110,7 +110,7 @@ int daObjKanban_c::behavior()
         if ((md_cc_ac_pos_c.hit_flags & DCC_TOUCHED) != 0) {
             other = dActor_c::find_with_id(md_cc_ac_pos_c.other_owner);
             if (other != 0) {
-                isPlayer = (other->actorID == ACTOR_PLAYER);
+                isPlayer = (other->actor_id_value == ACTOR_PLAYER);
                 if (isPlayer != 0) {
                     const FxVec3& ply_pos = other->m_pos;
                     opos = ply_pos;

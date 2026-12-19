@@ -67,7 +67,7 @@ WM_StartDataSharing(WMDataSharingInfo* ds_info, u16 port, int aidBitmap, int dat
     MI_CpuFillFast(ds_info, zero, sizeof(WMDataSharingInfo));
 
     ds_info->writeIndex = 0;
-    ds_info->sendIndex = 0;
+    ds_info->send_index = 0;
     ds_info->readIndex = 0;
     ds_info->dataLength = dataLength;
     ds_info->port = port;
@@ -122,7 +122,7 @@ WM_StartDataSharing(WMDataSharingInfo* ds_info, u16 port, int aidBitmap, int dat
 
             if (cr == WM_ERRCODE_NO_CHILD) {
                 ds_info->seqNum[n] = WM_DS_SEQ_NONE;
-                ds_info->sendIndex = (ds_info->sendIndex + 1) % WM_DS_DATASET_NUM;
+                ds_info->send_index = (ds_info->send_index + 1) % WM_DS_DATASET_NUM;
             } else if (cr != WM_ERRCODE_SUCCESS && cr != WM_ERRCODE_OPERATING) {
                 ds_info->state = WM_DS_STATE_ERROR;
                 return WM_ERRCODE_FAILED;
@@ -131,7 +131,7 @@ WM_StartDataSharing(WMDataSharingInfo* ds_info, u16 port, int aidBitmap, int dat
             cur++;
         }
     } else {
-        ds_info->sendIndex = WM_DS_CHILD_SEND_INDEX;
+        ds_info->send_index = WM_DS_CHILD_SEND_INDEX;
         WM_SetPortCallback(port, wm_ds_child_recv_callback, ds_info);
     }
 
@@ -197,14 +197,14 @@ WMErrCode WM_StepDataSharing(WMDataSharingInfo* ds_info, const void* send_data, 
             );
             if (cr == WM_ERRCODE_NO_CHILD) {
                 ds_info->seqNum[n] = WM_DS_SEQ_NONE;
-                ds_info->sendIndex = (u16)((ds_info->sendIndex + 1) % WM_DS_DATASET_NUM);
+                ds_info->send_index = (u16)((ds_info->send_index + 1) % WM_DS_DATASET_NUM);
             } else if (cr != WM_ERRCODE_SUCCESS && cr != WM_ERRCODE_OPERATING) {
                 ds_info->state = WM_DS_STATE_ERROR;
                 return WM_ERRCODE_FAILED;
             }
         }
 
-        if (ds_info->readIndex != ds_info->sendIndex) {
+        if (ds_info->readIndex != ds_info->send_index) {
             ds_info->ds[ds_info->readIndex].aidHeader |= 1;
             MI_CpuCopy16(&ds_info->ds[ds_info->readIndex], receive_data, sizeof(WMDataSet));
             did = 1;
@@ -247,7 +247,7 @@ WMErrCode WM_StepDataSharing(WMDataSharingInfo* ds_info, const void* send_data, 
         }
 
         if (changed != 0) {
-            u16* addr = &ds_info->ds[ds_info->sendIndex].data[WM_DS_CHILD_DATA_HALFWORDS];
+            u16* addr = &ds_info->ds[ds_info->send_index].data[WM_DS_CHILD_DATA_HALFWORDS];
             WMErrCode cr;
             MI_CpuCopy16(send_data, addr, ds_info->dataLength);
             cr = WM_SetMPDataToPort(
@@ -258,7 +258,7 @@ WMErrCode WM_StepDataSharing(WMDataSharingInfo* ds_info, const void* send_data, 
                     ds_info->port,
                     WM_PRIORITY_HIGH
             );
-            ds_info->sendIndex = (u16)((ds_info->sendIndex + 1) % WM_DS_DATASET_NUM);
+            ds_info->send_index = (u16)((ds_info->send_index + 1) % WM_DS_DATASET_NUM);
             if (cr != WM_ERRCODE_OPERATING && cr != WM_ERRCODE_SUCCESS) {
                 ds_info->state = WM_DS_STATE_ERROR;
                 outcome = WM_ERRCODE_FAILED;
@@ -280,11 +280,11 @@ void wm_ds_set_data_callback(void* arg)
     if (kind == WM_ERRCODE_SUCCESS) {
         if (v != 0)
             return;
-        r4->seqNum[r4->sendIndex] = (u16)(handler->seqNo >> 1);
-        r4->sendIndex = (u16)((r4->sendIndex + 1) % WM_DS_DATASET_NUM);
+        r4->seqNum[r4->send_index] = (u16)(handler->seqNo >> 1);
+        r4->send_index = (u16)((r4->send_index + 1) % WM_DS_DATASET_NUM);
     } else if (kind == WM_ERRCODE_SEND_QUEUE_FULL) {
         if (v != 0) {
-            r4->sendIndex = (u16)((r4->sendIndex + WM_DS_DATASET_NUM - 1) % WM_DS_DATASET_NUM);
+            r4->send_index = (u16)((r4->send_index + WM_DS_DATASET_NUM - 1) % WM_DS_DATASET_NUM);
         }
         r4->state = WM_DS_STATE_RETRY_SEND;
     } else {
@@ -445,7 +445,7 @@ void wm_ds_send_data_set(WMDataSharingInfo* ds_info, int exclude_parent)
 
         if (ret == WM_ERRCODE_NO_CHILD) {
             ds_info->seqNum[prev_slot] = WM_DS_SEQ_NONE;
-            ds_info->sendIndex = (u16)((ds_info->sendIndex + 1) % WM_DS_DATASET_NUM);
+            ds_info->send_index = (u16)((ds_info->send_index + 1) % WM_DS_DATASET_NUM);
         } else if (ret != WM_ERRCODE_SUCCESS && ret != WM_ERRCODE_OPERATING) {
             ds_info->state = WM_DS_STATE_ERROR;
         }

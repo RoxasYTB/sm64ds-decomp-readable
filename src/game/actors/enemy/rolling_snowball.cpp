@@ -65,7 +65,7 @@ void daSnowball_c::handle_contact()
         return;
     }
     {
-        SnowballBool eq = (SnowballBool)(other->actorID == ACTOR_ID_PLAYER);
+        SnowballBool eq = (SnowballBool)(other->actor_id_value == ACTOR_ID_PLAYER);
         if (eq != SNOWBALL_FALSE) {
             daPly_c* player = static_cast<daPly_c*>(other);
             if (player->m_is_vanish != 0)

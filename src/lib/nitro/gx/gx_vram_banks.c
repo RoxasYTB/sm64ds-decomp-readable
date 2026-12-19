@@ -159,11 +159,11 @@ void GX_SetBankForOBJ(int obj)
     GX_VRAMCNT_SetLCDC_(g_gx_state.lcdc);
 }
 
-void GX_SetBankForBGExtPltt(int bgExtPltt)
+void GX_SetBankForBGExtPltt(int bg_ext_pltt)
 {
-    g_gx_state.lcdc = (u16)((g_gx_state.lcdc | g_gx_state.bgExtPltt) & ~bgExtPltt);
-    g_gx_state.bgExtPltt = (u16)bgExtPltt;
-    switch (bgExtPltt) {
+    g_gx_state.lcdc = (u16)((g_gx_state.lcdc | g_gx_state.bg_ext_pltt) & ~bg_ext_pltt);
+    g_gx_state.bg_ext_pltt = (u16)bg_ext_pltt;
+    switch (bg_ext_pltt) {
         case GX_VRAM_BGEXTPLTT_NONE:
             REG_DISPCNT &= ~DISPLAY_CONTROL_BG_EXT_PALETTE;
             break;
@@ -435,7 +435,7 @@ u16 GX_DisableBankForOBJ(void)
 u16 GX_DisableBankForBGExtPltt(void)
 {
     REG_DISPCNT &= ~DISPLAY_CONTROL_BG_EXT_PALETTE;
-    return disable_bank_slot(&g_gx_state.bgExtPltt);
+    return disable_bank_slot(&g_gx_state.bg_ext_pltt);
 }
 
 u16 GX_DisableBankForOBJExtPltt(void)

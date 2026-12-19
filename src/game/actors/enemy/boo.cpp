@@ -525,7 +525,7 @@ void daTrs_c::update_pose()
 
 static inline int is_actor_id(dActor_c* actor, int id)
 {
-    return actor->actorID == id;
+    return actor->actor_id_value == id;
 }
 
 void daTrs_c::update_model_and_shadow()
@@ -2351,7 +2351,7 @@ int daTrs_c::deadband_step(int a1, int a2, int a3, int a4)
 
 static inline int is_player_actor(dActor_c* actor)
 {
-    return actor->actorID == TRS_ID_PLAYER;
+    return actor->actor_id_value == TRS_ID_PLAYER;
 }
 
 int daTrs_c::get_attack_status()
@@ -2762,7 +2762,7 @@ int daTrs_c::cleanup_resources()
     else if (m_carried_id == TRS_ID_T_BASKET)
         g_t_basket_model_file.release();
 
-    b = (actorID == TRS_ID_TERESA);
+    b = (actor_id_value == TRS_ID_TERESA);
     if (b != 0) {
         g_teresa_model_file.release();
         g_teresa_wait_animation_file.release();
@@ -3049,7 +3049,7 @@ int daTrs_c::behavior()
             v2.y = w;
             v2.z = z;
             rc2.set_obj_and_pos(v2, this);
-            d1 = (actorID == TRS_ID_TERESA);
+            d1 = (actor_id_value == TRS_ID_TERESA);
             if (d1 != 0 && m_variant < TRS_VARIANT_LEASHED && m_boo_flags.ground_seen != 0) {
                 if ((rc2.detect_clsn() == 0) || ((m_pos.y - rc2.clsn_y) > FX32_CONST(300))) {
                     m_pos = m_last_ground_pos;
@@ -3134,7 +3134,7 @@ int daTrs_c::init_resources()
     m_trs_flags = 0;
     m_spawned_actor_id = 0;
     cond = 0;
-    if (actorID == TRS_ID_BOSS_TERESA)
+    if (actor_id_value == TRS_ID_BOSS_TERESA)
         cond = 1;
     if (cond) {
         m_variant = (param1 & TRS_VARIANT_PARAM_MASK) + TRS_VARIANT_BIG_GHOST_HUNT;
@@ -3226,7 +3226,7 @@ int daTrs_c::init_resources()
     m_cap_pos.y = FX32_CONST(96);
     m_cap_pos.z = 0;
     cond = 0;
-    if (actorID == TRS_ID_TERESA)
+    if (actor_id_value == TRS_ID_TERESA)
         cond = 1;
     if (cond && m_variant != TRS_VARIANT_LEASHED) {
         unsigned char cap_idx;
@@ -3393,7 +3393,7 @@ int daTrsIcon_c::init_resources()
 
 int daTrs_c::on_yoshi_try_eat()
 {
-    unsigned short v = actorID;
+    unsigned short v = actor_id_value;
     int r;
     if (v == TRS_ID_TERESA)
         r = 1;

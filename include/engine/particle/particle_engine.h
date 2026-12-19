@@ -40,10 +40,10 @@ struct EffectSystem {
     EffectSystem* previous;
     SplParticleList particles;
     SplParticleList particles2;
-    EffectSystemDef* mDefinition;
+    EffectSystemDef* m_definition;
 
     union {
-        u32 callbackFlags;
+        u32 callback_flags;
         struct {
             u32 terminate : 1;
             u32 stop_generate : 1;
@@ -57,28 +57,28 @@ struct EffectSystem {
     FxVec3 velocity;
 
     u16 age;
-    s16 callbackValue;
+    s16 callback_value;
     Vector316f direction;
     u8 pad_042[0x02];
 
-    s32 emitRadius;
-    s32 callbackParam;
-    s32 callbackVelocity;
-    s32 callbackScale;
+    s32 emit_radius;
+    s32 callback_param;
+    s32 callback_velocity;
+    s32 callback_scale;
 
-    u16 particleLifetime;
+    u16 particle_lifetime;
     u8 pad_056[0x02];
 
-    u8 emitInterval;
+    u8 emit_interval;
 
-    u8 baseAlpha;
+    u8 base_alpha;
     u8 pad_05a[0x02];
 
     Vector316f basisU;
     Vector316f basisV;
     void (*callback)(void*);
     u8 pad_06c[0x08];
-    SplPolygonIds polygonIDs;
+    SplPolygonIds polygon_ids;
 
     static EffectSystem* from_unique_id(u32 unique_id);
     static void* new_simple(u32, fx32, fx32, fx32);

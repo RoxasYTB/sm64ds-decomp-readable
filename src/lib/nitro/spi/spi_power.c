@@ -391,7 +391,7 @@ void PM_GoSleepMode(PMWakeUpTrigger trigger, PMLogic logic, u16 key_pattern)
     BOOL prep_irq;
     OSIntrMode prep_intr_mode;
     OSIrqMask prep_intr_mask;
-    BOOL powerOffFlag = FALSE;
+    BOOL power_off_flag = FALSE;
 
     prep_irq = OS_DisableIrq();
     prep_intr_mode = OS_DisableInterrupts();
@@ -421,11 +421,11 @@ void PM_GoSleepMode(PMWakeUpTrigger trigger, PMLogic logic, u16 key_pattern)
 
     if (trigger & PM_TRIGGER_CARD) {
         if (REG_IF & OS_IE_CARD_IREQ) {
-            powerOffFlag = TRUE;
+            power_off_flag = TRUE;
         }
     }
 
-    if (!powerOffFlag) {
+    if (!power_off_flag) {
         PMi_SetLCDPower(PM_LCD_POWER_ON, PM_LED_ON, TRUE, FALSE);
     }
 
@@ -434,7 +434,7 @@ void PM_GoSleepMode(PMWakeUpTrigger trigger, PMLogic logic, u16 key_pattern)
     OS_RestoreInterrupts(prep_intr_mode);
     OS_RestoreIrq(prep_irq);
 
-    if (powerOffFlag) {
+    if (power_off_flag) {
         PM_ForceToPowerOff();
     }
 }

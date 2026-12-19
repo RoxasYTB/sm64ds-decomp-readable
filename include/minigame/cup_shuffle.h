@@ -66,7 +66,7 @@ struct dScMgCup_c : dScMgSingle3DBase_c {
     s32 m_swap_slot_a;
     s32 m_swap_slot_b;
     s32 m_anim[3];
-    s32 mFrame[3];
+    s32 m_frame[3];
     s32 m_tick[3];
     s32 m_shuffle_sound;
     u16 m_shuffle_angle;

@@ -27,9 +27,9 @@ void dBase_c::after_init_resources(u32 vf_success)
     fBase_c::after_init_resources(vf_success);
 }
 
-fBase_c* dBase_c::spawn(u32 actorID, fBase_c* parent, int a, int b)
+fBase_c* dBase_c::spawn(u32 actor_id_value, fBase_c* parent, int a, int b)
 {
-    return create_child(actorID, parent, a, b);
+    return create_child(actor_id_value, parent, a, b);
 }
 
 int spawn_root(int a, int b, int c)

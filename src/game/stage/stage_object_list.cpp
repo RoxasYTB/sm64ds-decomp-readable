@@ -435,10 +435,10 @@ void load_standard_objects(LVLOverlay::CourseObjectSubList& table, s8 areaID, u3
 {
     LVLOverlay::CourseObject* entry = (LVLOverlay::CourseObject*)table.entries;
     for (int object_index = 0; object_index < table.count; object_index++, entry++) {
-        u32 actorID = s_obj_to_actor_id_table[entry->raw];
+        u32 actor_id_value = s_obj_to_actor_id_table[entry->raw];
         FxVec3 position(entry->x << 12, entry->y << 12, entry->z << 12);
         dActor_c::spawn(
-                actorID,
+                actor_id_value,
                 entry->param,
                 position,
                 (const Vector316*)&entry->rot,
@@ -554,9 +554,9 @@ void load_door_objects(LVLOverlay::CourseObjectSubList& table, s8 areaID, u32 pa
         rot.y = ry;
         rot.z = rz;
         int door_type = entry->type & DOOR_TYPE_MASK;
-        u32 actorID = s_door_actor_ids[door_type];
+        u32 actor_id_value = s_door_actor_ids[door_type];
         u32 spawn_param = entry->param | (s_door_variants[door_type] << 16);
-        dActor_c::spawn(actorID, spawn_param, pos, &rot, -1, -1);
+        dActor_c::spawn(actor_id_value, spawn_param, pos, &rot, -1, -1);
     }
 }
 

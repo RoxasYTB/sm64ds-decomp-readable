@@ -32,8 +32,8 @@ void MenuSprite::draw_quad(u16 color, int alpha, int polygon_id, int flags, s16*
     texture = (MenuTexture*)frames[frame];
     G3_Color(color);
     if (texture != 0) {
-        texel_width = 8 << texture->sizeS;
-        texel_height = 8 << texture->sizeT;
+        texel_width = 8 << texture->tex_size_s;
+        texel_height = 8 << texture->tex_size_t;
     }
     texture->bind_tex_image_param(1, tex_repeat, tex_flip, tex_color0);
     texture->bind_palette();

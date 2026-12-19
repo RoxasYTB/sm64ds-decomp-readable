@@ -139,7 +139,7 @@ void daBook_c::spawn_shoot_book()
 
 static inline int is_actor_id(dActor_c* actor, int id)
 {
-    return actor->actorID == id;
+    return actor->actor_id_value == id;
 }
 
 int daBook_c::check_attacks()
@@ -196,7 +196,7 @@ int daBook_c::get_hit_type()
     if (found == 0)
         return HIT_NONE;
 
-    t = (found->actorID == kPlayerActorId);
+    t = (found->actor_id_value == kPlayerActorId);
     if (t == 0)
         return HIT_NONE;
 
@@ -204,7 +204,7 @@ int daBook_c::get_hit_type()
         return HIT_NONE;
 
     if (found->m_is_vanish != 0) {
-        t = (actorID == SHOOT_BOOK_ACTOR_ID);
+        t = (actor_id_value == SHOOT_BOOK_ACTOR_ID);
         if (t != 0)
             return HIT_NONE;
     }
@@ -231,7 +231,7 @@ int daBook_c::get_hit_type()
         return HIT_METAL_PLAYER;
 
     if (found->m_is_vanish != 0) {
-        t = (actorID == KILLER_BOOK_ACTOR_ID);
+        t = (actor_id_value == KILLER_BOOK_ACTOR_ID);
         if (t != 0)
             return HIT_NONE;
     }

@@ -56,8 +56,8 @@ u8 g_base_creation_state;
 u16 g_current_spawn_id;
 u16 fBase_c::m_tmp_ct_prof_name;
 extern "C" {
-int (*g_before_create_hook)(int actorID);
-void (*g_after_delete_hook)(int actorID);
+int (*g_before_create_hook)(int actor_id_value);
+void (*g_after_delete_hook)(int actor_id_value);
 }
 u32 fBase_c::m_tmp_ct_param;
 void* fBase_c::m_tmp_ct_connect_parent;
@@ -93,7 +93,7 @@ static inline int owner_unique_id_differs(FLiNdBaC* node, unsigned int id)
 }
 static inline int owner_actor_id_differs(FLiNdBaC* node, unsigned int id)
 {
-    return node->owner->actorID != id;
+    return node->owner->actor_id_value != id;
 }
 
 namespace Absorb0204405C {
@@ -199,7 +199,7 @@ fBase_c::fBase_c()
     unique_id = m_root_unique_id;
     m_root_unique_id++;
     param1 = m_tmp_ct_param;
-    actorID = m_tmp_ct_prof_name;
+    actor_id_value = m_tmp_ct_prof_name;
     m_group_type = m_tmp_ct_group_type;
 
     ((Absorb0203B438::N*)&FManagerC::m_connect_manage)
@@ -207,7 +207,7 @@ fBase_c::fBase_c()
                     (Absorb0203B438::N*)&manager.scene_node, (Absorb0203B438::N*)m_tmp_ct_connect_parent
             );
 
-    FBaseActorInfo* info = g_actor_info_table[actorID];
+    FBaseActorInfo* info = g_actor_info_table[actor_id_value];
     manager.set_behavior_priority(info->behavior_priority);
     manager.set_render_priority(info->render_priority);
 
@@ -591,8 +591,8 @@ f_base_slot s_after_behavior_slot = { 0x20, 1 };
 f_base_slot s_init_resources_slot = { 0x00, 1 };
 f_base_slot s_before_init_resources_slot = { 0x04, 1 };
 f_base_slot s_render_slot = { 0x24, 1 };
-extern void run_after_delete_hook(int actorID);
-extern int run_before_create_hook(int actorID);
+extern void run_after_delete_hook(int actor_id_value);
+extern int run_before_create_hook(int actor_id_value);
 
 int fBase_c::create_pack()
 {
@@ -605,7 +605,7 @@ int fBase_c::create_pack()
 
 int fBase_c::delete_pack()
 {
-    unsigned short id = actorID;
+    unsigned short id = actor_id_value;
     int r = process(
             (fBase_c::process_function&)s_cleanup_resources_slot,
             (fBase_c::before_process_function&)s_before_cleanup_resources_slot,
@@ -660,10 +660,10 @@ int fBase_c::check_child_process_create_state()
     return 0;
 }
 
-void fBase_c::set_tmp_ct_data(int actorID, void* parent_node, u32 param1, int group_type)
+void fBase_c::set_tmp_ct_data(int actor_id_value, void* parent_node, u32 param1, int group_type)
 {
     m_tmp_ct_param = param1;
-    m_tmp_ct_prof_name = actorID;
+    m_tmp_ct_prof_name = actor_id_value;
     m_tmp_ct_group_type = group_type;
     m_tmp_ct_connect_parent = parent_node;
 }
@@ -675,17 +675,17 @@ void fBase_c::set_tmp_ct_data(int actorID, void* parent_node, u32 param1, int gr
 #define BASE_CREATE_RUNNING      5
 #define NO_SPAWN_ID              0xffff
 
-fBase_c* fBase_c::f_base_make(int actorID, void* parent_node, u32 param1, int group_type)
+fBase_c* fBase_c::f_base_make(int actor_id_value, void* parent_node, u32 param1, int group_type)
 {
     fBase_c* actor;
-    g_current_spawn_id = (u16)actorID;
+    g_current_spawn_id = (u16)actor_id_value;
     g_base_creation_state = BASE_CREATE_HOOK;
-    if (run_before_create_hook(actorID) == FBASE_PROCESS_ERROR)
+    if (run_before_create_hook(actor_id_value) == FBASE_PROCESS_ERROR)
         return 0;
     g_base_creation_state = BASE_CREATE_STAGING;
-    set_tmp_ct_data(actorID, parent_node, param1, group_type);
+    set_tmp_ct_data(actor_id_value, parent_node, param1, group_type);
     g_base_creation_state = BASE_CREATE_CONSTRUCTING;
-    actor = g_actor_info_table[actorID]->class_init();
+    actor = g_actor_info_table[actor_id_value]->class_init();
     if (actor == 0) {
         g_base_creation_state = BASE_CREATE_IDLE;
         g_current_spawn_id = NO_SPAWN_ID;
@@ -698,27 +698,27 @@ fBase_c* fBase_c::f_base_make(int actorID, void* parent_node, u32 param1, int gr
     return actor;
 }
 
-int run_before_create_hook(int actorID)
+int run_before_create_hook(int actor_id_value)
 {
     if (g_before_create_hook == 0)
         return FBASE_PROCESS_SUCCESS;
-    return g_before_create_hook(actorID);
+    return g_before_create_hook(actor_id_value);
 }
 
-void run_after_delete_hook(int actorID)
+void run_after_delete_hook(int actor_id_value)
 {
     if (g_after_delete_hook)
-        g_after_delete_hook(actorID);
+        g_after_delete_hook(actor_id_value);
 }
 
-fBase_c* fBase_c::create_child(u32 actorID, fBase_c* parent, u32 param1, int group_type)
+fBase_c* fBase_c::create_child(u32 actor_id_value, fBase_c* parent, u32 param1, int group_type)
 {
     if (parent == 0)
         return 0;
-    return f_base_make(actorID, &parent->manager.scene_node, param1, group_type);
+    return f_base_make(actor_id_value, &parent->manager.scene_node, param1, group_type);
 }
 
-int fBase_c::create_root(int actorID, u32 param1, int group_type)
+int fBase_c::create_root(int actor_id_value, u32 param1, int group_type)
 {
-    return (int)f_base_make(actorID, 0, param1, group_type);
+    return (int)f_base_make(actor_id_value, 0, param1, group_type);
 }

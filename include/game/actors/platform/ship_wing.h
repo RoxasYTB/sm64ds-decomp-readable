@@ -19,7 +19,7 @@ struct daObjRc_Hane_c : dActor_c {
     s16 m_base_angle_x;
     s16 m_base_angle_y;
     s16 m_base_angle_z;
-    u16 mFrame;
+    u16 m_frame;
     u8 m_reverse_motion;
     u8 m_play_sound;
     u8 pad_11a[0x2];

@@ -181,12 +181,12 @@ typedef struct WMParentParam {
     unsigned short userGameInfoLength;
     unsigned short ggid[2];
     unsigned short tgid;
-    unsigned short entryFlag;
+    unsigned short entry_flag;
     unsigned short maxEntry;
-    unsigned short multiBootFlag;
+    unsigned short multi_boot_flag;
     unsigned short KS_Flag;
     unsigned short CS_Flag;
-    unsigned short beaconPeriod;
+    unsigned short beacon_period;
     unsigned short rsv[12];
     unsigned short channel;
     unsigned short parentMaxSize;
@@ -197,9 +197,9 @@ typedef struct WMParentParam {
 typedef char WMParentParamSizeMustBe0x40[sizeof(WMParentParam) == 0x40 ? 1 : -1];
 
 typedef struct WMScanParam {
-    WMBssDesc* scanBuf;
+    WMBssDesc* scan_buf;
     unsigned short channel;
-    unsigned short maxChannelTime;
+    unsigned short max_channel_time;
     unsigned short bssid[3];
     unsigned char pad_0e[0x20 - 0xe];
 } WMScanParam;
@@ -252,7 +252,7 @@ typedef struct WMStartMPCallback {
     unsigned short errcode;
     unsigned short state;
     unsigned char reserved[2];
-    WMMpRecvBuf* recvBuf;
+    WMMpRecvBuf* recv_buf;
     unsigned short timeStamp;
     unsigned short rate_rssi;
     unsigned char destAdrs[6];

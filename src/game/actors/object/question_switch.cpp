@@ -43,12 +43,12 @@ enum DAObjHatenaSwitchActorId {
 
 static inline int is_player_actor(dActor_c* actor)
 {
-    return actor->actorID == ACTOR_PLAYER;
+    return actor->actor_id_value == ACTOR_PLAYER;
 }
 
 static inline int is_crate_actor(dActor_c* actor)
 {
-    return actor->actorID == ACTOR_BLOCK_S;
+    return actor->actor_id_value == ACTOR_BLOCK_S;
 }
 
 static inline int is_off_screen(dActor_c* actor)

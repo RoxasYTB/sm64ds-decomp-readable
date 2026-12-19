@@ -89,7 +89,7 @@ static inline int IsVsMode(void)
 
 static inline int is_actor_id(dActor_c* actor, int id)
 {
-    return actor->actorID == id;
+    return actor->actor_id_value == id;
 }
 
 static inline int is_off_screen(dActor_c* actor)
@@ -212,7 +212,7 @@ void da1up_c::on_turn_into_egg(daPly_c& player)
     if (m_mushroom_type == MUSHROOM_SPIN_TRIGGER_FOR_7) {
         return unlock_target_and_remove(MUSHROOM_HIDDEN_CHASE, &player);
     }
-    unsigned is_match = (actorID == ACTOR_ONEUPKINOKO);
+    unsigned is_match = (actor_id_value == ACTOR_ONEUPKINOKO);
     if (is_match) {
         FxVec3 vec;
         Audio::play_bank3(SND3_GIVE_LIFE, m_cam_space_pos);
@@ -240,7 +240,7 @@ void da1up_c::collect_on_touch()
     if (r == 0)
         return;
 
-    unsigned short h = actorID;
+    unsigned short h = actor_id_value;
     unsigned is115 = (h == ACTOR_SCALEUP_KINOKO);
     if (is115) {
         r->init_mega();
@@ -331,7 +331,7 @@ void da1up_c::unlock_target_and_remove(int target, daPly_c* player)
     daPly_c* p = player;
     dActor_c* found = 0;
     for (;;) {
-        found = dActor_c::find_with_actor_id(actorID, found);
+        found = dActor_c::find_with_actor_id(actor_id_value, found);
         if (found == 0)
             break;
         if (target == ((da1up_c*)found)->m_mushroom_type) {
@@ -395,14 +395,14 @@ void da1up_c::update_spawner()
     vec.y = m_spawn_pos.y;
     vec.z = m_spawn_pos.z;
     vec.y = m_spawn_pos.y + FX32_CONST(50);
-    dActor_c::spawn(actorID, ONEUP_SPAWNER_PARAM, vec, 0, m_area_id, -1);
+    dActor_c::spawn(actor_id_value, ONEUP_SPAWNER_PARAM, vec, 0, m_area_id, -1);
 
     vec.y = m_spawn_pos.y;
     vec.x = m_spawn_pos.x - FX32_CONST(500);
-    dActor_c::spawn(actorID, MUSHROOM_SPIN_TRIGGER_FOR_5, vec, 0, m_area_id, -1);
+    dActor_c::spawn(actor_id_value, MUSHROOM_SPIN_TRIGGER_FOR_5, vec, 0, m_area_id, -1);
 
     vec.x = m_spawn_pos.x + FX32_CONST(500);
-    dActor_c::spawn(actorID, MUSHROOM_SPIN_TRIGGER_FOR_5, vec, 0, m_area_id, -1);
+    dActor_c::spawn(actor_id_value, MUSHROOM_SPIN_TRIGGER_FOR_5, vec, 0, m_area_id, -1);
 
     kill_and_track_in_death_table();
 }
@@ -740,7 +740,7 @@ int da1up_c::init_resources()
 
     m_mushroom_type = param1 & ONEUP_PARAM_MASK;
 
-    is_one_up = (actorID == ACTOR_ONEUPKINOKO);
+    is_one_up = (actor_id_value == ACTOR_ONEUPKINOKO);
     if (is_one_up) {
         if ((unsigned int)(m_mushroom_type - MUSHROOM_SPIN_TRIGGER_FOR_5) <= 1) {
             if (m_model.set_file((BMDFile*)g_coin_yellow_poly32_model_file.file_ptr, 1, 1) == 0)
@@ -771,7 +771,7 @@ int da1up_c::init_resources()
             md_cc_ac_c.vuln_flags |= CC_VULN_YOSHI_TONGUE;
         }
     } else {
-        is_mega = (actorID == ACTOR_SCALEUP_KINOKO);
+        is_mega = (actor_id_value == ACTOR_SCALEUP_KINOKO);
         if (is_mega) {
             md_cc_ac_c.init(this, FX32_CONST(65), FX32_CONST(65), DCC_CHAR_MOVEMENT | DCC_COLLECTABLE, 0);
         } else {

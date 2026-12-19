@@ -42,7 +42,7 @@ void daObjWc_Obj05_c::on_stood_upon(void* collider, daObjWc_Obj05_c* self, dActo
 
 void daObjWc_Obj05_c::on_stood_on(dActor_c* other)
 {
-    unsigned char ok = other->actorID == ACTOR_PLAYER;
+    unsigned char ok = other->actor_id_value == ACTOR_PLAYER;
     if (ok)
         m_player_on_top = 1;
 }

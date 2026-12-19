@@ -451,7 +451,7 @@ int daObjBlockS_c::is_on_water_floor()
 
 static inline int is_actor_id(dActor_c* actor, int id)
 {
-    return actor->actorID == id;
+    return actor->actor_id_value == id;
 }
 
 int daObjBlockS_c::is_touching_crusher()
@@ -525,7 +525,7 @@ void daObjBlockS_c::spawn_break_coins()
 
 static inline int is_player_actor(dActor_c* actor)
 {
-    return actor->actorID == ACTOR_PLAYER;
+    return actor->actor_id_value == ACTOR_PLAYER;
 }
 
 static inline int is_being_eaten(dActor_c* actor)
@@ -887,7 +887,7 @@ int daObjBlockS_c::cleanup_resources()
     if (m_mesh_collider.is_enabled())
         m_mesh_collider.disable();
     res = 0;
-    if (actorID == ACTOR_BLOCK_S)
+    if (actor_id_value == ACTOR_BLOCK_S)
         res = &s_block_s_resources;
     if (res) {
         res->model->release();
@@ -974,7 +974,7 @@ int daObjBlockS_c::behavior()
 int daObjBlockS_c::init_resources()
 {
     ResourceSpec* res = 0;
-    if (actorID == ACTOR_BLOCK_S)
+    if (actor_id_value == ACTOR_BLOCK_S)
         res = &s_block_s_resources;
     if (res == 0)
         return 0;

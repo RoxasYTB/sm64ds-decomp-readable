@@ -209,14 +209,14 @@ void daKing_Donketu_c::renew_looped_particles()
     if (mParticleId0 != 0) {
         ParticleFx::EffectSystem* sys = ParticleFx::EffectSystem::from_unique_id(mParticleId0);
         if (sys != 0)
-            sys->emitRadius = m_scale.x * KING_DONKETU_EMIT_RADIUS;
+            sys->emit_radius = m_scale.x * KING_DONKETU_EMIT_RADIUS;
     }
     if (mParticleId1 == 0)
         return;
     {
         ParticleFx::EffectSystem* sys = ParticleFx::EffectSystem::from_unique_id(mParticleId1);
         if (sys != 0)
-            sys->emitRadius = m_scale.x * KING_DONKETU_EMIT_RADIUS;
+            sys->emit_radius = m_scale.x * KING_DONKETU_EMIT_RADIUS;
     }
 }
 
@@ -307,7 +307,7 @@ s32 daKing_Donketu_c::handle_hit()
     }
 
     {
-        int is_bf = (target->actorID == ACTOR_PLAYER);
+        int is_bf = (target->actor_id_value == ACTOR_PLAYER);
         if (is_bf == 1) {
             daPly_c* player = (daPly_c*)target;
             if (player->m_is_mega != 0) {
@@ -728,7 +728,7 @@ int daKing_Donketu_c::update_leap_to_spawn()
             if (id != 0) {
                 dActor_c* actor = dActor_c::find_with_id(id);
                 if (actor != 0) {
-                    enum Bool eq = (enum Bool)(actor->actorID == ACTOR_PLAYER);
+                    enum Bool eq = (enum Bool)(actor->actor_id_value == ACTOR_PLAYER);
                     if (eq != FALSE) {
                         VecFx32 pos = *(VecFx32*)&actor->m_pos;
                         if (m_pos.y > pos.y) {

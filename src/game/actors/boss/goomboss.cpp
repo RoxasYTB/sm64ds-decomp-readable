@@ -210,12 +210,12 @@ static inline int is_off_screen(dActor_c* actor)
 
 static inline int is_player_actor(dActor_c* actor)
 {
-    return actor->actorID == ACTOR_PLAYER;
+    return actor->actor_id_value == ACTOR_PLAYER;
 }
 
 static inline int is_actor_id(dActor_c* actor, int id)
 {
-    return actor->actorID == id;
+    return actor->actor_id_value == id;
 }
 void unload_key_models(int i);
 void load_key_models(int idx);
@@ -475,7 +475,7 @@ void daKuriKing_c::update_defeat()
         case DEFEAT_STEP_MESSAGE:
             set_defeat_talk_camera();
             {
-                u16 msgId = (u16)((s32)player->param1 + KURI_KING_MSG_UPDATE_DEFEAT_BASE);
+                u16 msg_id = (u16)((s32)player->param1 + KURI_KING_MSG_UPDATE_DEFEAT_BASE);
                 state = player->get_talk_state();
                 if (state != PLAYER_TALK_STARTING) {
                     if (state == PLAYER_TALK_ACTIVE)
@@ -485,7 +485,7 @@ void daKuriKing_c::update_defeat()
                 } else {
                     if (player->show_message(
                                 *this,
-                                (s16)msgId,
+                                (s16)msg_id,
                                 &vmsg,
                                 KURI_KING_TALK_AFTER_HELD,
                                 KURI_KING_TALK_CAMERA_FLAG_3

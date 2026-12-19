@@ -426,7 +426,7 @@ static inline int is_flag_set(dActor_c* actor, u32 bit)
 
 static inline int is_player_actor(dActor_c* actor)
 {
-    return actor->actorID == ACTOR_PLAYER;
+    return actor->actor_id_value == ACTOR_PLAYER;
 }
 
 int daBombking_c::tick_knockback()
@@ -1040,7 +1040,7 @@ int daBombking_c::tick_chase()
         if (id != 0) {
             a = dActor_c::find_with_id(id);
             if (a != 0) {
-                is_type = (a->actorID == ACTOR_PLAYER);
+                is_type = (a->actor_id_value == ACTOR_PLAYER);
                 if (is_type != 0) {
                     daPly_c* player = static_cast<daPly_c*>(a);
                     if (angle_delta(this->horz_angle_to_c_player(), this->m_angle.y) > DEG(56.25)) {

@@ -230,7 +230,7 @@ int daFPknBall_c::behavior()
                     return 1;
                 }
                 {
-                    int hitPlayer = ((daPly_c*)hit_actor)->actorID == ACTOR_PLAYER;
+                    int hitPlayer = ((daPly_c*)hit_actor)->actor_id_value == ACTOR_PLAYER;
                     if (hitPlayer && ((daPly_c*)hit_actor)->m_is_metal == 0
                         && ((daPly_c*)hit_actor)->m_is_vanish == 0) {
                         ((daPly_c*)hit_actor)->burn();

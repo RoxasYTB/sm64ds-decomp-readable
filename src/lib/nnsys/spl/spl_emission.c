@@ -104,10 +104,10 @@ void spl_emitter_emit_particles(SplSystem* sys, SplList* list)
     SplElement* cursor;
     int acc;
 
-    emitter = sys->mDefinition;
+    emitter = sys->m_definition;
     def = emitter->data;
-    acc = def->rate + sys->callbackValue;
-    sys->callbackValue = acc & SPL_FX_FRACTION_MASK;
+    acc = def->rate + sys->callback_value;
+    sys->callback_value = acc & SPL_FX_FRACTION_MASK;
     count = acc >> 12;
     {
         u32 t = def->emissionType;
@@ -130,14 +130,14 @@ void spl_emitter_emit_particles(SplSystem* sys, SplList* list)
                 break;
             case 1:
                 spl_random_vec_fx32(&cursor->offset);
-                cursor->offset.x = FX_MUL(cursor->offset.x, sys->emitRadius);
-                cursor->offset.y = FX_MUL(cursor->offset.y, sys->emitRadius);
-                cursor->offset.z = FX_MUL(cursor->offset.z, sys->emitRadius);
+                cursor->offset.x = FX_MUL(cursor->offset.x, sys->emit_radius);
+                cursor->offset.y = FX_MUL(cursor->offset.y, sys->emit_radius);
+                cursor->offset.z = FX_MUL(cursor->offset.z, sys->emit_radius);
                 break;
             case SPL_EMIT_CIRCLE:
                 spl_random_vec_fx32_xy(&vec_b);
-                vec_b.x = FX_MUL(vec_b.x, sys->emitRadius);
-                vec_b.y = FX_MUL(vec_b.y, sys->emitRadius);
+                vec_b.x = FX_MUL(vec_b.x, sys->emit_radius);
+                vec_b.y = FX_MUL(vec_b.y, sys->emit_radius);
                 spl_util_tilt_coordinates(&cursor->offset, &vec_b, def->circleAxis, sys);
                 break;
             case SPL_EMIT_RING: {
@@ -146,22 +146,22 @@ void spl_emitter_emit_particles(SplSystem* sys, SplList* list)
                 ring_angle += DEG(360);
                 s = FX_SinIdx(q >> 4);
                 c = FX_CosIdx(q >> 4);
-                vec_c.x = f_mul(s, sys->emitRadius);
-                vec_c.y = f_mul(c, sys->emitRadius);
+                vec_c.x = f_mul(s, sys->emit_radius);
+                vec_c.y = f_mul(c, sys->emit_radius);
                 vec_c.z = 0;
                 spl_util_tilt_coordinates(&cursor->offset, &vec_c, def->circleAxis, sys);
                 break;
             }
             case SPL_EMIT_SPHERE_RANDOM_RADIUS:
                 spl_random_vec_fx32(&cursor->offset);
-                cursor->offset.x = f_mul(f_mul(cursor->offset.x, sys->emitRadius), rand_scale());
-                cursor->offset.y = f_mul(f_mul(cursor->offset.y, sys->emitRadius), rand_scale());
-                cursor->offset.z = f_mul(f_mul(cursor->offset.z, sys->emitRadius), rand_scale());
+                cursor->offset.x = f_mul(f_mul(cursor->offset.x, sys->emit_radius), rand_scale());
+                cursor->offset.y = f_mul(f_mul(cursor->offset.y, sys->emit_radius), rand_scale());
+                cursor->offset.z = f_mul(f_mul(cursor->offset.z, sys->emit_radius), rand_scale());
                 break;
             case SPL_EMIT_CIRCLE_RANDOM_RADIUS:
                 spl_random_vec_fx32_xy(&vec_e);
-                vec_e.x = f_mul(f_mul(vec_e.x, sys->emitRadius), rand_scale());
-                vec_e.y = f_mul(f_mul(vec_e.y, sys->emitRadius), rand_scale());
+                vec_e.x = f_mul(f_mul(vec_e.x, sys->emit_radius), rand_scale());
+                vec_e.y = f_mul(f_mul(vec_e.y, sys->emit_radius), rand_scale());
                 spl_util_tilt_coordinates(&cursor->offset, &vec_e, def->circleAxis, sys);
                 break;
         }
@@ -171,11 +171,11 @@ void spl_emitter_emit_particles(SplSystem* sys, SplList* list)
             s = gSPLRandomState * SPL_RAND_MUL + SPL_RAND_ADD;
             gSPLRandomState = s;
             b = def->velocityRandom;
-            mag1 = (sys->callbackParam * ((b + 0xff) - ((b * (int)(s >> 0x18)) >> 7))) >> 8;
+            mag1 = (sys->callback_param * ((b + 0xff) - ((b * (int)(s >> 0x18)) >> 7))) >> 8;
             s = gSPLRandomState * SPL_RAND_MUL + SPL_RAND_ADD;
             gSPLRandomState = s;
             b = def->velocityRandom;
-            mag2 = (sys->callbackVelocity * ((b + 0xff) - ((b * (int)(s >> 0x18)) >> 7))) >> 8;
+            mag2 = (sys->callback_velocity * ((b + 0xff) - ((b * (int)(s >> 0x18)) >> 7))) >> 8;
         }
         if (cursor->offset.x == 0 && cursor->offset.y == 0 && cursor->offset.z == 0)
             spl_random_vec_fx32(&nrm);
@@ -184,23 +184,23 @@ void spl_emitter_emit_particles(SplSystem* sys, SplList* list)
         cursor->velocity.x = (nrm.x * mag1 + sys->direction.x * mag2) >> 12;
         cursor->velocity.y = (nrm.y * mag1 + sys->direction.y * mag2) >> 12;
         cursor->velocity.z = (nrm.z * mag1 + sys->direction.z * mag2) >> 12;
-        cursor->basePosition = sys->position;
+        cursor->base_position = sys->position;
         {
             u32 s;
             int b;
             s = gSPLRandomState * SPL_RAND_MUL + SPL_RAND_ADD;
             gSPLRandomState = s;
             b = def->scaleRandom;
-            cursor->scale = (sys->callbackScale * ((b + 0xff) - ((b * (int)(s >> 0x18)) >> 7))) >> 8;
+            cursor->scale = (sys->callback_scale * ((b + 0xff) - ((b * (int)(s >> 0x18)) >> 7))) >> 8;
         }
-        cursor->animScale = FX32_ONE;
+        cursor->anim_scale = FX32_ONE;
         if (def->hasColorAnim && emitter->colorAnim->flags.randomStartColor) {
             u32 s;
             struct SplColorAnim* anim;
             s = gSPLRandomState * SPL_RAND_MUL + SPL_RAND_ADD;
             gSPLRandomState = s;
             anim = emitter->colorAnim;
-            arr[0] = anim->startColor;
+            arr[0] = anim->start_color;
             arr[1] = def->color;
             arr[2] = anim->endColor;
             cursor->color = arr[(s >> 0x14) % (unsigned)SPL_NUM_COLORS];
@@ -209,7 +209,7 @@ void spl_emitter_emit_particles(SplSystem* sys, SplList* list)
         }
         {
             u16* q = (u16*)&cursor->visibility;
-            *q = (u16)((*q & ~SPL_RGB555_CHANNEL_MASK) | (sys->baseAlpha & SPL_RGB555_CHANNEL_MASK));
+            *q = (u16)((*q & ~SPL_RGB555_CHANNEL_MASK) | (sys->base_alpha & SPL_RGB555_CHANNEL_MASK));
             *q = (u16)((*q & ~SPL_RGB555_GREEN_MASK) | SPL_RGB555_GREEN_MASK);
         }
         if (def->randomInitAngle) {
@@ -220,16 +220,16 @@ void spl_emitter_emit_particles(SplSystem* sys, SplList* list)
             cursor->angle = 0;
         }
         if (def->hasRotation) {
-            cursor->angularSpeed = (s16)((u32)((def->maxRotation - def->minRotation) * (int)(rand_val() >> 0x14)
+            cursor->angular_speed = (s16)((u32)((def->maxRotation - def->minRotation) * (int)(rand_val() >> 0x14)
                                           + (def->minRotation << 12))
                                     >> 12);
         } else {
-            cursor->angularSpeed = 0;
+            cursor->angular_speed = 0;
         }
         {
             u32 s = gSPLRandomState * SPL_RAND_MUL + SPL_RAND_ADD;
             gSPLRandomState = s;
-            cursor->lifetime = (u16)(((sys->particleLifetime
+            cursor->lifetime = (u16)(((sys->particle_lifetime
                                   * (0xff - ((def->lifetimeRandom * (int)(s >> 0x18)) >> 8)))
                                  >> 8)
                                 + 1);
@@ -264,7 +264,7 @@ void spl_emitter_emit_children(SplElement* self, SplSystemListView* sys, SplList
     int eA, e_b, e_c, d1c;
     u32 rng_a, rng_c;
 
-    def = sys->mDefinition->child;
+    def = sys->m_definition->child;
     i = 0;
     if (i >= def->count)
         return;
@@ -301,15 +301,15 @@ void spl_emitter_emit_children(SplElement* self, SplSystemListView* sys, SplList
         cursor->velocity.z = ((self->velocity.z * ratio) >> 8)
                 + ((def->spread * (int)(gSPLRandomState >> 0x17) - (def->spread << 8)) >> 8);
 
-        cursor->basePosition = self->basePosition;
+        cursor->base_position = self->base_position;
 
         {
             int c = self->scale;
-            int m = (c * self->animScale) >> 12;
+            int m = (c * self->anim_scale) >> 12;
             cursor->scale = (m * (def->scaleRatio + 1)) >> 6;
         }
 
-        cursor->animScale = d1c;
+        cursor->anim_scale = d1c;
 
         if (def->flags.useChildColor)
             cursor->color = def->color;
@@ -318,7 +318,7 @@ void spl_emitter_emit_children(SplElement* self, SplSystemListView* sys, SplList
 
         {
             SplVisibility* q = &cursor->visibility;
-            q->baseAlpha = ((self->visibility.baseAlpha * (self->visibility.animAlpha + 1)) >> 5);
+            q->base_alpha = ((self->visibility.base_alpha * (self->visibility.animAlpha + 1)) >> 5);
             q->animAlpha = SPL_ALPHA_MAX;
         }
 
@@ -327,15 +327,15 @@ void spl_emitter_emit_children(SplElement* self, SplSystemListView* sys, SplList
             switch (mode) {
                 case 0:
                     cursor->angle = e_b;
-                    cursor->angularSpeed = e_b;
+                    cursor->angular_speed = e_b;
                     break;
                 case 1:
                     cursor->angle = self->angle;
-                    cursor->angularSpeed = eA;
+                    cursor->angular_speed = eA;
                     break;
                 case SPL_ROT_INHERIT_ALL:
                     cursor->angle = self->angle;
-                    cursor->angularSpeed = self->angularSpeed;
+                    cursor->angular_speed = self->angular_speed;
                     break;
             }
         }

@@ -17,7 +17,7 @@ struct daFRing_c : dActor_c {
     dExtAnmTexPat_c m_texture_sequence2;
     dExtAnmMaterial_c m_material_changer2;
     dExtAnmTexSRT_c m_texture_transformer2;
-    u16 mFrame;
+    u16 m_frame;
     u8 pad_216[0x2];
 
     virtual ~daFRing_c();

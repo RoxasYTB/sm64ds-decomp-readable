@@ -3,7 +3,7 @@
 
 typedef struct MBUserInfo {
     unsigned char favoriteColor : 4;
-    unsigned char playerNo : 4;
+    unsigned char player_no : 4;
     unsigned char nameLength;
     unsigned short name[10];
 } MBUserInfo;

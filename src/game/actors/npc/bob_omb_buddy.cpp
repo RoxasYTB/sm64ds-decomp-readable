@@ -115,7 +115,7 @@ void play_bank3_sound_at_position(unsigned int soundID, const FxVec3* cam_space_
 
 static inline int is_player_actor(dActor_c* actor)
 {
-    return actor->actorID == kPlayerActorID;
+    return actor->actor_id_value == kPlayerActorID;
 }
 
 daRedBombhei_c* da_red_bombhei_c_class_init()

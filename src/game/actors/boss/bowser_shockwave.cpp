@@ -57,9 +57,9 @@ s32 daFRing_c::render()
 
 s32 daFRing_c::behavior()
 {
-    mFrame++;
+    m_frame++;
     daPly_c* player = closest_player();
-    unsigned int frame = mFrame;
+    unsigned int frame = m_frame;
     int reach = frame * FRING_REACH_PER_FRAME;
     if (player != 0 && frame < FRING_LAST_FRAME && player->m_is_airborne == 0) {
         int dist = vec3_horz_dist(&m_pos, &player->m_pos);
@@ -124,7 +124,7 @@ s32 daFRing_c::init_resources()
     m_texture_transformer1.set_file(s_f_ring_tex_anim, ANIM_PLAY_ONCE, FX32_ONE, 0);
     m_texture_transformer2.set_file(s_f_ring_tex_anim, ANIM_PLAY_ONCE, FX32_ONE, 0);
 
-    mFrame = 0;
+    m_frame = 0;
     return 1;
 }
 

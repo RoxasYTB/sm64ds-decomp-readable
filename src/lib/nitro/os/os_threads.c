@@ -122,7 +122,7 @@ void OS_InitThread(void)
     }
     stack_hi = HW_DTCM_SVC_STACK_END - (s32)SDK_IRQ_STACKSIZE;
 
-    OSi_LauncherThread.stackBottom = stack_hi;
+    OSi_LauncherThread.stack_bottom = stack_hi;
     OSi_LauncherThread.stackTop = stack_lo;
     OSi_LauncherThread.stackWarningOffset = 0;
     *(u32*)(stack_hi - sizeof(u32)) = OSi_STACK_CHECKNUM_BOTTOM;
@@ -165,10 +165,10 @@ void OS_CreateThread(OSThread* thread, void (*func)(void*), void* arg, void* sta
     OSi_ThreadInfo.entry[index] = thread;
     OSi_InsertThreadToList(thread);
 
-    thread->stackBottom = (u32)stack;
+    thread->stack_bottom = (u32)stack;
     thread->stackTop = (u32)stack - stack_size;
     thread->stackWarningOffset = 0;
-    *(u32*)(thread->stackBottom - sizeof(u32)) = OSi_STACK_CHECKNUM_BOTTOM;
+    *(u32*)(thread->stack_bottom - sizeof(u32)) = OSi_STACK_CHECKNUM_BOTTOM;
     *(u32*)thread->stackTop = OSi_STACK_CHECKNUM_TOP;
     thread->joinQueue = 0;
 

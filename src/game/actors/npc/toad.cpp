@@ -80,7 +80,7 @@ u8 count_stars(void);
 
 static inline int is_player_actor(dActor_c* actor)
 {
-    return actor->actorID == ACTOR_PLAYER;
+    return actor->actor_id_value == ACTOR_PLAYER;
 }
 
 #pragma defer_codegen off

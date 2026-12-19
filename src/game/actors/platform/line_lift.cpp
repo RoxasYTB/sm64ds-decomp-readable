@@ -74,7 +74,7 @@ void daLinelift2_c::on_stood_upon(dBgW* collider, dActor_c* lift, dActor_c* ride
 
 void daLinelift2_c::on_stood_on(dActor_c* rider)
 {
-    unsigned char isPlayer = rider->actorID == kPlayerActorID;
+    unsigned char isPlayer = rider->actor_id_value == kPlayerActorID;
     if (isPlayer)
         m_is_pressed = 1;
 }

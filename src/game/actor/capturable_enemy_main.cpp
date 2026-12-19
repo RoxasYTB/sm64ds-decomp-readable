@@ -175,7 +175,7 @@ struct dActor_c* dCapEnemy_c::respawn_if_has_cap()
     unlink_cap_icon();
     if ((m_cap_id & CAP_ID_BANK_MASK) >= CAP_ID_NONE)
         return 0;
-    r = dActor_c::spawn(actorID, param1, m_pos, &m_angle, m_area_id, -1);
+    r = dActor_c::spawn(actor_id_value, param1, m_pos, &m_angle, m_area_id, -1);
     if (!r)
         return r;
     ((dCapEnemy_c*)r)->m_is_dormant = 1;

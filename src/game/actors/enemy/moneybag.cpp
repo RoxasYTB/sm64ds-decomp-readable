@@ -176,7 +176,7 @@ void daGmch_c::check_player_contact()
     if (player == 0)
         return;
 
-    cmp = (player->actorID == ACTOR_PLAYER);
+    cmp = (player->actor_id_value == ACTOR_PLAYER);
     if (cmp == 0)
         return;
 
@@ -223,18 +223,18 @@ void daGmch_c::check_player_contact()
 
 void daGmch_c::apply_slope_to_vert_speed(dBgCh_Actr* clsn)
 {
-    FxVec3 floorNormal;
+    FxVec3 floor_normal;
     FxVec3 wall_normal;
     clsn->update_discrete_no_lava2_veneer();
     if (clsn->is_on_ground()) {
-        clsn->get_floor_result()->surface.copy_normal_to(floorNormal);
-        if (floorNormal.y != 0) {
+        clsn->get_floor_result()->surface.copy_normal_to(floor_normal);
+        if (floor_normal.y != 0) {
             s32 vel_x = m_speed.x;
             s32 vel_z = m_speed.z;
-            int term_x = FX_MUL(floorNormal.x, vel_x);
-            int term_z = FX_MUL(floorNormal.z, vel_z);
+            int term_x = FX_MUL(floor_normal.x, vel_x);
+            int term_z = FX_MUL(floor_normal.z, vel_z);
             int dot = term_x + term_z;
-            int slope = FX_Div(dot, floorNormal.y);
+            int slope = FX_Div(dot, floor_normal.y);
             m_speed.y = -(slope + FX32_CONST(8));
         }
     }

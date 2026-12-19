@@ -104,7 +104,7 @@ int daObjShell_c::behavior()
     if (md_cc_ac_c.other_owner != 0) {
         daPly_c* touched = static_cast<daPly_c*>(dActor_c::find_with_id(md_cc_ac_c.other_owner));
         if (touched != 0) {
-            int isPlayer = touched->actorID == ACTOR_PLAYER;
+            int isPlayer = touched->actor_id_value == ACTOR_PLAYER;
             if (isPlayer != 0) {
                 FxVec3 hurt_from = m_pos;
                 touched->hurt(hurt_from, OBJ_SHELL_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);

@@ -31,15 +31,15 @@ typedef int BOOL;
 typedef struct WMStartScanReq {
     u16 apiid;
     u16 channel;
-    WMBssDesc* scanBuf;
-    u16 maxChannelTime;
+    WMBssDesc* scan_buf;
+    u16 max_channel_time;
     u16 bssid[3];
 } WMStartScanReq;
 
 typedef struct WMStartConnectReq {
     u16 apiid;
     u16 reserved;
-    WMBssDesc* pInfo;
+    WMBssDesc* info_ptr;
     u8 ssid[WM_SIZE_CHILD_SSID];
 } WMStartConnectReq;
 
@@ -186,7 +186,7 @@ static BOOL wm_check_parent_param(const WMParentParam* parameter)
 {
     if (parameter->userGameInfoLength > WM_SIZE_USER_GAMEINFO)
         return FALSE;
-    if ((parameter->beaconPeriod < WM_BEACON_PERIOD_MIN) || (parameter->beaconPeriod > WM_BEACON_PERIOD_MAX))
+    if ((parameter->beacon_period < WM_BEACON_PERIOD_MIN) || (parameter->beacon_period > WM_BEACON_PERIOD_MAX))
         return FALSE;
     if ((parameter->channel < WM_CHANNEL_MIN) || (parameter->channel > WM_CHANNEL_MAX))
         return FALSE;
@@ -220,7 +220,7 @@ WMErrCode WM_StartScan(WMCallbackFunc handler, const WMScanParam* parameter)
         return outcome;
     if (parameter == NULL)
         return WM_ERRCODE_INVALID_PARAM;
-    if (parameter->scanBuf == NULL)
+    if (parameter->scan_buf == NULL)
         return WM_ERRCODE_INVALID_PARAM;
     if ((parameter->channel < WM_CHANNEL_MIN) || (parameter->channel > WM_CHANNEL_MAX))
         return WM_ERRCODE_INVALID_PARAM;
@@ -231,8 +231,8 @@ WMErrCode WM_StartScan(WMCallbackFunc handler, const WMScanParam* parameter)
 
         req->apiid = WM_APIID_START_SCAN;
         req->channel = parameter->channel;
-        req->scanBuf = parameter->scanBuf;
-        req->maxChannelTime = parameter->maxChannelTime;
+        req->scan_buf = parameter->scan_buf;
+        req->max_channel_time = parameter->max_channel_time;
         req->bssid[0] = parameter->bssid[0];
         req->bssid[1] = parameter->bssid[1];
         req->bssid[2] = parameter->bssid[2];
@@ -243,22 +243,22 @@ WMErrCode WM_StartScan(WMCallbackFunc handler, const WMScanParam* parameter)
     return WM_ERRCODE_OPERATING;
 }
 
-WMErrCode WM_StartConnect(WMCallbackFunc handler, const WMBssDesc* pInfo, const u8* ssid)
+WMErrCode WM_StartConnect(WMCallbackFunc handler, const WMBssDesc* info_ptr, const u8* ssid)
 {
     WMErrCode outcome;
 
     outcome = WM_CheckStateEx(1, WM_STATE_IDLE);
     if (outcome != WM_ERRCODE_SUCCESS)
         return outcome;
-    if (pInfo == NULL)
+    if (info_ptr == NULL)
         return WM_ERRCODE_INVALID_PARAM;
-    DC_StoreRange((void*)pInfo, sizeof(WMBssDesc));
+    DC_StoreRange((void*)info_ptr, sizeof(WMBssDesc));
     WM_SetCallbackTable(WM_APIID_START_CONNECT, handler);
     {
         WMStartConnectReq* req = (WMStartConnectReq*)WM_GetSystemWork()->fifo9to7;
 
         req->apiid = WM_APIID_START_CONNECT;
-        req->pInfo = (WMBssDesc*)pInfo;
+        req->info_ptr = (WMBssDesc*)info_ptr;
         if (ssid != NULL) {
             MI_CpuCopy8(ssid, req->ssid, WM_SIZE_CHILD_SSID);
         } else {

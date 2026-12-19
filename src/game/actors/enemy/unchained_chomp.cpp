@@ -167,7 +167,7 @@ void daWanwan2_c::check_chomp_contact()
     }
 
     {
-        enum Bool b = (enum Bool)(other->actorID == da_wanwan2_actor_yoshi_egg);
+        enum Bool b = (enum Bool)(other->actor_id_value == da_wanwan2_actor_yoshi_egg);
         if (b != FALSE && (flags & da_wanwan2_hit_egg)) {
             this->m_halt_timer = WANWAN2_HALT_FRAMES;
             this->m_scale.x = FX32_CONST(2);
@@ -177,7 +177,7 @@ void daWanwan2_c::check_chomp_contact()
         }
     }
     {
-        enum Bool b = (enum Bool)(other->actorID == da_wanwan2_actor_player);
+        enum Bool b = (enum Bool)(other->actor_id_value == da_wanwan2_actor_player);
         if (b == FALSE)
             return;
     }

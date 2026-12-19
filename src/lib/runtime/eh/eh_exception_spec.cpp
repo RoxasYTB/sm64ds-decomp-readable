@@ -9,8 +9,8 @@ int EH_IsTypeInSpecification(void* a, EhExceptionSpec* spec)
     unsigned int i;
     int buf[2];
 
-    p = spec->mSpecs;
-    for (i = 0; i < spec->mSpecCount; i++) {
+    p = spec->m_specs;
+    for (i = 0; i < spec->m_spec_count; i++) {
         unsigned int val = p[0] | (p[1] << 8) | (p[2] << 16) | (p[3] << 24);
         buf[0] = val;
         if (__throw_catch_compare((unsigned char*)a, (unsigned char*)val, &buf[1]))

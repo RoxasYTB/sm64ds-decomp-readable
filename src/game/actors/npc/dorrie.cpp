@@ -140,7 +140,7 @@ void daDossy_c::head_stood_on_callback(dBgW* collider, dActor_c* owner, dActor_c
 
 void daDossy_c::on_body_stood_on(dActor_c* other)
 {
-    BOOL isPlayer = (other->actorID == ACTOR_PLAYER) ? TRUE : FALSE;
+    BOOL isPlayer = (other->actor_id_value == ACTOR_PLAYER) ? TRUE : FALSE;
     if (isPlayer) {
         m_clsn_state = CLSN_STATE_BODY;
         m_clsn_player = other;
@@ -149,7 +149,7 @@ void daDossy_c::on_body_stood_on(dActor_c* other)
 
 void daDossy_c::on_head_stood_on(dActor_c* other)
 {
-    BOOL isPlayer = (other->actorID == ACTOR_PLAYER) ? TRUE : FALSE;
+    BOOL isPlayer = (other->actor_id_value == ACTOR_PLAYER) ? TRUE : FALSE;
     if (isPlayer) {
         m_clsn_state = CLSN_STATE_HEAD;
         m_clsn_player = other;
@@ -593,7 +593,7 @@ int daDossy_c::update_platform_clsn()
 
 static inline int is_player_actor(dActor_c* actor)
 {
-    return actor->actorID == ACTOR_PLAYER;
+    return actor->actor_id_value == ACTOR_PLAYER;
 }
 
 int daDossyCap_c::release_cap_if_touched()

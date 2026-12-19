@@ -7,7 +7,7 @@ namespace ParticleFx {
 struct ElementData {
     ElementData* next;
     ElementData* prev;
-    FxVec3 basePosition;
+    FxVec3 base_position;
     FxVec3 offset;
     FxVec3 velocity;
     u16 lifetime;

@@ -131,7 +131,7 @@ int daYegg_c::is_even_param_variant()
 
 static inline int is_actor_id(dActor_c* actor, int id)
 {
-    return actor->actorID == id;
+    return actor->actor_id_value == id;
 }
 
 void daYegg_c::handle_wall_hit(int arg)
@@ -383,7 +383,7 @@ void daYegg_c::seek_homing()
                 if (o != 0) {
                     FxVec3 aim_pos = o->on_aimed_at_with_egg_return_vec();
                     if (approach_linear(m_pos, aim_pos, m_horz_speed) != 0) {
-                        switch (o->actorID) {
+                        switch (o->actor_id_value) {
                             case ACTOR_BOMBKING:
                             case ACTOR_HOLHEI:
                             case ACTOR_KURIKING:
@@ -853,7 +853,7 @@ void daYegg_c::burst_and_pay_out()
 
 static inline int is_player_actor(dActor_c* actor)
 {
-    return actor->actorID == ACTOR_PLAYER;
+    return actor->actor_id_value == ACTOR_PLAYER;
 }
 
 int daYegg_c::handle_cylinder_hit()
@@ -885,7 +885,7 @@ int daYegg_c::handle_cylinder_hit()
                 }
             }
 
-            type = actor->actorID;
+            type = actor->actor_id_value;
             switch (type) {
                 case ACTOR_BOMBKING:
                 case ACTOR_HOLHEI:

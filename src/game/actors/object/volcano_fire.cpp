@@ -49,7 +49,7 @@ void daObj_volcanoCannon_c::check_player_hit()
     daPly_c* player = static_cast<daPly_c*>(dActor_c::find_with_id(m_cylinder_clsn.other_owner));
     if (player == 0)
         return;
-    unsigned int isPlayer = ((dActor_c*)player)->actorID == ACTOR_PLAYER;
+    unsigned int isPlayer = ((dActor_c*)player)->actor_id_value == ACTOR_PLAYER;
     if (isPlayer == 0)
         return;
     player->burn();

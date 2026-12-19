@@ -267,7 +267,7 @@ void dScene_c::after_cleanup_resources(u32 vf_success)
 
 static inline int is_actor_id(fBase_c* base, int id)
 {
-    return base->actorID == id;
+    return base->actor_id_value == id;
 }
 
 int dScene_c::before_behavior()

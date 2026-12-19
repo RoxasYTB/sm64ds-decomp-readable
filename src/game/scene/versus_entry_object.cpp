@@ -326,8 +326,8 @@ void VsEntryPlayer::move_run_off_stage()
 void VsEntryPlayer::move_turn_to_exit()
 {
     s16 angle = vec3_horz_angle(&m_position, &m_exit_pos);
-    unsigned char playerNo = m_player_no;
-    short step = s_turn_rate_by_player[playerNo];
+    unsigned char player_no = m_player_no;
+    short step = s_turn_rate_by_player[player_no];
     if (approach_linear(m_angle_y, angle, step)) {
         m_move_state = MOVE_AT_EXIT;
         m_anim_state = ANIM_NONE;
@@ -434,8 +434,8 @@ int VsEntryPlayer::is_idle()
 
 int VsEntryPlayer::start_idle()
 {
-    unsigned char playerNo = m_player_no;
-    m_model.set_anim(*s_wait_anims_by_player[playerNo]->file, ENT_ANIM_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0);
+    unsigned char player_no = m_player_no;
+    m_model.set_anim(*s_wait_anims_by_player[player_no]->file, ENT_ANIM_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0);
     m_model.speed = FX32_ONE;
     m_move_state = MOVE_IDLE;
     m_anim_state = ANIM_NONE;
@@ -536,17 +536,17 @@ void VsEntryPlayer::behavior()
     );
 }
 
-int VsEntryPlayer::init(unsigned char kind, unsigned char playerNo, int x)
+int VsEntryPlayer::init(unsigned char kind, unsigned char player_no, int x)
 {
     BTPFile* texture_file;
 
     m_model.set_file((BMDFile*)s_ent_obj_yoshi_model.file_ptr, 1, 1);
-    m_material_color = m_model.data.materials->tex_image_param + (playerNo << 1);
+    m_material_color = m_model.data.materials->tex_image_param + (player_no << 1);
     m_animation.set_file((BMDFile*)s_ent_obj_yoshi_head_model.file_ptr, 1, 1);
     m_animation.set_anim((BCAFile*)s_ent_obj_y_head_eat_anim.file_ptr, ANIM_LOOP, FX32_ONE, 0);
 
     if (kind == ENT_OBJ_PLAYER_SELECT || kind == ENT_OBJ_COURSE_SELECT) {
-        m_model.set_anim(*s_wait_anims_by_player[playerNo]->file, 0, ANIM_LOOP, FX32_ONE, 0);
+        m_model.set_anim(*s_wait_anims_by_player[player_no]->file, 0, ANIM_LOOP, FX32_ONE, 0);
         texture_file = (BTPFile*)s_ent_obj_y_tx_wait_tex_seq.file_ptr;
         m_move_state = MOVE_IDLE;
     } else {
@@ -573,9 +573,9 @@ int VsEntryPlayer::init(unsigned char kind, unsigned char playerNo, int x)
     m_target_pos.x = m_position.x;
     m_target_pos.y = m_position.y;
     m_target_pos.z = m_position.z;
-    m_max_speed = s_vs_player_max_speeds[playerNo];
+    m_max_speed = s_vs_player_max_speeds[player_no];
     m_anim_state = ANIM_NONE;
-    m_player_no = playerNo;
+    m_player_no = player_no;
     return 1;
 }
 
@@ -615,7 +615,7 @@ void dEntObj_c::stop_select_anim()
     m_anim_active = 0;
 }
 
-int dEntObj_c::play_select_anim_when_idle(int playerNo)
+int dEntObj_c::play_select_anim_when_idle(int player_no)
 {
     if (m_anim_active != 0)
         return 1;
@@ -627,9 +627,9 @@ int dEntObj_c::play_select_anim_when_idle(int playerNo)
         player++;
     }
     int local_player = get_local_player_id();
-    if (playerNo == local_player) {
-        m_players[playerNo].play_select_anim();
-        set_marker_position(playerNo);
+    if (player_no == local_player) {
+        m_players[player_no].play_select_anim();
+        set_marker_position(player_no);
         m_anim_active = 1;
     }
     return 1;
@@ -653,9 +653,9 @@ void dEntObj_c::walk_players_to_slots()
     m_player_count = player_count;
 }
 
-void dEntObj_c::set_marker_position(int playerNo)
+void dEntObj_c::set_marker_position(int player_no)
 {
-    VsEntryPlayer* player = m_players + playerNo;
+    VsEntryPlayer* player = m_players + player_no;
     FxVec3* position = &player->m_position;
     FxVec3 marker_position, render_position;
 
@@ -668,7 +668,7 @@ void dEntObj_c::set_marker_position(int playerNo)
     m_anm_model.mat4x3 = g_scratch_mtx;
 }
 
-int dEntObj_c::get_exit_x(int playerNo)
+int dEntObj_c::get_exit_x(int player_no)
 {
     unsigned int count = g_session_player_count;
     int row;
@@ -676,15 +676,15 @@ int dEntObj_c::get_exit_x(int playerNo)
         row = 0;
     } else {
         row = count - 1;
-        playerNo = (unsigned char)g_session_slot_rank[playerNo];
-        if (playerNo < 0)
-            playerNo = ENT_UNRANKED_COLUMN;
+        player_no = (unsigned char)g_session_slot_rank[player_no];
+        if (player_no < 0)
+            player_no = ENT_UNRANKED_COLUMN;
     }
     const int* exitRow = s_vs_player_exit_x + row * ENT_NUM_FIGURES;
-    return exitRow[playerNo];
+    return exitRow[player_no];
 }
 
-int dEntObj_c::get_standing_x(int playerNo)
+int dEntObj_c::get_standing_x(int player_no)
 {
     u32 count = g_session_player_count;
     int row;
@@ -692,11 +692,11 @@ int dEntObj_c::get_standing_x(int playerNo)
         row = 0;
     } else {
         row = count - 1;
-        playerNo = g_session_slot_rank[playerNo];
-        if (playerNo < 0)
-            playerNo = ENT_UNRANKED_COLUMN;
+        player_no = g_session_slot_rank[player_no];
+        if (player_no < 0)
+            player_no = ENT_UNRANKED_COLUMN;
     }
-    return s_vs_player_standing_x[row][playerNo];
+    return s_vs_player_standing_x[row][player_no];
 }
 
 void dEntObj_c::set_camera()

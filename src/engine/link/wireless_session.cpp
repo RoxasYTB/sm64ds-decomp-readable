@@ -671,13 +671,13 @@ void wf_si_send_ack(void)
     area->deny_bitmap &= area->all_bitmap;
 
     if (area->is_changing != 0 && area->busy_count == 0) {
-        int newSize = area->new_packet_size;
+        int new_size = area->new_packet_size;
         int child_size = g_wfs_work.child_packet_size;
         int children;
 
         area->is_changing = 0;
-        g_wfs_work.parent_packet_size = newSize;
-        WBT_SetPacketSize(newSize, child_size);
+        g_wfs_work.parent_packet_size = new_size;
+        WBT_SetPacketSize(new_size, child_size);
 
         children = area->deny_bitmap;
         if (children == 0) {
@@ -3089,8 +3089,8 @@ void link_init(void* parentParam, const void* game_registry)
         g_download_play_profiles[0].favoriteColor = buf.favoriteColor;
         g_download_play_profiles[0].nameLength = buf.nick_name_length;
         g_player_profiles[0].favoriteColor = g_download_play_profiles[0].favoriteColor;
-        g_download_play_profiles[0].playerNo = 0;
-        g_player_profiles[0].playerNo = g_download_play_profiles[0].playerNo;
+        g_download_play_profiles[0].player_no = 0;
+        g_player_profiles[0].player_no = g_download_play_profiles[0].player_no;
         g_player_profiles[0].nameLength = g_download_play_profiles[0].nameLength;
         MI_CpuCopy8(buf.nick_name, g_download_play_profiles[0].name, buf.nick_name_length * 2);
         MI_CpuCopy8(buf.nick_name, g_player_profiles[0].name, buf.nick_name_length * 2);

@@ -641,7 +641,7 @@ void daKpaFire_c::init_no_cylinder()
 
 static inline int is_player_actor(dActor_c* actor)
 {
-    return actor->actorID == ACTOR_PLAYER;
+    return actor->actor_id_value == ACTOR_PLAYER;
 }
 
 void daKpaFire_c::burn_player()
@@ -679,14 +679,14 @@ void daKpaFire_c::keep_particle_pair(u32 kind, int resize, int y_offset)
     if (this->m_particle_handle != 0 && resize != 0) {
         sys = ParticleFx::EffectSystem::from_unique_id(this->m_particle_handle);
         if (this->m_fire_scale >= FX32_CONST(8.0)) {
-            sys->callbackScale = KPA_FIRE_CALLBACK_SCALE;
+            sys->callback_scale = KPA_FIRE_CALLBACK_SCALE;
         } else {
-            sys->callbackScale = (short)this->m_fire_scale;
+            sys->callback_scale = (short)this->m_fire_scale;
         }
 
         if (kind == PARTICLE_SCALED_9A) {
-            sys->emitRadius = FX_MUL((this->m_fire_scale), FX32_CONST(2.5));
-            sys->callbackVelocity = (short)FX_MUL((this->m_fire_scale), FX32_CONST(0.65));
+            sys->emit_radius = FX_MUL((this->m_fire_scale), FX32_CONST(2.5));
+            sys->callback_velocity = (short)FX_MUL((this->m_fire_scale), FX32_CONST(0.65));
         }
     }
 
@@ -700,16 +700,16 @@ void daKpaFire_c::keep_particle_pair(u32 kind, int resize, int y_offset)
 
     sys = ParticleFx::EffectSystem::from_unique_id(this->m_particle_handle2);
     if (this->m_fire_scale >= FX32_CONST(8.0)) {
-        sys->callbackScale = KPA_FIRE_CALLBACK_SCALE;
+        sys->callback_scale = KPA_FIRE_CALLBACK_SCALE;
     } else {
-        sys->callbackScale = (short)this->m_fire_scale;
+        sys->callback_scale = (short)this->m_fire_scale;
     }
 
     if (kind != PARTICLE_SCALED_9A)
         return;
 
-    sys->emitRadius = FX_MUL((this->m_fire_scale), FX32_CONST(2.5));
-    sys->callbackVelocity = (short)FX_MUL((this->m_fire_scale), FX32_CONST(0.65));
+    sys->emit_radius = FX_MUL((this->m_fire_scale), FX32_CONST(2.5));
+    sys->callback_velocity = (short)FX_MUL((this->m_fire_scale), FX32_CONST(0.65));
 }
 
 extern PMF s_init_bounce_pmf;

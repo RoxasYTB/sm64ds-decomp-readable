@@ -60,7 +60,7 @@ int is_star_collected_in_cur_level(int star_id);
 
 static inline int is_bk_tower(dActor_c* actor)
 {
-    return actor->actorID == ACTOR_BK_TOWER;
+    return actor->actor_id_value == ACTOR_BK_TOWER;
 }
 
 static inline int is_game_mode(int mode)
@@ -91,7 +91,7 @@ int daObjSimpleBg_c::render()
 int daObjSimpleBg_c::behavior()
 {
     int range = 0;
-    switch (actorID) {
+    switch (actor_id_value) {
         case ACTOR_BK_TOWER:
             range = FX32_CONST(2304);
             break;
@@ -122,7 +122,7 @@ int daObjSimpleBg_c::behavior()
 
 int daObjSimpleBg_c::init_resources()
 {
-    u16 id = actorID;
+    u16 id = actor_id_value;
     u8 idx;
 
     switch (id) {

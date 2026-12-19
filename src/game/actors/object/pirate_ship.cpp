@@ -29,7 +29,7 @@ extern SharedFileRef* const s_ki_fune_collision_files[2];
 
 static inline int is_rocking_hull(daObjKi_Fune_c* ship)
 {
-    return ship->actorID == ACTOR_KI_FUNE_UP;
+    return ship->actor_id_value == ACTOR_KI_FUNE_UP;
 }
 
 daObjKi_Fune_c* da_obj_ki_fune_c_class_init_ki_fune()

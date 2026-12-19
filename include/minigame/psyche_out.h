@@ -44,7 +44,7 @@ struct dScMg3DEsp_c : dScMgSingle3DBase_c {
         u8 m_active;
         u8 m_accel;
         u8 m_gravity;
-        u8 mFrame;
+        u8 m_frame;
         u8 m_visible;
         u8 m_state;
         u8 m_type;

@@ -35,7 +35,7 @@ enum {
 
 int daObjFl_Ukiyuka_c::init_resources()
 {
-    switch (actorID) {
+    switch (actor_id_value) {
         case ACTOR_FL_UKIYUKA:
             m_variant = 0;
             m_mesh_collider.set_clip_radius(FX32_CONST(1616));

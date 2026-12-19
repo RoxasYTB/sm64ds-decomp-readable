@@ -569,7 +569,7 @@ void daSpd_c::check_interactions()
     if (hitPlayer == 0)
         return;
 
-    b = (hitPlayer->actorID == ACTOR_PLAYER);
+    b = (hitPlayer->actor_id_value == ACTOR_PLAYER);
     if (b == 0)
         return;
 

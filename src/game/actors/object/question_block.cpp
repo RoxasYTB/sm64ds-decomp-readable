@@ -143,7 +143,7 @@ static inline int is_off_screen(dActor_c* actor)
 
 static inline int is_actor_id(dActor_c* actor, int id)
 {
-    return actor->actorID == id;
+    return actor->actor_id_value == id;
 }
 
 ModelFileRef g_obj_hatena_y_box_model_file(ASSET_OBJ_HATENA_Y_BOX_BMD);
@@ -234,7 +234,7 @@ daObjHatenaBlock_c* da_obj_hatena_block_c_class_init_cap_block_w()
 int daObjHatenaBlock_c::init_resources()
 {
     void* model_file = 0;
-    switch (actorID - ACTOR_HATENA_BLOCK) {
+    switch (actor_id_value - ACTOR_HATENA_BLOCK) {
         case BLOCK_KIND_HATENA:
             model_file = dExtSimpleModel_c::load_file(g_hatena_box_model_file);
             m_anm_model.set_file(
@@ -418,7 +418,7 @@ int daObjHatenaBlock_c::cleanup_resources()
         }
     }
 
-    switch (actorID - ACTOR_HATENA_BLOCK) {
+    switch (actor_id_value - ACTOR_HATENA_BLOCK) {
         case BLOCK_KIND_HATENA:
             g_hatena_box_model_file.release();
             g_hatena_karabox_model_file.release();
@@ -569,14 +569,14 @@ void daObjHatenaBlock_c::update_bouncing()
     }
     held = m_held_actor;
     if (held != 0) {
-        if (held->actorID == ACTOR_SECRET_COIN)
+        if (held->actor_id_value == ACTOR_SECRET_COIN)
             ((daSCoin_c*)held)->collect();
         m_held_actor = 0;
     }
     Audio::play_bank3(NCS_SE_SCT_BIGSWITCH, m_cam_space_pos);
     ParticleFx::EffectSystem::new_simple(PTCL_BLOCK_BREAK_A, pos.x, pos.y, pos.z);
     ParticleFx::EffectSystem::new_simple(PTCL_BLOCK_BREAK_B, pos.x, pos.y, pos.z);
-    typ = actorID;
+    typ = actor_id_value;
     switch (typ - ACTOR_HATENA_BLOCK) {
         case BLOCK_KIND_ITEM:
         case BLOCK_KIND_VS_ITEM:
@@ -596,7 +596,7 @@ void daObjHatenaBlock_c::update_bouncing()
         ch = 0;
     else if (ch > OBJ_HATENA_BLOCK_NUM_PRIZE_KINDS - 1)
         ch = OBJ_HATENA_BLOCK_NUM_PRIZE_KINDS - 1;
-    typ = actorID;
+    typ = actor_id_value;
     switch (typ - ACTOR_HATENA_BLOCK) {
         case BLOCK_KIND_ITEM: {
             PMF(*tbl)[OBJ_HATENA_BLOCK_NUM_PRIZE_KINDS] = s_hatena_block_prize_spawners;

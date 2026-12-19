@@ -89,7 +89,7 @@ void spl_behavior_apply_collision_plane(const void* obj, ParticleFx::ElementData
         case SPL_COLLISION_BEHAVIOR_TYPE_KILL: {
             int ey, y;
             y = plane->y;
-            ey = ptcl->basePosition.y;
+            ey = ptcl->base_position.y;
             if (ey < y) {
                 if (ey + ptcl->offset.y > y) {
                     ptcl->age = ptcl->lifetime;
@@ -104,7 +104,7 @@ void spl_behavior_apply_collision_plane(const void* obj, ParticleFx::ElementData
         case SPL_COLLISION_BEHAVIOR_TYPE_BOUNCE: {
             int ey, y;
             y = plane->y;
-            ey = ptcl->basePosition.y;
+            ey = ptcl->base_position.y;
             if (ey < y) {
                 if (ey + ptcl->offset.y > y) {
                     ptcl->offset.y = y - ey;

@@ -85,7 +85,7 @@ daObjSeesaw_c::~daObjSeesaw_c()
 int daObjSeesaw_c::get_actor_weight(dActor_c* other)
 {
     int scale = s_seesaw_weight_scales[other->param1 & SEESAW_WEIGHT_PARAM_MASK];
-    unsigned isPlayer = (other->actorID == ACTOR_PLAYER);
+    unsigned isPlayer = (other->actor_id_value == ACTOR_PLAYER);
     if (isPlayer == 0)
         return scale;
     if (((daPly_c*)other)->m_is_mega != 0)
@@ -197,7 +197,7 @@ int daObjSeesaw_c::behavior()
 int daObjSeesaw_c::init_resources()
 {
     void* f;
-    switch (actorID) {
+    switch (actor_id_value) {
         case ACTOR_SEESAW:
             m_variant = 0;
             break;

@@ -311,8 +311,8 @@ void dScMgCup_c::draw_oam_list(OamEntry* list, int x, int y, int scale, int cup_
         GXOamAttr* oam = (GXOamAttr*)mg_render_sub_sprite_scaled(entry, screen_x, screen_y, -1, -1, scale, 0);
         if (oam != 0) {
             if (content == CUP_CONTENT_SECOND) {
-                if (entry->cParam == CUP_OAM_COLOR_FIRST) {
-                    oam->cParam = CUP_OAM_COLOR_SECOND;
+                if (entry->c_param == CUP_OAM_COLOR_FIRST) {
+                    oam->c_param = CUP_OAM_COLOR_SECOND;
                 }
             }
         }
@@ -336,7 +336,7 @@ void dScMgCup_c::update_anim(int cup_index)
     } else {
         m_anim[cup_index] = CUP_ANIM_REVEAL_EMPTY;
     }
-    mFrame[cup_index] = 0;
+    m_frame[cup_index] = 0;
     m_tick[cup_index] = 0;
 }
 
@@ -776,7 +776,7 @@ void dScMgCup_c::start_round(int msg)
         } else {
             m_anim[i] = 0;
         }
-        mFrame[i] = 0;
+        m_frame[i] = 0;
         m_tick[i] = 0;
     }
 
@@ -822,7 +822,7 @@ s32 dScMgCup_c::render()
         cup = order[draw_index];
         cup_fx_draw_for_cup(m_fx, (char)cup);
         draw_oam_list(
-                s_cup_anim_table[m_anim[cup]][mFrame[draw_index]].list,
+                s_cup_anim_table[m_anim[cup]][m_frame[draw_index]].list,
                 m_cup[cup].x,
                 m_cup[cup].y,
                 m_cup_scale[cup],
@@ -851,14 +851,14 @@ s32 dScMgCup_c::behavior()
     int cup_index;
     (this->*s_cup_state_table[m_state])();
     for (cup_index = 0; cup_index < CUP_NUM_CUPS; cup_index++) {
-        AnimStep* frame = &s_cup_anim_table[m_anim[cup_index]][mFrame[cup_index]];
+        AnimStep* frame = &s_cup_anim_table[m_anim[cup_index]][m_frame[cup_index]];
         int frame_duration = frame->ticks;
         if (frame_duration != 0) {
             m_tick[cup_index] += 1;
             if (m_tick[cup_index] >= frame_duration) {
                 m_tick[cup_index] = 0;
-                mFrame[cup_index] += 1;
-                play_anim_sound(m_anim[cup_index], mFrame[cup_index], cup_index);
+                m_frame[cup_index] += 1;
+                play_anim_sound(m_anim[cup_index], m_frame[cup_index], cup_index);
             }
         }
     }

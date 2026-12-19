@@ -20,8 +20,8 @@ void mesh_draw(MenuMesh* mesh, MenuMeshMaterial* mat, VecFx32* pos, int scale_z,
     REG_DIF_AMB = (u32)mat->diffuse | ((u32)mat->ambient << 16) | 0x8000;
     REG_SPE_EMI = 0;
     if (tex != 0) {
-        tw = 8 << tex->sizeS;
-        th = 8 << tex->sizeT;
+        tw = 8 << tex->tex_size_s;
+        th = 8 << tex->tex_size_t;
     }
     tex->bind_tex_image_param(1, mat->tex_repeat, 0, mat->tex_color0);
     tex->bind_palette();

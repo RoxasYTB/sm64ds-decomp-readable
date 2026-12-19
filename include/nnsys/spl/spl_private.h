@@ -32,13 +32,13 @@ typedef struct SplList {
 typedef struct SplSystemListView {
     u8 pad_00[0x10];
     SplList children;
-    SplParticleDef* mDefinition;
+    SplParticleDef* m_definition;
 } SplSystemListView;
 
 struct SplTextureParam {
     u32 fmt : 4;
-    u32 sizeS : 4;
-    u32 sizeT : 4;
+    u32 tex_size_s : 4;
+    u32 tex_size_t : 4;
     u32 repeat : 2;
     u32 flip : 2;
     u32 color0 : 1;
@@ -56,7 +56,7 @@ struct SplTexture {
 extern u32 gSPLRandomState;
 
 struct SplColorAnim {
-    u16 startColor;
+    u16 start_color;
     u16 endColor;
     u8 stop1;
     u8 stop2;
@@ -98,12 +98,12 @@ extern void spl_random_vec_fx32_xy(VecFx32* out);
 extern void G3_LoadMtx43(void* m);
 extern void G3_MultMtx43(void* m);
 
-void spl_anim_scale(SplElement* ptcl, SplParticleDef* def, int lifeRate);
+void spl_anim_scale(SplElement* ptcl, SplParticleDef* def, int life_rate);
 void spl_anim_color(SplElement* ptcl, SplParticleDef* data, int age);
-void spl_anim_alpha(struct SplAlphaView* ptcl, SplParticleDef* def, int lifeRate);
-void spl_anim_texture(SplElement* ptcl, SplParticleDef* def, int lifeRate);
-void spl_anim_child_scale(SplElement* ptcl, SplParticleDef* def, int lifeRate);
-void spl_anim_child_alpha(struct SplAlphaView* ptcl, void* def, int lifeRate);
+void spl_anim_alpha(struct SplAlphaView* ptcl, SplParticleDef* def, int life_rate);
+void spl_anim_texture(SplElement* ptcl, SplParticleDef* def, int life_rate);
+void spl_anim_child_scale(SplElement* ptcl, SplParticleDef* def, int life_rate);
+void spl_anim_child_alpha(struct SplAlphaView* ptcl, void* def, int life_rate);
 void spl_emitter_emit_particles(SplSystem* sys, SplList* list);
 void spl_emitter_emit_children(SplElement* self, SplSystemListView* sys, SplList* freelist);
 void spl_util_draw_xy_plane(int tileS, int tileT);

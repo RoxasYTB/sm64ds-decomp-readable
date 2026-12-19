@@ -63,7 +63,7 @@ void daWater_Ring_c::check_player_pass()
     other = dActor_c::find_with_id(id);
     if (other == 0)
         return;
-    isPlayer = (other->actorID == ACTOR_PLAYER);
+    isPlayer = (other->actor_id_value == ACTOR_PLAYER);
     if (isPlayer == 0)
         return;
 

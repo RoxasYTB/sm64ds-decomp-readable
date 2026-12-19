@@ -201,7 +201,7 @@ void daTgz_c::handle_player_collision()
     if (player == 0)
         return;
 
-    b = (player->actorID == ACTOR_PLAYER);
+    b = (player->actor_id_value == ACTOR_PLAYER);
     if (b == 0)
         return;
 
@@ -242,7 +242,7 @@ void daTgz_c::handle_player_collision()
 
 static inline int is_player_actor(dActor_c* actor)
 {
-    return actor->actorID == ACTOR_PLAYER;
+    return actor->actor_id_value == ACTOR_PLAYER;
 }
 
 static inline int is_being_eaten(dActor_c* actor)

@@ -631,31 +631,31 @@ void dBgCh_Actr::update_extra_continous()
             m_raycast_line.set_obj_and_line(backed_off, down_end, m_actor);
 
             if (m_raycast_line.detect_clsn()) {
-                FxVec3 floorPos = m_raycast_line.get_clsn_pos();
-                FxVec3 floorNormal;
-                m_raycast_line.surface.copy_normal_to(floorNormal);
-                if (dBgW_Kc::classify_normal_y(floorNormal.y) == 0) {
+                FxVec3 floor_pos = m_raycast_line.get_clsn_pos();
+                FxVec3 floor_normal;
+                m_raycast_line.surface.copy_normal_to(floor_normal);
+                if (dBgW_Kc::classify_normal_y(floor_normal.y) == 0) {
                     hit_floor = true;
                     m_raycast_line.copy_to(floorHit);
                 }
-                floorPos.x = floorPos.x + (floorNormal.x << 2);
-                floorPos.y = floorPos.y + (floorNormal.y << 2);
-                floorPos.z = floorPos.z + (floorNormal.z << 2);
+                floor_pos.x = floor_pos.x + (floor_normal.x << 2);
+                floor_pos.y = floor_pos.y + (floor_normal.y << 2);
+                floor_pos.z = floor_pos.z + (floor_normal.z << 2);
                 FxVec3 up_end;
-                up_end.x = floorPos.x;
-                up_end.y = floorPos.y + (height << 1);
-                up_end.z = floorPos.z;
-                m_raycast_line.set_obj_and_line(floorPos, up_end, m_actor);
+                up_end.x = floor_pos.x;
+                up_end.y = floor_pos.y + (height << 1);
+                up_end.z = floor_pos.z;
+                m_raycast_line.set_obj_and_line(floor_pos, up_end, m_actor);
 
                 if (m_raycast_line.detect_clsn()) {
-                    FxVec3 ceilingPos = m_raycast_line.get_clsn_pos();
-                    pos->x = ceilingPos.x;
-                    pos->y = ((ceilingPos.y + floorPos.y) >> 1) - height;
-                    pos->z = ceilingPos.z;
+                    FxVec3 ceiling_pos = m_raycast_line.get_clsn_pos();
+                    pos->x = ceiling_pos.x;
+                    pos->y = ((ceiling_pos.y + floor_pos.y) >> 1) - height;
+                    pos->z = ceiling_pos.z;
                 } else {
-                    pos->x = floorPos.x - (floorNormal.x >> 2);
-                    pos->y = floorPos.y - (floorNormal.y >> 2) - (height >> 1);
-                    pos->z = floorPos.z - (floorNormal.z >> 2);
+                    pos->x = floor_pos.x - (floor_normal.x >> 2);
+                    pos->y = floor_pos.y - (floor_normal.y >> 2) - (height >> 1);
+                    pos->z = floor_pos.z - (floor_normal.z >> 2);
                 }
             } else {
                 pos->x = hit_pos.x + (hit_normal.x >> 2);

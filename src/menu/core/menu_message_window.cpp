@@ -141,10 +141,10 @@ int menu_text_message_id_to_index(int id)
         int first = s_object_message_ranges[i].first_id;
         int next = s_object_message_ranges[i + 1].first_id;
         if (first <= id && id < next) {
-            return s_object_message_ranges[i].firstIndex + (id - first);
+            return s_object_message_ranges[i].first_index + (id - first);
         }
         if (next >= MENU_MSG_RANGE_LAST) {
-            return s_object_message_ranges[i + 1].firstIndex + (id - next);
+            return s_object_message_ranges[i + 1].first_index + (id - next);
         }
         i++;
     }

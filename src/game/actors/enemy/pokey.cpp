@@ -83,7 +83,7 @@ daSanbo_c* da_sanbo_c_class_init_sanbo_body(void)
 
 static inline int is_actor_id(dActor_c* actor, int id)
 {
-    return actor->actorID == id;
+    return actor->actor_id_value == id;
 }
 
 void daSanbo_c::on_turn_into_egg(daPly_c& player)
@@ -97,7 +97,7 @@ int daSanbo_c::init_resources()
 {
     int t;
 
-    t = (actorID == SANBO_HEAD);
+    t = (actor_id_value == SANBO_HEAD);
     if (t != false) {
         BMDFile* m = dExtSimpleModel_c::load_file(g_sanbo_head_model_file);
         m_model.set_file(m, 1, 1);
@@ -105,7 +105,7 @@ int daSanbo_c::init_resources()
         load_blue_coin_model();
         m_instant_sprout = 1;
     } else {
-        t = (actorID == SANBO_BODY);
+        t = (actor_id_value == SANBO_BODY);
         if (t != false) {
             BMDFile* m = dExtSimpleModel_c::load_file(g_sanbo_body_model_file);
             if (m_model.set_file(m, 1, 1) == 0)
@@ -123,7 +123,7 @@ int daSanbo_c::init_resources()
     m_terminal_velocity = -FX32_CONST(60);
     m_horz_speed = FX32_CONST(3);
 
-    t = (actorID == SANBO_HEAD);
+    t = (actor_id_value == SANBO_HEAD);
     if (t != false) {
         m_root_pos = m_pos;
         m_scale.x = FX32_ONE;
@@ -132,7 +132,7 @@ int daSanbo_c::init_resources()
         m_prev_segment = 0;
         m_next_segment = 0;
     } else {
-        t = (actorID == SANBO_BODY);
+        t = (actor_id_value == SANBO_BODY);
         if (t != false) {
             m_scale.x = 0;
             m_scale.y = 0;
@@ -177,7 +177,7 @@ int daSanbo_c::render()
 
 void daSanbo_c::on_pending_destroy()
 {
-    int is_body = actorID;
+    int is_body = actor_id_value;
     is_body = (is_body == SANBO_BODY);
     if (is_body)
         return;
@@ -366,9 +366,9 @@ int daSanbo_c::update_knockback()
         p0 = ParticleFx::EffectSystem::from_unique_id(m_particle0);
         p1 = ParticleFx::EffectSystem::from_unique_id(m_particle1);
         if (p0)
-            p0->callbackScale = SANBO_PARTICLE_SCALE_FULL;
+            p0->callback_scale = SANBO_PARTICLE_SCALE_FULL;
         if (p1)
-            p1->callbackScale = SANBO_PARTICLE_SCALE_FULL;
+            p1->callback_scale = SANBO_PARTICLE_SCALE_FULL;
     }
     m_with_mesh_clsn.update_discrete_no_lava2_veneer();
     if (m_with_mesh_clsn.just_hit_ground() != 0)
@@ -469,7 +469,7 @@ void daSanbo_c::update_model_and_shadow()
     int head;
 
     if (m_state == STATE_MEGA_KILL) {
-        head = (actorID == SANBO_HEAD);
+        head = (actor_id_value == SANBO_HEAD);
         if (head) {
             int y;
 
@@ -532,7 +532,7 @@ void daSanbo_c::update_floor_and_walls(dBgCh_Actr* clsn)
 #include "game/player/player_decls.h"
 static inline int is_player_actor(dActor_c* actor)
 {
-    return actor->actorID == ACTOR_PLAYER;
+    return actor->actor_id_value == ACTOR_PLAYER;
 }
 
 void daSanbo_c::handle_attacks()
@@ -747,7 +747,7 @@ daSanbo_c* daSanbo_c::get_head()
     if (prev == 0)
         return this;
     while (prev) {
-        unsigned int not_head = (prev->actorID != SANBO_HEAD) ? 1u : 0u;
+        unsigned int not_head = (prev->actor_id_value != SANBO_HEAD) ? 1u : 0u;
         if (!not_head)
             return prev;
         prev = prev->m_prev_segment;

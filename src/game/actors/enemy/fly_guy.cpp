@@ -86,7 +86,7 @@ static inline int is_in_yoshi_mouth(dActor_c* actor)
 
 static inline int is_player_actor(dActor_c* actor)
 {
-    return actor->actorID == kPlayerActorId;
+    return actor->actor_id_value == kPlayerActorId;
 }
 
 daPropeller_Heyho_c* da_propeller_heyho_c_class_init(void)

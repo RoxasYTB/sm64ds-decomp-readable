@@ -161,7 +161,7 @@ void MBi_ParentCallback(void* arg)
                                         WM_APIID_START_MP,
                                         WM_StartMPEx(
                                                 MBi_ParentCallback,
-                                                (u16*)s_wm_work->recvBuf,
+                                                (u16*)s_wm_work->recv_buf,
                                                 s_wm_work->recvBufSize,
                                                 (u16*)s_wm_work->sendBuf,
                                                 s_wm_work->sendBufSize,
@@ -206,7 +206,7 @@ void MBi_ParentCallback(void* arg)
                     s_wm_work->userCallback(MB_CALLBACK_MP_SEND_ENABLE, 0);
                     return;
                 case WM_STATECODE_MPEND_IND:
-                    s_wm_work->userCallback(MB_CALLBACK_MP_PARENT_RECV, ((WMStartMPCallback*)arg)->recvBuf);
+                    s_wm_work->userCallback(MB_CALLBACK_MP_PARENT_RECV, ((WMStartMPCallback*)arg)->recv_buf);
                     return;
                 default:
                     s_wm_work->userCallback(MB_CALLBACK_ERROR, arg);
@@ -316,7 +316,7 @@ static inline void record_scanned_parent(WmContext* const w, WmScanStartedArg* c
             tbl[index].scan.gameInfoLength = cb->gameInfoLength;
             *(GameInfo*)tbl[index].scan.gameInfo = *(GameInfo*)cb->gameInfo;
             DC_InvalidateRange(&w->parents[index], MB_PARENT_RECORD_SIZE);
-            MI_DmaCopy16(s_dma_no, &w->scanBuf, &w->parents[index], MB_PARENT_RECORD_SIZE);
+            MI_DmaCopy16(s_dma_no, &w->scan_buf, &w->parents[index], MB_PARENT_RECORD_SIZE);
             w->lastParentIndex = index;
             return;
         }
@@ -325,7 +325,7 @@ static inline void record_scanned_parent(WmContext* const w, WmScanStartedArg* c
         w->parentCount = index + 1;
         MI_CpuCopy16(cb, &tbl[index].scan, MB_SCAN_RECORD_SIZE);
         DC_InvalidateRange(&w->parents[index], MB_PARENT_RECORD_SIZE);
-        MI_DmaCopy16(s_dma_no, &w->scanBuf, &w->parents[index], MB_PARENT_RECORD_SIZE);
+        MI_DmaCopy16(s_dma_no, &w->scan_buf, &w->parents[index], MB_PARENT_RECORD_SIZE);
         w->lastParentIndex = index;
     }
 }
@@ -374,11 +374,11 @@ void MBi_ChildCallback(void* arg)
 
         case WM_APIID_SET_LIFETIME:
             if (cb->errcode == WM_ERRCODE_SUCCESS) {
-                SCAN_PARAM->scanBuf = &w->scanBuf;
+                SCAN_PARAM->scan_buf = &w->scan_buf;
                 if (SCAN_PARAM->channel == 0)
                     SCAN_PARAM->channel = 1;
-                if (SCAN_PARAM->maxChannelTime == 0)
-                    SCAN_PARAM->maxChannelTime = MB_SCAN_CHANNEL_TIME;
+                if (SCAN_PARAM->max_channel_time == 0)
+                    SCAN_PARAM->max_channel_time = MB_SCAN_CHANNEL_TIME;
                 SCAN_PARAM->bssid[0] = MB_BSSID_BROADCAST;
                 SCAN_PARAM->bssid[1] = MB_BSSID_BROADCAST;
                 SCAN_PARAM->bssid[2] = MB_BSSID_BROADCAST;
@@ -446,7 +446,7 @@ void MBi_ChildCallback(void* arg)
                                 WM_APIID_START_MP,
                                 WM_StartMPEx(
                                         MBi_ChildCallback,
-                                        (u16*)w->recvBuf,
+                                        (u16*)w->recv_buf,
                                         w->recvBufSize,
                                         (u16*)w->sendBuf,
                                         w->sendBufSize,
@@ -584,7 +584,7 @@ int MB_Init(void* work, const MBUserInfo* user, int ggid0, int ggid1, u16 tgid, 
     wm->recvBufSize = 0;
     wm->mpContinuous = 1;
     wm->sendBuf = (char*)mb->common.sendbuf;
-    wm->recvBuf = (char*)mb->common.recvbuf;
+    wm->recv_buf = (char*)mb->common.recvbuf;
     {
         WMParentParam* hdr = &wm->parentParam;
         hdr->CS_Flag = 1;
@@ -592,9 +592,9 @@ int MB_Init(void* work, const MBUserInfo* user, int ggid0, int ggid1, u16 tgid, 
         hdr->ggid[0] = ggid0;
         hdr->ggid[1] = ggid1;
         hdr->tgid = tgid;
-        hdr->entryFlag = 1;
-        hdr->multiBootFlag = 0;
-        hdr->beaconPeriod = (MBi_GetBeaconPeriodDispersion() + 200);
+        hdr->entry_flag = 1;
+        hdr->multi_boot_flag = 0;
+        hdr->beacon_period = (MBi_GetBeaconPeriodDispersion() + 200);
         hdr->maxEntry = MB_MAX_CHILDREN;
     }
     wm->mpSending = 0;
@@ -784,8 +784,8 @@ u16 MBi_GetTgid(void)
 u8 MBi_GetAttribute(void)
 {
     return (
-            (((s_wm_work->parentParam.entryFlag) ? WM_ATTR_FLAG_ENTRY : 0)
-             | ((s_wm_work->parentParam.multiBootFlag) ? WM_ATTR_FLAG_MB : 0)
+            (((s_wm_work->parentParam.entry_flag) ? WM_ATTR_FLAG_ENTRY : 0)
+             | ((s_wm_work->parentParam.multi_boot_flag) ? WM_ATTR_FLAG_MB : 0)
              | ((s_wm_work->parentParam.KS_Flag) ? WM_ATTR_FLAG_KS : 0)
              | ((s_wm_work->parentParam.CS_Flag) ? WM_ATTR_FLAG_CS : 0))
     );
@@ -793,7 +793,7 @@ u8 MBi_GetAttribute(void)
 
 void MBi_SetMaxScanTime(u16 time)
 {
-    SCAN_PARAM->maxChannelTime = time;
+    SCAN_PARAM->max_channel_time = time;
 }
 
 int MBi_GetParentMaxSize(void)

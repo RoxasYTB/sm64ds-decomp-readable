@@ -2148,7 +2148,7 @@ int daKpa_c::check_fallen_off_stage()
 
 static inline int is_player_actor(dActor_c* actor)
 {
-    return actor->actorID == BOWSER_ACTOR_PLAYER;
+    return actor->actor_id_value == BOWSER_ACTOR_PLAYER;
 }
 
 void daKpa_c::free_update()

@@ -62,8 +62,8 @@ int daObjCtKaitendai_c::init_resources()
 {
     FxVec3 pos;
 
-    if (actorID != ACTOR_CT_MECHA06) {
-        if (actorID == ACTOR_CT_MECHA07)
+    if (actor_id_value != ACTOR_CT_MECHA06) {
+        if (actor_id_value == ACTOR_CT_MECHA07)
             m_variant = 1;
     } else {
         m_variant = 0;

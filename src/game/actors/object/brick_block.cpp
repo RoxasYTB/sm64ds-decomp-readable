@@ -62,7 +62,7 @@ int is_star_collected_in_cur_level(int star);
 
 static inline int is_actor_id(dActor_c* actor, int id)
 {
-    return actor->actorID == id;
+    return actor->actor_id_value == id;
 }
 
 #pragma defer_codegen off
@@ -73,18 +73,18 @@ daObjBlockL_c::~daObjBlockL_c()
 void daObjBlockL_c::notify_linked_actor()
 {
     dActor_c* linked_actor = m_linked_actor;
-    int actorID;
+    int actor_id_value;
     if (linked_actor == 0)
         return;
 
-    actorID = linked_actor->actorID;
-    if (actorID <= ACTOR_RED_COIN) {
-        if (actorID == ACTOR_RED_COIN)
+    actor_id_value = linked_actor->actor_id_value;
+    if (actor_id_value <= ACTOR_RED_COIN) {
+        if (actor_id_value == ACTOR_RED_COIN)
             ((daCoin_c*)linked_actor)->m_in_brick_block = 0;
         return;
     }
 
-    switch (actorID) {
+    switch (actor_id_value) {
         case ACTOR_BLK_OKINOKO_TAG:
         case ACTOR_BLK_SKINOKO_TAG:
         case ACTOR_BLK_GNSHELL_TAG:
@@ -159,7 +159,7 @@ void daObjBlockL_c::kill()
     FxVec3 coin_pos;
     FxVec3 dust_pos;
 
-    int is11 = (actorID == ACTOR_BLOCK_LL);
+    int is11 = (actor_id_value == ACTOR_BLOCK_LL);
     if (is11 && mStarID != 0) {
         star_pos.x = m_pos.x;
         star_pos.y = m_pos.y;
@@ -172,7 +172,7 @@ void daObjBlockL_c::kill()
             spawn(ACTOR_STAR, mStarID | OBJ_BLOCK_L_STAR_PARAM_FLAG, star_pos, 0, m_area_id, -1);
         }
     } else {
-        int is_f = (actorID == ACTOR_BLOCK_L);
+        int is_f = (actor_id_value == ACTOR_BLOCK_L);
         if (is_f || is11) {
             if (m_linked_actor == 0) {
                 coin_pos.x = m_pos.x;
@@ -294,7 +294,7 @@ int daObjBlockL_c::behavior()
 
 int daObjBlockL_c::init_resources()
 {
-    u16 id = actorID;
+    u16 id = actor_id_value;
     u8 idx;
 
     switch (id) {

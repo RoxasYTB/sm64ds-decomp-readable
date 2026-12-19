@@ -8,7 +8,7 @@
 void spl_util_set_texture(struct SplTexture* self)
 {
     struct SplTextureParam p = self->param;
-    G3_TexImageParam(p.fmt, GX_TEXGEN_TEXCOORD, p.sizeS, p.sizeT, p.repeat, p.flip, p.color0, self->texAddr);
+    G3_TexImageParam(p.fmt, GX_TEXGEN_TEXCOORD, p.tex_size_s, p.tex_size_t, p.repeat, p.flip, p.color0, self->texAddr);
     G3_TexPlttBase(self->pltAddr, p.fmt);
     G3_MtxMode(GX_MTXMODE_TEXTURE);
     G3_Identity();
@@ -25,25 +25,25 @@ struct H2 {
 
 void spl_emitter_init(SplSystem* o, void* p18, struct FxVec3* src3)
 {
-    o->mDefinition = p18;
-    o->callbackFlags = 0;
+    o->m_definition = p18;
+    o->callback_flags = 0;
     o->position = *src3;
     o->velocity.z = 0;
     o->velocity.y = o->velocity.z;
     o->velocity.x = o->velocity.y;
     o->age = 0;
-    o->callbackValue = 0;
+    o->callback_value = 0;
     {
-        SplParticleData* s = o->mDefinition->data;
+        SplParticleData* s = o->m_definition->data;
         *(struct H2*)&o->direction = *(struct H2*)s->axis;
         o->direction.z = s->axis[2];
-        o->emitRadius = o->mDefinition->data->emitRadius;
-        o->callbackParam = o->mDefinition->data->callbackParam;
-        o->callbackVelocity = o->mDefinition->data->callbackVelocity;
-        o->callbackScale = o->mDefinition->data->callbackScale;
-        o->particleLifetime = o->mDefinition->data->particleLifetime;
-        o->emitInterval = o->mDefinition->data->emitInterval;
-        o->baseAlpha = o->mDefinition->data->baseAlpha;
+        o->emit_radius = o->m_definition->data->emit_radius;
+        o->callback_param = o->m_definition->data->callback_param;
+        o->callback_velocity = o->m_definition->data->callback_velocity;
+        o->callback_scale = o->m_definition->data->callback_scale;
+        o->particle_lifetime = o->m_definition->data->particle_lifetime;
+        o->emit_interval = o->m_definition->data->emit_interval;
+        o->base_alpha = o->m_definition->data->base_alpha;
     }
     o->previous = 0;
     o->next = o->previous;
@@ -72,14 +72,14 @@ typedef struct {
 typedef struct PtclNode {
     struct PtclNode* next;
     void* prev;
-    FxVec3 basePosition;
+    FxVec3 base_position;
     FxVec3 offset;
     FxVec3 velocity;
     u16 lifetime;
     u16 age;
     u8 pad_30[0x6];
     u16 angle;
-    s16 angularSpeed;
+    s16 angular_speed;
     u8 pad_3a[0x2];
     u16 loopTimeFactor;
     u16 lifeRateFactor;
@@ -183,7 +183,7 @@ typedef struct {
     FxVec3 velocity;
     u16 age;
     u8 pad_3a[0x1e];
-    u8 emitInterval;
+    u8 emit_interval;
     u8 pad_59[0xf];
     void (*callback)(void*);
 } ptcl_system;
@@ -228,7 +228,7 @@ void spl_emitter_update(void* manager, void* self)
     behavior_count = sb->behavior_count;
 
     if (emitter_life_time == 0 || sys->age < emitter_life_time) {
-        if (sys->age % sys->emitInterval == 0) {
+        if (sys->age % sys->emit_interval == 0) {
             if (!sys->terminate && !sys->stop_generate) {
                 spl_emitter_emit_particles(self, (SplList*)&mgr->freeParticles);
             }
@@ -287,7 +287,7 @@ void spl_emitter_update(void* manager, void* self)
             acc[0] = 0;
 
             if (follow_emitter != 0) {
-                node->basePosition = sys->position;
+                node->base_position = sys->position;
             }
 
             if ((s32)behavior_count > 0) {
@@ -298,7 +298,7 @@ void spl_emitter_update(void* manager, void* self)
                 } while (inner < behavior_count);
             }
 
-            node->angle += node->angularSpeed;
+            node->angle += node->angular_speed;
             node->velocity.x = (node->velocity.x * drag) >> 9;
             node->velocity.y = (node->velocity.y * drag) >> 9;
             node->velocity.z = (node->velocity.z * drag) >> 9;
@@ -377,7 +377,7 @@ void spl_emitter_update(void* manager, void* self)
                 acc[0] = 0;
 
                 if (cfg->flags.follow_emitter) {
-                    child->basePosition = sys->position;
+                    child->base_position = sys->position;
                 }
 
                 if ((s32)behavior_count > 0) {
@@ -388,7 +388,7 @@ void spl_emitter_update(void* manager, void* self)
                     } while (k < behavior_count);
                 }
 
-                child->angle += child->angularSpeed;
+                child->angle += child->angular_speed;
                 child->velocity.x = (child->velocity.x * drag) >> 9;
                 child->velocity.y = (child->velocity.y * drag) >> 9;
                 child->velocity.z = (child->velocity.z * drag) >> 9;
@@ -427,7 +427,7 @@ void spl_manager_do_draw(void* self)
 {
     SplManagerView* mgr = self;
     SplSystem* system = mgr->mCurrentSystem;
-    SplParticleDef* def = system->mDefinition;
+    SplParticleDef* def = system->m_definition;
     SplElement* num_items;
     SplParticleData* data = def->data;
     void (*draw)(SplManagerView*, SplElement*) = 0;

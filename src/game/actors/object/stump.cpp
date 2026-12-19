@@ -40,7 +40,7 @@ void daObjPile_c::notify_tag_pile_gone()
     dActor_c* tag = m_linked_tag;
     if (!tag)
         return;
-    if (tag->actorID == ACTOR_KINOKO_TAG)
+    if (tag->actor_id_value == ACTOR_KINOKO_TAG)
         ((daObjKinokoTag_c*)tag)->m_linked_pile_gone = 1;
 }
 

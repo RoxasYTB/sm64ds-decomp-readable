@@ -68,7 +68,7 @@ extern "C" SpawnInfo<daObjClock_c> g_profile_clock_short = {
 
 int daObjClock_c::init_resources()
 {
-    int is_long_hand = actorID == ACTOR_CLOCK_LONG;
+    int is_long_hand = actor_id_value == ACTOR_CLOCK_LONG;
     if (is_long_hand)
         m_hand_index = 0;
     else

@@ -11,7 +11,7 @@ typedef struct GXVRamCnt {
     u16 tex;
     u16 texPltt;
     u16 clrImg;
-    u16 bgExtPltt;
+    u16 bg_ext_pltt;
     u16 objExtPltt;
     u16 sub_bg;
     u16 sub_obj;

@@ -77,8 +77,8 @@ void spl_util_rotate_y(int sin, int cos, MtxFx43* matrix)
 void spl_draw_billboard(SplManagerView* mgr, SplElement* ptcl)
 {
     SplSystem* sys = mgr->mCurrentSystem;
-    s16 aspectRatio = sys->mDefinition->data->aspectRatio;
-    int alpha = (ptcl->visibility.baseAlpha * (ptcl->visibility.animAlpha + 1)) >> 5;
+    s16 aspect_ratio = sys->m_definition->data->aspect_ratio;
+    int alpha = (ptcl->visibility.base_alpha * (ptcl->visibility.animAlpha + 1)) >> 5;
     const MtxFx43* view = mgr->mDrawMatrix;
     VecFx32 trans;
     MtxFx43 matrix;
@@ -86,25 +86,25 @@ void spl_draw_billboard(SplManagerView* mgr, SplElement* ptcl)
     int sx;
     int sy;
 
-    v = sys->polygonIDs.current << 24;
+    v = sys->polygon_ids.current << 24;
     v |= mgr->mPolygonAttr | SPL_POLY_CULL_NONE;
     v |= alpha << 16;
     REG_POLYGON_ATTR = v;
     REG_POLYGON_ATTR;
     {
-        SplPolygonIds* ids = &sys->polygonIDs;
+        SplPolygonIds* ids = &sys->polygon_ids;
         ids->current++;
-        if (sys->polygonIDs.current > sys->polygonIDs.max)
-            ids->current = sys->polygonIDs.min;
+        if (sys->polygon_ids.current > sys->polygon_ids.max)
+            ids->current = sys->polygon_ids.min;
     }
 
     if (alpha == 0)
         return;
 
-    sy = FX_MUL(ptcl->scale, ptcl->animScale);
-    trans.x = ptcl->offset.x + ptcl->basePosition.x;
-    trans.y = ptcl->offset.y + ptcl->basePosition.y;
-    trans.z = ptcl->offset.z + ptcl->basePosition.z;
+    sy = FX_MUL(ptcl->scale, ptcl->anim_scale);
+    trans.x = ptcl->offset.x + ptcl->base_position.x;
+    trans.y = ptcl->offset.y + ptcl->base_position.y;
+    trans.z = ptcl->offset.z + ptcl->base_position.z;
     MTX_MultVec43(&trans, view, &trans);
 
     {
@@ -112,7 +112,7 @@ void spl_draw_billboard(SplManagerView* mgr, SplElement* ptcl)
         int cos;
         int sin;
 
-        sx = FX_MUL(sy, aspectRatio);
+        sx = FX_MUL(sy, aspect_ratio);
         cos = FX_CosIdx(index);
         sin = FX_SinIdx(index);
 
@@ -134,7 +134,7 @@ void spl_draw_billboard(SplManagerView* mgr, SplElement* ptcl)
 
     G3_Color(ptcl->color);
     {
-        SplParticleData* data = mgr->mCurrentSystem->mDefinition->data;
+        SplParticleData* data = mgr->mCurrentSystem->m_definition->data;
         spl_util_draw_xy_plane((u8)data->textureTileCountS, (u8)data->textureTileCountT);
     }
 }
@@ -142,8 +142,8 @@ void spl_draw_billboard(SplManagerView* mgr, SplElement* ptcl)
 void spl_draw_child_billboard(SplManagerView* mgr, SplElement* ptcl)
 {
     SplSystem* sys = mgr->mCurrentSystem;
-    s16 aspectRatio = sys->mDefinition->data->aspectRatio;
-    int alpha = (ptcl->visibility.baseAlpha * (ptcl->visibility.animAlpha + 1)) >> 5;
+    s16 aspect_ratio = sys->m_definition->data->aspect_ratio;
+    int alpha = (ptcl->visibility.base_alpha * (ptcl->visibility.animAlpha + 1)) >> 5;
     const MtxFx43* view = mgr->mDrawMatrix;
     VecFx32 trans;
     MtxFx43 matrix;
@@ -151,25 +151,25 @@ void spl_draw_child_billboard(SplManagerView* mgr, SplElement* ptcl)
     int sx;
     int sy;
 
-    v = sys->polygonIDs.current << 24;
+    v = sys->polygon_ids.current << 24;
     v |= mgr->mPolygonAttr | SPL_POLY_CULL_NONE;
     v |= alpha << 16;
     REG_POLYGON_ATTR = v;
     REG_POLYGON_ATTR;
     {
-        SplPolygonIds* ids = &sys->polygonIDs;
+        SplPolygonIds* ids = &sys->polygon_ids;
         ids->current++;
-        if (sys->polygonIDs.current > sys->polygonIDs.max)
-            ids->current = sys->polygonIDs.min;
+        if (sys->polygon_ids.current > sys->polygon_ids.max)
+            ids->current = sys->polygon_ids.min;
     }
 
     if (alpha == 0)
         return;
 
-    sy = FX_MUL(ptcl->scale, ptcl->animScale);
-    trans.x = ptcl->offset.x + ptcl->basePosition.x;
-    trans.y = ptcl->offset.y + ptcl->basePosition.y;
-    trans.z = ptcl->offset.z + ptcl->basePosition.z;
+    sy = FX_MUL(ptcl->scale, ptcl->anim_scale);
+    trans.x = ptcl->offset.x + ptcl->base_position.x;
+    trans.y = ptcl->offset.y + ptcl->base_position.y;
+    trans.z = ptcl->offset.z + ptcl->base_position.z;
     MTX_MultVec43(&trans, view, &trans);
 
     {
@@ -177,7 +177,7 @@ void spl_draw_child_billboard(SplManagerView* mgr, SplElement* ptcl)
         int cos;
         int sin;
 
-        sx = FX_MUL(sy, aspectRatio);
+        sx = FX_MUL(sy, aspect_ratio);
         cos = FX_CosIdx(index);
         sin = FX_SinIdx(index);
 
@@ -199,7 +199,7 @@ void spl_draw_child_billboard(SplManagerView* mgr, SplElement* ptcl)
 
     G3_Color(ptcl->color);
     {
-        SplChildDef* child = mgr->mCurrentSystem->mDefinition->child;
+        SplChildDef* child = mgr->mCurrentSystem->m_definition->child;
         spl_util_draw_xy_plane((u8)child->textureTileCountS, (u8)child->textureTileCountT);
     }
 }
@@ -207,8 +207,8 @@ void spl_draw_child_billboard(SplManagerView* mgr, SplElement* ptcl)
 void spl_draw_directional_billboard(SplManagerView* mgr, SplElement* ptcl)
 {
     SplSystem* sys = mgr->mCurrentSystem;
-    s16 aspectRatio = sys->mDefinition->data->aspectRatio;
-    int alpha = (ptcl->visibility.baseAlpha * (ptcl->visibility.animAlpha + 1)) >> 5;
+    s16 aspect_ratio = sys->m_definition->data->aspect_ratio;
+    int alpha = (ptcl->visibility.base_alpha * (ptcl->visibility.animAlpha + 1)) >> 5;
     const MtxFx43* view = mgr->mDrawMatrix;
     VecFx32 vel_dir;
     VecFx32 trans;
@@ -220,26 +220,26 @@ void spl_draw_directional_billboard(SplManagerView* mgr, SplElement* ptcl)
     int sx;
     s64 sy;
 
-    v = sys->polygonIDs.current << 24;
+    v = sys->polygon_ids.current << 24;
     v |= mgr->mPolygonAttr | SPL_POLY_CULL_NONE;
     v |= alpha << 16;
     REG_POLYGON_ATTR = v;
     REG_POLYGON_ATTR;
     {
-        SplPolygonIds* ids = &sys->polygonIDs;
+        SplPolygonIds* ids = &sys->polygon_ids;
         ids->current++;
-        if (sys->polygonIDs.current > sys->polygonIDs.max)
-            ids->current = sys->polygonIDs.min;
+        if (sys->polygon_ids.current > sys->polygon_ids.max)
+            ids->current = sys->polygon_ids.min;
     }
 
     if (alpha == 0)
         return;
 
-    sy = FX_MUL(ptcl->scale, ptcl->animScale);
-    trans.x = ptcl->offset.x + ptcl->basePosition.x;
-    trans.y = ptcl->offset.y + ptcl->basePosition.y;
-    trans.z = ptcl->offset.z + ptcl->basePosition.z;
-    sx = FX_MUL((int)sy, aspectRatio);
+    sy = FX_MUL(ptcl->scale, ptcl->anim_scale);
+    trans.x = ptcl->offset.x + ptcl->base_position.x;
+    trans.y = ptcl->offset.y + ptcl->base_position.y;
+    trans.z = ptcl->offset.z + ptcl->base_position.z;
+    sx = FX_MUL((int)sy, aspect_ratio);
 
     dir_entry = ptcl->velocity;
     look.x = view->m[0][2];
@@ -266,7 +266,7 @@ void spl_draw_directional_billboard(SplManagerView* mgr, SplElement* ptcl)
         if (dot < 0)
             dot = -dot;
         side = FX32_ONE - dot;
-        stretch = FX_MUL(side, (int)mgr->mCurrentSystem->mDefinition->data->dbbScale);
+        stretch = FX_MUL(side, (int)mgr->mCurrentSystem->m_definition->data->dbbScale);
         sy2 = FX_MUL(sy, (stretch + FX32_CONST(1)));
 
         matrix.m[0][0] = FX_MUL(dir_entry.x, sx);
@@ -287,7 +287,7 @@ void spl_draw_directional_billboard(SplManagerView* mgr, SplElement* ptcl)
 
     G3_Color(ptcl->color);
     {
-        SplParticleData* data = mgr->mCurrentSystem->mDefinition->data;
+        SplParticleData* data = mgr->mCurrentSystem->m_definition->data;
         spl_util_draw_xy_plane((u8)data->textureTileCountS, (u8)data->textureTileCountT);
     }
 }
@@ -295,8 +295,8 @@ void spl_draw_directional_billboard(SplManagerView* mgr, SplElement* ptcl)
 void spl_draw_child_directional_billboard(SplManagerView* mgr, SplElement* ptcl)
 {
     SplSystem* sys = mgr->mCurrentSystem;
-    s16 aspectRatio = sys->mDefinition->data->aspectRatio;
-    int alpha = (ptcl->visibility.baseAlpha * (ptcl->visibility.animAlpha + 1)) >> 5;
+    s16 aspect_ratio = sys->m_definition->data->aspect_ratio;
+    int alpha = (ptcl->visibility.base_alpha * (ptcl->visibility.animAlpha + 1)) >> 5;
     const MtxFx43* view = mgr->mDrawMatrix;
     VecFx32 vel_dir;
     VecFx32 trans;
@@ -308,26 +308,26 @@ void spl_draw_child_directional_billboard(SplManagerView* mgr, SplElement* ptcl)
     int sx;
     s64 sy;
 
-    v = sys->polygonIDs.current << 24;
+    v = sys->polygon_ids.current << 24;
     v |= mgr->mPolygonAttr | SPL_POLY_CULL_NONE;
     v |= alpha << 16;
     REG_POLYGON_ATTR = v;
     REG_POLYGON_ATTR;
     {
-        SplPolygonIds* ids = &sys->polygonIDs;
+        SplPolygonIds* ids = &sys->polygon_ids;
         ids->current++;
-        if (sys->polygonIDs.current > sys->polygonIDs.max)
-            ids->current = sys->polygonIDs.min;
+        if (sys->polygon_ids.current > sys->polygon_ids.max)
+            ids->current = sys->polygon_ids.min;
     }
 
     if (alpha == 0)
         return;
 
-    sy = FX_MUL(ptcl->scale, ptcl->animScale);
-    trans.x = ptcl->offset.x + ptcl->basePosition.x;
-    trans.y = ptcl->offset.y + ptcl->basePosition.y;
-    trans.z = ptcl->offset.z + ptcl->basePosition.z;
-    sx = FX_MUL((int)sy, aspectRatio);
+    sy = FX_MUL(ptcl->scale, ptcl->anim_scale);
+    trans.x = ptcl->offset.x + ptcl->base_position.x;
+    trans.y = ptcl->offset.y + ptcl->base_position.y;
+    trans.z = ptcl->offset.z + ptcl->base_position.z;
+    sx = FX_MUL((int)sy, aspect_ratio);
 
     dir_entry = ptcl->velocity;
     look.x = view->m[0][2];
@@ -354,7 +354,7 @@ void spl_draw_child_directional_billboard(SplManagerView* mgr, SplElement* ptcl)
         if (dot < 0)
             dot = -dot;
         side = FX32_ONE - dot;
-        stretch = FX_MUL(side, (int)mgr->mCurrentSystem->mDefinition->data->dbbScale);
+        stretch = FX_MUL(side, (int)mgr->mCurrentSystem->m_definition->data->dbbScale);
         sy2 = FX_MUL(sy, (stretch + FX32_CONST(1)));
 
         matrix.m[0][0] = FX_MUL(dir_entry.x, sx);
@@ -375,7 +375,7 @@ void spl_draw_child_directional_billboard(SplManagerView* mgr, SplElement* ptcl)
 
     G3_Color(ptcl->color);
     {
-        SplChildDef* child = mgr->mCurrentSystem->mDefinition->child;
+        SplChildDef* child = mgr->mCurrentSystem->m_definition->child;
         spl_util_draw_xy_plane((u8)child->textureTileCountS, (u8)child->textureTileCountT);
     }
 }
@@ -387,52 +387,52 @@ extern void G3_MultMtx43(void* m);
 void spl_draw_polygon(SplManagerView* mgr, SplElement* ptcl)
 {
     SplSystem* sys = mgr->mCurrentSystem;
-    int alpha = (ptcl->visibility.baseAlpha * (ptcl->visibility.animAlpha + 1)) >> 5;
+    int alpha = (ptcl->visibility.base_alpha * (ptcl->visibility.animAlpha + 1)) >> 5;
     Mat4x3 output;
     Mat4x3 rot;
     Mat4x3 scl;
     u32 v;
 
-    v = sys->polygonIDs.current << 24;
+    v = sys->polygon_ids.current << 24;
     v |= mgr->mPolygonAttr | SPL_POLY_CULL_NONE;
     v |= alpha << 16;
     REG_POLYGON_ATTR = v;
     REG_POLYGON_ATTR;
     {
-        SplPolygonIds* ids = &sys->polygonIDs;
+        SplPolygonIds* ids = &sys->polygon_ids;
         ids->current++;
-        if (sys->polygonIDs.current > sys->polygonIDs.max)
-            ids->current = sys->polygonIDs.min;
+        if (sys->polygon_ids.current > sys->polygon_ids.max)
+            ids->current = sys->polygon_ids.min;
     }
 
     if (alpha == 0)
         return;
 
     {
-        SplParticleData* data = mgr->mCurrentSystem->mDefinition->data;
+        SplParticleData* data = mgr->mCurrentSystem->m_definition->data;
         int index = ptcl->angle >> 4;
         s_rotation_funcs[data->polygonRotAxis](FX_SinIdx(index), FX_CosIdx(index), &rot);
     }
 
     {
-        SplParticleData* data = mgr->mCurrentSystem->mDefinition->data;
-        int sy = FX_MUL(ptcl->scale, ptcl->animScale);
-        int sx = FX_MUL(sy, data->aspectRatio);
+        SplParticleData* data = mgr->mCurrentSystem->m_definition->data;
+        int sy = FX_MUL(ptcl->scale, ptcl->anim_scale);
+        int sx = FX_MUL(sy, data->aspect_ratio);
         MTX_Scale43_(&scl, sx, sy, sy);
     }
 
     MTX_Concat43(&scl, &rot, &output);
 
-    output.t.x = ptcl->offset.x + ptcl->basePosition.x;
-    output.t.y = ptcl->offset.y + ptcl->basePosition.y;
-    output.t.z = ptcl->offset.z + ptcl->basePosition.z;
+    output.t.x = ptcl->offset.x + ptcl->base_position.x;
+    output.t.y = ptcl->offset.y + ptcl->base_position.y;
+    output.t.z = ptcl->offset.z + ptcl->base_position.z;
 
     G3_LoadMtx43(mgr->mDrawMatrix);
     G3_MultMtx43(&output);
 
     G3_Color(ptcl->color);
     {
-        SplParticleData* data = mgr->mCurrentSystem->mDefinition->data;
+        SplParticleData* data = mgr->mCurrentSystem->m_definition->data;
         s_plane_draw_funcs[data->polygonReferencePlane](data->textureTileCountS, data->textureTileCountT);
     }
 }
@@ -440,53 +440,53 @@ void spl_draw_polygon(SplManagerView* mgr, SplElement* ptcl)
 void spl_draw_child_polygon(SplManagerView* mgr, SplElement* ptcl)
 {
     SplSystem* sys = mgr->mCurrentSystem;
-    int alpha = (ptcl->visibility.baseAlpha * (ptcl->visibility.animAlpha + 1)) >> 5;
+    int alpha = (ptcl->visibility.base_alpha * (ptcl->visibility.animAlpha + 1)) >> 5;
     Mat4x3 output;
     Mat4x3 rot;
     Mat4x3 scl;
     u32 v;
 
-    v = sys->polygonIDs.current << 24;
+    v = sys->polygon_ids.current << 24;
     v |= mgr->mPolygonAttr | SPL_POLY_CULL_NONE;
     v |= alpha << 16;
     REG_POLYGON_ATTR = v;
     REG_POLYGON_ATTR;
     {
-        SplPolygonIds* ids = &sys->polygonIDs;
+        SplPolygonIds* ids = &sys->polygon_ids;
         ids->current++;
-        if (sys->polygonIDs.current > sys->polygonIDs.max)
-            ids->current = sys->polygonIDs.min;
+        if (sys->polygon_ids.current > sys->polygon_ids.max)
+            ids->current = sys->polygon_ids.min;
     }
 
     if (alpha == 0)
         return;
 
     {
-        SplChildDef* child = mgr->mCurrentSystem->mDefinition->child;
+        SplChildDef* child = mgr->mCurrentSystem->m_definition->child;
         int index = ptcl->angle >> 4;
         s_rotation_funcs[child->flags.polygonRotAxis](FX_SinIdx(index), FX_CosIdx(index), &rot);
     }
 
     {
-        SplParticleDef* def = mgr->mCurrentSystem->mDefinition;
-        int sy = FX_MUL(ptcl->scale, ptcl->animScale);
-        s16 aspectRatio = def->data->aspectRatio;
-        int sx = FX_MUL(sy, aspectRatio);
+        SplParticleDef* def = mgr->mCurrentSystem->m_definition;
+        int sy = FX_MUL(ptcl->scale, ptcl->anim_scale);
+        s16 aspect_ratio = def->data->aspect_ratio;
+        int sx = FX_MUL(sy, aspect_ratio);
         MTX_Scale43_(&scl, sx, sy, sy);
     }
 
     MTX_Concat43(&rot, &scl, &output);
 
-    output.t.x = ptcl->offset.x + ptcl->basePosition.x;
-    output.t.y = ptcl->offset.y + ptcl->basePosition.y;
-    output.t.z = ptcl->offset.z + ptcl->basePosition.z;
+    output.t.x = ptcl->offset.x + ptcl->base_position.x;
+    output.t.y = ptcl->offset.y + ptcl->base_position.y;
+    output.t.z = ptcl->offset.z + ptcl->base_position.z;
 
     G3_LoadMtx43(mgr->mDrawMatrix);
     G3_MultMtx43(&output);
 
     G3_Color(ptcl->color);
     {
-        SplChildDef* child = mgr->mCurrentSystem->mDefinition->child;
+        SplChildDef* child = mgr->mCurrentSystem->m_definition->child;
         s_plane_draw_funcs[child->flags.polygonReferencePlane](
                 child->textureTileCountS, child->textureTileCountT
         );

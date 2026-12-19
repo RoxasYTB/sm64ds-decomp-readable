@@ -42,7 +42,7 @@ void daObjSlIceBlock_c::on_hit_by_mega_char(daPly_c& player)
 
 int daObjSlIceBlock_c::cleanup_resources()
 {
-    unsigned char ok = (actorID == ACTOR_SL_ICEBLOCK_SHOT);
+    unsigned char ok = (actor_id_value == ACTOR_SL_ICEBLOCK_SHOT);
     if (ok) {
         m_mesh_collider.disable();
     }
@@ -53,7 +53,7 @@ int daObjSlIceBlock_c::cleanup_resources()
 
 int daObjSlIceBlock_c::render()
 {
-    int x = actorID == ACTOR_SL_ICEBLOCK_SHOT;
+    int x = actor_id_value == ACTOR_SL_ICEBLOCK_SHOT;
     if (x) {
         update_model_pos_and_rot_y();
         update_clsn_pos_and_rot();
@@ -64,7 +64,7 @@ int daObjSlIceBlock_c::render()
 
 static inline int is_actor_id(dActor_c* actor, int id)
 {
-    return actor->actorID == id;
+    return actor->actor_id_value == id;
 }
 
 int daObjSlIceBlock_c::behavior()

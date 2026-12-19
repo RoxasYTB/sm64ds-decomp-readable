@@ -12,9 +12,9 @@ struct EffectSystem;
 struct EffectSystemDef {
     struct PoolData {
         u32 flags;
-        u32 callbackParam;
+        u32 callback_param;
         u8 pad_008[0x20];
-        u16 callbackValue;
+        u16 callback_value;
     };
 
     PoolData* data;

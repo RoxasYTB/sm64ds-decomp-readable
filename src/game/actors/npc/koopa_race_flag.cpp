@@ -62,7 +62,7 @@ int daRFlag_c::behavior()
         if (id != 0) {
             a = dActor_c::find_with_id(id);
             if (a != 0) {
-                b = a->actorID;
+                b = a->actor_id_value;
                 b = b == R_FLAG_ACTOR_PLAYER;
                 if (b) {
                     m_has_touched_flag = 1;

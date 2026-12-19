@@ -329,7 +329,7 @@ void daChair_c::state2()
         actor = dActor_c::find_with_id(id);
         if (actor == 0)
             return;
-        isPlayer = (actor->actorID == kPlayerActorId);
+        isPlayer = (actor->actor_id_value == kPlayerActorId);
         if (isPlayer == 0)
             return;
         isPlayer = ((daPly_c*)actor)->m_is_vanish;

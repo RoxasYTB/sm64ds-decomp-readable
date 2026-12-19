@@ -5,23 +5,23 @@
 #include "runtime/cxx_runtime.h"
 
 typedef struct EhCatchInfo {
-    int mLocation;
+    int m_location;
     int mTypeInfo;
-    int mDtor;
+    int m_dtor;
     int mSublocation;
     int mPointerCopy;
     void* mStackTop;
 } EhCatchInfo;
 
 typedef struct EhExceptionSpec {
-    int mSpecCount;
+    int m_spec_count;
     int mPCOffset;
     int mCatchInfoRef;
-    unsigned char* mSpecs;
+    unsigned char* m_specs;
 } EhExceptionSpec;
 
 typedef struct EhThrowFrame {
-    int mGPR[16];
+    int m_gpr[16];
 
     char* mCallerSP;
 
@@ -40,16 +40,16 @@ typedef struct EhThrowFrame {
 
 typedef struct EhThrowContext {
     int mThrowType;
-    int mLocation;
-    int mDtor;
+    int m_location;
+    int m_dtor;
 
     struct EhCatchInfo* mCatchInfo;
 
     int mReturnAddr;
     char* mSP;
 
-    char* mFP;
-    EhThrowFrame mFrame;
+    char* m_fp;
+    EhThrowFrame m_frame;
 #ifdef __cplusplus
     u8* FindHandler(struct EhActionCursor*, int*);
     void UnwindToAction(EhActionIterator*, char*);
@@ -62,7 +62,7 @@ typedef struct EhThrowContext {
 } EhThrowContext;
 
 typedef char ThrowContext_args_pushed_must_be_at_0x6a
-        [(int)&((EhThrowContext*)0)->mFrame.mArgsPushed == 0x6a ? 1 : -1];
+        [(int)&((EhThrowContext*)0)->m_frame.mArgsPushed == 0x6a ? 1 : -1];
 typedef char EhThrowContextSizeMustBe0x70[sizeof(EhThrowContext) == 0x70 ? 1 : -1];
 
 #endif

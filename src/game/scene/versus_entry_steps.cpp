@@ -1084,7 +1084,7 @@ void dScEntry_c::enter_quit()
 
 static inline unsigned is_mode6(dScEntry_c* scene)
 {
-    unsigned dok = (scene->actorID == PROFILE_ENTRY);
+    unsigned dok = (scene->actor_id_value == PROFILE_ENTRY);
     return dok;
 }
 
@@ -1124,12 +1124,12 @@ void dScEntry_c::update_quit_confirm()
 
 static inline int is_entry_scene(const dScEntry_c* scene)
 {
-    return scene->actorID == PROFILE_ENTRY;
+    return scene->actor_id_value == PROFILE_ENTRY;
 }
 
 static inline int is_result_scene(const dScEntry_c* scene)
 {
-    return scene->actorID == PROFILE_RESULT;
+    return scene->actor_id_value == PROFILE_RESULT;
 }
 
 void dScEntry_c::enter_quit_confirm()

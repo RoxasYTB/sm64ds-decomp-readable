@@ -44,7 +44,7 @@ void daPropeller_Heyho_Fire_c::check_player_hit()
     if (other_actor == 0) {
         return;
     }
-    isPlayer = (other_actor->actorID == ACTOR_PLAYER);
+    isPlayer = (other_actor->actor_id_value == ACTOR_PLAYER);
     if (isPlayer == 0) {
         return;
     }

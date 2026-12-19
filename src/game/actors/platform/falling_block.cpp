@@ -62,7 +62,7 @@ void da_obj_fall_block_c_emit_destructor(daObjFallBlock_c* p)
 
 static inline int is_actor_id(dActor_c* actor, int id)
 {
-    return actor->actorID == id;
+    return actor->actor_id_value == id;
 }
 
 static inline int is_off_screen(dActor_c* actor)
@@ -74,7 +74,7 @@ void daObjFallBlock_c::link_group()
 {
     if (m_group_linked != 0)
         return;
-    dActor_c* r = dActor_c::find_with_actor_id(actorID, 0);
+    dActor_c* r = dActor_c::find_with_actor_id(actor_id_value, 0);
     while (r) {
         if (r != this) {
             FxVec3* b = &r->m_pos;
@@ -87,7 +87,7 @@ void daObjFallBlock_c::link_group()
                     m_prev_in_group = (daObjFallBlock_c*)r;
             }
         }
-        r = dActor_c::find_with_actor_id(actorID, r);
+        r = dActor_c::find_with_actor_id(actor_id_value, r);
     }
     m_group_linked = 1;
 }
@@ -362,7 +362,7 @@ s32 daObjFallBlock_c::init_resources_from(ResourceSpec* fp)
         m_rest_pos.y = m_pos.y;
         m_rest_pos.z = m_pos.z;
         m_linked_star_id = 0;
-        if (actorID != ACTOR_FL_KUZURE)
+        if (actor_id_value != ACTOR_FL_KUZURE)
             on = 0;
         if (on != 0)
             m_suppressed = 1;

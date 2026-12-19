@@ -1805,7 +1805,7 @@ extern "C" void mg_draw_sprite_list_entry(GXOamAttr* entry, int x, int y, Mat2x2
 {
     GXOamAttr attr = *entry;
     if (g_mg_scene->get_display_mode() == MG_DISPLAY_D3D) {
-        attr.charNo = (entry->charNo - 0x200) & 0x3ff;
+        attr.char_no = (entry->char_no - 0x200) & 0x3ff;
     }
     mg_render_sprite_on_mtx(&attr, x, y, 0, -1, matrix);
 }
@@ -2127,9 +2127,9 @@ namespace MgCopySpriteListExterns {
 extern "C" {
 typedef struct Item {
     u32 attr01;
-    u32 charNo : 10;
+    u32 char_no : 10;
     u32 priority : 2;
-    u32 cParam : 4;
+    u32 c_param : 4;
     u32 attr3 : 16;
 } Item;
 
@@ -2139,7 +2139,7 @@ int mg_copy_sprite_list(Item* src, Item* dst, int add)
     int i;
     for (i = 0; i < MG_OAM_LIST_MAX; i++) {
         dst[i] = *src;
-        dst[i].charNo = (add + src->charNo) & MG_OAM_CHARNO_MASK;
+        dst[i].char_no = (add + src->char_no) & MG_OAM_CHARNO_MASK;
         if (src->attr3 == MG_OAM_LIST_END)
             break;
         if (i == MG_OAM_LIST_MAX - 1) {
@@ -3850,8 +3850,8 @@ dScMgBase_c::dScMgBase_c()
     m_tally_shown = 0;
     m_tally_anim_timer = 0;
 
-    if (actorID == MG_PROFILE_LUIGI || actorID == MG_PROFILE_3DESP || actorID == MG_PROFILE_SLOT3
-        || actorID == MG_PROFILE_HANACHAN)
+    if (actor_id_value == MG_PROFILE_LUIGI || actor_id_value == MG_PROFILE_3DESP || actor_id_value == MG_PROFILE_SLOT3
+        || actor_id_value == MG_PROFILE_HANACHAN)
         m_time_limit = MG_TALLY_TIME_SHORT;
     else
         m_time_limit = MG_TALLY_TIME_LONG;

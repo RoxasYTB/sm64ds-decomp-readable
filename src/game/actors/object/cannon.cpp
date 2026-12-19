@@ -38,7 +38,7 @@ extern u16 s_cnn_up_axis[3];
 
 extern "C" {
 int angle_delta(int a, int b);
-short get_angle_to_camera(int playerNo);
+short get_angle_to_camera(int player_no);
 
 int player_start_cannon_aim(daPly_c* player);
 }
@@ -307,12 +307,12 @@ void daCnn_c::state_wait_for_rider()
     other = dActor_c::find_with_id(id);
     if (other == 0)
         return;
-    int isPlayer = other->actorID == kPlayerActorID;
+    int isPlayer = other->actor_id_value == kPlayerActorID;
     if (isPlayer) {
         daPly_c* player = (daPly_c*)other;
         dActor_c* held = (dActor_c*)player->m_held_obj;
         if (held != 0) {
-            int is_bob_omb = held->actorID == kBobOmbActorID;
+            int is_bob_omb = held->actor_id_value == kBobOmbActorID;
             if (is_bob_omb) {
                 ((daBmb_c*)held)->explode();
                 return;

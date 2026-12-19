@@ -188,7 +188,7 @@ daKrb_c::~daKrb_c()
 
 static inline int is_actor_id(dActor_c* actor, int id)
 {
-    return actor->actorID == id;
+    return actor->actor_id_value == id;
 }
 
 static inline int is_off_screen(dActor_c* actor)
@@ -605,7 +605,7 @@ void daKrb_c::choose_target(fx32 dist_thresh)
 
 static inline int is_player_actor(dActor_c* actor)
 {
-    return actor->actorID == ACTOR_PLAYER;
+    return actor->actor_id_value == ACTOR_PLAYER;
 }
 
 void daKrb_c::react_to_collision()
@@ -989,7 +989,7 @@ void daKrb_c::act_attacked_mario()
 {
     int large;
     begin_jump();
-    large = (actorID == ACTOR_KURIBO_L);
+    large = (actor_id_value == ACTOR_KURIBO_L);
     if (large != 0) {
         m_speed.y = FX_MUL(m_speed.y, FX32_CONST(1.5));
     }

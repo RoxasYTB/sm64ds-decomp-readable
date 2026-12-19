@@ -76,7 +76,7 @@ daObjCvNewsLift_c* da_obj_cv_news_lift_c_class_init()
 
 void daObjCvNewsLift_c::main_mesh_callback(dBgW* clsn, dActor_c* owner, dActor_c* other)
 {
-    int isPlayer = other->actorID == ACTOR_PLAYER;
+    int isPlayer = other->actor_id_value == ACTOR_PLAYER;
     if (isPlayer)
         static_cast<daObjCvNewsLift_c*>(owner)->on_main_mesh_ride(other);
 }
@@ -105,7 +105,7 @@ void daObjCvNewsLift_c::on_main_mesh_ride(dActor_c* player)
 
 void daObjCvNewsLift_c::platform0_callback(dBgW* clsn, dActor_c* owner, dActor_c* other)
 {
-    int isPlayer = other->actorID == ACTOR_PLAYER;
+    int isPlayer = other->actor_id_value == ACTOR_PLAYER;
     if (isPlayer)
         static_cast<daObjCvNewsLift_c*>(owner)->on_platform0_ride(other);
 }
@@ -118,7 +118,7 @@ void daObjCvNewsLift_c::on_platform0_ride(dActor_c* player)
 
 void daObjCvNewsLift_c::platform1_callback(dBgW* clsn, dActor_c* owner, dActor_c* other)
 {
-    int isPlayer = other->actorID == ACTOR_PLAYER;
+    int isPlayer = other->actor_id_value == ACTOR_PLAYER;
     if (isPlayer)
         static_cast<daObjCvNewsLift_c*>(owner)->on_platform1_ride(other);
 }
@@ -131,7 +131,7 @@ void daObjCvNewsLift_c::on_platform1_ride(dActor_c* player)
 
 void daObjCvNewsLift_c::platform2_callback(dBgW* clsn, dActor_c* owner, dActor_c* other)
 {
-    int isPlayer = other->actorID == ACTOR_PLAYER;
+    int isPlayer = other->actor_id_value == ACTOR_PLAYER;
     if (isPlayer)
         static_cast<daObjCvNewsLift_c*>(owner)->on_platform2_ride(other);
 }
@@ -144,7 +144,7 @@ void daObjCvNewsLift_c::on_platform2_ride(dActor_c* player)
 
 void daObjCvNewsLift_c::platform3_callback(dBgW* clsn, dActor_c* owner, dActor_c* other)
 {
-    int isPlayer = other->actorID == ACTOR_PLAYER;
+    int isPlayer = other->actor_id_value == ACTOR_PLAYER;
     if (isPlayer)
         static_cast<daObjCvNewsLift_c*>(owner)->on_platform3_ride(other);
 }

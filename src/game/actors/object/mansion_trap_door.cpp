@@ -383,7 +383,7 @@ int daTrsTrap_c::init_resources()
     m_step_index = (param >> STAIRS_STEP_PARAM_SHIFT) & STAIRS_STEP_PARAM_MASK;
     m_parent_unique_id = 0;
     m_visible = 1;
-    actor_type = actorID;
+    actor_type = actor_id_value;
     if (is_actor_type(actor_type, PROFILE_KAIDAN)) {
         m_index = TRAP_STAIRCASE;
         if (m_step_index == 0) {

@@ -28,7 +28,7 @@ enum {
 
 static inline int is_big_bar(dActor_c* actor)
 {
-    return actor->actorID == MOVING_BAR_BIG_ACTOR_ID;
+    return actor->actor_id_value == MOVING_BAR_BIG_ACTOR_ID;
 }
 
 extern StateStep s_bk_dossunbar_execute_states[7];

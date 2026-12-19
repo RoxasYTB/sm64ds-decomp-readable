@@ -303,7 +303,7 @@ extern "C" void sound_slot_set_volume_pan_from_pos(Sound3dSlot* slot, const FxVe
         return;
 
     typ = s->seqNo;
-    val = s->seqArcIndex;
+    val = s->seq_arc_index;
 
     if (typ == NCS_SEQARC_SCENE) {
         if (val >= NCS_SE_SCT_PYRAMID_SHAKE && val <= NCS_SE_SCT_PYRAMID_EXPLODE) {
@@ -439,7 +439,7 @@ extern "C" void sound_set_volume_pan_long_range(NNSSndHandle* handle, const FxVe
     if (handle->player == 0)
         return;
     dist = sound_distance_to(pos);
-    id = handle->player->seqArcIndex;
+    id = handle->player->seq_arc_index;
     if (id == NCS_SE_SCL_FALL) {
         if (dist > 1200)
             volume = 0;

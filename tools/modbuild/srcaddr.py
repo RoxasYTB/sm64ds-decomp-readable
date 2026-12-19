@@ -97,31 +97,25 @@ def site_class(rel, line, m):
     return cls
 
 
+COMMENT_OR_STRING = re.compile(r'//[^\n]*|/\*.*?(?:\*/|\Z)|"(?:\\.|[^"\\])*"?|\'(?:\\.|[^\'\\])*\'?', re.S)
+
+
 def split_code_comments(text):
     """(code, comments): the text with comments blanked, and the comments alone.
     Strings and char literals are kept in the code (a hex digit in a string is not a
     literal, but none of the address classes appear in strings here)."""
-    code, com = [], []
-    i, n = 0, len(text)
-    while i < n:
-        c = text[i]
-        if c == "/" and i + 1 < n and text[i + 1] == "/":
-            j = text.find("\n", i)
-            j = n if j < 0 else j
-            com.append(text[i:j]); code.append(" " * (j - i)); i = j
-        elif c == "/" and i + 1 < n and text[i + 1] == "*":
-            j = text.find("*/", i + 2)
-            j = n if j < 0 else j + 2
-            seg = text[i:j]
-            com.append(seg); code.append(re.sub(r"[^\n]", " ", seg)); i = j
-        elif c in "\"'":
-            j = i + 1
-            while j < n and text[j] != c:
-                j += 2 if text[j] == "\\" else 1
-            code.append(text[i:j + 1]); i = j + 1
+    code, comments, at = [], [], 0
+    for m in COMMENT_OR_STRING.finditer(text):
+        piece = m.group()
+        code.append(text[at:m.start()])
+        if piece[0] == "/":
+            comments.append(piece)
+            code.append(re.sub(r"[^\n]", " ", piece))
         else:
-            code.append(c); i += 1
-    return "".join(code), "\n".join(com)
+            code.append(piece)
+        at = m.end()
+    code.append(text[at:])
+    return "".join(code), "\n".join(comments)
 
 
 def scan(repo=REPO):

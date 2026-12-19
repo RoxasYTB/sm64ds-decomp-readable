@@ -110,7 +110,7 @@ void daGrock_c::handle_cylinder_hit()
         return;
     }
 
-    isPlayer = (other->actorID == ACTOR_PLAYER);
+    isPlayer = (other->actor_id_value == ACTOR_PLAYER);
     if (isPlayer == 0)
         return;
     if (((daPly_c*)other)->m_is_vanish != 0)

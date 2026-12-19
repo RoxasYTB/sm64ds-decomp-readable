@@ -9,7 +9,7 @@ static const u16 kPlayerActorID = 0xbf;
 
 static inline int is_player_actor(dActor_c* actor)
 {
-    return actor->actorID == kPlayerActorID;
+    return actor->actor_id_value == kPlayerActorID;
 }
 
 daWarpkun_c* da_warpkun_c_class_init()

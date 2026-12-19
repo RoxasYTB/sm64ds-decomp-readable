@@ -251,7 +251,7 @@ void daObjPowerUpItem_c::update_state()
 
 static inline int is_actor_id(dActor_c* actor, int id)
 {
-    return actor->actorID == id;
+    return actor->actor_id_value == id;
 }
 
 static inline int is_holding_object(daPly_c* player)
@@ -261,7 +261,7 @@ static inline int is_holding_object(daPly_c* player)
 
 static inline int is_player_actor(dActor_c* actor)
 {
-    return actor->actorID == ACTOR_PLAYER;
+    return actor->actor_id_value == ACTOR_PLAYER;
 }
 
 void daObjPowerUpItem_c::check_pickup()
@@ -311,7 +311,7 @@ void daObjPowerUpItem_c::check_pickup()
         case CHARACTER_YOSHI:
             if (player->m_obj_in_mouth != 0) {
                 dActor_c* in_mouth = player->m_obj_in_mouth;
-                if (in_mouth->actorID == ACTOR_MONKEY_STAR)
+                if (in_mouth->actor_id_value == ACTOR_MONKEY_STAR)
                     return;
             }
             player->init_fire_yoshi();

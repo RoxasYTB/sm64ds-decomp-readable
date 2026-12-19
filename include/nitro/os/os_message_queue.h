@@ -13,12 +13,12 @@ extern "C" {
 typedef void* OSMessage;
 
 typedef struct OSMessageQueue {
-    u16 queueSend;
-    u16 queueReceive;
-    OSMessage* msgArray;
-    s32 msgCount;
-    s32 firstIndex;
-    s32 usedCount;
+    u16 queue_send;
+    u16 queue_receive;
+    OSMessage* msg_array;
+    s32 msg_count;
+    s32 first_index;
+    s32 used_count;
 } OSMessageQueue;
 
 typedef char OSMessageQueueSizeMustBe0x14[sizeof(OSMessageQueue) == 0x14 ? 1 : -1];

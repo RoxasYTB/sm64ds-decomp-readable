@@ -126,8 +126,8 @@ void g_oam::render(
     int pal_val;
     int* p_count;
     int* p_aff;
-    int sinIdx;
-    int cosIdx;
+    int sin_idx;
+    int cos_idx;
     int mtx_idx;
     int half_w;
     int half_h;
@@ -152,9 +152,9 @@ void g_oam::render(
         p_aff = &cur_affine_set_sub;
     }
 
-    sinIdx = ((u16)(s16)rotation >> 4) * 2;
+    sin_idx = ((u16)(s16)rotation >> 4) * 2;
     mtx_idx = (rotation >> 4) * 2;
-    cosIdx = sinIdx + 1;
+    cos_idx = sin_idx + 1;
 
     while (1) {
         if (*p_count >= OAM_NUM_ATTRS)
@@ -184,8 +184,8 @@ void g_oam::render(
                         y = FX_Div(y, scale_y);
                     if (rotation != 0) {
                         s16 s, c;
-                        s = FX_SinCosTable_[sinIdx];
-                        c = FX_SinCosTable_[cosIdx];
+                        s = FX_SinCosTable_[sin_idx];
+                        c = FX_SinCosTable_[cos_idx];
                         tcy = (s64)c * y;
                         tcx = (s64)c * x;
                         tsy = (s64)s * y;
@@ -243,7 +243,7 @@ void g_oam::render(
             }
         }
         if (palette == -1)
-            pal_val = attr->cParam;
+            pal_val = attr->c_param;
         else
             pal_val = palette;
         if (priority == -1)
@@ -416,7 +416,7 @@ OamEntry* g_oam::render(bool draw, OamEntry* obj_, int px, int py, int pal, int 
         }
     }
     if (pal == (-1)) {
-        pal = obj->cParam;
+        pal = obj->c_param;
     }
     if (prio == (-1)) {
         prio = obj->priority;
@@ -459,9 +459,9 @@ OamEntry* g_oam::render(bool draw, OamEntry* obj_, int px, int py, int pal, int 
             u32 mask;
             u32 dep;
             u32 tiles;
-            tiles = obj->charNo;
+            tiles = obj->char_no;
             {
-                dep = obj->colorMode;
+                dep = obj->color_mode;
                 mask = obj->attr01 & OAM_ATTR01_SHAPE_SIZE_MASK;
                 mosaic = obj->mosaic;
                 mode = obj->objMode;
@@ -552,7 +552,7 @@ void g_oam::render(bool draw, OamEntry* obj_, int px, int py, int pal, int prio,
         return;
 
     if (pal == -1)
-        pal = obj->cParam;
+        pal = obj->c_param;
     if (prio == -1)
         prio = obj->priority;
 
@@ -573,8 +573,8 @@ void g_oam::render(bool draw, OamEntry* obj_, int px, int py, int pal, int prio,
 
         {
             u32 mode, mosaic, mask, dep, tiles;
-            tiles = obj->charNo;
-            dep = obj->colorMode;
+            tiles = obj->char_no;
+            dep = obj->color_mode;
             mask = obj->attr01 & OAM_ATTR01_SHAPE_SIZE_MASK;
             mosaic = obj->mosaic;
             mode = obj->objMode;

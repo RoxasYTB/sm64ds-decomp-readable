@@ -80,7 +80,7 @@ void daDsnBase_c::state_rest()
 
 static inline int is_actor_id(dActor_c* actor, int id)
 {
-    return actor->actorID == id;
+    return actor->actor_id_value == id;
 }
 
 void daDsnBase_c::state_slam()

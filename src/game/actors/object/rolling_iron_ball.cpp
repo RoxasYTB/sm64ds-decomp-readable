@@ -95,7 +95,7 @@ s32 daIbl_c::on_aimed_at_with_egg()
 
 static inline int is_player_actor(dActor_c* actor)
 {
-    return actor->actorID == da_ibl_actor_player;
+    return actor->actor_id_value == da_ibl_actor_player;
 }
 
 void daIbl_c::check_contact()
@@ -213,7 +213,7 @@ int daIbl_c::advance_path()
     int C7 = py - ay;
     int C6 = px - ax;
     int Csl = pz - az;
-    int sA, s_b, s8, s7, s6, ssl;
+    int sin_a, s_b, s8, s7, s6, ssl;
     int dot;
 
     m_heading_to_node = CoreLib::atan2(C6, Csl);
@@ -244,11 +244,11 @@ int daIbl_c::advance_path()
     }
     if (C6 != 0) {
         if (C6 < 0)
-            sA = -1;
+            sin_a = -1;
         else
-            sA = 1;
+            sin_a = 1;
     } else {
-        sA = 0;
+        sin_a = 0;
     }
     if (C7 != 0) {
         if (C7 < 0)
@@ -267,7 +267,7 @@ int daIbl_c::advance_path()
         s_b = 0;
     }
 
-    dot = s6 * sA + s7 * ssl + s8 * s_b;
+    dot = s6 * sin_a + s7 * ssl + s8 * s_b;
     if (dot <= 0) {
         int v = m_next_node_pos.x;
         m_prev_node_pos.x = v;

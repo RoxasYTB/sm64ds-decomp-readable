@@ -846,7 +846,7 @@ int daJango_c::handle_cylinder_hit()
             return change_state(s_hurt_state);
         if ((fl & JANGO_HIT_FLAGS_FROM_PLAYER) != 0)
             return change_state(s_hurt_state);
-        isPlayer = (enum Bool)(pl->actorID == ACTOR_PLAYER);
+        isPlayer = (enum Bool)(pl->actor_id_value == ACTOR_PLAYER);
         if (isPlayer) {
             if (bumped_underneath_by_player(*pl) == 1 || pl->m_is_metal == 1 || pl->is_on_shell() == 1)
                 return change_state(s_hurt_state);
@@ -859,7 +859,7 @@ int daJango_c::handle_cylinder_hit()
     pl = (daPly_c*)dActor_c::find_with_id(id);
     if (pl == 0)
         return (int)pl;
-    isPlayer = (enum Bool)(pl->actorID == ACTOR_PLAYER);
+    isPlayer = (enum Bool)(pl->actor_id_value == ACTOR_PLAYER);
     if (!isPlayer)
         return (int)isPlayer;
     state = &s_swoop_state;

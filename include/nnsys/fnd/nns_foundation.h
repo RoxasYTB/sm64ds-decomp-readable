@@ -8,8 +8,8 @@ extern "C" {
 #endif
 
 typedef struct NNSFndLink {
-    void* prevObject;
-    void* nextObject;
+    void* prev_object;
+    void* next_object;
 } NNSFndLink;
 
 typedef struct NNSFndList {
@@ -110,7 +110,7 @@ u32 NNS_FndGetAllocatableSizeForFrmHeapEx(NNSFndHeapHandle heap, int alignment);
 int NNS_FndRecordStateForFrmHeap(NNSFndHeapHandle heap, u32 tagName);
 int NNS_FndFreeByStateToFrmHeap(NNSFndHeapHandle heap, u32 tagName);
 u32 NNS_FndAdjustFrmHeap(NNSFndHeapHandle heap);
-u32 NNS_FndResizeForMBlockFrmHeap(NNSFndHeapHandle heap, void* memBlock, u32 newSize);
+u32 NNS_FndResizeForMBlockFrmHeap(NNSFndHeapHandle heap, void* memBlock, u32 new_size);
 
 #ifdef __cplusplus
 }

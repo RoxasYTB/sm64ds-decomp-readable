@@ -707,7 +707,7 @@ static inline int is_kuppa_script_running()
 
 static inline int IsPlayer(dActor_c* actor)
 {
-    return actor->actorID == CAM_ACTOR_ID_PLAYER;
+    return actor->actor_id_value == CAM_ACTOR_ID_PLAYER;
 }
 
 static inline int is_snow_weather_level()
@@ -3219,7 +3219,7 @@ int dCamera_c::keep_pos_out_of_walls()
 
     {
         dActor_c* p = m_target_player;
-        int b = p->actorID;
+        int b = p->actor_id_value;
         b = b == CAM_ACTOR_ID_PLAYER;
         if (b != false) {
             if (((daPly_c*)p)->is_falling_out_of_level() != 0)
@@ -3426,7 +3426,7 @@ void dCamera_c::prepare_bg_ch(dBgCh& bg_ch)
     enum Bool is_type;
     bg_ch.stop_ignoring_vanish_surfaces();
     owner = (daPly_c*)m_target_player;
-    is_type = (enum Bool)(owner->actorID == CAM_ACTOR_ID_PLAYER);
+    is_type = (enum Bool)(owner->actor_id_value == CAM_ACTOR_ID_PLAYER);
     if (is_type && owner->m_is_vanish != 0) {
         bg_ch.start_ignoring_vanish_surfaces();
     }

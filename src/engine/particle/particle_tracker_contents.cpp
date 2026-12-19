@@ -16,12 +16,12 @@ bool dPa_c::level_c::LevelEmitter::entry(
     if (m_emitter == 0)
         return false;
     if (name_id == 0x52 || name_id == 0x50) {
-        if (m_emitter->polygonIDs.min <= PA_FIXED_POLYGON_ID
-            && m_emitter->polygonIDs.max >= PA_FIXED_POLYGON_ID)
-            m_emitter->polygonIDs.current = PA_FIXED_POLYGON_ID;
+        if (m_emitter->polygon_ids.min <= PA_FIXED_POLYGON_ID
+            && m_emitter->polygon_ids.max >= PA_FIXED_POLYGON_ID)
+            m_emitter->polygon_ids.current = PA_FIXED_POLYGON_ID;
     }
-    m_saved_callback_value = data.callbackValue;
-    data.callbackValue = 0;
+    m_saved_callback_value = data.callback_value;
+    data.callback_value = 0;
     if (direction != 0) {
         ParticleFx::EffectSystem* created_system = m_emitter;
         created_system->direction.x = direction->x;
@@ -42,7 +42,7 @@ bool dPa_c::level_c::LevelEmitter::entry(
 void dPa_c::level_c::LevelEmitter::release_all()
 {
     ParticleFx::EffectSystemDef::PoolData& data = *g_particle_control->m_manager->m_definitions[m_name_id].data;
-    data.callbackValue = m_saved_callback_value;
+    data.callback_value = m_saved_callback_value;
     m_emitter->terminate = 1;
     m_id = 0;
 }

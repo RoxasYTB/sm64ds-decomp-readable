@@ -119,7 +119,7 @@ void daBasabasa_c::check_touch()
         return;
     }
 
-    isPlayer = (p->actorID == ACTOR_PLAYER);
+    isPlayer = (p->actor_id_value == ACTOR_PLAYER);
     if (isPlayer == 0)
         return;
 

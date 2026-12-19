@@ -10,7 +10,7 @@ void GX_InitGXState(void)
     g_gx_state.tex = 0;
     g_gx_state.texPltt = 0;
     g_gx_state.clrImg = 0;
-    g_gx_state.bgExtPltt = 0;
+    g_gx_state.bg_ext_pltt = 0;
     g_gx_state.objExtPltt = 0;
     g_gx_state.sub_bg = 0;
     g_gx_state.sub_obj = 0;

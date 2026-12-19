@@ -78,7 +78,7 @@ HolheiState s_throw_state = { &daHolhei_c::st_throw_init, &daHolhei_c::st_throw_
 
 static inline int is_player_actor(dActor_c* actor)
 {
-    return actor->actorID == ACTOR_PLAYER;
+    return actor->actor_id_value == ACTOR_PLAYER;
 }
 
 static inline int is_flag_set(dActor_c* actor, u32 bit)

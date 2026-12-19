@@ -174,7 +174,7 @@ void daNknk_c::on_turn_into_egg(daPly_c& player)
 
 s32 daNknk_c::on_aimed_at_with_egg()
 {
-    unsigned short v = actorID;
+    unsigned short v = actor_id_value;
     int r;
     if (v == ACTOR_NOKONOKO)
         r = 1;
@@ -208,7 +208,7 @@ int daNknk_c::init_resources()
     if (m_shadow_model.init_cylinder() == 0)
         return 0;
 
-    is_special = actorID == ACTOR_NOKONOKO_S;
+    is_special = actor_id_value == ACTOR_NOKONOKO_S;
     if (is_special) {
         m_koopa_variant = KOOPA_VARIANT_SMALL;
         m_anim_speed = FX32_CONST(2);
@@ -386,7 +386,7 @@ void daNknk_c::on_pending_destroy()
 
 int daNknk_c::cleanup_resources()
 {
-    int b = actorID == ACTOR_NOKONOKO_S;
+    int b = actor_id_value == ACTOR_NOKONOKO_S;
     if (b == 0) {
         s_nknk_shell_model_files[m_model_index]->release();
     }
@@ -610,7 +610,7 @@ void daNknk_c::update_dive()
         if (md_cc_c.other_owner != 0) {
             found = dActor_c::find_with_id(md_cc_c.other_owner);
             if (found != 0) {
-                int t = found->actorID;
+                int t = found->actor_id_value;
                 t = (t == 0x11d);
                 if (t != 0)
                     match = 1;
@@ -863,7 +863,7 @@ void daNknk_c::handle_collision()
         FxVec3 pl_pos;
         FxVec3 hurt_from;
         int isPlayer;
-        isPlayer = (player->actorID == ACTOR_PLAYER) ? 1 : turnAround;
+        isPlayer = (player->actor_id_value == ACTOR_PLAYER) ? 1 : turnAround;
         if (isPlayer != 0) {
             if (player->m_is_metal != 0) {
                 if (m_koopa_variant == KOOPA_VARIANT_SHELL) {
@@ -1052,7 +1052,7 @@ void daNknk_c::spawn_footstep_dust(unsigned int a1, unsigned int a2, unsigned in
         pos.x = m_pos.x;
         pos.y = m_pos.y;
         pos.z = m_pos.z;
-        iscb = actorID == ACTOR_NOKONOKO;
+        iscb = actor_id_value == ACTOR_NOKONOKO;
         k = iscb ? NKNK_DUST_OFFSET_NOKONOKO : NKNK_DUST_OFFSET_SMALL;
         pos.y = pos.y + (k << 12);
         if (h <= a2) {
@@ -1071,11 +1071,11 @@ void daNknk_c::spawn_footstep_dust(unsigned int a1, unsigned int a2, unsigned in
         ps = ParticleFx::EffectSystem::from_unique_id(uid);
         if (ps == 0)
             return;
-        iscb2 = actorID == ACTOR_NOKONOKO;
+        iscb2 = actor_id_value == ACTOR_NOKONOKO;
         if (iscb2)
-            ps->callbackScale = (short)FX_MUL(ps->callbackScale, FX32_CONST(0.5));
+            ps->callback_scale = (short)FX_MUL(ps->callback_scale, FX32_CONST(0.5));
         else
-            ps->callbackScale = (short)FX_MUL(ps->callbackScale, FX32_CONST(0.3125));
+            ps->callback_scale = (short)FX_MUL(ps->callback_scale, FX32_CONST(0.3125));
     } else {
         m_footstep = 0;
     }
@@ -1095,7 +1095,7 @@ void daNknk_c::spawn_landing_dust()
     pos.y = m_pos.y;
     pos.z = m_pos.z;
 
-    t = actorID;
+    t = actor_id_value;
     t = t == ACTOR_NOKONOKO;
     {
         int z_arg = pos.z;
@@ -1127,16 +1127,16 @@ void daNknk_c::spawn_landing_dust()
         return;
 
     {
-        int t2 = actorID;
+        int t2 = actor_id_value;
         t2 = t2 == ACTOR_NOKONOKO;
         if (t2 != 0) {
-            int v = particle->callbackScale;
+            int v = particle->callback_scale;
             int r = FX_MUL(v, FX32_CONST(0.5));
-            particle->callbackScale = (short)r;
+            particle->callback_scale = (short)r;
         } else {
-            int v = particle->callbackScale;
+            int v = particle->callback_scale;
             int r = FX_MUL(v, FX32_CONST(0.3125));
-            particle->callbackScale = (short)r;
+            particle->callback_scale = (short)r;
         }
     }
 }

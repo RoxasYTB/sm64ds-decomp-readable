@@ -8,24 +8,24 @@ struct ScaleAnim {
     unsigned char out;
 };
 
-void spl_anim_scale(SplElement* ptcl, SplParticleDef* def, int lifeRate)
+void spl_anim_scale(SplElement* ptcl, SplParticleDef* def, int life_rate)
 {
     struct ScaleAnim* anim = def->scaleAnim;
     unsigned char in = anim->in;
     unsigned char out = anim->out;
-    if (lifeRate < in) {
+    if (life_rate < in) {
         short start = anim->start;
-        ptcl->animScale = start + lifeRate * (anim->mid - start) / in;
+        ptcl->anim_scale = start + life_rate * (anim->mid - start) / in;
         return;
     }
-    if (lifeRate < out) {
-        ptcl->animScale = anim->mid;
+    if (life_rate < out) {
+        ptcl->anim_scale = anim->mid;
         return;
     }
     {
         short end = anim->end;
-        ptcl->animScale
-                = end + (lifeRate - SPL_LIFE_RATE_MAX) * (end - anim->mid) / (SPL_LIFE_RATE_MAX - out);
+        ptcl->anim_scale
+                = end + (life_rate - SPL_LIFE_RATE_MAX) * (end - anim->mid) / (SPL_LIFE_RATE_MAX - out);
     }
 }
 
@@ -38,12 +38,12 @@ void spl_anim_color(SplElement* ptcl, SplParticleDef* data, int age)
     u8 stop3 = ramp->stop3;
 
     if (age < stop1) {
-        ptcl->color = ramp->startColor;
+        ptcl->color = ramp->start_color;
         return;
     }
     if (age < stop2) {
         u16 hi_color = header->color;
-        u16 lo_color = ramp->startColor;
+        u16 lo_color = ramp->start_color;
         int red_hi = hi_color & SPL_RGB555_CHANNEL_MASK;
         int red_lo = lo_color & SPL_RGB555_CHANNEL_MASK;
         int green_hi_raw = hi_color >> 5;
@@ -125,25 +125,25 @@ struct AlphaAnim {
     u8 out;
 };
 
-void spl_anim_alpha(struct SplAlphaView* ptcl, SplParticleDef* def, int lifeRate)
+void spl_anim_alpha(struct SplAlphaView* ptcl, SplParticleDef* def, int life_rate)
 {
     struct AlphaAnim* anim = def->alphaAnim;
     int in = anim->in;
     int out = anim->out;
     int value;
-    if (lifeRate < in) {
+    if (life_rate < in) {
         int start = anim->alpha.start;
         int mid = anim->alpha.mid;
         int difference = mid - start;
-        int step = lifeRate * difference / in;
+        int step = life_rate * difference / in;
         value = step + start;
-    } else if (lifeRate < out) {
+    } else if (life_rate < out) {
         value = anim->alpha.mid;
     } else {
         int mid = anim->alpha.mid;
         int end = anim->alpha.end;
         int difference = end - mid;
-        int step = (lifeRate - SPL_LIFE_RATE_MAX) * difference / (SPL_LIFE_RATE_MAX - out);
+        int step = (life_rate - SPL_LIFE_RATE_MAX) * difference / (SPL_LIFE_RATE_MAX - out);
         value = step + end;
     }
     u16* visibility = &ptcl->visibility;
@@ -158,30 +158,30 @@ void spl_anim_alpha(struct SplAlphaView* ptcl, SplParticleDef* def, int lifeRate
                   << 5));
 }
 
-void spl_anim_texture(SplElement* ptcl, SplParticleDef* def, int lifeRate)
+void spl_anim_texture(SplElement* ptcl, SplParticleDef* def, int life_rate)
 {
     struct SplTexAnim* anim = def->texAnim;
     int i;
     for (i = 0; i < anim->param.frameCount; i++) {
-        if (lifeRate < anim->param.step * (i + 1)) {
+        if (life_rate < anim->param.step * (i + 1)) {
             ptcl->texture = anim->textures[i];
             return;
         }
     }
 }
 
-void spl_anim_child_scale(SplElement* ptcl, SplParticleDef* def, int lifeRate)
+void spl_anim_child_scale(SplElement* ptcl, SplParticleDef* def, int life_rate)
 {
     int endScale;
     int delta;
     endScale = def->child->endScale;
-    delta = (endScale - FX32_CONST(1.0)) * (lifeRate - SPL_LIFE_RATE_MAX) / SPL_LIFE_RATE_MAX;
-    ptcl->animScale = endScale + delta;
+    delta = (endScale - FX32_CONST(1.0)) * (life_rate - SPL_LIFE_RATE_MAX) / SPL_LIFE_RATE_MAX;
+    ptcl->anim_scale = endScale + delta;
 }
 
-void spl_anim_child_alpha(struct SplAlphaView* ptcl, void* def, int lifeRate)
+void spl_anim_child_alpha(struct SplAlphaView* ptcl, void* def, int life_rate)
 {
     u16* visibility = &ptcl->visibility;
-    u16 alpha = ((SPL_LIFE_RATE_MAX - lifeRate) * SPL_ALPHA_MAX) / SPL_LIFE_RATE_MAX;
+    u16 alpha = ((SPL_LIFE_RATE_MAX - life_rate) * SPL_ALPHA_MAX) / SPL_LIFE_RATE_MAX;
     *visibility = (*visibility & ~SPL_RGB555_GREEN_MASK) | ((alpha & SPL_RGB555_CHANNEL_MASK) << 5);
 }

@@ -19,7 +19,7 @@ typedef struct Ov007OamRecord {
     u8 affine_mode;
     u8 objMode;
     u8 mosaic;
-    u8 colorMode;
+    u8 color_mode;
     u8 shape;
     u8 size;
     u8 priority;
@@ -78,7 +78,7 @@ MenuSpriteBank* MenuSpriteBank::create_from_file(int sprite_file)
             u32 tile;
             u8 objMode;
             u8 mosaic;
-            u8 colorMode;
+            u8 color_mode;
             u32 palette;
             Ov007OamRecord* oam_record;
             s16 y;
@@ -91,7 +91,7 @@ MenuSpriteBank* MenuSpriteBank::create_from_file(int sprite_file)
             palette = oam_record->palette;
             tile = oam_record->tile;
             affine_index = oam_record->affine_index;
-            colorMode = oam_record->colorMode;
+            color_mode = oam_record->color_mode;
             mosaic = oam_record->mosaic;
             objMode = oam_record->objMode;
             priority = oam_record->priority;
@@ -108,7 +108,7 @@ MenuSpriteBank* MenuSpriteBank::create_from_file(int sprite_file)
                     attrs.attr01 = mode_flip
                             | ((shape_size
                                 | ((y & OAM_Y_MASK)
-                                   | ((affine_index << OAM_AFFINE_INDEX_SHIFT_IN_ATTR01) | (colorMode << 13))
+                                   | ((affine_index << OAM_AFFINE_INDEX_SHIFT_IN_ATTR01) | (color_mode << 13))
                                    | (objMode << 10) | (mosaic << 12)))
                                | ((x & OAM_X_MASK) << OAM_X_SHIFT_IN_ATTR01));
                 }
@@ -120,7 +120,7 @@ MenuSpriteBank* MenuSpriteBank::create_from_file(int sprite_file)
                 } else {
                     attrs.attr01 = mode_flip
                             | ((shape_size
-                                | ((y & OAM_Y_MASK) | (colorMode << 13) | (objMode << 10) | (mosaic << 12)))
+                                | ((y & OAM_Y_MASK) | (color_mode << 13) | (objMode << 10) | (mosaic << 12)))
                                | ((x & OAM_X_MASK) << OAM_X_SHIFT_IN_ATTR01));
                 }
             }

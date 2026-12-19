@@ -363,7 +363,7 @@ void daObjTatefuda_c::on_thrown()
         found = static_cast<daPly_c*>(dActor_c::find_with_id(id));
         if (found != 0) {
             if (found != m_last_holder) {
-                b = (found)->actorID;
+                b = (found)->actor_id_value;
                 b = b == ACTOR_PLAYER;
                 if (b) {
                     vec.x = m_pos.x;
@@ -444,7 +444,7 @@ void daObjTatefuda_c::on_talk()
     struct FxVec3 tgt;
     struct FxVec3 pl_pos;
     daPly_c* player;
-    u16 msgId;
+    u16 msg_id;
     u8* talk_step;
     s32 scale;
     s32 talk;
@@ -452,14 +452,14 @@ void daObjTatefuda_c::on_talk()
     s32 tx, ty, tz;
     s32 my, mz, mx;
     s32 ang;
-    s16 sinV, cosV;
+    s16 sin_v, cos_v;
     s32 param;
 
-    msgId = 0;
+    msg_id = 0;
     param = param1;
     player = m_talking_player;
     if (param != OBJ_TATEFUDA_NO_MSG_PARAM) {
-        msgId = param;
+        msg_id = param;
     }
 
     mx = m_pos.x;
@@ -481,13 +481,13 @@ void daObjTatefuda_c::on_talk()
     tgt.z = tz;
 
     ang = (unsigned short)m_angle.y;
-    sinV = FX_SinIdx(ang >> 4);
-    tx = tx + FX_MUL(scale, sinV);
+    sin_v = FX_SinIdx(ang >> 4);
+    tx = tx + FX_MUL(scale, sin_v);
     tgt.x = tx;
 
     ang = (unsigned short)m_angle.y;
-    cosV = FX_CosIdx(ang >> 4);
-    tz = tz + FX_MUL(scale, cosV);
+    cos_v = FX_CosIdx(ang >> 4);
+    tz = tz + FX_MUL(scale, cos_v);
     tgt.z = tz;
 
     {
@@ -534,11 +534,11 @@ void daObjTatefuda_c::on_talk()
                                 );
                             } else if ((player)->is_sign_anim(SIGN_ANIM_CRAWL_START) != 0
                                        && player->finished_anim() != 0) {
-                                player->show_message2(*this, (s16)msgId, &msg_pos, 0, 1);
+                                player->show_message2(*this, (s16)msg_id, &msg_pos, 0, 1);
                             }
                         } else {
                             player->set_sign_anim(SIGN_ANIM_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
-                            player->show_message2(*this, (s16)msgId, &msg_pos, 0, 1);
+                            player->show_message2(*this, (s16)msg_id, &msg_pos, 0, 1);
                         }
                     }
                     break;
@@ -551,7 +551,7 @@ void daObjTatefuda_c::on_talk()
             break;
     }
 
-    if (g_msg_box_open != 0 && msgId == OBJ_TATEFUDA_MSG_TOUCH_HINT) {
+    if (g_msg_box_open != 0 && msg_id == OBJ_TATEFUDA_MSG_TOUCH_HINT) {
         switch (g_msg_state) {
             case OBJ_TATEFUDA_MSG_STATE_SCROLL:
                 g_show_touch_screen_arrows = 1;
@@ -570,7 +570,7 @@ void daObjTatefuda_c::on_talk()
 
 static inline int is_player_actor(dActor_c* actor)
 {
-    return actor->actorID == ACTOR_PLAYER;
+    return actor->actor_id_value == ACTOR_PLAYER;
 }
 
 int daObjTatefuda_c::try_start_talk()
@@ -679,7 +679,7 @@ void daObjTatefuda_c::on_ground_pounded(dActor_c& other)
 
 static inline int is_actor_id(dActor_c* actor, int id)
 {
-    return actor->actorID == id;
+    return actor->actor_id_value == id;
 }
 
 void daObjTatefuda_c::on_attacked1(dActor_c& other)

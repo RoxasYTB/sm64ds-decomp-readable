@@ -299,17 +299,17 @@ extern void SND_SetupChannelPcm(
 extern void SND_SetChannelVolume(u32 chn_bit_mask, s32 volume, s32 chn_data_shift);
 extern void SND_UnlockChannel(u32 chn_bit_mask, u32 flags);
 extern void SND_LockChannel(u32 chn_bit_mask, u32 flags);
-extern void SND_SetTrackMute(s32 player, u32 trackBitMask, int flag);
+extern void SND_SetTrackMute(s32 player, u32 track_bit_mask, int flag);
 extern void SND_SetupAlarm(s32 alarm, u32 tick, u32 period, SNDAlarmCallback cb, void* userData);
 extern void
 SND_SetupCapture(s32 capture, s32 format, void* bufferPtr, u32 length, int loop_flag, s32 in, s32 out);
 extern void SND_StopTimer(u32 chn_bit_mask, u32 cap_bit_mask, u32 alarm_bit_mask, u32 flags);
 extern void SND_StartTimer(u32 chn_bit_mask, u32 cap_bit_mask, u32 alarm_bit_mask, u32 flags);
-extern void SND_SetTrackModSpeed(s32 player, u32 trackBitMask, s32 speed);
-extern void SND_SetTrackModDepth(s32 player, u32 trackBitMask, s32 depth);
-extern void SND_SetTrackPan(s32 player, u32 trackBitMask, s32 pan);
-extern void SND_SetTrackPitch(s32 player, u32 trackBitMask, s32 pitch);
-extern void SND_SetTrackVolume(s32 player, u32 trackBitMask, s32 volume);
+extern void SND_SetTrackModSpeed(s32 player, u32 track_bit_mask, s32 speed);
+extern void SND_SetTrackModDepth(s32 player, u32 track_bit_mask, s32 depth);
+extern void SND_SetTrackPan(s32 player, u32 track_bit_mask, s32 pan);
+extern void SND_SetTrackPitch(s32 player, u32 track_bit_mask, s32 pitch);
+extern void SND_SetTrackVolume(s32 player, u32 track_bit_mask, s32 volume);
 extern void SND_SetPlayerChannelPriority(s32 player, s32 prio);
 extern void SND_SetPlayerVolume(s32 player, s32 volume);
 extern void SND_SetPlayerTempoRatio(s32 player, s32 ratio);
@@ -352,7 +352,7 @@ extern void force_stop_seq(NNSSndSeqPlayer* player);
 extern void insert_prio_list(NNSSndSeqPlayer* self);
 extern void insert_player_list(NNSFndList* list, NNSSndSeqPlayer* player);
 extern void init_player(NNSSndSeqPlayer* player);
-extern struct SndHeap* NNSi_SndPlayerAllocHeap(int playerNo, NNSSndSeqPlayer* player);
+extern struct SndHeap* NNSi_SndPlayerAllocHeap(int player_no, NNSSndSeqPlayer* player);
 extern void NNSi_SndPlayerPause(NNSSndSeqPlayer* player, int flag);
 extern void NNSi_SndPlayerStopSeq(NNSSndSeqPlayer* player, int fade_frames);
 extern int NNSi_SndPlayerStartSeq(
@@ -367,7 +367,7 @@ extern void NNS_SndHandleInit(NNSSndHandle* handle);
 extern void NNS_SndPlayerPauseByPlayerNo(int idx, int val);
 extern void NNS_SndPlayerStopSeqByPlayerNo(int idx, int arg1);
 extern void NNS_SndPlayerStopSeq(NNSSndHandle* handle, int fade);
-extern int NNS_SndPlayerCreateHeap(int playerNo, struct SndHeap* heap, u32 size);
+extern int NNS_SndPlayerCreateHeap(int player_no, struct SndHeap* heap, u32 size);
 extern void NNSi_SndPlayerMain(void);
 extern void NNSi_SndPlayerInit(void);
 extern void sound_stream_release(struct C* c);
@@ -447,13 +447,13 @@ extern int NNS_SndArcLoadSeqEx(unsigned int id, int flags, struct SndHeap* heap)
 extern int NNS_SndArcLoadWaveArc(u32 id, struct SndHeap* heap);
 extern int NNS_SndArcLoadSeqArc(u32 id, struct SndHeap* heap);
 extern int NNS_SndArcLoadGroup(unsigned int id, struct SndHeap* heap);
-extern struct SndHeap* alloc_cleared_player_heap(int playerNo, NNSSndSeqPlayer* player);
+extern struct SndHeap* alloc_cleared_player_heap(int player_no, NNSSndSeqPlayer* player);
 extern void loaded_wave_arc_dispose_callback(void* mem, u32 size, u32 data1, u32 data2);
 extern void loaded_bank_dispose_callback(void* mem, u32 size, u32 data1, u32 data2);
 extern void loaded_seq_dispose_callback(void* mem, u32 size, u32 data1, u32 data2);
 extern int snd_arc_player_start_seq_arc(
         NNSSndHandle* handle,
-        int playerNo,
+        int player_no,
         unsigned int bank_no,
         int player_prio,
         struct Elem* seq,
@@ -463,7 +463,7 @@ extern int snd_arc_player_start_seq_arc(
 );
 extern int snd_arc_player_start_seq(
         NNSSndHandle* handle,
-        int playerNo,
+        int player_no,
         unsigned int bank_no,
         int player_prio,
         Audio::SoundSeqInfoEntry* info,
@@ -722,7 +722,7 @@ extern "C" int NNS_SndArcPlayerStartSeqArc(void* handle, u32 seqArcNo, int index
 }
 
 extern "C" int NNS_SndArcPlayerStartSeqArcEx(
-        NNSSndHandle* handle, int playerNo, int bank_no, int player_prio, int seqArcNo, int index
+        NNSSndHandle* handle, int player_no, int bank_no, int player_prio, int seqArcNo, int index
 )
 {
     struct SndArchiveInfo* info;
@@ -741,14 +741,14 @@ extern "C" int NNS_SndArcPlayerStartSeqArcEx(
         player_prio = seq->player_priority;
     if (bank_no < 0)
         bank_no = seq->bank_id;
-    if (playerNo < 0)
-        playerNo = seq->player_number;
-    return snd_arc_player_start_seq_arc(handle, playerNo, bank_no, player_prio, seq, arc, seqArcNo, index);
+    if (player_no < 0)
+        player_no = seq->player_number;
+    return snd_arc_player_start_seq_arc(handle, player_no, bank_no, player_prio, seq, arc, seqArcNo, index);
 }
 
 extern "C" int snd_arc_player_start_seq(
         NNSSndHandle* handle,
-        int playerNo,
+        int player_no,
         unsigned int bank_no,
         int player_prio,
         Audio::SoundSeqInfoEntry* info,
@@ -767,13 +767,13 @@ extern "C" int snd_arc_player_start_seq(
     if (bank == 0)
         return 0;
 
-    player = NNSi_SndPlayerAllocSeqPlayer(handle, playerNo, player_prio);
+    player = NNSi_SndPlayerAllocSeqPlayer(handle, player_no, player_prio);
     if (player == 0)
         return 0;
 
     bank_data = NNS_SndArcGetFileAddress(bank->fileId);
     if (bank_data == 0) {
-        heap = alloc_cleared_player_heap(playerNo, player);
+        heap = alloc_cleared_player_heap(player_no, player);
         if (heap == 0) {
             NNSi_SndPlayerFreeSeqPlayer(player);
             return 0;
@@ -797,7 +797,7 @@ extern "C" int snd_arc_player_start_seq(
             wave_arc = NNS_SndArcGetFileAddress(wave_arc_info->fileId);
             if (wave_arc == 0) {
                 if (heap == 0) {
-                    heap = alloc_cleared_player_heap(playerNo, player);
+                    heap = alloc_cleared_player_heap(player_no, player);
                     if (heap == 0) {
                         NNSi_SndPlayerFreeSeqPlayer(player);
                         return 0;
@@ -818,7 +818,7 @@ extern "C" int snd_arc_player_start_seq(
     seq_data = NNS_SndArcGetFileAddress(info->fileId);
     if (seq_data == 0) {
         if (heap == 0) {
-            heap = alloc_cleared_player_heap(playerNo, player);
+            heap = alloc_cleared_player_heap(player_no, player);
             if (heap == 0) {
                 NNSi_SndPlayerFreeSeqPlayer(player);
                 return 0;
@@ -842,7 +842,7 @@ extern "C" int snd_arc_player_start_seq(
 
 extern "C" int snd_arc_player_start_seq_arc(
         NNSSndHandle* handle,
-        int playerNo,
+        int player_no,
         unsigned int bank_no,
         int player_prio,
         struct Elem* seq,
@@ -859,7 +859,7 @@ extern "C" int snd_arc_player_start_seq_arc(
     bank = Audio::SoundBankInfoEntry::get_with_id(bank_no);
     if (bank == 0)
         return 0;
-    player = NNSi_SndPlayerAllocSeqPlayer(handle, playerNo, player_prio);
+    player = NNSi_SndPlayerAllocSeqPlayer(handle, player_no, player_prio);
     if (player == 0)
         return 0;
     bank_data = NNS_SndArcGetFileAddress(bank->fileId);
@@ -911,9 +911,9 @@ extern "C" void loaded_wave_arc_dispose_callback(void* mem, u32 size, u32 data1,
     SND_DestroyWaveArc((struct SNDWaveArc*)mem);
 }
 
-extern "C" struct SndHeap* alloc_cleared_player_heap(int playerNo, NNSSndSeqPlayer* player)
+extern "C" struct SndHeap* alloc_cleared_player_heap(int player_no, NNSSndSeqPlayer* player)
 {
-    struct SndHeap* heap = NNSi_SndPlayerAllocHeap(playerNo, player);
+    struct SndHeap* heap = NNSi_SndPlayerAllocHeap(player_no, player);
     if (heap) {
         NNS_SndHeapClear(heap);
     }
@@ -1951,7 +1951,7 @@ extern "C" void NNSi_SndPlayerInit(void)
     NNS_FndInitList(&s_free_list, 0x14);
     for (i = 0; i < 16; i++) {
         s_seq_player[i].status = 0;
-        s_seq_player[i].playerNo = (unsigned char)i;
+        s_seq_player[i].player_no = (unsigned char)i;
         NNS_FndAppendListObject(&s_free_list, &s_seq_player[i]);
     }
     for (i = 0; i < 32; i++) {
@@ -1980,7 +1980,7 @@ extern "C" void NNSi_SndPlayerMain(void)
                 node->startFlag = 1;
             }
         }
-        if (node->startFlag != 0 && (mask & (1 << node->playerNo)) == 0) {
+        if (node->startFlag != 0 && (mask & (1 << node->player_no)) == 0) {
             shutdown_player(node);
         } else {
             int t1, t2, t3;
@@ -1995,7 +1995,7 @@ extern "C" void NNSi_SndPlayerMain(void)
                 v = 0;
             }
             if (v != node->volume) {
-                SND_SetPlayerVolume(node->playerNo, v);
+                SND_SetPlayerVolume(node->player_no, v);
                 node->volume = v;
             }
             if (node->status == 2) {
@@ -2013,7 +2013,7 @@ void Audio::SeqPlayer::set_playable_seq_count(int index, int count)
     s_player[index].m_playable_seq_count = (unsigned short)count;
 }
 
-extern "C" int NNS_SndPlayerCreateHeap(int playerNo, struct SndHeap* heap, u32 size)
+extern "C" int NNS_SndPlayerCreateHeap(int player_no, struct SndHeap* heap, u32 size)
 {
     NNSSndPlayerHeap* block;
     struct SndHeap* seq_heap;
@@ -2023,13 +2023,13 @@ extern "C" int NNS_SndPlayerCreateHeap(int playerNo, struct SndHeap* heap, u32 s
     if (!block)
         return 0;
     block->player = 0;
-    block->player_index = playerNo;
+    block->player_index = player_no;
     block->heap = 0;
     seq_heap = NNS_SndHeapCreate((u32)(block + 1), size);
     if (!seq_heap)
         return 0;
     block->heap = seq_heap;
-    NNS_FndAppendListObject(&s_player[playerNo].m_lists[1], block);
+    NNS_FndAppendListObject(&s_player[player_no].m_lists[1], block);
     return 1;
 }
 
@@ -2107,57 +2107,57 @@ extern "C" void NNS_SndPlayerSetChannelPriority(NNSSndHandle* handle, int priori
 {
     NNSSndSeqPlayer* player = handle->player;
     if (player)
-        SND_SetPlayerChannelPriority(player->playerNo, priority);
+        SND_SetPlayerChannelPriority(player->player_no, priority);
 }
 
-extern "C" void NNS_SndPlayerSetTrackMute(NNSSndHandle* handle, int trackBitMask, int flag)
+extern "C" void NNS_SndPlayerSetTrackMute(NNSSndHandle* handle, int track_bit_mask, int flag)
 {
     NNSSndSeqPlayer* player = handle->player;
     if (player)
-        SND_SetTrackMute(player->playerNo, trackBitMask, flag);
+        SND_SetTrackMute(player->player_no, track_bit_mask, flag);
 }
 
-extern "C" void NNS_SndPlayerSetTrackVolume(NNSSndHandle* handle, int trackBitMask, int volume)
+extern "C" void NNS_SndPlayerSetTrackVolume(NNSSndHandle* handle, int track_bit_mask, int volume)
 {
     NNSSndSeqPlayer* player = handle->player;
     if (player == 0)
         return;
-    SND_SetTrackVolume(player->playerNo, trackBitMask, SNDi_DecibelTable[volume]);
+    SND_SetTrackVolume(player->player_no, track_bit_mask, SNDi_DecibelTable[volume]);
 }
 
-extern "C" void NNS_SndPlayerSetTrackPitch(NNSSndHandle* handle, int trackBitMask, int pitch)
+extern "C" void NNS_SndPlayerSetTrackPitch(NNSSndHandle* handle, int track_bit_mask, int pitch)
 {
     NNSSndSeqPlayer* player = handle->player;
     if (player)
-        SND_SetTrackPitch(player->playerNo, trackBitMask, pitch);
+        SND_SetTrackPitch(player->player_no, track_bit_mask, pitch);
 }
 
-extern "C" void NNS_SndPlayerSetTrackPan(NNSSndHandle* handle, int trackBitMask, int pan)
+extern "C" void NNS_SndPlayerSetTrackPan(NNSSndHandle* handle, int track_bit_mask, int pan)
 {
     NNSSndSeqPlayer* player = handle->player;
     if (player)
-        SND_SetTrackPan(player->playerNo, trackBitMask, pan);
+        SND_SetTrackPan(player->player_no, track_bit_mask, pan);
 }
 
-extern "C" void NNS_SndPlayerSetTrackModDepth(NNSSndHandle* handle, int trackBitMask, int depth)
+extern "C" void NNS_SndPlayerSetTrackModDepth(NNSSndHandle* handle, int track_bit_mask, int depth)
 {
     NNSSndSeqPlayer* player = handle->player;
     if (player)
-        SND_SetTrackModDepth(player->playerNo, trackBitMask, depth);
+        SND_SetTrackModDepth(player->player_no, track_bit_mask, depth);
 }
 
-extern "C" void NNS_SndPlayerSetTrackModSpeed(NNSSndHandle* handle, int trackBitMask, int speed)
+extern "C" void NNS_SndPlayerSetTrackModSpeed(NNSSndHandle* handle, int track_bit_mask, int speed)
 {
     NNSSndSeqPlayer* player = handle->player;
     if (player)
-        SND_SetTrackModSpeed(player->playerNo, trackBitMask, speed);
+        SND_SetTrackModSpeed(player->player_no, track_bit_mask, speed);
 }
 
 extern "C" void NNS_SndPlayerSetTempoRatio(NNSSndHandle* handle, int ratio)
 {
     NNSSndSeqPlayer* player = handle->player;
     if (player)
-        SND_SetPlayerTempoRatio(player->playerNo, ratio);
+        SND_SetPlayerTempoRatio(player->player_no, ratio);
 }
 
 extern "C" void NNS_SndPlayerSetSeqNo(NNSSndHandle* handle, int seqNo)
@@ -2176,7 +2176,7 @@ extern "C" void NNS_SndPlayerSetSeqArcNo(NNSSndHandle* handle, int seqArcNo, int
         return;
     handle->player->seqType = 2;
     handle->player->seqNo = seqArcNo;
-    handle->player->seqArcIndex = index;
+    handle->player->seq_arc_index = index;
 }
 
 extern "C" NNSSndSeqPlayer* NNSi_SndPlayerAllocSeqPlayer(NNSSndHandle* handle, int player_idx, int prio)
@@ -2211,7 +2211,7 @@ extern "C" int NNSi_SndPlayerStartSeq(
         NNSSndSeqPlayer* player, const void* seq_data, u32 seq_offset, struct SNDBankData* bank
 )
 {
-    SND_StartSeq(player->playerNo, seq_data, seq_offset, bank);
+    SND_StartSeq(player->player_no, seq_data, seq_offset, bank);
     init_player(player);
     player->commandTag = SND_GetCurrentCommandTag();
     player->status = 1;
@@ -2239,13 +2239,13 @@ extern "C" void NNSi_SndPlayerPause(NNSSndSeqPlayer* player, int flag)
         return;
     if (flag == player->pauseFlag)
         return;
-    SND_PauseSeq(player->playerNo, flag);
+    SND_PauseSeq(player->player_no, flag);
     player->pauseFlag = (unsigned char)flag;
 }
 
-extern "C" struct SndHeap* NNSi_SndPlayerAllocHeap(int playerNo, NNSSndSeqPlayer* player)
+extern "C" struct SndHeap* NNSi_SndPlayerAllocHeap(int player_no, NNSSndSeqPlayer* player)
 {
-    SoundPlaybackRecord* record = &s_player[playerNo];
+    SoundPlaybackRecord* record = &s_player[player_no];
     NNSSndPlayerHeap* block = (NNSSndPlayerHeap*)NNS_FndGetNextListObject(&record->m_lists[1], 0);
     if (block == 0)
         return 0;
@@ -2302,7 +2302,7 @@ extern "C" void insert_prio_list(NNSSndSeqPlayer* self)
 
 extern "C" void force_stop_seq(NNSSndSeqPlayer* player)
 {
-    SND_StopSeq(player->playerNo);
+    SND_StopSeq(player->player_no);
     shutdown_player(player);
 }
 

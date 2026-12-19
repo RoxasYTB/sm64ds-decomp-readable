@@ -1218,7 +1218,7 @@ void picker_scene_update_edit(void)
 
 void picker_scene_create(int mode, int drawing_index)
 {
-    int centerY, size, sprite_mode, start_alpha;
+    int center_y, size, sprite_mode, start_alpha;
     int i;
     MenuSprite* sprite;
     MenuSprite* item_sprite;
@@ -1255,7 +1255,7 @@ void picker_scene_create(int mode, int drawing_index)
     s_picker_scene->tweens[1] = tween_create(&s_picker_scene->tween_out[1]);
 
     start_alpha = 0;
-    centerY = FX32_CONST(96);
+    center_y = FX32_CONST(96);
     size = PICKER_BOARD_SIZE;
     sprite_mode = 1;
 
@@ -1276,7 +1276,7 @@ void picker_scene_create(int mode, int drawing_index)
         sprite->repeat_v = PICKER_BOARD_REPEAT;
         sprite->repeat_u = sprite->repeat_v;
         sprite->screen_x = FX32_CONST(128);
-        sprite->screen_y = centerY;
+        sprite->screen_y = center_y;
         sprite->width = (s16)size;
         sprite->height = (s16)size;
         sprite->alpha = start_alpha;

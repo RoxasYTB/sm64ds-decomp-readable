@@ -45,7 +45,7 @@ daObjBk_Kabe_c::~daObjBk_Kabe_c()
 
 static inline int is_actor_id(dActor_c* actor, int id)
 {
-    return actor->actorID == id;
+    return actor->actor_id_value == id;
 }
 
 void daObjBk_Kabe_c::kill()
@@ -104,7 +104,7 @@ int daObjBk_Kabe_c::behavior()
 
 int daObjBk_Kabe_c::init_resources()
 {
-    int is_breakable = actorID == BREAKABLE_ACTOR;
+    int is_breakable = actor_id_value == BREAKABLE_ACTOR;
     if (is_breakable) {
         m_variant = 0;
         mStarId = param1;

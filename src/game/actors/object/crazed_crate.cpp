@@ -51,7 +51,7 @@ s32 daBttBk_c::on_yoshi_try_eat()
 
 static inline int is_player_actor(dActor_c* actor)
 {
-    return actor->actorID == ACTOR_PLAYER;
+    return actor->actor_id_value == ACTOR_PLAYER;
 }
 
 static inline int is_being_eaten(dActor_c* actor)

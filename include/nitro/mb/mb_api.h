@@ -19,7 +19,7 @@ typedef struct {
         u16 basic;
         u16 support;
     } rateSet;
-    u16 beaconPeriod;
+    u16 beacon_period;
     u16 dtimPeriod;
     u16 channel;
     u16 cfpPeriod;

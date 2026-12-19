@@ -78,7 +78,7 @@ struct fBase_c {
 
     u32 unique_id;
     u32 param1;
-    u16 actorID;
+    u16 actor_id_value;
     u8 alive_state;
     u8 should_be_killed;
 
@@ -153,7 +153,7 @@ struct fBase_c {
     void** vtable;
     u32 unique_id;
     u32 param1;
-    u16 actorID;
+    u16 actor_id_value;
     u8 alive_state;
     u8 should_be_killed;
     u8 m_defer_execute;

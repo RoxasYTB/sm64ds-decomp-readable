@@ -100,7 +100,7 @@ struct dActor_c : dBase_c {
     bool is_player_in_range(s32 max_dist);
     bool is_player_in_range(const FxVec3& pos, s32 max_dist);
 
-    static dActor_c* find_with_actor_id(u32 actorID, dActor_c* after);
+    static dActor_c* find_with_actor_id(u32 actor_id_value, dActor_c* after);
     static dActor_c* next_after(const dActor_c* after);
 
     void update_pos_with_horz_speed_and_ang();
@@ -161,10 +161,10 @@ struct dActor_c : dBase_c {
 
     dActor_c* spawn_number(const FxVec3& pos, u32 value, bool pack_low_nibble, u16 delay, dActor_c* owner);
     void give_player_coins(daPly_c& player, u8 count, u32 coin_kind);
-    dActor_c* closest_with_actor_id(u32 actorID);
+    dActor_c* closest_with_actor_id(u32 actor_id_value);
 
     static dActor_c*
-    spawn(u32 actorID,
+    spawn(u32 actor_id_value,
           u32 spawn_param,
           const FxVec3& pos,
           const Vector316* rot,
@@ -193,7 +193,7 @@ struct dActor_c {
     void** vtable;
     u32 unique_id;
     u32 param1;
-    u16 actorID;
+    u16 actor_id_value;
     u8 alive_state;
     u8 should_be_killed;
     u8 pad_010[0x4];

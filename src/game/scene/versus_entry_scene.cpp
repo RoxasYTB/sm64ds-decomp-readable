@@ -190,15 +190,15 @@ void dScEntry_c::icon_c::place_at(int type, int index, s16 x, s16 y)
     }
 }
 
-void dScEntry_c::graphCallback_c::init(dScEntry_c* scene, int screenBase)
+void dScEntry_c::graphCallback_c::init(dScEntry_c* scene, int screen_base)
 {
     entry_scene = scene;
-    bg2_screen_base = screenBase;
+    bg2_screen_base = screen_base;
 }
 
-void dScEntry_c::graphCallback_c::set_bg2_screen_base(int screenBase)
+void dScEntry_c::graphCallback_c::set_bg2_screen_base(int screen_base)
 {
-    bg2_screen_base = screenBase;
+    bg2_screen_base = screen_base;
 }
 
 void dScEntry_c::graphCallback_c::queue_bg2_screen(void* screen)

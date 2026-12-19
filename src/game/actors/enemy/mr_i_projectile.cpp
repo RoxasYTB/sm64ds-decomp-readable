@@ -31,7 +31,7 @@ static inline int is_in_yoshi_mouth(dActor_c* actor)
 
 static inline int is_player_actor(dActor_c* actor)
 {
-    return actor->actorID == ACTOR_PLAYER;
+    return actor->actor_id_value == ACTOR_PLAYER;
 }
 
 daEyBm_c* da_ey_bm_c_class_init()

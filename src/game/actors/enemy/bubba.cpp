@@ -68,7 +68,7 @@ void play_bank3_sound_at_position(unsigned int a, const FxVec3* p);
 
 static inline int is_player_actor(dActor_c* actor)
 {
-    return actor->actorID == kPlayerActorId;
+    return actor->actor_id_value == kPlayerActorId;
 }
 
 static inline int is_in_yoshi_mouth(dActor_c* actor)

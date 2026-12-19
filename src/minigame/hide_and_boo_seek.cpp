@@ -1629,7 +1629,7 @@ void dScMgTeresa_c::draw_boos()
             void** frames = s_teresa_boo_frame_sprites;
             int translucent = m_boos[i].m_fade;
             int x = m_boos[i].m_x >> 12;
-            int frame = m_boos[i].mFrame;
+            int frame = m_boos[i].m_frame;
             int anim = m_boos[i].m_anim;
             int idx = anim * TERESA_BOO_ANIM_FRAMES + frame;
             int mode = -1;
@@ -1657,7 +1657,7 @@ void dScMgTeresa_c::are_boos_settled()
                 m_boos[i].m_timer = 0;
                 m_boos[i].m_fade = 0;
                 m_boos[i].m_settled = 1;
-                m_boos[i].mFrame = TERESA_BOO_FLY_FRAME_START;
+                m_boos[i].m_frame = TERESA_BOO_FLY_FRAME_START;
                 m_boos[i].m_play_settle_sound = 0;
                 m_last_settled_boo = i;
                 m_boos[i].m_delay = 1;
@@ -1762,13 +1762,13 @@ void dScMgTeresa_c::boo_state_fade_away(int i)
             Audio::play_bank2_2_d(NCS_SE_MGS_TFLYING);
     }
 
-    if (m_boos[i].mFrame != TERESA_BOO_FLY_FRAME_END) {
+    if (m_boos[i].m_frame != TERESA_BOO_FLY_FRAME_END) {
         m_boos[i].m_anim_timer++;
         if (m_boos[i].m_anim_timer >= TERESA_BOO_ANIM_TICKS) {
             m_boos[i].m_anim_timer = 0;
-            m_boos[i].mFrame++;
-            if (m_boos[i].mFrame >= TERESA_BOO_FLY_FRAME_END)
-                m_boos[i].mFrame = TERESA_BOO_FLY_FRAME_START;
+            m_boos[i].m_frame++;
+            if (m_boos[i].m_frame >= TERESA_BOO_FLY_FRAME_END)
+                m_boos[i].m_frame = TERESA_BOO_FLY_FRAME_START;
         }
     }
 
@@ -1785,7 +1785,7 @@ void dScMgTeresa_c::boo_state_fade_away(int i)
         if (m_boos[i].m_turn_timer != 0)
             return;
         m_boos[i].m_heading = m_boos[i].m_heading + DEG(180);
-        m_boos[i].mFrame = TERESA_BOO_FLY_FRAME_END;
+        m_boos[i].m_frame = TERESA_BOO_FLY_FRAME_END;
         if (m_boos[i].m_play_settle_sound != 0)
             Audio::play_bank2_2_d(NCS_SE_MGS_TDISAP);
         return;
@@ -1818,9 +1818,9 @@ void dScMgTeresa_c::boo_state_fade_in(int i)
     m_boos[i].m_anim_timer++;
     if (m_boos[i].m_anim_timer >= TERESA_BOO_ANIM_TICKS) {
         m_boos[i].m_anim_timer = 0;
-        m_boos[i].mFrame++;
-        if (m_boos[i].mFrame >= TERESA_BOO_FLY_FRAME_END)
-            m_boos[i].mFrame = TERESA_BOO_FLY_FRAME_START;
+        m_boos[i].m_frame++;
+        if (m_boos[i].m_frame >= TERESA_BOO_FLY_FRAME_END)
+            m_boos[i].m_frame = TERESA_BOO_FLY_FRAME_START;
     }
 
     step_boo(i);
@@ -1997,9 +1997,9 @@ void dScMgTeresa_c::animate_boo(int i)
     if (m_boos[i].m_anim_timer < TERESA_BOO_ANIM_TICKS)
         return;
     m_boos[i].m_anim_timer = 0;
-    m_boos[i].mFrame++;
-    if (m_boos[i].mFrame >= TERESA_BOO_IDLE_FRAMES)
-        m_boos[i].mFrame = 0;
+    m_boos[i].m_frame++;
+    if (m_boos[i].m_frame >= TERESA_BOO_IDLE_FRAMES)
+        m_boos[i].m_frame = 0;
 }
 
 void dScMgTeresa_c::update_boos()
@@ -2072,7 +2072,7 @@ void dScMgTeresa_c::spawn_boos()
         m_boos[i].m_settled = 0;
         m_boos[i].m_priority = 0;
         m_boos[i].m_found = 0;
-        m_boos[i].mFrame = 0;
+        m_boos[i].m_frame = 0;
         {
             int ang = m_boos[i].m_heading;
             if (FX_CosIdx(ang >> 4) >= 0) {
@@ -2162,7 +2162,7 @@ void dScMgTeresa_c::reset_round()
         m_boos[i].m_visible = 0;
         m_boos[i].m_priority = 0;
         m_boos[i].m_found = 0;
-        m_boos[i].mFrame = 0;
+        m_boos[i].m_frame = 0;
         m_boos[i].m_anim = 0;
         m_boos[i].m_fade = 0;
     }

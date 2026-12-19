@@ -34,13 +34,13 @@ dPa_c::level_c::simpleCallback_c::simpleCallback_c()
 void dPa_c::level_c::simpleCallback_c::emit_particles(ParticleFx::EffectSystem& system)
 {
     system.stop_generate = 1;
-    system.callbackValue = value;
+    system.callback_value = value;
     particle_manager_emit(g_particle_control->m_manager, &system);
 }
 
 int dPa_c::level_c::simpleCallback_c::on_update(ParticleFx::EffectSystem& system, bool)
 {
-    value = system.callbackValue;
+    value = system.callback_value;
     return 1;
 }
 
@@ -51,8 +51,8 @@ dPa_c::level_c::scaleCallback_c::scaleCallback_c()
 
 void dPa_c::level_c::scaleCallback_c::emit_particles(ParticleFx::EffectSystem& system)
 {
-    system.callbackScale = scale;
-    system.callbackVelocity = velocity;
+    system.callback_scale = scale;
+    system.callback_velocity = velocity;
     simpleCallback_c::emit_particles(system);
     timer = 16;
 }
@@ -171,8 +171,8 @@ extern "C" void particle_track_screen_projection(int* position, short* screen_x,
 
 void dPa_c::level_c::edStarKiraCallback_c::emit_particles(ParticleFx::EffectSystem& system)
 {
-    system.mDefinition->data->callbackParam = m_definition_callback_param;
-    system.callbackParam = m_system_callback_param;
+    system.m_definition->data->callback_param = m_definition_callback_param;
+    system.callback_param = m_system_callback_param;
     simpleCallback_c::emit_particles(system);
 }
 

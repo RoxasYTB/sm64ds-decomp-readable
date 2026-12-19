@@ -34,7 +34,7 @@ u8* EhThrowContext::FindHandler(struct EhActionCursor* src, int* flag)
         switch (state) {
             case EH_ACTION_CATCH_BLOCK: {
                 ExCatchBlock catch_block;
-                u8* cur = buf.iterator.mAction;
+                u8* cur = buf.iterator.m_action;
                 catch_block.m_catch_type = cur[1] | (cur[2] << 8) | (cur[3] << 16) | (cur[4] << 24);
                 u8* p = ReadUnsignedVarInt(cur + 5, &catch_block.mPCOffset);
                 p = read_sleb128(p, &catch_block.mCatchInfoRef);
@@ -46,13 +46,13 @@ u8* EhThrowContext::FindHandler(struct EhActionCursor* src, int* flag)
 
             case EH_ACTION_SPECIFICATION: {
                 EhExceptionSpec spec;
-                u8* cur = buf.iterator.mAction;
-                u8* p = ReadUnsignedVarInt(cur + 1, &spec.mSpecCount);
+                u8* cur = buf.iterator.m_action;
+                u8* p = ReadUnsignedVarInt(cur + 1, &spec.m_spec_count);
                 p = ReadUnsignedVarInt(p, &spec.mPCOffset);
                 p = read_sleb128(p, &spec.mCatchInfoRef);
-                spec.mSpecs = p;
+                spec.m_specs = p;
                 if (EH_IsTypeInSpecification((void*)this->mThrowType, &spec) == 0) {
-                    HandleUnexpected(&src->iterator, &spec, buf.iterator.mAction);
+                    HandleUnexpected(&src->iterator, &spec, buf.iterator.m_action);
                 }
                 continue;
             }
@@ -84,5 +84,5 @@ u8* EhThrowContext::FindHandler(struct EhActionCursor* src, int* flag)
         break;
     }
 
-    return buf.iterator.mAction;
+    return buf.iterator.m_action;
 }

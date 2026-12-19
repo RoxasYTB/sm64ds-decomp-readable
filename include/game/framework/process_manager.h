@@ -4,8 +4,8 @@
 #include "game/framework/process_queue.h"
 
 extern "C" {
-extern int (*g_before_create_hook)(int actorID);
-extern void (*g_after_delete_hook)(int actorID);
+extern int (*g_before_create_hook)(int actor_id_value);
+extern void (*g_after_delete_hook)(int actor_id_value);
 }
 namespace ProcessTree {
 struct Thing;

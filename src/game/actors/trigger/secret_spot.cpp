@@ -32,7 +32,7 @@ extern ModelFileRef g_number_model_file;
 
 static inline int has_actor_id(dActor_c* actor, unsigned int id)
 {
-    return actor->actorID == id;
+    return actor->actor_id_value == id;
 }
 
 daSCoin_c* da_s_coin_c_class_init()

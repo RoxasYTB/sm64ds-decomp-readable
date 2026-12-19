@@ -128,7 +128,7 @@ int daObjSimpleLift_c::behavior()
 
 int daObjSimpleLift_c::init_resources()
 {
-    switch (actorID) {
+    switch (actor_id_value) {
         case ACTOR_BK_TRANSBAR:
             m_variant = OBJ_SIMPLE_LIFT_VARIANT_BK_TRANSBAR;
             break;

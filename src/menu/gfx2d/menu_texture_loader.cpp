@@ -135,17 +135,17 @@ void texture_get_sizes(int fmt, int width, int height, int color_count, u32* tex
 }
 
 MenuTexture* MenuTexture::create(
-        int fmt, int tex_src, int sizeS, int sizeT, int pltt_src, unsigned short pltt_color_count
+        int fmt, int tex_src, int tex_size_s, int tex_size_t, int pltt_src, unsigned short pltt_color_count
 )
 {
     MenuTexture* tex = (MenuTexture*)menu_mem_alloc(0, sizeof(MenuTexture));
-    int width = TEXTURE_MIN_SIZE << sizeS;
-    int height = TEXTURE_MIN_SIZE << sizeT;
+    int width = TEXTURE_MIN_SIZE << tex_size_s;
+    int height = TEXTURE_MIN_SIZE << tex_size_t;
     tex->clear_record();
     tex->fmt = fmt;
     tex->tex_src = (const void*)tex_src;
-    tex->sizeS = sizeS;
-    tex->sizeT = sizeT;
+    tex->tex_size_s = tex_size_s;
+    tex->tex_size_t = tex_size_t;
     tex->pltt_src = (const void*)pltt_src;
     tex->pltt_color_count = pltt_color_count;
     if (tex_src != 0)
@@ -168,8 +168,8 @@ void MenuTexture::clear_record()
     this->flags = 0;
     this->fmt = 0;
     this->tex_src = 0;
-    this->sizeS = 0;
-    this->sizeT = 0;
+    this->tex_size_s = 0;
+    this->tex_size_t = 0;
     this->tex_size = 0;
     this->texAddr = 0;
     this->pltt_src = 0;
@@ -224,8 +224,8 @@ void MenuTexture::bind_tex_image_param(u32 texGen, u32 repeat, u32 flip, u32 col
         G3_TexImageParam(
                 (GXTexFmt)this->fmt,
                 (GXTexGen)texGen,
-                (GXTexSizeS)this->sizeS,
-                (GXTexSizeT)this->sizeT,
+                (GXTexSizeS)this->tex_size_s,
+                (GXTexSizeT)this->tex_size_t,
                 (GXTexRepeat)repeat,
                 (GXTexFlip)flip,
                 (GXTexPlttColor0)color0,

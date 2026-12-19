@@ -489,7 +489,7 @@ void daJgm_c::handle_player_collision()
     if (other == 0)
         return;
 
-    b = (other->actorID == ACTOR_PLAYER);
+    b = (other->actor_id_value == ACTOR_PLAYER);
     if (b == 0)
         return;
 

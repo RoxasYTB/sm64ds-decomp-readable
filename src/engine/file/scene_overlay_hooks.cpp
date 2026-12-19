@@ -114,10 +114,10 @@ void keep_scene_overlay_after_delete(int id)
     g_kept_scene_overlay = id;
 }
 
-void run_scene_overlay_hooks(int actorID)
+void run_scene_overlay_hooks(int actor_id_value)
 {
-    load_scene_overlay_before_create(actorID);
-    keep_scene_overlay_after_delete(actorID);
+    load_scene_overlay_before_create(actor_id_value);
+    keep_scene_overlay_after_delete(actor_id_value);
 }
 
 void install_scene_overlay_hooks(void)

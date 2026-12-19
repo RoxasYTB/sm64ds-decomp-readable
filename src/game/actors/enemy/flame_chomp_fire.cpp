@@ -196,7 +196,7 @@ void daKpFr_c::burn_touched_player()
     found = dActor_c::find_with_id(id);
     if (found == 0)
         return;
-    b = (found->actorID == ACTOR_PLAYER);
+    b = (found->actor_id_value == ACTOR_PLAYER);
     if (b == 0)
         return;
     player = (daPly_c*)found;

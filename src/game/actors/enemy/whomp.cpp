@@ -241,7 +241,7 @@ daBtn_c* da_btn_c_class_init_batanking()
 
 static inline int is_actor_id(dActor_c* actor, int id)
 {
-    return actor->actorID == id;
+    return actor->actor_id_value == id;
 }
 
 int daBtn_c::init_resources()
@@ -916,7 +916,7 @@ void daBtn_c::on_stood_upon(dBgW* collider, dActor_c* owner, dActor_c* other)
 
 static inline int is_player_actor(dActor_c* actor)
 {
-    return actor->actorID == ACTOR_PLAYER;
+    return actor->actor_id_value == ACTOR_PLAYER;
 }
 
 void daBtn_c::on_stood_on(dActor_c* other)

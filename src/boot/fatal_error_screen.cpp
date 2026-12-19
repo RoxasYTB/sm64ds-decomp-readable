@@ -194,7 +194,7 @@ void show_crash_screen(void)
                 ProcessChain::get_loop_proc_name(rr)
         );
 
-    hp = (g_executing_process_node != 0) ? ((FLiNdBaPrC*)g_executing_process_node)->owner->actorID
+    hp = (g_executing_process_node != 0) ? ((FLiNdBaPrC*)g_executing_process_node)->owner->actor_id_value
                                          : *&g_current_spawn_id;
     if (hp != CRASH_NO_ACTOR) {
         int bb = g_base_creation_state;

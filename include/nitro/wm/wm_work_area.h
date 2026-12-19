@@ -36,11 +36,11 @@ typedef struct WmConnectStartedArg {
 typedef struct {
     unsigned char wmSysBuf[0x1300];
     WMParentParam parentParam;
-    WMBssDesc scanBuf;
+    WMBssDesc scan_buf;
     unsigned short parentMaxSize;
     unsigned short childMaxSize;
     char* sendBuf;
-    char* recvBuf;
+    char* recv_buf;
     void (*stateCallback)(void*);
     unsigned char mpSending;
     unsigned char initialized;

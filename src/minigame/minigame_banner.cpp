@@ -1320,9 +1320,9 @@ extern "C" void banner_init(MinigameBanner* e, int file, short x, short y, int s
     }
 
     {
-        SlotCharNos charNo = s_mg_banner_gfx_slot_char_no;
+        SlotCharNos char_no = s_mg_banner_gfx_slot_char_no;
         e->m_oam_count = mg_copy_sprite_list(
-                s_mg_banner_sprites[e->m_file_index], e->m_oam, charNo.v[e->m_gfx_slot]
+                s_mg_banner_sprites[e->m_file_index], e->m_oam, char_no.v[e->m_gfx_slot]
         );
     }
 

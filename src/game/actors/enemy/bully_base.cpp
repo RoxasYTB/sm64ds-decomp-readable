@@ -85,7 +85,7 @@ enum {
 
 static inline int is_actor_id(dActor_c* actor, int id)
 {
-    return actor->actorID == id;
+    return actor->actor_id_value == id;
 }
 
 int daOts_c::init_resources_common()
@@ -232,7 +232,7 @@ void daOts_c::update_model_and_shadow()
 
 static inline int is_player_actor(dActor_c* actor)
 {
-    return actor->actorID == kPlayerActorId;
+    return actor->actor_id_value == kPlayerActorId;
 }
 
 void daOts_c::check_mario_collision()
@@ -579,7 +579,7 @@ void daOts_c::spawn_hit_particles(char* a1)
     int ang_h;
     int ang_v;
     int idx_v, idx_h;
-    s16 cosV, sinV, cosH, sinH;
+    s16 cos_v, sin_v, cos_h, sin_h;
     int lenfix, ycomp, t0, t1;
     int y0;
     int* p1;
@@ -614,15 +614,15 @@ void daOts_c::spawn_hit_particles(char* a1)
     idx_v = (u16)ang_v >> 4;
     idx_h = (u16)ang_h >> 4;
 
-    cosV = FX_CosIdx(idx_v);
-    sinV = FX_SinIdx(idx_v);
-    cosH = FX_CosIdx(idx_h);
-    sinH = FX_SinIdx(idx_h);
+    cos_v = FX_CosIdx(idx_v);
+    sin_v = FX_SinIdx(idx_v);
+    cos_h = FX_CosIdx(idx_h);
+    sin_h = FX_SinIdx(idx_h);
 
-    lenfix = FX_MUL(scale, cosV);
-    ycomp = FX_MUL(scale, sinV);
-    t0 = FX_MUL(lenfix, sinH);
-    t1 = FX_MUL(lenfix, cosH);
+    lenfix = FX_MUL(scale, cos_v);
+    ycomp = FX_MUL(scale, sin_v);
+    t0 = FX_MUL(lenfix, sin_h);
+    t1 = FX_MUL(lenfix, cos_h);
 
     pos0.x = pos0.x + t0;
     pos0.y = pos0.y + ycomp;

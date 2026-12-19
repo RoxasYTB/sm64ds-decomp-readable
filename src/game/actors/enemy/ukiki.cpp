@@ -155,17 +155,17 @@ extern MkyOff s_mky_carry_offsets[4];
 
 static inline int is_player_actor(dActor_c* actor)
 {
-    return actor->actorID == ACTOR_PLAYER;
+    return actor->actor_id_value == ACTOR_PLAYER;
 }
 
 static inline int is_ukiki_thief(dActor_c* actor)
 {
-    return actor->actorID == ACTOR_MONKEY_THIEF;
+    return actor->actor_id_value == ACTOR_MONKEY_THIEF;
 }
 
 static inline int is_ukiki_star(dActor_c* actor)
 {
-    return actor->actorID == ACTOR_MONKEY_STAR;
+    return actor->actor_id_value == ACTOR_MONKEY_STAR;
 }
 
 static inline int is_being_eaten(dActor_c* actor)

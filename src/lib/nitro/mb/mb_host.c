@@ -340,7 +340,7 @@ static void MBi_CommParentRecvDataPerChild(void* argument, u16 child_entry)
 
                     MI_CpuCopy8(&req_data.userinfo, &pPwork->childUser[child_entry - 1], sizeof(MBUserInfo));
 
-                    pPwork->childUser[child_entry - 1].playerNo = child_entry;
+                    pPwork->childUser[child_entry - 1].player_no = child_entry;
                     MBi_CommChangeParentState(child_entry, MB_COMM_PSTATE_REQUESTED, &req_data.userinfo);
                 }
             }

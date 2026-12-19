@@ -540,7 +540,7 @@ void dScMgLuigi_c::draw_curtains()
                 GXOamAttr* oam
                         = (GXOamAttr*)mg_render_main_sprite_scaled(entry, x, y, -1, 1, FX32_CONST(1.0), 0);
                 if (oam != 0) {
-                    G2_SetOBJMode(oam, GX_OAM_MODE_OBJWND, oam->cParam);
+                    G2_SetOBJMode(oam, GX_OAM_MODE_OBJWND, oam->c_param);
                 }
                 if (entry->attr3 == LUIGI_SPRITE_LIST_END)
                     break;

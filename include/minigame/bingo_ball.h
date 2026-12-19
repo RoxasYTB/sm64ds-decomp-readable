@@ -35,7 +35,7 @@ struct BingoSpark {
     s32 m_origin[2];
     s32 m_pos[2];
     s32 m_vel[2];
-    s32 mFrame;
+    s32 m_frame;
     s32 m_bursts;
     u8 m_active;
     u8 m_alt;

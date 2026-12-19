@@ -18,7 +18,7 @@ void mark_hit_level_object(daPly_c* player);
 
 static inline int is_actor_id(const dActor_c* actor, int id)
 {
-    return actor->actorID == id;
+    return actor->actor_id_value == id;
 }
 
 #include "engine/collision/terrain_event.h"

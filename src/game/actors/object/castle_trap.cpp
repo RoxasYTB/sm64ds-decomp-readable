@@ -90,7 +90,7 @@ void daObjC1_Trap_c::on_collision(dActor_c& other)
     spawner = (daObjC1_Trap_c*)dActor_c::find_with_id(spawner_id);
     if (!spawner)
         return;
-    isPlayer = (other.actorID == ACTOR_PLAYER);
+    isPlayer = (other.actor_id_value == ACTOR_PLAYER);
     if (!isPlayer)
         return;
 

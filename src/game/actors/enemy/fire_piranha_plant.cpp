@@ -114,7 +114,7 @@ void daFPkn_c::spawn_death_smoke()
     if (m_particle_handle1 != 0) {
         particle = ParticleFx::EffectSystem::from_unique_id(m_particle_handle1);
         if (particle != 0) {
-            particle->callbackScale = (short)FX_MUL(m_max_scale, FX32_CONST(2.5));
+            particle->callback_scale = (short)FX_MUL(m_max_scale, FX32_CONST(2.5));
         }
     }
 
@@ -126,7 +126,7 @@ void daFPkn_c::spawn_death_smoke()
     particle = ParticleFx::EffectSystem::from_unique_id(m_particle_handle2);
     if (particle == 0)
         return;
-    particle->callbackScale = (short)FX_MUL(m_max_scale, FX32_CONST(2.5));
+    particle->callback_scale = (short)FX_MUL(m_max_scale, FX32_CONST(2.5));
 }
 
 void daFPkn_c::spawn_death_burst()
@@ -204,7 +204,7 @@ void daFPkn_c::update_clsn_offset()
 
     m_clsn_offset.x = m_clsn_offset.x + FX_MUL(scaled_sin_acc0, sinAcc1);
 
-    is_firepakun = (actorID == ACTOR_FIREPAKUN);
+    is_firepakun = (actor_id_value == ACTOR_FIREPAKUN);
     if (is_firepakun != false) {
         scaled_cos_acc0 = FX_CosIdx((u16)rot.x >> 4) * PKN_CLSN_OFFSET;
         m_clsn_offset.y = m_clsn_offset.y - (FX32_CONST(25.0) - scaled_cos_acc0);
@@ -236,13 +236,13 @@ void daFPkn_c::check_clsn_hits()
 
     hit_bits = md_cc_ac_c.hit_flags & HIT_DAMAGE;
     if (hit_bits != 0) {
-        cmp = (actorID == ACTOR_FIREPAKUN);
+        cmp = (actor_id_value == ACTOR_FIREPAKUN);
         if (cmp != 0)
             play_bank3_sound_at_position(SND_HIT, &m_cam_space_pos);
         else
             Audio::play_bank0(SND_HIT_S, m_cam_space_pos);
     activate_path:
-        cmp = (actorID == ACTOR_FIREPAKUN_S);
+        cmp = (actor_id_value == ACTOR_FIREPAKUN_S);
         if (cmp != 0) {
             m_coin_type = ENEMY_COIN_PLAIN;
             spawn_coin();
@@ -274,14 +274,14 @@ void daFPkn_c::check_clsn_hits()
     hitter = dActor_c::find_with_id(otherId);
     if (hitter == 0)
         goto second;
-    cmp = (hitter->actorID == ACTOR_PLAYER);
+    cmp = (hitter->actor_id_value == ACTOR_PLAYER);
     if (cmp == 0)
         goto second;
     if (((daPly_c*)hitter)->m_is_metal != 0) {
         Audio::play_bank0(SND_HIT_S, m_cam_space_pos);
         goto activate_path;
     }
-    cmp = (actorID == ACTOR_FIREPAKUN_S);
+    cmp = (actor_id_value == ACTOR_FIREPAKUN_S);
     if (cmp != 0) {
         daPly_c* player = (daPly_c*)hitter;
         if (jumped_on_by_player(md_cc_ac_c, *player) != 0) {
@@ -292,7 +292,7 @@ void daFPkn_c::check_clsn_hits()
     }
     if (((daPly_c*)hitter)->m_is_vanish != 0)
         goto second;
-    cmp = (actorID == ACTOR_FIREPAKUN);
+    cmp = (actor_id_value == ACTOR_FIREPAKUN);
     if (cmp != 0)
         goto second;
     pos1.x = m_pos.x;
@@ -307,7 +307,7 @@ second:
     hitter = dActor_c::find_with_id(otherId);
     if (hitter == 0)
         return;
-    cmp = (hitter->actorID == ACTOR_PLAYER);
+    cmp = (hitter->actor_id_value == ACTOR_PLAYER);
     if (cmp == 0)
         return;
 
@@ -317,7 +317,7 @@ second:
             ((daPly_c*)hitter)->inc_mega_kill_count();
             play_bank3_sound_at_position(SND_MEGA_KILL, &m_cam_space_pos);
         } else {
-            cmp = (actorID == ACTOR_FIREPAKUN);
+            cmp = (actor_id_value == ACTOR_FIREPAKUN);
             if (cmp != 0)
                 play_bank3_sound_at_position(SND_HIT, &m_cam_space_pos);
             else
@@ -394,7 +394,7 @@ void daFPkn_c::state_spit()
 
     if (approach_linear(m_scale, m_max_scale, m_scale_rate) != 0) {
         if (m_anm_model.finished() != 0) {
-            cmp = (actorID == ACTOR_FIREPAKUN_S);
+            cmp = (actor_id_value == ACTOR_FIREPAKUN_S);
             if (cmp != 0)
                 play_bank3_sound_at(SND_SPIT_END_S, &m_cam_space_pos);
             else
@@ -410,7 +410,7 @@ void daFPkn_c::state_spit()
         }
 
         if (m_anm_model.will_hit_frame(PKN_FIRE_FRAME) != 0) {
-            cmp = (actorID == ACTOR_FIREPAKUN_S);
+            cmp = (actor_id_value == ACTOR_FIREPAKUN_S);
             if (cmp != 0)
                 play_bank3_sound_at(SND_FIREBALL_S, &m_cam_space_pos);
             else
@@ -465,7 +465,7 @@ void daFPkn_c::state_wait()
     if (m_emerged != 0) {
         m_emerged = 0;
         cmp = 0;
-        if (actorID == ACTOR_FIREPAKUN)
+        if (actor_id_value == ACTOR_FIREPAKUN)
             cmp = 1;
         if (cmp != false) {
             leader = (daFPkn_c*)dActor_c::find_with_id(m_group_leader_id);
@@ -496,7 +496,7 @@ void daFPkn_c::state_wait()
             m_state = STATE_DEFEATED;
             return;
         }
-        cmp = actorID == ACTOR_PAKUN2;
+        cmp = actor_id_value == ACTOR_PAKUN2;
         if (cmp == false)
             return;
         if (m_suppress_death_reward != 0)
@@ -510,7 +510,7 @@ void daFPkn_c::state_wait()
     }
 
     dist = dist_to_c_player();
-    cmp = actorID == ACTOR_FIREPAKUN;
+    cmp = actor_id_value == ACTOR_FIREPAKUN;
     if (cmp != false) {
         leader = (daFPkn_c*)dActor_c::find_with_id(m_group_leader_id);
         if (leader == 0)
@@ -522,23 +522,23 @@ void daFPkn_c::state_wait()
         return;
     if (dist >= FX32_CONST(800))
         return;
-    cmp = actorID == ACTOR_FIREPAKUN;
+    cmp = actor_id_value == ACTOR_FIREPAKUN;
     if (cmp != false) {
         if (leader->m_group_alive_count >= 2)
             return;
     }
-    cmp = actorID == ACTOR_FIREPAKUN_S;
+    cmp = actor_id_value == ACTOR_FIREPAKUN_S;
     if (cmp != false)
         play_bank3_sound_at(SND_EMERGE_S, &m_cam_space_pos);
     else
         play_bank3_sound_at(SND_EMERGE, &m_cam_space_pos);
     cmp = 1;
     m_emerged = 1;
-    if (actorID != ACTOR_FIREPAKUN)
+    if (actor_id_value != ACTOR_FIREPAKUN)
         cmp = 0;
     if (cmp != false)
         leader->m_group_alive_count++;
-    cmp = actorID == ACTOR_PAKUN2;
+    cmp = actor_id_value == ACTOR_PAKUN2;
     if (cmp != false) {
         m_state = STATE_GROW;
         m_anm_model.set_anim((BCAFile*)g_pakkun_attack_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
@@ -547,7 +547,7 @@ void daFPkn_c::state_wait()
         m_anm_model.set_anim((BCAFile*)g_pakkun_fire_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
         m_anm_model.curr_frame = 0;
     }
-    cmp = actorID == ACTOR_FIREPAKUN;
+    cmp = actor_id_value == ACTOR_FIREPAKUN;
     if (cmp != false) {
         if (leader->m_star_marker_idx >= 0) {
             int marker;
@@ -649,7 +649,7 @@ int daFPkn_c::behavior()
     md_cc_ac_c.height = m_scale * m_clsn_height_factor;
     md_cc_ac_c.refresh_frame();
     md_cc_ac_pos_c.clear();
-    int is_firepakun_s = actorID == ACTOR_FIREPAKUN_S;
+    int is_firepakun_s = actor_id_value == ACTOR_FIREPAKUN_S;
     if (is_firepakun_s == 0 && (unsigned int)(m_state - STATE_SPIT) <= 1 && m_scale == m_max_scale) {
         md_cc_ac_pos_c.set_pos_relative_to_actor(m_clsn_offset);
         md_cc_ac_pos_c.refresh_frame();
@@ -701,7 +701,7 @@ int daFPkn_c::init_resources()
     m_particle_handle2 = 0;
     m_particle_handle1 = m_particle_handle2;
 
-    type = actorID;
+    type = actor_id_value;
     cmp = (type == ACTOR_FIREPAKUN_S);
     if (cmp != 0) {
         m_clsn_radius_factor = 0x3c;
@@ -756,7 +756,7 @@ void daFPkn_c::on_turn_into_egg(daPly_c& player)
 s32 daFPkn_c::on_yoshi_try_eat()
 {
     int r;
-    if (actorID == ACTOR_FIREPAKUN_S)
+    if (actor_id_value == ACTOR_FIREPAKUN_S)
         r = 1;
     else
         r = 0;

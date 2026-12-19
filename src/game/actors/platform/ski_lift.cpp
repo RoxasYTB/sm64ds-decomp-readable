@@ -220,7 +220,7 @@ s32 daObjSm_Lift_c::init_resources()
 
 void daObjSm_Lift_c::handle_player_contact(dActor_c* other)
 {
-    int isPlayer = other->actorID == ACTOR_PLAYER;
+    int isPlayer = other->actor_id_value == ACTOR_PLAYER;
     if (isPlayer)
         m_touching_player = other;
 }

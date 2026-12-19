@@ -255,7 +255,7 @@ LiftState s_fl_amilift_states[3] = {
 
 void daObjFl_Amilift_c::on_stood_on(dActor_c* other)
 {
-    u8 isPlayer = other->actorID == ACTOR_PLAYER;
+    u8 isPlayer = other->actor_id_value == ACTOR_PLAYER;
     if (isPlayer)
         m_rider_on = 1;
 }

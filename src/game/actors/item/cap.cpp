@@ -1031,7 +1031,7 @@ int daObjMarioCap_c::dormant()
 
 static inline int is_player_actor(dActor_c* actor)
 {
-    return actor->actorID == kActorPlayer;
+    return actor->actor_id_value == kActorPlayer;
 }
 
 void daObjMarioCap_c::check_touch()

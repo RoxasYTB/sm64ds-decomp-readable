@@ -311,9 +311,9 @@ int daWbm_c::check_burst_hit()
     if (otherID != 0) {
         daPly_c* other = static_cast<daPly_c*>(dActor_c::find_with_id(otherID));
         if (other != 0) {
-            u16 actorID = other->actorID;
+            u16 actor_id_value = other->actor_id_value;
 
-            int cmp = actorID == ACTOR_PLAYER;
+            int cmp = actor_id_value == ACTOR_PLAYER;
             if (cmp) {
                 pos.x = m_pos.x;
                 pos.y = m_pos.y;
@@ -326,7 +326,7 @@ int daWbm_c::check_burst_hit()
                     return 1;
                 }
             } else {
-                cmp = actorID == ACTOR_BOMBHEI;
+                cmp = actor_id_value == ACTOR_BOMBHEI;
                 if (cmp) {
                     if (m_variant == WBM_VARIANT_BOMB) {
                         burst();

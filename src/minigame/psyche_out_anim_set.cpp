@@ -527,7 +527,7 @@ void dScMg3DEsp_c::render_slots()
         if (m_slots[i].m_visible) {
             int x = m_slots[i].m_x >> 12;
             int y = m_slots[i].m_y >> 12;
-            OamEntry* sprite = s_esp3_d_anim_set_slots_sprites[m_slots[i].mFrame];
+            OamEntry* sprite = s_esp3_d_anim_set_slots_sprites[m_slots[i].m_frame];
             mg_render_sub_sprite_mtx(sprite, x, y, 0);
         }
     }
@@ -634,7 +634,7 @@ void dScMg3DEsp_c::slot_fall(int idx)
     int sh = m_slots[idx].m_life >> 3;
     if (sh >= ESP3D_SLOT_LAST_FRAME)
         sh = ESP3D_SLOT_LAST_FRAME;
-    m_slots[idx].mFrame = ESP3D_SLOT_LAST_FRAME - sh;
+    m_slots[idx].m_frame = ESP3D_SLOT_LAST_FRAME - sh;
     if (m_slots[idx].m_life != 0) {
         m_slots[idx].m_life -= 1;
         if ((s16)m_slots[idx].m_life < 0)
@@ -658,7 +658,7 @@ void dScMg3DEsp_c::slot_wait(int idx)
         m_slots[idx].m_x = MG_RAND(32) << 15;
         m_slots[idx].m_y = ((MG_RAND(16) << 3) + 0x40) << 12;
         m_slots[idx].m_vel_y = -FX32_CONST(0.125);
-        m_slots[idx].mFrame = 0;
+        m_slots[idx].m_frame = 0;
     }
 }
 
@@ -705,7 +705,7 @@ void dScMg3DEsp_c::render_rows()
                     s_esp3_d_anim_set_rows_sprites, x, y, -1, priority, scale, 0
             );
             if (m_rows[i].m_state == ESP3D_ROW_DECAYED) {
-                G2_SetOBJMode(oam, GX_OAM_MODE_XLU, oam->cParam);
+                G2_SetOBJMode(oam, GX_OAM_MODE_XLU, oam->c_param);
             }
         }
     }
@@ -824,7 +824,7 @@ void dScMg3DEsp_c::render_cards()
                 GXOamAttr* oam
                         = (GXOamAttr*)mg_render_sub_sprite_scaled(r7, x, y, -1, priority, FX32_CONST(1.0), 0);
                 if (m_fade && !m_cards[i].m_state) {
-                    G2_SetOBJMode(oam, GX_OAM_MODE_XLU, oam->cParam);
+                    G2_SetOBJMode(oam, GX_OAM_MODE_XLU, oam->c_param);
                 }
                 if (r7->f6 == 0xffff)
                     break;

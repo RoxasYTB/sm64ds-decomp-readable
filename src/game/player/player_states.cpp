@@ -1079,7 +1079,7 @@ enum PlayerActorId {
 
 static inline int is_player_actor(dActor_c* actor)
 {
-    return actor->actorID == da_ply_actor_player;
+    return actor->actor_id_value == da_ply_actor_player;
 }
 
 static inline int IsVsMode(void)
@@ -1099,7 +1099,7 @@ static inline int is_flag_set(dActor_c* actor, u32 bit)
 
 static inline int is_actor_id(dActor_c* actor, int id)
 {
-    return actor->actorID == id;
+    return actor->actor_id_value == id;
 }
 
 static inline int is_being_eaten(dActor_c* actor)
@@ -14839,7 +14839,7 @@ int daPly_c::st_yoshi_power_main()
                             int f2 = 1;
                             m_use_alt_body_model = f2;
                             m_state_timer = YOSHI_SWALLOW_FRAMES;
-                            if (m_obj_in_mouth->actorID != da_ply_actor_obj_mario_cap)
+                            if (m_obj_in_mouth->actor_id_value != da_ply_actor_obj_mario_cap)
                                 f2 = 0;
                             if (f2 != 0)
                                 m_state_timer = YOSHI_SWALLOW_CAP_FRAMES;

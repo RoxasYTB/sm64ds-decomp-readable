@@ -190,7 +190,7 @@ void daMoray_c::update_hit_cylinders()
         return;
 
     p = dActor_c::find_with_id(id);
-    t = (p->actorID == ACTOR_PLAYER);
+    t = (p->actor_id_value == ACTOR_PLAYER);
     if (t == 0)
         return;
 

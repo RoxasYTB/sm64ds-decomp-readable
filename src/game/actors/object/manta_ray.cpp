@@ -63,7 +63,7 @@ daManta_c::~daManta_c()
 
 static inline int is_player_actor(dActor_c* actor)
 {
-    return actor->actorID == MANTA_PLAYER;
+    return actor->actor_id_value == MANTA_PLAYER;
 }
 
 void daManta_c::hurt_touching_player()

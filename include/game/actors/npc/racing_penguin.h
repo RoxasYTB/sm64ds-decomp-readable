@@ -31,7 +31,7 @@ struct daPgRcer_c : dActor_c {
     PathRef m_path;
     s32 m_path_node_index;
     DaPgRcerState* m_state_desc;
-    s32 mAction;
+    s32 m_action;
     daPly_c* m_talk_player;
     s32 m_fall_accum;
     s32 m_path_dist;

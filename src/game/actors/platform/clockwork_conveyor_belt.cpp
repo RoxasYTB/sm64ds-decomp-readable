@@ -62,7 +62,7 @@ static inline int is_off_screen(dActor_c* actor)
 
 static inline int is_large_belt(dActor_c* actor)
 {
-    return actor->actorID == ACTOR_CT_MECHA04L;
+    return actor->actor_id_value == ACTOR_CT_MECHA04L;
 }
 
 daObjCtMecha04_c* da_obj_ct_mecha04_c_class_init_ct_mecha04_s()
@@ -110,8 +110,8 @@ int daObjCtMecha04_c::init_resources()
     animation_files[0] = s_ct_mecha04_texture_animation_files[0];
     animation_files[1] = s_ct_mecha04_texture_animation_files[1];
 
-    if (actorID != ACTOR_CT_MECHA04L) {
-        if (actorID == ACTOR_CT_MECHA04S)
+    if (actor_id_value != ACTOR_CT_MECHA04L) {
+        if (actor_id_value == ACTOR_CT_MECHA04S)
             m_variant = 1;
     } else {
         m_variant = 0;

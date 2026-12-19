@@ -103,9 +103,9 @@ void Particle_UpdateTracking(void* sys, TrackingRecord* buffer, int total, unsig
 
             scale = FX32_CONST(1) - FX_DivS32(walk->age << 12, walk->lifetime);
 
-            sp[1] = walk->offset.x + walk->basePosition.x;
-            sp[2] = walk->offset.y + walk->basePosition.y;
-            sp[3] = walk->offset.z + walk->basePosition.z;
+            sp[1] = walk->offset.x + walk->base_position.x;
+            sp[2] = walk->offset.y + walk->base_position.y;
+            sp[3] = walk->offset.z + walk->base_position.z;
 
             fn(&sp[1], &slot->screen_x, &slot->screen_y, &sp[0]);
 

@@ -126,7 +126,7 @@ static inline int IsVsMode(void)
 
 static inline int is_blue_coin(dActor_c* actor)
 {
-    return actor->actorID == ACTOR_BLUE_COIN;
+    return actor->actor_id_value == ACTOR_BLUE_COIN;
 }
 
 static inline int is_off_screen(dActor_c* actor)
@@ -188,7 +188,7 @@ void daCoin_c::find_floor()
         platform = dActor_c::next_after(0);
         if (platform) {
             do {
-                u16 type = platform->actorID;
+                u16 type = platform->actor_id_value;
                 if (type == ACTOR_RC_TIKUWA || type == ACTOR_RC_KAITEN || type == ACTOR_KAITENDAI) {
                     int dy = m_pos.y - platform->m_pos.y;
                     int radius = platform->m_clip_radius;
@@ -572,7 +572,7 @@ void daCoin_c::state_bounce()
     bounce_off_wall();
     fl_coin = dActor_c::find_with_id(m_puzzle_manager_id);
     if (fl_coin != 0) {
-        is_fl_coin = fl_coin->actorID;
+        is_fl_coin = fl_coin->actor_id_value;
         is_fl_coin = is_fl_coin == ACTOR_FL_COIN;
         if (is_fl_coin != 0) {
             if (m_pos.y <= fl_coin->m_pos.y) {
@@ -701,7 +701,7 @@ void daCoin_c::state_drop()
 
 static inline int is_actor_id(dActor_c* actor, int id)
 {
-    return actor->actorID == id;
+    return actor->actor_id_value == id;
 }
 
 s32 daCoin_c::cleanup_resources()
@@ -866,7 +866,7 @@ s32 daCoin_c::init_resources()
     {
         u16 id;
         int is_red;
-        id = actorID;
+        id = actor_id_value;
         is_red = id;
         is_red = (is_red == ACTOR_RED_COIN);
         if (is_red) {

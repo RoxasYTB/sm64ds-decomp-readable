@@ -51,7 +51,7 @@ extern void load_silver_star_and_number();
 
 static inline int is_actor_id(dActor_c* actor, int id)
 {
-    return actor->actorID == id;
+    return actor->actor_id_value == id;
 }
 
 #pragma defer_codegen off
@@ -117,7 +117,7 @@ void daObjBlockItemTag_c::spawn_silver_star()
 
 int daObjBlockItemTag_c::cleanup_resources()
 {
-    switch (actorID) {
+    switch (actor_id_value) {
         case ACTOR_BLK_OKINOKO_TAG:
             g_one_up_mushroom_model_file.release();
             break;
@@ -169,7 +169,7 @@ int daObjBlockItemTag_c::init_resources()
     if (mStarID == OBJ_BLOCK_ITEM_TAG_STAR_ID_UNSET)
         mStarID = 0;
 
-    switch (actorID) {
+    switch (actor_id_value) {
         case ACTOR_BLK_OKINOKO_TAG:
             m_action_index = ITEM_TAG_ACTION_ONE_UP;
             dExtSimpleModel_c::load_file(g_one_up_mushroom_model_file);

@@ -18,7 +18,7 @@ typedef char Ov007MessageWindowSizeMustBe0x1c[sizeof(Ov007MessageWindow) == 0x1c
 
 typedef struct Ov007MessageRange {
     u16 first_id;
-    u16 firstIndex;
+    u16 first_index;
 } Ov007MessageRange;
 
 #ifdef __cplusplus

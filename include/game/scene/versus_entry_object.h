@@ -93,7 +93,7 @@ struct VsEntryPlayer {
     void render();
 
     void behavior();
-    int init(unsigned char kind, unsigned char playerNo, int x);
+    int init(unsigned char kind, unsigned char player_no, int x);
 };
 
 typedef char UnknownVsPlayerSizeMustBe0x158[sizeof(VsEntryPlayer) == 0x158 ? 1 : -1];
@@ -127,11 +127,11 @@ struct dEntObj_c : dBase_c {
     void send_players_to_exits();
     void stop_select_anim();
 
-    int play_select_anim_when_idle(int playerNo);
+    int play_select_anim_when_idle(int player_no);
     void walk_players_to_slots();
-    void set_marker_position(int playerNo);
-    int get_exit_x(int playerNo);
-    int get_standing_x(int playerNo);
+    void set_marker_position(int player_no);
+    int get_exit_x(int player_no);
+    int get_standing_x(int player_no);
     void set_camera();
 };
 

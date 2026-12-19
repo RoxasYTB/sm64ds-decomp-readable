@@ -212,7 +212,7 @@ static inline int IsVsMode(void)
 
 static inline int is_silver_star(dActor_c* actor)
 {
-    return actor->actorID == ACTOR_SILVER_STAR;
+    return actor->actor_id_value == ACTOR_SILVER_STAR;
 }
 
 extern void d_bg_ch_actr_set_actor_pos(dBgCh_Actr* o, const FxVec3* src);
@@ -344,7 +344,7 @@ s32 daStar_c::init_resources()
     dExtFrameCtrl_c::load_file(g_power_star_wait_animation_file);
     dExtFrameCtrl_c::load_file(g_power_star_open_animation_file);
 
-    b = (actorID == ACTOR_STAR);
+    b = (actor_id_value == ACTOR_STAR);
     if (b != 0) {
         if (m_anm_model1.set_file((BMDFile*)g_power_star_model_file.file_ptr, 1, 1) == 0
             || m_anm_model2.set_file(
@@ -370,7 +370,7 @@ s32 daStar_c::init_resources()
     }
     m_kind = (p >> STAR_RAW_PARAM_SHIFT) & STAR_RAW_PARAM_MASK;
 
-    b = (actorID == ACTOR_STAR);
+    b = (actor_id_value == ACTOR_STAR);
     if (b != 0) {
         if (g_current_star_id == (param1 & STAR_PARAM_ID_MASK)
             || sublevel_to_level(g_current_sublevel) > COURSE_RAINBOW_CRUISE)
@@ -406,7 +406,7 @@ s32 daStar_c::init_resources()
     if (kind == KIND_0 || (u32)(kind - KIND_5) <= KIND_7 - KIND_5) {
         m_state = STATE_IDLE;
         if (m_kind != KIND_6) {
-            b = (actorID == ACTOR_SILVER_STAR);
+            b = (actor_id_value == ACTOR_SILVER_STAR);
             if (b != 0) {
                 m_vert_accel = -FX32_CONST(2);
                 m_terminal_velocity = -FX32_CONST(40);
@@ -773,7 +773,7 @@ int daStarBase_c::render()
 
 static inline int is_actor_id(dActor_c* actor, int id)
 {
-    return actor->actorID == id;
+    return actor->actor_id_value == id;
 }
 
 int daStar_c::cleanup_resources()
@@ -1046,7 +1046,7 @@ void daStar_c::run_idle()
             }
         }
     } else {
-        int t = actorID;
+        int t = actor_id_value;
         t = t == ACTOR_SILVER_STAR;
         if (t != false) {
             if (m_pos.y <= m_home_pos.y) {
@@ -1218,10 +1218,10 @@ void daStar_c::state_collect_talk()
         empty_collect_talk_step();
     }
     r2v = g_game_mode == GAME_MODE_VS;
-    if (r2v != false || (b2 = (actorID == ACTOR_SILVER_STAR)) != 0) {
+    if (r2v != false || (b2 = (actor_id_value == ACTOR_SILVER_STAR)) != 0) {
         u32 is_silver;
         u16 mode;
-        is_silver = actorID;
+        is_silver = actor_id_value;
         is_silver = is_silver == ACTOR_SILVER_STAR;
         if (is_silver != false)
             st = 1;
@@ -1618,7 +1618,7 @@ int daStar_c::collect(daPly_c* player)
     {
         int t1;
         int t2;
-        if (r4 != 0 && !(t1 = (g_game_mode == GAME_MODE_VS)) && !(t2 = (actorID == ACTOR_SILVER_STAR))
+        if (r4 != 0 && !(t1 = (g_game_mode == GAME_MODE_VS)) && !(t2 = (actor_id_value == ACTOR_SILVER_STAR))
             && m_home_state != STATE_WAIT_MARKER) {
             if (mStarID == 0) {
                 sb = player->set_no_control_state(r4, STAR_COLLECT_MSG_FIRST_STAR, 0);
@@ -1650,7 +1650,7 @@ int daStar_c::collect(daPly_c* player)
 
         {
             int b3;
-            if (!IsVsMode() && !(b3 = (actorID == ACTOR_SILVER_STAR)) && mStarID < STAR_NUM_COURSE_STARS
+            if (!IsVsMode() && !(b3 = (actor_id_value == ACTOR_SILVER_STAR)) && mStarID < STAR_NUM_COURSE_STARS
                 && m_home_state != STATE_WAIT_MARKER) {
                 g_collected_star_id = mStarID;
                 if (is_star_collected_in_cur_level(mStarID) != 0) {
@@ -2029,7 +2029,7 @@ void daStar_c::draw_shadow()
 
     r2 = m_scale.x;
     rad = r2 * STAR_CLSN_RADIUS_OTHER;
-    flag2 = actorID;
+    flag2 = actor_id_value;
     flag2 = flag2 == ACTOR_STAR;
     if (flag2 != false)
         rad = r2 * STAR_CLSN_RADIUS_STAR;
@@ -2453,7 +2453,7 @@ u8 daStar_c::pick_talk_state()
         return STAR_TALK_UNRECORDED;
 
     a = g_game_mode == GAME_MODE_VS;
-    if (a != false || (b = (actorID == ACTOR_SILVER_STAR)) != false
+    if (a != false || (b = (actor_id_value == ACTOR_SILVER_STAR)) != false
         || (c = m_home_state) == STATE_WAIT_MARKER)
         return STAR_TALK_VS_OR_MARKER;
 
@@ -2495,7 +2495,7 @@ void daStar_c::seek_new_marker(daPly_c* player, int gate)
         pos[0].x = v[0];
         pos[0].y = v[1];
         pos[0].z = v[2];
-        b = (actorID != ACTOR_STAR);
+        b = (actor_id_value != ACTOR_STAR);
         b = (b != 0);
         pos[0].y = pos[0].y + FX32_CONST(200);
         pos[1].x = pos[0].x;

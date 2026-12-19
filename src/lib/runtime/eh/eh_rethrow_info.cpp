@@ -51,11 +51,11 @@ EhCatchInfo* EH_FindRethrowCatchInfo(EhThrowContext* c, struct EhActionCursor* c
         }
         break;
     }
-    read_sleb128(l.iterator.mAction + 1, &tmp);
-    info = (EhCatchInfo*)(l.m_throw.mFP + tmp);
+    read_sleb128(l.iterator.m_action + 1, &tmp);
+    info = (EhCatchInfo*)(l.m_throw.m_fp + tmp);
     c->mThrowType = info->mTypeInfo;
-    c->mLocation = info->mLocation;
-    c->mDtor = 0;
+    c->m_location = info->m_location;
+    c->m_dtor = 0;
     c->mCatchInfo = info;
     return info;
 }

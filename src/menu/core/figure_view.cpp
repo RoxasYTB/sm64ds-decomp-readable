@@ -143,8 +143,8 @@ void MenuFigure::aim_particles()
                 *(Vec3SWords*)&sys->direction = *(Vec3SWords*)&motion;
                 vel = (short)FX_MUL(speed, FIGURE_PARTICLE_MAX_VEL);
             }
-            sys->emitInterval = (((frames << 2) >> 12) + 1);
-            sys->callbackVelocity = vel;
+            sys->emit_interval = (((frames << 2) >> 12) + 1);
+            sys->callback_velocity = vel;
             sys->stop_generate = 0;
             *(Vec3Words*)&sys->position = *(Vec3Words*)pos;
         } else {

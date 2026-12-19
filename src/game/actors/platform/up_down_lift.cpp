@@ -44,7 +44,7 @@ enum {
 
 static inline int is_actor_id(dActor_c* actor, int id)
 {
-    return actor->actorID == id;
+    return actor->actor_id_value == id;
 }
 
 extern ModelFileRef g_th_lift_model_file;
@@ -89,7 +89,7 @@ void daUdlift_c::on_mesh_clsn_touch(void* collider, daUdlift_c* self, daPly_c* p
 
 static inline int is_player_actor(dActor_c* actor)
 {
-    return actor->actorID == ACTOR_PLAYER;
+    return actor->actor_id_value == ACTOR_PLAYER;
 }
 
 void daUdlift_c::latch_rider(daPly_c* player)

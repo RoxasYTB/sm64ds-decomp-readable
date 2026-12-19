@@ -124,9 +124,9 @@ void dClipper::update_frustum_planes()
     VEC_Normalize(&m_plane_normals[3], &m_plane_normals[3]);
 }
 
-void dClipper::set_projection(fx32 aspectRatio, s16 fov_angle, fx32 near_z, fx32 far_z)
+void dClipper::set_projection(fx32 aspect_ratio, s16 fov_angle, fx32 near_z, fx32 far_z)
 {
-    m_aspect_ratio = aspectRatio;
+    m_aspect_ratio = aspect_ratio;
     m_fov_angle = fov_angle;
     m_near_z = near_z;
     m_far_z = far_z;

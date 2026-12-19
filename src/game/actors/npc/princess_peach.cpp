@@ -133,7 +133,7 @@ int daPeach_c::is_touching_player()
     actor = dActor_c::find_with_id(id);
     if (actor == 0)
         return (int)actor;
-    kind = ((dActor_c*)actor)->actorID;
+    kind = ((dActor_c*)actor)->actor_id_value;
     if (kind == ACTOR_PLAYER)
         alive = 1;
     else
@@ -251,7 +251,7 @@ int daPeach_c::init_state1()
 
 static inline int is_player_actor(dActor_c* actor)
 {
-    return actor->actorID == ACTOR_PLAYER;
+    return actor->actor_id_value == ACTOR_PLAYER;
 }
 
 int daPeach_c::init_state3()

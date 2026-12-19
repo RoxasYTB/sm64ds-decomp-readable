@@ -612,7 +612,7 @@ void daObjKey_c::start_collect(daPly_c& p)
 
 void daObjKey_c::on_turn_into_egg(daPly_c& player)
 {
-    unsigned is_key = (actorID == ACTOR_OBJ_KEY);
+    unsigned is_key = (actor_id_value == ACTOR_OBJ_KEY);
     if (is_key)
         return start_collect(player);
     return collect_last_key(player);
@@ -674,7 +674,7 @@ int daObjKey_c::render()
 
 static inline int is_actor_id(dActor_c* actor, int id)
 {
-    return actor->actorID == id;
+    return actor->actor_id_value == id;
 }
 
 int daObjKey_c::behavior()

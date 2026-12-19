@@ -180,7 +180,7 @@ int daObjFlamethrower_c::behavior()
             if (id != 0) {
                 other = dActor_c::find_with_id(id);
                 if (other != 0) {
-                    if (other->actorID == kPlayerActorId)
+                    if (other->actor_id_value == kPlayerActorId)
                         isPlayer = 1;
                     else
                         isPlayer = 0;

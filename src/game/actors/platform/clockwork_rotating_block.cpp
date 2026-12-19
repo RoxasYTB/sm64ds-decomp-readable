@@ -190,7 +190,7 @@ int daObjCtRotateBlock_c::behavior()
 
 int daObjCtRotateBlock_c::init_resources()
 {
-    u16 id = actorID;
+    u16 id = actor_id_value;
 
     if (id != OBJ_CT_ROTATE_BLOCK_ACTOR_A) {
         if (id == OBJ_CT_ROTATE_BLOCK_ACTOR_B) {

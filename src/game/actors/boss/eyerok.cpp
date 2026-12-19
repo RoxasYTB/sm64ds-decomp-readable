@@ -295,7 +295,7 @@ extern "C" void hold_d_a_iwante(void* self, void* kcl, void* mtx, int fix, short
 
 static inline int is_player_actor(dActor_c* actor)
 {
-    return actor->actorID == ACTOR_PLAYER;
+    return actor->actor_id_value == ACTOR_PLAYER;
 }
 
 static inline int is_off_screen(dActor_c* actor)

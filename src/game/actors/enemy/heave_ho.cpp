@@ -76,7 +76,7 @@ void play_bank3_sound_at_position(unsigned int id, const FxVec3* pos);
 
 static inline int is_player_actor(dActor_c* actor)
 {
-    return actor->actorID == da_popoi_actor_player;
+    return actor->actor_id_value == da_popoi_actor_player;
 }
 
 static inline int is_no_control(daPly_c* player)
@@ -120,7 +120,7 @@ int daPopoi_c::init_resources()
 int daPopoi_c::behavior()
 {
     int going_off_cliff;
-    FxVec3 floorNormal;
+    FxVec3 floor_normal;
     int slope;
     DaPopoiStateRecord* state;
 
@@ -143,8 +143,8 @@ int daPopoi_c::behavior()
     slope = 0;
     if (m_with_mesh_clsn.is_on_ground()) {
         dBgPi* floorResult = m_with_mesh_clsn.get_floor_result();
-        floorResult->surface.copy_normal_to(floorNormal);
-        slope = get_pitch_along_heading(&floorNormal, m_angle.y);
+        floorResult->surface.copy_normal_to(floor_normal);
+        slope = get_pitch_along_heading(&floor_normal, m_angle.y);
     }
 
     going_off_cliff = is_going_off_cliff(

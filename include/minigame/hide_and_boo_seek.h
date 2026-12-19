@@ -21,7 +21,7 @@ struct dScMgTeresa_c : dScMgBase_c {
         u8 m_visible;
         u8 m_priority;
         u8 m_found;
-        u8 mFrame;
+        u8 m_frame;
         u8 m_anim;
         u8 m_kind;
         u8 m_found_order;

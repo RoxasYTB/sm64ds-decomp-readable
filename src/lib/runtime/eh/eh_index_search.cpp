@@ -9,7 +9,7 @@ struct EhIndexEntry* EH_SearchIndexTable(struct EhIndexEntry* base, int count, u
         unsigned int v = e->start;
         if (key < v) {
             hi = mid - 1;
-        } else if (key > v + (e->sizeFlags & ~1u)) {
+        } else if (key > v + (e->size_flags & ~1u)) {
             lo = mid + 1;
         } else {
             return e;

@@ -925,7 +925,7 @@ int HostShyGuy::load_resources()
     m_anm_model.set_anim(a, ANIM_LOOP, FX32_CONST(0.5), 0);
     m_anm_model.clear_material_flags(1);
     m_anm_model.set_material_flags(2);
-    int b = g_current_scene->actorID == MG_PROFILE_JUMP2;
+    int b = g_current_scene->actor_id_value == MG_PROFILE_JUMP2;
     if (b != 0) {
         m_anm_model.set_diffuse_color(GX_RGB(31, 31, 31));
         m_anm_model.set_ambient_color(GX_RGB(0, 10, 31));
@@ -1867,9 +1867,9 @@ void HostShyGuy::settle()
     );
     t = (m_size << 0x1c) >> 0x10;
     if (a)
-        a->callbackScale = t;
+        a->callback_scale = t;
     if (b)
-        a->callbackScale = t;
+        a->callback_scale = t;
 
     approach_linear(s_heyho_unsettled_count, 0, 1);
     approach_linear(s_jump_combo_count, MG_COUNTER_MAX, 1);

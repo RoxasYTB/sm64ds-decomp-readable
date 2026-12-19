@@ -21,7 +21,7 @@ struct dClipper {
 
     void update_frustum_planes();
 
-    void set_projection(fx32 aspectRatio, s16 fov_angle, fx32 near_z, fx32 far_z);
+    void set_projection(fx32 aspect_ratio, s16 fov_angle, fx32 near_z, fx32 far_z);
 
     int clip_sphere(FxVec3& v, fx32 radius, u8* hint);
 

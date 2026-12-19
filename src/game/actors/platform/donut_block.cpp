@@ -118,7 +118,7 @@ s32 daObjRc_Tikuwa_c::init_resources()
 
 void daObjRc_Tikuwa_c::on_stood_on(dActor_c* other)
 {
-    unsigned char isPlayer = other->actorID == ACTOR_PLAYER;
+    unsigned char isPlayer = other->actor_id_value == ACTOR_PLAYER;
     if (isPlayer)
         m_had_clsn = 1;
 }

@@ -30,7 +30,7 @@ void daTrsTrap_c::on_mesh_clsn_touch(dBgW* clsn, dActor_c* self, dActor_c* actor
 
 void daTrsTrap_c::latch_standing_actor(dActor_c* actor)
 {
-    int isPlayer = actor->actorID == ACTOR_PLAYER;
+    int isPlayer = actor->actor_id_value == ACTOR_PLAYER;
     if (isPlayer)
         m_standing_actor = actor;
 }

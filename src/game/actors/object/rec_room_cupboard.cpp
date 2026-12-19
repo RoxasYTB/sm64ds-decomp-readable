@@ -50,7 +50,7 @@ s32 daObjCloset_c::cleanup_resources()
 
 static inline int is_player_actor(dActor_c* actor)
 {
-    return actor->actorID == PLAYER_ACTOR;
+    return actor->actor_id_value == PLAYER_ACTOR;
 }
 
 s32 daObjCloset_c::behavior()

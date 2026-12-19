@@ -123,7 +123,7 @@ void daObjTbox_c::state0()
     if (player == 0)
         return;
 
-    int isPlayer = player->actorID;
+    int isPlayer = player->actor_id_value;
     isPlayer = isPlayer == OBJ_TBOX_ACTOR_PLAYER;
     if (isPlayer != false) {
         FxVec3* player_pos_ptr = &player->m_pos;

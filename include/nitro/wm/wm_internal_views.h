@@ -34,7 +34,7 @@ typedef struct WMPortRecvCallback {
     unsigned short errcode;
     unsigned short state;
     unsigned short port;
-    void* recvBuf;
+    void* recv_buf;
     unsigned short* data;
     unsigned short length;
     unsigned short aid;
@@ -62,7 +62,7 @@ typedef struct WMDataSharingInfo {
     WMDataSet ds[WM_DS_DATASET_NUM];
     unsigned short seqNum[WM_DS_DATASET_NUM];
     unsigned short writeIndex;
-    unsigned short sendIndex;
+    unsigned short send_index;
     unsigned short readIndex;
     unsigned short aidBitmap;
     unsigned short dataLength;

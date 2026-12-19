@@ -239,7 +239,7 @@ static void wm_receive_fifo(PXIFifoTag tag, u32 fifo_buf_adr, BOOL err)
 
             if (s_wm9_buffer->portCallbackTable[cb_Port->port] != NULL) {
                 cb_Port->arg = s_wm9_buffer->portCallbackArgument[cb_Port->port];
-                DC_InvalidateRange(cb_Port->recvBuf, s_wm9_buffer->status->mp_recvBufSize);
+                DC_InvalidateRange(cb_Port->recv_buf, s_wm9_buffer->status->mp_recvBufSize);
                 (s_wm9_buffer->portCallbackTable[cb_Port->port])(cb_Port);
             }
         } else if (callback_p->apiid == WM_APIID_PORT_SEND) {
@@ -255,7 +255,7 @@ static void wm_receive_fifo(PXIFifoTag tag, u32 fifo_buf_adr, BOOL err)
 
             if (cb_start_mp->state == WM_STATECODE_MPEND_IND || cb_start_mp->state == WM_STATECODE_MP_IND) {
                 if (cb_start_mp->errcode == WM_ERRCODE_SUCCESS)
-                    DC_InvalidateRange(cb_start_mp->recvBuf, s_wm9_buffer->status->mp_recvBufSize);
+                    DC_InvalidateRange(cb_start_mp->recv_buf, s_wm9_buffer->status->mp_recvBufSize);
             }
         }
 
@@ -286,7 +286,7 @@ static void wm_receive_fifo(PXIFifoTag tag, u32 fifo_buf_adr, BOOL err)
                 cb_Port.apiid = WM_APIID_PORT_RECV;
                 cb_Port.errcode = WM_ERRCODE_SUCCESS;
                 cb_Port.state = state;
-                cb_Port.recvBuf = NULL;
+                cb_Port.recv_buf = NULL;
                 cb_Port.data = NULL;
                 cb_Port.length = 0;
                 cb_Port.aid = aid;

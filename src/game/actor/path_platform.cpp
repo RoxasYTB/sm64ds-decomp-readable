@@ -52,7 +52,7 @@ extern PathLiftState s_path_lift_states[];
 
 static inline int is_actor_id(const dActor_c* actor, int id)
 {
-    return actor->actorID == id;
+    return actor->actor_id_value == id;
 }
 
 void d_path_lift_actor_c_emit_deleting_destructor(dPathLiftActor_c* p)

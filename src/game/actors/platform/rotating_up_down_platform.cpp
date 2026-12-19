@@ -191,7 +191,7 @@ void daObjRotateUpdownLift_c::kill()
 
 static inline int is_actor_id(dActor_c* actor, int id)
 {
-    return actor->actorID == id;
+    return actor->actor_id_value == id;
 }
 
 void daObjRotateUpdownLift_c::on_hit_by_mega_char(daPly_c& player)
@@ -304,7 +304,7 @@ int daObjRotateUpdownLift_c::behavior()
     if (param1 == OBJ_ROTATE_UPDOWN_LIFT_ANCHOR_PARAM) {
         int is_parent;
         keep_sound = 1;
-        is_parent = actorID;
+        is_parent = actor_id_value;
         is_parent = (is_parent == ACTOR_UPDOWN_LIFT);
         if (is_parent != 0) {
             daObjRotateUpdownLift_c* platform0;
@@ -410,7 +410,7 @@ int daObjRotateUpdownLift_c::behavior()
     write_model_matrix();
 
     {
-        int is_hs = actorID;
+        int is_hs = actor_id_value;
         is_hs = (is_hs == ACTOR_HS_UPDOWN_LIFT);
         if (is_hs == 0) {
             update_shadow_and_clip();

@@ -76,8 +76,8 @@ u32 trim_model_file(void* ptr)
         return 0;
     HeapBase* heap = Memory::default_heap_ptr;
     heap->do_size_of(ptr);
-    u32 newSize = model_file_get_kept_size(static_cast<const BMDFile*>(ptr));
-    return heap->reallocate(ptr, newSize);
+    u32 new_size = model_file_get_kept_size(static_cast<const BMDFile*>(ptr));
+    return heap->reallocate(ptr, new_size);
 }
 
 int dExtModel_c::set_loaded_file(BMDFile* file, int c, int d)

@@ -49,7 +49,7 @@ s32 daObjKinokoTag_c::init_resources()
 
 static inline int is_actor_id(dActor_c* actor, int id)
 {
-    return actor->actorID == id;
+    return actor->actor_id_value == id;
 }
 
 s32 daObjKinokoTag_c::behavior()

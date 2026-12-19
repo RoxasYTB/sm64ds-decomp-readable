@@ -126,7 +126,7 @@ extern daSnowman_c::MachineState s_rise_from_ground_state;
 
 static inline int IsPlayer(dActor_c* a)
 {
-    return a->actorID == PLAYER_ID;
+    return a->actor_id_value == PLAYER_ID;
 }
 
 daSnowman_c::~daSnowman_c()

@@ -18,7 +18,7 @@ enum DaObjFireCActorId {
 
 static inline int is_blue_flame(dActor_c* actor)
 {
-    return actor->actorID == ACTOR_OBJ_BLUE_FIRE;
+    return actor->actor_id_value == ACTOR_OBJ_BLUE_FIRE;
 }
 
 static inline int is_being_eaten(dActor_c* actor)
@@ -28,7 +28,7 @@ static inline int is_being_eaten(dActor_c* actor)
 
 static inline int is_player_actor(dActor_c* actor)
 {
-    return actor->actorID == ACTOR_PLAYER;
+    return actor->actor_id_value == ACTOR_PLAYER;
 }
 
 daObjFire_c* da_obj_fire_c_class_init_obj_red_fire()

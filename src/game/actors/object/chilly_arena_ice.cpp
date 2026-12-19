@@ -195,7 +195,7 @@ int daObjEwbIce_c::state_report_update()
     if (dec_if_above0_short(&m_timer) == 1) {
         char* boss = (char*)dActor_c::find_with_actor_id(ACTOR_KING_DONKETU, 0);
         if (boss != 0) {
-            switch (actorID) {
+            switch (actor_id_value) {
                 case ACTOR_EWB_ICE_A:
                     m_boss_id = ((dActor_c*)boss)->unique_id;
                     break;
@@ -279,7 +279,7 @@ int daObjEwbIce_c::init_resources()
     BMDFile* bmd;
     KCLFile* kcl;
 
-    switch (actorID) {
+    switch (actor_id_value) {
         case ACTOR_EWB_ICE_A:
             m_timer = REPORT_FRAMES;
             m_variant = EWB_ICE_VARIANT_A;
@@ -330,7 +330,7 @@ int daObjEwbIce_c::init_resources()
 void daObjEwbIce_c::on_stood_on(dActor_c* other)
 {
     daKing_Donketu_c* boss = static_cast<daKing_Donketu_c*>(other);
-    int is_boss = other->actorID == ACTOR_KING_DONKETU;
+    int is_boss = other->actor_id_value == ACTOR_KING_DONKETU;
     if (is_boss == 0)
         return;
     if (m_state != &s_ewb_ice_report_state)

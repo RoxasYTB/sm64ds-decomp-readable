@@ -580,17 +580,17 @@ void daPgBby_c::update_model_and_shadow()
 
 void daPgBby_c::update_floor_and_walls(dBgCh_Actr* clsn)
 {
-    FxVec3 floorNormal;
+    FxVec3 floor_normal;
     FxVec3 wall_normal;
     if (is_flag_set(this, ACTOR_FLAG_CARRIED))
         return;
     d_bg_ch_actr_update_continuous_veneer(clsn);
     if (clsn->is_on_ground()) {
-        clsn->get_floor_result()->surface.copy_normal_to(floorNormal);
-        if (floorNormal.y != 0) {
-            int x = FX_MUL(floorNormal.x, m_speed.x);
-            int y = FX_MUL(floorNormal.z, m_speed.z);
-            m_speed.y = -(FX_Div(x + y, floorNormal.y) + FX32_CONST(8));
+        clsn->get_floor_result()->surface.copy_normal_to(floor_normal);
+        if (floor_normal.y != 0) {
+            int x = FX_MUL(floor_normal.x, m_speed.x);
+            int y = FX_MUL(floor_normal.z, m_speed.z);
+            m_speed.y = -(FX_Div(x + y, floor_normal.y) + FX32_CONST(8));
         }
     }
     if (clsn->is_on_wall()) {
@@ -636,7 +636,7 @@ int daPgBby_c::check_carrier_contact()
     if (m_cyl_clsn.other_owner == 0)
         return 0;
     a = static_cast<daPly_c*>(dActor_c::find_with_id(m_cyl_clsn.other_owner));
-    if (a == 0 || (is_type = (a->actorID == ACTOR_PLAYER)) == 0)
+    if (a == 0 || (is_type = (a->actor_id_value == ACTOR_PLAYER)) == 0)
         return 0;
     flag = ((m_flags & MFLAG_YOSHI_MOUTH_A) != 0);
     if (flag) {

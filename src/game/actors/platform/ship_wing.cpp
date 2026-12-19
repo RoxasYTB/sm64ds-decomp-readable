@@ -43,13 +43,13 @@ s32 daObjRc_Hane_c::init_resources()
     m_base_angle_x = m_angle.x;
     m_base_angle_y = m_angle.y;
     m_base_angle_z = m_angle.z;
-    mFrame = 0;
+    m_frame = 0;
     return 1;
 }
 
 s32 daObjRc_Hane_c::behavior()
 {
-    s16 a = mFrame << 10;
+    s16 a = m_frame << 10;
     if (m_reverse_motion == 0) {
         m_angle.y = m_base_angle_y + FX_MUL(FX_SinIdx((u16)a >> 4), OBJ_RC_HANE_YAW_SWING);
         m_angle.x = m_base_angle_x + FX_MUL(FX_CosIdx((u16)a >> 4), OBJ_RC_HANE_PITCH_SWING);
@@ -58,12 +58,12 @@ s32 daObjRc_Hane_c::behavior()
         m_angle.x = m_base_angle_x + FX_MUL(FX_CosIdx((u16)a >> 4), OBJ_RC_HANE_PITCH_SWING);
     }
 
-    mFrame++;
+    m_frame++;
 
     if (m_play_sound != 0) {
-        if (mFrame == OBJ_RC_HANE_SOUND_FRAMES) {
+        if (m_frame == OBJ_RC_HANE_SOUND_FRAMES) {
             Audio::play_bank3(NCS_SE_SCT_SHIP_ROW, m_cam_space_pos);
-            mFrame = 0;
+            m_frame = 0;
         }
     }
 

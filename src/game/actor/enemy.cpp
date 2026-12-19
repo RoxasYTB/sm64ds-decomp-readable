@@ -156,7 +156,7 @@ extern const u16 s_player_knockback_strength[];
 
 static inline int is_player_actor(dActor_c* actor)
 {
-    return actor->actorID == ENEMY_ACTOR_ID_PLAYER;
+    return actor->actor_id_value == ENEMY_ACTOR_ID_PLAYER;
 }
 
 void dEnemyBase_c::set_low_knockback(dActor_c* arg)
@@ -489,7 +489,7 @@ int dEnemyBase_c::spawn_particles_if_hit_other_obj(dCc_c& clsn)
         if (id != 0) {
             dActor_c* other = dActor_c::find_with_id(id);
             if (other != 0) {
-                unsigned short otherID = other->actorID;
+                unsigned short otherID = other->actor_id_value;
                 int is_coin = otherID == ENEMY_ACTOR_ID_COIN;
                 if (!is_coin) {
                     int is_red_coin = otherID == ENEMY_ACTOR_ID_RED_COIN;

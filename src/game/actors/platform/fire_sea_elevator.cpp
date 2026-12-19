@@ -37,7 +37,7 @@ void daObjKm2_Agaru_c::on_stood_upon(dBgW* collider, dActor_c* self, dActor_c* o
 
 void daObjKm2_Agaru_c::on_stood_on(dActor_c* other)
 {
-    int isPlayer = other->actorID == kPlayerActorID;
+    int isPlayer = other->actor_id_value == kPlayerActorID;
     if (isPlayer)
         m_stood_on = true;
 }

@@ -202,7 +202,7 @@ void daObjFloatBoard_c::on_stood_on(dActor_c* rider)
         FALSE,
         TRUE
     };
-    unsigned short t = rider->actorID;
+    unsigned short t = rider->actor_id_value;
     enum Bool eq = (enum Bool)(t == OBJ_FLOAT_BOARD_PLAYER_ACTOR);
     if (eq) {
         m_rider = rider;

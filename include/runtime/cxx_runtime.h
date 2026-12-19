@@ -15,14 +15,14 @@ void __cxa_vec_ctor(void*, unsigned int, unsigned int, ctor_t, dtor_t);
 
 struct EhIndexEntry {
     unsigned int start;
-    unsigned int sizeFlags;
+    unsigned int size_flags;
     int table;
 };
 
 typedef struct EhActionIterator {
     int mFuncStart;
     unsigned char* mActionTable;
-    unsigned char* mAction;
+    unsigned char* m_action;
     struct EhIndexEntry* indexBegin;
     struct EhIndexEntry* indexEnd;
 } EhActionIterator;

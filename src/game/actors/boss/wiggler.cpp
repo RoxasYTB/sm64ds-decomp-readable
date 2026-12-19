@@ -670,7 +670,7 @@ void daHanachan_c::handle_player_hits()
         a = dActor_c::find_with_id(id);
         if (a == 0)
             continue;
-        type = a->actorID;
+        type = a->actor_id_value;
         isPlayer = type == HANA_ACTOR_PLAYER;
         if (isPlayer == 0)
             continue;
@@ -706,7 +706,7 @@ void daHanachan_c::handle_player_hits()
             a = dActor_c::find_with_id(id);
             if (a == 0)
                 continue;
-            type = a->actorID;
+            type = a->actor_id_value;
             isPlayer = type == HANA_ACTOR_PLAYER;
             if (isPlayer == 0)
                 continue;

@@ -237,7 +237,7 @@ int daPgRcer_c::init_state_wait_for_mario()
     m_texture_sequence.set_file(
             *(BTPFile*)g_ov019_penguin_wait1_texture_sequence_file.file_ptr, ANIM_LOOP, FX32_ONE, 0
     );
-    mAction = STATE_WAIT_FOR_MARIO;
+    m_action = STATE_WAIT_FOR_MARIO;
     return 1;
 }
 
@@ -262,7 +262,7 @@ int daPgRcer_c::init_state_show_init_text()
 {
     m_action_step = INIT_TEXT_STEP_TURN_TO_PLAYER;
     play_bank3_sound_at(NCS_SE_SCT_LPN_VOICE, &m_cam_space_pos);
-    mAction = STATE_SHOW_INIT_TEXT;
+    m_action = STATE_SHOW_INIT_TEXT;
     return 1;
 }
 
@@ -321,7 +321,7 @@ int daPgRcer_c::init_state_prepare_for_race()
     m_action_step = PREPARE_STEP_RELEASE_TALK;
     Audio::play_sub(NCS_BGM_GOAL, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(21.4), 0);
     play_bank3_sound_at(NCS_SE_SCT_SPN_JUMP, &m_cam_space_pos);
-    mAction = STATE_PREPARE_FOR_RACE;
+    m_action = STATE_PREPARE_FOR_RACE;
     return 1;
 }
 
@@ -372,7 +372,7 @@ int daPgRcer_c::init_state_race()
     m_horz_speed = FX32_CONST(48);
     m_action_step = RACE_STEP_START_SLIDE;
     m_player_finished = 0;
-    mAction = STATE_RACE;
+    m_action = STATE_RACE;
     return 1;
 }
 
@@ -501,7 +501,7 @@ int daPgRcer_c::init_state_finish_race()
     );
     m_action_step = FINISH_STEP_WALK_TO_END;
     m_horz_speed = FX32_CONST(5);
-    mAction = STATE_FINISH_RACE;
+    m_action = STATE_FINISH_RACE;
     return 1;
 }
 
@@ -552,7 +552,7 @@ int daPgRcer_c::init_state_show_final_text()
     m_anm_model.set_anim((BCAFile*)g_ov019_penguin_wait1_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     m_anm_model.speed = FX32_ONE;
     m_action_step = FINAL_TEXT_STEP_WAIT_PLAYER_NEAR;
-    mAction = STATE_SHOW_FINAL_TEXT;
+    m_action = STATE_SHOW_FINAL_TEXT;
     return 1;
 }
 
@@ -639,15 +639,15 @@ void daPgRcer_c::update_model_matrix()
 
 void daPgRcer_c::update_floor_and_walls(dBgCh_Actr* clsn)
 {
-    FxVec3 floorNormal;
+    FxVec3 floor_normal;
     FxVec3 wall_normal;
     clsn->update_discrete_no_lava2_veneer();
     if (clsn->is_on_ground()) {
-        clsn->get_floor_result()->surface.copy_normal_to(floorNormal);
-        if (floorNormal.y != 0) {
-            int x = FX_MUL(floorNormal.x, m_speed.x);
-            int y = FX_MUL(floorNormal.z, m_speed.z);
-            m_speed.y = -(FX_Div(x + y, floorNormal.y) + FX32_CONST(8));
+        clsn->get_floor_result()->surface.copy_normal_to(floor_normal);
+        if (floor_normal.y != 0) {
+            int x = FX_MUL(floor_normal.x, m_speed.x);
+            int y = FX_MUL(floor_normal.z, m_speed.z);
+            m_speed.y = -(FX_Div(x + y, floor_normal.y) + FX32_CONST(8));
             if (m_speed.y > 0)
                 m_speed.y = 0;
         }

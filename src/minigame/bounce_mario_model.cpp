@@ -852,7 +852,7 @@ int dMgJump3DMario_c::load_resources()
     if (s_mg_main_camera != 0)
         camera_project_to_screen16(s_mg_main_camera, &m_pos, &m_screen_x);
 
-    t = g_current_scene->actorID == MG_PROFILE_JUMP2;
+    t = g_current_scene->actor_id_value == MG_PROFILE_JUMP2;
     if (t != 0) {
         m_anm_model.set_diffuse_color(GX_RGB(31, 31, 31));
         m_anm_model.set_ambient_color(GX_RGB(16, 16, 0));

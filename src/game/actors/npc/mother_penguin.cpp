@@ -364,7 +364,7 @@ void daPgMthr_c::update_floor_and_walls(dBgCh_Actr* w)
 
 static inline int is_actor_id(dActor_c* actor, int id)
 {
-    return actor->actorID == id;
+    return actor->actor_id_value == id;
 }
 
 void daPgMthr_c::check_follow()

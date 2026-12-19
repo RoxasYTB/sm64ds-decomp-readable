@@ -101,7 +101,7 @@ s32 daKlr_c::behavior()
         } else {
             dActor_c* o = find_with_id(id);
             if (o != 0) {
-                int isPlayer = o->actorID == kPlayerActorID;
+                int isPlayer = o->actor_id_value == kPlayerActorID;
                 if (isPlayer) {
                     if (!((daPly_c*)o)->m_is_vanish) {
                         FxVec3 pos;

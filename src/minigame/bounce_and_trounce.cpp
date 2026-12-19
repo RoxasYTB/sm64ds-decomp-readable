@@ -329,8 +329,8 @@ s32 dScMgJump2_c::behavior()
     );
     ParticleFx::EffectSystem* system = ParticleFx::EffectSystem::from_unique_id(mParticleID);
     if (system != 0) {
-        system->callbackScale = FX32_CONST(4.0);
-        system->emitInterval = JUMP2_PARTICLE_INTERVAL;
+        system->callback_scale = FX32_CONST(4.0);
+        system->emit_interval = JUMP2_PARTICLE_INTERVAL;
     }
     jump2_popup_update_all();
     (this->*m_state)();

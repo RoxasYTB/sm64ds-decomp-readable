@@ -3852,7 +3852,7 @@ void dScMgSmartball_c::emit_sparks(FxVec2* pair, int a3)
         m_sparks[i].m_vel[0] = 0;
         m_sparks[i].m_vel[1] = SMARTBALL_SPARK_SPEED;
         m_sparks[i].m_active = 1;
-        m_sparks[i].mFrame = (SPARK_RAND * SMARTBALL_SPARK_LIFE) >> 15;
+        m_sparks[i].m_frame = (SPARK_RAND * SMARTBALL_SPARK_LIFE) >> 15;
         m_sparks[i].m_bursts = ((SPARK_RAND * 3) >> 15) + 5;
         count++;
         m_sparks[i].m_alt = a3;
@@ -3874,7 +3874,7 @@ void dScMgSmartball_c::emit_sparks(FxVec2* pair, int a3)
         m_sparks[i].m_vel[0] = 0;
         m_sparks[i].m_vel[1] = SMARTBALL_SPARK_SPEED;
         m_sparks[i].m_active = 1;
-        m_sparks[i].mFrame = (SPARK_RAND * SMARTBALL_SPARK_LIFE) >> 15;
+        m_sparks[i].m_frame = (SPARK_RAND * SMARTBALL_SPARK_LIFE) >> 15;
         m_sparks[i].m_bursts = ((SPARK_RAND * 3) >> 15) + 5;
         count++;
         m_sparks[i].m_alt = a3;
@@ -3887,7 +3887,7 @@ void dScMgSmartball_c::render_sparks()
     for (i = 0; i < SMARTBALL_NUM_SPARKS; i++) {
         if (m_sparks[i].m_active != 0) {
             if ((param1 & SMARTBALL_VARIANT_MASK) == 0) {
-                int idx = m_sparks[i].mFrame / SMARTBALL_SPARK_FRAMES_PER_SPRITE + SMARTBALL_SPARK_BASE_MAIN;
+                int idx = m_sparks[i].m_frame / SMARTBALL_SPARK_FRAMES_PER_SPRITE + SMARTBALL_SPARK_BASE_MAIN;
                 if (m_sparks[i].m_alt != 0)
                     idx += SMARTBALL_SPARK_FRAMES_PER_SPRITE;
                 mg_render_sprite_both(
@@ -3898,7 +3898,7 @@ void dScMgSmartball_c::render_sparks()
                         0
                 );
             } else {
-                int idx = m_sparks[i].mFrame / SMARTBALL_SPARK_FRAMES_PER_SPRITE + SMARTBALL_SPARK_BASE_ALT;
+                int idx = m_sparks[i].m_frame / SMARTBALL_SPARK_FRAMES_PER_SPRITE + SMARTBALL_SPARK_BASE_ALT;
                 if (m_sparks[i].m_alt != 0)
                     idx += SMARTBALL_SPARK_FRAMES_PER_SPRITE;
                 mg_render_sprite_both(
@@ -3927,9 +3927,9 @@ void dScMgSmartball_c::update_sparks()
             len = len * 7 / 8;
             if (((FxVec2*)m_sparks[i].m_vel)->normalize())
                 ((FxVec2*)m_sparks[i].m_vel)->scale_by(len);
-            m_sparks[i].mFrame++;
-            if (m_sparks[i].mFrame >= SMARTBALL_SPARK_LIFE) {
-                m_sparks[i].mFrame = 0;
+            m_sparks[i].m_frame++;
+            if (m_sparks[i].m_frame >= SMARTBALL_SPARK_LIFE) {
+                m_sparks[i].m_frame = 0;
                 m_sparks[i].m_bursts--;
                 if (m_sparks[i].m_bursts <= 0) {
                     m_sparks[i].m_active = 0;
@@ -3955,7 +3955,7 @@ void dScMgSmartball_c::reset_sparks()
     for (i = 0; i < SMARTBALL_NUM_SPARKS; i++) {
         m_sparks[i].m_active = 0;
         m_sparks[i].m_bursts = 0;
-        m_sparks[i].mFrame = 0;
+        m_sparks[i].m_frame = 0;
     }
 }
 
@@ -4238,7 +4238,7 @@ int dScMgSmartball_c::is_table_at_rest()
 }
 
 void dScMgSmartball_c::resolve_ball_pair(
-        int firstIndex, int second_index, u8* first_object, u8* second_object
+        int first_index, int second_index, u8* first_object, u8* second_object
 )
 {
     FxVec2 delta;
@@ -4255,14 +4255,14 @@ void dScMgSmartball_c::resolve_ball_pair(
     FxVec2 second_result;
     s16 collision_angle;
 
-    if (firstIndex == second_index) {
+    if (first_index == second_index) {
         return;
     }
     if (((cMgSmartball_ball_c*)first_object)->target_index != second_index) {
         return;
     }
-    if (firstIndex > second_index) {
-        if (((cMgSmartball_ball_c*)second_object)->target_index == firstIndex) {
+    if (first_index > second_index) {
+        if (((cMgSmartball_ball_c*)second_object)->target_index == first_index) {
             return;
         }
     }
@@ -4324,13 +4324,13 @@ void dScMgSmartball_c::resolve_ball_pair(
 void dScMgSmartball_c::collide_balls()
 {
     int ball_count = m_ball_count;
-    int firstIndex, second_index;
-    for (firstIndex = 0; firstIndex < ball_count; firstIndex++) {
+    int first_index, second_index;
+    for (first_index = 0; first_index < ball_count; first_index++) {
         for (second_index = 0; second_index < ball_count; second_index++) {
-            cMgSmartball_ball_c* first_ball = (firstIndex >= SMARTBALL_NUM_BALLS) ? 0 : mp_balls[firstIndex];
+            cMgSmartball_ball_c* first_ball = (first_index >= SMARTBALL_NUM_BALLS) ? 0 : mp_balls[first_index];
             cMgSmartball_ball_c* second_ball
                     = (second_index >= SMARTBALL_NUM_BALLS) ? 0 : mp_balls[second_index];
-            resolve_ball_pair(firstIndex, second_index, (u8*)first_ball, (u8*)second_ball);
+            resolve_ball_pair(first_index, second_index, (u8*)first_ball, (u8*)second_ball);
             ball_count = m_ball_count;
         }
     }
@@ -5556,11 +5556,11 @@ inline int G2_GetOBJColorParam(const OamEntry* oam_)
     return (oam->attr2 & SMARTBALL_OAM_CPARAM_MASK) >> 12;
 }
 
-inline void G2_SetOBJMode(OamEntry* oam_, int mode, int cParam)
+inline void G2_SetOBJMode(OamEntry* oam_, int mode, int c_param)
 {
     GXOamAttr* oam = (GXOamAttr*)oam_;
     oam->attr01 = (oam->attr01 & ~SMARTBALL_OAM_MODE_MASK) | (mode << SMARTBALL_OAM_MODE_SHIFT);
-    oam->attr2 = (u16)((oam->attr2 & ~SMARTBALL_OAM_CPARAM_MASK) | (cParam << 12));
+    oam->attr2 = (u16)((oam->attr2 & ~SMARTBALL_OAM_CPARAM_MASK) | (c_param << 12));
 }
 
 s32 dScMgSmartball_c::init_resources()

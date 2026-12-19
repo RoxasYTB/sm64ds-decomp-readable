@@ -341,10 +341,10 @@ void ModelParts::bind_material(int idx)
         case GX_TEXGEN_NORMAL: {
             struct Buf8 half_sizes;
             half_sizes = s_texture_half_sizes;
-            int sizeS = (tex_image_param >> MODEL_TEXIMAGE_SIZE_S_SHIFT) & MODEL_TEXIMAGE_SIZE_MASK;
-            int sizeT = (tex_image_param >> MODEL_TEXIMAGE_SIZE_T_SHIFT) & MODEL_TEXIMAGE_SIZE_MASK;
-            g_tex_gen_scale_s = half_sizes.v[sizeS];
-            g_tex_gen_scale_t = -half_sizes.v[sizeT];
+            int tex_size_s = (tex_image_param >> MODEL_TEXIMAGE_SIZE_S_SHIFT) & MODEL_TEXIMAGE_SIZE_MASK;
+            int tex_size_t = (tex_image_param >> MODEL_TEXIMAGE_SIZE_T_SHIFT) & MODEL_TEXIMAGE_SIZE_MASK;
+            g_tex_gen_scale_s = half_sizes.v[tex_size_s];
+            g_tex_gen_scale_t = -half_sizes.v[tex_size_t];
             G3_TexCoord(mat.tex_trans_s, mat.tex_trans_t);
             break;
         }

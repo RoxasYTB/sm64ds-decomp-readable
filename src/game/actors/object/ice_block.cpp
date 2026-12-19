@@ -75,7 +75,7 @@ s32 daObjIceBlock_c::behavior()
 
         if (dec_if_above0_byte(&m_melt_timer) == 0) {
             dActor_c* star = m_contained_actor;
-            if (star != 0 && star->actorID == kStarActorID)
+            if (star != 0 && star->actor_id_value == kStarActorID)
                 ((daStar_c*)star)->m_in_ice_block = 0;
             mark_for_destruction();
         } else {
@@ -96,13 +96,13 @@ s32 daObjIceBlock_c::behavior()
             if (handle != 0) {
                 ParticleFx::EffectSystem* sys = ParticleFx::EffectSystem::from_unique_id(handle);
                 if (sys != 0)
-                    sys->emitRadius = m_scale * OBJ_ICE_BLOCK_EMIT_RADIUS;
+                    sys->emit_radius = m_scale * OBJ_ICE_BLOCK_EMIT_RADIUS;
             }
             handle = m_particle_handle2;
             if (handle != 0) {
                 ParticleFx::EffectSystem* sys = ParticleFx::EffectSystem::from_unique_id(handle);
                 if (sys != 0)
-                    sys->emitRadius = m_scale * OBJ_ICE_BLOCK_EMIT_RADIUS;
+                    sys->emit_radius = m_scale * OBJ_ICE_BLOCK_EMIT_RADIUS;
             }
         }
         return 1;
@@ -175,7 +175,7 @@ void daObjIceBlock_c::release_star()
     dActor_c* star = m_contained_actor;
     if (star == 0)
         return;
-    if (star->actorID != kStarActorID)
+    if (star->actor_id_value != kStarActorID)
         return;
 
     FxVec3 pos;

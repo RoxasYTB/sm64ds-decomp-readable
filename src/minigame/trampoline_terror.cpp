@@ -776,7 +776,7 @@ s32 dScMgTrampoline2_c::behavior()
     );
     ParticleFx::EffectSystem* trail = ParticleFx::EffectSystem::from_unique_id(mParticleID);
     if (trail != 0) {
-        trail->emitInterval = m_ramp >> 12;
+        trail->emit_interval = m_ramp >> 12;
         approach_linear(m_ramp, FX32_CONST(20), FX32_CONST(0.125));
     }
     (this->*m_state)();

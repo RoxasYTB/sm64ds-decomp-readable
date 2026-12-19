@@ -102,7 +102,7 @@ daEykn_c::~daEykn_c()
 
 static inline int is_actor_id(dActor_c* actor, int id)
 {
-    return actor->actorID == id;
+    return actor->actor_id_value == id;
 }
 
 int daEykn_c::update_circling()
@@ -235,7 +235,7 @@ void daEykn_c::look_for_player()
 
 static inline int is_player_actor(dActor_c* actor)
 {
-    return actor->actorID == PLAYER;
+    return actor->actor_id_value == PLAYER;
 }
 
 void daEykn_c::check_attacks()
@@ -310,10 +310,10 @@ int daEykn_c::st_die_main()
         p0 = ParticleFx::EffectSystem::from_unique_id(mParticleID0);
         p1 = ParticleFx::EffectSystem::from_unique_id(mParticleID1);
         if (p0 != 0) {
-            p0->callbackScale = EYKN_DEATH_PTCL_SCALE;
+            p0->callback_scale = EYKN_DEATH_PTCL_SCALE;
         }
         if (p1 != 0) {
-            p1->callbackScale = EYKN_DEATH_PTCL_SCALE;
+            p1->callback_scale = EYKN_DEATH_PTCL_SCALE;
         }
     }
 

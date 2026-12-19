@@ -86,7 +86,7 @@ void daKpa3Bg_c::on_stood_upon(dBgW* collider, dActor_c* owner, dActor_c* other)
 
 void daKpa3Bg_c::on_stood_on(dActor_c* other)
 {
-    int is_koopa = other->actorID == ACTOR_KOOPA;
+    int is_koopa = other->actor_id_value == ACTOR_KOOPA;
     if (is_koopa != 0)
         m_touched_koopa = 1;
 }

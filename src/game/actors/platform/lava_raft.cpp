@@ -35,7 +35,7 @@ void daObjFl_Block_c::on_stood_upon(dBgW* collider, dActor_c* self, dActor_c* ot
 
 void daObjFl_Block_c::on_stood_on(dActor_c* other)
 {
-    u8 isPlayer = other->actorID == ACTOR_PLAYER;
+    u8 isPlayer = other->actor_id_value == ACTOR_PLAYER;
     if (isPlayer)
         m_had_clsn = 1;
 }

@@ -55,6 +55,59 @@ TOOLCHAIN = {
     "NitroStaticInit": "the SDK crt0 calls it",
 }
 OPERATORS = re.compile(r"^_Z(nw|na|dl|da)[jmPv]")
+SDK_HW = re.compile(r"^(REG|HW|SDK)_")
+CONSTANTS = {"NULL", "TRUE", "FALSE"}
+SDK_HEADER_DIRS = ("include/nitro/", "include/nnsys/", "include/msl/", "include/runtime/")
+
+
+def rom_file_names(root):
+    """ASSET_ names spelled from the cartridge's file names (packed archives included)."""
+    names = set()
+    for p in (root / "extracted" / "dsd" / "files").rglob("*"):
+        if p.is_file():
+            names.add(p.name)
+            if p.suffix == ".narc":
+                names.update(m.group().decode() for m in re.finditer(rb"[A-Za-z0-9_]+\.[a-z0-9]{2,4}", p.read_bytes()))
+    return {"ASSET_" + re.sub(r"[^A-Za-z0-9]", "_", n).upper() for n in names}
+
+
+def sdk_fields(root, files):
+    """Member names of the SDK API structs (VecFx32 x/y/z, MtxFx43 m, FSArchive list...)."""
+    out = set()
+    for rel in files:
+        if not rel.startswith(SDK_HEADER_DIRS) or not rel.endswith(".h"):
+            continue
+        text = re.sub(r"//.*|/\*.*?\*/", "", read(root, rel), flags=re.S)
+        for m in re.finditer(r"\b(?:struct|union)\s*(\w*)\s*\{", text):
+            depth, j = 0, m.end() - 1
+            while j < len(text):
+                depth += {"{": 1, "}": -1}.get(text[j], 0)
+                if depth == 0:
+                    break
+                j += 1
+            tail = re.match(r"\}\s*(\w*)", text[j:])
+            if SDK_TYPE.match(m.group(1)) or tail and SDK_TYPE.match(tail.group(1) or ""):
+                body = text[m.end():j]
+                out.update(re.findall(r"(\w+)\s*(?:\[[^\]]*\]\s*)*(?::\s*\w+\s*)?[;,]", body))
+    return out
+
+
+def stdlib_import(n):
+    m = re.match(r"^(?:import|from)\s+([A-Za-z_]\w*)[\w.]*(?:\s+import\s+[\w, ]+)?$", n)
+    return bool(m) and m.group(1) in sys.stdlib_module_names
+
+
+def imposed_line(n, words):
+    """A line made only of words the C language, the SDK, the toolchain or the ROM fix."""
+    if n.startswith("#pragma") or n.startswith("# pragma"):
+        return True
+    s = re.sub(r'"(?:\\.|[^"\\])*"|\'(?:\\.|[^\'\\])*\'', "", n)
+    s = re.sub(r"\b(?:0[xX][0-9a-fA-F]+|\d[\w.]*)\b", "", s)
+    for w in re.findall(r"[A-Za-z_]\w*", s):
+        if not (w in words or SDK_PREFIX.match(w) or SDK_TYPE.match(w) or SDK_HW.match(w)
+                or w.startswith("__") or w in STANDARD or w in TOOLCHAIN or w in BASIC_TYPES or w in CONSTANTS):
+            return False
+    return True
 TRIVIAL = re.compile(r"^[{}();,\s]*$|^(else|break;|return;|continue;|default:|do|#endif|#else|"
                      r"public:|private:|protected:|\}\s*while.*|\};?|#pragma once)$")
 
@@ -310,7 +363,7 @@ def main():
     R["types"] = {"total": len(ot), "same": len(same), **{f"same_{k}": v for k, v in tc.items()},
                   "free_sample": sorted(n for n in same if classify_name(n, romwords) == "free")[:60]}
 
-    def corpus(root, files, pred):
+    def corpus(root, files, pred, words=None):
         lines, seqs = collections.Counter(), {}
         for rel in files:
             if not pred(rel) or not (root / rel).is_file():
@@ -322,7 +375,10 @@ def main():
                 n = meaningful(line)
                 if n is None:
                     continue
-                seq.append((n, bool(mask and mask[i]) or bool(is_code(rel) and LITERAL_ONLY.match(n))))
+                kind = "asm" if mask and mask[i] or is_code(rel) and LITERAL_ONLY.match(n) else \
+                    "api" if words is not None and is_code(rel) and imposed_line(n, words) else \
+                    "api" if words is not None and rel.endswith(".py") and stdlib_import(n) else "code"
+                seq.append((n, kind))
             seqs[rel] = seq
             lines.update(n for n, _ in seq)
         return lines, seqs
@@ -332,7 +388,7 @@ def main():
         bw = set()
         for seq in bseq.values():
             bw.update(h for _, h in windows([n for n, _ in seq], WINDOW))
-        _, oseq = corpus(ours, of, pred_ours)
+        _, oseq = corpus(ours, of, pred_ours, imposed_words)
         c = collections.Counter()
         worst = []
         for rel, seq in oseq.items():
@@ -343,19 +399,23 @@ def main():
                     for j in range(i, i + WINDOW):
                         covered[j] = True
             fc = collections.Counter()
-            for (n, is_asm), cov in zip(seq, covered):
+            for (n, kind), cov in zip(seq, covered):
+                is_asm = kind == "asm"
                 k = "asm" if is_asm else "code"
                 c[k + "_lines"] += 1
                 c[k + "_same_line"] += n in bl
                 c[k + "_in_block"] += cov
+                c["api_in_block"] += cov and kind == "api"
                 fc["n"] += not is_asm
-                fc["b"] += cov and not is_asm
+                fc["b"] += cov and kind == "code"
             if fc["n"]:
                 worst.append((fc["b"], fc["n"], rel))
         worst.sort(reverse=True)
         R[label] = dict(c)
         R[label + "_worst"] = [f"{b}/{n} {rel}" for b, n, rel in worst[:25]]
 
+    import convention
+    imposed_words = set(convention.KEYWORDS) | rom_file_names(ours) | sdk_fields(ours, of)
     srcpred = lambda r: is_code(r) and not r.endswith((".h", ".hpp")) and not r.startswith(("tools/",))
     hdrpred = lambda r: r.endswith((".h", ".hpp")) and not r.startswith("tools/")
     compare(srcpred, srcpred, "code")
@@ -373,10 +433,13 @@ def main():
     totals = {}
     for k in ("code", "headers", "tools", "config", "docs"):
         d = R[k]
-        totals[k] = (d.get("code_in_block", 0), d.get("code_lines", 0))
+        totals[k] = (d.get("code_in_block", 0), d.get("code_lines", 0), d.get("api_in_block", 0))
     allb = sum(v[0] for v in totals.values())
     alln = sum(v[1] for v in totals.values())
-    R["headline"] = {"lines": alln, "in_block": allb, "pct": round(pct(allb, alln), 2)}
+    alla = sum(v[2] for v in totals.values())
+    R["headline"] = {"lines": alln, "in_block": allb, "pct": round(pct(allb, alln), 2),
+                     "imposed_in_block": alla, "free_in_block": allb - alla,
+                     "free_pct": round(pct(allb - alla, alln), 2)}
 
     if a.json:
         pathlib.Path(a.json).write_text(json.dumps(R, indent=1))
@@ -385,18 +448,25 @@ def main():
     md.append(f"Generated by `tools/readable/rewrite_audit.py` against the seed tree. "
               f"A line counts as taken when it sits in a run of {WINDOW} or more meaningful lines "
               f"(blank lines, braces and lone keywords skipped, whitespace collapsed) found verbatim in the seed. "
-              f"asm bodies and lines made of literals only (string, number and byte tables) are the ROM's own bytes and are counted apart.\n")
+              f"asm bodies and lines made of literals only (string, number and byte tables) are the ROM's own bytes and are counted apart. "
+              f"A copied line counts as imposed when every word on it is fixed from outside: C keywords, "
+              f"the SDK API (prefixed names, its types and the members of its structs, REG_/HW_ registers), "
+              f"the C and C++ standard and runtime (__) names, the names dsd and crt0 look up, ASSET_ names "
+              f"spelled from the cartridge's file names, #pragma lines (they steer the compiler to the ROM's code), and in the tools the imports of the Python standard library.\n")
     h = R["headline"]
     md.append(f"**Headline: {h['pct']:.1f} % of {h['lines']:,} meaningful lines (code, headers, tools, config, docs) "
-              f"are inside a block copied from the seed.**\n")
+              f"are inside a block copied from the seed; {h['free_pct']:.1f} % ({h['free_in_block']:,} lines) "
+              f"hold a word of free choice, the other {h['imposed_in_block']:,} are imposed.**\n")
     md.append("## Lines\n")
-    md.append("| area | lines | same line | in a copied block | asm and literal-only lines (imposed) |")
-    md.append("|---|---:|---:|---:|---:|")
+    md.append("| area | lines | same line | in a copied block | of which free | copied, imposed words only | asm and literal-only lines (imposed) |")
+    md.append("|---|---:|---:|---:|---:|---:|---:|")
     for k in ("code", "headers", "tools", "config", "docs"):
         d = R[k]
         n = d.get("code_lines", 0)
+        free = d.get("code_in_block", 0) - d.get("api_in_block", 0)
         md.append(f"| {k} | {n:,} | {pct(d.get('code_same_line', 0), n):.1f} % | "
-                  f"{pct(d.get('code_in_block', 0), n):.1f} % | {d.get('asm_lines', 0):,} |")
+                  f"{pct(d.get('code_in_block', 0), n):.1f} % | {pct(free, n):.1f} % | {d.get('api_in_block', 0):,} | "
+                  f"{d.get('asm_lines', 0):,} |")
     md.append("\n## Files\n")
     md.append("| area | files | same path | same basename | same bytes |")
     md.append("|---|---:|---:|---:|---:|")

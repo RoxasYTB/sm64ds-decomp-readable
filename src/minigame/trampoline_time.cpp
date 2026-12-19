@@ -956,25 +956,25 @@ void dScMgTrampoline_c::paint_square(int cx, int cy, int colour, int size)
                 x = i + left;
                 if (x >= 0 && x < TRMP_SCREEN_W) {
                     if (y >= 0 && y < TRMP_SCREEN_H) {
-                        void* charBase;
+                        void* char_base;
                         switch (m_brush_layer) {
                             case MG_BRUSH_BG0:
-                                charBase = G2_GetBG0CharPtr();
+                                char_base = G2_GetBG0CharPtr();
                                 break;
                             case MG_BRUSH_BG1:
-                                charBase = G2_GetBG1CharPtr();
+                                char_base = G2_GetBG1CharPtr();
                                 break;
                             case MG_BRUSH_BG2:
-                                charBase = G2_GetBG2CharPtr();
+                                char_base = G2_GetBG2CharPtr();
                                 break;
                             case MG_BRUSH_BG3:
-                                charBase = (void*)G2_GetBG3CharPtr();
+                                char_base = (void*)G2_GetBG3CharPtr();
                                 break;
                             default:
                                 return;
                         }
 
-                        addr = (int*)((char*)charBase + ((x / 8) + (y / 8) * 32) * 32
+                        addr = (int*)((char*)char_base + ((x / 8) + (y / 8) * 32) * 32
                                       + (y & TRMP_TILE_COORD_MASK) * 4);
 
                         MIi_CpuCopy32(addr, s_trmp_brush_word, TRMP_BRUSH_ROW_BYTES);

@@ -243,12 +243,12 @@ extern "C" void spl_manager_update(ParticleFx::Coordinator* manager)
     if (system == 0)
         return;
     do {
-        ParticleFx::EffectSystemDef::PoolData* data = system->mDefinition->data;
+        ParticleFx::EffectSystemDef::PoolData* data = system->m_definition->data;
         next = system->next;
         if (system->skip_update == 0) {
             spl_emitter_update(manager, system);
         }
-        if (((data->flags << 17) >> 31 != 0 && data->callbackValue != 0 && system->age > data->callbackValue)
+        if (((data->flags << 17) >> 31 != 0 && data->callback_value != 0 && system->age > data->callback_value)
             || system->terminate != 0) {
             if (system->particles.count == 0 && system->particles2.count == 0) {
                 spl_list_push_front(
@@ -289,13 +289,13 @@ EffectSystem* Coordinator::add_system(int definition_id, FxVec3& position)
         result = system;
         spl_emitter_init(system, &m_definitions[definition_id], &position);
 
-        system->polygonIDs.min = m_min_polygon_id;
-        system->polygonIDs.max = m_max_polygon_id;
-        system->polygonIDs.current = system->polygonIDs.min;
-        system->polygonIDs.unused = 0;
+        system->polygon_ids.min = m_min_polygon_id;
+        system->polygon_ids.max = m_max_polygon_id;
+        system->polygon_ids.current = system->polygon_ids.min;
+        system->polygon_ids.unused = 0;
 
         spl_list_push_front(&m_active_systems, system);
-        if ((system->mDefinition->data->flags << 17) >> 31)
+        if ((system->m_definition->data->flags << 17) >> 31)
             result = 0;
     }
 

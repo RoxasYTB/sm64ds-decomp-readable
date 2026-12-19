@@ -136,8 +136,8 @@ dActor_c::dActor_c()
     m_death_table_id = g_spawn_death_table_id;
     {
         void** table = (void**)g_actor_info_table;
-        int actorID = this->actorID;
-        SpawnInfo<void>* info = (SpawnInfo<void>*)table[actorID];
+        int actor_id_value = this->actor_id_value;
+        SpawnInfo<void>* info = (SpawnInfo<void>*)table[actor_id_value];
         m_flags = info->actor_flags;
         {
             int clip_distance;
@@ -293,13 +293,13 @@ dActor_c* dActor_c::find_with_id(u32 id)
     return 0;
 }
 
-dActor_c* dActor_c::find_with_actor_id(u32 actorID, dActor_c* after)
+dActor_c* dActor_c::find_with_actor_id(u32 actor_id_value, dActor_c* after)
 {
     FLiNdBaC* node;
     if (after)
-        node = s_actor_list.find_next_by_actor_id(actorID, &after->m_actor_list_node);
+        node = s_actor_list.find_next_by_actor_id(actor_id_value, &after->m_actor_list_node);
     else
-        node = s_actor_list.find_next_by_actor_id(actorID, 0);
+        node = s_actor_list.find_next_by_actor_id(actor_id_value, 0);
     if (node)
         return static_cast<dActor_c*>(node->owner);
     return 0;
@@ -333,11 +333,11 @@ void SpawnArg::stage_next_spawn(const Vector316* rot, s8 areaID, s16 death_table
 extern fBase_c* g_current_scene;
 
 dActor_c* dActor_c::spawn(
-        u32 actorID, u32 spawn_param, const FxVec3& pos, const Vector316* rot, s8 areaID, s16 death_table_id
+        u32 actor_id_value, u32 spawn_param, const FxVec3& pos, const Vector316* rot, s8 areaID, s16 death_table_id
 )
 {
     ((SpawnArg*)&pos)->stage_next_spawn(rot, areaID, death_table_id);
-    return (dActor_c*)dBase_c::spawn(actorID, g_current_scene, spawn_param, 2);
+    return (dActor_c*)dBase_c::spawn(actor_id_value, g_current_scene, spawn_param, 2);
 }
 
 void dActor_c::set_ranges(fx32 clip_offset_y, fx32 clip_radius, fx32 clip_distance, fx32 far_distance)
@@ -527,7 +527,7 @@ s16 dActor_c::horz_angle_to_f_player()
     return vec3_horz_angle(&m_pos, &g_farthest_player_cache->m_pos);
 }
 
-dActor_c* dActor_c::closest_with_actor_id(u32 actorID)
+dActor_c* dActor_c::closest_with_actor_id(u32 actor_id_value)
 {
     dActor_c* actor = 0;
     dActor_c* closest = 0;
@@ -536,7 +536,7 @@ dActor_c* dActor_c::closest_with_actor_id(u32 actorID)
     s64 closest_bound = (s64)closest_dist * closest_dist;
 
     for (;;) {
-        actor = find_with_actor_id(actorID, actor);
+        actor = find_with_actor_id(actor_id_value, actor);
         if (!actor)
             break;
 
@@ -554,7 +554,7 @@ dActor_c* dActor_c::closest_with_actor_id(u32 actorID)
     fx32 closest_dist = ACTOR_DIST_MAX;
 
     for (;;) {
-        actor = find_with_actor_id(actorID, actor);
+        actor = find_with_actor_id(actor_id_value, actor);
         if (!actor)
             break;
 
@@ -630,7 +630,7 @@ void dActor_c::spawn_coins(const FxVec3& pos, s32 count, fx32 spread, s16 angle)
 
 extern const u16 s_coin_actor_i_ds[4] = { 0x120, 0x121, 0x122, 0 };
 extern const u32 s_coin_values[3] = { 1, 2, 5 };
-void give_coins(s32 playerNo, s32 amount);
+void give_coins(s32 player_no, s32 amount);
 
 void dActor_c::give_player_coins(daPly_c& player, u8 count, u32 coin_kind)
 {
@@ -786,7 +786,7 @@ daPly_c* dActor_c::get_grabbing_player(dCc_c* clsn)
     u32 id = clsn->other_owner;
     dActor_c* found;
     if (id != 0 && (found = dActor_c::find_with_id(id)) != 0 && (clsn->hit_flags & DCC_GRAB)) {
-        int isPlayer = found->actorID == ACTOR_ID_PLAYER;
+        int isPlayer = found->actor_id_value == ACTOR_ID_PLAYER;
         if (isPlayer && ((daPly_c*)found)->try_grab(*this))
             return (daPly_c*)found;
     }

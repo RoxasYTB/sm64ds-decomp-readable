@@ -516,11 +516,11 @@ void set_music(unsigned int j1, unsigned int j2)
     sound_start_seq(&s_music_handle, j2);
 }
 
-void end_music(unsigned int playerNo)
+void end_music(unsigned int player_no)
 {
     if (g_current_music_id < 0)
         return;
-    if (playerNo != g_local_player_id)
+    if (player_no != g_local_player_id)
         return;
     int e43c = s_layer1_music;
     int e444 = s_layer3_music;

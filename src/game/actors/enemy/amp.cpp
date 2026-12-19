@@ -58,7 +58,7 @@ FxVec3 s_brq_cylinder_offset(0, -0x28000, 0);
 
 static inline int is_player_actor(dActor_c* actor)
 {
-    return actor->actorID == ACTOR_PLAYER;
+    return actor->actor_id_value == ACTOR_PLAYER;
 }
 
 daBrq_c* da_brq_c_class_init()

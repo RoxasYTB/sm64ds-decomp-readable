@@ -14,8 +14,8 @@ typedef struct MenuTexture {
     const void* tex_src;
     u32 tex_size;
     u32 texAddr;
-    u32 sizeS;
-    u32 sizeT;
+    u32 tex_size_s;
+    u32 tex_size_t;
     const void* pltt_src;
     u32 pltt_size;
     u32 pltt_addr;
@@ -28,7 +28,7 @@ typedef struct MenuTexture {
     void bind_bmd_record(struct BMDFile* file, int i);
     void bind_palette();
     static MenuTexture*
-    create(int fmt, int tex_src, int sizeS, int sizeT, int pltt_src, unsigned short pltt_color_count);
+    create(int fmt, int tex_src, int tex_size_s, int tex_size_t, int pltt_src, unsigned short pltt_color_count);
     static MenuTexture* create_from_bmd(struct BMDFile* file, int index);
     void load_palette();
     void load_texels();

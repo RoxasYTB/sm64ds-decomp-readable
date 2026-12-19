@@ -714,22 +714,22 @@ void dScMgSnowball_c::update_snowball()
                         = (s16)((m_ball_size - SNOWBALL_SIZE_MIN) * SNOWBALL_HIT_A_WORD44_MUL
                                         / SNOWBALL_HIT_DIV
                                 + SNOWBALL_HIT_A_WORD44_BASE);
-                sys->callbackParam = (s16)((m_ball_size - SNOWBALL_SIZE_MIN) * SNOWBALL_HIT_A_PARAM_MUL
+                sys->callback_param = (s16)((m_ball_size - SNOWBALL_SIZE_MIN) * SNOWBALL_HIT_A_PARAM_MUL
                                                    / SNOWBALL_HIT_TENTHS / SNOWBALL_HIT_DIV
                                            + SNOWBALL_HIT_A_PARAM_BASE);
-                sys->callbackVelocity = (s16)((m_ball_size - SNOWBALL_SIZE_MIN) * SNOWBALL_HIT_A_VEL_MUL
+                sys->callback_velocity = (s16)((m_ball_size - SNOWBALL_SIZE_MIN) * SNOWBALL_HIT_A_VEL_MUL
                                                       / SNOWBALL_HIT_TENTHS / SNOWBALL_HIT_DIV
                                               + SNOWBALL_HIT_A_VEL_BASE);
-                sys->callbackScale = (s16)((m_ball_size - SNOWBALL_SIZE_MIN) * SNOWBALL_HIT_A_SCALE_MUL
+                sys->callback_scale = (s16)((m_ball_size - SNOWBALL_SIZE_MIN) * SNOWBALL_HIT_A_SCALE_MUL
                                                    / SNOWBALL_HIT_TENTHS / SNOWBALL_HIT_DIV
                                            + SNOWBALL_HIT_A_SCALE_BASE);
             }
             sys = ParticleFx::EffectSystem::from_unique_id(id2);
             if (sys != 0) {
-                sys->callbackParam = (s16)((m_ball_size - SNOWBALL_SIZE_MIN) * SNOWBALL_HIT_B_PARAM_MUL
+                sys->callback_param = (s16)((m_ball_size - SNOWBALL_SIZE_MIN) * SNOWBALL_HIT_B_PARAM_MUL
                                                    / SNOWBALL_HIT_TENTHS / SNOWBALL_HIT_DIV
                                            + SNOWBALL_HIT_B_PARAM_BASE);
-                sys->callbackScale = (s16)((m_ball_size - SNOWBALL_SIZE_MIN) * SNOWBALL_HIT_B_SCALE_MUL
+                sys->callback_scale = (s16)((m_ball_size - SNOWBALL_SIZE_MIN) * SNOWBALL_HIT_B_SCALE_MUL
                                                    / SNOWBALL_HIT_TENTHS / SNOWBALL_HIT_DIV
                                            + SNOWBALL_HIT_B_SCALE_BASE);
             }
@@ -1777,14 +1777,14 @@ s32 dScMgSnowball_c::behavior()
                         p = ParticleFx::EffectSystem::from_unique_id(id1);
                         if (p != 0) {
                             ((int*)p)[SNOWBALL_PTCL_WORD44_OFF / 4] = SNOWBALL_MELT_WORD44;
-                            p->callbackParam = SNOWBALL_MELT_A_PARAM;
-                            p->callbackVelocity = SNOWBALL_MELT_A_VEL;
-                            p->callbackScale = SNOWBALL_MELT_A_SCALE;
+                            p->callback_param = SNOWBALL_MELT_A_PARAM;
+                            p->callback_velocity = SNOWBALL_MELT_A_VEL;
+                            p->callback_scale = SNOWBALL_MELT_A_SCALE;
                         }
                         p = ParticleFx::EffectSystem::from_unique_id(id2);
                         if (p != 0) {
-                            p->callbackParam = SNOWBALL_MELT_B_PARAM;
-                            p->callbackScale = SNOWBALL_MELT_B_SCALE;
+                            p->callback_param = SNOWBALL_MELT_B_PARAM;
+                            p->callback_scale = SNOWBALL_MELT_B_SCALE;
                         }
                         play_bank2_at_screen_x(NCS_SE_MGM_SB_OVER, m_pos.x);
                         m_crash_timer += 1;

@@ -91,12 +91,12 @@ void unload_silver_star_and_number();
 
 static inline int is_star_switch(dActor_c* actor)
 {
-    return actor->actorID == ACTOR_STAR_SWITCH;
+    return actor->actor_id_value == ACTOR_STAR_SWITCH;
 }
 
 static inline int is_player_actor(dActor_c* actor)
 {
-    return actor->actorID == ACTOR_PLAYER;
+    return actor->actor_id_value == ACTOR_PLAYER;
 }
 
 daObjSwitch_c* da_obj_switch_c_class_init_hanswitch(void)
