@@ -115,13 +115,13 @@ struct LifecycleSequence {
  * These int-returning predicates are what make the ROM materialize 0/1
  * before testing it. */
 static inline int IsPendingState(u32 state) {
-    return state == 0;
+    return state == FBASE_STATE_PENDING;
 }
 static inline int IsAliveState(u32 state) {
-    return state == 1;
+    return state == FBASE_STATE_ALIVE;
 }
 static inline int IsDyingState(u32 state) {
-    return state == 2;
+    return state == FBASE_STATE_DYING;
 }
 static inline int IsNowLoopProc(int value) {
     return fManager_c::m_nowLoopProc == value;
@@ -260,10 +260,10 @@ fBase_c::fBase_c() : manager(this)
 
     fBase_c *parent = getConnectParent();
     if (parent != 0) {
-        if ((parent->pauseFlags & 1) || (parent->pauseFlags & 2))
-            pauseFlags |= 2;
-        if ((parent->pauseFlags & 4) || (parent->pauseFlags & 8))
-            pauseFlags |= 8;
+        if ((parent->pauseFlags & FBASE_PAUSE_CHILDREN) || (parent->pauseFlags & FBASE_PAUSED))
+            pauseFlags |= FBASE_PAUSED;
+        if ((parent->pauseFlags & FBASE_HIDE_CHILDREN) || (parent->pauseFlags & FBASE_HIDDEN))
+            pauseFlags |= FBASE_HIDDEN;
     }
 }
 
@@ -282,11 +282,11 @@ int fBase_c::Process(ProcessFunction action, BeforeProcessFunction before,
     u32 status;
     if (result != 0) {
         result = (this->*action)();
-        if (result == -1) status = 3;
-        else if (result == 1) status = 2;
-        else status = 1;
+        if (result == -1) status = FBASE_PROCESS_ERROR;
+        else if (result == 1) status = FBASE_PROCESS_SUCCESS;
+        else status = FBASE_PROCESS_NOT_DONE;
     } else {
-        status = 0;
+        status = FBASE_PROCESS_SKIPPED;
     }
     (this->*after)(status);
     return result;
@@ -310,7 +310,7 @@ bool fBase_c::BeforeInitResources()
  * link it into both the behaviour and render lists and mark it alive. */
 void fBase_c::AfterInitResources(u32 vfSuccess)
 {
-    if (vfSuccess != 2)
+    if (vfSuccess != FBASE_PROCESS_SUCCESS)
         return;
     LinkedList_Remove(&fManager_c::m_createManage, &manager.behaviorNode);
     if (IsNowLoopProc(fManager_c::EXECUTE)) {
@@ -319,7 +319,7 @@ void fBase_c::AfterInitResources(u32 vfSuccess)
     }
     ((Absorb0204405c::L *)&fManager_c::m_executeManage)->InsertByPriority(&manager.behaviorNode);
     ((Absorb0204405c::L *)&fManager_c::m_drawManage)->InsertByPriority(&manager.renderNode);
-    aliveState = 1;
+    aliveState = FBASE_STATE_ALIVE;
 }
 
 /* vtable slot 3. Default cleanup succeeds without releasing resources. */
@@ -342,7 +342,7 @@ int fBase_c::BeforeCleanupResources()
  * This function is enrolled with the rest of the production TU. */
 void fBase_c::AfterCleanupResources(u32 vfSuccess)
 {
-    if (vfSuccess != 2)
+    if (vfSuccess != FBASE_PROCESS_SUCCESS)
         return;
     ((Absorb0203b3c0::Node *)&fManager_c::m_connectManage)
         ->RemoveTreeNode((Absorb0203b3c0::Node *)&manager.sceneNode);
@@ -365,7 +365,7 @@ s32 fBase_c::Behavior()
  * bit 1 of the spawn-flag byte is set. */
 int fBase_c::BeforeBehavior()
 {
-    if (shouldBeKilled != 0 || (pauseFlags & 2) != 0)
+    if (shouldBeKilled != 0 || (pauseFlags & FBASE_PAUSED) != 0)
         return 0;
     return 1;
 }
@@ -384,7 +384,7 @@ s32 fBase_c::Render()
 /* vtable slot 10. The render twin of BeforeBehavior, on bit 3 instead of 1. */
 int fBase_c::BeforeRender()
 {
-    if (shouldBeKilled != 0 || (pauseFlags & 8) != 0)
+    if (shouldBeKilled != 0 || (pauseFlags & FBASE_HIDDEN) != 0)
         return 0;
     return 1;
 }
@@ -417,7 +417,7 @@ int fBase_c::connectProc() {
             LinkedList_Remove(&fManager_c::m_createManage, &manager.behaviorNode);
         }
         LinkedList_PushFront(&fManager_c::m_deleteManage, &manager.behaviorNode);
-        aliveState = 2;
+        aliveState = FBASE_STATE_DYING;
         for (it = manager.sceneNode.child; it != 0; it = it->next) {
             it->owner->MarkForDestruction();
         }
@@ -425,14 +425,14 @@ int fBase_c::connectProc() {
         u32 state;
         fBase_c *other = getConnectParent();
         if (other != 0) {
-            if ((other->pauseFlags & 1) || (other->pauseFlags & 2))
-                pauseFlags |= 2;
-            else if (pauseFlags & 2)
-                pauseFlags &= ~2;
-            if ((other->pauseFlags & 4) || (other->pauseFlags & 8))
-                pauseFlags |= 8;
-            else if (pauseFlags & 8)
-                pauseFlags &= ~8;
+            if ((other->pauseFlags & FBASE_PAUSE_CHILDREN) || (other->pauseFlags & FBASE_PAUSED))
+                pauseFlags |= FBASE_PAUSED;
+            else if (pauseFlags & FBASE_PAUSED)
+                pauseFlags &= ~FBASE_PAUSED;
+            if ((other->pauseFlags & FBASE_HIDE_CHILDREN) || (other->pauseFlags & FBASE_HIDDEN))
+                pauseFlags |= FBASE_HIDDEN;
+            else if (pauseFlags & FBASE_HIDDEN)
+                pauseFlags &= ~FBASE_HIDDEN;
         }
         state = aliveState;
         if (IsAliveState(state)) {
@@ -466,7 +466,7 @@ int fBase_c::connectProc() {
                     ->InsertByPriority(&manager.behaviorNode);
                 ((Absorb0204405c::L *)&fManager_c::m_drawManage)
                     ->InsertByPriority(&manager.renderNode);
-                aliveState = 1;
+                aliveState = FBASE_STATE_ALIVE;
             }
         }
     }
