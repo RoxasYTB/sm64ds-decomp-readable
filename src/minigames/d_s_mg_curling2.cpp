@@ -19,6 +19,17 @@ enum dScMgCurling2_c_AssetId {
 };
 
 /* Falling background pieces (the 50 mPiece entries). */
+#define CURLING2_PIECE_Y_INDEX_DOWN   2
+#define CURLING2_PIECE_Y_TARGET_RANGE 16 /* yTarget is random in this range (<< 4) above its base */
+#define CURLING2_PIECE_HOLD_RANGE     0x40 /* countdown2 after a slow step is random in this range above... */
+#define CURLING2_PIECE_HOLD_MIN       0x60
+#define CURLING2_PIECE_FAST_HOLD_RANGE 0x30 /* ...and after a fast step */
+#define CURLING2_PIECE_FAST_HOLD_MIN  0x30
+#define CURLING2_SWING_SPEED_GAIN     9 /* the swing speed is the pointer's travel times this */
+#define CURLING2_SHADOW_PRIORITY      2 /* OAM priority of the shadow sprite (the stones' own is 1) */
+#define CURLING2_GLIDE_PARAM_MAX      0xfa /* the glide loop's sixth argument runs 0 .. -0xfa as the stone's speed >> 8 runs 0 .. CURLING2_GLIDE_SPEED_FULL */
+#define CURLING2_GLIDE_SPEED_FULL     0xc0
+#define CURLING2_GLIDE_TRACK          7 /* track argument of the stone-glide loop */
 #define CURLING2_PIECE_RESEED_BASE    32   /* a countdown is reseeded with RAND(SPREAD) + BASE frames */
 #define CURLING2_PIECE_RESEED_SPREAD  32
 #define CURLING2_PIECE_Y_REST         0x100 /* yInc the ramp eases back to */
@@ -356,7 +367,7 @@ void dScMgCurling2_c::StepYRampUp(int entry) {
         if ((s16)mPiece[entry].countdown3 < 0)
             mPiece[entry].countdown3 = 0;
     } else {
-        mPiece[entry].yIndex = 2;
+        mPiece[entry].yIndex = CURLING2_PIECE_Y_INDEX_DOWN;
         mPiece[entry].countdown3 = (u8)(MG_RAND(CURLING2_PIECE_RESEED_SPREAD) + CURLING2_PIECE_RESEED_BASE);
     }
 }
@@ -364,7 +375,7 @@ void dScMgCurling2_c::StepYRampUp(int entry) {
 /* Zero yInc, pick a fresh yTarget and countdown3, set yIndex to 1. */
 void dScMgCurling2_c::StepYRestart(int entry) {
     mPiece[entry].yInc = 0;
-    mPiece[entry].yTarget = (MG_RAND(16) << 4) + CURLING2_PIECE_Y_TARGET_BASE;
+    mPiece[entry].yTarget = (MG_RAND(CURLING2_PIECE_Y_TARGET_RANGE) << 4) + CURLING2_PIECE_Y_TARGET_BASE;
     mPiece[entry].yIndex = 1;
     mPiece[entry].countdown3 = (u8)(MG_RAND(CURLING2_PIECE_RESEED_SPREAD) + CURLING2_PIECE_RESEED_BASE);
 }
@@ -468,7 +479,7 @@ void dScMgCurling2_c::StepXPick(int entry) {
     mPiece[entry].xInc = 0;
     mPiece[entry].xIndex = sCurling2StepXPicks[MG_RAND(CURLING2_NUM_STEP_PICKS)];
     mPiece[entry].countdown = (u8)MG_RAND(CURLING2_PIECE_COUNTDOWN_RANGE);
-    mPiece[entry].countdown2 = (u8)(MG_RAND(0x40) + 0x60);
+    mPiece[entry].countdown2 = (u8)(MG_RAND(CURLING2_PIECE_HOLD_RANGE) + CURLING2_PIECE_HOLD_MIN);
 }
 
 /* Run one piece's xIndex callback, then its yIndex callback. */
@@ -567,7 +578,7 @@ void dScMgCurling2_c::StepXPickFast(int entry) {
     mPiece[entry].yInc = (MG_RAND(32) << 4) + 0x600; /* yInc: 0x600 plus a random 0..31 steps of 16 (20.12 px per frame) */
     mPiece[entry].xIndex = sCurling2StepXFastPicks[MG_RAND(CURLING2_NUM_STEP_PICKS)];
     mPiece[entry].countdown = (u8)MG_RAND(CURLING2_PIECE_COUNTDOWN_RANGE);
-    mPiece[entry].countdown2 = (u8)(MG_RAND(0x30) + 0x30);
+    mPiece[entry].countdown2 = (u8)(MG_RAND(CURLING2_PIECE_FAST_HOLD_RANGE) + CURLING2_PIECE_FAST_HOLD_MIN);
 }
 
 /* Run one piece's sCurling2StepXFastTable callback, indexed by xIndex. */
@@ -645,7 +656,7 @@ void dScMgCurling2_c::SeedPieces() {
         mPiece[i].sprite0 = MG_RAND(CURLING2_PIECE_NUM_SPRITES);
 
         v = mPiece[i].sprite0 + MG_RAND(CURLING2_PIECE_NUM_SPRITES - 1) + 1;
-        v = v & 0xff;
+        v = v & 0xff; // wraps like a u8
         if (v >= CURLING2_PIECE_NUM_SPRITES)
             v = (v - CURLING2_PIECE_NUM_SPRITES) & 0xff; /* a sprite different from sprite0 */
         mPiece[i].sprite1 = v;
@@ -790,7 +801,7 @@ void dScMgCurling2_c::DragUpdate() {
             }
         }
         mThrowAngle = (mThrowAngle + oldAng) >> 1;
-        mag = cstd::sqrt((dx * dx + dy2)) * 9;
+        mag = cstd::sqrt((dx * dx + dy2)) * CURLING2_SWING_SPEED_GAIN;
         mag = (mag << 12) >> 4;
         if (mag >= CURLING2_MAX_SWING_SPEED) /* cap on the swing speed */
             mag = CURLING2_MAX_SWING_SPEED;
@@ -883,7 +894,7 @@ void dScMgCurling2_c::DrawStones() {
         else
             tex = &sCurling2StoneSprite;
         RenderOamBothScreens(tex, x, y, -1, 1, 0);
-        RenderOamBothScreens(&sCurling2StonesSprites, x, y + CURLING2_SHADOW_DY, -1, 2, 0);
+        RenderOamBothScreens(&sCurling2StonesSprites, x, y + CURLING2_SHADOW_DY, -1, CURLING2_SHADOW_PRIORITY, 0);
     }
 }
 
@@ -1202,11 +1213,11 @@ void dScMgCurling2_c::StoneSlide(int stoneIndex) {
     StoneSpin(stoneIndex);
 
     v = *pd;
-    w = -0xfa - ((0xc0 - (v >> 8)) * -0xfa) / 0xc0;
+    w = -CURLING2_GLIDE_PARAM_MAX - ((CURLING2_GLIDE_SPEED_FULL - (v >> 8)) * -CURLING2_GLIDE_PARAM_MAX) / CURLING2_GLIDE_SPEED_FULL;
     p = v >> 7;
     if (p >= CURLING2_MAX_VOLUME)
         p = CURLING2_MAX_VOLUME;
-    mStone[stoneIndex].snd = Sound_KeepLoopingWithTrackParams(mStone[stoneIndex].snd, NCS_SEQARC_SYSTEM, NCS_SE_MGT_CUR_KORA_GLIDE_LV, 7, p, w,
+    mStone[stoneIndex].snd = Sound_KeepLoopingWithTrackParams(mStone[stoneIndex].snd, NCS_SEQARC_SYSTEM, NCS_SE_MGT_CUR_KORA_GLIDE_LV, CURLING2_GLIDE_TRACK, p, w,
                                            ScreenXToPan(mStone[stoneIndex].x), 0);
 }
 

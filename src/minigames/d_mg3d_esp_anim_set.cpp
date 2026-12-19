@@ -49,6 +49,15 @@
 
 #define ESP3D_NUM_ROWS       3
 #define ESP3D_NUM_CARDS      5
+#define ESP3D_IDLE_DELAY_RANGE 16 /* a slot's delay is random in this range... */
+#define ESP3D_IDLE_DELAY_MIN 16   /* ...above this after it finishes... */
+#define ESP3D_START_DELAY_MIN 8   /* ...or this when it starts */
+#define ESP3D_PUSH_TIME_RANGE 32  /* a started slot's push time */
+#define ESP3D_PUSH_TIME_MIN 16
+#define ESP3D_MIN_LAYOUT_CARDS 2  /* sEsp3DCardLayoutByCount[0] lays out 2 cards */
+#define ESP3D_LAYOUT_ENTRY_SHORTS 2 /* a layout entry is the card's x then y */
+#define ESP3D_DIFFICULTY_2 2 /* indexes sEsp3DCardsPerDifficulty (0..3) */
+#define ESP3D_DIFFICULTY_3 3
 #define ESP3D_FADE_MAX       0x10 /* mFade runs 0..0x10, the full range of a blend coefficient */
 #define ESP3D_FADE_TICKS     4
 #define ESP3D_POLY_ID_A      0x1e
@@ -215,7 +224,7 @@ void dMg3DEspAnimSet_c::Render()
 {
     int i;
     Matrix4x3_FromTranslation(&gScratchMtx, FX32_CONST(140), FX32_CONST(128), FX32_CONST(64));
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < ESP3D_NUM_ROWS; i++) {
         if (mActive[i] != 0) {
             mModels[i].mat4x3 = gScratchMtx;
             mMaterialChangers[i].Update(mModels[i].data);
@@ -580,7 +589,7 @@ void dScMg3DEsp_c::SlotKick(int i)
             mSlots[i].mPushTime = 0;
         return;
     }
-    mSlots[i].mDelay = (u8)(MG_RAND(16) + 16);
+    mSlots[i].mDelay = (u8)(MG_RAND(ESP3D_IDLE_DELAY_RANGE) + ESP3D_IDLE_DELAY_MIN);
     mSlots[i].mType = ESP3D_SLOT_TYPE_IDLE;
 }
 
@@ -620,7 +629,7 @@ void dScMg3DEsp_c::SlotRise(int i)
         return;
     }
 
-    mSlots[i].mDelay = (u8)(MG_RAND(16) + 16);
+    mSlots[i].mDelay = (u8)(MG_RAND(ESP3D_IDLE_DELAY_RANGE) + ESP3D_IDLE_DELAY_MIN);
     mSlots[i].mType = ESP3D_SLOT_TYPE_IDLE;
 }
 
@@ -631,8 +640,8 @@ void dScMg3DEsp_c::SlotSetup(int idx) {
     mSlots[idx].mAccel = MG_RAND(ESP3D_SLOT_RAND);
     mSlots[idx].mGravity = MG_RAND(ESP3D_SLOT_RAND);
     mSlots[idx].mVisible = 1;
-    mSlots[idx].mDelay = (u8)(MG_RAND(16) + 8);
-    mSlots[idx].mPushTime = (u8)(MG_RAND(32) + 16);
+    mSlots[idx].mDelay = (u8)(MG_RAND(ESP3D_IDLE_DELAY_RANGE) + ESP3D_START_DELAY_MIN);
+    mSlots[idx].mPushTime = (u8)(MG_RAND(ESP3D_PUSH_TIME_RANGE) + ESP3D_PUSH_TIME_MIN);
     mSlots[idx].mType = sEsp3DSlotTypes[MG_RAND(2) /* the first two entries are the ones in use */];
 }
 
@@ -728,7 +737,7 @@ void dScMg3DEsp_c::RowFade(int i)
     mFade += 1;
     {
         unsigned char ip = mFade;
-        G2S_SetBlendAlpha(0, 4, ESP3D_FADE_MAX - ip, ip);
+        G2S_SetBlendAlpha(0, GX_WND_PLANEMASK_BG2, ESP3D_FADE_MAX - ip, ip);
     }
     if (mFade < ESP3D_FADE_MAX)
         return;
@@ -998,7 +1007,7 @@ void dScMg3DEsp_c::DealCards() {
             k = MG_RAND(ESP3D_NUM_CARDS);
         } while (b[k] != 0);
         b[k] = 1;
-        a[i] = k & 0xff;
+        a[i] = k & 0xff; // a[] holds bytes
     }
     m = MG_RAND(n);
     v = mTarget;
@@ -1013,14 +1022,14 @@ void dScMg3DEsp_c::DealCards() {
     if (l < n) {
         o = 0;
         do {
-            mCards[l].mX = ((unsigned short *)sEsp3DCardLayoutByCount[n - 2])[o] << 12;
-            mCards[l].mY = ((unsigned short *)sEsp3DCardLayoutByCount[n - 2])[l * 2 + 1] << 12;
+            mCards[l].mX = ((unsigned short *)sEsp3DCardLayoutByCount[n - ESP3D_MIN_LAYOUT_CARDS])[o] << 12;
+            mCards[l].mY = ((unsigned short *)sEsp3DCardLayoutByCount[n - ESP3D_MIN_LAYOUT_CARDS])[l * ESP3D_LAYOUT_ENTRY_SHORTS + 1] << 12;
             mCards[l].mActive = 1;
             mCards[l].mVisible = 1;
             mCards[l].mPriority = 1;
             mCards[l].mFace = (unsigned char)a[l];
             mCards[l].mState = 0;
-            o += 2;
+            o += ESP3D_LAYOUT_ENTRY_SHORTS;
             l++;
         } while (l < n);
     }
@@ -1045,9 +1054,9 @@ void dScMg3DEsp_c::SetDifficulty()
     int v = mLevel;
     int mult = 2; /* flash modes to pick from */
     if (v >= ESP3D_LEVEL_DIFF3) {
-        mDifficulty = 3;
+        mDifficulty = ESP3D_DIFFICULTY_3;
     } else if (v >= ESP3D_LEVEL_DIFF2) {
-        mDifficulty = 2;
+        mDifficulty = ESP3D_DIFFICULTY_2;
     } else if (v >= ESP3D_LEVEL_DIFF1) {
         mDifficulty = 1;
     } else {
@@ -1085,7 +1094,7 @@ void dScMg3DEsp_c::Fade()
     if (mFadeTick >= ESP3D_FADE_TICKS) {
         mFadeTick = 0;
         mFade += 1;
-        G2S_SetBlendAlpha(0, 4, mFade, ESP3D_FADE_MAX - mFade);
+        G2S_SetBlendAlpha(0, GX_WND_PLANEMASK_BG2, mFade, ESP3D_FADE_MAX - mFade);
     }
     UpdateCards();
     if (mFade < ESP3D_FADE_MAX)

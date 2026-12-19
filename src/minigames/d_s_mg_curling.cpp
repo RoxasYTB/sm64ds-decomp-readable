@@ -59,6 +59,16 @@ enum dScMgCurling_c_AssetId {
 #define CURLING_AIM_MARKER_ORIGIN_Y 8
 #define CURLING_SWING_REVERSE_PX 10 /* stroke reversal needs a vertical move this long */
 #define CURLING_SWING_SOUND_FRAMES 6 /* mSwingTimer after the grab sound */
+#define CURLING_BIT_FALL_SPEED_RANGE 16  /* a falling bit's speed is random in this range (<< 4) above its base */
+#define CURLING_BIT_DRIFT_SPEED_RANGE 32 /* a drifting bit's likewise */
+#define CURLING_BIT_HOLD_GROUP_MASK 7    /* bits are started in groups of 8, 64 frames apart... */
+#define CURLING_BIT_HOLD_JITTER 48       /* ...each group member jittered by up to this */
+#define CURLING_SWING_SPEED_GAIN 9       /* the swing speed is the pointer's travel times this */
+#define CURLING_SHADOW_PRIORITY 2        /* OAM priority of the shadow sprites (the stones' own is 1) */
+#define CURLING_SLIDE_MARGIN 0x20        /* px past a slide zone's edge where its friction applies */
+#define CURLING_GLIDE_PARAM_MAX 0xfa     /* the glide loop's sixth argument runs 0 .. -0xfa as the stone's speed >> 8 runs 0 .. CURLING_GLIDE_SPEED_FULL */
+#define CURLING_GLIDE_SPEED_FULL 0xc0
+#define CURLING_GLIDE_TRACK 7            /* track argument of the stone-glide loop */
 #define CURLING_SHADOW_DY       8  /* the shadow sprite sits this many px below the stone */
 #define CURLING_STONE_MIN_X     0xe  /* a dragged stone is kept within x [14, 242] px */
 #define CURLING_STONE_MAX_X     0xf2
@@ -266,7 +276,7 @@ void dScMgCurling_c::Bit_StateFallSpeedUp(int index) {
 
 void dScMgCurling_c::Bit_StateFallStart(int index) {
     mBit[index].vy = 0;
-    mBit[index].fallSpeed = (CURL_RAND(16) << 4) + FX32_CONST(0.1875);
+    mBit[index].fallSpeed = (CURL_RAND(CURLING_BIT_FALL_SPEED_RANGE) << 4) + FX32_CONST(0.1875);
     mBit[index].fallState = BIT_FALL_SPEED_UP;
     mBit[index].fallTimer = (u8)(CURL_RAND(CURLING_BIT_TIMER_RANGE) + CURLING_BIT_TIMER_BASE);
 }
@@ -431,7 +441,7 @@ void dScMgCurling_c::BitB_StatePause(int idx) {
         return;
     }
     mBit[idx].vx = 0;
-    mBit[idx].vy = (CURL_RAND(32) << 4) + FX32_CONST(0.375);
+    mBit[idx].vy = (CURL_RAND(CURLING_BIT_DRIFT_SPEED_RANGE) << 4) + FX32_CONST(0.375);
     mBit[idx].driftState = sCurlingBitBStates[CURL_RAND(CURLING_BIT_NUM_DRIFT_STATES)];
     mBit[idx].holdTimer = (u8)CURL_RAND(CURLING_BIT_HOLD_RANGE);
     mBit[idx].driftTimer = (u8)(CURL_RAND(48) + 48) /* frames the paused bit drifts for */;
@@ -502,12 +512,12 @@ void dScMgCurling_c::Bit_InitAll() {
         mBit[i].spriteA = CURL_RAND(CURLING_BIT_NUM_SPRITES);
 
         v = mBit[i].spriteA + CURL_RAND(CURLING_BIT_NUM_SPRITES - 1) + 1;
-        v = v & 0xff;
+        v = v & 0xff; // wraps like a u8
         if (v >= CURLING_BIT_NUM_SPRITES)
             v = (v - CURLING_BIT_NUM_SPRITES) & 0xff; /* a sprite different from spriteA */
         mBit[i].spriteB = (char)v;
 
-        mBit[i].holdTimer = (short)(((i & 7) << 6) + CURL_RAND(48));
+        mBit[i].holdTimer = (short)(((i & CURLING_BIT_HOLD_GROUP_MASK) << 6) + CURL_RAND(CURLING_BIT_HOLD_JITTER));
 
         mBit[i].x = CURL_RAND(32) << 15; /* x = random column of 8 px, in 20.12 */
 
@@ -685,7 +695,7 @@ void dScMgCurling_c::Aim_Swing() {
         {
             int mag;
             mSwingAng = (u16)((mSwingAng + ang) >> 1);
-            mag = cstd::sqrt((dx * dx + dy2)) * 9;
+            mag = cstd::sqrt((dx * dx + dy2)) * CURLING_SWING_SPEED_GAIN;
             mag = (mag << 12) >> 4;
             if (mag >= CURLING_MAX_SWING_SPEED)
                 mag = CURLING_MAX_SWING_SPEED;
@@ -763,7 +773,7 @@ void dScMgCurling_c::DrawStonesLeft() {
         x = mStone[i].x >> 12;
         y = mStone[i].y >> 12;
         RenderOamBothScreens(&sCurlingStoneLeftSprite, x, y, -1, 1, 0);
-        RenderOamBothScreens(&sCurlingStoneLeftShadowSprite, x, y + CURLING_SHADOW_DY, -1, 2, 0);
+        RenderOamBothScreens(&sCurlingStoneLeftShadowSprite, x, y + CURLING_SHADOW_DY, -1, CURLING_SHADOW_PRIORITY, 0);
     }
     remaining = CURLING_NUM_THROWS - mThrown;
     if (remaining < 0)
@@ -773,7 +783,7 @@ void dScMgCurling_c::DrawStonesLeft() {
         for (; j < remaining; j++) {
             int slotX = sCurlingStonesLeftX[j];
             RenderOamBothScreens(&sCurlingStoneLeftSprite, slotX, CURLING_LEFT_STONE_Y, -1, 1, 0);
-            RenderOamBothScreens(&sCurlingStoneLeftShadowSprite, slotX, CURLING_LEFT_SHADOW_Y, -1, 2, 0);
+            RenderOamBothScreens(&sCurlingStoneLeftShadowSprite, slotX, CURLING_LEFT_SHADOW_Y, -1, CURLING_SHADOW_PRIORITY, 0);
         }
     }
 }
@@ -1100,7 +1110,7 @@ void dScMgCurling_c::Stone_Slide(int stoneIndex) {
     if (v <= CURLING_MIN_FRICTION)
         v = CURLING_MIN_FRICTION;
     for (i2 = 0, sbv = mStone[stoneIndex].y >> 12; i2 < CURLING_NUM_THROWS; i2++) {
-        if (sbv <= -(sCurlingSlideZoneEdges[i2] + 0x20)) {
+        if (sbv <= -(sCurlingSlideZoneEdges[i2] + CURLING_SLIDE_MARGIN)) {
             s = FX_SinIdx(mStone[stoneIndex].angle >> 4);
             if (s < 0) {
                 v = zi >> sCurlingSlideShiftLeft[i2];
@@ -1115,7 +1125,7 @@ void dScMgCurling_c::Stone_Slide(int stoneIndex) {
         }
     }
 
-    if (sbv > -0x20) {
+    if (sbv > -CURLING_SLIDE_MARGIN) {
         s = FX_SinIdx(mStone[stoneIndex].angle >> 4);
         if (s > 0) {
             v = zi >> 3;
@@ -1135,11 +1145,11 @@ void dScMgCurling_c::Stone_Slide(int stoneIndex) {
     SetStoneSpin(stoneIndex);
 
     v = *pd;
-    w = -0xfa - ((0xc0 - (v >> 8)) * -0xfa) / 0xc0;
+    w = -CURLING_GLIDE_PARAM_MAX - ((CURLING_GLIDE_SPEED_FULL - (v >> 8)) * -CURLING_GLIDE_PARAM_MAX) / CURLING_GLIDE_SPEED_FULL;
     p = v >> 7;
     if (p >= CURLING_MAX_VOLUME)
         p = CURLING_MAX_VOLUME;
-    mStone[stoneIndex].slideSnd = Sound_KeepLoopingWithTrackParams(mStone[stoneIndex].slideSnd, NCS_SEQARC_SYSTEM, NCS_SE_MGT_CUR_KORA_GLIDE_LV, 7, p, w,
+    mStone[stoneIndex].slideSnd = Sound_KeepLoopingWithTrackParams(mStone[stoneIndex].slideSnd, NCS_SEQARC_SYSTEM, NCS_SE_MGT_CUR_KORA_GLIDE_LV, CURLING_GLIDE_TRACK, p, w,
                                                 ScreenXToPan(mStone[stoneIndex].x), 0);
 }
 
