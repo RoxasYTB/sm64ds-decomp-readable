@@ -63,6 +63,14 @@
 #include "dExtSimpleModel_c.h"
 #include "Vector2.h"
 
+/* Course and pool sizes shared by the array declarations below and the scene's code. */
+#define SNOWBALL_NUM_LANES      0x10  /* tile columns across the 256-pixel course */
+#define SNOWBALL_MAX_ROWS       0x2e0 /* tile rows the course arrays hold */
+#define SNOWBALL_NUM_PROBES     0x20  /* angle probes around the ball */
+#define SNOWBALL_NUM_BREAKABLES 0x80  /* mArray1 slots */
+#define SNOWBALL_NUM_PROPS      0x80  /* mArray2 slots */
+#define SNOWBALL_NUM_SPRAYS     0x20  /* mSprays chunks */
+
 /* One of the 0x20 snow-chunk records at 0xba14 (mSprays), named from
    SnowSpray_DrawAll/_UpdateAll/_ClearAll. The name is coined. Its empty
    inline structors are the ROM's own: this TU is the only user, so their
@@ -175,7 +183,7 @@ struct dScMgSnowball_c : dScMgSingle3DBase_c {
        `this + 0x4f38 + lane * 0x5c0 + row * 2`, so the lane index carries
        0x5c0 = 0x2e0 * sizeof(u16) and the row index the halfword. 0x10 lanes
        times 0x5c0 is 0x5c00, which closes exactly on mPos. */
-    u16 mTileMap[0x10][0x2e0]; /* 0x4f38 */
+    u16 mTileMap[SNOWBALL_NUM_LANES][SNOWBALL_MAX_ROWS]; /* 0x4f38 */
     Vector2 mPos;              /* 0xab38 -- fx32 world position of the ball */
     Vector2 mPrevPos;          /* 0xab40 -- Behavior's copy of mPos at tick start */
     Vector2 mDrawPos;          /* 0xab48 -- where Render puts the ball sprite */
@@ -209,19 +217,19 @@ struct dScMgSnowball_c : dScMgSingle3DBase_c {
     dExtSimpleModel_c mModel; /* 0xaba4 -- 0x50, see file banner */
     BMD_File *mBallBmd;     /* 0xabf4 -- the snowball BMD; InitResources loads it,
                                 slot 3 frees it */
-    u8    mProbeHit[0x20];  /* 0xabf8 -- one flag per 32-step angle probe: set when that probe hit solid or breakable */
-    u8    mProbePush[0x20]; /* 0xac18 -- same probe hit solid; drives the push-out */
-    u8    mProbeWater[0x20];/* 0xac38 -- same probe is inside water */
-    u8    mArray1Active[0x80]; /* 0xac58 -- 1 = this mArray1 slot is live */
-    Vector2 mArray1[0x80];     /* 0xacd8 -- fx32 positions, Render draws them */
-    s32   mArray1Kind[0x80]; /* 0xb0d8 -- 1 picks the 8-frame animated sprite
+    u8    mProbeHit[SNOWBALL_NUM_PROBES];  /* 0xabf8 -- one flag per 32-step angle probe: set when that probe hit solid or breakable */
+    u8    mProbePush[SNOWBALL_NUM_PROBES]; /* 0xac18 -- same probe hit solid; drives the push-out */
+    u8    mProbeWater[SNOWBALL_NUM_PROBES];/* 0xac38 -- same probe is inside water */
+    u8    mArray1Active[SNOWBALL_NUM_BREAKABLES]; /* 0xac58 -- 1 = this mArray1 slot is live */
+    Vector2 mArray1[SNOWBALL_NUM_BREAKABLES];     /* 0xacd8 -- fx32 positions, Render draws them */
+    s32   mArray1Kind[SNOWBALL_NUM_BREAKABLES]; /* 0xb0d8 -- 1 picks the 8-frame animated sprite
                                 table, anything else the static one */
-    u8    mArray1Hit[0x80]; /* 0xb2d8 -- HitsBreakable sets it on
+    u8    mArray1Hit[SNOWBALL_NUM_BREAKABLES]; /* 0xb2d8 -- HitsBreakable sets it on
                                contact; Render then offsets the frame by 8 */
-    u8    mArray2Active[0x80]; /* 0xb358 -- 1 = this mArray2 slot is live */
-    s32   mArray2Kind[0x80]; /* 0xb3d8 -- Render switches 0..2 against 3 to
+    u8    mArray2Active[SNOWBALL_NUM_PROPS]; /* 0xb358 -- 1 = this mArray2 slot is live */
+    s32   mArray2Kind[SNOWBALL_NUM_PROPS]; /* 0xb3d8 -- Render switches 0..2 against 3 to
                                 pick the sprite */
-    Vector2 mArray2[0x80];   /* 0xb5d8 -- fx32 positions, as mArray1 */
+    Vector2 mArray2[SNOWBALL_NUM_PROPS];   /* 0xb5d8 -- fx32 positions, as mArray1 */
     s32   mAnimCounter;     /* 0xb9d8 -- Render bumps it, wraps at 0x20; the
                                 obstacle sprite frame is (n / 4) & 7 */
     s32   mTimeLeft;        /* 0xb9dc -- frames; Render draws it as
@@ -250,7 +258,7 @@ struct dScMgSnowball_c : dScMgSingle3DBase_c {
     s32 mScrollLimit;       /* 0xba08 -- mScroll.y stops at (n << 16) - 0x1d0000 */
     s32   mCrashTimer;      /* 0xba0c -- counts up through states 2 and 4 */
     s32   mEndDelayTimer;   /* 0xba10 -- 0xb4 frames of state 3 */
-    SnowSpray mSprays[0x20];     /* 0xba14 */
+    SnowSpray mSprays[SNOWBALL_NUM_SPRAYS];     /* 0xba14 */
     static const int BIT_NUM = 50;
     dScMgSnowball_bit mBits[BIT_NUM]; /* 0xbe94 -- 50 * 0x24, see file banner */
 };
