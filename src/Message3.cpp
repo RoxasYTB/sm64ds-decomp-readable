@@ -290,21 +290,21 @@ void Message::AddChoiceVS() {
         gVsMsgChoiceIndex = idx + 1;
         gVsMsgChoicePositions[idx] = gVsMsgCharCount;
         AddCharVS(0x4d);
-        gVsMsgChoiceMode = 1;
+        gVsMsgChoiceMode = MSG_CHOICE_MODE_ROW;
         break;
     case 2:
         idx = gVsMsgChoiceIndex;
         gVsMsgChoiceIndex = idx + 1;
         gVsMsgChoicePositions[idx] = gVsMsgLineIndex;
         AddCharVS(0x4d);
-        gVsMsgChoiceMode = 2;
+        gVsMsgChoiceMode = MSG_CHOICE_MODE_3;
         break;
     case 3:
         idx = gVsMsgChoiceIndex;
         gVsMsgChoiceIndex = idx + 1;
         gVsMsgChoicePositions[idx] = gVsMsgLineIndex;
         AddCharVS(0x4d);
-        gVsMsgChoiceMode = 3;
+        gVsMsgChoiceMode = MSG_CHOICE_MODE_COLUMN;
         break;
     }
 }
@@ -536,9 +536,9 @@ void Message::DrawGlyphRunVS(int sl) {
         cmd = gVsMsgTextCursor;
         op = cmd[0];
         switch (op) {
-        case 0xfd:
+        case MSG_CODE_LINE_END:
             return;
-        case 0xfe: {
+        case MSG_CODE_ESCAPE: {
             int param = cmd[2];
             int val;
             gVsMsgTextCodeIndex = param;
@@ -559,7 +559,7 @@ void Message::DrawGlyphRunVS(int sl) {
             gVsMsgTextCursor = gVsMsgTextCursor + gVsMsgTextCursor[1];
             break;
         }
-        case 0xff:
+        case MSG_CODE_END:
             return;
         default:
             BlitGlyphVS(sl, op, acc, (void *)base);
@@ -671,10 +671,10 @@ void Message::MeasureLineVS(void *arg) {
         base = gVsMsgTextCursor;
         cmd = base[i];
         switch (cmd) {
-        case 0xff:
+        case MSG_CODE_END:
             gVsMsgState = MSG_STATE_WAIT_CLOSE;
             return;
-        case 0xfe:
+        case MSG_CODE_ESCAPE:
             entry = base + i;
             type = entry[2];
             gVsMsgTextCodeIndex = type;
@@ -684,7 +684,7 @@ void Message::MeasureLineVS(void *arg) {
             entry = gVsMsgTextCursor + i;
             i += entry[1];
             break;
-        case 0xfd:
+        case MSG_CODE_LINE_END:
             gVsMsgState = MSG_STATE_DRAW_LINE;
             return;
         default:
@@ -719,7 +719,7 @@ void Message::LayoutLineVS() {
         p = gVsMsgTextCursor;
         op = *p;
         switch (op) {
-        case 0xff:
+        case MSG_CODE_END:
             if (flag != 0) {
                 if (gVsMsgPageScrolls == 0) {
                     gVsMsgState = MSG_STATE_DRAW_LINE;
@@ -741,13 +741,13 @@ void Message::LayoutLineVS() {
                         return;
                     }
                     m = gVsMsgChoiceMode;
-                    if (m == 1) {
+                    if (m == MSG_CHOICE_MODE_ROW) {
                         gVsMsgState = MSG_STATE_CHOICE_ROW;
                         gVsMsgChoiceIndex = 0;
-                    } else if (m == 2) {
+                    } else if (m == MSG_CHOICE_MODE_3) {
                         gVsMsgState = MSG_STATE_CHOICE_3;
                         gVsMsgChoiceIndex = 0;
-                    } else if (m == 3) {
+                    } else if (m == MSG_CHOICE_MODE_COLUMN) {
                         gVsMsgState = MSG_STATE_CHOICE_COLUMN;
                         gVsMsgChoiceIndex = 0;
                     } else {
@@ -756,13 +756,13 @@ void Message::LayoutLineVS() {
                     return;
                 } else {
                     m = gVsMsgChoiceMode;
-                    if (m == 1) {
+                    if (m == MSG_CHOICE_MODE_ROW) {
                         gVsMsgState = MSG_STATE_CHOICE_ROW;
                         gVsMsgChoiceIndex = 0;
-                    } else if (m == 2) {
+                    } else if (m == MSG_CHOICE_MODE_3) {
                         gVsMsgState = MSG_STATE_CHOICE_3;
                         gVsMsgChoiceIndex = 0;
-                    } else if (m == 3) {
+                    } else if (m == MSG_CHOICE_MODE_COLUMN) {
                         gVsMsgState = MSG_STATE_CHOICE_COLUMN;
                         gVsMsgChoiceIndex = 0;
                     } else {
@@ -771,7 +771,7 @@ void Message::LayoutLineVS() {
                     return;
                 }
             }
-        case 0xfe: {
+        case MSG_CODE_ESCAPE: {
             u8 idx = p[2];
             gVsMsgTextCodeIndex = idx;
             (MSG_GEN_TEXT_FUNCS_VS + idx)[-1]();
@@ -779,7 +779,7 @@ void Message::LayoutLineVS() {
             gVsMsgTextCursor = p + p[1];
             break;
         }
-        case 0xfd:
+        case MSG_CODE_LINE_END:
             if (gVsMsgPageScrolls != 0) {
                 u8 *s = (u8 *)gVsCurrentMsgEntry;
                 u8 cc = gVsMsgLineIndex;

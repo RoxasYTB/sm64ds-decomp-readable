@@ -197,7 +197,7 @@ void dScStage_c::UpdateMessage() {
         }
 
         if (gCurrentMsgId == MSG_SAVING) {
-            if (gMsgAutoCloseTimer == 60) {
+            if (gMsgAutoCloseTimer == MSG_SAVE_AUTO_CLOSE_FRAMES) {
                 SaveData::SaveCurrentFile();
             }
             if (gMsgAutoCloseTimer != 0) {
@@ -240,12 +240,12 @@ void Message::DisplayBootConfirmText(int arg) {
     ResetGlobals();
     gMsgDrawOnSubBg0 = 1;
     gMsgLineTiles = 0;
-    p = (u32)G2S_GetBG0CharPtr() + 0x4000;
+    p = (u32)G2S_GetBG0CharPtr() + MSG_GLYPH_CHAR_OFFSET;
     li = 0;
-    MI_CpuFill32((void *)p, li, 0x2000);
+    MI_CpuFill32((void *)p, li, MSG_GLYPH_CHAR_SIZE);
     s = (u32)G2S_GetBG0ScrPtr();
     ls = MSG_BLANK_TILE;
-    MI_CpuFill16((void *)s, ls, 0x800);
+    MI_CpuFill16((void *)s, ls, MSG_SCREEN_SIZE);
     gCurrentMsgId = arg;
     DrawCenteredLines(gCurrentMsgId == MSG_ERASE_ALL_CONFIRM ? 0x105 : 0xc5, 0xb0);
     gCurrentMsgId = MSG_YES;
@@ -266,12 +266,12 @@ void Message::DisplaySaveStatusText(unsigned short n)
     gMsgDrawOnSubBg0 = 1;
     gMsgLineTiles = 0;
     gMsgBg2NextTile = 0;
-    p = (u32)G2S_GetBG0CharPtr() + 0x4000;
+    p = (u32)G2S_GetBG0CharPtr() + MSG_GLYPH_CHAR_OFFSET;
     li = 0;
-    MI_CpuFill32((void *)p, li, 0x2000);
+    MI_CpuFill32((void *)p, li, MSG_GLYPH_CHAR_SIZE);
     s = (u32)G2S_GetBG0ScrPtr();
     ls = MSG_BLANK_TILE;
-    MI_CpuFill16((void *)s, ls, 0x800);
+    MI_CpuFill16((void *)s, ls, MSG_SCREEN_SIZE);
     DrawCenteredLines(0x109, 0x70);
 }
 
@@ -285,14 +285,14 @@ void Message::DisplayGameOverText(short a0) {
     gMsgLineTiles = 0;
     gMsgBg2NextTile = 0;
     {
-        int *dst = (int *)((u32)G2S_GetBG0CharPtr() + 0x4000);
+        int *dst = (int *)((u32)G2S_GetBG0CharPtr() + MSG_GLYPH_CHAR_OFFSET);
         z = 0;
-        MI_CpuFill32(dst, z, 0x2000);
+        MI_CpuFill32(dst, z, MSG_GLYPH_CHAR_SIZE);
     }
     {
         char *dst = (char *)G2S_GetBG0ScrPtr();
         v = MSG_BLANK_TILE;
-        MI_CpuFill16(dst, v, 0x800);
+        MI_CpuFill16(dst, v, MSG_SCREEN_SIZE);
     }
     Message_DrawCenteredLine(0x100, 0x20);
     gCurrentMsgId = 0x27e;
@@ -322,12 +322,12 @@ void Message::DisplayOptionsMenuText(s16 n) {
     volatile int li;
     volatile unsigned short ls;
     int p, s;
-    p = (u32)G2S_GetBG0CharPtr() + 0x4000;
+    p = (u32)G2S_GetBG0CharPtr() + MSG_GLYPH_CHAR_OFFSET;
     li = 0;
-    MI_CpuFill32((void *)p, li, 0x2000);
+    MI_CpuFill32((void *)p, li, MSG_GLYPH_CHAR_SIZE);
     s = (u32)G2S_GetBG0ScrPtr();
     ls = MSG_BLANK_TILE;
-    MI_CpuFill16((void *)s, ls, 0x800);
+    MI_CpuFill16((void *)s, ls, MSG_SCREEN_SIZE);
     DisplayCenteredMessage(n);
     gCurrentMsgId = 0x287;
     gMsgDrawnLines = 1;
@@ -420,12 +420,12 @@ void Message::DisplayControllerModeText(unsigned short n)
     gMsgDrawOnSubBg0 = 1;
     gMsgLineTiles = 0;
     gMsgBg2NextTile = 0;
-    p = (u32)G2S_GetBG0CharPtr() + 0x4000;
+    p = (u32)G2S_GetBG0CharPtr() + MSG_GLYPH_CHAR_OFFSET;
     li = 0;
-    MI_CpuFill32((void *)p, li, 0x2000);
+    MI_CpuFill32((void *)p, li, MSG_GLYPH_CHAR_SIZE);
     s = (u32)G2S_GetBG0ScrPtr();
     ls = MSG_BLANK_TILE;
-    MI_CpuFill16((void *)s, ls, 0x800);
+    MI_CpuFill16((void *)s, ls, MSG_SCREEN_SIZE);
     DrawCenteredLines(0xa9, 0x70);
     gCurrentMsgId = gCurrentMsgId + 1;
     DrawCenteredLines(0x149, 0x70);
@@ -450,7 +450,7 @@ void Message::DrawCenteredLines(int p0, int p1) {
         MeasureLine(0);
         gMsgLineIndent = (p1 - gMsgLineWidth) >> 1;
         {
-            int cp = (u32)G2S_GetBG0CharPtr() + 0x4000;
+            int cp = (u32)G2S_GetBG0CharPtr() + MSG_GLYPH_CHAR_OFFSET;
             li = 0;
             MI_CpuFill32((void *)(cp + (gMsgLineTiles << 6)), li, n << 6);
         }
@@ -516,7 +516,7 @@ extern "C" void Message_DrawCenteredLine(int mapPos, int width) {
     gMsgLineIndent = ((width * 8 - old) & 0xf) >> 1;
     gMsgLineWidth = old + gMsgLineIndent;
     bytes = (gMsgLineWidth + 7) / 8 * 0x40;
-    p = (u8 *)G2S_GetBG0CharPtr() + 0x4000 + (gMsgLineTiles << 5);
+    p = (u8 *)G2S_GetBG0CharPtr() + MSG_GLYPH_CHAR_OFFSET + (gMsgLineTiles << 5);
     col = width - (old + 7) / 8;
     zero = 0;
     MI_CpuFill32(p, zero, bytes);
@@ -552,18 +552,18 @@ void Message::DrawCourseTitle(u32 course) {
     gMsgLineIndent = 0;
 
     {
-        void *pa = (char *)G2_GetBG3CharPtr() + 0x4000;
+        void *pa = (char *)G2_GetBG3CharPtr() + MSG_GLYPH_CHAR_OFFSET;
         zero = 0;
-        MI_CpuFill32(pa, zero, 0x2000);
+        MI_CpuFill32(pa, zero, MSG_GLYPH_CHAR_SIZE);
     }
     {
         void *pb = G2_GetBG3ScrPtr();
         blank = MSG_BLANK_TILE;
-        MI_CpuFill16(pb, blank, 0x800);
+        MI_CpuFill16(pb, blank, MSG_SCREEN_SIZE);
     }
     SetBg3Offset(0, 0);
 
-    if (course < 0xf) {
+    if (course < MSG_NUM_MAIN_COURSES) {
         MessageEntry *ep = &gMessageEntries[0x28d];
         s32 base;
         s32 num;
@@ -595,24 +595,24 @@ void Message::DrawCourseTitle(u32 course) {
         tile += (u16)(n * 2);
     }
 
-    if (gLevelClearScreenActive != 0 && course < 0x15 || gLevelClearScreenActive == 0) {
+    if (gLevelClearScreenActive != 0 && course < MSG_FIRST_SECRET_COURSE || gLevelClearScreenActive == 0) {
         s32 n;
         s32 t;
         u16 *p;
         s32 i;
 
-        if (gLevelClearScreenActive != 0 && course >= 0xf)
+        if (gLevelClearScreenActive != 0 && course >= MSG_NUM_MAIN_COURSES)
             mapPos = 0x100;
-        else if (course >= 0xf)
+        else if (course >= MSG_NUM_MAIN_COURSES)
             mapPos = 0x140;
 
         gMsgLineIndent = 0;
         gMsgCharCount = 0;
-        gCurrentMsgEntry = (u8 *)((char *)gMessageEntries + (course + 0x196) * 8);
+        gCurrentMsgEntry = (u8 *)((char *)gMessageEntries + (course + MSG_COURSE_NAMES) * 8);
         {
             s32 sum =
                 gMessageBankBase + 0x28 + gMessageInfoSection->sectionSize +
-                ((MessageEntry *)((char *)gMessageEntries + (course + 0x196) * 8))->textOffset;
+                ((MessageEntry *)((char *)gMessageEntries + (course + MSG_COURSE_NAMES) * 8))->textOffset;
             gMsgTextCursor = sum;
             gMsgTextCursor += 3;
         }
@@ -639,7 +639,7 @@ void Message::DrawCourseTitle(u32 course) {
         mapPos += 0x40;
     }
 
-    if (course < 0xf || gLevelClearScreenActive != 0 && (course < 0xf || course >= 0x15)) {
+    if (course < MSG_NUM_MAIN_COURSES || gLevelClearScreenActive != 0 && (course < MSG_NUM_MAIN_COURSES || course >= MSG_FIRST_SECRET_COURSE)) {
         s32 n;
         s32 t;
         u16 *p;
@@ -654,18 +654,18 @@ void Message::DrawCourseTitle(u32 course) {
         MI_CpuFill32(gMsgGlyphBuffer, zeroGlyphs, 0xf00);
         gMsgAppendToLine = 1;
         if (IsStarCollected(course, gCurrentStarId) || gLevelClearScreenActive != 0)
-            Message::AddChar(0xf0);
+            Message::AddChar(MSG_CHAR_STAR);
         else
-            Message::AddChar(0xf1);
-        gMsgLineIndent += sSmallFontGlyphWidths[0xf0];
+            Message::AddChar(MSG_CHAR_STAR_EMPTY);
+        gMsgLineIndent += sSmallFontGlyphWidths[MSG_CHAR_STAR];
         Message::AddChar(0x4d);
         gMsgLineIndent += sSmallFontGlyphWidths[0x4d];
-        if (course < 0xf) {
+        if (course < MSG_NUM_MAIN_COURSES) {
             if (gLevelClearScreenActive != 0) {
-                s32 off = course * 7 + 0x1b3;
+                s32 off = course * 7 + MSG_STAR_NAMES;
                 gCurrentMsgEntry = (u8 *)&gMessageEntries[off + gCollectedStarId];
             } else {
-                s32 off = course * 7 + 0x1b3;
+                s32 off = course * 7 + MSG_STAR_NAMES;
                 gCurrentMsgEntry = (u8 *)&gMessageEntries[off + gCurrentStarId];
             }
             mapPos = 0x140;
@@ -704,7 +704,7 @@ void Message::DrawCourseTitle(u32 course) {
         u16 *p;
         s32 i;
 
-        if (course < 0xf || course >= 0x15)
+        if (course < MSG_NUM_MAIN_COURSES || course >= MSG_FIRST_SECRET_COURSE)
             gCurrentMsgEntry = (u8 *)&gMessageEntries[0x28c];
         else
             gCurrentMsgEntry = (u8 *)&gMessageEntries[0x2b3];
@@ -727,7 +727,7 @@ void Message::DrawCourseTitle(u32 course) {
         return;
     }
 
-    if (course >= 0xf)
+    if (course >= MSG_NUM_MAIN_COURSES)
         return;
 
     gMsgAppendToLine = 0;
@@ -762,12 +762,12 @@ void Message::DisplayPauseText(unsigned short n, unsigned char b)
     gCurrentMsgId = n;
     gMsgLineTiles = 0;
     gMsgDrawOnSubBg0 = 1;
-    p = (u32)G2S_GetBG0CharPtr() + 0x4000;
+    p = (u32)G2S_GetBG0CharPtr() + MSG_GLYPH_CHAR_OFFSET;
     li = 0;
-    MI_CpuFill32((void *)p, li, 0x2000);
+    MI_CpuFill32((void *)p, li, MSG_GLYPH_CHAR_SIZE);
     s = (u32)G2S_GetBG0ScrPtr();
     ls = MSG_BLANK_TILE;
-    MI_CpuFill16((void *)s, ls, 0x800);
+    MI_CpuFill16((void *)s, ls, MSG_SCREEN_SIZE);
     Message_DrawCenteredLine(0x80, 0x20);
     gCurrentMsgId = gCurrentMsgId + 1;
     Message_DrawCenteredLine(0x260, 0x20);
@@ -786,12 +786,12 @@ void Message::DisplayDontSaveText(unsigned short n)
     ResetGlobals();
     gMsgDrawOnSubBg0 = 1;
     gMsgLineTiles = 0;
-    p = (u32)G2S_GetBG0CharPtr() + 0x4000;
+    p = (u32)G2S_GetBG0CharPtr() + MSG_GLYPH_CHAR_OFFSET;
     li = 0;
-    MI_CpuFill32((void *)p, li, 0x2000);
+    MI_CpuFill32((void *)p, li, MSG_GLYPH_CHAR_SIZE);
     s = (u32)G2S_GetBG0ScrPtr();
     ls = MSG_BLANK_TILE;
-    MI_CpuFill16((void *)s, ls, 0x800);
+    MI_CpuFill16((void *)s, ls, MSG_SCREEN_SIZE);
     gCurrentMsgId = n;
     DrawCenteredLines(0x105, 0xb0);
     gCurrentMsgId = MSG_YES;
@@ -809,12 +809,12 @@ void Message::DisplayThreeLines(int arg) {
     volatile int li;
     volatile unsigned short ls;
     int p, s;
-    p = (u32)G2S_GetBG0CharPtr() + 0x4000;
+    p = (u32)G2S_GetBG0CharPtr() + MSG_GLYPH_CHAR_OFFSET;
     li = 0;
-    MI_CpuFill32((void *)p, li, 0x2000);
+    MI_CpuFill32((void *)p, li, MSG_GLYPH_CHAR_SIZE);
     s = (u32)G2S_GetBG0ScrPtr();
     ls = MSG_BLANK_TILE;
-    MI_CpuFill16((void *)s, ls, 0x800);
+    MI_CpuFill16((void *)s, ls, MSG_SCREEN_SIZE);
     if (arg == 0) {
         Message_DrawCenteredLine(0x160, 0x20);
         gCurrentMsgId = gCurrentMsgId + 1;
@@ -864,13 +864,13 @@ void Message::DisplayText(int t) {
     gMsgTextCursor = base + 0x28 + gMessageInfoSection->sectionSize +
                     ((MessageEntry *)((char *)gMessageEntries + idx * 8))->textOffset;
 
-    p = (int)G2_GetBG3CharPtr() + 0x4000;
+    p = (int)G2_GetBG3CharPtr() + MSG_GLYPH_CHAR_OFFSET;
     li = 0;
-    MI_CpuFill32((void *)p, li, 0x2000);
+    MI_CpuFill32((void *)p, li, MSG_GLYPH_CHAR_SIZE);
 
     s = (int)G2_GetBG3ScrPtr();
     ls = MSG_BLANK_TILE;
-    MI_CpuFill16((void *)s, ls, 0x800);
+    MI_CpuFill16((void *)s, ls, MSG_SCREEN_SIZE);
 
     if (t != 0x1b3) {
         MeasureLine(0);
@@ -907,23 +907,23 @@ void Message::Display(unsigned int msg)
     int p, s;
     gMsgBoxOpen = 0;
     ResetGlobals();
-    p = (int)G2_GetBG3CharPtr() + 0x4000;
+    p = (int)G2_GetBG3CharPtr() + MSG_GLYPH_CHAR_OFFSET;
     li = 0;
-    MI_CpuFill32((void *)p, li, 0x2000);
+    MI_CpuFill32((void *)p, li, MSG_GLYPH_CHAR_SIZE);
     s = (int)G2_GetBG3ScrPtr();
     ls = MSG_BLANK_TILE;
-    MI_CpuFill16((void *)s, ls, 0x800);
+    MI_CpuFill16((void *)s, ls, MSG_SCREEN_SIZE);
     DisplayText(msg);
     gCurrentMsgId = 0x276;
     gMsgBoxStyle = 0;
     gMsgDrawOnSubBg0 = 1;
     gMsgLineTiles = 0;
-    p = (u32)G2S_GetBG0CharPtr() + 0x4000;
+    p = (u32)G2S_GetBG0CharPtr() + MSG_GLYPH_CHAR_OFFSET;
     li2 = 0;
-    MI_CpuFill32((void *)p, li2, 0x2000);
+    MI_CpuFill32((void *)p, li2, MSG_GLYPH_CHAR_SIZE);
     s = (u32)G2S_GetBG0ScrPtr();
     ls2 = MSG_BLANK_TILE;
-    MI_CpuFill16((void *)s, ls2, 0x800);
+    MI_CpuFill16((void *)s, ls2, MSG_SCREEN_SIZE);
     Message_DrawCenteredLine(0xa0, 0x20);
     gCurrentMsgId = 0x279;
     Message_DrawCenteredLine(0x140, 0x20);
@@ -941,7 +941,7 @@ void Message::DisplayStarNameForStarSelect(unsigned int msg)
     u16* q;
     int i;
 
-    gCurrentMsgId = (msg + (SublevelToLevel(gNextSublevel) * 7 + 0x1b4));
+    gCurrentMsgId = (msg + (SublevelToLevel(gNextSublevel) * 7 + (MSG_STAR_NAMES + 1)));
     gMsgBoxOpen = 0;
     ResetGlobals();
 
@@ -984,7 +984,7 @@ void Message::DisplayCourseNameForStarSelect(u32 base)
     int i;
     int j;
 
-    gCurrentMsgId = (base + 0x196);
+    gCurrentMsgId = (base + MSG_COURSE_NAMES);
     gMsgBoxOpen = 0;
     ResetGlobals();
 
@@ -1000,17 +1000,17 @@ void Message::DisplayCourseNameForStarSelect(u32 base)
     gMsgLineTiles = 0x20;
 
     {
-        void *chars = (char *)G2_GetBG3CharPtr() + 0x4000;
+        void *chars = (char *)G2_GetBG3CharPtr() + MSG_GLYPH_CHAR_OFFSET;
         zero = 0;
-        MI_CpuFill32(chars, zero, 0x2000);
+        MI_CpuFill32(chars, zero, MSG_GLYPH_CHAR_SIZE);
     }
     {
         void *scr = G2_GetBG3ScrPtr();
         blank = MSG_BLANK_TILE;
-        MI_CpuFill16(scr, blank, 0x800);
+        MI_CpuFill16(scr, blank, MSG_SCREEN_SIZE);
     }
 
-    if (gCurrentMsgId >= 0x1a5) {
+    if (gCurrentMsgId >= MSG_COURSE_NAMES + MSG_NUM_MAIN_COURSES) {
         gMsgBoxStyle = 0;
         map = (u16 *)G2_GetBG3ScrPtr() + 0x200;
     } else {
@@ -1024,7 +1024,7 @@ void Message::DisplayCourseNameForStarSelect(u32 base)
     LayoutLine();
     DrawLine(gMsgLineTiles);
 
-    if (gCurrentMsgId >= 0x1a5)
+    if (gCurrentMsgId >= MSG_COURSE_NAMES + MSG_NUM_MAIN_COURSES)
         return;
 
     gMsgDrawnLines = 1;
@@ -1091,7 +1091,7 @@ void Message::DisplaySaving(unsigned short n)
     gCurrentMsgId = n;
     ResetGlobals();
 
-    gMsgAutoCloseTimer = 60;
+    gMsgAutoCloseTimer = MSG_SAVE_AUTO_CLOSE_FRAMES;
     gMsgBoxOpen = 1;
     gMsgSaving = 1;
     gMsgBoxWinLeft = 0x7f;
@@ -1118,14 +1118,14 @@ void Message::DisplaySaving(unsigned short n)
     gMsgLineIndent = 0;
 
     {
-        void *chars = (u8 *)G2_GetBG3CharPtr() + 0x4000;
+        void *chars = (u8 *)G2_GetBG3CharPtr() + MSG_GLYPH_CHAR_OFFSET;
         zero = 0;
-        MI_CpuFill32(chars, zero, 0x2000);
+        MI_CpuFill32(chars, zero, MSG_GLYPH_CHAR_SIZE);
     }
     {
         void *scr = G2_GetBG3ScrPtr();
         blank = MSG_BLANK_TILE;
-        MI_CpuFill16(scr, blank, 0x800);
+        MI_CpuFill16(scr, blank, MSG_SCREEN_SIZE);
     }
 
     map = (u16 *)G2_GetBG3ScrPtr() + 0x21;
@@ -1144,7 +1144,7 @@ void Message::DisplaySaving(unsigned short n)
 
     {
         int b = gMainScreenLayers | 0x20;
-        gNextActorUpdateMask |= 0x80000000u;
+        gNextActorUpdateMask |= 0x80000000u; /* ACTOR_UPDATE_MASK_MESSAGE */
         G2_SetBlendBrightness(b, -8);
     }
 
@@ -1194,7 +1194,7 @@ void Message::DisplayCreditText(int arg) {
     if (arg < 0)
         return;
 
-    gCurrentMsgId = (arg + 0x24e);
+    gCurrentMsgId = (arg + MSG_CREDITS);
     idx = gCurrentMsgId;
     gCurrentMsgEntry = (u8 *)((char *)gMessageEntries + idx * 8);
     gMsgTextCursor = gMessageBankBase + 0x28 + gMessageInfoSection->sectionSize +
@@ -1260,13 +1260,13 @@ void Message::OpenDemoMessage(void) {
     gMsgOpenAnimStep = 0;
     gMsgLineIndent = 0;
 
-    p = (int)G2_GetBG3CharPtr() + 0x4000;
+    p = (int)G2_GetBG3CharPtr() + MSG_GLYPH_CHAR_OFFSET;
     li = 0;
-    MI_CpuFill32((void *)p, li, 0x2000);
+    MI_CpuFill32((void *)p, li, MSG_GLYPH_CHAR_SIZE);
 
     s = (int)G2_GetBG3ScrPtr();
     ls = MSG_BLANK_TILE;
-    MI_CpuFill16((void *)s, ls, 0x800);
+    MI_CpuFill16((void *)s, ls, MSG_SCREEN_SIZE);
 
     q = (u16 *)G2_GetBG3ScrPtr() + 0x21;
     div = gMsgLineTiles;
@@ -1375,7 +1375,7 @@ void Message::OpenMessage(int msgID) {
     gMsgLineIndent = 0;
     if (gLoadedFontKind == 2) {
         {
-            void *pa = (char *)G2_GetBG1CharPtr() + 0x4000;
+            void *pa = (char *)G2_GetBG1CharPtr() + MSG_GLYPH_CHAR_OFFSET;
             mainZero = 0;
             MI_CpuFill32(pa, mainZero, 0x4000);
         }
@@ -1390,28 +1390,28 @@ void Message::OpenMessage(int msgID) {
         gMsgBoxOpen = 0;
     } else if (gLoadedFontKind == 1) {
         {
-            void *pa = (char *)G2S_GetBG1CharPtr() + 0x4000;
+            void *pa = (char *)G2S_GetBG1CharPtr() + MSG_GLYPH_CHAR_OFFSET;
             subZero = 0;
-            MI_CpuFill32(pa, subZero, 0x2000);
+            MI_CpuFill32(pa, subZero, MSG_GLYPH_CHAR_SIZE);
         }
         {
             void *pb = G2S_GetBG1ScrPtr();
             subBlank = 0x22ff;
-            MI_CpuFill16(pb, subBlank, 0x800);
+            MI_CpuFill16(pb, subBlank, MSG_SCREEN_SIZE);
         }
         map = (u16 *)G2S_GetBG1ScrPtr() + 0x21;
         SetSubBg1Offset(4 - gMsgBoxLeft, 4 - gMsgBoxTop);
         tile = 0x2200;
     } else {
         {
-            void *pa = (u8 *)G2_GetBG3CharPtr() + 0x4000;
+            void *pa = (u8 *)G2_GetBG3CharPtr() + MSG_GLYPH_CHAR_OFFSET;
             bg3Zero = 0;
             MI_CpuFill32(pa, bg3Zero, 0x3000);
         }
         {
             void *pb = G2_GetBG3ScrPtr();
             bg3Blank = 0x37f;
-            MI_CpuFill16(pb, bg3Blank, 0x800);
+            MI_CpuFill16(pb, bg3Blank, MSG_SCREEN_SIZE);
         }
         map = (u16 *)G2_GetBG3ScrPtr() + 0x21;
         if (IsGameMode(GAME_MODE_CASTLE_FALL))

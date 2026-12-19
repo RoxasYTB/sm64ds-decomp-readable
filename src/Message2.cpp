@@ -132,6 +132,9 @@ struct OamAttr;
 #include "nitro/gx/gx.h"
 #include "sound_data.h"
 
+/* PrepareTalk ducks the music to this volume (of SOUND_VOLUME_MAX) under a dialogue. */
+#define MSG_TALK_MUSIC_VOLUME 0x40
+
 /* gGameMode (CURRENT_GAMEMODE) is 2 while the fall-in-front-of-castle
  * cutscene runs: ContinueKuppaScriptIfNecessary stores 2 only when the
  * script it resumes is FALL_IN_FRONT_OF_CASTLE_CUTSCENE (sCutsceneEndingMarioFall),
@@ -143,14 +146,14 @@ static inline int IsCastleFallCutsceneRunning(void) {
 }
 
 void Message::EndTalk() {
-    /* Restore music to 0x7f. Slower ramp than PrepareTalk. */
-    Sound::ChangeMusicVolume(0x7f, 0x000064cc);
+    /* Restore music to SOUND_VOLUME_MAX. Slower ramp than PrepareTalk. */
+    Sound::ChangeMusicVolume(SOUND_VOLUME_MAX, 0x000064cc);
     gMsgDialogueActive = 0;
 }
 
 void Message::PrepareTalk() {
-    /* Duck the music to 0x40 before dialogue. EndTalk is the inverse. */
-    Sound::ChangeMusicVolume(0x40, 0x0000c999);
+    /* Duck the music to MSG_TALK_MUSIC_VOLUME before dialogue. EndTalk is the inverse. */
+    Sound::ChangeMusicVolume(MSG_TALK_MUSIC_VOLUME, 0x0000c999);
     gMsgDialogueActive = 1;
 }
 
@@ -173,21 +176,21 @@ void Message::AddChoice() {
         gMsgChoiceIndex = idx + 1;
         gMsgChoicePositions[idx] = gMsgLineWidth;
         AddChar(0x4d);
-        gMsgChoiceMode = 1;
+        gMsgChoiceMode = MSG_CHOICE_MODE_ROW;
         break;
     case 2:
         idx = gMsgChoiceIndex;
         gMsgChoiceIndex = idx + 1;
         gMsgChoicePositions[idx] = gMsgLineIndex;
         AddChar(0x4d);
-        gMsgChoiceMode = 2;
+        gMsgChoiceMode = MSG_CHOICE_MODE_3;
         break;
     case 3:
         idx = gMsgChoiceIndex;
         gMsgChoiceIndex = idx + 1;
         gMsgChoicePositions[idx] = gMsgLineIndex;
         AddChar(0x4d);
-        gMsgChoiceMode = 3;
+        gMsgChoiceMode = MSG_CHOICE_MODE_COLUMN;
         break;
     }
 }
@@ -352,12 +355,12 @@ void Message::DrawGlyphRun(int mode) {
         cursor = gMsgTextCursor;
         opcode = *cursor;
         switch (opcode) {
-        case 0xfd:
+        case MSG_CODE_LINE_END:
             return;
-        case 0xfe:
+        case MSG_CODE_ESCAPE:
             gMsgTextCursor = cursor + cursor[1];
             continue;
-        case 0xff:
+        case MSG_CODE_END:
             return;
         }
         if (mode != 0) {
@@ -534,13 +537,13 @@ void Message::MeasureLine(int mode) {
         u8 v = p[i];
         i++;
         switch (v) {
-        case 0xff:
+        case MSG_CODE_END:
             gMsgState = MSG_STATE_WAIT_CLOSE;
             return;
-        case 0xfd:
+        case MSG_CODE_LINE_END:
             gMsgState = MSG_STATE_DRAW_LINE;
             return;
-        case 0xfe:
+        case MSG_CODE_ESCAPE:
             break;
         default:
             if (mode == 0)
@@ -573,7 +576,7 @@ void Message::LayoutLine() {
         cur = gMsgTextCursor;
         c = *cur;
         switch (c) {
-        case 0xff:
+        case MSG_CODE_END:
             if (added != 0) {
                 if (gMsgPageScrolls == 0) {
                     gMsgState = MSG_STATE_DRAW_LINE;
@@ -592,13 +595,13 @@ void Message::LayoutLine() {
                         gMsgState = MSG_STATE_SCROLL;
                     } else {
                         u8 m = gMsgChoiceMode;
-                        if (m == 1) {
+                        if (m == MSG_CHOICE_MODE_ROW) {
                             gMsgState = MSG_STATE_CHOICE_ROW;
                             gMsgChoiceIndex = 0;
-                        } else if (m == 2) {
+                        } else if (m == MSG_CHOICE_MODE_3) {
                             gMsgState = MSG_STATE_CHOICE_3;
                             gMsgChoiceIndex = 0;
-                        } else if (m == 3) {
+                        } else if (m == MSG_CHOICE_MODE_COLUMN) {
                             gMsgState = MSG_STATE_CHOICE_COLUMN;
                             gMsgChoiceIndex = 0;
                         } else {
@@ -607,13 +610,13 @@ void Message::LayoutLine() {
                     }
                 } else {
                     u8 m = gMsgChoiceMode;
-                    if (m == 1) {
+                    if (m == MSG_CHOICE_MODE_ROW) {
                         gMsgState = MSG_STATE_CHOICE_ROW;
                         gMsgChoiceIndex = 0;
-                    } else if (m == 2) {
+                    } else if (m == MSG_CHOICE_MODE_3) {
                         gMsgState = MSG_STATE_CHOICE_3;
                         gMsgChoiceIndex = 0;
-                    } else if (m == 3) {
+                    } else if (m == MSG_CHOICE_MODE_COLUMN) {
                         gMsgState = MSG_STATE_CHOICE_COLUMN;
                         gMsgChoiceIndex = 0;
                     } else {
@@ -623,7 +626,7 @@ void Message::LayoutLine() {
             }
             return;
 
-        case 0xfe: {
+        case MSG_CODE_ESCAPE: {
             u8 idx = cur[2];
             gMsgTextCodeIndex = idx;
             (MSG_GEN_TEXT_FUNCS + idx)[-1]();
@@ -631,7 +634,7 @@ void Message::LayoutLine() {
             continue;
         }
 
-        case 0xfd:
+        case MSG_CODE_LINE_END:
             if (gMsgPageScrolls != 0) {
                 u8 *p = gCurrentMsgEntry;
                 u8 v = gMsgLineIndex;
@@ -742,7 +745,7 @@ int Message::UpdateWindow() {
 
     gNextActorUpdateMask &= ~0x80000000;
     if (ShouldLowerMusic() != 0) {
-        Sound::ChangeMusicVolume(0x7f, 0x000064cc);
+        Sound::ChangeMusicVolume(SOUND_VOLUME_MAX, 0x000064cc);
     }
     gMsgBoxOpen = 0;
     gMsgClosing = 0;
