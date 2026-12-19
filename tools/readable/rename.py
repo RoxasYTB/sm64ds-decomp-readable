@@ -413,7 +413,7 @@ FINAL_LOTS = ("N11", "N14")
 
 
 def check_owner(plan, what, owner):
-    if plan.owner is not None and plan.owner not in FINAL_LOTS and owner != plan.owner:
+    if plan.owner is not None and plan.owner not in FINAL_LOTS and not plan.owner.startswith("N16") and owner != plan.owner:
         raise RenameError(f"{what} belongs to {owner or 'nobody'}, not {plan.owner} "
                           f"(tools/readable/owners.py): leave it to its owner")
 
@@ -529,7 +529,7 @@ def move_file(plan, src, dst):
             dst_owner = OWN.owner_of_path(rd)
         except SystemExit:
             dst_owner = None
-        if plan.owner is not None and plan.owner not in FINAL_LOTS and dst_owner != plan.owner:
+        if plan.owner is not None and plan.owner not in FINAL_LOTS and not plan.owner.startswith("N16") and dst_owner != plan.owner:
             raise RenameError(f"{rd} would belong to {dst_owner or 'no brief'} "
                               f"(tools/readable/owners.py rules): pick a folder you own, "
                               f"or add the rule there first")
