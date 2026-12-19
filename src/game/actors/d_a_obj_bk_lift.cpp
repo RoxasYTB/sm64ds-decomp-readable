@@ -57,6 +57,9 @@ enum daObjBk_Lift_c_AssetId { ASSET_BK_LIFT01_BMD = 0x0599, ASSET_BK_LIFT01_KCL 
 #include "sound_data.h"
 #include "Sublevel.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_BK_LIFT_INIT_RESOURCES_MOVE_TIMER_FRAMES 135
+
 /* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
 #define OBJ_BK_LIFT_KIND_PARAM_MASK 0xff
 
@@ -136,7 +139,7 @@ int daObjBk_Lift_c::InitResources() {
     UpdateShadow();
 
     mPrevAngle.y = mAngle.y + DEG(180);
-    mMoveTimer = 135;
+    mMoveTimer = OBJ_BK_LIFT_INIT_RESOURCES_MOVE_TIMER_FRAMES;
 
     int kind = param1 & OBJ_BK_LIFT_KIND_PARAM_MASK;
     if (kind != 2) {

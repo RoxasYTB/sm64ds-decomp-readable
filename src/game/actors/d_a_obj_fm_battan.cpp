@@ -45,6 +45,9 @@ enum d_a_obj_fm_battan_AssetId { ASSET_FM_BATTAN_BMD = 0x0616, ASSET_FM_BATTAN_K
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_FM_BATTAN_BEHAVIOR_STATE_TIMER_FRAMES_LIMIT 60
+
 /* Opacity (0..31) of the drop shadow. */
 #define OBJ_FM_BATTAN_SHADOW_ALPHA 15
 
@@ -124,7 +127,7 @@ int daObjFm_Battan_c::Behavior() {
         break;
 
     case 2:
-        if (mStateTimer >= 60) {
+        if (mStateTimer >= OBJ_FM_BATTAN_BEHAVIOR_STATE_TIMER_FRAMES_LIMIT) {
             mAngVelX = 0x80;
             mState++;
             Sound::PlayBank3(NCS_SE_SCT_WALL_UP, mCamSpacePos);
@@ -144,7 +147,7 @@ int daObjFm_Battan_c::Behavior() {
         break;
 
     case 4:
-        if (mStateTimer >= 60)
+        if (mStateTimer >= OBJ_FM_BATTAN_BEHAVIOR_STATE_TIMER_FRAMES_LIMIT)
             mState = 0;
         else
             mStateTimer++;

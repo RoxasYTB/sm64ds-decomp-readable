@@ -48,6 +48,9 @@ enum daMoray_c_AssetId {
 #include "nitro/fx/fx.h"
 #include "nitro/fx/fx_cp.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define MORAY_STATE_RETREAT_INIT_STATE_TIMER_FRAMES 100
+
 /* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
 #define MORAY_PATH_ID_PARAM_MASK 0xff
 #define MORAY_VARIANT_PARAM_SHIFT 8
@@ -255,7 +258,7 @@ int daMoray_c::StateRetreatMain() {
    Behavior counts the timer down each frame; daMoray_c::StateRetreatMain is the only
    state in this file that tests it for 0. */
 int daMoray_c::StateRetreatInit() {
-    this->mStateTimer = 100;
+    this->mStateTimer = MORAY_STATE_RETREAT_INIT_STATE_TIMER_FRAMES;
     this->mHorzSpeed = FX32_CONST(20);
     return 1;
 }

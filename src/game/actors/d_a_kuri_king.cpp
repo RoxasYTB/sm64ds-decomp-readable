@@ -80,6 +80,11 @@ enum daKuriKing_c_AssetId {
 #include "sound_data.h"
 #include "player_talk_ids.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define KURI_KING_SPAWN_VANISH_COPY_TIMER_FRAMES 2
+#define KURI_KING_UPDATE_SUMMON_GOOMBAS_TIMER_FRAMES 2
+#define KURI_KING_BEHAVIOR_VANISH_TIMER_FRAMES_LIMIT 96
+
 #define KURI_KING_NUM_MINION_ANIMS 7     /* sKurikingMinionAnimationFiles entries */
 #define KURI_KING_NUM_ANIMS 12           /* sKurikingAnimationFiles entries */
 #define KURI_KING_NUM_FEET 3             /* mShadowModels and mCylClsnPos entries, one per foot */
@@ -416,7 +421,7 @@ int daKuriKing_c::SpawnVanishCopy() {
         spawnAngle.x=Vec3_VertAngle(&basePos, &spawnPos);
         dActor_c::Spawn(ACTOR_KURIKING_VANISH, KURI_KING_VANISH_PARAM, spawnPos, &spawnAngle, this->mAreaId, -1);
         this->mSpawnedCount += 1;
-        this->mTimer = 2;
+        this->mTimer = KURI_KING_SPAWN_VANISH_COPY_TIMER_FRAMES;
     }
     spawnTarget=sGoombasToSummonBySize[this->mSizeIndex];
     player=this->ClosestPlayer();
@@ -707,7 +712,7 @@ void daKuriKing_c::UpdateSummonGoombas() {
     /* Same pool-address increment as mSubState: 0x602 is not an ARM immediate. */
     u8* spawnedCount = (u8*)(((int)&this->mSpawnedCount));
     *spawnedCount = (u8)(*spawnedCount + 1);
-    this->mTimer = 2;
+    this->mTimer = KURI_KING_UPDATE_SUMMON_GOOMBAS_TIMER_FRAMES;
 
     daPly_c *pl2 = this->ClosestPlayer();
     int dv = 3;
@@ -1800,7 +1805,7 @@ int daKuriKing_c::BehaviorVanish() {
         return 1;
     }
 
-    if (this->mTimer < 96) {
+    if (this->mTimer < KURI_KING_BEHAVIOR_VANISH_TIMER_FRAMES_LIMIT) {
         this->UpdatePos(0);
         this->UpdateWMClsn(this->mWithMeshClsn, 0);
 

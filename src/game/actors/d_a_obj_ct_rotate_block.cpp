@@ -40,6 +40,9 @@ enum daObjCtRotateBlock_c_AssetId {
 
 #include "decl_common.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_CT_ROTATE_BLOCK_BEHAVIOR_WAIT_TIMER_FRAMES 6
+
 /* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
 #define OBJ_CT_ROTATE_BLOCK_CLSN_SCALE 0x199
 u8 sTTCRotatingSolidInitialDelays[4] = {
@@ -175,7 +178,7 @@ int daObjCtRotateBlock_c::Behavior() {
             if (mOffsetY < 0)
                 break;
             mOffsetY = 0;
-            mWaitTimer = 6;
+            mWaitTimer = OBJ_CT_ROTATE_BLOCK_BEHAVIOR_WAIT_TIMER_FRAMES;
             mState++;
             break;
         case 2:

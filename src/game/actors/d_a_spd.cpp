@@ -34,6 +34,13 @@ enum Scuttlebug_AssetId {
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define SPD_INIT_RESOURCES_TIMER_FRAMES 60
+#define SPD_ST_WAIT_INIT_TIMER_FRAMES 30
+#define SPD_ST_LEAP_MAIN_TIMER_FRAMES 60
+#define SPD_ST_RECOIL_MAIN_TIMER_FRAMES 60
+#define SPD_ST_KNOCKED_AWAY_INIT_TIMER_FRAMES 45
+
 /* Collider masks: hit flags this actor reacts to / tests for (see DCC_* in dCc_c.h). */
 #define SPD_VULN_FLAGS (DCC_MEGA_CHARACTER | DCC_GROUND_POUND | DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_DIVE | DCC_EGG | DCC_EXPLOSION | DCC_YOSHI_TONGUE | DCC_FIRE | 0x20800)
 #define SPD_HIT_MASK (DCC_GROUND_POUND | DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_DIVE | DCC_EGG | DCC_EXPLOSION | DCC_FIRE | 0x20800)
@@ -158,7 +165,7 @@ int daSpd_c::InitResources() {
     mScale.y = FX32_ONE;
     mScale.z = FX32_ONE;
     mEatingPlayer = 0;
-    mTimer = 60;
+    mTimer = SPD_INIT_RESOURCES_TIMER_FRAMES;
     mShadowMtx = IDENTITY_MATRIX4X3;
     UpdateModelAndShadow();
     return 1;
@@ -234,7 +241,7 @@ int daSpd_c::St_Wait_Init() {
     mAngle.y = ang;
     mAngle.z = z;
     mHorzSpeed = z;
-    mTimer = 30;
+    mTimer = SPD_ST_WAIT_INIT_TIMER_FRAMES;
     mdCcAc_c.Clear();
     mState = STATE_WAIT;
     return 1;
@@ -334,7 +341,7 @@ int daSpd_c::St_Leap_Main() {
     mAnmModel.Advance();
     mLeapDist -= FX32_CONST(15);
     if (mLeapDist <= 0) {
-        mTimer = 60;
+        mTimer = SPD_ST_LEAP_MAIN_TIMER_FRAMES;
         SetState(STATE_WALK);
     }
     UpdatePos(&mdCcAc_c);
@@ -366,7 +373,7 @@ int daSpd_c::St_Recoil_Init() {
 int daSpd_c::St_Recoil_Main() {
     mAnmModel.Advance();
     if (mWithMeshClsn.IsOnGround()) {
-        mTimer = 60;
+        mTimer = SPD_ST_RECOIL_MAIN_TIMER_FRAMES;
         SetState(STATE_WALK);
     }
     UpdatePos(&mdCcAc_c);
@@ -486,7 +493,7 @@ int daSpd_c::St_KnockedAway_Init() {
     mFlags &= ~MFLAG_CLIP_BEHAVIOR;
     mHorzSpeed = FX32_CONST(10);
     mSpeed.y = FX32_CONST(40);
-    mTimer = 45;
+    mTimer = SPD_ST_KNOCKED_AWAY_INIT_TIMER_FRAMES;
     mAnmModel.SetAnim((BCA_File *)gSpiderWalkAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     mAnmModel.speed = FX32_CONST(4);
     int yOffset1 = OnAimedAtWithEgg();

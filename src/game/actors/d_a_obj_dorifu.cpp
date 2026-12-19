@@ -29,6 +29,10 @@
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_DORIFU_BEHAVIOR_STEP_TIMER_FRAMES 2
+#define OBJ_DORIFU_INIT_RESOURCES_STEP_TIMER_FRAMES 2
+
 /* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
 #define OBJ_DORIFU_EVENT_BIT_PARAM_MASK 15
 
@@ -113,7 +117,7 @@ s32 daObjDorifu_c::Behavior() {
     case STATE_STEP_DOWN:
         if (DecIfAbove0_Byte(&mStepTimer) == 0) {
             mActivePlank--;
-            mStepTimer = 2;
+            mStepTimer = OBJ_DORIFU_BEHAVIOR_STEP_TIMER_FRAMES;
         }
         if (mActivePlank == 0) {
             mActivePlank = 0;
@@ -127,7 +131,7 @@ s32 daObjDorifu_c::Behavior() {
     case STATE_STEP_UP:
         if (DecIfAbove0_Byte(&mStepTimer) == 0) {
             mActivePlank++;
-            mStepTimer = 2;
+            mStepTimer = OBJ_DORIFU_BEHAVIOR_STEP_TIMER_FRAMES;
         }
         if (mActivePlank >= 4) {
             mActivePlank = 4;
@@ -164,7 +168,7 @@ s32 daObjDorifu_c::InitResources(daObjDorifuResources *resources) {
         mPlankModels[i].SetFile(dExtSimpleModel_c::LoadFile(*resources[i].modelFile), 1, -1);
 
     mActivePlank = 4;
-    mStepTimer = 2;
+    mStepTimer = OBJ_DORIFU_INIT_RESOURCES_STEP_TIMER_FRAMES;
     mEventBit = param1 & OBJ_DORIFU_EVENT_BIT_PARAM_MASK;
     Matrix4x3_FromRotationY(&mPlankModels[0].mat4x3, mAngle.y);
     mPlankModels[0].mat4x3.t.x = mPos.x >> 3;

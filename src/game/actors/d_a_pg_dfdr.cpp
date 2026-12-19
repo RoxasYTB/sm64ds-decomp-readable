@@ -46,6 +46,9 @@ enum daPgDfdr_c_AssetId {
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define PG_DFDR_INIT_STATE_TURN_TIMER_FRAMES 20
+
 /* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
 #define PG_DFDR_CLSN_SCALE 0x199
 
@@ -201,7 +204,7 @@ void daPgDfdr_c::CallStateBehavior() {
 int daPgDfdr_c::InitStateTurn() {
     mAnmModel.SetAnim((BCA_File *)gPgDfdrPenguinWait1AnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     mAnmModel.speed = FX32_ONE;
-    mTimer = 20;
+    mTimer = PG_DFDR_INIT_STATE_TURN_TIMER_FRAMES;
     mIsWalking = 0;
     return 1;
 }

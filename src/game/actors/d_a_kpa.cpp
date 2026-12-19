@@ -97,6 +97,11 @@ enum daKpa_c_AssetId {
 #include "sound_data.h"
 #include "player_talk_ids.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define KPA_ACT_COOLDOWN_TIMER_FRAMES_LIMIT 30
+#define KPA_ACT_THROWN_TIMER_FRAMES_LIMIT 2
+#define KPA_UPDATE_INTRO_CAMERA_CUTSCENE_TIMER_FRAMES_LIMIT 30
+
 /* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
 #define KPA_VARIANT_ID_PARAM_MASK 3
 
@@ -716,7 +721,7 @@ void daKpaTail_c::ActFree() {
 Tail state BOWSER_TAIL_COOLDOWN (1), per frame: once mTimer is above 0x1e (30)
 the tail goes back to BOWSER_TAIL_FREE. */
 void daKpaTail_c::ActCooldown() {
-    if (this->mTimer > 30)
+    if (this->mTimer > KPA_ACT_COOLDOWN_TIMER_FRAMES_LIMIT)
         this->mState = BOWSER_TAIL_FREE;
 }
 
@@ -1936,7 +1941,7 @@ at the last frame. Every frame, if CheckHitMine reports a bomb hit, mHealth
 drops by one: BOWSER_STATE_DEFEATED at 0 or below, BOWSER_STATE_HURT_HOP
 otherwise. */
 void daKpa_c::ActThrown() {
-    if (this->mTimer < 2) {
+    if (this->mTimer < KPA_ACT_THROWN_TIMER_FRAMES_LIMIT) {
         this->mStepCounter = 0;
     }
 
@@ -2901,7 +2906,7 @@ int daKpa_c::UpdateIntroCamera() {
             this->mCutsceneTimer = 0;
         else
             this->mCutsceneTimer++;
-        if (this->mCutsceneTimer > 30)
+        if (this->mCutsceneTimer > KPA_UPDATE_INTRO_CAMERA_CUTSCENE_TIMER_FRAMES_LIMIT)
             this->mCutsceneStep++;
         break;
     case INTRO_CAM_STEP_SWING:

@@ -79,6 +79,12 @@ enum daObjTatefuda_c_AssetId {
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_TATEFUDA_CHECK_GRAB_OR_BREAK_BREAK_TIMER_FRAMES 60
+#define OBJ_TATEFUDA_ON_GROUND_POUNDED_RESPAWN_DELAY_FRAMES 30
+#define OBJ_TATEFUDA_ON_GROUND_POUNDED_POUND_COOLDOWN_FRAMES 15
+#define OBJ_TATEFUDA_RESET_RESPAWN_DELAY_FRAMES 30
+
 /* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
 #define OBJ_TATEFUDA_CLSN_SCALE 0x199
 
@@ -782,7 +788,7 @@ void daObjTatefuda_c::CheckGrabOrBreak() {
             return;
     }
     if ((mdCcAc_c.hitFlags & DCC_FIRE) != 0) {
-        mBreakTimer = 60;
+        mBreakTimer = OBJ_TATEFUDA_CHECK_GRAB_OR_BREAK_BREAK_TIMER_FRAMES;
         return;
     }
     {
@@ -886,14 +892,14 @@ void daObjTatefuda_c::OnGroundPounded(dActor_c &other)
         mPoundsLeft = 0;
         UpdateModelPosAndRotY();
         UpdateClsnPosAndRot();
-        mRespawnDelay = 30;
+        mRespawnDelay = OBJ_TATEFUDA_ON_GROUND_POUNDED_RESPAWN_DELAY_FRAMES;
     } else {
         mPos.y -= FX32_CONST(45);
         mPoundsLeft -= 1;
         UpdateModelPosAndRotY();
         UpdateClsnPosAndRot();
-        mPoundCooldown = 15;
-        mRespawnDelay = 30;
+        mPoundCooldown = OBJ_TATEFUDA_ON_GROUND_POUNDED_POUND_COOLDOWN_FRAMES;
+        mRespawnDelay = OBJ_TATEFUDA_ON_GROUND_POUNDED_RESPAWN_DELAY_FRAMES;
     }
 }
 
@@ -1017,7 +1023,7 @@ void daObjTatefuda_c::UpdateShadowMatrix()
 void daObjTatefuda_c::Reset()
 {
   mHidden = 1;
-  mRespawnDelay = 30;
+  mRespawnDelay = OBJ_TATEFUDA_RESET_RESPAWN_DELAY_FRAMES;
   mBreakTimer = 0;
   mParticleHandle1 = 0;
   mParticleHandle2 = 0;

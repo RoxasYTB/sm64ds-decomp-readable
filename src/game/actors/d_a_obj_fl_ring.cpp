@@ -47,6 +47,9 @@ enum daObjFl_Ring_c_AssetId { ASSET_FL_RING_BMD = 0x060e, ASSET_FL_RING_KCL = 0x
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_FL_RING_BEHAVIOR_COOLDOWN_FRAMES 150
+
 /* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
 #define OBJ_FL_RING_CLSN_SCALE 0x199
 
@@ -141,7 +144,7 @@ s32 daObjFl_Ring_c::Behavior() {
             break;
         if (ApproachAngle(&mPrevAngle.z, 0, 0xf, 0x30, 2) != 0)
             break;
-        mCooldown = 150;
+        mCooldown = OBJ_FL_RING_BEHAVIOR_COOLDOWN_FRAMES;
         mState = 1;
         Sound::PlayBank3(NCS_SE_SCT_VOLCANO, mCamSpacePos);
         break;
@@ -151,7 +154,7 @@ s32 daObjFl_Ring_c::Behavior() {
         if (DecIfAbove0_Short(&mCooldown) == 0) {
             if (ApproachAngle(&mPrevAngle.z, -DEG(1.40625), 0xf, 0x30, 2) != 0)
                 break;
-            mCooldown = 150;
+            mCooldown = OBJ_FL_RING_BEHAVIOR_COOLDOWN_FRAMES;
             mState = 0;
             break;
         }

@@ -132,6 +132,16 @@ enum daKing_Donketu_c_AssetId {
 #include "sound_data.h"
 #include "player_talk_ids.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define KING_DONKETU_HANDLE_HIT_HIT_COOLDOWN_FRAMES 16
+#define KING_DONKETU_HANDLE_HIT_STATE_TIMER_FRAMES 30
+#define KING_DONKETU_ENTER_DEFEAT_CUTSCENE1_STATE_TIMER_FRAMES 50
+#define KING_DONKETU_ENTER_LEAP_TO_SPAWN_STATE_TIMER_FRAMES 10
+#define KING_DONKETU_ENTER_WAYPOINT_HOP_STATE_TIMER_FRAMES 2
+#define KING_DONKETU_ENTER_FIRST_WAYPOINT_HOP_STATE_TIMER_FRAMES 10
+#define KING_DONKETU_ENTER_EDGE_WOBBLE_STATE_TIMER_FRAMES 90
+#define KING_DONKETU_UPDATE_TURN_TO_SPAWN_STATE_TIMER_FRAMES 30
+
 /* Frames mBlendAnmModel cross-fades into a new animation over (SetAnim's numBlendFrames). */
 #define KING_DONKETU_BLEND_FRAMES 4
 
@@ -481,7 +491,7 @@ s32 daKing_Donketu_c::HandleHit() {
         Vector3 v;
         s32 rnd;
 
-        mHitCooldown = 16;
+        mHitCooldown = KING_DONKETU_HANDLE_HIT_HIT_COOLDOWN_FRAMES;
         PlayBank3SoundAtPosition(SND_HIT_REGISTERED, &mCamSpacePos);
         rnd = RandomIntInternal(&gActorRng.value);
         if (((rnd >> 8) & 7) == 0) {
@@ -550,7 +560,7 @@ s32 daKing_Donketu_c::HandleHit() {
         mBlendAnmModel.speed = FX32_ONE;
         mPhase = CHASE_PHASE_BRAKE_AFTER_HIT;
         mStateParam = 0x2000;
-        mStateTimer = 30;
+        mStateTimer = KING_DONKETU_HANDLE_HIT_STATE_TIMER_FRAMES;
     }
     return 0;
 }
@@ -787,7 +797,7 @@ int daKing_Donketu_c::UpdateDefeatCutscene1() {
    mStateTimer = 0x32 (50 frames). */
 short daKing_Donketu_c::EnterDefeatCutscene1() {
     mBlendAnmModel.SetAnim(*(BCA_File *)gKingIceDonketuDeadAnimationFile.filePtr, KING_DONKETU_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0);
-    mStateTimer = 50;
+    mStateTimer = KING_DONKETU_ENTER_DEFEAT_CUTSCENE1_STATE_TIMER_FRAMES;
     return 1;
 }
 
@@ -912,7 +922,7 @@ int daKing_Donketu_c::UpdateLeapToSpawn() {
 /* ..3340 enter: mStateScratch = 0; mStateTimer = 10. */
 int daKing_Donketu_c::EnterLeapToSpawn() {
     mStateScratch = 0;
-    mStateTimer = 10;
+    mStateTimer = KING_DONKETU_ENTER_LEAP_TO_SPAWN_STATE_TIMER_FRAMES;
     return 1;
 }
 
@@ -989,7 +999,7 @@ int daKing_Donketu_c::UpdateWaypointHop() {
 int daKing_Donketu_c::EnterWaypointHop() {
     mBlendAnmModel.speed = 0;
     mStateScratch = 0;
-    mStateTimer = 2;
+    mStateTimer = KING_DONKETU_ENTER_WAYPOINT_HOP_STATE_TIMER_FRAMES;
     return 1;
 }
 
@@ -1059,7 +1069,7 @@ int daKing_Donketu_c::UpdateFirstWaypointHop() {
 /* ..3400 enter: mStateTimer = 10, mStateScratch = 0, mJumpCount = 0,
    mLandedWaypoint = 0xff. */
 int daKing_Donketu_c::EnterFirstWaypointHop() {
-    mStateTimer = 10;
+    mStateTimer = KING_DONKETU_ENTER_FIRST_WAYPOINT_HOP_STATE_TIMER_FRAMES;
     mStateScratch = 0;
     mJumpCount = 0;
     mLandedWaypoint = 0xff;
@@ -1164,7 +1174,7 @@ int daKing_Donketu_c::EnterEdgeWobble() {
     mEdgePos.y = mGroundMissPos.y;
     mEdgePos.z = mGroundMissPos.z;
     mSoundHandle = 0;
-    mStateTimer = 90;
+    mStateTimer = KING_DONKETU_ENTER_EDGE_WOBBLE_STATE_TIMER_FRAMES;
     return 1;
 }
 
@@ -1265,7 +1275,7 @@ int daKing_Donketu_c::UpdateTurnToSpawn() {
     ApproachLinear(mPrevAngle.y, mTargetAngle, 0x500);
     if (AngleDiff(mTargetAngle, mAngle.y) < DEG(1.40625)) {
         ChiefChilly_ChangeState((C *)(this), (PMF *)&sKingDonketuChaseState);
-        mStateTimer = 30;
+        mStateTimer = KING_DONKETU_UPDATE_TURN_TO_SPAWN_STATE_TIMER_FRAMES;
     }
     mAngle.x = mPrevAngle.x;
     mAngle.y = mPrevAngle.y;

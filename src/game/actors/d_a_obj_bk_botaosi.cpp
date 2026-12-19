@@ -56,6 +56,11 @@ enum daObjBk_Botaosi_c_AssetId { ASSET_BK_BOTAOSI_BMD = 0x0589, ASSET_BK_BOTAOSI
 #include "sound_data.h"
 #include "Sublevel.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_BK_BOTAOSI_ON_HIT_BY_MEGA_CHAR_WOBBLE_TIMER_FRAMES 1600
+#define OBJ_BK_BOTAOSI_HANDLE_HIT_WOBBLE_TIMER_FRAMES_LIMIT 800
+#define OBJ_BK_BOTAOSI_HANDLE_HIT_WOBBLE_TIMER_FRAMES 1600
+
 /* Opacity (0..31) of the drop shadow. */
 #define OBJ_BK_BOTAOSI_SHADOW_ALPHA 15
 
@@ -91,7 +96,7 @@ void daObjBk_Botaosi_c::OnHitByMegaChar(daPly_c &player) {
         return;
     player.IncMegaKillCount();
     mState = STATE_FALL;
-    mWobbleTimer = 1600;
+    mWobbleTimer = OBJ_BK_BOTAOSI_ON_HIT_BY_MEGA_CHAR_WOBBLE_TIMER_FRAMES;
 }
 
 /* -------------------------------------------------------------------------- */
@@ -140,12 +145,12 @@ void daObjBk_Botaosi_c::HandleHit(dActor_c *other) {
     }
 
     if (mState == STATE_WOBBLE) {
-        if (mWobbleTimer >= 800) {
+        if (mWobbleTimer >= OBJ_BK_BOTAOSI_HANDLE_HIT_WOBBLE_TIMER_FRAMES_LIMIT) {
             if (other->mPos.y > mPos.y + FX32_CONST(100))
                 mState++;
         }
     }
-    mWobbleTimer = 1600;
+    mWobbleTimer = OBJ_BK_BOTAOSI_HANDLE_HIT_WOBBLE_TIMER_FRAMES;
 }
 
 /* -------------------------------------------------------------------------- */

@@ -37,6 +37,11 @@ enum daObjCasket_c_AssetId { ASSET_CASKET_BMD = 0x05b4, ASSET_CASKET_KCL = 0x05b
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_CASKET_ST_WAIT_INIT_STATE_TIMER_FRAMES 60
+#define OBJ_CASKET_ST_STAND_UP_INIT_STATE_TIMER_FRAMES 60
+#define OBJ_CASKET_ST_STAND_UP_MAIN_STATE_TIMER_FRAMES_LIMIT 30
+
 /* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
 #define OBJ_CASKET_CLSN_SCALE 0x199
 
@@ -155,7 +160,7 @@ void daObjCasket_c::SetState(int state) {
 /* State 0 init, WAIT. */
 void daObjCasket_c::St_Wait_Init() {
     mAngleStep = 0;
-    mStateTimer = 60;
+    mStateTimer = OBJ_CASKET_ST_WAIT_INIT_STATE_TIMER_FRAMES;
 }
 
 /* State 0 exec, WAIT. While mAngle.x is not 0, swing back down, gathering
@@ -223,7 +228,7 @@ void daObjCasket_c::St_Wait_Main() {
 /* State 1 init, STANDUP. */
 void daObjCasket_c::St_StandUp_Init() {
     mAngleStep = 0;
-    mStateTimer = 60;
+    mStateTimer = OBJ_CASKET_ST_STAND_UP_INIT_STATE_TIMER_FRAMES;
     Sound::PlayBank3(NCS_SE_SCT_COFFIN_UP, mCamSpacePos);
 }
 
@@ -243,7 +248,7 @@ void daObjCasket_c::St_StandUp_Main() {
         mAngle.z = 0;
         return;
     }
-    if (mStateTimer > 30)
+    if (mStateTimer > OBJ_CASKET_ST_STAND_UP_MAIN_STATE_TIMER_FRAMES_LIMIT)
         return;
     if (mBehaviorTimer % 4 == 0)
         Sound::PlayBank3(NCS_SE_SCT_COFFIN_DOWN, mCamSpacePos);

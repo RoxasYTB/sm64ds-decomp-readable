@@ -41,6 +41,10 @@ enum daOwl_c_AssetId {
 
 #include "decl_common.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OWL_ENTER_CARRYING_STATE_TIMER_FRAMES 30
+#define OWL_UPDATE_HOVER_STATE_TIMER_FRAMES 50
+
 /* Message ids handed to ShowMessage, named after the function that shows each. */
 #define OWL_MSG_UPDATE_HOVER 0xa2
 
@@ -264,7 +268,7 @@ int daOwl_c::UpdateCarrying() {
 
 /* Enter of the carry state: 30-frame timer, animation gOwlFly1AnimationFile[1] at double speed. */
 int daOwl_c::EnterCarrying() {
-    mStateTimer = 30;
+    mStateTimer = OWL_ENTER_CARRYING_STATE_TIMER_FRAMES;
     mOwlScratch = 0;
     mAnmModel.SetAnim((BCA_File *)gOwlFly1AnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     mAnimSpeed = FX32_CONST(2);
@@ -297,7 +301,7 @@ int daOwl_c::UpdateHover() {
     }
 
     if (Vec3_Dist(&mPos, &mAnchor) > FX32_CONST(400)) {
-        mStateTimer = 50;
+        mStateTimer = OWL_UPDATE_HOVER_STATE_TIMER_FRAMES;
         mWanderAngleY = Vec3_HorzAngle(&mPos, &mAnchor);
     } else if (OWL_TIMER(this) == 0) {
         mWanderAngleY = (((u32)RandomIntInternal(&gActorRng.value) >> 8) << 12);

@@ -43,6 +43,11 @@ enum d_a_obj_hatena_switch_AssetId {
 #include "sound_data.h"
 #include "player_talk_ids.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_HATENA_SWITCH_INIT_RESOURCES_PRESS_TIMER_FRAMES 8
+#define OBJ_HATENA_SWITCH_BEHAVIOR_SOUND_DELAY_FRAMES 75
+#define OBJ_HATENA_SWITCH_BEHAVIOR_PRESS_TIMER_FRAMES 8
+
 /* Message ids handed to ShowMessage, named after the function that shows each. */
 #define OBJ_HATENA_SWITCH_MSG_BEHAVIOR 0x183
 
@@ -151,7 +156,7 @@ s32 daObjHatenaSwitch_c::InitResources() {
     }
 
     UpdateClsnTransform();
-    mPressTimer = 8;
+    mPressTimer = OBJ_HATENA_SWITCH_INIT_RESOURCES_PRESS_TIMER_FRAMES;
     mTalkingPlayer = 0;
     return 1;
 }
@@ -168,7 +173,7 @@ s32 daObjHatenaSwitch_c::Behavior() {
             switch (player->GetTalkState()) {
             case PLAYER_TALK_STARTING:
                 Sound::PlaySub(NCS_BGM_NAZO, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(107), false);
-                mSoundDelay = 75;
+                mSoundDelay = OBJ_HATENA_SWITCH_BEHAVIOR_SOUND_DELAY_FRAMES;
                 if (mAnmModel.Finished() != 0) {
                     Message::PrepareTalk();
                     player->ShowMessage(*this, OBJ_HATENA_SWITCH_MSG_BEHAVIOR, 0, 1, 2);
@@ -224,7 +229,7 @@ s32 daObjHatenaSwitch_c::Behavior() {
                 mTalking = 1;
             }
         } else if (pressed == 0) {
-            mPressTimer = 8;
+            mPressTimer = OBJ_HATENA_SWITCH_BEHAVIOR_PRESS_TIMER_FRAMES;
         }
     }
 

@@ -38,6 +38,10 @@ enum daObjSm_Lift_c_AssetId { ASSET_SM_LIFT_BMD = 0x06b3, ASSET_SM_LIFT_KCL = 0x
 #include "nitro/fx/fx_trig.h"
 #include "sound_data.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_SM_LIFT_BEHAVIOR_PAUSE_TIMER_FRAMES 60
+#define OBJ_SM_LIFT_INIT_RESOURCES_PAUSE_TIMER_FRAMES 60
+
 /* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
 #define OBJ_SM_LIFT_PATH_ID_PARAM_MASK 0xff
 
@@ -119,7 +123,7 @@ int daObjSm_Lift_c::Behavior() {
         if (mNodeStep > 0 && mNodeIndex == 1) {
             if (Vec3_HorzDist(&mPos, &mBasePos) < FX32_CONST(16)) {
                 mMoving = 0;
-                mPauseTimer = 60;
+                mPauseTimer = OBJ_SM_LIFT_BEHAVIOR_PAUSE_TIMER_FRAMES;
             }
         }
         target = 0;
@@ -174,7 +178,7 @@ int daObjSm_Lift_c::Behavior() {
                 if (path.Loops() != 0) {
                     mNodeIndex = mNodeCount - 1;
                 } else {
-                    mPauseTimer = 60;
+                    mPauseTimer = OBJ_SM_LIFT_BEHAVIOR_PAUSE_TIMER_FRAMES;
                     mMoving = 0;
                     mNodeStep = 1;
                     mNodeIndex += mNodeStep * 2;
@@ -184,7 +188,7 @@ int daObjSm_Lift_c::Behavior() {
                 if (path.Loops() != 0) {
                     mNodeIndex = 0;
                 } else {
-                    mPauseTimer = 60;
+                    mPauseTimer = OBJ_SM_LIFT_BEHAVIOR_PAUSE_TIMER_FRAMES;
                     mMoving = 0;
                     mNodeStep = -1;
                     mNodeIndex += mNodeStep * 2;
@@ -216,7 +220,7 @@ s32 daObjSm_Lift_c::InitResources() {
     mMeshCollider.SetFile(kf, mClsnMat, FX32_CONST(1.0), mAngle.y, *(CLPS_Block *)&sObjSmLiftClps);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
     mMeshCollider.SetStoodOnCallback(&StoodOnCallback);
-    mPauseTimer = 60;
+    mPauseTimer = OBJ_SM_LIFT_INIT_RESOURCES_PAUSE_TIMER_FRAMES;
     mBasePos.x = mPos.x;
     mBasePos.y = mPos.y;
     mBasePos.z = mPos.z;

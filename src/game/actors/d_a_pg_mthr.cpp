@@ -42,6 +42,9 @@ enum d_a_pg_mthr_AssetId {
 #include "math/MtxStack.h"
 #include "player_talk_ids.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define PG_MTHR_STATE_TALK_ENTER_TALK_TIMER_FRAMES 60
+
 /* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
 #define PG_MTHR_SLOT_PARAM_MASK 0xf
 
@@ -235,7 +238,7 @@ int daPgMthr_c::StateTalkEnter() {
     mAnmModel.SetAnim((BCA_File *)gPenguinWait1AnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     mAnmModel.speed = FX32_ONE;
     mTalkStep = 0;
-    mTalkTimer = 60;
+    mTalkTimer = PG_MTHR_STATE_TALK_ENTER_TALK_TIMER_FRAMES;
     mCurrentStateId = STATE_TALK;
     return 1;
 }

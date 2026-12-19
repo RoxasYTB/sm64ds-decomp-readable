@@ -22,6 +22,9 @@
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define SLD_MNG_INIT_RESOURCES_KILL_TIMER_FRAMES 120
+
 /* The spawn position, ov019 sSldMngPos. Nothing in the ROM names it.
  * The cartridge's initializer stores the three fields and registers
  * _ZN7Vector3D1Ev, so the object sits in .bss and mwcc's
@@ -50,7 +53,7 @@ int daSldMng_c::InitResources() {
     mPos.x = sSldMngPos.x;
     mPos.y = sSldMngPos.y;
     mPos.z = sSldMngPos.z;
-    mKillTimer = 120;
+    mKillTimer = SLD_MNG_INIT_RESOURCES_KILL_TIMER_FRAMES;
     return 1;
 }
 

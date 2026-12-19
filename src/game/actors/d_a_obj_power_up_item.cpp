@@ -52,6 +52,11 @@
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_POWER_UP_ITEM_BEGIN_OPENING_WOBBLE_TIMER_FRAMES 27
+#define OBJ_POWER_UP_ITEM_CHECK_PICKUP_LIFE_TIMER_FRAMES 100
+#define OBJ_POWER_UP_ITEM_INIT_RESOURCES_LIFE_TIMER_FRAMES 180
+
 /* Opacity (0..31) of the drop shadow. */
 #define OBJ_POWER_UP_ITEM_SHADOW_ALPHA 15
 
@@ -196,7 +201,7 @@ void daObjPowerUpItem_c::BeginOpening()
     PlayBank3SoundAtPosition(NCS_SE_FLOWER_BLOOM, &mCamSpacePos);
     mEffectHandle = 0;
     mAngle.y = gCamera->mAngleY;
-    mWobbleTimer = 27;
+    mWobbleTimer = OBJ_POWER_UP_ITEM_BEGIN_OPENING_WOBBLE_TIMER_FRAMES;
 }
 
 /* Falling update: emits particle 0x103, turns the flower about Y by 0x250 plus
@@ -332,7 +337,7 @@ void daObjPowerUpItem_c::CheckPickup() {
     }
 
     if (IsBeingEaten(this)) {
-        mLifeTimer = 100;
+        mLifeTimer = OBJ_POWER_UP_ITEM_CHECK_PICKUP_LIFE_TIMER_FRAMES;
         return;
     }
 
@@ -479,7 +484,7 @@ int daObjPowerUpItem_c::InitResources()
     mGroundY = pos.y;
     if (ground.DetectClsn())
         mGroundY = ground.clsnY;
-    mLifeTimer = 180;
+    mLifeTimer = OBJ_POWER_UP_ITEM_INIT_RESOURCES_LIFE_TIMER_FRAMES;
 
     if (param1 == FLOWER_PARAM_PERSISTENT) {
         if (ClosestPlayer()->param1 == CHARACTER_LUIGI && SaveData::HasPlayerLostCap() == 0) {

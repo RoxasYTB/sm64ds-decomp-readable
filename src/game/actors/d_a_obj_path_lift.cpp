@@ -36,6 +36,9 @@
 #include "nitro/fx/fx_trig.h"
 #include "sound_data.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_PATH_LIFT_INIT_RESOURCES_TIMER_FRAMES 180
+
 /* Opacity (0..31) of the drop shadow. */
 #define OBJ_PATH_LIFT_SHADOW_ALPHA 15
 
@@ -91,7 +94,7 @@ int daObjPathLift_c::InitResources() {
         mRespawnAfterFall = 1;
         b = (gGameMode == GAME_MODE_VS);
         if (b)
-            mTimer = 180;
+            mTimer = OBJ_PATH_LIFT_INIT_RESOURCES_TIMER_FRAMES;
     }
     return 1;
 }

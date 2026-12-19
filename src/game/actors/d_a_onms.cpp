@@ -22,6 +22,10 @@ enum daOnms_c_AssetId {
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define ONMS_STATE_SIT_STILL_STATE_TIMER_FRAMES_LIMIT 20
+#define ONMS_ROLL_STATE_TIMER_FRAMES_LIMIT 7
+
 /* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
 #define ONMS_MOVE_KIND_PARAM_MASK 3
 
@@ -301,7 +305,7 @@ void daOnms_c::NextMove()
 void daOnms_c::StateSitStill()
 {
     mTumbling = 0;
-    if (mStateTimer == 20)
+    if (mStateTimer == ONMS_STATE_SIT_STILL_STATE_TIMER_FRAMES_LIMIT)
         NextMove();
     CheckPlayerHit();
 }
@@ -389,7 +393,7 @@ void daOnms_c::Roll(s32 stepZ, s32 stepX, s32 pitch, s16 bank)
         }
     }
 
-    if (mStateTimer != 7)
+    if (mStateTimer != ONMS_ROLL_STATE_TIMER_FRAMES_LIMIT)
         return;
 
     mPrevAngle.x += mAngle.x;

@@ -53,6 +53,11 @@ enum daMip_c_AssetId {
 #include "Sublevel.h"
 #include "player_talk_ids.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define MIP_STATE_IDLE_MAIN_STATE_TIMER_FRAMES 30
+#define MIP_BEHAVIOR_SPIT_OUT_TIMER_FRAMES_LIMIT 5
+#define MIP_BEHAVIOR_EATEN_TIMER_FRAMES_LIMIT 150
+
 /* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
 #define MIP_PATH_ID_PARAM_MASK 0xff
 
@@ -845,7 +850,7 @@ int daMip_c::StateIdleMain()
     if (mRabbitId == 1) {
         if (Vec3_HorzDist(&mPos, &pp) < FX32_CONST(1200)) {
             mTargetAngY = Vec3_HorzAngle(&mPos, &pp) + DEG(180);
-            mStateTimer = 30;
+            mStateTimer = MIP_STATE_IDLE_MAIN_STATE_TIMER_FRAMES;
         }
     }
 
@@ -1158,14 +1163,14 @@ int daMip_c::Behavior()
     if (UpdateYoshiEat(mWithMeshClsn) != 0) {
         mdCcAc_c.Clear();
         if (mEatenByYoshi != 0) {
-            if (mSpitOutTimer == 5)
+            if (mSpitOutTimer == MIP_BEHAVIOR_SPIT_OUT_TIMER_FRAMES_LIMIT)
                 mHorzSpeed = 0;
             if (mSpitOutTimer == 0)
                 mdCcAc_c.Update();
         }
         if (mEatenByYoshi == 1) {
             mEatenTimer++;
-            if (mEatenTimer > 150) {
+            if (mEatenTimer > MIP_BEHAVIOR_EATEN_TIMER_FRAMES_LIMIT) {
                 mEatenByYoshi = 0;
                 mEatenTimer = 0;
             }

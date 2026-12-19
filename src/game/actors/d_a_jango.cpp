@@ -57,6 +57,17 @@ enum daJango_c_AssetId {
 #include "LevelRng.h"
 #include "nitro/fx/fx_cp.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define JANGO_BEHAVIOR_TIMER_FRAMES 30
+#define JANGO_ENTER_FLY_PATH_STATE_TIMER_FRAMES 60
+#define JANGO_ENTER_CIRCLE_STATE_LEAVE_DELAY_FRAMES 2
+#define JANGO_UPDATE_CIRCLE_STATE_TIMER_FRAMES 30
+#define JANGO_ENTER_SWOOP_STATE_TIMER_FRAMES 50
+#define JANGO_UPDATE_SWOOP_STATE_TIMER_FRAMES 30
+#define JANGO_ENTER_HURT_STATE_TIMER_FRAMES 30
+#define JANGO_UPDATE_HURT_STATE_TIMER_FRAMES 30
+#define JANGO_HANDLE_CYLINDER_HIT_TIMER_FRAMES 30
+
 /* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
 #define JANGO_PATH_ID_PARAM_MASK 0xff
 #define JANGO_CARRIED_ITEM_PARAM_SHIFT 8
@@ -368,13 +379,13 @@ int daJango_c::Behavior()
             } else {
                 mHeldActorID = 0;
                 ((void (*)(int, int))Sound_PlayBank2_2D)(SND_HELD_RELEASED, 0);
-                mTimer = 30;
+                mTimer = JANGO_BEHAVIOR_TIMER_FRAMES;
                 ChangeState(sCircleState);
             }
         } else {
             mHeldActorID = 0;
             ((void (*)(int, int))Sound_PlayBank2_2D)(SND_HELD_RELEASED, 0);
-            mTimer = 30;
+            mTimer = JANGO_BEHAVIOR_TIMER_FRAMES;
             ChangeState(sCircleState);
         }
     } else if (mCarriedItem == CARRIES_STAR && mSilverStarFlag != 2) {
@@ -521,7 +532,7 @@ int daJango_c::EnterFlyPathState() {
         Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, -DEG(90));
         MTX_MultVec43(&in, &gScratchMtx, &out);
         mSpeed.y = out.y;
-        mStateTimer = 60;
+        mStateTimer = JANGO_ENTER_FLY_PATH_STATE_TIMER_FRAMES;
     }
 
     mBlendAnmModel.SetAnim(*(BCA_File *)gJangoFlyAnimationFile.filePtr, JANGO_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0);
@@ -633,7 +644,7 @@ int daJango_c::EnterCircleState() {
     mLeaveDelay = 0;
     mBlendAnmModel.SetAnim(*(BCA_File *)gJangoFlyAnimationFile.filePtr, JANGO_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0);
     if (mSilverStarFlag == 2 || (unsigned char)(signed char)(gCurrentSublevel - 0x18) <= 1) {
-        mLeaveDelay = 2;
+        mLeaveDelay = JANGO_ENTER_CIRCLE_STATE_LEAVE_DELAY_FRAMES;
         mStateTimer = 0;
     }
     return 1;
@@ -686,7 +697,7 @@ int daJango_c::UpdateCircleState() {
         if (Vec3_Dist(&mPos, &mSpawnPos) < FX32_CONST(500)) {
             mTimer = 0;
         } else {
-            mTimer = 30;
+            mTimer = JANGO_UPDATE_CIRCLE_STATE_TIMER_FRAMES;
         }
         UpdateCircleVelocity();
         return 1;
@@ -796,7 +807,7 @@ int daJango_c::UpdateCircleState() {
    speed 1.0). */
 int daJango_c::EnterSwoopState() {
     if (gCurrentSublevel == SUBLEVEL_DESERT_LAND) {
-        mStateTimer = 50;
+        mStateTimer = JANGO_ENTER_SWOOP_STATE_TIMER_FRAMES;
     } else {
         mStateTimer = (((unsigned)RandomIntInternal(&gActorRng.value) >> 8) & 0xf) + 20;
     }
@@ -833,7 +844,7 @@ int daJango_c::UpdateSwoopState() {
     player = ClosestPlayer();
     if (player != 0) {
         if (player->mIsVanish == 1) {
-            mTimer = 30;
+            mTimer = JANGO_UPDATE_SWOOP_STATE_TIMER_FRAMES;
             ChangeState(sCircleState);
             return 1;
         }
@@ -869,7 +880,7 @@ int daJango_c::UpdateSwoopState() {
     MTX_MultVec43(&v, &gScratchMtx, &mSpeed);
     HandleCylinderHit();
     if (mStateTimer == 0 || mWithMeshClsn.IsOnWall() != 0) {
-        mTimer = 30;
+        mTimer = JANGO_UPDATE_SWOOP_STATE_TIMER_FRAMES;
         ChangeState(sCircleState);
     }
     return 1;
@@ -908,7 +919,7 @@ int daJango_c::EnterHurtState() {
         }
         mStateParam = 0;
         mHeldActorID = 0;
-        mTimer = 30;
+        mTimer = JANGO_ENTER_HURT_STATE_TIMER_FRAMES;
     }
     PlayBank3SoundAtPosition(SND_AT_HURT_ENTER, &mCamSpacePos);
     Particle::System::NewSimple(PARTICLE_AT_HURT_ENTER, mPos.x, mPos.y, mPos.z);
@@ -926,7 +937,7 @@ int daJango_c::UpdateHurtState() {
     int f = mBlendAnmModel.currFrame;
     int fc = mBlendAnmModel.GetFrameCount();
     if ((int)((unsigned int)(f << 4) >> 16) >= fc - 1) {
-        mTimer = 30;
+        mTimer = JANGO_UPDATE_HURT_STATE_TIMER_FRAMES;
         ChangeState(sCircleState);
     }
     return 1;
@@ -1079,7 +1090,7 @@ int daJango_c::HandleCylinderHit() {
     r = pl->Hurt(pos, flag, FX32_CONST(12), 1, 0, 1);
     if (r == 0)
         return r;
-    mTimer = 30;
+    mTimer = JANGO_HANDLE_CYLINDER_HIT_TIMER_FRAMES;
     return ChangeState(sCircleState);
 }
 

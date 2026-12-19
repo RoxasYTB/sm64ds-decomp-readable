@@ -40,6 +40,10 @@
 #include "Sound.h"
 #include "math/MtxStack.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define SHL_INIT_RESOURCES_STATE_TIMER_FRAMES 20
+#define SHL_ST_RIDDEN_INIT_DESPAWN_TIMER_FRAMES 100
+
 /* Collider masks: hit flags this actor reacts to / tests for (see DCC_* in dCc_c.h). */
 #define SHL_VULN_FLAGS (DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK | DCC_YOSHI_TONGUE | DCC_ENEMY | DCC_PLAYER_INTERACT)
 
@@ -115,7 +119,7 @@ s32 daShl_c::InitResources()
     mSpawnPos.z = mPos.z;
     mVertAccel = -FX32_CONST(2);          /* -2.0 */
     mTerminalVelocity = -FX32_CONST(50);  /* -50.0 */
-    mStateTimer = 20;
+    mStateTimer = SHL_INIT_RESOURCES_STATE_TIMER_FRAMES;
     mCarrier = 0;
     mMeshClsn.Init(this, FX32_CONST(40), FX32_CONST(40), 0, 0);
     mMeshClsn.StartDetectingWater();
@@ -289,7 +293,7 @@ int daShl_c::St_Sliding_Main() {
 int daShl_c::St_Ridden_Init() {
     mdCc_c.Init(this, 0, 0, DCC_CHAR_MOVEMENT | DCC_COLLECTABLE, 0);
     mFlags &= ~(MFLAG_CLIP_BEHAVIOR | MFLAG_CLIP_RENDER);
-    mDespawnTimer = 100;
+    mDespawnTimer = SHL_ST_RIDDEN_INIT_DESPAWN_TIMER_FRAMES;
     return 1;
 }
 

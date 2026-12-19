@@ -29,6 +29,12 @@
 #include "Sublevel.h"
 #include "enemy_death_ids.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define MENBO_ST_PATROL_MAIN_TURN_TIMER_FRAMES 10
+#define MENBO_ST_PATROL_MAIN_SPEED_HOLD_TIMER_FRAMES 30
+#define MENBO_ST_PATROL_INIT_WANDER_TIMER_FRAMES 50
+#define MENBO_ST_WATER_CHASE_MAIN_TURN_TIMER_FRAMES 8
+
 /* Positions are shifted right by this to build a model or shadow matrix translation. */
 #define MENBO_POS_SHIFT 3
 
@@ -426,9 +432,9 @@ int daMenbo_c::St_Patrol_Main() {
     }
 
     if (angleSet == 1) {
-        mTurnTimer = 10;
+        mTurnTimer = MENBO_ST_PATROL_MAIN_TURN_TIMER_FRAMES;
         mWanderTimer = 50;
-        mSpeedHoldTimer = 30;
+        mSpeedHoldTimer = MENBO_ST_PATROL_MAIN_SPEED_HOLD_TIMER_FRAMES;
         mHorzSpeed = FX32_CONST(9);
         mAnimSpeed = FX32_CONST(1.0);
     }
@@ -439,7 +445,7 @@ int daMenbo_c::St_Patrol_Main() {
         mAnimSpeed = FX32_CONST(1.0);
         mHorzSpeed = FX32_CONST(9);
         if (UpdateChaseTarget() == 1) {
-            mSpeedHoldTimer = 30;
+            mSpeedHoldTimer = MENBO_ST_PATROL_MAIN_SPEED_HOLD_TIMER_FRAMES;
             mWanderTimer = 30;
             mAnimSpeed = FX32_CONST(2);
             mHorzSpeed = FX32_CONST(14);
@@ -466,7 +472,7 @@ int daMenbo_c::St_Patrol_Main() {
 int daMenbo_c::St_Patrol_Init() {
     mAnimSpeed = FX32_CONST(1.0);
     mSpeedHoldTimer = 0;
-    mWanderTimer = 50;
+    mWanderTimer = MENBO_ST_PATROL_INIT_WANDER_TIMER_FRAMES;
     mAnimLoops = 0;
     mAnmModel.SetAnim((BCA_File *)gMenboMove2AnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     return 1;
@@ -523,7 +529,7 @@ int daMenbo_c::St_WaterChase_Main() {
     if (mTurnTimer == 0 && mWithMeshClsn.IsOnWall() &&
         AngleDiff(mPrevAngle.y, mTargetAngleY) < DEG(2.8125)) {
         mTargetAngleY += DEG(90);
-        mTurnTimer = 8;
+        mTurnTimer = MENBO_ST_WATER_CHASE_MAIN_TURN_TIMER_FRAMES;
     }
 
     if (mTurnTimer != 0) {

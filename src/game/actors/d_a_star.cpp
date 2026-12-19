@@ -35,6 +35,19 @@
 #include "GameMode.h"
 #include "ParticleIds.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define STAR_INIT_RESOURCES_STATE_TIMER_FRAMES 15
+#define STAR_INIT_RESOURCES_SPARKLE_TIMER_FRAMES 50
+#define STAR_BEHAVIOR_APPEAR_TIMER_FRAMES 42
+#define STAR_STATE_IDLE_APPEAR_TIMER_FRAMES 61
+#define STAR_STATE_IDLE_STATE_TIMER_FRAMES_LIMIT 15
+#define STAR_STATE_COLLECT_TALK_MUSIC_TIMER_FRAMES_LIMIT 120
+#define STAR_STATE_COLLECT_TALK_SEQ_TIMER_FRAMES 10
+#define STAR_STATE_SAVE_MESSAGE_MUSIC_TIMER_FRAMES_LIMIT 120
+#define STAR_STATE_WAIT_MARKER_STATE_TIMER_FRAMES 15
+#define STAR_STATE_SPIN_AND_END_SEQ_TIMER_FRAMES_LIMIT 100
+#define STAR_RETURN_TO_HOME_STATE_TIMER_FRAMES 15
+
 /* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
 #define STAR_RAW_PARAM_SHIFT 4
 #define STAR_RAW_PARAM_MASK 0xf
@@ -451,8 +464,8 @@ s32 daStar_c::InitResources()
         mState = STATE_BOUNCE;
         mSpeed.y = FX32_CONST(32);
         SetDefaultGravity();
-        mStateTimer = 15;
-        mSparkleTimer = 50;
+        mStateTimer = STAR_INIT_RESOURCES_STATE_TIMER_FRAMES;
+        mSparkleTimer = STAR_INIT_RESOURCES_SPARKLE_TIMER_FRAMES;
         mWithMeshClsn.StartDetectingWater();
     } else if (kind == KIND_2 || kind == KIND_4) {
         mState = STATE_LAUNCH;
@@ -712,7 +725,7 @@ int daStarBase_c::Behavior()
                 mdCcAcPos_c.flags &= ~DCC_DISABLED;
             }
         } else {
-            mAppearTimer = 42;
+            mAppearTimer = STAR_BEHAVIOR_APPEAR_TIMER_FRAMES;
         }
         mBits.refresh = 0;
     }
@@ -1066,7 +1079,7 @@ void daStar_c::StateIdle() {
                 }
             } else {
                 if (!mBits.switchStar)
-                    mAppearTimer = 61;
+                    mAppearTimer = STAR_STATE_IDLE_APPEAR_TIMER_FRAMES;
                 else
                     mAppearTimer = 0;
             }
@@ -1085,7 +1098,7 @@ void daStar_c::StateIdle() {
                 if (mStateTimer == 0)
                     Sound_PlayBank2_2D(NCS_SE_SYS_STAR_DISAPPEAR);
                 spd2 = mScale.x;
-                if (mStateTimer <= 15) {
+                if (mStateTimer <= STAR_STATE_IDLE_STATE_TIMER_FRAMES_LIMIT) {
                     mStateTimer += 1;
                     step2 = 0;
                 } else {
@@ -1298,7 +1311,7 @@ void daStar_c::StateCollectTalk() {
     mPos.z = src[2];
     mPrevAngle.y = mPlayer->mAngle.y;
     if (mKind == KIND_9) {
-        if (mMusicTimer < 120) {
+        if (mMusicTimer < STAR_STATE_COLLECT_TALK_MUSIC_TIMER_FRAMES_LIMIT) {
             Sound::ChangeMusicVolume(0, FX32_CONST(127));
             mMusicTimer++;
         } else {
@@ -1362,7 +1375,7 @@ LA:
                 }
             }
         }
-        mSeqTimer = 10;
+        mSeqTimer = STAR_STATE_COLLECT_TALK_SEQ_TIMER_FRAMES;
         if (mPlayer->IsInNoControlKind(st2) == 0) {
             mTalkStep = SAVE_STEP_WAIT_ANSWER;
             mState = STATE_SAVE_MESSAGE;
@@ -1395,7 +1408,7 @@ LA:
  * adjusting the music. */
 void daStar_c::StateSaveMessage() {
     if (mKind == KIND_9) {
-        if (mMusicTimer < 120) {
+        if (mMusicTimer < STAR_STATE_SAVE_MESSAGE_MUSIC_TIMER_FRAMES_LIMIT) {
             Sound::ChangeMusicVolume(0, FX32_CONST(127));
             mMusicTimer++;
         } else {
@@ -1508,7 +1521,7 @@ void daStar_c::StateWaitMarker() {
     if (!actor->mBits.hold) return;
 
     mBits.noPickup = 0;
-    mStateTimer = 15;
+    mStateTimer = STAR_STATE_WAIT_MARKER_STATE_TIMER_FRAMES;
     mState = STATE_BOUNCE;
     mSpeed.y = FX32_CONST(32);
     SetDefaultGravity();
@@ -1562,7 +1575,7 @@ void daStar_c::StateSpinAndEnd() {
             UntrackStar(mMarkerSlot);
         }
         mBits.visible = 0;
-        if (mSeqTimer < 100)
+        if (mSeqTimer < STAR_STATE_SPIN_AND_END_SEQ_TIMER_FRAMES_LIMIT)
             return;
         StopCollectSoundObj();
         if (IsVsMode()) {
@@ -2020,7 +2033,7 @@ void daStar_c::ReturnToHome() {
     mState = mHomeState;
     mSpeed.y = FX32_CONST(32);
     SetDefaultGravity();
-    mStateTimer = 15;
+    mStateTimer = STAR_RETURN_TO_HOME_STATE_TIMER_FRAMES;
 }
 
 /* -------------------------------------------------------------------------- */

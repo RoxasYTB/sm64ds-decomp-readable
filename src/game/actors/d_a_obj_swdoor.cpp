@@ -28,6 +28,10 @@
 #include "ResourceDescriptor.h"
 #include "sound_data.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_SWDOOR_UPDATE_SHUTTER_TIMER_FRAMES 64
+#define OBJ_SWDOOR_INIT_RESOURCES_FROM_TIMER_FRAMES 5
+
 /* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
 #define OBJ_SWDOOR_EVENT_BIT_PARAM_SHIFT 1
 #define OBJ_SWDOOR_EVENT_BIT_PARAM_MASK 0x1f
@@ -92,7 +96,7 @@ s32 daObjSwdoor_c::UpdateShutter() {
     case STATE_WAIT_EVENT:
         if (Event::GetBit(mEventBit) != 0) {
             if (DecIfAbove0_Byte(&mTimer) == 0) {
-                mTimer = 64;
+                mTimer = OBJ_SWDOOR_UPDATE_SHUTTER_TIMER_FRAMES;
                 mState++;
                 mFlags &= ~MFLAG_CLIP_BEHAVIOR;
                 Sound::PlayBank3(NCS_SE_SCT_METALGATE, mCamSpacePos);
@@ -136,6 +140,6 @@ s32 daObjSwdoor_c::InitResourcesFrom(ResourceDescriptor *descriptor) {
     mTurnDir = param1 & 1;
     mEventBit = (param1 >> OBJ_SWDOOR_EVENT_BIT_PARAM_SHIFT) & OBJ_SWDOOR_EVENT_BIT_PARAM_MASK;
     mState = STATE_WAIT_EVENT;
-    mTimer = 5;
+    mTimer = OBJ_SWDOOR_INIT_RESOURCES_FROM_TIMER_FRAMES;
     return 1;
 }

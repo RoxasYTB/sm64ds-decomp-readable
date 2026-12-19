@@ -46,6 +46,11 @@ enum d_a_krpa_AssetId { ASSET_KERONPA_BMD = 0x0351 };
 #include "nitro/fx/fx_trig.h"
 #include "sound_data.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define KRPA_ENTER_IDLE_STATE_TIMER_FRAMES 115
+#define KRPA_EXECUTE_IDLE_STATE_TIMER_FRAMES 115
+#define KRPA_ENTER_KNOCKED_AWAY_STATE_TIMER_FRAMES 45
+
 /* Opacity (0..31) of the drop shadow. */
 #define KRPA_SHADOW_ALPHA 15
 
@@ -272,7 +277,7 @@ extern const u32 sKrpaIdleScaleCurve[] = {
 int daKrpa_c::EnterIdle() {
     this->mAnmModel.SetAnim(&sKrpaIdleAnimation, ANIM_LOOP, FX32_ONE, 0);
     this->mFrameController.SetFrames(sKrpaIdleScaleCurve, 0x64, 1);
-    this->mStateTimer = 115;
+    this->mStateTimer = KRPA_ENTER_IDLE_STATE_TIMER_FRAMES;
     this->mStateIndex = STATE_IDLE;
     return 1;
 }
@@ -283,7 +288,7 @@ int daKrpa_c::ExecuteIdle() {
                 this->ChangeState(STATE_SPIT);
         }
     } else {
-        this->mStateTimer = 115;
+        this->mStateTimer = KRPA_EXECUTE_IDLE_STATE_TIMER_FRAMES;
     }
     this->mAnmModel.Advance();
     u32 frame = this->mFrameController.NextFrame();
@@ -358,7 +363,7 @@ int daKrpa_c::EnterKnockedAway() {
     this->mScale.x = FX32_ONE;
     this->mScale.y = FX32_ONE;
     this->mScale.z = FX32_ONE;
-    this->mStateTimer = 45;
+    this->mStateTimer = KRPA_ENTER_KNOCKED_AWAY_STATE_TIMER_FRAMES;
     this->mAnmModel.SetAnim(&sKrpaIdleAnimation, ANIM_LOOP, FX32_ONE, 0);
     Particle::System::NewSimple(kPtclKnockAwayA, this->mPos.x, this->mPos.y, this->mPos.z);
     Particle::System::NewSimple(kPtclKnockAwayB, this->mPos.x, this->mPos.y, this->mPos.z);

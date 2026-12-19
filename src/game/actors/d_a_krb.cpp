@@ -81,6 +81,16 @@ enum daKrb_c_AssetId {
 #include "daStar_c.h"
 #include "Sublevel.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define KRB_ENTER_TUMBLE_BOUNCE_COUNTDOWN_FRAMES 60
+#define KRB_ACT_TUMBLE_BOUNCE_COUNTDOWN_FRAMES_LIMIT 60
+#define KRB_ACT_TUMBLE_BOUNCE_COUNTDOWN_FRAMES 30
+#define KRB_UPDATE_WALK_UNSTICK_TIMER_FRAMES_LIMIT 0
+#define KRB_UPDATE_WALK_STUCK_TIMER_FRAMES_LIMIT 30
+#define KRB_UPDATE_MINION_WALK_FREE_ROAM_TIMER_FRAMES 30
+#define KRB_BEHAVIOR_UNSTICK_TIMER_FRAMES 90
+#define KRB_BEHAVIOR_UNSTICK_TIMER_FRAMES_LIMIT 0
+
 /* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
 #define KRB_PARAM1_PARAM_MASK 0xff0f
 #define KRB_REWARD_TYPE_PARAM_SHIFT 4
@@ -275,7 +285,7 @@ void daKrb_c::UpdateChaseRadius() {
  * and a backward horizontal speed equal to the length of the horizontal part
  * of the velocity vector at 0xa4, and releases it from Yoshi. */
 void daKrb_c::EnterTumble(dActor_c *actor) {
-    mBounceCountdown = 60;
+    mBounceCountdown = KRB_ENTER_TUMBLE_BOUNCE_COUNTDOWN_FRAMES;
     mSpeed.y = FX_Div(FX32_CONST(13) - mVertAccel, mFloorNormal.y);
     mHorzSpeed = Vec3_HorzLen(&mSpeed) * -1;
     if (actor != 0)
@@ -1067,8 +1077,8 @@ void daKrb_c::ActTumble() {
     if (mWithMeshClsn.JustHitGround() != 0) {
         int a8;
         int cnt;
-        if (mBounceCountdown > 60)
-            mBounceCountdown = 30;
+        if (mBounceCountdown > KRB_ACT_TUMBLE_BOUNCE_COUNTDOWN_FRAMES_LIMIT)
+            mBounceCountdown = KRB_ACT_TUMBLE_BOUNCE_COUNTDOWN_FRAMES;
         a8 = mSpeed.y;
         cnt = mBounceCountdown;
         {
@@ -1104,8 +1114,8 @@ void daKrb_c::ActTumble() {
             mWithMeshClsn.ClearLimMovFlag();
             mHorzSpeed = 0;
             mSpeed.y = 0;
-            if (mBounceCountdown > 60)
-                mBounceCountdown = 30;
+            if (mBounceCountdown > KRB_ACT_TUMBLE_BOUNCE_COUNTDOWN_FRAMES_LIMIT)
+                mBounceCountdown = KRB_ACT_TUMBLE_BOUNCE_COUNTDOWN_FRAMES;
         }
     }
     mEatenByYoshi = 1;
@@ -1240,7 +1250,7 @@ void daKrb_c::UpdateWalk() {
             } else {
                 mAnmModel.SetAnim((BCA_File *)gKuriboRunAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
             }
-            if (mCapId >= 6 || mUnstickTimer != 0) {
+            if (mCapId >= 6 || mUnstickTimer != KRB_UPDATE_WALK_UNSTICK_TIMER_FRAMES_LIMIT) {
                 mTargetAngleY = mInitAngleY;
             } else {
                 step = 0x600;
@@ -1264,7 +1274,7 @@ void daKrb_c::UpdateWalk() {
         }
     }
     if (mCapId >= 6) {
-        if (mStuckTimer > 30)
+        if (mStuckTimer > KRB_UPDATE_WALK_STUCK_TIMER_FRAMES_LIMIT)
             mUnstickTimer = mStuckTimer;
     }
     ApproachLinear(mPrevAngle.y, mTargetAngleY, step);
@@ -1384,7 +1394,7 @@ void daKrb_c::UpdateMinionWalk() {
     if (king->mState != 4)
         return;
     if (king->mWalkSpeed == 0)
-        mFreeRoamTimer = 30;
+        mFreeRoamTimer = KRB_UPDATE_MINION_WALK_FREE_ROAM_TIMER_FRAMES;
 }
 
 /* STATE_WALK handler: the king's minions follow the king, everything else
@@ -1663,9 +1673,9 @@ int daKrb_c::Behavior() {
             mStuckTimer += 1;
             if (mCapId < 6 && mStuckTimer == 30) {
                 BeginJump();
-                mUnstickTimer = 90;
+                mUnstickTimer = KRB_BEHAVIOR_UNSTICK_TIMER_FRAMES;
             }
-            if (mStuckTimer >= 300 && mUnstickTimer == 0) {
+            if (mStuckTimer >= 300 && mUnstickTimer == KRB_BEHAVIOR_UNSTICK_TIMER_FRAMES_LIMIT) {
                 PayOutReward();
                 SpawnCoin();
                 RemoveSelf();

@@ -35,6 +35,15 @@ enum daObjSwitch_c_AssetId {
 #include "sound_data.h"
 #include "Sublevel.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_SWITCH_INIT_RESOURCES_PRESS_TIMER_FRAMES 5
+#define OBJ_SWITCH_RESET_TIMERS_PRESS_TIMER_FRAMES 5
+#define OBJ_SWITCH_STATE_IDLE_INIT_PRESS_TIMER_FRAMES 5
+#define OBJ_SWITCH_STATE_IDLE_MAIN_PRESS_TIMER_FRAMES 5
+#define OBJ_SWITCH_STATE_PRESSED_MAIN_TIMER_FRAMES_LIMIT 3
+#define OBJ_SWITCH_STATE_TICKING_INIT_PRESS_TIMER_FRAMES 5
+#define OBJ_SWITCH_STATE_UNPRESSED_MAIN_TIMER_FRAMES_LIMIT 3
+
 /* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
 #define OBJ_SWITCH_TIME_LIMIT_PARAM_SHIFT 8
 #define OBJ_SWITCH_TIME_LIMIT_PARAM_MASK 0xff
@@ -198,7 +207,7 @@ int daObjSwitch_c::InitResources()
         else
             mTimeLimit *= 10;
     }
-    mPressTimer = 5;
+    mPressTimer = OBJ_SWITCH_INIT_RESOURCES_PRESS_TIMER_FRAMES;
     mPos.y += FX32_CONST(5);
     mMusicFadeDone = 1;
     return 1;
@@ -308,14 +317,14 @@ void daObjSwitch_c::SetState(int nextState) {
 
 void daObjSwitch_c::ResetTimers() {
     mTimer = 0;
-    mPressTimer = 5;
+    mPressTimer = OBJ_SWITCH_RESET_TIMERS_PRESS_TIMER_FRAMES;
 }
 
 void daObjSwitch_c::StateIdleInit() {
     int ok = 1;
     dActor_c *p;
     mTimer = 0;
-    mPressTimer = 5;
+    mPressTimer = OBJ_SWITCH_STATE_IDLE_INIT_PRESS_TIMER_FRAMES;
     mMusicFadeDone = 0;
     p = dActor_c::FindWithActorID(ACTOR_HANSWITCH, 0);
     while (p != 0) {
@@ -343,12 +352,12 @@ void daObjSwitch_c::StateIdleMain() {
         SetState(SWITCH_STATE_PRESSED);
         return;
     }
-    mPressTimer = 5;
+    mPressTimer = OBJ_SWITCH_STATE_IDLE_MAIN_PRESS_TIMER_FRAMES;
 }
 
 void daObjSwitch_c::StatePressedMain() {
     ScaleOverTime(2, 3, FX32_ONE, FX32_CONST(0.2));
-    if (mTimer != 3) return;
+    if (mTimer != OBJ_SWITCH_STATE_PRESSED_MAIN_TIMER_FRAMES_LIMIT) return;
     Sound::PlayBank3(NCS_SE_SCT_RAFTSWITCH, mCamSpacePos);
     if (IsStarSwitch(this)) {
         dActor_c *p = mTargetActor;
@@ -367,7 +376,7 @@ void daObjSwitch_c::StatePressedMain() {
 
 void daObjSwitch_c::StateTickingInit() {
     mTimer = 0;
-    mPressTimer = 5;
+    mPressTimer = OBJ_SWITCH_STATE_TICKING_INIT_PRESS_TIMER_FRAMES;
     mMusicFadeDone = 0;
     mMusicVolume = 64;
 }
@@ -402,7 +411,7 @@ void daObjSwitch_c::StateTickingMain() {
 
 void daObjSwitch_c::StateUnpressedMain() {
     ScaleOverTime(2, 3, FX32_CONST(0.2), FX32_ONE);
-    if (mTimer != 3) return;
+    if (mTimer != OBJ_SWITCH_STATE_UNPRESSED_MAIN_TIMER_FRAMES_LIMIT) return;
     Sound::PlayBank3(NCS_SE_SCT_RAFTSWITCH, mCamSpacePos);
     if (IsStarSwitch(this)) {
         dActor_c *p = mTargetActor;

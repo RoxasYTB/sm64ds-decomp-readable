@@ -42,6 +42,10 @@ enum daRNk_c_AssetId {
 #include "sound_data.h"
 #include "player_talk_ids.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define R_NK_STATE_SHOW_INIT_TEXT_STATE_TIMER_FRAMES 60
+#define R_NK_STATE_AFTER_RACE_STATE_TIMER_FRAMES 60
+
 /* Positions are shifted right by this to build a model or shadow matrix translation. */
 #define R_NK_POS_SHIFT 3
 
@@ -425,7 +429,7 @@ void daRNk_c::StateShowInitText() {
             }
         } else {
             this->mState = daRNk_c::STATE_WAIT_FOR_PLAYER;
-            this->mStateTimer = 60;
+            this->mStateTimer = R_NK_STATE_SHOW_INIT_TEXT_STATE_TIMER_FRAMES;
             this->mPlayer->HasFinishedTalking();
             SET_ANIM(this, ANIM_IDLE, kAnimLoop);
         }
@@ -715,7 +719,7 @@ void daRNk_c::StateAfterRace() {
             return;
         this->mStep++;
         SET_ANIM(this, ANIM_IDLE, kAnimLoop);
-        this->mStateTimer = 60;
+        this->mStateTimer = R_NK_STATE_AFTER_RACE_STATE_TIMER_FRAMES;
         if (this->mPlayerWon != 0) {
             starPos.x = this->mPos.x;
             starPos.y = this->mPos.y;

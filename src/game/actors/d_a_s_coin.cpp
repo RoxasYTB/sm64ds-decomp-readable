@@ -32,6 +32,9 @@
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define S_COIN_COLLECT_DEATH_TIMER_FRAMES 30
+
 /* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
 #define S_COIN_STAR_ID_PARAM_MASK 0xf
 #define S_COIN_GROUP_ID_PARAM_SHIFT 8
@@ -191,7 +194,7 @@ void daSCoin_c::Collect()
     }
     mdCcAc_c.flags |= DCC_DISABLED;
     if (leader->mCollectedCount == 5) {
-        mDeathTimer = 30;
+        mDeathTimer = S_COIN_COLLECT_DEATH_TIMER_FRAMES;
         return;
     }
     if (mGroupRole != 2) return;

@@ -27,6 +27,9 @@ enum d_a_obj_wc_obj02_AssetId { ASSET_WC_OBJ02_BMD = 0x06ce, ASSET_WC_OBJ02_KCL 
 #include "SpawnInfo.h"
 #include "sound_data.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_WC_OBJ02_BEHAVIOR_STATE_TIMER_FRAMES_LIMIT 60
+
 /* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
 #define OBJ_WC_OBJ02_CLSN_SCALE 0x199
 
@@ -115,7 +118,7 @@ int daObjWc_Obj02_c::Behavior() {
         break;
     case 2:
     case 4:
-        if (mStateTimer >= 60) {
+        if (mStateTimer >= OBJ_WC_OBJ02_BEHAVIOR_STATE_TIMER_FRAMES_LIMIT) {
             mPrevAngle.y += DEG(180);
             if (mState == 4) {
                 mState = 0;

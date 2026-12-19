@@ -128,6 +128,11 @@ enum daObjHatenaBlock_c_AssetId {
 #include "sound_data.h"
 #include "Sublevel.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_HATENA_BLOCK_ENTER_BOUNCING_BOUNCE_TIMER_FRAMES 7
+#define OBJ_HATENA_BLOCK_ENTER_POPPED_BOUNCE_TIMER_FRAMES 300
+#define OBJ_HATENA_BLOCK_SPAWN_PRIZE_SHELL_DESPAWN_TIMER_FRAMES 180
+
 /* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
 #define OBJ_HATENA_BLOCK_COUNT_PARAM_SHIFT 8
 #define OBJ_HATENA_BLOCK_COUNT_PARAM_MASK 0xff
@@ -670,7 +675,7 @@ void daObjHatenaBlock_c::EnterBouncing() {
     Vector3 pos = mPos;
     Earthquake(pos, FX32_CONST(1500));
     mBounceAng = 0x4000;
-    mBounceTimer = 7;
+    mBounceTimer = OBJ_HATENA_BLOCK_ENTER_BOUNCING_BOUNCE_TIMER_FRAMES;
 }
 
 /* STATE_BOUNCING update routine.
@@ -796,7 +801,7 @@ void daObjHatenaBlock_c::UpdateBouncing() {
 /* STATE_POPPED enter routine: mBounceTimer = 0x12c (300 frames) and vertical
    acceleration -0x8000 (-8 units). */
 void daObjHatenaBlock_c::EnterPopped() {
-    mBounceTimer = 300;
+    mBounceTimer = OBJ_HATENA_BLOCK_ENTER_POPPED_BOUNCE_TIMER_FRAMES;
     mVertAccel = -FX32_CONST(8);
 }
 
@@ -977,7 +982,7 @@ void daObjHatenaBlock_c::SpawnPrizeShell() {
     GetPrizeSpawnPos(&v, this);
     void *a = dActor_c::Spawn(ACTOR_SHELL, 0, v, 0, mAreaId, -1);
     if (a)
-        ((daShl_c *)a)->mDespawnTimer = 180;
+        ((daShl_c *)a)->mDespawnTimer = OBJ_HATENA_BLOCK_SPAWN_PRIZE_SHELL_DESPAWN_TIMER_FRAMES;
 }
 
 /* FEATHER prize: spawns a FEATHER at the prize point with rotation taken

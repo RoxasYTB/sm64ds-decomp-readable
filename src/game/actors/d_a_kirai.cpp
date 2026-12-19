@@ -31,6 +31,10 @@ enum daKirai_c_AssetId { ASSET_KOOPA_BOMB_BMD = 0x0382 };
 #include "nitro/fx/fx.h"
 #include "sound_data.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define KIRAI_STATE_EXPLODING_TIMER_FRAMES_LIMIT 28
+#define KIRAI_STATE_SWELLING_TIMER_FRAMES_LIMIT 28
+
 /* mOpacity of a fully opaque actor. */
 #define KIRAI_OPACITY_FULL 0xff
 
@@ -210,7 +214,7 @@ void daKirai_c::StateExploding() {
     if (mOpacity < 0xa)
         mOpacity = 0;
     mPos.y += mSpeed.y;
-    if (mTimer == 28)
+    if (mTimer == KIRAI_STATE_EXPLODING_TIMER_FRAMES_LIMIT)
         Disarm();
     mTimer++;
 }
@@ -223,7 +227,7 @@ void daKirai_c::StateSwelling() {
     mScale.x = scale;
     mScale.y = scale;
     mScale.z = scale;
-    if (mTimer == 28)
+    if (mTimer == KIRAI_STATE_SWELLING_TIMER_FRAMES_LIMIT)
         Disarm();
     mTimer++;
 }

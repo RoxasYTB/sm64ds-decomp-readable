@@ -60,6 +60,9 @@ enum daObjSimpleLift_c_AssetId {
 #include "daObjSimpleLift_c.h"
 #include "decl_common.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_SIMPLE_LIFT_BEHAVIOR_PAUSE_TIMER_FRAMES 15
+
 /* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
 #define OBJ_SIMPLE_LIFT_CLSN_SCALE 0x199
 extern const u16 sSimpleLiftMoveTimers[8] = {
@@ -155,7 +158,7 @@ int daObjSimpleLift_c::Behavior() {
         if (DecIfAbove0_Short(&mMoveTimer) == 0) {
             mMoveTimer = sSimpleLiftMoveTimers[mVariant];
             mPrevAngle.y += DEG(180);
-            mPauseTimer = 15;
+            mPauseTimer = OBJ_SIMPLE_LIFT_BEHAVIOR_PAUSE_TIMER_FRAMES;
         } else {
             UpdatePos(0);
         }

@@ -37,6 +37,12 @@ enum d_a_jgm_AssetId {
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define JGM_ENTER_HOVER_STATE_TIMER_FRAMES 150
+#define JGM_UPDATE_HOVER_STATE_TIMER_FRAMES 150
+#define JGM_ENTER_SPIT_STATE_TIMER_FRAMES 30
+#define JGM_ENTER_FALL_STATE_TIMER_FRAMES 45
+
 /* Positions are shifted right by this to build a model or shadow matrix translation. */
 #define JGM_POS_SHIFT 3
 
@@ -204,7 +210,7 @@ s32 daJgm_c::EnterHoverState()
     mAnmModel.speed = FX32_ONE;
     mTextureSequence.SetFile(*(BTP_File *)gJugemWaitTextureSequenceFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     mTextureSequence.speed = FX32_ONE;
-    mTimer = 150;
+    mTimer = JGM_ENTER_HOVER_STATE_TIMER_FRAMES;
     mState = STATE_HOVER;
     return 1;
 }
@@ -220,9 +226,9 @@ s32 daJgm_c::UpdateHoverState()
                 CountSpinies() < 4)
                 SetState(STATE_THROW);
             else
-                mTimer = 150;
+                mTimer = JGM_UPDATE_HOVER_STATE_TIMER_FRAMES;
         } else {
-            mTimer = 150;
+            mTimer = JGM_UPDATE_HOVER_STATE_TIMER_FRAMES;
         }
     }
     UpdateFlight();
@@ -330,7 +336,7 @@ s32 daJgm_c::EnterSpitState()
     mPos.z += FX_MUL(FX_CosIdx((u16)mPrevAngle.y >> 4), 0x50000);
 
     mAngVelY = 0x7000;
-    mTimer = 30;
+    mTimer = JGM_ENTER_SPIT_STATE_TIMER_FRAMES;
     mEatingPlayer = 0;
     mState = STATE_SPIT;
     return 1;
@@ -357,7 +363,7 @@ s32 daJgm_c::EnterFallState()
     mTerminalVelocity = -FX32_CONST(60);
     mHorzSpeed = FX32_CONST(10);
     mSpeed.y = FX32_CONST(40);
-    mTimer = 45;
+    mTimer = JGM_ENTER_FALL_STATE_TIMER_FRAMES;
     mAnmModel.SetAnim((BCA_File *)gJugemWaitAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     mAnmModel.speed = FX32_CONST(4);
     {

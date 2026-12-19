@@ -31,6 +31,9 @@
 #include "ResourceDescriptor.h"
 #include "math/MtxStack.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_GURAGURA_TILT_TOWARD_SETTLE_DELAY_FRAMES 10
+
 /* Positions are shifted right by this to build a model or shadow matrix translation. */
 #define OBJ_GURAGURA_POS_SHIFT 3
 
@@ -148,7 +151,7 @@ void daObjGuragura_c::TiltToward(unsigned char *rider) {
     axis.y = FX32_ONE;
     Quaternion_FromVector3(mTiltTarget, &axis, &v);
     Quaternion_Normalize(mTiltTarget);
-    mSettleDelay = 10;
+    mSettleDelay = OBJ_GURAGURA_TILT_TOWARD_SETTLE_DELAY_FRAMES;
 }
 
 /* dBgW callback InitResourcesFrom installs: drops the collider and forwards

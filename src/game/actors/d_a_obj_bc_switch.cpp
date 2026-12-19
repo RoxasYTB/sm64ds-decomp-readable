@@ -102,6 +102,9 @@ enum d_a_obj_bc_switch_AssetId {
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_BC_SWITCH_INIT_RESOURCES_COIN_TIMER_SEED_FRAMES 250
+
 /* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
 #define OBJ_BC_SWITCH_EVENT_BIT_PARAM_MASK 15
 #define OBJ_BC_SWITCH_COIN_TIMER_SEED_PARAM_SHIFT 8
@@ -220,7 +223,7 @@ int daObjBC_Switch_c::InitResources() {
     mHomeAreaId = mAreaId;
 
     if (mCoinTimerSeed == 0xff || mCoinTimerSeed == 0) {
-        mCoinTimerSeed = 250;
+        mCoinTimerSeed = OBJ_BC_SWITCH_INIT_RESOURCES_COIN_TIMER_SEED_FRAMES;
     } else {
         mCoinTimerSeed *= 10;
     }

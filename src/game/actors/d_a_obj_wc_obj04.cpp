@@ -28,6 +28,9 @@ enum d_a_obj_wc_obj04_AssetId { ASSET_WC_OBJ04_BMD = 0x06d1, ASSET_WC_OBJ04_KCL 
 #include "Event.h"
 #include "math/MtxStack.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_WC_OBJ04_BEHAVIOR_STATE_TIMER_FRAMES_LIMIT 360
+
 /* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
 #define OBJ_WC_OBJ04_EVENT_ID_PARAM_MASK 0x1f
 
@@ -95,7 +98,7 @@ int daObjWc_Obj04_c::Behavior() {
         break;
 
     case 1: {
-        if (mStateTimer > 360) {
+        if (mStateTimer > OBJ_WC_OBJ04_BEHAVIOR_STATE_TIMER_FRAMES_LIMIT) {
             mVisible = mStateTimer & 1;
         }
         mStateTimer++;

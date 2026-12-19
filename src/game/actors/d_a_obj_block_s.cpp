@@ -91,6 +91,10 @@ enum daObjBlockS_c_AssetId {
 #include "nitro/fx/fx_cp.h"
 #include "math/CalcLib.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_BLOCK_S_HANDLE_HITS_BREAK_TIMER_FRAMES 60
+#define OBJ_BLOCK_S_HANDLE_WALL_HIT_WALL_COOLDOWN_FRAMES 3
+
 /* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
 #define OBJ_BLOCK_S_CLSN_SCALE 0x199
 
@@ -707,7 +711,7 @@ void daObjBlockS_c::HandleHits() {
 
     if ((mdCcAcPos_c1.hitFlags & CC_HIT_FIRE) != 0) {
         u32 *pp = &mdCcAcPos_c1.flags;
-        mBreakTimer = 60;
+        mBreakTimer = OBJ_BLOCK_S_HANDLE_HITS_BREAK_TIMER_FRAMES;
         *pp = *pp & ~0x8000u;
     }
     if ((mdCcAcPos_c1.hitFlags & CC_HIT_EXPLOSION) != 0) {
@@ -803,7 +807,7 @@ void daObjBlockS_c::HandleWallHit() {
         }
     }
     if (((BgChEvt *)&mWithMeshClsn)->NotifyWallAttacked1(this) != 0) {
-        mWallCooldown = 3;
+        mWallCooldown = OBJ_BLOCK_S_HANDLE_WALL_HIT_WALL_COOLDOWN_FRAMES;
         return;
     }
     if (mWithMeshClsn.IsOnWall() == 0)

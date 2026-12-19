@@ -67,6 +67,20 @@ enum daTrs_c_AssetId {
 #include "daTrsTrap_c.h"
 #include "daFPknBall_c.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define TRS_BEGIN_DEFEAT_NO_CLSN_TIMER_FRAMES 10
+#define TRS_UPDATE_CHILD_SPAWNER_STATE_TIMER_FRAMES_LIMIT 60
+#define TRS_UPDATE_SCRIPTED_PATH_BOO_STATE_TIMER_FRAMES_LIMIT 6
+#define TRS_UPDATE_KEY_BIG_BOO_RELOCATE_TIMER_FRAMES_LIMIT 90
+#define TRS_UPDATE_KEY_BOO_RELOCATE_RELOCATE_TIMER_FRAMES_LIMIT 28
+#define TRS_UPDATE_KEY_BOO_HIT_RELOCATE_TIMER_FRAMES 120
+#define TRS_UPDATE_KEY_BOO_CHASE_RELOCATE_TIMER_FRAMES 120
+#define TRS_UPDATE_BIG_BOO_APPROACH_STATE_TIMER_FRAMES_LIMIT 100
+#define TRS_UPDATE_EMERGE_STATE_TIMER_FRAMES_LIMIT 30
+#define TRS_VANISH_OR_APPEAR_CHASE_DELAY_FRAMES 30
+#define TRS_STOP_CHASE_DELAY_FRAMES 30
+#define TRS_BEHAVIOR_SOUND_TIMER_FRAMES_LIMIT 60
+
 /* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
 #define TRS_VARIANT_PARAM_MASK 0xf
 #define TRS_HAD_BANK1_CAP_PARAM_SHIFT 0xc
@@ -401,7 +415,7 @@ void daTrs_c::BeginDefeat() {
             dActor_c *a =
                 dActor_c::Spawn(this->mCarriedID, flags, this->mCarriedPos, 0, this->mAreaIdx, -1);
             if (a != 0) {
-                ((daCoin_c *)a)->mNoClsnTimer = 10;
+                ((daCoin_c *)a)->mNoClsnTimer = TRS_BEGIN_DEFEAT_NO_CLSN_TIMER_FRAMES;
                 if (this->mCarriedID == TRS_ID_RED_COIN)
                     ((daCoin_c *)a)->mDisappearTimer = 0;
             }
@@ -658,7 +672,7 @@ void daTrs_c::UpdateChildSpawner() {
             this->mState = SPAWNER_STATE_DONE;
         break;
     case SPAWNER_STATE_COOLDOWN:
-        if (this->mStateTimer > 60)
+        if (this->mStateTimer > TRS_UPDATE_CHILD_SPAWNER_STATE_TIMER_FRAMES_LIMIT)
             this->mState = SPAWNER_STATE_SPAWN;
         break;
     case SPAWNER_STATE_DONE:
@@ -802,7 +816,7 @@ void daTrs_c::UpdateScriptedPathBoo() {
         }
         break;
     case PATH_BOO_STATE_HOP:
-        if (this->mStateTimer == 6) {
+        if (this->mStateTimer == TRS_UPDATE_SCRIPTED_PATH_BOO_STATE_TIMER_FRAMES_LIMIT) {
             this->mSpeed.y = FX32_CONST(15);
             this->mVertAccel = -FX32_CONST(4);
             this->mTerminalVelocity = -FX32_CONST(15);
@@ -872,7 +886,7 @@ void daTrs_c::UpdateKeyBigBoo() {
         int state = this->mState;
         if (state == 7) return;
         if (state == 6) {
-            if (this->mRelocateTimer > 90)
+            if (this->mRelocateTimer > TRS_UPDATE_KEY_BIG_BOO_RELOCATE_TIMER_FRAMES_LIMIT)
                 return;
         }
         ApproachTargetOpacityAndUpdateScale();
@@ -909,7 +923,7 @@ void daTrs_c::UpdateKeyBooRelocate() {
         return;
     }
 
-    if (this->mRelocateTimer > 28) {
+    if (this->mRelocateTimer > TRS_UPDATE_KEY_BOO_RELOCATE_RELOCATE_TIMER_FRAMES_LIMIT) {
         pos.y += this->mClsnScale * 0xaf;
         if (this->mBooFlags.mirrored)
             pos.x *= -1;
@@ -918,7 +932,7 @@ void daTrs_c::UpdateKeyBooRelocate() {
     }
     if (this->mOpacity != TRS_OPACITY_FULL)
         return;
-    if (this->mRelocateTimer > 28)
+    if (this->mRelocateTimer > TRS_UPDATE_KEY_BOO_RELOCATE_RELOCATE_TIMER_FRAMES_LIMIT)
         this->mRelocateTimer = 28;
     if (this->mRelocateTimer != 0)
         return;
@@ -1063,7 +1077,7 @@ void daTrs_c::UpdateKeyBooHit() {
     this->mdCcAcPos_c.flags |= DCC_DISABLED;
     this->mTargetOpacity = 0;
     Stop();
-    this->mRelocateTimer = 120;
+    this->mRelocateTimer = TRS_UPDATE_KEY_BOO_HIT_RELOCATE_TIMER_FRAMES;
     PlayBank3SoundAtPosition(NCS_SE_SCT_KTL_WARP_IN, &this->mCamSpacePos);
 }
 
@@ -1420,7 +1434,7 @@ void daTrs_c::UpdateKeyBooChase() {
         this->mTargetOpacity = 0;
         this->mHorzSpeed = 0;
         Stop();
-        this->mRelocateTimer = 120;
+        this->mRelocateTimer = TRS_UPDATE_KEY_BOO_CHASE_RELOCATE_TIMER_FRAMES;
         PlayBank3SoundAtPosition(NCS_SE_SCT_KTL_WARP_IN, &this->mCamSpacePos);
         return;
     }
@@ -1521,7 +1535,7 @@ void daTrs_c::UpdateBigBooApproach() {
         PlayBank3SoundAt(NCS_SE_SCT_DSN_FALL, &mCamSpacePos);
         return;
     }
-    if (mStateTimer > 100)
+    if (mStateTimer > TRS_UPDATE_BIG_BOO_APPROACH_STATE_TIMER_FRAMES_LIMIT)
         mState = BIG_BOO_STATE_CHASE;
 }
 
@@ -2051,7 +2065,7 @@ void daTrs_c::UpdateNonlethalHit() {
 void daTrs_c::UpdateEmerge() {
 
     this->mBooFlags.hitByParam3Player = 0;
-    if (this->mStateTimer >= 30) {
+    if (this->mStateTimer >= TRS_UPDATE_EMERGE_STATE_TIMER_FRAMES_LIMIT) {
         this->mState = BOO_STATE_CHASE;
     } else {
         this->mSpeed.y = 0;
@@ -2499,7 +2513,7 @@ int daTrs_c::VanishOrAppear() {
             this->mTargetOpacity = TRS_OPACITY_FULL;
             if (this->mVariant != TRS_VARIANT_BIG_KEY)
                 PlayBank3SoundAt(NCS_SE_SCT_TEL_MESSAGE, &this->mCamSpacePos);
-            this->mChaseDelay = 30;
+            this->mChaseDelay = TRS_VANISH_OR_APPEAR_CHASE_DELAY_FRAMES;
         }
         if (this->mOpacity > TRS_OPACITY_PARTIAL)
             ret = 1;
@@ -2636,7 +2650,7 @@ void daTrs_c::Stop() {
     this->mHorzSpeed = 0;
     this->mSpeed.y = 0;
     this->mVertAccel = 0;
-    this->mChaseDelay = 30;
+    this->mChaseDelay = TRS_STOP_CHASE_DELAY_FRAMES;
 }
 
 int daTBasket_c::CleanupResources()
@@ -3003,7 +3017,7 @@ int daTBasket_c::Behavior()
         LandingDust(false);
     } else if (mWithMeshClsn.IsOnGround()) {
         onGround = 1;
-        if (secretDone != 0 || mSoundTimer > 60) {
+        if (secretDone != 0 || mSoundTimer > TRS_BEHAVIOR_SOUND_TIMER_FRAMES_LIMIT) {
             unsigned int id = mdCcAc_c.otherOwner;
             if (id != 0) {
                 dActor_c *touched = dActor_c::FindWithID(id);

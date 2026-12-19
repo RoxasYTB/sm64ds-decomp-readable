@@ -31,6 +31,9 @@
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define PROPELLER_HEYHO_FIRE_INIT_STATE0_STATE_TIMER_FRAMES 200
+
 /* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
 #define PROPELLER_HEYHO_FIRE_FIRE_VARIANT_PARAM_MASK 0xff
 
@@ -127,7 +130,7 @@ int daPropeller_Heyho_Fire_c::State0() {
 
 /* The state's init handler. */
 int daPropeller_Heyho_Fire_c::InitState0() {
-    mStateTimer = 200;
+    mStateTimer = PROPELLER_HEYHO_FIRE_INIT_STATE0_STATE_TIMER_FRAMES;
     return 1;
 }
 

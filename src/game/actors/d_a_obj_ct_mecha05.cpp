@@ -38,6 +38,9 @@ enum daObjCtMecha05_c_AssetId {
 #include "LevelRng.h"
 #include "nitro/fx/fx_trig.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_CT_MECHA05_BEHAVIOR_STATE_TIMER_FRAMES 30
+
 /* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
 #define OBJ_CT_MECHA05_CLSN_SCALE 0x199
 
@@ -177,7 +180,7 @@ int daObjCtMecha05_c::Behavior() {
             if (sp > -0x8000 && sp < 0x8000) {
                 mState++;
                 mHorzSpeed = 0;
-                mStateTimer = 30;
+                mStateTimer = OBJ_CT_MECHA05_BEHAVIOR_STATE_TIMER_FRAMES;
                 break;
             }
         }

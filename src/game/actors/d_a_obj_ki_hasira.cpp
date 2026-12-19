@@ -63,6 +63,9 @@ enum daObjKi_Hasira_c_AssetId { ASSET_KI_HASIRA_BMD = 0x063d, ASSET_KI_HASIRA_KC
 #include "nitro/fx/fx_trig.h"
 #include "sound_data.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_KI_HASIRA_BEHAVIOR_TURN_TIMER_FRAMES 10
+
 /* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
 #define OBJ_KI_HASIRA_CLSN_SCALE 0x199
 
@@ -139,7 +142,7 @@ s32 daObjKi_Hasira_c::Behavior() {
         if (mTarget != 0) {
             if (Vec3_Dist(&mPos, &targetPos) < FX32_CONST(1300)) {
                 mState++;
-                mTurnTimer = 10;
+                mTurnTimer = OBJ_KI_HASIRA_BEHAVIOR_TURN_TIMER_FRAMES;
                 Sound::PlayBank3(NCS_SE_SCT_PILLAR_MOVE, mCamSpacePos);
             }
         }

@@ -45,6 +45,9 @@ enum daObjDlPyramid_c_AssetId { ASSET_DL_PYRAMID_BMD = 0x05dd, ASSET_DL_PYRAMID_
 #include "nitro/fx/fx_trig.h"
 #include "sound_data.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_DL_PYRAMID_DESCEND_STATE_TIMER_FRAMES_LIMIT 60
+
 /* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
 #define OBJ_DL_PYRAMID_CLSN_SCALE 0x199
 
@@ -113,7 +116,7 @@ void daObjDlPyramid_c::FinishDescent() {
  * particle alive and moves to state 2 at frame 150. */
 void daObjDlPyramid_c::Descend() {
     mPos.x = FX_SinIdx((u16)(s16)(mStateTimer << 14) >> 4) * 0x28 + mHomePos.x;
-    if (mStateTimer < 60) {
+    if (mStateTimer < OBJ_DL_PYRAMID_DESCEND_STATE_TIMER_FRAMES_LIMIT) {
         int bob = FX_SinIdx((u16)(s16)(mStateTimer << 13) >> 4) * 0xa;
         if (bob < 0)
             bob = -bob;

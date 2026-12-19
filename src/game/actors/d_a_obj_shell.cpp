@@ -55,6 +55,10 @@ enum daObjShell_c_AssetId {
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_SHELL_BEHAVIOR_SHUT_TIMER_FRAMES 10
+#define OBJ_SHELL_BEHAVIOR_STATE_TIMER_FRAMES_LIMIT 150
+
 
 /* Actor ids are from symbols/actor_debug_names.tsv. */
 enum { ACTOR_PLAYER = 191 };
@@ -135,11 +139,11 @@ int daObjShell_c::Behavior() {
             Vector3 shutPuff = mPos;
             shutPuff.y += FX32_CONST(50);
             Particle::System::NewSimple(kPtclClamShut, shutPuff.x, shutPuff.y, shutPuff.z);
-            mShutTimer = 10;
+            mShutTimer = OBJ_SHELL_BEHAVIOR_SHUT_TIMER_FRAMES;
             mStateTimer = 0;
             mdCcAc_c.flags &= ~DCC_DISABLED;
         } else {
-            if (mStateTimer > 150 && DistToCPlayer() < FX32_CONST(500)) {
+            if (mStateTimer > OBJ_SHELL_BEHAVIOR_STATE_TIMER_FRAMES_LIMIT && DistToCPlayer() < FX32_CONST(500)) {
                 PlayBank3SoundAt(NCS_SE_SCT_SHELL_OPEN, &mCamSpacePos);
                 Vector3 lungePuff = mPos;
                 lungePuff.y += FX32_CONST(50);
@@ -154,7 +158,7 @@ int daObjShell_c::Behavior() {
         }
         break;
     case STATE_LUNGE:
-        if (mStateTimer > 150) {
+        if (mStateTimer > OBJ_SHELL_BEHAVIOR_STATE_TIMER_FRAMES_LIMIT) {
             mState = STATE_SHUT;
             mAnmModel.SetAnim((BCA_File *)gObjShellCloseAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
             mStateTimer = 0;

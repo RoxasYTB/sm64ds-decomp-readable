@@ -24,6 +24,9 @@
 #include "SaveBlock.h"
 #include "sound_data.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_MIP_KEY_STATE_LOOSE_ENTER_STATE_TIMER_FRAMES 10
+
 /* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
 #define OBJ_MIP_KEY_KEY_KIND_PARAM_MASK 0xff
 
@@ -249,7 +252,7 @@ int daObj_Mip_Key_c::StateLoose() {
 // Loose entry: wait ten frames before chasing.
 
 int daObj_Mip_Key_c::StateLooseEnter() {
-    mStateTimer = 10;
+    mStateTimer = OBJ_MIP_KEY_STATE_LOOSE_ENTER_STATE_TIMER_FRAMES;
     mSpeed.y = FX32_CONST(20);
     return 1;
 }

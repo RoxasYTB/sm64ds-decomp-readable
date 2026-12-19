@@ -28,6 +28,9 @@
 #include "math/CalcLib.h"
 #include "nitro/fx/fx_cp.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define KP_FR_INIT_CHASE_STATE_TIMER_FRAMES 105
+
 /* The registry factory behind the KERONPA_FIRE profile. */
 daKpFr_c *daKpFr_c_classInit(void) {
     return new daKpFr_c();
@@ -126,7 +129,7 @@ void daKpFr_c::CallStateBehavior() {
 int daKpFr_c::InitChase()
 {
     mHorzSpeed = FX32_CONST(10);
-    mStateTimer = 105;
+    mStateTimer = KP_FR_INIT_CHASE_STATE_TIMER_FRAMES;
     mStateResult = 0;
     return 1;
 }

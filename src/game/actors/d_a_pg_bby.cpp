@@ -20,6 +20,9 @@
 #include "sound_data.h"
 #include "player_talk_ids.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define PG_BBY_BEHAVIOR_RESPAWN_TIMER_FRAMES 900
+
 /* Message ids handed to ShowMessage, named after the function that shows each. */
 #define PG_BBY_MSG_STATE_EATEN_UPDATE 0xb2
 
@@ -114,7 +117,7 @@ s32 daPgBby_c::Behavior()
     } else {
         if (mMother == 0)
             mMother = FindWithActorID(ACTOR_PENGUIN_MOTHER, 0);
-        mRespawnTimer = 900;
+        mRespawnTimer = PG_BBY_BEHAVIOR_RESPAWN_TIMER_FRAMES;
         CallStateUpdate();
         UpdateModelAndShadow();
     }

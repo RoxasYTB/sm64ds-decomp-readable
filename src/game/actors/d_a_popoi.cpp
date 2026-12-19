@@ -58,6 +58,11 @@ enum daPopoi_c_AssetId {
 #include "math/MtxStack.h"
 #include "Sublevel.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define POPOI_UPDATE_WANDER_STATE_TIMER_FRAMES 20
+#define POPOI_ENTER_PAUSE_STATE_TIMER_FRAMES 70
+#define POPOI_UPDATE_TURN_AWAY_STATE_COOLDOWN_FRAMES 30
+
 
 /* Static-init ownership (was the handwritten __sinit_ov077_021275fc shard).
  * The file-scope objects at the end of this file construct the four
@@ -350,7 +355,7 @@ int daPopoi_c::UpdateWanderState() {
     if (dist > FX32_CONST(500)) {
         mTargetAngleY = Vec3_HorzAngle(&mPos, &mHomePos);
         if (mStateTimer < 20)
-            mStateTimer = 20;
+            mStateTimer = POPOI_UPDATE_WANDER_STATE_TIMER_FRAMES;
         ApproachLinear(mPrevAngle.y, mTargetAngleY, DEG(5.625));
     }
     ApproachLinear(mPrevAngle.y, mTargetAngleY, DEG(1.40625));
@@ -386,7 +391,7 @@ int daPopoi_c::UpdateWanderState() {
  * 0x410's animation (gPopoiMove2AnimationFile). Returns 1. */
 int daPopoi_c::EnterPauseState() {
     mHorzSpeed = 0;
-    mStateTimer = 70;
+    mStateTimer = POPOI_ENTER_PAUSE_STATE_TIMER_FRAMES;
     mAnmModel.speed = FX32_ONE;
     mAnmModel.SetAnim((BCA_File *)gPopoiMove2AnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     return 1;
@@ -420,7 +425,7 @@ int daPopoi_c::UpdateTurnAwayState() {
     ApproachLinear(mPrevAngle.y, mTargetAngleY, 0x500);
     int diff = AngleDiff(mPrevAngle.y, mTargetAngleY);
     if (diff < 0x100) {
-        mCooldown = 30;
+        mCooldown = POPOI_UPDATE_TURN_AWAY_STATE_COOLDOWN_FRAMES;
         ChangeState(&sPopoiWanderState); /* Wander */
     }
     return 1;

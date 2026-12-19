@@ -41,6 +41,12 @@ enum daTor_c_AssetId {
 #include "cstd.h"
 #include "sound_data.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define TOR_STATE2_STATE_TIMER_FRAMES_LIMIT 360
+#define TOR_STATE1_CHASE_TIMER_FRAMES_LIMIT 900
+#define TOR_STATE0_CHASE_TIMER_FRAMES_LIMIT 900
+#define TOR_STATE0_STATE_TIMER_FRAMES_LIMIT 60
+
 /* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_ONIMASU 309
 
@@ -110,7 +116,7 @@ void daTor_c::State2()
         dActor_c *actor = (dActor_c *)player;
         if (Vec3_HorzDist(&mHomePos, &actor->mPos) > FX32_CONST(2500))
             mState = TOR_STATE_WAIT;
-        if (mStateTimer > 360)
+        if (mStateTimer > TOR_STATE2_STATE_TIMER_FRAMES_LIMIT)
             mState = TOR_STATE_WAIT;
         return;
     }
@@ -140,7 +146,7 @@ void daTor_c::State1()
         }
 
         if (Vec3_HorzDist(&mHomePos, &playerPos) < mChaseRange && mTriggerCount == 0 &&
-            mChaseTimer < 900) {
+            mChaseTimer < TOR_STATE1_CHASE_TIMER_FRAMES_LIMIT) {
             angle = Vec3_HorzAngle(&mPos, &playerPos);
             mAngleToPlayer = angle;
             ApproachLinear(mPrevAngle.y, mAngleToPlayer, DEG(2.8125));
@@ -157,7 +163,7 @@ void daTor_c::State1()
         return;
     }
 
-    if (Vec3_Dist(&mPos, &playerPos) > FX32_CONST(3000) || mChaseTimer >= 900)
+    if (Vec3_Dist(&mPos, &playerPos) > FX32_CONST(3000) || mChaseTimer >= TOR_STATE1_CHASE_TIMER_FRAMES_LIMIT)
         mState = TOR_STATE_VANISH;
 
     UpdatePos(0);
@@ -179,7 +185,7 @@ void daTor_c::State1()
 
 void daTor_c::State0()
 {
-    if (mChaseTimer >= 900) {
+    if (mChaseTimer >= TOR_STATE0_CHASE_TIMER_FRAMES_LIMIT) {
         mPos.x = mHomePos.x;
         mPos.y = mHomePos.y;
         mPos.z = mHomePos.z;
@@ -200,7 +206,7 @@ void daTor_c::State0()
     } else {
         mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_SANDSTORM, mCamSpacePos, 0);
         UpdateSpin((mStateTimer << 12) / 60);
-        if (mStateTimer >= 60)
+        if (mStateTimer >= TOR_STATE0_STATE_TIMER_FRAMES_LIMIT)
             mState = TOR_STATE_CHASE;
     }
 }

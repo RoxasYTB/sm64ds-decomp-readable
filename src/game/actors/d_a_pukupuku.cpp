@@ -34,6 +34,9 @@
 #include "math/MtxStack.h"
 #include "LevelRng.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define PUKUPUKU_STATE_SWIM_STATE_TIMER_FRAMES 50
+
 /* Positions are shifted right by this to build a model or shadow matrix translation. */
 #define PUKUPUKU_POS_SHIFT 3
 
@@ -188,7 +191,7 @@ int daPukupuku_c::InitStateSwim() {
  * mTargetAngleY; pause when the timer runs out. */
 int daPukupuku_c::StateSwim() {
     if (Vec3_Dist(&mPos, &mHomePos) > FX32_CONST(1000)) {
-        mStateTimer = 50;
+        mStateTimer = PUKUPUKU_STATE_SWIM_STATE_TIMER_FRAMES;
         mTargetAngleY = Vec3_HorzAngle(&mPos, &mHomePos);
     }
     ApproachAngle(&mPrevAngle.y, mTargetAngleY, 1, DEG(1.40625), DEG(2.8125));

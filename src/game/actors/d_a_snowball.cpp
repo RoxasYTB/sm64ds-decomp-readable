@@ -45,6 +45,9 @@
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define SNOWBALL_INIT_STATE0_STATE_TIMER_FRAMES 200
+
 /* Positions are shifted right by this to build a model or shadow matrix translation. */
 #define SNOWBALL_POS_SHIFT 3
 
@@ -186,7 +189,7 @@ int daSnowball_c::State0() {
  * frames. */
 int daSnowball_c::InitState0() {
     this->mReachedSpawnY = 0;
-    this->mStateTimer = 200;
+    this->mStateTimer = SNOWBALL_INIT_STATE0_STATE_TIMER_FRAMES;
     return 1;
 }
 

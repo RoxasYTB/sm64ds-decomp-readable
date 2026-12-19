@@ -31,6 +31,10 @@
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_FL_LONDON_INIT_RESOURCES_COOLDOWN_FRAMES 15
+#define OBJ_FL_LONDON_BEHAVIOR_COOLDOWN_FRAMES 15
+
 struct CLPS_Block;
 
 /* File-scope objects at the end of this file construct the two resource
@@ -72,7 +76,7 @@ s32 daObjFl_London_c::InitResources() {
     mMeshCollider.SetFile(k, mClsnMat, FX32_CONST(1.0), mAngle.y, sFlLondonClpsBlock);
     mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
     mFlag = 0;
-    mCooldown = 15;
+    mCooldown = OBJ_FL_LONDON_INIT_RESOURCES_COOLDOWN_FRAMES;
     return 1;
 }
 
@@ -84,14 +88,14 @@ s32 daObjFl_London_c::Behavior() {
             mPrevAngle.z -= DEG(1.40625);
             if (mPrevAngle.z <= -DEG(45)) {
                 mPrevAngle.z = -DEG(45);
-                mCooldown = 15;
+                mCooldown = OBJ_FL_LONDON_BEHAVIOR_COOLDOWN_FRAMES;
                 mFlag = 1;
             }
         } else {
             mPrevAngle.z += DEG(1.40625);
             if (mPrevAngle.z >= 0) {
                 mPrevAngle.z = 0;
-                mCooldown = 15;
+                mCooldown = OBJ_FL_LONDON_BEHAVIOR_COOLDOWN_FRAMES;
                 mFlag = 0;
             }
         }

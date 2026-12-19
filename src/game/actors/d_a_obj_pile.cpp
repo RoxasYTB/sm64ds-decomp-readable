@@ -50,6 +50,9 @@ enum daObjPile_c_AssetId { ASSET_PILE_BMD = 0x0481, ASSET_PILE_KCL = 0x0482 };
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_PILE_SINK_ATTACK_COOLDOWN_FRAMES 15
+
 /* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
 #define OBJ_PILE_CLSN_SCALE 0x199
 
@@ -98,7 +101,7 @@ void daObjPile_c::Sink(int flag) {
         mPos.y -= FX32_CONST(60);
         mStepsLeft--;
     }
-    mAttackCooldown = 15;
+    mAttackCooldown = OBJ_PILE_SINK_ATTACK_COOLDOWN_FRAMES;
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();
     if (mStepsLeft != 0)

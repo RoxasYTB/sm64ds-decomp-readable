@@ -32,6 +32,10 @@ enum d_a_obj_km1_ukishima_AssetId {
 #include "math/CalcLib.h"
 #include "SpawnInfo.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_KM1_UKISHIMA_INIT_RESOURCES_TURN_TIMER_FRAMES 60
+#define OBJ_KM1_UKISHIMA_BEHAVIOR_TURN_TIMER_FRAMES 60
+
 /* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
 #define OBJ_KM1_UKISHIMA_CLSN_SCALE 0x199
 
@@ -72,14 +76,14 @@ s32 daObjKm1_Ukishima_c::InitResources() {
 
     mPrevAngle.y = mAngle.y;
     mHorzSpeed = FX32_CONST(10);
-    mTurnTimer = 60;
+    mTurnTimer = OBJ_KM1_UKISHIMA_INIT_RESOURCES_TURN_TIMER_FRAMES;
     return 1;
 }
 
 /* -------------------------------------------------------------------------- */
 s32 daObjKm1_Ukishima_c::Behavior() {
     if (!DecIfAbove0_Byte(&mTurnTimer)) {
-        mTurnTimer = 60;
+        mTurnTimer = OBJ_KM1_UKISHIMA_BEHAVIOR_TURN_TIMER_FRAMES;
         /* A quarter turn, applied to the heading UpdatePos integrates along.
            MEASURED: it has to be the compound assign. Spelled out as
            `mPrevAngle.y = mPrevAngle.y + 0x4000` mwcc reloads the field address

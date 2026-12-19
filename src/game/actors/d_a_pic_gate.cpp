@@ -55,6 +55,9 @@
 #include "nitro/fx/fx_cp.h"
 #include "sound_data.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define PIC_GATE_LOAD_MATERIAL_WAVE_TIMER_FRAMES_LIMIT 0
+
 /* Positions are shifted right by this to build a model or shadow matrix translation. */
 #define PIC_GATE_POS_SHIFT 3
 
@@ -88,7 +91,7 @@ void daPicGate_c::LoadMaterial() {
     Ov080Mat *mat = (Ov080Mat *)mTexRecord;
     unsigned char mode = (param1 >> 13) & 3;
     u32 difAmb = mat->difAmb;
-    if (mode >= 2 || mWaveTimer == 0)
+    if (mode >= 2 || mWaveTimer == PIC_GATE_LOAD_MATERIAL_WAVE_TIMER_FRAMES_LIMIT)
         difAmb |= 0x7fff0000;
     REG_DIF_AMB = difAmb;
     REG_SPE_EMI = ((Ov080Mat *)mTexRecord)->speEmi;

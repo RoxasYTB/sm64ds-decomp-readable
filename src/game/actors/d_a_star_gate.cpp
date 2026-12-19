@@ -42,6 +42,10 @@ enum d_a_star_gate_AssetId {
 #include "sound_data.h"
 #include "player_talk_ids.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define STAR_GATE_ST_OPEN_CLOSE_MAIN_CLOSE_DOOR_TIMER_FRAMES 28
+#define STAR_GATE_ST_OPEN_CLOSE_MAIN_CLOSE_DOOR_TIMER_FRAMES_LIMIT 8
+
 void PlayBank3SoundAtPosition(unsigned int soundID, const Vector3 *position);
 extern "C" void ChangeArea(int areaID);
 void ShowArea(int areaID);
@@ -327,11 +331,11 @@ bool daStarGate_c::St_OpenClose_Main(daPly_c *player) {
     if (ApproachLinear(mHorzSpeed, mTerminalVelocity, FX32_CONST(8)) != 0) {
         if (mTerminalVelocity != 0) {
             if (mCloseDoorTimer == 0) {
-                mCloseDoorTimer = 28;
+                mCloseDoorTimer = STAR_GATE_ST_OPEN_CLOSE_MAIN_CLOSE_DOOR_TIMER_FRAMES;
             } else if (DecIfAbove0_Byte(&mCloseDoorTimer) == 0) {
                 mTerminalVelocity = 0;
                 PlayBank3SoundAtPosition(NCS_SE_SCT_AUTODOOR_CLOSE, &mCamSpacePos);
-            } else if (mCloseDoorTimer == 8) {
+            } else if (mCloseDoorTimer == STAR_GATE_ST_OPEN_CLOSE_MAIN_CLOSE_DOOR_TIMER_FRAMES_LIMIT) {
                 gCamera->GoBehindPlayer(gLocalPlayerId);
             }
         } else if (ready != 0) {

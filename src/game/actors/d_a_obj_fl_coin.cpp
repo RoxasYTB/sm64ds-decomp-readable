@@ -71,6 +71,9 @@ enum daObjFl_Coin_c_AssetId {
 #include "SpawnInfo.h"
 #include "sound_data.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_FL_COIN_STATE_WAIT_STEP_TIMER_FRAMES_LIMIT 24
+
 /* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
 #define OBJ_FL_COIN_TYPE_PARAM_MASK 0xf
 
@@ -341,7 +344,7 @@ void daObjFl_Puzzle_c::StateWait() {
             }
         }
     }
-    if (mStepTimer >= 24)
+    if (mStepTimer >= OBJ_FL_COIN_STATE_WAIT_STEP_TIMER_FRAMES_LIMIT)
         mStepActive = 0;
 }
 

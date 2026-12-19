@@ -101,6 +101,10 @@
 #include "math/Approach.h"
 #include "math/MtxStack.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OTS_ACT_BACK_UP_STATE_TIMER_FRAMES_LIMIT 15
+#define OTS_UPDATE_DEATH_SINK_STATE_TIMER_FRAMES_LIMIT 30
+
 /* Opacity (0..31) of the drop shadow. */
 #define OTS_SHADOW_ALPHA 15
 
@@ -661,7 +665,7 @@ void daOts_c::ActBackUp() {
     }
     mHorzSpeed = kWalkSpeed;
     ApproachLinear(mAngle.y, mPrevAngle.y, DEG(2.8125));
-    if (mStateTimer < 15)
+    if (mStateTimer < OTS_ACT_BACK_UP_STATE_TIMER_FRAMES_LIMIT)
         return;
     mPrevAngle.y = mAngle.y;
     tail().mState = STATE_RETURN_HOME;
@@ -762,7 +766,7 @@ void daOts_c::CheckFloorDeath() {
  * at mHomePos (the death spot): config->particleId and particleId + 1, their
  * handles kept in mParticle0 / mParticle1. Returns 0. */
 int daOts_c::UpdateDeathSink() {
-    if (mStateTimer > 30) {
+    if (mStateTimer > OTS_UPDATE_DEATH_SINK_STATE_TIMER_FRAMES_LIMIT) {
         this->MarkForDestruction();
         return 1;
     }

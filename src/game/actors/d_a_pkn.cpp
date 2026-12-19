@@ -25,6 +25,10 @@
 #include "nitro/fx/fx_trig.h"
 #include "sound_data.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define PKN_STATE_WAKE_STATE_TIMER_FRAMES_LIMIT 11
+#define PKN_STATE_DIE_STATE_TIMER_FRAMES_LIMIT 10
+
 /* Positions are shifted right by this to build a model or shadow matrix translation. */
 #define PKN_POS_SHIFT 3
 
@@ -451,7 +455,7 @@ void daPkn_c::StateWake()
 {
     Sound::PlaySub(NCS_BGM_PUKKUN, SOUND_VOLUME_MAX, 0, FX32_CONST(12.7), 0);
     if (CheckHits() != 0) return;
-    if (mStateTimer <= 11)
+    if (mStateTimer <= PKN_STATE_WAKE_STATE_TIMER_FRAMES_LIMIT)
         return;
     if (!mAnmModel.Finished())
         return;
@@ -484,7 +488,7 @@ void daPkn_c::StateDie()
 
     Sound::PlaySub(NCS_BGM_PUKKUN, SOUND_VOLUME_MAX, 0, FX32_CONST(12.7), 0);
     mClsnEnabled = 0;
-    if (mStateTimer < 10) {
+    if (mStateTimer < PKN_STATE_DIE_STATE_TIMER_FRAMES_LIMIT) {
         pos.x = mPos.x;
         pos.y = mPos.y;
         pos.z = mPos.z;

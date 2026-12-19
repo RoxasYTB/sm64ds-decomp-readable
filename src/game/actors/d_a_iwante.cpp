@@ -83,6 +83,16 @@ enum Eyerok_AssetId {
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define IWANTE_UPDATE_TEXTURE_PATTERN_TEX_TIMER_FRAMES 8
+#define IWANTE_HAND_PATTERN6_EXECUTE_TIMER1_FRAMES 0x24
+#define IWANTE_BODY_PATTERN_RUNNING_EXECUTE_TIMER2_FRAMES 0x64
+#define IWANTE_BODY_PATTERN5_ENTER_TIMER1_FRAMES 30
+#define IWANTE_BODY_PATTERN4_EXECUTE_TIMER2_FRAMES 0x1e
+#define IWANTE_BODY_PATTERN4_ENTER_TIMER1_FRAMES 30
+#define IWANTE_BODY_DECISION_EXECUTE_TIMER2_FRAMES 0x64
+#define IWANTE_INIT_RESOURCES_TIMER2_FRAMES 0x64
+
 /* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
 #define IWANTE_PART_IDX_PARAM_MASK 0xFF
 #define IWANTE_STAR_ID_PARAM_SHIFT 0xC
@@ -563,7 +573,7 @@ void daIwante_c::UpdateTexturePattern() {
         else
             mTextureSequence.SetFile(*(BTP_File *)gIwanteCloseRTextureSequenceFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE,
                                      0);
-        mTexTimer = 8;
+        mTexTimer = IWANTE_UPDATE_TEXTURE_PATTERN_TEX_TIMER_FRAMES;
     }
     mTexPhase ^= 1;
 }
@@ -1393,7 +1403,7 @@ int daIwante_c::HandPattern6Execute() {
                     v.x = pp->x;
                     v.y = pp->y;
                     v.z = pp->z;
-                    mTimer1 = 0x24;
+                    mTimer1 = IWANTE_HAND_PATTERN6_EXECUTE_TIMER1_FRAMES;
                     if (Vec3_HorzDist(&mPos, &v) < FX32_CONST(1024)) {
                         if (v.x < mPos.x)
                             mPrevAngle.y = -DEG(90);
@@ -1774,7 +1784,7 @@ int daIwante_c::HandRiseEnter() {
  * state (sBodyDecisionState). */
 int daIwante_c::BodyPatternRunningExecute() {
     if (sHandsAlive == 0) {
-        mTimer2 = 0x64;
+        mTimer2 = IWANTE_BODY_PATTERN_RUNNING_EXECUTE_TIMER2_FRAMES;
         SetState(&sBodyTalkState);
         return 1;
     }
@@ -1921,7 +1931,7 @@ s32 daIwante_c::BodyPattern5Execute() {
 int daIwante_c::BodyPattern5Enter() {
     mStateWork0 = 0;
     mStateWork1 = 0;
-    mTimer1 = 30;
+    mTimer1 = IWANTE_BODY_PATTERN5_ENTER_TIMER1_FRAMES;
     mSubState = 0;
     return 1;
 }
@@ -1941,7 +1951,7 @@ int daIwante_c::BodyPattern4Execute() {
         if (GetPlayerDepthBand() != -FX32_CONST(3154)) {
             if (sHandsReady == 0) {
                 sFightPhase = PHASE_REST;
-                mTimer2 = 0x1e;
+                mTimer2 = IWANTE_BODY_PATTERN4_EXECUTE_TIMER2_FRAMES;
                 SetState(&sBodyDecisionState);
             }
             return 1;
@@ -1966,7 +1976,7 @@ int daIwante_c::BodyPattern4Execute() {
 int daIwante_c::BodyPattern4Enter() {
     mStateWork0 = 0;
     mStateWork1 = 0;
-    mTimer1 = 30;
+    mTimer1 = IWANTE_BODY_PATTERN4_ENTER_TIMER1_FRAMES;
     mSubState = 0;
     return 1;
 }
@@ -1991,7 +2001,7 @@ int daIwante_c::BodyDecisionExecute() {
     int v;
 
     if (sHandsAlive == 0) {
-        mTimer2 = 0x64;
+        mTimer2 = IWANTE_BODY_DECISION_EXECUTE_TIMER2_FRAMES;
         SetState(&sBodyTalkState);
         return 1;
     }
@@ -2546,7 +2556,7 @@ int daIwante_c::InitResources() {
         mMeshCollider2.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
         mMeshCollider2.SetStoodOnCallback(&StoodOnCallback);
         mMeshCollider2.Enable(this);
-        mTimer2 = 0x64;
+        mTimer2 = IWANTE_INIT_RESOURCES_TIMER2_FRAMES;
         SetState(&sBodyDormantState);
     } else {
         mRestPos.x = mPos.x;

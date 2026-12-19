@@ -29,6 +29,9 @@
 #include "sound_data.h"
 #include "player_talk_ids.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define PG_RCER_STATE_SHOW_INIT_TEXT_TALK_WAIT_TIMER_FRAMES 90
+
 /* Opacity (0..31) of the drop shadow. */
 #define PG_RCER_SHADOW_ALPHA 15
 
@@ -299,7 +302,7 @@ int daPgRcer_c::StateShowInitText() {
                 SetState(STATE_PREPARE_FOR_RACE);
             } else if (choice == 2) {
                 Sound_PlayBank2_2D(NCS_SE_SYS_TITLE_RETBUTTON);
-                mTalkWaitTimer = 90;
+                mTalkWaitTimer = PG_RCER_STATE_SHOW_INIT_TEXT_TALK_WAIT_TIMER_FRAMES;
                 mTalkPlayer->HasFinishedTalking();
                 SetState(STATE_WAIT_FOR_MARIO);
             }

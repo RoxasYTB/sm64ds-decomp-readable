@@ -28,6 +28,16 @@
 #include "sound_data.h"
 #include "player_talk_ids.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define MKY_RETURN_TO_PERCH_RESET_TIMER_FRAMES 150
+#define MKY_ENTER_STATE10_ACTION_TIMER_FRAMES 30
+#define MKY_ST_PUSH_CAGE_MAIN_ACTION_TIMER_FRAMES 120
+#define MKY_ST_STAR_EATEN_MAIN_ACTION_TIMER_FRAMES 60
+#define MKY_ENTER_STATE6_ACTION_TIMER_FRAMES 60
+#define MKY_ST_STAR_GRABBED_MAIN_ACTION_TIMER_FRAMES 60
+#define MKY_ENTER_STATE4_ACTION_TIMER_FRAMES 60
+#define MKY_INIT_RESOURCES_RESET_TIMER_FRAMES 150
+
 /* Message ids handed to ShowMessage, named after the function that shows each. */
 #define MKY_MSG_ST_PUSH_CAGE_MAIN 0xbd
 #define MKY_MSG_ST_STAR_EATEN_MAIN 0xc1
@@ -211,7 +221,7 @@ void daMky_c::ReturnToPerch() {
             this->mSpawnPos = this->mPerchPos;
             this->mPrevPos = this->mPerchPos;
             UpdateModelAndCap();
-            this->mResetTimer = 150;
+            this->mResetTimer = MKY_RETURN_TO_PERCH_RESET_TIMER_FRAMES;
         }
     }
 }
@@ -473,7 +483,7 @@ int daMky_c::EnterState10(){
     mAnmModel.SetAnim((BCA_File *)gMonkeyRunAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
     this->mAnmModel.speed = FX32_ONE;
     mHorzSpeed = FX32_CONST(19);
-    mActionTimer = 30;
+    mActionTimer = MKY_ENTER_STATE10_ACTION_TIMER_FRAMES;
     mState = STATE_FLEE;
     return 1;
 }
@@ -591,7 +601,7 @@ int daMky_c::St_PushCage_Main() {
             this->mAnmModel.speed = FX32_ONE;
             cage->mHorzSpeed = FX32_CONST(0.25);
             Sound::PlaySub(NCS_BGM_NAZO, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(21.4), 0);
-            this->mActionTimer = 120;
+            this->mActionTimer = MKY_ST_PUSH_CAGE_MAIN_ACTION_TIMER_FRAMES;
             this->mSubState++;
         }
         /* fallthrough */
@@ -765,7 +775,7 @@ int daMky_c::St_StarEaten_Main() {
             }
         }
         mPos = mPlayer->mPos;
-        mActionTimer = 60;
+        mActionTimer = MKY_ST_STAR_EATEN_MAIN_ACTION_TIMER_FRAMES;
         break;
     case STAR_EATEN_STEP_WAIT_ANSWER:
         if (this->mPlayer->GetTalkState() == PLAYER_TALK_NONE) {
@@ -797,7 +807,7 @@ int daMky_c::EnterState6()
         mSubState = STAR_EATEN_STEP_WAIT_ASK_AGAIN;
     }
     mHorzSpeed = 0;
-    mActionTimer = 60;
+    mActionTimer = MKY_ENTER_STATE6_ACTION_TIMER_FRAMES;
     this->mdCcAc_c.Clear();
     mPrevState = mState;
     mState = STATE_STAR_EATEN;
@@ -940,7 +950,7 @@ int daMky_c::St_StarGrabbed_Main() {
                 }
             }
         }
-        this->mActionTimer = 60;
+        this->mActionTimer = MKY_ST_STAR_GRABBED_MAIN_ACTION_TIMER_FRAMES;
         break;
     case STAR_GRAB_STEP_WAIT_ANSWER:
         if (this->mPlayer->GetTalkState() == PLAYER_TALK_NONE) {
@@ -973,7 +983,7 @@ int daMky_c::EnterState4(){
     } else {
         mSubState = STAR_GRAB_STEP_WAIT_ASK_AGAIN;
     }
-    mActionTimer = 60;
+    mActionTimer = MKY_ENTER_STATE4_ACTION_TIMER_FRAMES;
     mState = STATE_STAR_GRABBED;
     return 1;
 }
@@ -1428,7 +1438,7 @@ s32 daMky_c::InitResources()
     mScale.z = FX32_ONE;
     mPlayer = 0;
     mCapUniqueID = 0;
-    mResetTimer = 150;
+    mResetTimer = MKY_INIT_RESOURCES_RESET_TIMER_FRAMES;
     if (IsUkikiThief(this)) {
         if (SaveData::HasPlayerLostCap() != 0) {
             daPly_c *player = ClosestPlayer();

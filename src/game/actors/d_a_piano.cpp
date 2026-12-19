@@ -29,6 +29,9 @@
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define PIANO_INIT_STATE_ATTACK_ATTACK_TIMER_FRAMES 30
+
 /* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
 #define PIANO_CLSN_SCALE 0x199
 
@@ -222,7 +225,7 @@ void daPiano_c::StateSearch() {
  * 30-frame windup before the bite. */
 void daPiano_c::InitStateAttack() {
     this->mAnmModel.speed = FX32_ONE;
-    this->mAttackTimer = 30;
+    this->mAttackTimer = PIANO_INIT_STATE_ATTACK_ATTACK_TIMER_FRAMES;
 }
 
 static inline int IsPlayerActor(dActor_c *actor) {

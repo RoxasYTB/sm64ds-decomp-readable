@@ -26,6 +26,11 @@ enum daObjTbox_c_AssetId { ASSET_T_BOX_BMD = 0x04a6, ASSET_T_BOX_OPEN_BCA = 0x04
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_TBOX_STATE0_STATE_TIMER_FRAMES_LIMIT 88
+#define OBJ_TBOX_STATE0_STATE_TIMER_FRAMES 90
+#define OBJ_TBOX_INIT_STATE1_STATE_TIMER_FRAMES 45
+
 
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_CLIP_BEHAVIOR 0x1
@@ -116,7 +121,7 @@ void daObjTbox_c::InitState0() {
 void daObjTbox_c::State0() {
     DecIfAbove0_Short(&mStateTimer);
 
-    if (mStateTimer == 88)
+    if (mStateTimer == OBJ_TBOX_STATE0_STATE_TIMER_FRAMES_LIMIT)
         Sound_PlayBank2_2D(NCS_SE_SYS_BUZZER);
 
     u32 id = mCylinder.otherOwner;
@@ -169,7 +174,7 @@ void daObjTbox_c::State0() {
                     PlayBank3SoundAtPosition(NCS_SE_SCT_BOXOPEN, &mCamSpacePos);
                 SetState(TBOX_STATE_OPENING);
             } else {
-                mStateTimer = 90;
+                mStateTimer = OBJ_TBOX_STATE0_STATE_TIMER_FRAMES;
                 if (player->mIsMetal != 0)
                     player->Shock(0);
                 else
@@ -189,7 +194,7 @@ void daObjTbox_c::State0() {
 
 void daObjTbox_c::InitState1() {
     if (mIsLastChest != 0)
-        mStateTimer = 45;
+        mStateTimer = OBJ_TBOX_INIT_STATE1_STATE_TIMER_FRAMES;
 
     mFlags &= ~MFLAG_CLIP_BEHAVIOR;
 }

@@ -51,6 +51,19 @@
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_CV_NEWS_LIFT_ON_MAIN_MESH_RIDE_RESET_TIMER_FRAMES 300
+#define OBJ_CV_NEWS_LIFT_ON_MAIN_MESH_RIDE_TILT_HOLD_TIMER_FRAMES 10
+#define OBJ_CV_NEWS_LIFT_ON_PLATFORM0_RIDE_RESET_TIMER_FRAMES 300
+#define OBJ_CV_NEWS_LIFT_ON_PLATFORM1_RIDE_RESET_TIMER_FRAMES 300
+#define OBJ_CV_NEWS_LIFT_ON_PLATFORM2_RIDE_RESET_TIMER_FRAMES 300
+#define OBJ_CV_NEWS_LIFT_ON_PLATFORM3_RIDE_RESET_TIMER_FRAMES 300
+#define OBJ_CV_NEWS_LIFT_BEHAVIOR_WOBBLE_TIMER_FRAMES 60
+#define OBJ_CV_NEWS_LIFT_BEHAVIOR_RESET_TIMER_FRAMES 300
+#define OBJ_CV_NEWS_LIFT_BEHAVIOR_RESET_TIMER_FRAMES_LIMIT 270
+#define OBJ_CV_NEWS_LIFT_RENDER_RESET_TIMER_FRAMES_LIMIT 45
+#define OBJ_CV_NEWS_LIFT_UPDATE_MODEL_TRANSFORMS_RESET_TIMER_FRAMES_LIMIT 45
+
 /* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
 #define OBJ_CV_NEWS_LIFT_CLSN_SCALE 0x199
 
@@ -115,7 +128,7 @@ void daObjCvNewsLift_c::MainMeshCallback(dBgW *clsn, dActor_c *owner, dActor_c *
  * tilt the target pose toward the player's position in the lift's frame. */
 void daObjCvNewsLift_c::OnMainMeshRide(dActor_c *player) {
     mPlayerOnMesh = 1;
-    mResetTimer = 300;
+    mResetTimer = OBJ_CV_NEWS_LIFT_ON_MAIN_MESH_RIDE_RESET_TIMER_FRAMES;
     if (mBumped) {
         mTargetRotation = gIdentityQuaternion;
     } else {
@@ -130,7 +143,7 @@ void daObjCvNewsLift_c::OnMainMeshRide(dActor_c *player) {
         axis.z = 0;
         Quaternion_FromVector3(&mTargetRotation, &axis, &inFrame);
         Quaternion_Normalize((int *)&mTargetRotation);
-        mTiltHoldTimer = 10;
+        mTiltHoldTimer = OBJ_CV_NEWS_LIFT_ON_MAIN_MESH_RIDE_TILT_HOLD_TIMER_FRAMES;
     }
 }
 
@@ -141,7 +154,7 @@ void daObjCvNewsLift_c::Platform0Callback(dBgW *clsn, dActor_c *owner, dActor_c 
 }
 
 void daObjCvNewsLift_c::OnPlatform0Ride(dActor_c *player) {
-    mResetTimer = 300;
+    mResetTimer = OBJ_CV_NEWS_LIFT_ON_PLATFORM0_RIDE_RESET_TIMER_FRAMES;
     mLoweredPlatform = 0;
 }
 
@@ -152,7 +165,7 @@ void daObjCvNewsLift_c::Platform1Callback(dBgW *clsn, dActor_c *owner, dActor_c 
 }
 
 void daObjCvNewsLift_c::OnPlatform1Ride(dActor_c *player) {
-    mResetTimer = 300;
+    mResetTimer = OBJ_CV_NEWS_LIFT_ON_PLATFORM1_RIDE_RESET_TIMER_FRAMES;
     mLoweredPlatform = 1;
 }
 
@@ -163,7 +176,7 @@ void daObjCvNewsLift_c::Platform2Callback(dBgW *clsn, dActor_c *owner, dActor_c 
 }
 
 void daObjCvNewsLift_c::OnPlatform2Ride(dActor_c *player) {
-    mResetTimer = 300;
+    mResetTimer = OBJ_CV_NEWS_LIFT_ON_PLATFORM2_RIDE_RESET_TIMER_FRAMES;
     mLoweredPlatform = 2;
 }
 
@@ -174,7 +187,7 @@ void daObjCvNewsLift_c::Platform3Callback(dBgW *clsn, dActor_c *owner, dActor_c 
 }
 
 void daObjCvNewsLift_c::OnPlatform3Ride(dActor_c *player) {
-    mResetTimer = 300;
+    mResetTimer = OBJ_CV_NEWS_LIFT_ON_PLATFORM3_RIDE_RESET_TIMER_FRAMES;
     mLoweredPlatform = 3;
 }
 
@@ -360,7 +373,7 @@ s32 daObjCvNewsLift_c::Behavior() {
                         if (line->DetectClsn() && line->clsnDist <= FX32_CONST(31)) {
                             mHorzSpeed = 0;
                             mBumped = 1;
-                            mWobbleTimer = 60;
+                            mWobbleTimer = OBJ_CV_NEWS_LIFT_BEHAVIOR_WOBBLE_TIMER_FRAMES;
                             Sound::PlayBank3(hitSound, mCamSpacePos);
                         }
                         to++;
@@ -377,7 +390,7 @@ s32 daObjCvNewsLift_c::Behavior() {
     }
     Quaternion_SLerp((int *)&mRotation, (int *)&mTargetRotation, 0x199, (int *)&mRotation);
     if (Vec3_Equal(&mPos, &mHomePos))
-        mResetTimer = 300;
+        mResetTimer = OBJ_CV_NEWS_LIFT_BEHAVIOR_RESET_TIMER_FRAMES;
     if (!DecIfAbove0_Short(&mResetTimer)) {
         mPos = mHomePos;
         mRotation = gIdentityQuaternion;
@@ -390,7 +403,7 @@ s32 daObjCvNewsLift_c::Behavior() {
         mAngle.z = 0;
         mHorzSpeed = 0;
     }
-    if (!mBumped && mResetTimer < 270) {
+    if (!mBumped && mResetTimer < OBJ_CV_NEWS_LIFT_BEHAVIOR_RESET_TIMER_FRAMES_LIMIT) {
         mLoweredPlatform = -1;
         mHorzSpeed = 0;
     }
@@ -406,7 +419,7 @@ s32 daObjCvNewsLift_c::Behavior() {
 
 /* Blinks on odd frames while the reset countdown is under 45. */
 s32 daObjCvNewsLift_c::Render() {
-    if (mResetTimer < 45 && (mResetTimer & 1))
+    if (mResetTimer < OBJ_CV_NEWS_LIFT_RENDER_RESET_TIMER_FRAMES_LIMIT && (mResetTimer & 1))
         return 1;
     mModel.Render(0);
     for (int i = 0; i < 4; i++)
@@ -459,7 +472,7 @@ void daObjCvNewsLift_c::UpdateModelTransforms() {
     }
 
     /* Same test as Render, and then nothing. An empty if drops it. */
-    if (mResetTimer < 45 && (mResetTimer & 1))
+    if (mResetTimer < OBJ_CV_NEWS_LIFT_UPDATE_MODEL_TRANSFORMS_RESET_TIMER_FRAMES_LIMIT && (mResetTimer & 1))
         return;
 }
 

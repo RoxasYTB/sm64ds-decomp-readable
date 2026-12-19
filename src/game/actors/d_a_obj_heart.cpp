@@ -29,6 +29,10 @@ enum daObjHeart_c_AssetId { ASSET_OBJ_HEART_BMD = 0x0470, ASSET_OBJ_HEART_WAIT_B
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_HEART_BEHAVIOR_HEAL_TIMER_FRAMES 90
+#define OBJ_HEART_BEHAVIOR_HEAL_TIMER_FRAMES_LIMIT 45
+
 /* Actor IDs, named after the ROM debug name of their profile. */
 enum daObjHeart_c_ActorId {
     ACTOR_PLAYER = 191,
@@ -87,13 +91,13 @@ s32 daObjHeart_c::Behavior() {
                     Sound::PlayBank3(NCS_SE_SCT_HEART_TOUCH, mCamSpacePos);
                 }
             }
-            mHealTimer = 90;
+            mHealTimer = OBJ_HEART_BEHAVIOR_HEAL_TIMER_FRAMES;
         }
     } else {
         mWasTouched = 0;
     }
 
-    if (mHealTimer > 45)
+    if (mHealTimer > OBJ_HEART_BEHAVIOR_HEAL_TIMER_FRAMES_LIMIT)
         spin = 0x8000;
     ApproachAsymptoticMinStep(&mAnimSpeed, spin, 0x400, FX32_CONST(2), 0x80);
     mAnmModel.speed = mAnimSpeed;

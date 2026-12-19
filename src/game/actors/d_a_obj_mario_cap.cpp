@@ -138,6 +138,11 @@ enum daObjMarioCap_c_AssetId {
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_MARIO_CAP_INIT_TIMED_WAIT_STATE_TIMER_FRAMES 200
+#define OBJ_MARIO_CAP_INIT_TIMED_WAIT2_STATE_TIMER_FRAMES 200
+#define OBJ_MARIO_CAP_INIT_TAKEN_STATE_TIMER_FRAMES 150
+
 /* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
 #define OBJ_MARIO_CAP_MODEL_INDEX_PARAM_SHIFT 8
 #define OBJ_MARIO_CAP_MODEL_INDEX_PARAM_MASK 0xf
@@ -816,7 +821,7 @@ int daObjMarioCap_c::Wait() {
 /* df84's enter function (type 1): 200-frame timer. */
 int daObjMarioCap_c::InitTimedWait()
 {
-    mStateTimer = 200;
+    mStateTimer = OBJ_MARIO_CAP_INIT_TIMED_WAIT_STATE_TIMER_FRAMES;
     return 1;
 }
 
@@ -851,7 +856,7 @@ int daObjMarioCap_c::TouchWait()
 /* df24's enter function (type 3): 200-frame timer. */
 int daObjMarioCap_c::InitTimedWait2()
 {
-    mStateTimer = 200;
+    mStateTimer = OBJ_MARIO_CAP_INIT_TIMED_WAIT2_STATE_TIMER_FRAMES;
     return 1;
 }
 
@@ -1071,7 +1076,7 @@ int daObjMarioCap_c::InitTaken()
         }
     }
 
-    mStateTimer = 150;
+    mStateTimer = OBJ_MARIO_CAP_INIT_TAKEN_STATE_TIMER_FRAMES;
     mScale.x = FX32_ONE;
     mScale.y = FX32_ONE;
     mScale.z = FX32_ONE;

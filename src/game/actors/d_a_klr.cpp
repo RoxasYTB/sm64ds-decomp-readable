@@ -33,6 +33,9 @@
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define KLR_STATE_SHOT_DOWN_STATE_TIMER_FRAMES_LIMIT 90
+
 /* Opacity (0..31) of the drop shadow. */
 #define KLR_SHADOW_ALPHA 15
 
@@ -224,7 +227,7 @@ void daKlr_c::StateShotDown() {
     }
     this->mAngle.x += DEG(45);
     this->mPos.y += FX32_CONST(20);
-    if (this->mStateTimer <= 90)
+    if (this->mStateTimer <= KLR_STATE_SHOT_DOWN_STATE_TIMER_FRAMES_LIMIT)
         return;
     Particle::System::NewSimple(kBurstParticle, this->mPos.x, this->mPos.y, this->mPos.z);
     PlayBank3SoundAtPosition(NCS_SE_KILLER_BOMB, &this->mCamSpacePos);

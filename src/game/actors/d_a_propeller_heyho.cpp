@@ -31,6 +31,12 @@ enum d_a_propeller_heyho_AssetId {
 #include "LevelRng.h"
 #include "math/CalcLib.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define PROPELLER_HEYHO_ST_WANDER_MAIN_STATE_TIMER_FRAMES_LIMIT 20
+#define PROPELLER_HEYHO_ST_WANDER_MAIN_STATE_TIMER_FRAMES 20
+#define PROPELLER_HEYHO_ST_DIVE_INIT_STATE_TIMER_FRAMES 63
+#define PROPELLER_HEYHO_ST_KNOCKED_INIT_STATE_TIMER_FRAMES 3
+
 /* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
 #define PROPELLER_HEYHO_CAN_SPIT_FIRE_PARAM_MASK 0xff
 
@@ -413,8 +419,8 @@ int daPropeller_Heyho_c::St_Wander_Main() {
     if (Vec3_Dist(&this->mPos, &this->mHomePos) > kWanderTurnBackDist ||
         this->mWithMeshClsn.IsOnWall()) {
         this->mTargetAngY = Vec3_HorzAngle(&this->mPos, &this->mHomePos);
-        if (this->mStateTimer < 20)
-            this->mStateTimer = 20;
+        if (this->mStateTimer < PROPELLER_HEYHO_ST_WANDER_MAIN_STATE_TIMER_FRAMES_LIMIT)
+            this->mStateTimer = PROPELLER_HEYHO_ST_WANDER_MAIN_STATE_TIMER_FRAMES;
     }
     ApproachAngle(&this->mPrevAngle.y, this->mTargetAngY, 0xa, DEG(2.8125), DEG(1.40625));
 
@@ -571,7 +577,7 @@ int daPropeller_Heyho_c::St_Chase_Main() {
  * 0x40000000) at speed 1.0. */
 int daPropeller_Heyho_c::St_Dive_Init() {
     this->mHitDuringAttack = 0;
-    this->mStateTimer = 63;
+    this->mStateTimer = PROPELLER_HEYHO_ST_DIVE_INIT_STATE_TIMER_FRAMES;
     this->mStateStep = 0;
     this->mTargetAngY = this->HorzAngleToCPlayerOrAng();
     this->mAnmModel.SetAnim((BCA_File *)gPropellerHeyhoAttack01AnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
@@ -820,7 +826,7 @@ short daPropeller_Heyho_c::St_Knocked_Init() {
     this->mSpeed.z = 0;
     this->mSpeed.y = FX32_CONST(50);
     this->mVertAccel = -FX32_CONST(5);
-    this->mStateTimer = 3;
+    this->mStateTimer = PROPELLER_HEYHO_ST_KNOCKED_INIT_STATE_TIMER_FRAMES;
     this->mFlags = 0;
     return 1;
 }

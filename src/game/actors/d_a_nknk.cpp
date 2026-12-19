@@ -52,6 +52,14 @@ enum d_a_nknk_AssetId {
 #include "sound_data.h"
 #include "enemy_death_ids.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define NKNK_UPDATE_RUN_STATE_TIMER_FRAMES_LIMIT 30
+#define NKNK_UPDATE_CHASE_SHELL_TURN_TIMER_FRAMES 20
+#define NKNK_UPDATE_CHASE_SHELL_TIMER_FRAMES 20
+#define NKNK_UPDATE_WALK_NO_SHELL_TIMER_FRAMES 20
+#define NKNK_DROP_SHELL_INVINCIBLE_TIMER_FRAMES 10
+#define NKNK_SPAWN_LANDING_DUST_LANDING_DUST_TIMER_FRAMES 10
+
 /* Positions are shifted right by this to build a model or shadow matrix translation. */
 #define NKNK_POS_SHIFT 3
 
@@ -442,7 +450,7 @@ void daNknk_c::UpdateRun() {
         SpawnFootstepDust(2, 5, 8, 0xb);
 
     if (mModelIndex != 0) {
-        if (mStateTimer > 30 && DistToClosestPlayer() > FX32_CONST(800)) {
+        if (mStateTimer > NKNK_UPDATE_RUN_STATE_TIMER_FRAMES_LIMIT && DistToClosestPlayer() > FX32_CONST(800)) {
             if (ApproachLinear(mHorzSpeed, 0, FX32_ONE) == 0)
                 return;
             mState = SHELL_STATE_WAIT;
@@ -458,7 +466,7 @@ void daNknk_c::UpdateRun() {
         mAimAngle += DEG(180);
         mPlayerDist = 0;
     }
-    if (mStateTimer > 30 && mPlayerDist > FX32_CONST(800)) {
+    if (mStateTimer > NKNK_UPDATE_RUN_STATE_TIMER_FRAMES_LIMIT && mPlayerDist > FX32_CONST(800)) {
         if (ApproachLinear(mHorzSpeed, 0, FX32_ONE) == 0)
             return;
         mState = SHELL_STATE_WAIT;
@@ -541,7 +549,7 @@ void daNknk_c::UpdateChaseShell() {
                     else
                         mTargetAngle +=
                             ((unsigned)RandomIntInternal(&gActorRng.value) >> 16) & 0x1fff;
-                    mTurnTimer = 20;
+                    mTurnTimer = NKNK_UPDATE_CHASE_SHELL_TURN_TIMER_FRAMES;
                 }
             }
         }
@@ -569,7 +577,7 @@ void daNknk_c::UpdateChaseShell() {
     mHorzSpeed += mHorzSpeed / 5;
     mSpeed.y = dist / 30;
     SetAnimByIndex(ANIM_DIVE_ST);
-    mTimer = 20;
+    mTimer = NKNK_UPDATE_CHASE_SHELL_TIMER_FRAMES;
 }
 
 void daNknk_c::UpdateDive() {
@@ -649,7 +657,7 @@ void daNknk_c::UpdateWalkNoShell() {
         mHorzSpeed = FX32_CONST(24);
         mSpeed.y = dist / 30;
         SetAnimByIndex(ANIM_DIVE_ST);
-        mTimer = 20;
+        mTimer = NKNK_UPDATE_WALK_NO_SHELL_TIMER_FRAMES;
         return;
     }
 
@@ -889,7 +897,7 @@ void daNknk_c::DropShell() {
         v.z = z;
         dActor_c::Spawn(ACTOR_SHELL /* SHELL */, mModelIndex, v, 0, mAreaId, -1);
     }
-    mInvincibleTimer = 10;
+    mInvincibleTimer = NKNK_DROP_SHELL_INVINCIBLE_TIMER_FRAMES;
     PlayBank3SoundAt(NCS_SE_SCT_BIGJUMP, &mCamSpacePos);
 }
 
@@ -1060,7 +1068,7 @@ void daNknk_c::SpawnLandingDust() {
 
     Particle::SetSelfDestructFlag(kPtclLandingDust);
 
-    mLandingDustTimer = 10;
+    mLandingDustTimer = NKNK_SPAWN_LANDING_DUST_LANDING_DUST_TIMER_FRAMES;
     if (spawned == 0) return;
 
     particle = Particle::System::FromUniqueID(spawned);

@@ -30,6 +30,9 @@
 #include "daStarBase_c.h"
 #include "math/CalcLib.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define OBJ_BLOCK_ITEM_TAG_SPAWN_KOOPA_SHELL_DESPAWN_TIMER_FRAMES 180
+
 /* Fields of the spawn parameters (param1 etc.), named after the member each one fills. */
 #define OBJ_BLOCK_ITEM_TAG_STAR_ID_PARAM_MASK 0x7f
 
@@ -105,7 +108,7 @@ void daObjBlockItemTag_c::SpawnKoopaShell() {
     GetSpawnPos(spawnPos, *this);
     dActor_c *shell = Spawn(ACTOR_SHELL, 0, spawnPos, 0, mAreaId, -1);
     if (shell)
-        ((daShl_c *)shell)->mDespawnTimer = 180;
+        ((daShl_c *)shell)->mDespawnTimer = OBJ_BLOCK_ITEM_TAG_SPAWN_KOOPA_SHELL_DESPAWN_TIMER_FRAMES;
 }
 
 void daObjBlockItemTag_c::SpawnMegaMushroom() {

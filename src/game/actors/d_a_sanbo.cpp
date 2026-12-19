@@ -58,6 +58,9 @@ enum daSanbo_c_AssetId {
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define SANBO_ENTER_MEGA_KILL_TIMER_FRAMES 45
+
 /* Positions are shifted right by this to build a model or shadow matrix translation. */
 #define SANBO_POS_SHIFT 3
 
@@ -459,7 +462,7 @@ int daSanbo_c::EnterMegaKill() {
     mAngle.y = (mPrevAngle.y + DEG(180));
     mSpeed.y = FX32_CONST(40);
     mHorzSpeed = FX32_CONST(10);
-    mTimer = 45;
+    mTimer = SANBO_ENTER_MEGA_KILL_TIMER_FRAMES;
     Particle::System::NewSimple(kPtclKnockAwayA, mPos.x, mPos.y + OnAimedAtWithEgg(), mPos.z);
     Particle::System::NewSimple(kPtclKnockAwayB, mPos.x, mPos.y + OnAimedAtWithEgg(), mPos.z);
     mState = STATE_MEGA_KILL;

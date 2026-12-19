@@ -43,6 +43,10 @@
 #include "sound_data.h"
 #include "Sublevel.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define TGZ_ST_KNOCKED_AWAY_INIT_ACTION_TIMER_FRAMES 45
+#define TGZ_INIT_RESOURCES_DESPAWN_TIMER_FRAMES 44
+
 /* Positions are shifted right by this to build a model or shadow matrix translation. */
 #define TGZ_POS_SHIFT 3
 
@@ -392,7 +396,7 @@ int daTgz_c::St_KnockedAway_Init() {
     mSpeed.y = FX32_CONST(40);
     mAngle.x = 0;
     mAngle.z = 0;
-    mActionTimer = 45;
+    mActionTimer = TGZ_ST_KNOCKED_AWAY_INIT_ACTION_TIMER_FRAMES;
     mAnmModel.SetAnim((BCA_File *)TGZ_BCA, ANIM_LOOP, FX32_ONE, 0);
     mAnmModel.speed = FX32_CONST(4);
     int aimHeight = OnAimedAtWithEgg();
@@ -771,7 +775,7 @@ int daTgz_c::InitResources()
     mScale.x = FX32_ONE;
     mScale.y = FX32_ONE;
     mScale.z = FX32_ONE;
-    mDespawnTimer = 44;
+    mDespawnTimer = TGZ_INIT_RESOURCES_DESPAWN_TIMER_FRAMES;
     this->SetState(STATE_SPIN);
     mShadowMatrix = IDENTITY_MATRIX4X3;
     this->UpdateMatrixAndShadow();

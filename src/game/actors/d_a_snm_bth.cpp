@@ -14,6 +14,9 @@
 #include "Particle__System.h"
 #include "ParticleIds.h"
 
+/* Timer lengths and thresholds, named after the function and the timer member they belong to. */
+#define SNM_BTH_TRY_SPAWN_TIMER_FRAMES 22
+
 /* Message ids handed to ShowMessage, named after the function that shows each. */
 #define SNM_BTH_MSG_BEHAVIOR 0xbb
 
@@ -184,7 +187,7 @@ int SnowmanBreathParticle::TrySpawn(daPly_c &player) {
         mAngleY = (s16)(angle + ((random & 0x1fff) - DEG(22.5)));
     }
     mAngleZ = 0;
-    mTimer = 22;
+    mTimer = SNM_BTH_TRY_SPAWN_TIMER_FRAMES;
     return 1;
 }
 
