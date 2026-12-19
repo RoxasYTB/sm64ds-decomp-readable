@@ -67,6 +67,9 @@ enum daTrs_c_AssetId {
 #include "daTrsTrap_c.h"
 #include "daFPknBall_c.h"
 
+/* Loop bounds: the number of entries each loop walks, named after the array it indexes. */
+#define TRS_NUM_COURTYARD_BOO_TRIPLET_POSITIONS 3
+
 /* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define TRS_BEGIN_DEFEAT_NO_CLSN_TIMER_FRAMES 10
 #define TRS_UPDATE_CHILD_SPAWNER_STATE_TIMER_FRAMES_LIMIT 60
@@ -2597,7 +2600,7 @@ void daTrs_c::SpawnCourtyardBooTriplet() {
         return;
     }
 
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < TRS_NUM_COURTYARD_BOO_TRIPLET_POSITIONS; i++) {
         Vec3_Add(&spawnPos, &this->mPos, &sCourtyardBooTripletPositions[i]);
         pos = spawnPos;
         rot.x = this->mPrevAngle.x;

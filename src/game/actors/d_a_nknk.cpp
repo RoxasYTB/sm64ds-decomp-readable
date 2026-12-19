@@ -52,6 +52,9 @@ enum d_a_nknk_AssetId {
 #include "sound_data.h"
 #include "enemy_death_ids.h"
 
+/* Loop bounds: the number of entries each loop walks, named after the array it indexes. */
+#define NKNK_NUM_ANIM_FILES 9
+
 /* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define NKNK_UPDATE_RUN_STATE_TIMER_FRAMES_LIMIT 30
 #define NKNK_UPDATE_CHASE_SHELL_TURN_TIMER_FRAMES 20
@@ -184,7 +187,7 @@ int daNknk_c::InitResources()
     kind = param1 & 1;
     mModelIndex = kind;
 
-    for (i = 0; i < 9; i++)
+    for (i = 0; i < NKNK_NUM_ANIM_FILES; i++)
         dExtFrameCtrl_c::LoadFile(*sNknkAnimFiles[i]);
 
     f = dExtSimpleModel_c::LoadFile(*sNknkModelFiles[mModelIndex]);
@@ -381,7 +384,7 @@ int daNknk_c::CleanupResources()
     sNknkShellModelFiles[mModelIndex]->Release();
   }
   sNknkModelFiles[mModelIndex]->Release();
-  for (int i = 0; i < 9; ++i)
+  for (int i = 0; i < NKNK_NUM_ANIM_FILES; ++i)
   {
     sNknkAnimFiles[i]->Release();
   }

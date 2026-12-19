@@ -51,6 +51,11 @@
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
+/* Loop bounds: the number of entries each loop walks, named after the array it indexes. */
+#define OBJ_CV_NEWS_LIFT_NUM_PLATFORM_MODELS 4
+#define OBJ_CV_NEWS_LIFT_NUM_PLATFORM_COLLIDERS 4
+#define OBJ_CV_NEWS_LIFT_NUM_PLATFORM_YAWS 4
+
 /* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define OBJ_CV_NEWS_LIFT_ON_MAIN_MESH_RIDE_RESET_TIMER_FRAMES 300
 #define OBJ_CV_NEWS_LIFT_ON_MAIN_MESH_RIDE_TILT_HOLD_TIMER_FRAMES 10
@@ -198,7 +203,7 @@ s32 daObjCvNewsLift_c::InitResources() {
     dBgW_Kc::LoadFile(gCvLiftButtonCollisionFile);
 
     mModel.SetFile((BMD_File *)gCvNewsLiftModelFile.filePtr, 1, -1);
-    for (int i = 0; i < 4; i++)
+    for (int i = 0; i < OBJ_CV_NEWS_LIFT_NUM_PLATFORM_MODELS; i++)
         mPlatformModels[i].SetFile((BMD_File *)gCvLiftButtonModelFile.filePtr, 1, -1);
 
     mLoweredPlatform = -1;
@@ -211,7 +216,7 @@ s32 daObjCvNewsLift_c::InitResources() {
     mMeshCollider.SetStoodOnCallback(&MainMeshCallback);
     mMeshCollider.Enable(this);
 
-    for (int i = 0; i < 4; i++) {
+    for (int i = 0; i < OBJ_CV_NEWS_LIFT_NUM_PLATFORM_COLLIDERS; i++) {
         mPlatformColliders[i].SetFile((KCL_File *)gCvLiftButtonCollisionFile.filePtr,
                                       mPlatformMats[i], 0x199, mAngle.y, sObjCvNewsLiftClps1);
         mPlatformColliders[i].SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
@@ -222,7 +227,7 @@ s32 daObjCvNewsLift_c::InitResources() {
     mPlatformColliders[2].SetStoodOnCallback(&Platform2Callback);
     mPlatformColliders[3].SetStoodOnCallback(&Platform3Callback);
 
-    for (int i = 0; i < 4; i++)
+    for (int i = 0; i < OBJ_CV_NEWS_LIFT_NUM_PLATFORM_COLLIDERS; i++)
         mPlatformColliders[i].Enable(this);
 
     mHomePos = mPos;
@@ -422,14 +427,14 @@ s32 daObjCvNewsLift_c::Render() {
     if (mResetTimer < OBJ_CV_NEWS_LIFT_RENDER_RESET_TIMER_FRAMES_LIMIT && (mResetTimer & 1))
         return 1;
     mModel.Render(0);
-    for (int i = 0; i < 4; i++)
+    for (int i = 0; i < OBJ_CV_NEWS_LIFT_NUM_PLATFORM_MODELS; i++)
         mPlatformModels[i].Render(0);
     return 1;
 }
 
 s32 daObjCvNewsLift_c::CleanupResources() {
     mMeshCollider.Disable();
-    for (int i = 0; i < 4; i++)
+    for (int i = 0; i < OBJ_CV_NEWS_LIFT_NUM_PLATFORM_COLLIDERS; i++)
         mPlatformColliders[i].Disable();
     gCvLiftButtonModelFile.Release();
     gCvLiftButtonCollisionFile.Release();
@@ -459,7 +464,7 @@ void daObjCvNewsLift_c::UpdateModelTransforms() {
     mModel.mat4x3 = gScratchMtx;
     mainMat = &mModel.mat4x3;
     offset = gNewsLiftPlatformOffsets;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < OBJ_CV_NEWS_LIFT_NUM_PLATFORM_YAWS; i++) {
         hang = *offset;
         if (mLoweredPlatform == i && !mBumped)
             hang.y -= FX32_CONST(30.0);

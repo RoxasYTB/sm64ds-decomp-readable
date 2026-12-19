@@ -81,6 +81,9 @@ enum daKrb_c_AssetId {
 #include "daStar_c.h"
 #include "Sublevel.h"
 
+/* Loop bounds: the number of entries each loop walks, named after the array it indexes. */
+#define KRB_NUM_KURIBO_ANIMATION_FILES 7
+
 /* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define KRB_ENTER_TUMBLE_BOUNCE_COUNTDOWN_FRAMES 60
 #define KRB_ACT_TUMBLE_BOUNCE_COUNTDOWN_FRAMES_LIMIT 60
@@ -1480,7 +1483,7 @@ int daKrb_c::CleanupResources() {
     if (mGoombaType == GOOMBA_LARGE)
         UnloadBlueCoinModel();
     gKuriboModelModelFile.Release();
-    for (i = 0; i < 7; ++i)
+    for (i = 0; i < KRB_NUM_KURIBO_ANIMATION_FILES; ++i)
         sKuriboAnimationFiles[i]->Release();
     if ((unsigned char)(mRewardType + 0xff) <= 1)
         UnloadSilverStarAndNumber();
@@ -1728,7 +1731,7 @@ int daKrb_c::InitResources() {
     }
 
     dExtSimpleModel_c::LoadFile(gKuriboModelModelFile);
-    for (i = 0; i < 7; i++)
+    for (i = 0; i < KRB_NUM_KURIBO_ANIMATION_FILES; i++)
         dExtFrameCtrl_c::LoadFile(*sKuriboAnimationFiles[i]);
 
     AddCap((unsigned char)(param1 & 0xf));

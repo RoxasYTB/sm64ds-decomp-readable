@@ -28,6 +28,9 @@
 #include "sound_data.h"
 #include "player_talk_ids.h"
 
+/* Loop bounds: the number of entries each loop walks, named after the array it indexes. */
+#define MKY_NUM_MONKEY_ANIM_FILES 10
+
 /* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define MKY_RETURN_TO_PERCH_RESET_TIMER_FRAMES 150
 #define MKY_ENTER_STATE10_ACTION_TIMER_FRAMES 30
@@ -1366,7 +1369,7 @@ s32 daMky_c::CleanupResources()
     gLuigiCapModelFile.Release();
     gWarioCapModelFile.Release();
     gMonkeyModelFile.Release();
-    for (i = 0; i < 10; i++)
+    for (i = 0; i < MKY_NUM_MONKEY_ANIM_FILES; i++)
         sMonkeyAnimFiles[i]->Release();
     return 1;
 }
@@ -1420,7 +1423,7 @@ s32 daMky_c::InitResources()
     dExtSimpleModel_c::LoadFile(gLuigiCapModelFile);
     dExtSimpleModel_c::LoadFile(gWarioCapModelFile);
     mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gMonkeyModelFile), 1, 1);
-    for (i = 0; i < 10; i++)
+    for (i = 0; i < MKY_NUM_MONKEY_ANIM_FILES; i++)
         dExtFrameCtrl_c::LoadFile(*sMonkeyAnimFiles[i]);
     if (mShadowModel.InitCylinder() == 0)
         return 0;

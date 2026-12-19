@@ -29,6 +29,10 @@
 #include "sound_data.h"
 #include "player_talk_ids.h"
 
+/* Loop bounds: the number of entries each loop walks, named after the array it indexes. */
+#define PG_RCER_NUM_ANIM_FILES 7
+#define PG_RCER_NUM_MODEL_FILES 3
+
 /* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define PG_RCER_STATE_SHOW_INIT_TEXT_TALK_WAIT_TIMER_FRAMES 90
 
@@ -146,10 +150,10 @@ int daPgRcer_c::InitResources()
 
     mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gOV019PenguinModelFile), 1, 1);
 
-    for (i = 0; i < 7; i++)
+    for (i = 0; i < PG_RCER_NUM_ANIM_FILES; i++)
         dExtFrameCtrl_c::LoadFile(*sPgRcerAnimFiles[i]);
 
-    for (int j = 0; j < 3; j++) {
+    for (int j = 0; j < PG_RCER_NUM_MODEL_FILES; j++) {
         SharedFilePtr *t = sPgRcerModelFiles[j];
         dExtAnmTexPat_c::LoadFile(*t);
         dExtAnmTexPat_c::Prepare(*(BMD_File *)gOV019PenguinModelFile.filePtr,
@@ -209,9 +213,9 @@ void daPgRcer_c::OnPendingDestroy()
 int daPgRcer_c::CleanupResources()
 {
     gOV019PenguinModelFile.Release();
-    for (int i = 0; i < 7; i++)
+    for (int i = 0; i < PG_RCER_NUM_ANIM_FILES; i++)
         sPgRcerAnimFiles[i]->Release();
-    for (int i = 0; i < 3; i++)
+    for (int i = 0; i < PG_RCER_NUM_MODEL_FILES; i++)
         sPgRcerModelFiles[i]->Release();
     return 1;
 }

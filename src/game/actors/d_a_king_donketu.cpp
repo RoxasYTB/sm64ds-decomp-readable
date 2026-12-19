@@ -132,6 +132,10 @@ enum daKing_Donketu_c_AssetId {
 #include "sound_data.h"
 #include "player_talk_ids.h"
 
+/* Loop bounds: the number of entries each loop walks, named after the array it indexes. */
+#define KING_DONKETU_NUM_FOOT_POS 2
+#define KING_DONKETU_NUM_WAYPOINTS 8
+
 /* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define KING_DONKETU_HANDLE_HIT_HIT_COOLDOWN_FRAMES 16
 #define KING_DONKETU_HANDLE_HIT_STATE_TIMER_FRAMES 30
@@ -1226,7 +1230,7 @@ int daKing_Donketu_c::UpdateHitReaction() {
         do {
             Particle::RunningSlidingDustAt(mFootPos[i].x, mFootPos[i].y, mFootPos[i].z);
             i++;
-        } while (i < 2);
+        } while (i < KING_DONKETU_NUM_FOOT_POS);
     }
     if (mNoGroundAhead == 1) {
         mHitsRemaining -= 1;
@@ -1380,7 +1384,7 @@ int daKing_Donketu_c::UpdateChase() {
             do {
                 Particle::RunningSlidingDustAt(mFootPos[i].x, mFootPos[i].y, mFootPos[i].z);
                 i++;
-            } while (i < 2);
+            } while (i < KING_DONKETU_NUM_FOOT_POS);
         }
         ApproachLinear(mHorzSpeed, 0, mStateParam);
         if (mPhase == CHASE_PHASE_BRAKE) {
@@ -1864,7 +1868,7 @@ int daKing_Donketu_c::InitResources()
     mSpawnPos.x = mPos.x;
     mSpawnPos.y = mPos.y;
     mSpawnPos.z = mPos.z;
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < KING_DONKETU_NUM_WAYPOINTS; i++) {
         mWaypointsA[i].x = mPos.x;
         mWaypointsA[i].y = mPos.y;
         mWaypointsA[i].z = mPos.z;

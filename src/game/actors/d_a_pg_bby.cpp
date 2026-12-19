@@ -20,6 +20,9 @@
 #include "sound_data.h"
 #include "player_talk_ids.h"
 
+/* Loop bounds: the number of entries each loop walks, named after the array it indexes. */
+#define PG_BBY_NUM_PENGUIN_BABY_ANIMATION_FILES 5
+
 /* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define PG_BBY_BEHAVIOR_RESPAWN_TIMER_FRAMES 900
 
@@ -89,7 +92,7 @@ s32 daPgBby_c::InitResources()
     BMD_File *f = dExtSimpleModel_c::LoadFile(gPenguinBabyModelFile);
     mAnmModel.SetFile(f, 1, -1);
     int i;
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < PG_BBY_NUM_PENGUIN_BABY_ANIMATION_FILES; i++) {
         dExtFrameCtrl_c::LoadFile(*gPenguinBabyAnimationFiles[i]);
     }
     if (mShadowModel.InitCylinder() == 0) return 0;
@@ -148,7 +151,7 @@ s32 daPgBby_c::CleanupResources()
     do {
         gPenguinBabyAnimationFiles[i]->Release();
         i++;
-    } while (i < 5);
+    } while (i < PG_BBY_NUM_PENGUIN_BABY_ANIMATION_FILES);
 
     return 1;
 }

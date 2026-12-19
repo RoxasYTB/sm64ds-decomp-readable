@@ -25,6 +25,10 @@
 #include "nitro/fx/fx_trig.h"
 #include "sound_data.h"
 
+/* Loop bounds: the number of entries each loop walks, named after the array it indexes. */
+#define PKN_NUM_ANIM_FILES 6
+#define PKN_NUM_POSE_BONES 5
+
 /* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define PKN_STATE_WAKE_STATE_TIMER_FRAMES_LIMIT 11
 #define PKN_STATE_DIE_STATE_TIMER_FRAMES_LIMIT 10
@@ -143,7 +147,7 @@ int daPkn_c::InitResources()
 {
     int i;
     Vector3 v;
-    for (i = 0; i < 6; i++)
+    for (i = 0; i < PKN_NUM_ANIM_FILES; i++)
         dExtFrameCtrl_c::LoadFile(*sPknAnimFiles[i]);
     LoadBlueCoinModel();
     dExtSimpleModel_c::LoadFile(gPakkunModelModelFile);
@@ -276,7 +280,7 @@ int daPkn_c::CleanupResources()
 {
     int i;
     gPakkunModelModelFile.Release();
-    for (i = 0; i < 6; i++)
+    for (i = 0; i < PKN_NUM_ANIM_FILES; i++)
         sPknAnimFiles[i]->Release();
     UnloadBlueCoinModel();
     gAbukuModelFile.Release();
@@ -709,7 +713,7 @@ void daPkn_c::UpdatePose()
     ang.z = 0;
     {
         ModelBone *bones = mAnmModel.data.bones;
-        for (i = 0; i < 5; i++)
+        for (i = 0; i < PKN_NUM_POSE_BONES; i++)
             ang.y += (s16)bones[sPoseBones[i]].rotY;
     }
 

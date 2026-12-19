@@ -48,6 +48,10 @@ enum daMoray_c_AssetId {
 #include "nitro/fx/fx.h"
 #include "nitro/fx/fx_cp.h"
 
+/* Loop bounds: the number of entries each loop walks, named after the array it indexes. */
+#define MORAY_NUM_SEGMENT_POS 7
+#define MORAY_NUM_SEGMENT_ANGLE 7
+
 /* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define MORAY_STATE_RETREAT_INIT_STATE_TIMER_FRAMES 100
 
@@ -513,7 +517,7 @@ void daMoray_c::UpdatePose() {
     ApproachLinear(this->mSegmentAngle[6], this->mSegmentAngle[7], 0x40);
     modelMtx = &this->mBlendAnmModel.mat4x3;
     this->mSegmentAngle[5] = this->mSegmentAngle[6];
-    for (int i = 0; i < 7; i++) {
+    for (int i = 0; i < MORAY_NUM_SEGMENT_POS; i++) {
         Matrix4x3 *dst;
         mSegmentPos[i].x = 0;
         mSegmentPos[i].y = 0;
@@ -737,7 +741,7 @@ s32 daMoray_c::InitResources()
         }
     }
 
-    for (i = 0; i < 7; i++) {
+    for (i = 0; i < MORAY_NUM_SEGMENT_ANGLE; i++) {
         /* array index form -> add r0,r4,ip,lsl#1 (not strength-reduced i*2) */
         mSegmentAngle[i] = 0;
         mSegmentAngle[7] = 0;

@@ -19,6 +19,9 @@
 #include "math/MtxStack.h"
 #include "math/CalcLib.h"
 
+/* Loop bounds: the number of entries each loop walks, named after the array it indexes. */
+#define OBJ_KURUMAJIKU_NUM_MOUNTED_ACTOR_IDS 4
+
 /* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
 #define OBJ_KURUMAJIKU_CLSN_SCALE 0x199
 
@@ -93,7 +96,7 @@ s32 daObjKurumajiku_c::Behavior() {
     int suppressed = (mFlags & MFLAG_OFF_SCREEN) != 0;
     if (suppressed)
         return 1;
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < OBJ_KURUMAJIKU_NUM_MOUNTED_ACTOR_IDS; i++) {
         if (mMountedActorIds[i]) {
             dActor_c *rider = dActor_c::FindWithID(mMountedActorIds[i]);
             if (rider) {
@@ -129,7 +132,7 @@ int daObjKurumajiku_c::InitResourcesFrom(Resources *resources, unsigned int ride
     UpdateClsnPosAndRot();
     file = dBgW_Kc::LoadFile(*resources->collision);
     mMeshCollider.SetFile((KCL_File *)file, mClsnMat, OBJ_KURUMAJIKU_CLSN_SCALE, mAngle.y, *resources->clps);
-    for (i = 0; i < 4; i++) {
+    for (i = 0; i < OBJ_KURUMAJIKU_NUM_MOUNTED_ACTOR_IDS; i++) {
         mMountedActorIds[i] = 0;
         dActor_c *rider = dActor_c::Spawn(riderActorID, 0, mPos, 0, mAreaId, -1);
         if (rider != 0)

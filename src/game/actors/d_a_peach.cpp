@@ -23,6 +23,9 @@
 #include "nitro/fx/fx_cp.h"
 #include "player_talk_ids.h"
 
+/* Loop bounds: the number of entries each loop walks, named after the array it indexes. */
+#define PEACH_NUM_ANIMATION_FILES 7
+
 /* Message ids handed to ShowMessage, named after the function that shows each. */
 #define PEACH_MSG_STATE3 0xd0
 
@@ -318,7 +321,7 @@ int daPeach_c::CleanupResources() {
     do {
         sPeachAnimationFiles[i]->Release();
         i++;
-    } while (i < 7);
+    } while (i < PEACH_NUM_ANIMATION_FILES);
     return 1;
 }
 
@@ -349,7 +352,7 @@ int daPeach_c::Behavior() {
 int daPeach_c::InitResources() {
     BMD_File *f = dExtSimpleModel_c::LoadFile(gPeachModelFile);
     mAnmModel.SetFile(f, 1, -1);
-    for (int i = 0; i < 7; i++)
+    for (int i = 0; i < PEACH_NUM_ANIMATION_FILES; i++)
         dExtFrameCtrl_c::LoadFile(*sPeachAnimationFiles[i]);
     if (mShadowModel.InitCylinder() == 0)
         return 0;

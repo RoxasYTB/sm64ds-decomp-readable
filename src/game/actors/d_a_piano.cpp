@@ -29,6 +29,9 @@
 #include "math/MtxStack.h"
 #include "sound_data.h"
 
+/* Loop bounds: the number of entries each loop walks, named after the array it indexes. */
+#define PIANO_NUM_CYLINDER_CLSN 2
+
 /* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define PIANO_INIT_STATE_ATTACK_ATTACK_TIMER_FRAMES 30
 
@@ -215,7 +218,7 @@ void daPiano_c::StateSearch() {
     this->mCylinderClsn[0].pos = this->mPos;
     this->mCylinderClsn[1].pos = tip;
 
-    for (j = 0; j < 2; j++) {
+    for (j = 0; j < PIANO_NUM_CYLINDER_CLSN; j++) {
         this->mCylinderClsn[j].radius = FX32_CONST(155);
         this->mCylinderClsn[j].Clear();
     }
@@ -250,7 +253,7 @@ void daPiano_c::StateAttack() {
 
     this->mHorzSpeed = FX32_CONST(5);
     victim = 0;
-    for (i = 0; i < 2; i++) {
+    for (i = 0; i < PIANO_NUM_CYLINDER_CLSN; i++) {
         int id = this->mCylinderClsn[i].otherOwner;
         if (id != 0) {
             victim = static_cast<daPly_c *>(dActor_c::FindWithID(id));
@@ -298,7 +301,7 @@ void daPiano_c::StateAttack() {
     this->mCylinderClsn[0].pos = this->mPos;
     this->mCylinderClsn[1].pos = tip;
 
-    for (k = 0; k < 2; k++) {
+    for (k = 0; k < PIANO_NUM_CYLINDER_CLSN; k++) {
         this->mCylinderClsn[k].radius = FX32_CONST(155);
         this->mCylinderClsn[k].Clear();
         if (this->ClosestPlayer()->mIsVanish == 0)

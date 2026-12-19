@@ -25,6 +25,9 @@ enum daObjFl_KomaU_c_AssetId { ASSET_FL_KOMA_U_BMD = 0x05f7, ASSET_FL_KOMA_U_KCL
 #include "math/MtxStack.h"
 #include "math/CalcLib.h"
 
+/* Loop bounds: the number of entries each loop walks, named after the array it indexes. */
+#define OBJ_FL_KOMA_U_NUM_COLLIDERS 8
+
 /* Scale handed to the mesh collider's SetFile: 0x199 / 4096, a little under 0.1. */
 #define OBJ_FL_KOMA_U_CLSN_SCALE 0x199
 
@@ -133,7 +136,7 @@ s32 daObjFl_KomaU_c::InitResources() {
     int i;
 
     mModel.SetFile(dExtSimpleModel_c::LoadFile(*sFlKomaUFiles.model), 1, -1);
-    for (i = 0; i < 8; i++)
+    for (i = 0; i < OBJ_FL_KOMA_U_NUM_COLLIDERS; i++)
         mColliders[i].Init(mPos, FX32_CONST(75), FX32_CONST(150), DCC_CHAR_MOVEMENT | DCC_ENEMY, 0);
     UpdateModelPosAndRotY();
     UpdateClsnPosAndRot();

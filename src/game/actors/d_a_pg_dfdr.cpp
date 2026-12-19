@@ -46,6 +46,9 @@ enum daPgDfdr_c_AssetId {
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 
+/* Loop bounds: the number of entries each loop walks, named after the array it indexes. */
+#define PG_DFDR_NUM_ANIMATION_FILES 3
+
 /* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define PG_DFDR_INIT_STATE_TURN_TIMER_FRAMES 20
 
@@ -104,7 +107,7 @@ s32 daPgDfdr_c::InitResources() {
     file = dExtSimpleModel_c::LoadFile(gPenguinModelFile);
     mAnmModel.SetFile((BMD_File *)file, 1, -1);
 
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < PG_DFDR_NUM_ANIMATION_FILES; i++) {
         SharedFilePtr *anim = sPgDfdrAnimationFiles[i];
         dExtFrameCtrl_c::LoadFile(*anim);
     }
@@ -173,7 +176,7 @@ void daPgDfdr_c::OnPendingDestroy() {}
 s32 daPgDfdr_c::CleanupResources() {
     int i;
     gPenguinModelFile.Release();
-    for (i = 0; i < 3; i++) {
+    for (i = 0; i < PG_DFDR_NUM_ANIMATION_FILES; i++) {
         sPgDfdrAnimationFiles[i]->Release();
     }
     gPgDfdrPenguinWait1TextureSequenceFile.Release();

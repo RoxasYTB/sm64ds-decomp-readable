@@ -31,6 +31,9 @@ enum daKirai_c_AssetId { ASSET_KOOPA_BOMB_BMD = 0x0382 };
 #include "nitro/fx/fx.h"
 #include "sound_data.h"
 
+/* Loop bounds: the number of entries each loop walks, named after the array it indexes. */
+#define KIRAI_NUM_OTHER_BOMB_IDS 8
+
 /* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define KIRAI_STATE_EXPLODING_TIMER_FRAMES_LIMIT 28
 #define KIRAI_STATE_SWELLING_TIMER_FRAMES_LIMIT 28
@@ -88,7 +91,7 @@ void daKirai_c::Disarm() {
     mdCcAcPos_c.flags |= DCC_DISABLED;
     mStateIndex = STATE_SPENT;
     a = 0;
-    for (i = 0; i < 8; i++)
+    for (i = 0; i < KIRAI_NUM_OTHER_BOMB_IDS; i++)
         mOtherBombIDs[i] = 0;
     j = 0;
     id = 0x11c;
@@ -180,7 +183,7 @@ void daKirai_c::StateSpent() {
     best = Vec3_Dist(&mPos, &v);
     bestActor = this;
 
-    for (i = 0; i < 8; i++) {
+    for (i = 0; i < KIRAI_NUM_OTHER_BOMB_IDS; i++) {
         int id = mOtherBombIDs[i];
         if (id == 0)
             continue;

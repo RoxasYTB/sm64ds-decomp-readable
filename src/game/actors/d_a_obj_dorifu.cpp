@@ -29,6 +29,10 @@
 #include "math/CalcLib.h"
 #include "math/MtxStack.h"
 
+/* Loop bounds: the number of entries each loop walks, named after the array it indexes. */
+#define OBJ_DORIFU_NUM_PLANK_CLSN 5
+#define OBJ_DORIFU_NUM_PLANK_MODELS 5
+
 /* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define OBJ_DORIFU_BEHAVIOR_STEP_TIMER_FRAMES 2
 #define OBJ_DORIFU_INIT_RESOURCES_STEP_TIMER_FRAMES 2
@@ -140,7 +144,7 @@ s32 daObjDorifu_c::Behavior() {
         break;
     }
 
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < OBJ_DORIFU_NUM_PLANK_CLSN; i++) {
         if (i == mActivePlank) {
             if (!mPlankClsn[i].IsEnabled())
                 mPlankClsn[i].Enable(this);
@@ -164,7 +168,7 @@ s32 daObjDorifu_c::InitResources(daObjDorifuResources *resources) {
     dBgW_KcMbg *clsn;
     daObjDorifuResources *clsnResource = resources;
 
-    for (i = 0; i < 5; ++i)
+    for (i = 0; i < OBJ_DORIFU_NUM_PLANK_MODELS; ++i)
         mPlankModels[i].SetFile(dExtSimpleModel_c::LoadFile(*resources[i].modelFile), 1, -1);
 
     mActivePlank = 4;

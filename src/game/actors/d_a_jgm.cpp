@@ -37,6 +37,10 @@ enum d_a_jgm_AssetId {
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
+/* Loop bounds: the number of entries each loop walks, named after the array it indexes. */
+#define JGM_NUM_ANIM_FILES 2
+#define JGM_NUM_TEX_SEQ_FILES 2
+
 /* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define JGM_ENTER_HOVER_STATE_TIMER_FRAMES 150
 #define JGM_UPDATE_HOVER_STATE_TIMER_FRAMES 150
@@ -112,9 +116,9 @@ s32 daJgm_c::InitResources()
     mAnmModel.SetFile(bodyFile, 1, 1);
     BMD_File *heldFile = dExtSimpleModel_c::LoadFile(gPaipoModelFile);
     mModel.SetFile(heldFile, 1, 1);
-    for (int i = 0; i < 2; i++)
+    for (int i = 0; i < JGM_NUM_ANIM_FILES; i++)
         dExtFrameCtrl_c::LoadFile(*sJgmAnimFiles[i]);
-    for (int i = 0; i < 2; i++) {
+    for (int i = 0; i < JGM_NUM_TEX_SEQ_FILES; i++) {
         TexSeqFile *t = sJgmTexSeqFiles[i];
         dExtAnmTexPat_c::LoadFile(*t);
         dExtAnmTexPat_c::Prepare(*(BMD_File *)gJugemModelFile.filePtr, *(BTP_File *)t->filePtr);
@@ -176,10 +180,10 @@ s32 daJgm_c::CleanupResources()
     gPaipoModelFile.Release();
     gTogezoModelFile.Release();
 
-    for (int i = 0; i < 2; i++)
+    for (int i = 0; i < JGM_NUM_ANIM_FILES; i++)
         sJgmAnimFiles[i]->Release();
 
-    for (int i = 0; i < 2; i++)
+    for (int i = 0; i < JGM_NUM_TEX_SEQ_FILES; i++)
         sJgmTexSeqFiles[i]->Release();
 
     return 1;

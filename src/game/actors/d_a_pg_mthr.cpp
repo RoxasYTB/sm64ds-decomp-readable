@@ -42,6 +42,10 @@ enum d_a_pg_mthr_AssetId {
 #include "math/MtxStack.h"
 #include "player_talk_ids.h"
 
+/* Loop bounds: the number of entries each loop walks, named after the array it indexes. */
+#define PG_MTHR_NUM_ANIM_FILES 2
+#define PG_MTHR_NUM_TEX_PAT_FILES 2
+
 /* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define PG_MTHR_STATE_TALK_ENTER_TALK_TIMER_FRAMES 60
 
@@ -111,9 +115,9 @@ int daPgMthr_c::InitResources()
 {
     BMD_File *m = dExtSimpleModel_c::LoadFile(gPgMthrPenguinModelFile);
     mAnmModel.SetFile(m, 1, 1);
-    for (int i = 0; i < 2; i++)
+    for (int i = 0; i < PG_MTHR_NUM_ANIM_FILES; i++)
         dExtFrameCtrl_c::LoadFile(*sPgMthrAnimFiles[i]);
-    for (int i = 0; i < 2; i++) {
+    for (int i = 0; i < PG_MTHR_NUM_TEX_PAT_FILES; i++) {
         SharedFilePtr *t = sPgMthrTexPatFiles[i];
         dExtAnmTexPat_c::LoadFile(*t);
         dExtAnmTexPat_c::Prepare(*(BMD_File *)gPgMthrPenguinModelFile.filePtr, *(BTP_File *)t->filePtr);
@@ -174,9 +178,9 @@ void daPgMthr_c::OnPendingDestroy()
 int daPgMthr_c::CleanupResources()
 {
     gPgMthrPenguinModelFile.Release();
-    for (int i = 0; i < 2; i++)
+    for (int i = 0; i < PG_MTHR_NUM_ANIM_FILES; i++)
         sPgMthrAnimFiles[i]->Release();
-    for (int i = 0; i < 2; i++)
+    for (int i = 0; i < PG_MTHR_NUM_TEX_PAT_FILES; i++)
         sPgMthrTexPatFiles[i]->Release();
     return 1;
 }
