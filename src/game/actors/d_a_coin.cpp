@@ -1035,7 +1035,7 @@ extern "C" SpawnInfo<daCoin_c> g_profile_RED_COIN = {
     daCoin_c_classInit_RED_COIN,
     0x0121,
     0x009b,
-    0x08000002,
+    ACTOR_FLAG_SPAWN_IF_DEAD | 0x00000002,
     0x00028000,
     0x00028000,
     0x01800000,

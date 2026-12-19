@@ -377,7 +377,7 @@ int daMip_c::StateReleasedMain()
             return 1;
     }
 
-    if ((mdCcAc_c.hitFlags & 0x8000000) != 0) {
+    if ((mdCcAc_c.hitFlags & DCC_TOUCHED) != 0) {
         o = static_cast<daPly_c *>(dActor_c::FindWithID(mdCcAc_c.otherOwner));
         if (o != 0) {
             if (IsPlayerActor(o)) {
@@ -400,7 +400,7 @@ int daMip_c::StateReleasedInit()
     mVertAccel = -0x1000;
     mCatchState = 1;
     mdCcAc_c.vulnFlags &= ~DCC_GRAB;
-    mdCcAc_c.flags |= 0x4000000;
+    mdCcAc_c.flags |= DCC_TOUCH;
     mdCcAc_c.radius = FX32_CONST(120);
     mdCcAc_c.vulnFlags &= ~DCC_YOSHI_TONGUE;
     mAnmModel.SetAnim((BCA_File *)gMipWaitAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);

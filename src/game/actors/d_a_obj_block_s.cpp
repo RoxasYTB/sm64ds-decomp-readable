@@ -1042,7 +1042,7 @@ void daObjBlockS_c::UpdateModelMatrix() {
                 Matrix4x3 *carry = UpdateCarry(*mHoldingPlayer, mCarryOffset);
                 mModel.mat4x3 = *carry;
             }
-            mFlags |= 0x4000000;
+            mFlags |= ACTOR_UPDATE_MASK_STAR_CUTSCENE;
             return;
         }
     }
@@ -1057,7 +1057,7 @@ void daObjBlockS_c::UpdateModelMatrix() {
         mCarryOffset.y = 0;
         mCarryOffset.z = 0;
         if (mWithMeshClsn.IsOnGround() != 0) {
-            mFlags &= ~0x4000000;
+            mFlags &= ~ACTOR_UPDATE_MASK_STAR_CUTSCENE;
         }
     }
 }
@@ -1118,7 +1118,7 @@ int daObjBlockS_c::Behavior()
     int x, y, z;
 
     b1 = ((mFlags & 0x4000000) != 0);
-    if (b1 != 0 && (gNextActorUpdateMask & 0x4000000) && mHoldingPlayer) {
+    if (b1 != 0 && (gNextActorUpdateMask & ACTOR_UPDATE_MASK_STAR_CUTSCENE) && mHoldingPlayer) {
         mHoldingPlayer->DropActor();
     }
 

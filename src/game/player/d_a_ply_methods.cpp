@@ -4788,7 +4788,7 @@ int daPly_c::UpdateEvent() {
         }
     case 1:
         mFlags |= 0x800000;
-        gNextActorUpdateMask |= 0x800000;
+        gNextActorUpdateMask |= ACTOR_UPDATE_MASK_TALK;
         mEventWait = 10;
         mEventStep++;
         break;
@@ -4809,7 +4809,7 @@ int daPly_c::UpdateEvent() {
         }
         mEventStep++;
         mFlags &= ~0x800000;
-        gNextActorUpdateMask &= ~0x800000;
+        gNextActorUpdateMask &= ~ACTOR_UPDATE_MASK_TALK;
         if (mEventId >= 7) {
             p->mFlags &= ~8;
         }
@@ -4828,7 +4828,7 @@ int daPly_c::UpdateEvent() {
         mEventId = 0;
         mEventStep = 0;
         mFlags &= ~0x800000;
-        gNextActorUpdateMask &= ~0x800000;
+        gNextActorUpdateMask &= ~ACTOR_UPDATE_MASK_TALK;
         break;
     }
 
@@ -4971,7 +4971,7 @@ int daPly_c::St_Talk_Cleanup() {
         mTalkActor = 0;
     }
     mFlags &= ~0x800000;
-    gNextActorUpdateMask &= ~0x800000;
+    gNextActorUpdateMask &= ~ACTOR_UPDATE_MASK_TALK;
     gCamera->mFlags &= ~8;
     if (mPlayMusicAfterTalk) {
         Sound::LoadAndSetMusic_Layer1(NCS_BGM_SHIRO);
@@ -5017,7 +5017,7 @@ int daPly_c::St_Talk_Main() {
         if (p != 0)
             p->mFlags |= 0x800000;
         mFlags |= 0x800000;
-        gNextActorUpdateMask |= 0x800000;
+        gNextActorUpdateMask |= ACTOR_UPDATE_MASK_TALK;
         mNoCtrlKind = 1;
     }
 
@@ -6985,7 +6985,7 @@ int daPly_c::UpdateFirstChange() {
             if (o != 0) {
                 ((dActor_c *)o)->mFlags &= ~0x800000;
             }
-            gNextActorUpdateMask |= 0x800000;
+            gNextActorUpdateMask |= ACTOR_UPDATE_MASK_TALK;
             Message::OpenMessage(sFirstChangeMessages[this->param1]);
             mStateArg = 1;
             return 1;
@@ -6993,7 +6993,7 @@ int daPly_c::UpdateFirstChange() {
     } else {
         char* o;
         if (gMsgBoxOpen != 0) return 1;
-        gNextActorUpdateMask &= ~0x800000;
+        gNextActorUpdateMask &= ~ACTOR_UPDATE_MASK_TALK;
         mFlags &= ~0x800000;
         o = (char *)mTalkActor;
         if (o != 0) {
@@ -7319,7 +7319,7 @@ int daPly_c::WaitNoControlMessage() {
     extern int gNextActorUpdateMask;
     if (gMsgBoxOpen != 0) return 1;
     mFlags &= ~0x800000;
-    gNextActorUpdateMask &= ~0x800000;
+    gNextActorUpdateMask &= ~ACTOR_UPDATE_MASK_TALK;
     if (this->FinishedAnim()) {
         if (mIsUnderwater != 0)
             this->ChangeState(St_Swim);
@@ -7379,7 +7379,7 @@ int daPly_c::UpdateCollectEnd() {
         mStateStep = PLAYER_NOCTRL_STEP_OPEN_MESSAGE;
         this->mSpeed.y = 0;
         mFlags |= 0x800000;
-        gNextActorUpdateMask |= 0x800000;
+        gNextActorUpdateMask |= ACTOR_UPDATE_MASK_TALK;
         return 0;
     }
 
@@ -20697,7 +20697,7 @@ void daPly_c::InitBodyClsn() {
     v.x = sBodyClsnOffset[0];
     v.y = sBodyClsnOffset[1];
     v.z = sBodyClsnOffset[2];
-    mdCcAcPos_c.Init(this, v, FX32_CONST(40), FX32_CONST(150), DCC_CHAR_BODY | DCC_PLAYER, 0x4f3ffe0);
+    mdCcAcPos_c.Init(this, v, FX32_CONST(40), FX32_CONST(150), DCC_CHAR_BODY | DCC_PLAYER, DCC_TOUCH | DCC_PLAYER_INTERACT | DCC_PLAYER | DCC_ENEMY | DCC_COLLECTABLE | DCC_YOSHI_TONGUE | DCC_EXPLOSION | DCC_EGG | DCC_GRAB | DCC_DIVE | DCC_SLIDE_KICK | DCC_BREAKDANCE | DCC_KICK | DCC_PUNCH | DCC_GROUND_POUND | 0x00030800);
 }
 
 /* Writes the head (bone 15) and spine (bone 8) rotations, reads bone 1's

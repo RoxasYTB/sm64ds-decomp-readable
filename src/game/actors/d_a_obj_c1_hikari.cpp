@@ -82,7 +82,7 @@ int daObjC1Hikari_c::InitResources() {
     if (gSaveBlock.file.flags1 & 0x80000000)
         return 0;
     mModel.SetFile((BMD_File *)gC1HikariModelFile.filePtr, 1, 0x13);
-    mCylinder.Init(this, mPos, FX32_CONST(240), FX32_CONST(140), 0x4800002, 0);
+    mCylinder.Init(this, mPos, FX32_CONST(240), FX32_CONST(140), DCC_TOUCH | DCC_PLAYER_INTERACT | DCC_CHAR_MOVEMENT, 0);
     UpdateModelTransform();
     return 1;
 }
@@ -129,7 +129,7 @@ int daObjC1Hikari_c::Behavior() {
             break;
         }
     } else {
-        if (mCylinder.hitFlags & 0x8000000) {
+        if (mCylinder.hitFlags & DCC_TOUCHED) {
             dActor_c *o = dActor_c::FindWithID(mCylinder.otherOwner);
             if (o) {
                 if (IsPlayerActor(o)) {

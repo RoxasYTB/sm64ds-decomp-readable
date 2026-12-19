@@ -144,7 +144,7 @@ s32 daRedBombhei_c::InitResources()
     mAnmModel.SetFile(modelFile, 1, -1);
     mShadowModel.InitCylinder();
     dExtFrameCtrl_c::LoadFile(gRedBombheiWaitAnimFile);
-    mdCcAc_c.Init(this, FX32_CONST(140), FX32_CONST(140), 0x4200004, 0);
+    mdCcAc_c.Init(this, FX32_CONST(140), FX32_CONST(140), DCC_TOUCH | DCC_ENEMY | DCC_CHAR_PROJECTILE, 0);
     ChangeState(STATE_IDLE);
     mShutterID = 0;
 
@@ -399,7 +399,7 @@ void daRedBombhei_c::EnterIdle() {
 /* State 0 update: start talking when a player walks into the talk cylinder. */
 void daRedBombhei_c::UpdateIdle() {
     dActor_c *other;
-    if ((this->mdCcAc_c.hitFlags & 0x8000000) == 0)
+    if ((this->mdCcAc_c.hitFlags & DCC_TOUCHED) == 0)
         return;
     other = dActor_c::FindWithID(this->mdCcAc_c.otherOwner);
     if (other == 0)

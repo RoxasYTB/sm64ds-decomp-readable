@@ -145,7 +145,7 @@ int daObjSwitch_c::InitResources()
     mHomeAreaId = mAreaId;
 
     if (IsStarSwitch(this)) {
-        mFlags |= 0x4000000;
+        mFlags |= ACTOR_UPDATE_MASK_STAR_CUTSCENE;
         mSwitchType = 2;
         mStarID = param1;
         if (mStarID == 0xff)
@@ -231,7 +231,7 @@ int daObjSwitch_c::Behavior()
         }
     }
 
-    if ((gNextActorUpdateMask & 0x4000000) == 0) {
+    if ((gNextActorUpdateMask & ACTOR_UPDATE_MASK_STAR_CUTSCENE) == 0) {
         mTimer++;
     }
     CallStateBehavior();
@@ -245,7 +245,7 @@ int daObjSwitch_c::Behavior()
             v = mMusicVolume;
             if (v != 64) {
                 if (v == 127) {
-                    if ((gNextActorUpdateMask & 0x4000000) == 0) {
+                    if ((gNextActorUpdateMask & ACTOR_UPDATE_MASK_STAR_CUTSCENE) == 0) {
                         mMusicFadeDone = Sound::ChangeMusicVolume(v, 0x64cc);
                     }
                 }
@@ -366,7 +366,7 @@ void daObjSwitch_c::StateTickingMain() {
         }
     }
     diff = mTimeLimit - mTimer;
-    if (!(gNextActorUpdateMask & 0x4000000)) {
+    if (!(gNextActorUpdateMask & ACTOR_UPDATE_MASK_STAR_CUTSCENE)) {
         if (diff == 45) {
             mTickSoundHandle = 0;
         } else if (diff < 45) {

@@ -161,7 +161,7 @@ extern "C" SpawnInfo<daObj1UpLogo_c> g_profile_OBJ_1UPLOGO = {
     daObj1UpLogo_c_classInit,
     0x014b,     /* behavior priority */
     0x014d,     /* render priority */
-    0x04800000, /* actorFlags */
+    ACTOR_UPDATE_MASK_STAR_CUTSCENE | ACTOR_UPDATE_MASK_TALK, /* actorFlags */
     0,
     0x0000a000,
     0,

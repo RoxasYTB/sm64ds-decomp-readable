@@ -181,7 +181,7 @@ int daObjTatefuda_c::InitResources()
     KCL_File *kf = dBgW_Kc::LoadFile(SignPost_ClsnFile);
     mMeshCollider.SetFile(kf, mClsnMat, 0x199, mAngle.y, gTatefudaClps);
 
-    mdCcAc_c.Init(this, FX32_CONST(100), FX32_CONST(100), 0x4800002, DCC_GRAB | DCC_FIRE);
+    mdCcAc_c.Init(this, FX32_CONST(100), FX32_CONST(100), DCC_TOUCH | DCC_PLAYER_INTERACT | DCC_CHAR_MOVEMENT, DCC_GRAB | DCC_FIRE);
 
     mPoundsLeft = 2;
     mHomePos.x = mPos.x;
@@ -240,10 +240,10 @@ int daObjTatefuda_c::Behavior()
     struct Vector3 vec, vec2;
 
     {
-        enum Bool b = (enum Bool)((mFlags & 0x4000000) != 0);
+        enum Bool b = (enum Bool)((mFlags & ACTOR_UPDATE_MASK_STAR_CUTSCENE) != 0);
         /* Bit 0x4000000 of mFlags and of the global word; neither is named
            yet. */
-        if (b != FALSE && (gNextActorUpdateMask & 0x4000000) && mHoldingPlayer != 0)
+        if (b != FALSE && (gNextActorUpdateMask & ACTOR_UPDATE_MASK_STAR_CUTSCENE) && mHoldingPlayer != 0)
             mHoldingPlayer->DropActor();
     }
 
@@ -255,12 +255,12 @@ int daObjTatefuda_c::Behavior()
             AttachToHolder();
             mClipRadius = FX32_CONST(32);
             fp = &mFlags;
-            *fp = *fp | 0x4000000;
+            *fp = *fp | ACTOR_UPDATE_MASK_STAR_CUTSCENE;
         } else {
             u32 *fp;
             mClipRadius = FX32_CONST(16);
             fp = &mFlags;
-            *fp = *fp & ~0x4000000;
+            *fp = *fp & ~ACTOR_UPDATE_MASK_STAR_CUTSCENE;
         }
     }
 
@@ -428,7 +428,7 @@ void daObjTatefuda_c::InitThrown()
     {
         u32 *p = &mdCcAc_c.flags;
         *p |= 0x2000;
-        *p &= ~0x4000000;
+        *p &= ~ACTOR_UPDATE_MASK_STAR_CUTSCENE;
     }
 }
 
@@ -732,7 +732,7 @@ int daObjTatefuda_c::TryStartTalk() {
     unsigned int id = mdCcAc_c.otherOwner;
     if (id == 0)
         return 0;
-    if ((mdCcAc_c.hitFlags & 0x8000000) == 0)
+    if ((mdCcAc_c.hitFlags & DCC_TOUCHED) == 0)
         return 0;
     if (mPoundsLeft == 0)
         return 0;
@@ -1024,7 +1024,7 @@ void daObjTatefuda_c::Reset()
   UpdateShadowMatrix();
   SetState(STATE_IDLE);
   mMegaKnockback = 0;
-  mdCcAc_c.Init(this, FX32_CONST(100), FX32_CONST(100), 0x4800002, DCC_GRAB | DCC_FIRE);
+  mdCcAc_c.Init(this, FX32_CONST(100), FX32_CONST(100), DCC_TOUCH | DCC_PLAYER_INTERACT | DCC_CHAR_MOVEMENT, DCC_GRAB | DCC_FIRE);
   if (mMeshCollider.IsEnabled()) {
       mMeshCollider.Disable();
   }

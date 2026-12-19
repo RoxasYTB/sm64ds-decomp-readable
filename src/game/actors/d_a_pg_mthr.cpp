@@ -112,7 +112,7 @@ int daPgMthr_c::InitResources()
     if (mShadowModel.InitCylinder() == 0)
         return 0;
     /* Cylinder 260 x 300. Flags 0x4800004 / vuln 0x900000. */
-    mdCcAc_c.Init(this, FX32_CONST(260), FX32_CONST(300), 0x4800004, DCC_COLLECTABLE | DCC_PLAYER_INTERACT);
+    mdCcAc_c.Init(this, FX32_CONST(260), FX32_CONST(300), DCC_TOUCH | DCC_PLAYER_INTERACT | DCC_CHAR_PROJECTILE, DCC_COLLECTABLE | DCC_PLAYER_INTERACT);
     ChangeState(STATE_STAND);
     mVertAccel = -FX32_CONST(2);
     mTerminalVelocity = -FX32_CONST(60);

@@ -161,7 +161,7 @@ extern "C" SpawnInfo<daObj_volcanoCannon_c> g_profile_OBJ_VOLCANO_CANNON = {
     0x00000002,
     0x00010000,
     0x00060000,
-    0x04000000,
+    ACTOR_UPDATE_MASK_STAR_CUTSCENE,
     0x00000000};
 
 #pragma explicit_zero_data on

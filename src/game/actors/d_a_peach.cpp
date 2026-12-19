@@ -269,7 +269,7 @@ static inline int IsPlayerActor(dActor_c *actor) {
 /* The same liveness question IsTouchingPlayer asks, written out here
  * instead of called -- the ROM inlines it at this one site. */
 int daPeach_c::InitState3() {
-    if (mCylinder.hitFlags & 0x8000000) {
+    if (mCylinder.hitFlags & DCC_TOUCHED) {
         dActor_c *a = dActor_c::FindWithID(mCylinder.otherOwner);
         if (a) {
             if (IsPlayerActor(a)) {
@@ -347,7 +347,7 @@ int daPeach_c::InitResources() {
         dExtFrameCtrl_c::LoadFile(*sPeachAnimationFiles[i]);
     if (mShadowModel.InitCylinder() == 0)
         return 0;
-    mCylinder.Init(this, FX32_CONST(144), FX32_CONST(192), 0x4800004, 0);
+    mCylinder.Init(this, FX32_CONST(144), FX32_CONST(192), DCC_TOUCH | DCC_PLAYER_INTERACT | DCC_CHAR_PROJECTILE, 0);
     mWithMeshClsn.Init(this, FX32_CONST(64), FX32_CONST(64), (Vector3_16 *)0, (Vector3_16 *)0);
     mVertAccel = -FX32_CONST(2);
     mTerminalVelocity = -FX32_CONST(60);

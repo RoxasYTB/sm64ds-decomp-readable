@@ -394,7 +394,7 @@ daKpaTail_c *daKpaTail_c_classInit(void) {
 }
 
 extern "C" SpawnInfo<daKpa_c> g_profile_KOOPA = {
-    daKpa_c_classInit, 0x0117, 0x008f, 0x04000000, 0x00064000, 0x00064000, 0x01000000, 0x01000000};
+    daKpa_c_classInit, 0x0117, 0x008f, ACTOR_UPDATE_MASK_STAR_CUTSCENE, 0x00064000, 0x00064000, 0x01000000, 0x01000000};
 extern "C" SpawnInfo<daKpaTail_c> g_profile_KOOPATAIL = {daKpaTail_c_classInit,
                                                          0x0116,
                                                          0x008e,

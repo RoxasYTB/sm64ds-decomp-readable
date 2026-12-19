@@ -209,7 +209,7 @@ void daObjIceBlock_c::ReleaseStar() {
     u32 spawnParam = (u8)(param1 & 15) | 0x20;
     dActor_c::Spawn(kStarBaseActorID, spawnParam, pos, &rot, mAreaId, -1);
     mContainedActor = dActor_c::Spawn(kStarActorID, spawnParam, pos, &rot, mAreaId, -1);
-    mFlags |= 0x4000000;
+    mFlags |= ACTOR_UPDATE_MASK_STAR_CUTSCENE;
 }
 
 /* NOT WRITTEN HERE ON PURPOSE. The inline destructor in the header

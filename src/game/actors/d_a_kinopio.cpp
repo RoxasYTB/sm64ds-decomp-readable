@@ -235,7 +235,7 @@ void daKinopio_c::St_Talk_Init()
 
 void daKinopio_c::St_Idle_Main()
 {
-    if ((mCollider.hitFlags & 0x08000000) == 0)
+    if ((mCollider.hitFlags & DCC_TOUCHED) == 0)
         return;
 
     void *actor = dActor_c::FindWithID(mCollider.otherOwner);
@@ -473,7 +473,7 @@ int daKinopio_c::InitResources()
     dExtFrameCtrl_c::LoadFile(gKinopioTalkAnimFile);
     mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gKinopioModelFile), 1, 0x16);
     mShadowModel.InitCylinder();
-    mCollider.Init(this, FX32_CONST(120), FX32_CONST(140), 0x4200004, 0);
+    mCollider.Init(this, FX32_CONST(120), FX32_CONST(140), DCC_TOUCH | DCC_ENEMY | DCC_CHAR_PROJECTILE, 0);
     mOpacity = 255;
     mTargetOpacity = 255;
     mMessageID = param1;

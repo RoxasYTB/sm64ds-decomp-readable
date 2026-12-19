@@ -72,7 +72,7 @@ extern "C" SpawnInfo<daObjNumber_c> g_profile_OBJ_NUMBER = {
     daObjNumber_c_classInit,
     0x014a,     /* behavior priority */
     0x014c,     /* render priority */
-    0x04800000, /* actorFlags */
+    ACTOR_UPDATE_MASK_STAR_CUTSCENE | ACTOR_UPDATE_MASK_TALK, /* actorFlags */
     0,
     0x0000a000,
     0,
@@ -162,7 +162,7 @@ s32 daObjNumber_c::Behavior() {
 s32 daObjNumber_c::Render() {
     /* While gNextActorUpdateMask bit 0x4000000 is set, a power star (0xb2) of
        kind 6 at camera step 0x64 removes the popup. */
-    if (gNextActorUpdateMask & 0x4000000) {
+    if (gNextActorUpdateMask & ACTOR_UPDATE_MASK_STAR_CUTSCENE) {
         daStar_c *a = 0;
         for (;;) {
             if ((a = (daStar_c *)FindWithActorID(ACTOR_STAR, a)) == 0)

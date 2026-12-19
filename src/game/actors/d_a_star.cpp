@@ -107,7 +107,7 @@ enum {
 
 /* Set in an actor's mFlags, in the touching player's mFlags and in the global
    word gNextActorUpdateMask for as long as a star's collection cutscene runs. */
-enum { CUTSCENE_FLAG = 0x4000000 };
+enum { CUTSCENE_FLAG = ACTOR_UPDATE_MASK_STAR_CUTSCENE };
 
 extern "C" {
 /* dExtAnmModel_c::SetAnim, called with a scalar speed. */

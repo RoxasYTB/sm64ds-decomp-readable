@@ -128,7 +128,7 @@ int daObjKanban_c::Behavior() {
         Vector3 opos;
         int isPlayer;
 
-        if ((mdCcAcPos_c.hitFlags & 0x8000000) != 0) {
+        if ((mdCcAcPos_c.hitFlags & DCC_TOUCHED) != 0) {
             other = dActor_c::FindWithID(mdCcAcPos_c.otherOwner);
             if (other != 0) {
                 isPlayer = (other->actorID == ACTOR_PLAYER);
@@ -156,7 +156,7 @@ int daObjKanban_c::InitResources() {
     v.x = sKanbanColliderOffset.x;
     v.y = sKanbanColliderOffset.y;
     v.z = sKanbanColliderOffset.z;
-    mdCcAcPos_c.Init(this, v, FX32_CONST(120), FX32_CONST(100), 0x4800002, 0);
+    mdCcAcPos_c.Init(this, v, FX32_CONST(120), FX32_CONST(100), DCC_TOUCH | DCC_PLAYER_INTERACT | DCC_CHAR_MOVEMENT, 0);
     return 1;
 }
 
