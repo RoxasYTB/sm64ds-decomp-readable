@@ -45,7 +45,7 @@ void SPLUtil_DrawXZPlane(int tileS, int tileT) {
  * 0x555 is 1/3 and 0x93d is sqrt(1/3) in 20.12. The particle draws pick it or
  * SPLUtil_RotateY out of sRotationFunctions. The name is pret's SPL's. */
 void SPLUtil_RotateXYZ(int sin, int cos, MtxFx43 *mat) {
-    int c = FX_MUL((0x1000 - cos), 0x555);
+    int c = FX_MUL((FX32_CONST(1) - cos), 0x555);
     int s = FX_MUL(sin, 0x93d);
     int diag;
     int plus = c + s;
@@ -304,7 +304,7 @@ void SPLDraw_DirectionalBillboard(ManagerView *mgr, ParticleElement *ptcl) {
             dot = -dot;
         side = 0x1000 - dot;
         stretch = FX_MUL(side, (int)mgr->mCurrentSystem->mDefinition->data->dbbScale);
-        sy2 = FX_MUL(sy, (stretch + 0x1000));
+        sy2 = FX_MUL(sy, (stretch + FX32_CONST(1)));
 
         mat.m[0][0] = FX_MUL(dir.x, sx);
         mat.m[2][2] = FX32_ONE;
@@ -401,7 +401,7 @@ void SPLDraw_Child_DirectionalBillboard(ManagerView *mgr, ParticleElement *ptcl)
             dot = -dot;
         side = 0x1000 - dot;
         stretch = FX_MUL(side, (int)mgr->mCurrentSystem->mDefinition->data->dbbScale);
-        sy2 = FX_MUL(sy, (stretch + 0x1000));
+        sy2 = FX_MUL(sy, (stretch + FX32_CONST(1)));
 
         mat.m[0][0] = FX_MUL(dir.x, sx);
         mat.m[2][2] = FX32_ONE;

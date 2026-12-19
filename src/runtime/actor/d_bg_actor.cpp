@@ -434,7 +434,7 @@ int dBgActor_c::UpdateKillByMegaChar(s16 angStepX, s16 angStepY, s16 angStepZ, f
     dBgCh_Lin ray;
     ray.SetObjAndLine(mPos, rayEnd, this);
     if (ray.DetectClsn())
-        mPrevAngle.y += 0x8000;
+        mPrevAngle.y += DEG(180);
     mAngle.x += angStepX;
     mAngle.y += angStepY;
     mAngle.z += angStepZ;

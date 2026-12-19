@@ -61,7 +61,7 @@ int dClipper::ClipSphere(Vector3 &viewPos, fx32 radius, u8 *cachedPlane) {
             firstPlaneDistance =
                 ((long long)viewPos.x * this->mPlaneNormals[firstPlane].x +
                  (long long)viewPos.y * this->mPlaneNormals[firstPlane].y +
-                 (long long)viewPos.z * this->mPlaneNormals[firstPlane].z + 0x800) >>
+                 (long long)viewPos.z * this->mPlaneNormals[firstPlane].z + FX32_CONST(0.5)) >>
                 12;
             /* outside and insidePlane stay materialized 0/1 values: testing firstPlaneDistance <= wideMargin directly
                shrinks it (0x46c), and testing planeDistance > wideMargin in the loop shrinks it to 0x45c */

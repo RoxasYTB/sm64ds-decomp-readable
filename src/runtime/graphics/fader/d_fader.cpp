@@ -186,7 +186,7 @@ void dFdWipe_c::AdvanceFade()
                 G2_BlendNone();
         }
         if (currInterp != 0) {
-            fx32 scale = FX_MUL(0x1000 - currInterp, 0x20000);
+            fx32 scale = FX_MUL(FX32_CONST(1) - currInterp, FX32_CONST(32));
             Matrix4x3_FromTranslation(&gScratchMtx, 0, 0, -0x1000);
             Matrix4x3_ApplyInPlaceToScale(&gScratchMtx, scale, scale, scale);
             Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, DEG(90));

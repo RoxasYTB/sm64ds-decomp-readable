@@ -383,7 +383,7 @@ void dWipe_c::BuildStarTable() {
 
     dur = wipeInterp;
     if (dur > 0) {
-        pos = (int)(-0x6000000000LL / dur) + 0x100000;
+        pos = (int)(-0x6000000000LL / dur) + FX32_CONST(256);
         d64 = dur;
         step = (int)(0x100000000LL / d64);
         while (pos < 0) {
@@ -394,7 +394,7 @@ void dWipe_c::BuildStarTable() {
         }
 
         v = (int)(d64 * ((s64)pos * 0x532DLL) / 0x10000000000LL);
-        while (pos < 0xB0E00) {
+        while (pos < FX32_CONST(176.875)) {
             if (i >= WIPE_SCREEN_LINES)
                 break;
             v += 0x53;
@@ -408,7 +408,7 @@ void dWipe_c::BuildStarTable() {
         }
 
         v = (int)((s64)wipeInterp * 0x0F37292CLL / 0x100000000LL);
-        while (pos < 0x11E200) {
+        while (pos < FX32_CONST(286.125)) {
             if (i >= WIPE_SCREEN_LINES)
                 break;
             v -= 0x160;
@@ -421,7 +421,7 @@ void dWipe_c::BuildStarTable() {
             i++;
         }
 
-        while (pos < 0x161D00) {
+        while (pos < FX32_CONST(353.8125)) {
             if (i >= WIPE_SCREEN_LINES)
                 break;
             v += 0x53;
@@ -435,7 +435,7 @@ void dWipe_c::BuildStarTable() {
         }
 
         w = 0;
-        while (pos < 0x1CF200) {
+        while (pos < FX32_CONST(463.125)) {
             if (i >= WIPE_SCREEN_LINES)
                 break;
             v += 0x53;
