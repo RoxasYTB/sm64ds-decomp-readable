@@ -61,6 +61,26 @@ extern const VecFx32 sStarSelectCameraTarget = {0, 0, 0};
 #define SEL_CHAR_WARIO 2
 #define SEL_CHAR_YOSHI 3
 
+/* mCursorTarget: what the pointer points at. */
+#define STAR_SEL_CURSOR_PLATES 0
+#define STAR_SEL_CURSOR_CHARS  1 /* the character strip */
+#define STAR_SEL_CURSOR_FACE   2
+/* mCursorShown. */
+#define STAR_SEL_POINTER_HIDDEN 0
+#define STAR_SEL_POINTER_WOKEN  1 /* by the d-pad */
+#define STAR_SEL_POINTER_SHOWN  2
+/* mAnimMode. */
+#define STAR_SEL_ANIM_NONE      0
+#define STAR_SEL_ANIM_FACE      1 /* the face was chosen */
+#define STAR_SEL_ANIM_CHARACTER 2 /* a character was picked */
+#define STAR_SEL_PICKED_FACE    3 /* mPickedChar after the face, past the SEL_CHAR_* */
+#define STAR_SEL_PLATE_NONE     0xFF /* mSelectedPlate */
+#define STAR_SEL_STRIP_FIXED_ORDER 4 /* mStripMode: sStarSelectCharacterOrder */
+#define STAR_SEL_EXIT_DELAY_FRAMES   16 /* from a choice to the fade out */
+#define STAR_SEL_REPEAT_FIRST_FRAMES 16 /* d-pad auto-repeat: after a press */
+#define STAR_SEL_REPEAT_HELD_FRAMES  8  /* ... and while held */
+#define STAR_SEL_BOUNCE_DELAY_FRAMES 120 /* between two bounces of the TOUCH ME! prompt */
+
 /* The archive files this unit loads, named after their ROM file names. An id
  * is the archive (ar0 0x8000, en1 0x8400, c2d 0x9800, ar1 0x9c00, then one archive per
  * language from 0xa000: English, French, German, Italian, Spanish) plus the
@@ -294,12 +314,12 @@ void dScStarSel_c::UpdateCharacterSelect() {
     if (valid != 0) {
         if ((((unsigned char)(gTouchInfo[idx].x - 88)) < 80) &&
             (((unsigned char)((gTouchInfo[idx].y - mFaceY) + 40)) < 80)) {
-            mCursorTarget = 2;
-            mPickedChar = 3;
+            mCursorTarget = STAR_SEL_CURSOR_FACE;
+            mPickedChar = STAR_SEL_PICKED_FACE;
             mPickPressTimer = (gFrameStep * 6);
-            mAnimMode = 1;
-            mExitDelay = 16;
-            Sound_PlayBank2_2D(gSaveBlock.file.mCharacter + 0x3c);
+            mAnimMode = STAR_SEL_ANIM_FACE;
+            mExitDelay = STAR_SEL_EXIT_DELAY_FRAMES;
+            Sound_PlayBank2_2D(gSaveBlock.file.mCharacter + NCS_SE_SYS_LETS_GO);
             return;
         }
         if (mStripMode <= 1) {
@@ -313,15 +333,15 @@ void dScStarSel_c::UpdateCharacterSelect() {
                 int ri = gActivePlayerSlot;
                 if (((unsigned short)((gTouchInfo[gActivePlayerSlot].x - mCharX[i]) + 24)) < 48) {
                     if (((unsigned short)((gTouchInfo[ri].y - mCharY[i]) + 24)) < 43) {
-                        mCursorTarget = 1;
+                        mCursorTarget = STAR_SEL_CURSOR_CHARS;
                         mCharCursor = GetCharacterSlot(i);
                         gPlayerCharacters[0] = i;
                         gStarSelectPickedCharacter = i;
                         mPickedChar = i;
                         mPickPressTimer = (gFrameStep * 3);
-                        mAnimMode = 2;
-                        mExitDelay = 16;
-                        Sound_PlayBank2_2D(gSaveBlock.file.mCharacter + 0x3c);
+                        mAnimMode = STAR_SEL_ANIM_CHARACTER;
+                        mExitDelay = STAR_SEL_EXIT_DELAY_FRAMES;
+                        Sound_PlayBank2_2D(gSaveBlock.file.mCharacter + NCS_SE_SYS_LETS_GO);
                         return;
                     }
                 }
@@ -339,10 +359,10 @@ void dScStarSel_c::UpdateCharacterSelect() {
                 mCharRepeatTimer -= 1;
                 return;
             }
-            if (mCursorShown == 0) {
+            if (mCursorShown == STAR_SEL_POINTER_HIDDEN) {
                 return;
             }
-            if (mCursorTarget != 1) {
+            if (mCursorTarget != STAR_SEL_CURSOR_CHARS) {
                 return;
             }
             if (mStripMode < 3) {
@@ -351,14 +371,14 @@ void dScStarSel_c::UpdateCharacterSelect() {
             next = mCharCursor;
             if (ctrl & PAD_KEY_LEFT) {
                 if (((gPadData[0].pressed & PAD_KEY_LEFT) != 0) || (timer == 0)) {
-                    mCharRepeatTimer = (gPadData[idx].pressed & PAD_KEY_LEFT) ? (16) : (8);
+                    mCharRepeatTimer = (gPadData[idx].pressed & PAD_KEY_LEFT) ? (STAR_SEL_REPEAT_FIRST_FRAMES) : (STAR_SEL_REPEAT_HELD_FRAMES);
                     if (mCharCursor != 0) {
                         next = next - 1;
                     }
                 }
             } else if (ctrl & PAD_KEY_RIGHT) {
                 if (((gPadData[0].pressed & PAD_KEY_RIGHT) != 0) || (timer == 0)) {
-                    mCharRepeatTimer = (gPadData[idx].pressed & PAD_KEY_RIGHT) ? (16) : (8);
+                    mCharRepeatTimer = (gPadData[idx].pressed & PAD_KEY_RIGHT) ? (STAR_SEL_REPEAT_FIRST_FRAMES) : (STAR_SEL_REPEAT_HELD_FRAMES);
                     if (mCharCursor != (mStripMode - 2)) {
                         next = next + 1;
                     }
@@ -449,10 +469,10 @@ s32 dScStarSel_c::Render() {
             OAM::Render(0, gStarSelPlateNumbers[i], mPlateX[i], 8, -1, -1, 0);
         }
 
-        if (mCursorShown != 0) {
-            if (mCursorTarget == 0) {
+        if (mCursorShown != STAR_SEL_POINTER_HIDDEN) {
+            if (mCursorTarget == STAR_SEL_CURSOR_PLATES) {
                 OAM::RenderSub(&OAM::POINTER_DOWN, mPlateX[mSelectedPlate], 6);
-            } else if (mCursorTarget == 1) {
+            } else if (mCursorTarget == STAR_SEL_CURSOR_CHARS) {
                 int slot = GetCursorCharacter();
                 OAM::RenderSub(&OAM::POINTER_RIGHT, mCharX[slot] - 36, mCharY[slot] - 8);
             } else {
@@ -460,8 +480,8 @@ s32 dScStarSel_c::Render() {
             }
         }
 
-        if (mAnimMode != 0) {
-            if (mAnimMode == 1) {
+        if (mAnimMode != STAR_SEL_ANIM_NONE) {
+            if (mAnimMode == STAR_SEL_ANIM_FACE) {
                 switch (mFaceAnimStep) {
                 case 0:
                     mFaceScaleX += 0x400;
@@ -489,7 +509,7 @@ s32 dScStarSel_c::Render() {
                     break;
                 }
                 mFaceScaleY = mFaceScaleX;
-            } else if (mAnimMode == 2) {
+            } else if (mAnimMode == STAR_SEL_ANIM_CHARACTER) {
                 mIconScaleX =
                     (0x1000 - FX_CosIdx((u16)(s16)(mPulseAngle - 0x4000) >> 4)) * 10 + 0x1000;
                 mIconScaleY = 0x1000;
@@ -528,7 +548,7 @@ s32 dScStarSel_c::Render() {
                     pressY = 3;
                 }
                 if (SaveData::IsCharacterUnlocked(i) != 0) {
-                    if (mAnimMode == 2) {
+                    if (mAnimMode == STAR_SEL_ANIM_CHARACTER) {
                         if (i == GetCursorCharacter()) {
                             if (mAnimFlip == 0) {
                                 OAM::Render(1, gStarSelCharSprites[i + 3], mCharX[i], mCharY[i], -1,
@@ -620,27 +640,27 @@ s32 dScStarSel_c::Behavior() {
                     gNextStarId = 1;
                 }
             }
-        } else if (mCursorShown != 0 && IsButtonInputValid() != 0) {
+        } else if (mCursorShown != STAR_SEL_POINTER_HIDDEN && IsButtonInputValid() != 0) {
             val = mCursorTarget;
             if (val == 0 && mStripMode > 1 && gSaveBlock.file.mCharacter == SEL_CHAR_YOSHI) {
-                mCursorTarget = 2;
+                mCursorTarget = STAR_SEL_CURSOR_FACE;
                 Sound_PlayBank2_2D(NCS_SE_COURSE_IN_STAR_CURSOR);
-            } else if (mAnimMode == 0) {
+            } else if (mAnimMode == STAR_SEL_ANIM_NONE) {
                 if (val == 1) {
                     num = GetCursorCharacter();
                     gPlayerCharacters[0] = num;
                     gStarSelectPickedCharacter = num;
                     mPickedChar = num;
                     mPickPressTimer = gFrameStep * 3;
-                    mAnimMode = 2;
+                    mAnimMode = STAR_SEL_ANIM_CHARACTER;
                 } else {
-                    mCursorTarget = 2;
-                    mPickedChar = 3;
+                    mCursorTarget = STAR_SEL_CURSOR_FACE;
+                    mPickedChar = STAR_SEL_PICKED_FACE;
                     mPickPressTimer = gFrameStep * 6;
-                    mAnimMode = 1;
+                    mAnimMode = STAR_SEL_ANIM_FACE;
                 }
-                mExitDelay = 16;
-                Sound_PlayBank2_2D(gSaveBlock.file.mCharacter + 0x3c);
+                mExitDelay = STAR_SEL_EXIT_DELAY_FRAMES;
+                Sound_PlayBank2_2D(gSaveBlock.file.mCharacter + NCS_SE_SYS_LETS_GO);
             }
         } else if (SublevelToLevel(gNextSublevel) <= COURSE_RAINBOW_CRUISE) {
             idx = gActivePlayerSlot;
@@ -664,7 +684,7 @@ s32 dScStarSel_c::Behavior() {
                                 cur = i;
                                 Sound_PlayBank2_2D(NCS_SE_COURSE_IN_STAR_CURSOR);
                             }
-                            mCursorTarget = 0;
+                            mCursorTarget = STAR_SEL_CURSOR_PLATES;
                             found = 1;
                             break;
                         }
@@ -672,12 +692,12 @@ s32 dScStarSel_c::Behavior() {
                     } while (i < num);
                 }
             }
-            if (found == 0 && mCursorShown == 2 && mCursorTarget == 0 &&
+            if (found == 0 && mCursorShown == STAR_SEL_POINTER_SHOWN && mCursorTarget == STAR_SEL_CURSOR_PLATES &&
                 gSaveBlock.file.controllerMode == CONTROLLER_MODE_STANDARD) {
                 if (gPadData[0].held & PAD_KEY_LEFT) {
                     pressed = gPadData[0].pressed & PAD_KEY_LEFT;
                     if (pressed != 0 || mPlateRepeatTimer == 0) {
-                        mPlateRepeatTimer = pressed ? 16 : 8;
+                        mPlateRepeatTimer = pressed ? STAR_SEL_REPEAT_FIRST_FRAMES : STAR_SEL_REPEAT_HELD_FRAMES;
                         if (cur != 0) {
                             u8 mask = mPlateMask;
                             cur--;
@@ -690,7 +710,7 @@ s32 dScStarSel_c::Behavior() {
                 } else if (gPadData[0].held & PAD_KEY_RIGHT) {
                     pressed = gPadData[0].pressed & PAD_KEY_RIGHT;
                     if (pressed != 0 || mPlateRepeatTimer == 0) {
-                        mPlateRepeatTimer = pressed ? 16 : 8;
+                        mPlateRepeatTimer = pressed ? STAR_SEL_REPEAT_FIRST_FRAMES : STAR_SEL_REPEAT_HELD_FRAMES;
                         if (cur < mPlateCount - 1) {
                             u8 mask = mPlateMask;
                             cur++;
@@ -707,69 +727,69 @@ s32 dScStarSel_c::Behavior() {
                 Message::DisplayStarNameForStarSelect((s16)cur);
                 mPlatePressTimer = gFrameStep * 3;
             }
-            if (mAnimMode == 0) {
+            if (mAnimMode == STAR_SEL_ANIM_NONE) {
                 UpdateCharacterSelect();
             }
         }
 
         if (SublevelToLevel(gNextSublevel) <= COURSE_RAINBOW_CRUISE) {
-            if (mCursorShown == 0) {
+            if (mCursorShown == STAR_SEL_POINTER_HIDDEN) {
                 if (IsButtonInputValid() != 0 ||
                     (gSaveBlock.file.controllerMode == CONTROLLER_MODE_STANDARD &&
                      (gPadData[gActivePlayerSlot].pressed & PAD_PLUS_KEY_MASK))) {
                     Sound_PlayBank2_2D(NCS_SE_COURSE_IN_STAR_CURSOR);
                     if (gSaveBlock.file.controllerMode == CONTROLLER_MODE_STANDARD && (gPadData[0].pressed & (PAD_KEY_LEFT | PAD_KEY_RIGHT))) {
-                        mCursorShown = 1;
+                        mCursorShown = STAR_SEL_POINTER_WOKEN;
                     } else {
-                        mCursorShown = 2;
+                        mCursorShown = STAR_SEL_POINTER_SHOWN;
                     }
                     if (SublevelToLevel(gNextSublevel) <= COURSE_RAINBOW_CRUISE) {
-                        mCursorTarget = 0;
+                        mCursorTarget = STAR_SEL_CURSOR_PLATES;
                     } else if (mStripMode > 1 && gSaveBlock.file.mCharacter == SEL_CHAR_YOSHI) {
-                        mCursorTarget = 1;
-                        if (mStripMode != 4) {
+                        mCursorTarget = STAR_SEL_CURSOR_CHARS;
+                        if (mStripMode != STAR_SEL_STRIP_FIXED_ORDER) {
                             mCharCursor = 0;
                         } else {
                             mCharCursor = 1;
                         }
                     } else {
-                        mCursorTarget = 2;
+                        mCursorTarget = STAR_SEL_CURSOR_FACE;
                     }
                 }
-            } else if (mCursorShown == 1) {
+            } else if (mCursorShown == STAR_SEL_POINTER_WOKEN) {
                 if (gPadData[0].pressed != 0) {
-                    mCursorShown = 2;
+                    mCursorShown = STAR_SEL_POINTER_SHOWN;
                 }
             } else if (gSaveBlock.file.controllerMode == CONTROLLER_MODE_STANDARD && (gPadData[0].held & (PAD_KEY_UP | PAD_KEY_DOWN))) {
                 u16 keys = gPadData[0].pressed;
-                if (keys & 0x40) {
-                    if (mCursorTarget != 0) {
+                if (keys & PAD_KEY_UP) {
+                    if (mCursorTarget != STAR_SEL_CURSOR_PLATES) {
                         mCursorTarget -= 1;
-                        if (mCursorTarget == 1) {
+                        if (mCursorTarget == STAR_SEL_CURSOR_CHARS) {
                             if (mStripMode > 1 && gSaveBlock.file.mCharacter == SEL_CHAR_YOSHI) {
-                                if (mStripMode != 4) {
+                                if (mStripMode != STAR_SEL_STRIP_FIXED_ORDER) {
                                     mCharCursor = 0;
                                 } else {
                                     mCharCursor = 1;
                                 }
                             } else {
-                                mCursorTarget = 0;
+                                mCursorTarget = STAR_SEL_CURSOR_PLATES;
                             }
                         }
                         Sound_PlayBank2_2D(NCS_SE_COURSE_IN_STAR_CURSOR);
                     }
-                } else if (keys & 0x80) {
-                    if (mCursorTarget != 2) {
+                } else if (keys & PAD_KEY_DOWN) {
+                    if (mCursorTarget != STAR_SEL_CURSOR_FACE) {
                         mCursorTarget += 1;
-                        if (mCursorTarget == 1) {
+                        if (mCursorTarget == STAR_SEL_CURSOR_CHARS) {
                             if (mStripMode > 1 && gSaveBlock.file.mCharacter == SEL_CHAR_YOSHI) {
-                                if (mStripMode != 4) {
+                                if (mStripMode != STAR_SEL_STRIP_FIXED_ORDER) {
                                     mCharCursor = 0;
                                 } else {
                                     mCharCursor = 1;
                                 }
                             } else {
-                                mCursorTarget = 2;
+                                mCursorTarget = STAR_SEL_CURSOR_FACE;
                             }
                         }
                         Sound_PlayBank2_2D(NCS_SE_COURSE_IN_STAR_CURSOR);
@@ -804,7 +824,7 @@ s32 dScStarSel_c::Behavior() {
                     } else if (mBouncePhase == 3 && mPromptYOffset <= 0) {
                         mBounceLaunch += 0x80;
                         if (mBounceLaunch >= -0x180) {
-                            mBounceDelay = 120;
+                            mBounceDelay = STAR_SEL_BOUNCE_DELAY_FRAMES;
                             mPromptYOffset = 0;
                         } else {
                             mBounceVelocity = mBounceLaunch;
@@ -1098,7 +1118,7 @@ s32 dScStarSel_c::InitResources() {
         if (IsStarCollected(level, 0) != 0) {
             totalStars = (u8)(totalStars - 1);
         }
-        mSelectedPlate = 0xFF;
+        mSelectedPlate = STAR_SEL_PLATE_NONE;
         mPlateMask = 0;
         starNo = 1;
         if ((u32)collected < totalStars) {
@@ -1107,7 +1127,7 @@ s32 dScStarSel_c::InitResources() {
                     mPlateMask |= (u8)(1 << plate);
                     collected += 1;
                 } else {
-                    if (mSelectedPlate == 0xFF) {
+                    if (mSelectedPlate == STAR_SEL_PLATE_NONE) {
                         mSelectedPlate = plate;
                         mPlateMask |= (u8)(1 << plate);
                     }
@@ -1120,12 +1140,12 @@ s32 dScStarSel_c::InitResources() {
         mPlateCount = plate;
         if ((anyMissing == 0) && (totalStars != 7)) {
             mPlateCount += 1;
-            if (mSelectedPlate == 0xFF) {
+            if (mSelectedPlate == STAR_SEL_PLATE_NONE) {
                 mSelectedPlate = plate;
                 mPlateMask |= (u8)(1 << plate);
             }
         }
-        if (mSelectedPlate == 0xFF) {
+        if (mSelectedPlate == STAR_SEL_PLATE_NONE) {
             mSelectedPlate = 0;
         }
         count = mPlateCount;
@@ -1206,7 +1226,7 @@ s32 dScStarSel_c::InitResources() {
     mAnimMode = 0;
     mFaceAnimStep = 0;
     mFaceAngle = 0;
-    mBounceDelay = 120;
+    mBounceDelay = STAR_SEL_BOUNCE_DELAY_FRAMES;
     mAnimFlip = 0;
     gSubScreenLayers = DISPLAY_LAYER_OBJ;
     GX_SetVisiblePlane(gMainScreenLayers);
