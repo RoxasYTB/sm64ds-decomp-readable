@@ -1045,6 +1045,24 @@ extern int Slope_IsSteep(unsigned int sel, int r1);
 
 #define PLY_NO_FLOOR_Y 0x80000000 /* floor/water/toxic height probe sentinel: the probe hit nothing */
 
+#define CONTROLLER_INPUT_STRIDE                0x18 /* sizeof one gControllerInputs entry */
+#define STICK_LOW_SINGLE                       0x471 /* stick magnitude threshold (fixed point), single-hand controls */
+#define STICK_LOW_DUAL                         0x555 /* same threshold, dual-hand controls */
+#define STICK_HIGH_SINGLE                      0x955 /* higher stick magnitude threshold, single-hand controls */
+#define STICK_HIGH_DUAL                        0xaaa /* same threshold, dual-hand controls */
+#define STICK_SCALE_SINGLE                     0x24 /* stick scale, single-hand controls */
+#define STICK_SCALE_DUAL                       0x30 /* stick scale, dual-hand controls */
+#define STICK_LOSPD_SINGLE                     0xa /* low-stick speed step, single-hand controls */
+#define STICK_LOSPD_DUAL                       0x10 /* low-stick speed step, dual-hand controls */
+#define STICK_HISPD_SINGLE                     0x15 /* high-stick speed step, single-hand controls */
+#define STICK_HISPD_DUAL                       0x20 /* high-stick speed step, dual-hand controls */
+#define STICK_FULL_SINGLE                      0xdc7 /* stick magnitude counted as full, single-hand controls */
+#define STICK_FULL_DUAL                        0xe00 /* same, dual-hand controls */
+#define PLAYER_OPACITY_MAX                     0x1f /* mOpacity when fully visible */
+#define EGG_PARAM_COUNT_MASK                   0xf /* mEggParams: coin count field */
+#define EGG_PARAM_COUNT_SHIFT                  2 /* mEggParams: coin count field position */
+
+
 #define FLOOR_CLASS_NORMAL                     0 /* mFloorClass: default slipperiness */
 #define FLOOR_CLASS_GRIPPY_A                   1 /* mFloorClass: no slope acceleration; the class SetFloorSurfaceInfo latches on */
 #define FLOOR_CLASS_GRIPPY_B                   2 /* mFloorClass: no slope acceleration (a crawling player on a flat floor counts as this) */
@@ -6452,9 +6470,9 @@ int daPly_c::St_Teleport_Main() {
         }
         (this->mOpacity)++;
         ClearPlayerWarp(mPlayerNo);
-        if (mOpacity >= 0x1f) {
+        if (mOpacity >= PLAYER_OPACITY_MAX) {
             int hit = 0;
-            mOpacity = 0x1f;
+            mOpacity = PLAYER_OPACITY_MAX;
             if (gWaterHeight >= mPos.y + FX32_CONST(100)) {
                 Vector3 v;
                 dBgCh_Gnd rc;
@@ -9036,7 +9054,7 @@ int daPly_c::TryFallOffClimb() {
  * CSE'd to one load: 0xe0 against 0xe4. A ControllerInput * or s16 * local
  * keeps both loads but adds the slot with mla and reads [p, #0xa]: 25/57 off. */
 void daPly_c::UpdateClimbTurn(unsigned short) {
-    int idx = gActivePlayerSlot * 0x18;
+    int idx = gActivePlayerSlot * CONTROLLER_INPUT_STRIDE;
     /* Through (int): plain player->mAngleYSpeed reschedules the 0x69c add and moves bytes. */
     s16 curval = *(s16 *)((int)&mAngleYSpeed);
     *(s16 *)((int)&mAngleYSpeed) =
@@ -10477,16 +10495,16 @@ int daPly_c::St_CeilingGrate_Main() {
             mStateWork ^= 1;
             mStateStep = CEILING_GRATE_STEP_MOVE;
             spd = mHorzSpeed >> 3;
-            if (spd < 0x800)
-                spd = 0x800;
+            if (spd < FX32_CONST(0.5))
+                spd = FX32_CONST(0.5);
             this->SetAnim(sCeilingGrateAnims[(mStateWork & 1) + 2], PLAYER_ANIM_FLAG_ONCE, spd, 0);
         }
         break;
     case CEILING_GRATE_STEP_MOVE:
         UpdateCeilingGrateMove();
         spd = mHorzSpeed >> 3;
-        if (spd < 0x800)
-            spd = 0x800;
+        if (spd < FX32_CONST(0.5))
+            spd = FX32_CONST(0.5);
         {
             dExtFrameCtrl_c &anim = *mModels.mBodyModels[this->GetBodyModelID(param1 & PLAYER_PARAM_CHAR_MASK, 0)];
             anim.speed = spd;
@@ -11170,7 +11188,7 @@ int daPly_c::St_WallSlide_Main() {
         } else {
             Particle::RunningSlidingDustAt(mPos.x, mPos.y, mPos.z);
         }
-        mLoopingSoundHandle = Sound_KeepLoopingAtScaled(mLoopingSoundHandle, NCS_SEQARC_PLAYER, mGroundSoundType + 0xe2,
+        mLoopingSoundHandle = Sound_KeepLoopingAtScaled(mLoopingSoundHandle, NCS_SEQARC_PLAYER, mGroundSoundType + NCS_SE_PL_SLIP_NOCODE,
                                             &mCamSpacePos, mHorzSpeed, 0);
         if ((gControllerInputs[gActivePlayerSlot].pressed) & PLAYER_INPUT_JUMP) {
             if (mStateTimer) {
@@ -11346,7 +11364,7 @@ int daPly_c::St_Crouch_Main() {
                 DeflectSlideOffWall();
             } else {
                 if (mIsMega == 0) {
-                    if (gControllerInputs[gActivePlayerSlot].mag >= 0x200) {
+                    if (gControllerInputs[gActivePlayerSlot].mag >= FX32_CONST(0.125)) {
                         this->ChangeState(St_Crawl);
                         return 1;
                     }
@@ -11685,7 +11703,7 @@ void daPly_c::UpdateCarryWalkAnim(u32 param) {
         if ((gControllerInputs[idx].held & PLAYER_INPUT_DASH) == 0)
             flag = 1;
     } else {
-        if (gControllerInputs[idx].mag < 0xb33)
+        if (gControllerInputs[idx].mag < FX32_CONST(0.7))
             flag = 1;
     }
 
@@ -11698,8 +11716,8 @@ void daPly_c::UpdateCarryWalkAnim(u32 param) {
     } else {
         int v = mHorzSpeed;
         int shift = v >> 3;
-        if (shift < 0x400)
-            shift = 0x400;
+        if (shift < FX32_CONST(0.25))
+            shift = FX32_CONST(0.25);
         SetAnim(param, PLAYER_ANIM_FLAG_LOOP, shift, 0);
     }
 
@@ -11717,18 +11735,18 @@ void daPly_c::UpdateCarryWalkAnim(u32 param) {
         return;
     }
 
-    Sound_PlayAtWithPitch(NCS_SEQARC_PLAYER, mGroundSoundType + 0x20, &mCamSpacePos, mHorzSpeed);
+    Sound_PlayAtWithPitch(NCS_SEQARC_PLAYER, mGroundSoundType + NCS_SE_PT_WALK_NOCODE, &mCamSpacePos, mHorzSpeed);
 
     state = mGroundSoundType;
     target = -1;
-    if (state != 6) {
-        if (state != 8) {
-            if (state == 9)
-                target = 0xe6;
+    if (state != GROUND_SOUND_SNOW) {
+        if (state != GROUND_SOUND_SAND) {
+            if (state == GROUND_SOUND_FLOWER)
+                target = kPtclMegaFootstepFlower;
         } else
-            target = 0xe4;
+            target = kPtclMegaFootstepSand;
     } else
-        target = 0xe5;
+        target = kPtclMegaFootstepSnow;
     if (target == -1)
         return;
 
@@ -11854,14 +11872,14 @@ int daPly_c::St_Wait_Main() {
             {
                 short lvl0 = gControllerInputs[gActivePlayerSlot].mag;
                 if (lvl0 != 0) {
-                    int thr0 = (gControllerInputs[gActivePlayerSlot].mode != CONTROLLER_MODE_DUAL_HAND) ? 0x471 : 0x555;
+                    int thr0 = (gControllerInputs[gActivePlayerSlot].mode != CONTROLLER_MODE_DUAL_HAND) ? STICK_LOW_SINGLE : STICK_LOW_DUAL;
                     if (lvl0 < thr0) {
                         mPrevAngle.y = mDesiredAngleY;
                         mAngle.y = mPrevAngle.y;
                     }
                 }
                 {
-                    int thr0b = (gControllerInputs[gActivePlayerSlot].mode != CONTROLLER_MODE_DUAL_HAND) ? 0x471 : 0x555;
+                    int thr0b = (gControllerInputs[gActivePlayerSlot].mode != CONTROLLER_MODE_DUAL_HAND) ? STICK_LOW_SINGLE : STICK_LOW_DUAL;
                     CheckWaitCancels(thr0b);
                 }
             }
@@ -11877,14 +11895,14 @@ int daPly_c::St_Wait_Main() {
             {
                 short lvl10 = gControllerInputs[gActivePlayerSlot].mag;
                 if (lvl10 != 0) {
-                    int thr10 = (gControllerInputs[gActivePlayerSlot].mode != CONTROLLER_MODE_DUAL_HAND) ? 0x471 : 0x555;
+                    int thr10 = (gControllerInputs[gActivePlayerSlot].mode != CONTROLLER_MODE_DUAL_HAND) ? STICK_LOW_SINGLE : STICK_LOW_DUAL;
                     if (lvl10 < thr10) {
                         mPrevAngle.y = mDesiredAngleY;
                         mAngle.y = mPrevAngle.y;
                     }
                 }
                 {
-                    int thr10b = (gControllerInputs[gActivePlayerSlot].mode != CONTROLLER_MODE_DUAL_HAND) ? 0x471 : 0x555;
+                    int thr10b = (gControllerInputs[gActivePlayerSlot].mode != CONTROLLER_MODE_DUAL_HAND) ? STICK_LOW_SINGLE : STICK_LOW_DUAL;
                     CheckWaitCancels(thr10b);
                 }
             }
@@ -12080,7 +12098,7 @@ int daPly_c::CheckWakeUpInput() {
 
     unsigned char idx = gActivePlayerSlot;
     dCamera_c *p = gCamera;
-    int cond = (gControllerInputsMag[idx].v >= 0x200);
+    int cond = (gControllerInputsMag[idx].v >= FX32_CONST(0.125));
     if (cond | (((unsigned short)gControllerInputsPressed[idx].v) & 0xc03)) {
         p->mFlags &= ~ACTOR_FLAG_DROPPED;
         Sound::PlayCharVoice(mCharacter, NCS_SE_VO_STOP, mCamSpacePos);
@@ -12136,8 +12154,8 @@ void daPly_c::UpdateSleepBubble() {
             r4 += 0x10;
     }
 
-    if (r4 < 0x400) r4 = 0x400;
-    if (r4 > 0x4000) r4 = 0x4000;
+    if (r4 < DEG(5.625)) r4 = DEG(5.625);
+    if (r4 > DEG(90)) r4 = DEG(90);
     mSleepBubbleScale.x = r4;
     mSleepBubbleScale.y = r4;
     mSleepBubbleScale.z = r4;
@@ -12300,7 +12318,7 @@ int daPly_c::St_TurnAround_Main() {
         }
     } else {
         SpawnGroundDust();
-        mLoopingSoundHandle = Sound_KeepLoopingAtScaled(mLoopingSoundHandle, NCS_SEQARC_PLAYER, mGroundSoundType + 0xe2,
+        mLoopingSoundHandle = Sound_KeepLoopingAtScaled(mLoopingSoundHandle, NCS_SEQARC_PLAYER, mGroundSoundType + NCS_SE_PL_SLIP_NOCODE,
                                             &mCamSpacePos, mHorzSpeed, 0);
     }
 
@@ -12389,7 +12407,7 @@ int daPly_c::St_Walk_Main() {
 
     if (mIsBraking != 0) {
         if (!this->IsAnim(PLAYER_ANIM_BREND)) {
-            int result = Sound_KeepLoopingAtScaled(mLoopingSoundHandle, NCS_SEQARC_PLAYER, mGroundSoundType + 0xe2,
+            int result = Sound_KeepLoopingAtScaled(mLoopingSoundHandle, NCS_SEQARC_PLAYER, mGroundSoundType + NCS_SE_PL_SLIP_NOCODE,
                                        &mCamSpacePos, mHorzSpeed, 0);
             mLoopingSoundHandle = result;
         }
@@ -12406,7 +12424,7 @@ int daPly_c::St_Walk_Main() {
         }
     } else if (mHorzSpeed == 0 &&
                (gControllerInputs[gActivePlayerSlot].mag <
-                    ((gControllerInputs[gActivePlayerSlot].mode != CONTROLLER_MODE_DUAL_HAND) ? 0x471 : 0x555) -
+                    ((gControllerInputs[gActivePlayerSlot].mode != CONTROLLER_MODE_DUAL_HAND) ? STICK_LOW_SINGLE : STICK_LOW_DUAL) -
                         (mIsWalkPace << 7) ||
                 (u16)(mStateFlags & (PLAYER_SF_CAMERA_ZOOM | PLAYER_SF_TELEPORT_REQUEST)) != 0)) {
         if (mIsMega != 0) {
@@ -12433,7 +12451,7 @@ extern "C" {
 static inline s16 GetStick(void)
 {
     extern short gControllerInputsMag[];
-    return *((s16 *) (((char *) gControllerInputsMag) + gActivePlayerSlot * 0x18));
+    return *((s16 *) (((char *) gControllerInputsMag) + gActivePlayerSlot * CONTROLLER_INPUT_STRIDE));
 }
 static inline u8 GetMode(void)
 {
@@ -12444,11 +12462,11 @@ static inline u8 GetB14(void)
     extern unsigned char gControllerInputsTouching[];
     return gControllerInputs[gActivePlayerSlot].touching;
 }
-static inline int StickLo(void) { return (GetMode() != CONTROLLER_MODE_DUAL_HAND) ? 0x471 : 0x555; }
-static inline int StickHi(void) { return (GetMode() != CONTROLLER_MODE_DUAL_HAND) ? 0x955 : 0xAAA; }
-static inline int StickScale(void) { return (GetMode() != CONTROLLER_MODE_DUAL_HAND) ? 0x24 : 0x30; }
-static inline int StickLoSpd(void) { return (GetMode() != CONTROLLER_MODE_DUAL_HAND) ? 0xa : 0x10; }
-static inline int StickHiSpd(void) { return (GetMode() != CONTROLLER_MODE_DUAL_HAND) ? 0x15 : 0x20; }
+static inline int StickLo(void) { return (GetMode() != CONTROLLER_MODE_DUAL_HAND) ? STICK_LOW_SINGLE : STICK_LOW_DUAL; }
+static inline int StickHi(void) { return (GetMode() != CONTROLLER_MODE_DUAL_HAND) ? STICK_HIGH_SINGLE : STICK_HIGH_DUAL; }
+static inline int StickScale(void) { return (GetMode() != CONTROLLER_MODE_DUAL_HAND) ? STICK_SCALE_SINGLE : STICK_SCALE_DUAL; }
+static inline int StickLoSpd(void) { return (GetMode() != CONTROLLER_MODE_DUAL_HAND) ? STICK_LOSPD_SINGLE : STICK_LOSPD_DUAL; }
+static inline int StickHiSpd(void) { return (GetMode() != CONTROLLER_MODE_DUAL_HAND) ? STICK_HISPD_SINGLE : STICK_HISPD_DUAL; }
 }
 
 int daPly_c::UpdateWalkingSpeed() {
@@ -12461,11 +12479,11 @@ int daPly_c::UpdateWalkingSpeed() {
     s16 targetYaw;
     int yawDiff;
     targetSpeed = 0;
-    stick = *((s16 *)(((char *)gControllerInputsMag) + (gActivePlayerSlot * 0x18)));
+    stick = *((s16 *)(((char *)gControllerInputsMag) + (gActivePlayerSlot * CONTROLLER_INPUT_STRIDE)));
     acc = targetSpeed;
     if ((stick != 0) && (((u16)(mStateFlags & (PLAYER_SF_CAMERA_ZOOM | PLAYER_SF_TELEPORT_REQUEST))) == 0)) {
         mStickGraceTimer = 4;
-        if ((*((u8 *)(gControllerInputsTouching + (gActivePlayerSlot * 0x18)))) == 0) {
+        if ((*((u8 *)(gControllerInputsTouching + (gActivePlayerSlot * CONTROLLER_INPUT_STRIDE)))) == 0) {
             targetSpeed = ScaleByCharFactor(FX32_CONST(20));
             acc = FX32_CONST(1);
             if (((gControllerInputs[gActivePlayerSlot].held) & PLAYER_INPUT_DASH) == 0) {
@@ -12488,7 +12506,7 @@ int daPly_c::UpdateWalkingSpeed() {
                 targetSpeed = ScaleByStickMag(a, b);
             }
             acc = FX32_CONST(1);
-            if ((*((s16 *)(((char *)gControllerInputsMag) + (gActivePlayerSlot * 0x18)))) >= 0xf00) {
+            if ((*((s16 *)(((char *)gControllerInputsMag) + (gActivePlayerSlot * CONTROLLER_INPUT_STRIDE)))) >= FX32_CONST(0.9375)) {
                 acc = FX32_CONST(1);
             }
         }
@@ -12554,10 +12572,10 @@ int daPly_c::UpdateWalkingSpeed() {
             int maxTurnStep;
             int slot;
             maxTurnStep = 0x800;
-            slot = gActivePlayerSlot * 0x18;
+            slot = gActivePlayerSlot * CONTROLLER_INPUT_STRIDE;
             turnDivisor = 4;
             if ((*((gControllerInputsTouching + slot))) == 0) {
-                if ((*((s16 *)(((char *)gControllerInputsMag) + slot))) >= 0xa00) {
+                if ((*((s16 *)(((char *)gControllerInputsMag) + slot))) >= FX32_CONST(0.625)) {
                     if (AngleDiff(mPrevAngle.y, targetYaw) >= DEG(22.5)) {
                         if (mTurnRamp < 24) {
                             mTurnRamp++;
@@ -12737,7 +12755,7 @@ void daPly_c::UpdateRunDust() {
         return;
 
     if (mHorzSpeed < ScaleByCharFactor(FX32_CONST(36))) {
-        if (gControllerInputs[gActivePlayerSlot].mag >= 0xe00) {
+        if (gControllerInputs[gActivePlayerSlot].mag >= FX32_CONST(0.875)) {
             if (gControllerInputs[gActivePlayerSlot].touching != 0 ||
                 (gControllerInputs[gActivePlayerSlot].held & PLAYER_INPUT_DASH)) {
                 if (mIsMega != 0)
@@ -12783,7 +12801,7 @@ void daPly_c::UpdateWalkAnim() {
         if (!(gControllerInputs[gActivePlayerSlot].held & PLAYER_INPUT_DASH))
             flag = 1;
     } else {
-        int k = (gControllerInputs[gActivePlayerSlot].mode != CONTROLLER_MODE_DUAL_HAND) ? 0xdc7 : 0xe00;
+        int k = (gControllerInputs[gActivePlayerSlot].mode != CONTROLLER_MODE_DUAL_HAND) ? STICK_FULL_SINGLE : STICK_FULL_DUAL;
         if (gControllerInputs[gActivePlayerSlot].mag < k + (this->mIsWalkPace << 7))
             flag = 1;
     }
@@ -12817,7 +12835,7 @@ void daPly_c::UpdateWalkAnim() {
         if (gControllerInputs[gActivePlayerSlot].touching != 0) {
             int thr;
             mStateStep++;
-            thr = (gControllerInputs[gActivePlayerSlot].mode != CONTROLLER_MODE_DUAL_HAND) ? 0x955 : 0xaaa;
+            thr = (gControllerInputs[gActivePlayerSlot].mode != CONTROLLER_MODE_DUAL_HAND) ? STICK_HIGH_SINGLE : STICK_HIGH_DUAL;
             if (gControllerInputs[gActivePlayerSlot].mag > thr)
                 this->mStateStep = 0;
             if (!IsVsMode() && (!(gSaveBlock.file.flags2 & FILE_FLAGS2_INTRO_DONE) ||
@@ -12838,8 +12856,8 @@ void daPly_c::UpdateWalkAnim() {
         } else if (this->mIsWalkPace != 0) {
             u16 s5 = BodyAnimFrame(this);
             int spd = this->mHorzSpeed >> 3;
-            if (spd < 0x400)
-                spd = 0x400;
+            if (spd < FX32_CONST(0.25))
+                spd = FX32_CONST(0.25);
             SetAnim(PLAYER_ANIM_WALK, PLAYER_ANIM_FLAG_LOOP, spd, s5);
         } else {
             int t = FX32_ONE - this->mFloorNormal.y;
@@ -12874,7 +12892,7 @@ void daPly_c::PlayLandingEffects() {
         }
     } else {
         if (mIsMetal == 0) {
-            Sound_PlayAtWithPitch(NCS_SEQARC_PLAYER, mGroundSoundType + 0x20, &mCamSpacePos, mHorzSpeed);
+            Sound_PlayAtWithPitch(NCS_SEQARC_PLAYER, mGroundSoundType + NCS_SE_PT_WALK_NOCODE, &mCamSpacePos, mHorzSpeed);
         } else {
             Sound_PlayAtWithPitch(NCS_SEQARC_PLAYER, NCS_SE_PT_METAL_WALK_W, &mCamSpacePos, mHorzSpeed);
         }
@@ -12882,14 +12900,14 @@ void daPly_c::PlayLandingEffects() {
     if (gSubSoundID == NCS_BGM_MUGEN)
         return;
     id = -1;
-    if (mGroundSoundType != 6) {
-        if (mGroundSoundType != 8) {
-            if (mGroundSoundType == 9)
-                id = 0xe6;
+    if (mGroundSoundType != GROUND_SOUND_SNOW) {
+        if (mGroundSoundType != GROUND_SOUND_SAND) {
+            if (mGroundSoundType == GROUND_SOUND_FLOWER)
+                id = kPtclMegaFootstepFlower;
         } else
-            id = 0xe4;
+            id = kPtclMegaFootstepSand;
     } else
-        id = 0xe5;
+        id = kPtclMegaFootstepSnow;
     if (id == -1) return;
     Particle::System::NewSimple(id, mPos.x, mPos.y, mPos.z);
 }
@@ -13410,7 +13428,7 @@ int daPly_c::BeSpitOut() {
         player->mPos.y = v2.y;
         player->mPos.z = v2.z;
     }
-    player->mOpacity = 0x1f;
+    player->mOpacity = PLAYER_OPACITY_MAX;
     player->mdCcAcPos_c.flags &= ~DCC_CHAR_MOVEMENT;
     player->mStateStep = PLAYER_MOUTH_STEP_SPAT_OUT;
     player->mStateTimer = 4;
@@ -13506,7 +13524,7 @@ int daPly_c::St_InYoshiMouth_Cleanup() {
     *p &= ~0x2000;
     *p &= ~2;
     mIsBodyClsnEnabled = 1;
-    mOpacity = 0x1f;
+    mOpacity = PLAYER_OPACITY_MAX;
     return 1;
 }
 
@@ -13573,7 +13591,7 @@ int daPly_c::St_InYoshiMouth_Main() {
         mStateWork = d;
         if ((s16)mStateTimer <= 0) {
             mStateTimer = 0;
-            mOpacity = 0x1f;
+            mOpacity = PLAYER_OPACITY_MAX;
             this->ChangeState(St_SmallLaunchUp);
         }
     } break;
@@ -13598,7 +13616,7 @@ int daPly_c::AddToHeldObjQueue(dActor_c *val) {
     int i;
     dActor_c **arr;
     arr = mHeldObjQueue;
-    for (i = 0; i < 5; i++) {
+    for (i = 0; i < HELD_OBJ_QUEUE_SIZE; i++) {
         if (arr[i] == 0) {
             arr[i] = val;
             return 1;
@@ -13690,11 +13708,11 @@ int daPly_c::St_Swallow_Init() {
 }
 
 void daPly_c::RegisterEggCoinCount(unsigned int count, bool b2, bool b3) {
-    mEggParams = (count & 0xf) << 2;
+    mEggParams = (count & EGG_PARAM_COUNT_MASK) << EGG_PARAM_COUNT_SHIFT;
     if (b3)
-        mEggParams |= 0x40;
+        mEggParams |= 0x40; // set by the third argument
     if (b2)
-        mEggParams |= 0x80;
+        mEggParams |= 0x80; // set by the second argument
 }
 
 /* True when the object in Yoshi's mouth answers OnYoshiTryEat() with 6, so the 0x400 button
@@ -16682,7 +16700,7 @@ int daPly_c::St_ButtSlide_Main() {
                 this->ChangeState(St_Jump);
                 return 1;
             }
-            mLoopingSoundHandle = Sound_KeepLoopingAtScaled(mLoopingSoundHandle, NCS_SEQARC_PLAYER, mGroundSoundType + 0xe2,
+            mLoopingSoundHandle = Sound_KeepLoopingAtScaled(mLoopingSoundHandle, NCS_SEQARC_PLAYER, mGroundSoundType + NCS_SE_PL_SLIP_NOCODE,
                                                 &mCamSpacePos, mHorzSpeed, 0);
         } else {
             mStateStep = 0;
@@ -17618,7 +17636,7 @@ void daPly_c::EndBalloon() {
     if (mIsBalloon != 1)
         return;
     mIsBalloon = 0;
-    mOpacity = 0x1f;
+    mOpacity = PLAYER_OPACITY_MAX;
     EndPowerupMusic(NCS_BGM_BALLOON);
     Vector3 v;
     v.x = mPos.x;
@@ -17779,7 +17797,7 @@ int daPly_c::St_Cannon_Main() {
         mSpeed.y = FX_MUL(FX_SinCosTable_[j * 2], FX32_CONST(100));
         mAngle.x = 0;
         mStateStep = CANNON_STEP_SHOT;
-        mOpacity = 0x1f;
+        mOpacity = PLAYER_OPACITY_MAX;
         mIsBodyClsnEnabled = 1;
         mdCcAcPos_c.flags |= DCC_GROUND_POUND;
         p->SetFlyState(mPlayerNo);
@@ -20352,7 +20370,7 @@ void daPly_c::PrepareDraw() {
             if (mIsBalloon == 0) {
                 mOpacity = 0;
             } else {
-                mOpacity = 0x1f;
+                mOpacity = PLAYER_OPACITY_MAX;
             }
         }
     }
@@ -20695,7 +20713,7 @@ s32 daPly_c::InitResources() {
     mGroundY = PLY_NO_FLOOR_Y;
     mWaterSurfaceY = PLY_NO_FLOOR_Y;
     mToxicSurfaceY = PLY_NO_FLOOR_Y;
-    mOpacity = 0x1f;
+    mOpacity = PLAYER_OPACITY_MAX;
     mFloorPathID = 0xff;
     mPrevAreaId = mAreaId;
     f254 = gCarriedYoshiEggParams;
