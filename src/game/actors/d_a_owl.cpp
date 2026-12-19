@@ -175,7 +175,7 @@ int daOwl_c::UpdateReturn() {
             mPos.y += FX32_CONST(100);
         }
     } else {
-        ApproachLinear(mPos, mAnchor, 0x2000);
+        ApproachLinear(mPos, mAnchor, FX32_CONST(2));
         if (mOpacity < OPACITY_MAX) {
             mOpacity++;
         } else {
@@ -305,7 +305,7 @@ int daOwl_c::UpdateHover() {
     Vector3 unused(0, 0, 0);
 
     mOwlScratch += 0x200;
-    ApproachLinear(mPos.y, mAnchor.y + FX_MUL(FX_SinIdx((u16)(s16)mOwlScratch >> 4), 0x64000), 0x3000);
+    ApproachLinear(mPos.y, mAnchor.y + FX_MUL(FX_SinIdx((u16)(s16)mOwlScratch >> 4), 0x64000), FX32_CONST(3));
 
     Matrix4x3_FromRotationY(&gScratchMtx, mPrevAngle.y);
     MTX_MultVec43(&step, &gScratchMtx, &mSpeed);

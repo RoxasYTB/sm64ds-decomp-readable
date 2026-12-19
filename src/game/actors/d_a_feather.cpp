@@ -149,7 +149,7 @@ int daFeather_c::Behavior() {
         mHorzSpeed = FX_MUL(mDriftSpeed, FX_CosIdx((u16)mSwayAngle >> 4));
     }
 
-    ApproachLinear(mDriftSpeed, 0x10000, 0x332);
+    ApproachLinear(mDriftSpeed, FX32_CONST(16), 0x332);
 
     mAngle.x = FX_SinIdx((u16)mSwayAngle >> 4) + 0x4000;
     mAngle.z = FX_CosIdx((u16)mSwayAngle >> 4) * 2 - 0x6000;

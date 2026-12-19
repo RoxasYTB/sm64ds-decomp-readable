@@ -324,7 +324,7 @@ bool daStarGate_c::St_OpenClose_Main(daPly_c *player) {
     int gy, gz, vd;
 
     ready = daDoor_c::FadeOutKuppaMsgBgm();
-    if (ApproachLinear(mHorzSpeed, mTerminalVelocity, 0x8000) != 0) {
+    if (ApproachLinear(mHorzSpeed, mTerminalVelocity, FX32_CONST(8)) != 0) {
         if (mTerminalVelocity != 0) {
             if (mCloseDoorTimer == 0) {
                 mCloseDoorTimer = 28;

@@ -471,7 +471,7 @@ int daMenbo_c::St_Patrol_Init() {
  * When the rest timer expires, start the water chase. The heading keeps
  * easing either way. */
 int daMenbo_c::St_WaterRest_Main() {
-    ApproachLinear(mHorzSpeed, 0, 0x1000);
+    ApproachLinear(mHorzSpeed, 0, FX32_ONE);
     if (mHorzSpeed > 0) return 1;
     if (mOnWater == 0) {
         mAnchorPos.x = mPos.x;

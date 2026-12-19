@@ -84,8 +84,8 @@ static inline int IsActorID(dActor_c *actor, int id) {
 int daObjSlIceBlock_c::Behavior() {
     if (IsActorID(this, ACTOR_SL_ICEBLOCK_SHOT)) {
         if (DecIfAbove0_Short(&mDelayTimer) == 0) {
-            ApproachLinear(mHorzSpeed, 0, 0x3000);
-            if (ApproachLinear(mPos.y, mMinPosY, 0xa000) != 0) {
+            ApproachLinear(mHorzSpeed, 0, FX32_CONST(3));
+            if (ApproachLinear(mPos.y, mMinPosY, FX32_CONST(10)) != 0) {
                 MarkForDestruction();
             }
         }

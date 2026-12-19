@@ -1010,7 +1010,7 @@ int daIwante_c::HandPattern8Execute() {
         break;
     }
     case P8_STEP_FLY:
-        ApproachLinear(mPos, mTargetPos, 0x28000);
+        ApproachLinear(mPos, mTargetPos, FX32_CONST(40));
         if (Vec3_Dist(&mPos, &mTargetPos) > FX32_CONST(40))
             break;
         mPos.x = mTargetPos.x;
@@ -1033,7 +1033,7 @@ int daIwante_c::HandPattern8Execute() {
     case P8_STEP_CLOSE_IN:
         if (mTimer1 != 0)
             break;
-        ApproachLinear(mPos, mTargetPos, 0x32000);
+        ApproachLinear(mPos, mTargetPos, FX32_CONST(50));
         if (Vec3_Dist(&mPos, &mTargetPos) > FX32_CONST(50))
             break;
         mPos.x = mTargetPos.x;
@@ -1169,7 +1169,7 @@ int daIwante_c::HandPattern7Execute() {
         }
         break;
     case P7_STEP_FLY:
-        ApproachLinear(mPos, mTargetPos, 0x28000);
+        ApproachLinear(mPos, mTargetPos, FX32_CONST(40));
         if (Vec3_Dist(&mPos, &mTargetPos) <= FX32_CONST(40)) {
             mTimer1 = 0xa;
             mFlags = 0x2000000;
@@ -1182,7 +1182,7 @@ int daIwante_c::HandPattern7Execute() {
         break;
     case P7_STEP_DESCEND:
         if (mTimer1 == 0)
-            ApproachLinear(mPos, mTargetPos, 0x32000);
+            ApproachLinear(mPos, mTargetPos, FX32_CONST(50));
         if (Vec3_Dist(&mPos, &mTargetPos) <= FX32_CONST(50)) {
             PoundGround(0x7d0000);
             mPos.x = mTargetPos.x;
@@ -1218,7 +1218,7 @@ int daIwante_c::HandPattern7Execute() {
             else
                 mHorzAccelStep += 0x130;
         }
-        ApproachLinear(mHorzSpeed, 0x258000, mHorzAccelStep);
+        ApproachLinear(mHorzSpeed, FX32_CONST(600), mHorzAccelStep);
         if (ClampToArena() == 1) {
             mHorzSpeed = 0;
             mPrevAngle.y = 0;
@@ -1394,7 +1394,7 @@ int daIwante_c::HandPattern6Execute() {
             else
                 mHorzAccelStep += 0x130;
         }
-        ApproachLinear(mHorzSpeed, 0x258000, mHorzAccelStep);
+        ApproachLinear(mHorzSpeed, FX32_CONST(600), mHorzAccelStep);
         if (ClampToArena() == 1) {
             mHorzSpeed = 0;
             mPrevAngle.y = 0;

@@ -1212,7 +1212,7 @@ int daKing_Donketu_c::UpdateHitReaction() {
             ChiefChilly_ChangeState((C *)(this), (PMF *)&sEdgeWobbleState);
         return 1;
     }
-    ApproachLinear(mHorzSpeed, 0, 0x1000);
+    ApproachLinear(mHorzSpeed, 0, FX32_ONE);
     if (mBlendAnmModel.Finished()) {
         int b = mHorzSpeed;
         if (b < 0)
@@ -1317,7 +1317,7 @@ int daKing_Donketu_c::UpdateChase() {
                 break;
             }
         } else {
-            ApproachLinear(mHorzSpeed, 0x1e000, 0x3000);
+            ApproachLinear(mHorzSpeed, FX32_CONST(30), FX32_CONST(3));
             if (mStateScratch == 0) {
                 if (DistToCPlayer() < FX32_CONST(500)) {
                     mStateScratch = 1;

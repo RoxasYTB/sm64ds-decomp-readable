@@ -825,6 +825,7 @@ extern "C" void Link_SetPlayerInputYaw(int idx, unsigned short val);
 extern int Slope_IsSteep(unsigned int sel, int r1);
 #include "daDoor_c.h"
 #include "Sublevel.h"
+#include "Link.h"
 
 /* daPly_c::mStateStep in St_Squish (CrushFromAbove starts at SQUISH_STEP_CRUSHED). */
 #define SQUISH_STEP_PRESSING 0
@@ -5557,7 +5558,7 @@ int daPly_c::St_StuckInGround_Init() {
 
 int daPly_c::St_BowserEarthquake_Main() {
     if (mStateStep == 0) {
-        ApproachLinear(mHorzSpeed, 0, 0x1800);
+        ApproachLinear(mHorzSpeed, 0, FX32_CONST(1.5));
         if (this->FinishedAnim()) {
             this->ChangeState(St_Walk);
         }
@@ -5887,7 +5888,7 @@ int daPly_c::St_DeadHit_Main() {
             Sound::PlayCharVoice(mCharacter, NCS_SE_VO_FALL_BUT, mCamSpacePos);
             mStateArg = 1;
         }
-        ApproachLinear(mHorzSpeed, 0, 0x1800);
+        ApproachLinear(mHorzSpeed, 0, FX32_CONST(1.5));
     }
 
     switch (mStateWork) {
@@ -7445,8 +7446,8 @@ int daPly_c::UpdateBooCageRise() {
     typedef int s32;
     typedef unsigned char u8;
     int mid;
-    ApproachLinear(this->mPos.x, this->mStateTarget.x, 0x8000);
-    ApproachLinear(this->mPos.z, this->mStateTarget.z, 0x8000);
+    ApproachLinear(this->mPos.x, this->mStateTarget.x, FX32_CONST(8));
+    ApproachLinear(this->mPos.z, this->mStateTarget.z, FX32_CONST(8));
     if (ApproachAsymptoticMinStep(&mPos.y, (this->mGroundY) + 0x190000, 0x200, 0x64000, 0x10000) ==
         0) {
         this->mStateStep = PLAYER_NOCTRL_STEP_BOO_CAGE_SHRINK;
@@ -9129,9 +9130,9 @@ int daPly_c::St_Shell_Init() {
 int daPly_c::St_HurtWater_Main() {
     if (UpdateSwimHealth())
         return 1;
-    ApproachLinear(mHorzSpeed, 0, 0x800);
+    ApproachLinear(mHorzSpeed, 0, FX32_CONST(0.5));
     int t = GetWaterIdleVertSpeed();
-    ApproachLinear(mSpeed.y, t, 0x800);
+    ApproachLinear(mSpeed.y, t, FX32_CONST(0.5));
     if (this->FinishedAnim()) {
         if ((mStateStep & 1) == 0) {
             mPrevAngle.y = mPrevAngle.y + 0x8000;
@@ -9215,7 +9216,7 @@ int daPly_c::St_MetalWaterWater_Main() {
             ApproachAngle(&mPrevAngle.y, mDesiredAngleY, 0x20, 0x1000, 0x10);
         }
         mAngle.y = mPrevAngle.y;
-        ApproachLinear(mHorzSpeed, v, 0x400);
+        ApproachLinear(mHorzSpeed, v, FX32_CONST(0.25));
         py = mPos.y;
         lim = py + FX32_CONST(70);
         if (mIsMega != 0)
@@ -9304,7 +9305,7 @@ int daPly_c::St_MetalWaterGround_Main() {
         ApproachAngle(&mPrevAngle.y, mDesiredAngleY, 8, 0x1000, 0x80);
         approach = ScaleByStickMag(FX32_CONST(20), 0x1000);
     }
-    ApproachLinear(mHorzSpeed, approach, 0x1000);
+    ApproachLinear(mHorzSpeed, approach, FX32_ONE);
     mAngle.y = mPrevAngle.y;
     if(mIsMega != 0){
         if(mHorzSpeed == 0){
@@ -9643,7 +9644,7 @@ int daPly_c::St_Swim_Main() {
         mAngle.x = 0;
         mAngle.z = 0;
         mAngleYSpeed = 0;
-        ApproachLinear(mPrevVertSpeed, 0, 0x5000);
+        ApproachLinear(mPrevVertSpeed, 0, FX32_CONST(5));
         if (this->IsAnim(PLAYER_ANIM_SWIM_WAIT) == 0 && this->FinishedAnim() != 0) {
             this->SetAnim(PLAYER_ANIM_SWIM_WAIT, PLAYER_ANIM_FLAG_LOOP, FX32_ONE, 0);
         }
@@ -9716,7 +9717,7 @@ int daPly_c::St_Swim_Main() {
         }
         break;
     case PLAYER_SWIM_STEP_KICK:
-        ApproachLinear(mPrevVertSpeed, ScaleSwimSpeed(FX32_CONST(12)), 0x200);
+        ApproachLinear(mPrevVertSpeed, ScaleSwimSpeed(FX32_CONST(12)), FX32_CONST(0.125));
         if (TryEnterWaterJumpState() != 0)
             return 1;
         if (t4 != 0) {
@@ -9730,7 +9731,7 @@ int daPly_c::St_Swim_Main() {
         }
         break;
     case PLAYER_SWIM_STEP_STROKE2:
-        ApproachLinear(mPrevVertSpeed, 0, 0x400);
+        ApproachLinear(mPrevVertSpeed, 0, FX32_CONST(0.25));
         if (TryEnterWaterJumpState() != 0)
             return 1;
         if (mStateTimer == 0 && t4 != 0) {
@@ -9788,7 +9789,7 @@ int daPly_c::St_Swim_Main() {
         }
         break;
     case PLAYER_SWIM_STEP_CARRY:
-        ApproachLinear(mPrevVertSpeed, ScaleSwimSpeed(FX32_CONST(30)), 0x400);
+        ApproachLinear(mPrevVertSpeed, ScaleSwimSpeed(FX32_CONST(30)), FX32_CONST(0.25));
         if ((gControllerInputs[gActivePlayerSlot].pressed) & PLAYER_INPUT_ATTACK) {
             this->SetAnim(PLAYER_ANIM_SWIM_THROW, PLAYER_ANIM_FLAG_ONCE, FX32_ONE, 0);
             mStateStep = PLAYER_SWIM_STEP_THROW;
@@ -10294,7 +10295,7 @@ void daPly_c::UpdateCeilingGrateMove() {
     extern ControllerInput gControllerInputs[];
     if (gControllerInputs[gActivePlayerSlot].mag == 0)
         return;
-    ApproachLinear(mHorzSpeed, ScaleByStickMag(FX32_CONST(8), FX32_CONST(2)), 0x1000);
+    ApproachLinear(mHorzSpeed, ScaleByStickMag(FX32_CONST(8), FX32_CONST(2)), FX32_ONE);
     ApproachAngle(&mPrevAngle.y, mDesiredAngleY, 0x10, 0x1000, 0x200);
     mAngle.y = mPrevAngle.y;
 }
@@ -11302,7 +11303,7 @@ int daPly_c::St_HoldHeavy_Main() {
                 }
             }
         }
-        ApproachLinear(mHorzSpeed, 0, 0x1000);
+        ApproachLinear(mHorzSpeed, 0, FX32_ONE);
     } else {
 
         {
@@ -11399,7 +11400,7 @@ int daPly_c::St_HoldLight_Main() {
     }
 
     if (mStateStep == 0) {
-        ApproachLinear(mHorzSpeed, 0, 0x800);
+        ApproachLinear(mHorzSpeed, 0, FX32_CONST(0.5));
         if (this->IsAnim(PLAYER_ANIM_CARRY_START) || this->IsAnim(PLAYER_ANIM_N_CARRY_START)) {
             if (this->FinishedAnim()) {
                 if (TryEnterCrazedCrateState(mHeldObj)) {
@@ -13054,7 +13055,7 @@ int daPly_c::St_BurnFire_Main() {
         break;
     }
 
-    ApproachLinear(mHorzSpeed, speed, 0x1000);
+    ApproachLinear(mHorzSpeed, speed, FX32_ONE);
     AdvanceAnims();
     return 1;
 }
@@ -14002,7 +14003,7 @@ int daPly_c::St_YoshiPower_Main() {
     dActor_c *dp;
 
     if (mIsAirborne == 0) {
-        ApproachLinear(mHorzSpeed, 0, 0x1000);
+        ApproachLinear(mHorzSpeed, 0, FX32_ONE);
         this->PlayLandingSoundOnce();
     }
 
@@ -15163,9 +15164,9 @@ void daPly_c::UpdateHurtKnockback() {
     }
 
     if ((mStateStep & HURT_KIND_MASK) < HURT_KIND_BIG) {
-        ApproachLinear(mHorzSpeed, 0, 0x800);
+        ApproachLinear(mHorzSpeed, 0, FX32_CONST(0.5));
     } else {
-        ApproachLinear(mHorzSpeed, 0, 0x1800);
+        ApproachLinear(mHorzSpeed, 0, FX32_CONST(1.5));
     }
 }
 
@@ -15740,7 +15741,7 @@ int daPly_c::StartHolding(dActor_c *actor) {
 
 int daPly_c::St_Throw_Main() {
     if (mIsAirborne == 0) {
-        ApproachLinear(mHorzSpeed, 0, 0x1000);
+        ApproachLinear(mHorzSpeed, 0, FX32_ONE);
     }
     if (mHeldObj) {
         int r4 = 5;
@@ -16055,14 +16056,14 @@ void daPly_c::UpdateScaleAnim() {
         mScale.x = mScale.z;
         return;
     case 2:
-        if (ApproachLinear(mScale.y, 0x3000, 0x200)) {
+        if (ApproachLinear(mScale.y, FX32_CONST(3), FX32_CONST(0.125))) {
             mScaleAnimStep = 0;
         }
         mScale.z = mScale.y;
         mScale.x = mScale.z;
         return;
     case 3:
-        if (ApproachLinear(mScale.y, 0x1000, 0x200)) {
+        if (ApproachLinear(mScale.y, FX32_ONE, FX32_CONST(0.125))) {
             mScaleAnimStep = 0;
         }
         mScale.z = mScale.y;
@@ -16904,7 +16905,7 @@ int daPly_c::St_PunchKick_Main() {
                     return 1;
             }
 
-            ApproachLinear(mHorzSpeed, 0, 0x800);
+            ApproachLinear(mHorzSpeed, 0, FX32_CONST(0.5));
             PlayLandingSoundOnce();
 
             if (ShouldBeginSliding() != 0) {
@@ -17375,7 +17376,7 @@ s32 daPly_c::St_Balloon_Main() {
     mPeakY = mPos.y;
     mVertAccel = 0;
     mTerminalVelocity = -FX32_CONST(12);
-    ApproachLinear(mSpeed.y, -0x6000, 0x800);
+    ApproachLinear(mSpeed.y, -FX32_CONST(6), FX32_CONST(0.5));
 
     if (mBalloonTimer == 0) {
         EndBalloon();
@@ -17800,9 +17801,9 @@ int daPly_c::St_Owl_Main() {
         }
         if (mIsAirborne != 0) {
             if (mSpeed.y < 0) {
-                ApproachLinear(mSpeed.y, 0x3c000, 0x8000);
+                ApproachLinear(mSpeed.y, FX32_CONST(60), FX32_CONST(8));
             } else {
-                ApproachLinear(mSpeed.y, 0x3c000, 0x2000);
+                ApproachLinear(mSpeed.y, FX32_CONST(60), FX32_CONST(2));
             }
         } else {
             mSpeed.y = FX32_CONST(8);
@@ -18266,7 +18267,7 @@ int daPly_c::St_Land_Main() {
         mStateFlags &= ~PLAYER_SF_JUMP_BUFFERED;
     }
 
-    ApproachLinear(mHorzSpeed, ScaleByStickMag(ScaleByCharFactor(FX32_CONST(32)), 0), 0x4000);
+    ApproachLinear(mHorzSpeed, ScaleByStickMag(ScaleByCharFactor(FX32_CONST(32)), 0), FX32_CONST(4));
 
     if (WasState(&St_BackFlip) != 0) {
         mHorzSpeed = 0;
@@ -18398,7 +18399,7 @@ int daPly_c::St_SmallLaunchUp_Init() {
 
 int daPly_c::St_SlopeJump_Main() {
     extern unsigned short gControllerInputsPressed[];
-    ApproachLinear(mHorzSpeed, 0, 0x800);
+    ApproachLinear(mHorzSpeed, 0, FX32_CONST(0.5));
     if (mIsAirborne == 0) {
         this->ChangeState(St_Walk);
     }
@@ -20300,7 +20301,7 @@ int daPly_c::Behavior() {
     else
         mdCcAcPos_c.flags &= ~DCC_MEGA_CHARACTER;
 
-    if (gSessionState == 0 && !IsKuppaScriptRunning())
+    if (gSessionState == SESSION_NONE && !IsKuppaScriptRunning())
         gActivePlayerSlot = 0;
     else
         gActivePlayerSlot = mPlayerNo;
@@ -20351,7 +20352,7 @@ int daPly_c::Behavior() {
         s16 ang = mDesiredAngleY;
         mPrevDesiredAngleY = ang;
         mDesiredAngleY = gControllerInputs[gActivePlayerSlot].ang;
-        if (gSessionState == 0) {
+        if (gSessionState == SESSION_NONE) {
             s16 add = GetAngleToCamera(0);
             s16 *p = &mDesiredAngleY;
             *p = (s16)(*p + add);
@@ -20464,7 +20465,7 @@ int daPly_c::Behavior() {
     if (mIsBodyClsnEnabled != 0)
         mdCcAcPos_c.Update();
 
-    if (gSessionState == 0)
+    if (gSessionState == SESSION_NONE)
         gActivePlayerSlot = 0;
     else
         gActivePlayerSlot = gLocalPlayerId;

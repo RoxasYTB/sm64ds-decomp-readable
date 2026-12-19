@@ -528,8 +528,8 @@ int daObjMarioCap_c::Behavior()
     /* Pop-in: the target eases from 2.0 to 1.0 by 0.125 a frame, the scale
        follows it by 0.25 a frame, and the cap moves and collides meanwhile. */
     if (mIconKind != CAP_ICON_NONE && mPopIn != 0) {
-        ApproachLinear(mPopScale, 0x1000, 0x200);
-        ApproachLinear(mScale.x, mPopScale, 0x400);
+        ApproachLinear(mPopScale, FX32_ONE, FX32_CONST(0.125));
+        ApproachLinear(mScale.x, mPopScale, FX32_CONST(0.25));
         mScale.z = mScale.x;
         mScale.y = mScale.z;
         UpdatePos(&mdCcAc_c);

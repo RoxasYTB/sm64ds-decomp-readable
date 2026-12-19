@@ -420,7 +420,7 @@ void daIbl_c::PathBehavior() {
             if (mHorzSpeed >= FX32_CONST(35)) {
                 mHorzSpeed = FX32_CONST(35);
             } else if (mVariant == daIbl_KIND_PATH_RAMP) {
-                ApproachLinear(mHorzSpeed, 0x23000, 0x400);
+                ApproachLinear(mHorzSpeed, FX32_CONST(35), FX32_CONST(0.25));
             } else {
                 mSpeed.x += mFloorNormal.x;
                 mSpeed.z += mFloorNormal.z;

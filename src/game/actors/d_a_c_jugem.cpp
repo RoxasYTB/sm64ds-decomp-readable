@@ -223,7 +223,7 @@ int daC_Jugem_c::StateApproachMain()
     mSfxHandle = Sound::PlayLong(mSfxHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_JGM_FLY, mCamSpacePos, 0);
     ApproachLinear(mAngle.y, ::Vec3_HorzAngle(&mPos, (const Vector3 *)&sJugemApproachTarget), 0x200);
     ApproachLinear(mAngle.x, Vec3_VertAngle(&mPos, (const Vector3 *)&sJugemApproachTarget), 0x200);
-    ApproachLinear(mHorzSpeed, 0x28000, 0x2000);
+    ApproachLinear(mHorzSpeed, FX32_CONST(40), FX32_CONST(2));
     ApproachLinear(mPrevAngle.y, ::Vec3_HorzAngle(&mPos, (const Vector3 *)&sJugemApproachTarget),
                    (s16)mAuxCounter);
     mAngle.y = mPrevAngle.y;
@@ -295,7 +295,7 @@ int daC_Jugem_c::StateBobMain()
         int a1 = 0x4000;
         if (mTimer >= 75)
             a1 = 0x8000;
-        ApproachLinear(mHorzSpeed, a1, 0x1000);
+        ApproachLinear(mHorzSpeed, a1, FX32_ONE);
     }
 
     mSfxHandle = Sound::PlayLong(mSfxHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_JGM_FLY, mCamSpacePos, 0);
@@ -507,7 +507,7 @@ int daC_Jugem_c::StateLeaveMain() {
     mSfxHandle = Sound::PlayLong(mSfxHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_JGM_FLY, mCamSpacePos, 0);
     if (AngleDiff(mPrevAngle.y, ::Vec3_HorzAngle(&mPos, &mTarget)) < 0x2000) {
         Vec3_ApproachHorz(&mPos, &mTarget, 0x1e000);
-        ApproachLinear(mPos.y, mTarget.y, 0x1e000);
+        ApproachLinear(mPos.y, mTarget.y, FX32_CONST(30));
     }
     if (mStateTimer == 0) {
         if (Sound::PlaySub(NCS_BGM_JUGEMU, 0x7f, 0, 0x7222, 0) != 0) {
@@ -603,7 +603,7 @@ int daC_Jugem_c::StateFlyToPlayerMain()
     out.y += p->mPos.y + FX32_CONST(112);
     out.z += p->mPos.z;
 
-    ApproachLinear(mPos, out, 0x14000);
+    ApproachLinear(mPos, out, FX32_CONST(20));
     ApproachLinear(mPrevAngle.y, ::Vec3_HorzAngle(&mPos, &out), 0x800);
     mAngle.y = mPrevAngle.y;
 

@@ -189,7 +189,7 @@ int daYurei_Mucho_c::Behavior()
            signed s16 would read the wrong table entry for negative angles. */
         sine = FX_SinIdx((unsigned short)(short)ang >> 4);
         result = FX_MUL(sine, 0x46000);
-        ApproachLinear(mPos.y, mHomePos.y + (result + 0xb4000), 0x3000);
+        ApproachLinear(mPos.y, mHomePos.y + (result + 0xb4000), FX32_CONST(3));
     }
     UpdatePosWithOnlySpeed(&mdCcAc_c);
     UpdateWMClsn(mWithMeshClsn, 0);

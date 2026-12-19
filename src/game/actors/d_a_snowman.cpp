@@ -322,7 +322,7 @@ int daSnowman_c::StateMeltExecute() {
         ApproachLinear(this->mScale.x, 0x1700, 0x50);
         ApproachLinear(this->mScale.z, 0x1700, 0x50);
         ApproachLinear(this->mScale.y, 0, 0x50);
-        ApproachLinear(this->mSinkOffsetY, -0x4000, 0x199);
+        ApproachLinear(this->mSinkOffsetY, -FX32_CONST(4), 0x199);
         /* Every read of mStateTimer here is ldrh: it is counted down
            through DecIfAbove0_Short, which takes it unsigned. */
         if (this->mStateTimer == 0)

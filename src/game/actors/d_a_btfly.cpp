@@ -128,7 +128,7 @@ void daBtfly_c::State7()
         mScale += v;
     }
 
-    ApproachLinear(mHorzSpeed, 0x14000, 0x1000);
+    ApproachLinear(mHorzSpeed, FX32_CONST(20), FX32_ONE);
 
     daPly_c *player = ClosestPlayer();
     if (player != 0) {
@@ -211,7 +211,7 @@ void daBtfly_c::State5()
         mState = BTFLY_STATE_TRANSFORM;
         mFlags &= ~MFLAG_THINK_WHILE_INVISIBLE;
     } else {
-        ApproachLinear(mHorzSpeed, 0x8000, 0x800);
+        ApproachLinear(mHorzSpeed, FX32_CONST(8), FX32_CONST(0.5));
     }
 
     if (mStateTimer >= 60)

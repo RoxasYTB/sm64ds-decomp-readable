@@ -401,7 +401,7 @@ void daBmb_c::State0() {
     DecIfAbove0_Short(&mTurnTimer);
     if (mVariant != BMB_VARIANT_STILL) {
         if (mChasePlayer == 0) {
-            ApproachLinear(mHorzSpeed, 0x5000, 0x2aa);
+            ApproachLinear(mHorzSpeed, FX32_CONST(5), 0x2aa);
             NoticePlayer();
             if (mChasePlayer != 0) {
                 mHorzSpeed = 0;
@@ -420,7 +420,7 @@ void daBmb_c::State0() {
                 }
             }
         } else {
-            ApproachLinear(mHorzSpeed, 0x10000, 0x1000);
+            ApproachLinear(mHorzSpeed, FX32_CONST(16), FX32_ONE);
             s16 target = Vec3_HorzAngle(&mPos, &mChasePlayer->mPos);
             if (mVariant == BMB_VARIANT_ACTIVATED) {
                 /* daPly_c::mGrabbedByActor: stop turning toward a held player. */

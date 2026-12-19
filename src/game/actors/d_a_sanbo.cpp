@@ -303,7 +303,7 @@ int daSanbo_c::UpdateLeader() {
     int scale = mScale.x;
     int copied;
 
-    ApproachLinear(scale, 0x1000, 0x12c);
+    ApproachLinear(scale, FX32_ONE, 0x12c);
     copied = scale;
     mScale.x = copied;
     mScale.y = copied;

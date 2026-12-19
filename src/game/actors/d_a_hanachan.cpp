@@ -168,7 +168,7 @@ void daHanachan_c::StateDamageWaitInit() {
 void daHanachan_c::StateDamageStopMain() {
     int i;
 
-    ApproachLinear(mHorzSpeed, 0, 0x1000);
+    ApproachLinear(mHorzSpeed, 0, FX32_ONE);
 
     for (i = 2; i < 5; i++) {
         if (mStateTimer == (i - 1) * 3)
@@ -272,7 +272,7 @@ void daHanachan_c::StateDeadInit() {
 
 /* DAMAGETALK: once the message is done, MOVE_START while health remains, else DEAD. */
 void daHanachan_c::StateDamageTalkMain() {
-    ApproachLinear(mHorzSpeed, 0, 0x1000);
+    ApproachLinear(mHorzSpeed, 0, FX32_ONE);
     if (mPlayer->GetTalkState() != PLAYER_TALK_HELD)
         return;
     if (mHealth > 1) {
@@ -294,7 +294,7 @@ void daHanachan_c::StateDamageMain() {
     Vector3 st;
     daPly_c *talk;
 
-    ApproachLinear(mHorzSpeed, 0, 0x1000);
+    ApproachLinear(mHorzSpeed, 0, FX32_ONE);
     mTargetAngleY = HorzAngleToCPlayer();
 
     talk = mPlayer;
@@ -394,7 +394,7 @@ void daHanachan_c::StateMoveMain() {
         unsigned int idx = ((4 - mHealth) & 0xff);
         if (idx >= 4)
             idx = 0;
-        ApproachLinear(mHorzSpeed, sWalkSpeedByIndex[idx], 0x1000);
+        ApproachLinear(mHorzSpeed, sWalkSpeedByIndex[idx], FX32_ONE);
     }
 
     if (mDefeated != 0)
@@ -475,7 +475,7 @@ void daHanachan_c::StateMoveStopMain() {
     int i;
     daPly_c *player;
 
-    ApproachLinear(mHorzSpeed, 0, 0x1000);
+    ApproachLinear(mHorzSpeed, 0, FX32_ONE);
 
     if (mStateTimer == 0) {
         mAnmModels[0].SetAnim((BCA_File *)sSegmentWalkEndAnims[0]->filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
@@ -574,7 +574,7 @@ void daHanachan_c::StateDemoWaitMain() {
         mTargetAngleY = Vec3_HorzAngle(&mPos, &mHomePos);
         mStateTimer = sDemoWaitTimeByHealth[mHealth];
     }
-    ApproachLinear(mHorzSpeed, sWalkSpeedByIndex[0], 0x1000);
+    ApproachLinear(mHorzSpeed, sWalkSpeedByIndex[0], FX32_ONE);
 }
 
 /* DEMOWAIT entry: lay the body out in a line behind the head. */
@@ -844,7 +844,7 @@ int daHanachan_c::Behavior() {
                 mSegmentScale[i].y =
                     (FX_MUL(FX_CosIdx((u16)mSegmentBouncePhase[i] >> 4), 0x3000) + 0xc000) / 10;
             } else {
-                ApproachLinear(mSegmentScale[i].y, 0x1000, 0x199);
+                ApproachLinear(mSegmentScale[i].y, FX32_ONE, 0x199);
             }
         }
     }

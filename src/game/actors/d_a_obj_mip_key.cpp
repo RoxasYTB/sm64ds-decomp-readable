@@ -81,7 +81,7 @@ int daObj_Mip_Key_c::StateCarried() {
     Vector3 v;
     v = *playerPos;
     v.y += FX32_CONST(200);
-    ApproachLinear(mPos.y, v.y, 0xa000);
+    ApproachLinear(mPos.y, v.y, FX32_CONST(10));
 
     mPos.x = v.x;
     mPos.z = v.z;
@@ -221,9 +221,9 @@ int daObj_Mip_Key_c::StateLoose() {
     Matrix4x3_FromRotationY(&gScratchMtx, mPrevAngle.y);
     Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, mPrevAngle.x);
     MTX_MultVec43(&v, &gScratchMtx, &out);
-    ApproachLinear(mSpeed.x, out.x, 0x1000);
-    ApproachLinear(mSpeed.y, out.y, 0x1000);
-    ApproachLinear(mSpeed.z, out.z, 0x1000);
+    ApproachLinear(mSpeed.x, out.x, FX32_ONE);
+    ApproachLinear(mSpeed.y, out.y, FX32_ONE);
+    ApproachLinear(mSpeed.z, out.z, FX32_ONE);
     if (pp.y + FX32_CONST(100) > mPos.y) {
         mPlayer = player;
         ChangeState(&sMipKeyCarriedState);

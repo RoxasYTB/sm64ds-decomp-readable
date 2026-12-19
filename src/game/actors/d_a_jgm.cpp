@@ -551,7 +551,7 @@ void daJgm_c::UpdateFlight() {
         mPrevAngle.y = (short)(mAngle.y - TurnOffsetFromDist(hd));
     else
         mPrevAngle.y = (short)(mAngle.y + TurnOffsetFromDist(hd));
-    ApproachLinear(mPos.y, target->y + FX32_CONST(300), 0x2000);
+    ApproachLinear(mPos.y, target->y + FX32_CONST(300), FX32_CONST(2));
     UpdatePos(&mdCcAcPos_c);
     UpdateWallAndWater(mWithMeshClsn);
 }

@@ -334,10 +334,10 @@ int daBgSnmBdy_c::State2()
 {
     int growScale;
     int newScale;
-    ApproachLinear(mHorzSpeed, 0x28000, 0x400);
+    ApproachLinear(mHorzSpeed, FX32_CONST(40), FX32_CONST(0.25));
     if (DecIfAbove0_Short(&mStateTimer) == 0) {
         growScale = mScale.x;
-        ApproachLinear(growScale, 0x1800, 0x11);
+        ApproachLinear(growScale, FX32_CONST(1.5), 0x11);
         newScale = growScale;
         mScale.x = newScale;
         mScale.y = newScale;
@@ -430,7 +430,7 @@ int daBgSnmBdy_c::InitState4()
 
 int daBgSnmBdy_c::State4()
 {
-    ApproachLinear(mHorzSpeed, 0x28000, 0x400);
+    ApproachLinear(mHorzSpeed, FX32_CONST(40), FX32_CONST(0.25));
     Particle::RunningSlidingDustAt(mPos.x, mPos.y, mPos.z);
     mSoundID = Sound::PlayLong(mSoundID, NCS_SEQARC_SCENE, NCS_SE_SCL_ROCKROLL, mCamSpacePos, 0);
     UpdateRollAngle();

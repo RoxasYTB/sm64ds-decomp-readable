@@ -320,7 +320,7 @@ void daWbm_c::StateBounce()
         mScale.z = FX32_CONST(2) - mScale.y;
         mScale.x = mScale.z;
     } else if (state == 1) {
-        int approach = ApproachLinear(mSquashScale, 0x1000, mSquashSpeed);
+        int approach = ApproachLinear(mSquashScale, FX32_ONE, mSquashSpeed);
         if (approach != 0) {
             daPly_c *player;
             mBouncePhase++;

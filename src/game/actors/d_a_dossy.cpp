@@ -287,9 +287,9 @@ int daDossy_c::Behavior() {
     int neckReach;
 
     if (mClsnState != CLSN_STATE_NONE)
-        ApproachLinear(mSinkHeight, 0xa000, 0x1000);
+        ApproachLinear(mSinkHeight, FX32_CONST(10), FX32_ONE);
     else
-        ApproachLinear(mSinkHeight, 0, 0x1000);
+        ApproachLinear(mSinkHeight, 0, FX32_ONE);
 
     (this->*sDossyStates[mState])();
 
@@ -468,7 +468,7 @@ void daDossy_c::UpdateSwim() {
             target = mAngToCenter + a;
             speed = FX32_CONST(3.5);
         }
-        ApproachLinear(mHorzSpeed, speed, 0x400);
+        ApproachLinear(mHorzSpeed, speed, FX32_CONST(0.25));
 
         ApproachLinear(mAngVelY, (s16)(target - mAngle.y) / 100, 5);
 

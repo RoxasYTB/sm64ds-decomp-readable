@@ -441,7 +441,7 @@ int daPgRcer_c::StateRace() {
             if (mPlayerCheated != 0 || mPlayerFinished != 0) {
                 val = 0x65000;
             }
-            ApproachLinear(mHorzSpeed, val, 0x800);
+            ApproachLinear(mHorzSpeed, val, FX32_CONST(0.5));
         }
         if (mPenguinFinished == 0 && Vec3_Dist(&sRaceGoalPos, &mPos) < FX32_CONST(400)) {
             if (mPlayerFinished != 0) {

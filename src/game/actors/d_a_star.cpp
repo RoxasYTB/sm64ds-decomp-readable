@@ -1034,7 +1034,7 @@ void daStar_c::StateIdle() {
             } else if (mScale.x != FX32_ONE) {
                 spd = mScale.x;
                 if (mAppearTimer >= lim + 0xa) {
-                    if (ApproachLinear(spd, 0x1000, step) != 0) {
+                    if (ApproachLinear(spd, FX32_ONE, step) != 0) {
                         AddStarMarker();
                         mdCc_c.flags &= ~DCC_DISABLED;
                     }

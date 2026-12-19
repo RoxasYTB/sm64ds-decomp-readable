@@ -431,14 +431,14 @@ void daNknk_c::UpdateRun() {
 
     if (mModelIndex != 0) {
         if (mStateTimer > 30 && DistToClosestPlayer() > FX32_CONST(800)) {
-            if (ApproachLinear(mHorzSpeed, 0, 0x1000) == 0)
+            if (ApproachLinear(mHorzSpeed, 0, FX32_ONE) == 0)
                 return;
             mState = SHELL_STATE_WAIT;
             SetAnimByIndex(ANIM_WALK_ED);
             return;
         }
         ApproachLinear(mPrevAngle.y, mAimAngle, 0x400);
-        ApproachLinear(mHorzSpeed, 0x11000, 0x1000);
+        ApproachLinear(mHorzSpeed, FX32_CONST(17), FX32_ONE);
         return;
     }
 
@@ -447,14 +447,14 @@ void daNknk_c::UpdateRun() {
         mPlayerDist = 0;
     }
     if (mStateTimer > 30 && mPlayerDist > FX32_CONST(800)) {
-        if (ApproachLinear(mHorzSpeed, 0, 0x1000) == 0)
+        if (ApproachLinear(mHorzSpeed, 0, FX32_ONE) == 0)
             return;
         mState = SHELL_STATE_WAIT;
         SetAnimByIndex(ANIM_WALK_ED);
         return;
     }
     ApproachLinear(mPrevAngle.y, (s16)(mAimAngle + 0x8000), 0x400);
-    ApproachLinear(mHorzSpeed, 0x11000, 0x1000);
+    ApproachLinear(mHorzSpeed, FX32_CONST(17), FX32_ONE);
 }
 
 void daNknk_c::UpdateShellSlide() {
@@ -545,7 +545,7 @@ void daNknk_c::UpdateChaseShell() {
         }
     }
 
-    if (ApproachLinear(mHorzSpeed, 0x14000, 0x1000) == 0)
+    if (ApproachLinear(mHorzSpeed, FX32_CONST(20), FX32_ONE) == 0)
         return;
     if (dist >= FX32_CONST(200))
         return;
@@ -642,9 +642,9 @@ void daNknk_c::UpdateWalkNoShell() {
     }
 
     if (mKoopaVariant == KOOPA_VARIANT_SMALL)
-        ApproachLinear(mHorzSpeed, 0x2000, 0x4cc);
+        ApproachLinear(mHorzSpeed, FX32_CONST(2), 0x4cc);
     else
-        ApproachLinear(mHorzSpeed, 0x3000, 0x4cc);
+        ApproachLinear(mHorzSpeed, FX32_CONST(3), 0x4cc);
 
     TryStartRun();
 }
@@ -685,9 +685,9 @@ void daNknk_c::UpdateClosestPlayer(int lim) {
 
 void daNknk_c::UpdateWalkStart() {
     if (mKoopaVariant == KOOPA_VARIANT_SMALL) {
-        ApproachLinear(mHorzSpeed, 0x2000, 0x4cc);
+        ApproachLinear(mHorzSpeed, FX32_CONST(2), 0x4cc);
     } else {
-        ApproachLinear(mHorzSpeed, 0x3000, 0x4cc);
+        ApproachLinear(mHorzSpeed, FX32_CONST(3), 0x4cc);
     }
     if (mAnmModel.Finished() == 0)
         return;
@@ -708,7 +708,7 @@ void daNknk_c::UpdateWalk() {
 }
 
 void daNknk_c::UpdateWalkEnd() {
-    ApproachLinear(mHorzSpeed, 0, 0x1000);
+    ApproachLinear(mHorzSpeed, 0, FX32_ONE);
     int done = mAnmModel.Finished();
     if (!done) return;
     mState = SHELL_STATE_WAIT;

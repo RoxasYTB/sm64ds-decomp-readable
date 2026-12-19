@@ -416,9 +416,9 @@ int daPropeller_Heyho_c::St_Wander_Main() {
     Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, this->mPrevAngle.x);
     MTX_MultVec43(&in, &gScratchMtx, &out);
 
-    ApproachLinear(this->mSpeed.x, out.x, 0x1000);
-    ApproachLinear(this->mSpeed.y, out.y, 0x800);
-    ApproachLinear(this->mSpeed.z, out.z, 0x1000);
+    ApproachLinear(this->mSpeed.x, out.x, FX32_ONE);
+    ApproachLinear(this->mSpeed.y, out.y, FX32_CONST(0.5));
+    ApproachLinear(this->mSpeed.z, out.z, FX32_ONE);
 
     if (this->mStateTimer == 0) {
         FlyGuy_ChangeState(this, &sPropellerHeyhoWanderState);

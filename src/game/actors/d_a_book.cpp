@@ -377,8 +377,8 @@ void daBook_c::StateYoshiSkid() {
         else
             mdCcAcPos_c.flags &= ~HIT_ATTACKED;
     }
-    ApproachLinear(mSpeed.y, 0, 0x800);
-    ApproachLinear(mHorzSpeed, 0, 0x800);
+    ApproachLinear(mSpeed.y, 0, FX32_CONST(0.5));
+    ApproachLinear(mHorzSpeed, 0, FX32_CONST(0.5));
     if (mSpeed.y == 0 && mHorzSpeed == 0) {
         mWithMeshClsn.SetRadius(FX32_CONST(50));
         mState = mSavedState;
@@ -399,7 +399,7 @@ void daBook_c::StateSpawned() {
         mdCcAcPos_c.flags &= ~HIT_ATTACKED;
         PlayBank3SoundAt(kSfxTakeOff, &mCamSpacePos);
     }
-    ApproachLinear(mHorzSpeed, kFlightSpeed, 0x1000);
+    ApproachLinear(mHorzSpeed, kFlightSpeed, FX32_ONE);
     UpdatePos(0);
 }
 
@@ -447,7 +447,7 @@ void daBook_c::StateWindUp() {
     mAnmModel.Advance();
 
     {
-        if (ApproachLinear(mHorzSpeed, 0xa000, 0xa00) == 0)
+        if (ApproachLinear(mHorzSpeed, FX32_CONST(10), FX32_CONST(0.625)) == 0)
             return;
     }
 
@@ -489,7 +489,7 @@ void daBook_c::StateWindUp() {
         return;
 
     /* collider radius is 50 units and height 100 units at scale 1.0 */
-    ApproachLinear(mUniformScale, 0x1800, 0x19a);
+    ApproachLinear(mUniformScale, FX32_CONST(1.5), FX32_CONST(0.1));
     mdCcAcPos_c.radius = mUniformScale * 0x32;
     mdCcAcPos_c.height = mUniformScale * 0x64;
     mClsnOffset.y = mUniformScale * -0x32;

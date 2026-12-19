@@ -1855,7 +1855,7 @@ void daKpa_c::ActChargeMario() {
         this->mParticleHandle =
             Particle::System::New(this->mParticleHandle, kPtclSlideDust, this->mPos.x,
                                   this->mPos.y + FX32_CONST(50), this->mPos.z, 0, 0);
-        if (ApproachLinear(this->mHorzSpeed, 0, 0x1000) != 0)
+        if (ApproachLinear(this->mHorzSpeed, 0, FX32_ONE) != 0)
             this->mStep = CHARGE_STEP_SETTLE;
         break;
     case CHARGE_STEP_SETTLE:
@@ -1945,7 +1945,7 @@ void daKpa_c::ActThrown() {
         int dy = this->mPos.y - referenceY;
         if (dy > FX32_CONST(200) || this->mDistToCenter > FX32_CONST(3500)) {
             if (this->mHorzSpeed >= FX32_CONST(30)) {
-                ApproachLinear(this->mHorzSpeed, 0x1e000, 0x4000);
+                ApproachLinear(this->mHorzSpeed, FX32_CONST(30), FX32_CONST(4));
             }
         }
 
@@ -2088,11 +2088,11 @@ void daKpa_c::ActJumpOntoStage() {
                 int d = ground - this->mHomePos.y;
                 if (d < 0) d = -d;
                 if (d < 0x64000)
-                    ApproachLinear(this->mHorzSpeed, 0, 0x5000);
+                    ApproachLinear(this->mHorzSpeed, 0, FX32_CONST(5));
                 else
-                    ApproachLinear(this->mHorzSpeed, 0x4b000, 0x2000);
+                    ApproachLinear(this->mHorzSpeed, FX32_CONST(75), FX32_CONST(2));
             } else {
-                ApproachLinear(this->mHorzSpeed, 0x4b000, 0x2000);
+                ApproachLinear(this->mHorzSpeed, FX32_CONST(75), FX32_CONST(2));
             }
         }
         if (BowserLand()) {
@@ -2894,8 +2894,8 @@ int daKpa_c::UpdateIntroCamera() {
         k = (unsigned short)(short)(Vec3_HorzAngle(&mPos, &sp) - 0x1000) >> 4;
         sp.x = this->mPos.x + FX_MUL(d, FX_SinIdx(k));
         sp.z = this->mPos.z + FX_MUL(d, FX_CosIdx(k));
-        ApproachLinear(this->mCamPos.x, sp.x, 0x4000);
-        ApproachLinear(this->mCamPos.z, sp.z, 0x4000);
+        ApproachLinear(this->mCamPos.x, sp.x, FX32_CONST(4));
+        ApproachLinear(this->mCamPos.z, sp.z, FX32_CONST(4));
         ApproachLinear(this->mCamLookAt.x, this->mPos.x, 0x1e000);
         ApproachLinear(this->mCamLookAt.z, this->mPos.z, 0x1e000);
         Camera_EaseOutToward(cam, &cam->pos, &this->mCamPos);

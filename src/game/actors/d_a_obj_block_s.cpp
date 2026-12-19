@@ -876,7 +876,7 @@ int daObjBlockS_c::UpdateFloorContact() {
         break;
     }
 
-    ApproachLinear(mClsnYOffset, mClsnYOffsetTarget, 0x800);
+    ApproachLinear(mClsnYOffset, mClsnYOffsetTarget, FX32_CONST(0.5));
 
     if ((mFloorNormal.y | mHorzSpeed) == 0) {
         mdCcAcPos_c1.flags &= ~DCC_EGG;
@@ -938,7 +938,7 @@ int daObjBlockS_c::UpdateFloorContact() {
         }
     }
 
-    if (ApproachLinear(mHorzSpeed, 0, 0x800) == 0 && mClsnYOffsetTarget != 0xa0 &&
+    if (ApproachLinear(mHorzSpeed, 0, FX32_CONST(0.5)) == 0 && mClsnYOffsetTarget != 0xa0 &&
         mHorzSpeed > FX32_CONST(10)) {
         Particle::RunningSlidingDustAt(mPos.x, mPos.y, mPos.z);
         mSlideSoundHandle = Sound::PlayLong(mSlideSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_BOXSLIDE_S, mCamSpacePos, 0);

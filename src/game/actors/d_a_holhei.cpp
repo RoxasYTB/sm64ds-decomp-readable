@@ -328,7 +328,7 @@ int daHolhei_c::St_TurnHome_Init() {
 
 /* Brake, then turn onto mTargetAngY and go back to the walk state. */
 int daHolhei_c::St_TurnHome_Main() {
-    ApproachLinear(mHorzSpeed, 0, 0x2000);
+    ApproachLinear(mHorzSpeed, 0, FX32_CONST(2));
     if (mTurnWait == 0) {
         ApproachAngle(&mPrevAngle.y, mTargetAngY, 0xa, 0x200, 0x100);
         if (AngleDiff(mTargetAngY, mAngle.y) < 0x100)

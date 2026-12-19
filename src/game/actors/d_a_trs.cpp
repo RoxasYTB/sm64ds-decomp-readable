@@ -555,7 +555,7 @@ void daTrs_c::UpdateStarGatedPathBoo() {
         this->mHorzSpeed = 0;
     } else {
         int t;
-        ApproachLinear(this->mHorzSpeed, 0x30000, 0x1800);
+        ApproachLinear(this->mHorzSpeed, FX32_CONST(48), FX32_CONST(1.5));
         t = 0x3e8000;
         v.x = -t;
         v.z = -FX32_CONST(9000);
@@ -741,14 +741,14 @@ void daTrs_c::UpdateScriptedPathBoo() {
         this->mHorzSpeed = 0;
         break;
     case PATH_BOO_STATE_FLY_OUT:
-        ApproachLinear(this->mHorzSpeed, 0x3a000, 0x1800);
+        ApproachLinear(this->mHorzSpeed, FX32_CONST(58), FX32_CONST(1.5));
         target = Vector3(-FX32_CONST(1000), 0, 0xfea84000);
         if (this->mPos.z < -FX32_CONST(4600)) {
             this->mState++;
         }
         break;
     case PATH_BOO_STATE_TURN:
-        ApproachLinear(this->mHorzSpeed, 0, 0x9000);
+        ApproachLinear(this->mHorzSpeed, 0, FX32_CONST(9));
         target = Vector3(-FX32_CONST(1000), 0, -FX32_CONST(4000));
         this->mTargetAngleY = Vec3_HorzAngle(&this->mPos, &target);
         r4 = 0x1000;
@@ -770,7 +770,7 @@ void daTrs_c::UpdateScriptedPathBoo() {
         }
         break;
     case PATH_BOO_STATE_FLY_AWAY:
-        ApproachLinear(this->mHorzSpeed, 0x3a000, 0x1800);
+        ApproachLinear(this->mHorzSpeed, FX32_CONST(58), FX32_CONST(1.5));
         target = Vector3(-FX32_CONST(1000), 0, 0xfea84000);
         r4 = 0x1000;
         if (this->mPos.z < -FX32_CONST(5000)) {

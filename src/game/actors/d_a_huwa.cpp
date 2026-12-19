@@ -240,7 +240,7 @@ int daHuwa_c::Behavior() {
     switch (mState) {
     case kStateChase: {
         daPly_c *player;
-        ApproachLinear(mHorzSpeed, 0x4000, 0x1000);
+        ApproachLinear(mHorzSpeed, FX32_CONST(4), FX32_ONE);
         player = ClosestPlayer();
         if (player != 0) {
             Vector3 *src = &player->mPos;

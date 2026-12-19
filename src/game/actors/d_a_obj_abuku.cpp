@@ -64,7 +64,7 @@ static inline int IsPlayerActor(dActor_c *actor) {
 int daObjAbuku_c::Behavior() {
     mSwayAngle += 0x400;
     mHorzSpeed = FX_MUL(mDriftSpeed, FX_CosIdx((u16)mSwayAngle >> 4));
-    ApproachLinear(mDriftSpeed, 0x6000, 0x332);
+    ApproachLinear(mDriftSpeed, FX32_CONST(6), 0x332);
     UpdatePos((dCc_c *)0);
     unsigned int id = mdCcAc_c.otherOwner;
     if (id) {

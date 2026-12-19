@@ -681,7 +681,7 @@ void StaffRoll::DrawTheEnd() {
     else if (GetOwnerLanguage() == OS_LANGUAGE_FRENCH || GetOwnerLanguage() == OS_LANGUAGE_SPANISH) idx = 2;
     else if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN) idx = 3;
 
-    OAM::Render(0, sTheEndSpritesByLanguage[idx], x, y, -1, 1, 0x1000, 0x1000, 0, -1);
+    OAM::Render(0, sTheEndSpritesByLanguage[idx], x, y, -1, 1, FX32_ONE, FX32_ONE, 0, -1);
 }
 
 void StaffRoll::ShowTheEnd() {
@@ -2815,7 +2815,7 @@ int daDemo_c::UpdateFadeIn(int a, int arg) {
         if (arg == gKuppaScriptFrame) {
             this->mMagnitude = 0x10000;
         }
-        ApproachLinear(this->mMagnitude, 0x1f000, 0x3e3);
+        ApproachLinear(this->mMagnitude, FX32_CONST(31), FX32_CONST(0.243));
         this->mOpacity = this->mMagnitude >> 12;
     }
     {
@@ -2856,12 +2856,12 @@ int daDemo_c::UpdateRiseOrSink(unsigned char *flag, int val) {
     if (*flag != 0) {
         if (val == gKuppaScriptFrame)
             Sound_PlayBank2_2D(NCS_SE_SYS_POWER_UP);
-        ApproachLinear(this->mPos.y, 0xfa000, 0xa000);
+        ApproachLinear(this->mPos.y, FX32_CONST(250), FX32_CONST(10));
         this->mOpacity = 0x1f;
     } else {
         if (val == gKuppaScriptFrame)
             Sound_PlayBank2_2D(NCS_SE_SYS_DOKAN_IN);
-        if (ApproachLinear(this->mPos.y, 0x32000, 0x5000) != 0)
+        if (ApproachLinear(this->mPos.y, FX32_CONST(50), FX32_CONST(5)) != 0)
             this->mOpacity = 0;
     }
     return 1;

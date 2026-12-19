@@ -546,7 +546,7 @@ int daWanwan2_c::Behavior()
     DecIfAbove0_Short(&mCoinTimer);
     DecIfAbove0_Short(&mMuteSoundTimer);
     if (DecIfAbove0_Short(&mHaltTimer) != 0) {
-        ApproachLinear(mScale.x, 0x1000, 0x500);
+        ApproachLinear(mScale.x, FX32_ONE, 0x500);
         mScale.z = mScale.x;
         mScale.y = mScale.z;
         UpdateBodyAndLinkMatrices();

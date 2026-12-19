@@ -201,7 +201,7 @@ int daBbl_c::ExecuteJump() {
             mHorzSpeed = FX32_CONST(22);
             mSpeed.y = FX32_CONST(50);
         } else {
-            ApproachLinear(mHorzSpeed, 0x8000, 0x3000);
+            ApproachLinear(mHorzSpeed, FX32_CONST(8), FX32_CONST(3));
             mSpeed.y = mSpeed.y * -7 / 10;
         }
     }
