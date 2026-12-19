@@ -60,6 +60,19 @@ enum daPopoi_c_AssetId {
 
 /* Timer lengths and thresholds, named after the function and the timer member they belong to. */
 #define POPOI_UPDATE_WANDER_STATE_TIMER_FRAMES 20
+#define POPOI_CLIFF_MAX_SLOPE 0x2888 /* IsGoingOffCliff's steepest acceptable slope (57 degrees) */
+#define POPOI_MAX_FLOOR_PITCH 0x100 /* ground tilted more than this (1.4 degrees) along its heading rolls the step back */
+#define POPOI_WALL_CLSN_MODE 2 /* UpdateWMClsn's mode */
+#define POPOI_HEADING_MASK 0xf /* the random wander heading is this many 22.5-degree steps */
+#define POPOI_DURATION_RANDOM_MASK 0x3f /* wander/chase duration is 170 plus this much random */
+#define POPOI_DURATION_BASE_FRAMES 170
+#define POPOI_RETURN_TIMER_FRAMES 100 /* below this many frames left the animation slows down (wander and chase) */
+#define POPOI_TURN_AWAY_RATE 0x500 /* TurnAway: angle units per frame toward mTargetAngleY */
+#define POPOI_TURN_AWAY_DONE_ANGLE 0x100 /* TurnAway ends once within this angle */
+#define POPOI_CHASE_SLOWDOWN_STEP 20 /* the chase animation speed steps down every this many frames left */
+#define POPOI_CHASE_SLOWDOWN_BASE 5
+#define POPOI_THROW_HORZ_SPEED FX32_CONST(40) /* KnockBack arguments when it throws the caught player */
+#define POPOI_THROW_VERT_SPEED FX32_CONST(112)
 #define POPOI_ENTER_PAUSE_STATE_TIMER_FRAMES 70
 #define POPOI_UPDATE_TURN_AWAY_STATE_COOLDOWN_FRAMES 30
 
@@ -211,8 +224,8 @@ int daPopoi_c::Behavior()
      * IsGoingOffCliff gets a downward probe of 60 units (0x3c000), a steepest
      * acceptable slope of 0x2888 (57 degrees), detectWater 0, skipPipeCheck 1 and an
      * upward probe of 50 units (0x32000). */
-    goingOffCliff = IsGoingOffCliff(mWithMeshClsn, FX32_CONST(60), 0x2888, 0, 1, FX32_CONST(50));
-    if (goingOffCliff != 0 || (slope < 0 ? (s16)-slope : slope) > 0x100) {
+    goingOffCliff = IsGoingOffCliff(mWithMeshClsn, FX32_CONST(60), POPOI_CLIFF_MAX_SLOPE, 0, 1, FX32_CONST(50));
+    if (goingOffCliff != 0 || (slope < 0 ? (s16)-slope : slope) > POPOI_MAX_FLOOR_PITCH) {
         mPos.x = mSavedPos.x;
         mPos.y = mSavedPos.y;
         mPos.z = mSavedPos.z;
@@ -220,7 +233,7 @@ int daPopoi_c::Behavior()
     mSavedPos.x = mPos.x;
     mSavedPos.y = mPos.y;
     mSavedPos.z = mPos.z;
-    UpdateWMClsn(mWithMeshClsn, 2);
+    UpdateWMClsn(mWithMeshClsn, POPOI_WALL_CLSN_MODE);
 
     mAngle.y = mPrevAngle.y;
     UpdateModelTransform();
@@ -306,8 +319,8 @@ int daPopoi_c::ChangeState(daPopoi_StateRecord *next) {
  * speed and plays file 0x40f's animation (gPopoiMove1AnimationFile), and starts walking
  * at 8 units/frame (0x8000). Always returns 1. */
 int daPopoi_c::EnterWanderState() {
-    mTargetAngleY = ((((unsigned int)RandomIntInternal(&gActorRng.value) >> 8) & 0xf) << 0xc);
-    mStateTimer = ((((unsigned int)RandomIntInternal(&gActorRng.value) >> 8) & 0x3f) + 170);
+    mTargetAngleY = ((((unsigned int)RandomIntInternal(&gActorRng.value) >> 8) & POPOI_HEADING_MASK) << 0xc);
+    mStateTimer = ((((unsigned int)RandomIntInternal(&gActorRng.value) >> 8) & POPOI_DURATION_RANDOM_MASK) + POPOI_DURATION_BASE_FRAMES);
     mAnmModel.speed = FX32_ONE;
     mHorzSpeed = FX32_CONST(8);
     mUnusedWord = 0;
@@ -339,7 +352,7 @@ int daPopoi_c::UpdateWanderState() {
     struct Vector3 pp;
 
     dist = Vec3_Dist(&mPos, &mHomePos);
-    mSoundHandle = Sound::PlayLong(mSoundHandle, 3, daPopoi_SND_MOVE_LOOP, mCamSpacePos, 0);
+    mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, daPopoi_SND_MOVE_LOOP, mCamSpacePos, 0);
 
     if (IsBlockedAhead() != 0) {
         ChangeState(&sPopoiTurnAwayState.state); /* TurnAway */
@@ -354,14 +367,14 @@ int daPopoi_c::UpdateWanderState() {
 
     if (dist > FX32_CONST(500)) {
         mTargetAngleY = Vec3_HorzAngle(&mPos, &mHomePos);
-        if (mStateTimer < 20)
+        if (mStateTimer < POPOI_UPDATE_WANDER_STATE_TIMER_FRAMES)
             mStateTimer = POPOI_UPDATE_WANDER_STATE_TIMER_FRAMES;
         ApproachLinear(mPrevAngle.y, mTargetAngleY, DEG(5.625));
     }
     ApproachLinear(mPrevAngle.y, mTargetAngleY, DEG(1.40625));
 
-    if (mStateTimer < 100)
-        mAnmModel.speed = 0x1000 / (0x64 - mStateTimer);
+    if (mStateTimer < POPOI_RETURN_TIMER_FRAMES)
+        mAnmModel.speed = FX32_ONE / (POPOI_RETURN_TIMER_FRAMES - mStateTimer);
 
     if (mStateTimer == 0) {
         ChangeState(&sPopoiPauseState); /* Pause */
@@ -422,9 +435,9 @@ int daPopoi_c::EnterTurnAwayState() {
  * 0x100 (1.4 degrees), set mCooldown to 30 frames and go back to Wander
  * (sPopoiWanderState). Returns 1. */
 int daPopoi_c::UpdateTurnAwayState() {
-    ApproachLinear(mPrevAngle.y, mTargetAngleY, 0x500);
+    ApproachLinear(mPrevAngle.y, mTargetAngleY, POPOI_TURN_AWAY_RATE);
     int diff = AngleDiff(mPrevAngle.y, mTargetAngleY);
-    if (diff < 0x100) {
+    if (diff < POPOI_TURN_AWAY_DONE_ANGLE) {
         mCooldown = POPOI_UPDATE_TURN_AWAY_STATE_COOLDOWN_FRAMES;
         ChangeState(&sPopoiWanderState); /* Wander */
     }
@@ -437,7 +450,7 @@ int daPopoi_c::UpdateTurnAwayState() {
  * mAnmModel.speed is overwritten by SetAnim's speed argument 0x1000, so the
  * animation ends up at speed 1.0. Returns 1. */
 int daPopoi_c::EnterChaseState() {
-    mStateTimer = (((unsigned int)RandomIntInternal(&gActorRng.value) >> 8 & 0x3f) + 170);
+    mStateTimer = (((unsigned int)RandomIntInternal(&gActorRng.value) >> 8 & POPOI_DURATION_RANDOM_MASK) + POPOI_DURATION_BASE_FRAMES);
     mHorzSpeed = FX32_CONST(6);
     mTurnRate = 0;
     mUnusedWord = 0;
@@ -492,11 +505,11 @@ int daPopoi_c::UpdateChaseState() {
     ApproachLinear(mPrevAngle.y, mTargetAngleY, mTurnRate);
     ApproachLinear(mTurnRate, DEG(8.4375), DEG(1.40625));
 
-    mSoundHandle = Sound::PlayLong(mSoundHandle, 3, daPopoi_SND_MOVE_LOOP, mCamSpacePos, 0);
+    mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, daPopoi_SND_MOVE_LOOP, mCamSpacePos, 0);
 
     spd = mStateTimer;
-    if (spd < 0x64) {
-        mAnmModel.speed = FX32_CONST(1) / (5 - spd / 20);
+    if (spd < POPOI_RETURN_TIMER_FRAMES) {
+        mAnmModel.speed = FX32_CONST(1) / (POPOI_CHASE_SLOWDOWN_BASE - spd / POPOI_CHASE_SLOWDOWN_STEP);
     }
 
     if (dist > FX32_CONST(1500) || mStateTimer == 0 || IsBlockedAhead() != 0)
@@ -531,7 +544,7 @@ int daPopoi_c::UpdateGrabState() {
                         if (a->mIsMega == 0) {
                             if (!IsNoControl(a)) {
                                 if (a->GetHurtState() < 0) {
-                                    if ((a)->KnockBack(0x28000, 0x70000,
+                                    if ((a)->KnockBack(POPOI_THROW_HORZ_SPEED, POPOI_THROW_VERT_SPEED,
                                                        (short)(mAngle.y + DEG(180))) != 0) {
                                         mCaughtPlayer = 0;
                                         PlayBank3SoundAtPosition(daPopoi_SND_THROW_PLAYER, &mCamSpacePos);
