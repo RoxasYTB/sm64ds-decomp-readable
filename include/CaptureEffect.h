@@ -1,5 +1,9 @@
 #ifndef CAPTUREEFFECT_H
 #define CAPTUREEFFECT_H
+#define CAPTURE_EFFECT_NONE     0
+#define CAPTURE_EFFECT_SURROUND 1 /* CaptureEffect_ApplySurround */
+#define CAPTURE_EFFECT_ECHO     2 /* CaptureEffect_ApplyEcho */
+#define CAPTURE_ECHO_LENGTH     24 /* CaptureEffectWork.echo */
 
 /* The sound-capture effect at gCaptureEffect. CaptureEffect_Start starts the
  * capture with CaptureEffect_Callback as its callback and &gCaptureEffect as the
