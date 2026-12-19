@@ -58,6 +58,17 @@ enum dScMgSlots_AssetId {
 #include "sound_data.h"
 #include "mg_banner_ids.h"
 
+/* Indices into sSlot3StateTable, named after the state each row runs. */
+#define SLOT3_INTRO       0
+#define SLOT3_SPIN        1
+#define SLOT3_JUDGE       2
+#define SLOT3_PAYOUT_WIN  3 /* StatePayout, the round paid out */
+#define SLOT3_PAYOUT_NONE 4 /* StatePayout, the round paid nothing */
+#define SLOT3_WAIT        5
+#define SLOT3_GAME_OVER   6
+#define SLOT3_DONE        7
+
+
 #pragma defer_codegen off
 /* Codegen is deferred by default in mwccarm 2004/b56, which is why its
  * optimisation pragmas are otherwise file-global last-wins. With it off, the
@@ -236,7 +247,7 @@ void dScMgSlot3_c::StateDone() {}
 
 void dScMgSlot3_c::StateGameOver() {
     if (DecIfAbove0_Byte(&mStateTimer) == 0) {
-        mState = 7;
+        mState = SLOT3_DONE;
         Mg_SetSharedState(MG_STATE_GAME_OVER);
         mReelDifficulty = 0;
     }
@@ -251,7 +262,7 @@ void dScMgSlot3_c::StateWait() {}
 
 void dScMgSlot3_c::StatePayout() {
     if (DecIfAbove0_Byte(&mStateTimer) == 0) {
-        if (mState == 3) {
+        if (mState == SLOT3_PAYOUT_WIN) {
             if (mHudScore < 0x270f)
                 mHudScore += 1;
             if (mHudScore > mBestHudScore)
@@ -260,14 +271,14 @@ void dScMgSlot3_c::StatePayout() {
         } else {
             if (mCredits <= 0) {
                 mStateTimer = 120;
-                mState = 6;
+                mState = SLOT3_GAME_OVER;
             } else {
                 StartRound(5);
             }
         }
     }
 
-    if (mState == 3) {
+    if (mState == SLOT3_PAYOUT_WIN) {
         if (mStateTimer != 20)
             return;
         if (mPayoutRemaining <= 0)
@@ -279,7 +290,7 @@ void dScMgSlot3_c::StatePayout() {
         return;
     }
 
-    if (mState != 4)
+    if (mState != SLOT3_PAYOUT_NONE)
         return;
 
     {
@@ -347,12 +358,12 @@ void dScMgSlot3_c::StateJudge() {
     score = mHudScore;
     if (payout > 0) {
         mPayoutRemaining = payout;
-        mState = 3;
+        mState = SLOT3_PAYOUT_WIN;
         Sound_PlayBank2_2D(NCS_SE_SYS_CORRECT_CHIME);
         mStateTimer = 40;
         score += 1;
     } else {
-        mState = 4;
+        mState = SLOT3_PAYOUT_NONE;
         Sound_PlayBank2_2D(NCS_SE_SYS_BUZZER);
         mStateTimer = 80;
     }
@@ -418,7 +429,7 @@ void dScMgSlot3_c::StateSpin() {
     mSpinSoundHandle = Sound_PlayIfNotActive(mSpinSoundHandle, NCS_SEQARC_SYSTEM, NCS_SE_MGM_MSLOT_DRUM, 0);
     if (mStoppedReelCount >= 3u) {
         mStateTimer = 30;
-        mState = 2;
+        mState = SLOT3_JUDGE;
     }
 }
 
@@ -550,7 +561,7 @@ void dScMgSlot3_c::StartRound(int mode) {
         }
         mStoppedReelCount = 0;
         mStateTimer = 60;
-        mState = 0;
+        mState = SLOT3_INTRO;
         mWinColumn = -1;
         mPayoutRemaining = 0;
     }
@@ -616,8 +627,8 @@ s32 dScMgSlot3_c::Render() {
         }
     }
 
-    if (mState != 7) {
-        if (mState == 6) {
+    if (mState != SLOT3_DONE) {
+        if (mState == SLOT3_GAME_OVER) {
             int i2, j2;
             char *p = c;
             for (i2 = 0; i2 < 3; i2++) {
@@ -699,7 +710,7 @@ s32 dScMgSlot3_c::Render() {
     DrawCredits(0xc, 0xc, 0);
     DrawScoreTally(0xe0, 0x14, 1);
 
-    if (mState == 3 && mWinColumn >= 0) {
+    if (mState == SLOT3_PAYOUT_WIN && mWinColumn >= 0) {
         Mg_RenderSubSpriteMtx(sSlotLangSprites[GetGameLanguage()][2], mWinColumn * 0x50 + 0x20,
                               0x28, 0);
         Mg_RenderSubSpriteMtx(sSlotLangSprites[GetGameLanguage()][13], mWinColumn * 0x50 + 0x30,
@@ -709,7 +720,7 @@ s32 dScMgSlot3_c::Render() {
         } else {
             Mg_DrawBigNumber(mWinColumn * 0x50 + 0x40, 0x28, 3, 0, 0, 0, 0x14);
         }
-    } else if (mState == 4 && mWinColumn < 0) {
+    } else if (mState == SLOT3_PAYOUT_NONE && mWinColumn < 0) {
         Mg_RenderSubSpriteMtx(sSlotLangSprites[GetGameLanguage()][2], 0x70, 0x28, 0);
         Mg_RenderSubSpriteMtx(sSlotLangSprites[GetGameLanguage()][14], 0x80, 0x28, 0);
         Mg_DrawBigNumber(0x90, 0x28, 3, 0, 0, 0, 0x28);
@@ -742,7 +753,7 @@ s32 dScMgSlot3_c::Behavior() {
     mMascot.Update();
 
     for (i = 0; i < 3; i++) {
-        if (mState == 1) {
+        if (mState == SLOT3_SPIN) {
             mLamp1Angle -= 0x200;
             mLamp2Angle -= 0x400;
             break;

@@ -64,6 +64,12 @@ enum dScMgSnowball_c_AssetId {
 #include "sound_data.h"
 #include "mg_banner_ids.h"
 
+/* Indices into sSnowballBitStateTable, named after the state each row runs. */
+#define BIT_FALL_START     0
+#define BIT_FALL_SPEED_UP  1
+#define BIT_FALL_SLOW_DOWN 2
+
+
 /* Declarations the recovered sources need that no project header supplies.
  * Each one was checked against include/*.h first; these are the residue. */
 
@@ -1855,7 +1861,7 @@ void dScMgSnowball_c::Bit_StateFallSlowDown(int idx) {
             mBits[idx].vy = 0x100;
         return;
     }
-    mBits[idx].fallState = 0;
+    mBits[idx].fallState = BIT_FALL_START;
 }
 
 void dScMgSnowball_c::Bit_StateFallSpeedUp(int idx) {
@@ -1870,14 +1876,14 @@ void dScMgSnowball_c::Bit_StateFallSpeedUp(int idx) {
             mBits[idx].fallTimer = 0;
         return;
     }
-    mBits[idx].fallState = 2;
+    mBits[idx].fallState = BIT_FALL_SLOW_DOWN;
     mBits[idx].fallTimer = (u8)(MgRandom(32) + 32);
 }
 
 void dScMgSnowball_c::Bit_StateFallStart(int i) {
     mBits[i].vy = 0;
     mBits[i].fallSpeed = (MgRandom(16) << 4) + 0x300;
-    mBits[i].fallState = 1;
+    mBits[i].fallState = BIT_FALL_SPEED_UP;
     mBits[i].fallTimer = (u8)(MgRandom(32) + 32);
 }
 
@@ -2084,7 +2090,7 @@ void dScMgSnowball_c::Bit_UpdateAll() {
                 mBits[i].y = mScroll.y - FX32_CONST(8);
                 mBits[i].driftState = 0;
                 mBits[i].kind = 0;
-                mBits[i].fallState = 0;
+                mBits[i].fallState = BIT_FALL_START;
             }
         }
     }
@@ -2110,7 +2116,7 @@ void dScMgSnowball_c::Bit_InitAll() {
         mBits[i].active = 0;
         mBits[i].kind = 0;
         mBits[i].driftState = 0;
-        mBits[i].fallState = 0;
+        mBits[i].fallState = BIT_FALL_START;
         mBits[i].visible = 0;
         mBits[i].spriteA = 0;
         mBits[i].spriteB = 1;

@@ -35,6 +35,14 @@ enum dScMgSound_c_AssetId {
 #include "sound_data.h"
 #include "mg_banner_ids.h"
 
+/* Indices into sSoundNoteStateTable, named after the state each row runs. */
+#define NOTE_WAIT    0
+#define NOTE_OPENING 1
+#define NOTE_OPEN    2
+#define NOTE_CLOSING 3
+#define NOTE_SCROLL  4
+
+
 /* The state/phase dispatch tables hold pointers to members. The compiler
    gives each &dScMgSound_c::... its own {pmf, delta} constant in .data and
    the sinit copies those into the tables. */
@@ -421,7 +429,7 @@ void dScMgSound_c::ResetRound() {
         mNotes[noteSlot].x = 0;
         mNotes[noteSlot].y = 0;
         mNotes[noteSlot].timer = 0;
-        mNotes[noteSlot].state = 0;
+        mNotes[noteSlot].state = NOTE_WAIT;
         mNotes[noteSlot].alive = 0;
         mNotes[noteSlot].shown = 0;
         mNotes[noteSlot].frame = 0;
@@ -549,7 +557,7 @@ void dScMgSound_c::DealNotes() {
         mNotes[noteIndex].x = sSoundNotePositions[layout][noteIndex * 2] << 12;
         mNotes[noteIndex].y = sSoundNotePositions[layout][noteIndex * 2 + 1] << 12;
         mNotes[noteIndex].timer = 0;
-        mNotes[noteIndex].state = 0;
+        mNotes[noteIndex].state = NOTE_WAIT;
         mNotes[noteIndex].alive = 1;
         mNotes[noteIndex].shown = 1;
         mNotes[noteIndex].frame = 0;
@@ -602,7 +610,7 @@ void dScMgSound_c::Note_StateWait(int slot) {
         return;
     }
 
-    mNotes[slot].state = 1;
+    mNotes[slot].state = NOTE_OPENING;
     mNotes[slot].timer = 0;
     mNotes[slot].frame = 0;
     mTouchCount++;
@@ -621,7 +629,7 @@ void dScMgSound_c::Note_StateOpening(int idx) {
     if (mNotes[idx].frame <= 6)
         return;
     mNotes[idx].frame = 6;
-    mNotes[idx].state = 2;
+    mNotes[idx].state = NOTE_OPEN;
 
     mQueue[mQueueLen] = mNotes[idx].note + 1;
     mQueue[mQueueLen] |= idx << 8;
@@ -673,7 +681,7 @@ void dScMgSound_c::Note_StateOpening(int idx) {
 
 void dScMgSound_c::Note_StateOpen(int slot) {
     if (mTouchCount == 0) {
-        mNotes[slot].state = 3;
+        mNotes[slot].state = NOTE_CLOSING;
     }
 }
 
@@ -686,7 +694,7 @@ void dScMgSound_c::Note_StateClosing(int slot) {
     mNotes[slot].timer = 0;
     mNotes[slot].frame = (unsigned char)(mNotes[slot].frame - 1);
     if (mNotes[slot].frame == 0)
-        mNotes[slot].state = 0;
+        mNotes[slot].state = NOTE_WAIT;
 }
 
 /* Scrolls one note slot left by 0x10 per call and clears it once it has
@@ -721,7 +729,7 @@ void dScMgSound_c::Note_StateScroll(int slot) {
             if (mNotes[previousSlot].alive != 0) {
                 if ((mNotes[slot].x - mNotes[previousSlot].x) >> 0xc <= 4) {
                     mNotes[slot].checked = 1;
-                    mNotes[previousSlot].state = 4;
+                    mNotes[previousSlot].state = NOTE_SCROLL;
                 }
             }
         }
@@ -755,7 +763,7 @@ void dScMgSound_c::RevealUnmatched() {
                 lastAliveSlot = slot;
         }
         if (lastAliveSlot != -1) {
-            mNotes[lastAliveSlot].state = 4;
+            mNotes[lastAliveSlot].state = NOTE_SCROLL;
         }
         rowOffset += rowSize;
     }

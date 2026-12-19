@@ -39,6 +39,12 @@ enum dScMgCurling_c_AssetId {
 #include "nitro/gx/gx_load.h"
 #include "sound_data.h"
 
+/* Indices into sCurlingBitStateTable, named after the state each row runs. */
+#define BIT_FALL_START     0
+#define BIT_FALL_SPEED_UP  1
+#define BIT_FALL_SLOW_DOWN 2
+
+
 /* The state handler shapes the pointer-to-member tables hold. */
 typedef void (dScMgCurling_c::*PMF)(int);
 typedef void (dScMgCurling_c::*PMF0)();
@@ -145,7 +151,7 @@ void dScMgCurling_c::Bit_StateFallSlowDown(int index) {
             mBit[index].vy = 0x100;
         return;
     }
-    mBit[index].fallState = 0;
+    mBit[index].fallState = BIT_FALL_START;
 }
 
 void dScMgCurling_c::Bit_StateFallSpeedUp(int index) {
@@ -160,14 +166,14 @@ void dScMgCurling_c::Bit_StateFallSpeedUp(int index) {
             mBit[index].fallTimer = 0;
         return;
     }
-    mBit[index].fallState = 2;
+    mBit[index].fallState = BIT_FALL_SLOW_DOWN;
     mBit[index].fallTimer = (u8)(CURL_RAND(32) + 32);
 }
 
 void dScMgCurling_c::Bit_StateFallStart(int index) {
     mBit[index].vy = 0;
     mBit[index].fallSpeed = (CURL_RAND(16) << 4) + 0x300;
-    mBit[index].fallState = 1;
+    mBit[index].fallState = BIT_FALL_SPEED_UP;
     mBit[index].fallTimer = (u8)(CURL_RAND(32) + 32);
 }
 
@@ -360,7 +366,7 @@ void dScMgCurling_c::Bit_UpdateAll() {
                 mBit[i].y = -0x8000;
                 mBit[i].driftState = 0;
                 mBit[i].kind = 0;
-                mBit[i].fallState = 0;
+                mBit[i].fallState = BIT_FALL_START;
             }
         }
     }
@@ -385,7 +391,7 @@ void dScMgCurling_c::Bit_InitAll() {
         mBit[i].active = 0;
         mBit[i].kind = 0;
         mBit[i].driftState = 0;
-        mBit[i].fallState = 0;
+        mBit[i].fallState = BIT_FALL_START;
         mBit[i].visible = 0;
         mBit[i].spriteA = 0;
         mBit[i].spriteB = 1;

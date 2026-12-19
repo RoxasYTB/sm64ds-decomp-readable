@@ -36,6 +36,14 @@ enum dScMgMemory2_c_AssetId { ASSET_D_2D_MG_CARD_NCL_BIN = 0x00bb };
 #include "nitro/gx/gx_bgcnt.h"
 #include "sound_data.h"
 
+/* Indices into sMemory2StateTable, named after the state each row runs. */
+#define MEMORY2_SETUP  0
+#define MEMORY2_PLAY   1
+#define MEMORY2_JUDGE  2
+#define MEMORY2_RESULT 3
+#define MEMORY2_EXIT   4
+
+
 namespace cstd {
 s16 atan2(s32, s32);
 }
@@ -999,7 +1007,7 @@ void dScMgMemory2_c::ResetGame() {
     mCursor.visible = 0;
     mCursor.enabled = 0;
     mCursor.frame = 0;
-    mState = 0;
+    mState = MEMORY2_SETUP;
     mSubstate = 0;
     mRoundTimer = 0;
     mCardTimer = 0;

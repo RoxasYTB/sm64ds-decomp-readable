@@ -45,6 +45,13 @@
 #include "sound_data.h"
 #include "mg_banner_ids.h"
 #include "dExtFrameCtrl_c.h"
+
+/* Indices into s3DEspPhaseTable, named after the state each row runs. */
+#define ESP_PHASE_DEAL    0
+#define ESP_PHASE_FADE    1
+#define ESP_PHASE_AWAIT   2
+#define ESP_PHASE_RESOLVE 3
+
 extern "C" void Mg_ShowBanner(int, int, int, int, int, short);
 extern "C" void Mg_SetSharedState(s32);
 extern "C" void FreeGfxSlotsById(int);
@@ -822,7 +829,7 @@ void dScMg3DEsp_c::CardSeek(int i) {
     }
 
     mRoundState = 2;
-    mPhase = 0;
+    mPhase = ESP_PHASE_DEAL;
     mTimer = 144;
     if (mCorrect == 0) {
         mTimer += 64;
@@ -986,7 +993,7 @@ void dScMg3DEsp_c::Await() {
     UpdateCards();
     if (mTouched == 0)
         return;
-    mPhase = 3;
+    mPhase = ESP_PHASE_RESOLVE;
     for (i = 0; i < 5; i++) {
         if (mCards[i].mActive != 0) {
             if (mCards[i].mState != 2) {
@@ -1010,7 +1017,7 @@ void dScMg3DEsp_c::Fade()
         return;
     mFade = 0;
     mFadeTick = 0;
-    mPhase = 2;
+    mPhase = ESP_PHASE_AWAIT;
     mTimer = 0;
 }
 
@@ -1024,7 +1031,7 @@ void dScMg3DEsp_c::Deal() {
     SetDifficulty();
     mEspModel.StartIntro();
     DealCards();
-    mPhase = 1;
+    mPhase = ESP_PHASE_FADE;
     FreeGfxSlotsById(0x1d);
     if (mPromptBlinkCount == 0) {
         mPromptEnabled = 1;

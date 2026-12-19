@@ -60,6 +60,45 @@ enum dScMgCoin_c_AssetId {
 #include "sound_data.h"
 #include "mg_banner_ids.h"
 
+/* Indices into sCoinBagStateTable, named after the state each row runs. */
+#define BAG_IDLE        0
+#define BAG_RISE        1
+#define BAG_PARKED      2
+#define BAG_BOUNCE_DOWN 3
+
+
+/* Indices into sCoinCaptionStateTable, named after the state each row runs. */
+#define CAPTION_DELAY    0
+#define CAPTION_COUNT_IN 1
+#define CAPTION_BLINK    2
+#define CAPTION_HIDDEN   3
+#define CAPTION_LOOP     4
+
+
+/* Indices into sCoinCoinStateTable, named after the state each row runs. */
+#define COIN_STATE_WAIT_TOUCH 0
+#define COIN_STATE_HOP        1
+#define COIN_STATE_SETTLED    2
+
+
+/* Indices into sCoinBlockStateTable, named after the state each row runs. */
+#define BLOCK_WAITING      0
+#define BLOCK_HOP_DOWN     1
+#define BLOCK_WANDER       2
+#define BLOCK_DROP_ON_COIN 3
+#define BLOCK_RESTING      4
+#define BLOCK_FALL_IN      5
+
+
+/* Indices into sCoinPhaseStateTable, named after the state each row runs. */
+#define PHASE_IDLE        0
+#define PHASE_INTRO       1
+#define PHASE_PLAY        2
+#define PHASE_SETTLE      3
+#define PHASE_SCORE_DELAY 4
+#define PHASE_RESULT      5
+
+
 #pragma defer_codegen off /* ROM-ascending emission; dropping this inverts it */
 
 enum {
@@ -351,7 +390,7 @@ void dScMgCoin_c::Bag_StateParked(int index) {
         mBouncer[index].countdown--;
         return;
     }
-    mBouncer[index].state = 3;
+    mBouncer[index].state = BAG_BOUNCE_DOWN;
     mBouncer[index].vy = 0;
     mBouncer[index].bouncesLeft = 1;
     mBouncer[index].stage = 0;
@@ -365,13 +404,13 @@ void dScMgCoin_c::Bag_StateRise(int index) {
     if ((mBouncer[index].y >> 12) > kParkRow)
         return;
     mBouncer[index].y = kParkedY;
-    mBouncer[index].state = 2;
+    mBouncer[index].state = BAG_PARKED;
     mBouncer[index].countdown = 0x30;
     this->SpawnBlocks();
 }
 
 void dScMgCoin_c::Bag_Release() {
-    mBouncer[0].state = 1;
+    mBouncer[0].state = BAG_RISE;
     mBouncer[0].sprite = 1;
     mBouncer[0].vx = 0;
     mBouncer[0].vy = kKickVy;
@@ -393,7 +432,7 @@ void dScMgCoin_c::Bag_Show() {
     mBouncer[0].active = 1;
     mBouncer[0].shown = 1;
     mBouncer[0].sprite = 0;
-    mBouncer[0].state = 0;
+    mBouncer[0].state = BAG_IDLE;
     mBouncer[0].spin = 0;
     mBouncer[0].x = kBagRestX;
     mBouncer[0].y = kBagRestY;
@@ -405,7 +444,7 @@ void dScMgCoin_c::Bag_Hide() {
 }
 
 void dScMgCoin_c::Caption_Finish() {
-    mCaption[0].state = 4;
+    mCaption[0].state = CAPTION_LOOP;
     mCaption[0].frame = 0;
     mCaption[0].frameTime = 0;
     mCaptionLatch = 1;
@@ -415,13 +454,13 @@ void dScMgCoin_c::Caption_Trigger() {
     if (mCaptionLatch != 0)
         return;
 
-    if (mCaption[0].state == 2) {
+    if (mCaption[0].state == CAPTION_BLINK) {
         mCaption[0].delay = kCaptionHold;
         return;
     }
 
     mCaption[0].delay = kCaptionHold;
-    mCaption[0].state = 2;
+    mCaption[0].state = CAPTION_BLINK;
     mCaption[0].frame = 0;
     mCaption[0].frameTime = 0;
 }
@@ -465,7 +504,7 @@ void dScMgCoin_c::Caption_StateBlink(int index) {
         mCaption[index].delay--;
         return;
     }
-    mCaption[index].state = 3;
+    mCaption[index].state = CAPTION_HIDDEN;
     mCaption[index].frame = 0;
     mCaption[index].frameTime = 0;
     mCaption[index].delay = 0;
@@ -483,7 +522,7 @@ void dScMgCoin_c::Caption_StateCountIn(int index) {
     }
     if (mCaption[index].frame >= 4) {
         mCaption[index].delay = kCountInDelay;
-        mCaption[index].state = 2;
+        mCaption[index].state = CAPTION_BLINK;
         mCaption[index].frame = 0;
         mCaption[index].frameTime = 0;
         mPhase++;
@@ -499,7 +538,7 @@ void dScMgCoin_c::Caption_StateDelay(int index) {
             Sound::PlayBank2_2D(kSndChime);
         return;
     }
-    mCaption[index].state = 1;
+    mCaption[index].state = CAPTION_COUNT_IN;
     mCaption[index].frameTime = 0;
 }
 
@@ -514,7 +553,7 @@ void dScMgCoin_c::Caption_Update() {
 
 void dScMgCoin_c::Caption_Show() {
     mCaption[0].active = 1;
-    mCaption[0].state = 0;
+    mCaption[0].state = CAPTION_DELAY;
     mCaption[0].visible = 1;
     mCaption[0].delay = kStartDelay;
     mCaption[0].frameTime = 0;
@@ -638,7 +677,7 @@ void dScMgCoin_c::Popup_DrawAll() {
 
 void dScMgCoin_c::DrawScorePlayer() {
     int lang;
-    if (mPhase < 2)
+    if (mPhase < PHASE_PLAY)
         return;
 
     lang = GetGameLanguage();
@@ -652,7 +691,7 @@ void dScMgCoin_c::DrawScorePlayer() {
 void dScMgCoin_c::DrawScoreRival() {
     int lang;
     int count;
-    if (mPhase < 2)
+    if (mPhase < PHASE_PLAY)
         return;
 
     lang = GetGameLanguage();
@@ -735,7 +774,7 @@ void dScMgCoin_c::Coin_StateWaitTouch(int idx) {
     int dx, dy;
     int pan;
 
-    if (mPhase != 2)
+    if (mPhase != PHASE_PLAY)
         return;
 
     int slot = gActivePlayerSlot;
@@ -752,7 +791,7 @@ void dScMgCoin_c::Coin_StateWaitTouch(int idx) {
 
     mCoins[idx].collected = 1;
     if (mCoins[idx].value != 0) {
-        mCoins[idx].state = 1;
+        mCoins[idx].state = COIN_STATE_HOP;
         mCoins[idx].landY = mCoins[idx].y;
         mCoins[idx].vy = kHopVy;
         mCoins[idx].bounces = 0;
@@ -762,7 +801,7 @@ void dScMgCoin_c::Coin_StateWaitTouch(int idx) {
 
     Sparkle_Burst(idx);
     mCoins[idx].visible = 0;
-    mPhase = 3;
+    mPhase = PHASE_SETTLE;
     mCountdown = 64;
 
     pan = ((mCoins[idx].x >> 12) - 0x80) >> 1;
@@ -773,7 +812,7 @@ void dScMgCoin_c::Coin_StateWaitTouch(int idx) {
     PlaySoundWithTrackPan(NCS_SEQARC_SYSTEM, NCS_SE_MGT_COIN_BLOCK, 0xffff, pan);
     Sound::PlayBank2_2D(NCS_SE_MGT_COIN_WARIO_VO_1);
 
-    mCoins[idx].state = 2;
+    mCoins[idx].state = COIN_STATE_SETTLED;
     if (((gMgScene != 0) ? gMgScene->mCredits : 0) > mPlayerScore)
         mWonLast = 1;
     else
@@ -834,10 +873,10 @@ void dScMgCoin_c::LayOutCoins() {
 void dScMgCoin_c::KickBlockUnderCoin(int id) {
     int i;
     for (i = 0; i < BLOCK_NUM; i++) {
-        if (mBlocks[i].active != 0 && mBlocks[i].state == 4 && id == mBlocks[i].coin) {
+        if (mBlocks[i].active != 0 && mBlocks[i].state == BLOCK_RESTING && id == mBlocks[i].coin) {
             mBlocks[i].y = mCoins[id].y - 0x20000;
             mBlocks[i].visible = 1;
-            mBlocks[i].state = 5;
+            mBlocks[i].state = BLOCK_FALL_IN;
             mBlocks[i].vy = -0x4800;
             mBlocks[i].delay = 0;
             int pan = ((mCoins[id].x >> 12) - 0x80) >> 1;
@@ -854,7 +893,7 @@ void dScMgCoin_c::KickBlockUnderCoin(int id) {
 /* Draws the 40 blocks on both screens. */
 void dScMgCoin_c::DrawBlocks() {
     int i;
-    if (mPhase == 5 && mCountdown == 0)
+    if (mPhase == PHASE_RESULT && mCountdown == 0)
         return;
     for (i = 0; i < BLOCK_NUM; i++) {
         if (mBlocks[i].visible == 0)
@@ -906,7 +945,7 @@ void dScMgCoin_c::Block_StateFallIn(int i) {
         if (y <= sCoinBlockFallRowY[idx] - 0x20)
             return;
 
-        mBlocks[i].state = 4;
+        mBlocks[i].state = BLOCK_RESTING;
         mBlocks[i].visible = 0;
         mBlocks[i].active = 0;
         mScore.total++;
@@ -937,7 +976,7 @@ void dScMgCoin_c::Block_StateDropOnCoin(int index) {
     mBlocks[index].y = rowY << 12;
     mBlocks[index].vy = 0;
     mBlocks[index].vx = 0;
-    mBlocks[index].state = 4;
+    mBlocks[index].state = BLOCK_RESTING;
     mBlocks[index].visible = 0;
 }
 
@@ -989,7 +1028,7 @@ void dScMgCoin_c::Block_StateWander(int i) {
         if (mCoins[first + j].value > limit)
             continue;
         mCoins[first + j].value++;
-        mBlocks[i].state = 3;
+        mBlocks[i].state = BLOCK_DROP_ON_COIN;
         mBlocks[i].vy = 0x200;
         mBlocks[i].coin = first + j;
         return;
@@ -1033,7 +1072,7 @@ void dScMgCoin_c::Block_StateHopDown(int i) {
         if (mBlocks[i].hops == 0)
             mBlocks[i].stage++;
         if (mBlocks[i].stage > mBlocks[i].row)
-            mBlocks[i].state = 2;
+            mBlocks[i].state = BLOCK_WANDER;
     } else {
         unsigned int r;
         mBlocks[i].hops = 1;
@@ -1051,7 +1090,7 @@ void dScMgCoin_c::Block_StateWaiting(int i) {
             mBlocks[i].delay = 0;
         return;
     }
-    mBlocks[i].state = 1;
+    mBlocks[i].state = BLOCK_HOP_DOWN;
     mBlocks[i].hops = 1;
 }
 
@@ -1077,14 +1116,14 @@ void dScMgCoin_c::Block_UpdateAll() {
     for (i = 0; i < BLOCK_NUM; i++) {
         if (mBlocks[i].active != 0) {
             (this->*sCoinBlockStateTable[mBlocks[i].state].pmf)(i);
-            if (mBlocks[i].state != 4)
+            if (mBlocks[i].state != BLOCK_RESTING)
                 n++;
             Block_Animate(i);
         }
     }
     if (n != 0)
         return;
-    mPhase = 2;
+    mPhase = PHASE_PLAY;
     mScore.running = 1;
     Sound::PlayBank2_2D(NCS_SE_MGM_C_CHANGE);
 }
@@ -1133,7 +1172,7 @@ void dScMgCoin_c::ResetRound() {
         mBlocks[i].delay = 0;
         mBlocks[i].animTimer = 0;
         mBlocks[i].row = 0;
-        mBlocks[i].state = 0;
+        mBlocks[i].state = BLOCK_WAITING;
         mBlocks[i].visible = 0;
         mBlocks[i].active = 0;
         mBlocks[i].animFrame = 0;
@@ -1145,7 +1184,7 @@ void dScMgCoin_c::ResetRound() {
     for (j = 0; j < COIN_NUM; j++) {
         mCoins[j].x = 0;
         mCoins[j].y = 0;
-        mCoins[j].state = 0;
+        mCoins[j].state = COIN_STATE_WAIT_TOUCH;
         mCoins[j].placed = 0;
         mCoins[j].visible = 0;
         mCoins[j].value = 0;
@@ -1169,7 +1208,7 @@ void dScMgCoin_c::ResetRound() {
         mPopups[l].flag = 0;
     }
 
-    mPhase = 0;
+    mPhase = PHASE_IDLE;
     mCountdown = 0;
     mWonLast = 0;
     pad_51dd = 0;
@@ -1222,7 +1261,7 @@ void dScMgCoin_c::Phase_StateScoreDelay() {
         Caption_Trigger();
     }
     mCountdown = 192;
-    mPhase = 5;
+    mPhase = PHASE_RESULT;
 }
 
 /* Phase 4 on the way to the result: runs the blocks, coins and sparkles,
@@ -1239,14 +1278,14 @@ void dScMgCoin_c::Phase_StateSettle() {
         if (mBlocks[i].active) {
             int idx = mBlocks[i].state;
             (this->*sCoinBlockStateTable[idx].pmf)(i);
-            if (mBlocks[i].state != 4)
+            if (mBlocks[i].state != BLOCK_RESTING)
                 count++;
             if (mBlocks[i].visible != 0)
                 this->Block_Animate(i);
         }
     }
     for (j = 0; j < COIN_NUM; j++) {
-        if (mCoins[j].state == 1 && mCoins[j].placed != 0)
+        if (mCoins[j].state == COIN_STATE_HOP && mCoins[j].placed != 0)
             count++;
     }
     this->Coin_UpdateAll();
@@ -1269,7 +1308,7 @@ void dScMgCoin_c::Phase_StateSettle() {
     g = gMgScene;
     Mg_SubmitScore(g != 0 ? g->mCredits : 0);
     mCountdown = 112;
-    mPhase = 4;
+    mPhase = PHASE_SCORE_DELAY;
 }
 
 /* Phase 2, play: runs the blocks, coins and sparkles. Once every coin worth
@@ -1285,7 +1324,7 @@ void dScMgCoin_c::Phase_StatePlay() {
     }
     this->Coin_UpdateAll();
     this->Sparkle_UpdateAll();
-    if (mPhase == 3) {
+    if (mPhase == PHASE_SETTLE) {
         return;
     }
     {
@@ -1303,7 +1342,7 @@ void dScMgCoin_c::Phase_StatePlay() {
             return;
         }
     }
-    mPhase = 3;
+    mPhase = PHASE_SETTLE;
     mCountdown = 64;
     mClearedAll = 1;
     {
@@ -1352,7 +1391,7 @@ void dScMgCoin_c::StartRound(int arg) {
     this->Caption_Show();
     this->Bag_Show();
     mPlayerScore = Mg_GetTopRecord();
-    mPhase = 0;
+    mPhase = PHASE_IDLE;
 }
 
 int dScMgCoin_c::Render() {
