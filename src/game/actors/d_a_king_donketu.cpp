@@ -132,6 +132,12 @@ enum daKing_Donketu_c_AssetId {
 #include "sound_data.h"
 #include "player_talk_ids.h"
 
+/* daKing_Donketu_c::mPhase in the chase state. */
+#define CHASE_PHASE_WALK 0
+#define CHASE_PHASE_BRAKE 1
+#define CHASE_PHASE_BRAKE_AFTER_HIT 2
+#define CHASE_PHASE_PAUSE 3
+
 
 /* Actor ids (symbols/actor_debug_names.tsv gives them in decimal) that this
    boss looks up or spawns. */
@@ -528,7 +534,7 @@ s32 daKing_Donketu_c::HandleHit() {
         mBlendAnmModel.SetAnim(*(BCA_File *)gKingIceDonketuHitAnimationFile.filePtr, 4, ANIM_PLAY_ONCE,
                                0x1000, 0);
         mBlendAnmModel.speed = 0x1000;
-        mPhase = 2;
+        mPhase = CHASE_PHASE_BRAKE_AFTER_HIT;
         mStateParam = 0x2000;
         mStateTimer = 30;
     }
@@ -1296,7 +1302,7 @@ int daKing_Donketu_c::UpdateChase() {
     }
 
     switch (mPhase) {
-    case 0:
+    case CHASE_PHASE_WALK:
         if (mStateTimer == 0) {
             mTargetAngle = HorzAngleToCPlayer();
             mStateScratch = 0;
@@ -1317,7 +1323,7 @@ int daKing_Donketu_c::UpdateChase() {
                     mStateScratch = 1;
                     if ((((unsigned int)RandomIntInternal(&gActorRng.value) >> 0x18) & 7) ==
                         0) {
-                        mPhase = 3;
+                        mPhase = CHASE_PHASE_PAUSE;
                         mHorzSpeed = 0;
                         mStateTimer = 15;
                     }
@@ -1330,15 +1336,15 @@ int daKing_Donketu_c::UpdateChase() {
             break;
         }
 
-    case 3:
+    case CHASE_PHASE_PAUSE:
         if (mStateTimer == 0) {
             mStateParam = 0x1000;
-            mPhase = 1;
+            mPhase = CHASE_PHASE_BRAKE;
         }
         break;
 
-    case 1:
-    case 2: {
+    case CHASE_PHASE_BRAKE:
+    case CHASE_PHASE_BRAKE_AFTER_HIT: {
         int d;
         int i;
         mStateScratch = 0;
@@ -1353,7 +1359,7 @@ int daKing_Donketu_c::UpdateChase() {
             } while (i < 2);
         }
         ApproachLinear(mHorzSpeed, 0, mStateParam);
-        if (mPhase == 1) {
+        if (mPhase == CHASE_PHASE_BRAKE) {
             mTargetAngle = HorzAngleToCPlayer();
             ApproachLinear(mAngle.y, mTargetAngle, 0x500);
         }
@@ -1364,7 +1370,7 @@ int daKing_Donketu_c::UpdateChase() {
             break;
         if (mStateTimer != 0)
             break;
-        if (mPhase == 2) {
+        if (mPhase == CHASE_PHASE_BRAKE_AFTER_HIT) {
             daPly_c *p = ClosestPlayer();
             if (p != 0) {
                 if (p->GetHurtState() == 4 || p->GetHurtState() == 5 || IsNoControl(p) == 1)
@@ -1380,12 +1386,12 @@ int daKing_Donketu_c::UpdateChase() {
                                0);
         mBlendAnmModel.speed = 0x2000;
         mStateScratch = 0;
-        mPhase = 0;
+        mPhase = CHASE_PHASE_WALK;
         break;
     }
     }
 
-    if (mPhase == 0) {
+    if (mPhase == CHASE_PHASE_WALK) {
         if (mBlendAnmModel.WillHitFrame(0) != 0 || mBlendAnmModel.WillHitFrame(0xe) != 0) {
             SpawnLandingEffects(0x3e8000);
             PlayBank3SoundAtPosition(SND_CHASE_STEP, &mCamSpacePos);
@@ -1398,7 +1404,7 @@ int daKing_Donketu_c::UpdateChase() {
    (BCA_File *)gKingIceDonketuWalkAnimationFile.filePtr at speed 0x2000. */
 int daKing_Donketu_c::EnterChase() {
     mStateTimer = 0;
-    mPhase = 0;
+    mPhase = CHASE_PHASE_WALK;
     mStateParam = 0x2000;
     mBlendAnmModel.SetAnim(*(BCA_File *)gKingIceDonketuWalkAnimationFile.filePtr, 4, 0, 0x1000, 0);
     mBlendAnmModel.speed = 0x2000;

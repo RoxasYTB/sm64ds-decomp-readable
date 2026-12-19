@@ -41,6 +41,27 @@
 #include "sound_data.h"
 #include "player_talk_ids.h"
 
+/* daBombking_c::mActionStep in the knockback state. */
+#define KNOCKBACK_STEP_FALL 0
+#define KNOCKBACK_STEP_LANDED 1
+
+/* daBombking_c::mActionStep in the jump back to the arena. */
+#define RETURN_STEP_LAUNCH 0
+#define RETURN_STEP_FLY 1
+#define RETURN_STEP_LANDED 2
+
+/* daBombking_c::mActionStep in the bounce off the hill. */
+#define BOUNCE_STEP_FALL 0
+#define BOUNCE_STEP_BOUNCED 1
+
+/* daBombking_c::mActionStep while thrown. */
+#define THROWN_STEP_FLY 0
+#define THROWN_STEP_LANDED 1
+
+/* daBombking_c::mActionStep while held by a player. */
+#define HELD_STEP_HELD 0
+#define HELD_STEP_STRUGGLE 1
+
 
 /* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_PLAYER 191
@@ -459,11 +480,11 @@ int daBombking_c::TickKnockback() {
             return 1;
         }
 
-        if (mActionStep == 0) {
+        if (mActionStep == KNOCKBACK_STEP_FALL) {
             PlayBank3SoundAtPosition(NCS_SE_SCT_BMK_FALL, &mCamSpacePos);
             ShakeScreen(0x7d0000);
             HugeLandingDust(1);
-            mActionStep = 1;
+            mActionStep = KNOCKBACK_STEP_LANDED;
         }
         if (mStateTimer == 0) {
             mSpawnSlot = 0;
@@ -480,7 +501,7 @@ int daBombking_c::TickKnockback() {
         } else {
             mTargetAngY = Vec3_HorzAngle(&mPos, &mArenaPos);
         }
-        mActionStep = 0;
+        mActionStep = KNOCKBACK_STEP_FALL;
         mSpeed.y = 0x1e000;
         mHorzSpeed = 0xa000;
     } else {
@@ -512,7 +533,7 @@ int daBombking_c::EnterKnockback() {
     this->mStateTimer = 200;
     this->mTargetAngY = Vec3_HorzAngle(&this->mPos, &this->mArenaPos);
     this->mHealth -= 1;
-    this->mActionStep = 0;
+    this->mActionStep = KNOCKBACK_STEP_FALL;
     this->mSpeed.y = 0x28000;
     this->mHorzSpeed = 0x5000;
     if (this->mHealth <= 0)
@@ -634,7 +655,7 @@ int daBombking_c::TickReturnHome() {
     Vector3 vB;
     Vector3 vC;
 
-    if (this->mActionStep != 2) {
+    if (this->mActionStep != RETURN_STEP_LANDED) {
         horz = Vec3_HorzAngle(&this->mPos, &this->mArenaPos);
         vert = Vec3_VertAngle(&this->mPos, &this->mArenaPos);
         Vec3_Dist(&this->mPos, &this->mArenaPos);
@@ -656,7 +677,7 @@ int daBombking_c::TickReturnHome() {
         Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, this->mPrevAngle.x);
         MTX_MultVec43(&vB, &gScratchMtx, &vC);
         this->mSpeed.x = vC.x;
-        if (this->mActionStep == 0) {
+        if (this->mActionStep == RETURN_STEP_LAUNCH) {
             this->mSpeed.y = vC.y;
             if (this->mSpeed.y > 0x3c000)
                 this->mSpeed.y = 0x3c000;
@@ -671,7 +692,7 @@ int daBombking_c::TickReturnHome() {
         vA.y = this->mArenaPos.y;
         if (Vec3_Dist(&vA, &this->mArenaPos) > 0x640000)
             return 1;
-        this->mActionStep = 1;
+        this->mActionStep = RETURN_STEP_FLY;
     }
 
     if (this->mWithMeshClsn.IsOnGround() != 0) {
@@ -688,7 +709,7 @@ int daBombking_c::TickReturnHome() {
             }
         }
 
-        if (this->mActionStep == 1) {
+        if (this->mActionStep == RETURN_STEP_FLY) {
             this->mBlendAnmModel.SetAnim(*(BCA_File *)gBombkingJumpedAnimationFile.filePtr, 0,
                                          ANIM_PLAY_ONCE, 0x1000, 0);
             this->mVertAccel = -0x2000;
@@ -696,7 +717,7 @@ int daBombking_c::TickReturnHome() {
             PlayBank3SoundAtPosition(NCS_SE_SCT_BMK_STOMP, &this->mCamSpacePos);
             ShakeScreen(0xfa0000);
             SpawnBossLandingDustHere(1);
-            this->mActionStep = 2;
+            this->mActionStep = RETURN_STEP_LANDED;
             this->mSpeed.x = 0;
             this->mSpeed.y = 0;
             this->mSpeed.z = 0;
@@ -734,7 +755,7 @@ int daBombking_c::EnterReturnHome() {
     this->mSpeed.x = 0;
     this->mSpeed.y = 0;
     this->mSpeed.z = 0;
-    this->mActionStep = 0;
+    this->mActionStep = RETURN_STEP_LAUNCH;
     this->mVertAccel = -0x6000;
     return 1;
 }
@@ -749,14 +770,14 @@ int daBombking_c::TickBounceOffHill() {
         return 1;
     }
     if (this->mWithMeshClsn.IsOnGround() != 0) {
-        if (this->mActionStep == 0) {
+        if (this->mActionStep == BOUNCE_STEP_FALL) {
             ShakeScreen(0x7d0000);
             SpawnBossLandingDustHere(1);
             PlayBank3SoundAtPosition(NCS_SE_SCT_BMK_FALL, &this->mCamSpacePos);
             this->mStateTimer = 5;
             this->mSpeed.y = 0x14000;
             this->mHorzSpeed = 0xa000;
-            this->mActionStep = 1;
+            this->mActionStep = BOUNCE_STEP_BOUNCED;
         } else {
             KingBobOmb_SetState(sReturnHomeState);
         }
@@ -770,7 +791,7 @@ int daBombking_c::EnterBounceOffHill() {
     this->mVertAccel = -0x2000;
     this->mSpeed.y = 0x1e000;
     this->mHorzSpeed = 0x14000;
-    this->mActionStep = 0;
+    this->mActionStep = BOUNCE_STEP_FALL;
     this->mStateTimer = 5;
     this->mFlags = 0x10000000;
     ShakeScreen(0xfa0000);
@@ -786,12 +807,12 @@ int daBombking_c::TickThrown() {
             PlayBank3SoundAtPosition(NCS_SE_SCT_BMK_FALL, &this->mCamSpacePos);
             KingBobOmb_SetState(&sBounceOffHillState);
         } else {
-            if (this->mActionStep == 0) {
+            if (this->mActionStep == THROWN_STEP_FLY) {
                 PlayBank3SoundAtPosition(NCS_SE_SCT_BMK_FALL, &this->mCamSpacePos);
                 PlayBank3SoundAtPosition(NCS_SE_SCT_BMK_DAMAGE, &this->mCamSpacePos);
                 ShakeScreen(0x7d0000);
                 SpawnBossLandingDustHere(1);
-                this->mActionStep = 1;
+                this->mActionStep = THROWN_STEP_LANDED;
                 this->mHealth -= 1;
             }
             if (this->mHealth > 0) {
@@ -827,7 +848,7 @@ int daBombking_c::EnterThrown() {
     if (this->mHealth <= 0)
         this->mFlags = 0x10000000;
     this->mWithMeshClsn.ClearGroundFlag();
-    this->mActionStep = 0;
+    this->mActionStep = THROWN_STEP_FLY;
     this->mVertAccel = -0x2000;
     this->mSpeed.y = 0x28000;
     this->mHorzSpeed = 0x14000;
@@ -838,10 +859,10 @@ int daBombking_c::EnterThrown() {
 /* -------------------------------------------------------------------------- */
 
 int daBombking_c::TickHeldByPlayer() {
-    if (this->mActionStep == 0 && IsFlagSet(this, 0x4000)) {
+    if (this->mActionStep == HELD_STEP_HELD && IsFlagSet(this, 0x4000)) {
         this->mBlendAnmModel.SetAnim(*(BCA_File *)gBombkingStruggleAnimationFile.filePtr, 0, 0,
                                      0x1000, 0);
-        this->mActionStep = 1;
+        this->mActionStep = HELD_STEP_STRUGGLE;
     }
 
     daPly_c *obj = this->mHeldActor;
@@ -879,7 +900,7 @@ int daBombking_c::EnterHeldByPlayer() {
     this->mdCcAcPos_c.flags |= DCC_CHAR_MOVEMENT;
     this->mVertAccel = 0;
     this->mHorzSpeed = 0;
-    this->mActionStep = 0;
+    this->mActionStep = HELD_STEP_HELD;
     return 1;
 }
 
@@ -1412,7 +1433,7 @@ int daBombking_c::Behavior()
         UpdatePosWithOnlySpeed(&mdCcAcPos_c);
     }
 
-    if (mState != sReturnHomeState || mActionStep == 1) {
+    if (mState != sReturnHomeState || mActionStep == RETURN_STEP_FLY) {
         UpdateWMClsn(mWithMeshClsn, 0);
     }
 

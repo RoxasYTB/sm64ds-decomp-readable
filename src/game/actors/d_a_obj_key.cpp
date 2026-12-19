@@ -68,6 +68,25 @@ enum daObjKey_c_AssetId {
 
 #pragma defer_codegen off
 
+/* daObjKey_c::mStep in StateFlyToCenter. */
+#define FLY_STEP_TAKE_CAMERA 0
+#define FLY_STEP_FLY 1
+#define FLY_STEP_BOUNCE 2
+#define FLY_STEP_WAIT_TOUCH 3
+
+/* daObjKey_c::mStep in StateStarJump. */
+#define JUMP_STEP_TAKE_CAMERA 0
+#define JUMP_STEP_JUMP 1
+#define JUMP_STEP_LAND 2
+#define JUMP_STEP_RETURN_CAMERA 3
+#define JUMP_STEP_WAIT_TOUCH 4
+#define JUMP_STEP_COLLECTED 5
+
+/* daObjKey_c::mStep in StateDrop. */
+#define DROP_STEP_TAKE_CAMERA 0
+#define DROP_STEP_FALL 1
+#define DROP_STEP_WAIT_TOUCH 2
+
 namespace Event { void SetBit(unsigned int bit); int ClearBit(unsigned int bit); }
 
 namespace Sound {
@@ -273,7 +292,7 @@ void daObjKey_c::StateFlyToCenter()
     dCamera_c *cam = gCamera;
 
     switch (mStep) {
-    case 0:
+    case FLY_STEP_TAKE_CAMERA:
         {
             /* Pointer copies: indexing cam directly folds the offsets into the loads. */
             Vector3 *lookAt;
@@ -299,7 +318,7 @@ void daObjKey_c::StateFlyToCenter()
             break;
         }
 
-    case 1:
+    case FLY_STEP_FLY:
         {
         mStateTimer++;
         if (mStateTimer < 70)
@@ -319,7 +338,7 @@ void daObjKey_c::StateFlyToCenter()
         break;
         }
 
-    case 2:
+    case FLY_STEP_BOUNCE:
         v.x = mPos.x;
         v.y = mPos.y;
         v.z = mPos.z;
@@ -359,7 +378,7 @@ void daObjKey_c::StateFlyToCenter()
         }
         break;
 
-    case 3:
+    case FLY_STEP_WAIT_TOUCH:
         {
             u32 id = mdCcAcPos_c.otherOwner;
             dActor_c *found;
@@ -399,18 +418,18 @@ void daObjKey_c::StateStarJump()
     Vector3 target;
     dCamera_c *cam = gCamera;
 
-    if (mStep < 3) {
+    if (mStep < JUMP_STEP_RETURN_CAMERA) {
         v.x = mPos.x;
         v.y = mPos.y;
         v.z = mPos.z;
         v.y = v.y + Y_SPARK;
         mParticleID[0] = Particle::System::New(mParticleID[0], FX_FALL, v.x, v.y, v.z, 0, 0);
     }
-    if (mStep >= 2)
+    if (mStep >= JUMP_STEP_LAND)
         dBgCh_Actr_UpdateContinuous_Veneer(&mWithMeshClsn);
 
     switch (mStep) {
-    case 0:
+    case JUMP_STEP_TAKE_CAMERA:
         {
             Vector3 *lookAt;
             Vector3 *pos;
@@ -466,7 +485,7 @@ void daObjKey_c::StateStarJump()
             return;
         }
 
-    case 1:
+    case JUMP_STEP_JUMP:
         cam->SetLookAt(v);
         if (Vec3_HorzDist(&mPos, &mJumpTarget) >= mHorzSpeed)
             return;
@@ -480,7 +499,7 @@ void daObjKey_c::StateStarJump()
         mStep++;
         return;
 
-    case 2:
+    case JUMP_STEP_LAND:
         cam->SetLookAt(v);
         if (mWithMeshClsn.JustHitGround()) {
             mSpeed.y = -mSpeed.y >> 1;
@@ -496,7 +515,7 @@ void daObjKey_c::StateStarJump()
         gMirrorLuigiRequest = 1;
         return;
 
-    case 3:
+    case JUMP_STEP_RETURN_CAMERA:
         {
         mStateTimer++;
         if (mStateTimer < 30)
@@ -510,7 +529,7 @@ void daObjKey_c::StateStarJump()
         return;
         }
 
-    case 4:
+    case JUMP_STEP_WAIT_TOUCH:
         {
             u32 id = mdCcAcPos_c.otherOwner;
             dActor_c *found;
@@ -526,7 +545,7 @@ void daObjKey_c::StateStarJump()
             return;
         }
 
-    case 5:
+    case JUMP_STEP_COLLECTED:
         {
         s32 *pos = &mPlayer->mPos.x;
         mPos.x = pos[0];
@@ -549,7 +568,7 @@ void daObjKey_c::StateDrop()
     dBgCh_Actr_UpdateContinuous_Veneer(&mWithMeshClsn);
 
     switch (mStep) {
-    case 0:
+    case DROP_STEP_TAKE_CAMERA:
         {
             /* Pointer copies: indexing cam directly folds the offsets into the loads. */
             Vector3 *lookAt = &cam->lookAt;
@@ -572,7 +591,7 @@ void daObjKey_c::StateDrop()
             return;
         }
 
-    case 1:
+    case DROP_STEP_FALL:
         /* Offset after the copy: mPos.y + Y_LOOK in the copy reorders the loads. */
         v.x = mPos.x;
         v.y = mPos.y;
@@ -601,7 +620,7 @@ void daObjKey_c::StateDrop()
         mParticleID[0] = 0;
         return;
 
-    case 2:
+    case DROP_STEP_WAIT_TOUCH:
         {
             u32 id = mdCcAcPos_c.otherOwner;
             dActor_c *found;

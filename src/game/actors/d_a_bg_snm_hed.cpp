@@ -125,13 +125,13 @@ int daBgSnmHed_c::State2() {
             PlayBank3SoundAt(NCS_SE_SCT_GYK_LAND, &mCamSpacePos);
             Particle::System::NewSimple(kPtclBigSnowmanHeadLandA, mPos.x, mPos.y, mPos.z);
             Particle::System::NewSimple(kPtclBigSnowmanHeadLandB, mPos.x, mPos.y, mPos.z);
-            Sound::PlaySub(0x20, 0x14, 0x7f, 0x15666, 0);
+            Sound::PlaySub(NCS_BGM_NAZO, 0x14, 0x7f, 0x15666, 0);
             mSubstate++;
         }
         break;
     case 1:
         if (DecIfAbove0_Byte(&mStateTimer) == 0) {
-            Sound::PlaySub(0x20, 0x7f, 0, 0x15666, 0);
+            Sound::PlaySub(NCS_BGM_NAZO, 0x7f, 0, 0x15666, 0);
             SetState(3);
         }
         break;

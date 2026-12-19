@@ -97,6 +97,37 @@ enum daKpa_c_AssetId {
 #include "sound_data.h"
 #include "player_talk_ids.h"
 
+/* daKpa_c::mStep in ActTeleport. */
+#define TELEPORT_STEP_FADE_OUT 0
+#define TELEPORT_STEP_DASH 1
+#define TELEPORT_STEP_FADE_IN 2
+
+/* daKpa_c::mStep in ActSpitFireIntoSky: the three fire clips, then back to idle. */
+#define SKY_FIRE_STEP_START 0
+#define SKY_FIRE_STEP_BREATHE 1
+#define SKY_FIRE_STEP_END 2
+#define SKY_FIRE_STEP_DONE 3
+
+/* daKpa_c::mStep in ActChargeMario: START, DASH, BRAKE, then SETTLE. */
+#define CHARGE_STEP_START 0
+#define CHARGE_STEP_DASH 1
+#define CHARGE_STEP_SETTLE 2
+#define CHARGE_STEP_BRAKE 3
+
+/* daKpa_c::mStep in ActJumpOntoStage. */
+#define JUMP_ON_STEP_WAIT 0
+#define JUMP_ON_STEP_JUMP 1
+#define JUMP_ON_STEP_FALL 2
+#define JUMP_ON_STEP_LAND 3
+
+/* daKpa_c::mStep in ActDead: FlyBackDead and DeadBounce advance it; the final Bowser jumps from WAIT_FOR_MARIO to FINAL_STAGE_ENDING. */
+#define DEAD_STEP_FLY_BACK 0
+#define DEAD_STEP_BOUNCE 1
+#define DEAD_STEP_WAIT_FOR_MARIO 2
+#define DEAD_STEP_STAGE_ENDING 3
+#define DEAD_STEP_FINAL_STAGE_ENDING 10
+#define DEAD_STEP_FINAL_DONE 11
+
 /* Indices into sKoopaAnimationFiles, named after their files. */
 #define ANIM_DAMAGE 0
 #define ANIM_DAMAGE2_ST 1
@@ -1330,7 +1361,7 @@ void daKpa_c::ActTeleport() {
     this->mdCcAcPos_c.flags |= BOWSER_CC_DISABLED;
     switch (this->mStep)
     {
-        case 0:
+        case TELEPORT_STEP_FADE_OUT:
             this->mTargetOpacity = 0;
             this->mStepCounter = 0x1e;
             if ((this->mTimer) == 0)
@@ -1345,7 +1376,7 @@ void daKpa_c::ActTeleport() {
             this->mAngle.y = this->mAngleToTarget;
             return;
 
-        case 1:
+        case TELEPORT_STEP_DASH:
             {
                 int endDash = 0;
                 int sub;
@@ -1375,12 +1406,12 @@ void daKpa_c::ActTeleport() {
                 {
                     return;
                 }
-                this->mStep = 2;
+                this->mStep = TELEPORT_STEP_FADE_IN;
                 this->mAngle.y = this->mAngleToTarget;
                 return;
             }
 
-        case 2:
+        case TELEPORT_STEP_FADE_IN:
             this->mHorzSpeed = 0;
             this->mTargetOpacity = 0xff;
             if ((this->mOpacity) == 0xff)
@@ -1440,23 +1471,23 @@ void daKpa_c::ActSpitFireIntoSky() {
     }
     switch (this->mStep)
     {
-        case 0:
+        case SKY_FIRE_STEP_START:
             InitAnimation(ANIM_FIRE3_ST, ANIM_PLAY_ONCE);
             PlayBank3SoundAtPosition(BOWSER_SND_B5, &mCamSpacePos);
             this->mStep++;
             return;
 
-        case 1:
+        case SKY_FIRE_STEP_BREATHE:
             InitAnimation(ANIM_FIRE3, 0);
             this->mStep++;
             return;
 
-        case 2:
+        case SKY_FIRE_STEP_END:
             InitAnimation(ANIM_FIRE3_ED, ANIM_PLAY_ONCE);
             this->mStep++;
             return;
 
-        case 3:
+        case SKY_FIRE_STEP_DONE:
             this->mState = BOWSER_STATE_IDLE;
             this->mCondFlags &= ~BOWSER_COND_BREATHING;
             return;
@@ -1784,38 +1815,38 @@ void daKpa_c::ActChargeMario() {
         this->mHorzSpeed = 0;
 
     switch (this->mStep) {
-    case 0:
+    case CHARGE_STEP_START:
         InitAnimation(ANIM_DUSH_ST, ANIM_PLAY_ONCE);
         this->mStepCounter = 0;
         if (Bowser_IsAnimAtLastFrame() != 0)
-            this->mStep = 1;
+            this->mStep = CHARGE_STEP_DASH;
         break;
-    case 1:
+    case CHARGE_STEP_DASH:
         InitAnimation(ANIM_DUSH, 0);
         this->mHorzSpeed = 0x2a000;
         if (Bowser_IsAnimAtLastFrame() != 0) {
             this->mStepCounter++;
             if (this->mStepCounter > 0xa)
-                this->mStep = 3;
+                this->mStep = CHARGE_STEP_BRAKE;
             if (this->mStepCounter >= 2) {
                 if (this->GetSubtraction(this->mAngleToTarget, this->mAngle.y) > 0x2000) {
-                    this->mStep = 3;
+                    this->mStep = CHARGE_STEP_BRAKE;
                     this->mParticleHandle = 0;
                 }
             }
         }
         ApproachLinear(this->mAngle.y, this->mAngleToTarget, 0x200);
         break;
-    case 3:
+    case CHARGE_STEP_BRAKE:
         this->mStepCounter = 0;
         InitAnimation(ANIM_DUSH_ED, ANIM_PLAY_ONCE);
         this->mParticleHandle =
             Particle::System::New(this->mParticleHandle, kPtclSlideDust, this->mPos.x,
                                   this->mPos.y + 0x32000, this->mPos.z, 0, 0);
         if (ApproachLinear(this->mHorzSpeed, 0, 0x1000) != 0)
-            this->mStep = 2;
+            this->mStep = CHARGE_STEP_SETTLE;
         break;
-    case 2:
+    case CHARGE_STEP_SETTLE:
         this->mHorzSpeed = 0;
         if (Bowser_IsAnimAtLastFrame() != 0) {
             if (this->mVariantID == 2)
@@ -2007,7 +2038,7 @@ void daKpa_c::ActJumpOntoStage() {
     this->mCondFlags |= BOWSER_COND_RECOVERING;
 
     switch (this->mStep) {
-    case 0:
+    case JUMP_ON_STEP_WAIT:
     {
         if (this->mTimer == 0) {
             this->mAngle.z = 0;
@@ -2020,7 +2051,7 @@ void daKpa_c::ActJumpOntoStage() {
         SetGoalInvisible();
         return;
     }
-    case 1:
+    case JUMP_ON_STEP_JUMP:
         InitAnimation(ANIM_JUMP1, ANIM_PLAY_ONCE);
         if ((((u32)this->mAnmModel.currFrame << 4) >> 16) >= 0x20) {
             this->mAngle.y = this->mAngleToCenter;
@@ -2035,7 +2066,7 @@ void daKpa_c::ActJumpOntoStage() {
         }
         SetGoalInvisible();
         return;
-    case 2:
+    case JUMP_ON_STEP_FALL:
     {
         int thr;
         if (this->mVariantID == 1) thr = 0x8fc000; else thr = 0x9c4000;
@@ -2074,7 +2105,7 @@ void daKpa_c::ActJumpOntoStage() {
         ResetFallenOffStage();
         return;
     }
-    case 3:
+    case JUMP_ON_STEP_LAND:
         if (Bowser_IsAnimAtLastFrame() != 0) {
             this->mState = BOWSER_STATE_IDLE;
             this->mCondFlags &= ~BOWSER_COND_RECOVERING;
@@ -2391,29 +2422,29 @@ DeadDefaultStageEnding, advancing when it returns 1. 0xa: DeadFinalStageEnding,
 advancing to 0xb when it returns 1. 0xb: nothing. */
 void daKpa_c::ActDead() {
     switch (this->mStep) {
-    case 0:
+    case DEAD_STEP_FLY_BACK:
         FlyBackDead();
         break;
-    case 1:
+    case DEAD_STEP_BOUNCE:
         DeadBounce();
         break;
-    case 2:
+    case DEAD_STEP_WAIT_FOR_MARIO:
         if (DeadWaitForMario() == 0)
             break;
         this->mStepCounter = 0;
-        if (this->mVariantID == 2) { this->mStep = 0xa; break; }
+        if (this->mVariantID == 2) { this->mStep = DEAD_STEP_FINAL_STAGE_ENDING; break; }
         this->mStep++;
         break;
-    case 3:
+    case DEAD_STEP_STAGE_ENDING:
         if (DeadDefaultStageEnding() == 0)
             break;
         this->mStep++;
         break;
-    case 10:
+    case DEAD_STEP_FINAL_STAGE_ENDING:
         if (DeadFinalStageEnding() != 0)
             this->mStep++;
         break;
-    case 11: break;
+    case DEAD_STEP_FINAL_DONE: break;
     }
 }
 

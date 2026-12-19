@@ -31,6 +31,18 @@
 #include "nitro/fx/fx_trig.h"
 #include "sound_data.h"
 
+/* daWanwan_c::mReleaseStep in the fence-break cutscene (state 3). */
+#define ESCAPE_STEP_FACE_PLAYER 0
+#define ESCAPE_STEP_HOP_1 1
+#define ESCAPE_STEP_HOP_2 2
+#define ESCAPE_STEP_HOP_3 3
+#define ESCAPE_STEP_HOP_4 4
+#define ESCAPE_STEP_HOP_TO_ANCHOR 5
+#define ESCAPE_STEP_LUNGE_AT_FENCE 6
+#define ESCAPE_STEP_LAND 7
+#define ESCAPE_STEP_WAIT_EVENT_END 8
+#define ESCAPE_STEP_WAIT_DESPAWN 9
+
 /* daWanwan_c::mState, the index into sWanwanStates that SetState takes; the names are the table's own strings. */
 #define STATE_WAIT 0
 #define STATE_WALK 1
@@ -710,7 +722,7 @@ void daWanwan_c::StateEscapeDemoInit() {
     mSpeed.y = 0;
     mHorzSpeed = 0;
     mVertAccel = -0x2000;
-    mReleaseStep = 0;
+    mReleaseStep = ESCAPE_STEP_FACE_PLAYER;
     mUnusedAngle = 0;
     mActionTimer = 60;
     mFlags &= ~(MFLAG_CLIP_BEHAVIOR | MFLAG_CLIP_RENDER);
@@ -739,17 +751,17 @@ void daWanwan_c::StateEscapeDemoMain() {
     angleToAnchor = Vec3_HorzAngle(&mPos, &mSpawnPos);
     /* Steps 0-6 make the chomp the camera's mFocusActor. */
     switch (mReleaseStep) {
-    case 0:
+    case ESCAPE_STEP_FACE_PLAYER:
         camera->mFocusActor = this;
         if (ApproachLinear(mAngle.y, angleToPlayer, 0x320) != 0 &&
             DecIfAbove0_Short(&mActionTimer) == 0)
             mReleaseStep++;
         mPrevAngle.y = mAngle.y;
         break;
-    case 1:
-    case 2:
-    case 3:
-    case 4:
+    case ESCAPE_STEP_HOP_1:
+    case ESCAPE_STEP_HOP_2:
+    case ESCAPE_STEP_HOP_3:
+    case ESCAPE_STEP_HOP_4:
         camera->mFocusActor = this;
         ApproachLinear(mHorzSpeed, 0, 0x400);
         if (mIsOnGround != 0) {
@@ -760,7 +772,7 @@ void daWanwan_c::StateEscapeDemoMain() {
             mReleaseStep++;
         }
         break;
-    case 5:
+    case ESCAPE_STEP_HOP_TO_ANCHOR:
         camera->mFocusActor = this;
         ApproachLinear(mHorzSpeed, 0, 0x400);
         if (mIsOnGround != 0) {
@@ -770,10 +782,10 @@ void daWanwan_c::StateEscapeDemoMain() {
             mHorzSpeed = 0x1e000;
             mReleaseStep++;
             if (fence->mDisabled != 0)
-                mReleaseStep = 7;
+                mReleaseStep = ESCAPE_STEP_LAND;
         }
         break;
-    case 6: {
+    case ESCAPE_STEP_LUNGE_AT_FENCE: {
         camera->mFocusActor = this;
         ApproachLinear(mReleaseSpeed, 0x1000, 0x400);
         if (mIsOnGround != 0) {
@@ -797,7 +809,7 @@ void daWanwan_c::StateEscapeDemoMain() {
         }
         break;
     }
-    case 7:
+    case ESCAPE_STEP_LAND:
         if (mIsOnGround != 0) {
             SetChompAnim(this, gWanwanWaitAnimationFile);
             mPrevAngle.y = Vec3_HorzAngle(&mPos, &partnerPos);
@@ -814,7 +826,7 @@ void daWanwan_c::StateEscapeDemoMain() {
             mReleaseStep++;
         }
         break;
-    case 8:
+    case ESCAPE_STEP_WAIT_EVENT_END:
         if (DecIfAbove0_Short(&mActionTimer) == 0) {
             camera->mFlags &= ~8u;
             if (ClosestPlayer()->EndWatchEvent(4) != 0) {
@@ -825,7 +837,7 @@ void daWanwan_c::StateEscapeDemoMain() {
             camera->SetLookAt(mPos);
         }
         break;
-    case 9:
+    case ESCAPE_STEP_WAIT_DESPAWN:
         if (DecIfAbove0_Short(&mActionTimer) == 0)
             MarkForDestruction();
         break;

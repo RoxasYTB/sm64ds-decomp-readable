@@ -56,6 +56,12 @@ enum daObjBk_Botaosi_c_AssetId { ASSET_BK_BOTAOSI_BMD = 0x0589, ASSET_BK_BOTAOSI
 #include "sound_data.h"
 #include "Sublevel.h"
 
+/* daObjBk_Botaosi_c::mState values. */
+#define STATE_STAND 0
+#define STATE_WOBBLE 1
+#define STATE_FALL 2
+#define STATE_FALLEN 3
+
 extern ClsnFile gBkBotaosiCollisionFile;  /* collision KCL */
 extern ModelFile gBkBotaosiModelFile; /* plank BMD */
 extern struct CLPS_Block sObjBkBotaosiClps;
@@ -78,10 +84,10 @@ daObjBk_Botaosi_c::~daObjBk_Botaosi_c() {}
 
 /* -------------------------------------------------------------------------- */
 void daObjBk_Botaosi_c::OnHitByMegaChar(daPly_c &player) {
-    if (mState >= 2)
+    if (mState >= STATE_FALL)
         return;
     player.IncMegaKillCount();
-    mState = 2;
+    mState = STATE_FALL;
     mWobbleTimer = 1600;
 }
 
@@ -113,9 +119,9 @@ void daObjBk_Botaosi_c::HandleHit(dActor_c *other) {
     int diff;
     s16 angle;
 
-    if (mState >= 2)
+    if (mState >= STATE_FALL)
         return;
-    if (mState == 0)
+    if (mState == STATE_STAND)
         mState++;
 
     angle = Vec3_HorzAngle(&mPos, &other->mPos);
@@ -130,7 +136,7 @@ void daObjBk_Botaosi_c::HandleHit(dActor_c *other) {
         mKnockDir = 1;
     }
 
-    if (mState == 1) {
+    if (mState == STATE_WOBBLE) {
         if (mWobbleTimer >= 800) {
             if (other->mPos.y > mPos.y + 0x64000)
                 mState++;
@@ -169,7 +175,7 @@ void daObjBk_Botaosi_c::UpdateShadow() {
         int sine2 = FX_SinIdx((u16)(s16)(mAngle.y + yaw) >> 4);
         mShadowMat.t.z = (front + FX_MUL(sine2, (lean >> 1))) >> 3;
     }
-    if (mState >= 2)
+    if (mState >= STATE_FALL)
         mShadowMat.t.y = mFrontFloorY >> 3;
     DropShadowScaleXYZ(mShadowModel, mShadowMat, 0xc8000, 0x12c000, lean, 0xf);
 }
@@ -203,9 +209,9 @@ int daObjBk_Botaosi_c::Render() {
 /* -------------------------------------------------------------------------- */
 int daObjBk_Botaosi_c::Behavior() {
     switch (mState) {
-    case 0:
+    case STATE_STAND:
         break;
-    case 1: {
+    case STATE_WOBBLE: {
         unsigned short ang = mWobbleAng;
         int s = FX_SinIdx(ang >> 4);
         int amp = mKnockDir;
@@ -215,14 +221,14 @@ int daObjBk_Botaosi_c::Behavior() {
         if (mWobbleTimer <= 0) {
             mAngle.x = 0;
             mWobbleAng = 0;
-            mState = 0;
+            mState = STATE_STAND;
         } else {
             mWobbleTimer -= 8;
         }
         mWobbleAng += 0x400;
         break;
     }
-    case 2: {
+    case STATE_FALL: {
         int amt = mKnockDir << 0x17;
         mFallAngVel += amt >> 16;
         mAngle.x += mFallAngVel;
@@ -261,7 +267,7 @@ int daObjBk_Botaosi_c::Behavior() {
         }
         break;
     }
-    case 3:
+    case STATE_FALLEN:
         break;
     default:
         break;

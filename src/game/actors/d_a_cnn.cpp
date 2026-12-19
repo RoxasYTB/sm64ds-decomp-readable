@@ -58,6 +58,19 @@ enum d_a_cnn_AssetId { ASSET_HOUDAI_BMD = 0x045e };
 #include "nitro/fx/fx_trig.h"
 #include "sound_data.h"
 
+/* daCnn_c::mState, the index into sCnnStates. */
+#define STATE_AIM 0
+#define STATE_FIRE 1
+#define STATE_WAIT_FOR_RIDER 2
+#define STATE_LOAD 3
+
+/* daCnn_c::mLoadStep, the steps of StateLoad. */
+#define LOAD_STEP_RISE 0
+#define LOAD_STEP_TURN 1
+#define LOAD_STEP_TILT_UP 2
+#define LOAD_STEP_WAIT_FOR_SHOT 3
+#define LOAD_STEP_LOWER 4
+
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_CLIP_BEHAVIOR 0x1
 
@@ -125,21 +138,21 @@ int daCnn_c::InitResources() {
     mSpawnPos.y = mPos.y;
     mSpawnPos.z = mPos.z;
     mHomeAngleY = mPrevAngle.y;
-    mLoadStep = 0;
+    mLoadStep = LOAD_STEP_RISE;
 
     if (mVariant != 2) {
         if (mVariant == 1)
             mAngle.x = 0x2000;
         mTargetPitch = 0x2000;
         mTargetAngleY = mAngle.y;
-        mState = 0;
+        mState = STATE_AIM;
         PickNextAim();
         mdCcAc_c.Init(this, 0xa0000, 0x12c000, DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
     } else {
         mPos.y -= 0x190000;
         mTargetAngleY = mAngle.z;
         mTargetPitch = 0x2000;
-        mState = 2;
+        mState = STATE_WAIT_FOR_RIDER;
         mFlags &= ~MFLAG_CLIP_BEHAVIOR;
         mdCcAc_c.Init(this, 0x50000, 0x12c000, DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
     }
@@ -162,7 +175,7 @@ int daCnn_c::Behavior() {
 
 /* -------------------------------------------------------------------------- */
 int daCnn_c::Render() {
-    if (mState == 3 && mLoadStep >= 3)
+    if (mState == STATE_LOAD && mLoadStep >= LOAD_STEP_WAIT_FOR_SHOT)
         return 1;
 
     mModel.UpdateVerts();
@@ -208,7 +221,7 @@ void daCnn_c::StateAim() {
     if (mPrevAngle.x != mTargetPitch)
         return;
     if (mPrevAngle.y == mTargetAngleY) {
-        mState = 1;
+        mState = STATE_FIRE;
         mTimer = 120;
     }
 }
@@ -242,7 +255,7 @@ void daCnn_c::StateFire() {
 
     timer = mTimer;
     if (timer == 0) {
-        mState = 0;
+        mState = STATE_AIM;
         PickNextAim();
         Sound::PlayBank3(NCS_SE_SCT_THO_SET1, mCamSpacePos);
         return;
@@ -355,8 +368,8 @@ void daCnn_c::StateWaitForRider() {
         }
         if (player->TryEnterCannonState() == 0)
             return;
-        mState = 3;
-        mLoadStep = 0;
+        mState = STATE_LOAD;
+        mLoadStep = LOAD_STEP_RISE;
         mPlayer = player;
         mdCcAc_c.flags |= DCC_DISABLED;
         Sound::PlayBank3(NCS_SE_SCT_THO_SET0, mCamSpacePos);
@@ -377,7 +390,7 @@ void daCnn_c::StateLoad() {
     Vector3 pos;
     Vector3 quakePos;
 
-    if (mLoadStep < 4) {
+    if (mLoadStep < LOAD_STEP_LOWER) {
         daPly_c *rider;
         int x, y, z;
         /* z first (statement order) colors y into r2 like the ROM */
@@ -388,7 +401,7 @@ void daCnn_c::StateLoad() {
         rider->mPos.x = x;
         rider->mPos.y = y;
         rider->mPos.z = z;
-        if (mLoadStep < 3) {
+        if (mLoadStep < LOAD_STEP_WAIT_FOR_SHOT) {
             s16 angleY = mAngle.y;
             s16 angleX = mAngle.x;
             rider = mPlayer;
@@ -405,7 +418,7 @@ void daCnn_c::StateLoad() {
     }
 
     switch (mLoadStep) {
-    case 0:
+    case LOAD_STEP_RISE:
         mPos.y += 0xa000;
         if (mPos.y < mSpawnPos.y)
             break;
@@ -419,7 +432,7 @@ void daCnn_c::StateLoad() {
         Sound::PlayBank3(NCS_SE_SCT_THO_SET1, mCamSpacePos);
         break;
 
-    case 1:
+    case LOAD_STEP_TURN:
         if (mTimer <= 10)
             break;
         if (!ApproachLinear(mAngle.y, mTargetAngleY, 0x200))
@@ -429,7 +442,7 @@ void daCnn_c::StateLoad() {
         Sound::PlayBank3(NCS_SE_SCT_THO_SET1_1, mCamSpacePos);
         break;
 
-    case 2:
+    case LOAD_STEP_TILT_UP:
         if (mTimer <= 10)
             break;
         if (!ApproachLinear(mAngle.x, 0x2000, 0x200))
@@ -441,7 +454,7 @@ void daCnn_c::StateLoad() {
         mLoadStep++;
         break;
 
-    case 3:
+    case LOAD_STEP_WAIT_FOR_SHOT:
         mAngle.y = GetAngleToCamera(mPlayer->mPlayerNo) + 0x4000;
         if (!mPlayer->IsBeingShotOutOfCannon())
             break;
@@ -449,7 +462,7 @@ void daCnn_c::StateLoad() {
         mTimer = 0;
         break;
 
-    case 4: {
+    case LOAD_STEP_LOWER: {
         u8 settled = 0;
         mPos.y -= 0x32000;
         if (ApproachLinear(mAngle.x, 0, 0x800))
@@ -460,7 +473,7 @@ void daCnn_c::StateLoad() {
             break;
         if (mPos.y > mSpawnPos.y - 0x190000)
             break;
-        mState = 2;
+        mState = STATE_WAIT_FOR_RIDER;
         mdCcAc_c.flags &= ~DCC_DISABLED;
         mPos.y = mSpawnPos.y - 0x190000;
         mPlayer = 0;

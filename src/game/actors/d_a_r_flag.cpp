@@ -17,6 +17,7 @@ enum daRFlag_c_AssetId { ASSET_OBJ_RACE_FLAG_BMD = 0x0488, ASSET_OBJ_RACE_FLAG_W
 #include "SharedFilePtr.h"
 #include "Sound.h"
 #include "math/MtxStack.h"
+#include "sound_data.h"
 
 struct BMD_File;
 struct BCA_File;
@@ -70,7 +71,7 @@ int daRFlag_c::Behavior() {
                     mHasTouchedFlag = 1;
                     gRaceTimer.StopTimer();
                     mVictoryTimer = 1;
-                    Sound::PlaySub(0x1F, 0x14, 0x7F, 0x6B000, 0);
+                    Sound::PlaySub(NCS_BGM_GOAL, 0x14, 0x7F, 0x6B000, 0);
                 }
             }
         }
@@ -79,7 +80,7 @@ int daRFlag_c::Behavior() {
     if (mVictoryTimer != 0) {
         mVictoryTimer += 1;
         if (mVictoryTimer >= 90) {
-            if (Sound::PlaySub(0x1F, 0x7F, 0, 0x8777, 0) != 0) {
+            if (Sound::PlaySub(NCS_BGM_GOAL, 0x7F, 0, 0x8777, 0) != 0) {
                 mVictoryTimer = 0;
             }
         }

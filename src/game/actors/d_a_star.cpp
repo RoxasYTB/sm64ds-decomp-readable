@@ -79,6 +79,13 @@ enum daStar_c_AssetId {
 #include "Sublevel.h"
 #include "player_talk_ids.h"
 
+/* daStar_c::mTalkStep in STATE_SAVE_MESSAGE (it starts at 2). */
+#define SAVE_STEP_WAIT_ANSWER 2
+#define SAVE_STEP_WAIT_SAVED 3
+#define SAVE_STEP_STAR_COUNT 4
+#define SAVE_STEP_WAIT_COUNT_CLOSED 5
+#define SAVE_STEP_FINISH 6
+
 
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_YOSHI_MOUTH_B 0x40000
@@ -1315,7 +1322,7 @@ LA:
         }
         mSeqTimer = 10;
         if (mPlayer->IsInNoControlKind(st2) == 0) {
-            mTalkStep = 2;
+            mTalkStep = SAVE_STEP_WAIT_ANSWER;
             mState = STATE_SAVE_MESSAGE;
             mSeqTimer = 0;
             mPlayer->mFlags &= ~CUTSCENE_FLAG;
@@ -1355,7 +1362,7 @@ void daStar_c::StateSaveMessage() {
     }
     mPrevAngle.y = mPlayer->mAngle.y;
     switch (mTalkStep) {
-    case 2:
+    case SAVE_STEP_WAIT_ANSWER:
         if (mPlayer->GetTalkState() == PLAYER_TALK_NONE) {
             u32 t = mBits.answer;
             if (t == 1) {
@@ -1368,25 +1375,25 @@ void daStar_c::StateSaveMessage() {
             }
         }
         break;
-    case 3:
+    case SAVE_STEP_WAIT_SAVED:
         if (gMsgBoxOpen == 0) {
             mTalkStep++;
         }
         break;
-    case 4:
+    case SAVE_STEP_STAR_COUNT:
         if (mPlayer->ShowStarCountMessage() != 0) {
             mTalkStep++;
         } else {
             mTalkStep += 2;
         }
         break;
-    case 5:
+    case SAVE_STEP_WAIT_COUNT_CLOSED:
         if (gMsgBoxOpen == 0) {
             Message::EndTalk();
             mTalkStep++;
         }
         break;
-    case 6:
+    case SAVE_STEP_FINISH:
         mPlayer->mStateFlags &= ~0x800;
         mBits.visible = 0;
         FinishCollection();

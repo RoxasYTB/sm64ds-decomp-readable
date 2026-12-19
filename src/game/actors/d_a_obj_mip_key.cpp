@@ -24,6 +24,15 @@
 #include "SaveBlock.h"
 #include "sound_data.h"
 
+/* daObj_Mip_Key_c::mTalkState, the save conversation while the key is carried. */
+#define TALK_STEP_START_JINGLE 0
+#define TALK_STEP_WAIT_CHOICE 1
+#define TALK_STEP_WAIT_SAVED 2
+#define TALK_STEP_WAIT_SAVED_THEN_MINIGAME 3
+#define TALK_STEP_MESSAGE 4
+#define TALK_STEP_JINGLE_AND_CHOICE 6
+#define TALK_STEP_WAIT_TALK_END 10
+
 void CollectMinigameKey(int t, int x);
 void StartMinigameMenu(u8 a);
 
@@ -51,7 +60,7 @@ daObj_Mip_Key_c::~daObj_Mip_Key_c() {}
 // End the conversation, restore control flags and retire the key.
 
 void daObj_Mip_Key_c::FinishConversation() {
-    Sound::PlaySub(0x28, 127, 0, 0x7444, 0);
+    Sound::PlaySub(NCS_BGM_KAGI, 127, 0, 0x7444, 0);
     Message::EndTalk();
     gCamera->mFlags &= ~8;
     mPlayer->mStateFlags &= ~0x800;
@@ -79,62 +88,62 @@ int daObj_Mip_Key_c::StateCarried() {
     mode = gMsgChoiceResult;
 
     switch (mTalkState) {
-    case 0:
-        if (!Sound::PlaySub(0x28, 18, 127, 0x15ccc, 0))
+    case TALK_STEP_START_JINGLE:
+        if (!Sound::PlaySub(NCS_BGM_KAGI, 18, 127, 0x15ccc, 0))
             break;
-        mTalkState = 1;
-    case 1:
+        mTalkState = TALK_STEP_WAIT_CHOICE;
+    case TALK_STEP_WAIT_CHOICE:
         if (gMsgBoxOpen == 0) {
             if (mode == 1) {
                 Sound_PlayBank2_2D(NCS_SE_SYS_QUIT_WITH_SAVE);
                 Message::DisplaySaving(0x295);
-                mTalkState = 2;
+                mTalkState = TALK_STEP_WAIT_SAVED;
             } else if (mode == 2) {
                 Sound_PlayBank2_2D(NCS_SE_SYS_QUIT_WITH_SAVE);
                 Message::DisplaySaving(0x295);
-                mTalkState = 3;
+                mTalkState = TALK_STEP_WAIT_SAVED_THEN_MINIGAME;
             } else if (mode == 3) {
                 Sound_PlayBank2_2D(NCS_SE_SYS_MENU_DECIDE);
                 if (mWaitForTalk) {
-                    mTalkState = 0xa;
+                    mTalkState = TALK_STEP_WAIT_TALK_END;
                 } else {
                     FinishConversation();
                 }
             }
         }
         break;
-    case 2:
+    case TALK_STEP_WAIT_SAVED:
         if (gMsgBoxOpen == 0) {
             if (mWaitForTalk) {
-                mTalkState = 0xa;
+                mTalkState = TALK_STEP_WAIT_TALK_END;
             } else {
                 FinishConversation();
             }
         }
         break;
-    case 3:
+    case TALK_STEP_WAIT_SAVED_THEN_MINIGAME:
         if (gMsgBoxOpen == 0) {
-            Sound::PlaySub(0x28, 127, 0, 0x7444, 0);
+            Sound::PlaySub(NCS_BGM_KAGI, 127, 0, 0x7444, 0);
             StartMinigameMenu(1);
             Message::EndTalk();
             MarkForDestruction();
         }
         break;
-    case 4: {
+    case TALK_STEP_MESSAGE: {
         int shown;
         shown = mPlayer->ShowMessage(*this, 0x18b, 0, 1, 0);
         if (shown == 1) {
             mWaitForTalk = 1;
-            mTalkState = 0;
+            mTalkState = TALK_STEP_START_JINGLE;
         }
     } break;
-    case 6:
-        if (Sound::PlaySub(0x28, 18, 127, 0x15ccc, 0)) {
+    case TALK_STEP_JINGLE_AND_CHOICE:
+        if (Sound::PlaySub(NCS_BGM_KAGI, 18, 127, 0x15ccc, 0)) {
             if (gMsgBoxOpen == 0) {
                 if (mode == 1) {
                     Sound_PlayBank2_2D(NCS_SE_SYS_QUIT_WITH_SAVE);
                     Message::DisplaySaving(0x295);
-                    mTalkState = 2;
+                    mTalkState = TALK_STEP_WAIT_SAVED;
                 } else if (mode == 2) {
                     Sound_PlayBank2_2D(NCS_SE_SYS_MENU_DECIDE);
                     FinishConversation();
@@ -142,7 +151,7 @@ int daObj_Mip_Key_c::StateCarried() {
             }
         }
         break;
-    case 10:
+    case TALK_STEP_WAIT_TALK_END:
         if (mPlayer->HasFinishedTalking() == 1) {
             FinishConversation();
         }
@@ -164,16 +173,16 @@ int daObj_Mip_Key_c::StateCarriedEnter() {
         if (kind != 7) {
             CollectMinigameKey(kind, mPlayer->param1);
             mPlayer->SetNoControlState(2, 0x189, 1);
-            mTalkState = 0;
+            mTalkState = TALK_STEP_START_JINGLE;
         } else {
             gSaveBlock.file.flags1 |= 0x40;
             mPlayer->SetNoControlState(2, 0x18c, 1);
-            mTalkState = 6;
+            mTalkState = TALK_STEP_JINGLE_AND_CHOICE;
         }
     } else {
         gSaveBlock.file.flags1 |= 0x80;
         mPlayer->SetNoControlState(2, 0x149, 1);
-        mTalkState = 6;
+        mTalkState = TALK_STEP_JINGLE_AND_CHOICE;
     }
     return 1;
 }

@@ -29,6 +29,29 @@
 #include "sound_data.h"
 #include "player_talk_ids.h"
 
+/* daPgRcer_c::mActionStep in StateShowInitText. */
+#define INIT_TEXT_STEP_TURN_TO_PLAYER 0
+#define INIT_TEXT_STEP_WAIT_ANSWER 1
+
+/* daPgRcer_c::mActionStep in StatePrepareForRace. */
+#define PREPARE_STEP_RELEASE_TALK 0
+#define PREPARE_STEP_TURN_TO_START 1
+#define PREPARE_STEP_WAIT_ANIM 2
+
+/* daPgRcer_c::mActionStep in StateRace. */
+#define RACE_STEP_START_SLIDE 0
+#define RACE_STEP_SLIDE 1
+#define RACE_STEP_STAND_UP 2
+
+/* daPgRcer_c::mActionStep in StateFinishRace. */
+#define FINISH_STEP_WALK_TO_END 0
+#define FINISH_STEP_TURN_TO_PLAYER 1
+
+/* daPgRcer_c::mActionStep in StateShowFinalText. */
+#define FINAL_TEXT_STEP_WAIT_PLAYER_NEAR 0
+#define FINAL_TEXT_STEP_TURN_TO_PLAYER 1
+#define FINAL_TEXT_STEP_WAIT_ANSWER 2
+
 /* sPgRcerStates indices: the state SetState installs. */
 #define STATE_WAIT_FOR_MARIO 0
 #define STATE_SHOW_INIT_TEXT 1
@@ -232,7 +255,7 @@ int daPgRcer_c::StateWaitForMario() {
 
 /* State 1: invite. */
 int daPgRcer_c::InitStateShowInitText() {
-    mActionStep = 0;
+    mActionStep = INIT_TEXT_STEP_TURN_TO_PLAYER;
     PlayBank3SoundAt(NCS_SE_SCT_LPN_VOICE, &mCamSpacePos);
     mAction = 1;
     return 1;
@@ -240,7 +263,7 @@ int daPgRcer_c::InitStateShowInitText() {
 
 int daPgRcer_c::StateShowInitText() {
     switch (mActionStep) {
-    case 0: {
+    case INIT_TEXT_STEP_TURN_TO_PLAYER: {
         short ang = Vec3_HorzAngle(&mPos, &mTalkPlayer->mPos);
         if (ApproachLinear(mAngle.y, ang, 0x514) != 0) {
             Vector3 pos;
@@ -265,7 +288,7 @@ int daPgRcer_c::StateShowInitText() {
         }
         break;
     }
-    case 1:
+    case INIT_TEXT_STEP_WAIT_ANSWER:
         if (mTalkPlayer->GetTalkState() == PLAYER_TALK_HELD) {
             unsigned char choice = gMsgChoiceResult;
             if (choice == 1) {
@@ -289,8 +312,8 @@ int daPgRcer_c::InitStatePrepareForRace() {
     mVertAccel = -0x2000;
     mTerminalVelocity = -0x3c000;
     mSpeed.y = 0x16000;
-    mActionStep = 0;
-    Sound::PlaySub(0x1f, 0x14, 0x7f, 0x15666, 0);
+    mActionStep = PREPARE_STEP_RELEASE_TALK;
+    Sound::PlaySub(NCS_BGM_GOAL, 0x14, 0x7f, 0x15666, 0);
     PlayBank3SoundAt(NCS_SE_SCT_SPN_JUMP, &mCamSpacePos);
     mAction = 2;
     return 1;
@@ -298,12 +321,12 @@ int daPgRcer_c::InitStatePrepareForRace() {
 
 int daPgRcer_c::StatePrepareForRace() {
     switch (mActionStep) {
-    case 0:
+    case PREPARE_STEP_RELEASE_TALK:
         if (mTalkPlayer->ReleaseFromTalk(0x5a) != 0) {
             ++mActionStep;
         }
         break;
-    case 1:
+    case PREPARE_STEP_TURN_TO_START:
         UpdateAngle(mPrevAngle.y, mTargetAngY, 2, 0x800);
         mAngle.y = mPrevAngle.y;
         UpdatePos(&mdCcAc_c);
@@ -314,12 +337,12 @@ int daPgRcer_c::StatePrepareForRace() {
             ++mActionStep;
         }
         break;
-    case 2:
+    case PREPARE_STEP_WAIT_ANIM:
         if (mAnmModel.dExtFrameCtrl_c::Finished() != 0) {
             mAnmModel.SetAnim((BCA_File *)gOV019PenguinWait1AnimationFile.filePtr, 0, 0x1000, 0);
         }
         if (mTalkPlayer->GetTalkState() == PLAYER_TALK_NONE) {
-            Sound::PlaySub(0x1f, 0x7f, 0, 0x15666, 0);
+            Sound::PlaySub(NCS_BGM_GOAL, 0x7f, 0, 0x15666, 0);
             PlayBank3SoundAt(NCS_SE_SCT_READY_GO_SHOT, &mCamSpacePos);
             SetState(STATE_RACE);
         }
@@ -335,7 +358,7 @@ int daPgRcer_c::InitStateRace() {
     mAnmModel.SetAnim((BCA_File *)gPenguinDiveAnimationFile.filePtr, ANIM_PLAY_ONCE, 0x1000, 0);
     mTextureSequence.SetFile(*(BTP_File *)gPenguinSliderTextureSequenceFile.filePtr, 0, 0x1000, 0);
     mHorzSpeed = 0x30000;
-    mActionStep = 0;
+    mActionStep = RACE_STEP_START_SLIDE;
     mPlayerFinished = 0;
     mAction = 3;
     return 1;
@@ -343,7 +366,7 @@ int daPgRcer_c::InitStateRace() {
 
 int daPgRcer_c::StateRace() {
     switch (mActionStep) {
-    case 0:
+    case RACE_STEP_START_SLIDE:
         if (FollowPath()) {
             AdvancePathNode();
         }
@@ -378,7 +401,7 @@ int daPgRcer_c::StateRace() {
         }
         break;
 
-    case 1:
+    case RACE_STEP_SLIDE:
         if (FollowPath()) {
             if (mPathNodeIndex >= (int)mPath.NumNodes() - 2) {
                 mAnmModel.SetAnim((BCA_File *)gPenguinStandUpAnimationFile.filePtr, ANIM_PLAY_ONCE,
@@ -433,7 +456,7 @@ int daPgRcer_c::StateRace() {
                                               mPos.y + 0x32000, mPos.z, 0, 0);
         break;
 
-    case 2:
+    case RACE_STEP_STAND_UP:
         if (mAnmModel.dExtFrameCtrl_c::Finished()) {
             SetState(STATE_FINISH_RACE);
         }
@@ -456,7 +479,7 @@ int daPgRcer_c::InitStateFinishRace() {
     mAnmModel.speed = 0x1000;
     mTextureSequence.SetFile(*(BTP_File *)gOV019PenguinWait1TextureSequenceFile.filePtr, 0, 0x1000,
                              0);
-    mActionStep = 0;
+    mActionStep = FINISH_STEP_WALK_TO_END;
     mHorzSpeed = 0x5000;
     mAction = 4;
     return 1;
@@ -465,7 +488,7 @@ int daPgRcer_c::InitStateFinishRace() {
 int daPgRcer_c::StateFinishRace() {
     Vector3 node;
     switch (mActionStep) {
-    case 0: {
+    case FINISH_STEP_WALK_TO_END: {
         int n = mPath.NumNodes();
         mPath.GetNode(node, n - 1);
         mPathDist = Vec3_Dist(&mPos, &node);
@@ -486,7 +509,7 @@ int daPgRcer_c::StateFinishRace() {
         }
         break;
     }
-    case 1: {
+    case FINISH_STEP_TURN_TO_PLAYER: {
         short ang = Vec3_HorzAngle(&mPos, &mTalkPlayer->mPos);
         if (ApproachLinear(mAngle.y, ang, 0x514) != 0) {
             SetState(STATE_SHOW_FINAL_TEXT);
@@ -507,14 +530,14 @@ int daPgRcer_c::StateFinishRace() {
 int daPgRcer_c::InitStateShowFinalText() {
     mAnmModel.SetAnim((BCA_File *)gOV019PenguinWait1AnimationFile.filePtr, 0, 0x1000, 0);
     mAnmModel.speed = 0x1000;
-    mActionStep = 0;
+    mActionStep = FINAL_TEXT_STEP_WAIT_PLAYER_NEAR;
     mAction = 5;
     return 1;
 }
 
 int daPgRcer_c::StateShowFinalText() {
     switch (mActionStep) {
-    case 0: {
+    case FINAL_TEXT_STEP_WAIT_PLAYER_NEAR: {
         int radius = mdCcAc_c.radius;
         int d = Vec3_Dist(&mPos, &mTalkPlayer->mPos);
         if (d < radius + 0x78000) {
@@ -524,7 +547,7 @@ int daPgRcer_c::StateShowFinalText() {
         }
         break;
     }
-    case 1: {
+    case FINAL_TEXT_STEP_TURN_TO_PLAYER: {
         short ang = Vec3_HorzAngle(&mPos, &mTalkPlayer->mPos);
         if (ApproachLinear(mAngle.y, ang, 0x514) != 0) {
             unsigned int id;
@@ -553,7 +576,7 @@ int daPgRcer_c::StateShowFinalText() {
         }
         break;
     }
-    case 2:
+    case FINAL_TEXT_STEP_WAIT_ANSWER:
         if (mTalkPlayer->GetTalkState() == PLAYER_TALK_HELD) {
             if (mPenguinWon == 0) {
                 UntrackAndSpawnStar(mStarSlot, (unsigned char)((param1 >> 8) & 0xf), mPos, 4);

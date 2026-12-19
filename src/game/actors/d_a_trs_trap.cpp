@@ -71,6 +71,19 @@ enum d_a_trs_trap_AssetId {
 #include "math/CalcLib.h"
 #include "sound_data.h"
 
+/* daTrsTrap_c::mState for the bookshelf. */
+#define BOOKSHELF_STATE_WAIT_BOOKS 0
+#define BOOKSHELF_STATE_OPEN_CHIME 1
+#define BOOKSHELF_STATE_SLIDE 2
+#define BOOKSHELF_STATE_WAIT_CHIME_END 3
+
+/* daTrsTrap_c::mState for a staircase step. */
+#define STAIRS_STATE_START 0
+#define STAIRS_STATE_RISE 1
+#define STAIRS_STATE_SETTLE 2
+#define STAIRS_STATE_CHIME 3
+#define STAIRS_STATE_DONE 4
+
 /* daTrsTrap_c::mIndex, the trap kind: its index into sTrsTrapStates. */
 #define TRAP_STAIRCASE 0
 #define TRAP_TILTING 1
@@ -232,7 +245,7 @@ void daTrsTrap_c::UpdateBookshelf() {
         mVisible = 1;
 
     switch (mState) {
-    case 0:
+    case BOOKSHELF_STATE_WAIT_BOOKS:
         if ((mBookFlags & 8) == 0 && Vec3_Dist(&mPos, &pp) < 0x320000) {
             short a = Vec3_HorzAngle(&mPos, &pp);
             if (a <= -0x7000 || a >= 0x7000)
@@ -241,7 +254,7 @@ void daTrsTrap_c::UpdateBookshelf() {
         {
             u8 m = mBookFlags & 7;
             if (m == 7) {
-                mState = 1;
+                mState = BOOKSHELF_STATE_OPEN_CHIME;
                 return;
             }
             if (m == 1)
@@ -251,10 +264,10 @@ void daTrsTrap_c::UpdateBookshelf() {
             mBookFlags &= 8;
         }
         return;
-    case 1: {
+    case BOOKSHELF_STATE_OPEN_CHIME: {
         u16 t = mStateTimer;
         if (t > 0x64) {
-            mState = 2;
+            mState = BOOKSHELF_STATE_SLIDE;
             return;
         }
         if (t < 0x1e)
@@ -262,14 +275,14 @@ void daTrsTrap_c::UpdateBookshelf() {
         Sound::PlaySecretSound(this, &mSoundTimer);
     }
         return;
-    case 2:
+    case BOOKSHELF_STATE_SLIDE:
         mPos.x += 0x5000;
         mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_WOODLIFT, mCamSpacePos, 0);
         Sound::PlaySecretSound(this, &mSoundTimer);
         if (mStateTimer > 101)
-            mState = 3;
+            mState = BOOKSHELF_STATE_WAIT_CHIME_END;
         return;
-    case 3:
+    case BOOKSHELF_STATE_WAIT_CHIME_END:
         if (Sound::PlaySecretSound(this, &mSoundTimer) == 0)
             return;
         MarkForDestruction();
@@ -340,12 +353,12 @@ void daTrsTrap_c::UpdateStaircase() {
     }
 
     switch (mState) {
-    case 0:
+    case STAIRS_STATE_START:
         mPos.y = mHomePos.y;
         mRiseProgress = 0;
         mState++;
         /* fallthrough */
-    case 1:
+    case STAIRS_STATE_RISE:
         mPos.y += 0x8000;
         mRiseProgress += 8;
         mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_MOVE, mCamSpacePos, 0);
@@ -355,13 +368,13 @@ void daTrsTrap_c::UpdateStaircase() {
         mPos.y = mHomePos.y + (limit << 12);
         mState++;
         return;
-    case 2:
+    case STAIRS_STATE_SETTLE:
         if (mStateTimer == 0)
             Sound::PlayBank3(NCS_SE_SCT_WOODHIT, mCamSpacePos);
         if (SettleStaircase(mStateTimer) != 0)
             mState++;
         return;
-    case 3:
+    case STAIRS_STATE_CHIME:
         if (mStepIndex == 2) {
             if (Sound::PlaySecretSound(this, &mSoundTimer) != 0)
                 mState++;
@@ -369,7 +382,7 @@ void daTrsTrap_c::UpdateStaircase() {
             mState++;
         }
         return;
-    case 4:
+    case STAIRS_STATE_DONE:
     default:
         return;
     }
