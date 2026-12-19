@@ -35,6 +35,13 @@
 #define SESSION_WATCH_PEERS         4 /* in play: a peer that drops ends the session */
 #define SESSION_SYNC_HOST_MASK      5 /* the host posts who is present, the others follow */
 #define SESSION_CONNECTION_ERROR    6 /* Session_EndOnError: the session ended on an error */
+/* gSessionDisconnectBits: who dropped, and why. */
+#define SESSION_DISCONNECT_PLAYER_0     0x01 /* one bit per player slot */
+#define SESSION_DISCONNECT_ALL_PLAYERS  0x0f
+#define SESSION_DISCONNECT_COUNT_CHANGED 0x10 /* LINK_STATUS_PLAYERS_CHANGED */
+#define SESSION_DISCONNECT_LOST         0x20 /* lost before play began, or a file read failed */
+#define SESSION_DISCONNECT_LOST_MASK    0x30 /* the connection-lost screen, not the error one */
+#define SESSION_DISCONNECT_ABORTED      0x40 /* gSessionAbortRequested */
 
 /* gLinkStatusFlags (GetLinkStatus). */
 #define LINK_STATUS_FAILED          0x0001 /* the link step timed out: back to local play */
@@ -42,6 +49,7 @@
 #define LINK_STATUS_PLAYERS_CHANGED 0x0004 /* download play: the child count changed */
 #define LINK_STATUS_POSITION_DESYNC 0x0008 /* a LINK_BYTE_SYNC_POSITION mismatch */
 #define LINK_STATUS_WINGS_DESYNC    0x0010 /* a LINK_BYTE_SYNC_WINGS mismatch */
+#define LINK_STATUS_FILE_READ_FAILED 0x0080 /* Link_CheckFileResult: a file read failed */
 #define LINK_STATUS_ERRORS          0x009d /* the bits Session_Update and RunMainLoop end on */
 #define LINK_STATUS_CHANNEL_MASK    0x0f00 /* gLinkChannel << 8 */
 #define LINK_STATUS_BUSY            0x2000 /* a link step waits for the others (the watchdog spares it) */

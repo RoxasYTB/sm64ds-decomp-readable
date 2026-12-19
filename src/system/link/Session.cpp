@@ -73,24 +73,24 @@ extern void Session_DrawStub(void);
    gSessionStateHandlers runs. Always 1. */
 int Session_Update(void) {
     void (*fn)(void);
-    if (gSessionState != SESSION_NONE && gSessionState < 5 && GetLinkStatus(LINK_STATUS_ERRORS)) {
+    if (gSessionState != SESSION_NONE && gSessionState < SESSION_SYNC_HOST_MASK && GetLinkStatus(LINK_STATUS_ERRORS)) {
         if (GetLinkStatus(LINK_STATUS_PLAYERS_CHANGED)) {
-            gSessionDisconnectBits |= 0x10;
-        } else if (GetLinkStatus(0x80)) {
-            gSessionDisconnectBits |= 0x20;
+            gSessionDisconnectBits |= SESSION_DISCONNECT_COUNT_CHANGED;
+        } else if (GetLinkStatus(LINK_STATUS_FILE_READ_FAILED)) {
+            gSessionDisconnectBits |= SESSION_DISCONNECT_LOST;
         } else {
-            gSessionDisconnectBits |= 15;
-            if (gSessionState < 4)
-                gSessionDisconnectBits |= 0x20;
+            gSessionDisconnectBits |= SESSION_DISCONNECT_ALL_PLAYERS;
+            if (gSessionState < SESSION_WATCH_PEERS)
+                gSessionDisconnectBits |= SESSION_DISCONNECT_LOST;
         }
         Session_EndOnError();
-    } else if (gSessionState >= 3 && gSessionState < 5) {
+    } else if (gSessionState >= SESSION_RANK_PLAYERS && gSessionState < SESSION_SYNC_HOST_MASK) {
         if (Link_IsPlayerPresent(0) == 0 || gSessionAbortRequested != 0) {
-            gSessionDisconnectBits |= 1;
-            if (gSessionState < 4)
-                gSessionDisconnectBits |= 0x20;
+            gSessionDisconnectBits |= SESSION_DISCONNECT_PLAYER_0;
+            if (gSessionState < SESSION_WATCH_PEERS)
+                gSessionDisconnectBits |= SESSION_DISCONNECT_LOST;
             if (gSessionAbortRequested != 0)
-                gSessionDisconnectBits |= 0x40;
+                gSessionDisconnectBits |= SESSION_DISCONNECT_ABORTED;
             Session_EndOnError();
         }
     }
@@ -206,7 +206,7 @@ void Session_SyncHostPlayerMask(void) {
         return;
     if (gSessionSlotPresent[GetLocalPlayerId()] != 0)
         return;
-    gSessionDisconnectBits |= 15;
+    gSessionDisconnectBits |= SESSION_DISCONNECT_ALL_PLAYERS;
     Session_EndOnError();
 }
 
@@ -427,7 +427,7 @@ void ShowConnectionErrorScreen(void) {
     GX_LoadBGPltt(&sConnectionErrorPalette, 0, 0x40);
     GXS_LoadBGPltt(&sConnectionErrorPalette, 0, 0x40);
 
-    if (gSessionDisconnectBits & 0x30) {
+    if (gSessionDisconnectBits & SESSION_DISCONNECT_LOST_MASK) {
         p = sConnectionLostScreens[GetLanguageIndexVS()];
     } else {
         p = sConnectionErrorScreens[GetLanguageIndexVS()];

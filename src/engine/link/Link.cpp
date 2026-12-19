@@ -3457,7 +3457,7 @@ int Link_PollHandshake(void) {
 int Link_CheckFileResult(int arg) {
     if (arg != 0)
         return 1;
-    gLinkStatusFlags |= 0x80;
+    gLinkStatusFlags |= LINK_STATUS_FILE_READ_FAILED;
     return MB_IsMultiBootChild() != 0;
 }
 
@@ -3465,7 +3465,7 @@ int Link_CheckFileResult(int arg) {
    set by Link_CheckFileResult). LoadOverlay, UnloadOverlay and UnloadOverlayIfLoaded
    then leave the overlay's RAM alone, and dScMb_c waits on it. */
 int Link_HasFileReadFailed(void) {
-    return (gLinkStatusFlags & 0x80) != 0;
+    return (gLinkStatusFlags & LINK_STATUS_FILE_READ_FAILED) != 0;
 }
 
 } /* extern "C" */
