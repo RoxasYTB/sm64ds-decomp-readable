@@ -27,6 +27,7 @@
 #include "math/MtxStack.h"
 #include "sound_data.h"
 #include "Sublevel.h"
+#include "enemy_death_ids.h"
 
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_OFF_SCREEN 0x8
@@ -163,23 +164,23 @@ void daMenbo_c::HandleContact() {
     int flags = mdCcAcPos_c.hitFlags;
 
     if (flags & 0x2400) {
-        mDeathState = 2;
+        mDeathState = ENEMY_DEATH_PUNCH;
         KillByAttack(p, 0);
         return;
     }
     if (flags & 0x40000) {
-        mDeathState = 4;
+        mDeathState = ENEMY_DEATH_FIRE;
         KillByAttack(p, 0);
         return;
     }
     if (flags & 0x40) {
-        mDeathState = 2;
+        mDeathState = ENEMY_DEATH_PUNCH;
         KillByAttack(p, 0);
         return;
     }
     if (JumpedOnByPlayer(mdCcAcPos_c, *(daPly_c *)p)) {
         ((daPly_c *)p)->Bounce(0x28000);
-        mDeathState = 1;
+        mDeathState = ENEMY_DEATH_STOMP;
         KillByAttack(p, 0);
         return;
     }
@@ -188,7 +189,7 @@ void daMenbo_c::HandleContact() {
         mSpeed.x = 0;
         mSpeed.y = 0;
         mSpeed.z = 0;
-        mDeathState = 1;
+        mDeathState = ENEMY_DEATH_STOMP;
         KillByAttack(p, 0);
         return;
     }
@@ -202,7 +203,7 @@ void daMenbo_c::HandleContact() {
     }
     if (flags & 0x4380) {
         mDeathTumble = 3;
-        mDeathState = 3;
+        mDeathState = ENEMY_DEATH_KICK;
         KillByAttack(p, 0);
         return;
     }
@@ -613,14 +614,14 @@ int daMenbo_c::Behavior()
     if (UpdateKillByInvincibleChar(mWithMeshClsn, mAnmModel, 3))
         return 1;
 
-    if (mDeathState != 0) {
+    if (mDeathState != ENEMY_DEATH_NONE) {
         mWithMeshClsn.SetHeight(0xd2000);
         UpdateWMClsn(mWithMeshClsn, 0);
         if (UpdateDeath(mWithMeshClsn))
             return 1;
         UpdateSurfaceY();
         UpdateModelMatrix();
-        if (mDeathState == 0)
+        if (mDeathState == ENEMY_DEATH_NONE)
             PoofDust();
         if (mDeathTumble == 3) {
             ApproachLinear(mAngle.x, -32767, 0x500);
@@ -628,7 +629,7 @@ int daMenbo_c::Behavior()
                 mAngle.y += 0x1000;
             }
         }
-        if (mDeathState != 1 && mPos.y <= mSurfaceY) {
+        if (mDeathState != ENEMY_DEATH_STOMP && mPos.y <= mSurfaceY) {
             Vector3 v;
             v.x = mPos.x;
             v.y = mPos.y;
@@ -653,7 +654,7 @@ int daMenbo_c::Behavior()
                 mSpeed.x = 0;
                 mSpeed.y = 0;
                 mSpeed.z = 0;
-                mDeathState = 1;
+                mDeathState = ENEMY_DEATH_STOMP;
                 KillByAttack(ClosestPlayer(), 0);
                 return 1;
             }
@@ -676,7 +677,7 @@ int daMenbo_c::Behavior()
         mSpeed.x = 0;
         mSpeed.y = 0;
         mSpeed.z = 0;
-        mDeathState = 1;
+        mDeathState = ENEMY_DEATH_STOMP;
         KillByAttack(ClosestPlayer(), 0);
         return 1;
     }

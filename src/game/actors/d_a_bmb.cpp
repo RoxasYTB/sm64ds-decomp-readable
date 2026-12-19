@@ -92,6 +92,7 @@ int SurfaceInfo_TestFlag0x20(int *si);
 #include "BgChEvt.h"
 #include "sound_data.h"
 #include "Sublevel.h"
+#include "enemy_death_ids.h"
 
 /* mState values, named after the function that enters each one. */
 #define STATE_WALK 0
@@ -241,14 +242,14 @@ int daBmb_c::Behavior()
         return 1;
     }
 
-    if (mDeathState != 0) {
+    if (mDeathState != ENEMY_DEATH_NONE) {
         UpdateDeath(mWithMeshClsn);
         CheckInteractions();
         flag = mFlags & 0x100;
         flag = flag != 0;
         if (flag != false) {
-            mDeathState = 0;
-        } else if (mDeathState != 0) {
+            mDeathState = ENEMY_DEATH_NONE;
+        } else if (mDeathState != ENEMY_DEATH_NONE) {
             UpdateAttachedPose();
             mdCc_c.Clear();
             mdCc_c.Update();

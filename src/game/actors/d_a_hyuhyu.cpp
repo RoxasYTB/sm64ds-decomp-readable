@@ -45,6 +45,7 @@ enum d_a_hyuhyu_AssetId {
 #include "nitro/fx/fx_trig.h"
 #include "math/CalcLib.h"
 #include "sound_data.h"
+#include "enemy_death_ids.h"
 
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_OFF_SCREEN 0x8
@@ -379,8 +380,8 @@ void daHyuhyu_c::HandleCylinderHit() {
     player = (daPly_c *)dActor_c::FindWithID(id);
     if (mVariant == 0) {
         hitFlags = mdCcAc_c.hitFlags;
-        if ((hitFlags & 0x40000) != 0) {
-            mDeathState = 4;
+        if ((hitFlags & 0xENEMY_DEATH_FIRE0000) != 0) {
+            mDeathState = ENEMY_DEATH_FIRE;
             KillByAttack(player, 0);
             return;
         }

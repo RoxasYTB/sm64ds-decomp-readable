@@ -46,6 +46,7 @@ enum daSnowman_c_AssetId {
 #include "math/MtxStack.h"
 #include "math/CalcLib.h"
 #include "sound_data.h"
+#include "enemy_death_ids.h"
 
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_CLIP_BEHAVIOR 0x1
@@ -231,7 +232,7 @@ void daSnowman_c::CheckAttacks() {
     hit = 0;
 
     if (flags & 0x2000) {
-        this->mDeathState = 2;
+        this->mDeathState = ENEMY_DEATH_PUNCH;
         KillByAttack(found, 0);
         this->mPrevAngle.y = (this->HorzAngleToCPlayer() + 0x8000);
         hit = 1;
@@ -244,7 +245,7 @@ void daSnowman_c::CheckAttacks() {
     if (IsPlayer(found)) {
         if (found->mIsVanish != 0) return;
         if (found->mIsMetal == 1) {
-            this->mDeathState = 2;
+            this->mDeathState = ENEMY_DEATH_PUNCH;
             KillByAttack(found, 0);
             this->mPrevAngle.y = (this->HorzAngleToCPlayer() + 0x8000);
             hit = 1;
@@ -259,7 +260,7 @@ void daSnowman_c::CheckAttacks() {
             hit = 1;
         }
         if ((flags & 0x40) && found->param1 == PLAYER_CHAR_WARIO) {
-            this->mDeathState = 2;
+            this->mDeathState = ENEMY_DEATH_PUNCH;
             KillByAttack(found, 0);
             this->mDeathSound = 2;
             this->mPrevAngle.y = (this->HorzAngleToCPlayer() + 0x8000);
@@ -837,12 +838,12 @@ int daSnowman_c::Behavior()
     }
     if (UpdateKillByInvincibleChar(mWithMeshClsn, mAnmModel, 3))
         return 1;
-    if (mDeathState != 0) {
+    if (mDeathState != ENEMY_DEATH_NONE) {
         if (UpdateDeath(mWithMeshClsn) && mType == 2) {
             dActor_c::Spawn(kSnowmanId, kSpawnWatcher, mHomePos, 0, mAreaId, -1);
             mType = 0;
         }
-        if (mDeathState == 0 && mDeathSound != 0) {
+        if (mDeathState == ENEMY_DEATH_NONE && mDeathSound != 0) {
             PlayBank3SoundAtPosition(NCS_SE_SCT_DISAPPEAR, &mCamSpacePos);
             mDeathSound = 0;
         }

@@ -38,6 +38,7 @@
 #include "LevelRng.h"
 #include "nitro/fx/fx_trig.h"
 #include "sound_data.h"
+#include "enemy_death_ids.h"
 
 /* Actor IDs, from symbols/actor_debug_names.tsv. */
 enum {
@@ -237,7 +238,7 @@ int daFPknBall_c::Behavior() {
                     mSpinRateX = 0;
                     mSpinRateY = 0;
                     mSpinRateZ = 0;
-                    mDeathState = 8;
+                    mDeathState = ENEMY_DEATH_INVINCIBLE_CHAR;
                     mVertAccel = -0x2000;
                     mTerminalVelocity = -0x32000;
                     Sound::PlayBank0(NCS_SE_PT_HIT_S, mCamSpacePos);

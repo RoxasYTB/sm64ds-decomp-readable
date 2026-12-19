@@ -33,6 +33,7 @@
 
 #include "math/MtxStack.h"
 #include "sound_data.h"
+#include "enemy_death_ids.h"
 
 
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
@@ -153,7 +154,7 @@ int daYurei_Mucho_c::Behavior()
     if (UpdateKillByInvincibleChar(mWithMeshClsn, mAnmModel, 3) != 0) {
         return 1;
     }
-    if (mDeathState != 0) {
+    if (mDeathState != ENEMY_DEATH_NONE) {
         ApproachAngle(&mAngle.x, -0x4000, 0xa, 0x200, 0x100);
         UpdateDeath(mWithMeshClsn);
         UpdateModelTransform();
@@ -503,19 +504,19 @@ void daYurei_Mucho_c::HandleCollision() {
     flags = mdCcAc_c.hitFlags;
 
     if (flags & 0x40000) {
-        mDeathState = 4;
+        mDeathState = ENEMY_DEATH_FIRE;
         KillByAttack(p, 0);
         PlayBank3SoundAtPosition(NCS_SE_SCT_HNA_DOWN, &mCamSpacePos);
         return;
     }
     if (flags & 0x2400) {
-        mDeathState = 2;
+        mDeathState = ENEMY_DEATH_PUNCH;
         KillByAttack(p, 0);
         PlayBank3SoundAtPosition(NCS_SE_SCT_HNA_DOWN, &mCamSpacePos);
         return;
     }
     if (flags & 0x4380) {
-        mDeathState = 3;
+        mDeathState = ENEMY_DEATH_KICK;
         KillByAttack(p, 0);
         PlayBank3SoundAtPosition(NCS_SE_SCT_HNA_DOWN, &mCamSpacePos);
         return;
@@ -534,13 +535,13 @@ void daYurei_Mucho_c::HandleCollision() {
         return;
     }
     if (flags & 0x40) {
-        mDeathState = 2;
+        mDeathState = ENEMY_DEATH_PUNCH;
         KillByAttack(p, 0);
         PlayBank3SoundAtPosition(NCS_SE_SCT_HNA_DOWN, &mCamSpacePos);
         return;
     }
     if (flags & 0x20) {
-        mDeathState = 1;
+        mDeathState = ENEMY_DEATH_STOMP;
         KillByAttack(p, 0);
         PlayBank3SoundAtPosition(NCS_SE_SCT_HNA_DOWN, &mCamSpacePos);
         return;
@@ -555,7 +556,7 @@ void daYurei_Mucho_c::HandleCollision() {
     }
     if (JumpedOnByPlayer(mdCcAc_c, *p)) {
         p->Bounce(0x28000);
-        mDeathState = 1;
+        mDeathState = ENEMY_DEATH_STOMP;
         KillByAttack(p, 0);
         PlayBank3SoundAtPosition(NCS_SE_SCT_HNA_DOWN, &mCamSpacePos);
         return;

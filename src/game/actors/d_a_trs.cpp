@@ -147,6 +147,7 @@ void PlayBank3SoundAtPosition(unsigned int a, const Vector3 *p);
 #include "sound_data.h"
 #include "Sublevel.h"
 #include "player_talk_ids.h"
+#include "enemy_death_ids.h"
 
 /* daTrs_c::mState for the plain, leashed and caged Boos (UpdateBoo, UpdateLeashedBoo, UpdateCageBoo). */
 #define BOO_STATE_INACTIVE 0
@@ -2608,7 +2609,7 @@ int daTrs_c::Render()
             mAnmModel.HideMaterial(0, 2);
     }
 
-    if (mDeathState != 8 &&
+    if (mDeathState != ENEMY_DEATH_INVINCIBLE_CHAR &&
         (mState == 3 ||
          mState == 3 ||
          mState == 3 ||

@@ -25,6 +25,7 @@ enum daBasabasa_c_AssetId {
 #include "math/MtxStack.h"
 #include "LevelRng.h"
 #include "sound_data.h"
+#include "enemy_death_ids.h"
 
 /* dActor_c::mFlags bits, after the bit table in include/dActor_c.h. */
 #define MFLAG_CLIP_BEHAVIOR 0x1
@@ -72,7 +73,7 @@ void daBasabasa_c::CheckTouch() {
     if (flags & 0x2400) {
         mIsFlying = 1;
         mAnmModel1.SetAnim((BCA_File *)gBasabasaFlyAnimationFile.filePtr, 0, 0x1000, 0);
-        mDeathState = 2;
+        mDeathState = ENEMY_DEATH_PUNCH;
         KillByAttack(p, 0);
         PlayBank3SoundAtPosition(NCS_SE_SCT_BAT_DOWN, &mCamSpacePos);
         return;
@@ -87,7 +88,7 @@ void daBasabasa_c::CheckTouch() {
         return;
     }
     if (flags & 0x40000) {
-        mDeathState = 4;
+        mDeathState = ENEMY_DEATH_FIRE;
         mIsFlying = 1;
         mAnmModel1.SetAnim((BCA_File *)gBasabasaFlyAnimationFile.filePtr, 0, 0x1000, 0);
         KillByAttack(p, 0);
@@ -97,7 +98,7 @@ void daBasabasa_c::CheckTouch() {
     if (flags & 0x4380) {
         mIsFlying = 1;
         mAnmModel1.SetAnim((BCA_File *)gBasabasaFlyAnimationFile.filePtr, 0, 0x1000, 0);
-        mDeathState = 3;
+        mDeathState = ENEMY_DEATH_KICK;
         KillByAttack(p, 0);
         PlayBank3SoundAtPosition(NCS_SE_SCT_BAT_DOWN, &mCamSpacePos);
         return;
@@ -105,13 +106,13 @@ void daBasabasa_c::CheckTouch() {
     if (flags & 0x40) {
         mIsFlying = 1;
         mAnmModel1.SetAnim((BCA_File *)gBasabasaFlyAnimationFile.filePtr, 0, 0x1000, 0);
-        mDeathState = 2;
+        mDeathState = ENEMY_DEATH_PUNCH;
         KillByAttack(p, 0);
         PlayBank3SoundAtPosition(NCS_SE_SCT_BAT_DOWN, &mCamSpacePos);
         return;
     }
     if (flags & 0x20) {
-        mDeathState = 1;
+        mDeathState = ENEMY_DEATH_STOMP;
         KillByAttack(p, 0);
         PlayBank3SoundAtPosition(NCS_SE_SCT_BAT_DOWN, &mCamSpacePos);
         return;
@@ -136,7 +137,7 @@ void daBasabasa_c::CheckTouch() {
 
     if (JumpedOnByPlayer(mdCcAc_c, *p) != 0) {
         p->Bounce(0x28000);
-        mDeathState = 1;
+        mDeathState = ENEMY_DEATH_STOMP;
         KillByAttack(p, 0);
         PlayBank3SoundAtPosition(NCS_SE_SCT_BAT_DOWN, &mCamSpacePos);
         return;
@@ -351,7 +352,7 @@ int daBasabasa_c::Behavior() {
     if (UpdateKillByInvincibleChar(mWithMeshClsn, mAnmModel1, 3) != 0) {
         return 1;
     }
-    if (mDeathState != 0) {
+    if (mDeathState != ENEMY_DEATH_NONE) {
         UpdateDeath(mWithMeshClsn);
         UpdateModelTransform();
         return 1;

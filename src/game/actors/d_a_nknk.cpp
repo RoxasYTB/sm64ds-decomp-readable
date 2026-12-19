@@ -50,6 +50,7 @@ enum d_a_nknk_AssetId {
 #include "math/MtxStack.h"
 #include "LevelRng.h"
 #include "sound_data.h"
+#include "enemy_death_ids.h"
 
 /* Indices into sNknkAnimFiles, named after their files. */
 #define ANIM_WALK_ST 0
@@ -249,7 +250,7 @@ int daNknk_c::Behavior()
         return 1;
     }
 
-    if (mDeathState == 0) {
+    if (mDeathState == ENEMY_DEATH_NONE) {
         if (IsTooFarAwayFromPlayer(0x5dc000) != 0)
             return 1;
 
@@ -287,7 +288,7 @@ int daNknk_c::Behavior()
         HandleCollision();
         UpdatePos(&mdCc_c);
 
-        if (mDeathState == 0 && mState != 0) {
+        if (mDeathState == ENEMY_DEATH_NONE && mState != 0) {
             if (IsGoingOffCliff(mWithMeshClsn, 0x32000, 0x3800, false, true, 0x32000) != 0) {
                 mPos.x = mSafePos.x;
                 mPos.y = mSafePos.y;
@@ -302,7 +303,7 @@ int daNknk_c::Behavior()
         UpdateWMClsn(mWithMeshClsn, 0);
         KillOnWaterFloor();
         mdCc_c.Clear();
-        if (mDeathState == 0) {
+        if (mDeathState == ENEMY_DEATH_NONE) {
             if (mInvincibleTimer == 0) {
                 mdCc_c.Update();
             } else {
@@ -330,7 +331,7 @@ int daNknk_c::Render()
         mAnmModel.ShowMaterial(0, 2);
     }
     Vector3 saved = mScale;
-    if (mDeathState == 1 && mKoopaVariant == 2) {
+    if (mDeathState == ENEMY_DEATH_STOMP && mKoopaVariant == 2) {
         mScale.x = FX_MUL(mScale.x, 0x800);
         mScale.y = FX_MUL(mScale.y, 0x800);
         mScale.z = FX_MUL(mScale.z, 0x800);
@@ -764,12 +765,12 @@ void daNknk_c::HandleCollision() {
             DropShell();
             return;
         }
-        mDeathState = 5;
+        mDeathState = ENEMY_DEATH_DIVE;
         KillByAttack(found, (dBgCh_Actr *)turnAround);
         return;
     }
     if (flags & 0x4000) {
-        mDeathState = 6;
+        mDeathState = ENEMY_DEATH_EXPLOSION;
         turnAround = 1;
     } else if (flags & 0x447e0) {
         if (mKoopaVariant == 0) {
@@ -778,15 +779,15 @@ void daNknk_c::HandleCollision() {
                 mPrevAngle.y = found->mAngle.y;
         } else {
             if (flags & 0x40040)
-                mDeathState = 2;
+                mDeathState = ENEMY_DEATH_PUNCH;
             else if (flags & 0x20400)
-                mDeathState = 5;
+                mDeathState = ENEMY_DEATH_DIVE;
             else if (flags & 0x380)
-                mDeathState = 3;
+                mDeathState = ENEMY_DEATH_KICK;
             else if (flags & 0x4000)
-                mDeathState = 6;
+                mDeathState = ENEMY_DEATH_EXPLOSION;
             else {
-                mDeathState = 1;
+                mDeathState = ENEMY_DEATH_STOMP;
                 PlayBank3SoundAt(NCS_SE_SCT_NOK_DOWN, &mCamSpacePos);
                 mScale.x = 0x1000;
                 mScale.y = 0x1000;
@@ -806,7 +807,7 @@ void daNknk_c::HandleCollision() {
                 if (mKoopaVariant == 0) {
                     DropShell();
                 } else {
-                    mDeathState = 6;
+                    mDeathState = ENEMY_DEATH_EXPLOSION;
                     KillByAttack(found, 0);
                     return;
                 }
@@ -816,13 +817,13 @@ void daNknk_c::HandleCollision() {
                     plPos = *s;
                 }
                 if (player->IsOnShell()) {
-                    mDeathState = 5;
+                    mDeathState = ENEMY_DEATH_DIVE;
                     turnAround = 1;
                 } else if (JumpedOnByPlayer(mdCc_c, *player)) {
                     if (mKoopaVariant == 0) {
                         DropShell();
                     } else {
-                        mDeathState = 1;
+                        mDeathState = ENEMY_DEATH_STOMP;
                         KillByAttack(found, 0);
                         mScale.x = 0x1000;
                         mScale.y = 0x1000;

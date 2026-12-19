@@ -45,6 +45,7 @@ enum daGrock_c_AssetId { ASSET_CV_GORO_ROCK_BMD = 0x05d4 };
 #include "nitro/fx/fx_trig.h"
 #include "LevelRng.h"
 #include "sound_data.h"
+#include "enemy_death_ids.h"
 
 /* Actor ids, from symbols/actor_debug_names.tsv. */
 #define ACTOR_PLAYER 191
@@ -236,7 +237,7 @@ int daGrock_c::Behavior() {
     if (mType >= kGrockRolling) {
         MakeVanishLuigiWorkByPtr(&mdCcAcPos_c);
         HandleCylinderHit();
-        if (mDeathState == 8)
+        if (mDeathState == ENEMY_DEATH_INVINCIBLE_CHAR)
             return 1;
 
         if (mType != kGrockStill) {
@@ -361,7 +362,7 @@ int daGrock_c::InitResources() {
     if (mType != kGrockStarSpawner && mStarID != 0xff)
         mTrackStarID = TrackStar(mStarID, 2);
     mDustParticleID = 0;
-    mDeathState = 0;
+    mDeathState = ENEMY_DEATH_NONE;
     mSpawnerID = 0;
     mStarRockOut = 0;
     return 1;

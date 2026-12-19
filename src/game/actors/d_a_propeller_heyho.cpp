@@ -136,6 +136,7 @@ s32 daPropeller_Heyho_c::OnAimedAtWithEgg() {
 
 /* -------------------------------------------------------------------------- */
 #include "SharedFilePtr.h"
+#include "enemy_death_ids.h"
 
 extern ModelFile gPropellerHeyhoModelFile;
 extern AnimFile gPropellerHeyhoWaitAnimationFile;
@@ -230,7 +231,7 @@ int daPropeller_Heyho_c::Behavior()
         return 1;
     }
 
-    if (mDeathState != 0) {
+    if (mDeathState != ENEMY_DEATH_NONE) {
         UpdateDeath(mWithMeshClsn);
         UpdateModelAndShadow();
         return 1;
@@ -885,7 +886,7 @@ void daPropeller_Heyho_c::HandleContact() {
         return;
     }
     if (hitFlags & kHitSpinPound) {
-        this->mDeathState = 1;
+        this->mDeathState = ENEMY_DEATH_STOMP;
         this->KillByAttack(hitPlayer, 0);
         return;
     }
@@ -902,7 +903,7 @@ void daPropeller_Heyho_c::HandleContact() {
 
     if (this->JumpedOnByPlayer(this->mdCcAc_c, *hitPlayer)) {
         hitPlayer->SpinBounce(0x28000);
-        this->mDeathState = 1;
+        this->mDeathState = ENEMY_DEATH_STOMP;
         this->KillByAttack(hitPlayer, 0);
         return;
     }

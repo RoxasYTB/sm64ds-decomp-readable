@@ -79,6 +79,7 @@ enum d_a_btn_AssetId {
 #include "sound_data.h"
 #include "Sublevel.h"
 #include "player_talk_ids.h"
+#include "enemy_death_ids.h"
 
 /* daBtn_c::mState, the index into sBtnStates. */
 #define STATE_WAITING 0
@@ -1451,7 +1452,7 @@ void daBtn_c::TrackNearestPlayers() {
 void daBtn_c::OnHitByMegaChar(daPly_c &player) {
     if (mIsKing != 0)
         return;
-    if (mDeathState == 8)
+    if (mDeathState == ENEMY_DEATH_INVINCIBLE_CHAR)
         return;
     player.IncMegaKillCount();
     PlayBank3SoundAtPosition(NCS_SE_SCT_HIT_LARGE, &mCamSpacePos);
