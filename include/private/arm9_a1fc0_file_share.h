@@ -196,7 +196,7 @@ typedef char WFSChildContext_size_must_be_0xc7c[sizeof(WFSChildContext) == 0xc7c
 typedef char WFSiMessage_size_must_be_0xc[sizeof(WFSiMessage) == 0xc ? 1 : -1];
 typedef char WFSWork_size_must_be_0x2b80[sizeof(WFSWork) == 0x2b80 ? 1 : -1];
 
-/* gWfsWorkContext (context) and data_020a3fc0 (block + 0x2000) are labels
+/* gWfsWorkContext (context) and gWfsWorkParentContextTail (block + 0x2000) are labels
  * inside the work block: dsd needs a symbol at every relocation target. */
 extern WFSWork gWfsWork;
 

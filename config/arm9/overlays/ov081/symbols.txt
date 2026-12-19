@@ -143,8 +143,8 @@ _ZTV8daHuwa_c kind:data(any) addr:0x0212887c
 @202 kind:data(any) addr:0x02128990
 sCylinderOffset kind:data(any) addr:0x02128998
 sTurnParams kind:data(any) addr:0x021289a4
-data_ov081_021289a6 kind:data(any) addr:0x021289a6
-data_ov081_021289a8 kind:data(any) addr:0x021289a8
+sTurnParamsRow0Band kind:data(any) addr:0x021289a6
+sTurnParamsRow0MaxStepToRow1MaxStep kind:data(any) addr:0x021289a8
 _ZTI11daSnowman_c kind:data(any) addr:0x021289b0
 _ZTS11daSnowman_c kind:data(any) addr:0x021289bc
 g_profile_SNOWMAN kind:data(any) addr:0x021289cc

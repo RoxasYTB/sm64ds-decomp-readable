@@ -137,15 +137,15 @@ sBattanKingMapArea0Objects kind:data(any) addr:0x02113d58
 _ZTI18daObjBkBillboard_c kind:data(any) addr:0x02114318
 _ZTS18daObjBkBillboard_c kind:data(any) addr:0x02114324
 g_profile_BK_BILLBOARD kind:data(any) addr:0x0211433c ambiguous
-data_ov015_02114350 kind:data(any) addr:0x02114350 ambiguous
+ProfileTail_BK_BILLBOARD_Words5To8 kind:data(any) addr:0x02114350 ambiguous
 _ZTV18daObjBkBillboard_c kind:data(any) addr:0x02114360
-data_ov015_02114380 kind:data(any) addr:0x02114380 ambiguous
+VTable_daObjBkBillboard_c_Words8To30 kind:data(any) addr:0x02114380 ambiguous
 _ZTI17daObjBk_Botaosi_c kind:data(any) addr:0x021143dc
 _ZTS17daObjBk_Botaosi_c kind:data(any) addr:0x021143e8
 g_profile_BK_BOTAOSI kind:data(any) addr:0x021143fc ambiguous
 _ZTV17daObjBk_Botaosi_c kind:data(any) addr:0x02114420
-data_ov015_02114458 kind:data(any) addr:0x02114458 ambiguous
-data_ov015_02114498 kind:data(any) addr:0x02114498 ambiguous
+VTable_daObjBk_Botaosi_c_Words14To29 kind:data(any) addr:0x02114458 ambiguous
+VTable_daObjBk_Botaosi_c_Words30To31 kind:data(any) addr:0x02114498 ambiguous
 sBkDossunbarEnterTravelOutPmf kind:data(any) addr:0x021144a0
 sBkDossunbarEnterCoastHomePmf kind:data(any) addr:0x021144a8
 sBkDossunbarEnterWaitOutPmf kind:data(any) addr:0x021144b0
@@ -163,13 +163,13 @@ sBkDossunbarExecuteCoastHomePmf kind:data(any) addr:0x02114508
 _ZTI19daObjBk_Dossunbar_c kind:data(any) addr:0x02114510
 _ZTS19daObjBk_Dossunbar_c kind:data(any) addr:0x0211451c
 sBkDossunbarFiles kind:data(any) addr:0x02114534
-data_ov015_02114538 kind:data(any) addr:0x02114538
-data_ov015_0211453c kind:data(any) addr:0x0211453c
+sBkDossunbarFiles1 kind:data(any) addr:0x02114538
+sBkDossunbarFilesFrom2 kind:data(any) addr:0x0211453c
 g_profile_BK_DOSSUNBAR_S kind:data(any) addr:0x0211454c ambiguous
 g_profile_BK_DOSSUNBAR_L kind:data(any) addr:0x02114568 ambiguous
 _ZTV19daObjBk_Dossunbar_c kind:data(any) addr:0x0211458c
-data_ov015_02114598 kind:data(any) addr:0x02114598 ambiguous
-data_ov015_021145e4 kind:data(any) addr:0x021145e4 ambiguous
+VTable_daObjBk_Dossunbar_c_Words3To21 kind:data(any) addr:0x02114598 ambiguous
+VTable_daObjBk_Dossunbar_c_Words22To31 kind:data(any) addr:0x021145e4 ambiguous
 _ZTI14daObjBk_Lift_c kind:data(any) addr:0x0211460c
 _ZTS14daObjBk_Lift_c kind:data(any) addr:0x02114618
 g_profile_BK_LIFT01 kind:data(any) addr:0x0211462c ambiguous
@@ -178,28 +178,28 @@ _ZTI17daObjBk_Rotebar_c kind:data(any) addr:0x021146d0
 _ZTS17daObjBk_Rotebar_c kind:data(any) addr:0x021146dc
 g_profile_BK_ROTEBAR kind:data(any) addr:0x021146f0 ambiguous
 _ZTV17daObjBk_Rotebar_c kind:data(any) addr:0x02114714
-data_ov015_02114750 kind:data(any) addr:0x02114750 ambiguous
-data_ov015_02114768 kind:data(any) addr:0x02114768 ambiguous
+VTable_daObjBk_Rotebar_c_Words15To20 kind:data(any) addr:0x02114750 ambiguous
+VTable_daObjBk_Rotebar_c_Words21To31 kind:data(any) addr:0x02114768 ambiguous
 sBkUkisimaSpinStep kind:data(any) addr:0x02114794
 _ZTI17daObjBk_Ukisima_c kind:data(any) addr:0x02114798
 sBkUkisimaResources kind:data(any) addr:0x021147a4
 _ZTS17daObjBk_Ukisima_c kind:data(any) addr:0x021147b0
 g_profile_BK_UKISIMA kind:data(any) addr:0x021147c4 ambiguous
 _ZTV17daObjBk_Ukisima_c kind:data(any) addr:0x021147e8
-data_ov015_02114824 kind:data(any) addr:0x02114824 ambiguous
-data_ov015_02114860 kind:data(any) addr:0x02114860 ambiguous
+VTable_daObjBk_Ukisima_c_Words15To29 kind:data(any) addr:0x02114824 ambiguous
+VTable_daObjBk_Ukisima_c_Words30To31 kind:data(any) addr:0x02114860 ambiguous
 _ZTI20daObjBk_Fall_Block_c kind:data(any) addr:0x02114868
 _ZTI16daObjFallBlock_c kind:data(any) addr:0x02114874
-data_ov015_0211487c kind:data(any) addr:0x0211487c ambiguous
+TypeInfo_daObjFallBlock_c_Words2To2 kind:data(any) addr:0x0211487c ambiguous
 sBkFallBlockResources kind:data(any) addr:0x02114880
 _ZTS16daObjFallBlock_c kind:data(any) addr:0x0211488c
-data_ov015_02114898 kind:data(any) addr:0x02114898 ambiguous
+TypeNameTail_daObjFallBlock_c kind:data(any) addr:0x02114898 ambiguous
 _ZTS20daObjBk_Fall_Block_c kind:data(any) addr:0x021148a0
-data_ov015_021148b4 kind:data(any) addr:0x021148b4 ambiguous
+TypeNameTail_daObjBk_Fall_Block_c kind:data(any) addr:0x021148b4 ambiguous
 g_profile_BK_DOWN_B kind:data(any) addr:0x021148b8 ambiguous
 _ZTV20daObjBk_Fall_Block_c kind:data(any) addr:0x021148dc
-data_ov015_021148e0 kind:data(any) addr:0x021148e0 ambiguous
-data_ov015_021148f0 kind:data(any) addr:0x021148f0 ambiguous
+VTable_daObjBk_Fall_Block_c_Words1To4 kind:data(any) addr:0x021148e0 ambiguous
+VTable_daObjBk_Fall_Block_c_Words5To32 kind:data(any) addr:0x021148f0 ambiguous
 gBkBillbordModelFile kind:bss addr:0x02114960
 @253 kind:bss addr:0x02114968
 gBkBotaosiCollisionFile kind:bss addr:0x02114974

@@ -2078,11 +2078,11 @@ sRouletteStopTiles kind:data(any) addr:0x0212ed34
 sRouletteTileBounds kind:data(any) addr:0x0212ed4c
 sRouletteRowEdgesY kind:data(any) addr:0x0212ed68
 sRouletteQuadNumbers kind:data(any) addr:0x0212ed88
-data_ov006_0212ed8a kind:data(any) addr:0x0212ed8a
-data_ov006_0212ed8c kind:data(any) addr:0x0212ed8c
-data_ov006_0212ed8e kind:data(any) addr:0x0212ed8e
+sRouletteQuadNumbers0Col1 kind:data(any) addr:0x0212ed8a
+sRouletteQuadNumbers0Col2 kind:data(any) addr:0x0212ed8c
+sRouletteQuadNumbers0Col3AndLaterRows kind:data(any) addr:0x0212ed8e
 sRoulettePairNumbers kind:data(any) addr:0x0212edb8
-data_ov006_0212edba kind:data(any) addr:0x0212edba
+sRoulettePairNumbers0Col1AndLaterRows kind:data(any) addr:0x0212edba
 sSmartballCellScores kind:data(any) addr:0x0212edfc
 sSoundPop00Dirs kind:data(any) addr:0x0212ee0c
 sSoundPitchCounts kind:data(any) addr:0x0212ee10
@@ -2362,12 +2362,12 @@ sCoinBlocksSprite0 kind:data(any) addr:0x021341e4
 sCoinPopupSprites kind:data(any) addr:0x021341ec
 sCoinPopupSprite0 kind:data(any) addr:0x021341f0
 sTeresaVanishPuffSprite0 kind:data(any) addr:0x021341f8
-data_ov006_02134200 kind:data(any) addr:0x02134200
+sTeresaVanishPuffSprite4 kind:data(any) addr:0x02134200
 sTeresaVanishPuffSprites kind:data(any) addr:0x02134210
-data_ov006_02134218 kind:data(any) addr:0x02134218 ambiguous
-data_ov006_02134224 kind:data(any) addr:0x02134224
+sTeresaVanishPuffSpritesFrom2 kind:data(any) addr:0x02134218 ambiguous
+sTeresaVanishPuffSprite3 kind:data(any) addr:0x02134224
 sTeresaVanishPuffSprite1 kind:data(any) addr:0x0213424c
-data_ov006_02134274 kind:data(any) addr:0x02134274
+sTeresaVanishPuffSprite2 kind:data(any) addr:0x02134274
 sBomroomHatchPanelSprites kind:data(any) addr:0x021342bc
 sBomroomHatchPanelSprite1 kind:data(any) addr:0x021342d0
 sBomroomHatchPanelSprite2 kind:data(any) addr:0x021342f0
@@ -2392,7 +2392,7 @@ sBomroomPenGateSprite2 kind:data(any) addr:0x021345ec
 sBomroomPenGateSprite7 kind:data(any) addr:0x0213462c
 sBomroomPenGateSprite1 kind:data(any) addr:0x0213466c
 sMgButtonFrameSprites kind:data(any) addr:0x021346bc
-data_ov006_021346c0 kind:data(any) addr:0x021346c0
+sMgButtonFrameSprite0 kind:data(any) addr:0x021346c0
 sMgMenuItem0SpritesSpanish kind:data(any) addr:0x021347c0
 sMgMenuItem0SpritesFrench kind:data(any) addr:0x021347c4
 sMgMenuItem0SpritesItalian kind:data(any) addr:0x021347c8
@@ -2483,7 +2483,7 @@ sBomroomRoundOverSprites kind:data(any) addr:0x02134f30
 sBomroomRoundOverSprite0 kind:data(any) addr:0x02134f34
 sCardPayoutHighlightRow5Sprites kind:data(any) addr:0x02134fdc
 sCardPayoutHighlightRow5Sprite1 kind:data(any) addr:0x02134fe8
-data_ov006_02134fec kind:data(any) addr:0x02134fec ambiguous
+sCardPayoutHighlightRow5Sprite1Tail kind:data(any) addr:0x02134fec ambiguous
 sCardPayoutHighlightRow5Sprite0 kind:data(any) addr:0x02134ff8
 sCardPayoutHighlightRow5Sprite2 kind:data(any) addr:0x02135008
 sCardPayoutHighlightRow4Sprites kind:data(any) addr:0x02135018
@@ -2533,7 +2533,7 @@ sCardPayoutHighlightRow0Sprite0 kind:data(any) addr:0x02136a08
 sCardPayoutHighlightRow0Sprite2 kind:data(any) addr:0x02136a18
 sPachinkoPipeSprite8 kind:data(any) addr:0x02136a28
 sPachinkoPipeSprite13 kind:data(any) addr:0x02136a30
-data_ov006_02136a34 kind:data(any) addr:0x02136a34 ambiguous
+sPachinkoPipeSprite13Tail kind:data(any) addr:0x02136a34 ambiguous
 sPachinkoPipeSprite5 kind:data(any) addr:0x02136a38
 sPachinkoPipeSprite2 kind:data(any) addr:0x02136a40
 sPachinkoPipeSprite6 kind:data(any) addr:0x02136a48
@@ -2590,25 +2590,25 @@ sPanelBannerSprites kind:data(any) addr:0x02136e2c
 sPanelBannerSprite0 kind:data(any) addr:0x02136e30
 sEsp3DAnimSetRowsSprites kind:data(any) addr:0x02136e38
 sEsp3DAnimSetRowsSprite0 kind:data(any) addr:0x02136e3c
-data_ov006_02136e44 kind:data(any) addr:0x02136e44
+sMgTextEnglishSprite21 kind:data(any) addr:0x02136e44
 sMgTextSpanishSprite2 kind:data(any) addr:0x02136e4c
 sMgTextFrenchSprite21 kind:data(any) addr:0x02136e54
-data_ov006_02136e5c kind:data(any) addr:0x02136e5c
+sMgTextEnglishSprite20 kind:data(any) addr:0x02136e5c
 sMgTextSpanishSprite0 kind:data(any) addr:0x02136e64
 sMgTextSpanishSprite1 kind:data(any) addr:0x02136e6c
-data_ov006_02136e74 kind:data(any) addr:0x02136e74
+sMgTextItalianSprite19 kind:data(any) addr:0x02136e74
 sMgTextFrenchSprite20 kind:data(any) addr:0x02136e7c
 sMgTextGermanSprite20 kind:data(any) addr:0x02136e84
-data_ov006_02136e8c kind:data(any) addr:0x02136e8c
-data_ov006_02136e94 kind:data(any) addr:0x02136e94
+sMgTextEnglishSprite19 kind:data(any) addr:0x02136e8c
+sMgTextEnglishSprite16 kind:data(any) addr:0x02136e94
 sMgTextGermanSprite0 kind:data(any) addr:0x02136e9c
-data_ov006_02136ea4 kind:data(any) addr:0x02136ea4
-data_ov006_02136eac kind:data(any) addr:0x02136eac
-data_ov006_02136eb4 kind:data(any) addr:0x02136eb4
-data_ov006_02136ebc kind:data(any) addr:0x02136ebc
+sMgTextEnglishSprite15 kind:data(any) addr:0x02136ea4
+sMgTextEnglishSprite14 kind:data(any) addr:0x02136eac
+sMgTextItalianSprite7 kind:data(any) addr:0x02136eb4
+sMgTextItalianSprite15 kind:data(any) addr:0x02136ebc
 sMgTextEnglishSprite9 kind:data(any) addr:0x02136ec4
 sMgTextEnglishSprite11 kind:data(any) addr:0x02136ecc
-data_ov006_02136ed4 kind:data(any) addr:0x02136ed4
+sMgTextItalianSprite13 kind:data(any) addr:0x02136ed4
 sMgTextEnglishSprite1 kind:data(any) addr:0x02136edc
 sMgTextEnglishSprite4 kind:data(any) addr:0x02136ee4
 sMgTextEnglishSprite0 kind:data(any) addr:0x02136eec
@@ -2616,15 +2616,15 @@ sMgTextEnglishSprite13 kind:data(any) addr:0x02136ef4
 sMgTextEnglishSprite6 kind:data(any) addr:0x02136efc
 sMgTextEnglishSprite12 kind:data(any) addr:0x02136f04
 sMgTextGermanSprite19 kind:data(any) addr:0x02136f0c
-data_ov006_02136f14 kind:data(any) addr:0x02136f14
+sMgTextItalianSprite16 kind:data(any) addr:0x02136f14
 sMgTextEnglishSprite7 kind:data(any) addr:0x02136f1c
-data_ov006_02136f24 kind:data(any) addr:0x02136f24
+sMgTextItalianSprite8 kind:data(any) addr:0x02136f24
 sMgTextGermanSprite15 kind:data(any) addr:0x02136f2c
 sMgTextGermanSprite14 kind:data(any) addr:0x02136f34
 sMgTextGermanSprite13 kind:data(any) addr:0x02136f3c
 sMgTextGermanSprite12 kind:data(any) addr:0x02136f44
-data_ov006_02136f4c kind:data(any) addr:0x02136f4c
-data_ov006_02136f54 kind:data(any) addr:0x02136f54
+sMgTextItalianSprite6 kind:data(any) addr:0x02136f4c
+sMgTextItalianSprite21 kind:data(any) addr:0x02136f54
 sMgTextEnglishSprite5 kind:data(any) addr:0x02136f5c
 sMgTextEnglishSprite2 kind:data(any) addr:0x02136f64
 sMgTextGermanSprite7 kind:data(any) addr:0x02136f6c
@@ -2635,19 +2635,19 @@ sMgTextItalianSprite2 kind:data(any) addr:0x02136f8c
 sMgTextItalianSprite1 kind:data(any) addr:0x02136f94
 sMgTextGermanSprite1 kind:data(any) addr:0x02136f9c
 sMgTextItalianSprite0 kind:data(any) addr:0x02136fa4
-data_ov006_02136fac kind:data(any) addr:0x02136fac
-data_ov006_02136fb4 kind:data(any) addr:0x02136fb4
+sMgTextItalianSprite12 kind:data(any) addr:0x02136fac
+sMgTextItalianSprite11 kind:data(any) addr:0x02136fb4
 sMgTextFrenchSprite16 kind:data(any) addr:0x02136fbc
 sMgTextFrenchSprite19 kind:data(any) addr:0x02136fc4
 sMgTextGermanSprite21 kind:data(any) addr:0x02136fcc
 sMgTextEnglishSprite3 kind:data(any) addr:0x02136fd4
-data_ov006_02136fdc kind:data(any) addr:0x02136fdc
+sMgTextItalianSprite20 kind:data(any) addr:0x02136fdc
 sMgTextFrenchSprite15 kind:data(any) addr:0x02136fe4
 sMgTextFrenchSprite14 kind:data(any) addr:0x02136fec
 sMgTextFrenchSprite13 kind:data(any) addr:0x02136ff4
 sMgTextFrenchSprite12 kind:data(any) addr:0x02136ffc
 sMgTextFrenchSprite11 kind:data(any) addr:0x02137004
-data_ov006_0213700c kind:data(any) addr:0x0213700c
+sMgTextItalianSprite9 kind:data(any) addr:0x0213700c
 sMgTextFrenchSprite9 kind:data(any) addr:0x02137014
 sMgTextGermanSprite16 kind:data(any) addr:0x0213701c
 sMgTextFrenchSprite7 kind:data(any) addr:0x02137024
@@ -2659,68 +2659,68 @@ sMgTextFrenchSprite2 kind:data(any) addr:0x0213704c
 sMgTextFrenchSprite1 kind:data(any) addr:0x02137054
 sMgTextFrenchSprite0 kind:data(any) addr:0x0213705c
 sMgTextGermanSprite11 kind:data(any) addr:0x02137064
-data_ov006_0213706c kind:data(any) addr:0x0213706c
-data_ov006_02137074 kind:data(any) addr:0x02137074
-data_ov006_0213707c kind:data(any) addr:0x0213707c
+sMgTextSpanishSprite21 kind:data(any) addr:0x0213706c
+sMgTextSpanishSprite20 kind:data(any) addr:0x02137074
+sMgTextSpanishSprite19 kind:data(any) addr:0x0213707c
 sMgTextGermanSprite9 kind:data(any) addr:0x02137084
-data_ov006_0213708c kind:data(any) addr:0x0213708c
-data_ov006_02137094 kind:data(any) addr:0x02137094
-data_ov006_0213709c kind:data(any) addr:0x0213709c
-data_ov006_021370a4 kind:data(any) addr:0x021370a4
-data_ov006_021370ac kind:data(any) addr:0x021370ac
-data_ov006_021370b4 kind:data(any) addr:0x021370b4
-data_ov006_021370bc kind:data(any) addr:0x021370bc
+sMgTextItalianSprite14 kind:data(any) addr:0x0213708c
+sMgTextSpanishSprite16 kind:data(any) addr:0x02137094
+sMgTextSpanishSprite15 kind:data(any) addr:0x0213709c
+sMgTextSpanishSprite14 kind:data(any) addr:0x021370a4
+sMgTextSpanishSprite13 kind:data(any) addr:0x021370ac
+sMgTextSpanishSprite12 kind:data(any) addr:0x021370b4
+sMgTextSpanishSprite11 kind:data(any) addr:0x021370bc
 sMgTextGermanSprite5 kind:data(any) addr:0x021370c4
-data_ov006_021370cc kind:data(any) addr:0x021370cc
-data_ov006_021370d4 kind:data(any) addr:0x021370d4
-data_ov006_021370dc kind:data(any) addr:0x021370dc
-data_ov006_021370e4 kind:data(any) addr:0x021370e4
+sMgTextSpanishSprite9 kind:data(any) addr:0x021370cc
+sMgTextSpanishSprite8 kind:data(any) addr:0x021370d4
+sMgTextSpanishSprite7 kind:data(any) addr:0x021370dc
+sMgTextSpanishSprite6 kind:data(any) addr:0x021370e4
 sMgTextGermanSprite3 kind:data(any) addr:0x021370ec
 sMgTextGermanSprite2 kind:data(any) addr:0x021370f4
 sMgTextSpanishSprite3 kind:data(any) addr:0x021370fc
 sMgTextGermanSprite17 kind:data(any) addr:0x02137104
 sMgTextFrenchSprite17 kind:data(any) addr:0x02137114
-data_ov006_02137124 kind:data(any) addr:0x02137124
-data_ov006_02137134 kind:data(any) addr:0x02137134
+sMgTextEnglishSprite17 kind:data(any) addr:0x02137124
+sMgTextItalianSprite17 kind:data(any) addr:0x02137134
 sMgTextSpanishSprite4 kind:data(any) addr:0x02137144
 sMgTextSpanishSprite5 kind:data(any) addr:0x02137154
 sMgTextItalianSprite4 kind:data(any) addr:0x02137164
-data_ov006_02137174 kind:data(any) addr:0x02137174
-data_ov006_02137184 kind:data(any) addr:0x02137184
+sMgTextSpanishSprite17 kind:data(any) addr:0x02137174
+sMgTextItalianSprite5 kind:data(any) addr:0x02137184
 sMgTextFrenchSprite8 kind:data(any) addr:0x02137194
 sMgTextGermanSprite18 kind:data(any) addr:0x021371ac
 sMgTextEnglishSprite8 kind:data(any) addr:0x021371c4
 sMgTextFrenchSprite18 kind:data(any) addr:0x021371dc
-data_ov006_021371f4 kind:data(any) addr:0x021371f4
-data_ov006_0213720c kind:data(any) addr:0x0213720c
+sMgTextEnglishSprite18 kind:data(any) addr:0x021371f4
+sMgTextItalianSprite18 kind:data(any) addr:0x0213720c
 sMgTextGermanSprite8 kind:data(any) addr:0x02137224
-data_ov006_0213723c kind:data(any) addr:0x0213723c
+sMgTextSpanishSprite18 kind:data(any) addr:0x0213723c
 sMgTextFrenchSprite10 kind:data(any) addr:0x02137254
 sMgTextEnglishSprite10 kind:data(any) addr:0x02137274
-data_ov006_02137294 kind:data(any) addr:0x02137294
-data_ov006_021372b4 kind:data(any) addr:0x021372b4
+sMgTextItalianSprite10 kind:data(any) addr:0x02137294
+sMgTextSpanishSprite10 kind:data(any) addr:0x021372b4
 sMgTextGermanSprite10 kind:data(any) addr:0x021372d4
 sMgTextSpritesGerman kind:data(any) addr:0x021372f4
 sMgTextSpritesFrench kind:data(any) addr:0x0213734c
 sMgTextSpritesEnglish kind:data(any) addr:0x021373a4
-data_ov006_021373dc kind:data(any) addr:0x021373dc ambiguous
-data_ov006_021373f8 kind:data(any) addr:0x021373f8 ambiguous
+sMgTextSpritesEnglishFrom14 kind:data(any) addr:0x021373dc ambiguous
+sMgTextSpritesEnglishFrom21 kind:data(any) addr:0x021373f8 ambiguous
 sMgTextSpritesSpanish kind:data(any) addr:0x021373fc
-data_ov006_02137414 kind:data(any) addr:0x02137414 ambiguous
-data_ov006_02137430 kind:data(any) addr:0x02137430 ambiguous
-data_ov006_0213744c kind:data(any) addr:0x0213744c ambiguous
+sMgTextSpritesSpanishFrom6 kind:data(any) addr:0x02137414 ambiguous
+sMgTextSpritesSpanishFrom13 kind:data(any) addr:0x02137430 ambiguous
+sMgTextSpritesSpanishFrom20 kind:data(any) addr:0x0213744c ambiguous
 sMgTextSpritesItalian kind:data(any) addr:0x02137454
-data_ov006_02137468 kind:data(any) addr:0x02137468 ambiguous
-data_ov006_02137484 kind:data(any) addr:0x02137484 ambiguous
+sMgTextSpritesItalianFrom5 kind:data(any) addr:0x02137468 ambiguous
+sMgTextSpritesItalianFrom12 kind:data(any) addr:0x02137484 ambiguous
 sWigglerSprite2 kind:data(any) addr:0x021374ac
 sWigglerSprite2Oam kind:data(any) addr:0x021374b0
 sWigglerSprite0 kind:data(any) addr:0x021374b8
 sWigglerSprite0Oam kind:data(any) addr:0x021374bc
 sWigglerSprite1 kind:data(any) addr:0x021374c4
 sWigglerSprite1Oam kind:data(any) addr:0x021374c8
-data_ov006_021374d0 kind:data(any) addr:0x021374d0
-data_ov006_021374d8 kind:data(any) addr:0x021374d8
-data_ov006_021374e0 kind:data(any) addr:0x021374e0
+sWigglerSprite3Entry2Oam kind:data(any) addr:0x021374d0
+sWigglerSprite3Entry1Oam kind:data(any) addr:0x021374d8
+sWigglerSprite3Entry0Oam kind:data(any) addr:0x021374e0
 sWigglerSprite3 kind:data(any) addr:0x021374e8
 sWigglerSprite4 kind:data(any) addr:0x021374f4
 sWigglerSprite4Oam kind:data(any) addr:0x021374f8
@@ -2748,7 +2748,7 @@ sHanaBackgroundPartB1 kind:data(any) addr:0x021375cc
 sHanaBackgroundPartB0 kind:data(any) addr:0x021375d4
 sHanaBackgroundPartsB kind:data(any) addr:0x021375dc
 sPachinkoFlyerSprite1 kind:data(any) addr:0x021375e4
-data_ov006_021375e8 kind:data(any) addr:0x021375e8 ambiguous
+sPachinkoFlyerSprite1Tail kind:data(any) addr:0x021375e8 ambiguous
 sPachinkoFlyerSprite0 kind:data(any) addr:0x021375ec
 sPachinkoFlyerSprites kind:data(any) addr:0x021375f4
 sSmartballDokanSprite0 kind:data(any) addr:0x021375fc
@@ -2781,10 +2781,10 @@ sRouletteStripSprite1 kind:data(any) addr:0x02137764
 sRouletteStripSprite8 kind:data(any) addr:0x021377b4
 sRouletteStripSprite9 kind:data(any) addr:0x021378a4
 sSmartballWingBodySprites kind:data(any) addr:0x02137994
-data_ov006_02137998 kind:data(any) addr:0x02137998 ambiguous
-data_ov006_0213799c kind:data(any) addr:0x0213799c
+sSmartballWingBodySpritesFrom1 kind:data(any) addr:0x02137998 ambiguous
+sSmartballWingBodySprite1 kind:data(any) addr:0x0213799c
 sSmartballWingBodySprite0 kind:data(any) addr:0x021379ac
-data_ov006_021379b4 kind:data(any) addr:0x021379b4 ambiguous
+sSmartballWingBodySprite0Tail kind:data(any) addr:0x021379b4 ambiguous
 sSmartballSlotFrameSprite kind:data(any) addr:0x021379dc
 sSmartballSlotFrameOam kind:data(any) addr:0x021379e0
 sSmartballSlotReelEndSprite kind:data(any) addr:0x021379e8
@@ -3074,11 +3074,11 @@ sCupAnim4 kind:data(any) addr:0x02139e4c
 sCupFrameSprite5 kind:data(any) addr:0x02139e74
 sCupAnim1 kind:data(any) addr:0x02139e9c
 sCupAnim2 kind:data(any) addr:0x02139ec4
-data_ov006_02139eec kind:data(any) addr:0x02139eec
-data_ov006_02139f1c kind:data(any) addr:0x02139f1c
-data_ov006_02139f4c kind:data(any) addr:0x02139f4c
-data_ov006_02139f7c kind:data(any) addr:0x02139f7c
-data_ov006_02139fac kind:data(any) addr:0x02139fac
+sCupAnim2Frame1 kind:data(any) addr:0x02139eec
+sCupAnim2Frame2 kind:data(any) addr:0x02139f1c
+sCupAnim2Frame3 kind:data(any) addr:0x02139f4c
+sCupAnim2Frame4 kind:data(any) addr:0x02139f7c
+sCupAnim2Frame5 kind:data(any) addr:0x02139fac
 sCupFrameSprite6 kind:data(any) addr:0x02139fdc
 sCupFrameSprite7 kind:data(any) addr:0x0213a01c
 sCupFrameSprite8 kind:data(any) addr:0x0213a064
@@ -3088,16 +3088,16 @@ sCupFrameSprite11 kind:data(any) addr:0x0213a13c
 sCupFrameSprite12 kind:data(any) addr:0x0213a18c
 sCupAnim6 kind:data(any) addr:0x0213a1ec
 sCupAnim5 kind:data(any) addr:0x0213a274
-data_ov006_0213a284 kind:data(any) addr:0x0213a284 ambiguous
-data_ov006_0213a2cc kind:data(any) addr:0x0213a2cc ambiguous
-data_ov006_0213a314 kind:data(any) addr:0x0213a314 ambiguous
+sCupAnim5From2 kind:data(any) addr:0x0213a284 ambiguous
+sCupAnim5From11 kind:data(any) addr:0x0213a2cc ambiguous
+sCupAnim5From20 kind:data(any) addr:0x0213a314 ambiguous
 sAmidaWalkerSprite kind:data(any) addr:0x0213a32c
 sAmidaWalkerOam kind:data(any) addr:0x0213a330
 sAmidaHurryButtonSprite kind:data(any) addr:0x0213a338
 sAmidaHurryButtonOam kind:data(any) addr:0x0213a33c
 sAmidaSideSprite kind:data(any) addr:0x0213a35c
 sAmidaSideOam kind:data(any) addr:0x0213a360
-data_ov006_0213a36c kind:data(any) addr:0x0213a36c ambiguous
+sAmidaSideOamTail kind:data(any) addr:0x0213a36c ambiguous
 sAmidaBoardAnimSprite0 kind:data(any) addr:0x0213a380
 sAmidaBoardAnimSprites kind:data(any) addr:0x0213a390
 sAmidaBoardAnimSprite2 kind:data(any) addr:0x0213a3a0
@@ -3184,10 +3184,10 @@ sLuigiPictureSprite2 kind:data(any) addr:0x0213abb0
 sLuigiPictureSprite1 kind:data(any) addr:0x0213abb8
 sLuigiPictureSprite0 kind:data(any) addr:0x0213abc0
 sLuigiPictureSprites kind:data(any) addr:0x0213abc8
-data_ov006_0213abd8 kind:data(any) addr:0x0213abd8
+sFlowerPetalSpriteEntry0Oam kind:data(any) addr:0x0213abd8
 sFlowerPetalSprite kind:data(any) addr:0x0213abe0
-data_ov006_0213abec kind:data(any) addr:0x0213abec
-data_ov006_0213ac04 kind:data(any) addr:0x0213ac04
+sFlowerPetalSpriteEntry1Oam kind:data(any) addr:0x0213abec
+sFlowerPetalSpriteEntry2Oam kind:data(any) addr:0x0213ac04
 sPachinkoDecoSprite kind:data(any) addr:0x0213ac24
 sPachinkoDecoOam kind:data(any) addr:0x0213ac28
 sSlotLamp1Sprite kind:data(any) addr:0x0213ac30
@@ -3219,9 +3219,9 @@ pmf_Presenter_StateIdle kind:data(word[2]) addr:0x0213adb8
 pmf_Presenter_StateSurprisedThenSmile kind:data(word[2]) addr:0x0213adc0
 pmf_Presenter_StateIdle_2 kind:data(word[2]) addr:0x0213adc8
 pmf_Presenter_StateSurprisedThenIdle kind:data(word[2]) addr:0x0213add0
-data_ov006_0213add8 kind:data(any) addr:0x0213add8
+sPresenterEyeRMaterialName kind:data(any) addr:0x0213add8
 pmf_Presenter_StateWin kind:data(word[2]) addr:0x0213ade0
-data_ov006_0213ade8 kind:data(any) addr:0x0213ade8
+sPresenterEyeLMaterialName kind:data(any) addr:0x0213ade8
 pmf_Presenter_StateMistake kind:data(word[2]) addr:0x0213adf0
 pmf_Presenter_StateLoseStart kind:data(word[2]) addr:0x0213adf8
 sPresenterLoseLoopTexAnim kind:data(any) addr:0x0213ae00
@@ -3260,7 +3260,7 @@ pmf_Heyho_StateIdle_4 kind:data(any) addr:0x0213afa8
 pmf_Heyho_MotionChase_2 kind:data(any) addr:0x0213afb0
 pmf_Heyho_MotionLeave_2 kind:data(any) addr:0x0213afb8
 pmf_Heyho_MotionHitSpin_2 kind:data(any) addr:0x0213afc0
-data_ov006_0213afc8 kind:data(word[2]) addr:0x0213afc8
+pmf_Heyho_MotionHitSpin_2Tail kind:data(word[2]) addr:0x0213afc8
 _ZTV22dMg3DHeyhoObjAdapter_c kind:data(any) addr:0x0213afd8
 _ZTS22dMg3DHeyhoObjAdapter_c kind:data(any) addr:0x0213afe4
 _ZTI22dMg3DHeyhoObjAdapter_c kind:data(any) addr:0x0213b000
@@ -3379,7 +3379,7 @@ sAmidaOptionNcgByLanguage kind:data(any) addr:0x0213b838
 sAmidaBoardAnimationFrames kind:data(any) addr:0x0213b84c
 sAmidaRenderPeriods kind:data(any) addr:0x0213b880
 sAmidaInitialRungPositions kind:data(any) addr:0x0213b8b8
-data_ov006_0213b918 kind:data(any) addr:0x0213b918
+VTable_dScMgAmida_c kind:data(any) addr:0x0213b918
 _ZTV12dScMgAmida_c kind:data(any) addr:0x0213b918
 sBomroomBombSprite0 kind:data(any) addr:0x0213b9ac
 sBomroomBombLitSprite0 kind:data(any) addr:0x0213b9b0
@@ -3545,7 +3545,7 @@ _ZTS14dScMgCurling_c kind:data(any) addr:0x0213c2d0
 sCurlingAimMarkerSprites kind:data(any) addr:0x0213c2e4
 _ZTV14dScMgCurling_c kind:data(any) addr:0x0213c304
 sCurlingMgDirPath kind:data(any) addr:0x0213c394
-data_ov006_0213c398 kind:data(any) addr:0x0213c398 ambiguous
+sCurlingBg1NcgFileName kind:data(any) addr:0x0213c398 ambiguous
 sCurlingBgCurling2NcgPath kind:data(any) addr:0x0213c3b4
 pmf_dScMgCurling2_c_StoneRest kind:data(any) addr:0x0213c3d4
 pmf_dScMgCurling2_c_StoneSlide kind:data(any) addr:0x0213c3dc
@@ -3582,14 +3582,14 @@ sCurling2CounterSprites kind:data(any) addr:0x0213c4dc
 sCurling2CursorSprites kind:data(any) addr:0x0213c4f0
 _ZTV15dScMgCurling2_c kind:data(any) addr:0x0213c510
 sCurling2BgJokyuNcgPath kind:data(any) addr:0x0213c5a0
-data_ov006_0213c5bc kind:data(any) addr:0x0213c5bc ambiguous
+sCurling2BgJokyuNcgPathTail kind:data(any) addr:0x0213c5bc ambiguous
 _ZTI14dScMgD3DBase_c kind:data(any) addr:0x0213c5c8
 _ZTS14dScMgD3DBase_c kind:data(any) addr:0x0213c5d4
 sD3DSubScreenBgByLanguage kind:data(any) addr:0x0213c5e8
 sD3DCommonNcgByLanguage kind:data(any) addr:0x0213c5fc
 sD3DOptionNcgByLanguage kind:data(any) addr:0x0213c610
 _ZTV14dScMgD3DBase_c kind:data(any) addr:0x0213c62c
-data_ov006_0213c67c kind:data(any) addr:0x0213c67c ambiguous
+VTable_dScMgD3DBase_c_Words20To35 kind:data(any) addr:0x0213c67c ambiguous
 sEsp3DMaterialAnimMaterialRecord1 kind:data(any) addr:0x0213c6bc
 pmf_dScMg3DEsp_c_SlotDampen kind:data(word[2]) addr:0x0213c6c4
 pmf_dScMg3DEsp_c_Wait kind:data(word[2]) addr:0x0213c6cc
@@ -4421,17 +4421,17 @@ sJump3DMarioDoubleJump1AnimFile kind:bss addr:0x02140468
 @870 kind:bss addr:0x021404b8
 sPuffNextIndex kind:bss addr:0x021404c4
 sPuffXTable kind:bss addr:0x021404c8
-data_ov006_021404cc kind:bss addr:0x021404cc
+sPuffsDtorNode kind:bss addr:0x021404cc
 sPuffs kind:bss addr:0x021404d8
-data_ov006_021404dc kind:bss addr:0x021404dc
-data_ov006_021404e0 kind:bss addr:0x021404e0
-data_ov006_021404e4 kind:bss addr:0x021404e4
-data_ov006_021404e8 kind:bss addr:0x021404e8
-data_ov006_021404ec kind:bss addr:0x021404ec
-data_ov006_021404f0 kind:bss addr:0x021404f0
-data_ov006_021404f2 kind:bss addr:0x021404f2
-data_ov006_021404f4 kind:bss addr:0x021404f4
-data_ov006_021404f6 kind:bss addr:0x021404f6
+sPuffs0Y kind:bss addr:0x021404dc
+sPuffs0VelX kind:bss addr:0x021404e0
+sPuffs0VelY kind:bss addr:0x021404e4
+sPuffs0Spread kind:bss addr:0x021404e8
+sPuffs0Scale kind:bss addr:0x021404ec
+sPuffs0Active kind:bss addr:0x021404f0
+sPuffs0Index kind:bss addr:0x021404f2
+sPuffs0Angle kind:bss addr:0x021404f4
+sPuffs0TimerAndLaterPuffs kind:bss addr:0x021404f6
 sPuffPoolLast kind:bss addr:0x02140518
 sTrmpGoalRow kind:bss addr:0x02140538
 sTrmp2JumpOffSpeed kind:bss addr:0x0214053c
@@ -4566,10 +4566,10 @@ sUnitY$158 kind:bss addr:0x02140938
 sTrmp2MarioPtrs kind:bss addr:0x02140968
 sTrmpJumpers kind:bss addr:0x0214097c
 sTrmpLines kind:bss addr:0x02140990
-data_ov006_02140cae kind:bss addr:0x02140cae
-data_ov006_02140cb4 kind:bss addr:0x02140cb4
-data_ov006_02140cb6 kind:bss addr:0x02140cb6
-data_ov006_02140d80 kind:bss addr:0x02140d80 ambiguous
+sTrmpLines0SlotIndexAndWobble kind:bss addr:0x02140cae
+sTrmpLines0BouncesLeft kind:bss addr:0x02140cb4
+sTrmpLines0BounceCountAndLaterBytes kind:bss addr:0x02140cb6
+sTrmpLinesTail kind:bss addr:0x02140d80 ambiguous
 sTrmpStartLinePoints kind:bss addr:0x02141314
 sTrmpStartLine kind:bss addr:0x02141590
 sAmidaLaneTargets kind:bss addr:0x02141640
@@ -4648,12 +4648,12 @@ sHanaStarPopups kind:bss addr:0x02141ff0
 sHanaUsedIds kind:bss addr:0x02141ff8
 sWigglerSprites kind:bss addr:0x02142018
 sHanaPopups kind:bss addr:0x02142044
-data_ov006_02142048 kind:bss addr:0x02142048
-data_ov006_0214204c kind:bss addr:0x0214204c
-data_ov006_02142050 kind:bss addr:0x02142050
-data_ov006_02142052 kind:bss addr:0x02142052
-data_ov006_02142053 kind:bss addr:0x02142053
-data_ov006_02142054 kind:bss addr:0x02142054
+sHanaPopups0Y kind:bss addr:0x02142048
+sHanaPopups0VelY kind:bss addr:0x0214204c
+sHanaPopups0Timer kind:bss addr:0x02142050
+sHanaPopups0Active kind:bss addr:0x02142052
+sHanaPopups0Visible kind:bss addr:0x02142053
+sHanaPopups0PhaseAndLaterPopups kind:bss addr:0x02142054
 sJumpBackFile kind:bss addr:0x02142184
 gJumpBack02ModelFile kind:bss addr:0x02142188
 gJumpBack01ModelFile kind:bss addr:0x02142190
@@ -4768,42 +4768,42 @@ sRouletteRacerGoal kind:bss addr:0x021428d4
 sRouletteStrips kind:bss addr:0x02142aa4
 sRouletteTiles kind:bss addr:0x02142ab4
 sRouletteTilePos kind:bss addr:0x02142ab8
-data_ov006_02142abc kind:bss addr:0x02142abc
-data_ov006_02142ac4 kind:bss addr:0x02142ac4
-data_ov006_02142acc kind:bss addr:0x02142acc
-data_ov006_02142ad4 kind:bss addr:0x02142ad4
-data_ov006_02142adc kind:bss addr:0x02142adc
-data_ov006_02142ae4 kind:bss addr:0x02142ae4
-data_ov006_02142aec kind:bss addr:0x02142aec
-data_ov006_02142af4 kind:bss addr:0x02142af4
-data_ov006_02142afc kind:bss addr:0x02142afc
-data_ov006_02142b04 kind:bss addr:0x02142b04
-data_ov006_02142b0c kind:bss addr:0x02142b0c
-data_ov006_02142b14 kind:bss addr:0x02142b14
-data_ov006_02142b1c kind:bss addr:0x02142b1c
-data_ov006_02142b24 kind:bss addr:0x02142b24
-data_ov006_02142b2c kind:bss addr:0x02142b2c
-data_ov006_02142b34 kind:bss addr:0x02142b34
-data_ov006_02142b3c kind:bss addr:0x02142b3c
-data_ov006_02142b44 kind:bss addr:0x02142b44
-data_ov006_02142b4c kind:bss addr:0x02142b4c
-data_ov006_02142b54 kind:bss addr:0x02142b54
-data_ov006_02142b5c kind:bss addr:0x02142b5c
-data_ov006_02142b64 kind:bss addr:0x02142b64
-data_ov006_02142b6c kind:bss addr:0x02142b6c
-data_ov006_02142b74 kind:bss addr:0x02142b74
-data_ov006_02142b7c kind:bss addr:0x02142b7c
-data_ov006_02142b84 kind:bss addr:0x02142b84
-data_ov006_02142b8c kind:bss addr:0x02142b8c
-data_ov006_02142b94 kind:bss addr:0x02142b94
-data_ov006_02142b9c kind:bss addr:0x02142b9c
-data_ov006_02142ba4 kind:bss addr:0x02142ba4
-data_ov006_02142bac kind:bss addr:0x02142bac
-data_ov006_02142bb4 kind:bss addr:0x02142bb4
-data_ov006_02142bbc kind:bss addr:0x02142bbc
-data_ov006_02142bc4 kind:bss addr:0x02142bc4
-data_ov006_02142bcc kind:bss addr:0x02142bcc
-data_ov006_02142bd4 kind:bss addr:0x02142bd4
+sRouletteTiles1 kind:bss addr:0x02142abc
+sRouletteTiles2 kind:bss addr:0x02142ac4
+sRouletteTiles3 kind:bss addr:0x02142acc
+sRouletteTiles4 kind:bss addr:0x02142ad4
+sRouletteTiles5 kind:bss addr:0x02142adc
+sRouletteTiles6 kind:bss addr:0x02142ae4
+sRouletteTiles7 kind:bss addr:0x02142aec
+sRouletteTiles8 kind:bss addr:0x02142af4
+sRouletteTiles9 kind:bss addr:0x02142afc
+sRouletteTiles10 kind:bss addr:0x02142b04
+sRouletteTiles11 kind:bss addr:0x02142b0c
+sRouletteTiles12 kind:bss addr:0x02142b14
+sRouletteTiles13 kind:bss addr:0x02142b1c
+sRouletteTiles14 kind:bss addr:0x02142b24
+sRouletteTiles15 kind:bss addr:0x02142b2c
+sRouletteTiles16 kind:bss addr:0x02142b34
+sRouletteTiles17 kind:bss addr:0x02142b3c
+sRouletteTiles18 kind:bss addr:0x02142b44
+sRouletteTiles19 kind:bss addr:0x02142b4c
+sRouletteTiles20 kind:bss addr:0x02142b54
+sRouletteTiles21 kind:bss addr:0x02142b5c
+sRouletteTiles22 kind:bss addr:0x02142b64
+sRouletteTiles23 kind:bss addr:0x02142b6c
+sRouletteTiles24 kind:bss addr:0x02142b74
+sRouletteTiles25 kind:bss addr:0x02142b7c
+sRouletteTiles26 kind:bss addr:0x02142b84
+sRouletteTiles27 kind:bss addr:0x02142b8c
+sRouletteTiles28 kind:bss addr:0x02142b94
+sRouletteTiles29 kind:bss addr:0x02142b9c
+sRouletteTiles30 kind:bss addr:0x02142ba4
+sRouletteTiles31 kind:bss addr:0x02142bac
+sRouletteTiles32 kind:bss addr:0x02142bb4
+sRouletteTiles33 kind:bss addr:0x02142bbc
+sRouletteTiles34 kind:bss addr:0x02142bc4
+sRouletteTiles35 kind:bss addr:0x02142bcc
+sRouletteTiles36 kind:bss addr:0x02142bd4
 sSlot3StateTable kind:bss addr:0x02142bdc
 sSmartballCellOrder kind:bss addr:0x02142c1c
 sSmartballPathBuf kind:bss addr:0x02142c40

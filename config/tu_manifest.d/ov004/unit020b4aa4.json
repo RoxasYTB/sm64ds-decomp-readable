@@ -9,7 +9,7 @@
   "boundary_evidence": [
     "contiguous run 0x20b4aa4..0x20b67e8, 43 function(s), every one text-verified in this one compile. This is a SUB-RANGE of build/tu_map.json's unattributed ov004 unit 0x020b2c58..0x020b8714 (137 functions), which the map cannot cut because no class label falls inside it; the cuts here come from the ROM's own static-initializer records.",
     "start edge: __sinit_ov004_020b955c (.init 0x020b955c..0x020b9ad0) loads func_ov004_020b4a70, func_ov004_020b4a7c and func_ov004_020b4aa0 as destructor helpers for the preceding unit's statics; 0x020b4aa4 is the next function and its bss references (0x020bf9f8, 0x020bfa18) fall in this unit's bss window 0x020bf9e4..0x020bfa56, not the preceding unit's 0x020bf3e8..0x020bf648.",
-    "end edge: __sinit_ov004_020b9ad0 (.init 0x020b9ad0..0x020b9b24) loads MgCoins_Cleanup, Coin_Destroy and Coin_Construct and the array sMgCoins / record data_ov004_020bfa28; MgCoins_Cleanup runs __cxa_vec_cleanup over sMgCoins (0x14 x 0x24) with Coin_Destroy. The next function, Mg_SetNextBanner, reads sMgNextBanner, in the .data block that starts at 0x020bc850, past this unit's .data window 0x020bc7d0..0x020bc83c.",
+    "end edge: __sinit_ov004_020b9ad0 (.init 0x020b9ad0..0x020b9b24) loads MgCoins_Cleanup, Coin_Destroy and Coin_Construct and the array sMgCoins / record sMgCoinsDtorNode; MgCoins_Cleanup runs __cxa_vec_cleanup over sMgCoins (0x14 x 0x24) with Coin_Destroy. The next function, Mg_SetNextBanner, reads sMgNextBanner, in the .data block that starts at 0x020bc850, past this unit's .data window 0x020bc7d0..0x020bc83c.",
     "no ROM RTTI or vtable record (build/rtti.json) falls in the range; no class label, so the unit<addr> name.",
     "module sinit corroboration: 4 sinit(s) / 4 .ctor entries, sinit_vs_tu=ok, corroborated=False (module-wide). Neither edge is corroborated by a class label.",
     "STATIC INITIALIZER (folded 2026-10-28, was src/unnamed/ov004/__sinit_ov004_020b9ad0.c): ov004 .init follows .text TU order, and the initializer at 0x020b9ad0 follows unit020b2c84's (0x020b955c..0x020b9ad0). It builds sMgCoins with __cxa_vec_ctor(C1 0x020b67e4, D1 0x020b67e0) and registers 0x020b67bc, this unit's __arraydtor; all three are this unit's last functions, and sMgCoins is read only here and by dMgState_c's comment."
@@ -585,7 +585,7 @@
       "evidence": "nonzero while the delta is shown"
     },
     {
-      "symbol": "data_ov004_020bfa28",
+      "symbol": "sMgCoinsDtorNode",
       "address": "0x020bfa28",
       "size": "0xc",
       "binding": "STB_GLOBAL",
@@ -894,7 +894,7 @@
       "evidence": "compiler-local array destructor thunk for sMgCoins; it is a configured initializer relocation destination at 0x020b67bc"
     },
     {
-      "symbol": "data_ov004_020bfa28",
+      "symbol": "sMgCoinsDtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-owned destructor-registration node; DSD requires a configured global symbol at 0x020bfa28, and changing the ELF binding preserves storage, relocations and bytes"
@@ -1126,7 +1126,7 @@
       "source": "0x020b9b20",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_ov004_020bfa28",
+      "symbol": "sMgCoinsDtorNode",
       "addend": 0,
       "target_module": "ov004",
       "target_address": "0x020bfa28"
@@ -1245,7 +1245,7 @@
   "defined_symbol_renames": [
     {
       "from": "@204",
-      "to": "data_ov004_020bfa28",
+      "to": "sMgCoinsDtorNode",
       "evidence": "compiler temp renumbered when unit020b4aa4.cpp uses shared Vec2i from ov006_ec4dc_obj.h and drops its local __aeabi_idiv declaration (two named parameters); candidate ELF emits @200 for the 12-byte destructor-registration node. It is renamed to the configured name at 0x020bfa28. The initializer relocation and target are checked by the TU link proof. Re-keyed from @200 to @198 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @198 to @187 when the Coin_ free functions became Sprite members (their prototypes' named parameters went) (paired by consumer relocation). Re-keyed from @187 to @199 when Vec2i became Vector2 and Vector2Math.h replaced the local _ZN7Vector27SetDiffEPS_S0_/_ZN7Vector29SetScaledEPKS_i externs (round 10; code bytes unchanged) (measured from the compiled object). Re-keyed from @199 to @198 when Vector2's members replaced the free-function declarations in Vector2Math.h (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed from @199 to @205 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type). Re-keyed to @204 when #5825's Vector3 base and #5832's Vector2 members composed in the naming batch (measured from the compiled object: paired by de-numbered name, section, size, type and data bytes)."
     },
     {

@@ -2569,7 +2569,7 @@ s32 dScMgPachinko2_c::InitResources() {
         }
     }
 
-    InitBrush(0, 2, 0);
+    InitBrush(0, MG_BRUSH_BG2, 0);
 
     G2S_SetBG3Priority(2) /* BG3 priority */;
     G2S_BG3Mosaic(0);

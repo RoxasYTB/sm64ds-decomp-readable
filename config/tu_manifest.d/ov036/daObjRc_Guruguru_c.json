@@ -1026,7 +1026,7 @@
   ],
   "initialized_prefix_aliases": [
     {
-      "symbol": "data_ov036_02113dc4",
+      "symbol": "g_profile_RC_GURUGURU_vtblHeader",
       "vtable": "_ZTV18daObjRc_Guruguru_c"
     }
   ]

@@ -1039,7 +1039,7 @@
       "address": "0x020a4d6c",
       "size": "0x380",
       "binding": "STB_GLOBAL",
-      "evidence": "32 SoundPlayerRecord rows. data_020a4d84 is the first row's playable-sequence count, interior to this array."
+      "evidence": "32 SoundPlayerRecord rows. sPlayerPlayableSeqCount is the first row's playable-sequence count, interior to this array."
     },
     {
       "symbol": "sSeqPlayer",

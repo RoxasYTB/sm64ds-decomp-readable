@@ -160,7 +160,7 @@ sWalkInitPmf kind:data(any) addr:0x0211d998
 _ZTI10daHolhei_c kind:data(any) addr:0x0211d9a0
 _ZTS10daHolhei_c kind:data(any) addr:0x0211d9ac
 g_profile_HOLHEI kind:data(any) addr:0x0211d9bc ambiguous
-data_ov062_0211d9c0 kind:data(any) addr:0x0211d9c0 ambiguous
+g_profile_HOLHEI_behaviorPriorityToFarDistanceAndVtblHeader kind:data(any) addr:0x0211d9c0 ambiguous
 _ZTV10daHolhei_c kind:data(any) addr:0x0211d9e0
 _ZTS8daNknk_c kind:data(any) addr:0x0211da5c
 _ZTI8daNknk_c kind:data(any) addr:0x0211da68
@@ -208,7 +208,7 @@ sHoruheiStruggleAnimationFileDtorNode kind:bss addr:0x0211de34
 sHoruheiThrowAnimationFileDtorNode kind:bss addr:0x0211de40
 sHoruheiWalkAnimationFileDtorNode kind:bss addr:0x0211de4c
 sHolheiCarryOffsetsDtorNode kind:bss addr:0x0211de58
-data_ov062_0211de64 kind:bss addr:0x0211de64
+sHolheiCarryOffsetsRow1DtorNode kind:bss addr:0x0211de64
 sSlopeTurnState kind:bss addr:0x0211de70
 sLiftLoopState kind:bss addr:0x0211de80
 sChargeState kind:bss addr:0x0211de90
@@ -220,9 +220,9 @@ sWalkState kind:bss addr:0x0211dee0
 sLiftState kind:bss addr:0x0211def0
 sWallTurnState kind:bss addr:0x0211df00
 sHolheiCarryOffsets kind:bss(size=0x18) addr:0x0211df10
-data_ov062_0211df14 kind:bss(size=0x0) addr:0x0211df14
-data_ov062_0211df18 kind:bss(size=0x0) addr:0x0211df18
-data_ov062_0211df1c kind:bss(size=0x0) addr:0x0211df1c
+sHolheiCarryOffsetsRow0Y kind:bss(size=0x0) addr:0x0211df14
+sHolheiCarryOffsetsRow0Z kind:bss(size=0x0) addr:0x0211df18
+sHolheiCarryOffsetsRow1 kind:bss(size=0x0) addr:0x0211df1c
 gNokonokoDiveStAnimationFile kind:bss addr:0x0211df28
 gNokonokoDiveAnimationFile kind:bss addr:0x0211df30
 gNokonokoWalkAnimationFile kind:bss addr:0x0211df38

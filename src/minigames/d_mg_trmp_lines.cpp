@@ -13,15 +13,6 @@
 #define TRMP_LINE_NORMAL_REG_MASK  0x3fffffff         /* the 30 payload bits of REG_NORMAL */
 #define TRMP_LINE_SCREEN_HALF_W    0x80
 #define TRMP_LINE_NUM_JUMPERS      5
-#define TRMP_MOTION_STILL         0 /* TrmpItem::mMotionKind values */
-#define TRMP_MOTION_PATROL        1
-#define TRMP_MOTION_BOB           2
-#define TRMP_MOTION_SPIN          3
-#define TRMP_MOTION_SWAY          4
-#define TRMP_MOTION_SPIN_SWAY     5
-#define TRMP_MOTION_HOVER         6
-#define TRMP_MOTION_SPIN_HOVER    7
-#define TRMP_MOTION_SPIN_DRIFT    8
 #define TRMP_LINE_MAX_DOUBLINGS   6
 #define TRMP_LINE_RING_B_POLYGON_ID 2
 #define TRMP_LINE_RING_C_POLYGON_ID 3
@@ -612,13 +603,13 @@ void TrmpItem::UpdateWithJumper(TrampolineObjectCallbacks *jumperObject, int arg
         case 1:
             D3D_PlaySeAtX(NCS_SE_MGM_RING2, sTrmpItems[itemIndex].mPos.x);
             break;
-        case 2:
+        case 2: /* the third ring this jumper has hit (ring sounds rise with hitCount) */
             D3D_PlaySeAtX(NCS_SE_MGM_RING3, sTrmpItems[itemIndex].mPos.x);
             break;
-        case 3:
+        case 3: /* the fourth ring hit */
             D3D_PlaySeAtX(NCS_SE_MGM_RING4, sTrmpItems[itemIndex].mPos.x);
             break;
-        case 4:
+        case 4: /* the fifth ring hit and every later one */
         default:
             D3D_PlaySeAtX(NCS_SE_MGM_RING5, sTrmpItems[itemIndex].mPos.x);
             break;
@@ -784,13 +775,13 @@ void TrmpItem::Init(const VecFx32 *pos, const Vector3 *normal, int itemType, sho
     mMotionKind = motion;
     mActive = 1;
     switch (mSizeIdx) {
-    case 0:
+    case TRMP_ITEM_RING_A:
         mModel = &mRingA;
         break;
-    case 1:
+    case TRMP_ITEM_RING_B:
         mModel = &mRingB;
         break;
-    case 2:
+    case TRMP_ITEM_RING_C:
     default:
         mModel = &mRingC;
         break;
@@ -1116,7 +1107,7 @@ void TrmpLine::StateSettle() {
             position[1] = position[1] + FX_MUL(*amplitude, deflectionY);
             ApproachLinear(*amplitude, targetAmplitude, decayStep);
             restPosition += 3; /* xyz */
-            position += 3;
+            position += 3; /* xyz */
             amplitude += 1;
         }
     }

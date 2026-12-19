@@ -61,25 +61,25 @@ sDesertLandClps kind:data(any) addr:0x02113260
 _ZTI21daObjDlPyramidDummy_c kind:data(any) addr:0x021137c0
 _ZTI16daObjDlPyramid_c kind:data(any) addr:0x021137cc
 _ZTS16daObjDlPyramid_c kind:data(any) addr:0x021137d8
-data_ov024_021137e4 kind:data(any) addr:0x021137e4 ambiguous
+daObjDlPyramid_c_typeNameTail0xc kind:data(any) addr:0x021137e4 ambiguous
 _ZTS21daObjDlPyramidDummy_c kind:data(any) addr:0x021137ec
-data_ov024_021137f8 kind:data(any) addr:0x021137f8 ambiguous
-data_ov024_02113800 kind:data(any) addr:0x02113800 ambiguous
+daObjDlPyramidDummy_c_typeNameTail0xc kind:data(any) addr:0x021137f8 ambiguous
+daObjDlPyramidDummy_c_typeNameTail0x14 kind:data(any) addr:0x02113800 ambiguous
 g_profile_DL_PYRAMID kind:data(any) addr:0x02113804 ambiguous
 g_profile_DL_PYRAMID_DUMMY kind:data(any) addr:0x02113820 ambiguous
-data_ov024_0211382c kind:data(any) addr:0x0211382c ambiguous
+g_profile_DL_PYRAMID_DUMMY_clipOffsetYToFarDistanceAndVtblHeader kind:data(any) addr:0x0211382c ambiguous
 _ZTV21daObjDlPyramidDummy_c kind:data(any) addr:0x02113844
-data_ov024_021138a8 kind:data(any) addr:0x021138a8 ambiguous
-data_ov024_021138bc kind:data(any) addr:0x021138bc ambiguous
-data_ov024_021138c4 kind:data(any) addr:0x021138c4 ambiguous
+daObjDlPyramidDummy_c_vtblSlot25 kind:data(any) addr:0x021138a8 ambiguous
+daObjDlPyramidDummy_c_vtblSlot30 kind:data(any) addr:0x021138bc ambiguous
+daObjDlPyramidDummy_c_vtblSlot32 kind:data(any) addr:0x021138c4 ambiguous
 _ZTV16daObjDlPyramid_c kind:data(any) addr:0x021138c8
-data_ov024_021138d8 kind:data(any) addr:0x021138d8 ambiguous
-data_ov024_021138f0 kind:data(any) addr:0x021138f0 ambiguous
-data_ov024_021138fc kind:data(any) addr:0x021138fc ambiguous
-data_ov024_02113934 kind:data(any) addr:0x02113934 ambiguous
+daObjDlPyramid_c_vtblSlot4 kind:data(any) addr:0x021138d8 ambiguous
+daObjDlPyramid_c_vtblSlot10 kind:data(any) addr:0x021138f0 ambiguous
+daObjDlPyramid_c_vtblSlot13 kind:data(any) addr:0x021138fc ambiguous
+daObjDlPyramid_c_vtblSlot27 kind:data(any) addr:0x02113934 ambiguous
 gDlPyramidCollisionFile kind:bss addr:0x02113960
 gDlPyramidModelFile kind:bss addr:0x02113968
 @593 kind:bss addr:0x02113970
 @594 kind:bss addr:0x0211397c
-data_ov024_02113988 kind:bss addr:0x02113988 ambiguous
-data_ov024_02113998 kind:bss addr:0x02113998 ambiguous
+sDlPyramidBssTail kind:bss addr:0x02113988 ambiguous
+sDlPyramidBssPadding kind:bss addr:0x02113998 ambiguous

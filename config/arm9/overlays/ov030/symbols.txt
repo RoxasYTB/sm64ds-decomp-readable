@@ -172,7 +172,7 @@ gMonkeyRunEdAnimationFile kind:bss addr:0x02115d20
 @1154 kind:bss addr:0x02115dc4
 @1159 kind:bss addr:0x02115dd0
 sMkyCarryOffsets kind:bss addr:0x02115ddc
-data_ov030_02115de8 kind:bss addr:0x02115de8
-data_ov030_02115df4 kind:bss addr:0x02115df4
-data_ov030_02115e00 kind:bss addr:0x02115e00
+sMkyCarryOffsetsRow1 kind:bss addr:0x02115de8
+sMkyCarryOffsetsRow2 kind:bss addr:0x02115df4
+sMkyCarryOffsetsRow3 kind:bss addr:0x02115e00
 sMkyStates kind:bss(size=0xb0) addr:0x02115e0c

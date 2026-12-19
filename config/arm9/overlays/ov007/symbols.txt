@@ -547,13 +547,13 @@ _Z13DSMT_MenuFreePv kind:function(arm,size=0x1c) addr:0x020cca98
 _Z14DSMT_MenuAllocj kind:function(arm,size=0x1c) addr:0x020ccab4
 _Z19dScDSMT_c_classInitv kind:function(arm,size=0x84) addr:0x020ccad0
 sItemNodeAnimIndices kind:data(any) addr:0x020ccb54
-data_ov007_020ccb58 kind:data(any) addr:0x020ccb58
-data_ov007_020ccb5c kind:data(any) addr:0x020ccb5c
-data_ov007_020ccb60 kind:data(any) addr:0x020ccb60
-data_ov007_020ccb64 kind:data(any) addr:0x020ccb64
-data_ov007_020ccb68 kind:data(any) addr:0x020ccb68
-data_ov007_020ccb6c kind:data(any) addr:0x020ccb6c
-data_ov007_020ccb70 kind:data(any) addr:0x020ccb70
+sItemNodeAnimIndices1 kind:data(any) addr:0x020ccb58
+sItemNodeAnimIndices2 kind:data(any) addr:0x020ccb5c
+sItemNodeAnimIndices3 kind:data(any) addr:0x020ccb60
+sItemNodeAnimIndices4 kind:data(any) addr:0x020ccb64
+sItemNodeAnimIndices5 kind:data(any) addr:0x020ccb68
+sItemNodeAnimIndices6 kind:data(any) addr:0x020ccb6c
+sItemNodeAnimIndices7To9 kind:data(any) addr:0x020ccb70
 sItemNodeSprites kind:data(any) addr:0x020ccb7c
 sItemNodeSpritesAnimCount kind:data(any) addr:0x020ccb7d
 sItemNodeLayouts kind:data(any) addr:0x020ccbc4
@@ -1156,10 +1156,10 @@ gTouchSelectScreenFile kind:data(any) addr:0x020e08f0
 gTitleDemoFileMenuCharFile1 kind:data(any) addr:0x020e2204
 gTitleDemoFileMenuCharFile2 kind:data(any) addr:0x020e6478
 gTitleDemoMainCharFile kind:data(any) addr:0x020ea6ec
-data_ov007_020ee55c kind:data(any) addr:0x020ee55c ambiguous
-data_ov007_020eff18 kind:data(any) addr:0x020eff18 ambiguous
+gTitleDemoMainCharFilePart1 kind:data(any) addr:0x020ee55c ambiguous
+gTitleDemoMainCharFilePart2 kind:data(any) addr:0x020eff18 ambiguous
 gCastle00CharFile kind:data(any) addr:0x020f295c
-data_ov007_020ff028 kind:data(any) addr:0x020ff028 ambiguous
+gCastle00CharFilePart1 kind:data(any) addr:0x020ff028 ambiguous
 gWorkHeapName kind:data(any) addr:0x02102dc4
 gMenuEffectHeapName kind:data(any) addr:0x02102dd0
 gMenuTextColor kind:data(any) addr:0x02102dd8
@@ -1184,10 +1184,10 @@ _ZTS9dScDSMT_c kind:data(any) addr:0x0210326c
 _ZTI9dScDSMT_c kind:data(any) addr:0x02103278
 _ZTIN9dScDSMT_c15graphCallback_cE kind:data(any) addr:0x02103284
 sDsmtMenuHooks kind:data(any) addr:0x02103290
-data_ov007_021032b0 kind:data(any) addr:0x021032b0
+VTable_dScDSMT_c_graphCallback_c kind:data(any) addr:0x021032b0
 _ZTVN9dScDSMT_c15graphCallback_cE kind:data(any) addr:0x021032b0
 _ZTSN9dScDSMT_c15graphCallback_cE kind:data(any) addr:0x021032c0
-data_ov007_021032e8 kind:data(any) addr:0x021032e8
+VTable_dScDSMT_c kind:data(any) addr:0x021032e8
 _ZTV9dScDSMT_c kind:data(any) addr:0x021032e8
 gOpeningTouchTick kind:bss addr:0x02103340
 gOpeningRiseTick kind:bss addr:0x02103344
@@ -1234,7 +1234,7 @@ gMenuSoundLoopRequests kind:bss addr:0x02104bb8
 gMenuSoundHandles kind:bss addr:0x02104bbc
 sParticleSprites kind:bss addr:0x02104bc0
 gFigureStarAnimFiles kind:bss addr:0x02104bc4
-data_ov007_02104bc8 kind:bss addr:0x02104bc8
+gFigureStarAnimFilesFrom1 kind:bss addr:0x02104bc8
 sMeshScene kind:bss addr:0x02104bd4
 sScreenFade kind:bss addr:0x02104bd8
 gTextureNextSlot kind:bss addr:0x02104bdc

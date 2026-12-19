@@ -30,6 +30,7 @@
 #define MCARLO2_START_STOCK  10 /* mCredits when the minigame starts */
 #define MCARLO2_HALF_SECOND_FRAMES 30
 #define MCARLO2_REVEAL_FROM  10 /* the dealer reveals the deck while 11 to 18 cards are on the board */
+#define MCARLO2_REVEAL_COUNT 2 /* cards the dealer reveals per StartReveal call */
 #define MCARLO2_REVEAL_TO    18
 #define MCARLO2_DECK_X       232
 #define MCARLO2_DECK_NUMBER_Y 0x28
@@ -285,8 +286,8 @@ s32 dScMgMCarlo2_c::Behavior()
             if (sMCarlo2DeckSize != 0 && dealt > MCARLO2_REVEAL_FROM && dealt <= MCARLO2_REVEAL_TO && mDealer.IsIdle() != 0) {
                 mDealCount = 0;
                 mDealer.mReserved = 0;
-                mDealer.StartReveal(2, &mDealCount); 
-                if (sMCarlo2DeckSize == 2) 
+                mDealer.StartReveal(MCARLO2_REVEAL_COUNT, &mDealCount); /* with exactly this many cards left in the deck the dealer ends on deal_end */
+                if (sMCarlo2DeckSize == MCARLO2_REVEAL_COUNT)
                     mDealer.mHand = 0;
             } else {
                 int lim = mDealCount + MCARLO2_REVEAL_TO;
@@ -769,8 +770,8 @@ void dScMgMCarlo2_c::UpdateBoard()
 
             sMCarlo2SecondPick = 0;
             sMCarlo2FirstPick = 0;
-            ApproachLinear2(sMCarlo2Score, MG_COUNTER_MAX, 2);
-            ApproachLinear2(sMCarlo2CardsWanted, 0, 2);
+            ApproachLinear2(sMCarlo2Score, MG_COUNTER_MAX, 2); /* the score ticks up 2 a frame */
+            ApproachLinear2(sMCarlo2CardsWanted, 0, 2); /* the cards-wanted gauge drops 2 a frame */
             Mg_SubmitScore(sMCarlo2Score);
 
             if (sMCarlo2CardsWanted <= MC2_BOARD_SLOTS) {

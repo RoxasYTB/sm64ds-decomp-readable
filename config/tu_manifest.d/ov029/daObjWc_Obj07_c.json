@@ -1031,7 +1031,7 @@
   ],
   "initialized_prefix_aliases": [
     {
-      "symbol": "data_ov029_02114010",
+      "symbol": "g_profile_WC_UKISIMA_vtblHeader",
       "vtable": "_ZTV15daObjWc_Obj07_c"
     }
   ]

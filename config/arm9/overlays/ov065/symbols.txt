@@ -145,7 +145,7 @@ sTTCPendulumInitialAccels kind:data(any) addr:0x0211c0b0
 sCtMecha04BeltSpeeds kind:data(any) addr:0x0211c0b8
 sTTCMovingBarDelays kind:data(any) addr:0x0211c0c8
 sCtMecha08LiftMotions kind:data(any) addr:0x0211c0d0
-data_ov065_0211c0d4 kind:data(any) addr:0x0211c0d4
+sCtMecha08LiftMotionsMotion0MoveTimerToMotion7MoveTimer kind:data(any) addr:0x0211c0d4
 __sinit_d_a_yurei_mucho.cpp kind:function(arm,size=0x198) addr:0x0211c110
 __sinit_d_a_basabasa.cpp kind:function(arm,size=0x198) addr:0x0211c2a8
 __sinit_d_a_dossy.cpp kind:function(arm,size=0x220) addr:0x0211c440
@@ -203,19 +203,19 @@ g_profile_DOSSY_CAP kind:data(any) addr:0x0211cda0 ambiguous
 _ZTV12daDossyCap_c kind:data(any) addr:0x0211cdc4
 _ZTV9daDossy_c kind:data(any) addr:0x0211ce48
 sDorriePlatformClpsBlocks kind:data(any) addr:0x0211cec4
-data_ov065_0211cee4 kind:data(any) addr:0x0211cee4
-data_ov065_0211cf04 kind:data(any) addr:0x0211cf04
-data_ov065_0211cf24 kind:data(any) addr:0x0211cf24
-data_ov065_0211cf44 kind:data(any) addr:0x0211cf44
-data_ov065_0211cf64 kind:data(any) addr:0x0211cf64
-data_ov065_0211cf84 kind:data(any) addr:0x0211cf84
+sDorriePlatformClpsBlock1 kind:data(any) addr:0x0211cee4
+sDorriePlatformClpsBlock2 kind:data(any) addr:0x0211cf04
+sDorriePlatformClpsBlock3 kind:data(any) addr:0x0211cf24
+sDorriePlatformClpsBlock4 kind:data(any) addr:0x0211cf44
+sDorriePlatformClpsBlock5 kind:data(any) addr:0x0211cf64
+sDorriePlatformClpsBlock6 kind:data(any) addr:0x0211cf84
 sTTCRotatingSolidInitialDelays kind:data(any) addr:0x0211cfa4
 sCtRotateBlockTurnSteps kind:data(any) addr:0x0211cfa8
 _ZTI20daObjCtRotateBlock_c kind:data(any) addr:0x0211cfac
 _ZTS20daObjCtRotateBlock_c kind:data(any) addr:0x0211cfb8
 sCtRotateBlockFiles kind:data(any) addr:0x0211cfd0
-data_ov065_0211cfd4 kind:data(any) addr:0x0211cfd4
-data_ov065_0211cfd8 kind:data(any) addr:0x0211cfd8
+sCtRotateBlockFilesVariant0Collision kind:data(any) addr:0x0211cfd4
+sCtRotateBlockFilesVariant0ClpsToVariant1Clps kind:data(any) addr:0x0211cfd8
 g_profile_CT_MECHA01 kind:data(any) addr:0x0211cfe8 ambiguous
 g_profile_CT_MECHA02 kind:data(any) addr:0x0211d004 ambiguous
 _ZTV20daObjCtRotateBlock_c kind:data(any) addr:0x0211d028
@@ -241,8 +241,8 @@ sTTCCogNormalSpeeds kind:data(any) addr:0x0211d334
 _ZTI18daObjCtKaitendai_c kind:data(any) addr:0x0211d338
 _ZTS18daObjCtKaitendai_c kind:data(any) addr:0x0211d344
 sCtKaitendaiResources kind:data(any) addr:0x0211d35c
-data_ov065_0211d360 kind:data(any) addr:0x0211d360
-data_ov065_0211d364 kind:data(any) addr:0x0211d364
+sCtKaitendaiResourcesVariant0Collision kind:data(any) addr:0x0211d360
+sCtKaitendaiResourcesVariant0ClpsToVariant1Clps kind:data(any) addr:0x0211d364
 g_profile_CT_MECHA06 kind:data(any) addr:0x0211d374 ambiguous
 g_profile_CT_MECHA07 kind:data(any) addr:0x0211d390 ambiguous
 _ZTV18daObjCtKaitendai_c kind:data(any) addr:0x0211d3b4

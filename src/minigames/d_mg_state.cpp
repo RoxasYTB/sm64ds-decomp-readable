@@ -49,6 +49,8 @@
 #define MG_STATE_ONES_DX         0x2c
 #define MG_STATE_LABEL_DX        0x24
 #define MG_STATE_SUFFIX_DX       0x10
+#define MG_STATE_TEXT_LABEL      3 /* entry of sMgStateTextSpritesByLanguage drawn left of the score digits */
+#define MG_STATE_TEXT_SUFFIX     7 /* entry drawn right of the score digits */
 #define MG_STATE_TOP_BANNER_Y    0x1c  /* banners placed on the top screen sit this far above it */
 #define MG_STATE_BLINK_X         0xe0
 #define MG_STATE_BLINK_Y         0xa0
@@ -321,13 +323,13 @@ void dMgState_c::RetryPrompt_Enter() {
 
 void dMgState_c ::RetryPrompt_Update() {
     dFdBrightness_c *fader;
-    if (Mg_CheckBannerButton(0)) {
+    if (Mg_CheckBannerButton(MG_BANNER_RETRY)) {
         fader = gSceneFader;
         fader->SetForwardTime(MG_STATE_FADE_FRAMES, 0);
         mBehavior = &dMgState_c::UpdateRetryFadeOut;
         return;
     }
-    if (Mg_CheckBannerButton(2) || Mg_CheckBannerButton(1)) {
+    if (Mg_CheckBannerButton(MG_BANNER_QUIT) || Mg_CheckBannerButton(MG_BANNER_GIVE_UP)) {
         fader = gSceneFader;
         if (fader->IsBetweenStartAndEnd())
             return;
@@ -575,13 +577,13 @@ void dMgState_c::RetryPromptB_Enter() {
 
 void dMgState_c ::RetryPromptB_Update() {
     dFdBrightness_c *fader;
-    if (Mg_CheckBannerButton(0)) {
+    if (Mg_CheckBannerButton(MG_BANNER_RETRY)) {
         fader = gSceneFader;
         fader->SetForwardTime(MG_STATE_FADE_FRAMES, 0);
         mBehavior = &dMgState_c::UpdateRetryFadeOut;
         return;
     }
-    if (Mg_CheckBannerButton(2) || Mg_CheckBannerButton(1)) {
+    if (Mg_CheckBannerButton(MG_BANNER_QUIT) || Mg_CheckBannerButton(MG_BANNER_GIVE_UP)) {
         fader = gSceneFader;
         if (fader->IsBetweenStartAndEnd())
             return;
@@ -639,13 +641,13 @@ void dMgState_c::RetryPromptWideB_Enter() {
 
 void dMgState_c::UpdateRetryPrompt() {
     if (mTimer == 0) {
-        if (Mg_CheckBannerButton(0) != 0) {
+        if (Mg_CheckBannerButton(MG_BANNER_RETRY) != 0) {
             gSceneFader->SetForwardTime(MG_STATE_FADE_FRAMES, 0);
             mBehavior = &dMgState_c::UpdateRetryFadeOut;
             return;
         }
-        if (Mg_CheckBannerButton(2) == 0) {
-            if (Mg_CheckBannerButton(1) == 0)
+        if (Mg_CheckBannerButton(MG_BANNER_QUIT) == 0) {
+            if (Mg_CheckBannerButton(MG_BANNER_GIVE_UP) == 0)
                 return;
         }
         if (gSceneFader->IsBetweenStartAndEnd() != 0)
@@ -866,20 +868,20 @@ void dMgState_c::DrawScoreDigits() {
         return;
 
     r = Mg_GetSubmittedScore();
-    Mg_DrawBigNumber(sMgScoreDigitsX + MG_STATE_HUNDREDS_DX, sMgScoreDigitsY, r / 100, -1, -1, MG_BIGNUM_END, 0);
+    Mg_DrawBigNumber(sMgScoreDigitsX + MG_STATE_HUNDREDS_DX, sMgScoreDigitsY, r / 100, -1, -1, MG_BIGNUM_END, 0); /* hundreds digit */
 
     r = Mg_GetSubmittedScore();
-    Mg_DrawBigNumber(sMgScoreDigitsX + MG_STATE_TENS_DX, sMgScoreDigitsY, r % 100 / 10, -1, -1, MG_BIGNUM_END, 0);
+    Mg_DrawBigNumber(sMgScoreDigitsX + MG_STATE_TENS_DX, sMgScoreDigitsY, r % 100 / 10, -1, -1, MG_BIGNUM_END, 0); /* tens digit */
 
     r = Mg_GetSubmittedScore();
-    Mg_DrawBigNumber(sMgScoreDigitsX + MG_STATE_ONES_DX, sMgScoreDigitsY, r % 10, -1, -1, MG_BIGNUM_END, 0);
+    Mg_DrawBigNumber(sMgScoreDigitsX + MG_STATE_ONES_DX, sMgScoreDigitsY, r % 10, -1, -1, MG_BIGNUM_END, 0); /* ones digit */
 
     idx = GetGameLanguage();
-    Mg_RenderSubSpriteMtx(sMgStateTextSpritesByLanguage[idx][3], sMgScoreDigitsX - MG_STATE_LABEL_DX,
+    Mg_RenderSubSpriteMtx(sMgStateTextSpritesByLanguage[idx][MG_STATE_TEXT_LABEL], sMgScoreDigitsX - MG_STATE_LABEL_DX,
                           sMgScoreDigitsY, 0);
 
     idx = GetGameLanguage();
-    Mg_RenderSubSpriteMtx(sMgStateTextSpritesByLanguage[idx][7], sMgScoreDigitsX + MG_STATE_SUFFIX_DX,
+    Mg_RenderSubSpriteMtx(sMgStateTextSpritesByLanguage[idx][MG_STATE_TEXT_SUFFIX], sMgScoreDigitsX + MG_STATE_SUFFIX_DX,
                           sMgScoreDigitsY, 0);
 }
 

@@ -133,7 +133,7 @@ _ZN3OAM19DUAL_HAND_MODE_TEXTE kind:data(any) addr:0x020ad2d0
 _ZTI10dCapIcon_c kind:data(any) addr:0x020ad450
 _ZTS10dCapIcon_c kind:data(any) addr:0x020ad458
 _ZTV10dCapIcon_c kind:data(any) addr:0x020ad470
-data_ov001_020ad470 kind:data(any) addr:0x020ad470
+VTable_dCapIcon_c kind:data(any) addr:0x020ad470
 _ZTI9dThIcon_c kind:data(any) addr:0x020ad478
 _ZTS9dThIcon_c kind:data(any) addr:0x020ad480
 _ZTV9dThIcon_c kind:data(any) addr:0x020ad494

@@ -41,6 +41,9 @@ enum dScMgMemory2_c_AssetId { ASSET_D_2D_MG_CARD_NCL_BIN = 0x00bb };
 #define MEMORY2_CURSOR_BLINK_FRAMES 20 /* frames per blink phase */
 #define MEMORY2_RESULT_WAIT_FRAMES  64
 #define MEMORY2_CARD_DELAY_FRAMES   16
+#define MEMORY2_DIFFICULTY_EASY       0 /* mDifficulty: set from mHudScore in SetupDifficulty (1 is the medium layout) */
+#define MEMORY2_DIFFICULTY_HARD       2
+#define MEMORY2_FLIP_TIME_MASK        0xff /* the flip frame-time table holds bytes in u16 slots */
 #define MEMORY2_PAIR_SIZE         2   /* equal cards that make a pair */
 #define MEMORY2_FLIP_FRAMES       5   /* flip animation frames per card value in sMemory2CardFrameSprites */
 #define MEMORY2_LAST_FLIP_FRAME   4
@@ -479,7 +482,7 @@ void dScMgMemory2_c::CardFlipDown(int cardIndex) {
     unsigned short elapsed;
     mCards[cardIndex].animTimer += 1;
     elapsed = mCards[cardIndex].animTimer;
-    if (elapsed < (sMemory2FlipFrameTimes[mCards[cardIndex].frame] & 0xff))
+    if (elapsed < (sMemory2FlipFrameTimes[mCards[cardIndex].frame] & MEMORY2_FLIP_TIME_MASK))
         return;
     mCards[cardIndex].animTimer = 0;
     mCards[cardIndex].frame -= 1;
@@ -493,7 +496,7 @@ void dScMgMemory2_c::CardFlipUp(int cardIndex) {
     unsigned short *timer = &mCards[cardIndex].animTimer;
     unsigned char *frame = &mCards[cardIndex].frame;
     *timer = *timer + 1;
-    if (*timer < (sMemory2FlipFrameTimes[*frame] & 0xff))
+    if (*timer < (sMemory2FlipFrameTimes[*frame] & MEMORY2_FLIP_TIME_MASK))
         return;
     *timer = 0;
     *frame = *frame + 1;
@@ -829,7 +832,7 @@ void dScMgMemory2_c::RoundShowCards() {
         Sound::PlayBank2_2D(NCS_SE_MGM_C_TURN_LS);
     else if (shown == MEMORY2_PAIR_SIZE)
         Sound::PlayBank2_2D(NCS_SE_MGM_C_TURN_ALL1);
-    else if (shown >= 3)
+    else if (shown >= 3) /* three or more cards shown at once */
         Sound::PlayBank2_2D(NCS_SE_MGM_C_TURN_ALL2);
     if (queued != 0)
         return;
@@ -921,7 +924,7 @@ void dScMgMemory2_c::ShuffleCards() {
     u8 difficulty = mDifficulty;
     if (difficulty == 0) {
         int cardIndex;
-        for (cardIndex = 0; cardIndex < 2 * MEMORY2_PAIRS_EASY; cardIndex++) {
+        for (cardIndex = 0; cardIndex < MEMORY2_PAIR_SIZE * MEMORY2_PAIRS_EASY; cardIndex++) {
             u32 cardValue = 1 + MG_RAND(MEMORY2_PAIRS_EASY);
             for (;;) {
                 if (mValueCounts[cardValue] < MEMORY2_PAIR_SIZE) {
@@ -933,7 +936,7 @@ void dScMgMemory2_c::ShuffleCards() {
             }
         }
         int positionIndex;
-        for (positionIndex = 0; positionIndex < 2 * MEMORY2_PAIRS_EASY; positionIndex++) {
+        for (positionIndex = 0; positionIndex < MEMORY2_PAIR_SIZE * MEMORY2_PAIRS_EASY; positionIndex++) {
             mCards[positionIndex].x = FX32_CONST(128);
             mCards[positionIndex].y = -FX32_CONST(128);
             mCards[positionIndex].speed = FX32_CONST(8);
@@ -944,7 +947,7 @@ void dScMgMemory2_c::ShuffleCards() {
         return;
     } else if (difficulty == 1) {
         int cardIndex;
-        for (cardIndex = 0; cardIndex < 2 * MEMORY2_PAIRS_MEDIUM; cardIndex++) {
+        for (cardIndex = 0; cardIndex < MEMORY2_PAIR_SIZE * MEMORY2_PAIRS_MEDIUM; cardIndex++) {
             u32 cardValue = 1 + MG_RAND(MEMORY2_PAIRS_MEDIUM);
             for (;;) {
                 if (mValueCounts[cardValue] < MEMORY2_PAIR_SIZE) {
@@ -956,7 +959,7 @@ void dScMgMemory2_c::ShuffleCards() {
             }
         }
         int positionIndex;
-        for (positionIndex = 0; positionIndex < 2 * MEMORY2_PAIRS_MEDIUM; positionIndex++) {
+        for (positionIndex = 0; positionIndex < MEMORY2_PAIR_SIZE * MEMORY2_PAIRS_MEDIUM; positionIndex++) {
             mCards[positionIndex].x = FX32_CONST(128);
             mCards[positionIndex].y = -FX32_CONST(128);
             mCards[positionIndex].speed = FX32_CONST(8);
@@ -1099,11 +1102,11 @@ void dScMgMemory2_c::StateSetup() {
 }
 
 void dScMgMemory2_c::SetupDifficulty() {
-    mDifficulty = 0;
+    mDifficulty = MEMORY2_DIFFICULTY_EASY;
     mTargetPairs = MEMORY2_PAIRS_EASY;
     int score = mHudScore;
     if (score >= MEMORY2_HARD_SCORE) {
-        mDifficulty = 2;
+        mDifficulty = MEMORY2_DIFFICULTY_HARD;
         mTargetPairs = MEMORY2_PAIRS_HARD;
         return;
     }

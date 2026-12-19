@@ -41,18 +41,18 @@ sExMMapArea0Objects kind:data(any) addr:0x02111f44
 sEmmLogResources kind:data(any) addr:0x021124d4
 _ZTI13daObjEmmLog_c kind:data(any) addr:0x021124e0
 _ZTS13daObjEmmLog_c kind:data(any) addr:0x021124ec
-data_ov052_021124f8 kind:data(any) addr:0x021124f8 ambiguous
+daObjEmmLog_c_typeNameTail0xc kind:data(any) addr:0x021124f8 ambiguous
 g_profile_EMM_LOG kind:data(any) addr:0x021124fc ambiguous
 _ZTV13daObjEmmLog_c kind:data(any) addr:0x02112520
-data_ov052_02112530 kind:data(any) addr:0x02112530 ambiguous
-data_ov052_02112570 kind:data(any) addr:0x02112570 ambiguous
-data_ov052_02112590 kind:data(any) addr:0x02112590 ambiguous
+daObjEmmLog_c_vtblSlot4 kind:data(any) addr:0x02112530 ambiguous
+daObjEmmLog_c_vtblSlot20 kind:data(any) addr:0x02112570 ambiguous
+daObjEmmLog_c_vtblSlot28 kind:data(any) addr:0x02112590 ambiguous
 sEmmYukaResources kind:data(any) addr:0x021125a0
 _ZTI14daObjEmmYuka_c kind:data(any) addr:0x021125ac
 _ZTS14daObjEmmYuka_c kind:data(any) addr:0x021125b8
 g_profile_EMM_YUKA kind:data(any) addr:0x021125cc ambiguous
 _ZTV14daObjEmmYuka_c kind:data(any) addr:0x021125f0
-data_ov052_02112610 kind:data(any) addr:0x02112610 ambiguous
+daObjEmmYuka_c_vtblSlot8 kind:data(any) addr:0x02112610 ambiguous
 gEmmLogModelFile kind:bss addr:0x02112680
 gEmmLogCollisionFile kind:bss addr:0x02112688
 @607 kind:bss addr:0x02112690
@@ -61,4 +61,4 @@ gEmmYukaModelFile kind:bss addr:0x021126a8
 gEmmYukaCollisionFile kind:bss addr:0x021126b0
 @481 kind:bss addr:0x021126b8
 @482 kind:bss addr:0x021126c4
-data_ov052_021126d0 kind:bss addr:0x021126d0
+sEmmYukaBssTail kind:bss addr:0x021126d0

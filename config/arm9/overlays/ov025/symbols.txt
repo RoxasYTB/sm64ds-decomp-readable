@@ -87,32 +87,32 @@ _ZTI7daDgr_c kind:data(any) addr:0x02113730
 g_profile_DONGURU kind:data(any) addr:0x0211373c ambiguous
 _ZTV7daDgr_c kind:data(any) addr:0x02113760
 _ZTS7daDkk_c kind:data(any) addr:0x021137e0
-data_ov025_021137e4 kind:data(any) addr:0x021137e4 ambiguous
+daDkk_c_typeNameTail0x4 kind:data(any) addr:0x021137e4 ambiguous
 _ZTI7daDkk_c kind:data(any) addr:0x021137ec
 _ZTI11daDsnBase_c kind:data(any) addr:0x021137f8
-data_ov025_02113800 kind:data(any) addr:0x02113800 ambiguous
+daDsnBase_c_typeinfoBase kind:data(any) addr:0x02113800 ambiguous
 _ZTS11daDsnBase_c kind:data(any) addr:0x02113804
 sDonkakuFileTable kind:data(any) addr:0x02113814
 g_profile_DONKAKU kind:data(any) addr:0x0211382c ambiguous
 _ZTV7daDkk_c kind:data(any) addr:0x02113850
-data_ov025_021138a8 kind:data(any) addr:0x021138a8 ambiguous
-data_ov025_021138bc kind:data(any) addr:0x021138bc ambiguous
-data_ov025_021138c4 kind:data(any) addr:0x021138c4 ambiguous
+daDkk_c_vtblSlot22 kind:data(any) addr:0x021138a8 ambiguous
+daDkk_c_vtblSlot27 kind:data(any) addr:0x021138bc ambiguous
+daDkk_c_vtblSlot29 kind:data(any) addr:0x021138c4 ambiguous
 _ZTI14daObjDpBrock_c kind:data(any) addr:0x021138d0
-data_ov025_021138d8 kind:data(any) addr:0x021138d8 ambiguous
+daObjDpBrock_c_typeinfoBase kind:data(any) addr:0x021138d8 ambiguous
 _ZTS14daObjDpBrock_c kind:data(any) addr:0x021138dc
 g_profile_DP_BROCK kind:data(any) addr:0x021138f0 ambiguous
 _ZTV14daObjDpBrock_c kind:data(any) addr:0x02113914
-data_ov025_02113934 kind:data(any) addr:0x02113934 ambiguous
-data_ov025_02113980 kind:data(any) addr:0x02113980 ambiguous
+daObjDpBrock_c_vtblSlot8 kind:data(any) addr:0x02113934 ambiguous
+daObjDpBrock_c_vtblSlot27 kind:data(any) addr:0x02113980 ambiguous
 _ZTI10daDpLift_c kind:data(any) addr:0x02113994
-data_ov025_02113998 kind:data(any) addr:0x02113998 ambiguous
+daDpLift_c_typeinfoNameAndBase kind:data(any) addr:0x02113998 ambiguous
 _ZTS10daDpLift_c kind:data(any) addr:0x021139a0
 g_profile_DP_LIFT kind:data(any) addr:0x021139b0 ambiguous
 _ZTV10daDpLift_c kind:data(any) addr:0x021139d4
-data_ov025_021139f4 kind:data(any) addr:0x021139f4 ambiguous
-data_ov025_02113a00 kind:data(any) addr:0x02113a00 ambiguous
-data_ov025_02113a50 kind:data(any) addr:0x02113a50 ambiguous
+daDpLift_c_vtblSlot8 kind:data(any) addr:0x021139f4 ambiguous
+daDpLift_c_vtblSlot11 kind:data(any) addr:0x02113a00 ambiguous
+daDpLift_c_vtblSlot31 kind:data(any) addr:0x02113a50 ambiguous
 gDonguruCollisionFile kind:bss addr:0x02113a60
 gDonguruModelFile kind:bss addr:0x02113a68
 @148 kind:bss addr:0x02113a70

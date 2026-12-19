@@ -69,6 +69,10 @@
 #define JUMP3D_SPAWN_SPREAD      0xc0
 #define JUMP3D_STEP_FRAME_A      0xc  /* animation frames on which the step sound plays */
 #define JUMP3D_STEP_FRAME_B      0x18
+#define JUMP3D_CMD_HIT           1 /* mCommand: the scene tapped this Mario */
+#define JUMP3D_CMD_HOLD          2 /* mCommand: the scene asks him to hold */
+#define JUMP3D_ANIM_WALL_JUMP    2 /* mAnimIdx: entry of sJump3DAnimTable played on a wall bounce (the wall jump) */
+#define JUMP3D_TURN_DIVISOR      2 /* UpdateAngle: he closes half of the remaining turn each frame, up to 22.5 degrees */
 
 static const int kWallX = 0x6c000;   /* mPos.x clamp: the arena walls */
 static const int kScreenYMax = 0xbc; /* past this mScreenY the Mario damps out */
@@ -586,7 +590,7 @@ void dMgJump3DMario_c::StateMove()
 {
     u16 st = mCommand;
 
-    if (st == 1) {
+    if (st == JUMP3D_CMD_HIT) {
         mCommand = 0;
         mVel.y = sJump3DBounceVy;
         if (mAnimIdx != 0)
@@ -596,7 +600,7 @@ void dMgJump3DMario_c::StateMove()
         EnterHit();
         return;
     }
-    if (st == 2) {
+    if (st == JUMP3D_CMD_HOLD) {
         mCommand = 0;
         EnterHold();
         return;
@@ -654,7 +658,7 @@ void dMgJump3DMario_c::StateMove()
         if (pos < -kWallX && mVel.x < 0) {
             mVel.x = -FX_MUL(mVel.x, FX32_CONST(0.8125));
             if (mVel.y > 0) {
-                mAnimIdx = 2;
+                mAnimIdx = JUMP3D_ANIM_WALL_JUMP;
                 mAnmModel.SetAnim((*sJump3DAnimTable[mAnimIdx]), ANIM_PLAY_ONCE, kAnimSpeed, 0);
                 mAnmModel.dExtFrameCtrl_c::currFrame = 0;
                 Sound_PlayBank1Panned(0, mAnimIdx, mPos.x);
@@ -662,7 +666,7 @@ void dMgJump3DMario_c::StateMove()
         } else if (pos > kWallX && mVel.x > 0) {
             mVel.x = -FX_MUL(mVel.x, FX32_CONST(0.8125));
             if (mVel.y > 0) {
-                mAnimIdx = 2;
+                mAnimIdx = JUMP3D_ANIM_WALL_JUMP;
                 mAnmModel.SetAnim((*sJump3DAnimTable[mAnimIdx]), ANIM_PLAY_ONCE, kAnimSpeed, 0);
                 mAnmModel.dExtFrameCtrl_c::currFrame = 0;
                 Sound_PlayBank1Panned(0, mAnimIdx, mPos.x);
@@ -671,10 +675,10 @@ void dMgJump3DMario_c::StateMove()
     }
 
     if (mVel.x > 0) {
-        UpdateAngle(mAngleY, DEG(56.25), 2, DEG(22.5));
+        UpdateAngle(mAngleY, DEG(56.25), JUMP3D_TURN_DIVISOR, DEG(22.5));
         return;
     }
-    UpdateAngle(mAngleY, -DEG(56.25), 2, DEG(22.5));
+    UpdateAngle(mAngleY, -DEG(56.25), JUMP3D_TURN_DIVISOR, DEG(22.5));
 }
 
 
@@ -765,7 +769,7 @@ void dMgJump3DMario_c::StateBounce()
     if (mPos.x < -kWallX && mVel.x < 0) {
         mVel.x = -FX_MUL(mVel.x, FX32_CONST(0.8125));
         if (mVel.y > 0) {
-            mAnimIdx = 2;
+            mAnimIdx = JUMP3D_ANIM_WALL_JUMP;
             mAnmModel.SetAnim((*sJump3DAnimTable[mAnimIdx]), ANIM_PLAY_ONCE, kAnimSpeed, 0);
             mAnmModel.dExtFrameCtrl_c::currFrame = 0;
             Sound_PlayBank1Panned(0, mAnimIdx, mPos.x);
@@ -773,20 +777,20 @@ void dMgJump3DMario_c::StateBounce()
     } else if (mPos.x > kWallX && mVel.x > 0) {
         mVel.x = -FX_MUL(mVel.x, FX32_CONST(0.8125));
         if (mVel.y > 0) {
-            mAnimIdx = 2;
+            mAnimIdx = JUMP3D_ANIM_WALL_JUMP;
             mAnmModel.SetAnim((*sJump3DAnimTable[mAnimIdx]), ANIM_PLAY_ONCE, kAnimSpeed, 0);
             mAnmModel.dExtFrameCtrl_c::currFrame = 0;
             Sound_PlayBank1Panned(0, mAnimIdx, mPos.x);
         }
     } else {
         u16 t = mCommand;
-        if (t == 1) {
+        if (t == JUMP3D_CMD_HIT) {
             mCommand = 0;
             mVel.y = sJump3DBounceVy;
             EnterHit();
             return;
         }
-        if (t == 2) {
+        if (t == JUMP3D_CMD_HOLD) {
             mCommand = 0;
             EnterHold();
             return;
@@ -794,9 +798,9 @@ void dMgJump3DMario_c::StateBounce()
     }
 
     if (mVel.x > 0)
-        UpdateAngle(mAngleY, DEG(56.25), 2, DEG(22.5));
+        UpdateAngle(mAngleY, DEG(56.25), JUMP3D_TURN_DIVISOR, DEG(22.5));
     else
-        UpdateAngle(mAngleY, -DEG(56.25), 2, DEG(22.5));
+        UpdateAngle(mAngleY, -DEG(56.25), JUMP3D_TURN_DIVISOR, DEG(22.5));
 }
 
 

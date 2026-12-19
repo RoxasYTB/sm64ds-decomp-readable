@@ -99,9 +99,9 @@ _ZTI16daObjRcBuranko_c kind:data(any) addr:0x02113a54
 _ZTS16daObjRcBuranko_c kind:data(any) addr:0x02113a60
 g_profile_RC_BURANKO kind:data(any) addr:0x02113a74 ambiguous
 _ZTV16daObjRcBuranko_c kind:data(any) addr:0x02113a98
-data_ov036_02113aa0 kind:data(any) addr:0x02113aa0 ambiguous
-data_ov036_02113abc kind:data(any) addr:0x02113abc ambiguous
-data_ov036_02113b10 kind:data(any) addr:0x02113b10 ambiguous
+daObjRcBuranko_c_vtblSlot2 kind:data(any) addr:0x02113aa0 ambiguous
+daObjRcBuranko_c_vtblSlot9 kind:data(any) addr:0x02113abc ambiguous
+daObjRcBuranko_c_vtblSlot30 kind:data(any) addr:0x02113b10 ambiguous
 sRcKaitendaiSpinStep kind:data(any) addr:0x02113b18
 sRcKaitendaiReverseSpinStep kind:data(any) addr:0x02113b1c
 _ZTI19daObjRc_Kaitendai_c kind:data(any) addr:0x02113b20
@@ -109,26 +109,26 @@ sRcKaitendaiResources kind:data(any) addr:0x02113b2c
 _ZTS19daObjRc_Kaitendai_c kind:data(any) addr:0x02113b38
 g_profile_RC_KAITEN kind:data(any) addr:0x02113b50 ambiguous
 _ZTV19daObjRc_Kaitendai_c kind:data(any) addr:0x02113b74
-data_ov036_02113b7c kind:data(any) addr:0x02113b7c ambiguous
-data_ov036_02113b80 kind:data(any) addr:0x02113b80 ambiguous
-data_ov036_02113b90 kind:data(any) addr:0x02113b90 ambiguous
+daObjRc_Kaitendai_c_vtblSlot2 kind:data(any) addr:0x02113b7c ambiguous
+daObjRc_Kaitendai_c_vtblSlot3 kind:data(any) addr:0x02113b80 ambiguous
+daObjRc_Kaitendai_c_vtblSlot7 kind:data(any) addr:0x02113b90 ambiguous
 _ZTI14daObjRc_Hane_c kind:data(any) addr:0x02113bf4
 _ZTS14daObjRc_Hane_c kind:data(any) addr:0x02113c00
-data_ov036_02113c08 kind:data(any) addr:0x02113c08 ambiguous
+daObjRc_Hane_c_typeNameTail0x8 kind:data(any) addr:0x02113c08 ambiguous
 g_profile_RC_HANE kind:data(any) addr:0x02113c14 ambiguous
 _ZTV14daObjRc_Hane_c kind:data(any) addr:0x02113c38
-data_ov036_02113c48 kind:data(any) addr:0x02113c48 ambiguous
+daObjRc_Hane_c_vtblSlot4 kind:data(any) addr:0x02113c48 ambiguous
 _ZTI16daObjRc_Tikuwa_c kind:data(any) addr:0x02113cb4
 _ZTS16daObjRc_Tikuwa_c kind:data(any) addr:0x02113cc0
-data_ov036_02113ccc kind:data(any) addr:0x02113ccc ambiguous
+daObjRc_Tikuwa_c_typeNameTail0xc kind:data(any) addr:0x02113ccc ambiguous
 g_profile_RC_TIKUWA kind:data(any) addr:0x02113cd4 ambiguous
 _ZTV16daObjRc_Tikuwa_c kind:data(any) addr:0x02113cf8
-data_ov036_02113d30 kind:data(any) addr:0x02113d30 ambiguous
+daObjRc_Tikuwa_c_vtblSlot14 kind:data(any) addr:0x02113d30 ambiguous
 sRcGuruguruAssets kind:data(any) addr:0x02113d78
 _ZTI18daObjRc_Guruguru_c kind:data(any) addr:0x02113d84
 _ZTS18daObjRc_Guruguru_c kind:data(any) addr:0x02113d90
 g_profile_RC_GURUGURU kind:data(any) addr:0x02113da8 ambiguous
-data_ov036_02113dc4 kind:data(any) addr:0x02113dc4 ambiguous
+g_profile_RC_GURUGURU_vtblHeader kind:data(any) addr:0x02113dc4 ambiguous
 _ZTV18daObjRc_Guruguru_c kind:data(any) addr:0x02113dcc
 _ZTI16daObjRc_Dorifu_c kind:data(any) addr:0x02113e4c
 _ZTS16daObjRc_Dorifu_c kind:data(any) addr:0x02113e58
@@ -140,8 +140,8 @@ sRcCarpetResources kind:data(any) addr:0x02113f58
 _ZTS15daObjRcCarpet_c kind:data(any) addr:0x02113f64
 g_profile_RC_CARPET kind:data(any) addr:0x02113f78 ambiguous
 _ZTV15daObjRcCarpet_c kind:data(any) addr:0x02113f9c
-data_ov036_02113ff4 kind:data(any) addr:0x02113ff4 ambiguous
-data_ov036_02114010 kind:data(any) addr:0x02114010 ambiguous
+daObjRcCarpet_c_vtblSlot22 kind:data(any) addr:0x02113ff4 ambiguous
+daObjRcCarpet_c_vtblSlot29 kind:data(any) addr:0x02114010 ambiguous
 gRcBurankoCollisionFile kind:bss addr:0x02114020
 gRcBurankoModelFile kind:bss addr:0x02114028
 @387 kind:bss addr:0x02114030

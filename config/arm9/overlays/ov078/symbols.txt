@@ -93,7 +93,7 @@ _ZTI12daBombking_c kind:data(any) addr:0x02126e0c
 _ZTS12daBombking_c kind:data(any) addr:0x02126e18
 g_profile_BOMBKING kind:data(any) addr:0x02126e28 ambiguous
 _ZTV12daBombking_c kind:data(any) addr:0x02126e4c
-data_ov078_02126ec8 kind:data(any) addr:0x02126ec8
+daBombking_c_vtblZeroPadding0x7c kind:data(any) addr:0x02126ec8
 gBombkingStruggleAnimationFile kind:bss addr:0x02126ee0
 gBombkingWalk1AnimationFile kind:bss addr:0x02126ee8
 gBombkingThrowAnimationFile kind:bss addr:0x02126ef0
@@ -121,7 +121,7 @@ sBombkingWalk1AnimationFileDtorNode kind:bss addr:0x02126fc0
 sBombkingWalk2AnimationFileDtorNode kind:bss addr:0x02126fcc
 sBombkingStartAnimationFileDtorNode kind:bss addr:0x02126fd8
 sHeldPlayerCarryOffsetsDtorNode kind:bss addr:0x02126fe4
-data_ov078_02126ff0 kind:bss addr:0x02126ff0
+sHeldPlayerCarryOffsetsRow1DtorNode kind:bss addr:0x02126ff0
 sKnockbackState kind:bss addr:0x02126ffc
 sIntroTalkState kind:bss addr:0x0212700c
 sActivateState kind:bss addr:0x0212701c
@@ -141,4 +141,4 @@ sDamagedState kind:bss addr:0x021270ec
 sWalkHomeState kind:bss addr:0x021270fc
 sInactiveState kind:bss addr:0x0212710c
 sHeldPlayerCarryOffsets kind:bss(size=0x18) addr:0x0212711c
-data_ov078_02127128 kind:bss(size=0x0) addr:0x02127128
+sHeldPlayerCarryOffsetsRow1 kind:bss(size=0x0) addr:0x02127128

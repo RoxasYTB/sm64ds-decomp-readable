@@ -118,44 +118,44 @@ sCaveArea2Objects kind:data(any) addr:0x02114350
 sCaveArea1Objects kind:data(any) addr:0x02114530
 sNewsLiftPlatformYaws kind:data(any) addr:0x02114740
 _ZTI17daObjCvNewsLift_c kind:data(any) addr:0x02114748
-data_ov021_02114750 kind:data(any) addr:0x02114750 ambiguous
+daObjCvNewsLift_c_typeinfoBase kind:data(any) addr:0x02114750 ambiguous
 _ZTS17daObjCvNewsLift_c kind:data(any) addr:0x02114754
 g_profile_CV_NEWS_LIFT kind:data(any) addr:0x02114768 ambiguous
 _ZTV17daObjCvNewsLift_c kind:data(any) addr:0x0211478c
-data_ov021_021147c4 kind:data(any) addr:0x021147c4 ambiguous
+daObjCvNewsLift_c_vtblSlot14 kind:data(any) addr:0x021147c4 ambiguous
 _ZTS9daGrock_c kind:data(any) addr:0x0211480c
 _ZTI9daGrock_c kind:data(any) addr:0x02114818
 g_profile_GORO_ROCK kind:data(any) addr:0x02114824 ambiguous
 _ZTV9daGrock_c kind:data(any) addr:0x02114848
-data_ov021_02114860 kind:data(any) addr:0x02114860 ambiguous
-data_ov021_02114874 kind:data(any) addr:0x02114874 ambiguous
-data_ov021_0211487c kind:data(any) addr:0x0211487c ambiguous
-data_ov021_0211488c kind:data(any) addr:0x0211488c ambiguous
-data_ov021_02114898 kind:data(any) addr:0x02114898 ambiguous
-data_ov021_021148b4 kind:data(any) addr:0x021148b4 ambiguous
-data_ov021_021148b8 kind:data(any) addr:0x021148b8 ambiguous
+daGrock_c_vtblSlot6 kind:data(any) addr:0x02114860 ambiguous
+daGrock_c_vtblSlot11 kind:data(any) addr:0x02114874 ambiguous
+daGrock_c_vtblSlot13 kind:data(any) addr:0x0211487c ambiguous
+daGrock_c_vtblSlot17 kind:data(any) addr:0x0211488c ambiguous
+daGrock_c_vtblSlot20 kind:data(any) addr:0x02114898 ambiguous
+daGrock_c_vtblSlot27 kind:data(any) addr:0x021148b4 ambiguous
+daGrock_c_vtblSlot28 kind:data(any) addr:0x021148b8 ambiguous
 _ZTI16daObjCvShutter_c kind:data(any) addr:0x021148c4
 sCvShutterResources kind:data(any) addr:0x021148d0
 _ZTS16daObjCvShutter_c kind:data(any) addr:0x021148dc
-data_ov021_021148e0 kind:data(any) addr:0x021148e0 ambiguous
+daObjCvShutter_c_typeNameTail0x4 kind:data(any) addr:0x021148e0 ambiguous
 g_profile_CV_SHUTTER kind:data(any) addr:0x021148f0 ambiguous
 _ZTV16daObjCvShutter_c kind:data(any) addr:0x02114914
 gCvNewsLiftModelFile kind:bss addr:0x021149a0
 gCvNewsLiftCollisionFile kind:bss addr:0x021149a8
 gCvLiftButtonModelFile kind:bss addr:0x021149b0
 gCvLiftButtonCollisionFile kind:bss addr:0x021149b8
-data_ov021_021149c0 kind:bss addr:0x021149c0
-data_ov021_021149cc kind:bss addr:0x021149cc
-data_ov021_021149d8 kind:bss addr:0x021149d8
-data_ov021_021149e4 kind:bss addr:0x021149e4
-data_ov021_021149f0 kind:bss addr:0x021149f0
-data_ov021_021149fc kind:bss addr:0x021149fc
-data_ov021_02114a08 kind:bss addr:0x02114a08
-data_ov021_02114a14 kind:bss addr:0x02114a14
+sCvNewsLiftModelFileDtorNode kind:bss addr:0x021149c0
+sNewsLiftPlatformOffsetsRow3DtorNode kind:bss addr:0x021149cc
+sNewsLiftPlatformOffsetsRow2DtorNode kind:bss addr:0x021149d8
+sCvLiftButtonModelFileDtorNode kind:bss addr:0x021149e4
+sCvLiftButtonCollisionFileDtorNode kind:bss addr:0x021149f0
+sNewsLiftPlatformOffsetsRow0DtorNode kind:bss addr:0x021149fc
+sNewsLiftPlatformOffsetsRow1DtorNode kind:bss addr:0x02114a08
+sCvNewsLiftCollisionFileDtorNode kind:bss addr:0x02114a14
 gNewsLiftPlatformOffsets kind:bss addr:0x02114a20
-data_ov021_02114a2c kind:bss addr:0x02114a2c
-data_ov021_02114a38 kind:bss addr:0x02114a38
-data_ov021_02114a44 kind:bss addr:0x02114a44
+gNewsLiftPlatformOffsetsRow1 kind:bss addr:0x02114a2c
+gNewsLiftPlatformOffsetsRow2 kind:bss addr:0x02114a38
+gNewsLiftPlatformOffsetsRow3 kind:bss addr:0x02114a44
 gCvGoroRockModelFile kind:bss addr:0x02114a50
 @887 kind:bss addr:0x02114a58
 gCvShutterCollisionFile kind:bss addr:0x02114a64

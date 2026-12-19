@@ -948,7 +948,7 @@
   ],
   "initialized_prefix_aliases": [
     {
-      "symbol": "data_ov032_021138d8",
+      "symbol": "g_profile_TD_FUTA_vtblHeader",
       "vtable": "_ZTV13daObjTdFuta_c"
     }
   ]

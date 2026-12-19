@@ -127,41 +127,41 @@ sFireLandArea0Objects kind:data(any) addr:0x021136f8
 sFlRingFiles kind:data(any) addr:0x02113cc8
 _ZTI14daObjFl_Ring_c kind:data(any) addr:0x02113cd4
 _ZTS14daObjFl_Ring_c kind:data(any) addr:0x02113ce0
-data_ov022_02113cec kind:data(any) addr:0x02113cec ambiguous
+daObjFl_Ring_c_typeNameTail0xc kind:data(any) addr:0x02113cec ambiguous
 g_profile_FL_RING kind:data(any) addr:0x02113cf4 ambiguous
 _ZTV14daObjFl_Ring_c kind:data(any) addr:0x02113d18
-data_ov022_02113d30 kind:data(any) addr:0x02113d30 ambiguous
-data_ov022_02113d90 kind:data(any) addr:0x02113d90 ambiguous
+daObjFl_Ring_c_vtblSlot6 kind:data(any) addr:0x02113d30 ambiguous
+daObjFl_Ring_c_vtblSlot30 kind:data(any) addr:0x02113d90 ambiguous
 _ZTI16daObjFl_Koma_D_c kind:data(any) addr:0x02113d98
 sFlKomaDResources kind:data(any) addr:0x02113da4
 _ZTS16daObjFl_Koma_D_c kind:data(any) addr:0x02113db0
 g_profile_FL_KOMA_D kind:data(any) addr:0x02113dc4 ambiguous
 _ZTV16daObjFl_Koma_D_c kind:data(any) addr:0x02113de8
-data_ov022_02113e00 kind:data(any) addr:0x02113e00 ambiguous
-data_ov022_02113e50 kind:data(any) addr:0x02113e50 ambiguous
+daObjFl_Koma_D_c_vtblSlot6 kind:data(any) addr:0x02113e00 ambiguous
+daObjFl_Koma_D_c_vtblSlot26 kind:data(any) addr:0x02113e50 ambiguous
 _ZTI15daObjFl_Block_c kind:data(any) addr:0x02113e68
-data_ov022_02113e6c kind:data(any) addr:0x02113e6c ambiguous
+daObjFl_Block_c_typeinfoNameAndBase kind:data(any) addr:0x02113e6c ambiguous
 _ZTS15daObjFl_Block_c kind:data(any) addr:0x02113e74
 g_profile_FL_BLOCK kind:data(any) addr:0x02113e88 ambiguous
 _ZTV15daObjFl_Block_c kind:data(any) addr:0x02113eac
-data_ov022_02113f20 kind:data(any) addr:0x02113f20 ambiguous
+daObjFl_Block_c_vtblSlot29 kind:data(any) addr:0x02113f20 ambiguous
 _ZTI16daObjFl_London_c kind:data(any) addr:0x02113f2c
 _ZTS16daObjFl_London_c kind:data(any) addr:0x02113f38
 g_profile_FL_LONDON kind:data(any) addr:0x02113f4c ambiguous
 _ZTV16daObjFl_London_c kind:data(any) addr:0x02113f70
 _ZTI16daObjFl_Seesaw_c kind:data(any) addr:0x02113ff0
-data_ov022_02113ff4 kind:data(any) addr:0x02113ff4 ambiguous
+daObjFl_Seesaw_c_typeinfoNameAndBase kind:data(any) addr:0x02113ff4 ambiguous
 _ZTS16daObjFl_Seesaw_c kind:data(any) addr:0x02113ffc
 g_profile_FL_SEESAW kind:data(any) addr:0x02114010 ambiguous
 _ZTV16daObjFl_Seesaw_c kind:data(any) addr:0x02114034
 _ZTI17daObjFl_Ukiyuka_c kind:data(any) addr:0x021140b4
-data_ov022_021140b8 kind:data(any) addr:0x021140b8 ambiguous
+daObjFl_Ukiyuka_c_typeinfoNameAndBase kind:data(any) addr:0x021140b8 ambiguous
 _ZTS17daObjFl_Ukiyuka_c kind:data(any) addr:0x021140c0
 sFlUkiyukaResources kind:data(any) addr:0x021140d4
 g_profile_FL_UKIYUKA kind:data(any) addr:0x021140ec ambiguous
 g_profile_FL_UKIYUKA_L kind:data(any) addr:0x02114108 ambiguous
 _ZTV17daObjFl_Ukiyuka_c kind:data(any) addr:0x0211412c
-data_ov022_0211417c kind:data(any) addr:0x0211417c ambiguous
+daObjFl_Ukiyuka_c_vtblSlot20 kind:data(any) addr:0x0211417c ambiguous
 _ZTI15daObjFl_UkiKi_c kind:data(any) addr:0x021141ac
 _ZTS15daObjFl_UkiKi_c kind:data(any) addr:0x021141b8
 g_profile_FL_UKI_KI kind:data(any) addr:0x021141cc ambiguous
@@ -171,21 +171,21 @@ sFlFallBlockResources kind:data(any) addr:0x0211427c
 _ZTS20daObjFl_Fall_Block_c kind:data(any) addr:0x02114288
 g_profile_FL_KUZURE kind:data(any) addr:0x021142a0 ambiguous
 _ZTV20daObjFl_Fall_Block_c kind:data(any) addr:0x021142c4
-data_ov022_0211433c kind:data(any) addr:0x0211433c ambiguous
+daObjFl_Fall_Block_c_vtblSlot30 kind:data(any) addr:0x0211433c ambiguous
 _ZTI15daObjFlMaruta_c kind:data(any) addr:0x02114344
 _ZTI13daObjMaruta_c kind:data(any) addr:0x02114350
 _ZTS13daObjMaruta_c kind:data(any) addr:0x0211435c
 _ZTS15daObjFlMaruta_c kind:data(any) addr:0x0211436c
 g_profile_FL_MARUTA kind:data(any) addr:0x02114380 ambiguous
 _ZTV15daObjFlMaruta_c kind:data(any) addr:0x021143a4
-data_ov022_021143fc kind:data(any) addr:0x021143fc ambiguous
+daObjFlMaruta_c_vtblSlot22 kind:data(any) addr:0x021143fc ambiguous
 sVolcanoCannonExecuteFlyPmf kind:data(any) addr:0x02114424
 sVolcanoCannonEnterFlyPmf kind:data(any) addr:0x0211442c
 _ZTI21daObj_volcanoCannon_c kind:data(any) addr:0x02114434
 _ZTS21daObj_volcanoCannon_c kind:data(any) addr:0x02114440
 g_profile_OBJ_VOLCANO_CANNON kind:data(any) addr:0x02114458 ambiguous
 _ZTV21daObj_volcanoCannon_c kind:data(any) addr:0x0211447c
-data_ov022_02114498 kind:data(any) addr:0x02114498 ambiguous
+daObj_volcanoCannon_c_vtblSlot7 kind:data(any) addr:0x02114498 ambiguous
 sVolcanoCannonZeroData kind:data(any) addr:0x021144f8
 gFlRingModelFile kind:bss addr:0x02114500
 gFlRingCollisionFile kind:bss addr:0x02114508
@@ -217,8 +217,8 @@ gFlUkiYukaModelFile kind:bss addr:0x021145e0
 @610 kind:bss addr:0x0211460c
 FloatingFloorLllBig_ClsnFile kind:bss addr:0x02114618
 FloatingFloorLllBig_ModelFile kind:bss addr:0x02114620
-data_ov022_02114628 kind:bss addr:0x02114628
-data_ov022_02114634 kind:bss addr:0x02114634
+sFloatingFloorLllBig_ClsnFileDtorNode kind:bss addr:0x02114628
+sFloatingFloorLllBig_ModelFileDtorNode kind:bss addr:0x02114634
 gFlKuzureCollisionFile kind:bss addr:0x02114640
 gFlKuzureModelFile kind:bss addr:0x02114648
 @357 kind:bss addr:0x02114650

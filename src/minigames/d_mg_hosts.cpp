@@ -29,6 +29,13 @@
 #define HOST_TURN_MAX_STEP       DEG(2.8125) /* ...at most this much */
 #define HOST_TURN_MAX_STEP_SLOW  DEG(1.40625)
 #define HOST_PATH_LAST           3
+#define HOST_CHEER_VOICE         3 /* voice of character slot 0 played with the presenter's surprised animation */
+#define HOST_SHUFFLE_SOUND_FRAME 4 /* frame of the shuffle animation that plays NCS_SE_MGM_C_SHUFFLE */
+#define HOST_DEAL_SOUND_FRAME    5 /* frame of the deal animation that plays NCS_SE_MGM_C_KUBARU */
+#define HOST_MAT_LIGHT0          1 /* material flags are POLYGON_ATTR bits: bit 0 enables light 0 */
+#define HOST_MAT_LIGHT1          2 /* bit 1 enables light 1 */
+#define HOST_DEALER_MAT_DURING_THROW   1 /* dealer material shown only while the throw animation plays */
+#define HOST_DEALER_MAT_OUTSIDE_THROW  2 /* dealer material hidden during the throw, shown again after it */
 
 #include "types.h"
 #include "dFdBrightness_c.h"
@@ -518,7 +525,7 @@ int Presenter::Load() {
     if (!mFace.SetFile(faceFile, 1, -1))
         return 0;
 
-    mFace.SetMaterialFlags(2);
+    mFace.SetMaterialFlags(HOST_MAT_LIGHT1);
 
     dExtAnmTexPat_c::Prepare(*faceFile, *(BTP_File *)mWaitTexSeq.filePtr);
     dExtAnmTexPat_c::Prepare(*faceFile, *(BTP_File *)mMistakeTexSeq.filePtr);
@@ -648,9 +655,9 @@ void Presenter::Draw() {
     mTexSeq.Update(*components);
     mTexAnim.Update(*components);
     materials[0x41] -= mSway[2]; /* material 0x41, 0x42, 0x4d and 0x4e: texture offsets of the sway */
-    materials[0x42] += mSway[3];
-    materials[0x4d] += mSway[0];
-    materials[0x4e] += mSway[1];
+    materials[0x42] += mSway[3]; /* material 0x42: offset by mSway[3] */
+    materials[0x4d] += mSway[0]; /* material 0x4d: offset by mSway[0] */
+    materials[0x4e] += mSway[1]; /* material 0x4e: offset by mSway[1] */
     mFace.Render(0);
     mBack.Render(&sPresenterScale);
 }
@@ -735,7 +742,7 @@ void Presenter::StateMistake() {
 
 void Presenter::PlayCheer() {
     if ((mQuiet) == 0) {
-        PlayCharVoice2D(0, 3);
+        PlayCharVoice2D(0, HOST_CHEER_VOICE);
     }
     mFace.SetAnim(*(BCA_File *)mSurprisedAnim.filePtr, HOST_BLEND_FRAMES, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
     mTexSeq.SetFile(*(BTP_File *)mSurprisedTexSeq.filePtr, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
@@ -776,7 +783,7 @@ void Presenter::StateLoseStart() {
 
 void Presenter::PlayCheerLoop() {
     if (mQuiet == 0) {
-        PlayCharVoice2D(0, 3);
+        PlayCharVoice2D(0, HOST_CHEER_VOICE);
     }
     mFace.SetAnim(*(BCA_File *)mSurprisedAnim.filePtr, HOST_BLEND_FRAMES, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
     mTexSeq.SetFile(*(BTP_File *)mSurprisedTexSeq.filePtr, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
@@ -831,7 +838,7 @@ void Mascot::Load() {
     mModel.SetFile(f, 1, -1);
     dExtFrameCtrl_c::LoadFile(mWaitAnimFile);
     mModel.SetAnim(*(BCA_File *)mWaitAnimFile.filePtr, 0, ANIM_LOOP, FX32_CONST(0.5), 0);
-    mModel.HideMaterial(7, 0);
+    mModel.HideMaterial(7, 0); /* material 7 of kino_d.bmd is hidden from the start */
     mPos.x = FX32_CONST(13);
     mPos.y = 0;
     mPos.z = 0;
@@ -991,16 +998,16 @@ int Dealer::Load() {
     mRot[1] = gZeroRotation.y;
     mRot[2] = gZeroRotation.z;
     mDealCounter = 0;
-    mModel.HideMaterial(1, 0);
+    mModel.HideMaterial(HOST_DEALER_MAT_DURING_THROW, 0);
     PlayIdle();
     file = mTableData;
     if (file == 0 || mTable.SetFile((BMD_File *)file, 1, -1) == 0) {
         return 0;
     }
     materials = mTable.data.materials;
-    materials[0].flags &= ~1;
-    materials[5].flags &= ~1;
-    materials[4].flags |= 2;
+    materials[0].flags &= ~HOST_MAT_LIGHT0;
+    materials[5].flags &= ~HOST_MAT_LIGHT0; /* table material 5: light 0 off, as for material 0 */
+    materials[4].flags |= HOST_MAT_LIGHT1; /* table material 4: gains light 1 (its emission is the fixed grey set in Draw) */
     mWalker.Load();
     mLampTimer = 0;
     mLampPattern = 1;
@@ -1062,7 +1069,7 @@ void Dealer::Draw() {
 
     mTable.SetMaterialEmissionColor(0, (unsigned short)(lamp[0] | (lamp[1] << 5) | (lamp[2] << 10)));
     mTable.SetMaterialEmissionColor(4, GX_RGB(24, 24, 24)); /* the table's fixed grey emission */
-    mTable.SetMaterialEmissionColor(5, (unsigned short)(lamp[1] | (lamp[2] << 5) | (lamp[0] << 10)));
+    mTable.SetMaterialEmissionColor(5, (unsigned short)(lamp[1] | (lamp[2] << 5) | (lamp[0] << 10))); /* material 5: the lamp channels rotated one place against material 0 */
 
     mModel.Render(0);
     mWalker.Draw();
@@ -1072,7 +1079,7 @@ void Dealer::Draw() {
 }
 
 void Dealer::PlayIdle() {
-    if (mHand == 1) {
+    if (mHand == DEALER_HAND_LOSE_FIRST) {
         mModel.SetAnim(*(BCA_File *)mDealWaitAnim.filePtr, 0, ANIM_LOOP, FX32_CONST(0.5), 0);
         if (mDealSoundPlayed == 0) {
             Sound::PlayBank2_2D(NCS_SE_MGM_L_PROMPT);
@@ -1131,7 +1138,7 @@ void Dealer::StateShuffle() {
         }
     }
 
-    if (!mModel.WillHitFrame(4))
+    if (!mModel.WillHitFrame(HOST_SHUFFLE_SOUND_FRAME))
         return;
 
     Sound::PlayBank2_2D(NCS_SE_MGM_C_SHUFFLE);
@@ -1182,7 +1189,7 @@ void Dealer::StateDeal() {
                     Sound::PlayBank2_2D(NCS_SE_MGM_L_PROMPT);
                     mDealSoundPlayed = 1;
                     return;
-                } else if (state == 2) {
+                } else if (state == DEALER_HAND_DEAL_END2) {
                     mModel.SetAnim(*(BCA_File *)mDealEnd2Anim.filePtr, 0, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
                     if (mDealSoundPlayed != 0)
                         return;
@@ -1198,7 +1205,7 @@ void Dealer::StateDeal() {
 
         if (mDealCounter == 0)
             return;
-        if (!mModel.WillHitFrame(5))
+        if (!mModel.WillHitFrame(HOST_DEAL_SOUND_FRAME))
             return;
         Sound::PlayBank2_2D(NCS_SE_MGM_C_KUBARU);
         *mDealCounter += 1;
@@ -1233,7 +1240,7 @@ void Dealer::StateReveal() {
                     Sound::PlayBank2_2D(NCS_SE_MGM_L_PROMPT);
                     mDealSoundPlayed = 1;
                     return;
-                } else if (hand == 2) {
+                } else if (hand == DEALER_HAND_DEAL_END2) {
                     mModel.SetAnim(*(BCA_File *)mDealEnd2Anim.filePtr, 0, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
                     if (mDealSoundPlayed != 0)
                         return;
@@ -1247,7 +1254,7 @@ void Dealer::StateReveal() {
             }
         }
 
-        if (mDealCounter != 0 && mModel.WillHitFrame(5)) {
+        if (mDealCounter != 0 && mModel.WillHitFrame(HOST_DEAL_SOUND_FRAME)) {
             Sound::PlayBank2_2D(NCS_SE_MGM_C_KUBARU);
             *mDealCounter += 1;
         }
@@ -1272,8 +1279,8 @@ int Dealer::IsAnimDone() {
 
 void Dealer::StartSwap() {
     mModel.SetAnim(*(BCA_File *)mThrowAnim.filePtr, 0, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
-    mModel.HideMaterial(2, 0);
-    mModel.ShowMaterial(1, 0);
+    mModel.HideMaterial(HOST_DEALER_MAT_OUTSIDE_THROW, 0);
+    mModel.ShowMaterial(HOST_DEALER_MAT_DURING_THROW, 0);
     mState = &Dealer::StateSwap;
 }
 
@@ -1284,8 +1291,8 @@ void Dealer::StateSwap() {
     }
     /* 0x6c is the dExtFrameCtrl_c inside mModel (its +0x50). */
     if (mModel.file == (BCA_File *)mThrowAnim.filePtr && mModel.Finished()) {
-        mModel.HideMaterial(1, 0);
-        mModel.ShowMaterial(2, 0);
+        mModel.HideMaterial(HOST_DEALER_MAT_DURING_THROW, 0);
+        mModel.ShowMaterial(HOST_DEALER_MAT_OUTSIDE_THROW, 0);
         return;
     }
     if (mModel.WillHitFrame(HOST_THROW_SOUND_FRAME))
@@ -1293,7 +1300,7 @@ void Dealer::StateSwap() {
 }
 
 void Dealer::PlayLose() {
-    if (mHand == 1) {
+    if (mHand == DEALER_HAND_LOSE_FIRST) {
         mModel.SetAnim(*(BCA_File *)mDealEndAnim.filePtr, 0, ANIM_PLAY_ONCE, FX32_CONST(0.5), 0);
     } else {
         Sound::PlayBank2_2D(NCS_SE_MGM_L_LOSE);

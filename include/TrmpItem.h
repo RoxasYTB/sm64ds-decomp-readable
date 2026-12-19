@@ -10,6 +10,21 @@ struct VecFx32;
 
 struct TrampolineObjectCallbacks;
 
+/* TrmpItem::mMotionKind values */
+#define TRMP_MOTION_STILL         0
+#define TRMP_MOTION_PATROL        1
+#define TRMP_MOTION_BOB           2
+#define TRMP_MOTION_SPIN          3
+#define TRMP_MOTION_SWAY          4
+#define TRMP_MOTION_SPIN_SWAY     5
+#define TRMP_MOTION_HOVER         6
+#define TRMP_MOTION_SPIN_HOVER    7
+#define TRMP_MOTION_SPIN_DRIFT    8
+/* TrmpItem::mSizeIdx values: which of the three ring models the item uses */
+#define TRMP_ITEM_RING_A          0
+#define TRMP_ITEM_RING_B          1
+#define TRMP_ITEM_RING_C          2
+
 /* TrmpItem, one of Trampoline2's floating rings (its three models are
  * ASSET_RINGA/B/C_BMD, sTrmpItemRing*ModelFile): the 0x1d0-byte record whose
  * methods in src/minigames/d_mg_trmp_lines.cpp spawn, move and draw it (the scene

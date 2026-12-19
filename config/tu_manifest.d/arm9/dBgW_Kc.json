@@ -150,7 +150,7 @@
   ],
   "bss": [
     {
-      "symbol": "data_020a0ce0",
+      "symbol": "gKcScratchPcDtorNode",
       "address": "0x020a0ce0",
       "size": "0xc",
       "evidence": "compiler-generated destructor-registration node for gKcScratchPc (mwcc emits it as @101); retail __sinit_02074fe4 passes it as the third __register_global_object argument",
@@ -169,7 +169,7 @@
     "Deferred codegen emits D2,D0,D1 for the destructor and C1,C2 for the constructor in that fixed order, and plain members in reverse source order, so the promoted file defines ctor and dtor first and then walks the ROM run backwards. All five lifecycle variants are cartridge-retained here: derived classes dBgW_KcMbg and dBgW_KcMbgSclY construct through C2/D2.",
     "func_020396dc keeps its func_ name: a free worker the class's own ITCM overrides call by raw address, not a vtable slot. The three normal-Y/divisor guards at 0x02039794..0x020397dc are now the static KCL predicates ClassifyNormalY, IsWallNormal and IsNearZeroDivisor.",
     "The DetectClsn triple, the GetNormal/GetTriangleOrigin/GetSurfaceInfo slots and the GetUnkOctreeY/GetOctreeOriginY const members are ITCM-resident (0x01ffb07c..0x01ffd97c) and live in the sibling TU src/engine/collision/d_bg_w_kc_itcm.cpp under config/arm9/itcm/ -- the same class, split the way the cartridge splits it.",
-    "Static initializer folded: gKcScratchPc, the dBgPc the ITCM DetectClsn overrides fill per triangle, is now defined in this TU (it was built by the handwritten src/unnamed/arm9/0207/__sinit_02074fe4.c and declared only in d_bg_w_kc_itcm.cpp). mwcc emits __sinit_d_bg_w_kc.cpp, its .ctor word and the registration node; all of it plus the object's .bss is byte- and relocation-identical to retail. The node is renamed from the emitted @101 back to its configured data_020a0ce0, because every @NNN this file can emit is already defined in another module.",
+    "Static initializer folded: gKcScratchPc, the dBgPc the ITCM DetectClsn overrides fill per triangle, is now defined in this TU (it was built by the handwritten src/unnamed/arm9/0207/__sinit_02074fe4.c and declared only in d_bg_w_kc_itcm.cpp). mwcc emits __sinit_d_bg_w_kc.cpp, its .ctor word and the registration node; all of it plus the object's .bss is byte- and relocation-identical to retail. The node is renamed from the emitted @101 back to its configured gKcScratchPcDtorNode, because every @NNN this file can emit is already defined in another module.",
     "Collision property member calls replace local helper declarations. Reconciled 1 compiler-local source identities after complete before/after objects proved equal allocated payloads/types/flags/sizes/alignments, symbol attributes/order and relocation destinations (21 sections, 43 relocations). Retail destination identities are unchanged; see notes/collision-readability-1027.md.",
     "INTACT-OBJECT .data 0x020993bc..0x02099410 is this key function own RTTI: _ZTS (0x9), _ZTI (0xc, si-class, base _ZTI4dBgW), and _ZTV (public 0x020993dc, storage 0x020993d4, bias 8, size 0x3c). The dBgW base records stay canonical-import at 0x02099370 and 0x02099378."
   ],
@@ -383,7 +383,7 @@
       "evidence": "mwcc emits the ctor-table object local; DSD exposes owned symbols globally and cannot encode a local symbols.txt entry"
     },
     {
-      "symbol": "data_020a0ce0",
+      "symbol": "gKcScratchPcDtorNode",
       "from": "STB_LOCAL",
       "to": "STB_GLOBAL",
       "evidence": "compiler-local destructor-registration node is a configured initializer relocation destination at 0x020a0ce0"
@@ -392,7 +392,7 @@
   "defined_symbol_renames": [
     {
       "from": "@96",
-      "to": "data_020a0ce0",
+      "to": "gKcScratchPcDtorNode",
       "evidence": "compiler temp: the destructor-registration node for gKcScratchPc. mwcc numbers it @101 here, and every source position in this file gives a number another module already defines (@101 ov095, @147 ov025, and so on), so it keeps its existing configured address name Re-keyed from @102 to @90 when the class-scope operator delete members that forwarded to Memory::operator_delete2 gave way to the global operator delete at its real address (include/ headers lost their inline bodies) (measured from the compiled object). Re-keyed from @90 to @96 when Vector3 gained a memberwise copy constructor and a VecFx32 base (measured from the compiled object: paired by de-numbered name, section, value, size and type)."
     }
   ],
@@ -442,7 +442,7 @@
       "source": "0x02075018",
       "type": "R_ARM_ABS32",
       "kind": "load",
-      "symbol": "data_020a0ce0",
+      "symbol": "gKcScratchPcDtorNode",
       "addend": 0,
       "target_module": "arm9",
       "target_address": "0x020a0ce0"

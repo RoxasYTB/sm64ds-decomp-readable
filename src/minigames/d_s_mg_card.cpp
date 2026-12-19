@@ -95,6 +95,10 @@
 #define CARD_OAM_PALETTE_MASK    0xf000 /* attr2 palette number */
 #define CARD_OAM_TMPL_END        0xffff /* the attr3 that ends the template table */
 #define CARD_BLINK_BIT           8    /* mFrameCounter bit that flashes the marked cards */
+#define CARD_PAIR_SIZE           2 /* cards of one face that make a pair */
+#define CARD_HIGHLIGHT_NONE      0 /* index into sCardPayoutHighlightSprites[face]: row not highlighted, */
+#define CARD_HIGHLIGHT_PLAYER    1 /* highlighted for the player's hand, */
+#define CARD_HIGHLIGHT_DEALER    2 /* highlighted for the dealer's hand */
 #define CARD_HUD_BLINK_BIT       0x10 /* mFrameCounter bit that alternates the rank-row highlights */
 #define CARD_TOUCH_X_MIN         8    /* a tap grabs a card when (tap - card pos) is within [8, 0x28] in x ... */
 #define CARD_TOUCH_X_END         0x29
@@ -402,11 +406,11 @@ void dScMgCard_c::OnDealDone() {
     if (x < 5) { /* the bet-raise tier steps up every 5 points of mHudScore */
         v = 1;
     } else if (x < 10) { /* tier 2 from 5, 3 from 10, 4 from 15 points */
-        v = 2;
-    } else if (x < 15) {
-        v = 3;
-    } else {
-        v = 4;
+        v = 2; /* bet tier 2 */
+    } else if (x < 15) { /* mHudScore 10 to 14 */
+        v = 3; /* bet tier 3 */
+    } else { /* 15 and above */
+        v = 4; /* bet tier 4 */
     }
     MgCoins_RaiseBet(v);
 }
@@ -1045,10 +1049,10 @@ int dScMgCard_c::EvaluateHand(const dMgCardObj_c *hand, s16 *out)
 
     switch (bestCount) {
     case 2: /* a pair */
-        result = (nextCount == 2) ? CARD_RANK_TWO_PAIR : CARD_RANK_PAIR;
+        result = (nextCount == CARD_PAIR_SIZE) ? CARD_RANK_TWO_PAIR : CARD_RANK_PAIR;
         break;
     case 3: /* three of a face */
-        result = (nextCount == 2) ? CARD_RANK_FULL_HOUSE : CARD_RANK_THREE_OF_KIND;
+        result = (nextCount == CARD_PAIR_SIZE) ? CARD_RANK_FULL_HOUSE : CARD_RANK_THREE_OF_KIND;
         break;
     case 4: /* four of a face */
         result = CARD_RANK_FOUR_OF_KIND;
@@ -1454,11 +1458,11 @@ void dScMgCard_c::RenderHud()
             int highlight = 0;
             if ((i == mDealerHandFace && i == mPlayerHandFace) ||
                 (i == mDealerHandFace2 && i == mPlayerHandFace2)) {
-                if (mFrameCounter & CARD_HUD_BLINK_BIT) highlight = 1; else highlight = 2;
+                if (mFrameCounter & CARD_HUD_BLINK_BIT) highlight = CARD_HIGHLIGHT_PLAYER; else highlight = CARD_HIGHLIGHT_DEALER;
             } else if (i == mDealerHandFace || i == mDealerHandFace2) {
-                if (mFrameCounter & CARD_HUD_BLINK_BIT) highlight = 2;
+                if (mFrameCounter & CARD_HUD_BLINK_BIT) highlight = CARD_HIGHLIGHT_DEALER;
             } else if (i == mPlayerHandFace || i == mPlayerHandFace2) {
-                if (mFrameCounter & CARD_HUD_BLINK_BIT) highlight = 1;
+                if (mFrameCounter & CARD_HUD_BLINK_BIT) highlight = CARD_HIGHLIGHT_PLAYER;
             }
             Hud_RenderSprite(sCardPayoutHighlightSprites[i][highlight], CARD_PAYOUT_X, y, -1, -1);
             y -= CARD_PAYOUT_ROW_STEP;

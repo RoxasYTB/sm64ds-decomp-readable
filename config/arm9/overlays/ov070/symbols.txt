@@ -103,8 +103,8 @@ sKrpaIdleBoneTracks kind:data(any) addr:0x0212259c
 sKrpaSpitBoneTracks kind:data(any) addr:0x021225e4
 sKrpaSpitRotationKeys kind:data(any) addr:0x0212262c
 sKrpaScaleTranslationKeys kind:data(any) addr:0x021226bc
-data_ov070_021227d8 kind:data(any) addr:0x021227d8
-data_ov070_02122968 kind:data(any) addr:0x02122968
+sKrpaIdleScaleKeys kind:data(any) addr:0x021227d8
+sKrpaIdleTranslationKeys kind:data(any) addr:0x02122968
 __sinit_d_a_propeller_heyho.cpp kind:function(arm,size=0x284) addr:0x02122afc
 __sinit_d_a_brq.cpp kind:function(arm,size=0x1b0) addr:0x02122d80
 __sinit_d_a_krpa.cpp kind:function(arm,size=0x100) addr:0x02122f30
@@ -129,8 +129,8 @@ _ZTI19daPropeller_Heyho_c kind:data(any) addr:0x02123120
 _ZTS19daPropeller_Heyho_c kind:data(any) addr:0x0212312c
 g_profile_PROPELLER_HEYHO kind:data(any) addr:0x02123144 ambiguous
 _ZTV19daPropeller_Heyho_c kind:data(any) addr:0x02123168
-data_ov070_02123184 kind:data(any) addr:0x02123184 ambiguous
-data_ov070_021231a0 kind:data(any) addr:0x021231a0 ambiguous
+daPropeller_Heyho_c_vtblSlot7 kind:data(any) addr:0x02123184 ambiguous
+daPropeller_Heyho_c_vtblSlot14 kind:data(any) addr:0x021231a0 ambiguous
 sBrqElecTexMaterialName kind:data(any) addr:0x021231e4
 sBrqElecTexAnimation kind:data(any) addr:0x021231f4
 sEnterCooldownStatePmf kind:data(any) addr:0x0212320c
@@ -202,4 +202,4 @@ gKeronpaModelFile kind:bss addr:0x02123698
 @676 kind:bss addr:0x021236a0
 sKrpaStates kind:bss addr:0x021236ac
 sKpFrStates kind:bss addr:0x021236ec
-data_ov070_0212370c kind:bss addr:0x0212370c
+sKpFrStatesBssTail kind:bss addr:0x0212370c
