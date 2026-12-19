@@ -786,7 +786,7 @@ void daTrs_c::UpdateScriptedPathBoo() {
         ApproachLinear(this->mHorzSpeed, 0, FX32_CONST(9));
         target = Vector3(-FX32_CONST(1000), 0, -FX32_CONST(4000));
         this->mTargetAngleY = Vec3_HorzAngle(&this->mPos, &target);
-        r4 = 0x1000;
+        r4 = FX32_CONST(1);
         if (this->mAngle.y == this->mTargetAngleY && this->mHorzSpeed == 0) {
             this->mState++;
         }
@@ -807,7 +807,7 @@ void daTrs_c::UpdateScriptedPathBoo() {
     case PATH_BOO_STATE_FLY_AWAY:
         ApproachLinear(this->mHorzSpeed, FX32_CONST(58), FX32_CONST(1.5));
         target = Vector3(-FX32_CONST(1000), 0, 0xfea84000);
-        r4 = 0x1000;
+        r4 = FX32_CONST(1);
         if (this->mPos.z < -FX32_CONST(5000)) {
             this->mState++;
         }
@@ -2189,7 +2189,7 @@ void daTrs_c::ChaseMario(int a1, short a2, int a3) {
             if (st == TRS_VARIANT_BIG_KEY || st == 9)
                 thresh = 0x7fffffff;
             else
-                thresh = 0x5dc000;
+                thresh = FX32_CONST(1500);
         }
 
         if (gCurrentSublevel == SUBLEVEL_MAIN_GARDEN &&
@@ -2594,11 +2594,11 @@ int daTrs_c::ShouldBeActive() {
     int r4;
     int v;
     if (IsActorID(this, TRS_ID_BOSS_TERESA) && this->mVariant != TRS_VARIANT_BIG_KEY) {
-        r4 = 0x2e6000;
+        r4 = FX32_CONST(742);
     } else {
         v = this->mVariant;
         if (v == 9) r4 = 0x7fffffff;
-        else r4 = 0x5dc000;
+        else r4 = FX32_CONST(1500);
     }
     v = this->mVariant;
     if (v == TRS_VARIANT_BIG_MERRY_GO_ROUND || v == 1) {

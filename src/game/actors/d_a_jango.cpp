@@ -557,7 +557,7 @@ int daJango_c::UpdateFlyPathState() {
     len = VEC_Mag(&diff);
     /* len == 0 is already covered by len <= 0x14000, but the ROM keeps
        it as a test of its own. */
-    if (len == 0 || len <= 0x14000) {
+    if (len == 0 || len <= FX32_CONST(20)) {
         mPathPickTick = 7;
         if (mSilverStarFlag == 2 || (u8)(s8)(gCurrentSublevel - 0x18) <= 1) {
             mPathNodeIndex++;

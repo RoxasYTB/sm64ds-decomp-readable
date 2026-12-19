@@ -375,12 +375,12 @@ void daObjPowerUpItem_c::DropShadow() {
         return;
     mShadowMat = mOpenModel.mat4x3;
     mShadowMat.t.y = mGroundY >> 3;
-    r3 = 0x78000;
+    r3 = FX32_CONST(120);
     if (mState == FLOWER_STATE_LAUNCHED) {
         int d = mPos.y - mGroundY;
         if (d <= FX32_CONST(1)) d = FX32_CONST(1);
         r3 = FX32_CONST(100) - FX_MUL(d, 0x180);
-        if (r3 < 0x3c000) r3 = 0x3c000;
+        if (r3 < FX32_CONST(60)) r3 = FX32_CONST(60);
     }
     DropShadowRadHeight(mShadowModel, mShadowMat, r3, FX32_CONST(60), OBJ_POWER_UP_ITEM_SHADOW_ALPHA);
 }

@@ -984,9 +984,9 @@ Vector3 daKuriKing_c::GoombaSpawnPos(int n_) {
         if (mode == 3) {
             scale = FX32_CONST(1350.0);
         } else if (mode == 2) {
-            scale = quo * FX32_CONST(180) + 0x4ec000;
+            scale = quo * FX32_CONST(180) + FX32_CONST(1260);
         } else {
-            scale = quo * FX32_CONST(180) + 0x438000;
+            scale = quo * FX32_CONST(180) + FX32_CONST(1080);
         }
 
         q = mScale.x / 0x1000;
@@ -1210,9 +1210,9 @@ void daKuriKing_c::HandleCylinderHits() {
                                                          0x600) +
                                                     (this->mWalkAngle + this->mMaxWalkSpeed))) >>
                                         4;
-                                    v0.x = FX_MUL(FX_SinIdx(k), 0x546000LL);
+                                    v0.x = FX_MUL(FX_SinIdx(k), FX32_CONST(1350));
                                     v0.y += FX32_CONST(50);
-                                    v0.z = FX_MUL(FX_CosIdx(k), 0x546000LL);
+                                    v0.z = FX_MUL(FX_CosIdx(k), FX32_CONST(1350));
                                     this->mMegaMushroomID =
                                         dActor_c::Spawn(ACTOR_SCALEUP_KINOKO, 0, v0, 0, this->mAreaId, -1)
                                             ->uniqueID;
@@ -1507,7 +1507,7 @@ int daKuriKing_c::Behavior()
     }
 
     t = FX_MUL(mWalkSpeed, 0x646);
-    u = FX_MUL(t, 0x546000);
+    u = FX_MUL(t, FX32_CONST(1350));
     mGoombaTargetSpeed = u < 0 ? -u : u;
 
     /* The camera frames the main boss (not param1 0x1111) every frame

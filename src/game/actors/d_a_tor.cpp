@@ -275,9 +275,9 @@ int daTor_c::InitResources()
     {
         unsigned int t = param1 & 0xff;
         if (t == 0xff)
-            mChaseRange = 0x5dc000;
+            mChaseRange = FX32_CONST(1500);
         else
-            mChaseRange = t * 0x64000;
+            mChaseRange = t * FX32_CONST(100);
     }
     mParticleHandle0 = 0;
     mParticleHandle1 = 0;

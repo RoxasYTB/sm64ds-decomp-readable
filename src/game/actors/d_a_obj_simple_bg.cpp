@@ -132,22 +132,22 @@ int daObjSimpleBg_c::Behavior() {
     int range = 0;
     switch (actorID) {
     case ACTOR_BK_TOWER:
-        range = 0x900000;
+        range = FX32_CONST(2304);
         break;
     case ACTOR_KI_HASIRA_DAI:
-        range = 0x600000;
+        range = FX32_CONST(1536);
         break;
     case ACTOR_KI_IWA:
-        range = 0x600000;
+        range = FX32_CONST(1536);
         break;
     case ACTOR_DOKAN:
-        range = 0x600000;
+        range = FX32_CONST(1536);
         break;
     case ACTOR_MC_DODAI:
-        range = 0x300000;
+        range = FX32_CONST(768);
         break;
     case ACTOR_MC_HAZAD:
-        range = 0x300000;
+        range = FX32_CONST(768);
         break;
     }
     if (IsGameMode(1)) {

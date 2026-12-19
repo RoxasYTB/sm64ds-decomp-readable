@@ -149,7 +149,7 @@ void daMoray_c::UpdateHitCylinders() {
     out.y = 0;
     out.z = 0;
 
-    r4 = 0x52000;
+    r4 = FX32_CONST(82);
 
     if (gCurrentStarId == 1 && this->mState != &sPathSwimState) {
         vb.y = -FX32_CONST(296);
@@ -175,7 +175,7 @@ void daMoray_c::UpdateHitCylinders() {
 
     idx = this->mCylSegment;
     if (idx == 5)
-        r4 = 0xb8000;
+        r4 = FX32_CONST(184);
     vb.y = 0;
     vb.x = 0;
     vb.z = 0;
@@ -280,7 +280,7 @@ int daMoray_c::StatePathSwimMain() {
 
     Vec3_Sub(&diff, &this->mPos, &node);
     len = VEC_Mag(&diff);
-    if (len == 0 || len <= 0xa000) {
+    if (len == 0 || len <= FX32_CONST(10)) {
         if (this->mVariant == 1 && this->mPathNodeIndex == 0) {
             this->mPathNodeIndex = 1;
             SetState(&sRetreatState);

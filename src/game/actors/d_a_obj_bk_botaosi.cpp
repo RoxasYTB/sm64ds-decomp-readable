@@ -159,7 +159,7 @@ void daObjBk_Botaosi_c::UpdateShadow() {
     u16 yaw;
     int lean = 0;
     int sine = FX_SinIdx((u16)mAngle.x >> 4);
-    int tilt = FX_MUL(sine, 0x7d0000);
+    int tilt = FX_MUL(sine, FX32_CONST(2000));
     yaw = DEG(180);
     if (tilt <= 0) {
         yaw += DEG(180);

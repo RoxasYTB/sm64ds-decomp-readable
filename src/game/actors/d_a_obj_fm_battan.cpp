@@ -179,7 +179,7 @@ void daObjFm_Battan_c::UpdateModelTransform() {
 void daObjFm_Battan_c::UpdateShadow() {
     int tableIndex = (u16)mAngle.x >> 4;
     int sinX = FX_SinIdx(tableIndex);
-    int depth = FX_MUL(sinX, 0x49c000);
+    int depth = FX_MUL(sinX, FX32_CONST(1180));
 
     Matrix4x3_FromRotationY(&mShadowMat, mAngle.y);
     mShadowMat.t.x = mPos.x >> 3;

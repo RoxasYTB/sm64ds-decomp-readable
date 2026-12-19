@@ -61,7 +61,7 @@ void daObjCtMecha09_c::UpdateShadow() {
     int d = mPos.y - mGroundY;
     if (d < 0)
         d = -d;
-    if (d > 0x7d0000)
+    if (d > FX32_CONST(2000))
         return;
     Matrix4x3_FromRotationY(&mShadowMat, mAngle.y);
     mShadowMat.t.x = mPos.x >> 3;

@@ -664,13 +664,13 @@ void daPgBby_c::CheckRespawn() {
     Vector3 out;
     Vector3 scaledPos;
     if (mStateId == STATE_WALK_TO_MOTHER) return;
-    if ((unsigned)mPos.y > (unsigned)(-0x1800000)) {
+    if ((unsigned)mPos.y > (unsigned)(-FX32_CONST(6144))) {
         if (Vec3_Dist(&mSpawnPos, &mPos) < FX32_CONST(400))
             return;
         if (DecIfAbove0_Short(&mRespawnTimer) != 0) return;
     }
     Vec3_Asr(&scaledPos, &mSpawnPos, PG_BBY_POS_SHIFT);
-    if (gClipper.TransformAndClip(gViewMtx, scaledPos, FX32_CONST(31.25), out) <= 0xc350000)
+    if (gClipper.TransformAndClip(gViewMtx, scaledPos, FX32_CONST(31.25), out) <= FX32_CONST(50000))
         return;
     mPos.x = mSpawnPos.x;
     mPos.y = mSpawnPos.y;

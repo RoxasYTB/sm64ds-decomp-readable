@@ -172,7 +172,7 @@ void daSBird_c::StateWaitForPlayer() {
             copy.y = diff.y;
             copy.z = diff.z;
             len = Vec3_HorzLen(&copy);
-            if (len > 0x7d0000)
+            if (len > FX32_CONST(2000))
                 return;
         }
         PlayBank3SoundAt(NCS_SE_SCT_BIRD_FLY, &mCamSpacePos);

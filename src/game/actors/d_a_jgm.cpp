@@ -537,13 +537,13 @@ void daJgm_c::UpdateFlight() {
     const Vector3 *target;
     int chaseRange;
     if (p != 0) {
-        chaseRange = (param1 != 0) ? 0x1068000 : 0x7d0000;
+        chaseRange = (param1 != 0) ? FX32_CONST(4200) : FX32_CONST(2000);
         for (;;) {
             if (Vec3_HorzDist(&mSpawnPos, &p->mPos) < chaseRange) {
                 int d = mSpawnPos.y - p->mPos.y;
                 if (d < 0)
                     d = -d;
-                if (d < 0x5dc000) {
+                if (d < FX32_CONST(1500)) {
                     target = &p->mPos;
                     break;
                 }

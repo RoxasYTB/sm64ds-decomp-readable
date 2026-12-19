@@ -886,17 +886,17 @@ void daStar_c::StateLaunch() {
                 v1.x = v0.x;
                 v1.y = v0.y;
                 v1.z = v0.z;
-                AimArcTo(&v1, 0x64000);
+                AimArcTo(&v1, FX32_CONST(100));
             } else if (area == 0xb && mStarID == 3) {
                 v2.x = v0.x;
                 v2.y = v0.y;
                 v2.z = v0.z;
-                AimArcTo(&v2, 0x46000);
+                AimArcTo(&v2, FX32_CONST(70));
             } else {
                 v3.x = v0.x;
                 v3.y = v0.y;
                 v3.z = v0.z;
-                AimArcTo(&v3, 0x190000);
+                AimArcTo(&v3, FX32_CONST(400));
             }
         }
     } else {
@@ -932,7 +932,7 @@ void daStar_c::StateRise() {
             /* The ROM copies v word by word into a second vector and passes
              * that one's address (r1 = sp+0xc at the bl). */
             Vector3 w = v;
-            AimArcTo(&w, 0x190000);
+            AimArcTo(&w, FX32_CONST(400));
             mState = STATE_FLY_TO_MARKER;
         }
     }
@@ -2043,7 +2043,7 @@ void daStar_c::OnBounceLand() {
     r = mWithMeshClsn.GetFloorResult()->surface.clps.GetSurfaceType();
     if (r == SURFACE_TYPE_LAVA || r == SURFACE_TYPE_QUICKSAND_SINK) {
         w = mSafePos;
-        AimArcTo(&w, 0xc8000);
+        AimArcTo(&w, FX32_CONST(200));
         return;
     }
     if (r == SURFACE_TYPE_DEATH_PIT || r == SURFACE_TYPE_SAFE_PIT) {
@@ -2219,14 +2219,14 @@ void daStar_c::DrawShadow() {
         rad = r2 * 0xa0;
 
     delta = mPos.y - mGroundY;
-    if (delta <= 0x1000)
-        delta = 0x1000;
+    if (delta <= FX32_CONST(1))
+        delta = FX32_CONST(1);
 
     r8 = rad - FX_MUL(delta, 0x180);
-    if (r8 < 0xa000)
-        r8 = 0xa000;
+    if (r8 < FX32_CONST(10))
+        r8 = FX32_CONST(10);
 
-    t = delta + 0x28000;
+    t = delta + FX32_CONST(40);
 
     mShadowMtx = IDENTITY_MATRIX4X3;
 

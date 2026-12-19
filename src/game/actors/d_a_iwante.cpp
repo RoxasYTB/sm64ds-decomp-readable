@@ -1048,7 +1048,7 @@ int daIwante_c::HandPattern8Execute() {
         mPos.x = mTargetPos.x;
         mPos.y = mTargetPos.y;
         mPos.z = mTargetPos.z;
-        PoundGround(0x7d0000);
+        PoundGround(FX32_CONST(2000));
         mTimer1 = 0xf;
         mSubState = P8_STEP_HOP;
         break;
@@ -1071,7 +1071,7 @@ int daIwante_c::HandPattern8Execute() {
         mSpeed.y = 0;
         mVertAccel = 0;
         mHorzSpeed = 0;
-        PoundGround(0x7d0000);
+        PoundGround(FX32_CONST(2000));
         mTimer1 = 0xf;
         mStateWork0 += 1;
         if (mStateWork0 < 3)
@@ -1193,7 +1193,7 @@ int daIwante_c::HandPattern7Execute() {
         if (mTimer1 == 0)
             ApproachLinear(mPos, mTargetPos, FX32_CONST(50));
         if (Vec3_Dist(&mPos, &mTargetPos) <= FX32_CONST(50)) {
-            PoundGround(0x7d0000);
+            PoundGround(FX32_CONST(2000));
             mPos.x = mTargetPos.x;
             mPos.y = mTargetPos.y;
             mPos.z = mTargetPos.z;
@@ -1523,7 +1523,7 @@ int daIwante_c::HandPattern5Execute() {
         mPos.y = mRestPos.y;
         mSpeed.y = 0;
         mVertAccel = 0;
-        PoundGround(0x7d0000);
+        PoundGround(FX32_CONST(2000));
         sCompletionCount += 1;
         if (sHandsAlive != HANDS_BOTH)
             sCompletionCount += 1;
@@ -1647,7 +1647,7 @@ int daIwante_c::HandPattern4Execute() {
                 mPos.y = mRestPos.y;
                 mSpeed.y = 0;
                 mVertAccel = 0;
-                PoundGround(0x7d0000);
+                PoundGround(FX32_CONST(2000));
                 if ((sHandsReady & mPartIdx) != 0)
                     sHandsReady ^= mPartIdx;
                 mSubState = P4_STEP_HOP;
@@ -1726,7 +1726,7 @@ int daIwante_c::HandRiseExecute() {
             mPos.y = v;
             mSpeed.y = 0;
             mVertAccel = 0;
-            PoundGround(0x7d0000);
+            PoundGround(FX32_CONST(2000));
         }
     }
 

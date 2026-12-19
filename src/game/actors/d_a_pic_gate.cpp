@@ -188,13 +188,13 @@ void daPicGate_c::HitTest() {
             return;
         raw = param1;
         nib = raw & 15;
-        lim = (nib + 1) * 0x64000;
+        lim = (nib + 1) * FX32_CONST(100);
         if (x > lim)
             return;
         if (y < 0)
             return;
         nib = (raw >> 4) & 15;
-        lim = (nib + 1) * 0x64000;
+        lim = (nib + 1) * FX32_CONST(100);
         if (y > lim)
             return;
         BeginWave(x, y, 1);
@@ -215,13 +215,13 @@ void daPicGate_c::HitTest() {
         return;
     raw = param1;
     nib = raw & 15;
-    lim = (nib + 1) * 0x64000 + 0x46000;
+    lim = (nib + 1) * FX32_CONST(100) + FX32_CONST(70);
     if (x > lim)
         return;
     if (y < -FX32_CONST(200))
         return;
     nib = (raw >> 4) & 15;
-    lim = (nib + 1) * 0x64000 + 0xc8000;
+    lim = (nib + 1) * FX32_CONST(100) + FX32_CONST(200);
     if (y > lim)
         return;
     BeginWave(x, y, 0);

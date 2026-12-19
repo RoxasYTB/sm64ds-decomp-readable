@@ -886,7 +886,7 @@ int daKing_Donketu_c::UpdateLeapToSpawn() {
             mSpeed.x = 0;
             mSpeed.y = 0;
             mSpeed.z = 0;
-            SpawnLandingEffects(0x1388000);
+            SpawnLandingEffects(FX32_CONST(5000));
             PlayBank3SoundAtPosition(SND_HOP_LANDING, &mCamSpacePos);
         }
         if (mHitsRemaining == 1 && mEdgeRecovered == 0) {
@@ -969,7 +969,7 @@ int daKing_Donketu_c::UpdateWaypointHop() {
         mSpeed.x = 0;
         mSpeed.y = 0;
         mSpeed.z = 0;
-        SpawnLandingEffects(0x7d0000);
+        SpawnLandingEffects(FX32_CONST(2000));
         PlayBank3SoundAtPosition(SND_HOP_LANDING, &mCamSpacePos);
         mJumpCount++;
         if (mJumpCount > 7) {
@@ -1044,7 +1044,7 @@ int daKing_Donketu_c::UpdateFirstWaypointHop() {
         mSpeed.x = 0;
         mSpeed.y = 0;
         mSpeed.z = 0;
-        SpawnLandingEffects(0x7d0000);
+        SpawnLandingEffects(FX32_CONST(2000));
         PlayBank3SoundAtPosition(SND_HOP_LANDING, &mCamSpacePos);
         mJumpCount = 1;
         ChiefChilly_ChangeState((C *)(this), (PMF *)&sWaypointHopState);
@@ -1071,7 +1071,7 @@ int daKing_Donketu_c::UpdateDefeatFall() {
     ApproachLinear(mAngle.x, -DEG(90), DEG(5.625));
     mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCT_KID_DOWN_LV, mCamSpacePos, 0);
     if (mSpawnPos.y > mPos.y && mWithMeshClsn.IsOnGround()) {
-        SpawnLandingEffects(0x7d0000);
+        SpawnLandingEffects(FX32_CONST(2000));
         PlayBank3SoundAtPosition(SND_BIG_LANDING, &mCamSpacePos);
         mHorzSpeed = 0;
         ChiefChilly_ChangeState((C *)(this), (PMF *)&sDefeatCutscene1State);
@@ -1173,7 +1173,7 @@ int daKing_Donketu_c::UpdateKnockedOffEdge() {
     ApproachLinear(mAngle.x, -DEG(90), DEG(5.625));
     if (mSpawnPos.y > mPos.y) {
         if (mWithMeshClsn.IsOnGround()) {
-            SpawnLandingEffects(0xfa0000);
+            SpawnLandingEffects(FX32_CONST(4000));
             mHorzSpeed = 0;
             mPrevAngle.y = Vec3_HorzAngle(&mPos, &mSpawnPos);
             mAngle.y = mPrevAngle.y;
@@ -1404,7 +1404,7 @@ int daKing_Donketu_c::UpdateChase() {
 
     if (mPhase == CHASE_PHASE_WALK) {
         if (mBlendAnmModel.WillHitFrame(0) != 0 || mBlendAnmModel.WillHitFrame(0xe) != 0) {
-            SpawnLandingEffects(0x3e8000);
+            SpawnLandingEffects(FX32_CONST(1000));
             PlayBank3SoundAtPosition(SND_CHASE_STEP, &mCamSpacePos);
         }
     }
