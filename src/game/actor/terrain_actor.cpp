@@ -11,12 +11,12 @@
 #include "nitro/fx/fx_trigonometry.h"
 
 extern "C" {
-int dBgCh_Actr_IsOnCeiling(dBgCh_Actr *clsn);
-void *dBgCh_Actr_GetUnderResult(void *clsn);
-void MarkHitLevelObject(daPly_c *player);
+int d_bg_ch_actr_is_on_ceiling(dBgCh_Actr *clsn);
+void *d_bg_ch_actr_get_under_result(void *clsn);
+void mark_hit_level_object(daPly_c *player);
 }
 
-static inline int IsActorID(const dActor_c *actor, int id) {
+static inline int is_actor_id(const dActor_c *actor, int id) {
     return actor->actorID == id;
 }
 
@@ -35,14 +35,14 @@ static inline int IsActorID(const dActor_c *actor, int id) {
 #define ACTOR_FLAG_OFF_SCREEN 0x8
 #define BG_MEGA_KNOCKBACK_FRAMES 30
 
-int BgChEvt::NotifyFloorGroundPounded(dActor_c *other) {
+int BgChEvt::notify_floor_ground_pounded(dActor_c *other) {
     dBgCh_Actr *clsn = (dBgCh_Actr *)this;
-    if (clsn->IsOnGround()) {
-        dBgPi *hit = clsn->GetFloorResult();
-        if (hit->GetClsnID() != -1) {
-            dActor_c *owner = dActor_c::FindWithID(hit->GetClsnID());
+    if (clsn->is_on_ground()) {
+        dBgPi *hit = clsn->get_floor_result();
+        if (hit->get_clsn_id() != -1) {
+            dActor_c *owner = dActor_c::find_with_id(hit->get_clsn_id());
             if (owner != 0) {
-                owner->OnGroundPounded(*other);
+                owner->on_ground_pounded(*other);
                 return 1;
             }
         }
@@ -50,14 +50,14 @@ int BgChEvt::NotifyFloorGroundPounded(dActor_c *other) {
     return 0;
 }
 
-int BgChEvt::NotifyWallAttacked1(dActor_c *other) {
+int BgChEvt::notify_wall_attacked1(dActor_c *other) {
     dBgCh_Actr *clsn = (dBgCh_Actr *)this;
-    if (clsn->IsOnWall()) {
-        dBgPi *hit = clsn->GetWallResult();
-        if (hit->GetClsnID() != -1) {
-            dActor_c *owner = dActor_c::FindWithID(hit->GetClsnID());
+    if (clsn->is_on_wall()) {
+        dBgPi *hit = clsn->get_wall_result();
+        if (hit->get_clsn_id() != -1) {
+            dActor_c *owner = dActor_c::find_with_id(hit->get_clsn_id());
             if (owner != 0) {
-                owner->OnAttacked1(*other);
+                owner->on_attacked1(*other);
                 return 1;
             }
         }
@@ -65,12 +65,12 @@ int BgChEvt::NotifyWallAttacked1(dActor_c *other) {
     return 0;
 }
 
-int BgChEvt::NotifyFrontAttacked2(dActor_c *mover) {
+int BgChEvt::notify_front_attacked2(dActor_c *mover) {
     Vector3 start, end;
 
     dBgCh_Lin line;
 
-    Vector3 *pos = &mover->mPos;
+    Vector3 *pos = &mover->m_pos;
     int x = pos->x;
     start.x = x;
     int y = pos->y;
@@ -85,18 +85,18 @@ int BgChEvt::NotifyFrontAttacked2(dActor_c *mover) {
     int reach = BG_PUNCH_REACH;
     if (mover->param1 == BG_CHAR_WARIO)
         reach = BG_WARIO_REACH;
-    end.x += reach * FX_SinIdx((u16)mover->mAngle.y >> 4);
-    end.z += reach * FX_CosIdx((u16)mover->mAngle.y >> 4);
+    end.x += reach * FX_SinIdx((u16)mover->m_angle.y >> 4);
+    end.z += reach * FX_CosIdx((u16)mover->m_angle.y >> 4);
 
-    line.SetObjAndLine(start, end, mover);
-    if (line.DetectClsn()) {
-        if (IsActorID(mover, BG_ACTOR_ID_PLAYER))
-            ((daPly_c *)mover)->MarkHitLevelObject();
+    line.set_obj_and_line(start, end, mover);
+    if (line.detect_clsn()) {
+        if (is_actor_id(mover, BG_ACTOR_ID_PLAYER))
+            ((daPly_c *)mover)->mark_hit_level_object();
         dBgPi hit(line);
-        if (hit.GetClsnID() != -1) {
-            dActor_c *owner = dActor_c::FindWithID(hit.GetClsnID());
+        if (hit.get_clsn_id() != -1) {
+            dActor_c *owner = dActor_c::find_with_id(hit.get_clsn_id());
             if (owner) {
-                owner->OnAttacked2(*mover);
+                owner->on_attacked2(*mover);
                 return 1;
             }
         }
@@ -104,12 +104,12 @@ int BgChEvt::NotifyFrontAttacked2(dActor_c *mover) {
     return 0;
 }
 
-int BgChEvt::NotifyFrontKicked(dActor_c *mover) {
+int BgChEvt::notify_front_kicked(dActor_c *mover) {
     Vector3 start, end;
 
     dBgCh_Lin line;
 
-    Vector3 *pos = &mover->mPos;
+    Vector3 *pos = &mover->m_pos;
     int x = pos->x;
     start.x = x;
     int y = pos->y;
@@ -125,20 +125,20 @@ int BgChEvt::NotifyFrontKicked(dActor_c *mover) {
     if (mover->param1 == BG_CHAR_WARIO)
         reach = BG_WARIO_REACH;
 
-    end.x += reach * FX_SinIdx((u16)mover->mAngle.y >> 4);
-    end.z += reach * FX_CosIdx((u16)mover->mAngle.y >> 4);
+    end.x += reach * FX_SinIdx((u16)mover->m_angle.y >> 4);
+    end.z += reach * FX_CosIdx((u16)mover->m_angle.y >> 4);
 
-    line.SetObjAndLine(start, end, mover);
+    line.set_obj_and_line(start, end, mover);
 
-    if (line.DetectClsn()) {
-        if (IsActorID(mover, BG_ACTOR_ID_PLAYER))
-            ((daPly_c *)mover)->MarkHitLevelObject();
+    if (line.detect_clsn()) {
+        if (is_actor_id(mover, BG_ACTOR_ID_PLAYER))
+            ((daPly_c *)mover)->mark_hit_level_object();
 
         dBgPi hit(line);
-        if (hit.GetClsnID() != -1) {
-            dActor_c *owner = dActor_c::FindWithID(hit.GetClsnID());
+        if (hit.get_clsn_id() != -1) {
+            dActor_c *owner = dActor_c::find_with_id(hit.get_clsn_id());
             if (owner) {
-                owner->OnKicked(*mover);
+                owner->on_kicked(*mover);
                 return 1;
             }
         }
@@ -147,14 +147,14 @@ int BgChEvt::NotifyFrontKicked(dActor_c *mover) {
     return 0;
 }
 
-int BgChEvt::NotifyWallPushed(dActor_c *other) {
+int BgChEvt::notify_wall_pushed(dActor_c *other) {
     dBgCh_Actr *clsn = (dBgCh_Actr *)this;
-    if (clsn->IsOnWall()) {
-        dBgPi *hit = clsn->GetWallResult();
-        if (hit->GetClsnID() != -1) {
-            dActor_c *owner = dActor_c::FindWithID(hit->GetClsnID());
+    if (clsn->is_on_wall()) {
+        dBgPi *hit = clsn->get_wall_result();
+        if (hit->get_clsn_id() != -1) {
+            dActor_c *owner = dActor_c::find_with_id(hit->get_clsn_id());
             if (owner != 0) {
-                owner->OnPushed(*other);
+                owner->on_pushed(*other);
                 return 1;
             }
         }
@@ -162,14 +162,14 @@ int BgChEvt::NotifyWallPushed(dActor_c *other) {
     return 0;
 }
 
-int BgChEvt::NotifyWallHitByCannonBlastedChar(dActor_c *other) {
+int BgChEvt::notify_wall_hit_by_cannon_blasted_char(dActor_c *other) {
     dBgCh_Actr *clsn = (dBgCh_Actr *)this;
-    if (clsn->IsOnWall()) {
-        dBgPi *hit = clsn->GetWallResult();
-        if (hit->GetClsnID() != -1) {
-            dActor_c *owner = dActor_c::FindWithID(hit->GetClsnID());
+    if (clsn->is_on_wall()) {
+        dBgPi *hit = clsn->get_wall_result();
+        if (hit->get_clsn_id() != -1) {
+            dActor_c *owner = dActor_c::find_with_id(hit->get_clsn_id());
             if (owner != 0) {
-                owner->OnHitByCannonBlastedChar(*other);
+                owner->on_hit_by_cannon_blasted_char(*other);
                 return 1;
             }
         }
@@ -177,16 +177,16 @@ int BgChEvt::NotifyWallHitByCannonBlastedChar(dActor_c *other) {
     return 0;
 }
 
-int BgChEvt::NotifyHitByMegaChar(daPly_c *player) {
+int BgChEvt::notify_hit_by_mega_char(daPly_c *player) {
     dBgCh_Actr *clsn = (dBgCh_Actr *)this;
     dBgPi *hit;
     dActor_c *owner;
-    if (clsn->IsOnWall() || clsn->IsOnGround() || dBgCh_Actr_IsOnCeiling(clsn)) {
-        hit = clsn->GetSphereResult();
-        if (hit->GetClsnID() != -1) {
-            owner = dActor_c::FindWithID(hit->GetClsnID());
+    if (clsn->is_on_wall() || clsn->is_on_ground() || d_bg_ch_actr_is_on_ceiling(clsn)) {
+        hit = clsn->get_sphere_result();
+        if (hit->get_clsn_id() != -1) {
+            owner = dActor_c::find_with_id(hit->get_clsn_id());
             if (owner) {
-                owner->OnHitByMegaChar(*player);
+                owner->on_hit_by_mega_char(*player);
                 return 1;
             }
         }
@@ -194,14 +194,14 @@ int BgChEvt::NotifyHitByMegaChar(daPly_c *player) {
     return 0;
 }
 
-int BgChEvt::NotifyCeilingHitFromUnderneath(dActor_c *other) {
+int BgChEvt::notify_ceiling_hit_from_underneath(dActor_c *other) {
     dBgCh_Actr *clsn = (dBgCh_Actr *)this;
-    if (dBgCh_Actr_IsOnCeiling(clsn)) {
-        dBgPi *hit = clsn->GetSphereResult();
-        if (hit->GetClsnID() != -1) {
-            dActor_c *owner = dActor_c::FindWithID(hit->GetClsnID());
+    if (d_bg_ch_actr_is_on_ceiling(clsn)) {
+        dBgPi *hit = clsn->get_sphere_result();
+        if (hit->get_clsn_id() != -1) {
+            dActor_c *owner = dActor_c::find_with_id(hit->get_clsn_id());
             if (owner != 0) {
-                owner->OnHitFromUnderneath(*other);
+                owner->on_hit_from_underneath(*other);
                 return 1;
             }
         }
@@ -209,45 +209,45 @@ int BgChEvt::NotifyCeilingHitFromUnderneath(dActor_c *other) {
     return 0;
 }
 
-int BgChEvt::CheckHazardSurfaces(dActor_c *player) {
+int BgChEvt::check_hazard_surfaces(dActor_c *player) {
     dBgCh_Actr *clsn = (dBgCh_Actr *)this;
     dActor_c *owner;
 
-    if (!IsActorID(player, BG_ACTOR_ID_PLAYER))
+    if (!is_actor_id(player, BG_ACTOR_ID_PLAYER))
         return 0;
 
-    if (dBgCh_Actr_IsOnCeiling(clsn)) {
-        dBgPi hit(*(const dBgPi *)dBgCh_Actr_GetUnderResult(clsn));
-        if (hit.GetClsnID() != -1) {
-            owner = dActor_c::FindWithID(hit.GetClsnID());
-            if (owner != 0 && IsActorID(owner, BG_ACTOR_ID_KI_HASIRA)) {
-                Vector3 hurtFrom;
+    if (d_bg_ch_actr_is_on_ceiling(clsn)) {
+        dBgPi hit(*(const dBgPi *)d_bg_ch_actr_get_under_result(clsn));
+        if (hit.get_clsn_id() != -1) {
+            owner = dActor_c::find_with_id(hit.get_clsn_id());
+            if (owner != 0 && is_actor_id(owner, BG_ACTOR_ID_KI_HASIRA)) {
+                Vector3 hurt_from;
                 {
-                    Vector3 *from = &player->mPos;
-                    hurtFrom.x = from->x;
-                    hurtFrom.y = from->y;
-                    hurtFrom.z = from->z;
+                    Vector3 *from = &player->m_pos;
+                    hurt_from.x = from->x;
+                    hurt_from.y = from->y;
+                    hurt_from.z = from->z;
                 }
-                ((daPly_c *)player)->Hurt(hurtFrom, 3, FX32_CONST(12), 1, 0, 1);
+                ((daPly_c *)player)->Hurt(hurt_from, 3, FX32_CONST(12), 1, 0, 1);
                 return 1;
             }
         }
     }
 
-    if (clsn->IsOnWall()) {
-        dBgPi *wallHit = clsn->GetWallResult();
-        if (wallHit->GetClsnID() != -1) {
-            owner = dActor_c::FindWithID(wallHit->GetClsnID());
-            if (owner != 0 && IsActorID(owner, BG_ACTOR_ID_SLIDE_BOX)) {
-                Vector3 hurtFrom2;
+    if (clsn->is_on_wall()) {
+        dBgPi *wall_hit = clsn->get_wall_result();
+        if (wall_hit->get_clsn_id() != -1) {
+            owner = dActor_c::find_with_id(wall_hit->get_clsn_id());
+            if (owner != 0 && is_actor_id(owner, BG_ACTOR_ID_SLIDE_BOX)) {
+                Vector3 hurt_from2;
                 {
-                    Vector3 *from = &owner->mPos;
-                    hurtFrom2.x = from->x;
-                    hurtFrom2.y = from->y;
-                    hurtFrom2.z = from->z;
+                    Vector3 *from = &owner->m_pos;
+                    hurt_from2.x = from->x;
+                    hurt_from2.y = from->y;
+                    hurt_from2.z = from->z;
                 }
-                if (((daPly_c *)player)->Hurt(hurtFrom2, 1, FX32_CONST(12), 1, 0, 1) != 0)
-                    Sound::PlayBank0(NCS_SE_PT_ENEMY_HIT, owner->mCamSpacePos);
+                if (((daPly_c *)player)->Hurt(hurt_from2, 1, FX32_CONST(12), 1, 0, 1) != 0)
+                    Sound::play_bank0(NCS_SE_PT_ENEMY_HIT, owner->m_cam_space_pos);
                 return 1;
             }
         }
@@ -259,153 +259,153 @@ dBgActor_c::dBgActor_c()
 {
 }
 
-int dBgActor_c::IsClsnInRangeOnScreen(fx32 radius, fx32 yOffset) {
-    int offScreen = (mFlags & ACTOR_FLAG_OFF_SCREEN) != 0;
-    if (offScreen) {
-        if (mMeshCollider.IsEnabled())
-            mMeshCollider.Disable();
+int dBgActor_c::is_clsn_in_range_on_screen(fx32 radius, fx32 y_offset) {
+    int off_screen = (m_flags & ACTOR_FLAG_OFF_SCREEN) != 0;
+    if (off_screen) {
+        if (m_mesh_collider.is_enabled())
+            m_mesh_collider.disable();
         return 0;
     }
     if (radius == 0) {
-        if (!mMeshCollider.IsEnabled())
-            mMeshCollider.Enable(this);
+        if (!m_mesh_collider.is_enabled())
+            m_mesh_collider.Enable(this);
     } else {
         Vector3 center;
-        center.x = mPos.x;
-        center.y = mPos.y;
-        center.z = mPos.z;
-        if (yOffset == 0)
-            center.y += mClipOffsetY;
+        center.x = m_pos.x;
+        center.y = m_pos.y;
+        center.z = m_pos.z;
+        if (y_offset == 0)
+            center.y += m_clip_offset_y;
         else
-            center.y += yOffset;
-        daPly_c *player = ClosestPlayer();
-        int dist = Vec3_Dist(&center, &player->mPos);
+            center.y += y_offset;
+        daPly_c *player = closest_player();
+        int dist = vec3_dist(&center, &player->m_pos);
         if (dist > radius) {
-            if (mMeshCollider.IsEnabled())
-                mMeshCollider.Disable();
+            if (m_mesh_collider.is_enabled())
+                m_mesh_collider.disable();
             return 0;
         }
-        if (!mMeshCollider.IsEnabled())
-            mMeshCollider.Enable(this);
+        if (!m_mesh_collider.is_enabled())
+            m_mesh_collider.Enable(this);
     }
     return 1;
 }
 
-int dBgActor_c::IsClsnInRange(fx32 radius, fx32 yOffset) {
+int dBgActor_c::is_clsn_in_range(fx32 radius, fx32 y_offset) {
     Vector3 center;
-    center.x = mPos.x;
-    center.y = mPos.y;
-    center.z = mPos.z;
+    center.x = m_pos.x;
+    center.y = m_pos.y;
+    center.z = m_pos.z;
     if (radius == 0)
-        radius = mClipRadius << 3;
-    if (yOffset == 0)
-        center.y += mClipOffsetY;
+        radius = m_clip_radius << 3;
+    if (y_offset == 0)
+        center.y += m_clip_offset_y;
     else
-        center.y += yOffset;
-    daPly_c *player = ClosestPlayer();
-    int dist = Vec3_Dist(&center, &player->mPos);
+        center.y += y_offset;
+    daPly_c *player = closest_player();
+    int dist = vec3_dist(&center, &player->m_pos);
     if (dist > radius) {
-        if (mMeshCollider.IsEnabled())
-            mMeshCollider.Disable();
+        if (m_mesh_collider.is_enabled())
+            m_mesh_collider.disable();
         return 0;
     }
-    if (!mMeshCollider.IsEnabled())
-        mMeshCollider.Enable(this);
+    if (!m_mesh_collider.is_enabled())
+        m_mesh_collider.Enable(this);
     return 1;
 }
 
-void dBgActor_c::UpdateModelPosAndRotY()
+void dBgActor_c::update_model_pos_and_rot_y()
 {
-    Matrix4x3_FromRotationY(&mModel.mat4x3, mAngle.y);
-    mModel.mat4x3.t.x = mPos.x >> 3;
-    mModel.mat4x3.t.y = mPos.y >> 3;
-    mModel.mat4x3.t.z = mPos.z >> 3;
+    matrix4_x3_from_rotation_y(&m_model.mat4x3, m_angle.y);
+    m_model.mat4x3.t.x = m_pos.x >> 3;
+    m_model.mat4x3.t.y = m_pos.y >> 3;
+    m_model.mat4x3.t.z = m_pos.z >> 3;
 }
 
-void dBgActor_c::UpdateClsnPosAndRot()
+void dBgActor_c::update_clsn_pos_and_rot()
 {
-    mClsnMat = mModel.mat4x3;
-    mClsnMat.t.x = mPos.x;
-    mClsnMat.t.y = mPos.y;
-    mClsnMat.t.z = mPos.z;
-    mMeshCollider.Transform(mClsnMat, mAngle.y);
+    m_clsn_mat = m_model.mat4x3;
+    m_clsn_mat.t.x = m_pos.x;
+    m_clsn_mat.t.y = m_pos.y;
+    m_clsn_mat.t.z = m_pos.z;
+    m_mesh_collider.Transform(m_clsn_mat, m_angle.y);
 }
 
-int dBgActor_c::UpdateKillByMegaChar(s16 angStepX, s16 angStepY, s16 angStepZ, fx32 pivotY) {
+int dBgActor_c::update_kill_by_mega_char(s16 ang_step_x, s16 ang_step_y, s16 ang_step_z, fx32 pivot_y) {
     Vector3 probe;
-    Vector3 rayEnd;
+    Vector3 ray_end;
     Vector3 sum;
 
-    if (mMegaKnockback == 0)
+    if (m_mega_knockback == 0)
         return 0;
 
     probe.x = 0;
     probe.y = 0;
     probe.z = FX32_CONST(200);
-    rayEnd.x = 0;
-    rayEnd.y = 0;
-    rayEnd.z = 0;
-    Matrix4x3_FromRotationY(&gScratchMtx, mPrevAngle.y);
-    MTX_MultVec43(&probe, &gScratchMtx, &rayEnd);
-    Vec3_Add(&sum, &mPos, &rayEnd);
-    rayEnd = sum;
+    ray_end.x = 0;
+    ray_end.y = 0;
+    ray_end.z = 0;
+    matrix4_x3_from_rotation_y(&g_scratch_mtx, m_prev_angle.y);
+    MTX_MultVec43(&probe, &g_scratch_mtx, &ray_end);
+    vec3_add(&sum, &m_pos, &ray_end);
+    ray_end = sum;
 
     dBgCh_Lin ray;
-    ray.SetObjAndLine(mPos, rayEnd, this);
-    if (ray.DetectClsn())
-        mPrevAngle.y += DEG(180);
-    mAngle.x += angStepX;
-    mAngle.y += angStepY;
-    mAngle.z += angStepZ;
-    UpdatePos(0);
-    if (DecIfAbove0_Byte(&mMegaKnockbackTimer) == 0)
-        Kill();
-    UpdateModelMatrixAboutPivot(pivotY);
+    ray.set_obj_and_line(m_pos, ray_end, this);
+    if (ray.detect_clsn())
+        m_prev_angle.y += DEG(180);
+    m_angle.x += ang_step_x;
+    m_angle.y += ang_step_y;
+    m_angle.z += ang_step_z;
+    update_pos(0);
+    if (dec_if_above0_byte(&m_mega_knockback_timer) == 0)
+        kill();
+    update_model_matrix_about_pivot(pivot_y);
     return 1;
 }
 
-void dBgActor_c::UpdateModelMatrixAboutPivot(int pivotY) {
-    Vector3 modelPos;
-    Vec3_Asr(&modelPos, &mPos, MODEL_POS_SHIFT);
-    Matrix4x3_FromTranslation(&gScratchMtx, modelPos.x, modelPos.y, modelPos.z);
-    Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, 0, pivotY >> 3, 0);
-    Matrix4x3_ApplyInPlaceToRotationZXYExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);
-    Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, 0, -pivotY >> 3, 0);
-    mModel.mat4x3 = gScratchMtx;
+void dBgActor_c::update_model_matrix_about_pivot(int pivot_y) {
+    Vector3 model_pos;
+    vec3_asr(&model_pos, &m_pos, MODEL_POS_SHIFT);
+    matrix4_x3_from_translation(&g_scratch_mtx, model_pos.x, model_pos.y, model_pos.z);
+    matrix4_x3_apply_in_place_to_translation(&g_scratch_mtx, 0, pivot_y >> 3, 0);
+    matrix4_x3_apply_in_place_to_rotation_zxy_ext(&g_scratch_mtx, m_angle.x, m_angle.y, m_angle.z);
+    matrix4_x3_apply_in_place_to_translation(&g_scratch_mtx, 0, -pivot_y >> 3, 0);
+    m_model.mat4x3 = g_scratch_mtx;
 }
 
-void dBgActor_c::Kill()
+void dBgActor_c::kill()
 {
     Vector3 pos;
-    Vector3 dustPos;
-    fx32 x = mPos.x;
-    fx32 y = mPos.y + FX32_CONST(100);
-    fx32 z = mPos.z;
+    Vector3 dust_pos;
+    fx32 x = m_pos.x;
+    fx32 y = m_pos.y + FX32_CONST(100);
+    fx32 z = m_pos.z;
     pos.x = x;
     pos.y = y;
     pos.z = z;
-    Particle::System::NewSimple(kPtclBgActorBreak, pos.x, pos.y, pos.z);
-    dustPos.x = pos.x;
-    dustPos.y = pos.y;
-    dustPos.z = pos.z;
-    PoofDustAt(dustPos);
-    Sound::PlayBank3(NCS_SE_SCT_BLOCK_BURST, mCamSpacePos);
-    MarkForDestruction();
+    Particle::System::new_simple(PTCL_BG_ACTOR_BREAK, pos.x, pos.y, pos.z);
+    dust_pos.x = pos.x;
+    dust_pos.y = pos.y;
+    dust_pos.z = pos.z;
+    poof_dust_at(dust_pos);
+    Sound::play_bank3(NCS_SE_SCT_BLOCK_BURST, m_cam_space_pos);
+    mark_for_destruction();
 }
 
-void dBgActor_c::KillByMegaChar(daPly_c &player) {
+void dBgActor_c::kill_by_mega_char(daPly_c &player) {
     Vector3 v;
-    v.x = mPos.x;
-    v.y = mPos.y;
-    v.z = mPos.z;
-    Earthquake(v, FX32_CONST(1500));
-    mMegaKnockback = 1;
-    mVertAccel = -FX32_CONST(2);
-    mTerminalVelocity = -FX32_CONST(60);
-    mHorzSpeed = FX32_CONST(20);
-    mSpeed.y = FX32_CONST(30);
-    mPrevAngle.y = Vec3_HorzAngle(&player.mPos, &mPos);
-    mMegaKnockbackTimer = BG_MEGA_KNOCKBACK_FRAMES;
-    if (mMeshCollider.IsEnabled())
-        mMeshCollider.Disable();
+    v.x = m_pos.x;
+    v.y = m_pos.y;
+    v.z = m_pos.z;
+    earthquake(v, FX32_CONST(1500));
+    m_mega_knockback = 1;
+    m_vert_accel = -FX32_CONST(2);
+    m_terminal_velocity = -FX32_CONST(60);
+    m_horz_speed = FX32_CONST(20);
+    m_speed.y = FX32_CONST(30);
+    m_prev_angle.y = vec3_horz_angle(&player.m_pos, &m_pos);
+    m_mega_knockback_timer = BG_MEGA_KNOCKBACK_FRAMES;
+    if (m_mesh_collider.is_enabled())
+        m_mesh_collider.disable();
 }

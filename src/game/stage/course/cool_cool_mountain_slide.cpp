@@ -11,85 +11,85 @@ enum {
     ASSET_SNOW_SLIDER_ICL_BIN = 0x07c6,
 };
 
-extern u16 sSnowSliderMinimapTiles[1];
-extern u32 sSnowSliderStarCamera[1];
-extern struct PathDef sSnowSliderPaths[1];
-extern SimpleEntry sSnowSliderArea0Star3SimpleObjects[1];
-extern SimpleEntry sSnowSliderArea0Star6SimpleObjects[1];
-extern ObjTable sSnowSliderArea0ObjTable;
-extern ObjTable sSnowSliderObjTable;
-extern SimpleEntry sSnowSliderArea0Star5SimpleObjects[1];
-extern SimpleEntry sSnowSliderArea0Star7SimpleObjects[1];
-extern SimpleEntry sSnowSliderArea0Star4SimpleObjects[1];
-extern SimpleEntry sSnowSliderArea0Star2SimpleObjects[1];
-extern Area sSnowSliderAreas[1];
-extern DoorEntry sSnowSliderDoors[1];
-extern ViewEntry sSnowSliderViews[1];
-extern ExitEntry sSnowSliderExits[1];
-extern StandardEntry sSnowSliderArea0Star2Objects[1];
-extern StandardEntry sSnowSliderArea0Star3Objects[1];
-extern StandardEntry sSnowSliderArea0Star4Objects[1];
-extern StandardEntry sSnowSliderArea0Star5Objects[1];
-extern StandardEntry sSnowSliderArea0Star6Objects[1];
-extern StandardEntry sSnowSliderArea0Star7Objects[1];
-extern LevelRec sSnowSliderLevelInfo;
-extern ObjSubTable sSnowSliderObjSubTables[8];
-extern StandardEntry sSnowSliderEntrances[4];
-extern StandardEntry sSnowSliderArea0Objects[5];
-extern CLPS_Block96 sSnowSliderClps;
-extern ObjSubTable sSnowSliderArea0ObjSubTables[14];
-extern PathNode sSnowSliderPathNodes[86];
-extern SimpleEntry sSnowSliderArea0SimpleObjects[73];
+extern u16 s_snow_slider_minimap_tiles[1];
+extern u32 s_snow_slider_star_camera[1];
+extern struct PathDef s_snow_slider_paths[1];
+extern SimpleEntry s_snow_slider_area0_star3_simple_objects[1];
+extern SimpleEntry s_snow_slider_area0_star6_simple_objects[1];
+extern ObjTable s_snow_slider_area0_obj_table;
+extern ObjTable s_snow_slider_obj_table;
+extern SimpleEntry s_snow_slider_area0_star5_simple_objects[1];
+extern SimpleEntry s_snow_slider_area0_star7_simple_objects[1];
+extern SimpleEntry s_snow_slider_area0_star4_simple_objects[1];
+extern SimpleEntry s_snow_slider_area0_star2_simple_objects[1];
+extern Area s_snow_slider_areas[1];
+extern DoorEntry s_snow_slider_doors[1];
+extern ViewEntry s_snow_slider_views[1];
+extern ExitEntry s_snow_slider_exits[1];
+extern StandardEntry s_snow_slider_area0_star2_objects[1];
+extern StandardEntry s_snow_slider_area0_star3_objects[1];
+extern StandardEntry s_snow_slider_area0_star4_objects[1];
+extern StandardEntry s_snow_slider_area0_star5_objects[1];
+extern StandardEntry s_snow_slider_area0_star6_objects[1];
+extern StandardEntry s_snow_slider_area0_star7_objects[1];
+extern LevelRec s_snow_slider_level_info;
+extern ObjSubTable s_snow_slider_obj_sub_tables[8];
+extern StandardEntry s_snow_slider_entrances[4];
+extern StandardEntry s_snow_slider_area0_objects[5];
+extern CLPSBlock96 s_snow_slider_clps;
+extern ObjSubTable s_snow_slider_area0_obj_sub_tables[14];
+extern PathNode s_snow_slider_path_nodes[86];
+extern SimpleEntry s_snow_slider_area0_simple_objects[73];
 
-SimpleEntry sSnowSliderArea0Star3SimpleObjects[1] = {
+SimpleEntry s_snow_slider_area0_star3_simple_objects[1] = {
     {0x463f, (s16)0xe412, (s16)0xea20, (s16)0xe66a},
 };
 
-struct PathDef sSnowSliderPaths[1] = {
+struct PathDef s_snow_slider_paths[1] = {
     {0x0000, 0x56, 0xff, 0xff, 0x7f},
 };
 
-ObjSubTable sSnowSliderArea0ObjSubTables[14] = {
-    {LVL_OBJ_STANDARD, 5, {0, 0}, (void *)&sSnowSliderArea0Objects},
-    {LVL_OBJ_SIMPLE, 73, {0, 0}, (void *)&sSnowSliderArea0SimpleObjects},
-    {LVL_OBJ_STAR(2) | LVL_OBJ_STANDARD, 1, {0, 0}, (void *)&sSnowSliderArea0Star2Objects},
-    {LVL_OBJ_STAR(2) | LVL_OBJ_SIMPLE, 1, {0, 0}, (void *)&sSnowSliderArea0Star2SimpleObjects},
-    {LVL_OBJ_STAR(3) | LVL_OBJ_STANDARD, 1, {0, 0}, (void *)&sSnowSliderArea0Star3Objects},
-    {LVL_OBJ_STAR(3) | LVL_OBJ_SIMPLE, 1, {0, 0}, (void *)&sSnowSliderArea0Star3SimpleObjects},
-    {LVL_OBJ_STAR(4) | LVL_OBJ_STANDARD, 1, {0, 0}, (void *)&sSnowSliderArea0Star4Objects},
-    {LVL_OBJ_STAR(4) | LVL_OBJ_SIMPLE, 1, {0, 0}, (void *)&sSnowSliderArea0Star4SimpleObjects},
-    {LVL_OBJ_STAR(5) | LVL_OBJ_STANDARD, 1, {0, 0}, (void *)&sSnowSliderArea0Star5Objects},
-    {LVL_OBJ_STAR(5) | LVL_OBJ_SIMPLE, 1, {0, 0}, (void *)&sSnowSliderArea0Star5SimpleObjects},
-    {LVL_OBJ_STAR(6) | LVL_OBJ_STANDARD, 1, {0, 0}, (void *)&sSnowSliderArea0Star6Objects},
-    {LVL_OBJ_STAR(6) | LVL_OBJ_SIMPLE, 1, {0, 0}, (void *)&sSnowSliderArea0Star6SimpleObjects},
-    {LVL_OBJ_STAR(7) | LVL_OBJ_STANDARD, 1, {0, 0}, (void *)&sSnowSliderArea0Star7Objects},
-    {LVL_OBJ_STAR(7) | LVL_OBJ_SIMPLE, 1, {0, 0}, (void *)&sSnowSliderArea0Star7SimpleObjects},
+ObjSubTable s_snow_slider_area0_obj_sub_tables[14] = {
+    {LVL_OBJ_STANDARD, 5, {0, 0}, (void *)&s_snow_slider_area0_objects},
+    {LVL_OBJ_SIMPLE, 73, {0, 0}, (void *)&s_snow_slider_area0_simple_objects},
+    {LVL_OBJ_STAR(2) | LVL_OBJ_STANDARD, 1, {0, 0}, (void *)&s_snow_slider_area0_star2_objects},
+    {LVL_OBJ_STAR(2) | LVL_OBJ_SIMPLE, 1, {0, 0}, (void *)&s_snow_slider_area0_star2_simple_objects},
+    {LVL_OBJ_STAR(3) | LVL_OBJ_STANDARD, 1, {0, 0}, (void *)&s_snow_slider_area0_star3_objects},
+    {LVL_OBJ_STAR(3) | LVL_OBJ_SIMPLE, 1, {0, 0}, (void *)&s_snow_slider_area0_star3_simple_objects},
+    {LVL_OBJ_STAR(4) | LVL_OBJ_STANDARD, 1, {0, 0}, (void *)&s_snow_slider_area0_star4_objects},
+    {LVL_OBJ_STAR(4) | LVL_OBJ_SIMPLE, 1, {0, 0}, (void *)&s_snow_slider_area0_star4_simple_objects},
+    {LVL_OBJ_STAR(5) | LVL_OBJ_STANDARD, 1, {0, 0}, (void *)&s_snow_slider_area0_star5_objects},
+    {LVL_OBJ_STAR(5) | LVL_OBJ_SIMPLE, 1, {0, 0}, (void *)&s_snow_slider_area0_star5_simple_objects},
+    {LVL_OBJ_STAR(6) | LVL_OBJ_STANDARD, 1, {0, 0}, (void *)&s_snow_slider_area0_star6_objects},
+    {LVL_OBJ_STAR(6) | LVL_OBJ_SIMPLE, 1, {0, 0}, (void *)&s_snow_slider_area0_star6_simple_objects},
+    {LVL_OBJ_STAR(7) | LVL_OBJ_STANDARD, 1, {0, 0}, (void *)&s_snow_slider_area0_star7_objects},
+    {LVL_OBJ_STAR(7) | LVL_OBJ_SIMPLE, 1, {0, 0}, (void *)&s_snow_slider_area0_star7_simple_objects},
 };
 
-StandardEntry sSnowSliderArea0Star3Objects[1] = {
+StandardEntry s_snow_slider_area0_star3_objects[1] = {
     {0x00a0, (s16)0xeb4c, 0x1964, (s16)0xe890, 0x0000, (s16)0xc000, 0x0000, 0x0300},
 };
 
-StandardEntry sSnowSliderEntrances[4] = {
+StandardEntry s_snow_slider_entrances[4] = {
     {0x0000, (s16)0xe9bc, 0x1e3d, (s16)0xe890, 0x0000, 0x4000, 0x0000, 0x0200},
     {0x0000, (s16)0xe9bc, 0x1964, (s16)0xe82c, 0x0000, 0x4000, 0x0000, 0x0000},
     {0x0000, (s16)0xe9bc, 0x1964, (s16)0xe8f4, 0x0000, 0x4000, 0x0000, 0x0000},
     {0x0000, (s16)0xe9bc, 0x1964, (s16)0xe9bc, 0x0000, 0x4000, 0x0000, 0x0000},
 };
 
-u32 sSnowSliderStarCamera[1] = {0x31010114};
+u32 s_snow_slider_star_camera[1] = {0x31010114};
 
-SimpleEntry sSnowSliderArea0Star5SimpleObjects[1] = {
+SimpleEntry s_snow_slider_area0_star5_simple_objects[1] = {
     {0x463f, (s16)0xe412, (s16)0xea20, (s16)0xe66a},
 };
 
-SimpleEntry sSnowSliderArea0Star2SimpleObjects[1] = {
+SimpleEntry s_snow_slider_area0_star2_simple_objects[1] = {
     {0x463f, (s16)0xe412, (s16)0xea20, (s16)0xe66a},
 };
 
-ObjTable sSnowSliderObjTable = {0x0008, {0x00, 0x00}, (void *)&sSnowSliderObjSubTables};
+ObjTable s_snow_slider_obj_table = {0x0008, {0x00, 0x00}, (void *)&s_snow_slider_obj_sub_tables};
 
-SimpleEntry sSnowSliderArea0SimpleObjects[73] = {
+SimpleEntry s_snow_slider_area0_simple_objects[73] = {
     {0xe225, (s16)0xfc18, 0x16d7, (s16)0xe890},
     {0xe225, 0x0834, 0x1478, (s16)0xe890},
     {0xe225, 0x1770, 0x1101, (s16)0xec78},
@@ -165,19 +165,19 @@ SimpleEntry sSnowSliderArea0SimpleObjects[73] = {
     {0x8a27, (s16)0xf0c4, 0x186c, (s16)0xe890},
 };
 
-StandardEntry sSnowSliderArea0Star5Objects[1] = {
+StandardEntry s_snow_slider_area0_star5_objects[1] = {
     {0x00a0, (s16)0xeb4c, 0x1964, (s16)0xe890, 0x0000, (s16)0xc000, 0x0000, 0x0300},
 };
 
-DoorEntry sSnowSliderDoors[1] = {
+DoorEntry s_snow_slider_doors[1] = {
     {(s16)0xe2e7, (s16)0xe9bc, (s16)0xe5a2, 0x4000, 0x0000, 0x0008},
 };
 
-StandardEntry sSnowSliderArea0Star6Objects[1] = {
+StandardEntry s_snow_slider_area0_star6_objects[1] = {
     {0x00a0, (s16)0xeb4c, 0x1964, (s16)0xe890, 0x0000, (s16)0xc000, 0x0000, 0x0300},
 };
 
-CLPS_Block96 sSnowSliderClps = {
+CLPSBlock96 s_snow_slider_clps = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0008,
@@ -194,26 +194,26 @@ CLPS_Block96 sSnowSliderClps = {
      CLPS_UNUSED_ENTRY},
 };
 
-ViewEntry sSnowSliderViews[1] = {
+ViewEntry s_snow_slider_views[1] = {
     {0x02, 0xff, (s16)0xeb4c, 0x19c8, (s16)0xeab6, {0x00, 0x00}, (s16)0xa000, 0x0000},
 };
 
-ExitEntry sSnowSliderExits[1] = {
+ExitEntry s_snow_slider_exits[1] = {
     {(s16)0xe2e6, (s16)0xe9bc, (s16)0xe55c, 0x0000, 0x4000, {SUBLEVEL_SNOW_MT, 0x04, 0xff, 0x21}},
 };
 
-ObjSubTable sSnowSliderObjSubTables[8] = {
-    {LVL_OBJ_PATH_NODE, 86, {0, 0}, (void *)&sSnowSliderPathNodes},
-    {LVL_OBJ_PATH, 1, {0, 0}, (void *)&sSnowSliderPaths},
-    {LVL_OBJ_VIEW, 1, {0, 0}, (void *)&sSnowSliderViews},
-    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, (void *)&sSnowSliderMinimapTiles},
-    {LVL_OBJ_ENTRANCE, 4, {0, 0}, (void *)&sSnowSliderEntrances},
-    {LVL_OBJ_DOOR, 1, {0, 0}, (void *)&sSnowSliderDoors},
-    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, (void *)&sSnowSliderStarCamera},
-    {LVL_OBJ_EXIT, 1, {0, 0}, (void *)&sSnowSliderExits},
+ObjSubTable s_snow_slider_obj_sub_tables[8] = {
+    {LVL_OBJ_PATH_NODE, 86, {0, 0}, (void *)&s_snow_slider_path_nodes},
+    {LVL_OBJ_PATH, 1, {0, 0}, (void *)&s_snow_slider_paths},
+    {LVL_OBJ_VIEW, 1, {0, 0}, (void *)&s_snow_slider_views},
+    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, (void *)&s_snow_slider_minimap_tiles},
+    {LVL_OBJ_ENTRANCE, 4, {0, 0}, (void *)&s_snow_slider_entrances},
+    {LVL_OBJ_DOOR, 1, {0, 0}, (void *)&s_snow_slider_doors},
+    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, (void *)&s_snow_slider_star_camera},
+    {LVL_OBJ_EXIT, 1, {0, 0}, (void *)&s_snow_slider_exits},
 };
 
-PathNode sSnowSliderPathNodes[86] = {
+PathNode s_snow_slider_path_nodes[86] = {
     {(s16)0xeda4, 0x1964, (s16)0xe890},      {(s16)0xf338, 0x1842, (s16)0xe890},
     {(s16)0xf894, 0x172b, (s16)0xe890},      {(s16)0xfe7f, 0x1620, (s16)0xe890},
     {0x03d0, 0x1530, (s16)0xe890},           {0x09c4, 0x1423, (s16)0xe890},
@@ -259,35 +259,35 @@ PathNode sSnowSliderPathNodes[86] = {
     {(s16)0xe764, (s16)0xe9bc, (s16)0xe638}, {(s16)0xe50b, (s16)0xe9bc, (s16)0xe56a},
 };
 
-SimpleEntry sSnowSliderArea0Star4SimpleObjects[1] = {
+SimpleEntry s_snow_slider_area0_star4_simple_objects[1] = {
     {0x463f, (s16)0xe412, (s16)0xea20, (s16)0xe66a},
 };
 
-StandardEntry sSnowSliderArea0Star4Objects[1] = {
+StandardEntry s_snow_slider_area0_star4_objects[1] = {
     {0x00a0, (s16)0xeb4c, 0x1964, (s16)0xe890, 0x0000, (s16)0xc000, 0x0000, 0x0300},
 };
 
-LevelRec sSnowSliderLevelInfo = {(struct CLPS_Block *)&sSnowSliderClps,
-                                (struct ObjTable *)&sSnowSliderObjTable,
+LevelRec s_snow_slider_level_info = {(struct CLPSBlock *)&s_snow_slider_clps,
+                                (struct ObjTable *)&s_snow_slider_obj_table,
                                 ASSET_SNOW_SLIDER_ALL_BMD,
                                 ASSET_SNOW_SLIDER_KCL,
                                 ASSET_SNOW_SLIDER_ICG_BIN,
                                 ASSET_SNOW_SLIDER_ICL_BIN,
-                                (struct Area *)&sSnowSliderAreas,
+                                (struct Area *)&s_snow_slider_areas,
                                 0x01,
                                 0x00,
                                 0x0640,
                                 0x0000000f};
 
-ObjTable sSnowSliderArea0ObjTable = {0x000e, {0x00, 0x00}, (void *)&sSnowSliderArea0ObjSubTables};
+ObjTable s_snow_slider_area0_obj_table = {0x000e, {0x00, 0x00}, (void *)&s_snow_slider_area0_obj_sub_tables};
 
-StandardEntry sSnowSliderArea0Star2Objects[1] = {
+StandardEntry s_snow_slider_area0_star2_objects[1] = {
     {0x00a0, (s16)0xeb4c, 0x1964, (s16)0xe890, 0x0000, (s16)0xc000, 0x0000, 0x0300},
 };
 
-u16 sSnowSliderMinimapTiles[1] = {0x07c3};
+u16 s_snow_slider_minimap_tiles[1] = {0x07c3};
 
-StandardEntry sSnowSliderArea0Objects[5] = {
+StandardEntry s_snow_slider_area0_objects[5] = {
     {0x004c, (s16)0xeb4c, 0x1964, (s16)0xe700, (s16)0xffff, 0x0000, 0x0000, 0x0741},
     {0x0031, (s16)0xed40, 0x00ed, 0x0d48, 0x0000, 0x0000, 0x0000, 0x00f2},
     {0x001f, (s16)0xeab6, (s16)0xee9e, (s16)0xe69c, 0x0000, 0x0000, 0x0000, 0xff02},
@@ -295,17 +295,17 @@ StandardEntry sSnowSliderArea0Objects[5] = {
     {0x0135, (s16)0xed6d, 0x06e4, (s16)0xfda1, 0x0000, 0x0000, 0x0000, 0xffff},
 };
 
-StandardEntry sSnowSliderArea0Star7Objects[1] = {
+StandardEntry s_snow_slider_area0_star7_objects[1] = {
     {0x00a0, (s16)0xeb4c, 0x1964, (s16)0xe890, 0x0000, (s16)0xc000, 0x0000, 0x0300},
 };
 
-SimpleEntry sSnowSliderArea0Star7SimpleObjects[1] = {
+SimpleEntry s_snow_slider_area0_star7_simple_objects[1] = {
     {0x463f, (s16)0xe412, (s16)0xea20, (s16)0xe66a},
 };
 
-SimpleEntry sSnowSliderArea0Star6SimpleObjects[1] = {
+SimpleEntry s_snow_slider_area0_star6_simple_objects[1] = {
     {0x463f, (s16)0xe412, (s16)0xea20, (s16)0xe66a},
 };
 
-Area sSnowSliderAreas[1] = {
-    {(struct ObjTable *)&sSnowSliderArea0ObjTable, (void *)0, 0, {0x00, 0x40, 0x1f}}};
+Area s_snow_slider_areas[1] = {
+    {(struct ObjTable *)&s_snow_slider_area0_obj_table, (void *)0, 0, {0x00, 0x40, 0x1f}}};

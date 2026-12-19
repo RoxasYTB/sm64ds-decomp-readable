@@ -3,23 +3,23 @@
 #include "minigame/single_screen_3d_base.h"
 #include "minigame/card_dealer.h"
 
-struct dMgMemory2Card_c {
+struct DMgMemory2CardC {
     s32 x;
     s32 y;
     s32 speed;
     s16 angle;
-    u16 animTimer;
+    u16 anim_timer;
     u8 value;
-    u8 unusedFlag;
+    u8 unused_flag;
     u8 visible;
     u8 active;
     u8 state;
     u8 frame;
-    u8 flyAwayStarted;
+    u8 fly_away_started;
     u8 pad_17;
 };
 
-struct dMgMemory2Player_c {
+struct DMgMemory2PlayerC {
     s32 x;
     s32 y;
     s32 speed;
@@ -32,10 +32,10 @@ struct dMgMemory2Player_c {
     u8 pad_13;
 };
 
-struct dMgMemory2Cursor_c {
+struct DMgMemory2CursorC {
     s32 x;
     s32 y;
-    u16 blinkTimer;
+    u16 blink_timer;
     u8 pad_0a[2];
     u8 visible;
     u8 frame;
@@ -43,17 +43,17 @@ struct dMgMemory2Cursor_c {
     u8 pad_0f;
 };
 
-typedef char dMgMemory2Card_c_size_must_be_0x18[sizeof(dMgMemory2Card_c) == 0x18 ? 1 : -1];
-typedef char dMgMemory2Player_c_size_must_be_0x14[sizeof(dMgMemory2Player_c) == 0x14 ? 1 : -1];
-typedef char dMgMemory2Cursor_c_size_must_be_0x10[sizeof(dMgMemory2Cursor_c) == 0x10 ? 1 : -1];
+typedef char DMgMemory2CardCSizeMustBe0x18[sizeof(DMgMemory2CardC) == 0x18 ? 1 : -1];
+typedef char DMgMemory2PlayerCSizeMustBe0x14[sizeof(DMgMemory2PlayerC) == 0x14 ? 1 : -1];
+typedef char DMgMemory2CursorCSizeMustBe0x10[sizeof(DMgMemory2CursorC) == 0x10 ? 1 : -1];
 
 struct dScMgMemory2_c : dScMgSingle3DBase_c {
     virtual ~dScMgMemory2_c();
 
-    s32 InitResources();
-    virtual void StartRound(int arg);
-    virtual int CanEndState(int mode);
-    virtual void OnDealDone();
+    s32 init_resources();
+    virtual void start_round(int arg);
+    virtual int can_end_state(int mode);
+    virtual void on_deal_done();
     s32 Behavior();
     s32 Render();
 
@@ -86,87 +86,87 @@ struct dScMgMemory2_c : dScMgSingle3DBase_c {
 
     enum ResultState { RESULT_WAIT = 0, RESULT_REWARD, RESULT_TURN_CARDS, RESULT_FINISH };
 
-    void DrawMessage();
-    void DrawCursor();
-    void UpdateCursor();
-    void ShowCursor();
-    void HideCursor();
+    void draw_message();
+    void draw_cursor();
+    void update_cursor();
+    void show_cursor();
+    void hide_cursor();
 
-    void PlayerWait(int player);
-    void PlayerMove(int player);
-    void PlayerDrop(int player);
-    void InitPlayers();
+    void player_wait(int player);
+    void player_move(int player);
+    void player_drop(int player);
+    void init_players();
 
-    void CheckFinished();
-    void JudgePair();
-    void DrawCards();
-    void UpdateCards();
+    void check_finished();
+    void judge_pair();
+    void draw_cards();
+    void update_cards();
 
-    void CardFlyAway(int card);
-    void CardFlipDown(int card);
-    void CardWait(int card);
-    void CardFlipUp(int card);
-    void CardSelect(int card);
-    void CardIdle(int card);
-    void CardMove(int card);
+    void card_fly_away(int card);
+    void card_flip_down(int card);
+    void card_wait(int card);
+    void card_flip_up(int card);
+    void card_select(int card);
+    void card_idle(int card);
+    void card_move(int card);
 
-    void ResultFinish();
-    void ResultTurnCards();
-    void ResultReward();
-    void ResultWait();
+    void result_finish();
+    void result_turn_cards();
+    void result_reward();
+    void result_wait();
 
-    void RoundReveal();
-    void RoundWaitDeal();
-    void RoundReadyCards();
-    void RoundHideCards();
-    void RoundShowCards();
-    void RoundDealFourth();
-    void RoundDealHard();
-    void RoundDealNormal();
-    void RoundDealEasy();
-    void RoundStart();
+    void round_reveal();
+    void round_wait_deal();
+    void round_ready_cards();
+    void round_hide_cards();
+    void round_show_cards();
+    void round_deal_fourth();
+    void round_deal_hard();
+    void round_deal_normal();
+    void round_deal_easy();
+    void round_start();
 
-    void ShuffleCards();
-    void ChoosePreviewCards();
-    void ResetGame();
-    void StateExit();
+    void shuffle_cards();
+    void choose_preview_cards();
+    void reset_game();
+    void state_exit();
     void StateResult();
-    void StateJudge();
+    void state_judge();
     void StatePlay();
-    void StateSetup();
-    void SetupDifficulty();
+    void state_setup();
+    void setup_difficulty();
 
-    Dealer mDealer;
+    Dealer m_dealer;
     static const int CARD_NUM = 20;
-    dMgMemory2Card_c mCards[CARD_NUM];
-    dMgMemory2Player_c mPlayers[3];
-    dMgMemory2Cursor_c mCursor;
-    s32 mState;
-    s32 mSubstate;
+    DMgMemory2CardC m_cards[CARD_NUM];
+    DMgMemory2PlayerC m_players[3];
+    DMgMemory2CursorC m_cursor;
+    s32 m_state;
+    s32 m_substate;
     u8 pad_53dc[4];
-    u16 mRoundTimer;
-    u16 mCardTimer;
-    u16 mResultTimer;
-    s16 mDealSignals;
-    s16 mCardsDealt;
-    u16 mTargetPairs;
-    u16 mPreviewTimer;
-    u8 mSelectedValues[2];
-    u8 mSelectedCards[2];
+    u16 m_round_timer;
+    u16 m_card_timer;
+    u16 m_result_timer;
+    s16 m_deal_signals;
+    s16 m_cards_dealt;
+    u16 m_target_pairs;
+    u16 m_preview_timer;
+    u8 m_selected_values[2];
+    u8 m_selected_cards[2];
     static const int VALUE_NUM = 11;
-    u8 mValueCounts[VALUE_NUM];
-    u8 mPreviewCards[8];
-    u8 mPairsFound;
-    u8 mSelectedCount;
-    u8 mUnusedCount;
-    u8 mMisses;
-    u8 mMaxMisses;
-    u8 mDifficulty;
-    u8 mMessageVisible;
-    u8 mInputSeen;
+    u8 m_value_counts[VALUE_NUM];
+    u8 m_preview_cards[8];
+    u8 m_pairs_found;
+    u8 m_selected_count;
+    u8 m_unused_count;
+    u8 m_misses;
+    u8 m_max_misses;
+    u8 m_difficulty;
+    u8 m_message_visible;
+    u8 m_input_seen;
     u8 pad_540d[3];
 };
 
-typedef char dScMgMemory2_c_size_must_be_0x5410[sizeof(dScMgMemory2_c) == 0x5410 ? 1 : -1];
+typedef char DScMgMemory2CSizeMustBe0x5410[sizeof(dScMgMemory2_c) == 0x5410 ? 1 : -1];
 
 #endif

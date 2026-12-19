@@ -3,25 +3,25 @@
 #include "menu/core/settings_screen.h"
 #include "menu/file_select/file_select.h"
 
-void FileSelect_CountStars(void) {
+void file_select_count_stars(void) {
     Ov007Settings *settings;
     int i;
     int stars;
     int course;
     i = 0;
-    settings = gMenuWork->settings;
+    settings = g_menu_work->settings;
     for (; i < MENU_NUM_FILES; i++) {
-        Ov007BootArgs *bootArgs = settings->bootArgs;
+        Ov007BootArgs *boot_args = settings->boot_args;
         stars = 0;
-        if (bootArgs->fileUsed[i] != 0) {
+        if (boot_args->file_used[i] != 0) {
             for (course = 0; course < MENU_NUM_COURSES; course++) {
-                stars += bootArgs->otherStars[i][course];
-                stars += bootArgs->firstStar[i][course];
+                stars += boot_args->other_stars[i][course];
+                stars += boot_args->first_star[i][course];
             }
-            stars += bootArgs->level1dStars[i];
+            stars += boot_args->level1_d_stars[i];
         } else {
             stars = -1;
         }
-        settings->starCounts[i] = stars;
+        settings->star_counts[i] = stars;
     }
 }

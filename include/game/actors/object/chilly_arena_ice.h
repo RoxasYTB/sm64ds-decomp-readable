@@ -5,43 +5,43 @@
 
 #include "game/actor/terrain_actor.h"
 
-struct daObjEwbIce_State;
+struct DaObjEwbIceState;
 
 struct daObjEwbIce_c : dBgActor_c {
     u8 pad_31e[0x2];
-    daObjEwbIce_State *mState;
+    DaObjEwbIceState *m_state;
     u8 pad_324[0x4];
-    s32 mWobbleAmp;
-    u8 mVariant;
-    u8 mSpawnIndex;
+    s32 m_wobble_amp;
+    u8 m_variant;
+    u8 m_spawn_index;
     u8 pad_32e[0x2];
-    u16 mTimer;
-    u16 mWobblePhase;
-    s32 mBossID;
-    s32 mUnusedWord;
+    u16 m_timer;
+    u16 m_wobble_phase;
+    s32 m_boss_id;
+    s32 m_unused_word;
 
     virtual ~daObjEwbIce_c();
 
-    virtual void Kill();
+    virtual void kill();
 
     int Behavior();
-    int CleanupResources();
-    int InitResources();
+    int cleanup_resources();
+    int init_resources();
     int Render();
 
-    int StateSettled_Update();
-    int StateSettled_Enter();
-    int StateArena_Update();
-    int StateArena_Enter();
-    int StateSink_Update();
-    int StateSink_Enter();
-    int StateReport_Update();
-    int StateReport_Enter();
-    int SetState(daObjEwbIce_State *);
-    void OnStoodOn(dActor_c *);
+    int state_settled_update();
+    int state_settled_enter();
+    int state_arena_update();
+    int state_arena_enter();
+    int state_sink_update();
+    int state_sink_enter();
+    int state_report_update();
+    int state_report_enter();
+    int set_state(DaObjEwbIceState *);
+    void on_stood_on(dActor_c *);
     static void StoodOnCallback(dBgW *, daObjEwbIce_c *, dActor_c *);
 };
 
-typedef char daObjEwbIce_c_size_must_be_0x33c[sizeof(daObjEwbIce_c) == 0x33c ? 1 : -1];
+typedef char DaObjEwbIceCSizeMustBe0x33c[sizeof(daObjEwbIce_c) == 0x33c ? 1 : -1];
 
 #endif

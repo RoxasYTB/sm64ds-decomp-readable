@@ -2,20 +2,20 @@
 #include "menu/core/menu_memory.h"
 #include "menu/doodle/doodle.h"
 
-void Picker_FreeGroup(Ov007Picker *self, int groupIndex) {
-    if (self->groups[groupIndex] == 0)
+void picker_free_group(Ov007Picker *self, int group_index) {
+    if (self->groups[group_index] == 0)
         return;
-    PointList_Destroy(self->pointLists[groupIndex]);
-    MenuMem_Free(self->groupPoints[groupIndex]);
-    MenuMem_Free(self->groupPointCopies[groupIndex]);
+    point_list_destroy(self->point_lists[group_index]);
+    menu_mem_free(self->group_points[group_index]);
+    menu_mem_free(self->group_point_copies[group_index]);
     {
         int i;
-        for (i = 0; i < self->groups[groupIndex]->pointCount; i++)
-            Link_Free(self->groupLinks[groupIndex][i]);
+        for (i = 0; i < self->groups[group_index]->point_count; i++)
+            link_free(self->group_links[group_index][i]);
     }
-    StrokePath_Destroy(self->groups[groupIndex]);
-    MenuMem_Free(self->groupLinks[groupIndex]);
-    Link_Free(self->headLinks[groupIndex]);
-    Link_Free(self->tailLinks[groupIndex]);
-    self->groups[groupIndex] = 0;
+    stroke_path_destroy(self->groups[group_index]);
+    menu_mem_free(self->group_links[group_index]);
+    link_free(self->head_links[group_index]);
+    link_free(self->tail_links[group_index]);
+    self->groups[group_index] = 0;
 }

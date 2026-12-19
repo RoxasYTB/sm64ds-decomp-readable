@@ -1,4 +1,4 @@
-enum daDgr_c_AssetId { ASSET_DONGURU_BMD = 0x02da, ASSET_DONGURU_KCL = 0x02db };
+enum DaDgrCAssetId { ASSET_DONGURU_BMD = 0x02da, ASSET_DONGURU_KCL = 0x02db };
 
 #include "engine/collision/surface_params.h"
 #include "game/game_common.h"
@@ -11,201 +11,201 @@ enum daDgr_c_AssetId { ASSET_DONGURU_BMD = 0x02da, ASSET_DONGURU_KCL = 0x02db };
 #include "nitro/fx/fx_trigonometry.h"
 
 enum {
-    kYoshiEggActorID = 9,
-    kHoldFrames = 32,
-    kRollStages = 20,
-    kGrindSound = 0x65,
-    kDustEffect = 0x2d,
-    kQuakeMagnitude = 0x3e8000,
-    kDustReach = 100,
-    kBobScale = 23,
-    kDustDrop = 0xb9000,
-    kRollZStep = 0x14000,
-    kRollAngleStep = 0x400,
-    kGrindAngleMask = 0x1fff,
-    kGrindWindow = 0x320
+    YOSHI_EGG_ACTOR_ID = 9,
+    HOLD_FRAMES = 32,
+    ROLL_STAGES = 20,
+    GRIND_SOUND = 0x65,
+    DUST_EFFECT = 0x2d,
+    QUAKE_MAGNITUDE = 0x3e8000,
+    DUST_REACH = 100,
+    BOB_SCALE = 23,
+    DUST_DROP = 0xb9000,
+    ROLL_Z_STEP = 0x14000,
+    ROLL_ANGLE_STEP = 0x400,
+    GRIND_ANGLE_MASK = 0x1fff,
+    GRIND_WINDOW = 0x320
 };
 
-extern ModelFile gDonguruModelFile;
-extern ClsnFile gDonguruCollisionFile;
+extern ModelFile g_donguru_model_file;
+extern ClsnFile g_donguru_collision_file;
 
-extern CLPS_Block sDgrClps;
+extern CLPSBlock s_dgr_clps;
 
-void PlayBank3SoundAtPosition(unsigned int, const Vector3 *);
+void play_bank3_sound_at_position(unsigned int, const Vector3 *);
 
-daDgr_c *daDgr_c_classInit() {
+daDgr_c *da_dgr_c_class_init() {
     return new daDgr_c();
 }
 
-extern "C" SpawnInfo<daDgr_c> g_profile_DONGURU = {
-    daDgr_c_classInit, 0x00a3, 0x0049, 0x12000002, 0, 0x00320000, 0x02000000, 0x02000000,
+extern "C" SpawnInfo<daDgr_c> g_profile_donguru = {
+    da_dgr_c_class_init, 0x00a3, 0x0049, 0x12000002, 0, 0x00320000, 0x02000000, 0x02000000,
 };
 
-s32 daDgr_c::InitResources() {
-    UpdateModelMatrix();
-    UpdateClsnMatrix();
+s32 daDgr_c::init_resources() {
+    update_model_matrix();
+    update_clsn_matrix();
     {
-        BMD_File *bmd = dExtSimpleModel_c::LoadFile(gDonguruModelFile);
-        mModel.SetFile(bmd, 1, -1);
+        BMDFile *bmd = dExtSimpleModel_c::load_file(g_donguru_model_file);
+        m_model.set_file(bmd, 1, -1);
     }
     {
-        KCL_File *kcl = dBgW_Kc::LoadFile(gDonguruCollisionFile);
-        mMeshCollider.SetFile(kcl, mClsnMat, FX32_CONST(1.0), mAngle.y, sDgrClps);
+        KCLFile *kcl = dBgW_Kc::load_file(g_donguru_collision_file);
+        m_mesh_collider.set_file(kcl, m_clsn_mat, FX32_CONST(1.0), m_angle.y, s_dgr_clps);
     }
-    mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosAndAngs);
-    mAngle.y = 0;
-    mBasePosY = mPos.y;
-    mAngleXSpeed = 0;
-    mPhaseTimer = 0;
-    mRollStage = 0;
-    mRollDir = 0;
-    mDustParticle2 = 0;
-    mDustParticle1 = mDustParticle2;
+    m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_and_angs);
+    m_angle.y = 0;
+    m_base_pos_y = m_pos.y;
+    m_angle_x_speed = 0;
+    m_phase_timer = 0;
+    m_roll_stage = 0;
+    m_roll_dir = 0;
+    m_dust_particle2 = 0;
+    m_dust_particle1 = m_dust_particle2;
     return 1;
 }
 
 s32 daDgr_c::Behavior() {
-    Vector3 dustPos;
-    Vector3 quakePos;
-    s32 speedDivisor;
-    s32 rollFrames;
+    Vector3 dust_pos;
+    Vector3 quake_pos;
+    s32 speed_divisor;
+    s32 roll_frames;
 
-    if (mRollStage == -1) {
-        if (mPhaseTimer == kHoldFrames) {
-            mRollStage = 0;
-            mPhaseTimer = 0;
+    if (m_roll_stage == -1) {
+        if (m_phase_timer == HOLD_FRAMES) {
+            m_roll_stage = 0;
+            m_phase_timer = 0;
         } else {
-            mPhaseTimer++;
-            mSpeed.z = 0;
-            mAngleXSpeed = 0;
-            UpdateModelMatrix();
-            if (IsClsnInRange(0, 0))
-                UpdateClsnMatrix();
+            m_phase_timer++;
+            m_speed.z = 0;
+            m_angle_x_speed = 0;
+            update_model_matrix();
+            if (is_clsn_in_range(0, 0))
+                update_clsn_matrix();
             return 1;
         }
     }
 
-    speedDivisor = 10  - mRollStage;
-    if (speedDivisor < 0)
-        speedDivisor *= -1;
-    speedDivisor = speedDivisor - 6;
-    if (speedDivisor < 0)
-        speedDivisor = 0;
+    speed_divisor = 10  - m_roll_stage;
+    if (speed_divisor < 0)
+        speed_divisor *= -1;
+    speed_divisor = speed_divisor - 6;
+    if (speed_divisor < 0)
+        speed_divisor = 0;
 
-    if (mPhaseTimer == speedDivisor + 8 ) {
-        mPhaseTimer = 0;
-        mRollStage++;
-        if (mRollStage == kRollStages) {
-            mRollDir ^= 1;
-            mRollStage = -1;
+    if (m_phase_timer == speed_divisor + 8 ) {
+        m_phase_timer = 0;
+        m_roll_stage++;
+        if (m_roll_stage == ROLL_STAGES) {
+            m_roll_dir ^= 1;
+            m_roll_stage = -1;
         }
     }
 
-    if ((u32)(speedDivisor - 3) <= 1u )
-        speedDivisor = 4;
-    else if ((u32)(speedDivisor - 1) <= 1u)
-        speedDivisor = 2;
-    else if (speedDivisor == 0)
-        speedDivisor = 1;
+    if ((u32)(speed_divisor - 3) <= 1u )
+        speed_divisor = 4;
+    else if ((u32)(speed_divisor - 1) <= 1u)
+        speed_divisor = 2;
+    else if (speed_divisor == 0)
+        speed_divisor = 1;
 
-    rollFrames = speedDivisor << 3;
+    roll_frames = speed_divisor << 3;
 
-    if (mPhaseTimer < rollFrames) {
-        if (mRollDir == 0) {
-            mSpeed.z = kRollZStep / speedDivisor;
-            mAngleXSpeed = (s16)(kRollAngleStep / speedDivisor);
+    if (m_phase_timer < roll_frames) {
+        if (m_roll_dir == 0) {
+            m_speed.z = ROLL_Z_STEP / speed_divisor;
+            m_angle_x_speed = (s16)(ROLL_ANGLE_STEP / speed_divisor);
         } else {
-            mSpeed.z = (-kRollZStep) / speedDivisor;
-            mAngleXSpeed = (s16)((-kRollAngleStep) / speedDivisor);
+            m_speed.z = (-ROLL_Z_STEP) / speed_divisor;
+            m_angle_x_speed = (s16)((-ROLL_ANGLE_STEP) / speed_divisor);
         }
 
-        mPos.z += mSpeed.z;
-        mAngle.x += mAngleXSpeed;
-        if ((mAngle.x & kGrindAngleMask) < kGrindWindow && mAngleXSpeed != 0)
-            PlayBank3SoundAtPosition(kGrindSound, &mCamSpacePos);
+        m_pos.z += m_speed.z;
+        m_angle.x += m_angle_x_speed;
+        if ((m_angle.x & GRIND_ANGLE_MASK) < GRIND_WINDOW && m_angle_x_speed != 0)
+            play_bank3_sound_at_position(GRIND_SOUND, &m_cam_space_pos);
 
         {
-            s32 bob = FX_SinIdx((u16)(s16)(mAngle.x << 2) >> 4) * kBobScale;
+            s32 bob = FX_SinIdx((u16)(s16)(m_angle.x << 2) >> 4) * BOB_SCALE;
             if (bob < 0)
                 bob *= -1;
-            mPos.y = mBasePosY + bob;
+            m_pos.y = m_base_pos_y + bob;
         }
 
-        if (mPhaseTimer == rollFrames - 1) {
-            quakePos = mPos;
-            Earthquake(quakePos, kQuakeMagnitude);
+        if (m_phase_timer == roll_frames - 1) {
+            quake_pos = m_pos;
+            earthquake(quake_pos, QUAKE_MAGNITUDE);
         }
 
-        dustPos = mPos;
+        dust_pos = m_pos;
         {
             s32 along;
             s32 across;
-            across = FX_CosIdx((u16)mAngle.y >> 4);
-            dustPos.x = across * kDustReach + mPos.x;
-            dustPos.y = mBasePosY - kDustDrop;
-            along = FX_SinIdx((u16)mAngle.y >> 4);
-            dustPos.z = along * kDustReach + mPos.z;
-            mDustParticle1 = Particle::System::New(
-                mDustParticle1, kDustEffect, dustPos.x, dustPos.y, dustPos.z,
-                (const Vector3_16f *)((void *)0), (dPa_c::level_c::callback_c *)((void *)0));
+            across = FX_CosIdx((u16)m_angle.y >> 4);
+            dust_pos.x = across * DUST_REACH + m_pos.x;
+            dust_pos.y = m_base_pos_y - DUST_DROP;
+            along = FX_SinIdx((u16)m_angle.y >> 4);
+            dust_pos.z = along * DUST_REACH + m_pos.z;
+            m_dust_particle1 = Particle::System::New(
+                m_dust_particle1, DUST_EFFECT, dust_pos.x, dust_pos.y, dust_pos.z,
+                (const Vector316f *)((void *)0), (dPa_c::level_c::callback_c *)((void *)0));
         }
         {
             s32 along;
             s32 across;
-            across = FX_CosIdx((u16)mAngle.y >> 4);
-            dustPos.x = mPos.x - across * kDustReach;
-            along = FX_SinIdx((u16)mAngle.y >> 4);
-            dustPos.z = mPos.z - along * kDustReach;
-            mDustParticle2 = Particle::System::New(
-                mDustParticle2, kDustEffect, dustPos.x, dustPos.y, dustPos.z,
-                (const Vector3_16f *)((void *)0), (dPa_c::level_c::callback_c *)((void *)0));
+            across = FX_CosIdx((u16)m_angle.y >> 4);
+            dust_pos.x = m_pos.x - across * DUST_REACH;
+            along = FX_SinIdx((u16)m_angle.y >> 4);
+            dust_pos.z = m_pos.z - along * DUST_REACH;
+            m_dust_particle2 = Particle::System::New(
+                m_dust_particle2, DUST_EFFECT, dust_pos.x, dust_pos.y, dust_pos.z,
+                (const Vector316f *)((void *)0), (dPa_c::level_c::callback_c *)((void *)0));
         }
     }
 
-    UpdateModelMatrix();
-    if (IsClsnInRange(0, 0) || EnableClsnNearEgg())
-        UpdateClsnMatrix();
+    update_model_matrix();
+    if (is_clsn_in_range(0, 0) || enable_clsn_near_egg())
+        update_clsn_matrix();
 
-    mPhaseTimer++;
+    m_phase_timer++;
     return 1;
 }
 
 s32 daDgr_c::Render() {
-    mModel.Render(0);
+    m_model.Render(0);
     return 1;
 }
 
-s32 daDgr_c::CleanupResources() {
-    gDonguruModelFile.Release();
-    gDonguruCollisionFile.Release();
-    if (mMeshCollider.IsEnabled())
-        mMeshCollider.Disable();
+s32 daDgr_c::cleanup_resources() {
+    g_donguru_model_file.Release();
+    g_donguru_collision_file.Release();
+    if (m_mesh_collider.is_enabled())
+        m_mesh_collider.disable();
     return 1;
 }
 
-void daDgr_c::UpdateModelMatrix() {
-    Matrix4x3_FromRotationX(&mModel.mat4x3, mAngle.x);
-    mModel.mat4x3.t.x = mPos.x >> 3;
-    mModel.mat4x3.t.y = mPos.y >> 3;
-    mModel.mat4x3.t.z = mPos.z >> 3;
+void daDgr_c::update_model_matrix() {
+    matrix4_x3_from_rotation_x(&m_model.mat4x3, m_angle.x);
+    m_model.mat4x3.t.x = m_pos.x >> 3;
+    m_model.mat4x3.t.y = m_pos.y >> 3;
+    m_model.mat4x3.t.z = m_pos.z >> 3;
 }
 
-void daDgr_c::UpdateClsnMatrix() {
-    mClsnMat = mModel.mat4x3;
-    mClsnMat.t.x = mPos.x;
-    mClsnMat.t.y = mPos.y;
-    mClsnMat.t.z = mPos.z;
-    mMeshCollider.Transform(mClsnMat, mAngle.y);
+void daDgr_c::update_clsn_matrix() {
+    m_clsn_mat = m_model.mat4x3;
+    m_clsn_mat.t.x = m_pos.x;
+    m_clsn_mat.t.y = m_pos.y;
+    m_clsn_mat.t.z = m_pos.z;
+    m_mesh_collider.Transform(m_clsn_mat, m_angle.y);
 }
 
-int daDgr_c::EnableClsnNearEgg() {
-    dActor_c *egg = ClosestWithActorID(kYoshiEggActorID);
+int daDgr_c::enable_clsn_near_egg() {
+    dActor_c *egg = closest_with_actor_id(YOSHI_EGG_ACTOR_ID);
     if (egg != 0) {
-        Vector3 aimPos = mPos;
-        aimPos.y += OnAimedAtWithEgg();
-        if (Vec3_Dist(&mPos, &egg->mPos) < (mClipRadius << 3)) {
-            if (!mMeshCollider.IsEnabled()) {
-                mMeshCollider.Enable(this);
+        Vector3 aim_pos = m_pos;
+        aim_pos.y += on_aimed_at_with_egg();
+        if (vec3_dist(&m_pos, &egg->m_pos) < (m_clip_radius << 3)) {
+            if (!m_mesh_collider.is_enabled()) {
+                m_mesh_collider.Enable(this);
                 return 1;
             }
         }
@@ -213,5 +213,5 @@ int daDgr_c::EnableClsnNearEgg() {
     return 0;
 }
 
-ModelFile gDonguruModelFile(ASSET_DONGURU_BMD);
-ClsnFile gDonguruCollisionFile(ASSET_DONGURU_KCL);
+ModelFile g_donguru_model_file(ASSET_DONGURU_BMD);
+ClsnFile g_donguru_collision_file(ASSET_DONGURU_KCL);

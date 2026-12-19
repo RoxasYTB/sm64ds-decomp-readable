@@ -139,11 +139,11 @@ typedef struct {
 typedef struct {
     u32 length;
     u8 data[1];
-} WFSTableSection;
+} wfs_table_section;
 typedef struct {
-    u32 largestFileSize;
-    WFSTableSection fat;
-} WFSTableBlock;
+    u32 largest_file_size;
+    wfs_table_section fat;
+} wfs_table_block;
 struct Pair {
     int *f0;
     int f4;
@@ -152,15 +152,15 @@ typedef struct {
     char stack[0x400];
     OSThread thread;
 
-    OSThreadQueue threadQueue;
-} WFSiTask;
+    OSThreadQueue thread_queue;
+} wf_si_task;
 typedef struct {
     u32 kind : 4;
-    u32 packetSizeHigh : 4;
+    u32 packet_size_high : 4;
     u32 length : 24;
     u32 offset;
-    u8 packetSizeLow;
-} OpenRequest;
+    u8 packet_size_low;
+} open_request;
 typedef struct {
     u32 f0 : 4;
     u32 f4 : 4;
@@ -171,10 +171,10 @@ typedef struct {
     u8 ba;
     u8 bb;
     s16 hc;
-} RawMsg;
+} raw_msg;
 typedef char
-    WFSParentContext_list_must_be_0xc0[(int)&((WFSParentContext *)0)->list == 0xc0 ? 1 : -1];
-typedef char WFSChildContext_recv_pkt_bmp_buf_must_be_0xc70
+    WFSParentContextListMustBe0xc0[(int)&((WFSParentContext *)0)->list == 0xc0 ? 1 : -1];
+typedef char WFSChildContextRecvPktBmpBufMustBe0xc70
     [(int)&((WFSChildContext *)0)->recv_pkt_bmp_buf == 0xc70 ? 1 : -1];
 struct EmptyInit {
     EmptyInit() {}
@@ -194,179 +194,179 @@ extern int OS_GetTickLo(void);
 extern void WBT_MpChildRecvHook(int data, int length);
 extern void WBT_MpParentRecvHook(int data, int length, int aid);
 
-extern void WaitForVBlank(void);
-extern void ReadTouchPanel(TPData *out);
+extern void wait_for_v_blank(void);
+extern void read_touch_panel(TPData *out);
 extern WMErrCode WMi_SetMPParentFlag(WMCallbackFunc callback, u32 param);
 
-extern const char gWbtBlockUserData[32] = {0};
-u8 gLinkPresentPlayerCount = 1;
-u8 gLinkNeedsBuffers __attribute__((aligned(4))) = 1;
-int gChannelMeasureState = 3;
+extern const char g_wbt_block_user_data[32] = {0};
+u8 g_link_present_player_count = 1;
+u8 g_link_needs_buffers __attribute__((aligned(4))) = 1;
+int g_channel_measure_state = 3;
 
-char sForceWakeupCardMessage[72] =
+char s_force_wakeup_card_message[72] =
     "WFSi_ForceWakeupCard() called! (unknown bug has been force-recovered)\x0a";
-char sWfsRomArchiveName[] = "rom";
-u8 gLinkInitialized;
-u8 gChannelMeasureCandidateCount;
-u8 gProfileExchangeCountdown;
-u8 gLinkResyncCountdown;
-u8 gOwnerLanguage;
-u8 gLinkMode;
-u8 gLinkPostedPlayerCount;
-unsigned char gChannelMeasureDone;
-u8 gLinkLocalPlayerId;
-unsigned short gLinkBufferMode;
-s16 gChannelMeasureOutcome;
-u16 gLinkStatusFlags;
-u16 gParentTgid;
-unsigned short gWirelessAid;
-unsigned short gLinkChannel;
-unsigned short gWirelessEntryOpen;
-u16 gLinkHandshakePassed;
-unsigned short gChannelMeasureBestRatio;
-int gWfsStat;
-void *gMbWorkBuffer;
-s32 gDownloadPlayStopRequest;
+char s_wfs_rom_archive_name[] = "rom";
+u8 g_link_initialized;
+u8 g_channel_measure_candidate_count;
+u8 g_profile_exchange_countdown;
+u8 g_link_resync_countdown;
+u8 g_owner_language;
+u8 g_link_mode;
+u8 g_link_posted_player_count;
+unsigned char g_channel_measure_done;
+u8 g_link_local_player_id;
+unsigned short g_link_buffer_mode;
+s16 g_channel_measure_outcome;
+u16 g_link_status_flags;
+u16 g_parent_tgid;
+unsigned short g_wireless_aid;
+unsigned short g_link_channel;
+unsigned short g_wireless_entry_open;
+u16 g_link_handshake_passed;
+unsigned short g_channel_measure_best_ratio;
+int g_wfs_stat;
+void *g_mb_work_buffer;
+s32 g_download_play_stop_request;
 
-WMParentParam *gWirelessParentParam;
+WMParentParam *g_wireless_parent_param;
 
-void *gLinkUnusedBuffer;
-void *gWmSystemBuffer;
-s32 gDownloadPlayParentStep;
-WMBssDesc *gParentBssDesc;
-unsigned int gMpSendBufferSize;
-int gWirelessTargetMode;
-void *gMpSendBuffer;
-unsigned int gMpRecvBufferSize;
-void *gMpRecvBuffer;
-s32 gDownloadPlayUnusedStep;
-int gDownloadPlayWaitReleased;
-WMDataSharingInfo *gDataSharingInfo;
-s32 gDownloadPlayAllBootable;
-void *gMbSegmentBuffer;
-WMDataSet *gDataSharingSet;
-int gWfsInitialized;
-int gWfsUnusedFlag;
-int gWfsWakeupCardCounter;
-ChannelMeasureCallback gChannelMeasureCallback;
-int gWirelessStatus;
-int gPrevLinkMode;
-u8 gDownloadPlayChildAccepted[4];
-extern u8 gDownloadPlayChildAcceptedFromAid1[];
-u16 gPlayerMacAddresses[4][3];
-u16 gDownloadPlayMacAddresses[4][3];
-extern u16 gDownloadPlayMacAddressesFromAid1[][3];
-u16 gChannelMeasureCandidates[0xe];
-MBGameRegistry gLinkGameRegistry;
+void *g_link_unused_buffer;
+void *g_wm_system_buffer;
+s32 g_download_play_parent_step;
+WMBssDesc *g_parent_bss_desc;
+unsigned int g_mp_send_buffer_size;
+int g_wireless_target_mode;
+void *g_mp_send_buffer;
+unsigned int g_mp_recv_buffer_size;
+void *g_mp_recv_buffer;
+s32 g_download_play_unused_step;
+int g_download_play_wait_released;
+WMDataSharingInfo *g_data_sharing_info;
+s32 g_download_play_all_bootable;
+void *g_mb_segment_buffer;
+WMDataSet *g_data_sharing_set;
+int g_wfs_initialized;
+int g_wfs_unused_flag;
+int g_wfs_wakeup_card_counter;
+ChannelMeasureCallback g_channel_measure_callback;
+int g_wireless_status;
+int g_prev_link_mode;
+u8 g_download_play_child_accepted[4];
+extern u8 g_download_play_child_accepted_from_aid1[];
+u16 g_player_mac_addresses[4][3];
+u16 g_download_play_mac_addresses[4][3];
+extern u16 g_download_play_mac_addresses_from_aid1[][3];
+u16 g_channel_measure_candidates[0xe];
+MBGameRegistry g_link_game_registry;
 
-u8 gLinkSendPacket[0x20] __attribute__((aligned(32)));
+u8 g_link_send_packet[0x20] __attribute__((aligned(32)));
 
-WMParentParam gLinkParentParamTemplate;
+WMParentParam g_link_parent_param_template;
 
-MBUserInfo gPlayerProfiles[4];
-MBUserInfo gDownloadPlayProfiles[4];
-PlayerInputRecord gLocalInputRecord;
-PlayerInputRecord gPlayerInputRecords[4];
-char gWfsTaskBlock[0x498];
+MBUserInfo g_player_profiles[4];
+MBUserInfo g_download_play_profiles[4];
+PlayerInputRecord g_local_input_record;
+PlayerInputRecord g_player_input_records[4];
+char g_wfs_task_block[0x498];
 
-extern OSThread gWfsTaskThread;
+extern OSThread g_wfs_task_thread;
 
-WMStatus gWmStatus __attribute__((aligned(32)));
-WFSWork gWfsWork __attribute__((aligned(32)));
-extern char gWfsWorkContext[];
-extern char gWfsRecvMsgArgs[];
-extern u8 gWfsRecvMsgPacketLows[];
-extern u8 gWfsRecvMsgTailBytes[];
+WMStatus g_wm_status __attribute__((aligned(32)));
+WFSWork g_wfs_work __attribute__((aligned(32)));
+extern char g_wfs_work_context[];
+extern char g_wfs_recv_msg_args[];
+extern u8 g_wfs_recv_msg_packet_lows[];
+extern u8 g_wfs_recv_msg_tail_bytes[];
 
-int Wireless_Reset(void);
-int Link_PollHandshake(void);
-void Link_ClearHandshakeLatch(void);
-int Link_IsLoadSignalRaised(void);
-void Link_RaiseLoadRequest(void);
-void Link_Step(void);
-void Link_StepLocal(void);
-void Link_StepDownloadPlayParent(void);
-void Link_OnChannelMeasured(ChannelMeasureReply *reply);
-void Link_OnParentStateChanged(u16 aid, u32 status, void *arg);
-void Link_StepWireless(void);
-void *Link_AllocateOrFree(void *arg, unsigned int size, void *ptr);
-void Link_OnWfsStateChanged(int state);
-void ChannelMeasure_Report(int x);
-void ChannelMeasure_SetState(int v);
-void ChannelMeasure_EndWm(void);
-void ChannelMeasure_Finish(short v);
-int ChannelMeasure_MeasureNext(u16 channel);
-void ChannelMeasure_Begin(void);
-void ChannelMeasure_WmCallback(void *arg);
-int Wireless_StartDataSharing(void);
-int Wireless_StartMP(void);
-int Wireless_StartConnect(void);
-int Wireless_StartParent(void);
-int Wireless_SetParentParameter(void);
-int Wireless_SetIndicationCallback(void);
-int Wireless_PowerOff(void);
-int Wireless_PowerOn(void);
-int Wireless_Disable(void);
-int Wireless_Enable(void);
-int Wireless_SetEntry(void);
-void Wireless_OnStartMP(void *arg);
-void Wireless_OnStartConnect(void *arg);
-void Wireless_OnStartParent(void *arg);
-void Wireless_OnSetParentParameter(void *arg);
-void Wireless_OnReset(void *arg);
-void Wireless_OnIndication(void *arg);
-void Wireless_OnPowerOff(void *arg);
-void Wireless_OnPowerOn(void *arg);
-void Wireless_OnDisable(void *arg);
-void Wireless_OnEnable(void *arg);
-void Wireless_OnSetEntry(void *arg);
-void Wireless_ReloadParentParam(void);
-void *Wireless_GetSharedData(unsigned short aid);
-int Wireless_StepDataSharing(unsigned char *sendData, unsigned short *out);
-int Wireless_GetAid(void);
-int Wireless_GetStatus(void);
-void Wireless_Shutdown(void);
-void Wireless_StartAsChild(void);
-void Wireless_StartAsParent(void);
-void Link_AllocateBuffers(unsigned short arg);
+int wireless_reset(void);
+int link_poll_handshake(void);
+void link_clear_handshake_latch(void);
+int link_is_load_signal_raised(void);
+void link_raise_load_request(void);
+void link_step(void);
+void link_step_local(void);
+void link_step_download_play_parent(void);
+void link_on_channel_measured(ChannelMeasureReply *reply);
+void link_on_parent_state_changed(u16 aid, u32 status, void *arg);
+void link_step_wireless(void);
+void *link_allocate_or_free(void *arg, unsigned int size, void *ptr);
+void link_on_wfs_state_changed(int state);
+void channel_measure_report(int x);
+void channel_measure_set_state(int v);
+void channel_measure_end_wm(void);
+void channel_measure_finish(short v);
+int channel_measure_measure_next(u16 channel);
+void channel_measure_begin(void);
+void channel_measure_wm_callback(void *arg);
+int wireless_start_data_sharing(void);
+int wireless_start_mp(void);
+int wireless_start_connect(void);
+int wireless_start_parent(void);
+int wireless_set_parent_parameter(void);
+int wireless_set_indication_callback(void);
+int wireless_power_off(void);
+int wireless_power_on(void);
+int wireless_disable(void);
+int wireless_enable(void);
+int wireless_set_entry(void);
+void wireless_on_start_mp(void *arg);
+void wireless_on_start_connect(void *arg);
+void wireless_on_start_parent(void *arg);
+void wireless_on_set_parent_parameter(void *arg);
+void wireless_on_reset(void *arg);
+void wireless_on_indication(void *arg);
+void wireless_on_power_off(void *arg);
+void wireless_on_power_on(void *arg);
+void wireless_on_disable(void *arg);
+void wireless_on_enable(void *arg);
+void wireless_on_set_entry(void *arg);
+void wireless_reload_parent_param(void);
+void *wireless_get_shared_data(unsigned short aid);
+int wireless_step_data_sharing(unsigned char *sendData, unsigned short *out);
+int wireless_get_aid(void);
+int wireless_get_status(void);
+void wireless_shutdown(void);
+void wireless_start_as_child(void);
+void wireless_start_as_parent(void);
+void link_allocate_buffers(unsigned short arg);
 void WFS_EnableSync(u32 val);
 int WFS_GetCurrentBitmap(void);
 int WFS_GetStatus(void);
 void WFS_End(void);
 void WFS_Start(void);
-void WFSi_OnChildSystemCallback(void *arg);
-void WFSi_ReallocBitmap(WFSChildContext *child, int n);
-void WFSi_OnParentSystemCallback(void *arg);
+void wf_si_on_child_system_callback(void *arg);
+void wf_si_realloc_bitmap(WFSChildContext *child, int n);
+void wf_si_on_parent_system_callback(void *arg);
 void WFSi_ForceWakeupCard(void);
-void WFSi_PortCallback(void *arg);
-void WFSi_OnSetMPDataDone(void *arg);
-void WFSi_SetMPData(void);
-void WFSi_ReadRequest(FSFile *file);
-void WFSi_FromBusyToFree(WFSParentContext *area, WFSiFileList *node);
-void WFSi_FromAliveToBusy(WFSParentContext *area, WFSiFileList *node);
-void WFSi_FromBusyToAlive(WFSParentContext *area, WFSiFileList *node);
-WFSiFileList *WFSi_FromFreeToBusy(WFSParentContext *area);
-void WFSi_MoveList(WFSiFileList **from, WFSiFileList **to, WFSiFileList *node);
-WFSiFileList *WFSi_FindAliveForID(WFSParentContext *area, int blockId);
-WFSiFileList *WFSi_FindBusy(WFSParentContext *area, int offset, int size);
-WFSiFileList *WFSi_FindAlive(WFSParentContext *area, int offset, int size);
-void WFSi_SendOpenAck(char *r7, WFSiFileList *node, int);
-void WFSi_SendAck(void);
-void WFSi_OnSendMessageDone(void *arg);
-void WFSi_EndTaskThread(void);
-void WFSi_CreateTaskThread(void);
-void WFSi_TaskThread(void);
-void WFSi_NotifyBusy(void);
-int WFSi_ReplaceRomArchive(int *r6);
-void WFSi_LoadTables(void);
-int WFSi_RomArchiveProc(FSFile *self, int sel);
-int WFSi_WriteRomCallback(FSArchive *p_arc, const void *src, u32 pos, u32 size);
-int WFSi_ReadRomCallback(FSArchive *p_arc, void *dst, u32 pos, u32 size);
-int MacAddress_IsZero(unsigned short *o);
-int MacAddress_Equals(unsigned short *a, unsigned short *b);
-void WaitForVBlank_Veneer(void);
-u64 Tick_GetMicroseconds(void);
-u64 Tick_GetMilliseconds(void);
+void wf_si_port_callback(void *arg);
+void wf_si_on_set_mp_data_done(void *arg);
+void wf_si_set_mp_data(void);
+void wf_si_read_request(FSFile *file);
+void wf_si_from_busy_to_free(WFSParentContext *area, WFSiFileList *node);
+void wf_si_from_alive_to_busy(WFSParentContext *area, WFSiFileList *node);
+void wf_si_from_busy_to_alive(WFSParentContext *area, WFSiFileList *node);
+WFSiFileList *wf_si_from_free_to_busy(WFSParentContext *area);
+void wf_si_move_list(WFSiFileList **from, WFSiFileList **to, WFSiFileList *node);
+WFSiFileList *wf_si_find_alive_for_id(WFSParentContext *area, int blockId);
+WFSiFileList *wf_si_find_busy(WFSParentContext *area, int offset, int size);
+WFSiFileList *wf_si_find_alive(WFSParentContext *area, int offset, int size);
+void wf_si_send_open_ack(char *r7, WFSiFileList *node, int);
+void wf_si_send_ack(void);
+void wf_si_on_send_message_done(void *arg);
+void wf_si_end_task_thread(void);
+void wf_si_create_task_thread(void);
+void wf_si_task_thread(void);
+void wf_si_notify_busy(void);
+int wf_si_replace_rom_archive(int *r6);
+void wf_si_load_tables(void);
+int wf_si_rom_archive_proc(FSFile *self, int sel);
+int wf_si_write_rom_callback(FSArchive *p_arc, const void *src, u32 pos, u32 size);
+int wf_si_read_rom_callback(FSArchive *p_arc, void *dst, u32 pos, u32 size);
+int mac_address_is_zero(unsigned short *o);
+int mac_address_equals(unsigned short *a, unsigned short *b);
+void wait_for_v_blank_veneer(void);
+u64 tick_get_microseconds(void);
+u64 tick_get_milliseconds(void);
 void OS_InitTick_Veneer(void);
 
 void WFS_Init(int isParent, int port, void (*stateCallback)(int),
@@ -376,19 +376,19 @@ void OS_InitTick_Veneer(void) {
     OS_InitTick();
 }
 
-u64 Tick_GetMilliseconds(void) {
+u64 tick_get_milliseconds(void) {
     return OS_GetTick() * TICK_PRESCALER / (HW_SYSTEM_CLOCK / MILLIS_PER_SECOND);
 }
 
-u64 Tick_GetMicroseconds(void) {
+u64 tick_get_microseconds(void) {
     return OS_GetTick() * (TICK_PRESCALER * MILLIS_PER_SECOND) / (HW_SYSTEM_CLOCK / MILLIS_PER_SECOND);
 }
 
-void WaitForVBlank_Veneer(void) {
-    WaitForVBlank();
+void wait_for_v_blank_veneer(void) {
+    wait_for_v_blank();
 }
 
-int MacAddress_Equals(unsigned short *a, unsigned short *b) {
+int mac_address_equals(unsigned short *a, unsigned short *b) {
     int i;
     for (i = 0; i < LINK_MAC_SIZE / 2; i++) {
         if (a[i] != b[i])
@@ -397,7 +397,7 @@ int MacAddress_Equals(unsigned short *a, unsigned short *b) {
     return 1;
 }
 
-int MacAddress_IsZero(unsigned short *o) {
+int mac_address_is_zero(unsigned short *o) {
     int i;
     for (i = 0; i < LINK_MAC_SIZE / 2; i++) {
         if (o[i] != 0)
@@ -406,23 +406,23 @@ int MacAddress_IsZero(unsigned short *o) {
     return 1;
 }
 
-int WFSi_ReadRomCallback(FSArchive *p_arc, void *dst, u32 pos, u32 size) {
+int wf_si_read_rom_callback(FSArchive *p_arc, void *dst, u32 pos, u32 size) {
     MI_CpuCopy8((const void *)pos, dst, size);
     return 0;
 }
 
-int WFSi_WriteRomCallback(FSArchive *p_arc, const void *src, u32 pos, u32 size) {
+int wf_si_write_rom_callback(FSArchive *p_arc, const void *src, u32 pos, u32 size) {
     return 1;
 }
 
-int WFSi_RomArchiveProc(FSFile *self, int sel) {
+int wf_si_rom_archive_proc(FSFile *self, int sel) {
     switch (sel) {
     case 0:
-        if (gWfsWork.state != WFS_STATE_READY)
+        if (g_wfs_work.state != WFS_STATE_READY)
             return FS_RESULT_ERROR;
         if (self->arg.readfile.len == 0)
             return 0;
-        WFSi_ReadRequest(self);
+        wf_si_read_request(self);
         return FS_RESULT_PROC_ASYNC;
     case 1:
         return FS_RESULT_UNSUPPORTED;
@@ -431,7 +431,7 @@ int WFSi_RomArchiveProc(FSFile *self, int sel) {
     }
 }
 
-void WFSi_LoadTables(void) {
+void wf_si_load_tables(void) {
     int sizes[WFS_NUM_ROM_REGIONS];
     const CARDRomRegion *ptrs[WFS_NUM_ROM_REGIONS];
     FSFile file;
@@ -453,39 +453,39 @@ void WFSi_LoadTables(void) {
         i++;
     } while (i < WFS_NUM_ROM_REGIONS);
 
-    fp = WFSi_Alloc(sl);
+    fp = wf_si_alloc(sl);
 
-    if (gWfsWork.is_parent != 0) {
+    if (g_wfs_work.is_parent != 0) {
         FSArchive *sb;
         char *buf;
-        int roundedSize;
+        int rounded_size;
         int j;
 
-        sb = FS_FindArchive(sWfsRomArchiveName, WFS_ROM_ARCHIVE_NAME_LEN);
-        buf = (char *)&((WFSTableBlock *)fp)->fat;
+        sb = FS_FindArchive(s_wfs_rom_archive_name, WFS_ROM_ARCHIVE_NAME_LEN);
+        buf = (char *)&((wfs_table_block *)fp)->fat;
         FS_InitFile(&file);
         j = 0;
 
         do {
             const CARDRomRegion *p = ptrs[j];
-            int origSize = p->length;
+            int orig_size = p->length;
             int data0;
             int end;
 
-            roundedSize = sizes[j];
-            *(int *)buf = origSize;
+            rounded_size = sizes[j];
+            *(int *)buf = orig_size;
             buf += sizeof(int);
             data0 = p->offset;
-            end = roundedSize + data0;
+            end = rounded_size + data0;
             FS_OpenFileDirect(&file, sb, data0, end, -1);
-            FS_ReadFile(&file, buf, roundedSize);
+            FS_ReadFile(&file, buf, rounded_size);
             FS_CloseFile(&file);
-            buf += roundedSize;
+            buf += rounded_size;
             j++;
         } while (j < WFS_NUM_ROM_REGIONS);
 
         {
-            Entry *entries = (Entry *)((WFSTableBlock *)fp)->fat.data;
+            Entry *entries = (Entry *)((wfs_table_block *)fp)->fat.data;
             int count = ptrs[0]->length >> 3;
             u32 max = sl;
             int k;
@@ -505,19 +505,19 @@ void WFSi_LoadTables(void) {
         DC_WaitWriteBufferEmpty();
     }
 
-    gWfsWork.table = fp;
-    gWfsWork.table_size = sl;
+    g_wfs_work.table = fp;
+    g_wfs_work.table_size = sl;
 }
 
-int WFSi_ReplaceRomArchive(int *r6) {
+int wf_si_replace_rom_archive(int *r6) {
     int r5;
     FSArchive *h;
     int r3;
     struct Pair arr[WFS_NUM_ROM_REGIONS];
 
-    h = FS_FindArchive(sWfsRomArchiveName, WFS_ROM_ARCHIVE_NAME_LEN);
+    h = FS_FindArchive(s_wfs_rom_archive_name, WFS_ROM_ARCHIVE_NAME_LEN);
     FS_UnloadArchive(h);
-    FS_SetArchiveProc(h, &WFSi_RomArchiveProc, -1);
+    FS_SetArchiveProc(h, &wf_si_rom_archive_proc, -1);
     r5 = *r6;
     r6++;
     for (r3 = 0; r3 < WFS_NUM_ROM_REGIONS; r3++) {
@@ -526,22 +526,22 @@ int WFSi_ReplaceRomArchive(int *r6) {
         r6 = (int *)((char *)arr[r3].f0 + ((arr[r3].f4 + WFS_ROM_ALIGN_MASK) & ~WFS_ROM_ALIGN_MASK));
     }
     FS_LoadArchive(h, 0, (u32)arr[0].f0, arr[0].f4, (u32)arr[1].f0, arr[1].f4,
-                   &WFSi_ReadRomCallback, &WFSi_WriteRomCallback);
+                   &wf_si_read_rom_callback, &wf_si_write_rom_callback);
     FS_AttachOverlayTable(MI_PROCESSOR_ARM9, arr[2].f0, arr[2].f4);
     FS_AttachOverlayTable(MI_PROCESSOR_ARM7, arr[3].f0, arr[3].f4);
     return r5;
 }
 
-void WFSi_NotifyBusy(void) {
-    OS_WakeupThreadDirect(&gWfsTaskThread);
+void wf_si_notify_busy(void) {
+    OS_WakeupThreadDirect(&g_wfs_task_thread);
 }
 
-void WFSi_TaskThread(void) {
+void wf_si_task_thread(void) {
     int i;
     WFSiFileList *node;
-    FSArchive *arc = FS_FindArchive(sWfsRomArchiveName, WFS_ROM_ARCHIVE_NAME_LEN);
-    WFSWork *work = &gWfsWork;
-    char *base = gWfsWorkContext;
+    FSArchive *arc = FS_FindArchive(s_wfs_rom_archive_name, WFS_ROM_ARCHIVE_NAME_LEN);
+    WFSWork *work = &g_wfs_work;
+    char *base = g_wfs_work_context;
 
     while (1) {
         OSIntrMode irq = OS_DisableInterrupts();
@@ -575,27 +575,27 @@ void WFSi_TaskThread(void) {
             node->last_page = WFS_NUM_CACHE_PAGES - 1;
             node->busy_page = WFS_NUM_CACHE_PAGES;
             irq = OS_DisableInterrupts();
-            WFSi_SendOpenAck(base, node, 1);
+            wf_si_send_open_ack(base, node, 1);
             OS_RestoreInterrupts(irq);
         } else {
             FS_CloseFile(&node->file);
             irq = OS_DisableInterrupts();
-            WFSi_FromBusyToFree(area, node);
+            wf_si_from_busy_to_free(area, node);
             OS_RestoreInterrupts(irq);
         }
     }
 }
 
-void WFSi_CreateTaskThread(void) {
-    WFSiTask *blk = (WFSiTask *)gWfsTaskBlock;
-    blk->threadQueue = 0;
-    OS_CreateThread(&blk->thread, (void (*)(void *))WFSi_TaskThread, blk,
+void wf_si_create_task_thread(void) {
+    wf_si_task *blk = (wf_si_task *)g_wfs_task_block;
+    blk->thread_queue = 0;
+    OS_CreateThread(&blk->thread, (void (*)(void *))wf_si_task_thread, blk,
                     blk->stack + sizeof(blk->stack), sizeof(blk->stack), WFS_TASK_THREAD_PRIORITY);
     OS_WakeupThreadDirect(&blk->thread);
 }
 
-void WFSi_EndTaskThread(void) {
-    WFSiTask *blk = (WFSiTask *)gWfsTaskBlock;
+void wf_si_end_task_thread(void) {
+    wf_si_task *blk = (wf_si_task *)g_wfs_task_block;
     if (OS_IsThreadTerminated(&blk->thread))
         return;
     do {
@@ -604,8 +604,8 @@ void WFSi_EndTaskThread(void) {
     } while (!OS_IsThreadTerminated(&blk->thread));
 }
 
-void WFSi_OnSendMessageDone(void *arg) {
-    WFSWork *g = &gWfsWork;
+void wf_si_on_send_message_done(void *arg) {
+    WFSWork *g = &g_wfs_work;
     if (g->state == 0)
         return;
     if (g->is_parent == 0)
@@ -613,16 +613,16 @@ void WFSi_OnSendMessageDone(void *arg) {
     {
         WFSParentContext *s = &g->context.parent;
         s->msg_busy = 0;
-        WFSi_SendAck();
+        wf_si_send_ack();
     }
 }
 
-void WFSi_SendAck(void) {
+void wf_si_send_ack(void) {
     WFSParentContext *area = &FILE_SHARE_WORK->context.parent;
-    WFSiMessage resizeMsg;
-    WFSiMessage replyMsg;
+    WFSiMessage resize_msg;
+    WFSiMessage reply_msg;
 
-    if (gWfsWork.is_parent == 0) {
+    if (g_wfs_work.is_parent == 0) {
         return;
     }
     if (area->msg_busy != 0) {
@@ -636,23 +636,23 @@ void WFSi_SendAck(void) {
 
     if (area->is_changing != 0 && area->busy_count == 0) {
         int newSize = area->new_packet_size;
-        int childSize = gWfsWork.child_packet_size;
+        int child_size = g_wfs_work.child_packet_size;
         int children;
 
         area->is_changing = 0;
-        gWfsWork.parent_packet_size = newSize;
-        WBT_SetPacketSize(newSize, childSize);
+        g_wfs_work.parent_packet_size = newSize;
+        WBT_SetPacketSize(newSize, child_size);
 
         children = area->deny_bitmap;
         if (children == 0) {
             return;
         }
-        resizeMsg.type = 1;
-        resizeMsg.flag = 0;
-        resizeMsg.arg = 0;
-        resizeMsg.pck_h = (u8)(gWfsWork.parent_packet_size >> 8);
-        resizeMsg.pck_l = (u8)gWfsWork.parent_packet_size;
-        WBT_PutUserData(children, &resizeMsg, WBT_SIZE_USER_DATA, WFSi_OnSendMessageDone);
+        resize_msg.type = 1;
+        resize_msg.flag = 0;
+        resize_msg.arg = 0;
+        resize_msg.pck_h = (u8)(g_wfs_work.parent_packet_size >> 8);
+        resize_msg.pck_l = (u8)g_wfs_work.parent_packet_size;
+        WBT_PutUserData(children, &resize_msg, WBT_SIZE_USER_DATA, wf_si_on_send_message_done);
         area->msg_busy = 1;
         area->deny_bitmap = 0;
     } else {
@@ -664,7 +664,7 @@ void WFSi_SendAck(void) {
         int bit;
         WFSiMessage *msg;
         u8 kind;
-        int packetSize;
+        int packet_size;
         int fileId;
 
         mask = area->ack_bitmap;
@@ -717,23 +717,23 @@ void WFSi_SendAck(void) {
 
         kind = first->type;
         fileId = first->arg;
-        packetSize = gWfsWork.parent_packet_size;
-        replyMsg.type = kind;
-        replyMsg.flag = 1;
-        replyMsg.arg = fileId;
-        replyMsg.pck_h = (u8)(packetSize >> 8);
-        replyMsg.pck_l = (u8)packetSize;
-        WBT_PutUserData(mask, &replyMsg, WBT_SIZE_USER_DATA, WFSi_OnSendMessageDone);
+        packet_size = g_wfs_work.parent_packet_size;
+        reply_msg.type = kind;
+        reply_msg.flag = 1;
+        reply_msg.arg = fileId;
+        reply_msg.pck_h = (u8)(packet_size >> 8);
+        reply_msg.pck_l = (u8)packet_size;
+        WBT_PutUserData(mask, &reply_msg, WBT_SIZE_USER_DATA, wf_si_on_send_message_done);
         area->msg_busy = 1;
         area->ack_bitmap &= ~mask;
     }
 }
 
-void WFSi_SendOpenAck(char *r7, WFSiFileList *node, int) {
+void wf_si_send_open_ack(char *r7, WFSiFileList *node, int) {
     OSIntrMode saved = OS_DisableInterrupts();
     int mask;
 
-    if (gWfsWork.state != 0) {
+    if (g_wfs_work.state != 0) {
         int bit;
         int *q = &((WFSParentContext *)r7)->ack_bitmap;
         mask = node->req_bitmap;
@@ -742,9 +742,9 @@ void WFSi_SendOpenAck(char *r7, WFSiFileList *node, int) {
         if (node->ref <= 0) {
             unsigned int diff = FS_GetLength(&node->file);
             int fileId = node->own_id;
-            WBT_RegisterBlock(&node->info, fileId, gWbtBlockUserData,
+            WBT_RegisterBlock(&node->info, fileId, g_wbt_block_user_data,
                               (diff <= WFS_PAGE_SIZE) ? node->cache[0] : 0, diff, 0);
-            WFSi_FromBusyToAlive((WFSParentContext *)r7, node);
+            wf_si_from_busy_to_alive((WFSParentContext *)r7, node);
         }
         for (bit = 0;; bit++) {
             if ((1 << bit) > mask) {
@@ -760,7 +760,7 @@ void WFSi_SendOpenAck(char *r7, WFSiFileList *node, int) {
     OS_RestoreInterrupts(saved);
 }
 
-WFSiFileList *WFSi_FindAlive(WFSParentContext *area, int offset, int size) {
+WFSiFileList *wf_si_find_alive(WFSParentContext *area, int offset, int size) {
     WFSiFileList *node = area->alive_list;
     if (node == 0)
         return node;
@@ -773,7 +773,7 @@ WFSiFileList *WFSi_FindAlive(WFSParentContext *area, int offset, int size) {
     return node;
 }
 
-WFSiFileList *WFSi_FindBusy(WFSParentContext *area, int offset, int size) {
+WFSiFileList *wf_si_find_busy(WFSParentContext *area, int offset, int size) {
     WFSiFileList *node;
     node = area->busy_list;
     while (node != 0) {
@@ -783,16 +783,16 @@ WFSiFileList *WFSi_FindBusy(WFSParentContext *area, int offset, int size) {
         node = node->next;
     }
     if (node == 0) {
-        node = WFSi_FromFreeToBusy(area);
+        node = wf_si_from_free_to_busy(area);
         node->ref = 0;
         node->rom_src = offset;
         node->rom_len = size;
-        WFSi_NotifyBusy();
+        wf_si_notify_busy();
     }
     return node;
 }
 
-WFSiFileList *WFSi_FindAliveForID(WFSParentContext *area, int blockId) {
+WFSiFileList *wf_si_find_alive_for_id(WFSParentContext *area, int blockId) {
     WFSiFileList *node = area->alive_list;
     if (node == 0)
         return node;
@@ -804,7 +804,7 @@ WFSiFileList *WFSi_FindAliveForID(WFSParentContext *area, int blockId) {
     return node;
 }
 
-void WFSi_MoveList(WFSiFileList **from, WFSiFileList **to, WFSiFileList *node) {
+void wf_si_move_list(WFSiFileList **from, WFSiFileList **to, WFSiFileList *node) {
     OSIntrMode saved = OS_DisableInterrupts();
     WFSiFileList *cur = *from;
     if (cur == node) {
@@ -824,51 +824,51 @@ void WFSi_MoveList(WFSiFileList **from, WFSiFileList **to, WFSiFileList *node) {
     OS_RestoreInterrupts(saved);
 }
 
-WFSiFileList *WFSi_FromFreeToBusy(WFSParentContext *area) {
+WFSiFileList *wf_si_from_free_to_busy(WFSParentContext *area) {
     WFSiFileList *node;
     node = area->free_list;
-    WFSi_MoveList(&area->free_list, &area->busy_list, node);
+    wf_si_move_list(&area->free_list, &area->busy_list, node);
     node->stat = 1;
     area->busy_count += 1;
     return node;
 }
 
-void WFSi_FromBusyToAlive(WFSParentContext *area, WFSiFileList *node) {
-    WFSi_MoveList(&area->busy_list, &area->alive_list, node);
+void wf_si_from_busy_to_alive(WFSParentContext *area, WFSiFileList *node) {
+    wf_si_move_list(&area->busy_list, &area->alive_list, node);
     node->stat = WFS_NODE_READY;
 }
 
-void WFSi_FromAliveToBusy(WFSParentContext *area, WFSiFileList *node) {
-    WFSi_MoveList(&area->alive_list, &area->busy_list, node);
+void wf_si_from_alive_to_busy(WFSParentContext *area, WFSiFileList *node) {
+    wf_si_move_list(&area->alive_list, &area->busy_list, node);
     node->stat = WFS_NODE_RELEASING;
 }
 
-void WFSi_FromBusyToFree(WFSParentContext *area, WFSiFileList *node) {
-    WFSi_MoveList(&area->busy_list, &area->free_list, node);
+void wf_si_from_busy_to_free(WFSParentContext *area, WFSiFileList *node) {
+    wf_si_move_list(&area->busy_list, &area->free_list, node);
     node->stat = 0;
     area->busy_count -= 1;
 }
 
-void WFSi_ReadRequest(FSFile *file) {
-    OpenRequest m;
-    int packetSize;
+void wf_si_read_request(FSFile *file) {
+    open_request m;
+    int packet_size;
     int len;
     int pos;
-    WFSi_ReallocBitmap(&gWfsWork.context.child, file->arg.readfile.len);
-    gWfsWork.target_file = file;
+    wf_si_realloc_bitmap(&g_wfs_work.context.child, file->arg.readfile.len);
+    g_wfs_work.target_file = file;
     len = file->arg.readfile.len;
     pos = file->prop.file.pos;
     m.kind = 0;
     m.length = len;
-    packetSize = gWfsWork.parent_packet_size;
+    packet_size = g_wfs_work.parent_packet_size;
     m.offset = pos;
-    m.packetSizeHigh = (packetSize >> 8) & 0xff;
-    m.packetSizeLow = (u8)packetSize;
-    WBT_PutUserData(1, &m, WBT_SIZE_USER_DATA, WFSi_OnSendMessageDone);
+    m.packet_size_high = (packet_size >> 8) & 0xff;
+    m.packet_size_low = (u8)packet_size;
+    WBT_PutUserData(1, &m, WBT_SIZE_USER_DATA, wf_si_on_send_message_done);
 }
 
-void WFSi_SetMPData(void) {
-    WFSWork *work = &gWfsWork;
+void wf_si_set_mp_data(void) {
+    WFSWork *work = &g_wfs_work;
     int f0 = work->is_parent;
     u16 a;
     u16 r;
@@ -884,22 +884,22 @@ void WFSi_SetMPData(void) {
             r = WBT_MpParentSendHook(sub, a);
         else
             r = WBT_MpChildSendHook(sub, a);
-        work->is_running = WM_SetMPDataToPort(WFSi_OnSetMPDataDone, (u16 *)sub, r, WFS_SEND_ALL_AIDS,
+        work->is_running = WM_SetMPDataToPort(wf_si_on_set_mp_data_done, (u16 *)sub, r, WFS_SEND_ALL_AIDS,
                                               work->port, WM_PRIORITY_LOW) == WM_ERRCODE_OPERATING;
     }
-    work->send_idle = gWfsWork.is_running == 0;
+    work->send_idle = g_wfs_work.is_running == 0;
 }
 
-void WFSi_OnSetMPDataDone(void *arg) {
-    WFSWork *g = &gWfsWork;
+void wf_si_on_set_mp_data_done(void *arg) {
+    WFSWork *g = &g_wfs_work;
     if (g->state == 0)
         return;
     g->send_idle = 1;
-    WFSi_SendAck();
-    WFSi_SetMPData();
+    wf_si_send_ack();
+    wf_si_set_mp_data();
 }
 
-void WFSi_PortCallback(void *arg) {
+void wf_si_port_callback(void *arg) {
     WMPortRecvCallback *cb = (WMPortRecvCallback *)arg;
     WFSWork *g = FILE_SHARE_WORK;
     WFSParentContext *base = &g->context.parent;
@@ -913,7 +913,7 @@ void WFSi_PortCallback(void *arg) {
             return;
         if (g->is_running != 0)
             return;
-        WFSi_SetMPData();
+        wf_si_set_mp_data();
         return;
     case WM_STATECODE_DISCONNECTED:
         if (g->is_parent == 0)
@@ -946,14 +946,14 @@ void WFSi_ForceWakeupCard(void) {
 
     if ((iflags & OS_IE_CARD_DATA) && !(ie & OS_IE_CARD_DATA)) {
         OS_EnableIrqMask(OS_IE_CARD_DATA);
-        OS_PutString(sForceWakeupCardMessage);
-        gWfsStat = 0x80000000;
+        OS_PutString(s_force_wakeup_card_message);
+        g_wfs_stat = 0x80000000;
     }
 
     OS_RestoreInterrupts(state);
 }
 
-void WFSi_OnParentSystemCallback(void *arg) {
+void wf_si_on_parent_system_callback(void *arg) {
     int sb;
     int type;
     u32 r6;
@@ -976,16 +976,16 @@ void WFSi_OnParentSystemCallback(void *arg) {
 
     case WBT_CMD_REQ_USER_DATA: {
         r6 = sb * sizeof(WFSiMessage);
-        RawMsg *m = (RawMsg *)cmd->u.user_data.data;
-        char *base = gWfsWorkContext;
+        raw_msg *m = (raw_msg *)cmd->u.user_data.data;
+        char *base = g_wfs_work_context;
         WFSParentContext *area = (WFSParentContext *)base;
         int kind;
 
         *(int *)(base + r6) = *(int *)m;
-        *(int *)(gWfsRecvMsgArgs + r6) = m->w1;
-        gWfsRecvMsgPacketLows[r6] = m->b8;
+        *(int *)(g_wfs_recv_msg_args + r6) = m->w1;
+        g_wfs_recv_msg_packet_lows[r6] = m->b8;
         {
-            u8 *b9b = gWfsRecvMsgTailBytes;
+            u8 *b9b = g_wfs_recv_msg_tail_bytes;
             u8 *d9 = b9b + r6;
             u8 b9v = m->b9;
             u8 bav = m->ba;
@@ -1003,19 +1003,19 @@ void WFSi_OnParentSystemCallback(void *arg) {
             u32 unk18v = m->w1;
             int val = (m->f4 << 8) | m->b8;
 
-            if (area->is_changing != 0 || val != gWfsWork.parent_packet_size) {
+            if (area->is_changing != 0 || val != g_wfs_work.parent_packet_size) {
                 area->is_changing = 1;
                 area->deny_bitmap |= (1 << sb);
                 area->busy_bitmap |= (1 << sb);
             } else {
-                WFSiFileList *p = WFSi_FindAlive(area, unk18v, nib1);
+                WFSiFileList *p = wf_si_find_alive(area, unk18v, nib1);
 
                 if (p != 0) {
                     area->ack_bitmap |= (1 << sb);
                     *(int *)(base + r6 + 4) = p->own_id;
                     p->ref += 1;
                 } else {
-                    WFSiFileList *q = WFSi_FindBusy(area, unk18v, nib1);
+                    WFSiFileList *q = wf_si_find_busy(area, unk18v, nib1);
                     q->req_bitmap |= (1 << sb);
                 }
 
@@ -1028,15 +1028,15 @@ void WFSi_OnParentSystemCallback(void *arg) {
             WFSiFileList *p;
 
             area->ack_bitmap |= (1 << sb);
-            p = WFSi_FindAliveForID((WFSParentContext *)base, m->w1);
+            p = wf_si_find_alive_for_id((WFSParentContext *)base, m->w1);
 
             if (p != 0) {
                 p->ref -= 1;
                 if (p->ref <= 0) {
                     p->req_bitmap = 0;
                     WBT_UnregisterBlock(m->w1);
-                    WFSi_FromAliveToBusy((WFSParentContext *)base, p);
-                    WFSi_NotifyBusy();
+                    wf_si_from_alive_to_busy((WFSParentContext *)base, p);
+                    wf_si_notify_busy();
                 }
             }
 
@@ -1049,26 +1049,26 @@ void WFSi_OnParentSystemCallback(void *arg) {
     }
 
     case WBT_CMD_PREPARE_SEND_DATA: {
-        char *base = gWfsWorkContext;
+        char *base = g_wfs_work_context;
         int key;
 
         n = &cmd->u.prepare_send_data;
         key = n->block_id;
-        int shortVal, p94, unk18v;
+        int short_val, p94, unk18v;
         int i;
 
-        gWfsWakeupCardCounter += 1;
-        if (gWfsWakeupCardCounter >= WFS_WAKEUP_CARD_FRAMES) {
+        g_wfs_wakeup_card_counter += 1;
+        if (g_wfs_wakeup_card_counter >= WFS_WAKEUP_CARD_FRAMES) {
             WFSi_ForceWakeupCard();
-            gWfsWakeupCardCounter = 0;
+            g_wfs_wakeup_card_counter = 0;
         }
 
         n->data_ptr = 0;
-        p = WFSi_FindAliveForID((WFSParentContext *)base, key);
+        p = wf_si_find_alive_for_id((WFSParentContext *)base, key);
         if (p == 0)
             break;
 
-        shortVal = n->own_packet_size;
+        short_val = n->own_packet_size;
         p94 = p->ack_seq;
         unk18v = n->block_seq_no;
 
@@ -1078,7 +1078,7 @@ void WFSi_OnParentSystemCallback(void *arg) {
         }
 
         {
-            int prod = shortVal * p94;
+            int prod = short_val * p94;
             int cnt2;
 
             p->ack_seq = unk18v;
@@ -1087,10 +1087,10 @@ void WFSi_OnParentSystemCallback(void *arg) {
             for (i = 0; i < WFS_NUM_CACHE_PAGES; i++) {
                 if (i != cnt2) {
                     int rem = prod - p->page[i];
-                    if (rem >= 0 && rem + shortVal <= WFS_PAGE_SIZE) {
+                    if (rem >= 0 && rem + short_val <= WFS_PAGE_SIZE) {
                         n->block_seq_no = p94;
                         n->data_ptr = p->cache[i] + rem;
-                        gWfsWakeupCardCounter = 0;
+                        g_wfs_wakeup_card_counter = 0;
                         break;
                     }
                 }
@@ -1102,12 +1102,12 @@ void WFSi_OnParentSystemCallback(void *arg) {
 
         {
             int j;
-            int prod2 = shortVal * unk18v;
+            int prod2 = short_val * unk18v;
 
             for (j = 0; j < WFS_NUM_CACHE_PAGES; j++) {
                 int rem = prod2 - p->page[j];
 
-                if (rem >= 0 && rem + shortVal <= WFS_PAGE_SIZE)
+                if (rem >= 0 && rem + short_val <= WFS_PAGE_SIZE)
                     break;
             }
 
@@ -1138,7 +1138,7 @@ void WFSi_OnParentSystemCallback(void *arg) {
     }
 }
 
-void WFSi_ReallocBitmap(WFSChildContext *child, int n) {
+void wf_si_realloc_bitmap(WFSChildContext *child, int n) {
     void *work;
     unsigned int size;
     if (n < 0) {
@@ -1148,67 +1148,67 @@ void WFSi_ReallocBitmap(WFSChildContext *child, int n) {
     if ((unsigned int)child->max_file_size >= (unsigned int)n)
         return;
     child->max_file_size = n;
-    WFSi_Free(child->recv_pkt_bmp_buf);
+    wf_si_free(child->recv_pkt_bmp_buf);
     {
-        u32 payload = gWfsWork.parent_packet_size - 0xe;
+        u32 payload = g_wfs_work.parent_packet_size - 0xe;
         size = (child->max_file_size + payload - 1) / payload;
     }
     size = ((size + 0x1f) >> 2) << 4;
-    work = WFSi_Alloc(size);
+    work = wf_si_alloc(size);
     child->recv_pkt_bmp_buf = work;
     child->recv_buf_packet_bmp_table[0] = child->recv_pkt_bmp_buf;
 }
 
-void WFSi_OnChildSystemCallback(void *arg) {
+void wf_si_on_child_system_callback(void *arg) {
     WBTCommand *cmd = (WBTCommand *)arg;
     int aid = WBT_AidbitmapToAid(cmd->peer_bmp);
-    WFSChildContext *child = &gWfsWork.context.child;
+    WFSChildContext *child = &g_wfs_work.context.child;
     switch (cmd->command) {
     case WBT_CMD_REQ_SYNC:
         if (cmd->target_bmp != 0) {
             return;
         }
-        gWfsWork.parent_packet_size = cmd->u.sync.peer_packet_size + WFS_PACKET_OVERHEAD;
-        gWfsWork.child_packet_size = cmd->u.sync.my_packet_size + WFS_PACKET_OVERHEAD;
-        if (gWfsWork.state != WFS_STATE_READY) {
-            WBT_GetBlockInfo(1, 0, child->block_info_table, WFSi_OnChildSystemCallback);
+        g_wfs_work.parent_packet_size = cmd->u.sync.peer_packet_size + WFS_PACKET_OVERHEAD;
+        g_wfs_work.child_packet_size = cmd->u.sync.my_packet_size + WFS_PACKET_OVERHEAD;
+        if (g_wfs_work.state != WFS_STATE_READY) {
+            WBT_GetBlockInfo(1, 0, child->block_info_table, wf_si_on_child_system_callback);
             return;
         }
-        if (gWfsWork.target_file != 0) {
-            WFSi_ReadRequest(gWfsWork.target_file);
+        if (g_wfs_work.target_file != 0) {
+            wf_si_read_request(g_wfs_work.target_file);
         }
         return;
 
     case WBT_CMD_REQ_GET_BLOCKINFO:
-        child->recv_buf_table[aid] = gWfsWork.table;
-        WBT_GetBlock(1, WFS_TABLE_BLOCK_ID, child->recv_buf_table, gWfsWork.table_size,
-                     child->recv_buf_packet_bmp_table, WFSi_OnChildSystemCallback);
+        child->recv_buf_table[aid] = g_wfs_work.table;
+        WBT_GetBlock(1, WFS_TABLE_BLOCK_ID, child->recv_buf_table, g_wfs_work.table_size,
+                     child->recv_buf_packet_bmp_table, wf_si_on_child_system_callback);
         return;
 
     case WBT_CMD_REQ_GET_BLOCK:
         if (cmd->target_bmp != 0) {
             return;
         }
-        if (gWfsWork.state != WFS_STATE_READY) {
-            DC_FlushRange(gWfsWork.table, gWfsWork.table_size);
-            WFSi_ReplaceRomArchive((int *)gWfsWork.table);
-            gWfsWork.state = WFS_STATE_READY;
-            if (gWfsWork.state_func != 0) {
-                gWfsWork.state_func(0);
+        if (g_wfs_work.state != WFS_STATE_READY) {
+            DC_FlushRange(g_wfs_work.table, g_wfs_work.table_size);
+            wf_si_replace_rom_archive((int *)g_wfs_work.table);
+            g_wfs_work.state = WFS_STATE_READY;
+            if (g_wfs_work.state_func != 0) {
+                g_wfs_work.state_func(0);
             }
             return;
         }
         {
             WFSiMessage msg;
             u32 region = child->block_id;
-            int packetSize;
+            int packet_size;
             msg.type = WFS_MSG_RELEASE_REQUEST;
             msg.flag = 1;
-            packetSize = gWfsWork.parent_packet_size;
+            packet_size = g_wfs_work.parent_packet_size;
             msg.arg = region;
-            msg.pck_h = (u8)(packetSize >> 8);
-            msg.pck_l = (u8)packetSize;
-            WBT_PutUserData(1, &msg, WBT_SIZE_USER_DATA, WFSi_OnSendMessageDone);
+            msg.pck_h = (u8)(packet_size >> 8);
+            msg.pck_l = (u8)packet_size;
+            WBT_PutUserData(1, &msg, WBT_SIZE_USER_DATA, wf_si_on_send_message_done);
         }
         return;
 
@@ -1221,20 +1221,20 @@ void WFSi_OnChildSystemCallback(void *arg) {
         switch (m->type) {
         case 1:
             if (m->flag == 0) {
-                WBT_RequestSync(1, WFSi_OnChildSystemCallback);
+                WBT_RequestSync(1, wf_si_on_child_system_callback);
                 return;
             }
             child->block_id = m->arg;
-            child->recv_buf_table[aid] = gWfsWork.target_file->arg.readfile.dst;
+            child->recv_buf_table[aid] = g_wfs_work.target_file->arg.readfile.dst;
             WBT_GetBlock(1, child->block_id, child->recv_buf_table,
-                         gWfsWork.target_file->arg.readfile.len,
-                         child->recv_buf_packet_bmp_table, WFSi_OnChildSystemCallback);
+                         g_wfs_work.target_file->arg.readfile.len,
+                         child->recv_buf_packet_bmp_table, wf_si_on_child_system_callback);
             return;
 
         case WFS_MSG_RELEASE_REPLY: {
-            FSFile *p = gWfsWork.target_file;
+            FSFile *p = g_wfs_work.target_file;
             FSArchive *arc = p->arc;
-            gWfsWork.target_file = 0;
+            g_wfs_work.target_file = 0;
             p->prop.file.pos += p->arg.readfile.len;
             FS_NotifyArchiveAsyncEnd(arc, FS_RESULT_SUCCESS);
             return;
@@ -1246,18 +1246,18 @@ void WFSi_OnChildSystemCallback(void *arg) {
     }
 }
 
-static inline void FlushFileShareArea(char *base, unsigned int size) {
+static inline void flush_file_share_area(char *base, unsigned int size) {
     DC_FlushRange(base, size);
 }
 
 void WFS_Init(int isParent, int port, void (*stateCallback)(int),
                    void *(*allocFunc)(void *arg, unsigned int size, void *ptr), void *allocArg) {
-    WFSWork *G = &gWfsWork;
+    WFSWork *G = &g_wfs_work;
     OSIntrMode state = OS_DisableInterrupts();
-    if (gWfsInitialized != 0) {
+    if (g_wfs_initialized != 0) {
         OS_RestoreInterrupts(state);
     } else {
-        gWfsInitialized = 1;
+        g_wfs_initialized = 1;
         OS_RestoreInterrupts(state);
 
         G->is_parent = isParent;
@@ -1273,8 +1273,8 @@ void WFS_Init(int isParent, int port, void (*stateCallback)(int),
         G->table = 0;
         G->parent_packet_size = 0;
         G->child_packet_size = WFS_PACKET_OVERHEAD;
-        gWfsUnusedFlag = 0;
-        if (WM_SetPortCallback((u16)port, WFSi_PortCallback, 0) != 0)
+        g_wfs_unused_flag = 0;
+        if (WM_SetPortCallback((u16)port, wf_si_port_callback, 0) != 0)
             OS_Terminate();
         FS_Init(FS_DMA_NOT_USE);
 
@@ -1286,7 +1286,7 @@ void WFS_Init(int isParent, int port, void (*stateCallback)(int),
                 WFSiFileList *saved;
                 char *zero;
                 WFSiFileList *end;
-                FlushFileShareArea(base, sizeof(WFSParentContext));
+                flush_file_share_area(base, sizeof(WFSParentContext));
                 DC_WaitWriteBufferEmpty();
                 WFSParentContext *nodes = (WFSParentContext *)base;
                 saved = nodes->list;
@@ -1319,11 +1319,11 @@ void WFS_Init(int isParent, int port, void (*stateCallback)(int),
                 area->deny_bitmap = 0;
                 area->busy_count = 0;
                 area->new_packet_size = G->parent_packet_size;
-                FlushFileShareArea(base, sizeof(WFSParentContext));
+                flush_file_share_area(base, sizeof(WFSParentContext));
                 DC_WaitWriteBufferEmpty();
                 WBT_InitParent(G->parent_packet_size, G->child_packet_size,
-                               WFSi_OnParentSystemCallback);
-                WFSi_LoadTables();
+                               wf_si_on_parent_system_callback);
+                wf_si_load_tables();
             }
             {
                 WFSParentContext *area = &G->context.parent;
@@ -1332,19 +1332,19 @@ void WFS_Init(int isParent, int port, void (*stateCallback)(int),
                 area->free_list = nd->next;
                 MI_CpuClear8(nd, FILE_SHARE_NODE_SIZE);
 
-                WBT_RegisterBlock(&nd->info, WFS_TABLE_BLOCK_ID, gWbtBlockUserData, G->table,
-                                  gWfsWork.table_size, 0);
+                WBT_RegisterBlock(&nd->info, WFS_TABLE_BLOCK_ID, g_wbt_block_user_data, G->table,
+                                  g_wfs_work.table_size, 0);
                 nd->next = area->alive_list;
                 area->alive_list = nd;
                 nd->ref = 1;
-                WFSi_CreateTaskThread();
+                wf_si_create_task_thread();
             }
         } else {
             char *base = (char *)&G->context;
             WFSChildContext *arr = (WFSChildContext *)base;
             int i;
             char *p;
-            FlushFileShareArea(base, sizeof(WFSChildContext));
+            flush_file_share_area(base, sizeof(WFSChildContext));
             DC_WaitWriteBufferEmpty();
             p = base + WFS_CHILD_BLOCK_INFO_OFFSET;
             for (i = 0; i < WFS_NUM_AIDS; i++) {
@@ -1357,13 +1357,13 @@ void WFS_Init(int isParent, int port, void (*stateCallback)(int),
             arr->block_id = 0;
             G->parent_packet_size = WFS_CHILD_INIT_PACKET_SIZE;
             arr->max_file_size = WFS_MAX_FILE_SIZE;
-            WFSi_ReallocBitmap(arr, -1);
+            wf_si_realloc_bitmap(arr, -1);
             G->parent_packet_size = 0;
-            WFSi_LoadTables();
-            WFSi_ReallocBitmap(arr, gWfsWork.table_size);
-            FlushFileShareArea(base, sizeof(WFSChildContext));
+            wf_si_load_tables();
+            wf_si_realloc_bitmap(arr, g_wfs_work.table_size);
+            flush_file_share_area(base, sizeof(WFSChildContext));
             DC_WaitWriteBufferEmpty();
-            WBT_InitChild(WFSi_OnChildSystemCallback);
+            WBT_InitChild(wf_si_on_child_system_callback);
         }
     }
     OS_RestoreInterrupts(state);
@@ -1371,41 +1371,41 @@ void WFS_Init(int isParent, int port, void (*stateCallback)(int),
 
 void WFS_Start(void) {
     int old;
-    gWfsStat = 1;
-    old = gWfsWork.is_parent;
-    gWfsWork.send_idle = 1;
+    g_wfs_stat = 1;
+    old = g_wfs_work.is_parent;
+    g_wfs_work.send_idle = 1;
     if (old == 0) {
-        WFSChildContext *child = &gWfsWork.context.child;
+        WFSChildContext *child = &g_wfs_work.context.child;
         WM_ReadStatus(&child->status);
         WBT_SetOwnAid(child->status.aid);
-        WBT_RequestSync(1, WFSi_OnChildSystemCallback);
+        WBT_RequestSync(1, wf_si_on_child_system_callback);
     } else {
         void (*fn)(int);
-        gWfsWork.state = WFS_STATE_READY;
-        fn = gWfsWork.state_func;
+        g_wfs_work.state = WFS_STATE_READY;
+        fn = g_wfs_work.state_func;
         if (fn != 0) {
             fn(0);
         }
     }
-    WFSi_SetMPData();
+    wf_si_set_mp_data();
 }
 
 void WFS_End(void) {
-    WFSWork *work = &gWfsWork;
+    WFSWork *work = &g_wfs_work;
     OSIntrMode saved0 = OS_DisableInterrupts();
 
-    if (gWfsInitialized != 0) {
+    if (g_wfs_initialized != 0) {
         void *table = work->table;
 
         if (table != 0) {
-            WFSi_Free(table);
+            wf_si_free(table);
             work->table = 0;
             work->table_size = 0;
         }
 
         work->state = 0;
 
-        if (gWfsWork.is_parent == 0) {
+        if (g_wfs_work.is_parent == 0) {
             FSFile *p = work->target_file;
             WFSChildContext *child = &work->context.child;
             if (p != 0) {
@@ -1413,69 +1413,69 @@ void WFS_End(void) {
                 work->target_file = 0;
                 FS_NotifyArchiveAsyncEnd(arc, FS_RESULT_ERROR);
             }
-            WFSi_Free(child->recv_pkt_bmp_buf);
+            wf_si_free(child->recv_pkt_bmp_buf);
         } else {
-            WFSi_EndTaskThread();
+            wf_si_end_task_thread();
         }
 
         WBT_End();
-        gWfsInitialized = 0;
+        g_wfs_initialized = 0;
     }
 
     OS_RestoreInterrupts(saved0);
 }
 
 int WFS_GetStatus(void) {
-    return gWfsWork.state;
+    return g_wfs_work.state;
 }
 
 int WFS_GetCurrentBitmap(void) {
-    return gWfsWork.context.parent.all_bitmap;
+    return g_wfs_work.context.parent.all_bitmap;
 }
 
 void WFS_EnableSync(u32 val) {
     OSIntrMode saved = OS_DisableInterrupts();
-    gWfsWork.context.parent.sync_bitmap = val & ~1u;
+    g_wfs_work.context.parent.sync_bitmap = val & ~1u;
     OS_RestoreInterrupts(saved);
 }
 
-void Link_AllocateBuffers(unsigned short arg) {
-    gLinkBufferMode = arg;
-    gWirelessStatus = WIRELESS_IDLE;
-    gWirelessAid = 0;
-    gWirelessEntryOpen = 1;
-    gWmSystemBuffer = Memory::Allocate(LINK_WM_SYSTEM_BUF_SIZE, LINK_ALLOC_ALIGN);
-    gWirelessParentParam = (WMParentParam *)Memory::Allocate(sizeof(WMParentParam), LINK_ALLOC_ALIGN);
-    gLinkUnusedBuffer = Memory::Allocate(LINK_UNUSED_BUFFER_SIZE, LINK_ALLOC_ALIGN);
-    gParentBssDesc = (WMBssDesc *)Memory::Allocate(sizeof(WMBssDesc), LINK_ALLOC_ALIGN);
+void link_allocate_buffers(unsigned short arg) {
+    g_link_buffer_mode = arg;
+    g_wireless_status = WIRELESS_IDLE;
+    g_wireless_aid = 0;
+    g_wireless_entry_open = 1;
+    g_wm_system_buffer = Memory::allocate(LINK_WM_SYSTEM_BUF_SIZE, LINK_ALLOC_ALIGN);
+    g_wireless_parent_param = (WMParentParam *)Memory::allocate(sizeof(WMParentParam), LINK_ALLOC_ALIGN);
+    g_link_unused_buffer = Memory::allocate(LINK_UNUSED_BUFFER_SIZE, LINK_ALLOC_ALIGN);
+    g_parent_bss_desc = (WMBssDesc *)Memory::allocate(sizeof(WMBssDesc), LINK_ALLOC_ALIGN);
     if (MB_IsMultiBootChild()) {
-        MB_ReadMultiBootParentBssDesc(gParentBssDesc, LINK_MB_PARENT_MAX_SIZE, LINK_MB_CHILD_MAX_SIZE, 0, 1);
-        gLinkChannel = gParentBssDesc->channel;
-        ++gParentBssDesc->gameInfo.tgid;
+        MB_ReadMultiBootParentBssDesc(g_parent_bss_desc, LINK_MB_PARENT_MAX_SIZE, LINK_MB_CHILD_MAX_SIZE, 0, 1);
+        g_link_channel = g_parent_bss_desc->channel;
+        ++g_parent_bss_desc->gameInfo.tgid;
     }
-    gDataSharingInfo = (WMDataSharingInfo *)Memory::Allocate(sizeof(WMDataSharingInfo), LINK_ALLOC_ALIGN);
-    gDataSharingSet = (WMDataSet *)Memory::Allocate(sizeof(WMDataSet), LINK_ALLOC_ALIGN);
-    gMpSendBufferSize = LINK_MP_SEND_BUF_SIZE;
-    gMpSendBuffer = Memory::Allocate(LINK_MP_SEND_BUF_SIZE, LINK_ALLOC_ALIGN);
-    gMpRecvBufferSize = LINK_MP_RECV_BUF_SIZE;
-    gMpRecvBuffer = Memory::Allocate(LINK_MP_RECV_BUF_SIZE, LINK_ALLOC_ALIGN);
-    gLinkParentParamTemplate.channel = gLinkChannel;
-    WM_Init(gWmSystemBuffer, 1);
+    g_data_sharing_info = (WMDataSharingInfo *)Memory::allocate(sizeof(WMDataSharingInfo), LINK_ALLOC_ALIGN);
+    g_data_sharing_set = (WMDataSet *)Memory::allocate(sizeof(WMDataSet), LINK_ALLOC_ALIGN);
+    g_mp_send_buffer_size = LINK_MP_SEND_BUF_SIZE;
+    g_mp_send_buffer = Memory::allocate(LINK_MP_SEND_BUF_SIZE, LINK_ALLOC_ALIGN);
+    g_mp_recv_buffer_size = LINK_MP_RECV_BUF_SIZE;
+    g_mp_recv_buffer = Memory::allocate(LINK_MP_RECV_BUF_SIZE, LINK_ALLOC_ALIGN);
+    g_link_parent_param_template.channel = g_link_channel;
+    WM_Init(g_wm_system_buffer, 1);
 }
 
-void Wireless_StartAsParent(void) {
-    switch (gWirelessStatus) {
+void wireless_start_as_parent(void) {
+    switch (g_wireless_status) {
     case WIRELESS_IDLE:
-        gWirelessStatus = WIRELESS_STARTING;
-        gWirelessTargetMode = WIRELESS_PARENT;
-        Wireless_Enable();
+        g_wireless_status = WIRELESS_STARTING;
+        g_wireless_target_mode = WIRELESS_PARENT;
+        wireless_enable();
         break;
     case WIRELESS_STARTING:
-        gWirelessTargetMode = WIRELESS_PARENT;
+        g_wireless_target_mode = WIRELESS_PARENT;
         break;
     case WIRELESS_CHILD:
-        gWirelessTargetMode = WIRELESS_PARENT;
-        Wireless_Reset();
+        g_wireless_target_mode = WIRELESS_PARENT;
+        wireless_reset();
         break;
     case WIRELESS_ERROR:
     case WIRELESS_PARENT:
@@ -1483,19 +1483,19 @@ void Wireless_StartAsParent(void) {
     }
 }
 
-void Wireless_StartAsChild(void) {
-    switch (gWirelessStatus) {
+void wireless_start_as_child(void) {
+    switch (g_wireless_status) {
     case WIRELESS_IDLE:
-        gWirelessStatus = WIRELESS_STARTING;
-        gWirelessTargetMode = WIRELESS_CHILD;
-        Wireless_Enable();
+        g_wireless_status = WIRELESS_STARTING;
+        g_wireless_target_mode = WIRELESS_CHILD;
+        wireless_enable();
         break;
     case WIRELESS_STARTING:
-        gWirelessTargetMode = WIRELESS_CHILD;
+        g_wireless_target_mode = WIRELESS_CHILD;
         break;
     case WIRELESS_PARENT:
-        gWirelessTargetMode = WIRELESS_CHILD;
-        Wireless_Reset();
+        g_wireless_target_mode = WIRELESS_CHILD;
+        wireless_reset();
         break;
     case WIRELESS_ERROR:
     case WIRELESS_CHILD:
@@ -1503,202 +1503,202 @@ void Wireless_StartAsChild(void) {
     }
 }
 
-void Wireless_Shutdown(void) {
-    switch (gWirelessStatus) {
+void wireless_shutdown(void) {
+    switch (g_wireless_status) {
     case WIRELESS_IDLE:
         break;
     case WIRELESS_ERROR:
         break;
     case WIRELESS_STARTING:
-        gWirelessTargetMode = WIRELESS_IDLE;
+        g_wireless_target_mode = WIRELESS_IDLE;
         break;
     case WIRELESS_PARENT:
     case WIRELESS_CHILD:
-        gWirelessTargetMode = WIRELESS_IDLE;
-        Wireless_Reset();
+        g_wireless_target_mode = WIRELESS_IDLE;
+        wireless_reset();
         break;
     }
 }
 
-int Wireless_GetStatus(void) {
-    return gWirelessStatus;
+int wireless_get_status(void) {
+    return g_wireless_status;
 }
 
-int Wireless_GetAid(void) {
-    return gWirelessAid;
+int wireless_get_aid(void) {
+    return g_wireless_aid;
 }
 
-int Wireless_StepDataSharing(unsigned char *sendData, unsigned short *out) {
-    if (WM_StepDataSharing(gDataSharingInfo, sendData, gDataSharingSet) != WM_ERRCODE_SUCCESS)
+int wireless_step_data_sharing(unsigned char *sendData, unsigned short *out) {
+    if (WM_StepDataSharing(g_data_sharing_info, sendData, g_data_sharing_set) != WM_ERRCODE_SUCCESS)
         return 0;
-    *out = gDataSharingSet->receivedBitmap;
+    *out = g_data_sharing_set->receivedBitmap;
     return 1;
 }
 
-void *Wireless_GetSharedData(unsigned short aid) {
-    return WM_GetSharedDataAddress(gDataSharingInfo, gDataSharingSet, aid);
+void *wireless_get_shared_data(unsigned short aid) {
+    return WM_GetSharedDataAddress(g_data_sharing_info, g_data_sharing_set, aid);
 }
 
-void Wireless_ReloadParentParam(void) {
-    MI_CpuCopy32(&gLinkParentParamTemplate, gWirelessParentParam, sizeof(WMParentParam));
-    gParentTgid = gParentTgid + 1;
-    gWirelessParentParam->tgid = gParentTgid;
+void wireless_reload_parent_param(void) {
+    MI_CpuCopy32(&g_link_parent_param_template, g_wireless_parent_param, sizeof(WMParentParam));
+    g_parent_tgid = g_parent_tgid + 1;
+    g_wireless_parent_param->tgid = g_parent_tgid;
 }
 
-void Wireless_OnSetEntry(void *arg) {}
+void wireless_on_set_entry(void *arg) {}
 
-void Wireless_OnEnable(void *arg) {
+void wireless_on_enable(void *arg) {
     WMCallback *cb = (WMCallback *)arg;
 
     if (cb->errcode == WM_ERRCODE_SUCCESS) {
-        switch (gWirelessTargetMode) {
+        switch (g_wireless_target_mode) {
         case WIRELESS_IDLE:
-            Wireless_Disable();
+            wireless_disable();
             return;
         case WIRELESS_PARENT:
         case WIRELESS_CHILD:
-            Wireless_PowerOn();
+            wireless_power_on();
             return;
         }
         return;
     }
-    gWirelessStatus = WIRELESS_ERROR;
+    g_wireless_status = WIRELESS_ERROR;
 }
 
-void Wireless_OnDisable(void *arg) {
+void wireless_on_disable(void *arg) {
     WMCallback *cb = (WMCallback *)arg;
 
     if (cb->errcode == WM_ERRCODE_SUCCESS) {
-        switch (gWirelessTargetMode) {
+        switch (g_wireless_target_mode) {
         case WIRELESS_IDLE:
-            gWirelessStatus = WIRELESS_IDLE;
+            g_wireless_status = WIRELESS_IDLE;
             break;
         case WIRELESS_PARENT:
-            gWirelessStatus = WIRELESS_IDLE;
-            Wireless_StartAsParent();
+            g_wireless_status = WIRELESS_IDLE;
+            wireless_start_as_parent();
             break;
         case WIRELESS_CHILD:
-            gWirelessStatus = WIRELESS_IDLE;
-            Wireless_StartAsChild();
+            g_wireless_status = WIRELESS_IDLE;
+            wireless_start_as_child();
             break;
         }
     } else {
-        gWirelessStatus = WIRELESS_ERROR;
+        g_wireless_status = WIRELESS_ERROR;
     }
 }
 
-void Wireless_OnPowerOn(void *arg) {
+void wireless_on_power_on(void *arg) {
     WMCallback *cb = (WMCallback *)arg;
 
     if (cb->errcode == WM_ERRCODE_SUCCESS) {
-        switch (gWirelessTargetMode) {
+        switch (g_wireless_target_mode) {
         case WIRELESS_IDLE:
-            Wireless_PowerOff();
+            wireless_power_off();
             return;
         case WIRELESS_PARENT:
-            if (Wireless_SetIndicationCallback() == 0)
+            if (wireless_set_indication_callback() == 0)
                 return;
-            Wireless_ReloadParentParam();
-            if (Wireless_SetParentParameter() != 0)
+            wireless_reload_parent_param();
+            if (wireless_set_parent_parameter() != 0)
                 return;
-            gWirelessTargetMode = WIRELESS_IDLE;
-            Wireless_Reset();
+            g_wireless_target_mode = WIRELESS_IDLE;
+            wireless_reset();
             return;
         case WIRELESS_CHILD:
-            if (Wireless_SetIndicationCallback() != 1)
+            if (wireless_set_indication_callback() != 1)
                 return;
-            if (Wireless_StartConnect() != 0)
+            if (wireless_start_connect() != 0)
                 return;
-            gWirelessTargetMode = WIRELESS_IDLE;
-            Wireless_Reset();
+            g_wireless_target_mode = WIRELESS_IDLE;
+            wireless_reset();
             return;
         }
     } else {
-        gWirelessStatus = WIRELESS_ERROR;
+        g_wireless_status = WIRELESS_ERROR;
     }
 }
 
-void Wireless_OnPowerOff(void *arg) {
+void wireless_on_power_off(void *arg) {
     WMCallback *cb = (WMCallback *)arg;
     int s;
 
     if (cb->errcode == WM_ERRCODE_SUCCESS) {
-        s = gWirelessTargetMode;
+        s = g_wireless_target_mode;
         switch (s) {
         case WIRELESS_IDLE:
-            Wireless_Disable();
+            wireless_disable();
             break;
         case WIRELESS_PARENT:
         case WIRELESS_CHILD:
-            Wireless_PowerOn();
+            wireless_power_on();
             break;
         }
         return;
     }
-    gWirelessStatus = WIRELESS_ERROR;
+    g_wireless_status = WIRELESS_ERROR;
 }
 
-void Wireless_OnIndication(void *arg) {}
+void wireless_on_indication(void *arg) {}
 
-static EmptyInit sEmptyInit;
+static EmptyInit s_empty_init;
 
-void Wireless_OnReset(void *arg) {
+void wireless_on_reset(void *arg) {
     WMCallback *cb = (WMCallback *)arg;
     int x;
 
     if (cb->errcode == WM_ERRCODE_SUCCESS) {
-        x = gWirelessTargetMode;
-        gWirelessAid = 0;
+        x = g_wireless_target_mode;
+        g_wireless_aid = 0;
         switch (x) {
         case WIRELESS_IDLE:
-            Wireless_PowerOff();
+            wireless_power_off();
             return;
         case WIRELESS_PARENT:
-            Wireless_ReloadParentParam();
-            if (Wireless_SetParentParameter() != 0)
+            wireless_reload_parent_param();
+            if (wireless_set_parent_parameter() != 0)
                 return;
-            gWirelessTargetMode = WIRELESS_IDLE;
-            Wireless_Reset();
+            g_wireless_target_mode = WIRELESS_IDLE;
+            wireless_reset();
             return;
         case WIRELESS_CHILD:
-            if (Wireless_StartConnect() != 0)
+            if (wireless_start_connect() != 0)
                 return;
-            gWirelessTargetMode = WIRELESS_IDLE;
-            Wireless_Reset();
+            g_wireless_target_mode = WIRELESS_IDLE;
+            wireless_reset();
             return;
         }
     } else {
-        gWirelessStatus = WIRELESS_ERROR;
+        g_wireless_status = WIRELESS_ERROR;
     }
 }
 
-void Wireless_OnSetParentParameter(void *arg) {
+void wireless_on_set_parent_parameter(void *arg) {
     WMCallback *cb = (WMCallback *)arg;
 
     if (cb->errcode == WM_ERRCODE_SUCCESS) {
-        switch (gWirelessTargetMode) {
+        switch (g_wireless_target_mode) {
         case WIRELESS_IDLE:
-            Wireless_Reset();
+            wireless_reset();
             break;
         case WIRELESS_PARENT:
-            if (Wireless_StartParent() != 0) {
+            if (wireless_start_parent() != 0) {
                 return;
             }
-            gWirelessTargetMode = WIRELESS_IDLE;
-            Wireless_Reset();
+            g_wireless_target_mode = WIRELESS_IDLE;
+            wireless_reset();
             break;
         case WIRELESS_CHILD:
-            gWirelessTargetMode = WIRELESS_CHILD;
-            Wireless_Reset();
+            g_wireless_target_mode = WIRELESS_CHILD;
+            wireless_reset();
             break;
         }
     } else {
-        gWirelessTargetMode = WIRELESS_IDLE;
-        Wireless_Reset();
+        g_wireless_target_mode = WIRELESS_IDLE;
+        wireless_reset();
     }
 }
 
-void Wireless_OnStartParent(void *arg) {
+void wireless_on_start_parent(void *arg) {
     WmStartParentCallback *cb = (WmStartParentCallback *)arg;
     int v;
 
@@ -1706,21 +1706,21 @@ void Wireless_OnStartParent(void *arg) {
         v = cb->state;
         switch (v) {
         case WM_STATECODE_PARENT_START: {
-            int sel = gWirelessTargetMode;
-            gWirelessAid = 0;
+            int sel = g_wireless_target_mode;
+            g_wireless_aid = 0;
             switch (sel) {
             case 0:
-                Wireless_Reset();
+                wireless_reset();
                 break;
             case WIRELESS_PARENT:
-                if (Wireless_StartMP() != 0)
+                if (wireless_start_mp() != 0)
                     return;
-                gWirelessTargetMode = WIRELESS_IDLE;
-                Wireless_Reset();
+                g_wireless_target_mode = WIRELESS_IDLE;
+                wireless_reset();
                 break;
             case WIRELESS_CHILD:
-                gWirelessTargetMode = WIRELESS_CHILD;
-                Wireless_Reset();
+                g_wireless_target_mode = WIRELESS_CHILD;
+                wireless_reset();
                 break;
             }
             break;
@@ -1737,14 +1737,14 @@ void Wireless_OnStartParent(void *arg) {
             matched = 0;
             MI_CpuCopy8(cb->macAddress, buf, LINK_MAC_SIZE);
 
-            flag_p = gDownloadPlayChildAcceptedFromAid1;
-            item_p = gDownloadPlayMacAddressesFromAid1[0];
+            flag_p = g_download_play_child_accepted_from_aid1;
+            item_p = g_download_play_mac_addresses_from_aid1[0];
             cnt = 1;
             do {
                 if (*flag_p != 0) {
-                    if (MacAddress_Equals(buf, item_p) != 0) {
+                    if (mac_address_equals(buf, item_p) != 0) {
                         u16 idx = cb->aid;
-                        MI_CpuCopy8(buf, gPlayerMacAddresses[idx], LINK_MAC_SIZE);
+                        MI_CpuCopy8(buf, g_player_mac_addresses[idx], LINK_MAC_SIZE);
                         matched = 1;
                         break;
                     }
@@ -1764,44 +1764,44 @@ void Wireless_OnStartParent(void *arg) {
             break;
         }
     } else {
-        gWirelessTargetMode = WIRELESS_IDLE;
-        Wireless_Reset();
+        g_wireless_target_mode = WIRELESS_IDLE;
+        wireless_reset();
     }
 }
 
-void Wireless_OnStartConnect(void *arg) {
+void wireless_on_start_connect(void *arg) {
     WmStartConnectCallback *p = (WmStartConnectCallback *)arg;
     int g;
     if (p->errcode == WM_ERRCODE_SUCCESS) {
-        g = gWirelessTargetMode;
+        g = g_wireless_target_mode;
         switch (g) {
         case 0:
         case WIRELESS_PARENT:
-            Wireless_Reset();
+            wireless_reset();
             return;
         case WIRELESS_CHILD:
             switch (p->state) {
             case WM_STATECODE_CONNECTED:
-                gWirelessAid = p->aid;
-                if (gWirelessStatus == WIRELESS_CHILD)
+                g_wireless_aid = p->aid;
+                if (g_wireless_status == WIRELESS_CHILD)
                     return;
-                if (Wireless_StartMP() != 0)
+                if (wireless_start_mp() != 0)
                     return;
-                gWirelessTargetMode = WIRELESS_IDLE;
-                Wireless_Reset();
+                g_wireless_target_mode = WIRELESS_IDLE;
+                wireless_reset();
                 return;
             case WM_STATECODE_DISCONNECTED:
-                gWirelessTargetMode = WIRELESS_IDLE;
-                if (gWirelessStatus == WIRELESS_STARTING)
+                g_wireless_target_mode = WIRELESS_IDLE;
+                if (g_wireless_status == WIRELESS_STARTING)
                     return;
-                Wireless_Reset();
+                wireless_reset();
                 return;
             case WM_STATECODE_CONNECT_START:
             case WM_STATECODE_BEACON_LOST:
                 break;
             default:
-                gWirelessTargetMode = WIRELESS_IDLE;
-                Wireless_Reset();
+                g_wireless_target_mode = WIRELESS_IDLE;
+                wireless_reset();
                 return;
             }
             break;
@@ -1809,28 +1809,28 @@ void Wireless_OnStartConnect(void *arg) {
             return;
         }
     } else {
-        gWirelessTargetMode = WIRELESS_IDLE;
-        Wireless_Reset();
+        g_wireless_target_mode = WIRELESS_IDLE;
+        wireless_reset();
     }
 }
 
-void Wireless_OnStartMP(void *arg) {
+void wireless_on_start_mp(void *arg) {
     WMStartMPCallback *cb = (WMStartMPCallback *)arg;
     unsigned short errcode = cb->errcode;
     if (errcode == WM_ERRCODE_SUCCESS) {
         switch (cb->state) {
         case WM_STATECODE_MP_START:
-            switch (gWirelessTargetMode) {
+            switch (g_wireless_target_mode) {
             case WIRELESS_IDLE:
-                Wireless_Reset();
+                wireless_reset();
                 return;
             case WIRELESS_PARENT:
             case WIRELESS_CHILD:
-                if (Wireless_StartDataSharing() == 0) {
-                    gWirelessTargetMode = WIRELESS_IDLE;
-                    Wireless_Reset();
+                if (wireless_start_data_sharing() == 0) {
+                    g_wireless_target_mode = WIRELESS_IDLE;
+                    wireless_reset();
                 } else {
-                    gWirelessStatus = gWirelessTargetMode;
+                    g_wireless_status = g_wireless_target_mode;
                     WFS_Start();
                 }
                 return;
@@ -1850,89 +1850,89 @@ void Wireless_OnStartMP(void *arg) {
         case WM_ERRCODE_SEND_FAILED:
             return;
         default:
-            gWirelessTargetMode = WIRELESS_IDLE;
-            Wireless_Reset();
+            g_wireless_target_mode = WIRELESS_IDLE;
+            wireless_reset();
             return;
         }
     }
 }
 
-int Wireless_SetEntry(void) {
-    if (WMi_SetMPParentFlag(Wireless_OnSetEntry, gWirelessEntryOpen) != WM_ERRCODE_OPERATING) {
-        gWirelessStatus = WIRELESS_ERROR;
+int wireless_set_entry(void) {
+    if (WMi_SetMPParentFlag(wireless_on_set_entry, g_wireless_entry_open) != WM_ERRCODE_OPERATING) {
+        g_wireless_status = WIRELESS_ERROR;
         return 0;
     }
     return 1;
 }
 
-int Wireless_Enable(void) {
-    if (WM_Enable(Wireless_OnEnable) != WM_ERRCODE_OPERATING) {
-        gWirelessStatus = WIRELESS_ERROR;
+int wireless_enable(void) {
+    if (WM_Enable(wireless_on_enable) != WM_ERRCODE_OPERATING) {
+        g_wireless_status = WIRELESS_ERROR;
         return 0;
     }
     return 1;
 }
 
-int Wireless_Disable(void) {
-    if (WM_Disable(Wireless_OnDisable) != WM_ERRCODE_OPERATING) {
-        gWirelessStatus = WIRELESS_ERROR;
+int wireless_disable(void) {
+    if (WM_Disable(wireless_on_disable) != WM_ERRCODE_OPERATING) {
+        g_wireless_status = WIRELESS_ERROR;
         return 0;
     }
     return 1;
 }
 
-int Wireless_PowerOn(void) {
-    if (WM_PowerOn(Wireless_OnPowerOn) != WM_ERRCODE_OPERATING) {
-        gWirelessStatus = WIRELESS_ERROR;
+int wireless_power_on(void) {
+    if (WM_PowerOn(wireless_on_power_on) != WM_ERRCODE_OPERATING) {
+        g_wireless_status = WIRELESS_ERROR;
         return 0;
     }
     return 1;
 }
 
-int Wireless_PowerOff(void) {
-    if (WM_PowerOff(Wireless_OnPowerOff) != WM_ERRCODE_OPERATING) {
-        gWirelessStatus = WIRELESS_ERROR;
+int wireless_power_off(void) {
+    if (WM_PowerOff(wireless_on_power_off) != WM_ERRCODE_OPERATING) {
+        g_wireless_status = WIRELESS_ERROR;
         return 0;
     }
     return 1;
 }
 
-int Wireless_SetIndicationCallback(void) {
-    if (WM_SetIndCallback(Wireless_OnIndication) != WM_ERRCODE_SUCCESS) {
-        gWirelessStatus = WIRELESS_ERROR;
+int wireless_set_indication_callback(void) {
+    if (WM_SetIndCallback(wireless_on_indication) != WM_ERRCODE_SUCCESS) {
+        g_wireless_status = WIRELESS_ERROR;
         return 0;
     }
     return 1;
 }
 
-int Wireless_Reset(void) {
-    int r = WM_Reset(Wireless_OnReset);
+int wireless_reset(void) {
+    int r = WM_Reset(wireless_on_reset);
     WFS_End();
     if (r != WM_ERRCODE_OPERATING) {
-        gWirelessStatus = WIRELESS_ERROR;
+        g_wireless_status = WIRELESS_ERROR;
         return 0;
     }
     return 1;
 }
 
-int Wireless_SetParentParameter(void) {
-    return WM_SetParentParameter(Wireless_OnSetParentParameter, gWirelessParentParam) == WM_ERRCODE_OPERATING;
+int wireless_set_parent_parameter(void) {
+    return WM_SetParentParameter(wireless_on_set_parent_parameter, g_wireless_parent_param) == WM_ERRCODE_OPERATING;
 }
 
-int Wireless_StartParent(void) {
-    return WM_StartParent(Wireless_OnStartParent) == WM_ERRCODE_OPERATING;
+int wireless_start_parent(void) {
+    return WM_StartParent(wireless_on_start_parent) == WM_ERRCODE_OPERATING;
 }
 
-int Wireless_StartConnect(void) {
-    return WM_StartConnect(Wireless_OnStartConnect, gParentBssDesc, 0) == WM_ERRCODE_OPERATING;
+int wireless_start_connect(void) {
+    return WM_StartConnect(wireless_on_start_connect, g_parent_bss_desc, 0) == WM_ERRCODE_OPERATING;
 }
 
-int Wireless_StartMP(void) {
-    unsigned short flag = (unsigned short)(gWirelessParentParam->CS_Flag == 0 ? 1 : 0);
-    unsigned short s0 = (unsigned short)gMpSendBufferSize;
+int wireless_start_mp(void) {
+    unsigned short flag = (unsigned short)(g_wireless_parent_param->CS_Flag == 0 ? 1 : 0);
+    unsigned short s0 = (unsigned short)g_mp_send_buffer_size;
 
-    int r = WM_StartMPEx(Wireless_OnStartMP, (u16 *)gMpRecvBuffer, (unsigned short)gMpRecvBufferSize,
-                         (u16 *)gMpSendBuffer, s0, flag, 0, 0, 0, 0, 1);
+    int r = WM_StartMPEx(wireless_on_start_mp, (u16 *)g_mp_recv_buffer, (unsigned short)g_mp_recv_buffer_size,
+                         (u16 *)g_mp_send_buffer, s0, flag, 0, 0, 0, 0, 1);
 
     if (r == WM_ERRCODE_OPERATING) {
     } else {
@@ -1941,65 +1941,65 @@ int Wireless_StartMP(void) {
     return 1;
 }
 
-int Wireless_StartDataSharing(void) {
-    int flag = (gLinkBufferMode <= 1) ? 1 : 0;
-    if (WM_StartDataSharing(gDataSharingInfo, LINK_DATA_SHARING_PORT, LINK_AID_BITMAP_ALL, LINK_DATA_SHARING_LENGTH, flag) != WM_ERRCODE_SUCCESS)
+int wireless_start_data_sharing(void) {
+    int flag = (g_link_buffer_mode <= 1) ? 1 : 0;
+    if (WM_StartDataSharing(g_data_sharing_info, LINK_DATA_SHARING_PORT, LINK_AID_BITMAP_ALL, LINK_DATA_SHARING_LENGTH, flag) != WM_ERRCODE_SUCCESS)
         return 0;
     return 1;
 }
 
-void ChannelMeasure_Start(void *sysBuf, ChannelMeasureCallback callback) {
-    gChannelMeasureCallback = callback;
-    if (gChannelMeasureState != LINK_CM_STATE_IDLE) {
-        ChannelMeasure_Report(-LINK_CM_ERR_BUSY);
+void channel_measure_start(void *sys_buf, ChannelMeasureCallback callback) {
+    g_channel_measure_callback = callback;
+    if (g_channel_measure_state != LINK_CM_STATE_IDLE) {
+        channel_measure_report(-LINK_CM_ERR_BUSY);
         return;
     }
-    if (WM_Initialize(sysBuf, ChannelMeasure_WmCallback, 1) != WM_ERRCODE_OPERATING) {
-        ChannelMeasure_Report(-1);
+    if (WM_Initialize(sys_buf, channel_measure_wm_callback, 1) != WM_ERRCODE_OPERATING) {
+        channel_measure_report(-1);
         return;
     }
-    ChannelMeasure_SetState(0);
+    channel_measure_set_state(0);
 }
 
-void ChannelMeasure_WmCallback(void *arg) {
+void channel_measure_wm_callback(void *arg) {
     WMCallback *cb = (WMCallback *)arg;
 
     switch (cb->apiid) {
     case WM_APIID_INITIALIZE:
         if (cb->errcode != WM_ERRCODE_SUCCESS)
-            ChannelMeasure_Report(-LINK_CM_ERR_INIT_FAILED);
+            channel_measure_report(-LINK_CM_ERR_INIT_FAILED);
         else
-            ChannelMeasure_Begin();
+            channel_measure_begin();
         break;
     case WM_APIID_MEASURE_CHANNEL:
         ((WMMeasureChannelCallback *)arg)->OnChannelMeasured();
         break;
     case WM_APIID_END:
-        ChannelMeasure_SetState(LINK_CM_STATE_IDLE);
-        ChannelMeasure_Report(gChannelMeasureOutcome);
-        gChannelMeasureCallback = 0;
+        channel_measure_set_state(LINK_CM_STATE_IDLE);
+        channel_measure_report(g_channel_measure_outcome);
+        g_channel_measure_callback = 0;
         break;
     default:
-        ChannelMeasure_Report(gChannelMeasureOutcome);
+        channel_measure_report(g_channel_measure_outcome);
         break;
     }
 }
 
-void ChannelMeasure_Begin(void) {
+void channel_measure_begin(void) {
     int r;
-    gChannelMeasureOutcome = 0;
-    gChannelMeasureBestRatio = LINK_CM_BUSY_RATIO_START;
-    r = ChannelMeasure_MeasureNext(1);
+    g_channel_measure_outcome = 0;
+    g_channel_measure_best_ratio = LINK_CM_BUSY_RATIO_START;
+    r = channel_measure_measure_next(1);
     if (r == 1) {
-        ChannelMeasure_Finish(-LINK_CM_ERR_NO_CHANNEL);
+        channel_measure_finish(-LINK_CM_ERR_NO_CHANNEL);
     } else if (r == LINK_CM_NEXT_REFUSED) {
-        ChannelMeasure_Finish(-LINK_CM_ERR_REFUSED);
+        channel_measure_finish(-LINK_CM_ERR_REFUSED);
     } else {
-        ChannelMeasure_SetState(1);
+        channel_measure_set_state(1);
     }
 }
 
-int ChannelMeasure_MeasureNext(u16 channel) {
+int channel_measure_measure_next(u16 channel) {
     u16 n = channel;
     u16 mask = WM_GetAllowedChannel();
     while (((1 << (n - 1)) & mask) == 0) {
@@ -2007,7 +2007,7 @@ int ChannelMeasure_MeasureNext(u16 channel) {
         if (n > LINK_MAX_CHANNEL)
             return 1;
     }
-    if (WM_MeasureChannel(ChannelMeasure_WmCallback, LINK_MEASURE_CCA_MODE, LINK_MEASURE_ED_THRESHOLD, n, LINK_MEASURE_TIME) != WM_ERRCODE_OPERATING)
+    if (WM_MeasureChannel(channel_measure_wm_callback, LINK_MEASURE_CCA_MODE, LINK_MEASURE_ED_THRESHOLD, n, LINK_MEASURE_TIME) != WM_ERRCODE_OPERATING)
         return LINK_CM_NEXT_REFUSED;
     return 0;
 }
@@ -2016,50 +2016,50 @@ void WMMeasureChannelCallback::OnChannelMeasured() {
     u16 a, cur, v;
     int r;
     if (this->errcode != WM_ERRCODE_SUCCESS) {
-        ChannelMeasure_Finish(-LINK_CM_ERR_MEASURE);
+        channel_measure_finish(-LINK_CM_ERR_MEASURE);
         return;
     }
     a = this->ccaBusyRatio;
-    cur = gChannelMeasureBestRatio;
+    cur = g_channel_measure_best_ratio;
     v = this->channel;
     if (a < cur) {
-        gChannelMeasureBestRatio = a;
-        gChannelMeasureCandidateCount = 1;
-        gChannelMeasureCandidates[0] = v;
+        g_channel_measure_best_ratio = a;
+        g_channel_measure_candidate_count = 1;
+        g_channel_measure_candidates[0] = v;
     } else if (a == cur) {
-        gChannelMeasureCandidates[gChannelMeasureCandidateCount] = v;
-        gChannelMeasureCandidateCount++;
+        g_channel_measure_candidates[g_channel_measure_candidate_count] = v;
+        g_channel_measure_candidate_count++;
     }
-    r = ChannelMeasure_MeasureNext((u16)(v + 1));
+    r = channel_measure_measure_next((u16)(v + 1));
     if (r == 1) {
         int n = OS_GetTickLo();
-        int idx = n % gChannelMeasureCandidateCount;
-        gChannelMeasureOutcome = gChannelMeasureCandidates[idx];
-        ChannelMeasure_Finish(gChannelMeasureOutcome);
+        int idx = n % g_channel_measure_candidate_count;
+        g_channel_measure_outcome = g_channel_measure_candidates[idx];
+        channel_measure_finish(g_channel_measure_outcome);
     } else if (r == LINK_CM_NEXT_REFUSED) {
-        ChannelMeasure_Finish(-LINK_CM_ERR_REFUSED);
+        channel_measure_finish(-LINK_CM_ERR_REFUSED);
     }
 }
 
-void ChannelMeasure_Finish(short v) {
-    gChannelMeasureOutcome = v;
-    ChannelMeasure_EndWm();
-    ChannelMeasure_SetState(LINK_CM_STATE_ENDING);
+void channel_measure_finish(short v) {
+    g_channel_measure_outcome = v;
+    channel_measure_end_wm();
+    channel_measure_set_state(LINK_CM_STATE_ENDING);
 }
 
-void ChannelMeasure_EndWm(void) {
-    if (WM_End(ChannelMeasure_WmCallback) == WM_ERRCODE_OPERATING)
+void channel_measure_end_wm(void) {
+    if (WM_End(channel_measure_wm_callback) == WM_ERRCODE_OPERATING)
         return;
     OS_Terminate();
 }
 
-void ChannelMeasure_SetState(int v) {
-    gChannelMeasureState = v;
+void channel_measure_set_state(int v) {
+    g_channel_measure_state = v;
 }
 
-void ChannelMeasure_Report(int x) {
+void channel_measure_report(int x) {
     ChannelMeasureReply reply;
-    ChannelMeasureCallback fn = gChannelMeasureCallback;
+    ChannelMeasureCallback fn = g_channel_measure_callback;
     if (fn == 0)
         return;
     if (x > 0) {
@@ -2072,99 +2072,99 @@ void ChannelMeasure_Report(int x) {
     fn(&reply);
 }
 
-void Link_OnWfsStateChanged(int state) {
+void link_on_wfs_state_changed(int state) {
     WFS_GetStatus();
 }
 
-void *Link_AllocateOrFree(void *arg, unsigned int size, void *ptr) {
+void *link_allocate_or_free(void *arg, unsigned int size, void *ptr) {
     if (ptr == 0)
-        return Memory::Allocate(size, LINK_ALLOC_ALIGN);
-    Memory::Deallocate(ptr);
+        return Memory::allocate(size, LINK_ALLOC_ALIGN);
+    Memory::deallocate(ptr);
     return 0;
 }
 
-void Link_StepWireless(void) {
+void link_step_wireless(void) {
     s32 timeout;
     s32 synced;
     u16(*mac)[3];
     s32 slot;
     MBUserInfo *user;
-    u16 sendStatus;
-    PlayerInputRecord *endRec;
-    PlayerInputRecord *inRec;
-    u16(*peerMac)[3];
-    PlayerInputRecord *frameRec;
-    s32 frameIdx;
-    s32 allReady;
-    PlayerInputRecord *anyRec;
+    u16 send_status;
+    PlayerInputRecord *end_rec;
+    PlayerInputRecord *in_rec;
+    u16(*peer_mac)[3];
+    PlayerInputRecord *frame_rec;
+    s32 frame_idx;
+    s32 all_ready;
+    PlayerInputRecord *any_rec;
     MBUserInfo *info;
-    s32 endIdx;
-    PlayerInputRecord *verRec;
-    s32 anyIdx;
-    s32 allEnd;
+    s32 end_idx;
+    PlayerInputRecord *ver_rec;
+    s32 any_idx;
+    s32 all_end;
     s32 peer;
-    s32 inIdx;
+    s32 in_idx;
     PlayerInputRecord *own;
-    s32 verIdx;
+    s32 ver_idx;
     s32 aid;
-    s32 allIn;
-    u8 *hostPkt;
+    s32 all_in;
+    u8 *host_pkt;
     u8 *pkt;
     u8 chunk;
-    s32 anyIn;
-    PlayerInputRecord *rdyRec;
+    s32 any_in;
+    PlayerInputRecord *rdy_rec;
     u32 peers;
-    s32 rdyIdx;
+    s32 rdy_idx;
 
-    if (gLinkNeedsBuffers != 0) {
-        Link_AllocateBuffers(2);
-        gLinkNeedsBuffers = 0;
+    if (g_link_needs_buffers != 0) {
+        link_allocate_buffers(2);
+        g_link_needs_buffers = 0;
     }
     synced = 0;
-    timeout = gLinkInitialized != 0 ? LINK_STEP_TIMEOUT : LINK_START_TIMEOUT;
-    gLinkStatusFlags |= LINK_STATUS_BUSY;
-    gLinkStatusFlags &= (u16)~LINK_STATUS_CHANNEL_MASK;
-    gLinkStatusFlags |= (gLinkChannel << 8) & LINK_STATUS_CHANNEL_MASK;
+    timeout = g_link_initialized != 0 ? LINK_STEP_TIMEOUT : LINK_START_TIMEOUT;
+    g_link_status_flags |= LINK_STATUS_BUSY;
+    g_link_status_flags &= (u16)~LINK_STATUS_CHANNEL_MASK;
+    g_link_status_flags |= (g_link_channel << 8) & LINK_STATUS_CHANNEL_MASK;
     while (!synced && timeout != 0) {
-        if (gProfileExchangeCountdown != 0) {
-            if (gLinkStatusFlags & LINK_STATUS_RECEIVED) {
-                gProfileExchangeCountdown--;
+        if (g_profile_exchange_countdown != 0) {
+            if (g_link_status_flags & LINK_STATUS_RECEIVED) {
+                g_profile_exchange_countdown--;
             }
-            if (gProfileExchangeCountdown != 0) {
-                if (gProfileExchangeCountdown > LINK_MAX_PLAYERS) {
+            if (g_profile_exchange_countdown != 0) {
+                if (g_profile_exchange_countdown > LINK_MAX_PLAYERS) {
                     chunk = LINK_MAX_PLAYERS - 1;
                 } else {
-                    chunk = gProfileExchangeCountdown - 1;
+                    chunk = g_profile_exchange_countdown - 1;
                 }
-                gLocalInputRecord.flags |= INPUT_RECORD_WAITING;
-                MI_CpuCopy8(&gLocalInputRecord.flags, gLinkSendPacket, sizeof(u16));
-                MI_CpuCopy8(&chunk, &gLinkSendPacket[0x2], 1);
-                MI_CpuCopy8(&gPlayerProfiles[chunk], &gLinkSendPacket[LINK_PKT_PROFILE], LINK_PROFILE_SIZE);
+                g_local_input_record.flags |= INPUT_RECORD_WAITING;
+                MI_CpuCopy8(&g_local_input_record.flags, g_link_send_packet, sizeof(u16));
+                MI_CpuCopy8(&chunk, &g_link_send_packet[0x2], 1);
+                MI_CpuCopy8(&g_player_profiles[chunk], &g_link_send_packet[LINK_PKT_PROFILE], LINK_PROFILE_SIZE);
             } else {
-                gLocalInputRecord.flags &= (u16)~INPUT_RECORD_WAITING;
+                g_local_input_record.flags &= (u16)~INPUT_RECORD_WAITING;
             }
         }
-        if (gProfileExchangeCountdown == 0) {
-            MI_CpuCopy8(&gLocalInputRecord.flags, gLinkSendPacket, sizeof(u16));
-            MI_CpuCopy8(&gLocalInputRecord.frame, &gLinkSendPacket[LINK_PKT_FRAME], sizeof(u32));
-            MI_CpuCopy8(&gLocalInputRecord.keys, &gLinkSendPacket[LINK_PKT_KEYS], sizeof(u16));
-            MI_CpuCopy8(&gLocalInputRecord.touch.x, &gLinkSendPacket[LINK_PKT_TOUCH_X], 1);
-            MI_CpuCopy8(&gLocalInputRecord.touch.y, &gLinkSendPacket[LINK_PKT_TOUCH_Y], 1);
-            MI_CpuCopy8(&gLocalInputRecord.touch.touch, &gLinkSendPacket[LINK_PKT_TOUCH_DOWN], 1);
-            MI_CpuCopy8(&gLocalInputRecord.inputYaw, &gLinkSendPacket[LINK_PKT_INPUT_YAW], sizeof(u16));
-            MI_CpuCopy8(&gLinkPostedPlayerCount, &gLinkSendPacket[LINK_PKT_PLAYER_COUNT], 1);
-            MI_CpuCopy8(&gOwnerLanguage, &gLinkSendPacket[LINK_PKT_LANGUAGE], 1);
-            MI_CpuCopy8(gLocalInputRecord.settings, &gLinkSendPacket[LINK_PKT_SETTINGS], LINK_SETTINGS_SIZE);
+        if (g_profile_exchange_countdown == 0) {
+            MI_CpuCopy8(&g_local_input_record.flags, g_link_send_packet, sizeof(u16));
+            MI_CpuCopy8(&g_local_input_record.frame, &g_link_send_packet[LINK_PKT_FRAME], sizeof(u32));
+            MI_CpuCopy8(&g_local_input_record.keys, &g_link_send_packet[LINK_PKT_KEYS], sizeof(u16));
+            MI_CpuCopy8(&g_local_input_record.touch.x, &g_link_send_packet[LINK_PKT_TOUCH_X], 1);
+            MI_CpuCopy8(&g_local_input_record.touch.y, &g_link_send_packet[LINK_PKT_TOUCH_Y], 1);
+            MI_CpuCopy8(&g_local_input_record.touch.touch, &g_link_send_packet[LINK_PKT_TOUCH_DOWN], 1);
+            MI_CpuCopy8(&g_local_input_record.input_yaw, &g_link_send_packet[LINK_PKT_INPUT_YAW], sizeof(u16));
+            MI_CpuCopy8(&g_link_posted_player_count, &g_link_send_packet[LINK_PKT_PLAYER_COUNT], 1);
+            MI_CpuCopy8(&g_owner_language, &g_link_send_packet[LINK_PKT_LANGUAGE], 1);
+            MI_CpuCopy8(g_local_input_record.settings, &g_link_send_packet[LINK_PKT_SETTINGS], LINK_SETTINGS_SIZE);
         }
-        gLinkStatusFlags &= (u16)~LINK_STATUS_RECEIVED;
-        switch (Wireless_GetStatus()) {
+        g_link_status_flags &= (u16)~LINK_STATUS_RECEIVED;
+        switch (wireless_get_status()) {
         case WIRELESS_IDLE:
-            if (gLinkMode == LINK_MODE_PARENT) {
-                Wireless_StartAsParent();
-                WFS_Init(1, 1, &Link_OnWfsStateChanged, &Link_AllocateOrFree, 0);
-            } else if (gLinkMode == LINK_MODE_CHILD) {
-                Wireless_StartAsChild();
-                WFS_Init(0, 1, &Link_OnWfsStateChanged, &Link_AllocateOrFree, 0);
+            if (g_link_mode == LINK_MODE_PARENT) {
+                wireless_start_as_parent();
+                WFS_Init(1, 1, &link_on_wfs_state_changed, &link_allocate_or_free, 0);
+            } else if (g_link_mode == LINK_MODE_CHILD) {
+                wireless_start_as_child();
+                WFS_Init(0, 1, &link_on_wfs_state_changed, &link_allocate_or_free, 0);
             }
             synced = 0;
             break;
@@ -2175,23 +2175,23 @@ void Link_StepWireless(void) {
             synced = 0;
             break;
         case WIRELESS_PARENT:
-            synced = Wireless_StepDataSharing(gLinkSendPacket, &sendStatus);
+            synced = wireless_step_data_sharing(g_link_send_packet, &send_status);
             if (synced != 0) {
-                gLinkStatusFlags |= LINK_STATUS_RECEIVED | LINK_STATUS_SHARING;
+                g_link_status_flags |= LINK_STATUS_RECEIVED | LINK_STATUS_SHARING;
             }
-            if (gPlayerInputRecords[0].flags & INPUT_RECORD_LOAD_SIGNAL) {
+            if (g_player_input_records[0].flags & INPUT_RECORD_LOAD_SIGNAL) {
                 synced = 1;
             }
             break;
         case WIRELESS_CHILD:
-            if ((gLocalInputRecord.flags & INPUT_RECORD_LOAD_REQUEST) && (gPlayerInputRecords[0].flags & INPUT_RECORD_LOAD_SIGNAL)) {
+            if ((g_local_input_record.flags & INPUT_RECORD_LOAD_REQUEST) && (g_player_input_records[0].flags & INPUT_RECORD_LOAD_SIGNAL)) {
                 synced = 1;
             } else {
-                synced = Wireless_StepDataSharing(gLinkSendPacket, &sendStatus);
+                synced = wireless_step_data_sharing(g_link_send_packet, &send_status);
                 if (synced != 0) {
-                    gLinkStatusFlags |= LINK_STATUS_RECEIVED | LINK_STATUS_SHARING;
+                    g_link_status_flags |= LINK_STATUS_RECEIVED | LINK_STATUS_SHARING;
                 }
-                if (gLocalInputRecord.flags & INPUT_RECORD_LOAD_REQUEST) {
+                if (g_local_input_record.flags & INPUT_RECORD_LOAD_REQUEST) {
                     synced = 1;
                 }
             }
@@ -2200,85 +2200,85 @@ void Link_StepWireless(void) {
             synced = 0;
             break;
         }
-        if (gLinkStatusFlags & LINK_STATUS_RECEIVED) {
-            gLinkLocalPlayerId = Wireless_GetAid();
-            gLinkPresentPlayerCount = 0;
+        if (g_link_status_flags & LINK_STATUS_RECEIVED) {
+            g_link_local_player_id = wireless_get_aid();
+            g_link_present_player_count = 0;
             timeout = LINK_STEP_TIMEOUT;
-            hostPkt = (u8 *)Wireless_GetSharedData(0);
-            if (hostPkt != 0) {
-                MI_CpuCopy8(hostPkt, &gPlayerInputRecords[0].flags, sizeof(u16));
-                if (gPlayerInputRecords[0].flags & INPUT_RECORD_PRESENT) {
-                    if (gPlayerInputRecords[0].flags & INPUT_RECORD_WAITING) {
-                        if (gLinkLocalPlayerId != 0) {
-                            MI_CpuCopy8(hostPkt + LINK_PKT_PROFILE_INDEX, &chunk, 1);
+            host_pkt = (u8 *)wireless_get_shared_data(0);
+            if (host_pkt != 0) {
+                MI_CpuCopy8(host_pkt, &g_player_input_records[0].flags, sizeof(u16));
+                if (g_player_input_records[0].flags & INPUT_RECORD_PRESENT) {
+                    if (g_player_input_records[0].flags & INPUT_RECORD_WAITING) {
+                        if (g_link_local_player_id != 0) {
+                            MI_CpuCopy8(host_pkt + LINK_PKT_PROFILE_INDEX, &chunk, 1);
                             switch (chunk) {
                             default:
                                 break;
                             case 0:
-                                gLocalInputRecord.flags &= (u16)~INPUT_RECORD_WAITING;
-                                MI_CpuClear8(&gPlayerProfiles[0], LINK_PROFILE_SIZE);
-                                MI_CpuCopy8(hostPkt + LINK_PKT_PROFILE, &gPlayerProfiles[0], LINK_PROFILE_SIZE);
+                                g_local_input_record.flags &= (u16)~INPUT_RECORD_WAITING;
+                                MI_CpuClear8(&g_player_profiles[0], LINK_PROFILE_SIZE);
+                                MI_CpuCopy8(host_pkt + LINK_PKT_PROFILE, &g_player_profiles[0], LINK_PROFILE_SIZE);
                                 break;
                             case 1:
-                                MI_CpuClear8(&gPlayerProfiles[1], LINK_PROFILE_SIZE);
-                                MI_CpuCopy8(hostPkt + LINK_PKT_PROFILE, &gPlayerProfiles[1], LINK_PROFILE_SIZE);
+                                MI_CpuClear8(&g_player_profiles[1], LINK_PROFILE_SIZE);
+                                MI_CpuCopy8(host_pkt + LINK_PKT_PROFILE, &g_player_profiles[1], LINK_PROFILE_SIZE);
                                 break;
                             case 2:
-                                MI_CpuClear8(&gPlayerProfiles[2], LINK_PROFILE_SIZE);
-                                MI_CpuCopy8(hostPkt + LINK_PKT_PROFILE, &gPlayerProfiles[2], LINK_PROFILE_SIZE);
+                                MI_CpuClear8(&g_player_profiles[2], LINK_PROFILE_SIZE);
+                                MI_CpuCopy8(host_pkt + LINK_PKT_PROFILE, &g_player_profiles[2], LINK_PROFILE_SIZE);
                                 break;
                             case 3:
-                                MI_CpuClear8(&gPlayerProfiles[3], LINK_PROFILE_SIZE);
-                                MI_CpuCopy8(hostPkt + LINK_PKT_PROFILE, &gPlayerProfiles[3], LINK_PROFILE_SIZE);
+                                MI_CpuClear8(&g_player_profiles[3], LINK_PROFILE_SIZE);
+                                MI_CpuCopy8(host_pkt + LINK_PKT_PROFILE, &g_player_profiles[3], LINK_PROFILE_SIZE);
                                 break;
                             }
                         }
                         synced = 0;
                     } else {
                         for (aid = 0; aid < LINK_MAX_PLAYERS; aid++) {
-                            pkt = (u8 *)Wireless_GetSharedData(aid);
-                            MI_CpuClear8(&gPlayerInputRecords[aid], sizeof(PlayerInputRecord));
+                            pkt = (u8 *)wireless_get_shared_data(aid);
+                            MI_CpuClear8(&g_player_input_records[aid], sizeof(PlayerInputRecord));
                             if (pkt != 0) {
-                                MI_CpuCopy8(pkt, &gPlayerInputRecords[aid].flags, sizeof(u16));
-                                if (gPlayerInputRecords[aid].flags & INPUT_RECORD_PRESENT) {
-                                    gLinkPresentPlayerCount++;
-                                    MI_CpuCopy8(pkt + LINK_PKT_FRAME, &gPlayerInputRecords[aid].frame, sizeof(u32));
-                                    MI_CpuCopy8(pkt + LINK_PKT_KEYS, &gPlayerInputRecords[aid].keys, sizeof(u16));
-                                    MI_CpuCopy8(pkt + LINK_PKT_TOUCH_X, &gPlayerInputRecords[aid].touch.x, 1);
-                                    MI_CpuCopy8(pkt + LINK_PKT_TOUCH_Y, &gPlayerInputRecords[aid].touch.y, 1);
-                                    MI_CpuCopy8(pkt + LINK_PKT_TOUCH_DOWN, &gPlayerInputRecords[aid].touch.touch, 1);
-                                    MI_CpuCopy8(pkt + LINK_PKT_INPUT_YAW, &gPlayerInputRecords[aid].inputYaw, sizeof(u16));
-                                    MI_CpuCopy8(pkt + LINK_PKT_SETTINGS, gPlayerInputRecords[aid].settings, LINK_SETTINGS_SIZE);
-                                    if ((gLinkLocalPlayerId != 0) && (aid == 0)) {
-                                        MI_CpuCopy8(pkt + LINK_PKT_PLAYER_COUNT, &gLinkPostedPlayerCount, 1);
-                                        MI_CpuCopy8(pkt + LINK_PKT_LANGUAGE, &gOwnerLanguage, 1);
+                                MI_CpuCopy8(pkt, &g_player_input_records[aid].flags, sizeof(u16));
+                                if (g_player_input_records[aid].flags & INPUT_RECORD_PRESENT) {
+                                    g_link_present_player_count++;
+                                    MI_CpuCopy8(pkt + LINK_PKT_FRAME, &g_player_input_records[aid].frame, sizeof(u32));
+                                    MI_CpuCopy8(pkt + LINK_PKT_KEYS, &g_player_input_records[aid].keys, sizeof(u16));
+                                    MI_CpuCopy8(pkt + LINK_PKT_TOUCH_X, &g_player_input_records[aid].touch.x, 1);
+                                    MI_CpuCopy8(pkt + LINK_PKT_TOUCH_Y, &g_player_input_records[aid].touch.y, 1);
+                                    MI_CpuCopy8(pkt + LINK_PKT_TOUCH_DOWN, &g_player_input_records[aid].touch.touch, 1);
+                                    MI_CpuCopy8(pkt + LINK_PKT_INPUT_YAW, &g_player_input_records[aid].input_yaw, sizeof(u16));
+                                    MI_CpuCopy8(pkt + LINK_PKT_SETTINGS, g_player_input_records[aid].settings, LINK_SETTINGS_SIZE);
+                                    if ((g_link_local_player_id != 0) && (aid == 0)) {
+                                        MI_CpuCopy8(pkt + LINK_PKT_PLAYER_COUNT, &g_link_posted_player_count, 1);
+                                        MI_CpuCopy8(pkt + LINK_PKT_LANGUAGE, &g_owner_language, 1);
                                     }
                                 }
                             }
                         }
-                        if (gPlayerInputRecords[gLinkLocalPlayerId].flags & INPUT_RECORD_PRESENT) {
-                            if (gLinkLocalPlayerId == 0) {
-                                if (gProfileExchangeCountdown == 0) {
-                                    peers = gLinkPresentPlayerCount;
+                        if (g_player_input_records[g_link_local_player_id].flags & INPUT_RECORD_PRESENT) {
+                            if (g_link_local_player_id == 0) {
+                                if (g_profile_exchange_countdown == 0) {
+                                    peers = g_link_present_player_count;
                                     if (peers > 1) {
-                                        allReady = 1;
-                                        for (rdyRec = &gPlayerInputRecords[1], rdyIdx = 1; rdyIdx < LINK_MAX_PLAYERS;
-                                             rdyRec++, rdyIdx++) {
-                                            if ((rdyRec->flags & INPUT_RECORD_PRESENT) && !(rdyRec->flags & INPUT_RECORD_WAITING)) {
-                                                allReady = 0;
+                                        all_ready = 1;
+                                        for (rdy_rec = &g_player_input_records[1], rdy_idx = 1; rdy_idx < LINK_MAX_PLAYERS;
+                                             rdy_rec++, rdy_idx++) {
+                                            if ((rdy_rec->flags & INPUT_RECORD_PRESENT) && !(rdy_rec->flags & INPUT_RECORD_WAITING)) {
+                                                all_ready = 0;
                                                 break;
                                             }
                                         }
-                                        if ((allReady != 0) && (peers > 1)) {
-                                            gProfileExchangeCountdown = LINK_PROFILE_EXCHANGE_STEPS;
-                                            for (slot = 1, mac = &gPlayerMacAddresses[1],
-                                                user = &gPlayerProfiles[1];
+                                        if ((all_ready != 0) && (peers > 1)) {
+                                            g_profile_exchange_countdown = LINK_PROFILE_EXCHANGE_STEPS;
+                                            for (slot = 1, mac = &g_player_mac_addresses[1],
+                                                user = &g_player_profiles[1];
                                                  slot < LINK_MAX_PLAYERS; mac++, user++, slot++) {
-                                                if (MacAddress_IsZero(*mac) == 0) {
-                                                    for (peerMac = gDownloadPlayMacAddressesFromAid1,
-                                                        info = &gDownloadPlayProfiles[1], peer = 1;
-                                                         peer < LINK_MAX_PLAYERS; peerMac++, info++, peer++) {
-                                                        if (MacAddress_Equals(*mac, *peerMac) != 0) {
+                                                if (mac_address_is_zero(*mac) == 0) {
+                                                    for (peer_mac = g_download_play_mac_addresses_from_aid1,
+                                                        info = &g_download_play_profiles[1], peer = 1;
+                                                         peer < LINK_MAX_PLAYERS; peer_mac++, info++, peer++) {
+                                                        if (mac_address_equals(*mac, *peer_mac) != 0) {
                                                             MI_CpuCopy8(info, user, LINK_PROFILE_SIZE);
                                                         }
                                                     }
@@ -2287,49 +2287,49 @@ void Link_StepWireless(void) {
                                         }
                                     }
                                 }
-                                if (gLinkPresentPlayerCount > 1) {
-                                    allIn = 1;
-                                    for (inRec = &gPlayerInputRecords[1], inIdx = 1; inIdx < LINK_MAX_PLAYERS;
-                                         inRec++, inIdx++) {
-                                        if ((inRec->flags & INPUT_RECORD_PRESENT) && !(inRec->flags & INPUT_RECORD_LOAD_REQUEST)) {
-                                            allIn = 0;
+                                if (g_link_present_player_count > 1) {
+                                    all_in = 1;
+                                    for (in_rec = &g_player_input_records[1], in_idx = 1; in_idx < LINK_MAX_PLAYERS;
+                                         in_rec++, in_idx++) {
+                                        if ((in_rec->flags & INPUT_RECORD_PRESENT) && !(in_rec->flags & INPUT_RECORD_LOAD_REQUEST)) {
+                                            all_in = 0;
                                             break;
                                         }
                                     }
-                                    if ((allIn != 0) && !(gPlayerInputRecords[0].flags & INPUT_RECORD_LOAD_SIGNAL) &&
-                                        !(gLocalInputRecord.flags & INPUT_RECORD_LOAD_SIGNAL)) {
-                                        if (gLinkPresentPlayerCount > 2) {
+                                    if ((all_in != 0) && !(g_player_input_records[0].flags & INPUT_RECORD_LOAD_SIGNAL) &&
+                                        !(g_local_input_record.flags & INPUT_RECORD_LOAD_SIGNAL)) {
+                                        if (g_link_present_player_count > 2) {
                                             WFS_EnableSync(WFS_GetCurrentBitmap());
                                         }
-                                        gWirelessEntryOpen = 0;
-                                        while (Wireless_SetEntry() != 1) {
+                                        g_wireless_entry_open = 0;
+                                        while (wireless_set_entry() != 1) {
                                         }
-                                        gLocalInputRecord.flags |= INPUT_RECORD_LOAD_SIGNAL;
+                                        g_local_input_record.flags |= INPUT_RECORD_LOAD_SIGNAL;
                                     }
-                                    anyIn = 0;
-                                    for (anyRec = &gPlayerInputRecords[1], anyIdx = 1; anyIdx < LINK_MAX_PLAYERS;
-                                         anyRec++, anyIdx++) {
-                                        if ((anyRec->flags & INPUT_RECORD_PRESENT) && (anyRec->flags & INPUT_RECORD_LOAD_REQUEST)) {
-                                            anyIn = 1;
+                                    any_in = 0;
+                                    for (any_rec = &g_player_input_records[1], any_idx = 1; any_idx < LINK_MAX_PLAYERS;
+                                         any_rec++, any_idx++) {
+                                        if ((any_rec->flags & INPUT_RECORD_PRESENT) && (any_rec->flags & INPUT_RECORD_LOAD_REQUEST)) {
+                                            any_in = 1;
                                             break;
                                         }
                                     }
-                                    if ((anyIn == 0) && (gPlayerInputRecords[0].flags & INPUT_RECORD_LOAD_SIGNAL) &&
-                                        (gLocalInputRecord.flags & INPUT_RECORD_LOAD_SIGNAL)) {
-                                        gWirelessEntryOpen = 1;
-                                        while (Wireless_SetEntry() != 1) {
+                                    if ((any_in == 0) && (g_player_input_records[0].flags & INPUT_RECORD_LOAD_SIGNAL) &&
+                                        (g_local_input_record.flags & INPUT_RECORD_LOAD_SIGNAL)) {
+                                        g_wireless_entry_open = 1;
+                                        while (wireless_set_entry() != 1) {
                                         }
-                                        gLocalInputRecord.flags &= (u16)~INPUT_RECORD_LOAD_SIGNAL;
+                                        g_local_input_record.flags &= (u16)~INPUT_RECORD_LOAD_SIGNAL;
                                     }
                                 }
                             }
-                            for (frameRec = gPlayerInputRecords, frameIdx = 0; frameIdx < LINK_MAX_PLAYERS;
-                                 frameRec++, frameIdx++) {
-                                if ((frameRec->flags & INPUT_RECORD_PRESENT) &&
-                                    (frameRec->frame != gPlayerInputRecords[gLinkLocalPlayerId].frame)) {
-                                    gLocalInputRecord.frame = gPlayerInputRecords[0].frame;
-                                    gLinkStatusFlags |= LINK_STATUS_FRAME_MISMATCH;
-                                    if (gLinkResyncCountdown == 0) {
+                            for (frame_rec = g_player_input_records, frame_idx = 0; frame_idx < LINK_MAX_PLAYERS;
+                                 frame_rec++, frame_idx++) {
+                                if ((frame_rec->flags & INPUT_RECORD_PRESENT) &&
+                                    (frame_rec->frame != g_player_input_records[g_link_local_player_id].frame)) {
+                                    g_local_input_record.frame = g_player_input_records[0].frame;
+                                    g_link_status_flags |= LINK_STATUS_FRAME_MISMATCH;
+                                    if (g_link_resync_countdown == 0) {
                                         synced = 0;
                                     }
                                     break;
@@ -2350,64 +2350,64 @@ void Link_StepWireless(void) {
             timeout--;
         }
         if (synced == 0) {
-            WaitForVBlank_Veneer();
-            if (gLinkStatusFlags & LINK_STATUS_RECEIVED) {
-                WaitForVBlank_Veneer();
+            wait_for_v_blank_veneer();
+            if (g_link_status_flags & LINK_STATUS_RECEIVED) {
+                wait_for_v_blank_veneer();
             }
         }
     }
-    gLinkStatusFlags &= (u16)~LINK_STATUS_BUSY;
+    g_link_status_flags &= (u16)~LINK_STATUS_BUSY;
     if (timeout != 0) {
-        own = &gPlayerInputRecords[gLinkLocalPlayerId];
-        for (verIdx = 0, verRec = gPlayerInputRecords; verIdx < LINK_MAX_PLAYERS; verIdx++, verRec++) {
-            if (verRec->flags & INPUT_RECORD_PRESENT) {
-                if (verRec->settings[LINK_BYTE_SYNC_POSITION] !=
+        own = &g_player_input_records[g_link_local_player_id];
+        for (ver_idx = 0, ver_rec = g_player_input_records; ver_idx < LINK_MAX_PLAYERS; ver_idx++, ver_rec++) {
+            if (ver_rec->flags & INPUT_RECORD_PRESENT) {
+                if (ver_rec->settings[LINK_BYTE_SYNC_POSITION] !=
                     own->settings[LINK_BYTE_SYNC_POSITION]) {
-                    gLinkStatusFlags |= LINK_STATUS_POSITION_DESYNC;
+                    g_link_status_flags |= LINK_STATUS_POSITION_DESYNC;
                     break;
-                } else if (verRec->settings[LINK_BYTE_SYNC_WINGS] !=
+                } else if (ver_rec->settings[LINK_BYTE_SYNC_WINGS] !=
                            own->settings[LINK_BYTE_SYNC_WINGS]) {
-                    gLinkStatusFlags |= LINK_STATUS_WINGS_DESYNC;
+                    g_link_status_flags |= LINK_STATUS_WINGS_DESYNC;
                     break;
                 }
             }
         }
-        if ((gPlayerInputRecords[0].flags & INPUT_RECORD_LOAD_SIGNAL) || (gLocalInputRecord.flags & INPUT_RECORD_LOAD_REQUEST)) {
-            gLinkResyncCountdown = LINK_RESYNC_FRAMES;
+        if ((g_player_input_records[0].flags & INPUT_RECORD_LOAD_SIGNAL) || (g_local_input_record.flags & INPUT_RECORD_LOAD_REQUEST)) {
+            g_link_resync_countdown = LINK_RESYNC_FRAMES;
         }
-        if (gLinkResyncCountdown != 0) {
-            gLinkStatusFlags &= (u16)~(LINK_STATUS_ERRORS | LINK_STATUS_FRAME_MISMATCH);
-            gLocalInputRecord.settings[LINK_BYTE_SYNC_POSITION] = 0;
-            gLocalInputRecord.settings[LINK_BYTE_SYNC_WINGS] = 0;
-            gLinkHandshakePassed = 0;
-            gLocalInputRecord.flags &= (u16)~INPUT_RECORD_HANDSHAKE;
-            gLinkResyncCountdown--;
+        if (g_link_resync_countdown != 0) {
+            g_link_status_flags &= (u16)~(LINK_STATUS_ERRORS | LINK_STATUS_FRAME_MISMATCH);
+            g_local_input_record.settings[LINK_BYTE_SYNC_POSITION] = 0;
+            g_local_input_record.settings[LINK_BYTE_SYNC_WINGS] = 0;
+            g_link_handshake_passed = 0;
+            g_local_input_record.flags &= (u16)~INPUT_RECORD_HANDSHAKE;
+            g_link_resync_countdown--;
         }
-        if (gLinkResyncCountdown != 0) {
+        if (g_link_resync_countdown != 0) {
             return;
         }
-        allEnd = 1;
-        for (endIdx = 0, endRec = gPlayerInputRecords; endIdx < LINK_MAX_PLAYERS; endIdx++, endRec++) {
-            if ((endRec->flags & INPUT_RECORD_PRESENT) && !(endRec->flags & INPUT_RECORD_HANDSHAKE)) {
-                allEnd = 0;
+        all_end = 1;
+        for (end_idx = 0, end_rec = g_player_input_records; end_idx < LINK_MAX_PLAYERS; end_idx++, end_rec++) {
+            if ((end_rec->flags & INPUT_RECORD_PRESENT) && !(end_rec->flags & INPUT_RECORD_HANDSHAKE)) {
+                all_end = 0;
                 break;
             }
         }
-        if (!(gLocalInputRecord.flags & INPUT_RECORD_HANDSHAKE)) {
+        if (!(g_local_input_record.flags & INPUT_RECORD_HANDSHAKE)) {
             return;
         }
-        if (allEnd == 0) {
+        if (all_end == 0) {
             return;
         }
-        gLocalInputRecord.flags &= (u16)~INPUT_RECORD_HANDSHAKE;
-        gLinkHandshakePassed = 1;
+        g_local_input_record.flags &= (u16)~INPUT_RECORD_HANDSHAKE;
+        g_link_handshake_passed = 1;
         return;
     }
-    gLinkMode = LINK_MODE_LOCAL;
-    gLinkStatusFlags |= LINK_STATUS_FAILED;
+    g_link_mode = LINK_MODE_LOCAL;
+    g_link_status_flags |= LINK_STATUS_FAILED;
 }
 
-void Link_OnParentStateChanged(u16 aid, u32 status, void *arg) {
+void link_on_parent_state_changed(u16 aid, u32 status, void *arg) {
     switch (status) {
     case MB_COMM_PSTATE_NONE:
     case MB_COMM_PSTATE_INIT_COMPLETE:
@@ -2417,7 +2417,7 @@ void Link_OnParentStateChanged(u16 aid, u32 status, void *arg) {
             return;
         if (arg == 0)
             return;
-        MI_CpuCopy8(((WmStartParentCallback *)arg)->macAddress, gDownloadPlayMacAddresses[aid], LINK_MAC_SIZE);
+        MI_CpuCopy8(((WmStartParentCallback *)arg)->macAddress, g_download_play_mac_addresses[aid], LINK_MAC_SIZE);
         break;
     case MB_COMM_PSTATE_DISCONNECTED:
     case MB_COMM_PSTATE_KICKED:
@@ -2430,7 +2430,7 @@ void Link_OnParentStateChanged(u16 aid, u32 status, void *arg) {
     case MB_COMM_PSTATE_MEMBER_FULL:
         break;
     case MB_COMM_PSTATE_END:
-        gDownloadPlayWaitReleased = 1;
+        g_download_play_wait_released = 1;
         break;
     case MB_COMM_PSTATE_ERROR:
     case MB_COMM_PSTATE_WAIT_TO_SEND:
@@ -2438,59 +2438,59 @@ void Link_OnParentStateChanged(u16 aid, u32 status, void *arg) {
     }
 }
 
-void Link_OnChannelMeasured(ChannelMeasureReply *reply) {
+void link_on_channel_measured(ChannelMeasureReply *reply) {
     if (reply->result != 0)
         return;
-    gLinkChannel = reply->channel;
-    gChannelMeasureDone = 1;
+    g_link_channel = reply->channel;
+    g_channel_measure_done = 1;
 }
 
-void Link_StepDownloadPlayParent(void) {
-    if (gDownloadPlayStopRequest != 0 && gDownloadPlayParentStep == LINK_DLP_STEP_COLLECT_PROFILES) {
-        gDownloadPlayParentStep = LINK_DLP_STEP_SHUT_DOWN;
+void link_step_download_play_parent(void) {
+    if (g_download_play_stop_request != 0 && g_download_play_parent_step == LINK_DLP_STEP_COLLECT_PROFILES) {
+        g_download_play_parent_step = LINK_DLP_STEP_SHUT_DOWN;
     }
-    if (gDownloadPlayParentStep > LINK_DLP_STEP_COLLECT_PROFILES && gDownloadPlayParentStep < LINK_DLP_STEP_SHUT_DOWN &&
-        (gLinkPostedPlayerCount != (u8)(MB_CommGetChildrenNumber() + 1) ||
+    if (g_download_play_parent_step > LINK_DLP_STEP_COLLECT_PROFILES && g_download_play_parent_step < LINK_DLP_STEP_SHUT_DOWN &&
+        (g_link_posted_player_count != (u8)(MB_CommGetChildrenNumber() + 1) ||
          (u32)MB_CommGetChildrenNumber() < 1)) {
-        gDownloadPlayStopRequest = 1;
-        gDownloadPlayParentStep = LINK_DLP_STEP_SHUT_DOWN;
-        gLinkStatusFlags |= LINK_STATUS_PLAYERS_CHANGED;
+        g_download_play_stop_request = 1;
+        g_download_play_parent_step = LINK_DLP_STEP_SHUT_DOWN;
+        g_link_status_flags |= LINK_STATUS_PLAYERS_CHANGED;
     }
 
-    switch (gDownloadPlayParentStep) {
+    switch (g_download_play_parent_step) {
     case LINK_DLP_STEP_MEASURE_CHANNELS: {
-        void *ptr = Memory::Allocate(LINK_MB_WORK_SIZE, LINK_ALLOC_ALIGN);
-        gMbWorkBuffer = ptr;
-        gChannelMeasureDone = 0;
-        ChannelMeasure_Start(ptr, Link_OnChannelMeasured);
-        gDownloadPlayParentStep += 1;
-        gLinkStatusFlags &= (u16)~LINK_STATUS_PLAYERS_CHANGED;
+        void *ptr = Memory::allocate(LINK_MB_WORK_SIZE, LINK_ALLOC_ALIGN);
+        g_mb_work_buffer = ptr;
+        g_channel_measure_done = 0;
+        channel_measure_start(ptr, link_on_channel_measured);
+        g_download_play_parent_step += 1;
+        g_link_status_flags &= (u16)~LINK_STATUS_PLAYERS_CHANGED;
         break;
     }
 
     case LINK_DLP_STEP_WAIT_CHANNELS:
-        if (gChannelMeasureDone != 0) {
-            gDownloadPlayParentStep += 1;
+        if (g_channel_measure_done != 0) {
+            g_download_play_parent_step += 1;
         }
         break;
 
     case LINK_DLP_STEP_START_PARENT: {
         void *p;
         int size;
-        gParentTgid = (u16)OS_GetTickLo();
-        MB_Init(gMbWorkBuffer, gDownloadPlayProfiles, gLinkParentParamTemplate.ggid[0], gLinkParentParamTemplate.ggid[1],
-                gParentTgid, 1);
+        g_parent_tgid = (u16)OS_GetTickLo();
+        MB_Init(g_mb_work_buffer, g_download_play_profiles, g_link_parent_param_template.ggid[0], g_link_parent_param_template.ggid[1],
+                g_parent_tgid, 1);
         MB_SetParentCommParam(LINK_MB_PARENT_SIZE, LINK_MB_CHILD_SIZE, LINK_MB_MAX_CHILDREN);
-        MB_CommSetParentStateCallback(Link_OnParentStateChanged);
-        MB_StartParent(gLinkChannel);
+        MB_CommSetParentStateCallback(link_on_parent_state_changed);
+        MB_StartParent(g_link_channel);
         size = MB_GetSegmentLength(0);
-        p = Memory::Allocate(size, LINK_ALLOC_ALIGN);
-        gMbSegmentBuffer = p;
+        p = Memory::allocate(size, LINK_ALLOC_ALIGN);
+        g_mb_segment_buffer = p;
         if (MB_ReadSegment(0, p, size) != 0) {
-            MB_RegisterFile(&gLinkGameRegistry, gMbSegmentBuffer);
+            MB_RegisterFile(&g_link_game_registry, g_mb_segment_buffer);
         }
-        gDownloadPlayWaitReleased = 0;
-        gDownloadPlayParentStep += 1;
+        g_download_play_wait_released = 0;
+        g_download_play_parent_step += 1;
         break;
     }
 
@@ -2500,19 +2500,19 @@ void Link_StepDownloadPlayParent(void) {
         u8 *p9;
         MBUserInfo *profile;
         const MBUserInfo *found;
-        u8 *pIdx;
-        MBUserInfo *childProfile;
+        u8 *p_idx;
+        MBUserInfo *child_profile;
         int idx;
         MBCommResponseRequestType sel1;
-        int oneVal;
+        int one_val;
 
         cnt2 = 1;
         i2 = cnt2;
-        p9 = gDownloadPlayChildAcceptedFromAid1;
-        profile = &gDownloadPlayProfiles[1];
+        p9 = g_download_play_child_accepted_from_aid1;
+        profile = &g_download_play_profiles[1];
 
-        gLinkStatusFlags |= 0x9000;
-        gLinkPostedPlayerCount = cnt2;
+        g_link_status_flags |= 0x9000;
+        g_link_posted_player_count = cnt2;
         do {
             *p9 = 0;
             MI_CpuClear8(profile, LINK_PROFILE_SIZE);
@@ -2521,36 +2521,36 @@ void Link_StepDownloadPlayParent(void) {
             profile++;
         } while (i2 < LINK_MAX_PLAYERS);
 
-        WM_ReadStatus(&gWmStatus);
+        WM_ReadStatus(&g_wm_status);
 
-        pIdx = gDownloadPlayChildAcceptedFromAid1;
-        childProfile = &gDownloadPlayProfiles[1];
+        p_idx = g_download_play_child_accepted_from_aid1;
+        child_profile = &g_download_play_profiles[1];
         idx = 1;
         sel1 = MB_COMM_RESPONSE_REQUEST_ACCEPT;
-        oneVal = idx;
+        one_val = idx;
         do {
             found = MB_CommGetChildUser(idx);
-            if (found != 0 && ((gWmStatus.child_bitmap >> idx) & 1)) {
+            if (found != 0 && ((g_wm_status.child_bitmap >> idx) & 1)) {
                 if (idx < LINK_MAX_PLAYERS) {
                     if (MB_CommGetParentState(idx) == MB_COMM_PSTATE_REQUESTED) {
                         MB_CommResponseRequest(idx, sel1);
                     } else if (MB_CommGetParentState(idx) == MB_COMM_PSTATE_WAIT_TO_SEND) {
                         cnt2 += 1;
                     }
-                    *pIdx = oneVal;
-                    MI_CpuCopy8(found, childProfile, LINK_PROFILE_SIZE);
-                    gLinkPostedPlayerCount += 1;
+                    *p_idx = one_val;
+                    MI_CpuCopy8(found, child_profile, LINK_PROFILE_SIZE);
+                    g_link_posted_player_count += 1;
                 } else if (MB_CommGetParentState(idx) == MB_COMM_PSTATE_REQUESTED) {
                     MB_CommResponseRequest(idx, MB_COMM_RESPONSE_REQUEST_KICK);
                 }
             }
             idx += 1;
-            pIdx += 1;
-            childProfile++;
+            p_idx += 1;
+            child_profile++;
         } while (idx < LINK_MB_AIDS_MAX + 1);
 
-        if (gDownloadPlayWaitReleased != 0 && gLinkPostedPlayerCount == cnt2) {
-            if ((u32)gLinkPostedPlayerCount > 1U) {
+        if (g_download_play_wait_released != 0 && g_link_posted_player_count == cnt2) {
+            if ((u32)g_link_posted_player_count > 1U) {
                 u8 j;
                 u8 cnt;
                 int result;
@@ -2566,14 +2566,14 @@ void Link_StepDownloadPlayParent(void) {
                 } while ((u32)j <= LINK_MB_AIDS_MAX);
                 result = cnt != 0;
             }
-            gDownloadPlayParentStep += 1;
+            g_download_play_parent_step += 1;
         }
         break;
     }
 
     case LINK_DLP_STEP_WAIT_ACCEPTED: {
         int ok = 1;
-        u8 *p = gDownloadPlayChildAcceptedFromAid1;
+        u8 *p = g_download_play_child_accepted_from_aid1;
         int k = 1;
         do {
             if (*p != 0 && MB_CommIsBootable(k) != 1) {
@@ -2583,15 +2583,15 @@ void Link_StepDownloadPlayParent(void) {
             p += 1;
         } while (k < LINK_MAX_PLAYERS);
         if (ok != 0) {
-            gDownloadPlayParentStep += 1;
-            gDownloadPlayUnusedStep = 0;
-            gDownloadPlayAllBootable = 1;
+            g_download_play_parent_step += 1;
+            g_download_play_unused_step = 0;
+            g_download_play_all_bootable = 1;
         }
         break;
     }
 
     case LINK_DLP_STEP_REQUEST_BOOT:
-        if ((u32)gLinkPostedPlayerCount > 1U) {
+        if ((u32)g_link_posted_player_count > 1U) {
             int result;
             do {
                 u8 m;
@@ -2607,34 +2607,34 @@ void Link_StepDownloadPlayParent(void) {
                 result = cnt != 0;
             } while (result == 0);
         }
-        gDownloadPlayParentStep += 1;
+        g_download_play_parent_step += 1;
         break;
 
     case LINK_DLP_STEP_SHUT_DOWN:
-        gDownloadPlayWaitReleased = 0;
-        gLinkStatusFlags &= 0x6FFF;
+        g_download_play_wait_released = 0;
+        g_link_status_flags &= 0x6FFF;
         MB_End();
-        gDownloadPlayParentStep += 1;
+        g_download_play_parent_step += 1;
         break;
 
     case LINK_DLP_STEP_WAIT_RELEASE:
-        if (gDownloadPlayWaitReleased != 0) {
-            gDownloadPlayParentStep += 1;
+        if (g_download_play_wait_released != 0) {
+            g_download_play_parent_step += 1;
         }
         break;
 
     default:
-        gDownloadPlayParentStep = 0;
-        gLinkMode = LINK_MODE_LOCAL;
-        Memory::Deallocate(gMbWorkBuffer);
-        Memory::Deallocate(gMbSegmentBuffer);
-        if (gDownloadPlayStopRequest != 0) {
-            u8 *p9d = gDownloadPlayChildAcceptedFromAid1;
-            MBUserInfo *profile = &gDownloadPlayProfiles[1];
-            u16(*pbe)[3] = gDownloadPlayMacAddressesFromAid1;
+        g_download_play_parent_step = 0;
+        g_link_mode = LINK_MODE_LOCAL;
+        Memory::deallocate(g_mb_work_buffer);
+        Memory::deallocate(g_mb_segment_buffer);
+        if (g_download_play_stop_request != 0) {
+            u8 *p9d = g_download_play_child_accepted_from_aid1;
+            MBUserInfo *profile = &g_download_play_profiles[1];
+            u16(*pbe)[3] = g_download_play_mac_addresses_from_aid1;
             int sl;
-            gDownloadPlayStopRequest = 0;
-            gLinkPostedPlayerCount = 0;
+            g_download_play_stop_request = 0;
+            g_link_posted_player_count = 0;
             sl = 1;
             do {
                 *p9d = 0;
@@ -2650,20 +2650,20 @@ void Link_StepDownloadPlayParent(void) {
     }
 
     {
-        u8 *src = (u8 *)&gLocalInputRecord;
-        u8 *dst = (u8 *)gPlayerInputRecords;
+        u8 *src = (u8 *)&g_local_input_record;
+        u8 *dst = (u8 *)g_player_input_records;
         int i;
 
-        gLinkStatusFlags &= (u16)~LINK_STATUS_CHANNEL_MASK;
-        gLinkStatusFlags |= (gLinkChannel << 8) & LINK_STATUS_CHANNEL_MASK;
-        gPlayerInputRecords[0].flags = gPlayerInputRecords[1].flags = gPlayerInputRecords[2].flags =
-            gPlayerInputRecords[3].flags = gLocalInputRecord.flags;
-        gPlayerInputRecords[0].keys = gPlayerInputRecords[1].keys = gPlayerInputRecords[2].keys =
-            gPlayerInputRecords[3].keys = gLocalInputRecord.keys;
-        gPlayerInputRecords[0].touch = gPlayerInputRecords[1].touch = gPlayerInputRecords[2].touch =
-            gPlayerInputRecords[3].touch = gLocalInputRecord.touch;
-        gPlayerInputRecords[0].inputYaw = gPlayerInputRecords[1].inputYaw = gPlayerInputRecords[2].inputYaw =
-            gPlayerInputRecords[3].inputYaw = gLocalInputRecord.inputYaw;
+        g_link_status_flags &= (u16)~LINK_STATUS_CHANNEL_MASK;
+        g_link_status_flags |= (g_link_channel << 8) & LINK_STATUS_CHANNEL_MASK;
+        g_player_input_records[0].flags = g_player_input_records[1].flags = g_player_input_records[2].flags =
+            g_player_input_records[3].flags = g_local_input_record.flags;
+        g_player_input_records[0].keys = g_player_input_records[1].keys = g_player_input_records[2].keys =
+            g_player_input_records[3].keys = g_local_input_record.keys;
+        g_player_input_records[0].touch = g_player_input_records[1].touch = g_player_input_records[2].touch =
+            g_player_input_records[3].touch = g_local_input_record.touch;
+        g_player_input_records[0].input_yaw = g_player_input_records[1].input_yaw = g_player_input_records[2].input_yaw =
+            g_player_input_records[3].input_yaw = g_local_input_record.input_yaw;
         for (i = 0; i < LINK_SETTINGS_SIZE; i++) {
             dst[LINK_RECORD_SETTINGS] = dst[LINK_RECORD_SETTINGS + LINK_RECORD_SIZE] = dst[LINK_RECORD_SETTINGS + 2 * LINK_RECORD_SIZE] = dst[LINK_RECORD_SETTINGS + 3 * LINK_RECORD_SIZE] = src[LINK_RECORD_SETTINGS];
             src++;
@@ -2672,75 +2672,75 @@ void Link_StepDownloadPlayParent(void) {
     }
 }
 
-void Link_StepLocal(void) {
+void link_step_local(void) {
     int i;
 
-    gLocalInputRecord.flags &= (u16)~INPUT_RECORD_PRESENT;
-    gPlayerInputRecords[0].flags = gPlayerInputRecords[1].flags = gPlayerInputRecords[2].flags =
-        gPlayerInputRecords[3].flags = gLocalInputRecord.flags;
-    gPlayerInputRecords[0].keys = gPlayerInputRecords[1].keys = gPlayerInputRecords[2].keys = gPlayerInputRecords[3].keys =
-        gLocalInputRecord.keys;
-    gPlayerInputRecords[0].touch = gPlayerInputRecords[1].touch = gPlayerInputRecords[2].touch =
-        gPlayerInputRecords[3].touch = gLocalInputRecord.touch;
-    gPlayerInputRecords[0].inputYaw = gPlayerInputRecords[1].inputYaw = gPlayerInputRecords[2].inputYaw =
-        gPlayerInputRecords[3].inputYaw = gLocalInputRecord.inputYaw;
+    g_local_input_record.flags &= (u16)~INPUT_RECORD_PRESENT;
+    g_player_input_records[0].flags = g_player_input_records[1].flags = g_player_input_records[2].flags =
+        g_player_input_records[3].flags = g_local_input_record.flags;
+    g_player_input_records[0].keys = g_player_input_records[1].keys = g_player_input_records[2].keys = g_player_input_records[3].keys =
+        g_local_input_record.keys;
+    g_player_input_records[0].touch = g_player_input_records[1].touch = g_player_input_records[2].touch =
+        g_player_input_records[3].touch = g_local_input_record.touch;
+    g_player_input_records[0].input_yaw = g_player_input_records[1].input_yaw = g_player_input_records[2].input_yaw =
+        g_player_input_records[3].input_yaw = g_local_input_record.input_yaw;
     for (i = 0; i < LINK_SETTINGS_SIZE; i++) {
-        gPlayerInputRecords[0].settings[i] = gPlayerInputRecords[1].settings[i] = gPlayerInputRecords[2].settings[i] =
-            gPlayerInputRecords[3].settings[i] = gLocalInputRecord.settings[i];
+        g_player_input_records[0].settings[i] = g_player_input_records[1].settings[i] = g_player_input_records[2].settings[i] =
+            g_player_input_records[3].settings[i] = g_local_input_record.settings[i];
     }
 }
 
-void Link_Step(void) {
+void link_step(void) {
     TPData sample;
     u8 sel;
 
-    gLocalInputRecord.keys = PAD_Read();
+    g_local_input_record.keys = PAD_Read();
 
-    ReadTouchPanel(&sample);
+    read_touch_panel(&sample);
 
-    gLocalInputRecord.touch.x = sample.x;
-    gLocalInputRecord.touch.y = sample.y;
-    gLocalInputRecord.touch.touch = sample.touch;
-    gLocalInputRecord.touch.validity = sample.validity;
-    gLocalInputRecord.flags |= INPUT_RECORD_PRESENT;
+    g_local_input_record.touch.x = sample.x;
+    g_local_input_record.touch.y = sample.y;
+    g_local_input_record.touch.touch = sample.touch;
+    g_local_input_record.touch.validity = sample.validity;
+    g_local_input_record.flags |= INPUT_RECORD_PRESENT;
 
-    sel = gLinkMode;
+    sel = g_link_mode;
     switch (sel) {
     case 1:
-        Link_StepWireless();
+        link_step_wireless();
         break;
     case LINK_MODE_CHILD:
-        Link_StepWireless();
+        link_step_wireless();
         break;
     case LINK_MODE_DOWNLOAD_PLAY_PARENT:
-        Link_StepDownloadPlayParent();
+        link_step_download_play_parent();
         break;
     default:
-        gLinkMode = LINK_MODE_LOCAL;
+        g_link_mode = LINK_MODE_LOCAL;
     case 0:
-        Link_StepLocal();
+        link_step_local();
         break;
     }
 
-    gLocalInputRecord.frame += 1;
+    g_local_input_record.frame += 1;
 
-    if (gLinkMode == LINK_MODE_LOCAL) {
-        switch (gPrevLinkMode) {
+    if (g_link_mode == LINK_MODE_LOCAL) {
+        switch (g_prev_link_mode) {
         default:
         case 0:
         case LINK_MODE_DOWNLOAD_PLAY_PARENT:
             break;
         case 1:
         case LINK_MODE_CHILD:
-            gLinkStatusFlags &= (u16)~LINK_STATUS_SHARING;
-            Wireless_Shutdown();
-            gLinkPresentPlayerCount = 1;
-            gLinkLocalPlayerId = 0;
+            g_link_status_flags &= (u16)~LINK_STATUS_SHARING;
+            wireless_shutdown();
+            g_link_present_player_count = 1;
+            g_link_local_player_id = 0;
             break;
         }
     }
 
-    gPrevLinkMode = gLinkMode;
+    g_prev_link_mode = g_link_mode;
 }
 
 typedef struct {
@@ -2753,241 +2753,241 @@ typedef struct {
     u16 commentLength;
 } OwnerInfo;
 
-void Link_Init(void *parentParam, const void *gameRegistry) {
+void link_init(void *parentParam, const void *game_registry) {
     OwnerInfo buf;
 
-    gLinkInitialized = 0;
-    MI_CpuCopy8(parentParam, &gLinkParentParamTemplate, sizeof(WMParentParam));
-    MI_CpuCopy8(gameRegistry, &gLinkGameRegistry, sizeof(MBGameRegistry));
-    MI_CpuClear8(&gLocalInputRecord, sizeof(gLocalInputRecord));
-    MI_CpuClear8(gDownloadPlayMacAddresses, sizeof(gDownloadPlayMacAddresses));
-    MI_CpuClear8(gPlayerMacAddresses, sizeof(gPlayerMacAddresses));
-    MI_CpuClear8(gDownloadPlayProfiles, sizeof(gDownloadPlayProfiles));
-    MI_CpuClear8(gPlayerProfiles, sizeof(gPlayerProfiles));
-    MI_CpuClear8(gPlayerInputRecords, sizeof(gPlayerInputRecords));
-    gLinkPostedPlayerCount = 0;
-    gLinkStatusFlags = 0;
-    gLinkHandshakePassed = 0;
-    gLinkChannel = 0;
-    gLinkPresentPlayerCount = 1;
-    gLinkLocalPlayerId = 0;
-    gLinkMode = LINK_MODE_LOCAL;
+    g_link_initialized = 0;
+    MI_CpuCopy8(parentParam, &g_link_parent_param_template, sizeof(WMParentParam));
+    MI_CpuCopy8(game_registry, &g_link_game_registry, sizeof(MBGameRegistry));
+    MI_CpuClear8(&g_local_input_record, sizeof(g_local_input_record));
+    MI_CpuClear8(g_download_play_mac_addresses, sizeof(g_download_play_mac_addresses));
+    MI_CpuClear8(g_player_mac_addresses, sizeof(g_player_mac_addresses));
+    MI_CpuClear8(g_download_play_profiles, sizeof(g_download_play_profiles));
+    MI_CpuClear8(g_player_profiles, sizeof(g_player_profiles));
+    MI_CpuClear8(g_player_input_records, sizeof(g_player_input_records));
+    g_link_posted_player_count = 0;
+    g_link_status_flags = 0;
+    g_link_handshake_passed = 0;
+    g_link_channel = 0;
+    g_link_present_player_count = 1;
+    g_link_local_player_id = 0;
+    g_link_mode = LINK_MODE_LOCAL;
     if (MB_IsMultiBootChild()) {
         int count;
 
-        gLinkMode = LINK_MODE_CHILD;
+        g_link_mode = LINK_MODE_CHILD;
         count = LINK_START_TIMEOUT;
-        while (!(WFS_GetStatus() == WFS_STATE_READY && gLinkPresentPlayerCount == gLinkPostedPlayerCount && gLinkPostedPlayerCount != 0) &&
+        while (!(WFS_GetStatus() == WFS_STATE_READY && g_link_present_player_count == g_link_posted_player_count && g_link_posted_player_count != 0) &&
                count != 0) {
-            gLinkStatusFlags |= LINK_STATUS_BUSY;
-            WaitForVBlank_Veneer();
-            Link_Step();
+            g_link_status_flags |= LINK_STATUS_BUSY;
+            wait_for_v_blank_veneer();
+            link_step();
             count--;
         }
         if (count == 0) {
-            gLinkStatusFlags |= LINK_STATUS_FAILED;
-            Wireless_Shutdown();
+            g_link_status_flags |= LINK_STATUS_FAILED;
+            wireless_shutdown();
             OS_SleepThread(0);
         }
 
         count = LINK_WAIT_TIMEOUT;
-        gLocalInputRecord.flags |= INPUT_RECORD_WAITING;
-        while ((gLocalInputRecord.flags & INPUT_RECORD_WAITING) && count != 0) {
-            gLinkStatusFlags |= LINK_STATUS_BUSY;
-            WaitForVBlank_Veneer();
-            Link_Step();
+        g_local_input_record.flags |= INPUT_RECORD_WAITING;
+        while ((g_local_input_record.flags & INPUT_RECORD_WAITING) && count != 0) {
+            g_link_status_flags |= LINK_STATUS_BUSY;
+            wait_for_v_blank_veneer();
+            link_step();
             count--;
         }
         if (count == 0) {
-            gLinkStatusFlags |= LINK_STATUS_FAILED;
-            Wireless_Shutdown();
+            g_link_status_flags |= LINK_STATUS_FAILED;
+            wireless_shutdown();
             OS_SleepThread(0);
         }
 
-        Link_ClearHandshakeLatch();
+        link_clear_handshake_latch();
         count = LINK_WAIT_TIMEOUT;
-        while (Link_PollHandshake() == 0 && count != 0) {
-            gLinkStatusFlags |= LINK_STATUS_BUSY;
-            WaitForVBlank_Veneer();
-            Link_Step();
+        while (link_poll_handshake() == 0 && count != 0) {
+            g_link_status_flags |= LINK_STATUS_BUSY;
+            wait_for_v_blank_veneer();
+            link_step();
             count--;
         }
         if (count == 0) {
-            gLinkStatusFlags |= LINK_STATUS_FAILED;
-            Wireless_Shutdown();
+            g_link_status_flags |= LINK_STATUS_FAILED;
+            wireless_shutdown();
             OS_SleepThread(0);
         }
 
-        Link_RaiseLoadRequest();
+        link_raise_load_request();
         count = LINK_WAIT_TIMEOUT;
-        while (Link_IsLoadSignalRaised() == 0 && count != 0) {
-            gLinkStatusFlags |= LINK_STATUS_BUSY;
-            WaitForVBlank_Veneer();
-            Link_Step();
+        while (link_is_load_signal_raised() == 0 && count != 0) {
+            g_link_status_flags |= LINK_STATUS_BUSY;
+            wait_for_v_blank_veneer();
+            link_step();
             count--;
         }
         if (count == 0) {
-            gLinkStatusFlags |= LINK_STATUS_FAILED;
-            Wireless_Shutdown();
+            g_link_status_flags |= LINK_STATUS_FAILED;
+            wireless_shutdown();
             OS_SleepThread(0);
         }
     } else {
         OS_GetOwnerInfo(&buf);
-        MI_CpuClear8(&gDownloadPlayProfiles[0], LINK_PROFILE_SIZE);
-        gDownloadPlayProfiles[0].favoriteColor = buf.favoriteColor;
-        gDownloadPlayProfiles[0].nameLength = buf.nickNameLength;
-        gPlayerProfiles[0].favoriteColor = gDownloadPlayProfiles[0].favoriteColor;
-        gDownloadPlayProfiles[0].playerNo = 0;
-        gPlayerProfiles[0].playerNo = gDownloadPlayProfiles[0].playerNo;
-        gPlayerProfiles[0].nameLength = gDownloadPlayProfiles[0].nameLength;
-        MI_CpuCopy8(buf.nickName, gDownloadPlayProfiles[0].name, buf.nickNameLength * 2);
-        MI_CpuCopy8(buf.nickName, gPlayerProfiles[0].name, buf.nickNameLength * 2);
-        gOwnerLanguage = buf.language;
-        OS_GetMacAddress(gDownloadPlayMacAddresses[0]);
-        OS_GetMacAddress(gPlayerMacAddresses);
+        MI_CpuClear8(&g_download_play_profiles[0], LINK_PROFILE_SIZE);
+        g_download_play_profiles[0].favoriteColor = buf.favoriteColor;
+        g_download_play_profiles[0].nameLength = buf.nickNameLength;
+        g_player_profiles[0].favoriteColor = g_download_play_profiles[0].favoriteColor;
+        g_download_play_profiles[0].playerNo = 0;
+        g_player_profiles[0].playerNo = g_download_play_profiles[0].playerNo;
+        g_player_profiles[0].nameLength = g_download_play_profiles[0].nameLength;
+        MI_CpuCopy8(buf.nickName, g_download_play_profiles[0].name, buf.nickNameLength * 2);
+        MI_CpuCopy8(buf.nickName, g_player_profiles[0].name, buf.nickNameLength * 2);
+        g_owner_language = buf.language;
+        OS_GetMacAddress(g_download_play_mac_addresses[0]);
+        OS_GetMacAddress(g_player_mac_addresses);
     }
-    gLinkInitialized = 1;
+    g_link_initialized = 1;
 }
 
-unsigned char GetLinkByte(int player, int byte) {
-    return gPlayerInputRecords[player].settings[byte];
+unsigned char get_link_byte(int player, int byte) {
+    return g_player_input_records[player].settings[byte];
 }
 
-void SetLinkByte(int byte, int value) {
-    gLocalInputRecord.settings[byte] = value;
+void set_link_byte(int byte, int value) {
+    g_local_input_record.settings[byte] = value;
 }
 
-short GetAngleToCamera(int i) {
-    return gPlayerInputRecords[i].inputYaw;
+short get_angle_to_camera(int i) {
+    return g_player_input_records[i].input_yaw;
 }
 
-void Link_SetPlayerInputYaw(int idx, unsigned short val) {
-    gPlayerInputRecords[idx].inputYaw = val;
+void link_set_player_input_yaw(int idx, unsigned short val) {
+    g_player_input_records[idx].input_yaw = val;
 }
 
-void Link_SetLocalInputYaw(int v) {
-    gLocalInputRecord.inputYaw = v;
+void link_set_local_input_yaw(int v) {
+    g_local_input_record.input_yaw = v;
 }
 
-unsigned short Link_GetPlayerKeys(int idx) {
-    return gPlayerInputRecords[idx].keys;
+unsigned short link_get_player_keys(int idx) {
+    return g_player_input_records[idx].keys;
 }
 
-u32 Link_GetFrameCounter(void) {
-    return gLocalInputRecord.frame;
+u32 link_get_frame_counter(void) {
+    return g_local_input_record.frame;
 }
 
-TPData *Link_GetPlayerTouch(int idx) {
-    return &gPlayerInputRecords[idx].touch;
+TPData *link_get_player_touch(int idx) {
+    return &g_player_input_records[idx].touch;
 }
 
-int Link_GetPresentPlayerCount(void) {
-    return gLinkPresentPlayerCount;
+int link_get_present_player_count(void) {
+    return g_link_present_player_count;
 }
 
-int GetLocalPlayerId(void) {
-    return gLinkLocalPlayerId;
+int get_local_player_id(void) {
+    return g_link_local_player_id;
 }
 
-unsigned short GetLinkStatus(unsigned short mask) {
-    return gLinkStatusFlags & mask;
+unsigned short get_link_status(unsigned short mask) {
+    return g_link_status_flags & mask;
 }
 
-void ClearLinkErrors(void) {
-    gLinkStatusFlags &= (u16)~(LINK_STATUS_ERRORS | LINK_STATUS_FRAME_MISMATCH);
-    gLocalInputRecord.settings[LINK_BYTE_SYNC_POSITION] = 0;
-    gLocalInputRecord.settings[LINK_BYTE_SYNC_WINGS] = 0;
+void clear_link_errors(void) {
+    g_link_status_flags &= (u16)~(LINK_STATUS_ERRORS | LINK_STATUS_FRAME_MISMATCH);
+    g_local_input_record.settings[LINK_BYTE_SYNC_POSITION] = 0;
+    g_local_input_record.settings[LINK_BYTE_SYNC_WINGS] = 0;
 }
 
-int Link_GetMode(void) {
-    return gLinkMode;
+int link_get_mode(void) {
+    return g_link_mode;
 }
 
-void Link_SetMode(int v) {
-    gLinkMode = v;
+void link_set_mode(int v) {
+    g_link_mode = v;
 }
 
-int Link_GetSignalLevel(void) {
-    if ((gLinkStatusFlags & LINK_STATUS_SHARING) == 0)
+int link_get_signal_level(void) {
+    if ((g_link_status_flags & LINK_STATUS_SHARING) == 0)
         return 0;
     return WM_GetLinkLevel();
 }
 
-int Link_IsHost(void) {
+int link_is_host(void) {
     if (MB_IsMultiBootChild())
         return 0;
-    return gLinkLocalPlayerId == 0;
+    return g_link_local_player_id == 0;
 }
 
-int Link_IsNotHost(void) {
+int link_is_not_host(void) {
     if (MB_IsMultiBootChild())
         return 1;
-    return gLinkLocalPlayerId != 0;
+    return g_link_local_player_id != 0;
 }
 
-int Link_IsPlayerPresent(int i) {
-    return (gPlayerInputRecords[i].flags & INPUT_RECORD_PRESENT) != 0;
+int link_is_player_present(int i) {
+    return (g_player_input_records[i].flags & INPUT_RECORD_PRESENT) != 0;
 }
 
-void Link_DropLoadRequest(void) {
-    gLocalInputRecord.flags &= (u16)~INPUT_RECORD_LOAD_REQUEST;
+void link_drop_load_request(void) {
+    g_local_input_record.flags &= (u16)~INPUT_RECORD_LOAD_REQUEST;
 }
 
-void Link_RaiseLoadRequest(void) {
-    gLocalInputRecord.flags |= INPUT_RECORD_LOAD_REQUEST;
+void link_raise_load_request(void) {
+    g_local_input_record.flags |= INPUT_RECORD_LOAD_REQUEST;
 }
 
-int Link_IsLoadSignalRaised(void) {
-    return (gPlayerInputRecords[0].flags & INPUT_RECORD_LOAD_SIGNAL) != 0;
+int link_is_load_signal_raised(void) {
+    return (g_player_input_records[0].flags & INPUT_RECORD_LOAD_SIGNAL) != 0;
 }
 
-void Link_ReleaseDownloadPlayWait(void) {
-    gDownloadPlayWaitReleased = 1;
+void link_release_download_play_wait(void) {
+    g_download_play_wait_released = 1;
 }
 
-void Link_RequestDownloadPlayStop(void) {
-    gDownloadPlayStopRequest = 1;
+void link_request_download_play_stop(void) {
+    g_download_play_stop_request = 1;
 }
 
-MBUserInfo *Link_GetPlayerProfile(int idx) {
-    if (gLinkMode == LINK_MODE_DOWNLOAD_PLAY_PARENT)
-        return &gDownloadPlayProfiles[idx];
-    return &gPlayerProfiles[idx];
+MBUserInfo *link_get_player_profile(int idx) {
+    if (g_link_mode == LINK_MODE_DOWNLOAD_PLAY_PARENT)
+        return &g_download_play_profiles[idx];
+    return &g_player_profiles[idx];
 }
 
-int Link_GetPostedPlayerCount(void) {
-    return gLinkPostedPlayerCount;
+int link_get_posted_player_count(void) {
+    return g_link_posted_player_count;
 }
 
-int GetOwnerLanguage(void) {
-    return gOwnerLanguage;
+int get_owner_language(void) {
+    return g_owner_language;
 }
 
-void Link_RaiseHandshakeFlag(void) {
-    gLocalInputRecord.flags |= INPUT_RECORD_HANDSHAKE;
+void link_raise_handshake_flag(void) {
+    g_local_input_record.flags |= INPUT_RECORD_HANDSHAKE;
 }
 
-void Link_ClearHandshakeLatch(void) {
-    gLinkHandshakePassed = 0;
+void link_clear_handshake_latch(void) {
+    g_link_handshake_passed = 0;
 }
 
-int Link_PollHandshake(void) {
-    gLocalInputRecord.flags |= INPUT_RECORD_HANDSHAKE;
-    if (gLinkHandshakePassed != 0) {
-        gLinkHandshakePassed = 0;
+int link_poll_handshake(void) {
+    g_local_input_record.flags |= INPUT_RECORD_HANDSHAKE;
+    if (g_link_handshake_passed != 0) {
+        g_link_handshake_passed = 0;
         return 1;
     }
     return 0;
 }
 
-int Link_CheckFileResult(int arg) {
+int link_check_file_result(int arg) {
     if (arg != 0)
         return 1;
-    gLinkStatusFlags |= LINK_STATUS_FILE_READ_FAILED;
+    g_link_status_flags |= LINK_STATUS_FILE_READ_FAILED;
     return MB_IsMultiBootChild() != 0;
 }
 
-int Link_HasFileReadFailed(void) {
-    return (gLinkStatusFlags & LINK_STATUS_FILE_READ_FAILED) != 0;
+int link_has_file_read_failed(void) {
+    return (g_link_status_flags & LINK_STATUS_FILE_READ_FAILED) != 0;
 }
 }

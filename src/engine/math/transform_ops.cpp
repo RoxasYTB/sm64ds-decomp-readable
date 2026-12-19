@@ -2,73 +2,73 @@
 #include "engine/math/matrix_types.h"
 #include "engine/math/matrix_stack.h"
 
-void Matrix4x3_ApplyInPlaceToTranslation(union Matrix4x3 *mF, fx32 x, fx32 y, fx32 z) {
+void matrix4_x3_apply_in_place_to_translation(union Matrix4x3 *m_f, fx32 x, fx32 y, fx32 z) {
     union Matrix4x3 trans;
-    Matrix4x3_FromTranslation(&trans, x, y, z);
-    MTX_Concat43(&trans, mF, mF);
+    matrix4_x3_from_translation(&trans, x, y, z);
+    MTX_Concat43(&trans, m_f, m_f);
 }
 
 void MTX_Scale43_Veneer(Matrix4x3 *m, int sx, int sy, int sz) {
     MTX_Scale43_(m, sx, sy, sz);
 }
 
-void Matrix4x3_ApplyInPlaceToScale(union Matrix4x3 *mF, fx32 x, fx32 y, fx32 z) {
+void matrix4_x3_apply_in_place_to_scale(union Matrix4x3 *m_f, fx32 x, fx32 y, fx32 z) {
     union Matrix4x3 scale;
     MTX_Scale43_(&scale, x, y, z);
-    MTX_Concat43(&scale, mF, mF);
+    MTX_Concat43(&scale, m_f, m_f);
 }
 
-void Matrix4x3_ApplyInPlaceToRotationXYZExt(Matrix4x3 *m, int x, int y, int z) {
+void matrix4_x3_apply_in_place_to_rotation_xyz_ext(Matrix4x3 *m, int x, int y, int z) {
     Matrix4x3 rot;
     if (z != 0) {
-        Matrix4x3_FromRotationZ(&rot, z);
+        matrix4_x3_from_rotation_z(&rot, z);
         MTX_Concat43(&rot, m, m);
     }
     if (y != 0) {
-        Matrix4x3_FromRotationY(&rot, y);
+        matrix4_x3_from_rotation_y(&rot, y);
         MTX_Concat43(&rot, m, m);
     }
     if (x != 0) {
-        Matrix4x3_FromRotationX(&rot, x);
+        matrix4_x3_from_rotation_x(&rot, x);
         MTX_Concat43(&rot, m, m);
     }
 }
 
-void Matrix4x3_ApplyInPlaceToRotationZXYExt(Matrix4x3 *m, int x, int y, int z) {
+void matrix4_x3_apply_in_place_to_rotation_zxy_ext(Matrix4x3 *m, int x, int y, int z) {
     Matrix4x3 rot;
     if (y != 0) {
-        Matrix4x3_FromRotationY(&rot, y);
+        matrix4_x3_from_rotation_y(&rot, y);
         MTX_Concat43(&rot, m, m);
     }
     if (x != 0) {
-        Matrix4x3_FromRotationX(&rot, x);
+        matrix4_x3_from_rotation_x(&rot, x);
         MTX_Concat43(&rot, m, m);
     }
     if (z != 0) {
-        Matrix4x3_FromRotationZ(&rot, z);
+        matrix4_x3_from_rotation_z(&rot, z);
         MTX_Concat43(&rot, m, m);
     }
 }
 
-void Matrix4x3_ApplyInPlaceToRotationX(union Matrix4x3 *mF, s16 angX) {
+void matrix4_x3_apply_in_place_to_rotation_x(union Matrix4x3 *m_f, s16 ang_x) {
     union Matrix4x3 rot;
-    Matrix4x3_FromRotationX(&rot, angX);
-    MTX_Concat43(&rot, mF, mF);
+    matrix4_x3_from_rotation_x(&rot, ang_x);
+    MTX_Concat43(&rot, m_f, m_f);
 }
 
-void Matrix4x3_ApplyInPlaceToRotationY(union Matrix4x3 *mF, s16 angY) {
+void matrix4_x3_apply_in_place_to_rotation_y(union Matrix4x3 *m_f, s16 ang_y) {
     union Matrix4x3 rot;
-    Matrix4x3_FromRotationY(&rot, angY);
-    MTX_Concat43(&rot, mF, mF);
+    matrix4_x3_from_rotation_y(&rot, ang_y);
+    MTX_Concat43(&rot, m_f, m_f);
 }
 
-void Matrix4x3_ApplyInPlaceToRotationZ(union Matrix4x3 *mF, s16 angZ) {
+void matrix4_x3_apply_in_place_to_rotation_z(union Matrix4x3 *m_f, s16 ang_z) {
     union Matrix4x3 rot;
-    Matrix4x3_FromRotationZ(&rot, angZ);
-    MTX_Concat43(&rot, mF, mF);
+    matrix4_x3_from_rotation_z(&rot, ang_z);
+    MTX_Concat43(&rot, m_f, m_f);
 }
 
-void Matrix4x3_FromTranslation(Matrix4x3 *m, int x, int y, int z) {
+void matrix4_x3_from_translation(Matrix4x3 *m, int x, int y, int z) {
     m->r.m[0][0] = FX32_ONE;
     m->r.m[0][1] = 0;
     m->r.m[0][2] = 0;
@@ -83,49 +83,49 @@ void Matrix4x3_FromTranslation(Matrix4x3 *m, int x, int y, int z) {
     m->t.z = z;
 }
 
-void Matrix4x3_FromRotationXYZExt(Matrix4x3 *m, int x, int y, int z) {
+void matrix4_x3_from_rotation_xyz_ext(Matrix4x3 *m, int x, int y, int z) {
     Matrix4x3 rot;
     if (z != 0)
-        Matrix4x3_FromRotationZ(m, z);
+        matrix4_x3_from_rotation_z(m, z);
     else
         *m = IDENTITY_MATRIX4X3;
     if (y != 0) {
-        Matrix4x3_FromRotationY(&rot, y);
+        matrix4_x3_from_rotation_y(&rot, y);
         MTX_Concat43(&rot, m, m);
     }
     if (x != 0) {
-        Matrix4x3_FromRotationX(&rot, x);
+        matrix4_x3_from_rotation_x(&rot, x);
         MTX_Concat43(&rot, m, m);
     }
 }
 
-void Matrix4x3_FromRotationZXYExt(Matrix4x3 *m, int x, int y, int z) {
+void matrix4_x3_from_rotation_zxy_ext(Matrix4x3 *m, int x, int y, int z) {
     Matrix4x3 rot;
     if (y != 0)
-        Matrix4x3_FromRotationY(m, y);
+        matrix4_x3_from_rotation_y(m, y);
     else
         *m = IDENTITY_MATRIX4X3;
     if (x != 0) {
-        Matrix4x3_FromRotationX(&rot, x);
+        matrix4_x3_from_rotation_x(&rot, x);
         MTX_Concat43(&rot, m, m);
     }
     if (z != 0) {
-        Matrix4x3_FromRotationZ(&rot, z);
+        matrix4_x3_from_rotation_z(&rot, z);
         MTX_Concat43(&rot, m, m);
     }
 }
 
-void Matrix4x3_FromRotationX(Matrix4x3 *m, int angle) {
+void matrix4_x3_from_rotation_x(Matrix4x3 *m, int angle) {
     int a = (unsigned short)angle >> 4;
     MTX_RotX43_(m, FX_SinIdx(a), FX_CosIdx(a));
 }
 
-void Matrix4x3_FromRotationY(Matrix4x3 *m, int angle) {
+void matrix4_x3_from_rotation_y(Matrix4x3 *m, int angle) {
     int a = (unsigned short)angle >> 4;
     MTX_RotY43_(m, FX_SinIdx(a), FX_CosIdx(a));
 }
 
-void Matrix4x3_FromRotationZ(Matrix4x3 *m, int angle) {
+void matrix4_x3_from_rotation_z(Matrix4x3 *m, int angle) {
     int a = (unsigned short)angle >> 4;
     MTX_RotZ43_(m, FX_SinIdx(a), FX_CosIdx(a));
 }

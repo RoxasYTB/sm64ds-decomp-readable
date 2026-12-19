@@ -4,18 +4,18 @@
 #include "game/actor/game_actor.h"
 
 struct daSetSE_c : dActor_c {
-    u32 mSoundHandle;       
+    u32 m_sound_handle;       
 
     virtual ~daSetSE_c() {}
 
-    virtual s32 InitResources();
-    virtual s32 CleanupResources();
+    virtual s32 init_resources();
+    virtual s32 cleanup_resources();
     virtual s32 Behavior();
     virtual s32 Render();
-    virtual void OnPendingDestroy();
+    virtual void on_pending_destroy();
 };
 
-typedef char daSetSE_c_size_must_be_0xd8[
+typedef char DaSetSECSizeMustBe0xd8[
     sizeof(daSetSE_c) == 0xd8 ? 1 : -1];
 
 #endif

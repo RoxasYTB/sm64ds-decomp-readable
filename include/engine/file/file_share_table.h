@@ -110,14 +110,14 @@ typedef struct WFSWork {
     } context;
 } WFSWork;
 
-typedef char WFSiFileList_size_must_be_0xcc0[sizeof(WFSiFileList) == FILE_SHARE_NODE_SIZE ? 1 : -1];
-typedef char WFSParentContext_size_must_be_0x2730[sizeof(WFSParentContext) == 0x2730 ? 1 : -1];
-typedef char WFSChildContext_size_must_be_0xc7c[sizeof(WFSChildContext) == 0xc7c ? 1 : -1];
-typedef char WFSiMessage_size_must_be_0xc[sizeof(WFSiMessage) == 0xc ? 1 : -1];
-typedef char WFSWork_size_must_be_0x2b80[sizeof(WFSWork) == 0x2b80 ? 1 : -1];
+typedef char WFSiFileListSizeMustBe0xcc0[sizeof(WFSiFileList) == FILE_SHARE_NODE_SIZE ? 1 : -1];
+typedef char WFSParentContextSizeMustBe0x2730[sizeof(WFSParentContext) == 0x2730 ? 1 : -1];
+typedef char WFSChildContextSizeMustBe0xc7c[sizeof(WFSChildContext) == 0xc7c ? 1 : -1];
+typedef char WFSiMessageSizeMustBe0xc[sizeof(WFSiMessage) == 0xc ? 1 : -1];
+typedef char WFSWorkSizeMustBe0x2b80[sizeof(WFSWork) == 0x2b80 ? 1 : -1];
 
-extern WFSWork gWfsWork;
+extern WFSWork g_wfs_work;
 
-#define FILE_SHARE_WORK ((WFSWork *)&gWfsWork)
+#define FILE_SHARE_WORK ((WFSWork *)&g_wfs_work)
 
 #endif

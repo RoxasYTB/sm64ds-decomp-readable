@@ -9,21 +9,21 @@
 
 struct daObjKanban_c : dBgActor_c {
     u8  pad_31e[0x2];
-    dCcAcPos_c mdCcAcPos_c;
+    dCcAcPos_c md_cc_ac_pos_c;
 
     virtual ~daObjKanban_c();
 
-    int CleanupResources();
-    int InitResources();
+    int cleanup_resources();
+    int init_resources();
     int Behavior();
     int Render();
 
-    daPly_c *mTalkingPlayer;
-    u8 mState;
+    daPly_c *m_talking_player;
+    u8 m_state;
     u8 pad_365;
     s16 mMessageID;
 };
 
-typedef char daObjKanban_c_size_must_be_0x368[sizeof(daObjKanban_c) == 0x368 ? 1 : -1];
+typedef char DaObjKanbanCSizeMustBe0x368[sizeof(daObjKanban_c) == 0x368 ? 1 : -1];
 
 #endif

@@ -20,7 +20,7 @@
 
 #define MENUGFX_CAPTURE_CONTROL 0x80370010
 
-void MenuGfx_ResetVram(void) {
+void menu_gfx_reset_vram(void) {
     volatile int a;
     volatile int b;
     volatile int c;
@@ -45,7 +45,7 @@ void MenuGfx_ResetVram(void) {
     MI_CpuFill32((void *)HW_PLTT, c, HW_PLTT_SIZE);
 }
 
-void MenuGfx_SetBgMode(int mode) {
+void menu_gfx_set_bg_mode(int mode) {
     switch (mode) {
     case MENU_BGMODE_TITLE:
         GX_ResetBankForBG();
@@ -121,7 +121,7 @@ void MenuGfx_SetBgMode(int mode) {
     }
 }
 
-void MenuGfx_InitMainEngine(void) {
+void menu_gfx_init_main_engine(void) {
     GX_SetBankForTex(GX_VRAM_TEX_01_AB);
     GX_SetBankForTexPltt(GX_VRAM_TEXPLTT_0_F);
     GX_SetBankForOBJ(GX_VRAM_OBJ_16_G);
@@ -134,7 +134,7 @@ void MenuGfx_InitMainEngine(void) {
     GX_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_2D);
 }
 
-void MenuGfx_InitSubEngine(void) {
+void menu_gfx_init_sub_engine(void) {
     GX_SetBankForSubBG(GX_VRAM_SUB_BG_128_C);
     GX_SetBankForSubOBJ(GX_VRAM_SUB_OBJ_16_I);
     GXS_SetGraphicsMode(GX_BGMODE_0);
@@ -150,6 +150,6 @@ void MenuGfx_InitSubEngine(void) {
     REG_DISPCNT_SUB = REG_DISPCNT_SUB & ~MENUGFX_SUB_OBJ_MAPPING_BITS;
 }
 
-void MenuGfx_StartCapture(void) {
+void menu_gfx_start_capture(void) {
     REG_DISPCAPCNT = MENUGFX_CAPTURE_CONTROL;
 }

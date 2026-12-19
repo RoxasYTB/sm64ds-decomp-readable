@@ -5,42 +5,42 @@
 #include "engine/model/model_texture_pattern.h"
 #include "minigame/psyche_out_anim_set.h"
 
-struct dMg3DEspModel_c {
-    typedef void (dMg3DEspModel_c::*State)();
+struct DMg3DEspModelC {
+    typedef void (DMg3DEspModelC::*State)();
 
-    dMg3DEspModel_c();
-    ~dMg3DEspModel_c();
+    DMg3DEspModelC();
+    ~DMg3DEspModelC();
 
-    void ResetTransform();
+    void reset_transform();
     void Render();
     void Behavior();
     void Reset();
-    int InitResources();
+    int init_resources();
 
     void Idle();
     void Hit();
-    void StartHit();
-    void Intro();
-    void StartIntro();
+    void start_hit();
+    void intro();
+    void start_intro();
     void Wait();
-    void StartWait();
+    void start_wait();
 
-    s32 mUnusedPosX;
-    s32 mUnusedPosY;
-    s32 mUnusedPosZ;
-    dExtAnmModel_c mAnmModel;
-    dExtAnmTexPat_c mTextureSequence;
-    dMg3DEspAnimSet_c mAnimSet;
-    u32 mParticleSys;
-    s32 mShowSparks;
-    s32 mMuted;
-    State mState;
-    s16 mTextureFrame;
-    u8 mPolygonID;
+    s32 m_unused_pos_x;
+    s32 m_unused_pos_y;
+    s32 m_unused_pos_z;
+    dExtAnmModel_c m_anm_model;
+    dExtAnmTexPat_c m_texture_sequence;
+    DMg3DEspAnimSetC m_anim_set;
+    u32 m_particle_sys;
+    s32 m_show_sparks;
+    s32 m_muted;
+    State m_state;
+    s16 m_texture_frame;
+    u8 m_polygon_id;
     u8 pad_21b;
 };
 
-typedef char dMg3DEspModel_c_size_must_be_0x21c[
-    sizeof(dMg3DEspModel_c) == 0x21c ? 1 : -1];
+typedef char DMg3DEspModelCSizeMustBe0x21c[
+    sizeof(DMg3DEspModelC) == 0x21c ? 1 : -1];
 
 #endif

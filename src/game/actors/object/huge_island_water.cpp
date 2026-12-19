@@ -1,4 +1,4 @@
-enum d_a_obj_td_water_AssetId { ASSET_TD_OBJ_WATER_BMD = 0x06b7, ASSET_TD_OBJ_WATER_KCL = 0x06b8 };
+enum DAObjTdWaterAssetId { ASSET_TD_OBJ_WATER_BMD = 0x06b7, ASSET_TD_OBJ_WATER_KCL = 0x06b8 };
 
 #include "game/game_common.h"
 #include "game/actors/object/huge_island_water.h"
@@ -13,68 +13,68 @@ enum d_a_obj_td_water_AssetId { ASSET_TD_OBJ_WATER_BMD = 0x06b7, ASSET_TD_OBJ_WA
 #define OBJ_TD_WATER_DRAIN_EVENT_BIT 0xe
 #define OBJ_TD_WATER_TD_OBJ_WATER_POLYGON_ID 0x14
 
-struct KCL_File;
+struct KCLFile;
 
-extern ModelFile gTdObjWaterModelFile;
-extern ClsnFile gTdObjWaterCollisionFile;
+extern ModelFile g_td_obj_water_model_file;
+extern ClsnFile g_td_obj_water_collision_file;
 
-extern BTA_File sObjTdWaterTexAnim;
-extern CLPS_Block sObjTdWaterClps;
+extern BTAFile s_obj_td_water_tex_anim;
+extern CLPSBlock s_obj_td_water_clps;
 
-daObjTdWater_c *daObjTdWater_c_classInit(void) {
+daObjTdWater_c *da_obj_td_water_c_class_init(void) {
     return new daObjTdWater_c();
 }
 
-s32 daObjTdWater_c::InitResources() {
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(gTdObjWaterModelFile), 1, OBJ_TD_WATER_TD_OBJ_WATER_POLYGON_ID);
+s32 daObjTdWater_c::init_resources() {
+    m_model.set_file(dExtSimpleModel_c::load_file(g_td_obj_water_model_file), 1, OBJ_TD_WATER_TD_OBJ_WATER_POLYGON_ID);
 
-    dExtAnmTexSRT_c::Prepare(*(BMD_File *)gTdObjWaterModelFile.filePtr, sObjTdWaterTexAnim);
-    mTextureTransformer.SetFile(sObjTdWaterTexAnim, ANIM_LOOP, FX32_ONE, 0);
+    dExtAnmTexSRT_c::prepare(*(BMDFile *)g_td_obj_water_model_file.file_ptr, s_obj_td_water_tex_anim);
+    m_texture_transformer.set_file(s_obj_td_water_tex_anim, ANIM_LOOP, FX32_ONE, 0);
 
-    UpdateModelPosAndRotY();
-    UpdateClsnPosAndRot();
+    update_model_pos_and_rot_y();
+    update_clsn_pos_and_rot();
 
-    KCL_File *kcl = dBgW_Kc::LoadFile(gTdObjWaterCollisionFile);
-    mMeshCollider.SetFile(kcl, mClsnMat, FX32_CONST(1.0), mAngle.y, sObjTdWaterClps);
-    mMeshCollider.Enable(this);
+    KCLFile *kcl = dBgW_Kc::load_file(g_td_obj_water_collision_file);
+    m_mesh_collider.set_file(kcl, m_clsn_mat, FX32_CONST(1.0), m_angle.y, s_obj_td_water_clps);
+    m_mesh_collider.Enable(this);
 
-    return Event::GetBit(OBJ_TD_WATER_DRAIN_EVENT_BIT) == 0;
+    return Event::get_bit(OBJ_TD_WATER_DRAIN_EVENT_BIT) == 0;
 }
 
 s32 daObjTdWater_c::Behavior() {
-    mTextureTransformer.speed = FX32_ONE;
-    mTextureTransformer.Advance();
+    m_texture_transformer.speed = FX32_ONE;
+    m_texture_transformer.Advance();
 
-    UpdateModelPosAndRotY();
-    UpdateClsnPosAndRot();
+    update_model_pos_and_rot_y();
+    update_clsn_pos_and_rot();
     return 1;
 }
 
 s32 daObjTdWater_c::Render() {
-    mTextureTransformer.Update(mModel.data);
-    mModel.Render(0);
+    m_texture_transformer.Update(m_model.data);
+    m_model.Render(0);
     return 1;
 }
 
-s32 daObjTdWater_c::CleanupResources() {
-    if (mMeshCollider.IsEnabled())
-        mMeshCollider.Disable();
+s32 daObjTdWater_c::cleanup_resources() {
+    if (m_mesh_collider.is_enabled())
+        m_mesh_collider.disable();
 
-    gTdObjWaterModelFile.Release();
-    gTdObjWaterCollisionFile.Release();
+    g_td_obj_water_model_file.Release();
+    g_td_obj_water_collision_file.Release();
     return 1;
 }
 
-ModelFile gTdObjWaterModelFile(ASSET_TD_OBJ_WATER_BMD);
-ClsnFile gTdObjWaterCollisionFile(ASSET_TD_OBJ_WATER_KCL);
+ModelFile g_td_obj_water_model_file(ASSET_TD_OBJ_WATER_BMD);
+ClsnFile g_td_obj_water_collision_file(ASSET_TD_OBJ_WATER_KCL);
 
 extern "C" {
-u32 sTdWaterBssTail[1];
+u32 s_td_water_bss_tail[1];
 }
 
-extern "C" SpawnInfo<daObjTdWater_c> g_profile_TD_WATER = {
-    daObjTdWater_c_classInit, 107, 269, 0x00000000, 0x00064000, 0x00258000, 0x01f40000, 0x00050000};
+extern "C" SpawnInfo<daObjTdWater_c> g_profile_td_water = {
+    da_obj_td_water_c_class_init, 107, 269, 0x00000000, 0x00064000, 0x00258000, 0x01f40000, 0x00050000};
 
 #pragma explicit_zero_data on
-extern "C" u32 sTdWaterZeroData[7] = {0, 0, 0, 0, 0, 0, 0};
+extern "C" u32 s_td_water_zero_data[7] = {0, 0, 0, 0, 0, 0, 0};
 #pragma explicit_zero_data off

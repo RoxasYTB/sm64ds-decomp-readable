@@ -10,52 +10,52 @@
 #include "engine/model/model_shadow.h"
 
 struct SharedFilePtr;
-struct CLPS_Block;
+struct CLPSBlock;
 
 struct DsnBaseFileTable {
     SharedFilePtr *model;
     SharedFilePtr *collision;
-    CLPS_Block *clps;
+    CLPSBlock *clps;
     SharedFilePtr *texAnim;
-    int shadowExtentX;
-    int shadowExtentZ;
+    int shadow_extent_x;
+    int shadow_extent_z;
 };
 
-typedef char DsnBaseFileTable_size_must_be_0x18[sizeof(DsnBaseFileTable) == 0x18 ? 1 : -1];
+typedef char DsnBaseFileTableSizeMustBe0x18[sizeof(DsnBaseFileTable) == 0x18 ? 1 : -1];
 
 struct daDsnBase_c : dBgActor_c {
-    DsnBaseFileTable *mFileTable;
-    dExtAnmTexPat_c mTextureSequence;
-    dExtShadowModel_c mShadowModel;
+    DsnBaseFileTable *m_file_table;
+    dExtAnmTexPat_c m_texture_sequence;
+    dExtShadowModel_c m_shadow_model;
 
-    Matrix4x3 mShadowMtx;
-    s32 mRiseY;
-    s32 mGroundY;
-    s32 mState;
-    s16 mTurnTargetAngle;
-    u8 mTimer;
-    u8 mLandCount;
+    Matrix4x3 m_shadow_mtx;
+    s32 m_rise_y;
+    s32 m_ground_y;
+    s32 m_state;
+    s16 m_turn_target_angle;
+    u8 m_timer;
+    u8 m_land_count;
 
     virtual ~daDsnBase_c() {}
 
-    virtual s32 InitResources() = 0;
+    virtual s32 init_resources() = 0;
     virtual s32 Behavior() = 0;
 
-    virtual s32 CleanupResources();
+    virtual s32 cleanup_resources();
     virtual s32 Render();
 
     s32 Init();
 
-    void StateRise();
-    void StateHover();
-    void StateSlam();
-    void StateRest();
-    void StateRecover();
-    void UpdateDropShadow();
-    int WakeNearYoshiEgg();
+    void state_rise();
+    void state_hover();
+    void state_slam();
+    void state_rest();
+    void state_recover();
+    void update_drop_shadow();
+    int wake_near_yoshi_egg();
 };
 
-typedef char daDsnBase_c_size_must_be_0x3a0[sizeof(daDsnBase_c) == 0x3a0 ? 1 : -1];
+typedef char DaDsnBaseCSizeMustBe0x3a0[sizeof(daDsnBase_c) == 0x3a0 ? 1 : -1];
 
 #endif
 

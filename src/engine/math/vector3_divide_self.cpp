@@ -4,7 +4,7 @@
 #define S32_MAX_VALUE 0x7fffffff
 #define S32_MIN_VALUE ((s32)0x80000000)
 
-Vector3 *Vec3_DivScalarInPlace(Vector3 *v, int s) {
+Vector3 *vec3_div_scalar_in_place(Vector3 *v, int s) {
     if (s == 0) {
         if (v->x > 0)
             v->x = S32_MAX_VALUE;

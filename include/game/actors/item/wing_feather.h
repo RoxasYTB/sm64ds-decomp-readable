@@ -9,32 +9,32 @@
 #include "engine/collision/terrain_query_actor.h"
 
 struct daFeather_c : dActor_c {
-    dExtSimpleModel_c mModel;
-    dCcAc_c mdCcAc_c;
-    dBgCh_Actr mWithMeshClsn;
-    dExtShadowModel_c mShadowModel;
+    dExtSimpleModel_c m_model;
+    dCcAc_c md_cc_ac_c;
+    dBgCh_Actr m_with_mesh_clsn;
+    dExtShadowModel_c m_shadow_model;
 
-    Matrix4x3 mShadowMtx;
+    Matrix4x3 m_shadow_mtx;
     u8 pad_36c[0xc];
 
-    s32 mDriftSpeed;
-    s16 mSwayAngle;
+    s32 m_drift_speed;
+    s16 m_sway_angle;
     u8 pad_37e[0x2];
 
-    u32 mParticle;
+    u32 m_particle;
 
-    u8 mLifeTimer;
+    u8 m_life_timer;
 
     virtual ~daFeather_c() {}
 
-    virtual s32 InitResources();
-    virtual s32 CleanupResources();
+    virtual s32 init_resources();
+    virtual s32 cleanup_resources();
     virtual s32 Behavior();
     virtual s32 Render();
 
-    void UpdateModelAndShadow();
+    void update_model_and_shadow();
 };
 
-typedef char daFeather_c_size_must_be_0x388[sizeof(daFeather_c) == 0x388 ? 1 : -1];
+typedef char DaFeatherCSizeMustBe0x388[sizeof(daFeather_c) == 0x388 ? 1 : -1];
 
 #endif

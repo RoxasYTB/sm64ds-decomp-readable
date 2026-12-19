@@ -7,19 +7,19 @@
 #include "engine/math/matrix_types.h"
 
 struct daObjFlamethrower_c : dActor_c {
-    dCcPos_c mColliders[12];
-    Vector3 mFlamePositions[12];
-    Matrix4x3 mTransform;
-    u8 mState;
-    u8 mActiveFlames;
-    u16 mTimer;
-    u32 mSoundHandle;
+    dCcPos_c m_colliders[12];
+    Vector3 m_flame_positions[12];
+    Matrix4x3 m_transform;
+    u8 m_state;
+    u8 m_active_flames;
+    u16 m_timer;
+    u32 m_sound_handle;
 
     virtual ~daObjFlamethrower_c() {}
-    virtual int InitResources();
+    virtual int init_resources();
     virtual int Behavior();
 };
 
-typedef char Flamethrower_size_must_be_0x46c[sizeof(struct daObjFlamethrower_c) == 0x46c ? 1 : -1];
+typedef char FlamethrowerSizeMustBe0x46c[sizeof(struct daObjFlamethrower_c) == 0x46c ? 1 : -1];
 
 #endif

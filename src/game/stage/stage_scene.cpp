@@ -1,4 +1,4 @@
-enum dScStage_c_AssetId { ASSET_D_2D_UPR_COURSE_CLEAR_MESSAGE_NCL_BIN = 0x025a };
+enum DScStageCAssetId { ASSET_D_2D_UPR_COURSE_CLEAR_MESSAGE_NCL_BIN = 0x025a };
 
 #include "game/cutscene/cutscene_script.h"
 #include "game/game_mode.h"
@@ -394,59 +394,59 @@ enum StageFileId {
 
 struct OamAttr;
 
-dScStage_c::graphCallback_c sStageGraphCallback;
-dClipper gClipper;
+dScStage_c::graphCallback_c s_stage_graph_callback;
+dClipper g_clipper;
 
-extern "C" int IsButtonInputValid(void);
-extern "C" int SublevelToLevel(int lv);
-extern "C" int GetOwnerLanguage(void);
-extern "C" void GiveLives(int n);
-extern "C" void Deallocate(void *ptr);
-int CanLocalPlayerPause(void);
-void SetControllerMode(unsigned char m);
-int IsStarCollected(int lv, int star);
+extern "C" int is_button_input_valid(void);
+extern "C" int sublevel_to_level(int lv);
+extern "C" int get_owner_language(void);
+extern "C" void give_lives(int n);
+extern "C" void deallocate(void *ptr);
+int can_local_player_pause(void);
+void set_controller_mode(unsigned char m);
+int is_star_collected(int lv, int star);
 extern "C" {
-void SetBg2Offset(int x, int y);
-void SetBg3Offset(int x, int y);
-void SetBg1Offset(int x, int y);
-void SetSubBg0Offset(int x, int y);
-void SetSubBg1Offset(int x, int y);
-void *LoadFile(int handle);
-unsigned int LoadCompressedFileAt(int id, void *dst);
-int GetSoundMode(void);
-void SetSoundMode(int m);
-void TurnBacklightOn(void);
-void TurnBacklightOff(void);
+void set_bg2_offset(int x, int y);
+void set_bg3_offset(int x, int y);
+void set_bg1_offset(int x, int y);
+void set_sub_bg0_offset(int x, int y);
+void set_sub_bg1_offset(int x, int y);
+void *load_file(int handle);
+unsigned int load_compressed_file_at(int id, void *dst);
+int get_sound_mode(void);
+void set_sound_mode(int m);
+void turn_backlight_on(void);
+void turn_backlight_off(void);
 
-extern int gFrameStep;
-extern u8 gBacklightEnabled;
-extern u8 gOptionsHiddenSetting;
-extern s16 gPlayerHealth[];
+extern int g_frame_step;
+extern u8 g_backlight_enabled;
+extern u8 g_options_hidden_setting;
+extern s16 g_player_health[];
 
-extern unsigned int gNextActorUpdateMask;
-extern unsigned int gActorUpdateMask;
-extern const u8 sDecimalDivisors[];
+extern unsigned int g_next_actor_update_mask;
+extern unsigned int g_actor_update_mask;
+extern const u8 s_decimal_divisors[];
 
-extern volatile int sOkBackButtonTileWidths[];
-extern u16 sOkBackButtonTileOffsets[];
-extern u16 sOptionsMenuButtonTileOffsets[];
-extern u16 sBacklightButtonTileOffsets[];
-extern s16 sCourseNameMessageIds[];
-extern u8 gMsgBoxOpen;
+extern volatile int s_ok_back_button_tile_widths[];
+extern u16 s_ok_back_button_tile_offsets[];
+extern u16 s_options_menu_button_tile_offsets[];
+extern u16 s_backlight_button_tile_offsets[];
+extern s16 s_course_name_message_ids[];
+extern u8 g_msg_box_open;
 
-extern u8 gMainScreenLayers;
+extern u8 g_main_screen_layers;
 
-extern u8 gSubScreenLayers;
-extern Timer gRaceTimer;
-extern int gSessionState;
-extern int gGlobalTimer;
-extern u8 gVsExitingCourse;
-extern u8 gMeterCounterSlideState;
-extern u8 gZoomButtonActiveTimer;
-extern OamAttr *gControllerModeTextsEs[];
-extern OamAttr *gControllerModeTextsIt[];
-extern OamAttr *gControllerModeTextsDe[];
-extern OamAttr *gControllerModeTextsFr[];
+extern u8 g_sub_screen_layers;
+extern Timer g_race_timer;
+extern int g_session_state;
+extern int g_global_timer;
+extern u8 g_vs_exiting_course;
+extern u8 g_meter_counter_slide_state;
+extern u8 g_zoom_button_active_timer;
+extern OamAttr *g_controller_mode_texts_es[];
+extern OamAttr *g_controller_mode_texts_it[];
+extern OamAttr *g_controller_mode_texts_de[];
+extern OamAttr *g_controller_mode_texts_fr[];
 }
 
 struct MinimapDesc {
@@ -454,7 +454,7 @@ struct MinimapDesc {
 };
 struct LevelReturnEntry {
     s8 level;
-    s8 returnLevel;
+    s8 return_level;
     u8 entrance;
 };
 struct OvTbl {
@@ -463,20 +463,20 @@ struct OvTbl {
 
 struct LevelTexAnim {
     int x;
-    BTA_File *bta;
-    s8 minimapId;
+    BTAFile *bta;
+    s8 minimap_id;
     char pad[3];
 };
 struct LevelInfo {
     char pad[8];
-    u16 modelFile;
+    u16 model_file;
     char pad_0a[2];
-    u16 minimapTilesFile;
-    u16 minimapPaletteFile;
+    u16 minimap_tiles_file;
+    u16 minimap_palette_file;
     LevelTexAnim *entries;
     unsigned char count;
-    u8 cameraFlags;
-    s16 minimapScale;
+    u8 camera_flags;
+    s16 minimap_scale;
 };
 
 extern "C" {
@@ -484,151 +484,151 @@ extern int OVERLAY_60_ID;
 extern int OVERLAY_98_ID;
 extern int OVERLAY_102_ID;
 extern const char VS_STAR_SPAWN_ORDERS[][0xC];
-extern const u8 sCharacterExitWipes[];
-extern u16 sWipeFileIds[7];
-extern u16 sCastle2fWipeFileIds[7];
-extern u16 sVsWipeFileIds[7];
-extern u16 sSkyboxFileIds[];
-extern struct LevelReturnEntry sLevelReturnTable[];
-extern s16 sDPadAngles[];
-extern SharedFilePtr *const sStageCommonModelFiles[NUM_STAGE_COMMON_MODEL_FILES];
-extern const unsigned char sStageSoundGroups[];
-extern u8 sStageSoundBanks[];
-extern s8 sStageMusicIds[];
-extern const OvTbl sActorBankOverlayIds[];
-extern const int sLevelOverlayIds[];
-extern const unsigned char sLevelActorBanks[][7];
-extern u8 gMatchPlayerCount;
+extern const u8 s_character_exit_wipes[];
+extern u16 s_wipe_file_ids[7];
+extern u16 s_castle2_f_wipe_file_ids[7];
+extern u16 s_vs_wipe_file_ids[7];
+extern u16 s_skybox_file_ids[];
+extern struct LevelReturnEntry s_level_return_table[];
+extern s16 s_d_pad_angles[];
+extern SharedFilePtr *const s_stage_common_model_files[NUM_STAGE_COMMON_MODEL_FILES];
+extern const unsigned char s_stage_sound_groups[];
+extern u8 s_stage_sound_banks[];
+extern s8 s_stage_music_ids[];
+extern const OvTbl s_actor_bank_overlay_ids[];
+extern const int s_level_overlay_ids[];
+extern const unsigned char s_level_actor_banks[][7];
+extern u8 g_match_player_count;
 
-s8 gNextSublevel = -1;
-u8 gStarSelectPickedCharacter = 0xff;
-s8 gCheckpointSublevel = -1;
-s8 gReturnSublevel = -1;
-s8 gCurrentAreaId = -1;
-s8 gLastCourseSublevel = SUBLEVEL_BOMBHEI_MAP;
-u8 gPlayerCharacters[4] = {0, 1, 2, 3};
-int gLevelMaxY = 0x7fffffff;
-int sLoadedLevelOverlay = -1;
-unsigned int gStarCameraSettings = STAR_CAMERA_SETTINGS_ALL_DEFAULT;
-int gLevelMinY = (int)0x80000000;
-extern u16 *gButtonMapsByControlMode[];
-extern LevelInfo *gLevelInfoTable[];
-extern s32 gStageResourcesReady;
+s8 g_next_sublevel = -1;
+u8 g_star_select_picked_character = 0xff;
+s8 g_checkpoint_sublevel = -1;
+s8 g_return_sublevel = -1;
+s8 g_current_area_id = -1;
+s8 g_last_course_sublevel = SUBLEVEL_BOMBHEI_MAP;
+u8 g_player_characters[4] = {0, 1, 2, 3};
+int g_level_max_y = 0x7fffffff;
+int s_loaded_level_overlay = -1;
+unsigned int g_star_camera_settings = STAR_CAMERA_SETTINGS_ALL_DEFAULT;
+int g_level_min_y = (int)0x80000000;
+extern u16 *g_button_maps_by_control_mode[];
+extern LevelInfo *g_level_info_table[];
+extern s32 g_stage_resources_ready;
 
-extern dGraph_c::callback_c *gGraphCallback;
+extern dGraph_c::callback_c *g_graph_callback;
 
-static u8 sNextPauseState;
-u8 gNextStarId;
+static u8 s_next_pause_state;
+u8 g_next_star_id;
 
-static u8 sVsNewStarSoundPlayed;
-u8 gNumViewObjs;
-static u8 sSelectedHiddenSetting;
-u8 gReturnEntranceId;
-u8 gGameOverScreenActive;
+static u8 s_vs_new_star_sound_played;
+u8 g_num_view_objs;
+static u8 s_selected_hidden_setting;
+u8 g_return_entrance_id;
+u8 g_game_over_screen_active;
 
-u8 gNumVsStarsCollected;
-u8 gLevelClearScreenActive;
+u8 g_num_vs_stars_collected;
+u8 g_level_clear_screen_active;
 
-static u8 sPauseArrowPressTimer;
-static u8 sNumEntranceObjs;
-static u8 sPausedWithSelect;
+static u8 s_pause_arrow_press_timer;
+static u8 s_num_entrance_objs;
+static u8 s_paused_with_select;
 
-u8 gNumPlayers;
-u8 gCurrentStarId;
-u8 gLastCollectedStarId;
-u8 gCollectedStarId;
-static u8 sMenuWaitTimer;
-static u8 sPauseUnusedFlag;
+u8 g_num_players;
+u8 g_current_star_id;
+u8 g_last_collected_star_id;
+u8 g_collected_star_id;
+static u8 s_menu_wait_timer;
+static u8 s_pause_unused_flag;
 
-static u8 sSelectedSoundMode;
+static u8 s_selected_sound_mode;
 
-static u8 sPressedPauseArrow;
+static u8 s_pressed_pause_arrow;
 
-static u8 sOptionsRepaintTimer;
+static u8 s_options_repaint_timer;
 
-static u8 sOkBackRowPressed;
+static u8 s_ok_back_row_pressed;
 
-static u8 sMenuHighlightDelay;
-static u8 sPauseState;
-static u8 sCheckpointEntranceId;
+static u8 s_menu_highlight_delay;
+static u8 s_pause_state;
+static u8 s_checkpoint_entrance_id;
 
-u8 gLocalPlayerId;
-u8 gCarriedYoshiEggParams;
-static u8 sNumFogObjs;
-static u8 sNumMinimapScaleObjs;
-static u8 sLevelClearCoinCount;
-u8 gCurrentEntranceId;
-static u8 sNextEntranceId;
-static u8 sReturnState;
-static u8 sCheckpointStarId;
-u8 gInCannonView;
-static u8 sLevelOverlaysPreloaded;
-static u8 sBuzzerSoundJustPlayed;
-static u8 sStopMusicDuringFade;
+u8 g_local_player_id;
+u8 g_carried_yoshi_egg_params;
+static u8 s_num_fog_objs;
+static u8 s_num_minimap_scale_objs;
+static u8 s_level_clear_coin_count;
+u8 g_current_entrance_id;
+static u8 s_next_entrance_id;
+static u8 s_return_state;
+static u8 s_checkpoint_star_id;
+u8 g_in_cannon_view;
+static u8 s_level_overlays_preloaded;
+static u8 s_buzzer_sound_just_played;
+static u8 s_stop_music_during_fade;
 
-u8 gShowTouchScreenArrows;
-u8 gShowRedCoinMarkers;
-u8 gCameraZoomUnusedFlag;
-static u8 sVsExitScreenStep;
+u8 g_show_touch_screen_arrows;
+u8 g_show_red_coin_markers;
+u8 g_camera_zoom_unused_flag;
+static u8 s_vs_exit_screen_step;
 
-u8 gVsExitScreenActive;
+u8 g_vs_exit_screen_active;
 
-static u8 sReturnToRecRoom;
+static u8 s_return_to_rec_room;
 
-static u8 sBackButtonSelected;
+static u8 s_back_button_selected;
 
-static u8 sPausedDuringTimer;
+static u8 s_paused_during_timer;
 
-static u8 sLastSmallButton;
-static u8 sLevelClearPaletteTimer;
-u8 gNewStarCollected;
-static u8 sLevelClearNewRecord;
+static u8 s_last_small_button;
+static u8 s_level_clear_palette_timer;
+u8 g_new_star_collected;
+static u8 s_level_clear_new_record;
 
-static u8 sNumMenuButtons;
+static u8 s_num_menu_buttons;
 
-static u8 sSaveMenuTimer;
-u8 gVsCountdownNumber;
-u8 gLevelEntryBand;
+static u8 s_save_menu_timer;
+u8 g_vs_countdown_number;
+u8 g_level_entry_band;
 
-u8 gGamePaused;
+u8 g_game_paused;
 
-static u8 sPauseDisplayedCourse;
+static u8 s_pause_displayed_course;
 
-static u8 sBacklightFlashTimer;
-static u8 sNumTeleportDestObjs;
-u8 gLevelClearStep;
+static u8 s_backlight_flash_timer;
+static u8 s_num_teleport_dest_objs;
+u8 g_level_clear_step;
 
-u8 gGameMode;
+u8 g_game_mode;
 
-static u8 sSelectedControllerMode;
+static u8 s_selected_controller_mode;
 
-static u8 sSelectedMenuButton;
+static u8 s_selected_menu_button;
 
-static u8 sSoundBoxFlashTimer;
-u8 gNumMinimapTileObjs;
+static u8 s_sound_box_flash_timer;
+u8 g_num_minimap_tile_objs;
 
-static u8 sSelectedBacklightButton;
+static u8 s_selected_backlight_button;
 
-static u8 sCourseArrowsHidden;
+static u8 s_course_arrows_hidden;
 
-s8 gNumLives;
-s8 gCurrentSublevel;
-u8 gPrevReturnState;
+s8 g_num_lives;
+s8 g_current_sublevel;
+u8 g_prev_return_state;
 
-static u16 sPauseInputLockout;
+static u16 s_pause_input_lockout;
 
-static u16 sVsCountdownTimer;
+static u16 s_vs_countdown_timer;
 
-static u16 sVsNewStarTimer;
-s8 gNumRedCoins[4];
+static u16 s_vs_new_star_timer;
+s8 g_num_red_coins[4];
 
-extern s8 gNumRedCoinsOfPlayer1;
+extern s8 g_num_red_coins_of_player1;
 
-s8 gNumStageStars[4];
-extern s8 gNumStageStarsOfPlayer1;
-static StageArea *sStageAreas;
+s8 g_num_stage_stars[4];
+extern s8 g_num_stage_stars_of_player1;
+static StageArea *s_stage_areas;
 
-dCamera_c *gCamera;
+dCamera_c *g_camera;
 struct FogObjEntry {
     u8 enabled;
     u8 red;
@@ -638,500 +638,500 @@ struct FogObjEntry {
     u16 farv;
 };
 
-static char *sFogObjs;
+static char *s_fog_objs;
 
-static int sLevelModelData;
-static dFdWipe_c *sWipes;
-static LVL_Overlay::StandardEntry *sEntranceObjs;
-s32 gWaterHeight;
-static void *sTeleportDestObjs;
-u16 *gMinimapTileObjs;
-void *gUnusedType13Objs;
+static int s_level_model_data;
+static dFdWipe_c *s_wipes;
+static LVLOverlay::StandardEntry *s_entrance_objs;
+s32 g_water_height;
+static void *s_teleport_dest_objs;
+u16 *g_minimap_tile_objs;
+void *g_unused_type13_objs;
 
-dActor_c *gCastleKeyRabbit;
-static LevelInfo *sLevelInfo;
+dActor_c *g_castle_key_rabbit;
+static LevelInfo *s_level_info;
 
-u8 *gVsStarSpawnOrder;
-static short *sMinimapScaleObjs;
-static s32 sEventFlags;
+u8 *g_vs_star_spawn_order;
+static short *s_minimap_scale_objs;
+static s32 s_event_flags;
 
-u8 gCameraPressState[4];
-static void *sViewObjs;
-short gNumCoins[4];
+u8 g_camera_press_state[4];
+static void *s_view_objs;
+short g_num_coins[4];
 
-static u16 sMenuButtonTileOffsets[4];
+static u16 s_menu_button_tile_offsets[4];
 
-static u16 sCameraTouchMasks[4];
+static u16 s_camera_touch_masks[4];
 
-u8 gMapCapIconCharacters[9];
+u8 g_map_cap_icon_characters[9];
 
-u8 gStarMarkerTypes[12];
-daPly_c *gPlayers[4];
+u8 g_star_marker_types[12];
+daPly_c *g_players[4];
 
-dActor_c *gSpikeBombs[8];
+dActor_c *g_spike_bombs[8];
 
-int gMapCapIconOwners[9];
+int g_map_cap_icon_owners[9];
 
 dActor_c *STAR_MARKERS[12];
 
-ControllerInput gControllerInputs[4];
+ControllerInput g_controller_inputs[4];
 
-static u32 sActorDeathTable[3][16];
-extern dFdBrightness_c *gSceneFader;
-extern dFdColor_c gSceneColorFader;
-extern int gRunningKuppaScript;
+static u32 s_actor_death_table[3][16];
+extern dFdBrightness_c *g_scene_fader;
+extern dFdColor_c g_scene_color_fader;
+extern int g_running_kuppa_script;
 
 static inline int IsVsMode() {
-    return gGameMode == GAME_MODE_VS;
+    return g_game_mode == GAME_MODE_VS;
 }
 
-static inline int IsGameMode(int mode) {
-    return gGameMode == mode;
+static inline int is_game_mode(int mode) {
+    return g_game_mode == mode;
 }
 
-static inline int IsCastleFallCutsceneRunning() {
-    return gGameMode == GAME_MODE_CASTLE_FALL;
+static inline int is_castle_fall_cutscene_running() {
+    return g_game_mode == GAME_MODE_CASTLE_FALL;
 }
 
-static inline int IsKuppaScriptRunning() {
-    return gRunningKuppaScript != 0;
+static inline int is_kuppa_script_running() {
+    return g_running_kuppa_script != 0;
 }
 
-static inline int IsLevelEntryDone(daPly_c *player) {
-    return player->mLevelEntryDone != 0;
+static inline int is_level_entry_done(daPly_c *player) {
+    return player->m_level_entry_done != 0;
 }
 
-static inline int IsTouchJustBegun(int slot) {
-    return gTouchInfo[slot].held != 0 && gTouchInfo[slot].edge != 0;
+static inline int is_touch_just_begun(int slot) {
+    return g_touch_info[slot].held != 0 && g_touch_info[slot].edge != 0;
 }
 
-extern u8 gVsMsgState;
-extern PadData gPadData[];
-extern u16 gPadDataPressed[];
-extern u16 gVsTimerTickTimer;
+extern u8 g_vs_msg_state;
+extern PadData g_pad_data[];
+extern u16 g_pad_data_pressed[];
+extern u16 g_vs_timer_tick_timer;
 }
 
 struct ObjTeleport;
-int IsActorOnCurrentMinimap(int x);
-void UpdateMinimap(MinimapDesc *desc, u32 a, u32 b, u32 c, u32 d);
-void StartEntranceFaderWipe(int index);
-void StartExitCharacterWipe(void);
-void CloseCircleWipe(void);
-void StartCannonViewWipe(void);
-void EnterBigBoosHaunt(void);
-void HitDeathPlane(int returnState);
-void ExitLevel(void);
-void SetNextLevel(int returnState);
-void SetNextStar(void);
-void DeathTable_SetBit(s32 id);
-u32 DeathTable_GetBit(s32 id);
-void GiveVsStars(int idx, int delta);
-void ClearSpikeBomb(int idx);
-void SetStarMarker(int i, dActor_c *actor, int markerType);
-void CollectStarInCurLevel(s32 starID);
-s32 IsStarCollectedInCurLevel(s32 starID);
-signed char NumRedCoins(void);
-int GiveRedCoins(int i, int amt);
-short NumCoins(void);
-void GiveCoins(int idx, int amount);
-void InitControllerMode(int idx, u8 val);
-int ClaimMapCapIconSlot(int owner, unsigned char character);
-int GetLevelMinimapScale(void);
-int GetMinimapPaletteFile(void);
-int GetMinimapTilesFile(void);
-void HideArea(int idx);
-void ShowArea(int idx);
-unsigned char IsAreaShowing(int idx);
-void LoadLevel(int levelID, u32 entranceID, int starID, u32 loadMode, s8 returnEntranceId);
-void StartMinigameMenu(u8 returnToRecRoom);
-void PrepareVsMode(void);
-int StartWithFarCamera(void);
-unsigned char GetStarCameraSetting(int idx);
-int GetMinimapScale(int idx);
-void SetMinimapScaleObjs(short *table, int count);
-int GetMinimapID(dActor_c *actor, int arg);
-void SetMinimapTileObjs(u16 *table, int count);
-void SetFogObjs(char *table, int count);
-struct ObjTeleport *GetTeleportDestObj(int i);
-void SetTeleportDestObjs(void *table, int count);
-void SetViewObjs(void *table, int count);
-void SetTouchScreenDelay(void);
-void ResetInput(void);
-int IsLevelTinyHugeIslandOutside(int sublevel);
-int IsLevelInsideCastle(int sublevel);
-int GetSoundGroupID(int group, int sub);
-void PreloadLevelOverlays(int levelID);
-s8 GetLevelPart(s32 level);
-void OpenCannonInLevel(s8 levelID);
-int IsCannonOpenInLevel(s8 levelID);
-void CollectStarInLevel(s8 levelID, s32 starID);
-int IsStarCollectedInLevel(s8 levelID, s32 starID);
-void SpawnHundredCoinStar(char *a);
-void UnloadLevelOverlays(int levelID);
-void LoadLevelOverlays(int level);
-void LoadOrUnloadObjectOverlays(void (*fn)(int), int levelID);
+int is_actor_on_current_minimap(int x);
+void update_minimap(MinimapDesc *desc, u32 a, u32 b, u32 c, u32 d);
+void start_entrance_fader_wipe(int index);
+void start_exit_character_wipe(void);
+void close_circle_wipe(void);
+void start_cannon_view_wipe(void);
+void enter_big_boos_haunt(void);
+void hit_death_plane(int return_state);
+void exit_level(void);
+void set_next_level(int return_state);
+void set_next_star(void);
+void death_table_set_bit(s32 id);
+u32 death_table_get_bit(s32 id);
+void give_vs_stars(int idx, int delta);
+void clear_spike_bomb(int idx);
+void set_star_marker(int i, dActor_c *actor, int marker_type);
+void collect_star_in_cur_level(s32 star_id);
+s32 is_star_collected_in_cur_level(s32 star_id);
+signed char num_red_coins(void);
+int give_red_coins(int i, int amt);
+short num_coins(void);
+void give_coins(int idx, int amount);
+void init_controller_mode(int idx, u8 val);
+int claim_map_cap_icon_slot(int owner, unsigned char character);
+int get_level_minimap_scale(void);
+int get_minimap_palette_file(void);
+int get_minimap_tiles_file(void);
+void hide_area(int idx);
+void show_area(int idx);
+unsigned char is_area_showing(int idx);
+void load_level(int level_id, u32 entrance_id, int star_id, u32 load_mode, s8 return_entrance_id);
+void start_minigame_menu(u8 return_to_rec_room);
+void prepare_vs_mode(void);
+int start_with_far_camera(void);
+unsigned char get_star_camera_setting(int idx);
+int get_minimap_scale(int idx);
+void set_minimap_scale_objs(short *table, int count);
+int get_minimap_id(dActor_c *actor, int arg);
+void set_minimap_tile_objs(u16 *table, int count);
+void set_fog_objs(char *table, int count);
+struct ObjTeleport *get_teleport_dest_obj(int i);
+void set_teleport_dest_objs(void *table, int count);
+void set_view_objs(void *table, int count);
+void set_touch_screen_delay(void);
+void reset_input(void);
+int is_level_tiny_huge_island_outside(int sublevel);
+int is_level_inside_castle(int sublevel);
+int get_sound_group_id(int group, int sub);
+void preload_level_overlays(int level_id);
+s8 get_level_part(s32 level);
+void open_cannon_in_level(s8 level_id);
+int is_cannon_open_in_level(s8 level_id);
+void collect_star_in_level(s8 level_id, s32 star_id);
+int is_star_collected_in_level(s8 level_id, s32 star_id);
+void spawn_hundred_coin_star(char *a);
+void unload_level_overlays(int level_id);
+void load_level_overlays(int level);
+void load_or_unload_object_overlays(void (*fn)(int), int level_id);
 
 namespace Particle {
-void RenderAll();
+void render_all();
 }
 
 namespace Sound {
-void ResetPlayerVoiceGroup();
-void LoadGroupAndSetBank(int group, int bank);
-void SetMusic(u32 player, u32 music);
+void reset_player_voice_group();
+void load_group_and_set_bank(int group, int bank);
+void set_music(u32 player, u32 music);
 }
 
 #pragma defer_codegen off
 
 dScStage_c::~dScStage_c() {}
 
-void dScStage_c::VE_Update() {
-    u8 t = sMenuHighlightDelay;
+void dScStage_c::ve_update() {
+    u8 t = s_menu_highlight_delay;
     u8 t2;
     u8 s;
     if (t != 0) {
-        sMenuHighlightDelay = t - gFrameStep;
-        if (sMenuHighlightDelay == 0) {
-            dScStage_c::UpdateMenuButtons(0);
+        s_menu_highlight_delay = t - g_frame_step;
+        if (s_menu_highlight_delay == 0) {
+            dScStage_c::update_menu_buttons(0);
         }
     }
-    t2 = sMenuWaitTimer;
+    t2 = s_menu_wait_timer;
     if (t2 != 0) {
-        sMenuWaitTimer = t2 - gFrameStep;
+        s_menu_wait_timer = t2 - g_frame_step;
         return;
     }
-    s = sVsExitScreenStep;
+    s = s_vs_exit_screen_step;
     switch (s) {
     case VS_EXIT_STEP_MENU: {
         int ok = 0;
         u8 idx2;
         u8 a;
-        if (gTouchInfo[gActivePlayerSlot].held) {
-            if (gTouchInfo[gActivePlayerSlot].edge)
+        if (g_touch_info[g_active_player_slot].held) {
+            if (g_touch_info[g_active_player_slot].edge)
                 ok = 1;
         }
         if (ok == 0) {
-            if (IsButtonInputValid() == 0)
+            if (is_button_input_valid() == 0)
                 return;
         }
-        idx2 = gActivePlayerSlot;
-        a = gTouchInfo[idx2].x;
-        if (((u8)(a - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(gTouchInfo[idx2].y - VS_EXIT_RETRY_Y) < MENU_BUTTON_HEIGHT) ||
-            IsButtonInputValid() != 0) {
-            if (sSelectedMenuButton == 0) {
-                sMenuHighlightDelay = gFrameStep << 2;
+        idx2 = g_active_player_slot;
+        a = g_touch_info[idx2].x;
+        if (((u8)(a - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(g_touch_info[idx2].y - VS_EXIT_RETRY_Y) < MENU_BUTTON_HEIGHT) ||
+            is_button_input_valid() != 0) {
+            if (s_selected_menu_button == 0) {
+                s_menu_highlight_delay = g_frame_step << 2;
             }
-            sSelectedMenuButton = 0;
-            sMenuWaitTimer = gFrameStep << 3;
-            dScStage_c::UpdateMenuButtons(0);
-            sVsExitScreenStep = VS_EXIT_STEP_FADE;
-            gVsExitingCourse = 1;
-            Sound_PlayBank2_2D(NCS_SE_SYS_GAMEOVER_RETRY);
-            if ((u8)(gTouchInfo[gActivePlayerSlot].x - 40) < 176)
+            s_selected_menu_button = 0;
+            s_menu_wait_timer = g_frame_step << 3;
+            dScStage_c::update_menu_buttons(0);
+            s_vs_exit_screen_step = VS_EXIT_STEP_FADE;
+            g_vs_exiting_course = 1;
+            sound_play_bank2_2_d(NCS_SE_SYS_GAMEOVER_RETRY);
+            if ((u8)(g_touch_info[g_active_player_slot].x - 40) < 176)
                 return;
             return;
         } else {
-            u8 idx3 = gActivePlayerSlot;
-            if ((u8)(gTouchInfo[idx3].x - MENU_BUTTON_X) >= MENU_BUTTON_WIDTH)
+            u8 idx3 = g_active_player_slot;
+            if ((u8)(g_touch_info[idx3].x - MENU_BUTTON_X) >= MENU_BUTTON_WIDTH)
                 return;
-            if ((u8)(gTouchInfo[idx3].y - VS_EXIT_QUIT_Y) >= MENU_BUTTON_HEIGHT)
+            if ((u8)(g_touch_info[idx3].y - VS_EXIT_QUIT_Y) >= MENU_BUTTON_HEIGHT)
                 return;
-            if (sSelectedMenuButton == 1) {
-                sMenuHighlightDelay = gFrameStep << 2;
+            if (s_selected_menu_button == 1) {
+                s_menu_highlight_delay = g_frame_step << 2;
             }
-            sSelectedMenuButton = 1;
-            dScStage_c::UpdateMenuButtons(0);
-            sMenuWaitTimer = gFrameStep << 3;
-            sVsExitScreenStep = VS_EXIT_STEP_FADE;
-            gVsExitingCourse = 1;
-            Sound_PlayBank2_2D(NCS_SE_SYS_GAMEOVER_QUIT);
-            if ((u8)(gTouchInfo[gActivePlayerSlot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH)
+            s_selected_menu_button = 1;
+            dScStage_c::update_menu_buttons(0);
+            s_menu_wait_timer = g_frame_step << 3;
+            s_vs_exit_screen_step = VS_EXIT_STEP_FADE;
+            g_vs_exiting_course = 1;
+            sound_play_bank2_2_d(NCS_SE_SYS_GAMEOVER_QUIT);
+            if ((u8)(g_touch_info[g_active_player_slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH)
                 return;
             return;
         }
     }
     case VS_EXIT_STEP_FADE: {
-        if (sSelectedMenuButton == 0) {
-            dScene_c::StartSceneFade(PROFILE_ENTRY, ENTRY_START_FROM_COURSE, FADE_COLOR_BLACK);
+        if (s_selected_menu_button == 0) {
+            dScene_c::start_scene_fade(PROFILE_ENTRY, ENTRY_START_FROM_COURSE, FADE_COLOR_BLACK);
         } else {
-            dScene_c::StartSceneFade(PROFILE_DSMT, 0, FADE_COLOR_BLACK);
+            dScene_c::start_scene_fade(PROFILE_DSMT, 0, FADE_COLOR_BLACK);
         }
-        sVsExitScreenStep = VS_EXIT_STEP_DONE;
-        gMainScreenLayers &= ~DISPLAY_LAYER_BG2;
-        gSubScreenLayers &= ~(DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1);
+        s_vs_exit_screen_step = VS_EXIT_STEP_DONE;
+        g_main_screen_layers &= ~DISPLAY_LAYER_BG2;
+        g_sub_screen_layers &= ~(DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1);
         G2_BlendNone();
         G2S_BlendNone();
         break;
     }
     }
 }
-void dScStage_c::VE_Init() {
+void dScStage_c::ve_init() {
     unsigned int a;
     unsigned int b;
 
-    a = gMainScreenLayers ^ DISPLAY_LAYER_OBJ;
-    b = gSubScreenLayers ^ DISPLAY_LAYER_OBJ;
+    a = g_main_screen_layers ^ DISPLAY_LAYER_OBJ;
+    b = g_sub_screen_layers ^ DISPLAY_LAYER_OBJ;
     G2S_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x8800,
                       GX_BG_CHARBASE_0x00000, GX_BG_EXTPLTT_01);
     G2_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x8000,
                          GX_BG_CHARBASE_0x10000);
-    Message::DisplayVsExitText(MSG_VS_EXIT);
-    sMenuButtonTileOffsets[0] = BG_TILE_OFFSET(VS_EXIT_RETRY_Y);
-    sMenuButtonTileOffsets[1] = BG_TILE_OFFSET(VS_EXIT_QUIT_Y);
-    sNumMenuButtons = VS_EXIT_NUM_BUTTONS;
-    sSelectedMenuButton = 0;
-    dScStage_c::UpdateMenuButtons(true);
-    SetBg2Offset(0, 0);
-    SetSubBg0Offset(0, 0);
-    SetSubBg1Offset(0, 0);
-    gMainScreenLayers |= DISPLAY_LAYER_BG2;
-    gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1;
-    gNextActorUpdateMask |= ACTOR_UPDATE_MASK_STAGE_ENDING;
-    gActorUpdateMask = gNextActorUpdateMask;
-    gVsExitScreenActive = 1;
-    sVsExitScreenStep = VS_EXIT_STEP_MENU;
+    Message::display_vs_exit_text(MSG_VS_EXIT);
+    s_menu_button_tile_offsets[0] = BG_TILE_OFFSET(VS_EXIT_RETRY_Y);
+    s_menu_button_tile_offsets[1] = BG_TILE_OFFSET(VS_EXIT_QUIT_Y);
+    s_num_menu_buttons = VS_EXIT_NUM_BUTTONS;
+    s_selected_menu_button = 0;
+    dScStage_c::update_menu_buttons(true);
+    set_bg2_offset(0, 0);
+    set_sub_bg0_offset(0, 0);
+    set_sub_bg1_offset(0, 0);
+    g_main_screen_layers |= DISPLAY_LAYER_BG2;
+    g_sub_screen_layers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1;
+    g_next_actor_update_mask |= ACTOR_UPDATE_MASK_STAGE_ENDING;
+    g_actor_update_mask = g_next_actor_update_mask;
+    g_vs_exit_screen_active = 1;
+    s_vs_exit_screen_step = VS_EXIT_STEP_MENU;
     G2_SetBlendBrightness(a | BLEND_PLANE_BACKDROP, -MENU_BACKGROUND_DIM);
     G2S_SetBlendBrightness(b | BLEND_PLANE_BACKDROP, -MENU_BACKGROUND_DIM);
 }
 
-void dScStage_c::RenderBouncingArrows() {
-    int arrowY;
+void dScStage_c::render_bouncing_arrows() {
+    int arrow_y;
     unsigned char paused;
-    if (gFrameStep == 1) {
-        arrowY = (gGlobalTimer & BOUNCING_ARROW_TOGGLE_SLOW) ? BOUNCING_ARROW_Y_UP : BOUNCING_ARROW_Y_DOWN;
+    if (g_frame_step == 1) {
+        arrow_y = (g_global_timer & BOUNCING_ARROW_TOGGLE_SLOW) ? BOUNCING_ARROW_Y_UP : BOUNCING_ARROW_Y_DOWN;
     } else {
-        arrowY = (gGlobalTimer & BOUNCING_ARROW_TOGGLE_FAST) ? BOUNCING_ARROW_Y_UP : BOUNCING_ARROW_Y_DOWN;
+        arrow_y = (g_global_timer & BOUNCING_ARROW_TOGGLE_FAST) ? BOUNCING_ARROW_Y_UP : BOUNCING_ARROW_Y_DOWN;
     }
-    paused = gGamePaused;
-    if ((paused == 0 && gShowTouchScreenArrows != 0 && !IsVsMode()) ||
-        (paused != 0 && (unsigned char)(sPauseState + (u8)-PAUSE_STATE_OPTIONS_INIT) <= (unsigned)(PAUSE_STATE_NO_MENU - PAUSE_STATE_OPTIONS_INIT))) {
-        OAM::Render(0, OAM::BOUNCING_ARROW, BOUNCING_ARROW_X_LEFT, arrowY, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
-        OAM::Render(0, OAM::BOUNCING_ARROW, STAGE_SCREEN_CENTER_X, arrowY, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
-        OAM::Render(0, OAM::BOUNCING_ARROW, BOUNCING_ARROW_X_RIGHT, arrowY, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+    paused = g_game_paused;
+    if ((paused == 0 && g_show_touch_screen_arrows != 0 && !IsVsMode()) ||
+        (paused != 0 && (unsigned char)(s_pause_state + (u8)-PAUSE_STATE_OPTIONS_INIT) <= (unsigned)(PAUSE_STATE_NO_MENU - PAUSE_STATE_OPTIONS_INIT))) {
+        OAM::Render(0, OAM::BOUNCING_ARROW, BOUNCING_ARROW_X_LEFT, arrow_y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+        OAM::Render(0, OAM::BOUNCING_ARROW, STAGE_SCREEN_CENTER_X, arrow_y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+        OAM::Render(0, OAM::BOUNCING_ARROW, BOUNCING_ARROW_X_RIGHT, arrow_y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
     } else {
-        OAM::Render(0, OAM::BOUNCING_ARROW, BOUNCING_ARROW_X_EDGE_LEFT, arrowY, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
-        OAM::Render(0, OAM::BOUNCING_ARROW, BOUNCING_ARROW_X_EDGE_RIGHT, arrowY, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+        OAM::Render(0, OAM::BOUNCING_ARROW, BOUNCING_ARROW_X_EDGE_LEFT, arrow_y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
+        OAM::Render(0, OAM::BOUNCING_ARROW, BOUNCING_ARROW_X_EDGE_RIGHT, arrow_y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
     }
 }
-void dScStage_c::LC_Render() {
-    sLevelClearPaletteTimer = sLevelClearPaletteTimer + gFrameStep;
-    if (sLevelClearPaletteTimer >= LC_PALETTE_CYCLE_FRAMES)
-        sLevelClearPaletteTimer = 0;
+void dScStage_c::lc_render() {
+    s_level_clear_palette_timer = s_level_clear_palette_timer + g_frame_step;
+    if (s_level_clear_palette_timer >= LC_PALETTE_CYCLE_FRAMES)
+        s_level_clear_palette_timer = 0;
 
-    if (gLevelClearScreenActive == 0)
+    if (g_level_clear_screen_active == 0)
         return;
 
     {
-        void *p = LoadFile(ASSET_D_2D_UPR_COURSE_CLEAR_MESSAGE_NCL_BIN);
-        GX_LoadOBJPltt(((char *)p + (((unsigned int)sLevelClearPaletteTimer >> LC_PALETTE_STEP_SHIFT) << 5)), LC_MESSAGE_PLTT_OFFSET,
+        void *p = load_file(ASSET_D_2D_UPR_COURSE_CLEAR_MESSAGE_NCL_BIN);
+        GX_LoadOBJPltt(((char *)p + (((unsigned int)s_level_clear_palette_timer >> LC_PALETTE_STEP_SHIFT) << 5)), LC_MESSAGE_PLTT_OFFSET,
                        LC_MESSAGE_PLTT_SIZE);
-        Deallocate(p);
+        deallocate(p);
     }
 
-    if (SublevelToLevel(gLastCourseSublevel) >= COURSE_KOOPA1 &&
-        SublevelToLevel(gLastCourseSublevel) < COURSE_PEACH_SLIDER) {
-        if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH)
+    if (sublevel_to_level(g_last_course_sublevel) >= COURSE_KOOPA1 &&
+        sublevel_to_level(g_last_course_sublevel) < COURSE_PEACH_SLIDER) {
+        if (get_owner_language() == OS_LANGUAGE_SPANISH)
             OAM::Render(0, &OAM::LC_CONGRATULATIONS_ES, STAGE_SCREEN_CENTER_X, LC_CONGRATULATIONS_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
-        else if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN)
+        else if (get_owner_language() == OS_LANGUAGE_ITALIAN)
             OAM::Render(0, &OAM::LC_CONGRATULATIONS_IT, STAGE_SCREEN_CENTER_X, LC_CONGRATULATIONS_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
-        else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN)
+        else if (get_owner_language() == OS_LANGUAGE_GERMAN)
             OAM::Render(0, &OAM::LC_CONGRATULATIONS_DE, STAGE_SCREEN_CENTER_X, LC_CONGRATULATIONS_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
-        else if (GetOwnerLanguage() == OS_LANGUAGE_FRENCH)
+        else if (get_owner_language() == OS_LANGUAGE_FRENCH)
             OAM::Render(0, &OAM::LC_CONGRATULATIONS_FR, STAGE_SCREEN_CENTER_X, LC_CONGRATULATIONS_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
         else
             OAM::Render(0, &OAM::LC_CONGRATULATIONS, STAGE_SCREEN_CENTER_X, LC_CONGRATULATIONS_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
     }
 
-    if (sLevelClearNewRecord != 0) {
-        if (gLevelClearScreenActive != 0 && SublevelToLevel(gLastCourseSublevel) >= COURSE_KOOPA1) {
-            if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH)
+    if (s_level_clear_new_record != 0) {
+        if (g_level_clear_screen_active != 0 && sublevel_to_level(g_last_course_sublevel) >= COURSE_KOOPA1) {
+            if (get_owner_language() == OS_LANGUAGE_SPANISH)
                 OAM::Render(0, &OAM::LC_HIGH_SCORE_ES, STAGE_SCREEN_CENTER_X, LC_HIGH_SCORE_BELOW_CONGRATS_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
-            else if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN)
+            else if (get_owner_language() == OS_LANGUAGE_ITALIAN)
                 OAM::Render(0, &OAM::LC_HIGH_SCORE_IT, STAGE_SCREEN_CENTER_X, LC_HIGH_SCORE_BELOW_CONGRATS_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
-            else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN)
+            else if (get_owner_language() == OS_LANGUAGE_GERMAN)
                 OAM::Render(0, &OAM::LC_HIGH_SCORE_DE, STAGE_SCREEN_CENTER_X, LC_HIGH_SCORE_BELOW_CONGRATS_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
-            else if (GetOwnerLanguage() == OS_LANGUAGE_FRENCH)
+            else if (get_owner_language() == OS_LANGUAGE_FRENCH)
                 OAM::Render(0, &OAM::LC_HIGH_SCORE_FR, STAGE_SCREEN_CENTER_X, LC_HIGH_SCORE_BELOW_CONGRATS_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
             else
                 OAM::Render(0, &OAM::LC_HIGH_SCORE, STAGE_SCREEN_CENTER_X, LC_HIGH_SCORE_BELOW_CONGRATS_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
         } else {
-            if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH)
+            if (get_owner_language() == OS_LANGUAGE_SPANISH)
                 OAM::Render(0, &OAM::LC_HIGH_SCORE_ES, STAGE_SCREEN_CENTER_X, LC_HIGH_SCORE_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
-            else if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN)
+            else if (get_owner_language() == OS_LANGUAGE_ITALIAN)
                 OAM::Render(0, &OAM::LC_HIGH_SCORE_IT, STAGE_SCREEN_CENTER_X, LC_HIGH_SCORE_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
-            else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN)
+            else if (get_owner_language() == OS_LANGUAGE_GERMAN)
                 OAM::Render(0, &OAM::LC_HIGH_SCORE_DE, STAGE_SCREEN_CENTER_X, LC_HIGH_SCORE_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
-            else if (GetOwnerLanguage() == OS_LANGUAGE_FRENCH)
+            else if (get_owner_language() == OS_LANGUAGE_FRENCH)
                 OAM::Render(0, &OAM::LC_HIGH_SCORE_FR, STAGE_SCREEN_CENTER_X, LC_HIGH_SCORE_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
             else
                 OAM::Render(0, &OAM::LC_HIGH_SCORE, STAGE_SCREEN_CENTER_X, LC_HIGH_SCORE_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
         }
     }
 
-    if (gLevelClearStep == LC_STEP_MENU)
-        RenderBouncingArrows();
+    if (g_level_clear_step == LC_STEP_MENU)
+        render_bouncing_arrows();
 }
-void dScStage_c::LC_Update() {
-    if (sMenuHighlightDelay != 0) {
-        sMenuHighlightDelay = sMenuHighlightDelay - gFrameStep;
-        if (sMenuHighlightDelay == 0)
-            dScStage_c::UpdateMenuButtons(0);
+void dScStage_c::lc_update() {
+    if (s_menu_highlight_delay != 0) {
+        s_menu_highlight_delay = s_menu_highlight_delay - g_frame_step;
+        if (s_menu_highlight_delay == 0)
+            dScStage_c::update_menu_buttons(0);
     }
-    if (sMenuWaitTimer != 0) {
-        sMenuWaitTimer = sMenuWaitTimer - gFrameStep;
+    if (s_menu_wait_timer != 0) {
+        s_menu_wait_timer = s_menu_wait_timer - g_frame_step;
         return;
     }
 
-    switch (gLevelClearStep) {
+    switch (g_level_clear_step) {
     case LC_STEP_INIT:
         G2S_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x6800,
                           GX_BG_CHARBASE_0x00000, GX_BG_EXTPLTT_01);
-        Message::DisplayLevelClearText(MSG_LEVEL_CLEAR, SublevelToLevel(gLastCourseSublevel));
-        sMenuButtonTileOffsets[0] = MENU_ROW_TILES(MENU_TOP_3_BUTTONS, 0);
-        sMenuButtonTileOffsets[1] = MENU_ROW_TILES(MENU_TOP_3_BUTTONS, 1);
-        sMenuButtonTileOffsets[LC_BUTTON_NO_SAVE] = MENU_ROW_TILES(MENU_TOP_3_BUTTONS, LC_BUTTON_NO_SAVE);
-        sNumMenuButtons = LC_NUM_BUTTONS;
-        sLevelClearNewRecord = 0;
-        sSelectedMenuButton = 0;
-        dScStage_c::UpdateMenuButtons(1);
-        SetBg3Offset(0, 0);
-        gMainScreenLayers |= DISPLAY_LAYER_BG3;
-        sLevelClearCoinCount = 0;
-        gLevelClearStep = LC_STEP_COUNT_COINS;
-        sStopMusicDuringFade = 0;
-        if (gNumCoins[0] != 0)
+        Message::display_level_clear_text(MSG_LEVEL_CLEAR, sublevel_to_level(g_last_course_sublevel));
+        s_menu_button_tile_offsets[0] = MENU_ROW_TILES(MENU_TOP_3_BUTTONS, 0);
+        s_menu_button_tile_offsets[1] = MENU_ROW_TILES(MENU_TOP_3_BUTTONS, 1);
+        s_menu_button_tile_offsets[LC_BUTTON_NO_SAVE] = MENU_ROW_TILES(MENU_TOP_3_BUTTONS, LC_BUTTON_NO_SAVE);
+        s_num_menu_buttons = LC_NUM_BUTTONS;
+        s_level_clear_new_record = 0;
+        s_selected_menu_button = 0;
+        dScStage_c::update_menu_buttons(1);
+        set_bg3_offset(0, 0);
+        g_main_screen_layers |= DISPLAY_LAYER_BG3;
+        s_level_clear_coin_count = 0;
+        g_level_clear_step = LC_STEP_COUNT_COINS;
+        s_stop_music_during_fade = 0;
+        if (g_num_coins[0] != 0)
             return;
-        if (gNewStarCollected != 0) {
-            Sound::PlaySub(NCS_BGM_HISCORE, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(21.4), 0);
-            sStopMusicDuringFade = 1;
+        if (g_new_star_collected != 0) {
+            Sound::play_sub(NCS_BGM_HISCORE, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(21.4), 0);
+            s_stop_music_during_fade = 1;
         }
-        sMenuWaitTimer = LC_COINS_DONE_WAIT_FRAMES;
+        s_menu_wait_timer = LC_COINS_DONE_WAIT_FRAMES;
         return;
     case LC_STEP_COUNT_COINS: {
-        int level = SublevelToLevel(gLastCourseSublevel);
-        if (gNumCoins[0] > sLevelClearCoinCount) {
-            sLevelClearCoinCount += 1;
-            if (sLevelClearCoinCount % COINS_PER_LIFE == 0) {
-                GiveLives(1);
-                Sound::PlayBank3_2D(NCS_SE_SCT_1UP);
+        int level = sublevel_to_level(g_last_course_sublevel);
+        if (g_num_coins[0] > s_level_clear_coin_count) {
+            s_level_clear_coin_count += 1;
+            if (s_level_clear_coin_count % COINS_PER_LIFE == 0) {
+                give_lives(1);
+                Sound::play_bank3_2_d(NCS_SE_SCT_1UP);
             }
-            if (gNumCoins[0] == sLevelClearCoinCount) {
-                if (gNewStarCollected != 0) {
-                    Sound::PlaySub(NCS_BGM_HISCORE, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(21.4), 0);
-                    sStopMusicDuringFade = 1;
+            if (g_num_coins[0] == s_level_clear_coin_count) {
+                if (g_new_star_collected != 0) {
+                    Sound::play_sub(NCS_BGM_HISCORE, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(21.4), 0);
+                    s_stop_music_during_fade = 1;
                 }
-                sMenuWaitTimer = LC_COINS_DONE_WAIT_FRAMES;
+                s_menu_wait_timer = LC_COINS_DONE_WAIT_FRAMES;
                 if (level < COURSE_KOOPA1) {
-                    u8 coins = sLevelClearCoinCount;
-                    if (SaveData::GetCoinRecord(level) >= coins)
+                    u8 coins = s_level_clear_coin_count;
+                    if (SaveData::get_coin_record(level) >= coins)
                         return;
-                    SaveData::SetCoinRecordIfHigher(level, coins);
-                    sLevelClearNewRecord = 1;
-                    Sound_PlayBank2_2D(NCS_SE_SYS_HIGH_SCORE);
+                    SaveData::set_coin_record_if_higher(level, coins);
+                    s_level_clear_new_record = 1;
+                    sound_play_bank2_2_d(NCS_SE_SYS_HIGH_SCORE);
                     return;
                 }
                 if (level < COURSE_KOOPA1)
                     return;
                 if (level >= COURSE_PEACH_SLIDER)
                     return;
-                Sound_PlayBank2_2D(NCS_SE_SYS_HIGH_SCORE);
-                Sound::PlaySub(NCS_BGM_HISCORE, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(21.4), 0);
-                sStopMusicDuringFade = 1;
+                sound_play_bank2_2_d(NCS_SE_SYS_HIGH_SCORE);
+                Sound::play_sub(NCS_BGM_HISCORE, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(21.4), 0);
+                s_stop_music_during_fade = 1;
                 return;
             }
-            Sound_PlayBank2_2D(NCS_SE_SYS_COUNTUP);
+            sound_play_bank2_2_d(NCS_SE_SYS_COUNTUP);
             return;
         }
-        if (sLevelClearCoinCount == 0 && level >= COURSE_KOOPA1 && level < COURSE_PEACH_SLIDER) {
-            Sound::PlaySub(NCS_BGM_HISCORE, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(21.4), 0);
-            sStopMusicDuringFade = 1;
+        if (s_level_clear_coin_count == 0 && level >= COURSE_KOOPA1 && level < COURSE_PEACH_SLIDER) {
+            Sound::play_sub(NCS_BGM_HISCORE, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(21.4), 0);
+            s_stop_music_during_fade = 1;
         }
-        sMenuWaitTimer = LC_MENU_WAIT_FRAMES;
-        gNumCoins[0] = 0;
-        gLevelClearStep = LC_STEP_MENU_INIT;
+        s_menu_wait_timer = LC_MENU_WAIT_FRAMES;
+        g_num_coins[0] = 0;
+        g_level_clear_step = LC_STEP_MENU_INIT;
         return;
     }
     case LC_STEP_MENU_INIT: {
         int t6;
         int t5;
-        if (SublevelToLevel(gCurrentSublevel) == COURSE_CASTLE) {
+        if (sublevel_to_level(g_current_sublevel) == COURSE_CASTLE) {
             G2_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16,
                                  GX_BG_SCRBASE_0x9000, GX_BG_CHARBASE_0x10000);
         } else {
             G2_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16,
                                  GX_BG_SCRBASE_0x8000, GX_BG_CHARBASE_0x10000);
         }
-        gNumCoins[0] = 0;
-        t6 = gMainScreenLayers ^ (DISPLAY_LAYER_BG3 | DISPLAY_LAYER_OBJ);
-        t5 = gSubScreenLayers ^ DISPLAY_LAYER_OBJ;
-        SetBg2Offset(0, 0);
-        SetSubBg0Offset(0, 0);
-        SetSubBg1Offset(0, 0);
-        gMainScreenLayers |= DISPLAY_LAYER_BG2;
-        gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1;
+        g_num_coins[0] = 0;
+        t6 = g_main_screen_layers ^ (DISPLAY_LAYER_BG3 | DISPLAY_LAYER_OBJ);
+        t5 = g_sub_screen_layers ^ DISPLAY_LAYER_OBJ;
+        set_bg2_offset(0, 0);
+        set_sub_bg0_offset(0, 0);
+        set_sub_bg1_offset(0, 0);
+        g_main_screen_layers |= DISPLAY_LAYER_BG2;
+        g_sub_screen_layers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1;
         G2_SetBlendBrightness(t6 | BLEND_PLANE_BACKDROP, -MENU_BACKGROUND_DIM);
         G2S_SetBlendBrightness(t5 | BLEND_PLANE_BACKDROP, -MENU_BACKGROUND_DIM);
-        gLevelClearStep = LC_STEP_MENU;
+        g_level_clear_step = LC_STEP_MENU;
         return;
     }
     case LC_STEP_MENU: {
         {
             int touched = 0;
-            u8 slot = gActivePlayerSlot;
-            if (gTouchInfo[slot].held != 0) {
-                if (gTouchInfo[slot].edge != 0)
+            u8 slot = g_active_player_slot;
+            if (g_touch_info[slot].held != 0) {
+                if (g_touch_info[slot].edge != 0)
                     touched = 1;
             }
             if (!touched) {
-                if (IsButtonInputValid() == 0)
+                if (is_button_input_valid() == 0)
                     return;
             }
         }
         {
-            u8 slot = gActivePlayerSlot;
-            if (((u8)(gTouchInfo[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(gTouchInfo[slot].y - MENU_ROW_Y(MENU_TOP_3_BUTTONS, 0)) < MENU_BUTTON_HEIGHT) ||
-                (sSelectedMenuButton == LC_BUTTON_SAVE_CONTINUE && IsButtonInputValid() != 0)) {
-                if (sSelectedMenuButton == LC_BUTTON_SAVE_CONTINUE)
-                    sMenuHighlightDelay = gFrameStep << 2;
-                sSelectedMenuButton = LC_BUTTON_SAVE_CONTINUE;
-                dScStage_c::UpdateMenuButtons(0);
-                sMenuWaitTimer = gFrameStep << 3;
-                Sound_PlayBank2_2D(NCS_SE_SYS_CLEAR_SAVE);
-                gLevelClearStep = LC_STEP_SAVE_INIT;
-                if ((u8)(gTouchInfo[gActivePlayerSlot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH)
-                    return;
-                return;
-            }
-        }
-        {
-            u8 slot = gActivePlayerSlot;
-            if (((u8)(gTouchInfo[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(gTouchInfo[slot].y - MENU_ROW_Y(MENU_TOP_3_BUTTONS, 1)) < MENU_BUTTON_HEIGHT) ||
-                (sSelectedMenuButton == LC_BUTTON_SAVE_QUIT && IsButtonInputValid() != 0)) {
-                if (sSelectedMenuButton == LC_BUTTON_SAVE_QUIT)
-                    sMenuHighlightDelay = gFrameStep << 2;
-                sSelectedMenuButton = LC_BUTTON_SAVE_QUIT;
-                dScStage_c::UpdateMenuButtons(0);
-                sMenuWaitTimer = gFrameStep << 3;
-                Sound_PlayBank2_2D(NCS_SE_SYS_CLEAR_SAVE_QUIT);
-                gLevelClearStep = LC_STEP_SAVE_INIT;
-                if ((u8)(gTouchInfo[gActivePlayerSlot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH)
+            u8 slot = g_active_player_slot;
+            if (((u8)(g_touch_info[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(g_touch_info[slot].y - MENU_ROW_Y(MENU_TOP_3_BUTTONS, 0)) < MENU_BUTTON_HEIGHT) ||
+                (s_selected_menu_button == LC_BUTTON_SAVE_CONTINUE && is_button_input_valid() != 0)) {
+                if (s_selected_menu_button == LC_BUTTON_SAVE_CONTINUE)
+                    s_menu_highlight_delay = g_frame_step << 2;
+                s_selected_menu_button = LC_BUTTON_SAVE_CONTINUE;
+                dScStage_c::update_menu_buttons(0);
+                s_menu_wait_timer = g_frame_step << 3;
+                sound_play_bank2_2_d(NCS_SE_SYS_CLEAR_SAVE);
+                g_level_clear_step = LC_STEP_SAVE_INIT;
+                if ((u8)(g_touch_info[g_active_player_slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH)
                     return;
                 return;
             }
         }
         {
-            u8 slot = gActivePlayerSlot;
-            if (!((u8)(gTouchInfo[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(gTouchInfo[slot].y - MENU_ROW_Y(MENU_TOP_3_BUTTONS, LC_BUTTON_NO_SAVE)) < MENU_BUTTON_HEIGHT) &&
-                (sSelectedMenuButton != LC_BUTTON_NO_SAVE || IsButtonInputValid() == 0))
+            u8 slot = g_active_player_slot;
+            if (((u8)(g_touch_info[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(g_touch_info[slot].y - MENU_ROW_Y(MENU_TOP_3_BUTTONS, 1)) < MENU_BUTTON_HEIGHT) ||
+                (s_selected_menu_button == LC_BUTTON_SAVE_QUIT && is_button_input_valid() != 0)) {
+                if (s_selected_menu_button == LC_BUTTON_SAVE_QUIT)
+                    s_menu_highlight_delay = g_frame_step << 2;
+                s_selected_menu_button = LC_BUTTON_SAVE_QUIT;
+                dScStage_c::update_menu_buttons(0);
+                s_menu_wait_timer = g_frame_step << 3;
+                sound_play_bank2_2_d(NCS_SE_SYS_CLEAR_SAVE_QUIT);
+                g_level_clear_step = LC_STEP_SAVE_INIT;
+                if ((u8)(g_touch_info[g_active_player_slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH)
+                    return;
                 return;
-            if (sSelectedMenuButton == LC_BUTTON_NO_SAVE)
-                sMenuHighlightDelay = gFrameStep << 2;
-            sSelectedMenuButton = LC_BUTTON_NO_SAVE;
-            dScStage_c::UpdateMenuButtons(0);
-            sMenuWaitTimer = gFrameStep << 3;
-            Sound_PlayBank2_2D(NCS_SE_SYS_CLEAR_NOSAVE);
-            gLevelClearStep = LC_STEP_CLOSE;
-            if ((u8)(gTouchInfo[gActivePlayerSlot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH)
+            }
+        }
+        {
+            u8 slot = g_active_player_slot;
+            if (!((u8)(g_touch_info[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(g_touch_info[slot].y - MENU_ROW_Y(MENU_TOP_3_BUTTONS, LC_BUTTON_NO_SAVE)) < MENU_BUTTON_HEIGHT) &&
+                (s_selected_menu_button != LC_BUTTON_NO_SAVE || is_button_input_valid() == 0))
+                return;
+            if (s_selected_menu_button == LC_BUTTON_NO_SAVE)
+                s_menu_highlight_delay = g_frame_step << 2;
+            s_selected_menu_button = LC_BUTTON_NO_SAVE;
+            dScStage_c::update_menu_buttons(0);
+            s_menu_wait_timer = g_frame_step << 3;
+            sound_play_bank2_2_d(NCS_SE_SYS_CLEAR_NOSAVE);
+            g_level_clear_step = LC_STEP_CLOSE;
+            if ((u8)(g_touch_info[g_active_player_slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH)
                 return;
             return;
         }
@@ -1139,47 +1139,47 @@ void dScStage_c::LC_Update() {
     case LC_STEP_SAVE_INIT:
         G2S_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x7000,
                           GX_BG_CHARBASE_0x00000, GX_BG_EXTPLTT_01);
-        gLevelClearStep = LC_STEP_SAVING;
-        gMainScreenLayers &= ~DISPLAY_LAYER_BG2;
-        Message::DisplaySaveStatusText(MSG_SAVING);
-        sSaveMenuTimer = SAVE_STATUS_FRAMES;
+        g_level_clear_step = LC_STEP_SAVING;
+        g_main_screen_layers &= ~DISPLAY_LAYER_BG2;
+        Message::display_save_status_text(MSG_SAVING);
+        s_save_menu_timer = SAVE_STATUS_FRAMES;
         return;
     case LC_STEP_SAVING:
-        if (sSaveMenuTimer == 0)
+        if (s_save_menu_timer == 0)
             return;
-        if (sSaveMenuTimer == SAVE_STATUS_FRAMES) {
-            SaveData::SaveCurrentFile();
-        } else if (sSaveMenuTimer == SAVE_STATUS_FRAMES / 2) {
-            Message::DisplaySaveStatusText(MSG_SAVED);
+        if (s_save_menu_timer == SAVE_STATUS_FRAMES) {
+            SaveData::save_current_file();
+        } else if (s_save_menu_timer == SAVE_STATUS_FRAMES / 2) {
+            Message::display_save_status_text(MSG_SAVED);
         }
-        sSaveMenuTimer = sSaveMenuTimer - gFrameStep;
-        if (sSaveMenuTimer == 0)
-            gLevelClearStep = LC_STEP_CLOSE;
+        s_save_menu_timer = s_save_menu_timer - g_frame_step;
+        if (s_save_menu_timer == 0)
+            g_level_clear_step = LC_STEP_CLOSE;
         return;
     case LC_STEP_CLOSE:
-        if (sStopMusicDuringFade != 0) {
-            Sound::PlaySub(NCS_BGM_HISCORE, SOUND_VOLUME_MAX, 0, FX32_CONST(21.4), 0);
-            sStopMusicDuringFade = 0;
+        if (s_stop_music_during_fade != 0) {
+            Sound::play_sub(NCS_BGM_HISCORE, SOUND_VOLUME_MAX, 0, FX32_CONST(21.4), 0);
+            s_stop_music_during_fade = 0;
         }
-        gMainScreenLayers &= ~(DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3);
-        gSubScreenLayers &= ~(DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1);
+        g_main_screen_layers &= ~(DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3);
+        g_sub_screen_layers &= ~(DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1);
         G2_BlendNone();
-        if (sSelectedMenuButton != LC_BUTTON_SAVE_QUIT) {
-            gMeterCounterSlideState = COUNTER_SLIDE_OUT;
+        if (s_selected_menu_button != LC_BUTTON_SAVE_QUIT) {
+            g_meter_counter_slide_state = COUNTER_SLIDE_OUT;
         } else {
-            dScene_c::StartSceneFade(PROFILE_DSMT, 0, FADE_COLOR_BLACK);
-            gMeterCounterSlideState = COUNTER_SLIDE_IDLE;
-            Sound::StopLoadedMusic_Layer1(MUSIC_QUIT_FADE_FRAMES);
+            dScene_c::start_scene_fade(PROFILE_DSMT, 0, FADE_COLOR_BLACK);
+            g_meter_counter_slide_state = COUNTER_SLIDE_IDLE;
+            Sound::stop_loaded_music_layer1(MUSIC_QUIT_FADE_FRAMES);
             {
-                int t = gNextActorUpdateMask | ACTOR_UPDATE_MASK_STAGE_ENDING;
-                gNextActorUpdateMask = t;
-                gActorUpdateMask = t;
+                int t = g_next_actor_update_mask | ACTOR_UPDATE_MASK_STAGE_ENDING;
+                g_next_actor_update_mask = t;
+                g_actor_update_mask = t;
             }
         }
-        sSelectedMenuButton = 0;
-        gLevelClearStep = LC_STEP_INIT;
-        sLevelClearNewRecord = 0;
-        gLevelClearScreenActive = 0;
+        s_selected_menu_button = 0;
+        g_level_clear_step = LC_STEP_INIT;
+        s_level_clear_new_record = 0;
+        g_level_clear_screen_active = 0;
         return;
     default:
         return;
@@ -1188,69 +1188,69 @@ void dScStage_c::LC_Update() {
 
 #pragma opt_strength_reduction off
 
-void dScStage_c::CheckCameraInput() {
-    ControllerInput *cam = gControllerInputs;
-    if ((u8)(gVsExitScreenActive | (gGamePaused | gLevelClearScreenActive)) == 0 && gMsgBoxOpen == 0) {
+void dScStage_c::check_camera_input() {
+    ControllerInput *cam = g_controller_inputs;
+    if ((u8)(g_vs_exit_screen_active | (g_game_paused | g_level_clear_screen_active)) == 0 && g_msg_box_open == 0) {
         int i = 0;
-        int n1 = gNumPlayers;
+        int n1 = g_num_players;
         if (n1 > 0) {
-            u8 *st = gCameraPressState;
+            u8 *st = g_camera_press_state;
             do {
                 cam->pressed = 0;
                 cam->held = 0;
-                if (gTouchInfo[i].held != 0) {
-                    if (gCamera->mFlags & CAMERA_FLAG_USER_TURN) {
-                        u8 state = gControllerInputs[i].mode;
-                        if ((state == CONTROLLER_MODE_STANDARD && ((gTouchInfo[i].x <= 88 && gTouchInfo[i].y >= 138) ||
-                                            (gTouchInfo[i].x >= 167 && gTouchInfo[i].y >= 138))) ||
-                            (state == CONTROLLER_MODE_DUAL_HAND && gTouchInfo[i].x >= 167 && gTouchInfo[i].y >= 154)) {
-                            if (IsTouchJustBegun(i) || *st == CAMERA_TOUCH_ARROWS) {
+                if (g_touch_info[i].held != 0) {
+                    if (g_camera->m_flags & CAMERA_FLAG_USER_TURN) {
+                        u8 state = g_controller_inputs[i].mode;
+                        if ((state == CONTROLLER_MODE_STANDARD && ((g_touch_info[i].x <= 88 && g_touch_info[i].y >= 138) ||
+                                            (g_touch_info[i].x >= 167 && g_touch_info[i].y >= 138))) ||
+                            (state == CONTROLLER_MODE_DUAL_HAND && g_touch_info[i].x >= 167 && g_touch_info[i].y >= 154)) {
+                            if (is_touch_just_begun(i) || *st == CAMERA_TOUCH_ARROWS) {
                                 u16 mask;
-                                if ((state == CONTROLLER_MODE_STANDARD && gTouchInfo[i].x < 43) ||
-                                    (gTouchInfo[i].x >= 167 && gTouchInfo[i].x < 209))
+                                if ((state == CONTROLLER_MODE_STANDARD && g_touch_info[i].x < 43) ||
+                                    (g_touch_info[i].x >= 167 && g_touch_info[i].x < 209))
                                     mask = PAD_BUTTON_L;
-                                else if ((state == CONTROLLER_MODE_STANDARD && gTouchInfo[i].x >= 48 &&
-                                          gTouchInfo[i].x <= 88) ||
-                                         gTouchInfo[i].x >= 214)
+                                else if ((state == CONTROLLER_MODE_STANDARD && g_touch_info[i].x >= 48 &&
+                                          g_touch_info[i].x <= 88) ||
+                                         g_touch_info[i].x >= 214)
                                     mask = PAD_BUTTON_R;
                                 else {
-                                    mask = sCameraTouchMasks[i];
+                                    mask = s_camera_touch_masks[i];
                                     if (mask == 0)
                                         mask = PAD_BUTTON_L;
                                 }
-                                if (IsTouchJustBegun(i))
+                                if (is_touch_just_begun(i))
                                     cam->pressed |= mask;
                                 else
-                                    cam->pressed |= mask & (mask ^ sCameraTouchMasks[i]);
-                                sCameraTouchMasks[i] = mask;
+                                    cam->pressed |= mask & (mask ^ s_camera_touch_masks[i]);
+                                s_camera_touch_masks[i] = mask;
                                 cam->held |= mask;
                                 *st = CAMERA_TOUCH_ARROWS;
                             }
                         } else if (*st == CAMERA_TOUCH_ARROWS) {
                             *st = CAMERA_TOUCH_NONE;
-                            sCameraTouchMasks[i] = 0;
+                            s_camera_touch_masks[i] = 0;
                         }
                     }
                 } else {
                     if (*st == CAMERA_TOUCH_ARROWS)
                         *st = CAMERA_TOUCH_NONE;
-                    sCameraTouchMasks[i] = 0;
+                    s_camera_touch_masks[i] = 0;
                 }
                 {
-                    u8 state2 = gControllerInputs[i].mode;
+                    u8 state2 = g_controller_inputs[i].mode;
                     if (state2 != CONTROLLER_MODE_STANDARD) {
-                        if (IsTouchJustBegun(i) &&
-                            ((state2 == CONTROLLER_MODE_TOUCH && gTouchInfo[i].x >= 215 && gTouchInfo[i].y >= 141) ||
-                             (state2 == CONTROLLER_MODE_DUAL_HAND && gTouchInfo[i].x >= 215 && gTouchInfo[i].y >= 115 &&
-                              gTouchInfo[i].y < 151))) {
-                            gZoomButtonActiveTimer = ZOOM_BUTTON_ACTIVE_FRAMES;
+                        if (is_touch_just_begun(i) &&
+                            ((state2 == CONTROLLER_MODE_TOUCH && g_touch_info[i].x >= 215 && g_touch_info[i].y >= 141) ||
+                             (state2 == CONTROLLER_MODE_DUAL_HAND && g_touch_info[i].x >= 215 && g_touch_info[i].y >= 115 &&
+                              g_touch_info[i].y < 151))) {
+                            g_zoom_button_active_timer = ZOOM_BUTTON_ACTIVE_FRAMES;
                             cam->pressed |= PLAYER_INPUT_CAMERA_VIEW;
                             *st = CAMERA_TOUCH_ZOOM;
                             cam->touching = 0;
                         } else if (*st == CAMERA_TOUCH_ZOOM) {
-                            if ((state2 == CONTROLLER_MODE_TOUCH && gTouchInfo[i].x >= 213 && gTouchInfo[i].y >= 141) ||
-                                (state2 == CONTROLLER_MODE_DUAL_HAND && gTouchInfo[i].x >= 213 && gTouchInfo[i].y >= 115 &&
-                                 gTouchInfo[i].y < 151)) {
+                            if ((state2 == CONTROLLER_MODE_TOUCH && g_touch_info[i].x >= 213 && g_touch_info[i].y >= 141) ||
+                                (state2 == CONTROLLER_MODE_DUAL_HAND && g_touch_info[i].x >= 213 && g_touch_info[i].y >= 115 &&
+                                 g_touch_info[i].y < 151)) {
                                 cam->touching = 0;
                             } else {
                                 *st = CAMERA_TOUCH_NONE;
@@ -1261,14 +1261,14 @@ void dScStage_c::CheckCameraInput() {
                 i++;
                 cam++;
                 st++;
-            } while (i < gNumPlayers);
+            } while (i < g_num_players);
         }
     } else {
         int i = 0;
         u8 *st;
-        int n = gNumPlayers;
+        int n = g_num_players;
         if (n > 0) {
-            st = gCameraPressState;
+            st = g_camera_press_state;
             do {
                 cam->pressed = 0;
                 cam->held = 0;
@@ -1281,13 +1281,13 @@ void dScStage_c::CheckCameraInput() {
     }
 }
 #pragma opt_strength_reduction on
-void dScStage_c::RenderNumber(unsigned char num, int x, int y, bool b, int p5) {
+void dScStage_c::render_number(unsigned char num, int x, int y, bool b, int p5) {
     int leading = 0;
     Matrix2x2 *mtx = 0;
     int i;
 
     for (i = 0; i < RENDER_NUMBER_MAX_DIGITS; i++) {
-        int digit = num / sDecimalDivisors[i];
+        int digit = num / s_decimal_divisors[i];
         if (digit != 0 || leading != 0 || i == RENDER_NUMBER_MAX_DIGITS - 1) {
             if (b == 0) {
                 OAM::Render(true, OAM::NUMBERS[digit], x, y, p5, -1, mtx);
@@ -1297,52 +1297,52 @@ void dScStage_c::RenderNumber(unsigned char num, int x, int y, bool b, int p5) {
             leading = 1;
             x += RENDER_NUMBER_DIGIT_WIDTH;
         }
-        num = num % sDecimalDivisors[i];
+        num = num % s_decimal_divisors[i];
     }
 }
-void dScStage_c::PS_Render() {
-    if (CanLocalPlayerPause() != 0 && gPlayerHealth[gLocalPlayerId] != 0 && sPauseState != PAUSE_STATE_NO_MENU &&
-        sPauseState != PAUSE_STATE_SAVE_INIT && sPauseState != PAUSE_STATE_SAVING && (sPauseState < (unsigned)PAUSE_STATE_CONTROLS_INIT || sPauseState > (unsigned)PAUSE_STATE_CONTROLS)) {
-        dScStage_c::RenderBouncingArrows();
+void dScStage_c::ps_render() {
+    if (can_local_player_pause() != 0 && g_player_health[g_local_player_id] != 0 && s_pause_state != PAUSE_STATE_NO_MENU &&
+        s_pause_state != PAUSE_STATE_SAVE_INIT && s_pause_state != PAUSE_STATE_SAVING && (s_pause_state < (unsigned)PAUSE_STATE_CONTROLS_INIT || s_pause_state > (unsigned)PAUSE_STATE_CONTROLS)) {
+        dScStage_c::render_bouncing_arrows();
     }
 
-    if (IsVsMode() && gSessionState == SESSION_NONE) {
+    if (IsVsMode() && g_session_state == SESSION_NONE) {
         OAM::Render(0, &OAM::VS_PAUSE, STAGE_SCREEN_CENTER_X, PAUSE_LABEL_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
-    } else if (sPauseState == PAUSE_STATE_CASTLE || (SublevelToLevel(gCurrentSublevel) == COURSE_CASTLE &&
-                                    (sPauseState < (unsigned)PAUSE_STATE_CONTROLS_INIT || sPauseState > (unsigned)PAUSE_STATE_CONTROLS))) {
+    } else if (s_pause_state == PAUSE_STATE_CASTLE || (sublevel_to_level(g_current_sublevel) == COURSE_CASTLE &&
+                                    (s_pause_state < (unsigned)PAUSE_STATE_CONTROLS_INIT || s_pause_state > (unsigned)PAUSE_STATE_CONTROLS))) {
         int star;
         unsigned char x;
-        unsigned char starCount;
+        unsigned char star_count;
         int shown;
         int missing;
         shown = 0;
         missing = 0;
-        starCount = CountStarsCollectedInLevelToDisplay(sPauseDisplayedCourse);
-        if (IsStarCollected(sPauseDisplayedCourse, 0) != 0) {
-            starCount -= 1;
+        star_count = count_stars_collected_in_level_to_display(s_pause_displayed_course);
+        if (is_star_collected(s_pause_displayed_course, 0) != 0) {
+            star_count -= 1;
         }
-        if (sPauseState == PAUSE_STATE_CASTLE && sCourseArrowsHidden == 0) {
-            if (sPressedPauseArrow == PAUSE_ARROW_PREV_PAGE) {
+        if (s_pause_state == PAUSE_STATE_CASTLE && s_course_arrows_hidden == 0) {
+            if (s_pressed_pause_arrow == PAUSE_ARROW_PREV_PAGE) {
                 OAM::Render(0, &OAM::ARROW_POINTING_LEFT, PAUSE_ARROW_LEFT_X_PRESSED, PAUSE_ARROW_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
-                OAM::RenderSub(&OAM::ARROW_POINTING_LEFT, PAUSE_ARROW_LEFT_X_PRESSED, PAUSE_ARROW_SUB_Y);
+                OAM::render_sub(&OAM::ARROW_POINTING_LEFT, PAUSE_ARROW_LEFT_X_PRESSED, PAUSE_ARROW_SUB_Y);
             } else {
                 OAM::Render(0, &OAM::ARROW_POINTING_LEFT, PAUSE_ARROW_LEFT_X, PAUSE_ARROW_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
-                OAM::RenderSub(&OAM::ARROW_POINTING_LEFT, PAUSE_ARROW_LEFT_X, PAUSE_ARROW_SUB_Y);
+                OAM::render_sub(&OAM::ARROW_POINTING_LEFT, PAUSE_ARROW_LEFT_X, PAUSE_ARROW_SUB_Y);
             }
-            if (sPressedPauseArrow == PAUSE_ARROW_NEXT_PAGE) {
+            if (s_pressed_pause_arrow == PAUSE_ARROW_NEXT_PAGE) {
                 OAM::Render(0, &OAM::ARROW_POINTING_RIGHT, PAUSE_ARROW_RIGHT_X_PRESSED, PAUSE_ARROW_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
-                OAM::RenderSub(&OAM::ARROW_POINTING_RIGHT, PAUSE_ARROW_RIGHT_X_PRESSED, PAUSE_ARROW_SUB_Y);
+                OAM::render_sub(&OAM::ARROW_POINTING_RIGHT, PAUSE_ARROW_RIGHT_X_PRESSED, PAUSE_ARROW_SUB_Y);
             } else {
                 OAM::Render(0, &OAM::ARROW_POINTING_RIGHT, PAUSE_ARROW_RIGHT_X, PAUSE_ARROW_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
-                OAM::RenderSub(&OAM::ARROW_POINTING_RIGHT, PAUSE_ARROW_RIGHT_X, PAUSE_ARROW_SUB_Y);
+                OAM::render_sub(&OAM::ARROW_POINTING_RIGHT, PAUSE_ARROW_RIGHT_X, PAUSE_ARROW_SUB_Y);
             }
         }
-        if (sPauseDisplayedCourse != PAUSE_PAGE_TOTAL) {
+        if (s_pause_displayed_course != PAUSE_PAGE_TOTAL) {
             x = STAR_ROW_X;
             star = 1;
-            if (starCount != 0) {
+            if (star_count != 0) {
                 do {
-                    if (IsStarCollected(sPauseDisplayedCourse, star) != 0) {
+                    if (is_star_collected(s_pause_displayed_course, star) != 0) {
                         OAM::Render(false, &OAM::MM_SMALL_STAR, x, STAR_ROW_Y, -1, -1, 0);
                         shown = (shown + 1) & 0xff;
                     } else {
@@ -1351,81 +1351,81 @@ void dScStage_c::PS_Render() {
                     }
                     x += STAR_ROW_STEP;
                     star += 1;
-                } while (shown != starCount);
+                } while (shown != star_count);
             }
-            if (missing == 0 && starCount != NUM_STARS_PER_COURSE) {
+            if (missing == 0 && star_count != NUM_STARS_PER_COURSE) {
                 OAM::Render(false, &OAM::SMALL_STAR_EMPTY, x, STAR_ROW_Y, -1, -1, 0);
             }
-            unsigned char coinRecord = SaveData::GetCoinRecord(sPauseDisplayedCourse);
+            unsigned char coin_record = SaveData::get_coin_record(s_pause_displayed_course);
             OAM::Render(false, &OAM::COIN, 112, 112, -1, -1, 0);
             OAM::Render(false, &OAM::TIMES, 128, 120, -1, -1, 0);
-            RenderNumber(coinRecord, 136, 112, 1, 8);
-            if (IsStarCollected(sPauseDisplayedCourse, 0) != 0) {
+            render_number(coin_record, 136, 112, 1, 8);
+            if (is_star_collected(s_pause_displayed_course, 0) != 0) {
                 OAM::Render(false, &OAM::MM_SMALL_STAR, 176, 120, -1, -1, 0);
             }
         } else {
             OAM::Render(false, &OAM::MM_SMALL_STAR, 112, 96, -1, -1, 0);
             OAM::Render(false, &OAM::TIMES, 128, 96, -1, -1, 0);
-            RenderNumber(CountStarsCollectedInLevelToDisplay(COURSE_CASTLE), 136, 88, 1, 8);
+            render_number(count_stars_collected_in_level_to_display(COURSE_CASTLE), 136, 88, 1, 8);
         }
-    } else if (gMainScreenLayers & DISPLAY_LAYER_BG3) {
-        if (sPauseDisplayedCourse < PAUSE_PAGE_TOTAL) {
-            unsigned char r4v = CountStarsCollectedInLevelToDisplay(sPauseDisplayedCourse);
+    } else if (g_main_screen_layers & DISPLAY_LAYER_BG3) {
+        if (s_pause_displayed_course < PAUSE_PAGE_TOTAL) {
+            unsigned char r4v = count_stars_collected_in_level_to_display(s_pause_displayed_course);
             OAM::Render(false, &OAM::MM_SMALL_STAR, 88, 140, -1, -1, 0);
             OAM::Render(false, &OAM::TIMES, 104, 140, -1, -1, 0);
-            RenderNumber(r4v, 112, 132, 1, 1);
-            unsigned char r4v2 = SaveData::GetCoinRecord(sPauseDisplayedCourse);
+            render_number(r4v, 112, 132, 1, 1);
+            unsigned char r4v2 = SaveData::get_coin_record(s_pause_displayed_course);
             OAM::Render(false, &OAM::COIN, 136, 132, -1, -1, 0);
             OAM::Render(false, &OAM::TIMES, 152, 140, -1, -1, 0);
-            RenderNumber(r4v2, 160, 132, 1, 1);
+            render_number(r4v2, 160, 132, 1, 1);
         }
-        if (sPauseState == PAUSE_STATE_NO_MENU) {
-            OAM::RenderSub(&OAM::PAUSE, STAGE_SCREEN_CENTER_X, 96);
+        if (s_pause_state == PAUSE_STATE_NO_MENU) {
+            OAM::render_sub(&OAM::PAUSE, STAGE_SCREEN_CENTER_X, 96);
         }
     }
 
-    unsigned char f248b = sPauseState;
+    unsigned char f248b = s_pause_state;
     if ((unsigned char)(f248b + (u8)-PAUSE_STATE_CONTROLS_INIT) <= PAUSE_STATE_CONTROLS - PAUSE_STATE_CONTROLS_INIT) {
-        if (sSelectedMenuButton == CONTROLS_ROW_OK_BACK) {
-            if (sBackButtonSelected == 0) {
-                if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH) {
-                    OAM::Render(true, &OAM::TINY_STAR, 70, ((sSelectedMenuButton * 5) + 6) * 8, -1,
+        if (s_selected_menu_button == CONTROLS_ROW_OK_BACK) {
+            if (s_back_button_selected == 0) {
+                if (get_owner_language() == OS_LANGUAGE_SPANISH) {
+                    OAM::Render(true, &OAM::TINY_STAR, 70, ((s_selected_menu_button * 5) + 6) * 8, -1,
                                 -1, 0);
-                } else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN) {
-                    OAM::Render(true, &OAM::TINY_STAR, 78, ((sSelectedMenuButton * 5) + 6) * 8, -1,
+                } else if (get_owner_language() == OS_LANGUAGE_GERMAN) {
+                    OAM::Render(true, &OAM::TINY_STAR, 78, ((s_selected_menu_button * 5) + 6) * 8, -1,
                                 -1, 0);
                 } else {
-                    OAM::Render(true, &OAM::TINY_STAR, 86, ((sSelectedMenuButton * 5) + 6) * 8, -1,
+                    OAM::Render(true, &OAM::TINY_STAR, 86, ((s_selected_menu_button * 5) + 6) * 8, -1,
                                 -1, 0);
                 }
             } else {
-                OAM::Render(true, &OAM::TINY_STAR, 206, ((sSelectedMenuButton * 5) + 6) * 8, -1, -1,
+                OAM::Render(true, &OAM::TINY_STAR, 206, ((s_selected_menu_button * 5) + 6) * 8, -1, -1,
                             0);
             }
         } else {
-            OAM::Render(true, &OAM::TINY_STAR, 38, ((sSelectedMenuButton * 5) + 6) * 8, -1, -1, 0);
+            OAM::Render(true, &OAM::TINY_STAR, 38, ((s_selected_menu_button * 5) + 6) * 8, -1, -1, 0);
         }
-        if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH) {
-            OAM::Render(0, gControllerModeTextsEs[sSelectedControllerMode], STAGE_SCREEN_CENTER_X, PAUSE_LABEL_Y, -1, -1, FX32_ONE,
+        if (get_owner_language() == OS_LANGUAGE_SPANISH) {
+            OAM::Render(0, g_controller_mode_texts_es[s_selected_controller_mode], STAGE_SCREEN_CENTER_X, PAUSE_LABEL_Y, -1, -1, FX32_ONE,
                         FX32_ONE, 0, -1);
             return;
         }
-        if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN) {
-            OAM::Render(0, gControllerModeTextsIt[sSelectedControllerMode], STAGE_SCREEN_CENTER_X, PAUSE_LABEL_Y, -1, -1, FX32_ONE,
+        if (get_owner_language() == OS_LANGUAGE_ITALIAN) {
+            OAM::Render(0, g_controller_mode_texts_it[s_selected_controller_mode], STAGE_SCREEN_CENTER_X, PAUSE_LABEL_Y, -1, -1, FX32_ONE,
                         FX32_ONE, 0, -1);
             return;
         }
-        if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN) {
-            OAM::Render(0, gControllerModeTextsDe[sSelectedControllerMode], STAGE_SCREEN_CENTER_X, PAUSE_LABEL_Y, -1, -1, FX32_ONE,
+        if (get_owner_language() == OS_LANGUAGE_GERMAN) {
+            OAM::Render(0, g_controller_mode_texts_de[s_selected_controller_mode], STAGE_SCREEN_CENTER_X, PAUSE_LABEL_Y, -1, -1, FX32_ONE,
                         FX32_ONE, 0, -1);
             return;
         }
-        if (GetOwnerLanguage() == OS_LANGUAGE_FRENCH) {
-            OAM::Render(0, gControllerModeTextsFr[sSelectedControllerMode], STAGE_SCREEN_CENTER_X, PAUSE_LABEL_Y, -1, -1, FX32_ONE,
+        if (get_owner_language() == OS_LANGUAGE_FRENCH) {
+            OAM::Render(0, g_controller_mode_texts_fr[s_selected_controller_mode], STAGE_SCREEN_CENTER_X, PAUSE_LABEL_Y, -1, -1, FX32_ONE,
                         FX32_ONE, 0, -1);
             return;
         }
-        OAM::Render(0, OAM::CONTROLLER_MODE_TEXTS[sSelectedControllerMode], STAGE_SCREEN_CENTER_X, PAUSE_LABEL_Y, -1, -1, FX32_ONE,
+        OAM::Render(0, OAM::CONTROLLER_MODE_TEXTS[s_selected_controller_mode], STAGE_SCREEN_CENTER_X, PAUSE_LABEL_Y, -1, -1, FX32_ONE,
                     FX32_ONE, 0, -1);
         return;
     }
@@ -1434,11 +1434,11 @@ void dScStage_c::PS_Render() {
         return;
     }
 
-    if (sSelectedMenuButton == OPTIONS_ROW_OK_BACK) {
-        if (sBackButtonSelected == 0) {
-            if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH) {
+    if (s_selected_menu_button == OPTIONS_ROW_OK_BACK) {
+        if (s_back_button_selected == 0) {
+            if (get_owner_language() == OS_LANGUAGE_SPANISH) {
                 OAM::Render(true, &OAM::TINY_STAR, 70, 168, -1, -1, 0);
-            } else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN) {
+            } else if (get_owner_language() == OS_LANGUAGE_GERMAN) {
                 OAM::Render(true, &OAM::TINY_STAR, 78, 168, -1, -1, 0);
             } else {
                 OAM::Render(true, &OAM::TINY_STAR, 86, 168, -1, -1, 0);
@@ -1447,55 +1447,55 @@ void dScStage_c::PS_Render() {
             OAM::Render(true, &OAM::TINY_STAR, 206, 168, -1, -1, 0);
         }
     } else {
-        OAM::Render(true, &OAM::TINY_STAR, 14, ((sSelectedMenuButton * 6) + 7) * 8, -1, -1, 0);
+        OAM::Render(true, &OAM::TINY_STAR, 14, ((s_selected_menu_button * 6) + 7) * 8, -1, -1, 0);
     }
 
-    if (sPressedPauseArrow == OPTIONS_ARROW_LEFT) {
+    if (s_pressed_pause_arrow == OPTIONS_ARROW_LEFT) {
         OAM::Render(true, &OAM::SMALL_ARROW_POINTING_LEFT, 98, 56, -1, -1, 0);
     } else {
         OAM::Render(true, &OAM::SMALL_ARROW_POINTING_LEFT, 100, 56, -1, -1, 0);
     }
 
-    if (sPressedPauseArrow == OPTIONS_ARROW_RIGHT) {
+    if (s_pressed_pause_arrow == OPTIONS_ARROW_RIGHT) {
         OAM::Render(true, &OAM::SMALL_ARROW_POINTING_RIGHT, 246, 56, -1, -1, 0);
         return;
     }
     OAM::Render(true, &OAM::SMALL_ARROW_POINTING_RIGHT, 244, 56, -1, -1, 0);
 }
 
-void dScStage_c::PS_UpdateOkAndBackButtons(bool b) {
+void dScStage_c::ps_update_ok_and_back_buttons(bool b) {
     int sl;
     int i;
     int base;
-    int normalPalette;
+    int normal_palette;
     int idx;
-    int highlightPalette;
+    int highlight_palette;
     int j;
 
-    if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH || GetOwnerLanguage() == OS_LANGUAGE_GERMAN)
+    if (get_owner_language() == OS_LANGUAGE_SPANISH || get_owner_language() == OS_LANGUAGE_GERMAN)
         base = NUM_OK_BACK_BUTTONS;
     else
         base = 0;
 
     for (i = 0; i < NUM_OK_BACK_BUTTONS; i++) {
-        highlightPalette = MENU_PLTT_HIGHLIGHT;
-        normalPalette = MENU_PLTT_NORMAL;
+        highlight_palette = MENU_PLTT_HIGHLIGHT;
+        normal_palette = MENU_PLTT_NORMAL;
 
         if (b) {
-            sl = normalPalette;
+            sl = normal_palette;
         } else {
             int v;
-            if (sNumMenuButtons == sSelectedMenuButton && sBackButtonSelected == i &&
-                sMenuHighlightDelay == 0)
-                v = highlightPalette;
+            if (s_num_menu_buttons == s_selected_menu_button && s_back_button_selected == i &&
+                s_menu_highlight_delay == 0)
+                v = highlight_palette;
             else
-                v = normalPalette;
+                v = normal_palette;
             sl = (u16)v;
         }
 
         idx = i + base;
-        u16 *scr = (u16 *)G2S_GetBG1ScrPtr() + sOkBackButtonTileOffsets[idx];
-        for (j = 0; j < sOkBackButtonTileWidths[idx]; j++) {
+        u16 *scr = (u16 *)G2S_GetBG1ScrPtr() + s_ok_back_button_tile_offsets[idx];
+        for (j = 0; j < s_ok_back_button_tile_widths[idx]; j++) {
             scr[0] = (scr[0] & BG_SCR_TILE_MASK) | sl;
             scr[BG_SCR_ROW_1] = (scr[BG_SCR_ROW_1] & BG_SCR_TILE_MASK) | sl;
             scr[BG_SCR_ROW_2] = (scr[BG_SCR_ROW_2] & BG_SCR_TILE_MASK) | sl;
@@ -1504,7 +1504,7 @@ void dScStage_c::PS_UpdateOkAndBackButtons(bool b) {
         }
     }
 }
-void dScStage_c::PS_UpdateSaveMenu(bool b) {
+void dScStage_c::ps_update_save_menu(bool b) {
     u16 v;
     int i;
     for (i = 0; i < SAVE_MENU_NUM_BUTTONS; i++) {
@@ -1514,13 +1514,13 @@ void dScStage_c::PS_UpdateSaveMenu(bool b) {
             v = MENU_PLTT_NORMAL;
         } else {
             unsigned int t;
-            if (sSelectedMenuButton == i && sMenuHighlightDelay == 0)
+            if (s_selected_menu_button == i && s_menu_highlight_delay == 0)
                 t = MENU_PLTT_HIGHLIGHT;
             else
                 t = MENU_PLTT_NORMAL;
             v = t;
         }
-        p = (u16 *)G2S_GetBG1ScrPtr() + sSaveMenuButtonTileOffsets[i];
+        p = (u16 *)G2S_GetBG1ScrPtr() + s_save_menu_button_tile_offsets[i];
         for (j = 0; j < SAVE_MENU_BUTTON_TILES; j++) {
             p[0] = (p[0] & BG_SCR_TILE_MASK) | v;
             p[BG_SCR_ROW_1] = (p[BG_SCR_ROW_1] & BG_SCR_TILE_MASK) | v;
@@ -1530,7 +1530,7 @@ void dScStage_c::PS_UpdateSaveMenu(bool b) {
         }
     }
 }
-void dScStage_c::PS_UpdateOptionsMenu() {
+void dScStage_c::ps_update_options_menu() {
     int i;
     int j;
     int counter;
@@ -1538,7 +1538,7 @@ void dScStage_c::PS_UpdateOptionsMenu() {
     u16 *scr;
     u16 v;
 
-    sel = (sSoundBoxFlashTimer != 0) ? OPTIONS_PLTT_BOX_NORMAL : OPTIONS_PLTT_BOX_HIGHLIGHT;
+    sel = (s_sound_box_flash_timer != 0) ? OPTIONS_PLTT_BOX_NORMAL : OPTIONS_PLTT_BOX_HIGHLIGHT;
     scr = (u16 *)G2S_GetBG1ScrPtr() + OPTIONS_SOUND_BOX_TILE_OFFSET;
     for (j = 0; j < OPTIONS_SOUND_BOX_TILES; j++) {
         scr[0] = (scr[0] & BG_SCR_TILE_MASK) | sel;
@@ -1549,8 +1549,8 @@ void dScStage_c::PS_UpdateOptionsMenu() {
     }
 
     for (j = 0; j < OPTIONS_NUM_ROWS; j++) {
-        scr = (u16 *)G2S_GetBG1ScrPtr() + sOptionsMenuButtonTileOffsets[j];
-        v = (sSelectedMenuButton == j) ? OPTIONS_PLTT_ROW_HIGHLIGHT : OPTIONS_PLTT_ROW_NORMAL;
+        scr = (u16 *)G2S_GetBG1ScrPtr() + s_options_menu_button_tile_offsets[j];
+        v = (s_selected_menu_button == j) ? OPTIONS_PLTT_ROW_HIGHLIGHT : OPTIONS_PLTT_ROW_NORMAL;
         counter = 0;
         for (; counter < OPTIONS_ROW_TILES; counter++) {
             scr[0] = (scr[0] & BG_SCR_TILE_MASK) | v;
@@ -1560,8 +1560,8 @@ void dScStage_c::PS_UpdateOptionsMenu() {
     }
 
     for (i = 0; i < OPTIONS_NUM_BACKLIGHT_BUTTONS; i++) {
-        scr = (u16 *)G2S_GetBG1ScrPtr() + sBacklightButtonTileOffsets[i];
-        v = (sSelectedBacklightButton == i && sBacklightFlashTimer == 0) ? OPTIONS_PLTT_BOX_HIGHLIGHT : OPTIONS_PLTT_BOX_NORMAL;
+        scr = (u16 *)G2S_GetBG1ScrPtr() + s_backlight_button_tile_offsets[i];
+        v = (s_selected_backlight_button == i && s_backlight_flash_timer == 0) ? OPTIONS_PLTT_BOX_HIGHLIGHT : OPTIONS_PLTT_BOX_NORMAL;
         counter = 0;
         for (; counter < OPTIONS_BACKLIGHT_BUTTON_TILES; counter++) {
             scr[0] = (scr[0] & BG_SCR_TILE_MASK) | v;
@@ -1572,15 +1572,15 @@ void dScStage_c::PS_UpdateOptionsMenu() {
         }
     }
 }
-void dScStage_c::UpdateMenuButtons(bool b) {
+void dScStage_c::update_menu_buttons(bool b) {
     int i;
-    for (i = 0; i < sNumMenuButtons; i++) {
+    for (i = 0; i < s_num_menu_buttons; i++) {
         unsigned int v;
         int j;
         u16 *p;
-        p = (u16 *)G2S_GetBG1ScrPtr() + sMenuButtonTileOffsets[i];
+        p = (u16 *)G2S_GetBG1ScrPtr() + s_menu_button_tile_offsets[i];
         if (b == 0) {
-            if (sSelectedMenuButton == i && sMenuHighlightDelay == 0) {
+            if (s_selected_menu_button == i && s_menu_highlight_delay == 0) {
                 v = MENU_PLTT_HIGHLIGHT;
             } else {
                 v = MENU_PLTT_NORMAL;
@@ -1590,8 +1590,8 @@ void dScStage_c::UpdateMenuButtons(bool b) {
         } else {
             v = MENU_PLTT_NORMAL;
         }
-        if (gGamePaused != GAME_PAUSE_NONE) {
-            u8 t = (sPauseState + (u8)-PAUSE_STATE_CONTROLS_INIT);
+        if (g_game_paused != GAME_PAUSE_NONE) {
+            u8 t = (s_pause_state + (u8)-PAUSE_STATE_CONTROLS_INIT);
             if (t <= PAUSE_STATE_CONTROLS - PAUSE_STATE_CONTROLS_INIT) {
                 v = (u16)(v + CONTROLS_PLTT_SHIFT);
             }
@@ -1606,84 +1606,84 @@ void dScStage_c::UpdateMenuButtons(bool b) {
     }
 }
 
-void dScStage_c::PS_Cleanup() {
-    if (sPausedDuringTimer) {
-        gRaceTimer.StartTimer();
-        sPausedDuringTimer = 0;
+void dScStage_c::ps_cleanup() {
+    if (s_paused_during_timer) {
+        g_race_timer.start_timer();
+        s_paused_during_timer = 0;
     }
-    gMainScreenLayers &= ~(DISPLAY_LAYER_BG1 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3);
-    gSubScreenLayers &= ~(DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1);
-    if (sStopMusicDuringFade == 0)
-        Sound::UnpauseMusic();
+    g_main_screen_layers &= ~(DISPLAY_LAYER_BG1 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3);
+    g_sub_screen_layers &= ~(DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1);
+    if (s_stop_music_during_fade == 0)
+        Sound::unpause_music();
     else
-        Sound::StopLoadedMusic_Layer1(MUSIC_FADE_FRAMES);
-    sPauseInputLockout = PAUSE_INPUT_LOCKOUT_FRAMES;
+        Sound::stop_loaded_music_layer1(MUSIC_FADE_FRAMES);
+    s_pause_input_lockout = PAUSE_INPUT_LOCKOUT_FRAMES;
     G2_BlendNone();
     G2S_BlendNone();
-    sStopMusicDuringFade = 0;
-    gGamePaused = GAME_PAUSE_NONE;
+    s_stop_music_during_fade = 0;
+    g_game_paused = GAME_PAUSE_NONE;
 }
-static inline int IsTouchPressed(u8 held, u8 slot) {
-    return held != 0 && gTouchInfo[slot].edge != 0;
+static inline int is_touch_pressed(u8 held, u8 slot) {
+    return held != 0 && g_touch_info[slot].edge != 0;
 }
 
 #pragma opt_common_subs off
-void dScStage_c::PS_Update() {
+void dScStage_c::ps_update() {
     u8 found;
     u8 changed;
     s32 pressed;
 
-    if (sPauseArrowPressTimer != 0) {
-        sPauseArrowPressTimer = sPauseArrowPressTimer - gFrameStep;
-        if (sPauseArrowPressTimer == 0)
-            sPressedPauseArrow = 0;
+    if (s_pause_arrow_press_timer != 0) {
+        s_pause_arrow_press_timer = s_pause_arrow_press_timer - g_frame_step;
+        if (s_pause_arrow_press_timer == 0)
+            s_pressed_pause_arrow = 0;
     }
-    if (sSoundBoxFlashTimer != 0) {
-        sSoundBoxFlashTimer = sSoundBoxFlashTimer - gFrameStep;
-        if (sSoundBoxFlashTimer == 0)
-            dScStage_c::PS_UpdateOptionsMenu();
+    if (s_sound_box_flash_timer != 0) {
+        s_sound_box_flash_timer = s_sound_box_flash_timer - g_frame_step;
+        if (s_sound_box_flash_timer == 0)
+            dScStage_c::ps_update_options_menu();
     }
-    if (sMenuHighlightDelay != 0) {
-        sMenuHighlightDelay = sMenuHighlightDelay - gFrameStep;
-        if (sMenuHighlightDelay == 0) {
-            u8 st = sPauseState;
+    if (s_menu_highlight_delay != 0) {
+        s_menu_highlight_delay = s_menu_highlight_delay - g_frame_step;
+        if (s_menu_highlight_delay == 0) {
+            u8 st = s_pause_state;
             if (st == PAUSE_STATE_CONTROLS || st == PAUSE_STATE_OPTIONS) {
-                if (sOkBackRowPressed != 0) {
-                    sOkBackRowPressed = 0;
-                    dScStage_c::PS_UpdateOkAndBackButtons(0);
+                if (s_ok_back_row_pressed != 0) {
+                    s_ok_back_row_pressed = 0;
+                    dScStage_c::ps_update_ok_and_back_buttons(0);
                 } else if (st == PAUSE_STATE_CONTROLS) {
-                    dScStage_c::UpdateMenuButtons(0);
+                    dScStage_c::update_menu_buttons(0);
                 }
             } else if ((u8)(st + (u8)-PAUSE_STATE_DONT_SAVE) <= PAUSE_STATE_DONT_SAVE_DONE - PAUSE_STATE_DONT_SAVE) {
-                dScStage_c::PS_UpdateSaveMenu(0);
+                dScStage_c::ps_update_save_menu(0);
             } else {
-                dScStage_c::UpdateMenuButtons(0);
+                dScStage_c::update_menu_buttons(0);
             }
         }
     }
-    if (sBacklightFlashTimer != 0) {
-        sBacklightFlashTimer = sBacklightFlashTimer - gFrameStep;
-        if (sBacklightFlashTimer == 0)
-            dScStage_c::PS_UpdateOptionsMenu();
+    if (s_backlight_flash_timer != 0) {
+        s_backlight_flash_timer = s_backlight_flash_timer - g_frame_step;
+        if (s_backlight_flash_timer == 0)
+            dScStage_c::ps_update_options_menu();
     }
-    if (sOptionsRepaintTimer != 0) {
-        sOptionsRepaintTimer = sOptionsRepaintTimer - gFrameStep;
-        if (sOptionsRepaintTimer == 0)
-            dScStage_c::PS_UpdateOptionsMenu();
+    if (s_options_repaint_timer != 0) {
+        s_options_repaint_timer = s_options_repaint_timer - g_frame_step;
+        if (s_options_repaint_timer == 0)
+            dScStage_c::ps_update_options_menu();
     }
-    if (sMenuWaitTimer != 0) {
-        sMenuWaitTimer = sMenuWaitTimer - gFrameStep;
+    if (s_menu_wait_timer != 0) {
+        s_menu_wait_timer = s_menu_wait_timer - g_frame_step;
         return;
     }
 
     {
-        u8 nxt = sNextPauseState;
-        u8 cur = sPauseState;
+        u8 nxt = s_next_pause_state;
+        u8 cur = s_pause_state;
         if (cur != nxt)
-            sPauseState = nxt;
+            s_pause_state = nxt;
     }
 
-    switch (sPauseState) {
+    switch (s_pause_state) {
     case PAUSE_STATE_CASTLE_INIT: {
         u8 i;
         G2S_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x6000,
@@ -1694,121 +1694,121 @@ void dScStage_c::PS_Update() {
                              GX_BG_CHARBASE_0x10000);
         i = 0;
         do {
-            if (CountStarsCollectedInLevelToDisplay(i) != 0)
+            if (count_stars_collected_in_level_to_display(i) != 0)
                 break;
             i = (i + 1);
         } while (i < PAUSE_PAGE_TOTAL);
         if (i == PAUSE_PAGE_TOTAL) {
-            sPauseDisplayedCourse = i;
-            sCourseArrowsHidden = 1;
+            s_pause_displayed_course = i;
+            s_course_arrows_hidden = 1;
         } else {
-            if (SublevelToLevel(gLastCourseSublevel) >= COURSE_KOOPA1) {
-                sPauseDisplayedCourse = COURSE_KOOPA1;
+            if (sublevel_to_level(g_last_course_sublevel) >= COURSE_KOOPA1) {
+                s_pause_displayed_course = COURSE_KOOPA1;
             } else {
-                sPauseDisplayedCourse = SublevelToLevel(gLastCourseSublevel);
+                s_pause_displayed_course = sublevel_to_level(g_last_course_sublevel);
             }
-            sCourseArrowsHidden = 0;
+            s_course_arrows_hidden = 0;
         }
-        Message::Display(sCourseNameMessageIds[sPauseDisplayedCourse]);
-        sMenuButtonTileOffsets[0] = MENU_ROW_TILES(MENU_TOP_CASTLE_PAGE, 0);
-        sMenuButtonTileOffsets[1] = MENU_ROW_TILES(MENU_TOP_CASTLE_PAGE, 1);
-        sMenuButtonTileOffsets[PAUSE_BUTTON_OPTIONS] = MENU_ROW_TILES(MENU_TOP_CASTLE_PAGE, PAUSE_BUTTON_OPTIONS);
-        sMenuButtonTileOffsets[PAUSE_BUTTON_QUIT] = MENU_ROW_TILES(MENU_TOP_CASTLE_PAGE, PAUSE_BUTTON_QUIT);
-        sNumMenuButtons = PAUSE_NUM_BUTTONS;
-        sSelectedMenuButton = 0;
-        dScStage_c::UpdateMenuButtons(1);
-        sOkBackRowPressed = 0;
-        dScStage_c::PS_UpdateOkAndBackButtons(1);
-        SetBg1Offset(0, 0);
-        SetBg2Offset(0, 0);
-        SetBg3Offset(0, 0);
-        SetSubBg0Offset(0, 0);
-        SetSubBg1Offset(0, 0);
-        gMainScreenLayers |= DISPLAY_LAYER_BG1 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3;
-        gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1;
-        sNextPauseState = PAUSE_STATE_CASTLE;
+        Message::Display(s_course_name_message_ids[s_pause_displayed_course]);
+        s_menu_button_tile_offsets[0] = MENU_ROW_TILES(MENU_TOP_CASTLE_PAGE, 0);
+        s_menu_button_tile_offsets[1] = MENU_ROW_TILES(MENU_TOP_CASTLE_PAGE, 1);
+        s_menu_button_tile_offsets[PAUSE_BUTTON_OPTIONS] = MENU_ROW_TILES(MENU_TOP_CASTLE_PAGE, PAUSE_BUTTON_OPTIONS);
+        s_menu_button_tile_offsets[PAUSE_BUTTON_QUIT] = MENU_ROW_TILES(MENU_TOP_CASTLE_PAGE, PAUSE_BUTTON_QUIT);
+        s_num_menu_buttons = PAUSE_NUM_BUTTONS;
+        s_selected_menu_button = 0;
+        dScStage_c::update_menu_buttons(1);
+        s_ok_back_row_pressed = 0;
+        dScStage_c::ps_update_ok_and_back_buttons(1);
+        set_bg1_offset(0, 0);
+        set_bg2_offset(0, 0);
+        set_bg3_offset(0, 0);
+        set_sub_bg0_offset(0, 0);
+        set_sub_bg1_offset(0, 0);
+        g_main_screen_layers |= DISPLAY_LAYER_BG1 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_BG3;
+        g_sub_screen_layers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1;
+        s_next_pause_state = PAUSE_STATE_CASTLE;
         return;
     }
     case PAUSE_STATE_CASTLE: {
-        if (sPauseInputLockout != 0)
+        if (s_pause_input_lockout != 0)
             return;
         {
             int touched = 0;
-            u8 slot = gActivePlayerSlot;
-            if (gTouchInfo[slot].held != 0) {
-                if (gTouchInfo[slot].edge != 0)
+            u8 slot = g_active_player_slot;
+            if (g_touch_info[slot].held != 0) {
+                if (g_touch_info[slot].edge != 0)
                     touched = 1;
             }
             if (!touched) {
-                if (IsButtonInputValid() == 0)
+                if (is_button_input_valid() == 0)
                     return;
             }
         }
         {
-            u8 slot = gActivePlayerSlot;
-            if (((u8)(gTouchInfo[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(gTouchInfo[slot].y - MENU_ROW_Y(MENU_TOP_CASTLE_PAGE, 0)) < MENU_BUTTON_HEIGHT) ||
-                (sSelectedMenuButton == PAUSE_BUTTON_CONTINUE && IsButtonInputValid() != 0)) {
-                if (sSelectedMenuButton == PAUSE_BUTTON_CONTINUE)
-                    sMenuHighlightDelay = gFrameStep << 2;
-                sSelectedMenuButton = PAUSE_BUTTON_CONTINUE;
-                sMenuWaitTimer = gFrameStep << 3;
-                dScStage_c::UpdateMenuButtons(0);
-                gGamePaused = GAME_PAUSE_CLOSING;
-                Sound_PlayBank2_2D(NCS_SE_SYS_PAUSE_OFF);
-                if ((u8)(gTouchInfo[gActivePlayerSlot].x - 40) < 176)
+            u8 slot = g_active_player_slot;
+            if (((u8)(g_touch_info[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(g_touch_info[slot].y - MENU_ROW_Y(MENU_TOP_CASTLE_PAGE, 0)) < MENU_BUTTON_HEIGHT) ||
+                (s_selected_menu_button == PAUSE_BUTTON_CONTINUE && is_button_input_valid() != 0)) {
+                if (s_selected_menu_button == PAUSE_BUTTON_CONTINUE)
+                    s_menu_highlight_delay = g_frame_step << 2;
+                s_selected_menu_button = PAUSE_BUTTON_CONTINUE;
+                s_menu_wait_timer = g_frame_step << 3;
+                dScStage_c::update_menu_buttons(0);
+                g_game_paused = GAME_PAUSE_CLOSING;
+                sound_play_bank2_2_d(NCS_SE_SYS_PAUSE_OFF);
+                if ((u8)(g_touch_info[g_active_player_slot].x - 40) < 176)
                     return;
                 return;
             }
         }
         {
-            u8 slot = gActivePlayerSlot;
-            if (((u8)(gTouchInfo[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(gTouchInfo[slot].y - MENU_ROW_Y(MENU_TOP_CASTLE_PAGE, 1)) < MENU_BUTTON_HEIGHT) ||
-                (sSelectedMenuButton == PAUSE_BUTTON_CONTROLS && IsButtonInputValid() != 0)) {
-                if (sSelectedMenuButton == PAUSE_BUTTON_CONTROLS)
-                    sMenuHighlightDelay = gFrameStep << 2;
-                sSelectedMenuButton = PAUSE_BUTTON_CONTROLS;
-                dScStage_c::UpdateMenuButtons(0);
-                sMenuWaitTimer = gFrameStep << 3;
-                sNextPauseState = PAUSE_STATE_CONTROLS_INIT;
-                Sound_PlayBank2_2D(NCS_SE_SYS_PAUSE_KEY);
-                if ((u8)(gTouchInfo[gActivePlayerSlot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH)
+            u8 slot = g_active_player_slot;
+            if (((u8)(g_touch_info[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(g_touch_info[slot].y - MENU_ROW_Y(MENU_TOP_CASTLE_PAGE, 1)) < MENU_BUTTON_HEIGHT) ||
+                (s_selected_menu_button == PAUSE_BUTTON_CONTROLS && is_button_input_valid() != 0)) {
+                if (s_selected_menu_button == PAUSE_BUTTON_CONTROLS)
+                    s_menu_highlight_delay = g_frame_step << 2;
+                s_selected_menu_button = PAUSE_BUTTON_CONTROLS;
+                dScStage_c::update_menu_buttons(0);
+                s_menu_wait_timer = g_frame_step << 3;
+                s_next_pause_state = PAUSE_STATE_CONTROLS_INIT;
+                sound_play_bank2_2_d(NCS_SE_SYS_PAUSE_KEY);
+                if ((u8)(g_touch_info[g_active_player_slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH)
                     return;
                 return;
             }
         }
         {
-            u8 slot = gActivePlayerSlot;
-            if (((u8)(gTouchInfo[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(gTouchInfo[slot].y - MENU_ROW_Y(MENU_TOP_CASTLE_PAGE, PAUSE_BUTTON_OPTIONS)) < MENU_BUTTON_HEIGHT) ||
-                (sSelectedMenuButton == PAUSE_BUTTON_OPTIONS && IsButtonInputValid() != 0)) {
-                if (sSelectedMenuButton == PAUSE_BUTTON_OPTIONS)
-                    sMenuHighlightDelay = gFrameStep << 2;
-                sSelectedMenuButton = PAUSE_BUTTON_OPTIONS;
-                dScStage_c::UpdateMenuButtons(0);
-                sMenuWaitTimer = gFrameStep << 3;
-                sNextPauseState = PAUSE_STATE_OPTIONS_INIT;
-                Sound_PlayBank2_2D(NCS_SE_SYS_PAUSE_OPTION);
-                if ((u8)(gTouchInfo[gActivePlayerSlot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH)
+            u8 slot = g_active_player_slot;
+            if (((u8)(g_touch_info[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(g_touch_info[slot].y - MENU_ROW_Y(MENU_TOP_CASTLE_PAGE, PAUSE_BUTTON_OPTIONS)) < MENU_BUTTON_HEIGHT) ||
+                (s_selected_menu_button == PAUSE_BUTTON_OPTIONS && is_button_input_valid() != 0)) {
+                if (s_selected_menu_button == PAUSE_BUTTON_OPTIONS)
+                    s_menu_highlight_delay = g_frame_step << 2;
+                s_selected_menu_button = PAUSE_BUTTON_OPTIONS;
+                dScStage_c::update_menu_buttons(0);
+                s_menu_wait_timer = g_frame_step << 3;
+                s_next_pause_state = PAUSE_STATE_OPTIONS_INIT;
+                sound_play_bank2_2_d(NCS_SE_SYS_PAUSE_OPTION);
+                if ((u8)(g_touch_info[g_active_player_slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH)
                     return;
                 return;
             }
         }
         {
-            u8 slot = gActivePlayerSlot;
-            if (((u8)(gTouchInfo[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(gTouchInfo[slot].y - MENU_ROW_Y(MENU_TOP_CASTLE_PAGE, PAUSE_BUTTON_QUIT)) < MENU_BUTTON_HEIGHT) ||
-                (sSelectedMenuButton == PAUSE_BUTTON_QUIT && IsButtonInputValid() != 0)) {
-                if (sSelectedMenuButton == PAUSE_BUTTON_QUIT)
-                    sMenuHighlightDelay = gFrameStep << 2;
-                sSelectedMenuButton = PAUSE_BUTTON_QUIT;
-                sMenuWaitTimer = gFrameStep << 3;
-                dScStage_c::UpdateMenuButtons(0);
-                sNextPauseState = PAUSE_STATE_QUIT_INIT;
-                Sound_PlayBank2_2D(NCS_SE_SYS_PAUSE_QUIT);
-                if ((u8)(gTouchInfo[gActivePlayerSlot].x - 40) < 176)
+            u8 slot = g_active_player_slot;
+            if (((u8)(g_touch_info[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(g_touch_info[slot].y - MENU_ROW_Y(MENU_TOP_CASTLE_PAGE, PAUSE_BUTTON_QUIT)) < MENU_BUTTON_HEIGHT) ||
+                (s_selected_menu_button == PAUSE_BUTTON_QUIT && is_button_input_valid() != 0)) {
+                if (s_selected_menu_button == PAUSE_BUTTON_QUIT)
+                    s_menu_highlight_delay = g_frame_step << 2;
+                s_selected_menu_button = PAUSE_BUTTON_QUIT;
+                s_menu_wait_timer = g_frame_step << 3;
+                dScStage_c::update_menu_buttons(0);
+                s_next_pause_state = PAUSE_STATE_QUIT_INIT;
+                sound_play_bank2_2_d(NCS_SE_SYS_PAUSE_QUIT);
+                if ((u8)(g_touch_info[g_active_player_slot].x - 40) < 176)
                     return;
                 return;
             }
         }
-        if (sCourseArrowsHidden != 0)
+        if (s_course_arrows_hidden != 0)
             return;
         {
             found = 0;
@@ -1818,55 +1818,55 @@ void dScStage_c::PS_Update() {
                 u8 a;
                 u8 vx;
                 pressed = 0;
-                sl2 = gActivePlayerSlot;
+                sl2 = g_active_player_slot;
                 {
-                    u8 aa = gTouchInfo[sl2].held;
+                    u8 aa = g_touch_info[sl2].held;
                     a = aa;
                 }
-                if ((a != 0) && (gTouchInfo[sl2].edge != 0)) {
+                if ((a != 0) && (g_touch_info[sl2].edge != 0)) {
                     pressed = 1;
                 }
-                if ((pressed != 0) && ((vx = gTouchInfo[sl2].x) < PAUSE_ARROW_ZONE_WIDTH) &&
-                    (gTouchInfo[sl2].y < PAUSE_ARROW_ZONE_HEIGHT)) {
-                    sPauseDisplayedCourse = (sPauseDisplayedCourse - 1);
+                if ((pressed != 0) && ((vx = g_touch_info[sl2].x) < PAUSE_ARROW_ZONE_WIDTH) &&
+                    (g_touch_info[sl2].y < PAUSE_ARROW_ZONE_HEIGHT)) {
+                    s_pause_displayed_course = (s_pause_displayed_course - 1);
                     changed = 1;
-                    if (sPauseDisplayedCourse == PAUSE_PAGE_UNDERFLOW)
-                        sPauseDisplayedCourse = PAUSE_PAGE_TOTAL;
+                    if (s_pause_displayed_course == PAUSE_PAGE_UNDERFLOW)
+                        s_pause_displayed_course = PAUSE_PAGE_TOTAL;
 
                     {
-                        u8 *p0 = &sPauseArrowPressTimer;
-                        u8 *p1 = &sPauseArrowPressTimer;
+                        u8 *p0 = &s_pause_arrow_press_timer;
+                        u8 *p1 = &s_pause_arrow_press_timer;
                         u8 *p = ((vx & 0xff) < PAUSE_ARROW_ZONE_WIDTH) ? p0 : p1;
-                        sPressedPauseArrow = PAUSE_ARROW_PREV_PAGE;
-                        *p = (gFrameStep * PAUSE_ARROW_PRESS_FRAMES);
+                        s_pressed_pause_arrow = PAUSE_ARROW_PREV_PAGE;
+                        *p = (g_frame_step * PAUSE_ARROW_PRESS_FRAMES);
                     }
                 } else {
-                    if (IsTouchPressed(a, sl2)) {
-                        if (((u8)(gTouchInfo[sl2].x - PAUSE_ARROW_RIGHT_ZONE_X) < PAUSE_ARROW_ZONE_WIDTH) && (gTouchInfo[sl2].y < PAUSE_ARROW_ZONE_HEIGHT)) {
-                            sPauseDisplayedCourse = (sPauseDisplayedCourse + 1);
-                            sPressedPauseArrow = PAUSE_ARROW_NEXT_PAGE;
+                    if (is_touch_pressed(a, sl2)) {
+                        if (((u8)(g_touch_info[sl2].x - PAUSE_ARROW_RIGHT_ZONE_X) < PAUSE_ARROW_ZONE_WIDTH) && (g_touch_info[sl2].y < PAUSE_ARROW_ZONE_HEIGHT)) {
+                            s_pause_displayed_course = (s_pause_displayed_course + 1);
+                            s_pressed_pause_arrow = PAUSE_ARROW_NEXT_PAGE;
                             changed = 1;
-                            if (sPauseDisplayedCourse == PAUSE_NUM_PAGES) {
-                                sPauseDisplayedCourse = 0;
+                            if (s_pause_displayed_course == PAUSE_NUM_PAGES) {
+                                s_pause_displayed_course = 0;
                             }
-                            sPauseArrowPressTimer = (gFrameStep * PAUSE_ARROW_PRESS_FRAMES);
+                            s_pause_arrow_press_timer = (g_frame_step * PAUSE_ARROW_PRESS_FRAMES);
                         }
                     }
                 }
-                if ((sPauseDisplayedCourse == PAUSE_PAGE_TOTAL) ||
-                    (CountStarsCollectedInLevelToDisplay(sPauseDisplayedCourse) != 0)) {
+                if ((s_pause_displayed_course == PAUSE_PAGE_TOTAL) ||
+                    (count_stars_collected_in_level_to_display(s_pause_displayed_course) != 0)) {
                     found = 1;
-                    if (sPressedPauseArrow == PAUSE_ARROW_PREV_PAGE) {
-                        Sound_PlayBank2_2D(NCS_SE_SYS_PAUSE_CURSOR_L);
-                    } else if (sPressedPauseArrow == PAUSE_ARROW_NEXT_PAGE) {
-                        Sound_PlayBank2_2D(NCS_SE_SYS_PAUSE_CURSOR_R);
+                    if (s_pressed_pause_arrow == PAUSE_ARROW_PREV_PAGE) {
+                        sound_play_bank2_2_d(NCS_SE_SYS_PAUSE_CURSOR_L);
+                    } else if (s_pressed_pause_arrow == PAUSE_ARROW_NEXT_PAGE) {
+                        sound_play_bank2_2_d(NCS_SE_SYS_PAUSE_CURSOR_R);
                     }
                 }
             } while (found == 0);
         }
         if (changed == 0)
             return;
-        Message::DisplayText(sCourseNameMessageIds[sPauseDisplayedCourse]);
+        Message::display_text(s_course_name_message_ids[s_pause_displayed_course]);
         return;
     }
     case PAUSE_STATE_COURSE_INIT: {
@@ -1874,104 +1874,104 @@ void dScStage_c::PS_Update() {
                           GX_BG_CHARBASE_0x00000, GX_BG_EXTPLTT_01);
         G2_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x8000,
                              GX_BG_CHARBASE_0x10000);
-        sNextPauseState = PAUSE_STATE_COURSE;
-        sPauseDisplayedCourse = SublevelToLevel(gCurrentSublevel);
-        Message::DisplayPauseText(MSG_PAUSE_COURSE, sPauseDisplayedCourse);
-        sMenuButtonTileOffsets[0] = MENU_ROW_TILES(MENU_TOP_COURSE_PAGE, 0);
-        sMenuButtonTileOffsets[1] = MENU_ROW_TILES(MENU_TOP_COURSE_PAGE, 1);
-        sMenuButtonTileOffsets[PAUSE_BUTTON_OPTIONS] = MENU_ROW_TILES(MENU_TOP_COURSE_PAGE, PAUSE_BUTTON_OPTIONS);
-        sMenuButtonTileOffsets[PAUSE_BUTTON_EXIT_COURSE] = MENU_ROW_TILES(MENU_TOP_COURSE_PAGE, PAUSE_BUTTON_EXIT_COURSE);
-        sNumMenuButtons = PAUSE_NUM_BUTTONS;
-        sSelectedMenuButton = 0;
-        dScStage_c::UpdateMenuButtons(1);
-        SetBg3Offset(0, 0);
-        gMainScreenLayers |= DISPLAY_LAYER_BG3;
-        if (CanLocalPlayerPause() != 0 && gPlayerHealth[gLocalPlayerId] != 0) {
-            SetBg2Offset(0, 0);
-            SetSubBg0Offset(0, 0);
-            SetSubBg1Offset(0, 0);
-            gMainScreenLayers |= DISPLAY_LAYER_BG2;
-            gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1;
+        s_next_pause_state = PAUSE_STATE_COURSE;
+        s_pause_displayed_course = sublevel_to_level(g_current_sublevel);
+        Message::display_pause_text(MSG_PAUSE_COURSE, s_pause_displayed_course);
+        s_menu_button_tile_offsets[0] = MENU_ROW_TILES(MENU_TOP_COURSE_PAGE, 0);
+        s_menu_button_tile_offsets[1] = MENU_ROW_TILES(MENU_TOP_COURSE_PAGE, 1);
+        s_menu_button_tile_offsets[PAUSE_BUTTON_OPTIONS] = MENU_ROW_TILES(MENU_TOP_COURSE_PAGE, PAUSE_BUTTON_OPTIONS);
+        s_menu_button_tile_offsets[PAUSE_BUTTON_EXIT_COURSE] = MENU_ROW_TILES(MENU_TOP_COURSE_PAGE, PAUSE_BUTTON_EXIT_COURSE);
+        s_num_menu_buttons = PAUSE_NUM_BUTTONS;
+        s_selected_menu_button = 0;
+        dScStage_c::update_menu_buttons(1);
+        set_bg3_offset(0, 0);
+        g_main_screen_layers |= DISPLAY_LAYER_BG3;
+        if (can_local_player_pause() != 0 && g_player_health[g_local_player_id] != 0) {
+            set_bg2_offset(0, 0);
+            set_sub_bg0_offset(0, 0);
+            set_sub_bg1_offset(0, 0);
+            g_main_screen_layers |= DISPLAY_LAYER_BG2;
+            g_sub_screen_layers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1;
             return;
         }
-        sNextPauseState = PAUSE_STATE_NO_MENU;
+        s_next_pause_state = PAUSE_STATE_NO_MENU;
         return;
     }
     case PAUSE_STATE_COURSE: {
-        if (sPauseInputLockout != 0)
+        if (s_pause_input_lockout != 0)
             return;
         {
             int touched = 0;
-            u8 slot = gActivePlayerSlot;
-            if (gTouchInfo[slot].held != 0) {
-                if (gTouchInfo[slot].edge != 0)
+            u8 slot = g_active_player_slot;
+            if (g_touch_info[slot].held != 0) {
+                if (g_touch_info[slot].edge != 0)
                     touched = 1;
             }
             if (!touched) {
-                if (IsButtonInputValid() == 0)
+                if (is_button_input_valid() == 0)
                     return;
             }
         }
         {
-            u8 slot = gActivePlayerSlot;
-            if (((u8)(gTouchInfo[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(gTouchInfo[slot].y - MENU_ROW_Y(MENU_TOP_COURSE_PAGE, 0)) < MENU_BUTTON_HEIGHT) ||
-                (sSelectedMenuButton == PAUSE_BUTTON_CONTINUE && IsButtonInputValid() != 0)) {
-                if (sSelectedMenuButton == PAUSE_BUTTON_CONTINUE)
-                    sMenuHighlightDelay = gFrameStep << 2;
-                sSelectedMenuButton = PAUSE_BUTTON_CONTINUE;
-                dScStage_c::UpdateMenuButtons(0);
-                sMenuWaitTimer = gFrameStep << 3;
-                gGamePaused = GAME_PAUSE_CLOSING;
-                Sound_PlayBank2_2D(NCS_SE_SYS_PAUSE_OFF);
-                if ((u8)(gTouchInfo[gActivePlayerSlot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH)
-                    return;
-                return;
-            }
-        }
-        {
-            u8 slot = gActivePlayerSlot;
-            if (((u8)(gTouchInfo[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(gTouchInfo[slot].y - MENU_ROW_Y(MENU_TOP_COURSE_PAGE, 1)) < MENU_BUTTON_HEIGHT) ||
-                (sSelectedMenuButton == PAUSE_BUTTON_CONTROLS && IsButtonInputValid() != 0)) {
-                if (sSelectedMenuButton == PAUSE_BUTTON_CONTROLS)
-                    sMenuHighlightDelay = gFrameStep << 2;
-                sSelectedMenuButton = PAUSE_BUTTON_CONTROLS;
-                dScStage_c::UpdateMenuButtons(0);
-                sMenuWaitTimer = gFrameStep << 3;
-                sNextPauseState = PAUSE_STATE_CONTROLS_INIT;
-                Sound_PlayBank2_2D(NCS_SE_SYS_PAUSE_KEY);
-                if ((u8)(gTouchInfo[gActivePlayerSlot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH)
+            u8 slot = g_active_player_slot;
+            if (((u8)(g_touch_info[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(g_touch_info[slot].y - MENU_ROW_Y(MENU_TOP_COURSE_PAGE, 0)) < MENU_BUTTON_HEIGHT) ||
+                (s_selected_menu_button == PAUSE_BUTTON_CONTINUE && is_button_input_valid() != 0)) {
+                if (s_selected_menu_button == PAUSE_BUTTON_CONTINUE)
+                    s_menu_highlight_delay = g_frame_step << 2;
+                s_selected_menu_button = PAUSE_BUTTON_CONTINUE;
+                dScStage_c::update_menu_buttons(0);
+                s_menu_wait_timer = g_frame_step << 3;
+                g_game_paused = GAME_PAUSE_CLOSING;
+                sound_play_bank2_2_d(NCS_SE_SYS_PAUSE_OFF);
+                if ((u8)(g_touch_info[g_active_player_slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH)
                     return;
                 return;
             }
         }
         {
-            u8 slot = gActivePlayerSlot;
-            if (((u8)(gTouchInfo[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(gTouchInfo[slot].y - MENU_ROW_Y(MENU_TOP_COURSE_PAGE, PAUSE_BUTTON_OPTIONS)) < MENU_BUTTON_HEIGHT) ||
-                (sSelectedMenuButton == PAUSE_BUTTON_OPTIONS && IsButtonInputValid() != 0)) {
-                if (sSelectedMenuButton == PAUSE_BUTTON_OPTIONS)
-                    sMenuHighlightDelay = gFrameStep << 2;
-                sSelectedMenuButton = PAUSE_BUTTON_OPTIONS;
-                dScStage_c::UpdateMenuButtons(0);
-                sMenuWaitTimer = gFrameStep << 3;
-                sNextPauseState = PAUSE_STATE_OPTIONS_INIT;
-                Sound_PlayBank2_2D(NCS_SE_SYS_PAUSE_OPTION);
-                if ((u8)(gTouchInfo[gActivePlayerSlot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH)
+            u8 slot = g_active_player_slot;
+            if (((u8)(g_touch_info[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(g_touch_info[slot].y - MENU_ROW_Y(MENU_TOP_COURSE_PAGE, 1)) < MENU_BUTTON_HEIGHT) ||
+                (s_selected_menu_button == PAUSE_BUTTON_CONTROLS && is_button_input_valid() != 0)) {
+                if (s_selected_menu_button == PAUSE_BUTTON_CONTROLS)
+                    s_menu_highlight_delay = g_frame_step << 2;
+                s_selected_menu_button = PAUSE_BUTTON_CONTROLS;
+                dScStage_c::update_menu_buttons(0);
+                s_menu_wait_timer = g_frame_step << 3;
+                s_next_pause_state = PAUSE_STATE_CONTROLS_INIT;
+                sound_play_bank2_2_d(NCS_SE_SYS_PAUSE_KEY);
+                if ((u8)(g_touch_info[g_active_player_slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH)
                     return;
                 return;
             }
         }
         {
-            u8 slot = gActivePlayerSlot;
-            if (!((u8)(gTouchInfo[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(gTouchInfo[slot].y - MENU_ROW_Y(MENU_TOP_COURSE_PAGE, PAUSE_BUTTON_EXIT_COURSE)) < MENU_BUTTON_HEIGHT) &&
-                (sSelectedMenuButton != PAUSE_BUTTON_EXIT_COURSE || IsButtonInputValid() == 0))
+            u8 slot = g_active_player_slot;
+            if (((u8)(g_touch_info[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(g_touch_info[slot].y - MENU_ROW_Y(MENU_TOP_COURSE_PAGE, PAUSE_BUTTON_OPTIONS)) < MENU_BUTTON_HEIGHT) ||
+                (s_selected_menu_button == PAUSE_BUTTON_OPTIONS && is_button_input_valid() != 0)) {
+                if (s_selected_menu_button == PAUSE_BUTTON_OPTIONS)
+                    s_menu_highlight_delay = g_frame_step << 2;
+                s_selected_menu_button = PAUSE_BUTTON_OPTIONS;
+                dScStage_c::update_menu_buttons(0);
+                s_menu_wait_timer = g_frame_step << 3;
+                s_next_pause_state = PAUSE_STATE_OPTIONS_INIT;
+                sound_play_bank2_2_d(NCS_SE_SYS_PAUSE_OPTION);
+                if ((u8)(g_touch_info[g_active_player_slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH)
+                    return;
                 return;
-            if (sSelectedMenuButton == PAUSE_BUTTON_EXIT_COURSE)
-                sMenuHighlightDelay = gFrameStep << 2;
-            sSelectedMenuButton = PAUSE_BUTTON_EXIT_COURSE;
-            dScStage_c::UpdateMenuButtons(0);
-            sMenuWaitTimer = gFrameStep << 3;
-            sNextPauseState = PAUSE_STATE_EXIT_COURSE;
-            Sound_PlayBank2_2D(NCS_SE_SYS_PAUSE_EXIT_COURSE);
+            }
+        }
+        {
+            u8 slot = g_active_player_slot;
+            if (!((u8)(g_touch_info[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(g_touch_info[slot].y - MENU_ROW_Y(MENU_TOP_COURSE_PAGE, PAUSE_BUTTON_EXIT_COURSE)) < MENU_BUTTON_HEIGHT) &&
+                (s_selected_menu_button != PAUSE_BUTTON_EXIT_COURSE || is_button_input_valid() == 0))
+                return;
+            if (s_selected_menu_button == PAUSE_BUTTON_EXIT_COURSE)
+                s_menu_highlight_delay = g_frame_step << 2;
+            s_selected_menu_button = PAUSE_BUTTON_EXIT_COURSE;
+            dScStage_c::update_menu_buttons(0);
+            s_menu_wait_timer = g_frame_step << 3;
+            s_next_pause_state = PAUSE_STATE_EXIT_COURSE;
+            sound_play_bank2_2_d(NCS_SE_SYS_PAUSE_EXIT_COURSE);
             return;
         }
     }
@@ -1980,160 +1980,160 @@ void dScStage_c::PS_Update() {
                           GX_BG_CHARBASE_0x00000, GX_BG_EXTPLTT_01);
         G2_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x8000,
                              GX_BG_CHARBASE_0x10000);
-        sNextPauseState = PAUSE_STATE_VS;
-        Message::DisplayPauseTextVS(0);
-        sMenuButtonTileOffsets[0] = MENU_ROW_TILES(MENU_TOP_3_BUTTONS, 0);
-        sMenuButtonTileOffsets[1] = MENU_ROW_TILES(MENU_TOP_3_BUTTONS, 1);
-        sMenuButtonTileOffsets[VS_PAUSE_BUTTON_QUIT] = MENU_ROW_TILES(MENU_TOP_3_BUTTONS, VS_PAUSE_BUTTON_QUIT);
-        sNumMenuButtons = VS_PAUSE_NUM_BUTTONS;
-        sSelectedMenuButton = 0;
-        dScStage_c::UpdateMenuButtons(1);
-        if (CanLocalPlayerPause() == 0) {
-            sNextPauseState = PAUSE_STATE_NO_MENU;
+        s_next_pause_state = PAUSE_STATE_VS;
+        Message::display_pause_text_vs(0);
+        s_menu_button_tile_offsets[0] = MENU_ROW_TILES(MENU_TOP_3_BUTTONS, 0);
+        s_menu_button_tile_offsets[1] = MENU_ROW_TILES(MENU_TOP_3_BUTTONS, 1);
+        s_menu_button_tile_offsets[VS_PAUSE_BUTTON_QUIT] = MENU_ROW_TILES(MENU_TOP_3_BUTTONS, VS_PAUSE_BUTTON_QUIT);
+        s_num_menu_buttons = VS_PAUSE_NUM_BUTTONS;
+        s_selected_menu_button = 0;
+        dScStage_c::update_menu_buttons(1);
+        if (can_local_player_pause() == 0) {
+            s_next_pause_state = PAUSE_STATE_NO_MENU;
             return;
         }
-        SetBg2Offset(0, 0);
-        SetBg3Offset(0, 0);
-        gMainScreenLayers |= DISPLAY_LAYER_BG2;
-        gMainScreenLayers &= ~DISPLAY_LAYER_BG3;
-        SetSubBg0Offset(0, 0);
-        SetSubBg1Offset(0, 0);
-        gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1;
+        set_bg2_offset(0, 0);
+        set_bg3_offset(0, 0);
+        g_main_screen_layers |= DISPLAY_LAYER_BG2;
+        g_main_screen_layers &= ~DISPLAY_LAYER_BG3;
+        set_sub_bg0_offset(0, 0);
+        set_sub_bg1_offset(0, 0);
+        g_sub_screen_layers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1;
         return;
     }
     case PAUSE_STATE_VS: {
-        if (sPauseInputLockout != 0)
+        if (s_pause_input_lockout != 0)
             return;
         {
             int touched = 0;
-            u8 slot = gActivePlayerSlot;
-            if (gTouchInfo[slot].held != 0) {
-                if (gTouchInfo[slot].edge != 0)
+            u8 slot = g_active_player_slot;
+            if (g_touch_info[slot].held != 0) {
+                if (g_touch_info[slot].edge != 0)
                     touched = 1;
             }
             if (!touched) {
-                if (IsButtonInputValid() == 0)
+                if (is_button_input_valid() == 0)
                     return;
             }
         }
         {
-            u8 slot = gActivePlayerSlot;
-            if (((u8)(gTouchInfo[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(gTouchInfo[slot].y - MENU_ROW_Y(MENU_TOP_3_BUTTONS, 0)) < MENU_BUTTON_HEIGHT) ||
-                (sSelectedMenuButton == VS_PAUSE_BUTTON_CONTINUE && IsButtonInputValid() != 0)) {
-                if (sSelectedMenuButton == VS_PAUSE_BUTTON_CONTINUE)
-                    sMenuHighlightDelay = gFrameStep << 2;
-                sSelectedMenuButton = VS_PAUSE_BUTTON_CONTINUE;
-                dScStage_c::UpdateMenuButtons(0);
-                sMenuWaitTimer = gFrameStep << 3;
-                gGamePaused = GAME_PAUSE_CLOSING;
-                Sound_PlayBank2_2D(NCS_SE_SYS_PAUSE_OFF);
-                if ((u8)(gTouchInfo[gActivePlayerSlot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH)
+            u8 slot = g_active_player_slot;
+            if (((u8)(g_touch_info[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(g_touch_info[slot].y - MENU_ROW_Y(MENU_TOP_3_BUTTONS, 0)) < MENU_BUTTON_HEIGHT) ||
+                (s_selected_menu_button == VS_PAUSE_BUTTON_CONTINUE && is_button_input_valid() != 0)) {
+                if (s_selected_menu_button == VS_PAUSE_BUTTON_CONTINUE)
+                    s_menu_highlight_delay = g_frame_step << 2;
+                s_selected_menu_button = VS_PAUSE_BUTTON_CONTINUE;
+                dScStage_c::update_menu_buttons(0);
+                s_menu_wait_timer = g_frame_step << 3;
+                g_game_paused = GAME_PAUSE_CLOSING;
+                sound_play_bank2_2_d(NCS_SE_SYS_PAUSE_OFF);
+                if ((u8)(g_touch_info[g_active_player_slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH)
                     return;
                 return;
             }
         }
         {
-            u8 slot = gActivePlayerSlot;
-            if (((u8)(gTouchInfo[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(gTouchInfo[slot].y - MENU_ROW_Y(MENU_TOP_3_BUTTONS, 1)) < MENU_BUTTON_HEIGHT) ||
-                (sSelectedMenuButton == VS_PAUSE_BUTTON_EXIT_COURSE && IsButtonInputValid() != 0)) {
-                if (sSelectedMenuButton == VS_PAUSE_BUTTON_EXIT_COURSE)
-                    sMenuHighlightDelay = gFrameStep << 2;
-                sSelectedMenuButton = VS_PAUSE_BUTTON_EXIT_COURSE;
-                dScStage_c::UpdateMenuButtons(0);
-                sMenuWaitTimer = gFrameStep << 3;
-                sNextPauseState = PAUSE_STATE_EXIT_COURSE;
-                gVsExitingCourse = 1;
-                Sound_PlayBank2_2D(NCS_SE_SYS_PAUSE_EXIT_COURSE);
+            u8 slot = g_active_player_slot;
+            if (((u8)(g_touch_info[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(g_touch_info[slot].y - MENU_ROW_Y(MENU_TOP_3_BUTTONS, 1)) < MENU_BUTTON_HEIGHT) ||
+                (s_selected_menu_button == VS_PAUSE_BUTTON_EXIT_COURSE && is_button_input_valid() != 0)) {
+                if (s_selected_menu_button == VS_PAUSE_BUTTON_EXIT_COURSE)
+                    s_menu_highlight_delay = g_frame_step << 2;
+                s_selected_menu_button = VS_PAUSE_BUTTON_EXIT_COURSE;
+                dScStage_c::update_menu_buttons(0);
+                s_menu_wait_timer = g_frame_step << 3;
+                s_next_pause_state = PAUSE_STATE_EXIT_COURSE;
+                g_vs_exiting_course = 1;
+                sound_play_bank2_2_d(NCS_SE_SYS_PAUSE_EXIT_COURSE);
                 return;
             }
         }
         {
-            u8 slot = gActivePlayerSlot;
-            if (!((u8)(gTouchInfo[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(gTouchInfo[slot].y - MENU_ROW_Y(MENU_TOP_3_BUTTONS, VS_PAUSE_BUTTON_QUIT)) < MENU_BUTTON_HEIGHT) &&
-                (sSelectedMenuButton != VS_PAUSE_BUTTON_QUIT || IsButtonInputValid() == 0))
+            u8 slot = g_active_player_slot;
+            if (!((u8)(g_touch_info[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(g_touch_info[slot].y - MENU_ROW_Y(MENU_TOP_3_BUTTONS, VS_PAUSE_BUTTON_QUIT)) < MENU_BUTTON_HEIGHT) &&
+                (s_selected_menu_button != VS_PAUSE_BUTTON_QUIT || is_button_input_valid() == 0))
                 return;
-            if (sSelectedMenuButton == VS_PAUSE_BUTTON_QUIT)
-                sMenuHighlightDelay = gFrameStep << 2;
-            sSelectedMenuButton = VS_PAUSE_BUTTON_QUIT;
-            dScStage_c::UpdateMenuButtons(0);
-            sMenuWaitTimer = gFrameStep << 3;
-            sNextPauseState = PAUSE_STATE_VS_QUIT;
-            gVsExitingCourse = 1;
-            Sound_PlayBank2_2D(NCS_SE_SYS_PAUSE_QUIT);
+            if (s_selected_menu_button == VS_PAUSE_BUTTON_QUIT)
+                s_menu_highlight_delay = g_frame_step << 2;
+            s_selected_menu_button = VS_PAUSE_BUTTON_QUIT;
+            dScStage_c::update_menu_buttons(0);
+            s_menu_wait_timer = g_frame_step << 3;
+            s_next_pause_state = PAUSE_STATE_VS_QUIT;
+            g_vs_exiting_course = 1;
+            sound_play_bank2_2_d(NCS_SE_SYS_PAUSE_QUIT);
             return;
         }
     }
     case PAUSE_STATE_VS_QUIT: {
-        dScene_c::StartSceneFade(PROFILE_DSMT, 0, FADE_COLOR_BLACK);
-        gNextActorUpdateMask |= ACTOR_UPDATE_MASK_STAGE_ENDING;
-        gActorUpdateMask = gNextActorUpdateMask;
-        sStopMusicDuringFade = 1;
-        dScStage_c::PS_Cleanup();
+        dScene_c::start_scene_fade(PROFILE_DSMT, 0, FADE_COLOR_BLACK);
+        g_next_actor_update_mask |= ACTOR_UPDATE_MASK_STAGE_ENDING;
+        g_actor_update_mask = g_next_actor_update_mask;
+        s_stop_music_during_fade = 1;
+        dScStage_c::ps_cleanup();
         return;
     }
     case PAUSE_STATE_CONTROLS_INIT: {
         G2S_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x7800,
                           GX_BG_CHARBASE_0x00000, GX_BG_EXTPLTT_01);
-        if (sPausedWithSelect != 0) {
-            if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH) {
-                LoadCompressedFileAt(FILE_D_2D_BATTLE_BTM_FRAMEWORK_PLAY_MODE_SELECT_S_NSC_BIN,
+        if (s_paused_with_select != 0) {
+            if (get_owner_language() == OS_LANGUAGE_SPANISH) {
+                load_compressed_file_at(FILE_D_2D_BATTLE_BTM_FRAMEWORK_PLAY_MODE_SELECT_S_NSC_BIN,
                                      G2S_GetBG1ScrPtr());
-            } else if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN) {
-                LoadCompressedFileAt(FILE_D_2D_BATTLE_BTM_FRAMEWORK_PLAY_MODE_SELECT_I_NSC_BIN,
+            } else if (get_owner_language() == OS_LANGUAGE_ITALIAN) {
+                load_compressed_file_at(FILE_D_2D_BATTLE_BTM_FRAMEWORK_PLAY_MODE_SELECT_I_NSC_BIN,
                                      G2S_GetBG1ScrPtr());
-            } else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN) {
-                LoadCompressedFileAt(FILE_D_2D_BATTLE_BTM_FRAMEWORK_PLAY_MODE_SELECT_G_NSC_BIN,
+            } else if (get_owner_language() == OS_LANGUAGE_GERMAN) {
+                load_compressed_file_at(FILE_D_2D_BATTLE_BTM_FRAMEWORK_PLAY_MODE_SELECT_G_NSC_BIN,
                                      G2S_GetBG1ScrPtr());
-            } else if (GetOwnerLanguage() == OS_LANGUAGE_FRENCH) {
-                LoadCompressedFileAt(FILE_D_2D_BATTLE_BTM_FRAMEWORK_PLAY_MODE_SELECT_F_NSC_BIN,
+            } else if (get_owner_language() == OS_LANGUAGE_FRENCH) {
+                load_compressed_file_at(FILE_D_2D_BATTLE_BTM_FRAMEWORK_PLAY_MODE_SELECT_F_NSC_BIN,
                                      G2S_GetBG1ScrPtr());
             } else {
-                LoadCompressedFileAt(FILE_D_2D_BATTLE_BTM_FRAMEWORK_PLAY_MODE_SELECT_E_NSC_BIN,
+                load_compressed_file_at(FILE_D_2D_BATTLE_BTM_FRAMEWORK_PLAY_MODE_SELECT_E_NSC_BIN,
                                      G2S_GetBG1ScrPtr());
             }
         } else {
-            if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH) {
-                LoadCompressedFileAt(FILE_D_2D_BTM_FRAMEWORK_PLAY_MODE_SELECT_S_NSC_BIN,
+            if (get_owner_language() == OS_LANGUAGE_SPANISH) {
+                load_compressed_file_at(FILE_D_2D_BTM_FRAMEWORK_PLAY_MODE_SELECT_S_NSC_BIN,
                                      G2S_GetBG1ScrPtr());
-            } else if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN) {
-                LoadCompressedFileAt(FILE_D_2D_BTM_FRAMEWORK_PLAY_MODE_SELECT_I_NSC_BIN,
+            } else if (get_owner_language() == OS_LANGUAGE_ITALIAN) {
+                load_compressed_file_at(FILE_D_2D_BTM_FRAMEWORK_PLAY_MODE_SELECT_I_NSC_BIN,
                                      G2S_GetBG1ScrPtr());
-            } else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN) {
-                LoadCompressedFileAt(FILE_D_2D_BTM_FRAMEWORK_PLAY_MODE_SELECT_G_NSC_BIN,
+            } else if (get_owner_language() == OS_LANGUAGE_GERMAN) {
+                load_compressed_file_at(FILE_D_2D_BTM_FRAMEWORK_PLAY_MODE_SELECT_G_NSC_BIN,
                                      G2S_GetBG1ScrPtr());
-            } else if (GetOwnerLanguage() == OS_LANGUAGE_FRENCH) {
-                LoadCompressedFileAt(FILE_D_2D_BTM_FRAMEWORK_PLAY_MODE_SELECT_F_NSC_BIN,
+            } else if (get_owner_language() == OS_LANGUAGE_FRENCH) {
+                load_compressed_file_at(FILE_D_2D_BTM_FRAMEWORK_PLAY_MODE_SELECT_F_NSC_BIN,
                                      G2S_GetBG1ScrPtr());
             } else {
-                LoadCompressedFileAt(FILE_D_2D_BTM_FRAMEWORK_PLAY_MODE_SELECT_E_NSC_BIN,
+                load_compressed_file_at(FILE_D_2D_BTM_FRAMEWORK_PLAY_MODE_SELECT_E_NSC_BIN,
                                      G2S_GetBG1ScrPtr());
             }
         }
-        sMenuButtonTileOffsets[0] = MENU_ROW_TILES(MENU_TOP_CASTLE_PAGE, 0);
-        sMenuButtonTileOffsets[1] = MENU_ROW_TILES(MENU_TOP_CASTLE_PAGE, 1);
-        sMenuButtonTileOffsets[CONTROLLER_MODE_DUAL_HAND] = MENU_ROW_TILES(MENU_TOP_CASTLE_PAGE, CONTROLLER_MODE_DUAL_HAND);
-        sNumMenuButtons = CONTROLS_NUM_MODE_ROWS;
-        sNextPauseState = PAUSE_STATE_CONTROLS;
+        s_menu_button_tile_offsets[0] = MENU_ROW_TILES(MENU_TOP_CASTLE_PAGE, 0);
+        s_menu_button_tile_offsets[1] = MENU_ROW_TILES(MENU_TOP_CASTLE_PAGE, 1);
+        s_menu_button_tile_offsets[CONTROLLER_MODE_DUAL_HAND] = MENU_ROW_TILES(MENU_TOP_CASTLE_PAGE, CONTROLLER_MODE_DUAL_HAND);
+        s_num_menu_buttons = CONTROLS_NUM_MODE_ROWS;
+        s_next_pause_state = PAUSE_STATE_CONTROLS;
         {
-            u8 cur = gControllerInputs[gActivePlayerSlot].mode;
-            sSelectedControllerMode = cur;
-            sSelectedMenuButton = cur;
+            u8 cur = g_controller_inputs[g_active_player_slot].mode;
+            s_selected_controller_mode = cur;
+            s_selected_menu_button = cur;
         }
-        dScStage_c::UpdateMenuButtons(0);
-        Message::DisplayControllerModeText(MSG_CONTROLLER_MODE);
-        REG_BG2CNT = (((sSelectedControllerMode + CONTROLS_BG2_MAP_BASE) << 8) | (REG_BG2CNT & CONTROLS_BG2CNT_KEEP_MASK)) | CONTROLS_BG2CNT_CHAR_BASE;
-        SetSubBg0Offset(0, 0);
-        SetSubBg1Offset(0, 0);
+        dScStage_c::update_menu_buttons(0);
+        Message::display_controller_mode_text(MSG_CONTROLLER_MODE);
+        REG_BG2CNT = (((s_selected_controller_mode + CONTROLS_BG2_MAP_BASE) << 8) | (REG_BG2CNT & CONTROLS_BG2CNT_KEEP_MASK)) | CONTROLS_BG2CNT_CHAR_BASE;
+        set_sub_bg0_offset(0, 0);
+        set_sub_bg1_offset(0, 0);
         G2S_SetBG0Offset(0, 0);
         G2S_SetBG1Offset(0, 0);
-        sBackButtonSelected = 0;
-        sOkBackRowPressed = 0;
-        dScStage_c::PS_UpdateOkAndBackButtons(1);
-        SetBg2Offset(0, 0);
-        gMainScreenLayers &= ~DISPLAY_LAYER_BG1;
-        gMainScreenLayers |= DISPLAY_LAYER_BG2;
-        gMainScreenLayers &= ~DISPLAY_LAYER_BG3;
-        gSubScreenLayers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1;
+        s_back_button_selected = 0;
+        s_ok_back_row_pressed = 0;
+        dScStage_c::ps_update_ok_and_back_buttons(1);
+        set_bg2_offset(0, 0);
+        g_main_screen_layers &= ~DISPLAY_LAYER_BG1;
+        g_main_screen_layers |= DISPLAY_LAYER_BG2;
+        g_main_screen_layers &= ~DISPLAY_LAYER_BG3;
+        g_sub_screen_layers |= DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1;
         return;
     }
     case PAUSE_STATE_CONTROLS: {
@@ -2142,197 +2142,197 @@ void dScStage_c::PS_Update() {
         u8 tx;
         u8 relx;
         u8 firstw;
-        if (sPauseInputLockout != 0)
+        if (s_pause_input_lockout != 0)
             return;
-        if (gTouchInfo[gActivePlayerSlot].held == 0) {
-            if (IsButtonInputValid() == 0)
+        if (g_touch_info[g_active_player_slot].held == 0) {
+            if (is_button_input_valid() == 0)
                 return;
         }
-        if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH) {
-            slot = gActivePlayerSlot;
+        if (get_owner_language() == OS_LANGUAGE_SPANISH) {
+            slot = g_active_player_slot;
             firstw = CONTROLS_OK_WIDTH_ES;
-            tx = gTouchInfo[slot].x;
+            tx = g_touch_info[slot].x;
             relx = (tx - CONTROLS_OK_X_ES);
-        } else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN) {
-            slot = gActivePlayerSlot;
+        } else if (get_owner_language() == OS_LANGUAGE_GERMAN) {
+            slot = g_active_player_slot;
             firstw = CONTROLS_OK_WIDTH_DE;
-            tx = gTouchInfo[slot].x;
+            tx = g_touch_info[slot].x;
             relx = (tx - CONTROLS_OK_X_DE);
         } else {
-            slot = gActivePlayerSlot;
+            slot = g_active_player_slot;
             firstw = CONTROLS_OK_WIDTH;
-            tx = gTouchInfo[slot].x;
+            tx = g_touch_info[slot].x;
             relx = (tx - CONTROLS_OK_X);
         }
-        ty = gTouchInfo[slot].y;
+        ty = g_touch_info[slot].y;
         if ((u8)(ty - CONTROLS_ROW_Y(0)) < CONTROLS_ROW_HIT_HEIGHT) {
             if ((u8)(ty - CONTROLS_ROW_BUTTON_Y(0)) >= MENU_BUTTON_HEIGHT)
                 return;
-            if (sLastSmallButton == CONTROLS_LAST_BUTTON(CONTROLLER_MODE_STANDARD)) {
+            if (s_last_small_button == CONTROLS_LAST_BUTTON(CONTROLLER_MODE_STANDARD)) {
                 int t = 0;
-                if (gTouchInfo[slot].held != 0) {
-                    if (gTouchInfo[slot].edge != 0)
+                if (g_touch_info[slot].held != 0) {
+                    if (g_touch_info[slot].edge != 0)
                         t = 1;
                 }
                 if (t == 0)
                     return;
             }
-            sLastSmallButton = CONTROLS_LAST_BUTTON(CONTROLLER_MODE_STANDARD);
+            s_last_small_button = CONTROLS_LAST_BUTTON(CONTROLLER_MODE_STANDARD);
             G2_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16,
                                  GX_BG_SCRBASE_0x6800, GX_BG_CHARBASE_0x10000);
-            sMenuHighlightDelay = gFrameStep << 2;
+            s_menu_highlight_delay = g_frame_step << 2;
             {
-                u8 a = gTouchInfo[slot].held;
-                if (a == 0 || (IsTouchPressed(a, slot) && sSelectedControllerMode == CONTROLLER_MODE_STANDARD)) {
-                    sSelectedControllerMode = CONTROLLER_MODE_STANDARD;
-                    SetControllerMode(CONTROLLER_MODE_STANDARD);
-                    sMenuWaitTimer = gFrameStep << 3;
-                    Sound_PlayBank2_2D(NCS_SE_MGH_KEY_DECIDE);
-                    gGamePaused = GAME_PAUSE_CLOSING;
+                u8 a = g_touch_info[slot].held;
+                if (a == 0 || (is_touch_pressed(a, slot) && s_selected_controller_mode == CONTROLLER_MODE_STANDARD)) {
+                    s_selected_controller_mode = CONTROLLER_MODE_STANDARD;
+                    set_controller_mode(CONTROLLER_MODE_STANDARD);
+                    s_menu_wait_timer = g_frame_step << 3;
+                    sound_play_bank2_2_d(NCS_SE_MGH_KEY_DECIDE);
+                    g_game_paused = GAME_PAUSE_CLOSING;
                 } else {
-                    sSelectedControllerMode = CONTROLLER_MODE_STANDARD;
-                    sOkBackRowPressed = 0;
-                    dScStage_c::PS_UpdateOkAndBackButtons(0);
-                    Sound_PlayBank2_2D(NCS_SE_SYS_KEY_SELECT);
+                    s_selected_controller_mode = CONTROLLER_MODE_STANDARD;
+                    s_ok_back_row_pressed = 0;
+                    dScStage_c::ps_update_ok_and_back_buttons(0);
+                    sound_play_bank2_2_d(NCS_SE_SYS_KEY_SELECT);
                 }
-                sSelectedMenuButton = CONTROLLER_MODE_STANDARD;
-                dScStage_c::UpdateMenuButtons(0);
+                s_selected_menu_button = CONTROLLER_MODE_STANDARD;
+                dScStage_c::update_menu_buttons(0);
                 return;
             }
         } else if ((u8)(ty - CONTROLS_ROW_Y(CONTROLLER_MODE_TOUCH)) < CONTROLS_ROW_HIT_HEIGHT) {
             if ((u8)(ty - CONTROLS_ROW_BUTTON_Y(CONTROLLER_MODE_TOUCH)) >= MENU_BUTTON_HEIGHT)
                 return;
-            if (sLastSmallButton == CONTROLS_LAST_BUTTON(CONTROLLER_MODE_TOUCH)) {
+            if (s_last_small_button == CONTROLS_LAST_BUTTON(CONTROLLER_MODE_TOUCH)) {
                 int t = 0;
-                if (gTouchInfo[slot].held != 0) {
-                    if (gTouchInfo[slot].edge != 0)
+                if (g_touch_info[slot].held != 0) {
+                    if (g_touch_info[slot].edge != 0)
                         t = 1;
                 }
                 if (t == 0)
                     return;
             }
-            sLastSmallButton = CONTROLS_LAST_BUTTON(CONTROLLER_MODE_TOUCH);
+            s_last_small_button = CONTROLS_LAST_BUTTON(CONTROLLER_MODE_TOUCH);
             G2_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16,
                                  GX_BG_SCRBASE_0x7000, GX_BG_CHARBASE_0x10000);
-            sMenuHighlightDelay = gFrameStep << 2;
+            s_menu_highlight_delay = g_frame_step << 2;
             {
-                u8 a = gTouchInfo[slot].held;
-                if (a == 0 || (IsTouchPressed(a, slot) && sSelectedControllerMode == CONTROLLER_MODE_TOUCH)) {
-                    sSelectedControllerMode = CONTROLLER_MODE_TOUCH;
-                    SetControllerMode(CONTROLLER_MODE_TOUCH);
-                    sMenuWaitTimer = gFrameStep << 3;
-                    Sound_PlayBank2_2D(NCS_SE_MGH_KEY_DECIDE);
-                    gGamePaused = GAME_PAUSE_CLOSING;
+                u8 a = g_touch_info[slot].held;
+                if (a == 0 || (is_touch_pressed(a, slot) && s_selected_controller_mode == CONTROLLER_MODE_TOUCH)) {
+                    s_selected_controller_mode = CONTROLLER_MODE_TOUCH;
+                    set_controller_mode(CONTROLLER_MODE_TOUCH);
+                    s_menu_wait_timer = g_frame_step << 3;
+                    sound_play_bank2_2_d(NCS_SE_MGH_KEY_DECIDE);
+                    g_game_paused = GAME_PAUSE_CLOSING;
                 } else {
-                    sSelectedControllerMode = CONTROLLER_MODE_TOUCH;
-                    sOkBackRowPressed = 0;
-                    dScStage_c::PS_UpdateOkAndBackButtons(0);
-                    Sound_PlayBank2_2D(NCS_SE_SYS_KEY_SELECT);
+                    s_selected_controller_mode = CONTROLLER_MODE_TOUCH;
+                    s_ok_back_row_pressed = 0;
+                    dScStage_c::ps_update_ok_and_back_buttons(0);
+                    sound_play_bank2_2_d(NCS_SE_SYS_KEY_SELECT);
                 }
-                sSelectedMenuButton = CONTROLLER_MODE_TOUCH;
-                dScStage_c::UpdateMenuButtons(0);
+                s_selected_menu_button = CONTROLLER_MODE_TOUCH;
+                dScStage_c::update_menu_buttons(0);
                 return;
             }
         } else if ((u8)(ty - CONTROLS_ROW_Y(CONTROLLER_MODE_DUAL_HAND)) < CONTROLS_ROW_HIT_HEIGHT) {
             if ((u8)(ty - CONTROLS_ROW_BUTTON_Y(CONTROLLER_MODE_DUAL_HAND)) >= MENU_BUTTON_HEIGHT)
                 return;
-            if (sLastSmallButton == CONTROLS_LAST_BUTTON(CONTROLLER_MODE_DUAL_HAND)) {
+            if (s_last_small_button == CONTROLS_LAST_BUTTON(CONTROLLER_MODE_DUAL_HAND)) {
                 int t = 0;
-                if (gTouchInfo[slot].held != 0) {
-                    if (gTouchInfo[slot].edge != 0)
+                if (g_touch_info[slot].held != 0) {
+                    if (g_touch_info[slot].edge != 0)
                         t = 1;
                 }
                 if (t == 0)
                     return;
             }
-            sLastSmallButton = CONTROLS_LAST_BUTTON(CONTROLLER_MODE_DUAL_HAND);
+            s_last_small_button = CONTROLS_LAST_BUTTON(CONTROLLER_MODE_DUAL_HAND);
             G2_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16,
                                  GX_BG_SCRBASE_0x7800, GX_BG_CHARBASE_0x10000);
-            sMenuHighlightDelay = gFrameStep << 2;
+            s_menu_highlight_delay = g_frame_step << 2;
             {
-                u8 a = gTouchInfo[slot].held;
-                if (a == 0 || (IsTouchPressed(a, slot) && sSelectedControllerMode == CONTROLLER_MODE_DUAL_HAND)) {
-                    sSelectedControllerMode = CONTROLLER_MODE_DUAL_HAND;
-                    SetControllerMode(CONTROLLER_MODE_DUAL_HAND);
-                    sMenuWaitTimer = gFrameStep << 3;
-                    Sound_PlayBank2_2D(NCS_SE_MGH_KEY_DECIDE);
-                    gGamePaused = GAME_PAUSE_CLOSING;
+                u8 a = g_touch_info[slot].held;
+                if (a == 0 || (is_touch_pressed(a, slot) && s_selected_controller_mode == CONTROLLER_MODE_DUAL_HAND)) {
+                    s_selected_controller_mode = CONTROLLER_MODE_DUAL_HAND;
+                    set_controller_mode(CONTROLLER_MODE_DUAL_HAND);
+                    s_menu_wait_timer = g_frame_step << 3;
+                    sound_play_bank2_2_d(NCS_SE_MGH_KEY_DECIDE);
+                    g_game_paused = GAME_PAUSE_CLOSING;
                 } else {
-                    sSelectedControllerMode = CONTROLLER_MODE_DUAL_HAND;
-                    sOkBackRowPressed = 0;
-                    dScStage_c::PS_UpdateOkAndBackButtons(0);
-                    Sound_PlayBank2_2D(NCS_SE_SYS_KEY_SELECT);
+                    s_selected_controller_mode = CONTROLLER_MODE_DUAL_HAND;
+                    s_ok_back_row_pressed = 0;
+                    dScStage_c::ps_update_ok_and_back_buttons(0);
+                    sound_play_bank2_2_d(NCS_SE_SYS_KEY_SELECT);
                 }
-                sSelectedMenuButton = CONTROLLER_MODE_DUAL_HAND;
-                dScStage_c::UpdateMenuButtons(0);
+                s_selected_menu_button = CONTROLLER_MODE_DUAL_HAND;
+                dScStage_c::update_menu_buttons(0);
                 return;
             }
         } else {
             int t = 0;
-            u8 touchHeld = gTouchInfo[slot].held;
-            if (touchHeld != 0) {
-                if (gTouchInfo[slot].edge != 0)
+            u8 touch_held = g_touch_info[slot].held;
+            if (touch_held != 0) {
+                if (g_touch_info[slot].edge != 0)
                     t = 1;
             }
             if ((t != 0 && relx < firstw && (u8)(ty - MENU_OK_BACK_Y) < MENU_BUTTON_HEIGHT) ||
-                (sPausedWithSelect == 0 && IsTouchPressed(touchHeld, slot) &&
+                (s_paused_with_select == 0 && is_touch_pressed(touch_held, slot) &&
                  (u8)(tx - MENU_BACK_BUTTON_X) < MENU_BUTTON_HEIGHT && (u8)(ty - MENU_OK_BACK_Y) < MENU_BUTTON_HEIGHT) ||
-                IsButtonInputValid() != 0) {
-                if (relx < firstw && (u8)(gTouchInfo[gActivePlayerSlot].y - MENU_OK_BACK_Y) < MENU_BUTTON_HEIGHT &&
-                    IsButtonInputValid() != 0) {
-                    sBackButtonSelected = 0;
+                is_button_input_valid() != 0) {
+                if (relx < firstw && (u8)(g_touch_info[g_active_player_slot].y - MENU_OK_BACK_Y) < MENU_BUTTON_HEIGHT &&
+                    is_button_input_valid() != 0) {
+                    s_back_button_selected = 0;
                 } else {
-                    u8 slot2 = gActivePlayerSlot;
-                    if ((u8)(gTouchInfo[slot2].x - MENU_BACK_BUTTON_X) < MENU_BUTTON_HEIGHT &&
-                        (u8)(gTouchInfo[slot2].y - MENU_OK_BACK_Y) < MENU_BUTTON_HEIGHT) {
-                        sBackButtonSelected = 1;
+                    u8 slot2 = g_active_player_slot;
+                    if ((u8)(g_touch_info[slot2].x - MENU_BACK_BUTTON_X) < MENU_BUTTON_HEIGHT &&
+                        (u8)(g_touch_info[slot2].y - MENU_OK_BACK_Y) < MENU_BUTTON_HEIGHT) {
+                        s_back_button_selected = 1;
                     }
                 }
-                sSelectedMenuButton = CONTROLS_ROW_OK_BACK;
-                SetControllerMode(sSelectedControllerMode);
-                sOkBackRowPressed = 1;
-                sMenuHighlightDelay = gFrameStep << 2;
-                dScStage_c::PS_UpdateOkAndBackButtons(0);
-                sMenuWaitTimer = gFrameStep << 3;
-                if (sBackButtonSelected == 0) {
-                    gGamePaused = GAME_PAUSE_CLOSING;
-                    Sound_PlayBank2_2D(NCS_SE_MGH_KEY_DECIDE);
+                s_selected_menu_button = CONTROLS_ROW_OK_BACK;
+                set_controller_mode(s_selected_controller_mode);
+                s_ok_back_row_pressed = 1;
+                s_menu_highlight_delay = g_frame_step << 2;
+                dScStage_c::ps_update_ok_and_back_buttons(0);
+                s_menu_wait_timer = g_frame_step << 3;
+                if (s_back_button_selected == 0) {
+                    g_game_paused = GAME_PAUSE_CLOSING;
+                    sound_play_bank2_2_d(NCS_SE_MGH_KEY_DECIDE);
                     return;
                 }
-                Sound_PlayBank2_2D(NCS_SE_SYS_KEY_BACK);
-                if (SublevelToLevel(gCurrentSublevel) == COURSE_CASTLE) {
-                    sNextPauseState = PAUSE_STATE_CASTLE_INIT;
+                sound_play_bank2_2_d(NCS_SE_SYS_KEY_BACK);
+                if (sublevel_to_level(g_current_sublevel) == COURSE_CASTLE) {
+                    s_next_pause_state = PAUSE_STATE_CASTLE_INIT;
                 } else {
-                    sNextPauseState = PAUSE_STATE_COURSE_INIT;
+                    s_next_pause_state = PAUSE_STATE_COURSE_INIT;
                 }
                 return;
             }
-            sLastSmallButton = 0;
+            s_last_small_button = 0;
             return;
         }
     }
     case PAUSE_STATE_OPTIONS_INIT: {
         G2S_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x8000,
                           GX_BG_CHARBASE_0x00000, GX_BG_EXTPLTT_01);
-        sNextPauseState = PAUSE_STATE_OPTIONS;
-        sSelectedSoundMode = GetSoundMode();
-        sSelectedBacklightButton = gBacklightEnabled ^ 1;
-        sSelectedHiddenSetting = gOptionsHiddenSetting;
-        sPressedPauseArrow = 0;
-        Message::DisplayOptionsMenuText(sSelectedSoundMode + MSG_SOUND_MODES);
-        sNumMenuButtons = OPTIONS_NUM_ROWS;
-        sSelectedMenuButton = 0;
-        dScStage_c::PS_UpdateOptionsMenu();
-        sBackButtonSelected = 0;
-        sOkBackRowPressed = 0;
-        dScStage_c::PS_UpdateOkAndBackButtons(1);
-        if (SublevelToLevel(gCurrentSublevel) == COURSE_CASTLE) {
-            gMainScreenLayers &= ~DISPLAY_LAYER_BG1;
+        s_next_pause_state = PAUSE_STATE_OPTIONS;
+        s_selected_sound_mode = get_sound_mode();
+        s_selected_backlight_button = g_backlight_enabled ^ 1;
+        s_selected_hidden_setting = g_options_hidden_setting;
+        s_pressed_pause_arrow = 0;
+        Message::display_options_menu_text(s_selected_sound_mode + MSG_SOUND_MODES);
+        s_num_menu_buttons = OPTIONS_NUM_ROWS;
+        s_selected_menu_button = 0;
+        dScStage_c::ps_update_options_menu();
+        s_back_button_selected = 0;
+        s_ok_back_row_pressed = 0;
+        dScStage_c::ps_update_ok_and_back_buttons(1);
+        if (sublevel_to_level(g_current_sublevel) == COURSE_CASTLE) {
+            g_main_screen_layers &= ~DISPLAY_LAYER_BG1;
         } else {
-            gMainScreenLayers &= ~DISPLAY_LAYER_BG2;
+            g_main_screen_layers &= ~DISPLAY_LAYER_BG2;
         }
-        SetSubBg0Offset(0, 0);
-        SetSubBg1Offset(0, 0);
+        set_sub_bg0_offset(0, 0);
+        set_sub_bg1_offset(0, 0);
         return;
     }
     case PAUSE_STATE_OPTIONS: {
@@ -2341,55 +2341,55 @@ void dScStage_c::PS_Update() {
         u8 tx;
         u8 relx;
         u8 firstw;
-        if (gTouchInfo[gActivePlayerSlot].held == 0) {
-            if (IsButtonInputValid() == 0)
+        if (g_touch_info[g_active_player_slot].held == 0) {
+            if (is_button_input_valid() == 0)
                 return;
         }
-        if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH) {
-            slot = gActivePlayerSlot;
+        if (get_owner_language() == OS_LANGUAGE_SPANISH) {
+            slot = g_active_player_slot;
             firstw = OPTIONS_OK_WIDTH_ES;
-            tx = gTouchInfo[slot].x;
+            tx = g_touch_info[slot].x;
             relx = (tx - OPTIONS_OK_X_ES);
-        } else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN) {
-            slot = gActivePlayerSlot;
+        } else if (get_owner_language() == OS_LANGUAGE_GERMAN) {
+            slot = g_active_player_slot;
             firstw = OPTIONS_OK_WIDTH_DE;
-            tx = gTouchInfo[slot].x;
+            tx = g_touch_info[slot].x;
             relx = (tx - OPTIONS_OK_X_DE);
         } else {
-            slot = gActivePlayerSlot;
+            slot = g_active_player_slot;
             firstw = OPTIONS_OK_WIDTH;
-            tx = gTouchInfo[slot].x;
+            tx = g_touch_info[slot].x;
             relx = (tx - OPTIONS_OK_X);
         }
         if ((u8)(tx - 0x5a) < 0x14) {
-            ty = gTouchInfo[slot].y;
+            ty = g_touch_info[slot].y;
             if ((u8)(ty - 46) < 20) {
                 if ((u8)(tx - 0x5c) >= 0x10)
                     return;
                 if ((u8)(ty - 0x30) >= 0x10)
                     return;
-                if (sLastSmallButton == OPTIONS_LAST_SOUND_LEFT) {
+                if (s_last_small_button == OPTIONS_LAST_SOUND_LEFT) {
                     int t = 0;
-                    if (gTouchInfo[slot].held != 0) {
-                        if (gTouchInfo[slot].edge != 0)
+                    if (g_touch_info[slot].held != 0) {
+                        if (g_touch_info[slot].edge != 0)
                             t = 1;
                     }
                     if (t == 0)
                         return;
                 }
-                sLastSmallButton = OPTIONS_LAST_SOUND_LEFT;
-                sSelectedSoundMode = sSelectedSoundMode - 1;
-                if (sSelectedSoundMode == (u8)-1)
-                    sSelectedSoundMode = NUM_SOUND_MODES - 1;
-                sPressedPauseArrow = OPTIONS_ARROW_LEFT;
-                sPauseArrowPressTimer = gFrameStep * PAUSE_ARROW_PRESS_FRAMES;
-                sSelectedMenuButton = OPTIONS_ROW_SOUND;
-                Message::DisplayOptionsMenuText(sSelectedSoundMode + MSG_SOUND_MODES);
-                sSoundBoxFlashTimer = OPTIONS_SOUND_BOX_FLASH_FRAMES;
-                dScStage_c::PS_UpdateOptionsMenu();
-                SetSoundMode(sSelectedSoundMode);
-                Sound_PlayBank2_2D(NCS_SE_SYS_OPTION_SOUNDMODE);
-                if ((u8)(gTouchInfo[gActivePlayerSlot].x - 92) < 16)
+                s_last_small_button = OPTIONS_LAST_SOUND_LEFT;
+                s_selected_sound_mode = s_selected_sound_mode - 1;
+                if (s_selected_sound_mode == (u8)-1)
+                    s_selected_sound_mode = NUM_SOUND_MODES - 1;
+                s_pressed_pause_arrow = OPTIONS_ARROW_LEFT;
+                s_pause_arrow_press_timer = g_frame_step * PAUSE_ARROW_PRESS_FRAMES;
+                s_selected_menu_button = OPTIONS_ROW_SOUND;
+                Message::display_options_menu_text(s_selected_sound_mode + MSG_SOUND_MODES);
+                s_sound_box_flash_timer = OPTIONS_SOUND_BOX_FLASH_FRAMES;
+                dScStage_c::ps_update_options_menu();
+                set_sound_mode(s_selected_sound_mode);
+                sound_play_bank2_2_d(NCS_SE_SYS_OPTION_SOUNDMODE);
+                if ((u8)(g_touch_info[g_active_player_slot].x - 92) < 16)
                     return;
                 return;
             }
@@ -2398,43 +2398,43 @@ void dScStage_c::PS_Update() {
             u8 ty2;
             int t6;
             int tmpv;
-            if (((u8)(tx - 234) < 20 && (u8)((ty2 = gTouchInfo[slot].y) - 46) < 20) ||
-                ((u8)(tmpv = tx - 110) < 124 && (u8)((ty2 = gTouchInfo[slot].y) - 38) < 36) ||
-                ((u8)(t6 = tx - 6) < 60 && (u8)((ty2 = gTouchInfo[slot].y) - 38) < 36)) {
+            if (((u8)(tx - 234) < 20 && (u8)((ty2 = g_touch_info[slot].y) - 46) < 20) ||
+                ((u8)(tmpv = tx - 110) < 124 && (u8)((ty2 = g_touch_info[slot].y) - 38) < 36) ||
+                ((u8)(t6 = tx - 6) < 60 && (u8)((ty2 = g_touch_info[slot].y) - 38) < 36)) {
                 if (!((u8)(tx - 0xec) < 0x10 && (u8)(ty2 - 0x30) < 0x10) &&
                     !((u8)(tx - 0x70) < 0x78 && (u8)(ty2 - 40) < 32) &&
                     ((u8)(tx - 8) >= 0x38 || (u8)(ty2 - 0x28) >= 0x20))
                     return;
-                if (sLastSmallButton == OPTIONS_LAST_SOUND_RIGHT) {
+                if (s_last_small_button == OPTIONS_LAST_SOUND_RIGHT) {
                     int t = 0;
-                    if (gTouchInfo[slot].held != 0) {
-                        if (gTouchInfo[slot].edge != 0)
+                    if (g_touch_info[slot].held != 0) {
+                        if (g_touch_info[slot].edge != 0)
                             t = 1;
                     }
                     if (t == 0)
                         return;
                 }
-                sLastSmallButton = OPTIONS_LAST_SOUND_RIGHT;
-                sSelectedSoundMode = sSelectedSoundMode + 1;
-                if (sSelectedSoundMode == NUM_SOUND_MODES)
-                    sSelectedSoundMode = 0;
-                sPressedPauseArrow = OPTIONS_ARROW_RIGHT;
-                sPauseArrowPressTimer = gFrameStep * PAUSE_ARROW_PRESS_FRAMES;
-                sSelectedMenuButton = OPTIONS_ROW_SOUND;
-                SetSoundMode(sSelectedSoundMode);
-                Sound_PlayBank2_2D(NCS_SE_SYS_OPTION_SOUNDMODE);
-                sSoundBoxFlashTimer = OPTIONS_SOUND_BOX_FLASH_FRAMES;
-                dScStage_c::PS_UpdateOptionsMenu();
-                Message::DisplayOptionsMenuText(sSelectedSoundMode + MSG_SOUND_MODES);
+                s_last_small_button = OPTIONS_LAST_SOUND_RIGHT;
+                s_selected_sound_mode = s_selected_sound_mode + 1;
+                if (s_selected_sound_mode == NUM_SOUND_MODES)
+                    s_selected_sound_mode = 0;
+                s_pressed_pause_arrow = OPTIONS_ARROW_RIGHT;
+                s_pause_arrow_press_timer = g_frame_step * PAUSE_ARROW_PRESS_FRAMES;
+                s_selected_menu_button = OPTIONS_ROW_SOUND;
+                set_sound_mode(s_selected_sound_mode);
+                sound_play_bank2_2_d(NCS_SE_SYS_OPTION_SOUNDMODE);
+                s_sound_box_flash_timer = OPTIONS_SOUND_BOX_FLASH_FRAMES;
+                dScStage_c::ps_update_options_menu();
+                Message::display_options_menu_text(s_selected_sound_mode + MSG_SOUND_MODES);
                 {
-                    u8 s3 = gActivePlayerSlot;
-                    u8 x3 = gTouchInfo[s3].x;
+                    u8 s3 = g_active_player_slot;
+                    u8 x3 = g_touch_info[s3].x;
                     if ((u8)(x3 - 0xec) < 0x10) {
-                        if ((u8)(gTouchInfo[s3].y - 40) < 16)
+                        if ((u8)(g_touch_info[s3].y - 40) < 16)
                             return;
                     }
                     if ((u8)(x3 - 0x70) < 0x78) {
-                        if ((u8)(gTouchInfo[s3].y - 32) < 32)
+                        if ((u8)(g_touch_info[s3].y - 32) < 32)
                             return;
                     }
                     if ((u8)(x3 - 8) < 0x38)
@@ -2443,7 +2443,7 @@ void dScStage_c::PS_Update() {
                 }
             }
             if ((u8)tmpv < 0x3c) {
-                u8 ty2b = gTouchInfo[slot].y;
+                u8 ty2b = g_touch_info[slot].y;
                 if ((u8)(ty2b - 0x56) < 0x24) {
                     tmpv = tx - 0x70;
                     if ((u8)tmpv >= OPTIONS_BACKLIGHT_BUTTON_WIDTH)
@@ -2451,33 +2451,33 @@ void dScStage_c::PS_Update() {
                     tmpv = ty2b - 0x58;
                     if ((u8)tmpv >= MENU_BUTTON_HEIGHT)
                         return;
-                    if (sLastSmallButton == OPTIONS_LAST_BACKLIGHT_ON) {
+                    if (s_last_small_button == OPTIONS_LAST_BACKLIGHT_ON) {
                         int t = 0;
-                        if (gTouchInfo[slot].held != 0) {
-                            if (gTouchInfo[slot].edge != 0)
+                        if (g_touch_info[slot].held != 0) {
+                            if (g_touch_info[slot].edge != 0)
                                 t = 1;
                         }
                         if (t == 0)
                             return;
                     }
-                    sLastSmallButton = OPTIONS_LAST_BACKLIGHT_ON;
-                    if (sSelectedBacklightButton != 0) {
-                        Sound_PlayBank2_2D(NCS_SE_SYS_OPTION_BACKLIGHT);
-                        TurnBacklightOn();
+                    s_last_small_button = OPTIONS_LAST_BACKLIGHT_ON;
+                    if (s_selected_backlight_button != 0) {
+                        sound_play_bank2_2_d(NCS_SE_SYS_OPTION_BACKLIGHT);
+                        turn_backlight_on();
                     } else {
-                        sBacklightFlashTimer = gFrameStep << 2;
-                        Sound_PlayBank2_2D(NCS_SE_SYS_OPTION_BL_NOCHG);
+                        s_backlight_flash_timer = g_frame_step << 2;
+                        sound_play_bank2_2_d(NCS_SE_SYS_OPTION_BL_NOCHG);
                     }
-                    sSelectedBacklightButton = 0;
-                    sSelectedMenuButton = OPTIONS_ROW_BACKLIGHT;
-                    dScStage_c::PS_UpdateOptionsMenu();
-                    if ((u8)(gTouchInfo[gActivePlayerSlot].x - 112) < 56)
+                    s_selected_backlight_button = 0;
+                    s_selected_menu_button = OPTIONS_ROW_BACKLIGHT;
+                    dScStage_c::ps_update_options_menu();
+                    if ((u8)(g_touch_info[g_active_player_slot].x - 112) < 56)
                         return;
                     return;
                 }
             }
             if ((u8)(tx - 0xae) < 0x3c) {
-                u8 ty3 = gTouchInfo[slot].y;
+                u8 ty3 = g_touch_info[slot].y;
                 if ((u8)(ty3 - 0x56) < 0x24) {
                     tmpv = tx - 0xb0;
                     if ((u8)tmpv >= OPTIONS_BACKLIGHT_BUTTON_WIDTH)
@@ -2485,33 +2485,33 @@ void dScStage_c::PS_Update() {
                     tmpv = ty3 - 0x58;
                     if ((u8)tmpv >= MENU_BUTTON_HEIGHT)
                         return;
-                    if (sLastSmallButton == OPTIONS_LAST_BACKLIGHT_OFF) {
+                    if (s_last_small_button == OPTIONS_LAST_BACKLIGHT_OFF) {
                         int t = 0;
-                        if (gTouchInfo[slot].held != 0) {
-                            if (gTouchInfo[slot].edge != 0)
+                        if (g_touch_info[slot].held != 0) {
+                            if (g_touch_info[slot].edge != 0)
                                 t = 1;
                         }
                         if (t == 0)
                             return;
                     }
-                    sLastSmallButton = OPTIONS_LAST_BACKLIGHT_OFF;
-                    if (sSelectedBacklightButton == 0) {
-                        Sound_PlayBank2_2D(NCS_SE_SYS_OPTION_BACKLIGHT);
-                        TurnBacklightOff();
+                    s_last_small_button = OPTIONS_LAST_BACKLIGHT_OFF;
+                    if (s_selected_backlight_button == 0) {
+                        sound_play_bank2_2_d(NCS_SE_SYS_OPTION_BACKLIGHT);
+                        turn_backlight_off();
                     } else {
-                        sBacklightFlashTimer = gFrameStep << 2;
-                        Sound_PlayBank2_2D(NCS_SE_SYS_OPTION_BL_NOCHG);
+                        s_backlight_flash_timer = g_frame_step << 2;
+                        sound_play_bank2_2_d(NCS_SE_SYS_OPTION_BL_NOCHG);
                     }
-                    sSelectedBacklightButton = 1;
-                    sSelectedMenuButton = OPTIONS_ROW_BACKLIGHT;
-                    dScStage_c::PS_UpdateOptionsMenu();
-                    if ((u8)(gTouchInfo[gActivePlayerSlot].x - 176) < 56)
+                    s_selected_backlight_button = 1;
+                    s_selected_menu_button = OPTIONS_ROW_BACKLIGHT;
+                    dScStage_c::ps_update_options_menu();
+                    if ((u8)(g_touch_info[g_active_player_slot].x - 176) < 56)
                         return;
                     return;
                 }
             }
             if ((u8)t6 < 0x4c) {
-                u8 ty4 = gTouchInfo[slot].y;
+                u8 ty4 = g_touch_info[slot].y;
                 if ((u8)(ty4 - 0x56) < 0x24) {
                     tmpv = tx - 8;
                     if ((u8)tmpv >= OPTIONS_BACKLIGHT_FLIP_WIDTH)
@@ -2519,160 +2519,160 @@ void dScStage_c::PS_Update() {
                     tmpv = ty4 - 0x58;
                     if ((u8)tmpv >= MENU_BUTTON_HEIGHT)
                         return;
-                    if (sLastSmallButton == OPTIONS_LAST_BACKLIGHT_FLIP) {
+                    if (s_last_small_button == OPTIONS_LAST_BACKLIGHT_FLIP) {
                         int t = 0;
-                        if (gTouchInfo[slot].held != 0) {
-                            if (gTouchInfo[slot].edge != 0)
+                        if (g_touch_info[slot].held != 0) {
+                            if (g_touch_info[slot].edge != 0)
                                 t = 1;
                         }
                         if (t == 0)
                             return;
                     }
-                    sLastSmallButton = OPTIONS_LAST_BACKLIGHT_FLIP;
-                    if (sSelectedMenuButton != OPTIONS_ROW_BACKLIGHT) {
-                        sSelectedMenuButton = OPTIONS_ROW_BACKLIGHT;
-                        dScStage_c::PS_UpdateOptionsMenu();
+                    s_last_small_button = OPTIONS_LAST_BACKLIGHT_FLIP;
+                    if (s_selected_menu_button != OPTIONS_ROW_BACKLIGHT) {
+                        s_selected_menu_button = OPTIONS_ROW_BACKLIGHT;
+                        dScStage_c::ps_update_options_menu();
                     }
-                    sSelectedBacklightButton = sSelectedBacklightButton ^ 1;
-                    if (sSelectedBacklightButton == 0) {
-                        TurnBacklightOn();
+                    s_selected_backlight_button = s_selected_backlight_button ^ 1;
+                    if (s_selected_backlight_button == 0) {
+                        turn_backlight_on();
                     } else {
-                        TurnBacklightOff();
+                        turn_backlight_off();
                     }
-                    sBacklightFlashTimer = gFrameStep << 2;
-                    dScStage_c::PS_UpdateOptionsMenu();
-                    Sound_PlayBank2_2D(NCS_SE_SYS_OPTION_BACKLIGHT);
+                    s_backlight_flash_timer = g_frame_step << 2;
+                    dScStage_c::ps_update_options_menu();
+                    sound_play_bank2_2_d(NCS_SE_SYS_OPTION_BACKLIGHT);
                     return;
                 }
             }
             {
                 int t = 0;
-                if (gTouchInfo[slot].held != 0) {
-                    if (gTouchInfo[slot].edge != 0)
+                if (g_touch_info[slot].held != 0) {
+                    if (g_touch_info[slot].edge != 0)
                         t = 1;
                 }
-                if (t == 0 || !((relx < firstw && (u8)(gTouchInfo[slot].y - MENU_OK_BACK_Y) < MENU_BUTTON_HEIGHT) ||
-                                ((u8)(tx - MENU_BACK_BUTTON_X) < MENU_BUTTON_HEIGHT && (u8)(gTouchInfo[slot].y - MENU_OK_BACK_Y) < MENU_BUTTON_HEIGHT))) {
-                    if (IsButtonInputValid() == 0)
+                if (t == 0 || !((relx < firstw && (u8)(g_touch_info[slot].y - MENU_OK_BACK_Y) < MENU_BUTTON_HEIGHT) ||
+                                ((u8)(tx - MENU_BACK_BUTTON_X) < MENU_BUTTON_HEIGHT && (u8)(g_touch_info[slot].y - MENU_OK_BACK_Y) < MENU_BUTTON_HEIGHT))) {
+                    if (is_button_input_valid() == 0)
                         return;
                 }
-                if ((relx < firstw && (u8)(gTouchInfo[gActivePlayerSlot].y - MENU_OK_BACK_Y) < MENU_BUTTON_HEIGHT) ||
-                    IsButtonInputValid() != 0) {
-                    sBackButtonSelected = 0;
+                if ((relx < firstw && (u8)(g_touch_info[g_active_player_slot].y - MENU_OK_BACK_Y) < MENU_BUTTON_HEIGHT) ||
+                    is_button_input_valid() != 0) {
+                    s_back_button_selected = 0;
                 } else {
-                    u8 s4 = gActivePlayerSlot;
-                    if ((u8)(gTouchInfo[s4].x - MENU_BACK_BUTTON_X) < MENU_BUTTON_HEIGHT && (u8)(gTouchInfo[s4].y - MENU_OK_BACK_Y) < MENU_BUTTON_HEIGHT) {
-                        sBackButtonSelected = 1;
+                    u8 s4 = g_active_player_slot;
+                    if ((u8)(g_touch_info[s4].x - MENU_BACK_BUTTON_X) < MENU_BUTTON_HEIGHT && (u8)(g_touch_info[s4].y - MENU_OK_BACK_Y) < MENU_BUTTON_HEIGHT) {
+                        s_back_button_selected = 1;
                     }
                 }
-                sSelectedMenuButton = OPTIONS_ROW_OK_BACK;
-                sMenuWaitTimer = gFrameStep << 3;
-                dScStage_c::PS_UpdateOptionsMenu();
-                sOkBackRowPressed = 1;
-                sMenuHighlightDelay = gFrameStep << 2;
-                dScStage_c::PS_UpdateOkAndBackButtons(0);
-                if (sBackButtonSelected == 0) {
-                    SetSoundMode(sSelectedSoundMode);
-                    if (sSelectedHiddenSetting != 0) {
-                        gOptionsHiddenSetting = 1;
+                s_selected_menu_button = OPTIONS_ROW_OK_BACK;
+                s_menu_wait_timer = g_frame_step << 3;
+                dScStage_c::ps_update_options_menu();
+                s_ok_back_row_pressed = 1;
+                s_menu_highlight_delay = g_frame_step << 2;
+                dScStage_c::ps_update_ok_and_back_buttons(0);
+                if (s_back_button_selected == 0) {
+                    set_sound_mode(s_selected_sound_mode);
+                    if (s_selected_hidden_setting != 0) {
+                        g_options_hidden_setting = 1;
                     } else {
-                        gOptionsHiddenSetting = 0;
+                        g_options_hidden_setting = 0;
                     }
-                    gGamePaused = GAME_PAUSE_CLOSING;
-                    Sound_PlayBank2_2D(NCS_SE_MGH_KEY_DECIDE);
+                    g_game_paused = GAME_PAUSE_CLOSING;
+                    sound_play_bank2_2_d(NCS_SE_MGH_KEY_DECIDE);
                     return;
                 }
-                Sound_PlayBank2_2D(NCS_SE_SYS_OPTION_BACK);
-                if (SublevelToLevel(gCurrentSublevel) == COURSE_CASTLE) {
-                    sNextPauseState = PAUSE_STATE_CASTLE_INIT;
+                sound_play_bank2_2_d(NCS_SE_SYS_OPTION_BACK);
+                if (sublevel_to_level(g_current_sublevel) == COURSE_CASTLE) {
+                    s_next_pause_state = PAUSE_STATE_CASTLE_INIT;
                 } else {
-                    sNextPauseState = PAUSE_STATE_COURSE_INIT;
+                    s_next_pause_state = PAUSE_STATE_COURSE_INIT;
                 }
                 return;
             }
         }
     }
     case PAUSE_STATE_NO_MENU: {
-        if (IsButtonInputValid() == 0)
+        if (is_button_input_valid() == 0)
             return;
-        sMenuHighlightDelay = gFrameStep << 2;
-        gGamePaused = GAME_PAUSE_CLOSING;
-        Sound_PlayBank2_2D(NCS_SE_SYS_PAUSE_OFF);
+        s_menu_highlight_delay = g_frame_step << 2;
+        g_game_paused = GAME_PAUSE_CLOSING;
+        sound_play_bank2_2_d(NCS_SE_SYS_PAUSE_OFF);
         return;
     }
     case PAUSE_STATE_QUIT_INIT: {
         G2S_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x6800,
                           GX_BG_CHARBASE_0x00000, GX_BG_EXTPLTT_01);
-        Message::DisplaySaveMenuText(MSG_QUIT_MENU);
-        sMenuButtonTileOffsets[0] = MENU_ROW_TILES(MENU_TOP_3_BUTTONS, 0);
-        sMenuButtonTileOffsets[1] = MENU_ROW_TILES(MENU_TOP_3_BUTTONS, 1);
-        sMenuButtonTileOffsets[QUIT_BUTTON_DONT_SAVE] = MENU_ROW_TILES(MENU_TOP_3_BUTTONS, QUIT_BUTTON_DONT_SAVE);
-        sNumMenuButtons = QUIT_NUM_BUTTONS;
-        sSelectedMenuButton = 0;
-        dScStage_c::UpdateMenuButtons(1);
-        SetSubBg0Offset(0, 0);
-        SetSubBg1Offset(0, 0);
-        sNextPauseState = PAUSE_STATE_QUIT;
+        Message::display_save_menu_text(MSG_QUIT_MENU);
+        s_menu_button_tile_offsets[0] = MENU_ROW_TILES(MENU_TOP_3_BUTTONS, 0);
+        s_menu_button_tile_offsets[1] = MENU_ROW_TILES(MENU_TOP_3_BUTTONS, 1);
+        s_menu_button_tile_offsets[QUIT_BUTTON_DONT_SAVE] = MENU_ROW_TILES(MENU_TOP_3_BUTTONS, QUIT_BUTTON_DONT_SAVE);
+        s_num_menu_buttons = QUIT_NUM_BUTTONS;
+        s_selected_menu_button = 0;
+        dScStage_c::update_menu_buttons(1);
+        set_sub_bg0_offset(0, 0);
+        set_sub_bg1_offset(0, 0);
+        s_next_pause_state = PAUSE_STATE_QUIT;
         return;
     }
     case PAUSE_STATE_QUIT: {
         {
             int touched = 0;
-            u8 slot = gActivePlayerSlot;
-            if (gTouchInfo[slot].held != 0) {
-                if (gTouchInfo[slot].edge != 0)
+            u8 slot = g_active_player_slot;
+            if (g_touch_info[slot].held != 0) {
+                if (g_touch_info[slot].edge != 0)
                     touched = 1;
             }
             if (!touched) {
-                if (IsButtonInputValid() == 0)
+                if (is_button_input_valid() == 0)
                     return;
             }
         }
         {
-            u8 slot = gActivePlayerSlot;
-            if (((u8)(gTouchInfo[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(gTouchInfo[slot].y - MENU_ROW_Y(MENU_TOP_3_BUTTONS, 0)) < MENU_BUTTON_HEIGHT) ||
-                (sSelectedMenuButton == QUIT_BUTTON_CONTINUE && IsButtonInputValid() != 0)) {
-                if (sSelectedMenuButton == QUIT_BUTTON_CONTINUE)
-                    sMenuHighlightDelay = gFrameStep << 2;
-                sSelectedMenuButton = QUIT_BUTTON_CONTINUE;
-                dScStage_c::UpdateMenuButtons(0);
-                sMenuWaitTimer = gFrameStep << 3;
-                gGamePaused = GAME_PAUSE_CLOSING;
-                Sound_PlayBank2_2D(NCS_SE_SYS_PAUSE_OFF);
-                if ((u8)(gTouchInfo[gActivePlayerSlot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH)
-                    return;
-                return;
-            }
-        }
-        {
-            u8 slot = gActivePlayerSlot;
-            if (((u8)(gTouchInfo[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(gTouchInfo[slot].y - MENU_ROW_Y(MENU_TOP_3_BUTTONS, 1)) < MENU_BUTTON_HEIGHT) ||
-                (sSelectedMenuButton == QUIT_BUTTON_SAVE && IsButtonInputValid() != 0)) {
-                if (sSelectedMenuButton == QUIT_BUTTON_SAVE)
-                    sMenuHighlightDelay = gFrameStep << 2;
-                sSelectedMenuButton = QUIT_BUTTON_SAVE;
-                dScStage_c::UpdateMenuButtons(0);
-                sMenuWaitTimer = gFrameStep << 3;
-                sNextPauseState = PAUSE_STATE_SAVE_INIT;
-                Sound_PlayBank2_2D(NCS_SE_SYS_QUIT_WITH_SAVE);
-                if ((u8)(gTouchInfo[gActivePlayerSlot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH)
+            u8 slot = g_active_player_slot;
+            if (((u8)(g_touch_info[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(g_touch_info[slot].y - MENU_ROW_Y(MENU_TOP_3_BUTTONS, 0)) < MENU_BUTTON_HEIGHT) ||
+                (s_selected_menu_button == QUIT_BUTTON_CONTINUE && is_button_input_valid() != 0)) {
+                if (s_selected_menu_button == QUIT_BUTTON_CONTINUE)
+                    s_menu_highlight_delay = g_frame_step << 2;
+                s_selected_menu_button = QUIT_BUTTON_CONTINUE;
+                dScStage_c::update_menu_buttons(0);
+                s_menu_wait_timer = g_frame_step << 3;
+                g_game_paused = GAME_PAUSE_CLOSING;
+                sound_play_bank2_2_d(NCS_SE_SYS_PAUSE_OFF);
+                if ((u8)(g_touch_info[g_active_player_slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH)
                     return;
                 return;
             }
         }
         {
-            u8 slot = gActivePlayerSlot;
-            if (!((u8)(gTouchInfo[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(gTouchInfo[slot].y - MENU_ROW_Y(MENU_TOP_3_BUTTONS, QUIT_BUTTON_DONT_SAVE)) < MENU_BUTTON_HEIGHT) &&
-                (sSelectedMenuButton != QUIT_BUTTON_DONT_SAVE || IsButtonInputValid() == 0))
+            u8 slot = g_active_player_slot;
+            if (((u8)(g_touch_info[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(g_touch_info[slot].y - MENU_ROW_Y(MENU_TOP_3_BUTTONS, 1)) < MENU_BUTTON_HEIGHT) ||
+                (s_selected_menu_button == QUIT_BUTTON_SAVE && is_button_input_valid() != 0)) {
+                if (s_selected_menu_button == QUIT_BUTTON_SAVE)
+                    s_menu_highlight_delay = g_frame_step << 2;
+                s_selected_menu_button = QUIT_BUTTON_SAVE;
+                dScStage_c::update_menu_buttons(0);
+                s_menu_wait_timer = g_frame_step << 3;
+                s_next_pause_state = PAUSE_STATE_SAVE_INIT;
+                sound_play_bank2_2_d(NCS_SE_SYS_QUIT_WITH_SAVE);
+                if ((u8)(g_touch_info[g_active_player_slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH)
+                    return;
                 return;
-            if (sSelectedMenuButton == QUIT_BUTTON_DONT_SAVE)
-                sMenuHighlightDelay = gFrameStep << 2;
-            sSelectedMenuButton = QUIT_BUTTON_DONT_SAVE;
-            dScStage_c::UpdateMenuButtons(0);
-            sMenuWaitTimer = gFrameStep << 3;
-            sNextPauseState = PAUSE_STATE_DONT_SAVE_INIT;
-            Sound_PlayBank2_2D(NCS_SE_SYS_QUIT_WITHOUT_SAVE);
-            if ((u8)(gTouchInfo[gActivePlayerSlot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH)
+            }
+        }
+        {
+            u8 slot = g_active_player_slot;
+            if (!((u8)(g_touch_info[slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH && (u8)(g_touch_info[slot].y - MENU_ROW_Y(MENU_TOP_3_BUTTONS, QUIT_BUTTON_DONT_SAVE)) < MENU_BUTTON_HEIGHT) &&
+                (s_selected_menu_button != QUIT_BUTTON_DONT_SAVE || is_button_input_valid() == 0))
+                return;
+            if (s_selected_menu_button == QUIT_BUTTON_DONT_SAVE)
+                s_menu_highlight_delay = g_frame_step << 2;
+            s_selected_menu_button = QUIT_BUTTON_DONT_SAVE;
+            dScStage_c::update_menu_buttons(0);
+            s_menu_wait_timer = g_frame_step << 3;
+            s_next_pause_state = PAUSE_STATE_DONT_SAVE_INIT;
+            sound_play_bank2_2_d(NCS_SE_SYS_QUIT_WITHOUT_SAVE);
+            if ((u8)(g_touch_info[g_active_player_slot].x - MENU_BUTTON_X) < MENU_BUTTON_WIDTH)
                 return;
             return;
         }
@@ -2680,53 +2680,53 @@ void dScStage_c::PS_Update() {
     case PAUSE_STATE_SAVE_INIT: {
         G2S_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x7000,
                           GX_BG_CHARBASE_0x00000, GX_BG_EXTPLTT_01);
-        sNextPauseState = PAUSE_STATE_SAVING;
-        Message::DisplaySaveStatusText(MSG_SAVING);
-        gMainScreenLayers &= ~DISPLAY_LAYER_BG1;
-        sSaveMenuTimer = SAVE_STATUS_FRAMES;
+        s_next_pause_state = PAUSE_STATE_SAVING;
+        Message::display_save_status_text(MSG_SAVING);
+        g_main_screen_layers &= ~DISPLAY_LAYER_BG1;
+        s_save_menu_timer = SAVE_STATUS_FRAMES;
         return;
     }
     case PAUSE_STATE_SAVING: {
-        if (sSaveMenuTimer == 0)
+        if (s_save_menu_timer == 0)
             return;
-        if (sSaveMenuTimer == SAVE_STATUS_FRAMES)
-            SaveData::SaveCurrentFile();
-        if (sSaveMenuTimer == SAVE_STATUS_FRAMES / 2)
-            Message::DisplaySaveStatusText(MSG_SAVED);
-        sSaveMenuTimer = sSaveMenuTimer - gFrameStep;
-        if (sSaveMenuTimer != 0)
+        if (s_save_menu_timer == SAVE_STATUS_FRAMES)
+            SaveData::save_current_file();
+        if (s_save_menu_timer == SAVE_STATUS_FRAMES / 2)
+            Message::display_save_status_text(MSG_SAVED);
+        s_save_menu_timer = s_save_menu_timer - g_frame_step;
+        if (s_save_menu_timer != 0)
             return;
-        if (sSelectedMenuButton != QUIT_BUTTON_SAVE) {
-            gGamePaused = GAME_PAUSE_CLOSING;
+        if (s_selected_menu_button != QUIT_BUTTON_SAVE) {
+            g_game_paused = GAME_PAUSE_CLOSING;
             return;
         }
-        dScene_c::StartSceneFade(PROFILE_DSMT, 0, FADE_COLOR_BLACK);
-        sStopMusicDuringFade = 1;
-        dScStage_c::PS_Cleanup();
-        gNextActorUpdateMask |= ACTOR_UPDATE_MASK_STAGE_ENDING;
-        gActorUpdateMask = gNextActorUpdateMask;
-        Sound::StopLoadedMusic_Layer1(MUSIC_QUIT_FADE_FRAMES);
+        dScene_c::start_scene_fade(PROFILE_DSMT, 0, FADE_COLOR_BLACK);
+        s_stop_music_during_fade = 1;
+        dScStage_c::ps_cleanup();
+        g_next_actor_update_mask |= ACTOR_UPDATE_MASK_STAGE_ENDING;
+        g_actor_update_mask = g_next_actor_update_mask;
+        Sound::stop_loaded_music_layer1(MUSIC_QUIT_FADE_FRAMES);
         return;
     }
     case PAUSE_STATE_DONT_SAVE_INIT: {
         G2S_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x8800,
                           GX_BG_CHARBASE_0x00000, GX_BG_EXTPLTT_01);
-        sNextPauseState = PAUSE_STATE_DONT_SAVE;
-        Message::DisplayDontSaveText(MSG_DONT_SAVE);
-        sSelectedMenuButton = DONT_SAVE_BUTTON_BACK;
-        dScStage_c::PS_UpdateSaveMenu(1);
+        s_next_pause_state = PAUSE_STATE_DONT_SAVE;
+        Message::display_dont_save_text(MSG_DONT_SAVE);
+        s_selected_menu_button = DONT_SAVE_BUTTON_BACK;
+        dScStage_c::ps_update_save_menu(1);
         return;
     }
     case PAUSE_STATE_DONT_SAVE: {
         {
             int touched = 0;
-            u8 slot = gActivePlayerSlot;
-            if (gTouchInfo[slot].held != 0) {
-                if (gTouchInfo[slot].edge != 0)
+            u8 slot = g_active_player_slot;
+            if (g_touch_info[slot].held != 0) {
+                if (g_touch_info[slot].edge != 0)
                     touched = 1;
             }
             if (!touched) {
-                if (IsButtonInputValid() == 0)
+                if (is_button_input_valid() == 0)
                     return;
             }
         }
@@ -2735,23 +2735,23 @@ void dScStage_c::PS_Update() {
             u8 tx;
             int rel;
             int rely;
-            slot = gActivePlayerSlot;
-            tx = gTouchInfo[slot].x;
+            slot = g_active_player_slot;
+            tx = g_touch_info[slot].x;
             rel = tx - DONT_SAVE_QUIT_X;
             if ((u8)rel < DONT_SAVE_BUTTON_WIDTH) {
-                rely = gTouchInfo[slot].y - MENU_OK_BACK_Y;
+                rely = g_touch_info[slot].y - MENU_OK_BACK_Y;
                 if ((u8)rely < MENU_BUTTON_HEIGHT) {
-                    if (sSelectedMenuButton == DONT_SAVE_BUTTON_QUIT)
-                        sMenuHighlightDelay = gFrameStep << 2;
+                    if (s_selected_menu_button == DONT_SAVE_BUTTON_QUIT)
+                        s_menu_highlight_delay = g_frame_step << 2;
                     if ((u8)rel < DONT_SAVE_BUTTON_WIDTH && (u8)rely < MENU_BUTTON_HEIGHT) {
-                        sMenuWaitTimer = gFrameStep << 3;
-                        sNextPauseState = PAUSE_STATE_DONT_SAVE_DONE;
-                        Sound_PlayBank2_2D(NCS_SE_SYS_QUIT);
+                        s_menu_wait_timer = g_frame_step << 3;
+                        s_next_pause_state = PAUSE_STATE_DONT_SAVE_DONE;
+                        sound_play_bank2_2_d(NCS_SE_SYS_QUIT);
                     } else {
-                        Sound_PlayBank2_2D(NCS_SE_SYS_PAUSE_CURSOR_L);
+                        sound_play_bank2_2_d(NCS_SE_SYS_PAUSE_CURSOR_L);
                     }
-                    sSelectedMenuButton = DONT_SAVE_BUTTON_QUIT;
-                    dScStage_c::PS_UpdateSaveMenu(0);
+                    s_selected_menu_button = DONT_SAVE_BUTTON_QUIT;
+                    dScStage_c::ps_update_save_menu(0);
                     return;
                 }
             }
@@ -2760,51 +2760,51 @@ void dScStage_c::PS_Update() {
                 if ((u8)rel >= DONT_SAVE_BUTTON_WIDTH)
                     return;
                 {
-                    rely = gTouchInfo[slot].y - MENU_OK_BACK_Y;
+                    rely = g_touch_info[slot].y - MENU_OK_BACK_Y;
                     if ((u8)rely >= MENU_BUTTON_HEIGHT)
                         return;
-                    if (sSelectedMenuButton == DONT_SAVE_BUTTON_BACK)
-                        sMenuHighlightDelay = gFrameStep << 2;
+                    if (s_selected_menu_button == DONT_SAVE_BUTTON_BACK)
+                        s_menu_highlight_delay = g_frame_step << 2;
                     if ((u8)rel < DONT_SAVE_BUTTON_WIDTH && (u8)rely < MENU_BUTTON_HEIGHT) {
-                        sMenuWaitTimer = gFrameStep << 3;
-                        sNextPauseState = PAUSE_STATE_DONT_SAVE_DONE;
-                        Sound_PlayBank2_2D(NCS_SE_SYS_PAUSE_OFF);
+                        s_menu_wait_timer = g_frame_step << 3;
+                        s_next_pause_state = PAUSE_STATE_DONT_SAVE_DONE;
+                        sound_play_bank2_2_d(NCS_SE_SYS_PAUSE_OFF);
                     } else {
-                        Sound_PlayBank2_2D(NCS_SE_SYS_PAUSE_CURSOR_R);
+                        sound_play_bank2_2_d(NCS_SE_SYS_PAUSE_CURSOR_R);
                     }
-                    sSelectedMenuButton = DONT_SAVE_BUTTON_BACK;
-                    dScStage_c::PS_UpdateSaveMenu(0);
+                    s_selected_menu_button = DONT_SAVE_BUTTON_BACK;
+                    dScStage_c::ps_update_save_menu(0);
                     return;
                 }
             }
         }
     }
     case PAUSE_STATE_DONT_SAVE_DONE: {
-        if (sSelectedMenuButton != DONT_SAVE_BUTTON_QUIT) {
-            gGamePaused = GAME_PAUSE_CLOSING;
+        if (s_selected_menu_button != DONT_SAVE_BUTTON_QUIT) {
+            g_game_paused = GAME_PAUSE_CLOSING;
             return;
         }
-        dScene_c::StartSceneFade(PROFILE_DSMT, 0, FADE_COLOR_BLACK);
-        sStopMusicDuringFade = 1;
-        dScStage_c::PS_Cleanup();
-        gNextActorUpdateMask |= ACTOR_UPDATE_MASK_STAGE_ENDING;
-        gActorUpdateMask = gNextActorUpdateMask;
+        dScene_c::start_scene_fade(PROFILE_DSMT, 0, FADE_COLOR_BLACK);
+        s_stop_music_during_fade = 1;
+        dScStage_c::ps_cleanup();
+        g_next_actor_update_mask |= ACTOR_UPDATE_MASK_STAGE_ENDING;
+        g_actor_update_mask = g_next_actor_update_mask;
         return;
     }
     case PAUSE_STATE_EXIT_COURSE: {
-        if (IsVsMode() && gSessionState == SESSION_NONE) {
-            dScene_c::StartSceneFade(PROFILE_ENTRY, ENTRY_START_FROM_COURSE, FADE_COLOR_BLACK);
-            sStopMusicDuringFade = 1;
-            dScStage_c::PS_Cleanup();
-            gNextActorUpdateMask |= ACTOR_UPDATE_MASK_STAGE_ENDING;
-            gActorUpdateMask = gNextActorUpdateMask;
+        if (IsVsMode() && g_session_state == SESSION_NONE) {
+            dScene_c::start_scene_fade(PROFILE_ENTRY, ENTRY_START_FROM_COURSE, FADE_COLOR_BLACK);
+            s_stop_music_during_fade = 1;
+            dScStage_c::ps_cleanup();
+            g_next_actor_update_mask |= ACTOR_UPDATE_MASK_STAGE_ENDING;
+            g_actor_update_mask = g_next_actor_update_mask;
             return;
         }
-        LoadLevelNoReturn(SUBLEVEL_CASTLE_1F, 0, -1, LEVEL_RETURN_NONE);
-        gNextActorUpdateMask |= ACTOR_UPDATE_MASK_STAGE_ENDING;
-        gActorUpdateMask = gNextActorUpdateMask;
-        sStopMusicDuringFade = 1;
-        gGamePaused = GAME_PAUSE_CLOSING;
+        load_level_no_return(SUBLEVEL_CASTLE_1F, 0, -1, LEVEL_RETURN_NONE);
+        g_next_actor_update_mask |= ACTOR_UPDATE_MASK_STAGE_ENDING;
+        g_actor_update_mask = g_next_actor_update_mask;
+        s_stop_music_during_fade = 1;
+        g_game_paused = GAME_PAUSE_CLOSING;
         return;
     }
     default:
@@ -2813,156 +2813,156 @@ void dScStage_c::PS_Update() {
 }
 #pragma opt_common_subs on
 
-int CanLocalPlayerPause(void) {
-    return gPlayers[gLocalPlayerId]->CanPause();
+int can_local_player_pause(void) {
+    return g_players[g_local_player_id]->can_pause();
 }
 
-void dScStage_c::PS_Init() {
+void dScStage_c::ps_init() {
     int isVsMode;
-    u8 specialPauseState;
-    u8 mainLayers;
-    u8 subLayers;
-    int mainBlendTargets;
-    int subBlendTargets;
+    u8 special_pause_state;
+    u8 main_layers;
+    u8 sub_layers;
+    int main_blend_targets;
+    int sub_blend_targets;
 
-    subLayers = gSubScreenLayers;
-    if (subLayers & DISPLAY_LAYER_BG2) {
-        gSubScreenLayers = subLayers & ~DISPLAY_LAYER_BG2;
-        subLayers = gSubScreenLayers;
-        GXS_SetVisiblePlane(subLayers);
+    sub_layers = g_sub_screen_layers;
+    if (sub_layers & DISPLAY_LAYER_BG2) {
+        g_sub_screen_layers = sub_layers & ~DISPLAY_LAYER_BG2;
+        sub_layers = g_sub_screen_layers;
+        GXS_SetVisiblePlane(sub_layers);
     }
 
-    specialPauseState = sPausedWithSelect;
-    mainLayers = gMainScreenLayers;
+    special_pause_state = s_paused_with_select;
+    main_layers = g_main_screen_layers;
     isVsMode = 0;
 
-    sPauseState = PAUSE_STATE_CASTLE_INIT;
-    sSelectedMenuButton = 0;
-    sPauseDisplayedCourse = 0;
-    sPauseUnusedFlag = 0;
-    sCourseArrowsHidden = 0;
-    sPauseArrowPressTimer = 0;
-    sMenuWaitTimer = 0;
-    sOkBackRowPressed = 0;
-    sPressedPauseArrow = 0;
-    sBacklightFlashTimer = 0;
-    sPauseInputLockout = PAUSE_INPUT_LOCKOUT_FRAMES;
-    sOptionsRepaintTimer = 0;
-    sMenuHighlightDelay = 0;
-    sBackButtonSelected = 0;
-    sStopMusicDuringFade = 0;
+    s_pause_state = PAUSE_STATE_CASTLE_INIT;
+    s_selected_menu_button = 0;
+    s_pause_displayed_course = 0;
+    s_pause_unused_flag = 0;
+    s_course_arrows_hidden = 0;
+    s_pause_arrow_press_timer = 0;
+    s_menu_wait_timer = 0;
+    s_ok_back_row_pressed = 0;
+    s_pressed_pause_arrow = 0;
+    s_backlight_flash_timer = 0;
+    s_pause_input_lockout = PAUSE_INPUT_LOCKOUT_FRAMES;
+    s_options_repaint_timer = 0;
+    s_menu_highlight_delay = 0;
+    s_back_button_selected = 0;
+    s_stop_music_during_fade = 0;
 
-    mainBlendTargets = mainLayers ^ DISPLAY_LAYER_OBJ;
-    subBlendTargets = subLayers ^ DISPLAY_LAYER_OBJ;
+    main_blend_targets = main_layers ^ DISPLAY_LAYER_OBJ;
+    sub_blend_targets = sub_layers ^ DISPLAY_LAYER_OBJ;
 
-    if (specialPauseState != 0) {
-        sNextPauseState = PAUSE_STATE_CONTROLS_INIT;
+    if (special_pause_state != 0) {
+        s_next_pause_state = PAUSE_STATE_CONTROLS_INIT;
     } else {
-        if (gGameMode == GAME_MODE_VS)
+        if (g_game_mode == GAME_MODE_VS)
             isVsMode = 1;
-        if (isVsMode != 0 && gSessionState == SESSION_NONE) {
-            sNextPauseState = PAUSE_STATE_VS_INIT;
+        if (isVsMode != 0 && g_session_state == SESSION_NONE) {
+            s_next_pause_state = PAUSE_STATE_VS_INIT;
         } else {
-            if (SublevelToLevel(gCurrentSublevel) == COURSE_CASTLE)
-                sNextPauseState = PAUSE_STATE_CASTLE_INIT;
+            if (sublevel_to_level(g_current_sublevel) == COURSE_CASTLE)
+                s_next_pause_state = PAUSE_STATE_CASTLE_INIT;
             else
-                sNextPauseState = PAUSE_STATE_COURSE_INIT;
+                s_next_pause_state = PAUSE_STATE_COURSE_INIT;
         }
     }
 
-    Sound::PauseMusic();
-    G2_SetBlendBrightness(mainBlendTargets | BLEND_PLANE_BACKDROP, -MENU_BACKGROUND_DIM);
-    G2S_SetBlendBrightness(subBlendTargets | BLEND_PLANE_BACKDROP, -MENU_BACKGROUND_DIM);
+    Sound::pause_music();
+    G2_SetBlendBrightness(main_blend_targets | BLEND_PLANE_BACKDROP, -MENU_BACKGROUND_DIM);
+    G2S_SetBlendBrightness(sub_blend_targets | BLEND_PLANE_BACKDROP, -MENU_BACKGROUND_DIM);
 }
 
-int IsActorOnCurrentMinimap(int actor) {
-    if (!IsCastleFallCutsceneRunning()) {
-        unsigned char saved = *&gCurrentMinimapID;
-        int r = GetMinimapID((dActor_c *)actor, -1);
+int is_actor_on_current_minimap(int actor) {
+    if (!is_castle_fall_cutscene_running()) {
+        unsigned char saved = *&g_current_minimap_id;
+        int r = get_minimap_id((dActor_c *)actor, -1);
         if (r == saved)
             return 1;
     }
     return 0;
 }
 
-extern "C" int IsButtonInputValid(void) {
+extern "C" int is_button_input_valid(void) {
     int mode;
     int val;
 
-    if (((gGamePaused | gLevelClearScreenActive | gVsExitScreenActive) & 0xff) == 0 && gGameOverScreenActive == 0 &&
-        gVsExitScreenActive == 0) {
-        mode = gSaveBlock.file.controllerMode;
+    if (((g_game_paused | g_level_clear_screen_active | g_vs_exit_screen_active) & 0xff) == 0 && g_game_over_screen_active == 0 &&
+        g_vs_exit_screen_active == 0) {
+        mode = g_save_block.file.controller_mode;
         if (mode == CONTROLLER_MODE_STANDARD) {
-            val = gPadDataPressed[gActivePlayerSlot * 2];
+            val = g_pad_data_pressed[g_active_player_slot * 2];
             if (val & (PAD_BUTTON_A | PAD_BUTTON_B | PAD_BUTTON_SELECT | PAD_BUTTON_START))
                 return 1;
         }
         if (mode == CONTROLLER_MODE_TOUCH) {
-            val = gPadDataPressed[gActivePlayerSlot * 2];
+            val = g_pad_data_pressed[g_active_player_slot * 2];
             if (val & (PAD_BUTTON_A | PAD_BUTTON_B | PAD_BUTTON_SELECT | PAD_BUTTON_START | PAD_BUTTON_X | PAD_BUTTON_Y))
                 return 1;
         }
         if (mode == CONTROLLER_MODE_DUAL_HAND) {
-            val = gPadDataPressed[gActivePlayerSlot * 2];
+            val = g_pad_data_pressed[g_active_player_slot * 2];
             if (val & (PAD_BUTTON_A | PAD_BUTTON_B | PAD_BUTTON_SELECT | PAD_BUTTON_START | PAD_PLUS_KEY_MASK | PAD_BUTTON_X | PAD_BUTTON_Y))
                 return 1;
         }
         return 0;
     }
-    val = gPadDataPressed[gActivePlayerSlot * 2];
+    val = g_pad_data_pressed[g_active_player_slot * 2];
     if (val & (PAD_BUTTON_SELECT | PAD_BUTTON_START)) {
-        sBuzzerSoundJustPlayed = 0;
+        s_buzzer_sound_just_played = 0;
         return 1;
     }
     if (val & ~(PAD_BUTTON_SELECT | PAD_BUTTON_START)) {
-        if (sBuzzerSoundJustPlayed == 0) {
-            Sound_PlayBank2_2D(NCS_SE_SYS_BUZZER);
-            sBuzzerSoundJustPlayed = 1;
+        if (s_buzzer_sound_just_played == 0) {
+            sound_play_bank2_2_d(NCS_SE_SYS_BUZZER);
+            s_buzzer_sound_just_played = 1;
         }
     } else {
-        sBuzzerSoundJustPlayed = 0;
+        s_buzzer_sound_just_played = 0;
     }
     return 0;
 }
 
-int dScStage_c::graphCallback_c::GraphCallback2() {
-    G2S_SetBG3Affine(&matrix, originX, originY, targetX, targetY);
+int dScStage_c::graphCallback_c::graph_callback2() {
+    G2S_SetBG3Affine(&matrix, origin_x, origin_y, target_x, target_y);
     return 1;
 }
 
-int dScStage_c::graphCallback_c::GraphCallback1() {
-    Particle::RenderAll();
+int dScStage_c::graphCallback_c::graph_callback1() {
+    Particle::render_all();
     return 1;
 }
 
-void UpdateMinimap(MinimapDesc *desc, u32 a, u32 b, u32 c, u32 d) {
-    *(MinimapDesc *)(&sStageGraphCallback.matrix) = *desc;
-    sStageGraphCallback.originX = a;
-    sStageGraphCallback.originY = b;
-    sStageGraphCallback.targetX = c;
-    sStageGraphCallback.targetY = d;
+void update_minimap(MinimapDesc *desc, u32 a, u32 b, u32 c, u32 d) {
+    *(MinimapDesc *)(&s_stage_graph_callback.matrix) = *desc;
+    s_stage_graph_callback.origin_x = a;
+    s_stage_graph_callback.origin_y = b;
+    s_stage_graph_callback.target_x = c;
+    s_stage_graph_callback.target_y = d;
 }
 
-void StartEntranceFaderWipe(int index) {
-    dFdWipe_c *f = &sWipes[index];
-    dScene_c::SetFaders(f);
-    f->SetToEnd();
+void start_entrance_fader_wipe(int index) {
+    dFdWipe_c *f = &s_wipes[index];
+    dScene_c::set_faders(f);
+    f->set_to_end();
 }
 
-void StartExitCharacterWipe(void) {
-    StartExitFaderWipe(sCharacterExitWipes[gSaveBlock.file.mCharacter]);
+void start_exit_character_wipe(void) {
+    start_exit_fader_wipe(s_character_exit_wipes[g_save_block.file.m_character]);
 }
 
-extern "C" void StartExitFaderWipe(int index) {
-    dFdWipe_c *f = &sWipes[index];
-    dScene_c::SetFaders(f);
-    f->SetToStart();
+extern "C" void start_exit_fader_wipe(int index) {
+    dFdWipe_c *f = &s_wipes[index];
+    dScene_c::set_faders(f);
+    f->set_to_start();
 }
 
-extern "C" void ReleaseTransitionFaderIfIdle(void) {
-    dFdBrightness_c *o = gSceneFader;
-    if (o->IsBetweenStartAndEnd() == 0) {
-        gTransitionFader = 0;
+extern "C" void release_transition_fader_if_idle(void) {
+    dFdBrightness_c *o = g_scene_fader;
+    if (o->is_between_start_and_end() == 0) {
+        g_transition_fader = 0;
         G2_BlendNone();
     }
 }
@@ -2971,124 +2971,124 @@ struct WipeFader {
     virtual void w0();
     virtual void w1();
     virtual void w2();
-    virtual void SetBackwardTime(int, int);
-    virtual void SetForwardTime(int, int);
+    virtual void set_backward_time(int, int);
+    virtual void set_forward_time(int, int);
     virtual void w5();
     virtual void w6();
     virtual void w7();
-    virtual void SetToEnd();
-    virtual void SetToStart();
+    virtual void set_to_end();
+    virtual void set_to_start();
 };
-extern "C" void OpenCircleWipe(void) {
-    if (gSceneFader->IsBetweenStartAndEnd() != 0)
+extern "C" void open_circle_wipe(void) {
+    if (g_scene_fader->is_between_start_and_end() != 0)
         return;
-    dFdWipe_c *wipe = sWipes + WIPE_CIRCLE;
+    dFdWipe_c *wipe = s_wipes + WIPE_CIRCLE;
     WipeFader *o2 = (WipeFader *)wipe;
-    gTransitionFader = wipe;
-    o2->SetToEnd();
-    o2->SetBackwardTime(CIRCLE_WIPE_FRAMES, 0);
+    g_transition_fader = wipe;
+    o2->set_to_end();
+    o2->set_backward_time(CIRCLE_WIPE_FRAMES, 0);
 }
 
-void CloseCircleWipe(void) {
-    if (gSceneFader->IsBetweenStartAndEnd() != 0)
+void close_circle_wipe(void) {
+    if (g_scene_fader->is_between_start_and_end() != 0)
         return;
-    dFdWipe_c *wipe = sWipes + WIPE_CIRCLE;
+    dFdWipe_c *wipe = s_wipes + WIPE_CIRCLE;
     WipeFader *o2 = (WipeFader *)wipe;
-    gTransitionFader = wipe;
-    o2->SetToStart();
-    o2->SetForwardTime(CIRCLE_WIPE_FRAMES, 0);
+    g_transition_fader = wipe;
+    o2->set_to_start();
+    o2->set_forward_time(CIRCLE_WIPE_FRAMES, 0);
 }
 
-extern "C" void EndCannonViewWipe(void) {
-    if (gTransitionFader == sWipes + WIPE_CIRCLE) {
-        gTransitionFader = 0;
+extern "C" void end_cannon_view_wipe(void) {
+    if (g_transition_fader == s_wipes + WIPE_CIRCLE) {
+        g_transition_fader = 0;
         G2_BlendNone();
     }
-    gInCannonView = 0;
+    g_in_cannon_view = 0;
 }
 
 typedef struct WipeEntry {
     u32 pad0;
-    u32 currInterp;
+    u32 curr_interp;
     u32 speed;
 } WipeEntry;
 
-void StartCannonViewWipe(void) {
+void start_cannon_view_wipe(void) {
     WipeEntry *entry;
-    dScene_c::SetAndStopColorFader();
-    dFdWipe_c *wipe = sWipes + WIPE_CIRCLE;
+    dScene_c::set_and_stop_color_fader();
+    dFdWipe_c *wipe = s_wipes + WIPE_CIRCLE;
     entry = (WipeEntry *)wipe;
-    gTransitionFader = wipe;
-    entry->currInterp = CANNON_WIPE_START_INTERP;
+    g_transition_fader = wipe;
+    entry->curr_interp = CANNON_WIPE_START_INTERP;
     entry->speed = 0;
-    gInCannonView = 1;
+    g_in_cannon_view = 1;
 }
 
-void EnterBigBoosHaunt(void) {
-    LoadLevel(SUBLEVEL_TERESA_HOUSE, 0, 0, LEVEL_RETURN_NONE, 0);
+void enter_big_boos_haunt(void) {
+    load_level(SUBLEVEL_TERESA_HOUSE, 0, 0, LEVEL_RETURN_NONE, 0);
 }
 
-extern "C" void KillPlayer(void) {
-    if (gNumLives != 0)
-        SetNextLevel(LEVEL_RETURN_DEATH);
+extern "C" void kill_player(void) {
+    if (g_num_lives != 0)
+        set_next_level(LEVEL_RETURN_DEATH);
     else
-        dScene_c::StartSceneFade(PROFILE_GAME_OVER, 0, FADE_COLOR_BLACK);
-    StartExitFaderWipe(WIPE_KOOPA);
-    Sound_PlayBank2_2D(NCS_SE_SYS_KUPPA_LAUGH);
+        dScene_c::start_scene_fade(PROFILE_GAME_OVER, 0, FADE_COLOR_BLACK);
+    start_exit_fader_wipe(WIPE_KOOPA);
+    sound_play_bank2_2_d(NCS_SE_SYS_KUPPA_LAUGH);
 }
 
-void HitDeathPlane(int returnState) {
-    if (gNumLives != 0 || returnState == LEVEL_RETURN_NONE)
-        SetNextLevel(returnState);
+void hit_death_plane(int return_state) {
+    if (g_num_lives != 0 || return_state == LEVEL_RETURN_NONE)
+        set_next_level(return_state);
     else
-        dScene_c::StartSceneFade(PROFILE_GAME_OVER, 0, FADE_COLOR_BLACK);
-    StartExitFaderWipe(WIPE_CIRCLE);
+        dScene_c::start_scene_fade(PROFILE_GAME_OVER, 0, FADE_COLOR_BLACK);
+    start_exit_fader_wipe(WIPE_CIRCLE);
 }
 
-void ExitLevel(void) {
-    SetNextLevel(LEVEL_RETURN_EXIT);
-    StartExitCharacterWipe();
+void exit_level(void) {
+    set_next_level(LEVEL_RETURN_EXIT);
+    start_exit_character_wipe();
 }
 
-void SetNextLevel(int returnState) {
-    int v = gCurrentSublevel;
+void set_next_level(int return_state) {
+    int v = g_current_sublevel;
     unsigned int i;
     struct LevelReturnEntry *p;
 
     if (v == SUBLEVEL_RAINBOW_MARIO) {
-        if (returnState != LEVEL_RETURN_EXIT) {
-            gReturnSublevel = SUBLEVEL_MAIN_CASTLE;
-            gReturnEntranceId = RAINBOW_MARIO_RETURN_ENTRANCE;
+        if (return_state != LEVEL_RETURN_EXIT) {
+            g_return_sublevel = SUBLEVEL_MAIN_CASTLE;
+            g_return_entrance_id = RAINBOW_MARIO_RETURN_ENTRANCE;
         }
     } else {
-        p = sLevelReturnTable;
+        p = s_level_return_table;
         for (i = 0; i < NUM_LEVEL_RETURN_ENTRIES; i++) {
             if (v == p->level) {
-                gReturnSublevel = p->returnLevel;
-                gReturnEntranceId = p->entrance;
+                g_return_sublevel = p->return_level;
+                g_return_entrance_id = p->entrance;
                 break;
             }
             p++;
         }
     }
 
-    if (gReturnSublevel < 0 || SublevelToLevel(v) == COURSE_CASTLE) {
-        gNextSublevel = SUBLEVEL_MAIN_CASTLE;
-        sNextEntranceId = CASTLE_FALLBACK_ENTRANCE;
+    if (g_return_sublevel < 0 || sublevel_to_level(v) == COURSE_CASTLE) {
+        g_next_sublevel = SUBLEVEL_MAIN_CASTLE;
+        s_next_entrance_id = CASTLE_FALLBACK_ENTRANCE;
     } else {
-        gNextSublevel = gReturnSublevel;
-        sNextEntranceId = gReturnEntranceId;
+        g_next_sublevel = g_return_sublevel;
+        s_next_entrance_id = g_return_entrance_id;
     }
 
-    gReturnSublevel = -1;
-    gNextStarId = gCurrentStarId;
-    SetNextStar();
-    sReturnState = returnState;
+    g_return_sublevel = -1;
+    g_next_star_id = g_current_star_id;
+    set_next_star();
+    s_return_state = return_state;
 }
 
-void SetNextStar(void) {
-    int level = SublevelToLevel(gNextSublevel);
-    if (gNextStarId == 1)
+void set_next_star(void) {
+    int level = sublevel_to_level(g_next_sublevel);
+    if (g_next_star_id == 1)
         return;
     if (IsVsMode())
         return;
@@ -3098,215 +3098,215 @@ void SetNextStar(void) {
         if (level == COURSE_EX_LUIGI)
             return;
     }
-    gNextStarId = 1;
+    g_next_star_id = 1;
 }
 
-extern "C" void DeathTable_ClearBit(s32 id) {
+extern "C" void death_table_clear_bit(s32 id) {
     if (id < 0)
         return;
-    s32 level = GetLevelPart(gCurrentSublevel);
-    u32 *table = sActorDeathTable[level];
-    u32 bitMask = ~(1u << (id & 0x1f));
+    s32 level = get_level_part(g_current_sublevel);
+    u32 *table = s_actor_death_table[level];
+    u32 bit_mask = ~(1u << (id & 0x1f));
     s32 word = id >> 5;
-    table[word] = table[word] & bitMask;
+    table[word] = table[word] & bit_mask;
 }
 
-void DeathTable_SetBit(s32 id) {
+void death_table_set_bit(s32 id) {
     if (id < 0)
         return;
-    s32 level = GetLevelPart(gCurrentSublevel);
-    u32 *table = sActorDeathTable[level];
+    s32 level = get_level_part(g_current_sublevel);
+    u32 *table = s_actor_death_table[level];
     s32 word = id >> 5;
     u32 val = table[word];
-    u32 bitMask = 1u << (id & DEATH_TABLE_BIT_MASK);
-    table[word] = val | bitMask;
+    u32 bit_mask = 1u << (id & DEATH_TABLE_BIT_MASK);
+    table[word] = val | bit_mask;
 }
 
-u32 DeathTable_GetBit(s32 id) {
+u32 death_table_get_bit(s32 id) {
     if (id < 0)
         return 0;
-    s32 level = GetLevelPart(gCurrentSublevel);
-    u32 *table = sActorDeathTable[level];
+    s32 level = get_level_part(g_current_sublevel);
+    u32 *table = s_actor_death_table[level];
     s32 word = id >> 5;
     s32 bit = id & DEATH_TABLE_BIT_MASK;
-    u32 bitMask = 1u << bit;
-    return table[word] & bitMask;
+    u32 bit_mask = 1u << bit;
+    return table[word] & bit_mask;
 }
 
 namespace Event {
-s32 ClearBit(u32 bit) {
-    return sEventFlags &= ~(1 << bit);
+s32 clear_bit(u32 bit) {
+    return s_event_flags &= ~(1 << bit);
 }
 
-void SetBit(u32 bit) {
-    sEventFlags |= 1 << bit;
+void set_bit(u32 bit) {
+    s_event_flags |= 1 << bit;
 }
 
-s32 GetBit(u32 bit) {
-    return sEventFlags & (1 << bit);
+s32 get_bit(u32 bit) {
+    return s_event_flags & (1 << bit);
 }
 }
 
-void dScStage_c::RenderVsModeNewStar() {
-    u16 timer = sVsNewStarTimer;
+void dScStage_c::render_vs_mode_new_star() {
+    u16 timer = s_vs_new_star_timer;
     if (timer == 0)
         return;
-    if (gGameOverScreenActive != 0)
+    if (g_game_over_screen_active != 0)
         return;
-    sVsNewStarTimer = timer - gFrameStep;
-    if (sVsNewStarTimer % VS_NEW_STAR_BLINK_PERIOD >= VS_NEW_STAR_BLINK_OFF_FRAMES) {
-        if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH)
+    s_vs_new_star_timer = timer - g_frame_step;
+    if (s_vs_new_star_timer % VS_NEW_STAR_BLINK_PERIOD >= VS_NEW_STAR_BLINK_OFF_FRAMES) {
+        if (get_owner_language() == OS_LANGUAGE_SPANISH)
             OAM::Render(0, &OAM::VS_NEW_STAR_APPEARED_ES, STAGE_SCREEN_CENTER_X, VS_BANNER_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
-        else if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN)
+        else if (get_owner_language() == OS_LANGUAGE_ITALIAN)
             OAM::Render(0, &OAM::VS_NEW_STAR_APPEARED_IT, STAGE_SCREEN_CENTER_X, VS_BANNER_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
-        else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN)
+        else if (get_owner_language() == OS_LANGUAGE_GERMAN)
             OAM::Render(0, &OAM::VS_NEW_STAR_APPEARED_DE, STAGE_SCREEN_CENTER_X, VS_BANNER_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
-        else if (GetOwnerLanguage() == OS_LANGUAGE_FRENCH)
+        else if (get_owner_language() == OS_LANGUAGE_FRENCH)
             OAM::Render(0, &OAM::VS_NEW_STAR_APPEARED_FR, STAGE_SCREEN_CENTER_X, VS_BANNER_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
         else
             OAM::Render(0, &OAM::VS_NEW_STAR_APPEARED, STAGE_SCREEN_CENTER_X, VS_BANNER_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
-        if (sVsNewStarSoundPlayed != 0)
+        if (s_vs_new_star_sound_played != 0)
             return;
-        Sound_PlayBank2_2D(NCS_SE_SYS_ATTENTION);
-        sVsNewStarSoundPlayed = 1;
+        sound_play_bank2_2_d(NCS_SE_SYS_ATTENTION);
+        s_vs_new_star_sound_played = 1;
         return;
     }
-    sVsNewStarSoundPlayed = 0;
+    s_vs_new_star_sound_played = 0;
 }
 
-extern "C" void ShowVsNewStarBanner(void) {
-    if (gVsCountdownNumber != 0)
+extern "C" void show_vs_new_star_banner(void) {
+    if (g_vs_countdown_number != 0)
         return;
-    sVsNewStarTimer = VS_NEW_STAR_BANNER_FRAMES;
-    sVsNewStarSoundPlayed = 0;
+    s_vs_new_star_timer = VS_NEW_STAR_BANNER_FRAMES;
+    s_vs_new_star_sound_played = 0;
 }
 
-void dScStage_c::RenderVsModeCountdown() {
+void dScStage_c::render_vs_mode_countdown() {
     int count = 0;
     int i;
     for (i = 0; i < NUM_PLAYERS_MAX; i++) {
-        if (gPlayers[i]) {
-            if (IsLevelEntryDone(gPlayers[i]) == 1)
+        if (g_players[i]) {
+            if (is_level_entry_done(g_players[i]) == 1)
                 count++;
         }
     }
-    if ((gSceneFader)->IsAtStart() == 0)
+    if ((g_scene_fader)->is_at_start() == 0)
         return;
-    if (count < gSessionPlayerCount)
+    if (count < g_session_player_count)
         return;
-    if (gVsCountdownNumber != 0) {
-        if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH)
+    if (g_vs_countdown_number != 0) {
+        if (get_owner_language() == OS_LANGUAGE_SPANISH)
             OAM::Render(0, &OAM::VS_GET_THE_STAR_ES, STAGE_SCREEN_CENTER_X, VS_BANNER_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
-        else if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN)
+        else if (get_owner_language() == OS_LANGUAGE_ITALIAN)
             OAM::Render(0, &OAM::VS_GET_THE_STAR_IT, STAGE_SCREEN_CENTER_X, VS_BANNER_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
-        else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN)
+        else if (get_owner_language() == OS_LANGUAGE_GERMAN)
             OAM::Render(0, &OAM::VS_GET_THE_STAR_DE, STAGE_SCREEN_CENTER_X, VS_BANNER_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
-        else if (GetOwnerLanguage() == OS_LANGUAGE_FRENCH)
+        else if (get_owner_language() == OS_LANGUAGE_FRENCH)
             OAM::Render(0, &OAM::VS_GET_THE_STAR_FR, STAGE_SCREEN_CENTER_X, VS_BANNER_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
         else
             OAM::Render(0, &OAM::VS_GET_THE_STAR, STAGE_SCREEN_CENTER_X, VS_BANNER_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
-        OAM::Render(0, OAM::VS_RED_NUMBERS[VS_COUNTDOWN_START - gVsCountdownNumber], STAGE_SCREEN_CENTER_X, VS_COUNTDOWN_Y, -1, -1, FX32_ONE, FX32_ONE, 0,
+        OAM::Render(0, OAM::VS_RED_NUMBERS[VS_COUNTDOWN_START - g_vs_countdown_number], STAGE_SCREEN_CENTER_X, VS_COUNTDOWN_Y, -1, -1, FX32_ONE, FX32_ONE, 0,
                     -1);
         return;
     }
-    if (sVsCountdownTimer == 0)
+    if (s_vs_countdown_timer == 0)
         return;
-    if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH)
+    if (get_owner_language() == OS_LANGUAGE_SPANISH)
         OAM::Render(0, &OAM::VS_GO_ES, STAGE_SCREEN_CENTER_X, VS_COUNTDOWN_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
-    else if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN)
+    else if (get_owner_language() == OS_LANGUAGE_ITALIAN)
         OAM::Render(0, &OAM::VS_GO_IT, STAGE_SCREEN_CENTER_X, VS_COUNTDOWN_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
-    else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN)
+    else if (get_owner_language() == OS_LANGUAGE_GERMAN)
         OAM::Render(0, &OAM::VS_GO_DE, STAGE_SCREEN_CENTER_X, VS_COUNTDOWN_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
-    else if (GetOwnerLanguage() == OS_LANGUAGE_FRENCH)
+    else if (get_owner_language() == OS_LANGUAGE_FRENCH)
         OAM::Render(0, &OAM::VS_GO_FR, STAGE_SCREEN_CENTER_X, VS_COUNTDOWN_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
     else
         OAM::Render(0, &OAM::VS_GO, STAGE_SCREEN_CENTER_X, VS_COUNTDOWN_Y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
 }
 
-extern "C" s32 NumVsStarsObtained(void) {
+extern "C" s32 num_vs_stars_obtained(void) {
     int i = 1;
-    signed char sum = gNumStageStars[0];
+    signed char sum = g_num_stage_stars[0];
     signed char *p;
-    if (i >= gNumPlayers)
+    if (i >= g_num_players)
         return sum;
-    p = &gNumStageStarsOfPlayer1;
+    p = &g_num_stage_stars_of_player1;
     do {
         sum = (sum + *p);
         i++;
         p++;
-    } while (i < gNumPlayers);
+    } while (i < g_num_players);
     return sum;
 }
 
-void GiveVsStars(int idx, int delta) {
-    gNumStageStars[idx] += delta;
+void give_vs_stars(int idx, int delta) {
+    g_num_stage_stars[idx] += delta;
 }
 
-int dScStage_c::IsPauseDisabled() {
-    daPly_c *p = gPlayers[0];
-    if (p != 0 && p->HasControl() == 0)
+int dScStage_c::is_pause_disabled() {
+    daPly_c *p = g_players[0];
+    if (p != 0 && p->has_control() == 0)
         return 1;
     return 0;
 }
 
-void ClearSpikeBomb(int idx) {
+void clear_spike_bomb(int idx) {
     if (idx < 0)
         return;
     if (idx < MAX_SPIKE_BOMBS)
-        gSpikeBombs[idx] = 0;
+        g_spike_bombs[idx] = 0;
 }
 
-extern "C" int AddSpikeBomb(dActor_c *p) {
+extern "C" int add_spike_bomb(dActor_c *p) {
     int i;
     for (i = 0; i < 8; i++) {
-        if (gSpikeBombs[i] == 0) {
-            gSpikeBombs[i] = p;
+        if (g_spike_bombs[i] == 0) {
+            g_spike_bombs[i] = p;
             return i;
         }
     }
     return -1;
 }
 
-void SetStarMarker(int i, dActor_c *actor, int markerType) {
+void set_star_marker(int i, dActor_c *actor, int marker_type) {
     STAR_MARKERS[i] = actor;
-    gStarMarkerTypes[i] = markerType;
+    g_star_marker_types[i] = marker_type;
 }
 
-extern "C" void OpenCannonInCurLevel(void) {
-    OpenCannonInLevel(gCurrentSublevel);
+extern "C" void open_cannon_in_cur_level(void) {
+    open_cannon_in_level(g_current_sublevel);
 }
 
-extern "C" int IsCannonOpenInCurLevel(void) {
-    return IsCannonOpenInLevel(gCurrentSublevel);
+extern "C" int is_cannon_open_in_cur_level(void) {
+    return is_cannon_open_in_level(g_current_sublevel);
 }
 
-void CollectStarInCurLevel(s32 starID) {
-    CollectStarInLevel(gCurrentSublevel, starID);
+void collect_star_in_cur_level(s32 star_id) {
+    collect_star_in_level(g_current_sublevel, star_id);
 }
 
-s32 IsStarCollectedInCurLevel(s32 starID) {
-    return IsStarCollectedInLevel(gCurrentSublevel, starID);
+s32 is_star_collected_in_cur_level(s32 star_id) {
+    return is_star_collected_in_level(g_current_sublevel, star_id);
 }
 
-signed char NumRedCoins(void) {
+signed char num_red_coins(void) {
     int i = 1;
-    signed char sum = gNumRedCoins[0];
+    signed char sum = g_num_red_coins[0];
     signed char *p;
-    if (i >= gNumPlayers)
+    if (i >= g_num_players)
         return sum;
-    p = &gNumRedCoinsOfPlayer1;
+    p = &g_num_red_coins_of_player1;
     do {
         sum = (sum + *p);
         i++;
         p++;
-    } while (i < gNumPlayers);
+    } while (i < g_num_players);
     return sum;
 }
 
-int GiveRedCoins(int i, int amt) {
-    signed char *p = &gNumRedCoins[i];
-    gNumRedCoins[i] = (gNumRedCoins[i] + amt);
-    int v = gNumRedCoins[i];
+int give_red_coins(int i, int amt) {
+    signed char *p = &g_num_red_coins[i];
+    g_num_red_coins[i] = (g_num_red_coins[i] + amt);
+    int v = g_num_red_coins[i];
     if (v > MAX_NUM_RED_COINS) {
         v = MAX_NUM_RED_COINS;
         *p = v;
@@ -3320,10 +3320,10 @@ int GiveRedCoins(int i, int amt) {
     return v;
 }
 
-short NumCoins(void) {
+short num_coins(void) {
     int i = 1;
-    int n = gNumPlayers;
-    short *p = gNumCoins;
+    int n = g_num_players;
+    short *p = g_num_coins;
     short sum = p[0];
     if (n <= 1)
         return sum;
@@ -3334,8 +3334,8 @@ short NumCoins(void) {
     return sum;
 }
 
-void GiveCoins(int idx, int amount) {
-    short *p = gNumCoins;
+void give_coins(int idx, int amount) {
+    short *p = g_num_coins;
     short cur = p[idx];
     short v = cur + amount;
     p[idx] = v;
@@ -3345,84 +3345,84 @@ void GiveCoins(int idx, int amount) {
     } else if (v < 0) {
         p[idx] = 0;
     }
-    SpawnHundredCoinStar((char *)gPlayers[idx]);
+    spawn_hundred_coin_star((char *)g_players[idx]);
 }
 
-extern "C" int GiveHealth(int idx, int amt) {
+extern "C" int give_health(int idx, int amt) {
     int v;
-    gPlayerHealth[idx] += amt;
-    v = gPlayerHealth[idx];
+    g_player_health[idx] += amt;
+    v = g_player_health[idx];
     if (v > PLAYER_HEALTH_FULL) {
         v = PLAYER_HEALTH_FULL;
-        gPlayerHealth[idx] = v;
+        g_player_health[idx] = v;
         return v;
     }
     if (v < 0) {
         v = 0;
-        gPlayerHealth[idx] = v;
+        g_player_health[idx] = v;
     }
     return v;
 }
 
-extern "C" void SetLevelHeightBounds(int minY, int maxY) {
-    gLevelMinY = minY;
-    gLevelMaxY = maxY;
-    gLevelMinY -= 100 * FX32_ONE;
-    gLevelMaxY += 100 * FX32_ONE;
+extern "C" void set_level_height_bounds(int minY, int maxY) {
+    g_level_min_y = minY;
+    g_level_max_y = maxY;
+    g_level_min_y -= 100 * FX32_ONE;
+    g_level_max_y += 100 * FX32_ONE;
 }
 
-void InitControllerMode(int idx, u8 val) {
-    gControllerInputs[idx].mode = val;
-    if (idx == gActivePlayerSlot)
-        gSaveBlock.file.controllerMode = val;
+void init_controller_mode(int idx, u8 val) {
+    g_controller_inputs[idx].mode = val;
+    if (idx == g_active_player_slot)
+        g_save_block.file.controller_mode = val;
 }
 
-void SetControllerMode(unsigned char mode) {
-    gControllerInputs[gActivePlayerSlot].mode = mode;
-    gSaveBlock.file.controllerMode = mode;
+void set_controller_mode(unsigned char mode) {
+    g_controller_inputs[g_active_player_slot].mode = mode;
+    g_save_block.file.controller_mode = mode;
 }
 
-int ClaimMapCapIconSlot(int owner, unsigned char character) {
+int claim_map_cap_icon_slot(int owner, unsigned char character) {
     int i;
     for (i = 0; i < NUM_MAP_CAP_ICONS; i++) {
-        if (gMapCapIconOwners[i] == 0) {
-            gMapCapIconOwners[i] = owner;
-            gMapCapIconCharacters[i] = character;
+        if (g_map_cap_icon_owners[i] == 0) {
+            g_map_cap_icon_owners[i] = owner;
+            g_map_cap_icon_characters[i] = character;
             return i;
         }
     }
     return -1;
 }
 
-int dScStage_c::GetSkyboxID() {
-    unsigned int *p = (unsigned int *)sLevelInfo;
+int dScStage_c::get_skybox_id() {
+    unsigned int *p = (unsigned int *)s_level_info;
     return (p[LEVEL_INFO_SKYBOX_WORD] >> LEVEL_INFO_SKYBOX_SHIFT) & LEVEL_INFO_SKYBOX_MASK;
 }
 
-int GetLevelMinimapScale(void) {
-    return sLevelInfo->minimapScale;
+int get_level_minimap_scale(void) {
+    return s_level_info->minimap_scale;
 }
 
-int GetMinimapPaletteFile(void) {
-    return sLevelInfo->minimapPaletteFile;
+int get_minimap_palette_file(void) {
+    return s_level_info->minimap_palette_file;
 }
 
-int GetMinimapTilesFile(void) {
-    return sLevelInfo->minimapTilesFile;
+int get_minimap_tiles_file(void) {
+    return s_level_info->minimap_tiles_file;
 }
 
 struct MinimapChangeNode {
     int height;
-    s8 minimapId;
+    s8 minimap_id;
     char pad5[3];
     struct MinimapChangeNode *prev;
     struct MinimapChangeNode *next;
 };
 
-void LoadMinimapChangeObject(int idx, fx32 val, s8 h) {
+void load_minimap_change_object(int idx, fx32 val, s8 h) {
     struct MinimapChangeNode *nn = (MinimapChangeNode *)::operator new(sizeof(MinimapChangeNode));
-    StageArea *e = &sStageAreas[idx];
-    struct MinimapChangeNode *cur = (MinimapChangeNode *)e->mBlockList;
+    StageArea *e = &s_stage_areas[idx];
+    struct MinimapChangeNode *cur = (MinimapChangeNode *)e->m_block_list;
     struct MinimapChangeNode *prev = cur;
     if (cur != 0) {
         for (;;) {
@@ -3442,179 +3442,179 @@ void LoadMinimapChangeObject(int idx, fx32 val, s8 h) {
         prev->prev = nn;
     }
     if (nn->prev == 0)
-        e->mBlockList = nn;
+        e->m_block_list = nn;
     {
         int hh = h;
         nn->height = val;
         if (hh == MINIMAP_ID_UNSET_RAW)
             hh = -1;
-        nn->minimapId = hh;
+        nn->minimap_id = hh;
     }
 }
 
-void HideArea(int idx) {
-    sStageAreas[idx].mShowing = 0;
+void hide_area(int idx) {
+    s_stage_areas[idx].m_showing = 0;
 }
 
-void ShowArea(int idx) {
-    sStageAreas[idx].mShowing = 1;
+void show_area(int idx) {
+    s_stage_areas[idx].m_showing = 1;
 }
 
-unsigned char IsAreaShowing(int idx) {
-    return sStageAreas[idx].mShowing;
+unsigned char is_area_showing(int idx) {
+    return s_stage_areas[idx].m_showing;
 }
 
-extern "C" void ChangeArea(int areaID) {
-    if (gCurrentAreaId >= 0)
-        HideArea(gCurrentAreaId);
-    gCurrentAreaId = areaID;
-    ShowArea(areaID);
+extern "C" void change_area(int areaID) {
+    if (g_current_area_id >= 0)
+        hide_area(g_current_area_id);
+    g_current_area_id = areaID;
+    show_area(areaID);
 }
 
-extern "C" void GiveLives(int delta) {
-    int v = gNumLives + delta;
+extern "C" void give_lives(int delta) {
+    int v = g_num_lives + delta;
     if (v < 0)
         v = 0;
     else if (v > MAX_NUM_LIVES)
         v = MAX_NUM_LIVES;
-    gNumLives = v;
+    g_num_lives = v;
 }
 
-void LoadLevel(int levelID, u32 entranceID, int starID, u32 loadMode, s8 returnEntranceId) {
+void load_level(int level_id, u32 entrance_id, int star_id, u32 load_mode, s8 return_entrance_id) {
     int cur;
     int chk;
 
-    if (gNextSublevel < 0) {
-        dScene_c::SetAndStopColorFader();
-        gSceneColorFader.color = 0;
+    if (g_next_sublevel < 0) {
+        dScene_c::set_and_stop_color_fader();
+        g_scene_color_fader.color = 0;
     }
-    gNextSublevel = levelID;
-    sNextEntranceId = entranceID;
-    if (starID < 0)
-        gNextStarId = gCurrentStarId;
+    g_next_sublevel = level_id;
+    s_next_entrance_id = entrance_id;
+    if (star_id < 0)
+        g_next_star_id = g_current_star_id;
     else
-        gNextStarId = starID;
-    SetNextStar();
-    sReturnState = loadMode;
-    if (returnEntranceId >= 0) {
-        gReturnSublevel = gCurrentSublevel;
-        gReturnEntranceId = returnEntranceId;
-        chk = gCheckpointSublevel;
+        g_next_star_id = star_id;
+    set_next_star();
+    s_return_state = load_mode;
+    if (return_entrance_id >= 0) {
+        g_return_sublevel = g_current_sublevel;
+        g_return_entrance_id = return_entrance_id;
+        chk = g_checkpoint_sublevel;
         if (chk < 0)
             return;
-        cur = SublevelToLevel(gNextSublevel);
-        chk = SublevelToLevel(chk);
+        cur = sublevel_to_level(g_next_sublevel);
+        chk = sublevel_to_level(chk);
         if (cur != chk) {
-            gCheckpointSublevel = -1;
+            g_checkpoint_sublevel = -1;
             return;
         }
-        gNextSublevel = gCheckpointSublevel;
-        sNextEntranceId = sCheckpointEntranceId;
-        gNextStarId = sCheckpointStarId;
+        g_next_sublevel = g_checkpoint_sublevel;
+        s_next_entrance_id = s_checkpoint_entrance_id;
+        g_next_star_id = s_checkpoint_star_id;
     } else {
-        cur = SublevelToLevel(gCurrentSublevel);
-        if (gReturnSublevel >= 0 &&
+        cur = sublevel_to_level(g_current_sublevel);
+        if (g_return_sublevel >= 0 &&
             (cur == COURSE_FIRE_LAND || cur == COURSE_DESERT_LAND || cur == COURSE_HIGH_MT)) {
-            gCheckpointSublevel = gNextSublevel;
-            sCheckpointEntranceId = sNextEntranceId;
-            sCheckpointStarId = gNextStarId;
+            g_checkpoint_sublevel = g_next_sublevel;
+            s_checkpoint_entrance_id = s_next_entrance_id;
+            s_checkpoint_star_id = g_next_star_id;
         } else {
-            gCheckpointSublevel = -1;
+            g_checkpoint_sublevel = -1;
         }
     }
 }
 
-extern "C" void LoadLevelNoReturn(int levelID, u32 entranceID, u32 starID, u32 loadMode) {
-    LoadLevel(levelID, entranceID, starID, loadMode, -1);
-    gReturnSublevel = -1;
-    gCheckpointSublevel = -1;
+extern "C" void load_level_no_return(int level_id, u32 entrance_id, u32 star_id, u32 load_mode) {
+    load_level(level_id, entrance_id, star_id, load_mode, -1);
+    g_return_sublevel = -1;
+    g_checkpoint_sublevel = -1;
 }
 
-extern "C" void SetPlayerGlobals(void) {
-    gNumLives = START_NUM_LIVES;
+extern "C" void set_player_globals(void) {
+    g_num_lives = START_NUM_LIVES;
     s32 i = 0;
     do {
-        u8 mode = gSaveBlock.file.controllerMode;
-        gPlayerHealth[i] = PLAYER_HEALTH_FULL;
-        InitControllerMode(i, mode);
+        u8 mode = g_save_block.file.controller_mode;
+        g_player_health[i] = PLAYER_HEALTH_FULL;
+        init_controller_mode(i, mode);
         i++;
     } while (i < NUM_PLAYERS_MAX);
 
-    *(s8 *)&gStarSelectPickedCharacter = -1;
-    gCarriedYoshiEggParams = 0;
+    *(s8 *)&g_star_select_picked_character = -1;
+    g_carried_yoshi_egg_params = 0;
 }
 
-extern "C" void ExitMinigameMenu(void) {
-    if (sReturnToRecRoom) {
-        LoadLevelNoReturn(SUBLEVEL_PLAYROOM, PLAYROOM_REC_ROOM_ENTRANCE, 1, LEVEL_RETURN_NONE);
-        gCurrentSublevel = SUBLEVEL_BOMBHEI_MAP;
-        dScene_c::StartSceneFade(PROFILE_STAGE, 0, FADE_COLOR_WHITE);
+extern "C" void exit_minigame_menu(void) {
+    if (s_return_to_rec_room) {
+        load_level_no_return(SUBLEVEL_PLAYROOM, PLAYROOM_REC_ROOM_ENTRANCE, 1, LEVEL_RETURN_NONE);
+        g_current_sublevel = SUBLEVEL_BOMBHEI_MAP;
+        dScene_c::start_scene_fade(PROFILE_STAGE, 0, FADE_COLOR_WHITE);
     } else {
-        dScene_c::StartSceneFade(PROFILE_DSMT, 0, FADE_COLOR_BLACK);
+        dScene_c::start_scene_fade(PROFILE_DSMT, 0, FADE_COLOR_BLACK);
     }
 }
 
-void StartMinigameMenu(u8 returnToRecRoom) {
-    sReturnToRecRoom = returnToRecRoom;
-    dScene_c::SetAndStopColorFader();
-    dScene_c::StartSceneFade(PROFILE_MINIGAME, 0, FADE_COLOR_WHITE);
+void start_minigame_menu(u8 return_to_rec_room) {
+    s_return_to_rec_room = return_to_rec_room;
+    dScene_c::set_and_stop_color_fader();
+    dScene_c::start_scene_fade(PROFILE_MINIGAME, 0, FADE_COLOR_WHITE);
 }
 
-void PrepareVsMode(void) {
-    gGameMode = GAME_MODE_VS;
-    SetPlayerGlobals();
-    dScene_c::StartSceneFade(PROFILE_STAGE, 0, FADE_COLOR_WHITE);
-    SaveData::SetDefaultValues(&gSaveBlock.file);
+void prepare_vs_mode(void) {
+    g_game_mode = GAME_MODE_VS;
+    set_player_globals();
+    dScene_c::start_scene_fade(PROFILE_STAGE, 0, FADE_COLOR_WHITE);
+    SaveData::set_default_values(&g_save_block.file);
 }
 
-extern "C" void ContinueAfterGameOver(void) {
-    StartFile(SUBLEVEL_MAIN_CASTLE, 0);
+extern "C" void continue_after_game_over(void) {
+    start_file(SUBLEVEL_MAIN_CASTLE, 0);
 }
 
-extern "C" void StartFile(s8 levelID, u8 entranceID) {
-    gGameMode = GAME_MODE_ADVENTURE;
-    LoadLevelNoReturn(levelID, entranceID, 1, LEVEL_RETURN_NONE);
-    SetPlayerGlobals();
-    gPlayerCharacters[0] = gSaveBlock.file.mCharacter;
-    SetNumPlayers(1);
-    gLastCourseSublevel = SUBLEVEL_BOMBHEI_MAP;
-    gCollectedStarId = 0;
-    dScene_c::StartSceneFade(PROFILE_STAGE, 0, FADE_COLOR_WHITE);
+extern "C" void start_file(s8 level_id, u8 entrance_id) {
+    g_game_mode = GAME_MODE_ADVENTURE;
+    load_level_no_return(level_id, entrance_id, 1, LEVEL_RETURN_NONE);
+    set_player_globals();
+    g_player_characters[0] = g_save_block.file.m_character;
+    set_num_players(1);
+    g_last_course_sublevel = SUBLEVEL_BOMBHEI_MAP;
+    g_collected_star_id = 0;
+    dScene_c::start_scene_fade(PROFILE_STAGE, 0, FADE_COLOR_WHITE);
 }
 
-int StartWithFarCamera(void) {
-    return (sLevelInfo->cameraFlags & 1) != 0;
+int start_with_far_camera(void) {
+    return (s_level_info->camera_flags & 1) != 0;
 }
 
-unsigned char GetStarCameraSetting(int idx) {
-    return (gStarCameraSettings >> (idx * STAR_CAMERA_SETTING_BITS)) & STAR_CAMERA_SETTING_MASK;
+unsigned char get_star_camera_setting(int idx) {
+    return (g_star_camera_settings >> (idx * STAR_CAMERA_SETTING_BITS)) & STAR_CAMERA_SETTING_MASK;
 }
 
-int GetMinimapScale(int idx) {
+int get_minimap_scale(int idx) {
     if (idx >= 0) {
-        if (idx < sNumMinimapScaleObjs)
-            return sMinimapScaleObjs[idx];
+        if (idx < s_num_minimap_scale_objs)
+            return s_minimap_scale_objs[idx];
     }
     return FX32_CONST(0.625);
 }
 
-void SetMinimapScaleObjs(short *table, int count) {
-    sMinimapScaleObjs = table;
-    sNumMinimapScaleObjs = count;
+void set_minimap_scale_objs(short *table, int count) {
+    s_minimap_scale_objs = table;
+    s_num_minimap_scale_objs = count;
 }
 
-int GetMinimapID(dActor_c *actor, int arg) {
-    int idx = actor->mAreaId;
+int get_minimap_id(dActor_c *actor, int arg) {
+    int idx = actor->m_area_id;
     StageArea *areas;
     int val;
     struct MinimapChangeNode *node;
     if (idx < 0)
-        idx = gCurrentAreaId;
-    areas = sStageAreas;
+        idx = g_current_area_id;
+    areas = s_stage_areas;
     if (areas != 0) {
-        node = (MinimapChangeNode *)areas[idx].mBlockList;
+        node = (MinimapChangeNode *)areas[idx].m_block_list;
         if (node != 0) {
-            val = actor->mPos.y;
+            val = actor->m_pos.y;
             while (node != 0) {
                 int d = val - node->height;
                 if (d > 0) {
@@ -3625,59 +3625,59 @@ int GetMinimapID(dActor_c *actor, int arg) {
                 node = node->next;
             }
             if (node != 0)
-                return node->minimapId;
+                return node->minimap_id;
         }
     }
-    return sLevelInfo->entries[idx].minimapId;
+    return s_level_info->entries[idx].minimap_id;
 }
 
-void SetMinimapTileObjs(u16 *table, int count) {
-    gMinimapTileObjs = table;
-    gNumMinimapTileObjs = count;
+void set_minimap_tile_objs(u16 *table, int count) {
+    g_minimap_tile_objs = table;
+    g_num_minimap_tile_objs = count;
 }
 
-void SetFogObjs(char *table, int count) {
-    sFogObjs = table;
-    sNumFogObjs = count;
+void set_fog_objs(char *table, int count) {
+    s_fog_objs = table;
+    s_num_fog_objs = count;
 }
 
 struct ObjTeleport {
     int a;
     int b;
 };
-struct ObjTeleport *GetTeleportDestObj(int i) {
-    return (ObjTeleport *)sTeleportDestObjs + i;
+struct ObjTeleport *get_teleport_dest_obj(int i) {
+    return (ObjTeleport *)s_teleport_dest_objs + i;
 }
 
-void SetTeleportDestObjs(void *table, int count) {
-    sTeleportDestObjs = table;
-    sNumTeleportDestObjs = count;
+void set_teleport_dest_objs(void *table, int count) {
+    s_teleport_dest_objs = table;
+    s_num_teleport_dest_objs = count;
 }
 
 struct ViewObj {
     unsigned char d[0xe];
 };
-struct ViewObj *GetViewObj(int idx) {
-    return &((ViewObj *)sViewObjs)[idx];
+struct ViewObj *get_view_obj(int idx) {
+    return &((ViewObj *)s_view_objs)[idx];
 }
 
-void SetViewObjs(void *table, int count) {
-    sViewObjs = table;
-    gNumViewObjs = count;
+void set_view_objs(void *table, int count) {
+    s_view_objs = table;
+    g_num_view_objs = count;
 }
 
-void LVL_Overlay::StandardEntry::SetEntranceObjs(int count) {
-    sEntranceObjs = this;
-    sNumEntranceObjs = count;
+void LVLOverlay::StandardEntry::set_entrance_objs(int count) {
+    s_entrance_objs = this;
+    s_num_entrance_objs = count;
 }
 
-void dScStage_c::LoadSkybox() {
-    u32 skyboxID = GetSkyboxID();
-    if (!skyboxID)
+void dScStage_c::load_skybox() {
+    u32 skybox_id = get_skybox_id();
+    if (!skybox_id)
         return;
-    mSkyboxModel = new dExtSimpleModel_c;
-    u16 fileID = sSkyboxFileIds[skyboxID - 1];
-    mSkyboxModel->LoadAndSetFile(fileID, 0, SKYBOX_POLYGON_ID);
+    m_skybox_model = new dExtSimpleModel_c;
+    u16 fileID = s_skybox_file_ids[skybox_id - 1];
+    m_skybox_model->load_and_set_file(fileID, 0, SKYBOX_POLYGON_ID);
 }
 
 struct Inner {
@@ -3698,46 +3698,46 @@ struct LocalModelComponents {
     Component *components;
 };
 
-void dScStage_c::RenderModelTransparent() {
-    ModelComponents *components = &mModel.data;
-    BMD_Bone *bone = components->modelFile->bones;
-    StageArea *area = mAreas;
-    int areaIndex;
-    for (areaIndex = 0; areaIndex < sLevelInfo->count; areaIndex++, area++, bone++) {
-        if (area->mShowing != 0) {
-            u8 *materialIds = bone->materialIds;
-            u16 materialIndex;
-            for (materialIndex = 0; materialIndex < bone->numMaterials; materialIndex++) {
-                BMD_Material *material = &components->materials[*materialIds];
+void dScStage_c::render_model_transparent() {
+    ModelComponents *components = &m_model.data;
+    BMDBone *bone = components->model_file->bones;
+    StageArea *area = m_areas;
+    int area_index;
+    for (area_index = 0; area_index < s_level_info->count; area_index++, area++, bone++) {
+        if (area->m_showing != 0) {
+            u8 *material_ids = bone->material_ids;
+            u16 material_index;
+            for (material_index = 0; material_index < bone->num_materials; material_index++) {
+                BMDMaterial *material = &components->materials[*material_ids];
                 if ((material->flags & BMD_MATERIAL_POLYGON_ID_MASK) != BMD_MATERIAL_POLYGON_ID_MASK)
                     material->flags &= ~BMD_MATERIAL_FLAG_HIDDEN;
                 else
                     material->flags |= BMD_MATERIAL_FLAG_HIDDEN;
-                materialIds++;
+                material_ids++;
             }
         }
     }
-    mModel.Render(&sStageModelScale);
+    m_model.Render(&s_stage_model_scale);
 }
 
-void dScStage_c::RenderModel() {
-    ModelComponents *components = &mModel.data;
-    BMD_Bone *bone = components->modelFile->bones;
-    StageArea *area = mAreas;
-    int areaIndex;
+void dScStage_c::render_model() {
+    ModelComponents *components = &m_model.data;
+    BMDBone *bone = components->model_file->bones;
+    StageArea *area = m_areas;
+    int area_index;
 
-    for (areaIndex = 0; areaIndex < sLevelInfo->count; areaIndex++) {
-        u8 showing = area->mShowing;
-        u8 *materialIds = bone->materialIds;
+    for (area_index = 0; area_index < s_level_info->count; area_index++) {
+        u8 showing = area->m_showing;
+        u8 *material_ids = bone->material_ids;
 
         if (showing != 0) {
-            u16 materialIndex;
-            for (materialIndex = 0; materialIndex < bone->numMaterials; materialIndex++) {
-                u8 materialId = *materialIds;
-                BMD_Material *material = &components->materials[materialId];
-                materialIds++;
-                u32 flagsTest = material->flags;
-                if ((flagsTest & BMD_MATERIAL_POLYGON_ID_MASK) == BMD_MATERIAL_POLYGON_ID_MASK) {
+            u16 material_index;
+            for (material_index = 0; material_index < bone->num_materials; material_index++) {
+                u8 material_id = *material_ids;
+                BMDMaterial *material = &components->materials[material_id];
+                material_ids++;
+                u32 flags_test = material->flags;
+                if ((flags_test & BMD_MATERIAL_POLYGON_ID_MASK) == BMD_MATERIAL_POLYGON_ID_MASK) {
                     u32 *flags = &material->flags;
                     *flags &= ~BMD_MATERIAL_FLAG_HIDDEN;
                 } else {
@@ -3745,15 +3745,15 @@ void dScStage_c::RenderModel() {
                     *flags |= BMD_MATERIAL_FLAG_HIDDEN;
                 }
             }
-            if (area->mTransformer != 0)
-                area->mTransformer->Update(mModel.data);
+            if (area->m_transformer != 0)
+                area->m_transformer->Update(m_model.data);
         } else {
-            u16 materialIndex;
-            for (materialIndex = 0; materialIndex < bone->numMaterials; materialIndex++) {
-                u8 materialId = *materialIds;
-                BMD_Material *material = &components->materials[materialId];
+            u16 material_index;
+            for (material_index = 0; material_index < bone->num_materials; material_index++) {
+                u8 material_id = *material_ids;
+                BMDMaterial *material = &components->materials[material_id];
                 material->flags |= BMD_MATERIAL_FLAG_HIDDEN;
-                materialIds++;
+                material_ids++;
             }
         }
 
@@ -3761,7 +3761,7 @@ void dScStage_c::RenderModel() {
         bone++;
     }
 
-    mModel.Render(&sStageModelScale);
+    m_model.Render(&s_stage_model_scale);
 }
 
 struct Tex {
@@ -3774,8 +3774,8 @@ struct Pal {
 };
 
 struct TexPalEntry {
-    u32 texIdx;
-    u32 palIdx;
+    u32 tex_idx;
+    u32 pal_idx;
     char pad1[0x14];
     u32 f1c;
     u32 f20;
@@ -3784,9 +3784,9 @@ struct TexPalEntry {
 
 struct TexPalModel {
     char pad0[0x18];
-    struct Tex *texArr;
+    struct Tex *tex_arr;
     char pad1[4];
-    struct Pal *palArr;
+    struct Pal *pal_arr;
     u32 count;
 };
 
@@ -3795,29 +3795,29 @@ struct Arg {
     struct TexPalEntry *entries;
 };
 
-extern "C" int CopyTexPalFromLevelModel(void *p) {
+extern "C" int copy_tex_pal_from_level_model(void *p) {
     struct Arg *arg = (struct Arg *)p;
-    struct Arg *level = (struct Arg *)sLevelModelData;
+    struct Arg *level = (struct Arg *)s_level_model_data;
     int ret = 1;
     struct TexPalEntry *sbase = level->entries;
     struct TexPalModel *a = arg->model;
-    struct Tex *atex = a->texArr;
+    struct Tex *atex = a->tex_arr;
     struct TexPalModel *sm = level->model;
-    struct Tex *mtex = sm->texArr;
-    struct Pal *mpal = sm->palArr;
-    struct Pal *apal = a->palArr;
+    struct Tex *mtex = sm->tex_arr;
+    struct Pal *mpal = sm->pal_arr;
+    struct Pal *apal = a->pal_arr;
     struct TexPalEntry *e = arg->entries;
     u32 i;
 
     for (i = 0; i < a->count; i++) {
-        char *texName = atex[e->texIdx].name;
-        char *palName = apal[e->palIdx].name;
+        char *tex_name = atex[e->tex_idx].name;
+        char *pal_name = apal[e->pal_idx].name;
         struct TexPalEntry *s = sbase;
         int found = 0;
         u32 j;
         for (j = 0; j < sm->count; j++) {
-            if (strcmp(texName, mtex[s->texIdx].name) == 0 &&
-                strcmp(palName, mpal[s->palIdx].name) == 0) {
+            if (strcmp(tex_name, mtex[s->tex_idx].name) == 0 &&
+                strcmp(pal_name, mpal[s->pal_idx].name) == 0) {
                 e->f1c = s->f1c;
                 e->f20 = s->f20;
                 found = 1;
@@ -3831,233 +3831,233 @@ extern "C" int CopyTexPalFromLevelModel(void *p) {
     return ret;
 }
 
-void dScStage_c::LoadTextureTransformers() {
-    struct LevelTexAnim *entry = sLevelInfo->entries;
-    StageArea *area = mAreas;
-    BMD_File *modelFile = mModel.data.modelFile;
-    int areaIndex;
-    for (areaIndex = 0; areaIndex < sLevelInfo->count; areaIndex++) {
+void dScStage_c::load_texture_transformers() {
+    struct LevelTexAnim *entry = s_level_info->entries;
+    StageArea *area = m_areas;
+    BMDFile *model_file = m_model.data.model_file;
+    int area_index;
+    for (area_index = 0; area_index < s_level_info->count; area_index++) {
         if (entry->bta) {
-            dExtAnmTexSRT_c::Prepare(*modelFile, *entry->bta);
-            area->mTransformer = new dExtAnmTexSRT_c;
-            area->mTransformer->SetFile(*entry->bta, ANIM_LOOP, FX32_ONE, 0);
+            dExtAnmTexSRT_c::prepare(*model_file, *entry->bta);
+            area->m_transformer = new dExtAnmTexSRT_c;
+            area->m_transformer->set_file(*entry->bta, ANIM_LOOP, FX32_ONE, 0);
         }
         entry++;
         area++;
     }
 }
 
-void dScStage_c::LoadModel() {
-    mModel.LoadAndSetFile(sLevelInfo->modelFile, 1, -1);
-    BMD_File *modelFile;
-    unsigned int materialCount;
-    BMD_Material *material;
-    unsigned int materialIndex;
+void dScStage_c::load_model() {
+    m_model.load_and_set_file(s_level_info->model_file, 1, -1);
+    BMDFile *model_file;
+    unsigned int material_count;
+    BMDMaterial *material;
+    unsigned int material_index;
     ModelComponents *components;
 
-    components = &mModel.data;
-    modelFile = components->modelFile;
+    components = &m_model.data;
+    model_file = components->model_file;
     material = components->materials;
-    materialCount = modelFile->numMaterials;
-    materialIndex = 0;
-    while (materialIndex < materialCount) {
+    material_count = model_file->num_materials;
+    material_index = 0;
+    while (material_index < material_count) {
         unsigned int flags = material->flags;
-        materialIndex++;
+        material_index++;
         if ((flags & BMD_MATERIAL_POLYGON_ID_MASK) != BMD_MATERIAL_POLYGON_ID_MASK) {
             material->flags = (flags & ~BMD_MATERIAL_ALPHA_FOG_MASK) | BMD_MATERIAL_ALPHA_FOG_DEFAULT;
         }
         material++;
     }
-    sLevelModelData = (int)components;
+    s_level_model_data = (int)components;
 }
 
-void dScStage_c::RenderFog() {
+void dScStage_c::render_fog() {
     Fog *fog = 0;
-    if (gCurrentSublevel == SUBLEVEL_CASTLE_2F)
-        fog = daMugenBGM_c::GetActiveFog();
+    if (g_current_sublevel == SUBLEVEL_CASTLE_2F)
+        fog = daMugenBGM_c::get_active_fog();
     if (fog == 0) {
-        dCamera_c *camera = gCamera;
-        fog = mFog;
-        if (camera->IsUnderwater())
+        dCamera_c *camera = g_camera;
+        fog = m_fog;
+        if (camera->is_underwater())
             fog++;
     }
-    G3X_SetFog(fog->mEnabled, 0, fog->mShift, fog->mOffset);
-    G3X_SetFogColor(fog->mColor, FOG_COLOR_ALPHA);
+    G3X_SetFog(fog->m_enabled, 0, fog->m_shift, fog->m_offset);
+    G3X_SetFogColor(fog->m_color, FOG_COLOR_ALPHA);
     G3X_SetFogTable(fog);
 }
 
-void dScStage_c::LoadFog() {
-    unsigned char normalDensity = 0;
-    unsigned char underwaterDensity = FOG_DEFAULT_UNDERWATER_DENSITY;
-    int densityIndex;
-    for (densityIndex = 0; densityIndex < FOG_NUM_DENSITIES; densityIndex++) {
-        mFog[0].mDensity[densityIndex] = normalDensity;
-        mFog[1].mDensity[densityIndex] = underwaterDensity;
-        normalDensity += FOG_NORMAL_DENSITY_STEP;
-        underwaterDensity += FOG_UNDERWATER_DENSITY_STEP;
+void dScStage_c::load_fog() {
+    unsigned char normal_density = 0;
+    unsigned char underwater_density = FOG_DEFAULT_UNDERWATER_DENSITY;
+    int density_index;
+    for (density_index = 0; density_index < FOG_NUM_DENSITIES; density_index++) {
+        m_fog[0].m_density[density_index] = normal_density;
+        m_fog[1].m_density[density_index] = underwater_density;
+        normal_density += FOG_NORMAL_DENSITY_STEP;
+        underwater_density += FOG_UNDERWATER_DENSITY_STEP;
     }
-    mFog[0].mEnabled = 0;
-    mFog[1].mEnabled = 1;
-    mFog[1].mShift = FOG_DEFAULT_SHIFT;
-    mFog[1].mOffset = 0;
-    mFog[1].mColor = GX_RGB(0, 0, 24);
-    if (sNumFogObjs == 0) {
+    m_fog[0].m_enabled = 0;
+    m_fog[1].m_enabled = 1;
+    m_fog[1].m_shift = FOG_DEFAULT_SHIFT;
+    m_fog[1].m_offset = 0;
+    m_fog[1].m_color = GX_RGB(0, 0, 24);
+    if (s_num_fog_objs == 0) {
         return;
     }
     {
-        FogObjEntry *fogRecord = (FogObjEntry *)sFogObjs;
-        Fog *fog = mFog;
-        int fogIndex;
-        for (fogIndex = 0; fogIndex < sNumFogObjs; fogIndex++) {
-            if (fogRecord->enabled != 1) {
-                fog->mEnabled = 0;
+        FogObjEntry *fog_record = (FogObjEntry *)s_fog_objs;
+        Fog *fog = m_fog;
+        int fog_index;
+        for (fog_index = 0; fog_index < s_num_fog_objs; fog_index++) {
+            if (fog_record->enabled != 1) {
+                fog->m_enabled = 0;
             } else {
-                unsigned short color = ((fogRecord->red >> 3) | ((fogRecord->green >> 3) << 5)) |
-                                       ((fogRecord->blue >> 3) << 10);
-                fog->Init(color, fogRecord->nearv, fogRecord->farv);
+                unsigned short color = ((fog_record->red >> 3) | ((fog_record->green >> 3) << 5)) |
+                                       ((fog_record->blue >> 3) << 10);
+                fog->Init(color, fog_record->nearv, fog_record->farv);
             }
-            fogRecord++;
+            fog_record++;
             fog++;
         }
     }
 }
 
-int dScStage_c::CanPause() {
+int dScStage_c::can_pause() {
     if (!IsVsMode())
         return 1;
-    if (gSessionState != SESSION_NONE)
+    if (g_session_state != SESSION_NONE)
         return 0;
-    if (gVsCountdownNumber != 0 || (gVsTimerTickTimer == 0 && gGameOverScreenActive != 0))
+    if (g_vs_countdown_number != 0 || (g_vs_timer_tick_timer == 0 && g_game_over_screen_active != 0))
         return 0;
     return 1;
 }
 
-void dScStage_c::OnPendingDestroy() {
+void dScStage_c::on_pending_destroy() {
 }
 
-void StageRenderHookStub(void);
-extern "C" void Session_DrawLinkIcon(void);
-void CapIconMgr_Update(void);
+void stage_render_hook_stub(void);
+extern "C" void session_draw_link_icon(void);
+void cap_icon_mgr_update(void);
 int dScStage_c::Render() {
-    if (((gVsExitScreenActive | (gGamePaused | gLevelClearScreenActive)) & 0xff) == 0) {
-        StageArea *area = mAreas;
-        int areaIndex;
-        for (areaIndex = 0; areaIndex < sLevelInfo->count; areaIndex++, area++) {
-            if (area->mShowing != 0 && area->mTransformer != 0)
-                area->mTransformer->Advance();
+    if (((g_vs_exit_screen_active | (g_game_paused | g_level_clear_screen_active)) & 0xff) == 0) {
+        StageArea *area = m_areas;
+        int area_index;
+        for (area_index = 0; area_index < s_level_info->count; area_index++, area++) {
+            if (area->m_showing != 0 && area->m_transformer != 0)
+                area->m_transformer->Advance();
         }
-        mParticle.Update();
+        m_particle.Update();
     }
-    StageRenderHookStub();
-    RenderFog();
+    stage_render_hook_stub();
+    render_fog();
     {
-        dExtSimpleModel_c *skybox = mSkyboxModel;
+        dExtSimpleModel_c *skybox = m_skybox_model;
         if (skybox != 0) {
             Matrix4x3 *transform = &skybox->mat4x3;
-            Vector3 *cameraPosition = &gCamera->pos;
-            transform->t.x = cameraPosition->x >> 3;
-            transform->t.y = cameraPosition->y >> 3;
-            transform->t.z = cameraPosition->z >> 3;
-            mSkyboxModel->Render(0);
+            Vector3 *camera_position = &g_camera->pos;
+            transform->t.x = camera_position->x >> 3;
+            transform->t.y = camera_position->y >> 3;
+            transform->t.z = camera_position->z >> 3;
+            m_skybox_model->Render(0);
         }
     }
-    RenderModel();
-    dExtShadowModel_c::RenderAll();
-    RenderModelTransparent();
+    render_model();
+    dExtShadowModel_c::render_all();
+    render_model_transparent();
     {
         if (IsVsMode()) {
-            if (gVsMsgBoxOpen == 0 && gGamePaused == GAME_PAUSE_NONE) {
-                RenderVsModeCountdown();
-                RenderVsModeNewStar();
-                if (gVsExitScreenActive != 0 && sVsExitScreenStep != VS_EXIT_STEP_DONE)
-                    RenderBouncingArrows();
+            if (g_vs_msg_box_open == 0 && g_game_paused == GAME_PAUSE_NONE) {
+                render_vs_mode_countdown();
+                render_vs_mode_new_star();
+                if (g_vs_exit_screen_active != 0 && s_vs_exit_screen_step != VS_EXIT_STEP_DONE)
+                    render_bouncing_arrows();
             }
-            Session_DrawLinkIcon();
+            session_draw_link_icon();
         }
     }
-    dCc_c::Process();
-    CapIconMgr_Update();
+    dCc_c::process();
+    cap_icon_mgr_update();
     {
-        int positionXor = 0;
-        int wingBits = 0;
-        int playerIndex = 0;
-        int playerCount = gNumPlayers;
-        for (; playerIndex < playerCount; playerIndex++) {
-            daPly_c *player = gPlayers[playerIndex];
+        int position_xor = 0;
+        int wing_bits = 0;
+        int player_index = 0;
+        int player_count = g_num_players;
+        for (; player_index < player_count; player_index++) {
+            daPly_c *player = g_players[player_index];
             if (player != 0) {
-                u8 hasWings = player->mHasWings;
-                Vector3 *position = &player->mPos;
-                positionXor ^= (u8)(position->z ^ (position->x ^ position->y));
-                wingBits |= (u8)((hasWings & 1) << playerIndex);
+                u8 has_wings = player->m_has_wings;
+                Vector3 *position = &player->m_pos;
+                position_xor ^= (u8)(position->z ^ (position->x ^ position->y));
+                wing_bits |= (u8)((has_wings & 1) << player_index);
             }
         }
 
-        SetLinkByte(LINK_BYTE_SYNC_POSITION, positionXor);
-        SetLinkByte(LINK_BYTE_SYNC_WINGS, wingBits);
+        set_link_byte(LINK_BYTE_SYNC_POSITION, position_xor);
+        set_link_byte(LINK_BYTE_SYNC_WINGS, wing_bits);
     }
-    if (gGamePaused != GAME_PAUSE_NONE) {
-        PS_Render();
-    } else if (gLevelClearScreenActive != 0 && gLevelClearStep != LC_STEP_INIT) {
-        int coinCounterY = (SublevelToLevel(gLastCourseSublevel) < COURSE_KOOPA1) ? LC_COIN_COUNTER_Y : LC_COIN_COUNTER_Y_BELOW_CONGRATS;
-        if (sLevelClearNewRecord != 0)
-            coinCounterY += LC_NEW_RECORD_SHIFT_Y;
-        OAM::Render(0, &OAM::COIN, LC_COIN_ICON_X, coinCounterY, -1, -1, 0);
-        OAM::Render(0, &OAM::TIMES, LC_COIN_TIMES_X, coinCounterY + LC_COIN_TIMES_DY, -1, -1, 0);
-        RenderNumber(sLevelClearCoinCount, LC_COIN_NUMBER_X, coinCounterY, 1, 8);
+    if (g_game_paused != GAME_PAUSE_NONE) {
+        ps_render();
+    } else if (g_level_clear_screen_active != 0 && g_level_clear_step != LC_STEP_INIT) {
+        int coin_counter_y = (sublevel_to_level(g_last_course_sublevel) < COURSE_KOOPA1) ? LC_COIN_COUNTER_Y : LC_COIN_COUNTER_Y_BELOW_CONGRATS;
+        if (s_level_clear_new_record != 0)
+            coin_counter_y += LC_NEW_RECORD_SHIFT_Y;
+        OAM::Render(0, &OAM::COIN, LC_COIN_ICON_X, coin_counter_y, -1, -1, 0);
+        OAM::Render(0, &OAM::TIMES, LC_COIN_TIMES_X, coin_counter_y + LC_COIN_TIMES_DY, -1, -1, 0);
+        render_number(s_level_clear_coin_count, LC_COIN_NUMBER_X, coin_counter_y, 1, 8);
     }
-    LC_Render();
+    lc_render();
     return 1;
 }
 
-void UpdateOpenMessageVS();
-void PauseMusicImmediately();
-void OpenMessageVS(int a);
+void update_open_message_vs();
+void pause_music_immediately();
+void open_message_vs(int a);
 extern "C" {
-void RunLinkErrorLoop();
-void TurnScreensBackOn();
-void Session_Leave();
+void run_link_error_loop();
+void turn_screens_back_on();
+void session_leave();
 }
 
-static inline int HasConnectionError() {
-    return gSessionState == SESSION_CONNECTION_ERROR;
+static inline int has_connection_error() {
+    return g_session_state == SESSION_CONNECTION_ERROR;
 }
 
-static inline u32 MaskOff(u32 x, u32 m) {
+static inline u32 mask_off(u32 x, u32 m) {
     return x & ~m;
 }
 
 int dScStage_c::Behavior() {
-    gActorUpdateMask = gNextActorUpdateMask;
-    CheckCameraInput();
-    CheckInput();
-    if (sPauseInputLockout != 0)
-        sPauseInputLockout -= 1;
-    if (gGamePaused == GAME_PAUSE_CLOSING && sMenuWaitTimer == 0)
-        PS_Cleanup();
-    KuppaScript::Process();
-    if (gSceneFader->IsAtStart() == 0) {
-        dExtShadowModel_c::CleanAll();
+    g_actor_update_mask = g_next_actor_update_mask;
+    check_camera_input();
+    check_input();
+    if (s_pause_input_lockout != 0)
+        s_pause_input_lockout -= 1;
+    if (g_game_paused == GAME_PAUSE_CLOSING && s_menu_wait_timer == 0)
+        ps_cleanup();
+    KuppaScript::process();
+    if (g_scene_fader->is_at_start() == 0) {
+        dExtShadowModel_c::clean_all();
         return 1;
     }
     {
         if (!IsVsMode()) {
-            UpdateMessage();
+            update_message();
         } else {
-            u8 c9c = gVsMsgBoxOpen;
+            u8 c9c = g_vs_msg_box_open;
             if (c9c != 0) {
-                Message::UpdateOpenMessageVS();
-                if (gVsMsgState >= (unsigned)MSG_STATE_WAIT_PAGE)
-                    RunLinkErrorLoop();
+                Message::update_open_message_vs();
+                if (g_vs_msg_state >= (unsigned)MSG_STATE_WAIT_PAGE)
+                    run_link_error_loop();
                 return 1;
             }
-            if (gSessionState != SESSION_NONE) {
-                if (HasConnectionError()) {
+            if (g_session_state != SESSION_NONE) {
+                if (has_connection_error()) {
                     if (c9c == 0) {
-                        TurnScreensBackOn();
-                        Sound_PlayBank2_2D(NCS_SE_BTL_CONNECT_ERROR);
-                        PauseMusicImmediately();
-                        Session_Leave();
-                        Message::OpenMessageVS(MSG_VS_CONNECTION_ERROR);
+                        turn_screens_back_on();
+                        sound_play_bank2_2_d(NCS_SE_BTL_CONNECT_ERROR);
+                        pause_music_immediately();
+                        session_leave();
+                        Message::open_message_vs(MSG_VS_CONNECTION_ERROR);
                     }
                     return 1;
                 }
@@ -4066,100 +4066,100 @@ int dScStage_c::Behavior() {
                 int cnt = 0;
                 int i;
                 for (i = 0; i < NUM_PLAYERS_MAX; i++) {
-                    daPly_c *p = gPlayers[i];
+                    daPly_c *p = g_players[i];
                     if (p != 0) {
-                        if (IsLevelEntryDone(p) == 1)
+                        if (is_level_entry_done(p) == 1)
                             cnt++;
                     }
                 }
-                if (cnt >= gSessionPlayerCount) {
-                    if (sVsCountdownTimer == VS_COUNTDOWN_STEP_FRAMES && gVsCountdownNumber == VS_COUNTDOWN_START)
-                        Sound_PlayBank2_2D(NCS_SE_SYS_START_COUNT_1);
-                    if (gGamePaused == GAME_PAUSE_NONE) {
-                        if (sVsCountdownTimer != 0 || gVsCountdownNumber != 0) {
-                            sVsCountdownTimer -= gFrameStep;
-                            if (sVsCountdownTimer == 0 && gVsCountdownNumber != 0) {
-                                gVsCountdownNumber -= 1;
-                                sVsCountdownTimer = VS_COUNTDOWN_STEP_FRAMES;
-                                if (gVsCountdownNumber != 0) {
-                                    Sound_PlayBank2_2D(NCS_SE_SYS_START_COUNT_1);
+                if (cnt >= g_session_player_count) {
+                    if (s_vs_countdown_timer == VS_COUNTDOWN_STEP_FRAMES && g_vs_countdown_number == VS_COUNTDOWN_START)
+                        sound_play_bank2_2_d(NCS_SE_SYS_START_COUNT_1);
+                    if (g_game_paused == GAME_PAUSE_NONE) {
+                        if (s_vs_countdown_timer != 0 || g_vs_countdown_number != 0) {
+                            s_vs_countdown_timer -= g_frame_step;
+                            if (s_vs_countdown_timer == 0 && g_vs_countdown_number != 0) {
+                                g_vs_countdown_number -= 1;
+                                s_vs_countdown_timer = VS_COUNTDOWN_STEP_FRAMES;
+                                if (g_vs_countdown_number != 0) {
+                                    sound_play_bank2_2_d(NCS_SE_SYS_START_COUNT_1);
                                 } else {
-                                    Sound_PlayBank2_2D(NCS_SE_SYS_START_COUNT_0);
-                                    Sound::LoadAndSetMusic_Layer1(NCS_BGM_VSATHRETIC);
+                                    sound_play_bank2_2_d(NCS_SE_SYS_START_COUNT_0);
+                                    Sound::load_and_set_music_layer1(NCS_BGM_VSATHRETIC);
                                 }
                             }
                         }
                     }
                 }
             }
-            if (gVsTimerTickTimer == 0 && gGameOverScreenActive != 0) {
-                if (gSessionState == SESSION_NONE) {
-                    if (gNextSublevel < 0 && gTransitionFader == 0) {
-                        if (gVsExitScreenActive == 0 && sVsExitScreenStep == VS_EXIT_STEP_MENU)
-                            VE_Init();
+            if (g_vs_timer_tick_timer == 0 && g_game_over_screen_active != 0) {
+                if (g_session_state == SESSION_NONE) {
+                    if (g_next_sublevel < 0 && g_transition_fader == 0) {
+                        if (g_vs_exit_screen_active == 0 && s_vs_exit_screen_step == VS_EXIT_STEP_MENU)
+                            ve_init();
                         else
-                            VE_Update();
+                            ve_update();
                     }
                 } else {
-                    dScene_c::StartSceneFade(PROFILE_RESULT, 0, FADE_COLOR_BLACK);
-                    gSessionActive = 1;
-                    gTransitionFader = 0;
+                    dScene_c::start_scene_fade(PROFILE_RESULT, 0, FADE_COLOR_BLACK);
+                    g_session_active = 1;
+                    g_transition_fader = 0;
                 }
-                Sound::StopLoadedMusic_Layer1(MUSIC_FADE_FRAMES);
+                Sound::stop_loaded_music_layer1(MUSIC_FADE_FRAMES);
             }
         }
     }
-    if (gNextSublevel >= 0) {
-        int lvl = SublevelToLevel(gNextSublevel);
-        int lvl2 = SublevelToLevel(gCurrentSublevel);
-        if (!IsCastleFallCutsceneRunning() && lvl <= COURSE_RAINBOW_CRUISE && lvl != lvl2 &&
-            gCheckpointSublevel < 0 &&
-            (gNextSublevel != SUBLEVEL_TERESA_HOUSE || sNextEntranceId != TERESA_HOUSE_MAIN_ENTRANCE)) {
-            dScene_c::SetSceneToSpawn(PROFILE_STAR_SELECT, 0);
+    if (g_next_sublevel >= 0) {
+        int lvl = sublevel_to_level(g_next_sublevel);
+        int lvl2 = sublevel_to_level(g_current_sublevel);
+        if (!is_castle_fall_cutscene_running() && lvl <= COURSE_RAINBOW_CRUISE && lvl != lvl2 &&
+            g_checkpoint_sublevel < 0 &&
+            (g_next_sublevel != SUBLEVEL_TERESA_HOUSE || s_next_entrance_id != TERESA_HOUSE_MAIN_ENTRANCE)) {
+            dScene_c::set_scene_to_spawn(PROFILE_STAR_SELECT, 0);
         } else {
-            dScene_c::SetSceneToSpawn(PROFILE_STAGE, 0);
+            dScene_c::set_scene_to_spawn(PROFILE_STAGE, 0);
         }
-        if ((IsLevelInsideCastle(gCurrentSublevel) == 0 ||
-             IsLevelInsideCastle(gNextSublevel) == 0) &&
-            (IsLevelTinyHugeIslandOutside(gCurrentSublevel) == 0 ||
-             IsLevelTinyHugeIslandOutside(gNextSublevel) == 0)) {
-            if (!IsCastleFallCutsceneRunning())
-                Sound::StopLoadedMusic_Layer1(MUSIC_FADE_FRAMES);
+        if ((is_level_inside_castle(g_current_sublevel) == 0 ||
+             is_level_inside_castle(g_next_sublevel) == 0) &&
+            (is_level_tiny_huge_island_outside(g_current_sublevel) == 0 ||
+             is_level_tiny_huge_island_outside(g_next_sublevel) == 0)) {
+            if (!is_castle_fall_cutscene_running())
+                Sound::stop_loaded_music_layer1(MUSIC_FADE_FRAMES);
         }
-    } else if (gLevelClearScreenActive != 0) {
-        LC_Update();
-    } else if (gGamePaused != GAME_PAUSE_NONE) {
-        PS_Update();
+    } else if (g_level_clear_screen_active != 0) {
+        lc_update();
+    } else if (g_game_paused != GAME_PAUSE_NONE) {
+        ps_update();
     } else {
-        u32 pi = gActivePlayerSlot;
-        u16 h1 = gPadData[pi].held;
-        if ((((h1 & PAD_BUTTON_L) == 0 && (h1 & PAD_BUTTON_R) == 0) || (gPadData[pi].pressed & PAD_BUTTON_START) == 0) &&
-            gMsgBoxOpen == 0 && gTransitionFader == 0 && CanPause() != 0 && IsPauseDisabled() == 0 &&
-            (u8)(gVsExitScreenActive | (gGamePaused | gLevelClearScreenActive)) == 0 &&
-            MaskOff(gNextActorUpdateMask, 0) == 0) {
+        u32 pi = g_active_player_slot;
+        u16 h1 = g_pad_data[pi].held;
+        if ((((h1 & PAD_BUTTON_L) == 0 && (h1 & PAD_BUTTON_R) == 0) || (g_pad_data[pi].pressed & PAD_BUTTON_START) == 0) &&
+            g_msg_box_open == 0 && g_transition_fader == 0 && can_pause() != 0 && is_pause_disabled() == 0 &&
+            (u8)(g_vs_exit_screen_active | (g_game_paused | g_level_clear_screen_active)) == 0 &&
+            mask_off(g_next_actor_update_mask, 0) == 0) {
             int isVsMode = IsVsMode();
-            if ((isVsMode && gSessionState == SESSION_NONE) ||
-                (gSaveBlock.file.flags2 & FILE_FLAGS2_INTRO_DONE)) {
-                if (!IsCastleFallCutsceneRunning()) {
-                    if (!IsKuppaScriptRunning()) {
-                        if (sPauseInputLockout == 0) {
-                            u32 pj = gActivePlayerSlot;
-                            int h2 = gPadData[pj].pressed;
+            if ((isVsMode && g_session_state == SESSION_NONE) ||
+                (g_save_block.file.flags2 & FILE_FLAGS2_INTRO_DONE)) {
+                if (!is_castle_fall_cutscene_running()) {
+                    if (!is_kuppa_script_running()) {
+                        if (s_pause_input_lockout == 0) {
+                            u32 pj = g_active_player_slot;
+                            int h2 = g_pad_data[pj].pressed;
                             int t8 = h2 & PAD_BUTTON_START;
-                            if ((t8 != 0 && (gPadData[pj].held & PAD_BUTTON_SELECT) == 0) ||
+                            if ((t8 != 0 && (g_pad_data[pj].held & PAD_BUTTON_SELECT) == 0) ||
                                 (!isVsMode && t8 == 0 && (h2 & PAD_BUTTON_SELECT) != 0)) {
-                                gGamePaused = GAME_PAUSE_OPEN;
-                                Sound_PlayBank2_2D(NCS_SE_SYS_PAUSE_ON);
-                                if (gRaceTimer.mIsRunning != 0) {
-                                    gRaceTimer.StopTimer();
-                                    sPausedDuringTimer = 1;
+                                g_game_paused = GAME_PAUSE_OPEN;
+                                sound_play_bank2_2_d(NCS_SE_SYS_PAUSE_ON);
+                                if (g_race_timer.m_is_running != 0) {
+                                    g_race_timer.stop_timer();
+                                    s_paused_during_timer = 1;
                                 }
-                                if (gPadData[gActivePlayerSlot].held & PAD_BUTTON_SELECT)
-                                    sPausedWithSelect = 1;
+                                if (g_pad_data[g_active_player_slot].held & PAD_BUTTON_SELECT)
+                                    s_paused_with_select = 1;
                                 else
-                                    sPausedWithSelect = 0;
-                                PS_Init();
-                                PS_Update();
+                                    s_paused_with_select = 0;
+                                ps_init();
+                                ps_update();
                             }
                         }
                     }
@@ -4167,21 +4167,21 @@ int dScStage_c::Behavior() {
             }
         }
     }
-    if ((u8)(gVsExitScreenActive | (gGamePaused | gLevelClearScreenActive)) == 0) {
-        if ((gNextActorUpdateMask & ~ACTOR_UPDATE_MASK_KUPPA_SCRIPT) == 0)
-            dExtShadowModel_c::CleanAll();
+    if ((u8)(g_vs_exit_screen_active | (g_game_paused | g_level_clear_screen_active)) == 0) {
+        if ((g_next_actor_update_mask & ~ACTOR_UPDATE_MASK_KUPPA_SCRIPT) == 0)
+            dExtShadowModel_c::clean_all();
     }
     return 1;
 }
 
-void dScStage_c::CheckInput() {
+void dScStage_c::check_input() {
     if (!IsVsMode()) {
-        if (IsCastleFallCutsceneRunning() || !(gSaveBlock.file.flags2 & FILE_FLAGS2_INTRO_DONE) ||
-            (gMsgBoxOpen == 0 && IsKuppaScriptRunning())) {
+        if (is_castle_fall_cutscene_running() || !(g_save_block.file.flags2 & FILE_FLAGS2_INTRO_DONE) ||
+            (g_msg_box_open == 0 && is_kuppa_script_running())) {
             {
-                ControllerInput *control = gControllerInputs;
-                int playerIndex;
-                for (playerIndex = 0; playerIndex < NUM_PLAYERS_MAX; playerIndex++) {
+                ControllerInput *control = g_controller_inputs;
+                int player_index;
+                for (player_index = 0; player_index < NUM_PLAYERS_MAX; player_index++) {
                     control->touching = 0;
                     control->delay = 0;
                     control->cnt = 0;
@@ -4197,99 +4197,99 @@ void dScStage_c::CheckInput() {
             return;
         }
     }
-    ControllerInput *control = gControllerInputs;
-    int playerIndex = 0;
-    int playerCount = gNumPlayers;
-    int touchX;
-    int touchY;
-    u8 *playerInputState;
-    if (playerCount <= 0)
+    ControllerInput *control = g_controller_inputs;
+    int player_index = 0;
+    int player_count = g_num_players;
+    int touch_x;
+    int touch_y;
+    u8 *player_input_state;
+    if (player_count <= 0)
         return;
-    playerInputState = gCameraPressState;
+    player_input_state = g_camera_press_state;
     do {
-        u32 held = gPadData[playerIndex].held;
-        u32 pressed = gPadData[playerIndex].pressed;
-        u8 touched = gTouchInfo[playerIndex].held;
-        if ((touched != 0 && gMsgBoxOpen != 0) || (*playerInputState != 1 && touched != 0)) {
+        u32 held = g_pad_data[player_index].held;
+        u32 pressed = g_pad_data[player_index].pressed;
+        u8 touched = g_touch_info[player_index].held;
+        if ((touched != 0 && g_msg_box_open != 0) || (*player_input_state != 1 && touched != 0)) {
             control->touching = 1;
-            DecIfAbove0_Byte(&control->cnt);
+            dec_if_above0_byte(&control->cnt);
             {
-                int touchStarted =
-                    (gTouchInfo[playerIndex].held != 0 && gTouchInfo[playerIndex].edge != 0);
-                if (touchStarted != false) {
+                int touch_started =
+                    (g_touch_info[player_index].held != 0 && g_touch_info[player_index].edge != 0);
+                if (touch_started != false) {
                     if (control->cnt != 0) {
-                        int originY = gTouchInfo[playerIndex].y - control->dy;
-                        int originX = gTouchInfo[playerIndex].x - control->dx;
-                        if (originX < 0)
-                            originX = 0;
-                        else if (originX > SCREEN_MAX_X)
-                            originX = SCREEN_MAX_X;
-                        if (originY < 0)
-                            originY = 0;
-                        else if (originY > SCREEN_MAX_Y)
-                            originY = SCREEN_MAX_Y;
-                        control->tx = originX;
-                        control->ty = originY;
+                        int origin_y = g_touch_info[player_index].y - control->dy;
+                        int origin_x = g_touch_info[player_index].x - control->dx;
+                        if (origin_x < 0)
+                            origin_x = 0;
+                        else if (origin_x > SCREEN_MAX_X)
+                            origin_x = SCREEN_MAX_X;
+                        if (origin_y < 0)
+                            origin_y = 0;
+                        else if (origin_y > SCREEN_MAX_Y)
+                            origin_y = SCREEN_MAX_Y;
+                        control->tx = origin_x;
+                        control->ty = origin_y;
                     } else {
                         control->delay = TOUCH_DELAY_FRAMES;
                     }
                 }
             }
-            if (DecIfAbove0_Byte(&control->delay) != 0) {
-                control->tx = gTouchInfo[playerIndex].x;
-                control->ty = gTouchInfo[playerIndex].y;
+            if (dec_if_above0_byte(&control->delay) != 0) {
+                control->tx = g_touch_info[player_index].x;
+                control->ty = g_touch_info[player_index].y;
                 control->mag = 0;
                 control->nx = 0;
                 control->ny = 0;
                 control->ang = 0;
             } else {
-                int deltaX;
-                int deltaY;
+                int delta_x;
+                int delta_y;
                 int distance;
-                int maxDistance;
-                touchX = gTouchInfo[playerIndex].x;
-                touchY = gTouchInfo[playerIndex].y;
-                deltaX = touchX - control->tx;
-                deltaY = touchY - control->ty;
-                control->dx = deltaX;
-                control->dy = deltaY;
+                int max_distance;
+                touch_x = g_touch_info[player_index].x;
+                touch_y = g_touch_info[player_index].y;
+                delta_x = touch_x - control->tx;
+                delta_y = touch_y - control->ty;
+                control->dx = delta_x;
+                control->dy = delta_y;
                 {
-                    s64 distanceSquared = (s64)deltaX * deltaX;
-                    distanceSquared += (s64)deltaY * deltaY;
-                    distance = cstd::sqrt(distanceSquared);
+                    s64 distance_squared = (s64)delta_x * delta_x;
+                    distance_squared += (s64)delta_y * delta_y;
+                    distance = cstd::sqrt(distance_squared);
                 }
                 if (control->mode == CONTROLLER_MODE_DUAL_HAND)
-                    maxDistance = TOUCH_STICK_RADIUS_DUAL_HAND;
+                    max_distance = TOUCH_STICK_RADIUS_DUAL_HAND;
                 else
-                    maxDistance = TOUCH_STICK_RADIUS;
-                if (distance > maxDistance) {
-                    int scale = FX_Div(maxDistance, distance);
-                    deltaX = FX_MUL(deltaX, scale);
-                    control->tx = touchX - deltaX;
-                    deltaY = FX_MUL(deltaY, scale);
-                    control->ty = touchY - deltaY;
-                    distance = maxDistance;
+                    max_distance = TOUCH_STICK_RADIUS;
+                if (distance > max_distance) {
+                    int scale = FX_Div(max_distance, distance);
+                    delta_x = FX_MUL(delta_x, scale);
+                    control->tx = touch_x - delta_x;
+                    delta_y = FX_MUL(delta_y, scale);
+                    control->ty = touch_y - delta_y;
+                    distance = max_distance;
                 } else if (distance < TOUCH_STICK_DEAD_ZONE) {
                     distance = 0;
                 }
-                control->mag = (distance << 12) / maxDistance;
-                control->nx = (deltaX << 12) / maxDistance;
-                control->ny = (deltaY << 12) / maxDistance;
-                control->ang = cstd::atan2(deltaX, deltaY);
+                control->mag = (distance << 12) / max_distance;
+                control->nx = (delta_x << 12) / max_distance;
+                control->ny = (delta_y << 12) / max_distance;
+                control->ang = cstd::atan2(delta_x, delta_y);
             }
         } else {
-            int touchEnded;
-            int directionButtons;
-            touchEnded = (touched == 0 && gTouchInfo[playerIndex].edge != 0);
-            if (touchEnded != false)
+            int touch_ended;
+            int direction_buttons;
+            touch_ended = (touched == 0 && g_touch_info[player_index].edge != 0);
+            if (touch_ended != false)
                 control->cnt = TOUCH_DELAY_FRAMES;
-            DecIfAbove0_Byte(&control->cnt);
+            dec_if_above0_byte(&control->cnt);
             control->touching = 0;
-            directionButtons = 0;
+            direction_buttons = 0;
             if (control->mode == CONTROLLER_MODE_STANDARD)
-                directionButtons = gPadData[playerIndex].held & PAD_PLUS_KEY_MASK;
-            control->ang = sDPadAngles[directionButtons >> 4];
-            if (directionButtons != 0) {
+                direction_buttons = g_pad_data[player_index].held & PAD_PLUS_KEY_MASK;
+            control->ang = s_d_pad_angles[direction_buttons >> 4];
+            if (direction_buttons != 0) {
                 control->mag = FX32_ONE;
                 control->nx = FX_SinIdx((u16)control->ang >> 4);
                 control->ny = FX_CosIdx((u16)control->ang >> 4);
@@ -4300,19 +4300,19 @@ void dScStage_c::CheckInput() {
             }
         }
         {
-            if (!IsKuppaScriptRunning()) {
-                u16 *buttonMap = gButtonMapsByControlMode[control->mode];
-                u32 buttonIndex = 0;
+            if (!is_kuppa_script_running()) {
+                u16 *button_map = g_button_maps_by_control_mode[control->mode];
+                u32 button_index = 0;
                 do {
                     if (held & 1)
-                        control->held |= *buttonMap;
+                        control->held |= *button_map;
                     held >>= 1;
                     if (pressed & 1)
-                        control->pressed |= *buttonMap;
+                        control->pressed |= *button_map;
                     pressed >>= 1;
-                    buttonMap++;
-                    buttonIndex++;
-                } while (buttonIndex < NUM_PAD_BUTTON_BITS);
+                    button_map++;
+                    button_index++;
+                } while (button_index < NUM_PAD_BUTTON_BITS);
                 if (control->mode != CONTROLLER_MODE_DUAL_HAND && (control->held & (PAD_BUTTON_L | PAD_BUTTON_R)) == (PAD_BUTTON_L | PAD_BUTTON_R)) {
                     control->held |= PLAYER_INPUT_CAM_CENTER;
                     if (control->pressed & (PAD_BUTTON_L | PAD_BUTTON_R)) {
@@ -4321,10 +4321,10 @@ void dScStage_c::CheckInput() {
                 }
             }
         }
-        playerInputState++;
-        playerIndex++;
+        player_input_state++;
+        player_index++;
         control++;
-    } while (playerIndex < gNumPlayers);
+    } while (player_index < g_num_players);
 }
 
 void Fog::Init(unsigned short color, fx32 nearv, fx32 farv) {
@@ -4333,15 +4333,15 @@ void Fog::Init(unsigned short color, fx32 nearv, fx32 farv) {
     int i;
     u8 *p;
 
-    this->mEnabled = 1;
+    this->m_enabled = 1;
     dist = FX32_CONST(40) - (nearv << 4);
-    this->mColor = color;
-    this->mShift = FOG_DEFAULT_SHIFT;
-    this->mOffset = 0;
+    this->m_color = color;
+    this->m_shift = FOG_DEFAULT_SHIFT;
+    this->m_offset = 0;
     if (dist >= FX32_CONST(128))
         dist = FX32_CONST(128) - 1;
     step = (FX32_CONST(256) - (farv << 4) - dist) >> 5;
-    p = this->mDensity;
+    p = this->m_density;
     for (i = 0; i < FOG_NUM_DENSITIES; i++) {
         if (dist <= 0) {
             *p = 0;
@@ -4355,24 +4355,24 @@ void Fog::Init(unsigned short color, fx32 nearv, fx32 farv) {
     }
 }
 
-void SetTouchScreenDelay(void) {
-    ControllerInput *p = gControllerInputs;
+void set_touch_screen_delay(void) {
+    ControllerInput *p = g_controller_inputs;
     int i;
-    for (i = 0; i < gNumPlayers; i++) {
+    for (i = 0; i < g_num_players; i++) {
         p->delay = TOUCH_DELAY_FRAMES;
         p++;
     }
 }
 
-void ResetInput(void) {
-    ControllerInput *p = gControllerInputs;
+void reset_input(void) {
+    ControllerInput *p = g_controller_inputs;
     int i;
-    for (i = 0; i < gNumPlayers; i++) {
+    for (i = 0; i < g_num_players; i++) {
         u8 mode;
         if (!IsVsMode())
             mode = p->mode;
         else
-            mode = GetControllerMode(i);
+            mode = get_controller_mode(i);
         MI_CpuClear8(p, sizeof(ControllerInput));
         p->mode = mode;
         p->delay = TOUCH_DELAY_FRAMES;
@@ -4381,42 +4381,42 @@ void ResetInput(void) {
 }
 
 extern "C" {
-void UnloadArchive(int);
+void unload_archive(int);
 }
 
-static inline void DestroyVirt(void **o) {
+static inline void destroy_virt(void **o) {
     if (o)
         ((void (*)(void *))((void **)o[0])[1])(o);
 }
 
-int dScStage_c::CleanupResources() {
+int dScStage_c::cleanup_resources() {
     u32 fileIndex;
 
     for (fileIndex = 0; fileIndex < NUM_STAGE_COMMON_MODEL_FILES; fileIndex++)
-        sStageCommonModelFiles[fileIndex]->Release();
+        s_stage_common_model_files[fileIndex]->Release();
 
     {
-        if (!IsCastleFallCutsceneRunning())
-            Sound::ResetPlayerVoiceGroup();
+        if (!is_castle_fall_cutscene_running())
+            Sound::reset_player_voice_group();
     }
     KuppaScript::End();
-    gGraphCallback = 0;
+    g_graph_callback = 0;
 
     {
-        dExtSimpleModel_c *skybox = mSkyboxModel;
+        dExtSimpleModel_c *skybox = m_skybox_model;
         if (skybox)
             delete skybox;
     }
 
     {
-        StageArea *area = mAreas;
-        int areaIndex;
-        for (areaIndex = 0; areaIndex < sLevelInfo->count; areaIndex++, area++) {
-            dExtAnmTexSRT_c *transformer = area->mTransformer;
+        StageArea *area = m_areas;
+        int area_index;
+        for (area_index = 0; area_index < s_level_info->count; area_index++, area++) {
+            dExtAnmTexSRT_c *transformer = area->m_transformer;
             if (transformer)
                 delete transformer;
             {
-                MinimapChangeNode *block = (MinimapChangeNode *)area->mBlockList;
+                MinimapChangeNode *block = (MinimapChangeNode *)area->m_block_list;
                 while (block) {
                     MinimapChangeNode *next = block->next;
                     ::operator delete(block);
@@ -4426,173 +4426,173 @@ int dScStage_c::CleanupResources() {
         }
     }
 
-    sLevelModelData = 0;
-    sStageAreas = 0;
-    dScene_c::SetAndStopColorFader();
-    gTransitionFader = 0;
-    delete[] sWipes;
-    sWipes = 0;
-    CleanCommonModelDataArr();
-    mMeshCollider.Disable();
-    dScStage_c::ResetMeshColliders();
-    Deallocate(mMeshCollider.GetFile());
-    UnloadLevelOverlays(gCurrentSublevel);
-    if (gCurrentSublevel == SUBLEVEL_MAIN_CASTLE)
-        UnloadArchive(ARCHIVE_AR1);
+    s_level_model_data = 0;
+    s_stage_areas = 0;
+    dScene_c::set_and_stop_color_fader();
+    g_transition_fader = 0;
+    delete[] s_wipes;
+    s_wipes = 0;
+    clean_common_model_data_arr();
+    m_mesh_collider.disable();
+    dScStage_c::reset_mesh_colliders();
+    deallocate(m_mesh_collider.get_file());
+    unload_level_overlays(g_current_sublevel);
+    if (g_current_sublevel == SUBLEVEL_MAIN_CASTLE)
+        unload_archive(ARCHIVE_AR1);
 
     {
-        int playerIndex;
-        for (playerIndex = 0; playerIndex < NUM_PLAYERS_MAX; playerIndex++)
-            gPlayers[playerIndex] = 0;
+        int player_index;
+        for (player_index = 0; player_index < NUM_PLAYERS_MAX; player_index++)
+            g_players[player_index] = 0;
     }
-    gCamera = 0;
-    gGamePaused = GAME_PAUSE_NONE;
-    Message::ResetAllGlobals();
+    g_camera = 0;
+    g_game_paused = GAME_PAUSE_NONE;
+    Message::reset_all_globals();
 
     {
-        u8 mode = gGameMode;
-        int resetSequenceCounts = 0;
-        sSelectedMenuButton = 0;
-        gLevelClearStep = LC_STEP_INIT;
-        sMenuHighlightDelay = 0;
-        sLevelClearNewRecord = 0;
-        gLevelClearScreenActive = 0;
+        u8 mode = g_game_mode;
+        int reset_sequence_counts = 0;
+        s_selected_menu_button = 0;
+        g_level_clear_step = LC_STEP_INIT;
+        s_menu_highlight_delay = 0;
+        s_level_clear_new_record = 0;
+        g_level_clear_screen_active = 0;
         if (mode == CONTROLLER_MODE_TOUCH)
-            resetSequenceCounts = 1;
-        if (resetSequenceCounts) {
-            Sound::Player::SetPlayableSeqCount(NCS_PLAYER_SE_PLAYER_TRG, PLAYER_TRG_SEQS_DEFAULT);
-            Sound::Player::SetPlayableSeqCount(NCS_PLAYER_SE_PLAYER_LEV, 1);
+            reset_sequence_counts = 1;
+        if (reset_sequence_counts) {
+            Sound::Player::set_playable_seq_count(NCS_PLAYER_SE_PLAYER_TRG, PLAYER_TRG_SEQS_DEFAULT);
+            Sound::Player::set_playable_seq_count(NCS_PLAYER_SE_PLAYER_LEV, 1);
         }
     }
     return 1;
 }
 
-void ResetInput(void);
-extern "C" int SublevelToLevel(int i);
-extern "C" void Initialise3dGraphics(int arg);
-extern "C" void InitialiseVramGlobals(void);
-void ClearActiveMeshColliders(void);
-int GetSoundGroupID(int level, int mode);
-extern "C" void LoadDebugFont(void);
-int IsLevelInsideCastle(int level);
-int IsLevelTinyHugeIslandOutside(int level);
-extern "C" int Link_GetMode(void);
-extern "C" u32 Link_GetFrameCounter(void);
+void reset_input(void);
+extern "C" int sublevel_to_level(int i);
+extern "C" void initialise3_d_graphics(int arg);
+extern "C" void initialise_vram_globals(void);
+void clear_active_mesh_colliders(void);
+int get_sound_group_id(int level, int mode);
+extern "C" void load_debug_font(void);
+int is_level_inside_castle(int level);
+int is_level_tiny_huge_island_outside(int level);
+extern "C" int link_get_mode(void);
+extern "C" u32 link_get_frame_counter(void);
 extern "C" {
-void Enable3dEngines(void);
-void UnloadArchive(int i);
-void LoadTextNarcs(void);
-int LoadArchive(int idx);
-int Session_IsHandshakeDone(void);
-void RandomState_Seed(int *p, int v);
+void enable3_d_engines(void);
+void unload_archive(int i);
+void load_text_narcs(void);
+int load_archive(int idx);
+int session_is_handshake_done(void);
+void random_state_seed(int *p, int v);
 }
-void CapIconMgr_ResetLists(void);
+void cap_icon_mgr_reset_lists(void);
 
-int dScStage_c::InitResources() {
-    if (mWaitingForLoad == 0) {
+int dScStage_c::init_resources() {
+    if (m_waiting_for_load == 0) {
         if (IsVsMode()) {
-            Sound::Player::SetPlayableSeqCount(NCS_PLAYER_SE_PLAYER_TRG, PLAYER_TRG_SEQS_VS);
-            int sequenceCount = PLAYER_SEQS_VS;
-            Sound::Player::SetPlayableSeqCount(sequenceCount, sequenceCount);
+            Sound::Player::set_playable_seq_count(NCS_PLAYER_SE_PLAYER_TRG, PLAYER_TRG_SEQS_VS);
+            int sequence_count = PLAYER_SEQS_VS;
+            Sound::Player::set_playable_seq_count(sequence_count, sequence_count);
         }
-        dScene_c::Initialise3dGraphics();
-        Enable3dEngines();
-        gNumPlayers = gMatchPlayerCount;
-        gLocalPlayerId = GetLocalPlayerId();
-        ResetInput();
-        gGamePaused = GAME_PAUSE_NONE;
+        dScene_c::initialise3_d_graphics();
+        enable3_d_engines();
+        g_num_players = g_match_player_count;
+        g_local_player_id = get_local_player_id();
+        reset_input();
+        g_game_paused = GAME_PAUSE_NONE;
 
-        int nextLevel = SublevelToLevel(gNextSublevel);
-        int previousLevel = SublevelToLevel(gCurrentSublevel);
-        u32 sublevelBit = ((u8)gNextSublevel + (u8)-SUBLEVEL_KOOPA1_BOSS) & 0xFF;
-        int isBossFight = 0;
-        if (sublevelBit <= SUBLEVEL_EX_WARIO - SUBLEVEL_KOOPA1_BOSS) {
-            if ((1 << sublevelBit) & BOSS_FIGHT_SUBLEVEL_BITS)
-                isBossFight = 1;
+        int next_level = sublevel_to_level(g_next_sublevel);
+        int previous_level = sublevel_to_level(g_current_sublevel);
+        u32 sublevel_bit = ((u8)g_next_sublevel + (u8)-SUBLEVEL_KOOPA1_BOSS) & 0xFF;
+        int is_boss_fight = 0;
+        if (sublevel_bit <= SUBLEVEL_EX_WARIO - SUBLEVEL_KOOPA1_BOSS) {
+            if ((1 << sublevel_bit) & BOSS_FIGHT_SUBLEVEL_BITS)
+                is_boss_fight = 1;
         }
 
-        if (IsVsMode() || sReturnState == LEVEL_RETURN_DEATH || isBossFight ||
-            nextLevel == COURSE_CASTLE || nextLevel != previousLevel) {
+        if (IsVsMode() || s_return_state == LEVEL_RETURN_DEATH || is_boss_fight ||
+            next_level == COURSE_CASTLE || next_level != previous_level) {
             int row = 0;
-            sEventFlags = 0;
+            s_event_flags = 0;
             do {
                 int column = 0;
                 do {
-                    sActorDeathTable[row][column] = 0;
+                    s_actor_death_table[row][column] = 0;
                     column += 1;
                 } while (column < DEATH_TABLE_WORDS);
                 row += 1;
             } while (row < NUM_DEATH_TABLE_LEVEL_PARTS);
 
-            if ((s32)gNumPlayers > 0) {
-                int count = gNumPlayers;
+            if ((s32)g_num_players > 0) {
+                int count = g_num_players;
                 int idx = 0;
-                s8 *p1 = gNumRedCoins;
-                s8 *vsStars = gNumStageStars;
+                s8 *p1 = g_num_red_coins;
+                s8 *vs_stars = g_num_stage_stars;
 
-                int vsModeCounters = IsGameMode(GAME_MODE_VS);
-                u8 loadMode = sReturnState;
+                int vs_mode_counters = is_game_mode(GAME_MODE_VS);
+                u8 load_mode = s_return_state;
                 do {
-                    if (vsModeCounters || (isBossFight == 0 && loadMode != LEVEL_RETURN_EXIT)) {
-                        gNumCoins[idx] = 0;
+                    if (vs_mode_counters || (is_boss_fight == 0 && load_mode != LEVEL_RETURN_EXIT)) {
+                        g_num_coins[idx] = 0;
                     }
                     *p1 = 0;
-                    *vsStars = 0;
+                    *vs_stars = 0;
                     idx += 1;
                     p1 += 1;
-                    vsStars += 1;
+                    vs_stars += 1;
                 } while (idx < count);
             }
         }
 
-        gPrevReturnState = sReturnState;
-        if (gPrevReturnState == 1) {
-            gLastCourseSublevel = gCurrentSublevel;
-            gCheckpointSublevel = -1;
+        g_prev_return_state = s_return_state;
+        if (g_prev_return_state == 1) {
+            g_last_course_sublevel = g_current_sublevel;
+            g_checkpoint_sublevel = -1;
         }
 
-        s8 previousSublevel = gCurrentSublevel;
-        gCurrentSublevel = gNextSublevel;
-        gCurrentEntranceId = sNextEntranceId;
-        gCurrentStarId = gNextStarId;
-        gCurrentAreaId = -1;
-        sStageAreas = mAreas;
-        gWaterHeight = WATER_HEIGHT_NONE;
-        gInCannonView = 0;
-        SublevelToLevel(gCurrentSublevel);
+        s8 previous_sublevel = g_current_sublevel;
+        g_current_sublevel = g_next_sublevel;
+        g_current_entrance_id = s_next_entrance_id;
+        g_current_star_id = g_next_star_id;
+        g_current_area_id = -1;
+        s_stage_areas = m_areas;
+        g_water_height = WATER_HEIGHT_NONE;
+        g_in_cannon_view = 0;
+        sublevel_to_level(g_current_sublevel);
 
-        s32 levelArchive = ARCHIVE_NONE;
-        if (gCurrentSublevel == SUBLEVEL_VS_MAIN)
-            levelArchive = ARCHIVE_VS1;
-        else if (gCurrentSublevel == SUBLEVEL_VS_ISLAND)
-            levelArchive = ARCHIVE_VS2;
-        else if (gCurrentSublevel == SUBLEVEL_PEACH_SLIDER)
-            levelArchive = ARCHIVE_VS3;
-        else if (gCurrentSublevel == SUBLEVEL_VS_CROSS)
-            levelArchive = ARCHIVE_VS4;
+        s32 level_archive = ARCHIVE_NONE;
+        if (g_current_sublevel == SUBLEVEL_VS_MAIN)
+            level_archive = ARCHIVE_VS1;
+        else if (g_current_sublevel == SUBLEVEL_VS_ISLAND)
+            level_archive = ARCHIVE_VS2;
+        else if (g_current_sublevel == SUBLEVEL_PEACH_SLIDER)
+            level_archive = ARCHIVE_VS3;
+        else if (g_current_sublevel == SUBLEVEL_VS_CROSS)
+            level_archive = ARCHIVE_VS4;
 
-        u32 archiveToUnload = ARCHIVE_VS1;
+        u32 archive_to_unload = ARCHIVE_VS1;
         do {
-            if (archiveToUnload != levelArchive) {
-                UnloadArchive(archiveToUnload);
+            if (archive_to_unload != level_archive) {
+                unload_archive(archive_to_unload);
             }
-            archiveToUnload += 1;
-        } while (archiveToUnload <= ARCHIVE_VS4);
+            archive_to_unload += 1;
+        } while (archive_to_unload <= ARCHIVE_VS4);
 
-        LoadTextNarcs();
-        LoadArchive(ARCHIVE_AR0);
-        if (gCurrentSublevel == SUBLEVEL_MAIN_CASTLE) {
-            mHeap::Heap_t *previousHeap = GAME_HEAP_PTR->SetDefault();
-            LoadArchive(ARCHIVE_AR1);
-            previousHeap->SetDefault();
+        load_text_narcs();
+        load_archive(ARCHIVE_AR0);
+        if (g_current_sublevel == SUBLEVEL_MAIN_CASTLE) {
+            mHeap::Heap_t *previous_heap = GAME_HEAP_PTR->SetDefault();
+            load_archive(ARCHIVE_AR1);
+            previous_heap->SetDefault();
         }
-        if (levelArchive != ARCHIVE_NONE) {
-            LoadArchive(levelArchive);
+        if (level_archive != ARCHIVE_NONE) {
+            load_archive(level_archive);
         }
 
-        ::Initialise3dGraphics(GX_ALL_DISPLAY_LAYERS);
-        GX::DisableAllBanks();
-        dScStage_c::SetVramBanks();
+        ::initialise3_d_graphics(GX_ALL_DISPLAY_LAYERS);
+        GX::disable_all_banks();
+        dScStage_c::set_vram_banks();
 
         GX_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_2D);
         GXS_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_2D);
@@ -4602,26 +4602,26 @@ int dScStage_c::InitResources() {
         GX_SetPower(GX_POWER_ALL);
         GX_DispOn();
         GXS_DispOn();
-        InitialiseVramGlobals();
+        initialise_vram_globals();
 
         G2_SetBG1Priority(0);
         G2_SetBG1Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0xf800,
                          GX_BG_CHARBASE_0x1c000, GX_BG_EXTPLTT_01);
         G2_BG1Mosaic(false);
-        gSubScreenLayers = DISPLAY_LAYER_BG3 | DISPLAY_LAYER_OBJ;
-        gGameOverScreenActive = 0;
-        gGraphCallback = &sStageGraphCallback;
-        gNextActorUpdateMask = 0;
-        ClearActiveMeshColliders();
+        g_sub_screen_layers = DISPLAY_LAYER_BG3 | DISPLAY_LAYER_OBJ;
+        g_game_over_screen_active = 0;
+        g_graph_callback = &s_stage_graph_callback;
+        g_next_actor_update_mask = 0;
+        clear_active_mesh_colliders();
         KuppaScript::Reset();
 
         if (IsVsMode()) {
-            gVsCountdownNumber = VS_COUNTDOWN_START;
-            sVsCountdownTimer = VS_COUNTDOWN_STEP_FRAMES;
-            sVsNewStarTimer = 0;
+            g_vs_countdown_number = VS_COUNTDOWN_START;
+            s_vs_countdown_timer = VS_COUNTDOWN_STEP_FRAMES;
+            s_vs_new_star_timer = 0;
         } else {
-            gVsCountdownNumber = 0;
-            sVsCountdownTimer = 0;
+            g_vs_countdown_number = 0;
+            s_vs_countdown_timer = 0;
         }
 
         {
@@ -4633,94 +4633,94 @@ int dScStage_c::InitResources() {
         {
             int i;
             for (i = 0; i < NUM_MAP_CAP_ICONS; i++) {
-                gMapCapIconOwners[i] = 0;
+                g_map_cap_icon_owners[i] = 0;
             }
         }
-        CapIconMgr_ResetLists();
+        cap_icon_mgr_reset_lists();
         {
             int i;
             for (i = 0; i < MAX_SPIKE_BOMBS; i++) {
-                gSpikeBombs[i] = 0;
+                g_spike_bombs[i] = 0;
             }
         }
 
-        gNumViewObjs = 0;
-        sNumTeleportDestObjs = 0;
-        sNumFogObjs = 0;
-        gNumMinimapTileObjs = 0;
-        sNumMinimapScaleObjs = 0;
-        gUnusedType13Objs = 0;
-        gStarCameraSettings = STAR_CAMERA_SETTINGS_ALL_DEFAULT;
-        LoadLevelOverlays(gCurrentSublevel);
+        g_num_view_objs = 0;
+        s_num_teleport_dest_objs = 0;
+        s_num_fog_objs = 0;
+        g_num_minimap_tile_objs = 0;
+        s_num_minimap_scale_objs = 0;
+        g_unused_type13_objs = 0;
+        g_star_camera_settings = STAR_CAMERA_SETTINGS_ALL_DEFAULT;
+        load_level_overlays(g_current_sublevel);
 
-        if (!IsCastleFallCutsceneRunning()) {
-            s8 sublevel = gCurrentSublevel;
-            int soundGroup = 0;
+        if (!is_castle_fall_cutscene_running()) {
+            s8 sublevel = g_current_sublevel;
+            int sound_group = 0;
             u8 bank = STAGE_SOUND_BANK_DEFAULT;
-            if (gCurrentStarId == STAR_ID_VS_SOUND_GROUP) {
+            if (g_current_star_id == STAR_ID_VS_SOUND_GROUP) {
                 if (sublevel == SUBLEVEL_MAIN_CASTLE || sublevel == SUBLEVEL_VS_MAIN)
-                    soundGroup = STAGE_SOUND_GROUP_VS_MAIN;
+                    sound_group = STAGE_SOUND_GROUP_VS_MAIN;
                 else if (sublevel == SUBLEVEL_PEACH_SLIDER)
-                    soundGroup = STAGE_SOUND_GROUP_PEACH_SLIDER;
+                    sound_group = STAGE_SOUND_GROUP_PEACH_SLIDER;
                 else if (sublevel == SUBLEVEL_VS_CROSS)
-                    soundGroup = STAGE_SOUND_GROUP_VS_CROSS;
+                    sound_group = STAGE_SOUND_GROUP_VS_CROSS;
                 else if (sublevel == SUBLEVEL_VS_ISLAND)
-                    soundGroup = STAGE_SOUND_GROUP_VS_ISLAND;
+                    sound_group = STAGE_SOUND_GROUP_VS_ISLAND;
             }
-            if (soundGroup == 0) {
+            if (sound_group == 0) {
                 int idx = sublevel * STAGE_SOUND_ENTRIES_PER_LEVEL;
-                soundGroup = GetSoundGroupID(sublevel, gCurrentStarId);
-                bank = sStageSoundBanks[idx];
+                sound_group = get_sound_group_id(sublevel, g_current_star_id);
+                bank = s_stage_sound_banks[idx];
             }
-            Sound::LoadGroupAndSetBank(soundGroup, bank);
+            Sound::load_group_and_set_bank(sound_group, bank);
         }
 
         G2_SetBG0Priority(STAGE_BG0_PRIORITY);
-        LoadGraphics2D(gGameMode == GAME_MODE_VS, gCurrentSublevel);
+        load_graphics2_d(g_game_mode == GAME_MODE_VS, g_current_sublevel);
 
         {
             u32 i;
             for (i = 0; i < NUM_STAGE_COMMON_MODEL_FILES; i++) {
-                dExtSimpleModel_c::LoadFile(*sStageCommonModelFiles[i]);
+                dExtSimpleModel_c::load_file(*s_stage_common_model_files[i]);
             }
         }
 
-        u16 *faderFileIds;
-        if (IsVsMode() && levelArchive != ARCHIVE_NONE) {
-            faderFileIds = sVsWipeFileIds;
-        } else if (gCurrentSublevel == SUBLEVEL_CASTLE_2F) {
-            faderFileIds = sCastle2fWipeFileIds;
+        u16 *fader_file_ids;
+        if (IsVsMode() && level_archive != ARCHIVE_NONE) {
+            fader_file_ids = s_vs_wipe_file_ids;
+        } else if (g_current_sublevel == SUBLEVEL_CASTLE_2F) {
+            fader_file_ids = s_castle2_f_wipe_file_ids;
         } else {
-            faderFileIds = sWipeFileIds;
+            fader_file_ids = s_wipe_file_ids;
         }
 
-        sWipes = new dFdWipe_c[NUM_STAGE_WIPES];
-        int faderIndex = 0;
-        int faderOffset = 0;
+        s_wipes = new dFdWipe_c[NUM_STAGE_WIPES];
+        int fader_index = 0;
+        int fader_offset = 0;
         do {
-            ((dFdWipe_c *)((char *)sWipes + faderOffset))->LoadAndSetFile(faderFileIds[faderIndex]);
-            faderIndex += 1;
-            faderOffset += sizeof(dFdWipe_c);
-        } while (faderIndex < NUM_STAGE_WIPES);
+            ((dFdWipe_c *)((char *)s_wipes + fader_offset))->load_and_set_file(fader_file_ids[fader_index]);
+            fader_index += 1;
+            fader_offset += sizeof(dFdWipe_c);
+        } while (fader_index < NUM_STAGE_WIPES);
 
-        sLevelInfo = gLevelInfoTable[gCurrentSublevel];
-        LoadModel();
-        gFrameStep = STAGE_START_FRAME_STEP;
-        LVL_Overlay *level = (LVL_Overlay *)sLevelInfo;
-        dScStage_c::LoadClsnAndObjects(*level, gCurrentEntranceId, mMeshCollider);
+        s_level_info = g_level_info_table[g_current_sublevel];
+        load_model();
+        g_frame_step = STAGE_START_FRAME_STEP;
+        LVLOverlay *level = (LVLOverlay *)s_level_info;
+        dScStage_c::load_clsn_and_objects(*level, g_current_entrance_id, m_mesh_collider);
 
         if (!IsVsMode()) {
-            if (!IsKuppaScriptRunning()) {
-                if (!IsLevelInsideCastle(gCurrentSublevel) ||
-                    !IsLevelInsideCastle(previousSublevel)) {
-                    if (!IsLevelTinyHugeIslandOutside(gCurrentSublevel) ||
-                        !IsLevelTinyHugeIslandOutside(previousSublevel)) {
-                        if (gCurrentSublevel != SUBLEVEL_CASTLE_1F ||
-                            (gSaveBlock.file.flags2 & SAVE_FLAG2_CASTLE_MUSIC)) {
-                            Sound::LoadAndSetMusic_Layer1(sStageMusicIds[gCurrentSublevel * STAGE_SOUND_ENTRIES_PER_LEVEL]);
-                            u8 localPlayer = gLocalPlayerId;
-                            if (gPlayers[localPlayer]->mHasWings != 0) {
-                                Sound::SetMusic(localPlayer, NCS_BGM_MUTEKI);
+            if (!is_kuppa_script_running()) {
+                if (!is_level_inside_castle(g_current_sublevel) ||
+                    !is_level_inside_castle(previous_sublevel)) {
+                    if (!is_level_tiny_huge_island_outside(g_current_sublevel) ||
+                        !is_level_tiny_huge_island_outside(previous_sublevel)) {
+                        if (g_current_sublevel != SUBLEVEL_CASTLE_1F ||
+                            (g_save_block.file.flags2 & SAVE_FLAG2_CASTLE_MUSIC)) {
+                            Sound::load_and_set_music_layer1(s_stage_music_ids[g_current_sublevel * STAGE_SOUND_ENTRIES_PER_LEVEL]);
+                            u8 local_player = g_local_player_id;
+                            if (g_players[local_player]->m_has_wings != 0) {
+                                Sound::set_music(local_player, NCS_BGM_MUTEKI);
                             }
                         }
                     }
@@ -4728,55 +4728,55 @@ int dScStage_c::InitResources() {
             }
         }
 
-        if (Link_GetMode() != LINK_MODE_CHILD && levelArchive != ARCHIVE_NONE) {
-            UnloadArchive(levelArchive);
+        if (link_get_mode() != LINK_MODE_CHILD && level_archive != ARCHIVE_NONE) {
+            unload_archive(level_archive);
         }
-        LoadDebugFont();
-        LoadFog();
-        LoadTextureTransformers();
-        LoadSkybox();
-        gStageResourcesReady = 1;
-        mParticle.Initialise();
+        load_debug_font();
+        load_fog();
+        load_texture_transformers();
+        load_skybox();
+        g_stage_resources_ready = 1;
+        m_particle.initialise();
 
-        u8 f2fc = gPrevReturnState;
-        gVsExitScreenActive = 0;
-        sVsExitScreenStep = VS_EXIT_STEP_MENU;
-        gShowTouchScreenArrows = 0;
-        sPauseInputLockout = 0;
+        u8 f2fc = g_prev_return_state;
+        g_vs_exit_screen_active = 0;
+        s_vs_exit_screen_step = VS_EXIT_STEP_MENU;
+        g_show_touch_screen_arrows = 0;
+        s_pause_input_lockout = 0;
         if (f2fc != 1) {
-            gLevelClearScreenActive = 0;
-            gLevelClearStep = LC_STEP_INIT;
+            g_level_clear_screen_active = 0;
+            g_level_clear_step = LC_STEP_INIT;
         }
-        gMainScreenLayers = DISPLAY_LAYER_BG0 | DISPLAY_LAYER_OBJ;
+        g_main_screen_layers = DISPLAY_LAYER_BG0 | DISPLAY_LAYER_OBJ;
 
         GX_SetVisiblePlane(DISPLAY_LAYER_BG0 | DISPLAY_LAYER_OBJ);
-        if (!IsCastleFallCutsceneRunning()) {
-            GXS_SetVisiblePlane(gSubScreenLayers);
+        if (!is_castle_fall_cutscene_running()) {
+            GXS_SetVisiblePlane(g_sub_screen_layers);
         }
         dCc_c::listHead = 0;
-        dExtShadowModel_c::CleanAll();
-        gNextSublevel = -1;
+        dExtShadowModel_c::clean_all();
+        g_next_sublevel = -1;
 
-        if (gSessionState != SESSION_NONE) {
-            mWaitingForLoad = 1;
+        if (g_session_state != SESSION_NONE) {
+            m_waiting_for_load = 1;
         }
     }
 
-    if (mWaitingForLoad != 0) {
-        if (Session_IsHandshakeDone() == 0)
+    if (m_waiting_for_load != 0) {
+        if (session_is_handshake_done() == 0)
             return -1;
     }
 
-    gSessionActive = 0;
-    RandomState_Seed(&gActorRng.value, Link_GetFrameCounter());
-    gNumVsStarsCollected = 0;
-    u32 idx = Link_GetFrameCounter() % NUM_VS_STAR_SPAWN_ORDERS;
-    gVsStarSpawnOrder = (u8 *)VS_STAR_SPAWN_ORDERS[idx];
+    g_session_active = 0;
+    random_state_seed(&g_actor_rng.value, link_get_frame_counter());
+    g_num_vs_stars_collected = 0;
+    u32 idx = link_get_frame_counter() % NUM_VS_STAR_SPAWN_ORDERS;
+    g_vs_star_spawn_order = (u8 *)VS_STAR_SPAWN_ORDERS[idx];
 
     return 1;
 }
 
-enum ZN10dScStage_c14LoadGraphics2DEbi_AssetId {
+enum ZN10DScStageC14LoadGraphics2DEbiAssetId {
     ASSET_D_2D_FRAMEWORK_PAGE_NSC_BIN = 0x022f,
     ASSET_D_2D_FRAMEWORK_SELECT_PAUSE_NSC_BIN = 0x0230,
     ASSET_D_2D_OP_BG_CL01_NCG_BIN = 0x0239,
@@ -4788,59 +4788,59 @@ enum ZN10dScStage_c14LoadGraphics2DEbi_AssetId {
     ASSET_D_2D_UPR_TOUCH_TO_SELECT_NSC_BIN = 0x025c
 };
 
-extern "C" void LoadFont(u8 arg);
-extern "C" int GetOwnerLanguage(void);
-void LoadControllerModeText(int a);
-void LoadFont3D(void);
+extern "C" void load_font(u8 arg);
+extern "C" int get_owner_language(void);
+void load_controller_mode_text(int a);
+void load_font3_d(void);
 extern "C" {
-void SetBg0Offset(int a, int b);
-u32 LoadCompressedFileAt(int fileID, void *target);
-int LoadFileAt(int handle, void *dest);
-void SetSubBg0Offset(int a, int b);
-void SetSubBg1Offset(int a, int b);
-void SetSubBg2Offset(int a, int b);
+void set_bg0_offset(int a, int b);
+u32 load_compressed_file_at(int fileID, void *target);
+int load_file_at(int handle, void *dest);
+void set_sub_bg0_offset(int a, int b);
+void set_sub_bg1_offset(int a, int b);
+void set_sub_bg2_offset(int a, int b);
 }
 
-void dScStage_c::LoadGraphics2D(bool vsMode, int sublevel) {
-    char *screenMap;
-    char *subBg2Screen;
+void dScStage_c::load_graphics2_d(bool vs_mode, int sublevel) {
+    char *screen_map;
+    char *sub_bg2_screen;
 
     G2_SetBG3Priority(0);
     G2_SetBG3ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x8800,
                          GX_BG_CHARBASE_0x00000);
     G2_BG3Mosaic(0);
-    SetBg0Offset(0, 0);
+    set_bg0_offset(0, 0);
 
     G2_SetBG2Priority(1);
     G2_BG2Mosaic(0);
     G2_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x6800,
                          GX_BG_CHARBASE_0x10000);
 
-    if (vsMode == 0) {
-        LoadFont(0);
-        if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH) {
-            LoadCompressedFileAt(FILE_D_2D_UPR_PLAY_MODE_SELECT_S_NCG_BIN, G2_GetBG2CharPtr());
-        } else if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN) {
-            LoadCompressedFileAt(FILE_D_2D_UPR_PLAY_MODE_SELECT_I_NCG_BIN, G2_GetBG2CharPtr());
-        } else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN) {
-            LoadCompressedFileAt(FILE_D_2D_UPR_PLAY_MODE_SELECT_G_NCG_BIN, G2_GetBG2CharPtr());
-        } else if (GetOwnerLanguage() == OS_LANGUAGE_FRENCH) {
-            LoadCompressedFileAt(FILE_D_2D_UPR_PLAY_MODE_SELECT_F_NCG_BIN, G2_GetBG2CharPtr());
+    if (vs_mode == 0) {
+        load_font(0);
+        if (get_owner_language() == OS_LANGUAGE_SPANISH) {
+            load_compressed_file_at(FILE_D_2D_UPR_PLAY_MODE_SELECT_S_NCG_BIN, G2_GetBG2CharPtr());
+        } else if (get_owner_language() == OS_LANGUAGE_ITALIAN) {
+            load_compressed_file_at(FILE_D_2D_UPR_PLAY_MODE_SELECT_I_NCG_BIN, G2_GetBG2CharPtr());
+        } else if (get_owner_language() == OS_LANGUAGE_GERMAN) {
+            load_compressed_file_at(FILE_D_2D_UPR_PLAY_MODE_SELECT_G_NCG_BIN, G2_GetBG2CharPtr());
+        } else if (get_owner_language() == OS_LANGUAGE_FRENCH) {
+            load_compressed_file_at(FILE_D_2D_UPR_PLAY_MODE_SELECT_F_NCG_BIN, G2_GetBG2CharPtr());
         } else {
-            LoadCompressedFileAt(FILE_D_2D_UPR_PLAY_MODE_SELECT_E_NCG_BIN, G2_GetBG2CharPtr());
+            load_compressed_file_at(FILE_D_2D_UPR_PLAY_MODE_SELECT_E_NCG_BIN, G2_GetBG2CharPtr());
         }
-        LoadFileAt(FILE_D_2D_UPR_PLAY_MODE_SELECT_NCL_BIN, (void *)HW_BG_PLTT);
-        screenMap = (char *)G2_GetBG2ScrPtr();
-        LoadCompressedFileAt(FILE_D_2D_UPR_PLAY_MODEA_SELECT_NSC_BIN, screenMap);
-        LoadCompressedFileAt(FILE_D_2D_UPR_PLAY_MODEB_SELECT_NSC_BIN, screenMap + BG1_MAP_SELECT);
-        LoadCompressedFileAt(FILE_D_2D_UPR_PLAY_MODEC_SELECT_NSC_BIN, screenMap + BG1_MAP_SAVE);
-        LoadControllerModeText(MSG_CONTROLLER_MODE);
+        load_file_at(FILE_D_2D_UPR_PLAY_MODE_SELECT_NCL_BIN, (void *)HW_BG_PLTT);
+        screen_map = (char *)G2_GetBG2ScrPtr();
+        load_compressed_file_at(FILE_D_2D_UPR_PLAY_MODEA_SELECT_NSC_BIN, screen_map);
+        load_compressed_file_at(FILE_D_2D_UPR_PLAY_MODEB_SELECT_NSC_BIN, screen_map + BG1_MAP_SELECT);
+        load_compressed_file_at(FILE_D_2D_UPR_PLAY_MODEC_SELECT_NSC_BIN, screen_map + BG1_MAP_SAVE);
+        load_controller_mode_text(MSG_CONTROLLER_MODE);
     } else {
-        LoadFont3D();
+        load_font3_d();
     }
 
-    if (IsGameMode(GAME_MODE_ADVENTURE) && (gSaveBlock.file.flags2 & FILE_FLAGS2_INTRO_DONE) == 0 &&
-        !IsKuppaScriptRunning()) {
+    if (is_game_mode(GAME_MODE_ADVENTURE) && (g_save_block.file.flags2 & FILE_FLAGS2_INTRO_DONE) == 0 &&
+        !is_kuppa_script_running()) {
         G2S_SetBG0Priority(0);
         G2S_BG0Mosaic(0);
         G2S_SetBG0Control(GX_BG_SCRSIZE_TEXT_512x512, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x8000,
@@ -4854,22 +4854,22 @@ void dScStage_c::LoadGraphics2D(bool vsMode, int sublevel) {
         G2S_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0xc000,
                               GX_BG_CHARBASE_0x00000);
 
-        LoadCompressedFileAt(ASSET_D_2D_OP_BG_CL01_NCG_BIN, G2S_GetBG0CharPtr());
-        LoadFileAt(ASSET_D_2D_OP_BG_CL_NCL_BIN, (void *)HW_DB_BG_PLTT);
-        LoadCompressedFileAt(ASSET_D_2D_OP_BG_CL02_NSC_BIN, G2S_GetBG0ScrPtr());
-        LoadCompressedFileAt(ASSET_D_2D_OP_BG_CL01_NSC_BIN, G2S_GetBG1ScrPtr());
-        LoadCompressedFileAt(ASSET_D_2D_OP_OBJ_CL_NCG_BIN, G2S_GetOBJCharPtr());
-        LoadFileAt(ASSET_D_2D_OP_OBJ_CL_NCL_BIN, (void *)HW_DB_OBJ_PLTT);
+        load_compressed_file_at(ASSET_D_2D_OP_BG_CL01_NCG_BIN, G2S_GetBG0CharPtr());
+        load_file_at(ASSET_D_2D_OP_BG_CL_NCL_BIN, (void *)HW_DB_BG_PLTT);
+        load_compressed_file_at(ASSET_D_2D_OP_BG_CL02_NSC_BIN, G2S_GetBG0ScrPtr());
+        load_compressed_file_at(ASSET_D_2D_OP_BG_CL01_NSC_BIN, G2S_GetBG1ScrPtr());
+        load_compressed_file_at(ASSET_D_2D_OP_OBJ_CL_NCG_BIN, G2S_GetOBJCharPtr());
+        load_file_at(ASSET_D_2D_OP_OBJ_CL_NCL_BIN, (void *)HW_DB_OBJ_PLTT);
         {
-            char *clearScreenMap = (char *)G2S_GetBG2ScrPtr();
-            volatile u16 fillTile = CLEAR_SCREEN_FILL_TILE;
-            MI_CpuFill16(clearScreenMap, fillTile, BG_SCREEN_MAP_SIZE);
+            char *clear_screen_map = (char *)G2S_GetBG2ScrPtr();
+            volatile u16 fill_tile = CLEAR_SCREEN_FILL_TILE;
+            MI_CpuFill16(clear_screen_map, fill_tile, BG_SCREEN_MAP_SIZE);
         }
-        gSubScreenLayers =
+        g_sub_screen_layers =
             DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG1 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_OBJ;
-        SetSubBg0Offset(0, 0);
-        SetSubBg1Offset(0, 0);
-        SetSubBg2Offset(0, 0);
+        set_sub_bg0_offset(0, 0);
+        set_sub_bg1_offset(0, 0);
+        set_sub_bg2_offset(0, 0);
         return;
     }
 
@@ -4886,104 +4886,104 @@ void dScStage_c::LoadGraphics2D(bool vsMode, int sublevel) {
     G2S_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x9800,
                           GX_BG_CHARBASE_0x00000);
 
-    if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH) {
-        LoadCompressedFileAt(FILE_D_2D_TOUCH_SELECT_4BIT_S_NCG_BIN, G2S_GetBG0CharPtr());
-    } else if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN) {
-        LoadCompressedFileAt(FILE_D_2D_TOUCH_SELECT_4BIT_I_NCG_BIN, G2S_GetBG0CharPtr());
-    } else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN) {
-        LoadCompressedFileAt(FILE_D_2D_TOUCH_SELECT_4BIT_G_NCG_BIN, G2S_GetBG0CharPtr());
-    } else if (GetOwnerLanguage() == OS_LANGUAGE_FRENCH) {
-        LoadCompressedFileAt(FILE_D_2D_TOUCH_SELECT_4BIT_F_NCG_BIN, G2S_GetBG0CharPtr());
+    if (get_owner_language() == OS_LANGUAGE_SPANISH) {
+        load_compressed_file_at(FILE_D_2D_TOUCH_SELECT_4BIT_S_NCG_BIN, G2S_GetBG0CharPtr());
+    } else if (get_owner_language() == OS_LANGUAGE_ITALIAN) {
+        load_compressed_file_at(FILE_D_2D_TOUCH_SELECT_4BIT_I_NCG_BIN, G2S_GetBG0CharPtr());
+    } else if (get_owner_language() == OS_LANGUAGE_GERMAN) {
+        load_compressed_file_at(FILE_D_2D_TOUCH_SELECT_4BIT_G_NCG_BIN, G2S_GetBG0CharPtr());
+    } else if (get_owner_language() == OS_LANGUAGE_FRENCH) {
+        load_compressed_file_at(FILE_D_2D_TOUCH_SELECT_4BIT_F_NCG_BIN, G2S_GetBG0CharPtr());
     } else {
-        LoadCompressedFileAt(FILE_D_2D_TOUCH_SELECT_4BIT_E_NCG_BIN, G2S_GetBG0CharPtr());
+        load_compressed_file_at(FILE_D_2D_TOUCH_SELECT_4BIT_E_NCG_BIN, G2S_GetBG0CharPtr());
     }
 
-    LoadFileAt(FILE_D_2D_TOUCH_SELECT_4BIT_NCL_BIN, (void *)HW_DB_BG_PLTT);
-    screenMap = (char *)G2S_GetBG1ScrPtr();
-    LoadCompressedFileAt(FILE_D_2D_FRAMEWORK_SELECT_NSC_BIN, screenMap + BG1_MAP_SELECT);
-    LoadCompressedFileAt(FILE_D_2D_FRAMEWORK_SAVE_NSC_BIN, screenMap + BG1_MAP_SAVE);
+    load_file_at(FILE_D_2D_TOUCH_SELECT_4BIT_NCL_BIN, (void *)HW_DB_BG_PLTT);
+    screen_map = (char *)G2S_GetBG1ScrPtr();
+    load_compressed_file_at(FILE_D_2D_FRAMEWORK_SELECT_NSC_BIN, screen_map + BG1_MAP_SELECT);
+    load_compressed_file_at(FILE_D_2D_FRAMEWORK_SAVE_NSC_BIN, screen_map + BG1_MAP_SAVE);
 
-    if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH) {
-        LoadCompressedFileAt(FILE_D_2D_BTM_FRAMEWORK_PLAY_MODE_SELECT_S_NSC_BIN,
-                             screenMap + BG1_MAP_PLAY_MODE);
-        LoadCompressedFileAt(FILE_D_2D_FRAMEWORK_OPTION_S_NSC_BIN, screenMap + BG1_MAP_OPTION);
-    } else if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN) {
-        LoadCompressedFileAt(FILE_D_2D_BTM_FRAMEWORK_PLAY_MODE_SELECT_I_NSC_BIN,
-                             screenMap + BG1_MAP_PLAY_MODE);
-        LoadCompressedFileAt(FILE_D_2D_FRAMEWORK_OPTION_I_NSC_BIN, screenMap + BG1_MAP_OPTION);
-    } else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN) {
-        LoadCompressedFileAt(FILE_D_2D_BTM_FRAMEWORK_PLAY_MODE_SELECT_G_NSC_BIN,
-                             screenMap + BG1_MAP_PLAY_MODE);
-        LoadCompressedFileAt(FILE_D_2D_FRAMEWORK_OPTION_G_NSC_BIN, screenMap + BG1_MAP_OPTION);
-    } else if (GetOwnerLanguage() == OS_LANGUAGE_FRENCH) {
-        LoadCompressedFileAt(FILE_D_2D_BTM_FRAMEWORK_PLAY_MODE_SELECT_F_NSC_BIN,
-                             screenMap + BG1_MAP_PLAY_MODE);
-        LoadCompressedFileAt(FILE_D_2D_FRAMEWORK_OPTION_F_NSC_BIN, screenMap + BG1_MAP_OPTION);
+    if (get_owner_language() == OS_LANGUAGE_SPANISH) {
+        load_compressed_file_at(FILE_D_2D_BTM_FRAMEWORK_PLAY_MODE_SELECT_S_NSC_BIN,
+                             screen_map + BG1_MAP_PLAY_MODE);
+        load_compressed_file_at(FILE_D_2D_FRAMEWORK_OPTION_S_NSC_BIN, screen_map + BG1_MAP_OPTION);
+    } else if (get_owner_language() == OS_LANGUAGE_ITALIAN) {
+        load_compressed_file_at(FILE_D_2D_BTM_FRAMEWORK_PLAY_MODE_SELECT_I_NSC_BIN,
+                             screen_map + BG1_MAP_PLAY_MODE);
+        load_compressed_file_at(FILE_D_2D_FRAMEWORK_OPTION_I_NSC_BIN, screen_map + BG1_MAP_OPTION);
+    } else if (get_owner_language() == OS_LANGUAGE_GERMAN) {
+        load_compressed_file_at(FILE_D_2D_BTM_FRAMEWORK_PLAY_MODE_SELECT_G_NSC_BIN,
+                             screen_map + BG1_MAP_PLAY_MODE);
+        load_compressed_file_at(FILE_D_2D_FRAMEWORK_OPTION_G_NSC_BIN, screen_map + BG1_MAP_OPTION);
+    } else if (get_owner_language() == OS_LANGUAGE_FRENCH) {
+        load_compressed_file_at(FILE_D_2D_BTM_FRAMEWORK_PLAY_MODE_SELECT_F_NSC_BIN,
+                             screen_map + BG1_MAP_PLAY_MODE);
+        load_compressed_file_at(FILE_D_2D_FRAMEWORK_OPTION_F_NSC_BIN, screen_map + BG1_MAP_OPTION);
     } else {
-        LoadCompressedFileAt(FILE_D_2D_BTM_FRAMEWORK_PLAY_MODE_SELECT_E_NSC_BIN,
-                             screenMap + BG1_MAP_PLAY_MODE);
-        LoadCompressedFileAt(FILE_D_2D_FRAMEWORK_OPTION_E_NSC_BIN, screenMap + BG1_MAP_OPTION);
+        load_compressed_file_at(FILE_D_2D_BTM_FRAMEWORK_PLAY_MODE_SELECT_E_NSC_BIN,
+                             screen_map + BG1_MAP_PLAY_MODE);
+        load_compressed_file_at(FILE_D_2D_FRAMEWORK_OPTION_E_NSC_BIN, screen_map + BG1_MAP_OPTION);
     }
 
-    subBg2Screen = (char *)G2S_GetBG2ScrPtr();
-    LoadCompressedFileAt(FILE_D_2D_TOUCH_AREA_MODEAB_NSC_BIN, subBg2Screen);
-    LoadCompressedFileAt(FILE_D_2D_TOUCH_AREA_MODEC_NSC_BIN, subBg2Screen + BG2_MAP_TOUCH_AREA_MODEC);
+    sub_bg2_screen = (char *)G2S_GetBG2ScrPtr();
+    load_compressed_file_at(FILE_D_2D_TOUCH_AREA_MODEAB_NSC_BIN, sub_bg2_screen);
+    load_compressed_file_at(FILE_D_2D_TOUCH_AREA_MODEC_NSC_BIN, sub_bg2_screen + BG2_MAP_TOUCH_AREA_MODEC);
 
-    if (vsMode != 0) {
-        if (gSessionState != SESSION_NONE) {
+    if (vs_mode != 0) {
+        if (g_session_state != SESSION_NONE) {
             return;
         }
-        if (GetOwnerLanguage() == OS_LANGUAGE_SPANISH) {
-            LoadCompressedFileAt(FILE_D_2D_UPR_PLAY_MODE_SELECT_S_NCG_BIN, G2_GetBG2CharPtr());
-        } else if (GetOwnerLanguage() == OS_LANGUAGE_ITALIAN) {
-            LoadCompressedFileAt(FILE_D_2D_UPR_PLAY_MODE_SELECT_I_NCG_BIN, G2_GetBG2CharPtr());
-        } else if (GetOwnerLanguage() == OS_LANGUAGE_GERMAN) {
-            LoadCompressedFileAt(FILE_D_2D_UPR_PLAY_MODE_SELECT_G_NCG_BIN, G2_GetBG2CharPtr());
-        } else if (GetOwnerLanguage() == OS_LANGUAGE_FRENCH) {
-            LoadCompressedFileAt(FILE_D_2D_UPR_PLAY_MODE_SELECT_F_NCG_BIN, G2_GetBG2CharPtr());
+        if (get_owner_language() == OS_LANGUAGE_SPANISH) {
+            load_compressed_file_at(FILE_D_2D_UPR_PLAY_MODE_SELECT_S_NCG_BIN, G2_GetBG2CharPtr());
+        } else if (get_owner_language() == OS_LANGUAGE_ITALIAN) {
+            load_compressed_file_at(FILE_D_2D_UPR_PLAY_MODE_SELECT_I_NCG_BIN, G2_GetBG2CharPtr());
+        } else if (get_owner_language() == OS_LANGUAGE_GERMAN) {
+            load_compressed_file_at(FILE_D_2D_UPR_PLAY_MODE_SELECT_G_NCG_BIN, G2_GetBG2CharPtr());
+        } else if (get_owner_language() == OS_LANGUAGE_FRENCH) {
+            load_compressed_file_at(FILE_D_2D_UPR_PLAY_MODE_SELECT_F_NCG_BIN, G2_GetBG2CharPtr());
         } else {
-            LoadCompressedFileAt(FILE_D_2D_UPR_PLAY_MODE_SELECT_E_NCG_BIN, G2_GetBG2CharPtr());
+            load_compressed_file_at(FILE_D_2D_UPR_PLAY_MODE_SELECT_E_NCG_BIN, G2_GetBG2CharPtr());
         }
-        LoadFileAt(FILE_D_2D_UPR_PLAY_MODE_SELECT_NCL_BIN, (void *)HW_BG_PLTT);
-        LoadCompressedFileAt(ASSET_D_2D_UPR_TOUCH_TO_SELECT_NSC_BIN,
+        load_file_at(FILE_D_2D_UPR_PLAY_MODE_SELECT_NCL_BIN, (void *)HW_BG_PLTT);
+        load_compressed_file_at(ASSET_D_2D_UPR_TOUCH_TO_SELECT_NSC_BIN,
                              (char *)G2_GetBG2ScrPtr() + BG2_MAP_PAGE_OR_TOUCH_TO_SELECT);
-        LoadCompressedFileAt(FILE_D_2D_FRAMEWORK_GAMEOVER_NSC_BIN, screenMap + BG1_MAP_GAMEOVER_NO_SAVE);
+        load_compressed_file_at(FILE_D_2D_FRAMEWORK_GAMEOVER_NSC_BIN, screen_map + BG1_MAP_GAMEOVER_NO_SAVE);
         return;
     }
 
-    if (SublevelToLevel(sublevel) == COURSE_CASTLE) {
-        volatile u16 blankTile = 0;
-        MI_CpuFill16(screenMap, blankTile, BG_SCREEN_ROW_BYTES);
-        LoadCompressedFileAt(ASSET_D_2D_FRAMEWORK_SELECT_PAUSE_NSC_BIN, screenMap + BG_SCREEN_ROW_BYTES);
-        LoadCompressedFileAt(ASSET_D_2D_FRAMEWORK_PAGE_NSC_BIN, (char *)G2_GetBG2ScrPtr() + BG2_MAP_PAGE_OR_TOUCH_TO_SELECT);
-        LoadCompressedFileAt(ASSET_D_2D_UPR_TOUCH_TO_SELECT_NSC_BIN,
+    if (sublevel_to_level(sublevel) == COURSE_CASTLE) {
+        volatile u16 blank_tile = 0;
+        MI_CpuFill16(screen_map, blank_tile, BG_SCREEN_ROW_BYTES);
+        load_compressed_file_at(ASSET_D_2D_FRAMEWORK_SELECT_PAUSE_NSC_BIN, screen_map + BG_SCREEN_ROW_BYTES);
+        load_compressed_file_at(ASSET_D_2D_FRAMEWORK_PAGE_NSC_BIN, (char *)G2_GetBG2ScrPtr() + BG2_MAP_PAGE_OR_TOUCH_TO_SELECT);
+        load_compressed_file_at(ASSET_D_2D_UPR_TOUCH_TO_SELECT_NSC_BIN,
                              (char *)G2_GetBG2ScrPtr() + BG2_MAP_TOUCH_TO_SELECT_CASTLE);
-        LoadCompressedFileAt(FILE_D_2D_FRAMEWORK_NO_SAVE_NSC_BIN, screenMap + BG1_MAP_GAMEOVER_NO_SAVE);
+        load_compressed_file_at(FILE_D_2D_FRAMEWORK_NO_SAVE_NSC_BIN, screen_map + BG1_MAP_GAMEOVER_NO_SAVE);
         return;
     }
 
-    LoadCompressedFileAt(ASSET_D_2D_UPR_TOUCH_TO_SELECT_NSC_BIN,
+    load_compressed_file_at(ASSET_D_2D_UPR_TOUCH_TO_SELECT_NSC_BIN,
                          (char *)G2_GetBG2ScrPtr() + BG2_MAP_PAGE_OR_TOUCH_TO_SELECT);
-    LoadCompressedFileAt(ASSET_D_2D_FRAMEWORK_SELECT_PAUSE_NSC_BIN, screenMap);
+    load_compressed_file_at(ASSET_D_2D_FRAMEWORK_SELECT_PAUSE_NSC_BIN, screen_map);
 }
 
-bool dScStage_c::BeforeInitResources() {
-    return ResetFadersAndSound();
+bool dScStage_c::before_init_resources() {
+    return reset_faders_and_sound();
 }
 
-int IsLevelTinyHugeIslandOutside(int sublevel) {
+int is_level_tiny_huge_island_outside(int sublevel) {
     return sublevel == SUBLEVEL_TIBI_DEKA_D || sublevel == SUBLEVEL_TIBI_DEKA_T;
 }
 
-int IsLevelInsideCastle(int sublevel) {
+int is_level_inside_castle(int sublevel) {
     if (sublevel == SUBLEVEL_CASTLE_1F || sublevel == SUBLEVEL_CASTLE_B1 ||
         sublevel == SUBLEVEL_CASTLE_2F || sublevel == SUBLEVEL_PLAYROOM)
         return 1;
     return 0;
 }
 
-int GetSoundGroupID(int group, int sub) {
-    unsigned char v = sStageSoundGroups[group * STAGE_SOUND_ENTRIES_PER_LEVEL];
+int get_sound_group_id(int group, int sub) {
+    unsigned char v = s_stage_sound_groups[group * STAGE_SOUND_ENTRIES_PER_LEVEL];
     if (group != SUBLEVEL_BOMBHEI_MAP)
         return v;
     if (sub == 1 || sub == 4)
@@ -4993,45 +4993,45 @@ int GetSoundGroupID(int group, int sub) {
     return v;
 }
 
-extern "C" void UnloadOverlay(int ovID);
+extern "C" void unload_overlay(int ov_id);
 
-void UnloadLevelOverlays(int levelID) {
-    if (sLoadedLevelOverlay != -1) {
-        UnloadOverlay(sLoadedLevelOverlay);
-        sLoadedLevelOverlay = -1;
+void unload_level_overlays(int level_id) {
+    if (s_loaded_level_overlay != -1) {
+        unload_overlay(s_loaded_level_overlay);
+        s_loaded_level_overlay = -1;
     }
-    LoadOrUnloadObjectOverlays(UnloadOverlay, levelID);
+    load_or_unload_object_overlays(unload_overlay, level_id);
 }
 
-void PreloadLevelOverlays(int levelID) {
-    LoadLevelOverlays(levelID);
-    sLevelOverlaysPreloaded = 1;
+void preload_level_overlays(int level_id) {
+    load_level_overlays(level_id);
+    s_level_overlays_preloaded = 1;
 }
 
-void LoadLevelOverlays(int level) {
-    if (sLevelOverlaysPreloaded) {
-        if (sLoadedLevelOverlay != sLevelOverlayIds[level])
+void load_level_overlays(int level) {
+    if (s_level_overlays_preloaded) {
+        if (s_loaded_level_overlay != s_level_overlay_ids[level])
             OS_Terminate();
-        sLevelOverlaysPreloaded = 0;
+        s_level_overlays_preloaded = 0;
         return;
     }
-    int ov = sLevelOverlayIds[level];
+    int ov = s_level_overlay_ids[level];
     if (ov != -1) {
-        LoadOverlay(ov);
-        sLoadedLevelOverlay = ov;
+        load_overlay(ov);
+        s_loaded_level_overlay = ov;
     }
-    LoadOrUnloadObjectOverlays(LoadOverlay, level);
+    load_or_unload_object_overlays(load_overlay, level);
 }
 
-void LoadOrUnloadObjectOverlays(void (*fn)(int), int idx) {
+void load_or_unload_object_overlays(void (*fn)(int), int idx) {
     unsigned int i;
     if (IsVsMode())
         return;
     for (i = 0; i < NUM_ACTOR_BANK_OVERLAYS; i++) {
         if (!IsVsMode() || i == NUM_ACTOR_BANK_OVERLAYS - 1) {
-            unsigned char v = sLevelActorBanks[idx][i];
+            unsigned char v = s_level_actor_banks[idx][i];
             if (v != 0) {
-                fn(sActorBankOverlayIds[i].t[v]);
+                fn(s_actor_bank_overlay_ids[i].t[v]);
             }
         }
     }
@@ -5045,18 +5045,18 @@ void LoadOrUnloadObjectOverlays(void (*fn)(int), int idx) {
     fn((int)&OVERLAY_102_ID);
 }
 
-dScStage_c *dScStage_c_classInit() {
+dScStage_c *d_sc_stage_c_class_init() {
     return new dScStage_c();
 }
 
 extern "C" {
-extern const u8 sDecimalDivisors[4] = {
+extern const u8 s_decimal_divisors[4] = {
     0x64,
     0x0a,
     0x01,
     0x00,
 };
-extern const u8 sCharacterExitWipes[308] = {
+extern const u8 s_character_exit_wipes[308] = {
     0x00, 0x01, 0x02, 0x03, 0xc3, 0x00, 0x83, 0x01, 0x6e, 0x01, 0x76, 0x01, 0x65, 0x02, 0x71, 0x02,
     0x6c, 0x02, 0x7b, 0x02, 0x6a, 0x02, 0x7b, 0x02, 0x00, 0xd0, 0x07, 0x00, 0x00, 0xd0, 0x07, 0x00,
     0x00, 0xd0, 0x07, 0x00, 0x05, 0x08, 0x04, 0x08, 0x07, 0x08, 0x08, 0x08, 0x03, 0x08, 0x06, 0x08,
@@ -5078,38 +5078,38 @@ extern const u8 sCharacterExitWipes[308] = {
     0x9c, 0x01, 0x9d, 0x01, 0x9e, 0x01, 0x9f, 0x01, 0xa0, 0x01, 0xa1, 0x01, 0xa2, 0x01, 0xa3, 0x01,
     0xa4, 0x01, 0xb3, 0x01,
 };
-extern ModelFile gCoinYellowPoly4ModelFile;
-extern ModelFile gCoinYellowPoly32ModelFile;
-extern ModelFile gCoinRedPoly4ModelFile;
-extern ModelFile gCoinRedPoly32ModelFile;
-extern ModelFile gMarioCapModelFile;
-extern ModelFile gLuigiCapModelFile;
-extern ModelFile gWarioCapModelFile;
-extern ModelFile gYoshiEggModelFile;
-extern ModelFile gYoshiCubeEggModelFile;
-extern ModelFile gPowerStarModelFile;
-extern ModelFile gTransparentStarModelFile;
-extern ModelFile gNumberModelFile;
-extern SharedFilePtr *const sStageCommonModelFiles[12] = {
-    &gCoinYellowPoly4ModelFile,
-    &gCoinYellowPoly32ModelFile,
-    &gCoinRedPoly4ModelFile,
-    &gCoinRedPoly32ModelFile,
-    &gMarioCapModelFile,
-    &gLuigiCapModelFile,
-    &gWarioCapModelFile,
-    &gYoshiEggModelFile,
-    &gYoshiCubeEggModelFile,
-    &gPowerStarModelFile,
-    &gTransparentStarModelFile,
-    &gNumberModelFile,
+extern ModelFile g_coin_yellow_poly4_model_file;
+extern ModelFile g_coin_yellow_poly32_model_file;
+extern ModelFile g_coin_red_poly4_model_file;
+extern ModelFile g_coin_red_poly32_model_file;
+extern ModelFile g_mario_cap_model_file;
+extern ModelFile g_luigi_cap_model_file;
+extern ModelFile g_wario_cap_model_file;
+extern ModelFile g_yoshi_egg_model_file;
+extern ModelFile g_yoshi_cube_egg_model_file;
+extern ModelFile g_power_star_model_file;
+extern ModelFile g_transparent_star_model_file;
+extern ModelFile g_number_model_file;
+extern SharedFilePtr *const s_stage_common_model_files[12] = {
+    &g_coin_yellow_poly4_model_file,
+    &g_coin_yellow_poly32_model_file,
+    &g_coin_red_poly4_model_file,
+    &g_coin_red_poly32_model_file,
+    &g_mario_cap_model_file,
+    &g_luigi_cap_model_file,
+    &g_wario_cap_model_file,
+    &g_yoshi_egg_model_file,
+    &g_yoshi_cube_egg_model_file,
+    &g_power_star_model_file,
+    &g_transparent_star_model_file,
+    &g_number_model_file,
 };
 extern const char VS_STAR_SPAWN_ORDERS[6][12] = {
     {0, 1, 2, 3, 4, 0, 0, 0, 0, 0, 0, 0}, {0, 1, 3, 2, 4, 0, 0, 0, 0, 0, 0, 0},
     {0, 2, 1, 3, 4, 0, 0, 0, 0, 0, 0, 0}, {0, 2, 3, 1, 4, 0, 0, 0, 0, 0, 0, 0},
     {0, 3, 2, 1, 4, 0, 0, 0, 0, 0, 0, 0}, {0, 3, 1, 2, 4, 0, 0, 0, 0, 0, 0, 0},
 };
-extern const u8 sStageSoundGroups[156] = {
+extern const u8 s_stage_sound_groups[156] = {
     0x03, 0x20, 0xff, 0x03, 0x20, 0xff, 0x03, 0x20, 0x39, 0x03, 0x20, 0xff, 0x03, 0x20, 0x39, 0x03,
     0x20, 0x39, 0x06, 0x21, 0x3a, 0x07, 0x22, 0x3a, 0x08, 0x23, 0x3b, 0x08, 0x23, 0x3b, 0x09, 0x24,
     0x3c, 0x09, 0x24, 0x41, 0x0a, 0x25, 0x3d, 0x0b, 0x28, 0x3e, 0x0c, 0x29, 0x3f, 0x0c, 0x29, 0x3f,
@@ -5121,17 +5121,17 @@ extern const u8 sStageSoundGroups[156] = {
     0x41, 0x24, 0x35, 0x44, 0x28, 0x37, 0x3e, 0x28, 0x37, 0xff, 0x29, 0x37, 0x3d, 0x29, 0x37, 0xff,
     0x2a, 0x37, 0x3c, 0x2a, 0x37, 0xff, 0x03, 0x20, 0x39, 0x03, 0x20, 0xff,
 };
-extern const OvTbl sActorBankOverlayIds[7] = {
+extern const OvTbl s_actor_bank_overlay_ids[7] = {
     {{0, 62, 63, 64, 65, 66, 67}}, {{0, 69, 70, 71, 72, 73, 74}}, {{0, 77, 78, 79, 80, 81, 82}},
     {{0, 84, 85, 86, 87, 0, 0}},   {{0, 89, 90, 91, 92, 0, 0}},   {{0, 94, 95, 96, 97, 0, 0}},
     {{0, 100, 101, 0, 0, 0, 0}},
 };
-extern const int sLevelOverlayIds[52] = {
+extern const int s_level_overlay_ids[52] = {
     8,  9,  10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22, 23, 24, 25,
     26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43,
     44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 56, 57, 58, 59,
 };
-extern const unsigned char sLevelActorBanks[52][7] = {
+extern const unsigned char s_level_actor_banks[52][7] = {
     {0, 0, 5, 1, 4, 0, 0}, {1, 1, 0, 2, 1, 1, 1}, {2, 0, 4, 2, 1, 1, 1}, {2, 0, 0, 2, 1, 0, 1},
     {0, 0, 4, 2, 1, 0, 1}, {0, 0, 4, 2, 1, 0, 1}, {1, 1, 2, 1, 3, 2, 1}, {1, 0, 3, 1, 3, 1, 1},
     {3, 0, 0, 1, 0, 1, 1}, {3, 0, 0, 0, 0, 0, 0}, {0, 4, 5, 1, 1, 1, 1}, {0, 0, 0, 0, 1, 0, 1},

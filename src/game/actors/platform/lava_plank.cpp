@@ -3,56 +3,56 @@
 #include "engine/collision/terrain_world.h"
 #include "nitro/fx/fx_trigonometry.h"
 
-struct KCL_File;
-struct CLPS_Block;
+struct KCLFile;
+struct CLPSBlock;
 
-enum daObjFl_UkiKi_c_AssetId { ASSET_FL_UKI_KI_BMD = 0x0612, ASSET_FL_UKI_KI_KCL = 0x0613 };
+enum DaObjFlUkiKiCAssetId { ASSET_FL_UKI_KI_BMD = 0x0612, ASSET_FL_UKI_KI_KCL = 0x0613 };
 
-ModelFile FloatingFloorLllBig_ModelFile(ASSET_FL_UKI_KI_BMD);
-ClsnFile FloatingFloorLllBig_ClsnFile(ASSET_FL_UKI_KI_KCL);
+ModelFile floating_floor_lll_big_model_file(ASSET_FL_UKI_KI_BMD);
+ClsnFile floating_floor_lll_big_clsn_file(ASSET_FL_UKI_KI_KCL);
 
-extern CLPS_Block sFlUkiKiClpsBlock;
+extern CLPSBlock s_fl_uki_ki_clps_block;
 
-daObjFl_UkiKi_c *daObjFl_UkiKi_c_classInit() {
+daObjFl_UkiKi_c *da_obj_fl_uki_ki_c_class_init() {
     return new daObjFl_UkiKi_c();
 }
 
-s32 daObjFl_UkiKi_c::InitResources() {
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(FloatingFloorLllBig_ModelFile), 1, -1);
-    UpdateModelPosAndRotY();
-    UpdateClsnPosAndRot();
+s32 daObjFl_UkiKi_c::init_resources() {
+    m_model.set_file(dExtSimpleModel_c::load_file(floating_floor_lll_big_model_file), 1, -1);
+    update_model_pos_and_rot_y();
+    update_clsn_pos_and_rot();
 
-    KCL_File *kcl = dBgW_Kc::LoadFile(FloatingFloorLllBig_ClsnFile);
-    mMeshCollider.SetFile(kcl, mClsnMat, FX32_CONST(1.0), mAngle.y, sFlUkiKiClpsBlock);
+    KCLFile *kcl = dBgW_Kc::load_file(floating_floor_lll_big_clsn_file);
+    m_mesh_collider.set_file(kcl, m_clsn_mat, FX32_CONST(1.0), m_angle.y, s_fl_uki_ki_clps_block);
 
-    mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithVelocity);
+    m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_with_velocity);
 
-    mOriginalPosY = mPos.y;
-    mPhaseAngle = mAngle.x;
+    m_original_pos_y = m_pos.y;
+    m_phase_angle = m_angle.x;
     return 1;
 }
 
 s32 daObjFl_UkiKi_c::Behavior() {
-    mPos.y = FX_SinIdx((u16)mPhaseAngle >> 4) * 30  + mOriginalPosY;
-    mPhaseAngle += DEG(5.625);
+    m_pos.y = FX_SinIdx((u16)m_phase_angle >> 4) * 30  + m_original_pos_y;
+    m_phase_angle += DEG(5.625);
 
-    UpdateModelPosAndRotY();
-    if (IsClsnInRange(0, 0))
-        UpdateClsnPosAndRot();
+    update_model_pos_and_rot_y();
+    if (is_clsn_in_range(0, 0))
+        update_clsn_pos_and_rot();
 
     return 1;
 }
 
 s32 daObjFl_UkiKi_c::Render() {
-    mModel.Render(0);
+    m_model.Render(0);
     return 1;
 }
 
-s32 daObjFl_UkiKi_c::CleanupResources() {
-    if (mMeshCollider.IsEnabled())
-        mMeshCollider.Disable();
+s32 daObjFl_UkiKi_c::cleanup_resources() {
+    if (m_mesh_collider.is_enabled())
+        m_mesh_collider.disable();
 
-    FloatingFloorLllBig_ModelFile.Release();
-    FloatingFloorLllBig_ClsnFile.Release();
+    floating_floor_lll_big_model_file.Release();
+    floating_floor_lll_big_clsn_file.Release();
     return 1;
 }

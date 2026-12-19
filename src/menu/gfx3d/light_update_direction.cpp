@@ -3,17 +3,17 @@
 #include "nitro/fx/fx_vector.h"
 #include "menu/gfx3d/gfx3d.h"
 
-void Light_UpdateDirection(Ov007Light *light) {
+void light_update_direction(Ov007Light *light) {
     VecFx32 v;
     VEC_Subtract(&light->target, &light->source, &v);
     VEC_Normalize(&v, &v);
-    light->dirX = v.x;
-    light->dirY = v.y;
-    light->dirZ = v.z;
-    if (light->dirX > NORMAL_COMPONENT_MAX)
-        light->dirX = NORMAL_COMPONENT_MAX;
-    if (light->dirY > NORMAL_COMPONENT_MAX)
-        light->dirY = NORMAL_COMPONENT_MAX;
-    if (light->dirZ > NORMAL_COMPONENT_MAX)
-        light->dirZ = NORMAL_COMPONENT_MAX;
+    light->dir_x = v.x;
+    light->dir_y = v.y;
+    light->dir_z = v.z;
+    if (light->dir_x > NORMAL_COMPONENT_MAX)
+        light->dir_x = NORMAL_COMPONENT_MAX;
+    if (light->dir_y > NORMAL_COMPONENT_MAX)
+        light->dir_y = NORMAL_COMPONENT_MAX;
+    if (light->dir_z > NORMAL_COMPONENT_MAX)
+        light->dir_z = NORMAL_COMPONENT_MAX;
 }

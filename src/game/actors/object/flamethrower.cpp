@@ -9,54 +9,54 @@
 #include "engine/math/matrix_stack.h"
 
 enum {
-    kBigBoosHaunt = 0xc,
-    kSegments = 12,
-    kBbhSegments = 9,
-    kPhaseFrames = 60,
-    kAltParam = 0xff,
-    kKindMask = 0xff,
-    kSoundBank = 3,
-    kOffScreen = 8,
+    BIG_BOOS_HAUNT = 0xc,
+    SEGMENTS = 12,
+    BBH_SEGMENTS = 9,
+    PHASE_FRAMES = 60,
+    ALT_PARAM = 0xff,
+    KIND_MASK = 0xff,
+    SOUND_BANK = 3,
+    OFF_SCREEN = 8,
     kPlayerActorId = 0xbf,
-    kFlameSound = 0x180,
-    kClsnFlags = 0x200002,
-    kParticleLift = 0x32000,
-    kRadiusMul = 20,
-    kHeightMul = 40
+    FLAME_SOUND = 0x180,
+    CLSN_FLAGS = 0x200002,
+    PARTICLE_LIFT = 0x32000,
+    RADIUS_MUL = 20,
+    HEIGHT_MUL = 40
 };
 
-extern signed char gCurrentSublevel;
+extern signed char g_current_sublevel;
 
-extern const s16 sFlamethrowerSegmentScales[12] = {
+extern const s16 s_flamethrower_segment_scales[12] = {
     0x1000, 0x1745, 0x1e8a, 0x25cf, 0x2d14, 0x3459, 0x3b9e, 0x42e3, 0x4a28, 0x516d, 0x58b2, 0x5ff7,
 };
 
-extern const s16 sFlamethrowerSegmentScalesB[12] = {
+extern const s16 s_flamethrower_segment_scales_b[12] = {
     0x0e61, 0x14ea, 0x1b73, 0x21fc, 0x2885, 0x2f0e, 0x3597, 0x3c20, 0x42a9, 0x4932, 0x4fbb, 0x5644,
 };
 
-extern const s32 sFlamethrowerSegmentOffsetsZ[12] = {
+extern const s32 s_flamethrower_segment_offsets_z[12] = {
     0x28000, 0x3a2c8, 0x4c590, 0x5e858, 0x70b20, 0x82de8,
     0x950b0, 0xa7378, 0xb9640, 0xcb908, 0xddbd0, 0xefe98,
 };
 
-daObjFlamethrower_c *daObjFlamethrower_c_classInit() {
+daObjFlamethrower_c *da_obj_flamethrower_c_class_init() {
     return new daObjFlamethrower_c;
 }
 
-int daObjFlamethrower_c::InitResources() {
+int daObjFlamethrower_c::init_resources() {
     int count;
     int i;
     int im1;
     Vector3 offset;
     Vector3 dst;
-    Vector3 firstPos;
-    Vector3 nextPos;
+    Vector3 first_pos;
+    Vector3 next_pos;
 
-    count = kSegments;
-    if (gCurrentSublevel == kBigBoosHaunt)
-        count = kBbhSegments;
-    Matrix4x3_FromRotationXYZExt(&mTransform, mAngle.x, mAngle.y, mAngle.z);
+    count = SEGMENTS;
+    if (g_current_sublevel == BIG_BOOS_HAUNT)
+        count = BBH_SEGMENTS;
+    matrix4_x3_from_rotation_xyz_ext(&m_transform, m_angle.x, m_angle.y, m_angle.z);
     for (i = 0; i < count; i++) {
         im1 = i - 1;
         offset.x = 0;
@@ -65,19 +65,19 @@ int daObjFlamethrower_c::InitResources() {
         dst.x = 0;
         dst.y = 0;
         dst.z = 0;
-        offset.z = sFlamethrowerSegmentOffsetsZ[i];
-        MTX_MultVec43(&offset, &mTransform, &dst);
+        offset.z = s_flamethrower_segment_offsets_z[i];
+        MTX_MultVec43(&offset, &m_transform, &dst);
         if (im1 < 0) {
-            Vec3_Add(&firstPos, &mPos, &dst);
-            mFlamePositions[i] = firstPos;
+            vec3_add(&first_pos, &m_pos, &dst);
+            m_flame_positions[i] = first_pos;
         } else {
-            Vec3_Add(&nextPos, &mFlamePositions[im1], &dst);
-            mFlamePositions[i] = nextPos;
+            vec3_add(&next_pos, &m_flame_positions[im1], &dst);
+            m_flame_positions[i] = next_pos;
         }
         {
-            short segmentSize = sFlamethrowerSegmentScales[i];
-            mColliders[i].Init(mFlamePositions[i], segmentSize * kRadiusMul,
-                               segmentSize * kHeightMul, kClsnFlags, 0);
+            short segment_size = s_flamethrower_segment_scales[i];
+            m_colliders[i].Init(m_flame_positions[i], segment_size * RADIUS_MUL,
+                               segment_size * HEIGHT_MUL, CLSN_FLAGS, 0);
         }
     }
     return 1;
@@ -91,8 +91,8 @@ int daObjFlamethrower_c::Behavior() {
     Vector3 in;
     Vector3 dst;
     Vector3 part;
-    Vector3 firstPos;
-    Vector3 nextPos;
+    Vector3 first_pos;
+    Vector3 next_pos;
     int hidden;
     u32 id;
     dActor_c *other;
@@ -100,56 +100,56 @@ int daObjFlamethrower_c::Behavior() {
     s16 ang;
     u8 *active;
 
-    count = kSegments;
-    if (gCurrentSublevel == kBigBoosHaunt)
-        count = kBbhSegments;
+    count = SEGMENTS;
+    if (g_current_sublevel == BIG_BOOS_HAUNT)
+        count = BBH_SEGMENTS;
     if (count <= 1)
         count = 1;
-    if (count >= kSegments)
-        count = kSegments;
+    if (count >= SEGMENTS)
+        count = SEGMENTS;
 
-    switch (mState) {
+    switch (m_state) {
     case 0:
-        if (mActiveFlames != 0) {
-            active = &mActiveFlames;
+        if (m_active_flames != 0) {
+            active = &m_active_flames;
             *active = (*active - 1);
         }
-        if (DecIfAbove0_Short(&mTimer) == 0) {
-            mState = 1;
-            mTimer = kPhaseFrames;
+        if (dec_if_above0_short(&m_timer) == 0) {
+            m_state = 1;
+            m_timer = PHASE_FRAMES;
         }
         break;
     case 1:
-        if (mActiveFlames < (count - 1)) {
-            active = &mActiveFlames;
+        if (m_active_flames < (count - 1)) {
+            active = &m_active_flames;
             *active = (*active + 1);
         }
-        if (DecIfAbove0_Short(&mTimer) == 0) {
-            mState = 0;
-            mTimer = kPhaseFrames;
+        if (dec_if_above0_short(&m_timer) == 0) {
+            m_state = 0;
+            m_timer = PHASE_FRAMES;
         }
         break;
     }
 
-    if (mActiveFlames != 0) {
-        mSoundHandle = Sound::PlayLong(mSoundHandle, kSoundBank, kFlameSound, mCamSpacePos, 0);
+    if (m_active_flames != 0) {
+        m_sound_handle = Sound::play_long(m_sound_handle, SOUND_BANK, FLAME_SOUND, m_cam_space_pos, 0);
     }
 
-    if ((mFlags & kOffScreen) != 0)
+    if ((m_flags & OFF_SCREEN) != 0)
         hidden = 1;
     else
         hidden = 0;
     if (hidden != 0)
         return 1;
 
-    if (((param1 & kKindMask) != kAltParam) || (gCurrentSublevel == kBigBoosHaunt))
-        Matrix4x3_FromRotationXYZExt(&mTransform, mAngle.x, mAngle.y, mAngle.z);
+    if (((param1 & KIND_MASK) != ALT_PARAM) || (g_current_sublevel == BIG_BOOS_HAUNT))
+        matrix4_x3_from_rotation_xyz_ext(&m_transform, m_angle.x, m_angle.y, m_angle.z);
 
-    if (mActiveFlames != 0) {
+    if (m_active_flames != 0) {
         for (i = 0; i < count; i++) {
-            if (i == mActiveFlames)
+            if (i == m_active_flames)
                 break;
-            if (((param1 & kKindMask) != kAltParam) || (gCurrentSublevel == kBigBoosHaunt)) {
+            if (((param1 & KIND_MASK) != ALT_PARAM) || (g_current_sublevel == BIG_BOOS_HAUNT)) {
                 im1 = i - 1;
                 in.x = 0;
                 in.y = 0;
@@ -157,53 +157,53 @@ int daObjFlamethrower_c::Behavior() {
                 dst.x = 0;
                 dst.y = 0;
                 dst.z = 0;
-                in.z = sFlamethrowerSegmentOffsetsZ[i];
-                MTX_MultVec43(&in, &mTransform, &dst);
+                in.z = s_flamethrower_segment_offsets_z[i];
+                MTX_MultVec43(&in, &m_transform, &dst);
                 if (im1 < 0) {
-                    Vec3_Add(&firstPos, &mPos, &dst);
-                    mFlamePositions[i] = firstPos;
+                    vec3_add(&first_pos, &m_pos, &dst);
+                    m_flame_positions[i] = first_pos;
                 } else {
-                    Vec3_Add(&nextPos, &mFlamePositions[im1], &dst);
-                    mFlamePositions[i] = nextPos;
+                    vec3_add(&next_pos, &m_flame_positions[im1], &dst);
+                    m_flame_positions[i] = next_pos;
                 }
-                if (gCurrentSublevel == kBigBoosHaunt) {
+                if (g_current_sublevel == BIG_BOOS_HAUNT) {
                     s16 wave = FX_SinIdx(((u16)(s16)(i * 0x1000)) >> 4);
-                    mFlamePositions[i].y = mPos.y + FX_MUL(wave, -FX32_CONST(170));
+                    m_flame_positions[i].y = m_pos.y + FX_MUL(wave, -FX32_CONST(170));
                 }
-                mColliders[i].pos = mFlamePositions[i];
+                m_colliders[i].pos = m_flame_positions[i];
             }
-            id = mColliders[i].otherOwner;
+            id = m_colliders[i].other_owner;
             if (id != 0) {
-                other = dActor_c::FindWithID(id);
+                other = dActor_c::find_with_id(id);
                 if (other != 0) {
                     if (other->actorID == kPlayerActorId)
                         isPlayer = 1;
                     else
                         isPlayer = 0;
                     if (isPlayer != 0)
-                        ((daPly_c *)other)->Burn();
+                        ((daPly_c *)other)->burn();
                 }
             }
-            part = mFlamePositions[i];
-            part.y += kParticleLift;
-            if ((param1 & kKindMask) != kAltParam) {
-                ang = sFlamethrowerSegmentScales[i];
-                Particle::System::NewFlamethrowerBlueA(part.x, part.y, part.z, ang, 0);
-                Particle::System::NewFlamethrowerBlueB(part.x, part.y, part.z, ang,
-                                                       sFlamethrowerSegmentScalesB[i]);
+            part = m_flame_positions[i];
+            part.y += PARTICLE_LIFT;
+            if ((param1 & KIND_MASK) != ALT_PARAM) {
+                ang = s_flamethrower_segment_scales[i];
+                Particle::System::new_flamethrower_blue_a(part.x, part.y, part.z, ang, 0);
+                Particle::System::new_flamethrower_blue_b(part.x, part.y, part.z, ang,
+                                                       s_flamethrower_segment_scales_b[i]);
             } else {
-                ang = sFlamethrowerSegmentScales[i];
-                Particle::System::NewFlamethrowerRedA(part.x, part.y, part.z, ang, 0);
-                Particle::System::NewFlamethrowerRedB(part.x, part.y, part.z, ang,
-                                                      sFlamethrowerSegmentScalesB[i]);
+                ang = s_flamethrower_segment_scales[i];
+                Particle::System::new_flamethrower_red_a(part.x, part.y, part.z, ang, 0);
+                Particle::System::new_flamethrower_red_b(part.x, part.y, part.z, ang,
+                                                      s_flamethrower_segment_scales_b[i]);
             }
         }
     }
 
     for (j = 0; j < count; j++) {
-        mColliders[j].Clear();
-        if (j < mActiveFlames)
-            mColliders[j].dCc_c::Update();
+        m_colliders[j].clear();
+        if (j < m_active_flames)
+            m_colliders[j].dCc_c::Update();
     }
     return 1;
 }

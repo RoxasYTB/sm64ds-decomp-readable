@@ -6,10 +6,10 @@
 
 struct daObjBk_Ukisima_c : daObjKaitendai_c {
     virtual ~daObjBk_Ukisima_c() {}
-    virtual s32 CleanupResources();
-    virtual s32 InitResources();
+    virtual s32 cleanup_resources();
+    virtual s32 init_resources();
 };
 
-typedef char daObjBk_Ukisima_c_size_must_be_0x320[sizeof(daObjBk_Ukisima_c) == 0x320 ? 1 : -1];
+typedef char DaObjBkUkisimaCSizeMustBe0x320[sizeof(daObjBk_Ukisima_c) == 0x320 ? 1 : -1];
 
 #endif

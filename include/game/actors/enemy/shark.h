@@ -9,39 +9,39 @@
 #include "engine/collision/terrain_query_actor.h"
 
 struct daShark_c : dEnemyBase_c {
-    typedef int (daShark_c::*StateFn)();
+    typedef int (daShark_c::*state_fn)();
 
-    dCcAcPos_c mdCcAcPos_c;
-    dBgCh_Actr mWithMeshClsn;
-    dExtAnmModel_c mAnmModel;
+    dCcAcPos_c md_cc_ac_pos_c;
+    dBgCh_Actr m_with_mesh_clsn;
+    dExtAnmModel_c m_anm_model;
 
-    StateFn *mState;
-    Vector3 mClsnOffset;
+    state_fn *m_state;
+    Vector3 m_clsn_offset;
     u8 pad_380[0x4];
 
-    s32 mSwingPhase;
+    s32 m_swing_phase;
     s32 mPathID;
-    s32 mPathNodeCount;
-    s32 mPathNodeIdx;
+    s32 m_path_node_count;
+    s32 m_path_node_idx;
 
     virtual ~daShark_c();
 
     int Behavior();
-    int CleanupResources();
-    int InitResources();
-    void OnPendingDestroy();
+    int cleanup_resources();
+    int init_resources();
+    void on_pending_destroy();
     int Render();
 
-    void CheckPlayerHit();
+    void check_player_hit();
 
-    static int StateSwim(daShark_c *);
-    static int InitStateSwim(daShark_c *);
-    int SetState(StateFn *);
-    void UpdateModelMatrix();
+    static int state_swim(daShark_c *);
+    static int init_state_swim(daShark_c *);
+    int set_state(state_fn *);
+    void update_model_matrix();
 
     u8 pad_394[0xc];
 };
 
-typedef char daShark_c_size_must_be_0x3a0[sizeof(daShark_c) == 0x3a0 ? 1 : -1];
+typedef char DaSharkCSizeMustBe0x3a0[sizeof(daShark_c) == 0x3a0 ? 1 : -1];
 
 #endif

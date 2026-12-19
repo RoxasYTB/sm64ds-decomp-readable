@@ -17,35 +17,35 @@ struct daPgDfdr_c : dBgActor_c {
         StateFunc behavior;
     };
 
-    dExtAnmModel_c mAnmModel;
-    dExtAnmTexPat_c mTextureSequence;
-    dCcAc_c mdCcAc_c;
-    State *mStateTable;
-    s32 mIsWalking;
-    s32 mDistanceLeft;
-    u8 mTimer;
-    u8 mStepIndex;
+    dExtAnmModel_c m_anm_model;
+    dExtAnmTexPat_c m_texture_sequence;
+    dCcAc_c md_cc_ac_c;
+    State *m_state_table;
+    s32 m_is_walking;
+    s32 m_distance_left;
+    u8 m_timer;
+    u8 m_step_index;
     u8 pad_3da[0x2];
 
     virtual ~daPgDfdr_c() {}
 
-    virtual s32 InitResources();
-    virtual s32 CleanupResources();
+    virtual s32 init_resources();
+    virtual s32 cleanup_resources();
     virtual s32 Behavior();
     virtual s32 Render();
-    virtual void OnPendingDestroy();
+    virtual void on_pending_destroy();
 
-    void CallStateBehavior();
-    void CallStateInit();
-    void SetState(int idx);
-    int StateWalk();
-    void UpdateModelMatrix();
-    void InitStateWalk();
-    int StateTurn();
-    int InitStateTurn();
+    void call_state_behavior();
+    void call_state_init();
+    void set_state(int idx);
+    int state_walk();
+    void update_model_matrix();
+    void init_state_walk();
+    int state_turn();
+    int init_state_turn();
 };
 
-typedef char daPgDfdr_c_size_must_be_0x3dc[sizeof(daPgDfdr_c) == 0x3dc ? 1 : -1];
+typedef char DaPgDfdrCSizeMustBe0x3dc[sizeof(daPgDfdr_c) == 0x3dc ? 1 : -1];
 
 #endif
 

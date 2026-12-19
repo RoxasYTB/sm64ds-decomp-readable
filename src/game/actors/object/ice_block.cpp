@@ -1,4 +1,4 @@
-enum d_a_obj_ice_block_AssetId { ASSET_ICE_BLOCK_LL_BMD = 0x045a, ASSET_ICE_BLOCK_LL_KCL = 0x045b };
+enum DAObjIceBlockAssetId { ASSET_ICE_BLOCK_LL_BMD = 0x045a, ASSET_ICE_BLOCK_LL_KCL = 0x045b };
 
 #include "game/actors/object/ice_block.h"
 #include "game/player/player_actor.h"
@@ -20,162 +20,162 @@ enum d_a_obj_ice_block_AssetId { ASSET_ICE_BLOCK_LL_BMD = 0x045a, ASSET_ICE_BLOC
 #define OBJ_ICE_BLOCK_STAR_ID_PARAM_MASK 15
 #define OBJ_ICE_BLOCK_STAR_PARAM_FLAG 0x20
 
-struct KCL_File;
-struct CLPS_Block;
+struct KCLFile;
+struct CLPSBlock;
 
-extern ClsnFile gIceBlockLlCollisionFile;
-extern ModelFile gIceBlockLlModelFile;
-extern CLPS_Block gIceBlockClps;
+extern ClsnFile g_ice_block_ll_collision_file;
+extern ModelFile g_ice_block_ll_model_file;
+extern CLPSBlock g_ice_block_clps;
 
 extern "C" {
 }
-void PlayBank3SoundAtPosition(u32 soundID, const Vector3 *pos);
+void play_bank3_sound_at_position(u32 soundID, const Vector3 *pos);
 
 enum {
     kStarActorID = 0xb2,
-    kStarBaseActorID = 0xb4,
-    kMeltFrames = 30,
-    kShardHeight = 0x96000,
+    STAR_BASE_ACTOR_ID = 0xb4,
+    MELT_FRAMES = 30,
+    SHARD_HEIGHT = 0x96000,
 };
 
-daObjIceBlock_c *daObjIceBlock_c_classInit() {
+daObjIceBlock_c *da_obj_ice_block_c_class_init() {
     return new daObjIceBlock_c();
 }
 
-s32 daObjIceBlock_c::InitResources() {
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(gIceBlockLlModelFile), 1, OBJ_ICE_BLOCK_ICE_BLOCK_LL_POLYGON_ID);
-    mCollider.Init(this, FX32_CONST(200), FX32_CONST(300), DCC_CHAR_MOVEMENT | DCC_PLAYER_INTERACT, DCC_EXPLOSION | DCC_FIRE);
-    UpdateModelPosAndRotY();
-    UpdateClsnPosAndRot();
+s32 daObjIceBlock_c::init_resources() {
+    m_model.set_file(dExtSimpleModel_c::load_file(g_ice_block_ll_model_file), 1, OBJ_ICE_BLOCK_ICE_BLOCK_LL_POLYGON_ID);
+    m_collider.Init(this, FX32_CONST(200), FX32_CONST(300), DCC_CHAR_MOVEMENT | DCC_PLAYER_INTERACT, DCC_EXPLOSION | DCC_FIRE);
+    update_model_pos_and_rot_y();
+    update_clsn_pos_and_rot();
 
-    KCL_File *kcl = dBgW_Kc::LoadFile(gIceBlockLlCollisionFile);
-    mMeshCollider.SetFile(kcl, mClsnMat, FX32_CONST(1.0), mAngle.y, gIceBlockClps);
-    mScale = FX32_CONST(1.0);
+    KCLFile *kcl = dBgW_Kc::load_file(g_ice_block_ll_collision_file);
+    m_mesh_collider.set_file(kcl, m_clsn_mat, FX32_CONST(1.0), m_angle.y, g_ice_block_clps);
+    m_scale = FX32_CONST(1.0);
     return 1;
 }
 
 s32 daObjIceBlock_c::Behavior() {
-    IsClsnInRangeOnScreen(0, 0);
+    is_clsn_in_range_on_screen(0, 0);
 
-    if (mMeltTimer != 0) {
-        mScale = FX_Div(mMeltTimer << 12, kMeltFrames << 12);
+    if (m_melt_timer != 0) {
+        m_scale = FX_Div(m_melt_timer << 12, MELT_FRAMES << 12);
 
-        if (DecIfAbove0_Byte(&mMeltTimer) == 0) {
-            dActor_c *star = mContainedActor;
+        if (dec_if_above0_byte(&m_melt_timer) == 0) {
+            dActor_c *star = m_contained_actor;
             if (star != 0 && star->actorID == kStarActorID)
-                ((daStar_c *)star)->mInIceBlock = 0;
-            MarkForDestruction();
+                ((daStar_c *)star)->m_in_ice_block = 0;
+            mark_for_destruction();
         } else {
             Vector3 pos;
-            pos.x = mPos.x;
-            pos.y = mPos.y;
-            pos.z = mPos.z;
-            pos.y += FX_MUL(mScale, kShardHeight);
+            pos.x = m_pos.x;
+            pos.y = m_pos.y;
+            pos.z = m_pos.z;
+            pos.y += FX_MUL(m_scale, SHARD_HEIGHT);
 
-            mParticleHandle1 =
-                Particle::System::New(mParticleHandle1, OBJ_ICE_BLOCK_PTCL_A, pos.x, pos.y, pos.z, 0, 0);
-            mParticleHandle2 =
-                Particle::System::New(mParticleHandle2, OBJ_ICE_BLOCK_PTCL_B, pos.x, pos.y, pos.z, 0, 0);
+            m_particle_handle1 =
+                Particle::System::New(m_particle_handle1, OBJ_ICE_BLOCK_PTCL_A, pos.x, pos.y, pos.z, 0, 0);
+            m_particle_handle2 =
+                Particle::System::New(m_particle_handle2, OBJ_ICE_BLOCK_PTCL_B, pos.x, pos.y, pos.z, 0, 0);
 
-            u32 handle = mParticleHandle1;
+            u32 handle = m_particle_handle1;
             if (handle != 0) {
-                Particle::System *sys = Particle::System::FromUniqueID(handle);
+                Particle::System *sys = Particle::System::from_unique_id(handle);
                 if (sys != 0)
-                    sys->emitRadius = mScale * OBJ_ICE_BLOCK_EMIT_RADIUS;
+                    sys->emitRadius = m_scale * OBJ_ICE_BLOCK_EMIT_RADIUS;
             }
-            handle = mParticleHandle2;
+            handle = m_particle_handle2;
             if (handle != 0) {
-                Particle::System *sys = Particle::System::FromUniqueID(handle);
+                Particle::System *sys = Particle::System::from_unique_id(handle);
                 if (sys != 0)
-                    sys->emitRadius = mScale * OBJ_ICE_BLOCK_EMIT_RADIUS;
+                    sys->emitRadius = m_scale * OBJ_ICE_BLOCK_EMIT_RADIUS;
             }
         }
         return 1;
     }
 
-    if (mCollider.otherOwner != 0) {
-        if (mCollider.hitFlags & DCC_FIRE) {
-            mMeltTimer = kMeltFrames;
-            PlayBank3SoundAtPosition(NCS_SE_ICEBLOCK_MELT, &mCamSpacePos);
-            ReleaseStar();
+    if (m_collider.other_owner != 0) {
+        if (m_collider.hit_flags & DCC_FIRE) {
+            m_melt_timer = MELT_FRAMES;
+            play_bank3_sound_at_position(NCS_SE_ICEBLOCK_MELT, &m_cam_space_pos);
+            release_star();
         }
-        if (mCollider.hitFlags & DCC_EXPLOSION)
-            Kill();
+        if (m_collider.hit_flags & DCC_EXPLOSION)
+            kill();
     }
 
-    mCollider.Clear();
-    mCollider.Update();
+    m_collider.clear();
+    m_collider.Update();
     return 1;
 }
 
 s32 daObjIceBlock_c::Render() {
     Vector3 scale;
-    scale.x = mScale;
-    scale.y = mScale;
-    scale.z = mScale;
-    mModel.Render(&scale);
+    scale.x = m_scale;
+    scale.y = m_scale;
+    scale.z = m_scale;
+    m_model.Render(&scale);
     return 1;
 }
 
-s32 daObjIceBlock_c::CleanupResources() {
-    if (mMeshCollider.IsEnabled())
-        mMeshCollider.Disable();
-    gIceBlockLlModelFile.Release();
-    gIceBlockLlCollisionFile.Release();
+s32 daObjIceBlock_c::cleanup_resources() {
+    if (m_mesh_collider.is_enabled())
+        m_mesh_collider.disable();
+    g_ice_block_ll_model_file.Release();
+    g_ice_block_ll_collision_file.Release();
     return 1;
 }
 
-void daObjIceBlock_c::Kill() {
+void daObjIceBlock_c::kill() {
     Vector3 pos;
-    Vector3 dustPos;
-    Sound::PlayBank3(NCS_SE_SCT_BLOCK_BURST, mCamSpacePos);
-    int x = mPos.x;
-    int y = mPos.y + kShardHeight;
-    int z = mPos.z;
+    Vector3 dust_pos;
+    Sound::play_bank3(NCS_SE_SCT_BLOCK_BURST, m_cam_space_pos);
+    int x = m_pos.x;
+    int y = m_pos.y + SHARD_HEIGHT;
+    int z = m_pos.z;
     pos.x = x;
     pos.y = y;
     pos.z = z;
-    Particle::System::NewSimple(kPtclIceBreakA, pos.x, pos.y, pos.z);
-    Particle::System::NewSimple(kPtclIceBreakB, pos.x, pos.y, pos.z);
-    Particle::System::NewSimple(kPtclIceBreakC, pos.x, pos.y, pos.z);
-    dustPos.x = pos.x;
-    dustPos.y = pos.y;
-    dustPos.z = pos.z;
-    PoofDustAt(dustPos);
-    ReleaseStar();
-    MarkForDestruction();
+    Particle::System::new_simple(PTCL_ICE_BREAK_A, pos.x, pos.y, pos.z);
+    Particle::System::new_simple(PTCL_ICE_BREAK_B, pos.x, pos.y, pos.z);
+    Particle::System::new_simple(PTCL_ICE_BREAK_C, pos.x, pos.y, pos.z);
+    dust_pos.x = pos.x;
+    dust_pos.y = pos.y;
+    dust_pos.z = pos.z;
+    poof_dust_at(dust_pos);
+    release_star();
+    mark_for_destruction();
 }
 
-void daObjIceBlock_c::OnHitByMegaChar(daPly_c &player) {
-    player.IncMegaKillCount();
-    Kill();
+void daObjIceBlock_c::on_hit_by_mega_char(daPly_c &player) {
+    player.inc_mega_kill_count();
+    kill();
 }
 
-void daObjIceBlock_c::ReleaseStar() {
-    dActor_c *star = mContainedActor;
+void daObjIceBlock_c::release_star() {
+    dActor_c *star = m_contained_actor;
     if (star == 0)
         return;
     if (star->actorID != kStarActorID)
         return;
 
     Vector3 pos;
-    Vector3 *starPos = &star->mPos;
+    Vector3 *star_pos = &star->m_pos;
     u32 param1 = star->param1;
-    pos.x = starPos->x;
-    pos.y = starPos->y;
-    pos.z = starPos->z;
+    pos.x = star_pos->x;
+    pos.y = star_pos->y;
+    pos.z = star_pos->z;
 
-    Vector3_16 rot = mContainedActor->mAngle;
+    Vector316 rot = m_contained_actor->m_angle;
 
-    mContainedActor->MarkForDestruction();
+    m_contained_actor->mark_for_destruction();
 
-    u32 spawnParam = (u8)(param1 & OBJ_ICE_BLOCK_STAR_ID_PARAM_MASK) | OBJ_ICE_BLOCK_STAR_PARAM_FLAG;
-    dActor_c::Spawn(kStarBaseActorID, spawnParam, pos, &rot, mAreaId, -1);
-    mContainedActor = dActor_c::Spawn(kStarActorID, spawnParam, pos, &rot, mAreaId, -1);
-    mFlags |= ACTOR_UPDATE_MASK_STAR_CUTSCENE;
+    u32 spawn_param = (u8)(param1 & OBJ_ICE_BLOCK_STAR_ID_PARAM_MASK) | OBJ_ICE_BLOCK_STAR_PARAM_FLAG;
+    dActor_c::spawn(STAR_BASE_ACTOR_ID, spawn_param, pos, &rot, m_area_id, -1);
+    m_contained_actor = dActor_c::spawn(kStarActorID, spawn_param, pos, &rot, m_area_id, -1);
+    m_flags |= ACTOR_UPDATE_MASK_STAR_CUTSCENE;
 }
 
-ModelFile gIceBlockLlModelFile(ASSET_ICE_BLOCK_LL_BMD);
-ClsnFile gIceBlockLlCollisionFile(ASSET_ICE_BLOCK_LL_KCL);
+ModelFile g_ice_block_ll_model_file(ASSET_ICE_BLOCK_LL_BMD);
+ClsnFile g_ice_block_ll_collision_file(ASSET_ICE_BLOCK_LL_KCL);
 
-u32 sIceBlockBssTail[2];
+u32 s_ice_block_bss_tail[2];

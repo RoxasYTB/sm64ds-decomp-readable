@@ -4,7 +4,7 @@
 
 enum { ASSET_HANDLE_COUNT = 2058, ASSET_LOOKUP_PRIORITY = 31 };
 
-static const char *sAssetPaths[ASSET_HANDLE_COUNT] = {
+static const char *s_asset_paths[ASSET_HANDLE_COUNT] = {
     "MG/casino_back.bmd",
     "MG/d_2d_badwizer_nsc.bin",
     "MG/d_2d_blue_shadow_nsc.bin",
@@ -2065,24 +2065,24 @@ static const char *sAssetPaths[ASSET_HANDLE_COUNT] = {
     "data/Y_vs_wait_1P.bca",
 };
 
-void InitializeAssetHandleTable(void) {
-    unsigned char savedTimerState = Watchdog_Suspend(&gWatchdog);
-    AllocAssetHandleTable(ASSET_HANDLE_COUNT);
+void initialize_asset_handle_table(void) {
+    unsigned char saved_timer_state = watchdog_suspend(&g_watchdog);
+    alloc_asset_handle_table(ASSET_HANDLE_COUNT);
 
     OSThread *currentThread = OSi_ThreadInfo.current;
-    unsigned int savedPriority = OS_GetThreadPriority(currentThread);
+    unsigned int saved_priority = OS_GetThreadPriority(currentThread);
     OS_SetThreadPriority(currentThread, ASSET_LOOKUP_PRIORITY);
 
     int handle;
     for (handle = 0; handle < ASSET_HANDLE_COUNT; handle++) {
-        int fileId = ConvertPathToFileID(sAssetPaths[handle]);
+        int fileId = convert_path_to_file_id(s_asset_paths[handle]);
         if (fileId != 0) {
-            SetAssetHandleFileID(handle, fileId);
+            set_asset_handle_file_id(handle, fileId);
         }
     }
 
-    OS_SetThreadPriority(currentThread, savedPriority);
+    OS_SetThreadPriority(currentThread, saved_priority);
 
-    Watchdog_ResetBase(&gWatchdog);
-    Watchdog_SetSuspended(&gWatchdog, savedTimerState);
+    watchdog_reset_base(&g_watchdog);
+    watchdog_set_suspended(&g_watchdog, saved_timer_state);
 }

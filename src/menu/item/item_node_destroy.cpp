@@ -4,10 +4,10 @@
 #include "menu/gfx2d/gfx2d.h"
 #include "menu/item/menu_item.h"
 
-void Ov007ItemNode::Destroy() {
+void Ov007ItemNode::destroy() {
     if (item->id == 0)
-        node->head->Destroy();
-    item->Destroy();
-    node->Destroy();
-    MenuMem_Free(this);
+        node->head->destroy();
+    item->destroy();
+    node->destroy();
+    menu_mem_free(this);
 }

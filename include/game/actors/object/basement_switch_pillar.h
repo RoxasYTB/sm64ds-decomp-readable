@@ -5,17 +5,17 @@
 #include "game/actor/terrain_actor.h"
 
 struct daObjC0_Switch_c : dBgActor_c {
-    u8  mPressed;
+    u8  m_pressed;
 
-    virtual s32   InitResources();
-    virtual s32   CleanupResources();
+    virtual s32   init_resources();
+    virtual s32   cleanup_resources();
     virtual s32   Behavior();
     virtual s32   Render();
-    virtual void  OnGroundPounded(dActor_c &other);
+    virtual void  on_ground_pounded(dActor_c &other);
 
     virtual ~daObjC0_Switch_c() {}
 };
 
-typedef char daObjC0_Switch_c_size_must_be_0x320[sizeof(daObjC0_Switch_c) == 0x320 ? 1 : -1];
+typedef char DaObjC0SwitchCSizeMustBe0x320[sizeof(daObjC0_Switch_c) == 0x320 ? 1 : -1];
 
 #endif

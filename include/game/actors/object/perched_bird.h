@@ -7,37 +7,37 @@
 #include "engine/file/shared_file_ref.h"
 
 struct daSBird_c : dActor_c {
-    dExtAnmModel_c mAnmModel;
-    dExtShadowModel_c mShadowModel;
-    Vector3 mTargetPos;
-    s16 mTargetPitch;
-    s16 mTargetYaw;
-    s16 mBank;
+    dExtAnmModel_c m_anm_model;
+    dExtShadowModel_c m_shadow_model;
+    Vector3 m_target_pos;
+    s16 m_target_pitch;
+    s16 m_target_yaw;
+    s16 m_bank;
     u8 pad_172[0x2];
-    s32 mFlySpeed;
-    u32 mOwnerID;
-    s32 mState;
-    u8 mIsLeader;
+    s32 m_fly_speed;
+    u32 m_owner_id;
+    s32 m_state;
+    u8 m_is_leader;
     u8 pad_181[0x3];
 
     virtual ~daSBird_c();
 
-    virtual s32 InitResources();
-    virtual s32 CleanupResources();
+    virtual s32 init_resources();
+    virtual s32 cleanup_resources();
     virtual s32 Behavior();
     virtual s32 Render();
-    virtual void OnPendingDestroy();
+    virtual void on_pending_destroy();
 
-    void StateSpawnFlock();
-    void StateWaitForPlayer();
-    void StateLaunchFlock();
-    void StateFly();
-    void AttachToLeader(int);
+    void state_spawn_flock();
+    void state_wait_for_player();
+    void state_launch_flock();
+    void state_fly();
+    void attach_to_leader(int);
 };
 
-extern ModelFile gBirdModelFile;
-extern AnimFile gBirdFlyAnimationFile;
+extern ModelFile g_bird_model_file;
+extern AnimFile g_bird_fly_animation_file;
 
-typedef char daSBird_c_size_must_be_0x184[sizeof(daSBird_c) == 0x184 ? 1 : -1];
+typedef char DaSBirdCSizeMustBe0x184[sizeof(daSBird_c) == 0x184 ? 1 : -1];
 
 #endif

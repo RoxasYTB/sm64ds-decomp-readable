@@ -10,47 +10,47 @@
 
 #define OWNER_INFO_BYTES 0x54
 
-void Work_CreateSystems(void) {
-    unsigned char ownerInfo[OWNER_INFO_BYTES];
+void work_create_systems(void) {
+    unsigned char owner_info[OWNER_INFO_BYTES];
     int language;
 
-    gMenuWork->states[STATES_SCREEN] = Ov007MenuState::Create(0);
-    gMenuWork->states[STATES_STEP] = Ov007MenuState::Create(-1);
-    gMenuWork->states[STATES_BUTTONS] = Ov007MenuState::Create(1);
-    gMenuWork->cameras[0] = Camera_Create();
-    gMenuWork->cameras[1] = Camera_Create();
-    gMenuWork->lights[0] = Light_Create(GX_LIGHTID_0);
-    gMenuWork->lights[1] = Light_Create(GX_LIGHTID_1);
-    gMenuWork->touch = Touch_Create();
+    g_menu_work->states[STATES_SCREEN] = Ov007MenuState::create(0);
+    g_menu_work->states[STATES_STEP] = Ov007MenuState::create(-1);
+    g_menu_work->states[STATES_BUTTONS] = Ov007MenuState::create(1);
+    g_menu_work->cameras[0] = camera_create();
+    g_menu_work->cameras[1] = camera_create();
+    g_menu_work->lights[0] = light_create(GX_LIGHTID_0);
+    g_menu_work->lights[1] = light_create(GX_LIGHTID_1);
+    g_menu_work->touch = touch_create();
 
-    gMenuWork->pad = Ov007Pad::Create();
-    gMenuWork->tweens[0] = Tween_Create(&gMenuWork->tweenOut[0]);
-    gMenuWork->tweens[1] = Tween_Create(&gMenuWork->tweenOut[1]);
+    g_menu_work->pad = Ov007Pad::create();
+    g_menu_work->tweens[0] = tween_create(&g_menu_work->tween_out[0]);
+    g_menu_work->tweens[1] = tween_create(&g_menu_work->tween_out[1]);
 
-    gMenuWork->settings = (Ov007Settings *)MenuMem_Alloc(0, sizeof(Ov007Settings));
+    g_menu_work->settings = (Ov007Settings *)menu_mem_alloc(0, sizeof(Ov007Settings));
 
-    OS_GetOwnerInfo(ownerInfo);
-    language = ownerInfo[0];
+    OS_GetOwnerInfo(owner_info);
+    language = owner_info[0];
     switch (language) {
     case OS_LANGUAGE_JAPANESE:
     case OS_LANGUAGE_ENGLISH:
-        gMenuWork->settings->language = MENU_LANGUAGE_ENGLISH;
+        g_menu_work->settings->language = MENU_LANGUAGE_ENGLISH;
         break;
     case OS_LANGUAGE_FRENCH:
-        gMenuWork->settings->language = MENU_LANGUAGE_FRENCH;
+        g_menu_work->settings->language = MENU_LANGUAGE_FRENCH;
         break;
     case OS_LANGUAGE_GERMAN:
-        gMenuWork->settings->language = MENU_LANGUAGE_GERMAN;
+        g_menu_work->settings->language = MENU_LANGUAGE_GERMAN;
         break;
     case OS_LANGUAGE_ITALIAN:
-        gMenuWork->settings->language = MENU_LANGUAGE_ITALIAN;
+        g_menu_work->settings->language = MENU_LANGUAGE_ITALIAN;
         break;
     case OS_LANGUAGE_SPANISH:
-        gMenuWork->settings->language = MENU_LANGUAGE_SPANISH;
+        g_menu_work->settings->language = MENU_LANGUAGE_SPANISH;
         break;
     default:
-        gMenuWork->settings->language = MENU_LANGUAGE_DEFAULT;
+        g_menu_work->settings->language = MENU_LANGUAGE_DEFAULT;
         break;
     }
-    gMenuWork->modelReady = 0;
+    g_menu_work->model_ready = 0;
 }

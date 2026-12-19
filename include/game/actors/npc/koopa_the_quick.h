@@ -13,66 +13,66 @@
 struct daPly_c;
 
 struct daRNk_c : dEnemyBase_c {
-    dCcAc_c         mdCcAc_c;
-    dBgCh_Actr      mWithMeshClsn;
-    dExtAnmModel_c mAnmModel;
-    dExtShadowModel_c     mShadowModel;
-    s32             mState;
+    dCcAc_c         md_cc_ac_c;
+    dBgCh_Actr      m_with_mesh_clsn;
+    dExtAnmModel_c m_anm_model;
+    dExtShadowModel_c     m_shadow_model;
+    s32             m_state;
 
-    u8              mStep;
+    u8              m_step;
     u8  pad_391[0x3];
 
-    s32             mFlagID;
-    daPly_c *mPlayer;
+    s32             m_flag_id;
+    daPly_c *m_player;
 
-    Vector3         mSpawnPos;
+    Vector3         m_spawn_pos;
 
-    s16             mTargetAngleY;
-    s16             mUnusedAngle;
+    s16             m_target_angle_y;
+    s16             m_unused_angle;
 
-    u8              mHasPlayerUsedCannon;
+    u8              m_has_player_used_cannon;
 
-    u8              mPathPtToJumpAt1;
-    u8              mPathPtToJumpAt2;
+    u8              m_path_pt_to_jump_at1;
+    u8              m_path_pt_to_jump_at2;
 
-    u8              mPlayerWon;
+    u8              m_player_won;
 
-    s8              mTrackedStar;
+    s8              m_tracked_star;
     u8              mStarID;
 
-    u8              mFootstepDone;
+    u8              m_footstep_done;
 
-    u8              mRestartTalk;
-    u8              mHasFinished;
-    u8              mIsRacing;
-    u8              mIsTalkingToMario;
+    u8              m_restart_talk;
+    u8              m_has_finished;
+    u8              m_is_racing;
+    u8              m_is_talking_to_mario;
     u8  pad_3b7[0x1];
-    s32             mNumPathPts;
+    s32             m_num_path_pts;
 
-    s32             mCurPathPt;
+    s32             m_cur_path_pt;
 
-    Vector3         mPrevPathPt;
-    Vector3         mPathTarget;
-    PathPtr         mPathPtr;
+    Vector3         m_prev_path_pt;
+    Vector3         m_path_target;
+    PathPtr         m_path_ptr;
 
     virtual ~daRNk_c() {}
 
     int Behavior();
-    int CleanupResources();
-    int InitResources();
+    int cleanup_resources();
+    int init_resources();
     int Render();
 
-    void PlayFootsteps();
-    void BeginJump();
-    int DetectBowlingBall();
-    int FollowPath();
-    void StateAfterRace();
-    void StateStop();
-    void StateDecelerate();
-    void StateRace();
-    void StateShowInitText();
-    void StateWaitBeforeRace();
-    void UpdateModelAndShadow();
+    void play_footsteps();
+    void begin_jump();
+    int detect_bowling_ball();
+    int follow_path();
+    void state_after_race();
+    void state_stop();
+    void state_decelerate();
+    void state_race();
+    void state_show_init_text();
+    void state_wait_before_race();
+    void update_model_and_shadow();
 
     enum State {
         STATE_WAIT_FOR_PLAYER = 0,
@@ -84,6 +84,6 @@ struct daRNk_c : dEnemyBase_c {
     };
 };
 
-typedef char daRNk_c_size_must_be_0x3e0[sizeof(daRNk_c) == 0x3e0 ? 1 : -1];
+typedef char DaRNkCSizeMustBe0x3e0[sizeof(daRNk_c) == 0x3e0 ? 1 : -1];
 
 #endif

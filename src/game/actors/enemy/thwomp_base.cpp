@@ -16,8 +16,8 @@
 #include "game/actors/enemy/thwomp_states.h"
 
 enum {
-    kYoshiEggActorID = 9,
-    kDosunActorID = 0xa1, 
+    YOSHI_EGG_ACTOR_ID = 9,
+    DOSUN_ACTOR_ID = 0xa1, 
 };
 
 #define DSNBASE_RISE_TIME 40
@@ -30,25 +30,25 @@ enum {
 #define DSNBASE_SHADOW_ALPHA 0xf
 #define DSNBASE_KCL_SCALE 0x199
 
-void daDsnBase_c_EmitDeletingDestructor(daDsnBase_c *p) {
+void da_dsn_base_c_emit_deleting_destructor(daDsnBase_c *p) {
     delete p;
 }
 
-void daDsnBase_c_EmitDestructor(daDsnBase_c *p) {
+void da_dsn_base_c_emit_destructor(daDsnBase_c *p) {
     p->~daDsnBase_c();
 }
 
-int daDsnBase_c::WakeNearYoshiEgg() {
-    dActor_c *egg = ClosestWithActorID(kYoshiEggActorID);
+int daDsnBase_c::wake_near_yoshi_egg() {
+    dActor_c *egg = closest_with_actor_id(YOSHI_EGG_ACTOR_ID);
     if (egg != 0) {
-        Vector3 aimPos;
-        aimPos.x = mPos.x;
-        aimPos.y = mPos.y;
-        aimPos.z = mPos.z;
-        aimPos.y = aimPos.y + OnAimedAtWithEgg();
-        if (Vec3_Dist(&mPos, &egg->mPos) < (mClipRadius << 3)) {
-            if (!mMeshCollider.IsEnabled()) {
-                mMeshCollider.Enable(this);
+        Vector3 aim_pos;
+        aim_pos.x = m_pos.x;
+        aim_pos.y = m_pos.y;
+        aim_pos.z = m_pos.z;
+        aim_pos.y = aim_pos.y + on_aimed_at_with_egg();
+        if (vec3_dist(&m_pos, &egg->m_pos) < (m_clip_radius << 3)) {
+            if (!m_mesh_collider.is_enabled()) {
+                m_mesh_collider.Enable(this);
                 return 1;
             }
         }
@@ -56,174 +56,174 @@ int daDsnBase_c::WakeNearYoshiEgg() {
     return 0;
 }
 
-void daDsnBase_c::StateRecover() {
-    int timeLeft = DecIfAbove0_Byte(&mTimer);
-    if (timeLeft == 0) {
-        mState = DSN_STATE_RISE;
-        mTimer = DSNBASE_RISE_TIME;
+void daDsnBase_c::state_recover() {
+    int time_left = dec_if_above0_byte(&m_timer);
+    if (time_left == 0) {
+        m_state = DSN_STATE_RISE;
+        m_timer = DSNBASE_RISE_TIME;
     }
 }
 
-void daDsnBase_c::StateRest() {
-    if (DecIfAbove0_Byte(&mTimer) != 0)
+void daDsnBase_c::state_rest() {
+    if (dec_if_above0_byte(&m_timer) != 0)
         return;
-    mState = DSN_STATE_RECOVER;
-    unsigned int roll = RandomIntInternal(&gActorRng.value);
-    unsigned int rollHigh = roll >> 16;
-    mTimer = (rollHigh % DSNBASE_REST_RANGE + DSNBASE_REST_MIN);
+    m_state = DSN_STATE_RECOVER;
+    unsigned int roll = random_int_internal(&g_actor_rng.value);
+    unsigned int roll_high = roll >> 16;
+    m_timer = (roll_high % DSNBASE_REST_RANGE + DSNBASE_REST_MIN);
 }
 
-static inline int IsActorID(dActor_c *actor, int id) {
+static inline int is_actor_id(dActor_c *actor, int id) {
     return actor->actorID == id;
 }
 
-void daDsnBase_c::StateSlam() {
-    Vector3 dustPos;
-    Vector3 quakePos;
-    mSpeed.y = mSpeed.y - FX32_CONST(4);
-    mPos.y = mPos.y + mSpeed.y;
-    if (mPos.y > mGroundY)
+void daDsnBase_c::state_slam() {
+    Vector3 dust_pos;
+    Vector3 quake_pos;
+    m_speed.y = m_speed.y - FX32_CONST(4);
+    m_pos.y = m_pos.y + m_speed.y;
+    if (m_pos.y > m_ground_y)
         return;
-    mPos.y = mGroundY;
-    mSpeed.y = 0;
-    mState = DSN_STATE_REST;
-    mTimer = DSNBASE_REST_TIME;
-    if (IsActorID(this, kDosunActorID)) {
-        HugeLandingDust(true);
+    m_pos.y = m_ground_y;
+    m_speed.y = 0;
+    m_state = DSN_STATE_REST;
+    m_timer = DSNBASE_REST_TIME;
+    if (is_actor_id(this, DOSUN_ACTOR_ID)) {
+        huge_landing_dust(true);
     } else {
-        dustPos.x = mPos.x;
-        dustPos.y = mPos.y;
-        dustPos.z = mPos.z;
-        dustPos.y = dustPos.y + FX32_CONST(60);
-        Particle::System::NewSimple(kPtclGrindelLanding, dustPos.x, dustPos.y, dustPos.z);
+        dust_pos.x = m_pos.x;
+        dust_pos.y = m_pos.y;
+        dust_pos.z = m_pos.z;
+        dust_pos.y = dust_pos.y + FX32_CONST(60);
+        Particle::System::new_simple(PTCL_GRINDEL_LANDING, dust_pos.x, dust_pos.y, dust_pos.z);
     }
-    quakePos.x = mPos.x;
-    quakePos.y = mPos.y;
-    quakePos.z = mPos.z;
-    Earthquake(quakePos, FX32_CONST(2000));
-    PlayBank3SoundAt(NCS_SE_SCT_DSN_FALL, &mCamSpacePos);
+    quake_pos.x = m_pos.x;
+    quake_pos.y = m_pos.y;
+    quake_pos.z = m_pos.z;
+    earthquake(quake_pos, FX32_CONST(2000));
+    play_bank3_sound_at(NCS_SE_SCT_DSN_FALL, &m_cam_space_pos);
 }
 
-void daDsnBase_c::StateHover() {
-    int timeLeft = DecIfAbove0_Byte(&mTimer);
-    if (timeLeft == 0)
-        mState = DSN_STATE_SLAM;
+void daDsnBase_c::state_hover() {
+    int time_left = dec_if_above0_byte(&m_timer);
+    if (time_left == 0)
+        m_state = DSN_STATE_SLAM;
 }
 
-void daDsnBase_c::StateRise() {
-    mPos.y += FX32_CONST(10);
-    if (mPos.y < mRiseY)
+void daDsnBase_c::state_rise() {
+    m_pos.y += FX32_CONST(10);
+    if (m_pos.y < m_rise_y)
         return;
-    mPos.y = mRiseY;
-    mState = DSN_STATE_HOVER;
-    mTimer = (((unsigned int)RandomIntInternal(&gActorRng.value) >> 0x10) % DSNBASE_HOVER_RANGE + DSNBASE_HOVER_MIN);
+    m_pos.y = m_rise_y;
+    m_state = DSN_STATE_HOVER;
+    m_timer = (((unsigned int)random_int_internal(&g_actor_rng.value) >> 0x10) % DSNBASE_HOVER_RANGE + DSNBASE_HOVER_MIN);
 }
 
-void daDsnBase_c::UpdateDropShadow() {
-    int shadowDrop = FX32_CONST(32);
-    int heightAboveGround = mPos.y - mGroundY;
-    if (heightAboveGround <= FX32_CONST(20)) {
-        heightAboveGround = FX32_CONST(20);
-        shadowDrop = 0;
+void daDsnBase_c::update_drop_shadow() {
+    int shadow_drop = FX32_CONST(32);
+    int height_above_ground = m_pos.y - m_ground_y;
+    if (height_above_ground <= FX32_CONST(20)) {
+        height_above_ground = FX32_CONST(20);
+        shadow_drop = 0;
     }
-    int radius = FX_MUL(heightAboveGround, DSNBASE_SHADOW_GROW);
-    DsnBaseFileTable *files = mFileTable;
-    int scaleX = files->shadowExtentX - radius;
-    if (scaleX < FX32_CONST(10.0))
-        scaleX = FX32_CONST(10.0);
-    int scaleZ = files->shadowExtentZ - radius;
-    if (scaleZ < FX32_CONST(10.0))
-        scaleZ = FX32_CONST(10.0);
-    mClipRadius = heightAboveGround + FX32_CONST(140);
+    int radius = FX_MUL(height_above_ground, DSNBASE_SHADOW_GROW);
+    DsnBaseFileTable *files = m_file_table;
+    int scale_x = files->shadow_extent_x - radius;
+    if (scale_x < FX32_CONST(10.0))
+        scale_x = FX32_CONST(10.0);
+    int scale_z = files->shadow_extent_z - radius;
+    if (scale_z < FX32_CONST(10.0))
+        scale_z = FX32_CONST(10.0);
+    m_clip_radius = height_above_ground + FX32_CONST(140);
     {
-        int clamped = mClipRadius;
+        int clamped = m_clip_radius;
         if (clamped < FX32_CONST(512))
             clamped = FX32_CONST(512);
-        mClipRadius = clamped;
+        m_clip_radius = clamped;
     }
-    mClipRadius >>= 3;
-    mShadowMtx = mModel.mat4x3;
-    mShadowMtx.t.x = mPos.x >> 3;
-    mShadowMtx.t.y = (mPos.y - shadowDrop) >> 3;
-    mShadowMtx.t.z = mPos.z >> 3;
-    DropShadowScaleXYZ(mShadowModel, mShadowMtx, scaleX, heightAboveGround + FX32_CONST(40), scaleZ, DSNBASE_SHADOW_ALPHA);
+    m_clip_radius >>= 3;
+    m_shadow_mtx = m_model.mat4x3;
+    m_shadow_mtx.t.x = m_pos.x >> 3;
+    m_shadow_mtx.t.y = (m_pos.y - shadow_drop) >> 3;
+    m_shadow_mtx.t.z = m_pos.z >> 3;
+    drop_shadow_scale_xyz(m_shadow_model, m_shadow_mtx, scale_x, height_above_ground + FX32_CONST(40), scale_z, DSNBASE_SHADOW_ALPHA);
 }
 
-int daDsnBase_c::CleanupResources() {
+int daDsnBase_c::cleanup_resources() {
     DsnBaseFileTable *files;
-    if (mMeshCollider.IsEnabled())
-        mMeshCollider.Disable();
-    files = mFileTable;
+    if (m_mesh_collider.is_enabled())
+        m_mesh_collider.disable();
+    files = m_file_table;
     files->model->Release();
-    files = mFileTable;
+    files = m_file_table;
     files->collision->Release();
-    files = mFileTable;
+    files = m_file_table;
     if (files->texAnim != 0)
         files->texAnim->Release();
     return 1;
 }
 
 int daDsnBase_c::Render() {
-    DsnBaseFileTable *files = mFileTable;
+    DsnBaseFileTable *files = m_file_table;
     if (files->texAnim != 0)
-        mTextureSequence.Update(mModel.data);
-    mModel.Render(0);
+        m_texture_sequence.Update(m_model.data);
+    m_model.Render(0);
     return 1;
 }
 
 s32 daDsnBase_c::Init() {
-    Vector3 probePos;
-    BMD_File *bmd;
-    KCL_File *kcl;
+    Vector3 probe_pos;
+    BMDFile *bmd;
+    KCLFile *kcl;
     DsnBaseFileTable *files;
-    CLPS_Block *clps;
+    CLPSBlock *clps;
     SharedFilePtr *texAnim;
 
-    files = mFileTable;
-    bmd = dExtSimpleModel_c::LoadFile(*files->model);
-    mModel.SetFile(bmd, 1, -1);
-    UpdateModelPosAndRotY();
-    UpdateClsnPosAndRot();
+    files = m_file_table;
+    bmd = dExtSimpleModel_c::load_file(*files->model);
+    m_model.set_file(bmd, 1, -1);
+    update_model_pos_and_rot_y();
+    update_clsn_pos_and_rot();
 
-    files = mFileTable;
-    kcl = dBgW_Kc::LoadFile(*files->collision);
+    files = m_file_table;
+    kcl = dBgW_Kc::load_file(*files->collision);
     clps = files->clps;
-    mMeshCollider.SetFile(kcl, mClsnMat, DSNBASE_KCL_SCALE, mAngle.y, *clps);
-    mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosAndAngs);
-    mMeshCollider.Enable(this);
+    m_mesh_collider.set_file(kcl, m_clsn_mat, DSNBASE_KCL_SCALE, m_angle.y, *clps);
+    m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_and_angs);
+    m_mesh_collider.Enable(this);
 
-    texAnim = mFileTable->texAnim;
+    texAnim = m_file_table->texAnim;
     if (texAnim != 0) {
-        dExtAnmTexPat_c::LoadFile(*texAnim);
-        files = mFileTable;
-        dExtAnmTexPat_c::Prepare(*(BMD_File *)files->model->filePtr,
-                                 *(BTP_File *)files->texAnim->filePtr);
-        files = mFileTable;
+        dExtAnmTexPat_c::load_file(*texAnim);
+        files = m_file_table;
+        dExtAnmTexPat_c::prepare(*(BMDFile *)files->model->file_ptr,
+                                 *(BTPFile *)files->texAnim->file_ptr);
+        files = m_file_table;
         texAnim = files->texAnim;
-        mTextureSequence.SetFile(*(BTP_File *)texAnim->filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+        m_texture_sequence.set_file(*(BTPFile *)texAnim->file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
     }
 
-    if (!mShadowModel.InitCuboid())
+    if (!m_shadow_model.init_cuboid())
         return 0;
 
-    probePos.x = mPos.x;
-    probePos.y = mPos.y;
-    probePos.z = mPos.z;
-    probePos.y = probePos.y + FX32_CONST(50);
+    probe_pos.x = m_pos.x;
+    probe_pos.y = m_pos.y;
+    probe_pos.z = m_pos.z;
+    probe_pos.y = probe_pos.y + FX32_CONST(50);
     {
         dBgCh_Gnd ground;
-        ground.SetObjAndPos(probePos, 0);
-        mGroundY = probePos.y;
-        if (ground.DetectClsn())
-            mGroundY = ground.clsnY;
+        ground.set_obj_and_pos(probe_pos, 0);
+        m_ground_y = probe_pos.y;
+        if (ground.detect_clsn())
+            m_ground_y = ground.clsn_y;
 
-        mRiseY = mPos.y + FX32_CONST(400);
-        mPos.y = mGroundY;
-        mTimer = DSNBASE_RISE_TIME;
-        mVertAccel = -FX32_CONST(4);
-        mTerminalVelocity = -FX32_CONST(60);
-        mHorzSpeed = FX32_CONST(12);
-        mLandCount = 0;
+        m_rise_y = m_pos.y + FX32_CONST(400);
+        m_pos.y = m_ground_y;
+        m_timer = DSNBASE_RISE_TIME;
+        m_vert_accel = -FX32_CONST(4);
+        m_terminal_velocity = -FX32_CONST(60);
+        m_horz_speed = FX32_CONST(12);
+        m_land_count = 0;
     }
     return 1;
 }

@@ -26,192 +26,192 @@
 #define OBJ_MARUTA_ROLL_SOUND_PHASE 0x210
 #define MFLAG_OFF_SCREEN 0x8
 
-enum daObjMaruta_c_ActorId {
+enum DaObjMarutaCActorId {
     ACTOR_HM_MARUTA = 102,
     ACTOR_PLAYER = 191,
 };
 
-void PlayBank3SoundAtPosition(unsigned int a, const Vector3 *b);
+void play_bank3_sound_at_position(unsigned int a, const Vector3 *b);
 extern "C" int AngleDiff(int a, int b);
 
-void daObjMaruta_c_EmitDeletingDestructor(daObjMaruta_c *p) {
+void da_obj_maruta_c_emit_deleting_destructor(daObjMaruta_c *p) {
     delete p;
 }
 
-void daObjMaruta_c_EmitDestructor(daObjMaruta_c *p) {
+void da_obj_maruta_c_emit_destructor(daObjMaruta_c *p) {
     p->~daObjMaruta_c();
 }
 
-void daObjMaruta_c::OnHitByMegaChar(daPly_c &player) {
-    player.IncMegaKillCount();
-    PlayBank3SoundAtPosition(NCS_SE_SCT_HIT_LARGE, &mCamSpacePos);
-    KillByMegaChar(player);
+void daObjMaruta_c::on_hit_by_mega_char(daPly_c &player) {
+    player.inc_mega_kill_count();
+    play_bank3_sound_at_position(NCS_SE_SCT_HIT_LARGE, &m_cam_space_pos);
+    kill_by_mega_char(player);
 }
 
-void daObjMaruta_c::UpdateModelTransform() {
-    Matrix4x3_FromRotationXYZExt(&mModel.mat4x3, mAngle.x, mAngle.y, mAngle.z);
-    mModel.mat4x3.t.x = mPos.x >> 3;
-    mModel.mat4x3.t.y = mPos.y >> 3;
-    mModel.mat4x3.t.z = mPos.z >> 3;
+void daObjMaruta_c::update_model_transform() {
+    matrix4_x3_from_rotation_xyz_ext(&m_model.mat4x3, m_angle.x, m_angle.y, m_angle.z);
+    m_model.mat4x3.t.x = m_pos.x >> 3;
+    m_model.mat4x3.t.y = m_pos.y >> 3;
+    m_model.mat4x3.t.z = m_pos.z >> 3;
 }
 
-int daObjMaruta_c::CleanupResourcesFrom(ResourceDescriptor *arg) {
-    if (mMeshCollider.IsEnabled())
-        mMeshCollider.Disable();
+int daObjMaruta_c::cleanup_resources_from(ResourceDescriptor *arg) {
+    if (m_mesh_collider.is_enabled())
+        m_mesh_collider.disable();
     arg->model->Release();
     arg->collision->Release();
     return 1;
 }
 
 s32 daObjMaruta_c::Render() {
-    mModel.Render(0);
+    m_model.Render(0);
     return 1;
 }
 
-static inline int IsActorID(dActor_c *actor, int id) {
+static inline int is_actor_id(dActor_c *actor, int id) {
     return actor->actorID == id;
 }
 
-int daObjMaruta_c::UpdateRolling(const int *maxDist) {
+int daObjMaruta_c::update_rolling(const int *max_dist) {
     Vector3 offset;
     int len;
     int ang;
     s16 v;
     int horz;
 
-    if (UpdateKillByMegaChar(OBJ_MARUTA_MEGA_KILL_ANGLE, 0, 0, 0) != 0)
+    if (update_kill_by_mega_char(OBJ_MARUTA_MEGA_KILL_ANGLE, 0, 0, 0) != 0)
         return 1;
-    if ((int)((mFlags & MFLAG_OFF_SCREEN) != 0) != 0)
+    if ((int)((m_flags & MFLAG_OFF_SCREEN) != 0) != 0)
         return 1;
 
-    if (mHitByPlayer == 0) {
-        if (DecIfAbove0_Byte(&mHitTimer)) {
-            if (mRollAngVel > 0) {
-                mRollAngVel -= OBJ_MARUTA_ROLL_STEP;
+    if (m_hit_by_player == 0) {
+        if (dec_if_above0_byte(&m_hit_timer)) {
+            if (m_roll_ang_vel > 0) {
+                m_roll_ang_vel -= OBJ_MARUTA_ROLL_STEP;
             } else {
-                mRollAngVel += OBJ_MARUTA_ROLL_STEP;
+                m_roll_ang_vel += OBJ_MARUTA_ROLL_STEP;
             }
-            v = mRollAngVel;
+            v = m_roll_ang_vel;
             if (v <= OBJ_MARUTA_ROLL_STEP && v >= -OBJ_MARUTA_ROLL_STEP)
-                mRollAngVel = 0;
+                m_roll_ang_vel = 0;
         } else {
-            v = mRollAngVel;
+            v = m_roll_ang_vel;
             if (v != OBJ_MARUTA_ROLL_IDLE) {
                 if (v > OBJ_MARUTA_ROLL_IDLE) {
-                    mRollAngVel -= OBJ_MARUTA_ROLL_STEP;
+                    m_roll_ang_vel -= OBJ_MARUTA_ROLL_STEP;
                 } else {
-                    mRollAngVel += OBJ_MARUTA_ROLL_STEP;
+                    m_roll_ang_vel += OBJ_MARUTA_ROLL_STEP;
                 }
-                v = mRollAngVel;
+                v = m_roll_ang_vel;
                 if (v < OBJ_MARUTA_ROLL_IDLE + OBJ_MARUTA_ROLL_STEP && v > OBJ_MARUTA_ROLL_IDLE - OBJ_MARUTA_ROLL_STEP)
-                    mRollAngVel = DEG(1.40625);
+                    m_roll_ang_vel = DEG(1.40625);
             }
         }
-        if (Vec3_Dist(&mPos, &mRestPos) < FX32_CONST(2))
-            mRollAngVel = 0;
+        if (vec3_dist(&m_pos, &m_rest_pos) < FX32_CONST(2))
+            m_roll_ang_vel = 0;
     } else {
-        horz = Vec3_HorzAngle(&mPos, &mHitPos);
-        AngleDiff(horz, mAngle.y);
-        ang = AngleDiff(horz, mAngle.y);
+        horz = vec3_horz_angle(&m_pos, &m_hit_pos);
+        AngleDiff(horz, m_angle.y);
+        ang = AngleDiff(horz, m_angle.y);
         if (ang > DEG(90)) {
-            mRollAngVel -= OBJ_MARUTA_ROLL_STEP;
+            m_roll_ang_vel -= OBJ_MARUTA_ROLL_STEP;
         } else {
-            mRollAngVel += OBJ_MARUTA_ROLL_STEP;
+            m_roll_ang_vel += OBJ_MARUTA_ROLL_STEP;
         }
-        v = mRollAngVel;
+        v = m_roll_ang_vel;
         if (v < -OBJ_MARUTA_ROLL_MAX)
             v = -OBJ_MARUTA_ROLL_MAX;
         else if (v > OBJ_MARUTA_ROLL_MAX)
             v = OBJ_MARUTA_ROLL_MAX;
-        mRollAngVel = v;
+        m_roll_ang_vel = v;
     }
 
     {
-        int d = mRollAngVel;
-        mHorzSpeed = (d / 64) << 12;
+        int d = m_roll_ang_vel;
+        m_horz_speed = (d / 64) << 12;
     }
-    UpdatePos(0);
-    Vec3_Sub(&offset, &mPos, &mRestPos);
+    update_pos(0);
+    vec3_sub(&offset, &m_pos, &m_rest_pos);
     len = VEC_Mag(&offset);
-    ang = Vec3_HorzAngle(&mPos, &mRestPos);
-    ang = AngleDiff(ang, mAngle.y);
+    ang = vec3_horz_angle(&m_pos, &m_rest_pos);
+    ang = AngleDiff(ang, m_angle.y);
     if (ang >= DEG(178.59375))
         ang = DEG(180);
     if (ang <= DEG(1.40625))
         ang = 0;
-    if (len > *maxDist) {
-        mPos.x = mPrevPos.x;
-        mPos.y = mPrevPos.y;
-        mPos.z = mPrevPos.z;
+    if (len > *max_dist) {
+        m_pos.x = m_prev_pos.x;
+        m_pos.y = m_prev_pos.y;
+        m_pos.z = m_prev_pos.z;
     }
-    if (ang == mPathAngDiff || ang == DEG(180)) {
-        mPos.x = mPrevPos.x;
-        mPos.y = mPrevPos.y;
-        mPos.z = mPrevPos.z;
-        mHitTimer = OBJ_MARUTA_UPDATE_ROLLING_HIT_TIMER_FRAMES;
+    if (ang == m_path_ang_diff || ang == DEG(180)) {
+        m_pos.x = m_prev_pos.x;
+        m_pos.y = m_prev_pos.y;
+        m_pos.z = m_prev_pos.z;
+        m_hit_timer = OBJ_MARUTA_UPDATE_ROLLING_HIT_TIMER_FRAMES;
     }
-    mAngle.x += mRollAngVel;
-    if ((mAngle.x & OBJ_MARUTA_ROLL_PHASE_MASK) < OBJ_MARUTA_ROLL_SOUND_PHASE && mRollAngVel != 0) {
-        if (mSoundTimer == 0) {
-            Sound::PlayBank3(NCS_SE_SCT_LOGROLL, mCamSpacePos);
-            mSoundTimer = OBJ_MARUTA_UPDATE_ROLLING_SOUND_TIMER_FRAMES;
+    m_angle.x += m_roll_ang_vel;
+    if ((m_angle.x & OBJ_MARUTA_ROLL_PHASE_MASK) < OBJ_MARUTA_ROLL_SOUND_PHASE && m_roll_ang_vel != 0) {
+        if (m_sound_timer == 0) {
+            Sound::play_bank3(NCS_SE_SCT_LOGROLL, m_cam_space_pos);
+            m_sound_timer = OBJ_MARUTA_UPDATE_ROLLING_SOUND_TIMER_FRAMES;
         }
     } else {
-        DecIfAbove0_Short(&mSoundTimer);
+        dec_if_above0_short(&m_sound_timer);
     }
-    UpdateModelTransform();
+    update_model_transform();
     {
-        if (IsActorID(this, ACTOR_HM_MARUTA)) {
-            if (IsClsnInRangeOnScreen(0, 0) != 0)
-                UpdateClsnPosAndRot();
+        if (is_actor_id(this, ACTOR_HM_MARUTA)) {
+            if (is_clsn_in_range_on_screen(0, 0) != 0)
+                update_clsn_pos_and_rot();
         } else {
-            if (IsClsnInRange(0, 0) != 0)
-                UpdateClsnPosAndRot();
+            if (is_clsn_in_range(0, 0) != 0)
+                update_clsn_pos_and_rot();
         }
     }
-    mHitByPlayer = 0;
+    m_hit_by_player = 0;
     return 1;
 }
 
-int daObjMaruta_c::InitResourcesFrom(ResourceDescriptor *arg) {
+int daObjMaruta_c::init_resources_from(ResourceDescriptor *arg) {
     struct Vector3 d;
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(*arg->model), 1, -1);
-    UpdateModelTransform();
-    UpdateClsnPosAndRot();
-    mMeshCollider.SetFile(dBgW_Kc::LoadFile(*arg->collision), mClsnMat, FX32_CONST(1.0), mAngle.y,
+    m_model.set_file(dExtSimpleModel_c::load_file(*arg->model), 1, -1);
+    update_model_transform();
+    update_clsn_pos_and_rot();
+    m_mesh_collider.set_file(dBgW_Kc::load_file(*arg->collision), m_clsn_mat, FX32_CONST(1.0), m_angle.y,
                           *(arg->clps));
-    mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithVelocity);
-    mMeshCollider.SetStoodOnCallback(&daObjMaruta_c::StoodOnCallback);
-    mRestPos.x = mPos.x;
-    mRestPos.y = mPos.y;
-    mRestPos.z = mPos.z;
-    Vec3_Sub(&d, &mPos, &mRestPos);
+    m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_with_velocity);
+    m_mesh_collider.set_stood_on_callback(&daObjMaruta_c::StoodOnCallback);
+    m_rest_pos.x = m_pos.x;
+    m_rest_pos.y = m_pos.y;
+    m_rest_pos.z = m_pos.z;
+    vec3_sub(&d, &m_pos, &m_rest_pos);
     VEC_Mag(&d);
-    mPathAngDiff = AngleDiff(Vec3_HorzAngle(&mPos, &mRestPos), mAngle.y);
+    m_path_ang_diff = AngleDiff(vec3_horz_angle(&m_pos, &m_rest_pos), m_angle.y);
     return 1;
 }
 
-static inline int IsPlayerActor(dActor_c *actor) {
+static inline int is_player_actor(dActor_c *actor) {
     return actor->actorID == ACTOR_PLAYER;
 }
 
-void daObjMaruta_c::HandlePlayerContact(dActor_c *other) {
+void daObjMaruta_c::handle_player_contact(dActor_c *other) {
     int half;
 
-    if (IsPlayerActor(other)) {
-        Vector3 *position = &other->mPos;
-        mHitPos = *position;
-        mHitByPlayer = 1;
-        mHitTimer = OBJ_MARUTA_HANDLE_PLAYER_CONTACT_HIT_TIMER_FRAMES;
+    if (is_player_actor(other)) {
+        Vector3 *position = &other->m_pos;
+        m_hit_pos = *position;
+        m_hit_by_player = 1;
+        m_hit_timer = OBJ_MARUTA_HANDLE_PLAYER_CONTACT_HIT_TIMER_FRAMES;
 
-        half = mHorzSpeed >> 1;
-        position->x += FX_MUL(half, FX_SinIdx((u16)mAngle.y >> 4));
-        position->z += FX_MUL(half, FX_CosIdx((u16)mAngle.y >> 4));
+        half = m_horz_speed >> 1;
+        position->x += FX_MUL(half, FX_SinIdx((u16)m_angle.y >> 4));
+        position->z += FX_MUL(half, FX_CosIdx((u16)m_angle.y >> 4));
     }
 }
 
 #pragma long_calls on
 void daObjMaruta_c::StoodOnCallback(dBgW *collider, dActor_c *log, dActor_c *other) {
-    static_cast<daObjMaruta_c *>(log)->HandlePlayerContact(other);
+    static_cast<daObjMaruta_c *>(log)->handle_player_contact(other);
 }
 #pragma long_calls off

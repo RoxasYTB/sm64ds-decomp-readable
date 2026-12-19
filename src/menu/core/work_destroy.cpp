@@ -13,95 +13,95 @@
 #include "menu/doodle/doodle_stage.h"
 #include "menu/core/menu_touch_input.h"
 
-void Work_Destroy(void) {
+void work_destroy(void) {
     int i;
 
-    if (gMenuWork->states[STATES_SCREEN] != 0) {
-        MenuState_Free(gMenuWork->states[STATES_SCREEN]);
-        gMenuWork->states[STATES_SCREEN] = 0;
+    if (g_menu_work->states[STATES_SCREEN] != 0) {
+        menu_state_free(g_menu_work->states[STATES_SCREEN]);
+        g_menu_work->states[STATES_SCREEN] = 0;
     }
-    if (gMenuWork->states[STATES_STEP] != 0) {
-        MenuState_Free(gMenuWork->states[STATES_STEP]);
-        gMenuWork->states[STATES_STEP] = 0;
+    if (g_menu_work->states[STATES_STEP] != 0) {
+        menu_state_free(g_menu_work->states[STATES_STEP]);
+        g_menu_work->states[STATES_STEP] = 0;
     }
-    if (gMenuWork->states[STATES_BUTTONS] != 0) {
-        MenuState_Free(gMenuWork->states[STATES_BUTTONS]);
-        gMenuWork->states[STATES_BUTTONS] = 0;
+    if (g_menu_work->states[STATES_BUTTONS] != 0) {
+        menu_state_free(g_menu_work->states[STATES_BUTTONS]);
+        g_menu_work->states[STATES_BUTTONS] = 0;
     }
-    if (gMenuWork->cameras[0] != 0) {
-        Camera_Destroy(gMenuWork->cameras[0]);
-        gMenuWork->cameras[0] = 0;
+    if (g_menu_work->cameras[0] != 0) {
+        camera_destroy(g_menu_work->cameras[0]);
+        g_menu_work->cameras[0] = 0;
     }
-    if (gMenuWork->cameras[1] != 0) {
-        Camera_Destroy(gMenuWork->cameras[1]);
-        gMenuWork->cameras[1] = 0;
+    if (g_menu_work->cameras[1] != 0) {
+        camera_destroy(g_menu_work->cameras[1]);
+        g_menu_work->cameras[1] = 0;
     }
-    if (gMenuWork->lights[0] != 0) {
-        Light_Free(gMenuWork->lights[0]);
-        gMenuWork->lights[0] = 0;
+    if (g_menu_work->lights[0] != 0) {
+        light_free(g_menu_work->lights[0]);
+        g_menu_work->lights[0] = 0;
     }
-    if (gMenuWork->lights[1] != 0) {
-        Light_Free(gMenuWork->lights[1]);
-        gMenuWork->lights[1] = 0;
+    if (g_menu_work->lights[1] != 0) {
+        light_free(g_menu_work->lights[1]);
+        g_menu_work->lights[1] = 0;
     }
-    if (gMenuWork->touch != 0) {
-        Touch_Destroy(gMenuWork->touch);
-        gMenuWork->touch = 0;
+    if (g_menu_work->touch != 0) {
+        touch_destroy(g_menu_work->touch);
+        g_menu_work->touch = 0;
     }
-    if (gMenuWork->pad != 0) {
-        Pad_Free(gMenuWork->pad);
-        gMenuWork->pad = 0;
+    if (g_menu_work->pad != 0) {
+        pad_free(g_menu_work->pad);
+        g_menu_work->pad = 0;
     }
-    if (gMenuWork->tweens[0] != 0) {
-        Tween_Free(gMenuWork->tweens[0]);
-        gMenuWork->tweens[0] = 0;
+    if (g_menu_work->tweens[0] != 0) {
+        tween_free(g_menu_work->tweens[0]);
+        g_menu_work->tweens[0] = 0;
     }
-    if (gMenuWork->tweens[1] != 0) {
-        Tween_Free(gMenuWork->tweens[1]);
-        gMenuWork->tweens[1] = 0;
+    if (g_menu_work->tweens[1] != 0) {
+        tween_free(g_menu_work->tweens[1]);
+        g_menu_work->tweens[1] = 0;
     }
-    if (gMenuWork->settings != 0) {
-        MenuMem_Free(gMenuWork->settings);
-        gMenuWork->settings = 0;
+    if (g_menu_work->settings != 0) {
+        menu_mem_free(g_menu_work->settings);
+        g_menu_work->settings = 0;
     }
 
     for (i = 0; i < MENU_TEXTURE_COUNT; i++) {
-        if (gMenuWork->textures[i] != 0) {
-            gMenuWork->textures[i]->FreeRecord();
-            gMenuWork->textures[i] = 0;
+        if (g_menu_work->textures[i] != 0) {
+            g_menu_work->textures[i]->free_record();
+            g_menu_work->textures[i] = 0;
         }
     }
 
-    FileCache_Release(FILE_SLOT_MENU_TEXTURES);
+    file_cache_release(FILE_SLOT_MENU_TEXTURES);
 
-    if (gMenuWork->paletteState != 0) {
-        MenuState_Free(gMenuWork->paletteState);
-        gMenuWork->paletteState = 0;
+    if (g_menu_work->palette_state != 0) {
+        menu_state_free(g_menu_work->palette_state);
+        g_menu_work->palette_state = 0;
     }
 
     for (i = 0; i < 3; i++) {
-        if (gMenuWork->paletteBufs[i] != 0) {
-            PaletteBuf_Free(gMenuWork->paletteBufs[i]);
-            gMenuWork->paletteBufs[i] = 0;
+        if (g_menu_work->palette_bufs[i] != 0) {
+            palette_buf_free(g_menu_work->palette_bufs[i]);
+            g_menu_work->palette_bufs[i] = 0;
         }
     }
 
     for (i = 0; i < MENU_ITEM_VIEW_COUNT; i++) {
-        if (gMenuWork->itemViews[i] != 0) {
-            gMenuWork->itemViews[i]->Destroy();
-            gMenuWork->itemViews[i] = 0;
+        if (g_menu_work->item_views[i] != 0) {
+            g_menu_work->item_views[i]->destroy();
+            g_menu_work->item_views[i] = 0;
         }
     }
 
-    Work_DestroyDisplay();
-    FigureScene_Destroy();
-    PickerScene_Destroy();
-    MeshScene_Destroy();
+    work_destroy_display();
+    figure_scene_destroy();
+    picker_scene_destroy();
+    mesh_scene_destroy();
 
-    if (gMenuWork == 0) {
+    if (g_menu_work == 0) {
         return;
     }
 
-    MenuMem_Free(gMenuWork);
-    gMenuWork = 0;
+    menu_mem_free(g_menu_work);
+    g_menu_work = 0;
 }

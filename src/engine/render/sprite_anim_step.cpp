@@ -1,22 +1,22 @@
 #include "engine/render/sprite_animation.h"
 #include "engine/task/frame_counters.h"
 
-void OamAnimation_Update(struct OamAnimation *anim) {
+void oam_animation_update(struct OamAnimation *anim) {
     if (anim->enabled == 0)
         return;
 
-    anim->elapsed += gFrameStep;
+    anim->elapsed += g_frame_step;
 
-    if (anim->elapsed < anim->frameDuration)
+    if (anim->elapsed < anim->frame_duration)
         return;
 
     anim->elapsed = 0;
 
-    if (OamAnimation_SetFrame(anim, anim->frame + 1) != 0)
+    if (oam_animation_set_frame(anim, anim->frame + 1) != 0)
         return;
 
     if (anim->loops == 0) {
-        OamAnimation_Restart(anim);
+        oam_animation_restart(anim);
         return;
     }
 
@@ -26,5 +26,5 @@ void OamAnimation_Update(struct OamAnimation *anim) {
     }
 
     anim->loops -= 1;
-    OamAnimation_Restart(anim);
+    oam_animation_restart(anim);
 }

@@ -5,42 +5,42 @@
 #include "engine/math/vector_2d.h"
 
 struct cMgSmartball_slot_c : cMgSmartball_object_c {
-    virtual void SaveSnapshot();
+    virtual void save_snapshot();
     virtual void Update();
-    virtual void RestoreInitial();
+    virtual void restore_initial();
     cMgSmartball_slot_c(dScMgSmartball_c *manager, int index, Vector2 pos);
     ~cMgSmartball_slot_c() {}
 
-    int  ReelsStopped();
-    void BeginStop();
-    void StartSpin();
-    void UpdateSpin();
+    int  reels_stopped();
+    void begin_stop();
+    void start_spin();
+    void update_spin();
 
-    Vector2 mReelOffset[3];
+    Vector2 m_reel_offset[3];
 
-    Vector2 mReelVel[3];
+    Vector2 m_reel_vel[3];
 
-    s32 mReelStopCount[3]; 
+    s32 m_reel_stop_count[3]; 
 
-    u8  mReelStopping[3]; 
+    u8  m_reel_stopping[3]; 
 
-    u8  mIsSpinning;    
+    u8  m_is_spinning;    
 
-    u8  mIsSpeedingUp;  
+    u8  m_is_speeding_up;  
 
-    u8  mIsSlowingDown; 
+    u8  m_is_slowing_down; 
 
     u8  pad_076[2];
 
-    s32 mSpinsQueued;  
+    s32 m_spins_queued;  
 
-    s32 mSpinCooldown; 
+    s32 m_spin_cooldown; 
 
-    s32 mSpinTimer;    
+    s32 m_spin_timer;    
 
-    s32 mSoundHandle;  
+    s32 m_sound_handle;  
 };
 
-typedef char cMgSmartball_slot_c_size_must_be_0x88[sizeof(cMgSmartball_slot_c) == 0x88 ? 1 : -1];
+typedef char CMgSmartballSlotCSizeMustBe0x88[sizeof(cMgSmartball_slot_c) == 0x88 ? 1 : -1];
 
 #endif

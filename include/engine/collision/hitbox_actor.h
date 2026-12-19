@@ -12,15 +12,15 @@ struct dCcAc_c : dCc_c {
     dActor_c *owner;
 
     virtual ~dCcAc_c();
-    virtual Vector3 &GetPos();
-    virtual u32 GetOwnerID();
+    virtual Vector3 &get_pos();
+    virtual u32 get_owner_id();
 
     dCcAc_c();
 
-    void Init(dActor_c *actor, fx32 radius, fx32 height, u32 flags, u32 vulnFlags);
+    void Init(dActor_c *actor, fx32 radius, fx32 height, u32 flags, u32 vuln_flags);
 };
 
-typedef char dCcAc_c_size_must_be_0x34[
+typedef char DCcAcCSizeMustBe0x34[
     sizeof(dCcAc_c) == 0x34 ? 1 : -1];
 
 #else
@@ -32,7 +32,7 @@ struct dCcAc_c {
 
 typedef struct dCcAc_c dCcAc_c;
 
-typedef char dCcAc_c_size_must_be_0x34[sizeof(struct dCcAc_c) == 0x34 ? 1 : -1];
+typedef char DCcAcCSizeMustBe0x34[sizeof(struct dCcAc_c) == 0x34 ? 1 : -1];
 
 #endif
 

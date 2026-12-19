@@ -11,80 +11,80 @@ enum {
     ASSET_WATER_LAND_ICL_BIN = 0x07f7,
 };
 
-extern const u16 sWhirlpoolBtaKeyRotations[2];
-extern const u16 sWaterLandArea0TexAnimRotations[2];
-extern const fx32 sWaterLandArea0TexAnimScales[1];
-extern const fx32 sWaterLandArea1TexAnimScales[1];
-extern const u16 sWaterLandArea1TexAnimRotations[2];
-extern const fx32 sWhirlpoolBtaKeyScales[2];
-extern const BTAMaterialRecord sWaterLandArea0TexAnimMaterials[2];
-extern const BTAMaterialRecord sWhirlpoolBtaMaterials[2];
-extern const BTAMaterialRecord sWaterLandArea1TexAnimMaterials[2];
-extern const fx32 sWhirlpoolBtaKeyTranslations[30];
-extern const fx32 sWaterLandArea0TexAnimTranslations[91];
-extern const fx32 sWaterLandArea1TexAnimTranslations[273];
-extern u16 sWaterLandMinimapTiles[2];
-extern u32 sWaterLandStarCamera[1];
-extern ObjTable sWaterLandObjTable;
-extern char sWhirlpoolMaterialName[8];
-extern ObjTable sWaterLandArea1ObjTable;
-extern ObjTable sWaterLandArea0ObjTable;
-extern char sWhirlpool1MaterialName[12];
-extern DoorEntry sWaterLandDoors[1];
-extern ExitEntry sWaterLandExits[1];
-extern ViewEntry sWaterLandViews[1];
-extern char sWaterLandArea0TexAnimMaterialName1[16];
-extern char sWaterLandArea1TexAnimMaterialName1[16];
-extern char sWaterLandArea0TexAnimMaterialName0[16];
-extern char sWaterLandArea1TexAnimMaterialName0[16];
-extern StandardEntry sWaterLandArea0Star6Objects[1];
-extern StandardEntry sWaterLandArea0Star7Objects[1];
-extern StandardEntry sWaterLandArea1Star3Objects[1];
-extern StandardEntry sWaterLandArea0Star2Objects[1];
-extern FogEntry sWaterLandFog[2];
-extern StandardEntry sWaterLandArea0Star4Objects[1];
-extern StandardEntry sWaterLandArea0Star5Objects[1];
-extern StandardEntry sWaterLandArea0Star3Objects[1];
-extern ObjSubTable sWaterLandArea1ObjSubTables[3];
-extern BTA_File sWaterLandArea0TexAnim;
-extern Area sWaterLandAreas[2];
-extern BTA_File sWaterLandArea1TexAnim;
-extern BTA_File sWhirlpoolBta;
-extern LevelRec sWaterLandLevelInfo;
-extern CLPS_Block sObjWlKoopaShutterClps;
-extern ObjSubTable sWaterLandArea0ObjSubTables[8];
-extern CLPS_Block64 sObjWlSubmarineClps;
-extern ObjSubTable sWaterLandObjSubTables[9];
-extern StandardEntry sWaterLandEntrances[5];
-extern struct PathDef sWaterLandPaths[14];
-extern CLPS_Block160 sWaterLandClps;
-extern PathNode sWaterLandPathNodes[45];
-extern StandardEntry sWaterLandArea0Objects[26];
-extern SimpleEntry sWaterLandArea1SimpleObjects[54];
-extern SimpleEntry sWaterLandArea0SimpleObjects[56];
-extern StandardEntry sWaterLandArea1Objects[45];
+extern const u16 s_whirlpool_bta_key_rotations[2];
+extern const u16 s_water_land_area0_tex_anim_rotations[2];
+extern const fx32 s_water_land_area0_tex_anim_scales[1];
+extern const fx32 s_water_land_area1_tex_anim_scales[1];
+extern const u16 s_water_land_area1_tex_anim_rotations[2];
+extern const fx32 s_whirlpool_bta_key_scales[2];
+extern const BTAMaterialRecord s_water_land_area0_tex_anim_materials[2];
+extern const BTAMaterialRecord s_whirlpool_bta_materials[2];
+extern const BTAMaterialRecord s_water_land_area1_tex_anim_materials[2];
+extern const fx32 s_whirlpool_bta_key_translations[30];
+extern const fx32 s_water_land_area0_tex_anim_translations[91];
+extern const fx32 s_water_land_area1_tex_anim_translations[273];
+extern u16 s_water_land_minimap_tiles[2];
+extern u32 s_water_land_star_camera[1];
+extern ObjTable s_water_land_obj_table;
+extern char s_whirlpool_material_name[8];
+extern ObjTable s_water_land_area1_obj_table;
+extern ObjTable s_water_land_area0_obj_table;
+extern char s_whirlpool1_material_name[12];
+extern DoorEntry s_water_land_doors[1];
+extern ExitEntry s_water_land_exits[1];
+extern ViewEntry s_water_land_views[1];
+extern char s_water_land_area0_tex_anim_material_name1[16];
+extern char s_water_land_area1_tex_anim_material_name1[16];
+extern char s_water_land_area0_tex_anim_material_name0[16];
+extern char s_water_land_area1_tex_anim_material_name0[16];
+extern StandardEntry s_water_land_area0_star6_objects[1];
+extern StandardEntry s_water_land_area0_star7_objects[1];
+extern StandardEntry s_water_land_area1_star3_objects[1];
+extern StandardEntry s_water_land_area0_star2_objects[1];
+extern FogEntry s_water_land_fog[2];
+extern StandardEntry s_water_land_area0_star4_objects[1];
+extern StandardEntry s_water_land_area0_star5_objects[1];
+extern StandardEntry s_water_land_area0_star3_objects[1];
+extern ObjSubTable s_water_land_area1_obj_sub_tables[3];
+extern BTAFile s_water_land_area0_tex_anim;
+extern Area s_water_land_areas[2];
+extern BTAFile s_water_land_area1_tex_anim;
+extern BTAFile s_whirlpool_bta;
+extern LevelRec s_water_land_level_info;
+extern CLPSBlock s_obj_wl_koopa_shutter_clps;
+extern ObjSubTable s_water_land_area0_obj_sub_tables[8];
+extern CLPSBlock64 s_obj_wl_submarine_clps;
+extern ObjSubTable s_water_land_obj_sub_tables[9];
+extern StandardEntry s_water_land_entrances[5];
+extern struct PathDef s_water_land_paths[14];
+extern CLPSBlock160 s_water_land_clps;
+extern PathNode s_water_land_path_nodes[45];
+extern StandardEntry s_water_land_area0_objects[26];
+extern SimpleEntry s_water_land_area1_simple_objects[54];
+extern SimpleEntry s_water_land_area0_simple_objects[56];
+extern StandardEntry s_water_land_area1_objects[45];
 
-const fx32 sWaterLandArea0TexAnimScales[1] = {0x00001000};
+const fx32 s_water_land_area0_tex_anim_scales[1] = {0x00001000};
 
-const u16 sWhirlpoolBtaKeyRotations[2] = {0x0000, 0x0000};
+const u16 s_whirlpool_bta_key_rotations[2] = {0x0000, 0x0000};
 
-const u16 sWaterLandArea0TexAnimRotations[2] = {0x0000, 0x0000};
+const u16 s_water_land_area0_tex_anim_rotations[2] = {0x0000, 0x0000};
 
-const fx32 sWaterLandArea1TexAnimScales[1] = {0x00001000};
+const fx32 s_water_land_area1_tex_anim_scales[1] = {0x00001000};
 
-const u16 sWaterLandArea1TexAnimRotations[2] = {0xfad8, 0x0000};
+const u16 s_water_land_area1_tex_anim_rotations[2] = {0xfad8, 0x0000};
 
-const fx32 sWhirlpoolBtaKeyScales[2] = {0x00000800, 0x00001000};
+const fx32 s_whirlpool_bta_key_scales[2] = {0x00000800, 0x00001000};
 
-char sWaterLandArea1TexAnimMaterialName0[16] = "mat_zz_light_1";
+char s_water_land_area1_tex_anim_material_name0[16] = "mat_zz_light_1";
 
-u16 sWaterLandMinimapTiles[2] = {0x07f4, 0x0000};
+u16 s_water_land_minimap_tiles[2] = {0x07f4, 0x0000};
 
-StandardEntry sWaterLandArea0Star7Objects[1] = {
+StandardEntry s_water_land_area0_star7_objects[1] = {
     {0x0091, (s16)0xe2b6, (s16)0xfaf0, 0x06db, 0x0000, 0x0000, 0x0000, 0x7001},
 };
 
-PathNode sWaterLandPathNodes[45] = {
+PathNode s_water_land_path_nodes[45] = {
     {(s16)0xddd5, 0x03a0, 0x0320},
     {(s16)0xdfb0, 0x03aa, (s16)0xfe21},
     {(s16)0xe40a, 0x0332, (s16)0xfbd0},
@@ -132,63 +132,63 @@ PathNode sWaterLandPathNodes[45] = {
     {0x1de2, (s16)0xfd16, (s16)0xe638},
 };
 
-char sWhirlpool1MaterialName[12] = "uzumaki1";
+char s_whirlpool1_material_name[12] = "uzumaki1";
 
-StandardEntry sWaterLandArea1Star3Objects[1] = {
+StandardEntry s_water_land_area1_star3_objects[1] = {
     {0x0014, 0x28d2, 0x0546, 0x1004, 0x0003, (s16)0xc000, 0x0000, 0xffff},
 };
 
-u32 sWaterLandStarCamera[1] = {0x00000004};
+u32 s_water_land_star_camera[1] = {0x00000004};
 
-char sWhirlpoolMaterialName[8] = "uzumaki";
+char s_whirlpool_material_name[8] = "uzumaki";
 
-StandardEntry sWaterLandArea0Star2Objects[1] = {
+StandardEntry s_water_land_area0_star2_objects[1] = {
     {0x0091, (s16)0xe2b6, (s16)0xfaf0, 0x06db, 0x0000, 0x0000, 0x0000, 0x7001},
 };
 
-BTA_File sWhirlpoolBta = {
+BTAFile s_whirlpool_bta = {
     0x001e,
     0,
-    (fx32 *)&sWhirlpoolBtaKeyScales[0],
-    (u16 *)&sWhirlpoolBtaKeyRotations[0],
-    (fx32 *)&sWhirlpoolBtaKeyTranslations[0],
+    (fx32 *)&s_whirlpool_bta_key_scales[0],
+    (u16 *)&s_whirlpool_bta_key_rotations[0],
+    (fx32 *)&s_whirlpool_bta_key_translations[0],
     0x0002,
     0,
-    (BTAMaterialRecord *)&sWhirlpoolBtaMaterials[0],
+    (BTAMaterialRecord *)&s_whirlpool_bta_materials[0],
 };
 
-FogEntry sWaterLandFog[2] = {
+FogEntry s_water_land_fog[2] = {
     {0x01, {0x57, 0x87, 0xba}, 0x2af8, 0xb3b0},
     {0x01, {0x8c, 0xf7, 0xf7}, 0x0000, 0xea60},
 };
 
-StandardEntry sWaterLandArea0Star4Objects[1] = {
+StandardEntry s_water_land_area0_star4_objects[1] = {
     {0x0091, (s16)0xe2b6, (s16)0xfaf0, 0x06db, 0x0000, 0x0000, 0x0000, 0x7001},
 };
 
-LevelRec sWaterLandLevelInfo = {
-    (struct CLPS_Block *)&sWaterLandClps,
-    &sWaterLandObjTable,
+LevelRec s_water_land_level_info = {
+    (struct CLPSBlock *)&s_water_land_clps,
+    &s_water_land_obj_table,
     ASSET_WATER_LAND_ALL_BMD,
     ASSET_WATER_LAND_KCL,
     ASSET_WATER_LAND_ICG_BIN,
     ASSET_WATER_LAND_ICL_BIN,
-    &sWaterLandAreas[0],
+    &s_water_land_areas[0],
     0x02,
     0x00,
     0x0898,
     0x0000001f,
 };
 
-StandardEntry sWaterLandArea0Star5Objects[1] = {
+StandardEntry s_water_land_area0_star5_objects[1] = {
     {0x0091, (s16)0xe2b6, (s16)0xfaf0, 0x06db, 0x0000, 0x0000, 0x0000, 0x7001},
 };
 
-StandardEntry sWaterLandArea0Star3Objects[1] = {
+StandardEntry s_water_land_area0_star3_objects[1] = {
     {0x0091, (s16)0xe2b6, (s16)0xfaf0, 0x06db, 0x0000, 0x0000, 0x0000, 0x7001},
 };
 
-CLPS_Block160 sWaterLandClps = {
+CLPSBlock160 s_water_land_clps = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0010,
@@ -213,37 +213,37 @@ CLPS_Block160 sWaterLandClps = {
      CLPS_UNUSED_ENTRY},
 };
 
-ObjTable sWaterLandArea1ObjTable = {0x0003, {0x00, 0x00}, &sWaterLandArea1ObjSubTables[0]};
+ObjTable s_water_land_area1_obj_table = {0x0003, {0x00, 0x00}, &s_water_land_area1_obj_sub_tables[0]};
 
-ObjSubTable sWaterLandArea0ObjSubTables[8] = {
-    {LVL_OBJ_STANDARD, 26, {0, 0}, &sWaterLandArea0Objects[0]},
-    {LVL_OBJ_SIMPLE, 56, {0, 0}, &sWaterLandArea0SimpleObjects[0]},
-    {LVL_OBJ_STAR(2) | LVL_OBJ_STANDARD, 1, {0, 0}, &sWaterLandArea0Star2Objects[0]},
-    {LVL_OBJ_STAR(3) | LVL_OBJ_STANDARD, 1, {0, 0}, &sWaterLandArea0Star3Objects[0]},
-    {LVL_OBJ_STAR(4) | LVL_OBJ_STANDARD, 1, {0, 0}, &sWaterLandArea0Star4Objects[0]},
-    {LVL_OBJ_STAR(5) | LVL_OBJ_STANDARD, 1, {0, 0}, &sWaterLandArea0Star5Objects[0]},
-    {LVL_OBJ_STAR(6) | LVL_OBJ_STANDARD, 1, {0, 0}, &sWaterLandArea0Star6Objects[0]},
-    {LVL_OBJ_STAR(7) | LVL_OBJ_STANDARD, 1, {0, 0}, &sWaterLandArea0Star7Objects[0]},
+ObjSubTable s_water_land_area0_obj_sub_tables[8] = {
+    {LVL_OBJ_STANDARD, 26, {0, 0}, &s_water_land_area0_objects[0]},
+    {LVL_OBJ_SIMPLE, 56, {0, 0}, &s_water_land_area0_simple_objects[0]},
+    {LVL_OBJ_STAR(2) | LVL_OBJ_STANDARD, 1, {0, 0}, &s_water_land_area0_star2_objects[0]},
+    {LVL_OBJ_STAR(3) | LVL_OBJ_STANDARD, 1, {0, 0}, &s_water_land_area0_star3_objects[0]},
+    {LVL_OBJ_STAR(4) | LVL_OBJ_STANDARD, 1, {0, 0}, &s_water_land_area0_star4_objects[0]},
+    {LVL_OBJ_STAR(5) | LVL_OBJ_STANDARD, 1, {0, 0}, &s_water_land_area0_star5_objects[0]},
+    {LVL_OBJ_STAR(6) | LVL_OBJ_STANDARD, 1, {0, 0}, &s_water_land_area0_star6_objects[0]},
+    {LVL_OBJ_STAR(7) | LVL_OBJ_STANDARD, 1, {0, 0}, &s_water_land_area0_star7_objects[0]},
 };
 
-char sWaterLandArea0TexAnimMaterialName1[16] = "mat_zy_water_0";
+char s_water_land_area0_tex_anim_material_name1[16] = "mat_zy_water_0";
 
-BTA_File sWaterLandArea0TexAnim = {
+BTAFile s_water_land_area0_tex_anim = {
     0x005b,
     0,
-    (fx32 *)&sWaterLandArea0TexAnimScales[0],
-    (u16 *)&sWaterLandArea0TexAnimRotations[0],
-    (fx32 *)&sWaterLandArea0TexAnimTranslations[0],
+    (fx32 *)&s_water_land_area0_tex_anim_scales[0],
+    (u16 *)&s_water_land_area0_tex_anim_rotations[0],
+    (fx32 *)&s_water_land_area0_tex_anim_translations[0],
     0x0002,
     0,
-    (BTAMaterialRecord *)&sWaterLandArea0TexAnimMaterials[0],
+    (BTAMaterialRecord *)&s_water_land_area0_tex_anim_materials[0],
 };
 
-char sWaterLandArea0TexAnimMaterialName0[16] = "mat_zz_light_0";
+char s_water_land_area0_tex_anim_material_name0[16] = "mat_zz_light_0";
 
-ObjTable sWaterLandObjTable = {0x0009, {0x00, 0x00}, &sWaterLandObjSubTables[0]};
+ObjTable s_water_land_obj_table = {0x0009, {0x00, 0x00}, &s_water_land_obj_sub_tables[0]};
 
-SimpleEntry sWaterLandArea1SimpleObjects[54] = {
+SimpleEntry s_water_land_area1_simple_objects[54] = {
     {0xe225, 0x1de2, (s16)0xf5a6, (s16)0xf254}, {0xe225, 0x1de2, (s16)0xf63c, (s16)0xf254},
     {0xe225, 0x1de2, (s16)0xf6d2, (s16)0xf254}, {0xe225, 0x1de2, (s16)0xf768, (s16)0xf254},
     {0xe225, 0x1de2, (s16)0xf7fe, (s16)0xf254}, {0x0a36, 0x1644, (s16)0xf92a, 0x0a8c},
@@ -273,41 +273,41 @@ SimpleEntry sWaterLandArea1SimpleObjects[54] = {
     {0xe225, 0x1219, (s16)0xfbf4, 0x0204},      {0xe225, 0x1219, (s16)0xfcbc, 0x01d2},
 };
 
-StandardEntry sWaterLandArea0Star6Objects[1] = {
+StandardEntry s_water_land_area0_star6_objects[1] = {
     {0x0091, (s16)0xe2b6, (s16)0xfaf0, 0x06db, 0x0000, 0x0000, 0x0000, 0x7001},
 };
 
-Area sWaterLandAreas[2] = {
-    {&sWaterLandArea0ObjTable, &sWaterLandArea0TexAnim, 0x00, {0x00, 0xae, 0x0c}},
-    {&sWaterLandArea1ObjTable, &sWaterLandArea1TexAnim, 0x00, {0x00, 0xa9, 0x0e}},
+Area s_water_land_areas[2] = {
+    {&s_water_land_area0_obj_table, &s_water_land_area0_tex_anim, 0x00, {0x00, 0xae, 0x0c}},
+    {&s_water_land_area1_obj_table, &s_water_land_area1_tex_anim, 0x00, {0x00, 0xa9, 0x0e}},
 };
 
-ObjTable sWaterLandArea0ObjTable = {0x0008, {0x00, 0x00}, &sWaterLandArea0ObjSubTables[0]};
+ObjTable s_water_land_area0_obj_table = {0x0008, {0x00, 0x00}, &s_water_land_area0_obj_sub_tables[0]};
 
-BTA_File sWaterLandArea1TexAnim = {
+BTAFile s_water_land_area1_tex_anim = {
     0x005b,
     0,
-    (fx32 *)&sWaterLandArea1TexAnimScales[0],
-    (u16 *)&sWaterLandArea1TexAnimRotations[0],
-    (fx32 *)&sWaterLandArea1TexAnimTranslations[0],
+    (fx32 *)&s_water_land_area1_tex_anim_scales[0],
+    (u16 *)&s_water_land_area1_tex_anim_rotations[0],
+    (fx32 *)&s_water_land_area1_tex_anim_translations[0],
     0x0002,
     0,
-    (BTAMaterialRecord *)&sWaterLandArea1TexAnimMaterials[0],
+    (BTAMaterialRecord *)&s_water_land_area1_tex_anim_materials[0],
 };
 
-ObjSubTable sWaterLandObjSubTables[9] = {
-    {LVL_OBJ_PATH_NODE, 45, {0, 0}, &sWaterLandPathNodes[0]},
-    {LVL_OBJ_PATH, 14, {0, 0}, &sWaterLandPaths[0]},
-    {LVL_OBJ_VIEW, 1, {0, 0}, &sWaterLandViews[0]},
-    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, &sWaterLandMinimapTiles[0]},
-    {LVL_OBJ_ENTRANCE, 5, {0, 0}, &sWaterLandEntrances[0]},
-    {LVL_OBJ_FOG, 2, {0, 0}, &sWaterLandFog[0]},
-    {LVL_OBJ_DOOR, 1, {0, 0}, &sWaterLandDoors[0]},
-    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, &sWaterLandStarCamera[0]},
-    {LVL_OBJ_EXIT, 1, {0, 0}, &sWaterLandExits[0]},
+ObjSubTable s_water_land_obj_sub_tables[9] = {
+    {LVL_OBJ_PATH_NODE, 45, {0, 0}, &s_water_land_path_nodes[0]},
+    {LVL_OBJ_PATH, 14, {0, 0}, &s_water_land_paths[0]},
+    {LVL_OBJ_VIEW, 1, {0, 0}, &s_water_land_views[0]},
+    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, &s_water_land_minimap_tiles[0]},
+    {LVL_OBJ_ENTRANCE, 5, {0, 0}, &s_water_land_entrances[0]},
+    {LVL_OBJ_FOG, 2, {0, 0}, &s_water_land_fog[0]},
+    {LVL_OBJ_DOOR, 1, {0, 0}, &s_water_land_doors[0]},
+    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, &s_water_land_star_camera[0]},
+    {LVL_OBJ_EXIT, 1, {0, 0}, &s_water_land_exits[0]},
 };
 
-SimpleEntry sWaterLandArea0SimpleObjects[56] = {
+SimpleEntry s_water_land_area0_simple_objects[56] = {
     {0x0a36, (s16)0xe476, (s16)0xfda8, 0x0226}, {0x1436, (s16)0xe282, (s16)0xfa24, 0x015e},
     {0xe225, (s16)0xe8c2, (s16)0xf60a, 0x00fa}, {0xe225, (s16)0xe8c2, (s16)0xf5d8, 0x0032},
     {0xe225, (s16)0xe8c2, (s16)0xf510, 0x0000}, {0xe225, (s16)0xe8c2, (s16)0xf448, 0x0032},
@@ -338,14 +338,14 @@ SimpleEntry sWaterLandArea0SimpleObjects[56] = {
     {0xe225, (s16)0xe732, (s16)0xf3de, 0x0084}, {0xe225, (s16)0xe732, (s16)0xf4a7, 0x0084},
 };
 
-CLPS_Block sObjWlKoopaShutterClps = {
+CLPSBlock s_obj_wl_koopa_shutter_clps = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0001,
     {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 
-CLPS_Block64 sObjWlSubmarineClps = {
+CLPSBlock64 s_obj_wl_submarine_clps = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0004,
@@ -358,19 +358,19 @@ CLPS_Block64 sObjWlSubmarineClps = {
      CLPS_UNUSED_ENTRY},
 };
 
-ObjSubTable sWaterLandArea1ObjSubTables[3] = {
-    {LVL_OBJ_STANDARD, 45, {0, 0}, &sWaterLandArea1Objects[0]},
-    {LVL_OBJ_SIMPLE, 54, {0, 0}, &sWaterLandArea1SimpleObjects[0]},
-    {LVL_OBJ_STAR(3) | LVL_OBJ_STANDARD, 1, {0, 0}, &sWaterLandArea1Star3Objects[0]},
+ObjSubTable s_water_land_area1_obj_sub_tables[3] = {
+    {LVL_OBJ_STANDARD, 45, {0, 0}, &s_water_land_area1_objects[0]},
+    {LVL_OBJ_SIMPLE, 54, {0, 0}, &s_water_land_area1_simple_objects[0]},
+    {LVL_OBJ_STAR(3) | LVL_OBJ_STANDARD, 1, {0, 0}, &s_water_land_area1_star3_objects[0]},
 };
 
-ViewEntry sWaterLandViews[1] = {
+ViewEntry s_water_land_views[1] = {
     {0x02, 0xff, (s16)0xe412, 0x0b22, 0x073a, {0x00, 0x00}, (s16)0x8000, 0x0000},
 };
 
-char sWaterLandArea1TexAnimMaterialName1[16] = "mat_zy_water_1";
+char s_water_land_area1_tex_anim_material_name1[16] = "mat_zy_water_1";
 
-StandardEntry sWaterLandEntrances[5] = {
+StandardEntry s_water_land_entrances[5] = {
     {0x0000, (s16)0xe37c, 0x0b82, (s16)0xff9c, 0x0000, 0x4000, 0x0000, 0x0500},
     {0x0000, (s16)0xe37c, 0x0b82, 0x00c8, 0x0000, 0x4000, 0x0000, 0x0000},
     {0x0000, (s16)0xe37c, 0x0b82, 0x01f4, 0x0000, 0x4000, 0x0000, 0x0000},
@@ -378,7 +378,7 @@ StandardEntry sWaterLandEntrances[5] = {
     {0x0000, 0x229b, 0x0549, 0x15a1, 0x0000, 0x0000, 0x0000, 0x0079},
 };
 
-StandardEntry sWaterLandArea1Objects[45] = {
+StandardEntry s_water_land_area1_objects[45] = {
     {0x0069, 0x2454, 0x08b1, 0x0dde, 0x0000, 0x0000, 0x0000, 0x0002},
     {0x0069, 0x229c, 0x08b1, 0x0ea6, 0x0000, 0x0000, 0x0000, 0x0004},
     {0x0069, 0x24f4, 0x08b1, 0x0258, 0x0000, 0x0000, 0x0000, 0x0006},
@@ -426,7 +426,7 @@ StandardEntry sWaterLandArea1Objects[45] = {
     {0x00c5, 0x270e, 0x0549, 0x112a, 0x0000, (s16)0xa000, 0x0000, 0xffff},
 };
 
-StandardEntry sWaterLandArea0Objects[26] = {
+StandardEntry s_water_land_area0_objects[26] = {
     {0x00a6, (s16)0xe37c, (s16)0xfb1e, 0x012c, 0x0000, 0x0000, 0x0000, 0xffff},
     {0x00a6, (s16)0xe3ae, (s16)0xff6a, 0x00c8, 0x0000, 0x0000, 0x0000, 0xffff},
     {0x0124, (s16)0xde68, (s16)0xf16e, 0x060e, 0x0000, (s16)0x8000, 0x0000, 0xff01},
@@ -455,7 +455,7 @@ StandardEntry sWaterLandArea0Objects[26] = {
     {0x011c, (s16)0xedf3, 0x0578, (s16)0xfa21, 0x0000, (s16)0xeaab, 0x0000, 0xffff},
 };
 
-struct PathDef sWaterLandPaths[14] = {
+struct PathDef s_water_land_paths[14] = {
     {0x0000, 0x08, 0xff, 0xff, 0xff}, {0x0008, 0x07, 0xff, 0xff, 0xff},
     {0x000f, 0x02, 0xff, 0xff, 0x7f}, {0x0011, 0x02, 0xff, 0xff, 0x7f},
     {0x0013, 0x02, 0xff, 0xff, 0x7f}, {0x0015, 0x02, 0xff, 0xff, 0x7f},
@@ -465,18 +465,18 @@ struct PathDef sWaterLandPaths[14] = {
     {0x0029, 0x02, 0xff, 0x02, 0x7f}, {0x002b, 0x02, 0xff, 0x03, 0x7f},
 };
 
-DoorEntry sWaterLandDoors[1] = {
+DoorEntry s_water_land_doors[1] = {
     {(s16)0xff6a, 0x0320, 0x00fa, (s16)0xc000, 0x01ea, 0x0000},
 };
 
-ExitEntry sWaterLandExits[1] = {
+ExitEntry s_water_land_exits[1] = {
     {0x1de2, (s16)0xf9c0, (s16)0xe8c2, 0x0000, 0x0000, {SUBLEVEL_MAIN_CASTLE, 0x07, 0xff, 0xff}},
 };
 
-const BTAMaterialRecord sWaterLandArea0TexAnimMaterials[2] = {
+const BTAMaterialRecord s_water_land_area0_tex_anim_materials[2] = {
     {0xffff,
      0x0000,
-     (char *)&sWaterLandArea0TexAnimMaterialName0[0],
+     (char *)&s_water_land_area0_tex_anim_material_name0[0],
      {0x0001, 0x0000},
      {0x0001, 0x0000},
      {0x0001, 0x0000},
@@ -484,7 +484,7 @@ const BTAMaterialRecord sWaterLandArea0TexAnimMaterials[2] = {
      {0x005b, 0x0000}},
     {0xffff,
      0x0000,
-     (char *)&sWaterLandArea0TexAnimMaterialName1[0],
+     (char *)&s_water_land_area0_tex_anim_material_name1[0],
      {0x0001, 0x0000},
      {0x0001, 0x0000},
      {0x0001, 0x0000},
@@ -492,10 +492,10 @@ const BTAMaterialRecord sWaterLandArea0TexAnimMaterials[2] = {
      {0x005b, 0x0000}},
 };
 
-const BTAMaterialRecord sWhirlpoolBtaMaterials[2] = {
+const BTAMaterialRecord s_whirlpool_bta_materials[2] = {
     {0xffff,
      0x0000,
-     (char *)&sWhirlpoolMaterialName[0],
+     (char *)&s_whirlpool_material_name[0],
      {0x0001, 0x0000},
      {0x0001, 0x0001},
      {0x0001, 0x0000},
@@ -503,7 +503,7 @@ const BTAMaterialRecord sWhirlpoolBtaMaterials[2] = {
      {0x0001, 0x0000}},
     {0xffff,
      0x0000,
-     (char *)&sWhirlpool1MaterialName[0],
+     (char *)&s_whirlpool1_material_name[0],
      {0x0001, 0x0000},
      {0x0001, 0x0001},
      {0x0001, 0x0000},
@@ -511,10 +511,10 @@ const BTAMaterialRecord sWhirlpoolBtaMaterials[2] = {
      {0x0001, 0x0000}},
 };
 
-const BTAMaterialRecord sWaterLandArea1TexAnimMaterials[2] = {
+const BTAMaterialRecord s_water_land_area1_tex_anim_materials[2] = {
     {0xffff,
      0x0000,
-     (char *)&sWaterLandArea1TexAnimMaterialName0[0],
+     (char *)&s_water_land_area1_tex_anim_material_name0[0],
      {0x0001, 0x0000},
      {0x0001, 0x0000},
      {0x0001, 0x0000},
@@ -522,7 +522,7 @@ const BTAMaterialRecord sWaterLandArea1TexAnimMaterials[2] = {
      {0x0001, 0x0000}},
     {0xffff,
      0x0000,
-     (char *)&sWaterLandArea1TexAnimMaterialName1[0],
+     (char *)&s_water_land_area1_tex_anim_material_name1[0],
      {0x0001, 0x0000},
      {0x0001, 0x0000},
      {0x0001, 0x0001},
@@ -530,14 +530,14 @@ const BTAMaterialRecord sWaterLandArea1TexAnimMaterials[2] = {
      {0x005b, 0x00b6}},
 };
 
-const fx32 sWhirlpoolBtaKeyTranslations[30] = {
+const fx32 s_whirlpool_bta_key_translations[30] = {
     0x00000000, 0xfffffeef, 0xfffffdde, 0xfffffccd, 0xfffffbbc, 0xfffffaab, 0xfffff99a, 0xfffff889,
     0xfffff777, 0xfffff666, 0xfffff555, 0xfffff444, 0xfffff333, 0xfffff222, 0xfffff111, 0xfffff000,
     0xffffeeef, 0xffffedde, 0xffffeccd, 0xffffebbc, 0xffffeaab, 0xffffe99a, 0xffffe889, 0xffffe777,
     0xffffe666, 0xffffe555, 0xffffe444, 0xffffe333, 0xffffe222, 0xffffe111,
 };
 
-const fx32 sWaterLandArea0TexAnimTranslations[91] = {
+const fx32 s_water_land_area0_tex_anim_translations[91] = {
     0x00000000, 0x0000002e, 0x0000005b, 0x00000089, 0x000000b6, 0x000000e4, 0x00000111, 0x0000013f,
     0x0000016c, 0x0000019a, 0x000001c7, 0x000001f5, 0x00000222, 0x00000250, 0x0000027d, 0x000002ab,
     0x000002d8, 0x00000306, 0x00000333, 0x00000361, 0x0000038e, 0x000003bc, 0x000003e9, 0x00000417,
@@ -552,7 +552,7 @@ const fx32 sWaterLandArea0TexAnimTranslations[91] = {
     0x00000fa5, 0x00000fd2, 0x00001000,
 };
 
-const fx32 sWaterLandArea1TexAnimTranslations[273] = {
+const fx32 s_water_land_area1_tex_anim_translations[273] = {
     0x00000000, 0xfffffffa, 0xfffffff2, 0xffffffea, 0xffffffe2, 0xffffffdb, 0xffffffd3, 0xffffffcc,
     0xffffffc6, 0xffffffc2, 0xffffffbf, 0xffffffbe, 0xffffffbf, 0xffffffc1, 0xffffffc5, 0xffffffca,
     0xffffffd1, 0xffffffd8, 0xffffffe1, 0xffffffeb, 0xfffffff6, 0x00000001, 0x0000000e, 0x0000001a,

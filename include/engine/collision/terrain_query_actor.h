@@ -21,93 +21,93 @@ struct dActor_c;
 
 struct dActor_c;
 
-struct Vector3_16;
+struct Vector316;
 
 struct dBgCh_Actr : dBgCh {
-    u32 mFlags;
-    dActor_c *mActor;
-    fx32 mRadius;
-    fx32 mHeight;
+    u32 m_flags;
+    dActor_c *m_actor;
+    fx32 m_radius;
+    fx32 m_height;
 
-    dBgCh_SphCrr mSphereClsn;
-    Vector3_16 *mAngPtr;
-    dBgCh_Lin mRaycastLine;
-    Vector3 mGroundNormal;      
+    dBgCh_SphCrr m_sphere_clsn;
+    Vector316 *m_ang_ptr;
+    dBgCh_Lin m_raycast_line;
+    Vector3 m_ground_normal;      
 
-    fx32 mMaxNormalY;           
+    fx32 m_max_normal_y;           
 
     virtual ~dBgCh_Actr();
 
     dBgCh_Actr();
 
-    void Init(dActor_c *actor, fx32 radius, fx32 height, Vector3_16 *a,
-              Vector3_16 *b);
-    void ClearAllGroundFlags();
-    void ClearGroundFlag();
-    void ClearJustHitGroundFlag();
-    void ClearLimMovFlag();
-    void SetGroundFlag();
-    void SetLimMovFlag();
+    void Init(dActor_c *actor, fx32 radius, fx32 height, Vector316 *a,
+              Vector316 *b);
+    void clear_all_ground_flags();
+    void clear_ground_flag();
+    void clear_just_hit_ground_flag();
+    void clear_lim_mov_flag();
+    void set_ground_flag();
+    void set_lim_mov_flag();
 
-    void StartDetectingWater();
-    void StopDetectingWater();
-    void UpdateContinuous();
-    void UpdateContinuousNoLava();
-    void UpdateExtraContinous();
-    void UpdateDiscreteNoLava();
-    void UpdateDiscreteNoLava_2();
-    void UpdateContinuousExceptSlot0();
-    void CommitFloorHit(s32);
-    void ResetSphereQuery();
+    void start_detecting_water();
+    void stop_detecting_water();
+    void update_continuous();
+    void update_continuous_no_lava();
+    void update_extra_continous();
+    void update_discrete_no_lava();
+    void update_discrete_no_lava_2();
+    void update_continuous_except_slot0();
+    void commit_floor_hit(s32);
+    void reset_sphere_query();
 
-    int TestFlag200();
-    void SetFlag200();
-    void ClearFlag200();
-    int TestFlag400();
-    void SetFlag400();
-    void ClearFlag400();
-    int IsFlag800Clear();
-    void SetFlag800();
-    void ClearFlag800();
-    void SetNoUpdatePosYFlag();
-    void SetWaterTrackFlag();
-    int IsWaterTrackFlagClear();
-    void SetLeftGroundFlag();
-    int TestLeftGroundFlag();
-    void SetJustHitGroundFlag();
-    dBgPi *GetSphereResult();
-    void SetRadius(fx32);
-    void SetHeight(fx32);
-    void StartIgnoringVanishSurfaces();
-    void StopIgnoringVanishSurfaces();
-    void StartIgnoringType14Walls();
-    void StopIgnoringType14Walls();
+    int test_flag200();
+    void set_flag200();
+    void clear_flag200();
+    int test_flag400();
+    void set_flag400();
+    void clear_flag400();
+    int is_flag800_clear();
+    void set_flag800();
+    void clear_flag800();
+    void set_no_update_pos_y_flag();
+    void set_water_track_flag();
+    int is_water_track_flag_clear();
+    void set_left_ground_flag();
+    int test_left_ground_flag();
+    void set_just_hit_ground_flag();
+    dBgPi *get_sphere_result();
+    void set_radius(fx32);
+    void set_height(fx32);
+    void start_ignoring_vanish_surfaces();
+    void stop_ignoring_vanish_surfaces();
+    void start_ignoring_type14_walls();
+    void stop_ignoring_type14_walls();
 
-    s32 GetResultFlag1() const;
-    s32 IsOnWall() const;
-    s32 GetLimMovFlag() const;
-    s32 IsOnGround() const;
-    s32 JustHitGround() const;
-    s32 ShouldUpdatePos() const;
-    s32 ShouldUpdatePosY() const;
+    s32 get_result_flag1() const;
+    s32 is_on_wall() const;
+    s32 get_lim_mov_flag() const;
+    s32 is_on_ground() const;
+    s32 just_hit_ground() const;
+    s32 should_update_pos() const;
+    s32 should_update_pos_y() const;
 
-    dBgPi *GetFloorResult() const;
-    dBgPi *GetWallResult() const;
-    s32 TouchesWater() const;
-    void SnapToGroundOnLanding();
-    void UpdateDiscreteNoLava2Veneer();
+    dBgPi *get_floor_result() const;
+    dBgPi *get_wall_result() const;
+    s32 touches_water() const;
+    void snap_to_ground_on_landing();
+    void update_discrete_no_lava2_veneer();
 };
 
-typedef char dBgCh_Actr_size_must_be_0x1bc[
+typedef char DBgChActrSizeMustBe0x1bc[
     sizeof(dBgCh_Actr) == 0x1bc ? 1 : -1];
 
 extern "C" {
-void dBgCh_Actr_UpdateContinuous_Veneer(dBgCh_Actr *);
-void dBgCh_Actr_UpdateContinuousNoLava_Veneer(dBgCh_Actr *);
-void dBgCh_Actr_UpdateExtraContinous_Veneer(dBgCh_Actr *);
-void dBgCh_Actr_UpdateDiscreteNoLava_veneer(dBgCh_Actr *);
+void d_bg_ch_actr_update_continuous_veneer(dBgCh_Actr *);
+void d_bg_ch_actr_update_continuous_no_lava_veneer(dBgCh_Actr *);
+void d_bg_ch_actr_update_extra_continous_veneer(dBgCh_Actr *);
+void d_bg_ch_actr_update_discrete_no_lava_veneer(dBgCh_Actr *);
 }
 
-void dBgCh_Actr_LatchGroundNormal(dBgCh_Actr *);
+void d_bg_ch_actr_latch_ground_normal(dBgCh_Actr *);
 
 #endif

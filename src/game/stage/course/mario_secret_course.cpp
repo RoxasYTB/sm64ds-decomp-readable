@@ -11,97 +11,97 @@ enum {
     ASSET_EX_M_MAP_ICL_BIN = 0x0735,
 };
 
-extern const u16 sExMMapArea0TexAnimRotations[1];
-extern const fx32 sExMMapArea0TexAnimScales[1];
-extern const BTAMaterialRecord sExMMapArea0TexAnimMaterials[1];
-extern const fx32 sExMMapArea0TexAnimTranslations[182];
-extern u16 sExMMapMinimapTiles[1];
-extern FogEntry sExMMapFog[1];
-extern ObjTable sExMMapObjTable;
-extern ObjTable sExMMapArea0ObjTable;
-extern char sExMMapArea0TexAnimMaterialName[8];
-extern Area sExMMapAreas[1];
-extern ExitEntry sExMMapExits[1];
-extern ObjSubTable sExMMapArea0ObjSubTables[2];
-extern BTA_File sExMMapArea0TexAnim;
-extern LevelRec sExMMapLevelInfo;
-extern StandardEntry sExMMapEntrances[2];
-extern struct PathDef sExMMapPaths[8];
-extern ObjSubTable sExMMapObjSubTables[7];
-extern ViewEntry sExMMapViews[4];
-extern PathNode sExMMapPathNodes[16];
-extern SimpleEntry sExMMapArea0SimpleObjects[16];
-extern CLPS_Block192 sExMMapClps;
-extern StandardEntry sExMMapArea0Objects[89];
+extern const u16 s_ex_m_map_area0_tex_anim_rotations[1];
+extern const fx32 s_ex_m_map_area0_tex_anim_scales[1];
+extern const BTAMaterialRecord s_ex_m_map_area0_tex_anim_materials[1];
+extern const fx32 s_ex_m_map_area0_tex_anim_translations[182];
+extern u16 s_ex_m_map_minimap_tiles[1];
+extern FogEntry s_ex_m_map_fog[1];
+extern ObjTable s_ex_m_map_obj_table;
+extern ObjTable s_ex_m_map_area0_obj_table;
+extern char s_ex_m_map_area0_tex_anim_material_name[8];
+extern Area s_ex_m_map_areas[1];
+extern ExitEntry s_ex_m_map_exits[1];
+extern ObjSubTable s_ex_m_map_area0_obj_sub_tables[2];
+extern BTAFile s_ex_m_map_area0_tex_anim;
+extern LevelRec s_ex_m_map_level_info;
+extern StandardEntry s_ex_m_map_entrances[2];
+extern struct PathDef s_ex_m_map_paths[8];
+extern ObjSubTable s_ex_m_map_obj_sub_tables[7];
+extern ViewEntry s_ex_m_map_views[4];
+extern PathNode s_ex_m_map_path_nodes[16];
+extern SimpleEntry s_ex_m_map_area0_simple_objects[16];
+extern CLPSBlock192 s_ex_m_map_clps;
+extern StandardEntry s_ex_m_map_area0_objects[89];
 
-u16 sExMMapMinimapTiles[1] = {0x0732};
-const u16 sExMMapArea0TexAnimRotations[1] = {0x0000};
-const fx32 sExMMapArea0TexAnimScales[1] = {0x00001000};
-char sExMMapArea0TexAnimMaterialName[8] = "gas_mat";
-FogEntry sExMMapFog[1] = {{0x01, {0xaf, 0xaf, 0xaf}, 0x9470, 0xc350}};
-ObjTable sExMMapObjTable = {0x0007, {0x00, 0x00}, &sExMMapObjSubTables[0]};
-ObjTable sExMMapArea0ObjTable = {0x0002, {0x00, 0x00}, &sExMMapArea0ObjSubTables[0]};
-Area sExMMapAreas[1] = {
-    {(struct ObjTable *)&sExMMapArea0ObjTable, &sExMMapArea0TexAnim, 0x00, {0x00, 0x10, 0x27}}};
-ExitEntry sExMMapExits[1] = {
+u16 s_ex_m_map_minimap_tiles[1] = {0x0732};
+const u16 s_ex_m_map_area0_tex_anim_rotations[1] = {0x0000};
+const fx32 s_ex_m_map_area0_tex_anim_scales[1] = {0x00001000};
+char s_ex_m_map_area0_tex_anim_material_name[8] = "gas_mat";
+FogEntry s_ex_m_map_fog[1] = {{0x01, {0xaf, 0xaf, 0xaf}, 0x9470, 0xc350}};
+ObjTable s_ex_m_map_obj_table = {0x0007, {0x00, 0x00}, &s_ex_m_map_obj_sub_tables[0]};
+ObjTable s_ex_m_map_area0_obj_table = {0x0002, {0x00, 0x00}, &s_ex_m_map_area0_obj_sub_tables[0]};
+Area s_ex_m_map_areas[1] = {
+    {(struct ObjTable *)&s_ex_m_map_area0_obj_table, &s_ex_m_map_area0_tex_anim, 0x00, {0x00, 0x10, 0x27}}};
+ExitEntry s_ex_m_map_exits[1] = {
     {0x0f6e, 0x1acd, (s16)0xebe2, (s16)0xc000, 0x0000, {SUBLEVEL_EX_MARIO, 0x00, 0x01, 0x55}}};
-ObjSubTable sExMMapArea0ObjSubTables[2] = {
-    {LVL_OBJ_STANDARD, 89, {0, 0}, &sExMMapArea0Objects[0]},
-    {LVL_OBJ_SIMPLE, 16, {0, 0}, &sExMMapArea0SimpleObjects[0]},
+ObjSubTable s_ex_m_map_area0_obj_sub_tables[2] = {
+    {LVL_OBJ_STANDARD, 89, {0, 0}, &s_ex_m_map_area0_objects[0]},
+    {LVL_OBJ_SIMPLE, 16, {0, 0}, &s_ex_m_map_area0_simple_objects[0]},
 };
-BTA_File sExMMapArea0TexAnim = {0x00b5,
+BTAFile s_ex_m_map_area0_tex_anim = {0x00b5,
                                 0,
-                                (fx32 *)&sExMMapArea0TexAnimScales[0],
-                                (u16 *)&sExMMapArea0TexAnimRotations,
-                                (fx32 *)&sExMMapArea0TexAnimTranslations[0],
+                                (fx32 *)&s_ex_m_map_area0_tex_anim_scales[0],
+                                (u16 *)&s_ex_m_map_area0_tex_anim_rotations,
+                                (fx32 *)&s_ex_m_map_area0_tex_anim_translations[0],
                                 0x0001,
                                 0,
-                                (BTAMaterialRecord *)&sExMMapArea0TexAnimMaterials[0]};
-const BTAMaterialRecord sExMMapArea0TexAnimMaterials[1] = {{0xffff,
+                                (BTAMaterialRecord *)&s_ex_m_map_area0_tex_anim_materials[0]};
+const BTAMaterialRecord s_ex_m_map_area0_tex_anim_materials[1] = {{0xffff,
                                                    0x0000,
-                                                   (char *)&sExMMapArea0TexAnimMaterialName[0],
+                                                   (char *)&s_ex_m_map_area0_tex_anim_material_name[0],
                                                    {0x0001, 0x0000},
                                                    {0x0001, 0x0000},
                                                    {0x0001, 0x0000},
                                                    {0x0001, 0x0000},
                                                    {0x00b5, 0x0001}}};
-LevelRec sExMMapLevelInfo = {(struct CLPS_Block *)&sExMMapClps,
-                                (struct ObjTable *)&sExMMapObjTable,
+LevelRec s_ex_m_map_level_info = {(struct CLPSBlock *)&s_ex_m_map_clps,
+                                (struct ObjTable *)&s_ex_m_map_obj_table,
                                 ASSET_EX_M_MAP_ALL_BMD,
                                 ASSET_EX_M_MAP_KCL,
                                 ASSET_EX_M_MAP_ICG_BIN,
                                 ASSET_EX_M_MAP_ICL_BIN,
-                                (struct Area *)&sExMMapAreas[0],
+                                (struct Area *)&s_ex_m_map_areas[0],
                                 0x01,
                                 0x00,
                                 0x0640,
                                 0x0000009f};
-StandardEntry sExMMapEntrances[2] = {
+StandardEntry s_ex_m_map_entrances[2] = {
     {0x0000, (s16)0xf128, 0x1a2c, 0x1d4c, 0x0000, (s16)0x8000, 0x0000, 0x0500},
     {0x0000, 0x0f6e, 0x1c52, (s16)0xeab6, 0x0000, (s16)0xc000, 0x0000, 0x0418},
 };
-struct PathDef sExMMapPaths[8] = {
+struct PathDef s_ex_m_map_paths[8] = {
     {0x0000, 0x02, 0xff, 0xff, 0x7f}, {0x0002, 0x02, 0xff, 0xff, 0x7f},
     {0x0004, 0x02, 0xff, 0xff, 0x7f}, {0x0006, 0x02, 0xff, 0xff, 0x7f},
     {0x0008, 0x02, 0xff, 0xff, 0x7f}, {0x000a, 0x02, 0xff, 0xff, 0x7f},
     {0x000c, 0x02, 0xff, 0xff, 0x7f}, {0x000e, 0x02, 0xff, 0xff, 0x7f},
 };
-ObjSubTable sExMMapObjSubTables[7] = {
-    {LVL_OBJ_PATH_NODE, 16, {0, 0}, &sExMMapPathNodes[0]},
-    {LVL_OBJ_PATH, 8, {0, 0}, &sExMMapPaths[0]},
-    {LVL_OBJ_VIEW, 4, {0, 0}, &sExMMapViews[0]},
-    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, &sExMMapMinimapTiles[0]},
-    {LVL_OBJ_ENTRANCE, 2, {0, 0}, &sExMMapEntrances[0]},
-    {LVL_OBJ_FOG, 1, {0, 0}, &sExMMapFog[0]},
-    {LVL_OBJ_EXIT, 1, {0, 0}, &sExMMapExits[0]},
+ObjSubTable s_ex_m_map_obj_sub_tables[7] = {
+    {LVL_OBJ_PATH_NODE, 16, {0, 0}, &s_ex_m_map_path_nodes[0]},
+    {LVL_OBJ_PATH, 8, {0, 0}, &s_ex_m_map_paths[0]},
+    {LVL_OBJ_VIEW, 4, {0, 0}, &s_ex_m_map_views[0]},
+    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, &s_ex_m_map_minimap_tiles[0]},
+    {LVL_OBJ_ENTRANCE, 2, {0, 0}, &s_ex_m_map_entrances[0]},
+    {LVL_OBJ_FOG, 1, {0, 0}, &s_ex_m_map_fog[0]},
+    {LVL_OBJ_EXIT, 1, {0, 0}, &s_ex_m_map_exits[0]},
 };
-ViewEntry sExMMapViews[4] = {
+ViewEntry s_ex_m_map_views[4] = {
     {0x02, 0xff, (s16)0xf128, 0x1674, 0x203a, {0x00, 0x00}, (s16)0x8000, 0x0000},
     {0x02, 0xff, 0x0032, 0x13cd, 0x17d4, {0x00, 0x00}, 0x4000, 0x0000},
     {0x07, 0xff, 0x05c6, 0x14ab, (s16)0xded0, {0x00, 0x00}, 0x0000, 0x0000},
     {0x02, 0xff, 0x0af0, 0x1e78, (s16)0xecaa, {0x00, 0x00}, 0x5555, 0x0000},
 };
-PathNode sExMMapPathNodes[16] = {
+PathNode s_ex_m_map_path_nodes[16] = {
     {(s16)0xf830, 0x0fa0, 0x0000},      {(s16)0xfb50, 0x0fa0, 0x0000},
     {(s16)0xf830, 0x0fa0, 0x0258},      {(s16)0xfb50, 0x0fa0, 0x0258},
     {(s16)0xf830, 0x0fa0, (s16)0xfb50}, {(s16)0xfb50, 0x0fa0, (s16)0xfb50},
@@ -111,7 +111,7 @@ PathNode sExMMapPathNodes[16] = {
     {(s16)0xec78, 0x0fa0, (s16)0xf1f0}, {(s16)0xe962, 0x0fa0, (s16)0xf1f0},
     {(s16)0xe962, 0x0fa0, (s16)0xf380}, {(s16)0xe64c, 0x0fa0, (s16)0xf380},
 };
-SimpleEntry sExMMapArea0SimpleObjects[16] = {
+SimpleEntry s_ex_m_map_area0_simple_objects[16] = {
     {0x2226, (s16)0xe34a, 0x1004, (s16)0xf380}, {0x2226, 0x0898, 0x1388, 0x0a8c},
     {0x2226, (s16)0xf380, 0x1068, (s16)0xf9f2}, {0x2226, 0x0320, 0x157c, (s16)0xe6ce},
     {0x2226, 0x0af0, 0x1c52, 0x0a28},           {0x2226, 0x0190, 0x1162, (s16)0xfce0},
@@ -121,7 +121,7 @@ SimpleEntry sExMMapArea0SimpleObjects[16] = {
     {0xe225, (s16)0xf380, 0x1068, (s16)0xf8f8}, {0xe225, (s16)0xf380, 0x1068, (s16)0xfaec},
     {0xe225, (s16)0xf380, 0x1068, (s16)0xfbe6}, {0xe43c, 0x0d48, 0x1db0, 0x17d4},
 };
-CLPS_Block192 sExMMapClps = {
+CLPSBlock192 s_ex_m_map_clps = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0014,
@@ -134,7 +134,7 @@ CLPS_Block192 sExMMapClps = {
      {CLPS_W0(17, 0, 0, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, {CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 6, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY,
      CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
-const fx32 sExMMapArea0TexAnimTranslations[182] = {
+const fx32 s_ex_m_map_area0_tex_anim_translations[182] = {
     0x00000000, 0x00000000, 0x00000017, 0x0000002e, 0x00000044, 0x0000005b, 0x00000072, 0x00000089,
     0x0000009f, 0x000000b6, 0x000000cd, 0x000000e4, 0x000000fa, 0x00000111, 0x00000128, 0x0000013f,
     0x00000155, 0x0000016c, 0x00000183, 0x0000019a, 0x000001b0, 0x000001c7, 0x000001de, 0x000001f5,
@@ -159,7 +159,7 @@ const fx32 sExMMapArea0TexAnimTranslations[182] = {
     0x00000ed8, 0x00000eef, 0x00000f06, 0x00000f1c, 0x00000f33, 0x00000f4a, 0x00000f61, 0x00000f77,
     0x00000f8e, 0x00000fa5, 0x00000fbc, 0x00000fd2, 0x00000fe9, 0x00001000,
 };
-StandardEntry sExMMapArea0Objects[89] = {
+StandardEntry s_ex_m_map_area0_objects[89] = {
     {0x000f, (s16)0xf92a, 0x0fa0, (s16)0xf7fe, 0x0000, 0x0000, 0x0000, 0xffff},
     {0x000f, (s16)0xf830, 0x0fa0, 0x012c, 0x0000, 0x0000, 0x0000, 0xffff},
     {0x000f, (s16)0xee6c, 0x0fa0, (s16)0xf448, 0x0000, 0x0000, 0x0000, 0xffff},

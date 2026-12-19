@@ -25,37 +25,37 @@ void Ov007Pad::Update(u16 *src) {
     for (i = 0; i < PADSLOT_COUNT; i++) {
         flags[i] = 0;
     }
-    prevKeys = this->keys;
+    prev_keys = this->keys;
     if (src == 0) {
         this->keys = PAD_Read();
     } else {
         this->keys = *src;
     }
-    if ((inputLock & 1) != 0) {
+    if ((input_lock & 1) != 0) {
         if (this->keys == 0) {
-            inputLock = Pad_GetInputLock(this) & ~1;
+            input_lock = pad_get_input_lock(this) & ~1;
         } else {
             this->keys = 0;
         }
     }
-    prevDirX = dirX;
-    prevDirY = dirY;
-    prevShoulder = shoulder;
-    dirX = dirY = shoulder = 0;
+    prev_dir_x = dir_x;
+    prev_dir_y = dir_y;
+    prev_shoulder = shoulder;
+    dir_x = dir_y = shoulder = 0;
     if ((this->keys & PAD_KEY_UP) != 0) {
-        dirY = 1;
+        dir_y = 1;
         flags[0] = 1;
     }
     if ((this->keys & PAD_KEY_DOWN) != 0) {
-        dirY = -1;
+        dir_y = -1;
         flags[1] = 1;
     }
     if ((this->keys & PAD_KEY_RIGHT) != 0) {
-        dirX = 1;
+        dir_x = 1;
         flags[2] = 1;
     }
     if ((this->keys & PAD_KEY_LEFT) != 0) {
-        dirX = -1;
+        dir_x = -1;
         flags[3] = 1;
     }
     if ((this->keys & PAD_BUTTON_L) != 0) {
@@ -75,11 +75,11 @@ void Ov007Pad::Update(u16 *src) {
     flags[PADSLOT_SELECT] = keys & PAD_BUTTON_SELECT;
     for (i = 0; i < PADSLOT_COUNT; i++) {
         if (flags[i] != 0) {
-            heldFrames[i]++;
-            releasedFrames[i] = 0;
+            held_frames[i]++;
+            released_frames[i] = 0;
         } else {
-            heldFrames[i] = 0;
-            releasedFrames[i]++;
+            held_frames[i] = 0;
+            released_frames[i]++;
         }
     }
 }

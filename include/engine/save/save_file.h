@@ -5,28 +5,28 @@
 
 #ifdef __cplusplus
 struct SaveData {
-    static void SetDefaultValues(FileSaveData * fsd_);
-    static void SetDefaultValuesMg(MinigameSaveData * mg_);
+    static void set_default_values(FileSaveData * fsd_);
+    static void set_default_values_mg(MinigameSaveData * mg_);
 
-    static int CanPlayerHaveCap();
-    static void PlayerLoseCap();
-    static int HasPlayerLostCap();
-    static u8 GetCoinRecord(u32 courseID);
-    static s32 IsCharacterUnlocked(u32 character);
-    static void SetCharacterIntro(s32 character);
-    static void SetCoinRecordIfHigher(int courseID, u8 coins);
-    static u8 CountStarsCollectedInLevel(u32 courseID);
-    static int NumGlowingRabbitsFound();
+    static int can_player_have_cap();
+    static void player_lose_cap();
+    static int has_player_lost_cap();
+    static u8 get_coin_record(u32 course_id);
+    static s32 is_character_unlocked(u32 character);
+    static void set_character_intro(s32 character);
+    static void set_coin_record_if_higher(int course_id, u8 coins);
+    static u8 count_stars_collected_in_level(u32 course_id);
+    static int num_glowing_rabbits_found();
 
-    static int ReadDataFromCart(char* buf, u32 len, u32 slot);
-    static int SaveDataToCart(char* data, u32 size, u32 fileID);
-    static int ReadFileData(u32 fileID, FileSaveData* dest);
-    static int SaveFile(u32 fileID, FileSaveData* data);
-    static int EraseSaveFile(u32 fileID, char* saveArea);
-    static int SaveCurrentFile();
-    static u32 EraseAllSaveData();
-    static int SaveMinigames(MinigameSaveData* data);
-    static int ReadMinigameData(MinigameSaveData* dest);
+    static int read_data_from_cart(char* buf, u32 len, u32 slot);
+    static int save_data_to_cart(char* data, u32 size, u32 fileID);
+    static int read_file_data(u32 fileID, FileSaveData* dest);
+    static int save_file(u32 fileID, FileSaveData* data);
+    static int erase_save_file(u32 fileID, char* save_area);
+    static int save_current_file();
+    static u32 erase_all_save_data();
+    static int save_minigames(MinigameSaveData* data);
+    static int read_minigame_data(MinigameSaveData* dest);
 };
 #endif
 

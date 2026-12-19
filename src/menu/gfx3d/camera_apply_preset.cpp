@@ -11,12 +11,12 @@
 #define CAMERA_FIGURE_TARGET_Y   (-0x3e8)
 #define CAMERA_FIGURE_1_TARGET_Y (-0x7d0)
 
-void Camera_ApplyPreset(int preset) {
-    Ov007Camera *cam = gMenuWork->cameras[0];
-    Camera_Reset(cam);
+void camera_apply_preset(int preset) {
+    Ov007Camera *cam = g_menu_work->cameras[0];
+    camera_reset(cam);
     switch (preset) {
     case CAMERA_PRESET_FIGURE:
-        switch (gMenuWork->figureIndex) {
+        switch (g_menu_work->figure_index) {
         case 0:
             cam->target.y = CAMERA_FIGURE_TARGET_Y;
             cam->distance = FX32_CONST(30);
@@ -42,8 +42,8 @@ void Camera_ApplyPreset(int preset) {
         cam->fovy = (short)FX_DivS32(CAMERA_FOVY_FIGURE_0 << 16, DEGREES_PER_TURN);
         break;
     }
-    Camera_PlaceEyeOnOrbit(cam);
-    G3i_LookAt_(&cam->eye, &cam->up, &cam->target, true, &cam->viewMatrix);
-    Camera_LoadProjection(cam);
-    gMenuWork->cameraPreset = preset;
+    camera_place_eye_on_orbit(cam);
+    G3i_LookAt_(&cam->eye, &cam->up, &cam->target, true, &cam->view_matrix);
+    camera_load_projection(cam);
+    g_menu_work->camera_preset = preset;
 }

@@ -8,31 +8,31 @@
 #include "game/actor/terrain_actor.h"
 
 struct daObjWc_Obj05_c : dBgActor_c {
-    s32 mRestPosY;
+    s32 m_rest_pos_y;
 
-    s32 mSoundHandle;
+    s32 m_sound_handle;
 
-    u16 mDwellTimer;
+    u16 m_dwell_timer;
 
-    u8 mPlayerOnTop;
+    u8 m_player_on_top;
 
-    u8 mPrevPlayerOnTop;
+    u8 m_prev_player_on_top;
 
-    u8 mState;
+    u8 m_state;
     u8 pad_32d[0x3];
 
     virtual ~daObjWc_Obj05_c() {}
 
-    virtual s32 InitResources();
-    virtual s32 CleanupResources();
+    virtual s32 init_resources();
+    virtual s32 cleanup_resources();
     virtual s32 Behavior();
     virtual s32 Render();
 
-    void OnStoodOn(dActor_c *);
+    void on_stood_on(dActor_c *);
     static void StoodOnCallback(void *, daObjWc_Obj05_c *, dActor_c *);
 };
 
-typedef char daObjWc_Obj05_c_size_must_be_0x330[sizeof(daObjWc_Obj05_c) == 0x330 ? 1 : -1];
+typedef char DaObjWcObj05CSizeMustBe0x330[sizeof(daObjWc_Obj05_c) == 0x330 ? 1 : -1];
 
 #endif
 

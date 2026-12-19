@@ -9,13 +9,13 @@ struct dScMgFlower_c : dScMgSingle3DBase_c {
 
     dScMgFlower_c();
 
-    s32 InitResources();
-    virtual void StartRound(int arg);
+    s32 init_resources();
+    virtual void start_round(int arg);
     s32 Behavior();
     s32 Render();
 
-    void UpdatePetals();
-    void DealPetals();
+    void update_petals();
+    void deal_petals();
 
     struct Petal {
         Petal();
@@ -26,37 +26,37 @@ struct dScMgFlower_c : dScMgSingle3DBase_c {
         u8 held;
         u8 counted;
         Vector2 pos;
-        s32 driftX;
-        s32 fallSpeed;
-        s32 touchStartX;
-        s32 touchStartY;
+        s32 drift_x;
+        s32 fall_speed;
+        s32 touch_start_x;
+        s32 touch_start_y;
         u16 angle;
         u8 pad_1e[2];
     };
     static const int PETAL_NUM = 22;
-    Petal mPetals[PETAL_NUM];
-    FlowerFace mFace;   
+    Petal m_petals[PETAL_NUM];
+    FlowerFace m_face;   
     u8 pad_5fa4[0x14];
-    Vector2 mCursor;    
-    Vector2 mPrevCursor;
-    s32 mHeldPetal;
-    u8 mPetalToggle;    
-    u8 mPetalsSettled;
+    Vector2 m_cursor;    
+    Vector2 m_prev_cursor;
+    s32 m_held_petal;
+    u8 m_petal_toggle;    
+    u8 m_petals_settled;
     u8 pad_5fce[0x2];
-    s32 mHintTimer;     
-    s32 mResultTimer;
-    s32 mPetalsLeft;    
-    s32 mWinStreak;     
-    s32 mLoseStreak;
-    s32 mHoldTimer;     
-    s32 mState;
-    s32 mFaceSprite;    
-    s32 mScore;
-    u16 mBgScrollPhase; 
+    s32 m_hint_timer;     
+    s32 m_result_timer;
+    s32 m_petals_left;    
+    s32 m_win_streak;     
+    s32 m_lose_streak;
+    s32 m_hold_timer;     
+    s32 m_state;
+    s32 m_face_sprite;    
+    s32 m_score;
+    u16 m_bg_scroll_phase; 
     u8 pad_5ff6[0x2];
 };
 
-typedef char dScMgFlower_c_petal_size_must_be_0x20[sizeof(dScMgFlower_c::Petal) == 0x20 ? 1 : -1];
-typedef char dScMgFlower_c_size_must_be_0x5ff8[sizeof(dScMgFlower_c) == 0x5ff8 ? 1 : -1];
+typedef char DScMgFlowerCPetalSizeMustBe0x20[sizeof(dScMgFlower_c::Petal) == 0x20 ? 1 : -1];
+typedef char DScMgFlowerCSizeMustBe0x5ff8[sizeof(dScMgFlower_c) == 0x5ff8 ? 1 : -1];
 
 #endif

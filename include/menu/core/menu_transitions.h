@@ -8,7 +8,7 @@
 extern "C" {
 #endif
 
-void Transition_Destroy(void *p);
+void transition_destroy(void *p);
 
 #ifdef __cplusplus
 }

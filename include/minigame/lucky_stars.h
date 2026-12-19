@@ -7,13 +7,13 @@
 struct dScMgBSC_c : dScMgSingle3DBase_c {
     virtual ~dScMgBSC_c() {}
 
-    virtual s32 InitResources();
+    virtual s32 init_resources();
     virtual s32 Behavior();
     virtual s32 Render();
 
-    virtual void StartRound(int mode);
-    virtual s32 CanEndState(int mode);
-    virtual void OnDealDone();
+    virtual void start_round(int mode);
+    virtual s32 can_end_state(int mode);
+    virtual void on_deal_done();
 
     enum State {
         STATE_DEAL_CARDS = 0,
@@ -32,31 +32,31 @@ struct dScMgBSC_c : dScMgSingle3DBase_c {
         STATE_WAIT_RESULT
     };
 
-    void StateDealCards();
-    void StateWaitDeal();
-    void StateChooseCard();
-    void StateMoveCards();
-    void StateWaitMove();
-    void StateRevealCards();
-    void StateJudgeCards();
-    void StateTableReaction();
-    void StateWaitTable();
-    void StateReturnCards();
-    void StateDone();
+    void state_deal_cards();
+    void state_wait_deal();
+    void state_choose_card();
+    void state_move_cards();
+    void state_wait_move();
+    void state_reveal_cards();
+    void state_judge_cards();
+    void state_table_reaction();
+    void state_wait_table();
+    void state_return_cards();
+    void state_done();
 
-    Dealer mDealer;
-    Vector2 mCardPos[2];
-    s32 mState;
-    s32 mStateTimer;
-    s32 mChosenCard;
-    s32 mOtherCard;
-    s16 mCardsDealt;
-    u8 mCardValue[2];
-    u8 mCardFrame[2];
-    u8 mRevealTick;
+    Dealer m_dealer;
+    Vector2 m_card_pos[2];
+    s32 m_state;
+    s32 m_state_timer;
+    s32 m_chosen_card;
+    s32 m_other_card;
+    s16 m_cards_dealt;
+    u8 m_card_value[2];
+    u8 m_card_frame[2];
+    u8 m_reveal_tick;
     u8 pad_51cf[1];
 };
 
-typedef char dScMgBSC_c_size_must_be_0x51d0[sizeof(dScMgBSC_c) == 0x51d0 ? 1 : -1];
+typedef char DScMgBSCCSizeMustBe0x51d0[sizeof(dScMgBSC_c) == 0x51d0 ? 1 : -1];
 
 #endif

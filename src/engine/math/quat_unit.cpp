@@ -2,7 +2,7 @@
 #include "nitro/fx/fx_coprocessor.h"
 #include "engine/math/quaternion_ops.h"
 
-void Quaternion_Normalize(s32 *q)
+void quaternion_normalize(s32 *q)
 {
     s64 ss;
     s32 inv;

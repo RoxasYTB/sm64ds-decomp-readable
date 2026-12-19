@@ -1,29 +1,29 @@
 #include "engine/file/shared_file_ref.h"
 
-ModelFile gShellGreenModelFile(0x03c7);
-ModelFile gShellRedModelFile(0x03c8);
-ModelFile gOneUpMushroomModelFile(0x9c0f);
-ModelFile gScaleUpKinokoModelFile(0x049f);
-ModelFile gBombheiModelFile(0x02b6);
-ModelFile gCoinYellowPoly4ModelFile(0x8006);
-ModelFile gCoinYellowPoly32ModelFile(0x8005);
-ModelFile gCoinRedPoly4ModelFile(0x8008);
-ModelFile gCoinRedPoly32ModelFile(0x8007);
-ModelFile gCoinBluePoly4ModelFile(0x9c07);
-ModelFile gCoinBluePoly32ModelFile(0x9c06);
-ModelFile gFeatherModelFile(0x800c);
-ModelFile gPFlowerCloseModelFile(0x0483);
-ModelFile gPFlowerOpenModelFile(0x0484);
-ModelFile gMarioCapModelFile(0x8011);
-ModelFile gLuigiCapModelFile(0x8010);
-ModelFile gWarioCapModelFile(0x8014);
-ModelFile gNumberModelFile(0x8009);
-ModelFile gSilverNumberModelFile(0x800b);
-TexSeqFile gNumberTextureSequenceFile(0x800a);
-TexSeqFile gSNumberTextureSequenceFile(0x0453);
-ModelFile gAbukuModelFile(0x8004);
-ModelFile gWRingModelFile(0x04aa);
-ModelFile gKokutenModelFile(0x9c0c);
+ModelFile g_shell_green_model_file(0x03c7);
+ModelFile g_shell_red_model_file(0x03c8);
+ModelFile g_one_up_mushroom_model_file(0x9c0f);
+ModelFile g_scale_up_kinoko_model_file(0x049f);
+ModelFile g_bombhei_model_file(0x02b6);
+ModelFile g_coin_yellow_poly4_model_file(0x8006);
+ModelFile g_coin_yellow_poly32_model_file(0x8005);
+ModelFile g_coin_red_poly4_model_file(0x8008);
+ModelFile g_coin_red_poly32_model_file(0x8007);
+ModelFile g_coin_blue_poly4_model_file(0x9c07);
+ModelFile g_coin_blue_poly32_model_file(0x9c06);
+ModelFile g_feather_model_file(0x800c);
+ModelFile g_p_flower_close_model_file(0x0483);
+ModelFile g_p_flower_open_model_file(0x0484);
+ModelFile g_mario_cap_model_file(0x8011);
+ModelFile g_luigi_cap_model_file(0x8010);
+ModelFile g_wario_cap_model_file(0x8014);
+ModelFile g_number_model_file(0x8009);
+ModelFile g_silver_number_model_file(0x800b);
+TexSeqFile g_number_texture_sequence_file(0x800a);
+TexSeqFile g_s_number_texture_sequence_file(0x0453);
+ModelFile g_abuku_model_file(0x8004);
+ModelFile g_w_ring_model_file(0x04aa);
+ModelFile g_kokuten_model_file(0x9c0c);
 
 #include "game/actor/enemy.h"
 #include "engine/collision/terrain_query_actor.h"
@@ -38,36 +38,36 @@ ModelFile gKokutenModelFile(0x9c0c);
 #define OV002_DEATH_ENDED     2
 #define OV002_POS_TO_MODEL_SHIFT 3
 
-int dEnemyBase_c::UpdateKillByWallOrGround(dBgCh_Actr *clsn, dExtSimpleModel_c *model, int flags) {
+int dEnemyBase_c::update_kill_by_wall_or_ground(dBgCh_Actr *clsn, dExtSimpleModel_c *model, int flags) {
     Vector3 v;
 
-    if (mDeathState != ENEMY_DEATH_INVINCIBLE_CHAR)
+    if (m_death_state != ENEMY_DEATH_INVINCIBLE_CHAR)
         return 0;
 
-    if (mDeathTimer == 0 || (clsn != 0 && (clsn->IsOnGround() || clsn->IsOnWall()))) {
+    if (m_death_timer == 0 || (clsn != 0 && (clsn->is_on_ground() || clsn->is_on_wall()))) {
         if (flags & 1)
-            SpawnCoin();
+            spawn_coin();
         if (flags & OV002_DEATH_KILL_TRACK)
-            KillAndTrackInDeathTable();
-        mDeathState = 0;
+            kill_and_track_in_death_table();
+        m_death_state = 0;
         return OV002_DEATH_ENDED;
     }
 
-    mDeathTimer -= 1;
-    UpdatePos(0);
+    m_death_timer -= 1;
+    update_pos(0);
     if (clsn != 0)
-        UpdateWMClsn(*clsn, 0);
+        update_wm_clsn(*clsn, 0);
 
     if (model != 0) {
-        mAngle.x += mSpinRateX;
-        mAngle.y += mSpinRateY;
-        mAngle.z += mSpinRateZ;
-        Vec3_Asr(&v, &mPos, OV002_POS_TO_MODEL_SHIFT);
-        Matrix4x3_FromTranslation(&gScratchMtx, v.x, v.y, v.z);
-        Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, 0, OnAimedAtWithEgg() >> 3, 0);
-        Matrix4x3_ApplyInPlaceToRotationZXYExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);
-        Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, 0, (-OnAimedAtWithEgg()) >> 3, 0);
-        model->mat4x3 = gScratchMtx;
+        m_angle.x += m_spin_rate_x;
+        m_angle.y += m_spin_rate_y;
+        m_angle.z += m_spin_rate_z;
+        vec3_asr(&v, &m_pos, OV002_POS_TO_MODEL_SHIFT);
+        matrix4_x3_from_translation(&g_scratch_mtx, v.x, v.y, v.z);
+        matrix4_x3_apply_in_place_to_translation(&g_scratch_mtx, 0, on_aimed_at_with_egg() >> 3, 0);
+        matrix4_x3_apply_in_place_to_rotation_zxy_ext(&g_scratch_mtx, m_angle.x, m_angle.y, m_angle.z);
+        matrix4_x3_apply_in_place_to_translation(&g_scratch_mtx, 0, (-on_aimed_at_with_egg()) >> 3, 0);
+        model->mat4x3 = g_scratch_mtx;
     }
     return 1;
 }

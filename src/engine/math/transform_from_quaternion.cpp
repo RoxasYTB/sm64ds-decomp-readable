@@ -2,9 +2,9 @@
 #include "engine/math/quaternion_ops.h"
 
 
-void Matrix4x3_FromQuaternion(const struct Quaternion *q, union Matrix4x3 *mF) {
-    Matrix3x3_FromQuaternion(q, &mF->r);
-    mF->t.x = 0;
-    mF->t.y = 0;
-    mF->t.z = 0;
+void matrix4_x3_from_quaternion(const struct Quaternion *q, union Matrix4x3 *m_f) {
+    matrix3_x3_from_quaternion(q, &m_f->r);
+    m_f->t.x = 0;
+    m_f->t.y = 0;
+    m_f->t.z = 0;
 }

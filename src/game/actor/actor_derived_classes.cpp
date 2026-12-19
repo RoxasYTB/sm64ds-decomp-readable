@@ -3,7 +3,7 @@
 
 extern "C" {
 }
-extern void RunCrashScreenFrame(void);
+extern void run_crash_screen_frame(void);
 
 static inline int OS_DisableIrq(void) {
     u16 prep = REG_IME;
@@ -13,23 +13,23 @@ static inline int OS_DisableIrq(void) {
 
 #include "boot/fatal_halt.h"
 
-void FatalSpin::SpinOnCrashScreen() {
+void FatalSpin::spin_on_crash_screen() {
     (void)OS_DisableIrq();
     for (;;)
-        RunCrashScreenFrame();
+        run_crash_screen_frame();
 }
 
-void dBase_c::AfterInitResources(u32 vfSuccess)
+void dBase_c::after_init_resources(u32 vf_success)
 {
-    if (vfSuccess == 1)
-        MarkForDestruction();
-    fBase_c::AfterInitResources(vfSuccess);
+    if (vf_success == 1)
+        mark_for_destruction();
+    fBase_c::after_init_resources(vf_success);
 }
 
-fBase_c *dBase_c::Spawn(u32 actorID, fBase_c *parent, int a, int b) {
-    return createChild(actorID, parent, a, b);
+fBase_c *dBase_c::spawn(u32 actorID, fBase_c *parent, int a, int b) {
+    return create_child(actorID, parent, a, b);
 }
 
-int SpawnRoot(int a, int b, int c) {
-    return fBase_c::createRoot(a, b, c);
+int spawn_root(int a, int b, int c) {
+    return fBase_c::create_root(a, b, c);
 }

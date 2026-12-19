@@ -1,48 +1,48 @@
 _ZN16daObjKm2_Agaru_cD1Ev kind:function(arm,size=0x44) addr:0x021111a0
 _ZN16daObjKm2_Agaru_cD0Ev kind:function(arm,size=0x58) addr:0x021111e4
-_ZN16daObjKm2_Agaru_c16CleanupResourcesEv kind:function(arm,size=0x38) addr:0x0211123c
+_ZN16daObjKm2_Agaru_c17cleanup_resourcesEv kind:function(arm,size=0x38) addr:0x0211123c
 _ZN16daObjKm2_Agaru_c6RenderEv kind:function(arm,size=0x28) addr:0x02111274
 _ZN16daObjKm2_Agaru_c8BehaviorEv kind:function(arm,size=0x150) addr:0x0211129c
-_ZN16daObjKm2_Agaru_c13InitResourcesEv kind:function(arm,size=0xbc) addr:0x021113ec
-_ZN16daObjKm2_Agaru_c9OnStoodOnEP8dActor_c kind:function(arm,size=0x20) addr:0x021114a8
+_ZN16daObjKm2_Agaru_c14init_resourcesEv kind:function(arm,size=0xbc) addr:0x021113ec
+_ZN16daObjKm2_Agaru_c11on_stood_onEP8dActor_c kind:function(arm,size=0x20) addr:0x021114a8
 _ZN16daObjKm2_Agaru_c15StoodOnCallbackEP4dBgWP8dActor_cS3_ kind:function(arm,size=0x14) addr:0x021114c8
-_Z26daObjKm2_Agaru_c_classInitv kind:function(arm,size=0x30) addr:0x021114dc
+_Z29da_obj_km2_agaru_c_class_initv kind:function(arm,size=0x30) addr:0x021114dc
 _ZN18daObjKm2_Ami_Bou_cD1Ev kind:function(arm,size=0x4c) addr:0x0211150c
 _ZN18daObjKm2_Ami_Bou_cD0Ev kind:function(arm,size=0x60) addr:0x02111558
-_ZN18daObjKm2_Ami_Bou_c16CleanupResourcesEv kind:function(arm,size=0x38) addr:0x021115b8
+_ZN18daObjKm2_Ami_Bou_c17cleanup_resourcesEv kind:function(arm,size=0x38) addr:0x021115b8
 _ZN18daObjKm2_Ami_Bou_c6RenderEv kind:function(arm,size=0x28) addr:0x021115f0
 _ZN18daObjKm2_Ami_Bou_c8BehaviorEv kind:function(arm,size=0x120) addr:0x02111618
-_ZN18daObjKm2_Ami_Bou_c13InitResourcesEv kind:function(arm,size=0xd0) addr:0x02111738
-_Z28daObjKm2_Ami_Bou_c_classInitv kind:function(arm,size=0x38) addr:0x02111808
+_ZN18daObjKm2_Ami_Bou_c14init_resourcesEv kind:function(arm,size=0xd0) addr:0x02111738
+_Z31da_obj_km2_ami_bou_c_class_initv kind:function(arm,size=0x38) addr:0x02111808
 _ZN17daObjKm2_Nobiru_cD1Ev kind:function(arm,size=0x38) addr:0x02111840
 _ZN17daObjKm2_Nobiru_cD0Ev kind:function(arm,size=0x4c) addr:0x02111878
-_ZN17daObjKm2_Nobiru_c23UpdateColliderTransformEv kind:function(arm,size=0x34) addr:0x021118c4
-_ZN17daObjKm2_Nobiru_c20UpdateModelTransformEv kind:function(arm,size=0x40) addr:0x021118f8
-_ZN17daObjKm2_Nobiru_c16CleanupResourcesEv kind:function(arm,size=0x38) addr:0x02111938
-_ZN17daObjKm2_Nobiru_c16OnPendingDestroyEv kind:function(arm,size=0x4) addr:0x02111970
+_ZN17daObjKm2_Nobiru_c25update_collider_transformEv kind:function(arm,size=0x34) addr:0x021118c4
+_ZN17daObjKm2_Nobiru_c22update_model_transformEv kind:function(arm,size=0x40) addr:0x021118f8
+_ZN17daObjKm2_Nobiru_c17cleanup_resourcesEv kind:function(arm,size=0x38) addr:0x02111938
+_ZN17daObjKm2_Nobiru_c18on_pending_destroyEv kind:function(arm,size=0x4) addr:0x02111970
 _ZN17daObjKm2_Nobiru_c6RenderEv kind:function(arm,size=0x4c) addr:0x02111974
 _ZN17daObjKm2_Nobiru_c8BehaviorEv kind:function(arm,size=0x70) addr:0x021119c0
-_ZN17daObjKm2_Nobiru_c13InitResourcesEv kind:function(arm,size=0xa4) addr:0x02111a30
-_Z27daObjKm2_Nobiru_c_classInitv kind:function(arm,size=0x40) addr:0x02111ad4
+_ZN17daObjKm2_Nobiru_c14init_resourcesEv kind:function(arm,size=0xa4) addr:0x02111a30
+_Z30da_obj_km2_nobiru_c_class_initv kind:function(arm,size=0x40) addr:0x02111ad4
 _ZN19daObjKm2_Ukishima_cD1Ev kind:function(arm,size=0x50) addr:0x02111b14
 _ZN19daObjKm2_Ukishima_cD0Ev kind:function(arm,size=0x64) addr:0x02111b64
-_ZN19daObjKm2_Ukishima_c16CleanupResourcesEv kind:function(arm,size=0x14) addr:0x02111bc8
-_ZN19daObjKm2_Ukishima_c13InitResourcesEv kind:function(arm,size=0x18) addr:0x02111bdc
-_Z29daObjKm2_Ukishima_c_classInitv kind:function(arm,size=0x3c) addr:0x02111bf4
+_ZN19daObjKm2_Ukishima_c17cleanup_resourcesEv kind:function(arm,size=0x14) addr:0x02111bc8
+_ZN19daObjKm2_Ukishima_c14init_resourcesEv kind:function(arm,size=0x18) addr:0x02111bdc
+_Z32da_obj_km2_ukishima_c_class_initv kind:function(arm,size=0x3c) addr:0x02111bf4
 _ZN15daObjKm2_Gura_cD1Ev kind:function(arm,size=0x50) addr:0x02111c30
 _ZN15daObjKm2_Gura_cD0Ev kind:function(arm,size=0x64) addr:0x02111c80
-_ZN15daObjKm2_Gura_c16CleanupResourcesEv kind:function(arm,size=0x14) addr:0x02111ce4
-_ZN15daObjKm2_Gura_c13InitResourcesEv kind:function(arm,size=0x14) addr:0x02111cf8
-_Z25daObjKm2_Gura_c_classInitv kind:function(arm,size=0x3c) addr:0x02111d0c
+_ZN15daObjKm2_Gura_c17cleanup_resourcesEv kind:function(arm,size=0x14) addr:0x02111ce4
+_ZN15daObjKm2_Gura_c14init_resourcesEv kind:function(arm,size=0x14) addr:0x02111cf8
+_Z28da_obj_km2_gura_c_class_initv kind:function(arm,size=0x3c) addr:0x02111d0c
 _ZN21daObjKm2_Fall_Block_cD1Ev kind:function(arm,size=0x50) addr:0x02111d48
 _ZN21daObjKm2_Fall_Block_cD0Ev kind:function(arm,size=0x64) addr:0x02111d98
-_ZN21daObjKm2_Fall_Block_c16CleanupResourcesEv kind:function(arm,size=0x14) addr:0x02111dfc
-_ZN21daObjKm2_Fall_Block_c13InitResourcesEv kind:function(arm,size=0x14) addr:0x02111e10
-_Z31daObjKm2_Fall_Block_c_classInitv kind:function(arm,size=0x3c) addr:0x02111e24
-sKoopa2MapArea0TexAnimRotations kind:data(any) addr:0x02111e60
-sKoopa2MapArea0TexAnimScales kind:data(any) addr:0x02111e64
-sKoopa2MapArea0TexAnimMaterials kind:data(any) addr:0x02111e68
-sKoopa2MapArea0TexAnimTranslations kind:data(any) addr:0x02111e84
+_ZN21daObjKm2_Fall_Block_c17cleanup_resourcesEv kind:function(arm,size=0x14) addr:0x02111dfc
+_ZN21daObjKm2_Fall_Block_c14init_resourcesEv kind:function(arm,size=0x14) addr:0x02111e10
+_Z34da_obj_km2_fall_block_c_class_initv kind:function(arm,size=0x3c) addr:0x02111e24
+s_koopa2_map_area0_tex_anim_rotations kind:data(any) addr:0x02111e60
+s_koopa2_map_area0_tex_anim_scales kind:data(any) addr:0x02111e64
+s_koopa2_map_area0_tex_anim_materials kind:data(any) addr:0x02111e68
+s_koopa2_map_area0_tex_anim_translations kind:data(any) addr:0x02111e84
 __sinit_fire_sea_elevator.cpp kind:function(arm,size=0x6c) addr:0x021121a8
 __sinit_fire_sea_pole_lift.cpp kind:function(arm,size=0x6c) addr:0x02112214
 __sinit_fire_sea_extending_platform.cpp kind:function(arm,size=0x6c) addr:0x02112280
@@ -55,34 +55,34 @@ __sinit_fire_sea_falling_block.cpp kind:function(arm,size=0x6c) addr:0x021123c0
 .p__sinit_fire_sea_floating_floor.cpp kind:data(word) addr:0x02112438
 .p__sinit_fire_sea_tilting_platform.cpp kind:data(word) addr:0x0211243c
 .p__sinit_fire_sea_falling_block.cpp kind:data(word) addr:0x02112440
-sKoopa2MapPaths kind:data(any) addr:0x02112460
-sKoopa2MapMinimapScales kind:data(any) addr:0x02112468
-sKoopa2MapArea0ObjTable kind:data(any) addr:0x02112470
-sKoopa2MapMinimapTiles kind:data(any) addr:0x02112478
-sKoopa2MapObjTable kind:data(any) addr:0x02112480
-sKoopa2MapArea0TexAnimMaterialName kind:data(any) addr:0x02112488
-sKoopa2MapAreas kind:data(any) addr:0x02112490
-sKoopa2MapExits kind:data(any) addr:0x0211249c
-sKoopa2MapArea0ObjSubTables kind:data(any) addr:0x021124ac
-sKoopa2MapArea0TexAnim kind:data(any) addr:0x021124bc
-sKoopa2MapLevelInfo kind:data(any) addr:0x021124d4 ambiguous
-sObjKm2GuraClps kind:data(any) addr:0x021124f0
-sObjKm2AmiBouClps kind:data(any) addr:0x02112510
-sKm2Rift01ClpsBlock kind:data(any) addr:0x02112530 ambiguous
-sObjKm2UkishimaClps kind:data(any) addr:0x02112550
-sKm2YokoshisoClpsBlock kind:data(any) addr:0x02112570 ambiguous
-sKm2Rift02ClpsBlock kind:data(any) addr:0x02112590 ambiguous
-sObjKm2NobiruClps kind:data(any) addr:0x021125b0
-sObjKm2AgaruClps kind:data(any) addr:0x021125d0
-sObjKm2FallBlockClps kind:data(any) addr:0x021125f0
-sKm2SusumuClpsBlock kind:data(any) addr:0x02112610 ambiguous
-sKoopa2MapViews kind:data(any) addr:0x02112630
-sKoopa2MapObjSubTables kind:data(any) addr:0x0211265c
-sKoopa2MapPathNodes kind:data(any) addr:0x02112694
-sKoopa2MapEntrances kind:data(any) addr:0x021126d0
-sKoopa2MapClps kind:data(any) addr:0x02112720
-sKoopa2MapArea0SimpleObjects kind:data(any) addr:0x02112780
-sKoopa2MapArea0Objects kind:data(any) addr:0x02112940
+s_koopa2_map_paths kind:data(any) addr:0x02112460
+s_koopa2_map_minimap_scales kind:data(any) addr:0x02112468
+s_koopa2_map_area0_obj_table kind:data(any) addr:0x02112470
+s_koopa2_map_minimap_tiles kind:data(any) addr:0x02112478
+s_koopa2_map_obj_table kind:data(any) addr:0x02112480
+s_koopa2_map_area0_tex_anim_material_name kind:data(any) addr:0x02112488
+s_koopa2_map_areas kind:data(any) addr:0x02112490
+s_koopa2_map_exits kind:data(any) addr:0x0211249c
+s_koopa2_map_area0_obj_sub_tables kind:data(any) addr:0x021124ac
+s_koopa2_map_area0_tex_anim kind:data(any) addr:0x021124bc
+s_koopa2_map_level_info kind:data(any) addr:0x021124d4 ambiguous
+s_obj_km2_gura_clps kind:data(any) addr:0x021124f0
+s_obj_km2_ami_bou_clps kind:data(any) addr:0x02112510
+s_km2_rift01_clps_block kind:data(any) addr:0x02112530 ambiguous
+s_obj_km2_ukishima_clps kind:data(any) addr:0x02112550
+s_km2_yokoshiso_clps_block kind:data(any) addr:0x02112570 ambiguous
+s_km2_rift02_clps_block kind:data(any) addr:0x02112590 ambiguous
+s_obj_km2_nobiru_clps kind:data(any) addr:0x021125b0
+s_obj_km2_agaru_clps kind:data(any) addr:0x021125d0
+s_obj_km2_fall_block_clps kind:data(any) addr:0x021125f0
+s_km2_susumu_clps_block kind:data(any) addr:0x02112610 ambiguous
+s_koopa2_map_views kind:data(any) addr:0x02112630
+s_koopa2_map_obj_sub_tables kind:data(any) addr:0x0211265c
+s_koopa2_map_path_nodes kind:data(any) addr:0x02112694
+s_koopa2_map_entrances kind:data(any) addr:0x021126d0
+s_koopa2_map_clps kind:data(any) addr:0x02112720
+s_koopa2_map_area0_simple_objects kind:data(any) addr:0x02112780
+s_koopa2_map_area0_objects kind:data(any) addr:0x02112940
 _ZTI16daObjKm2_Agaru_c kind:data(any) addr:0x02112cb0
 _ZTS16daObjKm2_Agaru_c kind:data(any) addr:0x02112cbc
 daObjKm2_Agaru_c_typeNameTail0xc kind:data(any) addr:0x02112cc8 ambiguous
@@ -91,52 +91,52 @@ _ZTV16daObjKm2_Agaru_c kind:data(any) addr:0x02112cf4
 daObjKm2_Agaru_c_vtblSlot21 kind:data(any) addr:0x02112d48 ambiguous
 _ZTI18daObjKm2_Ami_Bou_c kind:data(any) addr:0x02112d74
 _ZTS18daObjKm2_Ami_Bou_c kind:data(any) addr:0x02112d80
-g_profile_KM2_AMI_BOU kind:data(any) addr:0x02112d98 ambiguous
+g_profile_km2_ami_bou kind:data(any) addr:0x02112d98 ambiguous
 _ZTV18daObjKm2_Ami_Bou_c kind:data(any) addr:0x02112dbc
 _ZTI17daObjKm2_Nobiru_c kind:data(any) addr:0x02112e3c
 _ZTS17daObjKm2_Nobiru_c kind:data(any) addr:0x02112e48
 g_profile_KM2_NOBIRU kind:data(any) addr:0x02112e5c ambiguous
 _ZTV17daObjKm2_Nobiru_c kind:data(any) addr:0x02112e80
 _ZTI19daObjKm2_Ukishima_c kind:data(any) addr:0x02112efc
-sKm2UkishimaResources kind:data(any) addr:0x02112f08
+s_km2_ukishima_resources kind:data(any) addr:0x02112f08
 _ZTS19daObjKm2_Ukishima_c kind:data(any) addr:0x02112f14
-g_profile_KM2_UKISHIMA kind:data(any) addr:0x02112f2c ambiguous
+g_profile_km2_ukishima kind:data(any) addr:0x02112f2c ambiguous
 _ZTV19daObjKm2_Ukishima_c kind:data(any) addr:0x02112f50
 daObjKm2_Ukishima_c_vtblSlot2 kind:data(any) addr:0x02112f58 ambiguous
 daObjKm2_Ukishima_c_vtblSlot11 kind:data(any) addr:0x02112f7c ambiguous
 _ZTI15daObjKm2_Gura_c kind:data(any) addr:0x02112fd0
-sKm2GuraResources kind:data(any) addr:0x02112fdc
+s_km2_gura_resources kind:data(any) addr:0x02112fdc
 _ZTS15daObjKm2_Gura_c kind:data(any) addr:0x02112fe8
-g_profile_KM2_GURA kind:data(any) addr:0x02112ffc ambiguous
+g_profile_km2_gura kind:data(any) addr:0x02112ffc ambiguous
 _ZTV15daObjKm2_Gura_c kind:data(any) addr:0x02113020
 _ZTI21daObjKm2_Fall_Block_c kind:data(any) addr:0x021130a0
-sKm2FallBlockResources kind:data(any) addr:0x021130ac
+s_km2_fall_block_resources kind:data(any) addr:0x021130ac
 _ZTS21daObjKm2_Fall_Block_c kind:data(any) addr:0x021130b8
 daObjKm2_Fall_Block_c_typeNameTail0x14 kind:data(any) addr:0x021130cc ambiguous
 g_profile_KM2_KUZURE kind:data(any) addr:0x021130d0 ambiguous
 _ZTV21daObjKm2_Fall_Block_c kind:data(any) addr:0x021130f4
-gKm2AgaruCollisionFile kind:bss addr:0x02113180
-gKm2AgaruModelFile kind:bss addr:0x02113188
+g_km2_agaru_collision_file kind:bss addr:0x02113180
+g_km2_agaru_model_file kind:bss addr:0x02113188
 @407 kind:bss addr:0x02113190
 @406 kind:bss addr:0x0211319c
-gKm2AmiBouCollisionFile kind:bss addr:0x021131a8
-gKm2AmiBouModelFile kind:bss addr:0x021131b0
+g_km2_ami_bou_collision_file kind:bss addr:0x021131a8
+g_km2_ami_bou_model_file kind:bss addr:0x021131b0
 @428 kind:bss addr:0x021131b8
 @427 kind:bss addr:0x021131c4
-PoleLift_ClsnFile kind:bss addr:0x021131d0
-PoleLift_ModelFile kind:bss addr:0x021131d8
+pole_lift_clsn_file kind:bss addr:0x021131d0
+pole_lift_model_file kind:bss addr:0x021131d8
 @405 kind:bss addr:0x021131e0
 @408 kind:bss addr:0x021131ec
-gKm2UkishimaCollisionFile kind:bss addr:0x021131f8
-gKm2UkishimaModelFile kind:bss addr:0x02113200
+g_km2_ukishima_collision_file kind:bss addr:0x021131f8
+g_km2_ukishima_model_file kind:bss addr:0x02113200
 @603 kind:bss addr:0x02113208
 @426 kind:bss addr:0x02113214
-gKm2GuraModelFile kind:bss addr:0x02113220
-gKm2GuraCollisionFile kind:bss addr:0x02113228
+g_km2_gura_model_file kind:bss addr:0x02113220
+g_km2_gura_collision_file kind:bss addr:0x02113228
 @973 kind:bss addr:0x02113230
 @975 kind:bss addr:0x0211323c
-gKm2KuzureCollisionFile kind:bss addr:0x02113248
-gKm2KuzureModelFile kind:bss addr:0x02113250
+g_km2_kuzure_collision_file kind:bss addr:0x02113248
+g_km2_kuzure_model_file kind:bss addr:0x02113250
 @617 kind:bss addr:0x02113258
 @616 kind:bss addr:0x02113264
-sKm2FallBlockBssTail kind:bss addr:0x02113270
+s_km2_fall_block_bss_tail kind:bss addr:0x02113270

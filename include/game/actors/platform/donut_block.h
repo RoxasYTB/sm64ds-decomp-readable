@@ -10,25 +10,25 @@
 
 struct daObjRc_Tikuwa_c : dBgActor_c {
     u8 pad_31e[0x2];
-    dBgCh_Actr mWithMeshClsn;
-    Vector3 mHomePos;
-    u8 mHadClsn;
-    u8 mClsnTimer;
-    u8 mState;
+    dBgCh_Actr m_with_mesh_clsn;
+    Vector3 m_home_pos;
+    u8 m_had_clsn;
+    u8 m_clsn_timer;
+    u8 m_state;
 
     virtual ~daObjRc_Tikuwa_c();
 
-    virtual s32 InitResources();
-    virtual s32 CleanupResources();
+    virtual s32 init_resources();
+    virtual s32 cleanup_resources();
     virtual s32 Behavior();
     virtual s32 Render();
-    virtual void OnPendingDestroy();
+    virtual void on_pending_destroy();
 
-    void OnStoodOn(dActor_c *);
+    void on_stood_on(dActor_c *);
     static void StoodOnCallback(void *, daObjRc_Tikuwa_c *, dActor_c *);
 };
 
-typedef char daObjRc_Tikuwa_c_size_must_be_0x4ec[sizeof(daObjRc_Tikuwa_c) == 0x4ec ? 1 : -1];
+typedef char DaObjRcTikuwaCSizeMustBe0x4ec[sizeof(daObjRc_Tikuwa_c) == 0x4ec ? 1 : -1];
 
 #endif
 

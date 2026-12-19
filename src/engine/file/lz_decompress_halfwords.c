@@ -1,4 +1,4 @@
-asm void DecompressLZ16(void *src, void *dst)
+asm void decompress_lz16(void *src, void *dst)
 {
 	stmfd	sp!, {r4,r5,r6,r7,r8,r9,r10,lr}
 	mov	r3, #0

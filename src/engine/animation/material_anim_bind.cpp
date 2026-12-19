@@ -2,11 +2,11 @@
 #include "engine/model/model_file.h"
 #include "engine/animation/material_anim_file.h"
 
-void BMA_BindToModel(struct BMD_File *model, BMA_File *file) {
+void bma_bind_to_model(struct BMDFile *model, BMAFile *file) {
     int i = 0;
-    BMAMaterialRecord *rec = file->materialRecords;
-    while (i < file->numMaterialRecords) {
-        rec->materialId = BMD_FindMaterial(model, rec->name);
+    BMAMaterialRecord *rec = file->material_records;
+    while (i < file->num_material_records) {
+        rec->material_id = bmd_find_material(model, rec->name);
         i++;
         rec++;
     }

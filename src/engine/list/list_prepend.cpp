@@ -1,6 +1,6 @@
 #include "engine/list/linked_list.h"
 
-int LinkedList_PushFront(LinkedList *l, LinkedListNode *n) {
+int linked_list_push_front(LinkedList *l, LinkedListNode *n) {
     LinkedListNode *old;
     if (n != 0) {
         old = l->head;

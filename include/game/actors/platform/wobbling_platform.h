@@ -8,27 +8,27 @@
 struct ResourceDescriptor;
 
 struct daObjGuragura_c : dBgActor_c {
-    s32 mTilt[4];
-    s32 mTiltTarget[4];
+    s32 m_tilt[4];
+    s32 m_tilt_target[4];
     u8 pad_340[0xc];
-    u8 mBumped;
-    u8 mSettleDelay;
+    u8 m_bumped;
+    u8 m_settle_delay;
 
     virtual ~daObjGuragura_c() {}
 
     s32 Render();
     s32 Behavior();
 
-    virtual s32 InitResources() = 0;
-    virtual s32 CleanupResources() = 0;
+    virtual s32 init_resources() = 0;
+    virtual s32 cleanup_resources() = 0;
 
-    s32 InitResourcesFrom(ResourceDescriptor *descriptor);
-    s32 CleanupResourcesFrom(ResourceDescriptor *descriptor);
-    void UpdateModelMatrix();
-    void TiltToward(unsigned char *rider);
+    s32 init_resources_from(ResourceDescriptor *descriptor);
+    s32 cleanup_resources_from(ResourceDescriptor *descriptor);
+    void update_model_matrix();
+    void tilt_toward(unsigned char *rider);
     static void StoodOnCallback(void *collider, daObjGuragura_c *self, unsigned char *rider);
 };
 
-typedef char daObjGuragura_c_size_must_be_0x350[sizeof(daObjGuragura_c) == 0x350 ? 1 : -1];
+typedef char DaObjGuraguraCSizeMustBe0x350[sizeof(daObjGuragura_c) == 0x350 ? 1 : -1];
 
 #endif

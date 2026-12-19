@@ -11,53 +11,53 @@
 
 struct dPathLiftActor_c : dBgActor_c {
     u8  pad_31e[0x2];
-    dExtSimpleModel_c mModels[3];
-    Vector3 mInitialPos;
-    Vector3_16 mInitialAngle;
-    Vector3_16 mPrevPathAngle;
-    u16 mWaitTimer;
-    u8  mAfterClsnRan;
-    u8  mTriggerDelay;
+    dExtSimpleModel_c m_models[3];
+    Vector3 m_initial_pos;
+    Vector316 m_initial_angle;
+    Vector316 m_prev_path_angle;
+    u16 m_wait_timer;
+    u8  m_after_clsn_ran;
+    u8  m_trigger_delay;
 
-    u8 mRespawnAfterFall;
+    u8 m_respawn_after_fall;
     u8  pad_42d[0x3];
-    PathPtr mPath;
-    s32 mCurrPathNode;
-    s32 mPathDirection;
-    s32 mPathSpeed;
-    s32 mFallStartY;
-    u8  mFallDelay;
-    u8  mFallBounceTimer;
-    u16 mFallAngle;
-    s32 mState;
+    PathPtr m_path;
+    s32 m_curr_path_node;
+    s32 m_path_direction;
+    s32 m_path_speed;
+    s32 m_fall_start_y;
+    u8  m_fall_delay;
+    u8  m_fall_bounce_timer;
+    u16 m_fall_angle;
+    s32 m_state;
 
     virtual ~dPathLiftActor_c() {}
 
-    virtual void AfterClsn(int clsnResult);
+    virtual void after_clsn(int clsn_result);
 
-    void StateWaitInit();
-    void StateWait();
-    void StatePathInit();
-    void StatePath();
-    void StateFallInit();
-    void StateFall();
-    void SetState(int state);
-    void BaseInitResources();
-    void ResetPath();
-    void RenderPathModels();
-    void UpdatePathModels();
+    void state_wait_init();
+    void state_wait();
+    void state_path_init();
+    void state_path();
+    void state_fall_init();
+    void state_fall();
+    void set_state(int state);
+    void base_init_resources();
+    void reset_path();
+    void render_path_models();
+    void update_path_models();
 
-    int HasNonzeroAngleZ() const;
-    int Param10ModeIs1() const;
-    int Param12ModeIs1() const;
-    int Param08ModeIs2() const;
-    int Param08ModeIs1Or2() const;
-    int IsUnk42cSet() const;
+    int has_nonzero_angle_z() const;
+    int param10_mode_is1() const;
+    int param12_mode_is1() const;
+    int param08_mode_is2() const;
+    int param08_mode_is1_or2() const;
+    int is_unk42_c_set() const;
 
-    void BaseBehavior();
+    void base_behavior();
 };
 
-typedef char dPathLiftActor_c_size_must_be_0x450[
+typedef char DPathLiftActorCSizeMustBe0x450[
     sizeof(dPathLiftActor_c) == 0x450 ? 1 : -1];
 
 #endif

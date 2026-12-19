@@ -10,11 +10,11 @@ struct dFdWipe_c : dFdColor_c {
     dFdWipe_c();
 
     virtual ~dFdWipe_c();
-    virtual void AdvanceFade();
+    virtual void advance_fade();
 
-    void LoadAndSetFile(u16 ov0ID);
+    void load_and_set_file(u16 ov0_id);
 };
 
-typedef char dFdWipe_c_size_must_be_0x60[sizeof(dFdWipe_c) == 0x60 ? 1 : -1];
+typedef char DFdWipeCSizeMustBe0x60[sizeof(dFdWipe_c) == 0x60 ? 1 : -1];
 
 #endif

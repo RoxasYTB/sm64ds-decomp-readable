@@ -3,18 +3,18 @@
 #include "menu/core/menu_input_lock.h"
 #include "menu/doodle/doodle.h"
 
-void PickerDraw_Enter(void) {
-    Ov007Work *work = gMenuWork;
-    Ov007MenuState *menuState = work->states[STATES_BUTTONS];
+void picker_draw_enter(void) {
+    Ov007Work *work = g_menu_work;
+    Ov007MenuState *menu_state = work->states[STATES_BUTTONS];
 
-    if (menuState->currentState != BUTTONS_PICKER_ENTRY || work->transitionMode != 0)
-        menuState->requestedState = BUTTONS_PICKER_DRAW;
+    if (menu_state->current_state != BUTTONS_PICKER_ENTRY || work->transition_mode != 0)
+        menu_state->requested_state = BUTTONS_PICKER_DRAW;
 
-    work = gMenuWork;
-    if (work->states[STATES_SCREEN]->previousState != SCREEN_PICKER_ENTRY)
-        work->states[STATES_STEP]->currentState = 0;
+    work = g_menu_work;
+    if (work->states[STATES_SCREEN]->previous_state != SCREEN_PICKER_ENTRY)
+        work->states[STATES_STEP]->current_state = 0;
     else
-        work->states[STATES_STEP]->currentState = 1;
+        work->states[STATES_STEP]->current_state = 1;
 
-    InputLock_Set(0);
+    input_lock_set(0);
 }

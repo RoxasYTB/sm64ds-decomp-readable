@@ -5,39 +5,39 @@
 #include "engine/model/model_simple.h"
 #include "menu/gfx3d/gfx3d.h"
 
-Ov007Model *Model_Create(struct BMD_File *file, int flags) {
+Ov007Model *model_create(struct BMDFile *file, int flags) {
     Ov007Model *model;
     struct ModelComponents *mc;
     int n;
 
-    model = (Ov007Model *)MenuMem_Alloc(0, sizeof(Ov007Model));
-    model->model = (ModelComponents *)MenuMem_Alloc(0, sizeof(struct ModelComponents));
+    model = (Ov007Model *)menu_mem_alloc(0, sizeof(Ov007Model));
+    model->model = (ModelComponents *)menu_mem_alloc(0, sizeof(struct ModelComponents));
     mc = model->model;
-    model->materialTexParams = (int *)MenuMem_Alloc(0, file->numMaterials << 2);
+    model->material_tex_params = (int *)menu_mem_alloc(0, file->num_materials << 2);
     model->flags = flags;
-    model->numBoneAnims = 0;
-    model->boneAnims = 0;
-    model->boneAnim = 0;
-    model->numTexSrtAnims = 0;
-    model->texSrtAnims = 0;
-    model->texSrtAnim = 0;
-    model->numTexSeqAnims = 0;
-    model->texSeqAnims = 0;
-    model->texSeqAnim = 0;
-    n = BMD_GetTransformBufferSize(file);
-    model->transforms = (Matrix4x3 *)MenuMem_Alloc(0, n);
+    model->num_bone_anims = 0;
+    model->bone_anims = 0;
+    model->bone_anim = 0;
+    model->num_tex_srt_anims = 0;
+    model->tex_srt_anims = 0;
+    model->tex_srt_anim = 0;
+    model->num_tex_seq_anims = 0;
+    model->tex_seq_anims = 0;
+    model->tex_seq_anim = 0;
+    n = bmd_get_transform_buffer_size(file);
+    model->transforms = (Matrix4x3 *)menu_mem_alloc(0, n);
     if (model->flags & OV007_MODEL_HALF_RATE_FILL)
-        model->nextTransforms = (Matrix4x3 *)MenuMem_Alloc(0, n);
+        model->next_transforms = (Matrix4x3 *)menu_mem_alloc(0, n);
     else
-        model->nextTransforms = 0;
+        model->next_transforms = 0;
     if (model->flags & OV007_MODEL_CROSSFADE) {
-        model->blendBuffer = MenuMem_Alloc(0, BMD_GetBlendBufferSize(file));
-        model->blendAnim = Ov007AnimPlayer::Create();
+        model->blend_buffer = menu_mem_alloc(0, bmd_get_blend_buffer_size(file));
+        model->blend_anim = Ov007AnimPlayer::create();
     } else {
-        model->blendBuffer = 0;
-        model->blendAnim = 0;
+        model->blend_buffer = 0;
+        model->blend_anim = 0;
     }
-    mc->modelFile = file;
-    Model_Init(model);
+    mc->model_file = file;
+    model_init(model);
     return model;
 }

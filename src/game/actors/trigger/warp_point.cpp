@@ -7,44 +7,44 @@
 
 static const u16 kPlayerActorID = 0xbf;
 
-static inline int IsPlayerActor(dActor_c *actor) {
+static inline int is_player_actor(dActor_c *actor) {
     return actor->actorID == kPlayerActorID;
 }
 
-daWarpkun_c *daWarpkun_c_classInit() {
+daWarpkun_c *da_warpkun_c_class_init() {
     return new daWarpkun_c();
 }
 
-s32 daWarpkun_c::InitResources() {
-    u32 spawnParam = param1;
+s32 daWarpkun_c::init_resources() {
+    u32 spawn_param = param1;
     fx32 radius = ((param1 & WARPKUN_SIZE_NIBBLE_MASK) + 1) << 18;
-    SetRanges(0, radius, radius + FX32_CONST(2000), 0);
-    fx32 height = (((spawnParam >> 4) & WARPKUN_SIZE_NIBBLE_MASK) + 1) << 18;
-    mdCcAc_c.Init(this, radius, height, DCC_CHAR_MOVEMENT, DCC_PLAYER);
+    set_ranges(0, radius, radius + FX32_CONST(2000), 0);
+    fx32 height = (((spawn_param >> 4) & WARPKUN_SIZE_NIBBLE_MASK) + 1) << 18;
+    md_cc_ac_c.Init(this, radius, height, DCC_CHAR_MOVEMENT, DCC_PLAYER);
     return 1;
 }
 
 s32 daWarpkun_c::Behavior() {
-    u32 hitId = mdCcAc_c.otherOwner;
-    if (hitId != 0) {
-        if (mAngle.y == 0) {
-            dActor_c *hit = dActor_c::FindWithID(hitId);
-            if (hit != 0 && IsPlayerActor(hit)) {
+    u32 hit_id = md_cc_ac_c.other_owner;
+    if (hit_id != 0) {
+        if (m_angle.y == 0) {
+            dActor_c *hit = dActor_c::find_with_id(hit_id);
+            if (hit != 0 && is_player_actor(hit)) {
                 daPly_c *player = static_cast<daPly_c *>(hit);
-                if (IsPlayerWarping(player->mPlayerNo) != 0) {
-                    mAngle.y = 1;
-                } else if (player->CanWarp()) {
-                    u32 warpParam = (param1 >> 12) + 1;
-                    WarpPlayer(player->mPlayerNo, warpParam & WARPKUN_WARP_ID_MASK);
+                if (is_player_warping(player->m_player_no) != 0) {
+                    m_angle.y = 1;
+                } else if (player->can_warp()) {
+                    u32 warp_param = (param1 >> 12) + 1;
+                    warp_player(player->m_player_no, warp_param & WARPKUN_WARP_ID_MASK);
                 }
             }
         }
     } else {
-        mAngle.y = 0;
+        m_angle.y = 0;
     }
 
-    mdCcAc_c.Clear();
-    mdCcAc_c.Update();
+    md_cc_ac_c.clear();
+    md_cc_ac_c.Update();
     return 1;
 }
 
@@ -52,8 +52,8 @@ s32 daWarpkun_c::Render() {
     return 1;
 }
 
-void daWarpkun_c::OnPendingDestroy() {}
+void daWarpkun_c::on_pending_destroy() {}
 
-s32 daWarpkun_c::CleanupResources() {
+s32 daWarpkun_c::cleanup_resources() {
     return 1;
 }

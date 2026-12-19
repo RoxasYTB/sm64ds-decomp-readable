@@ -8,19 +8,19 @@
 #include "game/actor/terrain_actor.h"
 
 struct daObjRcBuranko_c : dBgActor_c {
-    s16 mSwingVelZ; 
+    s16 m_swing_vel_z; 
 
     virtual ~daObjRcBuranko_c() {}
 
-    int InitResources();
+    int init_resources();
     int Behavior();
     int Render();
-    int CleanupResources();
+    int cleanup_resources();
 
-    void UpdateModelMatrix();
+    void update_model_matrix();
 };
 
-typedef char daObjRcBuranko_c_size_must_be_0x320[sizeof(daObjRcBuranko_c) == 0x320 ? 1 : -1];
+typedef char DaObjRcBurankoCSizeMustBe0x320[sizeof(daObjRcBuranko_c) == 0x320 ? 1 : -1];
 
 #endif
 

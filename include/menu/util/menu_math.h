@@ -6,33 +6,33 @@
 #include "engine/math/matrix_types.h"
 #include "nitro/fx/fx_types.h"
 
-struct Vector3_16;
+struct Vector316;
 
 #ifdef __cplusplus
 extern "C" {
 #endif
 
-void Math_FindMinMaxIndices(int *arr, int n, int *pmin, int *pmax);
-int Math_FindNearestPoint(VecFx32 *points, int count, VecFx32 *target, int maxDistance, int *outDistance);
-int Math_FindNearestPointXY(int *xs, int *ys, int count, int x, int y, int maxDistance, int *outDistance);
-void Math_GetPointBounds(VecFx32 *points, int pointCount, int *outMinX, int *outMaxX, int *outMinY, int *outMaxY, int *outMinZ, int *outMaxZ);
-void Math_NormalizeVectors16(struct Vector3_16 *v, int count, int clamp);
-int Math_Random(int n);
-void Math_RotateXYZ33(Matrix3x3 *out, int angleX, int angleY, int angleZ);
-void Math_RotateZYX(union Matrix4x3 *mat, int rx, int ry, int rz);
-Ov007Tween *Tween_Create(s32 *out);
-void Tween_Free(void *block);
-void Tween_Reset(Ov007Tween *tw);
-void Tween_StepBlend(Ov007Tween *tw);
-int Tween_Update(Ov007Tween *tween);
-Ov007VecTween *VecTween_Create(VecFx32 *out);
-void VecTween_Free(void *block);
-int VecTween_Update(Ov007VecTween *vecTween);
+void math_find_min_max_indices(int *arr, int n, int *pmin, int *pmax);
+int math_find_nearest_point(VecFx32 *points, int count, VecFx32 *target, int max_distance, int *out_distance);
+int math_find_nearest_point_xy(int *xs, int *ys, int count, int x, int y, int max_distance, int *out_distance);
+void math_get_point_bounds(VecFx32 *points, int point_count, int *out_min_x, int *out_max_x, int *out_min_y, int *out_max_y, int *out_min_z, int *out_max_z);
+void math_normalize_vectors16(struct Vector316 *v, int count, int clamp);
+int math_random(int n);
+void math_rotate_xyz33(Matrix3x3 *out, int angle_x, int angle_y, int angle_z);
+void math_rotate_zyx(union Matrix4x3 *mat, int rx, int ry, int rz);
+Ov007Tween *tween_create(s32 *out);
+void tween_free(void *block);
+void tween_reset(Ov007Tween *tw);
+void tween_step_blend(Ov007Tween *tw);
+int tween_update(Ov007Tween *tween);
+Ov007VecTween *vec_tween_create(VecFx32 *out);
+void vec_tween_free(void *block);
+int vec_tween_update(Ov007VecTween *vec_tween);
 
 #ifdef __cplusplus
 }
 #endif
 
-int Math_SplitDigits(int value, int digitCount, char *digits, int base);
+int math_split_digits(int value, int digit_count, char *digits, int base);
 
 #endif

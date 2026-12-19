@@ -9,24 +9,24 @@
 #include "engine/model/model_animated.h"
 
 struct daObjRcCarpet_c : dPathLiftActor_c {
-    dExtAnmModel_c mAnmModel;
+    dExtAnmModel_c m_anm_model;
     u8 pad_4b4[0x8];
 
-    s32 mRideDipY;
+    s32 m_ride_dip_y;
 
     virtual ~daObjRcCarpet_c() {}
 
-    int InitResources();
-    int CleanupResources();
+    int init_resources();
+    int cleanup_resources();
     int Behavior();
     int Render();
 
-    void UpdateModelTransform();
+    void update_model_transform();
 
-    void UpdateClsnTransform();
+    void update_clsn_transform();
 };
 
-typedef char daObjRcCarpet_c_size_must_be_0x4c0[sizeof(daObjRcCarpet_c) == 0x4c0 ? 1 : -1];
+typedef char DaObjRcCarpetCSizeMustBe0x4c0[sizeof(daObjRcCarpet_c) == 0x4c0 ? 1 : -1];
 
 #endif
 

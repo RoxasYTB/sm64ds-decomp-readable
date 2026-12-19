@@ -1,4 +1,4 @@
-enum d_a_obj_wl_polelift_AssetId { ASSET_WL_POLE_LIFT_BMD = 0x06db };
+enum DAObjWlPoleliftAssetId { ASSET_WL_POLE_LIFT_BMD = 0x06db };
 
 #include "game/actor/spawn_params.h"
 #include "game/game_common.h"
@@ -20,118 +20,118 @@ enum d_a_obj_wl_polelift_AssetId { ASSET_WL_POLE_LIFT_BMD = 0x06db };
 #define MFLAG_OFF_SCREEN 0x8
 
 extern "C" {
-extern ModelFile gWlPoleLiftModelFile;
+extern ModelFile g_wl_pole_lift_model_file;
 }
 
-extern "C" int sWlPoleliftColliderOffset[3] = {0, 0x28000, 0};
+extern "C" int s_wl_polelift_collider_offset[3] = {0, 0x28000, 0};
 
-daObjWlPolelift_c *daObjWlPolelift_c_classInit() {
+daObjWlPolelift_c *da_obj_wl_polelift_c_class_init() {
     return new daObjWlPolelift_c();
 }
 
-s32 daObjWlPolelift_c::InitResources() {
-    model.SetFile(dExtSimpleModel_c::LoadFile(gWlPoleLiftModelFile), 1, -1);
-    if ((gSaveBlock.file.flags1 & OBJ_WL_POLELIFT_SAVE_FLAGS) == 0)
+s32 daObjWlPolelift_c::init_resources() {
+    model.set_file(dExtSimpleModel_c::load_file(g_wl_pole_lift_model_file), 1, -1);
+    if ((g_save_block.file.flags1 & OBJ_WL_POLELIFT_SAVE_FLAGS) == 0)
         return 0;
 
-    shadow.InitCuboid();
-    path.FromID(param1 & OBJ_WL_POLELIFT_PARAM_PATH_ID_MASK);
+    shadow.init_cuboid();
+    path.from_id(param1 & OBJ_WL_POLELIFT_PARAM_PATH_ID_MASK);
     numNodes = path.NumNodes();
-    moveSpeed = 1;
+    move_speed = 1;
 
     Vector3 offset;
-    offset.x = sWlPoleliftColliderOffset[0];
-    offset.y = sWlPoleliftColliderOffset[1];
-    offset.z = sWlPoleliftColliderOffset[2];
+    offset.x = s_wl_polelift_collider_offset[0];
+    offset.y = s_wl_polelift_collider_offset[1];
+    offset.z = s_wl_polelift_collider_offset[2];
     clsn.Init(this, offset, FX32_CONST(80), FX32_CONST(300), DCC_CHAR_PROJECTILE | DCC_CHAR_BODY | DCC_PLAYER_INTERACT, 0);
-    UpdateModelTransform();
+    update_model_transform();
     return 1;
 }
 
 s32 daObjWlPolelift_c::Behavior() {
     Vector3 node;
-    Vector3 prevNode;
+    Vector3 prev_node;
     Vector3 delta;
-    Vector3 rayPos;
+    Vector3 ray_pos;
     Vector3 step;
-    Vector3 clsnOffset;
+    Vector3 clsn_offset;
     int moved;
-    int prevNodeIdx;
+    int prev_node_idx;
     int speed;
     int current;
     int length;
     int scale;
-    int skipCollision;
+    int skip_collision;
 
-    if (DecIfAbove0_Short(&bounceTimer) == 0) {
-        speed = moveSpeed;
-        current = curNodeIdx;
-        prevNodeIdx = current - speed;
+    if (dec_if_above0_short(&bounce_timer) == 0) {
+        speed = move_speed;
+        current = cur_node_idx;
+        prev_node_idx = current - speed;
         moved = 0;
         if (speed > 0) {
-            if (prevNodeIdx < 0)
-                prevNodeIdx = numNodes - 1;
-        } else if (prevNodeIdx >= numNodes) {
-            prevNodeIdx = moved;
+            if (prev_node_idx < 0)
+                prev_node_idx = numNodes - 1;
+        } else if (prev_node_idx >= numNodes) {
+            prev_node_idx = moved;
         }
 
-        path.GetNode(node, current);
-        path.GetNode(prevNode, prevNodeIdx);
-        Vec3_Sub(&delta, &mPos, &node);
+        path.get_node(node, current);
+        path.get_node(prev_node, prev_node_idx);
+        vec3_sub(&delta, &m_pos, &node);
         length = VEC_Mag(&delta);
         if (length == 0 || length <= OBJ_WL_POLELIFT_NODE_REACHED_DIST) {
-            mPos.x = node.x;
+            m_pos.x = node.x;
             moved = 1;
-            mPos.y = node.y;
-            mPos.z = node.z;
+            m_pos.y = node.y;
+            m_pos.z = node.z;
         } else {
             scale = FX_Div(FX32_CONST(10), length);
-            Vec3_MulScalar(&step, &delta, scale);
-            VEC_Subtract(&mPos, &step, &mPos);
+            vec3_mul_scalar(&step, &delta, scale);
+            VEC_Subtract(&m_pos, &step, &m_pos);
         }
 
         if (moved) {
-            curNodeIdx += moveSpeed;
-            if (curNodeIdx < 0) {
+            cur_node_idx += move_speed;
+            if (cur_node_idx < 0) {
                 if (path.Loops()) {
-                    curNodeIdx = numNodes - 1;
+                    cur_node_idx = numNodes - 1;
                 } else {
-                    bounceTimer = OBJ_WL_POLELIFT_END_PAUSE_FRAMES;
-                    moveSpeed = 1;
-                    curNodeIdx += moveSpeed << 1;
+                    bounce_timer = OBJ_WL_POLELIFT_END_PAUSE_FRAMES;
+                    move_speed = 1;
+                    cur_node_idx += move_speed << 1;
                 }
             }
-            if (curNodeIdx >= numNodes) {
+            if (cur_node_idx >= numNodes) {
                 if (path.Loops()) {
-                    curNodeIdx = 0;
+                    cur_node_idx = 0;
                 } else {
-                    bounceTimer = OBJ_WL_POLELIFT_END_PAUSE_FRAMES;
-                    moveSpeed = -1;
-                    curNodeIdx += moveSpeed << 1;
+                    bounce_timer = OBJ_WL_POLELIFT_END_PAUSE_FRAMES;
+                    move_speed = -1;
+                    cur_node_idx += move_speed << 1;
                 }
             }
         }
     }
 
-    clsn.Clear();
-    skipCollision = (mFlags & MFLAG_OFF_SCREEN) != 0;
-    if (!skipCollision) {
-        rayPos = mPos;
-        rayPos.y -= FX32_CONST(20);
+    clsn.clear();
+    skip_collision = (m_flags & MFLAG_OFF_SCREEN) != 0;
+    if (!skip_collision) {
+        ray_pos = m_pos;
+        ray_pos.y -= FX32_CONST(20);
 
         dBgCh_Gnd ray;
-        ray.SetObjAndPos(rayPos, 0);
-        groundY = rayPos.y;
-        if (ray.DetectClsn())
-            groundY = ray.clsnY;
+        ray.set_obj_and_pos(ray_pos, 0);
+        ground_y = ray_pos.y;
+        if (ray.detect_clsn())
+            ground_y = ray.clsn_y;
 
-        clsnOffset.x = sWlPoleliftColliderOffset[0];
-        clsnOffset.y = sWlPoleliftColliderOffset[1];
-        clsnOffset.z = sWlPoleliftColliderOffset[2];
-        clsn.SetPosRelativeToActor(clsnOffset);
+        clsn_offset.x = s_wl_polelift_collider_offset[0];
+        clsn_offset.y = s_wl_polelift_collider_offset[1];
+        clsn_offset.z = s_wl_polelift_collider_offset[2];
+        clsn.set_pos_relative_to_actor(clsn_offset);
         clsn.Update();
-        UpdateModelTransform();
-        UpdateShadow();
+        update_model_transform();
+        update_shadow();
     }
     return 1;
 }
@@ -141,27 +141,27 @@ s32 daObjWlPolelift_c::Render() {
     return 1;
 }
 
-s32 daObjWlPolelift_c::CleanupResources() {
-    gWlPoleLiftModelFile.Release();
+s32 daObjWlPolelift_c::cleanup_resources() {
+    g_wl_pole_lift_model_file.Release();
     return 1;
 }
 
-void daObjWlPolelift_c::UpdateModelTransform() {
-    Matrix4x3_FromRotationY(&model.mat4x3, mAngle.y);
-    model.mat4x3.t.x = mPos.x >> 3;
-    model.mat4x3.t.y = mPos.y >> 3;
-    model.mat4x3.t.z = mPos.z >> 3;
+void daObjWlPolelift_c::update_model_transform() {
+    matrix4_x3_from_rotation_y(&model.mat4x3, m_angle.y);
+    model.mat4x3.t.x = m_pos.x >> 3;
+    model.mat4x3.t.y = m_pos.y >> 3;
+    model.mat4x3.t.z = m_pos.z >> 3;
 }
 
-void daObjWlPolelift_c::UpdateShadow() {
-    dropShadowMtx = model.mat4x3;
-    dropShadowMtx.t.y = groundY >> 3;
-    DropShadowScaleXYZ(shadow, dropShadowMtx, FX32_CONST(100), FX32_CONST(200), FX32_CONST(100), OBJ_WL_POLELIFT_SHADOW_ALPHA);
+void daObjWlPolelift_c::update_shadow() {
+    drop_shadow_mtx = model.mat4x3;
+    drop_shadow_mtx.t.y = ground_y >> 3;
+    drop_shadow_scale_xyz(shadow, drop_shadow_mtx, FX32_CONST(100), FX32_CONST(200), FX32_CONST(100), OBJ_WL_POLELIFT_SHADOW_ALPHA);
 }
 
-ModelFile gWlPoleLiftModelFile(ASSET_WL_POLE_LIFT_BMD);
+ModelFile g_wl_pole_lift_model_file(ASSET_WL_POLE_LIFT_BMD);
 
-extern "C" SpawnInfo<daObjWlPolelift_c> g_profile_WL_POLELIFT = {daObjWlPolelift_c_classInit,
+extern "C" SpawnInfo<daObjWlPolelift_c> g_profile_wl_polelift = {da_obj_wl_polelift_c_class_init,
                                                                  89,
                                                                  250,
                                                                  0x00000000,

@@ -4,20 +4,20 @@
 #include "menu/item/item_viewer.h"
 #include "menu/core/menu.h"
 
-void Menu_ResetVisit(void)
+void menu_reset_visit(void)
 {
-    InputLock_Set(0);
-    gMenuWork->pendingCapture = 0;
-    gMenuWork->pendingBgMode = 1;
-    gMenuWork->pendingChoice = MENU_CHOICE_NONE;
-    gMenuWork->choiceReady = 0;
-    gMenuWork->frameCount = 0;
-    gMenuWork->chosenItemId = -1;
-    gMenuWork->cameraPreset = 0;
-    gMenuWork->transitionMode = 1;
-    Camera_FrameItemViews();
+    input_lock_set(0);
+    g_menu_work->pending_capture = 0;
+    g_menu_work->pending_bg_mode = 1;
+    g_menu_work->pending_choice = MENU_CHOICE_NONE;
+    g_menu_work->choice_ready = 0;
+    g_menu_work->frameCount = 0;
+    g_menu_work->chosen_item_id = -1;
+    g_menu_work->camera_preset = 0;
+    g_menu_work->transition_mode = 1;
+    camera_frame_item_views();
     int i;
     for (i = 0; i < MENU_ITEM_VIEW_COUNT; i++) {
-        gMenuWork->itemViews[i]->ResetSprite(gMenuWork->cameras[1]);
+        g_menu_work->item_views[i]->reset_sprite(g_menu_work->cameras[1]);
     }
 }

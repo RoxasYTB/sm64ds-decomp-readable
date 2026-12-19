@@ -10,57 +10,57 @@
 #include "engine/collision/terrain_query_actor.h"
 
 struct daBakubaku_c : dEnemyBase_c {
-    typedef int (daBakubaku_c::*StateFn)();
+    typedef int (daBakubaku_c::*state_fn)();
     struct State {
-        StateFn enter;
-        StateFn main;
+        state_fn enter;
+        state_fn main;
     };
 
-    dCcAcPos_c  mBodyClsn;
-    dCcAcPos_c  mHeadClsn;
-    dBgCh_Actr  mWithMeshClsn;
-    dExtAnmModel_c mAnmModel;
-    State      *mState;
-    dExtShadowModel_c mShadowModel;
-    Matrix4x3   mShadowMat;
-    Vector3 mSpawnPos;
-    Vector3 mTargetPos;
-    s32         mLungePhase;
-    u8          mMouthOpen;
-    u8          mUnusedFlag;
-    u16         mChaseCooldown;
-    s32         mSplashParticle;
-    s16         mAngTarget;
+    dCcAcPos_c  m_body_clsn;
+    dCcAcPos_c  m_head_clsn;
+    dBgCh_Actr  m_with_mesh_clsn;
+    dExtAnmModel_c m_anm_model;
+    State      *m_state;
+    dExtShadowModel_c m_shadow_model;
+    Matrix4x3   m_shadow_mat;
+    Vector3 m_spawn_pos;
+    Vector3 m_target_pos;
+    s32         m_lunge_phase;
+    u8          m_mouth_open;
+    u8          m_unused_flag;
+    u16         m_chase_cooldown;
+    s32         m_splash_particle;
+    s16         m_ang_target;
     u8          pad_432[2];
-    s32         mDiveStartY;
+    s32         m_dive_start_y;
 
-    virtual s32  InitResources();
-    virtual s32  CleanupResources();
+    virtual s32  init_resources();
+    virtual s32  cleanup_resources();
     virtual s32  Behavior();
     virtual s32  Render();
-    virtual void OnPendingDestroy();
-    virtual int  OnAimedAtWithEgg();
+    virtual void on_pending_destroy();
+    virtual int  on_aimed_at_with_egg();
 
     virtual ~daBakubaku_c() {}
 
-    int SetState(void *state);
+    int set_state(void *state);
 
-    int EnterWander();
-    int ExecuteWander();
-    int EnterPause();
-    int ExecutePause();
-    int EnterChase();
-    int ExecuteChase();
-    int EnterSurface();
-    int ExecuteSurface();
-    int EnterDive();
-    int ExecuteDive();
-    int ShouldReturnHome();
-    int FindChaseTarget();
-    void HandleCylinderHit();
-    void UpdateModelMatrix();
+    int enter_wander();
+    int execute_wander();
+    int enter_pause();
+    int execute_pause();
+    int enter_chase();
+    int execute_chase();
+    int enter_surface();
+    int execute_surface();
+    int enter_dive();
+    int execute_dive();
+    int should_return_home();
+    int find_chase_target();
+    void handle_cylinder_hit();
+    void update_model_matrix();
 };
 
-typedef char daBakubaku_c_size_must_be_0x438[sizeof(daBakubaku_c) == 0x438 ? 1 : -1];
+typedef char DaBakubakuCSizeMustBe0x438[sizeof(daBakubaku_c) == 0x438 ? 1 : -1];
 
 #endif

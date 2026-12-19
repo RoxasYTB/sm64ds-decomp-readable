@@ -1,4 +1,4 @@
-enum d_a_obj_emm_log_AssetId { ASSET_EMM_LOG_BMD = 0x05e3, ASSET_EMM_LOG_KCL = 0x05e4 };
+enum DAObjEmmLogAssetId { ASSET_EMM_LOG_BMD = 0x05e3, ASSET_EMM_LOG_KCL = 0x05e4 };
 
 #include "game/actors/platform/big_moving_log.h"
 #include "engine/file/shared_file_ref.h"
@@ -10,72 +10,72 @@ enum d_a_obj_emm_log_AssetId { ASSET_EMM_LOG_BMD = 0x05e3, ASSET_EMM_LOG_KCL = 0
 #define OBJ_EMM_LOG_AMPLITUDE_UNSET 0xff
 #define OBJ_EMM_LOG_BOB_PHASE_STEP DEG(2.8125)
 
-struct daObjEmmLog_c_Resources {
+struct DaObjEmmLogCResources {
     SharedFilePtr *model;
     SharedFilePtr *collision;
-    CLPS_Block *clps;
+    CLPSBlock *clps;
 };
 
-extern daObjEmmLog_c_Resources sEmmLogResources;
+extern DaObjEmmLogCResources s_emm_log_resources;
 
-daObjEmmLog_c *daObjEmmLog_c_classInit() {
+daObjEmmLog_c *da_obj_emm_log_c_class_init() {
     return new daObjEmmLog_c();
 }
 
-s32 daObjEmmLog_c::InitResources() {
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(*sEmmLogResources.model), 1, -1);
-    UpdateModelPosAndRotY();
-    UpdateClsnPosAndRot();
+s32 daObjEmmLog_c::init_resources() {
+    m_model.set_file(dExtSimpleModel_c::load_file(*s_emm_log_resources.model), 1, -1);
+    update_model_pos_and_rot_y();
+    update_clsn_pos_and_rot();
 
-    mMeshCollider.SetFile(dBgW_Kc::LoadFile(*sEmmLogResources.collision), mClsnMat, FX32_ONE,
-                          mAngle.y, *sEmmLogResources.clps);
+    m_mesh_collider.set_file(dBgW_Kc::load_file(*s_emm_log_resources.collision), m_clsn_mat, FX32_ONE,
+                          m_angle.y, *s_emm_log_resources.clps);
 
-    mBasePosY = mPos.y;
+    m_base_pos_y = m_pos.y;
     u8 amplitude = param1 & OBJ_EMM_LOG_AMPLITUDE_PARAM_MASK;
     if (amplitude == OBJ_EMM_LOG_AMPLITUDE_UNSET || param1 == 0)
-        mBobAmplitude = FX32_CONST(100);
+        m_bob_amplitude = FX32_CONST(100);
     else
-        mBobAmplitude = amplitude * FX32_CONST(10);
+        m_bob_amplitude = amplitude * FX32_CONST(10);
 
-    mBobPhase = mAngle.x;
+    m_bob_phase = m_angle.x;
     return 1;
 }
 
 s32 daObjEmmLog_c::Behavior() {
-    mMeshCollider.SetClipRadius(FX32_CONST(1536));
+    m_mesh_collider.set_clip_radius(FX32_CONST(1536));
 
-    int s = FX_SinIdx((u16)mBobPhase >> 4);
-    int m = FX_MUL(mBobAmplitude, s);
-    mPos.y = mBasePosY + m;
+    int s = FX_SinIdx((u16)m_bob_phase >> 4);
+    int m = FX_MUL(m_bob_amplitude, s);
+    m_pos.y = m_base_pos_y + m;
 
-    mBobPhase += OBJ_EMM_LOG_BOB_PHASE_STEP;
+    m_bob_phase += OBJ_EMM_LOG_BOB_PHASE_STEP;
 
-    UpdateModelPosAndRotY();
-    UpdateClsnPosAndRot();
-    IsClsnInRange(FX32_CONST(1536), 0);
+    update_model_pos_and_rot_y();
+    update_clsn_pos_and_rot();
+    is_clsn_in_range(FX32_CONST(1536), 0);
     return 1;
 }
 
 s32 daObjEmmLog_c::Render() {
-    mModel.Render(0);
+    m_model.Render(0);
     return 1;
 }
 
-s32 daObjEmmLog_c::CleanupResources() {
-    if (mMeshCollider.IsEnabled())
-        mMeshCollider.Disable();
-    sEmmLogResources.model->Release();
-    sEmmLogResources.collision->Release();
+s32 daObjEmmLog_c::cleanup_resources() {
+    if (m_mesh_collider.is_enabled())
+        m_mesh_collider.disable();
+    s_emm_log_resources.model->Release();
+    s_emm_log_resources.collision->Release();
     return 1;
 }
 
-ModelFile gEmmLogModelFile(ASSET_EMM_LOG_BMD);
-ClsnFile gEmmLogCollisionFile(ASSET_EMM_LOG_KCL);
+ModelFile g_emm_log_model_file(ASSET_EMM_LOG_BMD);
+ClsnFile g_emm_log_collision_file(ASSET_EMM_LOG_KCL);
 
-extern CLPS_Block sEmmLogClpsBlock;
+extern CLPSBlock s_emm_log_clps_block;
 
-daObjEmmLog_c_Resources sEmmLogResources = {
-    &gEmmLogModelFile,
-    &gEmmLogCollisionFile,
-    &sEmmLogClpsBlock,
+DaObjEmmLogCResources s_emm_log_resources = {
+    &g_emm_log_model_file,
+    &g_emm_log_collision_file,
+    &s_emm_log_clps_block,
 };

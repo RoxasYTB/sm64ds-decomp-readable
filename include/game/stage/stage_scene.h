@@ -31,7 +31,7 @@
      BOSS_FIGHT_BIT(SUBLEVEL_EX_LUIGI) | BOSS_FIGHT_BIT(SUBLEVEL_EX_WARIO))
 
 struct SceneRelated;
-struct LVL_Overlay;
+struct LVLOverlay;
 struct dExtAnmTexSRT_c;
 
 #include "engine/particle/particle_effects.h"
@@ -39,91 +39,91 @@ struct dExtAnmTexSRT_c;
 #include "engine/render/graphics_callback.h"
 
 struct StageArea {
-    struct dExtAnmTexSRT_c *mTransformer;
+    struct dExtAnmTexSRT_c *m_transformer;
 
-    u8 mShowing;
+    u8 m_showing;
     u8 pad_05[0x3];
-    void *mBlockList;
+    void *m_block_list;
 };
 
-typedef char StageArea_size_must_be_0xc[sizeof(struct StageArea) == 0xc ? 1 : -1];
+typedef char StageAreaSizeMustBe0xc[sizeof(struct StageArea) == 0xc ? 1 : -1];
 
-void LoadMinimapChangeObject(int, fx32, s8);
+void load_minimap_change_object(int, fx32, s8);
 
 struct dScStage_c : dScene_c {
     class graphCallback_c;
 
-    dPa_c mParticle;
-    dExtSimpleModel_c mModel;
-    StageArea mAreas[8];               
-    dBgW_Kc mMeshCollider;
+    dPa_c m_particle;
+    dExtSimpleModel_c m_model;
+    StageArea m_areas[8];               
+    dBgW_Kc m_mesh_collider;
 
-    Fog mFog[2];
-    dExtSimpleModel_c *mSkyboxModel;
+    Fog m_fog[2];
+    dExtSimpleModel_c *m_skybox_model;
 
     virtual ~dScStage_c();
 
-    virtual s32 InitResources();
-    virtual bool BeforeInitResources();
-    virtual s32 CleanupResources();
+    virtual s32 init_resources();
+    virtual bool before_init_resources();
+    virtual s32 cleanup_resources();
     virtual s32 Behavior();
     virtual s32 Render();
-    virtual void OnPendingDestroy();
+    virtual void on_pending_destroy();
 
-    void LoadFog();
-    void LoadSkybox();
-    void LoadModel();
-    void LoadTextureTransformers();
-    void RenderFog();
-    void RenderModel();
-    void RenderModelTransparent();
+    void load_fog();
+    void load_skybox();
+    void load_model();
+    void load_texture_transformers();
+    void render_fog();
+    void render_model();
+    void render_model_transparent();
 
-    int GetSkyboxID();
+    int get_skybox_id();
 
-    void CheckInput();
+    void check_input();
 
-    static void LoadClsnAndObjects(LVL_Overlay &ovl, u32 param, dBgW_Kc &mc);
-    static void RenderVsModeNewStar();
-    static void RenderVsModeCountdown();
-    static void RenderBouncingArrows();
-    static void VE_Init();
-    static void VE_Update();
-    static void LC_Render();
-    static void LC_Update();
-    static void CheckCameraInput();
-    static void PS_Init();
-    static void PS_Render();
-    static void PS_Cleanup();
-    static void PS_UpdateSaveMenu(bool held);
-    static void PS_UpdateOptionsMenu();
-    static void PS_UpdateOkAndBackButtons(bool held);
-    static void UpdateMenuButtons(bool held);
-    static void SetVramBanks();
-    static void ResetMeshColliders();
-    static void RenderNumber(u8 h, int i, int i2, bool b, int i3);
-    static void LoadGraphics2D(bool e3d, int level);
-    static void PS_Update();
-    static int IsPauseDisabled();
-    static int CanPause();
-    static void UpdateMessage();
+    static void load_clsn_and_objects(LVLOverlay &ovl, u32 param, dBgW_Kc &mc);
+    static void render_vs_mode_new_star();
+    static void render_vs_mode_countdown();
+    static void render_bouncing_arrows();
+    static void ve_init();
+    static void ve_update();
+    static void lc_render();
+    static void lc_update();
+    static void check_camera_input();
+    static void ps_init();
+    static void ps_render();
+    static void ps_cleanup();
+    static void ps_update_save_menu(bool held);
+    static void ps_update_options_menu();
+    static void ps_update_ok_and_back_buttons(bool held);
+    static void update_menu_buttons(bool held);
+    static void set_vram_banks();
+    static void reset_mesh_colliders();
+    static void render_number(u8 h, int i, int i2, bool b, int i3);
+    static void load_graphics2_d(bool e3d, int level);
+    static void ps_update();
+    static int is_pause_disabled();
+    static int can_pause();
+    static void update_message();
 
     u8 pad_9c0[0x4];
 
-    s32 mWaitingForLoad;
+    s32 m_waiting_for_load;
 };
 
 class dScStage_c::graphCallback_c : public dGraph_c::callback_c {
 public:
     Matrix2x2 matrix;
-    volatile u32 originX;
-    volatile u32 originY;
-    volatile u32 targetX;
-    volatile u32 targetY;
+    volatile u32 origin_x;
+    volatile u32 origin_y;
+    volatile u32 target_x;
+    volatile u32 target_y;
 
-    virtual int GraphCallback1();
-    virtual int GraphCallback2();
+    virtual int graph_callback1();
+    virtual int graph_callback2();
 };
 
-typedef char Stage_size_must_be_0x9c8[sizeof(struct dScStage_c) == 0x9c8 ? 1 : -1];
+typedef char StageSizeMustBe0x9c8[sizeof(struct dScStage_c) == 0x9c8 ? 1 : -1];
 
 #endif

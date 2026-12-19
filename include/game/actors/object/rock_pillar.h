@@ -7,22 +7,22 @@
 struct daPly_c;
 
 struct daObjKi_Hasira_c : dBgActor_c {
-    u8 mState;
-    u8 mTurnTimer;
-    s16 mFallSpeed;
-    s16 mFallAccel;
-    daPly_c *mTarget;
+    u8 m_state;
+    u8 m_turn_timer;
+    s16 m_fall_speed;
+    s16 m_fall_accel;
+    daPly_c *m_target;
 
     virtual ~daObjKi_Hasira_c() {}
 
-    virtual s32 InitResources();
-    virtual s32 CleanupResources();
+    virtual s32 init_resources();
+    virtual s32 cleanup_resources();
     virtual s32 Behavior();
     virtual s32 Render();
 
-    void UpdateModelMatrix();
+    void update_model_matrix();
 };
 
-typedef char daObjKi_Hasira_c_size_must_be_0x328[sizeof(daObjKi_Hasira_c) == 0x328 ? 1 : -1];
+typedef char DaObjKiHasiraCSizeMustBe0x328[sizeof(daObjKi_Hasira_c) == 0x328 ? 1 : -1];
 
 #endif

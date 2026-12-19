@@ -11,103 +11,103 @@ typedef struct {
     unsigned char unlinked : 1;
     unsigned char skipped : 1;
     unsigned char : 4;
-} CapIconFlags;
+} cap_icon_flags;
 
 extern "C" {
-extern int gMapCapIconOwners[];
+extern int g_map_cap_icon_owners[];
 }
-extern void CapIconMgr_SetMapIconShown(dCapIcon_c *icon, int shown);
-extern void CapIconMgr_ClearDispatched(int character);
+extern void cap_icon_mgr_set_map_icon_shown(dCapIcon_c *icon, int shown);
+extern void cap_icon_mgr_clear_dispatched(int character);
 
-void dCapIcon_c::Unlink()
+void dCapIcon_c::unlink()
 {
-    if (((CapIconFlags *)&mFlags)->unlinked)
+    if (((cap_icon_flags *)&m_flags)->unlinked)
         return;
 
-    if (mSlot != -1) {
-        if ((dActor_c *)gMapCapIconOwners[mSlot] == mOwner) {
-            CapIconMgr_SetMapIconShown(this, 0);
-            gMapCapIconOwners[mSlot] = 0;
-            CapIconMgr_ClearDispatched(mCharacter);
+    if (m_slot != -1) {
+        if ((dActor_c *)g_map_cap_icon_owners[m_slot] == m_owner) {
+            cap_icon_mgr_set_map_icon_shown(this, 0);
+            g_map_cap_icon_owners[m_slot] = 0;
+            cap_icon_mgr_clear_dispatched(m_character);
         }
     }
 
-    if (mPrev)
-        mPrev->mNext = mNext;
-    else if (gCapIconListHeads[mCharacter] == this)
-        gCapIconListHeads[mCharacter] = mNext;
+    if (m_prev)
+        m_prev->m_next = m_next;
+    else if (g_cap_icon_list_heads[m_character] == this)
+        g_cap_icon_list_heads[m_character] = m_next;
 
-    if (mNext)
-        mNext->mPrev = mPrev;
+    if (m_next)
+        m_next->m_prev = m_prev;
 
-    CapIconMgr_SetMapIconShown(this, 0);
-    mOwner = 0;
-    mOwnerUniqueID = 0;
-    mPrev = 0;
-    mNext = 0;
-    mSlot = -1;
-    mFlags = 0;
-    mFlags |= CAPICON_FLAG_UNLINKED;
-    mCharacter = CAPICON_NO_CHARACTER;
-    mIconKind = 0;
+    cap_icon_mgr_set_map_icon_shown(this, 0);
+    m_owner = 0;
+    m_owner_unique_id = 0;
+    m_prev = 0;
+    m_next = 0;
+    m_slot = -1;
+    m_flags = 0;
+    m_flags |= CAPICON_FLAG_UNLINKED;
+    m_character = CAPICON_NO_CHARACTER;
+    m_icon_kind = 0;
 
-    if (gCapIconCounts[mCharacter])
-        --gCapIconCounts[mCharacter];
+    if (g_cap_icon_counts[m_character])
+        --g_cap_icon_counts[m_character];
 }
 
-void dCapIcon_c::Link(dActor_c *owner, int character, int iconKind, unsigned char bank) {
-    mCharacter = character;
-    mOwner = owner;
-    mOwnerUniqueID = owner->uniqueID;
-    mIconKind = iconKind;
-    mNext = gCapIconListHeads[character];
-    if (gCapIconListHeads[character])
-        gCapIconListHeads[character]->mPrev = this;
-    gCapIconListHeads[character] = this;
-    gCapIconCounts[character]++;
-    if (iconKind == CAPICON_KIND_PRIORITY)
-        gCapIconRequestFlags[character] |= CAPREQ_FORCE_DISPATCH;
-    mFlashFrames = 0;
-    mFlags = 0;
-    ((CapIconFlags *)&mFlags)->bank = bank;
-    if (bank != 0 || iconKind == CAPICON_KIND_PRIORITY)
-        CapIconMgr_ClearDispatched(character);
-    mSlot = -1;
+void dCapIcon_c::Link(dActor_c *owner, int character, int icon_kind, unsigned char bank) {
+    m_character = character;
+    m_owner = owner;
+    m_owner_unique_id = owner->unique_id;
+    m_icon_kind = icon_kind;
+    m_next = g_cap_icon_list_heads[character];
+    if (g_cap_icon_list_heads[character])
+        g_cap_icon_list_heads[character]->m_prev = this;
+    g_cap_icon_list_heads[character] = this;
+    g_cap_icon_counts[character]++;
+    if (icon_kind == CAPICON_KIND_PRIORITY)
+        g_cap_icon_request_flags[character] |= CAPREQ_FORCE_DISPATCH;
+    m_flash_frames = 0;
+    m_flags = 0;
+    ((cap_icon_flags *)&m_flags)->bank = bank;
+    if (bank != 0 || icon_kind == CAPICON_KIND_PRIORITY)
+        cap_icon_mgr_clear_dispatched(character);
+    m_slot = -1;
 }
 #pragma defer_codegen on
 
-void dThIcon_c::Press() {
-    if (mOn != 0) {
-        mOn = 0;
+void dThIcon_c::press() {
+    if (m_on != 0) {
+        m_on = 0;
     } else {
-        mOn = 1;
+        m_on = 1;
     }
-    mReady = 0;
-    mPressTimer = mPressTime;
+    m_ready = 0;
+    m_press_timer = m_press_time;
 }
 
 dCapIcon_c::dCapIcon_c()
 {
-    mPrev = 0;
-    mNext = 0;
-    mFlags |= CAPICON_FLAG_UNLINKED;
+    m_prev = 0;
+    m_next = 0;
+    m_flags |= CAPICON_FLAG_UNLINKED;
 }
 
 dCapIcon_c::~dCapIcon_c()
 {
-    Unlink();
+    unlink();
 }
 
-void CapIconMgr_ResetLists(void) {
+void cap_icon_mgr_reset_lists(void) {
     int i;
     for (i = 0; i < CAPICON_NUM_CHARACTERS; i++) {
-        gCapIconListHeads[i] = 0;
-        gCapIconDispatchFlags[i] = 0;
-        gCapIconRequestFlags[i] = 0;
-        if (SaveData::IsCharacterUnlocked(i))
-            gCapIconRequestFlags[i] |= CAPREQ_UNLOCKED;
-        gCapIconCounts[i] = 0;
+        g_cap_icon_list_heads[i] = 0;
+        g_cap_icon_dispatch_flags[i] = 0;
+        g_cap_icon_request_flags[i] = 0;
+        if (SaveData::is_character_unlocked(i))
+            g_cap_icon_request_flags[i] |= CAPREQ_UNLOCKED;
+        g_cap_icon_counts[i] = 0;
     }
-    gCapIconFlashTimer = 0;
-    gCapIconDispatchLocked = 0;
+    g_cap_icon_flash_timer = 0;
+    g_cap_icon_dispatch_locked = 0;
 }

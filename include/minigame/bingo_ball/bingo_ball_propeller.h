@@ -4,28 +4,28 @@
 #include "minigame/bingo_ball/bingo_ball_object.h"
 
 struct cMgSmartball_propeller_c : cMgSmartball_object_c {
-    virtual void SaveSnapshot();
+    virtual void save_snapshot();
     virtual void Update();
-    virtual void RestoreInitial();
+    virtual void restore_initial();
     cMgSmartball_propeller_c(dScMgSmartball_c *manager, int index, Vector2 pos);
     ~cMgSmartball_propeller_c() {}
 
-    int HitTest(Vector2 *pos);
-    void RebuildVerts();
+    int hit_test(Vector2 *pos);
+    void rebuild_verts();
 
-    s16 mAngle;           
-    s16 mSpinSpeedTarget; 
+    s16 m_angle;           
+    s16 m_spin_speed_target; 
 
-    s16 mSpinSpeed;       
+    s16 m_spin_speed;       
 
     struct CollisionVertex {
         s32 x, y;
     };
-    CollisionVertex mVertices[8];
+    CollisionVertex m_vertices[8];
 };
 
-typedef char cMgSmartball_propeller_CollisionVertex_size_must_be_0x8
+typedef char CMgSmartballPropellerCollisionVertexSizeMustBe0x8
     [sizeof(cMgSmartball_propeller_c::CollisionVertex) == 0x8 ? 1 : -1];
-typedef char cMgSmartball_propeller_c_size_must_be_0x78[sizeof(cMgSmartball_propeller_c) == 0x78 ? 1 : -1];
+typedef char CMgSmartballPropellerCSizeMustBe0x78[sizeof(cMgSmartball_propeller_c) == 0x78 ? 1 : -1];
 
 #endif

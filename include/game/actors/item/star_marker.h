@@ -9,27 +9,27 @@
 struct daStar_c;
 
 struct daStarBase_c : dActor_c {
-    dCcAcPos_c mdCcAcPos_c;
+    dCcAcPos_c md_cc_ac_pos_c;
 
-    dExtSimpleModel_c mModel;
+    dExtSimpleModel_c m_model;
 
-    dExtShadowModel_c mShadowModel;
-    Matrix4x3 mShadowMtx;
-    Vector3 mSpawnPos;           
+    dExtShadowModel_c m_shadow_model;
+    Matrix4x3 m_shadow_mtx;
+    Vector3 m_spawn_pos;           
 
-    s32 mGroundY;                
+    s32 m_ground_y;                
 
-    u32 mLinkedStarID;           
+    u32 m_linked_star_id;           
 
-    dActor_c *mHitActor;         
+    dActor_c *m_hit_actor;         
 
-    u16 mAppearTimer;            
+    u16 m_appear_timer;            
 
-    s16 mLinkedStarDeathTableID; 
+    s16 m_linked_star_death_table_id; 
 
-    u8  mState;
+    u8  m_state;
     u8  mStarID;
-    u8  mLinkedStarState;   
+    u8  m_linked_star_state;   
 
     struct FlagBits {
         u8 hold : 1;        
@@ -39,23 +39,23 @@ struct daStarBase_c : dActor_c {
         u8 pad_4 : 4;
     };
     union {
-        u8  mFlags;
-        FlagBits mBits;
+        u8  m_flags;
+        FlagBits m_bits;
     };
     virtual ~daStarBase_c() {}
-    virtual s32 InitResources();
-    virtual s32 CleanupResources();
+    virtual s32 init_resources();
+    virtual s32 cleanup_resources();
     virtual s32 Behavior();
     virtual s32 Render();
-    virtual void OnPendingDestroy();
+    virtual void on_pending_destroy();
 
-    void SpawnRedCoinStarIfNecessary();
+    void spawn_red_coin_star_if_necessary();
 
-    void Collect();
+    void collect();
 
-    void LinkSilverStarAndStarMarker(daStar_c *star);
+    void link_silver_star_and_star_marker(daStar_c *star);
 };
 
-typedef char StarMarker_size_must_be_0x1dc[sizeof(struct daStarBase_c) == 0x1dc ? 1 : -1];
+typedef char StarMarkerSizeMustBe0x1dc[sizeof(struct daStarBase_c) == 0x1dc ? 1 : -1];
 
 #endif

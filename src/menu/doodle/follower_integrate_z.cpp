@@ -3,13 +3,13 @@
 #include "menu/doodle/spring.h"
 #include "menu/doodle/doodle.h"
 
-void Follower_IntegrateZ(Ov007Follower *follower, int damping, int shift) {
+void follower_integrate_z(Ov007Follower *follower, int damping, int shift) {
     if (!(follower->flags & 1)) {
-        if (follower->invMass == FX32_CONST(1.0)) {
+        if (follower->inv_mass == FX32_CONST(1.0)) {
             follower->velocity.z += (follower->force.z - FX_MUL(damping, follower->velocity.z)) >> shift;
         } else {
             follower->force.z -= FX_MUL(damping, follower->velocity.z);
-            follower->velocity.z += FX_MUL(follower->force.z, (follower->invMass >> shift));
+            follower->velocity.z += FX_MUL(follower->force.z, (follower->inv_mass >> shift));
         }
         follower->target->z += follower->velocity.z >> shift;
     }

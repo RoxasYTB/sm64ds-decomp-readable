@@ -9,7 +9,7 @@ typedef struct Ov007Follower {
     VecFx32 velocity;
     VecFx32 force;
 
-    s16 invMass;
+    s16 inv_mass;
     u16 pad_1e;
     int flags;
 } Ov007Follower;
@@ -26,20 +26,20 @@ typedef struct Ov007PointList {
     int count;
     Ov007Link **links;
     int flags;
-    int springMode;
+    int spring_mode;
 } Ov007PointList;
 
 typedef struct Ov007Grid {
     int columns;
     int rows;
-    Ov007PointList **rowLists;
-    Ov007PointList **columnLists;
+    Ov007PointList **row_lists;
+    Ov007PointList **column_lists;
 } Ov007Grid;
 
-typedef char Ov007Follower_size_must_be_0x24[sizeof(Ov007Follower) == 0x24 ? 1 : -1];
-typedef char Ov007Link_size_must_be_0x18[sizeof(Ov007Link) == 0x18 ? 1 : -1];
-typedef char Ov007PointList_size_must_be_0x14[sizeof(Ov007PointList) == 0x14 ? 1 : -1];
-typedef char Ov007Grid_size_must_be_0x10[sizeof(Ov007Grid) == 0x10 ? 1 : -1];
+typedef char Ov007FollowerSizeMustBe0x24[sizeof(Ov007Follower) == 0x24 ? 1 : -1];
+typedef char Ov007LinkSizeMustBe0x18[sizeof(Ov007Link) == 0x18 ? 1 : -1];
+typedef char Ov007PointListSizeMustBe0x14[sizeof(Ov007PointList) == 0x14 ? 1 : -1];
+typedef char Ov007GridSizeMustBe0x10[sizeof(Ov007Grid) == 0x10 ? 1 : -1];
 
 #define SPRING_MODE_LENGTH 0
 #define SPRING_MODE_OFFSET 1

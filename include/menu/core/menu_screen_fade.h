@@ -8,16 +8,16 @@
 extern "C" {
 #endif
 
-void RequestScreenFade(int kind, int flags, void (*onEnd)(void));
+void request_screen_fade(int kind, int flags, void (*on_end)(void));
 
 #ifdef __cplusplus
 }
 #endif
 
-void ScreenFade_Create(void);
-void ScreenFade_Destroy(void);
-void ScreenFade_Draw(Ov007Camera *cam);
-void ScreenFade_Start(void);
-void ScreenFade_Update(void);
+void screen_fade_create(void);
+void screen_fade_destroy(void);
+void screen_fade_draw(Ov007Camera *cam);
+void screen_fade_start(void);
+void screen_fade_update(void);
 
 #endif

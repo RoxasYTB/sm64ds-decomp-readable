@@ -3,14 +3,14 @@
 #include "base_types.h"
 
 struct Timer {
-    s64 mTime;
-    u8  mIsRunning;
+    s64 m_time;
+    u8  m_is_running;
 #ifdef __cplusplus
     Timer();
-    s64 GetTime();
-    void ResetTimer();
-    void StartTimer();
-    void StopTimer();
+    s64 get_time();
+    void reset_timer();
+    void start_timer();
+    void stop_timer();
 #endif
 };
 

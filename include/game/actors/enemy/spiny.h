@@ -16,66 +16,66 @@ struct daTgz_c : dActor_c {
         StateFunc update;
     };
 
-    dExtSimpleModel_c mModel;
-    dExtAnmModel_c mAnmModel;
-    dExtShadowModel_c mShadowModel;
-    dCcAc_c mdCcAc_c;
-    dBgCh_Actr mWithMeshClsn;
+    dExtSimpleModel_c m_model;
+    dExtAnmModel_c m_anm_model;
+    dExtShadowModel_c m_shadow_model;
+    dCcAc_c md_cc_ac_c;
+    dBgCh_Actr m_with_mesh_clsn;
 
-    Matrix4x3 mShadowMatrix;
+    Matrix4x3 m_shadow_matrix;
 
-    State *mStateDesc;
+    State *m_state_desc;
 
-    daPly_c *mChasePlayer;
+    daPly_c *m_chase_player;
 
-    s32 mState;
-    s32 mWaterY;
-    u32 mRippleId;
-    u8 mInWater;
+    s32 m_state;
+    s32 m_water_y;
+    u32 m_ripple_id;
+    u8 m_in_water;
     u8 pad_3e5;
-    s16 mTurnTarget;
-    u8 mActionTimer;
+    s16 m_turn_target;
+    u8 m_action_timer;
 
-    u8 mDespawnTimer;
+    u8 m_despawn_timer;
     u8 pad_3ea[2];
 
     virtual ~daTgz_c();
 
-    virtual int   OnYoshiTryEat();
-    virtual void OnTurnIntoEgg(daPly_c &player);
-    virtual int   OnAimedAtWithEgg();
+    virtual int   on_yoshi_try_eat();
+    virtual void on_turn_into_egg(daPly_c &player);
+    virtual int   on_aimed_at_with_egg();
 
     int Behavior();
-    int CleanupResources();
-    int InitResources();
-    void OnPendingDestroy();
+    int cleanup_resources();
+    int init_resources();
+    void on_pending_destroy();
     int Render();
 
-    int St_KnockedAway_Main();
-    int St_KnockedAway_Init();
-    int St_Spit_Main();
-    int St_Spit_Init();
-    int St_YoshiMouth_Main();
-    int St_YoshiMouth_Init();
-    int St_Knockback_Main();
-    int St_Knockback_Init();
-    int St_Walk_Main();
-    void St_Walk_Init();
-    int St_Spin_Main();
-    int St_Spin_Init();
-    int GetHeightAboveWater();
-    int IsUnderwater();
-    void UpdateGroundCollision(dBgCh_Actr *clsn);
-    void HandlePlayerCollision();
-    void HandlePlayerCollisionSpinning();
-    void UpdateTumbleMatrix();
-    void UpdateModelMatrix();
-    void UpdateMatrixAndShadow();
-    void CallStateUpdate();
-    void CallStateEnter();
-    void SetState(int i);
+    int st_knocked_away_main();
+    int st_knocked_away_init();
+    int st_spit_main();
+    int st_spit_init();
+    int st_yoshi_mouth_main();
+    int st_yoshi_mouth_init();
+    int st_knockback_main();
+    int st_knockback_init();
+    int st_walk_main();
+    void st_walk_init();
+    int st_spin_main();
+    int st_spin_init();
+    int get_height_above_water();
+    int is_underwater();
+    void update_ground_collision(dBgCh_Actr *clsn);
+    void handle_player_collision();
+    void handle_player_collision_spinning();
+    void update_tumble_matrix();
+    void update_model_matrix();
+    void update_matrix_and_shadow();
+    void call_state_update();
+    void call_state_enter();
+    void set_state(int i);
 };
 
-typedef char daTgz_c_size_must_be_0x3ec[sizeof(daTgz_c) == 0x3ec ? 1 : -1];
+typedef char DaTgzCSizeMustBe0x3ec[sizeof(daTgz_c) == 0x3ec ? 1 : -1];
 
 #endif

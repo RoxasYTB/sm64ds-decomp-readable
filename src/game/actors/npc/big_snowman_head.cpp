@@ -35,8 +35,8 @@
 #define SNM_HED_TALK_WAIT 150
 #define SNM_HED_NUM_TEXTURE_SEQUENCES 2
 
-struct BMD_File;
-struct BTP_File;
+struct BMDFile;
+struct BTPFile;
 
 enum BgSnmHedAssetId {
     ASSET_BIG_SNOWMAN_CRY_BTP = 0x02ae,
@@ -44,244 +44,244 @@ enum BgSnmHedAssetId {
     ASSET_BIG_SNOWMAN_SMILE_BTP = 0x02b0
 };
 
-ModelFile gBgSnmHedModelFile(ASSET_BIG_SNOWMAN_HEAD_BMD);
-TexSeqFile gBigSnowmanCryTextureSequenceFile(ASSET_BIG_SNOWMAN_CRY_BTP);
-TexSeqFile gBigSnowmanSmileTextureSequenceFile(ASSET_BIG_SNOWMAN_SMILE_BTP);
+ModelFile g_bg_snm_hed_model_file(ASSET_BIG_SNOWMAN_HEAD_BMD);
+TexSeqFile g_big_snowman_cry_texture_sequence_file(ASSET_BIG_SNOWMAN_CRY_BTP);
+TexSeqFile g_big_snowman_smile_texture_sequence_file(ASSET_BIG_SNOWMAN_SMILE_BTP);
 
-extern SharedFilePtr *const sBigSnowmanTextureSequenceFiles[2] = {
-    &gBigSnowmanCryTextureSequenceFile,
-    &gBigSnowmanSmileTextureSequenceFile,
+extern SharedFilePtr *const s_big_snowman_texture_sequence_files[2] = {
+    &g_big_snowman_cry_texture_sequence_file,
+    &g_big_snowman_smile_texture_sequence_file,
 };
 
-daBgSnmHed_c::StateEntry gBgSnmHedStates[4] = {
-    {&daBgSnmHed_c::InitState0, &daBgSnmHed_c::State0},
-    {&daBgSnmHed_c::InitState1, &daBgSnmHed_c::State1},
-    {&daBgSnmHed_c::InitState2, &daBgSnmHed_c::State2},
-    {&daBgSnmHed_c::InitState3, &daBgSnmHed_c::State3},
+daBgSnmHed_c::StateEntry g_bg_snm_hed_states[4] = {
+    {&daBgSnmHed_c::init_state0, &daBgSnmHed_c::State0},
+    {&daBgSnmHed_c::init_state1, &daBgSnmHed_c::State1},
+    {&daBgSnmHed_c::init_state2, &daBgSnmHed_c::State2},
+    {&daBgSnmHed_c::init_state3, &daBgSnmHed_c::State3},
 };
 
 daBgSnmHed_c::~daBgSnmHed_c() {}
 
-void daBgSnmHed_c::UpdateModel() {
-    Matrix4x3_FromRotationY(&mModel.mat4x3, mAngle.y);
-    mModel.mat4x3.t.x = mPos.x >> 3;
-    mModel.mat4x3.t.y = (mPos.y + FX32_CONST(150)) >> 3;
-    mModel.mat4x3.t.z = mPos.z >> 3;
+void daBgSnmHed_c::update_model() {
+    matrix4_x3_from_rotation_y(&m_model.mat4x3, m_angle.y);
+    m_model.mat4x3.t.x = m_pos.x >> 3;
+    m_model.mat4x3.t.y = (m_pos.y + FX32_CONST(150)) >> 3;
+    m_model.mat4x3.t.z = m_pos.z >> 3;
 }
 
 int daBgSnmHed_c::State3() {
     Vector3 pos;
-    pos.x = mPos.x;
-    pos.y = mPos.y;
-    pos.z = mPos.z;
+    pos.x = m_pos.x;
+    pos.y = m_pos.y;
+    pos.z = m_pos.z;
     pos.y += FX32_CONST(450);
 
-    switch (mSubstate) {
+    switch (m_substate) {
     case 0:
-        mTalkPlayer = ClosestPlayer();
-        if (Vec3_HorzDist(&mPos, &mTalkPlayer->mPos) < FX32_CONST(280)) {
-            if (mTalkPlayer->StartTalk(*this, true))
-                mSubstate++;
+        m_talk_player = closest_player();
+        if (vec3_horz_dist(&m_pos, &m_talk_player->m_pos) < FX32_CONST(280)) {
+            if (m_talk_player->start_talk(*this, true))
+                m_substate++;
         }
         break;
     case 1:
-        if (mTalkPlayer->ShowMessage(*this, SNM_HED_MSG_AFTER_STAR, &pos, 0, 2))
-            mSubstate++;
+        if (m_talk_player->show_message(*this, SNM_HED_MSG_AFTER_STAR, &pos, 0, 2))
+            m_substate++;
         break;
     case 2:
-        if (mTalkPlayer->GetTalkState() == PLAYER_TALK_NONE) {
-            u8 starID = param1 & SNM_HED_PARAM_MASK;
-            Spawn(ACTOR_STAR, starID | SNM_HED_STAR_PARAM_FLAG, mPos, 0, mAreaId, -1);
-            mSubstate++;
+        if (m_talk_player->get_talk_state() == PLAYER_TALK_NONE) {
+            u8 star_id = param1 & SNM_HED_PARAM_MASK;
+            spawn(ACTOR_STAR, star_id | SNM_HED_STAR_PARAM_FLAG, m_pos, 0, m_area_id, -1);
+            m_substate++;
         }
         break;
     }
-    mTextureSequence.Advance();
-    ApproachLinear(mAngle.y, DEG(-90), SNM_HED_TURN_STEP);
-    mPos.y = -FX32_CONST(957.515625);
+    m_texture_sequence.Advance();
+    approach_linear(m_angle.y, DEG(-90), SNM_HED_TURN_STEP);
+    m_pos.y = -FX32_CONST(957.515625);
     return 1;
 }
 
-int daBgSnmHed_c::InitState3() {
-    mTextureSequence.SetFile(*(BTP_File *)gBigSnowmanSmileTextureSequenceFile.filePtr, ANIM_LOOP, FX32_ONE,
+int daBgSnmHed_c::init_state3() {
+    m_texture_sequence.set_file(*(BTPFile *)g_big_snowman_smile_texture_sequence_file.file_ptr, ANIM_LOOP, FX32_ONE,
                              0);
-    mVertAccel = 0;
-    mTerminalVelocity = 0;
-    mSubstate = 0;
-    mStateValue = SNM_HED_STATE_GIVE_STAR;
+    m_vert_accel = 0;
+    m_terminal_velocity = 0;
+    m_substate = 0;
+    m_state_value = SNM_HED_STATE_GIVE_STAR;
     return 1;
 }
 
 int daBgSnmHed_c::State2() {
     Vector3 pos;
-    switch (mSubstate) {
+    switch (m_substate) {
     case 0:
-        UpdatePos(&mCylinder);
-        if (mSpeed.y < 0 && mPos.y < -FX32_CONST(957.515625)) {
-            pos.x = mPos.x;
-            pos.y = mPos.y;
-            pos.z = mPos.z;
-            Earthquake(pos, FX32_CONST(1500));
-            PlayBank3SoundAt(NCS_SE_SCT_GYK_LAND, &mCamSpacePos);
-            Particle::System::NewSimple(kPtclBigSnowmanHeadLandA, mPos.x, mPos.y, mPos.z);
-            Particle::System::NewSimple(kPtclBigSnowmanHeadLandB, mPos.x, mPos.y, mPos.z);
-            Sound::PlaySub(NCS_BGM_NAZO, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(21.4), 0);
-            mSubstate++;
+        update_pos(&m_cylinder);
+        if (m_speed.y < 0 && m_pos.y < -FX32_CONST(957.515625)) {
+            pos.x = m_pos.x;
+            pos.y = m_pos.y;
+            pos.z = m_pos.z;
+            earthquake(pos, FX32_CONST(1500));
+            play_bank3_sound_at(NCS_SE_SCT_GYK_LAND, &m_cam_space_pos);
+            Particle::System::new_simple(PTCL_BIG_SNOWMAN_HEAD_LAND_A, m_pos.x, m_pos.y, m_pos.z);
+            Particle::System::new_simple(PTCL_BIG_SNOWMAN_HEAD_LAND_B, m_pos.x, m_pos.y, m_pos.z);
+            Sound::play_sub(NCS_BGM_NAZO, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(21.4), 0);
+            m_substate++;
         }
         break;
     case 1:
-        if (DecIfAbove0_Byte(&mStateTimer) == 0) {
-            Sound::PlaySub(NCS_BGM_NAZO, SOUND_VOLUME_MAX, 0, FX32_CONST(21.4), 0);
-            SetState(SNM_HED_STATE_GIVE_STAR);
+        if (dec_if_above0_byte(&m_state_timer) == 0) {
+            Sound::play_sub(NCS_BGM_NAZO, SOUND_VOLUME_MAX, 0, FX32_CONST(21.4), 0);
+            set_state(SNM_HED_STATE_GIVE_STAR);
         }
         break;
     }
     return 1;
 }
 
-int daBgSnmHed_c::InitState2() {
-    mFlags &= ~MFLAG_CLIP_BEHAVIOR;
-    mVertAccel = -FX32_CONST(2);
-    mTerminalVelocity = -FX32_CONST(60);
-    mSpeed.y = FX32_CONST(45);
-    mStateTimer = SNM_HED_JUMP_WAIT;
-    mSubstate = 0;
-    mStateValue = SNM_HED_STATE_JUMP_ON_BODY;
+int daBgSnmHed_c::init_state2() {
+    m_flags &= ~MFLAG_CLIP_BEHAVIOR;
+    m_vert_accel = -FX32_CONST(2);
+    m_terminal_velocity = -FX32_CONST(60);
+    m_speed.y = FX32_CONST(45);
+    m_state_timer = SNM_HED_JUMP_WAIT;
+    m_substate = 0;
+    m_state_value = SNM_HED_STATE_JUMP_ON_BODY;
     return 1;
 }
 
 int daBgSnmHed_c::State1() {
-    switch (mSubstate) {
+    switch (m_substate) {
     case 0: {
-        short angle = Vec3_HorzAngle(&mPos, &mTalkPlayer->mPos);
-        if (ApproachLinear(mAngle.y, angle, SNM_HED_TURN_STEP)) {
+        short angle = vec3_horz_angle(&m_pos, &m_talk_player->m_pos);
+        if (approach_linear(m_angle.y, angle, SNM_HED_TURN_STEP)) {
             Vector3 pos;
-            pos.x = mPos.x;
-            pos.y = mPos.y;
-            pos.z = mPos.z;
+            pos.x = m_pos.x;
+            pos.y = m_pos.y;
+            pos.z = m_pos.z;
             pos.y += FX32_CONST(250);
-            if (mTalkPlayer->ShowMessage(*this, SNM_HED_MSG_TALK, &pos, 0, 0))
-                mSubstate++;
+            if (m_talk_player->show_message(*this, SNM_HED_MSG_TALK, &pos, 0, 0))
+                m_substate++;
         }
         break;
     }
     case 1:
-        if (mTalkPlayer->GetTalkState() == PLAYER_TALK_NONE)
-            SetState(SNM_HED_STATE_CRY);
+        if (m_talk_player->get_talk_state() == PLAYER_TALK_NONE)
+            set_state(SNM_HED_STATE_CRY);
         break;
     }
     return 1;
 }
 
-int daBgSnmHed_c::InitState1() {
-    mSubstate = 0;
-    mStateTimer = SNM_HED_TALK_WAIT;
-    mStateValue = SNM_HED_STATE_TALK;
+int daBgSnmHed_c::init_state1() {
+    m_substate = 0;
+    m_state_timer = SNM_HED_TALK_WAIT;
+    m_state_value = SNM_HED_STATE_TALK;
     return 1;
 }
 
 int daBgSnmHed_c::State0() {
-    ApproachLinear(mAngle.y, DEG(-90), SNM_HED_TURN_STEP);
-    mTextureSequence.Advance();
-    if (mBodyArriving) {
-        SetState(SNM_HED_STATE_JUMP_ON_BODY);
+    approach_linear(m_angle.y, DEG(-90), SNM_HED_TURN_STEP);
+    m_texture_sequence.Advance();
+    if (m_body_arriving) {
+        set_state(SNM_HED_STATE_JUMP_ON_BODY);
         return 1;
     }
-    if (DecIfAbove0_Byte(&mStateTimer) == 0) {
-        daPly_c *player = ClosestPlayer();
-        if (Vec3_HorzDist(&mPos, &player->mPos) < FX32_CONST(280) && player->StartTalk(*this, true) != 0) {
-            mTalkPlayer = player;
-            SetState(SNM_HED_STATE_TALK);
+    if (dec_if_above0_byte(&m_state_timer) == 0) {
+        daPly_c *player = closest_player();
+        if (vec3_horz_dist(&m_pos, &player->m_pos) < FX32_CONST(280) && player->start_talk(*this, true) != 0) {
+            m_talk_player = player;
+            set_state(SNM_HED_STATE_TALK);
         }
     }
     return 1;
 }
 
-int daBgSnmHed_c::InitState0() {
-    mTextureSequence.SetFile(*(BTP_File *)gBigSnowmanCryTextureSequenceFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
-    mVertAccel = 0;
-    mTerminalVelocity = 0;
-    mStateValue = SNM_HED_STATE_CRY;
+int daBgSnmHed_c::init_state0() {
+    m_texture_sequence.set_file(*(BTPFile *)g_big_snowman_cry_texture_sequence_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+    m_vert_accel = 0;
+    m_terminal_velocity = 0;
+    m_state_value = SNM_HED_STATE_CRY;
     return 1;
 }
 
-void daBgSnmHed_c::CallStateBehavior() {
-    (this->*mState->behavior)();
+void daBgSnmHed_c::call_state_behavior() {
+    (this->*m_state->behavior)();
 }
 
-void daBgSnmHed_c::CallStateInit() {
-    (this->*mState->init)();
+void daBgSnmHed_c::call_state_init() {
+    (this->*m_state->init)();
 }
 
-void daBgSnmHed_c::SetState(int state) {
-    mState = &gBgSnmHedStates[state];
-    CallStateInit();
+void daBgSnmHed_c::set_state(int state) {
+    m_state = &g_bg_snm_hed_states[state];
+    call_state_init();
 }
 
-int daBgSnmHed_c::CleanupResources() {
-    gBgSnmHedModelFile.Release();
+int daBgSnmHed_c::cleanup_resources() {
+    g_bg_snm_hed_model_file.Release();
     int i = 0;
     do {
-        sBigSnowmanTextureSequenceFiles[i]->Release();
+        s_big_snowman_texture_sequence_files[i]->Release();
         i++;
     } while (i < SNM_HED_NUM_TEXTURE_SEQUENCES);
     return 1;
 }
 
-void daBgSnmHed_c::OnPendingDestroy() {}
+void daBgSnmHed_c::on_pending_destroy() {}
 
 int daBgSnmHed_c::Render() {
-    mTextureSequence.Update(mModel.data);
-    mModel.Render(&mScale);
+    m_texture_sequence.Update(m_model.data);
+    m_model.Render(&m_scale);
     return 1;
 }
 
 int daBgSnmHed_c::Behavior() {
-    CallStateBehavior();
-    mCylinder.Clear();
-    mCylinder.Update();
-    UpdateModel();
+    call_state_behavior();
+    m_cylinder.clear();
+    m_cylinder.Update();
+    update_model();
     return 1;
 }
 
-int daBgSnmHed_c::InitResources() {
+int daBgSnmHed_c::init_resources() {
     struct Vector3 pos;
     int i;
 
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(gBgSnmHedModelFile), 1, -1);
+    m_model.set_file(dExtSimpleModel_c::load_file(g_bg_snm_hed_model_file), 1, -1);
 
     for (i = 0; i < SNM_HED_NUM_TEXTURE_SEQUENCES; i++) {
-        SharedFilePtr *tex = sBigSnowmanTextureSequenceFiles[i];
-        dExtAnmTexPat_c::LoadFile(*tex);
-        dExtAnmTexPat_c::Prepare(*(BMD_File *)gBgSnmHedModelFile.filePtr,
-                                 *(BTP_File *)tex->filePtr);
+        SharedFilePtr *tex = s_big_snowman_texture_sequence_files[i];
+        dExtAnmTexPat_c::load_file(*tex);
+        dExtAnmTexPat_c::prepare(*(BMDFile *)g_bg_snm_hed_model_file.file_ptr,
+                                 *(BTPFile *)tex->file_ptr);
     }
 
-    mCylinder.Init(this, FX32_CONST(150), FX32_CONST(300), DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
-    mScale.x = FX32_CONST(1.5);
-    mScale.y = FX32_CONST(1.5);
-    mScale.z = FX32_CONST(1.5);
-    mWithMeshClsn.Init(this, FX32_CONST(150), FX32_CONST(150), 0, 0);
+    m_cylinder.Init(this, FX32_CONST(150), FX32_CONST(300), DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
+    m_scale.x = FX32_CONST(1.5);
+    m_scale.y = FX32_CONST(1.5);
+    m_scale.z = FX32_CONST(1.5);
+    m_with_mesh_clsn.Init(this, FX32_CONST(150), FX32_CONST(150), 0, 0);
 
-    pos.x = mPos.x;
-    pos.y = mPos.y;
-    pos.z = mPos.z;
+    pos.x = m_pos.x;
+    pos.y = m_pos.y;
+    pos.z = m_pos.z;
     pos.y += FX32_CONST(20);
     dBgCh_Gnd ground;
-    ground.SetObjAndPos(pos, 0);
-    if (ground.DetectClsn() != 0)
-        mPos.y = ground.clsnY;
+    ground.set_obj_and_pos(pos, 0);
+    if (ground.detect_clsn() != 0)
+        m_pos.y = ground.clsn_y;
     else
-        mPos.y = pos.y;
+        m_pos.y = pos.y;
 
-    SetState(SNM_HED_STATE_CRY);
-    UpdateModel();
+    set_state(SNM_HED_STATE_CRY);
+    update_model();
     return 1;
 }
 
-daBgSnmHed_c *daBgSnmHed_c_classInit() {
+daBgSnmHed_c *da_bg_snm_hed_c_class_init() {
     return new daBgSnmHed_c();
 }
 
-SpawnInfo<daBgSnmHed_c> g_profile_BIG_SNOWMAN_HEAD = {
-    daBgSnmHed_c_classInit, 0x0111, 0x0084, 3, 0x96000, 0x96000, 0x01194000, 0x00bb8000};
+SpawnInfo<daBgSnmHed_c> g_profile_big_snowman_head = {
+    da_bg_snm_hed_c_class_init, 0x0111, 0x0084, 3, 0x96000, 0x96000, 0x01194000, 0x00bb8000};

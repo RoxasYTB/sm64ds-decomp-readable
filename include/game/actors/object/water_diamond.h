@@ -6,26 +6,26 @@
 #include "engine/collision/hitbox_actor.h"
 
 struct daObjWc_Obj03_c : dActor_c {
-    dExtSimpleModel_c mModel;
-    dCcAc_c mCylinder;
-    u32     mWaterID;
-    u8      mWaterParam;
-    u8      mActive;
+    dExtSimpleModel_c m_model;
+    dCcAc_c m_cylinder;
+    u32     m_water_id;
+    u8      m_water_param;
+    u8      m_active;
     u8      pad_15e[0x2];
 
-    virtual s32 InitResources();
-    virtual s32 CleanupResources();
+    virtual s32 init_resources();
+    virtual s32 cleanup_resources();
     virtual s32 Behavior();
     virtual s32 Render();
 
-    void CheckClsnWithPlayer();
-    void SetWaterID();
-    void UpdateModelTransform();
+    void check_clsn_with_player();
+    void set_water_id();
+    void update_model_transform();
 
     virtual ~daObjWc_Obj03_c() {}
 };
 
-typedef char daObjWc_Obj03_c_size_must_be_0x160[
+typedef char DaObjWcObj03CSizeMustBe0x160[
     sizeof(daObjWc_Obj03_c) == 0x160 ? 1 : -1];
 
 #endif

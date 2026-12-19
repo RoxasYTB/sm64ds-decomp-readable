@@ -6,26 +6,26 @@
 struct MgCamera {
     MgCamera() {}
 
-    MtxFx43 mViewMtx;
+    MtxFx43 m_view_mtx;
     u8 pad_30[0x30];
-    fx32 mProjMtx[4][4];
-    VecFx32 mLookAt;
-    VecFx32 mPos;
-    s16 mFovAngle;
+    fx32 m_proj_mtx[4][4];
+    VecFx32 m_look_at;
+    VecFx32 m_pos;
+    s16 m_fov_angle;
     u8 pad_ba[0x2];
 };
 
 typedef char fx32_size_must_be_0x4[sizeof(fx32) == 0x4 ? 1 : -1];
-typedef char VecFx32_size_must_be_0xc[sizeof(VecFx32) == 0xc ? 1 : -1];
-typedef char MtxFx43_size_must_be_0x30[sizeof(MtxFx43) == 0x30 ? 1 : -1];
-typedef char MgCamera_size_must_be_0xbc[sizeof(MgCamera) == 0xbc ? 1 : -1];
+typedef char VecFx32SizeMustBe0xc[sizeof(VecFx32) == 0xc ? 1 : -1];
+typedef char MtxFx43SizeMustBe0x30[sizeof(MtxFx43) == 0x30 ? 1 : -1];
+typedef char MgCameraSizeMustBe0xbc[sizeof(MgCamera) == 0xbc ? 1 : -1];
 
-void Camera_ProjectToScreen(MgCamera *, void *, int *, int *);
-void Camera_ProjectToScreen16(MgCamera *, void *, short *);
-void Camera_UpdateMatrices(MgCamera *);
-void Camera_InitDealerView(MgCamera *);
-void Camera_InitPresenterView(MgCamera *);
-void Camera_InitSlotsView(MgCamera *);
-void Camera_InitFlowerView(MgCamera *);
+void camera_project_to_screen(MgCamera *, void *, int *, int *);
+void camera_project_to_screen16(MgCamera *, void *, short *);
+void camera_update_matrices(MgCamera *);
+void camera_init_dealer_view(MgCamera *);
+void camera_init_presenter_view(MgCamera *);
+void camera_init_slots_view(MgCamera *);
+void camera_init_flower_view(MgCamera *);
 
 #endif

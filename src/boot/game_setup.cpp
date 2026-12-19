@@ -20,83 +20,83 @@ static inline int OS_EnableIrq(void) {
 }
 
 extern "C" void OS_InitTick_Veneer(void);
-extern "C" u64 Tick_GetMicroseconds(void);
+extern "C" u64 tick_get_microseconds(void);
 extern "C" {
-extern void PxiBootStub(void);
+extern void pxi_boot_stub(void);
 }
 
-extern void ClearSaveBlock(void);
-extern void InstallVBlankHandler(void);
+extern void clear_save_block(void);
+extern void install_v_blank_handler(void);
 extern "C" {
-extern void InitTouchPanel(void);
+extern void init_touch_panel(void);
 }
 
-extern void TouchBootStub(void);
-extern void StartLink(void);
-extern void InitSaveCard(int backupType, unsigned char *magic);
+extern void touch_boot_stub(void);
+extern void start_link(void);
+extern void init_save_card(int backup_type, unsigned char *magic);
 extern "C" {
-extern void InitFileSystem(void);
+extern void init_file_system(void);
 }
 
-extern void LoadBuildTimeString(void);
-extern void InitDisplayEngines(void);
-extern void InitSound(void);
+extern void load_build_time_string(void);
+extern void init_display_engines(void);
+extern void init_sound(void);
 extern "C" {
-extern void ResetGlobalTimers(void);
-extern void DebugFontBootStub(void);
-extern void InitBacklightAndRandom(void);
-extern void InstallSceneOverlayHooks(void);
+extern void reset_global_timers(void);
+extern void debug_font_boot_stub(void);
+extern void init_backlight_and_random(void);
+extern void install_scene_overlay_hooks(void);
 }
 
-char sSaveMagic[12] = "ds mario";
+char s_save_magic[12] = "ds mario";
 extern char ACTOR_SPAWN_TABLE[];
-extern void *gActorInfoTable;
-struct S0209ee90 {
+extern void *g_actor_info_table;
+struct S0209Ee90 {
     char pad[0x44];
     u32 f44;
 };
-extern struct S0209ee90 gDebugSettings;
+extern struct S0209Ee90 g_debug_settings;
 
-void InitGame(void) {
-    int isChild = MB_IsMultiBootChild();
+void init_game(void) {
+    int is_child = MB_IsMultiBootChild();
     OS_InitTick_Veneer();
-    Tick_GetMicroseconds();
+    tick_get_microseconds();
     FX_Init();
     GX_Init();
     PXI_Init();
-    PxiBootStub();
-    ClearSaveBlock();
-    InstallVBlankHandler();
+    pxi_boot_stub();
+    clear_save_block();
+    install_v_blank_handler();
     OS_EnableIrqMask(OS_IE_V_BLANK);
     OS_EnableIrq();
     OS_EnableInterrupts();
     GX_VBlankIntr(1);
-    InitTouchPanel();
-    TouchBootStub();
-    if (!isChild)
-        StartLink();
-    InitSaveCard(0xd01, (unsigned char *)sSaveMagic);
-    if (!isChild)
-        InitFileSystem();
-    if (isChild)
+    init_touch_panel();
+    touch_boot_stub();
+    if (!is_child)
+        start_link();
+    init_save_card(0xd01, (unsigned char *)s_save_magic);
+    if (!is_child)
+        init_file_system();
+    if (is_child)
         OS_DisableIrqMask(OS_IE_CARD_IREQ);
-    if (!isChild)
-        LoadBuildTimeString();
-    Watchdog_ResetBase(&gWatchdog);
-    mHeap::Heap_t::InitializeGameHeap(GAME_HEAP_SIZE, 0);
-    Watchdog_ResetBase(&gWatchdog);
-    InitDisplayEngines();
-    if (!isChild)
-        InitSound();
-    ResetGlobalTimers();
-    gActorInfoTable = ACTOR_SPAWN_TABLE;
-    DebugFontBootStub();
-    dScene_c::PrepareToSpawnBoot();
-    InitBacklightAndRandom();
-    gDebugSettings.f44 = 0x100;
+    if (!is_child)
+        load_build_time_string();
+    watchdog_reset_base(&g_watchdog);
+    mHeap::Heap_t::initialize_game_heap(GAME_HEAP_SIZE, 0);
+    watchdog_reset_base(&g_watchdog);
+    init_display_engines();
+    if (!is_child)
+        init_sound();
+    reset_global_timers();
+    g_actor_info_table = ACTOR_SPAWN_TABLE;
+    debug_font_boot_stub();
+    dScene_c::prepare_to_spawn_boot();
+    init_backlight_and_random();
+    g_debug_settings.f44 = 0x100;
     G3_LightVector(GX_LIGHTID_0, 0, -FX16_CONST(0.707), -FX16_CONST(0.707));
     G3_LightColor(GX_LIGHTID_0, GX_RGB(31, 31, 31));
     REG_DIF_AMB = GX_RGB(31, 31, 31);
     REG_SPE_EMI = 0;
-    InstallSceneOverlayHooks();
+    install_scene_overlay_hooks();
 }

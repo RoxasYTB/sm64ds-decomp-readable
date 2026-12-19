@@ -1,4 +1,4 @@
-enum daRNk_c_AssetId {
+enum DaRNkCAssetId {
     ASSET_NOKONOKO_BMD = 0x03ba,
     ASSET_NOKONOKO_JUMP_ED_BCA = 0x03be,
     ASSET_NOKONOKO_JUMP_ST_BCA = 0x03bf,
@@ -80,8 +80,8 @@ s16 atan2(s32, s32);
 }
 
 enum {
-    kRaceFlagActorId = 0xcd,
-    kIronBallActorId = 0xdc
+    RACE_FLAG_ACTOR_ID = 0xcd,
+    IRON_BALL_ACTOR_ID = 0xdc
 };
 
 enum {
@@ -97,28 +97,28 @@ enum {
     MSG_CHAT_NOT_MARIO = 0xa1
 };
 
-enum { kAltLevelID = 0x18 };
+enum { ALT_LEVEL_ID = 0x18 };
 
 enum {
-    kSfxFootstep = 0xe4,
-    kSfxTurnToTalk = 0xec,
+    SFX_FOOTSTEP = 0xe4,
+    SFX_TURN_TO_TALK = 0xec,
 
-    kSfx4D = 0x4d,
-    kMusicRace = 0x41
+    SFX4_D = 0x4d,
+    MUSIC_RACE = 0x41
 };
 
 enum {
-    kStartTalkDist = 0xc8000,
-    kChatDist = 0x190000,
-    kBallAheadRange = 0x190000,
-    kBallBehindRange = 0x12c000,
-    kCatchUpDist = 0x7d0000,
-    kMsgAnchorHeight = 0xc8000,
-    kDustHeight = 0x28000,
-    kStarSpawnHeight = 0x64000
+    START_TALK_DIST = 0xc8000,
+    CHAT_DIST = 0x190000,
+    BALL_AHEAD_RANGE = 0x190000,
+    BALL_BEHIND_RANGE = 0x12c000,
+    CATCH_UP_DIST = 0x7d0000,
+    MSG_ANCHOR_HEIGHT = 0xc8000,
+    DUST_HEIGHT = 0x28000,
+    STAR_SPAWN_HEIGHT = 0x64000
 };
 
-enum { kTurnStep = 0x800 };
+enum { TURN_STEP = 0x800 };
 
 enum {
     kAnimLoop = 0,
@@ -127,16 +127,16 @@ enum {
 
 typedef void (daRNk_c::*StateFunc)();
 
-#define ANIM_IDLE      (gdaRNkNokonokoWait1AnimationFile.filePtr)
-#define ANIM_TALK      (gdaRNkNokonokoWait2AnimationFile.filePtr)
-#define ANIM_RUN_START (gRNkNokonokoWalkStAnimationFile.filePtr)
-#define ANIM_RUN       (gRNkNokonokoWalkAnimationFile.filePtr)
-#define ANIM_JUMP      (gNokonokoJumpStAnimationFile.filePtr)
-#define ANIM_LAND      (gNokonokoJumpEdAnimationFile.filePtr)
-#define ANIM_BRAKE     (gdaRNkNokonokoWalkEdAnimationFile.filePtr)
+#define ANIM_IDLE      (gda_r_nk_nokonoko_wait1_animation_file.file_ptr)
+#define ANIM_TALK      (gda_r_nk_nokonoko_wait2_animation_file.file_ptr)
+#define ANIM_RUN_START (g_r_nk_nokonoko_walk_st_animation_file.file_ptr)
+#define ANIM_RUN       (g_r_nk_nokonoko_walk_animation_file.file_ptr)
+#define ANIM_JUMP      (g_nokonoko_jump_st_animation_file.file_ptr)
+#define ANIM_LAND      (g_nokonoko_jump_ed_animation_file.file_ptr)
+#define ANIM_BRAKE     (gda_r_nk_nokonoko_walk_ed_animation_file.file_ptr)
 
 #define SET_ANIM(this, bca, flags) \
-    (this)->mAnmModel.SetAnim((BCA_File *)(bca), (flags), 0x1000, 0)
+    (this)->m_anm_model.set_anim((BCAFile *)(bca), (flags), 0x1000, 0)
 
 enum {
     PATH_DONE = -1,
@@ -150,356 +150,356 @@ enum {
     BALL_AHEAD_JUMP = 1
 };
 
-extern StateFunc sRNkStates[6];
+extern StateFunc s_r_nk_states[6];
 
-extern "C" unsigned int Sound_PlayBank3_2D(unsigned int id);
-extern signed char gCurrentSublevel;
-extern u8 gShowRaceTimer;
-void PlayBank3SoundAtPosition(u32 a, const Vector3 *b);
-extern u8 gMsgChoiceResult;
-extern Timer gRaceTimer;
+extern "C" unsigned int sound_play_bank3_2_d(unsigned int id);
+extern signed char g_current_sublevel;
+extern u8 g_show_race_timer;
+void play_bank3_sound_at_position(u32 a, const Vector3 *b);
+extern u8 g_msg_choice_result;
+extern Timer g_race_timer;
 
-extern ModelFile gdaRNkNokonokoModelFile;
-extern AnimFile gRNkNokonokoWalkStAnimationFile;
-extern AnimFile gRNkNokonokoWalkAnimationFile;
-extern AnimFile gdaRNkNokonokoWalkEdAnimationFile;
-extern AnimFile gdaRNkNokonokoWait1AnimationFile;
-extern AnimFile gdaRNkNokonokoWait2AnimationFile;
-extern AnimFile gNokonokoJumpStAnimationFile;
-extern AnimFile gNokonokoJumpEdAnimationFile;
+extern ModelFile gda_r_nk_nokonoko_model_file;
+extern AnimFile g_r_nk_nokonoko_walk_st_animation_file;
+extern AnimFile g_r_nk_nokonoko_walk_animation_file;
+extern AnimFile gda_r_nk_nokonoko_walk_ed_animation_file;
+extern AnimFile gda_r_nk_nokonoko_wait1_animation_file;
+extern AnimFile gda_r_nk_nokonoko_wait2_animation_file;
+extern AnimFile g_nokonoko_jump_st_animation_file;
+extern AnimFile g_nokonoko_jump_ed_animation_file;
 
-int *daRNk_c_classInit(void)
+int *da_r_nk_c_class_init(void)
 {
     return (int *)new daRNk_c;
 }
 
-int daRNk_c::InitResources()
+int daRNk_c::init_resources()
 {
-    dExtSimpleModel_c::LoadFile(gdaRNkNokonokoModelFile);
-    dExtFrameCtrl_c::LoadFile(gRNkNokonokoWalkStAnimationFile);
-    dExtFrameCtrl_c::LoadFile(gRNkNokonokoWalkAnimationFile);
-    dExtFrameCtrl_c::LoadFile(gdaRNkNokonokoWalkEdAnimationFile);
-    dExtFrameCtrl_c::LoadFile(gdaRNkNokonokoWait1AnimationFile);
-    dExtFrameCtrl_c::LoadFile(gdaRNkNokonokoWait2AnimationFile);
-    dExtFrameCtrl_c::LoadFile(gNokonokoJumpStAnimationFile);
-    dExtFrameCtrl_c::LoadFile(gNokonokoJumpEdAnimationFile);
-    if (mAnmModel.SetFile((BMD_File *)gdaRNkNokonokoModelFile.filePtr, 1, -1) == 0)
+    dExtSimpleModel_c::load_file(gda_r_nk_nokonoko_model_file);
+    dExtFrameCtrl_c::load_file(g_r_nk_nokonoko_walk_st_animation_file);
+    dExtFrameCtrl_c::load_file(g_r_nk_nokonoko_walk_animation_file);
+    dExtFrameCtrl_c::load_file(gda_r_nk_nokonoko_walk_ed_animation_file);
+    dExtFrameCtrl_c::load_file(gda_r_nk_nokonoko_wait1_animation_file);
+    dExtFrameCtrl_c::load_file(gda_r_nk_nokonoko_wait2_animation_file);
+    dExtFrameCtrl_c::load_file(g_nokonoko_jump_st_animation_file);
+    dExtFrameCtrl_c::load_file(g_nokonoko_jump_ed_animation_file);
+    if (m_anm_model.set_file((BMDFile *)gda_r_nk_nokonoko_model_file.file_ptr, 1, -1) == 0)
         return 0;
-    if (mShadowModel.InitCylinder() == 0)
+    if (m_shadow_model.init_cylinder() == 0)
         return 0;
     SET_ANIM(this, ANIM_IDLE, kAnimLoop);
-    mScale.x = R_NK_MODEL_SCALE;
-    mScale.y = R_NK_MODEL_SCALE;
-    mScale.z = R_NK_MODEL_SCALE;
-    mdCcAc_c.Init(this, FX32_CONST(120), FX32_CONST(300), DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
-    mState = STATE_WAIT_FOR_PLAYER;
-    mUnusedAngle = 0;
-    mHasFinished = 0;
-    mSpawnPos.x = mPos.x;
-    mSpawnPos.y = mPos.y;
-    mSpawnPos.z = mPos.z;
-    mVertAccel = -FX32_CONST(2);
-    mTerminalVelocity = -FX32_CONST(60);
-    mWithMeshClsn.Init(this, FX32_CONST(120), FX32_CONST(120), 0, 0);
-    mPathPtr.FromID(param1 & R_NK_PARAM_PATH_ID_MASK);
-    mNumPathPts = mPathPtr.NumNodes();
-    mCurPathPt = 0;
-    mPrevPathPt.x = mPos.x;
-    mPrevPathPt.y = mPos.y;
-    mPrevPathPt.z = mPos.z;
-    mPathPtr.GetNode(mPathTarget, mCurPathPt);
-    mHasPlayerUsedCannon = 0;
-    mPathPtToJumpAt1 = ((param1 >> 4) + 1) & R_NK_JUMP_POINT_MASK;
-    mPathPtToJumpAt2 = ((param1 >> 10) + 1) & R_NK_JUMP_POINT_MASK;
-    if (mPathPtToJumpAt1 <= 1)
-        mPathPtToJumpAt1 = R_NK_NO_JUMP_POINT;
-    if (mPathPtToJumpAt2 <= 1)
-        mPathPtToJumpAt2 = R_NK_NO_JUMP_POINT;
-    mStarID = mAngle.x & R_NK_STAR_ID_MASK;
-    mTrackedStar = TrackStar(mStarID, R_NK_STAR_MARKER_TYPE);
-    mFlagID = 0;
-    mPlayer = 0;
-    mIsRacing = 0;
-    mIsTalkingToMario = 0;
+    m_scale.x = R_NK_MODEL_SCALE;
+    m_scale.y = R_NK_MODEL_SCALE;
+    m_scale.z = R_NK_MODEL_SCALE;
+    md_cc_ac_c.Init(this, FX32_CONST(120), FX32_CONST(300), DCC_CHAR_PROJECTILE | DCC_PLAYER_INTERACT, 0);
+    m_state = STATE_WAIT_FOR_PLAYER;
+    m_unused_angle = 0;
+    m_has_finished = 0;
+    m_spawn_pos.x = m_pos.x;
+    m_spawn_pos.y = m_pos.y;
+    m_spawn_pos.z = m_pos.z;
+    m_vert_accel = -FX32_CONST(2);
+    m_terminal_velocity = -FX32_CONST(60);
+    m_with_mesh_clsn.Init(this, FX32_CONST(120), FX32_CONST(120), 0, 0);
+    m_path_ptr.from_id(param1 & R_NK_PARAM_PATH_ID_MASK);
+    m_num_path_pts = m_path_ptr.NumNodes();
+    m_cur_path_pt = 0;
+    m_prev_path_pt.x = m_pos.x;
+    m_prev_path_pt.y = m_pos.y;
+    m_prev_path_pt.z = m_pos.z;
+    m_path_ptr.get_node(m_path_target, m_cur_path_pt);
+    m_has_player_used_cannon = 0;
+    m_path_pt_to_jump_at1 = ((param1 >> 4) + 1) & R_NK_JUMP_POINT_MASK;
+    m_path_pt_to_jump_at2 = ((param1 >> 10) + 1) & R_NK_JUMP_POINT_MASK;
+    if (m_path_pt_to_jump_at1 <= 1)
+        m_path_pt_to_jump_at1 = R_NK_NO_JUMP_POINT;
+    if (m_path_pt_to_jump_at2 <= 1)
+        m_path_pt_to_jump_at2 = R_NK_NO_JUMP_POINT;
+    mStarID = m_angle.x & R_NK_STAR_ID_MASK;
+    m_tracked_star = track_star(mStarID, R_NK_STAR_MARKER_TYPE);
+    m_flag_id = 0;
+    m_player = 0;
+    m_is_racing = 0;
+    m_is_talking_to_mario = 0;
     return 1;
 }
 
-int daRNk_c::CleanupResources()
+int daRNk_c::cleanup_resources()
 {
-    gdaRNkNokonokoModelFile.Release();
-    gRNkNokonokoWalkStAnimationFile.Release();
-    gRNkNokonokoWalkAnimationFile.Release();
-    gdaRNkNokonokoWalkEdAnimationFile.Release();
-    gdaRNkNokonokoWait1AnimationFile.Release();
-    gdaRNkNokonokoWait2AnimationFile.Release();
-    gNokonokoJumpStAnimationFile.Release();
-    gNokonokoJumpEdAnimationFile.Release();
-    if (mIsRacing)
-        Sound::StopLoadedMusic_Layer2();
+    gda_r_nk_nokonoko_model_file.Release();
+    g_r_nk_nokonoko_walk_st_animation_file.Release();
+    g_r_nk_nokonoko_walk_animation_file.Release();
+    gda_r_nk_nokonoko_walk_ed_animation_file.Release();
+    gda_r_nk_nokonoko_wait1_animation_file.Release();
+    gda_r_nk_nokonoko_wait2_animation_file.Release();
+    g_nokonoko_jump_st_animation_file.Release();
+    g_nokonoko_jump_ed_animation_file.Release();
+    if (m_is_racing)
+        Sound::stop_loaded_music_layer2();
     return 1;
 }
 
 int daRNk_c::Behavior()
 {
-    StateFunc *states = sRNkStates;
-    (this->*states[mState])();
-    mAnmModel.Advance();
-    mAngle.y = mPrevAngle.y;
-    UpdatePos(&mdCcAc_c);
-    UpdateWMClsn(mWithMeshClsn, 0);
-    mdCcAc_c.Clear();
-    mdCcAc_c.Update();
-    UpdateModelAndShadow();
+    StateFunc *states = s_r_nk_states;
+    (this->*states[m_state])();
+    m_anm_model.Advance();
+    m_angle.y = m_prev_angle.y;
+    update_pos(&md_cc_ac_c);
+    update_wm_clsn(m_with_mesh_clsn, 0);
+    md_cc_ac_c.clear();
+    md_cc_ac_c.Update();
+    update_model_and_shadow();
     return 1;
 }
 
 int daRNk_c::Render()
 {
-    mAnmModel.HideMaterial(0, 1);
-    mAnmModel.Render(&mScale);
+    m_anm_model.hide_material(0, 1);
+    m_anm_model.Render(&m_scale);
     return 1;
 }
 
-void daRNk_c::UpdateModelAndShadow() {
+void daRNk_c::update_model_and_shadow() {
     struct Vector3 v;
-    Vec3_Asr(&v, &this->mPos, R_NK_POS_SHIFT);
-    Matrix4x3_FromTranslation(&gScratchMtx, v.x, v.y, v.z);
-    Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, this->mAngle.y);
-    this->mAnmModel.mat4x3 = gScratchMtx;
-    DropShadowRadHeight(this->mShadowModel, this->mAnmModel.mat4x3, FX32_CONST(160), FX32_CONST(160), R_NK_SHADOW_ALPHA);
+    vec3_asr(&v, &this->m_pos, R_NK_POS_SHIFT);
+    matrix4_x3_from_translation(&g_scratch_mtx, v.x, v.y, v.z);
+    matrix4_x3_apply_in_place_to_rotation_y(&g_scratch_mtx, this->m_angle.y);
+    this->m_anm_model.mat4x3 = g_scratch_mtx;
+    drop_shadow_rad_height(this->m_shadow_model, this->m_anm_model.mat4x3, FX32_CONST(160), FX32_CONST(160), R_NK_SHADOW_ALPHA);
 }
 
-void daRNk_c::StateWaitBeforeRace() {
+void daRNk_c::state_wait_before_race() {
     unsigned short val;
     struct Vector3 v;
     daRFlag_c *flag;
     struct Vector3 *sp;
 
-    val = this->mStateTimer;
+    val = this->m_state_timer;
     if (val != 0) {
-        this->mStateTimer = val - 1;
+        this->m_state_timer = val - 1;
         return;
     }
 
-    this->mPlayer = this->ClosestPlayer();
-    if (this->mPlayer == 0)
+    this->m_player = this->closest_player();
+    if (this->m_player == 0)
         return;
 
-    sp = &this->mPlayer->mPos;
+    sp = &this->m_player->m_pos;
     v.x = sp->x;
     v.y = sp->y;
     v.z = sp->z;
 
-    if (Vec3_Dist(&this->mPos, &v) >= kStartTalkDist)
+    if (vec3_dist(&this->m_pos, &v) >= START_TALK_DIST)
         return;
 
-    if (this->mPlayer->StartTalk(*this, true) == 0)
+    if (this->m_player->start_talk(*this, true) == 0)
         return;
 
-    flag = (daRFlag_c *)dActor_c::FindWithActorID(kRaceFlagActorId, 0);
+    flag = (daRFlag_c *)dActor_c::find_with_actor_id(RACE_FLAG_ACTOR_ID, 0);
     if (flag == 0)
         return;
 
-    this->mFlagID = flag->uniqueID;
-    flag->mHasTouchedFlag = 0;
-    this->mState = daRNk_c::STATE_OFFER_RACE;
-    this->mTargetAngleY = Vec3_HorzAngle(&this->mPos, &v);
-    this->mStep = 0;
+    this->m_flag_id = flag->unique_id;
+    flag->m_has_touched_flag = 0;
+    this->m_state = daRNk_c::STATE_OFFER_RACE;
+    this->m_target_angle_y = vec3_horz_angle(&this->m_pos, &v);
+    this->m_step = 0;
 }
 
-void daRNk_c::StateShowInitText() {
-    switch (this->mStep) {
+void daRNk_c::state_show_init_text() {
+    switch (this->m_step) {
     case INIT_TEXT_STEP_TURN:
-        if (ApproachLinear(this->mPrevAngle.y, this->mTargetAngleY, kTurnStep) != 0) {
+        if (approach_linear(this->m_prev_angle.y, this->m_target_angle_y, TURN_STEP) != 0) {
             SET_ANIM(this, ANIM_TALK, kAnimLoop);
-            this->mStep += 1;
-            PlayBank3SoundAt(kSfxTurnToTalk, &this->mCamSpacePos);
-            if (this->mPlayer->param1 == PLAYER_CHAR_MARIO) {
-                Sound_PlayBank2_2D(NCS_SE_SYS_SMALL_HAPPY);
-                this->mIsTalkingToMario = 1;
+            this->m_step += 1;
+            play_bank3_sound_at(SFX_TURN_TO_TALK, &this->m_cam_space_pos);
+            if (this->m_player->param1 == PLAYER_CHAR_MARIO) {
+                sound_play_bank2_2_d(NCS_SE_SYS_SMALL_HAPPY);
+                this->m_is_talking_to_mario = 1;
             }
         }
-        this->mAngle.y = this->mPrevAngle.y;
+        this->m_angle.y = this->m_prev_angle.y;
         return;
     case INIT_TEXT_STEP_START_TALK:
-        if (this->mPlayer->GetTalkState() != PLAYER_TALK_STARTING)
+        if (this->m_player->get_talk_state() != PLAYER_TALK_STARTING)
             return;
         {
             unsigned int msg;
             Vector3 v;
-            if (this->mIsTalkingToMario == 0) {
+            if (this->m_is_talking_to_mario == 0) {
                 msg = MSG_OFFER_NOT_MARIO;
-            } else if (gCurrentSublevel == kAltLevelID) {
+            } else if (g_current_sublevel == ALT_LEVEL_ID) {
                 msg = MSG_OFFER_ALT_LEVEL;
             } else {
                 msg = MSG_OFFER;
             }
 
             {
-                int z = this->mPos.z;
-                int y = this->mPos.y + kMsgAnchorHeight;
-                int x = this->mPos.x;
+                int z = this->m_pos.z;
+                int y = this->m_pos.y + MSG_ANCHOR_HEIGHT;
+                int x = this->m_pos.x;
                 v.x = x;
                 v.y = y;
                 v.z = z;
             }
-            if (this->mPlayer->ShowMessage(*this, msg, &v, 1, 0) != 0)
-                this->mStep += 1;
+            if (this->m_player->show_message(*this, msg, &v, 1, 0) != 0)
+                this->m_step += 1;
         }
         return;
     case INIT_TEXT_STEP_TALK:
-        if (this->mPlayer->GetTalkState() != PLAYER_TALK_HELD)
+        if (this->m_player->get_talk_state() != PLAYER_TALK_HELD)
             return;
-        if (this->mIsTalkingToMario != 0) {
-            if (gMsgChoiceResult == 1) {
-                this->mState = daRNk_c::STATE_RACE;
-                this->mStateTimer = 50;
+        if (this->m_is_talking_to_mario != 0) {
+            if (g_msg_choice_result == 1) {
+                this->m_state = daRNk_c::STATE_RACE;
+                this->m_state_timer = 50;
                 SET_ANIM(this, ANIM_IDLE, kAnimLoop);
-                this->mUnusedAngle = 0;
-                this->mIsTalkingToMario = 0;
-            } else if (gMsgChoiceResult == R_NK_CHOICE_NO) {
-                this->mState = daRNk_c::STATE_WAIT_FOR_PLAYER;
-                this->mStateTimer = 60;
-                this->mPlayer->HasFinishedTalking();
+                this->m_unused_angle = 0;
+                this->m_is_talking_to_mario = 0;
+            } else if (g_msg_choice_result == R_NK_CHOICE_NO) {
+                this->m_state = daRNk_c::STATE_WAIT_FOR_PLAYER;
+                this->m_state_timer = 60;
+                this->m_player->has_finished_talking();
                 SET_ANIM(this, ANIM_IDLE, kAnimLoop);
-                this->mIsTalkingToMario = 0;
+                this->m_is_talking_to_mario = 0;
             }
         } else {
-            this->mState = daRNk_c::STATE_WAIT_FOR_PLAYER;
-            this->mStateTimer = R_NK_STATE_SHOW_INIT_TEXT_STATE_TIMER_FRAMES;
-            this->mPlayer->HasFinishedTalking();
+            this->m_state = daRNk_c::STATE_WAIT_FOR_PLAYER;
+            this->m_state_timer = R_NK_STATE_SHOW_INIT_TEXT_STATE_TIMER_FRAMES;
+            this->m_player->has_finished_talking();
             SET_ANIM(this, ANIM_IDLE, kAnimLoop);
         }
-        this->mStep = INIT_TEXT_STEP_TURN;
-        this->mHorzSpeed = 0;
-        gRaceTimer.ResetTimer();
+        this->m_step = INIT_TEXT_STEP_TURN;
+        this->m_horz_speed = 0;
+        g_race_timer.reset_timer();
         return;
     default:
         return;
     }
 }
 
-void daRNk_c::StateRace() {
+void daRNk_c::state_race() {
     int progress;
-    int speedMul;
+    int speed_mul;
     int status;
-    int speedScale;
+    int speed_scale;
 
-    switch (this->mStep) {
+    switch (this->m_step) {
     case RACE_STEP_RELEASE_PLAYER:
-        if (this->mPlayer->ReleaseFromTalk(R_NK_RELEASE_DELAY_FRAMES) != 0)
-            this->mStep++;
+        if (this->m_player->release_from_talk(R_NK_RELEASE_DELAY_FRAMES) != 0)
+            this->m_step++;
         return;
     case RACE_STEP_WAIT_TALK_END:
-        Sound::PlaySub(NCS_BGM_GOAL, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(107), 0);
-        if (this->mPlayer->GetTalkState() != PLAYER_TALK_NONE)
+        Sound::play_sub(NCS_BGM_GOAL, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(107), 0);
+        if (this->m_player->get_talk_state() != PLAYER_TALK_NONE)
             return;
-        Sound::PlaySub(NCS_BGM_GOAL, SOUND_VOLUME_MAX, 0, FX32_CONST(127), 0);
-        PlayBank3SoundAtPosition(kSfx4D, &this->mCamSpacePos);
-        Sound::LoadAndSetMusic_Layer2(kMusicRace);
-        this->mIsRacing = 1;
-        this->mStep++;
+        Sound::play_sub(NCS_BGM_GOAL, SOUND_VOLUME_MAX, 0, FX32_CONST(127), 0);
+        play_bank3_sound_at_position(SFX4_D, &this->m_cam_space_pos);
+        Sound::load_and_set_music_layer2(MUSIC_RACE);
+        this->m_is_racing = 1;
+        this->m_step++;
         SET_ANIM(this, ANIM_RUN_START, kAnimPlayOnce);
-        gShowRaceTimer = 1;
-        gRaceTimer.StartTimer();
-        PlayBank3SoundAt(kSfx4D, &this->mCamSpacePos);
+        g_show_race_timer = 1;
+        g_race_timer.start_timer();
+        play_bank3_sound_at(SFX4_D, &this->m_cam_space_pos);
         return;
     case RACE_STEP_RUN:
-        progress = FollowPath();
-        if (this->mAnmModel.file == (BCA_File *)ANIM_RUN)
-            PlayFootsteps();
+        progress = follow_path();
+        if (this->m_anm_model.file == (BCAFile *)ANIM_RUN)
+            play_footsteps();
         if (progress == PATH_DONE) {
             daRFlag_c *flag;
-            if (this->mFlagID == 0)
+            if (this->m_flag_id == 0)
                 return;
-            flag = (daRFlag_c *)dActor_c::FindWithID(this->mFlagID);
+            flag = (daRFlag_c *)dActor_c::find_with_id(this->m_flag_id);
             if (flag == 0)
                 return;
-            this->mState = daRNk_c::STATE_PULL_UP;
-            this->mStep = RACE_STEP_RELEASE_PLAYER;
-            gRaceTimer.StopTimer();
-            this->mPlayerWon = flag->mHasTouchedFlag != 0;
-            flag->mHasTouchedFlag = 1;
+            this->m_state = daRNk_c::STATE_PULL_UP;
+            this->m_step = RACE_STEP_RELEASE_PLAYER;
+            g_race_timer.stop_timer();
+            this->m_player_won = flag->m_has_touched_flag != 0;
+            flag->m_has_touched_flag = 1;
             return;
         }
-        status = DetectBowlingBall();
+        status = detect_bowling_ball();
 
-        if (this->GetSubtraction(this->mPrevAngle.y,
-                                 cstd::atan2(this->mFloorNormal.x, this->mFloorNormal.z)) >= FX32_CONST(6))
-            speedScale = this->mFloorNormal.y * R_NK_SLOPE_GAIN - FX32_CONST(6);
+        if (this->get_subtraction(this->m_prev_angle.y,
+                                 cstd::atan2(this->m_floor_normal.x, this->m_floor_normal.z)) >= FX32_CONST(6))
+            speed_scale = this->m_floor_normal.y * R_NK_SLOPE_GAIN - FX32_CONST(6);
         else
-            speedScale = FX32_CONST(1.0);
-        if (this->mHasPlayerUsedCannon == 0)
-            this->mHasPlayerUsedCannon = this->mPlayer->IsBeingShotOutOfCannon();
+            speed_scale = FX32_CONST(1.0);
+        if (this->m_has_player_used_cannon == 0)
+            this->m_has_player_used_cannon = this->m_player->is_being_shot_out_of_cannon();
 
-        speedMul = R_NK_SPEED_MUL_NORMAL;
-        if (this->mFlagID != 0) {
-            daRFlag_c *flag = (daRFlag_c *)dActor_c::FindWithID(this->mFlagID);
+        speed_mul = R_NK_SPEED_MUL_NORMAL;
+        if (this->m_flag_id != 0) {
+            daRFlag_c *flag = (daRFlag_c *)dActor_c::find_with_id(this->m_flag_id);
             if (flag != 0) {
-                if (flag->mHasTouchedFlag != 0 &&
-                    Vec3_Dist(&this->mPos, &this->mPlayer->mPos) > kCatchUpDist)
-                    speedMul = R_NK_SPEED_MUL_CATCH_UP;
-                else if (gCurrentSublevel == kAltLevelID)
-                    speedMul = R_NK_SPEED_MUL_ALT_LEVEL;
+                if (flag->m_has_touched_flag != 0 &&
+                    vec3_dist(&this->m_pos, &this->m_player->m_pos) > CATCH_UP_DIST)
+                    speed_mul = R_NK_SPEED_MUL_CATCH_UP;
+                else if (g_current_sublevel == ALT_LEVEL_ID)
+                    speed_mul = R_NK_SPEED_MUL_ALT_LEVEL;
             }
         }
         {
-            int acc = speedMul * FX32_CONST(6);
-            ApproachLinear(this->mHorzSpeed, FX_MUL(acc, speedScale), speedMul * R_NK_ACCEL_UNIT);
+            int acc = speed_mul * FX32_CONST(6);
+            approach_linear(this->m_horz_speed, FX_MUL(acc, speed_scale), speed_mul * R_NK_ACCEL_UNIT);
         }
-        ApproachLinear(this->mPrevAngle.y, this->mTargetAngleY, kTurnStep);
-        if (this->mAnmModel.file == (BCA_File *)ANIM_RUN) {
-            this->mAnmModel.speed = this->mHorzSpeed >> 3;
+        approach_linear(this->m_prev_angle.y, this->m_target_angle_y, TURN_STEP);
+        if (this->m_anm_model.file == (BCAFile *)ANIM_RUN) {
+            this->m_anm_model.speed = this->m_horz_speed >> 3;
         } else {
-            this->mAnmModel.speed = FX32_ONE;
-            if (this->mAnmModel.Finished() != 0 &&
-                (this->mAnmModel.file == (BCA_File *)ANIM_RUN_START ||
-                 this->mAnmModel.file == (BCA_File *)ANIM_LAND))
+            this->m_anm_model.speed = FX32_ONE;
+            if (this->m_anm_model.Finished() != 0 &&
+                (this->m_anm_model.file == (BCAFile *)ANIM_RUN_START ||
+                 this->m_anm_model.file == (BCAFile *)ANIM_LAND))
                 SET_ANIM(this, ANIM_RUN, kAnimLoop);
         }
-        if (progress == PATH_NODE_REACHED && (this->mCurPathPt == this->mPathPtToJumpAt1 || this->mCurPathPt == this->mPathPtToJumpAt2)) {
-            BeginJump();
+        if (progress == PATH_NODE_REACHED && (this->m_cur_path_pt == this->m_path_pt_to_jump_at1 || this->m_cur_path_pt == this->m_path_pt_to_jump_at2)) {
+            begin_jump();
             return;
         }
         if (status != 0) {
             if (status < 0)
-                this->mHorzSpeed = 0;
+                this->m_horz_speed = 0;
             if (status == 0)
                 return;
-            BeginJump();
+            begin_jump();
             return;
         }
-        if (this->mWithMeshClsn.IsOnGround() != 0)
+        if (this->m_with_mesh_clsn.is_on_ground() != 0)
             return;
 
         SET_ANIM(this, ANIM_JUMP, kAnimPlayOnce);
-        this->mSpeed.y = FX32_CONST(10);
-        this->mHorzSpeed = FX_MUL(this->mHorzSpeed, FX32_CONST(0.8125));
-        this->mStep = RACE_STEP_JUMP;
+        this->m_speed.y = FX32_CONST(10);
+        this->m_horz_speed = FX_MUL(this->m_horz_speed, FX32_CONST(0.8125));
+        this->m_step = RACE_STEP_JUMP;
         return;
     case RACE_STEP_JUMP:
-        if (FollowPath() == PATH_DONE) {
+        if (follow_path() == PATH_DONE) {
             daRFlag_c *flag;
-            this->mState = daRNk_c::STATE_PULL_UP;
-            this->mStep = RACE_STEP_RELEASE_PLAYER;
-            gRaceTimer.StopTimer();
-            flag = (daRFlag_c *)dActor_c::FindWithID(this->mFlagID);
-            this->mPlayerWon = flag->mHasTouchedFlag != 0;
-            flag->mHasTouchedFlag = 1;
+            this->m_state = daRNk_c::STATE_PULL_UP;
+            this->m_step = RACE_STEP_RELEASE_PLAYER;
+            g_race_timer.stop_timer();
+            flag = (daRFlag_c *)dActor_c::find_with_id(this->m_flag_id);
+            this->m_player_won = flag->m_has_touched_flag != 0;
+            flag->m_has_touched_flag = 1;
             SET_ANIM(this, ANIM_LAND, kAnimPlayOnce);
             return;
         }
-        ApproachLinear(this->mPrevAngle.y, this->mTargetAngleY, kTurnStep);
-        if (this->mWithMeshClsn.IsOnGround() == 0)
+        approach_linear(this->m_prev_angle.y, this->m_target_angle_y, TURN_STEP);
+        if (this->m_with_mesh_clsn.is_on_ground() == 0)
             return;
-        this->mStep = RACE_STEP_RUN;
-        this->mVertAccel = -FX32_CONST(2);
+        this->m_step = RACE_STEP_RUN;
+        this->m_vert_accel = -FX32_CONST(2);
         SET_ANIM(this, ANIM_LAND, kAnimPlayOnce);
-        this->mAnmModel.currFrame = 0;
+        this->m_anm_model.curr_frame = 0;
         {
-            Vector3 dustPos = this->mPos;
-            dustPos.y += kDustHeight;
-            Particle::System::NewSimple(kPtclLandingDust, dustPos.x, dustPos.y, dustPos.z);
+            Vector3 dust_pos = this->m_pos;
+            dust_pos.y += DUST_HEIGHT;
+            Particle::System::new_simple(PTCL_LANDING_DUST, dust_pos.x, dust_pos.y, dust_pos.z);
         }
         return;
     default:
@@ -507,30 +507,30 @@ void daRNk_c::StateRace() {
     }
 }
 
-void daRNk_c::StateDecelerate() {
-    ApproachLinear(this->mHorzSpeed, FX32_CONST(3), FX32_ONE);
-    if (this->mAnmModel.WillHitFrame((unsigned short)(this->mAnmModel.GetFrameCount() - 1)) == 0)
+void daRNk_c::state_decelerate() {
+    approach_linear(this->m_horz_speed, FX32_CONST(3), FX32_ONE);
+    if (this->m_anm_model.will_hit_frame((unsigned short)(this->m_anm_model.get_frame_count() - 1)) == 0)
         return;
-    this->mState = daRNk_c::STATE_STOP;
-    this->mHorzSpeed = FX32_CONST(3);
-    this->mStep = 0;
+    this->m_state = daRNk_c::STATE_STOP;
+    this->m_horz_speed = FX32_CONST(3);
+    this->m_step = 0;
     SET_ANIM(this, ANIM_BRAKE, kAnimPlayOnce);
 }
 
-void daRNk_c::StateStop() {
-    ApproachLinear(this->mHorzSpeed, 0, FX32_CONST(4));
-    if (!this->mAnmModel.Finished())
+void daRNk_c::state_stop() {
+    approach_linear(this->m_horz_speed, 0, FX32_CONST(4));
+    if (!this->m_anm_model.Finished())
         return;
     SET_ANIM(this, ANIM_IDLE, kAnimLoop);
-    this->mState = daRNk_c::STATE_POST_RACE_TALK;
-    this->mStep = 0;
-    this->mStateTimer = 0;
+    this->m_state = daRNk_c::STATE_POST_RACE_TALK;
+    this->m_step = 0;
+    this->m_state_timer = 0;
 }
 
-void daRNk_c::StateAfterRace() {
-    Vector3 playerPos;
-    Vector3 msgPos;
-    Vector3 starPos;
+void daRNk_c::state_after_race() {
+    Vector3 player_pos;
+    Vector3 msg_pos;
+    Vector3 star_pos;
     unsigned int msg;
     unsigned short t;
     unsigned short *tp;
@@ -538,238 +538,238 @@ void daRNk_c::StateAfterRace() {
     int y;
     int z;
 
-    tp = &this->mStateTimer;
+    tp = &this->m_state_timer;
     t = *tp;
     if (t != 0) {
         t--;
         *tp = t;
     }
 
-    switch (this->mStep) {
+    switch (this->m_step) {
     case AFTER_RACE_STEP_WAIT:
-        if (this->mStateTimer != 0)
+        if (this->m_state_timer != 0)
             return;
         {
-            Vector3 *pp = &this->mPlayer->mPos;
-            playerPos.x = pp->x;
-            playerPos.y = pp->y;
-            playerPos.z = pp->z;
+            Vector3 *pp = &this->m_player->m_pos;
+            player_pos.x = pp->x;
+            player_pos.y = pp->y;
+            player_pos.z = pp->z;
         }
-        if (Vec3_Dist(&this->mPos, &playerPos) >= kChatDist)
+        if (vec3_dist(&this->m_pos, &player_pos) >= CHAT_DIST)
             return;
-        if (this->mPlayer->StartTalk(*this, 1) == 0)
+        if (this->m_player->start_talk(*this, 1) == 0)
             return;
-        this->mTargetAngleY = Vec3_HorzAngle(&this->mPos, &playerPos);
-        this->mStep++;
+        this->m_target_angle_y = vec3_horz_angle(&this->m_pos, &player_pos);
+        this->m_step++;
         SET_ANIM(this, ANIM_TALK, kAnimLoop);
-        if (this->mHasFinished == 0) {
-            Sound::StopLoadedMusic_Layer2();
-            Sound_PlayBank3_2D(kSfx4D);
-            this->mIsRacing = 0;
-            this->mHasFinished = 1;
+        if (this->m_has_finished == 0) {
+            Sound::stop_loaded_music_layer2();
+            sound_play_bank3_2_d(SFX4_D);
+            this->m_is_racing = 0;
+            this->m_has_finished = 1;
         }
-        this->mRestartTalk = 0;
+        this->m_restart_talk = 0;
         return;
     case AFTER_RACE_STEP_TURN:
-        if (ApproachLinear(this->mPrevAngle.y, this->mTargetAngleY, kTurnStep) != 0)
-            this->mStep++;
-        this->mAngle.y = this->mPrevAngle.y;
+        if (approach_linear(this->m_prev_angle.y, this->m_target_angle_y, TURN_STEP) != 0)
+            this->m_step++;
+        this->m_angle.y = this->m_prev_angle.y;
         return;
     case AFTER_RACE_STEP_RESULT_MESSAGE:
-        if (this->mPlayer->param1 == PLAYER_CHAR_MARIO) {
-            if (this->mPlayerWon == 0) {
+        if (this->m_player->param1 == PLAYER_CHAR_MARIO) {
+            if (this->m_player_won == 0) {
                 msg = MSG_RESULT_KOOPA_FIRST;
-            } else if (this->mHasPlayerUsedCannon != 0) {
-                this->mPlayerWon = 0;
+            } else if (this->m_has_player_used_cannon != 0) {
+                this->m_player_won = 0;
                 msg = MSG_RESULT_CANNON;
-            } else if (gCurrentSublevel == kAltLevelID) {
+            } else if (g_current_sublevel == ALT_LEVEL_ID) {
                 msg = MSG_RESULT_ALT_LEVEL;
             } else {
                 msg = MSG_RESULT_PLAYER_FIRST;
             }
         } else {
-            this->mPlayerWon = 0;
-            this->mRestartTalk = 1;
+            this->m_player_won = 0;
+            this->m_restart_talk = 1;
             msg = MSG_RESULT_NOT_MARIO;
         }
-        x = this->mPlayer->GetTalkState();
+        x = this->m_player->get_talk_state();
         if (x != 0)
             return;
-        x = this->mPos.x;
-        z = this->mPos.z;
-        y = this->mPos.y + kMsgAnchorHeight;
-        msgPos.x = x;
-        msgPos.y = y;
-        msgPos.z = z;
-        if (this->mPlayer->ShowMessage(*this, msg, &msgPos, 0, 0) != 0)
-            this->mStep++;
+        x = this->m_pos.x;
+        z = this->m_pos.z;
+        y = this->m_pos.y + MSG_ANCHOR_HEIGHT;
+        msg_pos.x = x;
+        msg_pos.y = y;
+        msg_pos.z = z;
+        if (this->m_player->show_message(*this, msg, &msg_pos, 0, 0) != 0)
+            this->m_step++;
         return;
     case AFTER_RACE_STEP_WAIT_RESULT_END:
-        if (this->mPlayer->GetTalkState() != PLAYER_TALK_NONE)
+        if (this->m_player->get_talk_state() != PLAYER_TALK_NONE)
             return;
-        this->mStep++;
+        this->m_step++;
         SET_ANIM(this, ANIM_IDLE, kAnimLoop);
-        this->mStateTimer = R_NK_STATE_AFTER_RACE_STATE_TIMER_FRAMES;
-        if (this->mPlayerWon != 0) {
-            starPos.x = this->mPos.x;
-            starPos.y = this->mPos.y;
-            starPos.z = this->mPos.z;
-            starPos.y += kStarSpawnHeight;
-            this->UntrackAndSpawnStar(this->mTrackedStar, this->mStarID, starPos, R_NK_STAR_SPAWN_MODE);
+        this->m_state_timer = R_NK_STATE_AFTER_RACE_STATE_TIMER_FRAMES;
+        if (this->m_player_won != 0) {
+            star_pos.x = this->m_pos.x;
+            star_pos.y = this->m_pos.y;
+            star_pos.z = this->m_pos.z;
+            star_pos.y += STAR_SPAWN_HEIGHT;
+            this->untrack_and_spawn_star(this->m_tracked_star, this->mStarID, star_pos, R_NK_STAR_SPAWN_MODE);
             return;
         }
-        if (this->mRestartTalk == 1) {
-            this->mRestartTalk = 0;
-            this->mStep = AFTER_RACE_STEP_WAIT;
+        if (this->m_restart_talk == 1) {
+            this->m_restart_talk = 0;
+            this->m_step = AFTER_RACE_STEP_WAIT;
         }
         return;
     case AFTER_RACE_STEP_IDLE: {
-        Vector3 *pp = &this->mPlayer->mPos;
-        playerPos.x = pp->x;
-        playerPos.y = pp->y;
-        playerPos.z = pp->z;
+        Vector3 *pp = &this->m_player->m_pos;
+        player_pos.x = pp->x;
+        player_pos.y = pp->y;
+        player_pos.z = pp->z;
     }
-        if (Vec3_Dist(&this->mPos, &playerPos) >= kChatDist)
+        if (vec3_dist(&this->m_pos, &player_pos) >= CHAT_DIST)
             return;
-        if (this->mPlayer->StartTalk(*this, 0) != 0)
-            this->mStep++;
+        if (this->m_player->start_talk(*this, 0) != 0)
+            this->m_step++;
         return;
     case AFTER_RACE_STEP_WAIT_TALK_START:
-        if (this->mPlayer->GetTalkState() != PLAYER_TALK_STARTING)
+        if (this->m_player->get_talk_state() != PLAYER_TALK_STARTING)
             return;
-        this->mTargetAngleY = Vec3_HorzAngle(&this->mPos, &this->mPlayer->mPos);
+        this->m_target_angle_y = vec3_horz_angle(&this->m_pos, &this->m_player->m_pos);
         SET_ANIM(this, ANIM_TALK, kAnimLoop);
-        this->mStep++;
+        this->m_step++;
         return;
     case AFTER_RACE_STEP_TURN_TO_PLAYER:
-        if (ApproachLinear(this->mPrevAngle.y, this->mTargetAngleY, kTurnStep) != 0)
-            this->mStep++;
-        this->mAngle.y = this->mPrevAngle.y;
+        if (approach_linear(this->m_prev_angle.y, this->m_target_angle_y, TURN_STEP) != 0)
+            this->m_step++;
+        this->m_angle.y = this->m_prev_angle.y;
         return;
     case AFTER_RACE_STEP_CHAT_MESSAGE: {
-        daPly_c *p = this->mPlayer;
+        daPly_c *p = this->m_player;
         if (p->param1 == PLAYER_CHAR_MARIO)
             msg = MSG_CHAT_MARIO;
         else
             msg = MSG_CHAT_NOT_MARIO;
-        x = p->GetTalkState();
+        x = p->get_talk_state();
         if (x != 0)
             return;
     }
-        x = this->mPos.x;
-        z = this->mPos.z;
-        y = this->mPos.y + kMsgAnchorHeight;
-        msgPos.x = x;
-        msgPos.y = y;
-        msgPos.z = z;
-        if (this->mPlayer->ShowMessage(*this, msg, &msgPos, 0, 0) != 0)
-            this->mStep++;
+        x = this->m_pos.x;
+        z = this->m_pos.z;
+        y = this->m_pos.y + MSG_ANCHOR_HEIGHT;
+        msg_pos.x = x;
+        msg_pos.y = y;
+        msg_pos.z = z;
+        if (this->m_player->show_message(*this, msg, &msg_pos, 0, 0) != 0)
+            this->m_step++;
         return;
     case AFTER_RACE_STEP_WAIT_CHAT_END:
-        if (this->mPlayer->GetTalkState() != PLAYER_TALK_NONE)
+        if (this->m_player->get_talk_state() != PLAYER_TALK_NONE)
             return;
-        this->mStep = AFTER_RACE_STEP_IDLE;
+        this->m_step = AFTER_RACE_STEP_IDLE;
         SET_ANIM(this, ANIM_IDLE, kAnimLoop);
         return;
     }
 }
 
-int daRNk_c::FollowPath() {
+int daRNk_c::follow_path() {
     daRNk_c *p = this;
     int dxc;
     int dzc;
     int dx;
     int dz;
-    int targetX;
+    int target_x;
     int posX;
-    int prevX;
-    int targetZ;
-    int posZ;
-    int prevZ;
+    int prev_x;
+    int target_z;
+    int pos_z;
+    int prev_z;
 
-    targetX = p->mPathTarget.x;
-    posX = p->mPos.x;
-    prevX = p->mPrevPathPt.x;
-    dx = targetX - posX;
-    dxc = targetX - prevX;
-    targetZ = p->mPathTarget.z;
-    posZ = p->mPos.z;
-    prevZ = p->mPrevPathPt.z;
-    dz = targetZ - posZ;
-    dzc = targetZ - prevZ;
-    p->mTargetAngleY = cstd::atan2(dx, dz);
+    target_x = p->m_path_target.x;
+    posX = p->m_pos.x;
+    prev_x = p->m_prev_path_pt.x;
+    dx = target_x - posX;
+    dxc = target_x - prev_x;
+    target_z = p->m_path_target.z;
+    pos_z = p->m_pos.z;
+    prev_z = p->m_prev_path_pt.z;
+    dz = target_z - pos_z;
+    dzc = target_z - prev_z;
+    p->m_target_angle_y = cstd::atan2(dx, dz);
     int dot = (dxc >> 0xc) * (dx >> 0xc) + (dzc >> 0xc) * (dz >> 0xc);
-    if (dot <= 0 || Vec3_Dist(&p->mPos, &p->mPathTarget) < (p->mHorzSpeed >> 1)) {
-        int v = p->mPathTarget.x;
-        p->mPrevPathPt.x = v;
-        p->mPrevPathPt.y = p->mPathTarget.y;
-        p->mPrevPathPt.z = p->mPathTarget.z;
-        p->mCurPathPt++;
-        if (p->mCurPathPt >= p->mNumPathPts) {
-            p->mCurPathPt = 0;
+    if (dot <= 0 || vec3_dist(&p->m_pos, &p->m_path_target) < (p->m_horz_speed >> 1)) {
+        int v = p->m_path_target.x;
+        p->m_prev_path_pt.x = v;
+        p->m_prev_path_pt.y = p->m_path_target.y;
+        p->m_prev_path_pt.z = p->m_path_target.z;
+        p->m_cur_path_pt++;
+        if (p->m_cur_path_pt >= p->m_num_path_pts) {
+            p->m_cur_path_pt = 0;
         }
-        int idx = p->mCurPathPt;
+        int idx = p->m_cur_path_pt;
         if (idx == 0) return PATH_DONE;
-        p->mPathPtr.GetNode(p->mPathTarget, idx);
+        p->m_path_ptr.get_node(p->m_path_target, idx);
         return PATH_NODE_REACHED;
     }
     return PATH_TRAVELLING;
 }
 
-int daRNk_c::DetectBowlingBall() {
+int daRNk_c::detect_bowling_ball() {
     daIbl_c *other;
     s16 angle;
     s32 dist;
-    s16 selfAngle;
-    s16 otherAngle;
+    s16 self_angle;
+    s16 other_angle;
     u16 idx;
-    s16 tableVal;
-    s32 otherK;
+    s16 table_val;
+    s32 other_k;
     s32 fixed1;
     s32 r;
 
-    other = (daIbl_c *)this->ClosestWithActorID(kIronBallActorId);
-    if (other != 0 && other->mVariant == daIbl_KIND_PATH_SLOPE) {
-        angle = Vec3_HorzAngle(&this->mPos, &other->mPos);
-        dist = Vec3_Dist(&this->mPos, &other->mPos);
-        selfAngle = this->mPrevAngle.y;
-        otherAngle = other->mPrevAngle.y;
-        idx = (s16)(otherAngle - selfAngle);
-        tableVal = FX_CosIdx(idx >> 4);
-        otherK = other->mHorzSpeed;
-        fixed1 = FX_MUL(otherK, tableVal);
+    other = (daIbl_c *)this->closest_with_actor_id(IRON_BALL_ACTOR_ID);
+    if (other != 0 && other->m_variant == da_ibl_kind_path_slope) {
+        angle = vec3_horz_angle(&this->m_pos, &other->m_pos);
+        dist = vec3_dist(&this->m_pos, &other->m_pos);
+        self_angle = this->m_prev_angle.y;
+        other_angle = other->m_prev_angle.y;
+        idx = (s16)(other_angle - self_angle);
+        table_val = FX_CosIdx(idx >> 4);
+        other_k = other->m_horz_speed;
+        fixed1 = FX_MUL(other_k, table_val);
 
-        r = this->GetSubtraction(selfAngle, angle);
+        r = this->get_subtraction(self_angle, angle);
         if (r < DEG(90)) {
-            if (dist < kBallAheadRange) {
-                if (fixed1 < FX_MUL(this->mHorzSpeed, R_NK_BALL_SPEED_MARGIN))
+            if (dist < BALL_AHEAD_RANGE) {
+                if (fixed1 < FX_MUL(this->m_horz_speed, R_NK_BALL_SPEED_MARGIN))
                     return BALL_AHEAD_JUMP;
-                this->mHorzSpeed -= FX32_CONST(2);
+                this->m_horz_speed -= FX32_CONST(2);
             }
-        } else if (dist < kBallBehindRange && fixed1 > this->mHorzSpeed) {
+        } else if (dist < BALL_BEHIND_RANGE && fixed1 > this->m_horz_speed) {
             return BALL_BEHIND_STOP_AND_JUMP;
         }
     }
     return BALL_NONE;
 }
 
-void daRNk_c::BeginJump() {
+void daRNk_c::begin_jump() {
     SET_ANIM(this, ANIM_JUMP, kAnimPlayOnce);
-    this->mSpeed.y = FX32_CONST(45);
-    this->mVertAccel = -FX32_CONST(4);
-    this->mStep = RACE_STEP_JUMP;
+    this->m_speed.y = FX32_CONST(45);
+    this->m_vert_accel = -FX32_CONST(4);
+    this->m_step = RACE_STEP_JUMP;
 }
 
-void daRNk_c::PlayFootsteps() {
-    unsigned int kind = ((unsigned int)(this->mAnmModel.currFrame << 4)) >> 16;
+void daRNk_c::play_footsteps() {
+    unsigned int kind = ((unsigned int)(this->m_anm_model.curr_frame << 4)) >> 16;
 
     if ((kind >= R_NK_FOOT_A_FIRST && kind <= R_NK_FOOT_A_LAST) || (kind >= R_NK_FOOT_B_FIRST && kind <= R_NK_FOOT_B_LAST)) {
-        if (this->mFootstepDone != 0)
+        if (this->m_footstep_done != 0)
             return;
-        PlayBank3SoundAt(kSfxFootstep, &this->mCamSpacePos);
-        this->mFootstepDone = 1;
-        s16 ang = this->mAngle.y + 0x4000;
-        Vector3 pos = this->mPos;
+        play_bank3_sound_at(SFX_FOOTSTEP, &this->m_cam_space_pos);
+        this->m_footstep_done = 1;
+        s16 ang = this->m_angle.y + 0x4000;
+        Vector3 pos = this->m_pos;
         pos.y += FX32_CONST(30);
         if (kind <= R_NK_FOOT_A_LAST) {
             pos.x -= FX_SinIdx((u16)ang >> 4) * R_NK_FOOTSTEP_SIDE_OFFSET;
@@ -778,21 +778,21 @@ void daRNk_c::PlayFootsteps() {
             pos.x += FX_SinIdx((u16)ang >> 4) * R_NK_FOOTSTEP_SIDE_OFFSET;
             pos.z += FX_CosIdx((u16)ang >> 4) * R_NK_FOOTSTEP_SIDE_OFFSET;
         }
-        Particle::System::NewSimple(kPtclFootstepDust, pos.x, pos.y, pos.z);
+        Particle::System::new_simple(PTCL_FOOTSTEP_DUST, pos.x, pos.y, pos.z);
     } else {
-        this->mFootstepDone = 0;
+        this->m_footstep_done = 0;
     }
 }
 
-StateFunc sRNkStates[6] = {
-    &daRNk_c::StateWaitBeforeRace, &daRNk_c::StateShowInitText, &daRNk_c::StateRace,
-    &daRNk_c::StateDecelerate,     &daRNk_c::StateStop,         &daRNk_c::StateAfterRace,
+StateFunc s_r_nk_states[6] = {
+    &daRNk_c::state_wait_before_race, &daRNk_c::state_show_init_text, &daRNk_c::state_race,
+    &daRNk_c::state_decelerate,     &daRNk_c::state_stop,         &daRNk_c::state_after_race,
 };
-ModelFile gdaRNkNokonokoModelFile(ASSET_NOKONOKO_BMD);
-AnimFile gRNkNokonokoWalkStAnimationFile(ASSET_NOKONOKO_WALK_ST_BCA);
-AnimFile gRNkNokonokoWalkAnimationFile(ASSET_NOKONOKO_WALK_BCA);
-AnimFile gdaRNkNokonokoWalkEdAnimationFile(ASSET_NOKONOKO_WALK_ED_BCA);
-AnimFile gdaRNkNokonokoWait1AnimationFile(ASSET_NOKONOKO_WAIT1_BCA);
-AnimFile gdaRNkNokonokoWait2AnimationFile(ASSET_NOKONOKO_WAIT2_BCA);
-AnimFile gNokonokoJumpStAnimationFile(ASSET_NOKONOKO_JUMP_ST_BCA);
-AnimFile gNokonokoJumpEdAnimationFile(ASSET_NOKONOKO_JUMP_ED_BCA);
+ModelFile gda_r_nk_nokonoko_model_file(ASSET_NOKONOKO_BMD);
+AnimFile g_r_nk_nokonoko_walk_st_animation_file(ASSET_NOKONOKO_WALK_ST_BCA);
+AnimFile g_r_nk_nokonoko_walk_animation_file(ASSET_NOKONOKO_WALK_BCA);
+AnimFile gda_r_nk_nokonoko_walk_ed_animation_file(ASSET_NOKONOKO_WALK_ED_BCA);
+AnimFile gda_r_nk_nokonoko_wait1_animation_file(ASSET_NOKONOKO_WAIT1_BCA);
+AnimFile gda_r_nk_nokonoko_wait2_animation_file(ASSET_NOKONOKO_WAIT2_BCA);
+AnimFile g_nokonoko_jump_st_animation_file(ASSET_NOKONOKO_JUMP_ST_BCA);
+AnimFile g_nokonoko_jump_ed_animation_file(ASSET_NOKONOKO_JUMP_ED_BCA);

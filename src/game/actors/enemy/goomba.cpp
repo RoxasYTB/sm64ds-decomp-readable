@@ -1,4 +1,4 @@
-enum daKrb_c_AssetId {
+enum DaKrbCAssetId {
     ASSET_KURIBO_MODEL_BMD = 0x0386,
     ASSET_KURIBO_RECOVER_BCA = 0x0387,
     ASSET_KURIBO_ROLLING_BCA = 0x0388,
@@ -114,7 +114,7 @@ typedef struct {
     unsigned char flag : 1;
 } Flags;
 
-typedef void (daKrb_c::*StateHandler)();
+typedef void (daKrb_c::*state_handler)();
 
 enum {
     ACTOR_SILVER_STAR = 179,
@@ -153,137 +153,137 @@ enum {
     SND_TUMBLE_BOUNCE_LATER = 0x13b
 };
 
-extern AnimFile gKuriboUnbalanceAnimationFile;
-extern AnimFile gKuriboWaitAnimationFile;
-extern AnimFile gKuriboStretchAnimationFile;
-extern AnimFile gKuriboRecoverAnimationFile;
-extern AnimFile gKuriboRollingAnimationFile;
-extern AnimFile gKuriboWalkAnimationFile;
-extern AnimFile gKuriboRunAnimationFile;
-extern ModelFile gKuriboModelModelFile;
-extern ModelFile gKuriboLowModelModelFile;
-extern StateHandler sKrbStates[];
-extern "C" int CLPS_IsToxic(int *p);
-void PlayBank3SoundAtPosition(unsigned int id, const Vector3 *pos);
-int SurfaceInfo_TestFlag0x20(int *p);
-extern u8 gNumVsStarsCollected;
-extern u8 *gVsStarSpawnOrder;
-extern const u8 sHurtDamageByType[4];
-extern const int sHitHeightByType[4];
-extern const int sDeathSoundByType[4];
-extern const int sWalkSpeedByType[4];
-extern const int sGravityByType[4];
-extern const int sJumpSpeedByType[4];
-extern const int sScaleByType[4];
-extern const int sRunSpeedByType[4];
-extern BMA_File sKuriboEatenMaterialAnimation;
-extern BMA_File sKuriboTumbleMaterialAnimation;
-extern "C" int ApproachAsymptoticMinStep(int *v, int target, int a, int b, int c);
-extern s8 gCurrentSublevel;
-void LoadSilverStarAndNumber(void);
-extern SharedFilePtr *const sKuriboAnimationFiles[7];
+extern AnimFile g_kuribo_unbalance_animation_file;
+extern AnimFile g_kuribo_wait_animation_file;
+extern AnimFile g_kuribo_stretch_animation_file;
+extern AnimFile g_kuribo_recover_animation_file;
+extern AnimFile g_kuribo_rolling_animation_file;
+extern AnimFile g_kuribo_walk_animation_file;
+extern AnimFile g_kuribo_run_animation_file;
+extern ModelFile g_kuribo_model_model_file;
+extern ModelFile g_kuribo_low_model_model_file;
+extern state_handler s_krb_states[];
+extern "C" int clps_is_toxic(int *p);
+void play_bank3_sound_at_position(unsigned int id, const Vector3 *pos);
+int surface_info_test_flag0_x20(int *p);
+extern u8 g_num_vs_stars_collected;
+extern u8 *g_vs_star_spawn_order;
+extern const u8 s_hurt_damage_by_type[4];
+extern const int s_hit_height_by_type[4];
+extern const int s_death_sound_by_type[4];
+extern const int s_walk_speed_by_type[4];
+extern const int s_gravity_by_type[4];
+extern const int s_jump_speed_by_type[4];
+extern const int s_scale_by_type[4];
+extern const int s_run_speed_by_type[4];
+extern BMAFile s_kuribo_eaten_material_animation;
+extern BMAFile s_kuribo_tumble_material_animation;
+extern "C" int approach_asymptotic_min_step(int *v, int target, int a, int b, int c);
+extern s8 g_current_sublevel;
+void load_silver_star_and_number(void);
+extern SharedFilePtr *const s_kuribo_animation_files[7];
 
 daKrb_c::~daKrb_c() {}
 
-static inline int IsActorID(dActor_c *actor, int id) {
+static inline int is_actor_id(dActor_c *actor, int id) {
     return actor->actorID == id;
 }
 
-static inline int IsOffScreen(dActor_c *actor) {
-    return (actor->mFlags & MFLAG_OFF_SCREEN) != 0;
+static inline int is_off_screen(dActor_c *actor) {
+    return (actor->m_flags & MFLAG_OFF_SCREEN) != 0;
 }
 
-static inline int IsInYoshiMouth(dActor_c *actor) {
-    return (actor->mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
+static inline int is_in_yoshi_mouth(dActor_c *actor) {
+    return (actor->m_flags & MFLAG_YOSHI_MOUTH_B) != 0;
 }
 
-inline s32 *chaseRadius(daKrb_c *goomba)
+inline s32 *chase_radius(daKrb_c *goomba)
 {
-    return &goomba->mChaseRadius;
+    return &goomba->m_chase_radius;
 }
 
-void daKrb_c::UpdateChaseRadius() {
+void daKrb_c::update_chase_radius() {
     daKrb_c *self2;
     int state;
-    if (mUnstickTimer != 0) {
-        state = mState;
+    if (m_unstick_timer != 0) {
+        state = m_state;
         if (state == daKrb_c::STATE_ATTACKED_MARIO) {
-            mUnstickTimer = 0;
+            m_unstick_timer = 0;
         } else {
-            mUnstickTimer--;
+            m_unstick_timer--;
         }
         return;
     }
-    if ((self2 = this)->mCapId < KRB_NO_CAP) {
-        *chaseRadius(self2) = FX32_CONST(500);
+    if ((self2 = this)->m_cap_id < KRB_NO_CAP) {
+        *chase_radius(self2) = FX32_CONST(500);
         return;
     }
-    unsigned short stuck = mStuckTimer;
+    unsigned short stuck = m_stuck_timer;
     if (stuck > KRB_STUCK_GRACE_FRAMES)
     {
-        *chaseRadius(self2) = KRB_CHASE_RADIUS_MAX - (((stuck - KRB_STUCK_GRACE_FRAMES) * KRB_CHASE_RADIUS_SHRINK_PER_FRAME) << 12);
-        if ((*chaseRadius(self2)) < FX32_CONST(10))
+        *chase_radius(self2) = KRB_CHASE_RADIUS_MAX - (((stuck - KRB_STUCK_GRACE_FRAMES) * KRB_CHASE_RADIUS_SHRINK_PER_FRAME) << 12);
+        if ((*chase_radius(self2)) < FX32_CONST(10))
         {
-            *chaseRadius(self2) = FX32_CONST(10);
+            *chase_radius(self2) = FX32_CONST(10);
         }
         return;
     }
-    *chaseRadius(self2) = FX32_CONST(500);
+    *chase_radius(self2) = FX32_CONST(500);
 }
 
-void daKrb_c::EnterTumble(dActor_c *actor) {
-    mBounceCountdown = KRB_ENTER_TUMBLE_BOUNCE_COUNTDOWN_FRAMES;
-    mSpeed.y = FX_Div(FX32_CONST(13) - mVertAccel, mFloorNormal.y);
-    mHorzSpeed = Vec3_HorzLen(&mSpeed) * -1;
+void daKrb_c::enter_tumble(dActor_c *actor) {
+    m_bounce_countdown = KRB_ENTER_TUMBLE_BOUNCE_COUNTDOWN_FRAMES;
+    m_speed.y = FX_Div(FX32_CONST(13) - m_vert_accel, m_floor_normal.y);
+    m_horz_speed = vec3_horz_len(&m_speed) * -1;
     if (actor != 0)
-        mPrevAngle.y = Vec3_HorzAngle(&mPos, &actor->mPos);
-    mAnmModel.SetAnim((BCA_File *)gKuriboUnbalanceAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
-    mState = daKrb_c::STATE_TUMBLE;
-    mEatenByYoshi = 0;
-    mWithMeshClsn.SetLimMovFlag();
-    mWithMeshClsn.ResetSphereQuery();
-    mWithMeshClsn.ClearJustHitGroundFlag();
-    mWithMeshClsn.ClearGroundFlag();
-    PlayBank3SoundAtPosition(SND_TUMBLE_BOUNCE_FIRST, &mCamSpacePos);
-    mBounceCount = 0;
+        m_prev_angle.y = vec3_horz_angle(&m_pos, &actor->m_pos);
+    m_anm_model.set_anim((BCAFile *)g_kuribo_unbalance_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+    m_state = daKrb_c::STATE_TUMBLE;
+    m_eaten_by_yoshi = 0;
+    m_with_mesh_clsn.set_lim_mov_flag();
+    m_with_mesh_clsn.reset_sphere_query();
+    m_with_mesh_clsn.clear_just_hit_ground_flag();
+    m_with_mesh_clsn.clear_ground_flag();
+    play_bank3_sound_at_position(SND_TUMBLE_BOUNCE_FIRST, &m_cam_space_pos);
+    m_bounce_count = 0;
 }
 
-void daKrb_c::CheckHazardBelow() {
-    if (mWithMeshClsn.IsOnGround() != 0)
+void daKrb_c::check_hazard_below() {
+    if (m_with_mesh_clsn.is_on_ground() != 0)
         return;
     {
         Vector3 pos;
         {
-            int vx = mPos.x;
-            int vz = mPos.z;
-            int vy = mPos.y + FX32_CONST(400);
+            int vx = m_pos.x;
+            int vz = m_pos.z;
+            int vy = m_pos.y + FX32_CONST(400);
             pos.x = vx;
             pos.y = vy;
             pos.z = vz;
         }
         dBgCh_Gnd rg;
-        rg.StartDetectingWater();
-        rg.StartDetectingToxic();
-        rg.StopDetectingOrdinary();
-        rg.SetObjAndPos(pos, this);
-        if (rg.DetectClsn() != 0) {
-            if (CLPS_IsToxic((int *)&rg.surface) != 0) {
-                if (rg.clsnY != KRB_NO_FLOOR_Y) {
-                    if (mPos.y < rg.clsnY) {
-                        SpawnCoin();
-                        PoofDust();
-                        RemoveSelf();
+        rg.start_detecting_water();
+        rg.start_detecting_toxic();
+        rg.stop_detecting_ordinary();
+        rg.set_obj_and_pos(pos, this);
+        if (rg.detect_clsn() != 0) {
+            if (clps_is_toxic((int *)&rg.surface) != 0) {
+                if (rg.clsn_y != KRB_NO_FLOOR_Y) {
+                    if (m_pos.y < rg.clsn_y) {
+                        spawn_coin();
+                        poof_dust();
+                        remove_self();
                         {
                             Vector3 cap;
                             cap.x = 0;
                             cap.y = FX32_CONST(108);
                             cap.z = 0;
-                            ReleaseCap(cap);
+                            release_cap(cap);
                         }
-                        mPos.x = mHomePos.x;
-                        mPos.y = mHomePos.y;
-                        mPos.z = mHomePos.z;
-                        RespawnIfHasCap();
+                        m_pos.x = m_home_pos.x;
+                        m_pos.y = m_home_pos.y;
+                        m_pos.z = m_home_pos.z;
+                        respawn_if_has_cap();
                     }
                 }
             }
@@ -291,227 +291,227 @@ void daKrb_c::CheckHazardBelow() {
     }
 }
 
-void daKrb_c::PlayFootstepSound() {
+void daKrb_c::play_footstep_sound() {
     unsigned int kind;
     int frame;
     int type;
 
-    if (mState != daKrb_c::STATE_WALK)
+    if (m_state != daKrb_c::STATE_WALK)
         return;
 
-    if (!mWithMeshClsn.IsOnGround())
+    if (!m_with_mesh_clsn.is_on_ground())
         return;
 
-    frame = mAnmModel.currFrame;
+    frame = m_anm_model.curr_frame;
     kind = (unsigned short)((unsigned)frame >> 12);
-    type = (int)mAnmModel.file;
+    type = (int)m_anm_model.file;
 
-    if (type == (int)gKuriboWalkAnimationFile.filePtr) {
+    if (type == (int)g_kuribo_walk_animation_file.file_ptr) {
         if (kind <= 4 || (kind >= 0xc && kind <= 0x10)) {
-            if (((Flags *)&mMoveFlags)->flag)
+            if (((Flags *)&m_move_flags)->flag)
                 return;
-            PlayBank3SoundAtPosition(SND_FOOTSTEP, &mCamSpacePos);
-            mMoveFlags |= daKrb_c::MOVE_STEP_SOUND_LATCH;
+            play_bank3_sound_at_position(SND_FOOTSTEP, &m_cam_space_pos);
+            m_move_flags |= daKrb_c::MOVE_STEP_SOUND_LATCH;
             return;
         }
-        mMoveFlags &= ~daKrb_c::MOVE_STEP_SOUND_LATCH;
+        m_move_flags &= ~daKrb_c::MOVE_STEP_SOUND_LATCH;
         return;
     }
 
-    if (type == (int)gKuriboRunAnimationFile.filePtr) {
+    if (type == (int)g_kuribo_run_animation_file.file_ptr) {
         if (kind <= 3 || (kind >= 0x10 && kind <= 0x13)) {
-            if (((Flags *)&mMoveFlags)->flag)
+            if (((Flags *)&m_move_flags)->flag)
                 return;
-            PlayBank3SoundAtPosition(SND_FOOTSTEP, &mCamSpacePos);
-            mMoveFlags |= daKrb_c::MOVE_STEP_SOUND_LATCH;
+            play_bank3_sound_at_position(SND_FOOTSTEP, &m_cam_space_pos);
+            m_move_flags |= daKrb_c::MOVE_STEP_SOUND_LATCH;
             return;
         }
-        mMoveFlags &= ~daKrb_c::MOVE_STEP_SOUND_LATCH;
+        m_move_flags &= ~daKrb_c::MOVE_STEP_SOUND_LATCH;
     }
 }
 
-void daKrb_c::RemoveSelf() {
-    if ((mCapId & KRB_CAP_ID_MASK) < KRB_NO_CAP)
-        MarkForDestruction();
+void daKrb_c::remove_self() {
+    if ((m_cap_id & KRB_CAP_ID_MASK) < KRB_NO_CAP)
+        mark_for_destruction();
     else
-        KillAndTrackInDeathTable();
+        kill_and_track_in_death_table();
 }
 
-void daKrb_c::CheckGroundSurface() {
-    if (!mWithMeshClsn.IsOnGround())
+void daKrb_c::check_ground_surface() {
+    if (!m_with_mesh_clsn.is_on_ground())
         return;
 
-    if (SurfaceInfo_TestFlag0x20((int *)&mWithMeshClsn.GetFloorResult()->surface)) {
-        PayOutReward();
-        SpawnCoin();
-        RemoveSelf();
-        ReleaseCap(Vector3(0, FX32_CONST(108), 0));
-        mPos = mHomePos;
-        RespawnIfHasCap();
+    if (surface_info_test_flag0_x20((int *)&m_with_mesh_clsn.get_floor_result()->surface)) {
+        pay_out_reward();
+        spawn_coin();
+        remove_self();
+        release_cap(Vector3(0, FX32_CONST(108), 0));
+        m_pos = m_home_pos;
+        respawn_if_has_cap();
         return;
     }
 
-    dBgPi floor(*mWithMeshClsn.GetFloorResult());
-    int surfaceType = floor.surface.clps.GetSurfaceType();
-    if ((floor.surface.clps.GetSoundType() == KRB_SAND_SOUND_TYPE &&
-         (surfaceType == SURFACE_TYPE_QUICKSAND_SHALLOW || surfaceType == SURFACE_TYPE_QUICKSAND_MEDIUM || surfaceType == SURFACE_TYPE_QUICKSAND_DEEP || surfaceType == SURFACE_TYPE_QUICKSAND_SINK)) ||
-        surfaceType == SURFACE_TYPE_WIND || surfaceType == SURFACE_TYPE_LAVA || surfaceType == SURFACE_TYPE_DEATH_PIT || surfaceType == SURFACE_TYPE_SAFE_PIT) {
-        SpawnCoin();
-        RemoveSelf();
-        if ((mCapId & KRB_CAP_ID_MASK) < KRB_NO_CAP || mRewardType == REWARD_SILVER_STAR_IF_CURRENT) {
-            mPos = mHomePos;
-            ReleaseCap(Vector3(0, FX32_CONST(108), 0));
-            RespawnIfHasCap();
+    dBgPi floor(*m_with_mesh_clsn.get_floor_result());
+    int surface_type = floor.surface.clps.get_surface_type();
+    if ((floor.surface.clps.get_sound_type() == KRB_SAND_SOUND_TYPE &&
+         (surface_type == SURFACE_TYPE_QUICKSAND_SHALLOW || surface_type == SURFACE_TYPE_QUICKSAND_MEDIUM || surface_type == SURFACE_TYPE_QUICKSAND_DEEP || surface_type == SURFACE_TYPE_QUICKSAND_SINK)) ||
+        surface_type == SURFACE_TYPE_WIND || surface_type == SURFACE_TYPE_LAVA || surface_type == SURFACE_TYPE_DEATH_PIT || surface_type == SURFACE_TYPE_SAFE_PIT) {
+        spawn_coin();
+        remove_self();
+        if ((m_cap_id & KRB_CAP_ID_MASK) < KRB_NO_CAP || m_reward_type == REWARD_SILVER_STAR_IF_CURRENT) {
+            m_pos = m_home_pos;
+            release_cap(Vector3(0, FX32_CONST(108), 0));
+            respawn_if_has_cap();
         }
     }
 }
 
-void daKrb_c::SetHomePos(Vector3 *pos) {
+void daKrb_c::set_home_pos(Vector3 *pos) {
     daKrb_c *goomba = (daKrb_c *)this;
-    goomba->mHomePos.x = pos->x;
-    goomba->mHomePos.y = pos->y;
-    goomba->mHomePos.z = pos->z;
+    goomba->m_home_pos.x = pos->x;
+    goomba->m_home_pos.y = pos->y;
+    goomba->m_home_pos.z = pos->z;
 }
 
-inline u32 daKrb_c::GetParam1() const {
+inline u32 daKrb_c::get_param1() const {
     return param1;
 }
 
-void daKrb_c::PayOutReward() {
-    if (mRewardType == daKrb_c::REWARD_SILVER_STAR) {
-        char *starMarker;
-        char *silverStar;
-        UntrackStar(mStarTracked);
-        starMarker = (char *)dActor_c::Spawn(ACTOR_STARBASE, KRB_STAR_PARAM_MARKER, mHomePos, 0, mAreaId, -1);
-        silverStar = (char *)dActor_c::Spawn(ACTOR_SILVER_STAR, KRB_SILVER_STAR_PARAM, mPos, 0, mAreaId, -1);
-        if (starMarker != 0 && silverStar != 0) {
-            ((daStar_c *)silverStar)->mMarkerID = ((dActor_c *)starMarker)->uniqueID;
-            ((daStarBase_c *)starMarker)->LinkSilverStarAndStarMarker((daStar_c *)silverStar);
-            SpawnSoundObj(1);
+void daKrb_c::pay_out_reward() {
+    if (m_reward_type == daKrb_c::REWARD_SILVER_STAR) {
+        char *star_marker;
+        char *silver_star;
+        untrack_star(m_star_tracked);
+        star_marker = (char *)dActor_c::spawn(ACTOR_STARBASE, KRB_STAR_PARAM_MARKER, m_home_pos, 0, m_area_id, -1);
+        silver_star = (char *)dActor_c::spawn(ACTOR_SILVER_STAR, KRB_SILVER_STAR_PARAM, m_pos, 0, m_area_id, -1);
+        if (star_marker != 0 && silver_star != 0) {
+            ((daStar_c *)silver_star)->m_marker_id = ((dActor_c *)star_marker)->unique_id;
+            ((daStarBase_c *)star_marker)->link_silver_star_and_star_marker((daStar_c *)silver_star);
+            spawn_sound_obj(1);
         }
-        param1 = GetParam1() & KRB_PARAM1_PARAM_MASK;
+        param1 = get_param1() & KRB_PARAM1_PARAM_MASK;
         return;
     }
-    if (mRewardType != daKrb_c::REWARD_SILVER_STAR_IF_CURRENT)
+    if (m_reward_type != daKrb_c::REWARD_SILVER_STAR_IF_CURRENT)
         return;
-    if (mStarID != gVsStarSpawnOrder[gNumVsStarsCollected])
+    if (mStarID != g_vs_star_spawn_order[g_num_vs_stars_collected])
         return;
-    UntrackStar(mStarTracked);
-    dActor_c::Spawn(ACTOR_STARBASE, mStarID | KRB_STAR_PARAM_VS, mPos, 0, mAreaId, -1);
-    dActor_c::Spawn(ACTOR_SILVER_STAR, mStarID | KRB_STAR_PARAM_VS, mPos, 0, mAreaId, -1);
-    mRewardType = daKrb_c::REWARD_SPENT;
-    param1 = GetParam1() & KRB_PARAM1_PARAM_MASK;
-    SpawnSoundObj(1);
+    untrack_star(m_star_tracked);
+    dActor_c::spawn(ACTOR_STARBASE, mStarID | KRB_STAR_PARAM_VS, m_pos, 0, m_area_id, -1);
+    dActor_c::spawn(ACTOR_SILVER_STAR, mStarID | KRB_STAR_PARAM_VS, m_pos, 0, m_area_id, -1);
+    m_reward_type = daKrb_c::REWARD_SPENT;
+    param1 = get_param1() & KRB_PARAM1_PARAM_MASK;
+    spawn_sound_obj(1);
 }
 
-void daKrb_c::TrackSilverStar() {
-    if (mRewardType != daKrb_c::REWARD_SILVER_STAR_IF_CURRENT)
+void daKrb_c::track_silver_star() {
+    if (m_reward_type != daKrb_c::REWARD_SILVER_STAR_IF_CURRENT)
         return;
-    if (mStarTracked >= 0)
+    if (m_star_tracked >= 0)
         return;
-    unsigned int current = gVsStarSpawnOrder[gNumVsStarsCollected];
+    unsigned int current = g_vs_star_spawn_order[g_num_vs_stars_collected];
     if (mStarID != current)
         return;
-    mStarTracked = TrackStar(mStarID, 1);
+    m_star_tracked = track_star(mStarID, 1);
 }
 
-int daKrb_c::UpdateDeathState() {
-    int deathState = UpdateDeath(mWithMeshClsn);
-    if ((unsigned int)(mDeathState - DEATH_PUNCHED) <= DEATH_EXPLOSION - DEATH_PUNCHED) {
-        mAnmModel.speed = FX32_ONE;
-        (&mAnmModel)->Advance();
-        if (mGoombaType == daKrb_c::GOOMBA_KING_MINION) {
-            unsigned int id = mdCcAc_c.otherOwner;
+int daKrb_c::update_death_state() {
+    int death_state = update_death(m_with_mesh_clsn);
+    if ((unsigned int)(m_death_state - DEATH_PUNCHED) <= DEATH_EXPLOSION - DEATH_PUNCHED) {
+        m_anm_model.speed = FX32_ONE;
+        (&m_anm_model)->Advance();
+        if (m_goomba_type == daKrb_c::GOOMBA_KING_MINION) {
+            unsigned int id = md_cc_ac_c.other_owner;
             if (id != 0) {
-                dActor_c *r = dActor_c::FindWithID(id);
+                dActor_c *r = dActor_c::find_with_id(id);
                 if (r != 0) {
-                    if (IsActorID(r, ACTOR_KURIKING)) {
-                        SpawnCoin();
-                        RemoveSelf();
+                    if (is_actor_id(r, ACTOR_KURIKING)) {
+                        spawn_coin();
+                        remove_self();
                     }
                 }
             }
-            mdCcAc_c.flags |= HIT_UNLISTED_20000;
-            mdCcAc_c.Clear();
-            mdCcAc_c.Update();
+            md_cc_ac_c.flags |= HIT_UNLISTED_20000;
+            md_cc_ac_c.clear();
+            md_cc_ac_c.Update();
         }
     }
-    if (deathState != 0) {
-        PlayBank3SoundAtPosition(sDeathSoundByType[mGoombaType], &mCamSpacePos);
-        PayOutReward();
-        if ((mCapId & KRB_CAP_ID_MASK) < KRB_NO_CAP || mRewardType == daKrb_c::REWARD_SILVER_STAR_IF_CURRENT) {
-            mPos.x = mHomePos.x;
-            mPos.y = mHomePos.y;
-            mPos.z = mHomePos.z;
-            RespawnIfHasCap();
+    if (death_state != 0) {
+        play_bank3_sound_at_position(s_death_sound_by_type[m_goomba_type], &m_cam_space_pos);
+        pay_out_reward();
+        if ((m_cap_id & KRB_CAP_ID_MASK) < KRB_NO_CAP || m_reward_type == daKrb_c::REWARD_SILVER_STAR_IF_CURRENT) {
+            m_pos.x = m_home_pos.x;
+            m_pos.y = m_home_pos.y;
+            m_pos.z = m_home_pos.z;
+            respawn_if_has_cap();
         }
-        if ((mCapId & KRB_CAP_ID_MASK) < KRB_NO_CAP)
-            UntrackInDeathTable();
+        if ((m_cap_id & KRB_CAP_ID_MASK) < KRB_NO_CAP)
+            untrack_in_death_table();
     }
-    return deathState;
+    return death_state;
 }
 
-int daKrb_c::UpdateYoshiEatAndHit() {
-    int eatState = UpdateYoshiEat(mWithMeshClsn);
-    if (eatState != 0) {
-        if (eatState == YOSHI_EAT_STATE_SWALLOWED) {
+int daKrb_c::update_yoshi_eat_and_hit() {
+    int eat_state = update_yoshi_eat(m_with_mesh_clsn);
+    if (eat_state != 0) {
+        if (eat_state == YOSHI_EAT_STATE_SWALLOWED) {
             Vector3 v;
-            dActor_c *actor = mEatingPlayer;
+            dActor_c *actor = m_eating_player;
             v.x = 0;
             v.y = FX32_CONST(108);
             v.z = 0;
-            if (GetCapEatenOffIt(v) != 0) {
-                EnterTumble(actor);
-                mHorzSpeed = -FX32_CONST(15);
-                mSpeed.y = FX32_CONST(20);
-                dExtAnmMaterial_c::Prepare(*(BMD_File *)(gKuriboModelModelFile.filePtr),
-                                           sKuriboEatenMaterialAnimation);
-                mMaterialChanger.SetFile(sKuriboEatenMaterialAnimation, ANIM_PLAY_ONCE, FX32_ONE, 0);
-                mMaterialChanger.currFrame = 0;
-                (&mdCcAc_c)->Clear();
+            if (get_cap_eaten_off_it(v) != 0) {
+                enter_tumble(actor);
+                m_horz_speed = -FX32_CONST(15);
+                m_speed.y = FX32_CONST(20);
+                dExtAnmMaterial_c::prepare(*(BMDFile *)(g_kuribo_model_model_file.file_ptr),
+                                           s_kuribo_eaten_material_animation);
+                m_material_changer.set_file(s_kuribo_eaten_material_animation, ANIM_PLAY_ONCE, FX32_ONE, 0);
+                m_material_changer.curr_frame = 0;
+                (&md_cc_ac_c)->clear();
                 return 0;
             }
-        } else if (eatState == YOSHI_EAT_STATE_SPAT_OUT) {
-            if (mWithMeshClsn.IsOnGround())
-                mHorzSpeed >>= 1;
+        } else if (eat_state == YOSHI_EAT_STATE_SPAT_OUT) {
+            if (m_with_mesh_clsn.is_on_ground())
+                m_horz_speed >>= 1;
         }
 
-        if (SpawnParticlesIfHitOtherObj(mdCcAc_c) != 0) {
-            void *actor = dActor_c::FindWithID(mdCcAc_c.otherOwner);
-            mDeathState = daKrb_c::DEATH_HIT_20000;
-            KillByAttack((dActor_c *)actor, &mWithMeshClsn);
-            mAnmModel.SetAnim((BCA_File *)gKuriboRollingAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
-            mdCcAc_c.flags |= DCC_DISABLED;
+        if (spawn_particles_if_hit_other_obj(md_cc_ac_c) != 0) {
+            void *actor = dActor_c::find_with_id(md_cc_ac_c.other_owner);
+            m_death_state = daKrb_c::DEATH_HIT_20000;
+            kill_by_attack((dActor_c *)actor, &m_with_mesh_clsn);
+            m_anm_model.set_anim((BCAFile *)g_kuribo_rolling_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+            md_cc_ac_c.flags |= DCC_DISABLED;
             return 1;
         }
 
-        UpdatePose();
-        (&mdCcAc_c)->Clear();
-        if (mEatenByYoshi != 0) {
-            CheckGroundSurface();
+        update_pose();
+        (&md_cc_ac_c)->clear();
+        if (m_eaten_by_yoshi != 0) {
+            check_ground_surface();
             {
-                u16 s = mSpitOutTimer;
+                u16 s = m_spit_out_timer;
                 if (s == 0) {
-                    (&mdCcAc_c)->Update();
+                    (&md_cc_ac_c)->Update();
                 } else if (s == KRB_SPIT_TURN_FRAME) {
-                    mAnmModel.SetAnim((BCA_File *)gKuriboRollingAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE,
+                    m_anm_model.set_anim((BCAFile *)g_kuribo_rolling_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE,
                                       0);
-                    mPrevAngle.y += 0x8000;
-                    mHorzSpeed = -mHorzSpeed;
-                    dExtAnmMaterial_c::Prepare(*(BMD_File *)(gKuriboModelModelFile.filePtr),
-                                               sKuriboEatenMaterialAnimation);
-                    mMaterialChanger.SetFile(sKuriboEatenMaterialAnimation, ANIM_PLAY_ONCE, FX32_ONE, 0);
-                    mMaterialChanger.currFrame = 0;
+                    m_prev_angle.y += 0x8000;
+                    m_horz_speed = -m_horz_speed;
+                    dExtAnmMaterial_c::prepare(*(BMDFile *)(g_kuribo_model_model_file.file_ptr),
+                                               s_kuribo_eaten_material_animation);
+                    m_material_changer.set_file(s_kuribo_eaten_material_animation, ANIM_PLAY_ONCE, FX32_ONE, 0);
+                    m_material_changer.curr_frame = 0;
                 }
             }
-            (&mAnmModel)->Advance();
-            if (mWithMeshClsn.JustHitGround())
-                EnterTumble(0);
+            (&m_anm_model)->Advance();
+            if (m_with_mesh_clsn.just_hit_ground())
+                enter_tumble(0);
         }
 
-        if (mGoombaType == daKrb_c::GOOMBA_KING_MINION && eatState >= KRB_EAT_STATE_SWALLOWING &&
-            mPos.y < mHomePos.y - FX32_CONST(1000)) {
-            MarkForDestruction();
+        if (m_goomba_type == daKrb_c::GOOMBA_KING_MINION && eat_state >= KRB_EAT_STATE_SWALLOWING &&
+            m_pos.y < m_home_pos.y - FX32_CONST(1000)) {
+            mark_for_destruction();
             return 1;
         }
         return 1;
@@ -519,222 +519,222 @@ int daKrb_c::UpdateYoshiEatAndHit() {
     return 0;
 }
 
-void daKrb_c::BeginJump() {
-    PlayBank3SoundAtPosition(SND_HOP, &mCamSpacePos);
-    mState = daKrb_c::STATE_JUMP;
-    mHorzSpeed = 0;
-    mSpeed.y = sJumpSpeedByType[mGoombaType];
-    mWithMeshClsn.ClearGroundFlag();
-    mdCcAc_c.flags |= DCC_CHAR_PROJECTILE;
+void daKrb_c::begin_jump() {
+    play_bank3_sound_at_position(SND_HOP, &m_cam_space_pos);
+    m_state = daKrb_c::STATE_JUMP;
+    m_horz_speed = 0;
+    m_speed.y = s_jump_speed_by_type[m_goomba_type];
+    m_with_mesh_clsn.clear_ground_flag();
+    md_cc_ac_c.flags |= DCC_CHAR_PROJECTILE;
 }
 
-void daKrb_c::ChooseTarget(fx32 distThresh) {
+void daKrb_c::choose_target(fx32 dist_thresh) {
     struct Vector3 ppos;
 
-    mClosestPlayer = ClosestPlayer();
+    m_closest_player = closest_player();
 
-    if (mClosestPlayer == 0 || (Vec3_Dist(&mPos, &mHomePos) > distThresh && mCapId >= KRB_NO_CAP)) {
-        mInitAngleY = Vec3_HorzAngle(&mPos, &mHomePos);
-        mDistToPlayer = KRB_NO_TARGET_DIST;
+    if (m_closest_player == 0 || (vec3_dist(&m_pos, &m_home_pos) > dist_thresh && m_cap_id >= KRB_NO_CAP)) {
+        m_init_angle_y = vec3_horz_angle(&m_pos, &m_home_pos);
+        m_dist_to_player = KRB_NO_TARGET_DIST;
         return;
     }
 
     {
-        int *ppos_src = (&mClosestPlayer->mPos.x);
+        int *ppos_src = (&m_closest_player->m_pos.x);
         ppos.x = ppos_src[0];
         ppos.y = ppos_src[1];
         ppos.z = ppos_src[2];
     }
 
-    if (mCapId < KRB_NO_CAP) {
-        if (Vec3_Dist(&mPos, &mHomePos) > distThresh && !mWithMeshClsn.IsOnWall()) {
-            mDistToPlayer = KRB_NO_TARGET_DIST;
-            mInitAngleY = Vec3_HorzAngle(&mPos, &mHomePos);
+    if (m_cap_id < KRB_NO_CAP) {
+        if (vec3_dist(&m_pos, &m_home_pos) > dist_thresh && !m_with_mesh_clsn.is_on_wall()) {
+            m_dist_to_player = KRB_NO_TARGET_DIST;
+            m_init_angle_y = vec3_horz_angle(&m_pos, &m_home_pos);
             return;
         }
 
-        if (Vec3_Dist(&mPos, &ppos) < mChaseRadius) {
-            mDistToPlayer = Vec3_Dist(&mPos, &ppos);
-            if (mUnstickTimer != 0) {
-                mInitAngleY = Vec3_HorzAngle(&mPos, &ppos);
+        if (vec3_dist(&m_pos, &ppos) < m_chase_radius) {
+            m_dist_to_player = vec3_dist(&m_pos, &ppos);
+            if (m_unstick_timer != 0) {
+                m_init_angle_y = vec3_horz_angle(&m_pos, &ppos);
                 return;
             }
-            mInitAngleY = Vec3_HorzAngle(&ppos, &mPos);
+            m_init_angle_y = vec3_horz_angle(&ppos, &m_pos);
             return;
         }
-        mDistToPlayer = KRB_NO_TARGET_DIST;
+        m_dist_to_player = KRB_NO_TARGET_DIST;
         return;
     }
 
-    if (Vec3_Dist(&mHomePos, &ppos) > distThresh) {
-        mDistToPlayer = KRB_NO_TARGET_DIST;
+    if (vec3_dist(&m_home_pos, &ppos) > dist_thresh) {
+        m_dist_to_player = KRB_NO_TARGET_DIST;
         return;
     }
-    mDistToPlayer = Vec3_Dist(&mPos, &ppos);
-    mInitAngleY = Vec3_HorzAngle(&mPos, &ppos);
+    m_dist_to_player = vec3_dist(&m_pos, &ppos);
+    m_init_angle_y = vec3_horz_angle(&m_pos, &ppos);
 }
 
-static inline int IsPlayerActor(dActor_c *actor) {
+static inline int is_player_actor(dActor_c *actor) {
     return actor->actorID == ACTOR_PLAYER;
 }
 
-void daKrb_c::ReactToCollision() {
-    Vector3_16 killDirNormal;
-    Vector3_16 killDirVariant;
-    Vector3_16 killDirPlayer;
-    Vector3 playerPos;
-    Vector3 playerPosJump;
-    Vector3 capReleaseOnHit;
-    Vector3 capReleaseOnKill;
-    Vector3 hurtOriginFirstHit;
-    Vector3 hurtOriginRepeat;
-    Vector3 hurtOriginJumped;
-    Vector3 capReleaseOnExit;
+void daKrb_c::react_to_collision() {
+    Vector316 kill_dir_normal;
+    Vector316 kill_dir_variant;
+    Vector316 kill_dir_player;
+    Vector3 player_pos;
+    Vector3 player_pos_jump;
+    Vector3 cap_release_on_hit;
+    Vector3 cap_release_on_kill;
+    Vector3 hurt_origin_first_hit;
+    Vector3 hurt_origin_repeat;
+    Vector3 hurt_origin_jumped;
+    Vector3 cap_release_on_exit;
     daPly_c *other;
     u32 flags;
     s32 turnAround;
-    s32 hurtKnockback;
+    s32 hurt_knockback;
     u32 id;
 
-    id = mdCcAc_c.otherOwner;
+    id = md_cc_ac_c.other_owner;
     if (id == 0)
         return;
-    other = static_cast<daPly_c *>(dActor_c::FindWithID(id));
+    other = static_cast<daPly_c *>(dActor_c::find_with_id(id));
     if (other == 0)
         return;
 
-    flags = mdCcAc_c.hitFlags;
-    hurtKnockback = 0xc000;
-    mLastHitFlags = flags;
+    flags = md_cc_ac_c.hit_flags;
+    hurt_knockback = 0xc000;
+    m_last_hit_flags = flags;
     turnAround = 0;
-    if (mGoombaType == daKrb_c::GOOMBA_KING_MINION)
-        hurtKnockback = 0x5000;
-    if (!IsActorID(this, ACTOR_KURIBO_S) && (flags & HIT_MEGA)) {
-        capReleaseOnHit.x = 0;
-        capReleaseOnHit.y = FX32_CONST(108);
-        capReleaseOnHit.z = 0;
-        ReleaseCap(capReleaseOnHit);
-        if (IsActorID(this, ACTOR_KURIBO)) {
-            killDirNormal.x = -FX32_CONST(2);
-            killDirNormal.y = 0;
-            killDirNormal.z = 0;
-            KillByInvincibleChar(killDirNormal, *other, FX32_CONST(65));
+    if (m_goomba_type == daKrb_c::GOOMBA_KING_MINION)
+        hurt_knockback = 0x5000;
+    if (!is_actor_id(this, ACTOR_KURIBO_S) && (flags & HIT_MEGA)) {
+        cap_release_on_hit.x = 0;
+        cap_release_on_hit.y = FX32_CONST(108);
+        cap_release_on_hit.z = 0;
+        release_cap(cap_release_on_hit);
+        if (is_actor_id(this, ACTOR_KURIBO)) {
+            kill_dir_normal.x = -FX32_CONST(2);
+            kill_dir_normal.y = 0;
+            kill_dir_normal.z = 0;
+            kill_by_invincible_char(kill_dir_normal, *other, FX32_CONST(65));
             return;
         }
-        killDirVariant.x = -FX32_CONST(1.5);
-        killDirVariant.y = 0;
-        killDirVariant.z = 0;
-        KillByInvincibleChar(killDirVariant, *other, FX32_CONST(150));
+        kill_dir_variant.x = -FX32_CONST(1.5);
+        kill_dir_variant.y = 0;
+        kill_dir_variant.z = 0;
+        kill_by_invincible_char(kill_dir_variant, *other, FX32_CONST(150));
         return;
     }
 
     if (flags & HIT_SPIN_OR_POUND) {
-        mDeathState = daKrb_c::DEATH_STOMPED;
-        if (mGoombaType == daKrb_c::GOOMBA_LARGE)
-            mCoinType = daKrb_c::COIN_BLUE;
-        mScale.x = FX32_ONE;
-        mScale.y = FX32_ONE;
-        mScale.z = FX32_ONE;
-        PlayBank3SoundAtPosition(SND_STOMPED, &mCamSpacePos);
+        m_death_state = daKrb_c::DEATH_STOMPED;
+        if (m_goomba_type == daKrb_c::GOOMBA_LARGE)
+            m_coin_type = daKrb_c::COIN_BLUE;
+        m_scale.x = FX32_ONE;
+        m_scale.y = FX32_ONE;
+        m_scale.z = FX32_ONE;
+        play_bank3_sound_at_position(SND_STOMPED, &m_cam_space_pos);
     } else if (flags & HIT_FIRE) {
         turnAround = 1;
-        mAnmModel.SetAnim((BCA_File *)gKuriboStretchAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
-        mDeathState = daKrb_c::DEATH_FIRE;
+        m_anm_model.set_anim((BCAFile *)g_kuribo_stretch_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+        m_death_state = daKrb_c::DEATH_FIRE;
     } else {
-        if (!IsActorID(this, ACTOR_KURIBO_L)) {
+        if (!is_actor_id(this, ACTOR_KURIBO_L)) {
             if (flags & HIT_UNLISTED_20000) {
-                mDeathState = daKrb_c::DEATH_HIT_20000;
-                mAnmModel.SetAnim((BCA_File *)gKuriboRollingAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
-                mdCcAc_c.flags |= DCC_DISABLED;
+                m_death_state = daKrb_c::DEATH_HIT_20000;
+                m_anm_model.set_anim((BCAFile *)g_kuribo_rolling_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+                md_cc_ac_c.flags |= DCC_DISABLED;
             } else if (flags & (HIT_EGG | HIT_DIVE)) {
-                mDeathState = daKrb_c::DEATH_DIVE_OR_EGG;
-                mAnmModel.SetAnim((BCA_File *)gKuriboRollingAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+                m_death_state = daKrb_c::DEATH_DIVE_OR_EGG;
+                m_anm_model.set_anim((BCAFile *)g_kuribo_rolling_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
             } else if (flags & HIT_EXPLOSION) {
-                mDeathState = daKrb_c::DEATH_EXPLOSION;
-                mAnmModel.SetAnim((BCA_File *)gKuriboStretchAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+                m_death_state = daKrb_c::DEATH_EXPLOSION;
+                m_anm_model.set_anim((BCAFile *)g_kuribo_stretch_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
             } else if (flags & (HIT_KICK | HIT_BREAKDANCE | HIT_SLIDE_KICK)) {
                 turnAround = 1;
-                mAnmModel.SetAnim((BCA_File *)gKuriboStretchAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
-                mDeathState = daKrb_c::DEATH_KICKED;
+                m_anm_model.set_anim((BCAFile *)g_kuribo_stretch_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+                m_death_state = daKrb_c::DEATH_KICKED;
             } else if (flags & HIT_PUNCH) {
-                mAnmModel.SetAnim((BCA_File *)gKuriboRollingAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
-                mDeathState = daKrb_c::DEATH_PUNCHED;
+                m_anm_model.set_anim((BCAFile *)g_kuribo_rolling_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+                m_death_state = daKrb_c::DEATH_PUNCHED;
                 turnAround = 1;
             } else if (!(flags & HIT_YOSHI_TONGUE)) {
-                if (IsPlayerActor(other)) {
-                    if (other->mIsMetal != 0) {
-                        capReleaseOnKill.x = 0;
-                        capReleaseOnKill.y = FX32_CONST(108);
-                        capReleaseOnKill.z = 0;
-                        ReleaseCap(capReleaseOnKill);
-                        killDirPlayer.x = FX32_CONST(2);
-                        killDirPlayer.y = 0;
-                        killDirPlayer.z = 0;
-                        KillByInvincibleChar(killDirPlayer, *other, FX32_CONST(65));
+                if (is_player_actor(other)) {
+                    if (other->m_is_metal != 0) {
+                        cap_release_on_kill.x = 0;
+                        cap_release_on_kill.y = FX32_CONST(108);
+                        cap_release_on_kill.z = 0;
+                        release_cap(cap_release_on_kill);
+                        kill_dir_player.x = FX32_CONST(2);
+                        kill_dir_player.y = 0;
+                        kill_dir_player.z = 0;
+                        kill_by_invincible_char(kill_dir_player, *other, FX32_CONST(65));
                         return;
                     }
                     {
-                        const Vector3 &p = other->mPos;
-                        playerPos = p;
+                        const Vector3 &p = other->m_pos;
+                        player_pos = p;
                     }
-                    if (other->IsOnShell() != 0) {
-                        mDeathState = daKrb_c::DEATH_DIVE_OR_EGG;
+                    if (other->is_on_shell() != 0) {
+                        m_death_state = daKrb_c::DEATH_DIVE_OR_EGG;
                         turnAround = 1;
-                        mAnmModel.SetAnim((BCA_File *)gKuriboRollingAnimationFile.filePtr, ANIM_PLAY_ONCE,
+                        m_anm_model.set_anim((BCAFile *)g_kuribo_rolling_animation_file.file_ptr, ANIM_PLAY_ONCE,
                                           FX32_ONE, 0);
-                    } else if (JumpedOnByPlayer(mdCcAc_c, *other) != 0) {
+                    } else if (jumped_on_by_player(md_cc_ac_c, *other) != 0) {
                         other->Bounce(FX32_CONST(40));
-                        PlayBank3SoundAtPosition(SND_STOMPED, &mCamSpacePos);
-                        mDeathState = daKrb_c::DEATH_STOMPED;
-                        mScale.x = FX32_ONE;
-                        mScale.y = FX32_ONE;
-                        mScale.z = FX32_ONE;
+                        play_bank3_sound_at_position(SND_STOMPED, &m_cam_space_pos);
+                        m_death_state = daKrb_c::DEATH_STOMPED;
+                        m_scale.x = FX32_ONE;
+                        m_scale.y = FX32_ONE;
+                        m_scale.z = FX32_ONE;
                     } else {
-                        if (other->mIsVanish != 0)
+                        if (other->m_is_vanish != 0)
                             return;
-                        if (mState == daKrb_c::STATE_WALK) {
-                            if (mGoombaType == daKrb_c::GOOMBA_SMALL) {
-                                SmallPoofDust();
-                                hurtOriginFirstHit = mPos;
-                                other->Hurt(hurtOriginFirstHit, 0, hurtKnockback, 1, 0, 1);
-                                RemoveSelf();
-                                PlayBank3SoundAtPosition(SND_DEATH_SMALL, &mCamSpacePos);
+                        if (m_state == daKrb_c::STATE_WALK) {
+                            if (m_goomba_type == daKrb_c::GOOMBA_SMALL) {
+                                small_poof_dust();
+                                hurt_origin_first_hit = m_pos;
+                                other->Hurt(hurt_origin_first_hit, 0, hurt_knockback, 1, 0, 1);
+                                remove_self();
+                                play_bank3_sound_at_position(SND_DEATH_SMALL, &m_cam_space_pos);
                                 return;
                             }
-                            if ((mdCcAc_c.hitFlags & HIT_PLAYER) == 0)
+                            if ((md_cc_ac_c.hit_flags & HIT_PLAYER) == 0)
                                 return;
-                            hurtOriginRepeat = mPos;
-                            other->Hurt(hurtOriginRepeat, sHurtDamageByType[mGoombaType],
-                                        hurtKnockback, 1, 0, 1);
-                            mState = daKrb_c::STATE_ATTACKED_MARIO;
+                            hurt_origin_repeat = m_pos;
+                            other->Hurt(hurt_origin_repeat, s_hurt_damage_by_type[m_goomba_type],
+                                        hurt_knockback, 1, 0, 1);
+                            m_state = daKrb_c::STATE_ATTACKED_MARIO;
                             return;
                         }
                     }
                 }
             }
         } else {
-            if (IsPlayerActor(other)) {
+            if (is_player_actor(other)) {
                 {
-                    const Vector3 &p = other->mPos;
-                    playerPosJump = p;
+                    const Vector3 &p = other->m_pos;
+                    player_pos_jump = p;
                 }
-                if (JumpedOnByPlayer(mdCcAc_c, *other) != 0) {
+                if (jumped_on_by_player(md_cc_ac_c, *other) != 0) {
                     other->Bounce(FX32_CONST(40));
-                    PlayBank3SoundAtPosition(SND_STOMPED, &mCamSpacePos);
-                    mDeathState = daKrb_c::DEATH_STOMPED;
-                    mScale.x = FX32_ONE;
-                    mScale.y = FX32_ONE;
-                    mScale.z = FX32_ONE;
+                    play_bank3_sound_at_position(SND_STOMPED, &m_cam_space_pos);
+                    m_death_state = daKrb_c::DEATH_STOMPED;
+                    m_scale.x = FX32_ONE;
+                    m_scale.y = FX32_ONE;
+                    m_scale.z = FX32_ONE;
                 } else {
-                    if (other->mIsVanish != 0)
+                    if (other->m_is_vanish != 0)
                         return;
-                    if (mState == daKrb_c::STATE_WALK) {
-                        mState = daKrb_c::STATE_ATTACKED_MARIO;
-                        if ((mdCcAc_c.hitFlags & HIT_PLAYER) == 0)
+                    if (m_state == daKrb_c::STATE_WALK) {
+                        m_state = daKrb_c::STATE_ATTACKED_MARIO;
+                        if ((md_cc_ac_c.hit_flags & HIT_PLAYER) == 0)
                             return;
-                        hurtOriginJumped = mPos;
-                        other->Hurt(hurtOriginJumped, sHurtDamageByType[mGoombaType],
-                                    hurtKnockback, 1, 0, 1);
+                        hurt_origin_jumped = m_pos;
+                        other->Hurt(hurt_origin_jumped, s_hurt_damage_by_type[m_goomba_type],
+                                    hurt_knockback, 1, 0, 1);
                         return;
                     }
                 }
@@ -742,266 +742,266 @@ void daKrb_c::ReactToCollision() {
         }
     }
 
-    if (mDeathState != 0) {
-        capReleaseOnExit.x = 0;
-        capReleaseOnExit.y = FX32_CONST(108);
-        capReleaseOnExit.z = 0;
-        ReleaseCap(capReleaseOnExit);
+    if (m_death_state != 0) {
+        cap_release_on_exit.x = 0;
+        cap_release_on_exit.y = FX32_CONST(108);
+        cap_release_on_exit.z = 0;
+        release_cap(cap_release_on_exit);
     }
-    KillByAttack((dActor_c *)other, &mWithMeshClsn);
+    kill_by_attack((dActor_c *)other, &m_with_mesh_clsn);
     if (turnAround != 0) {
-        mAngle.y = (mPrevAngle.y + 0x8000);
+        m_angle.y = (m_prev_angle.y + 0x8000);
     }
-    if (mGoombaType != daKrb_c::GOOMBA_KING_MINION)
+    if (m_goomba_type != daKrb_c::GOOMBA_KING_MINION)
         return;
-    if ((mLastHitFlags & HIT_PUNCH) ||
-        (mLastHitFlags & (HIT_KICK | HIT_BREAKDANCE | HIT_SLIDE_KICK))) {
-        mHorzSpeed += (other)->mHorzSpeed;
+    if ((m_last_hit_flags & HIT_PUNCH) ||
+        (m_last_hit_flags & (HIT_KICK | HIT_BREAKDANCE | HIT_SLIDE_KICK))) {
+        m_horz_speed += (other)->m_horz_speed;
     }
-    if (mLastHitFlags & HIT_DIVE) {
-        mHorzSpeed += KRB_DIVE_SPEED_BOOST;
+    if (m_last_hit_flags & HIT_DIVE) {
+        m_horz_speed += KRB_DIVE_SPEED_BOOST;
     }
 }
 
-void daKrb_c::UpdatePose() {
-    Vector3_16 rotation;
+void daKrb_c::update_pose() {
+    Vector316 rotation;
     Vector3 pos;
 
-    Matrix4x3_FromRotationY(&mAnmModel.mat4x3, mAngle.y);
-    mAnmModel.mat4x3.t.x = mPos.x >> 3;
-    mAnmModel.mat4x3.t.y = mPos.y >> 3;
-    mAnmModel.mat4x3.t.z = mPos.z >> 3;
-    rotation = mAngle;
-    if (!IsInYoshiMouth(this)) {
-        if (mWithMeshClsn.IsOnGround())
-            DropShadowRadHeight(mShadowModel, mAnmModel.mat4x3, mScale.x * KRB_SHADOW_RADIUS, FX32_CONST(30), KRB_SHADOW_ALPHA);
+    matrix4_x3_from_rotation_y(&m_anm_model.mat4x3, m_angle.y);
+    m_anm_model.mat4x3.t.x = m_pos.x >> 3;
+    m_anm_model.mat4x3.t.y = m_pos.y >> 3;
+    m_anm_model.mat4x3.t.z = m_pos.z >> 3;
+    rotation = m_angle;
+    if (!is_in_yoshi_mouth(this)) {
+        if (m_with_mesh_clsn.is_on_ground())
+            drop_shadow_rad_height(m_shadow_model, m_anm_model.mat4x3, m_scale.x * KRB_SHADOW_RADIUS, FX32_CONST(30), KRB_SHADOW_ALPHA);
         else
-            DropShadowRadHeight(mShadowModel, mAnmModel.mat4x3, mScale.x * KRB_SHADOW_RADIUS, FX32_CONST(150), KRB_SHADOW_ALPHA);
+            drop_shadow_rad_height(m_shadow_model, m_anm_model.mat4x3, m_scale.x * KRB_SHADOW_RADIUS, FX32_CONST(150), KRB_SHADOW_ALPHA);
     }
     pos.x = 0;
     pos.z = 0;
     pos.y = FX32_CONST(108);
-    pos.x += FX_SinIdx((u16)mAngle.y >> 4) * KRB_MOUTH_OFFSET;
-    pos.z += FX_CosIdx((u16)mAngle.y >> 4) * KRB_MOUTH_OFFSET;
-    UpdateCapPos(Vector3(pos), Vector3_16(rotation));
+    pos.x += FX_SinIdx((u16)m_angle.y >> 4) * KRB_MOUTH_OFFSET;
+    pos.z += FX_CosIdx((u16)m_angle.y >> 4) * KRB_MOUTH_OFFSET;
+    update_cap_pos(Vector3(pos), Vector316(rotation));
 }
 
-void daKrb_c::ActPause() {
-    mHorzSpeed = 0;
+void daKrb_c::act_pause() {
+    m_horz_speed = 0;
 
-    if (*(unsigned short *)&mWanderRerollTimer) {
-        *(unsigned short *)(&mWanderRerollTimer) -= 1;
+    if (*(unsigned short *)&m_wander_reroll_timer) {
+        *(unsigned short *)(&m_wander_reroll_timer) -= 1;
     }
-    if (*(unsigned short *)&mWanderRerollTimer)
+    if (*(unsigned short *)&m_wander_reroll_timer)
         return;
-    mState = daKrb_c::STATE_WALK;
-    mAnmModel.SetAnim((BCA_File *)gKuriboWalkAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
+    m_state = daKrb_c::STATE_WALK;
+    m_anm_model.set_anim((BCAFile *)g_kuribo_walk_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
 }
 
-void daKrb_c::ActTumble() {
+void daKrb_c::act_tumble() {
     Vector3 v;
-    u16 h = mBounceCountdown;
+    u16 h = m_bounce_countdown;
 
     if (h == 0) {
-        (&mMaterialChanger)->Advance();
-        if ((&mAnmModel)->Finished() == 0)
+        (&m_material_changer)->Advance();
+        if ((&m_anm_model)->Finished() == 0)
             return;
-        mFlags = mSavedParam;
-        mState = daKrb_c::STATE_WALK;
-        mAnmModel.SetAnim((BCA_File *)gKuriboWalkAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
-        mTargetHorzSpeed = sWalkSpeedByType[mGoombaType];
-        mWithMeshClsn.ClearLimMovFlag();
+        m_flags = m_saved_param;
+        m_state = daKrb_c::STATE_WALK;
+        m_anm_model.set_anim((BCAFile *)g_kuribo_walk_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+        m_target_horz_speed = s_walk_speed_by_type[m_goomba_type];
+        m_with_mesh_clsn.clear_lim_mov_flag();
         {
-            mPrevAngle.y = mAngle.y;
-            mdCcAc_c.flags &= ~HIT_UNLISTED_20000;
+            m_prev_angle.y = m_angle.y;
+            md_cc_ac_c.flags &= ~HIT_UNLISTED_20000;
         }
-        dExtAnmMaterial_c::Prepare(*(BMD_File *)(gKuriboModelModelFile.filePtr), sKuriboTumbleMaterialAnimation);
-        mMaterialChanger.SetFile(sKuriboTumbleMaterialAnimation, ANIM_PLAY_ONCE, FX32_ONE, 0);
-        mMaterialChanger.currFrame = 0;
+        dExtAnmMaterial_c::prepare(*(BMDFile *)(g_kuribo_model_model_file.file_ptr), s_kuribo_tumble_material_animation);
+        m_material_changer.set_file(s_kuribo_tumble_material_animation, ANIM_PLAY_ONCE, FX32_ONE, 0);
+        m_material_changer.curr_frame = 0;
         return;
     }
     if (h <= KRB_ENTER_TUMBLE_BOUNCE_COUNTDOWN_FRAMES) {
-        mBounceCountdown -= 1;
-        if (mBounceCountdown == 0) {
-            PayOutReward();
-            SpawnCoin();
-            RemoveSelf();
+        m_bounce_countdown -= 1;
+        if (m_bounce_countdown == 0) {
+            pay_out_reward();
+            spawn_coin();
+            remove_self();
             v.x = 0;
             v.y = FX32_CONST(108);
             v.z = 0;
-            ReleaseCap(v);
-            mPos.x = mHomePos.x;
-            mPos.y = mHomePos.y;
-            mPos.z = mHomePos.z;
-            RespawnIfHasCap();
+            release_cap(v);
+            m_pos.x = m_home_pos.x;
+            m_pos.y = m_home_pos.y;
+            m_pos.z = m_home_pos.z;
+            respawn_if_has_cap();
         }
     }
-    if (mWithMeshClsn.JustHitGround() != 0) {
+    if (m_with_mesh_clsn.just_hit_ground() != 0) {
         int a8;
         int cnt;
-        if (mBounceCountdown > KRB_ACT_TUMBLE_BOUNCE_COUNTDOWN_FRAMES_LIMIT)
-            mBounceCountdown = KRB_ACT_TUMBLE_BOUNCE_COUNTDOWN_FRAMES;
-        a8 = mSpeed.y;
-        cnt = mBounceCountdown;
+        if (m_bounce_countdown > KRB_ACT_TUMBLE_BOUNCE_COUNTDOWN_FRAMES_LIMIT)
+            m_bounce_countdown = KRB_ACT_TUMBLE_BOUNCE_COUNTDOWN_FRAMES;
+        a8 = m_speed.y;
+        cnt = m_bounce_countdown;
         {
             int aa = a8 < 0 ? -a8 : a8;
             if (aa <= cnt * KRB_BOUNCE_STEP) {
-                mSpeed.y = (cnt << 0xa) - mVertAccel;
+                m_speed.y = (cnt << 0xa) - m_vert_accel;
             } else {
-                mSpeed.y = FX_Div((a8 * -KRB_BOUNCE_REBOUND_PERCENT) / KRB_PERCENT, mFloorNormal.y);
+                m_speed.y = FX_Div((a8 * -KRB_BOUNCE_REBOUND_PERCENT) / KRB_PERCENT, m_floor_normal.y);
             }
         }
         {
-            mHorzSpeed >>= 1;
+            m_horz_speed >>= 1;
         }
         {
-            int v98 = mHorzSpeed;
+            int v98 = m_horz_speed;
             int av = v98 < 0 ? -v98 : v98;
             if (av < FX32_CONST(5)) {
                 if (v98 < 0)
-                    mHorzSpeed = -FX32_CONST(5);
+                    m_horz_speed = -FX32_CONST(5);
                 else
-                    mHorzSpeed = FX32_CONST(5);
+                    m_horz_speed = FX32_CONST(5);
             }
         }
 
-        if (mBounceCount == 0) {
-            PlayBank3SoundAtPosition(SND_TUMBLE_BOUNCE_FIRST, &mCamSpacePos);
-        } else if (mBounceCount <= KRB_LATER_BOUNCES) {
-            PlayBank3SoundAtPosition(SND_TUMBLE_BOUNCE_LATER, &mCamSpacePos);
+        if (m_bounce_count == 0) {
+            play_bank3_sound_at_position(SND_TUMBLE_BOUNCE_FIRST, &m_cam_space_pos);
+        } else if (m_bounce_count <= KRB_LATER_BOUNCES) {
+            play_bank3_sound_at_position(SND_TUMBLE_BOUNCE_LATER, &m_cam_space_pos);
         }
-        mBounceCount += 1;
+        m_bounce_count += 1;
     } else {
-        if (mWithMeshClsn.IsOnGround() != 0) {
-            mWithMeshClsn.ClearLimMovFlag();
-            mHorzSpeed = 0;
-            mSpeed.y = 0;
-            if (mBounceCountdown > KRB_ACT_TUMBLE_BOUNCE_COUNTDOWN_FRAMES_LIMIT)
-                mBounceCountdown = KRB_ACT_TUMBLE_BOUNCE_COUNTDOWN_FRAMES;
+        if (m_with_mesh_clsn.is_on_ground() != 0) {
+            m_with_mesh_clsn.clear_lim_mov_flag();
+            m_horz_speed = 0;
+            m_speed.y = 0;
+            if (m_bounce_countdown > KRB_ACT_TUMBLE_BOUNCE_COUNTDOWN_FRAMES_LIMIT)
+                m_bounce_countdown = KRB_ACT_TUMBLE_BOUNCE_COUNTDOWN_FRAMES;
         }
     }
-    mEatenByYoshi = 1;
-    if (SpawnParticlesIfHitOtherObj(mdCcAc_c) != 0) {
-        void *a = dActor_c::FindWithID(mdCcAc_c.otherOwner);
-        mDeathState = daKrb_c::DEATH_HIT_20000;
-        KillByAttack((dActor_c *)a, &mWithMeshClsn);
-        mAnmModel.SetAnim((BCA_File *)gKuriboRollingAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
-        mdCcAc_c.flags |= DCC_DISABLED;
+    m_eaten_by_yoshi = 1;
+    if (spawn_particles_if_hit_other_obj(md_cc_ac_c) != 0) {
+        void *a = dActor_c::find_with_id(md_cc_ac_c.other_owner);
+        m_death_state = daKrb_c::DEATH_HIT_20000;
+        kill_by_attack((dActor_c *)a, &m_with_mesh_clsn);
+        m_anm_model.set_anim((BCAFile *)g_kuribo_rolling_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+        md_cc_ac_c.flags |= DCC_DISABLED;
     }
-    mEatenByYoshi = 0;
+    m_eaten_by_yoshi = 0;
 }
 
-void daKrb_c::ActJump() {
-    if (mWithMeshClsn.JustHitGround()) {
-        switch (mGoombaType) {
-        case GOOMBA_LARGE: HugeLandingDust(true); break;
-        case GOOMBA_NORMAL: LandingDust(true); break;
+void daKrb_c::act_jump() {
+    if (m_with_mesh_clsn.just_hit_ground()) {
+        switch (m_goomba_type) {
+        case GOOMBA_LARGE: huge_landing_dust(true); break;
+        case GOOMBA_NORMAL: landing_dust(true); break;
         }
     }
-    if (mWithMeshClsn.IsOnGround()) {
-        mState = STATE_WALK;
-        mdCcAc_c.flags &= ~DCC_CHAR_PROJECTILE;
+    if (m_with_mesh_clsn.is_on_ground()) {
+        m_state = STATE_WALK;
+        md_cc_ac_c.flags &= ~DCC_CHAR_PROJECTILE;
     } else {
-        ApproachLinear(mPrevAngle.y, mTargetAngleY, DEG(11.25));
+        approach_linear(m_prev_angle.y, m_target_angle_y, DEG(11.25));
     }
-    mAngle.y = mPrevAngle.y;
+    m_angle.y = m_prev_angle.y;
 }
 
-void daKrb_c::ActAttackedMario() {
+void daKrb_c::act_attacked_mario() {
     int large;
-    BeginJump();
+    begin_jump();
     large = (actorID == ACTOR_KURIBO_L);
     if (large != 0) {
-        mSpeed.y = FX_MUL(mSpeed.y, FX32_CONST(1.5));
+        m_speed.y = FX_MUL(m_speed.y, FX32_CONST(1.5));
     }
-    mTargetAngleY = mInitAngleY;
-    mMoveFlags &= ~daKrb_c::MOVE_AVOIDING;
-    mAngle.y = mPrevAngle.y;
+    m_target_angle_y = m_init_angle_y;
+    m_move_flags &= ~daKrb_c::MOVE_AVOIDING;
+    m_angle.y = m_prev_angle.y;
 }
 
-void daKrb_c::UpdateWalk() {
+void daKrb_c::update_walk() {
     short step = KRB_TURN_STEP_SLOW;
-    ChooseTarget(FX32_CONST(1000));
-    ApproachLinear(mHorzSpeed, mTargetHorzSpeed, KRB_WALK_HORZ_ACCEL);
-    if (((Flags *)&mMoveFlags)->b0) {
-        if (ApproachLinear(mPrevAngle.y, mInitAngleY, step)) {
-            mMoveFlags &= ~daKrb_c::MOVE_AVOIDING;
+    choose_target(FX32_CONST(1000));
+    approach_linear(m_horz_speed, m_target_horz_speed, KRB_WALK_HORZ_ACCEL);
+    if (((Flags *)&m_move_flags)->b0) {
+        if (approach_linear(m_prev_angle.y, m_init_angle_y, step)) {
+            m_move_flags &= ~daKrb_c::MOVE_AVOIDING;
             return;
         }
         {
-            unsigned char *p = (&mMoveFlags);
+            unsigned char *p = (&m_move_flags);
             *p = (*p & ~daKrb_c::MOVE_AVOIDING) | daKrb_c::MOVE_AVOIDING;
         }
         return;
     }
-    if (mUnstickTimer != 0) {
-        if (mCapId < KRB_NO_CAP) {
-            if (mTargetHorzSpeed <= sWalkSpeedByType[mGoombaType]) {
-                BeginJump();
+    if (m_unstick_timer != 0) {
+        if (m_cap_id < KRB_NO_CAP) {
+            if (m_target_horz_speed <= s_walk_speed_by_type[m_goomba_type]) {
+                begin_jump();
             } else {
-                mAnmModel.SetAnim((BCA_File *)gKuriboRunAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
+                m_anm_model.set_anim((BCAFile *)g_kuribo_run_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
             }
             step = KRB_TURN_STEP_RUN;
-            mTargetHorzSpeed = sRunSpeedByType[mGoombaType];
-            mTargetAngleY = mInitAngleY;
+            m_target_horz_speed = s_run_speed_by_type[m_goomba_type];
+            m_target_angle_y = m_init_angle_y;
         } else {
-            mTargetHorzSpeed = sWalkSpeedByType[mGoombaType];
-            mAnmModel.SetAnim((BCA_File *)gKuriboWalkAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
-            mTargetAngleY = Vec3_HorzAngle(&mPos, &mHomePos);
+            m_target_horz_speed = s_walk_speed_by_type[m_goomba_type];
+            m_anm_model.set_anim((BCAFile *)g_kuribo_walk_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
+            m_target_angle_y = vec3_horz_angle(&m_pos, &m_home_pos);
             step = KRB_TURN_STEP_HOME;
         }
-        ApproachLinear(mPrevAngle.y, mTargetAngleY, step);
+        approach_linear(m_prev_angle.y, m_target_angle_y, step);
         return;
     }
-    if (mDistToPlayer >= KRB_NO_TARGET_DIST) {
-        mTargetAngleY = mInitAngleY;
-        mHeadingHoldTimer = KRB_LOST_TARGET_HOLD_FRAMES;
+    if (m_dist_to_player >= KRB_NO_TARGET_DIST) {
+        m_target_angle_y = m_init_angle_y;
+        m_heading_hold_timer = KRB_LOST_TARGET_HOLD_FRAMES;
     }
     {
-        int bit = AngleAwayFromWallOrCliff(mWithMeshClsn, mTargetAngleY);
-        unsigned char *p = (&mMoveFlags);
+        int bit = angle_away_from_wall_or_cliff(m_with_mesh_clsn, m_target_angle_y);
+        unsigned char *p = (&m_move_flags);
         bit &= 1;
         *p = (*p & ~daKrb_c::MOVE_AVOIDING) | bit;
     }
-    if (!((Flags *)&mMoveFlags)->b0) {
-        if (mDistToPlayer < mChaseRadius ||
-            (mCapId < KRB_NO_CAP && Vec3_Dist(&mPos, &mHomePos) > FX32_CONST(1000))) {
-            if (mTargetHorzSpeed <= sWalkSpeedByType[mGoombaType]) {
-                BeginJump();
+    if (!((Flags *)&m_move_flags)->b0) {
+        if (m_dist_to_player < m_chase_radius ||
+            (m_cap_id < KRB_NO_CAP && vec3_dist(&m_pos, &m_home_pos) > FX32_CONST(1000))) {
+            if (m_target_horz_speed <= s_walk_speed_by_type[m_goomba_type]) {
+                begin_jump();
             } else {
-                mAnmModel.SetAnim((BCA_File *)gKuriboRunAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
+                m_anm_model.set_anim((BCAFile *)g_kuribo_run_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
             }
-            if (mCapId >= KRB_NO_CAP || mUnstickTimer != KRB_UPDATE_WALK_UNSTICK_TIMER_FRAMES_LIMIT) {
-                mTargetAngleY = mInitAngleY;
+            if (m_cap_id >= KRB_NO_CAP || m_unstick_timer != KRB_UPDATE_WALK_UNSTICK_TIMER_FRAMES_LIMIT) {
+                m_target_angle_y = m_init_angle_y;
             } else {
                 step = KRB_TURN_STEP_UNSTICK;
-                mTargetAngleY = mInitAngleY;
+                m_target_angle_y = m_init_angle_y;
             }
-            mTargetHorzSpeed = sRunSpeedByType[mGoombaType];
+            m_target_horz_speed = s_run_speed_by_type[m_goomba_type];
         } else {
-            mTargetHorzSpeed = sWalkSpeedByType[mGoombaType];
-            mAnmModel.SetAnim((BCA_File *)gKuriboWalkAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
+            m_target_horz_speed = s_walk_speed_by_type[m_goomba_type];
+            m_anm_model.set_anim((BCAFile *)g_kuribo_walk_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
 
-            if (mHeadingHoldTimer != 0) {
-                mHeadingHoldTimer--;
-            } else if (((unsigned)RandomIntInternal(&gActorRng.value) >> 16) & KRB_WANDER_RAND_MASK) {
-                mTargetAngleY =
-                    mPrevAngle.y + (s16)((unsigned)RandomIntInternal(&gActorRng.value) >> 16);
-                mHeadingHoldTimer = KRB_WANDER_HOLD_FRAMES;
+            if (m_heading_hold_timer != 0) {
+                m_heading_hold_timer--;
+            } else if (((unsigned)random_int_internal(&g_actor_rng.value) >> 16) & KRB_WANDER_RAND_MASK) {
+                m_target_angle_y =
+                    m_prev_angle.y + (s16)((unsigned)random_int_internal(&g_actor_rng.value) >> 16);
+                m_heading_hold_timer = KRB_WANDER_HOLD_FRAMES;
             } else {
-                mTargetAngleY = ((unsigned)RandomIntInternal(&gActorRng.value) >> 16);
-                BeginJump();
+                m_target_angle_y = ((unsigned)random_int_internal(&g_actor_rng.value) >> 16);
+                begin_jump();
             }
         }
     }
-    if (mCapId >= KRB_NO_CAP) {
-        if (mStuckTimer > KRB_UPDATE_WALK_STUCK_TIMER_FRAMES_LIMIT)
-            mUnstickTimer = mStuckTimer;
+    if (m_cap_id >= KRB_NO_CAP) {
+        if (m_stuck_timer > KRB_UPDATE_WALK_STUCK_TIMER_FRAMES_LIMIT)
+            m_unstick_timer = m_stuck_timer;
     }
-    ApproachLinear(mPrevAngle.y, mTargetAngleY, step);
+    approach_linear(m_prev_angle.y, m_target_angle_y, step);
 }
 
-void daKrb_c::UpdateMinionWalk() {
+void daKrb_c::update_minion_walk() {
     daKuriKing_c *king;
     s32 dist;
     s32 flag;
@@ -1010,167 +1010,167 @@ void daKrb_c::UpdateMinionWalk() {
     s32 lvl;
     u32 id;
 
-    id = mTargetUniqueID;
+    id = m_target_unique_id;
     if (id == 0) {
-        mGoombaType = daKrb_c::GOOMBA_NORMAL;
+        m_goomba_type = daKrb_c::GOOMBA_NORMAL;
         return;
     }
-    king = (daKuriKing_c *)dActor_c::FindWithID(id);
+    king = (daKuriKing_c *)dActor_c::find_with_id(id);
     if (king == 0) {
-        mGoombaType = daKrb_c::GOOMBA_NORMAL;
+        m_goomba_type = daKrb_c::GOOMBA_NORMAL;
         return;
     }
 
-    if (mTargetHorzSpeed == 0) {
-        mAnmModel.SetAnim((BCA_File *)gKuriboWaitAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
+    if (m_target_horz_speed == 0) {
+        m_anm_model.set_anim((BCAFile *)g_kuribo_wait_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     } else {
-        mAnmModel.SetAnim((BCA_File *)gKuriboWalkAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
+        m_anm_model.set_anim((BCAFile *)g_kuribo_walk_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     }
 
-    Vector3 targetPos = king->GoombaSpawnPos(mMinionIndex);
+    Vector3 target_pos = king->goomba_spawn_pos(m_minion_index);
 
-    if (ApproachAngle(&mPrevAngle.y, mInitAngleY, KRB_MINION_TURN_DIV, DEG(22.5), DEG(5.625)) == 0 &&
-        mWithMeshClsn.IsOnGround() != 0) {
-        Vec3_HorzDist(&mPos, &mHomePos);
-        dist = Vec3_HorzDist(&mPos, &targetPos);
+    if (approach_angle(&m_prev_angle.y, m_init_angle_y, KRB_MINION_TURN_DIV, DEG(22.5), DEG(5.625)) == 0 &&
+        m_with_mesh_clsn.is_on_ground() != 0) {
+        vec3_horz_dist(&m_pos, &m_home_pos);
+        dist = vec3_horz_dist(&m_pos, &target_pos);
 
-        if ((king->mState == KRB_KING_STATE_PLAYER_BEHIND && king->mWalkSpeed == 0) ||
-            DecIfAbove0_Byte(&mFreeRoamTimer) != 0 || dist > FX32_CONST(1000)) {
-            ang = HorzAngleToCPlayer();
+        if ((king->m_state == KRB_KING_STATE_PLAYER_BEHIND && king->m_walk_speed == 0) ||
+            dec_if_above0_byte(&m_free_roam_timer) != 0 || dist > FX32_CONST(1000)) {
+            ang = horz_angle_to_c_player();
             flag = 1;
-            if (DistToCPlayer() < FX32_CONST(1000.0) && AngleDiff(ang, mAngle.y) < DEG(67.5)) {
-                mInitAngleY = HorzAngleToCPlayer();
-                mTargetAngleY = mInitAngleY;
-                lvl = mGoombaType;
-                if (mTargetHorzSpeed == sWalkSpeedByType[lvl]) {
-                    mTargetHorzSpeed = sRunSpeedByType[lvl];
+            if (dist_to_c_player() < FX32_CONST(1000.0) && AngleDiff(ang, m_angle.y) < DEG(67.5)) {
+                m_init_angle_y = horz_angle_to_c_player();
+                m_target_angle_y = m_init_angle_y;
+                lvl = m_goomba_type;
+                if (m_target_horz_speed == s_walk_speed_by_type[lvl]) {
+                    m_target_horz_speed = s_run_speed_by_type[lvl];
                 }
-                lvl = mGoombaType;
-                if (mTargetHorzSpeed != sRunSpeedByType[lvl]) {
+                lvl = m_goomba_type;
+                if (m_target_horz_speed != s_run_speed_by_type[lvl]) {
                     flag = 0;
-                    mSpeed.y = sJumpSpeedByType[lvl];
-                    mHorzSpeed = 0;
-                    mTargetHorzSpeed = sRunSpeedByType[mGoombaType];
+                    m_speed.y = s_jump_speed_by_type[lvl];
+                    m_horz_speed = 0;
+                    m_target_horz_speed = s_run_speed_by_type[m_goomba_type];
                 }
-                if (mWithMeshClsn.JustHitGround() != 0) {
-                    LandingDust(1);
+                if (m_with_mesh_clsn.just_hit_ground() != 0) {
+                    landing_dust(1);
                 }
             } else {
-                if (DecIfAbove0_Short(reinterpret_cast<unsigned short *>(&mWanderRerollTimer)) ==
+                if (dec_if_above0_short(reinterpret_cast<unsigned short *>(&m_wander_reroll_timer)) ==
                     0) {
-                    rnd = RandomIntInternal(&gActorRng.value);
-                    mWanderRerollTimer = ((rnd >> 0x1b) + KRB_WANDER_REROLL_MIN_FRAMES);
-                    mInitAngleY = (rnd >> 0x10);
+                    rnd = random_int_internal(&g_actor_rng.value);
+                    m_wander_reroll_timer = ((rnd >> 0x1b) + KRB_WANDER_REROLL_MIN_FRAMES);
+                    m_init_angle_y = (rnd >> 0x10);
                 }
-                mTargetHorzSpeed = 0;
+                m_target_horz_speed = 0;
             }
             if (flag != 0) {
-                ApproachLinear(mHorzSpeed, mTargetHorzSpeed, KRB_WALK_HORZ_ACCEL);
+                approach_linear(m_horz_speed, m_target_horz_speed, KRB_WALK_HORZ_ACCEL);
             }
         } else {
-            mInitAngleY = Vec3_HorzAngle(&mPos, &targetPos);
-            if (Vec3_HorzDist(&mPos, &targetPos) < FX32_CONST(50)) {
-                mTargetHorzSpeed = king->mGoombaTargetSpeed >> 2;
-            } else if (Vec3_HorzDist(&mPos, &targetPos) < FX32_CONST(100)) {
-                mTargetHorzSpeed = king->mGoombaTargetSpeed >> 1;
-            } else if (Vec3_HorzDist(&mPos, &targetPos) < FX32_CONST(150)) {
-                mTargetHorzSpeed = king->mGoombaTargetSpeed;
+            m_init_angle_y = vec3_horz_angle(&m_pos, &target_pos);
+            if (vec3_horz_dist(&m_pos, &target_pos) < FX32_CONST(50)) {
+                m_target_horz_speed = king->m_goomba_target_speed >> 2;
+            } else if (vec3_horz_dist(&m_pos, &target_pos) < FX32_CONST(100)) {
+                m_target_horz_speed = king->m_goomba_target_speed >> 1;
+            } else if (vec3_horz_dist(&m_pos, &target_pos) < FX32_CONST(150)) {
+                m_target_horz_speed = king->m_goomba_target_speed;
             } else {
-                s32 idx = mGoombaType;
-                s32 v = sRunSpeedByType[idx];
-                mTargetHorzSpeed = v + king->mGoombaTargetSpeed;
+                s32 idx = m_goomba_type;
+                s32 v = s_run_speed_by_type[idx];
+                m_target_horz_speed = v + king->m_goomba_target_speed;
             }
-            ApproachAsymptoticMinStep(&mHorzSpeed, mTargetHorzSpeed, FX32_CONST(0.5), FX32_CONST(16), KRB_MINION_SPEED_DIV);
+            approach_asymptotic_min_step(&m_horz_speed, m_target_horz_speed, FX32_CONST(0.5), FX32_CONST(16), KRB_MINION_SPEED_DIV);
         }
     }
 
-    if (mPos.y < mHomePos.y - FX32_CONST(1000)) {
-        MarkForDestruction();
+    if (m_pos.y < m_home_pos.y - FX32_CONST(1000)) {
+        mark_for_destruction();
     }
 
-    if (king->mState != KRB_KING_STATE_PLAYER_BEHIND)
+    if (king->m_state != KRB_KING_STATE_PLAYER_BEHIND)
         return;
-    if (king->mWalkSpeed == 0)
-        mFreeRoamTimer = KRB_UPDATE_MINION_WALK_FREE_ROAM_TIMER_FRAMES;
+    if (king->m_walk_speed == 0)
+        m_free_roam_timer = KRB_UPDATE_MINION_WALK_FREE_ROAM_TIMER_FRAMES;
 }
 
-void daKrb_c::ActWalk() {
-    if (mGoombaType == daKrb_c::GOOMBA_KING_MINION)
-        UpdateMinionWalk();
+void daKrb_c::act_walk() {
+    if (m_goomba_type == daKrb_c::GOOMBA_KING_MINION)
+        update_minion_walk();
     else
-        UpdateWalk();
-    mAngle.y = mPrevAngle.y;
+        update_walk();
+    m_angle.y = m_prev_angle.y;
 }
 
-int daKrb_c::OnAimedAtWithEgg()
+int daKrb_c::on_aimed_at_with_egg()
 {
-    if (IsActorID(this, ACTOR_KURIBO))
+    if (is_actor_id(this, ACTOR_KURIBO))
         return FX32_CONST(65);
-    if (IsActorID(this, ACTOR_KURIBO_L))
+    if (is_actor_id(this, ACTOR_KURIBO_L))
         return FX32_CONST(150);
     return FX32_CONST(20);
 }
 
-void daKrb_c::OnTurnIntoEgg(daPly_c &playerRef) {
-    daPly_c *player = &playerRef;
+void daKrb_c::on_turn_into_egg(daPly_c &player_ref) {
+    daPly_c *player = &player_ref;
     int b5;
     bool b4;
 
-    if ((mCapId & KRB_CAP_ID_MASK) < KRB_NO_CAP || mRewardType == REWARD_SILVER_STAR_IF_CURRENT) {
-        mPos.x = mHomePos.x;
-        mPos.y = mHomePos.y;
-        mPos.z = mHomePos.z;
-        RespawnIfHasCap();
+    if ((m_cap_id & KRB_CAP_ID_MASK) < KRB_NO_CAP || m_reward_type == REWARD_SILVER_STAR_IF_CURRENT) {
+        m_pos.x = m_home_pos.x;
+        m_pos.y = m_home_pos.y;
+        m_pos.z = m_home_pos.z;
+        respawn_if_has_cap();
     }
 
-    if (OnYoshiTryEat() == YOSHI_EAT_HOLD) {
-        if (player->IsCollectingCap()) {
-            if (mCoinType == COIN_PLAIN)
-                GivePlayerCoins(*player, 1, 0);
-            PayOutReward();
+    if (on_yoshi_try_eat() == YOSHI_EAT_HOLD) {
+        if (player->is_collecting_cap()) {
+            if (m_coin_type == COIN_PLAIN)
+                give_player_coins(*player, 1, 0);
+            pay_out_reward();
         } else {
             b5 = 0;
             b4 = b5;
-            if (mCoinType == COIN_PLAIN)
+            if (m_coin_type == COIN_PLAIN)
                 b5 = 1;
-            if (mRewardType == REWARD_SILVER_STAR) {
-                UntrackStar(mStarTracked);
+            if (m_reward_type == REWARD_SILVER_STAR) {
+                untrack_star(m_star_tracked);
                 b4 = 1;
-                dActor_c::Spawn(ACTOR_STARBASE, KRB_STAR_PARAM_MARKER, mHomePos, 0, mAreaId, -1);
-                param1 = GetParam1() & KRB_PARAM1_PARAM_MASK;
-            } else if (mRewardType == REWARD_SILVER_STAR_IF_CURRENT) {
-                if (mStarID == gVsStarSpawnOrder[gNumVsStarsCollected]) {
-                    UntrackStar(mStarTracked);
-                    mRewardType = REWARD_SPENT;
+                dActor_c::spawn(ACTOR_STARBASE, KRB_STAR_PARAM_MARKER, m_home_pos, 0, m_area_id, -1);
+                param1 = get_param1() & KRB_PARAM1_PARAM_MASK;
+            } else if (m_reward_type == REWARD_SILVER_STAR_IF_CURRENT) {
+                if (mStarID == g_vs_star_spawn_order[g_num_vs_stars_collected]) {
+                    untrack_star(m_star_tracked);
+                    m_reward_type = REWARD_SPENT;
                     b4 = 1;
                 }
             }
-            player->RegisterEggCoinCount(b5, b4, 0);
+            player->register_egg_coin_count(b5, b4, 0);
         }
-    } else if (OnYoshiTryEat() == YOSHI_EAT_SWALLOW) {
-        if (mCoinType == COIN_PLAIN)
-            GivePlayerCoins(*player, 1, 0);
+    } else if (on_yoshi_try_eat() == YOSHI_EAT_SWALLOW) {
+        if (m_coin_type == COIN_PLAIN)
+            give_player_coins(*player, 1, 0);
     }
 
-    RemoveSelf();
+    remove_self();
 }
 
-int daKrb_c::CleanupResources() {
+int daKrb_c::cleanup_resources() {
     int i;
-    if (mGoombaType == GOOMBA_LARGE)
-        UnloadBlueCoinModel();
-    gKuriboModelModelFile.Release();
+    if (m_goomba_type == GOOMBA_LARGE)
+        unload_blue_coin_model();
+    g_kuribo_model_model_file.Release();
     for (i = 0; i < KRB_NUM_KURIBO_ANIMATION_FILES; ++i)
-        sKuriboAnimationFiles[i]->Release();
-    if ((unsigned char)(mRewardType + 0xff) <= 1)
-        UnloadSilverStarAndNumber();
-    UnloadCapModel();
-    if (mGoombaType == GOOMBA_KING_MINION) {
-        unsigned int id = mTargetUniqueID;
+        s_kuribo_animation_files[i]->Release();
+    if ((unsigned char)(m_reward_type + 0xff) <= 1)
+        unload_silver_star_and_number();
+    unload_cap_model();
+    if (m_goomba_type == GOOMBA_KING_MINION) {
+        unsigned int id = m_target_unique_id;
         if (id != 0) {
-            daKuriKing_c *a = (daKuriKing_c *)dActor_c::FindWithID(id);
+            daKuriKing_c *a = (daKuriKing_c *)dActor_c::find_with_id(id);
             if (a != 0) {
-                unsigned char *p = (&a->mSpawnedCount);
+                unsigned char *p = (&a->m_spawned_count);
                 *p = *p - 1;
             }
         }
@@ -1178,28 +1178,28 @@ int daKrb_c::CleanupResources() {
     return 1;
 }
 
-void daKrb_c::OnPendingDestroy()
+void daKrb_c::on_pending_destroy()
 {
 }
 
 int daKrb_c::Render()
 {
-    int locked = (mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
-    if (locked || mIsDormant != 0) return 1;
+    int locked = (m_flags & MFLAG_YOSHI_MOUTH_B) != 0;
+    if (locked || m_is_dormant != 0) return 1;
 
-    Vector3 backup = mScale;
+    Vector3 backup = m_scale;
 
-    if (mDeathState == DEATH_STOMPED) {
-        mScale.x = FX_MUL(mScale.x, sScaleByType[mGoombaType]);
-        mScale.y = FX_MUL(mScale.y, sScaleByType[mGoombaType]);
-        mScale.z = FX_MUL(mScale.z, sScaleByType[mGoombaType]);
+    if (m_death_state == DEATH_STOMPED) {
+        m_scale.x = FX_MUL(m_scale.x, s_scale_by_type[m_goomba_type]);
+        m_scale.y = FX_MUL(m_scale.y, s_scale_by_type[m_goomba_type]);
+        m_scale.z = FX_MUL(m_scale.z, s_scale_by_type[m_goomba_type]);
     }
 
-    mAnmModel.Render(&mScale);
+    m_anm_model.Render(&m_scale);
 
-    mScale = backup;
-    mMaterialChanger.Update(mAnmModel.data);
-    RenderCapModel(0);
+    m_scale = backup;
+    m_material_changer.Update(m_anm_model.data);
+    render_cap_model(0);
     return 1;
 }
 
@@ -1209,274 +1209,274 @@ int daKrb_c::Behavior() {
     int r;
     int st;
 
-    TrackSilverStar();
-    UpdateChaseRadius();
-    r = GetCapState();
+    track_silver_star();
+    update_chase_radius();
+    r = get_cap_state();
     if (r == 0)
         return 1;
     if (r == 1) {
-        mFlags |= KRB_FLAGS_BASE;
-        PoofDust();
+        m_flags |= KRB_FLAGS_BASE;
+        poof_dust();
     }
-    if (mGoombaType != GOOMBA_KING_MINION && mState != STATE_TUMBLE && mEatenByYoshi == 0 &&
-        mDeathState == DEATH_NONE && IsTooFarAwayFromPlayer(FX32_CONST(1500)) != 0)
+    if (m_goomba_type != GOOMBA_KING_MINION && m_state != STATE_TUMBLE && m_eaten_by_yoshi == 0 &&
+        m_death_state == DEATH_NONE && is_too_far_away_from_player(FX32_CONST(1500)) != 0)
     {
-        RefreshCapOwnership();
+        refresh_cap_ownership();
         return 1;
     }
 
-    if (mDeathState != DEATH_NONE) {
-        r = UpdateKillByInvincibleChar(mWithMeshClsn, mAnmModel, KRB_KILL_MODE);
+    if (m_death_state != DEATH_NONE) {
+        r = update_kill_by_invincible_char(m_with_mesh_clsn, m_anm_model, KRB_KILL_MODE);
         if (r != 0) {
             if (r == KRB_KILL_RELEASES_CAP) {
-                RemoveSelf();
+                remove_self();
                 v1.x = 0;
                 v1.y = FX32_CONST(108);
                 v1.z = 0;
-                ReleaseCap(v1);
-                mPos.x = mHomePos.x;
-                mPos.y = mHomePos.y;
-                mPos.z = mHomePos.z;
-                mAngle.x = 0;
-                mAngle.y = 0;
-                mAngle.z = 0;
-                RespawnIfHasCap();
-                PayOutReward();
+                release_cap(v1);
+                m_pos.x = m_home_pos.x;
+                m_pos.y = m_home_pos.y;
+                m_pos.z = m_home_pos.z;
+                m_angle.x = 0;
+                m_angle.y = 0;
+                m_angle.z = 0;
+                respawn_if_has_cap();
+                pay_out_reward();
             }
             return 1;
         }
-        if (UpdateDeathState() == 0)
-            UpdatePose();
+        if (update_death_state() == 0)
+            update_pose();
         return 1;
     }
 
-    if (UpdateYoshiEatAndHit() != 0)
+    if (update_yoshi_eat_and_hit() != 0)
         return 1;
 
-    if (mState >= STATE_TUMBLE || (mGoombaType == GOOMBA_KING_MINION &&
-                                   (int)mAnmModel.file == (int)gKuriboWaitAnimationFile.filePtr)) {
-        mAnmModel.speed = FX32_ONE;
+    if (m_state >= STATE_TUMBLE || (m_goomba_type == GOOMBA_KING_MINION &&
+                                   (int)m_anm_model.file == (int)g_kuribo_wait_animation_file.file_ptr)) {
+        m_anm_model.speed = FX32_ONE;
     } else {
-        int v = FX_Div(mHorzSpeed, mScale.x * 2);
+        int v = FX_Div(m_horz_speed, m_scale.x * 2);
         if (v > FX32_CONST(3))
             v = FX32_CONST(3);
-        mAnmModel.speed = v;
+        m_anm_model.speed = v;
     }
 
-    MakeVanishLuigiWork(mdCcAc_c);
+    make_vanish_luigi_work(md_cc_ac_c);
 
-    if (mState != STATE_JUMP) {
-        PlayFootstepSound();
-        (&mAnmModel)->Advance();
+    if (m_state != STATE_JUMP) {
+        play_footstep_sound();
+        (&m_anm_model)->Advance();
     }
 
-    st = mState;
-    (this->*sKrbStates[st])();
+    st = m_state;
+    (this->*s_krb_states[st])();
 
     {
-        u16 *hp = (&mStateTimer);
+        u16 *hp = (&m_state_timer);
         *hp += 1;
-        if (st != mState)
+        if (st != m_state)
             *hp = 0;
     }
 
-    ReactToCollision();
+    react_to_collision();
 
-    if (mCapId < KRB_NO_CAP)
-        UpdatePos(0);
+    if (m_cap_id < KRB_NO_CAP)
+        update_pos(0);
     else
-        UpdatePos(&mdCcAc_c);
+        update_pos(&md_cc_ac_c);
 
-    if (mDeathState == DEATH_NONE && mState != STATE_JUMP && mState != STATE_TUMBLE) {
-        if (IsGoingOffCliff(mWithMeshClsn, FX32_CONST(50), KRB_CLIFF_ANGLE_LIMIT, 0, 1, FX32_CONST(50)) != 0) {
-            mPos.x = mSafePos.x;
-            mPos.y = mSafePos.y;
-            mPos.z = mSafePos.z;
+    if (m_death_state == DEATH_NONE && m_state != STATE_JUMP && m_state != STATE_TUMBLE) {
+        if (is_going_off_cliff(m_with_mesh_clsn, FX32_CONST(50), KRB_CLIFF_ANGLE_LIMIT, 0, 1, FX32_CONST(50)) != 0) {
+            m_pos.x = m_safe_pos.x;
+            m_pos.y = m_safe_pos.y;
+            m_pos.z = m_safe_pos.z;
         } else {
-            mSafePos.x = mPos.x;
-            mSafePos.y = mPos.y;
-            mSafePos.z = mPos.z;
+            m_safe_pos.x = m_pos.x;
+            m_safe_pos.y = m_pos.y;
+            m_safe_pos.z = m_pos.z;
         }
     }
 
     {
-        int lvl = mGoombaType;
+        int lvl = m_goomba_type;
         if (lvl == GOOMBA_SMALL) {
-            UpdateWMClsn(mWithMeshClsn, 0);
-        } else if (gCurrentSublevel == SUBLEVEL_BOMBHEI_MAP || gCurrentSublevel == SUBLEVEL_CLOCK_TOWER) {
-            if (mTargetHorzSpeed == sWalkSpeedByType[lvl] && mDeathState != DEATH_HIT_20000)
-                UpdateWMClsn(mWithMeshClsn, KRB_WMCLSN_FAST);
+            update_wm_clsn(m_with_mesh_clsn, 0);
+        } else if (g_current_sublevel == SUBLEVEL_BOMBHEI_MAP || g_current_sublevel == SUBLEVEL_CLOCK_TOWER) {
+            if (m_target_horz_speed == s_walk_speed_by_type[lvl] && m_death_state != DEATH_HIT_20000)
+                update_wm_clsn(m_with_mesh_clsn, KRB_WMCLSN_FAST);
             else
-                UpdateWMClsn(mWithMeshClsn, KRB_WMCLSN_NORMAL);
+                update_wm_clsn(m_with_mesh_clsn, KRB_WMCLSN_NORMAL);
         } else {
-            UpdateWMClsn(mWithMeshClsn, KRB_WMCLSN_NORMAL);
+            update_wm_clsn(m_with_mesh_clsn, KRB_WMCLSN_NORMAL);
         }
     }
 
-    CheckGroundSurface();
-    (&mdCcAc_c)->Clear();
-    if (mDeathState == DEATH_NONE)
-        (&mdCcAc_c)->Update();
-    UpdatePose();
-    CheckHazardBelow();
+    check_ground_surface();
+    (&md_cc_ac_c)->clear();
+    if (m_death_state == DEATH_NONE)
+        (&md_cc_ac_c)->Update();
+    update_pose();
+    check_hazard_below();
 
-    if (mState == STATE_WALK && !IsOffScreen(this)) {
-        if (Vec3_Dist(&mPos, &mStuckCheckPos) < FX32_CONST(10)) {
-            mStuckTimer += 1;
-            if (mCapId < KRB_NO_CAP && mStuckTimer == KRB_UPDATE_WALK_STUCK_TIMER_FRAMES_LIMIT) {
-                BeginJump();
-                mUnstickTimer = KRB_BEHAVIOR_UNSTICK_TIMER_FRAMES;
+    if (m_state == STATE_WALK && !is_off_screen(this)) {
+        if (vec3_dist(&m_pos, &m_stuck_check_pos) < FX32_CONST(10)) {
+            m_stuck_timer += 1;
+            if (m_cap_id < KRB_NO_CAP && m_stuck_timer == KRB_UPDATE_WALK_STUCK_TIMER_FRAMES_LIMIT) {
+                begin_jump();
+                m_unstick_timer = KRB_BEHAVIOR_UNSTICK_TIMER_FRAMES;
             }
-            if (mStuckTimer >= KRB_STUCK_PAYOUT_FRAMES && mUnstickTimer == KRB_BEHAVIOR_UNSTICK_TIMER_FRAMES_LIMIT) {
-                PayOutReward();
-                SpawnCoin();
-                RemoveSelf();
+            if (m_stuck_timer >= KRB_STUCK_PAYOUT_FRAMES && m_unstick_timer == KRB_BEHAVIOR_UNSTICK_TIMER_FRAMES_LIMIT) {
+                pay_out_reward();
+                spawn_coin();
+                remove_self();
                 v2.x = 0;
                 v2.y = FX32_CONST(108);
                 v2.z = 0;
-                ReleaseCap(v2);
-                mPos.x = mHomePos.x;
-                mPos.y = mHomePos.y;
-                mPos.z = mHomePos.z;
-                RespawnIfHasCap();
+                release_cap(v2);
+                m_pos.x = m_home_pos.x;
+                m_pos.y = m_home_pos.y;
+                m_pos.z = m_home_pos.z;
+                respawn_if_has_cap();
                 return 1;
             }
         } else {
-            mStuckTimer = 0;
-            mStuckCheckPos.x = mPos.x;
-            mStuckCheckPos.y = mPos.y;
-            mStuckCheckPos.z = mPos.z;
+            m_stuck_timer = 0;
+            m_stuck_check_pos.x = m_pos.x;
+            m_stuck_check_pos.y = m_pos.y;
+            m_stuck_check_pos.z = m_pos.z;
         }
-    } else if (mUnstickTimer == 0) {
-        mStuckTimer = 0;
+    } else if (m_unstick_timer == 0) {
+        m_stuck_timer = 0;
     }
     return 1;
 }
 
-int daKrb_c::InitResources() {
+int daKrb_c::init_resources() {
     int i;
 
-    mRewardType = (param1 >> KRB_REWARD_TYPE_PARAM_SHIFT) & KRB_REWARD_TYPE_PARAM_MASK;
-    mStarTracked = -1;
-    mHadBank1Cap = (param1 >> KRB_HAD_BANK1_CAP_PARAM_SHIFT) & KRB_HAD_BANK1_CAP_PARAM_MASK;
+    m_reward_type = (param1 >> KRB_REWARD_TYPE_PARAM_SHIFT) & KRB_REWARD_TYPE_PARAM_MASK;
+    m_star_tracked = -1;
+    m_had_bank1_cap = (param1 >> KRB_HAD_BANK1_CAP_PARAM_SHIFT) & KRB_HAD_BANK1_CAP_PARAM_MASK;
     mStarID = (param1 >> KRB_STAR_ID_PARAM_SHIFT) & KRB_STAR_ID_PARAM_MASK;
 
-    if (mRewardType == REWARD_SILVER_STAR) {
-        mStarTracked = TrackStar(mStarID, 1);
-        LoadSilverStarAndNumber();
-    } else if (mRewardType == REWARD_SILVER_STAR_IF_CURRENT) {
-        LoadSilverStarAndNumber();
+    if (m_reward_type == REWARD_SILVER_STAR) {
+        m_star_tracked = track_star(mStarID, 1);
+        load_silver_star_and_number();
+    } else if (m_reward_type == REWARD_SILVER_STAR_IF_CURRENT) {
+        load_silver_star_and_number();
     }
 
-    dExtSimpleModel_c::LoadFile(gKuriboModelModelFile);
+    dExtSimpleModel_c::load_file(g_kuribo_model_model_file);
     for (i = 0; i < KRB_NUM_KURIBO_ANIMATION_FILES; i++)
-        dExtFrameCtrl_c::LoadFile(*sKuriboAnimationFiles[i]);
+        dExtFrameCtrl_c::load_file(*s_kuribo_animation_files[i]);
 
-    AddCap((unsigned char)(param1 & KRB_CAP_ID_MASK));
+    add_cap((unsigned char)(param1 & KRB_CAP_ID_MASK));
 
-    if ((mCapId & KRB_CAP_ID_MASK) < KRB_NO_CAP)
-        param1 = GetParam1() & KRB_PARAM1_2_PARAM_MASK;
+    if ((m_cap_id & KRB_CAP_ID_MASK) < KRB_NO_CAP)
+        param1 = get_param1() & KRB_PARAM1_2_PARAM_MASK;
 
-    if (DestroyIfCapNotNeeded() == 0)
+    if (destroy_if_cap_not_needed() == 0)
         return 0;
 
-    if ((&mAnmModel)->SetFile((BMD_File *)(gKuriboModelModelFile.filePtr), 1, -1) == 0)
+    if ((&m_anm_model)->set_file((BMDFile *)(g_kuribo_model_model_file.file_ptr), 1, -1) == 0)
         return 0;
 
-    if (mShadowModel.InitCylinder() == 0)
+    if (m_shadow_model.init_cylinder() == 0)
         return 0;
 
-    dExtAnmMaterial_c::Prepare(*(BMD_File *)gKuriboModelModelFile.filePtr, sKuriboTumbleMaterialAnimation);
-    mMaterialChanger.SetFile(sKuriboTumbleMaterialAnimation, ANIM_PLAY_ONCE, FX32_ONE, 0);
+    dExtAnmMaterial_c::prepare(*(BMDFile *)g_kuribo_model_model_file.file_ptr, s_kuribo_tumble_material_animation);
+    m_material_changer.set_file(s_kuribo_tumble_material_animation, ANIM_PLAY_ONCE, FX32_ONE, 0);
 
-    mCoinType = COIN_PLAIN;
+    m_coin_type = COIN_PLAIN;
 
     {
-        if (IsActorID(this, ACTOR_KURIBO_S)) {
-            mGoombaType = GOOMBA_SMALL;
+        if (is_actor_id(this, ACTOR_KURIBO_S)) {
+            m_goomba_type = GOOMBA_SMALL;
         } else {
-            if (IsActorID(this, ACTOR_KURIBO)) {
+            if (is_actor_id(this, ACTOR_KURIBO)) {
                 if (param1 == KURIBO_PARAM_KING_MINION_NO_COIN || param1 == KURIBO_PARAM_KING_MINION) {
-                    mGoombaType = GOOMBA_KING_MINION;
-                    mFlags &= ~MFLAG_CLIP_RENDER;
+                    m_goomba_type = GOOMBA_KING_MINION;
+                    m_flags &= ~MFLAG_CLIP_RENDER;
                     if (param1 == KURIBO_PARAM_KING_MINION_NO_COIN)
-                        mCoinType = COIN_NONE;
+                        m_coin_type = COIN_NONE;
                 } else {
-                    mGoombaType = GOOMBA_NORMAL;
+                    m_goomba_type = GOOMBA_NORMAL;
                 }
             } else {
-                mGoombaType = GOOMBA_LARGE;
-                LoadBlueCoinModel();
+                m_goomba_type = GOOMBA_LARGE;
+                load_blue_coin_model();
             }
         }
     }
 
     {
-        int scale = sScaleByType[mGoombaType];
-        mScale.x = scale;
-        mScale.y = scale;
-        mScale.z = scale;
+        int scale = s_scale_by_type[m_goomba_type];
+        m_scale.x = scale;
+        m_scale.y = scale;
+        m_scale.z = scale;
     }
-    mdCcAc_c.Init(this, mScale.x * KRB_CLSN_UNITS_PER_SCALE, sHitHeightByType[mGoombaType], DCC_ENEMY, KRB_VULN_FLAGS);
+    md_cc_ac_c.Init(this, m_scale.x * KRB_CLSN_UNITS_PER_SCALE, s_hit_height_by_type[m_goomba_type], DCC_ENEMY, KRB_VULN_FLAGS);
 
-    if (mGoombaType == GOOMBA_LARGE)
-        mdCcAc_c.vulnFlags &= ~HIT_YOSHI_TONGUE;
+    if (m_goomba_type == GOOMBA_LARGE)
+        md_cc_ac_c.vuln_flags &= ~HIT_YOSHI_TONGUE;
 
-    mWithMeshClsn.Init(this, mScale.x * KRB_CLSN_UNITS_PER_SCALE, mScale.x * KRB_CLSN_UNITS_PER_SCALE, 0, 0);
-    mWithMeshClsn.StartDetectingWater();
+    m_with_mesh_clsn.Init(this, m_scale.x * KRB_CLSN_UNITS_PER_SCALE, m_scale.x * KRB_CLSN_UNITS_PER_SCALE, 0, 0);
+    m_with_mesh_clsn.start_detecting_water();
 
-    mMoveFlags = 0;
-    mState = STATE_WALK;
-    mDeathState = DEATH_NONE;
-    mClosestPlayer = 0;
-    mDistToPlayer = KRB_DIST_NONE;
-    mInitAngleY = mPrevAngle.y;
-    mTargetHorzSpeed = sWalkSpeedByType[mGoombaType];
-    mHeadingHoldTimer = 0;
-    mTargetUniqueID = 0;
-    mWanderRerollTimer = 0;
-    mStuckTimer = 0;
-    mStuckCheckPos.x = mPos.x;
-    mStuckCheckPos.y = mPos.y;
-    mStuckCheckPos.z = mPos.z;
-    mUnstickTimer = 0;
-    UpdateChaseRadius();
+    m_move_flags = 0;
+    m_state = STATE_WALK;
+    m_death_state = DEATH_NONE;
+    m_closest_player = 0;
+    m_dist_to_player = KRB_DIST_NONE;
+    m_init_angle_y = m_prev_angle.y;
+    m_target_horz_speed = s_walk_speed_by_type[m_goomba_type];
+    m_heading_hold_timer = 0;
+    m_target_unique_id = 0;
+    m_wander_reroll_timer = 0;
+    m_stuck_timer = 0;
+    m_stuck_check_pos.x = m_pos.x;
+    m_stuck_check_pos.y = m_pos.y;
+    m_stuck_check_pos.z = m_pos.z;
+    m_unstick_timer = 0;
+    update_chase_radius();
 
-    mHomePos.x = mPos.x;
-    mHomePos.y = mPos.y;
-    mHomePos.z = mPos.z;
-    mVertAccel = sGravityByType[mGoombaType];
-    mTerminalVelocity = -FX32_CONST(50);
-    mAnmModel.SetAnim((BCA_File *)gKuriboWalkAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
+    m_home_pos.x = m_pos.x;
+    m_home_pos.y = m_pos.y;
+    m_home_pos.z = m_pos.z;
+    m_vert_accel = s_gravity_by_type[m_goomba_type];
+    m_terminal_velocity = -FX32_CONST(50);
+    m_anm_model.set_anim((BCAFile *)g_kuribo_walk_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
 
-    mBounceCount = 0;
-    mSavedParam = param1;
+    m_bounce_count = 0;
+    m_saved_param = param1;
     return 1;
 }
 
-int daKrb_c::OnYoshiTryEat()
+int daKrb_c::on_yoshi_try_eat()
 {
-    if (IsActorID(this, ACTOR_KURIBO))
+    if (is_actor_id(this, ACTOR_KURIBO))
         return YOSHI_EAT_HOLD;
-    if (IsActorID(this, ACTOR_KURIBO_S))
+    if (is_actor_id(this, ACTOR_KURIBO_S))
         return YOSHI_EAT_SWALLOW;
     return YOSHI_EAT_NONE;
 }
 
-daKrb_c *daKrb_c_classInit_KURIBO_L() {
+daKrb_c *da_krb_c_class_init_kuribo_l() {
     return new daKrb_c();
 }
 
-daKrb_c *daKrb_c_classInit_KURIBO_S() {
+daKrb_c *da_krb_c_class_init_kuribo_s() {
     return new daKrb_c();
 }
 
-daKrb_c *daKrb_c_classInit_KURIBO() {
+daKrb_c *da_krb_c_class_init_kuribo() {
     return new daKrb_c();
 }
 
-SpawnInfo<daKrb_c> g_profile_KURIBO = {
-    daKrb_c_classInit_KURIBO,
+SpawnInfo<daKrb_c> g_profile_kuribo = {
+    da_krb_c_class_init_kuribo,
     0x00c8,
     0x0018,
     0x10000006,
@@ -1486,8 +1486,8 @@ SpawnInfo<daKrb_c> g_profile_KURIBO = {
     0x01000000,
 };
 
-SpawnInfo<daKrb_c> g_profile_KURIBO_S = {
-    daKrb_c_classInit_KURIBO_S,
+SpawnInfo<daKrb_c> g_profile_kuribo_s = {
+    da_krb_c_class_init_kuribo_s,
     0x00c9,
     0x0019,
     0x10000006,
@@ -1497,8 +1497,8 @@ SpawnInfo<daKrb_c> g_profile_KURIBO_S = {
     0x00800000,
 };
 
-SpawnInfo<daKrb_c> g_profile_KURIBO_L = {
-    daKrb_c_classInit_KURIBO_L,
+SpawnInfo<daKrb_c> g_profile_kuribo_l = {
+    da_krb_c_class_init_kuribo_l,
     0x00ca,
     0x001a,
     0x10000006,
@@ -1508,39 +1508,39 @@ SpawnInfo<daKrb_c> g_profile_KURIBO_L = {
     0x01000000,
 };
 
-ModelFile gKuriboModelModelFile(ASSET_KURIBO_MODEL_BMD);
-ModelFile gKuriboLowModelModelFile(ASSET_KURIBO_LOW_MODEL_BMD);
-AnimFile gKuriboWalkAnimationFile(ASSET_KURIBO_WALK_BCA);
-AnimFile gKuriboRollingAnimationFile(ASSET_KURIBO_ROLLING_BCA);
-AnimFile gKuriboStretchAnimationFile(ASSET_KURIBO_STRETCH_BCA);
-AnimFile gKuriboUnbalanceAnimationFile(ASSET_KURIBO_UNBALANCE_BCA);
-AnimFile gKuriboRecoverAnimationFile(ASSET_KURIBO_RECOVER_BCA);
-AnimFile gKuriboWaitAnimationFile(ASSET_KURIBO_WAIT_BCA);
-AnimFile gKuriboRunAnimationFile(ASSET_KURIBO_RUN_BCA);
+ModelFile g_kuribo_model_model_file(ASSET_KURIBO_MODEL_BMD);
+ModelFile g_kuribo_low_model_model_file(ASSET_KURIBO_LOW_MODEL_BMD);
+AnimFile g_kuribo_walk_animation_file(ASSET_KURIBO_WALK_BCA);
+AnimFile g_kuribo_rolling_animation_file(ASSET_KURIBO_ROLLING_BCA);
+AnimFile g_kuribo_stretch_animation_file(ASSET_KURIBO_STRETCH_BCA);
+AnimFile g_kuribo_unbalance_animation_file(ASSET_KURIBO_UNBALANCE_BCA);
+AnimFile g_kuribo_recover_animation_file(ASSET_KURIBO_RECOVER_BCA);
+AnimFile g_kuribo_wait_animation_file(ASSET_KURIBO_WAIT_BCA);
+AnimFile g_kuribo_run_animation_file(ASSET_KURIBO_RUN_BCA);
 
-StateHandler sKrbStates[5] = {
-    &daKrb_c::ActWalk,
-    &daKrb_c::ActAttackedMario,
-    &daKrb_c::ActJump,
-    &daKrb_c::ActTumble,
-    &daKrb_c::ActPause,
+state_handler s_krb_states[5] = {
+    &daKrb_c::act_walk,
+    &daKrb_c::act_attacked_mario,
+    &daKrb_c::act_jump,
+    &daKrb_c::act_tumble,
+    &daKrb_c::act_pause,
 };
 
-SharedFilePtr *const sKuriboAnimationFiles[7] = {
-    &gKuriboWalkAnimationFile,         &gKuriboRollingAnimationFile, &gKuriboStretchAnimationFile, &gKuriboUnbalanceAnimationFile,
-    &gKuriboRecoverAnimationFile, &gKuriboWaitAnimationFile, &gKuriboRunAnimationFile,
+SharedFilePtr *const s_kuribo_animation_files[7] = {
+    &g_kuribo_walk_animation_file,         &g_kuribo_rolling_animation_file, &g_kuribo_stretch_animation_file, &g_kuribo_unbalance_animation_file,
+    &g_kuribo_recover_animation_file, &g_kuribo_wait_animation_file, &g_kuribo_run_animation_file,
 };
 
-char sKuriboMaterialName[12] = "kuribo_all";
-extern const u8 sKuriboTumbleMaterialKeys[4] = {0x1f, 0x10, 0x00, 0x00};
-extern const u8 sKuriboEatenMaterialKeys[20] = {
+char s_kuribo_material_name[12] = "kuribo_all";
+extern const u8 s_kuribo_tumble_material_keys[4] = {0x1f, 0x10, 0x00, 0x00};
+extern const u8 s_kuribo_eaten_material_keys[20] = {
     0x00, 0x03, 0x0c, 0x16, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f,
     0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x10, 0x00, 0x00,
 };
-extern const BMAMaterialRecord sKuriboEatenMaterialRecord = {
+extern const BMAMaterialRecord s_kuribo_eaten_material_record = {
     0xffff,
     0,
-    (char *)sKuriboMaterialName,
+    (char *)s_kuribo_material_name,
     {
         {1, 1, 0},
         {1, 0, 4},
@@ -1557,10 +1557,10 @@ extern const BMAMaterialRecord sKuriboEatenMaterialRecord = {
         {1, 0, 4},
     },
 };
-extern const BMAMaterialRecord sKuriboTumbleMaterialRecord = {
+extern const BMAMaterialRecord s_kuribo_tumble_material_record = {
     0xffff,
     0,
-    (char *)sKuriboMaterialName,
+    (char *)s_kuribo_material_name,
     {
         {1, 0, 0},
         {1, 0, 0},
@@ -1577,18 +1577,18 @@ extern const BMAMaterialRecord sKuriboTumbleMaterialRecord = {
         {1, 0, 0},
     },
 };
-BMA_File sKuriboEatenMaterialAnimation = {
-    0x11, 0, (u8 *)sKuriboEatenMaterialKeys, 1, 0, (BMAMaterialRecord *)&sKuriboEatenMaterialRecord,
+BMAFile s_kuribo_eaten_material_animation = {
+    0x11, 0, (u8 *)s_kuribo_eaten_material_keys, 1, 0, (BMAMaterialRecord *)&s_kuribo_eaten_material_record,
 };
-BMA_File sKuriboTumbleMaterialAnimation = {
-    0x2, 0, (u8 *)sKuriboTumbleMaterialKeys, 1, 0, (BMAMaterialRecord *)&sKuriboTumbleMaterialRecord,
+BMAFile s_kuribo_tumble_material_animation = {
+    0x2, 0, (u8 *)s_kuribo_tumble_material_keys, 1, 0, (BMAMaterialRecord *)&s_kuribo_tumble_material_record,
 };
 
-extern const u8 sHurtDamageByType[4] = {0, 1, 2, 1};
-extern const int sHitHeightByType[4] = {0x28000, 0x64000, 0xe0000, 0x64000};
-extern const int sDeathSoundByType[4] = {0x110, 0xd6, 0x111, 0xd6};
-extern const int sWalkSpeedByType[4] = {0xaaa, 0x2000, 0x4aaa, 0x6000};
-extern const int sGravityByType[4] = {-0xaaa, -0x2000, -0x4aaa, -0x2000};
-extern const int sJumpSpeedByType[4] = {0x8000, 0x10000, 0x20000, 0x10000};
-extern const int sScaleByType[4] = {0x555, 0x1000, 0x2555, 0x1000};
-extern const int sRunSpeedByType[4] = {0xa800, 0x15000, 0x15000, 0x15000};
+extern const u8 s_hurt_damage_by_type[4] = {0, 1, 2, 1};
+extern const int s_hit_height_by_type[4] = {0x28000, 0x64000, 0xe0000, 0x64000};
+extern const int s_death_sound_by_type[4] = {0x110, 0xd6, 0x111, 0xd6};
+extern const int s_walk_speed_by_type[4] = {0xaaa, 0x2000, 0x4aaa, 0x6000};
+extern const int s_gravity_by_type[4] = {-0xaaa, -0x2000, -0x4aaa, -0x2000};
+extern const int s_jump_speed_by_type[4] = {0x8000, 0x10000, 0x20000, 0x10000};
+extern const int s_scale_by_type[4] = {0x555, 0x1000, 0x2555, 0x1000};
+extern const int s_run_speed_by_type[4] = {0xa800, 0x15000, 0x15000, 0x15000};

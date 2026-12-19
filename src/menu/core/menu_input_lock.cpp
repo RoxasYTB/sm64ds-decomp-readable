@@ -1,14 +1,14 @@
 #include "menu/core/menu_input_lock.h"
-int sInputLocks[10];
+int s_input_locks[10];
 
-int InputLock_IsSet(int index) {
-    return sInputLocks[index];
+int input_lock_is_set(int index) {
+    return s_input_locks[index];
 }
 
-void InputLock_Set(int index) {
-    sInputLocks[index] = 1;
+void input_lock_set(int index) {
+    s_input_locks[index] = 1;
 }
 
-void InputLock_Clear(int index) {
-    sInputLocks[index] = 0;
+void input_lock_clear(int index) {
+    s_input_locks[index] = 0;
 }

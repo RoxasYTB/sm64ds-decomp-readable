@@ -9,23 +9,23 @@ struct dMgCardObj_c {
 
     virtual void Render();
     virtual void Update();
-    virtual s32 GetOffscreenY();
+    virtual s32 get_offscreen_y();
 
-    void DealIn(const s32 *src);
-    void Redeal();
-    void SetHome(s32 n);
-    void FlyOff();
+    void deal_in(const s32 *src);
+    void redeal();
+    void set_home(s32 n);
+    void fly_off();
 
-    Vector2 mPos;
-    Vector2 mTarget;
-    Vector2 mStep;
-    Vector2 mHome;
-    s32 mLift;
-    s16 mFlyDelay;
-    u8  mValue;
-    u8  mState;
-    u8  mLiftFlag;
-    u8  mComboFlag;
+    Vector2 m_pos;
+    Vector2 m_target;
+    Vector2 m_step;
+    Vector2 m_home;
+    s32 m_lift;
+    s16 m_fly_delay;
+    u8  m_value;
+    u8  m_state;
+    u8  m_lift_flag;
+    u8  m_combo_flag;
     u8  pad_2e[0x2];
 };
 
@@ -34,56 +34,56 @@ struct dMgDilarCardObj_c : dMgCardObj_c {
 
     virtual void Render();
     virtual void Update();
-    virtual s32 GetOffscreenY();
+    virtual s32 get_offscreen_y();
 };
 
-typedef char dMgCardObj_c_size_must_be_0x30[sizeof(dMgCardObj_c) == 0x30 ? 1 : -1];
-typedef char dMgDilarCardObj_c_size_must_be_0x30[sizeof(dMgDilarCardObj_c) == 0x30 ? 1 : -1];
+typedef char DMgCardObjCSizeMustBe0x30[sizeof(dMgCardObj_c) == 0x30 ? 1 : -1];
+typedef char DMgDilarCardObjCSizeMustBe0x30[sizeof(dMgDilarCardObj_c) == 0x30 ? 1 : -1];
 
 struct dScMgCard_c : dScMgSingle3DBase_c {
     virtual ~dScMgCard_c() {}
 
-    virtual s32 InitResources();
-    virtual s32 CleanupResources();
+    virtual s32 init_resources();
+    virtual s32 cleanup_resources();
     virtual s32 Behavior();
     virtual s32 Render();
-    virtual void StartRound(int arg);
-    virtual int  CanEndState(int mode);
+    virtual void start_round(int arg);
+    virtual int  can_end_state(int mode);
 
-    virtual void OnDealDone();
+    virtual void on_deal_done();
 
-    void UpdateState();
-    void RenderHud();
+    void update_state();
+    void render_hud();
 
-    static int  CompareHands(const dMgCardObj_c *a, const dMgCardObj_c *b);
-    static int  EvaluateHand(const dMgCardObj_c *hand, s16 *out);
-    static void MarkSingles(dMgCardObj_c *hand);
-    static int  ArrangeHand(dMgCardObj_c *hand);
-    static void SettleHand(dMgCardObj_c *hand);
-    static int  AllLifted(const dMgCardObj_c *hand);
-    static int  AllInState(const dMgCardObj_c *hand, int state);
-    static int  CountInState(const dMgCardObj_c *hand, int state);
-    static int  FindInState(const dMgCardObj_c *hand, int state);
-    static int  DrawCardValue();
-    static void FillWeights(int v);
+    static int  compare_hands(const dMgCardObj_c *a, const dMgCardObj_c *b);
+    static int  evaluate_hand(const dMgCardObj_c *hand, s16 *out);
+    static void mark_singles(dMgCardObj_c *hand);
+    static int  arrange_hand(dMgCardObj_c *hand);
+    static void settle_hand(dMgCardObj_c *hand);
+    static int  all_lifted(const dMgCardObj_c *hand);
+    static int  all_in_state(const dMgCardObj_c *hand, int state);
+    static int  count_in_state(const dMgCardObj_c *hand, int state);
+    static int  find_in_state(const dMgCardObj_c *hand, int state);
+    static int  draw_card_value();
+    static void fill_weights(int v);
 
-    Dealer mDealer;
-    dMgCardObj_c mArray1[5];
-    dMgDilarCardObj_c mArray2[5];
-    s16 mState;              
-    s16 mStateTimer;         
+    Dealer m_dealer;
+    dMgCardObj_c m_array1[5];
+    dMgDilarCardObj_c m_array2[5];
+    s16 m_state;              
+    s16 m_state_timer;         
 
-    s16 mDealCount;
-    s16 mPlayerHandFace;
-    s16 mPlayerHandFace2;
-    s16 mDealerHandFace;
-    s16 mDealerHandFace2;
-    s16 mFrameCounter;       
-    s16 mScore;              
-    s8  mUnusedFlag;
+    s16 m_deal_count;
+    s16 m_player_hand_face;
+    s16 m_player_hand_face2;
+    s16 m_dealer_hand_face;
+    s16 m_dealer_hand_face2;
+    s16 m_frame_counter;       
+    s16 m_score;              
+    s8  m_unused_flag;
     u8  pad_539b[0x1];
 };
 
-typedef char dScMgCard_c_size_must_be_0x539c[sizeof(dScMgCard_c) == 0x539c ? 1 : -1];
+typedef char DScMgCardCSizeMustBe0x539c[sizeof(dScMgCard_c) == 0x539c ? 1 : -1];
 
 #endif

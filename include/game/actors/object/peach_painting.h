@@ -5,21 +5,21 @@
 #include "engine/model/model_simple.h"
 
 struct daObjC1Peach_c : dActor_c {
-    dExtSimpleModel_c mModel;
-    u8 mOpacity;
+    dExtSimpleModel_c m_model;
+    u8 m_opacity;
     u8 pad_125[3];
 
     virtual ~daObjC1Peach_c() {}
 
-    virtual int InitResources();
-    virtual int CleanupResources();
+    virtual int init_resources();
+    virtual int cleanup_resources();
     virtual int Behavior();
     virtual int Render();
 
-    void UpdateModelTransform();
+    void update_model_transform();
 };
 
-typedef char daObjC1Peach_c_size_must_be_0x128[
+typedef char DaObjC1PeachCSizeMustBe0x128[
     sizeof(daObjC1Peach_c) == 0x128 ? 1 : -1];
 
 #endif

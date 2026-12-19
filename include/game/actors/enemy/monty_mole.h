@@ -6,73 +6,73 @@
 #include "engine/collision/hitbox_actor.h"
 
 enum {
-    daChoropu_ACTOR_ID           = 0x136,
-    daChoropu_ACTOR_ONEUPKINOKO  = 0x114    
+    da_choropu_actor_id           = 0x136,
+    da_choropu_actor_oneupkinoko  = 0x114    
 };
 
 enum {
-    daChoropu_ST_SETUP      = 0,
-    daChoropu_ST_HIDDEN     = 1,
-    daChoropu_ST_EMERGE     = 2,
-    daChoropu_ST_THROW_ROCK = 3,
-    daChoropu_ST_WAIT       = 4,
-    daChoropu_ST_LEAP       = 5
+    da_choropu_st_setup      = 0,
+    da_choropu_st_hidden     = 1,
+    da_choropu_st_emerge     = 2,
+    da_choropu_st_throw_rock = 3,
+    da_choropu_st_wait       = 4,
+    da_choropu_st_leap       = 5
 };
 
 enum {
-    daChoropu_GROUP_SOLO   = 0,
-    daChoropu_GROUP_RANDOM = 2
+    da_choropu_group_solo   = 0,
+    da_choropu_group_random = 2
 };
 
 enum {
-    daChoropu_CC_DISABLED = 0x1
+    da_choropu_cc_disabled = 0x1
 };
 
 enum {
-    daChoropu_HIT_MEGA   = 0x10,
-    daChoropu_HIT_PLAYER = 0x400000
+    da_choropu_hit_mega   = 0x10,
+    da_choropu_hit_player = 0x400000
 };
 
 enum {
-    daChoropu_FLAG_EMERGED = 0x10000000
+    da_choropu_flag_emerged = 0x10000000
 };
 
 struct daChoropu_c : dActor_c {
-    dExtAnmModel_c mAnmModel;
+    dExtAnmModel_c m_anm_model;
 
-    dCcAc_c mdCcAc_c;
-    u32 mPartnerIDs[4];
-    s32 mState;
-    u8  mGroupMode;
+    dCcAc_c md_cc_ac_c;
+    u32 m_partner_i_ds[4];
+    s32 m_state;
+    u8  m_group_mode;
 
-    u8 mHasTurn;
-    u8  mGroupId;
-    u8  mNumPartners;
-    u8  mTimesHit;
+    u8 m_has_turn;
+    u8  m_group_id;
+    u8  m_num_partners;
+    u8  m_times_hit;
     u8  pad_185[0x3];
 
-    u32 mEmergeSystemID;
+    u32 m_emerge_system_id;
 
     virtual ~daChoropu_c();
 
-    virtual s32  InitResources();
-    virtual s32  CleanupResources();
+    virtual s32  init_resources();
+    virtual s32  cleanup_resources();
     virtual s32  Behavior();
     virtual s32  Render();
-    virtual s32  OnAimedAtWithEgg();
+    virtual s32  on_aimed_at_with_egg();
 
-    void UpdateLeap();
-    void UpdateWait();
-    void UpdateThrowRock();
-    void UpdateEmerge();
-    void UpdateHidden();
-    void UpdateSetup();
-    void KnockUnderground();
-    void HandleCollision();
-    void *PassTurn();
-    void UpdateModelMatrix();
+    void update_leap();
+    void update_wait();
+    void update_throw_rock();
+    void update_emerge();
+    void update_hidden();
+    void update_setup();
+    void knock_underground();
+    void handle_collision();
+    void *pass_turn();
+    void update_model_matrix();
 };
 
-typedef char daChoropu_c_size_must_be_0x18c[sizeof(daChoropu_c) == 0x18c ? 1 : -1];
+typedef char DaChoropuCSizeMustBe0x18c[sizeof(daChoropu_c) == 0x18c ? 1 : -1];
 
 #endif

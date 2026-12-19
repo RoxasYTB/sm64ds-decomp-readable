@@ -1,7 +1,7 @@
 #include "menu/util/tween.h"
 #include "menu/util/menu_math.h"
 
-void Tween_StepBlend(Ov007Tween *tw) {
+void tween_step_blend(Ov007Tween *tw) {
     short value = tw->t;
 
     if (value >= FX32_ONE) {

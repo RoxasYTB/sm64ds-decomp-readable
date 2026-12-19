@@ -1,4 +1,4 @@
-enum d_s_mg_single3_d_base_AssetId {
+enum DSMgSingle3DBaseAssetId {
     ASSET_D_2D_MG_BG_CARD2_NCG_BIN = 0x0026,
     ASSET_D_2D_MG_BG_CARD2_NCL_BIN = 0x0027,
     ASSET_D_2D_MG_BG_CARD2_NSC_BIN = 0x0028
@@ -30,36 +30,36 @@ enum d_s_mg_single3_d_base_AssetId {
 #include "nitro/os/os_cache_ops.h"
 
 extern "C" {
-void *LoadFile(int fileId);
-void DecompressLZ16(void *src, void *dst);
-void Ov004_Deallocate(void *p);
-void Mg_ResetBgOffsets(void);
-void Mg_DisableAllBanks(void);
-s32 GetGameLanguage(void);
+void *load_file(int fileId);
+void decompress_lz16(void *src, void *dst);
+void ov004_deallocate(void *p);
+void mg_reset_bg_offsets(void);
+void mg_disable_all_banks(void);
+s32 get_game_language(void);
 
-void *Ov004_LoadFile(int fileId);
-void Mg_ResetOverlays(void);
-void FreeGfxSlotsById(int id);
-extern u8 gSubScreenLayers;
-extern u8 gMainScreenLayers;
-extern s32 gGlobalTimer;
-extern int sMgTopScreenYOffset;
-extern dScMgBase_c::graphCallback_c sMgGraphCallback;
-extern int sSingle3DCommonNcgByLanguage[];
-extern int gFrameStep;
-extern dGraph_c::callback_c *gGraphCallback;
+void *ov004_load_file(int fileId);
+void mg_reset_overlays(void);
+void free_gfx_slots_by_id(int id);
+extern u8 g_sub_screen_layers;
+extern u8 g_main_screen_layers;
+extern s32 g_global_timer;
+extern int s_mg_top_screen_y_offset;
+extern dScMgBase_c::graphCallback_c s_mg_graph_callback;
+extern int s_single3_d_common_ncg_by_language[];
+extern int g_frame_step;
+extern dGraph_c::callback_c *g_graph_callback;
 }
 
-void dScMgSingle3DBase_c::InitEngines()
+void dScMgSingle3DBase_c::init_engines()
 {
-    void *fileData;
+    void *file_data;
 
     GXS_DispOn();
-    sMgTopScreenYOffset = 0;
-    Mg_ResetBgOffsets();
-    Mg_DisableAllBanks();
-    gMainScreenLayers = DISPLAY_LAYER_OBJ;
-    gSubScreenLayers = DISPLAY_LAYER_OBJ;
+    s_mg_top_screen_y_offset = 0;
+    mg_reset_bg_offsets();
+    mg_disable_all_banks();
+    g_main_screen_layers = DISPLAY_LAYER_OBJ;
+    g_sub_screen_layers = DISPLAY_LAYER_OBJ;
     GX_SetBGCharOffset(0);
     GX_SetBGScrOffset(0);
     GX_SetBankForBG(GX_VRAM_BG_128_B);
@@ -70,77 +70,77 @@ void dScMgSingle3DBase_c::InitEngines()
     GX_SetOBJVRamModeChar(GX_OBJVRAMMODE_CHAR_2D);
     GX_SetBankForSubBG(GX_VRAM_SUB_BG_128_C);
     GX_SetBankForSubOBJ(GX_VRAM_SUB_OBJ_128_D);
-    fileData = Ov004_LoadFile(sSingle3DCommonNcgByLanguage[GetGameLanguage()]);
-    DecompressLZ16(fileData, (u8 *)G2_GetOBJCharPtr() + SINGLE3D_OBJ_CHAR_OFFSET);
-    DecompressLZ16(fileData, (u8 *)G2S_GetOBJCharPtr() + SINGLE3D_OBJ_CHAR_OFFSET);
-    Ov004_Deallocate(fileData);
-    fileData = Ov004_LoadFile(ASSET_D_2D_MG_COMMON_NCL_BIN);
-    DC_FlushRange(fileData, SINGLE3D_OBJ_PLTT_BYTES);
-    GX_LoadOBJPltt(fileData, SINGLE3D_OBJ_PLTT_BYTES, SINGLE3D_OBJ_PLTT_BYTES);
-    GXS_LoadOBJPltt(fileData, SINGLE3D_OBJ_PLTT_BYTES, SINGLE3D_OBJ_PLTT_BYTES);
-    Ov004_Deallocate(fileData);
-    Mg_ResetOverlays();
-    gFrameStep = 1;
+    file_data = ov004_load_file(s_single3_d_common_ncg_by_language[get_game_language()]);
+    decompress_lz16(file_data, (u8 *)G2_GetOBJCharPtr() + SINGLE3D_OBJ_CHAR_OFFSET);
+    decompress_lz16(file_data, (u8 *)G2S_GetOBJCharPtr() + SINGLE3D_OBJ_CHAR_OFFSET);
+    ov004_deallocate(file_data);
+    file_data = ov004_load_file(ASSET_D_2D_MG_COMMON_NCL_BIN);
+    DC_FlushRange(file_data, SINGLE3D_OBJ_PLTT_BYTES);
+    GX_LoadOBJPltt(file_data, SINGLE3D_OBJ_PLTT_BYTES, SINGLE3D_OBJ_PLTT_BYTES);
+    GXS_LoadOBJPltt(file_data, SINGLE3D_OBJ_PLTT_BYTES, SINGLE3D_OBJ_PLTT_BYTES);
+    ov004_deallocate(file_data);
+    mg_reset_overlays();
+    g_frame_step = 1;
     G3X_SetFog(false, 0, 2 , 0x1000 );
-    InitialiseVramGlobals();
-    FreeGfxSlotsById(MG_BANNER_NONE);
-    sMgGraphCallback.mScene = this;
-    gGraphCallback = &sMgGraphCallback;
+    initialise_vram_globals();
+    free_gfx_slots_by_id(MG_BANNER_NONE);
+    s_mg_graph_callback.m_scene = this;
+    g_graph_callback = &s_mg_graph_callback;
     G3_LightColor(GX_LIGHTID_0, GX_RGB(31, 31, 31));
     G3_LightColor(GX_LIGHTID_1, GX_RGB(31, 31, 31));
 }
 
-void dScMgSingle3DBase_c::AfterInitResources(u32 vfSuccess)
+void dScMgSingle3DBase_c::after_init_resources(u32 vf_success)
 {
-    dScMgBase_c::AfterInitResources(vfSuccess);
-    mParticle.Initialise();
+    dScMgBase_c::after_init_resources(vf_success);
+    m_particle.initialise();
 }
 
-int dScMgSingle3DBase_c::BeforeBehavior()
+int dScMgSingle3DBase_c::before_behavior()
 {
-    if (dScMgBase_c::BeforeBehavior() == 0)
+    if (dScMgBase_c::before_behavior() == 0)
         return 0;
-    if (gGlobalTimer & 1)
-        mParticle.Update();
+    if (g_global_timer & 1)
+        m_particle.Update();
     return 1;
 }
 
-int dScMgSingle3DBase_c::BeforeRender()
+int dScMgSingle3DBase_c::before_render()
 {
-    if (!dScMgBase_c::BeforeRender())
+    if (!dScMgBase_c::before_render())
         return 0;
-    Particle::RenderAll();
+    Particle::render_all();
     return 1;
 }
 
-void dScMgSingle3DBase_c::AfterCleanupResources(u32 vfSuccess)
+void dScMgSingle3DBase_c::after_cleanup_resources(u32 vf_success)
 {
-    if (vfSuccess == SINGLE3D_VF_SUCCESS) {
+    if (vf_success == SINGLE3D_VF_SUCCESS) {
         G3_LightVector(GX_LIGHTID_0, 0, -FX16_CONST(0.707), -FX16_CONST(0.707));
         G3_LightColor(GX_LIGHTID_0, GX_RGB(31, 31, 31));
-        CleanCommonModelDataArr();
+        clean_common_model_data_arr();
     }
-    dScMgBase_c::AfterCleanupResources(vfSuccess);
+    dScMgBase_c::after_cleanup_resources(vf_success);
 }
 
-int dScMgSingle3DBase_c::GetDisplayMode()
+int dScMgSingle3DBase_c::get_display_mode()
 {
     return MG_DISPLAY_SINGLE3D;
 }
 
-void LoadCard2SubBg3(void *) {
-    void *fileData = LoadFile(ASSET_D_2D_MG_BG_CARD2_NCG_BIN);
-    gSubScreenLayers |= DISPLAY_LAYER_BG3;
+void load_card2_sub_bg3(void *) {
+    void *file_data = load_file(ASSET_D_2D_MG_BG_CARD2_NCG_BIN);
+    g_sub_screen_layers |= DISPLAY_LAYER_BG3;
     G2S_SetBG3ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x1000,
                           GX_BG_CHARBASE_0x14000);
-    DecompressLZ16(fileData, G2S_GetBG3CharPtr());
-    Ov004_Deallocate(fileData);
-    fileData = LoadFile(ASSET_D_2D_MG_BG_CARD2_NCL_BIN);
-    GXS_LoadBGPltt(fileData, SINGLE3D_BG_PLTT_OFFSET, SINGLE3D_BG_PLTT_BYTES);
-    Deallocate(fileData);
-    fileData = LoadFile(ASSET_D_2D_MG_BG_CARD2_NSC_BIN);
-    GXS_LoadBG3Scr(fileData, 0, SINGLE3D_SCREEN_BYTES);
-    Deallocate(fileData);
+    decompress_lz16(file_data, G2S_GetBG3CharPtr());
+    ov004_deallocate(file_data);
+    file_data = load_file(ASSET_D_2D_MG_BG_CARD2_NCL_BIN);
+    GXS_LoadBGPltt(file_data, SINGLE3D_BG_PLTT_OFFSET, SINGLE3D_BG_PLTT_BYTES);
+    deallocate(file_data);
+    file_data = load_file(ASSET_D_2D_MG_BG_CARD2_NSC_BIN);
+    GXS_LoadBG3Scr(file_data, 0, SINGLE3D_SCREEN_BYTES);
+    deallocate(file_data);
     G2S_BG3Mosaic(false);
     G2S_SetBG3Offset(0, 0);
     G2S_SetBG3Priority(1);

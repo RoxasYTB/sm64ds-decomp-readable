@@ -22,16 +22,16 @@ struct StateEntry {
     PMF handler;
 };
 
-enum { kMovingBarBigActorId = 0x35 };
+enum { MOVING_BAR_BIG_ACTOR_ID = 0x35 };
 
-static inline int IsBigBar(dActor_c *actor) {
-    return actor->actorID == kMovingBarBigActorId;
+static inline int is_big_bar(dActor_c *actor) {
+    return actor->actorID == MOVING_BAR_BIG_ACTOR_ID;
 }
 
-extern StateEntry sBkDossunbarExecuteStates[7];
-extern StateEntry sBkDossunbarEnterStates[7];
+extern StateEntry s_bk_dossunbar_execute_states[7];
+extern StateEntry s_bk_dossunbar_enter_states[7];
 
-enum daObjBk_Dossunbar_c_State {
+enum DaObjBkDossunbarCState {
     DOSSUNBAR_STATE_WAIT_OUT = 0,
     DOSSUNBAR_STATE_EASE_TO_MID = 1,
     DOSSUNBAR_STATE_WAIT_MID = 2,
@@ -40,234 +40,234 @@ enum daObjBk_Dossunbar_c_State {
     DOSSUNBAR_STATE_WAIT_HOME = 5,
     DOSSUNBAR_STATE_TRAVEL_OUT = 6,
 };
-extern StateEntry sBkDossunbarExecuteWaitOutPmf;
-extern StateEntry sBkDossunbarExecuteEaseToMidPmf;
-extern StateEntry sBkDossunbarExecuteWaitMidPmf;
-extern StateEntry sBkDossunbarExecuteEaseHomePmf;
-extern StateEntry sBkDossunbarExecuteCoastHomePmf;
-extern StateEntry sBkDossunbarExecuteWaitHomePmf;
-extern StateEntry sBkDossunbarExecuteTravelOutPmf;
-extern StateEntry sBkDossunbarEnterWaitOutPmf;
-extern StateEntry sBkDossunbarEnterEaseToMidPmf;
-extern StateEntry sBkDossunbarEnterWaitMidPmf;
-extern StateEntry sBkDossunbarEnterEaseHomePmf;
-extern StateEntry sBkDossunbarEnterCoastHomePmf;
-extern StateEntry sBkDossunbarEnterWaitHomePmf;
-extern StateEntry sBkDossunbarEnterTravelOutPmf;
+extern StateEntry s_bk_dossunbar_execute_wait_out_pmf;
+extern StateEntry s_bk_dossunbar_execute_ease_to_mid_pmf;
+extern StateEntry s_bk_dossunbar_execute_wait_mid_pmf;
+extern StateEntry s_bk_dossunbar_execute_ease_home_pmf;
+extern StateEntry s_bk_dossunbar_execute_coast_home_pmf;
+extern StateEntry s_bk_dossunbar_execute_wait_home_pmf;
+extern StateEntry s_bk_dossunbar_execute_travel_out_pmf;
+extern StateEntry s_bk_dossunbar_enter_wait_out_pmf;
+extern StateEntry s_bk_dossunbar_enter_ease_to_mid_pmf;
+extern StateEntry s_bk_dossunbar_enter_wait_mid_pmf;
+extern StateEntry s_bk_dossunbar_enter_ease_home_pmf;
+extern StateEntry s_bk_dossunbar_enter_coast_home_pmf;
+extern StateEntry s_bk_dossunbar_enter_wait_home_pmf;
+extern StateEntry s_bk_dossunbar_enter_travel_out_pmf;
 
-extern SharedFilePtr *sBkDossunbarFiles[6];
+extern SharedFilePtr *s_bk_dossunbar_files[6];
 
 extern "C" {
-void ApproachAsymptotic(int *p, int target, int scale, int max);
-int ApproachAsymptoticMinStep(int *p, int target, int scale, int max, int extra);
+void approach_asymptotic(int *p, int target, int scale, int max);
+int approach_asymptotic_min_step(int *p, int target, int scale, int max, int extra);
 }
 
-daObjBk_Dossunbar_c *daObjBk_Dossunbar_c_classInit_BK_DOSSUNBAR_S() {
+daObjBk_Dossunbar_c *da_obj_bk_dossunbar_c_class_init_bk_dossunbar_s() {
     return new daObjBk_Dossunbar_c();
 }
 
-daObjBk_Dossunbar_c *daObjBk_Dossunbar_c_classInit_BK_DOSSUNBAR_L() {
+daObjBk_Dossunbar_c *da_obj_bk_dossunbar_c_class_init_bk_dossunbar_l() {
     return new daObjBk_Dossunbar_c();
 }
 
-s32 daObjBk_Dossunbar_c::InitResources() {
-    if (IsBigBar(this))
-        mVariant = 1;
+s32 daObjBk_Dossunbar_c::init_resources() {
+    if (is_big_bar(this))
+        m_variant = 1;
     else
-        mVariant = 0;
+        m_variant = 0;
 
-    int j0 = mVariant * OBJ_BK_DOSSUNBAR_FILES_STRIDE;
-    void *modelFile =
-        dExtSimpleModel_c::LoadFile(**(SharedFilePtr **)((char *)&sBkDossunbarFiles + j0));
-    mModel.SetFile((BMD_File *)modelFile, 1, -1);
-    UpdateModelPosAndRotY();
-    UpdateClsnPosAndRot();
+    int j0 = m_variant * OBJ_BK_DOSSUNBAR_FILES_STRIDE;
+    void *model_file =
+        dExtSimpleModel_c::load_file(**(SharedFilePtr **)((char *)&s_bk_dossunbar_files + j0));
+    m_model.set_file((BMDFile *)model_file, 1, -1);
+    update_model_pos_and_rot_y();
+    update_clsn_pos_and_rot();
 
-    int j = mVariant * OBJ_BK_DOSSUNBAR_FILES_STRIDE;
-    KCL_File *kclFile =
-        dBgW_Kc::LoadFile(**(SharedFilePtr **)((char *)&sBkDossunbarFiles[1] + j));
-    (&mMeshCollider)
-        ->dBgW_KcMbg::SetFile((kclFile), *(&mClsnMat), FX32_CONST(1.0), mAngle.y,
-                              *(CLPS_Block *)(*(void **)((char *)&sBkDossunbarFiles[2] + j)));
-    mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithVelocity);
+    int j = m_variant * OBJ_BK_DOSSUNBAR_FILES_STRIDE;
+    KCLFile *kcl_file =
+        dBgW_Kc::load_file(**(SharedFilePtr **)((char *)&s_bk_dossunbar_files[1] + j));
+    (&m_mesh_collider)
+        ->dBgW_KcMbg::set_file((kcl_file), *(&m_clsn_mat), FX32_CONST(1.0), m_angle.y,
+                              *(CLPSBlock *)(*(void **)((char *)&s_bk_dossunbar_files[2] + j)));
+    m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_with_velocity);
 
-    Vector3 depthDir;
-    depthDir.x = FX32_ONE;
-    depthDir.y = 0;
-    depthDir.z = 0;
-    mMeshCollider.SetDepthByDir();
-    mMeshCollider.SetDepthDir(&depthDir);
-    mMeshCollider.SetDepthDirMinDot(FX32_CONST(0.8));
+    Vector3 depth_dir;
+    depth_dir.x = FX32_ONE;
+    depth_dir.y = 0;
+    depth_dir.z = 0;
+    m_mesh_collider.set_depth_by_dir();
+    m_mesh_collider.set_depth_dir(&depth_dir);
+    m_mesh_collider.set_depth_dir_min_dot(FX32_CONST(0.8));
 
-    mHomePos.x = mPos.x;
-    mHomePos.y = mPos.y;
-    mHomePos.z = mPos.z;
-    ChangeState(DOSSUNBAR_STATE_WAIT_HOME);
+    m_home_pos.x = m_pos.x;
+    m_home_pos.y = m_pos.y;
+    m_home_pos.z = m_pos.z;
+    change_state(DOSSUNBAR_STATE_WAIT_HOME);
     return 1;
 }
 
 s32 daObjBk_Dossunbar_c::Behavior() {
-    (this->*(sBkDossunbarExecuteStates[mState].handler))();
-    UpdateModelPosAndRotY();
-    if (IsClsnInRange(0, 0))
-        UpdateClsnPosAndRot();
+    (this->*(s_bk_dossunbar_execute_states[m_state].handler))();
+    update_model_pos_and_rot_y();
+    if (is_clsn_in_range(0, 0))
+        update_clsn_pos_and_rot();
     return 1;
 }
 
 s32 daObjBk_Dossunbar_c::Render() {
-    mModel.Render(0);
+    m_model.Render(0);
     return 1;
 }
 
-s32 daObjBk_Dossunbar_c::CleanupResources() {
-    if (mMeshCollider.IsEnabled())
-        mMeshCollider.Disable();
-    (*(SharedFilePtr **)((char *)&sBkDossunbarFiles + mVariant * OBJ_BK_DOSSUNBAR_FILES_STRIDE))->Release();
-    (*(SharedFilePtr **)((char *)&sBkDossunbarFiles[1] + mVariant * OBJ_BK_DOSSUNBAR_FILES_STRIDE))->Release();
+s32 daObjBk_Dossunbar_c::cleanup_resources() {
+    if (m_mesh_collider.is_enabled())
+        m_mesh_collider.disable();
+    (*(SharedFilePtr **)((char *)&s_bk_dossunbar_files + m_variant * OBJ_BK_DOSSUNBAR_FILES_STRIDE))->Release();
+    (*(SharedFilePtr **)((char *)&s_bk_dossunbar_files[1] + m_variant * OBJ_BK_DOSSUNBAR_FILES_STRIDE))->Release();
     return 1;
 }
 
-void daObjBk_Dossunbar_c::ChangeState(int idx) {
-    (this->*(sBkDossunbarEnterStates[idx].handler))();
-    mState = idx;
+void daObjBk_Dossunbar_c::change_state(int idx) {
+    (this->*(s_bk_dossunbar_enter_states[idx].handler))();
+    m_state = idx;
 }
 
-void daObjBk_Dossunbar_c::EnterWaitOut() {
-    mStateTimer = OBJ_BK_DOSSUNBAR_ENTER_WAIT_OUT_STATE_TIMER_FRAMES;
+void daObjBk_Dossunbar_c::enter_wait_out() {
+    m_state_timer = OBJ_BK_DOSSUNBAR_ENTER_WAIT_OUT_STATE_TIMER_FRAMES;
 }
 
-void daObjBk_Dossunbar_c::ExecuteWaitOut() {
-    mStateTimer -= 1;
-    if (mStateTimer > 0)
+void daObjBk_Dossunbar_c::execute_wait_out() {
+    m_state_timer -= 1;
+    if (m_state_timer > 0)
         return;
-    ChangeState(DOSSUNBAR_STATE_EASE_TO_MID);
+    change_state(DOSSUNBAR_STATE_EASE_TO_MID);
 }
 
-void daObjBk_Dossunbar_c::EnterEaseToMid() {
-    mStateTimer = OBJ_BK_DOSSUNBAR_ENTER_EASE_TO_MID_STATE_TIMER_FRAMES;
-    Sound::PlayBank3(NCS_SE_SCT_OSHIDASHI, mCamSpacePos);
+void daObjBk_Dossunbar_c::enter_ease_to_mid() {
+    m_state_timer = OBJ_BK_DOSSUNBAR_ENTER_EASE_TO_MID_STATE_TIMER_FRAMES;
+    Sound::play_bank3(NCS_SE_SCT_OSHIDASHI, m_cam_space_pos);
 }
 
-void daObjBk_Dossunbar_c::ExecuteEaseToMid() {
-    ApproachAsymptotic(&mPos.x, mHomePos.x - FX32_CONST(360), OBJ_BK_DOSSUNBAR_EASE_DIV, FX32_CONST(70));
-    mStateTimer -= 1;
-    if (mStateTimer > 0)
+void daObjBk_Dossunbar_c::execute_ease_to_mid() {
+    approach_asymptotic(&m_pos.x, m_home_pos.x - FX32_CONST(360), OBJ_BK_DOSSUNBAR_EASE_DIV, FX32_CONST(70));
+    m_state_timer -= 1;
+    if (m_state_timer > 0)
         return;
-    mPos.x = mHomePos.x - FX32_CONST(360);
-    ChangeState(DOSSUNBAR_STATE_WAIT_MID);
+    m_pos.x = m_home_pos.x - FX32_CONST(360);
+    change_state(DOSSUNBAR_STATE_WAIT_MID);
 }
 
-void daObjBk_Dossunbar_c::EnterWaitMid() {
-    mStateTimer = OBJ_BK_DOSSUNBAR_ENTER_WAIT_MID_STATE_TIMER_FRAMES;
+void daObjBk_Dossunbar_c::enter_wait_mid() {
+    m_state_timer = OBJ_BK_DOSSUNBAR_ENTER_WAIT_MID_STATE_TIMER_FRAMES;
 }
 
-void daObjBk_Dossunbar_c::ExecuteWaitMid() {
-    mStateTimer -= 1;
-    if (mStateTimer > 0)
+void daObjBk_Dossunbar_c::execute_wait_mid() {
+    m_state_timer -= 1;
+    if (m_state_timer > 0)
         return;
-    if (mVariant == 0)
-        ChangeState(DOSSUNBAR_STATE_EASE_HOME);
+    if (m_variant == 0)
+        change_state(DOSSUNBAR_STATE_EASE_HOME);
     else
-        ChangeState(DOSSUNBAR_STATE_COAST_HOME);
+        change_state(DOSSUNBAR_STATE_COAST_HOME);
 }
 
-void daObjBk_Dossunbar_c::EnterEaseHome() {
-    mStateTimer = OBJ_BK_DOSSUNBAR_ENTER_EASE_HOME_STATE_TIMER_FRAMES;
-    Sound::PlayBank3(NCS_SE_SCT_OSHIDASHI, mCamSpacePos);
+void daObjBk_Dossunbar_c::enter_ease_home() {
+    m_state_timer = OBJ_BK_DOSSUNBAR_ENTER_EASE_HOME_STATE_TIMER_FRAMES;
+    Sound::play_bank3(NCS_SE_SCT_OSHIDASHI, m_cam_space_pos);
 }
 
-void daObjBk_Dossunbar_c::ExecuteEaseHome() {
-    ApproachAsymptoticMinStep(&mPos.x, mHomePos.x, FX32_CONST(0.5), FX32_CONST(180), FX32_CONST(40));
-    mStateTimer -= 1;
-    if (mStateTimer > 0)
+void daObjBk_Dossunbar_c::execute_ease_home() {
+    approach_asymptotic_min_step(&m_pos.x, m_home_pos.x, FX32_CONST(0.5), FX32_CONST(180), FX32_CONST(40));
+    m_state_timer -= 1;
+    if (m_state_timer > 0)
         return;
-    mPos.x = mHomePos.x;
-    ChangeState(DOSSUNBAR_STATE_WAIT_HOME);
+    m_pos.x = m_home_pos.x;
+    change_state(DOSSUNBAR_STATE_WAIT_HOME);
 }
 
-void daObjBk_Dossunbar_c::EnterCoastHome() {
-    mSpeed.x = FX32_CONST(15);
-    Sound::PlayBank3(NCS_SE_SCT_OSHIDASHI, mCamSpacePos);
+void daObjBk_Dossunbar_c::enter_coast_home() {
+    m_speed.x = FX32_CONST(15);
+    Sound::play_bank3(NCS_SE_SCT_OSHIDASHI, m_cam_space_pos);
 }
 
-void daObjBk_Dossunbar_c::ExecuteCoastHome() {
-    UpdatePosWithOnlySpeed(0);
-    if (mPos.x < mHomePos.x)
+void daObjBk_Dossunbar_c::execute_coast_home() {
+    update_pos_with_only_speed(0);
+    if (m_pos.x < m_home_pos.x)
         return;
-    mPos.x = mHomePos.x;
-    ChangeState(DOSSUNBAR_STATE_WAIT_HOME);
+    m_pos.x = m_home_pos.x;
+    change_state(DOSSUNBAR_STATE_WAIT_HOME);
 }
 
-void daObjBk_Dossunbar_c::EnterWaitHome() {
-    mStateTimer = OBJ_BK_DOSSUNBAR_ENTER_WAIT_HOME_STATE_TIMER_FRAMES;
+void daObjBk_Dossunbar_c::enter_wait_home() {
+    m_state_timer = OBJ_BK_DOSSUNBAR_ENTER_WAIT_HOME_STATE_TIMER_FRAMES;
 }
 
-void daObjBk_Dossunbar_c::ExecuteWaitHome() {
-    mStateTimer -= 1;
-    if (mStateTimer > 0)
+void daObjBk_Dossunbar_c::execute_wait_home() {
+    m_state_timer -= 1;
+    if (m_state_timer > 0)
         return;
-    ChangeState(DOSSUNBAR_STATE_TRAVEL_OUT);
+    change_state(DOSSUNBAR_STATE_TRAVEL_OUT);
 }
 
-void daObjBk_Dossunbar_c::EnterTravelOut() {
-    mSpeed.x = -FX32_CONST(20);
-    Sound::PlayBank3(NCS_SE_SCT_OSHIDASHI, mCamSpacePos);
+void daObjBk_Dossunbar_c::enter_travel_out() {
+    m_speed.x = -FX32_CONST(20);
+    Sound::play_bank3(NCS_SE_SCT_OSHIDASHI, m_cam_space_pos);
 }
 
-void daObjBk_Dossunbar_c::ExecuteTravelOut() {
-    UpdatePosWithOnlySpeed(0);
-    int v = mHomePos.x - FX32_CONST(490);
-    if (mPos.x > v)
+void daObjBk_Dossunbar_c::execute_travel_out() {
+    update_pos_with_only_speed(0);
+    int v = m_home_pos.x - FX32_CONST(490);
+    if (m_pos.x > v)
         return;
-    mPos.x = v;
-    ChangeState(DOSSUNBAR_STATE_WAIT_OUT);
+    m_pos.x = v;
+    change_state(DOSSUNBAR_STATE_WAIT_OUT);
 }
 
-void daObjBk_Dossunbar_c::OnHitByMegaChar(daPly_c &player) {
-    player.IncMegaKillCount();
-    Kill();
+void daObjBk_Dossunbar_c::on_hit_by_mega_char(daPly_c &player) {
+    player.inc_mega_kill_count();
+    kill();
 }
 
-void daObjBk_Dossunbar_c::Kill() {
+void daObjBk_Dossunbar_c::kill() {
     Vector3 pos;
-    Vector3 dustPos;
-    pos.x = mPos.x;
-    pos.y = mPos.y;
-    pos.z = mPos.z;
+    Vector3 dust_pos;
+    pos.x = m_pos.x;
+    pos.y = m_pos.y;
+    pos.z = m_pos.z;
     pos.y += FX32_CONST(200);
-    Particle::System::NewSimple(kPtclDossunbarBreak, pos.x, pos.y, pos.z);
-    dustPos.x = pos.x;
-    dustPos.y = pos.y;
-    dustPos.z = pos.z;
-    PoofDustAt(dustPos);
-    Sound::PlayBank3(NCS_SE_SCT_BLOCK_BURST, mCamSpacePos);
-    MarkForDestruction();
+    Particle::System::new_simple(PTCL_DOSSUNBAR_BREAK, pos.x, pos.y, pos.z);
+    dust_pos.x = pos.x;
+    dust_pos.y = pos.y;
+    dust_pos.z = pos.z;
+    poof_dust_at(dust_pos);
+    Sound::play_bank3(NCS_SE_SCT_BLOCK_BURST, m_cam_space_pos);
+    mark_for_destruction();
 }
 
-enum daObjBk_Dossunbar_c_AssetId {
+enum DaObjBkDossunbarCAssetId {
     ASSET_BK_DOSSUNBAR_L_BMD = 0x058b,
     ASSET_BK_DOSSUNBAR_L_KCL = 0x058c,
     ASSET_BK_DOSSUNBAR_S_BMD = 0x058d,
     ASSET_BK_DOSSUNBAR_S_KCL = 0x058e
 };
 
-ModelFile gBkDossunbarSModelFile(ASSET_BK_DOSSUNBAR_S_BMD);
-ClsnFile gBkDossunbarSCollisionFile(ASSET_BK_DOSSUNBAR_S_KCL);
-ModelFile gBkDossunbarLModelFile(ASSET_BK_DOSSUNBAR_L_BMD);
-ClsnFile gBkDossunbarLCollisionFile(ASSET_BK_DOSSUNBAR_L_KCL);
-extern struct CLPS_Block sObjBkDossunbarClps0;
-extern struct CLPS_Block sObjBkDossunbarClps1;
+ModelFile g_bk_dossunbar_s_model_file(ASSET_BK_DOSSUNBAR_S_BMD);
+ClsnFile g_bk_dossunbar_s_collision_file(ASSET_BK_DOSSUNBAR_S_KCL);
+ModelFile g_bk_dossunbar_l_model_file(ASSET_BK_DOSSUNBAR_L_BMD);
+ClsnFile g_bk_dossunbar_l_collision_file(ASSET_BK_DOSSUNBAR_L_KCL);
+extern struct CLPSBlock s_obj_bk_dossunbar_clps0;
+extern struct CLPSBlock s_obj_bk_dossunbar_clps1;
 
-SharedFilePtr *sBkDossunbarFiles[6] = {
-    &gBkDossunbarSModelFile, &gBkDossunbarSCollisionFile, (SharedFilePtr *)&sObjBkDossunbarClps0,
-    &gBkDossunbarLModelFile, &gBkDossunbarLCollisionFile, (SharedFilePtr *)&sObjBkDossunbarClps1,
+SharedFilePtr *s_bk_dossunbar_files[6] = {
+    &g_bk_dossunbar_s_model_file, &g_bk_dossunbar_s_collision_file, (SharedFilePtr *)&s_obj_bk_dossunbar_clps0,
+    &g_bk_dossunbar_l_model_file, &g_bk_dossunbar_l_collision_file, (SharedFilePtr *)&s_obj_bk_dossunbar_clps1,
 };
 
-StateEntry sBkDossunbarEnterStates[7] = {
-    sBkDossunbarEnterWaitOutPmf, sBkDossunbarEnterEaseToMidPmf, sBkDossunbarEnterWaitMidPmf, sBkDossunbarEnterEaseHomePmf,
-    sBkDossunbarEnterCoastHomePmf, sBkDossunbarEnterWaitHomePmf, sBkDossunbarEnterTravelOutPmf,
+StateEntry s_bk_dossunbar_enter_states[7] = {
+    s_bk_dossunbar_enter_wait_out_pmf, s_bk_dossunbar_enter_ease_to_mid_pmf, s_bk_dossunbar_enter_wait_mid_pmf, s_bk_dossunbar_enter_ease_home_pmf,
+    s_bk_dossunbar_enter_coast_home_pmf, s_bk_dossunbar_enter_wait_home_pmf, s_bk_dossunbar_enter_travel_out_pmf,
 };
-StateEntry sBkDossunbarExecuteStates[7] = {
-    sBkDossunbarExecuteWaitOutPmf, sBkDossunbarExecuteEaseToMidPmf, sBkDossunbarExecuteWaitMidPmf, sBkDossunbarExecuteEaseHomePmf,
-    sBkDossunbarExecuteCoastHomePmf, sBkDossunbarExecuteWaitHomePmf, sBkDossunbarExecuteTravelOutPmf,
+StateEntry s_bk_dossunbar_execute_states[7] = {
+    s_bk_dossunbar_execute_wait_out_pmf, s_bk_dossunbar_execute_ease_to_mid_pmf, s_bk_dossunbar_execute_wait_mid_pmf, s_bk_dossunbar_execute_ease_home_pmf,
+    s_bk_dossunbar_execute_coast_home_pmf, s_bk_dossunbar_execute_wait_home_pmf, s_bk_dossunbar_execute_travel_out_pmf,
 };

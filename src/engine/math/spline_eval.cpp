@@ -7,7 +7,7 @@
 
 #define TERM(p, w) ((FX_MUL(p, w) + 8) >> 4)
 
-int Slope_IsSteep(unsigned int sel, int normalY) {
+int slope_is_steep(unsigned int sel, int normal_y) {
     int threshold;
     switch (sel) {
     case 4:
@@ -27,10 +27,10 @@ int Slope_IsSteep(unsigned int sel, int normalY) {
         threshold = 0xf08;
         break;
     }
-    return normalY <= threshold;
+    return normal_y <= threshold;
 }
 
-int Slope_GetSlideLossFactor(int sel) {
+int slope_get_slide_loss_factor(int sel) {
     switch (sel) {
     case 4:
     case 5:
@@ -46,7 +46,7 @@ int Slope_GetSlideLossFactor(int sel) {
     }
 }
 
-int Slope_GetSlideAccel(int sel) {
+int slope_get_slide_accel(int sel) {
     switch (sel) {
     case 4:
     case 5:
@@ -62,13 +62,13 @@ int Slope_GetSlideAccel(int sel) {
     }
 }
 
-void EvaluateCubicSpline(Vector3 *out, s32 t, Vector3 *p0, Vector3 *p1, Vector3 *p2, Vector3 *p3) {
-    s32 halfT3, rest;
+void evaluate_cubic_spline(Vector3 *out, s32 t, Vector3 *p0, Vector3 *p1, Vector3 *p2, Vector3 *p3) {
+    s32 half_t3, rest;
     s32 t16, u, u16;
-    s32 tSq, tCube, uSq, uCube;
+    s32 t_sq, t_cube, u_sq, u_cube;
     s32 w0, w1, w2, w3;
 
-    if (Vec3_Equal(p0, p1) != 0 && Vec3_Equal(p1, p2) != 0 && Vec3_Equal(p2, p3) != 0) {
+    if (vec3_equal(p0, p1) != 0 && vec3_equal(p1, p2) != 0 && vec3_equal(p2, p3) != 0) {
         out->x = p0->x;
         out->y = p0->y;
         out->z = p0->z;
@@ -77,18 +77,18 @@ void EvaluateCubicSpline(Vector3 *out, s32 t, Vector3 *p0, Vector3 *p1, Vector3 
     if (t > FX32_ONE)
         t = FX32_ONE;
     t16 = t << 4;
-    tSq = FX_MUL(t16, t);
+    t_sq = FX_MUL(t16, t);
     u = FX32_ONE - t;
-    tCube = FX_MUL(tSq, t);
+    t_cube = FX_MUL(t_sq, t);
     u16 = u << 4;
-    uSq = FX_MUL(u16, u);
-    uCube = FX_MUL(uSq, u);
-    halfT3 = (tCube + 1) >> 1;
-    w0 = FX_Div(uCube, FX32_CONST(6));
-    w3 = FX_Div(tCube, FX32_CONST(6));
-    rest = ((tSq + 1) >> 1) - halfT3;
+    u_sq = FX_MUL(u16, u);
+    u_cube = FX_MUL(u_sq, u);
+    half_t3 = (t_cube + 1) >> 1;
+    w0 = FX_Div(u_cube, FX32_CONST(6));
+    w3 = FX_Div(t_cube, FX32_CONST(6));
+    rest = ((t_sq + 1) >> 1) - half_t3;
     w2 = (rest + ((t16 + 1) >> 1)) + SPLINE_ONE_SIXTH_FX16;
-    w1 = (halfT3 - tSq) + SPLINE_FOUR_SIXTHS_FX16;
+    w1 = (half_t3 - t_sq) + SPLINE_FOUR_SIXTHS_FX16;
 
     out->x = TERM(p0->x, w0) + TERM(p1->x, w1) + TERM(p2->x, w2) + TERM(p3->x, w3);
     out->y = TERM(p0->y, w0) + TERM(p1->y, w1) + TERM(p2->y, w2) + TERM(p3->y, w3);

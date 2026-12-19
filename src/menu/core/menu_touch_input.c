@@ -4,31 +4,31 @@
 #include "menu/core/menu_memory.h"
 #include "menu/core/menu_touch_input.h"
 
-Ov007Touch *Touch_Create(void) {
-    Ov007Touch *t = (Ov007Touch *)MenuMem_Alloc(gTouchHeapName, sizeof(Ov007Touch));
-    Touch_Reset(t);
+Ov007Touch *touch_create(void) {
+    Ov007Touch *t = (Ov007Touch *)menu_mem_alloc(g_touch_heap_name, sizeof(Ov007Touch));
+    touch_reset(t);
     return t;
 }
 
-void Touch_Reset(Ov007Touch *t) {
-    t->heldFrames = 0;
-    t->releasedFrames = 0;
+void touch_reset(Ov007Touch *t) {
+    t->held_frames = 0;
+    t->released_frames = 0;
     t->countdown = 0;
-    t->pressY = 0;
-    t->pressX = t->pressY;
-    t->releaseY = 0;
-    t->releaseX = t->releaseY;
-    t->dragY = 0;
-    t->dragX = t->dragY;
+    t->press_y = 0;
+    t->press_x = t->press_y;
+    t->release_y = 0;
+    t->release_x = t->release_y;
+    t->drag_y = 0;
+    t->drag_x = t->drag_y;
     t->flags = 0;
     t->pad_40 = -1;
 }
 
-void Touch_Destroy(void *p) {
-    MenuMem_Free(p);
+void touch_destroy(void *p) {
+    menu_mem_free(p);
 }
 
-void Touch_Update(Ov007Touch *a, TPData *b) {
+void touch_update(Ov007Touch *a, TPData *b) {
     a->prev = a->cur;
     a->cur = a->raw;
     if (b == 0) {
@@ -67,30 +67,30 @@ void Touch_Update(Ov007Touch *a, TPData *b) {
     }
 
     if (a->cur.touch != 0) {
-        a->lastDown = a->cur;
+        a->last_down = a->cur;
         if (a->prev.touch == 0) {
-            a->pressX = a->cur.x;
-            a->pressY = a->cur.y;
-            a->heldFrames = 0;
-            a->dragY = 0;
-            a->dragX = a->dragY;
+            a->press_x = a->cur.x;
+            a->press_y = a->cur.y;
+            a->held_frames = 0;
+            a->drag_y = 0;
+            a->drag_x = a->drag_y;
             a->pad_40 = -1;
-            a->deltaY = 0;
-            a->deltaX = a->deltaY;
+            a->delta_y = 0;
+            a->delta_x = a->delta_y;
         } else {
-            a->heldFrames += 1;
-            a->dragX = a->cur.x - a->pressX;
-            a->dragY = a->cur.y - a->pressY;
-            a->deltaX = a->cur.x - a->prev.x;
-            a->deltaY = a->cur.y - a->prev.y;
+            a->held_frames += 1;
+            a->drag_x = a->cur.x - a->press_x;
+            a->drag_y = a->cur.y - a->press_y;
+            a->delta_x = a->cur.x - a->prev.x;
+            a->delta_y = a->cur.y - a->prev.y;
         }
     } else {
         if (a->prev.touch == 0) {
-            a->releasedFrames += 1;
+            a->released_frames += 1;
         } else {
-            a->releasedFrames = 0;
-            a->releaseX = a->cur.x;
-            a->releaseY = a->cur.y;
+            a->released_frames = 0;
+            a->release_x = a->cur.x;
+            a->release_y = a->cur.y;
         }
     }
 
@@ -99,4 +99,4 @@ void Touch_Update(Ov007Touch *a, TPData *b) {
         a->countdown = 0;
 }
 
-char gTouchHeapName[] = "touch_panel";
+char g_touch_heap_name[] = "touch_panel";

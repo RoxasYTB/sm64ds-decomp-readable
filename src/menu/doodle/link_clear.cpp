@@ -3,19 +3,19 @@
 #include "menu/core/menu_memory.h"
 #include "menu/doodle/doodle.h"
 
-Ov007Link *Link_Create(void) {
-    Ov007Link *link = (Ov007Link *)MenuMem_Alloc(0, sizeof(Ov007Link));
-    Link_Clear(link);
+Ov007Link *link_create(void) {
+    Ov007Link *link = (Ov007Link *)menu_mem_alloc(0, sizeof(Ov007Link));
+    link_clear(link);
     return link;
 }
 
 #pragma long_calls on
-void Link_Free(void *block) {
-    MenuMem_Free(block);
+void link_free(void *block) {
+    menu_mem_free(block);
 }
 #pragma long_calls off
 
-void Link_Clear(void *link) {
+void link_clear(void *link) {
     volatile int li = 0;
     MI_CpuFill32(link, li, sizeof(Ov007Link));
 }

@@ -5,11 +5,11 @@
 struct dFdDummy_c : dFdColor_c {
     dFdDummy_c();
     virtual ~dFdDummy_c();
-    virtual void AdvanceFade();
-    virtual int SetBackwardTime(u32 frames, u32);
-    virtual int SetForwardTime(u32 frames, u32);
+    virtual void advance_fade();
+    virtual int set_backward_time(u32 frames, u32);
+    virtual int set_forward_time(u32 frames, u32);
 };
 
-typedef char dFdDummy_c_size_must_be_0x10[sizeof(dFdDummy_c) == 0x10 ? 1 : -1];
+typedef char DFdDummyCSizeMustBe0x10[sizeof(dFdDummy_c) == 0x10 ? 1 : -1];
 
 #endif

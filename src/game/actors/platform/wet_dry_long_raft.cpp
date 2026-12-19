@@ -1,63 +1,63 @@
-enum d_a_obj_wc_obj06_AssetId { ASSET_WC_OBJ06_BMD = 0x06d5, ASSET_WC_OBJ06_KCL = 0x06d6 };
+enum DAObjWcObj06AssetId { ASSET_WC_OBJ06_BMD = 0x06d5, ASSET_WC_OBJ06_KCL = 0x06d6 };
 
 #include "game/actors/platform/wet_dry_long_raft.h"
 #include "engine/collision/terrain_query_ray.h"
 #include "engine/file/shared_file_ref.h"
 
-extern ModelFile gWcObj06ModelFile;
-extern ClsnFile gWcObj06CollisionFile;
+extern ModelFile g_wc_obj06_model_file;
+extern ClsnFile g_wc_obj06_collision_file;
 
-extern CLPS_Block sObjWcObj06Clps;
+extern CLPSBlock s_obj_wc_obj06_clps;
 
-daObjFloatBoard_c_Resources sWcObj06Resources = {
-    &gWcObj06ModelFile,
-    &gWcObj06CollisionFile,
-    &sObjWcObj06Clps,
+DaObjFloatBoardCResources s_wc_obj06_resources = {
+    &g_wc_obj06_model_file,
+    &g_wc_obj06_collision_file,
+    &s_obj_wc_obj06_clps,
 };
 
 enum {
-    kRayStartAbove = 0x14000
+    RAY_START_ABOVE = 0x14000
 };
 
-daObjWcObj06_c *daObjWcObj06_c_classInit() {
+daObjWcObj06_c *da_obj_wc_obj06_c_class_init() {
     return new daObjWcObj06_c();
 }
 
-int daObjWcObj06_c::InitResources() {
+int daObjWcObj06_c::init_resources() {
     Vector3 start, end;
-    int waterY;
+    int water_y;
     int x, y, z;
 
-    if (InitResourcesFrom(&sWcObj06Resources) != 0) {
-        waterY = GetWaterHeightWDW();
-        if (mPos.y > waterY) {
+    if (init_resources_from(&s_wc_obj06_resources) != 0) {
+        water_y = get_water_height_wdw();
+        if (m_pos.y > water_y) {
             dBgCh_Lin line;
-            x = mPos.x;
+            x = m_pos.x;
             end.x = x;
-            y = mPos.y;
+            y = m_pos.y;
             end.y = y;
-            z = mPos.z;
+            z = m_pos.z;
             start.y = y;
             end.z = z;
             start.x = x;
             start.z = z;
-            start.y = y + kRayStartAbove;
-            end.y = waterY;
-            line.SetObjAndLine(start, end, this);
-            if (line.DetectClsn() == 0) {
-                mPos.y = waterY;
+            start.y = y + RAY_START_ABOVE;
+            end.y = water_y;
+            line.set_obj_and_line(start, end, this);
+            if (line.detect_clsn() == 0) {
+                m_pos.y = water_y;
             } else {
-                Vector3 hit = line.GetClsnPos();
-                mPos.y = hit.y;
+                Vector3 hit = line.get_clsn_pos();
+                m_pos.y = hit.y;
             }
         }
-        mRestPosX = mPos.x;
-        mWaterY = mPos.y;
-        mRestPosZ = mPos.z;
+        m_rest_pos_x = m_pos.x;
+        m_water_y = m_pos.y;
+        m_rest_pos_z = m_pos.z;
         return 1;
     }
     return 0;
 }
 
-ModelFile gWcObj06ModelFile(ASSET_WC_OBJ06_BMD);
-ClsnFile gWcObj06CollisionFile(ASSET_WC_OBJ06_KCL);
+ModelFile g_wc_obj06_model_file(ASSET_WC_OBJ06_BMD);
+ClsnFile g_wc_obj06_collision_file(ASSET_WC_OBJ06_KCL);

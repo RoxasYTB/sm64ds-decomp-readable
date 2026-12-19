@@ -5,23 +5,23 @@
 #include "engine/collision/hitbox_actor.h"
 
 struct daObjKinokoTag_c : dActor_c {
-    dCcAc_c mMovingCylinderClsn;
-    u8 mHasLinkedPile;
-    u8 mGroupId;
-    u8 mHasMatchingTag;
-    u8 mSearchedForPile;
-    u8 mLinkedPileGone;
+    dCcAc_c m_moving_cylinder_clsn;
+    u8 m_has_linked_pile;
+    u8 m_group_id;
+    u8 m_has_matching_tag;
+    u8 m_searched_for_pile;
+    u8 m_linked_pile_gone;
 
     virtual ~daObjKinokoTag_c() {}
 
-    virtual s32 InitResources();
-    virtual s32 CleanupResources();
+    virtual s32 init_resources();
+    virtual s32 cleanup_resources();
     virtual s32 Behavior();
 
-    void SpawnMegaMushroom();
-    void TrySpawnMegaMushroom();
+    void spawn_mega_mushroom();
+    void try_spawn_mega_mushroom();
 };
 
-typedef char daObjKinokoTag_c_size_must_be_0x110[sizeof(daObjKinokoTag_c) == 0x110 ? 1 : -1];
+typedef char DaObjKinokoTagCSizeMustBe0x110[sizeof(daObjKinokoTag_c) == 0x110 ? 1 : -1];
 
 #endif

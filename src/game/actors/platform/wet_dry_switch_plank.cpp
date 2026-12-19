@@ -1,4 +1,4 @@
-enum d_a_obj_wc_obj04_AssetId { ASSET_WC_OBJ04_BMD = 0x06d1, ASSET_WC_OBJ04_KCL = 0x06d2 };
+enum DAObjWcObj04AssetId { ASSET_WC_OBJ04_BMD = 0x06d1, ASSET_WC_OBJ04_KCL = 0x06d2 };
 
 #include "game/game_common.h"
 #include "game/actors/platform/wet_dry_switch_plank.h"
@@ -12,59 +12,59 @@ enum d_a_obj_wc_obj04_AssetId { ASSET_WC_OBJ04_BMD = 0x06d1, ASSET_WC_OBJ04_KCL 
 
 #define OBJ_WC_OBJ04_CLSN_SCALE 0x199
 
-extern ModelFile gWcObj04ModelFile;
-extern ClsnFile gWcObj04CollisionFile;
+extern ModelFile g_wc_obj04_model_file;
+extern ClsnFile g_wc_obj04_collision_file;
 
-extern CLPS_Block sObjWcObj04Clps;
+extern CLPSBlock s_obj_wc_obj04_clps;
 
-daObjWc_Obj04_c *daObjWc_Obj04_c_classInit() {
+daObjWc_Obj04_c *da_obj_wc_obj04_c_class_init() {
     return new daObjWc_Obj04_c();
 }
 
-int daObjWc_Obj04_c::InitResources() {
-    mModel2.SetFile(dExtSimpleModel_c::LoadFile(gWcObj04ModelFile), 1, -1);
-    UpdateModelMatrix();
-    UpdateClsnMatrix();
+int daObjWc_Obj04_c::init_resources() {
+    m_model2.set_file(dExtSimpleModel_c::load_file(g_wc_obj04_model_file), 1, -1);
+    update_model_matrix();
+    update_clsn_matrix();
     {
-        KCL_File *kcl = dBgW_Kc::LoadFile(gWcObj04CollisionFile);
-        mMeshCollider.SetFile(kcl, mClsnMat2, OBJ_WC_OBJ04_CLSN_SCALE, mAngle.y, sObjWcObj04Clps);
+        KCLFile *kcl = dBgW_Kc::load_file(g_wc_obj04_collision_file);
+        m_mesh_collider.set_file(kcl, m_clsn_mat2, OBJ_WC_OBJ04_CLSN_SCALE, m_angle.y, s_obj_wc_obj04_clps);
     }
-    mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
-    mState = 0;
-    mStateTimer = 0;
-    mVisible = 0;
+    m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_with_transform);
+    m_state = 0;
+    m_state_timer = 0;
+    m_visible = 0;
     mEventID = (u8)(param1 & OBJ_WC_OBJ04_EVENT_ID_PARAM_MASK);
     return 1;
 }
 
 int daObjWc_Obj04_c::Behavior() {
-    mMeshCollider.SetClipRadius(FX32_CONST(256));
+    m_mesh_collider.set_clip_radius(FX32_CONST(256));
 
-    switch (mState) {
+    switch (m_state) {
     case 0:
-        if (Event::GetBit(mEventID) == 0)
+        if (Event::get_bit(mEventID) == 0)
             break;
 
-        mState++;
+        m_state++;
 
-        mStateTimer = 0;
-        mVisible = 1;
+        m_state_timer = 0;
+        m_visible = 1;
 
-        mMeshCollider.Enable(this);
-        UpdateClsnMatrix();
-        mMeshCollider.Transform(mClsnMat2, mAngle.y);
+        m_mesh_collider.Enable(this);
+        update_clsn_matrix();
+        m_mesh_collider.Transform(m_clsn_mat2, m_angle.y);
         break;
 
     case 1: {
-        if (mStateTimer > OBJ_WC_OBJ04_BEHAVIOR_STATE_TIMER_FRAMES_LIMIT) {
-            mVisible = mStateTimer & 1;
+        if (m_state_timer > OBJ_WC_OBJ04_BEHAVIOR_STATE_TIMER_FRAMES_LIMIT) {
+            m_visible = m_state_timer & 1;
         }
-        mStateTimer++;
-        if (Event::GetBit(mEventID) != 0)
+        m_state_timer++;
+        if (Event::get_bit(mEventID) != 0)
             break;
-        mMeshCollider.Disable();
-        mState = 0;
-        mVisible = 0;
+        m_mesh_collider.disable();
+        m_state = 0;
+        m_visible = 0;
         break;
     }
     }
@@ -73,38 +73,38 @@ int daObjWc_Obj04_c::Behavior() {
 }
 
 int daObjWc_Obj04_c::Render() {
-    if (mVisible != 0) {
-        mModel2.Render(0);
+    if (m_visible != 0) {
+        m_model2.Render(0);
     }
     return 1;
 }
 
-int daObjWc_Obj04_c::CleanupResources() {
-    if (mMeshCollider.IsEnabled()) {
-        mMeshCollider.Disable();
+int daObjWc_Obj04_c::cleanup_resources() {
+    if (m_mesh_collider.is_enabled()) {
+        m_mesh_collider.disable();
     }
-    gWcObj04ModelFile.Release();
-    gWcObj04CollisionFile.Release();
+    g_wc_obj04_model_file.Release();
+    g_wc_obj04_collision_file.Release();
     return 1;
 }
 
-void daObjWc_Obj04_c::UpdateModelMatrix() {
-    Matrix4x3_FromRotationY(&mModel2.mat4x3, mAngle.y);
-    mModel2.mat4x3.t.x = mPos.x >> 3;
-    mModel2.mat4x3.t.y = mPos.y >> 3;
-    mModel2.mat4x3.t.z = mPos.z >> 3;
+void daObjWc_Obj04_c::update_model_matrix() {
+    matrix4_x3_from_rotation_y(&m_model2.mat4x3, m_angle.y);
+    m_model2.mat4x3.t.x = m_pos.x >> 3;
+    m_model2.mat4x3.t.y = m_pos.y >> 3;
+    m_model2.mat4x3.t.z = m_pos.z >> 3;
 }
 
-void daObjWc_Obj04_c::UpdateClsnMatrix() {
-    Matrix4x3_FromRotationY(&mClsnMat2, mAngle.y);
-    mClsnMat2.t.x = mPos.x;
-    mClsnMat2.t.y = mPos.y;
-    mClsnMat2.t.z = mPos.z;
+void daObjWc_Obj04_c::update_clsn_matrix() {
+    matrix4_x3_from_rotation_y(&m_clsn_mat2, m_angle.y);
+    m_clsn_mat2.t.x = m_pos.x;
+    m_clsn_mat2.t.y = m_pos.y;
+    m_clsn_mat2.t.z = m_pos.z;
 }
 
-ModelFile gWcObj04ModelFile(ASSET_WC_OBJ04_BMD);
-ClsnFile gWcObj04CollisionFile(ASSET_WC_OBJ04_KCL);
+ModelFile g_wc_obj04_model_file(ASSET_WC_OBJ04_BMD);
+ClsnFile g_wc_obj04_collision_file(ASSET_WC_OBJ04_KCL);
 
 extern "C" {
-u32 sWcObj04BssTail[5];
+u32 s_wc_obj04_bss_tail[5];
 }

@@ -3,7 +3,7 @@
 #include "nitro/gx/gx_3d_immediate_commands.h"
 #include "menu/core/menu.h"
 
-void Menu_Init3DEngine(void) {
+void menu_init3_d_engine(void) {
     G3X_AntiAlias(true);
     G3X_AlphaBlend(true);
     G3X_SetShading(GX_SHADING_TOON);

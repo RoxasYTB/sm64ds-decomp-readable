@@ -4,20 +4,20 @@
 #include "minigame/bingo_ball/bingo_ball_object.h"
 
 struct cMgSmartball_ana_c : cMgSmartball_object_c {
-    virtual void SaveSnapshot();
+    virtual void save_snapshot();
     virtual void Update();
-    virtual void RestoreInitial();
+    virtual void restore_initial();
     cMgSmartball_ana_c(dScMgSmartball_c *manager, int index, Vector2 pos);
     ~cMgSmartball_ana_c() {}
 
-    int  HasBall();
-    void Swallow();
+    int  has_ball();
+    void swallow();
 
-    u8 mHasBall;
-    u8 mServed;        
-    s32 mRespawnTimer; 
+    u8 m_has_ball;
+    u8 m_served;        
+    s32 m_respawn_timer; 
 };
 
-typedef char cMgSmartball_ana_c_size_must_be_0x38[sizeof(cMgSmartball_ana_c) == 0x38 ? 1 : -1];
+typedef char CMgSmartballAnaCSizeMustBe0x38[sizeof(cMgSmartball_ana_c) == 0x38 ? 1 : -1];
 
 #endif

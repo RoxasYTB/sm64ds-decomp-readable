@@ -14,58 +14,58 @@
 struct SoundObjRow {
     s32 soundID;
     s32 volume;
-    u16 counterLimit;
+    u16 counter_limit;
     bool loop;
     u8 pad_0b;
 };
-typedef char SoundObjRow_size_must_be_0x0c[
+typedef char SoundObjRowSizeMustBe0x0c[
     sizeof(SoundObjRow) == 0x0c ? 1 : -1];
 
 struct SoundObjectCallbackOwner;
 
-typedef int (SoundObjectCallbackOwner::*SoundObjectCallback)(u16 *);
+typedef int (SoundObjectCallbackOwner::*sound_object_callback)(u16 *);
 
 extern "C" {
-extern SoundObjRow gSoundObjRows[];
-extern int gSubSoundID;
-extern int gMusicVolume;
-extern int gSubVolume;
+extern SoundObjRow g_sound_obj_rows[];
+extern int g_sub_sound_id;
+extern int g_music_volume;
+extern int g_sub_volume;
 }
 
-extern int PlayStarSound(dActor_c *actor, u16 *counter);
-int SoundObj_PlayRowSound(daSoundObj_c *self, u16 *counter);
-int SoundObj_PlayRowSoundLooped(daSoundObj_c *self, u16 *counter);
+extern int play_star_sound(dActor_c *actor, u16 *counter);
+int sound_obj_play_row_sound(daSoundObj_c *self, u16 *counter);
+int sound_obj_play_row_sound_looped(daSoundObj_c *self, u16 *counter);
 
 namespace Sound {
-int PlaySecretSound(dActor_c *actor, u16 *counter);
-int PlaySmallSecretSound(dActor_c *actor, u16 *counter);
+int play_secret_sound(dActor_c *actor, u16 *counter);
+int play_small_secret_sound(dActor_c *actor, u16 *counter);
 }
 
 struct SoundObjStarter {
     int func;
-    int thisAdjust;
+    int this_adjust;
 };
 
-SoundObjStarter sPlaySmallSecretSoundStarter = {(int)&Sound::PlaySmallSecretSound, 0};
-SoundObjStarter sSoundObjParam5Starter = {(int)&SoundObj_PlayRowSound, 0};
-SoundObjStarter sPlayStarSoundStarter = {(int)&PlayStarSound, 0};
-SoundObjStarter sSoundObjParam6Starter = {(int)&SoundObj_PlayRowSound, 0};
-SoundObjStarter sSoundObjParam4Starter = {(int)&SoundObj_PlayRowSoundLooped, 0};
-SoundObjStarter sSoundObjParam3Starter = {(int)&SoundObj_PlayRowSound, 0};
-SoundObjStarter sPlaySecretSoundStarter = {(int)&Sound::PlaySecretSound, 0};
+SoundObjStarter s_play_small_secret_sound_starter = {(int)&Sound::play_small_secret_sound, 0};
+SoundObjStarter s_sound_obj_param5_starter = {(int)&sound_obj_play_row_sound, 0};
+SoundObjStarter s_play_star_sound_starter = {(int)&play_star_sound, 0};
+SoundObjStarter s_sound_obj_param6_starter = {(int)&sound_obj_play_row_sound, 0};
+SoundObjStarter s_sound_obj_param4_starter = {(int)&sound_obj_play_row_sound_looped, 0};
+SoundObjStarter s_sound_obj_param3_starter = {(int)&sound_obj_play_row_sound, 0};
+SoundObjStarter s_play_secret_sound_starter = {(int)&Sound::play_secret_sound, 0};
 
-SoundObjectCallback sSoundObjStartersByParam[7] = {
-    *(SoundObjectCallback *)&sPlaySecretSoundStarter, *(SoundObjectCallback *)&sPlaySmallSecretSoundStarter,
-    *(SoundObjectCallback *)&sPlayStarSoundStarter, *(SoundObjectCallback *)&sSoundObjParam3Starter,
-    *(SoundObjectCallback *)&sSoundObjParam4Starter, *(SoundObjectCallback *)&sSoundObjParam5Starter,
-    *(SoundObjectCallback *)&sSoundObjParam6Starter,
+sound_object_callback s_sound_obj_starters_by_param[7] = {
+    *(sound_object_callback *)&s_play_secret_sound_starter, *(sound_object_callback *)&s_play_small_secret_sound_starter,
+    *(sound_object_callback *)&s_play_star_sound_starter, *(sound_object_callback *)&s_sound_obj_param3_starter,
+    *(sound_object_callback *)&s_sound_obj_param4_starter, *(sound_object_callback *)&s_sound_obj_param5_starter,
+    *(sound_object_callback *)&s_sound_obj_param6_starter,
 };
 
-daSoundObj_c *daSoundObj_c_classInit() {
+daSoundObj_c *da_sound_obj_c_class_init() {
     return new daSoundObj_c();
 }
 
-int daSoundObj_c::InitResources()
+int daSoundObj_c::init_resources()
 {
     dActor_c *actor;
     int current;
@@ -73,70 +73,70 @@ int daSoundObj_c::InitResources()
     if (param1 > SOUND_OBJ_LAST_ROW)
         return 0;
 
-    mSoundID = gSoundObjRows[param1].soundID;
-    mVolume = gSoundObjRows[param1].volume;
-    mCounterLimit = gSoundObjRows[param1].counterLimit;
-    mLoop = gSoundObjRows[param1].loop;
+    m_sound_id = g_sound_obj_rows[param1].soundID;
+    m_volume = g_sound_obj_rows[param1].volume;
+    m_counter_limit = g_sound_obj_rows[param1].counter_limit;
+    m_loop = g_sound_obj_rows[param1].loop;
 
     actor = 0;
-    current = gSubSoundID;
+    current = g_sub_sound_id;
 
     if (current == NCS_BGM_NAZO || current == NCS_BGM_HAPPY || current == NCS_BGM_STAR || current == NCS_BGM_DROPSTAR || current == NCS_BGM_VSDROPSTAR ||
         (current >= NCS_BGM_SLVSTAR1 && current <= NCS_BGM_SLVSTAR5) || current == NCS_BGM_VSCLEAR || current == NCS_BGM_CLEAR || current == NCS_BGM_FIRSTCAP || current == NCS_BGM_STAR)
 
     while (1) {
-        actor = FindWithActorID(ACTOR_SOUND_OBJ, actor);
+        actor = find_with_actor_id(ACTOR_SOUND_OBJ, actor);
         if (actor == 0)
             break;
         if (actor != this) {
-            actor->MarkForDestruction();
-            Sound::PlaySub(current, SOUND_VOLUME_MAX, 0, FX32_CONST(127), 0);
+            actor->mark_for_destruction();
+            Sound::play_sub(current, SOUND_VOLUME_MAX, 0, FX32_CONST(127), 0);
         }
     }
 
-    mCounter = 0;
-    mAreaId = -1;
+    m_counter = 0;
+    m_area_id = -1;
     return 1;
 }
 
 int daSoundObj_c::Behavior()
 {
     SoundObjectCallbackOwner *owner = (SoundObjectCallbackOwner *)this;
-    int done = (owner->*sSoundObjStartersByParam[param1])(&mCounter);
-    if (done != 0 || mSoundID != gSubSoundID || (mCounter > SOUND_OBJ_MAX_QUIET_FRAMES && gSubVolume <= SOUND_VOLUME_MAX)) {
-        MarkForDestruction();
-        if (gSubSoundID != NCS_BGM_CLEAR) {
-            Sound::PlaySub(gSubSoundID, SOUND_VOLUME_MAX, 0, FX32_CONST(127), 0);
+    int done = (owner->*s_sound_obj_starters_by_param[param1])(&m_counter);
+    if (done != 0 || m_sound_id != g_sub_sound_id || (m_counter > SOUND_OBJ_MAX_QUIET_FRAMES && g_sub_volume <= SOUND_VOLUME_MAX)) {
+        mark_for_destruction();
+        if (g_sub_sound_id != NCS_BGM_CLEAR) {
+            Sound::play_sub(g_sub_sound_id, SOUND_VOLUME_MAX, 0, FX32_CONST(127), 0);
         }
     }
     if (param1 != SOUND_OBJ_ROW_KEEP_ON_LOUD_MUSIC) {
-        if (gMusicVolume < mVolume)
-            mCounter = mCounterLimit;
+        if (g_music_volume < m_volume)
+            m_counter = m_counter_limit;
     }
     return 1;
 }
 
-static const int kPoolDist = 0x8777;
+static const int POOL_DIST = 0x8777;
 
-int SoundObj_PlayRowSound(daSoundObj_c *self, u16 *counter) {
-    if (*counter < self->mCounterLimit - SOUND_OBJ_FADE_OUT_FRAMES) {
-        int vol = self->mVolume;
-        Sound::PlaySub(self->mSoundID, vol, SOUND_VOLUME_MAX, (SOUND_VOLUME_MAX - vol) << 12, self->mLoop);
+int sound_obj_play_row_sound(daSoundObj_c *self, u16 *counter) {
+    if (*counter < self->m_counter_limit - SOUND_OBJ_FADE_OUT_FRAMES) {
+        int vol = self->m_volume;
+        Sound::play_sub(self->m_sound_id, vol, SOUND_VOLUME_MAX, (SOUND_VOLUME_MAX - vol) << 12, self->m_loop);
         *counter += 1;
-    } else if (Sound::PlaySub(self->mSoundID, SOUND_VOLUME_MAX, 0, kPoolDist, self->mLoop)) {
+    } else if (Sound::play_sub(self->m_sound_id, SOUND_VOLUME_MAX, 0, POOL_DIST, self->m_loop)) {
         return 1;
     }
     return 0;
 }
 
-int SoundObj_PlayRowSoundLooped(daSoundObj_c *self, u16 *counter) {
-    if (counter[0] < self->mCounterLimit) {
-        int vol = self->mVolume;
-        if (Sound::PlaySub(self->mSoundID, vol, SOUND_VOLUME_MAX, ((SOUND_VOLUME_MAX - vol) << 12) / SOUND_OBJ_LOOP_FADE_DIVISOR, 1) != 0)
-            self->mCounterLimit = 1;
+int sound_obj_play_row_sound_looped(daSoundObj_c *self, u16 *counter) {
+    if (counter[0] < self->m_counter_limit) {
+        int vol = self->m_volume;
+        if (Sound::play_sub(self->m_sound_id, vol, SOUND_VOLUME_MAX, ((SOUND_VOLUME_MAX - vol) << 12) / SOUND_OBJ_LOOP_FADE_DIVISOR, 1) != 0)
+            self->m_counter_limit = 1;
         counter[0]++;
-    } else if (self->mCounterLimit == 0) {
-        if (Sound::PlaySub(self->mSoundID, SOUND_VOLUME_MAX, 0, FX32_CONST(12.7), 1) != 0)
+    } else if (self->m_counter_limit == 0) {
+        if (Sound::play_sub(self->m_sound_id, SOUND_VOLUME_MAX, 0, FX32_CONST(12.7), 1) != 0)
             return 1;
     }
     return 0;

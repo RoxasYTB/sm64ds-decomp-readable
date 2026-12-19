@@ -1,4 +1,4 @@
-enum d_a_obj_fm_battan_AssetId { ASSET_FM_BATTAN_BMD = 0x0616, ASSET_FM_BATTAN_KCL = 0x0617 };
+enum DAObjFmBattanAssetId { ASSET_FM_BATTAN_BMD = 0x0616, ASSET_FM_BATTAN_KCL = 0x0617 };
 
 #include "game/actors/object/squasher.h"
 #include "game/actor/spawn_params.h"
@@ -22,135 +22,135 @@ enum d_a_obj_fm_battan_AssetId { ASSET_FM_BATTAN_BMD = 0x0616, ASSET_FM_BATTAN_K
 
 #define OBJ_FM_BATTAN_SHADOW_ALPHA 15
 
-extern CLPS_Block sFmBattanClpsBlock;
+extern CLPSBlock s_fm_battan_clps_block;
 
-ModelFile gFmBattanModelFile(ASSET_FM_BATTAN_BMD);
-ClsnFile gFmBattanCollisionFile(ASSET_FM_BATTAN_KCL);
+ModelFile g_fm_battan_model_file(ASSET_FM_BATTAN_BMD);
+ClsnFile g_fm_battan_collision_file(ASSET_FM_BATTAN_KCL);
 
-daObjFm_Battan_c *daObjFm_Battan_c_classInit() {
+daObjFm_Battan_c *da_obj_fm_battan_c_class_init() {
     return new daObjFm_Battan_c();
 }
 
-extern "C" SpawnInfo<daObjFm_Battan_c> g_profile_FM_BATTAN = {
-    daObjFm_Battan_c_classInit, 0x0054, 0x0124, 0x02000000, 0, 0x00500000, 0x01000000, 0x01000000};
+extern "C" SpawnInfo<daObjFm_Battan_c> g_profile_fm_battan = {
+    da_obj_fm_battan_c_class_init, 0x0054, 0x0124, 0x02000000, 0, 0x00500000, 0x01000000, 0x01000000};
 
-int daObjFm_Battan_c::InitResources() {
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(gFmBattanModelFile), 1, -1);
-    mShadowModel.InitCuboid();
-    UpdateModelTransform();
-    UpdateClsnPosAndRot();
+int daObjFm_Battan_c::init_resources() {
+    m_model.set_file(dExtSimpleModel_c::load_file(g_fm_battan_model_file), 1, -1);
+    m_shadow_model.init_cuboid();
+    update_model_transform();
+    update_clsn_pos_and_rot();
 
-    KCL_File *file = dBgW_Kc::LoadFile(gFmBattanCollisionFile);
-    mMeshCollider.SetFile(file, mClsnMat, FX32_CONST(1.0), mAngle.y, sFmBattanClpsBlock);
-    mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
-    mMeshCollider.Enable(this);
+    KCLFile *file = dBgW_Kc::load_file(g_fm_battan_collision_file);
+    m_mesh_collider.set_file(file, m_clsn_mat, FX32_CONST(1.0), m_angle.y, s_fm_battan_clps_block);
+    m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_with_transform);
+    m_mesh_collider.Enable(this);
 
-    mAngVelX = 0;
-    mStateTimer = 0;
-    mState = 0;
+    m_ang_vel_x = 0;
+    m_state_timer = 0;
+    m_state = 0;
     return 1;
 }
 
 int daObjFm_Battan_c::Behavior() {
-    switch (mState) {
+    switch (m_state) {
     case BATTAN_STATE_WAIT_PLAYER:
-        if (DistToCPlayer() < FX32_CONST(1000)) {
-            mState++;
-            Sound::PlayBank3(NCS_SE_SCT_WALL_DOWN, mCamSpacePos);
+        if (dist_to_c_player() < FX32_CONST(1000)) {
+            m_state++;
+            Sound::play_bank3(NCS_SE_SCT_WALL_DOWN, m_cam_space_pos);
         }
         break;
 
     case BATTAN_STATE_TIP_DOWN:
-        mAngVelX -= OBJ_FM_BATTAN_DOWN_ACCEL;
-        if (mAngVelX <= -FX32_CONST(1.0))
-            mAngVelX = -DEG(22.5);
-        mAngle.x += mAngVelX;
-        if (mAngle.x <= -DEG(90)) {
+        m_ang_vel_x -= OBJ_FM_BATTAN_DOWN_ACCEL;
+        if (m_ang_vel_x <= -FX32_CONST(1.0))
+            m_ang_vel_x = -DEG(22.5);
+        m_angle.x += m_ang_vel_x;
+        if (m_angle.x <= -DEG(90)) {
             Vector3 offset;
             Vector3 pos;
-            Vector3 dustPos;
+            Vector3 dust_pos;
 
-            mAngle.x = -DEG(90);
-            mAngVelX = 0;
-            mStateTimer = 0;
+            m_angle.x = -DEG(90);
+            m_ang_vel_x = 0;
+            m_state_timer = 0;
 
-            pos = mPos;
-            Earthquake(pos, FX32_CONST(16384));
-            Sound::PlayBank3(NCS_SE_SCT_WALL_HIT, mCamSpacePos);
+            pos = m_pos;
+            earthquake(pos, FX32_CONST(16384));
+            Sound::play_bank3(NCS_SE_SCT_WALL_HIT, m_cam_space_pos);
 
-            offset.x = FX_MUL(FX_SinIdx((u16)mAngle.y >> 4), -OBJ_FM_BATTAN_DUST_OFFSET);
-            offset.z = FX_MUL(FX_CosIdx((u16)mAngle.y >> 4), -OBJ_FM_BATTAN_DUST_OFFSET);
-            VEC_Add(&offset, &mPos, &offset);
+            offset.x = FX_MUL(FX_SinIdx((u16)m_angle.y >> 4), -OBJ_FM_BATTAN_DUST_OFFSET);
+            offset.z = FX_MUL(FX_CosIdx((u16)m_angle.y >> 4), -OBJ_FM_BATTAN_DUST_OFFSET);
+            VEC_Add(&offset, &m_pos, &offset);
 
-            dustPos.x = offset.x;
-            dustPos.y = offset.y;
-            dustPos.z = offset.z;
-            SpawnBossLandingDust(&dustPos, 1);
-            mState++;
+            dust_pos.x = offset.x;
+            dust_pos.y = offset.y;
+            dust_pos.z = offset.z;
+            spawn_boss_landing_dust(&dust_pos, 1);
+            m_state++;
         }
         break;
 
     case BATTAN_STATE_LIE:
-        if (mStateTimer >= OBJ_FM_BATTAN_BEHAVIOR_STATE_TIMER_FRAMES_LIMIT) {
-            mAngVelX = OBJ_FM_BATTAN_RISE_SPEED;
-            mState++;
-            Sound::PlayBank3(NCS_SE_SCT_WALL_UP, mCamSpacePos);
+        if (m_state_timer >= OBJ_FM_BATTAN_BEHAVIOR_STATE_TIMER_FRAMES_LIMIT) {
+            m_ang_vel_x = OBJ_FM_BATTAN_RISE_SPEED;
+            m_state++;
+            Sound::play_bank3(NCS_SE_SCT_WALL_UP, m_cam_space_pos);
         } else {
-            mStateTimer++;
+            m_state_timer++;
         }
         break;
 
     case BATTAN_STATE_RISE:
-        mAngle.x += mAngVelX;
-        if (mAngle.x >= 0) {
-            mAngVelX = 0;
-            mAngle.x = 0;
-            mStateTimer = 0;
-            mState++;
+        m_angle.x += m_ang_vel_x;
+        if (m_angle.x >= 0) {
+            m_ang_vel_x = 0;
+            m_angle.x = 0;
+            m_state_timer = 0;
+            m_state++;
         }
         break;
 
     case BATTAN_STATE_WAIT_RESET:
-        if (mStateTimer >= OBJ_FM_BATTAN_BEHAVIOR_STATE_TIMER_FRAMES_LIMIT)
-            mState = 0;
+        if (m_state_timer >= OBJ_FM_BATTAN_BEHAVIOR_STATE_TIMER_FRAMES_LIMIT)
+            m_state = 0;
         else
-            mStateTimer++;
+            m_state_timer++;
         break;
     }
 
-    UpdateModelTransform();
-    UpdateClsnPosAndRot();
-    UpdateShadow();
+    update_model_transform();
+    update_clsn_pos_and_rot();
+    update_shadow();
     return 1;
 }
 
 int daObjFm_Battan_c::Render() {
-    mModel.Render(0);
+    m_model.Render(0);
     return 1;
 }
 
-int daObjFm_Battan_c::CleanupResources() {
-    mMeshCollider.Disable();
-    gFmBattanModelFile.Release();
-    gFmBattanCollisionFile.Release();
+int daObjFm_Battan_c::cleanup_resources() {
+    m_mesh_collider.disable();
+    g_fm_battan_model_file.Release();
+    g_fm_battan_collision_file.Release();
     return 1;
 }
 
-void daObjFm_Battan_c::UpdateModelTransform() {
-    Matrix4x3_FromRotationXYZExt(&mModel.mat4x3, mAngle.x, mAngle.y, mAngle.z);
-    mModel.mat4x3.t.x = mPos.x >> 3;
-    mModel.mat4x3.t.y = mPos.y >> 3;
-    mModel.mat4x3.t.z = mPos.z >> 3;
+void daObjFm_Battan_c::update_model_transform() {
+    matrix4_x3_from_rotation_xyz_ext(&m_model.mat4x3, m_angle.x, m_angle.y, m_angle.z);
+    m_model.mat4x3.t.x = m_pos.x >> 3;
+    m_model.mat4x3.t.y = m_pos.y >> 3;
+    m_model.mat4x3.t.z = m_pos.z >> 3;
 }
 
-void daObjFm_Battan_c::UpdateShadow() {
-    int tableIndex = (u16)mAngle.x >> 4;
-    int sinX = FX_SinIdx(tableIndex);
+void daObjFm_Battan_c::update_shadow() {
+    int table_index = (u16)m_angle.x >> 4;
+    int sinX = FX_SinIdx(table_index);
     int depth = FX_MUL(sinX, FX32_CONST(1180));
 
-    Matrix4x3_FromRotationY(&mShadowMat, mAngle.y);
-    mShadowMat.t.x = mPos.x >> 3;
-    mShadowMat.t.y = mPos.y >> 3;
-    mShadowMat.t.z = mPos.z >> 3;
-    DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(600), FX32_CONST(50), -depth, OBJ_FM_BATTAN_SHADOW_ALPHA);
+    matrix4_x3_from_rotation_y(&m_shadow_mat, m_angle.y);
+    m_shadow_mat.t.x = m_pos.x >> 3;
+    m_shadow_mat.t.y = m_pos.y >> 3;
+    m_shadow_mat.t.z = m_pos.z >> 3;
+    drop_shadow_scale_xyz(m_shadow_model, m_shadow_mat, FX32_CONST(600), FX32_CONST(50), -depth, OBJ_FM_BATTAN_SHADOW_ALPHA);
 }

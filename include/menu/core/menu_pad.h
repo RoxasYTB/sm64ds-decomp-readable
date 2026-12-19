@@ -7,33 +7,33 @@
 
 typedef struct Ov007Pad {
     u16 keys;
-    u16 prevKeys;
+    u16 prev_keys;
 
-    u32 heldFrames[PAD_NUM_BUTTONS];
+    u32 held_frames[PAD_NUM_BUTTONS];
 
-    u32 releasedFrames[PAD_NUM_BUTTONS];
+    u32 released_frames[PAD_NUM_BUTTONS];
 
-    int inputLock;
+    int input_lock;
 
-    s8 dirX;
-    s8 prevDirX;
-    s8 dirY;
-    s8 prevDirY;
+    s8 dir_x;
+    s8 prev_dir_x;
+    s8 dir_y;
+    s8 prev_dir_y;
     s8 shoulder;
-    s8 prevShoulder;
+    s8 prev_shoulder;
     char pad_6e[2];
 #ifdef __cplusplus
-    void Clear();
-    void ClearFrameCounts();
-    static Ov007Pad *Create(void);
+    void clear();
+    void clear_frame_counts();
+    static Ov007Pad *create(void);
     void Update(u16 *src);
 #endif
 } Ov007Pad;
 
-static inline int Pad_GetInputLock(const Ov007Pad *pad) {
-    return pad->inputLock;
+static inline int pad_get_input_lock(const Ov007Pad *pad) {
+    return pad->input_lock;
 }
 
-typedef char Ov007Pad_size_must_be_0x70[sizeof(Ov007Pad) == 0x70 ? 1 : -1];
+typedef char Ov007PadSizeMustBe0x70[sizeof(Ov007Pad) == 0x70 ? 1 : -1];
 
 #endif

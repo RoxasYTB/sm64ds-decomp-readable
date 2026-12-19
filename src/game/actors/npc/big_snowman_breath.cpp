@@ -36,16 +36,16 @@
 #define ACTOR_PENGUIN_DEFENDER 258
 #define ACTOR_OBJ_MARIO_CAP 269
 
-extern Vector3 sSnowmanBreathOrigin;
+extern Vector3 s_snowman_breath_origin;
 
 extern "C" {
-extern u8 gGameMode;
-extern ModelFile gMarioCapModelFile;
-extern ModelFile gLuigiCapModelFile;
-extern ModelFile gWarioCapModelFile;
+extern u8 g_game_mode;
+extern ModelFile g_mario_cap_model_file;
+extern ModelFile g_luigi_cap_model_file;
+extern ModelFile g_wario_cap_model_file;
 }
 
-static inline int IsPlayerActor(dActor_c *actor) {
+static inline int is_player_actor(dActor_c *actor) {
     return actor->actorID == ACTOR_PLAYER;
 }
 
@@ -59,174 +59,174 @@ SnowmanBreathParticle::~SnowmanBreathParticle()
 
 void SnowmanBreathParticle::HitPlayer()
 {
-    u32 id = mCollider.otherOwner;
+    u32 id = m_collider.other_owner;
     if (id == 0)
         return;
-    dActor_c *actor = dActor_c::FindWithID(id);
+    dActor_c *actor = dActor_c::find_with_id(id);
     if (actor == 0)
         return;
-    if (!IsPlayerActor(actor))
+    if (!is_player_actor(actor))
         return;
-    Particle::System::NewSimple(kPtclSnowmanBreathHit, mPos.x, mPos.y, mPos.z);
+    Particle::System::new_simple(PTCL_SNOWMAN_BREATH_HIT, m_pos.x, m_pos.y, m_pos.z);
 
     daPly_c *player = (daPly_c *)actor;
-    if (player->mIsMetal)
+    if (player->m_is_metal)
         return;
-    if (player->mIsMega)
+    if (player->m_is_mega)
         return;
-    if (player->mIsBalloon)
+    if (player->m_is_balloon)
         return;
-    player->BlowAway(mAngleY);
-    if (player->IsCollectingCap())
+    player->blow_away(m_angle_y);
+    if (player->is_collecting_cap())
         return;
-    if (player->mHasWings)
+    if (player->m_has_wings)
         return;
-    if (player->mIsVanish)
+    if (player->m_is_vanish)
         return;
 
-    s32 angle = Vec3_HorzAngle(&sSnowmanBreathOrigin, &actor->mPos);
-    Vector3_16 rotation;
+    s32 angle = vec3_horz_angle(&s_snowman_breath_origin, &actor->m_pos);
+    Vector316 rotation;
     rotation.x = 0;
     rotation.y = (s16)angle;
     rotation.z = 0;
-    if (player->mCharacter != actor->param1) {
-        player->SetNewHatCharacter(player->mCharacter, 0, 0);
+    if (player->m_character != actor->param1) {
+        player->set_new_hat_character(player->m_character, 0, 0);
     } else {
-        if (SaveData::HasPlayerLostCap())
+        if (SaveData::has_player_lost_cap())
             return;
-        SaveData::PlayerLoseCap();
+        SaveData::player_lose_cap();
     }
 
-    Vector3 spawnPos;
+    Vector3 spawn_pos;
     {
-        s32 posX = mPos.x;
-        s32 posZ = mPos.z;
-        s32 posY = mPos.y + FX32_CONST(150);
-        spawnPos.x = posX;
-        spawnPos.y = posY;
-        spawnPos.z = posZ;
+        s32 posX = m_pos.x;
+        s32 pos_z = m_pos.z;
+        s32 posY = m_pos.y + FX32_CONST(150);
+        spawn_pos.x = posX;
+        spawn_pos.y = posY;
+        spawn_pos.z = pos_z;
     }
-    dActor_c *cap = dActor_c::Spawn(
-        ACTOR_OBJ_MARIO_CAP, (actor->param1 << 8) | SNM_BTH_CAP_SPAWN_PARAM, spawnPos, &rotation, 0, -1);
+    dActor_c *cap = dActor_c::spawn(
+        ACTOR_OBJ_MARIO_CAP, (actor->param1 << 8) | SNM_BTH_CAP_SPAWN_PARAM, spawn_pos, &rotation, 0, -1);
     if (cap == 0)
         return;
-    cap->mSpeed.x = 0;
-    cap->mSpeed.y = FX32_CONST(20);
-    cap->mSpeed.z = 0;
-    cap->mHorzSpeed = FX32_CONST(28);
+    cap->m_speed.x = 0;
+    cap->m_speed.y = FX32_CONST(20);
+    cap->m_speed.z = 0;
+    cap->m_horz_speed = FX32_CONST(28);
 }
 
-void SnowmanBreathParticle::CheckSnowman()
+void SnowmanBreathParticle::check_snowman()
 {
-    dActor_c *snowman = dActor_c::FindWithActorID(ACTOR_PENGUIN_DEFENDER, 0);
-    s32 threshold = mCollider.radius + FX32_CONST(299);
-    s32 distance = Vec3_Dist(&mPos, &snowman->mPos);
+    dActor_c *snowman = dActor_c::find_with_actor_id(ACTOR_PENGUIN_DEFENDER, 0);
+    s32 threshold = m_collider.radius + FX32_CONST(299);
+    s32 distance = vec3_dist(&m_pos, &snowman->m_pos);
     if (distance >= threshold)
         return;
-    Particle::System::NewSimple(kPtclSnowmanBreathHit, mPos.x, mPos.y, mPos.z);
-    mTimer = 0;
+    Particle::System::new_simple(PTCL_SNOWMAN_BREATH_HIT, m_pos.x, m_pos.y, m_pos.z);
+    m_timer = 0;
 }
 
-void SnowmanBreathParticle::UpdatePosition()
+void SnowmanBreathParticle::update_position()
 {
-    Matrix4x3_FromRotationY(&gScratchMtx, mAngleY);
-    Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, mAngleX);
-    Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, 0, 0, FX32_CONST(80));
+    matrix4_x3_from_rotation_y(&g_scratch_mtx, m_angle_y);
+    matrix4_x3_apply_in_place_to_rotation_x(&g_scratch_mtx, m_angle_x);
+    matrix4_x3_apply_in_place_to_translation(&g_scratch_mtx, 0, 0, FX32_CONST(80));
     Vector3 offset;
-    offset.x = gScratchMtx.t.x;
-    offset.y = gScratchMtx.t.y;
-    offset.z = gScratchMtx.t.z;
-    VEC_Add(&mPos, &offset, &mPos);
+    offset.x = g_scratch_mtx.t.x;
+    offset.y = g_scratch_mtx.t.y;
+    offset.z = g_scratch_mtx.t.z;
+    VEC_Add(&m_pos, &offset, &m_pos);
 }
 
 void SnowmanBreathParticle::Render()
 {
-    if (mTimer == 0)
+    if (m_timer == 0)
         return;
     mParticleID =
-        Particle::System::New(mParticleID, kPtclSnowmanBreath, mPos.x, mPos.y, mPos.z, 0, 0);
+        Particle::System::New(mParticleID, PTCL_SNOWMAN_BREATH, m_pos.x, m_pos.y, m_pos.z, 0, 0);
 }
 
 void SnowmanBreathParticle::Behavior()
 {
-    if (DecIfAbove0_Byte(&mTimer) == 0)
+    if (dec_if_above0_byte(&m_timer) == 0)
         return;
-    UpdatePosition();
-    CheckSnowman();
+    update_position();
+    check_snowman();
     HitPlayer();
-    mCollider.pos = mPos;
-    mCollider.Clear();
-    mCollider.Update();
+    m_collider.pos = m_pos;
+    m_collider.clear();
+    m_collider.Update();
 }
 
-int SnowmanBreathParticle::TrySpawn(daPly_c &player) {
+int SnowmanBreathParticle::try_spawn(daPly_c &player) {
     s32 angle;
-    if (mTimer != 0)
+    if (m_timer != 0)
         return 0;
-    mPos = sSnowmanBreathOrigin;
-    angle = Vec3_HorzAngle(&mPos, &player.mPos);
+    m_pos = s_snowman_breath_origin;
+    angle = vec3_horz_angle(&m_pos, &player.m_pos);
     if (angle > DEG(60.425))
         angle = DEG(60.425);
     if (angle < DEG(13.876))
         angle = DEG(13.876);
     {
-        s32 random = RandomIntInternal(&gActorRng.value);
-        mAngleX = DEG(17.03);
-        mAngleY = (s16)(angle + ((random & SNM_BTH_ANGLE_RANGE_MASK) - DEG(22.5)));
+        s32 random = random_int_internal(&g_actor_rng.value);
+        m_angle_x = DEG(17.03);
+        m_angle_y = (s16)(angle + ((random & SNM_BTH_ANGLE_RANGE_MASK) - DEG(22.5)));
     }
-    mAngleZ = 0;
-    mTimer = SNM_BTH_TRY_SPAWN_TIMER_FRAMES;
+    m_angle_z = 0;
+    m_timer = SNM_BTH_TRY_SPAWN_TIMER_FRAMES;
     return 1;
 }
 
 SnowmanBreathParticle::SnowmanBreathParticle()
 {
-    mPos = sSnowmanBreathOrigin;
-    mCollider.Init(mPos, FX32_CONST(50), FX32_CONST(40), DCC_CHAR_MOVEMENT | DCC_PLAYER_INTERACT, DCC_PLAYER_INTERACT);
-    mTimer = 0;
+    m_pos = s_snowman_breath_origin;
+    m_collider.Init(m_pos, FX32_CONST(50), FX32_CONST(40), DCC_CHAR_MOVEMENT | DCC_PLAYER_INTERACT, DCC_PLAYER_INTERACT);
+    m_timer = 0;
 }
 
-int daSnmBth_c::IsPlayerInRange()
+int daSnmBth_c::is_player_in_range()
 {
-    daPly_c *player = ClosestPlayer();
-    mTalkPlayer = player;
+    daPly_c *player = closest_player();
+    m_talk_player = player;
 
-    Vector3 playerPos;
-    Vec3_Asr(&playerPos, &player->mPos, SNM_BTH_POS_SHIFT);
-    gScratchMtx = mInvModelMat;
+    Vector3 player_pos;
+    vec3_asr(&player_pos, &player->m_pos, SNM_BTH_POS_SHIFT);
+    g_scratch_mtx = m_inv_model_mat;
 
-    Vector3 localPos;
-    MTX_MultVec43(&playerPos, &gScratchMtx, &localPos);
-    Vec3_LslInPlace(&localPos, SNM_BTH_POS_SHIFT);
+    Vector3 local_pos;
+    MTX_MultVec43(&player_pos, &g_scratch_mtx, &local_pos);
+    vec3_lsl_in_place(&local_pos, SNM_BTH_POS_SHIFT);
 
-    if (localPos.x >= -FX32_CONST(225) && localPos.x <= FX32_CONST(225) && localPos.y >= -FX32_CONST(5) &&
-        localPos.y <= FX32_CONST(768) && localPos.z >= -FX32_CONST(1072) && localPos.z <= FX32_CONST(1072))
+    if (local_pos.x >= -FX32_CONST(225) && local_pos.x <= FX32_CONST(225) && local_pos.y >= -FX32_CONST(5) &&
+        local_pos.y <= FX32_CONST(768) && local_pos.z >= -FX32_CONST(1072) && local_pos.z <= FX32_CONST(1072))
         return 1;
     return 0;
 }
 
-int daSnmBth_c::CleanupResources()
+int daSnmBth_c::cleanup_resources()
 {
-    gMarioCapModelFile.Release();
-    gLuigiCapModelFile.Release();
-    gWarioCapModelFile.Release();
+    g_mario_cap_model_file.Release();
+    g_luigi_cap_model_file.Release();
+    g_wario_cap_model_file.Release();
     return 1;
 }
 
-void daSnmBth_c::OnPendingDestroy()
+void daSnmBth_c::on_pending_destroy()
 {
 }
 
 int daSnmBth_c::Render()
 {
-    int b = gGameMode;
+    int b = g_game_mode;
     b = (b == SNM_BTH_GAME_MODE_CASTLE_FALL);
     if (b)
         return 1;
     {
         int i;
         for (i = 0; i < PARTICLE_NUM; i++) {
-            mParticles[i].Render();
+            m_particles[i].Render();
         }
     }
     return 1;
@@ -235,64 +235,64 @@ int daSnmBth_c::Render()
 int daSnmBth_c::Behavior()
 {
     int b;
-    SnowmanBreathParticle *slotBase;
+    SnowmanBreathParticle *slot_base;
     u8 *idx;
     Vector3 pos;
     int i;
     SnowmanBreathParticle *slot;
 
-    b = gGameMode;
+    b = g_game_mode;
     b = (b == SNM_BTH_GAME_MODE_CASTLE_FALL);
     if (b) {
         return 1;
     }
 
-    if (mTalkDone == 0) {
-        switch (mTalkState) {
+    if (m_talk_done == 0) {
+        switch (m_talk_state) {
         case 0:
-            if (IsPlayerInRange() == 0) {
+            if (is_player_in_range() == 0) {
                 break;
             }
-            if (mTalkPlayer->StartTalk(*this, 1) == 0) {
+            if (m_talk_player->start_talk(*this, 1) == 0) {
                 break;
             }
-            mTalkState++;
+            m_talk_state++;
             break;
         case 1:
-            pos.x = mPos.x;
-            pos.y = mPos.y;
-            pos.z = mPos.z;
+            pos.x = m_pos.x;
+            pos.y = m_pos.y;
+            pos.z = m_pos.z;
             pos.y = pos.y + FX32_CONST(300);
-            if (mTalkPlayer->ShowMessage(*this, SNM_BTH_MSG_BEHAVIOR, &pos, 0, 0) == 0) {
+            if (m_talk_player->show_message(*this, SNM_BTH_MSG_BEHAVIOR, &pos, 0, 0) == 0) {
                 break;
             }
-            mTalkState++;
+            m_talk_state++;
             break;
         case SNM_BTH_TALK_STEP_WAIT_END:
-            if (mTalkPlayer->GetTalkState() == PLAYER_TALK_NONE) {
-                mTalkPlayer->HasFinishedTalking();
-                mTalkDone = 1;
+            if (m_talk_player->get_talk_state() == PLAYER_TALK_NONE) {
+                m_talk_player->has_finished_talking();
+                m_talk_done = 1;
             }
             break;
         }
     } else {
-        if (IsPlayerInRange() != 0) {
-            mTalkTimer++;
-            if ((mTalkTimer & SNM_BTH_PARTICLE_PERIOD_MASK) != 0) {
-                slotBase = mParticles;
-                idx = &mNextParticle;
+        if (is_player_in_range() != 0) {
+            m_talk_timer++;
+            if ((m_talk_timer & SNM_BTH_PARTICLE_PERIOD_MASK) != 0) {
+                slot_base = m_particles;
+                idx = &m_next_particle;
                 do {
-                    slot = slotBase + mNextParticle;
-                    b = slot->TrySpawn(*mTalkPlayer);
+                    slot = slot_base + m_next_particle;
+                    b = slot->try_spawn(*m_talk_player);
                     *idx = *idx + 1;
                     *idx = *idx % SNM_BTH_PARTICLE_COUNT;
                 } while (b == 0);
             }
-            mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_HYK_BREATH, mCamSpacePos, 0);
+            m_sound_handle = Sound::play_long(m_sound_handle, NCS_SEQARC_SCENE, NCS_SE_SCL_HYK_BREATH, m_cam_space_pos, 0);
         }
     }
 
-    slot = mParticles;
+    slot = m_particles;
     i = 0;
     do {
         slot->Behavior();
@@ -303,29 +303,29 @@ int daSnmBth_c::Behavior()
     return 1;
 }
 
-int daSnmBth_c::InitResources()
+int daSnmBth_c::init_resources()
 {
-    dExtSimpleModel_c::LoadFile(gMarioCapModelFile);
-    dExtSimpleModel_c::LoadFile(gLuigiCapModelFile);
-    dExtSimpleModel_c::LoadFile(gWarioCapModelFile);
-    mPos.x = SNM_BTH_START_POS_X;
-    mPos.y = FX32_CONST(3250);
-    mPos.z = SNM_BTH_START_POS_Z;
-    mAngle.y = SNM_BTH_START_ANGLE_Y;
+    dExtSimpleModel_c::load_file(g_mario_cap_model_file);
+    dExtSimpleModel_c::load_file(g_luigi_cap_model_file);
+    dExtSimpleModel_c::load_file(g_wario_cap_model_file);
+    m_pos.x = SNM_BTH_START_POS_X;
+    m_pos.y = FX32_CONST(3250);
+    m_pos.z = SNM_BTH_START_POS_Z;
+    m_angle.y = SNM_BTH_START_ANGLE_Y;
     Vector3 pos;
-    Vec3_Asr(&pos, &mPos, SNM_BTH_POS_SHIFT);
-    Matrix4x3_FromTranslation(&gScratchMtx, pos.x, pos.y, pos.z);
-    Matrix4x3_ApplyInPlaceToRotationY(&gScratchMtx, mAngle.y);
-    MTX_Inverse43(&gScratchMtx, &gScratchMtx);
-    mInvModelMat = gScratchMtx;
+    vec3_asr(&pos, &m_pos, SNM_BTH_POS_SHIFT);
+    matrix4_x3_from_translation(&g_scratch_mtx, pos.x, pos.y, pos.z);
+    matrix4_x3_apply_in_place_to_rotation_y(&g_scratch_mtx, m_angle.y);
+    MTX_Inverse43(&g_scratch_mtx, &g_scratch_mtx);
+    m_inv_model_mat = g_scratch_mtx;
     return 1;
 }
 
-daSnmBth_c *daSnmBth_c_classInit() {
+daSnmBth_c *da_snm_bth_c_class_init() {
     return new daSnmBth_c();
 }
 
-Vector3 sSnowmanBreathOrigin(0x27a52b, 0xdf2000, 0x2626bb);
+Vector3 s_snowman_breath_origin(0x27a52b, 0xdf2000, 0x2626bb);
 
-extern "C" SpawnInfo<daSnmBth_c> g_profile_SNOWMAN_BREATH = {
-    daSnmBth_c_classInit, 0x113, 0x86, 0x00800002, 0, 0x3e8000, 0x1000000, 0x7d0000};
+extern "C" SpawnInfo<daSnmBth_c> g_profile_snowman_breath = {
+    da_snm_bth_c_class_init, 0x113, 0x86, 0x00800002, 0, 0x3e8000, 0x1000000, 0x7d0000};

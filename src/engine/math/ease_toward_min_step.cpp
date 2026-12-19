@@ -1,6 +1,6 @@
 #include "nitro/fx/fx_types.h"
 #include "engine/math/calc.h"
-int ApproachAsymptoticMinStep(int *ptr, int target, int rate, int limit, int step)
+int approach_asymptotic_min_step(int *ptr, int target, int rate, int limit, int step)
 {
     int cur = *ptr;
     int v;

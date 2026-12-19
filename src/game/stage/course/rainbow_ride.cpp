@@ -10,199 +10,199 @@ enum {
     ASSET_RAINBOW_CRUISE_ICL_BIN = 0x07ad,
 };
 
-extern u16 sRainbowCruiseMinimapTiles[1];
-extern u32 sRainbowCruiseStarCamera[1];
-extern ObjTable sRainbowCruiseArea0ObjTable;
-extern ObjTable sRainbowCruiseObjTable;
-extern Area sRainbowCruiseAreas[1];
-extern TeleportSourceEntry sRainbowCruiseTeleportSources[2];
-extern TeleportDest sRainbowCruiseTeleportDests[2];
-extern StandardEntry sRainbowCruiseArea0Star3Objects[1];
-extern ObjSubTable sRainbowCruiseArea0ObjSubTables[3];
-extern LevelRec sRainbowCruiseLevelInfo;
-extern CLPS_Block sObjRcDorifuClps2;
-extern CLPS_Block sRcRift02ClpsBlock;
-extern CLPS_Block sObjRcGuruguruClps;
-extern CLPS_Block sObjRcDorifuClps4;
-extern CLPS_Block sRcRift01ClpsBlock;
-extern CLPS_Block sObjRcCarpetClps0;
-extern CLPS_Block sObjRcTikuwaClps;
-extern CLPS_Block sObjRcBurankoClps;
-extern CLPS_Block sObjRcDorifuClps3;
-extern CLPS_Block sObjRcCarpetClps1;
-extern CLPS_Block sObjRcKaitendaiClps;
-extern CLPS_Block sObjRcDorifuClps0;
-extern CLPS_Block sObjRcDorifuClps1;
-extern struct PathDef sRainbowCruisePaths[7];
-extern StandardEntry sRainbowCruiseEntrances[4];
-extern ObjSubTable sRainbowCruiseObjSubTables[8];
-extern ViewEntry sRainbowCruiseViews[5];
-extern CLPS_Block224 sRainbowCruiseClps;
-extern PathNode sRainbowCruisePathNodes[104];
-extern SimpleEntry sRainbowCruiseArea0SimpleObjects[99];
-extern StandardEntry sRainbowCruiseArea0Objects[109];
+extern u16 s_rainbow_cruise_minimap_tiles[1];
+extern u32 s_rainbow_cruise_star_camera[1];
+extern ObjTable s_rainbow_cruise_area0_obj_table;
+extern ObjTable s_rainbow_cruise_obj_table;
+extern Area s_rainbow_cruise_areas[1];
+extern TeleportSourceEntry s_rainbow_cruise_teleport_sources[2];
+extern TeleportDest s_rainbow_cruise_teleport_dests[2];
+extern StandardEntry s_rainbow_cruise_area0_star3_objects[1];
+extern ObjSubTable s_rainbow_cruise_area0_obj_sub_tables[3];
+extern LevelRec s_rainbow_cruise_level_info;
+extern CLPSBlock s_obj_rc_dorifu_clps2;
+extern CLPSBlock s_rc_rift02_clps_block;
+extern CLPSBlock s_obj_rc_guruguru_clps;
+extern CLPSBlock s_obj_rc_dorifu_clps4;
+extern CLPSBlock s_rc_rift01_clps_block;
+extern CLPSBlock s_obj_rc_carpet_clps0;
+extern CLPSBlock s_obj_rc_tikuwa_clps;
+extern CLPSBlock s_obj_rc_buranko_clps;
+extern CLPSBlock s_obj_rc_dorifu_clps3;
+extern CLPSBlock s_obj_rc_carpet_clps1;
+extern CLPSBlock s_obj_rc_kaitendai_clps;
+extern CLPSBlock s_obj_rc_dorifu_clps0;
+extern CLPSBlock s_obj_rc_dorifu_clps1;
+extern struct PathDef s_rainbow_cruise_paths[7];
+extern StandardEntry s_rainbow_cruise_entrances[4];
+extern ObjSubTable s_rainbow_cruise_obj_sub_tables[8];
+extern ViewEntry s_rainbow_cruise_views[5];
+extern CLPSBlock224 s_rainbow_cruise_clps;
+extern PathNode s_rainbow_cruise_path_nodes[104];
+extern SimpleEntry s_rainbow_cruise_area0_simple_objects[99];
+extern StandardEntry s_rainbow_cruise_area0_objects[109];
 
-u16 sRainbowCruiseMinimapTiles[1] = {0x07aa};
+u16 s_rainbow_cruise_minimap_tiles[1] = {0x07aa};
 
-u32 sRainbowCruiseStarCamera[1] = {0x11111114};
+u32 s_rainbow_cruise_star_camera[1] = {0x11111114};
 
-ObjTable sRainbowCruiseArea0ObjTable = {0x0003, {0x00, 0x00}, &sRainbowCruiseArea0ObjSubTables[0]};
+ObjTable s_rainbow_cruise_area0_obj_table = {0x0003, {0x00, 0x00}, &s_rainbow_cruise_area0_obj_sub_tables[0]};
 
-ObjTable sRainbowCruiseObjTable = {0x0008, {0x00, 0x00}, &sRainbowCruiseObjSubTables[0]};
+ObjTable s_rainbow_cruise_obj_table = {0x0008, {0x00, 0x00}, &s_rainbow_cruise_obj_sub_tables[0]};
 
-Area sRainbowCruiseAreas[1] = {{&sRainbowCruiseArea0ObjTable, 0, 0x00, {0x00, 0x7b, 0x1b}}};
+Area s_rainbow_cruise_areas[1] = {{&s_rainbow_cruise_area0_obj_table, 0, 0x00, {0x00, 0x7b, 0x1b}}};
 
-TeleportSourceEntry sRainbowCruiseTeleportSources[2] = {
+TeleportSourceEntry s_rainbow_cruise_teleport_sources[2] = {
     {(s16)0xeffc, 0x0ce4, (s16)0xf542, 0x1001},
     {(s16)0xe50c, 0x0905, (s16)0xff9c, 0x0001},
 };
 
-StandardEntry sRainbowCruiseArea0Star3Objects[1] = {
+StandardEntry s_rainbow_cruise_area0_star3_objects[1] = {
     {0x0014, 0x0b22, (s16)0xf902, 0x05dc, 0x0003, (s16)0xeaab, 0x0000, 0xffff},
 };
 
-TeleportDest sRainbowCruiseTeleportDests[2] = {
+TeleportDest s_rainbow_cruise_teleport_dests[2] = {
     {(s16)0xeffc, 0x0ce4, (s16)0xf542, 0x0080},
     {(s16)0xe50c, 0x0905, (s16)0xff9c, 0x0040},
 };
 
-ObjSubTable sRainbowCruiseArea0ObjSubTables[3] = {
-    {LVL_OBJ_STANDARD, 109, {0, 0}, &sRainbowCruiseArea0Objects[0]},
-    {LVL_OBJ_SIMPLE, 99, {0, 0}, &sRainbowCruiseArea0SimpleObjects[0]},
-    {LVL_OBJ_STAR(3) | LVL_OBJ_STANDARD, 1, {0, 0}, &sRainbowCruiseArea0Star3Objects[0]},
+ObjSubTable s_rainbow_cruise_area0_obj_sub_tables[3] = {
+    {LVL_OBJ_STANDARD, 109, {0, 0}, &s_rainbow_cruise_area0_objects[0]},
+    {LVL_OBJ_SIMPLE, 99, {0, 0}, &s_rainbow_cruise_area0_simple_objects[0]},
+    {LVL_OBJ_STAR(3) | LVL_OBJ_STANDARD, 1, {0, 0}, &s_rainbow_cruise_area0_star3_objects[0]},
 };
 
-LevelRec sRainbowCruiseLevelInfo = {
-    (struct CLPS_Block *)&sRainbowCruiseClps,
-    &sRainbowCruiseObjTable,
+LevelRec s_rainbow_cruise_level_info = {
+    (struct CLPSBlock *)&s_rainbow_cruise_clps,
+    &s_rainbow_cruise_obj_table,
     ASSET_RAINBOW_CRUISE_ALL_BMD,
     ASSET_RAINBOW_CRUISE_KCL,
     ASSET_RAINBOW_CRUISE_ICG_BIN,
     ASSET_RAINBOW_CRUISE_ICL_BIN,
-    (struct Area *)&sRainbowCruiseAreas[0],
+    (struct Area *)&s_rainbow_cruise_areas[0],
     0x01,
     0x01,
     0x0640,
     0x0000002f,
 };
 
-CLPS_Block sObjRcCarpetClps1 = {
+CLPSBlock s_obj_rc_carpet_clps1 = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0001,
     {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 
-CLPS_Block sObjRcCarpetClps0 = {
+CLPSBlock s_obj_rc_carpet_clps0 = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0001,
     {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 
-CLPS_Block sObjRcBurankoClps = {
+CLPSBlock s_obj_rc_buranko_clps = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0002,
     {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, {CLPS_W0(0, 2, 0, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY},
 };
 
-CLPS_Block sObjRcDorifuClps3 = {
+CLPSBlock s_obj_rc_dorifu_clps3 = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0002,
     {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, {CLPS_W0(0, 4, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY},
 };
 
-CLPS_Block sObjRcDorifuClps0 = {
+CLPSBlock s_obj_rc_dorifu_clps0 = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0002,
     {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, {CLPS_W0(0, 2, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY},
 };
 
-CLPS_Block sObjRcDorifuClps1 = {
+CLPSBlock s_obj_rc_dorifu_clps1 = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0002,
     {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, {CLPS_W0(0, 4, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY},
 };
 
-CLPS_Block sObjRcDorifuClps4 = {
+CLPSBlock s_obj_rc_dorifu_clps4 = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0002,
     {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, {CLPS_W0(0, 4, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY},
 };
 
-CLPS_Block sObjRcDorifuClps2 = {
+CLPSBlock s_obj_rc_dorifu_clps2 = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0002,
     {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, {CLPS_W0(0, 4, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY},
 };
 
-CLPS_Block sRcRift02ClpsBlock = {
+CLPSBlock s_rc_rift02_clps_block = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0001,
     {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 
-CLPS_Block sObjRcGuruguruClps = {
+CLPSBlock s_obj_rc_guruguru_clps = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0002,
     {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, {CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY},
 };
 
-CLPS_Block sRcRift01ClpsBlock = {
+CLPSBlock s_rc_rift01_clps_block = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0001,
     {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 
-CLPS_Block sObjRcTikuwaClps = {
+CLPSBlock s_obj_rc_tikuwa_clps = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0002,
     {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, {CLPS_W0(0, 0, 5, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY},
 };
 
-CLPS_Block sObjRcKaitendaiClps = {
+CLPSBlock s_obj_rc_kaitendai_clps = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0002,
     {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, {CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY},
 };
 
-struct PathDef sRainbowCruisePaths[7] = {
+struct PathDef s_rainbow_cruise_paths[7] = {
     {0x0000, 0x0d, 0xff, 0xff, 0x7f}, {0x000d, 0x18, 0xff, 0xff, 0x7f},
     {0x0025, 0x19, 0xff, 0xff, 0x7f}, {0x003e, 0x24, 0xff, 0xff, 0x7f},
     {0x0062, 0x02, 0xff, 0xff, 0x7f}, {0x0064, 0x02, 0xff, 0x03, 0x7f},
     {0x0066, 0x02, 0xff, 0x00, 0x7f},
 };
 
-StandardEntry sRainbowCruiseEntrances[4] = {
+StandardEntry s_rainbow_cruise_entrances[4] = {
     {0x0000, 0x09f6, (s16)0xffa6, 0x07d0, 0x0000, 0x4000, 0x0000, 0x0500},
     {0x0000, 0x08ca, (s16)0xf902, 0x0708, 0x0000, 0x4000, 0x0000, 0x0000},
     {0x0000, 0x08ca, (s16)0xf902, 0x0866, 0x0000, 0x4000, 0x0000, 0x0000},
     {0x0000, 0x09f6, (s16)0xf902, 0x0992, 0x0000, 0x4000, 0x0000, 0x0000},
 };
 
-ObjSubTable sRainbowCruiseObjSubTables[8] = {
-    {LVL_OBJ_PATH_NODE, 104, {0, 0}, &sRainbowCruisePathNodes[0]},
-    {LVL_OBJ_PATH, 7, {0, 0}, &sRainbowCruisePaths[0]},
-    {LVL_OBJ_VIEW, 5, {0, 0}, &sRainbowCruiseViews[0]},
-    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, &sRainbowCruiseMinimapTiles[0]},
-    {LVL_OBJ_ENTRANCE, 4, {0, 0}, &sRainbowCruiseEntrances[0]},
-    {LVL_OBJ_TELEPORT_SOURCE, 2, {0, 0}, &sRainbowCruiseTeleportSources[0]},
-    {LVL_OBJ_TELEPORT_DEST, 2, {0, 0}, &sRainbowCruiseTeleportDests[0]},
-    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, &sRainbowCruiseStarCamera[0]},
+ObjSubTable s_rainbow_cruise_obj_sub_tables[8] = {
+    {LVL_OBJ_PATH_NODE, 104, {0, 0}, &s_rainbow_cruise_path_nodes[0]},
+    {LVL_OBJ_PATH, 7, {0, 0}, &s_rainbow_cruise_paths[0]},
+    {LVL_OBJ_VIEW, 5, {0, 0}, &s_rainbow_cruise_views[0]},
+    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, &s_rainbow_cruise_minimap_tiles[0]},
+    {LVL_OBJ_ENTRANCE, 4, {0, 0}, &s_rainbow_cruise_entrances[0]},
+    {LVL_OBJ_TELEPORT_SOURCE, 2, {0, 0}, &s_rainbow_cruise_teleport_sources[0]},
+    {LVL_OBJ_TELEPORT_DEST, 2, {0, 0}, &s_rainbow_cruise_teleport_dests[0]},
+    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, &s_rainbow_cruise_star_camera[0]},
 };
 
-ViewEntry sRainbowCruiseViews[5] = {
+ViewEntry s_rainbow_cruise_views[5] = {
     {0x02, 0xff, 0x0672, (s16)0xfbb4, 0x0d48, {0x00, 0x00}, 0x6000, 0x0000},
     {0x07, 0xff, (s16)0xfce0, 0x026a, (s16)0xde04, {0x00, 0x00}, 0x0000, 0x0000},
     {0x04, 0x02, (s16)0xf4de, 0x0ed8, (s16)0xf0f6, {0x00, 0x00}, (s16)0xa000, 0x0000},
@@ -210,7 +210,7 @@ ViewEntry sRainbowCruiseViews[5] = {
     {0x02, 0x00, (s16)0xf1be, 0x198b, (s16)0xf02e, {0x00, 0x00}, (s16)0xa000, 0x0000},
 };
 
-CLPS_Block224 sRainbowCruiseClps = {
+CLPSBlock224 s_rainbow_cruise_clps = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0018,
@@ -225,7 +225,7 @@ CLPS_Block224 sRainbowCruiseClps = {
      CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 
-PathNode sRainbowCruisePathNodes[104] = {
+PathNode s_rainbow_cruise_path_nodes[104] = {
     {0x1162, (s16)0xf92a, 0x07d0},      {0x143b, (s16)0xf8fd, 0x07d0},
     {0x14b9, (s16)0xf953, 0x07d0},      {0x153d, (s16)0xfa79, 0x07d0},
     {0x15e0, (s16)0xfac4, 0x07d0},      {0x193b, (s16)0xfac4, 0x07d0},
@@ -280,7 +280,7 @@ PathNode sRainbowCruisePathNodes[104] = {
     {(s16)0xfc18, 0x11d5, (s16)0xf5a6}, {(s16)0xfdda, 0x11d5, (s16)0xf5a6},
 };
 
-SimpleEntry sRainbowCruiseArea0SimpleObjects[99] = {
+SimpleEntry s_rainbow_cruise_area0_simple_objects[99] = {
     {0x6226, (s16)0xf4ac, (s16)0xff38, (s16)0xffe7},
     {0x6226, (s16)0xf254, 0x0384, (s16)0xffe7},
     {0x6226, (s16)0xe9bc, 0x044c, (s16)0xffe7},
@@ -382,7 +382,7 @@ SimpleEntry sRainbowCruiseArea0SimpleObjects[99] = {
     {0xce3f, (s16)0xeffc, 0x19c8, (s16)0xea52},
 };
 
-StandardEntry sRainbowCruiseArea0Objects[109] = {
+StandardEntry s_rainbow_cruise_area0_objects[109] = {
     {0x006c, 0x165c, (s16)0xfadd, 0x190a, 0x0000, 0x0000, 0x0000, 0xff00},
     {0x006d, (s16)0xf5c3, (s16)0xfa92, (s16)0xffdd, 0x0000, 0x0000, 0x0000, 0xffff},
     {0x006d, (s16)0xf39a, (s16)0xf83a, 0x190a, 0x0000, 0x0000, 0x0000, 0xffff},

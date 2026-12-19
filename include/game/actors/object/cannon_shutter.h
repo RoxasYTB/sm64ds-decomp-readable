@@ -9,22 +9,22 @@
 
 struct daObjCannonShutter_c : dBgActor_c {
     u8 pad_31e[0x2];
-    Vector3 mHomePos;
-    u8 mOpening;
-    u8 mOpenPhase;
-    u8 mCannonOpen;
+    Vector3 m_home_pos;
+    u8 m_opening;
+    u8 m_open_phase;
+    u8 m_cannon_open;
 
     virtual ~daObjCannonShutter_c() {}
 
     int Behavior();
-    int CleanupResources();
-    int InitResources();
+    int cleanup_resources();
+    int init_resources();
     int Render();
-    void StartOpening();
+    void start_opening();
 };
 
 typedef char
-    daObjCannonShutter_c_size_must_be_0x330[sizeof(daObjCannonShutter_c) == 0x330 ? 1 : -1];
+    DaObjCannonShutterCSizeMustBe0x330[sizeof(daObjCannonShutter_c) == 0x330 ? 1 : -1];
 
 #endif
 

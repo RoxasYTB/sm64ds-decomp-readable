@@ -1,4 +1,4 @@
-enum daObjCtRotateBlock_c_AssetId {
+enum DaObjCtRotateBlockCAssetId {
     ASSET_CT_MECHA_OBJ01_BMD = 0x05b6,
     ASSET_CT_MECHA_OBJ01_KCL = 0x05b7,
     ASSET_CT_MECHA_OBJ01A_BMD = 0x05b8,
@@ -12,13 +12,13 @@ enum daObjCtRotateBlock_c_AssetId {
 #define OBJ_CT_ROTATE_BLOCK_BEHAVIOR_WAIT_TIMER_FRAMES 6
 
 #define OBJ_CT_ROTATE_BLOCK_CLSN_SCALE 0x199
-u8 sTTCRotatingSolidInitialDelays[4] = {
+u8 s_ttc_rotating_solid_initial_delays[4] = {
     120,
     40,
     0,
     0,
 };
-s16 sCtRotateBlockTurnSteps[2] = {
+s16 s_ct_rotate_block_turn_steps[2] = {
     0x4000,
     0x5555,
 };
@@ -59,20 +59,20 @@ s16 sCtRotateBlockTurnSteps[2] = {
 struct CtRotateBlockFiles {
     ModelFile *model;
     ClsnFile *collision;
-    CLPS_Block *clps;
+    CLPSBlock *clps;
 };
-extern CtRotateBlockFiles sCtRotateBlockFiles[2];
+extern CtRotateBlockFiles s_ct_rotate_block_files[2];
 
-extern u8 gLevelEntryBand;
+extern u8 g_level_entry_band;
 
 #pragma defer_codegen off
 
 daObjCtRotateBlock_c::~daObjCtRotateBlock_c() {}
 
-void daObjCtRotateBlock_c::UpdateShadow() {
+void daObjCtRotateBlock_c::update_shadow() {
     int d, b;
-    int bval = mFloorY;
-    int aval = mPos.y;
+    int bval = m_floor_y;
+    int aval = m_pos.y;
     int diff = aval - bval;
     if (diff < 0)
         diff = -diff;
@@ -80,147 +80,147 @@ void daObjCtRotateBlock_c::UpdateShadow() {
         return;
     b = OBJ_CT_ROTATE_BLOCK_SHADOW_RADIUS;
     d = FX32_CONST(400);
-    if (mUnevenGround) {
+    if (m_uneven_ground) {
         b = OBJ_CT_ROTATE_BLOCK_SHADOW_RADIUS_UNEVEN;
         d = b;
     }
-    Matrix4x3_FromRotationY(&mShadowMat, mAngle.y);
-    mShadowMat.t.x = mPos.x >> 3;
-    mShadowMat.t.y = (mFloorY + OBJ_CT_ROTATE_BLOCK_SHADOW_Y) >> 3;
-    mShadowMat.t.z = mPos.z >> 3;
+    matrix4_x3_from_rotation_y(&m_shadow_mat, m_angle.y);
+    m_shadow_mat.t.x = m_pos.x >> 3;
+    m_shadow_mat.t.y = (m_floor_y + OBJ_CT_ROTATE_BLOCK_SHADOW_Y) >> 3;
+    m_shadow_mat.t.z = m_pos.z >> 3;
     {
-        int s = FX_SinIdx((u16)(s16)(mAngle.z << 1) >> 4);
+        int s = FX_SinIdx((u16)(s16)(m_angle.z << 1) >> 4);
         int sa = s < 0 ? -s : s;
-        int depthAdd = FX_MUL(sa, FX32_CONST(100));
-        DropShadowScaleXYZ(mShadowModel, mShadowMat, d + depthAdd, b, d, OBJ_CT_ROTATE_BLOCK_SHADOW_ALPHA);
+        int depth_add = FX_MUL(sa, FX32_CONST(100));
+        drop_shadow_scale_xyz(m_shadow_model, m_shadow_mat, d + depth_add, b, d, OBJ_CT_ROTATE_BLOCK_SHADOW_ALPHA);
     }
 }
 
-void daObjCtRotateBlock_c::UpdateClsn() {
-    mClsnMat = mModel.mat4x3;
-    mClsnMat.t.x = mPos.x;
-    mClsnMat.t.y = mPos.y + mOffsetY;
-    mClsnMat.t.z = mPos.z;
-    mMeshCollider.Transform(mClsnMat, mAngle.y);
+void daObjCtRotateBlock_c::update_clsn() {
+    m_clsn_mat = m_model.mat4x3;
+    m_clsn_mat.t.x = m_pos.x;
+    m_clsn_mat.t.y = m_pos.y + m_offset_y;
+    m_clsn_mat.t.z = m_pos.z;
+    m_mesh_collider.Transform(m_clsn_mat, m_angle.y);
 }
 
-void daObjCtRotateBlock_c::UpdateModel() {
-    Matrix4x3_FromRotationZXYExt(&mModel.mat4x3, 0, mAngle.y, mAngle.z);
-    mModel.mat4x3.t.x = mPos.x >> 3;
-    mModel.mat4x3.t.y = (mPos.y + mOffsetY) >> 3;
-    mModel.mat4x3.t.z = mPos.z >> 3;
-    Matrix4x3_FromRotationY(&mRotatingModel.mat4x3, mAngle.y);
-    mRotatingModel.mat4x3.t.x = mModel.mat4x3.t.x;
-    mRotatingModel.mat4x3.t.y = mPos.y >> 3;
-    mRotatingModel.mat4x3.t.z = mModel.mat4x3.t.z;
+void daObjCtRotateBlock_c::update_model() {
+    matrix4_x3_from_rotation_zxy_ext(&m_model.mat4x3, 0, m_angle.y, m_angle.z);
+    m_model.mat4x3.t.x = m_pos.x >> 3;
+    m_model.mat4x3.t.y = (m_pos.y + m_offset_y) >> 3;
+    m_model.mat4x3.t.z = m_pos.z >> 3;
+    matrix4_x3_from_rotation_y(&m_rotating_model.mat4x3, m_angle.y);
+    m_rotating_model.mat4x3.t.x = m_model.mat4x3.t.x;
+    m_rotating_model.mat4x3.t.y = m_pos.y >> 3;
+    m_rotating_model.mat4x3.t.z = m_model.mat4x3.t.z;
 }
 
-int daObjCtRotateBlock_c::CleanupResources() {
-    if (mMeshCollider.IsEnabled())
-        mMeshCollider.Disable();
-    sCtRotateBlockModelFiles[mVariant]->Release();
-    sCtRotateBlockFiles[mVariant].model->Release();
-    sCtRotateBlockFiles[mVariant].collision->Release();
+int daObjCtRotateBlock_c::cleanup_resources() {
+    if (m_mesh_collider.is_enabled())
+        m_mesh_collider.disable();
+    s_ct_rotate_block_model_files[m_variant]->Release();
+    s_ct_rotate_block_files[m_variant].model->Release();
+    s_ct_rotate_block_files[m_variant].collision->Release();
     return 1;
 }
 
 int daObjCtRotateBlock_c::Render() {
     int flags;
     int b;
-    flags = mFlags;
+    flags = m_flags;
     b = flags & MFLAG_OFF_SCREEN;
     b = (b != 0);
     if (!b) {
-        mModel.Render(0);
-        mRotatingModel.Render(0);
+        m_model.Render(0);
+        m_rotating_model.Render(0);
     }
     return 1;
 }
 
 int daObjCtRotateBlock_c::Behavior() {
-    if (gLevelEntryBand != CLOCK_SETTING_STOPPED) {
-        switch (mState) {
+    if (g_level_entry_band != CLOCK_SETTING_STOPPED) {
+        switch (m_state) {
         case OBJ_CT_ROTATE_BLOCK_STATE_WAIT_DROP:
-            if (DecIfAbove0_Short(&mWaitTimer) != 0)
+            if (dec_if_above0_short(&m_wait_timer) != 0)
                 break;
-            Sound::PlayBank3(NCS_SE_SCT_CHAIR_DOWN, mCamSpacePos);
-            mState++;
-            mSpeed.y = -FX32_CONST(5);
+            Sound::play_bank3(NCS_SE_SCT_CHAIR_DOWN, m_cam_space_pos);
+            m_state++;
+            m_speed.y = -FX32_CONST(5);
             break;
         case OBJ_CT_ROTATE_BLOCK_STATE_FALL:
-            mSpeed.y += FX32_CONST(0.5);
-            mOffsetY += mSpeed.y;
-            if (mOffsetY < 0)
+            m_speed.y += FX32_CONST(0.5);
+            m_offset_y += m_speed.y;
+            if (m_offset_y < 0)
                 break;
-            mOffsetY = 0;
-            mWaitTimer = OBJ_CT_ROTATE_BLOCK_BEHAVIOR_WAIT_TIMER_FRAMES;
-            mState++;
+            m_offset_y = 0;
+            m_wait_timer = OBJ_CT_ROTATE_BLOCK_BEHAVIOR_WAIT_TIMER_FRAMES;
+            m_state++;
             break;
         case OBJ_CT_ROTATE_BLOCK_STATE_TURN:
-            if (DecIfAbove0_Short(&mWaitTimer) != 0)
+            if (dec_if_above0_short(&m_wait_timer) != 0)
                 break;
-            if (ApproachLinear(mAngle.z, mTargetAngleZ, OBJ_CT_ROTATE_BLOCK_TURN_STEP) == 0)
+            if (approach_linear(m_angle.z, m_target_angle_z, OBJ_CT_ROTATE_BLOCK_TURN_STEP) == 0)
                 break;
-            Sound::PlayBank3(NCS_SE_SCT_METALBALL_BOUND, mCamSpacePos);
-            mState = 0;
-            mWaitTimer = sTTCRotatingSolidInitialDelays[gLevelEntryBand];
-            if (gLevelEntryBand == CLOCK_SETTING_RANDOM)
-                mWaitTimer = (unsigned int)RandomIntInternal(&gActorRng.value) % OBJ_CT_ROTATE_BLOCK_WAIT_STEPS * OBJ_CT_ROTATE_BLOCK_WAIT_STEP_FRAMES + OBJ_CT_ROTATE_BLOCK_WAIT_MIN_FRAMES;
-            mTargetAngleZ += sCtRotateBlockTurnSteps[mVariant];
+            Sound::play_bank3(NCS_SE_SCT_METALBALL_BOUND, m_cam_space_pos);
+            m_state = 0;
+            m_wait_timer = s_ttc_rotating_solid_initial_delays[g_level_entry_band];
+            if (g_level_entry_band == CLOCK_SETTING_RANDOM)
+                m_wait_timer = (unsigned int)random_int_internal(&g_actor_rng.value) % OBJ_CT_ROTATE_BLOCK_WAIT_STEPS * OBJ_CT_ROTATE_BLOCK_WAIT_STEP_FRAMES + OBJ_CT_ROTATE_BLOCK_WAIT_MIN_FRAMES;
+            m_target_angle_z += s_ct_rotate_block_turn_steps[m_variant];
             break;
         }
     }
-    UpdateModel();
-    UpdateShadow();
-    if (IsClsnInRange(0, 0))
-        UpdateClsn();
+    update_model();
+    update_shadow();
+    if (is_clsn_in_range(0, 0))
+        update_clsn();
     return 1;
 }
 
-int daObjCtRotateBlock_c::InitResources() {
+int daObjCtRotateBlock_c::init_resources() {
     u16 id = actorID;
 
     if (id != OBJ_CT_ROTATE_BLOCK_ACTOR_A) {
         if (id == OBJ_CT_ROTATE_BLOCK_ACTOR_B) {
-            mVariant = 1;
+            m_variant = 1;
         }
     } else {
-        mVariant = 0;
+        m_variant = 0;
     }
 
-    u8 idx = mVariant;
+    u8 idx = m_variant;
     {
-        BMD_File *bmd = dExtSimpleModel_c::LoadFile(*sCtRotateBlockFiles[idx].model);
-        mModel.SetFile(bmd, 1, -1);
+        BMDFile *bmd = dExtSimpleModel_c::load_file(*s_ct_rotate_block_files[idx].model);
+        m_model.set_file(bmd, 1, -1);
     }
 
     {
-        BMD_File *bmd = dExtSimpleModel_c::LoadFile(*sCtRotateBlockModelFiles[mVariant]);
-        mRotatingModel.SetFile(bmd, 1, -1);
+        BMDFile *bmd = dExtSimpleModel_c::load_file(*s_ct_rotate_block_model_files[m_variant]);
+        m_rotating_model.set_file(bmd, 1, -1);
     }
 
-    mShadowModel.InitCuboid();
+    m_shadow_model.init_cuboid();
 
-    mTargetAngleZ = sCtRotateBlockTurnSteps[mVariant];
+    m_target_angle_z = s_ct_rotate_block_turn_steps[m_variant];
 
-    UpdateModel();
-    UpdateClsn();
+    update_model();
+    update_clsn();
 
-    idx = mVariant;
+    idx = m_variant;
     if (idx == 0) {
-        KCL_File *kcl = dBgW_Kc::LoadFile(*sCtRotateBlockFiles[idx].collision);
-        mMeshCollider.SetFile(kcl, mClsnMat, FX32_CONST(1.0), mAngle.y, *sCtRotateBlockFiles[idx].clps);
+        KCLFile *kcl = dBgW_Kc::load_file(*s_ct_rotate_block_files[idx].collision);
+        m_mesh_collider.set_file(kcl, m_clsn_mat, FX32_CONST(1.0), m_angle.y, *s_ct_rotate_block_files[idx].clps);
     } else {
-        KCL_File *kcl = dBgW_Kc::LoadFile(*sCtRotateBlockFiles[idx].collision);
-        mMeshCollider.SetFile(kcl, mClsnMat, OBJ_CT_ROTATE_BLOCK_CLSN_SCALE, mAngle.y, *sCtRotateBlockFiles[idx].clps);
+        KCLFile *kcl = dBgW_Kc::load_file(*s_ct_rotate_block_files[idx].collision);
+        m_mesh_collider.set_file(kcl, m_clsn_mat, OBJ_CT_ROTATE_BLOCK_CLSN_SCALE, m_angle.y, *s_ct_rotate_block_files[idx].clps);
     }
 
-    mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
+    m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_with_transform);
 
     {
         Vector3 va;
         Vector3 vb;
-        mWaitTimer = sTTCRotatingSolidInitialDelays[gLevelEntryBand];
+        m_wait_timer = s_ttc_rotating_solid_initial_delays[g_level_entry_band];
         va.x = 0;
         va.z = 0;
         vb.x = 0;
@@ -230,51 +230,51 @@ int daObjCtRotateBlock_c::InitResources() {
         va.x = FX32_CONST(100);
         va.z = FX32_CONST(100);
 
-        Matrix4x3_FromRotationY(&gScratchMtx, mAngle.y);
-        MTX_MultVec43(&va, &gScratchMtx, &vb);
-        VEC_Add(&vb, &mPos, &vb);
+        matrix4_x3_from_rotation_y(&g_scratch_mtx, m_angle.y);
+        MTX_MultVec43(&va, &g_scratch_mtx, &vb);
+        VEC_Add(&vb, &m_pos, &vb);
         vb.y -= FX32_CONST(210);
 
         dBgCh_Gnd ground;
-        ground.SetObjAndPos(vb, 0);
-        mFloorY = vb.y;
-        if (ground.DetectClsn() != 0) {
-            mFloorY = ground.clsnY;
+        ground.set_obj_and_pos(vb, 0);
+        m_floor_y = vb.y;
+        if (ground.detect_clsn() != 0) {
+            m_floor_y = ground.clsn_y;
         }
 
-        vb.x = mPos.x;
-        vb.y = mPos.y;
-        vb.z = mPos.z;
+        vb.x = m_pos.x;
+        vb.y = m_pos.y;
+        vb.z = m_pos.z;
         vb.y -= FX32_CONST(210);
 
-        ground.SetObjAndPos(vb, 0);
+        ground.set_obj_and_pos(vb, 0);
         s32 probeFloor = vb.y;
-        if (ground.DetectClsn() != 0) {
-            probeFloor = ground.clsnY;
+        if (ground.detect_clsn() != 0) {
+            probeFloor = ground.clsn_y;
         }
-        if (probeFloor != mFloorY) {
-            mUnevenGround = 1;
+        if (probeFloor != m_floor_y) {
+            m_uneven_ground = 1;
         }
     }
 
     return 1;
 }
 
-daObjCtRotateBlock_c *daObjCtRotateBlock_c_classInit_CT_MECHA02() {
+daObjCtRotateBlock_c *da_obj_ct_rotate_block_c_class_init_ct_mecha02() {
     return new daObjCtRotateBlock_c();
 }
 
-daObjCtRotateBlock_c *daObjCtRotateBlock_c_classInit_CT_MECHA01() {
+daObjCtRotateBlock_c *da_obj_ct_rotate_block_c_class_init_ct_mecha01() {
     return new daObjCtRotateBlock_c();
 }
 
-ModelFile gCtMechaObj01ModelFile(ASSET_CT_MECHA_OBJ01_BMD);
-ModelFile gCtMechaObj02ModelFile(ASSET_CT_MECHA_OBJ02_BMD);
-ModelFile gCtMechaObj01aModelFile(ASSET_CT_MECHA_OBJ01A_BMD);
-ModelFile gCtMechaObj02aModelFile(ASSET_CT_MECHA_OBJ02A_BMD);
-ClsnFile gCtMechaObj01CollisionFile(ASSET_CT_MECHA_OBJ01_KCL);
-ClsnFile gCtMechaObj02CollisionFile(ASSET_CT_MECHA_OBJ02_KCL);
-extern ModelFile *const sCtRotateBlockModelFiles[2] = {
-    &gCtMechaObj01aModelFile,
-    &gCtMechaObj02aModelFile,
+ModelFile g_ct_mecha_obj01_model_file(ASSET_CT_MECHA_OBJ01_BMD);
+ModelFile g_ct_mecha_obj02_model_file(ASSET_CT_MECHA_OBJ02_BMD);
+ModelFile g_ct_mecha_obj01_a_model_file(ASSET_CT_MECHA_OBJ01A_BMD);
+ModelFile g_ct_mecha_obj02_a_model_file(ASSET_CT_MECHA_OBJ02A_BMD);
+ClsnFile g_ct_mecha_obj01_collision_file(ASSET_CT_MECHA_OBJ01_KCL);
+ClsnFile g_ct_mecha_obj02_collision_file(ASSET_CT_MECHA_OBJ02_KCL);
+extern ModelFile *const s_ct_rotate_block_model_files[2] = {
+    &g_ct_mecha_obj01_a_model_file,
+    &g_ct_mecha_obj02_a_model_file,
 };

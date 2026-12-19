@@ -4,24 +4,24 @@
 #include "base_types.h"
 
 template <class T> struct SpawnInfo {
-    T *(*classInit)();
-    u16 behaviorPriority;
-    u16 renderPriority;
-    u32 actorFlags;
-    fx32 clipOffsetY;
-    fx32 clipRadius;
-    fx32 clipDistance;
-    fx32 farDistance;
+    T *(*class_init)();
+    u16 behavior_priority;
+    u16 render_priority;
+    u32 actor_flags;
+    fx32 clip_offset_y;
+    fx32 clip_radius;
+    fx32 clip_distance;
+    fx32 far_distance;
 };
 
-typedef char SpawnInfo_size_must_be_0x1c[sizeof(SpawnInfo<void>) == 0x1c ? 1 : -1];
+typedef char SpawnInfoSizeMustBe0x1c[sizeof(SpawnInfo<void>) == 0x1c ? 1 : -1];
 
 template <class T> struct BaseSpawnInfo {
-    T *(*classInit)();
-    u16 behaviorPriority;
-    u16 renderPriority;
+    T *(*class_init)();
+    u16 behavior_priority;
+    u16 render_priority;
 };
 
-typedef char BaseSpawnInfo_size_must_be_0x08[sizeof(BaseSpawnInfo<void>) == 0x08 ? 1 : -1];
+typedef char BaseSpawnInfoSizeMustBe0x08[sizeof(BaseSpawnInfo<void>) == 0x08 ? 1 : -1];
 
 #endif

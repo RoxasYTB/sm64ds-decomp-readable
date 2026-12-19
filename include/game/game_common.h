@@ -5,9 +5,9 @@
 
 #ifndef VECTOR3_16_DEFINED
 #define VECTOR3_16_DEFINED
-struct Vector3_16 { s16 x, y, z; };
+struct Vector316 { s16 x, y, z; };
 #endif
 
-typedef struct Vector3_16 Vector3_16;
+typedef struct Vector316 Vector316;
 
 #endif

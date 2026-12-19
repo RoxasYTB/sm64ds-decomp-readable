@@ -12,24 +12,24 @@ struct Mascot {
     void Load();
     void Update();
     void Draw();
-    void UpdateMatrix();
+    void update_matrix();
     void LookAt(int *src);
-    void StopLooking();
+    void stop_looking();
 
-    ModelFile mModelFile;
-    AnimFile mWaitAnimFile;
+    ModelFile m_model_file;
+    AnimFile m_wait_anim_file;
 
-    dExtBlendAnmModel_c mModel;
-    Vector3 mLookTarget;
-    Vector3 mPos;
-    s16 mRot[3];
+    dExtBlendAnmModel_c m_model;
+    Vector3 m_look_target;
+    Vector3 m_pos;
+    s16 m_rot[3];
     u8 pad_9e[0x4];
-    s16 mHeadPitch;
-    s16 mHeadYaw;
+    s16 m_head_pitch;
+    s16 m_head_yaw;
     u8 pad_a6[0x2];
-    s32 mLooking;
+    s32 m_looking;
 };
 
-typedef char Mascot_size_must_be_0xac[sizeof(Mascot) == 0xac ? 1 : -1];
+typedef char MascotSizeMustBe0xac[sizeof(Mascot) == 0xac ? 1 : -1];
 
 #endif

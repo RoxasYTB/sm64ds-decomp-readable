@@ -8,49 +8,49 @@
 struct dActor_c;
 
 extern "C" {
-void PlayBank3SoundAt(unsigned int, const Vector3 *);
-unsigned int Sound_PlayBank2_2D(unsigned int);
+void play_bank3_sound_at(unsigned int, const Vector3 *);
+unsigned int sound_play_bank2_2_d(unsigned int);
 }
 
 extern "C" {
-void Sound_PlayAtWithPitch(int, int, const Vector3 *, int);
-int Sound_KeepLoopingAtScaled(int, int, int, const Vector3 *, int, short);
-int Sound_KeepLoopingAtWithPitch(int, int, int, int, int, const Vector3 *, short);
+void sound_play_at_with_pitch(int, int, const Vector3 *, int);
+int sound_keep_looping_at_scaled(int, int, int, const Vector3 *, int, short);
+int sound_keep_looping_at_with_pitch(int, int, int, int, int, const Vector3 *, short);
 }
 
 namespace Sound {
-void PlayBank3(u32 id, const Vector3 &pos);
+void play_bank3(u32 id, const Vector3 &pos);
 
 struct InfoSequenceEntry {
     u32 fileId;
-    u16 bankId;
+    u16 bank_id;
     u8 volume;
-    u8 channelPriority;
-    u8 playerPriority;
-    u8 playerNumber;
+    u8 channel_priority;
+    u8 player_priority;
+    u8 player_number;
 
-    static InfoSequenceEntry *GetWithID(int id);
+    static InfoSequenceEntry *get_with_id(int id);
 };
 
 struct InfoInstrumentBankEntry {
     u32 fileId;
-    u16 waveArchiveIds[4];
+    u16 wave_archive_ids[4];
 
-    static InfoInstrumentBankEntry *GetWithID(int id);
+    static InfoInstrumentBankEntry *get_with_id(int id);
 };
 
 struct Player {
-    static void SetPlayableSeqCount(int index, int count);
+    static void set_playable_seq_count(int index, int count);
 };
 
 void Play(u32, u32, const Vector3 &v);
-u32 Play2D(u32, u32);
-void PlayBank0(u32 id, const Vector3 &pos);
-u32  PlayBank2_2D(u32);
-u32 PlayBank3_2D(u32);
-u32  PlayCharVoice(u32, u32, const Vector3 &v);
-int  PlayLong(u32 handle, u32, u32, const Vector3 &pos, s16);
-bool PlaySub(u32, u32, u32, fx32, int);
+u32 play2_d(u32, u32);
+void play_bank0(u32 id, const Vector3 &pos);
+u32  play_bank2_2_d(u32);
+u32 play_bank3_2_d(u32);
+u32  play_char_voice(u32, u32, const Vector3 &v);
+int  play_long(u32 handle, u32, u32, const Vector3 &pos, s16);
+bool play_sub(u32, u32, u32, fx32, int);
 
 #define SOUND_VOLUME_MAX    0x7f
 #define SOUND_VOLUME_DUCKED 0x14
@@ -59,28 +59,28 @@ bool PlaySub(u32, u32, u32, fx32, int);
 #define SOUND_PAN_MIN       (-64)
 #define NUM_SOUND_MODES     3
 #define MUSIC_FADE_FRAMES   60
-int ChangeMusicVolume(u32, fx32);
-int  PlaySecretSound(dActor_c *actor, u16 *counter);
+int change_music_volume(u32, fx32);
+int  play_secret_sound(dActor_c *actor, u16 *counter);
 
-void PauseMusic();
-void UnpauseMusic();
-void LoadInitialGroup(int group);
-void LoadGroupAndSetBank(int, int);
-void LoadAndSetMusic_Layer1(int);
-void StopLoadedMusic_Layer1(u32);
-void LoadAndSetMusic_Layer2(u32);
-void StopLoadedMusic_Layer2();
-void LoadAndSetMusic_Layer3(u32);
-void StopLoadedMusic_Layer3();
+void pause_music();
+void unpause_music();
+void load_initial_group(int group);
+void load_group_and_set_bank(int, int);
+void load_and_set_music_layer1(int);
+void stop_loaded_music_layer1(u32);
+void load_and_set_music_layer2(u32);
+void stop_loaded_music_layer2();
+void load_and_set_music_layer3(u32);
+void stop_loaded_music_layer3();
 
-void SetSoundRange0();
-void SetSoundRange7();
-void SetSoundRange5();
+void set_sound_range0();
+void set_sound_range7();
+void set_sound_range5();
 
-void SetMusic(u32, u32);
-void EndMusic(u32);
+void set_music(u32, u32);
+void end_music(u32);
 
-void UnsetPlayerVoiceGroup();
+void unset_player_voice_group();
 }
 
 #endif

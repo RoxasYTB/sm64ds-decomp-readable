@@ -10,84 +10,84 @@
 #include "engine/collision/terrain_query_actor.h"
 
 struct daObjMarioCap_c : dEnemyBase_c {
-    dCcAc_c  mdCcAc_c;
-    dBgCh_Actr        mWithMeshClsn;
-    dExtAnmModel_c mAnmModel;
-    dExtShadowModel_c         mShadowModel;
+    dCcAc_c  md_cc_ac_c;
+    dBgCh_Actr        m_with_mesh_clsn;
+    dExtAnmModel_c m_anm_model;
+    dExtShadowModel_c         m_shadow_model;
 
-    Matrix4x3           mShadowMat;
+    Matrix4x3           m_shadow_mat;
 
-    s32 mStateEntry;
+    s32 m_state_entry;
 
-    daPly_c *mPlayer;
+    daPly_c *m_player;
 
-    Vector3 mHomePos;
-    dCapIcon_c mCapIcon;
+    Vector3 m_home_pos;
+    dCapIcon_c m_cap_icon;
 
-    s32 mBlinkHidden;
-    s32 mType;
+    s32 m_blink_hidden;
+    s32 m_type;
 
-    s32 mModelIndex;
+    s32 m_model_index;
     u8  pad_3f8[0x4];
 
-    s16 mSlopeAngle;
+    s16 m_slope_angle;
 
-    u8  mAnimStarted;
+    u8  m_anim_started;
 
-    u8  mDormant;
+    u8  m_dormant;
 
-    u8  mIconKind;
+    u8  m_icon_kind;
 
-    u8  mTakenStep;
+    u8  m_taken_step;
 
-    u8  mPopIn;
+    u8  m_pop_in;
 
-    u8 mTaken;
+    u8 m_taken;
 
-    u16 mStartTimer;
+    u16 m_start_timer;
     u8  pad_406[0x2];
 
-    s32 mSavedHorzSpeed;
+    s32 m_saved_horz_speed;
 
-    s32 mPopScale;
+    s32 m_pop_scale;
 
     virtual ~daObjMarioCap_c() {}
 
-    virtual s32   OnYoshiTryEat();
+    virtual s32   on_yoshi_try_eat();
 
     int Behavior();
-    int CleanupResources();
-    int InitResources();
+    int cleanup_resources();
+    int init_resources();
     int Render();
-    void OnPendingDestroy();
-    void OnTurnIntoEgg(daPly_c &player);
+    void on_pending_destroy();
+    void on_turn_into_egg(daPly_c &player);
 
-    u32 GetParam1() const;
+    u32 get_param1() const;
 
-    void UpdateMatrix();
+    void update_matrix();
 
-    int EnterState(void *rec);
+    int enter_state(void *rec);
 
-    void CheckTouch();
+    void check_touch();
 
-    int InitWait();
+    int init_wait();
     int Wait();
-    int InitTimedWait();
-    int TimedWait();
-    int InitTouchWait();
-    int TouchWait();
-    int InitTimedWait2();
-    int TimedWait2();
-    int InitSlide();
+    int init_timed_wait();
+    int timed_wait();
+    int init_touch_wait();
+    int touch_wait();
+    int init_timed_wait2();
+    int timed_wait2();
+    int init_slide();
     int Slide();
-    int InitTaken();
-    int Taken();
-    int InitAnim();
+    int init_taken();
+    int taken();
+    int init_anim();
     int Anim();
-    int InitFall();
+    int init_fall();
     int Fall();
-    int InitDormant();
-    int Dormant();
+    int init_dormant();
+    int dormant();
 
     enum Type {
         TYPE_RESPAWNING = 4,     
@@ -101,6 +101,6 @@ struct daObjMarioCap_c : dEnemyBase_c {
     };
 };
 
-typedef char daObjMarioCap_c_size_must_be_0x410[sizeof(daObjMarioCap_c) == 0x410 ? 1 : -1];
+typedef char DaObjMarioCapCSizeMustBe0x410[sizeof(daObjMarioCap_c) == 0x410 ? 1 : -1];
 
 #endif

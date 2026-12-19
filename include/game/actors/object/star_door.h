@@ -6,11 +6,11 @@
 
 struct daPly_c;
 
-struct daStarGateInfo {
+struct DaStarGateInfo {
     s8 numStars;
-    s8 saveFlag;
-    s16 notEnoughStarsMsgID;
-    s16 notMarioMsgID;
+    s8 save_flag;
+    s16 not_enough_stars_msg_id;
+    s16 not_mario_msg_id;
 };
 
 struct daStarGate_c : dActor_c {
@@ -21,34 +21,34 @@ struct daStarGate_c : dActor_c {
         StateFunc main;
     };
 
-    dExtCommonModel_c mModel;
-    State      *mState;
-    u8          mCloseDoorTimer;
+    dExtCommonModel_c m_model;
+    State      *m_state;
+    u8          m_close_door_timer;
     u8          pad_115[0x3];
 
     virtual ~daStarGate_c() {}
 
-    virtual s32 InitResources();
-    virtual s32 CleanupResources();
+    virtual s32 init_resources();
+    virtual s32 cleanup_resources();
     virtual s32 Behavior();
     virtual s32 Render();
-    virtual void OnPendingDestroy();
+    virtual void on_pending_destroy();
 
-    u32 GetParam1() const;
+    u32 get_param1() const;
 
-    bool ChangeState(State *nextState, daPly_c *player);
-    daPly_c *CalculateRelativePlayerPos();
-    bool IsInFrontOfPlayer(daPly_c *player);
-    void TryOpenDoor(daPly_c *player);
+    bool change_state(State *next_state, daPly_c *player);
+    daPly_c *calculate_relative_player_pos();
+    bool is_in_front_of_player(daPly_c *player);
+    void try_open_door(daPly_c *player);
 
-    bool St_OpenClose_Init(daPly_c *player);
-    bool St_OpenClose_Main(daPly_c *player);
-    bool St_StayClosed_Main(daPly_c *player);
-    bool St_Wait_Main(daPly_c *player);
-    bool St_TalkingToPlayer_Init(daPly_c *player);
-    bool St_TalkingToPlayer_Main(daPly_c *player);
-    bool St_Unlocking_Init(daPly_c *player);
-    bool St_Unlocking_Main(daPly_c *player);
+    bool st_open_close_init(daPly_c *player);
+    bool st_open_close_main(daPly_c *player);
+    bool st_stay_closed_main(daPly_c *player);
+    bool st_wait_main(daPly_c *player);
+    bool st_talking_to_player_init(daPly_c *player);
+    bool st_talking_to_player_main(daPly_c *player);
+    bool st_unlocking_init(daPly_c *player);
+    bool st_unlocking_main(daPly_c *player);
 
     static State ST_OPEN_CLOSE;
     static State ST_STAY_CLOSED;
@@ -57,11 +57,11 @@ struct daStarGate_c : dActor_c {
     static State ST_UNLOCKING;
 };
 
-typedef char daStarGate_c_State_size_must_be_0x10[
+typedef char DaStarGateCStateSizeMustBe0x10[
     sizeof(daStarGate_c::State) == 0x10 ? 1 : -1];
-typedef char daStarGate_c_size_must_be_0x118[
+typedef char DaStarGateCSizeMustBe0x118[
     sizeof(daStarGate_c) == 0x118 ? 1 : -1];
-typedef char daStarGateInfo_size_must_be_0x6[
-    sizeof(daStarGateInfo) == 0x6 ? 1 : -1];
+typedef char DaStarGateInfoSizeMustBe0x6[
+    sizeof(DaStarGateInfo) == 0x6 ? 1 : -1];
 
 #endif

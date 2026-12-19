@@ -5,18 +5,18 @@
 #include "game/actor/game_actor.h"
 
 struct daObjHsBillboard_c : dActor_c {
-    dExtSimpleModel_c mModel;
-    u8 mVariant;
+    dExtSimpleModel_c m_model;
+    u8 m_variant;
 
     virtual ~daObjHsBillboard_c() {}
 
-    virtual int InitResources();
+    virtual int init_resources();
     virtual int Render();
-    virtual int CleanupResources();
+    virtual int cleanup_resources();
 
-    void UpdateModelTransform();
+    void update_model_transform();
 };
 
-typedef char daObjHsBillboard_c_size_must_be_0x128[sizeof(daObjHsBillboard_c) == 0x128 ? 1 : -1];
+typedef char DaObjHsBillboardCSizeMustBe0x128[sizeof(daObjHsBillboard_c) == 0x128 ? 1 : -1];
 
 #endif

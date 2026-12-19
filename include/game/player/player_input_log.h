@@ -15,15 +15,15 @@ typedef struct PlayerInputRecord {
 
     u16 flags;
     u16 keys;
-    u16 inputYaw;
+    u16 input_yaw;
 
     u8 settings[0x11];
     u8 pad23;
 } PlayerInputRecord;
 
-typedef char PlayerInputRecord_size_must_be_0x24[sizeof(PlayerInputRecord) == 0x24 ? 1 : -1];
+typedef char PlayerInputRecordSizeMustBe0x24[sizeof(PlayerInputRecord) == 0x24 ? 1 : -1];
 
-extern PlayerInputRecord gLocalInputRecord;
-extern PlayerInputRecord gPlayerInputRecords[4];
+extern PlayerInputRecord g_local_input_record;
+extern PlayerInputRecord g_player_input_records[4];
 
 #endif

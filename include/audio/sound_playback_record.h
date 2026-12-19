@@ -4,11 +4,11 @@
 #include "nnsys/fnd/nns_foundation.h"
 
 struct SoundPlayerRecord {
-    NNSFndList mLists[2];
-    u32 mPlayableSeqCount;
+    NNSFndList m_lists[2];
+    u32 m_playable_seq_count;
 };
 
-typedef char SoundPlayerRecord_size_must_be_0x1c[
+typedef char SoundPlayerRecordSizeMustBe0x1c[
     sizeof(struct SoundPlayerRecord) == 0x1c ? 1 : -1];
 
 #endif

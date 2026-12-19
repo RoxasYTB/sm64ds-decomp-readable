@@ -4,21 +4,21 @@
 #include "menu/gfx3d/gfx3d.h"
 #include "menu/title/title_screen.h"
 
-void Title_StartModelAnim(int anim, int startFrame, int fadeFrames) {
-    if (fadeFrames > 0) {
-        Model_CrossFadeBoneAnim(gMenuWork->model, anim, startFrame, fadeFrames);
+void title_start_model_anim(int anim, int start_frame, int fade_frames) {
+    if (fade_frames > 0) {
+        model_cross_fade_bone_anim(g_menu_work->model, anim, start_frame, fade_frames);
     } else {
-        Model_StartBoneAnim(gMenuWork->model, anim, startFrame);
-        gMenuWork->model->visible = 1;
-        gMenuWork->model->animTick = 1;
+        model_start_bone_anim(g_menu_work->model, anim, start_frame);
+        g_menu_work->model->visible = 1;
+        g_menu_work->model->anim_tick = 1;
     }
-    Model_StartTexPatternAnim(gMenuWork->model, anim, startFrame);
-    Model_StartTexSrtAnim(gMenuWork->model, anim, startFrame);
+    model_start_tex_pattern_anim(g_menu_work->model, anim, start_frame);
+    model_start_tex_srt_anim(g_menu_work->model, anim, start_frame);
     if (anim == 0) {
-        gMenuWork->figure->StartAnim(0, startFrame);
-        gMenuWork->altFigure->StartAnim(0, startFrame);
+        g_menu_work->figure->start_anim(0, start_frame);
+        g_menu_work->alt_figure->start_anim(0, start_frame);
     } else {
-        gMenuWork->figure->HoldAnim();
-        gMenuWork->altFigure->HoldAnim();
+        g_menu_work->figure->hold_anim();
+        g_menu_work->alt_figure->hold_anim();
     }
 }

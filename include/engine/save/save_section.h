@@ -27,16 +27,16 @@ struct FileSaveData {
 
     s32 flags2;
 
-    u32 minigameRabbits;
-    u32 cannonFlags;
+    u32 minigame_rabbits;
+    u32 cannon_flags;
 
     u8 stars[30];
-    u8 coinRecords[15];
-    u8 mCharacter;
+    u8 coin_records[15];
+    u8 m_character;
 
-    u8 controllerMode;
+    u8 controller_mode;
 };
-typedef char FileSaveData_size_must_be_0x44[sizeof(FileSaveData) == 0x44 ? 1 : -1];
+typedef char FileSaveDataSizeMustBe0x44[sizeof(FileSaveData) == 0x44 ? 1 : -1];
 
 enum FileSaveFlags2 {
     FILE_FLAGS2_INTRO_DONE = 0x80
@@ -64,19 +64,19 @@ struct MinigameSaveData {
     u32 magic5000;
 
     u32 unlocked;
-    u32 seenLo;
-    u8 seenHi;
+    u32 seen_lo;
+    u8 seen_hi;
     u8 pad_00d[0x2e4 - 0xd];
 };
-typedef char MinigameSaveData_size_must_be_0x2e4[sizeof(MinigameSaveData) == 0x2e4 ? 1 : -1];
+typedef char MinigameSaveDataSizeMustBe0x2e4[sizeof(MinigameSaveData) == 0x2e4 ? 1 : -1];
 
 struct SaveBlock {
     FileSaveData file;
     MinigameSaveData mg;
-    u8 activeFile;
+    u8 active_file;
 };
 
-extern SaveBlock gSaveBlock;
+extern SaveBlock g_save_block;
 
 #endif
 

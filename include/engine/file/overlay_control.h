@@ -21,17 +21,17 @@ extern int OVERLAY_98_ID;
 extern int OVERLAY_100_ID;
 extern int OVERLAY_102_ID;
 
-extern u8 gOverlay75Loaded;
-extern int gKeptSceneOverlay;
+extern u8 g_overlay75_loaded;
+extern int g_kept_scene_overlay;
 
-int IsMinigameActorID(unsigned int);
-int GetSceneOverlayID(int);
-void LoadOverlayGroup(int);
-void UnloadOverlayGroup(int);
-int LoadSceneOverlayBeforeCreate(int);
-void KeepSceneOverlayAfterDelete(int);
-void RunSceneOverlayHooks(int);
-void InstallSceneOverlayHooks(void);
+int is_minigame_actor_id(unsigned int);
+int get_scene_overlay_id(int);
+void load_overlay_group(int);
+void unload_overlay_group(int);
+int load_scene_overlay_before_create(int);
+void keep_scene_overlay_after_delete(int);
+void run_scene_overlay_hooks(int);
+void install_scene_overlay_hooks(void);
 
 #ifdef __cplusplus
 }

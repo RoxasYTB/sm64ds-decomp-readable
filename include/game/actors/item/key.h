@@ -11,46 +11,46 @@
 #include "engine/collision/terrain_query_actor.h"
 
 struct daObjKey_c : dEnemyBase_c {
-    daPly_c *mPlayer;
-    dExtAnmModel_c mAnmModel;
-    dExtSimpleModel_c mModel;
-    dExtShadowModel_c mShadowModel;
-    Matrix4x3   mShadowMatrix;
-    dCcAcPos_c  mdCcAcPos_c;
-    dBgCh_Actr  mWithMeshClsn;
-    Vector3     mHomePos;
-    Vector3     mJumpTarget;
-    Vector3     mCamLookAt;
-    s16         mSpinSpeed;
-    u8          mStep;
-    u8          mBounceCount;
-    s32         mState;
-    s32         mAnimID;
-    Vector3     mSavedCamLookAt;
-    Vector3     mSavedCamPos;
+    daPly_c *m_player;
+    dExtAnmModel_c m_anm_model;
+    dExtSimpleModel_c m_model;
+    dExtShadowModel_c m_shadow_model;
+    Matrix4x3   m_shadow_matrix;
+    dCcAcPos_c  md_cc_ac_pos_c;
+    dBgCh_Actr  m_with_mesh_clsn;
+    Vector3     m_home_pos;
+    Vector3     m_jump_target;
+    Vector3     m_cam_look_at;
+    s16         m_spin_speed;
+    u8          m_step;
+    u8          m_bounce_count;
+    s32         m_state;
+    s32         m_anim_id;
+    Vector3     m_saved_cam_look_at;
+    Vector3     m_saved_cam_pos;
     u32         mParticleID[3];
 
     virtual ~daObjKey_c();
 
-    virtual s32   OnYoshiTryEat();
-    virtual void OnTurnIntoEgg(daPly_c &player);
+    virtual s32   on_yoshi_try_eat();
+    virtual void on_turn_into_egg(daPly_c &player);
 
     int Behavior();
-    int CleanupResources();
-    int InitResources();
+    int cleanup_resources();
+    int init_resources();
     int Render();
 
-    void StateFlyToCenter();
-    void StateStarJump();
-    void StateDrop();
-    void UpdateModelTransform();
+    void state_fly_to_center();
+    void state_star_jump();
+    void state_drop();
+    void update_model_transform();
 
-    void AimArcTo(Vector3 *target, int height);
-    void SetCollectAnim(int anim);
-    void CollectLastKey(daPly_c &player);
-    void StartCollect(daPly_c &player);
+    void aim_arc_to(Vector3 *target, int height);
+    void set_collect_anim(int anim);
+    void collect_last_key(daPly_c &player);
+    void start_collect(daPly_c &player);
 };
 
-typedef char daObjKey_c_size_must_be_0x470[sizeof(daObjKey_c) == 0x470 ? 1 : -1];
+typedef char DaObjKeyCSizeMustBe0x470[sizeof(daObjKey_c) == 0x470 ? 1 : -1];
 
 #endif

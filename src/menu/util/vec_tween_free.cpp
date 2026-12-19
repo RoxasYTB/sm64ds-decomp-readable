@@ -3,6 +3,6 @@
 
 #pragma long_calls on
 
-void VecTween_Free(void *block) {
-    MenuMem_Free(block);
+void vec_tween_free(void *block) {
+    menu_mem_free(block);
 }

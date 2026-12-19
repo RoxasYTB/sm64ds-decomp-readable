@@ -3,13 +3,13 @@
 #include "menu/item/menu_item.h"
 #include "menu/core/menu.h"
 
-void Work_DestroyDisplay(void) {
+void work_destroy_display(void) {
     int i;
     for (i = 0; i < MENU_ITEM_NODE_COUNT; i++) {
-        gMenuWork->itemNodes[i]->Destroy();
+        g_menu_work->item_nodes[i]->destroy();
     }
     for (i = 0; i < MENU_LAYER_SLOT_COUNT; i++) {
-        gMenuWork->layerSlots[i]->Destroy();
+        g_menu_work->layer_slots[i]->destroy();
     }
-    gMenuWork->display->Destroy();
+    g_menu_work->display->destroy();
 }

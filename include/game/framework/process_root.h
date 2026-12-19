@@ -36,114 +36,114 @@ struct fBase_c {
     };
 
     struct Manager {
-        SceneNode sceneNode;
-        fLiNdBaPr_c behaviorNode;
-        fLiNdBaPr_c renderNode;
+        SceneNode scene_node;
+        FLiNdBaPrC behavior_node;
+        FLiNdBaPrC render_node;
 
         Manager(fBase_c *owner_)
         {
-            sceneNode.owner = owner_;
+            scene_node.owner = owner_;
             {
-                fLiNdBaPr_c *node = &behaviorNode;
+                FLiNdBaPrC *node = &behavior_node;
                 node->prev = 0;
                 node->next = 0;
                 node->owner = owner_;
-                node->currentPriority = 0;
-                node->nextPriority = 0;
+                node->current_priority = 0;
+                node->next_priority = 0;
             }
             {
-                fLiNdBaPr_c *node = &renderNode;
+                FLiNdBaPrC *node = &render_node;
                 node->prev = 0;
                 node->next = 0;
                 node->owner = owner_;
-                node->currentPriority = 0;
-                node->nextPriority = 0;
+                node->current_priority = 0;
+                node->next_priority = 0;
             }
         }
 
-        void SetBehaviorPriority(u16 priority)
+        void set_behavior_priority(u16 priority)
         {
-            fLiNdBaPr_c *node = &behaviorNode;
-            node->currentPriority = priority;
-            node->nextPriority = priority;
+            FLiNdBaPrC *node = &behavior_node;
+            node->current_priority = priority;
+            node->next_priority = priority;
         }
 
-        void SetRenderPriority(u16 priority)
+        void set_render_priority(u16 priority)
         {
-            fLiNdBaPr_c *node = &renderNode;
-            node->currentPriority = priority;
-            node->nextPriority = priority;
+            FLiNdBaPrC *node = &render_node;
+            node->current_priority = priority;
+            node->next_priority = priority;
         }
     };
 
-    u32 uniqueID;
+    u32 unique_id;
     u32 param1;
     u16 actorID;
-    u8  aliveState;
-    u8  shouldBeKilled;
+    u8  alive_state;
+    u8  should_be_killed;
 
-    u8 mDeferExecute;
-    u8 mDeferRetryCreate;
-    u8 mGroupType;
+    u8 m_defer_execute;
+    u8 m_defer_retry_create;
+    u8 m_group_type;
 
-    u8  pauseFlags;
+    u8  pause_flags;
     Manager manager;
 
-    void *lifecycleState;
+    void *lifecycle_state;
     void *heap;
 
     fBase_c();
 
-    virtual s32  InitResources();
-    virtual bool BeforeInitResources();
-    virtual void AfterInitResources(u32 vfSuccess);
-    virtual s32  CleanupResources();
-    virtual int  BeforeCleanupResources();
-    virtual void AfterCleanupResources(u32 vfSuccess);
+    virtual s32  init_resources();
+    virtual bool before_init_resources();
+    virtual void after_init_resources(u32 vf_success);
+    virtual s32  cleanup_resources();
+    virtual int  before_cleanup_resources();
+    virtual void after_cleanup_resources(u32 vf_success);
     virtual s32  Behavior();
-    virtual int  BeforeBehavior();
-    virtual void AfterBehavior(u32 vfSuccess);
+    virtual int  before_behavior();
+    virtual void after_behavior(u32 vf_success);
     virtual s32  Render();
-    virtual int  BeforeRender();
-    virtual void AfterRender(u32 vfSuccess);
-    virtual void OnPendingDestroy();
-    virtual int  Virtual34(u32 a, u32 b);
-    virtual int  Virtual38(u32 a, u32 b);
-    virtual bool OnHeapCreated();
+    virtual int  before_render();
+    virtual void after_render(u32 vf_success);
+    virtual void on_pending_destroy();
+    virtual int  virtual34(u32 a, u32 b);
+    virtual int  virtual38(u32 a, u32 b);
+    virtual bool on_heap_created();
     virtual ~fBase_c();
 
-    typedef int (fBase_c::*ProcessFunction)();
-    typedef bool (fBase_c::*BeforeProcessFunction)();
-    typedef void (fBase_c::*AfterProcessFunction)(u32);
+    typedef int (fBase_c::*process_function)();
+    typedef bool (fBase_c::*before_process_function)();
+    typedef void (fBase_c::*after_process_function)(u32);
 
-    int Process(ProcessFunction action, BeforeProcessFunction before,
-                AfterProcessFunction after);
-    void MarkForDestruction();
+    int process(process_function action, before_process_function before,
+                after_process_function after);
+    void mark_for_destruction();
 
-    fBase_c *getConnectParent();
-    int connectProc();
-    int createPack();
-    int deletePack();
-    int executePack();
-    int drawPack();
-    void runCreate();
-    int checkChildProcessCreateState();
+    fBase_c *get_connect_parent();
+    int connect_proc();
+    int create_pack();
+    int delete_pack();
+    int execute_pack();
+    int draw_pack();
+    void run_create();
+    int check_child_process_create_state();
 
-    static void setTmpCtData(int, void *, u32, int);
-    static fBase_c *fBase_make(int, void *, u32, int);
-    static fBase_c *createChild(u32, fBase_c *, u32, int);
-    static int createRoot(int, u32, int);
+    static void set_tmp_ct_data(int, void *, u32, int);
+    static fBase_c *f_base_make(int, void *, u32, int);
+    static fBase_c *create_child(u32, fBase_c *, u32, int);
+    static int create_root(int, u32, int);
 
-    static u32 m_rootUniqueID;
-    static u32 m_tmpCtParam;
-    static u16 m_tmpCtProfName;
-    static u8 m_tmpCtGroupType;
-    static void *m_tmpCtConnectParent;
+    static u32 m_root_unique_id;
+    static u32 m_tmp_ct_param;
+    static u16 m_tmp_ct_prof_name;
+    static u8 m_tmp_ct_group_type;
+    static void *m_tmp_ct_connect_parent;
 
     static void *operator new(size_t);
 
     void operator delete(void *ptr) {
-        Memory::Deallocate(ptr, GAME_HEAP_PTR);
+        Memory::deallocate(ptr, GAME_HEAP_PTR);
     }
 };
 
@@ -151,22 +151,22 @@ struct fBase_c {
 
 struct fBase_c {
     void **vtable;
-    u32 uniqueID;
+    u32 unique_id;
     u32 param1;
     u16 actorID;
-    u8  aliveState;
-    u8  shouldBeKilled;
-    u8 mDeferExecute;
-    u8 mDeferRetryCreate;
-    u8 mGroupType;
-    u8  pauseFlags;
+    u8  alive_state;
+    u8  should_be_killed;
+    u8 m_defer_execute;
+    u8 m_defer_retry_create;
+    u8 m_group_type;
+    u8  pause_flags;
     u8  manager[0x34];
-    void *lifecycleState;
+    void *lifecycle_state;
     void *heap;
 };
 
 #endif
 
-typedef char fBase_c_size_must_be_0x50[sizeof(struct fBase_c) == 0x50 ? 1 : -1];
+typedef char FBaseCSizeMustBe0x50[sizeof(struct fBase_c) == 0x50 ? 1 : -1];
 
 #endif

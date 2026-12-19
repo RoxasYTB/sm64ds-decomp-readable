@@ -3,50 +3,50 @@
 
 #include "base_types.h"
 
-struct BMD_Bone {
+struct BMDBone {
     u32 id;
     void *name;
     u8 pad_08[0x1c];
 
-    s32 transX;
-    s32 transY;
-    s32 transZ;
+    s32 trans_x;
+    s32 trans_y;
+    s32 trans_z;
 
-    u16 numMaterials;
+    u16 num_materials;
     u8 pad_32[0x2];
-    u8 *materialIds;
+    u8 *material_ids;
 
-    u8 *displayListIds;
+    u8 *display_list_ids;
 
     u16 flags;
     u8 pad_3e[0x2];
 };
 
-struct BMD_DisplayList {
-    u32 numTransforms;
-    void *transformIds;
+struct BMDDisplayList {
+    u32 num_transforms;
+    void *transform_ids;
     u32 size;
     void *data;
 };
 
-struct BMD_DisplayListGroup {
-    u32 numLists;
-    struct BMD_DisplayList *lists;
+struct BMDDisplayListGroup {
+    u32 num_lists;
+    struct BMDDisplayList *lists;
 };
 
-struct BMD_Material {
+struct BMDMaterial {
     char *name;
-    u32 textureId;
-    u32 paletteId;
+    u32 texture_id;
+    u32 palette_id;
     u8 pad_0c[0x14];
-    u32 texImageParam;
+    u32 tex_image_param;
     u32 flags;
 
-    u32 diffuseAmbient;
-    u32 specularEmission;
+    u32 diffuse_ambient;
+    u32 specular_emission;
 };
 
-struct BMD_Texture {
+struct BMDTexture {
     char *name;
     char *data;
     u32 size;
@@ -56,35 +56,35 @@ struct BMD_Texture {
     u32 flags;             
 };
 
-struct BMD_Palette {
+struct BMDPalette {
     char *name;
     char *data;
     u32 size;
-    u32 vramOffset;
+    u32 vram_offset;
 };
 
-struct BMD_File {
-    u8 scaleShift;
+struct BMDFile {
+    u8 scale_shift;
     u8 pad_01[0x3];
-    u32 numBones;
-    struct BMD_Bone *bones;
-    u32 numDisplayListGroups;
-    struct BMD_DisplayListGroup *displayListGroups;
-    u32 numTextures;
-    struct BMD_Texture *textures;
-    u32 numPalettes;
-    struct BMD_Palette *palettes;
-    u32 numMaterials;
-    struct BMD_Material *materials;
+    u32 num_bones;
+    struct BMDBone *bones;
+    u32 num_display_list_groups;
+    struct BMDDisplayListGroup *display_list_groups;
+    u32 num_textures;
+    struct BMDTexture *textures;
+    u32 num_palettes;
+    struct BMDPalette *palettes;
+    u32 num_materials;
+    struct BMDMaterial *materials;
 
-    u16 *transformBoneMap;
+    u16 *transform_bone_map;
 
-    u32 numWeightedMatrices;
+    u32 num_weighted_matrices;
 
     void *skin;
-    u32 keptSize;
+    u32 kept_size;
 #ifdef __cplusplus
-    void BuildInverseBindMatrices();
+    void build_inverse_bind_matrices();
 #endif
 };
 
@@ -92,19 +92,19 @@ struct BMD_File {
 extern "C" {
 #endif
 
-int BMD_FindMaterial(const struct BMD_File *, const char *);
-int BMD_FindTexture(const struct BMD_File *, const char *);
-int BMD_FindPalette(const struct BMD_File *, const char *);
-int ModelFile_GetKeptSize(const struct BMD_File *);
+int bmd_find_material(const struct BMDFile *, const char *);
+int bmd_find_texture(const struct BMDFile *, const char *);
+int bmd_find_palette(const struct BMDFile *, const char *);
+int model_file_get_kept_size(const struct BMDFile *);
 
 #ifdef __cplusplus
 }
 #endif
-typedef char BMD_DisplayList_size_must_be_0x10[sizeof(struct BMD_DisplayList) == 0x10 ? 1 : -1];
-typedef char BMD_DisplayListGroup_size_must_be_0x8[sizeof(struct BMD_DisplayListGroup) == 0x8 ? 1 : -1];
-typedef char BMD_Bone_size_must_be_0x40[sizeof(struct BMD_Bone) == 0x40 ? 1 : -1];
-typedef char BMD_Material_size_must_be_0x30[sizeof(struct BMD_Material) == 0x30 ? 1 : -1];
-typedef char BMD_Texture_size_must_be_0x14[sizeof(struct BMD_Texture) == 0x14 ? 1 : -1];
-typedef char BMD_Palette_size_must_be_0x10[sizeof(struct BMD_Palette) == 0x10 ? 1 : -1];
+typedef char BMDDisplayListSizeMustBe0x10[sizeof(struct BMDDisplayList) == 0x10 ? 1 : -1];
+typedef char BMDDisplayListGroupSizeMustBe0x8[sizeof(struct BMDDisplayListGroup) == 0x8 ? 1 : -1];
+typedef char BMDBoneSizeMustBe0x40[sizeof(struct BMDBone) == 0x40 ? 1 : -1];
+typedef char BMDMaterialSizeMustBe0x30[sizeof(struct BMDMaterial) == 0x30 ? 1 : -1];
+typedef char BMDTextureSizeMustBe0x14[sizeof(struct BMDTexture) == 0x14 ? 1 : -1];
+typedef char BMDPaletteSizeMustBe0x10[sizeof(struct BMDPalette) == 0x10 ? 1 : -1];
 
 #endif

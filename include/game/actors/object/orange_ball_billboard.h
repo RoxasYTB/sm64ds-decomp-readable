@@ -6,20 +6,20 @@
 #include "game/actor/game_actor.h"
 
 struct daObjKb1Billboard_c : dActor_c {
-    dExtSimpleModel_c mModel;
+    dExtSimpleModel_c m_model;
 
     virtual ~daObjKb1Billboard_c() {}
 
-    virtual s32 InitResources();
-    virtual s32 CleanupResources();
+    virtual s32 init_resources();
+    virtual s32 cleanup_resources();
     virtual s32 Render();
 
 private:
 
-    void UpdateModelTransform();
+    void update_model_transform();
 };
 
-typedef char daObjKb1Billboard_c_size_must_be_0x124[
+typedef char DaObjKb1BillboardCSizeMustBe0x124[
     sizeof(daObjKb1Billboard_c) == 0x124 ? 1 : -1];
 
 #endif

@@ -11,29 +11,29 @@
 
 struct daObjCtMecha09_c : dBgActor_c {
     u8 pad_31e[0x2];
-    s32 mStartPosY;
-    s32 mEndPosY;
-    s8 mDirection;
+    s32 m_start_pos_y;
+    s32 m_end_pos_y;
+    s8 m_direction;
     u8 pad_329[0x1];
-    u16 mLegTimer;
-    u16 mLegLength;
+    u16 m_leg_timer;
+    u16 m_leg_length;
     u8 pad_32e[0x2];
-    s32 mGroundY;
-    dExtShadowModel_c mShadowModel;
+    s32 m_ground_y;
+    dExtShadowModel_c m_shadow_model;
 
     virtual ~daObjCtMecha09_c();
 
     int Behavior();
-    int CleanupResources();
-    int InitResources();
+    int cleanup_resources();
+    int init_resources();
     int Render();
 
-    void UpdateShadow();
+    void update_shadow();
 
-    Matrix4x3 mShadowMat;
+    Matrix4x3 m_shadow_mat;
 };
 
-typedef char daObjCtMecha09_c_size_must_be_0x38c[sizeof(daObjCtMecha09_c) == 0x38c ? 1 : -1];
+typedef char DaObjCtMecha09CSizeMustBe0x38c[sizeof(daObjCtMecha09_c) == 0x38c ? 1 : -1];
 
 #endif
 

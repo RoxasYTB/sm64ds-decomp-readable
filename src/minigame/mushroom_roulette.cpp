@@ -2,6 +2,6 @@
 
 RouletteRacer::RouletteRacer() {}
 
-void *dScMgRoulette_c_classInit(void) {
+void *d_sc_mg_roulette_c_class_init(void) {
     return new dScMgRoulette_c;
 }

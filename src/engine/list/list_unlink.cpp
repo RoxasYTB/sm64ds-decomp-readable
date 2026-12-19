@@ -1,6 +1,6 @@
 #include "engine/list/linked_list.h"
 
-int LinkedList_Remove(LinkedList *l, LinkedListNode *n) {
+int linked_list_remove(LinkedList *l, LinkedListNode *n) {
     if (n != 0) {
         if (n->prev != 0) {
             n->prev->next = n->next;

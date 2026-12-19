@@ -1,18 +1,18 @@
 #include "engine/display/fader_brightness.h"
 
-extern dFdBrightness_c *gActiveSceneFader;
-extern dFdBrightness_c *gTransitionFader;
+extern dFdBrightness_c *g_active_scene_fader;
+extern dFdBrightness_c *g_transition_fader;
 
-void AdvanceActiveSceneFader(void) {
-    dFdBrightness_c *fader = gActiveSceneFader;
+void advance_active_scene_fader(void) {
+    dFdBrightness_c *fader = g_active_scene_fader;
     if (!fader)
         return;
-    fader->AdvanceFade();
+    fader->advance_fade();
 }
 
-void AdvanceTransitionFader(void) {
-    dFdBrightness_c *fader = gTransitionFader;
+void advance_transition_fader(void) {
+    dFdBrightness_c *fader = g_transition_fader;
     if (!fader)
         return;
-    fader->AdvanceFade();
+    fader->advance_fade();
 }

@@ -11,353 +11,353 @@ enum {
     ASSET_TERESA_HOUSE_ICL_BIN = 0x07d4,
 };
 
-extern const u16 sTeresaHouseArea2TexAnimRotations[1];
-extern const fx32 sTeresaHouseArea2TexAnimScales[1];
-extern const BTAMaterialRecord sTeresaHouseArea2TexAnimMaterials[1];
-extern const fx32 sTeresaHouseArea2TexAnimTranslations[91];
-extern u32 sTeresaHouseStarCamera;
-extern struct PathDef sTeresaHousePaths[1];
-extern ObjTable sTeresaHouseArea0ObjTable;
-extern ObjTable sTeresaHouseArea6ObjTable;
-extern ObjTable sTeresaHouseArea1ObjTable;
-extern ObjTable sTeresaHouseArea3ObjTable;
-extern ObjTable sTeresaHouseArea5ObjTable;
-extern ObjTable sTeresaHouseObjTable;
-extern ObjTable sTeresaHouseArea2ObjTable;
-extern ObjTable sTeresaHouseArea4ObjTable;
-extern char sTeresaHouseArea2TexAnimMaterialName[];
-extern s16 sTeresaHouseMinimapScales[5];
-extern u16 sTeresaHouseMinimapTiles[5];
-extern PathNode sTeresaHousePathNodes[2];
-extern ExitEntry sTeresaHouseExits[1];
-extern StandardEntry sTeresaHouseArea5Star5Objects;
-extern StandardEntry sTeresaHouseArea5Star6Objects;
-extern StandardEntry sTeresaHouseArea5Star7Objects;
-extern SimpleEntry sTeresaHouseArea5SimpleObjects[2];
-extern StandardEntry sTeresaHouseArea5Star3Objects;
-extern SimpleEntry sTeresaHouseArea6SimpleObjects[2];
-extern ObjSubTable sTeresaHouseArea3ObjSubTables[2];
-extern ObjSubTable sTeresaHouseArea4ObjSubTables[2];
-extern ObjSubTable sTeresaHouseArea0ObjSubTables[2];
-extern StandardEntry sTeresaHouseArea5Star4Objects;
-extern StandardEntry sTeresaHouseArea5Star1Objects;
-extern StandardEntry sTeresaHouseArea5Star2Objects;
-extern BTA_File sTeresaHouseArea2TexAnim;
-extern SimpleEntry sTeresaHouseArea3SimpleObjects[3];
-extern LevelRec sTeresaHouseLevelInfo;
-extern StandardEntry sTeresaHouseArea1Star2Objects[2];
-extern StandardEntry sTeresaHouseArea1Star4Objects[2];
-extern StandardEntry sTeresaHouseArea1Star6Objects[2];
-extern StandardEntry sTeresaHouseArea1Star7Objects[2];
-extern StandardEntry sTeresaHouseArea2Star1Objects[2];
-extern StandardEntry sTeresaHouseArea1Star3Objects[2];
-extern StandardEntry sTeresaHouseArea1Star1Objects[2];
-extern StandardEntry sTeresaHouseArea1Star5Objects[2];
-extern StandardEntry sTeresaHouseArea6Star1Objects[2];
-extern StandardEntry sTeresaHouseArea6Star2Objects[2];
-extern StandardEntry sTeresaHouseArea6Star3Objects[2];
-extern StandardEntry sTeresaHouseArea6Star4Objects[2];
-extern StandardEntry sTeresaHouseArea5Objects[2];
-extern StandardEntry sTeresaHouseArea6Star5Objects[2];
-extern StandardEntry sTeresaHouseArea6Star6Objects[2];
-extern StandardEntry sTeresaHouseArea6Star7Objects[2];
-extern SimpleEntry sTeresaHouseArea0SimpleObjects[5];
-extern SimpleEntry sTeresaHouseArea1SimpleObjects[5];
-extern SimpleEntry sTeresaHouseArea4SimpleObjects[6];
-extern SimpleEntry sTeresaHouseArea2SimpleObjects[8];
-extern StandardEntry sTeresaHouseArea6Objects[4];
-extern ObjSubTable sTeresaHouseArea6ObjSubTables[9];
-extern ObjSubTable sTeresaHouseArea1ObjSubTables[9];
-extern ObjSubTable sTeresaHouseArea5ObjSubTables[9];
-extern ObjSubTable sTeresaHouseObjSubTables[9];
-extern ObjSubTable sTeresaHouseArea2ObjSubTables[9];
-extern StandardEntry sTeresaHouseArea2Star2Objects[5];
-extern StandardEntry sTeresaHouseArea2Star3Objects[5];
-extern StandardEntry sTeresaHouseArea2Star5Objects[5];
-extern StandardEntry sTeresaHouseArea2Star6Objects[5];
-extern StandardEntry sTeresaHouseArea2Star7Objects[5];
-extern StandardEntry sTeresaHouseArea4Objects[5];
-extern StandardEntry sTeresaHouseEntrances[5];
-extern Area sTeresaHouseAreas[7];
-extern StandardEntry sTeresaHouseArea2Star4Objects[6];
-extern StandardEntry sTeresaHouseArea3Objects[7];
-extern StandardEntry sTeresaHouseArea1Objects[11];
-extern ViewEntry sTeresaHouseViews[21];
-extern DoorEntry sTeresaHouseDoors[25];
-extern StandardEntry sTeresaHouseArea0Objects[19];
-extern StandardEntry sTeresaHouseArea2Objects[22];
-extern CLPS_Block448 sTeresaHouseClps;
+extern const u16 s_teresa_house_area2_tex_anim_rotations[1];
+extern const fx32 s_teresa_house_area2_tex_anim_scales[1];
+extern const BTAMaterialRecord s_teresa_house_area2_tex_anim_materials[1];
+extern const fx32 s_teresa_house_area2_tex_anim_translations[91];
+extern u32 s_teresa_house_star_camera;
+extern struct PathDef s_teresa_house_paths[1];
+extern ObjTable s_teresa_house_area0_obj_table;
+extern ObjTable s_teresa_house_area6_obj_table;
+extern ObjTable s_teresa_house_area1_obj_table;
+extern ObjTable s_teresa_house_area3_obj_table;
+extern ObjTable s_teresa_house_area5_obj_table;
+extern ObjTable s_teresa_house_obj_table;
+extern ObjTable s_teresa_house_area2_obj_table;
+extern ObjTable s_teresa_house_area4_obj_table;
+extern char s_teresa_house_area2_tex_anim_material_name[];
+extern s16 s_teresa_house_minimap_scales[5];
+extern u16 s_teresa_house_minimap_tiles[5];
+extern PathNode s_teresa_house_path_nodes[2];
+extern ExitEntry s_teresa_house_exits[1];
+extern StandardEntry s_teresa_house_area5_star5_objects;
+extern StandardEntry s_teresa_house_area5_star6_objects;
+extern StandardEntry s_teresa_house_area5_star7_objects;
+extern SimpleEntry s_teresa_house_area5_simple_objects[2];
+extern StandardEntry s_teresa_house_area5_star3_objects;
+extern SimpleEntry s_teresa_house_area6_simple_objects[2];
+extern ObjSubTable s_teresa_house_area3_obj_sub_tables[2];
+extern ObjSubTable s_teresa_house_area4_obj_sub_tables[2];
+extern ObjSubTable s_teresa_house_area0_obj_sub_tables[2];
+extern StandardEntry s_teresa_house_area5_star4_objects;
+extern StandardEntry s_teresa_house_area5_star1_objects;
+extern StandardEntry s_teresa_house_area5_star2_objects;
+extern BTAFile s_teresa_house_area2_tex_anim;
+extern SimpleEntry s_teresa_house_area3_simple_objects[3];
+extern LevelRec s_teresa_house_level_info;
+extern StandardEntry s_teresa_house_area1_star2_objects[2];
+extern StandardEntry s_teresa_house_area1_star4_objects[2];
+extern StandardEntry s_teresa_house_area1_star6_objects[2];
+extern StandardEntry s_teresa_house_area1_star7_objects[2];
+extern StandardEntry s_teresa_house_area2_star1_objects[2];
+extern StandardEntry s_teresa_house_area1_star3_objects[2];
+extern StandardEntry s_teresa_house_area1_star1_objects[2];
+extern StandardEntry s_teresa_house_area1_star5_objects[2];
+extern StandardEntry s_teresa_house_area6_star1_objects[2];
+extern StandardEntry s_teresa_house_area6_star2_objects[2];
+extern StandardEntry s_teresa_house_area6_star3_objects[2];
+extern StandardEntry s_teresa_house_area6_star4_objects[2];
+extern StandardEntry s_teresa_house_area5_objects[2];
+extern StandardEntry s_teresa_house_area6_star5_objects[2];
+extern StandardEntry s_teresa_house_area6_star6_objects[2];
+extern StandardEntry s_teresa_house_area6_star7_objects[2];
+extern SimpleEntry s_teresa_house_area0_simple_objects[5];
+extern SimpleEntry s_teresa_house_area1_simple_objects[5];
+extern SimpleEntry s_teresa_house_area4_simple_objects[6];
+extern SimpleEntry s_teresa_house_area2_simple_objects[8];
+extern StandardEntry s_teresa_house_area6_objects[4];
+extern ObjSubTable s_teresa_house_area6_obj_sub_tables[9];
+extern ObjSubTable s_teresa_house_area1_obj_sub_tables[9];
+extern ObjSubTable s_teresa_house_area5_obj_sub_tables[9];
+extern ObjSubTable s_teresa_house_obj_sub_tables[9];
+extern ObjSubTable s_teresa_house_area2_obj_sub_tables[9];
+extern StandardEntry s_teresa_house_area2_star2_objects[5];
+extern StandardEntry s_teresa_house_area2_star3_objects[5];
+extern StandardEntry s_teresa_house_area2_star5_objects[5];
+extern StandardEntry s_teresa_house_area2_star6_objects[5];
+extern StandardEntry s_teresa_house_area2_star7_objects[5];
+extern StandardEntry s_teresa_house_area4_objects[5];
+extern StandardEntry s_teresa_house_entrances[5];
+extern Area s_teresa_house_areas[7];
+extern StandardEntry s_teresa_house_area2_star4_objects[6];
+extern StandardEntry s_teresa_house_area3_objects[7];
+extern StandardEntry s_teresa_house_area1_objects[11];
+extern ViewEntry s_teresa_house_views[21];
+extern DoorEntry s_teresa_house_doors[25];
+extern StandardEntry s_teresa_house_area0_objects[19];
+extern StandardEntry s_teresa_house_area2_objects[22];
+extern CLPSBlock448 s_teresa_house_clps;
 
-const u16 sTeresaHouseArea2TexAnimRotations[1] = {0};
+const u16 s_teresa_house_area2_tex_anim_rotations[1] = {0};
 
-const fx32 sTeresaHouseArea2TexAnimScales[1] = {0x00001000};
+const fx32 s_teresa_house_area2_tex_anim_scales[1] = {0x00001000};
 
-u32 sTeresaHouseStarCamera = 0x00000004;
+u32 s_teresa_house_star_camera = 0x00000004;
 
-ObjTable sTeresaHouseArea1ObjTable = {9, {0, 0}, (void *)&sTeresaHouseArea1ObjSubTables[0]};
+ObjTable s_teresa_house_area1_obj_table = {9, {0, 0}, (void *)&s_teresa_house_area1_obj_sub_tables[0]};
 
-ObjTable sTeresaHouseArea3ObjTable = {2, {0, 0}, (void *)&sTeresaHouseArea3ObjSubTables[0]};
+ObjTable s_teresa_house_area3_obj_table = {2, {0, 0}, (void *)&s_teresa_house_area3_obj_sub_tables[0]};
 
-ObjTable sTeresaHouseArea2ObjTable = {9, {0, 0}, (void *)&sTeresaHouseArea2ObjSubTables[0]};
+ObjTable s_teresa_house_area2_obj_table = {9, {0, 0}, (void *)&s_teresa_house_area2_obj_sub_tables[0]};
 
-ObjTable sTeresaHouseObjTable = {9, {0, 0}, (void *)&sTeresaHouseObjSubTables[0]};
+ObjTable s_teresa_house_obj_table = {9, {0, 0}, (void *)&s_teresa_house_obj_sub_tables[0]};
 
-ObjTable sTeresaHouseArea0ObjTable = {2, {0, 0}, (void *)&sTeresaHouseArea0ObjSubTables[0]};
+ObjTable s_teresa_house_area0_obj_table = {2, {0, 0}, (void *)&s_teresa_house_area0_obj_sub_tables[0]};
 
-ObjTable sTeresaHouseArea5ObjTable = {9, {0, 0}, (void *)&sTeresaHouseArea5ObjSubTables[0]};
+ObjTable s_teresa_house_area5_obj_table = {9, {0, 0}, (void *)&s_teresa_house_area5_obj_sub_tables[0]};
 
-ObjTable sTeresaHouseArea6ObjTable = {9, {0, 0}, (void *)&sTeresaHouseArea6ObjSubTables[0]};
+ObjTable s_teresa_house_area6_obj_table = {9, {0, 0}, (void *)&s_teresa_house_area6_obj_sub_tables[0]};
 
-struct PathDef sTeresaHousePaths[1] = {
+struct PathDef s_teresa_house_paths[1] = {
     {0x0000, 0x02, 0xff, 0x32, 0x48},
 };
 
-ObjTable sTeresaHouseArea4ObjTable = {2, {0, 0}, (void *)&sTeresaHouseArea4ObjSubTables[0]};
+ObjTable s_teresa_house_area4_obj_table = {2, {0, 0}, (void *)&s_teresa_house_area4_obj_sub_tables[0]};
 
-u16 sTeresaHouseMinimapTiles[5] = {0x07cd, 0x07ce, 0x07cf, 0x07d0, 0x07d1};
+u16 s_teresa_house_minimap_tiles[5] = {0x07cd, 0x07ce, 0x07cf, 0x07d0, 0x07d1};
 
-PathNode sTeresaHousePathNodes[2] = {{(s16)0xfbb4, 0x062c, (s16)0xfa29},
+PathNode s_teresa_house_path_nodes[2] = {{(s16)0xfbb4, 0x062c, (s16)0xfa29},
                                    {(s16)0xf7fe, 0x062c, (s16)0xfa29}};
 
-s16 sTeresaHouseMinimapScales[5] = {0x0af0, 0x07d0, 0x07d0, 0x0500, 0x07d0};
+s16 s_teresa_house_minimap_scales[5] = {0x0af0, 0x07d0, 0x07d0, 0x0500, 0x07d0};
 
-char sTeresaHouseArea2TexAnimMaterialName[] = "th_water";
+char s_teresa_house_area2_tex_anim_material_name[] = "th_water";
 
-ExitEntry sTeresaHouseExits[1] = {
+ExitEntry s_teresa_house_exits[1] = {
     {0x07d0, 0x0708, 0x03b6, 0x0000, (s16)0xc000, {SUBLEVEL_EX_L_MAP, 0x00, 0x04, 0x22}},
 };
 
-ObjSubTable sTeresaHouseArea3ObjSubTables[2] = {
-    {LVL_OBJ_STANDARD, 7, {0, 0}, (void *)&sTeresaHouseArea3Objects[0]},
-    {LVL_OBJ_SIMPLE, 3, {0, 0}, (void *)&sTeresaHouseArea3SimpleObjects},
+ObjSubTable s_teresa_house_area3_obj_sub_tables[2] = {
+    {LVL_OBJ_STANDARD, 7, {0, 0}, (void *)&s_teresa_house_area3_objects[0]},
+    {LVL_OBJ_SIMPLE, 3, {0, 0}, (void *)&s_teresa_house_area3_simple_objects},
 };
 
-StandardEntry sTeresaHouseArea5Star1Objects = {0x0043, (s16)0xff9c, 0x0032, (s16)0xfe0c,
+StandardEntry s_teresa_house_area5_star1_objects = {0x0043, (s16)0xff9c, 0x0032, (s16)0xfe0c,
                                      0x0000, 0x0000,      0x0000, 0x0102};
 
-StandardEntry sTeresaHouseArea5Star4Objects = {0x0043, (s16)0xff9c, 0x0032, (s16)0xfe0c,
+StandardEntry s_teresa_house_area5_star4_objects = {0x0043, (s16)0xff9c, 0x0032, (s16)0xfe0c,
                                      0x0000, 0x0000,      0x0000, 0x0100};
 
-StandardEntry sTeresaHouseArea5Star5Objects = {0x0043, (s16)0xff9c, 0x0032, (s16)0xfe0c,
+StandardEntry s_teresa_house_area5_star5_objects = {0x0043, (s16)0xff9c, 0x0032, (s16)0xfe0c,
                                      0x0000, 0x0000,      0x0000, 0x0100};
 
-StandardEntry sTeresaHouseArea5Star2Objects = {0x0043, (s16)0xff9c, 0x0032, (s16)0xfe0c,
+StandardEntry s_teresa_house_area5_star2_objects = {0x0043, (s16)0xff9c, 0x0032, (s16)0xfe0c,
                                      0x0000, 0x0000,      0x0000, 0x0100};
 
-ObjSubTable sTeresaHouseArea0ObjSubTables[2] = {
-    {LVL_OBJ_STANDARD, 19, {0, 0}, (void *)&sTeresaHouseArea0Objects[0]},
-    {LVL_OBJ_SIMPLE, 5, {0, 0}, (void *)&sTeresaHouseArea0SimpleObjects[0]},
+ObjSubTable s_teresa_house_area0_obj_sub_tables[2] = {
+    {LVL_OBJ_STANDARD, 19, {0, 0}, (void *)&s_teresa_house_area0_objects[0]},
+    {LVL_OBJ_SIMPLE, 5, {0, 0}, (void *)&s_teresa_house_area0_simple_objects[0]},
 };
 
-StandardEntry sTeresaHouseArea5Star7Objects = {0x0043, (s16)0xff9c, 0x0032, (s16)0xfe0c,
+StandardEntry s_teresa_house_area5_star7_objects = {0x0043, (s16)0xff9c, 0x0032, (s16)0xfe0c,
                                      0x0000, 0x0000,      0x0000, 0x0100};
 
-ObjSubTable sTeresaHouseArea4ObjSubTables[2] = {
-    {LVL_OBJ_STANDARD, 5, {0, 0}, (void *)&sTeresaHouseArea4Objects[0]},
-    {LVL_OBJ_SIMPLE, 6, {0, 0}, (void *)&sTeresaHouseArea4SimpleObjects[0]},
+ObjSubTable s_teresa_house_area4_obj_sub_tables[2] = {
+    {LVL_OBJ_STANDARD, 5, {0, 0}, (void *)&s_teresa_house_area4_objects[0]},
+    {LVL_OBJ_SIMPLE, 6, {0, 0}, (void *)&s_teresa_house_area4_simple_objects[0]},
 };
 
-StandardEntry sTeresaHouseArea5Star6Objects = {0x0043, (s16)0xff9c, 0x0032, (s16)0xfe0c,
+StandardEntry s_teresa_house_area5_star6_objects = {0x0043, (s16)0xff9c, 0x0032, (s16)0xfe0c,
                                      0x0000, 0x0000,      0x0000, 0x0100};
 
-SimpleEntry sTeresaHouseArea5SimpleObjects[2] = {{0x8226, 0x00c8, 0x0320, (s16)0xfa88},
+SimpleEntry s_teresa_house_area5_simple_objects[2] = {{0x8226, 0x00c8, 0x0320, (s16)0xfa88},
                                       {0xe5ff, (s16)0xfe0c, 0x0258, (s16)0xfc7c}};
 
-StandardEntry sTeresaHouseArea5Star3Objects = {0x0043, (s16)0xff9c, 0x0032, (s16)0xfe0c,
+StandardEntry s_teresa_house_area5_star3_objects = {0x0043, (s16)0xff9c, 0x0032, (s16)0xfe0c,
                                      0x0000, 0x0000,      0x0000, 0x0100};
 
-SimpleEntry sTeresaHouseArea6SimpleObjects[2] = {{0x8226, (s16)0xfe70, 0x01f4, 0x0032},
+SimpleEntry s_teresa_house_area6_simple_objects[2] = {{0x8226, (s16)0xfe70, 0x01f4, 0x0032},
                                       {0x8226, (s16)0xfa88, 0x01f4, 0x03b6}};
 
-SimpleEntry sTeresaHouseArea3SimpleObjects[3] = {{0x8226, (s16)0xfb50, 0x0000, 0x08fc},
+SimpleEntry s_teresa_house_area3_simple_objects[3] = {{0x8226, (s16)0xfb50, 0x0000, 0x08fc},
                                       {0x063d, (s16)0xf830, 0x04b0, 0x076c},
                                       {0xe5ff, (s16)0xf830, 0x0258, 0x0578}};
 
-BTA_File sTeresaHouseArea2TexAnim = {91,
+BTAFile s_teresa_house_area2_tex_anim = {91,
                                 0,
-                                (fx32 *)&sTeresaHouseArea2TexAnimScales[0],
-                                (u16 *)&sTeresaHouseArea2TexAnimRotations,
-                                (fx32 *)&sTeresaHouseArea2TexAnimTranslations[0],
+                                (fx32 *)&s_teresa_house_area2_tex_anim_scales[0],
+                                (u16 *)&s_teresa_house_area2_tex_anim_rotations,
+                                (fx32 *)&s_teresa_house_area2_tex_anim_translations[0],
                                 1,
                                 0,
-                                (BTAMaterialRecord *)&sTeresaHouseArea2TexAnimMaterials[0]};
+                                (BTAMaterialRecord *)&s_teresa_house_area2_tex_anim_materials[0]};
 
-const BTAMaterialRecord sTeresaHouseArea2TexAnimMaterials[1] = {
-    {0xffff, 0, (char *)&sTeresaHouseArea2TexAnimMaterialName[0], {1, 0}, {1, 0}, {1, 0}, {91, 0}, {91, 0}}};
+const BTAMaterialRecord s_teresa_house_area2_tex_anim_materials[1] = {
+    {0xffff, 0, (char *)&s_teresa_house_area2_tex_anim_material_name[0], {1, 0}, {1, 0}, {1, 0}, {91, 0}, {91, 0}}};
 
-LevelRec sTeresaHouseLevelInfo = {(struct CLPS_Block *)&sTeresaHouseClps,
-                                (ObjTable *)&sTeresaHouseObjTable,
+LevelRec s_teresa_house_level_info = {(struct CLPSBlock *)&s_teresa_house_clps,
+                                (ObjTable *)&s_teresa_house_obj_table,
                                 ASSET_TERESA_HOUSE_ALL_BMD,
                                 ASSET_TERESA_HOUSE_KCL,
                                 ASSET_TERESA_HOUSE_ICG_BIN,
                                 ASSET_TERESA_HOUSE_ICL_BIN,
-                                (Area *)&sTeresaHouseAreas[0],
+                                (Area *)&s_teresa_house_areas[0],
                                 0x07,
                                 0x00,
                                 0x0582,
                                 0x0000005f};
 
-StandardEntry sTeresaHouseArea6Star1Objects[2] = {
+StandardEntry s_teresa_house_area6_star1_objects[2] = {
     {0x0043, (s16)0xf8f8, 0x0032, (s16)0xfce0, 0x0000, 0x0000, 0x0000, 0x2f02},
     {0x0043, (s16)0xfa10, 0x0032, (s16)0xfb50, 0x0000, 0x0000, 0x0000, 0x0102}};
 
-StandardEntry sTeresaHouseArea2Star1Objects[2] = {
+StandardEntry s_teresa_house_area2_star1_objects[2] = {
     {0x0043, 0x0bb8, 0x0032, 0x0190, 0x0000, 0x0000, 0x0000, 0x0102},
     {0x0043, 0x0abe, 0x003c, 0x0866, 0x0000, (s16)0x9555, 0x0000, 0x0102}};
 
-StandardEntry sTeresaHouseArea1Star3Objects[2] = {
+StandardEntry s_teresa_house_area1_star3_objects[2] = {
     {0x0046, 0x03b6, 0x0000, 0x0384, 0x0000, 0x0000, 0x0000, 0x0000},
     {0x0014, 0x060e, 0x0000, 0x06a4, 0x00ff, (s16)0xc000, 0x0000, 0x0b27}};
 
-StandardEntry sTeresaHouseArea1Star1Objects[2] = {
+StandardEntry s_teresa_house_area1_star1_objects[2] = {
     {0x0046, 0x03b6, 0x0000, 0x0384, 0x0000, 0x0000, 0x0000, 0x0001},
     {0x0044, 0x03b6, 0x0096, 0x0384, 0x0000, 0x0000, 0x0000, 0x0102}};
 
-StandardEntry sTeresaHouseArea1Star5Objects[2] = {
+StandardEntry s_teresa_house_area1_star5_objects[2] = {
     {0x0046, 0x03b6, 0x0000, 0x0384, 0x0000, 0x0000, 0x0000, 0x0000},
     {0x0014, 0x060e, 0x0000, 0x06a4, 0x00ff, (s16)0xc000, 0x0000, 0x0b27}};
 
-StandardEntry sTeresaHouseArea6Star2Objects[2] = {
+StandardEntry s_teresa_house_area6_star2_objects[2] = {
     {0x0043, (s16)0xf8f8, 0x0032, (s16)0xfce0, 0x0000, 0x0000, 0x0000, 0x2100},
     {0x0043, (s16)0xfa10, 0x0032, (s16)0xfb50, 0x0000, 0x0000, 0x0000, 0x0100}};
 
-StandardEntry sTeresaHouseArea6Star3Objects[2] = {
+StandardEntry s_teresa_house_area6_star3_objects[2] = {
     {0x0043, (s16)0xf8f8, 0x0032, (s16)0xfce0, 0x0000, 0x0000, 0x0000, 0x2100},
     {0x0043, (s16)0xfa10, 0x0032, (s16)0xfb50, 0x0000, 0x0000, 0x0000, 0x0100}};
 
-StandardEntry sTeresaHouseArea6Star4Objects[2] = {
+StandardEntry s_teresa_house_area6_star4_objects[2] = {
     {0x0043, (s16)0xf8f8, 0x0032, (s16)0xfce0, 0x0000, 0x0000, 0x0000, 0x2100},
     {0x0043, (s16)0xfa10, 0x0032, (s16)0xfb50, 0x0000, 0x0000, 0x0000, 0x0100}};
 
-StandardEntry sTeresaHouseArea5Objects[2] = {
+StandardEntry s_teresa_house_area5_objects[2] = {
     {0x0096, 0x012c, 0x0078, (s16)0xfce0, 0x0000, 0x0000, 0x0000, 0xffff},
     {0x0108, (s16)0xfe0c, 0x0112, (s16)0xfaec, 0x0000, 0x2000, 0x0000, 0xffff}};
 
-StandardEntry sTeresaHouseArea6Star5Objects[2] = {
+StandardEntry s_teresa_house_area6_star5_objects[2] = {
     {0x0043, (s16)0xf8f8, 0x0032, (s16)0xfce0, 0x0000, 0x0000, 0x0000, 0x2100},
     {0x0043, (s16)0xfa10, 0x0032, (s16)0xfb50, 0x0000, 0x0000, 0x0000, 0x0100}};
 
-StandardEntry sTeresaHouseArea6Star6Objects[2] = {
+StandardEntry s_teresa_house_area6_star6_objects[2] = {
     {0x0043, (s16)0xf8f8, 0x0032, (s16)0xfce0, 0x0000, 0x0000, 0x0000, 0x2100},
     {0x0043, (s16)0xfa10, 0x0032, (s16)0xfb50, 0x0000, 0x0000, 0x0000, 0x0100}};
 
-StandardEntry sTeresaHouseArea6Star7Objects[2] = {
+StandardEntry s_teresa_house_area6_star7_objects[2] = {
     {0x0043, (s16)0xf8f8, 0x0032, (s16)0xfce0, 0x0000, 0x0000, 0x0000, 0x2100},
     {0x0043, (s16)0xfa10, 0x0032, (s16)0xfb50, 0x0000, 0x0000, 0x0000, 0x0100}};
 
-StandardEntry sTeresaHouseArea1Star2Objects[2] = {
+StandardEntry s_teresa_house_area1_star2_objects[2] = {
     {0x0014, 0x060e, 0x0000, 0x06a4, 0x00ff, (s16)0xc000, 0x0000, 0x0b27},
     {0x0046, 0x03b6, 0x0000, 0x0384, 0x0000, 0x0000, 0x0000, 0x0000}};
 
-StandardEntry sTeresaHouseArea1Star4Objects[2] = {
+StandardEntry s_teresa_house_area1_star4_objects[2] = {
     {0x0046, 0x03b6, 0x0000, 0x0384, 0x0000, 0x0000, 0x0000, 0x0000},
     {0x0014, 0x060e, 0x0000, 0x06a4, 0x00ff, (s16)0xc000, 0x0000, 0x0b27}};
 
-StandardEntry sTeresaHouseArea1Star6Objects[2] = {
+StandardEntry s_teresa_house_area1_star6_objects[2] = {
     {0x0046, 0x03b6, 0x0000, 0x0384, 0x0000, 0x0000, 0x0000, 0x0000},
     {0x0014, 0x060e, 0x0000, 0x06a4, 0x00ff, (s16)0xc000, 0x0000, 0x0b27}};
 
-StandardEntry sTeresaHouseArea1Star7Objects[2] = {
+StandardEntry s_teresa_house_area1_star7_objects[2] = {
     {0x0046, 0x03b6, 0x0000, 0x0384, 0x0000, 0x0000, 0x0000, 0x0000},
     {0x0014, 0x060e, 0x0000, 0x06a4, 0x00ff, (s16)0xc000, 0x0000, 0x0b27}};
 
-SimpleEntry sTeresaHouseArea0SimpleObjects[5] = {{0x4a3f, 0x028a, 0x0b21, 0x076c},
+SimpleEntry s_teresa_house_area0_simple_objects[5] = {{0x4a3f, 0x028a, 0x0b21, 0x076c},
                                       {0xe225, 0x015e, 0x0c80, 0x012c},
                                       {0xe225, 0x0226, 0x0c80, 0x012c},
                                       {0xe225, 0x02ee, 0x0c80, 0x012c},
                                       {0xe225, 0x03b6, 0x0c80, 0x012c}};
 
-SimpleEntry sTeresaHouseArea1SimpleObjects[5] = {{0x8226, 0x03e8, 0x0514, 0x044c},
+SimpleEntry s_teresa_house_area1_simple_objects[5] = {{0x8226, 0x03e8, 0x0514, 0x044c},
                                       {0x8e26, 0x0a28, 0x0320, (s16)0xfe0c},
                                       {0x423f, 0x03b1, 0x0352, 0x00fa},
                                       {0x083f, (s16)0xffb0, 0x0352, 0x0640},
                                       {0xe5ff, 0x0320, 0x0258, 0x00c8}};
 
-SimpleEntry sTeresaHouseArea4SimpleObjects[6] = {
+SimpleEntry s_teresa_house_area4_simple_objects[6] = {
     {0x4c3f, 0x06a4, 0x06d6, (s16)0xfe70}, {0xe7ff, 0x08fc, 0x05dc, 0x0190},
     {0x0227, 0x0578, 0x06a4, 0x04b0},      {0x0227, 0x0708, 0x06a4, 0x04b0},
     {0x0227, 0x0064, 0x06a4, 0x04b0},      {0x0227, (s16)0xfe70, 0x06a4, 0x04b0}};
 
-SimpleEntry sTeresaHouseArea2SimpleObjects[8] = {
+SimpleEntry s_teresa_house_area2_simple_objects[8] = {
     {0x8226, 0x0af0, 0x0000, 0x0898},      {0x8226, 0x0992, 0x0320, 0x0898},
     {0x443f, 0x04b0, (s16)0xf6d2, 0x00c8}, {0xe3ff, 0x0af0, (s16)0xfc18, 0x06a4},
     {0xe5ff, 0x0af0, 0x0258, 0x05dc},      {0xce3f, 0x02bc, (s16)0xf768, 0x06d6},
     {0xee3c, 0x04b0, (s16)0xf768, 0x06a4}, {0xe225, (s16)0xf60a, (s16)0xf7fe, 0x0672}};
 
-StandardEntry sTeresaHouseArea6Objects[4] = {
+StandardEntry s_teresa_house_area6_objects[4] = {
     {0x001e, (s16)0xf830, 0x00be, 0x0000, 0x0000, 0x0000, 0x0000, 0xff06},
     {0x0126, (s16)0xf8f8, 0x0000, 0x0050, 0x0000, 0x4000, 0x0000, 0xffff},
     {0x0126, (s16)0xfbb4, 0x0000, 0x0000, 0x0000, (s16)0xc000, 0x0000, 0xffff},
     {0x011f, (s16)0xfa88, 0x0113, 0x03b6, 0x0000, (s16)0x8000, 0x0000, 0xffff}};
 
-ObjSubTable sTeresaHouseArea6ObjSubTables[9] = {
-    {LVL_OBJ_STANDARD, 4, {0, 0}, (void *)&sTeresaHouseArea6Objects[0]},
-    {LVL_OBJ_SIMPLE, 2, {0, 0}, (void *)&sTeresaHouseArea6SimpleObjects[0]},
-    {LVL_OBJ_STAR(1) | LVL_OBJ_STANDARD, 2, {0, 0}, (void *)&sTeresaHouseArea6Star1Objects[0]},
-    {LVL_OBJ_STAR(2) | LVL_OBJ_STANDARD, 2, {0, 0}, (void *)&sTeresaHouseArea6Star2Objects[0]},
-    {LVL_OBJ_STAR(3) | LVL_OBJ_STANDARD, 2, {0, 0}, (void *)&sTeresaHouseArea6Star3Objects[0]},
-    {LVL_OBJ_STAR(4) | LVL_OBJ_STANDARD, 2, {0, 0}, (void *)&sTeresaHouseArea6Star4Objects[0]},
-    {LVL_OBJ_STAR(5) | LVL_OBJ_STANDARD, 2, {0, 0}, (void *)&sTeresaHouseArea6Star5Objects[0]},
-    {LVL_OBJ_STAR(6) | LVL_OBJ_STANDARD, 2, {0, 0}, (void *)&sTeresaHouseArea6Star6Objects[0]},
-    {LVL_OBJ_STAR(7) | LVL_OBJ_STANDARD, 2, {0, 0}, (void *)&sTeresaHouseArea6Star7Objects[0]},
+ObjSubTable s_teresa_house_area6_obj_sub_tables[9] = {
+    {LVL_OBJ_STANDARD, 4, {0, 0}, (void *)&s_teresa_house_area6_objects[0]},
+    {LVL_OBJ_SIMPLE, 2, {0, 0}, (void *)&s_teresa_house_area6_simple_objects[0]},
+    {LVL_OBJ_STAR(1) | LVL_OBJ_STANDARD, 2, {0, 0}, (void *)&s_teresa_house_area6_star1_objects[0]},
+    {LVL_OBJ_STAR(2) | LVL_OBJ_STANDARD, 2, {0, 0}, (void *)&s_teresa_house_area6_star2_objects[0]},
+    {LVL_OBJ_STAR(3) | LVL_OBJ_STANDARD, 2, {0, 0}, (void *)&s_teresa_house_area6_star3_objects[0]},
+    {LVL_OBJ_STAR(4) | LVL_OBJ_STANDARD, 2, {0, 0}, (void *)&s_teresa_house_area6_star4_objects[0]},
+    {LVL_OBJ_STAR(5) | LVL_OBJ_STANDARD, 2, {0, 0}, (void *)&s_teresa_house_area6_star5_objects[0]},
+    {LVL_OBJ_STAR(6) | LVL_OBJ_STANDARD, 2, {0, 0}, (void *)&s_teresa_house_area6_star6_objects[0]},
+    {LVL_OBJ_STAR(7) | LVL_OBJ_STANDARD, 2, {0, 0}, (void *)&s_teresa_house_area6_star7_objects[0]},
 };
 
-ObjSubTable sTeresaHouseArea1ObjSubTables[9] = {
-    {LVL_OBJ_STANDARD, 11, {0, 0}, (void *)&sTeresaHouseArea1Objects[0]},
-    {LVL_OBJ_SIMPLE, 5, {0, 0}, (void *)&sTeresaHouseArea1SimpleObjects[0]},
-    {LVL_OBJ_STAR(1) | LVL_OBJ_STANDARD, 2, {0, 0}, (void *)&sTeresaHouseArea1Star1Objects[0]},
-    {LVL_OBJ_STAR(2) | LVL_OBJ_STANDARD, 2, {0, 0}, (void *)&sTeresaHouseArea1Star2Objects[0]},
-    {LVL_OBJ_STAR(3) | LVL_OBJ_STANDARD, 2, {0, 0}, (void *)&sTeresaHouseArea1Star3Objects[0]},
-    {LVL_OBJ_STAR(4) | LVL_OBJ_STANDARD, 2, {0, 0}, (void *)&sTeresaHouseArea1Star4Objects[0]},
-    {LVL_OBJ_STAR(5) | LVL_OBJ_STANDARD, 2, {0, 0}, (void *)&sTeresaHouseArea1Star5Objects[0]},
-    {LVL_OBJ_STAR(6) | LVL_OBJ_STANDARD, 2, {0, 0}, (void *)&sTeresaHouseArea1Star6Objects[0]},
-    {LVL_OBJ_STAR(7) | LVL_OBJ_STANDARD, 2, {0, 0}, (void *)&sTeresaHouseArea1Star7Objects[0]},
+ObjSubTable s_teresa_house_area1_obj_sub_tables[9] = {
+    {LVL_OBJ_STANDARD, 11, {0, 0}, (void *)&s_teresa_house_area1_objects[0]},
+    {LVL_OBJ_SIMPLE, 5, {0, 0}, (void *)&s_teresa_house_area1_simple_objects[0]},
+    {LVL_OBJ_STAR(1) | LVL_OBJ_STANDARD, 2, {0, 0}, (void *)&s_teresa_house_area1_star1_objects[0]},
+    {LVL_OBJ_STAR(2) | LVL_OBJ_STANDARD, 2, {0, 0}, (void *)&s_teresa_house_area1_star2_objects[0]},
+    {LVL_OBJ_STAR(3) | LVL_OBJ_STANDARD, 2, {0, 0}, (void *)&s_teresa_house_area1_star3_objects[0]},
+    {LVL_OBJ_STAR(4) | LVL_OBJ_STANDARD, 2, {0, 0}, (void *)&s_teresa_house_area1_star4_objects[0]},
+    {LVL_OBJ_STAR(5) | LVL_OBJ_STANDARD, 2, {0, 0}, (void *)&s_teresa_house_area1_star5_objects[0]},
+    {LVL_OBJ_STAR(6) | LVL_OBJ_STANDARD, 2, {0, 0}, (void *)&s_teresa_house_area1_star6_objects[0]},
+    {LVL_OBJ_STAR(7) | LVL_OBJ_STANDARD, 2, {0, 0}, (void *)&s_teresa_house_area1_star7_objects[0]},
 };
 
-ObjSubTable sTeresaHouseArea5ObjSubTables[9] = {
-    {LVL_OBJ_STANDARD, 2, {0, 0}, (void *)&sTeresaHouseArea5Objects[0]},
-    {LVL_OBJ_SIMPLE, 2, {0, 0}, (void *)&sTeresaHouseArea5SimpleObjects[0]},
-    {LVL_OBJ_STAR(1) | LVL_OBJ_STANDARD, 1, {0, 0}, (void *)&sTeresaHouseArea5Star1Objects},
-    {LVL_OBJ_STAR(2) | LVL_OBJ_STANDARD, 1, {0, 0}, (void *)&sTeresaHouseArea5Star2Objects},
-    {LVL_OBJ_STAR(3) | LVL_OBJ_STANDARD, 1, {0, 0}, (void *)&sTeresaHouseArea5Star3Objects},
-    {LVL_OBJ_STAR(4) | LVL_OBJ_STANDARD, 1, {0, 0}, (void *)&sTeresaHouseArea5Star4Objects},
-    {LVL_OBJ_STAR(5) | LVL_OBJ_STANDARD, 1, {0, 0}, (void *)&sTeresaHouseArea5Star5Objects},
-    {LVL_OBJ_STAR(6) | LVL_OBJ_STANDARD, 1, {0, 0}, (void *)&sTeresaHouseArea5Star6Objects},
-    {LVL_OBJ_STAR(7) | LVL_OBJ_STANDARD, 1, {0, 0}, (void *)&sTeresaHouseArea5Star7Objects},
+ObjSubTable s_teresa_house_area5_obj_sub_tables[9] = {
+    {LVL_OBJ_STANDARD, 2, {0, 0}, (void *)&s_teresa_house_area5_objects[0]},
+    {LVL_OBJ_SIMPLE, 2, {0, 0}, (void *)&s_teresa_house_area5_simple_objects[0]},
+    {LVL_OBJ_STAR(1) | LVL_OBJ_STANDARD, 1, {0, 0}, (void *)&s_teresa_house_area5_star1_objects},
+    {LVL_OBJ_STAR(2) | LVL_OBJ_STANDARD, 1, {0, 0}, (void *)&s_teresa_house_area5_star2_objects},
+    {LVL_OBJ_STAR(3) | LVL_OBJ_STANDARD, 1, {0, 0}, (void *)&s_teresa_house_area5_star3_objects},
+    {LVL_OBJ_STAR(4) | LVL_OBJ_STANDARD, 1, {0, 0}, (void *)&s_teresa_house_area5_star4_objects},
+    {LVL_OBJ_STAR(5) | LVL_OBJ_STANDARD, 1, {0, 0}, (void *)&s_teresa_house_area5_star5_objects},
+    {LVL_OBJ_STAR(6) | LVL_OBJ_STANDARD, 1, {0, 0}, (void *)&s_teresa_house_area5_star6_objects},
+    {LVL_OBJ_STAR(7) | LVL_OBJ_STANDARD, 1, {0, 0}, (void *)&s_teresa_house_area5_star7_objects},
 };
 
-ObjSubTable sTeresaHouseObjSubTables[9] = {
-    {LVL_OBJ_PATH_NODE, 2, {0, 0}, (void *)&sTeresaHousePathNodes[0]},
-    {LVL_OBJ_PATH, 1, {0, 0}, (void *)&sTeresaHousePaths},
-    {LVL_OBJ_VIEW, 21, {0, 0}, (void *)&sTeresaHouseViews},
-    {LVL_OBJ_MINIMAP_TILE, 5, {0, 0}, (void *)&sTeresaHouseMinimapTiles},
-    {LVL_OBJ_ENTRANCE, 5, {0, 0}, (void *)&sTeresaHouseEntrances[0]},
-    {LVL_OBJ_DOOR, 25, {0, 0}, (void *)&sTeresaHouseDoors[0]},
-    {LVL_OBJ_MINIMAP_SCALE, 5, {0, 0}, (void *)&sTeresaHouseMinimapScales},
-    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, (void *)&sTeresaHouseStarCamera},
-    {LVL_OBJ_EXIT, 1, {0, 0}, (void *)&sTeresaHouseExits},
+ObjSubTable s_teresa_house_obj_sub_tables[9] = {
+    {LVL_OBJ_PATH_NODE, 2, {0, 0}, (void *)&s_teresa_house_path_nodes[0]},
+    {LVL_OBJ_PATH, 1, {0, 0}, (void *)&s_teresa_house_paths},
+    {LVL_OBJ_VIEW, 21, {0, 0}, (void *)&s_teresa_house_views},
+    {LVL_OBJ_MINIMAP_TILE, 5, {0, 0}, (void *)&s_teresa_house_minimap_tiles},
+    {LVL_OBJ_ENTRANCE, 5, {0, 0}, (void *)&s_teresa_house_entrances[0]},
+    {LVL_OBJ_DOOR, 25, {0, 0}, (void *)&s_teresa_house_doors[0]},
+    {LVL_OBJ_MINIMAP_SCALE, 5, {0, 0}, (void *)&s_teresa_house_minimap_scales},
+    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, (void *)&s_teresa_house_star_camera},
+    {LVL_OBJ_EXIT, 1, {0, 0}, (void *)&s_teresa_house_exits},
 };
 
-ObjSubTable sTeresaHouseArea2ObjSubTables[9] = {
-    {LVL_OBJ_STANDARD, 22, {0, 0}, (void *)&sTeresaHouseArea2Objects[0]},
-    {LVL_OBJ_SIMPLE, 8, {0, 0}, (void *)&sTeresaHouseArea2SimpleObjects[0]},
-    {LVL_OBJ_STAR(1) | LVL_OBJ_STANDARD, 2, {0, 0}, (void *)&sTeresaHouseArea2Star1Objects[0]},
-    {LVL_OBJ_STAR(2) | LVL_OBJ_STANDARD, 5, {0, 0}, (void *)&sTeresaHouseArea2Star2Objects[0]},
-    {LVL_OBJ_STAR(3) | LVL_OBJ_STANDARD, 5, {0, 0}, (void *)&sTeresaHouseArea2Star3Objects[0]},
-    {LVL_OBJ_STAR(4) | LVL_OBJ_STANDARD, 6, {0, 0}, (void *)&sTeresaHouseArea2Star4Objects[0]},
-    {LVL_OBJ_STAR(5) | LVL_OBJ_STANDARD, 5, {0, 0}, (void *)&sTeresaHouseArea2Star5Objects[0]},
-    {LVL_OBJ_STAR(6) | LVL_OBJ_STANDARD, 5, {0, 0}, (void *)&sTeresaHouseArea2Star6Objects[0]},
-    {LVL_OBJ_STAR(7) | LVL_OBJ_STANDARD, 5, {0, 0}, (void *)&sTeresaHouseArea2Star7Objects[0]},
+ObjSubTable s_teresa_house_area2_obj_sub_tables[9] = {
+    {LVL_OBJ_STANDARD, 22, {0, 0}, (void *)&s_teresa_house_area2_objects[0]},
+    {LVL_OBJ_SIMPLE, 8, {0, 0}, (void *)&s_teresa_house_area2_simple_objects[0]},
+    {LVL_OBJ_STAR(1) | LVL_OBJ_STANDARD, 2, {0, 0}, (void *)&s_teresa_house_area2_star1_objects[0]},
+    {LVL_OBJ_STAR(2) | LVL_OBJ_STANDARD, 5, {0, 0}, (void *)&s_teresa_house_area2_star2_objects[0]},
+    {LVL_OBJ_STAR(3) | LVL_OBJ_STANDARD, 5, {0, 0}, (void *)&s_teresa_house_area2_star3_objects[0]},
+    {LVL_OBJ_STAR(4) | LVL_OBJ_STANDARD, 6, {0, 0}, (void *)&s_teresa_house_area2_star4_objects[0]},
+    {LVL_OBJ_STAR(5) | LVL_OBJ_STANDARD, 5, {0, 0}, (void *)&s_teresa_house_area2_star5_objects[0]},
+    {LVL_OBJ_STAR(6) | LVL_OBJ_STANDARD, 5, {0, 0}, (void *)&s_teresa_house_area2_star6_objects[0]},
+    {LVL_OBJ_STAR(7) | LVL_OBJ_STANDARD, 5, {0, 0}, (void *)&s_teresa_house_area2_star7_objects[0]},
 };
 
-StandardEntry sTeresaHouseArea4Objects[5] = {
+StandardEntry s_teresa_house_area4_objects[5] = {
     {0x0131, 0x02bc, 0x06a4, 0x0320, 0x0000, 0x0000, 0x0000, 0xff00},
     {0x0097, 0x0514, 0x076c, (s16)0xfea2, 0x0000, (s16)0xc000, 0x0000, 0x0006},
     {0x001e, 0x01d5, 0x079e, (s16)0xfd70, 0x0000, 0x0000, 0x0000, 0xff06},
     {0x002a, 0x07d0, 0x0708, 0x03b6, 0x0000, (s16)0xc000, 0x0000, 0x0f22},
     {0x0043, 0x0337, 0x06d6, (s16)0xff3e, 0x0000, (s16)0xc000, 0x0000, 0xff00}};
 
-StandardEntry sTeresaHouseEntrances[5] = {
+StandardEntry s_teresa_house_entrances[5] = {
     {0x0000, 0x0384, 0x05dc, 0x16a8, 0x0000, (s16)0x8000, 0x0000, 0x0500},
     {0x0000, 0x02bc, 0x05dc, 0x15e0, 0x0000, (s16)0x8000, 0x0000, 0x0500},
     {0x0000, 0x01f4, 0x05dc, 0x16a8, 0x0000, (s16)0x8000, 0x0000, 0x0500},
@@ -365,51 +365,51 @@ StandardEntry sTeresaHouseEntrances[5] = {
 
     {0x0000, 0x07d0, 0x076c, 0x03b6, 0x0000, (s16)0xc000, 0x0000, 0x059c}};
 
-StandardEntry sTeresaHouseArea2Star2Objects[5] = {
+StandardEntry s_teresa_house_area2_star2_objects[5] = {
     {0x0043, 0x0bb8, 0x0032, 0x0190, 0x0000, 0x0000, 0x0000, 0x0100},
     {0x0043, 0x0abe, 0x003c, 0x0866, 0x0000, (s16)0x9556, 0x0000, 0x0100},
     {0x0044, (s16)0xfbbe, (s16)0xf6a0, 0x0442, 0x0000, 0x6000, 0x0000, 0x0201},
     {0x010a, 0x029e, (s16)0xf72c, (s16)0xfdb2, 0x0000, (s16)0xe000, 0x0000, 0xffff},
     {0x0043, (s16)0xfbbe, (s16)0xf6d2, 0x0442, 0x0000, 0x6000, 0x0000, 0xff03}};
 
-StandardEntry sTeresaHouseArea2Star3Objects[5] = {
+StandardEntry s_teresa_house_area2_star3_objects[5] = {
     {0x0043, 0x0bb8, 0x0032, 0x0190, 0x0000, 0x0000, 0x0000, 0x0100},
     {0x0043, 0x0abe, 0x003c, 0x0866, 0x0000, (s16)0x9556, 0x0000, 0x0100},
     {0x0044, (s16)0xfbbe, (s16)0xf6a0, 0x0442, 0x0000, 0x6000, 0x0000, 0x0201},
     {0x010a, 0x029e, (s16)0xf72c, (s16)0xfdb2, 0x0000, (s16)0xe000, 0x0000, 0xffff},
     {0x0043, (s16)0xfbbe, (s16)0xf6d2, 0x0442, 0x0000, 0x6000, 0x0000, 0xff03}};
 
-StandardEntry sTeresaHouseArea2Star5Objects[5] = {
+StandardEntry s_teresa_house_area2_star5_objects[5] = {
     {0x0044, (s16)0xfbbe, (s16)0xf6a0, 0x0442, 0x0000, 0x6000, 0x0000, 0x0201},
     {0x010a, 0x029e, (s16)0xf72c, (s16)0xfdb2, 0x0000, (s16)0xe000, 0x0000, 0xffff},
     {0x0043, (s16)0xfbbe, (s16)0xf6d2, 0x0442, 0x0000, 0x6000, 0x0000, 0xff03},
     {0x0043, 0x0bb8, 0x0032, 0x0190, 0x0000, 0x0000, 0x0000, 0x0100},
     {0x0043, 0x0abe, 0x003c, 0x0866, 0x0000, (s16)0x9556, 0x0000, 0x0100}};
 
-StandardEntry sTeresaHouseArea2Star6Objects[5] = {
+StandardEntry s_teresa_house_area2_star6_objects[5] = {
     {0x0043, 0x0bb8, 0x0032, 0x0190, 0x0000, 0x0000, 0x0000, 0x0100},
     {0x0043, 0x0abe, 0x003c, 0x0866, 0x0000, (s16)0x9556, 0x0000, 0x0100},
     {0x010a, 0x029e, (s16)0xf72c, (s16)0xfdb2, 0x0000, (s16)0xe000, 0x0000, 0xffff},
     {0x0043, (s16)0xfbbe, (s16)0xf6d2, 0x0442, 0x0000, 0x6000, 0x0000, 0xff03},
     {0x0044, (s16)0xfbbe, (s16)0xf6a0, 0x0442, 0x0000, 0x6000, 0x0000, 0x0201}};
 
-StandardEntry sTeresaHouseArea2Star7Objects[5] = {
+StandardEntry s_teresa_house_area2_star7_objects[5] = {
     {0x0043, 0x0bb8, 0x0032, 0x0190, 0x0000, 0x0000, 0x0000, 0x0100},
     {0x0043, 0x0abe, 0x003c, 0x0866, 0x0000, (s16)0x9556, 0x0000, 0x0100},
     {0x010a, 0x029e, (s16)0xf72c, (s16)0xfdb2, 0x0000, (s16)0xe000, 0x0000, 0xffff},
     {0x0043, (s16)0xfbbe, (s16)0xf6d2, 0x0442, 0x0000, 0x6000, 0x0000, 0xff03},
     {0x0044, (s16)0xfbbe, (s16)0xf6a0, 0x0442, 0x0000, 0x6000, 0x0000, 0x0201}};
 
-Area sTeresaHouseAreas[7] = {
-    {(ObjTable *)&sTeresaHouseArea0ObjTable, 0, 0x00, {0x00, 0xcc, 0x10}},
-    {(ObjTable *)&sTeresaHouseArea1ObjTable, 0, 0x01, {0x01, 0x40, 0x06}},
-    {(ObjTable *)&sTeresaHouseArea2ObjTable, (void *)&sTeresaHouseArea2TexAnim, 0x04, {0x01, 0x8b, 0x0c}},
-    {(ObjTable *)&sTeresaHouseArea3ObjTable, 0, 0x01, {0x01, 0x40, 0x06}},
-    {(ObjTable *)&sTeresaHouseArea4ObjTable, 0, 0x03, {0x01, 0xbc, 0x02}},
-    {(ObjTable *)&sTeresaHouseArea5ObjTable, 0, 0x01, {0x01, 0x40, 0x06}},
-    {(ObjTable *)&sTeresaHouseArea6ObjTable, 0, 0x01, {0x01, 0x90, 0x01}}};
+Area s_teresa_house_areas[7] = {
+    {(ObjTable *)&s_teresa_house_area0_obj_table, 0, 0x00, {0x00, 0xcc, 0x10}},
+    {(ObjTable *)&s_teresa_house_area1_obj_table, 0, 0x01, {0x01, 0x40, 0x06}},
+    {(ObjTable *)&s_teresa_house_area2_obj_table, (void *)&s_teresa_house_area2_tex_anim, 0x04, {0x01, 0x8b, 0x0c}},
+    {(ObjTable *)&s_teresa_house_area3_obj_table, 0, 0x01, {0x01, 0x40, 0x06}},
+    {(ObjTable *)&s_teresa_house_area4_obj_table, 0, 0x03, {0x01, 0xbc, 0x02}},
+    {(ObjTable *)&s_teresa_house_area5_obj_table, 0, 0x01, {0x01, 0x40, 0x06}},
+    {(ObjTable *)&s_teresa_house_area6_obj_table, 0, 0x01, {0x01, 0x90, 0x01}}};
 
-StandardEntry sTeresaHouseArea2Star4Objects[6] = {
+StandardEntry s_teresa_house_area2_star4_objects[6] = {
     {0x0043, 0x0bb8, 0x0032, 0x0190, 0x0000, 0x0000, 0x0000, 0x0100},
     {0x0043, 0x0abe, 0x003c, 0x0866, 0x0000, (s16)0x9556, 0x0000, 0x0100},
     {0x0014, 0x051b, 0x0000, (s16)0xfaf9, 0x0003, 0x2000, 0x0000, 0xffff},
@@ -417,7 +417,7 @@ StandardEntry sTeresaHouseArea2Star4Objects[6] = {
     {0x010a, 0x029e, (s16)0xf72c, (s16)0xfdb2, 0x0000, (s16)0xe000, 0x0000, 0xffff},
     {0x0043, (s16)0xfbbe, (s16)0xf6d2, 0x0442, 0x0000, 0x6000, 0x0000, 0xff03}};
 
-StandardEntry sTeresaHouseArea3Objects[7] = {
+StandardEntry s_teresa_house_area3_objects[7] = {
     {0x0047, (s16)0xf862, 0x0320, 0x00c8, 0x0000, 0x0000, 0x0000, 0xffff},
     {0x003a, (s16)0xfaec, 0x0000, 0x0834, 0x0000, (s16)0xe71d, 0x0000, 0xffff},
     {0x0126, (s16)0xfa0d, 0x0000, 0x0786, 0x0000, 0x238e, 0x0000, 0xffff},
@@ -426,7 +426,7 @@ StandardEntry sTeresaHouseArea3Objects[7] = {
     {0x0120, (s16)0xfa88, 0x0352, (s16)0xfda8, 0x0000, 0x4000, 0x0000, 0xffff},
     {0x0120, (s16)0xfd44, 0x0352, (s16)0xfd12, 0x0000, (s16)0xc000, 0x0000, 0xffff}};
 
-StandardEntry sTeresaHouseArea1Objects[11] = {
+StandardEntry s_teresa_house_area1_objects[11] = {
     {0x00ab, 0x0a28, 0x0320, (s16)0xfb50, 0x0000, 0x0000, 0x0000, 0xff01},
     {0x00ab, 0x0b54, 0x0320, (s16)0xfb50, 0x0000, 0x0000, 0x0000, 0xffff},
     {0x00ab, 0x0c80, 0x0320, (s16)0xfb50, 0x0000, 0x0000, 0x0000, 0xff01},
@@ -439,7 +439,7 @@ StandardEntry sTeresaHouseArea1Objects[11] = {
     {0x0108, 0x080c, 0x04b0, (s16)0xfe0c, 0x0000, (s16)0xc000, 0x0000, 0xffff},
     {0x0108, 0x0514, 0x03ce, (s16)0xfaec, 0x0000, 0x2000, 0x0000, 0xffff}};
 
-ViewEntry sTeresaHouseViews[21] = {
+ViewEntry s_teresa_house_views[21] = {
     {0x02, 0xff, 0x028a, 0x0137, 0x189c, {0x00, 0x00}, (s16)0x8000, 0x0000},
     {0x04, 0x01, 0x0d5c, (s16)0xf768, (s16)0xfa60, {0x00, 0x00}, 0x0000, 0x0000},
     {0x04, 0xff, (s16)0xfd62, 0x0a8c, 0x012c, {0x00, 0x00}, 0x4000, 0x0000},
@@ -463,7 +463,7 @@ ViewEntry sTeresaHouseViews[21] = {
     {0x04, 0x01, 0x0d93, 0x0514, 0x0190, {0x00, 0x00}, (s16)0xc000, 0x0000},
 };
 
-DoorEntry sTeresaHouseDoors[25] = {
+DoorEntry s_teresa_house_doors[25] = {
     {0x01f4, 0x0000, 0x0802, 0x0000, 0x0100, 0x0012},
     {0x0320, 0x0000, 0x0802, (s16)0x8000, 0x1000, 0x0012},
     {(s16)0xf9c0, 0x0000, (s16)0xf9f2, 0x0000, 0x6000, 0x0012},
@@ -490,7 +490,7 @@ DoorEntry sTeresaHouseDoors[25] = {
     {(s16)0xf862, (s16)0xf6a0, 0x007d, (s16)0xc000, 0x2200, 0x0012},
     {0x060e, (s16)0xf6a0, 0x0113, 0x4000, 0x2200, 0x0012}};
 
-StandardEntry sTeresaHouseArea0Objects[19] = {
+StandardEntry s_teresa_house_area0_objects[19] = {
     {0x0044, 0x041a, 0x07ea, 0x09c4, 0x0000, (s16)0xa000, 0x0000, 0x0500},
     {0x001f, 0x0285, 0x0be9, 0x044c, 0x0000, 0x0000, 0x0000, 0xff02},
     {0x0098, (s16)0xfe0c, (s16)0xff38, 0x170c, 0x0000, (s16)0x8000, 0x0000, 0xffff},
@@ -511,7 +511,7 @@ StandardEntry sTeresaHouseArea0Objects[19] = {
     {0x0031, 0x01c2, 0x0c80, 0x012c, 0x0000, 0x0000, 0x0000, 0x0017},
     {0x0031, (s16)0xf47a, 0x044c, 0x14b4, 0x0000, 0x6000, 0x0000, 0x00f3}};
 
-StandardEntry sTeresaHouseArea2Objects[22] = {
+StandardEntry s_teresa_house_area2_objects[22] = {
     {0x0048, (s16)0xff42, (s16)0xf66e, 0x00be, 0x0000, 0x0000, 0x0000, 0xffff},
     {0x0049, 0x0af0, 0x0320, 0x073a, 0x0000, 0x0000, 0x0000, 0xffff},
     {0x00e7, (s16)0xf49a, (s16)0xff38, 0x14a6, 0x0857, (s16)0xe000, (s16)0xffff, 0x0000},
@@ -535,7 +535,7 @@ StandardEntry sTeresaHouseArea2Objects[22] = {
     {0x011c, (s16)0xf60a, (s16)0xf6a0, 0x0672, 0x00b6, 0x0000, 0x0000, 0xffff},
     {0x00fe, 0x07d9, (s16)0xf4ac, 0x064a, 0x0000, (s16)0x8000, 0x0000, 0x1204}};
 
-const fx32 sTeresaHouseArea2TexAnimTranslations[91] = {
+const fx32 s_teresa_house_area2_tex_anim_translations[91] = {
     0x00000000, 0x0000002e, 0x0000005b, 0x00000089, 0x000000b6, 0x000000e4, 0x00000111, 0x0000013f,
     0x0000016c, 0x0000019a, 0x000001c7, 0x000001f5, 0x00000222, 0x00000250, 0x0000027d, 0x000002ab,
     0x000002d8, 0x00000306, 0x00000333, 0x00000361, 0x0000038e, 0x000003bc, 0x000003e9, 0x00000417,
@@ -549,7 +549,7 @@ const fx32 sTeresaHouseArea2TexAnimTranslations[91] = {
     0x00000e39, 0x00000e66, 0x00000e94, 0x00000ec1, 0x00000eef, 0x00000f1c, 0x00000f4a, 0x00000f77,
     0x00000fa5, 0x00000fd2, 0x00001000};
 
-CLPS_Block448 sTeresaHouseClps = {
+CLPSBlock448 s_teresa_house_clps = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     54,

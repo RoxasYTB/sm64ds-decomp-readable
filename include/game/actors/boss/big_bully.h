@@ -6,21 +6,21 @@
 
 struct daBDonketu_c : daOts_c {
     u8 pad_398[0x62];
-    u16 mSecretSoundCounter;
+    u16 m_secret_sound_counter;
     u8 mStarID;
-    s8 mTrackStarID;
-    u8 mNumBulliesKilled;
+    s8 m_track_star_id;
+    u8 m_num_bullies_killed;
     u8 pad_3ff[0x1];
 
     virtual ~daBDonketu_c() {}
 
     int Behavior();
-    int InitResources();
+    int init_resources();
     int Render();
-    virtual void UpdateRunState();
-    virtual void UpdateDeathState();
+    virtual void update_run_state();
+    virtual void update_death_state();
 };
 
-typedef char daBDonketu_c_size_must_be_0x400[sizeof(daBDonketu_c) == 0x400 ? 1 : -1];
+typedef char DaBDonketuCSizeMustBe0x400[sizeof(daBDonketu_c) == 0x400 ? 1 : -1];
 
 #endif

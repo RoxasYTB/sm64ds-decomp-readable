@@ -11,172 +11,172 @@ enum {
     ASSET_KOOPA3_BOSS_ICL_BIN = 0x0789,
 };
 
-extern const u16 sFRingTexAnimRotations[2];
-extern const BTAMaterialRecord sFRingTexAnimMaterials[1];
-extern const BMAMaterialRecord sFRingMatAnimMaterials[1];
-extern const u8 sFRingMatAnimKeyValues[104];
-extern const fx32 sFRingTexAnimScales[101];
-extern const fx32 sFRingTexAnimTranslations[101];
-extern u16 sKoopa3BossMinimapTiles[1];
-extern ObjSubTable sKoopa3BossArea0ObjSubTables[1];
-extern ObjTable sKoopa3BossObjTable;
-extern ObjTable sKoopa3BossArea0ObjTable;
-extern char sFRingTexAnimMaterialName[10];
-extern Area sKoopa3BossAreas[1];
-extern ViewEntry sKoopa3BossViews[1];
-extern BMA_File sFRingMatAnim;
-extern BTA_File sFRingTexAnim;
-extern ObjSubTable sKoopa3BossObjSubTables[3];
-extern LevelRec sKoopa3BossLevelInfo;
-extern CLPS_Block sKb3DClpsBlock;
-extern CLPS_Block sKb3JClpsBlock;
-extern CLPS_Block sKb3EClpsBlock;
-extern CLPS_Block sKb3HClpsBlock;
-extern CLPS_Block sKb3AClpsBlock;
-extern CLPS_Block sKb3FClpsBlock;
-extern CLPS_Block sKb3BClpsBlock;
-extern CLPS_Block sKb3GClpsBlock;
-extern CLPS_Block sKb3CClpsBlock;
-extern CLPS_Block sKb3IClpsBlock;
-extern CLPS_Block64 sKoopa3BossClps;
-extern StandardEntry sKoopa3BossEntrances[4];
-extern StandardEntry sKoopa3BossArea0Objects[16];
+extern const u16 s_f_ring_tex_anim_rotations[2];
+extern const BTAMaterialRecord s_f_ring_tex_anim_materials[1];
+extern const BMAMaterialRecord s_f_ring_mat_anim_materials[1];
+extern const u8 s_f_ring_mat_anim_key_values[104];
+extern const fx32 s_f_ring_tex_anim_scales[101];
+extern const fx32 s_f_ring_tex_anim_translations[101];
+extern u16 s_koopa3_boss_minimap_tiles[1];
+extern ObjSubTable s_koopa3_boss_area0_obj_sub_tables[1];
+extern ObjTable s_koopa3_boss_obj_table;
+extern ObjTable s_koopa3_boss_area0_obj_table;
+extern char s_f_ring_tex_anim_material_name[10];
+extern Area s_koopa3_boss_areas[1];
+extern ViewEntry s_koopa3_boss_views[1];
+extern BMAFile s_f_ring_mat_anim;
+extern BTAFile s_f_ring_tex_anim;
+extern ObjSubTable s_koopa3_boss_obj_sub_tables[3];
+extern LevelRec s_koopa3_boss_level_info;
+extern CLPSBlock s_kb3_d_clps_block;
+extern CLPSBlock s_kb3_j_clps_block;
+extern CLPSBlock s_kb3_e_clps_block;
+extern CLPSBlock s_kb3_h_clps_block;
+extern CLPSBlock s_kb3_a_clps_block;
+extern CLPSBlock s_kb3_f_clps_block;
+extern CLPSBlock s_kb3_b_clps_block;
+extern CLPSBlock s_kb3_g_clps_block;
+extern CLPSBlock s_kb3_c_clps_block;
+extern CLPSBlock s_kb3_i_clps_block;
+extern CLPSBlock64 s_koopa3_boss_clps;
+extern StandardEntry s_koopa3_boss_entrances[4];
+extern StandardEntry s_koopa3_boss_area0_objects[16];
 
-u16 sKoopa3BossMinimapTiles[1] = {0x0786};
+u16 s_koopa3_boss_minimap_tiles[1] = {0x0786};
 
-const u16 sFRingTexAnimRotations[2] = {
+const u16 s_f_ring_tex_anim_rotations[2] = {
     0x0000,
     0x0000,
 };
 
-ObjTable sKoopa3BossObjTable = {0x0003, {0x00, 0x00}, &sKoopa3BossObjSubTables[0]};
+ObjTable s_koopa3_boss_obj_table = {0x0003, {0x00, 0x00}, &s_koopa3_boss_obj_sub_tables[0]};
 
-ObjTable sKoopa3BossArea0ObjTable = {0x0001, {0x00, 0x00}, &sKoopa3BossArea0ObjSubTables[0]};
+ObjTable s_koopa3_boss_area0_obj_table = {0x0001, {0x00, 0x00}, &s_koopa3_boss_area0_obj_sub_tables[0]};
 
-ObjSubTable sKoopa3BossArea0ObjSubTables[1] = {
-    {LVL_OBJ_STANDARD, 16, {0, 0}, &sKoopa3BossArea0Objects[0]},
+ObjSubTable s_koopa3_boss_area0_obj_sub_tables[1] = {
+    {LVL_OBJ_STANDARD, 16, {0, 0}, &s_koopa3_boss_area0_objects[0]},
 };
 
-char sFRingTexAnimMaterialName[] = "shockwave";
+char s_f_ring_tex_anim_material_name[] = "shockwave";
 
-Area sKoopa3BossAreas[1] = {
-    {(struct ObjTable *)&sKoopa3BossArea0ObjTable, 0, 0x00, {0x00, 0x20, 0x03}}};
+Area s_koopa3_boss_areas[1] = {
+    {(struct ObjTable *)&s_koopa3_boss_area0_obj_table, 0, 0x00, {0x00, 0x20, 0x03}}};
 
-ViewEntry sKoopa3BossViews[1] = {
+ViewEntry s_koopa3_boss_views[1] = {
     {0x07, 0xff, 0x0000, (s16)0xfa24, 0x0000, {0x00, 0x00}, 0x0000, 0x0000}};
 
-BMA_File sFRingMatAnim = {0x0064, 0, (u8 *)&sFRingMatAnimKeyValues[0],
-                                0x0001, 0, (BMAMaterialRecord *)&sFRingMatAnimMaterials[0]};
+BMAFile s_f_ring_mat_anim = {0x0064, 0, (u8 *)&s_f_ring_mat_anim_key_values[0],
+                                0x0001, 0, (BMAMaterialRecord *)&s_f_ring_mat_anim_materials[0]};
 
-BTA_File sFRingTexAnim = {0x0064,
+BTAFile s_f_ring_tex_anim = {0x0064,
                                 0,
-                                (fx32 *)&sFRingTexAnimScales[0],
-                                (u16 *)&sFRingTexAnimRotations[0],
-                                (fx32 *)&sFRingTexAnimTranslations[0],
+                                (fx32 *)&s_f_ring_tex_anim_scales[0],
+                                (u16 *)&s_f_ring_tex_anim_rotations[0],
+                                (fx32 *)&s_f_ring_tex_anim_translations[0],
                                 0x0001,
                                 0,
-                                (BTAMaterialRecord *)&sFRingTexAnimMaterials[0]};
+                                (BTAMaterialRecord *)&s_f_ring_tex_anim_materials[0]};
 
-ObjSubTable sKoopa3BossObjSubTables[3] = {
-    {LVL_OBJ_VIEW, 1, {0, 0}, &sKoopa3BossViews[0]},
-    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, &sKoopa3BossMinimapTiles[0]},
-    {LVL_OBJ_ENTRANCE, 4, {0, 0}, &sKoopa3BossEntrances[0]},
+ObjSubTable s_koopa3_boss_obj_sub_tables[3] = {
+    {LVL_OBJ_VIEW, 1, {0, 0}, &s_koopa3_boss_views[0]},
+    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, &s_koopa3_boss_minimap_tiles[0]},
+    {LVL_OBJ_ENTRANCE, 4, {0, 0}, &s_koopa3_boss_entrances[0]},
 };
 
-const BTAMaterialRecord sFRingTexAnimMaterials[1] = {{0xffff,
+const BTAMaterialRecord s_f_ring_tex_anim_materials[1] = {{0xffff,
                                                    0x0000,
-                                                   (char *)&sFRingTexAnimMaterialName[0],
+                                                   (char *)&s_f_ring_tex_anim_material_name[0],
                                                    {0x0001, 0x0000},
                                                    {0x0064, 0x0001},
                                                    {0x0001, 0x0000},
                                                    {0x0001, 0x0000},
                                                    {0x0064, 0x0001}}};
 
-LevelRec sKoopa3BossLevelInfo = {(struct CLPS_Block *)&sKoopa3BossClps,
-                                (struct ObjTable *)&sKoopa3BossObjTable,
+LevelRec s_koopa3_boss_level_info = {(struct CLPSBlock *)&s_koopa3_boss_clps,
+                                (struct ObjTable *)&s_koopa3_boss_obj_table,
                                 ASSET_KOOPA3_BOSS_ALL_BMD,
                                 ASSET_KOOPA3_BOSS_KCL,
                                 ASSET_KOOPA3_BOSS_ICG_BIN,
                                 ASSET_KOOPA3_BOSS_ICL_BIN,
-                                (struct Area *)&sKoopa3BossAreas[0],
+                                (struct Area *)&s_koopa3_boss_areas[0],
                                 0x01,
                                 0x00,
                                 0x0320,
                                 0x000000bf};
 
-CLPS_Block sKb3GClpsBlock = {
+CLPSBlock s_kb3_g_clps_block = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0002,
     {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 7, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY},
 };
 
-CLPS_Block sKb3CClpsBlock = {
+CLPSBlock s_kb3_c_clps_block = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0002,
     {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 7, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY},
 };
 
-CLPS_Block sKb3DClpsBlock = {
+CLPSBlock s_kb3_d_clps_block = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0002,
     {{CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 7, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY},
 };
 
-CLPS_Block sKb3JClpsBlock = {
+CLPSBlock s_kb3_j_clps_block = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0002,
     {{CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 7, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY},
 };
 
-CLPS_Block sKb3EClpsBlock = {
+CLPSBlock s_kb3_e_clps_block = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0002,
     {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 7, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY},
 };
 
-CLPS_Block sKb3HClpsBlock = {
+CLPSBlock s_kb3_h_clps_block = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0002,
     {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 7, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY},
 };
 
-CLPS_Block sKb3AClpsBlock = {
+CLPSBlock s_kb3_a_clps_block = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0002,
     {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 7, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY},
 };
 
-CLPS_Block sKb3FClpsBlock = {
+CLPSBlock s_kb3_f_clps_block = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0002,
     {{CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 7, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY},
 };
 
-CLPS_Block sKb3BClpsBlock = {
+CLPSBlock s_kb3_b_clps_block = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0002,
     {{CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 7, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY},
 };
 
-CLPS_Block sKb3IClpsBlock = {
+CLPSBlock s_kb3_i_clps_block = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0002,
     {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 7, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY},
 };
 
-const BMAMaterialRecord sFRingMatAnimMaterials[1] = {{0xffff,
+const BMAMaterialRecord s_f_ring_mat_anim_materials[1] = {{0xffff,
                                                    0x0000,
-                                                   (char *)&sFRingTexAnimMaterialName[0],
+                                                   (char *)&s_f_ring_tex_anim_material_name[0],
                                                    {{0x01, 0x00, 0x0000},
                                                     {0x01, 0x00, 0x0000},
                                                     {0x01, 0x00, 0x0000},
@@ -191,7 +191,7 @@ const BMAMaterialRecord sFRingMatAnimMaterials[1] = {{0xffff,
                                                     {0x01, 0x00, 0x0001},
                                                     {0x01, 0x01, 0x0002}}}};
 
-CLPS_Block64 sKoopa3BossClps = {
+CLPSBlock64 s_koopa3_boss_clps = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0004,
@@ -204,14 +204,14 @@ CLPS_Block64 sKoopa3BossClps = {
      CLPS_UNUSED_ENTRY},
 };
 
-StandardEntry sKoopa3BossEntrances[4] = {
+StandardEntry s_koopa3_boss_entrances[4] = {
     {0x0000, 0x0000, 0x044c, 0x0000, 0x0000, (s16)0x8000, 0x0000, 0x0278},
     {0x0000, 0x0000, 0x012c, 0x012c, 0x0000, (s16)0x8000, 0x0000, 0x0078},
     {0x0000, (s16)0xfed4, 0x012c, 0x0000, 0x0000, (s16)0x8000, 0x0000, 0x0078},
     {0x0000, 0x0000, 0x012c, (s16)0xfed4, 0x0000, (s16)0x8000, 0x0000, 0x0078},
 };
 
-const u8 sFRingMatAnimKeyValues[104] = {
+const u8 s_f_ring_mat_anim_key_values[104] = {
     0x1f, 0x00, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f,
     0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f,
     0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f, 0x1f,
@@ -221,7 +221,7 @@ const u8 sFRingMatAnimKeyValues[104] = {
     0x12, 0x10, 0x0f, 0x0d, 0x0c, 0x0a, 0x09, 0x07, 0x06, 0x04, 0x03, 0x02, 0x00, 0x00,
 };
 
-StandardEntry sKoopa3BossArea0Objects[16] = {
+StandardEntry s_koopa3_boss_area0_objects[16] = {
     {0x0028, (s16)0xfffb, 0x012c, (s16)0xfc86, 0x0000, 0x0000, 0x0000, 0x0002},
     {0x0053, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0xff00},
     {0x0053, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0x0000, 0xff01},
@@ -240,7 +240,7 @@ StandardEntry sKoopa3BossArea0Objects[16] = {
     {0x00ec, (s16)0xf7e7, 0x01f4, (s16)0xf4e4, 0x0000, 0x0000, 0x0000, 0xffff},
 };
 
-const fx32 sFRingTexAnimScales[101] = {
+const fx32 s_f_ring_tex_anim_scales[101] = {
     0x0000f000, 0x00001000, 0x00001000, 0x00001000, 0x00001000, 0x00001000, 0x00001000, 0x00001000,
     0x00001000, 0x00001000, 0x00001000, 0x00001000, 0x00001000, 0x00001000, 0x00001000, 0x00001000,
     0x00001000, 0x00001000, 0x00001000, 0x00001000, 0x00001000, 0x00001066, 0x000010cd, 0x00001133,
@@ -256,7 +256,7 @@ const fx32 sFRingTexAnimScales[101] = {
     0x00002e66, 0x00002ecd, 0x00002f33, 0x00002f9a, 0x00003000,
 };
 
-const fx32 sFRingTexAnimTranslations[101] = {
+const fx32 s_f_ring_tex_anim_translations[101] = {
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000,
     0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x00000000, 0x0000004a, 0x00000093, 0x000000dd,

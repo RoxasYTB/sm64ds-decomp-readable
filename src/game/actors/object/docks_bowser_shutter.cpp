@@ -1,4 +1,4 @@
-enum daObjWlKoopaShutter_c_AssetId {
+enum DaObjWlKoopaShutterCAssetId {
     ASSET_WL_KUPA_SHUTTER_BMD = 0x06d9,
     ASSET_WL_KUPA_SHUTTER_KCL = 0x06da
 };
@@ -12,26 +12,26 @@ enum daObjWlKoopaShutter_c_AssetId {
 #define OBJ_WL_KOOPA_SHUTTER_CLSN_SCALE 0x199
 #define OBJ_WL_KOOPA_SHUTTER_SAVE_FLAGS 0x204
 
-extern ModelFile BowserShutter_ModelFile;
-extern ClsnFile BowserShutter_ClsnFile;
+extern ModelFile bowser_shutter_model_file;
+extern ClsnFile bowser_shutter_clsn_file;
 
-extern CLPS_Block sObjWlKoopaShutterClps;
+extern CLPSBlock s_obj_wl_koopa_shutter_clps;
 
 #pragma defer_codegen off
 
 daObjWlKoopaShutter_c::~daObjWlKoopaShutter_c() {}
 
-s32 daObjWlKoopaShutter_c::CleanupResources() {
-    if (mMeshCollider.IsEnabled()) {
-        mMeshCollider.Disable();
+s32 daObjWlKoopaShutter_c::cleanup_resources() {
+    if (m_mesh_collider.is_enabled()) {
+        m_mesh_collider.disable();
     }
-    BowserShutter_ModelFile.Release();
-    BowserShutter_ClsnFile.Release();
+    bowser_shutter_model_file.Release();
+    bowser_shutter_clsn_file.Release();
     return 1;
 }
 
 s32 daObjWlKoopaShutter_c::Render() {
-    mModel.Render(0);
+    m_model.Render(0);
     return 1;
 }
 
@@ -39,30 +39,30 @@ s32 daObjWlKoopaShutter_c::Behavior() {
     return 1;
 }
 
-s32 daObjWlKoopaShutter_c::InitResources() {
-    BMD_File *m = dExtSimpleModel_c::LoadFile(BowserShutter_ModelFile);
-    mModel.SetFile(m, 1, -1);
-    UpdateModelPosAndRotY();
-    UpdateClsnPosAndRot();
+s32 daObjWlKoopaShutter_c::init_resources() {
+    BMDFile *m = dExtSimpleModel_c::load_file(bowser_shutter_model_file);
+    m_model.set_file(m, 1, -1);
+    update_model_pos_and_rot_y();
+    update_clsn_pos_and_rot();
     {
-        KCL_File *k = dBgW_Kc::LoadFile(BowserShutter_ClsnFile);
-        mMeshCollider.SetFile(k, mClsnMat, OBJ_WL_KOOPA_SHUTTER_CLSN_SCALE, mAngle.y, sObjWlKoopaShutterClps);
+        KCLFile *k = dBgW_Kc::load_file(bowser_shutter_clsn_file);
+        m_mesh_collider.set_file(k, m_clsn_mat, OBJ_WL_KOOPA_SHUTTER_CLSN_SCALE, m_angle.y, s_obj_wl_koopa_shutter_clps);
     }
-    if (gSaveBlock.file.flags1 & OBJ_WL_KOOPA_SHUTTER_SAVE_FLAGS)
+    if (g_save_block.file.flags1 & OBJ_WL_KOOPA_SHUTTER_SAVE_FLAGS)
         return 0;
-    mMeshCollider.Enable(this);
+    m_mesh_collider.Enable(this);
     return 1;
 }
 
-daObjWlKoopaShutter_c *daObjWlKoopaShutter_c_classInit() {
+daObjWlKoopaShutter_c *da_obj_wl_koopa_shutter_c_class_init() {
     return new daObjWlKoopaShutter_c();
 }
 
-ModelFile BowserShutter_ModelFile(ASSET_WL_KUPA_SHUTTER_BMD);
-ClsnFile BowserShutter_ClsnFile(ASSET_WL_KUPA_SHUTTER_KCL);
+ModelFile bowser_shutter_model_file(ASSET_WL_KUPA_SHUTTER_BMD);
+ClsnFile bowser_shutter_clsn_file(ASSET_WL_KUPA_SHUTTER_KCL);
 
-extern "C" SpawnInfo<daObjWlKoopaShutter_c> g_profile_WL_KOOPA_SHUTTER = {
-    daObjWlKoopaShutter_c_classInit,
+extern "C" SpawnInfo<daObjWlKoopaShutter_c> g_profile_wl_koopa_shutter = {
+    da_obj_wl_koopa_shutter_c_class_init,
     91,
     252,
     0x00000000,

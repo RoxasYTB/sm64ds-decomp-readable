@@ -8,20 +8,20 @@
 #ifdef __cplusplus
 
 struct dExtAnm2Model_c : dExtAnmModel_c {
-    BCA_File *otherFile;
-    dExtFrameCtrl_c otherAnim;
+    BCAFile *other_file;
+    dExtFrameCtrl_c other_anim;
 
     virtual ~dExtAnm2Model_c();
 
     dExtAnm2Model_c();
 
-    void Copy(const dExtAnm2Model_c &src, char *newFile, BCA_File *newOtherFile);
-    void SetOtherAnim(BCA_File *animFile, int flags, fx32 speed, u16 startFrame);
-    void PoseBoneFromOtherAnim(int);
-    void ReleaseBoneToMainAnim(int);
+    void Copy(const dExtAnm2Model_c &src, char *new_file, BCAFile *new_other_file);
+    void set_other_anim(BCAFile *anim_file, int flags, fx32 speed, u16 start_frame);
+    void pose_bone_from_other_anim(int);
+    void release_bone_to_main_anim(int);
 };
 
-typedef char dExtAnm2Model_c_size_must_be_0x78[sizeof(dExtAnm2Model_c) == 0x78 ? 1 : -1];
+typedef char DExtAnm2ModelCSizeMustBe0x78[sizeof(dExtAnm2Model_c) == 0x78 ? 1 : -1];
 
 #endif
 

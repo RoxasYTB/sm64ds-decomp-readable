@@ -5,95 +5,95 @@
 #include "menu/gfx3d/gfx3d.h"
 #include "menu/util/menu_math.h"
 
-static inline s16 Fx12Round(int x) {
+static inline s16 fx12_round(int x) {
     return (s16)((x + FX_ROUND_HALF) >> 12);
 }
 
-static inline int ZDiff(int a, int b) {
+static inline int z_diff(int a, int b) {
     return a - b;
 }
 
 #pragma opt_strength_reduction off
 #pragma opt_loop_invariants off
 
-void Mesh_ComputeFaceNormals(Vector3_16 *out, int cellColumns, int cellRows, const VecFx32 *points, s16 cellWidth,
-                         s16 cellHeight) {
-    Vector3_16 *normal;
+void mesh_compute_face_normals(Vector316 *out, int cell_columns, int cell_rows, const VecFx32 *points, s16 cell_width,
+                         s16 cell_height) {
+    Vector316 *normal;
     int column;
     int row;
     int orientation;
-    int pointStride;
-    int rowStart;
-    int negWidth;
-    int negHeight;
-    int negWidthHeight;
+    int point_stride;
+    int row_start;
+    int neg_width;
+    int neg_height;
+    int neg_width_height;
     int width;
     int height;
-    int widthHeight;
-    const VecFx32 *curRow;
-    const VecFx32 *nextRow;
-    const VecFx32 *currRight;
-    const VecFx32 *nextRight;
+    int width_height;
+    const VecFx32 *cur_row;
+    const VecFx32 *next_row;
+    const VecFx32 *curr_right;
+    const VecFx32 *next_right;
 
-    pointStride = cellColumns + 1;
+    point_stride = cell_columns + 1;
     orientation = 1;
     normal = out;
     row = 0;
-    if (cellRows > 0) {
-        width = cellWidth;
-        height = cellHeight;
-        rowStart = 0;
-        negWidth = -width;
-        negHeight = -height;
-        negWidthHeight = negWidth * negHeight;
-        int halfNegWidth = negWidth / 2;
-        int halfWidth = width / 2;
-        widthHeight = width * height;
+    if (cell_rows > 0) {
+        width = cell_width;
+        height = cell_height;
+        row_start = 0;
+        neg_width = -width;
+        neg_height = -height;
+        neg_width_height = neg_width * neg_height;
+        int half_neg_width = neg_width / 2;
+        int half_width = width / 2;
+        width_height = width * height;
         do {
-            curRow = points + rowStart;
-            nextRow = points + (rowStart + pointStride);
+            cur_row = points + row_start;
+            next_row = points + (row_start + point_stride);
             column = 0;
-            if (cellColumns > 0) {
+            if (cell_columns > 0) {
                 do {
-                    currRight = curRow + 1;
-                    nextRight = nextRow + 1;
+                    curr_right = cur_row + 1;
+                    next_right = next_row + 1;
                     if (orientation == 1) {
-                        int zEast = currRight->z;
-                        int firstCross = negWidth * ZDiff(nextRow->z, zEast);
-                        int firstRise = ZDiff(curRow->z, zEast);
-                        normal[0].x = Fx12Round(-firstRise * negHeight);
-                        normal[0].y = Fx12Round((firstRise * halfNegWidth) - firstCross);
-                        normal[0].z = Fx12Round(negWidthHeight - halfNegWidth);
-                        int zSouth = nextRow->z;
-                        int secondCross = width * ZDiff(currRight->z, zSouth);
-                        int secondRise = ZDiff(nextRight->z, zSouth);
-                        normal[1].x = Fx12Round(-secondRise * height);
-                        normal[1].y = Fx12Round((secondRise * halfWidth) - secondCross);
-                        normal[1].z = Fx12Round(widthHeight - halfWidth);
+                        int z_east = curr_right->z;
+                        int first_cross = neg_width * z_diff(next_row->z, z_east);
+                        int first_rise = z_diff(cur_row->z, z_east);
+                        normal[0].x = fx12_round(-first_rise * neg_height);
+                        normal[0].y = fx12_round((first_rise * half_neg_width) - first_cross);
+                        normal[0].z = fx12_round(neg_width_height - half_neg_width);
+                        int z_south = next_row->z;
+                        int second_cross = width * z_diff(curr_right->z, z_south);
+                        int second_rise = z_diff(next_right->z, z_south);
+                        normal[1].x = fx12_round(-second_rise * height);
+                        normal[1].y = fx12_round((second_rise * half_width) - second_cross);
+                        normal[1].z = fx12_round(width_height - half_width);
                     } else {
-                        int zSouth = nextRow->z;
-                        int firstCross = width * ZDiff(curRow->z, zSouth);
-                        int firstRise = ZDiff(nextRight->z, zSouth);
-                        normal[0].x = Fx12Round(-firstRise * height);
-                        normal[0].y = Fx12Round((firstRise * halfWidth) - firstCross);
-                        normal[0].z = Fx12Round(widthHeight - halfWidth);
-                        int zEast = currRight->z;
-                        int secondCross = negWidth * ZDiff(nextRight->z, zEast);
-                        int secondRise = ZDiff(curRow->z, zEast);
-                        normal[1].x = Fx12Round(-secondRise * negHeight);
-                        normal[1].y = Fx12Round((secondRise * halfNegWidth) - secondCross);
-                        normal[1].z = Fx12Round(negWidthHeight - halfNegWidth);
+                        int z_south = next_row->z;
+                        int first_cross = width * z_diff(cur_row->z, z_south);
+                        int first_rise = z_diff(next_right->z, z_south);
+                        normal[0].x = fx12_round(-first_rise * height);
+                        normal[0].y = fx12_round((first_rise * half_width) - first_cross);
+                        normal[0].z = fx12_round(width_height - half_width);
+                        int z_east = curr_right->z;
+                        int second_cross = neg_width * z_diff(next_right->z, z_east);
+                        int second_rise = z_diff(cur_row->z, z_east);
+                        normal[1].x = fx12_round(-second_rise * neg_height);
+                        normal[1].y = fx12_round((second_rise * half_neg_width) - second_cross);
+                        normal[1].z = fx12_round(neg_width_height - half_neg_width);
                     }
-                    nextRow = nextRight;
-                    curRow = currRight;
+                    next_row = next_right;
+                    cur_row = curr_right;
                     normal += NORMALS_PER_CELL;
                     column = column + 1;
-                } while (column < cellColumns);
+                } while (column < cell_columns);
             }
             orientation = -orientation;
-            rowStart = rowStart + pointStride;
+            row_start = row_start + point_stride;
             row = row + 1;
-        } while (row < cellRows);
+        } while (row < cell_rows);
     }
-    Math_NormalizeVectors16(out, cellColumns * cellRows * 2, 0);
+    math_normalize_vectors16(out, cell_columns * cell_rows * 2, 0);
 }

@@ -10,7 +10,7 @@
 #define FILE_SLIDE_STEP 0xa0
 #define FILE_SLIDE_ARRIVED 2
 
-void Ov007ItemView::UpdateFileSlot() {
+void Ov007ItemView::update_file_slot() {
     Ov007Item *item;
     Ov007Work *work;
     int slot;
@@ -22,15 +22,15 @@ void Ov007ItemView::UpdateFileSlot() {
 
     item = this->item;
     slot = item->id - BUTTON_FILE_A;
-    work = gMenuWork;
-    step = work->states[STATES_STEP]->currentState;
-    x = slideToX;
-    y = slideToY;
+    work = g_menu_work;
+    step = work->states[STATES_STEP]->current_state;
+    x = slide_to_x;
+    y = slide_to_y;
 
     switch (step) {
     case FILE_ACTION_BUTTONS:
-        x = item->layout->homeX;
-        y = item->layout->homeY;
+        x = item->layout->home_x;
+        y = item->layout->home_y;
         break;
     case FILE_SLOTS:
         y = FILE_BUTTON_Y_RAISED;
@@ -40,28 +40,28 @@ void Ov007ItemView::UpdateFileSlot() {
         y = FILE_BUTTON_Y_LOWERED;
         break;
     case FILE_COPY_PICK:
-        if (slot == work->selectedSlot || slot == work->targetSlot)
+        if (slot == work->selected_slot || slot == work->target_slot)
             y = FILE_BUTTON_Y_RAISED;
         else
             y = FILE_BUTTON_Y_LOWERED;
         break;
     case FILE_ERASE_PICK:
-        if (slot == work->selectedSlot)
+        if (slot == work->selected_slot)
             y = FILE_BUTTON_Y_RAISED;
         else
             y = FILE_BUTTON_Y_LOWERED;
         break;
     }
 
-    if (item->state->stateWork == FILE_SLIDE_ARRIVED)
-        item->state->stateWork = 0;
+    if (item->state->state_work == FILE_SLIDE_ARRIVED)
+        item->state->state_work = 0;
 
-    if (x != slideToX || y != slideToY) {
-        slideFromX = (short)(item->posX >> 12);
-        slideFromY = (short)(item->posY >> 12);
-        slideToX = x;
-        slideToY = y;
-        tween = slideTween;
+    if (x != slide_to_x || y != slide_to_y) {
+        slide_from_x = (short)(item->posX >> 12);
+        slide_from_y = (short)(item->posY >> 12);
+        slide_to_x = x;
+        slide_to_y = y;
+        tween = slide_tween;
         tween->state = TWEEN_RUNNING;
         tween->mode = TWEEN_STEP;
         tween->t = 0;
@@ -69,19 +69,19 @@ void Ov007ItemView::UpdateFileSlot() {
         tween->from = 0;
         *tween->out = tween->from;
         tween->to = FX32_CONST(1.0);
-    } else if (slideTween->state == TWEEN_DONE) {
-        if (item->state->stateWork == 1)
-            item->state->stateWork = FILE_SLIDE_ARRIVED;
+    } else if (slide_tween->state == TWEEN_DONE) {
+        if (item->state->state_work == 1)
+            item->state->state_work = FILE_SLIDE_ARRIVED;
     }
 
-    if (slideTween->state == TWEEN_DONE)
+    if (slide_tween->state == TWEEN_DONE)
         return;
 
-    t = slideT;
-    item->posX = (int)(((s64)(FX32_CONST(1.0) - t) * ((int)slideFromX << 12) +
-                     (s64)t * ((int)slideToX << 12)) >>
+    t = slide_t;
+    item->posX = (int)(((s64)(FX32_CONST(1.0) - t) * ((int)slide_from_x << 12) +
+                     (s64)t * ((int)slide_to_x << 12)) >>
                     12);
-    item->posY = (int)(((s64)(FX32_CONST(1.0) - t) * ((int)slideFromY << 12) +
-                     (s64)t * ((int)slideToY << 12)) >>
+    item->posY = (int)(((s64)(FX32_CONST(1.0) - t) * ((int)slide_from_y << 12) +
+                     (s64)t * ((int)slide_to_y << 12)) >>
                     12);
 }

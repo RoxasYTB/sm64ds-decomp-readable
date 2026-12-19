@@ -2,7 +2,7 @@
 #include "nitro/fx/fx_vector.h"
 #include "menu/doodle/doodle.h"
 
-void PointList_RemeasureLinks(Ov007PointList *list) {
+void point_list_remeasure_links(Ov007PointList *list) {
     int n;
     int cnt;
     int i;
@@ -14,7 +14,7 @@ void PointList_RemeasureLinks(Ov007PointList *list) {
         cnt = n - ((list->flags & POINTLIST_CLOSED) ? 0 : 1);
     }
 
-    switch (list->springMode) {
+    switch (list->spring_mode) {
     case SPRING_MODE_LENGTH:
     case SPRING_MODE_OFFSET:
     case SPRING_MODE_XY:

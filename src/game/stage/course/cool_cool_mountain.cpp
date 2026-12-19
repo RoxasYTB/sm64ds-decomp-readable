@@ -11,45 +11,45 @@ enum {
     ASSET_SNOW_MT_ICL_BIN = 0x07c1,
 };
 
-extern const u16 sSnowMtArea0TexAnimRotations[1];
-extern const fx32 sSnowMtArea0TexAnimScales[1];
-extern const BTAMaterialRecord sSnowMtArea0TexAnimMaterials[1];
-extern const fx32 sSnowMtArea0TexAnimTranslations[91];
-extern u16 sSnowMtMinimapTiles[1];
-extern u32 sSnowMtStarCamera[1];
-extern SimpleEntry sSnowMtArea0Star1SimpleObjects[1];
-extern ObjTable sSnowMtObjTable;
-extern SimpleEntry sSnowMtArea0Star5SimpleObjects[1];
-extern ObjTable sSnowMtArea0ObjTable;
-extern char sSnowMtArea0TexAnimMaterialName[];
-extern Area sSnowMtAreas[1];
-extern DoorEntry sSnowMtDoors[1];
-extern ExitEntry sSnowMtExits[1];
-extern FogEntry sSnowMtTeleportSources[2];
-extern TeleportSourceEntry sSnowMtTeleportDests[2];
-extern BTA_File sSnowMtArea0TexAnim;
-extern struct PathDef sSnowMtPaths[4];
-extern LevelRec sSnowMtLevelInfo;
-extern CLPS_Block sObjSmLiftClps;
-extern StandardEntry sSnowMtArea0Star3Objects[2];
-extern StandardEntry sSnowMtArea0Star6Objects[2];
-extern StandardEntry sSnowMtArea0Star7Objects[2];
-extern StandardEntry sSnowMtArea0Star1Objects[3];
-extern StandardEntry sSnowMtArea0Star4Objects[3];
-extern StandardEntry sSnowMtArea0Star5Objects[3];
-extern ViewEntry sSnowMtViews[4];
-extern StandardEntry sSnowMtArea0Star2Objects[4];
-extern StandardEntry sSnowMtEntrances[5];
-extern ObjSubTable sSnowMtObjSubTables[10];
-extern ObjSubTable sSnowMtArea0ObjSubTables[11];
-extern PathNode sSnowMtPathNodes[28];
-extern CLPS_Block288 sSnowMtClps;
-extern SimpleEntry sSnowMtArea0SimpleObjects[63];
-extern StandardEntry sSnowMtArea0Objects[48];
+extern const u16 s_snow_mt_area0_tex_anim_rotations[1];
+extern const fx32 s_snow_mt_area0_tex_anim_scales[1];
+extern const BTAMaterialRecord s_snow_mt_area0_tex_anim_materials[1];
+extern const fx32 s_snow_mt_area0_tex_anim_translations[91];
+extern u16 s_snow_mt_minimap_tiles[1];
+extern u32 s_snow_mt_star_camera[1];
+extern SimpleEntry s_snow_mt_area0_star1_simple_objects[1];
+extern ObjTable s_snow_mt_obj_table;
+extern SimpleEntry s_snow_mt_area0_star5_simple_objects[1];
+extern ObjTable s_snow_mt_area0_obj_table;
+extern char s_snow_mt_area0_tex_anim_material_name[];
+extern Area s_snow_mt_areas[1];
+extern DoorEntry s_snow_mt_doors[1];
+extern ExitEntry s_snow_mt_exits[1];
+extern FogEntry s_snow_mt_teleport_sources[2];
+extern TeleportSourceEntry s_snow_mt_teleport_dests[2];
+extern BTAFile s_snow_mt_area0_tex_anim;
+extern struct PathDef s_snow_mt_paths[4];
+extern LevelRec s_snow_mt_level_info;
+extern CLPSBlock s_obj_sm_lift_clps;
+extern StandardEntry s_snow_mt_area0_star3_objects[2];
+extern StandardEntry s_snow_mt_area0_star6_objects[2];
+extern StandardEntry s_snow_mt_area0_star7_objects[2];
+extern StandardEntry s_snow_mt_area0_star1_objects[3];
+extern StandardEntry s_snow_mt_area0_star4_objects[3];
+extern StandardEntry s_snow_mt_area0_star5_objects[3];
+extern ViewEntry s_snow_mt_views[4];
+extern StandardEntry s_snow_mt_area0_star2_objects[4];
+extern StandardEntry s_snow_mt_entrances[5];
+extern ObjSubTable s_snow_mt_obj_sub_tables[10];
+extern ObjSubTable s_snow_mt_area0_obj_sub_tables[11];
+extern PathNode s_snow_mt_path_nodes[28];
+extern CLPSBlock288 s_snow_mt_clps;
+extern SimpleEntry s_snow_mt_area0_simple_objects[63];
+extern StandardEntry s_snow_mt_area0_objects[48];
 
-char sSnowMtArea0TexAnimMaterialName[] = "mat_water";
+char s_snow_mt_area0_tex_anim_material_name[] = "mat_water";
 
-CLPS_Block288 sSnowMtClps = {
+CLPSBlock288 s_snow_mt_clps = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0020,
@@ -67,23 +67,23 @@ CLPS_Block288 sSnowMtClps = {
      CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 
-StandardEntry sSnowMtArea0Star6Objects[2] = {
+StandardEntry s_snow_mt_area0_star6_objects[2] = {
     {0x00a2, (s16)0xeffc, (s16)0xfb3c, 0x06fe, 0x0000, (s16)0xc000, 0x0000, 0xffff},
     {0x000f, 0x1460, (s16)0xee6c, 0x01ec, 0x0000, 0x4000, 0x0000, 0xf1f0},
 };
 
-StandardEntry sSnowMtArea0Star5Objects[3] = {
+StandardEntry s_snow_mt_area0_star5_objects[3] = {
     {0x000f, 0x1460, (s16)0xee6c, 0x01ec, 0x0000, 0x4000, 0x0000, 0xf1f0},
     {0x00a4, 0x09c4, 0x0a96, (s16)0xfbe6, 0x0000, 0x0000, 0x0000, 0x0002},
     {0x00a3, (s16)0xeffc, (s16)0xfb3c, 0x06fe, 0x0000, (s16)0xc000, 0x0000, 0x0005},
 };
 
-StandardEntry sSnowMtArea0Star7Objects[2] = {
+StandardEntry s_snow_mt_area0_star7_objects[2] = {
     {0x00a2, (s16)0xeffc, (s16)0xfb3c, 0x06fe, 0x0000, (s16)0xc000, 0x0000, 0xffff},
     {0x000f, 0x1460, (s16)0xee6c, 0x01ec, 0x0000, 0x4000, 0x0000, 0xf1f0},
 };
 
-const fx32 sSnowMtArea0TexAnimTranslations[91] = {
+const fx32 s_snow_mt_area0_tex_anim_translations[91] = {
     0x00000009, 0x00000036, 0x00000064, 0x00000091, 0x000000bf, 0x000000ec, 0x0000011a, 0x00000147,
     0x00000174, 0x000001a2, 0x000001cf, 0x000001fd, 0x0000022a, 0x00000257, 0x00000285, 0x000002b2,
     0x000002e0, 0x0000030d, 0x0000033a, 0x00000368, 0x00000395, 0x000003c3, 0x000003f0, 0x0000041e,
@@ -97,22 +97,22 @@ const fx32 sSnowMtArea0TexAnimTranslations[91] = {
     0x00000e3a, 0x00000e67, 0x00000e95, 0x00000ec2, 0x00000ef0, 0x00000f1d, 0x00000f4a, 0x00000f78,
     0x00000fa5, 0x00000fd3, 0x00001000};
 
-ObjTable sSnowMtArea0ObjTable = {0x000b, {0x00, 0x00}, (void *)&sSnowMtArea0ObjSubTables};
+ObjTable s_snow_mt_area0_obj_table = {0x000b, {0x00, 0x00}, (void *)&s_snow_mt_area0_obj_sub_tables};
 
-ObjSubTable sSnowMtObjSubTables[10] = {
-    {LVL_OBJ_PATH_NODE, 28, {0, 0}, (void *)&sSnowMtPathNodes},
-    {LVL_OBJ_PATH, 4, {0, 0}, (void *)&sSnowMtPaths},
-    {LVL_OBJ_VIEW, 4, {0, 0}, (void *)&sSnowMtViews},
-    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, (void *)&sSnowMtMinimapTiles},
-    {LVL_OBJ_ENTRANCE, 5, {0, 0}, (void *)&sSnowMtEntrances},
-    {LVL_OBJ_TELEPORT_SOURCE, 2, {0, 0}, (void *)&sSnowMtTeleportSources},
-    {LVL_OBJ_TELEPORT_DEST, 2, {0, 0}, (void *)&sSnowMtTeleportDests},
-    {LVL_OBJ_DOOR, 1, {0, 0}, (void *)&sSnowMtDoors},
-    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, (void *)&sSnowMtStarCamera},
-    {LVL_OBJ_EXIT, 1, {0, 0}, (void *)&sSnowMtExits},
+ObjSubTable s_snow_mt_obj_sub_tables[10] = {
+    {LVL_OBJ_PATH_NODE, 28, {0, 0}, (void *)&s_snow_mt_path_nodes},
+    {LVL_OBJ_PATH, 4, {0, 0}, (void *)&s_snow_mt_paths},
+    {LVL_OBJ_VIEW, 4, {0, 0}, (void *)&s_snow_mt_views},
+    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, (void *)&s_snow_mt_minimap_tiles},
+    {LVL_OBJ_ENTRANCE, 5, {0, 0}, (void *)&s_snow_mt_entrances},
+    {LVL_OBJ_TELEPORT_SOURCE, 2, {0, 0}, (void *)&s_snow_mt_teleport_sources},
+    {LVL_OBJ_TELEPORT_DEST, 2, {0, 0}, (void *)&s_snow_mt_teleport_dests},
+    {LVL_OBJ_DOOR, 1, {0, 0}, (void *)&s_snow_mt_doors},
+    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, (void *)&s_snow_mt_star_camera},
+    {LVL_OBJ_EXIT, 1, {0, 0}, (void *)&s_snow_mt_exits},
 };
 
-SimpleEntry sSnowMtArea0SimpleObjects[63] = {
+SimpleEntry s_snow_mt_area0_simple_objects[63] = {
     {0x5e29, (s16)0xf941, 0x09c4, (s16)0xf929},
     {0x5e29, (s16)0xfe23, 0x09c4, (s16)0xf735},
     {0xe225, (s16)0xff4c, 0x0bb8, (s16)0xfa60},
@@ -178,20 +178,20 @@ SimpleEntry sSnowMtArea0SimpleObjects[63] = {
     {0x8226, 0x04c4, (s16)0xf128, 0x14e8},
 };
 
-BTA_File sSnowMtArea0TexAnim = {0x005b,
+BTAFile s_snow_mt_area0_tex_anim = {0x005b,
                                 0x0000,
-                                (fx32 *)&sSnowMtArea0TexAnimScales,
-                                (u16 *)&sSnowMtArea0TexAnimRotations,
-                                (fx32 *)&sSnowMtArea0TexAnimTranslations,
+                                (fx32 *)&s_snow_mt_area0_tex_anim_scales,
+                                (u16 *)&s_snow_mt_area0_tex_anim_rotations,
+                                (fx32 *)&s_snow_mt_area0_tex_anim_translations,
                                 0x0001,
                                 0x0000,
-                                (BTAMaterialRecord *)&sSnowMtArea0TexAnimMaterials};
+                                (BTAMaterialRecord *)&s_snow_mt_area0_tex_anim_materials};
 
-SimpleEntry sSnowMtArea0Star5SimpleObjects[1] = {
+SimpleEntry s_snow_mt_area0_star5_simple_objects[1] = {
     {0x4a3f, (s16)0xee6c, (s16)0xfaed, 0x0672},
 };
 
-StandardEntry sSnowMtArea0Objects[48] = {
+StandardEntry s_snow_mt_area0_objects[48] = {
     {0x00e5, 0x0225, (s16)0xef02, 0x1880, 0x0000, 0x0000, 0x0000, 0x0001},
     {0x004c, (s16)0xf6a0, 0x0ab2, (s16)0xfc7c, (s16)0xffff, (s16)0x8000, 0x0000, 0x047e},
     {0x004c, (s16)0xfc18, 0x09c4, (s16)0xf8f8, (s16)0xffff, (s16)0xc000, 0x0000, 0x0480},
@@ -242,31 +242,31 @@ StandardEntry sSnowMtArea0Objects[48] = {
     {0x00bc, 0x0b92, (s16)0xee18, 0x006f, 0x0000, 0x3555, 0x0000, 0xffff},
 };
 
-const BTAMaterialRecord sSnowMtArea0TexAnimMaterials[1] = {{0xffff,
+const BTAMaterialRecord s_snow_mt_area0_tex_anim_materials[1] = {{0xffff,
                                                    0x0000,
-                                                   (char *)&sSnowMtArea0TexAnimMaterialName,
+                                                   (char *)&s_snow_mt_area0_tex_anim_material_name,
                                                    {0x0001, 0x0000},
                                                    {0x0001, 0x0000},
                                                    {0x0001, 0x0000},
                                                    {0x005b, 0x0000},
                                                    {0x005b, 0x0000}}};
 
-StandardEntry sSnowMtArea0Star1Objects[3] = {
+StandardEntry s_snow_mt_area0_star1_objects[3] = {
     {0x000f, 0x1460, (s16)0xee6c, 0x01ec, 0x0000, 0x4000, 0x0000, 0xf1f0},
     {0x0134, 0x0a28, (s16)0xee6c, 0x10cc, 0x0000, 0x0000, 0x0000, 0xff01},
     {0x00a2, (s16)0xeffc, (s16)0xfb3c, 0x06fe, 0x0000, (s16)0xc000, 0x0000, 0xffff},
 };
 
-DoorEntry sSnowMtDoors[1] = {
+DoorEntry s_snow_mt_doors[1] = {
     {0x0990, (s16)0xee6c, 0x1027, (s16)0xa000, 0x0000, 0x0008},
 };
 
-ExitEntry sSnowMtExits[1] = {
+ExitEntry s_snow_mt_exits[1] = {
     {(s16)0xff4f, 0x0b86, (s16)0xfaba, (s16)0xc000, 0x0000,
      {SUBLEVEL_SNOW_SLIDER, 0x00, 0xff, 0x11}},
 };
 
-PathNode sSnowMtPathNodes[28] = {
+PathNode s_snow_mt_path_nodes[28] = {
     {(s16)0xfaba, (s16)0xf9c1, 0x1180},
     {(s16)0xf3b2, (s16)0xfa1f, 0x0f32},
     {0x0226, (s16)0xef02, 0x1881},
@@ -297,66 +297,66 @@ PathNode sSnowMtPathNodes[28] = {
     {(s16)0xfb69, (s16)0xf9c9, 0x11a5},
 };
 
-TeleportSourceEntry sSnowMtTeleportDests[2] = {
+TeleportSourceEntry s_snow_mt_teleport_dests[2] = {
     {0x0c80, (s16)0xee18, (s16)0xff6a, 0x0040},
     {(s16)0xf8c6, 0x0aca, (s16)0xfe70, 0x00c0},
 };
 
-ObjTable sSnowMtObjTable = {0x000a, {0x00, 0x00}, (void *)&sSnowMtObjSubTables};
+ObjTable s_snow_mt_obj_table = {0x000a, {0x00, 0x00}, (void *)&s_snow_mt_obj_sub_tables};
 
-SimpleEntry sSnowMtArea0Star1SimpleObjects[1] = {
+SimpleEntry s_snow_mt_area0_star1_simple_objects[1] = {
     {0x423f, 0x0992, (s16)0xeed0, 0x1612},
 };
 
-ViewEntry sSnowMtViews[4] = {
+ViewEntry s_snow_mt_views[4] = {
     {0x00, 0xff, 0x0000, 0x1770, 0x0000, {0x00, 0x00}, 0x0000, 0x0000},
     {0x02, 0xff, (s16)0xf542, 0x0bb8, (s16)0xf31c, {0x00, 0x00}, 0x271c, 0x0000},
     {0x07, 0xff, (s16)0xffce, 0x05d2, (s16)0xff6a, {0x00, 0x00}, 0x0000, 0x0000},
     {0x02, 0xff, 0x0edc, (s16)0xefbd, 0x135c, {0x00, 0x00}, (s16)0xaaab, 0x0000},
 };
 
-u32 sSnowMtStarCamera[1] = {0x00100114};
+u32 s_snow_mt_star_camera[1] = {0x00100114};
 
-CLPS_Block sObjSmLiftClps = {
+CLPSBlock s_obj_sm_lift_clps = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0002,
     {{CLPS_W0(0, 0, 5, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 5, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY},
 };
 
-StandardEntry sSnowMtArea0Star2Objects[4] = {
+StandardEntry s_snow_mt_area0_star2_objects[4] = {
     {0x0014, (s16)0xfda9, 0x09c4, (s16)0xf67a, 0x00ff, (s16)0xc000, 0x0000, 0x0b26},
     {0x00fe, 0x132c, (s16)0xee6c, 0x0492, 0x0000, (s16)0x8000, 0x0000, 0x0004},
     {0x00a2, (s16)0xeffc, (s16)0xfb3c, 0x06fe, 0x0000, (s16)0xc000, 0x0000, 0xffff},
     {0x000f, 0x1460, (s16)0xee6c, 0x01ec, 0x0000, 0x4000, 0x0000, 0xf2f0},
 };
 
-u16 sSnowMtMinimapTiles[1] = {0x07be};
+u16 s_snow_mt_minimap_tiles[1] = {0x07be};
 
-FogEntry sSnowMtTeleportSources[2] = {
+FogEntry s_snow_mt_teleport_sources[2] = {
     {0xc6, {0xf8, 0xca, 0x0a}, 0xfe84, 0x0002},
     {0x94, {0x0c, 0x08, 0xee}, 0xff6a, 0x1002},
 };
 
-LevelRec sSnowMtLevelInfo = {(struct CLPS_Block *)&sSnowMtClps,
-                                (struct ObjTable *)&sSnowMtObjTable,
+LevelRec s_snow_mt_level_info = {(struct CLPSBlock *)&s_snow_mt_clps,
+                                (struct ObjTable *)&s_snow_mt_obj_table,
                                 ASSET_SNOW_MT_ALL_BMD,
                                 ASSET_SNOW_MT_KCL,
                                 ASSET_SNOW_MT_ICG_BIN,
                                 ASSET_SNOW_MT_ICL_BIN,
-                                (struct Area *)&sSnowMtAreas,
+                                (struct Area *)&s_snow_mt_areas,
                                 0x01,
                                 0x00,
                                 0x0578,
                                 0x0000004f};
 
-StandardEntry sSnowMtArea0Star4Objects[3] = {
+StandardEntry s_snow_mt_area0_star4_objects[3] = {
     {0x00a2, (s16)0xeffc, (s16)0xfb3c, 0x06fe, 0x0000, (s16)0xc000, 0x0000, 0xffff},
     {0x000f, 0x1460, (s16)0xee6c, 0x01ec, 0x0000, 0x4000, 0x0000, 0xf1f0},
     {0x0014, (s16)0xf31c, (s16)0xfb32, (s16)0xf894, 0x0003, (s16)0xa000, 0x0000, 0xffff},
 };
 
-StandardEntry sSnowMtEntrances[5] = {
+StandardEntry s_snow_mt_entrances[5] = {
     {0x0000, (s16)0xf9c0, 0x1068, (s16)0xf63c, 0x0000, 0x4000, 0x0000, 0x0508},
     {0x0000, (s16)0xf9c0, 0x09c4, (s16)0xf704, 0x0000, 0x4000, 0x0000, 0x0008},
     {0x0000, (s16)0xf9c0, 0x09c4, (s16)0xf7cc, 0x0000, 0x4000, 0x0000, 0x0008},
@@ -364,33 +364,33 @@ StandardEntry sSnowMtEntrances[5] = {
     {0x0000, 0x0a28, (s16)0xee6c, 0x10cc, 0x0000, 0x2000, 0x0000, 0x0018},
 };
 
-const fx32 sSnowMtArea0TexAnimScales[1] = {0x00001000};
+const fx32 s_snow_mt_area0_tex_anim_scales[1] = {0x00001000};
 
-StandardEntry sSnowMtArea0Star3Objects[2] = {
+StandardEntry s_snow_mt_area0_star3_objects[2] = {
     {0x00a2, (s16)0xeffc, (s16)0xfb3c, 0x06fe, 0x0000, (s16)0xc000, 0x0000, 0xffff},
     {0x000f, 0x1460, (s16)0xee6c, 0x01ec, 0x0000, 0x4000, 0x0000, 0xf1f0},
 };
 
-ObjSubTable sSnowMtArea0ObjSubTables[11] = {
-    {LVL_OBJ_STANDARD, 48, {0, 0}, (void *)&sSnowMtArea0Objects},
-    {LVL_OBJ_SIMPLE, 63, {0, 0}, (void *)&sSnowMtArea0SimpleObjects},
-    {LVL_OBJ_STAR(1) | LVL_OBJ_STANDARD, 3, {0, 0}, (void *)&sSnowMtArea0Star1Objects},
-    {LVL_OBJ_STAR(1) | LVL_OBJ_SIMPLE, 1, {0, 0}, (void *)&sSnowMtArea0Star1SimpleObjects},
-    {LVL_OBJ_STAR(2) | LVL_OBJ_STANDARD, 4, {0, 0}, (void *)&sSnowMtArea0Star2Objects},
-    {LVL_OBJ_STAR(3) | LVL_OBJ_STANDARD, 2, {0, 0}, (void *)&sSnowMtArea0Star3Objects},
-    {LVL_OBJ_STAR(4) | LVL_OBJ_STANDARD, 3, {0, 0}, (void *)&sSnowMtArea0Star4Objects},
-    {LVL_OBJ_STAR(5) | LVL_OBJ_STANDARD, 3, {0, 0}, (void *)&sSnowMtArea0Star5Objects},
-    {LVL_OBJ_STAR(5) | LVL_OBJ_SIMPLE, 1, {0, 0}, (void *)&sSnowMtArea0Star5SimpleObjects},
-    {LVL_OBJ_STAR(6) | LVL_OBJ_STANDARD, 2, {0, 0}, (void *)&sSnowMtArea0Star6Objects},
-    {LVL_OBJ_STAR(7) | LVL_OBJ_STANDARD, 2, {0, 0}, (void *)&sSnowMtArea0Star7Objects},
+ObjSubTable s_snow_mt_area0_obj_sub_tables[11] = {
+    {LVL_OBJ_STANDARD, 48, {0, 0}, (void *)&s_snow_mt_area0_objects},
+    {LVL_OBJ_SIMPLE, 63, {0, 0}, (void *)&s_snow_mt_area0_simple_objects},
+    {LVL_OBJ_STAR(1) | LVL_OBJ_STANDARD, 3, {0, 0}, (void *)&s_snow_mt_area0_star1_objects},
+    {LVL_OBJ_STAR(1) | LVL_OBJ_SIMPLE, 1, {0, 0}, (void *)&s_snow_mt_area0_star1_simple_objects},
+    {LVL_OBJ_STAR(2) | LVL_OBJ_STANDARD, 4, {0, 0}, (void *)&s_snow_mt_area0_star2_objects},
+    {LVL_OBJ_STAR(3) | LVL_OBJ_STANDARD, 2, {0, 0}, (void *)&s_snow_mt_area0_star3_objects},
+    {LVL_OBJ_STAR(4) | LVL_OBJ_STANDARD, 3, {0, 0}, (void *)&s_snow_mt_area0_star4_objects},
+    {LVL_OBJ_STAR(5) | LVL_OBJ_STANDARD, 3, {0, 0}, (void *)&s_snow_mt_area0_star5_objects},
+    {LVL_OBJ_STAR(5) | LVL_OBJ_SIMPLE, 1, {0, 0}, (void *)&s_snow_mt_area0_star5_simple_objects},
+    {LVL_OBJ_STAR(6) | LVL_OBJ_STANDARD, 2, {0, 0}, (void *)&s_snow_mt_area0_star6_objects},
+    {LVL_OBJ_STAR(7) | LVL_OBJ_STANDARD, 2, {0, 0}, (void *)&s_snow_mt_area0_star7_objects},
 };
 
-Area sSnowMtAreas[1] = {
-    {(struct ObjTable *)&sSnowMtArea0ObjTable, (void *)&sSnowMtArea0TexAnim, 0, {0x00, 0x7c, 0x15}}};
+Area s_snow_mt_areas[1] = {
+    {(struct ObjTable *)&s_snow_mt_area0_obj_table, (void *)&s_snow_mt_area0_tex_anim, 0, {0x00, 0x7c, 0x15}}};
 
-const u16 sSnowMtArea0TexAnimRotations[1] = {0x0000};
+const u16 s_snow_mt_area0_tex_anim_rotations[1] = {0x0000};
 
-struct PathDef sSnowMtPaths[4] = {
+struct PathDef s_snow_mt_paths[4] = {
     {0x0000, 0x02, 0xff, 0xff, 0x7f},
     {0x0002, 0x05, 0xff, 0xff, 0x7f},
     {0x0007, 0x13, 0xff, 0xff, 0x7f},

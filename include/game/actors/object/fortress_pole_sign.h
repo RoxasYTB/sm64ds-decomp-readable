@@ -6,17 +6,17 @@
 #include "engine/model/model_simple.h"
 
 struct daObjBkBillboard_c : dActor_c {
-    dExtSimpleModel_c mModel;
+    dExtSimpleModel_c m_model;
 
     virtual ~daObjBkBillboard_c() {}
 
-    virtual s32 InitResources();
-    virtual s32 CleanupResources();
+    virtual s32 init_resources();
+    virtual s32 cleanup_resources();
     virtual s32 Render();
 
-    void UpdateModelMatrix();
+    void update_model_matrix();
 };
 
-typedef char daObjBkBillboard_c_size_must_be_0x124[sizeof(daObjBkBillboard_c) == 0x124 ? 1 : -1];
+typedef char DaObjBkBillboardCSizeMustBe0x124[sizeof(daObjBkBillboard_c) == 0x124 ? 1 : -1];
 
 #endif

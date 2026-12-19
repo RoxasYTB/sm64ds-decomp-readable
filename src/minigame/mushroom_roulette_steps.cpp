@@ -1,4 +1,4 @@
-enum dScMgRoulette_c_AssetId {
+enum DScMgRouletteCAssetId {
     ASSET_D_2D_MG_BG_ROULETTE_NCG_BIN = 0x006f,
     ASSET_D_2D_MG_BG_ROULETTE_NCL_BIN = 0x0070,
     ASSET_D_2D_MG_BG_ROULETTE_NSC_BIN = 0x0071,
@@ -121,24 +121,24 @@ enum dScMgRoulette_c_AssetId {
 
 #define ROULETTE_NO_TILE 37
 
-void *dScMgRoulette_c_classInit(void);
-BaseSpawnInfo<void> g_profile_MG_ROULETTE = {dScMgRoulette_c_classInit, 0x17f, 0x17f};
+void *d_sc_mg_roulette_c_class_init(void);
+BaseSpawnInfo<void> g_profile_mg_roulette = {d_sc_mg_roulette_c_class_init, 0x17f, 0x17f};
 
 typedef struct {
     short v[12];
-} ShortTbl12;
+} short_tbl12;
 
 struct RouletteStrip {
     RouletteRacer *racers[5];
-    s16 payoutIndex;  
+    s16 payout_index;  
     s16 count;
 };
-typedef char RouletteStrip_size_must_be_0x18[sizeof(RouletteStrip) == 0x18 ? 1 : -1];
+typedef char RouletteStripSizeMustBe0x18[sizeof(RouletteStrip) == 0x18 ? 1 : -1];
 
-#define SCENE_BONUS ((gMgScene != 0) \
-                        ? gMgScene->mCredits : 0)
+#define SCENE_BONUS ((g_mg_scene != 0) \
+                        ? g_mg_scene->m_credits : 0)
 
-Vector2 sRouletteTiles[37] = {
+Vector2 s_roulette_tiles[37] = {
     Vector2(0x70000, 0x24000), Vector2(0xa0000, 0x24000), Vector2(0xd0000, 0x24000),
     Vector2(0x70000, 0x4c000), Vector2(0xa0000, 0x4c000), Vector2(0xd0000, 0x4c000),
     Vector2(0x70000, 0x74000), Vector2(0xa0000, 0x74000), Vector2(0xd0000, 0x74000),
@@ -155,349 +155,349 @@ Vector2 sRouletteTiles[37] = {
 };
 
 extern "C" {
-int GetGameLanguage(void);
-void Hud_RenderSprite(OamAttr *a0, int a1, int a2, int a3, int a4);
-void RenderOamBothScreens(void *a0, int a1, int a2, int a3, int a4, Matrix2x2 *a5);
-void *LoadFile(int id);
-void DecompressLZ16(void *src, void *dst);
-void Ov004_Deallocate(void *p);
-void FreeGfxSlotsById(int a);
+int get_game_language(void);
+void hud_render_sprite(OamAttr *a0, int a1, int a2, int a3, int a4);
+void render_oam_both_screens(void *a0, int a1, int a2, int a3, int a4, Matrix2x2 *a5);
+void *load_file(int id);
+void decompress_lz16(void *src, void *dst);
+void ov004_deallocate(void *p);
+void free_gfx_slots_by_id(int a);
 
-void *Ov004_LoadFile(int id);
-void Mg_LoseCredits(int c);
-void Mg_GainCredits(int c);
-void Mg_DrawNumberRotated(int, int, int, int, int, int, u16);
+void *ov004_load_file(int id);
+void mg_lose_credits(int c);
+void mg_gain_credits(int c);
+void mg_draw_number_rotated(int, int, int, int, int, int, u16);
 
-int sRouletteResultsTimer;
-int sRouletteResultIndex = -1;
-char sRouletteCameraPresetFov[8] = {0x00, 0x08, 0x00, 0x08, 0x00, 0x10, 0x00, 0x00};
-RouletteStrip *sRouletteStrips[4];
-void *sRouletteLandedRacer;
-extern int gGlobalTimer;
+int s_roulette_results_timer;
+int s_roulette_result_index = -1;
+char s_roulette_camera_preset_fov[8] = {0x00, 0x08, 0x00, 0x08, 0x00, 0x10, 0x00, 0x00};
+RouletteStrip *s_roulette_strips[4];
+void *s_roulette_landed_racer;
+extern int g_global_timer;
 
-extern const s32 sRouletteStripSpriteBase[4] = {
+extern const s32 s_roulette_strip_sprite_base[4] = {
     0,
     2,
     6,
     8,
 };
-extern OamAttr *sRouletteStripSprites[];
-extern OamAttr **sRouletteTextSpritesByLanguage[];
-extern const int sRoulettePayoutMultipliers[4] = {
+extern OamAttr *s_roulette_strip_sprites[];
+extern OamAttr **s_roulette_text_sprites_by_language[];
+extern const int s_roulette_payout_multipliers[4] = {
     12,
     6,
     3,
     2,
 };
-extern OamAttr *sRouletteRacerSprites;
+extern OamAttr *s_roulette_racer_sprites;
 
-static inline int Roulette_IsSingleTile(int tile) {
+static inline int roulette_is_single_tile(int tile) {
     return tile <= ROULETTE_NUM_NUMBERS - 1;
 }
 
-static inline int Roulette_IsPairTile(int tile) {
+static inline int roulette_is_pair_tile(int tile) {
     return tile >= ROULETTE_PAIR_FIRST && tile <= ROULETTE_PAIR_LAST;
 }
 
-static inline int Roulette_IsQuadTile(int tile) {
+static inline int roulette_is_quad_tile(int tile) {
     return tile >= ROULETTE_QUAD_FIRST && tile <= ROULETTE_QUAD_LAST;
 }
 
-extern ShortTbl12 sRouletteSlowStops;
+extern short_tbl12 s_roulette_slow_stops;
 
-extern const short sRouletteStopTiles[12] = {
+extern const short s_roulette_stop_tiles[12] = {
     2, 9, 5, 6, 4, 8, 1, 10, 3, 11, 0, 7,
 };
 
-extern const int sRouletteTileBounds[7] = {
+extern const int s_roulette_tile_bounds[7] = {
     0x38, 0x58, 0x80, 0x90, 0xb0, 0xc0, 0xe8,
 };
-extern const int sRouletteRowEdgesY[8] = {
+extern const int s_roulette_row_edges_y[8] = {
     0x10, 0x30, 0x40, 0x58, 0x68, 0x80, 0x90, 0xb0,
 };
-extern const short sRouletteQuadNumbers[6][4] = {
+extern const short s_roulette_quad_numbers[6][4] = {
     {0, 1, 3, 4}, {1, 2, 4, 5}, {3, 4, 6, 7}, {4, 5, 7, 8}, {6, 7, 9, 10}, {7, 8, 10, 11},
 };
-extern const short sRoulettePairNumbers[17][2] = {
+extern const short s_roulette_pair_numbers[17][2] = {
     {0, 1}, {1, 2}, {3, 4}, {4, 5}, {6, 7}, {7, 8}, {9, 10}, {10, 11}, {0, 3},
     {1, 4}, {2, 5}, {3, 6}, {4, 7}, {5, 8}, {6, 9}, {7, 10}, {8, 11},
 };
-extern s32 sMgCoinRiseFrames;
-extern u16 gMgCoinsStatus;
-extern u8 gMainScreenLayers;
-extern u8 gSubScreenLayers;
+extern s32 s_mg_coin_rise_frames;
+extern u16 g_mg_coins_status;
+extern u8 g_main_screen_layers;
+extern u8 g_sub_screen_layers;
 }
-int Sound_PlayIfNotActive(int a, int b, int c, short d);
-void MgCoins_StartPayout(int);
-void MgCoins_Update(void);
-void MgCoins_Reset(void);
-void RouletteResults_Draw(void);
-void RouletteStrip_AddRacer(RouletteStrip *strip, RouletteRacer *racer);
-void RouletteStrip_Reset(RouletteStrip *strip);
-void RouletteBoard_Update(RouletteBoard *board);
-int RouletteBoard_LoadModels(RouletteBoard *);
-void RouletteBoard_StartSpin(RouletteBoard *);
-void RouletteBoard_Draw(RouletteBoard *);
-void RouletteBoard_StartSlowdown(RouletteBoard *board);
-void RouletteBoard_SetStateSpin(RouletteBoard *board);
-int RouletteBoard_FreeModels(RouletteBoard *board);
-short Roulette_TileAt(int x, int y);
-int RouletteRacer_GetPayout(RouletteRacer *racer, int tile);
-void RouletteRacer_CheckLandingB(RouletteRacer *racer);
-int RouletteRacer_CheckLandingA(RouletteRacer *racer);
-void RouletteRacer_Update(RouletteRacer *racer);
-void RouletteRacer_Release(RouletteRacer *racer);
-void RouletteRacer_Draw(RouletteRacer *);
-void RouletteRacer_Init(RouletteRacer *racer);
-void RouletteRacer_PlaceAtStart(RouletteRacer *racer);
-void RouletteRacer_MoveToTile(RouletteRacer *racer, int tile);
-void RouletteRacer_SetTarget(RouletteRacer *racer, Vector2 *target);
-void RouletteRacer_SetVelocityToward(RouletteRacer *racer, Vector2 *target, int scale);
-void RouletteRacer_AimAt(RouletteRacer *racer, Vector2 *target);
-void RouletteStrip_DrawRacers(RouletteStrip *strip);
-void RouletteStrip_Draw(RouletteStrip *strip, int y);
+int sound_play_if_not_active(int a, int b, int c, short d);
+void mg_coins_start_payout(int);
+void mg_coins_update(void);
+void mg_coins_reset(void);
+void roulette_results_draw(void);
+void roulette_strip_add_racer(RouletteStrip *strip, RouletteRacer *racer);
+void roulette_strip_reset(RouletteStrip *strip);
+void roulette_board_update(RouletteBoard *board);
+int roulette_board_load_models(RouletteBoard *);
+void roulette_board_start_spin(RouletteBoard *);
+void roulette_board_draw(RouletteBoard *);
+void roulette_board_start_slowdown(RouletteBoard *board);
+void roulette_board_set_state_spin(RouletteBoard *board);
+int roulette_board_free_models(RouletteBoard *board);
+short roulette_tile_at(int x, int y);
+int roulette_racer_get_payout(RouletteRacer *racer, int tile);
+void roulette_racer_check_landing_b(RouletteRacer *racer);
+int roulette_racer_check_landing_a(RouletteRacer *racer);
+void roulette_racer_update(RouletteRacer *racer);
+void roulette_racer_release(RouletteRacer *racer);
+void roulette_racer_draw(RouletteRacer *);
+void roulette_racer_init(RouletteRacer *racer);
+void roulette_racer_place_at_start(RouletteRacer *racer);
+void roulette_racer_move_to_tile(RouletteRacer *racer, int tile);
+void roulette_racer_set_target(RouletteRacer *racer, Vector2 *target);
+void roulette_racer_set_velocity_toward(RouletteRacer *racer, Vector2 *target, int scale);
+void roulette_racer_aim_at(RouletteRacer *racer, Vector2 *target);
+void roulette_strip_draw_racers(RouletteStrip *strip);
+void roulette_strip_draw(RouletteStrip *strip, int y);
 
-s32 dScMgRoulette_c::InitResources() {
-    void *bgChars, *bgMap, *file, *pltt;
+s32 dScMgRoulette_c::init_resources() {
+    void *bg_chars, *bg_map, *file, *pltt;
 
-    Mg_SetTopScreenYOffset(ROULETTE_TOP_SCREEN_Y_OFFSET);
+    mg_set_top_screen_y_offset(ROULETTE_TOP_SCREEN_Y_OFFSET);
 
     G2S_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x2000,
                           GX_BG_CHARBASE_0x04000);
     G2S_SetBG0Control(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x2800,
                       GX_BG_CHARBASE_0x04000, GX_BG_EXTPLTT_01);
 
-    bgChars = LoadFile(ASSET_D_2D_MG_BG_ROULETTE_NCG_BIN);
-    bgMap = LoadFile(ASSET_D_2D_MG_BG_ROULETTE_NSC_BIN);
-    file = LoadFile(ASSET_D_2D_YAKU_NSC_BIN);
-    pltt = LoadFile(ASSET_D_2D_MG_BG_ROULETTE_NCL_BIN);
-    DecompressLZ16(bgChars, G2S_GetBG2CharPtr());
-    DecompressLZ16(bgMap, G2S_GetBG2ScrPtr());
-    DecompressLZ16(file, G2S_GetBG0ScrPtr());
+    bg_chars = load_file(ASSET_D_2D_MG_BG_ROULETTE_NCG_BIN);
+    bg_map = load_file(ASSET_D_2D_MG_BG_ROULETTE_NSC_BIN);
+    file = load_file(ASSET_D_2D_YAKU_NSC_BIN);
+    pltt = load_file(ASSET_D_2D_MG_BG_ROULETTE_NCL_BIN);
+    decompress_lz16(bg_chars, G2S_GetBG2CharPtr());
+    decompress_lz16(bg_map, G2S_GetBG2ScrPtr());
+    decompress_lz16(file, G2S_GetBG0ScrPtr());
     GXS_LoadBGPltt(pltt, ROULETTE_SUB_PLTT_OFFSET, ROULETTE_SUB_PLTT_BYTES);
-    Deallocate(bgChars);
-    Deallocate(bgMap);
-    Deallocate(file);
-    Deallocate(pltt);
+    deallocate(bg_chars);
+    deallocate(bg_map);
+    deallocate(file);
+    deallocate(pltt);
 
     G2S_BG0Mosaic(0);
     G2S_BG2Mosaic(0);
-    SetSubBg0Offset(0, 0);
-    SetSubBg2Offset(0, 0);
+    set_sub_bg0_offset(0, 0);
+    set_sub_bg2_offset(0, 0);
     G2S_SetBG0Priority(ROULETTE_SUB_BG_PRIORITY);
     G2S_SetBG2Priority(ROULETTE_SUB_BG_PRIORITY);
 
-    file = LoadFile(ASSET_D_2D_MG_ROULETTE_NCG_BIN);
-    pltt = LoadFile(ASSET_D_2D_MG_ROULETTE_NCL_BIN);
-    DecompressLZ16(file, G2_GetOBJCharPtr());
-    DecompressLZ16(file, G2S_GetOBJCharPtr());
+    file = load_file(ASSET_D_2D_MG_ROULETTE_NCG_BIN);
+    pltt = load_file(ASSET_D_2D_MG_ROULETTE_NCL_BIN);
+    decompress_lz16(file, G2_GetOBJCharPtr());
+    decompress_lz16(file, G2S_GetOBJCharPtr());
     GX_LoadOBJPltt(pltt, 0, ROULETTE_OBJ_PLTT_BYTES);
     GXS_LoadOBJPltt(pltt, 0, ROULETTE_OBJ_PLTT_BYTES);
-    Deallocate(file);
-    Deallocate(pltt);
+    deallocate(file);
+    deallocate(pltt);
 
-    gMainScreenLayers = DISPLAY_LAYER_BG0 | DISPLAY_LAYER_OBJ;
-    gSubScreenLayers = DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_OBJ;
+    g_main_screen_layers = DISPLAY_LAYER_BG0 | DISPLAY_LAYER_OBJ;
+    g_sub_screen_layers = DISPLAY_LAYER_BG0 | DISPLAY_LAYER_BG2 | DISPLAY_LAYER_OBJ;
     G2_SetBG0Priority(1);
 
-    Camera_InitDealerView(&mCamera);
-    if (mDealer.Load() == 0)
+    camera_init_dealer_view(&m_camera);
+    if (m_dealer.Load() == 0)
         return 0;
-    if (RouletteBoard_LoadModels(&mBoard) == 0)
+    if (roulette_board_load_models(&m_board) == 0)
         return 0;
 
-    mCredits = Mg_GetSavedRecord0();
-    mCreditsShown = mCredits;
-    Mg_PlaceBannersOnTopScreen();
-    RouletteStrip_LinkAll((char *)mMeter);
-    StartRound(-1);
+    m_credits = mg_get_saved_record0();
+    m_credits_shown = m_credits;
+    mg_place_banners_on_top_screen();
+    roulette_strip_link_all((char *)m_meter);
+    start_round(-1);
     return 1;
 }
 
-static inline int IsSpinStopped(const RouletteBoard &board) {
-    return board.mSpinSpeed == 0;
+static inline int is_spin_stopped(const RouletteBoard &board) {
+    return board.m_spin_speed == 0;
 }
 
 s32 dScMgRoulette_c::Behavior() {
-    switch (mPhase) {
+    switch (m_phase) {
     case 0:
         break;
     case 1:
-        if (mDealer.IsAnimDone() != 0) {
-            if (mBoard.mRollSound == 0) {
-                mBoard.mRollSound = 1;
+        if (m_dealer.is_anim_done() != 0) {
+            if (m_board.m_roll_sound == 0) {
+                m_board.m_roll_sound = 1;
             }
         }
-        if (mPromptBlinkCount == 0) {
-            mPromptEnabled = 1;
-            mPromptBlinkCount = 1;
-            mPromptBlinkTimer = 0;
+        if (m_prompt_blink_count == 0) {
+            m_prompt_enabled = 1;
+            m_prompt_blink_count = 1;
+            m_prompt_blink_timer = 0;
         }
-        if (mDealer.IsAnimDone() != 0) {
-            mPhaseTimer -= 1;
-            if (mPhaseTimer == 0) {
-                mCameraPreset = 1;
-                if (mDealIndex < mRacerCount) {
-                    Vector2 dealPos;
-                    int dealY;
+        if (m_dealer.is_anim_done() != 0) {
+            m_phase_timer -= 1;
+            if (m_phase_timer == 0) {
+                m_camera_preset = 1;
+                if (m_deal_index < m_racer_count) {
+                    Vector2 deal_pos;
+                    int deal_y;
 
-                    dealY = (int)(0 - (mDealIndex << 16)) + FX32_CONST(128);
-                    dealPos.x = FX32_CONST(32);
-                    dealPos.y = dealY;
-                    RouletteRacer_AimAt(&mRacers[mDealIndex], &dealPos);
-                    mDealIndex += 1;
-                    mPhaseTimer = ROULETTE_DEAL_INTERVAL;
-                    Mg_LoseCredits(1);
-                    Sound::PlayBank2_2D(NCS_SE_MGM_COIN_AUTOBET);
+                    deal_y = (int)(0 - (m_deal_index << 16)) + FX32_CONST(128);
+                    deal_pos.x = FX32_CONST(32);
+                    deal_pos.y = deal_y;
+                    roulette_racer_aim_at(&m_racers[m_deal_index], &deal_pos);
+                    m_deal_index += 1;
+                    m_phase_timer = ROULETTE_DEAL_INTERVAL;
+                    mg_lose_credits(1);
+                    Sound::play_bank2_2_d(NCS_SE_MGM_COIN_AUTOBET);
                 } else {
-                    for (int i = 0; i < mRacerCount; i++)
-                        mRacers[i].state = RACER_FREE;
-                    mPhaseTimer = ROULETTE_BET_FRAMES;
-                    mDealer.PlayIdle();
-                    mPhase += 1;
-                    mDealIndex = 0;
-                    Sound::PlayBank2_2D(NCS_SE_MGM_RL_CO_APP);
+                    for (int i = 0; i < m_racer_count; i++)
+                        m_racers[i].state = RACER_FREE;
+                    m_phase_timer = ROULETTE_BET_FRAMES;
+                    m_dealer.play_idle();
+                    m_phase += 1;
+                    m_deal_index = 0;
+                    Sound::play_bank2_2_d(NCS_SE_MGM_RL_CO_APP);
                 }
             }
         }
         break;
     case ROULETTE_PHASE_BET: {
-        int timer = mPhaseTimer;
+        int timer = m_phase_timer;
         if (timer % ROULETTE_FPS == 0 && timer > 0 && timer <= ROULETTE_COUNTDOWN_FRAMES) {
-            Sound::PlayBank2_2D(NCS_SE_MGT_COUNT_TIMER_0);
+            Sound::play_bank2_2_d(NCS_SE_MGT_COUNT_TIMER_0);
         }
-        mPhaseTimer -= 1;
-        if (mPhaseTimer == 0) {
+        m_phase_timer -= 1;
+        if (m_phase_timer == 0) {
             {
-                short tileType;
-                for (int i = 0; i < mRacerCount; i++) {
-                    mRacers[i].tile =
-                        Roulette_TileAt(mRacers[i].target.x >> 12, mRacers[i].target.y >> 12);
-                    tileType = mRacers[i].tile;
-                    if (Roulette_IsPairTile(tileType) || Roulette_IsQuadTile(tileType)) {
-                        RouletteRacer_SetVelocityToward(&mRacers[i], &sRouletteTiles[tileType],
+                short tile_type;
+                for (int i = 0; i < m_racer_count; i++) {
+                    m_racers[i].tile =
+                        roulette_tile_at(m_racers[i].target.x >> 12, m_racers[i].target.y >> 12);
+                    tile_type = m_racers[i].tile;
+                    if (roulette_is_pair_tile(tile_type) || roulette_is_quad_tile(tile_type)) {
+                        roulette_racer_set_velocity_toward(&m_racers[i], &s_roulette_tiles[tile_type],
                                                         ROULETTE_RACER_SCALE_FAST);
                     } else {
-                        RouletteRacer_MoveToTile(&mRacers[i], tileType);
+                        roulette_racer_move_to_tile(&m_racers[i], tile_type);
                     }
                 }
             }
-            mDealIndex = 0;
-            mCameraPreset += 1;
-            mPhase += 1;
-            mBoard.mBraking = 1;
-            mPhaseTimer = 1;
-            Sound::PlayBank2_2D(NCS_SE_MGM_RL_BELL);
+            m_deal_index = 0;
+            m_camera_preset += 1;
+            m_phase += 1;
+            m_board.m_braking = 1;
+            m_phase_timer = 1;
+            Sound::play_bank2_2_d(NCS_SE_MGM_RL_BELL);
             {
                 int sounded = 0;
-                for (int j = 0; j < mRacerCount; j++) {
-                    if (mRacers[j].tile == ROULETTE_NO_TILE) {
-                        RouletteRacer_Init(&mRacers[j]);
+                for (int j = 0; j < m_racer_count; j++) {
+                    if (m_racers[j].tile == ROULETTE_NO_TILE) {
+                        roulette_racer_init(&m_racers[j]);
                         if (sounded == 0) {
-                            Sound::PlayBank2_2D(NCS_SE_MGM_RL_CO_DAPP);
+                            Sound::play_bank2_2_d(NCS_SE_MGM_RL_CO_DAPP);
                             sounded = 1;
                         }
                     } else {
-                        mRacers[j].state = RACER_PLACED;
-                        mTargetScore += 1;
+                        m_racers[j].state = RACER_PLACED;
+                        m_target_score += 1;
                     }
                 }
-                Mg_SaveRecordPair(mRacerCount - mTargetScore + SCENE_BONUS, 0);
+                mg_save_record_pair(m_racer_count - m_target_score + SCENE_BONUS, 0);
             }
         }
         break;
     }
     case ROULETTE_PHASE_SPIN: {
-        if (IsSpinStopped(mBoard)) {
-            mPromptEnabled = 0;
-            short wait = mPhaseTimer;
-            mPhaseTimer -= 1;
+        if (is_spin_stopped(m_board)) {
+            m_prompt_enabled = 0;
+            short wait = m_phase_timer;
+            m_phase_timer -= 1;
             if (wait == 0) {
-                int tile = mBoard.mStopTile;
-                mScore = 0;
-                for (int j = 0; j < mRacerCount; j++) {
-                    int payout = RouletteRacer_GetPayout(&mRacers[j], tile);
+                int tile = m_board.m_stop_tile;
+                m_score = 0;
+                for (int j = 0; j < m_racer_count; j++) {
+                    int payout = roulette_racer_get_payout(&m_racers[j], tile);
                     if (payout == ROULETTE_PAYOUT_HALF) {
-                        RouletteStrip_AddRacer((RouletteStrip *)mMeter[ROULETTE_STRIP_HALF], &mRacers[j]);
+                        roulette_strip_add_racer((RouletteStrip *)m_meter[ROULETTE_STRIP_HALF], &m_racers[j]);
                     } else if (payout == ROULETTE_PAYOUT_QUAD) {
-                        RouletteStrip_AddRacer((RouletteStrip *)mMeter[ROULETTE_STRIP_QUAD], &mRacers[j]);
+                        roulette_strip_add_racer((RouletteStrip *)m_meter[ROULETTE_STRIP_QUAD], &m_racers[j]);
                     } else if (payout == ROULETTE_PAYOUT_PAIR) {
-                        RouletteStrip_AddRacer((RouletteStrip *)mMeter[ROULETTE_STRIP_PAIR], &mRacers[j]);
+                        roulette_strip_add_racer((RouletteStrip *)m_meter[ROULETTE_STRIP_PAIR], &m_racers[j]);
                     } else if (payout == ROULETTE_PAYOUT_SINGLE) {
-                        RouletteStrip_AddRacer((RouletteStrip *)mMeter[ROULETTE_STRIP_SINGLE], &mRacers[j]);
+                        roulette_strip_add_racer((RouletteStrip *)m_meter[ROULETTE_STRIP_SINGLE], &m_racers[j]);
                     }
-                    mScore += payout;
+                    m_score += payout;
                 }
-                Mg_SaveRecordPair(mScore + SCENE_BONUS, 0);
-                mUnusedPayout = 0;
-                mDealIndex = 0;
-                mPhaseTimer = ROULETTE_RESULT_DELAY;
-                mPhase += 1;
+                mg_save_record_pair(m_score + SCENE_BONUS, 0);
+                m_unused_payout = 0;
+                m_deal_index = 0;
+                m_phase_timer = ROULETTE_RESULT_DELAY;
+                m_phase += 1;
             }
         }
         break;
     }
     case ROULETTE_PHASE_RESULT: {
-        mPhaseTimer -= 1;
-        if (mPhaseTimer == 0) {
-            short target = mTargetScore;
-            short score = mScore;
+        m_phase_timer -= 1;
+        if (m_phase_timer == 0) {
+            short target = m_target_score;
+            short score = m_score;
             if (score > target) {
-                mDealer.PlayWin();
-                Mg_SetSharedState(MG_STATE_WIN);
+                m_dealer.play_win();
+                mg_set_shared_state(MG_STATE_WIN);
             } else if (score < target) {
-                mDealer.PlayLose();
-                Mg_SetSharedState(MG_STATE_LOSE);
+                m_dealer.play_lose();
+                mg_set_shared_state(MG_STATE_LOSE);
             } else {
-                Mg_SetSharedState(MG_STATE_TIE);
+                mg_set_shared_state(MG_STATE_TIE);
             }
-            mCameraPreset = 0;
-            mPhase += 1;
+            m_camera_preset = 0;
+            m_phase += 1;
         }
         break;
     }
     }
 
-    for (int n = 0; n < mRacerCount; n++)
-        RouletteRacer_Update(&mRacers[n]);
-    for (int n = 0; n < mRacerCount; n++)
-        RouletteRacer_CheckLandingB(&mRacers[n]);
-    RouletteBoard_Update(&mBoard);
-    mDealer.Update();
-    MgCoins_Update();
+    for (int n = 0; n < m_racer_count; n++)
+        roulette_racer_update(&m_racers[n]);
+    for (int n = 0; n < m_racer_count; n++)
+        roulette_racer_check_landing_b(&m_racers[n]);
+    roulette_board_update(&m_board);
+    m_dealer.Update();
+    mg_coins_update();
     return 1;
 }
 
-void Roulette_DrawResultsThunk(dScMgRoulette_c *) {
-    RouletteResults_Draw();
+void roulette_draw_results_thunk(dScMgRoulette_c *) {
+    roulette_results_draw();
 }
 
 s32 dScMgRoulette_c::Render() {
-    DrawCredits(ROULETTE_CREDITS_X, ROULETTE_CREDITS_Y, 0);
-    MgCoins_Draw();
+    draw_credits(ROULETTE_CREDITS_X, ROULETTE_CREDITS_Y, 0);
+    mg_coins_draw();
 
     {
-        int i = mRacerCount - 1;
+        int i = m_racer_count - 1;
         for (; i >= 0; i--)
-            RouletteRacer_Draw(&mRacers[i]);
+            roulette_racer_draw(&m_racers[i]);
     }
 
-    Roulette_DrawResultsThunk(this);
+    roulette_draw_results_thunk(this);
 
     {
-        if (IsSpinStopped(mBoard)) {
-            if (mPhase < ROULETTE_PHASE_COINS_START) {
-                if (gGlobalTimer & ROULETTE_BLINK_BIT) {
-                    s16 idx = mBoard.mStopTile;
-                    Hud_RenderSprite(sRouletteStopTileMarkerSprite, sRouletteTiles[idx].x >> 12,
-                                     sRouletteTiles[idx].y >> 12, -1, 1);
+        if (is_spin_stopped(m_board)) {
+            if (m_phase < ROULETTE_PHASE_COINS_START) {
+                if (g_global_timer & ROULETTE_BLINK_BIT) {
+                    s16 idx = m_board.m_stop_tile;
+                    hud_render_sprite(s_roulette_stop_tile_marker_sprite, s_roulette_tiles[idx].x >> 12,
+                                     s_roulette_tiles[idx].y >> 12, -1, 1);
                 }
             }
         }
     }
 
-    if (mPhase == ROULETTE_PHASE_BET) {
-        int timer = mPhaseTimer;
+    if (m_phase == ROULETTE_PHASE_BET) {
+        int timer = m_phase_timer;
         if (timer <= ROULETTE_COUNTDOWN_FRAMES) {
             int frames = timer + (ROULETTE_FPS - 1);
             s16 rem = frames % ROULETTE_FPS;
@@ -505,139 +505,139 @@ s32 dScMgRoulette_c::Render() {
             int vol = rem * ROULETTE_COUNT_SCALE_STEP + FX32_ONE;
             if (vol > FX32_CONST(2))
                 vol = FX32_CONST(2);
-            Mg_DrawNumberRotated(ROULETTE_COUNT_X, ROULETTE_COUNT_Y, seconds, 1, -1, FX_Inv(vol), 0);
+            mg_draw_number_rotated(ROULETTE_COUNT_X, ROULETTE_COUNT_Y, seconds, 1, -1, FX_Inv(vol), 0);
         }
     }
 
     {
-        s16 preset = mCameraPreset;
+        s16 preset = m_camera_preset;
         if (preset != 0) {
             int off = preset * ROULETTE_CAMERA_PRESET_BYTES;
-            s16 angle = *(s16 *)(sRouletteCameraPresetFov + preset * 2);
+            s16 angle = *(s16 *)(s_roulette_camera_preset_fov + preset * 2);
             {
-                int d1 = *(int *)(sRouletteCameraPresetPosZ + off);
-                int b1 = *(int *)(sRouletteCameraPresetPosY + off);
-                int a1 = *(int *)(sRouletteCameraPresetPosX + off);
-                mCamera.mPos.x = a1;
-                mCamera.mPos.y = b1;
-                mCamera.mPos.z = d1;
+                int d1 = *(int *)(s_roulette_camera_preset_pos_z + off);
+                int b1 = *(int *)(s_roulette_camera_preset_pos_y + off);
+                int a1 = *(int *)(s_roulette_camera_preset_pos_x + off);
+                m_camera.m_pos.x = a1;
+                m_camera.m_pos.y = b1;
+                m_camera.m_pos.z = d1;
             }
             {
-                int f2 = *(int *)(sRouletteCameraPresetLookAtZ + off);
-                int e2 = *(int *)(sRouletteCameraPresetLookAtY + off);
-                int d2 = *(int *)(sRouletteCameraPresetLookAtX + off);
-                mCamera.mLookAt.x = d2;
-                mCamera.mLookAt.y = e2;
-                mCamera.mLookAt.z = f2;
+                int f2 = *(int *)(s_roulette_camera_preset_look_at_z + off);
+                int e2 = *(int *)(s_roulette_camera_preset_look_at_y + off);
+                int d2 = *(int *)(s_roulette_camera_preset_look_at_x + off);
+                m_camera.m_look_at.x = d2;
+                m_camera.m_look_at.y = e2;
+                m_camera.m_look_at.z = f2;
             }
-            mCamera.mFovAngle = angle;
-            Camera_UpdateMatrices(&mCamera);
+            m_camera.m_fov_angle = angle;
+            camera_update_matrices(&m_camera);
         } else {
-            Camera_InitDealerView(&mCamera);
+            camera_init_dealer_view(&m_camera);
         }
         if (preset != 0)
-            RouletteBoard_Draw(&mBoard);
+            roulette_board_draw(&m_board);
         else
-            mDealer.Draw();
+            m_dealer.Draw();
     }
 
     return 1;
 }
 
-s32 dScMgRoulette_c::CleanupResources() {
-    RouletteBoard_FreeModels(&mBoard);
+s32 dScMgRoulette_c::cleanup_resources() {
+    roulette_board_free_models(&m_board);
     return 1;
 }
 
-int dScMgRoulette_c::CanEndState(int ) {
-    switch (mPhase) {
+int dScMgRoulette_c::can_end_state(int ) {
+    switch (m_phase) {
     case ROULETTE_PHASE_STRIPS:
-        FreeGfxSlotsById(MG_BANNER_NONE);
-        if (RouletteResults_Tick() != 0)
-            (mPhase)++;
+        free_gfx_slots_by_id(MG_BANNER_NONE);
+        if (roulette_results_tick() != 0)
+            (m_phase)++;
         break;
     case ROULETTE_PHASE_DEALER_WAIT:
-        if (mDealer.IsIdle() != 0) {
-            mPhaseTimer = ROULETTE_DEALER_DELAY;
-            mDealIndex = 0;
-            (mPhase)++;
+        if (m_dealer.is_idle() != 0) {
+            m_phase_timer = ROULETTE_DEALER_DELAY;
+            m_deal_index = 0;
+            (m_phase)++;
         }
         break;
     case ROULETTE_PHASE_COINS_DELAY:
-        (mPhaseTimer)--;
-        if (mPhaseTimer == 0) {
-            if (mScore != 0)
-                MgCoins_StartPayout(mScore);
-            (mPhase)++;
+        (m_phase_timer)--;
+        if (m_phase_timer == 0) {
+            if (m_score != 0)
+                mg_coins_start_payout(m_score);
+            (m_phase)++;
         }
         break;
     case ROULETTE_PHASE_COINS_START:
-        (mPhase)++;
+        (m_phase)++;
     case ROULETTE_PHASE_COINS_WAIT:
     default:
-        if (gMgCoinsStatus <= 1)
+        if (g_mg_coins_status <= 1)
             return 1;
         break;
     }
     return 0;
 }
 
-void dScMgRoulette_c::StartRound(int ) {
+void dScMgRoulette_c::start_round(int ) {
     int i;
     RouletteRacer *racer;
     int count;
 
-    RouletteStrip_ResetAll();
-    mDealer.StartSwap();
+    roulette_strip_reset_all();
+    m_dealer.start_swap();
 
-    mScore = 0;
-    mPhaseTimer = ROULETTE_START_DELAY;
+    m_score = 0;
+    m_phase_timer = ROULETTE_START_DELAY;
 
-    racer = mRacers;
+    racer = m_racers;
     for (i = 0; i < ROULETTE_MAX_RACERS; i++) {
-        RouletteRacer_PlaceAtStart(racer);
+        roulette_racer_place_at_start(racer);
         racer++;
     }
 
-    mDealIndex = 0;
-    mTargetScore = 0;
+    m_deal_index = 0;
+    m_target_score = 0;
     count = 0;
-    if (gMgScene != 0)
-        count = gMgScene->mCredits;
+    if (g_mg_scene != 0)
+        count = g_mg_scene->m_credits;
     if (count >= ROULETTE_MAX_RACERS)
         count = ROULETTE_MAX_RACERS;
-    mRacerCount = count;
+    m_racer_count = count;
 
-    RouletteBoard_StartSpin(&mBoard);
+    roulette_board_start_spin(&m_board);
 
-    sRouletteLandedRacer = 0;
-    mCameraPreset = 0;
-    mUnusedScale = FX32_CONST(0.0625);
-    mUnusedTimer = 0;
-    mUnusedByteA = 0;
-    mUnusedByteB = 0;
-    mUnusedByteC = 0;
-    mUnusedByteD = 0;
-    mUnusedByteE = 0;
-    mPhase = 1;
+    s_roulette_landed_racer = 0;
+    m_camera_preset = 0;
+    m_unused_scale = FX32_CONST(0.0625);
+    m_unused_timer = 0;
+    m_unused_byte_a = 0;
+    m_unused_byte_b = 0;
+    m_unused_byte_c = 0;
+    m_unused_byte_d = 0;
+    m_unused_byte_e = 0;
+    m_phase = 1;
 
-    MgCoins_Reset();
-    gMgCoinsShowDelta = 1;
+    mg_coins_reset();
+    g_mg_coins_show_delta = 1;
 }
 
-void RouletteRacer_AimAt(RouletteRacer *racer, Vector2 *target) {
+void roulette_racer_aim_at(RouletteRacer *racer, Vector2 *target) {
     racer->home.x = target->x;
     racer->home.y = target->y;
-    RouletteRacer_SetVelocityToward(racer, target, ROULETTE_RACER_SCALE_SLOW);
+    roulette_racer_set_velocity_toward(racer, target, ROULETTE_RACER_SCALE_SLOW);
 }
 
-void RouletteRacer_SetVelocityToward(RouletteRacer *racer, Vector2 *target, int scale) {
+void roulette_racer_set_velocity_toward(RouletteRacer *racer, Vector2 *target, int scale) {
     Vector2 delta;
     Vector2 step;
     racer->target.x = target->x;
     racer->target.y = target->y;
-    delta.SetDiff(&racer->target, &racer->pos);
-    step.SetScaled(&delta, scale);
+    delta.set_diff(&racer->target, &racer->pos);
+    step.set_scaled(&delta, scale);
     racer->step.x = step.x;
     racer->step.y = step.y;
     if (racer->step.x < 0)
@@ -646,14 +646,14 @@ void RouletteRacer_SetVelocityToward(RouletteRacer *racer, Vector2 *target, int 
         racer->step.y = -racer->step.y;
 }
 
-void RouletteRacer_SetTarget(RouletteRacer *racer, Vector2 *target) {
+void roulette_racer_set_target(RouletteRacer *racer, Vector2 *target) {
     Vector2 delta;
     racer->target.x = target->x;
     racer->target.y = target->y;
-    delta.SetDiff(&racer->target, &racer->pos);
+    delta.set_diff(&racer->target, &racer->pos);
     racer->step.x = delta.x;
     racer->step.y = delta.y;
-    if (racer->step.Normalize()) {
+    if (racer->step.normalize()) {
         racer->step.Scale(FX32_CONST(24));
     }
     if (racer->step.x < 0)
@@ -662,12 +662,12 @@ void RouletteRacer_SetTarget(RouletteRacer *racer, Vector2 *target) {
         racer->step.y = -racer->step.y;
 }
 
-void RouletteRacer_MoveToTile(RouletteRacer *racer, int tile) {
+void roulette_racer_move_to_tile(RouletteRacer *racer, int tile) {
     Vector2 goal;
     goal.x = racer->target.x;
     goal.y = racer->target.y;
     if ((unsigned short)(short)(tile - ROULETTE_HALF_LOW) <= 1) {
-        Vector2 centre = sRouletteTiles[tile];
+        Vector2 centre = s_roulette_tiles[tile];
         int lo = centre.x + FX32_CONST(8);
         int hi = centre.x + FX32_CONST(24);
         if (goal.x >= lo) {
@@ -684,12 +684,12 @@ void RouletteRacer_MoveToTile(RouletteRacer *racer, int tile) {
             lo = hi;
         }
         goal.y = lo;
-        RouletteRacer_SetVelocityToward(racer, &goal, ROULETTE_RACER_SCALE_FAST);
+        roulette_racer_set_velocity_toward(racer, &goal, ROULETTE_RACER_SCALE_FAST);
         return;
     }
-    if (!Roulette_IsSingleTile(racer->tile))
+    if (!roulette_is_single_tile(racer->tile))
         return;
-    Vector2 centre = sRouletteTiles[tile];
+    Vector2 centre = s_roulette_tiles[tile];
     int lo = centre.x - FX32_CONST(16);
     int hi = centre.x + FX32_CONST(16);
     if (goal.x >= lo) {
@@ -706,16 +706,16 @@ void RouletteRacer_MoveToTile(RouletteRacer *racer, int tile) {
         lo = hi;
     }
     goal.y = lo;
-    RouletteRacer_SetVelocityToward(racer, &goal, ROULETTE_RACER_SCALE_FAST);
+    roulette_racer_set_velocity_toward(racer, &goal, ROULETTE_RACER_SCALE_FAST);
 }
 
-void RouletteRacer_Init(RouletteRacer *racer) {
-    static Vector2 sRouletteRacerGoal(FX32_CONST(12), FX32_CONST(12));
-    RouletteRacer_SetVelocityToward(racer, &sRouletteRacerGoal, ROULETTE_RACER_SCALE_SLOW);
+void roulette_racer_init(RouletteRacer *racer) {
+    static Vector2 s_roulette_racer_goal(FX32_CONST(12), FX32_CONST(12));
+    roulette_racer_set_velocity_toward(racer, &s_roulette_racer_goal, ROULETTE_RACER_SCALE_SLOW);
     racer->state = RACER_RETURN;
 }
 
-void RouletteRacer_PlaceAtStart(RouletteRacer *racer) {
+void roulette_racer_place_at_start(RouletteRacer *racer) {
     racer->pos.x = FX32_CONST(12);
     racer->pos.y = FX32_CONST(12);
     racer->target.x = racer->pos.x;
@@ -728,43 +728,43 @@ void RouletteRacer_PlaceAtStart(RouletteRacer *racer) {
     racer->priority = 1;
 }
 
-void RouletteRacer_Release(RouletteRacer *racer) {
+void roulette_racer_release(RouletteRacer *racer) {
     racer->tile = ROULETTE_NO_TILE;
     racer->state = RACER_FREE;
-    RouletteRacer_SetVelocityToward(racer, &racer->home, ROULETTE_RACER_SCALE_FAST);
+    roulette_racer_set_velocity_toward(racer, &racer->home, ROULETTE_RACER_SCALE_FAST);
 }
 
-void RouletteRacer_Update(RouletteRacer *racer) {
+void roulette_racer_update(RouletteRacer *racer) {
     u8 state;
     s16 type;
 
     state = racer->state;
     if (state == RACER_MOVE || state == RACER_PLACED) {
-        ApproachLinear(racer->pos.x, racer->target.x, racer->step.x);
-        ApproachLinear(racer->pos.y, racer->target.y, racer->step.y);
+        approach_linear(racer->pos.x, racer->target.x, racer->step.x);
+        approach_linear(racer->pos.y, racer->target.y, racer->step.y);
     }
 
     state = racer->state;
     if (state == RACER_FREE) {
-        RouletteRacer_CheckLandingA(racer);
-        ApproachLinear(racer->pos.x, racer->target.x, racer->step.x);
-        ApproachLinear(racer->pos.y, racer->target.y, racer->step.y);
+        roulette_racer_check_landing_a(racer);
+        approach_linear(racer->pos.x, racer->target.x, racer->step.x);
+        approach_linear(racer->pos.y, racer->target.y, racer->step.y);
     } else if (state == RACER_RETURN) {
         Vector2 out;
-        ApproachLinear(racer->pos.x, racer->target.x, racer->step.x);
-        ApproachLinear(racer->pos.y, racer->target.y, racer->step.y);
-        out.SetDiff(&racer->target, &racer->pos);
+        approach_linear(racer->pos.x, racer->target.x, racer->step.x);
+        approach_linear(racer->pos.y, racer->target.y, racer->step.y);
+        out.set_diff(&racer->target, &racer->pos);
         if (out.x != 0)
             return;
         if (out.y != 0)
             return;
         racer->state = RACER_HIDDEN;
-        Mg_GainCredits(1);
+        mg_gain_credits(1);
     } else if (state == RACER_TO_PAYOUT) {
         Vector2 out;
-        ApproachLinear(racer->pos.x, racer->target.x, racer->step.x);
-        ApproachLinear(racer->pos.y, racer->target.y, racer->step.y);
-        out.SetDiff(&racer->target, &racer->pos);
+        approach_linear(racer->pos.x, racer->target.x, racer->step.x);
+        approach_linear(racer->pos.y, racer->target.y, racer->step.y);
+        out.set_diff(&racer->target, &racer->pos);
         if (out.x != 0)
             return;
         if (out.y == 0) {
@@ -774,7 +774,7 @@ void RouletteRacer_Update(RouletteRacer *racer) {
     } else if (state == RACER_PAYOUT_HOP) {
         s32 d;
         s32 q;
-        d = sMgCoinRiseFrames;
+        d = s_mg_coin_rise_frames;
         q = -((racer->hop - (d >> 1)) << 12) / d - FX32_CONST(0.375);
         racer->pos.y += (s32)((((s64)q << 14) + FX32_CONST(0.5)) >> 12);
         racer->hop -= 1;
@@ -782,78 +782,78 @@ void RouletteRacer_Update(RouletteRacer *racer) {
             racer->state = RACER_HIDDEN;
     } else if (state == RACER_DRAGGED) {
         Vector2 vec;
-        u8 idx = gActivePlayerSlot;
-        if (gTouchInfo[idx].held != 0) {
-            vec.x = gTouchInfo[idx].x << 12;
-            vec.y = gTouchInfo[idx].y << 12;
-            RouletteRacer_SetTarget(racer, &vec);
+        u8 idx = g_active_player_slot;
+        if (g_touch_info[idx].held != 0) {
+            vec.x = g_touch_info[idx].x << 12;
+            vec.y = g_touch_info[idx].y << 12;
+            roulette_racer_set_target(racer, &vec);
         } else {
-            type = Roulette_TileAt(racer->target.x >> 12, racer->target.y >> 12);
+            type = roulette_tile_at(racer->target.x >> 12, racer->target.y >> 12);
             racer->tile = type;
             if (type != ROULETTE_NO_TILE) {
                 type = racer->tile;
-                if (Roulette_IsPairTile(type) || Roulette_IsQuadTile(type))
-                    RouletteRacer_SetVelocityToward(racer, &sRouletteTiles[type], ROULETTE_RACER_SCALE_FAST);
+                if (roulette_is_pair_tile(type) || roulette_is_quad_tile(type))
+                    roulette_racer_set_velocity_toward(racer, &s_roulette_tiles[type], ROULETTE_RACER_SCALE_FAST);
                 else
-                    RouletteRacer_MoveToTile(racer, type);
-                Sound::PlayBank2_2D(NCS_SE_MGM_RL_CO_DROP_OK);
+                    roulette_racer_move_to_tile(racer, type);
+                Sound::play_bank2_2_d(NCS_SE_MGM_RL_CO_DROP_OK);
             } else {
-                Sound::PlayBank2_2D(NCS_SE_MGM_RL_CO_DROP_NG);
-                RouletteRacer_Release(racer);
+                Sound::play_bank2_2_d(NCS_SE_MGM_RL_CO_DROP_NG);
+                roulette_racer_release(racer);
             }
-            sRouletteLandedRacer = 0;
+            s_roulette_landed_racer = 0;
             racer->state = RACER_FREE;
         }
-        ApproachLinear(racer->pos.x, racer->target.x, racer->step.x);
-        ApproachLinear(racer->pos.y, racer->target.y, racer->step.y);
+        approach_linear(racer->pos.x, racer->target.x, racer->step.x);
+        approach_linear(racer->pos.y, racer->target.y, racer->step.y);
     }
 }
 
-int RouletteRacer_CheckLandingA(RouletteRacer *racer) {
+int roulette_racer_check_landing_a(RouletteRacer *racer) {
     int idx;
     int flag;
     int dx;
     int dy;
-    if (sRouletteLandedRacer != 0) {
+    if (s_roulette_landed_racer != 0) {
         return 0;
     }
-    idx = gActivePlayerSlot;
+    idx = g_active_player_slot;
     flag = 0;
-    if (gTouchInfo[idx].held) {
-        if (gTouchInfo[idx].edge != 0) {
+    if (g_touch_info[idx].held) {
+        if (g_touch_info[idx].edge != 0) {
             flag = 1;
         }
     }
     if (flag == 0) {
         return 0;
     }
-    idx = gActivePlayerSlot;
-    dx = (racer->pos.x >> 0xc) - gTouchInfo[idx].x;
-    dy = (racer->pos.y >> 0xc) - gTouchInfo[idx].y;
+    idx = g_active_player_slot;
+    dx = (racer->pos.x >> 0xc) - g_touch_info[idx].x;
+    dy = (racer->pos.y >> 0xc) - g_touch_info[idx].y;
     if ((((dx >= (-ROULETTE_GRAB_RADIUS)) && (dx < ROULETTE_GRAB_RADIUS)) && (dy >= (-ROULETTE_GRAB_RADIUS))) && (dy < ROULETTE_GRAB_RADIUS)) {
-        Sound::PlayBank2_2D(NCS_SE_MGM_RL_CO_DRAG);
-        sRouletteLandedRacer = (void *)racer;
+        Sound::play_bank2_2_d(NCS_SE_MGM_RL_CO_DRAG);
+        s_roulette_landed_racer = (void *)racer;
         racer->state = RACER_DRAGGED;
-        racer->grabX = dx << 0xc;
-        racer->grabY = dy << 0xc;
+        racer->grab_x = dx << 0xc;
+        racer->grab_y = dy << 0xc;
         return 1;
     }
     return 0;
 }
 
-void RouletteRacer_CheckLandingB(RouletteRacer *racer) {
+void roulette_racer_check_landing_b(RouletteRacer *racer) {
     int idx;
     int flag;
     int dx;
     int dy;
-    int px, py, touchX, touchY;
+    int px, py, touch_x, touch_y;
     s16 tile;
-    if (sRouletteLandedRacer != 0)
+    if (s_roulette_landed_racer != 0)
         return;
-    idx = gActivePlayerSlot;
+    idx = g_active_player_slot;
     flag = 0;
-    if (gTouchInfo[idx].held) {
-        if (gTouchInfo[idx].edge != 0) {
+    if (g_touch_info[idx].held) {
+        if (g_touch_info[idx].edge != 0) {
             flag = 1;
         }
     }
@@ -861,51 +861,51 @@ void RouletteRacer_CheckLandingB(RouletteRacer *racer) {
         return;
     if (racer->state != RACER_FREE)
         return;
-    idx = gActivePlayerSlot;
+    idx = g_active_player_slot;
     px = racer->pos.x;
     py = racer->pos.y;
-    touchX = gTouchInfo[idx].x;
+    touch_x = g_touch_info[idx].x;
     tile = racer->tile;
     px >>= 12;
-    touchY = gTouchInfo[idx].y;
+    touch_y = g_touch_info[idx].y;
     py >>= 12;
-    dx = px - touchX;
-    dy = py - touchY;
+    dx = px - touch_x;
+    dy = py - touch_y;
     if (tile != ROULETTE_NO_TILE)
         return;
-    if (Roulette_TileAt(touchX, touchY) == ROULETTE_NO_TILE)
+    if (roulette_tile_at(touch_x, touch_y) == ROULETTE_NO_TILE)
         return;
-    Sound::PlayBank2_2D(NCS_SE_MGM_RL_CO_DRAG);
-    sRouletteLandedRacer = (void *)racer;
+    Sound::play_bank2_2_d(NCS_SE_MGM_RL_CO_DRAG);
+    s_roulette_landed_racer = (void *)racer;
     racer->state = RACER_DRAGGED;
-    racer->grabX = dx << 12;
-    racer->grabY = dy << 12;
+    racer->grab_x = dx << 12;
+    racer->grab_y = dy << 12;
 }
 
-void RouletteRacer_Draw(RouletteRacer *racer) {
+void roulette_racer_draw(RouletteRacer *racer) {
     if (racer->state == RACER_HIDDEN)
         return;
-    RenderOamBothScreens(sRouletteRacerSprites, racer->pos.x >> 0xc, racer->pos.y >> 0xc, -1,
+    render_oam_both_screens(s_roulette_racer_sprites, racer->pos.x >> 0xc, racer->pos.y >> 0xc, -1,
                          racer->priority, 0);
     racer->priority = 1;
 }
 
-int RouletteRacer_GetPayout(RouletteRacer *racer, int tile) {
+int roulette_racer_get_payout(RouletteRacer *racer, int tile) {
     int landed = racer->tile;
     int payout = 0;
 
-    if (Roulette_IsSingleTile(landed)) {
+    if (roulette_is_single_tile(landed)) {
         if (landed == tile)
             payout = ROULETTE_PAYOUT_SINGLE;
-    } else if (Roulette_IsPairTile(landed)) {
-        if (tile == sRoulettePairNumbers[landed - ROULETTE_PAIR_FIRST][0] ||
-            tile == sRoulettePairNumbers[landed - ROULETTE_PAIR_FIRST][1])
+    } else if (roulette_is_pair_tile(landed)) {
+        if (tile == s_roulette_pair_numbers[landed - ROULETTE_PAIR_FIRST][0] ||
+            tile == s_roulette_pair_numbers[landed - ROULETTE_PAIR_FIRST][1])
             payout = ROULETTE_PAYOUT_PAIR;
-    } else if (Roulette_IsQuadTile(landed)) {
-        if (tile == sRouletteQuadNumbers[landed - ROULETTE_QUAD_FIRST][0] ||
-            tile == sRouletteQuadNumbers[landed - ROULETTE_QUAD_FIRST][1] ||
-            tile == sRouletteQuadNumbers[landed - ROULETTE_QUAD_FIRST][2] ||
-            tile == sRouletteQuadNumbers[landed - ROULETTE_QUAD_FIRST][3])
+    } else if (roulette_is_quad_tile(landed)) {
+        if (tile == s_roulette_quad_numbers[landed - ROULETTE_QUAD_FIRST][0] ||
+            tile == s_roulette_quad_numbers[landed - ROULETTE_QUAD_FIRST][1] ||
+            tile == s_roulette_quad_numbers[landed - ROULETTE_QUAD_FIRST][2] ||
+            tile == s_roulette_quad_numbers[landed - ROULETTE_QUAD_FIRST][3])
             payout = ROULETTE_PAYOUT_QUAD;
     } else if ((landed == ROULETTE_HALF_LOW && tile < ROULETTE_NUM_NUMBERS / 2) || (landed == ROULETTE_HALF_HIGH && tile >= ROULETTE_NUM_NUMBERS / 2)) {
         payout = ROULETTE_PAYOUT_HALF;
@@ -914,230 +914,230 @@ int RouletteRacer_GetPayout(RouletteRacer *racer, int tile) {
     return payout;
 }
 
-short Roulette_TileAt(int x, int y) {
+short roulette_tile_at(int x, int y) {
     short tile = ROULETTE_NO_TILE;
 
-    if (x > sRouletteTileBounds[0] && x <= sRouletteTileBounds[1]) {
+    if (x > s_roulette_tile_bounds[0] && x <= s_roulette_tile_bounds[1]) {
         if (y > ROULETTE_HALF_TOP_Y && y <= ROULETTE_HALF_SPLIT_Y) {
             tile = ROULETTE_HALF_LOW;
         } else if (y > ROULETTE_HALF_SPLIT_Y && y <= ROULETTE_HALF_BOTTOM_Y) {
             tile = ROULETTE_HALF_HIGH;
         }
-    } else if (x > sRouletteTileBounds[1] && x <= sRouletteTileBounds[2]) {
-        if (y > sRouletteRowEdgesY[0] && y <= sRouletteRowEdgesY[1]) {
+    } else if (x > s_roulette_tile_bounds[1] && x <= s_roulette_tile_bounds[2]) {
+        if (y > s_roulette_row_edges_y[0] && y <= s_roulette_row_edges_y[1]) {
             tile = 0;
-        } else if (y > sRouletteRowEdgesY[1] && y <= sRouletteRowEdgesY[2]) {
+        } else if (y > s_roulette_row_edges_y[1] && y <= s_roulette_row_edges_y[2]) {
             tile = 0x14;
-        } else if (y > sRouletteRowEdgesY[2] && y <= sRouletteRowEdgesY[3]) {
+        } else if (y > s_roulette_row_edges_y[2] && y <= s_roulette_row_edges_y[3]) {
             tile = 3;
-        } else if (y > sRouletteRowEdgesY[3] && y <= sRouletteRowEdgesY[4]) {
+        } else if (y > s_roulette_row_edges_y[3] && y <= s_roulette_row_edges_y[4]) {
             tile = 0x17;
-        } else if (y > sRouletteRowEdgesY[4] && y <= sRouletteRowEdgesY[5]) {
+        } else if (y > s_roulette_row_edges_y[4] && y <= s_roulette_row_edges_y[5]) {
             tile = 6;
-        } else if (y > sRouletteRowEdgesY[5] && y <= sRouletteRowEdgesY[6]) {
+        } else if (y > s_roulette_row_edges_y[5] && y <= s_roulette_row_edges_y[6]) {
             tile = 0x1a;
-        } else if (y > sRouletteRowEdgesY[6] && y <= sRouletteRowEdgesY[7]) {
+        } else if (y > s_roulette_row_edges_y[6] && y <= s_roulette_row_edges_y[7]) {
             tile = 9;
         }
-    } else if (x > sRouletteTileBounds[2] && x <= sRouletteTileBounds[3]) {
-        if (y > sRouletteRowEdgesY[0] && y <= sRouletteRowEdgesY[1]) {
+    } else if (x > s_roulette_tile_bounds[2] && x <= s_roulette_tile_bounds[3]) {
+        if (y > s_roulette_row_edges_y[0] && y <= s_roulette_row_edges_y[1]) {
             tile = 0xc;
-        } else if (y > sRouletteRowEdgesY[1] && y <= sRouletteRowEdgesY[2]) {
+        } else if (y > s_roulette_row_edges_y[1] && y <= s_roulette_row_edges_y[2]) {
             tile = 0x1d;
-        } else if (y > sRouletteRowEdgesY[2] && y <= sRouletteRowEdgesY[3]) {
+        } else if (y > s_roulette_row_edges_y[2] && y <= s_roulette_row_edges_y[3]) {
             tile = 0xe;
-        } else if (y > sRouletteRowEdgesY[3] && y <= sRouletteRowEdgesY[4]) {
+        } else if (y > s_roulette_row_edges_y[3] && y <= s_roulette_row_edges_y[4]) {
             tile = 0x1f;
-        } else if (y > sRouletteRowEdgesY[4] && y <= sRouletteRowEdgesY[5]) {
+        } else if (y > s_roulette_row_edges_y[4] && y <= s_roulette_row_edges_y[5]) {
             tile = 0x10;
-        } else if (y > sRouletteRowEdgesY[5] && y <= sRouletteRowEdgesY[6]) {
+        } else if (y > s_roulette_row_edges_y[5] && y <= s_roulette_row_edges_y[6]) {
             tile = 0x21;
-        } else if (y > sRouletteRowEdgesY[6] && y <= sRouletteRowEdgesY[7]) {
+        } else if (y > s_roulette_row_edges_y[6] && y <= s_roulette_row_edges_y[7]) {
             tile = 0x12;
         }
-    } else if (x > sRouletteTileBounds[3] && x <= sRouletteTileBounds[4]) {
-        if (y > sRouletteRowEdgesY[0] && y <= sRouletteRowEdgesY[1]) {
+    } else if (x > s_roulette_tile_bounds[3] && x <= s_roulette_tile_bounds[4]) {
+        if (y > s_roulette_row_edges_y[0] && y <= s_roulette_row_edges_y[1]) {
             tile = 1;
-        } else if (y > sRouletteRowEdgesY[1] && y <= sRouletteRowEdgesY[2]) {
+        } else if (y > s_roulette_row_edges_y[1] && y <= s_roulette_row_edges_y[2]) {
             tile = 0x15;
-        } else if (y > sRouletteRowEdgesY[2] && y <= sRouletteRowEdgesY[3]) {
+        } else if (y > s_roulette_row_edges_y[2] && y <= s_roulette_row_edges_y[3]) {
             tile = 4;
-        } else if (y > sRouletteRowEdgesY[3] && y <= sRouletteRowEdgesY[4]) {
+        } else if (y > s_roulette_row_edges_y[3] && y <= s_roulette_row_edges_y[4]) {
             tile = 0x18;
-        } else if (y > sRouletteRowEdgesY[4] && y <= sRouletteRowEdgesY[5]) {
+        } else if (y > s_roulette_row_edges_y[4] && y <= s_roulette_row_edges_y[5]) {
             tile = 7;
-        } else if (y > sRouletteRowEdgesY[5] && y <= sRouletteRowEdgesY[6]) {
+        } else if (y > s_roulette_row_edges_y[5] && y <= s_roulette_row_edges_y[6]) {
             tile = 0x1b;
-        } else if (y > sRouletteRowEdgesY[6] && y <= sRouletteRowEdgesY[7]) {
+        } else if (y > s_roulette_row_edges_y[6] && y <= s_roulette_row_edges_y[7]) {
             tile = 0xa;
         }
-    } else if (x > sRouletteTileBounds[4] && x <= sRouletteTileBounds[5]) {
-        if (y > sRouletteRowEdgesY[0] && y <= sRouletteRowEdgesY[1]) {
+    } else if (x > s_roulette_tile_bounds[4] && x <= s_roulette_tile_bounds[5]) {
+        if (y > s_roulette_row_edges_y[0] && y <= s_roulette_row_edges_y[1]) {
             tile = 0xd;
-        } else if (y > sRouletteRowEdgesY[1] && y <= sRouletteRowEdgesY[2]) {
+        } else if (y > s_roulette_row_edges_y[1] && y <= s_roulette_row_edges_y[2]) {
             tile = 0x1e;
-        } else if (y > sRouletteRowEdgesY[2] && y <= sRouletteRowEdgesY[3]) {
+        } else if (y > s_roulette_row_edges_y[2] && y <= s_roulette_row_edges_y[3]) {
             tile = 0xf;
-        } else if (y > sRouletteRowEdgesY[3] && y <= sRouletteRowEdgesY[4]) {
+        } else if (y > s_roulette_row_edges_y[3] && y <= s_roulette_row_edges_y[4]) {
             tile = 0x20;
-        } else if (y > sRouletteRowEdgesY[4] && y <= sRouletteRowEdgesY[5]) {
+        } else if (y > s_roulette_row_edges_y[4] && y <= s_roulette_row_edges_y[5]) {
             tile = 0x11;
-        } else if (y > sRouletteRowEdgesY[5] && y <= sRouletteRowEdgesY[6]) {
+        } else if (y > s_roulette_row_edges_y[5] && y <= s_roulette_row_edges_y[6]) {
             tile = 0x22;
-        } else if (y > sRouletteRowEdgesY[6] && y <= sRouletteRowEdgesY[7]) {
+        } else if (y > s_roulette_row_edges_y[6] && y <= s_roulette_row_edges_y[7]) {
             tile = 0x13;
         }
-    } else if (x > sRouletteTileBounds[5] && x <= sRouletteTileBounds[6]) {
-        if (y > sRouletteRowEdgesY[0] && y <= sRouletteRowEdgesY[1]) {
+    } else if (x > s_roulette_tile_bounds[5] && x <= s_roulette_tile_bounds[6]) {
+        if (y > s_roulette_row_edges_y[0] && y <= s_roulette_row_edges_y[1]) {
             tile = 2;
-        } else if (y > sRouletteRowEdgesY[1] && y <= sRouletteRowEdgesY[2]) {
+        } else if (y > s_roulette_row_edges_y[1] && y <= s_roulette_row_edges_y[2]) {
             tile = 0x16;
-        } else if (y > sRouletteRowEdgesY[2] && y <= sRouletteRowEdgesY[3]) {
+        } else if (y > s_roulette_row_edges_y[2] && y <= s_roulette_row_edges_y[3]) {
             tile = 5;
-        } else if (y > sRouletteRowEdgesY[3] && y <= sRouletteRowEdgesY[4]) {
+        } else if (y > s_roulette_row_edges_y[3] && y <= s_roulette_row_edges_y[4]) {
             tile = 0x19;
-        } else if (y > sRouletteRowEdgesY[4] && y <= sRouletteRowEdgesY[5]) {
+        } else if (y > s_roulette_row_edges_y[4] && y <= s_roulette_row_edges_y[5]) {
             tile = 8;
-        } else if (y > sRouletteRowEdgesY[5] && y <= sRouletteRowEdgesY[6]) {
+        } else if (y > s_roulette_row_edges_y[5] && y <= s_roulette_row_edges_y[6]) {
             tile = 0x1c;
-        } else if (y > sRouletteRowEdgesY[6] && y <= sRouletteRowEdgesY[7]) {
+        } else if (y > s_roulette_row_edges_y[6] && y <= s_roulette_row_edges_y[7]) {
             tile = 0xb;
         }
     }
     return tile;
 }
 
-int RouletteBoard_LoadModels(RouletteBoard *board) {
-    board->mWheelFile = (BMD_File *)Ov004_LoadFile(ASSET_ROULETTE_BMD);
-    board->mBallFile = (BMD_File *)Ov004_LoadFile(ASSET_ROULETTE_BALL_BMD);
-    dExtSimpleModel_c::UpdateFileOffsets(*board->mWheelFile);
-    dExtSimpleModel_c::UpdateFileOffsets(*board->mBallFile);
-    if (board->mWheel.SetFile(board->mWheelFile, 1, -1) == 0)
+int roulette_board_load_models(RouletteBoard *board) {
+    board->m_wheel_file = (BMDFile *)ov004_load_file(ASSET_ROULETTE_BMD);
+    board->m_ball_file = (BMDFile *)ov004_load_file(ASSET_ROULETTE_BALL_BMD);
+    dExtSimpleModel_c::update_file_offsets(*board->m_wheel_file);
+    dExtSimpleModel_c::update_file_offsets(*board->m_ball_file);
+    if (board->m_wheel.set_file(board->m_wheel_file, 1, -1) == 0)
         return 0;
-    if (board->mBall.SetFile(board->mBallFile, 1, -1) == 0)
+    if (board->m_ball.set_file(board->m_ball_file, 1, -1) == 0)
         return 0;
-    board->mRollSound = 0;
-    board->mRollSoundHandle = 0;
+    board->m_roll_sound = 0;
+    board->m_roll_sound_handle = 0;
     return 1;
 }
 
-int RouletteBoard_FreeModels(RouletteBoard *res) {
-    if (res->mWheelFile)
-        Ov004_Deallocate(res->mWheelFile);
-    if (res->mBallFile)
-        Ov004_Deallocate(res->mBallFile);
+int roulette_board_free_models(RouletteBoard *res) {
+    if (res->m_wheel_file)
+        ov004_deallocate(res->m_wheel_file);
+    if (res->m_ball_file)
+        ov004_deallocate(res->m_ball_file);
     return 1;
 }
 
-void RouletteBoard_StartSpin(RouletteBoard *board) {
-    board->mBallRadius = FX32_CONST(4.125);
-    board->mBallRadiusVel = 0;
-    board->mOrbitAngle = 0;
-    board->mBoardAngle = 0;
-    board->mAngleStep = DEG(5.625);
-    board->mBoardSpin = -DEG(2.8125);
-    board->mSpinSpeed = RAND_FX() + FX32_CONST(2.0);
-    board->mBraking = 0;
-    RouletteBoard_SetStateSpin(board);
+void roulette_board_start_spin(RouletteBoard *board) {
+    board->m_ball_radius = FX32_CONST(4.125);
+    board->m_ball_radius_vel = 0;
+    board->m_orbit_angle = 0;
+    board->m_board_angle = 0;
+    board->m_angle_step = DEG(5.625);
+    board->m_board_spin = -DEG(2.8125);
+    board->m_spin_speed = RAND_FX() + FX32_CONST(2.0);
+    board->m_braking = 0;
+    roulette_board_set_state_spin(board);
 }
 
-void RouletteBoard_SetStateSpin(RouletteBoard *board) {
-    board->mState = &RouletteBoard::StateSpin;
+void roulette_board_set_state_spin(RouletteBoard *board) {
+    board->m_state = &RouletteBoard::state_spin;
 }
 
-void RouletteBoard::StateSpin() {
-    int spin = mSpinSpeed;
-    int pull = FX_Div(FX_MUL(spin, spin), mBallRadius) - FX32_CONST(0.75);
+void RouletteBoard::state_spin() {
+    int spin = m_spin_speed;
+    int pull = FX_Div(FX_MUL(spin, spin), m_ball_radius) - FX32_CONST(0.75);
 
-    spin = mSpinSpeed;
+    spin = m_spin_speed;
     int scaled = FX_MUL(spin, FX32_CONST(0.3125));
-    int step = FX_Div(scaled, mBallRadius);
-    mAngleStep = (s16)step;
+    int step = FX_Div(scaled, m_ball_radius);
+    m_angle_step = (s16)step;
 
-    mOrbitAngle += mAngleStep;
+    m_orbit_angle += m_angle_step;
 
-    mBallRadiusVel = (int)(((s64)mBallRadiusVel * FX32_CONST(0.9921875) + FX32_CONST(0.5)) >> 12);
+    m_ball_radius_vel = (int)(((s64)m_ball_radius_vel * FX32_CONST(0.9921875) + FX32_CONST(0.5)) >> 12);
 
-    mBallRadiusVel += pull;
-    mBallRadius += mBallRadiusVel;
+    m_ball_radius_vel += pull;
+    m_ball_radius += m_ball_radius_vel;
 
-    int radius = mBallRadius;
+    int radius = m_ball_radius;
     if (radius > FX32_CONST(4.125)) {
         radius = FX32_CONST(4.125);
-        mBallRadius = radius;
-        mBallRadiusVel = 0;
+        m_ball_radius = radius;
+        m_ball_radius_vel = 0;
     } else if (radius < FX32_CONST(2.75)) {
-        ApproachLinear(mSpinSpeed, ROULETTE_SLOW_SPIN_TARGET, ROULETTE_SLOWDOWN_STEP);
-        RouletteBoard_StartSlowdown(this);
+        approach_linear(m_spin_speed, ROULETTE_SLOW_SPIN_TARGET, ROULETTE_SLOWDOWN_STEP);
+        roulette_board_start_slowdown(this);
     } else {
-        if (mRollSound == ROULETTE_ROLL_FAST) {
-            mRollSoundHandle = 0;
-            mRollSound = ROULETTE_ROLL_SLOW;
+        if (m_roll_sound == ROULETTE_ROLL_FAST) {
+            m_roll_sound_handle = 0;
+            m_roll_sound = ROULETTE_ROLL_SLOW;
         }
     }
 
-    if (mBraking != 0) {
-        ApproachLinear(mSpinSpeed, 0, ROULETTE_BRAKE_STEP);
+    if (m_braking != 0) {
+        approach_linear(m_spin_speed, 0, ROULETTE_BRAKE_STEP);
     }
 
-    u16 angle = mOrbitAngle;
-    int dist = mBallRadius;
+    u16 angle = m_orbit_angle;
+    int dist = m_ball_radius;
     int idx = angle >> 4;
     s16 val1 = FX_CosIdx(idx);
     s16 val0 = FX_SinIdx(idx);
 
-    Vector3 ballPos;
-    ballPos.x = FX_MUL(dist, val1);
-    ballPos.y = FX_MUL(dist, FX32_CONST(0.25)) + FX32_CONST(0.46875);
-    ballPos.z = FX_MUL(dist, val0);
-    Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, ballPos.x, ballPos.y, ballPos.z);
+    Vector3 ball_pos;
+    ball_pos.x = FX_MUL(dist, val1);
+    ball_pos.y = FX_MUL(dist, FX32_CONST(0.25)) + FX32_CONST(0.46875);
+    ball_pos.z = FX_MUL(dist, val0);
+    matrix4_x3_apply_in_place_to_translation(&g_scratch_mtx, ball_pos.x, ball_pos.y, ball_pos.z);
 
-    mBall.mat4x3 = gScratchMtx;
+    m_ball.mat4x3 = g_scratch_mtx;
 }
 
-void RouletteBoard_StartSlowdown(RouletteBoard *board) {
-    board->mSpinSpeed += FX32_CONST(0.078125);
-    board->mSlowBias = -board->mBoardAngle;
-    board->mState = &RouletteBoard::StateSlow;
+void roulette_board_start_slowdown(RouletteBoard *board) {
+    board->m_spin_speed += FX32_CONST(0.078125);
+    board->m_slow_bias = -board->m_board_angle;
+    board->m_state = &RouletteBoard::state_slow;
 }
 
-void RouletteBoard::StateSlow() {
-    int spinAbs;
+void RouletteBoard::state_slow() {
+    int spin_abs;
     int pull;
     short sum;
-    ShortTbl12 stops;
+    short_tbl12 stops;
     short diff;
     short idx;
     int extra;
     int angidx;
     short t0, t1;
     int x, y, z;
-    Vector3 ballPos;
+    Vector3 ball_pos;
 
-    spinAbs = mSpinSpeed - FX32_CONST(0.078125);
-    if (spinAbs < 0)
-        spinAbs = -spinAbs;
-    pull = FX_Div(FX_MUL(spinAbs, spinAbs), mBallRadius) - FX32_CONST(0.75);
+    spin_abs = m_spin_speed - FX32_CONST(0.078125);
+    if (spin_abs < 0)
+        spin_abs = -spin_abs;
+    pull = FX_Div(FX_MUL(spin_abs, spin_abs), m_ball_radius) - FX32_CONST(0.75);
 
-    mAngleStep = FX_Div(FX_MUL(mSpinSpeed, FX32_CONST(0.3125)), mBallRadius);
+    m_angle_step = FX_Div(FX_MUL(m_spin_speed, FX32_CONST(0.3125)), m_ball_radius);
 
-    mOrbitAngle += mAngleStep;
+    m_orbit_angle += m_angle_step;
 
-    mBallRadiusVel = FX_MUL(mBallRadiusVel, FX32_CONST(0.375));
-    mBallRadiusVel += pull;
-    mBallRadius += mBallRadiusVel;
+    m_ball_radius_vel = FX_MUL(m_ball_radius_vel, FX32_CONST(0.375));
+    m_ball_radius_vel += pull;
+    m_ball_radius += m_ball_radius_vel;
 
-    if (mBallRadius > FX32_CONST(2.75)) {
-        mBallRadius = FX32_CONST(2.75);
-        mBallRadiusVel = 0;
-    } else if (mBallRadius < FX32_CONST(1.375)) {
-        mBallRadius = FX32_CONST(1.375);
-        mBallRadiusVel = 0;
+    if (m_ball_radius > FX32_CONST(2.75)) {
+        m_ball_radius = FX32_CONST(2.75);
+        m_ball_radius_vel = 0;
+    } else if (m_ball_radius < FX32_CONST(1.375)) {
+        m_ball_radius = FX32_CONST(1.375);
+        m_ball_radius_vel = 0;
     }
 
-    sum = mOrbitAngle + mSlowBias;
+    sum = m_orbit_angle + m_slow_bias;
 
-    stops = sRouletteSlowStops;
+    stops = s_roulette_slow_stops;
 
     for (idx = 0; idx < ROULETTE_NUM_NUMBERS; idx++) {
         short ad;
@@ -1147,85 +1147,85 @@ void RouletteBoard::StateSlow() {
             break;
     }
 
-    mStopTile = sRouletteStopTiles[idx];
+    m_stop_tile = s_roulette_stop_tiles[idx];
 
     extra = 0;
-    if (mBallRadius < FX32_CONST(2)) {
-        if (diff < -ROULETTE_STOP_EDGE && (diff - mAngleStep) >= -ROULETTE_STOP_EDGE) {
-            mOrbitAngle = (stops.v[idx] - ROULETTE_STOP_EDGE) - mSlowBias;
-            mSpinSpeed = -FX_MUL(mSpinSpeed, FX32_CONST(0.9375));
-            ApproachLinear(mSpinSpeed, ROULETTE_SLOW_SPIN_TARGET, ROULETTE_BOUNCE_STEP);
-            if (mRollSound != 0) {
-                Sound::PlayBank2_2D(NCS_SE_MGM_RL_STOP);
-                mRollSound = 0;
+    if (m_ball_radius < FX32_CONST(2)) {
+        if (diff < -ROULETTE_STOP_EDGE && (diff - m_angle_step) >= -ROULETTE_STOP_EDGE) {
+            m_orbit_angle = (stops.v[idx] - ROULETTE_STOP_EDGE) - m_slow_bias;
+            m_spin_speed = -FX_MUL(m_spin_speed, FX32_CONST(0.9375));
+            approach_linear(m_spin_speed, ROULETTE_SLOW_SPIN_TARGET, ROULETTE_BOUNCE_STEP);
+            if (m_roll_sound != 0) {
+                Sound::play_bank2_2_d(NCS_SE_MGM_RL_STOP);
+                m_roll_sound = 0;
             }
-        } else if (diff > ROULETTE_STOP_EDGE && (diff - mAngleStep) <= ROULETTE_STOP_EDGE) {
-            mOrbitAngle = (stops.v[idx] + ROULETTE_STOP_EDGE) - mSlowBias;
-            mSpinSpeed = -FX_MUL(mSpinSpeed, FX32_CONST(0.875));
-            if (mRollSound != 0) {
-                Sound::PlayBank2_2D(NCS_SE_MGM_RL_STOP);
-                mRollSound = 0;
+        } else if (diff > ROULETTE_STOP_EDGE && (diff - m_angle_step) <= ROULETTE_STOP_EDGE) {
+            m_orbit_angle = (stops.v[idx] + ROULETTE_STOP_EDGE) - m_slow_bias;
+            m_spin_speed = -FX_MUL(m_spin_speed, FX32_CONST(0.875));
+            if (m_roll_sound != 0) {
+                Sound::play_bank2_2_d(NCS_SE_MGM_RL_STOP);
+                m_roll_sound = 0;
             }
         } else {
             if (diff < 0)
                 diff = -diff;
             if (diff > ROULETTE_STOP_EDGE) {
-                mBallRadius = FX32_CONST(2);
-                mBallRadiusVel = 0;
+                m_ball_radius = FX32_CONST(2);
+                m_ball_radius_vel = 0;
             }
         }
-        extra = FX_MUL(mBallRadius - FX32_CONST(2), FX32_CONST(0.0625));
+        extra = FX_MUL(m_ball_radius - FX32_CONST(2), FX32_CONST(0.0625));
     }
 
-    ApproachLinear(mSpinSpeed, 0, ROULETTE_BOUNCE_STEP);
+    approach_linear(m_spin_speed, 0, ROULETTE_BOUNCE_STEP);
 
-    angidx = ((unsigned short)(sum + mBoardAngle)) >> 4;
+    angidx = ((unsigned short)(sum + m_board_angle)) >> 4;
     t0 = FX_CosIdx(angidx);
     t1 = FX_SinIdx(angidx);
 
-    x = FX_MUL(mBallRadius, t0);
-    y = FX_MUL(mBallRadius, FX32_CONST(0.25)) + FX32_CONST(0.46875) + extra;
-    z = FX_MUL(mBallRadius, t1);
-    ballPos.x = x;
-    ballPos.y = y;
-    ballPos.z = z;
-    Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, ballPos.x, ballPos.y, ballPos.z);
+    x = FX_MUL(m_ball_radius, t0);
+    y = FX_MUL(m_ball_radius, FX32_CONST(0.25)) + FX32_CONST(0.46875) + extra;
+    z = FX_MUL(m_ball_radius, t1);
+    ball_pos.x = x;
+    ball_pos.y = y;
+    ball_pos.z = z;
+    matrix4_x3_apply_in_place_to_translation(&g_scratch_mtx, ball_pos.x, ball_pos.y, ball_pos.z);
 
-    mBall.mat4x3 = gScratchMtx;
+    m_ball.mat4x3 = g_scratch_mtx;
 }
 
-void RouletteBoard_Update(RouletteBoard *c) {
-    c->mBoardAngle += c->mBoardSpin;
-    c->mWheel.data.bones[2].rotX = -c->mBoardAngle;
-    c->mWheel.UpdateVerts();
-    Matrix4x3_FromTranslation(&gScratchMtx, 0, 0, 0);
-    c->mWheel.mat4x3 = gScratchMtx;
-    (c->*(c->mState))();
+void roulette_board_update(RouletteBoard *c) {
+    c->m_board_angle += c->m_board_spin;
+    c->m_wheel.data.bones[2].rot_x = -c->m_board_angle;
+    c->m_wheel.update_verts();
+    matrix4_x3_from_translation(&g_scratch_mtx, 0, 0, 0);
+    c->m_wheel.mat4x3 = g_scratch_mtx;
+    (c->*(c->m_state))();
     {
-        short s = c->mRollSound;
+        short s = c->m_roll_sound;
         if (s == 0)
             return;
         if (s == ROULETTE_ROLL_SLOW)
-            c->mRollSoundHandle = Sound_PlayIfNotActive(c->mRollSoundHandle, NCS_SEQARC_SYSTEM, NCS_SE_MGM_RL_ROLL_LOW, 0);
+            c->m_roll_sound_handle = sound_play_if_not_active(c->m_roll_sound_handle, NCS_SEQARC_SYSTEM, NCS_SE_MGM_RL_ROLL_LOW, 0);
         else
-            c->mRollSoundHandle = Sound_PlayIfNotActive(c->mRollSoundHandle, NCS_SEQARC_SYSTEM, NCS_SE_MGM_RL_ROLL, 0);
+            c->m_roll_sound_handle = sound_play_if_not_active(c->m_roll_sound_handle, NCS_SEQARC_SYSTEM, NCS_SE_MGM_RL_ROLL, 0);
     }
 }
 
-void RouletteBoard_Draw(RouletteBoard *board) {
-    board->mWheel.Render(0);
-    board->mBall.Render(0);
+void roulette_board_draw(RouletteBoard *board) {
+    board->m_wheel.Render(0);
+    board->m_ball.Render(0);
 }
 
-void RouletteStrip_Reset(RouletteStrip *strip) {
+void roulette_strip_reset(RouletteStrip *strip) {
     int i;
     for (i = 0; i < ROULETTE_MAX_RACERS; i++)
         strip->racers[i] = 0;
-    strip->payoutIndex = ROULETTE_NUM_STRIPS;
+    strip->payout_index = ROULETTE_NUM_STRIPS;
     strip->count = 0;
 }
 
-void RouletteStrip_AddRacer(RouletteStrip *strip, RouletteRacer *racer) {
+void roulette_strip_add_racer(RouletteStrip *strip, RouletteRacer *racer) {
     int i;
     strip->count += 1;
     for (i = 0; i < ROULETTE_MAX_RACERS; i++) {
@@ -1236,82 +1236,82 @@ void RouletteStrip_AddRacer(RouletteStrip *strip, RouletteRacer *racer) {
     }
 }
 
-void RouletteStrip_Draw(RouletteStrip *strip, int y) {
-    int idx = GetGameLanguage();
-    OamAttr *p = sRouletteTextSpritesByLanguage[idx][ROULETTE_STRIP_TEXT_SPRITE];
-    Hud_RenderSprite(p, ROULETTE_STRIP_LABEL_X, y, -1, -1);
+void roulette_strip_draw(RouletteStrip *strip, int y) {
+    int idx = get_game_language();
+    OamAttr *p = s_roulette_text_sprites_by_language[idx][ROULETTE_STRIP_TEXT_SPRITE];
+    hud_render_sprite(p, ROULETTE_STRIP_LABEL_X, y, -1, -1);
 
-    Mg_DrawBigNumber(ROULETTE_STRIP_MULT_X, y, sRoulettePayoutMultipliers[strip->payoutIndex], 0, -1, MG_BIGNUM_START, 0);
+    mg_draw_big_number(ROULETTE_STRIP_MULT_X, y, s_roulette_payout_multipliers[strip->payout_index], 0, -1, MG_BIGNUM_START, 0);
 
     {
         int b = y + ROULETTE_STRIP_ROW_DY;
-        RenderOamBothScreens(sRouletteRacerSprites, ROULETTE_STRIP_RACER_X, b, -1, 1, 0);
-        Mg_DrawBigNumber(ROULETTE_STRIP_COUNT_X, b, strip->count, 0, -1, MG_BIGNUM_END, 0);
+        render_oam_both_screens(s_roulette_racer_sprites, ROULETTE_STRIP_RACER_X, b, -1, 1, 0);
+        mg_draw_big_number(ROULETTE_STRIP_COUNT_X, b, strip->count, 0, -1, MG_BIGNUM_END, 0);
     }
 }
 
-void RouletteStrip_DrawRacers(RouletteStrip *strip) {
+void roulette_strip_draw_racers(RouletteStrip *strip) {
     int i;
     for (i = 0; i < ROULETTE_MAX_RACERS; i++) {
         RouletteRacer *racer = strip->racers[i];
-        int tile, frame, payoutIndex, x, y;
+        int tile, frame, payout_index, x, y;
         if (racer == 0)
             return;
         racer->priority = 0;
-        payoutIndex = strip->payoutIndex;
+        payout_index = strip->payout_index;
         tile = racer->tile;
-        frame = sRouletteStripSpriteBase[payoutIndex];
-        if (gGlobalTimer & ROULETTE_BLINK_BIT)
+        frame = s_roulette_strip_sprite_base[payout_index];
+        if (g_global_timer & ROULETTE_BLINK_BIT)
             frame++;
         if (tile >= ROULETTE_PAIR_FIRST && tile <= ROULETTE_PAIR_SIDE_LAST)
             frame += ROULETTE_SIDE_PAIR_FRAME;
-        x = sRouletteTiles[tile].x >> 12;
-        y = sRouletteTiles[tile].y >> 12;
-        if (payoutIndex == ROULETTE_STRIP_HALF)
+        x = s_roulette_tiles[tile].x >> 12;
+        y = s_roulette_tiles[tile].y >> 12;
+        if (payout_index == ROULETTE_STRIP_HALF)
             x += ROULETTE_HALF_MARKER_DX;
-        Hud_RenderSprite(sRouletteStripSprites[frame], x, y, -1, -1);
+        hud_render_sprite(s_roulette_strip_sprites[frame], x, y, -1, -1);
     }
 }
 
-void RouletteStrip_LinkAll(char *p) {
+void roulette_strip_link_all(char *p) {
     int i;
     for (i = 0; i < ROULETTE_NUM_STRIPS; i++) {
-        sRouletteStrips[i] = (RouletteStrip *)p;
+        s_roulette_strips[i] = (RouletteStrip *)p;
         p += sizeof(RouletteStrip);
     }
 }
 
-void RouletteStrip_ResetAll(void) {
+void roulette_strip_reset_all(void) {
     int i;
     for (i = 0; i < ROULETTE_NUM_STRIPS; i++) {
-        RouletteStrip_Reset(sRouletteStrips[i]);
-        sRouletteStrips[i]->payoutIndex = (short)i;
+        roulette_strip_reset(s_roulette_strips[i]);
+        s_roulette_strips[i]->payout_index = (short)i;
     }
-    sRouletteResultIndex = -1;
-    sRouletteResultsTimer = 0;
+    s_roulette_result_index = -1;
+    s_roulette_results_timer = 0;
 }
 
-int RouletteResults_Tick(void) {
-    if (ApproachLinear(sRouletteResultsTimer, 0, 1) != 0) {
+int roulette_results_tick(void) {
+    if (approach_linear(s_roulette_results_timer, 0, 1) != 0) {
         int idx;
-        sRouletteResultIndex = sRouletteResultIndex + 1;
-        idx = sRouletteResultIndex;
-        sRouletteResultsTimer = ROULETTE_RESULT_FRAMES;
+        s_roulette_result_index = s_roulette_result_index + 1;
+        idx = s_roulette_result_index;
+        s_roulette_results_timer = ROULETTE_RESULT_FRAMES;
         while (idx < ROULETTE_NUM_STRIPS) {
-            if (sRouletteStrips[idx]->count != 0)
+            if (s_roulette_strips[idx]->count != 0)
                 break;
-            sRouletteResultIndex = sRouletteResultIndex + 1;
-            idx = sRouletteResultIndex;
+            s_roulette_result_index = s_roulette_result_index + 1;
+            idx = s_roulette_result_index;
         }
         if (idx < ROULETTE_NUM_STRIPS) {
-            Sound_PlayBank2_2D(NCS_SE_SYS_CORRECT_CHIME);
+            sound_play_bank2_2_d(NCS_SE_SYS_CORRECT_CHIME);
         }
     }
-    return sRouletteResultIndex >= ROULETTE_NUM_STRIPS;
+    return s_roulette_result_index >= ROULETTE_NUM_STRIPS;
 }
 
-void RouletteResults_Draw(void) {
-    int n = sRouletteResultIndex;
+void roulette_results_draw(void) {
+    int n = s_roulette_result_index;
     int y;
     int i;
     if (n < 0)
@@ -1321,15 +1321,15 @@ void RouletteResults_Draw(void) {
         n = ROULETTE_NUM_STRIPS;
     y = ROULETTE_RESULTS_TOP_Y;
     for (i = 0; i < n; i++) {
-        RouletteStrip *strip = sRouletteStrips[i];
+        RouletteStrip *strip = s_roulette_strips[i];
         if (strip->count > 0) {
-            RouletteStrip_Draw(strip, y);
+            roulette_strip_draw(strip, y);
             y += ROULETTE_RESULTS_ROW_H;
         }
     }
-    if (sRouletteResultIndex >= ROULETTE_NUM_STRIPS)
+    if (s_roulette_result_index >= ROULETTE_NUM_STRIPS)
         return;
-    RouletteStrip_DrawRacers(sRouletteStrips[sRouletteResultIndex]);
+    roulette_strip_draw_racers(s_roulette_strips[s_roulette_result_index]);
 }
 
 RouletteRacer::~RouletteRacer() {}

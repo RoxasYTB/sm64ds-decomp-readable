@@ -8,13 +8,13 @@ struct daObjWaterfall_c : dActor_c {
     u16 mParticleID;
     u8 pad_0d6[0x2];
 
-    u32 mParticleHandle;
+    u32 m_particle_handle;
 
     virtual ~daObjWaterfall_c() {}
-    virtual s32 InitResources();
+    virtual s32 init_resources();
     virtual s32 Behavior();
 };
 
-typedef char daObjWaterfall_c_size_must_be_0xdc[sizeof(daObjWaterfall_c) == 0xdc ? 1 : -1];
+typedef char DaObjWaterfallCSizeMustBe0xdc[sizeof(daObjWaterfall_c) == 0xdc ? 1 : -1];
 
 #endif

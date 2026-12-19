@@ -9,7 +9,7 @@
 struct WalkPath;
 
 struct MascotWalker {
-    typedef void (MascotWalker::*StateFn)();
+    typedef void (MascotWalker::*state_fn)();
 
     MascotWalker();
     ~MascotWalker();
@@ -17,37 +17,37 @@ struct MascotWalker {
     void Load();
     void Update();
     void Draw();
-    void UpdateMatrix();
-    void StartNextPath();
-    void StateWalk();
-    void StartPause();
-    void StatePause();
+    void update_matrix();
+    void start_next_path();
+    void state_walk();
+    void start_pause();
+    void state_pause();
 
-    ModelFile mModelFile;
-    AnimFile mPauseAnimFile;
-    AnimFile mWalkAnimFile;
+    ModelFile m_model_file;
+    AnimFile m_pause_anim_file;
+    AnimFile m_walk_anim_file;
 
-    dExtBlendAnmModel_c mModel;
-    dExtShadowModel_c mShadow;
-    WalkPath *mPath;
-    void (MascotWalker::*mState)();
+    dExtBlendAnmModel_c m_model;
+    dExtShadowModel_c m_shadow;
+    WalkPath *m_path;
+    void (MascotWalker::*m_state)();
 
-    Vector3 mScale;
-    Vector3 mPos;
-    Vector3 mDir;
-    s32 mPathPoint;
-    s32 mPathIndex;
-    s16 mAngleX;
-    s16 mAngleY;
-    s16 mAngleZ;
-    s16 mTargetAngle;
+    Vector3 m_scale;
+    Vector3 m_pos;
+    Vector3 m_dir;
+    s32 m_path_point;
+    s32 m_path_index;
+    s16 m_angle_x;
+    s16 m_angle_y;
+    s16 m_angle_z;
+    s16 m_target_angle;
 
-    s16 mHeadAngle;
+    s16 m_head_angle;
 
-    s16 mStateTimer;
-    s32 mPaused;
+    s16 m_state_timer;
+    s32 m_paused;
 };
 
-typedef char MascotWalker_size_must_be_0xf8[sizeof(MascotWalker) == 0xf8 ? 1 : -1];
+typedef char MascotWalkerSizeMustBe0xf8[sizeof(MascotWalker) == 0xf8 ? 1 : -1];
 
 #endif

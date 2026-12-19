@@ -12,23 +12,23 @@
 #define OBJ_FL_LONDON_INIT_RESOURCES_COOLDOWN_FRAMES 15
 #define OBJ_FL_LONDON_BEHAVIOR_COOLDOWN_FRAMES 15
 
-struct CLPS_Block;
+struct CLPSBlock;
 
-enum daObjFl_London_c_AssetId {
+enum DaObjFlLondonCAssetId {
     ASSET_FL_LONDON_BMD = 0x05fd,
     ASSET_FL_LONDON_KCL = 0x05fe
 };
 
-extern ModelFile gFlLondonModelFile;
-extern ClsnFile gFlLondonCollisionFile;
-extern CLPS_Block sFlLondonClpsBlock;
+extern ModelFile g_fl_london_model_file;
+extern ClsnFile g_fl_london_collision_file;
+extern CLPSBlock s_fl_london_clps_block;
 
-daObjFl_London_c *daObjFl_London_c_classInit() {
+daObjFl_London_c *da_obj_fl_london_c_class_init() {
     return new daObjFl_London_c();
 }
 
-extern "C" SpawnInfo<daObjFl_London_c> g_profile_FL_LONDON = {
-    daObjFl_London_c_classInit,
+extern "C" SpawnInfo<daObjFl_London_c> g_profile_fl_london = {
+    da_obj_fl_london_c_class_init,
     0x0049,
     0x0119,
     0x00000002,
@@ -38,71 +38,71 @@ extern "C" SpawnInfo<daObjFl_London_c> g_profile_FL_LONDON = {
     0x00000000,
 };
 
-s32 daObjFl_London_c::InitResources() {
-    BMD_File *f = dExtSimpleModel_c::LoadFile(gFlLondonModelFile);
-    mModel.SetFile(f, 1, -1);
-    UpdateModelMatrix();
-    UpdateClsnPosAndRot();
-    KCL_File *k = dBgW_Kc::LoadFile(gFlLondonCollisionFile);
-    mMeshCollider.SetFile(k, mClsnMat, FX32_CONST(1.0), mAngle.y, sFlLondonClpsBlock);
-    mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
-    mFlag = 0;
-    mCooldown = OBJ_FL_LONDON_INIT_RESOURCES_COOLDOWN_FRAMES;
+s32 daObjFl_London_c::init_resources() {
+    BMDFile *f = dExtSimpleModel_c::load_file(g_fl_london_model_file);
+    m_model.set_file(f, 1, -1);
+    update_model_matrix();
+    update_clsn_pos_and_rot();
+    KCLFile *k = dBgW_Kc::load_file(g_fl_london_collision_file);
+    m_mesh_collider.set_file(k, m_clsn_mat, FX32_CONST(1.0), m_angle.y, s_fl_london_clps_block);
+    m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_with_transform);
+    m_flag = 0;
+    m_cooldown = OBJ_FL_LONDON_INIT_RESOURCES_COOLDOWN_FRAMES;
     return 1;
 }
 
 s32 daObjFl_London_c::Behavior() {
-    if (DecIfAbove0_Byte(&mCooldown) == 0) {
-        if (mFlag == 0) {
-            mPrevAngle.z -= DEG(1.40625);
-            if (mPrevAngle.z <= -DEG(45)) {
-                mPrevAngle.z = -DEG(45);
-                mCooldown = OBJ_FL_LONDON_BEHAVIOR_COOLDOWN_FRAMES;
-                mFlag = 1;
+    if (dec_if_above0_byte(&m_cooldown) == 0) {
+        if (m_flag == 0) {
+            m_prev_angle.z -= DEG(1.40625);
+            if (m_prev_angle.z <= -DEG(45)) {
+                m_prev_angle.z = -DEG(45);
+                m_cooldown = OBJ_FL_LONDON_BEHAVIOR_COOLDOWN_FRAMES;
+                m_flag = 1;
             }
         } else {
-            mPrevAngle.z += DEG(1.40625);
-            if (mPrevAngle.z >= 0) {
-                mPrevAngle.z = 0;
-                mCooldown = OBJ_FL_LONDON_BEHAVIOR_COOLDOWN_FRAMES;
-                mFlag = 0;
+            m_prev_angle.z += DEG(1.40625);
+            if (m_prev_angle.z >= 0) {
+                m_prev_angle.z = 0;
+                m_cooldown = OBJ_FL_LONDON_BEHAVIOR_COOLDOWN_FRAMES;
+                m_flag = 0;
             }
         }
     } else {
-        if (mCooldown == 1) {
-            if (mFlag == 0)
-                Sound::PlayBank3(NCS_SE_SCT_OPENBRIDGE, mCamSpacePos);
+        if (m_cooldown == 1) {
+            if (m_flag == 0)
+                Sound::play_bank3(NCS_SE_SCT_OPENBRIDGE, m_cam_space_pos);
             else
-                Sound::PlayBank3(NCS_SE_SCT_CLOSEBRIDGE, mCamSpacePos);
+                Sound::play_bank3(NCS_SE_SCT_CLOSEBRIDGE, m_cam_space_pos);
         }
     }
-    mAngle.z = mPrevAngle.z;
-    UpdateModelMatrix();
-    if (IsClsnInRange(0, 0))
-        UpdateClsnPosAndRot();
+    m_angle.z = m_prev_angle.z;
+    update_model_matrix();
+    if (is_clsn_in_range(0, 0))
+        update_clsn_pos_and_rot();
     return 1;
 }
 
 s32 daObjFl_London_c::Render() {
-    mModel.Render(0);
+    m_model.Render(0);
     return 1;
 }
 
-s32 daObjFl_London_c::CleanupResources() {
-    if (mMeshCollider.IsEnabled()) {
-        mMeshCollider.Disable();
+s32 daObjFl_London_c::cleanup_resources() {
+    if (m_mesh_collider.is_enabled()) {
+        m_mesh_collider.disable();
     }
-    gFlLondonModelFile.Release();
-    gFlLondonCollisionFile.Release();
+    g_fl_london_model_file.Release();
+    g_fl_london_collision_file.Release();
     return 1;
 }
 
-void daObjFl_London_c::UpdateModelMatrix() {
-    Matrix4x3_FromRotationZXYExt(&mModel.mat4x3, mAngle.x, mAngle.y, mAngle.z);
-    mModel.mat4x3.t.x = mPos.x >> 3;
-    mModel.mat4x3.t.y = mPos.y >> 3;
-    mModel.mat4x3.t.z = mPos.z >> 3;
+void daObjFl_London_c::update_model_matrix() {
+    matrix4_x3_from_rotation_zxy_ext(&m_model.mat4x3, m_angle.x, m_angle.y, m_angle.z);
+    m_model.mat4x3.t.x = m_pos.x >> 3;
+    m_model.mat4x3.t.y = m_pos.y >> 3;
+    m_model.mat4x3.t.z = m_pos.z >> 3;
 }
 
-ModelFile gFlLondonModelFile(ASSET_FL_LONDON_BMD);
-ClsnFile gFlLondonCollisionFile(ASSET_FL_LONDON_KCL);
+ModelFile g_fl_london_model_file(ASSET_FL_LONDON_BMD);
+ClsnFile g_fl_london_collision_file(ASSET_FL_LONDON_KCL);

@@ -14,41 +14,41 @@ struct daBttBk_c : dActor_c {
         StateFunc update;
     };
 
-    dExtSimpleModel_c mModel;
+    dExtSimpleModel_c m_model;
 
-    dExtShadowModel_c mShadowModel;
+    dExtShadowModel_c m_shadow_model;
 
-    dCcAc_c mdCcAc_c;
+    dCcAc_c md_cc_ac_c;
 
-    dBgCh_Actr mWithMeshClsn;
-    Matrix4x3 mShadowMtx;
-    StateRow *mStateRow;
-    s32 mState;
-    dActor_c *mCarrier;
+    dBgCh_Actr m_with_mesh_clsn;
+    Matrix4x3 m_shadow_mtx;
+    StateRow *m_state_row;
+    s32 m_state;
+    dActor_c *m_carrier;
 
     virtual ~daBttBk_c();
 
-    virtual s32 InitResources();
-    virtual s32 CleanupResources();
+    virtual s32 init_resources();
+    virtual s32 cleanup_resources();
     virtual s32 Behavior();
     virtual s32 Render();
-    virtual void OnPendingDestroy();
-    virtual s32 OnYoshiTryEat();
-    virtual void OnTurnIntoEgg(daPly_c &player);
+    virtual void on_pending_destroy();
+    virtual s32 on_yoshi_try_eat();
+    virtual void on_turn_into_egg(daPly_c &player);
 
-    void HandleCollision();
-    void UpdateModelTransform();
-    int StateYoshiMouthMain();
-    int StateYoshiMouthInit();
-    int StateCarriedMain();
-    int StateCarriedInit();
-    int StateFallMain();
-    int StateFallInit();
-    void UpdateState();
-    void EnterState();
-    void SetState(int i);
+    void handle_collision();
+    void update_model_transform();
+    int state_yoshi_mouth_main();
+    int state_yoshi_mouth_init();
+    int state_carried_main();
+    int state_carried_init();
+    int state_fall_main();
+    int state_fall_init();
+    void update_state();
+    void enter_state();
+    void set_state(int i);
 };
 
-typedef char daBttBk_c_size_must_be_0x378[sizeof(daBttBk_c) == 0x378 ? 1 : -1];
+typedef char DaBttBkCSizeMustBe0x378[sizeof(daBttBk_c) == 0x378 ? 1 : -1];
 
 #endif

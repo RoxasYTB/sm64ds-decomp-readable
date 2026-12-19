@@ -2,19 +2,19 @@
 #include "engine/model/model_file.h"
 #include "engine/animation/texture_pattern_anim_file.h"
 
-void BTP_BindToModel(struct BMD_File *model, BTP_File *file) {
+void btp_bind_to_model(struct BMDFile *model, BTPFile *file) {
     int i;
     BTPNameRecord *rec;
 
-    rec = file->texRecords;
-    for (i = 0; i < file->numTexRecords; i++, rec++) {
-        rec->resourceId = BMD_FindTexture(model, rec->name);
+    rec = file->tex_records;
+    for (i = 0; i < file->num_tex_records; i++, rec++) {
+        rec->resource_id = bmd_find_texture(model, rec->name);
     }
-    rec = file->palRecords;
-    for (i = 0; i < file->numPalRecords; i++, rec++) {
-        rec->resourceId = BMD_FindPalette(model, rec->name);
+    rec = file->pal_records;
+    for (i = 0; i < file->num_pal_records; i++, rec++) {
+        rec->resource_id = bmd_find_palette(model, rec->name);
     }
-    for (i = 0; i < file->numSeqRecords; i++) {
-        file->seqRecords[i].materialId = BMD_FindMaterial(model, file->seqRecords[i].name);
+    for (i = 0; i < file->num_seq_records; i++) {
+        file->seq_records[i].material_id = bmd_find_material(model, file->seq_records[i].name);
     }
 }

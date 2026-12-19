@@ -16,110 +16,110 @@ extern "C" {
 #define MIN_ALIGNMENT 4
 
 #define NNSi_FndRoundUp(value, alignment) (((value) + (alignment - 1)) & ~(alignment - 1))
-#define NNSi_FndRoundUpPtr(ptr, alignment) ((void *)NNSi_FndRoundUp(NNSiGetUIntPtr(ptr), alignment))
+#define NNSi_FndRoundUpPtr(ptr, alignment) ((void *)NNSi_FndRoundUp(nn_si_get_u_int_ptr(ptr), alignment))
 #define NNSi_FndRoundDown(value, alignment) ((value) & ~(alignment - 1))
-#define NNSi_FndRoundDownPtr(ptr, alignment) ((void *)NNSi_FndRoundDown(NNSiGetUIntPtr(ptr), alignment))
+#define NNSi_FndRoundDownPtr(ptr, alignment) ((void *)NNSi_FndRoundDown(nn_si_get_u_int_ptr(ptr), alignment))
 
 #define NNSi_FndGetBitValue(data, st, bits) (((data) >> (st)) & ((1 << (bits)) - 1))
 #define NNSi_FndSetBitValue(data, st, bits, val)                                                   \
     do {                                                                                           \
-        u32 maskBits = (u32)((1 << (bits)) - 1);                                                   \
-        u32 newVal = (val) & maskBits;                                                             \
-        (void)(maskBits <<= st);                                                                   \
-        (data) &= ~maskBits;                                                                       \
-        (data) |= newVal << (st);                                                                  \
+        u32 mask_bits = (u32)((1 << (bits)) - 1);                                                   \
+        u32 new_val = (val) & mask_bits;                                                             \
+        (void)(mask_bits <<= st);                                                                   \
+        (data) &= ~mask_bits;                                                                       \
+        (data) |= new_val << (st);                                                                  \
     } while (0)
 
-static inline u32 NNSiGetUIntPtr(const void *ptr) {
+static inline u32 nn_si_get_u_int_ptr(const void *ptr) {
     return (u32)ptr;
 }
 
-static inline u32 GetOffsetFromPtr(const void *start, const void *end) {
-    return NNSiGetUIntPtr(end) - NNSiGetUIntPtr(start);
+static inline u32 get_offset_from_ptr(const void *start, const void *end) {
+    return nn_si_get_u_int_ptr(end) - nn_si_get_u_int_ptr(start);
 }
 
-static inline void *AddU32ToPtr(void *ptr, u32 val) {
-    return (void *)(NNSiGetUIntPtr(ptr) + val);
+static inline void *add_u32_to_ptr(void *ptr, u32 val) {
+    return (void *)(nn_si_get_u_int_ptr(ptr) + val);
 }
 
-static inline void *SubU32ToPtr(void *ptr, u32 val) {
-    return (void *)(NNSiGetUIntPtr(ptr) - val);
+static inline void *sub_u32_to_ptr(void *ptr, u32 val) {
+    return (void *)(nn_si_get_u_int_ptr(ptr) - val);
 }
 
-static inline int ComparePtr(const void *a, const void *b) {
+static inline int compare_ptr(const void *a, const void *b) {
     return (const u8 *)a - (const u8 *)b;
 }
 
-static inline u16 GetOptForHeap(const NNSiFndHeapHead *pHeapHd) {
-    return (u16)NNSi_FndGetBitValue(pHeapHd->attribute, HEAP_GROUP_ID_SHIFT, HEAP_GROUP_ID_BITS);
+static inline u16 get_opt_for_heap(const NNSiFndHeapHead *p_heap_hd) {
+    return (u16)NNSi_FndGetBitValue(p_heap_hd->attribute, HEAP_GROUP_ID_SHIFT, HEAP_GROUP_ID_BITS);
 }
 
-static inline void FillAllocMemory(NNSiFndHeapHead *pHeapHd, void *address, u32 size) {
-    if (GetOptForHeap(pHeapHd) & 1) {
+static inline void fill_alloc_memory(NNSiFndHeapHead *p_heap_hd, void *address, u32 size) {
+    if (get_opt_for_heap(p_heap_hd) & 1) {
         volatile int fill = 0;
         MI_CpuFill32(address, fill, size);
     }
 }
 
-static inline NNSiFndExpHeapHead *GetExpHeapHeadPtrFromHeapHead(NNSiFndHeapHead *pHHead) {
-    return (NNSiFndExpHeapHead *)AddU32ToPtr(pHHead, sizeof(NNSiFndHeapHead));
+static inline NNSiFndExpHeapHead *get_exp_heap_head_ptr_from_heap_head(NNSiFndHeapHead *p_h_head) {
+    return (NNSiFndExpHeapHead *)add_u32_to_ptr(p_h_head, sizeof(NNSiFndHeapHead));
 }
 
-static inline NNSiFndHeapHead *GetHeapHeadPtrFromExpHeapHead(NNSiFndExpHeapHead *pEHHead) {
-    return (NNSiFndHeapHead *)SubU32ToPtr(pEHHead, sizeof(NNSiFndHeapHead));
+static inline NNSiFndHeapHead *get_heap_head_ptr_from_exp_heap_head(NNSiFndExpHeapHead *p_eh_head) {
+    return (NNSiFndHeapHead *)sub_u32_to_ptr(p_eh_head, sizeof(NNSiFndHeapHead));
 }
 
-static inline NNSiFndExpHeapHead *GetExpHeapHeadPtrFromHandle(NNSFndHeapHandle heap) {
-    return GetExpHeapHeadPtrFromHeapHead(heap);
+static inline NNSiFndExpHeapHead *get_exp_heap_head_ptr_from_handle(NNSFndHeapHandle heap) {
+    return get_exp_heap_head_ptr_from_heap_head(heap);
 }
 
-static inline void *GetMemPtrForMBlock(NNSiFndExpHeapMBlockHead *pMBlkHd) {
-    return AddU32ToPtr(pMBlkHd, sizeof(NNSiFndExpHeapMBlockHead));
+static inline void *get_mem_ptr_for_m_block(NNSiFndExpHeapMBlockHead *p_m_blk_hd) {
+    return add_u32_to_ptr(p_m_blk_hd, sizeof(NNSiFndExpHeapMBlockHead));
 }
 
-static inline NNSiFndExpHeapMBlockHead *GetMBlockHeadPtr(void *memBlock) {
-    return (NNSiFndExpHeapMBlockHead *)SubU32ToPtr(memBlock, sizeof(NNSiFndExpHeapMBlockHead));
+static inline NNSiFndExpHeapMBlockHead *get_m_block_head_ptr(void *memBlock) {
+    return (NNSiFndExpHeapMBlockHead *)sub_u32_to_ptr(memBlock, sizeof(NNSiFndExpHeapMBlockHead));
 }
 
-static inline const NNSiFndExpHeapMBlockHead *GetMBlockHeadCPtr(const void *memBlock) {
-    return (const NNSiFndExpHeapMBlockHead *)(NNSiGetUIntPtr(memBlock) -
+static inline const NNSiFndExpHeapMBlockHead *get_m_block_head_c_ptr(const void *memBlock) {
+    return (const NNSiFndExpHeapMBlockHead *)(nn_si_get_u_int_ptr(memBlock) -
                                               sizeof(NNSiFndExpHeapMBlockHead));
 }
 
-static inline void *GetMBlockEndAddr(NNSiFndExpHeapMBlockHead *pMBHead) {
-    return AddU32ToPtr(GetMemPtrForMBlock(pMBHead), pMBHead->blockSize);
+static inline void *get_m_block_end_addr(NNSiFndExpHeapMBlockHead *p_mb_head) {
+    return add_u32_to_ptr(get_mem_ptr_for_m_block(p_mb_head), p_mb_head->blockSize);
 }
 
-static inline u16 GetAlignmentForMBlock(const NNSiFndExpHeapMBlockHead *pMBlkHd) {
-    return (u16)NNSi_FndGetBitValue(pMBlkHd->attribute, MBLOCK_ALIGN_SHIFT, MBLOCK_ALIGN_BITS);
+static inline u16 get_alignment_for_m_block(const NNSiFndExpHeapMBlockHead *p_m_blk_hd) {
+    return (u16)NNSi_FndGetBitValue(p_m_blk_hd->attribute, MBLOCK_ALIGN_SHIFT, MBLOCK_ALIGN_BITS);
 }
 
-static inline void SetAlignmentForMBlock(NNSiFndExpHeapMBlockHead *pMBlkHd, u16 alignment) {
-    NNSi_FndSetBitValue(pMBlkHd->attribute, MBLOCK_ALIGN_SHIFT, MBLOCK_ALIGN_BITS, alignment);
+static inline void set_alignment_for_m_block(NNSiFndExpHeapMBlockHead *p_m_blk_hd, u16 alignment) {
+    NNSi_FndSetBitValue(p_m_blk_hd->attribute, MBLOCK_ALIGN_SHIFT, MBLOCK_ALIGN_BITS, alignment);
 }
 
-static inline void SetGroupIDForMBlock(NNSiFndExpHeapMBlockHead *pMBHead, u16 id) {
-    NNSi_FndSetBitValue(pMBHead->attribute, HEAP_GROUP_ID_SHIFT, HEAP_GROUP_ID_BITS, id);
+static inline void set_group_id_for_m_block(NNSiFndExpHeapMBlockHead *p_mb_head, u16 id) {
+    NNSi_FndSetBitValue(p_mb_head->attribute, HEAP_GROUP_ID_SHIFT, HEAP_GROUP_ID_BITS, id);
 }
 
-static inline void SetAllocDirForMBlock(NNSiFndExpHeapMBlockHead *pMBHead, u16 mode) {
-    NNSi_FndSetBitValue(pMBHead->attribute, MBLOCK_MODE_SHIFT, MBLOCK_MODE_BITS, mode);
+static inline void set_alloc_dir_for_m_block(NNSiFndExpHeapMBlockHead *p_mb_head, u16 mode) {
+    NNSi_FndSetBitValue(p_mb_head->attribute, MBLOCK_MODE_SHIFT, MBLOCK_MODE_BITS, mode);
 }
 
-static inline u16 GetAllocMode(NNSiFndExpHeapHead *pEHHead) {
-    return (u16)NNSi_FndGetBitValue(pEHHead->feature, 0, 1);
+static inline u16 get_alloc_mode(NNSiFndExpHeapHead *p_eh_head) {
+    return (u16)NNSi_FndGetBitValue(p_eh_head->feature, 0, 1);
 }
 
-static inline void SetAllocMode(NNSiFndExpHeapHead *pEHHead, u16 mode) {
-    NNSi_FndSetBitValue(pEHHead->feature, 0, 1, mode);
+static inline void set_alloc_mode(NNSiFndExpHeapHead *p_eh_head, u16 mode) {
+    NNSi_FndSetBitValue(p_eh_head->feature, 0, 1, mode);
 }
 
-void GetRegionOfMBlock(NNSiMemRegion *region, NNSiFndExpHeapMBlockHead *block) {
-    region->start = SubU32ToPtr(block, GetAlignmentForMBlock(block));
-    region->end = GetMBlockEndAddr(block);
+void get_region_of_m_block(NNSiMemRegion *region, NNSiFndExpHeapMBlockHead *block) {
+    region->start = sub_u32_to_ptr(block, get_alignment_for_m_block(block));
+    region->end = get_m_block_end_addr(block);
 }
 
-NNSiFndExpHeapMBlockHead *RemoveMBlock(NNSiFndExpMBlockList *list,
+NNSiFndExpHeapMBlockHead *remove_m_block(NNSiFndExpMBlockList *list,
                                        NNSiFndExpHeapMBlockHead *block) {
     NNSiFndExpHeapMBlockHead *const prev = block->pMBHeadPrev;
     NNSiFndExpHeapMBlockHead *const next = block->pMBHeadNext;
@@ -139,7 +139,7 @@ NNSiFndExpHeapMBlockHead *RemoveMBlock(NNSiFndExpMBlockList *list,
     return prev;
 }
 
-NNSiFndExpHeapMBlockHead *InsertMBlock(NNSiFndExpMBlockList *list, NNSiFndExpHeapMBlockHead *target,
+NNSiFndExpHeapMBlockHead *insert_m_block(NNSiFndExpMBlockList *list, NNSiFndExpHeapMBlockHead *target,
                                        NNSiFndExpHeapMBlockHead *prev) {
     NNSiFndExpHeapMBlockHead *next;
 
@@ -162,216 +162,216 @@ NNSiFndExpHeapMBlockHead *InsertMBlock(NNSiFndExpMBlockList *list, NNSiFndExpHea
     return target;
 }
 
-static inline void AppendMBlock(NNSiFndExpMBlockList *list, NNSiFndExpHeapMBlockHead *block) {
-    (void)InsertMBlock(list, block, list->tail);
+static inline void append_m_block(NNSiFndExpMBlockList *list, NNSiFndExpHeapMBlockHead *block) {
+    (void)insert_m_block(list, block, list->tail);
 }
 
-NNSiFndExpHeapMBlockHead *InitMBlock(const NNSiMemRegion *pRegion, u16 signature) {
-    NNSiFndExpHeapMBlockHead *block = (NNSiFndExpHeapMBlockHead *)pRegion->start;
+NNSiFndExpHeapMBlockHead *init_m_block(const NNSiMemRegion *p_region, u16 signature) {
+    NNSiFndExpHeapMBlockHead *block = (NNSiFndExpHeapMBlockHead *)p_region->start;
 
     block->signature = signature;
     block->attribute = 0;
-    block->blockSize = GetOffsetFromPtr(GetMemPtrForMBlock(block), pRegion->end);
+    block->blockSize = get_offset_from_ptr(get_mem_ptr_for_m_block(block), p_region->end);
     block->pMBHeadPrev = 0;
     block->pMBHeadNext = 0;
 
     return block;
 }
 
-static inline NNSiFndExpHeapMBlockHead *InitFreeMBlock(const NNSiMemRegion *pRegion) {
-    return InitMBlock(pRegion, MBLOCK_FREE_SIGNATURE);
+static inline NNSiFndExpHeapMBlockHead *init_free_m_block(const NNSiMemRegion *p_region) {
+    return init_m_block(p_region, MBLOCK_FREE_SIGNATURE);
 }
 
-NNSiFndHeapHead *InitExpHeap(void *startAddress, void *endAddress, u16 optFlag) {
-    NNSiFndHeapHead *pHeapHd = (NNSiFndHeapHead *)startAddress;
-    NNSiFndExpHeapHead *pExpHeapHd = GetExpHeapHeadPtrFromHeapHead(pHeapHd);
+NNSiFndHeapHead *init_exp_heap(void *startAddress, void *end_address, u16 optFlag) {
+    NNSiFndHeapHead *p_heap_hd = (NNSiFndHeapHead *)startAddress;
+    NNSiFndExpHeapHead *p_exp_heap_hd = get_exp_heap_head_ptr_from_heap_head(p_heap_hd);
 
-    NNSi_FndInitHeapHead(pHeapHd, 0x45585048,
-                         AddU32ToPtr(pExpHeapHd, sizeof(NNSiFndExpHeapHead)), endAddress, optFlag);
+    NNSi_FndInitHeapHead(p_heap_hd, 0x45585048,
+                         add_u32_to_ptr(p_exp_heap_hd, sizeof(NNSiFndExpHeapHead)), end_address, optFlag);
 
-    pExpHeapHd->groupID = 0;
-    pExpHeapHd->feature = 0;
-    SetAllocMode(pExpHeapHd, 0);
+    p_exp_heap_hd->groupID = 0;
+    p_exp_heap_hd->feature = 0;
+    set_alloc_mode(p_exp_heap_hd, 0);
 
     {
-        NNSiFndExpHeapMBlockHead *pMBHead;
+        NNSiFndExpHeapMBlockHead *p_mb_head;
         NNSiMemRegion region;
 
-        region.start = pHeapHd->heapStart;
-        region.end = pHeapHd->heapEnd;
-        pMBHead = InitFreeMBlock(&region);
+        region.start = p_heap_hd->heapStart;
+        region.end = p_heap_hd->heapEnd;
+        p_mb_head = init_free_m_block(&region);
 
-        pExpHeapHd->mbFreeList.head = pMBHead;
-        pExpHeapHd->mbFreeList.tail = pMBHead;
-        pExpHeapHd->mbUsedList.head = 0;
-        pExpHeapHd->mbUsedList.tail = 0;
+        p_exp_heap_hd->mbFreeList.head = p_mb_head;
+        p_exp_heap_hd->mbFreeList.tail = p_mb_head;
+        p_exp_heap_hd->mbUsedList.head = 0;
+        p_exp_heap_hd->mbUsedList.tail = 0;
     }
 
-    return pHeapHd;
+    return p_heap_hd;
 }
 
-void *AllocUsedBlockFromFreeBlock(NNSiFndExpHeapHead *pEHHead,
-                                  NNSiFndExpHeapMBlockHead *pMBHeadFree, void *mblock, u32 size,
+void *alloc_used_block_from_free_block(NNSiFndExpHeapHead *p_eh_head,
+                                  NNSiFndExpHeapMBlockHead *p_mb_head_free, void *mblock, u32 size,
                                   u16 direction) {
     NNSiMemRegion freeRgnT;
     NNSiMemRegion freeRgnB;
-    NNSiFndExpHeapMBlockHead *pMBHeadFreePrev;
+    NNSiFndExpHeapMBlockHead *p_mb_head_free_prev;
 
-    GetRegionOfMBlock(&freeRgnT, pMBHeadFree);
+    get_region_of_m_block(&freeRgnT, p_mb_head_free);
     freeRgnB.end = freeRgnT.end;
-    freeRgnB.start = AddU32ToPtr(mblock, size);
-    freeRgnT.end = SubU32ToPtr(mblock, sizeof(NNSiFndExpHeapMBlockHead));
+    freeRgnB.start = add_u32_to_ptr(mblock, size);
+    freeRgnT.end = sub_u32_to_ptr(mblock, sizeof(NNSiFndExpHeapMBlockHead));
 
-    pMBHeadFreePrev = RemoveMBlock(&pEHHead->mbFreeList, pMBHeadFree);
+    p_mb_head_free_prev = remove_m_block(&p_eh_head->mbFreeList, p_mb_head_free);
 
-    if (GetOffsetFromPtr(freeRgnT.start, freeRgnT.end) < sizeof(NNSiFndExpHeapMBlockHead)) {
+    if (get_offset_from_ptr(freeRgnT.start, freeRgnT.end) < sizeof(NNSiFndExpHeapMBlockHead)) {
         freeRgnT.end = freeRgnT.start;
     } else {
-        pMBHeadFreePrev =
-            InsertMBlock(&pEHHead->mbFreeList, InitFreeMBlock(&freeRgnT), pMBHeadFreePrev);
+        p_mb_head_free_prev =
+            insert_m_block(&p_eh_head->mbFreeList, init_free_m_block(&freeRgnT), p_mb_head_free_prev);
     }
 
-    if (GetOffsetFromPtr(freeRgnB.start, freeRgnB.end) < sizeof(NNSiFndExpHeapMBlockHead)) {
+    if (get_offset_from_ptr(freeRgnB.start, freeRgnB.end) < sizeof(NNSiFndExpHeapMBlockHead)) {
         freeRgnB.start = freeRgnB.end;
     } else {
-        (void)InsertMBlock(&pEHHead->mbFreeList, InitFreeMBlock(&freeRgnB), pMBHeadFreePrev);
+        (void)insert_m_block(&p_eh_head->mbFreeList, init_free_m_block(&freeRgnB), p_mb_head_free_prev);
     }
 
-    FillAllocMemory(GetHeapHeadPtrFromExpHeapHead(pEHHead), freeRgnT.end,
-                    GetOffsetFromPtr(freeRgnT.end, freeRgnB.start));
+    fill_alloc_memory(get_heap_head_ptr_from_exp_heap_head(p_eh_head), freeRgnT.end,
+                    get_offset_from_ptr(freeRgnT.end, freeRgnB.start));
 
     {
-        NNSiFndExpHeapMBlockHead *pMBHeadNewUsed;
+        NNSiFndExpHeapMBlockHead *p_mb_head_new_used;
         NNSiMemRegion region;
 
-        region.start = SubU32ToPtr(mblock, sizeof(NNSiFndExpHeapMBlockHead));
+        region.start = sub_u32_to_ptr(mblock, sizeof(NNSiFndExpHeapMBlockHead));
         region.end = freeRgnB.start;
 
-        pMBHeadNewUsed = InitMBlock(&region, MBLOCK_USED_SIGNATURE);
-        SetAllocDirForMBlock(pMBHeadNewUsed, direction);
-        SetAlignmentForMBlock(pMBHeadNewUsed, (u16)GetOffsetFromPtr(freeRgnT.end, pMBHeadNewUsed));
-        SetGroupIDForMBlock(pMBHeadNewUsed, pEHHead->groupID);
-        AppendMBlock(&pEHHead->mbUsedList, pMBHeadNewUsed);
+        p_mb_head_new_used = init_m_block(&region, MBLOCK_USED_SIGNATURE);
+        set_alloc_dir_for_m_block(p_mb_head_new_used, direction);
+        set_alignment_for_m_block(p_mb_head_new_used, (u16)get_offset_from_ptr(freeRgnT.end, p_mb_head_new_used));
+        set_group_id_for_m_block(p_mb_head_new_used, p_eh_head->groupID);
+        append_m_block(&p_eh_head->mbUsedList, p_mb_head_new_used);
     }
 
     return mblock;
 }
 
-void *AllocFromHead(NNSiFndHeapHead *pHeapHd, u32 size, int alignment) {
-    NNSiFndExpHeapHead *pExpHeapHd = GetExpHeapHeadPtrFromHeapHead(pHeapHd);
-    const int bAllocFirst = GetAllocMode(pExpHeapHd) == 0;
+void *alloc_from_head(NNSiFndHeapHead *p_heap_hd, u32 size, int alignment) {
+    NNSiFndExpHeapHead *p_exp_heap_hd = get_exp_heap_head_ptr_from_heap_head(p_heap_hd);
+    const int b_alloc_first = get_alloc_mode(p_exp_heap_hd) == 0;
 
-    NNSiFndExpHeapMBlockHead *pMBlkHd = 0;
-    NNSiFndExpHeapMBlockHead *pMBlkHdFound = 0;
-    u32 foundSize = MBLOCK_NO_SIZE;
-    void *foundMBlock = 0;
+    NNSiFndExpHeapMBlockHead *p_m_blk_hd = 0;
+    NNSiFndExpHeapMBlockHead *p_m_blk_hd_found = 0;
+    u32 found_size = MBLOCK_NO_SIZE;
+    void *found_m_block = 0;
 
-    for (pMBlkHd = pExpHeapHd->mbFreeList.head; pMBlkHd; pMBlkHd = pMBlkHd->pMBHeadNext) {
-        void *const mblock = GetMemPtrForMBlock(pMBlkHd);
-        void *const reqMBlock = NNSi_FndRoundUpPtr(mblock, alignment);
-        const u32 offset = GetOffsetFromPtr(mblock, reqMBlock);
+    for (p_m_blk_hd = p_exp_heap_hd->mbFreeList.head; p_m_blk_hd; p_m_blk_hd = p_m_blk_hd->pMBHeadNext) {
+        void *const mblock = get_mem_ptr_for_m_block(p_m_blk_hd);
+        void *const req_m_block = NNSi_FndRoundUpPtr(mblock, alignment);
+        const u32 offset = get_offset_from_ptr(mblock, req_m_block);
 
-        if (pMBlkHd->blockSize >= size + offset && foundSize > pMBlkHd->blockSize) {
-            pMBlkHdFound = pMBlkHd;
-            foundSize = pMBlkHd->blockSize;
-            foundMBlock = reqMBlock;
+        if (p_m_blk_hd->blockSize >= size + offset && found_size > p_m_blk_hd->blockSize) {
+            p_m_blk_hd_found = p_m_blk_hd;
+            found_size = p_m_blk_hd->blockSize;
+            found_m_block = req_m_block;
 
-            if (bAllocFirst || foundSize == size) {
+            if (b_alloc_first || found_size == size) {
                 break;
             }
         }
     }
 
-    if (!pMBlkHdFound) {
+    if (!p_m_blk_hd_found) {
         return 0;
     }
 
-    return AllocUsedBlockFromFreeBlock(pExpHeapHd, pMBlkHdFound, foundMBlock, size, 0);
+    return alloc_used_block_from_free_block(p_exp_heap_hd, p_m_blk_hd_found, found_m_block, size, 0);
 }
 
-void *AllocFromTail(NNSiFndHeapHead *pHeapHd, u32 size, int alignment) {
-    NNSiFndExpHeapHead *pExpHeapHd = GetExpHeapHeadPtrFromHeapHead(pHeapHd);
-    const int bAllocFirst = GetAllocMode(pExpHeapHd) == 0;
+void *alloc_from_tail(NNSiFndHeapHead *p_heap_hd, u32 size, int alignment) {
+    NNSiFndExpHeapHead *p_exp_heap_hd = get_exp_heap_head_ptr_from_heap_head(p_heap_hd);
+    const int b_alloc_first = get_alloc_mode(p_exp_heap_hd) == 0;
 
-    NNSiFndExpHeapMBlockHead *pMBlkHd = 0;
-    NNSiFndExpHeapMBlockHead *pMBlkHdFound = 0;
-    u32 foundSize = MBLOCK_NO_SIZE;
-    void *foundMBlock = 0;
+    NNSiFndExpHeapMBlockHead *p_m_blk_hd = 0;
+    NNSiFndExpHeapMBlockHead *p_m_blk_hd_found = 0;
+    u32 found_size = MBLOCK_NO_SIZE;
+    void *found_m_block = 0;
 
-    for (pMBlkHd = pExpHeapHd->mbFreeList.tail; pMBlkHd; pMBlkHd = pMBlkHd->pMBHeadPrev) {
-        void *const mblock = GetMemPtrForMBlock(pMBlkHd);
-        void *const mblockEnd = AddU32ToPtr(mblock, pMBlkHd->blockSize);
-        void *const reqMBlock = NNSi_FndRoundDownPtr(SubU32ToPtr(mblockEnd, size), alignment);
+    for (p_m_blk_hd = p_exp_heap_hd->mbFreeList.tail; p_m_blk_hd; p_m_blk_hd = p_m_blk_hd->pMBHeadPrev) {
+        void *const mblock = get_mem_ptr_for_m_block(p_m_blk_hd);
+        void *const mblock_end = add_u32_to_ptr(mblock, p_m_blk_hd->blockSize);
+        void *const req_m_block = NNSi_FndRoundDownPtr(sub_u32_to_ptr(mblock_end, size), alignment);
 
-        if (ComparePtr(reqMBlock, mblock) >= 0 && foundSize > pMBlkHd->blockSize) {
-            pMBlkHdFound = pMBlkHd;
-            foundSize = pMBlkHd->blockSize;
-            foundMBlock = reqMBlock;
+        if (compare_ptr(req_m_block, mblock) >= 0 && found_size > p_m_blk_hd->blockSize) {
+            p_m_blk_hd_found = p_m_blk_hd;
+            found_size = p_m_blk_hd->blockSize;
+            found_m_block = req_m_block;
 
-            if (bAllocFirst || foundSize == size) {
+            if (b_alloc_first || found_size == size) {
                 break;
             }
         }
     }
 
-    if (!pMBlkHdFound) {
+    if (!p_m_blk_hd_found) {
         return 0;
     }
 
-    return AllocUsedBlockFromFreeBlock(pExpHeapHd, pMBlkHdFound, foundMBlock, size, 1);
+    return alloc_used_block_from_free_block(p_exp_heap_hd, p_m_blk_hd_found, found_m_block, size, 1);
 }
 
-int RecycleRegion(NNSiFndExpHeapHead *pEHHead, const NNSiMemRegion *pRegion) {
-    NNSiFndExpHeapMBlockHead *pBlkPrFree = 0;
-    NNSiMemRegion freeRgn = *pRegion;
+int recycle_region(NNSiFndExpHeapHead *p_eh_head, const NNSiMemRegion *p_region) {
+    NNSiFndExpHeapMBlockHead *p_blk_pr_free = 0;
+    NNSiMemRegion freeRgn = *p_region;
 
     {
-        NNSiFndExpHeapMBlockHead *pBlk;
+        NNSiFndExpHeapMBlockHead *p_blk;
 
-        for (pBlk = pEHHead->mbFreeList.head; pBlk; pBlk = pBlk->pMBHeadNext) {
-            if (pBlk < pRegion->start) {
-                pBlkPrFree = pBlk;
+        for (p_blk = p_eh_head->mbFreeList.head; p_blk; p_blk = p_blk->pMBHeadNext) {
+            if (p_blk < p_region->start) {
+                p_blk_pr_free = p_blk;
                 continue;
             }
 
-            if (pBlk == pRegion->end) {
-                freeRgn.end = GetMBlockEndAddr(pBlk);
-                (void)RemoveMBlock(&pEHHead->mbFreeList, pBlk);
+            if (p_blk == p_region->end) {
+                freeRgn.end = get_m_block_end_addr(p_blk);
+                (void)remove_m_block(&p_eh_head->mbFreeList, p_blk);
             }
             break;
         }
     }
 
-    if (pBlkPrFree && GetMBlockEndAddr(pBlkPrFree) == pRegion->start) {
-        freeRgn.start = pBlkPrFree;
-        pBlkPrFree = RemoveMBlock(&pEHHead->mbFreeList, pBlkPrFree);
+    if (p_blk_pr_free && get_m_block_end_addr(p_blk_pr_free) == p_region->start) {
+        freeRgn.start = p_blk_pr_free;
+        p_blk_pr_free = remove_m_block(&p_eh_head->mbFreeList, p_blk_pr_free);
     }
 
-    if (GetOffsetFromPtr(freeRgn.start, freeRgn.end) < sizeof(NNSiFndExpHeapMBlockHead)) {
+    if (get_offset_from_ptr(freeRgn.start, freeRgn.end) < sizeof(NNSiFndExpHeapMBlockHead)) {
         return 0;
     }
 
-    (void)InsertMBlock(&pEHHead->mbFreeList, InitFreeMBlock(&freeRgn), pBlkPrFree);
+    (void)insert_m_block(&p_eh_head->mbFreeList, init_free_m_block(&freeRgn), p_blk_pr_free);
 
     return 1;
 }
 
 NNSFndHeapHandle NNS_FndCreateExpHeapEx(void *startAddress, u32 size, u16 optFlag) {
-    void *endAddress;
+    void *end_address;
 
-    endAddress = NNSi_FndRoundDownPtr(AddU32ToPtr(startAddress, size), MIN_ALIGNMENT);
+    end_address = NNSi_FndRoundDownPtr(add_u32_to_ptr(startAddress, size), MIN_ALIGNMENT);
     startAddress = NNSi_FndRoundUpPtr(startAddress, MIN_ALIGNMENT);
 
-    if (NNSiGetUIntPtr(startAddress) > NNSiGetUIntPtr(endAddress) ||
-        GetOffsetFromPtr(startAddress, endAddress) <
+    if (nn_si_get_u_int_ptr(startAddress) > nn_si_get_u_int_ptr(end_address) ||
+        get_offset_from_ptr(startAddress, end_address) <
             sizeof(NNSiFndHeapHead) + sizeof(NNSiFndExpHeapHead) +
                 sizeof(NNSiFndExpHeapMBlockHead) + MIN_ALIGNMENT) {
         return 0;
     }
 
     {
-        NNSiFndHeapHead *pHeapHd = InitExpHeap(startAddress, endAddress, optFlag);
-        return pHeapHd;
+        NNSiFndHeapHead *p_heap_hd = init_exp_heap(startAddress, end_address, optFlag);
+        return p_heap_hd;
     }
 }
 
@@ -389,126 +389,126 @@ void *NNS_FndAllocFromExpHeapEx(NNSFndHeapHandle heap, u32 size, int alignment) 
     size = NNSi_FndRoundUp(size, MIN_ALIGNMENT);
 
     if (alignment >= 0) {
-        memory = AllocFromHead(heap, size, alignment);
+        memory = alloc_from_head(heap, size, alignment);
     } else {
-        memory = AllocFromTail(heap, size, -alignment);
+        memory = alloc_from_tail(heap, size, -alignment);
     }
 
     return memory;
 }
 
 u32 NNS_FndResizeForMBlockExpHeap(NNSFndHeapHandle heap, void *memBlock, u32 size) {
-    NNSiFndExpHeapHead *pEHHead;
-    NNSiFndExpHeapMBlockHead *pMBHead;
+    NNSiFndExpHeapHead *p_eh_head;
+    NNSiFndExpHeapMBlockHead *p_mb_head;
 
-    pEHHead = GetExpHeapHeadPtrFromHandle(heap);
-    pMBHead = GetMBlockHeadPtr(memBlock);
+    p_eh_head = get_exp_heap_head_ptr_from_handle(heap);
+    p_mb_head = get_m_block_head_ptr(memBlock);
 
     size = NNSi_FndRoundUp(size, MIN_ALIGNMENT);
-    if (size == pMBHead->blockSize) {
+    if (size == p_mb_head->blockSize) {
         return size;
     }
 
-    if (size > pMBHead->blockSize) {
-        void *crUsedEnd = GetMBlockEndAddr(pMBHead);
+    if (size > p_mb_head->blockSize) {
+        void *cr_used_end = get_m_block_end_addr(p_mb_head);
         NNSiFndExpHeapMBlockHead *block;
 
-        for (block = pEHHead->mbFreeList.head; block; block = block->pMBHeadNext) {
-            if (block == crUsedEnd) {
+        for (block = p_eh_head->mbFreeList.head; block; block = block->pMBHeadNext) {
+            if (block == cr_used_end) {
                 break;
             }
         }
 
         if (!block ||
-            size > pMBHead->blockSize + sizeof(NNSiFndExpHeapMBlockHead) + block->blockSize) {
+            size > p_mb_head->blockSize + sizeof(NNSiFndExpHeapMBlockHead) + block->blockSize) {
             return 0;
         }
 
         {
-            NNSiMemRegion rgnNewFree;
-            void *oldFreeStart;
-            NNSiFndExpHeapMBlockHead *nextBlockPrev;
+            NNSiMemRegion rgn_new_free;
+            void *old_free_start;
+            NNSiFndExpHeapMBlockHead *next_block_prev;
 
-            GetRegionOfMBlock(&rgnNewFree, block);
-            nextBlockPrev = RemoveMBlock(&pEHHead->mbFreeList, block);
+            get_region_of_m_block(&rgn_new_free, block);
+            next_block_prev = remove_m_block(&p_eh_head->mbFreeList, block);
 
-            oldFreeStart = rgnNewFree.start;
-            rgnNewFree.start = AddU32ToPtr(memBlock, size);
+            old_free_start = rgn_new_free.start;
+            rgn_new_free.start = add_u32_to_ptr(memBlock, size);
 
-            if (GetOffsetFromPtr(rgnNewFree.start, rgnNewFree.end) <
+            if (get_offset_from_ptr(rgn_new_free.start, rgn_new_free.end) <
                 sizeof(NNSiFndExpHeapMBlockHead)) {
-                rgnNewFree.start = rgnNewFree.end;
+                rgn_new_free.start = rgn_new_free.end;
             }
 
-            pMBHead->blockSize = GetOffsetFromPtr(memBlock, rgnNewFree.start);
+            p_mb_head->blockSize = get_offset_from_ptr(memBlock, rgn_new_free.start);
 
-            if (GetOffsetFromPtr(rgnNewFree.start, rgnNewFree.end) >=
+            if (get_offset_from_ptr(rgn_new_free.start, rgn_new_free.end) >=
                 sizeof(NNSiFndExpHeapMBlockHead)) {
-                (void)InsertMBlock(&pEHHead->mbFreeList, InitFreeMBlock(&rgnNewFree),
-                                   nextBlockPrev);
+                (void)insert_m_block(&p_eh_head->mbFreeList, init_free_m_block(&rgn_new_free),
+                                   next_block_prev);
             }
 
-            FillAllocMemory(heap, oldFreeStart, GetOffsetFromPtr(oldFreeStart, rgnNewFree.start));
+            fill_alloc_memory(heap, old_free_start, get_offset_from_ptr(old_free_start, rgn_new_free.start));
         }
     } else {
-        NNSiMemRegion rgnNewFree;
-        const u32 oldBlockSize = pMBHead->blockSize;
+        NNSiMemRegion rgn_new_free;
+        const u32 old_block_size = p_mb_head->blockSize;
 
-        rgnNewFree.start = AddU32ToPtr(memBlock, size);
-        rgnNewFree.end = GetMBlockEndAddr(pMBHead);
+        rgn_new_free.start = add_u32_to_ptr(memBlock, size);
+        rgn_new_free.end = get_m_block_end_addr(p_mb_head);
 
-        pMBHead->blockSize = size;
+        p_mb_head->blockSize = size;
 
-        if (!RecycleRegion(pEHHead, &rgnNewFree)) {
-            pMBHead->blockSize = oldBlockSize;
+        if (!recycle_region(p_eh_head, &rgn_new_free)) {
+            p_mb_head->blockSize = old_block_size;
         }
     }
 
-    return pMBHead->blockSize;
+    return p_mb_head->blockSize;
 }
 
 void NNS_FndFreeToExpHeap(NNSFndHeapHandle heap, void *memBlock) {
-    NNSiFndHeapHead *pHeapHd = heap;
-    NNSiFndExpHeapHead *pExpHeapHd = GetExpHeapHeadPtrFromHandle(pHeapHd);
-    NNSiFndExpHeapMBlockHead *pMBHead = GetMBlockHeadPtr(memBlock);
+    NNSiFndHeapHead *p_heap_hd = heap;
+    NNSiFndExpHeapHead *p_exp_heap_hd = get_exp_heap_head_ptr_from_handle(p_heap_hd);
+    NNSiFndExpHeapMBlockHead *p_mb_head = get_m_block_head_ptr(memBlock);
     NNSiMemRegion region;
 
-    GetRegionOfMBlock(&region, pMBHead);
-    (void)RemoveMBlock(&pExpHeapHd->mbUsedList, pMBHead);
-    (void)RecycleRegion(pExpHeapHd, &region);
+    get_region_of_m_block(&region, p_mb_head);
+    (void)remove_m_block(&p_exp_heap_hd->mbUsedList, p_mb_head);
+    (void)recycle_region(p_exp_heap_hd, &region);
 }
 
 u32 NNS_FndGetTotalFreeSizeForExpHeap(NNSFndHeapHandle heap) {
-    u32 sumSize = 0;
-    NNSiFndExpHeapHead *pEHHead = GetExpHeapHeadPtrFromHandle(heap);
-    NNSiFndExpHeapMBlockHead *pMBHead;
+    u32 sum_size = 0;
+    NNSiFndExpHeapHead *p_eh_head = get_exp_heap_head_ptr_from_handle(heap);
+    NNSiFndExpHeapMBlockHead *p_mb_head;
 
-    for (pMBHead = pEHHead->mbFreeList.head; pMBHead; pMBHead = pMBHead->pMBHeadNext) {
-        sumSize += pMBHead->blockSize;
+    for (p_mb_head = p_eh_head->mbFreeList.head; p_mb_head; p_mb_head = p_mb_head->pMBHeadNext) {
+        sum_size += p_mb_head->blockSize;
     }
 
-    return sumSize;
+    return sum_size;
 }
 
 u32 NNS_FndGetAllocatableSizeForExpHeapEx(NNSFndHeapHandle heap, int alignment) {
     alignment = abs(alignment);
 
     {
-        NNSiFndExpHeapHead *pEHHead = GetExpHeapHeadPtrFromHandle(heap);
+        NNSiFndExpHeapHead *p_eh_head = get_exp_heap_head_ptr_from_handle(heap);
         u32 maxSize = 0;
-        u32 offsetMin = MBLOCK_NO_SIZE;
-        NNSiFndExpHeapMBlockHead *pMBlkHd;
+        u32 offset_min = MBLOCK_NO_SIZE;
+        NNSiFndExpHeapMBlockHead *p_m_blk_hd;
 
-        for (pMBlkHd = pEHHead->mbFreeList.head; pMBlkHd; pMBlkHd = pMBlkHd->pMBHeadNext) {
-            void *baseAddress = NNSi_FndRoundUpPtr(GetMemPtrForMBlock(pMBlkHd), alignment);
+        for (p_m_blk_hd = p_eh_head->mbFreeList.head; p_m_blk_hd; p_m_blk_hd = p_m_blk_hd->pMBHeadNext) {
+            void *base_address = NNSi_FndRoundUpPtr(get_mem_ptr_for_m_block(p_m_blk_hd), alignment);
 
-            if (NNSiGetUIntPtr(baseAddress) < NNSiGetUIntPtr(GetMBlockEndAddr(pMBlkHd))) {
-                const u32 blockSize = GetOffsetFromPtr(baseAddress, GetMBlockEndAddr(pMBlkHd));
-                const u32 offset = GetOffsetFromPtr(GetMemPtrForMBlock(pMBlkHd), baseAddress);
+            if (nn_si_get_u_int_ptr(base_address) < nn_si_get_u_int_ptr(get_m_block_end_addr(p_m_blk_hd))) {
+                const u32 blockSize = get_offset_from_ptr(base_address, get_m_block_end_addr(p_m_blk_hd));
+                const u32 offset = get_offset_from_ptr(get_mem_ptr_for_m_block(p_m_blk_hd), base_address);
 
-                if (maxSize < blockSize || (maxSize == blockSize && offsetMin > offset)) {
+                if (maxSize < blockSize || (maxSize == blockSize && offset_min > offset)) {
                     maxSize = blockSize;
-                    offsetMin = offset;
+                    offset_min = offset;
                 }
             }
         }
@@ -518,29 +518,29 @@ u32 NNS_FndGetAllocatableSizeForExpHeapEx(NNSFndHeapHandle heap, int alignment) 
 }
 
 u16 NNS_FndSetGroupIDForExpHeap(NNSFndHeapHandle heap, u32 groupID) {
-    NNSiFndExpHeapHead *pEHHead = GetExpHeapHeadPtrFromHandle(heap);
-    u16 oldGroupID = pEHHead->groupID;
-    pEHHead->groupID = groupID;
+    NNSiFndExpHeapHead *p_eh_head = get_exp_heap_head_ptr_from_handle(heap);
+    u16 old_group_id = p_eh_head->groupID;
+    p_eh_head->groupID = groupID;
 
-    return oldGroupID;
+    return old_group_id;
 }
 
 u16 NNS_FndGetGroupIDForExpHeap(NNSFndHeapHandle heap) {
-    return GetExpHeapHeadPtrFromHandle(heap)->groupID;
+    return get_exp_heap_head_ptr_from_handle(heap)->groupID;
 }
 
 void NNS_FndVisitAllocatedForExpHeap(NNSFndHeapHandle heap, NNSFndHeapVisitor visitor,
                                      u32 userParam) {
-    NNSiFndExpHeapMBlockHead *pMBHead = GetExpHeapHeadPtrFromHandle(heap)->mbUsedList.head;
+    NNSiFndExpHeapMBlockHead *p_mb_head = get_exp_heap_head_ptr_from_handle(heap)->mbUsedList.head;
 
-    while (pMBHead) {
-        NNSiFndExpHeapMBlockHead *pMBHeadNext = pMBHead->pMBHeadNext;
-        (*visitor)(GetMemPtrForMBlock(pMBHead), heap, userParam);
-        pMBHead = pMBHeadNext;
+    while (p_mb_head) {
+        NNSiFndExpHeapMBlockHead *pMBHeadNext = p_mb_head->pMBHeadNext;
+        (*visitor)(get_mem_ptr_for_m_block(p_mb_head), heap, userParam);
+        p_mb_head = pMBHeadNext;
     }
 }
 
 u32 NNS_FndGetSizeForMBlockExpHeap(const void *memBlock) {
-    return GetMBlockHeadCPtr(memBlock)->blockSize;
+    return get_m_block_head_c_ptr(memBlock)->blockSize;
 }
 }

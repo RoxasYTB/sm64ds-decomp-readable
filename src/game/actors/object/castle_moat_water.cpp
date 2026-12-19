@@ -10,115 +10,115 @@
 
 #define OBJ_MC_WATER_MODEL_ARG_B 0x14
 #define OBJ_MC_WATER_NUM_WATERFALLS 7
-enum daObjMcWater_c_ActorId {
+enum DaObjMcWaterCActorId {
     ACTOR_WATERFALL = 197,
 };
 
-struct BMD_File;
-struct KCL_File;
+struct BMDFile;
+struct KCLFile;
 
-extern unsigned char gGameMode;
-extern int gWaterHeight;
+extern unsigned char g_game_mode;
+extern int g_water_height;
 
-extern BTA_File sObjMcWaterTexAnim;
-extern CLPS_Block sObjMcWaterClps;
+extern BTAFile s_obj_mc_water_tex_anim;
+extern CLPSBlock s_obj_mc_water_clps;
 
-enum daObjMcWater_c_AssetId { ASSET_MC_WATER_BMD = 0x0693, ASSET_MC_WATER_KCL = 0x0694 };
+enum DaObjMcWaterCAssetId { ASSET_MC_WATER_BMD = 0x0693, ASSET_MC_WATER_KCL = 0x0694 };
 
-ModelFile gMcWaterModelFile(ASSET_MC_WATER_BMD);
-ClsnFile gMcWaterCollisionFile(ASSET_MC_WATER_KCL);
+ModelFile g_mc_water_model_file(ASSET_MC_WATER_BMD);
+ClsnFile g_mc_water_collision_file(ASSET_MC_WATER_KCL);
 
-Vector3 sMcWaterWaterfallPositions[7] = {
+Vector3 s_mc_water_waterfall_positions[7] = {
     Vector3(-0x16b2000, -0x5a000, -0x9f6000),  Vector3(-0x15e0000, -0x5a000, -0xad2000),
     Vector3(-0x1540000, -0x5a000, -0xbc2000),  Vector3(-0x14aa000, -0x5a000, -0xcbc000),
     Vector3(-0x1450000, -0x5a000, -0xdca000),  Vector3(-0x141e000, -0x5a000, -0xeec000),
     Vector3(-0x141e000, -0x5a000, -0x100e000),
 };
 
-Vector3 sMcWaterLoweredWaterfallPositions[7] = {
+Vector3 s_mc_water_lowered_waterfall_positions[7] = {
     Vector3(-0x152c000, -0x320000, -0x97e000), Vector3(-0x1450000, -0x320000, -0xa46000),
     Vector3(-0x13a6000, -0x320000, -0xb2c000), Vector3(-0x1324000, -0x320000, -0xc30000),
     Vector3(-0x12ac000, -0x320000, -0xd34000), Vector3(-0x12ac000, -0x320000, -0xda2000),
     Vector3(-0x1298000, -0x320000, -0xe56000),
 };
 
-Vector3 sMcWaterVsWaterfallPositions[7] = {
+Vector3 s_mc_water_vs_waterfall_positions[7] = {
     Vector3(-0x14d2000, -0x42e000, -0x960000), Vector3(-0x140a000, -0x42e000, -0xa32000),
     Vector3(-0x136a000, -0x42e000, -0xb18000), Vector3(-0x12f2000, -0x42e000, -0xc12000),
     Vector3(-0x1284000, -0x42e000, -0xd0c000), Vector3(-0x1266000, -0x42e000, -0xe1a000),
     Vector3(-0x128e000, -0x42e000, -0xf32000),
 };
 
-daObjMcWater_c *daObjMcWater_c_classInit() {
+daObjMcWater_c *da_obj_mc_water_c_class_init() {
     return new daObjMcWater_c();
 }
 
 static inline int IsVsMode(void) {
-    return gGameMode == GAME_MODE_VS;
+    return g_game_mode == GAME_MODE_VS;
 }
 
-int daObjMcWater_c::InitResources() {
+int daObjMcWater_c::init_resources() {
     if (!IsVsMode()) {
-        if (gSaveBlock.file.flags2 & FILE_FLAGS2_BASEMENT_WATER_DRAINED) {
-            mPos.y = -FX32_CONST(700);
+        if (g_save_block.file.flags2 & FILE_FLAGS2_BASEMENT_WATER_DRAINED) {
+            m_pos.y = -FX32_CONST(700);
         }
     }
     {
-        BMD_File *bmd = dExtSimpleModel_c::LoadFile(gMcWaterModelFile);
-        mModel.SetFile(bmd, 1, OBJ_MC_WATER_MODEL_ARG_B);
+        BMDFile *bmd = dExtSimpleModel_c::load_file(g_mc_water_model_file);
+        m_model.set_file(bmd, 1, OBJ_MC_WATER_MODEL_ARG_B);
     }
-    dExtAnmTexSRT_c::Prepare(*(BMD_File *)gMcWaterModelFile.filePtr, sObjMcWaterTexAnim);
-    mTexTransformer.SetFile(sObjMcWaterTexAnim, ANIM_LOOP, FX32_ONE, 0);
-    UpdateModelPosAndRotY();
-    UpdateClsnPosAndRot();
+    dExtAnmTexSRT_c::prepare(*(BMDFile *)g_mc_water_model_file.file_ptr, s_obj_mc_water_tex_anim);
+    m_tex_transformer.set_file(s_obj_mc_water_tex_anim, ANIM_LOOP, FX32_ONE, 0);
+    update_model_pos_and_rot_y();
+    update_clsn_pos_and_rot();
     {
-        KCL_File *kcl = dBgW_Kc::LoadFile(gMcWaterCollisionFile);
-        mMeshCollider.SetFile(kcl, mClsnMat, FX32_CONST(1.0), mAngle.y, sObjMcWaterClps);
+        KCLFile *kcl = dBgW_Kc::load_file(g_mc_water_collision_file);
+        m_mesh_collider.set_file(kcl, m_clsn_mat, FX32_CONST(1.0), m_angle.y, s_obj_mc_water_clps);
     }
-    mMeshCollider.Enable(this);
+    m_mesh_collider.Enable(this);
     {
-        int v = mPos.y - FX32_CONST(100);
-        if (gWaterHeight > v)
-            gWaterHeight = v;
+        int v = m_pos.y - FX32_CONST(100);
+        if (g_water_height > v)
+            g_water_height = v;
     }
-    SpawnWaterfalls();
+    spawn_waterfalls();
     return 1;
 }
 
 int daObjMcWater_c::Behavior() {
-    mTexTransformer.speed = FX32_ONE;
-    mTexTransformer.Advance();
+    m_tex_transformer.speed = FX32_ONE;
+    m_tex_transformer.Advance();
     return 1;
 }
 
 int daObjMcWater_c::Render() {
-    mTexTransformer.Update(mModel.data);
-    mModel.Render(0);
+    m_tex_transformer.Update(m_model.data);
+    m_model.Render(0);
     return 1;
 }
 
-int daObjMcWater_c::CleanupResources() {
-    gMcWaterModelFile.Release();
-    gMcWaterCollisionFile.Release();
-    if (mMeshCollider.IsEnabled())
-        mMeshCollider.Disable();
+int daObjMcWater_c::cleanup_resources() {
+    g_mc_water_model_file.Release();
+    g_mc_water_collision_file.Release();
+    if (m_mesh_collider.is_enabled())
+        m_mesh_collider.disable();
     return 1;
 }
 
-void daObjMcWater_c::SpawnWaterfalls() {
+void daObjMcWater_c::spawn_waterfalls() {
     Vector3 *vec;
     int i;
     if (IsVsMode()) {
-        if (mPos.x > 0)
+        if (m_pos.x > 0)
             return;
-        vec = sMcWaterVsWaterfallPositions;
+        vec = s_mc_water_vs_waterfall_positions;
     } else {
-        vec = (gSaveBlock.file.flags2 & FILE_FLAGS2_BASEMENT_WATER_DRAINED) ? sMcWaterLoweredWaterfallPositions : sMcWaterWaterfallPositions;
+        vec = (g_save_block.file.flags2 & FILE_FLAGS2_BASEMENT_WATER_DRAINED) ? s_mc_water_lowered_waterfall_positions : s_mc_water_waterfall_positions;
     }
     for (i = 0; i < OBJ_MC_WATER_NUM_WATERFALLS; i++) {
-        dActor_c::Spawn(ACTOR_WATERFALL, 0, vec[i], 0, mAreaId, -1);
+        dActor_c::spawn(ACTOR_WATERFALL, 0, vec[i], 0, m_area_id, -1);
     }
 }
 
-extern "C" SpawnInfo<daObjMcWater_c> g_profile_MC_WATER = {
-    daObjMcWater_c_classInit, 338, 338, 0x00000000, 0x00000000, 0x00320000, 0x01f40000, 0x00050000};
+extern "C" SpawnInfo<daObjMcWater_c> g_profile_mc_water = {
+    da_obj_mc_water_c_class_init, 338, 338, 0x00000000, 0x00000000, 0x00320000, 0x01f40000, 0x00050000};

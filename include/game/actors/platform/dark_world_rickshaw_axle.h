@@ -6,11 +6,11 @@
 
 struct daObjKm1_Kurumajiku_c : daObjKurumajiku_c {
     virtual ~daObjKm1_Kurumajiku_c() {}
-    virtual s32 CleanupResources();
-    virtual s32 InitResources();
+    virtual s32 cleanup_resources();
+    virtual s32 init_resources();
 };
 
 typedef char
-    daObjKm1_Kurumajiku_c_size_must_be_0x330[sizeof(daObjKm1_Kurumajiku_c) == 0x330 ? 1 : -1];
+    DaObjKm1KurumajikuCSizeMustBe0x330[sizeof(daObjKm1_Kurumajiku_c) == 0x330 ? 1 : -1];
 
 #endif

@@ -14,16 +14,16 @@
 
 inline void* operator new(size_t, void* p) { return p; }
 
-u8 Memory::heapDamaged;
+u8 Memory::heap_damaged;
 
 extern "C" {
 mHeap::Heap_t *GAME_HEAP_PTR;
 u32 ROOT_HEAP_ARENA_ID;
 }
 
-Heap *Memory::rootHeapPtr;
-Heap *Memory::defaultHeapPtr;
-Heap *Memory::tmpHeapPtr;
+Heap *Memory::root_heap_ptr;
+Heap *Memory::default_heap_ptr;
+Heap *Memory::tmp_heap_ptr;
 
 extern "C" {
 unsigned int OS_GetArenaLo(s32 arena);
@@ -33,32 +33,32 @@ void OS_SetArenaLo(s32 arena, unsigned int lo);
 void *OS_AllocFromArenaLo(s32 arena, unsigned int size, unsigned int align);
 }
 
-void *DefaultHeap_Allocate(u32 size) {
-    return Memory::defaultHeapPtr->Allocate(size);
+void *default_heap_allocate(u32 size) {
+    return Memory::default_heap_ptr->allocate(size);
 }
 
-void DefaultHeap_Deallocate(void *ptr) {
-    Memory::defaultHeapPtr->_Deallocate(ptr);
+void default_heap_deallocate(void *ptr) {
+    Memory::default_heap_ptr->_Deallocate(ptr);
 }
 
 void *operator new(size_t size) {
-    return DefaultHeap_Allocate(size);
+    return default_heap_allocate(size);
 }
 
 void *operator new[](size_t size) {
-    return DefaultHeap_Allocate(size);
+    return default_heap_allocate(size);
 }
 
 void operator delete(void *ptr) throw() {
-    DefaultHeap_Deallocate(ptr);
+    default_heap_deallocate(ptr);
 }
 
 void operator delete[](void *ptr) throw() {
-    DefaultHeap_Deallocate(ptr);
+    default_heap_deallocate(ptr);
 }
 
 namespace mHeap {
-Heap_t* Heap_t::SetupRootHeap()
+Heap_t* Heap_t::setup_root_heap()
 {
     int lo = OS_GetArenaLo(ROOT_HEAP_ARENA_ID);
     int hi = OS_GetArenaHi(ROOT_HEAP_ARENA_ID);
@@ -72,25 +72,25 @@ Heap_t* Heap_t::SetupRootHeap()
     void *mem = OS_AllocFromArenaLo(ROOT_HEAP_ARENA_ID, sz, ROOT_HEAP_ALIGN);
 
     if (mem != 0) {
-        Heap* heap = CreateRootHeap(mem, sz);
+        Heap* heap = create_root_heap(mem, sz);
         if (heap != 0)
         {
-            Memory::rootHeapPtr = heap;
-            Memory::defaultHeapPtr = heap;
+            Memory::root_heap_ptr = heap;
+            Memory::default_heap_ptr = heap;
         }
         return heap;
     }
     return 0;
 }
 
-void Heap_t::InitializeRootHeap()
+void Heap_t::initialize_root_heap()
 {
     ROOT_HEAP_ARENA_ID = 0;
-    SetupRootHeap();
+    setup_root_heap();
 }
 
 Heap_t::Heap_t(void* start, u32 size, Heap_t* root)
-    : heapStart(start), heapSize(size), parentHeap(root), flags(0)
+    : heapStart(start), heap_size(size), parent_heap(root), flags(0)
 {
     flags = HEAP_FLAG_FAIL_FAST;
 }
@@ -113,7 +113,7 @@ SolidHeap_t::~SolidHeap_t()
 {
 }
 
-Heap_t* Heap_t::CreateRootHeap(void* mem, u32 size)
+Heap_t* Heap_t::create_root_heap(void* mem, u32 size)
 {
     ExpandingHeap* heap = (ExpandingHeap*)mem;
 
@@ -121,205 +121,205 @@ Heap_t* Heap_t::CreateRootHeap(void* mem, u32 size)
     heap->allocator = NNS_FndCreateExpHeapEx(heap->heapStart, size - HEAP_HEADER_SIZE, HEAP_FND_OPTIONS);
     if (heap->allocator != 0)
     {
-        heap->heapSize = size - HEAP_HEADER_SIZE;
-        new (heap) ExpHeap_t(heap->heapStart, heap->heapSize, 0, heap->allocator);
+        heap->heap_size = size - HEAP_HEADER_SIZE;
+        new (heap) ExpHeap_t(heap->heapStart, heap->heap_size, 0, heap->allocator);
         return heap;
     }
 
-    heap->heapSize = 0;
+    heap->heap_size = 0;
     return 0;
 }
 
-Heap_t* Heap_t::CreateExpandingHeap(u32 size, Heap_t* root, int align)
+Heap_t* Heap_t::create_expanding_heap(u32 size, Heap_t* root, int align)
 {
     Heap* parent = root;
     if (root == 0)
-        parent = Memory::defaultHeapPtr;
+        parent = Memory::default_heap_ptr;
 
-    ExpandingHeap* heap = (ExpandingHeap*)parent->Allocate(size + HEAP_HEADER_SIZE, align);
+    ExpandingHeap* heap = (ExpandingHeap*)parent->allocate(size + HEAP_HEADER_SIZE, align);
     if (heap != 0)
     {
         heap->heapStart = heap + 1;
         heap->allocator = NNS_FndCreateExpHeapEx(heap->heapStart, size, HEAP_FND_OPTIONS);
         if (heap->allocator == 0)
         {
-            parent->Deallocate(heap);
+            parent->deallocate(heap);
             heap = 0;
         }
         else
         {
-            heap->heapSize = size;
-            new (heap) ExpHeap_t(heap->heapStart, heap->heapSize, parent, heap->allocator);
+            heap->heap_size = size;
+            new (heap) ExpHeap_t(heap->heapStart, heap->heap_size, parent, heap->allocator);
         }
     }
     return heap;
 }
 
-Heap_t* Heap_t::CreateSolidHeap(u32 size, Heap_t* root, int align)
+Heap_t* Heap_t::create_solid_heap(u32 size, Heap_t* root, int align)
 {
     Heap* parent = root;
     if (root == 0)
-        parent = Memory::defaultHeapPtr;
+        parent = Memory::default_heap_ptr;
 
-    SolidHeap* heap = (SolidHeap*)parent->Allocate(size + HEAP_HEADER_SIZE, align);
+    SolidHeap* heap = (SolidHeap*)parent->allocate(size + HEAP_HEADER_SIZE, align);
     if (heap != 0)
     {
         heap->heapStart = heap + 1;
         heap->allocator = NNS_FndCreateFrmHeapEx(heap->heapStart, size, HEAP_FND_OPTIONS);
         if (heap->allocator == 0)
         {
-            parent->Deallocate(heap);
+            parent->deallocate(heap);
             heap = 0;
         }
         else
         {
-            heap->heapSize = size;
-            new (heap) SolidHeap_t(heap->heapStart, heap->heapSize, parent, heap->allocator);
+            heap->heap_size = size;
+            new (heap) SolidHeap_t(heap->heapStart, heap->heap_size, parent, heap->allocator);
         }
     }
     return heap;
 }
 
-void Heap_t::Destroy()
+void Heap_t::destroy()
 {
-    VDestroy();
+    v_destroy();
 
     heapStart = 0;
-    heapSize = 0;
+    heap_size = 0;
 
-    Heap* parent = parentHeap;
+    Heap* parent = parent_heap;
     if (parent == 0)
         return;
 
-    parent->Deallocate(this);
-    parentHeap = 0;
+    parent->deallocate(this);
+    parent_heap = 0;
 }
 
 void Heap_t::_Destroy()
 {
-    Destroy();
+    destroy();
 }
 
-void ExpHeap_t::VDestroy()
+void ExpHeap_t::v_destroy()
 {
     NNS_FndDestroyExpHeap(allocator);
     allocator = 0;
 }
 
-void SolidHeap_t::VDestroy()
+void SolidHeap_t::v_destroy()
 {
     NNS_FndDestroyFrmHeap(allocator);
     allocator = 0;
 }
 
-void* Heap_t::Allocate(u32 size, int align)
+void* Heap_t::allocate(u32 size, int align)
 {
-    void* block = VAllocate(size, align);
+    void* block = v_allocate(size, align);
     if (block == 0 && (flags & HEAP_FLAG_FAIL_FAST))
         OS_Terminate();
     return block;
 }
 
-void* ExpHeap_t::VAllocate(u32 size, int align)
+void* ExpHeap_t::v_allocate(u32 size, int align)
 {
     return NNS_FndAllocFromExpHeapEx(allocator, size, align);
 }
 
-void* SolidHeap_t::VAllocate(u32 size, int align)
+void* SolidHeap_t::v_allocate(u32 size, int align)
 {
     return NNS_FndAllocFromFrmHeapEx(allocator, size, align);
 }
 
 bool Heap_t::Intact()
 {
-    bool intact = VIntact();
+    bool intact = v_intact();
     if (intact)
         return intact;
 
-    if (!Memory::heapDamaged)
-        Memory::heapDamaged = 1;
+    if (!Memory::heap_damaged)
+        Memory::heap_damaged = 1;
     return intact;
 }
 
-bool ExpHeap_t::VIntact()
+bool ExpHeap_t::v_intact()
 {
     return 1;
 }
 
-bool SolidHeap_t::VIntact()
+bool SolidHeap_t::v_intact()
 {
     return 1;
 }
 
-void Heap_t::Rescue()
+void Heap_t::rescue()
 {
-    VRescue();
+    v_rescue();
 }
 
-void ExpHeap_t::VRescue()
-{
-}
-
-void SolidHeap_t::VRescue()
+void ExpHeap_t::v_rescue()
 {
 }
 
-u32 Heap_t::MaxAllocationUnitSize()
+void SolidHeap_t::v_rescue()
 {
-    return VMaxAllocationUnitSize();
 }
 
-u32 ExpHeap_t::VMaxAllocationUnitSize()
+u32 Heap_t::max_allocation_unit_size()
 {
-    return NNS_FndGetAllocatableSizeForExpHeapEx(allocator, HEAP_DEFAULT_ALIGN);
+    return v_max_allocation_unit_size();
 }
 
-u32 SolidHeap_t::VMaxAllocationUnitSize()
-{
-    return NNS_FndGetAllocatableSizeForFrmHeapEx(allocator, HEAP_DEFAULT_ALIGN);
-}
-
-u32 ExpHeap_t::VMaxAllocatableSize()
+u32 ExpHeap_t::v_max_allocation_unit_size()
 {
     return NNS_FndGetAllocatableSizeForExpHeapEx(allocator, HEAP_DEFAULT_ALIGN);
 }
 
-u32 SolidHeap_t::VMaxAllocatableSize()
+u32 SolidHeap_t::v_max_allocation_unit_size()
 {
     return NNS_FndGetAllocatableSizeForFrmHeapEx(allocator, HEAP_DEFAULT_ALIGN);
 }
 
-u32 ExpHeap_t::VMemoryLeft()
+u32 ExpHeap_t::v_max_allocatable_size()
+{
+    return NNS_FndGetAllocatableSizeForExpHeapEx(allocator, HEAP_DEFAULT_ALIGN);
+}
+
+u32 SolidHeap_t::v_max_allocatable_size()
+{
+    return NNS_FndGetAllocatableSizeForFrmHeapEx(allocator, HEAP_DEFAULT_ALIGN);
+}
+
+u32 ExpHeap_t::v_memory_left()
 {
     return NNS_FndGetTotalFreeSizeForExpHeap(allocator);
 }
 
-u32 SolidHeap_t::VMemoryLeft()
+u32 SolidHeap_t::v_memory_left()
 {
     return NNS_FndGetAllocatableSizeForFrmHeapEx(allocator, HEAP_DEFAULT_ALIGN);
 }
 
-u32 Heap_t::Reallocate(void* ptr, u32 size)
+u32 Heap_t::reallocate(void* ptr, u32 size)
 {
-    return VReallocate(ptr, size);
+    return v_reallocate(ptr, size);
 }
 
-u32 ExpHeap_t::VReallocate(void* ptr, u32 size)
+u32 ExpHeap_t::v_reallocate(void* ptr, u32 size)
 {
     return NNS_FndResizeForMBlockExpHeap(allocator, ptr, size);
 }
 
-u32 SolidHeap_t::VReallocate(void* ptr, u32 size)
+u32 SolidHeap_t::v_reallocate(void* ptr, u32 size)
 {
     return NNS_FndResizeForMBlockFrmHeap(allocator, ptr, size);
 }
 
-void Heap_t::Deallocate(void* ptr)
+void Heap_t::deallocate(void* ptr)
 {
-    VDeallocate(ptr);
+    v_deallocate(ptr);
 }
 
-void ExpHeap_t::VDeallocate(void* ptr)
+void ExpHeap_t::v_deallocate(void* ptr)
 {
     if (!ptr)
         return;
@@ -327,7 +327,7 @@ void ExpHeap_t::VDeallocate(void* ptr)
     NNS_FndFreeToExpHeap(allocator, ptr);
 }
 
-void SolidHeap_t::VDeallocate(void* ptr)
+void SolidHeap_t::v_deallocate(void* ptr)
 {
     if (ptr == 0)
         return;
@@ -335,140 +335,140 @@ void SolidHeap_t::VDeallocate(void* ptr)
 }
 }
 
-void FreeVisitedBlock(void *memBlock, NNSFndHeapHandle heap, u32 userParam) {
+void free_visited_block(void *memBlock, NNSFndHeapHandle heap, u32 userParam) {
     NNS_FndFreeToExpHeap(heap, memBlock);
 }
 
 namespace mHeap {
-void ExpHeap_t::VDeallocateAll()
+void ExpHeap_t::v_deallocate_all()
 {
-    NNS_FndVisitAllocatedForExpHeap(allocator, FreeVisitedBlock, 0);
+    NNS_FndVisitAllocatedForExpHeap(allocator, free_visited_block, 0);
 }
 
-void SolidHeap_t::VDeallocateAll()
+void SolidHeap_t::v_deallocate_all()
 {
     NNS_FndFreeToFrmHeap(allocator, NNS_FND_FRMHEAP_FREE_ALL);
 }
 
 int Heap_t::Sizeof(void* ptr)
 {
-    int size = VSizeof(ptr);
+    int size = v_sizeof(ptr);
     if (size == -1 && (flags & HEAP_FLAG_FAIL_FAST))
         OS_Terminate();
     return size;
 }
 
-u32 ExpHeap_t::VSizeof(void* ptr)
+u32 ExpHeap_t::v_sizeof(void* ptr)
 {
     return NNS_FndGetSizeForMBlockExpHeap(ptr);
 }
 
-u32 SolidHeap_t::VSizeof(void* ptr)
+u32 SolidHeap_t::v_sizeof(void* ptr)
 {
     OS_Terminate();
     return -1;
 }
 
-void Heap_t::SetNodeID(u32 id)
+void Heap_t::set_node_id(u32 id)
 {
-    VSetNodeID(id);
+    v_set_node_id(id);
 }
 
-u32 ExpHeap_t::VSetNodeID(u32 id)
+u32 ExpHeap_t::v_set_node_id(u32 id)
 {
     return NNS_FndSetGroupIDForExpHeap(allocator, id);
 }
 
-u32 SolidHeap_t::VSetNodeID(u32 id)
+u32 SolidHeap_t::v_set_node_id(u32 id)
 {
     return 0;
 }
 
-u32 ExpHeap_t::VGetNodeID()
+u32 ExpHeap_t::v_get_node_id()
 {
     return NNS_FndGetGroupIDForExpHeap(allocator);
 }
 
-u32 SolidHeap_t::VGetNodeID()
+u32 SolidHeap_t::v_get_node_id()
 {
     return 0;
 }
 
-u32 Heap_t::ResizeToFit()
+u32 Heap_t::resize_to_fit()
 {
-    u32 shrunk = VResizeToFit();
+    u32 shrunk = v_resize_to_fit();
     if (!shrunk)
     {
         if (flags & HEAP_FLAG_FAIL_FAST)
         {
-            Rescue();
+            rescue();
             OS_Terminate();
         }
     }
     return shrunk;
 }
 
-u32 ExpHeap_t::VResizeToFit()
+u32 ExpHeap_t::v_resize_to_fit()
 {
     return 0;
 }
 
-u32 SolidHeap_t::VResizeToFit()
+u32 SolidHeap_t::v_resize_to_fit()
 {
     u32 used = NNS_FndAdjustFrmHeap(allocator);
     if (!used)
         return 0;
 
     u32 total = used + HEAP_HEADER_SIZE;
-    if (!parentHeap->Reallocate(this, total))
+    if (!parent_heap->reallocate(this, total))
         return 0;
 
-    heapSize = used;
+    heap_size = used;
     return total;
 }
 
 Heap_t* Heap_t::SetDefault()
 {
-    Heap* previous = Memory::defaultHeapPtr;
-    Memory::defaultHeapPtr = this;
+    Heap* previous = Memory::default_heap_ptr;
+    Memory::default_heap_ptr = this;
     return previous;
 }
 
-void* Heap_t::SetupSolidHeapAsDefault(u32 size, Heap_t* root, int align)
+void* Heap_t::setup_solid_heap_as_default(u32 size, Heap_t* root, int align)
 {
-    Heap* heap = CreateSolidHeap(size, root, align);
+    Heap* heap = create_solid_heap(size, root, align);
     if (!heap)
         return 0;
 
-    Memory::tmpHeapPtr = Memory::defaultHeapPtr;
+    Memory::tmp_heap_ptr = Memory::default_heap_ptr;
     heap->SetDefault();
     return heap;
 }
 
-void* Heap_t::InitializeSolidHeapAsDefault(u32 size, Heap_t* root, int align)
+void* Heap_t::initialize_solid_heap_as_default(u32 size, Heap_t* root, int align)
 {
-    return SetupSolidHeapAsDefault(size, root, align);
+    return setup_solid_heap_as_default(size, root, align);
 }
 
-void Heap_t::RestoreFromTemporary()
+void Heap_t::restore_from_temporary()
 {
-    Memory::tmpHeapPtr->SetDefault();
-    Memory::tmpHeapPtr = 0;
+    Memory::tmp_heap_ptr->SetDefault();
+    Memory::tmp_heap_ptr = 0;
 }
 
 void* Heap_t::_Allocate(u32 size, int align)
 {
-    return Allocate(size, align);
+    return allocate(size, align);
 }
 
-void* Heap_t::Allocate(u32 size)
+void* Heap_t::allocate(u32 size)
 {
-    return Allocate(size, HEAP_DEFAULT_ALIGN);
+    return allocate(size, HEAP_DEFAULT_ALIGN);
 }
 
 void Heap_t::_Deallocate(void* ptr)
 {
-    Deallocate(ptr);
+    deallocate(ptr);
 }
 
 int Heap_t::_Sizeof(void* ptr)
@@ -476,40 +476,40 @@ int Heap_t::_Sizeof(void* ptr)
     return Sizeof(ptr);
 }
 
-void Heap_t::InitializeGameHeap(u32 size, Heap_t* root)
+void Heap_t::initialize_game_heap(u32 size, Heap_t* root)
 {
-    GAME_HEAP_PTR = CreateExpandingHeap(size, root, HEAP_DEFAULT_ALIGN);
+    GAME_HEAP_PTR = create_expanding_heap(size, root, HEAP_DEFAULT_ALIGN);
 }
 }
 
 namespace Memory {
-void *Allocate(u32 size, int align, Heap *heap)
+void *allocate(u32 size, int align, Heap *heap)
 {
     if (!heap)
-        heap = defaultHeapPtr;
-    return heap->Allocate(size, align);
+        heap = default_heap_ptr;
+    return heap->allocate(size, align);
 }
 
-void Deallocate(void *ptr, Heap *heap)
+void deallocate(void *ptr, Heap *heap)
 {
     if (!heap)
-        heap = defaultHeapPtr;
-    heap->Deallocate(ptr);
+        heap = default_heap_ptr;
+    heap->deallocate(ptr);
 }
 
-void *Allocate(u32 size, int align)
+void *allocate(u32 size, int align)
 {
-    return Allocate(size, align, 0);
+    return allocate(size, align, 0);
 }
 
-void *Allocate(u32 size)
+void *allocate(u32 size)
 {
-    return Allocate(size, HEAP_DEFAULT_ALIGN, 0);
+    return allocate(size, HEAP_DEFAULT_ALIGN, 0);
 }
 
-void Deallocate(void *ptr)
+void deallocate(void *ptr)
 {
-    Deallocate(ptr, 0);
+    deallocate(ptr, 0);
 }
 }
 
@@ -522,6 +522,6 @@ struct VecOff {
     }
     ~VecOff();
 };
-typedef char VecOff_size_must_be_0xc[sizeof(VecOff) == 0xc ? 1 : -1];
+typedef char VecOffSizeMustBe0xc[sizeof(VecOff) == 0xc ? 1 : -1];
 
-VecOff gZeroVector3(0, 0, 0);
+VecOff g_zero_vector3(0, 0, 0);

@@ -9,68 +9,68 @@
 #include "engine/model/model_texture_pattern.h"
 
 struct daC_Jugem_c : dEnemyBase_c {
-    typedef int (daC_Jugem_c::*StateFn)();
+    typedef int (daC_Jugem_c::*state_fn)();
 
-    dExtAnmModel_c mAnmModel1;
-    dExtAnmModel_c mAnmModel2;
-    dExtAnmTexPat_c mTextureSequence;
-    StateFn                     *mState;
-    dExtShadowModel_c            mShadowModel1;
-    dExtShadowModel_c            mShadowModel2;
-    Matrix4x3 mShadowMat1;
-    Matrix4x3 mShadowMat2;
-    daPly_c *mTalkPlayer;
-    Vector3 mTarget;
-    Vector3 mCamLook;
-    Vector3 mCamPos;
-    s32                          mTimer;
-    s32                          mAuxCounter;
-    s32                          mVariant;
-    s16                          mSavedAngleY;
+    dExtAnmModel_c m_anm_model1;
+    dExtAnmModel_c m_anm_model2;
+    dExtAnmTexPat_c m_texture_sequence;
+    state_fn                     *m_state;
+    dExtShadowModel_c            m_shadow_model1;
+    dExtShadowModel_c            m_shadow_model2;
+    Matrix4x3 m_shadow_mat1;
+    Matrix4x3 m_shadow_mat2;
+    daPly_c *m_talk_player;
+    Vector3 m_target;
+    Vector3 m_cam_look;
+    Vector3 m_cam_pos;
+    s32                          m_timer;
+    s32                          m_aux_counter;
+    s32                          m_variant;
+    s16                          m_saved_angle_y;
     u8                           pad_2d6[0x2];
-    s32                          mTalkStep;
-    u8                           mHidden;
+    s32                          m_talk_step;
+    u8                           m_hidden;
     u8                           pad_2dd[0x3];
-    s32                          mUnusedApproachWord;
-    u32                          mSfxHandle;
+    s32                          m_unused_approach_word;
+    u32                          m_sfx_handle;
 
     virtual ~daC_Jugem_c();
 
     int Behavior();
-    int CleanupResources();
-    int InitResources();
-    void OnPendingDestroy();
+    int cleanup_resources();
+    int init_resources();
+    void on_pending_destroy();
     int Render();
 
-    int SetState(StateFn *record);
+    int set_state(state_fn *record);
 
-    int StateHoverInit();
-    int StateHoverMain();
-    int StateIntroInit();
-    int StateIntroMain();
-    int StateHiddenInit();
-    int StateHiddenMain();
-    int StateFlyToPlayerInit();
-    int StateFlyToPlayerMain();
-    int StateTalkInit();
-    int StateTalkMain();
-    int StateLeaveInit();
-    int StateLeaveMain();
-    int StateArriveInit();
-    int StateArriveMain();
-    int StateTurnInit();
-    int StateTurnMain();
-    int StateGuideInit();
-    int StateGuideMain();
-    int StateBobInit();
-    int StateBobMain();
-    int StateApproachInit();
-    int StateApproachMain();
+    int state_hover_init();
+    int state_hover_main();
+    int state_intro_init();
+    int state_intro_main();
+    int state_hidden_init();
+    int state_hidden_main();
+    int state_fly_to_player_init();
+    int state_fly_to_player_main();
+    int state_talk_init();
+    int state_talk_main();
+    int state_leave_init();
+    int state_leave_main();
+    int state_arrive_init();
+    int state_arrive_main();
+    int state_turn_init();
+    int state_turn_main();
+    int state_guide_init();
+    int state_guide_main();
+    int state_bob_init();
+    int state_bob_main();
+    int state_approach_init();
+    int state_approach_main();
 
-    void UpdateShadow();
-    void UpdateShadowPlayer();
+    void update_shadow();
+    void update_shadow_player();
 };
 
-typedef char daC_Jugem_c_size_must_be_0x2e8[sizeof(daC_Jugem_c) == 0x2e8 ? 1 : -1];
+typedef char DaCJugemCSizeMustBe0x2e8[sizeof(daC_Jugem_c) == 0x2e8 ? 1 : -1];
 
 #endif

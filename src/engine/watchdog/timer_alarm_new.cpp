@@ -1,5 +1,5 @@
 #include "engine/watchdog/hang_detector.h"
 
-void Alarm_Create(OSAlarm *alarm) {
+void alarm_create(OSAlarm *alarm) {
     OS_CreateAlarm(alarm);
 }

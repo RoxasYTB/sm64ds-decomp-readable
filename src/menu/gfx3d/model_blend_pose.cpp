@@ -3,25 +3,25 @@
 #include "nitro/fx/fx_coprocessor.h"
 #include "menu/gfx3d/gfx3d.h"
 
-void Model_BlendPose(Ov007Model *m) {
+void model_blend_pose(Ov007Model *m) {
     ModelComponents *model = m->model;
-    Ov007AnimPlayer *animPlayer = m->blendAnim;
-    BCA_File *entry = m->boneAnims[animPlayer->anim];
-    int quot = FX_DivS32(m->blendFrames << 12, m->blendFrameCount);
+    Ov007AnimPlayer *anim_player = m->blend_anim;
+    BCAFile *entry = m->bone_anims[anim_player->anim];
+    int quot = FX_DivS32(m->blend_frames << 12, m->blend_frame_count);
 
-    if (m->animTick != 0)
-        m->blendAnim->Update();
+    if (m->anim_tick != 0)
+        m->blend_anim->Update();
 
-    animPlayer = m->blendAnim;
-    if (animPlayer->anim != -1)
-        model->UpdateBones(entry, animPlayer->frame);
+    anim_player = m->blend_anim;
+    if (anim_player->anim != -1)
+        model->update_bones(entry, anim_player->frame);
 
-    model->BlendBones(quot);
+    model->blend_bones(quot);
 
-    if (m->animTick == 0)
+    if (m->anim_tick == 0)
         return;
 
-    m->blendFrames -= 1;
-    if (m->blendFrames <= 0)
-        m->blendFrames = 0;
+    m->blend_frames -= 1;
+    if (m->blend_frames <= 0)
+        m->blend_frames = 0;
 }

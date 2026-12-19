@@ -11,10 +11,10 @@ void dM3dGLin::Set(const Vector3 &start_, const Vector3 &end_) {
     end.z = end_.z;
 }
 
-Vector3 dM3dGLin::GetStart() const {
+Vector3 dM3dGLin::get_start() const {
     return start;
 }
 
-Vector3 dM3dGLin::GetEnd() const {
+Vector3 dM3dGLin::get_end() const {
     return end;
 }

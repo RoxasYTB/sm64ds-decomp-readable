@@ -8,21 +8,21 @@ struct dFdBrightness_c : dFader_c {
 
     virtual ~dFdBrightness_c();
 
-    virtual void AdvanceFade();
-    virtual int SetBackwardTime(u32 frames, u32);
-    virtual int SetForwardTime(u32 frames, u32);
-    virtual int  IsAtStart();
-    virtual int  IsAtEnd();
-    virtual int  IsBetweenStartAndEnd();
-    virtual void SetToEnd();
-    virtual void SetToStart();
+    virtual void advance_fade();
+    virtual int set_backward_time(u32 frames, u32);
+    virtual int set_forward_time(u32 frames, u32);
+    virtual int  is_at_start();
+    virtual int  is_at_end();
+    virtual int  is_between_start_and_end();
+    virtual void set_to_end();
+    virtual void set_to_start();
 };
 
 inline dFdBrightness_c::dFdBrightness_c(fx32 initial) {
-    currInterp = initial;
+    curr_interp = initial;
     speed = 0;
 }
 
-typedef char dFdBrightness_c_size_must_be_0xc[sizeof(dFdBrightness_c) == 0xc ? 1 : -1];
+typedef char DFdBrightnessCSizeMustBe0xc[sizeof(dFdBrightness_c) == 0xc ? 1 : -1];
 
 #endif

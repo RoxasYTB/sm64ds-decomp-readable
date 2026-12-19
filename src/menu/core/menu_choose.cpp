@@ -6,29 +6,29 @@
 
 #define MENU_MUSIC_STOP_FADE_FRAMES 80
 
-void Menu_Choose(int choice) {
-    Ov007Settings *settings = gMenuWork->settings;
-    int filesFailed = (settings->filesFailed == 1);
-    int minigamesFailed = (settings->minigamesFailed == 1);
-    gMenuWork->pendingChoice = choice;
-    MenuSound_StopAll(MENU_MUSIC_STOP_FADE_FRAMES);
+void menu_choose(int choice) {
+    Ov007Settings *settings = g_menu_work->settings;
+    int files_failed = (settings->files_failed == 1);
+    int minigames_failed = (settings->minigames_failed == 1);
+    g_menu_work->pending_choice = choice;
+    menu_sound_stop_all(MENU_MUSIC_STOP_FADE_FRAMES);
     if (choice == MENU_CHOICE_FILE_SELECT) {
-        if (filesFailed != 0 || minigamesFailed != 0) {
-            gMenuWork->settings->dialogKind = MSGWIN_FILES_FAILED;
-            gMenuWork->states[STATES_STEP]->requestedState = TITLE_DIALOG;
+        if (files_failed != 0 || minigames_failed != 0) {
+            g_menu_work->settings->dialog_kind = MSGWIN_FILES_FAILED;
+            g_menu_work->states[STATES_STEP]->requested_state = TITLE_DIALOG;
             return;
         }
     }
     if (choice == MENU_CHOICE_MINIGAMES) {
-        if (minigamesFailed != 0) {
-            gMenuWork->settings->dialogKind = MSGWIN_MINIGAMES_FAILED;
-            gMenuWork->states[STATES_STEP]->requestedState = TITLE_DIALOG;
+        if (minigames_failed != 0) {
+            g_menu_work->settings->dialog_kind = MSGWIN_MINIGAMES_FAILED;
+            g_menu_work->states[STATES_STEP]->requested_state = TITLE_DIALOG;
             return;
         }
     }
     if ((unsigned int)(choice - MENU_CHOICE_FILE_A) <= MENU_NUM_FILES - 1) {
-        gMenuWork->states[STATES_STEP]->requestedState = FILE_LEAVE;
+        g_menu_work->states[STATES_STEP]->requested_state = FILE_LEAVE;
     } else {
-        gMenuWork->states[STATES_STEP]->requestedState = TITLE_LEAVE;
+        g_menu_work->states[STATES_STEP]->requested_state = TITLE_LEAVE;
     }
 }

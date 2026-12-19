@@ -15,19 +15,19 @@
 #define BOBBER_PIXELS 3
 
 typedef char
-    Ov007Work_itemViews_must_be_at_0x114[(int)&((Ov007Work *)0)->itemViews == 0x114 ? 1 : -1];
+    Ov007WorkItemViewsMustBeAt0x114[(int)&((Ov007Work *)0)->item_views == 0x114 ? 1 : -1];
 
-void Ov007ItemNode::UpdateIdleEffects() {
+void Ov007ItemNode::update_idle_effects() {
     Ov007Item *item = this->item;
     u16 id = item->id;
-    int ticks = item->state->stateTicks;
+    int ticks = item->state->state_ticks;
 
     switch (id) {
     case ITEM_NODE_BANNER: {
-        Ov007Work *work = gMenuWork;
-        short screen = work->states[STATES_SCREEN]->currentState;
+        Ov007Work *work = g_menu_work;
+        short screen = work->states[STATES_SCREEN]->current_state;
         if (screen == SCREEN_TITLE) {
-            short step = work->states[STATES_STEP]->currentState;
+            short step = work->states[STATES_STEP]->current_state;
             if (step == TITLE_IDLE)
                 return;
         }
@@ -39,8 +39,8 @@ void Ov007ItemNode::UpdateIdleEffects() {
             return;
         {
             Ov007Item *wiggling = this->item;
-            wiggling->wiggleFrames = WIGGLE_FRAMES;
-            wiggling->wiggleTimer = wiggling->wiggleFrames;
+            wiggling->wiggle_frames = WIGGLE_FRAMES;
+            wiggling->wiggle_timer = wiggling->wiggle_frames;
         }
         return;
     }
@@ -49,21 +49,21 @@ void Ov007ItemNode::UpdateIdleEffects() {
         int angle;
         short sine, base;
         Ov007Item *work;
-        phase = ProgressRatio(phase, BOBBER_PERIOD_FRAMES);
+        phase = progress_ratio(phase, BOBBER_PERIOD_FRAMES);
         angle = (-phase) * ANGLE_TURN_MAX;
         angle = ((unsigned)(angle << 4)) >> 0x10;
         sine = FX_SinIdx(angle >> 4);
         work = this->item;
-        base = work->layout->homeY;
+        base = work->layout->home_y;
         work->posY = sine * BOBBER_PIXELS + (base << 12);
         return;
     }
     case ITEM_NODE_SETTINGS_CURSOR: {
-        Ov007Work *work = gMenuWork;
-        Ov007ItemView *view = work->itemViews[BUTTON_SETTINGS_OK];
+        Ov007Work *work = g_menu_work;
+        Ov007ItemView *view = work->item_views[BUTTON_SETTINGS_OK];
         Ov007Item *viewItem = view->item;
-        short viewState = viewItem->state->currentState;
-        if (viewState == ITEM_SHOWN) {
+        short view_state = viewItem->state->current_state;
+        if (view_state == ITEM_SHOWN) {
             if (item->visible == 0)
                 item->visible = 1;
         } else {

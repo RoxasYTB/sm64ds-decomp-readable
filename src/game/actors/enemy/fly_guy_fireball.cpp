@@ -18,152 +18,152 @@
 
 #define ACTOR_PLAYER 191
 
-struct BMD_File;
+struct BMDFile;
 
-extern ModelFile gYureiMuchoBallModelFile;
+extern ModelFile g_yurei_mucho_ball_model_file;
 
-extern daPropeller_Heyho_Fire_c::State sPropellerHeyhoFireState;
+extern daPropeller_Heyho_Fire_c::State s_propeller_heyho_fire_state;
 
-void PlayBank3SoundAtPosition(unsigned int a, const Vector3 *v);
+void play_bank3_sound_at_position(unsigned int a, const Vector3 *v);
 
 daPropeller_Heyho_Fire_c::~daPropeller_Heyho_Fire_c() {}
 
-void daPropeller_Heyho_Fire_c::CheckPlayerHit() {
-    dActor_c *otherActor;
+void daPropeller_Heyho_Fire_c::check_player_hit() {
+    dActor_c *other_actor;
     daPly_c *player;
     int isPlayer;
     int flags;
     Vector3 v;
 
-    if (mdCcAc_c.otherOwner == 0) {
+    if (md_cc_ac_c.other_owner == 0) {
         return;
     }
-    otherActor = dActor_c::FindWithID(mdCcAc_c.otherOwner);
-    if (otherActor == 0) {
+    other_actor = dActor_c::find_with_id(md_cc_ac_c.other_owner);
+    if (other_actor == 0) {
         return;
     }
-    isPlayer = (otherActor->actorID == ACTOR_PLAYER);
+    isPlayer = (other_actor->actorID == ACTOR_PLAYER);
     if (isPlayer == 0) {
         return;
     }
-    player = static_cast<daPly_c *>(otherActor);
-    if (player->mIsVanish != 0) {
+    player = static_cast<daPly_c *>(other_actor);
+    if (player->m_is_vanish != 0) {
         return;
     }
-    if (player->mIsMetal != 0) {
-        mDeflected = 1;
-        Sound::Play(NCS_SEQARC_PLAYER, NCS_SE_PT_METAL_REBOUND, mCamSpacePos);
-        mPrevAngle.y -= DEG(180);
-        mSpeed.x = 0;
-        mSpeed.y = FX32_CONST(30);
-        mSpeed.z = 0;
-        mVertAccel = -FX32_CONST(4);
+    if (player->m_is_metal != 0) {
+        m_deflected = 1;
+        Sound::Play(NCS_SEQARC_PLAYER, NCS_SE_PT_METAL_REBOUND, m_cam_space_pos);
+        m_prev_angle.y -= DEG(180);
+        m_speed.x = 0;
+        m_speed.y = FX32_CONST(30);
+        m_speed.z = 0;
+        m_vert_accel = -FX32_CONST(4);
         return;
     }
-    flags = mdCcAc_c.hitFlags;
-    SmallPoofDust();
-    PlayBank3SoundAtPosition(NCS_SE_SCT_DISAPPEAR, &mCamSpacePos);
-    MarkForDestruction();
+    flags = md_cc_ac_c.hit_flags;
+    small_poof_dust();
+    play_bank3_sound_at_position(NCS_SE_SCT_DISAPPEAR, &m_cam_space_pos);
+    mark_for_destruction();
     if ((flags & DCC_MEGA_CHARACTER) != 0) {
         return;
     }
-    v.x = mPos.x;
-    v.y = mPos.y;
-    v.z = mPos.z;
+    v.x = m_pos.x;
+    v.y = m_pos.y;
+    v.z = m_pos.z;
     player->Hurt(v, 1, FX32_CONST(12), 1, 0, 1);
 }
 
 int daPropeller_Heyho_Fire_c::State0() {
-    if (mStateTimer == 0 || mWithMeshClsn.IsOnGround() || mWithMeshClsn.IsOnWall()) {
-        SmallPoofDust();
-        PlayBank3SoundAtPosition(NCS_SE_SCT_DISAPPEAR, &mCamSpacePos);
-        MarkForDestruction();
+    if (m_state_timer == 0 || m_with_mesh_clsn.is_on_ground() || m_with_mesh_clsn.is_on_wall()) {
+        small_poof_dust();
+        play_bank3_sound_at_position(NCS_SE_SCT_DISAPPEAR, &m_cam_space_pos);
+        mark_for_destruction();
         return 1;
     }
-    if (mDeflected == 0)
-        CheckPlayerHit();
+    if (m_deflected == 0)
+        check_player_hit();
     return 1;
 }
 
-int daPropeller_Heyho_Fire_c::InitState0() {
-    mStateTimer = PROPELLER_HEYHO_FIRE_INIT_STATE0_STATE_TIMER_FRAMES;
+int daPropeller_Heyho_Fire_c::init_state0() {
+    m_state_timer = PROPELLER_HEYHO_FIRE_INIT_STATE0_STATE_TIMER_FRAMES;
     return 1;
 }
 
-int daPropeller_Heyho_Fire_c::SetState(State *state) {
-    mCurrentState = state;
-    State *s = mCurrentState;
-    if (s->mInit == 0)
+int daPropeller_Heyho_Fire_c::set_state(State *state) {
+    m_current_state = state;
+    State *s = m_current_state;
+    if (s->m_init == 0)
         return 1;
-    return (this->*(s->mInit))();
+    return (this->*(s->m_init))();
 }
 
-void daPropeller_Heyho_Fire_c::UpdateModelMatrix() {
+void daPropeller_Heyho_Fire_c::update_model_matrix() {
     Vector3 v;
-    Vec3_Asr(&v, &mPos, PROPELLER_HEYHO_FIRE_POS_SHIFT);
-    Matrix4x3_FromTranslation(&gScratchMtx, v.x, v.y, v.z);
-    Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);
-    mModel.mat4x3 = gScratchMtx;
+    vec3_asr(&v, &m_pos, PROPELLER_HEYHO_FIRE_POS_SHIFT);
+    matrix4_x3_from_translation(&g_scratch_mtx, v.x, v.y, v.z);
+    matrix4_x3_apply_in_place_to_rotation_xyz_ext(&g_scratch_mtx, m_angle.x, m_angle.y, m_angle.z);
+    m_model.mat4x3 = g_scratch_mtx;
 }
 
-int daPropeller_Heyho_Fire_c::CleanupResources() {
-    gYureiMuchoBallModelFile.Release();
+int daPropeller_Heyho_Fire_c::cleanup_resources() {
+    g_yurei_mucho_ball_model_file.Release();
     return 1;
 }
 
-void daPropeller_Heyho_Fire_c::OnPendingDestroy() {}
+void daPropeller_Heyho_Fire_c::on_pending_destroy() {}
 
 int daPropeller_Heyho_Fire_c::Render() {
-    mModel.Render(0);
+    m_model.Render(0);
     return 1;
 }
 
 int daPropeller_Heyho_Fire_c::Behavior() {
-    DecIfAbove0_Short(&mStateTimer);
-    State *h = mCurrentState;
-    if (h->mMain != 0) {
-        (this->*(h->mMain))();
+    dec_if_above0_short(&m_state_timer);
+    State *h = m_current_state;
+    if (h->m_main != 0) {
+        (this->*(h->m_main))();
     }
     {
-        int speed = mSpeed.y;
-        int accel = mVertAccel;
-        int limit = mTerminalVelocity;
-        int keep = mSpeed.z;
+        int speed = m_speed.y;
+        int accel = m_vert_accel;
+        int limit = m_terminal_velocity;
+        int keep = m_speed.z;
         int next = speed + accel;
         if (next >= limit)
             limit = next;
-        mSpeed.y = limit;
-        mSpeed.z = keep;
-        UpdatePosWithOnlySpeed(&mdCcAc_c);
+        m_speed.y = limit;
+        m_speed.z = keep;
+        update_pos_with_only_speed(&md_cc_ac_c);
     }
-    UpdateWMClsn(mWithMeshClsn, 0);
-    mAngle.y = mPrevAngle.y;
-    UpdateModelMatrix();
-    mdCcAc_c.Clear();
-    mdCcAc_c.Update();
+    update_wm_clsn(m_with_mesh_clsn, 0);
+    m_angle.y = m_prev_angle.y;
+    update_model_matrix();
+    md_cc_ac_c.clear();
+    md_cc_ac_c.Update();
     return 1;
 }
 
-int daPropeller_Heyho_Fire_c::InitResources() {
-    BMD_File *file = dExtSimpleModel_c::LoadFile(gYureiMuchoBallModelFile);
-    if (mModel.SetFile(file, 1, -1) == 0)
+int daPropeller_Heyho_Fire_c::init_resources() {
+    BMDFile *file = dExtSimpleModel_c::load_file(g_yurei_mucho_ball_model_file);
+    if (m_model.set_file(file, 1, -1) == 0)
         return 0;
-    mFireVariant = param1 & PROPELLER_HEYHO_FIRE_FIRE_VARIANT_PARAM_MASK;
-    if (mFireVariant > 1)
-        mFireVariant = 0;
-    mTerminalVelocity = -FX32_CONST(100);
-    mdCcAc_c.Init(this, FX32_CONST(10), FX32_CONST(10), DCC_CHAR_PROJECTILE | DCC_ENEMY, 0);
-    mAngle.y = mPrevAngle.y;
-    mWithMeshClsn.Init(this, FX32_CONST(10), FX32_CONST(10), 0, 0);
-    SetState(&sPropellerHeyhoFireState);
+    m_fire_variant = param1 & PROPELLER_HEYHO_FIRE_FIRE_VARIANT_PARAM_MASK;
+    if (m_fire_variant > 1)
+        m_fire_variant = 0;
+    m_terminal_velocity = -FX32_CONST(100);
+    md_cc_ac_c.Init(this, FX32_CONST(10), FX32_CONST(10), DCC_CHAR_PROJECTILE | DCC_ENEMY, 0);
+    m_angle.y = m_prev_angle.y;
+    m_with_mesh_clsn.Init(this, FX32_CONST(10), FX32_CONST(10), 0, 0);
+    set_state(&s_propeller_heyho_fire_state);
     return 1;
 }
 
-daPropeller_Heyho_Fire_c *daPropeller_Heyho_Fire_c_classInit(void) {
+daPropeller_Heyho_Fire_c *da_propeller_heyho_fire_c_class_init(void) {
     return new daPropeller_Heyho_Fire_c;
 }
 
-daPropeller_Heyho_Fire_c::State sPropellerHeyhoFireState = {
-    &daPropeller_Heyho_Fire_c::InitState0,
+daPropeller_Heyho_Fire_c::State s_propeller_heyho_fire_state = {
+    &daPropeller_Heyho_Fire_c::init_state0,
     &daPropeller_Heyho_Fire_c::State0,
 };

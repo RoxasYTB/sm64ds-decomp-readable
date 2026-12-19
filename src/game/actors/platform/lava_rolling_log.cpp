@@ -9,9 +9,9 @@
 #include "engine/file/shared_file_ref.h"
 #include "engine/file/resource_spec.h"
 
-extern CLPS_Block sFlMarutaClpsBlock;
-extern "C" const int sFlMarutaMaxRollDistance[];
-extern "C" const ResourceDescriptor sFlMarutaResources;
+extern CLPSBlock s_fl_maruta_clps_block;
+extern "C" const int s_fl_maruta_max_roll_distance[];
+extern "C" const ResourceDescriptor s_fl_maruta_resources;
 
 #pragma defer_codegen off
 
@@ -19,38 +19,38 @@ daObjFlMaruta_c::~daObjFlMaruta_c()
 {
 }
 
-int daObjFlMaruta_c::CleanupResources()
+int daObjFlMaruta_c::cleanup_resources()
 {
-    return this->CleanupResourcesFrom((ResourceDescriptor *)&sFlMarutaResources);
+    return this->cleanup_resources_from((ResourceDescriptor *)&s_fl_maruta_resources);
 }
 
 int daObjFlMaruta_c::Behavior()
 {
-    mMeshCollider.SetClipRadius(FX32_CONST(1280));
-    return this->UpdateRolling(sFlMarutaMaxRollDistance) & 0xff;
+    m_mesh_collider.set_clip_radius(FX32_CONST(1280));
+    return this->update_rolling(s_fl_maruta_max_roll_distance) & 0xff;
 }
 
-int daObjFlMaruta_c::InitResources()
+int daObjFlMaruta_c::init_resources()
 {
-    return this->InitResourcesFrom((ResourceDescriptor *)&sFlMarutaResources);
+    return this->init_resources_from((ResourceDescriptor *)&s_fl_maruta_resources);
 }
 
-daObjFlMaruta_c *daObjFlMaruta_c_classInit(void) {
+daObjFlMaruta_c *da_obj_fl_maruta_c_class_init(void) {
     return new daObjFlMaruta_c;
 }
 
-enum daObjFlMaruta_c_AssetId {
+enum DaObjFlMarutaCAssetId {
     ASSET_FL_LOG_BMD = 0x05fb,
     ASSET_FL_LOG_KCL = 0x05fc
 };
 
-ModelFile gFlLogModelFile(ASSET_FL_LOG_BMD);
-ClsnFile gFlLogCollisionFile(ASSET_FL_LOG_KCL);
+ModelFile g_fl_log_model_file(ASSET_FL_LOG_BMD);
+ClsnFile g_fl_log_collision_file(ASSET_FL_LOG_KCL);
 extern "C" {
-extern const int sFlMarutaMaxRollDistance[1] = {0x7d0000};
-extern const ResourceDescriptor sFlMarutaResources = {&gFlLogModelFile, &gFlLogCollisionFile,
-                                                       &sFlMarutaClpsBlock};
+extern const int s_fl_maruta_max_roll_distance[1] = {0x7d0000};
+extern const ResourceDescriptor s_fl_maruta_resources = {&g_fl_log_model_file, &g_fl_log_collision_file,
+                                                       &s_fl_maruta_clps_block};
 }
 
-extern "C" SpawnInfo<daObjFlMaruta_c> g_profile_FL_MARUTA = {
-    daObjFlMaruta_c_classInit, 70, 278, 0x00000002, 0x00000000, 0x00500000, 0x02000000, 0x00000000};
+extern "C" SpawnInfo<daObjFlMaruta_c> g_profile_fl_maruta = {
+    da_obj_fl_maruta_c_class_init, 70, 278, 0x00000002, 0x00000000, 0x00500000, 0x02000000, 0x00000000};

@@ -7,17 +7,17 @@
 struct daObjFl_London_c : dBgActor_c {
     virtual ~daObjFl_London_c() {}
 
-    virtual s32 InitResources();
-    virtual s32 CleanupResources();
+    virtual s32 init_resources();
+    virtual s32 cleanup_resources();
     virtual s32 Behavior();
     virtual s32 Render();
 
-    void UpdateModelMatrix();
+    void update_model_matrix();
 
-    u8 mCooldown;
-    u8 mFlag;
+    u8 m_cooldown;
+    u8 m_flag;
 };
 
-typedef char daObjFl_London_c_size_must_be_0x320[sizeof(daObjFl_London_c) == 0x320 ? 1 : -1];
+typedef char DaObjFlLondonCSizeMustBe0x320[sizeof(daObjFl_London_c) == 0x320 ? 1 : -1];
 
 #endif

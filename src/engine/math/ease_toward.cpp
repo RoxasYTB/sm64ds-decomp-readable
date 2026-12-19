@@ -1,6 +1,6 @@
 #include "nitro/fx/fx_types.h"
 #include "engine/math/calc.h"
-void ApproachAsymptotic(int *p, int target, int scale, int max)
+void approach_asymptotic(int *p, int target, int scale, int max)
 {
     int delta;
     int d;

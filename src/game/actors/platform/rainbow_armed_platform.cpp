@@ -1,4 +1,4 @@
-enum d_a_obj_rc_guruguru_AssetId { ASSET_RC_GURUGURU_BMD = 0x06a4, ASSET_RC_GURUGURU_KCL = 0x06a5 };
+enum DAObjRcGuruguruAssetId { ASSET_RC_GURUGURU_BMD = 0x06a4, ASSET_RC_GURUGURU_KCL = 0x06a5 };
 
 #include "game/actor/spawn_params.h"
 #include "game/actors/platform/rainbow_armed_platform.h"
@@ -11,77 +11,77 @@ enum d_a_obj_rc_guruguru_AssetId { ASSET_RC_GURUGURU_BMD = 0x06a4, ASSET_RC_GURU
 #define OBJ_RC_GURUGURU_DEFAULT_SPIN -0x80
 
 struct RcGuruguruAssets {
-    SharedFilePtr *modelFile;
-    SharedFilePtr *clsnFile;
-    CLPS_Block *clps;
+    SharedFilePtr *model_file;
+    SharedFilePtr *clsn_file;
+    CLPSBlock *clps;
 };
-extern RcGuruguruAssets sRcGuruguruAssets;
+extern RcGuruguruAssets s_rc_guruguru_assets;
 
-static inline int IsOffScreen(dActor_c *actor) {
-    return (actor->mFlags & MFLAG_OFF_SCREEN) != 0;
+static inline int is_off_screen(dActor_c *actor) {
+    return (actor->m_flags & MFLAG_OFF_SCREEN) != 0;
 }
 
-daObjRc_Guruguru_c *daObjRc_Guruguru_c_classInit() {
+daObjRc_Guruguru_c *da_obj_rc_guruguru_c_class_init() {
     return new daObjRc_Guruguru_c();
 }
 
-s32 daObjRc_Guruguru_c::InitResources() {
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(*sRcGuruguruAssets.modelFile), 1, -1);
-    UpdateModelPosAndRotY();
-    UpdateClsnPosAndRot();
+s32 daObjRc_Guruguru_c::init_resources() {
+    m_model.set_file(dExtSimpleModel_c::load_file(*s_rc_guruguru_assets.model_file), 1, -1);
+    update_model_pos_and_rot_y();
+    update_clsn_pos_and_rot();
 
-    KCL_File *kcl = dBgW_Kc::LoadFile(*sRcGuruguruAssets.clsnFile);
-    mMeshCollider.SetFile(kcl, mClsnMat, FX32_CONST(1.0), mAngle.y, *sRcGuruguruAssets.clps);
+    KCLFile *kcl = dBgW_Kc::load_file(*s_rc_guruguru_assets.clsn_file);
+    m_mesh_collider.set_file(kcl, m_clsn_mat, FX32_CONST(1.0), m_angle.y, *s_rc_guruguru_assets.clps);
 
-    mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosAndAngs);
+    m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_and_angs);
 
-    mAngVelY = OBJ_RC_GURUGURU_DEFAULT_SPIN;
-    if (mAngle.z != 0)
-        mAngVelY = mAngle.z;
+    m_ang_vel_y = OBJ_RC_GURUGURU_DEFAULT_SPIN;
+    if (m_angle.z != 0)
+        m_ang_vel_y = m_angle.z;
     return 1;
 }
 
 s32 daObjRc_Guruguru_c::Behavior() {
-    mAngle.y += mAngVelY;
+    m_angle.y += m_ang_vel_y;
 
-    if (IsOffScreen(this)) {
-        if (mMeshCollider.IsEnabled())
-            mMeshCollider.Disable();
+    if (is_off_screen(this)) {
+        if (m_mesh_collider.is_enabled())
+            m_mesh_collider.disable();
         return 1;
     }
 
-    UpdateModelPosAndRotY();
-    if (IsClsnInRange(0, 0))
-        UpdateClsnPosAndRot();
+    update_model_pos_and_rot_y();
+    if (is_clsn_in_range(0, 0))
+        update_clsn_pos_and_rot();
     return 1;
 }
 
 s32 daObjRc_Guruguru_c::Render() {
-    mModel.Render(0);
+    m_model.Render(0);
     return 1;
 }
 
-s32 daObjRc_Guruguru_c::CleanupResources() {
-    if (mMeshCollider.IsEnabled())
-        mMeshCollider.Disable();
+s32 daObjRc_Guruguru_c::cleanup_resources() {
+    if (m_mesh_collider.is_enabled())
+        m_mesh_collider.disable();
 
-    sRcGuruguruAssets.modelFile->Release();
-    sRcGuruguruAssets.clsnFile->Release();
+    s_rc_guruguru_assets.model_file->Release();
+    s_rc_guruguru_assets.clsn_file->Release();
     return 1;
 }
 
-ModelFile gRcGuruguruModelFile(ASSET_RC_GURUGURU_BMD);
-ClsnFile gRcGuruguruCollisionFile(ASSET_RC_GURUGURU_KCL);
+ModelFile g_rc_guruguru_model_file(ASSET_RC_GURUGURU_BMD);
+ClsnFile g_rc_guruguru_collision_file(ASSET_RC_GURUGURU_KCL);
 
-extern CLPS_Block sObjRcGuruguruClps;
+extern CLPSBlock s_obj_rc_guruguru_clps;
 
-RcGuruguruAssets sRcGuruguruAssets = {
-    &gRcGuruguruModelFile,
-    &gRcGuruguruCollisionFile,
-    &sObjRcGuruguruClps,
+RcGuruguruAssets s_rc_guruguru_assets = {
+    &g_rc_guruguru_model_file,
+    &g_rc_guruguru_collision_file,
+    &s_obj_rc_guruguru_clps,
 };
 
-extern "C" SpawnInfo<daObjRc_Guruguru_c> g_profile_RC_GURUGURU = {daObjRc_Guruguru_c_classInit,
+extern "C" SpawnInfo<daObjRc_Guruguru_c> g_profile_rc_guruguru = {da_obj_rc_guruguru_c_class_init,
                                                                   132,
                                                                   262,
                                                                   0x00000002,

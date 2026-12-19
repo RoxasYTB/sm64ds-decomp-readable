@@ -1,42 +1,42 @@
 #include "menu/doodle/stroke_path.h"
 #include "menu/doodle/doodle.h"
 
-Ov007StrokePath *StrokePath_CreatePlanar(int pointCount, const int *progressThresholds) {
+Ov007StrokePath *stroke_path_create_planar(int point_count, const int *progress_thresholds) {
     int flags = 0;
     Ov007StrokePath *path;
-    if (progressThresholds != 0)
+    if (progress_thresholds != 0)
         flags |= OV007_PATH_HAS_PROGRESS;
-    path = StrokePath_Create(OV007_PATH_PLANAR, pointCount, flags);
+    path = stroke_path_create(OV007_PATH_PLANAR, point_count, flags);
     if ((flags & OV007_PATH_HAS_PROGRESS) != 0) {
         int i;
-        for (i = 0; i < pointCount; i++) {
-            path->progressThresholds[i] = progressThresholds[i];
+        for (i = 0; i < point_count; i++) {
+            path->progress_thresholds[i] = progress_thresholds[i];
         }
     }
-    path->pointCount = (u16)pointCount;
+    path->point_count = (u16)point_count;
     return path;
 }
 
-Ov007StrokePath *StrokePath_CreateFromInts(int pointCount, const int *xCoords, const int *yCoords,
-                                     const int *progressThresholds) {
-    Ov007StrokePath *path = StrokePath_CreatePlanar(pointCount, progressThresholds);
+Ov007StrokePath *stroke_path_create_from_ints(int point_count, const int *x_coords, const int *y_coords,
+                                     const int *progress_thresholds) {
+    Ov007StrokePath *path = stroke_path_create_planar(point_count, progress_thresholds);
     int i;
-    for (i = 0; i < pointCount; i++) {
-        path->xCoords[i] = xCoords[i];
-        path->yCoords[i] = yCoords[i];
-        StrokePath_UpdateSegment(path, i);
+    for (i = 0; i < point_count; i++) {
+        path->x_coords[i] = x_coords[i];
+        path->y_coords[i] = y_coords[i];
+        stroke_path_update_segment(path, i);
     }
     return path;
 }
 
-Ov007StrokePath *StrokePath_CreateFromBytes(int pointCount, const unsigned char *xCoords,
-                                     const unsigned char *yCoords, const int *progressThresholds) {
-    Ov007StrokePath *path = StrokePath_CreatePlanar(pointCount, progressThresholds);
+Ov007StrokePath *stroke_path_create_from_bytes(int point_count, const unsigned char *x_coords,
+                                     const unsigned char *y_coords, const int *progress_thresholds) {
+    Ov007StrokePath *path = stroke_path_create_planar(point_count, progress_thresholds);
     int i;
-    for (i = 0; i < pointCount; i++) {
-        path->xCoords[i] = xCoords[i] << 12;
-        path->yCoords[i] = yCoords[i] << 12;
-        StrokePath_UpdateSegment(path, i);
+    for (i = 0; i < point_count; i++) {
+        path->x_coords[i] = x_coords[i] << 12;
+        path->y_coords[i] = y_coords[i] << 12;
+        stroke_path_update_segment(path, i);
     }
     return path;
 }

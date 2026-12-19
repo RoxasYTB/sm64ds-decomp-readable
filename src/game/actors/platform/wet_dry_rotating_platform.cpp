@@ -1,4 +1,4 @@
-enum d_a_obj_wc_obj07_AssetId { ASSET_WC_OBJ07_BMD = 0x06d7, ASSET_WC_OBJ07_KCL = 0x06d8 };
+enum DAObjWcObj07AssetId { ASSET_WC_OBJ07_BMD = 0x06d7, ASSET_WC_OBJ07_KCL = 0x06d8 };
 
 #include "game/actor/spawn_params.h"
 #include "game/actors/platform/wet_dry_rotating_platform.h"
@@ -6,33 +6,33 @@ enum d_a_obj_wc_obj07_AssetId { ASSET_WC_OBJ07_BMD = 0x06d7, ASSET_WC_OBJ07_KCL 
 
 #include "engine/file/resource_spec.h"
 
-extern CLPS_Block sObjWcObj07Clps;
+extern CLPSBlock s_obj_wc_obj07_clps;
 
-extern ModelFile gWcObj07ModelFile;
-extern ClsnFile gWcObj07CollisionFile;
+extern ModelFile g_wc_obj07_model_file;
+extern ClsnFile g_wc_obj07_collision_file;
 
-ResourceDescriptor sWcObj07Resources = {
-    &gWcObj07ModelFile,
-    &gWcObj07CollisionFile,
-    &sObjWcObj07Clps,
+ResourceDescriptor s_wc_obj07_resources = {
+    &g_wc_obj07_model_file,
+    &g_wc_obj07_collision_file,
+    &s_obj_wc_obj07_clps,
 };
 
-s16 sWcObj07SpinStep[2] = {0x444};
+s16 s_wc_obj07_spin_step[2] = {0x444};
 
-daObjWc_Obj07_c *daObjWc_Obj07_c_classInit() {
+daObjWc_Obj07_c *da_obj_wc_obj07_c_class_init() {
     return new daObjWc_Obj07_c();
 }
 
-s32 daObjWc_Obj07_c::InitResources() {
-    return InitResourcesFrom(&sWcObj07Resources, sWcObj07SpinStep[0]);
+s32 daObjWc_Obj07_c::init_resources() {
+    return init_resources_from(&s_wc_obj07_resources, s_wc_obj07_spin_step[0]);
 }
 
-s32 daObjWc_Obj07_c::CleanupResources() {
-    return CleanupResourcesFrom(&sWcObj07Resources);
+s32 daObjWc_Obj07_c::cleanup_resources() {
+    return cleanup_resources_from(&s_wc_obj07_resources);
 }
 
-ModelFile gWcObj07ModelFile(ASSET_WC_OBJ07_BMD);
-ClsnFile gWcObj07CollisionFile(ASSET_WC_OBJ07_KCL);
+ModelFile g_wc_obj07_model_file(ASSET_WC_OBJ07_BMD);
+ClsnFile g_wc_obj07_collision_file(ASSET_WC_OBJ07_KCL);
 
-extern "C" SpawnInfo<daObjWc_Obj07_c> g_profile_WC_UKISIMA = {
-    daObjWc_Obj07_c_classInit, 94, 270, 0x00000002, 0x00000000, 0x00110000, 0x01c20000, 0x00640000};
+extern "C" SpawnInfo<daObjWc_Obj07_c> g_profile_wc_ukisima = {
+    da_obj_wc_obj07_c_class_init, 94, 270, 0x00000002, 0x00000000, 0x00110000, 0x01c20000, 0x00640000};

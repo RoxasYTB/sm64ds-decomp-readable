@@ -6,11 +6,11 @@
 
 struct daObjWc_Obj07_c : daObjKaitendai_c {
     virtual ~daObjWc_Obj07_c() {}
-    virtual s32 CleanupResources();
-    virtual s32 InitResources();
+    virtual s32 cleanup_resources();
+    virtual s32 init_resources();
 };
 
-typedef char daObjWc_Obj07_c_size_must_be_0x320[
+typedef char DaObjWcObj07CSizeMustBe0x320[
     sizeof(daObjWc_Obj07_c) == 0x320 ? 1 : -1];
 
 #endif

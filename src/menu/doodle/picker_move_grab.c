@@ -1,7 +1,7 @@
 #include "menu/doodle/picker.h"
 #include "nitro/fx/fx_vector.h"
 
-void Picker_MoveGrab(Ov007Picker *picker, VecFx32 *src) {
+void picker_move_grab(Ov007Picker *picker, VecFx32 *src) {
     int i;
     int j;
     Ov007Follower *follower;
@@ -11,14 +11,14 @@ void Picker_MoveGrab(Ov007Picker *picker, VecFx32 *src) {
     VecFx32 *min;
     VecFx32 *max;
 
-    i = picker->hitGroup;
+    i = picker->hit_group;
     if (i == -1)
         return;
-    j = picker->hitIndex;
+    j = picker->hit_index;
     if (j == -1)
         return;
 
-    follower = picker->pointLists[i]->items[j];
+    follower = picker->point_lists[i]->items[j];
     vec = follower->target;
 
     follower->force.z = 0;
@@ -38,9 +38,9 @@ void Picker_MoveGrab(Ov007Picker *picker, VecFx32 *src) {
         break;
     case 1:
         dst = &picker->pos;
-        min = &picker->boundsMin;
-        max = &picker->boundsMax;
-        VEC_Add(src, &picker->hitOffset, dst);
+        min = &picker->bounds_min;
+        max = &picker->bounds_max;
+        VEC_Add(src, &picker->hit_offset, dst);
         if (min->x > dst->x)
             dst->x = min->x;
         if (max->x < dst->x)
@@ -51,7 +51,7 @@ void Picker_MoveGrab(Ov007Picker *picker, VecFx32 *src) {
             dst->y = max->y;
         break;
     case PICKER_MODE_LINK:
-        picker->anchorPos = *src;
+        picker->anchor_pos = *src;
         break;
     }
 }

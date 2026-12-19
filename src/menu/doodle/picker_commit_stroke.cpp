@@ -2,17 +2,17 @@
 #include "menu/doodle/picker.h"
 #include "menu/doodle/doodle.h"
 
-int Picker_CommitStroke(Ov007Picker *self) {
+int picker_commit_stroke(Ov007Picker *self) {
     int status = 1;
     Ov007StrokePath *strokePath = self->path;
-    if (strokePath->pointCount == 0 || self->groupCount >= self->maxGroups) {
+    if (strokePath->point_count == 0 || self->group_count >= self->max_groups) {
         status = 0;
     } else {
-        Picker_CommitStrokeAt(self, self->groupCount);
-        self->groupCount++;
-        if (self->groupCount >= self->maxGroups)
+        picker_commit_stroke_at(self, self->group_count);
+        self->group_count++;
+        if (self->group_count >= self->max_groups)
             status = PICKER_COMMIT_LAST;
-        StrokePath_Clear(strokePath);
+        stroke_path_clear(strokePath);
     }
     return status;
 }

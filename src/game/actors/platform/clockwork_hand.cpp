@@ -1,4 +1,4 @@
-enum daObjCtMecha10_c_AssetId {
+enum DaObjCtMecha10CAssetId {
     ASSET_CT_MECHA_OBJ10_BMD = 0x05ce,
     ASSET_CT_MECHA_OBJ10_KCL = 0x05cf,
     ASSET_CT_MECHA_OBJ12L_BMD = 0x05d2,
@@ -29,116 +29,116 @@ enum {
     CLOCK_SETTING_STOPPED = 3
 };
 
-extern ModelFile gCtMechaObj12sModelFile;
-extern ClsnFile gCtMechaObj10CollisionFile;
-extern ModelFile gCtMechaObj12lModelFile;
-extern ModelFile gCtMechaObj10ModelFile;
-extern CLPS_Block sObjCtMecha10Clps;
+extern ModelFile g_ct_mecha_obj12_s_model_file;
+extern ClsnFile g_ct_mecha_obj10_collision_file;
+extern ModelFile g_ct_mecha_obj12_l_model_file;
+extern ModelFile g_ct_mecha_obj10_model_file;
+extern CLPSBlock s_obj_ct_mecha10_clps;
 
-extern const s16 sTTC2DRotatorSpeeds[2] = {0xfbbc, 0xf334};
+extern const s16 s_ttc2_d_rotator_speeds[2] = {0xfbbc, 0xf334};
 
-extern const s16 sCtMecha10StepTimers[2][4] = {
+extern const s16 s_ct_mecha10_step_timers[2][4] = {
     {20, 5, 5, 0},
     {20, 5, 5, 0},
 };
-extern u8 gLevelEntryBand;
+extern u8 g_level_entry_band;
 
-daObjCtMecha10_c *daObjCtMecha10_c_classInit_CT_MECHA10() {
+daObjCtMecha10_c *da_obj_ct_mecha10_c_class_init_ct_mecha10() {
     return new daObjCtMecha10_c();
 }
 
-daObjCtMecha10_c *daObjCtMecha10_c_classInit_CT_MECHA12L() {
+daObjCtMecha10_c *da_obj_ct_mecha10_c_class_init_ct_mecha12_l() {
     return new daObjCtMecha10_c();
 }
 
-daObjCtMecha10_c *daObjCtMecha10_c_classInit_CT_MECHA12S() {
+daObjCtMecha10_c *da_obj_ct_mecha10_c_class_init_ct_mecha12_s() {
     return new daObjCtMecha10_c();
 }
 
-static inline int IsActorID(dActor_c *actor, int id) {
+static inline int is_actor_id(dActor_c *actor, int id) {
     return actor->actorID == id;
 }
 
-int daObjCtMecha10_c::InitResources() {
-    if (IsActorID(this, ACTOR_CT_MECHA10)) {
-        mModel.SetFile(dExtSimpleModel_c::LoadFile(gCtMechaObj10ModelFile), 1, -1);
-        UpdateModelPosAndRotY();
-        UpdateClsnPosAndRot();
-        mMeshCollider.SetFile(dBgW_Kc::LoadFile(gCtMechaObj10CollisionFile), mClsnMat, FX32_ONE,
-                              mAngle.y, sObjCtMecha10Clps);
-        mMeshCollider.SetEdgeToleranceShift(0);
-        mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosAndAngs);
-        mRotationState = 0;
+int daObjCtMecha10_c::init_resources() {
+    if (is_actor_id(this, ACTOR_CT_MECHA10)) {
+        m_model.set_file(dExtSimpleModel_c::load_file(g_ct_mecha_obj10_model_file), 1, -1);
+        update_model_pos_and_rot_y();
+        update_clsn_pos_and_rot();
+        m_mesh_collider.set_file(dBgW_Kc::load_file(g_ct_mecha_obj10_collision_file), m_clsn_mat, FX32_ONE,
+                              m_angle.y, s_obj_ct_mecha10_clps);
+        m_mesh_collider.set_edge_tolerance_shift(0);
+        m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_and_angs);
+        m_rotation_state = 0;
     } else {
-        if (IsActorID(this, ACTOR_CT_MECHA12L))
-            mModel.SetFile(dExtSimpleModel_c::LoadFile(gCtMechaObj12lModelFile), 1, -1);
+        if (is_actor_id(this, ACTOR_CT_MECHA12L))
+            m_model.set_file(dExtSimpleModel_c::load_file(g_ct_mecha_obj12_l_model_file), 1, -1);
         else
-            mModel.SetFile(dExtSimpleModel_c::LoadFile(gCtMechaObj12sModelFile), 1, -1);
-        UpdateModelPosAndRotY();
-        mRotationState = 1;
+            m_model.set_file(dExtSimpleModel_c::load_file(g_ct_mecha_obj12_s_model_file), 1, -1);
+        update_model_pos_and_rot_y();
+        m_rotation_state = 1;
     }
 
-    mStepTimer = sCtMecha10StepTimers[mRotationState][gLevelEntryBand];
-    mAngleYStep = sTTC2DRotatorSpeeds[mRotationState];
-    mUnusedAngleYStep = sTTC2DRotatorSpeeds[mRotationState];
+    m_step_timer = s_ct_mecha10_step_timers[m_rotation_state][g_level_entry_band];
+    m_angle_y_step = s_ttc2_d_rotator_speeds[m_rotation_state];
+    m_unused_angle_y_step = s_ttc2_d_rotator_speeds[m_rotation_state];
     return 1;
 }
 
 int daObjCtMecha10_c::Behavior() {
-    if (gLevelEntryBand == CLOCK_SETTING_STOPPED) {
-        UpdateModelPosAndRotY();
-        if (mRotationState == 0 && IsClsnInRange(0, 0))
-            UpdateClsnPosAndRot();
+    if (g_level_entry_band == CLOCK_SETTING_STOPPED) {
+        update_model_pos_and_rot_y();
+        if (m_rotation_state == 0 && is_clsn_in_range(0, 0))
+            update_clsn_pos_and_rot();
         return 1;
     }
 
-    if (ApproachLinear(mAngle.y, mTargetAngleY, OBJ_CT_MECHA10_TURN_STEP) && DecIfAbove0_Short(&mStepTimer) == 0) {
-        mTargetAngleY += mAngleYStep;
+    if (approach_linear(m_angle.y, m_target_angle_y, OBJ_CT_MECHA10_TURN_STEP) && dec_if_above0_short(&m_step_timer) == 0) {
+        m_target_angle_y += m_angle_y_step;
 
-        u8 setting = gLevelEntryBand;
-        mStepTimer = sCtMecha10StepTimers[mRotationState][setting];
+        u8 setting = g_level_entry_band;
+        m_step_timer = s_ct_mecha10_step_timers[m_rotation_state][setting];
         if (setting == CLOCK_SETTING_RANDOM) {
-            u32 rnd = RandomIntInternal(&gActorRng.value);
-            if (DecIfAbove0_Short(&mDirTimer) == 0) {
+            u32 rnd = random_int_internal(&g_actor_rng.value);
+            if (dec_if_above0_short(&m_dir_timer) == 0) {
                 if (rnd % OBJ_CT_MECHA10_REVERSE_ODDS != 0) {
-                    mAngleYStep = sTTC2DRotatorSpeeds[mRotationState];
-                    mDirTimer = (rnd & OBJ_CT_MECHA10_FORWARD_STEPS_MASK) * OBJ_CT_MECHA10_HOLD_FORWARD_STEP_FRAMES + OBJ_CT_MECHA10_HOLD_FORWARD_MIN_FRAMES;
+                    m_angle_y_step = s_ttc2_d_rotator_speeds[m_rotation_state];
+                    m_dir_timer = (rnd & OBJ_CT_MECHA10_FORWARD_STEPS_MASK) * OBJ_CT_MECHA10_HOLD_FORWARD_STEP_FRAMES + OBJ_CT_MECHA10_HOLD_FORWARD_MIN_FRAMES;
                 } else {
-                    mAngleYStep = -sTTC2DRotatorSpeeds[mRotationState];
-                    mDirTimer = ((rnd % OBJ_CT_MECHA10_REVERSE_ODDS) + 1) * OBJ_CT_MECHA10_HOLD_REVERSE_STEP_FRAMES;
+                    m_angle_y_step = -s_ttc2_d_rotator_speeds[m_rotation_state];
+                    m_dir_timer = ((rnd % OBJ_CT_MECHA10_REVERSE_ODDS) + 1) * OBJ_CT_MECHA10_HOLD_REVERSE_STEP_FRAMES;
                 }
             }
-            mStepTimer = (rnd % OBJ_CT_MECHA10_PAUSE_STEPS) * OBJ_CT_MECHA10_PAUSE_STEP_FRAMES + OBJ_CT_MECHA10_PAUSE_MIN_FRAMES;
+            m_step_timer = (rnd % OBJ_CT_MECHA10_PAUSE_STEPS) * OBJ_CT_MECHA10_PAUSE_STEP_FRAMES + OBJ_CT_MECHA10_PAUSE_MIN_FRAMES;
         }
     }
 
-    UpdateModelPosAndRotY();
-    if (mRotationState == 0 && IsClsnInRange(0, 0))
-        UpdateClsnPosAndRot();
+    update_model_pos_and_rot_y();
+    if (m_rotation_state == 0 && is_clsn_in_range(0, 0))
+        update_clsn_pos_and_rot();
     return 1;
 }
 
 int daObjCtMecha10_c::Render() {
-    mModel.Render(0);
+    m_model.Render(0);
     return 1;
 }
 
-int daObjCtMecha10_c::CleanupResources() {
-    if (mRotationState == 0) {
-        if (mMeshCollider.IsEnabled())
-            mMeshCollider.Disable();
-        gCtMechaObj10ModelFile.Release();
-        gCtMechaObj10CollisionFile.Release();
+int daObjCtMecha10_c::cleanup_resources() {
+    if (m_rotation_state == 0) {
+        if (m_mesh_collider.is_enabled())
+            m_mesh_collider.disable();
+        g_ct_mecha_obj10_model_file.Release();
+        g_ct_mecha_obj10_collision_file.Release();
     } else {
-        if (IsActorID(this, ACTOR_CT_MECHA12L))
-            gCtMechaObj12lModelFile.Release();
+        if (is_actor_id(this, ACTOR_CT_MECHA12L))
+            g_ct_mecha_obj12_l_model_file.Release();
         else
-            gCtMechaObj12sModelFile.Release();
+            g_ct_mecha_obj12_s_model_file.Release();
     }
     return 1;
 }
 
-ModelFile gCtMechaObj10ModelFile(ASSET_CT_MECHA_OBJ10_BMD);
-ClsnFile gCtMechaObj10CollisionFile(ASSET_CT_MECHA_OBJ10_KCL);
-ModelFile gCtMechaObj12sModelFile(ASSET_CT_MECHA_OBJ12S_BMD);
-ModelFile gCtMechaObj12lModelFile(ASSET_CT_MECHA_OBJ12L_BMD);
+ModelFile g_ct_mecha_obj10_model_file(ASSET_CT_MECHA_OBJ10_BMD);
+ClsnFile g_ct_mecha_obj10_collision_file(ASSET_CT_MECHA_OBJ10_KCL);
+ModelFile g_ct_mecha_obj12_s_model_file(ASSET_CT_MECHA_OBJ12S_BMD);
+ModelFile g_ct_mecha_obj12_l_model_file(ASSET_CT_MECHA_OBJ12L_BMD);

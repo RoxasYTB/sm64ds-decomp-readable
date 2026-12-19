@@ -3,6 +3,6 @@
 #include "menu/gfx2d/gfx2d.h"
 
 void Ov007CellAnim::Free() {
-    MenuMem_Free(frames);
-    MenuMem_Free(durations);
+    menu_mem_free(frames);
+    menu_mem_free(durations);
 }

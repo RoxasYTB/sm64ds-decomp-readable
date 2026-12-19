@@ -9,35 +9,35 @@
 #include "engine/math/matrix_types.h"
 
 struct daPly_c;
-struct daLuigiState;
+struct DaLuigiState;
 
 struct daLuigi_c : dActor_c {
-    dExtAnmModel_c mAnmModel;
-    dExtSimpleModel_c mModel;
-    dExtShadowModel_c mShadowModel;
-    dExtAnmTexPat_c mTextureSequences[2];
-    daLuigiState *mState;
-    Matrix4x3 mShadowMatrix;
+    dExtAnmModel_c m_anm_model;
+    dExtSimpleModel_c m_model;
+    dExtShadowModel_c m_shadow_model;
+    dExtAnmTexPat_c m_texture_sequences[2];
+    DaLuigiState *m_state;
+    Matrix4x3 m_shadow_matrix;
 
     virtual ~daLuigi_c() {}
-    virtual s32 InitResources();
-    virtual s32 CleanupResources();
+    virtual s32 init_resources();
+    virtual s32 cleanup_resources();
     virtual s32 Behavior();
     virtual s32 Render();
-    virtual void OnPendingDestroy();
+    virtual void on_pending_destroy();
 
-    int SetState(daLuigiState *state, daPly_c *player);
-    int EnterMirror(daPly_c *player);
-    int ExecuteMirror(daPly_c *player);
-    static void RequestAppearFade();
+    int set_state(DaLuigiState *state, daPly_c *player);
+    int enter_mirror(daPly_c *player);
+    int execute_mirror(daPly_c *player);
+    static void request_appear_fade();
 };
 
-typedef char daLuigi_c_size_must_be_0x20c[sizeof(daLuigi_c) == 0x20c ? 1 : -1];
+typedef char DaLuigiCSizeMustBe0x20c[sizeof(daLuigi_c) == 0x20c ? 1 : -1];
 
-typedef int (daLuigi_c::*daLuigiStateFn)(daPly_c *player);
-struct daLuigiState {
-    daLuigiStateFn enter;
-    daLuigiStateFn execute;
+typedef int (daLuigi_c::*da_luigi_state_fn)(daPly_c *player);
+struct DaLuigiState {
+    da_luigi_state_fn enter;
+    da_luigi_state_fn execute;
 };
 
 #endif

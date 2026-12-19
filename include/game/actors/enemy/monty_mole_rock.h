@@ -9,25 +9,25 @@
 #include "engine/collision/terrain_query_actor.h"
 
 enum {
-    daChoro_Rock_ACTOR_ID = 0x137
+    da_choro_rock_actor_id = 0x137
 };
 
 struct daChoro_Rock_c : dEnemyBase_c {
-    dExtSimpleModel_c mModel;
-    dCcAc_c mdCcAc_c;
-    dBgCh_Actr mWithMeshClsn;
-    u8 mIsSmall;
+    dExtSimpleModel_c m_model;
+    dCcAc_c md_cc_ac_c;
+    dBgCh_Actr m_with_mesh_clsn;
+    u8 m_is_small;
 
     virtual ~daChoro_Rock_c();
 
     virtual s32 Behavior();
-    virtual s32 CleanupResources();
-    virtual s32 InitResources();
+    virtual s32 cleanup_resources();
+    virtual s32 init_resources();
     virtual s32 Render();
 
-    void UpdateModelMatrix();
+    void update_model_matrix();
 };
 
-typedef char daChoro_Rock_c_size_must_be_0x354[sizeof(daChoro_Rock_c) == 0x354 ? 1 : -1];
+typedef char DaChoroRockCSizeMustBe0x354[sizeof(daChoro_Rock_c) == 0x354 ? 1 : -1];
 
 #endif

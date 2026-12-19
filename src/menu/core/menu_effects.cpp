@@ -14,112 +14,112 @@
 #define MENU_EFFECT_POLYGON_ID_MIN 0x23
 #define MENU_EFFECT_POLYGON_ID_MAX 0x25
 
-int gMenuEffectPaletteVramHigh;
-int gMenuEffectPaletteVramLow;
-int gMenuEffectTextureVramHigh;
-int gMenuEffectTextureVramLow;
-int gMenuEffectHeapUsed;
-char *gMenuEffectHeap;
-Particle::Manager *gMenuEffectManager;
-Particle::System *gMenuEffectSystems[2];
+int g_menu_effect_palette_vram_high;
+int g_menu_effect_palette_vram_low;
+int g_menu_effect_texture_vram_high;
+int g_menu_effect_texture_vram_low;
+int g_menu_effect_heap_used;
+char *g_menu_effect_heap;
+Particle::Manager *g_menu_effect_manager;
+Particle::System *g_menu_effect_systems[2];
 
-u32 MenuEffect_AllocTextureVram(u32 size, u32 isTexel4x4) {
+u32 menu_effect_alloc_texture_vram(u32 size, u32 is_texel4_x4) {
     int r;
-    if (isTexel4x4) {
-        r = gMenuEffectTextureVramLow;
-        gMenuEffectTextureVramLow = r + size;
+    if (is_texel4_x4) {
+        r = g_menu_effect_texture_vram_low;
+        g_menu_effect_texture_vram_low = r + size;
     } else {
-        r = gMenuEffectTextureVramHigh - size;
-        gMenuEffectTextureVramHigh = r;
+        r = g_menu_effect_texture_vram_high - size;
+        g_menu_effect_texture_vram_high = r;
     }
     return r;
 }
 
-u32 MenuEffect_AllocPaletteVram(u32 size, u32 fromLowAddress) {
+u32 menu_effect_alloc_palette_vram(u32 size, u32 from_low_address) {
     int r;
-    if (fromLowAddress) {
-        r = gMenuEffectPaletteVramLow;
-        gMenuEffectPaletteVramLow = r + size;
+    if (from_low_address) {
+        r = g_menu_effect_palette_vram_low;
+        g_menu_effect_palette_vram_low = r + size;
     } else {
-        r = gMenuEffectPaletteVramHigh - size;
-        gMenuEffectPaletteVramHigh = r;
+        r = g_menu_effect_palette_vram_high - size;
+        g_menu_effect_palette_vram_high = r;
     }
     return r;
 }
 
-char *MenuEffect_Alloc(int x) {
-    char *rv = gMenuEffectHeap + gMenuEffectHeapUsed;
-    gMenuEffectHeapUsed += (x << 1) - (x & ~3);
+char *menu_effect_alloc(int x) {
+    char *rv = g_menu_effect_heap + g_menu_effect_heap_used;
+    g_menu_effect_heap_used += (x << 1) - (x & ~3);
     return rv;
 }
 
-void MenuEffect_Create(void) {
+void menu_effect_create(void) {
     int i;
     Particle::System *empty;
-    gMenuEffectHeap = (char *)MenuMem_Alloc(gMenuEffectHeapName, MENU_EFFECT_HEAP_SIZE);
-    gMenuEffectHeapUsed = 0;
-    gMenuEffectManager =
-        (Particle::Manager *)SPLManager_New(MenuEffect_Alloc, MENU_EFFECT_SYSTEMS, MENU_EFFECT_PARTICLES,
+    g_menu_effect_heap = (char *)menu_mem_alloc(g_menu_effect_heap_name, MENU_EFFECT_HEAP_SIZE);
+    g_menu_effect_heap_used = 0;
+    g_menu_effect_manager =
+        (Particle::Manager *)spl_manager_new(menu_effect_alloc, MENU_EFFECT_SYSTEMS, MENU_EFFECT_PARTICLES,
                        MENU_EFFECT_POLYGON_ID_MIN, MENU_EFFECT_POLYGON_ID_MAX);
     i = 0;
     empty = 0;
     do {
-        gMenuEffectSystems[i] = empty;
+        g_menu_effect_systems[i] = empty;
         i++;
     } while (i < MENU_EFFECT_SYSTEMS);
-    SPLManager_LoadResources(gMenuEffectManager, static_cast<char *>(FileCache_Get(FILE_CACHE_MDST_KIRA1_SPA_BIN)));
+    spl_manager_load_resources(g_menu_effect_manager, static_cast<char *>(file_cache_get(FILE_CACHE_MDST_KIRA1_SPA_BIN)));
 }
 
-void MenuEffect_UploadVram(void) {
-    gMenuEffectTextureVramLow = Texture_GetNextTextureSlot();
-    gMenuEffectTextureVramHigh = Vram_GetTexEnd();
-    gMenuEffectPaletteVramLow = Texture_GetNextPaletteSlot();
-    gMenuEffectPaletteVramHigh = Vram_GetPaletteEnd();
-    SPLManager_UploadTexturesEx(gMenuEffectManager, MenuEffect_AllocTextureVram);
-    SPLManager_UploadPalettesEx(gMenuEffectManager, MenuEffect_AllocPaletteVram);
+void menu_effect_upload_vram(void) {
+    g_menu_effect_texture_vram_low = texture_get_next_texture_slot();
+    g_menu_effect_texture_vram_high = vram_get_tex_end();
+    g_menu_effect_palette_vram_low = texture_get_next_palette_slot();
+    g_menu_effect_palette_vram_high = vram_get_palette_end();
+    spl_manager_upload_textures_ex(g_menu_effect_manager, menu_effect_alloc_texture_vram);
+    spl_manager_upload_palettes_ex(g_menu_effect_manager, menu_effect_alloc_palette_vram);
 }
 
-void MenuEffect_Destroy(void) {
-    FileCache_Release(FILE_CACHE_MDST_KIRA1_SPA_BIN);
-    if (gMenuEffectHeap == 0)
+void menu_effect_destroy(void) {
+    file_cache_release(FILE_CACHE_MDST_KIRA1_SPA_BIN);
+    if (g_menu_effect_heap == 0)
         return;
-    MenuMem_Free(gMenuEffectHeap);
-    gMenuEffectHeap = 0;
+    menu_mem_free(g_menu_effect_heap);
+    g_menu_effect_heap = 0;
 }
 
-void MenuEffect_Spawn(int idx, void *pos) {
-    if (gMenuEffectSystems[idx] == 0) {
+void menu_effect_spawn(int idx, void *pos) {
+    if (g_menu_effect_systems[idx] == 0) {
         Particle::System *system;
-        gMenuEffectSystems[idx] = gMenuEffectManager->AddSystem(0, *static_cast<Vector3 *>(pos));
-        system = gMenuEffectSystems[idx];
+        g_menu_effect_systems[idx] = g_menu_effect_manager->add_system(0, *static_cast<Vector3 *>(pos));
+        system = g_menu_effect_systems[idx];
         system->stopGenerate = 1;
     }
 }
 
-void MenuEffect_Remove(int c) {
-    Particle::System *system = gMenuEffectSystems[c];
+void menu_effect_remove(int c) {
+    Particle::System *system = g_menu_effect_systems[c];
     if (!system)
         return;
-    ParticleManager_FreeSystemParticles(gMenuEffectManager, system);
-    gMenuEffectSystems[c] = 0;
+    particle_manager_free_system_particles(g_menu_effect_manager, system);
+    g_menu_effect_systems[c] = 0;
 }
 
-void MenuEffect_RemoveAll() {
+void menu_effect_remove_all() {
     int i;
     for (i = 0; i < 2; i++) {
-        MenuEffect_Remove(i);
+        menu_effect_remove(i);
     }
 }
 
-void *MenuEffect_GetSystem(int i) {
-    return gMenuEffectSystems[i];
+void *menu_effect_get_system(int i) {
+    return g_menu_effect_systems[i];
 }
 
-void MenuEffect_UpdateAndDraw(Matrix4x3 *viewMatrix, int update) {
+void menu_effect_update_and_draw(Matrix4x3 *view_matrix, int update) {
     if (update) {
-        SPLManager_Update(gMenuEffectManager);
+        spl_manager_update(g_menu_effect_manager);
     }
-    ParticleManager_DrawAll(gMenuEffectManager, viewMatrix);
+    particle_manager_draw_all(g_menu_effect_manager, view_matrix);
 }
 
-char gMenuEffectHeapName[] = {'E', 'f', 'f', 'e', 'c', 't', 0, 0};
+char g_menu_effect_heap_name[] = {'E', 'f', 'f', 'e', 'c', 't', 0, 0};

@@ -40,98 +40,98 @@ struct UnknownVsPlayer {
         ANIM_FAST_GAIT
     };
 
-    dExtBlendAnmModel_c mModel;
-    dExtAnmModel_c mAnimation;
-    dExtAnmTexPat_c mTextureSequence;
-    dExtShadowModel_c mShadow;
-    s32 mMoveState;
-    s32 mAnimState;
-    Vector3 mPosition;
-    Vector3 mTargetPos;
-    Vector3 mExitPos;
-    s32 mSpeed;
-    s32 mMaxSpeed;
-    s32 mVertSpeed;
-    s32 mMaterialColor;               
-    u32 mParticleHandle;
-    s16 mAngleY;
-    u8 mPlayerNo;
-    u8 mInAir;
-    u8 mFellOff;
-    u8 mFellOffThisFrame;
-    u8 mWaitTimer;
+    dExtBlendAnmModel_c m_model;
+    dExtAnmModel_c m_animation;
+    dExtAnmTexPat_c m_texture_sequence;
+    dExtShadowModel_c m_shadow;
+    s32 m_move_state;
+    s32 m_anim_state;
+    Vector3 m_position;
+    Vector3 m_target_pos;
+    Vector3 m_exit_pos;
+    s32 m_speed;
+    s32 m_max_speed;
+    s32 m_vert_speed;
+    s32 m_material_color;               
+    u32 m_particle_handle;
+    s16 m_angle_y;
+    u8 m_player_no;
+    u8 m_in_air;
+    u8 m_fell_off;
+    u8 m_fell_off_this_frame;
+    u8 m_wait_timer;
     u8 pad_157;
 
     UnknownVsPlayer();
     ~UnknownVsPlayer();
 
-    void MoveToSlot();
-    void MoveWaitForExit();
-    void MoveTurnToExit();
-    void MoveRunOffStage();
-    void MoveChoosePose();
-    void MoveWaitForPoseSound();
-    void MovePoseParticles();
-    void AnimWalkSounds();
-    void AnimWaitForNext();
-    void AnimWaitForIdle();
-    void AnimSlowGait();
-    void AnimFastGait();
-    void MoveNone();
-    void AnimNone();
+    void move_to_slot();
+    void move_wait_for_exit();
+    void move_turn_to_exit();
+    void move_run_off_stage();
+    void move_choose_pose();
+    void move_wait_for_pose_sound();
+    void move_pose_particles();
+    void anim_walk_sounds();
+    void anim_wait_for_next();
+    void anim_wait_for_idle();
+    void anim_slow_gait();
+    void anim_fast_gait();
+    void move_none();
+    void anim_none();
 
-    void GoToExit(int exitX);
-    int PlaySelectAnim();
-    void WalkToSlot(int targetX);
-    int IsIdle();
-    int StartIdle();
+    void go_to_exit(int exitX);
+    int play_select_anim();
+    void walk_to_slot(int target_x);
+    int is_idle();
+    int start_idle();
 
-    int UpdateCamera(Vector3 *at, Vector3 *pos);
-    void StartRunOffStage();
-    int IsAtExit();
-    void RestoreBoneTranslations();
+    int update_camera(Vector3 *at, Vector3 *pos);
+    void start_run_off_stage();
+    int is_at_exit();
+    void restore_bone_translations();
     void Render();
 
     void Behavior();
     int Init(unsigned char kind, unsigned char playerNo, int x);
 };
 
-typedef char UnknownVsPlayer_size_must_be_0x158[sizeof(UnknownVsPlayer) == 0x158 ? 1 : -1];
+typedef char UnknownVsPlayerSizeMustBe0x158[sizeof(UnknownVsPlayer) == 0x158 ? 1 : -1];
 
 struct dEntObj_c : dBase_c {
     enum SceneState { STATE_IDLE = 0, STATE_WAIT_FOR_EXIT, STATE_RUN_OFF_STAGE };
 
-    dPa_c mParticle;
-    dExtSimpleModel_c mModel;
-    dExtAnmModel_c mAnmModel;
-    UnknownVsPlayer mPlayers[4];
-    EntryMesh mMesh;
-    Vector3 mCamPos;
-    Vector3 mCamTarget;
-    u8 mAnimActive;
-    u8 mState;
-    u8 mFocusedPlayer;
-    u8 mPlayerCount;
-    u8 mSuspended;
+    dPa_c m_particle;
+    dExtSimpleModel_c m_model;
+    dExtAnmModel_c m_anm_model;
+    UnknownVsPlayer m_players[4];
+    EntryMesh m_mesh;
+    Vector3 m_cam_pos;
+    Vector3 m_cam_target;
+    u8 m_anim_active;
+    u8 m_state;
+    u8 m_focused_player;
+    u8 m_player_count;
+    u8 m_suspended;
 
     virtual ~dEntObj_c();
-    virtual int InitResources();
-    virtual int CleanupResources();
+    virtual int init_resources();
+    virtual int cleanup_resources();
     virtual int Behavior();
     virtual int Render();
 
-    void SendPlayersToExits();
-    void StopSelectAnim();
+    void send_players_to_exits();
+    void stop_select_anim();
 
-    int PlaySelectAnimWhenIdle(int playerNo);
-    void WalkPlayersToSlots();
-    void SetMarkerPosition(int playerNo);
-    int GetExitX(int playerNo);
-    int GetStandingX(int playerNo);
-    void SetCamera();
+    int play_select_anim_when_idle(int playerNo);
+    void walk_players_to_slots();
+    void set_marker_position(int playerNo);
+    int get_exit_x(int playerNo);
+    int get_standing_x(int playerNo);
+    void set_camera();
 };
 
-typedef char dEntObj_c_size_must_be_0xf48[sizeof(dEntObj_c) == 0xf48 ? 1 : -1];
+typedef char DEntObjCSizeMustBe0xf48[sizeof(dEntObj_c) == 0xf48 ? 1 : -1];
 
 #endif
 

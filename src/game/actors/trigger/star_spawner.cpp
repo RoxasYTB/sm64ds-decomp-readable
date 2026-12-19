@@ -1,22 +1,22 @@
 #include "game/actors/trigger/star_spawner.h"
 
 enum {
-    kPlayerRange = 0x64000,
+    PLAYER_RANGE = 0x64000,
     kStarActorId = 0xb2,
-    kStarIndexMask = 15,
-    kStarSpawnStyle = 0x40
+    STAR_INDEX_MASK = 15,
+    STAR_SPAWN_STYLE = 0x40
 };
 
-daSCre_c *daSCre_c_classInit(void) {
+daSCre_c *da_s_cre_c_class_init(void) {
     return new daSCre_c;
 }
 
 s32 daSCre_c::Behavior()
 {
-    if (DistToCPlayer() < kPlayerRange) {
-        Spawn(kStarActorId, (param1 & kStarIndexMask) | kStarSpawnStyle, mPos, 0, mAreaId,
+    if (dist_to_c_player() < PLAYER_RANGE) {
+        spawn(kStarActorId, (param1 & STAR_INDEX_MASK) | STAR_SPAWN_STYLE, m_pos, 0, m_area_id,
               -1);
     }
-    MarkForDestruction();
+    mark_for_destruction();
     return 1;
 }

@@ -3,7 +3,7 @@
 
 #define FS_DMA_CHANNEL 2
 
-void InitFileSystem(void) {
+void init_file_system(void) {
     FS_Init(FS_DMA_CHANNEL);
-    ResetOverlaySlots();
+    reset_overlay_slots();
 }

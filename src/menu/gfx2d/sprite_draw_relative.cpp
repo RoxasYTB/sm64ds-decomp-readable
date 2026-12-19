@@ -1,27 +1,27 @@
 #include "menu/gfx2d/menu_sprite.h"
 #include "nitro/fx/fx_vector.h"
 
-void Ov007Sprite::DrawRelative(Ov007Sprite *child, struct Ov007Camera *camera) {
-    int savedDepth, savedX, savedY;
+void Ov007Sprite::draw_relative(Ov007Sprite *child, struct Ov007Camera *camera) {
+    int saved_depth, saved_x, saved_y;
 
-    child->scaleX = scaleX;
-    child->scaleY = scaleY;
+    child->scale_x = scale_x;
+    child->scale_y = scale_y;
     child->color = color;
     child->alpha = alpha;
 
-    savedDepth = child->depth;
-    savedX = child->screenX;
-    savedY = child->screenY;
+    saved_depth = child->depth;
+    saved_x = child->screen_x;
+    saved_y = child->screen_y;
 
-    child->screenX += screenX;
-    child->screenY += screenY;
+    child->screen_x += screen_x;
+    child->screen_y += screen_y;
     child->depth += depth;
 
-    child->PlaceInWorld(camera);
+    child->place_in_world(camera);
     VEC_Subtract(&child->pos, &pos, &child->pos);
     child->Draw();
 
-    child->screenX = savedX;
-    child->screenY = savedY;
-    child->depth = savedDepth;
+    child->screen_x = saved_x;
+    child->screen_y = saved_y;
+    child->depth = saved_depth;
 }

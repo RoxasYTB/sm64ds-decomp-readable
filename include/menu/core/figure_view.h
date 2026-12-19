@@ -10,25 +10,25 @@
 extern "C" {
 #endif
 
-extern char gParticleSpritesHeapName[];
-extern const int gFigureStarAnimSlots[2][2];
-extern const u16 gFigureSubScreenYOffsets[2];
-extern int gLastParticleIndex;
-extern int gParticleSpriteLayout;
-extern struct BCA_File *gFigureStarAnimFiles[2][2];
+extern char g_particle_sprites_heap_name[];
+extern const int g_figure_star_anim_slots[2][2];
+extern const u16 g_figure_sub_screen_y_offsets[2];
+extern int g_last_particle_index;
+extern int g_particle_sprite_layout;
+extern struct BCAFile *g_figure_star_anim_files[2][2];
 
 #ifdef __cplusplus
 }
 #endif
 
-Ov007Figure *Figure_Create(int index, int figureIndex);
-Ov007Figure *Figure_GetShown(void);
-int ParticleSprites_Update(void);
-void ParticleSprites_CopyAffine(void);
-void ParticleSprites_Create(void);
-void ParticleSprites_Destroy(void);
-void ParticleSprites_InitAffine(void);
-void ParticleSprites_ProjectParticle(void *pos, unsigned short *outX, unsigned short *outY, int *outScale);
-void ParticleSprites_TrackParticles(void *system, Ov007SpriteGroup *grp);
+Ov007Figure *figure_create(int index, int figure_index);
+Ov007Figure *figure_get_shown(void);
+int particle_sprites_update(void);
+void particle_sprites_copy_affine(void);
+void particle_sprites_create(void);
+void particle_sprites_destroy(void);
+void particle_sprites_init_affine(void);
+void particle_sprites_project_particle(void *pos, unsigned short *out_x, unsigned short *out_y, int *out_scale);
+void particle_sprites_track_particles(void *system, Ov007SpriteGroup *grp);
 
 #endif

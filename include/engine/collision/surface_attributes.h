@@ -8,10 +8,10 @@ struct SurfaceInfo {
     struct CLPS clps;
     struct Vector3 normal;
 
-    void CopyNormalTo(struct Vector3 &out) const;
-    void CopyFrom(const SurfaceInfo &);
+    void copy_normal_to(struct Vector3 &out) const;
+    void copy_from(const SurfaceInfo &);
 };
 
-typedef char SurfaceInfo_size_must_be_0x14[sizeof(SurfaceInfo) == 0x14 ? 1 : -1];
+typedef char SurfaceInfoSizeMustBe0x14[sizeof(SurfaceInfo) == 0x14 ? 1 : -1];
 
 #endif

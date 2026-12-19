@@ -3,101 +3,101 @@
 
 dBgCh::dBgCh()
 {
-    mDetectFlags = BGCH_DETECT_ENABLED;
-    mOwner = 0;
-    mOwnerUniqueID = -1;
+    m_detect_flags = BGCH_DETECT_ENABLED;
+    m_owner = 0;
+    m_owner_unique_id = -1;
 }
 
 dBgCh::~dBgCh()
 {
 }
 
-void dBgCh::StopDetectingOrdinary()
+void dBgCh::stop_detecting_ordinary()
 {
-    mDetectFlags &= ~BGCH_DETECT_ENABLED;
+    m_detect_flags &= ~BGCH_DETECT_ENABLED;
 }
 
-int dBgCh::IsDetectingOrdinary() const {
-    return mDetectFlags & BGCH_DETECT_ENABLED;
+int dBgCh::is_detecting_ordinary() const {
+    return m_detect_flags & BGCH_DETECT_ENABLED;
 }
 
-void dBgCh::StartDetectingWater()
+void dBgCh::start_detecting_water()
 {
-    mDetectFlags |= BGCH_DETECT_WATER;
+    m_detect_flags |= BGCH_DETECT_WATER;
 }
 
-void dBgCh::StopDetectingWater()
+void dBgCh::stop_detecting_water()
 {
-    mDetectFlags &= ~BGCH_DETECT_WATER;
+    m_detect_flags &= ~BGCH_DETECT_WATER;
 }
 
-int dBgCh::IsDetectingWater() const {
-    return mDetectFlags & BGCH_DETECT_WATER;
+int dBgCh::is_detecting_water() const {
+    return m_detect_flags & BGCH_DETECT_WATER;
 }
 
-void dBgCh::EnableCameraMode() {
-    mDetectFlags |= BGCH_DETECT_CAMERA_MODE;
+void dBgCh::enable_camera_mode() {
+    m_detect_flags |= BGCH_DETECT_CAMERA_MODE;
 }
 
-int dBgCh::IsCameraMode() const {
-    return mDetectFlags & BGCH_DETECT_CAMERA_MODE;
+int dBgCh::is_camera_mode() const {
+    return m_detect_flags & BGCH_DETECT_CAMERA_MODE;
 }
 
-void dBgCh::StartDetectingToxic()
+void dBgCh::start_detecting_toxic()
 {
-    mDetectFlags |= BGCH_DETECT_TOXIC;
+    m_detect_flags |= BGCH_DETECT_TOXIC;
 }
 
-int dBgCh::IsDetectingToxic() const {
-    return mDetectFlags & BGCH_DETECT_TOXIC;
+int dBgCh::is_detecting_toxic() const {
+    return m_detect_flags & BGCH_DETECT_TOXIC;
 }
 
-void dBgCh::StartIgnoringVanishSurfaces() {
-    mDetectFlags |= BGCH_IGNORE_VANISH;
+void dBgCh::start_ignoring_vanish_surfaces() {
+    m_detect_flags |= BGCH_IGNORE_VANISH;
 }
 
-void dBgCh::StopIgnoringVanishSurfaces() {
-    mDetectFlags &= ~BGCH_IGNORE_VANISH;
+void dBgCh::stop_ignoring_vanish_surfaces() {
+    m_detect_flags &= ~BGCH_IGNORE_VANISH;
 }
 
-int dBgCh::IsIgnoringVanishSurfaces() const {
-    return mDetectFlags & BGCH_IGNORE_VANISH;
+int dBgCh::is_ignoring_vanish_surfaces() const {
+    return m_detect_flags & BGCH_IGNORE_VANISH;
 }
 
-void dBgCh::StartIgnoringType14Walls() {
-    mDetectFlags |= BGCH_IGNORE_TYPE14_WALLS;
+void dBgCh::start_ignoring_type14_walls() {
+    m_detect_flags |= BGCH_IGNORE_TYPE14_WALLS;
 }
 
-void dBgCh::StopIgnoringType14Walls() {
-    mDetectFlags &= ~BGCH_IGNORE_TYPE14_WALLS;
+void dBgCh::stop_ignoring_type14_walls() {
+    m_detect_flags &= ~BGCH_IGNORE_TYPE14_WALLS;
 }
 
-int dBgCh::IsIgnoringType14Walls() const {
-    return mDetectFlags & BGCH_IGNORE_TYPE14_WALLS;
+int dBgCh::is_ignoring_type14_walls() const {
+    return m_detect_flags & BGCH_IGNORE_TYPE14_WALLS;
 }
 
-void dBgCh::SetActor(dActor_c *actor) {
+void dBgCh::set_actor(dActor_c *actor) {
     if (!actor) {
-        mOwner = 0;
-        mOwnerUniqueID = -1;
+        m_owner = 0;
+        m_owner_unique_id = -1;
     } else {
-        mOwner = actor;
-        mOwnerUniqueID = actor->uniqueID;
+        m_owner = actor;
+        m_owner_unique_id = actor->unique_id;
     }
 }
 
 dBgCh &dBgCh::operator=(const dBgCh &other) {
-    mDetectFlags = other.mDetectFlags;
-    mOwnerUniqueID = other.mOwnerUniqueID;
-    mOwner = other.mOwner;
+    m_detect_flags = other.m_detect_flags;
+    m_owner_unique_id = other.m_owner_unique_id;
+    m_owner = other.m_owner;
     return *this;
 }
 
-bool dBgCh::IsOwnedBy(dActor_c *actor) const {
-    if (actor == 0 || mOwner == 0)
+bool dBgCh::is_owned_by(dActor_c *actor) const {
+    if (actor == 0 || m_owner == 0)
         return false;
-    u32 uniqueID = actor->uniqueID;
-    if (mOwner == actor && mOwnerUniqueID == uniqueID)
+    u32 unique_id = actor->unique_id;
+    if (m_owner == actor && m_owner_unique_id == unique_id)
         return true;
     return false;
 }

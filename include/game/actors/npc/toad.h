@@ -20,47 +20,47 @@ struct daKinopio_c : dActor_c {
         const char *name;
     };
 
-    dCcAc_c mCollider;
-    dExtAnmModel_c mAnmModel;
-    dExtShadowModel_c mShadowModel;
-    Matrix4x3 mCapTransform;
-    Matrix4x3 mShadowTransform;
-    u32 mCapUniqueID;
-    daPly_c *mTalkPlayer;
-    s32 mState;
-    s16 mHeadYaw;
-    s16 mHeadYawTarget;
-    s16 mHeadPitch;
-    s16 mHeadPitchTarget;
+    dCcAc_c m_collider;
+    dExtAnmModel_c m_anm_model;
+    dExtShadowModel_c m_shadow_model;
+    Matrix4x3 m_cap_transform;
+    Matrix4x3 m_shadow_transform;
+    u32 m_cap_unique_id;
+    daPly_c *m_talk_player;
+    s32 m_state;
+    s16 m_head_yaw;
+    s16 m_head_yaw_target;
+    s16 m_head_pitch;
+    s16 m_head_pitch_target;
     u16 mMessageID;
-    u8 mTalkFinished;
-    u8 mVariant;
+    u8 m_talk_finished;
+    u8 m_variant;
     u8 mStarID;
-    u8 mOpacity;
-    u8 mTargetOpacity;
-    u8 mStarReqIndex;
+    u8 m_opacity;
+    u8 m_target_opacity;
+    u8 m_star_req_index;
 
     virtual ~daKinopio_c();
 
-    virtual int InitResources();
-    virtual int CleanupResources();
+    virtual int init_resources();
+    virtual int cleanup_resources();
     virtual int Behavior();
     virtual int Render();
 
-    int GetMessageID();
-    void St_Talk_Main();
-    void St_Talk_Init();
-    void St_Idle_Main();
-    void St_Idle_Init();
-    void SetState(s32 state);
-    void RunState();
-    void UpdateModelPose();
+    int get_message_id();
+    void st_talk_main();
+    void st_talk_init();
+    void st_idle_main();
+    void st_idle_init();
+    void set_state(s32 state);
+    void run_state();
+    void update_model_pose();
 };
 
-typedef char daKinopio_c_State_size_must_be_0x14[
+typedef char DaKinopioCStateSizeMustBe0x14[
     sizeof(daKinopio_c::State) == 0x14 ? 1 : -1];
 
-typedef char daKinopio_c_size_must_be_0x210[
+typedef char DaKinopioCSizeMustBe0x210[
     sizeof(struct daKinopio_c) == 0x210 ? 1 : -1];
 
 #endif

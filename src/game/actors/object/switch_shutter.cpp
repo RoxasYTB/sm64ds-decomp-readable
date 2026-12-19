@@ -22,70 +22,70 @@
 #define STATE_TURN 1
 #define STATE_DONE 2
 
-void daObjSwdoor_c_EmitDeletingDestructor(daObjSwdoor_c *p) {
+void da_obj_swdoor_c_emit_deleting_destructor(daObjSwdoor_c *p) {
     delete p;
 }
 
-void daObjSwdoor_c_EmitDestructor(daObjSwdoor_c *p) {
+void da_obj_swdoor_c_emit_destructor(daObjSwdoor_c *p) {
     p->~daObjSwdoor_c();
 }
 
-s32 daObjSwdoor_c::CleanupResourcesFrom(ResourceDescriptor *descriptor) {
-    if (mMeshCollider.IsEnabled())
-        mMeshCollider.Disable();
+s32 daObjSwdoor_c::cleanup_resources_from(ResourceDescriptor *descriptor) {
+    if (m_mesh_collider.is_enabled())
+        m_mesh_collider.disable();
     descriptor->model->Release();
     descriptor->collision->Release();
     return 1;
 }
 
 s32 daObjSwdoor_c::Render() {
-    mModel.Render(0);
+    m_model.Render(0);
     return 1;
 }
 
-s32 daObjSwdoor_c::UpdateShutter() {
-    switch (mState) {
+s32 daObjSwdoor_c::update_shutter() {
+    switch (m_state) {
     case STATE_WAIT_EVENT:
-        if (Event::GetBit(mEventBit) != 0) {
-            if (DecIfAbove0_Byte(&mTimer) == 0) {
-                mTimer = OBJ_SWDOOR_UPDATE_SHUTTER_TIMER_FRAMES;
-                mState++;
-                mFlags &= ~MFLAG_CLIP_BEHAVIOR;
-                Sound::PlayBank3(NCS_SE_SCT_METALGATE, mCamSpacePos);
+        if (Event::get_bit(m_event_bit) != 0) {
+            if (dec_if_above0_byte(&m_timer) == 0) {
+                m_timer = OBJ_SWDOOR_UPDATE_SHUTTER_TIMER_FRAMES;
+                m_state++;
+                m_flags &= ~MFLAG_CLIP_BEHAVIOR;
+                Sound::play_bank3(NCS_SE_SCT_METALGATE, m_cam_space_pos);
             }
         }
         break;
     case STATE_TURN:
-        if (DecIfAbove0_Byte(&mTimer) != 0) {
-            if (mTurnDir != 0) {
-                mAngle.y += DEG(1.40625);
+        if (dec_if_above0_byte(&m_timer) != 0) {
+            if (m_turn_dir != 0) {
+                m_angle.y += DEG(1.40625);
             } else {
-                mAngle.y -= DEG(1.40625);
+                m_angle.y -= DEG(1.40625);
             }
         } else {
-            mState++;
-            mFlags |= MFLAG_CLIP_BEHAVIOR;
+            m_state++;
+            m_flags |= MFLAG_CLIP_BEHAVIOR;
         }
         break;
     case STATE_DONE:
         break;
     }
 
-    UpdateModelPosAndRotY();
+    update_model_pos_and_rot_y();
     return 1;
 }
 
-s32 daObjSwdoor_c::InitResourcesFrom(ResourceDescriptor *descriptor) {
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(*descriptor->model), 1, -1);
-    UpdateModelPosAndRotY();
-    UpdateClsnPosAndRot();
-    mMeshCollider.SetFile(dBgW_Kc::LoadFile(*descriptor->collision), mClsnMat, FX32_CONST(1.0), mAngle.y,
+s32 daObjSwdoor_c::init_resources_from(ResourceDescriptor *descriptor) {
+    m_model.set_file(dExtSimpleModel_c::load_file(*descriptor->model), 1, -1);
+    update_model_pos_and_rot_y();
+    update_clsn_pos_and_rot();
+    m_mesh_collider.set_file(dBgW_Kc::load_file(*descriptor->collision), m_clsn_mat, FX32_CONST(1.0), m_angle.y,
                           *descriptor->clps);
-    mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosAndAngs);
-    mMeshCollider.Enable(this);
-    mTurnDir = param1 & 1;
-    mEventBit = (param1 >> OBJ_SWDOOR_EVENT_BIT_PARAM_SHIFT) & OBJ_SWDOOR_EVENT_BIT_PARAM_MASK;
-    mState = STATE_WAIT_EVENT;
-    mTimer = OBJ_SWDOOR_INIT_RESOURCES_FROM_TIMER_FRAMES;
+    m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_and_angs);
+    m_mesh_collider.Enable(this);
+    m_turn_dir = param1 & 1;
+    m_event_bit = (param1 >> OBJ_SWDOOR_EVENT_BIT_PARAM_SHIFT) & OBJ_SWDOOR_EVENT_BIT_PARAM_MASK;
+    m_state = STATE_WAIT_EVENT;
+    m_timer = OBJ_SWDOOR_INIT_RESOURCES_FROM_TIMER_FRAMES;
     return 1;
 }

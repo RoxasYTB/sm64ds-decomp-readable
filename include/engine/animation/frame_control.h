@@ -8,31 +8,31 @@
 #define ANIM_FLAG_MASK        0xc0000000
 #define ANIM_FRAME_COUNT_MASK 0x3fffffff
 
-struct BCA_File;
+struct BCAFile;
 struct SharedFilePtr;
 
 struct dExtFrameCtrl_c {
-    u32 numFramesAndFlags;
-    fx32 currFrame;
+    u32 num_frames_and_flags;
+    fx32 curr_frame;
     fx32 speed;
 
     virtual ~dExtFrameCtrl_c();
 
     dExtFrameCtrl_c();
 
-    void SetAnimation(u16 numFrames, int flags, fx32 speed, u16 startFrame);
+    void set_animation(u16 num_frames, int flags, fx32 speed, u16 start_frame);
     void Copy(const dExtFrameCtrl_c &anim);
     void Advance();
     int Finished();
-    int GetFlags();
-    void SetFlags(int flags);
-    u32 GetFrameCount() const;
-    bool WillHitFrame(int frame) const;
+    int get_flags();
+    void set_flags(int flags);
+    u32 get_frame_count() const;
+    bool will_hit_frame(int frame) const;
 
-    static BCA_File *LoadFile(SharedFilePtr &ptr);
-    static void UpdateFileOffsets(BCA_File &file);
+    static BCAFile *load_file(SharedFilePtr &ptr);
+    static void update_file_offsets(BCAFile &file);
 };
 
-typedef char dExtFrameCtrl_c_size_must_be_0x10[sizeof(dExtFrameCtrl_c) == 0x10 ? 1 : -1];
+typedef char DExtFrameCtrlCSizeMustBe0x10[sizeof(dExtFrameCtrl_c) == 0x10 ? 1 : -1];
 
 #endif

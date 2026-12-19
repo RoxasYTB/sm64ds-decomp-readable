@@ -20,36 +20,36 @@ struct dScene_c : dBase_c {
     virtual ~dScene_c() {}
 
     void operator delete(void *ptr) {
-        Memory::Deallocate(ptr, GAME_HEAP_PTR);
+        Memory::deallocate(ptr, GAME_HEAP_PTR);
     }
 
-    virtual bool BeforeInitResources();
-    virtual void AfterInitResources(u32 vfSuccess);
-    virtual int  BeforeCleanupResources();
-    virtual void AfterCleanupResources(u32 vfSuccess);
-    virtual int  BeforeBehavior();
-    virtual void AfterBehavior(u32 vfSuccess);
-    virtual int  BeforeRender();
-    virtual void AfterRender(u32 vfSuccess);
+    virtual bool before_init_resources();
+    virtual void after_init_resources(u32 vf_success);
+    virtual int  before_cleanup_resources();
+    virtual void after_cleanup_resources(u32 vf_success);
+    virtual int  before_behavior();
+    virtual void after_behavior(u32 vf_success);
+    virtual int  before_render();
+    virtual void after_render(u32 vf_success);
 
-    bool ResetFadersAndSound();
+    bool reset_faders_and_sound();
 
-    static void SetFaders(dFdBrightness_c *fader);
-    static void SetAndStopColorFader();
-    static void StartSceneFade(u32 sceneID, u32 param, u16 fadeColor);
-    static int  SetSceneToSpawn(u32 sceneID, u32 param);
-    static int  SpawnIfNecessary();
-    static void PrepareToSpawnBoot();
-    static void Initialise3dGraphics();
-    static void ResetHardwareRegisters();
+    static void set_faders(dFdBrightness_c *fader);
+    static void set_and_stop_color_fader();
+    static void start_scene_fade(u32 scene_id, u32 param, u16 fade_color);
+    static int  set_scene_to_spawn(u32 scene_id, u32 param);
+    static int  spawn_if_necessary();
+    static void prepare_to_spawn_boot();
+    static void initialise3_d_graphics();
+    static void reset_hardware_registers();
 };
 
 inline dScene_c::dScene_c()
 {
-    pauseFlags |= FBASE_PAUSE_CHILDREN;
-    pauseFlags |= FBASE_HIDE_CHILDREN;
+    pause_flags |= FBASE_PAUSE_CHILDREN;
+    pause_flags |= FBASE_HIDE_CHILDREN;
 }
 
-typedef char dScene_c_size_must_be_0x50[sizeof(dScene_c) == 0x50 ? 1 : -1];
+typedef char DSceneCSizeMustBe0x50[sizeof(dScene_c) == 0x50 ? 1 : -1];
 
 #endif

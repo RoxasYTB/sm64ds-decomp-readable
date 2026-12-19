@@ -12,44 +12,44 @@ enum {
 };
 
 struct daObjFl_Puzzle_c : dBgActor_c {
-    u32 mCoinMgrId;
+    u32 m_coin_mgr_id;
 
-    const s8 *mStepScript;
-    u8 mStepIndex;
+    const s8 *m_step_script;
+    u8 m_step_index;
     u8 pad_329[0x3];
-    s32 mUnusedWord;
+    s32 m_unused_word;
 
-    s32 mShakeOffsetY;
-    u16 mStepTimer;    
-    u8 mState;
-    u8 mType;
+    s32 m_shake_offset_y;
+    u16 m_step_timer;    
+    u8 m_state;
+    u8 m_type;
 
-    u8 mHadClsn;
-    u8 mStepActive;   
-    u8 mCanSpawnCoin;
+    u8 m_had_clsn;
+    u8 m_step_active;   
+    u8 m_can_spawn_coin;
 
     virtual ~daObjFl_Puzzle_c() {}
 
-    int InitResources();
-    int CleanupResources();
+    int init_resources();
+    int cleanup_resources();
     int Behavior();
     int Render();
 
-    void SpawnCoin();
-    void StateMovePosZ();
-    void StateMoveNegZ();
-    void StateMovePosX();
-    void StateMoveNegX();
-    void StateWait();
-    void StateInit();
-    void ShakeThenSlide(int dx, int dz, int slideTicks);
-    void MarkTouchedByPlayer(dActor_c *);
+    void spawn_coin();
+    void state_move_pos_z();
+    void state_move_neg_z();
+    void state_move_pos_x();
+    void state_move_neg_x();
+    void state_wait();
+    void state_init();
+    void shake_then_slide(int dx, int dz, int slide_ticks);
+    void mark_touched_by_player(dActor_c *);
     static void StoodOnCallback(dBgW *, dActor_c *, dActor_c *);
-    void AdvanceStepScript();
-    void UpdateClsnMatrix();
-    void UpdateModelMatrix();
+    void advance_step_script();
+    void update_clsn_matrix();
+    void update_model_matrix();
 };
 
-typedef char daObjFl_Puzzle_c_size_must_be_0x33c[sizeof(struct daObjFl_Puzzle_c) == 0x33c ? 1 : -1];
+typedef char DaObjFlPuzzleCSizeMustBe0x33c[sizeof(struct daObjFl_Puzzle_c) == 0x33c ? 1 : -1];
 
 #endif

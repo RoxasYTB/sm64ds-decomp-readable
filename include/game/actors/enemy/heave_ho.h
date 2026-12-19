@@ -13,66 +13,66 @@
 #include "engine/collision/terrain_query_actor.h"
 
 enum {
-    daPopoi_ACTOR_PLAYER = 191
+    da_popoi_actor_player = 191
 };
 
 enum {
-    daPopoi_SND_MOVE_LOOP    = 0x186,   
-    daPopoi_SND_THROW_PLAYER = 0x10b
+    da_popoi_snd_move_loop    = 0x186,   
+    da_popoi_snd_throw_player = 0x10b
 };
 
-struct daPopoi_StateRecord;
+struct DaPopoiStateRecord;
 
 struct daPopoi_c : dEnemyBase_c {
-    dCcAc_c           mdCcAc_c;
-    dCcAcPos_c    mdCcAcPos_c;
-    dBgCh_Actr                 mWithMeshClsn;
-    dExtAnmModel_c mAnmModel;
-    dExtShadowModel_c                  mShadowModel;
+    dCcAc_c           md_cc_ac_c;
+    dCcAcPos_c    md_cc_ac_pos_c;
+    dBgCh_Actr                 m_with_mesh_clsn;
+    dExtAnmModel_c m_anm_model;
+    dExtShadowModel_c                  m_shadow_model;
     u8  pad_3cc[0x30];
 
-    struct daPopoi_StateRecord  *mState;
+    struct DaPopoiStateRecord  *m_state;
 
-    daPly_c *mCaughtPlayer;
+    daPly_c *m_caught_player;
 
-    Vector3 mHomePos;
+    Vector3 m_home_pos;
 
-    Vector3 mSavedPos;
-    s32                          mUnusedWord;
+    Vector3 m_saved_pos;
+    s32                          m_unused_word;
 
-    s16                          mTargetAngleY;
+    s16                          m_target_angle_y;
 
-    s16                          mTurnRate;
+    s16                          m_turn_rate;
     u8  pad_424[0x2];
 
-    u16                          mCooldown;
-    u32                          mSoundHandle;
+    u16                          m_cooldown;
+    u32                          m_sound_handle;
 
     virtual ~daPopoi_c() {}
 
     int Behavior();
-    int InitResources();
+    int init_resources();
     int Render();
-    int CleanupResources();
-    void OnPendingDestroy();
+    int cleanup_resources();
+    void on_pending_destroy();
 
-    int IsBlockedAhead();
-    void TryGrabPlayer();
-    int ChangeState(daPopoi_StateRecord *next);
-    void UpdateModelTransform();
+    int is_blocked_ahead();
+    void try_grab_player();
+    int change_state(DaPopoiStateRecord *next);
+    void update_model_transform();
 
-    int EnterGrabState();
-    int UpdateGrabState();
-    int EnterWanderState();
-    int UpdateWanderState();
-    int EnterPauseState();
-    int UpdatePauseState();
-    int EnterChaseState();
-    int UpdateChaseState();
-    int EnterTurnAwayState();
-    int UpdateTurnAwayState();
+    int enter_grab_state();
+    int update_grab_state();
+    int enter_wander_state();
+    int update_wander_state();
+    int enter_pause_state();
+    int update_pause_state();
+    int enter_chase_state();
+    int update_chase_state();
+    int enter_turn_away_state();
+    int update_turn_away_state();
 };
 
-typedef char daPopoi_c_size_must_be_0x42c[sizeof(daPopoi_c) == 0x42c ? 1 : -1];
+typedef char DaPopoiCSizeMustBe0x42c[sizeof(daPopoi_c) == 0x42c ? 1 : -1];
 
 #endif

@@ -14,84 +14,84 @@ struct daSnowman_c : dEnemyBase_c {
         int (daSnowman_c::*enter)();
         int (daSnowman_c::*execute)();
 
-        State(int (daSnowman_c::*enterFn)(), int (daSnowman_c::*executeFn)())
-            : enter(enterFn), execute(executeFn) {}
+        State(int (daSnowman_c::*enter_fn)(), int (daSnowman_c::*execute_fn)())
+            : enter(enter_fn), execute(execute_fn) {}
     };
 
-    dCcAcPos_c mdCcAcPos_c;
-    dBgCh_Actr mWithMeshClsn;
-    dExtAnmModel_c mAnmModel;
-    dExtShadowModel_c mShadowModel;
-    Matrix4x3 mShadowMatrix;
+    dCcAcPos_c md_cc_ac_pos_c;
+    dBgCh_Actr m_with_mesh_clsn;
+    dExtAnmModel_c m_anm_model;
+    dExtShadowModel_c m_shadow_model;
+    Matrix4x3 m_shadow_matrix;
 
-    Matrix4x3 mCapMatrix;
-    State *mState;
+    Matrix4x3 m_cap_matrix;
+    State *m_state;
 
-    u32 mSnowballID;
-    s32 mCapUniqueID;
+    u32 m_snowball_id;
+    s32 m_cap_unique_id;
     u8  pad_404[0x4];
 
-    s32 mStep;
-    s32 mClosestPlayerIdx;
-    s32 mTimer;
-    s16 mInitAngleY;
+    s32 m_step;
+    s32 m_closest_player_idx;
+    s32 m_timer;
+    s16 m_init_angle_y;
     u8  pad_416[0x2];
     s32 mPathId;
-    s32 mType;
-    s32 mPathNodeCount;
-    s32 mPathNodeIndex;
+    s32 m_type;
+    s32 m_path_node_count;
+    s32 m_path_node_index;
     u8  pad_428[0xc];
-    Vector3 mHandPos;
-    Vector3 mCapPos;
-    Vector3 mHomePos;
-    s32 mHopStep;
-    s32 mSinkOffsetY;
+    Vector3 m_hand_pos;
+    Vector3 m_cap_pos;
+    Vector3 m_home_pos;
+    s32 m_hop_step;
+    s32 m_sink_offset_y;
     u32 mParticleID1;
-    u32 mParticleID2;
+    u32 m_particle_id2;
 
-    u8  mDeathSound;
+    u8  m_death_sound;
 
-    u8  mCapPhase;
+    u8  m_cap_phase;
     u8  pad_46a[0x2];
 
     virtual ~daSnowman_c();
 
-    virtual s32   OnAimedAtWithEgg();
+    virtual s32   on_aimed_at_with_egg();
 
     int Behavior();
-    int CleanupResources();
-    int InitResources();
-    void OnPendingDestroy();
+    int cleanup_resources();
+    int init_resources();
+    void on_pending_destroy();
     int Render();
 
-    void ReleaseHeldObjects();
-    void RotateTowardPlayer(int idx);
-    void CheckAttacks();
-    int FindClosestPlayerDist();
-    int StateMeltExecute();
-    int StateMeltEnter();
-    int StateDeathExecute();
-    int StateDeathEnter();
-    int StateBurrowExecute();
-    int StateBurrowEnter();
-    int StateThrowSnowballExecute();
-    int StateThrowSnowballEnter();
-    int StateSpawnSnowballExecute();
-    int StateSpawnSnowballEnter();
-    int StateRotateExecute();
-    int StateRotateEnter();
-    int StateRiseFromGroundExecute();
-    int StateRiseFromGroundEnter();
-    int StateHideUnhideExecute();
-    int StateHideUnhideEnter();
-    int StateHopExecute();
-    int StateHopEnter();
-    int StateWalkExecute();
-    int StateWalkEnter();
-    int SetState(State *state);
-    void UpdateModelMatrices();
+    void release_held_objects();
+    void rotate_toward_player(int idx);
+    void check_attacks();
+    int find_closest_player_dist();
+    int state_melt_execute();
+    int state_melt_enter();
+    int state_death_execute();
+    int state_death_enter();
+    int state_burrow_execute();
+    int state_burrow_enter();
+    int state_throw_snowball_execute();
+    int state_throw_snowball_enter();
+    int state_spawn_snowball_execute();
+    int state_spawn_snowball_enter();
+    int state_rotate_execute();
+    int state_rotate_enter();
+    int state_rise_from_ground_execute();
+    int state_rise_from_ground_enter();
+    int state_hide_unhide_execute();
+    int state_hide_unhide_enter();
+    int state_hop_execute();
+    int state_hop_enter();
+    int state_walk_execute();
+    int state_walk_enter();
+    int set_state(State *state);
+    void update_model_matrices();
 };
 
-typedef char daSnowman_c_size_must_be_0x46c[sizeof(daSnowman_c) == 0x46c ? 1 : -1];
+typedef char DaSnowmanCSizeMustBe0x46c[sizeof(daSnowman_c) == 0x46c ? 1 : -1];
 
 #endif

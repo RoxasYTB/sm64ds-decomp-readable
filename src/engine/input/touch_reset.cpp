@@ -1,17 +1,17 @@
 #include "engine/input/input_devices.h"
 #include "engine/link/wireless_session.h"
 
-void ClearTouchInfo(void) {
-    TouchInfo *p = gTouchInfo;
+void clear_touch_info(void) {
+    TouchInfo *p = g_touch_info;
     int i = 0;
-    if (Link_GetPresentPlayerCount() <= 0)
+    if (link_get_present_player_count() <= 0)
         return;
     do {
         p->held = 0;
         p->edge = 0;
         i++;
         p++;
-    } while (i < Link_GetPresentPlayerCount());
+    } while (i < link_get_present_player_count());
 }
 
-TouchPointSlots gTouchPoint;
+TouchPointSlots g_touch_point;

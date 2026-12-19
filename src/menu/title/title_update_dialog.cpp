@@ -13,53 +13,53 @@
 #include "menu/core/menu_message_window.h"
 #include "menu/title/title_screen.h"
 
-void Title_UpdateDialog(void) {
-    if (gMenuWork->states[STATES_STEP]->stateTicks == 0) {
-        gMenuWork->layerSlots[LAYER_SLOT_MAIN_TEXT]->layer->Scroll(0, 0, 0);
-        MessageWindow_Open(gMenuWork->settings->dialogKind);
-        Title_StartModelAnim(MENU_MODEL_ANIM_DIALOG, 0, MENU_MODEL_ANIM_FADE_FRAMES);
-        InputLock_Set(0);
+void title_update_dialog(void) {
+    if (g_menu_work->states[STATES_STEP]->state_ticks == 0) {
+        g_menu_work->layer_slots[LAYER_SLOT_MAIN_TEXT]->layer->scroll(0, 0, 0);
+        message_window_open(g_menu_work->settings->dialog_kind);
+        title_start_model_anim(MENU_MODEL_ANIM_DIALOG, 0, MENU_MODEL_ANIM_FADE_FRAMES);
+        input_lock_set(0);
     }
 
-    switch (gMenuWork->states[STATES_STEP]->stateWork) {
+    switch (g_menu_work->states[STATES_STEP]->state_work) {
     case 0:
-        if (MessageWindow_IsShown() == 0)
+        if (message_window_is_shown() == 0)
             return;
         {
-            Ov007Pad *pad = gMenuWork->pad;
-            if ((pad->keys & ~pad->prevKeys) == 0) {
-                Ov007Touch *touch = gMenuWork->touch;
+            Ov007Pad *pad = g_menu_work->pad;
+            if ((pad->keys & ~pad->prev_keys) == 0) {
+                Ov007Touch *touch = g_menu_work->touch;
                 if (touch->cur.touch == 0)
                     return;
                 if (touch->prev.touch != 0)
                     return;
-                if (touch->releasedFrames < 1)
+                if (touch->released_frames < 1)
                     return;
             }
         }
         {
-            Ov007Settings *settings = gMenuWork->settings;
-            int filesFailed = (settings->filesFailed == 1);
-            int minigamesFailed = (settings->minigamesFailed == 1);
-            MenuSound_Play(MENU_SOUND_COPY_CANCEL);
-            if (filesFailed) {
-                if (gMenuWork->pendingChoice == MENU_CHOICE_FILE_SELECT) {
-                    int failed = gMenuWork->callback(MENU_CMD_ERASE_UNUSED_FILES);
-                    gMenuWork->settings->filesFailed = failed;
+            Ov007Settings *settings = g_menu_work->settings;
+            int files_failed = (settings->files_failed == 1);
+            int minigames_failed = (settings->minigames_failed == 1);
+            menu_sound_play(MENU_SOUND_COPY_CANCEL);
+            if (files_failed) {
+                if (g_menu_work->pending_choice == MENU_CHOICE_FILE_SELECT) {
+                    int failed = g_menu_work->callback(MENU_CMD_ERASE_UNUSED_FILES);
+                    g_menu_work->settings->files_failed = failed;
                 }
             }
-            if (minigamesFailed) {
-                int failed = gMenuWork->callback(MENU_CMD_SAVE_MINIGAME_DATA);
-                gMenuWork->settings->minigamesFailed = failed;
+            if (minigames_failed) {
+                int failed = g_menu_work->callback(MENU_CMD_SAVE_MINIGAME_DATA);
+                g_menu_work->settings->minigames_failed = failed;
             }
-            MessageWindow_Close();
-            gMenuWork->states[STATES_STEP]->stateWork = 1;
+            message_window_close();
+            g_menu_work->states[STATES_STEP]->state_work = 1;
         }
         return;
     case 1:
-        if (MessageWindow_IsOpen() != 0)
+        if (message_window_is_open() != 0)
             return;
-        Menu_Choose(gMenuWork->pendingChoice);
+        menu_choose(g_menu_work->pending_choice);
         return;
     }
 }

@@ -2,22 +2,22 @@
 #include "game/actor/spawn_params.h"
 #include "engine/particle/particle_engine.h"
 
-extern s8 gCurrentSublevel;
+extern s8 g_current_sublevel;
 
 enum {
-    kCourse16 = 0x16,
-    kCourse21 = 0x21,
-    kWaterfallMistDefault = 0x24,
-    kWaterfallMistCourse16 = 0x71,
-    kWaterfallMistCourse21 = 0xeb
+    COURSE16 = 0x16,
+    COURSE21 = 0x21,
+    WATERFALL_MIST_DEFAULT = 0x24,
+    WATERFALL_MIST_COURSE16 = 0x71,
+    WATERFALL_MIST_COURSE21 = 0xeb
 };
 
-daObjWaterfall_c *daObjWaterfall_c_classInit() {
+daObjWaterfall_c *da_obj_waterfall_c_class_init() {
     return new daObjWaterfall_c();
 }
 
-extern "C" SpawnInfo<daObjWaterfall_c> g_profile_WATERFALL = {
-    daObjWaterfall_c_classInit,
+extern "C" SpawnInfo<daObjWaterfall_c> g_profile_waterfall = {
+    da_obj_waterfall_c_class_init,
     0x00c5,
     0x0015,
     0x00800003,
@@ -26,21 +26,21 @@ extern "C" SpawnInfo<daObjWaterfall_c> g_profile_WATERFALL = {
     0x02000000,
     0};
 
-s32 daObjWaterfall_c::InitResources() {
-    mParticleID = kWaterfallMistDefault;
-    switch (gCurrentSublevel) {
-    case kCourse16:
-        mParticleID = kWaterfallMistCourse16;
+s32 daObjWaterfall_c::init_resources() {
+    mParticleID = WATERFALL_MIST_DEFAULT;
+    switch (g_current_sublevel) {
+    case COURSE16:
+        mParticleID = WATERFALL_MIST_COURSE16;
         break;
-    case kCourse21:
-        mParticleID = kWaterfallMistCourse21;
+    case COURSE21:
+        mParticleID = WATERFALL_MIST_COURSE21;
         break;
     }
     return 1;
 }
 
 s32 daObjWaterfall_c::Behavior() {
-    mParticleHandle =
-        Particle::System::New(mParticleHandle, mParticleID, mPos.x, mPos.y, mPos.z, 0, 0);
+    m_particle_handle =
+        Particle::System::New(m_particle_handle, mParticleID, m_pos.x, m_pos.y, m_pos.z, 0, 0);
     return 1;
 }

@@ -11,39 +11,39 @@
 struct MantaState;
 
 struct daManta_c : dEnemyBase_c {
-    dCcAcPos_c mdCcAcPos_c;
-    dBgCh_Actr mWithMeshClsn;
-    dExtAnmModel_c mAnmModel;
-    MantaState *mState;
+    dCcAcPos_c md_cc_ac_pos_c;
+    dBgCh_Actr m_with_mesh_clsn;
+    dExtAnmModel_c m_anm_model;
+    MantaState *m_state;
     u8 pad_374[4];
-    s32 mRingCount;
+    s32 m_ring_count;
     s32 mPathID;
-    s32 mNumNodes;
-    s32 mPathNode;
+    s32 m_num_nodes;
+    s32 m_path_node;
     s32 mStarID;
-    s32 mStarDelay;
+    s32 m_star_delay;
     u8 pad_390[0xc];
-    Vector3 mRingPos;
-    dActor_c *mHitRing;
-    s32 mRingIDs[0x14];
-    s32 mRingWrite;
-    s32 mRingRead;
+    Vector3 m_ring_pos;
+    dActor_c *m_hit_ring;
+    s32 m_ring_i_ds[0x14];
+    s32 m_ring_write;
+    s32 m_ring_read;
 
     virtual ~daManta_c();
 
     int Behavior();
-    int CleanupResources();
-    int InitResources();
-    void OnPendingDestroy();
+    int cleanup_resources();
+    int init_resources();
+    void on_pending_destroy();
     int Render();
 
-    void HurtTouchingPlayer();
-    int ExecuteSwim();
-    int EnterSwim();
-    int ChangeState(MantaState *state);
-    void UpdateModelAndRingPos();
+    void hurt_touching_player();
+    int execute_swim();
+    int enter_swim();
+    int change_state(MantaState *state);
+    void update_model_and_ring_pos();
 };
 
-typedef char daManta_c_size_must_be_0x404[sizeof(daManta_c) == 0x404 ? 1 : -1];
+typedef char DaMantaCSizeMustBe0x404[sizeof(daManta_c) == 0x404 ? 1 : -1];
 
 #endif

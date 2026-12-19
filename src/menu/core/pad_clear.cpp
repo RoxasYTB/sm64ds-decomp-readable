@@ -2,31 +2,31 @@
 #include "menu/core/menu_memory.h"
 #include "menu/core/menu.h"
 
-Ov007Pad *Ov007Pad::Create(void) {
-    Ov007Pad *pad = (Ov007Pad *)MenuMem_Alloc(gPadHeapName, sizeof(Ov007Pad));
-    pad->Clear();
+Ov007Pad *Ov007Pad::create(void) {
+    Ov007Pad *pad = (Ov007Pad *)menu_mem_alloc(g_pad_heap_name, sizeof(Ov007Pad));
+    pad->clear();
     return pad;
 }
 
 #pragma long_calls on
-void Pad_Free(void *block) {
-    MenuMem_Free(block);
+void pad_free(void *block) {
+    menu_mem_free(block);
 }
 #pragma long_calls off
 
-void Ov007Pad::Clear() {
+void Ov007Pad::clear() {
     int i;
-    prevKeys = 0;
-    keys = prevKeys;
-    prevDirX = 0;
-    dirX = prevDirX;
-    prevDirY = 0;
-    dirY = prevDirY;
-    prevShoulder = 0;
-    shoulder = prevShoulder;
+    prev_keys = 0;
+    keys = prev_keys;
+    prev_dir_x = 0;
+    dir_x = prev_dir_x;
+    prev_dir_y = 0;
+    dir_y = prev_dir_y;
+    prev_shoulder = 0;
+    shoulder = prev_shoulder;
     for (i = 0; i < PAD_NUM_BUTTONS; i++) {
-        heldFrames[i] = 0;
-        releasedFrames[i] = 0;
+        held_frames[i] = 0;
+        released_frames[i] = 0;
     }
-    inputLock = 0;
+    input_lock = 0;
 }

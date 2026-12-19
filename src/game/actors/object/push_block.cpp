@@ -1,4 +1,4 @@
-enum daObjPushblock_c_AssetId {
+enum DaObjPushblockCAssetId {
     ASSET_OBJ_PUSHBLOCK_BMD = 0x0486,
     ASSET_OBJ_PUSHBLOCK_KCL = 0x0487
 };
@@ -19,19 +19,19 @@ enum daObjPushblock_c_AssetId {
 #include "audio/sound_ids.h"
 
 #define OBJ_PUSHBLOCK_MEGA_KILL_ANGLE 0x1800
-enum daObjPushblock_c_ActorId {
+enum DaObjPushblockCActorId {
     ACTOR_SECRET_COIN = 329,
 };
 
-extern ModelFile gObjPushblockModelFile;
-extern ClsnFile gObjPushblockCollisionFile;
+extern ModelFile g_obj_pushblock_model_file;
+extern ClsnFile g_obj_pushblock_collision_file;
 
-daObjPushblock_c *daObjPushblock_c_classInit() {
+daObjPushblock_c *da_obj_pushblock_c_class_init() {
     return new daObjPushblock_c();
 }
 
-extern "C" SpawnInfo<daObjPushblock_c> g_profile_PUSHBLOCK = {
-    daObjPushblock_c_classInit,
+extern "C" SpawnInfo<daObjPushblock_c> g_profile_pushblock = {
+    da_obj_pushblock_c_class_init,
     0x00c0,
     0x001f,
     0x00000002,
@@ -41,34 +41,34 @@ extern "C" SpawnInfo<daObjPushblock_c> g_profile_PUSHBLOCK = {
     0,
 };
 
-int daObjPushblock_c::InitResources() {
+int daObjPushblock_c::init_resources() {
     Vector3 v;
-    BMD_File *bmd;
-    KCL_File *kcl;
+    BMDFile *bmd;
+    KCLFile *kcl;
 
-    bmd = dExtSimpleModel_c::LoadFile(gObjPushblockModelFile);
-    mModel.SetFile(bmd, 1, -1);
-    UpdateModelPosAndRotY();
-    UpdateClsnPosAndRot();
-    kcl = dBgW_Kc::LoadFile(gObjPushblockCollisionFile);
-    mMeshCollider.SetFile(kcl, mClsnMat, FX32_CONST(1.0), mAngle.y, gPushblockClps);
+    bmd = dExtSimpleModel_c::load_file(g_obj_pushblock_model_file);
+    m_model.set_file(bmd, 1, -1);
+    update_model_pos_and_rot_y();
+    update_clsn_pos_and_rot();
+    kcl = dBgW_Kc::load_file(g_obj_pushblock_collision_file);
+    m_mesh_collider.set_file(kcl, m_clsn_mat, FX32_CONST(1.0), m_angle.y, g_pushblock_clps);
 
-    mVertAccel = -FX32_CONST(2);
-    mTerminalVelocity = -FX32_CONST(60);
-    mWithMeshClsn.Init(this, FX32_CONST(150), FX32_CONST(150), 0, 0);
+    m_vert_accel = -FX32_CONST(2);
+    m_terminal_velocity = -FX32_CONST(60);
+    m_with_mesh_clsn.Init(this, FX32_CONST(150), FX32_CONST(150), 0, 0);
 
-    v.x = mPos.x;
-    v.y = mPos.y;
-    v.z = mPos.z;
+    v.x = m_pos.x;
+    v.y = m_pos.y;
+    v.z = m_pos.z;
     v.y = v.y + FX32_CONST(20);
     dBgCh_Gnd ground;
-    ground.SetObjAndPos(v, 0);
-    mGroundY = v.y;
-    if (ground.DetectClsn())
-        mGroundY = ground.clsnY;
-    mHomePos.x = mPos.x;
-    mHomePos.y = mPos.y;
-    mHomePos.z = mPos.z;
+    ground.set_obj_and_pos(v, 0);
+    m_ground_y = v.y;
+    if (ground.detect_clsn())
+        m_ground_y = ground.clsn_y;
+    m_home_pos.x = m_pos.x;
+    m_home_pos.y = m_pos.y;
+    m_home_pos.z = m_pos.z;
     return 1;
 }
 
@@ -78,112 +78,112 @@ int daObjPushblock_c::Behavior() {
     Vector3 pos;
     dActor_c *q;
 
-    if (UpdateKillByMegaChar(OBJ_PUSHBLOCK_MEGA_KILL_ANGLE, 0, 0, FX32_CONST(150)) != 0) {
+    if (update_kill_by_mega_char(OBJ_PUSHBLOCK_MEGA_KILL_ANGLE, 0, 0, FX32_CONST(150)) != 0) {
         return 1;
     }
 
-    if (mHorzSpeed != 0) {
+    if (m_horz_speed != 0) {
         v.x = 0;
         dst.x = 0;
         dst.y = 0;
         dst.z = 0;
         v.y = FX32_CONST(150);
         v.z = FX32_CONST(150);
-        Matrix4x3_FromRotationY(&gScratchMtx, mPrevAngle.y);
-        MTX_MultVec43(&v, &gScratchMtx, &dst);
-        VEC_Add(&dst, &mPos, &dst);
+        matrix4_x3_from_rotation_y(&g_scratch_mtx, m_prev_angle.y);
+        MTX_MultVec43(&v, &g_scratch_mtx, &dst);
+        VEC_Add(&dst, &m_pos, &dst);
         dBgCh_Gnd ray;
-        ray.SetObjAndPos(dst, 0);
-        if (ray.DetectClsn()) {
-            if (mGroundY != ray.clsnY) {
-                mHorzSpeed = 0;
+        ray.set_obj_and_pos(dst, 0);
+        if (ray.detect_clsn()) {
+            if (m_ground_y != ray.clsn_y) {
+                m_horz_speed = 0;
             }
         } else {
-            mHorzSpeed = 0;
+            m_horz_speed = 0;
         }
-        UpdatePos(0);
-        dBgCh_Actr_UpdateContinuous_Veneer(&mWithMeshClsn);
-        UpdateModelPosAndRotY();
-        UpdateClsnPosAndRot();
+        update_pos(0);
+        d_bg_ch_actr_update_continuous_veneer(&m_with_mesh_clsn);
+        update_model_pos_and_rot_y();
+        update_clsn_pos_and_rot();
     }
 
-    mMeshCollider.SetClipRadius(FX32_CONST(300));
-    mMeshCollider.SetClipOffsetY(FX32_CONST(150));
-    IsClsnInRangeOnScreen(FX32_CONST(1000), FX32_CONST(150));
+    m_mesh_collider.set_clip_radius(FX32_CONST(300));
+    m_mesh_collider.set_clip_offset_y(FX32_CONST(150));
+    is_clsn_in_range_on_screen(FX32_CONST(1000), FX32_CONST(150));
 
-    if (mHorzSpeed != 0 && Vec3_Dist(&mPos, &mPrevPos) != 0) {
-        mSlideSound = Sound::PlayLong(mSlideSound, NCS_SEQARC_SCENE, NCS_SE_SCL_CUBE_SLIDE, mCamSpacePos, 0);
+    if (m_horz_speed != 0 && vec3_dist(&m_pos, &m_prev_pos) != 0) {
+        m_slide_sound = Sound::play_long(m_slide_sound, NCS_SEQARC_SCENE, NCS_SE_SCL_CUBE_SLIDE, m_cam_space_pos, 0);
     }
 
-    if (Vec3_HorzDist(&mHomePos, &mPos) >= FX32_CONST(300)) {
-        if (mLinkedActor != 0) {
-            if (mLinkedActor->actorID == ACTOR_SECRET_COIN) {
-                const int homeX = mHomePos.x;
-                pos.x = homeX;
-                const int homeY = mHomePos.y;
-                pos.y = homeY;
-                const int homeZ = mHomePos.z;
-                pos.z = homeZ;
-                pos.y = homeY + FX32_CONST(150);
-                q = mLinkedActor;
-                q->mPos.x = homeX;
-                q->mPos.y = pos.y;
-                q->mPos.z = pos.z;
-                ((daSCoin_c *)mLinkedActor)->Collect();
+    if (vec3_horz_dist(&m_home_pos, &m_pos) >= FX32_CONST(300)) {
+        if (m_linked_actor != 0) {
+            if (m_linked_actor->actorID == ACTOR_SECRET_COIN) {
+                const int home_x = m_home_pos.x;
+                pos.x = home_x;
+                const int home_y = m_home_pos.y;
+                pos.y = home_y;
+                const int home_z = m_home_pos.z;
+                pos.z = home_z;
+                pos.y = home_y + FX32_CONST(150);
+                q = m_linked_actor;
+                q->m_pos.x = home_x;
+                q->m_pos.y = pos.y;
+                q->m_pos.z = pos.z;
+                ((daSCoin_c *)m_linked_actor)->collect();
             }
-            mLinkedActor = 0;
+            m_linked_actor = 0;
         }
     }
 
-    mHorzSpeed = 0;
+    m_horz_speed = 0;
     return 1;
 }
 
 int daObjPushblock_c::Render() {
-    mModel.Render(0);
+    m_model.Render(0);
     return 1;
 }
 
-int daObjPushblock_c::CleanupResources() {
-    if (mMeshCollider.IsEnabled()) {
-        mMeshCollider.Disable();
+int daObjPushblock_c::cleanup_resources() {
+    if (m_mesh_collider.is_enabled()) {
+        m_mesh_collider.disable();
     }
-    gObjPushblockModelFile.Release();
-    gObjPushblockCollisionFile.Release();
+    g_obj_pushblock_model_file.Release();
+    g_obj_pushblock_collision_file.Release();
     return 1;
 }
 
-void daObjPushblock_c::OnPushed(dActor_c &other) {
+void daObjPushblock_c::on_pushed(dActor_c &other) {
     dActor_c *pusher = &other;
     if (pusher != 0) {
-        mPrevAngle.y = pusher->mAngle.y;
+        m_prev_angle.y = pusher->m_angle.y;
         if (pusher->param1 == PLAYER_CHAR_WARIO)
-            mHorzSpeed = FX32_CONST(8);
+            m_horz_speed = FX32_CONST(8);
         else
-            mHorzSpeed = FX32_CONST(4);
+            m_horz_speed = FX32_CONST(4);
     }
 }
 
-void daObjPushblock_c::OnHitByMegaChar(daPly_c &player) {
-    player.IncMegaKillCount();
-    Kill();
+void daObjPushblock_c::on_hit_by_mega_char(daPly_c &player) {
+    player.inc_mega_kill_count();
+    kill();
 }
 
-void daObjPushblock_c::Kill() {
+void daObjPushblock_c::kill() {
     Vector3 vec;
     Vector3 vec2;
-    vec.x = mPos.x;
-    vec.y = mPos.y;
-    vec.z = mPos.z;
+    vec.x = m_pos.x;
+    vec.y = m_pos.y;
+    vec.z = m_pos.z;
     vec.y += FX32_CONST(150);
-    Particle::System::NewSimple(kPtclStoneBlockBreak, vec.x, vec.y, vec.z);
+    Particle::System::new_simple(PTCL_STONE_BLOCK_BREAK, vec.x, vec.y, vec.z);
     vec2.x = vec.x;
     vec2.y = vec.y;
     vec2.z = vec.z;
-    PoofDustAt(vec2);
-    Sound::PlayBank3(NCS_SE_SCT_BLOCK_BURST, mCamSpacePos);
-    MarkForDestruction();
+    poof_dust_at(vec2);
+    Sound::play_bank3(NCS_SE_SCT_BLOCK_BURST, m_cam_space_pos);
+    mark_for_destruction();
 }
 
-ModelFile gObjPushblockModelFile(ASSET_OBJ_PUSHBLOCK_BMD);
-ClsnFile gObjPushblockCollisionFile(ASSET_OBJ_PUSHBLOCK_KCL);
+ModelFile g_obj_pushblock_model_file(ASSET_OBJ_PUSHBLOCK_BMD);
+ClsnFile g_obj_pushblock_collision_file(ASSET_OBJ_PUSHBLOCK_KCL);

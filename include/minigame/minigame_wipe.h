@@ -15,44 +15,44 @@
 
 #ifdef __cplusplus
 struct dWipe_c : dFdColor_c {
-    u8  unusedFlag;
+    u8  unused_flag;
 
-    u8  needsCleanup;
+    u8  needs_cleanup;
     s32 state;
     s32 type;
 
-    s32 pendingType;
-    s32 wipeInterp;
-    s32 wipeSpeed;
-    s32 wipeAccel;
+    s32 pending_type;
+    s32 wipe_interp;
+    s32 wipe_speed;
+    s32 wipe_accel;
 
-    u8 typePending;
+    u8 type_pending;
 
     dWipe_c();
 
     virtual ~dWipe_c();
-    virtual void AdvanceFade();
+    virtual void advance_fade();
 
-    virtual int SetBackwardTime(u32 frames, u32);
-    virtual int SetForwardTime(u32 frames, u32);
-    virtual int  IsAtStart();
-    virtual int  IsAtEnd();
-    virtual int  IsBetweenStartAndEnd();
-    virtual void SetToEnd();
-    virtual void SetToStart();
+    virtual int set_backward_time(u32 frames, u32);
+    virtual int set_forward_time(u32 frames, u32);
+    virtual int  is_at_start();
+    virtual int  is_at_end();
+    virtual int  is_between_start_and_end();
+    virtual void set_to_end();
+    virtual void set_to_start();
 
-    int SetType(int type);
+    int set_type(int type);
     void Reset();
-    void BuildCircleTable();
-    void BuildStarTable();
-    void BuildTable();
-    void EnableWindows();
-    void DisableWindows();
+    void build_circle_table();
+    void build_star_table();
+    void build_table();
+    void enable_windows();
+    void disable_windows();
 };
 
-typedef char dWipe_c_size_must_be_0x2c[sizeof(dWipe_c) == 0x2c ? 1 : -1];
+typedef char DWipeCSizeMustBe0x2c[sizeof(dWipe_c) == 0x2c ? 1 : -1];
 
-extern dWipe_c gSceneWipe;
+extern dWipe_c g_scene_wipe;
 #endif
 
 #endif

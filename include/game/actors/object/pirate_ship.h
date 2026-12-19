@@ -3,22 +3,22 @@
 #include "game/actor/terrain_actor.h"
 
 struct daObjKi_Fune_c : dBgActor_c {
-    u8 mModelIndex;
+    u8 m_model_index;
     u8 pad_31f[0x1];
-    s16 mBobAngle;
+    s16 m_bob_angle;
     u8 pad_322[0x2];
-    s32 mSoundHandle;
-    u16 mUnusedTimer;
+    s32 m_sound_handle;
+    u16 m_unused_timer;
 
     virtual ~daObjKi_Fune_c() {}
-    virtual int InitResources();
-    virtual int CleanupResources();
+    virtual int init_resources();
+    virtual int cleanup_resources();
     virtual int Behavior();
     virtual int Render();
 
-    void UpdateModelMatrix();
+    void update_model_matrix();
 };
 
-typedef char daObjKi_Fune_c_size_must_be_0x32c[sizeof(struct daObjKi_Fune_c) == 0x32c ? 1 : -1];
+typedef char DaObjKiFuneCSizeMustBe0x32c[sizeof(struct daObjKi_Fune_c) == 0x32c ? 1 : -1];
 
 #endif

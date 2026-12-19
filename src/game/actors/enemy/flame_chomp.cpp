@@ -1,4 +1,4 @@
-enum d_a_krpa_AssetId { ASSET_KERONPA_BMD = 0x0351 };
+enum DAKrpaAssetId { ASSET_KERONPA_BMD = 0x0351 };
 
 #include "game/actors/enemy/flame_chomp.h"
 #include "game/actor/spawn_params.h"
@@ -38,21 +38,21 @@ enum d_a_krpa_AssetId { ASSET_KERONPA_BMD = 0x0351 };
 #define ACTOR_PLAYER 191
 #define ACTOR_KERONPA_FIRE 271
 
-extern int gWaterHeight;
+extern int g_water_height;
 
-daKrpa_c *daKrpa_c_classInit() {
+daKrpa_c *da_krpa_c_class_init() {
     return new daKrpa_c();
 }
 
-extern "C" SpawnInfo<daKrpa_c> g_profile_KERONPA = {
-    daKrpa_c_classInit, 0x010e, 0x0081, 0x00000003, 0x00000000, 0x0002d000, 0x01000000, 0x00ed8000};
-void daKrpaFrameController::SetFrames(const u32 *frames, u32 count, u32 mode) {
+extern "C" SpawnInfo<daKrpa_c> g_profile_keronpa = {
+    da_krpa_c_class_init, 0x010e, 0x0081, 0x00000003, 0x00000000, 0x0002d000, 0x01000000, 0x00ed8000};
+void DaKrpaFrameController::set_frames(const u32 *frames, u32 count, u32 mode) {
     this->frames = frames;
     this->count = count;
     this->mode = mode;
     this->cursor = 0;
 }
-u32 daKrpaFrameController::NextFrame() {
+u32 DaKrpaFrameController::next_frame() {
     switch (this->mode) {
     case 0:
         if (this->cursor < this->count)
@@ -66,81 +66,81 @@ u32 daKrpaFrameController::NextFrame() {
     return this->frames[this->cursor];
 }
 
-extern ModelFile gKeronpaModelFile;
+extern ModelFile g_keronpa_model_file;
 
-int daKrpa_c::InitResources() {
+int daKrpa_c::init_resources() {
     Vector3 offset;
-    BMD_File *bmd = dExtSimpleModel_c::LoadFile(gKeronpaModelFile);
-    int groundDistance;
-    mAnmModel.SetFile(bmd, 1, 1);
-    if (!mShadowModel.InitCylinder())
+    BMDFile *bmd = dExtSimpleModel_c::load_file(g_keronpa_model_file);
+    int ground_distance;
+    m_anm_model.set_file(bmd, 1, 1);
+    if (!m_shadow_model.init_cylinder())
         return 0;
 
     offset.x = 0;
     offset.y = -FX32_CONST(50);
     offset.z = 0;
-    mdCcAcPos_c.Init(this, offset, FX32_CONST(50), FX32_CONST(100), DCC_CHAR_MOVEMENT | DCC_ENEMY, DCC_YOSHI_TONGUE);
-    mWithMeshClsn.Init(this, FX32_CONST(50), FX32_CONST(50), 0, 0);
+    md_cc_ac_pos_c.Init(this, offset, FX32_CONST(50), FX32_CONST(100), DCC_CHAR_MOVEMENT | DCC_ENEMY, DCC_YOSHI_TONGUE);
+    m_with_mesh_clsn.Init(this, FX32_CONST(50), FX32_CONST(50), 0, 0);
 
-    mVertAccel = 0;
-    mTerminalVelocity = 0;
-    ChangeState(STATE_IDLE);
-    mScale.x = FX32_ONE;
-    mScale.y = FX32_ONE;
-    mScale.z = FX32_ONE;
-    mMatrix = IDENTITY_MATRIX4X3;
+    m_vert_accel = 0;
+    m_terminal_velocity = 0;
+    change_state(STATE_IDLE);
+    m_scale.x = FX32_ONE;
+    m_scale.y = FX32_ONE;
+    m_scale.z = FX32_ONE;
+    m_matrix = IDENTITY_MATRIX4X3;
 
     dBgCh_Gnd ground;
-    ground.SetObjAndPos(mPos, this);
-    if (ground.DetectClsn())
-        groundDistance = (mPos.y - ground.clsnY) + FX32_CONST(30);
+    ground.set_obj_and_pos(m_pos, this);
+    if (ground.detect_clsn())
+        ground_distance = (m_pos.y - ground.clsn_y) + FX32_CONST(30);
     else
-        groundDistance = FX32_CONST(500);
-    mGroundDistance = groundDistance;
-    UpdateModelAndShadow();
+        ground_distance = FX32_CONST(500);
+    m_ground_distance = ground_distance;
+    update_model_and_shadow();
     return 1;
 }
 
 int daKrpa_c::Behavior() {
-    ExecuteState();
-    UpdateModelAndShadow();
+    execute_state();
+    update_model_and_shadow();
     return 1;
 }
 
 int daKrpa_c::Render() {
-    mAnmModel.Render(&mScale);
+    m_anm_model.Render(&m_scale);
     return 1;
 }
 
-void daKrpa_c::OnPendingDestroy() {}
+void daKrpa_c::on_pending_destroy() {}
 
-int daKrpa_c::CleanupResources() {
-    gKeronpaModelFile.Release();
+int daKrpa_c::cleanup_resources() {
+    g_keronpa_model_file.Release();
     return 1;
 }
-extern daKrpaState sKrpaStates[];
-void daKrpa_c::ChangeState(int state) {
-    this->mStateMethods = &sKrpaStates[state];
-    this->EnterState();
+extern DaKrpaState s_krpa_states[];
+void daKrpa_c::change_state(int state) {
+    this->m_state_methods = &s_krpa_states[state];
+    this->enter_state();
 }
-void daKrpa_c::EnterState() {
-    daKrpaStateMethod *method = &this->mStateMethods->init;
+void daKrpa_c::enter_state() {
+    da_krpa_state_method *method = &this->m_state_methods->init;
     (this->**method)();
 }
-void daKrpa_c::ExecuteState() {
-    daKrpaStateMethod *method = &this->mStateMethods->behavior;
+void daKrpa_c::execute_state() {
+    da_krpa_state_method *method = &this->m_state_methods->behavior;
     (this->**method)();
 }
-extern const s16 sKrpaIdleRotationKeys[2] = {
+extern const s16 s_krpa_idle_rotation_keys[2] = {
     0,
     0,
 };
 
-extern const s32 sKrpaSpitTranslationKeys[1] = {
+extern const s32 s_krpa_spit_translation_keys[1] = {
     0x0000,
 };
 
-extern const BCA_BoneTrack sKrpaIdleBoneTracks[2] = {
+extern const BCABoneTrack s_krpa_idle_bone_tracks[2] = {
     {{{0, 1, 0}, {0, 1, 0}, {0, 1, 0}},
      {{0, 0, 0}, {0, 0, 0}, {0, 0, 0}},
      {{0, 0, 0}, {0, 1, 1}, {0, 0, 0}}},
@@ -149,7 +149,7 @@ extern const BCA_BoneTrack sKrpaIdleBoneTracks[2] = {
      {{0, 0, 0}, {0, 0, 0}, {0, 0, 0}}},
 };
 
-extern const BCA_BoneTrack sKrpaSpitBoneTracks[2] = {
+extern const BCABoneTrack s_krpa_spit_bone_tracks[2] = {
     {{{0, 1, 0}, {0, 1, 0}, {0, 1, 0}},
      {{0, 1, 0}, {0, 0, 70}, {0, 0, 70}},
      {{0, 0, 0}, {0, 0, 0}, {0, 0, 0}}},
@@ -158,7 +158,7 @@ extern const BCA_BoneTrack sKrpaSpitBoneTracks[2] = {
      {{0, 0, 0}, {0, 0, 0}, {0, 0, 0}}},
 };
 
-extern const s16 sKrpaSpitRotationKeys[72] = {
+extern const s16 s_krpa_spit_rotation_keys[72] = {
     2,    6,    12,  20,  28,   35,   42,   47,   49,   48,   43,   32,   18,   0,    -19,
     -39,  -59,  -78, -96, -112, -126, -138, -148, -156, -162, -164, -163, -159, -151, -139,
     -123, -103, -78, 147, 226,  260,  245,  231,  217,  204,  191,  178,  166,  154,  143,
@@ -166,7 +166,7 @@ extern const s16 sKrpaSpitRotationKeys[72] = {
     21,   17,   13,  10,  8,    5,    3,    2,    1,    0,    0,    0,
 };
 
-extern const s32 sKrpaScaleTranslationKeys[272] = {
+extern const s32 s_krpa_scale_translation_keys[272] = {
     0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000,
     0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000,
     0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000, 0x1000,
@@ -194,27 +194,27 @@ extern const s32 sKrpaScaleTranslationKeys[272] = {
     0x1533, 0x1400, 0x12cd, 0x119b, 0x106b, 0x0f3e, 0x0e14, 0x0cf0, 0x0bd2, 0x0aba, 0x09ab, 0x08a4,
 };
 
-BCA_File sKrpaIdleAnimation = {
+BCAFile s_krpa_idle_animation = {
     {2, 0},
     100,
     0,
     {0, 0, 0},
-    (s32 *)(sKrpaScaleTranslationKeys + 71),
-    (s16 *)sKrpaIdleRotationKeys,
-    (s32 *)(sKrpaScaleTranslationKeys + 171),
-    (BCA_BoneTrack *)sKrpaIdleBoneTracks,
+    (s32 *)(s_krpa_scale_translation_keys + 71),
+    (s16 *)s_krpa_idle_rotation_keys,
+    (s32 *)(s_krpa_scale_translation_keys + 171),
+    (BCABoneTrack *)s_krpa_idle_bone_tracks,
 };
-BCA_File sKrpaSpitAnimation = {
+BCAFile s_krpa_spit_animation = {
     {2, 0},
     70,
     0,
     {0, 0, 0},
-    (s32 *)sKrpaScaleTranslationKeys,
-    (s16 *)sKrpaSpitRotationKeys,
-    (s32 *)sKrpaSpitTranslationKeys,
-    (BCA_BoneTrack *)sKrpaSpitBoneTracks,
+    (s32 *)s_krpa_scale_translation_keys,
+    (s16 *)s_krpa_spit_rotation_keys,
+    (s32 *)s_krpa_spit_translation_keys,
+    (BCABoneTrack *)s_krpa_spit_bone_tracks,
 };
-extern const u32 sKrpaSpitScaleCurve[] = {
+extern const u32 s_krpa_spit_scale_curve[] = {
     0x1007, 0x100b, 0x1012, 0x101e, 0x1036, 0x105d, 0x1098, 0x10eb, 0x115c, 0x11ee, 0x1379, 0x1638,
     0x1948, 0x1bc6, 0x1ccd, 0x1c7c, 0x1bc4, 0x1af7, 0x1b5b, 0x1bc9, 0x1c3b, 0x1cad, 0x1d1a, 0x1d7b,
     0x1dcc, 0x1e08, 0x1e29, 0x1e2b, 0x1e07, 0x1dba, 0x1d3d, 0x1c8b, 0x1ba0, 0x118e, 0x800,  0x804,
@@ -222,7 +222,7 @@ extern const u32 sKrpaSpitScaleCurve[] = {
     0xa8f,  0xade,  0xb2f,  0xb81,  0xbd3,  0xc26,  0xc79,  0xccb,  0xd1c,  0xd6b,  0xdb8,  0xe03,
     0xe4a,  0xe8e,  0xece,  0xf09,  0xf3f,  0xf70,  0xf9a,  0xfbf,  0xfdc,  0xff2,  0x1000,
 };
-extern const u32 sKrpaIdleScaleCurve[] = {
+extern const u32 s_krpa_idle_scale_curve[] = {
     0x1001, 0x1003, 0x1006, 0x100b, 0x1011, 0x1018, 0x1021, 0x102a, 0x1035, 0x1040, 0x104c, 0x1059,
     0x1067, 0x1076, 0x1085, 0x1094, 0x10a5, 0x10b6, 0x10c7, 0x10d8, 0x10ea, 0x10fc, 0x110e, 0x1121,
     0x1133, 0x1146, 0x1158, 0x116a, 0x117c, 0x118e, 0x11a0, 0x11b1, 0x11c2, 0x11d2, 0x11e2, 0x11f1,
@@ -234,183 +234,183 @@ extern const u32 sKrpaIdleScaleCurve[] = {
     0x1006, 0x1003, 0x1001, 0x1000,
 };
 
-int daKrpa_c::EnterIdle() {
-    this->mAnmModel.SetAnim(&sKrpaIdleAnimation, ANIM_LOOP, FX32_ONE, 0);
-    this->mFrameController.SetFrames(sKrpaIdleScaleCurve, KRPA_IDLE_CURVE_FRAMES, 1);
-    this->mStateTimer = KRPA_ENTER_IDLE_STATE_TIMER_FRAMES;
-    this->mStateIndex = STATE_IDLE;
+int daKrpa_c::enter_idle() {
+    this->m_anm_model.set_anim(&s_krpa_idle_animation, ANIM_LOOP, FX32_ONE, 0);
+    this->m_frame_controller.set_frames(s_krpa_idle_scale_curve, KRPA_IDLE_CURVE_FRAMES, 1);
+    this->m_state_timer = KRPA_ENTER_IDLE_STATE_TIMER_FRAMES;
+    this->m_state_index = STATE_IDLE;
     return 1;
 }
-int daKrpa_c::ExecuteIdle() {
-    if (this->mPlayer) {
-        if (this->mPos.y > gWaterHeight) {
-            if (DecIfAbove0_Byte(&this->mStateTimer) == 0)
-                this->ChangeState(STATE_SPIT);
+int daKrpa_c::execute_idle() {
+    if (this->m_player) {
+        if (this->m_pos.y > g_water_height) {
+            if (dec_if_above0_byte(&this->m_state_timer) == 0)
+                this->change_state(STATE_SPIT);
         }
     } else {
-        this->mStateTimer = KRPA_EXECUTE_IDLE_STATE_TIMER_FRAMES;
+        this->m_state_timer = KRPA_EXECUTE_IDLE_STATE_TIMER_FRAMES;
     }
-    this->mAnmModel.Advance();
-    u32 frame = this->mFrameController.NextFrame();
-    this->mScale.x = frame;
-    this->mScale.y = frame;
-    this->mScale.z = frame;
-    this->TrackClosestPlayer();
-    this->HandlePlayerHit();
-    this->mdCcAcPos_c.Clear();
-    this->mdCcAcPos_c.Update();
+    this->m_anm_model.Advance();
+    u32 frame = this->m_frame_controller.next_frame();
+    this->m_scale.x = frame;
+    this->m_scale.y = frame;
+    this->m_scale.z = frame;
+    this->track_closest_player();
+    this->handle_player_hit();
+    this->md_cc_ac_pos_c.clear();
+    this->md_cc_ac_pos_c.Update();
     return 1;
 }
-int daKrpa_c::EnterSpit() {
-    this->mAnmModel.SetAnim(&sKrpaSpitAnimation, ANIM_PLAY_ONCE, FX32_ONE, 0);
-    this->mFrameController.SetFrames(sKrpaSpitScaleCurve, KRPA_SPIT_CURVE_FRAMES, 0);
-    this->mStateIndex = STATE_SPIT;
+int daKrpa_c::enter_spit() {
+    this->m_anm_model.set_anim(&s_krpa_spit_animation, ANIM_PLAY_ONCE, FX32_ONE, 0);
+    this->m_frame_controller.set_frames(s_krpa_spit_scale_curve, KRPA_SPIT_CURVE_FRAMES, 0);
+    this->m_state_index = STATE_SPIT;
     return 1;
 }
-int daKrpa_c::ExecuteSpit() {
-    if (this->mFrameController.cursor == KRPA_SPIT_FIRE_FRAME) {
-        Vector3 firePos;
-        int cosv = FX_CosIdx((u16)this->mAngle.y >> 4);
-        int sinv = FX_SinIdx((u16)this->mAngle.y >> 4);
-        int offZ = FX_MUL(cosv, FX32_CONST(80));
-        int offX = FX_MUL(sinv, FX32_CONST(80));
-        int x = this->mPos.x + offX;
-        int z = this->mPos.z + offZ;
-        int y = this->mPos.y - FX32_CONST(41);
-        firePos.x = x;
-        firePos.z = z;
-        firePos.y = y;
-        dActor_c::Spawn(ACTOR_KERONPA_FIRE, 0, firePos, &this->mAngle, this->mAreaId, -1);
-        PlayBank3SoundAt(NCS_SE_SCT_SPK_FIRE, &this->mCamSpacePos);
+int daKrpa_c::execute_spit() {
+    if (this->m_frame_controller.cursor == KRPA_SPIT_FIRE_FRAME) {
+        Vector3 fire_pos;
+        int cosv = FX_CosIdx((u16)this->m_angle.y >> 4);
+        int sinv = FX_SinIdx((u16)this->m_angle.y >> 4);
+        int off_z = FX_MUL(cosv, FX32_CONST(80));
+        int off_x = FX_MUL(sinv, FX32_CONST(80));
+        int x = this->m_pos.x + off_x;
+        int z = this->m_pos.z + off_z;
+        int y = this->m_pos.y - FX32_CONST(41);
+        fire_pos.x = x;
+        fire_pos.z = z;
+        fire_pos.y = y;
+        dActor_c::spawn(ACTOR_KERONPA_FIRE, 0, fire_pos, &this->m_angle, this->m_area_id, -1);
+        play_bank3_sound_at(NCS_SE_SCT_SPK_FIRE, &this->m_cam_space_pos);
     }
-    if (this->mFrameController.cursor == this->mFrameController.count)
-        this->ChangeState(STATE_IDLE);
-    this->mAnmModel.Advance();
-    u32 frame = this->mFrameController.NextFrame();
-    this->mScale.x = frame;
-    this->mScale.y = frame;
-    this->mScale.z = frame;
-    this->TrackClosestPlayer();
-    this->HandlePlayerHit();
-    this->mdCcAcPos_c.Clear();
-    this->mdCcAcPos_c.Update();
+    if (this->m_frame_controller.cursor == this->m_frame_controller.count)
+        this->change_state(STATE_IDLE);
+    this->m_anm_model.Advance();
+    u32 frame = this->m_frame_controller.next_frame();
+    this->m_scale.x = frame;
+    this->m_scale.y = frame;
+    this->m_scale.z = frame;
+    this->track_closest_player();
+    this->handle_player_hit();
+    this->md_cc_ac_pos_c.clear();
+    this->md_cc_ac_pos_c.Update();
     return 1;
 }
-int daKrpa_c::EnterEaten() {
-    this->mdCcAcPos_c.Clear();
-    this->mStateIndex = STATE_EATEN;
+int daKrpa_c::enter_eaten() {
+    this->md_cc_ac_pos_c.clear();
+    this->m_state_index = STATE_EATEN;
     return 1;
 }
-int daKrpa_c::ExecuteEaten() {
-    int flags = this->mFlags;
+int daKrpa_c::execute_eaten() {
+    int flags = this->m_flags;
     int blocked = (flags & MFLAG_YOSHI_MOUTH_A) != 0;
     if (!blocked) {
         blocked = (flags & MFLAG_YOSHI_MOUTH_B) != 0;
         if (!blocked) {
-            this->PoofDust();
-            this->MarkForDestruction();
+            this->poof_dust();
+            this->mark_for_destruction();
         }
     }
     return 1;
 }
-int daKrpa_c::EnterKnockedAway() {
-    Sound::PlayBank0(NCS_SE_PT_HIT_S, this->mCamSpacePos);
-    this->mFlags &= ~MFLAG_CLIP_BEHAVIOR;
-    this->mVertAccel = -FX32_CONST(2);
-    this->mTerminalVelocity = -FX32_CONST(60);
-    this->mHorzSpeed = FX32_CONST(10);
-    this->mSpeed.y = FX32_CONST(40);
-    this->mScale.x = FX32_ONE;
-    this->mScale.y = FX32_ONE;
-    this->mScale.z = FX32_ONE;
-    this->mStateTimer = KRPA_ENTER_KNOCKED_AWAY_STATE_TIMER_FRAMES;
-    this->mAnmModel.SetAnim(&sKrpaIdleAnimation, ANIM_LOOP, FX32_ONE, 0);
-    Particle::System::NewSimple(kPtclKnockAwayA, this->mPos.x, this->mPos.y, this->mPos.z);
-    Particle::System::NewSimple(kPtclKnockAwayB, this->mPos.x, this->mPos.y, this->mPos.z);
-    this->mStateIndex = STATE_KNOCKED_AWAY;
+int daKrpa_c::enter_knocked_away() {
+    Sound::play_bank0(NCS_SE_PT_HIT_S, this->m_cam_space_pos);
+    this->m_flags &= ~MFLAG_CLIP_BEHAVIOR;
+    this->m_vert_accel = -FX32_CONST(2);
+    this->m_terminal_velocity = -FX32_CONST(60);
+    this->m_horz_speed = FX32_CONST(10);
+    this->m_speed.y = FX32_CONST(40);
+    this->m_scale.x = FX32_ONE;
+    this->m_scale.y = FX32_ONE;
+    this->m_scale.z = FX32_ONE;
+    this->m_state_timer = KRPA_ENTER_KNOCKED_AWAY_STATE_TIMER_FRAMES;
+    this->m_anm_model.set_anim(&s_krpa_idle_animation, ANIM_LOOP, FX32_ONE, 0);
+    Particle::System::new_simple(PTCL_KNOCK_AWAY_A, this->m_pos.x, this->m_pos.y, this->m_pos.z);
+    Particle::System::new_simple(PTCL_KNOCK_AWAY_B, this->m_pos.x, this->m_pos.y, this->m_pos.z);
+    this->m_state_index = STATE_KNOCKED_AWAY;
     return 1;
 }
 
-int daKrpa_c::ExecuteKnockedAway() {
-    this->mAngle.x = this->mAngle.x - DEG(22.5);
-    this->mAnmModel.Advance();
-    this->UpdatePos(&this->mdCcAcPos_c);
-    dBgCh_Actr_UpdateDiscreteNoLava_veneer(&this->mWithMeshClsn);
-    if (this->mWithMeshClsn.JustHitGround() || DecIfAbove0_Byte(&this->mStateTimer) == 0) {
-        this->PoofDust();
-        this->MarkForDestruction();
+int daKrpa_c::execute_knocked_away() {
+    this->m_angle.x = this->m_angle.x - DEG(22.5);
+    this->m_anm_model.Advance();
+    this->update_pos(&this->md_cc_ac_pos_c);
+    d_bg_ch_actr_update_discrete_no_lava_veneer(&this->m_with_mesh_clsn);
+    if (this->m_with_mesh_clsn.just_hit_ground() || dec_if_above0_byte(&this->m_state_timer) == 0) {
+        this->poof_dust();
+        this->mark_for_destruction();
     }
     return 1;
 }
-void daKrpa_c::UpdateModelAndShadow() {
-    if (this->mStateIndex == STATE_KNOCKED_AWAY) {
-        Matrix4x3_FromRotationXYZExt(&this->mAnmModel.mat4x3, this->mAngle.x, this->mAngle.y,
-                                     this->mAngle.z);
+void daKrpa_c::update_model_and_shadow() {
+    if (this->m_state_index == STATE_KNOCKED_AWAY) {
+        matrix4_x3_from_rotation_xyz_ext(&this->m_anm_model.mat4x3, this->m_angle.x, this->m_angle.y,
+                                     this->m_angle.z);
     } else {
-        Matrix4x3_FromRotationY(&this->mAnmModel.mat4x3, this->mAngle.y);
+        matrix4_x3_from_rotation_y(&this->m_anm_model.mat4x3, this->m_angle.y);
     }
-    this->mAnmModel.mat4x3.t.x = this->mPos.x >> 3;
-    this->mAnmModel.mat4x3.t.y = this->mPos.y >> 3;
-    this->mAnmModel.mat4x3.t.z = this->mPos.z >> 3;
-    this->mMatrix.t.x = this->mPos.x >> 3;
-    this->mMatrix.t.y = this->mPos.y >> 3;
-    this->mMatrix.t.z = this->mPos.z >> 3;
-    DropShadowRadHeight(this->mShadowModel, this->mMatrix, this->mScale.x * KRPA_SHADOW_RADIUS,
-                        this->mGroundDistance, KRPA_SHADOW_ALPHA);
+    this->m_anm_model.mat4x3.t.x = this->m_pos.x >> 3;
+    this->m_anm_model.mat4x3.t.y = this->m_pos.y >> 3;
+    this->m_anm_model.mat4x3.t.z = this->m_pos.z >> 3;
+    this->m_matrix.t.x = this->m_pos.x >> 3;
+    this->m_matrix.t.y = this->m_pos.y >> 3;
+    this->m_matrix.t.z = this->m_pos.z >> 3;
+    drop_shadow_rad_height(this->m_shadow_model, this->m_matrix, this->m_scale.x * KRPA_SHADOW_RADIUS,
+                        this->m_ground_distance, KRPA_SHADOW_ALPHA);
 }
 
-void daKrpa_c::TrackClosestPlayer() {
-    daPly_c *player = this->ClosestNonVanishPlayer();
+void daKrpa_c::track_closest_player() {
+    daPly_c *player = this->closest_non_vanish_player();
     if (!player) {
-        this->mPlayer = 0;
+        this->m_player = 0;
         return;
     }
-    if (Vec3_Dist(&this->mPos, &player->mPos) >= FX32_CONST(700)) {
-        this->mPlayer = 0;
+    if (vec3_dist(&this->m_pos, &player->m_pos) >= FX32_CONST(700)) {
+        this->m_player = 0;
         return;
     }
-    this->mPlayer = player;
-    ApproachLinear(this->mAngle.y, Vec3_HorzAngle(&this->mPos, &player->mPos), DEG(11.25));
+    this->m_player = player;
+    approach_linear(this->m_angle.y, vec3_horz_angle(&this->m_pos, &player->m_pos), DEG(11.25));
 }
-static inline int IsBeingEaten(dActor_c *actor) {
-    return (actor->mFlags & MFLAG_YOSHI_MOUTH_A) != 0;
+static inline int is_being_eaten(dActor_c *actor) {
+    return (actor->m_flags & MFLAG_YOSHI_MOUTH_A) != 0;
 }
 
-static inline int IsPlayerActor(dActor_c *actor) {
+static inline int is_player_actor(dActor_c *actor) {
     return actor->actorID == ACTOR_PLAYER;
 }
 
-void daKrpa_c::HandlePlayerHit() {
-    u32 id = this->mdCcAcPos_c.otherOwner;
+void daKrpa_c::handle_player_hit() {
+    u32 id = this->md_cc_ac_pos_c.other_owner;
     if (id == 0)
         return;
-    dActor_c *found = dActor_c::FindWithID(id);
+    dActor_c *found = dActor_c::find_with_id(id);
     if (found == 0)
         return;
-    if (!IsPlayerActor(found))
+    if (!is_player_actor(found))
         return;
     daPly_c *player = (daPly_c *)found;
-    if (IsBeingEaten(this)) {
-        this->ChangeState(STATE_EATEN);
+    if (is_being_eaten(this)) {
+        this->change_state(STATE_EATEN);
         return;
     }
-    if ((this->mdCcAcPos_c.hitFlags & DCC_MEGA_CHARACTER) == 0)
+    if ((this->md_cc_ac_pos_c.hit_flags & DCC_MEGA_CHARACTER) == 0)
         return;
-    this->mPrevAngle.y = Vec3_HorzAngle(&player->mPos, &this->mPos);
-    this->mAngle.y = (short)(this->mPrevAngle.y + DEG(180));
-    player->IncMegaKillCount();
-    this->ChangeState(STATE_KNOCKED_AWAY);
+    this->m_prev_angle.y = vec3_horz_angle(&player->m_pos, &this->m_pos);
+    this->m_angle.y = (short)(this->m_prev_angle.y + DEG(180));
+    player->inc_mega_kill_count();
+    this->change_state(STATE_KNOCKED_AWAY);
 }
 
-int daKrpa_c::OnYoshiTryEat() {
+int daKrpa_c::on_yoshi_try_eat() {
     return YOSHI_EAT_FIRE;
 }
 
-ModelFile gKeronpaModelFile(ASSET_KERONPA_BMD);
-daKrpaState sKrpaStates[4] = {
-    {(daKrpaStateMethod)&daKrpa_c::EnterIdle, (daKrpaStateMethod)&daKrpa_c::ExecuteIdle},
-    {(daKrpaStateMethod)&daKrpa_c::EnterSpit, (daKrpaStateMethod)&daKrpa_c::ExecuteSpit},
-    {(daKrpaStateMethod)&daKrpa_c::EnterEaten, (daKrpaStateMethod)&daKrpa_c::ExecuteEaten},
-    {(daKrpaStateMethod)&daKrpa_c::EnterKnockedAway,
-     (daKrpaStateMethod)&daKrpa_c::ExecuteKnockedAway},
+ModelFile g_keronpa_model_file(ASSET_KERONPA_BMD);
+DaKrpaState s_krpa_states[4] = {
+    {(da_krpa_state_method)&daKrpa_c::enter_idle, (da_krpa_state_method)&daKrpa_c::execute_idle},
+    {(da_krpa_state_method)&daKrpa_c::enter_spit, (da_krpa_state_method)&daKrpa_c::execute_spit},
+    {(da_krpa_state_method)&daKrpa_c::enter_eaten, (da_krpa_state_method)&daKrpa_c::execute_eaten},
+    {(da_krpa_state_method)&daKrpa_c::enter_knocked_away,
+     (da_krpa_state_method)&daKrpa_c::execute_knocked_away},
 };

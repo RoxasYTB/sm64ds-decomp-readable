@@ -6,89 +6,89 @@
 #define PA_SYSTEM_FLAG_4000     0x4000
 #define PA_FIXED_POLYGON_ID     5
 
-bool dPa_c::level_c::emitter_c::entry(u32 id, u32 nameId, Vector3 &position,
-                                      const Vector3_16f *direction, callback_c *callback) {
-    Particle::SystemDefinition::Data &data = *gParticleControl->mManager->mDefinitions[nameId].data;
+bool dPa_c::level_c::emitter_c::entry(u32 id, u32 name_id, Vector3 &position,
+                                      const Vector316f *direction, callback_c *callback) {
+    Particle::SystemDefinition::Data &data = *g_particle_control->m_manager->m_definitions[name_id].data;
     data.flags &= ~PA_SYSTEM_FLAG_4000;
-    mEmitter = gParticleControl->mManager->AddSystem(nameId, position);
-    if (mEmitter == 0)
+    m_emitter = g_particle_control->m_manager->add_system(name_id, position);
+    if (m_emitter == 0)
         return false;
-    if (nameId == 0x52 || nameId == 0x50) {
-        if (mEmitter->polygonIDs.min <= PA_FIXED_POLYGON_ID && mEmitter->polygonIDs.max >= PA_FIXED_POLYGON_ID)
-            mEmitter->polygonIDs.current = PA_FIXED_POLYGON_ID;
+    if (name_id == 0x52 || name_id == 0x50) {
+        if (m_emitter->polygonIDs.min <= PA_FIXED_POLYGON_ID && m_emitter->polygonIDs.max >= PA_FIXED_POLYGON_ID)
+            m_emitter->polygonIDs.current = PA_FIXED_POLYGON_ID;
     }
-    mSavedCallbackValue = data.callbackValue;
+    m_saved_callback_value = data.callbackValue;
     data.callbackValue = 0;
     if (direction != 0) {
-        Particle::System *createdSystem = mEmitter;
-        createdSystem->direction.x = direction->x;
-        createdSystem->direction.y = direction->y;
-        createdSystem->direction.z = direction->z;
+        Particle::System *created_system = m_emitter;
+        created_system->direction.x = direction->x;
+        created_system->direction.y = direction->y;
+        created_system->direction.z = direction->z;
     }
     if (callback != 0)
-        callback->SpawnParticles(*mEmitter);
-    mId = id;
-    mNameId = nameId;
-    mStatus = 1;
-    mCallback = callback;
-    mPre = 0;
-    mNext = 0;
+        callback->SpawnParticles(*m_emitter);
+    m_id = id;
+    m_name_id = name_id;
+    m_status = 1;
+    m_callback = callback;
+    m_pre = 0;
+    m_next = 0;
     return true;
 }
 
 void dPa_c::level_c::emitter_c::cleanup() {
     Particle::SystemDefinition::Data &data =
-        *gParticleControl->mManager->mDefinitions[mNameId].data;
-    data.callbackValue = mSavedCallbackValue;
-    mEmitter->terminate = 1;
-    mId = 0;
+        *g_particle_control->m_manager->m_definitions[m_name_id].data;
+    data.callbackValue = m_saved_callback_value;
+    m_emitter->terminate = 1;
+    m_id = 0;
 }
 
 dPa_c::level_c::level_c() {
-    emitter_c *emitter = mEmitter;
+    emitter_c *emitter = m_emitter;
     int i;
     do {
-        emitter->mId = 0;
+        emitter->m_id = 0;
         emitter++;
-    } while (emitter != &mEmitter[PA_EMITTERS_PER_LEVEL]);
-    mLastId = 0;
-    mFreeNo = 0;
+    } while (emitter != &m_emitter[PA_EMITTERS_PER_LEVEL]);
+    m_last_id = 0;
+    m_free_no = 0;
     for (i = 0; i < PA_NUM_BUCKETS; i++)
-        mTable[i] = 0;
+        m_table[i] = 0;
 }
 
-static inline int IsRequested(const dPa_c::level_c::emitter_c *emitter) {
-    return emitter->mStatus == 1;
+static inline int is_requested(const dPa_c::level_c::emitter_c *emitter) {
+    return emitter->m_status == 1;
 }
 
 void dPa_c::level_c::execute() {
-    emitter_c *emitter = mEmitter;
+    emitter_c *emitter = m_emitter;
     int i;
     for (i = 0; i < PA_EMITTERS_PER_LEVEL; i++, emitter++) {
-        if (emitter->mId == 0)
+        if (emitter->m_id == 0)
             continue;
-        if (emitter->mCallback != 0) {
-            bool callbackActive = emitter->mStatus == 1;
-            if (emitter->mCallback->OnUpdate(*emitter->mEmitter, callbackActive))
-                emitter->mStatus = 1;
+        if (emitter->m_callback != 0) {
+            bool callback_active = emitter->m_status == 1;
+            if (emitter->m_callback->on_update(*emitter->m_emitter, callback_active))
+                emitter->m_status = 1;
         }
-        if (IsRequested(emitter)) {
-            emitter->mStatus = 0;
+        if (is_requested(emitter)) {
+            emitter->m_status = 0;
             continue;
         }
-        cutTable(emitter);
-        mFreeNo = i;
+        cut_table(emitter);
+        m_free_no = i;
     }
 }
 
 void dPa_c::level_c::cleanup() {
-    emitter_c *emitter = mEmitter;
+    emitter_c *emitter = m_emitter;
     int i;
     for (i = 0; i < PA_EMITTERS_PER_LEVEL; i++, emitter++) {
-        if (emitter->mId != 0) {
-            emitter->mStatus = 0;
-            cutTable(emitter);
-            mFreeNo = i;
+        if (emitter->m_id != 0) {
+            emitter->m_status = 0;
+            cut_table(emitter);
+            m_free_no = i;
         }
     }
 }
@@ -96,53 +96,53 @@ void dPa_c::level_c::cleanup() {
 dPa_c::level_c::emitter_c *dPa_c::level_c::get(u32 id) {
     if (id == 0)
         return 0;
-    emitter_c *emitter = mTable[id & PA_BUCKET_MASK];
+    emitter_c *emitter = m_table[id & PA_BUCKET_MASK];
     while (emitter) {
-        if (id == emitter->mId)
+        if (id == emitter->m_id)
             return emitter;
-        emitter = emitter->mNext;
+        emitter = emitter->m_next;
     }
     return 0;
 }
 
-u32 dPa_c::level_c::entry(u32 nameId, Vector3 &position, const Vector3_16f *direction,
+u32 dPa_c::level_c::entry(u32 name_id, Vector3 &position, const Vector316f *direction,
                           callback_c *callback) {
     int i;
     for (i = 0; i < PA_EMITTERS_PER_LEVEL; i++) {
-        if (mEmitter[mFreeNo].mId == 0) {
-            ++mLastId;
-            if (mLastId == 0)
-                ++mLastId;
-            if (!mEmitter[mFreeNo].entry(mLastId, nameId, position, direction, callback))
+        if (m_emitter[m_free_no].m_id == 0) {
+            ++m_last_id;
+            if (m_last_id == 0)
+                ++m_last_id;
+            if (!m_emitter[m_free_no].entry(m_last_id, name_id, position, direction, callback))
                 return 0;
-            addTable(&mEmitter[mFreeNo]);
-            return mLastId;
+            add_table(&m_emitter[m_free_no]);
+            return m_last_id;
         }
-        mFreeNo = (mFreeNo + 1) % 64;
+        m_free_no = (m_free_no + 1) % 64;
     }
     return 0;
 }
 
-void dPa_c::level_c::addTable(emitter_c *emitter) {
-    int index = emitter->mId & PA_BUCKET_MASK;
-    emitter_c *head = mTable[index];
+void dPa_c::level_c::add_table(emitter_c *emitter) {
+    int index = emitter->m_id & PA_BUCKET_MASK;
+    emitter_c *head = m_table[index];
     if (head == 0) {
-        mTable[index] = emitter;
+        m_table[index] = emitter;
     } else {
-        head->mPre = emitter;
-        emitter->mNext = mTable[index];
-        mTable[index] = emitter;
+        head->m_pre = emitter;
+        emitter->m_next = m_table[index];
+        m_table[index] = emitter;
     }
 }
 
-void dPa_c::level_c::cutTable(emitter_c *emitter) {
-    emitter_c *pre = emitter->mPre;
-    emitter_c *next = emitter->mNext;
+void dPa_c::level_c::cut_table(emitter_c *emitter) {
+    emitter_c *pre = emitter->m_pre;
+    emitter_c *next = emitter->m_next;
     if (pre == 0)
-        mTable[emitter->mId & PA_BUCKET_MASK] = next;
+        m_table[emitter->m_id & PA_BUCKET_MASK] = next;
     else
-        pre->mNext = next;
+        pre->m_next = next;
     if (next != 0)
-        next->mPre = pre;
+        next->m_pre = pre;
     emitter->cleanup();
 }

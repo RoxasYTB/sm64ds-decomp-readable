@@ -39,10 +39,10 @@
 
 #define ASSET_D_2D_MG_JUMP_NCL_BIN 0x00d1
 
-dScMgJump_c *dScMgJump_c_classInit();
+dScMgJump_c *d_sc_mg_jump_c_class_init();
 
-BaseSpawnInfo<dScMgJump_c> g_profile_MG_JUMP = {
-    dScMgJump_c_classInit,
+BaseSpawnInfo<dScMgJump_c> g_profile_mg_jump = {
+    d_sc_mg_jump_c_class_init,
     0x174,
     0x174,
 };
@@ -55,129 +55,129 @@ BaseSpawnInfo<dScMgJump_c> g_profile_MG_JUMP = {
 extern const s16 FX_SinCosTable_[];
 
 struct MaterialState {
-    u32 textureId;
-    u32 paletteId;
-    fx32 texScaleS;
-    fx32 texScaleT;
-    u16 texRotation;
+    u32 texture_id;
+    u32 palette_id;
+    fx32 tex_scale_s;
+    fx32 tex_scale_t;
+    u16 tex_rotation;
     u16 pad_12;
-    fx32 texTransS;
-    fx32 texTransT;
-    u32 texImageParam;
-    u32 texPlttBase;
-    u32 polygonAttr;
-    u32 difAmb;
-    u32 speEmi;
+    fx32 tex_trans_s;
+    fx32 tex_trans_t;
+    u32 tex_image_param;
+    u32 tex_pltt_base;
+    u32 polygon_attr;
+    u32 dif_amb;
+    u32 spe_emi;
 };
-typedef char MaterialState_size_must_be_0x30[sizeof(MaterialState) == 0x30 ? 1 : -1];
+typedef char MaterialStateSizeMustBe0x30[sizeof(MaterialState) == 0x30 ? 1 : -1];
 
-extern ModelFile gJumpBack02ModelFile;
-extern ModelFile gJumpBack01ModelFile;
-extern SharedFilePtr *sJumpBackFile;
+extern ModelFile g_jump_back02_model_file;
+extern ModelFile g_jump_back01_model_file;
+extern SharedFilePtr *s_jump_back_file;
 
 extern "C" {
-void Mg_CommitRecords(void);
-void Mg_DrawScoreTally(void *a, int b, int c, int d);
-int GetGameLanguage(void);
+void mg_commit_records(void);
+void mg_draw_score_tally(void *a, int b, int c, int d);
+int get_game_language(void);
 struct OamAttr;
 struct Matrix2x2;
-void DrawOamSprite(OamAttr *attr, int x, int y, Matrix2x2 *mtx);
-void RenderOamMainScreen(OamAttr *a0, int a1, int a2, int a3, int a4);
-void FreeGfxSlotsById(int arg);
-void *LoadFile(int handle);
-void DecompressLZ16(void *src, void *dst);
+void draw_oam_sprite(OamAttr *attr, int x, int y, Matrix2x2 *mtx);
+void render_oam_main_screen(OamAttr *a0, int a1, int a2, int a3, int a4);
+void free_gfx_slots_by_id(int arg);
+void *load_file(int handle);
+void decompress_lz16(void *src, void *dst);
 
-int Jump3D_InitPool(void *base, int count);
+int jump3_d_init_pool(void *base, int count);
 
-int sJumpLastPick = -1;
-VecFx32 sJumpRenderScale = {0x2800, 0x2800, 0x1000};
-extern u8 gMainScreenLayers;
-extern int sJump3DMarioCount;
-extern int sHeyhoUnsettledCount;
-extern int sJump3DRisenOutCount;
+int s_jump_last_pick = -1;
+VecFx32 s_jump_render_scale = {0x2800, 0x2800, 0x1000};
+extern u8 g_main_screen_layers;
+extern int s_jump3_d_mario_count;
+extern int s_heyho_unsettled_count;
+extern int s_jump3_d_risen_out_count;
 
-int sJumpNcgByLanguage[5] = {208, 210, 205, 206, 207};
-extern OamAttr *sMgTextSpritesEnglish[];
-extern OamAttr *sMgTextSpritesSpanish[];
-extern OamAttr *sMgTextSpritesFrench[];
-extern OamAttr *sMgTextSpritesGerman[];
-extern OamAttr *sMgTextSpritesItalian[];
-OamAttr **sJumpTextSpritesByLanguage[] = {sMgTextSpritesEnglish, sMgTextSpritesSpanish,
-                                          sMgTextSpritesFrench, sMgTextSpritesGerman,
-                                          sMgTextSpritesItalian};
+int s_jump_ncg_by_language[5] = {208, 210, 205, 206, 207};
+extern OamAttr *s_mg_text_sprites_english[];
+extern OamAttr *s_mg_text_sprites_spanish[];
+extern OamAttr *s_mg_text_sprites_french[];
+extern OamAttr *s_mg_text_sprites_german[];
+extern OamAttr *s_mg_text_sprites_italian[];
+OamAttr **s_jump_text_sprites_by_language[] = {s_mg_text_sprites_english, s_mg_text_sprites_spanish,
+                                          s_mg_text_sprites_french, s_mg_text_sprites_german,
+                                          s_mg_text_sprites_italian};
 }
-void Heyho_ReactAll(void);
-void Heyho_SeparateAll(void);
-void Jump3D_UpdateAll(void);
-void Jump3D_SetLowGravity(void);
-void Jump3D_StopGravity(void);
-void Jump3D_StartRoundLayout(void);
-int Jump3D_AllIdle(void);
-int Heyho_AllIdle(void);
-int Heyho_InitPool(Heyho *ptr, int n);
-void Jump3D_EnableInput(void);
+void heyho_react_all(void);
+void heyho_separate_all(void);
+void jump3_d_update_all(void);
+void jump3_d_set_low_gravity(void);
+void jump3_d_stop_gravity(void);
+void jump3_d_start_round_layout(void);
+int jump3_d_all_idle(void);
+int heyho_all_idle(void);
+int heyho_init_pool(Heyho *ptr, int n);
+void jump3_d_enable_input(void);
 
-dScMgJump_c *dScMgJump_c_classInit(void) {
+dScMgJump_c *d_sc_mg_jump_c_class_init(void) {
     return new dScMgJump_c;
 }
 
-void dScMgJump_c::StartRound(int arg)
+void dScMgJump_c::start_round(int arg)
 {
     u32 idx;
 
     if (arg == MG_STATE_ROUND_CLEAR) {
-        mLevel = mLevel + 1;
-        if (mLevel > FX32_CONST(2.4409179688)) mLevel = FX32_CONST(2.4409179688);
+        m_level = m_level + 1;
+        if (m_level > FX32_CONST(2.4409179688)) m_level = FX32_CONST(2.4409179688);
     } else if (arg == MG_STATE_GAME_OVER) {
-        mLevel = 0;
-        if (mLevel > FX32_CONST(2.4409179688)) mLevel = FX32_CONST(2.4409179688);
-        if (gMgScene != 0)
-            gMgScene->mHudScore = 0;
-        Mg_SubmitScore(mHudScore);
+        m_level = 0;
+        if (m_level > FX32_CONST(2.4409179688)) m_level = FX32_CONST(2.4409179688);
+        if (g_mg_scene != 0)
+            g_mg_scene->m_hud_score = 0;
+        mg_submit_score(m_hud_score);
     } else {
-        u32 count = mLevel;
-        if (gMgScene != 0)
-            gMgScene->mHudScore = count;
+        u32 count = m_level;
+        if (g_mg_scene != 0)
+            g_mg_scene->m_hud_score = count;
     }
 
-    if (mLevel != 0)
-        Jump3D_DisableInput();
+    if (m_level != 0)
+        jump3_d_disable_input();
     else
-        Jump3D_EnableInput();
+        jump3_d_enable_input();
 
-    if (mLevel < JUMP_FIRST_RANDOM_LEVEL) {
-        idx = mLevel;
+    if (m_level < JUMP_FIRST_RANDOM_LEVEL) {
+        idx = m_level;
     } else {
         do {
             idx = RAND_FX_SCALE(JUMP_NUM_RANDOM_LAYOUTS);
-        } while (idx == sJumpLastPick);
-        sJumpLastPick = idx;
+        } while (idx == s_jump_last_pick);
+        s_jump_last_pick = idx;
     }
 
-    Jump3D_Arrange(mLevel, idx);
+    jump3_d_arrange(m_level, idx);
 
-    if (mLevel < JUMP_FIRST_RANDOM_LEVEL)
-        sHeyhoCount = 3;
-    else if (mLevel < JUMP_LEVEL_FIFTH_HEYHO)
-        sHeyhoCount = 4;
-    else if (mLevel < JUMP_LEVEL_SIXTH_HEYHO)
-        sHeyhoCount = 5;
+    if (m_level < JUMP_FIRST_RANDOM_LEVEL)
+        s_heyho_count = 3;
+    else if (m_level < JUMP_LEVEL_FIFTH_HEYHO)
+        s_heyho_count = 4;
+    else if (m_level < JUMP_LEVEL_SIXTH_HEYHO)
+        s_heyho_count = 5;
     else
-        sHeyhoCount = JUMP_MAX_HEYHOS;
+        s_heyho_count = JUMP_MAX_HEYHOS;
 
-    Heyho_SpawnAll((void *)mLevel, idx);
-    BeginIntro();
+    heyho_spawn_all((void *)m_level, idx);
+    begin_intro();
 }
 
-int dScMgJump_c::CanEndState(int sel)
+int dScMgJump_c::can_end_state(int sel)
 {
     if (sel == MG_STATE_ROUND_CLEAR) {
-        if (mLevel % JUMP_BONUS_PERIOD == JUMP_BONUS_PERIOD - 1) {
-            if (ApproachLinear2(mStateTimer, 0, 1) != 0) {
-                if (sJump3DMariosLeft < JUMP_MAX_LIVES) {
-                    Jump3D_RestoreCount();
-                    Sound_PlayBank2_2D(NCS_SE_SYS_CORRECT_CHIME);
-                    mStateTimer = JUMP_RESTORE_FRAMES;
+        if (m_level % JUMP_BONUS_PERIOD == JUMP_BONUS_PERIOD - 1) {
+            if (approach_linear2(m_state_timer, 0, 1) != 0) {
+                if (s_jump3_d_marios_left < JUMP_MAX_LIVES) {
+                    jump3_d_restore_count();
+                    sound_play_bank2_2_d(NCS_SE_SYS_CORRECT_CHIME);
+                    m_state_timer = JUMP_RESTORE_FRAMES;
                     return 0;
                 }
             } else {
@@ -185,190 +185,190 @@ int dScMgJump_c::CanEndState(int sel)
             }
         }
     }
-    Puff_ClearAll(0, 0);
+    puff_clear_all(0, 0);
     return 1;
 }
 
-s32 dScMgJump_c::InitResources()
+s32 dScMgJump_c::init_resources()
 {
     s32 idx;
     void *buf1, *buf2;
     s32 fov;
-    void *modelFile;
+    void *model_file;
     int r;
 
-    idx = GetGameLanguage();
-    buf1 = LoadFile(sJumpNcgByLanguage[idx]);
-    buf2 = LoadFile(ASSET_D_2D_MG_JUMP_NCL_BIN);
-    DecompressLZ16(buf1, G2_GetOBJCharPtr());
+    idx = get_game_language();
+    buf1 = load_file(s_jump_ncg_by_language[idx]);
+    buf2 = load_file(ASSET_D_2D_MG_JUMP_NCL_BIN);
+    decompress_lz16(buf1, G2_GetOBJCharPtr());
     GX_LoadOBJPltt(buf2, 0, JUMP_OBJ_PLTT_BYTES);
-    Deallocate(buf1);
-    Deallocate(buf2);
+    deallocate(buf1);
+    deallocate(buf2);
 
-    gMainScreenLayers = DISPLAY_LAYER_BG0 | DISPLAY_LAYER_OBJ;
+    g_main_screen_layers = DISPLAY_LAYER_BG0 | DISPLAY_LAYER_OBJ;
     G3X_SetFog(false, 0, 2, 0x1000);
-    InitialiseVramGlobals();
+    initialise_vram_globals();
     G2_SetBG0Priority(1);
     fov = FX_Div(FX32_CONST(192), FX_SinCosTable_[256 * 2]);
 
-    this->mCameras[0].mLookAt.x = 0;
-    this->mCameras[0].mLookAt.y = -FX32_CONST(100);
-    this->mCameras[0].mLookAt.z = 0;
-    this->mCameras[0].mPos.x = 0;
-    this->mCameras[0].mPos.y = 0;
-    this->mCameras[0].mPos.z = fov;
-    this->mCameras[0].mFovAngle = DEG(11.25);
-    Camera_UpdateMatrices(&mCameras[0]);
+    this->m_cameras[0].m_look_at.x = 0;
+    this->m_cameras[0].m_look_at.y = -FX32_CONST(100);
+    this->m_cameras[0].m_look_at.z = 0;
+    this->m_cameras[0].m_pos.x = 0;
+    this->m_cameras[0].m_pos.y = 0;
+    this->m_cameras[0].m_pos.z = fov;
+    this->m_cameras[0].m_fov_angle = DEG(11.25);
+    camera_update_matrices(&m_cameras[0]);
 
-    this->mCameras[1].mLookAt.x = 0;
-    this->mCameras[1].mLookAt.y = FX32_CONST(130);
-    this->mCameras[1].mLookAt.z = 0;
-    this->mCameras[1].mPos.x = 0;
-    this->mCameras[1].mPos.y = 0;
-    this->mCameras[1].mPos.z = fov;
-    this->mCameras[1].mFovAngle = DEG(11.25);
-    Camera_UpdateMatrices(&mCameras[1]);
+    this->m_cameras[1].m_look_at.x = 0;
+    this->m_cameras[1].m_look_at.y = FX32_CONST(130);
+    this->m_cameras[1].m_look_at.z = 0;
+    this->m_cameras[1].m_pos.x = 0;
+    this->m_cameras[1].m_pos.y = 0;
+    this->m_cameras[1].m_pos.z = fov;
+    this->m_cameras[1].m_fov_angle = DEG(11.25);
+    camera_update_matrices(&m_cameras[1]);
 
-    if (Heyho_InitPool(mHeyhos, JUMP_MAX_HEYHOS) == 0)
+    if (heyho_init_pool(m_heyhos, JUMP_MAX_HEYHOS) == 0)
         return 0;
-    if (Jump3D_InitPool(mPlayers, JUMP_MAX_LIVES) == 0)
+    if (jump3_d_init_pool(m_players, JUMP_MAX_LIVES) == 0)
         return 0;
 
     if (param1 & 1) {
-        sJumpBackFile = &gJumpBack02ModelFile;
+        s_jump_back_file = &g_jump_back02_model_file;
     } else {
-        sJumpBackFile = &gJumpBack01ModelFile;
+        s_jump_back_file = &g_jump_back01_model_file;
     }
-    modelFile = dExtSimpleModel_c::LoadFile(*sJumpBackFile);
-    r = mModel.SetFile((BMD_File *)modelFile, 1, -1);
+    model_file = dExtSimpleModel_c::load_file(*s_jump_back_file);
+    r = m_model.set_file((BMDFile *)model_file, 1, -1);
     if (r == 0) {
-        Matrix4x3_FromTranslation(&gScratchMtx, 0, 0, 0);
-        mModel.mat4x3 = gScratchMtx;
+        matrix4_x3_from_translation(&g_scratch_mtx, 0, 0, 0);
+        m_model.mat4x3 = g_scratch_mtx;
         return 0;
     }
-    Mg_SetTopScreenYOffset(JUMP_TOP_SCREEN_Y_OFFSET);
-    StartRound(-1);
+    mg_set_top_screen_y_offset(JUMP_TOP_SCREEN_Y_OFFSET);
+    start_round(-1);
     return 1;
 }
 
-void dScMgJump_c::BeginIntro()
+void dScMgJump_c::begin_intro()
 {
-    mStateTimer = JUMP_INTRO_FRAMES;
-    mAccum = 0;
-    mAccumStep = DEG(90);
-    mState = &dScMgJump_c::State_Intro;
+    m_state_timer = JUMP_INTRO_FRAMES;
+    m_accum = 0;
+    m_accum_step = DEG(90);
+    m_state = &dScMgJump_c::State_Intro;
 }
 
 void dScMgJump_c::State_Intro()
 {
     int left;
-    mStateTimer--;
-    left = mStateTimer;
+    m_state_timer--;
+    left = m_state_timer;
     if (left == 0) {
-        FreeGfxSlotsById(MG_BANNER_NONE);
-        if (mPromptBlinkCount == 0) {
-            mPromptEnabled = 1;
-            mPromptBlinkCount = 1;
-            mPromptBlinkTimer = 0;
+        free_gfx_slots_by_id(MG_BANNER_NONE);
+        if (m_prompt_blink_count == 0) {
+            m_prompt_enabled = 1;
+            m_prompt_blink_count = 1;
+            m_prompt_blink_timer = 0;
         }
-        Jump3D_StartRoundLayout();
-        BeginPlay();
+        jump3_d_start_round_layout();
+        begin_play();
     } else if (left == JUMP_LEVEL_BANNER_FRAME) {
-        Mg_ShowBanner(MG_BANNER_LEVEL, JUMP_BANNER_X, JUMP_BANNER_Y, 1, -1, MG_BANNER_STYLE_AUTO);
+        mg_show_banner(MG_BANNER_LEVEL, JUMP_BANNER_X, JUMP_BANNER_Y, 1, -1, MG_BANNER_STYLE_AUTO);
     }
-    Heyho_SeparateAll();
+    heyho_separate_all();
 }
 
-void dScMgJump_c::BeginPlay()
+void dScMgJump_c::begin_play()
 {
-    mState = &dScMgJump_c::State_Play;
+    m_state = &dScMgJump_c::State_Play;
 }
 
 void dScMgJump_c::State_Play()
 {
-    mAccum += mAccumStep >> 12;
-    if (mAccum > FX32_CONST(1.0)) {
-        mAccum -= FX32_CONST(1.0);
+    m_accum += m_accum_step >> 12;
+    if (m_accum > FX32_CONST(1.0)) {
+        m_accum -= FX32_CONST(1.0);
     }
-    Heyho_SeparateAll();
-    Jump3D_UpdateAll();
-    if (sJump3DMariosLeft == 0) {
-        BeginEnd();
+    heyho_separate_all();
+    jump3_d_update_all();
+    if (s_jump3_d_marios_left == 0) {
+        begin_end();
         return;
     }
-    if (sHeyhoUnsettledCount != 0)
+    if (s_heyho_unsettled_count != 0)
         return;
-    BeginFinal();
+    begin_final();
 }
 
-void dScMgJump_c::BeginEnd()
+void dScMgJump_c::begin_end()
 {
-    mStateTimer = JUMP_END_FRAMES;
-    mState = &dScMgJump_c::State_End;
+    m_state_timer = JUMP_END_FRAMES;
+    m_state = &dScMgJump_c::state_end;
 }
 
-void dScMgJump_c::State_End() {
-    mAccum += mAccumStep >> 12;
-    if (mAccum > FX32_CONST(1.0)) {
-        mAccum -= FX32_CONST(1.0);
+void dScMgJump_c::state_end() {
+    m_accum += m_accum_step >> 12;
+    if (m_accum > FX32_CONST(1.0)) {
+        m_accum -= FX32_CONST(1.0);
     }
-    Heyho_SeparateAll();
-    Jump3D_UpdateAll();
-    if (ApproachLinear2(mStateTimer, 0, 1) == 0) {
+    heyho_separate_all();
+    jump3_d_update_all();
+    if (approach_linear2(m_state_timer, 0, 1) == 0) {
         return;
     }
-    Jump3D_SetLowGravity();
-    Heyho_ReactAll();
-    mState = &dScMgJump_c::State_Result;
+    jump3_d_set_low_gravity();
+    heyho_react_all();
+    m_state = &dScMgJump_c::State_Result;
 }
 
 void dScMgJump_c::State_Result()
 {
-    int ready = Jump3D_AllIdle();
+    int ready = jump3_d_all_idle();
     if (ready) {
-        ready = Heyho_AllIdle();
+        ready = heyho_all_idle();
         if (ready) {
-            Mg_SetSharedState(MG_STATE_GAME_OVER);
-            mPromptEnabled = 0;
-            mStateTimer = 0;
-            mState = &dScMgJump_c::State_Idle;
+            mg_set_shared_state(MG_STATE_GAME_OVER);
+            m_prompt_enabled = 0;
+            m_state_timer = 0;
+            m_state = &dScMgJump_c::State_Idle;
         }
     }
-    Heyho_SeparateAll();
-    Jump3D_UpdateAll();
+    heyho_separate_all();
+    jump3_d_update_all();
 }
 
-void dScMgJump_c::BeginFinal()
+void dScMgJump_c::begin_final()
 {
-    Jump3D_StopGravity();
-    mState = &dScMgJump_c::State_Final;
+    jump3_d_stop_gravity();
+    m_state = &dScMgJump_c::state_final;
 }
 
-static inline int AllMariosRisenOut() {
-    return sJump3DRisenOutCount == sJump3DMarioCount;
+static inline int all_marios_risen_out() {
+    return s_jump3_d_risen_out_count == s_jump3_d_mario_count;
 }
 
-void dScMgJump_c::State_Final()
+void dScMgJump_c::state_final()
 {
-  mAccum += mAccumStep >> 12;
-  mAccumStep += DEG(8.4375) ;
-  Jump3D_UpdateAll();
-  if (!AllMariosRisenOut())
+  m_accum += m_accum_step >> 12;
+  m_accum_step += DEG(8.4375) ;
+  jump3_d_update_all();
+  if (!all_marios_risen_out())
       return;
-  dScMgBase_c *shared = gMgScene;
+  dScMgBase_c *shared = g_mg_scene;
   if(shared != 0){
-    if(shared->mHudScore < MG_COUNTER_MAX){
-      shared->mHudScore += 1;
+    if(shared->m_hud_score < MG_COUNTER_MAX){
+      shared->m_hud_score += 1;
     }
-    if(shared->mHudScore > shared->mBestHudScore){
-      shared->mBestHudScore = shared->mHudScore;
+    if(shared->m_hud_score > shared->m_best_hud_score){
+      shared->m_best_hud_score = shared->m_hud_score;
     }
   }
-  Mg_SubmitScore(mHudScore);
-  Mg_SetSharedState(MG_STATE_ROUND_CLEAR);
-  mPromptEnabled = 0;
-  mStateTimer = 0;
-  mState = &dScMgJump_c::State_Idle;
+  mg_submit_score(m_hud_score);
+  mg_set_shared_state(MG_STATE_ROUND_CLEAR);
+  m_prompt_enabled = 0;
+  m_state_timer = 0;
+  m_state = &dScMgJump_c::State_Idle;
 }
 
 void dScMgJump_c::State_Idle()
@@ -377,27 +377,27 @@ void dScMgJump_c::State_Idle()
 
 s32 dScMgJump_c::Behavior()
 {
-    (this->*mState)();
+    (this->*m_state)();
     return 1;
 }
 
 s32 dScMgJump_c::Render()
 {
-    if (mDrawSubScreen == 1) {
+    if (m_draw_sub_screen == 1) {
         int count;
         int y;
         int i;
 
-        DrawScoreTally(JUMP_TALLY_X, JUMP_TALLY_Y, 1);
+        draw_score_tally(JUMP_TALLY_X, JUMP_TALLY_Y, 1);
 
-        count = sJump3DMariosLeft;
+        count = s_jump3_d_marios_left;
         y = JUMP_LIFE_X;
         for (i = 0; i < JUMP_MAX_LIVES; i++) {
             if (i >= count) {
-                int idx = GetGameLanguage();
-                DrawOamSprite(sJumpTextSpritesByLanguage[idx][1], y, JUMP_LIFE_Y, 0);
+                int idx = get_game_language();
+                draw_oam_sprite(s_jump_text_sprites_by_language[idx][1], y, JUMP_LIFE_Y, 0);
             } else {
-                RenderOamMainScreen(sJumpLifeIconSprite, y, JUMP_LIFE_Y, -1, -1);
+                render_oam_main_screen(s_jump_life_icon_sprite, y, JUMP_LIFE_Y, -1, -1);
             }
             y += JUMP_LIFE_STEP;
         }
@@ -408,52 +408,52 @@ s32 dScMgJump_c::Render()
         m.x = 0;
         m.y = 0;
         m.z = -FX32_CONST(0.998);
-        Vec3_RotateX(&m, -DEG(45));
+        vec3_rotate_x(&m, -DEG(45));
         G3_LightVector(GX_LIGHTID_0, m.x, m.y, m.z);
         G3_LightColor(GX_LIGHTID_0, GX_RGB(31, 31, 31));
         G3_LightColor(GX_LIGHTID_1, GX_RGB(31, 31, 31));
-        Matrix4x3_FromTranslation(&gScratchMtx, 0, -FX32_CONST(239), 0);
+        matrix4_x3_from_translation(&g_scratch_mtx, 0, -FX32_CONST(239), 0);
     }
     {
         Vector3 m;
         m.x = 0;
         m.y = 0;
         m.z = -FX32_CONST(0.998);
-        Vec3_RotateX(&m, -DEG(45));
+        vec3_rotate_x(&m, -DEG(45));
         G3_LightVector(GX_LIGHTID_1, m.x, m.y, m.z);
     }
 
-    mModel.mat4x3 = gScratchMtx;
+    m_model.mat4x3 = g_scratch_mtx;
 
     {
-        VecFx32 t = sJumpRenderScale;
+        VecFx32 t = s_jump_render_scale;
         ModelComponents *obj;
         MaterialState *mat;
 
-        obj = &mModel.data;
+        obj = &m_model.data;
         mat = (MaterialState *)obj->materials;
-        obj->SetMaterialTexCoordGen(1, 0);
-        mat->texTransT = mAccum;
+        obj->set_material_tex_coord_gen(1, 0);
+        mat->tex_trans_t = m_accum;
 
-        mModel.Render(&t);
+        m_model.Render(&t);
     }
 
-    Jump3D_DrawAll();
-    Heyho_DrawAll();
+    jump3_d_draw_all();
+    heyho_draw_all();
 
     return 1;
 }
 
-s32 dScMgJump_c::CleanupResources()
+s32 dScMgJump_c::cleanup_resources()
 {
-    sJumpBackFile->Release();
-    sJumpBackFile = 0;
-    Mg_CommitRecords();
+    s_jump_back_file->Release();
+    s_jump_back_file = 0;
+    mg_commit_records();
     return 1;
 }
 
-ModelFile gJumpBack01ModelFile(ASSET_JUMP_BACK01_BMD);
-ModelFile gJumpBack02ModelFile(ASSET_JUMP_BACK02_BMD);
+ModelFile g_jump_back01_model_file(ASSET_JUMP_BACK01_BMD);
+ModelFile g_jump_back02_model_file(ASSET_JUMP_BACK02_BMD);
 
-unsigned char sHanaPopups[0x144];
-int sJump2Popups[5];
+unsigned char s_hana_popups[0x144];
+int s_jump2_popups[5];

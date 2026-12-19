@@ -11,7 +11,7 @@
 #define DEALER_HAND_DEAL_END2      2
 
 struct Dealer {
-    typedef void (Dealer::*StateFn)();
+    typedef void (Dealer::*state_fn)();
 
     Dealer();
     ~Dealer();
@@ -19,66 +19,66 @@ struct Dealer {
     int Load();
     void Update();
     void Draw();
-    void PlayIdle();
-    int IsIdle();
-    int IsIdleAtRest();
-    void StartShuffle(int, short count, s16 *counter);
-    void StateShuffle();
-    void StartDeal(short count, s16 *counter);
-    void StateDeal();
-    void StartReveal(int count, s16 *counter);
-    void StateReveal();
-    int IsBusy();
-    int IsAnimDone();
-    void StartSwap();
-    void StateSwap();
-    void PlayLose();
-    void StateLose();
-    void PlayWin();
-    void StateWin();
-    void ResetMatrices();
+    void play_idle();
+    int is_idle();
+    int is_idle_at_rest();
+    void start_shuffle(int, short count, s16 *counter);
+    void state_shuffle();
+    void start_deal(short count, s16 *counter);
+    void state_deal();
+    void start_reveal(int count, s16 *counter);
+    void state_reveal();
+    int is_busy();
+    int is_anim_done();
+    void start_swap();
+    void state_swap();
+    void play_lose();
+    void state_lose();
+    void play_win();
+    void state_win();
+    void reset_matrices();
     void StateIdle();
 
-    void (Dealer::*mState)();
-    Vector3 mPos;
-    s16 mRot[3];
-    s16 mHand;
+    void (Dealer::*m_state)();
+    Vector3 m_pos;
+    s16 m_rot[3];
+    s16 m_hand;
 
-    dExtBlendAnmModel_c mModel;
+    dExtBlendAnmModel_c m_model;
 
-    dExtSimpleModel_c mTable;
-    MascotWalker mWalker;
-    s16 *mDealCounter;
-    s16 mShuffleLeft;
-    s16 mDealDoneAt;
-    s16 mShuffleRound;
-    s16 mDealLeft;
-    s16 mLampTimer;
-    s16 mLampPattern;
-    s16 mLightAngle;
-    s16 mReserved;        
+    dExtSimpleModel_c m_table;
+    MascotWalker m_walker;
+    s16 *m_deal_counter;
+    s16 m_shuffle_left;
+    s16 m_deal_done_at;
+    s16 m_shuffle_round;
+    s16 m_deal_left;
+    s16 m_lamp_timer;
+    s16 m_lamp_pattern;
+    s16 m_light_angle;
+    s16 m_reserved;        
 
-    ModelFile mModelFile;
-    ModelFile mTableFile;
-    AnimFile mWaitAnim;
-    AnimFile mShuffleStartAnim;
-    AnimFile mShuffleAnim;
-    AnimFile mDealStartAnim;
-    AnimFile mDealAnim;
-    AnimFile mDealEndAnim;
-    AnimFile mDealEnd2Anim;
-    AnimFile mDealWaitAnim;
-    AnimFile mThrowAnim;
-    AnimFile mWinStartAnim;
-    AnimFile mWinAnim;
-    AnimFile mWinEndAnim;
-    AnimFile mLoseAnim;
-    void *mModelData;
-    void *mTableData;
-    s32 mShuffleSoundPlayed;
-    s32 mDealSoundPlayed;
+    ModelFile m_model_file;
+    ModelFile m_table_file;
+    AnimFile m_wait_anim;
+    AnimFile m_shuffle_start_anim;
+    AnimFile m_shuffle_anim;
+    AnimFile m_deal_start_anim;
+    AnimFile m_deal_anim;
+    AnimFile m_deal_end_anim;
+    AnimFile m_deal_end2_anim;
+    AnimFile m_deal_wait_anim;
+    AnimFile m_throw_anim;
+    AnimFile m_win_start_anim;
+    AnimFile m_win_anim;
+    AnimFile m_win_end_anim;
+    AnimFile m_lose_anim;
+    void *m_model_data;
+    void *m_table_data;
+    s32 m_shuffle_sound_played;
+    s32 m_deal_sound_played;
 };
 
-typedef char Dealer_size_must_be_0x270[sizeof(Dealer) == 0x270 ? 1 : -1];
+typedef char DealerSizeMustBe0x270[sizeof(Dealer) == 0x270 ? 1 : -1];
 
 #endif

@@ -1,4 +1,4 @@
-enum daObjC1Peach_c_AssetId {
+enum DaObjC1PeachCAssetId {
     ASSET_C1_PEACH_BMD = 0x05ae
 };
 
@@ -12,70 +12,70 @@ enum daObjC1Peach_c_AssetId {
 #define OBJ_C1_PEACH_OPACITY_FULL 0xff
 
 extern "C" {
-extern ModelFile gC1PeachModelFile;
+extern ModelFile g_c1_peach_model_file;
 }
 
-daObjC1Peach_c *daObjC1Peach_c_classInit() {
+daObjC1Peach_c *da_obj_c1_peach_c_class_init() {
     return new daObjC1Peach_c();
 }
 
-int daObjC1Peach_c::InitResources()
+int daObjC1Peach_c::init_resources()
 {
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(gC1PeachModelFile), 1, -1);
-    mOpacity = OBJ_C1_PEACH_OPACITY_FULL;
-    UpdateModelTransform();
+    m_model.set_file(dExtSimpleModel_c::load_file(g_c1_peach_model_file), 1, -1);
+    m_opacity = OBJ_C1_PEACH_OPACITY_FULL;
+    update_model_transform();
     return 1;
 }
 
 int daObjC1Peach_c::Behavior()
 {
-    int distance = DistToCPlayer();
+    int distance = dist_to_c_player();
     if (distance >= FX32_CONST(3600)) {
-        mOpacity = OBJ_C1_PEACH_OPACITY_FULL;
+        m_opacity = OBJ_C1_PEACH_OPACITY_FULL;
     } else if (distance <= FX32_CONST(3060)) {
-        mOpacity = 0;
+        m_opacity = 0;
     } else {
         int fraction = FX_Div(distance - FX32_CONST(3060), FX32_CONST(540));
         int opacity = FX_MUL(fraction, OBJ_C1_PEACH_OPACITY_FULL);
-        mOpacity = (u8)(opacity >> 3);
+        m_opacity = (u8)(opacity >> 3);
     }
 
-    mModel.ApplyOpacity(mOpacity, 1);
+    m_model.apply_opacity(m_opacity, 1);
     return 1;
 }
 
 int daObjC1Peach_c::Render()
 {
-    if (mOpacity == 0)
+    if (m_opacity == 0)
         return 1;
 
-    mModel.Render(0);
+    m_model.Render(0);
     return 1;
 }
 
-int daObjC1Peach_c::CleanupResources()
+int daObjC1Peach_c::cleanup_resources()
 {
-    gC1PeachModelFile.Release();
+    g_c1_peach_model_file.Release();
     return 1;
 }
 
-void daObjC1Peach_c::UpdateModelTransform()
+void daObjC1Peach_c::update_model_transform()
 {
-    Matrix4x3_FromRotationY(&mModel.mat4x3, mAngle.y);
-    mModel.mat4x3.t.x = mPos.x >> 3;
-    mModel.mat4x3.t.y = mPos.y >> 3;
-    mModel.mat4x3.t.z = mPos.z >> 3;
+    matrix4_x3_from_rotation_y(&m_model.mat4x3, m_angle.y);
+    m_model.mat4x3.t.x = m_pos.x >> 3;
+    m_model.mat4x3.t.y = m_pos.y >> 3;
+    m_model.mat4x3.t.z = m_pos.z >> 3;
 }
 
-ModelFile gC1PeachModelFile(ASSET_C1_PEACH_BMD);
+ModelFile g_c1_peach_model_file(ASSET_C1_PEACH_BMD);
 
-extern "C" SpawnInfo<daObjC1Peach_c> g_profile_C1_PEACH = {
-    daObjC1Peach_c_classInit, 38, 325, 0x00000000, 0x00000000, 0x00001000, 0x00000000, 0x00000000};
+extern "C" SpawnInfo<daObjC1Peach_c> g_profile_c1_peach = {
+    da_obj_c1_peach_c_class_init, 38, 325, 0x00000000, 0x00000000, 0x00001000, 0x00000000, 0x00000000};
 
 extern "C" {
-u32 sC1PeachBssTail[2];
+u32 s_c1_peach_bss_tail[2];
 }
 
 #pragma explicit_zero_data on
-extern "C" u32 sC1PeachZeroData[7] = {0, 0, 0, 0, 0, 0, 0};
+extern "C" u32 s_c1_peach_zero_data[7] = {0, 0, 0, 0, 0, 0, 0};
 #pragma explicit_zero_data off

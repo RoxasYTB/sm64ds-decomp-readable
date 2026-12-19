@@ -7,18 +7,18 @@
 struct daIDonketu_c : daOts_c {
     u8 pad_398[0x62];
 
-    u8 mStarIdx;
+    u8 m_star_idx;
 
-    s8 mStarSlot;
+    s8 m_star_slot;
 
     virtual ~daIDonketu_c() {}
 
     int Behavior();
-    int InitResources();
-    virtual void UpdateRunState();
-    virtual void UpdateDeathState();
+    int init_resources();
+    virtual void update_run_state();
+    virtual void update_death_state();
 };
 
-typedef char daIDonketu_c_size_must_be_0x3fc[sizeof(daIDonketu_c) == 0x3fc ? 1 : -1];
+typedef char DaIDonketuCSizeMustBe0x3fc[sizeof(daIDonketu_c) == 0x3fc ? 1 : -1];
 
 #endif

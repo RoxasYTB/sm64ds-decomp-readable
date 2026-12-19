@@ -6,11 +6,11 @@
 
 struct daObjFl_Gura_c : daObjGuragura_c {
     virtual ~daObjFl_Gura_c() {}
-    virtual s32 CleanupResources();
-    virtual s32 InitResources();
+    virtual s32 cleanup_resources();
+    virtual s32 init_resources();
 };
 
-typedef char daObjFl_Gura_c_size_must_be_0x350[
+typedef char DaObjFlGuraCSizeMustBe0x350[
     sizeof(daObjFl_Gura_c) == 0x350 ? 1 : -1];
 
 #endif

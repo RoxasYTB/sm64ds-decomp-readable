@@ -1,4 +1,4 @@
-enum daUdlift_c_AssetId {
+enum DaUdliftCAssetId {
     ASSET_CV_UD_LIFT_BMD = 0x05db,
     ASSET_CV_UD_LIFT_KCL = 0x05dc,
     ASSET_RC_RIFT02_BMD = 0x06ab,
@@ -42,273 +42,273 @@ enum {
     RC_RIFT02 = 0x83
 };
 
-static inline int IsActorID(dActor_c *actor, int id) {
+static inline int is_actor_id(dActor_c *actor, int id) {
     return actor->actorID == id;
 }
 
-extern ModelFile gThLiftModelFile;
-extern ModelFile gCvUdLiftModelFile;
-extern ModelFile gRcRift02ModelFile;
-extern ClsnFile gThLiftCollisionFile;
-extern ClsnFile gCvUdLiftCollisionFile;
-extern ClsnFile gRcRift02CollisionFile;
+extern ModelFile g_th_lift_model_file;
+extern ModelFile g_cv_ud_lift_model_file;
+extern ModelFile g_rc_rift02_model_file;
+extern ClsnFile g_th_lift_collision_file;
+extern ClsnFile g_cv_ud_lift_collision_file;
+extern ClsnFile g_rc_rift02_collision_file;
 
-extern SharedFilePtr *const sUdliftModelFiles[3] = {
-    &gThLiftModelFile,
-    &gCvUdLiftModelFile,
-    &gRcRift02ModelFile,
+extern SharedFilePtr *const s_udlift_model_files[3] = {
+    &g_th_lift_model_file,
+    &g_cv_ud_lift_model_file,
+    &g_rc_rift02_model_file,
 };
-extern SharedFilePtr *const sUdliftCollisionFiles[3] = {
-    &gThLiftCollisionFile,
-    &gCvUdLiftCollisionFile,
-    &gRcRift02CollisionFile,
+extern SharedFilePtr *const s_udlift_collision_files[3] = {
+    &g_th_lift_collision_file,
+    &g_cv_ud_lift_collision_file,
+    &g_rc_rift02_collision_file,
 };
-extern CLPS_Block *sUdliftClpsBlocks[];
-extern State sUdliftStates[];
+extern CLPSBlock *s_udlift_clps_blocks[];
+extern State s_udlift_states[];
 
-daUdlift_c *daUdlift_c_classInit_UDLIFT_TERESA() {
+daUdlift_c *da_udlift_c_class_init_udlift_teresa() {
     return new daUdlift_c();
 }
 
-daUdlift_c *daUdlift_c_classInit_UDLIFT() {
+daUdlift_c *da_udlift_c_class_init_udlift() {
     return new daUdlift_c();
 }
 
-daUdlift_c *daUdlift_c_classInit_RC_RIFT02() {
+daUdlift_c *da_udlift_c_class_init_rc_rift02() {
     return new daUdlift_c();
 }
 
-void daUdlift_c::OnMeshClsnTouch(void *collider, daUdlift_c *self, daPly_c *player) {
-    self->LatchRider(player);
+void daUdlift_c::on_mesh_clsn_touch(void *collider, daUdlift_c *self, daPly_c *player) {
+    self->latch_rider(player);
 }
 
-static inline int IsPlayerActor(dActor_c *actor) {
+static inline int is_player_actor(dActor_c *actor) {
     return actor->actorID == ACTOR_PLAYER;
 }
 
-void daUdlift_c::LatchRider(daPly_c *player) {
-    if (IsPlayerActor(player)) {
-        mRider = player;
-        mIsRidden = 1;
+void daUdlift_c::latch_rider(daPly_c *player) {
+    if (is_player_actor(player)) {
+        m_rider = player;
+        m_is_ridden = 1;
     }
 }
 
-int daUdlift_c::InitResources()
+int daUdlift_c::init_resources()
 {
-    mMode = UDLIFT_MODE_FOLLOW;
-    if (IsActorID(this, UDLIFT_TERESA)) {
-        mVariant = UDLIFT_VARIANT_TERESA;
-    } else if (IsActorID(this, UDLIFT)) {
-        mVariant = UDLIFT_VARIANT_UDLIFT;
-    } else if (IsActorID(this, RC_RIFT02)) {
-        mVariant = UDLIFT_VARIANT_RC_RIFT02;
-        mMode = UDLIFT_MODE_PARK_BOTTOM;
+    m_mode = UDLIFT_MODE_FOLLOW;
+    if (is_actor_id(this, UDLIFT_TERESA)) {
+        m_variant = UDLIFT_VARIANT_TERESA;
+    } else if (is_actor_id(this, UDLIFT)) {
+        m_variant = UDLIFT_VARIANT_UDLIFT;
+    } else if (is_actor_id(this, RC_RIFT02)) {
+        m_variant = UDLIFT_VARIANT_RC_RIFT02;
+        m_mode = UDLIFT_MODE_PARK_BOTTOM;
     } else {
         return 0;
     }
 
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(*sUdliftModelFiles[mVariant]), 1, -1);
-    UpdateClsnPosAndRot();
-    mMeshCollider.SetFile(dBgW_Kc::LoadFile(*sUdliftCollisionFiles[mVariant]), mClsnMat, UDLIFT_CLSN_SCALE,
-                          mAngle.y, *sUdliftClpsBlocks[mVariant]);
-    mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
-    mMeshCollider.SetStoodOnCallback((::StoodOnCallback)&daUdlift_c::OnMeshClsnTouch);
-    mRider = 0;
-    mState = STATE_WAIT;
+    m_model.set_file(dExtSimpleModel_c::load_file(*s_udlift_model_files[m_variant]), 1, -1);
+    update_clsn_pos_and_rot();
+    m_mesh_collider.set_file(dBgW_Kc::load_file(*s_udlift_collision_files[m_variant]), m_clsn_mat, UDLIFT_CLSN_SCALE,
+                          m_angle.y, *s_udlift_clps_blocks[m_variant]);
+    m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_with_transform);
+    m_mesh_collider.set_stood_on_callback((::StoodOnCallback)&daUdlift_c::on_mesh_clsn_touch);
+    m_rider = 0;
+    m_state = STATE_WAIT;
 
-    if (mMode == UDLIFT_MODE_UNUSED)
-        mTopY = mPos.y + ((u16)mPrevAngle.z << 12);
+    if (m_mode == UDLIFT_MODE_UNUSED)
+        m_top_y = m_pos.y + ((u16)m_prev_angle.z << 12);
     else
-        mTopY = mPos.y;
-    mBottomY = mTopY - ((u16)mPrevAngle.x << 12);
-    mMiddleY = (mTopY + mBottomY) / 2;
-    mIsAtBottom = 0;
-    mIsArmed = 1;
-    mIsRidden = 0;
-    mSoundHandle = 0;
+        m_top_y = m_pos.y;
+    m_bottom_y = m_top_y - ((u16)m_prev_angle.x << 12);
+    m_middle_y = (m_top_y + m_bottom_y) / 2;
+    m_is_at_bottom = 0;
+    m_is_armed = 1;
+    m_is_ridden = 0;
+    m_sound_handle = 0;
     return 1;
 }
 
 int daUdlift_c::Behavior()
 {
-    int oldState;
+    int old_state;
 
-    mClosestPlayer = ClosestPlayer();
-    oldState = mState;
-    (this->*sUdliftStates[oldState])();
-    mStateTimer += 1;
-    if (oldState != mState)
-        mStateTimer = 0;
+    m_closest_player = closest_player();
+    old_state = m_state;
+    (this->*s_udlift_states[old_state])();
+    m_state_timer += 1;
+    if (old_state != m_state)
+        m_state_timer = 0;
 
-    UpdateModelPosAndRotY();
-    if (IsClsnInRange(0, 0) != 0)
-        UpdateClsnPosAndRot();
+    update_model_pos_and_rot_y();
+    if (is_clsn_in_range(0, 0) != 0)
+        update_clsn_pos_and_rot();
 
-    if (mState == STATE_WAIT || mState == STATE_STOP || mState == STATE_STOP_AT_BOTTOM) {
-        if (mRider != 0 && mRider->IsInAir() == 0 && mIsRidden == 0) {
-            mRider = 0;
-            mIsArmed = 1;
+    if (m_state == STATE_WAIT || m_state == STATE_STOP || m_state == STATE_STOP_AT_BOTTOM) {
+        if (m_rider != 0 && m_rider->is_in_air() == 0 && m_is_ridden == 0) {
+            m_rider = 0;
+            m_is_armed = 1;
         }
     }
-    mIsRidden = 0;
-    if (mClosestPlayer != 0)
-        mPlayerPosY = mClosestPlayer->mPos.y;
+    m_is_ridden = 0;
+    if (m_closest_player != 0)
+        m_player_pos_y = m_closest_player->m_pos.y;
     return 1;
 }
 
 int daUdlift_c::Render()
 {
-    mModel.Render(0);
+    m_model.Render(0);
     return 1;
 }
 
-int daUdlift_c::CleanupResources()
+int daUdlift_c::cleanup_resources()
 {
-    if (mMeshCollider.IsEnabled())
-        mMeshCollider.Disable();
+    if (m_mesh_collider.is_enabled())
+        m_mesh_collider.disable();
 
-    sUdliftModelFiles[mVariant]->Release();
-    sUdliftCollisionFiles[mVariant]->Release();
+    s_udlift_model_files[m_variant]->Release();
+    s_udlift_collision_files[m_variant]->Release();
     return 1;
 }
 
-void daUdlift_c::StateWait()
+void daUdlift_c::state_wait()
 {
     daPly_c *player;
-    int middleY;
+    int middle_y;
 
-    if (mIsAtBottom == 0) {
-        if (mRider != 0 && mIsArmed == 1) {
-            mState = STATE_MOVE_DOWN;
-            mIsArmed = 0;
+    if (m_is_at_bottom == 0) {
+        if (m_rider != 0 && m_is_armed == 1) {
+            m_state = STATE_MOVE_DOWN;
+            m_is_armed = 0;
             return;
         }
-        player = mClosestPlayer;
+        player = m_closest_player;
         if (player == 0)
             return;
-        middleY = mMiddleY;
-        if (player->mPos.y > middleY)
+        middle_y = m_middle_y;
+        if (player->m_pos.y > middle_y)
             return;
-        if (IsActorID(this, RC_RIFT02))
+        if (is_actor_id(this, RC_RIFT02))
             return;
-        if (mPlayerPosY > middleY) {
-            mPos.y = mBottomY;
-            mIsAtBottom = 1;
+        if (m_player_pos_y > middle_y) {
+            m_pos.y = m_bottom_y;
+            m_is_at_bottom = 1;
         } else {
-            mState = STATE_MOVE_DOWN;
+            m_state = STATE_MOVE_DOWN;
         }
         return;
     }
 
-    if (mRider != 0 && mIsArmed == 1) {
-        mState = STATE_MOVE_UP;
-        mIsArmed = 0;
+    if (m_rider != 0 && m_is_armed == 1) {
+        m_state = STATE_MOVE_UP;
+        m_is_armed = 0;
         return;
     }
-    player = mClosestPlayer;
+    player = m_closest_player;
     if (player == 0)
         return;
-    middleY = mMiddleY;
-    if (player->mPos.y < middleY)
+    middle_y = m_middle_y;
+    if (player->m_pos.y < middle_y)
         return;
-    if (mPlayerPosY < middleY) {
-        mPos.y = mTopY;
-        mIsAtBottom = 0;
+    if (m_player_pos_y < middle_y) {
+        m_pos.y = m_top_y;
+        m_is_at_bottom = 0;
     } else {
-        mState = STATE_MOVE_UP;
+        m_state = STATE_MOVE_UP;
     }
 }
 
-void daUdlift_c::StateMoveUp()
+void daUdlift_c::state_move_up()
 {
-    Vector3 &camPos = mCamSpacePos;
-    mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_MOVE, camPos, 0);
-    ApproachLinear(mSpeed.y, UDLIFT_TOP_SPEED, UDLIFT_ACCEL);
-    mPos.y += mSpeed.y;
-    if (mPos.y < mTopY)
+    Vector3 &camPos = m_cam_space_pos;
+    m_sound_handle = Sound::play_long(m_sound_handle, NCS_SEQARC_SCENE, NCS_SE_SCL_MOVE, camPos, 0);
+    approach_linear(m_speed.y, UDLIFT_TOP_SPEED, UDLIFT_ACCEL);
+    m_pos.y += m_speed.y;
+    if (m_pos.y < m_top_y)
         return;
-    mPos.y = mTopY;
-    mIsAtBottom = 0;
+    m_pos.y = m_top_y;
+    m_is_at_bottom = 0;
 
-    if (mMode != UDLIFT_MODE_FOLLOW) {
-        mState = STATE_STOP;
+    if (m_mode != UDLIFT_MODE_FOLLOW) {
+        m_state = STATE_STOP;
         return;
     }
-    if (mClosestPlayer != 0 && mClosestPlayer->mPos.y <= mMiddleY) {
-        mState = STATE_MOVE_DOWN;
+    if (m_closest_player != 0 && m_closest_player->m_pos.y <= m_middle_y) {
+        m_state = STATE_MOVE_DOWN;
         return;
     }
-    mState = STATE_STOP;
+    m_state = STATE_STOP;
 }
 
-void daUdlift_c::StateMoveDown()
+void daUdlift_c::state_move_down()
 {
-    mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_MOVE, mCamSpacePos, 0);
+    m_sound_handle = Sound::play_long(m_sound_handle, NCS_SEQARC_SCENE, NCS_SE_SCL_MOVE, m_cam_space_pos, 0);
 
-    if (mStateTimer == 0 && IsActorID(this, UDLIFT))
-        Sound::PlayBank3(NCS_SE_SCT_METALBALL_BOUND, mCamSpacePos);
+    if (m_state_timer == 0 && is_actor_id(this, UDLIFT))
+        Sound::play_bank3(NCS_SE_SCT_METALBALL_BOUND, m_cam_space_pos);
 
-    ApproachLinear(mSpeed.y, -UDLIFT_TOP_SPEED, -UDLIFT_ACCEL);
-    mPos.y += mSpeed.y;
-    if (mPos.y > mBottomY)
+    approach_linear(m_speed.y, -UDLIFT_TOP_SPEED, -UDLIFT_ACCEL);
+    m_pos.y += m_speed.y;
+    if (m_pos.y > m_bottom_y)
         return;
-    mPos.y = mBottomY;
-    mIsAtBottom = 1;
+    m_pos.y = m_bottom_y;
+    m_is_at_bottom = 1;
 
-    if (mMode == UDLIFT_MODE_PARK_BOTTOM) {
-        mState = STATE_STOP_AT_BOTTOM;
+    if (m_mode == UDLIFT_MODE_PARK_BOTTOM) {
+        m_state = STATE_STOP_AT_BOTTOM;
         return;
     }
-    if (mMode == UDLIFT_MODE_UNUSED) {
-        mState = STATE_STOP;
+    if (m_mode == UDLIFT_MODE_UNUSED) {
+        m_state = STATE_STOP;
         return;
     }
-    if (mClosestPlayer != 0 && mClosestPlayer->mPos.y >= mMiddleY) {
-        mState = STATE_MOVE_UP;
+    if (m_closest_player != 0 && m_closest_player->m_pos.y >= m_middle_y) {
+        m_state = STATE_MOVE_UP;
         return;
     }
-    mState = STATE_STOP;
+    m_state = STATE_STOP;
 }
 
-void daUdlift_c::StateStopAtBottom()
+void daUdlift_c::state_stop_at_bottom()
 {
-    mSpeed.y = 0;
-    if (mStateTimer == 0) {
-        Vector3 &camPos = mCamSpacePos;
-        Sound::PlayBank3(NCS_SE_SCT_LIFT_STOP, camPos);
+    m_speed.y = 0;
+    if (m_state_timer == 0) {
+        Vector3 &camPos = m_cam_space_pos;
+        Sound::play_bank3(NCS_SE_SCT_LIFT_STOP, camPos);
         Vector3 pos;
-        pos.x = mPos.x;
-        pos.y = mPos.y;
-        pos.z = mPos.z;
-        Earthquake(pos, UDLIFT_QUAKE_STRENGTH);
+        pos.x = m_pos.x;
+        pos.y = m_pos.y;
+        pos.z = m_pos.z;
+        earthquake(pos, UDLIFT_QUAKE_STRENGTH);
     }
-    if (mIsArmed == 1)
-        mState = STATE_MOVE_UP;
+    if (m_is_armed == 1)
+        m_state = STATE_MOVE_UP;
 }
 
-void daUdlift_c::StateStop()
+void daUdlift_c::state_stop()
 {
-    mSpeed.y = 0;
-    if (mStateTimer == 0) {
-        Vector3 &camPos = mCamSpacePos;
-        Sound::PlayBank3(NCS_SE_SCT_LIFT_STOP, camPos);
+    m_speed.y = 0;
+    if (m_state_timer == 0) {
+        Vector3 &camPos = m_cam_space_pos;
+        Sound::play_bank3(NCS_SE_SCT_LIFT_STOP, camPos);
         Vector3 pos;
-        pos.x = mPos.x;
-        pos.y = mPos.y;
-        pos.z = mPos.z;
-        Earthquake(pos, UDLIFT_QUAKE_STRENGTH);
+        pos.x = m_pos.x;
+        pos.y = m_pos.y;
+        pos.z = m_pos.z;
+        earthquake(pos, UDLIFT_QUAKE_STRENGTH);
     }
-    if (mIsArmed == 1)
-        mState = STATE_WAIT;
+    if (m_is_armed == 1)
+        m_state = STATE_WAIT;
 }
 
-ModelFile gThLiftModelFile(ASSET_TH_LIFT_BMD);
-ModelFile gCvUdLiftModelFile(ASSET_CV_UD_LIFT_BMD);
-ModelFile gRcRift02ModelFile(ASSET_RC_RIFT02_BMD);
-ClsnFile gThLiftCollisionFile(ASSET_TH_LIFT_KCL);
-ClsnFile gCvUdLiftCollisionFile(ASSET_CV_UD_LIFT_KCL);
-ClsnFile gRcRift02CollisionFile(ASSET_RC_RIFT02_KCL);
-State sUdliftStates[6] = {
-    &daUdlift_c::StateWait, &daUdlift_c::StateMoveUp,       &daUdlift_c::StateMoveDown,
-    &daUdlift_c::StateStop, &daUdlift_c::StateStopAtBottom,
+ModelFile g_th_lift_model_file(ASSET_TH_LIFT_BMD);
+ModelFile g_cv_ud_lift_model_file(ASSET_CV_UD_LIFT_BMD);
+ModelFile g_rc_rift02_model_file(ASSET_RC_RIFT02_BMD);
+ClsnFile g_th_lift_collision_file(ASSET_TH_LIFT_KCL);
+ClsnFile g_cv_ud_lift_collision_file(ASSET_CV_UD_LIFT_KCL);
+ClsnFile g_rc_rift02_collision_file(ASSET_RC_RIFT02_KCL);
+State s_udlift_states[6] = {
+    &daUdlift_c::state_wait, &daUdlift_c::state_move_up,       &daUdlift_c::state_move_down,
+    &daUdlift_c::state_stop, &daUdlift_c::state_stop_at_bottom,
 };

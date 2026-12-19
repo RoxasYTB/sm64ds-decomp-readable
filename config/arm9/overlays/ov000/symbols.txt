@@ -1,4 +1,4 @@
-InitializeAssetHandleTable kind:function(arm,size=0xa8) addr:0x020aa420
+initialize_asset_handle_table kind:function(arm,size=0xa8) addr:0x020aa420
 sPath_MG_ringB_bmd kind:data(any) addr:0x020aa4e0 local
 sPath_MG_ringC_bmd kind:data(any) addr:0x020aa4f0 local
 sPath_MG_ringA_bmd kind:data(any) addr:0x020aa500 local
@@ -2057,4 +2057,4 @@ sPath_data_2D_cad_EUR_d_2d_scenario_player_select_course_number_BG_F_ncg_bin kin
 sPath_data_2D_cad_EUR_d_2d_scenario_player_select_course_number_BG_G_ncg_bin kind:data(any) addr:0x020bd3e0 local
 sPath_data_2D_cad_EUR_d_2d_scenario_player_select_course_number_BG_I_ncg_bin kind:data(any) addr:0x020bd428 local
 sPath_data_2D_cad_EUR_d_2d_scenario_player_select_course_number_BG_S_ncg_bin kind:data(any) addr:0x020bd470 local
-sAssetPaths kind:data(any) addr:0x020bd4b8 local
+s_asset_paths kind:data(any) addr:0x020bd4b8 local

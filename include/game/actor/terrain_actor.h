@@ -12,31 +12,31 @@ struct player_;
 #include "engine/collision/terrain_mesh_moving.h"
 
 struct dBgActor_c : dActor_c {
-    dExtSimpleModel_c mModel;
-    dBgW_KcMbg mMeshCollider;
+    dExtSimpleModel_c m_model;
+    dBgW_KcMbg m_mesh_collider;
 
-    Matrix4x3 mClsnMat;
+    Matrix4x3 m_clsn_mat;
 
-    u8 mMegaKnockback;
-    u8 mMegaKnockbackTimer;
+    u8 m_mega_knockback;
+    u8 m_mega_knockback_timer;
 
     virtual ~dBgActor_c() {}
 
-    virtual void Kill();
+    virtual void kill();
 
     dBgActor_c();
 
-    void KillByMegaChar(daPly_c &player_);
-    void UpdateModelMatrixAboutPivot(int);
-    void UpdateClsnPosAndRot();
-    void UpdateModelPosAndRotY();
+    void kill_by_mega_char(daPly_c &player_);
+    void update_model_matrix_about_pivot(int);
+    void update_clsn_pos_and_rot();
+    void update_model_pos_and_rot_y();
 
-    int IsClsnInRange(fx32, fx32);
-    int IsClsnInRangeOnScreen(fx32, fx32);
+    int is_clsn_in_range(fx32, fx32);
+    int is_clsn_in_range_on_screen(fx32, fx32);
 
-    int UpdateKillByMegaChar(s16 a, s16 b, s16 c, fx32 d);
+    int update_kill_by_mega_char(s16 a, s16 b, s16 c, fx32 d);
 };
 
-typedef char dBgActor_c_size_must_be_0x320[sizeof(dBgActor_c) == 0x320 ? 1 : -1];
+typedef char DBgActorCSizeMustBe0x320[sizeof(dBgActor_c) == 0x320 ? 1 : -1];
 
 #endif

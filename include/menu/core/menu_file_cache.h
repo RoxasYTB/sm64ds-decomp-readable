@@ -8,16 +8,16 @@
 extern "C" {
 #endif
 
-extern const u16 gFileCacheFileIds[FILE_CACHE_SLOT_COUNT];
+extern const u16 g_file_cache_file_ids[FILE_CACHE_SLOT_COUNT];
 
-void *FileCache_Get(int idx);
-void FileCache_Release(int idx);
+void *file_cache_get(int idx);
+void file_cache_release(int idx);
 
 #ifdef __cplusplus
 }
 #endif
 
-void FileCache_Init(int load, int release);
-void FileCache_ReleaseAll(void);
+void file_cache_init(int load, int release);
+void file_cache_release_all(void);
 
 #endif

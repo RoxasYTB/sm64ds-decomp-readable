@@ -6,10 +6,10 @@
 
 struct daObjRc_Dorifu_c : daObjDorifu_c {
     virtual ~daObjRc_Dorifu_c() {}
-    int CleanupResources();
-    int InitResources();
+    int cleanup_resources();
+    int init_resources();
 };
 
-typedef char daObjRc_Dorifu_c_size_must_be_0xdcc[sizeof(daObjRc_Dorifu_c) == 0xdcc ? 1 : -1];
+typedef char DaObjRcDorifuCSizeMustBe0xdcc[sizeof(daObjRc_Dorifu_c) == 0xdcc ? 1 : -1];
 
 #endif

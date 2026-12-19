@@ -9,27 +9,27 @@
 #include "menu/core/menu_effects.h"
 #include "menu/core/menu_screen_fade.h"
 
-void FileSelect_Enter(void) {
+void file_select_enter(void) {
     Ov007BgLayer **layers;
     Ov007BgLayer *layer;
-    gMenuWork->callback(MENU_CMD_PLAY_FILE_SELECT_MUSIC);
-    FigureScene_Destroy();
-    MenuEffect_RemoveAll();
-    Menu_LoadScreenSet(MENU_SET_FILE_SELECT);
-    Menu_ShowBgLayerSet(MENU_BGSET_FILE_SELECT);
-    Menu_SetupScene3D(SCENE3D_MESH_BACKDROP);
-    RequestScreenFade(SCREEN_FADE_FROM_WHITE, SCREEN_FADE_FORWARD, 0);
-    FileSelect_CountStars();
-    layers = gMenuWork->display->bgLayers;
+    g_menu_work->callback(MENU_CMD_PLAY_FILE_SELECT_MUSIC);
+    figure_scene_destroy();
+    menu_effect_remove_all();
+    menu_load_screen_set(MENU_SET_FILE_SELECT);
+    menu_show_bg_layer_set(MENU_BGSET_FILE_SELECT);
+    menu_setup_scene3_d(SCENE3D_MESH_BACKDROP);
+    request_screen_fade(SCREEN_FADE_FROM_WHITE, SCREEN_FADE_FORWARD, 0);
+    file_select_count_stars();
+    layers = g_menu_work->display->bg_layers;
     layer = layers[LAYER_SLOT_MAIN_TEXT];
-    layer->scrollX = 0;
-    layer->scrollY = 0;
-    layer->fineScrollY = 0;
-    layer->fineScrollX = layer->fineScrollY;
+    layer->scroll_x = 0;
+    layer->scroll_y = 0;
+    layer->fine_scroll_y = 0;
+    layer->fine_scroll_x = layer->fine_scroll_y;
     layer = layers[LAYER_SLOT_SUB_TEXT];
-    layer->scrollX = 0;
-    layer->scrollY = 0;
-    layer->fineScrollY = 0;
-    layer->fineScrollX = layer->fineScrollY;
-    InputLock_Clear(0);
+    layer->scroll_x = 0;
+    layer->scroll_y = 0;
+    layer->fine_scroll_y = 0;
+    layer->fine_scroll_x = layer->fine_scroll_y;
+    input_lock_clear(0);
 }

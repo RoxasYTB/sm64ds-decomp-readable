@@ -11,76 +11,76 @@
 struct HolheiState;
 
 struct daHolhei_c : dEnemyBase_c {
-    dCcAc_c     mdCc_c;
-    dBgCh_Actr  mMeshClsn;
-    dExtAnmModel_c mModel;
+    dCcAc_c     md_cc_c;
+    dBgCh_Actr  m_mesh_clsn;
+    dExtAnmModel_c m_model;
 
-    HolheiState *mState;
-    dExtShadowModel_c mShadowModel;
+    HolheiState *m_state;
+    dExtShadowModel_c m_shadow_model;
 
-    Matrix4x3   mShadowMtx;
-    Vector3 mHomePos;
-    Vector3 mChasePos;
+    Matrix4x3   m_shadow_mtx;
+    Vector3 m_home_pos;
+    Vector3 m_chase_pos;
 
-    s32         mPrevPosX;
-    s32         mPrevPosY;
-    s32         mPrevPosZ;
-    u8          mEdgeStop;
-    u8          mGrabAnim;
-    u16         mTurnWait;
+    s32         m_prev_pos_x;
+    s32         m_prev_pos_y;
+    s32         m_prev_pos_z;
+    u8          m_edge_stop;
+    u8          m_grab_anim;
+    u16         m_turn_wait;
 
-    u16         mChaseCooldown;
+    u16         m_chase_cooldown;
     u8          pad_3ea[2];
-    u32         mMoveSound;
-    s32         mChargeStep;
-    s16         mTargetAngY;
+    u32         m_move_sound;
+    s32         m_charge_step;
+    s16         m_target_ang_y;
     u8          pad_3f6[2];
 
-    daPly_c *mHeld;
+    daPly_c *m_held;
 
-    Matrix4x3   mHoldMtx;
+    Matrix4x3   m_hold_mtx;
 
-    Vector3 mCarryOffs;
+    Vector3 m_carry_offs;
 
     virtual ~daHolhei_c() {}
 
-    virtual s32 OnAimedAtWithEgg();
+    virtual s32 on_aimed_at_with_egg();
 
     int Behavior();
-    int CleanupResources();
-    int InitResources();
-    void OnPendingDestroy();
+    int cleanup_resources();
+    int init_resources();
+    void on_pending_destroy();
     int Render();
 
-    int St_Throw_Main();
-    int St_Throw_Init();
-    int St_LiftLoop_Main();
-    int St_LiftLoop_Init();
-    int St_Lift_Main();
-    int St_Lift_Init();
-    int St_Thrown_Main();
-    int St_Thrown_Init();
-    int St_Grabbed_Main();
-    int St_Grabbed_Init();
-    int St_Charge_Main();
-    int St_Charge_Init();
-    int St_SlopeTurn_Main();
-    int St_SlopeTurn_Init();
-    int St_WallTurn_Main();
-    int St_WallTurn_Init();
-    int St_Walk_Main();
-    int St_Walk_Init();
-    int St_TurnHome_Main();
-    int St_TurnHome_Init();
-    int ChangeState(HolheiState *);
-    void UpdateHeldShadow();
-    void UpdateShadow();
-    void HandleCylinderHit();
-    int ClassifyObstruction();
-    void BuildHoldMatrix();
-    void HomeCarryOffset();
+    int st_throw_main();
+    int st_throw_init();
+    int st_lift_loop_main();
+    int st_lift_loop_init();
+    int st_lift_main();
+    int st_lift_init();
+    int st_thrown_main();
+    int st_thrown_init();
+    int st_grabbed_main();
+    int st_grabbed_init();
+    int st_charge_main();
+    int st_charge_init();
+    int st_slope_turn_main();
+    int st_slope_turn_init();
+    int st_wall_turn_main();
+    int st_wall_turn_init();
+    int st_walk_main();
+    int st_walk_init();
+    int st_turn_home_main();
+    int st_turn_home_init();
+    int change_state(HolheiState *);
+    void update_held_shadow();
+    void update_shadow();
+    void handle_cylinder_hit();
+    int classify_obstruction();
+    void build_hold_matrix();
+    void home_carry_offset();
 };
 
-typedef char daHolhei_c_size_must_be_0x438[sizeof(daHolhei_c) == 0x438 ? 1 : -1];
+typedef char DaHolheiCSizeMustBe0x438[sizeof(daHolhei_c) == 0x438 ? 1 : -1];
 
 #endif

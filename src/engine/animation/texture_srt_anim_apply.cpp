@@ -7,43 +7,43 @@
 
 struct MaterialState {
     char pad_00[8];
-    fx32 texScaleS;
-    fx32 texScaleT;
-    u16 texRotation;
+    fx32 tex_scale_s;
+    fx32 tex_scale_t;
+    u16 tex_rotation;
     u16 pad_12;
-    fx32 texTransS;
-    fx32 texTransT;
+    fx32 tex_trans_s;
+    fx32 tex_trans_t;
     char pad_1c[0x30 - 0x1c];
 };
 
-void BTA_ApplyFrame(struct ModelComponents *model, BTA_File *file, int frame) {
+void bta_apply_frame(struct ModelComponents *model, BTAFile *file, int frame) {
     int i;
-    for (i = 0; i < file->numMaterialRecords; i++) {
-        BTAMaterialRecord *rec = &file->materialRecords[i];
+    for (i = 0; i < file->num_material_records; i++) {
+        BTAMaterialRecord *rec = &file->material_records[i];
         struct MaterialState *mat;
-        if (rec->materialId == BTA_NO_MATERIAL)
+        if (rec->material_id == BTA_NO_MATERIAL)
             OS_Terminate();
-        mat = &((struct MaterialState *)model->materials)[rec->materialId];
-        model->SetMaterialTexCoordGen(1, rec->materialId);
-        if (rec->scaleS.numKeys == 1)
-            mat->texScaleS = file->keyScales[rec->scaleS.firstKey];
+        mat = &((struct MaterialState *)model->materials)[rec->material_id];
+        model->set_material_tex_coord_gen(1, rec->material_id);
+        if (rec->scale_s.num_keys == 1)
+            mat->tex_scale_s = file->key_scales[rec->scale_s.first_key];
         else
-            mat->texScaleS = file->keyScales[rec->scaleS.firstKey + frame];
-        if (rec->scaleT.numKeys == 1)
-            mat->texScaleT = file->keyScales[rec->scaleT.firstKey];
+            mat->tex_scale_s = file->key_scales[rec->scale_s.first_key + frame];
+        if (rec->scale_t.num_keys == 1)
+            mat->tex_scale_t = file->key_scales[rec->scale_t.first_key];
         else
-            mat->texScaleT = file->keyScales[rec->scaleT.firstKey + frame];
-        if (rec->rotation.numKeys == 1)
-            mat->texRotation = file->keyRotations[rec->rotation.firstKey];
+            mat->tex_scale_t = file->key_scales[rec->scale_t.first_key + frame];
+        if (rec->rotation.num_keys == 1)
+            mat->tex_rotation = file->key_rotations[rec->rotation.first_key];
         else
-            mat->texRotation = file->keyRotations[rec->rotation.firstKey + frame];
-        if (rec->transS.numKeys == 1)
-            mat->texTransS = file->keyTranslations[rec->transS.firstKey];
+            mat->tex_rotation = file->key_rotations[rec->rotation.first_key + frame];
+        if (rec->trans_s.num_keys == 1)
+            mat->tex_trans_s = file->key_translations[rec->trans_s.first_key];
         else
-            mat->texTransS = file->keyTranslations[rec->transS.firstKey + frame];
-        if (rec->transT.numKeys == 1)
-            mat->texTransT = file->keyTranslations[rec->transT.firstKey];
+            mat->tex_trans_s = file->key_translations[rec->trans_s.first_key + frame];
+        if (rec->trans_t.num_keys == 1)
+            mat->tex_trans_t = file->key_translations[rec->trans_t.first_key];
         else
-            mat->texTransT = file->keyTranslations[rec->transT.firstKey + frame];
+            mat->tex_trans_t = file->key_translations[rec->trans_t.first_key + frame];
     }
 }

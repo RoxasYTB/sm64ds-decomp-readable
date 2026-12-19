@@ -1,4 +1,4 @@
-enum daObjMarioCap_c_AssetId {
+enum DaObjMarioCapCAssetId {
     ASSET_MARIO_CAP_ED_L_CAP_OFF_BCA = 0x0476,
     ASSET_MARIO_CAP_ED_L_CAP_OFF_WAIT_BCA = 0x0477,
     ASSET_MARIO_CAP_ED_M_CAP_OFF_BCA = 0x0478,
@@ -58,26 +58,26 @@ enum daObjMarioCap_c_AssetId {
 #define MFLAG_YOSHI_MOUTH_A 0x20000
 #define MFLAG_YOSHI_MOUTH_B 0x40000
 
-typedef int (daObjMarioCap_c::*McapStatePmf)();
-struct McapStateRec { McapStatePmf enter; McapStatePmf exec; };
+typedef int (daObjMarioCap_c::*mcap_state_pmf)();
+struct McapStateRec { mcap_state_pmf enter; mcap_state_pmf exec; };
 
 struct CapStateSelf {};
-typedef void (CapStateSelf::*CapStatePmf)();
+typedef void (CapStateSelf::*cap_state_pmf)();
 struct CapStateRec {
-    CapStatePmf enter;
-    CapStatePmf fn;
+    cap_state_pmf enter;
+    cap_state_pmf fn;
 };
 
 struct CapEnterSelf;
-typedef int (CapEnterSelf::*CapEnterPmf)();
+typedef int (CapEnterSelf::*cap_enter_pmf)();
 struct CapEnterSelf {};
 
-struct Flags3eb {
+struct Flags3Eb {
     u8 bank : 1;
     u8 real : 1;
 };
 
-#define CAP_TIMER(cap) ((cap)->mStateTimer)
+#define CAP_TIMER(cap) ((cap)->m_state_timer)
 
 #define CAP_PARAM_TYPE_MASK 0xff
 #define CAP_ICON_NONE 0xff
@@ -117,63 +117,63 @@ struct Flags3eb {
 
 enum {
     kActorPlayer = 0xbf,
-    kActorMarioCap = 0x10d,
-    kActor1UpLogo = 0x14b
+    ACTOR_MARIO_CAP = 0x10d,
+    ACTOR1_UP_LOGO = 0x14b
 };
 
-enum { kSfx1Up = 0x6e };
+enum { SFX1_UP = 0x6e };
 
 enum {
-    kClsnSizeSmall = 0x1e000,
-    kClsnSizeLarge = 0x32000,
-    kClipFar = 0x1000000
+    CLSN_SIZE_SMALL = 0x1e000,
+    CLSN_SIZE_LARGE = 0x32000,
+    CLIP_FAR = 0x1000000
 };
 
 extern "C" {
-extern int gLevelMinY;
-extern u8 gGameMode;
+extern int g_level_min_y;
+extern u8 g_game_mode;
 
-extern AnimFile gMarioCapEdWCapOffWaitAnimationFile, gMarioCapEdLCapOffAnimationFile;
-extern AnimFile gMarioCapEdLCapOffWaitAnimationFile, gMarioCapEdMKissToPoseAnimationFile;
-extern AnimFile gMarioCapEdWCapOffAnimationFile, gMarioCapEdMCapOffAnimationFile;
-extern AnimFile gMarioCapPutonAnimationFile, gMarioCapPutonTrueAnimationFile;
-extern AnimFile gMarioCapEdMCapOffWaitAnimationFile, gMarioCapMFirstChangeAnimationFile;
-extern AnimFile gMarioCapWFirstChangeAnimationFile, gMarioCapEdMKissWaitAnimationFile;
-extern AnimFile gMarioCapLFirstChangeAnimationFile;
+extern AnimFile g_mario_cap_ed_w_cap_off_wait_animation_file, g_mario_cap_ed_l_cap_off_animation_file;
+extern AnimFile g_mario_cap_ed_l_cap_off_wait_animation_file, g_mario_cap_ed_m_kiss_to_pose_animation_file;
+extern AnimFile g_mario_cap_ed_w_cap_off_animation_file, g_mario_cap_ed_m_cap_off_animation_file;
+extern AnimFile g_mario_cap_puton_animation_file, g_mario_cap_puton_true_animation_file;
+extern AnimFile g_mario_cap_ed_m_cap_off_wait_animation_file, g_mario_cap_m_first_change_animation_file;
+extern AnimFile g_mario_cap_w_first_change_animation_file, g_mario_cap_ed_m_kiss_wait_animation_file;
+extern AnimFile g_mario_cap_l_first_change_animation_file;
 
-extern McapStateRec sMarioCapTouchWaitState, sMarioCapFallState;
-extern McapStateRec sMarioCapTimedWait2State, sMarioCapSlideState;
-extern McapStateRec sMarioCapDormantState, sMarioCapTakenState;
-extern McapStateRec sMarioCapWaitState, sMarioCapAnimState;
-extern McapStateRec sMarioCapTimedWaitState;
+extern McapStateRec s_mario_cap_touch_wait_state, s_mario_cap_fall_state;
+extern McapStateRec s_mario_cap_timed_wait2_state, s_mario_cap_slide_state;
+extern McapStateRec s_mario_cap_dormant_state, s_mario_cap_taken_state;
+extern McapStateRec s_mario_cap_wait_state, s_mario_cap_anim_state;
+extern McapStateRec s_mario_cap_timed_wait_state;
 
-extern SharedFilePtr *const sMarioCapFirstChangeAnimationFiles[];
-extern SharedFilePtr *const sMarioCapModelFiles[];
-extern SharedFilePtr *const sMarioCapEndingCapOffAnimationFiles[];
-extern SharedFilePtr *const sMarioCapEndingCapOffWaitAnimationFiles[];
-extern ModelFile gMarioCapModelFile;
-extern ModelFile gLuigiCapModelFile;
-extern ModelFile gWarioCapModelFile;
+extern SharedFilePtr *const s_mario_cap_first_change_animation_files[];
+extern SharedFilePtr *const s_mario_cap_model_files[];
+extern SharedFilePtr *const s_mario_cap_ending_cap_off_animation_files[];
+extern SharedFilePtr *const s_mario_cap_ending_cap_off_wait_animation_files[];
+extern ModelFile g_mario_cap_model_file;
+extern ModelFile g_luigi_cap_model_file;
+extern ModelFile g_wario_cap_model_file;
 }
 
 static inline int IsVsMode(void) {
-    return gGameMode == GAME_MODE_VS;
+    return g_game_mode == GAME_MODE_VS;
 }
 
-static inline int IsInYoshiMouth(dActor_c *actor) {
-    return (actor->mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
+static inline int is_in_yoshi_mouth(dActor_c *actor) {
+    return (actor->m_flags & MFLAG_YOSHI_MOUTH_B) != 0;
 }
 
-void PlayerRegainCap(void);
+void player_regain_cap(void);
 
-int Slope_GetSlideLossFactor(int x);
+int slope_get_slide_loss_factor(int x);
 
-daObjMarioCap_c *daObjMarioCap_c_classInit(void) {
+daObjMarioCap_c *da_obj_mario_cap_c_class_init(void) {
     return new daObjMarioCap_c();
 }
 
-extern "C" SpawnInfo<daObjMarioCap_c> g_profile_OBJ_MARIO_CAP = {
-    daObjMarioCap_c_classInit,
+extern "C" SpawnInfo<daObjMarioCap_c> g_profile_obj_mario_cap = {
+    da_obj_mario_cap_c_class_init,
     0x010d,
     0x0061,
     0x00800002,
@@ -183,522 +183,522 @@ extern "C" SpawnInfo<daObjMarioCap_c> g_profile_OBJ_MARIO_CAP = {
     0x01000000,
 };
 
-inline u32 daObjMarioCap_c::GetParam1() const {
+inline u32 daObjMarioCap_c::get_param1() const {
     return param1;
 }
 
-int daObjMarioCap_c::InitResources()
+int daObjMarioCap_c::init_resources()
 {
     int flag;
     unsigned char v;
 
-    mType = param1 & CAP_PARAM_TYPE_MASK;
-    mModelIndex = (param1 >> OBJ_MARIO_CAP_MODEL_INDEX_PARAM_SHIFT) & OBJ_MARIO_CAP_MODEL_INDEX_PARAM_MASK;
-    mIconKind = (param1 >> OBJ_MARIO_CAP_ICON_KIND_PARAM_SHIFT) & OBJ_MARIO_CAP_ICON_KIND_PARAM_MASK;
+    m_type = param1 & CAP_PARAM_TYPE_MASK;
+    m_model_index = (param1 >> OBJ_MARIO_CAP_MODEL_INDEX_PARAM_SHIFT) & OBJ_MARIO_CAP_MODEL_INDEX_PARAM_MASK;
+    m_icon_kind = (param1 >> OBJ_MARIO_CAP_ICON_KIND_PARAM_SHIFT) & OBJ_MARIO_CAP_ICON_KIND_PARAM_MASK;
 
-    if (mType == CAP_TYPE_UNSET)
-        mType = 0;
+    if (m_type == CAP_TYPE_UNSET)
+        m_type = 0;
 
-    if (mModelIndex >= CAP_NUM_MODELS)
+    if (m_model_index >= CAP_NUM_MODELS)
         return 0;
 
-    if (mType == TYPE_SLIDE_TOUCH_B || mType == TYPE_RESPAWNING) {
-        if (mIconKind > CAP_MAX_ICON_KIND_WIDE)
-            mIconKind = 0;
+    if (m_type == TYPE_SLIDE_TOUCH_B || m_type == TYPE_RESPAWNING) {
+        if (m_icon_kind > CAP_MAX_ICON_KIND_WIDE)
+            m_icon_kind = 0;
     } else {
-        if (mIconKind > 1)
-            mIconKind = 0;
+        if (m_icon_kind > 1)
+            m_icon_kind = 0;
     }
 
-    switch (mType) {
+    switch (m_type) {
     case TYPE_FIRST_CHANGE:
-        dExtFrameCtrl_c::LoadFile(gMarioCapWFirstChangeAnimationFile);
-        dExtFrameCtrl_c::LoadFile(gMarioCapLFirstChangeAnimationFile);
-        dExtFrameCtrl_c::LoadFile(gMarioCapMFirstChangeAnimationFile);
+        dExtFrameCtrl_c::load_file(g_mario_cap_w_first_change_animation_file);
+        dExtFrameCtrl_c::load_file(g_mario_cap_l_first_change_animation_file);
+        dExtFrameCtrl_c::load_file(g_mario_cap_m_first_change_animation_file);
         break;
     case TYPE_ENDING_A:
     case TYPE_ENDING_B:
     case TYPE_ENDING_C:
-        dExtFrameCtrl_c::LoadFile(gMarioCapEdMCapOffAnimationFile);
-        dExtFrameCtrl_c::LoadFile(gMarioCapEdLCapOffAnimationFile);
-        dExtFrameCtrl_c::LoadFile(gMarioCapEdWCapOffAnimationFile);
-        dExtFrameCtrl_c::LoadFile(gMarioCapEdMCapOffWaitAnimationFile);
-        dExtFrameCtrl_c::LoadFile(gMarioCapEdLCapOffWaitAnimationFile);
-        dExtFrameCtrl_c::LoadFile(gMarioCapEdWCapOffWaitAnimationFile);
-        dExtFrameCtrl_c::LoadFile(gMarioCapEdMKissWaitAnimationFile);
-        dExtFrameCtrl_c::LoadFile(gMarioCapEdMKissToPoseAnimationFile);
+        dExtFrameCtrl_c::load_file(g_mario_cap_ed_m_cap_off_animation_file);
+        dExtFrameCtrl_c::load_file(g_mario_cap_ed_l_cap_off_animation_file);
+        dExtFrameCtrl_c::load_file(g_mario_cap_ed_w_cap_off_animation_file);
+        dExtFrameCtrl_c::load_file(g_mario_cap_ed_m_cap_off_wait_animation_file);
+        dExtFrameCtrl_c::load_file(g_mario_cap_ed_l_cap_off_wait_animation_file);
+        dExtFrameCtrl_c::load_file(g_mario_cap_ed_w_cap_off_wait_animation_file);
+        dExtFrameCtrl_c::load_file(g_mario_cap_ed_m_kiss_wait_animation_file);
+        dExtFrameCtrl_c::load_file(g_mario_cap_ed_m_kiss_to_pose_animation_file);
         break;
     case TYPE_SLIDE_TOUCH_A:
     case TYPE_SLIDE_TOUCH_B:
     case TYPE_SLIDE_SPAWNED:
     case TYPE_START_TAKEN:
     default:
-        dExtFrameCtrl_c::LoadFile(gMarioCapPutonAnimationFile);
-        dExtFrameCtrl_c::LoadFile(gMarioCapPutonTrueAnimationFile);
+        dExtFrameCtrl_c::load_file(g_mario_cap_puton_animation_file);
+        dExtFrameCtrl_c::load_file(g_mario_cap_puton_true_animation_file);
         break;
     }
 
-    SharedFilePtr *modelFile = sMarioCapModelFiles[mModelIndex];
-    if (mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(*modelFile), 1, -1) == 0)
+    SharedFilePtr *model_file = s_mario_cap_model_files[m_model_index];
+    if (m_anm_model.set_file(dExtSimpleModel_c::load_file(*model_file), 1, -1) == 0)
         return 0;
 
-    mShadowModel.InitCylinder();
+    m_shadow_model.init_cylinder();
 
-    mScale.x = FX32_ONE;
-    mScale.y = FX32_ONE;
-    mScale.z = FX32_ONE;
+    m_scale.x = FX32_ONE;
+    m_scale.y = FX32_ONE;
+    m_scale.z = FX32_ONE;
 
     flag = 0;
 
-    mdCcAc_c.Init(this, kClsnSizeSmall, kClsnSizeSmall, DCC_CHAR_MOVEMENT | DCC_PLAYER_INTERACT, 0);
-    mWithMeshClsn.Init(this, kClsnSizeSmall, FX32_CONST(22), 0, 0);
+    md_cc_ac_c.Init(this, CLSN_SIZE_SMALL, CLSN_SIZE_SMALL, DCC_CHAR_MOVEMENT | DCC_PLAYER_INTERACT, 0);
+    m_with_mesh_clsn.Init(this, CLSN_SIZE_SMALL, FX32_CONST(22), 0, 0);
 
-    mHomePos = mPos;
+    m_home_pos = m_pos;
 
-    mVertAccel = -FX32_CONST(1.0);
-    mTerminalVelocity = -FX32_CONST(30);
+    m_vert_accel = -FX32_CONST(1.0);
+    m_terminal_velocity = -FX32_CONST(30);
 
-    switch (mType) {
+    switch (m_type) {
     default:
         break;
     case TYPE_WAIT:
-        mdCcAc_c.vulnFlags |= DCC_YOSHI_TONGUE;
-        mIconKind = CAP_ICON_KIND_RESTING;
-        EnterState(&sMarioCapWaitState);
+        md_cc_ac_c.vuln_flags |= DCC_YOSHI_TONGUE;
+        m_icon_kind = CAP_ICON_KIND_RESTING;
+        enter_state(&s_mario_cap_wait_state);
         break;
     case TYPE_TIMED_WAIT:
-        mIconKind = CAP_ICON_NONE;
-        EnterState(&sMarioCapTimedWaitState);
+        m_icon_kind = CAP_ICON_NONE;
+        enter_state(&s_mario_cap_timed_wait_state);
         break;
     case TYPE_TOUCH_WAIT:
-        mdCcAc_c.vulnFlags |= DCC_YOSHI_TONGUE;
-        mIconKind = CAP_ICON_KIND_RESTING;
-        EnterState(&sMarioCapTouchWaitState);
+        md_cc_ac_c.vuln_flags |= DCC_YOSHI_TONGUE;
+        m_icon_kind = CAP_ICON_KIND_RESTING;
+        enter_state(&s_mario_cap_touch_wait_state);
         break;
     case TYPE_TIMED_WAIT2:
-        mIconKind = CAP_ICON_NONE;
-        EnterState(&sMarioCapTimedWait2State);
+        m_icon_kind = CAP_ICON_NONE;
+        enter_state(&s_mario_cap_timed_wait2_state);
         break;
     case TYPE_START_TAKEN:
-        mIconKind = CAP_ICON_NONE;
-        mPlayer = ClosestPlayer();
-        EnterState(&sMarioCapTakenState);
-        mTakenStep = 1;
+        m_icon_kind = CAP_ICON_NONE;
+        m_player = closest_player();
+        enter_state(&s_mario_cap_taken_state);
+        m_taken_step = 1;
         break;
     case TYPE_ENDING_A:
     case TYPE_ENDING_B:
     case TYPE_ENDING_C:
 
-        UpdateMatrix();
+        update_matrix();
     case TYPE_ANIM:
     case TYPE_FIRST_CHANGE:
-        mIconKind = CAP_ICON_NONE;
-        EnterState(&sMarioCapAnimState);
+        m_icon_kind = CAP_ICON_NONE;
+        enter_state(&s_mario_cap_anim_state);
         break;
     case TYPE_FALL:
-        mIconKind = CAP_ICON_KIND_RESTING;
-        EnterState(&sMarioCapFallState);
+        m_icon_kind = CAP_ICON_KIND_RESTING;
+        enter_state(&s_mario_cap_fall_state);
         break;
     case TYPE_DORMANT:
-        mIconKind = CAP_ICON_KIND_RESTING;
-        EnterState(&sMarioCapDormantState);
+        m_icon_kind = CAP_ICON_KIND_RESTING;
+        enter_state(&s_mario_cap_dormant_state);
         break;
     case TYPE_RESPAWNING_LARGE:
-        mIconKind = CAP_ICON_KIND_RESPAWNING_LARGE;
-        mdCcAc_c.radius = kClsnSizeLarge;
-        mdCcAc_c.height = kClsnSizeLarge;
-        param1 = GetParam1() - 0xa;
-        mType = TYPE_RESPAWNING;
-        EnterState(&sMarioCapSlideState);
+        m_icon_kind = CAP_ICON_KIND_RESPAWNING_LARGE;
+        md_cc_ac_c.radius = CLSN_SIZE_LARGE;
+        md_cc_ac_c.height = CLSN_SIZE_LARGE;
+        param1 = get_param1() - 0xa;
+        m_type = TYPE_RESPAWNING;
+        enter_state(&s_mario_cap_slide_state);
         break;
     case TYPE_SLIDE_TOUCH_B:
-        mdCcAc_c.radius = kClsnSizeLarge;
-        mdCcAc_c.height = kClsnSizeLarge;
+        md_cc_ac_c.radius = CLSN_SIZE_LARGE;
+        md_cc_ac_c.height = CLSN_SIZE_LARGE;
         flag = 1;
-        EnterState(&sMarioCapSlideState);
+        enter_state(&s_mario_cap_slide_state);
         break;
     case TYPE_VANISH_LUIGI_A:
     case TYPE_VANISH_LUIGI_B:
     case TYPE_METAL_WARIO_A:
     case TYPE_METAL_WARIO_B:
-        mIconKind = CAP_ICON_NONE;
-        mdCcAc_c.radius = kClsnSizeLarge;
-        mdCcAc_c.height = kClsnSizeLarge;
-        EnterState(&sMarioCapSlideState);
+        m_icon_kind = CAP_ICON_NONE;
+        md_cc_ac_c.radius = CLSN_SIZE_LARGE;
+        md_cc_ac_c.height = CLSN_SIZE_LARGE;
+        enter_state(&s_mario_cap_slide_state);
         break;
     case TYPE_SLIDE_TIMED:
     case TYPE_SLIDE_TIMED_LONG:
     case TYPE_SLIDE_SPAWNED:
-        mAreaId = -1;
+        m_area_id = -1;
     case TYPE_SLIDE_TOUCH_A:
-        mIconKind = CAP_ICON_KIND_SLIDING;
+        m_icon_kind = CAP_ICON_KIND_SLIDING;
     case TYPE_RESPAWNING:
-        mdCcAc_c.radius = kClsnSizeLarge;
-        mdCcAc_c.height = kClsnSizeLarge;
-        EnterState(&sMarioCapSlideState);
+        md_cc_ac_c.radius = CLSN_SIZE_LARGE;
+        md_cc_ac_c.height = CLSN_SIZE_LARGE;
+        enter_state(&s_mario_cap_slide_state);
         break;
     }
 
-    mAnmModel.speed = FX32_ONE;
+    m_anm_model.speed = FX32_ONE;
 
-    if (mIconKind != CAP_ICON_NONE) {
+    if (m_icon_kind != CAP_ICON_NONE) {
         if (flag != 0)
             v = 1;
         else
             v = 0;
-        mCapIcon.Link(this, mModelIndex & CAP_MODEL_INDEX_MASK, mIconKind, v);
+        m_cap_icon.Link(this, m_model_index & CAP_MODEL_INDEX_MASK, m_icon_kind, v);
     }
 
-    param1 = GetParam1() & OBJ_MARIO_CAP_PARAM1_PARAM_MASK;
+    param1 = get_param1() & OBJ_MARIO_CAP_PARAM1_PARAM_MASK;
     return 1;
 }
 
 int daObjMarioCap_c::Behavior()
 {
-    if (mIconKind != CAP_ICON_NONE) {
-        if (((Flags3eb *)&mCapIcon.mFlags)->real == 0) {
-            mDormant = 1;
-        } else if (mDormant == 1) {
-            mScale.x = 0;
-            mScale.y = 0;
-            mScale.z = 0;
-            mDormant = 0;
-            mPopScale = FX32_CONST(2.0);
-            mPopIn = 1;
-            mSpeed.y = FX32_CONST(15);
-            SmallPoofDust();
+    if (m_icon_kind != CAP_ICON_NONE) {
+        if (((Flags3Eb *)&m_cap_icon.m_flags)->real == 0) {
+            m_dormant = 1;
+        } else if (m_dormant == 1) {
+            m_scale.x = 0;
+            m_scale.y = 0;
+            m_scale.z = 0;
+            m_dormant = 0;
+            m_pop_scale = FX32_CONST(2.0);
+            m_pop_in = 1;
+            m_speed.y = FX32_CONST(15);
+            small_poof_dust();
         }
     }
 
-    if (mDormant == 1) {
+    if (m_dormant == 1) {
         return 1;
     }
 
-    if (mIconKind != CAP_ICON_NONE && mPopIn != 0) {
-        ApproachLinear(mPopScale, FX32_ONE, FX32_CONST(0.125));
-        ApproachLinear(mScale.x, mPopScale, FX32_CONST(0.25));
-        mScale.z = mScale.x;
-        mScale.y = mScale.z;
-        UpdatePos(&mdCcAc_c);
-        UpdateWMClsn(mWithMeshClsn, 0);
-        if (mWithMeshClsn.IsOnGround() != 0) {
-            if (mScale.x == FX32_ONE) {
-                mPopIn = 0;
+    if (m_icon_kind != CAP_ICON_NONE && m_pop_in != 0) {
+        approach_linear(m_pop_scale, FX32_ONE, FX32_CONST(0.125));
+        approach_linear(m_scale.x, m_pop_scale, FX32_CONST(0.25));
+        m_scale.z = m_scale.x;
+        m_scale.y = m_scale.z;
+        update_pos(&md_cc_ac_c);
+        update_wm_clsn(m_with_mesh_clsn, 0);
+        if (m_with_mesh_clsn.is_on_ground() != 0) {
+            if (m_scale.x == FX32_ONE) {
+                m_pop_in = 0;
             }
         }
     }
 
     {
-        CapStateRec *q = (CapStateRec *)mStateEntry;
+        CapStateRec *q = (CapStateRec *)m_state_entry;
         if (q->fn != 0) {
             (((CapStateSelf *)this)->*(q->fn))();
         }
     }
 
-    UpdateMatrix();
-    mAnmModel.Advance();
+    update_matrix();
+    m_anm_model.Advance();
 
-    if (mAnmModel.file != 0) {
-        mAnmModel.UpdateBonesOnly();
-        mAnmModel.UpdateVerts();
+    if (m_anm_model.file != 0) {
+        m_anm_model.update_bones_only();
+        m_anm_model.update_verts();
     }
 
-    if (UpdateYoshiEat(mWithMeshClsn) != 0) {
+    if (update_yoshi_eat(m_with_mesh_clsn) != 0) {
         return 1;
     }
 
     {
-        int v = mType;
+        int v = m_type;
         if (v != TYPE_RESPAWNING && v != TYPE_SLIDE_TOUCH_B && v != TYPE_VANISH_LUIGI_A && v != TYPE_METAL_WARIO_A && v != TYPE_FALL && v != TYPE_ANIM
             && v != TYPE_START_TAKEN && v != TYPE_FIRST_CHANGE && v != TYPE_ENDING_A && v != TYPE_ENDING_B && v != TYPE_ENDING_C && v != TYPE_DORMANT) {
-            UpdatePos(&mdCcAc_c);
-            UpdateWMClsn(mWithMeshClsn, 0);
+            update_pos(&md_cc_ac_c);
+            update_wm_clsn(m_with_mesh_clsn, 0);
         }
     }
 
-    mdCcAc_c.Clear();
-    mdCcAc_c.Update();
+    md_cc_ac_c.clear();
+    md_cc_ac_c.Update();
     return 1;
 }
 
 int daObjMarioCap_c::Render()
 {
-    if (IsInYoshiMouth(this))
+    if (is_in_yoshi_mouth(this))
         return 1;
-    if (mDormant == 1 || mScale.x < FX32_CONST(0.0625))
+    if (m_dormant == 1 || m_scale.x < FX32_CONST(0.0625))
         return 1;
 
-    int t = mType;
+    int t = m_type;
     if (t == TYPE_RESPAWNING || t == TYPE_SLIDE_TOUCH_B || t == TYPE_SLIDE_TIMED || t == TYPE_SLIDE_SPAWNED || t == TYPE_SLIDE_TOUCH_A || t == TYPE_SLIDE_TIMED_LONG || (unsigned)(t - TYPE_VANISH_LUIGI_A) <= TYPE_METAL_WARIO_B - TYPE_VANISH_LUIGI_A) {
-        if (!(mBlinkHidden & 1) || mStateEntry == (int)&sMarioCapTakenState) {
-            mAnmModel.dExtSimpleModel_c::Render(&mScale);
+        if (!(m_blink_hidden & 1) || m_state_entry == (int)&s_mario_cap_taken_state) {
+            m_anm_model.dExtSimpleModel_c::Render(&m_scale);
         }
     } else {
-        mAnmModel.dExtSimpleModel_c::Render(&mScale);
+        m_anm_model.dExtSimpleModel_c::Render(&m_scale);
     }
     return 1;
 }
 
-void daObjMarioCap_c::OnPendingDestroy()
+void daObjMarioCap_c::on_pending_destroy()
 {
-    if (mIconKind == CAP_ICON_NONE)
+    if (m_icon_kind == CAP_ICON_NONE)
         return;
-    mCapIcon.Unlink();
+    m_cap_icon.unlink();
 }
 
-int daObjMarioCap_c::CleanupResources() {
-    int i = mModelIndex;
+int daObjMarioCap_c::cleanup_resources() {
+    int i = m_model_index;
     if (i >= CAP_NUM_MODELS)
         return 1;
-    sMarioCapModelFiles[i]->Release();
-    switch (mType) {
+    s_mario_cap_model_files[i]->Release();
+    switch (m_type) {
     case TYPE_FIRST_CHANGE:
-        gMarioCapWFirstChangeAnimationFile.Release();
-        gMarioCapLFirstChangeAnimationFile.Release();
-        gMarioCapMFirstChangeAnimationFile.Release();
+        g_mario_cap_w_first_change_animation_file.Release();
+        g_mario_cap_l_first_change_animation_file.Release();
+        g_mario_cap_m_first_change_animation_file.Release();
         break;
     case TYPE_ENDING_A:
     case TYPE_ENDING_B:
     case TYPE_ENDING_C:
-        gMarioCapEdMCapOffAnimationFile.Release();
-        gMarioCapEdLCapOffAnimationFile.Release();
-        gMarioCapEdWCapOffAnimationFile.Release();
-        gMarioCapEdMCapOffWaitAnimationFile.Release();
-        gMarioCapEdLCapOffWaitAnimationFile.Release();
-        gMarioCapEdWCapOffWaitAnimationFile.Release();
-        gMarioCapEdMKissWaitAnimationFile.Release();
-        gMarioCapEdMKissToPoseAnimationFile.Release();
+        g_mario_cap_ed_m_cap_off_animation_file.Release();
+        g_mario_cap_ed_l_cap_off_animation_file.Release();
+        g_mario_cap_ed_w_cap_off_animation_file.Release();
+        g_mario_cap_ed_m_cap_off_wait_animation_file.Release();
+        g_mario_cap_ed_l_cap_off_wait_animation_file.Release();
+        g_mario_cap_ed_w_cap_off_wait_animation_file.Release();
+        g_mario_cap_ed_m_kiss_wait_animation_file.Release();
+        g_mario_cap_ed_m_kiss_to_pose_animation_file.Release();
         break;
     default:
-        gMarioCapPutonAnimationFile.Release();
-        gMarioCapPutonTrueAnimationFile.Release();
+        g_mario_cap_puton_animation_file.Release();
+        g_mario_cap_puton_true_animation_file.Release();
         break;
     }
     return 1;
 }
 
-s32 daObjMarioCap_c::OnYoshiTryEat() {
-  if (mType == TYPE_TOUCH_WAIT) return YOSHI_EAT_NONE;
+s32 daObjMarioCap_c::on_yoshi_try_eat() {
+  if (m_type == TYPE_TOUCH_WAIT) return YOSHI_EAT_NONE;
   return YOSHI_EAT_SWALLOW;
 }
 
-void daObjMarioCap_c::OnTurnIntoEgg(daPly_c &player) {
-    if (player.SetNoControlState(PLAYER_NOCTRL_CHANGE_CAP, -1, 0) == 1) {
-        player.SetNewHatCharacter(mModelIndex & CAP_MODEL_INDEX_MASK, 1, 0);
-        mAnmModel.SetAnim((BCA_File *)gMarioCapPutonAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
-        mAnimStarted = 1;
+void daObjMarioCap_c::on_turn_into_egg(daPly_c &player) {
+    if (player.set_no_control_state(PLAYER_NOCTRL_CHANGE_CAP, -1, 0) == 1) {
+        player.set_new_hat_character(m_model_index & CAP_MODEL_INDEX_MASK, 1, 0);
+        m_anm_model.set_anim((BCAFile *)g_mario_cap_puton_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+        m_anim_started = 1;
     }
-    mPlayer = &player;
-    EnterState(&sMarioCapTakenState);
+    m_player = &player;
+    enter_state(&s_mario_cap_taken_state);
 }
 
-void daObjMarioCap_c::UpdateMatrix()
+void daObjMarioCap_c::update_matrix()
 {
     Vector3 probe;
     Vector3 v;
-    int m = mType;
+    int m = m_type;
     if (m != TYPE_SLIDE_TIMED && m != TYPE_SLIDE_SPAWNED && m != TYPE_SLIDE_TOUCH_A && m != TYPE_SLIDE_TIMED_LONG && m != TYPE_VANISH_LUIGI_B && m != TYPE_METAL_WARIO_B &&
         m != TYPE_ENDING_A && m != TYPE_ENDING_B && m != TYPE_ENDING_C) {
-        mAngle.x = mPrevAngle.x;
-        mAngle.y = mPrevAngle.y;
-        mAngle.z = mPrevAngle.z;
+        m_angle.x = m_prev_angle.x;
+        m_angle.y = m_prev_angle.y;
+        m_angle.z = m_prev_angle.z;
     }
 
-    if (mCarryMatrix != 0) {
-        mAnmModel.mat4x3 = *mCarryMatrix;
+    if (m_carry_matrix != 0) {
+        m_anm_model.mat4x3 = *m_carry_matrix;
         return;
     }
 
-    if ((unsigned int)(mType - TYPE_VANISH_LUIGI_A) <= TYPE_VANISH_LUIGI_B - TYPE_VANISH_LUIGI_A)
-        mAnmModel.ApplyOpacity(0, 0);
+    if ((unsigned int)(m_type - TYPE_VANISH_LUIGI_A) <= TYPE_VANISH_LUIGI_B - TYPE_VANISH_LUIGI_A)
+        m_anm_model.apply_opacity(0, 0);
 
-    Vec3_Asr(&v, &mPos, OBJ_MARIO_CAP_POS_SHIFT);
-    Matrix4x3_FromTranslation(&gScratchMtx, v.x, v.y, v.z);
-    Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);
-    mAnmModel.mat4x3 = gScratchMtx;
+    vec3_asr(&v, &m_pos, OBJ_MARIO_CAP_POS_SHIFT);
+    matrix4_x3_from_translation(&g_scratch_mtx, v.x, v.y, v.z);
+    matrix4_x3_apply_in_place_to_rotation_xyz_ext(&g_scratch_mtx, m_angle.x, m_angle.y, m_angle.z);
+    m_anm_model.mat4x3 = g_scratch_mtx;
 
     {
-        McapStateRec *s = (McapStateRec *)mStateEntry;
-        if (s == &sMarioCapTakenState)
+        McapStateRec *s = (McapStateRec *)m_state_entry;
+        if (s == &s_mario_cap_taken_state)
             return;
-        if (s == &sMarioCapAnimState)
+        if (s == &s_mario_cap_anim_state)
             return;
-        if (s == &sMarioCapDormantState)
+        if (s == &s_mario_cap_dormant_state)
             return;
     }
 
-    if (mScale.x < FX32_CONST(0.3125))
+    if (m_scale.x < FX32_CONST(0.3125))
         return;
 
     {
-        int y = mPos.y;
+        int y = m_pos.y;
         int off;
-        if (mWithMeshClsn.IsOnGround() == 0) {
-            probe = mPos;
+        if (m_with_mesh_clsn.is_on_ground() == 0) {
+            probe = m_pos;
             probe.y = probe.y + FX32_CONST(40);
             dBgCh_Gnd ray;
-            ray.SetObjAndPos(probe, 0);
+            ray.set_obj_and_pos(probe, 0);
             y = probe.y;
-            if (ray.DetectClsn() != 0)
-                y = ray.clsnY;
+            if (ray.detect_clsn() != 0)
+                y = ray.clsn_y;
         }
 
         off = 0;
-        switch (mModelIndex) {
+        switch (m_model_index) {
         case 0:
         case 1:
             off = CAP_SHADOW_LIFT_BASE_MODELS;
             break;
         }
-        Matrix4x3_FromRotationY(&mShadowMat, mAngle.y);
-        mShadowMat.t.x = mPos.x >> 3;
-        mShadowMat.t.y = (y + (off << 12)) >> 3;
-        mShadowMat.t.z = mPos.z >> 3;
-        DropShadowRadHeight(mShadowModel, mShadowMat, FX32_CONST(80), FX32_CONST(50), OBJ_MARIO_CAP_SHADOW_ALPHA);
+        matrix4_x3_from_rotation_y(&m_shadow_mat, m_angle.y);
+        m_shadow_mat.t.x = m_pos.x >> 3;
+        m_shadow_mat.t.y = (y + (off << 12)) >> 3;
+        m_shadow_mat.t.z = m_pos.z >> 3;
+        drop_shadow_rad_height(m_shadow_model, m_shadow_mat, FX32_CONST(80), FX32_CONST(50), OBJ_MARIO_CAP_SHADOW_ALPHA);
     }
 }
 
-int daObjMarioCap_c::EnterState(void *rec)
+int daObjMarioCap_c::enter_state(void *rec)
 {
-    mStateEntry = (int)rec;
-    CapEnterPmf *q = (CapEnterPmf *)mStateEntry;
+    m_state_entry = (int)rec;
+    cap_enter_pmf *q = (cap_enter_pmf *)m_state_entry;
     if (*q == 0) return 0;
     return (((CapEnterSelf *)this)->**q)();
 }
 
-int daObjMarioCap_c::InitWait()
+int daObjMarioCap_c::init_wait()
 {
     return 1;
 }
 
 int daObjMarioCap_c::Wait() {
-    if (mCarryMatrix == 0 && !SaveData::HasPlayerLostCap()) {
-        if (CAP_TIMER(this) == 0 && mWithMeshClsn.IsOnGround()) {
-            if (dActor_c::Spawn(kActorMarioCap, param1 | TYPE_SLIDE_SPAWNED, mPos, 0, mAreaId, -1)) {
+    if (m_carry_matrix == 0 && !SaveData::has_player_lost_cap()) {
+        if (CAP_TIMER(this) == 0 && m_with_mesh_clsn.is_on_ground()) {
+            if (dActor_c::spawn(ACTOR_MARIO_CAP, param1 | TYPE_SLIDE_SPAWNED, m_pos, 0, m_area_id, -1)) {
                 CAP_TIMER(this) = CAP_SPAWN_COOLDOWN_FRAMES;
             }
         }
-        if (DecIfAbove0_Short(&CAP_TIMER(this)) == 1) {
-            MarkForDestruction();
+        if (dec_if_above0_short(&CAP_TIMER(this)) == 1) {
+            mark_for_destruction();
         }
         return 1;
     }
-    if (mCarryMatrix == 0) {
-        SetRanges(FX32_CONST(50), FX32_CONST(50), kClipFar, kClipFar);
+    if (m_carry_matrix == 0) {
+        set_ranges(FX32_CONST(50), FX32_CONST(50), CLIP_FAR, CLIP_FAR);
     }
-    CheckTouch();
-    if (gLevelMinY > mPos.y) {
-        SaveData::PlayerLoseCap();
-        MarkForDestruction();
+    check_touch();
+    if (g_level_min_y > m_pos.y) {
+        SaveData::player_lose_cap();
+        mark_for_destruction();
     }
     return 1;
 }
 
-int daObjMarioCap_c::InitTimedWait()
+int daObjMarioCap_c::init_timed_wait()
 {
-    mStateTimer = OBJ_MARIO_CAP_INIT_TIMED_WAIT_STATE_TIMER_FRAMES;
+    m_state_timer = OBJ_MARIO_CAP_INIT_TIMED_WAIT_STATE_TIMER_FRAMES;
     return 1;
 }
 
-int daObjMarioCap_c::TimedWait()
+int daObjMarioCap_c::timed_wait()
 {
-    if (gLevelMinY > mPos.y || mWithMeshClsn.IsOnGround() || !DecIfAbove0_Short(&mStateTimer) ||
-        (mFlags & MFLAG_OFF_SCREEN)) {
-        MarkForDestruction();
+    if (g_level_min_y > m_pos.y || m_with_mesh_clsn.is_on_ground() || !dec_if_above0_short(&m_state_timer) ||
+        (m_flags & MFLAG_OFF_SCREEN)) {
+        mark_for_destruction();
         return 1;
     }
     return 1;
 }
 
-int daObjMarioCap_c::InitTouchWait()
+int daObjMarioCap_c::init_touch_wait()
 {
     return 1;
 }
 
-int daObjMarioCap_c::TouchWait()
+int daObjMarioCap_c::touch_wait()
 {
-    if (mCarryMatrix == 0)
-        CheckTouch();
+    if (m_carry_matrix == 0)
+        check_touch();
     return 1;
 }
 
-int daObjMarioCap_c::InitTimedWait2()
+int daObjMarioCap_c::init_timed_wait2()
 {
-    mStateTimer = OBJ_MARIO_CAP_INIT_TIMED_WAIT2_STATE_TIMER_FRAMES;
+    m_state_timer = OBJ_MARIO_CAP_INIT_TIMED_WAIT2_STATE_TIMER_FRAMES;
     return 1;
 }
 
-int daObjMarioCap_c::TimedWait2()
+int daObjMarioCap_c::timed_wait2()
 {
-    if (gLevelMinY > mPos.y || mWithMeshClsn.IsOnGround() || !DecIfAbove0_Short(&mStateTimer) ||
-        (mFlags & MFLAG_OFF_SCREEN)) {
-        MarkForDestruction();
+    if (g_level_min_y > m_pos.y || m_with_mesh_clsn.is_on_ground() || !dec_if_above0_short(&m_state_timer) ||
+        (m_flags & MFLAG_OFF_SCREEN)) {
+        mark_for_destruction();
         return 1;
     }
     return 1;
 }
 
-int daObjMarioCap_c::InitFall()
+int daObjMarioCap_c::init_fall()
 {
-    mVertAccel = 0;
+    m_vert_accel = 0;
     return 1;
 }
 
 int daObjMarioCap_c::Fall() {
-  if (mVertAccel != 0) {
-    UpdatePos(&mdCcAc_c);
-    UpdateWMClsn(mWithMeshClsn, 0);
-    mdCcAc_c.vulnFlags |= DCC_YOSHI_TONGUE;
-    if (mWithMeshClsn.IsOnGround()) {
-      mHorzSpeed = 0;
-      CheckTouch();
-      SetRanges(FX32_CONST(50), FX32_CONST(50), kClipFar, kClipFar);
+  if (m_vert_accel != 0) {
+    update_pos(&md_cc_ac_c);
+    update_wm_clsn(m_with_mesh_clsn, 0);
+    md_cc_ac_c.vuln_flags |= DCC_YOSHI_TONGUE;
+    if (m_with_mesh_clsn.is_on_ground()) {
+      m_horz_speed = 0;
+      check_touch();
+      set_ranges(FX32_CONST(50), FX32_CONST(50), CLIP_FAR, CLIP_FAR);
     }
   }
-  if (gLevelMinY > mPos.y) {
-      SaveData::PlayerLoseCap();
-      MarkForDestruction();
+  if (g_level_min_y > m_pos.y) {
+      SaveData::player_lose_cap();
+      mark_for_destruction();
   }
   return 1;
 }
 
-int daObjMarioCap_c::InitSlide()
+int daObjMarioCap_c::init_slide()
 {
     int state;
 
-    state = mType;
+    state = m_type;
     if (state == TYPE_SLIDE_TIMED || state == TYPE_VANISH_LUIGI_B || state == TYPE_METAL_WARIO_B) {
         CAP_TIMER(this) = CAP_COUNTDOWN_VS_FRAMES;
         if (!IsVsMode())
             CAP_TIMER(this) = CAP_COUNTDOWN_FRAMES;
-        mStartTimer = CAP_TIMER(this);
+        m_start_timer = CAP_TIMER(this);
     }
 
-    state = mType;
+    state = m_type;
     if (state == TYPE_SLIDE_SPAWNED) {
         CAP_TIMER(this) = CAP_COUNTDOWN_TYPE18_FRAMES;
-        mStartTimer = CAP_TIMER(this);
+        m_start_timer = CAP_TIMER(this);
     }
 
-    state = mType;
+    state = m_type;
     if (state == TYPE_SLIDE_TIMED_LONG) {
         CAP_TIMER(this) = CAP_COUNTDOWN_TYPE11_FRAMES;
-        mStartTimer = CAP_TIMER(this);
+        m_start_timer = CAP_TIMER(this);
     }
 
-    mdCcAc_c.vulnFlags |= DCC_YOSHI_TONGUE;
+    md_cc_ac_c.vuln_flags |= DCC_YOSHI_TONGUE;
     return 1;
 }
 
 int daObjMarioCap_c::Slide()
 {
-    struct Vector3 ownVel;
-    struct Vector3 slopeVel;
+    struct Vector3 own_vel;
+    struct Vector3 slope_vel;
     struct Vector3 out;
     int st;
     dBgPi *fr;
     int surface;
-    int slopePush;
+    int slope_push;
     int spd;
     short ang;
     short pitch;
@@ -707,218 +707,218 @@ int daObjMarioCap_c::Slide()
     int s;
     int co;
 
-    st = mType;
+    st = m_type;
     if (st == TYPE_RESPAWNING || st == TYPE_SLIDE_TOUCH_B || st == TYPE_VANISH_LUIGI_A || st == TYPE_METAL_WARIO_A || st == TYPE_SLIDE_TOUCH_A) {
-        CheckTouch();
+        check_touch();
         return 1;
     }
-    if (DecIfAbove0_Short(&mStateTimer) == 0)
+    if (dec_if_above0_short(&m_state_timer) == 0)
         return 1;
     if (CAP_TIMER(this) == 1) {
-        b = ((mFlags & (MFLAG_YOSHI_MOUTH_A | MFLAG_YOSHI_MOUTH_B)) != 0);
+        b = ((m_flags & (MFLAG_YOSHI_MOUTH_A | MFLAG_YOSHI_MOUTH_B)) != 0);
         if (b == 0) {
-            MarkForDestruction();
+            mark_for_destruction();
             return 1;
         }
     }
-    if (mWithMeshClsn.IsOnGround() == 0) {
-        mSavedHorzSpeed = mHorzSpeed;
+    if (m_with_mesh_clsn.is_on_ground() == 0) {
+        m_saved_horz_speed = m_horz_speed;
         return 1;
     }
-    CheckTouch();
-    if (CAP_TIMER(this) < mStartTimer >> 1) {
-        mBlinkHidden = (CAP_TIMER(this) & CAP_BLINK_SLOW_MASK) >> 2;
-        if (CAP_TIMER(this) < mStartTimer >> 2)
-            mBlinkHidden = (CAP_TIMER(this) & CAP_BLINK_FAST_MASK) >> 1;
+    check_touch();
+    if (CAP_TIMER(this) < m_start_timer >> 1) {
+        m_blink_hidden = (CAP_TIMER(this) & CAP_BLINK_SLOW_MASK) >> 2;
+        if (CAP_TIMER(this) < m_start_timer >> 2)
+            m_blink_hidden = (CAP_TIMER(this) & CAP_BLINK_FAST_MASK) >> 1;
     }
-    if (mType == TYPE_SLIDE_SPAWNED) {
-        mHorzSpeed = 0;
+    if (m_type == TYPE_SLIDE_SPAWNED) {
+        m_horz_speed = 0;
         return 1;
     }
-    fr = mWithMeshClsn.GetFloorResult();
-    fr->surface.CopyNormalTo(mFloorNormal);
-    surface = fr->surface.clps.GetFloorClass();
-    mSlopeAngle = cstd::atan2(mFloorNormal.x, mFloorNormal.z);
-    slopePush = Slope_GetSlideAccel(surface);
-    Slope_GetSlideLossFactor(surface);
-    spd = mHorzSpeed;
-    s = FX_SinIdx((u16)mPrevAngle.y >> 4);
-    co = FX_CosIdx((u16)mPrevAngle.y >> 4);
+    fr = m_with_mesh_clsn.get_floor_result();
+    fr->surface.copy_normal_to(m_floor_normal);
+    surface = fr->surface.clps.get_floor_class();
+    m_slope_angle = cstd::atan2(m_floor_normal.x, m_floor_normal.z);
+    slope_push = slope_get_slide_accel(surface);
+    slope_get_slide_loss_factor(surface);
+    spd = m_horz_speed;
+    s = FX_SinIdx((u16)m_prev_angle.y >> 4);
+    co = FX_CosIdx((u16)m_prev_angle.y >> 4);
 
-    ownVel.x = FX_MUL(spd, s);
-    ownVel.y = 0;
-    ownVel.z = FX_MUL(spd, co);
-    s = FX_SinIdx((u16)mSlopeAngle >> 4);
-    co = FX_CosIdx((u16)mSlopeAngle >> 4);
-    slopeVel.x = FX_MUL(slopePush, s);
-    slopeVel.y = 0;
-    slopeVel.z = FX_MUL(slopePush, co);
-    Vec3_MulScalarInPlace(&slopeVel, Vec3_HorzLen(&mFloorNormal));
-    Vec3_Add(&out, &ownVel, &slopeVel);
+    own_vel.x = FX_MUL(spd, s);
+    own_vel.y = 0;
+    own_vel.z = FX_MUL(spd, co);
+    s = FX_SinIdx((u16)m_slope_angle >> 4);
+    co = FX_CosIdx((u16)m_slope_angle >> 4);
+    slope_vel.x = FX_MUL(slope_push, s);
+    slope_vel.y = 0;
+    slope_vel.z = FX_MUL(slope_push, co);
+    vec3_mul_scalar_in_place(&slope_vel, vec3_horz_len(&m_floor_normal));
+    vec3_add(&out, &own_vel, &slope_vel);
     ang = cstd::atan2(out.x, out.z);
-    mHorzSpeed = Vec3_HorzLen(&out);
-    if (mHorzSpeed > FX32_CONST(15))
-        mHorzSpeed = FX32_CONST(15);
-    mPrevAngle.y = ang;
-    mSpeed.y = -(FX_Div(FX_MUL(mFloorNormal.x, mSpeed.x) + FX_MUL(mFloorNormal.z, mSpeed.z),
-                        mFloorNormal.y) +
+    m_horz_speed = vec3_horz_len(&out);
+    if (m_horz_speed > FX32_CONST(15))
+        m_horz_speed = FX32_CONST(15);
+    m_prev_angle.y = ang;
+    m_speed.y = -(FX_Div(FX_MUL(m_floor_normal.x, m_speed.x) + FX_MUL(m_floor_normal.z, m_speed.z),
+                        m_floor_normal.y) +
                  FX32_CONST(8));
-    pitch = GetPitchAlongHeading(&mFloorNormal, mAngle.y);
-    roll = GetPitchAlongHeading(&mFloorNormal, mAngle.y - DEG(90));
-    UpdateAngle(mAngle.x, pitch, CAP_TILT_UPDATE_RATE, DEG(22.5));
-    UpdateAngle(mAngle.z, roll, CAP_TILT_UPDATE_RATE, DEG(22.5));
+    pitch = get_pitch_along_heading(&m_floor_normal, m_angle.y);
+    roll = get_pitch_along_heading(&m_floor_normal, m_angle.y - DEG(90));
+    update_angle(m_angle.x, pitch, CAP_TILT_UPDATE_RATE, DEG(22.5));
+    update_angle(m_angle.z, roll, CAP_TILT_UPDATE_RATE, DEG(22.5));
     return 1;
 }
 
-int daObjMarioCap_c::InitTaken()
+int daObjMarioCap_c::init_taken()
 {
-    mSpeed.x = 0;
-    mSpeed.y = 0;
-    mSpeed.z = 0;
-    mVertAccel = 0;
-    mTakenStep = 0;
-    mBlinkHidden = 0;
-    mCarryMatrix = 0;
-    mTaken = 1;
+    m_speed.x = 0;
+    m_speed.y = 0;
+    m_speed.z = 0;
+    m_vert_accel = 0;
+    m_taken_step = 0;
+    m_blink_hidden = 0;
+    m_carry_matrix = 0;
+    m_taken = 1;
 
-    mFlags &= ~MFLAG_YOSHI_MOUTH_B;
-    mdCcAc_c.vulnFlags &= ~DCC_YOSHI_TONGUE;
+    m_flags &= ~MFLAG_YOSHI_MOUTH_B;
+    md_cc_ac_c.vuln_flags &= ~DCC_YOSHI_TONGUE;
 
-    if (mPlayer == 0) {
-        mPlayer = ClosestPlayer();
+    if (m_player == 0) {
+        m_player = closest_player();
     }
 
     if (!IsVsMode()) {
-        daPly_c *p = mPlayer;
-        if (p->mCharacter == PLAYER_CHAR_YOSHI) {
-            if (mModelIndex == p->param1) {
+        daPly_c *p = m_player;
+        if (p->m_character == PLAYER_CHAR_YOSHI) {
+            if (m_model_index == p->param1) {
                 struct Vector3 v;
-                Sound::PlayBank3(kSfx1Up, mCamSpacePos);
-                GiveLives(1);
-                v.x = mPos.x;
-                v.y = mPos.y;
-                v.z = mPos.z;
+                Sound::play_bank3(SFX1_UP, m_cam_space_pos);
+                give_lives(1);
+                v.x = m_pos.x;
+                v.y = m_pos.y;
+                v.z = m_pos.z;
                 v.y += FX32_CONST(100);
-                dActor_c::Spawn(kActor1UpLogo, CAP_ONE_UP_LOGO_PARAM, v, 0, mAreaId, -1);
+                dActor_c::spawn(ACTOR1_UP_LOGO, CAP_ONE_UP_LOGO_PARAM, v, 0, m_area_id, -1);
             }
         }
     }
 
-    mStateTimer = OBJ_MARIO_CAP_INIT_TAKEN_STATE_TIMER_FRAMES;
-    mScale.x = FX32_ONE;
-    mScale.y = FX32_ONE;
-    mScale.z = FX32_ONE;
+    m_state_timer = OBJ_MARIO_CAP_INIT_TAKEN_STATE_TIMER_FRAMES;
+    m_scale.x = FX32_ONE;
+    m_scale.y = FX32_ONE;
+    m_scale.z = FX32_ONE;
     return 1;
 }
 
-int daObjMarioCap_c::Taken() {
-    if (DecIfAbove0_Short(&mStateTimer) == 0) {
-        MarkForDestruction();
+int daObjMarioCap_c::taken() {
+    if (dec_if_above0_short(&m_state_timer) == 0) {
+        mark_for_destruction();
         return 1;
     }
 
-    if (mPlayer == 0) {
-        mPlayer = ClosestPlayer();
+    if (m_player == 0) {
+        m_player = closest_player();
         return 1;
     }
 
-    mCarryMatrix = 0;
+    m_carry_matrix = 0;
 
     {
-        s16 *q = &mPlayer->mAngle.x;
-        mPrevAngle.x = q[0];
-        mPrevAngle.y = q[1];
-        mPrevAngle.z = q[2];
+        s16 *q = &m_player->m_angle.x;
+        m_prev_angle.x = q[0];
+        m_prev_angle.y = q[1];
+        m_prev_angle.z = q[2];
     }
-    mAngle.x = mPrevAngle.x;
-    mAngle.y = mPrevAngle.y;
-    mAngle.z = mPrevAngle.z;
+    m_angle.x = m_prev_angle.x;
+    m_angle.y = m_prev_angle.y;
+    m_angle.z = m_prev_angle.z;
 
     {
-        s32 *q = &mPlayer->mPos.x;
-        mPos.x = q[0];
-        mPos.y = q[1];
-        mPos.z = q[2];
+        s32 *q = &m_player->m_pos.x;
+        m_pos.x = q[0];
+        m_pos.y = q[1];
+        m_pos.z = q[2];
     }
 
-    switch (mTakenStep) {
+    switch (m_taken_step) {
     case TAKEN_STEP_PUT_ON:
-        if (mPlayer->SetNoControlState(PLAYER_NOCTRL_PUT_CAP_BACK_ON, -1, 0) == 1) {
-            mPlayer->SetNewHatCharacter(mModelIndex & CAP_MODEL_INDEX_MASK, 0, 0);
-            PlayerRegainCap();
-            mAnmModel.SetAnim((BCA_File *)gMarioCapPutonTrueAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
-            mTakenStep = TAKEN_STEP_WAIT_ANIM;
+        if (m_player->set_no_control_state(PLAYER_NOCTRL_PUT_CAP_BACK_ON, -1, 0) == 1) {
+            m_player->set_new_hat_character(m_model_index & CAP_MODEL_INDEX_MASK, 0, 0);
+            player_regain_cap();
+            m_anm_model.set_anim((BCAFile *)g_mario_cap_puton_true_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+            m_taken_step = TAKEN_STEP_WAIT_ANIM;
         }
         break;
     case TAKEN_STEP_WAIT_ANIM:
-        if (mAnmModel.Finished() != 0) {
-            MarkForDestruction();
+        if (m_anm_model.Finished() != 0) {
+            mark_for_destruction();
         }
         break;
     }
 
-    if (mTakenStep != 0) {
+    if (m_taken_step != 0) {
         return 1;
     }
 
-    if (mAnimStarted == 0) {
-        if (mPlayer->IsInNoControlKind(PLAYER_NOCTRL_CHANGE_CAP) == 1) {
-            mAnmModel.SetAnim((BCA_File *)gMarioCapPutonAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
-            mAnimStarted = 1;
+    if (m_anim_started == 0) {
+        if (m_player->is_in_no_control_kind(PLAYER_NOCTRL_CHANGE_CAP) == 1) {
+            m_anm_model.set_anim((BCAFile *)g_mario_cap_puton_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+            m_anim_started = 1;
         }
     }
 
-    if (mAnimStarted == 1) {
-        if (mAnmModel.Finished() != 0) {
-            if (mType == TYPE_RESPAWNING) {
-                dActor_c::Spawn(kActorMarioCap, param1, mHomePos, 0, mAreaId, -1);
+    if (m_anim_started == 1) {
+        if (m_anm_model.Finished() != 0) {
+            if (m_type == TYPE_RESPAWNING) {
+                dActor_c::spawn(ACTOR_MARIO_CAP, param1, m_home_pos, 0, m_area_id, -1);
             }
-            MarkForDestruction();
+            mark_for_destruction();
         }
     }
 
     return 1;
 }
 
-int daObjMarioCap_c::InitAnim()
+int daObjMarioCap_c::init_anim()
 {
     int state;
 
-    mBlinkHidden = 0;
-    mAnimStarted = 0;
+    m_blink_hidden = 0;
+    m_anim_started = 0;
 
-    state = mType;
+    state = m_type;
     if (state == TYPE_ANIM || state == TYPE_FIRST_CHANGE) {
-        daPly_c *closest = ClosestPlayer();
+        daPly_c *closest = closest_player();
         if (closest != 0) {
-            s16 *src = &closest->mAngle.x;
-            mPrevAngle.x = src[0];
-            mPrevAngle.y = src[1];
-            mPrevAngle.z = src[2];
-            mAngle.x = mPrevAngle.x;
-            mAngle.y = mPrevAngle.y;
-            mAngle.z = mPrevAngle.z;
-            mPlayer = closest;
+            s16 *src = &closest->m_angle.x;
+            m_prev_angle.x = src[0];
+            m_prev_angle.y = src[1];
+            m_prev_angle.z = src[2];
+            m_angle.x = m_prev_angle.x;
+            m_angle.y = m_prev_angle.y;
+            m_angle.z = m_prev_angle.z;
+            m_player = closest;
         }
     }
 
-    switch (mType) {
+    switch (m_type) {
     case TYPE_ANIM:
-        mAnmModel.SetAnim((BCA_File *)gMarioCapPutonAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+        m_anm_model.set_anim((BCAFile *)g_mario_cap_puton_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
         break;
     case TYPE_FIRST_CHANGE:
-        mAnmModel.SetAnim((BCA_File *)(sMarioCapFirstChangeAnimationFiles[mModelIndex]->filePtr), ANIM_PLAY_ONCE,
+        m_anm_model.set_anim((BCAFile *)(s_mario_cap_first_change_animation_files[m_model_index]->file_ptr), ANIM_PLAY_ONCE,
                           FX32_ONE, 0);
         break;
     case TYPE_ENDING_A:
-        mAnmModel.SetAnim((BCA_File *)(sMarioCapEndingCapOffAnimationFiles[mModelIndex]->filePtr), ANIM_PLAY_ONCE,
+        m_anm_model.set_anim((BCAFile *)(s_mario_cap_ending_cap_off_animation_files[m_model_index]->file_ptr), ANIM_PLAY_ONCE,
                           FX32_ONE, 0);
         break;
     case TYPE_ENDING_B:
-        mAnmModel.SetAnim((BCA_File *)gMarioCapEdMKissWaitAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+        m_anm_model.set_anim((BCAFile *)g_mario_cap_ed_m_kiss_wait_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
         break;
     case TYPE_ENDING_C:
-        mAnmModel.SetAnim((BCA_File *)gMarioCapEdMKissToPoseAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+        m_anm_model.set_anim((BCAFile *)g_mario_cap_ed_m_kiss_to_pose_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
         break;
     }
 
@@ -930,39 +930,39 @@ int daObjMarioCap_c::Anim()
     short* sp;
     int* ip;
 
-    if (mType == TYPE_ANIM || mType == TYPE_FIRST_CHANGE) {
-        if (mPlayer != 0) {
-            sp = &mPlayer->mAngle.x;
-            mPrevAngle.x = sp[0];
-            mPrevAngle.y = sp[1];
-            mPrevAngle.z = sp[2];
-            mAngle.x = mPrevAngle.x;
-            mAngle.y = mPrevAngle.y;
-            mAngle.z = mPrevAngle.z;
+    if (m_type == TYPE_ANIM || m_type == TYPE_FIRST_CHANGE) {
+        if (m_player != 0) {
+            sp = &m_player->m_angle.x;
+            m_prev_angle.x = sp[0];
+            m_prev_angle.y = sp[1];
+            m_prev_angle.z = sp[2];
+            m_angle.x = m_prev_angle.x;
+            m_angle.y = m_prev_angle.y;
+            m_angle.z = m_prev_angle.z;
 
-            ip = &mPlayer->mPos.x;
-            mPos.x = ip[0];
-            mPos.y = ip[1];
-            mPos.z = ip[2];
+            ip = &m_player->m_pos.x;
+            m_pos.x = ip[0];
+            m_pos.y = ip[1];
+            m_pos.z = ip[2];
         }
     }
 
-    if (mAnmModel.Finished() != 0) {
-        switch (mType) {
+    if (m_anm_model.Finished() != 0) {
+        switch (m_type) {
         case TYPE_ANIM:
         case TYPE_FIRST_CHANGE:
         case TYPE_ENDING_C:
-            MarkForDestruction();
+            mark_for_destruction();
             break;
 
         case TYPE_ENDING_B:
             break;
 
         case TYPE_ENDING_A:
-            if (mAnimStarted == 0) {
-                mAnmModel.SetAnim((BCA_File *)(sMarioCapEndingCapOffWaitAnimationFiles[mModelIndex]->filePtr), ANIM_LOOP,
+            if (m_anim_started == 0) {
+                m_anm_model.set_anim((BCAFile *)(s_mario_cap_ending_cap_off_wait_animation_files[m_model_index]->file_ptr), ANIM_LOOP,
                                   FX32_ONE, 0);
-                mAnimStarted = 1;
+                m_anim_started = 1;
             }
             break;
         }
@@ -971,137 +971,137 @@ int daObjMarioCap_c::Anim()
     return 1;
 }
 
-int daObjMarioCap_c::InitDormant()
+int daObjMarioCap_c::init_dormant()
 {
-    mBlinkHidden = 0;
+    m_blink_hidden = 0;
     return 1;
 }
 
-int daObjMarioCap_c::Dormant()
+int daObjMarioCap_c::dormant()
 {
     return 1;
 }
 
-static inline int IsPlayerActor(dActor_c *actor) {
+static inline int is_player_actor(dActor_c *actor) {
     return actor->actorID == kActorPlayer;
 }
 
-void daObjMarioCap_c::CheckTouch()
+void daObjMarioCap_c::check_touch()
 {
-    Vector3_16 v;
+    Vector316 v;
     Vector3 normal;
     int state;
 
-    if (mWithMeshClsn.IsOnWall() != 0) {
-        dBgPi *wr = mWithMeshClsn.GetWallResult();
-        wr->surface.CopyNormalTo(normal);
-        mPrevAngle.y = ReflectAngle(normal.x, normal.z, mPrevAngle.y);
+    if (m_with_mesh_clsn.is_on_wall() != 0) {
+        dBgPi *wr = m_with_mesh_clsn.get_wall_result();
+        wr->surface.copy_normal_to(normal);
+        m_prev_angle.y = reflect_angle(normal.x, normal.z, m_prev_angle.y);
     }
 
-    if (mdCcAc_c.otherOwner == 0) return;
+    if (md_cc_ac_c.other_owner == 0) return;
 
-    mPlayer = (daPly_c *)dActor_c::FindWithID(mdCcAc_c.otherOwner);
-    if (mPlayer == 0) return;
+    m_player = (daPly_c *)dActor_c::find_with_id(md_cc_ac_c.other_owner);
+    if (m_player == 0) return;
 
     {
-        if (!IsPlayerActor(mPlayer))
+        if (!is_player_actor(m_player))
             return;
     }
 
-    if ((mdCcAc_c.hitFlags & DCC_YOSHI_TONGUE) != 0) return;
-    if (mPlayer->IsCollectingCap() != 0) return;
+    if ((md_cc_ac_c.hit_flags & DCC_YOSHI_TONGUE) != 0) return;
+    if (m_player->is_collecting_cap() != 0) return;
 
-    if (mPlayer->param1 == PLAYER_CHAR_YOSHI) {
-        if (mPlayer->mObjInMouth != 0) return;
+    if (m_player->param1 == PLAYER_CHAR_YOSHI) {
+        if (m_player->m_obj_in_mouth != 0) return;
     }
 
-    state = mType;
+    state = m_type;
     if ((unsigned)(state - TYPE_VANISH_LUIGI_A) <= TYPE_VANISH_LUIGI_B - TYPE_VANISH_LUIGI_A) {
-        mPlayer->InitVanishLuigi();
-        MarkForDestruction();
+        m_player->init_vanish_luigi();
+        mark_for_destruction();
         return;
     }
     if ((unsigned)(state - TYPE_METAL_WARIO_A) <= TYPE_METAL_WARIO_B - TYPE_METAL_WARIO_A) {
-        mPlayer->InitMetalWario();
-        MarkForDestruction();
+        m_player->init_metal_wario();
+        mark_for_destruction();
         return;
     }
 
-    if (mCarryMatrix != 0) {
+    if (m_carry_matrix != 0) {
         if (state != 0) return;
     }
 
-    if (SaveData::HasPlayerLostCap() != 0) {
-        EnterState(&sMarioCapTakenState);
-        mTakenStep = 1;
+    if (SaveData::has_player_lost_cap() != 0) {
+        enter_state(&s_mario_cap_taken_state);
+        m_taken_step = 1;
         return;
     }
 
-    if (mPlayer->SetNoControlState(PLAYER_NOCTRL_CHANGE_CAP, -1, 0) == 0) return;
+    if (m_player->set_no_control_state(PLAYER_NOCTRL_CHANGE_CAP, -1, 0) == 0) return;
 
-    mPlayer->SetNewHatCharacter(
-        mModelIndex & CAP_MODEL_INDEX_MASK, 0, 0);
+    m_player->set_new_hat_character(
+        m_model_index & CAP_MODEL_INDEX_MASK, 0, 0);
 
     {
-        daPly_c *found = mPlayer;
-        int a = *(u16 *)&found->mAngle.x;
-        int b = *(u16 *)&found->mAngle.y;
+        daPly_c *found = m_player;
+        int a = *(u16 *)&found->m_angle.x;
+        int b = *(u16 *)&found->m_angle.y;
         a = b ? a : a;
         v.x = a;
         v.y = b;
-        v.z = *(u16 *)&found->mAngle.z;
-        mPrevAngle.x = v.x;
-        mPrevAngle.y = v.y;
-        mPrevAngle.z = *(s16 *)&v.z;
-        mAngle.x = mPrevAngle.x;
-        mAngle.y = mPrevAngle.y;
-        mAngle.z = mPrevAngle.z;
+        v.z = *(u16 *)&found->m_angle.z;
+        m_prev_angle.x = v.x;
+        m_prev_angle.y = v.y;
+        m_prev_angle.z = *(s16 *)&v.z;
+        m_angle.x = m_prev_angle.x;
+        m_angle.y = m_prev_angle.y;
+        m_angle.z = m_prev_angle.z;
     }
 
-    EnterState(&sMarioCapTakenState);
+    enter_state(&s_mario_cap_taken_state);
 }
 
-AnimFile gMarioCapPutonAnimationFile(ASSET_MARIO_CAP_PUTON_BCA);
-AnimFile gMarioCapPutonTrueAnimationFile(ASSET_MARIO_CAP_PUTON_TRUE_BCA);
-AnimFile gMarioCapWFirstChangeAnimationFile(ASSET_MARIO_CAP_W_FIRST_CHANGE_BCA);
-AnimFile gMarioCapLFirstChangeAnimationFile(ASSET_MARIO_CAP_L_FIRST_CHANGE_BCA);
-AnimFile gMarioCapMFirstChangeAnimationFile(ASSET_MARIO_CAP_M_FIRST_CHANGE_BCA);
-AnimFile gMarioCapEdMCapOffAnimationFile(ASSET_MARIO_CAP_ED_M_CAP_OFF_BCA);
-AnimFile gMarioCapEdLCapOffAnimationFile(ASSET_MARIO_CAP_ED_L_CAP_OFF_BCA);
-AnimFile gMarioCapEdWCapOffAnimationFile(ASSET_MARIO_CAP_ED_W_CAP_OFF_BCA);
-AnimFile gMarioCapEdMCapOffWaitAnimationFile(ASSET_MARIO_CAP_ED_M_CAP_OFF_WAIT_BCA);
-AnimFile gMarioCapEdLCapOffWaitAnimationFile(ASSET_MARIO_CAP_ED_L_CAP_OFF_WAIT_BCA);
-AnimFile gMarioCapEdWCapOffWaitAnimationFile(ASSET_MARIO_CAP_ED_W_CAP_OFF_WAIT_BCA);
-AnimFile gMarioCapEdMKissWaitAnimationFile(ASSET_MARIO_CAP_ED_M_KISS_WAIT_BCA);
-AnimFile gMarioCapEdMKissToPoseAnimationFile(ASSET_MARIO_CAP_ED_M_KISS_TO_POSE_BCA);
+AnimFile g_mario_cap_puton_animation_file(ASSET_MARIO_CAP_PUTON_BCA);
+AnimFile g_mario_cap_puton_true_animation_file(ASSET_MARIO_CAP_PUTON_TRUE_BCA);
+AnimFile g_mario_cap_w_first_change_animation_file(ASSET_MARIO_CAP_W_FIRST_CHANGE_BCA);
+AnimFile g_mario_cap_l_first_change_animation_file(ASSET_MARIO_CAP_L_FIRST_CHANGE_BCA);
+AnimFile g_mario_cap_m_first_change_animation_file(ASSET_MARIO_CAP_M_FIRST_CHANGE_BCA);
+AnimFile g_mario_cap_ed_m_cap_off_animation_file(ASSET_MARIO_CAP_ED_M_CAP_OFF_BCA);
+AnimFile g_mario_cap_ed_l_cap_off_animation_file(ASSET_MARIO_CAP_ED_L_CAP_OFF_BCA);
+AnimFile g_mario_cap_ed_w_cap_off_animation_file(ASSET_MARIO_CAP_ED_W_CAP_OFF_BCA);
+AnimFile g_mario_cap_ed_m_cap_off_wait_animation_file(ASSET_MARIO_CAP_ED_M_CAP_OFF_WAIT_BCA);
+AnimFile g_mario_cap_ed_l_cap_off_wait_animation_file(ASSET_MARIO_CAP_ED_L_CAP_OFF_WAIT_BCA);
+AnimFile g_mario_cap_ed_w_cap_off_wait_animation_file(ASSET_MARIO_CAP_ED_W_CAP_OFF_WAIT_BCA);
+AnimFile g_mario_cap_ed_m_kiss_wait_animation_file(ASSET_MARIO_CAP_ED_M_KISS_WAIT_BCA);
+AnimFile g_mario_cap_ed_m_kiss_to_pose_animation_file(ASSET_MARIO_CAP_ED_M_KISS_TO_POSE_BCA);
 
-McapStateRec sMarioCapWaitState = {&daObjMarioCap_c::InitWait, &daObjMarioCap_c::Wait};
-McapStateRec sMarioCapTimedWaitState = {&daObjMarioCap_c::InitTimedWait, &daObjMarioCap_c::TimedWait};
-McapStateRec sMarioCapTouchWaitState = {&daObjMarioCap_c::InitTouchWait, &daObjMarioCap_c::TouchWait};
-McapStateRec sMarioCapTimedWait2State = {&daObjMarioCap_c::InitTimedWait2, &daObjMarioCap_c::TimedWait2};
-McapStateRec sMarioCapSlideState = {&daObjMarioCap_c::InitSlide, &daObjMarioCap_c::Slide};
-McapStateRec sMarioCapTakenState = {&daObjMarioCap_c::InitTaken, &daObjMarioCap_c::Taken};
-McapStateRec sMarioCapAnimState = {&daObjMarioCap_c::InitAnim, &daObjMarioCap_c::Anim};
-McapStateRec sMarioCapFallState = {&daObjMarioCap_c::InitFall, &daObjMarioCap_c::Fall};
-McapStateRec sMarioCapDormantState = {&daObjMarioCap_c::InitDormant, &daObjMarioCap_c::Dormant};
+McapStateRec s_mario_cap_wait_state = {&daObjMarioCap_c::init_wait, &daObjMarioCap_c::Wait};
+McapStateRec s_mario_cap_timed_wait_state = {&daObjMarioCap_c::init_timed_wait, &daObjMarioCap_c::timed_wait};
+McapStateRec s_mario_cap_touch_wait_state = {&daObjMarioCap_c::init_touch_wait, &daObjMarioCap_c::touch_wait};
+McapStateRec s_mario_cap_timed_wait2_state = {&daObjMarioCap_c::init_timed_wait2, &daObjMarioCap_c::timed_wait2};
+McapStateRec s_mario_cap_slide_state = {&daObjMarioCap_c::init_slide, &daObjMarioCap_c::Slide};
+McapStateRec s_mario_cap_taken_state = {&daObjMarioCap_c::init_taken, &daObjMarioCap_c::taken};
+McapStateRec s_mario_cap_anim_state = {&daObjMarioCap_c::init_anim, &daObjMarioCap_c::Anim};
+McapStateRec s_mario_cap_fall_state = {&daObjMarioCap_c::init_fall, &daObjMarioCap_c::Fall};
+McapStateRec s_mario_cap_dormant_state = {&daObjMarioCap_c::init_dormant, &daObjMarioCap_c::dormant};
 
-SharedFilePtr *const sMarioCapFirstChangeAnimationFiles[3] = {
-    &gMarioCapMFirstChangeAnimationFile,
-    &gMarioCapLFirstChangeAnimationFile,
-    &gMarioCapWFirstChangeAnimationFile,
+SharedFilePtr *const s_mario_cap_first_change_animation_files[3] = {
+    &g_mario_cap_m_first_change_animation_file,
+    &g_mario_cap_l_first_change_animation_file,
+    &g_mario_cap_w_first_change_animation_file,
 };
-SharedFilePtr *const sMarioCapModelFiles[3] = {
-    &gMarioCapModelFile,
-    &gLuigiCapModelFile,
-    &gWarioCapModelFile,
+SharedFilePtr *const s_mario_cap_model_files[3] = {
+    &g_mario_cap_model_file,
+    &g_luigi_cap_model_file,
+    &g_wario_cap_model_file,
 };
-SharedFilePtr *const sMarioCapEndingCapOffAnimationFiles[3] = {
-    &gMarioCapEdMCapOffAnimationFile,
-    &gMarioCapEdLCapOffAnimationFile,
-    &gMarioCapEdWCapOffAnimationFile,
+SharedFilePtr *const s_mario_cap_ending_cap_off_animation_files[3] = {
+    &g_mario_cap_ed_m_cap_off_animation_file,
+    &g_mario_cap_ed_l_cap_off_animation_file,
+    &g_mario_cap_ed_w_cap_off_animation_file,
 };
-SharedFilePtr *const sMarioCapEndingCapOffWaitAnimationFiles[3] = {
-    &gMarioCapEdMCapOffWaitAnimationFile,
-    &gMarioCapEdLCapOffWaitAnimationFile,
-    &gMarioCapEdWCapOffWaitAnimationFile,
+SharedFilePtr *const s_mario_cap_ending_cap_off_wait_animation_files[3] = {
+    &g_mario_cap_ed_m_cap_off_wait_animation_file,
+    &g_mario_cap_ed_l_cap_off_wait_animation_file,
+    &g_mario_cap_ed_w_cap_off_wait_animation_file,
 };

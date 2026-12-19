@@ -3,8 +3,8 @@
 #include "menu/item/item_state.h"
 #include "menu/item/menu_item.h"
 
-void ItemView_RequestItemState(int id, int index, short state) {
+void item_view_request_item_state(int id, int index, short state) {
     if (id == index)
         return;
-    gMenuWork->itemViews[index]->item->state->requestedState = state;
+    g_menu_work->item_views[index]->item->state->requested_state = state;
 }

@@ -6,31 +6,31 @@
 #include "game/actor/game_actor.h"
 
 struct daKpaTail_c : dActor_c {
-    dCcAc_c mdCcAc_c;
+    dCcAc_c md_cc_ac_c;
 
-    u32 mBowserUniqueID;
+    u32 m_bowser_unique_id;
 
-    daPly_c *mHeldPlayer;
+    daPly_c *m_held_player;
 
-    s32 mState;
+    s32 m_state;
 
-    u16 mTimer;
+    u16 m_timer;
 
-    u16 mHoldCountdown;
+    u16 m_hold_countdown;
 
     virtual ~daKpaTail_c();
 
-    int CleanupResources();
+    int cleanup_resources();
     int Render();
     int Behavior();
-    int InitResources();
+    int init_resources();
 
-    void TailLoop();
-    void ActHolding();
-    void ActCooldown();
-    void ActFree();
+    void tail_loop();
+    void act_holding();
+    void act_cooldown();
+    void act_free();
 };
 
-typedef char BowserTail_size_must_be_0x118[sizeof(daKpaTail_c) == 0x118 ? 1 : -1];
+typedef char BowserTailSizeMustBe0x118[sizeof(daKpaTail_c) == 0x118 ? 1 : -1];
 
 #endif

@@ -2,22 +2,22 @@
 #include "menu/gfx3d/gfx3d.h"
 #include "menu/util/menu_math.h"
 
-void Mesh_UpdateNormals(Ov007Mesh *mesh) {
+void mesh_update_normals(Ov007Mesh *mesh) {
     int x, y;
     Ov007Grid *grid = mesh->grid;
-    int cellColumns = grid->columns - 1;
-    int cellRows = grid->rows - 1;
-    Vector3_16 *pointNormal;
+    int cell_columns = grid->columns - 1;
+    int cell_rows = grid->rows - 1;
+    Vector316 *point_normal;
 
-    Mesh_ComputeFaceNormals(mesh->faceNormals, cellColumns, cellRows, mesh->verts, mesh->cellWidth, mesh->cellHeight);
+    mesh_compute_face_normals(mesh->face_normals, cell_columns, cell_rows, mesh->verts, mesh->cell_width, mesh->cell_height);
 
-    pointNormal = mesh->vertexNormals;
+    point_normal = mesh->vertex_normals;
     for (y = 0; y < mesh->grid->rows; y++) {
         for (x = 0; x < mesh->grid->columns; x++) {
-            Mesh_SumPointNormal((s16 *)pointNormal, (s16 *)mesh->faceNormals, cellColumns, cellRows, x, y);
-            pointNormal++;
+            mesh_sum_point_normal((s16 *)point_normal, (s16 *)mesh->face_normals, cell_columns, cell_rows, x, y);
+            point_normal++;
         }
     }
 
-    Math_NormalizeVectors16(mesh->vertexNormals, mesh->grid->columns * mesh->grid->rows, 1);
+    math_normalize_vectors16(mesh->vertex_normals, mesh->grid->columns * mesh->grid->rows, 1);
 }

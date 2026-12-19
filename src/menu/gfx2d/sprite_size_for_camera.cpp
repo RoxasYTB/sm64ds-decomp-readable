@@ -5,7 +5,7 @@
 #include "menu/gfx3d/menu_camera.h"
 #include "nitro/fx/fx_coprocessor.h"
 
-void Ov007Sprite::SizeForCamera(Ov007Camera *camera) {
+void Ov007Sprite::size_for_camera(Ov007Camera *camera) {
     {
         int x = depth;
         int idx = camera->fovy >> 4;
@@ -13,7 +13,7 @@ void Ov007Sprite::SizeForCamera(Ov007Camera *camera) {
         if (x < 0)
             x = -x;
         s16 sinFov = FX_SinIdx(idx);
-        worldWidth = FX_Div(FX_MUL((width << 12), FX_MUL(sinFov, x)), cosFov * 96);
+        world_width = FX_Div(FX_MUL((width << 12), FX_MUL(sinFov, x)), cosFov * 96);
     }
     {
         int x = depth;
@@ -22,7 +22,7 @@ void Ov007Sprite::SizeForCamera(Ov007Camera *camera) {
         if (x < 0)
             x = -x;
         s16 sinFov = FX_SinIdx(idx);
-        worldHeight =
+        world_height =
             FX_Div(FX_MUL((height << 12), FX_MUL(sinFov, x)), cosFov * 96);
     }
 }

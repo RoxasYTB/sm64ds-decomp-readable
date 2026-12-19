@@ -1,4 +1,4 @@
-enum d_a_obj_clock_huriko_AssetId { ASSET_C2_HURIKO_BMD = 0x05b3 };
+enum DAObjClockHurikoAssetId { ASSET_C2_HURIKO_BMD = 0x05b3 };
 
 #include "game/actors/object/clock_painting_pendulum.h"
 #include "engine/file/shared_file_ref.h"
@@ -10,59 +10,59 @@ enum d_a_obj_clock_huriko_AssetId { ASSET_C2_HURIKO_BMD = 0x05b3 };
 #define OBJ_CLOCK_HURIKO_ACCEL 8
 #define OBJ_CLOCK_HURIKO_TICK_SPEED 0x10
 
-extern signed char gNextSublevel;
-extern ModelFile gC2HurikoModelFile;
+extern signed char g_next_sublevel;
+extern ModelFile g_c2_huriko_model_file;
 
-daObjClockHuriko_c *daObjClockHuriko_c_classInit() {
+daObjClockHuriko_c *da_obj_clock_huriko_c_class_init() {
     return new daObjClockHuriko_c();
 }
 
-s32 daObjClockHuriko_c::InitResources() {
-    BMD_File *f = dExtSimpleModel_c::LoadFile(gC2HurikoModelFile);
-    mModel.SetFile(f, 1, -1);
-    UpdateModelTransform();
-    mAngSpeed = DEG(1.40625);
+s32 daObjClockHuriko_c::init_resources() {
+    BMDFile *f = dExtSimpleModel_c::load_file(g_c2_huriko_model_file);
+    m_model.set_file(f, 1, -1);
+    update_model_transform();
+    m_ang_speed = DEG(1.40625);
     return 1;
 }
 
 s32 daObjClockHuriko_c::Behavior() {
-    if (gNextSublevel <= 0) {
-        if (mAngle.z > 0) {
-            mAngSpeed -= OBJ_CLOCK_HURIKO_ACCEL;
+    if (g_next_sublevel <= 0) {
+        if (m_angle.z > 0) {
+            m_ang_speed -= OBJ_CLOCK_HURIKO_ACCEL;
         } else {
-            mAngSpeed += OBJ_CLOCK_HURIKO_ACCEL;
+            m_ang_speed += OBJ_CLOCK_HURIKO_ACCEL;
         }
-        mAngle.z += mAngSpeed;
-        s16 speed = mAngSpeed;
+        m_angle.z += m_ang_speed;
+        s16 speed = m_ang_speed;
         if (speed == OBJ_CLOCK_HURIKO_TICK_SPEED || speed == -OBJ_CLOCK_HURIKO_TICK_SPEED) {
-            Sound::PlayBank3(NCS_SE_SCT_FURIKO_S, mCamSpacePos);
+            Sound::play_bank3(NCS_SE_SCT_FURIKO_S, m_cam_space_pos);
         }
     }
-    UpdateModelTransform();
+    update_model_transform();
 
     return 1;
 }
 
 s32 daObjClockHuriko_c::Render() {
-    mModel.Render(0);
+    m_model.Render(0);
     return 1;
 }
 
-void daObjClockHuriko_c::UpdateModelTransform() {
-    Matrix4x3_FromRotationZXYExt(&mModel.mat4x3, mAngle.x, mAngle.y, mAngle.z);
-    mModel.mat4x3.t.x = mPos.x >> 3;
-    mModel.mat4x3.t.y = mPos.y >> 3;
-    mModel.mat4x3.t.z = mPos.z >> 3;
+void daObjClockHuriko_c::update_model_transform() {
+    matrix4_x3_from_rotation_zxy_ext(&m_model.mat4x3, m_angle.x, m_angle.y, m_angle.z);
+    m_model.mat4x3.t.x = m_pos.x >> 3;
+    m_model.mat4x3.t.y = m_pos.y >> 3;
+    m_model.mat4x3.t.z = m_pos.z >> 3;
 }
 
-s32 daObjClockHuriko_c::CleanupResources() {
-    gC2HurikoModelFile.Release();
+s32 daObjClockHuriko_c::cleanup_resources() {
+    g_c2_huriko_model_file.Release();
     return 1;
 }
 
-ModelFile gC2HurikoModelFile(ASSET_C2_HURIKO_BMD);
+ModelFile g_c2_huriko_model_file(ASSET_C2_HURIKO_BMD);
 
-extern "C" SpawnInfo<daObjClockHuriko_c> g_profile_CLOCK_HURIKO = {daObjClockHuriko_c_classInit,
+extern "C" SpawnInfo<daObjClockHuriko_c> g_profile_clock_huriko = {da_obj_clock_huriko_c_class_init,
                                                                    294,
                                                                    164,
                                                                    0x00000006,

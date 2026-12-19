@@ -9,13 +9,13 @@ struct dFdColor_c : dFdBrightness_c {
     dFdColor_c(fx32 initial = 0x1000);
 
     virtual ~dFdColor_c();
-    virtual void AdvanceFade();
+    virtual void advance_fade();
 };
 
 inline dFdColor_c::dFdColor_c(fx32 initial) : dFdBrightness_c(initial) {
     color = 0;
 }
 
-typedef char dFdColor_c_size_must_be_0x10[sizeof(dFdColor_c) == 0x10 ? 1 : -1];
+typedef char DFdColorCSizeMustBe0x10[sizeof(dFdColor_c) == 0x10 ? 1 : -1];
 
 #endif

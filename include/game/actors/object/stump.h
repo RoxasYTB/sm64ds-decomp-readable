@@ -4,30 +4,30 @@
 #include "game/actor/terrain_actor.h"
 
 struct daObjPile_c : dBgActor_c {
-    u8 mStepsLeft;
-    u8 mAttackCooldown;
-    u8 mBusy;
+    u8 m_steps_left;
+    u8 m_attack_cooldown;
+    u8 m_busy;
     u8 pad_321[3];
-    s32 mAngleDelta;
-    s16 mPrevAngle;
+    s32 m_angle_delta;
+    s16 m_prev_angle;
     u8 pad_32a[2];
 
-    dActor_c *mLinkedTag;
+    dActor_c *m_linked_tag;
 
     virtual ~daObjPile_c();
 
-    virtual s32 CleanupResources();
+    virtual s32 cleanup_resources();
     virtual s32 Render();
-    virtual s32 InitResources();
+    virtual s32 init_resources();
     virtual s32 Behavior();
 
-    void OnGroundPounded(dActor_c &other);
-    void OnHitByMegaChar(daPly_c &player);
+    void on_ground_pounded(dActor_c &other);
+    void on_hit_by_mega_char(daPly_c &player);
 
-    void NotifyTagPileGone();
-    void Sink(int flag);
+    void notify_tag_pile_gone();
+    void sink(int flag);
 };
 
-typedef char daObjPile_c_size_must_be_0x330[sizeof(daObjPile_c) == 0x330 ? 1 : -1];
+typedef char DaObjPileCSizeMustBe0x330[sizeof(daObjPile_c) == 0x330 ? 1 : -1];
 
 #endif

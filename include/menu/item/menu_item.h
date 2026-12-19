@@ -8,12 +8,12 @@
 extern "C" {
 #endif
 
-extern const Ov007ItemLayout sItemNodeLayouts[];
-extern const Ov007NodeSprites sItemNodeSprites[];
-extern const u8 sItemNodeSpritesAnimCount[];
+extern const Ov007ItemLayout s_item_node_layouts[];
+extern const Ov007NodeSprites s_item_node_sprites[];
+extern const u8 s_item_node_sprites_anim_count[];
 
-int ItemView_PlayChooseSound(int button);
-void ItemView_RequestItemState(int id, int index, short state);
+int item_view_play_choose_sound(int button);
+void item_view_request_item_state(int id, int index, short state);
 
 #ifdef __cplusplus
 }

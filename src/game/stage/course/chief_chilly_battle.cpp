@@ -10,131 +10,131 @@ enum {
     ASSET_EX_WARIO_ICL_BIN = 0x073a,
 };
 
-extern const fx32 sExWarioArea0TexAnimTranslations[1];
-extern const fx32 sExWarioArea0TexAnimScales[1];
-extern const BTAMaterialRecord sExWarioArea0TexAnimMaterials[1];
-extern const u16 sExWarioArea0TexAnimRotations[362];
-extern u16 sExWarioMinimapTiles[1];
-extern s16 sExWarioMinimapScales[1];
-extern u32 sExWarioStarCamera[1];
-extern ObjTable sExWarioArea0ObjTable;
-extern ObjTable sExWarioObjTable;
-extern u8 sExWarioFog[8];
-extern ObjSubTable sExWarioArea0ObjSubTables[1];
-extern Area sExWarioAreas[1];
-extern ViewEntry sExWarioViews[1];
-extern char sExWarioArea0TexAnimMaterialName[14];
-extern StandardEntry sExWarioEntrances[1];
-extern BTA_File sExWarioArea0TexAnim;
-extern LevelRec sExWarioLevelInfo;
-extern CLPS_Block sEwbIceAClpsBlock;
-extern CLPS_Block sEwbIceBClpsBlock;
-extern CLPS_Block sExWarioClps;
-extern CLPS_Block sEwbIceCClpsBlock;
-extern ObjSubTable sExWarioObjSubTables[6];
-extern StandardEntry sExWarioArea0Objects[18];
+extern const fx32 s_ex_wario_area0_tex_anim_translations[1];
+extern const fx32 s_ex_wario_area0_tex_anim_scales[1];
+extern const BTAMaterialRecord s_ex_wario_area0_tex_anim_materials[1];
+extern const u16 s_ex_wario_area0_tex_anim_rotations[362];
+extern u16 s_ex_wario_minimap_tiles[1];
+extern s16 s_ex_wario_minimap_scales[1];
+extern u32 s_ex_wario_star_camera[1];
+extern ObjTable s_ex_wario_area0_obj_table;
+extern ObjTable s_ex_wario_obj_table;
+extern u8 s_ex_wario_fog[8];
+extern ObjSubTable s_ex_wario_area0_obj_sub_tables[1];
+extern Area s_ex_wario_areas[1];
+extern ViewEntry s_ex_wario_views[1];
+extern char s_ex_wario_area0_tex_anim_material_name[14];
+extern StandardEntry s_ex_wario_entrances[1];
+extern BTAFile s_ex_wario_area0_tex_anim;
+extern LevelRec s_ex_wario_level_info;
+extern CLPSBlock s_ewb_ice_a_clps_block;
+extern CLPSBlock s_ewb_ice_b_clps_block;
+extern CLPSBlock s_ex_wario_clps;
+extern CLPSBlock s_ewb_ice_c_clps_block;
+extern ObjSubTable s_ex_wario_obj_sub_tables[6];
+extern StandardEntry s_ex_wario_area0_objects[18];
 
-u16 sExWarioMinimapTiles[1] = {0x0737};
+u16 s_ex_wario_minimap_tiles[1] = {0x0737};
 
-s16 sExWarioMinimapScales[1] = {0x07d0};
+s16 s_ex_wario_minimap_scales[1] = {0x07d0};
 
-u32 sExWarioStarCamera[1] = {0x00000004};
+u32 s_ex_wario_star_camera[1] = {0x00000004};
 
-const fx32 sExWarioArea0TexAnimTranslations[1] = {0x00000000};
+const fx32 s_ex_wario_area0_tex_anim_translations[1] = {0x00000000};
 
-const fx32 sExWarioArea0TexAnimScales[1] = {0x00001000};
+const fx32 s_ex_wario_area0_tex_anim_scales[1] = {0x00001000};
 
-ObjTable sExWarioObjTable = {0x0006, {0x00, 0x00}, &sExWarioObjSubTables[0]};
+ObjTable s_ex_wario_obj_table = {0x0006, {0x00, 0x00}, &s_ex_wario_obj_sub_tables[0]};
 
-ObjSubTable sExWarioArea0ObjSubTables[1] = {
-    {LVL_OBJ_STANDARD, 18, {0, 0}, &sExWarioArea0Objects[0]},
+ObjSubTable s_ex_wario_area0_obj_sub_tables[1] = {
+    {LVL_OBJ_STANDARD, 18, {0, 0}, &s_ex_wario_area0_objects[0]},
 };
 
-u8 sExWarioFog[8] = {
+u8 s_ex_wario_fog[8] = {
     0x01, 0xdd, 0xff, 0xff, 0x10, 0x27, 0xd8, 0xd6,
 };
 
-ObjTable sExWarioArea0ObjTable = {0x0001, {0x00, 0x00}, &sExWarioArea0ObjSubTables[0]};
+ObjTable s_ex_wario_area0_obj_table = {0x0001, {0x00, 0x00}, &s_ex_wario_area0_obj_sub_tables[0]};
 
-Area sExWarioAreas[1] = {
-    {(struct ObjTable *)&sExWarioArea0ObjTable, &sExWarioArea0TexAnim, 0x00, {0x00, 0x40, 0x06}}};
+Area s_ex_wario_areas[1] = {
+    {(struct ObjTable *)&s_ex_wario_area0_obj_table, &s_ex_wario_area0_tex_anim, 0x00, {0x00, 0x40, 0x06}}};
 
-ViewEntry sExWarioViews[1] = {
+ViewEntry s_ex_wario_views[1] = {
     {0x07, 0xff, 0x0000, 0x0000, 0x0000, {0x00, 0x00}, 0x0000, 0x0000}};
 
-char sExWarioArea0TexAnimMaterialName[] = "mat_zz_nagare";
+char s_ex_wario_area0_tex_anim_material_name[] = "mat_zz_nagare";
 
-StandardEntry sExWarioEntrances[1] = {
+StandardEntry s_ex_wario_entrances[1] = {
     {0x0000, 0x0000, 0x0a8c, (s16)0xfbe6, 0x0000, 0x0000, 0x0000, 0x0578}};
 
-BTA_File sExWarioArea0TexAnim = {0x0169,
+BTAFile s_ex_wario_area0_tex_anim = {0x0169,
                                 0,
-                                (fx32 *)&sExWarioArea0TexAnimScales[0],
-                                (u16 *)&sExWarioArea0TexAnimRotations[0],
-                                (fx32 *)&sExWarioArea0TexAnimTranslations[0],
+                                (fx32 *)&s_ex_wario_area0_tex_anim_scales[0],
+                                (u16 *)&s_ex_wario_area0_tex_anim_rotations[0],
+                                (fx32 *)&s_ex_wario_area0_tex_anim_translations[0],
                                 0x0001,
                                 0,
-                                (BTAMaterialRecord *)&sExWarioArea0TexAnimMaterials[0]};
+                                (BTAMaterialRecord *)&s_ex_wario_area0_tex_anim_materials[0]};
 
-const BTAMaterialRecord sExWarioArea0TexAnimMaterials[1] = {{0xffff,
+const BTAMaterialRecord s_ex_wario_area0_tex_anim_materials[1] = {{0xffff,
                                                    0x0000,
-                                                   (char *)&sExWarioArea0TexAnimMaterialName[0],
+                                                   (char *)&s_ex_wario_area0_tex_anim_material_name[0],
                                                    {0x0001, 0x0000},
                                                    {0x0001, 0x0000},
                                                    {0x0169, 0x0000},
                                                    {0x0001, 0x0000},
                                                    {0x0001, 0x0000}}};
 
-LevelRec sExWarioLevelInfo = {(struct CLPS_Block *)&sExWarioClps,
-                                (struct ObjTable *)&sExWarioObjTable,
+LevelRec s_ex_wario_level_info = {(struct CLPSBlock *)&s_ex_wario_clps,
+                                (struct ObjTable *)&s_ex_wario_obj_table,
                                 ASSET_EX_WARIO_ALL_BMD,
                                 ASSET_EX_WARIO_KCL,
                                 ASSET_EX_WARIO_ICG_BIN,
                                 ASSET_EX_WARIO_ICL_BIN,
-                                (struct Area *)&sExWarioAreas[0],
+                                (struct Area *)&s_ex_wario_areas[0],
                                 0x01,
                                 0x00,
                                 0x0708,
                                 0x0000004f};
 
-CLPS_Block sEwbIceAClpsBlock = {
+CLPSBlock s_ewb_ice_a_clps_block = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0001,
     {{CLPS_W0(0, 4, 7, CLPS_NO_VIEW, 7, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 
-CLPS_Block sEwbIceBClpsBlock = {
+CLPSBlock s_ewb_ice_b_clps_block = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0001,
     {{CLPS_W0(0, 4, 7, CLPS_NO_VIEW, 7, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 
-CLPS_Block sExWarioClps = {
+CLPSBlock s_ex_wario_clps = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0002,
     {{CLPS_W0(1, 0, 0, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY},
 };
 
-CLPS_Block sEwbIceCClpsBlock = {
+CLPSBlock s_ewb_ice_c_clps_block = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0001,
     {{CLPS_W0(0, 4, 7, CLPS_NO_VIEW, 7, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 
-ObjSubTable sExWarioObjSubTables[6] = {
-    {LVL_OBJ_VIEW, 1, {0, 0}, &sExWarioViews[0]},
-    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, &sExWarioMinimapTiles[0]},
-    {LVL_OBJ_ENTRANCE, 1, {0, 0}, &sExWarioEntrances[0]},
-    {LVL_OBJ_FOG, 1, {0, 0}, &sExWarioFog[0]},
-    {LVL_OBJ_MINIMAP_SCALE, 1, {0, 0}, &sExWarioMinimapScales[0]},
-    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, &sExWarioStarCamera[0]},
+ObjSubTable s_ex_wario_obj_sub_tables[6] = {
+    {LVL_OBJ_VIEW, 1, {0, 0}, &s_ex_wario_views[0]},
+    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, &s_ex_wario_minimap_tiles[0]},
+    {LVL_OBJ_ENTRANCE, 1, {0, 0}, &s_ex_wario_entrances[0]},
+    {LVL_OBJ_FOG, 1, {0, 0}, &s_ex_wario_fog[0]},
+    {LVL_OBJ_MINIMAP_SCALE, 1, {0, 0}, &s_ex_wario_minimap_scales[0]},
+    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, &s_ex_wario_star_camera[0]},
 };
 
-StandardEntry sExWarioArea0Objects[18] = {
+StandardEntry s_ex_wario_area0_objects[18] = {
     {0x0123, 0x0000, 0x03e8, 0x0000, 0x0000, 0x0000, 0x0000, 0xffff},
     {0x0001, 0x0000, 0x02ee, 0x0000, 0x0000, 0x0000, 0x0000, 0xffff},
     {0x0002, 0x0000, 0x02ee, 0x0796, 0x0000, 0x0000, 0x0000, 0xffff},
@@ -155,7 +155,7 @@ StandardEntry sExWarioArea0Objects[18] = {
     {0x0003, (s16)0xf8fc, 0x02ee, 0x0704, 0x0000, (s16)0xe000, 0x0000, 0xffff},
 };
 
-const u16 sExWarioArea0TexAnimRotations[362] = {
+const u16 s_ex_wario_area0_tex_anim_rotations[362] = {
     0x0000, 0x000b, 0x0017, 0x0022, 0x002e, 0x0039, 0x0044, 0x0050, 0x005b, 0x0066, 0x0072, 0x007d,
     0x0089, 0x0094, 0x009f, 0x00ab, 0x00b6, 0x00c1, 0x00cd, 0x00d8, 0x00e4, 0x00ef, 0x00fa, 0x0106,
     0x0111, 0x011c, 0x0128, 0x0133, 0x013f, 0x014a, 0x0155, 0x0161, 0x016c, 0x0177, 0x0183, 0x018e,

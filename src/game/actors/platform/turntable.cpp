@@ -8,50 +8,50 @@
 
 #define OBJ_KAITENDAI_CLSN_SCALE 0x199
 
-void daObjKaitendai_c_EmitDeletingDestructor(daObjKaitendai_c *p) {
+void da_obj_kaitendai_c_emit_deleting_destructor(daObjKaitendai_c *p) {
     delete p;
 }
 
-void daObjKaitendai_c_EmitDestructor(daObjKaitendai_c *p) {
+void da_obj_kaitendai_c_emit_destructor(daObjKaitendai_c *p) {
     p->~daObjKaitendai_c();
 }
 
-int daObjKaitendai_c::CleanupResourcesFrom(ResourceDescriptor *descriptor) {
-    if (mMeshCollider.IsEnabled())
-        mMeshCollider.Disable();
+int daObjKaitendai_c::cleanup_resources_from(ResourceDescriptor *descriptor) {
+    if (m_mesh_collider.is_enabled())
+        m_mesh_collider.disable();
     descriptor->model->Release();
     descriptor->collision->Release();
     return 1;
 }
 
 s32 daObjKaitendai_c::Render() {
-    mModel.Render(0);
+    m_model.Render(0);
     return 1;
 }
 
 s32 daObjKaitendai_c::Behavior() {
-    mPrevAngle.y += mPrevAngle.z;
-    mAngle.y = mPrevAngle.y;
-    UpdateModelPosAndRotY();
-    if (IsClsnInRangeOnScreen(0, 0))
-        UpdateClsnPosAndRot();
+    m_prev_angle.y += m_prev_angle.z;
+    m_angle.y = m_prev_angle.y;
+    update_model_pos_and_rot_y();
+    if (is_clsn_in_range_on_screen(0, 0))
+        update_clsn_pos_and_rot();
     return 1;
 }
 
-int daObjKaitendai_c::InitResourcesFrom(ResourceDescriptor *descriptor, s16 angle) {
+int daObjKaitendai_c::init_resources_from(ResourceDescriptor *descriptor, s16 angle) {
     s16 y;
 
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(*descriptor->model), 1, -1);
-    UpdateModelPosAndRotY();
-    UpdateClsnPosAndRot();
-    mMeshCollider.SetFile(dBgW_Kc::LoadFile(*descriptor->collision), mClsnMat, OBJ_KAITENDAI_CLSN_SCALE, mAngle.y,
+    m_model.set_file(dExtSimpleModel_c::load_file(*descriptor->model), 1, -1);
+    update_model_pos_and_rot_y();
+    update_clsn_pos_and_rot();
+    m_mesh_collider.set_file(dBgW_Kc::load_file(*descriptor->collision), m_clsn_mat, OBJ_KAITENDAI_CLSN_SCALE, m_angle.y,
                           *descriptor->clps);
-    mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosAndAngs);
-    mPrevAngle.z = angle;
-    y = mAngle.z;
+    m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_and_angs);
+    m_prev_angle.z = angle;
+    y = m_angle.z;
     if (y != 0) {
-        mPrevAngle.z = y;
-        mAngle.z = 0;
+        m_prev_angle.z = y;
+        m_angle.z = 0;
     }
     return 1;
 }

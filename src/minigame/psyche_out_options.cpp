@@ -7,36 +7,36 @@
 
 struct Matrix2x2;
 
-#define mStyle mParamA
-#define mVariant mParamB
+#define m_style m_param_a
+#define m_variant m_param_b
 
 enum {
-    kIconSoundPrev = 0,
-    kIconSoundNext = 1,
-    kIconSoundMode = 2,
-    kIconLightOn = 3,
-    kIconLightOff = 4,
-    kIconBack = 5,
-    kIconSoundLabel = 6,
-    kIconLightLabel = 7,
-    kIconCount = 8
+    ICON_SOUND_PREV = 0,
+    ICON_SOUND_NEXT = 1,
+    ICON_SOUND_MODE = 2,
+    ICON_LIGHT_ON = 3,
+    ICON_LIGHT_OFF = 4,
+    ICON_BACK = 5,
+    ICON_SOUND_LABEL = 6,
+    ICON_LIGHT_LABEL = 7,
+    ICON_COUNT = 8
 };
 
 enum {
-    kStyleSoundMode = 0,
-    kStyleLight = 1,
-    kStyleSoundPrev = 2,
-    kStyleSoundNext = 3,
-    kStyleSoundLabel = 4,
-    kStyleLightLabel = 5,
-    kStyleBack = 6
+    STYLE_SOUND_MODE = 0,
+    STYLE_LIGHT = 1,
+    STYLE_SOUND_PREV = 2,
+    STYLE_SOUND_NEXT = 3,
+    STYLE_SOUND_LABEL = 4,
+    STYLE_LIGHT_LABEL = 5,
+    STYLE_BACK = 6
 };
 
-enum { kPanelShut = 0, kPanelOpen = 1, kPanelClosing = 2 };
+enum { PANEL_SHUT = 0, PANEL_OPEN = 1, PANEL_CLOSING = 2 };
 
-enum { kSndMode = 0x64, kSndBack = 0x65, kSndLight = 0x66, kSndReject = 0x67 };
+enum { SND_MODE = 0x64, SND_BACK = 0x65, SND_LIGHT = 0x66, SND_REJECT = 0x67 };
 
-enum { kSubBgBit = 2 };
+enum { SUB_BG_BIT = 2 };
 #define PSOPT_SOUND_ROW_Y        0x38
 #define PSOPT_SOUND_MODE_X       0xac
 #define PSOPT_SOUND_PREV_X       0x64
@@ -60,37 +60,37 @@ enum { kSubBgBit = 2 };
 #define PSOPT_SCREEN_ROW_TILES   0x20
 
 extern "C" {
-extern void Mg_DrawSpriteListEntry(void *sprite, int x, int y, Matrix2x2 *matrix);
+extern void mg_draw_sprite_list_entry(void *sprite, int x, int y, Matrix2x2 *matrix);
 
-u16 sPsOptSoundPrevSprite[] = {0x00f8, 0x41f8, 0xd249, 0xffff};
-u16 sPsOptSoundNextSprite[] = {0x00f8, 0x41f8, 0xd247, 0xffff};
-extern int GetGameLanguage(void);
-int GetSoundMode(void);
-void SetSoundMode(int mode);
-void TurnBacklightOn(void);
-void TurnBacklightOff(void);
-extern unsigned char gSubScreenLayers;
-extern unsigned char gBacklightEnabled;
+u16 s_ps_opt_sound_prev_sprite[] = {0x00f8, 0x41f8, 0xd249, 0xffff};
+u16 s_ps_opt_sound_next_sprite[] = {0x00f8, 0x41f8, 0xd247, 0xffff};
+extern int get_game_language(void);
+int get_sound_mode(void);
+void set_sound_mode(int mode);
+void turn_backlight_on(void);
+void turn_backlight_off(void);
+extern unsigned char g_sub_screen_layers;
+extern unsigned char g_backlight_enabled;
 }
-void PsOpt_PlaceIcon(dMgPsOpt_c::TouchIcon_c *icon, int style, int variant, short x, short y);
+void ps_opt_place_icon(dMgPsOpt_c::TouchIcon_c *icon, int style, int variant, short x, short y);
 
 struct PsOptHalfSize {
-    PsOptHalfSize(short w, short h) : mHalfW(w), mHalfH(h) {}
+    PsOptHalfSize(short w, short h) : m_half_w(w), m_half_h(h) {}
     ~PsOptHalfSize();
 
-    short mHalfW;
-    short mHalfH;
+    short m_half_w;
+    short m_half_h;
 };
 
-PsOptHalfSize sPsOptIconPosA[5] = {
+PsOptHalfSize s_ps_opt_icon_pos_a[5] = {
     PsOptHalfSize(0x20, 0x10), PsOptHalfSize(0x20, 0x10), PsOptHalfSize(0x18, 0x10),
     PsOptHalfSize(0x1c, 0x10), PsOptHalfSize(0x1c, 0x10),
 };
-PsOptHalfSize sPsOptIconPosB[5] = {
+PsOptHalfSize s_ps_opt_icon_pos_b[5] = {
     PsOptHalfSize(0x30, 0x10), PsOptHalfSize(0x18, 0x10), PsOptHalfSize(0x30, 0x10),
     PsOptHalfSize(0x30, 0x10), PsOptHalfSize(0x30, 0x10),
 };
-PsOptHalfSize sPsOptStylePos[7] = {
+PsOptHalfSize s_ps_opt_style_pos[7] = {
     PsOptHalfSize(0x3c, 0x10), PsOptHalfSize(0x1c, 0x10), PsOptHalfSize(0x08, 0x10),
     PsOptHalfSize(0x08, 0x10), PsOptHalfSize(0x18, 0x10), PsOptHalfSize(0x28, 0x10),
     PsOptHalfSize(0x20, 0x10),
@@ -99,178 +99,178 @@ PsOptHalfSize sPsOptStylePos[7] = {
 dMgPsOpt_c::TouchIcon_c::TouchIcon_c() {}
 
 dMgPsOpt_c::dMgPsOpt_c() {
-    PsOpt_PlaceIcon(&mIcons[kIconSoundMode], kStyleSoundMode, GetSoundMode(), PSOPT_SOUND_MODE_X, PSOPT_SOUND_ROW_Y);
-    PsOpt_PlaceIcon(&mIcons[kIconSoundPrev], kStyleSoundPrev, 0, PSOPT_SOUND_PREV_X, PSOPT_SOUND_ROW_Y);
-    PsOpt_PlaceIcon(&mIcons[kIconSoundNext], kStyleSoundNext, 0, PSOPT_SOUND_NEXT_X, PSOPT_SOUND_ROW_Y);
-    PsOpt_PlaceIcon(&mIcons[kIconSoundLabel], kStyleSoundLabel, 0,
-                    sPsOptIconPosA[GetGameLanguage()].mHalfW + PSOPT_LABEL_X, PSOPT_SOUND_ROW_Y);
-    PsOpt_PlaceIcon(&mIcons[kIconLightOn], kStyleLight, 0, PSOPT_LIGHT_ON_X, PSOPT_LIGHT_ROW_Y);
-    PsOpt_PlaceIcon(&mIcons[kIconLightOff], kStyleLight, 0, PSOPT_LIGHT_OFF_X, PSOPT_LIGHT_ROW_Y);
-    PsOpt_PlaceIcon(&mIcons[kIconLightLabel], kStyleLightLabel, 0,
-                    sPsOptIconPosB[GetGameLanguage()].mHalfW + PSOPT_LABEL_X, PSOPT_LIGHT_ROW_Y);
-    PsOpt_PlaceIcon(&mIcons[kIconBack], kStyleBack, 0, PSOPT_BACK_X, PSOPT_BACK_Y);
+    ps_opt_place_icon(&m_icons[ICON_SOUND_MODE], STYLE_SOUND_MODE, get_sound_mode(), PSOPT_SOUND_MODE_X, PSOPT_SOUND_ROW_Y);
+    ps_opt_place_icon(&m_icons[ICON_SOUND_PREV], STYLE_SOUND_PREV, 0, PSOPT_SOUND_PREV_X, PSOPT_SOUND_ROW_Y);
+    ps_opt_place_icon(&m_icons[ICON_SOUND_NEXT], STYLE_SOUND_NEXT, 0, PSOPT_SOUND_NEXT_X, PSOPT_SOUND_ROW_Y);
+    ps_opt_place_icon(&m_icons[ICON_SOUND_LABEL], STYLE_SOUND_LABEL, 0,
+                    s_ps_opt_icon_pos_a[get_game_language()].m_half_w + PSOPT_LABEL_X, PSOPT_SOUND_ROW_Y);
+    ps_opt_place_icon(&m_icons[ICON_LIGHT_ON], STYLE_LIGHT, 0, PSOPT_LIGHT_ON_X, PSOPT_LIGHT_ROW_Y);
+    ps_opt_place_icon(&m_icons[ICON_LIGHT_OFF], STYLE_LIGHT, 0, PSOPT_LIGHT_OFF_X, PSOPT_LIGHT_ROW_Y);
+    ps_opt_place_icon(&m_icons[ICON_LIGHT_LABEL], STYLE_LIGHT_LABEL, 0,
+                    s_ps_opt_icon_pos_b[get_game_language()].m_half_w + PSOPT_LABEL_X, PSOPT_LIGHT_ROW_Y);
+    ps_opt_place_icon(&m_icons[ICON_BACK], STYLE_BACK, 0, PSOPT_BACK_X, PSOPT_BACK_Y);
 
-    mIconCount = kIconCount;
-    mIconCount = 0;
-    mActive = kPanelShut;
+    m_icon_count = ICON_COUNT;
+    m_icon_count = 0;
+    m_active = PANEL_SHUT;
 }
 
 dMgPsOpt_c::~dMgPsOpt_c() {}
 
 dMgPsOpt_c::TouchIcon_c::~TouchIcon_c() {}
 
-void dMgPsOpt_c::Open() {
-    mIcons[kIconSoundMode].mOn = 1;
-    if (gBacklightEnabled != 0) {
-        mIcons[kIconLightOn].mOn = 1;
-        mIcons[kIconLightOff].mOn = 0;
+void dMgPsOpt_c::open() {
+    m_icons[ICON_SOUND_MODE].m_on = 1;
+    if (g_backlight_enabled != 0) {
+        m_icons[ICON_LIGHT_ON].m_on = 1;
+        m_icons[ICON_LIGHT_OFF].m_on = 0;
     } else {
-        mIcons[kIconLightOn].mOn = 0;
-        mIcons[kIconLightOff].mOn = 1;
+        m_icons[ICON_LIGHT_ON].m_on = 0;
+        m_icons[ICON_LIGHT_OFF].m_on = 1;
     }
-    mIcons[kIconBack].mOn = 0;
-    gSubScreenLayers |= kSubBgBit;
-    mIconCount = kIconCount;
-    mActive = kPanelOpen;
+    m_icons[ICON_BACK].m_on = 0;
+    g_sub_screen_layers |= SUB_BG_BIT;
+    m_icon_count = ICON_COUNT;
+    m_active = PANEL_OPEN;
 }
 
 void dMgPsOpt_c::Close() {
-    gSubScreenLayers &= ~kSubBgBit;
-    mIconCount = 0;
-    mActive = kPanelShut;
+    g_sub_screen_layers &= ~SUB_BG_BIT;
+    m_icon_count = 0;
+    m_active = PANEL_SHUT;
 }
 
 u8 dMgPsOpt_c::Update() {
-    u8 state = mActive;
+    u8 state = m_active;
 
     switch (state) {
-    case kPanelOpen:
-        if (mIcons[kIconBack].TouchArea_Update(-1)) {
-            mIcons[kIconBack].Press();
-            mCloseTimer = PSOPT_CLOSE_FRAMES;
-            mActive = kPanelClosing;
-            Sound_PlayBank2_2D(kSndBack);
+    case PANEL_OPEN:
+        if (m_icons[ICON_BACK].touch_area_update(-1)) {
+            m_icons[ICON_BACK].press();
+            m_close_timer = PSOPT_CLOSE_FRAMES;
+            m_active = PANEL_CLOSING;
+            sound_play_bank2_2_d(SND_BACK);
         } else {
-            if (mIcons[kIconSoundMode].mReady != 0) {
+            if (m_icons[ICON_SOUND_MODE].m_ready != 0) {
                 int changed = 0;
-                int mode = GetSoundMode();
+                int mode = get_sound_mode();
 
-                if (mIcons[kIconSoundMode].TouchArea_Update(-1) ||
-                    mIcons[kIconSoundNext].TouchArea_Update(-1) ||
-                    mIcons[kIconSoundLabel].TouchArea_Update(-1)) {
+                if (m_icons[ICON_SOUND_MODE].touch_area_update(-1) ||
+                    m_icons[ICON_SOUND_NEXT].touch_area_update(-1) ||
+                    m_icons[ICON_SOUND_LABEL].touch_area_update(-1)) {
                     if (mode == PSOPT_LAST_SOUND_MODE)
                         mode = 0;
                     else
                         mode = (mode + 1) & 0xff;
-                    mIcons[kIconSoundNext].mOn = 0;
-                    mIcons[kIconSoundNext].Press();
+                    m_icons[ICON_SOUND_NEXT].m_on = 0;
+                    m_icons[ICON_SOUND_NEXT].press();
                     changed = 1;
-                } else if (mIcons[kIconSoundPrev].TouchArea_Update(-1)) {
+                } else if (m_icons[ICON_SOUND_PREV].touch_area_update(-1)) {
                     if (mode == 0)
                         mode = PSOPT_LAST_SOUND_MODE;
                     else
                         mode = (mode - 1) & 0xff;
-                    mIcons[kIconSoundPrev].mOn = 0;
-                    mIcons[kIconSoundPrev].Press();
+                    m_icons[ICON_SOUND_PREV].m_on = 0;
+                    m_icons[ICON_SOUND_PREV].press();
                     changed = 1;
                 }
 
                 if (changed != 0) {
-                    SetSoundMode(mode);
-                    mIcons[kIconSoundMode].mVariant = mode;
-                    mIcons[kIconSoundMode].Select();
-                    Sound_PlayBank2_2D(kSndMode);
+                    set_sound_mode(mode);
+                    m_icons[ICON_SOUND_MODE].m_variant = mode;
+                    m_icons[ICON_SOUND_MODE].select();
+                    sound_play_bank2_2_d(SND_MODE);
                 }
             }
 
-            if (mIcons[kIconLightOn].mReady != 0 && mIcons[kIconLightOff].mReady != 0) {
+            if (m_icons[ICON_LIGHT_ON].m_ready != 0 && m_icons[ICON_LIGHT_OFF].m_ready != 0) {
                 int dir = 0;
 
-                if (mIcons[kIconLightOn].TouchArea_Update(-1)) {
+                if (m_icons[ICON_LIGHT_ON].touch_area_update(-1)) {
                     dir = -1;
-                } else if (mIcons[kIconLightOff].TouchArea_Update(-1)) {
+                } else if (m_icons[ICON_LIGHT_OFF].touch_area_update(-1)) {
                     dir = 1;
-                } else if (mIcons[kIconLightLabel].TouchArea_Update(-1)) {
-                    dir = (mIcons[kIconLightOn].mOn != 0) ? 1 : -1;
+                } else if (m_icons[ICON_LIGHT_LABEL].touch_area_update(-1)) {
+                    dir = (m_icons[ICON_LIGHT_ON].m_on != 0) ? 1 : -1;
                 }
 
                 if (dir < 0) {
-                    if (mIcons[kIconLightOn].mOn != 0) {
-                        Sound_PlayBank2_2D(kSndReject);
+                    if (m_icons[ICON_LIGHT_ON].m_on != 0) {
+                        sound_play_bank2_2_d(SND_REJECT);
                     } else {
-                        TurnBacklightOn();
-                        Sound_PlayBank2_2D(kSndLight);
+                        turn_backlight_on();
+                        sound_play_bank2_2_d(SND_LIGHT);
                     }
-                    mIcons[kIconLightOn].Select();
-                    mIcons[kIconLightOff].mOn = 0;
+                    m_icons[ICON_LIGHT_ON].select();
+                    m_icons[ICON_LIGHT_OFF].m_on = 0;
                 } else if (dir > 0) {
-                    if (mIcons[kIconLightOff].mOn != 0) {
-                        Sound_PlayBank2_2D(kSndReject);
+                    if (m_icons[ICON_LIGHT_OFF].m_on != 0) {
+                        sound_play_bank2_2_d(SND_REJECT);
                     } else {
-                        TurnBacklightOff();
-                        Sound_PlayBank2_2D(kSndLight);
+                        turn_backlight_off();
+                        sound_play_bank2_2_d(SND_LIGHT);
                     }
-                    mIcons[kIconLightOn].mOn = 0;
-                    mIcons[kIconLightOff].Select();
+                    m_icons[ICON_LIGHT_ON].m_on = 0;
+                    m_icons[ICON_LIGHT_OFF].select();
                 }
             }
         }
         break;
 
-    case kPanelClosing:
-        if (DecIfAbove0_Byte(&mCloseTimer) == 0)
+    case PANEL_CLOSING:
+        if (dec_if_above0_byte(&m_close_timer) == 0)
             Close();
         break;
     }
 
-    for (int i = 0; i < mIconCount; i++)
-        mIcons[i].Behavior();
+    for (int i = 0; i < m_icon_count; i++)
+        m_icons[i].Behavior();
 
-    return mActive;
+    return m_active;
 }
 
 int dMgPsOpt_c::Draw() {
     int i;
 
-    if (mActive == kPanelShut)
+    if (m_active == PANEL_SHUT)
         return 0;
 
-    for (i = 0; i < mIconCount; i++) {
-        mIcons[i].Render();
+    for (i = 0; i < m_icon_count; i++) {
+        m_icons[i].Render();
     }
 
     return 1;
 }
 
-int dMgPsOpt_c::IsIdle() {
+int dMgPsOpt_c::is_idle() {
     int i;
 
-    for (i = 0; i < mIconCount; i++) {
-        if (mIcons[i].mPressTimer != 0)
+    for (i = 0; i < m_icon_count; i++) {
+        if (m_icons[i].m_press_timer != 0)
             return 0;
     }
 
     return 1;
 }
 
-void PsOpt_PlaceIcon(dMgPsOpt_c::TouchIcon_c *icon, int style, int variant, short x, short y) {
+void ps_opt_place_icon(dMgPsOpt_c::TouchIcon_c *icon, int style, int variant, short x, short y) {
     int kind;
     int lang, lang2;
 
-    icon->mStyle = style;
-    kind = (style < kStyleBack) ? 2 : 1;
-    icon->mVariant = variant;
+    icon->m_style = style;
+    kind = (style < STYLE_BACK) ? 2 : 1;
+    icon->m_variant = variant;
 
-    if (style == kStyleSoundLabel) {
-        lang = GetGameLanguage();
-        lang2 = GetGameLanguage();
-        icon->Place(kind, x, y, sPsOptIconPosA[lang].mHalfW, sPsOptIconPosA[lang2].mHalfH);
-    } else if (style == kStyleLightLabel) {
-        lang = GetGameLanguage();
-        lang2 = GetGameLanguage();
-        icon->Place(kind, x, y, sPsOptIconPosB[lang].mHalfW, sPsOptIconPosB[lang2].mHalfH);
+    if (style == STYLE_SOUND_LABEL) {
+        lang = get_game_language();
+        lang2 = get_game_language();
+        icon->Place(kind, x, y, s_ps_opt_icon_pos_a[lang].m_half_w, s_ps_opt_icon_pos_a[lang2].m_half_h);
+    } else if (style == STYLE_LIGHT_LABEL) {
+        lang = get_game_language();
+        lang2 = get_game_language();
+        icon->Place(kind, x, y, s_ps_opt_icon_pos_b[lang].m_half_w, s_ps_opt_icon_pos_b[lang2].m_half_h);
     } else {
-        icon->Place(kind, x, y, sPsOptStylePos[style].mHalfW, sPsOptStylePos[style].mHalfH);
+        icon->Place(kind, x, y, s_ps_opt_style_pos[style].m_half_w, s_ps_opt_style_pos[style].m_half_h);
     }
 }
 
@@ -288,48 +288,48 @@ void dMgPsOpt_c::TouchIcon_c::Render() {
     int h;
     int x;
 
-    xy[0] = mX;
-    xy[1] = mY;
+    xy[0] = m_x;
+    xy[1] = m_y;
 
-    switch (mStyle) {
-    case kStyleSoundPrev:
-        if (mOn != 0)
+    switch (m_style) {
+    case STYLE_SOUND_PREV:
+        if (m_on != 0)
             xy[0] = (xy[0] - PSOPT_PRESS_SHIFT);
-        sprites = sPsOptSoundPrevSprite;
+        sprites = s_ps_opt_sound_prev_sprite;
         break;
 
-    case kStyleSoundNext:
-        if (mOn != 0)
+    case STYLE_SOUND_NEXT:
+        if (m_on != 0)
             xy[0] = (xy[0] + PSOPT_PRESS_SHIFT);
-        sprites = sPsOptSoundNextSprite;
+        sprites = s_ps_opt_sound_next_sprite;
         break;
 
-    case kStyleSoundMode:
+    case STYLE_SOUND_MODE:
         scr = (u16 *)((char *)G2S_GetBG1ScrPtr() + PSOPT_MODE_SCREEN_OFFSET);
-        tile = ((mVariant << 6) + PSOPT_MODE_FIRST_TILE);
+        tile = ((m_variant << 6) + PSOPT_MODE_FIRST_TILE);
         for (i = 0; i < PSOPT_MODE_TILES; i++) {
             scr[0] = tile;
             scr[PSOPT_SCREEN_ROW] = (tile + PSOPT_TILE_ROW);
             scr++;
             tile++;
         }
-    case kStyleLight:
-    case kStyleBack:
-        mask = (mOn != 0) ? 0 : PSOPT_DIM_PALETTE_BITS;
-        w = mHalfW;
+    case STYLE_LIGHT:
+    case STYLE_BACK:
+        mask = (m_on != 0) ? 0 : PSOPT_DIM_PALETTE_BITS;
+        w = m_half_w;
         scr = (u16 *)G2S_GetBG1ScrPtr();
-        x = mX;
-        h = mHalfH;
+        x = m_x;
+        h = m_half_h;
         x -= w;
         x >>= 3;
         scr += x;
-        y = mY;
+        y = m_y;
         y -= h;
         scr += (y >> 3) << 5;
-        for (row = 0; row < mHalfH >> 2; row++) {
+        for (row = 0; row < m_half_h >> 2; row++) {
             for (col = 0; col < w >> 2; col++) {
                 scr[col] = (mask | (scr[col] & PSOPT_TILE_MASK));
-                w = mHalfW;
+                w = m_half_w;
             }
             scr += PSOPT_SCREEN_ROW_TILES;
         }
@@ -339,5 +339,5 @@ void dMgPsOpt_c::TouchIcon_c::Render() {
         return;
     }
 
-    Mg_DrawSpriteListEntry(sprites, xy[0], xy[1], 0);
+    mg_draw_sprite_list_entry(sprites, xy[0], xy[1], 0);
 }

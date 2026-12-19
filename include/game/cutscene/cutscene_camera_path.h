@@ -14,10 +14,10 @@ struct CutsceneSplinePoint {
 };
 
 struct CutsceneSpline {
-    u8 numPoints;
+    u8 num_points;
     CutsceneSplinePoint *points;
 };
 
-int MovePointAlongSpline(Vector3 *, s16 *, s32 *, CutsceneSpline *);
+int move_point_along_spline(Vector3 *, s16 *, s32 *, CutsceneSpline *);
 
 #endif

@@ -30,37 +30,37 @@
 extern "C" {
 #endif
 
-u8 GetLinkByte(int, int);
-void SetLinkByte(int, int);
-int GetLocalPlayerId(void);
+u8 get_link_byte(int, int);
+void set_link_byte(int, int);
+int get_local_player_id(void);
 
-u8 IsPlayerWarping(int);
-void WarpPlayer(int, int);
-void ClearPlayerWarp(int);
-u8 IsPlayerReady(int);
-void SetLocalPlayerReady(void);
-void ClearLocalPlayerReady(void);
+u8 is_player_warping(int);
+void warp_player(int, int);
+void clear_player_warp(int);
+u8 is_player_ready(int);
+void set_local_player_ready(void);
+void clear_local_player_ready(void);
 
-u8 GetParentCourseIndex(void);
-void SetParentCourseIndex(u32);
+u8 get_parent_course_index(void);
+void set_parent_course_index(u32);
 
-u8 IsPlayerInSession(int);
-u8 GetSessionPlayerMask(void);
-void SetSessionPlayerMask(u32);
-u8 IsPlayerReadyForRematch(int);
-void SetLocalPlayerReadyForRematch(void);
-void ClearLocalPlayerReadyForRematch(void);
-u8 IsGoSignalRaised(void);
-void RaiseGoSignal(void);
-void ClearGoSignal(void);
+u8 is_player_in_session(int);
+u8 get_session_player_mask(void);
+void set_session_player_mask(u32);
+u8 is_player_ready_for_rematch(int);
+void set_local_player_ready_for_rematch(void);
+void clear_local_player_ready_for_rematch(void);
+u8 is_go_signal_raised(void);
+void raise_go_signal(void);
+void clear_go_signal(void);
 
-u8 GetCourseSelectAction(void);
-void SetCourseSelectAction(u32);
+u8 get_course_select_action(void);
+void set_course_select_action(u32);
 
-u8 GetControllerMode(int);
-void PostControllerMode(int, u8);
+u8 get_controller_mode(int);
+void post_controller_mode(int, u8);
 
-void Link_RunFrame(void);
+void link_run_frame(void);
 #ifdef __cplusplus
 }
 #endif

@@ -1,4 +1,4 @@
-enum daFRing_c_AssetId {
+enum DaFRingCAssetId {
     ASSET_KPA_SHWAVE_BCA = 0x0383,
     ASSET_KPA_SHWAVE_BMD = 0x0384,
     ASSET_KPA_SHWAVE_BTP = 0x0385
@@ -18,109 +18,109 @@ enum daFRing_c_AssetId {
 #include "engine/math/calc.h"
 #include "engine/math/matrix_stack.h"
 
-int sShockwaveBandScales[] = {0x787, 0x800, 0x0f0f, 0x1000};
+int s_shockwave_band_scales[] = {0x787, 0x800, 0x0f0f, 0x1000};
 
-extern AnimFile gKpaShwaveAnimationFile;
-extern TexSeqFile gKpaShwaveTextureSequenceFile;
-extern ModelFile gKpaShwaveModelFile;
+extern AnimFile g_kpa_shwave_animation_file;
+extern TexSeqFile g_kpa_shwave_texture_sequence_file;
+extern ModelFile g_kpa_shwave_model_file;
 
-extern BMA_File sFRingMatAnim;
-extern BTA_File sFRingTexAnim;
+extern BMAFile s_f_ring_mat_anim;
+extern BTAFile s_f_ring_tex_anim;
 
 daFRing_c::~daFRing_c() {}
 
-s32 daFRing_c::CleanupResources() {
-    gKpaShwaveModelFile.Release();
-    gKpaShwaveAnimationFile.Release();
-    gKpaShwaveTextureSequenceFile.Release();
+s32 daFRing_c::cleanup_resources() {
+    g_kpa_shwave_model_file.Release();
+    g_kpa_shwave_animation_file.Release();
+    g_kpa_shwave_texture_sequence_file.Release();
     return 1;
 }
 
 s32 daFRing_c::Render() {
-    mTextureSequence1.Update(mAnmModel1.data);
-    mTextureSequence2.Update(mAnmModel2.data);
-    mMaterialChanger1.Update(mAnmModel1.data);
-    mMaterialChanger2.Update(mAnmModel2.data);
-    mTextureTransformer1.Update(mAnmModel1.data);
-    mTextureTransformer2.Update(mAnmModel2.data);
-    mAnmModel1.Render(0);
+    m_texture_sequence1.Update(m_anm_model1.data);
+    m_texture_sequence2.Update(m_anm_model2.data);
+    m_material_changer1.Update(m_anm_model1.data);
+    m_material_changer2.Update(m_anm_model2.data);
+    m_texture_transformer1.Update(m_anm_model1.data);
+    m_texture_transformer2.Update(m_anm_model2.data);
+    m_anm_model1.Render(0);
     Vector3 scale;
     scale.x = FX32_CONST(0.5);
     scale.y = FX32_CONST(0.5);
     scale.z = FX32_CONST(0.5);
-    mAnmModel2.Render(&scale);
+    m_anm_model2.Render(&scale);
     return 1;
 }
 
 s32 daFRing_c::Behavior() {
     mFrame++;
-    daPly_c *player = ClosestPlayer();
+    daPly_c *player = closest_player();
     unsigned int frame = mFrame;
     int reach = frame * FRING_REACH_PER_FRAME;
-    if (player != 0 && frame < FRING_LAST_FRAME && player->mIsAirborne == 0) {
-        int dist = Vec3_HorzDist(&mPos, &player->mPos);
-        int band0 = reach * sShockwaveBandScales[0];
-        int band1 = reach * sShockwaveBandScales[1];
-        int band2 = reach * sShockwaveBandScales[2];
-        int band3 = reach * sShockwaveBandScales[3];
+    if (player != 0 && frame < FRING_LAST_FRAME && player->m_is_airborne == 0) {
+        int dist = vec3_horz_dist(&m_pos, &player->m_pos);
+        int band0 = reach * s_shockwave_band_scales[0];
+        int band1 = reach * s_shockwave_band_scales[1];
+        int band2 = reach * s_shockwave_band_scales[2];
+        int band3 = reach * s_shockwave_band_scales[3];
         if ((band0 < dist && dist < band1) || (band2 < dist && dist < band3))
-            player->Shock(1);
+            player->shock(1);
     }
-    mTextureSequence1.Advance();
-    mTextureSequence2.Advance();
-    mMaterialChanger1.Advance();
-    mMaterialChanger2.Advance();
-    mTextureTransformer1.Advance();
-    mTextureTransformer2.Advance();
-    static_cast<dExtFrameCtrl_c &>(mAnmModel1).Advance();
-    static_cast<dExtFrameCtrl_c &>(mAnmModel2).Advance();
-    Matrix4x3_FromTranslation(&mAnmModel1.mat4x3, mPos.x >> 3, mPos.y >> 3, mPos.z >> 3);
-    Matrix4x3_FromTranslation(&mAnmModel2.mat4x3, mPos.x >> 3, mPos.y >> 3, mPos.z >> 3);
-    if (static_cast<dExtFrameCtrl_c &>(mAnmModel1).Finished())
-        MarkForDestruction();
+    m_texture_sequence1.Advance();
+    m_texture_sequence2.Advance();
+    m_material_changer1.Advance();
+    m_material_changer2.Advance();
+    m_texture_transformer1.Advance();
+    m_texture_transformer2.Advance();
+    static_cast<dExtFrameCtrl_c &>(m_anm_model1).Advance();
+    static_cast<dExtFrameCtrl_c &>(m_anm_model2).Advance();
+    matrix4_x3_from_translation(&m_anm_model1.mat4x3, m_pos.x >> 3, m_pos.y >> 3, m_pos.z >> 3);
+    matrix4_x3_from_translation(&m_anm_model2.mat4x3, m_pos.x >> 3, m_pos.y >> 3, m_pos.z >> 3);
+    if (static_cast<dExtFrameCtrl_c &>(m_anm_model1).Finished())
+        mark_for_destruction();
     return 1;
 }
 
-s32 daFRing_c::InitResources() {
-    mAnmModel1.SetFile(dExtSimpleModel_c::LoadFile(gKpaShwaveModelFile), 1, FRING_POLYGON_ID);
-    mAnmModel2.SetFile((BMD_File *)gKpaShwaveModelFile.filePtr, 1, FRING_POLYGON_ID);
+s32 daFRing_c::init_resources() {
+    m_anm_model1.set_file(dExtSimpleModel_c::load_file(g_kpa_shwave_model_file), 1, FRING_POLYGON_ID);
+    m_anm_model2.set_file((BMDFile *)g_kpa_shwave_model_file.file_ptr, 1, FRING_POLYGON_ID);
 
-    dExtFrameCtrl_c::LoadFile(gKpaShwaveAnimationFile);
-    dExtAnmTexPat_c::LoadFile(gKpaShwaveTextureSequenceFile);
+    dExtFrameCtrl_c::load_file(g_kpa_shwave_animation_file);
+    dExtAnmTexPat_c::load_file(g_kpa_shwave_texture_sequence_file);
 
-    mAnmModel1.SetMaterialFlags(FRING_MATERIAL_FLAGS);
-    mAnmModel2.SetMaterialFlags(FRING_MATERIAL_FLAGS);
+    m_anm_model1.set_material_flags(FRING_MATERIAL_FLAGS);
+    m_anm_model2.set_material_flags(FRING_MATERIAL_FLAGS);
 
-    mAnmModel1.SetAnim((BCA_File *)gKpaShwaveAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
-    mAnmModel2.SetAnim((BCA_File *)gKpaShwaveAnimationFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+    m_anm_model1.set_anim((BCAFile *)g_kpa_shwave_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+    m_anm_model2.set_anim((BCAFile *)g_kpa_shwave_animation_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
 
-    dExtAnmTexPat_c::Prepare(*(BMD_File *)gKpaShwaveModelFile.filePtr,
-                             *(BTP_File *)gKpaShwaveTextureSequenceFile.filePtr);
-    dExtAnmTexPat_c::Prepare(*(BMD_File *)gKpaShwaveModelFile.filePtr,
-                             *(BTP_File *)gKpaShwaveTextureSequenceFile.filePtr);
-    mTextureSequence1.SetFile(*(BTP_File *)gKpaShwaveTextureSequenceFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
-    mTextureSequence2.SetFile(*(BTP_File *)gKpaShwaveTextureSequenceFile.filePtr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+    dExtAnmTexPat_c::prepare(*(BMDFile *)g_kpa_shwave_model_file.file_ptr,
+                             *(BTPFile *)g_kpa_shwave_texture_sequence_file.file_ptr);
+    dExtAnmTexPat_c::prepare(*(BMDFile *)g_kpa_shwave_model_file.file_ptr,
+                             *(BTPFile *)g_kpa_shwave_texture_sequence_file.file_ptr);
+    m_texture_sequence1.set_file(*(BTPFile *)g_kpa_shwave_texture_sequence_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
+    m_texture_sequence2.set_file(*(BTPFile *)g_kpa_shwave_texture_sequence_file.file_ptr, ANIM_PLAY_ONCE, FX32_ONE, 0);
 
-    dExtAnmMaterial_c::Prepare(*(BMD_File *)gKpaShwaveModelFile.filePtr, sFRingMatAnim);
-    dExtAnmMaterial_c::Prepare(*(BMD_File *)gKpaShwaveModelFile.filePtr, sFRingMatAnim);
-    mMaterialChanger1.SetFile(sFRingMatAnim, ANIM_PLAY_ONCE, FX32_CONST(1.0), 0);
-    mMaterialChanger2.SetFile(sFRingMatAnim, ANIM_PLAY_ONCE, FX32_CONST(1.0), 0);
+    dExtAnmMaterial_c::prepare(*(BMDFile *)g_kpa_shwave_model_file.file_ptr, s_f_ring_mat_anim);
+    dExtAnmMaterial_c::prepare(*(BMDFile *)g_kpa_shwave_model_file.file_ptr, s_f_ring_mat_anim);
+    m_material_changer1.set_file(s_f_ring_mat_anim, ANIM_PLAY_ONCE, FX32_CONST(1.0), 0);
+    m_material_changer2.set_file(s_f_ring_mat_anim, ANIM_PLAY_ONCE, FX32_CONST(1.0), 0);
 
-    dExtAnmTexSRT_c::Prepare(*(BMD_File *)gKpaShwaveModelFile.filePtr, sFRingTexAnim);
-    dExtAnmTexSRT_c::Prepare(*(BMD_File *)gKpaShwaveModelFile.filePtr, sFRingTexAnim);
-    mTextureTransformer1.SetFile(sFRingTexAnim, ANIM_PLAY_ONCE, FX32_ONE, 0);
-    mTextureTransformer2.SetFile(sFRingTexAnim, ANIM_PLAY_ONCE, FX32_ONE, 0);
+    dExtAnmTexSRT_c::prepare(*(BMDFile *)g_kpa_shwave_model_file.file_ptr, s_f_ring_tex_anim);
+    dExtAnmTexSRT_c::prepare(*(BMDFile *)g_kpa_shwave_model_file.file_ptr, s_f_ring_tex_anim);
+    m_texture_transformer1.set_file(s_f_ring_tex_anim, ANIM_PLAY_ONCE, FX32_ONE, 0);
+    m_texture_transformer2.set_file(s_f_ring_tex_anim, ANIM_PLAY_ONCE, FX32_ONE, 0);
 
     mFrame = 0;
     return 1;
 }
 
-ModelFile gKpaShwaveModelFile(ASSET_KPA_SHWAVE_BMD);
-AnimFile gKpaShwaveAnimationFile(ASSET_KPA_SHWAVE_BCA);
-TexSeqFile gKpaShwaveTextureSequenceFile(ASSET_KPA_SHWAVE_BTP);
+ModelFile g_kpa_shwave_model_file(ASSET_KPA_SHWAVE_BMD);
+AnimFile g_kpa_shwave_animation_file(ASSET_KPA_SHWAVE_BCA);
+TexSeqFile g_kpa_shwave_texture_sequence_file(ASSET_KPA_SHWAVE_BTP);
 
-u8 sFRingBssTail[0xc];
+u8 s_f_ring_bss_tail[0xc];
 
-daFRing_c *daFRing_c_classInit(void) {
+daFRing_c *da_f_ring_c_class_init(void) {
     return new daFRing_c;
 }

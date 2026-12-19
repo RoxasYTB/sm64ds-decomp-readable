@@ -1,4 +1,4 @@
-enum d_a_nknk_AssetId {
+enum DANknkAssetId {
     ASSET_NOKONOKO_BMD = 0x03ba,
     ASSET_NOKONOKO_DIVE_BCA = 0x03bb,
     ASSET_NOKONOKO_DIVE_ED_BCA = 0x03bc,
@@ -133,43 +133,43 @@ enum d_a_nknk_AssetId {
 
 #define NKNK_NO_TARGET_DIST 0x61a8000
 
-extern AnimFile *const sNknkAnimFiles[9];
-extern const int sNknkAnimFlags[9];
+extern AnimFile *const s_nknk_anim_files[9];
+extern const int s_nknk_anim_flags[9];
 
-extern SharedFilePtr *const sNknkModelFiles[2];
-extern SharedFilePtr *const sNknkShellModelFiles[2];
-extern ModelFile gShellGreenModelFile;
-extern ModelFile gShellRedModelFile;
+extern SharedFilePtr *const s_nknk_model_files[2];
+extern SharedFilePtr *const s_nknk_shell_model_files[2];
+extern ModelFile g_shell_green_model_file;
+extern ModelFile g_shell_red_model_file;
 
-int SurfaceInfo_TestFlag0x20(int *p);
+int surface_info_test_flag0_x20(int *p);
 
-daNknk_c *daNknk_c_classInit_NOKONOKO()
+daNknk_c *da_nknk_c_class_init_nokonoko()
 {
     return new daNknk_c;
 }
 
-daNknk_c *daNknk_c_classInit_NOKONOKO_S()
+daNknk_c *da_nknk_c_class_init_nokonoko_s()
 {
     return new daNknk_c;
 }
 
-s32 daNknk_c::OnYoshiTryEat() {
-  if(mModelIndex==0) return YOSHI_EAT_HOLD;
+s32 daNknk_c::on_yoshi_try_eat() {
+  if(m_model_index==0) return YOSHI_EAT_HOLD;
   return YOSHI_EAT_FIRE;
 }
 
-void daNknk_c::OnTurnIntoEgg(daPly_c &player) {
-    if (mCoinType == ENEMY_COIN_BLUE) {
-        if (OnYoshiTryEat() == YOSHI_EAT_HOLD && !player.IsCollectingCap()) {
-            player.RegisterEggCoinCount(0, 0, 1);
+void daNknk_c::on_turn_into_egg(daPly_c &player) {
+    if (m_coin_type == ENEMY_COIN_BLUE) {
+        if (on_yoshi_try_eat() == YOSHI_EAT_HOLD && !player.is_collecting_cap()) {
+            player.register_egg_coin_count(0, 0, 1);
         } else {
-            GivePlayerCoins(player, 1, NKNK_COIN_KIND);
+            give_player_coins(player, 1, NKNK_COIN_KIND);
         }
     }
-    KillAndTrackInDeathTable();
+    kill_and_track_in_death_table();
 }
 
-s32 daNknk_c::OnAimedAtWithEgg() {
+s32 daNknk_c::on_aimed_at_with_egg() {
     unsigned short v = actorID;
     int r;
     if (v == ACTOR_NOKONOKO) r = 1; else r = 0;
@@ -177,70 +177,70 @@ s32 daNknk_c::OnAimedAtWithEgg() {
     return r;
 }
 
-int daNknk_c::InitResources()
+int daNknk_c::init_resources()
 {
     int i;
     int r, h;
     int kind;
-    BMD_File* f;
-    unsigned int isSpecial;
+    BMDFile* f;
+    unsigned int is_special;
 
     kind = param1 & 1;
-    mModelIndex = kind;
+    m_model_index = kind;
 
     for (i = 0; i < NKNK_NUM_ANIM_FILES; i++)
-        dExtFrameCtrl_c::LoadFile(*sNknkAnimFiles[i]);
+        dExtFrameCtrl_c::load_file(*s_nknk_anim_files[i]);
 
-    f = dExtSimpleModel_c::LoadFile(*sNknkModelFiles[mModelIndex]);
-    if (mAnmModel.SetFile(f, 1, -1) == 0)
+    f = dExtSimpleModel_c::load_file(*s_nknk_model_files[m_model_index]);
+    if (m_anm_model.set_file(f, 1, -1) == 0)
         return 0;
 
-    if (mShadowModel.InitCylinder() == 0)
+    if (m_shadow_model.init_cylinder() == 0)
         return 0;
 
-    isSpecial = actorID == ACTOR_NOKONOKO_S;
-    if (isSpecial)
+    is_special = actorID == ACTOR_NOKONOKO_S;
+    if (is_special)
     {
-        mKoopaVariant = KOOPA_VARIANT_SMALL;
-        mAnimSpeed = FX32_CONST(2);
-        mScale.x = NKNK_SMALL_SCALE;
-        mScale.y = NKNK_SMALL_SCALE;
-        mScale.z = NKNK_SMALL_SCALE;
+        m_koopa_variant = KOOPA_VARIANT_SMALL;
+        m_anim_speed = FX32_CONST(2);
+        m_scale.x = NKNK_SMALL_SCALE;
+        m_scale.y = NKNK_SMALL_SCALE;
+        m_scale.z = NKNK_SMALL_SCALE;
         r = FX32_CONST(30);
         h = FX32_CONST(50);
     }
     else
     {
-        mKoopaVariant = KOOPA_VARIANT_SHELL;
-        mAnimSpeed = FX32_CONST(1.0);
-        mScale.x = FX32_CONST(0.65);
-        mScale.y = FX32_CONST(0.65);
-        mScale.z = FX32_CONST(0.65);
+        m_koopa_variant = KOOPA_VARIANT_SHELL;
+        m_anim_speed = FX32_CONST(1.0);
+        m_scale.x = FX32_CONST(0.65);
+        m_scale.y = FX32_CONST(0.65);
+        m_scale.z = FX32_CONST(0.65);
         r = FX32_CONST(60);
         h = FX32_CONST(100);
-        dExtSimpleModel_c::LoadFile(*sNknkShellModelFiles[mModelIndex]);
+        dExtSimpleModel_c::load_file(*s_nknk_shell_model_files[m_model_index]);
     }
 
-    mdCc_c.Init(this, r, h, DCC_ENEMY, NKNK_VULN_FLAGS);
+    md_cc_c.Init(this, r, h, DCC_ENEMY, NKNK_VULN_FLAGS);
 
-    mStateTimer = 0;
-    mWalkState = WALK_STATE_START;
-    mState = SHELL_STATE_WAIT;
-    SetAnimByIndex(ANIM_WALK_ST);
+    m_state_timer = 0;
+    m_walk_state = WALK_STATE_START;
+    m_state = SHELL_STATE_WAIT;
+    set_anim_by_index(ANIM_WALK_ST);
 
-    mCliffState = 0;
-    mInvincibleTimer = 0;
-    mHomePos.x = mPos.x;
-    mHomePos.y = mPos.y;
-    mHomePos.z = mPos.z;
-    mVertAccel = -FX32_CONST(2);
-    mTerminalVelocity = -FX32_CONST(60);
-    mWithMeshClsn.Init(this, FX32_CONST(50), FX32_CONST(50), 0, 0);
+    m_cliff_state = 0;
+    m_invincible_timer = 0;
+    m_home_pos.x = m_pos.x;
+    m_home_pos.y = m_pos.y;
+    m_home_pos.z = m_pos.z;
+    m_vert_accel = -FX32_CONST(2);
+    m_terminal_velocity = -FX32_CONST(60);
+    m_with_mesh_clsn.Init(this, FX32_CONST(50), FX32_CONST(50), 0, 0);
 
-    mWithMeshClsn.StartDetectingWater();
+    m_with_mesh_clsn.start_detecting_water();
 
-    mCoinType = ENEMY_COIN_BLUE;
-    LoadBlueCoinModel();
+    m_coin_type = ENEMY_COIN_BLUE;
+    load_blue_coin_model();
 
     return 1;
 }
@@ -250,344 +250,344 @@ int daNknk_c::Behavior()
     int state;
     int kind;
 
-    if (UpdateKillByInvincibleChar(mWithMeshClsn, mAnmModel, NKNK_KILL_MODE) != 0)
+    if (update_kill_by_invincible_char(m_with_mesh_clsn, m_anm_model, NKNK_KILL_MODE) != 0)
         return 1;
 
-    MakeVanishLuigiWork(mdCc_c);
+    make_vanish_luigi_work(md_cc_c);
 
-    if (UpdateYoshiEat(mWithMeshClsn) != 0) {
-        mFlags = mFlags & ~NKNK_FLAGS_BASE;
-        if (SpawnParticlesIfHitOtherObj(mdCc_c) != 0) {
-            PoofDust();
-            SpawnBlueCoin();
-            KillAndTrackInDeathTable();
+    if (update_yoshi_eat(m_with_mesh_clsn) != 0) {
+        m_flags = m_flags & ~NKNK_FLAGS_BASE;
+        if (spawn_particles_if_hit_other_obj(md_cc_c) != 0) {
+            poof_dust();
+            spawn_blue_coin();
+            kill_and_track_in_death_table();
         }
-        if (mEatenByYoshi != 0)
-            KillOnWaterFloor();
-        UpdateModelMatrixAndShadow();
-        mdCc_c.Clear();
-        if (mEatenByYoshi != 0 && mSpitOutTimer == 0)
-            mdCc_c.Update();
-        if (mKoopaVariant == KOOPA_VARIANT_NO_SHELL)
-            mState = NOSHELL_STATE_WAIT;
+        if (m_eaten_by_yoshi != 0)
+            kill_on_water_floor();
+        update_model_matrix_and_shadow();
+        md_cc_c.clear();
+        if (m_eaten_by_yoshi != 0 && m_spit_out_timer == 0)
+            md_cc_c.Update();
+        if (m_koopa_variant == KOOPA_VARIANT_NO_SHELL)
+            m_state = NOSHELL_STATE_WAIT;
         else
-            mState = SHELL_STATE_WAIT;
-        if (mWithMeshClsn.IsOnGround() != 0) {
-            mSafePos.x = mPos.x;
-            mSafePos.y = mPos.y;
-            mSafePos.z = mPos.z;
+            m_state = SHELL_STATE_WAIT;
+        if (m_with_mesh_clsn.is_on_ground() != 0) {
+            m_safe_pos.x = m_pos.x;
+            m_safe_pos.y = m_pos.y;
+            m_safe_pos.z = m_pos.z;
         }
         return 1;
     }
 
-    if (mDeathState == ENEMY_DEATH_NONE) {
-        if (IsTooFarAwayFromPlayer(FX32_CONST(1500)) != 0)
+    if (m_death_state == ENEMY_DEATH_NONE) {
+        if (is_too_far_away_from_player(FX32_CONST(1500)) != 0)
             return 1;
 
         {
-            if (mLandingDustTimer != 0)
-                mLandingDustTimer -= 1;
-            mFlags = mFlags | NKNK_FLAGS_BASE;
+            if (m_landing_dust_timer != 0)
+                m_landing_dust_timer -= 1;
+            m_flags = m_flags | NKNK_FLAGS_BASE;
         }
-        UpdateClosestPlayer(FX32_CONST(1000));
+        update_closest_player(FX32_CONST(1000));
 
-        if (mState != 0)
-            mAnmModel.Advance();
+        if (m_state != 0)
+            m_anm_model.Advance();
 
-        kind = mKoopaVariant;
-        state = mState;
+        kind = m_koopa_variant;
+        state = m_state;
         switch (kind) {
         case KOOPA_VARIANT_SHELL:
         case KOOPA_VARIANT_SMALL:
-            UpdateStateWithShell();
+            update_state_with_shell();
             break;
         case KOOPA_VARIANT_NO_SHELL:
-            UpdateStateNoShell();
+            update_state_no_shell();
             break;
         }
 
         {
-            int ang = mPrevAngle.y;
-            mAngle.y = (s16)ang;
-            mStateTimer++;
+            int ang = m_prev_angle.y;
+            m_angle.y = (s16)ang;
+            m_state_timer++;
         }
-        if (state != mState || kind != mKoopaVariant) {
-            mStateTimer = 0;
-            mWalkState = WALK_STATE_START;
+        if (state != m_state || kind != m_koopa_variant) {
+            m_state_timer = 0;
+            m_walk_state = WALK_STATE_START;
         }
-        HandleCollision();
-        UpdatePos(&mdCc_c);
+        handle_collision();
+        update_pos(&md_cc_c);
 
-        if (mDeathState == ENEMY_DEATH_NONE && mState != 0) {
-            if (IsGoingOffCliff(mWithMeshClsn, FX32_CONST(50), NKNK_CLIFF_ANGLE_LIMIT, false, true, FX32_CONST(50)) != 0) {
-                mPos.x = mSafePos.x;
-                mPos.y = mSafePos.y;
-                mPos.z = mSafePos.z;
+        if (m_death_state == ENEMY_DEATH_NONE && m_state != 0) {
+            if (is_going_off_cliff(m_with_mesh_clsn, FX32_CONST(50), NKNK_CLIFF_ANGLE_LIMIT, false, true, FX32_CONST(50)) != 0) {
+                m_pos.x = m_safe_pos.x;
+                m_pos.y = m_safe_pos.y;
+                m_pos.z = m_safe_pos.z;
             } else {
-                mSafePos.x = mPos.x;
-                mSafePos.y = mPos.y;
-                mSafePos.z = mPos.z;
+                m_safe_pos.x = m_pos.x;
+                m_safe_pos.y = m_pos.y;
+                m_safe_pos.z = m_pos.z;
             }
         }
 
-        UpdateWMClsn(mWithMeshClsn, 0);
-        KillOnWaterFloor();
-        mdCc_c.Clear();
-        if (mDeathState == ENEMY_DEATH_NONE) {
-            if (mInvincibleTimer == 0) {
-                mdCc_c.Update();
+        update_wm_clsn(m_with_mesh_clsn, 0);
+        kill_on_water_floor();
+        md_cc_c.clear();
+        if (m_death_state == ENEMY_DEATH_NONE) {
+            if (m_invincible_timer == 0) {
+                md_cc_c.Update();
             } else {
-                mInvincibleTimer -= 1;
+                m_invincible_timer -= 1;
             }
         }
     } else {
-        UpdateDeath(mWithMeshClsn);
+        update_death(m_with_mesh_clsn);
     }
 
-    UpdateModelMatrixAndShadow();
+    update_model_matrix_and_shadow();
     return 1;
 }
 
 int daNknk_c::Render()
 {
-    int b = (mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
+    int b = (m_flags & MFLAG_YOSHI_MOUTH_B) != 0;
     if (b)
         return 1;
-    if (mKoopaVariant == KOOPA_VARIANT_NO_SHELL) {
-        mAnmModel.ShowMaterial(0, NKNK_MATERIAL_NO_SHELL);
-        mAnmModel.HideMaterial(0, NKNK_MATERIAL_SHELL);
+    if (m_koopa_variant == KOOPA_VARIANT_NO_SHELL) {
+        m_anm_model.show_material(0, NKNK_MATERIAL_NO_SHELL);
+        m_anm_model.hide_material(0, NKNK_MATERIAL_SHELL);
     } else {
-        mAnmModel.HideMaterial(0, NKNK_MATERIAL_NO_SHELL);
-        mAnmModel.ShowMaterial(0, NKNK_MATERIAL_SHELL);
+        m_anm_model.hide_material(0, NKNK_MATERIAL_NO_SHELL);
+        m_anm_model.show_material(0, NKNK_MATERIAL_SHELL);
     }
-    Vector3 saved = mScale;
-    if (mDeathState == ENEMY_DEATH_STOMP && mKoopaVariant == KOOPA_VARIANT_SMALL) {
-        mScale.x = FX_MUL(mScale.x, FX32_CONST(0.5));
-        mScale.y = FX_MUL(mScale.y, FX32_CONST(0.5));
-        mScale.z = FX_MUL(mScale.z, FX32_CONST(0.5));
+    Vector3 saved = m_scale;
+    if (m_death_state == ENEMY_DEATH_STOMP && m_koopa_variant == KOOPA_VARIANT_SMALL) {
+        m_scale.x = FX_MUL(m_scale.x, FX32_CONST(0.5));
+        m_scale.y = FX_MUL(m_scale.y, FX32_CONST(0.5));
+        m_scale.z = FX_MUL(m_scale.z, FX32_CONST(0.5));
     }
-    mAnmModel.Render(&mScale);
-    mScale = saved;
+    m_anm_model.Render(&m_scale);
+    m_scale = saved;
     return 1;
 }
 
-void daNknk_c::OnPendingDestroy()
+void daNknk_c::on_pending_destroy()
 {
 }
 
-int daNknk_c::CleanupResources()
+int daNknk_c::cleanup_resources()
 {
   int b = actorID == ACTOR_NOKONOKO_S;
   if (b == 0)
   {
-    sNknkShellModelFiles[mModelIndex]->Release();
+    s_nknk_shell_model_files[m_model_index]->Release();
   }
-  sNknkModelFiles[mModelIndex]->Release();
+  s_nknk_model_files[m_model_index]->Release();
   for (int i = 0; i < NKNK_NUM_ANIM_FILES; ++i)
   {
-    sNknkAnimFiles[i]->Release();
+    s_nknk_anim_files[i]->Release();
   }
-  UnloadBlueCoinModel();
+  unload_blue_coin_model();
   return 1;
 }
 
-void daNknk_c::UpdateWait() {
-    mHorzSpeed = 0;
-    if (mAnimIndex == ANIM_WALK_ED) {
-        if (mAnmModel.Finished() == 0)
+void daNknk_c::update_wait() {
+    m_horz_speed = 0;
+    if (m_anim_index == ANIM_WALK_ED) {
+        if (m_anm_model.Finished() == 0)
             return;
-        SetAnimByIndex(ANIM_WAIT1);
+        set_anim_by_index(ANIM_WAIT1);
         return;
     }
-    if (mAnmModel.WillHitFrame((unsigned short)(mAnmModel.GetFrameCount() - 1)) != 0) {
-        mWalkState++;
+    if (m_anm_model.will_hit_frame((unsigned short)(m_anm_model.get_frame_count() - 1)) != 0) {
+        m_walk_state++;
     } else {
-        TryStartRun();
+        try_start_run();
         return;
     }
-    SetAnimByIndex(ANIM_WALK_ST);
-    if (mKoopaVariant == KOOPA_VARIANT_NO_SHELL)
-        mState = NOSHELL_STATE_WALK;
+    set_anim_by_index(ANIM_WALK_ST);
+    if (m_koopa_variant == KOOPA_VARIANT_NO_SHELL)
+        m_state = NOSHELL_STATE_WALK;
     else
-        mState = SHELL_STATE_WALK;
-    if (((unsigned int)RandomIntInternal(&gActorRng.value) >> 16) & NKNK_RANDOM_BIT15) {
-        int r = ((unsigned int)RandomIntInternal(&gActorRng.value) >> 16) & NKNK_TURN_RANDOM_MASK;
-        mTargetAngle = (s16)(mPrevAngle.y - r);
+        m_state = SHELL_STATE_WALK;
+    if (((unsigned int)random_int_internal(&g_actor_rng.value) >> 16) & NKNK_RANDOM_BIT15) {
+        int r = ((unsigned int)random_int_internal(&g_actor_rng.value) >> 16) & NKNK_TURN_RANDOM_MASK;
+        m_target_angle = (s16)(m_prev_angle.y - r);
     } else {
-        int r = ((unsigned int)RandomIntInternal(&gActorRng.value) >> 16) & NKNK_TURN_RANDOM_MASK;
-        mTargetAngle = (s16)(mPrevAngle.y + r);
+        int r = ((unsigned int)random_int_internal(&g_actor_rng.value) >> 16) & NKNK_TURN_RANDOM_MASK;
+        m_target_angle = (s16)(m_prev_angle.y + r);
     }
-    TryStartRun();
+    try_start_run();
 }
 
-void daNknk_c::UpdateWalkWithShell() {
-    if (mTurning) {
-        mTurning = (ApproachLinear(mPrevAngle.y, mTargetAngle, DEG(2.8125)) ^ 1) != 0;
+void daNknk_c::update_walk_with_shell() {
+    if (m_turning) {
+        m_turning = (approach_linear(m_prev_angle.y, m_target_angle, DEG(2.8125)) ^ 1) != 0;
     } else {
-        if (mPlayerDist >= NKNK_NO_TARGET_DIST) {
-            mTargetAngle = mAimAngle;
+        if (m_player_dist >= NKNK_NO_TARGET_DIST) {
+            m_target_angle = m_aim_angle;
         }
-        mTurning = AngleAwayFromWallOrCliff(mWithMeshClsn, mTargetAngle);
-        ApproachLinear(mPrevAngle.y, mTargetAngle, DEG(2.8125));
+        m_turning = angle_away_from_wall_or_cliff(m_with_mesh_clsn, m_target_angle);
+        approach_linear(m_prev_angle.y, m_target_angle, DEG(2.8125));
     }
-    if (mAnimIndex == ANIM_WALK) {
-        SpawnFootstepDust(NKNK_WALK_STEP_1_FIRST, NKNK_WALK_STEP_1_LAST, NKNK_WALK_STEP_2_FIRST, NKNK_WALK_STEP_2_LAST);
+    if (m_anim_index == ANIM_WALK) {
+        spawn_footstep_dust(NKNK_WALK_STEP_1_FIRST, NKNK_WALK_STEP_1_LAST, NKNK_WALK_STEP_2_FIRST, NKNK_WALK_STEP_2_LAST);
     }
-    switch (mWalkState) {
+    switch (m_walk_state) {
     case WALK_STATE_START:
-        UpdateWalkStart();
+        update_walk_start();
         break;
     case WALK_STATE_WALK:
-        UpdateWalk();
+        update_walk();
         break;
     case WALK_STATE_END:
-        UpdateWalkEnd();
+        update_walk_end();
         break;
     }
-    TryStartRun();
+    try_start_run();
 }
 
-void daNknk_c::UpdateRun() {
-    if (mAnimIndex == ANIM_RUN)
-        SpawnFootstepDust(NKNK_RUN_STEP_1_FIRST, NKNK_RUN_STEP_1_LAST, NKNK_RUN_STEP_2_FIRST, NKNK_RUN_STEP_2_LAST);
+void daNknk_c::update_run() {
+    if (m_anim_index == ANIM_RUN)
+        spawn_footstep_dust(NKNK_RUN_STEP_1_FIRST, NKNK_RUN_STEP_1_LAST, NKNK_RUN_STEP_2_FIRST, NKNK_RUN_STEP_2_LAST);
 
-    if (mModelIndex != 0) {
-        if (mStateTimer > NKNK_UPDATE_RUN_STATE_TIMER_FRAMES_LIMIT && DistToClosestPlayer() > FX32_CONST(800)) {
-            if (ApproachLinear(mHorzSpeed, 0, FX32_ONE) == 0)
+    if (m_model_index != 0) {
+        if (m_state_timer > NKNK_UPDATE_RUN_STATE_TIMER_FRAMES_LIMIT && dist_to_closest_player() > FX32_CONST(800)) {
+            if (approach_linear(m_horz_speed, 0, FX32_ONE) == 0)
                 return;
-            mState = SHELL_STATE_WAIT;
-            SetAnimByIndex(ANIM_WALK_ED);
+            m_state = SHELL_STATE_WAIT;
+            set_anim_by_index(ANIM_WALK_ED);
             return;
         }
-        ApproachLinear(mPrevAngle.y, mAimAngle, DEG(5.625));
-        ApproachLinear(mHorzSpeed, FX32_CONST(17), FX32_ONE);
+        approach_linear(m_prev_angle.y, m_aim_angle, DEG(5.625));
+        approach_linear(m_horz_speed, FX32_CONST(17), FX32_ONE);
         return;
     }
 
-    if (mPlayerDist >= NKNK_NO_TARGET_DIST) {
-        mAimAngle += DEG(180);
-        mPlayerDist = 0;
+    if (m_player_dist >= NKNK_NO_TARGET_DIST) {
+        m_aim_angle += DEG(180);
+        m_player_dist = 0;
     }
-    if (mStateTimer > NKNK_UPDATE_RUN_STATE_TIMER_FRAMES_LIMIT && mPlayerDist > FX32_CONST(800)) {
-        if (ApproachLinear(mHorzSpeed, 0, FX32_ONE) == 0)
+    if (m_state_timer > NKNK_UPDATE_RUN_STATE_TIMER_FRAMES_LIMIT && m_player_dist > FX32_CONST(800)) {
+        if (approach_linear(m_horz_speed, 0, FX32_ONE) == 0)
             return;
-        mState = SHELL_STATE_WAIT;
-        SetAnimByIndex(ANIM_WALK_ED);
+        m_state = SHELL_STATE_WAIT;
+        set_anim_by_index(ANIM_WALK_ED);
         return;
     }
-    ApproachLinear(mPrevAngle.y, (s16)(mAimAngle + DEG(180)), DEG(5.625));
-    ApproachLinear(mHorzSpeed, FX32_CONST(17), FX32_ONE);
+    approach_linear(m_prev_angle.y, (s16)(m_aim_angle + DEG(180)), DEG(5.625));
+    approach_linear(m_horz_speed, FX32_CONST(17), FX32_ONE);
 }
 
-void daNknk_c::UpdateShellSlide() {
-    if (mHorzSpeed != 0) {
-        if (mWithMeshClsn.IsOnWall() != 0) {
-            dBgPi *wall = mWithMeshClsn.GetWallResult();
-            wall->surface.CopyNormalTo(mWallNormal);
-            mPrevAngle.y = ReflectAngle(mWallNormal.x, mWallNormal.z, mPrevAngle.y);
+void daNknk_c::update_shell_slide() {
+    if (m_horz_speed != 0) {
+        if (m_with_mesh_clsn.is_on_wall() != 0) {
+            dBgPi *wall = m_with_mesh_clsn.get_wall_result();
+            wall->surface.copy_normal_to(m_wall_normal);
+            m_prev_angle.y = reflect_angle(m_wall_normal.x, m_wall_normal.z, m_prev_angle.y);
         }
-        SlideToStop(NKNK_SLIDE_DECEL);
+        slide_to_stop(NKNK_SLIDE_DECEL);
         return;
     }
 
     {
-        if (mTimer != 0) {
-            mTimer--;
-            if (mTimer != 0)
+        if (m_timer != 0) {
+            m_timer--;
+            if (m_timer != 0)
                 return;
-            SetAnimByIndex(ANIM_DIVE_ED);
+            set_anim_by_index(ANIM_DIVE_ED);
             return;
         }
     }
 
-    if (mAnmModel.WillHitFrame(NKNK_LANDING_DUST_FRAME) != 0)
-        SpawnLandingDust();
-    if (mAnmModel.Finished() == 0)
+    if (m_anm_model.will_hit_frame(NKNK_LANDING_DUST_FRAME) != 0)
+        spawn_landing_dust();
+    if (m_anm_model.Finished() == 0)
         return;
-    mState = SHELL_STATE_WAIT;
-    SetAnimByIndex(ANIM_WALK_ED);
+    m_state = SHELL_STATE_WAIT;
+    set_anim_by_index(ANIM_WALK_ED);
 }
 
-void daNknk_c::WaitUntilGrounded() {
-    int gr = mWithMeshClsn.IsOnGround();
+void daNknk_c::wait_until_grounded() {
+    int gr = m_with_mesh_clsn.is_on_ground();
     if (gr == 0) return;
-    int v = mKoopaVariant;
+    int v = m_koopa_variant;
     if (v == KOOPA_VARIANT_NO_SHELL) {
-        mState = NOSHELL_STATE_WALK;
+        m_state = NOSHELL_STATE_WALK;
     } else {
-        mState = SHELL_STATE_WALK;
+        m_state = SHELL_STATE_WALK;
     }
-    SetAnimByIndex(ANIM_WALK_ST);
-    SpawnLandingDust();
+    set_anim_by_index(ANIM_WALK_ST);
+    spawn_landing_dust();
 }
 
-void daNknk_c::UpdateChaseShell() {
+void daNknk_c::update_chase_shell() {
     int dist = NKNK_DIST_NONE;
     dActor_c *other;
 
-    if (mAnimIndex == ANIM_RUN)
-        SpawnFootstepDust(NKNK_RUN_STEP_1_FIRST, NKNK_RUN_STEP_1_LAST, NKNK_RUN_STEP_2_FIRST, NKNK_RUN_STEP_2_LAST);
+    if (m_anim_index == ANIM_RUN)
+        spawn_footstep_dust(NKNK_RUN_STEP_1_FIRST, NKNK_RUN_STEP_1_LAST, NKNK_RUN_STEP_2_FIRST, NKNK_RUN_STEP_2_LAST);
 
-    if (mTurning) {
-        mTurning = (ApproachLinear(mPrevAngle.y, mTargetAngle, DEG(2.8125)) ^ 1) != 0;
+    if (m_turning) {
+        m_turning = (approach_linear(m_prev_angle.y, m_target_angle, DEG(2.8125)) ^ 1) != 0;
     } else {
-        if (mPlayerDist >= NKNK_NO_TARGET_DIST)
-            mTargetAngle = mAimAngle;
+        if (m_player_dist >= NKNK_NO_TARGET_DIST)
+            m_target_angle = m_aim_angle;
 
-        other = FindNearestShell();
+        other = find_nearest_shell();
         if (other) {
-            dist = Vec3_Dist(&mPos, &other->mPos);
-            mTargetAngle = Vec3_HorzAngle(&mPos, &other->mPos);
+            dist = vec3_dist(&m_pos, &other->m_pos);
+            m_target_angle = vec3_horz_angle(&m_pos, &other->m_pos);
         } else {
-            mTurning =
-                AngleAwayFromWallOrCliff(mWithMeshClsn, mTargetAngle);
-            if (!mTurning) {
-                if (mTurnTimer != 0) {
-                    mTurnTimer--;
+            m_turning =
+                angle_away_from_wall_or_cliff(m_with_mesh_clsn, m_target_angle);
+            if (!m_turning) {
+                if (m_turn_timer != 0) {
+                    m_turn_timer--;
                 } else {
-                    if (((unsigned)RandomIntInternal(&gActorRng.value) >> 16) & NKNK_RANDOM_BIT15)
-                        mTargetAngle -=
-                            ((unsigned)RandomIntInternal(&gActorRng.value) >> 16) & NKNK_TURN_RANDOM_MASK;
+                    if (((unsigned)random_int_internal(&g_actor_rng.value) >> 16) & NKNK_RANDOM_BIT15)
+                        m_target_angle -=
+                            ((unsigned)random_int_internal(&g_actor_rng.value) >> 16) & NKNK_TURN_RANDOM_MASK;
                     else
-                        mTargetAngle +=
-                            ((unsigned)RandomIntInternal(&gActorRng.value) >> 16) & NKNK_TURN_RANDOM_MASK;
-                    mTurnTimer = NKNK_UPDATE_CHASE_SHELL_TURN_TIMER_FRAMES;
+                        m_target_angle +=
+                            ((unsigned)random_int_internal(&g_actor_rng.value) >> 16) & NKNK_TURN_RANDOM_MASK;
+                    m_turn_timer = NKNK_UPDATE_CHASE_SHELL_TURN_TIMER_FRAMES;
                 }
             }
         }
 
-        if (mPlayerDist > FX32_CONST(800) ||
-            (other != 0 && GetSubtraction(mTargetAngle, (mPrevAngle.y + DEG(180))) < DEG(45))) {
-            ApproachLinear(mPrevAngle.y, mTargetAngle, DEG(8.4375));
+        if (m_player_dist > FX32_CONST(800) ||
+            (other != 0 && get_subtraction(m_target_angle, (m_prev_angle.y + DEG(180))) < DEG(45))) {
+            approach_linear(m_prev_angle.y, m_target_angle, DEG(8.4375));
         } else {
-            if (mModelIndex != 0)
-                ApproachLinear(mPrevAngle.y, mAimAngle, DEG(8.4375));
+            if (m_model_index != 0)
+                approach_linear(m_prev_angle.y, m_aim_angle, DEG(8.4375));
             else
-                ApproachLinear(mPrevAngle.y, (short)(mAimAngle + DEG(180)), DEG(8.4375));
+                approach_linear(m_prev_angle.y, (short)(m_aim_angle + DEG(180)), DEG(8.4375));
         }
     }
 
-    if (ApproachLinear(mHorzSpeed, FX32_CONST(20), FX32_ONE) == 0)
+    if (approach_linear(m_horz_speed, FX32_CONST(20), FX32_ONE) == 0)
         return;
     if (dist >= FX32_CONST(200))
         return;
-    if (GetSubtraction(mTargetAngle, mPrevAngle.y) >= DEG(16.875))
+    if (get_subtraction(m_target_angle, m_prev_angle.y) >= DEG(16.875))
         return;
 
-    mPrevAngle.y = mTargetAngle;
-    mState = NOSHELL_STATE_DIVE;
-    mHorzSpeed += mHorzSpeed / NKNK_DIVE_BOOST_DIV;
-    mSpeed.y = dist / NKNK_VERT_SPEED_DIVISOR;
-    SetAnimByIndex(ANIM_DIVE_ST);
-    mTimer = NKNK_UPDATE_CHASE_SHELL_TIMER_FRAMES;
+    m_prev_angle.y = m_target_angle;
+    m_state = NOSHELL_STATE_DIVE;
+    m_horz_speed += m_horz_speed / NKNK_DIVE_BOOST_DIV;
+    m_speed.y = dist / NKNK_VERT_SPEED_DIVISOR;
+    set_anim_by_index(ANIM_DIVE_ST);
+    m_timer = NKNK_UPDATE_CHASE_SHELL_TIMER_FRAMES;
 }
 
-void daNknk_c::UpdateDive() {
+void daNknk_c::update_dive() {
     dActor_c *found = 0;
     int match = 0;
-    if (mState == NOSHELL_STATE_DIVE) {
-        if (mdCc_c.otherOwner != 0) {
-            found = dActor_c::FindWithID(mdCc_c.otherOwner);
+    if (m_state == NOSHELL_STATE_DIVE) {
+        if (md_cc_c.other_owner != 0) {
+            found = dActor_c::find_with_id(md_cc_c.other_owner);
             if (found != 0) {
                 int t = found->actorID;
                 t = (t == 0x11d);
@@ -597,319 +597,319 @@ void daNknk_c::UpdateDive() {
         }
     }
     if (match != 0) {
-        mKoopaVariant = KOOPA_VARIANT_SHELL;
-        mState = NOSHELL_STATE_WAIT;
-        mHorzSpeed = mHorzSpeed / 2;
-        found->MarkForDestruction();
+        m_koopa_variant = KOOPA_VARIANT_SHELL;
+        m_state = NOSHELL_STATE_WAIT;
+        m_horz_speed = m_horz_speed / 2;
+        found->mark_for_destruction();
         return;
     }
-    if (mHorzSpeed != 0) {
-        SlideToStop(NKNK_DIVE_SLIDE_DECEL);
+    if (m_horz_speed != 0) {
+        slide_to_stop(NKNK_DIVE_SLIDE_DECEL);
         return;
     }
 
     {
-        if (mTimer != 0) {
-            mTimer--;
-            if (mTimer != 0)
+        if (m_timer != 0) {
+            m_timer--;
+            if (m_timer != 0)
                 return;
-            SetAnimByIndex(ANIM_DIVE_ED);
+            set_anim_by_index(ANIM_DIVE_ED);
             return;
         }
     }
 
-    if (mAnmModel.WillHitFrame(NKNK_LANDING_DUST_FRAME) != 0)
-        SpawnLandingDust();
-    if (mAnmModel.Finished() == 0)
+    if (m_anm_model.will_hit_frame(NKNK_LANDING_DUST_FRAME) != 0)
+        spawn_landing_dust();
+    if (m_anm_model.Finished() == 0)
         return;
-    if (mModelIndex != 0) {
-        mState = NOSHELL_STATE_WALK;
-        SetAnimByIndex(ANIM_WALK_ST);
+    if (m_model_index != 0) {
+        m_state = NOSHELL_STATE_WALK;
+        set_anim_by_index(ANIM_WALK_ST);
         return;
     }
-    mState = NOSHELL_STATE_CHASE_SHELL;
-    SetAnimByIndex(ANIM_RUN);
+    m_state = NOSHELL_STATE_CHASE_SHELL;
+    set_anim_by_index(ANIM_RUN);
 }
 
-void daNknk_c::UpdateWalkNoShell() {
+void daNknk_c::update_walk_no_shell() {
     int dist = NKNK_DIST_NONE;
     dActor_c *other;
 
-    if (mAnmModel.Finished())
-        SetAnimByIndex(ANIM_WALK);
+    if (m_anm_model.Finished())
+        set_anim_by_index(ANIM_WALK);
 
-    if (mTurning) {
-        mTurning = (ApproachLinear(mPrevAngle.y, mTargetAngle, DEG(2.8125)) ^ 1) != 0;
+    if (m_turning) {
+        m_turning = (approach_linear(m_prev_angle.y, m_target_angle, DEG(2.8125)) ^ 1) != 0;
     } else {
-        if (mPlayerDist >= NKNK_NO_TARGET_DIST)
-            mTargetAngle = mAimAngle;
-        other = FindNearestShell();
+        if (m_player_dist >= NKNK_NO_TARGET_DIST)
+            m_target_angle = m_aim_angle;
+        other = find_nearest_shell();
         if (other) {
-            dist = Vec3_Dist(&mPos, &other->mPos);
+            dist = vec3_dist(&m_pos, &other->m_pos);
             if (dist < FX32_CONST(200))
-                mTargetAngle = Vec3_HorzAngle(&mPos, &other->mPos);
+                m_target_angle = vec3_horz_angle(&m_pos, &other->m_pos);
         }
-        mTurning = AngleAwayFromWallOrCliff(mWithMeshClsn, mTargetAngle);
-        ApproachLinear(mPrevAngle.y, mTargetAngle, DEG(2.8125));
+        m_turning = angle_away_from_wall_or_cliff(m_with_mesh_clsn, m_target_angle);
+        approach_linear(m_prev_angle.y, m_target_angle, DEG(2.8125));
     }
 
-    if (dist < FX32_CONST(200.0) && GetSubtraction(mTargetAngle, mPrevAngle.y) < DEG(16.875)) {
-        mPrevAngle.y = mTargetAngle;
-        mState = NOSHELL_STATE_DIVE;
-        mHorzSpeed = FX32_CONST(24);
-        mSpeed.y = dist / NKNK_VERT_SPEED_DIVISOR;
-        SetAnimByIndex(ANIM_DIVE_ST);
-        mTimer = NKNK_UPDATE_WALK_NO_SHELL_TIMER_FRAMES;
+    if (dist < FX32_CONST(200.0) && get_subtraction(m_target_angle, m_prev_angle.y) < DEG(16.875)) {
+        m_prev_angle.y = m_target_angle;
+        m_state = NOSHELL_STATE_DIVE;
+        m_horz_speed = FX32_CONST(24);
+        m_speed.y = dist / NKNK_VERT_SPEED_DIVISOR;
+        set_anim_by_index(ANIM_DIVE_ST);
+        m_timer = NKNK_UPDATE_WALK_NO_SHELL_TIMER_FRAMES;
         return;
     }
 
-    if (mKoopaVariant == KOOPA_VARIANT_SMALL)
-        ApproachLinear(mHorzSpeed, FX32_CONST(2), NKNK_WALK_ACCEL);
+    if (m_koopa_variant == KOOPA_VARIANT_SMALL)
+        approach_linear(m_horz_speed, FX32_CONST(2), NKNK_WALK_ACCEL);
     else
-        ApproachLinear(mHorzSpeed, FX32_CONST(3), NKNK_WALK_ACCEL);
+        approach_linear(m_horz_speed, FX32_CONST(3), NKNK_WALK_ACCEL);
 
-    TryStartRun();
+    try_start_run();
 }
 
-void daNknk_c::UpdateModelMatrixAndShadow() {
+void daNknk_c::update_model_matrix_and_shadow() {
     Vector3 v;
-    Vec3_Asr(&v, &mPos, NKNK_POS_SHIFT);
-    MtxStack::transS(v.x, v.y, v.z);
-    MtxStack::YrotM(mAngle.y);
-    mAnmModel.mat4x3 = gScratchMtx;
-    int inMouth = (mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
-    if (inMouth != 0)
+    vec3_asr(&v, &m_pos, NKNK_POS_SHIFT);
+    MtxStack::trans_s(v.x, v.y, v.z);
+    MtxStack::yrot_m(m_angle.y);
+    m_anm_model.mat4x3 = g_scratch_mtx;
+    int in_mouth = (m_flags & MFLAG_YOSHI_MOUTH_B) != 0;
+    if (in_mouth != 0)
         return;
-    DropShadowRadHeight(mShadowModel, mAnmModel.mat4x3, FX32_CONST(80), FX32_CONST(80), NKNK_SHADOW_ALPHA);
+    drop_shadow_rad_height(m_shadow_model, m_anm_model.mat4x3, FX32_CONST(80), FX32_CONST(80), NKNK_SHADOW_ALPHA);
 }
 
-void daNknk_c::UpdateClosestPlayer(int lim) {
-    mClosestPlayer = ClosestPlayer();
+void daNknk_c::update_closest_player(int lim) {
+    m_closest_player = closest_player();
 
-    if (mClosestPlayer == 0 || Vec3_Dist(&mPos, &mHomePos) > lim) {
-        mAimAngle = Vec3_HorzAngle(&mPos, &mHomePos);
-        mPlayerDist = NKNK_NO_TARGET_DIST;
+    if (m_closest_player == 0 || vec3_dist(&m_pos, &m_home_pos) > lim) {
+        m_aim_angle = vec3_horz_angle(&m_pos, &m_home_pos);
+        m_player_dist = NKNK_NO_TARGET_DIST;
     } else {
         Vector3 v;
-        int *src = &mClosestPlayer->mPos.x;
+        int *src = &m_closest_player->m_pos.x;
         v.x = src[0];
         v.y = src[1];
         v.z = src[2];
-        if (Vec3_Dist(&mHomePos, &v) > lim) {
-            mPlayerDist = FX32_CONST(20000);
+        if (vec3_dist(&m_home_pos, &v) > lim) {
+            m_player_dist = FX32_CONST(20000);
             return;
         }
-        mPlayerDist = Vec3_Dist(&mPos, &v);
-        mAimAngle = Vec3_HorzAngle(&mPos, &v);
+        m_player_dist = vec3_dist(&m_pos, &v);
+        m_aim_angle = vec3_horz_angle(&m_pos, &v);
     }
 }
 
-void daNknk_c::UpdateWalkStart() {
-    if (mKoopaVariant == KOOPA_VARIANT_SMALL) {
-        ApproachLinear(mHorzSpeed, FX32_CONST(2), NKNK_WALK_ACCEL);
+void daNknk_c::update_walk_start() {
+    if (m_koopa_variant == KOOPA_VARIANT_SMALL) {
+        approach_linear(m_horz_speed, FX32_CONST(2), NKNK_WALK_ACCEL);
     } else {
-        ApproachLinear(mHorzSpeed, FX32_CONST(3), NKNK_WALK_ACCEL);
+        approach_linear(m_horz_speed, FX32_CONST(3), NKNK_WALK_ACCEL);
     }
-    if (mAnmModel.Finished() == 0)
+    if (m_anm_model.Finished() == 0)
         return;
-    mWalkState++;
-    mTimer = (u16)(((unsigned int)RandomIntInternal(&gActorRng.value) >> 0x10) % NKNK_WAIT_RAND_RANGE + NKNK_WAIT_MIN_FRAMES);
-    SetAnimByIndex(ANIM_WALK);
+    m_walk_state++;
+    m_timer = (u16)(((unsigned int)random_int_internal(&g_actor_rng.value) >> 0x10) % NKNK_WAIT_RAND_RANGE + NKNK_WAIT_MIN_FRAMES);
+    set_anim_by_index(ANIM_WALK);
 }
 
-void daNknk_c::UpdateWalk() {
-    if (mTimer != 0) {
-        mTimer--;
+void daNknk_c::update_walk() {
+    if (m_timer != 0) {
+        m_timer--;
         return;
     }
-    if (mAnmModel.WillHitFrame((unsigned short)(mAnmModel.GetFrameCount() - 1)) == 0)
+    if (m_anm_model.will_hit_frame((unsigned short)(m_anm_model.get_frame_count() - 1)) == 0)
         return;
-    mWalkState++;
-    SetAnimByIndex(ANIM_WALK_ED);
+    m_walk_state++;
+    set_anim_by_index(ANIM_WALK_ED);
 }
 
-void daNknk_c::UpdateWalkEnd() {
-    ApproachLinear(mHorzSpeed, 0, FX32_ONE);
-    int done = mAnmModel.Finished();
+void daNknk_c::update_walk_end() {
+    approach_linear(m_horz_speed, 0, FX32_ONE);
+    int done = m_anm_model.Finished();
     if (!done) return;
-    mState = SHELL_STATE_WAIT;
-    SetAnimByIndex(ANIM_WAIT1);
+    m_state = SHELL_STATE_WAIT;
+    set_anim_by_index(ANIM_WAIT1);
 }
 
-void daNknk_c::TryStartRun() {
-    daPly_c *o = mClosestPlayer;
-    int d = mPlayerDist;
+void daNknk_c::try_start_run() {
+    daPly_c *o = m_closest_player;
+    int d = m_player_dist;
     if (o != 0)
-        d = Vec3_Dist(&mPos, &o->mPos);
+        d = vec3_dist(&m_pos, &o->m_pos);
     if (d >= FX32_CONST(300))
         return;
-    int s = GetSubtraction(mAimAngle, mPrevAngle.y);
+    int s = get_subtraction(m_aim_angle, m_prev_angle.y);
     if (s >= FX32_CONST(3))
         return;
-    if (mKoopaVariant == KOOPA_VARIANT_NO_SHELL)
-        mState = SHELL_STATE_WAIT;
+    if (m_koopa_variant == KOOPA_VARIANT_NO_SHELL)
+        m_state = SHELL_STATE_WAIT;
     else
-        mState = SHELL_STATE_RUN;
-    SetAnimByIndex(ANIM_RUN);
+        m_state = SHELL_STATE_RUN;
+    set_anim_by_index(ANIM_RUN);
 }
 
-void daNknk_c::SlideToStop(int a1) {
-    int r = mWithMeshClsn.IsOnGround();
+void daNknk_c::slide_to_stop(int a1) {
+    int r = m_with_mesh_clsn.is_on_ground();
     if (r == 0) return;
-    ApproachLinear(mHorzSpeed, 0, a1);
-    int x = mPos.x;
-    int y = mPos.y;
-    int z = mPos.z;
-    Particle::RunningSlidingDustAt(x, y, z);
+    approach_linear(m_horz_speed, 0, a1);
+    int x = m_pos.x;
+    int y = m_pos.y;
+    int z = m_pos.z;
+    Particle::running_sliding_dust_at(x, y, z);
 }
 
-void daNknk_c::HandleCollision() {
+void daNknk_c::handle_collision() {
     dActor_c *found;
     int turnAround;
     s32 flags;
     u32 id;
 
-    id = mdCc_c.otherOwner;
+    id = md_cc_c.other_owner;
     if (id == 0)
         return;
-    found = dActor_c::FindWithID(id);
+    found = dActor_c::find_with_id(id);
     if (found == 0)
         return;
 
-    flags = mdCc_c.hitFlags;
+    flags = md_cc_c.hit_flags;
     turnAround = 0;
 
     if (flags & DCC_MEGA_CHARACTER) {
-        Vector3_16 v;
+        Vector316 v;
         v.x = -FX32_CONST(2);
         v.y = turnAround;
         v.z = turnAround;
-        KillByInvincibleChar(v, *(daPly_c *)found, FX32_CONST(70));
+        kill_by_invincible_char(v, *(daPly_c *)found, FX32_CONST(70));
         return;
     }
     if (flags & NKNK_HIT_MASK) {
-        if (mKoopaVariant == KOOPA_VARIANT_SHELL) {
-            DropShell();
+        if (m_koopa_variant == KOOPA_VARIANT_SHELL) {
+            drop_shell();
             return;
         }
-        mDeathState = ENEMY_DEATH_DIVE;
-        KillByAttack(found, (dBgCh_Actr *)turnAround);
+        m_death_state = ENEMY_DEATH_DIVE;
+        kill_by_attack(found, (dBgCh_Actr *)turnAround);
         return;
     }
     if (flags & DCC_EXPLOSION) {
-        mDeathState = ENEMY_DEATH_EXPLOSION;
+        m_death_state = ENEMY_DEATH_EXPLOSION;
         turnAround = 1;
     } else if (flags & NKNK_HIT_MASK_2) {
-        if (mKoopaVariant == KOOPA_VARIANT_SHELL) {
-            DropShell();
+        if (m_koopa_variant == KOOPA_VARIANT_SHELL) {
+            drop_shell();
             if (flags & (DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK))
-                mPrevAngle.y = found->mAngle.y;
+                m_prev_angle.y = found->m_angle.y;
         } else {
             if (flags & (DCC_PUNCH | DCC_FIRE))
-                mDeathState = ENEMY_DEATH_PUNCH;
+                m_death_state = ENEMY_DEATH_PUNCH;
             else if (flags & NKNK_HIT_MASK_3)
-                mDeathState = ENEMY_DEATH_DIVE;
+                m_death_state = ENEMY_DEATH_DIVE;
             else if (flags & (DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK))
-                mDeathState = ENEMY_DEATH_KICK;
+                m_death_state = ENEMY_DEATH_KICK;
             else if (flags & DCC_EXPLOSION)
-                mDeathState = ENEMY_DEATH_EXPLOSION;
+                m_death_state = ENEMY_DEATH_EXPLOSION;
             else {
-                mDeathState = ENEMY_DEATH_STOMP;
-                PlayBank3SoundAt(NCS_SE_SCT_NOK_DOWN, &mCamSpacePos);
-                mScale.x = FX32_ONE;
-                mScale.y = FX32_ONE;
-                mScale.z = FX32_ONE;
+                m_death_state = ENEMY_DEATH_STOMP;
+                play_bank3_sound_at(NCS_SE_SCT_NOK_DOWN, &m_cam_space_pos);
+                m_scale.x = FX32_ONE;
+                m_scale.y = FX32_ONE;
+                m_scale.z = FX32_ONE;
             }
-            KillByAttack(found, 0);
+            kill_by_attack(found, 0);
             return;
         }
     } else {
         daPly_c *player = (daPly_c *)found;
-        Vector3 plPos;
-        Vector3 hurtFrom;
+        Vector3 pl_pos;
+        Vector3 hurt_from;
         int isPlayer;
         isPlayer = (player->actorID == ACTOR_PLAYER ) ? 1 : turnAround;
         if (isPlayer != 0) {
-            if (player->mIsMetal != 0) {
-                if (mKoopaVariant == KOOPA_VARIANT_SHELL) {
-                    DropShell();
+            if (player->m_is_metal != 0) {
+                if (m_koopa_variant == KOOPA_VARIANT_SHELL) {
+                    drop_shell();
                 } else {
-                    mDeathState = ENEMY_DEATH_EXPLOSION;
-                    KillByAttack(found, 0);
+                    m_death_state = ENEMY_DEATH_EXPLOSION;
+                    kill_by_attack(found, 0);
                     return;
                 }
             } else {
                 {
-                    Vector3 *s = &player->mPos;
-                    plPos = *s;
+                    Vector3 *s = &player->m_pos;
+                    pl_pos = *s;
                 }
-                if (player->IsOnShell()) {
-                    mDeathState = ENEMY_DEATH_DIVE;
+                if (player->is_on_shell()) {
+                    m_death_state = ENEMY_DEATH_DIVE;
                     turnAround = 1;
-                } else if (JumpedOnByPlayer(mdCc_c, *player)) {
-                    if (mKoopaVariant == KOOPA_VARIANT_SHELL) {
-                        DropShell();
+                } else if (jumped_on_by_player(md_cc_c, *player)) {
+                    if (m_koopa_variant == KOOPA_VARIANT_SHELL) {
+                        drop_shell();
                     } else {
-                        mDeathState = ENEMY_DEATH_STOMP;
-                        KillByAttack(found, 0);
-                        mScale.x = FX32_ONE;
-                        mScale.y = FX32_ONE;
-                        mScale.z = FX32_ONE;
-                        PlayBank3SoundAt(NCS_SE_SCT_NOK_DOWN, &mCamSpacePos);
+                        m_death_state = ENEMY_DEATH_STOMP;
+                        kill_by_attack(found, 0);
+                        m_scale.x = FX32_ONE;
+                        m_scale.y = FX32_ONE;
+                        m_scale.z = FX32_ONE;
+                        play_bank3_sound_at(NCS_SE_SCT_NOK_DOWN, &m_cam_space_pos);
                     }
                     ((daPly_c *)found)->Bounce(FX32_CONST(40));
                     return;
-                } else if (player->mIsVanish == 0 && (mdCc_c.hitFlags & DCC_PLAYER) != 0 &&
-                           mState != 0) {
+                } else if (player->m_is_vanish == 0 && (md_cc_c.hit_flags & DCC_PLAYER) != 0 &&
+                           m_state != 0) {
                     s32 pw;
-                    hurtFrom = mPos;
-                    pw = mHorzSpeed;
+                    hurt_from = m_pos;
+                    pw = m_horz_speed;
                     if (pw < FX32_CONST(15))
                         pw = FX32_CONST(15);
-                    player->Hurt(hurtFrom, 0, pw, 1, 0, 1);
-                    BounceOffHurtPlayer();
-                    if (mKoopaVariant == KOOPA_VARIANT_SMALL) {
-                        PoofDust();
-                        SpawnBlueCoin();
-                        KillAndTrackInDeathTable();
+                    player->Hurt(hurt_from, 0, pw, 1, 0, 1);
+                    bounce_off_hurt_player();
+                    if (m_koopa_variant == KOOPA_VARIANT_SMALL) {
+                        poof_dust();
+                        spawn_blue_coin();
+                        kill_and_track_in_death_table();
                     }
                 }
             }
         }
     }
 
-    KillByAttack(found, &mWithMeshClsn);
+    kill_by_attack(found, &m_with_mesh_clsn);
     if (turnAround)
-        mAngle.y = (u16)(mPrevAngle.y + DEG(180));
+        m_angle.y = (u16)(m_prev_angle.y + DEG(180));
 }
 
-void daNknk_c::DropShell() {
-    PlayBank3SoundAt(NCS_SE_SCT_NOK_CRY, &mCamSpacePos);
-    mKoopaVariant = KOOPA_VARIANT_NO_SHELL;
-    mState = NOSHELL_STATE_SHELL_LOST;
-    mHorzSpeed = FX32_CONST(20);
-    SetAnimByIndex(ANIM_DIVE);
+void daNknk_c::drop_shell() {
+    play_bank3_sound_at(NCS_SE_SCT_NOK_CRY, &m_cam_space_pos);
+    m_koopa_variant = KOOPA_VARIANT_NO_SHELL;
+    m_state = NOSHELL_STATE_SHELL_LOST;
+    m_horz_speed = FX32_CONST(20);
+    set_anim_by_index(ANIM_DIVE);
     {
         Vector3 v;
-        int z = mPos.z;
-        int y = mPos.y + FX32_CONST(60);
-        v.x = mPos.x;
+        int z = m_pos.z;
+        int y = m_pos.y + FX32_CONST(60);
+        v.x = m_pos.x;
         v.y = y;
         v.z = z;
-        dActor_c::Spawn(ACTOR_SHELL , mModelIndex, v, 0, mAreaId, -1);
+        dActor_c::spawn(ACTOR_SHELL , m_model_index, v, 0, m_area_id, -1);
     }
-    mInvincibleTimer = NKNK_DROP_SHELL_INVINCIBLE_TIMER_FRAMES;
-    PlayBank3SoundAt(NCS_SE_SCT_BIGJUMP, &mCamSpacePos);
+    m_invincible_timer = NKNK_DROP_SHELL_INVINCIBLE_TIMER_FRAMES;
+    play_bank3_sound_at(NCS_SE_SCT_BIGJUMP, &m_cam_space_pos);
 }
 
-dActor_c *daNknk_c::FindNearestShell() {
+dActor_c *daNknk_c::find_nearest_shell() {
     dActor_c *found = 0;
     dActor_c *best = 0;
     fx32 bestDist = NKNK_FAR_DIST;
     while (1) {
-        found = dActor_c::FindWithActorID(ACTOR_SHELL , found);
+        found = dActor_c::find_with_actor_id(ACTOR_SHELL , found);
         if (!found) break;
-        fx32 d = Vec3_Dist(&mPos, &found->mPos);
+        fx32 d = vec3_dist(&m_pos, &found->m_pos);
         if (d < bestDist) {
             bestDist = d;
             best = found;
@@ -918,96 +918,96 @@ dActor_c *daNknk_c::FindNearestShell() {
     return best;
 }
 
-int daNknk_c::DistToClosestPlayer() {
-    daPly_c *target = mClosestPlayer;
+int daNknk_c::dist_to_closest_player() {
+    daPly_c *target = m_closest_player;
     if (!target) return NKNK_NO_TARGET_DIST;
-    return Vec3_Dist(&mPos, &target->mPos);
+    return vec3_dist(&m_pos, &target->m_pos);
 }
 
-void daNknk_c::BounceOffHurtPlayer() {
-    mState = 0;
-    mSpeed.y = FX32_CONST(20);
-    mHorzSpeed = 0;
+void daNknk_c::bounce_off_hurt_player() {
+    m_state = 0;
+    m_speed.y = FX32_CONST(20);
+    m_horz_speed = 0;
 }
 
-void daNknk_c::UpdateStateWithShell() {
-    switch (mState) {
+void daNknk_c::update_state_with_shell() {
+    switch (m_state) {
     case SHELL_STATE_WAIT_UNTIL_GROUNDED:
-        WaitUntilGrounded();
+        wait_until_grounded();
         break;
     case SHELL_STATE_WAIT:
-        UpdateWait();
+        update_wait();
         break;
     case SHELL_STATE_WALK:
-        UpdateWalkWithShell();
+        update_walk_with_shell();
         break;
     case SHELL_STATE_RUN:
-        UpdateRun();
+        update_run();
         break;
     case SHELL_STATE_SHELL_SLIDE:
-        UpdateShellSlide();
+        update_shell_slide();
         break;
     }
 }
 
-void daNknk_c::UpdateStateNoShell() {
-    switch (mState) {
+void daNknk_c::update_state_no_shell() {
+    switch (m_state) {
     case NOSHELL_STATE_WAIT_UNTIL_GROUNDED:
-        WaitUntilGrounded();
+        wait_until_grounded();
         break;
     case NOSHELL_STATE_CHASE_SHELL:
-        UpdateChaseShell();
+        update_chase_shell();
         break;
     case NOSHELL_STATE_DIVE:
-        UpdateDive();
+        update_dive();
         break;
     case NOSHELL_STATE_SHELL_LOST:
-        UpdateDive();
+        update_dive();
         break;
     case NOSHELL_STATE_WAIT:
-        UpdateWait();
+        update_wait();
         break;
     case NOSHELL_STATE_WALK:
-        UpdateWalkNoShell();
+        update_walk_no_shell();
         break;
     }
 }
 
-void daNknk_c::SpawnBlueCoin() {
-    int x = mPos.x;
-    int z = mPos.z;
-    int y = mPos.y + FX32_CONST(120);
+void daNknk_c::spawn_blue_coin() {
+    int x = m_pos.x;
+    int z = m_pos.z;
+    int y = m_pos.y + FX32_CONST(120);
     Vector3 pos;
     pos.x = x;
     pos.y = y;
     pos.z = z;
-    dActor_c::Spawn(ACTOR_BLUE_COIN, NKNK_BLUE_COIN_PARAM, pos, 0, mAreaId, -1);
+    dActor_c::spawn(ACTOR_BLUE_COIN, NKNK_BLUE_COIN_PARAM, pos, 0, m_area_id, -1);
 }
 
-void daNknk_c::SetAnimByIndex(int idx) {
-    mAnmModel.SetAnim((BCA_File *)sNknkAnimFiles[idx]->filePtr, sNknkAnimFlags[idx],
-                      mAnimSpeed, 0);
-    mAnimIndex = (u8)idx;
+void daNknk_c::set_anim_by_index(int idx) {
+    m_anm_model.set_anim((BCAFile *)s_nknk_anim_files[idx]->file_ptr, s_nknk_anim_flags[idx],
+                      m_anim_speed, 0);
+    m_anim_index = (u8)idx;
 }
 
-void daNknk_c::SpawnFootstepDust(
+void daNknk_c::spawn_footstep_dust(
     unsigned int a1, unsigned int a2, unsigned int a3,
     unsigned short a4)
 {
-    unsigned int h = (unsigned int)(mAnmModel.currFrame << 4) >> 16;
+    unsigned int h = (unsigned int)(m_anm_model.curr_frame << 4) >> 16;
     if ((h >= a1 && h <= a2) || (h >= a3 && h <= a4)) {
         Vector3 pos;
         int k, iscb, idx, uid, iscb2;
         short ang;
         Particle::System *ps;
-        if (mFootstep != 0) return;
-        mFootstep = 1;
-        PlayBank3SoundAt(NCS_SE_SCT_LNK_WALK, &mCamSpacePos);
-        if (mAnimIndex == 1) return;
-        ang = (mAngle.y + DEG(90));
-        pos.x = mPos.x;
-        pos.y = mPos.y;
-        pos.z = mPos.z;
+        if (m_footstep != 0) return;
+        m_footstep = 1;
+        play_bank3_sound_at(NCS_SE_SCT_LNK_WALK, &m_cam_space_pos);
+        if (m_anim_index == 1) return;
+        ang = (m_angle.y + DEG(90));
+        pos.x = m_pos.x;
+        pos.y = m_pos.y;
+        pos.z = m_pos.z;
         iscb = actorID == ACTOR_NOKONOKO;
         k = iscb ? NKNK_DUST_OFFSET_NOKONOKO : NKNK_DUST_OFFSET_SMALL;
         pos.y = pos.y + (k << 12);
@@ -1020,10 +1020,10 @@ void daNknk_c::SpawnFootstepDust(
             pos.x += k * FX_SinIdx(idx);
             pos.z += k * FX_CosIdx(idx);
         }
-        uid = Particle::System::New(0, kPtclFootstepDust, pos.x, pos.y, pos.z, 0, 0);
-        Particle::SetSelfDestructFlag(NKNK_DUST_SELF_DESTRUCT_FLAG);
+        uid = Particle::System::New(0, PTCL_FOOTSTEP_DUST, pos.x, pos.y, pos.z, 0, 0);
+        Particle::set_self_destruct_flag(NKNK_DUST_SELF_DESTRUCT_FLAG);
         if (uid == 0) return;
-        ps = Particle::System::FromUniqueID(uid);
+        ps = Particle::System::from_unique_id(uid);
         if (ps == 0) return;
         iscb2 = actorID == ACTOR_NOKONOKO;
         if (iscb2)
@@ -1031,43 +1031,43 @@ void daNknk_c::SpawnFootstepDust(
         else
             ps->callbackScale = (short)FX_MUL(ps->callbackScale, FX32_CONST(0.3125));
     } else {
-        mFootstep = 0;
+        m_footstep = 0;
     }
 }
 
-void daNknk_c::SpawnLandingDust() {
+void daNknk_c::spawn_landing_dust() {
     Vector3 pos;
     int t;
     u32 spawned;
     Particle::System *particle;
 
-    if (mLandingDustTimer != 0) return;
+    if (m_landing_dust_timer != 0) return;
 
-    pos.x = mPos.x;
-    pos.y = mPos.y;
-    pos.z = mPos.z;
+    pos.x = m_pos.x;
+    pos.y = m_pos.y;
+    pos.z = m_pos.z;
 
     t = actorID;
     t = t == ACTOR_NOKONOKO;
     {
-        int zArg = pos.z;
+        int z_arg = pos.z;
         if (t != 0) {
             pos.y = pos.y + FX32_CONST(15);
         } else {
             pos.y = pos.y + FX32_CONST(10);
         }
 
-        spawned = Particle::System::New(0, kPtclLandingDust, pos.x, pos.y, zArg,
-                                        (const Vector3_16f *)((void *)0),
+        spawned = Particle::System::New(0, PTCL_LANDING_DUST, pos.x, pos.y, z_arg,
+                                        (const Vector316f *)((void *)0),
                                         (dPa_c::level_c::callback_c *)((void *)0));
     }
 
-    Particle::SetSelfDestructFlag(kPtclLandingDust);
+    Particle::set_self_destruct_flag(PTCL_LANDING_DUST);
 
-    mLandingDustTimer = NKNK_SPAWN_LANDING_DUST_LANDING_DUST_TIMER_FRAMES;
+    m_landing_dust_timer = NKNK_SPAWN_LANDING_DUST_LANDING_DUST_TIMER_FRAMES;
     if (spawned == 0) return;
 
-    particle = Particle::System::FromUniqueID(spawned);
+    particle = Particle::System::from_unique_id(spawned);
     if (particle == 0) return;
 
     {
@@ -1085,40 +1085,40 @@ void daNknk_c::SpawnLandingDust() {
     }
 }
 
-void daNknk_c::KillOnWaterFloor() {
-    if (!mWithMeshClsn.IsOnGround()) return;
-    dBgPi *floor = mWithMeshClsn.GetFloorResult();
-    if (!SurfaceInfo_TestFlag0x20((int *)&floor->surface)) return;
-    SpawnCoin();
-    KillAndTrackInDeathTable();
+void daNknk_c::kill_on_water_floor() {
+    if (!m_with_mesh_clsn.is_on_ground()) return;
+    dBgPi *floor = m_with_mesh_clsn.get_floor_result();
+    if (!surface_info_test_flag0_x20((int *)&floor->surface)) return;
+    spawn_coin();
+    kill_and_track_in_death_table();
 }
 
-ModelFile gNokonokoModelFile(ASSET_NOKONOKO_BMD);
-ModelFile gNokonokoRedModelFile(ASSET_NOKONOKO_RED_BMD);
-AnimFile gNokonokoWalkStAnimationFile(ASSET_NOKONOKO_WALK_ST_BCA);
-AnimFile gNokonokoWalkAnimationFile(ASSET_NOKONOKO_WALK_BCA);
-AnimFile gNokonokoWalkEdAnimationFile(ASSET_NOKONOKO_WALK_ED_BCA);
-AnimFile gNokonokoRunAnimationFile(ASSET_NOKONOKO_RUN_BCA);
-AnimFile gNokonokoWait1AnimationFile(ASSET_NOKONOKO_WAIT1_BCA);
-AnimFile gNokonokoWait2AnimationFile(ASSET_NOKONOKO_WAIT2_BCA);
-AnimFile gNokonokoDiveStAnimationFile(ASSET_NOKONOKO_DIVE_ST_BCA);
-AnimFile gNokonokoDiveAnimationFile(ASSET_NOKONOKO_DIVE_BCA);
-AnimFile gNokonokoDiveEdAnimationFile(ASSET_NOKONOKO_DIVE_ED_BCA);
+ModelFile g_nokonoko_model_file(ASSET_NOKONOKO_BMD);
+ModelFile g_nokonoko_red_model_file(ASSET_NOKONOKO_RED_BMD);
+AnimFile g_nokonoko_walk_st_animation_file(ASSET_NOKONOKO_WALK_ST_BCA);
+AnimFile g_nokonoko_walk_animation_file(ASSET_NOKONOKO_WALK_BCA);
+AnimFile g_nokonoko_walk_ed_animation_file(ASSET_NOKONOKO_WALK_ED_BCA);
+AnimFile g_nokonoko_run_animation_file(ASSET_NOKONOKO_RUN_BCA);
+AnimFile g_nokonoko_wait1_animation_file(ASSET_NOKONOKO_WAIT1_BCA);
+AnimFile g_nokonoko_wait2_animation_file(ASSET_NOKONOKO_WAIT2_BCA);
+AnimFile g_nokonoko_dive_st_animation_file(ASSET_NOKONOKO_DIVE_ST_BCA);
+AnimFile g_nokonoko_dive_animation_file(ASSET_NOKONOKO_DIVE_BCA);
+AnimFile g_nokonoko_dive_ed_animation_file(ASSET_NOKONOKO_DIVE_ED_BCA);
 
-extern SharedFilePtr *const sNknkModelFiles[2] = {
-    &gNokonokoModelFile,
-    &gNokonokoRedModelFile,
+extern SharedFilePtr *const s_nknk_model_files[2] = {
+    &g_nokonoko_model_file,
+    &g_nokonoko_red_model_file,
 };
-extern SharedFilePtr *const sNknkShellModelFiles[2] = {
-    &gShellGreenModelFile,
-    &gShellRedModelFile,
+extern SharedFilePtr *const s_nknk_shell_model_files[2] = {
+    &g_shell_green_model_file,
+    &g_shell_red_model_file,
 };
-extern AnimFile *const sNknkAnimFiles[9] = {
-    &gNokonokoWalkStAnimationFile, &gNokonokoWalkAnimationFile,  &gNokonokoWalkEdAnimationFile,
-    &gNokonokoRunAnimationFile,    &gNokonokoWait1AnimationFile, &gNokonokoWait2AnimationFile,
-    &gNokonokoDiveStAnimationFile, &gNokonokoDiveAnimationFile,  &gNokonokoDiveEdAnimationFile,
+extern AnimFile *const s_nknk_anim_files[9] = {
+    &g_nokonoko_walk_st_animation_file, &g_nokonoko_walk_animation_file,  &g_nokonoko_walk_ed_animation_file,
+    &g_nokonoko_run_animation_file,    &g_nokonoko_wait1_animation_file, &g_nokonoko_wait2_animation_file,
+    &g_nokonoko_dive_st_animation_file, &g_nokonoko_dive_animation_file,  &g_nokonoko_dive_ed_animation_file,
 };
-extern const int sNknkAnimFlags[9] = {
+extern const int s_nknk_anim_flags[9] = {
     0x40000000, 0x00000000, 0x40000000, 0x00000000, 0x00000000,
     0x00000000, 0x40000000, 0x40000000, 0x40000000,
 };

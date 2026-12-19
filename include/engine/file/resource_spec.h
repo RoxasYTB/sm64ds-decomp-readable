@@ -2,14 +2,14 @@
 #define RESOURCE_DESCRIPTOR_H
 
 struct SharedFilePtr;
-struct CLPS_Block;
+struct CLPSBlock;
 
 struct ResourceDescriptor {
     SharedFilePtr *model;
     SharedFilePtr *collision;
-    CLPS_Block *clps;
+    CLPSBlock *clps;
 };
 
-typedef char ResourceDescriptor_size_must_be_0x0c[sizeof(ResourceDescriptor) == 0x0c ? 1 : -1];
+typedef char ResourceDescriptorSizeMustBe0x0c[sizeof(ResourceDescriptor) == 0x0c ? 1 : -1];
 
 #endif

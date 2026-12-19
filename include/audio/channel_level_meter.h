@@ -12,9 +12,9 @@ typedef void (*ChannelMeasureCallback)(ChannelMeasureReply *);
 extern "C" {
 #endif
 
-extern ChannelMeasureCallback gChannelMeasureCallback;
+extern ChannelMeasureCallback g_channel_measure_callback;
 
-void ChannelMeasure_Start(void *, ChannelMeasureCallback);
+void channel_measure_start(void *, ChannelMeasureCallback);
 
 #ifdef __cplusplus
 }

@@ -10,39 +10,39 @@
 extern "C" {
 #endif
 
-extern const Ov007PickerParams gPickerParams;
-extern const u16 gPickerScaleAnimPeriods[6];
-extern const unsigned char gPickerSpringSets[168];
-extern s16 gPickerAllSnappedFrames[];
+extern const Ov007PickerParams g_picker_params;
+extern const u16 g_picker_scale_anim_periods[6];
+extern const unsigned char g_picker_spring_sets[168];
+extern s16 g_picker_all_snapped_frames[];
 
-Ov007MenuState *PickerScene_GetDisplayState(void);
-Ov007MenuState *PickerScene_GetMainState(void);
-void PickerScene_Create(int mode, int drawingIndex);
-void PickerScene_Destroy(void);
-void PickerScene_Update(void);
+Ov007MenuState *picker_scene_get_display_state(void);
+Ov007MenuState *picker_scene_get_main_state(void);
+void picker_scene_create(int mode, int drawing_index);
+void picker_scene_destroy(void);
+void picker_scene_update(void);
 
 #ifdef __cplusplus
 }
 #endif
 
-Ov007MenuState *PickerScene_GetMoveAnimState(void);
-Ov007MenuState *PickerScene_GetScaleAnimState(void);
-int PickerScene_FadeToEdit(void);
-int PickerScene_IsAwaitingTap(void);
-int PickerScene_IsIdle(void);
-int PickerScene_UpdateDrawing(void);
-int PickerScene_UpdateIntro(int t);
-int PickerScene_UpdateReplay(int param);
-void PickerScene_BeginEdit(void);
-void PickerScene_DrawSprites(Ov007Camera *camera);
-void PickerScene_HandleDrawingKeys(void);
-void PickerScene_HandleEditKeys(void);
-void PickerScene_SetDeform(int mode, int percent, int range);
-void PickerScene_StartDrawing(void);
-void PickerScene_UpdateDisplay(void);
-void PickerScene_UpdateEdit(void);
-void PickerScene_UpdateMoveAnim(void);
-void PickerScene_UpdatePicker(void);
-void PickerScene_UpdateScaleAnim(void);
+Ov007MenuState *picker_scene_get_move_anim_state(void);
+Ov007MenuState *picker_scene_get_scale_anim_state(void);
+int picker_scene_fade_to_edit(void);
+int picker_scene_is_awaiting_tap(void);
+int picker_scene_is_idle(void);
+int picker_scene_update_drawing(void);
+int picker_scene_update_intro(int t);
+int picker_scene_update_replay(int param);
+void picker_scene_begin_edit(void);
+void picker_scene_draw_sprites(Ov007Camera *camera);
+void picker_scene_handle_drawing_keys(void);
+void picker_scene_handle_edit_keys(void);
+void picker_scene_set_deform(int mode, int percent, int range);
+void picker_scene_start_drawing(void);
+void picker_scene_update_display(void);
+void picker_scene_update_edit(void);
+void picker_scene_update_move_anim(void);
+void picker_scene_update_picker(void);
+void picker_scene_update_scale_anim(void);
 
 #endif

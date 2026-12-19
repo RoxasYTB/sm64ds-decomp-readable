@@ -4,17 +4,17 @@
 #include "nitro/fx/fx_coprocessor.h"
 #include "menu/doodle/doodle.h"
 
-int Follower_PullToward(Ov007Follower *follower, VecFx32 *target, int pull, int reach, int snapRadius) {
-    int dx, dy, distanceSquared, distance, pullPerUnit;
-    s64 dxWide, dyWide;
+int follower_pull_toward(Ov007Follower *follower, VecFx32 *target, int pull, int reach, int snap_radius) {
+    int dx, dy, distance_squared, distance, pull_per_unit;
+    s64 dx_wide, dy_wide;
 
     dx = target->x - follower->target->x;
     dy = target->y - follower->target->y;
-    distanceSquared = FX_MUL(dx, dx) + FX_MUL(dy, dy);
-    dxWide = dx;
-    dyWide = dy;
+    distance_squared = FX_MUL(dx, dx) + FX_MUL(dy, dy);
+    dx_wide = dx;
+    dy_wide = dy;
 
-    if (distanceSquared <= FX_MUL(snapRadius, snapRadius)) {
+    if (distance_squared <= FX_MUL(snap_radius, snap_radius)) {
         follower->force.z = 0;
         follower->force.y = follower->force.z;
         follower->force.x = follower->force.y;
@@ -25,12 +25,12 @@ int Follower_PullToward(Ov007Follower *follower, VecFx32 *target, int pull, int 
         return PULL_SNAPPED;
     }
 
-    if (distanceSquared <= FX_MUL(reach, reach)) {
-        distance = FX_Sqrt(distanceSquared);
-        pullPerUnit = FX_Div(pull, distance);
+    if (distance_squared <= FX_MUL(reach, reach)) {
+        distance = FX_Sqrt(distance_squared);
+        pull_per_unit = FX_Div(pull, distance);
 
-        follower->force.x += FX_MUL(pullPerUnit, dxWide);
-        follower->force.y += FX_MUL(pullPerUnit, dyWide);
+        follower->force.x += FX_MUL(pull_per_unit, dx_wide);
+        follower->force.y += FX_MUL(pull_per_unit, dy_wide);
         return PULL_PULLED;
     }
     return PULL_OUT_OF_REACH;

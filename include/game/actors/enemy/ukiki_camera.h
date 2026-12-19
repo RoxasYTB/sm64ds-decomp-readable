@@ -5,14 +5,14 @@
 #include "engine/math/matrix_types.h"
 
 struct dView_c : dBase_c {
-    Matrix4x3 viewMat;
+    Matrix4x3 view_mat;
 
     dView_c();
     virtual ~dView_c() {}
     virtual s32 Render();
 };
 
-typedef char dView_c_size_must_be_0x80[sizeof(dView_c) == 0x80 ? 1 : -1];
+typedef char DViewCSizeMustBe0x80[sizeof(dView_c) == 0x80 ? 1 : -1];
 
 #endif
 
@@ -32,190 +32,190 @@ struct dCamera_c : dView_c {
     Vector3 lookAt;
     Vector3 pos;
 
-    Vector3 mTargetPos;
-    Vector3 mLookAtOffset;
+    Vector3 m_target_pos;
+    Vector3 m_look_at_offset;
 
-    Vector3 savedLookAt;
-    Vector3 savedPos;
+    Vector3 saved_look_at;
+    Vector3 saved_pos;
 
-    Vector3 mPrevLookAt;
-    Vector3 mPrevPos;
+    Vector3 m_prev_look_at;
+    Vector3 m_prev_pos;
 
-    Vector3 mWallPos;
-    Vector3 mWallNormal;
+    Vector3 m_wall_pos;
+    Vector3 m_wall_normal;
 
-    s32 mAspect;
-    s32 mNear;
-    s32 mFar;
+    s32 m_aspect;
+    s32 m_near;
+    s32 m_far;
 
-    s32 mInvSinFov;
-    s32 mInvCosFov;
-    u8 mViewport[4];
+    s32 m_inv_sin_fov;
+    s32 m_inv_cos_fov;
+    u8 m_viewport[4];
 
-    dActor_c *mTargetPlayer;
+    dActor_c *m_target_player;
 
-    dActor_c *mFramedActor;
+    dActor_c *m_framed_actor;
 
-    dActor_c *mFocusActor;
+    dActor_c *m_focus_actor;
 
-    Vector3 *mLookTarget;
-    Vector3 mLookTargetPos;
+    Vector3 *m_look_target;
+    Vector3 m_look_target_pos;
 
-    s32 mFocusDist;
-    s32 mFocusBlend;
+    s32 m_focus_dist;
+    s32 m_focus_blend;
 
-    s32 mShakeY;
+    s32 m_shake_y;
 
-    struct State *mState;
+    struct State *m_state;
 
-    struct CamMode *mMode;
+    struct CamMode *m_mode;
 
-    struct CamMode *mAreaMode;
+    struct CamMode *m_area_mode;
 
-    void *mViewObj;
-    void *mFixedViewPos;
+    void *m_view_obj;
+    void *m_fixed_view_pos;
 
-    CutsceneSpline *mLookAtPath;
-    CutsceneSpline *mPosPath;
+    CutsceneSpline *m_look_at_path;
+    CutsceneSpline *m_pos_path;
 
-    u32 mFlags;
+    u32 m_flags;
 
-    s32 mTurnSound;
+    s32 m_turn_sound;
 
-    u32 mWeather;
-    u32 mWeather2;
+    u32 m_weather;
+    u32 m_weather2;
 
-    u32 mTurnButtons;
+    u32 m_turn_buttons;
 
-    s32 mFovBlend;
+    s32 m_fov_blend;
 
-    s32 mPathProgress;
+    s32 m_path_progress;
 
-    s32 mScriptParam;
+    s32 m_script_param;
 
-    s32 mRampSpeed;
+    s32 m_ramp_speed;
 
-    s16 mAngleZ;
-    s16 mFovAngle;
+    s16 m_angle_z;
+    s16 m_fov_angle;
 
-    s16 mAngleY;
-    s16 mAngleX;
+    s16 m_angle_y;
+    s16 m_angle_x;
 
-    s16 mEasedAngleY;
-    s16 mBaseAngleY;
-    s16 mBaseAngleOffset;
+    s16 m_eased_angle_y;
+    s16 m_base_angle_y;
+    s16 m_base_angle_offset;
 
-    s16 mTargetAngleY;
+    s16 m_target_angle_y;
 
-    s16 mInputYawLag;
+    s16 m_input_yaw_lag;
 
-    s16 mRollShakePhase;
+    s16 m_roll_shake_phase;
 
-    s16 mRollShake;
-    s16 mFovShake;
+    s16 m_roll_shake;
+    s16 m_fov_shake;
 
-    s16 mFovShakeDecay;
-    s16 mFovShakePhase;
-    s16 mFovShakePhaseStep;
+    s16 m_fov_shake_decay;
+    s16 m_fov_shake_phase;
+    s16 m_fov_shake_phase_step;
 
-    u16 mStateTimer;
-    s16 mPathIndex;
+    u16 m_state_timer;
+    s16 m_path_index;
 
-    s16 mOrbitTargetYaw;
+    s16 m_orbit_target_yaw;
 
-    s16 mInputScale;
+    s16 m_input_scale;
 
-    s16 mBehindAngleY;
-    u16 mRecentering;
+    s16 m_behind_angle_y;
+    u16 m_recentering;
 
-    s16 mPitchOffset;
-    s16 mYawOffset;
+    s16 m_pitch_offset;
+    s16 m_yaw_offset;
 
-    u8 mTurningToTarget;
+    u8 m_turning_to_target;
 
-    u8 mPathNode;
+    u8 m_path_node;
     dCamera_c();
     virtual ~dCamera_c();
 
-    virtual s32 InitResources();
-    virtual s32 CleanupResources();
+    virtual s32 init_resources();
+    virtual s32 cleanup_resources();
     virtual s32 Behavior();
     virtual s32 Render();
-    virtual void OnPendingDestroy();
+    virtual void on_pending_destroy();
 
-    int ChangeState(State *state);
-    void GoBehindPlayer(u32 playerID);
-    int IsUnderwater() const;
-    void SaveCameraStateBeforeTalk();
-    void LookAtExit(dActor_c &actor);
-    void SetFlag_3();
-    void SetLookAt(const Vector3 &lookAt_);
-    void SetPos(const Vector3 &pos_);
+    int change_state(State *state);
+    void go_behind_player(u32 player_id);
+    int is_underwater() const;
+    void save_camera_state_before_talk();
+    void look_at_exit(dActor_c &actor);
+    void set_flag_3();
+    void set_look_at(const Vector3 &look_at_);
+    void set_pos(const Vector3 &pos_);
 
-    void SetDefaultState(int);
-    void SetCameraZoomState(int);
-    void SetTalkState(u8);
-    void SetWaterSurfaceState(unsigned char);
-    void SetUnderwaterState(unsigned char);
-    void SetFlyState(unsigned char);
-    void SetCarriedState(unsigned char);
-    void SetSpinState(unsigned char);
-    void SetFloatState(unsigned char);
-    void SetClimbLowState(int);
-    void SetClimbState(unsigned char);
-    void SetHeadstandState(int);
-    void SetSlideState(unsigned char);
-    void SetNoControlState(unsigned char);
-    void SetEnterCannonState(unsigned char);
-    void SetInsideCannonState(unsigned char);
-    void SetLookTargetState(unsigned char, Vector3 *);
-    void SetFocusPlayerState(unsigned char);
-    void SetGrabBowserTailState(unsigned char);
+    void set_default_state(int);
+    void set_camera_zoom_state(int);
+    void set_talk_state(u8);
+    void set_water_surface_state(unsigned char);
+    void set_underwater_state(unsigned char);
+    void set_fly_state(unsigned char);
+    void set_carried_state(unsigned char);
+    void set_spin_state(unsigned char);
+    void set_float_state(unsigned char);
+    void set_climb_low_state(int);
+    void set_climb_state(unsigned char);
+    void set_headstand_state(int);
+    void set_slide_state(unsigned char);
+    void set_no_control_state(unsigned char);
+    void set_enter_cannon_state(unsigned char);
+    void set_inside_cannon_state(unsigned char);
+    void set_look_target_state(unsigned char, Vector3 *);
+    void set_focus_player_state(unsigned char);
+    void set_grab_bowser_tail_state(unsigned char);
 
-    void PrepareBgCh(dBgCh &);
-    void ClampPosAboveTarget();
-    void UpdateTargetPos();
-    int KeepPosOutOfWalls();
-    int ApproachDist(int);
-    int ApproachLookAtAndAngles(Vector3 *, int, int);
-    void UpdateAngles();
-    int IsTargetNearStarMarker();
-    unsigned int ScaleHeightByFov(int);
-    unsigned int ScaleDistByFov(int);
-    int TalkState_Main();
-    int TalkState_Init();
-    int CameraZoomState_Init();
-    int WaterSurfaceState_Init();
-    s32 UpdateDefaultCamera();
-    int DefaultState_Init();
-    void CalcPauseView(Vector3 *, Vector3 *, short *);
-    void UpdateParallelTrackingCamera(CamViewObj *, int);
-    void UpdateSpiralStairsCamera(CamViewObj *, int);
-    void UpdateFixedCamera(CamViewObj *, int);
-    void UpdateRadialCamera(CamViewObj *, int);
-    void Mode8DirectionsCamera(CamViewObj *);
-    int UpdateFollowLookAt(Vector3 *, int, char *, int);
-    int ChooseModeForAreaType(int, void *, Vector3 *, void **, int *);
-    int ChooseAreaMode(Vector3 *, int *, int *, int *);
-    void ApplyRiseSlopeFlags(s32 *, s32 *);
-    int UpdateState();
-    int EnterState();
-    void SetMode(int);
-    void RestoreCameraStateAfterTalk();
-    void PlaceBehindTargetPlayer();
-    void ResetCamera();
-    void SetRiseSlopeFlag(unsigned char, int);
-    void ZoomIn(unsigned char);
-    int ZoomOut(unsigned int);
-    void SnapToPlayer();
-    void StartDanceCutscene(unsigned int, int);
-    void Warp(const Vector3 *);
-    void StartRollShake();
-    void ShakeFromPoint(const Vector3 *, int);
-    void SetFovAngle(short);
-    void SetFovShake(int, int, int);
+    void prepare_bg_ch(dBgCh &);
+    void clamp_pos_above_target();
+    void update_target_pos();
+    int keep_pos_out_of_walls();
+    int approach_dist(int);
+    int approach_look_at_and_angles(Vector3 *, int, int);
+    void update_angles();
+    int is_target_near_star_marker();
+    unsigned int scale_height_by_fov(int);
+    unsigned int scale_dist_by_fov(int);
+    int talk_state_main();
+    int talk_state_init();
+    int camera_zoom_state_init();
+    int water_surface_state_init();
+    s32 update_default_camera();
+    int default_state_init();
+    void calc_pause_view(Vector3 *, Vector3 *, short *);
+    void update_parallel_tracking_camera(CamViewObj *, int);
+    void update_spiral_stairs_camera(CamViewObj *, int);
+    void update_fixed_camera(CamViewObj *, int);
+    void update_radial_camera(CamViewObj *, int);
+    void mode8_directions_camera(CamViewObj *);
+    int update_follow_look_at(Vector3 *, int, char *, int);
+    int choose_mode_for_area_type(int, void *, Vector3 *, void **, int *);
+    int choose_area_mode(Vector3 *, int *, int *, int *);
+    void apply_rise_slope_flags(s32 *, s32 *);
+    int update_state();
+    int enter_state();
+    void set_mode(int);
+    void restore_camera_state_after_talk();
+    void place_behind_target_player();
+    void reset_camera();
+    void set_rise_slope_flag(unsigned char, int);
+    void zoom_in(unsigned char);
+    int zoom_out(unsigned int);
+    void snap_to_player();
+    void start_dance_cutscene(unsigned int, int);
+    void warp(const Vector3 *);
+    void start_roll_shake();
+    void shake_from_point(const Vector3 *, int);
+    void set_fov_angle(short);
+    void set_fov_shake(int, int, int);
 };
 
-typedef char Camera_size_must_be_0x1a8[sizeof(struct dCamera_c) == 0x1a8 ? 1 : -1];
+typedef char CameraSizeMustBe0x1a8[sizeof(struct dCamera_c) == 0x1a8 ? 1 : -1];
 
 #endif

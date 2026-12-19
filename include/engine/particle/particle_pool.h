@@ -18,13 +18,13 @@ struct SystemDefinition {
     };
 
     Data *data;
-    void *optionalA;
-    void *optionalB;
-    void *optionalC;
-    void *optionalD;
+    void *optional_a;
+    void *optional_b;
+    void *optional_c;
+    void *optional_d;
     void *child;
     SPLBehavior *behaviors;
-    u16 numBehaviors;
+    u16 num_behaviors;
     u8 pad_01e[2];
 };
 
@@ -43,59 +43,59 @@ struct Manager {
         struct Resource {
             struct Params {
                 u32 format : 4;
-                u32 widthLog : 4;
-                u32 heightLog : 4;
+                u32 width_log : 4;
+                u32 height_log : 4;
                 u32 : 20;
             };
 
             u8 pad_000[4];
             Params params;
-            u32 texelSize;
-            u32 paletteOffset;
-            u32 paletteSize;
+            u32 texel_size;
+            u32 palette_offset;
+            u32 palette_size;
             u8 pad_014[8];
             u32 size;
         };
 
         Resource *resource;
-        u32 texelAddress;
-        u32 paletteAddress;
+        u32 texel_address;
+        u32 palette_address;
         Resource::Params params;
         u16 width;
         u16 height;
     };
 
     char *(*allocator)(int);
-    SystemList mActiveSystems;
-    SystemList mFreeSystems;
-    FreeList mFreeParticles;
-    SystemDefinition *mDefinitions;
+    SystemList m_active_systems;
+    SystemList m_free_systems;
+    FreeList m_free_particles;
+    SystemDefinition *m_definitions;
     TextureEntry *mTextures;
-    u16 mNumDefinitions;
-    u16 mNumTextures;
-    u16 mNumSystems;
-    u16 mNumParticles;
+    u16 m_num_definitions;
+    u16 m_num_textures;
+    u16 m_num_systems;
+    u16 m_num_particles;
 
-    u16 mMinPolygonID;
-    u16 mMaxPolygonID;
+    u16 m_min_polygon_id;
+    u16 m_max_polygon_id;
 
     u32 mPolygonAttr;
     System *mCurrentSystem;
     Matrix4x3 *mDrawMatrix;
 
-    System *AddSystem(int definitionID, Vector3 &position);
+    System *add_system(int definition_id, Vector3 &position);
 };
 
-void SetSelfDestructFlag(u32 definitionID);
+void set_self_destruct_flag(u32 definition_id);
 
-typedef char SystemDefinition_size_must_be_0x20[
+typedef char SystemDefinitionSizeMustBe0x20[
     sizeof(SystemDefinition) == 0x20 ? 1 : -1];
-typedef char TextureEntry_size_must_be_0x14[sizeof(Manager::TextureEntry) == 0x14 ? 1 : -1];
-typedef char Manager_size_must_be_0x3c[
+typedef char TextureEntrySizeMustBe0x14[sizeof(Manager::TextureEntry) == 0x14 ? 1 : -1];
+typedef char ManagerSizeMustBe0x3c[
     sizeof(Manager) == 0x3c ? 1 : -1];
 }
 
-void ParticleManager_DrawAll(Particle::Manager *manager, Matrix4x3 *matrix);
-void ParticleManager_FreeSystemParticles(Particle::Manager *manager, Particle::System *system);
+void particle_manager_draw_all(Particle::Manager *manager, Matrix4x3 *matrix);
+void particle_manager_free_system_particles(Particle::Manager *manager, Particle::System *system);
 
 #endif

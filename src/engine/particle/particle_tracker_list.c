@@ -10,7 +10,7 @@
 
 extern u32 gSPLRandomState;
 
-void ParticleTrack_DefaultProjection(int *src, short *o1, short *o2, int *o3) {
+void particle_track_default_projection(int *src, short *o1, short *o2, int *o3) {
     *o1 = (short)(src[0] >> 12);
     *o2 = (short)((-src[1]) >> 12);
     *o3 = TRACK_FULL_WEIGHT;
@@ -40,19 +40,19 @@ typedef struct ParticleElement ParticleElement;
 typedef struct TrackingRecord TrackingRecord;
 
 struct TrackingRecord {
-    short screenX;
-    short screenY;
-    short lifeScale;
+    short screen_x;
+    short screen_y;
+    short life_scale;
 
     unsigned char flags;
     unsigned char pad_07;
     ParticleElement *particle;
 };
 
-typedef char ParticleElement_size_must_be_0x44[sizeof(ParticleElement) == 0x44 ? 1 : -1];
-typedef char TrackingRecord_size_must_be_0xc[sizeof(TrackingRecord) == 0xc ? 1 : -1];
+typedef char ParticleElementSizeMustBe0x44[sizeof(ParticleElement) == 0x44 ? 1 : -1];
+typedef char TrackingRecordSizeMustBe0xc[sizeof(TrackingRecord) == 0xc ? 1 : -1];
 
-extern void ParticleTrack_DefaultProjection(int *src, short *o1, short *o2, int *o3);
+extern void particle_track_default_projection(int *src, short *o1, short *o2, int *o3);
 
 void Particle_UpdateTracking(void *sys, TrackingRecord *buf, int count, unsigned int mask, void *cb) {
     int sp[4];
@@ -66,7 +66,7 @@ void Particle_UpdateTracking(void *sys, TrackingRecord *buf, int count, unsigned
     void (*fn)(int *, short *, short *, int *);
 
     if (cb == 0)
-        fn = ParticleTrack_DefaultProjection;
+        fn = particle_track_default_projection;
     else
         fn = (void (*)(int *, short *, short *, int *))cb;
 
@@ -104,9 +104,9 @@ void Particle_UpdateTracking(void *sys, TrackingRecord *buf, int count, unsigned
             sp[2] = walk->offset.y + walk->basePosition.y;
             sp[3] = walk->offset.z + walk->basePosition.z;
 
-            fn(&sp[1], &slot->screenX, &slot->screenY, &sp[0]);
+            fn(&sp[1], &slot->screen_x, &slot->screen_y, &sp[0]);
 
-            slot->lifeScale = FX_MUL(sp[0], scale);
+            slot->life_scale = FX_MUL(sp[0], scale);
             fp6 = &slot->flags;
             *fp6 = (*fp6 | TRACK_FLAG_UPDATED);
         }

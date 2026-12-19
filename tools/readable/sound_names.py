@@ -6,12 +6,12 @@
 The game's sound archive keeps its SYMB block: the name NitroComposer gave every
 sequence, sequence archive, sound effect, bank, wave archive, player and group.
 This writes them as the #defines NitroComposer's generated header would hold, so
-the code can say NCS_SE_SYS_CURSOR where it passed 0 to Sound_PlayBank2_2D.
+the code can say NCS_SE_SYS_CURSOR where it passed 0 to sound_play_bank2_2_d.
 
 Only names are written, never sound data. Entries without a name (a null symbol
 offset) are left out. A sound effect's value is its index in its sequence
 archive; the archive is the NCS_SEQARC_* number the play functions take (or the
-one their name says: PlayBank0 is the player archive, Bank1 the voices, Bank2
+one their name says: play_bank0 is the player archive, Bank1 the voices, Bank2
 the system sounds, Bank3 the scene sounds).
 """
 import argparse

@@ -1,4 +1,4 @@
-enum daDkk_c_AssetId { ASSET_DONKAKU_BMD = 0x02dc, ASSET_DONKAKU_KCL = 0x02dd };
+enum DaDkkCAssetId { ASSET_DONKAKU_BMD = 0x02dc, ASSET_DONKAKU_KCL = 0x02dd };
 
 #include "engine/collision/surface_params.h"
 #include "game/actors/enemy/grindel.h"
@@ -26,136 +26,136 @@ enum daDkk_c_AssetId { ASSET_DONKAKU_BMD = 0x02dc, ASSET_DONKAKU_KCL = 0x02dd };
 #define STATE_LAND_PAUSE 6
 #define STATE_TURN 7
 
-extern DsnBaseFileTable sDonkakuFileTable;
+extern DsnBaseFileTable s_donkaku_file_table;
 
-daDkk_c *daDkk_c_classInit() {
+daDkk_c *da_dkk_c_class_init() {
     return new daDkk_c();
 }
 
-int daDkk_c::InitResources() {
-    mFileTable = &sDonkakuFileTable;
+int daDkk_c::init_resources() {
+    m_file_table = &s_donkaku_file_table;
     int r = Init();
     if (param1 & 1) {
-        mState = STATE_LAND_PAUSE;
+        m_state = STATE_LAND_PAUSE;
     } else {
-        mState = STATE_RISE;
+        m_state = STATE_RISE;
         dBgCh_Lin ray;
         Vector3 va;
         Vector3 vb;
-        int x = mPos.x;
+        int x = m_pos.x;
         vb.x = x;
-        int y = mPos.y;
+        int y = m_pos.y;
         vb.y = y;
-        int z = mPos.z;
+        int z = m_pos.z;
         va.x = x;
         vb.z = z;
         va.y = y;
         va.z = z;
         vb.y = y + FX32_CONST(2000);
-        ray.SetObjAndLine(va, vb, this);
-        if (ray.DetectClsn()) {
-            Vector3 p1 = ray.GetClsnPos();
-            Vector3 p2 = ray.GetClsnPos();
-            mRiseY = p2.y - FX32_CONST(400);
+        ray.set_obj_and_line(va, vb, this);
+        if (ray.detect_clsn()) {
+            Vector3 p1 = ray.get_clsn_pos();
+            Vector3 p2 = ray.get_clsn_pos();
+            m_rise_y = p2.y - FX32_CONST(400);
         }
     }
     return r;
 }
 
 int daDkk_c::Behavior() {
-    switch (mState) {
+    switch (m_state) {
     case STATE_RISE:
-        StateRise();
+        state_rise();
         break;
     case STATE_HOVER:
-        StateHover();
+        state_hover();
         break;
     case STATE_SLAM:
-        StateSlam();
+        state_slam();
         break;
     case STATE_REST:
-        StateRest();
+        state_rest();
         break;
     case STATE_RECOVER:
-        StateRecover();
+        state_recover();
         break;
     case STATE_FALL:
-        StateFall();
+        state_fall();
         break;
     case STATE_LAND_PAUSE:
-        StateLandPause();
+        state_land_pause();
         break;
     case STATE_TURN:
-        StateTurn();
+        state_turn();
         break;
     }
-    UpdateModelPosAndRotY();
-    UpdateDropShadow();
-    if (IsClsnInRange(0, 0) != 0 || WakeNearYoshiEgg() != 0) {
-        UpdateClsnPosAndRot();
+    update_model_pos_and_rot_y();
+    update_drop_shadow();
+    if (is_clsn_in_range(0, 0) != 0 || wake_near_yoshi_egg() != 0) {
+        update_clsn_pos_and_rot();
     }
     return 1;
 }
 
-void daDkk_c::StateFall() {
+void daDkk_c::state_fall() {
     Vector3 v[2];
-    UpdatePos(0);
-    if (mSpeed.y >= 0)
-        mVertAccel = -FX32_CONST(4);
+    update_pos(0);
+    if (m_speed.y >= 0)
+        m_vert_accel = -FX32_CONST(4);
     else
-        mVertAccel = -FX32_CONST(8);
-    if (mPos.y > mGroundY)
+        m_vert_accel = -FX32_CONST(8);
+    if (m_pos.y > m_ground_y)
         return;
-    mPos.y = mGroundY;
-    v[1].x = mPos.x;
-    v[1].y = mPos.y;
-    v[1].z = mPos.z;
-    Earthquake(v[1], FX32_CONST(2000));
-    mTimer = DKK_LAND_WAIT;
-    mLandCount++;
-    mState = STATE_LAND_PAUSE;
-    v[0].x = mPos.x;
-    v[0].y = mPos.y;
-    v[0].z = mPos.z;
+    m_pos.y = m_ground_y;
+    v[1].x = m_pos.x;
+    v[1].y = m_pos.y;
+    v[1].z = m_pos.z;
+    earthquake(v[1], FX32_CONST(2000));
+    m_timer = DKK_LAND_WAIT;
+    m_land_count++;
+    m_state = STATE_LAND_PAUSE;
+    v[0].x = m_pos.x;
+    v[0].y = m_pos.y;
+    v[0].z = m_pos.z;
     v[0].y = v[0].y + FX32_CONST(60);
-    Particle::System::NewSimple(kPtclGrindelLanding, v[0].x, v[0].y, v[0].z);
-    PlayBank3SoundAt(NCS_SE_SCT_DSN_FALL, &mCamSpacePos);
+    Particle::System::new_simple(PTCL_GRINDEL_LANDING, v[0].x, v[0].y, v[0].z);
+    play_bank3_sound_at(NCS_SE_SCT_DSN_FALL, &m_cam_space_pos);
 }
 
-void daDkk_c::StateLandPause() {
-    mTimer--;
-    if (mTimer != 0)
+void daDkk_c::state_land_pause() {
+    m_timer--;
+    if (m_timer != 0)
         return;
-    if (mLandCount != DKK_LANDS_BEFORE_TURN) {
-        mState = STATE_FALL;
-        mSpeed.y = FX32_CONST(60);
-        PlayBank3SoundAt(NCS_SE_SCT_ENEMY_JUMP, &mCamSpacePos);
+    if (m_land_count != DKK_LANDS_BEFORE_TURN) {
+        m_state = STATE_FALL;
+        m_speed.y = FX32_CONST(60);
+        play_bank3_sound_at(NCS_SE_SCT_ENEMY_JUMP, &m_cam_space_pos);
         return;
     }
-    mState = STATE_TURN;
-    mTurnTargetAngle = (mAngle.y + DEG(180));
+    m_state = STATE_TURN;
+    m_turn_target_angle = (m_angle.y + DEG(180));
 }
 
-int daDkk_c::StateTurn() {
-    int arrived = ApproachLinear(mAngle.y, mTurnTargetAngle, DKK_TURN_STEP);
+int daDkk_c::state_turn() {
+    int arrived = approach_linear(m_angle.y, m_turn_target_angle, DKK_TURN_STEP);
     if (arrived == 0)
         return arrived;
-    mPrevAngle.y = mAngle.y;
-    mState = STATE_LAND_PAUSE;
-    mLandCount = 0;
-    mTimer = DKK_TURN_WAIT;
+    m_prev_angle.y = m_angle.y;
+    m_state = STATE_LAND_PAUSE;
+    m_land_count = 0;
+    m_timer = DKK_TURN_WAIT;
     return 0x28;
 }
 
-int daDkk_c::OnAimedAtWithEgg() {
+int daDkk_c::on_aimed_at_with_egg() {
     return FX32_CONST(206);
 }
 
-ModelFile gDonkakuModelFile(ASSET_DONKAKU_BMD);
-ClsnFile gDonkakuCollisionFile(ASSET_DONKAKU_KCL);
+ModelFile g_donkaku_model_file(ASSET_DONKAKU_BMD);
+ClsnFile g_donkaku_collision_file(ASSET_DONKAKU_KCL);
 
-extern CLPS_Block sDkkClps;
+extern CLPSBlock s_dkk_clps;
 
-DsnBaseFileTable sDonkakuFileTable = {
-    &gDonkakuModelFile, &gDonkakuCollisionFile, &sDkkClps, 0, 0x1a0000, 0x170000,
+DsnBaseFileTable s_donkaku_file_table = {
+    &g_donkaku_model_file, &g_donkaku_collision_file, &s_dkk_clps, 0, 0x1a0000, 0x170000,
 };

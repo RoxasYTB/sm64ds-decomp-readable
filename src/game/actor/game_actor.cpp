@@ -55,8 +55,8 @@ static inline s64 DistSq(const Vector3 &a, fx32 x, fx32 y, fx32 z) {
     return dx * dx + dy * dy + dz * dz;
 }
 
-static inline bool WithinDist(const Vector3 &a, const Vector3 &b, s32 maxDist) {
-    s32 limit = maxDist << 12;
+static inline bool within_dist(const Vector3 &a, const Vector3 &b, s32 max_dist) {
+    s32 limit = max_dist << 12;
     return limit > 0 && DistSq(a, b.x, b.y, b.z) < (s64)limit * limit;
 }
 #endif
@@ -74,71 +74,71 @@ namespace cstd {
 s16 atan2(s32, s32);
 }
 
-extern Vector3 *gSpawnPos;
-extern const Vector3_16 *gSpawnRot;
+extern Vector3 *g_spawn_pos;
+extern const Vector316 *g_spawn_rot;
 extern "C" {
-int LinkedList_PushBack(void *list, void *node);
-int LinkedList_Remove(void *list, void *node);
-s16 gSpawnDeathTableID = -1;
-int gFarthestPlayerDist = (int)0x80000000;
-int gClosestPlayerDist = 0x7fffffff;
+int linked_list_push_back(void *list, void *node);
+int linked_list_remove(void *list, void *node);
+s16 g_spawn_death_table_id = -1;
+int g_farthest_player_dist = (int)0x80000000;
+int g_closest_player_dist = 0x7fffffff;
 }
 
-extern void *gActorInfoTable;
-extern unsigned char gGameMode;
+extern void *g_actor_info_table;
+extern unsigned char g_game_mode;
 
 struct ActorList {
-    fLiNdBa_c *first;
-    fLiNdBa_c *last;
+    FLiNdBaC *first;
+    FLiNdBaC *last;
 
     ActorList() : first(0), last(0) {}
 
-    fLiNdBa_c *FindByUniqueID(unsigned int key);
-    fLiNdBa_c *FindNextByActorID(unsigned int key, fLiNdBa_c *after);
+    FLiNdBaC *find_by_unique_id(unsigned int key);
+    FLiNdBaC *find_next_by_actor_id(unsigned int key, FLiNdBaC *after);
 };
-ActorList sActorList;
+ActorList s_actor_list;
 
-static inline int IsGameMode(int mode) {
-    return gGameMode == mode;
+static inline int is_game_mode(int mode) {
+    return g_game_mode == mode;
 }
 
-dActor_c::dActor_c() : mActorListNode(this) {
-    LinkedList_PushBack(&sActorList, &mActorListNode);
+dActor_c::dActor_c() : m_actor_list_node(this) {
+    linked_list_push_back(&s_actor_list, &m_actor_list_node);
     {
-        Vector3 *spawnPos = gSpawnPos;
-        if (spawnPos) {
-            mPos.x = spawnPos->x;
-            mPos.y = spawnPos->y;
-            mPos.z = spawnPos->z;
+        Vector3 *spawn_pos = g_spawn_pos;
+        if (spawn_pos) {
+            m_pos.x = spawn_pos->x;
+            m_pos.y = spawn_pos->y;
+            m_pos.z = spawn_pos->z;
         }
     }
     {
-        const Vector3_16 *spawnRot = gSpawnRot;
-        if (spawnRot) {
-            mAngle.x = spawnRot->x;
-            mAngle.y = spawnRot->y;
-            mAngle.z = spawnRot->z;
-            spawnRot = gSpawnRot;
-            mPrevAngle.x = spawnRot->x;
-            mPrevAngle.y = spawnRot->y;
-            mPrevAngle.z = spawnRot->z;
+        const Vector316 *spawn_rot = g_spawn_rot;
+        if (spawn_rot) {
+            m_angle.x = spawn_rot->x;
+            m_angle.y = spawn_rot->y;
+            m_angle.z = spawn_rot->z;
+            spawn_rot = g_spawn_rot;
+            m_prev_angle.x = spawn_rot->x;
+            m_prev_angle.y = spawn_rot->y;
+            m_prev_angle.z = spawn_rot->z;
         }
     }
-    mAreaId = gSpawnAreaID;
-    mDeathTableID = gSpawnDeathTableID;
+    m_area_id = g_spawn_area_id;
+    m_death_table_id = g_spawn_death_table_id;
     {
-        void **table = (void **)gActorInfoTable;
+        void **table = (void **)g_actor_info_table;
         int actorID = this->actorID;
         SpawnInfo<void> *info = (SpawnInfo<void> *)table[actorID];
-        mFlags = info->actorFlags;
+        m_flags = info->actor_flags;
         {
-            int clipDistance;
-            int farDistance = info->farDistance;
-            if (IsGameMode(GAME_MODE_CASTLE_FALL))
-                clipDistance = info->clipDistance + FX32_CONST(2000);
+            int clip_distance;
+            int far_distance = info->far_distance;
+            if (is_game_mode(GAME_MODE_CASTLE_FALL))
+                clip_distance = info->clip_distance + FX32_CONST(2000);
             else
-                clipDistance = info->clipDistance;
-            SetRanges(info->clipOffsetY, info->clipRadius, clipDistance, farDistance);
+                clip_distance = info->clip_distance;
+            set_ranges(info->clip_offset_y, info->clip_radius, clip_distance, far_distance);
         }
     }
     if (0) {
@@ -147,145 +147,145 @@ dActor_c::dActor_c() : mActorListNode(this) {
 }
 
 dActor_c::~dActor_c() {
-    LinkedList_Remove(&sActorList, &mActorListNode);
+    linked_list_remove(&s_actor_list, &m_actor_list_node);
 }
 
-static inline int IsFlagSet(dActor_c *actor, u32 bit) {
-    return (actor->mFlags & bit) != 0;
+static inline int is_flag_set(dActor_c *actor, u32 bit) {
+    return (actor->m_flags & bit) != 0;
 }
 
-bool dActor_c::BeforeInitResources()
+bool dActor_c::before_init_resources()
 {
-    if (!IsFlagSet(this, ACTOR_FLAG_SPAWN_IF_DEAD) && GetBitInDeathTable() != 0) {
-        MarkForDestruction();
+    if (!is_flag_set(this, ACTOR_FLAG_SPAWN_IF_DEAD) && get_bit_in_death_table() != 0) {
+        mark_for_destruction();
         return true;
     }
-    if (!fBase_c::BeforeInitResources())
+    if (!fBase_c::before_init_resources())
         return false;
     return true;
 }
 
-void dActor_c::AfterInitResources(u32 vfSuccess)
+void dActor_c::after_init_resources(u32 vf_success)
 {
-    dBase_c::AfterInitResources(vfSuccess);
-    mFlags |= ACTOR_MFLAG_NOT_VISIBLE;
+    dBase_c::after_init_resources(vf_success);
+    m_flags |= ACTOR_MFLAG_NOT_VISIBLE;
 }
 
-int dActor_c::BeforeCleanupResources()
+int dActor_c::before_cleanup_resources()
 {
-    if (fBase_c::BeforeCleanupResources() != 0)
+    if (fBase_c::before_cleanup_resources() != 0)
         return 1;
     return 0;
 }
 
-void dActor_c::AfterCleanupResources(u32 vfSuccess)
+void dActor_c::after_cleanup_resources(u32 vf_success)
 {
-    fBase_c::AfterCleanupResources(vfSuccess);
+    fBase_c::after_cleanup_resources(vf_success);
 }
 
-u8 IsAreaShowing(int areaId);
+u8 is_area_showing(int areaId);
 
-extern int gSessionState;
-extern Matrix4x3 gViewMtx;
-extern dClipper gClipper;
-extern u8 gInCannonView;
-extern u8 gGamePaused;
-extern u8 gLevelClearScreenActive;
-extern u8 gVsExitScreenActive;
-extern u32 gActorUpdateMask;
-extern daPly_c *gClosestPlayerCache;
-extern daPly_c *gFarthestPlayerCache;
+extern int g_session_state;
+extern Matrix4x3 g_view_mtx;
+extern dClipper g_clipper;
+extern u8 g_in_cannon_view;
+extern u8 g_game_paused;
+extern u8 g_level_clear_screen_active;
+extern u8 g_vs_exit_screen_active;
+extern u32 g_actor_update_mask;
+extern daPly_c *g_closest_player_cache;
+extern daPly_c *g_farthest_player_cache;
 
-int dActor_c::BeforeBehavior()
+int dActor_c::before_behavior()
 {
-    if (!fBase_c::BeforeBehavior())
+    if (!fBase_c::before_behavior())
         return 0;
 
-    gClosestPlayerCache = 0;
+    g_closest_player_cache = 0;
 
-    signed char areaId = mAreaId;
-    if (areaId >= 0 && !IsAreaShowing(areaId)) {
-        mFlags |= ACTOR_MFLAG_NOT_VISIBLE;
-        mCamSpacePos.x = ACTOR_DIST_MAX;
-        mCamSpacePos.y = ACTOR_DIST_MAX;
-        mCamSpacePos.z = ACTOR_DIST_MAX;
-        if (gSessionState == SESSION_NONE || (mFlags & ACTOR_MFLAG_NO_FORCE_THINK))
+    signed char areaId = m_area_id;
+    if (areaId >= 0 && !is_area_showing(areaId)) {
+        m_flags |= ACTOR_MFLAG_NOT_VISIBLE;
+        m_cam_space_pos.x = ACTOR_DIST_MAX;
+        m_cam_space_pos.y = ACTOR_DIST_MAX;
+        m_cam_space_pos.z = ACTOR_DIST_MAX;
+        if (g_session_state == SESSION_NONE || (m_flags & ACTOR_MFLAG_NO_FORCE_THINK))
             return 0;
     } else {
-        if (mClipRadius != 0) {
-            Vector3 scaledPos;
-            scaledPos.x = mPos.x >> 3;
-            scaledPos.y = (mPos.y + mClipOffsetY) >> 3;
-            scaledPos.z = mPos.z >> 3;
-            MTX_MultVec43(&scaledPos, &gViewMtx, &mCamSpacePos);
+        if (m_clip_radius != 0) {
+            Vector3 scaled_pos;
+            scaled_pos.x = m_pos.x >> 3;
+            scaled_pos.y = (m_pos.y + m_clip_offset_y) >> 3;
+            scaled_pos.z = m_pos.z >> 3;
+            MTX_MultVec43(&scaled_pos, &g_view_mtx, &m_cam_space_pos);
         }
-        if (mFlags & (ACTOR_MFLAG_CLIP_BEHAVIOR | ACTOR_MFLAG_CLIP_RENDER | ACTOR_MFLAG_NO_FORCE_THINK)) {
-            int r = gClipper.ClipSphere(mCamSpacePos, mClipRadius, &mClipResult);
-            int thresh = mClipDistance;
-            if (gInCannonView)
+        if (m_flags & (ACTOR_MFLAG_CLIP_BEHAVIOR | ACTOR_MFLAG_CLIP_RENDER | ACTOR_MFLAG_NO_FORCE_THINK)) {
+            int r = g_clipper.clip_sphere(m_cam_space_pos, m_clip_radius, &m_clip_result);
+            int thresh = m_clip_distance;
+            if (g_in_cannon_view)
                 thresh <<= 1;
             if (r > thresh) {
-                mFlags |= (ACTOR_MFLAG_OFF_SCREEN | ACTOR_MFLAG_BEYOND_FAR);
-                if (mFlags & ACTOR_MFLAG_NO_FORCE_THINK)
+                m_flags |= (ACTOR_MFLAG_OFF_SCREEN | ACTOR_MFLAG_BEYOND_FAR);
+                if (m_flags & ACTOR_MFLAG_NO_FORCE_THINK)
                     return 0;
             } else {
-                mFlags &= ~ACTOR_MFLAG_NOT_VISIBLE;
-                if (r > mFarDistance)
-                    mFlags |= ACTOR_MFLAG_BEYOND_FAR;
+                m_flags &= ~ACTOR_MFLAG_NOT_VISIBLE;
+                if (r > m_far_distance)
+                    m_flags |= ACTOR_MFLAG_BEYOND_FAR;
             }
         } else {
-            mFlags &= ~ACTOR_MFLAG_NOT_VISIBLE;
+            m_flags &= ~ACTOR_MFLAG_NOT_VISIBLE;
         }
     }
 
-    if (((gGamePaused | gLevelClearScreenActive | gVsExitScreenActive) & 0xff) != 0 ||
-        (((mFlags & (ACTOR_MFLAG_CLIP_BEHAVIOR | ACTOR_MFLAG_OFF_SCREEN)) == (ACTOR_MFLAG_CLIP_BEHAVIOR | ACTOR_MFLAG_OFF_SCREEN) || (gActorUpdateMask != 0 && (mFlags & gActorUpdateMask) == 0)) &&
-         gSessionState == SESSION_NONE))
+    if (((g_game_paused | g_level_clear_screen_active | g_vs_exit_screen_active) & 0xff) != 0 ||
+        (((m_flags & (ACTOR_MFLAG_CLIP_BEHAVIOR | ACTOR_MFLAG_OFF_SCREEN)) == (ACTOR_MFLAG_CLIP_BEHAVIOR | ACTOR_MFLAG_OFF_SCREEN) || (g_actor_update_mask != 0 && (m_flags & g_actor_update_mask) == 0)) &&
+         g_session_state == SESSION_NONE))
         return 0;
 
-    mPrevPos.x = mPos.x;
-    mPrevPos.y = mPos.y;
-    mPrevPos.z = mPos.z;
+    m_prev_pos.x = m_pos.x;
+    m_prev_pos.y = m_pos.y;
+    m_prev_pos.z = m_pos.z;
     return 1;
 }
 
-void dActor_c::AfterBehavior(u32 vfSuccess)
+void dActor_c::after_behavior(u32 vf_success)
 {
-    fBase_c::AfterBehavior(vfSuccess);
+    fBase_c::after_behavior(vf_success);
 }
 
-int dActor_c::BeforeRender()
+int dActor_c::before_render()
 {
     u32 flags;
 
-    if (!fBase_c::BeforeRender())
+    if (!fBase_c::before_render())
         return 0;
 
-    flags = mFlags;
+    flags = m_flags;
     if ((flags & ACTOR_MFLAG_AREA_HIDDEN) || ((flags & ACTOR_MFLAG_OFF_SCREEN) && (flags & ACTOR_MFLAG_CLIP_RENDER)))
         return 0;
     return 1;
 }
 
-void dActor_c::AfterRender(u32 vfSuccess)
+void dActor_c::after_render(u32 vf_success)
 {
-    fBase_c::AfterRender(vfSuccess);
+    fBase_c::after_render(vf_success);
 }
 
-dActor_c *dActor_c::FindWithID(u32 id)
+dActor_c *dActor_c::find_with_id(u32 id)
 {
-    fLiNdBa_c *node = sActorList.FindByUniqueID(id);
+    FLiNdBaC *node = s_actor_list.find_by_unique_id(id);
     if (node)
         return static_cast<dActor_c *>(node->owner);
     return 0;
 }
 
-dActor_c *dActor_c::FindWithActorID(u32 actorID, dActor_c *after) {
-    fLiNdBa_c *node;
+dActor_c *dActor_c::find_with_actor_id(u32 actorID, dActor_c *after) {
+    FLiNdBaC *node;
     if (after)
-        node = sActorList.FindNextByActorID(actorID, &after->mActorListNode);
+        node = s_actor_list.find_next_by_actor_id(actorID, &after->m_actor_list_node);
     else
-        node = sActorList.FindNextByActorID(actorID, 0);
+        node = s_actor_list.find_next_by_actor_id(actorID, 0);
     if (node)
         return static_cast<dActor_c *>(node->owner);
     return 0;
@@ -293,248 +293,248 @@ dActor_c *dActor_c::FindWithActorID(u32 actorID, dActor_c *after) {
 
 dActor_c *dActor_c::Next(const dActor_c *after)
 {
-    fLiNdBa_c *node;
+    FLiNdBaC *node;
     if (after)
-        node = after->mActorListNode.next;
+        node = after->m_actor_list_node.next;
     else
-        node = sActorList.first;
+        node = s_actor_list.first;
     if (node)
         return static_cast<dActor_c *>(node->owner);
     return 0;
 }
 
 struct SpawnArg {
-    void StageNextSpawn(const Vector3_16 *rot, s8 areaID, s16 deathTableID);
+    void stage_next_spawn(const Vector316 *rot, s8 areaID, s16 death_table_id);
 };
 
-void SpawnArg::StageNextSpawn(const Vector3_16 *rot, s8 areaID, s16 deathTableID) {
-    gSpawnPos = (Vector3 *)this;
-    gSpawnRot = rot;
-    gSpawnAreaID = areaID;
-    gSpawnDeathTableID = deathTableID;
-    gClosestPlayerCache = 0;
+void SpawnArg::stage_next_spawn(const Vector316 *rot, s8 areaID, s16 death_table_id) {
+    g_spawn_pos = (Vector3 *)this;
+    g_spawn_rot = rot;
+    g_spawn_area_id = areaID;
+    g_spawn_death_table_id = death_table_id;
+    g_closest_player_cache = 0;
 }
 
-extern fBase_c *gCurrentScene;
+extern fBase_c *g_current_scene;
 
-dActor_c *dActor_c::Spawn(u32 actorID, u32 spawnParam, const Vector3 &pos,
-                    const Vector3_16 *rot, s8 areaID, s16 deathTableID)
+dActor_c *dActor_c::spawn(u32 actorID, u32 spawn_param, const Vector3 &pos,
+                    const Vector316 *rot, s8 areaID, s16 death_table_id)
 {
-    ((SpawnArg *)&pos)->StageNextSpawn(rot, areaID, deathTableID);
-    return (dActor_c *)dBase_c::Spawn(actorID, gCurrentScene, spawnParam, 2);
+    ((SpawnArg *)&pos)->stage_next_spawn(rot, areaID, death_table_id);
+    return (dActor_c *)dBase_c::spawn(actorID, g_current_scene, spawn_param, 2);
 }
 
-void dActor_c::SetRanges(fx32 clipOffsetY, fx32 clipRadius, fx32 clipDistance, fx32 farDistance) {
-    mClipOffsetY = clipOffsetY;
-    mClipRadius = clipRadius >> 3;
-    mClipDistance = clipDistance >> 3;
-    mFarDistance = farDistance >> 3;
+void dActor_c::set_ranges(fx32 clip_offset_y, fx32 clip_radius, fx32 clip_distance, fx32 far_distance) {
+    m_clip_offset_y = clip_offset_y;
+    m_clip_radius = clip_radius >> 3;
+    m_clip_distance = clip_distance >> 3;
+    m_far_distance = far_distance >> 3;
 }
 
-void dActor_c::ClampPosToWorldBounds() {
+void dActor_c::clamp_pos_to_world_bounds() {
     s32 v;
-    v = mPos.x;
+    v = m_pos.x;
     if (v < -ACTOR_WORLD_LIMIT)
-        mPos.x = -ACTOR_WORLD_LIMIT;
+        m_pos.x = -ACTOR_WORLD_LIMIT;
     else if (v > ACTOR_WORLD_LIMIT)
-        mPos.x = ACTOR_WORLD_LIMIT;
-    v = mPos.y;
+        m_pos.x = ACTOR_WORLD_LIMIT;
+    v = m_pos.y;
     if (v < -ACTOR_WORLD_LIMIT)
-        mPos.y = -ACTOR_WORLD_LIMIT;
+        m_pos.y = -ACTOR_WORLD_LIMIT;
     else if (v > ACTOR_WORLD_LIMIT)
-        mPos.y = ACTOR_WORLD_LIMIT;
-    v = mPos.z;
+        m_pos.y = ACTOR_WORLD_LIMIT;
+    v = m_pos.z;
     if (v < -ACTOR_WORLD_LIMIT)
-        mPos.z = -ACTOR_WORLD_LIMIT;
+        m_pos.z = -ACTOR_WORLD_LIMIT;
     else if (v > ACTOR_WORLD_LIMIT)
-        mPos.z = ACTOR_WORLD_LIMIT;
+        m_pos.z = ACTOR_WORLD_LIMIT;
 }
 
-void dActor_c::UpdatePosWithOnlySpeed(dCc_c *clsn) {
-    VEC_Add(&mPos, &mSpeed, &mPos);
+void dActor_c::update_pos_with_only_speed(dCc_c *clsn) {
+    VEC_Add(&m_pos, &m_speed, &m_pos);
     if (clsn != 0) {
-        mPos.x += clsn->pushback.x;
-        mPos.z += clsn->pushback.z;
+        m_pos.x += clsn->pushback.x;
+        m_pos.z += clsn->pushback.z;
     }
-    ClampPosToWorldBounds();
+    clamp_pos_to_world_bounds();
 }
 
-void dActor_c::UpdatePosWithHorzSpeedAndAng() {
-    s32 horzSpeed = mHorzSpeed;
-    if (horzSpeed == 0) {
-        s32 vertSpeed = mSpeed.y + mVertAccel;
-        s32 terminal = mTerminalVelocity;
-        if (vertSpeed >= terminal)
-            terminal = vertSpeed;
-        mSpeed.x = 0;
-        mSpeed.y = terminal;
-        mSpeed.z = 0;
+void dActor_c::update_pos_with_horz_speed_and_ang() {
+    s32 horz_speed = m_horz_speed;
+    if (horz_speed == 0) {
+        s32 vert_speed = m_speed.y + m_vert_accel;
+        s32 terminal = m_terminal_velocity;
+        if (vert_speed >= terminal)
+            terminal = vert_speed;
+        m_speed.x = 0;
+        m_speed.y = terminal;
+        m_speed.z = 0;
     } else {
-        s32 vertSpeed;
+        s32 vert_speed;
         s32 accel;
         s32 terminal;
-        s32 speedZ;
+        s32 speed_z;
         s16 cosv;
         s32 next;
         s16 sinv;
-        s32 speedX;
-        cosv = FX_CosIdx((u16)mPrevAngle.y >> 4);
-        vertSpeed = mSpeed.y;
-        accel = mVertAccel;
-        terminal = mTerminalVelocity;
-        speedZ = FX_MUL(horzSpeed, cosv);
-        next = vertSpeed + accel;
+        s32 speed_x;
+        cosv = FX_CosIdx((u16)m_prev_angle.y >> 4);
+        vert_speed = m_speed.y;
+        accel = m_vert_accel;
+        terminal = m_terminal_velocity;
+        speed_z = FX_MUL(horz_speed, cosv);
+        next = vert_speed + accel;
         if (next >= terminal)
             terminal = next;
-        sinv = FX_SinIdx((u16)mPrevAngle.y >> 4);
-        speedX = FX_MUL(horzSpeed, sinv);
-        mSpeed.x = speedX;
-        mSpeed.y = terminal;
-        mSpeed.z = speedZ;
+        sinv = FX_SinIdx((u16)m_prev_angle.y >> 4);
+        speed_x = FX_MUL(horz_speed, sinv);
+        m_speed.x = speed_x;
+        m_speed.y = terminal;
+        m_speed.z = speed_z;
     }
 }
 
-void dActor_c::UpdatePos(dCc_c *clsn)
+void dActor_c::update_pos(dCc_c *clsn)
 {
-    UpdatePosWithHorzSpeedAndAng();
-    UpdatePosWithOnlySpeed(clsn);
+    update_pos_with_horz_speed_and_ang();
+    update_pos_with_only_speed(clsn);
 }
 
-void dActor_c::DropShadowRadHeight(dExtShadowModel_c &shadow, Matrix4x3 &matrix, fx32 radius,
+void dActor_c::drop_shadow_rad_height(dExtShadowModel_c &shadow, Matrix4x3 &matrix, fx32 radius,
                                    fx32 depth, u8 opacity) {
-    if (mFlags & 0x10)
+    if (m_flags & 0x10)
         return;
-    shadow.InitModel(&matrix, radius, depth, radius, opacity);
+    shadow.init_model(&matrix, radius, depth, radius, opacity);
 }
 
-void dActor_c::DropShadowScaleXYZ(dExtShadowModel_c &shadow, Matrix4x3 &matrix, fx32 scaleX,
-                                  fx32 scaleY, fx32 scaleZ, u8 opacity) {
-    if (mFlags & ACTOR_MFLAG_BEYOND_FAR)
+void dActor_c::drop_shadow_scale_xyz(dExtShadowModel_c &shadow, Matrix4x3 &matrix, fx32 scale_x,
+                                  fx32 scale_y, fx32 scale_z, u8 opacity) {
+    if (m_flags & ACTOR_MFLAG_BEYOND_FAR)
         return;
-    shadow.InitModel(&matrix, scaleX, scaleY, scaleZ, opacity);
+    shadow.init_model(&matrix, scale_x, scale_y, scale_z, opacity);
 }
 
-extern unsigned char gNumPlayers;
-extern daPly_c *gPlayers[];
+extern unsigned char g_num_players;
+extern daPly_c *g_players[];
 
-daPly_c *dActor_c::ClosestPlayer() {
-    if (!gClosestPlayerCache) {
-        gClosestPlayerDist = ACTOR_DIST_MAX;
-        gFarthestPlayerDist = ACTOR_DIST_MIN;
+daPly_c *dActor_c::closest_player() {
+    if (!g_closest_player_cache) {
+        g_closest_player_dist = ACTOR_DIST_MAX;
+        g_farthest_player_dist = ACTOR_DIST_MIN;
         int i;
-        for (i = 0; i < gNumPlayers; i++) {
-            daPly_c *player = gPlayers[i];
+        for (i = 0; i < g_num_players; i++) {
+            daPly_c *player = g_players[i];
             if (!player)
                 continue;
-            int dist = Vec3_Dist(&mPos, &player->mPos);
-            if (dist < gClosestPlayerDist) {
-                gClosestPlayerDist = dist;
-                gClosestPlayerCache = player;
+            int dist = vec3_dist(&m_pos, &player->m_pos);
+            if (dist < g_closest_player_dist) {
+                g_closest_player_dist = dist;
+                g_closest_player_cache = player;
             }
-            if (dist > gFarthestPlayerDist) {
-                gFarthestPlayerDist = dist;
-                gFarthestPlayerCache = player;
+            if (dist > g_farthest_player_dist) {
+                g_farthest_player_dist = dist;
+                g_farthest_player_cache = player;
             }
         }
     }
-    return gClosestPlayerCache;
+    return g_closest_player_cache;
 }
 
-daPly_c *dActor_c::ClosestNonVanishPlayer() {
-    if (!gClosestPlayerCache) {
-        gClosestPlayerDist = ACTOR_DIST_MAX;
-        gFarthestPlayerDist = ACTOR_DIST_MIN;
+daPly_c *dActor_c::closest_non_vanish_player() {
+    if (!g_closest_player_cache) {
+        g_closest_player_dist = ACTOR_DIST_MAX;
+        g_farthest_player_dist = ACTOR_DIST_MIN;
         int i;
-        for (i = 0; i < gNumPlayers; i++) {
-            daPly_c *player = gPlayers[i];
+        for (i = 0; i < g_num_players; i++) {
+            daPly_c *player = g_players[i];
             if (!player)
                 continue;
-            if (player->mIsVanish)
+            if (player->m_is_vanish)
                 continue;
-            int dist = Vec3_Dist(&mPos, &player->mPos);
-            if (dist < gClosestPlayerDist) {
-                gClosestPlayerDist = dist;
-                gClosestPlayerCache = player;
+            int dist = vec3_dist(&m_pos, &player->m_pos);
+            if (dist < g_closest_player_dist) {
+                g_closest_player_dist = dist;
+                g_closest_player_cache = player;
             }
-            if (dist > gFarthestPlayerDist) {
-                gFarthestPlayerDist = dist;
-                gFarthestPlayerCache = player;
+            if (dist > g_farthest_player_dist) {
+                g_farthest_player_dist = dist;
+                g_farthest_player_cache = player;
             }
         }
     }
-    return gClosestPlayerCache;
+    return g_closest_player_cache;
 }
 
-s32 dActor_c::DistToCPlayer()
+s32 dActor_c::dist_to_c_player()
 {
-    ClosestPlayer();
-    return gClosestPlayerDist;
+    closest_player();
+    return g_closest_player_dist;
 }
 
-s16 dActor_c::HorzAngleToCPlayer()
+s16 dActor_c::horz_angle_to_c_player()
 {
-    ClosestPlayer();
-    return Vec3_HorzAngle(&mPos, &gClosestPlayerCache->mPos);
+    closest_player();
+    return vec3_horz_angle(&m_pos, &g_closest_player_cache->m_pos);
 }
 
-s16 dActor_c::HorzAngleToCPlayerOrAng()
+s16 dActor_c::horz_angle_to_c_player_or_ang()
 {
     dActor_c *player;
 
-    ClosestPlayer();
-    player = gClosestPlayerCache;
+    closest_player();
+    player = g_closest_player_cache;
     if (player == 0)
-        return mAngle.y;
+        return m_angle.y;
 
-    return Vec3_HorzAngle(&mPos, &player->mPos);
+    return vec3_horz_angle(&m_pos, &player->m_pos);
 }
 
-daPly_c *dActor_c::FarthestPlayer() {
-    ClosestPlayer();
-    return gFarthestPlayerCache;
+daPly_c *dActor_c::farthest_player() {
+    closest_player();
+    return g_farthest_player_cache;
 }
 
-s16 dActor_c::HorzAngleToFPlayer()
+s16 dActor_c::horz_angle_to_f_player()
 {
-    ClosestPlayer();
-    return Vec3_HorzAngle(&mPos, &gFarthestPlayerCache->mPos);
+    closest_player();
+    return vec3_horz_angle(&m_pos, &g_farthest_player_cache->m_pos);
 }
 
-dActor_c *dActor_c::ClosestWithActorID(u32 actorID)
+dActor_c *dActor_c::closest_with_actor_id(u32 actorID)
 {
     dActor_c *actor = 0;
     dActor_c *closest = 0;
 #ifdef SM64DS_MOD_OPT
-    fx32 closestDist = ACTOR_DIST_MAX;
-    s64 closestBound = (s64)closestDist * closestDist;
+    fx32 closest_dist = ACTOR_DIST_MAX;
+    s64 closest_bound = (s64)closest_dist * closest_dist;
 
     for (;;) {
-        actor = FindWithActorID(actorID, actor);
+        actor = find_with_actor_id(actorID, actor);
         if (!actor)
             break;
 
         if (actor != this) {
-            s64 distSq = DistSq(mPos, actor->mPos.x, actor->mPos.y, actor->mPos.z);
-            if (distSq < closestBound) {
-                closestDist = cstd::sqrt((u64)distSq);
-                closestBound = (s64)closestDist * closestDist;
+            s64 distSq = DistSq(m_pos, actor->m_pos.x, actor->m_pos.y, actor->m_pos.z);
+            if (distSq < closest_bound) {
+                closest_dist = cstd::sqrt((u64)distSq);
+                closest_bound = (s64)closest_dist * closest_dist;
                 closest = actor;
             }
         }
     }
     return closest;
 #else
-    fx32 closestDist = ACTOR_DIST_MAX;
+    fx32 closest_dist = ACTOR_DIST_MAX;
 
     for (;;) {
-        actor = FindWithActorID(actorID, actor);
+        actor = find_with_actor_id(actorID, actor);
         if (!actor)
             break;
 
         if (actor != this) {
-            fx32 dist = Vec3_Dist(&mPos, &actor->mPos);
-            if (dist < closestDist) {
-                closestDist = dist;
+            fx32 dist = vec3_dist(&m_pos, &actor->m_pos);
+            if (dist < closest_dist) {
+                closest_dist = dist;
                 closest = actor;
             }
         }
@@ -543,25 +543,25 @@ dActor_c *dActor_c::ClosestWithActorID(u32 actorID)
 #endif
 }
 
-s16 dActor_c::GetPitchAlongHeading(Vector3 *v, s16 angle) {
+s16 dActor_c::get_pitch_along_heading(Vector3 *v, s16 angle) {
     s32 dir;
-    s32 horzLen;
+    s32 horz_len;
 
     dir = cstd::atan2(v->x, v->z);
     angle = (s16)(dir - angle);
-    horzLen = Vec3_HorzLen(v);
-    return cstd::atan2(FX_MUL(horzLen, FX_CosIdx((u16)angle >> 4)), v->y);
+    horz_len = vec3_horz_len(v);
+    return cstd::atan2(FX_MUL(horz_len, FX_CosIdx((u16)angle >> 4)), v->y);
 }
 
-void dActor_c::SpawnCoins(const Vector3 &pos, s32 count, fx32 spread, s16 angle) {
+void dActor_c::spawn_coins(const Vector3 &pos, s32 count, fx32 spread, s16 angle) {
     dActor_c *actor;
     s32 ang;
     s32 prev;
     s32 i;
     u32 r;
     s16 ang0;
-    Vector3_16 *rot;
-    s32 deathId;
+    Vector316 *rot;
+    s32 death_id;
     u32 id;
     u32 param;
 
@@ -569,7 +569,7 @@ void dActor_c::SpawnCoins(const Vector3 &pos, s32 count, fx32 spread, s16 angle)
     rot = 0;
     id = ACTOR_ID_COIN;
     param = 2;
-    deathId = -1;
+    death_id = -1;
     prev = 0xff;
 
     if (count > 1) {
@@ -578,76 +578,76 @@ void dActor_c::SpawnCoins(const Vector3 &pos, s32 count, fx32 spread, s16 angle)
     }
 
     for (i = 0; i < count; i++) {
-        actor = dActor_c::Spawn(id, param, pos, rot, mAreaId, deathId);
+        actor = dActor_c::spawn(id, param, pos, rot, m_area_id, death_id);
 
         if (actor != 0) {
             do {
-                ang = (s32)(((u32)RandomIntInternal(&gActorRng.value) >> 16) << 27) >> 16;
+                ang = (s32)(((u32)random_int_internal(&g_actor_rng.value) >> 16) << 27) >> 16;
             } while (ang == prev);
 
-            r = RandomIntInternal(&gActorRng.value);
+            r = random_int_internal(&g_actor_rng.value);
             r >>= 16;
 
-            actor->mPrevAngle.x = 0;
+            actor->m_prev_angle.x = 0;
             spread = ((u32)spread * ((r % COIN_SPREAD_RANGE_PERCENT) + COIN_SPREAD_MIN_PERCENT)) / COIN_SPREAD_MIN_PERCENT;
             prev = ang;
-            actor->mPrevAngle.y = (s16)(ang0 + ang);
-            actor->mPrevAngle.z = 0;
-            actor->mHorzSpeed = spread;
+            actor->m_prev_angle.y = (s16)(ang0 + ang);
+            actor->m_prev_angle.z = 0;
+            actor->m_horz_speed = spread;
         }
     }
 }
 
-extern const u16 sCoinActorIDs[4] = {0x120, 0x121, 0x122, 0};
-extern const u32 sCoinValues[3] = {1, 2, 5};
-void GiveCoins(s32 playerNo, s32 amount);
+extern const u16 s_coin_actor_i_ds[4] = {0x120, 0x121, 0x122, 0};
+extern const u32 s_coin_values[3] = {1, 2, 5};
+void give_coins(s32 playerNo, s32 amount);
 
-void dActor_c::GivePlayerCoins(daPly_c &player, u8 count, u32 coinKind) {
+void dActor_c::give_player_coins(daPly_c &player, u8 count, u32 coin_kind) {
     if (&player == 0)
         return;
     if (count == 0)
         return;
-    if (coinKind >= NUM_COIN_KINDS)
+    if (coin_kind >= NUM_COIN_KINDS)
         return;
 
-    if (player.mIsUnderwater)
-        Sound::PlayBank3(NCS_SE_SCT_COIN_WATER, mCamSpacePos);
+    if (player.m_is_underwater)
+        Sound::play_bank3(NCS_SE_SCT_COIN_WATER, m_cam_space_pos);
     else
-        Sound::PlayBank3(NCS_SE_SCT_COIN_OUTDOOR, mCamSpacePos);
+        Sound::play_bank3(NCS_SE_SCT_COIN_OUTDOOR, m_cam_space_pos);
 
-    s32 amount = count * sCoinValues[coinKind];
-    GiveCoins(player.mPlayerNo, amount);
-    player.Heal(amount << 8);
+    s32 amount = count * s_coin_values[coin_kind];
+    give_coins(player.m_player_no, amount);
+    player.heal(amount << 8);
 
-    const Vector3 *src = &player.mPos;
-    Vector3 spawnPos;
-    spawnPos.x = src->x;
-    spawnPos.y = src->y;
-    spawnPos.z = src->z;
-    spawnPos.y = spawnPos.y + FX32_CONST(150);
+    const Vector3 *src = &player.m_pos;
+    Vector3 spawn_pos;
+    spawn_pos.x = src->x;
+    spawn_pos.y = src->y;
+    spawn_pos.z = src->z;
+    spawn_pos.y = spawn_pos.y + FX32_CONST(150);
 
     daCoin_c *coin =
-        static_cast<daCoin_c *>(Spawn(sCoinActorIDs[coinKind], 8, spawnPos, 0, player.mAreaId, -1));
+        static_cast<daCoin_c *>(spawn(s_coin_actor_i_ds[coin_kind], 8, spawn_pos, 0, player.m_area_id, -1));
     if (coin != 0)
-        coin->mFollowTarget = &player;
+        coin->m_follow_target = &player;
 }
 
-void dActor_c::PlayLandingSound(u32 flags) {
+void dActor_c::play_landing_sound(u32 flags) {
     if (flags & LANDING_FLAGS_HEAVY) {
-        Sound::PlayBank0(NCS_SE_PT_HIT_H, mCamSpacePos);
+        Sound::play_bank0(NCS_SE_PT_HIT_H, m_cam_space_pos);
         return;
     }
     if (flags & LANDING_FLAGS_LIGHT) {
-        Sound::PlayBank0(NCS_SE_PT_HIT_S, mCamSpacePos);
+        Sound::play_bank0(NCS_SE_PT_HIT_S, m_cam_space_pos);
         return;
     }
 }
 
-int dActor_c::JumpedOnByPlayer(dCc_c &clsn, daPly_c &player) {
-    s32 vel = player.mSpeed.y;
+int dActor_c::jumped_on_by_player(dCc_c &clsn, daPly_c &player) {
+    s32 vel = player.m_speed.y;
 
     if (clsn.flags & (DCC_CHAR_MOVEMENT | DCC_CHAR_PROJECTILE)) {
-        if (vel < 0 && player.mIsAirborne != 0 && mPos.y < player.mPos.y - FX32_CONST(10))
+        if (vel < 0 && player.m_is_airborne != 0 && m_pos.y < player.m_pos.y - FX32_CONST(10))
             return 1;
         return 0;
     } else {
@@ -658,57 +658,57 @@ int dActor_c::JumpedOnByPlayer(dCc_c &clsn, daPly_c &player) {
     }
 }
 
-int dActor_c::BumpedUnderneathByPlayer(daPly_c &player) {
-    if (player.mIsAirborne != 0 && player.mSpeed.y > 0 && player.mPos.y < mPos.y)
+int dActor_c::bumped_underneath_by_player(daPly_c &player) {
+    if (player.m_is_airborne != 0 && player.m_speed.y > 0 && player.m_pos.y < m_pos.y)
         return 1;
 
     return 0;
 }
 
-bool dActor_c::IsPlayerInRange(s32 maxDist)
+bool dActor_c::is_player_in_range(s32 max_dist)
 {
 #ifdef SM64DS_MOD_OPT
-    return WithinDist(mPos, ClosestPlayer()->mPos, maxDist);
+    return within_dist(m_pos, closest_player()->m_pos, max_dist);
 #else
-    daPly_c *closest = ClosestPlayer();
+    daPly_c *closest = closest_player();
 
-    return Vec3_Dist(&mPos, &closest->mPos) < (maxDist << 12);
+    return vec3_dist(&m_pos, &closest->m_pos) < (max_dist << 12);
 #endif
 }
 
-bool dActor_c::IsPlayerInRange(fx32 posX, fx32 posY, fx32 posZ, s32 maxDist) {
+bool dActor_c::is_player_in_range(fx32 posX, fx32 posY, fx32 pos_z, s32 max_dist) {
 #ifdef SM64DS_MOD_OPT
-    const Vector3 &p = ClosestPlayer()->mPos;
-    s32 limit = maxDist << 12;
-    return limit > 0 && DistSq(p, posX, posY, posZ) < (s64)limit * limit;
+    const Vector3 &p = closest_player()->m_pos;
+    s32 limit = max_dist << 12;
+    return limit > 0 && DistSq(p, posX, posY, pos_z) < (s64)limit * limit;
 #else
     Vector3 pos;
     pos.x = posX;
     pos.y = posY;
-    pos.z = posZ;
-    daPly_c *closest = ClosestPlayer();
-    return Vec3_Dist(&pos, &closest->mPos) < (maxDist << 12);
+    pos.z = pos_z;
+    daPly_c *closest = closest_player();
+    return vec3_dist(&pos, &closest->m_pos) < (max_dist << 12);
 #endif
 }
 
-bool dActor_c::IsPlayerInRange(const Vector3 &pos, s32 maxDist)
+bool dActor_c::is_player_in_range(const Vector3 &pos, s32 max_dist)
 {
 #ifdef SM64DS_MOD_OPT
-    return WithinDist(pos, ClosestPlayer()->mPos, maxDist);
+    return within_dist(pos, closest_player()->m_pos, max_dist);
 #else
-    daPly_c *closest = ClosestPlayer();
+    daPly_c *closest = closest_player();
 
-    return Vec3_Dist(&pos, &closest->mPos) < (maxDist << 12);
+    return vec3_dist(&pos, &closest->m_pos) < (max_dist << 12);
 #endif
 }
 
-s16 dActor_c::ReflectAngle(fx32 normalX, fx32 normalZ, s16 angToReflect) {
-    s16 normalAngle = cstd::atan2(normalX, normalZ);
-    s16 delta = (s16)((angToReflect + DEG(180)) - normalAngle);
-    return (s16)(normalAngle - delta);
+s16 dActor_c::reflect_angle(fx32 normal_x, fx32 normal_z, s16 ang_to_reflect) {
+    s16 normal_angle = cstd::atan2(normal_x, normal_z);
+    s16 delta = (s16)((ang_to_reflect + DEG(180)) - normal_angle);
+    return (s16)(normal_angle - delta);
 }
 
-int dActor_c::GetSubtraction(short a, short b)
+int dActor_c::get_subtraction(short a, short b)
 {
     int d = (short)(b - a);
     if (d == -0x8000)
@@ -718,401 +718,401 @@ int dActor_c::GetSubtraction(short a, short b)
     return d;
 }
 
-dActor_c *dActor_c::FindEgg(dCc_c &clsn)
+dActor_c *dActor_c::find_egg(dCc_c &clsn)
 {
-    u32 id = clsn.otherOwner;
+    u32 id = clsn.other_owner;
     u32 flags;
 
     if (id != 0) {
-        flags = clsn.hitFlags & DCC_EGG;
+        flags = clsn.hit_flags & DCC_EGG;
         if (flags != 0)
-            return FindWithID(id);
+            return find_with_id(id);
     }
     return 0;
 }
 
-dActor_c *dActor_c::FindExplosionActor(dCc_c &clsn)
+dActor_c *dActor_c::find_explosion_actor(dCc_c &clsn)
 {
-    u32 id = clsn.otherOwner;
+    u32 id = clsn.other_owner;
     u32 flags;
 
     if (id != 0) {
-        flags = clsn.hitFlags & DCC_EXPLOSION;
+        flags = clsn.hit_flags & DCC_EXPLOSION;
         if (flags != 0)
-            return FindWithID(id);
+            return find_with_id(id);
     }
     return 0;
 }
 
-daPly_c *dActor_c::GetGrabbingPlayer(dCc_c *clsn) {
-    u32 id = clsn->otherOwner;
+daPly_c *dActor_c::get_grabbing_player(dCc_c *clsn) {
+    u32 id = clsn->other_owner;
     dActor_c *found;
-    if (id != 0 && (found = dActor_c::FindWithID(id)) != 0 && (clsn->hitFlags & DCC_GRAB)) {
+    if (id != 0 && (found = dActor_c::find_with_id(id)) != 0 && (clsn->hit_flags & DCC_GRAB)) {
         int isPlayer = found->actorID == ACTOR_ID_PLAYER;
-        if (isPlayer && ((daPly_c *)found)->TryGrab(*this))
+        if (isPlayer && ((daPly_c *)found)->try_grab(*this))
             return (daPly_c *)found;
     }
     return 0;
 }
 
-dActor_c *dActor_c::SpawnFireball(const Vector3 &pos, const Vector3_16 *rot, fx32 horzSpeed,
-                                  fx32 targetSpeed, u32 param1) {
-    dActor_c *ball = dActor_c::Spawn(ACTOR_ID_FPAKUN_BALL, param1, pos, rot, mAreaId, -1);
+dActor_c *dActor_c::spawn_fireball(const Vector3 &pos, const Vector316 *rot, fx32 horz_speed,
+                                  fx32 target_speed, u32 param1) {
+    dActor_c *ball = dActor_c::spawn(ACTOR_ID_FPAKUN_BALL, param1, pos, rot, m_area_id, -1);
     if (ball != 0) {
-        ball->mHorzSpeed = horzSpeed;
-        static_cast<daFPknBall_c *>(ball)->mTargetSpeed = targetSpeed;
+        ball->m_horz_speed = horz_speed;
+        static_cast<daFPknBall_c *>(ball)->m_target_speed = target_speed;
     }
     return ball;
 }
 
-Matrix4x3 *dActor_c::UpdateCarry(daPly_c &player, const Vector3 &vec) {
+Matrix4x3 *dActor_c::update_carry(daPly_c &player, const Vector3 &vec) {
     Vector3 t;
     t.x = 0;
     t.y = 0;
     t.z = 0;
-    dExtSimpleModel_c *body = (dExtSimpleModel_c *)player.GetBodyModel();
+    dExtSimpleModel_c *body = (dExtSimpleModel_c *)player.get_body_model();
     Matrix4x3 *bones = body->data.transforms;
-    gScratchMtx = body->mat4x3;
-    MTX_Concat43(&bones[14], &gScratchMtx, &gScratchMtx);
-    t.x = gScratchMtx.t.x;
-    t.y = gScratchMtx.t.y;
-    t.z = gScratchMtx.t.z;
-    mPrevAngle.y = player.mAngle.y;
-    mAngle.y = mPrevAngle.y;
-    Matrix4x3_FromTranslation(&gScratchMtx, t.x, t.y, t.z);
-    Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);
+    g_scratch_mtx = body->mat4x3;
+    MTX_Concat43(&bones[14], &g_scratch_mtx, &g_scratch_mtx);
+    t.x = g_scratch_mtx.t.x;
+    t.y = g_scratch_mtx.t.y;
+    t.z = g_scratch_mtx.t.z;
+    m_prev_angle.y = player.m_angle.y;
+    m_angle.y = m_prev_angle.y;
+    matrix4_x3_from_translation(&g_scratch_mtx, t.x, t.y, t.z);
+    matrix4_x3_apply_in_place_to_rotation_xyz_ext(&g_scratch_mtx, m_angle.x, m_angle.y, m_angle.z);
     Vector3 asr;
-    Vec3_Asr(&asr, const_cast<Vector3 *>(&vec), 3);
-    Matrix4x3_ApplyInPlaceToTranslation(&gScratchMtx, asr.x, asr.y, asr.z);
-    mPos.x = gScratchMtx.t.x;
-    mPos.y = gScratchMtx.t.y;
-    mPos.z = gScratchMtx.t.z;
+    vec3_asr(&asr, const_cast<Vector3 *>(&vec), 3);
+    matrix4_x3_apply_in_place_to_translation(&g_scratch_mtx, asr.x, asr.y, asr.z);
+    m_pos.x = g_scratch_mtx.t.x;
+    m_pos.y = g_scratch_mtx.t.y;
+    m_pos.z = g_scratch_mtx.t.z;
     Vector3 lsl;
-    Vec3_Lsl(&lsl, &mPos, 3);
-    mPos.x = lsl.x;
-    mPos.y = lsl.y;
-    mPos.z = lsl.z;
-    return &gScratchMtx;
+    vec3_lsl(&lsl, &m_pos, 3);
+    m_pos.x = lsl.x;
+    m_pos.y = lsl.y;
+    m_pos.z = lsl.z;
+    return &g_scratch_mtx;
 }
 
-extern dCamera_c *gCamera;
+extern dCamera_c *g_camera;
 
-void dActor_c::Earthquake(const Vector3 &pos, fx32 magnitude) {
-    gCamera->ShakeFromPoint(&pos, magnitude);
+void dActor_c::earthquake(const Vector3 &pos, fx32 magnitude) {
+    g_camera->shake_from_point(&pos, magnitude);
 }
 
-int dActor_c::OnYoshiTryEat()
+int dActor_c::on_yoshi_try_eat()
 {
     return 0;
 }
 
-void dActor_c::OnTurnIntoEgg(daPly_c &player) {
-    KillAndTrackInDeathTable();
+void dActor_c::on_turn_into_egg(daPly_c &player) {
+    kill_and_track_in_death_table();
 }
 
-int dActor_c::Virtual50()
+int dActor_c::virtual50()
 {
     return 1;
 }
 
-void dActor_c::OnGroundPounded(dActor_c &pounder)
+void dActor_c::on_ground_pounded(dActor_c &pounder)
 {
 }
 
-void dActor_c::OnAttacked1(dActor_c &attacker) {}
+void dActor_c::on_attacked1(dActor_c &attacker) {}
 
-void dActor_c::OnAttacked2(dActor_c &attacker) {}
+void dActor_c::on_attacked2(dActor_c &attacker) {}
 
-void dActor_c::OnKicked(dActor_c &kicker)
+void dActor_c::on_kicked(dActor_c &kicker)
 {
 }
 
-void dActor_c::OnPushed(dActor_c &pusher) {}
+void dActor_c::on_pushed(dActor_c &pusher) {}
 
-void dActor_c::OnHitByCannonBlastedChar(dActor_c &attacker) {}
+void dActor_c::on_hit_by_cannon_blasted_char(dActor_c &attacker) {}
 
-void dActor_c::OnHitByMegaChar(daPly_c &player) {}
+void dActor_c::on_hit_by_mega_char(daPly_c &player) {}
 
-void dActor_c::OnHitFromUnderneath(dActor_c &attacker) {}
+void dActor_c::on_hit_from_underneath(dActor_c &attacker) {}
 
-int dActor_c::OnAimedAtWithEgg()
+int dActor_c::on_aimed_at_with_egg()
 {
     return EGG_AIM_DISTANCE;
 }
 
-Vector3 dActor_c::OnAimedAtWithEggReturnVec()
+Vector3 dActor_c::on_aimed_at_with_egg_return_vec()
 {
     Vector3 result;
-    result.x = mPos.x;
-    result.y = mPos.y;
-    result.z = mPos.z;
-    result.y += OnAimedAtWithEgg();
+    result.x = m_pos.x;
+    result.y = m_pos.y;
+    result.z = m_pos.z;
+    result.y += on_aimed_at_with_egg();
     return result;
 }
 
-dActor_c *dActor_c::SpawnNumber(const Vector3 &pos, u32 value, bool packLowNibble, u16 delay,
+dActor_c *dActor_c::spawn_number(const Vector3 &pos, u32 value, bool pack_low_nibble, u16 delay,
                                 dActor_c *owner) {
     daObjNumber_c *number;
 
-    if (packLowNibble)
+    if (pack_low_nibble)
         number =
-            static_cast<daObjNumber_c *>(Spawn(ACTOR_ID_OBJ_NUMBER, (value & OBJ_NUMBER_VALUE_MASK) | OBJ_NUMBER_SHOWN_PARAM, pos, 0, mAreaId, -1));
+            static_cast<daObjNumber_c *>(spawn(ACTOR_ID_OBJ_NUMBER, (value & OBJ_NUMBER_VALUE_MASK) | OBJ_NUMBER_SHOWN_PARAM, pos, 0, m_area_id, -1));
     else
-        number = static_cast<daObjNumber_c *>(Spawn(ACTOR_ID_OBJ_NUMBER, value, pos, 0, mAreaId, -1));
+        number = static_cast<daObjNumber_c *>(spawn(ACTOR_ID_OBJ_NUMBER, value, pos, 0, m_area_id, -1));
 
     if (number == 0)
         return number;
 
-    number->mDelay = delay;
-    return number->SetOwner(owner);
+    number->m_delay = delay;
+    return number->set_owner(owner);
 }
 
-extern u8 gCurrentStarId;
-extern s8 gCurrentSublevel;
+extern u8 g_current_star_id;
+extern s8 g_current_sublevel;
 extern dActor_c *STAR_MARKERS[12];
-void SetStarMarker(s32 slot, dActor_c *actor, s32 markerType);
-int IsStarCollectedInCurLevel(s32 starIdx);
+void set_star_marker(s32 slot, dActor_c *actor, s32 marker_type);
+int is_star_collected_in_cur_level(s32 star_idx);
 
-s32 dActor_c::TrackStar(u32 starIdx, u32 markerType)
+s32 dActor_c::track_star(u32 star_idx, u32 marker_type)
 {
-    s32 type = markerType;
+    s32 type = marker_type;
 
-    if (markerType == STAR_MARKER_POWER_STAR) {
-        if (starIdx != gCurrentStarId) {
-            if (SublevelToLevel(gCurrentSublevel) <= COURSE_RAINBOW_CRUISE)
+    if (marker_type == STAR_MARKER_POWER_STAR) {
+        if (star_idx != g_current_star_id) {
+            if (sublevel_to_level(g_current_sublevel) <= COURSE_RAINBOW_CRUISE)
                 return -1;
         }
-        if (IsStarCollectedInCurLevel(starIdx))
+        if (is_star_collected_in_cur_level(star_idx))
             type = STAR_MARKER_COLLECTED;
     }
 
     s8 slot;
     for (slot = 0; slot < NUM_STAR_MARKERS; slot++) {
         if (STAR_MARKERS[slot] == 0) {
-            SetStarMarker(slot, this, type);
+            set_star_marker(slot, this, type);
             return slot;
         }
     }
     return -1;
 }
 
-void dActor_c::UntrackStar(s8 &starID)
+void dActor_c::untrack_star(s8 &star_id)
 {
-    s8 slot = starID;
+    s8 slot = star_id;
     if (slot < 0)
         return;
 
-    SetStarMarker(slot, 0, STAR_MARKER_POWER_STAR);
-    starID = -1;
+    set_star_marker(slot, 0, STAR_MARKER_POWER_STAR);
+    star_id = -1;
 }
 
-dActor_c *dActor_c::UntrackAndSpawnStar(s8 &trackStarID, u32 starID,
-                                  const Vector3 &spawnPos, u8 howToSpawnStar)
+dActor_c *dActor_c::untrack_and_spawn_star(s8 &track_star_id, u32 star_id,
+                                  const Vector3 &spawn_pos, u8 how_to_spawn_star)
 {
-    UntrackStar(trackStarID);
+    untrack_star(track_star_id);
 
-    return Spawn(ACTOR_ID_STAR, starID | (howToSpawnStar << 4), spawnPos, 0,
-                 mAreaId, -1);
+    return spawn(ACTOR_ID_STAR, star_id | (how_to_spawn_star << 4), spawn_pos, 0,
+                 m_area_id, -1);
 }
 
-extern unsigned char gLevelEntryBand;
-extern const int sWdwWaterHeights[3] = {
+extern unsigned char g_level_entry_band;
+extern const int s_wdw_water_heights[3] = {
     0x2d000,
     0x3e8000,
     0xabe000,
 };
 
-s32 dActor_c::GetWaterHeightWDW()
+s32 dActor_c::get_water_height_wdw()
 {
-    s32 height = mPos.y;
-    if (gCurrentSublevel == SUBLEVEL_WATER_CITY && mAreaId == 0) {
-        unsigned int level = gLevelEntryBand;
+    s32 height = m_pos.y;
+    if (g_current_sublevel == SUBLEVEL_WATER_CITY && m_area_id == 0) {
+        unsigned int level = g_level_entry_band;
         if (level >= NUM_WDW_WATER_HEIGHTS)
             level = NUM_WDW_WATER_HEIGHTS - 1;
-        height = sWdwWaterHeights[level];
+        height = s_wdw_water_heights[level];
     }
     return height;
 }
 
-extern ModelFile gCoinBluePoly4ModelFile;
-extern ModelFile gCoinBluePoly32ModelFile;
+extern ModelFile g_coin_blue_poly4_model_file;
+extern ModelFile g_coin_blue_poly32_model_file;
 
-void dActor_c::LoadBlueCoinModel() {
-    dExtSimpleModel_c::LoadFile(gCoinBluePoly4ModelFile);
-    dExtSimpleModel_c::LoadFile(gCoinBluePoly32ModelFile);
+void dActor_c::load_blue_coin_model() {
+    dExtSimpleModel_c::load_file(g_coin_blue_poly4_model_file);
+    dExtSimpleModel_c::load_file(g_coin_blue_poly32_model_file);
 }
 
-void dActor_c::UnloadBlueCoinModel() {
-    gCoinBluePoly4ModelFile.Release();
-    gCoinBluePoly32ModelFile.Release();
+void dActor_c::unload_blue_coin_model() {
+    g_coin_blue_poly4_model_file.Release();
+    g_coin_blue_poly32_model_file.Release();
 }
 
-void dActor_c::PoofDust()
+void dActor_c::poof_dust()
 {
     Vector3 pos;
-    pos.x = mPos.x;
-    pos.y = mPos.y;
-    pos.z = mPos.z;
-    PoofDustAt(pos);
+    pos.x = m_pos.x;
+    pos.y = m_pos.y;
+    pos.z = m_pos.z;
+    poof_dust_at(pos);
 }
 
-void dActor_c::PoofDustAt(const Vector3 &pos)
+void dActor_c::poof_dust_at(const Vector3 &pos)
 {
-    Particle::System::NewSimple(kPtclPoofDustA, pos.x, pos.y, pos.z);
-    Particle::System::NewSimple(kPtclPoofDustB, pos.x, pos.y, pos.z);
+    Particle::System::new_simple(PTCL_POOF_DUST_A, pos.x, pos.y, pos.z);
+    Particle::System::new_simple(PTCL_POOF_DUST_B, pos.x, pos.y, pos.z);
 }
 
-void dActor_c::TriplePoofDust()
-{
-    Vector3 pos;
-    pos.x = mPos.x;
-    pos.y = mPos.y;
-    pos.z = mPos.z;
-    TriplePoofDustAt(pos);
-}
-
-void dActor_c::TriplePoofDustAt(const Vector3 &pos)
-{
-    Particle::System::NewSimple(kPtclTriplePoofA, pos.x, pos.y, pos.z);
-    Particle::System::NewSimple(kPtclTriplePoofB, pos.x, pos.y, pos.z);
-    Particle::System::NewSimple(kPtclTriplePoofC, pos.x, pos.y, pos.z);
-}
-
-void dActor_c::SmallPoofDust()
+void dActor_c::triple_poof_dust()
 {
     Vector3 pos;
-    pos.x = mPos.x;
-    pos.y = mPos.y;
-    pos.z = mPos.z;
-    DisappearPoofDustAt(pos);
+    pos.x = m_pos.x;
+    pos.y = m_pos.y;
+    pos.z = m_pos.z;
+    triple_poof_dust_at(pos);
 }
 
-void dActor_c::DisappearPoofDustAt(const Vector3 &pos)
+void dActor_c::triple_poof_dust_at(const Vector3 &pos)
 {
-    Particle::System::NewSimple(kPtclDisappearPoofA, pos.x, pos.y, pos.z);
-    Particle::System::NewSimple(kPtclDisappearPoofB, pos.x, pos.y, pos.z);
+    Particle::System::new_simple(PTCL_TRIPLE_POOF_A, pos.x, pos.y, pos.z);
+    Particle::System::new_simple(PTCL_TRIPLE_POOF_B, pos.x, pos.y, pos.z);
+    Particle::System::new_simple(PTCL_TRIPLE_POOF_C, pos.x, pos.y, pos.z);
 }
 
-int dActor_c::SpawnGroundPuffHere(int doRaycast) {
+void dActor_c::small_poof_dust()
+{
     Vector3 pos;
-    pos.x = mPos.x;
-    pos.y = mPos.y;
-    pos.z = mPos.z;
-    return SpawnGroundPuff(&pos, doRaycast);
+    pos.x = m_pos.x;
+    pos.y = m_pos.y;
+    pos.z = m_pos.z;
+    disappear_poof_dust_at(pos);
 }
 
-int dActor_c::SpawnGroundPuff(Vector3 *pos, int doRaycast) {
-    if (doRaycast) {
+void dActor_c::disappear_poof_dust_at(const Vector3 &pos)
+{
+    Particle::System::new_simple(PTCL_DISAPPEAR_POOF_A, pos.x, pos.y, pos.z);
+    Particle::System::new_simple(PTCL_DISAPPEAR_POOF_B, pos.x, pos.y, pos.z);
+}
+
+int dActor_c::spawn_ground_puff_here(int do_raycast) {
+    Vector3 pos;
+    pos.x = m_pos.x;
+    pos.y = m_pos.y;
+    pos.z = m_pos.z;
+    return spawn_ground_puff(&pos, do_raycast);
+}
+
+int dActor_c::spawn_ground_puff(Vector3 *pos, int do_raycast) {
+    if (do_raycast) {
         dBgCh_Gnd rc;
         pos->y += FX32_CONST(50);
-        rc.SetObjAndPos(*pos, 0);
-        if (rc.DetectClsn())
-            pos->y = rc.clsnY;
+        rc.set_obj_and_pos(*pos, 0);
+        if (rc.detect_clsn())
+            pos->y = rc.clsn_y;
     }
     pos->y += FX32_CONST(25);
-    return (int)Particle::System::NewSimple(kPtclGroundPuff, pos->x, pos->y, pos->z);
+    return (int)Particle::System::new_simple(PTCL_GROUND_PUFF, pos->x, pos->y, pos->z);
 }
 
-void dActor_c::LandingDust(bool doRaycast)
+void dActor_c::landing_dust(bool do_raycast)
 {
     Vector3 pos;
-    pos.x = mPos.x;
-    pos.y = mPos.y;
-    pos.z = mPos.z;
-    HugeLandingDustAt(pos, doRaycast);
+    pos.x = m_pos.x;
+    pos.y = m_pos.y;
+    pos.z = m_pos.z;
+    huge_landing_dust_at(pos, do_raycast);
 }
 
-void dActor_c::HugeLandingDustAt(Vector3 &pos, bool doRaycast) {
-    if (doRaycast) {
+void dActor_c::huge_landing_dust_at(Vector3 &pos, bool do_raycast) {
+    if (do_raycast) {
         dBgCh_Gnd rc;
         pos.y += FX32_CONST(50);
-        rc.SetObjAndPos(pos, 0);
-        if (rc.DetectClsn())
-            pos.y = rc.clsnY;
+        rc.set_obj_and_pos(pos, 0);
+        if (rc.detect_clsn())
+            pos.y = rc.clsn_y;
     }
     pos.y += FX32_CONST(40);
-    Particle::System::NewSimple(kPtclLandingDust, pos.x, pos.y, pos.z);
+    Particle::System::new_simple(PTCL_LANDING_DUST, pos.x, pos.y, pos.z);
 }
 
-void dActor_c::HugeLandingDust(bool doRaycast)
+void dActor_c::huge_landing_dust(bool do_raycast)
 {
     Vector3 pos;
-    pos.x = mPos.x;
-    pos.y = mPos.y;
-    pos.z = mPos.z;
-    LandingDustAt(pos, doRaycast);
+    pos.x = m_pos.x;
+    pos.y = m_pos.y;
+    pos.z = m_pos.z;
+    landing_dust_at(pos, do_raycast);
 }
 
-void dActor_c::LandingDustAt(Vector3 &pos, bool doRaycast) {
-    if (doRaycast) {
+void dActor_c::landing_dust_at(Vector3 &pos, bool do_raycast) {
+    if (do_raycast) {
         dBgCh_Gnd rc;
         pos.y += FX32_CONST(50);
-        rc.SetObjAndPos(pos, 0);
-        if (rc.DetectClsn())
-            pos.y = rc.clsnY;
+        rc.set_obj_and_pos(pos, 0);
+        if (rc.detect_clsn())
+            pos.y = rc.clsn_y;
     }
     pos.y += FX32_CONST(90);
-    Particle::System::NewSimple(kPtclHugeLandingDust, pos.x, pos.y, pos.z);
+    Particle::System::new_simple(PTCL_HUGE_LANDING_DUST, pos.x, pos.y, pos.z);
 }
 
-void dActor_c::SpawnBossLandingDustHere(int doRaycast) {
+void dActor_c::spawn_boss_landing_dust_here(int do_raycast) {
     Vector3 pos;
-    pos.x = mPos.x;
-    pos.y = mPos.y;
-    pos.z = mPos.z;
-    SpawnBossLandingDust(&pos, doRaycast);
+    pos.x = m_pos.x;
+    pos.y = m_pos.y;
+    pos.z = m_pos.z;
+    spawn_boss_landing_dust(&pos, do_raycast);
 }
 
-void *dActor_c::SpawnBossLandingDust(Vector3 *pos, int doRaycast) {
-    if (doRaycast) {
+void *dActor_c::spawn_boss_landing_dust(Vector3 *pos, int do_raycast) {
+    if (do_raycast) {
         dBgCh_Gnd rc;
         pos->y += FX32_CONST(50);
-        rc.SetObjAndPos(*pos, 0);
-        if (rc.DetectClsn())
-            pos->y = rc.clsnY;
+        rc.set_obj_and_pos(*pos, 0);
+        if (rc.detect_clsn())
+            pos->y = rc.clsn_y;
     }
     pos->y += FX32_CONST(120);
-    return Particle::System::NewSimple(kPtclBossLandingDust, pos->x, pos->y, pos->z);
+    return Particle::System::new_simple(PTCL_BOSS_LANDING_DUST, pos->x, pos->y, pos->z);
 }
 
-unsigned int DeathTable_GetBit(int id);
+unsigned int death_table_get_bit(int id);
 
-int dActor_c::GetBitInDeathTable()
+int dActor_c::get_bit_in_death_table()
 {
-    return DeathTable_GetBit(mDeathTableID);
+    return death_table_get_bit(m_death_table_id);
 }
 
-void DeathTable_SetBit(int id);
+void death_table_set_bit(int id);
 
-void dActor_c::TrackInDeathTable()
+void dActor_c::track_in_death_table()
 {
-    DeathTable_SetBit(mDeathTableID);
+    death_table_set_bit(m_death_table_id);
 }
 
-extern "C" void DeathTable_ClearBit(int id);
+extern "C" void death_table_clear_bit(int id);
 
-void dActor_c::UntrackInDeathTable()
+void dActor_c::untrack_in_death_table()
 {
-    DeathTable_ClearBit(mDeathTableID);
+    death_table_clear_bit(m_death_table_id);
 }
 
-void dActor_c::KillAndTrackInDeathTable()
+void dActor_c::kill_and_track_in_death_table()
 {
-    TrackInDeathTable();
-    MarkForDestruction();
+    track_in_death_table();
+    mark_for_destruction();
 }
 
-dActor_c *dActor_c::SpawnSoundObj(u32 soundObjParam) {
-    return Spawn(ACTOR_ID_SOUND_OBJ, soundObjParam, mPos, 0, mAreaId, -1);
+dActor_c *dActor_c::spawn_sound_obj(u32 sound_obj_param) {
+    return spawn(ACTOR_ID_SOUND_OBJ, sound_obj_param, m_pos, 0, m_area_id, -1);
 }
 
-static const int kPoolDist = 0x8777;
+static const int POOL_DIST = 0x8777;
 namespace Sound {
-int PlaySecretSound(dActor_c *actor, u16 *counter) {
+int play_secret_sound(dActor_c *actor, u16 *counter) {
     if (*counter < SECRET_JINGLE_FRAMES) {
-        Sound::PlaySub(NCS_BGM_NAZO, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(107), 0);
+        Sound::play_sub(NCS_BGM_NAZO, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(107), 0);
         *counter += 1;
-    } else if (Sound::PlaySub(NCS_BGM_NAZO, SOUND_VOLUME_MAX, 0, kPoolDist, 0)) {
+    } else if (Sound::play_sub(NCS_BGM_NAZO, SOUND_VOLUME_MAX, 0, POOL_DIST, 0)) {
         return 1;
     }
     return 0;
@@ -1120,76 +1120,76 @@ int PlaySecretSound(dActor_c *actor, u16 *counter) {
 }
 
 namespace Sound {
-int PlaySmallSecretSound(dActor_c *actor, u16 *counter) {
+int play_small_secret_sound(dActor_c *actor, u16 *counter) {
     if (*counter < SMALL_SECRET_JINGLE_FRAMES) {
-        Sound::PlaySub(NCS_BGM_HAPPY, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(107), 0);
+        Sound::play_sub(NCS_BGM_HAPPY, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(107), 0);
         *counter += 1;
-    } else if (Sound::PlaySub(NCS_BGM_HAPPY, SOUND_VOLUME_MAX, 0, kPoolDist, 0)) {
+    } else if (Sound::play_sub(NCS_BGM_HAPPY, SOUND_VOLUME_MAX, 0, POOL_DIST, 0)) {
         return 1;
     }
     return 0;
 }
 }
 
-int PlayStarSound(dActor_c *actor, u16 *counter) {
+int play_star_sound(dActor_c *actor, u16 *counter) {
     if (*counter < STAR_JINGLE_FRAMES) {
-        Sound::PlaySub(NCS_BGM_STAR, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(107), 0);
+        Sound::play_sub(NCS_BGM_STAR, SOUND_VOLUME_DUCKED, SOUND_VOLUME_MAX, FX32_CONST(107), 0);
         *counter += 1;
-    } else if (Sound::PlaySub(NCS_BGM_STAR, SOUND_VOLUME_MAX, 0, kPoolDist, 0)) {
+    } else if (Sound::play_sub(NCS_BGM_STAR, SOUND_VOLUME_MAX, 0, POOL_DIST, 0)) {
         return 1;
     }
     return 0;
 }
 
-void dActor_c::MakeVanishLuigiWork(dCc_c &clsn)
+void dActor_c::make_vanish_luigi_work(dCc_c &clsn)
 {
     daPly_c *player;
 
     clsn.flags &= ~DCC_CHAR_MOVEMENT;
 
-    player = ClosestPlayer();
+    player = closest_player();
     if (player == 0)
         return;
 
-    if (player->mIsVanish)
+    if (player->m_is_vanish)
         clsn.flags |= DCC_CHAR_MOVEMENT;
 }
 
-void dActor_c::MakeVanishLuigiWorkByPtr(dCc_c *clsn) {
+void dActor_c::make_vanish_luigi_work_by_ptr(dCc_c *clsn) {
     daPly_c *player;
 
     clsn->flags &= ~DCC_CHAR_MOVEMENT;
-    player = ClosestPlayer();
+    player = closest_player();
     if (player == 0)
         return;
-    if (player->mIsVanish)
+    if (player->m_is_vanish)
         clsn->flags |= DCC_CHAR_MOVEMENT;
 }
 
-int dActor_c::IsTooFarAwayFromPlayer(fx32 threshold) {
-    if (gSessionState == SESSION_NONE) {
-        int offScreen = (mFlags & ACTOR_MFLAG_OFF_SCREEN) != 0;
-        if (offScreen != 0) {
-            if (DistToCPlayer() >= threshold)
+int dActor_c::is_too_far_away_from_player(fx32 threshold) {
+    if (g_session_state == SESSION_NONE) {
+        int off_screen = (m_flags & ACTOR_MFLAG_OFF_SCREEN) != 0;
+        if (off_screen != 0) {
+            if (dist_to_c_player() >= threshold)
                 return 1;
         }
     }
     return 0;
 }
 
-int SurfaceInfo_GetNormal(int surface);
+int surface_info_get_normal(int surface);
 
-bool dActor_c::DetectRaycastClsn(Vector3 &start, Vector3 &end, bool storeHitPos)
+bool dActor_c::detect_raycast_clsn(Vector3 &start, Vector3 &end, bool store_hit_pos)
 {
     dBgCh_Lin ray;
-    ray.SetObjAndLine(start, end, 0);
-    if (ray.DetectClsn()) {
-        if (storeHitPos) {
-            Vector3 *hitPos = &ray.lineEnd;
-            Vector3 *normal = (Vector3 *)SurfaceInfo_GetNormal((int)&ray.surface);
-            int x = hitPos->x + normal->x;
-            int z = hitPos->z + normal->z;
-            int y = hitPos->y + normal->y;
+    ray.set_obj_and_line(start, end, 0);
+    if (ray.detect_clsn()) {
+        if (store_hit_pos) {
+            Vector3 *hit_pos = &ray.line_end;
+            Vector3 *normal = (Vector3 *)surface_info_get_normal((int)&ray.surface);
+            int x = hit_pos->x + normal->x;
+            int z = hit_pos->z + normal->z;
+            int y = hit_pos->y + normal->y;
             end.x = x;
             end.y = y;
             end.z = z;
@@ -1199,5 +1199,5 @@ bool dActor_c::DetectRaycastClsn(Vector3 &start, Vector3 &end, bool storeHitPos)
     return false;
 }
 
-u8 gVsCourseIndex[0x184];
+u8 g_vs_course_index[0x184];
 

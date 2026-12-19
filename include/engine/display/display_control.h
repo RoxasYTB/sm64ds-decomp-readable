@@ -7,11 +7,11 @@
 extern "C" {
 #endif
 
-extern u8 gBacklightEnabled;
+extern u8 g_backlight_enabled;
 
-void DisplayPowerOnStub(void);
-void TurnBacklightOn(void);
-void TurnBacklightOff(void);
+void display_power_on_stub(void);
+void turn_backlight_on(void);
+void turn_backlight_off(void);
 
 #ifdef __cplusplus
 }

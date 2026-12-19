@@ -2,13 +2,13 @@
 #include "menu/core/menu_memory.h"
 #include "menu/gfx2d/gfx2d.h"
 
-void Ov007SpriteGroup::Destroy() {
+void Ov007SpriteGroup::destroy() {
     int i;
     for (i = 0; i < *layout; i++) {
-        items[i]->Destroy();
+        items[i]->destroy();
     }
-    MenuMem_Free(items);
-    root->Destroy();
-    extra->Destroy();
-    MenuMem_Free(this);
+    menu_mem_free(items);
+    root->destroy();
+    extra->destroy();
+    menu_mem_free(this);
 }

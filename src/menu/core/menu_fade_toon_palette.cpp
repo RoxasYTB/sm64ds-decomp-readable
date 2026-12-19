@@ -7,32 +7,32 @@
 #include "menu/gfx2d/gfx2d.h"
 #include "menu/core/menu.h"
 
-void Menu_FadeToonPalette(short palette, int frames) {
+void menu_fade_toon_palette(short palette, int frames) {
     int ticks;
 
-    gMenuWork->paletteState->requestedState = palette;
-    MenuState_Update(gMenuWork->paletteState);
+    g_menu_work->palette_state->requested_state = palette;
+    menu_state_update(g_menu_work->palette_state);
 
-    ticks = gMenuWork->paletteState->stateTicks;
+    ticks = g_menu_work->palette_state->state_ticks;
     if (ticks == 0) {
-        gMenuWork->paletteBufs[2]->source = gToonPalettes + (palette << 6);
-        gMenuWork->paletteBufs[2]->Reload();
+        g_menu_work->palette_bufs[2]->source = g_toon_palettes + (palette << 6);
+        g_menu_work->palette_bufs[2]->reload();
         if (frames == 0) {
             ticks = frames + 1;
-            gMenuWork->paletteBufs[0]->Reload();
+            g_menu_work->palette_bufs[0]->reload();
         } else {
-            gMenuWork->paletteBufs[1]->Reload();
+            g_menu_work->palette_bufs[1]->reload();
         }
     }
 
     if (ticks >= 0 && ticks <= frames) {
         int ratio;
-        ratio = ProgressRatio(ticks, frames);
-        PaletteBuf_Blend(ratio, gMenuWork->paletteBufs[1], gMenuWork->paletteBufs[2],
-                            gMenuWork->paletteBufs[0]);
-        gMenuWork->paletteState->stateWork = 1;
+        ratio = progress_ratio(ticks, frames);
+        palette_buf_blend(ratio, g_menu_work->palette_bufs[1], g_menu_work->palette_bufs[2],
+                            g_menu_work->palette_bufs[0]);
+        g_menu_work->palette_state->state_work = 1;
     } else {
-        if (gMenuWork->paletteState->stateWork != 0)
-            gMenuWork->paletteState->stateWork = 0;
+        if (g_menu_work->palette_state->state_work != 0)
+            g_menu_work->palette_state->state_work = 0;
     }
 }

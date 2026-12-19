@@ -6,10 +6,10 @@
 
 struct daObjKm3_Kuruma_c : daObjKuruma_c {
     virtual ~daObjKm3_Kuruma_c() {}
-    s32 CleanupResources();
-    s32 InitResources();
+    s32 cleanup_resources();
+    s32 init_resources();
 };
 
-typedef char daObjKm3_Kuruma_c_size_must_be_0x320[sizeof(daObjKm3_Kuruma_c) == 0x320 ? 1 : -1];
+typedef char DaObjKm3KurumaCSizeMustBe0x320[sizeof(daObjKm3_Kuruma_c) == 0x320 ? 1 : -1];
 
 #endif

@@ -7,23 +7,23 @@
 #include "engine/collision/hitbox_actor.h"
 
 struct daObjHeart_c : dActor_c {
-    dExtAnmModel_c mAnmModel;
+    dExtAnmModel_c m_anm_model;
 
-    dCcAc_c mdCcAc_c;
+    dCcAc_c md_cc_ac_c;
 
-    s32 mAnimSpeed;
-    u8 mHealTimer;
-    u8 mWasTouched;
+    s32 m_anim_speed;
+    u8 m_heal_timer;
+    u8 m_was_touched;
 
     virtual ~daObjHeart_c();
-    virtual s32 InitResources();
-    virtual s32 CleanupResources();
+    virtual s32 init_resources();
+    virtual s32 cleanup_resources();
     virtual s32 Behavior();
     virtual s32 Render();
 
-    void UpdateModelMatrix();
+    void update_model_matrix();
 };
 
-typedef char daObjHeart_c_size_must_be_0x174[sizeof(daObjHeart_c) == 0x174 ? 1 : -1];
+typedef char DaObjHeartCSizeMustBe0x174[sizeof(daObjHeart_c) == 0x174 ? 1 : -1];
 
 #endif

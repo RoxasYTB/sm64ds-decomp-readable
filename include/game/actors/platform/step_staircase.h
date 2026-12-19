@@ -8,36 +8,36 @@
 #include "engine/file/shared_file_ref.h"
 #include "engine/collision/terrain_mesh_moving.h"
 
-struct daObjDorifuResources {
-    SharedFilePtr *modelFile;
-    SharedFilePtr *clsnFile;
-    CLPS_Block *clps;
+struct DaObjDorifuResources {
+    SharedFilePtr *model_file;
+    SharedFilePtr *clsn_file;
+    CLPSBlock *clps;
 };
 
 struct daObjDorifu_c : dBgActor_c {
-    dExtSimpleModel_c mPlankModels[5];
-    dBgW_KcMbg mPlankClsn[5];
-    Matrix4x3 mPlatformMat;
-    u8  mActivePlank;
-    u8  mStepTimer;
-    u8  mState;
-    u8  mEventBit;
+    dExtSimpleModel_c m_plank_models[5];
+    dBgW_KcMbg m_plank_clsn[5];
+    Matrix4x3 m_platform_mat;
+    u8  m_active_plank;
+    u8  m_step_timer;
+    u8  m_state;
+    u8  m_event_bit;
 
     virtual ~daObjDorifu_c() {}
 
-    virtual s32 InitResources() = 0;
-    virtual s32 CleanupResources() = 0;
+    virtual s32 init_resources() = 0;
+    virtual s32 cleanup_resources() = 0;
 
     s32 Behavior();
 
     s32 Render();
 
-    s32 InitResources(daObjDorifuResources *resources);
-    s32 CleanupResources(daObjDorifuResources *resources);
+    s32 init_resources(DaObjDorifuResources *resources);
+    s32 cleanup_resources(DaObjDorifuResources *resources);
 };
 
-typedef char daObjDorifu_c_size_must_be_0xdcc[sizeof(daObjDorifu_c) == 0xdcc ? 1 : -1];
-typedef char daObjDorifu_Resource_size_must_be_0xc[
-    sizeof(daObjDorifuResources) == 0xc ? 1 : -1];
+typedef char DaObjDorifuCSizeMustBe0xdcc[sizeof(daObjDorifu_c) == 0xdcc ? 1 : -1];
+typedef char DaObjDorifuResourceSizeMustBe0xc[
+    sizeof(DaObjDorifuResources) == 0xc ? 1 : -1];
 
 #endif

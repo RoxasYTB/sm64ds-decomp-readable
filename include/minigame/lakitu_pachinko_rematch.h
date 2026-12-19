@@ -2,20 +2,20 @@
 #define DSCMGPACHINKO2_C_H
 #include "minigame/minigame_scene_base.h"
 
-struct dScMgPachinko2_Ball {
+struct DScMgPachinko2Ball {
     s32 x;
     s32 y;
     s32 vx;
     s32 vy;
     s32 px;
     s32 py;
-    s32 prevX;
-    s32 prevY;      
+    s32 prev_x;
+    s32 prev_y;      
     s32 speed;
     s32 gravity;    
 
     s32 sound;
-    s32 prevDist;
+    s32 prev_dist;
     u16 rotation;   
 
     s16 spin;
@@ -25,26 +25,26 @@ struct dScMgPachinko2_Ball {
     u8 active;
     u8 state;
     u8 visible;
-    u8 spawnClear;
+    u8 spawn_clear;
     u8 sprite;
-    u8 animStep;
-    u8 facingRight;
+    u8 anim_step;
+    u8 facing_right;
     u8 pad_3f;
 };
 typedef char
-    dScMgPachinko2_Ball_size_must_be_0x40[sizeof(struct dScMgPachinko2_Ball) == 0x40 ? 1 : -1];
+    DScMgPachinko2BallSizeMustBe0x40[sizeof(struct DScMgPachinko2Ball) == 0x40 ? 1 : -1];
 
-struct dScMgPachinko2_Paddle {
+struct DScMgPachinko2Paddle {
     s32 x;
     s32 y;
     s32 vx;
     s32 vy;
     s32 speed;
-    s32 spawnClear[2];
-    s32 homeX;
-    s32 homeY;
-    s32 savedVx;
-    s32 savedVy;
+    s32 spawn_clear[2];
+    s32 home_x;
+    s32 home_y;
+    s32 saved_vx;
+    s32 saved_vy;
     s32 sound;
     u16 angle;      
 
@@ -54,7 +54,7 @@ struct dScMgPachinko2_Paddle {
     u8 state;
     u8 savedState;
     u8 dir;
-    u8 ballsHeld;
+    u8 balls_held;
     u8 swing;
     u8 step;
     u8 hits;
@@ -62,7 +62,7 @@ struct dScMgPachinko2_Paddle {
     u8 pad_3e[0x2];
 };
 
-struct dScMgPachinko2_HitFx {
+struct DScMgPachinko2HitFx {
     s32 x;
     s32 y;
     s32 vx;
@@ -75,11 +75,11 @@ struct dScMgPachinko2_HitFx {
     u8 pad_17;
 };
 
-struct dScMgPachinko2_ScorePop {
+struct DScMgPachinko2ScorePop {
     s32 x;
     s32 y;
     s32 vy;
-    s32 unusedWord;
+    s32 unused_word;
     u16 life;
     u8 pad_12[0x2];
     u8 active;
@@ -89,7 +89,7 @@ struct dScMgPachinko2_ScorePop {
     u8 settled; 
 };
 
-struct dScMgPachinko2_Cup {
+struct DScMgPachinko2Cup {
     s32 x;
     s32 y;
     s32 vx;
@@ -100,127 +100,127 @@ struct dScMgPachinko2_Cup {
     u8 state;
     u8 phase;
     u8 frame;
-    u8 animStep;
+    u8 anim_step;
     u8 visible;
     u8 dir;
     u8 armed;
     u8 hops;
-    u8 lastMove;
+    u8 last_move;
     u8 repeats;
     u8 pad_1f;
 };
 
 typedef char
-    dScMgPachinko2_Paddle_size_must_be_0x40[sizeof(struct dScMgPachinko2_Paddle) == 0x40 ? 1 : -1];
+    DScMgPachinko2PaddleSizeMustBe0x40[sizeof(struct DScMgPachinko2Paddle) == 0x40 ? 1 : -1];
 typedef char
-    dScMgPachinko2_HitFx_size_must_be_0x18[sizeof(struct dScMgPachinko2_HitFx) == 0x18 ? 1 : -1];
+    DScMgPachinko2HitFxSizeMustBe0x18[sizeof(struct DScMgPachinko2HitFx) == 0x18 ? 1 : -1];
 typedef char
-    dScMgPachinko2_ScorePop_size_must_be_0x18[sizeof(struct dScMgPachinko2_ScorePop) == 0x18 ? 1
+    DScMgPachinko2ScorePopSizeMustBe0x18[sizeof(struct DScMgPachinko2ScorePop) == 0x18 ? 1
                                                                                              : -1];
 typedef char
-    dScMgPachinko2_Cup_size_must_be_0x20[sizeof(struct dScMgPachinko2_Cup) == 0x20 ? 1 : -1];
+    DScMgPachinko2CupSizeMustBe0x20[sizeof(struct DScMgPachinko2Cup) == 0x20 ? 1 : -1];
 
 struct dScMgPachinko2_c : dScMgBase_c {
     virtual ~dScMgPachinko2_c();
-    virtual s32 InitResources();
+    virtual s32 init_resources();
     virtual s32 Behavior();
     virtual s32 Render();
-    virtual void StartRound(int arg);
+    virtual void start_round(int arg);
 
-    void CupSlot_DrawAll();
-    void CupSlot_ResetAll();
-    void Cup_PickTarget(int k);
-    void Cup_StateDecide(int k);
-    void Cup_StateHopRight(int k);
-    void Cup_StateHopLeft(int k);
-    void Cup_StateWait(int k);
-    void Cup_StateInit(int k);
-    void Cup_DrawAll();
-    void Cup_ShowAll();
-    void Cup_HideAll();
+    void cup_slot_draw_all();
+    void cup_slot_reset_all();
+    void cup_pick_target(int k);
+    void cup_state_decide(int k);
+    void cup_state_hop_right(int k);
+    void cup_state_hop_left(int k);
+    void cup_state_wait(int k);
+    void cup_state_init(int k);
+    void cup_draw_all();
+    void cup_show_all();
+    void cup_hide_all();
 
-    void ChooseLaneConfig();
-    void DrawScore();
-    void DrawTopRecord();
-    void StartRoundEnd(int a);
-    void CheckRoundOver();
-    void Paddle_SpawnForLanes();
-    void CheckCountdownEnd();
-    void DrawCountdown();
-    void UpdateCountdown();
-    void ClearAimLine();
-    void PlotSubBg2Pixels(int a1, int a2, int a3);
-    void DrawAimLine();
-    void StartCountdown();
-    void UpdateNextBall();
-    void ResetRound();
+    void choose_lane_config();
+    void draw_score();
+    void draw_top_record();
+    void start_round_end(int a);
+    void check_round_over();
+    void paddle_spawn_for_lanes();
+    void check_countdown_end();
+    void draw_countdown();
+    void update_countdown();
+    void clear_aim_line();
+    void plot_sub_bg2_pixels(int a1, int a2, int a3);
+    void draw_aim_line();
+    void start_countdown();
+    void update_next_ball();
+    void reset_round();
 
-    void Popup_DrawAll();
-    void Popup_UpdateAll();
-    void Popup_Spawn(int r1, int r2, int r3);
-    void Spark_DrawAll();
-    void Spark_UpdateAll();
-    void Spark_Spawn(int a2, int a3);
+    void popup_draw_all();
+    void popup_update_all();
+    void popup_spawn(int r1, int r2, int r3);
+    void spark_draw_all();
+    void spark_update_all();
+    void spark_spawn(int a2, int a3);
 
-    void Paddle_DrawAll();
-    void Paddle_HideAll();
-    void Paddle_Stop(int idx);
-    void Paddle_CheckBallHits(int idx);
-    void Paddle_UpdateAll();
-    void Paddle_ClearAll();
-    void Paddle_StateFlyAway(int i);
-    void Paddle_StateDropBalls(int i);
-    void Paddle_StateGather(int i);
-    void Paddle_StateRiseHome(int i);
-    void Paddle_StateSwing(int i);
-    void Paddle_StateFallToGround(int i);
-    void Paddle_StateKnockedDown(int i);
-    void Paddle_Hit(int i);
-    void Paddle_StatePause(int i);
-    void Paddle_StateCross(int i);
-    void Paddle_StateWeave(int i);
-    void Paddle_StateOrbit(int i);
-    void Paddle_StateBoxLoop(int i);
-    void Paddle_StateSweep(int i);
-    void Paddle_StateDescend(int i);
-    void Paddle_StateSpawn(int i);
+    void paddle_draw_all();
+    void paddle_hide_all();
+    void paddle_stop(int idx);
+    void paddle_check_ball_hits(int idx);
+    void paddle_update_all();
+    void paddle_clear_all();
+    void paddle_state_fly_away(int i);
+    void paddle_state_drop_balls(int i);
+    void paddle_state_gather(int i);
+    void paddle_state_rise_home(int i);
+    void paddle_state_swing(int i);
+    void paddle_state_fall_to_ground(int i);
+    void paddle_state_knocked_down(int i);
+    void paddle_hit(int i);
+    void paddle_state_pause(int i);
+    void paddle_state_cross(int i);
+    void paddle_state_weave(int i);
+    void paddle_state_orbit(int i);
+    void paddle_state_box_loop(int i);
+    void paddle_state_sweep(int i);
+    void paddle_state_descend(int i);
+    void paddle_state_spawn(int i);
 
-    void Ball_HitAt(int x, int z, int d);
-    void Ball_Bounce(int i);
-    void Ball_ClearAll();
-    void Ball_DrawAll();
-    void Ball_UpdateAll();
-    void Ball_StateWaitGrab(int i);
-    void Ball_StateAim(int i);
-    void Ball_StateFlying(int i);
-    void Ball_StateTumble(int i);
-    void Ball_StateHop(int i);
-    void Ball_StateWalkOff(int i);
-    void Ball_StateRemove(int i);
-    void Ball_StateScored(int i);
+    void ball_hit_at(int x, int z, int d);
+    void ball_bounce(int i);
+    void ball_clear_all();
+    void ball_draw_all();
+    void ball_update_all();
+    void ball_state_wait_grab(int i);
+    void ball_state_aim(int i);
+    void ball_state_flying(int i);
+    void ball_state_tumble(int i);
+    void ball_state_hop(int i);
+    void ball_state_walk_off(int i);
+    void ball_state_remove(int i);
+    void ball_state_scored(int i);
 
-    dScMgPachinko2_Ball mBalls[0x30];
-    dScMgPachinko2_Paddle mPaddles[3];
-    dScMgPachinko2_HitFx mHitFx[0x10];
-    dScMgPachinko2_ScorePop mScorePops[0x10];
-    dScMgPachinko2_Cup mCups[2];
-    s32 mPhase;
-    s32 mGuideStep;
-    s32 mLaneConfig;
-    u16 mNextBallDelay;
-    u16 mEndTimer;
-    u16 mBallDealt;
-    u16 mUnusedTimer;
-    u16 mCountdown;
-    u8 mHeldBall;
-    u8 mResult;
-    u8 mCountdownArmed;
-    u8 mCountdownTick;
-    u8 mCountdownShown;
+    DScMgPachinko2Ball m_balls[0x30];
+    DScMgPachinko2Paddle m_paddles[3];
+    DScMgPachinko2HitFx m_hit_fx[0x10];
+    DScMgPachinko2ScorePop m_score_pops[0x10];
+    DScMgPachinko2Cup m_cups[2];
+    s32 m_phase;
+    s32 m_guide_step;
+    s32 m_lane_config;
+    u16 m_next_ball_delay;
+    u16 m_end_timer;
+    u16 m_ball_dealt;
+    u16 m_unused_timer;
+    u16 m_countdown;
+    u8 m_held_ball;
+    u8 m_result;
+    u8 m_countdown_armed;
+    u8 m_countdown_tick;
+    u8 m_countdown_shown;
     u8 pad_567b;
 };
 
 typedef char
-    dScMgPachinko2_c_size_must_be_0x567c[sizeof(struct dScMgPachinko2_c) == 0x567c ? 1 : -1];
+    DScMgPachinko2CSizeMustBe0x567c[sizeof(struct dScMgPachinko2_c) == 0x567c ? 1 : -1];
 
 #endif

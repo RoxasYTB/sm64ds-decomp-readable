@@ -3,7 +3,7 @@
 #include "menu/core/menu_input_lock.h"
 #include "menu/title/title_screen.h"
 
-void Title_OnFadedIn(void) {
-    gMenuWork->states[STATES_STEP]->requestedState = TITLE_GROW;
-    InputLock_Clear(0);
+void title_on_faded_in(void) {
+    g_menu_work->states[STATES_STEP]->requested_state = TITLE_GROW;
+    input_lock_clear(0);
 }

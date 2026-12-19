@@ -11,60 +11,60 @@
 #include "engine/collision/terrain_query_actor.h"
 
 struct daBook_c : dEnemyBase_c {
-    dExtAnmModel_c mAnmModel;
-    dExtSimpleModel_c mModel;
-    dExtShadowModel_c                  mShadowModel;
+    dExtAnmModel_c m_anm_model;
+    dExtSimpleModel_c m_model;
+    dExtShadowModel_c                  m_shadow_model;
 
-    Matrix4x3                    mShadowMat;
-    dCcAcPos_c    mdCcAcPos_c;
-    dBgCh_Actr                 mWithMeshClsn;
+    Matrix4x3                    m_shadow_mat;
+    dCcAcPos_c    md_cc_ac_pos_c;
+    dBgCh_Actr                 m_with_mesh_clsn;
 
-    u32                          mLinkedActorID;
+    u32                          m_linked_actor_id;
 
-    daPly_c *mTouchedPlayer;
-    s32                          mKind;
-    s32                          mState;
-    s32                          mSavedState;
+    daPly_c *m_touched_player;
+    s32                          m_kind;
+    s32                          m_state;
+    s32                          m_saved_state;
 
-    s32                          mHomePosX;
-    s32                          mHomePosY;
-    s32                          mHomePosZ;
-    Vector3                      mClsnOffset;
+    s32                          m_home_pos_x;
+    s32                          m_home_pos_y;
+    s32                          m_home_pos_z;
+    Vector3                      m_clsn_offset;
 
-    s16                          mAimPitch;
-    s16                          mAimYaw;
-    s16                          mAimRoll;
+    s16                          m_aim_pitch;
+    s16                          m_aim_yaw;
+    s16                          m_aim_roll;
     u8  pad_44a[0x2];
 
-    s32                          mUniformScale;
+    s32                          m_uniform_scale;
 
-    u8 mUsesAnmModel;
+    u8 m_uses_anm_model;
     u8  pad_451[0x3];
 
     virtual ~daBook_c();
 
-    virtual s32   OnYoshiTryEat();
-    virtual s32   OnAimedAtWithEgg();
+    virtual s32   on_yoshi_try_eat();
+    virtual s32   on_aimed_at_with_egg();
 
     int Behavior();
-    int CleanupResources();
-    int InitResources();
+    int cleanup_resources();
+    int init_resources();
     int Render();
 
-    void AimAtPlayer();
-    void SpawnShootBook();
-    int CheckAttacks();
-    int GetHitType();
-    void UpdateSwitchBook();
-    void StateYoshiSkid();
-    void StateSpawned();
-    void StateFly();
-    void StateWindUp();
-    void StateTiltBack();
-    void StateWait();
-    void UpdateFlyingBook();
-    void Die();
-    void UpdateModelMatrix();
+    void aim_at_player();
+    void spawn_shoot_book();
+    int check_attacks();
+    int get_hit_type();
+    void update_switch_book();
+    void state_yoshi_skid();
+    void state_spawned();
+    void state_fly();
+    void state_wind_up();
+    void state_tilt_back();
+    void state_wait();
+    void update_flying_book();
+    void die();
+    void update_model_matrix();
 
     enum Kind {
         KIND_FLYING_BOOK = 0,
@@ -86,6 +86,6 @@ struct daBook_c : dEnemyBase_c {
     };
 };
 
-typedef char daBook_c_size_must_be_0x454[sizeof(daBook_c) == 0x454 ? 1 : -1];
+typedef char DaBookCSizeMustBe0x454[sizeof(daBook_c) == 0x454 ? 1 : -1];
 
 #endif

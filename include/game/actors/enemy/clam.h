@@ -8,23 +8,23 @@
 #include "game/actor/game_actor.h"
 
 struct daObjShell_c : dActor_c {
-    dExtAnmModel_c mAnmModel;
-    dCcAc_c mdCcAc_c;
-    u8 mState;
+    dExtAnmModel_c m_anm_model;
+    dCcAc_c md_cc_ac_c;
+    u8 m_state;
     u8 pad_16d[0x1];
-    u16 mStateTimer;
-    u16 mShutTimer;
+    u16 m_state_timer;
+    u16 m_shut_timer;
 
     virtual ~daObjShell_c() {}
 
-    virtual int InitResources();
-    virtual int CleanupResources();
+    virtual int init_resources();
+    virtual int cleanup_resources();
     virtual int Behavior();
     virtual int Render();
 
-    void UpdateModelTransform();
+    void update_model_transform();
 };
 
-typedef char daObjShell_c_size_must_be_0x174[sizeof(struct daObjShell_c) == 0x174 ? 1 : -1];
+typedef char DaObjShellCSizeMustBe0x174[sizeof(struct daObjShell_c) == 0x174 ? 1 : -1];
 
 #endif

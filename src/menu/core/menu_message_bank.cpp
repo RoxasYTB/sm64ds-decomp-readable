@@ -8,8 +8,8 @@ typedef struct MessageSection {
 
 typedef struct MessageInfo {
     MessageSection section;
-    u16 entryCount;
-    u16 entryStrideBits;
+    u16 entry_count;
+    u16 entry_stride_bits;
 } MessageInfo;
 
 enum MessageSectionTag {
@@ -20,31 +20,31 @@ enum MessageSectionTag {
     MESSAGE_FLOW_INDEX = 0x464c4931
 };
 
-char *gMessageInfoEntries;
-MessageInfo *gMessageInfo;
-MessageBank *gMessageBank;
-char *gMessageData;
+char *g_message_info_entries;
+MessageInfo *g_message_info;
+MessageBank *g_message_bank;
+char *g_message_data;
 
 #define MESSAGE_FILE_HEADER_SIZE      0x20
 #define MESSAGE_INFO_ENTRIES_OFFSET   0x10
 #define MESSAGE_DATA_PAYLOAD_OFFSET   8
 #define MESSAGE_INDEX_MASK            0xffff
 
-void MessageBank_Bind(int unused, MessageBank *bank, const char *name) {
-    u32 sectionIndex;
+void message_bank_bind(int unused, MessageBank *bank, const char *name) {
+    u32 section_index;
     char *section = (char *)bank;
-    gMessageBank = bank;
+    g_message_bank = bank;
     section += MESSAGE_FILE_HEADER_SIZE;
-    for (sectionIndex = 0; sectionIndex < bank->sectionCount; sectionIndex++) {
+    for (section_index = 0; section_index < bank->section_count; section_index++) {
         switch (((MessageSection *)section)->tag) {
         case MESSAGE_INFO:
-            gMessageInfo = (MessageInfo *)section;
-            gMessageInfoEntries = section + MESSAGE_INFO_ENTRIES_OFFSET;
+            g_message_info = (MessageInfo *)section;
+            g_message_info_entries = section + MESSAGE_INFO_ENTRIES_OFFSET;
             break;
         case MESSAGE_FLOW:
             break;
         case MESSAGE_DATA:
-            gMessageData = section + MESSAGE_DATA_PAYLOAD_OFFSET;
+            g_message_data = section + MESSAGE_DATA_PAYLOAD_OFFSET;
             break;
         case MESSAGE_STRINGS:
             break;
@@ -55,15 +55,15 @@ void MessageBank_Bind(int unused, MessageBank *bank, const char *name) {
     }
 }
 
-void MessageBank_Unbind(void) {
-    gMessageBank = 0;
-    gMessageInfo = 0;
-    gMessageInfoEntries = 0;
-    gMessageData = 0;
+void message_bank_unbind(void) {
+    g_message_bank = 0;
+    g_message_info = 0;
+    g_message_info_entries = 0;
+    g_message_data = 0;
 }
 
-int MessageBank_GetText(int unused, unsigned int messageIndex) {
-    unsigned short entryStrideBits = gMessageInfo->entryStrideBits;
-    unsigned int entryBitOffset = entryStrideBits * (messageIndex & MESSAGE_INDEX_MASK);
-    return (int)(gMessageData + *(int *)(gMessageInfoEntries + (entryBitOffset >> 3)));
+int message_bank_get_text(int unused, unsigned int message_index) {
+    unsigned short entry_stride_bits = g_message_info->entry_stride_bits;
+    unsigned int entry_bit_offset = entry_stride_bits * (message_index & MESSAGE_INDEX_MASK);
+    return (int)(g_message_data + *(int *)(g_message_info_entries + (entry_bit_offset >> 3)));
 }

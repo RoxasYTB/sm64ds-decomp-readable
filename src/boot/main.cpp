@@ -9,8 +9,8 @@
 #define HEAP_NODE_ID_MAIN 3
 
 extern "C" void OS_SetUserExceptionHandler(OSExceptionHandler handler, void *arg);
-extern void InitGame(void);
-extern void RunMainLoop(void);
+extern void init_game(void);
+extern void run_main_loop(void);
 extern "C" {
 extern void GameExceptionHandler(u32 context, void *arg);
 }
@@ -19,8 +19,8 @@ void NitroMain(void) {
     OS_InitTick();
     OS_InitAlarm();
     OS_SetUserExceptionHandler(GameExceptionHandler, &OSi_LauncherThread);
-    Memory::rootHeapPtr->SetNodeID(HEAP_NODE_ID_INIT);
-    InitGame();
-    Memory::rootHeapPtr->SetNodeID(HEAP_NODE_ID_MAIN);
-    RunMainLoop();
+    Memory::root_heap_ptr->set_node_id(HEAP_NODE_ID_INIT);
+    init_game();
+    Memory::root_heap_ptr->set_node_id(HEAP_NODE_ID_MAIN);
+    run_main_loop();
 }

@@ -3,9 +3,9 @@
 #include "nitro/gx/gx_3d_immediate_light.h"
 #include "menu/gfx3d/gfx3d.h"
 
-void Light_Load(Ov007Light *light) {
+void light_load(Ov007Light *light) {
     if (light->enabled == 0)
         return;
-    G3_LightVector(light->id, light->dirX, light->dirY, light->dirZ);
+    G3_LightVector(light->id, light->dir_x, light->dir_y, light->dir_z);
     G3_LightColor(light->id, light->color);
 }

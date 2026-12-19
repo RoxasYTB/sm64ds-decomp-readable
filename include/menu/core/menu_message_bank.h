@@ -5,11 +5,11 @@
 
 typedef struct MessageBank {
     u32 opaque[3];
-    u32 sectionCount;
+    u32 section_count;
 } MessageBank;
 
-int MessageBank_GetText(int unused, unsigned int messageIndex);
-void MessageBank_Bind(int unused, MessageBank *bank, const char *name);
-void MessageBank_Unbind(void);
+int message_bank_get_text(int unused, unsigned int message_index);
+void message_bank_bind(int unused, MessageBank *bank, const char *name);
+void message_bank_unbind(void);
 
 #endif

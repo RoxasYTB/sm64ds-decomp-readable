@@ -8,21 +8,21 @@
 #ifdef __cplusplus
 
 struct ModelComponents;
-struct BMD_File;
+struct BMDFile;
 struct dExtAnmMaterial_c : dExtFrameCtrl_c {
-    BMA_File *file;
+    BMAFile *file;
 
     virtual ~dExtAnmMaterial_c();
 
     dExtAnmMaterial_c();
 
     void Update(ModelComponents &model);
-    void SetFile(BMA_File &animFile, int flags, fx32 speed, u16 startFrame);
+    void set_file(BMAFile &anim_file, int flags, fx32 speed, u16 start_frame);
 
-    static void Prepare(BMD_File &model, BMA_File &animFile);
+    static void prepare(BMDFile &model, BMAFile &anim_file);
 };
 
-typedef char dExtAnmMaterial_c_size_must_be_0x14[sizeof(dExtAnmMaterial_c) == 0x14 ? 1 : -1];
+typedef char DExtAnmMaterialCSizeMustBe0x14[sizeof(dExtAnmMaterial_c) == 0x14 ? 1 : -1];
 
 #endif
 

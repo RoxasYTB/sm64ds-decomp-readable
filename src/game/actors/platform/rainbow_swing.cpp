@@ -1,4 +1,4 @@
-enum d_a_obj_rc_buranko_AssetId { ASSET_RC_BURANKO_BMD = 0x0695, ASSET_RC_BURANKO_KCL = 0x0696 };
+enum DAObjRcBurankoAssetId { ASSET_RC_BURANKO_BMD = 0x0695, ASSET_RC_BURANKO_KCL = 0x0696 };
 
 #include "game/game_common.h"
 #include "game/actors/platform/rainbow_swing.h"
@@ -7,66 +7,66 @@ enum d_a_obj_rc_buranko_AssetId { ASSET_RC_BURANKO_BMD = 0x0695, ASSET_RC_BURANK
 #include "engine/math/matrix_stack.h"
 
 #define OBJ_RC_BURANKO_SWING_ACCEL 4
-struct KCL_File;
-extern ClsnFile gRcBurankoCollisionFile;
-extern ModelFile gRcBurankoModelFile;
-extern CLPS_Block sObjRcBurankoClps;
+struct KCLFile;
+extern ClsnFile g_rc_buranko_collision_file;
+extern ModelFile g_rc_buranko_model_file;
+extern CLPSBlock s_obj_rc_buranko_clps;
 
-daObjRcBuranko_c *daObjRcBuranko_c_classInit() {
+daObjRcBuranko_c *da_obj_rc_buranko_c_class_init() {
     return new daObjRcBuranko_c();
 }
 
-int daObjRcBuranko_c::InitResources() {
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(gRcBurankoModelFile), 1, -1);
+int daObjRcBuranko_c::init_resources() {
+    m_model.set_file(dExtSimpleModel_c::load_file(g_rc_buranko_model_file), 1, -1);
 
-    mAngle.z = DEG(45);
-    UpdateModelMatrix();
-    UpdateClsnPosAndRot();
+    m_angle.z = DEG(45);
+    update_model_matrix();
+    update_clsn_pos_and_rot();
 
-    KCL_File *kcl = dBgW_Kc::LoadFile(gRcBurankoCollisionFile);
-    mMeshCollider.SetFile(kcl, mClsnMat, FX32_CONST(1.0), mAngle.y, sObjRcBurankoClps);
+    KCLFile *kcl = dBgW_Kc::load_file(g_rc_buranko_collision_file);
+    m_mesh_collider.set_file(kcl, m_clsn_mat, FX32_CONST(1.0), m_angle.y, s_obj_rc_buranko_clps);
 
-    mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
+    m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_with_transform);
 
     return 1;
 }
 
 int daObjRcBuranko_c::Behavior() {
-    if (mAngle.z < 0)
-        mSwingVelZ += OBJ_RC_BURANKO_SWING_ACCEL;
+    if (m_angle.z < 0)
+        m_swing_vel_z += OBJ_RC_BURANKO_SWING_ACCEL;
     else
-        mSwingVelZ -= OBJ_RC_BURANKO_SWING_ACCEL;
+        m_swing_vel_z -= OBJ_RC_BURANKO_SWING_ACCEL;
 
-    mAngle.z += mSwingVelZ;
+    m_angle.z += m_swing_vel_z;
 
-    UpdateModelMatrix();
-    if (IsClsnInRange(0, 0))
-        UpdateClsnPosAndRot();
+    update_model_matrix();
+    if (is_clsn_in_range(0, 0))
+        update_clsn_pos_and_rot();
 
     return 1;
 }
 
 int daObjRcBuranko_c::Render() {
-    mModel.Render(0);
+    m_model.Render(0);
     return 1;
 }
 
-int daObjRcBuranko_c::CleanupResources() {
-    if (mMeshCollider.IsEnabled())
-        mMeshCollider.Disable();
+int daObjRcBuranko_c::cleanup_resources() {
+    if (m_mesh_collider.is_enabled())
+        m_mesh_collider.disable();
 
-    gRcBurankoModelFile.Release();
-    gRcBurankoCollisionFile.Release();
+    g_rc_buranko_model_file.Release();
+    g_rc_buranko_collision_file.Release();
     return 1;
 }
 
-void daObjRcBuranko_c::UpdateModelMatrix() {
-    Matrix4x3_FromRotationXYZExt(&mModel.mat4x3, mAngle.x, mAngle.y, mAngle.z);
+void daObjRcBuranko_c::update_model_matrix() {
+    matrix4_x3_from_rotation_xyz_ext(&m_model.mat4x3, m_angle.x, m_angle.y, m_angle.z);
 
-    mModel.mat4x3.t.x = mPos.x >> 3;
-    mModel.mat4x3.t.y = mPos.y >> 3;
-    mModel.mat4x3.t.z = mPos.z >> 3;
+    m_model.mat4x3.t.x = m_pos.x >> 3;
+    m_model.mat4x3.t.y = m_pos.y >> 3;
+    m_model.mat4x3.t.z = m_pos.z >> 3;
 }
 
-ModelFile gRcBurankoModelFile(ASSET_RC_BURANKO_BMD);
-ClsnFile gRcBurankoCollisionFile(ASSET_RC_BURANKO_KCL);
+ModelFile g_rc_buranko_model_file(ASSET_RC_BURANKO_BMD);
+ClsnFile g_rc_buranko_collision_file(ASSET_RC_BURANKO_KCL);

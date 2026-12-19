@@ -1,4 +1,4 @@
-enum daObj1UpLogo_c_AssetId {
+enum DaObj1UpLogoCAssetId {
     ASSET_BIG_1UP_NUMBER_BMD = 0x0436,
     ASSET_BIG_1UP_NUMBER_BTP = 0x0437
 };
@@ -12,123 +12,123 @@ enum daObj1UpLogo_c_AssetId {
 #include "engine/math/matrix_stack.h"
 
 enum {
-    kRiseSpeed = 0x14000,
+    RISE_SPEED = 0x14000,
     kGravity = -0x2000,
-    kTerminalSpeed = -0x32000,
-    kBounceSpeed = 0xf000,
-    kPopParticle = 0xd2,
-    kBtpFlags = 0x40000000,
-    kFrameCountCap = 8,
-    kLastFrame = 7
+    TERMINAL_SPEED = -0x32000,
+    BOUNCE_SPEED = 0xf000,
+    POP_PARTICLE = 0xd2,
+    BTP_FLAGS = 0x40000000,
+    FRAME_COUNT_CAP = 8,
+    LAST_FRAME = 7
 };
 
-extern ModelFile gBig1upNumberModelFile;
-extern TexSeqFile gBig1upNumberTextureSequenceFile;
+extern ModelFile g_big1_up_number_model_file;
+extern TexSeqFile g_big1_up_number_texture_sequence_file;
 
 #pragma defer_codegen off
 
 daObj1UpLogo_c::~daObj1UpLogo_c() {}
 
-void daObj1UpLogo_c::SetFollowTarget(dActor_c *owner) {
+void daObj1UpLogo_c::set_follow_target(dActor_c *owner) {
     if (owner == 0)
         return;
-    mOwnerUniqueID = owner->uniqueID;
-    mFollowOffsetY = mPos.y - owner->mPos.y;
+    m_owner_unique_id = owner->unique_id;
+    m_follow_offset_y = m_pos.y - owner->m_pos.y;
 }
 
-s32 daObj1UpLogo_c::CleanupResources() {
-    gBig1upNumberModelFile.Release();
-    gBig1upNumberTextureSequenceFile.Release();
+s32 daObj1UpLogo_c::cleanup_resources() {
+    g_big1_up_number_model_file.Release();
+    g_big1_up_number_texture_sequence_file.Release();
     return 1;
 }
 
 s32 daObj1UpLogo_c::Render() {
-    if (mDelay != 0) {
-        mDelay--;
+    if (m_delay != 0) {
+        m_delay--;
         return 1;
     }
-    mTextureSequence.Update(mModel.data);
-    mModel.Render(0);
+    m_texture_sequence.Update(m_model.data);
+    m_model.Render(0);
     return 1;
 }
 
-static inline void SpawnPopParticle(const Vector3 &pos) {
-    Particle::System::NewSimple(kPopParticle, pos.x, pos.y, pos.z);
+static inline void spawn_pop_particle(const Vector3 &pos) {
+    Particle::System::new_simple(POP_PARTICLE, pos.x, pos.y, pos.z);
 }
 
 s32 daObj1UpLogo_c::Behavior() {
     Vector3 pos;
 
-    if (mDelay != 0)
+    if (m_delay != 0)
         return 1;
 
-    mSpeed.y += mVertAccel;
-    if (mSpeed.y < mTerminalVelocity)
-        mSpeed.y = mTerminalVelocity;
-    mPos.y += mSpeed.y;
+    m_speed.y += m_vert_accel;
+    if (m_speed.y < m_terminal_velocity)
+        m_speed.y = m_terminal_velocity;
+    m_pos.y += m_speed.y;
 
-    switch (mState) {
+    switch (m_state) {
     case 0:
-        if (mPos.y < mStartPos.y) {
-            mPos.y = mStartPos.y;
-            mSpeed.y = kBounceSpeed;
-            mState++;
+        if (m_pos.y < m_start_pos.y) {
+            m_pos.y = m_start_pos.y;
+            m_speed.y = BOUNCE_SPEED;
+            m_state++;
         }
         break;
     case 1:
-        if (mPos.y < mStartPos.y) {
-            SpawnPopParticle(mPos);
-            MarkForDestruction();
+        if (m_pos.y < m_start_pos.y) {
+            spawn_pop_particle(m_pos);
+            mark_for_destruction();
         }
         break;
     }
 
-    pos.x = mPos.x;
-    pos.y = mPos.y;
-    pos.z = mPos.z;
-    if (mOwnerUniqueID != 0) {
-        dActor_c *other = FindWithID(mOwnerUniqueID);
+    pos.x = m_pos.x;
+    pos.y = m_pos.y;
+    pos.z = m_pos.z;
+    if (m_owner_unique_id != 0) {
+        dActor_c *other = find_with_id(m_owner_unique_id);
         if (other != 0) {
-            Vector3 *otherPos = &other->mPos;
-            s32 otherY;
-            pos.x = otherPos->x;
-            pos.y = otherY = otherPos->y;
-            pos.z = otherPos->z;
-            pos.y = otherY + (mFollowOffsetY + (mPos.y - mStartPos.y));
+            Vector3 *other_pos = &other->m_pos;
+            s32 other_y;
+            pos.x = other_pos->x;
+            pos.y = other_y = other_pos->y;
+            pos.z = other_pos->z;
+            pos.y = other_y + (m_follow_offset_y + (m_pos.y - m_start_pos.y));
         }
     }
-    Matrix4x3_FromTranslation(&mModel.mat4x3, pos.x >> 3, pos.y >> 3, pos.z >> 3);
+    matrix4_x3_from_translation(&m_model.mat4x3, pos.x >> 3, pos.y >> 3, pos.z >> 3);
     return 1;
 }
 
-s32 daObj1UpLogo_c::InitResources() {
+s32 daObj1UpLogo_c::init_resources() {
     unsigned int count = param1;
-    unsigned short frame = (unsigned short)(count > kFrameCountCap ? kLastFrame : (count - 1));
-    dExtAnmTexPat_c::LoadFile(gBig1upNumberTextureSequenceFile);
-    if (mModel.SetFile(dExtSimpleModel_c::LoadFile(gBig1upNumberModelFile), 1, -1) == 0)
+    unsigned short frame = (unsigned short)(count > FRAME_COUNT_CAP ? LAST_FRAME : (count - 1));
+    dExtAnmTexPat_c::load_file(g_big1_up_number_texture_sequence_file);
+    if (m_model.set_file(dExtSimpleModel_c::load_file(g_big1_up_number_model_file), 1, -1) == 0)
         return 0;
-    dExtAnmTexPat_c::Prepare(*(BMD_File *)gBig1upNumberModelFile.filePtr,
-                             *(BTP_File *)gBig1upNumberTextureSequenceFile.filePtr);
-    mTextureSequence.SetFile(*(BTP_File *)gBig1upNumberTextureSequenceFile.filePtr, kBtpFlags, 0, frame);
-    mState = 0;
-    mStartPos.x = mPos.x;
-    mStartPos.y = mPos.y;
-    mStartPos.z = mPos.z;
-    mSpeed.y = kRiseSpeed;
-    mVertAccel = kGravity;
-    mTerminalVelocity = kTerminalSpeed;
-    mDelay = 0;
-    mOwnerUniqueID = 0;
-    mFollowOffsetY = 0;
+    dExtAnmTexPat_c::prepare(*(BMDFile *)g_big1_up_number_model_file.file_ptr,
+                             *(BTPFile *)g_big1_up_number_texture_sequence_file.file_ptr);
+    m_texture_sequence.set_file(*(BTPFile *)g_big1_up_number_texture_sequence_file.file_ptr, BTP_FLAGS, 0, frame);
+    m_state = 0;
+    m_start_pos.x = m_pos.x;
+    m_start_pos.y = m_pos.y;
+    m_start_pos.z = m_pos.z;
+    m_speed.y = RISE_SPEED;
+    m_vert_accel = kGravity;
+    m_terminal_velocity = TERMINAL_SPEED;
+    m_delay = 0;
+    m_owner_unique_id = 0;
+    m_follow_offset_y = 0;
     return 1;
 }
 
-daObj1UpLogo_c *daObj1UpLogo_c_classInit() {
+daObj1UpLogo_c *da_obj1_up_logo_c_class_init() {
     return new daObj1UpLogo_c();
 }
 
-extern "C" SpawnInfo<daObj1UpLogo_c> g_profile_OBJ_1UPLOGO = {
-    daObj1UpLogo_c_classInit,
+extern "C" SpawnInfo<daObj1UpLogo_c> g_profile_obj_1_uplogo = {
+    da_obj1_up_logo_c_class_init,
     0x014b,
     0x014d,
     ACTOR_UPDATE_MASK_STAR_CUTSCENE | ACTOR_UPDATE_MASK_TALK,
@@ -138,5 +138,5 @@ extern "C" SpawnInfo<daObj1UpLogo_c> g_profile_OBJ_1UPLOGO = {
     0,
 };
 
-ModelFile gBig1upNumberModelFile(ASSET_BIG_1UP_NUMBER_BMD);
-TexSeqFile gBig1upNumberTextureSequenceFile(ASSET_BIG_1UP_NUMBER_BTP);
+ModelFile g_big1_up_number_model_file(ASSET_BIG_1UP_NUMBER_BMD);
+TexSeqFile g_big1_up_number_texture_sequence_file(ASSET_BIG_1UP_NUMBER_BTP);

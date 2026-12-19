@@ -181,174 +181,174 @@
 #define ROUND_GAME_OVER 4
 
 extern "C" {
-extern void Hud_RenderSprite(OamAttr *a0, int a1, int a2, int a3, int a4);
-OamAttr sBomroomPenGateSprite0[5] = {
+extern void hud_render_sprite(OamAttr *a0, int a1, int a2, int a3, int a4);
+OamAttr s_bomroom_pen_gate_sprite0[5] = {
     {0x8000, 0x01fd, 0x101a, 0x0000}, {0x80f0, 0x01fd, 0x101a, 0x0000},
     {0x0010, 0x01fd, 0x105a, 0x0000}, {0x0018, 0x01fd, 0x105a, 0x0000},
     {0x0020, 0x01fd, 0x101b, 0xffff},
 };
-OamAttr sBomroomPenGateSprite1[10] = {
+OamAttr s_bomroom_pen_gate_sprite1[10] = {
     {0x00ef, 0x4000, 0x1094, 0x0000}, {0x80ef, 0x0010, 0x1096, 0x0000},
     {0x40ff, 0x0000, 0x10d4, 0x0000}, {0x00ff, 0x0010, 0x10d6, 0x0000},
     {0x0017, 0x4000, 0x10d7, 0x0000}, {0x8017, 0x0010, 0x10d9, 0x0000},
     {0x4007, 0x0000, 0x10f4, 0x0000}, {0x0007, 0x0010, 0x10f6, 0x0000},
     {0x400f, 0x0000, 0x10b7, 0x0000}, {0x000f, 0x0010, 0x10b9, 0xffff},
 };
-OamAttr sBomroomPenGateSprite2[8] = {
+OamAttr s_bomroom_pen_gate_sprite2[8] = {
     {0x000f, 0x4000, 0x1014, 0x0000}, {0x800f, 0x0010, 0x1016, 0x0000},
     {0x401f, 0x0000, 0x1054, 0x0000}, {0x001f, 0x0010, 0x1056, 0x0000},
     {0x00ef, 0x4000, 0x1014, 0x0000}, {0x80ef, 0x0010, 0x1016, 0x0000},
     {0x40ff, 0x0000, 0x1054, 0x0000}, {0x00ff, 0x0010, 0x1056, 0xffff},
 };
-OamAttr sBomroomPenGateSprite3[4] = {
+OamAttr s_bomroom_pen_gate_sprite3[4] = {
     {0x800f, 0x8000, 0x1017, 0x0000},
     {0x800f, 0x4010, 0x1019, 0x0000},
     {0x80e7, 0x8000, 0x1097, 0x0000},
     {0x80e7, 0x4010, 0x1099, 0xffff},
 };
-OamAttr sBomroomPenGateSprite4[8] = {
+OamAttr s_bomroom_pen_gate_sprite4[8] = {
     {0x8010, 0x01fd, 0x101a, 0x0000}, {0x80e0, 0x01fd, 0x101a, 0x0000},
     {0x0000, 0x01fd, 0x101b, 0x0000}, {0x0030, 0x01fd, 0x101b, 0x0000},
     {0x00f0, 0x01fd, 0x105a, 0x0000}, {0x00f8, 0x01fd, 0x105a, 0x0000},
     {0x0020, 0x01fd, 0x105a, 0x0000}, {0x0028, 0x01fd, 0x105a, 0xffff},
 };
-OamAttr sBomroomPenGateSprite5[5] = {
+OamAttr s_bomroom_pen_gate_sprite5[5] = {
     {0x8000, 0x01fb, 0x101a, 0x0000}, {0x0010, 0x01fb, 0x105a, 0x0000},
     {0x0018, 0x01fb, 0x105a, 0x0000}, {0x0020, 0x01fb, 0x101b, 0x0000},
     {0x80f0, 0x01fb, 0x101a, 0xffff},
 };
-OamAttr sBomroomPenGateSprite6[6] = {
+OamAttr s_bomroom_pen_gate_sprite6[6] = {
     {0x80ef, 0x91f0, 0x1094, 0x0000}, {0x80ef, 0x51e8, 0x1096, 0x0000},
     {0x000f, 0x51f0, 0x10b7, 0x0000}, {0x800f, 0x11e8, 0x10b9, 0x0000},
     {0x401f, 0x11f0, 0x10f7, 0x0000}, {0x001f, 0x11e8, 0x10f9, 0xffff},
 };
-OamAttr sBomroomPenGateSprite7[8] = {
+OamAttr s_bomroom_pen_gate_sprite7[8] = {
     {0x000f, 0x51f0, 0x1014, 0x0000}, {0x800f, 0x11e8, 0x1016, 0x0000},
     {0x401f, 0x11f0, 0x1054, 0x0000}, {0x001f, 0x11e8, 0x1056, 0x0000},
     {0x00ef, 0x51f0, 0x1014, 0x0000}, {0x80ef, 0x11e8, 0x1016, 0x0000},
     {0x40ff, 0x11f0, 0x1054, 0x0000}, {0x00ff, 0x11e8, 0x1056, 0xffff},
 };
-OamAttr sBomroomPenGateSprite8[4] = {
+OamAttr s_bomroom_pen_gate_sprite8[4] = {
     {0x80e7, 0x91f0, 0x1097, 0x0000},
     {0x80e7, 0x51e8, 0x1099, 0x0000},
     {0x800f, 0x91f0, 0x1017, 0x0000},
     {0x800f, 0x51e8, 0x1019, 0xffff},
 };
-OamAttr sBomroomPenGateSprite9[8] = {
+OamAttr s_bomroom_pen_gate_sprite9[8] = {
     {0x8010, 0x01fb, 0x101a, 0x0000}, {0x0020, 0x01fb, 0x105a, 0x0000},
     {0x0028, 0x01fb, 0x105a, 0x0000}, {0x0030, 0x01fb, 0x101b, 0x0000},
     {0x80e0, 0x01fb, 0x101a, 0x0000}, {0x00f0, 0x01fb, 0x105a, 0x0000},
     {0x00f8, 0x01fb, 0x105a, 0x0000}, {0x0000, 0x01fb, 0x101b, 0xffff},
 };
-OamAttr *sBomroomPenGateSprites[] = {
-    sBomroomPenGateSprite0, sBomroomPenGateSprite1, sBomroomPenGateSprite2, sBomroomPenGateSprite3,
-    sBomroomPenGateSprite4, sBomroomPenGateSprite5, sBomroomPenGateSprite6, sBomroomPenGateSprite7,
-    sBomroomPenGateSprite8, sBomroomPenGateSprite9,
+OamAttr *s_bomroom_pen_gate_sprites[] = {
+    s_bomroom_pen_gate_sprite0, s_bomroom_pen_gate_sprite1, s_bomroom_pen_gate_sprite2, s_bomroom_pen_gate_sprite3,
+    s_bomroom_pen_gate_sprite4, s_bomroom_pen_gate_sprite5, s_bomroom_pen_gate_sprite6, s_bomroom_pen_gate_sprite7,
+    s_bomroom_pen_gate_sprite8, s_bomroom_pen_gate_sprite9,
 };
-extern const int sBomroomMarkerY[2] = {16, 180};
-extern const int sBomroomPenGateX[2] = {0, 256};
-extern const int sBomroomHatchPanelY[2] = {8, 184};
-extern const int sBomroomHatchPanelX[2] = {128, 128};
-extern const int sBomroomPenGateY[2] = {80, 80};
-extern const u16 sBomroomSpawnDelays[16] = {
+extern const int s_bomroom_marker_y[2] = {16, 180};
+extern const int s_bomroom_pen_gate_x[2] = {0, 256};
+extern const int s_bomroom_hatch_panel_y[2] = {8, 184};
+extern const int s_bomroom_hatch_panel_x[2] = {128, 128};
+extern const int s_bomroom_pen_gate_y[2] = {80, 80};
+extern const u16 s_bomroom_spawn_delays[16] = {
     96, 96, 96, 72, 48, 96, 72, 72, 96, 32, 96, 72, 96, 96, 96, 96,
 };
-OamAttr sBomroomHatchPanelSprite0[6] = {
+OamAttr s_bomroom_hatch_panel_sprite0[6] = {
     {0x00fb, 0x01f8, 0x101c, 0x0000}, {0x00fb, 0x01f0, 0x101c, 0x0000},
     {0x00fb, 0x01e8, 0x101c, 0x0000}, {0x00fb, 0x0000, 0x101c, 0x0000},
     {0x00fb, 0x0008, 0x101c, 0x0000}, {0x00fb, 0x0010, 0x101c, 0xffff},
 };
-OamAttr sBomroomHatchPanelSprite1[4] = {
+OamAttr s_bomroom_hatch_panel_sprite1[4] = {
     {0x40f8, 0x01e7, 0x1097, 0x0000},
     {0x00f8, 0x01f7, 0x1099, 0x0000},
     {0x40f8, 0x1009, 0x1097, 0x0000},
     {0x00f8, 0x1001, 0x1099, 0xffff},
 };
-OamAttr sBomroomHatchPanelSprite2[4] = {
+OamAttr s_bomroom_hatch_panel_sprite2[4] = {
     {0x80f0, 0x01e4, 0x101a, 0x0000},
     {0x80f0, 0x0014, 0x101a, 0x0000},
     {0x40f8, 0x01f0, 0x003c, 0x0000},
     {0x40f8, 0x0000, 0x003d, 0xffff},
 };
-OamAttr sBomroomHatchPanelSprite3[6] = {
+OamAttr s_bomroom_hatch_panel_sprite3[6] = {
     {0x40f8, 0x0018, 0x1097, 0x0000}, {0x00f8, 0x0028, 0x1099, 0x0000},
     {0x40f8, 0x11d8, 0x1097, 0x0000}, {0x00f8, 0x11d0, 0x1099, 0x0000},
     {0x40f8, 0x01f0, 0x005c, 0x0000}, {0x40f8, 0x0000, 0x005d, 0xffff},
 };
-OamAttr sBomroomHatchPanelSprite4[6] = {
+OamAttr s_bomroom_hatch_panel_sprite4[6] = {
     {0x00fb, 0x01e0, 0x101c, 0x0000}, {0x00fb, 0x01d8, 0x101c, 0x0000},
     {0x00fb, 0x01d0, 0x101c, 0x0000}, {0x00fb, 0x0018, 0x101c, 0x0000},
     {0x00fb, 0x0020, 0x101c, 0x0000}, {0x00fb, 0x0028, 0x101c, 0xffff},
 };
-OamAttr *sBomroomHatchPanelSprites[] = {
-    sBomroomHatchPanelSprite0, sBomroomHatchPanelSprite1, sBomroomHatchPanelSprite2,
-    sBomroomHatchPanelSprite3, sBomroomHatchPanelSprite4,
+OamAttr *s_bomroom_hatch_panel_sprites[] = {
+    s_bomroom_hatch_panel_sprite0, s_bomroom_hatch_panel_sprite1, s_bomroom_hatch_panel_sprite2,
+    s_bomroom_hatch_panel_sprite3, s_bomroom_hatch_panel_sprite4,
 };
-OamAttr sBomroomTopDoorSprite0[8] = {
+OamAttr s_bomroom_top_door_sprite0[8] = {
     {0x00f4, 0x41e8, 0x1014, 0x0000}, {0x80f4, 0x01f8, 0x1016, 0x0000},
     {0x4004, 0x01e8, 0x1054, 0x0000}, {0x0004, 0x01f8, 0x1056, 0x0000},
     {0x00f4, 0x5008, 0x1014, 0x0000}, {0x80f4, 0x1000, 0x1016, 0x0000},
     {0x4004, 0x1008, 0x1054, 0x0000}, {0x0004, 0x1000, 0x1056, 0xffff},
 };
-OamAttr sBomroomTopDoorSprite1[2] = {
+OamAttr s_bomroom_top_door_sprite1[2] = {
     {0x80f4, 0x81e8, 0x1017, 0x0000},
     {0x80f4, 0x9008, 0x1017, 0xffff},
 };
-OamAttr sBomroomTopDoorSprite2[4] = {
+OamAttr s_bomroom_top_door_sprite2[4] = {
     {0x80f4, 0x41e5, 0x101f, 0x0000},
     {0x80f4, 0x4013, 0x101f, 0x0000},
     {0x0014, 0x01e5, 0x107a, 0x0000},
     {0x0014, 0x0013, 0x107a, 0xffff},
 };
-OamAttr sBomroomTopDoorSprite3[4] = {
+OamAttr s_bomroom_top_door_sprite3[4] = {
     {0x80f4, 0x8017, 0x1017, 0x0000},
     {0x80f4, 0x4027, 0x1019, 0x0000},
     {0x80f4, 0x91d9, 0x1017, 0x0000},
     {0x80f4, 0x51d1, 0x1019, 0xffff},
 };
-OamAttr sBomroomTopDoorSprite4[8] = {
+OamAttr s_bomroom_top_door_sprite4[8] = {
     {0x00f4, 0x4018, 0x1014, 0x0000}, {0x80f4, 0x0028, 0x1016, 0x0000},
     {0x4004, 0x0018, 0x1054, 0x0000}, {0x0004, 0x0028, 0x1056, 0x0000},
     {0x00f4, 0x51d8, 0x1014, 0x0000}, {0x80f4, 0x11d0, 0x1016, 0x0000},
     {0x4004, 0x11d8, 0x1054, 0x0000}, {0x0004, 0x11d0, 0x1056, 0xffff},
 };
-OamAttr *sBomroomTopDoorSprites[] = {
-    sBomroomTopDoorSprite0, sBomroomTopDoorSprite1, sBomroomTopDoorSprite2,
-    sBomroomTopDoorSprite3, sBomroomTopDoorSprite4,
+OamAttr *s_bomroom_top_door_sprites[] = {
+    s_bomroom_top_door_sprite0, s_bomroom_top_door_sprite1, s_bomroom_top_door_sprite2,
+    s_bomroom_top_door_sprite3, s_bomroom_top_door_sprite4,
 };
 
-extern unsigned char *sBomroomBombFrameTimes[];
-extern unsigned char sBomroomBombFrameCounts[];
-extern void Mg_RenderSpriteBoth(OamAttr *a0, int a1, int a2, int a3, int a4);
-extern unsigned char *sBomroomBombSprites[];
-extern unsigned char *sBomroomBombLitSprites[];
-extern "C" char sBomroomBombsSprite0[];
-extern "C" char sBomroomBombsSprite1[];
-extern "C" char sBomroomBombsSprite2[];
-extern "C" char sBomroomBombsSprite3[];
-extern "C" char sBomroomBombsSprite4[];
-extern "C" char sBomroomBombsSprite5[];
-extern "C" char sBomroomBombsSprite6[];
-extern "C" char sBomroomBombsSprite7[];
-extern "C" char sBomroomBombsSprite8[];
-extern "C" char sBomroomBombsSprite9[];
-extern "C" char sBomroomBombsSprite10[];
-extern "C" char sBomroomBombsSprite11[];
-extern "C" char sBomroomBombsSprite12[];
-extern "C" char sBomroomBombsSprite13[];
-extern "C" char sBomroomBombsSprite14[];
-extern "C" char sBomroomBombsSprite15[];
-extern "C" char sBomroomBombsSprite16[];
-extern "C" char sBomroomBombsSprite17[];
-extern "C" char sBomroomBombsSprite18[];
-extern "C" char sBomroomBombsSprite19[];
-extern "C" char sBomroomBombsSprite20[];
-extern "C" char sBomroomBombsSprite21[];
-extern "C" char sBomroomBombsSprite22[];
-extern "C" char sBomroomBombsSprite23[];
-extern OamAttr *sBomroomBombsSprites[];
-extern void RenderOamMainScreen(OamAttr *a0, int a1, int a2, int a3, int a4);
-OamAttr sBomroomRoundOverSprite0[21] = {
+extern unsigned char *s_bomroom_bomb_frame_times[];
+extern unsigned char s_bomroom_bomb_frame_counts[];
+extern void mg_render_sprite_both(OamAttr *a0, int a1, int a2, int a3, int a4);
+extern unsigned char *s_bomroom_bomb_sprites[];
+extern unsigned char *s_bomroom_bomb_lit_sprites[];
+extern "C" char s_bomroom_bombs_sprite0[];
+extern "C" char s_bomroom_bombs_sprite1[];
+extern "C" char s_bomroom_bombs_sprite2[];
+extern "C" char s_bomroom_bombs_sprite3[];
+extern "C" char s_bomroom_bombs_sprite4[];
+extern "C" char s_bomroom_bombs_sprite5[];
+extern "C" char s_bomroom_bombs_sprite6[];
+extern "C" char s_bomroom_bombs_sprite7[];
+extern "C" char s_bomroom_bombs_sprite8[];
+extern "C" char s_bomroom_bombs_sprite9[];
+extern "C" char s_bomroom_bombs_sprite10[];
+extern "C" char s_bomroom_bombs_sprite11[];
+extern "C" char s_bomroom_bombs_sprite12[];
+extern "C" char s_bomroom_bombs_sprite13[];
+extern "C" char s_bomroom_bombs_sprite14[];
+extern "C" char s_bomroom_bombs_sprite15[];
+extern "C" char s_bomroom_bombs_sprite16[];
+extern "C" char s_bomroom_bombs_sprite17[];
+extern "C" char s_bomroom_bombs_sprite18[];
+extern "C" char s_bomroom_bombs_sprite19[];
+extern "C" char s_bomroom_bombs_sprite20[];
+extern "C" char s_bomroom_bombs_sprite21[];
+extern "C" char s_bomroom_bombs_sprite22[];
+extern "C" char s_bomroom_bombs_sprite23[];
+extern OamAttr *s_bomroom_bombs_sprites[];
+extern void render_oam_main_screen(OamAttr *a0, int a1, int a2, int a3, int a4);
+OamAttr s_bomroom_round_over_sprite0[21] = {
     {0x00f8, 0x01f8, 0x011d, 0x0000}, {0x00f8, 0x01f0, 0x011d, 0x0000},
     {0x00f8, 0x01e8, 0x011d, 0x0000}, {0x00f8, 0x01e0, 0x011d, 0x0000},
     {0x00f8, 0x01d8, 0x011d, 0x0000}, {0x00f8, 0x01d0, 0x011d, 0x0000},
@@ -361,66 +361,66 @@ OamAttr sBomroomRoundOverSprite0[21] = {
     {0x00f8, 0x0000, 0x011d, 0x0000}, {0x00f8, 0x01f8, 0x011d, 0x0000},
     {0x00f8, 0x0048, 0x011d, 0xffff},
 };
-OamAttr *sBomroomRoundOverSprites = sBomroomRoundOverSprite0;
-OamAttr sBomroomMarkerPlainSprite0[8] = {
+OamAttr *s_bomroom_round_over_sprites = s_bomroom_round_over_sprite0;
+OamAttr s_bomroom_marker_plain_sprite0[8] = {
     {0x00f0, 0x41f0, 0x0110, 0x0000}, {0x4000, 0x01f0, 0x0150, 0x0000},
     {0x80f0, 0x0000, 0x0111, 0x0000}, {0x0000, 0x0000, 0x0151, 0x0000},
     {0x80f0, 0x0008, 0x0112, 0x0000}, {0x0000, 0x0008, 0x0152, 0x0000},
     {0x80f8, 0x0010, 0x0133, 0x0000}, {0x00f0, 0x0010, 0x0154, 0xffff},
 };
-OamAttr sBomroomMarkerPlainSprite1[8] = {
+OamAttr s_bomroom_marker_plain_sprite1[8] = {
     {0x00f0, 0x41f0, 0x0114, 0x0000}, {0x80f0, 0x0000, 0x0115, 0x0000},
     {0x80f0, 0x0008, 0x0116, 0x0000}, {0x4000, 0x01f0, 0x0150, 0x0000},
     {0x4000, 0x0000, 0x0151, 0x0000}, {0x0000, 0x0010, 0x0153, 0x0000},
     {0x00f8, 0x0010, 0x0133, 0x0000}, {0x00f0, 0x0010, 0x0154, 0xffff},
 };
-OamAttr sBomroomMarkerPlainSprite2[7] = {
+OamAttr s_bomroom_marker_plain_sprite2[7] = {
     {0x00f0, 0x41f0, 0x0117, 0x0000}, {0x00f0, 0x4000, 0x0118, 0x0000},
     {0x4000, 0x01f0, 0x0150, 0x0000}, {0x4000, 0x0000, 0x0151, 0x0000},
     {0x0000, 0x0010, 0x0153, 0x0000}, {0x00f8, 0x0010, 0x0133, 0x0000},
     {0x00f0, 0x0010, 0x0154, 0xffff},
 };
-OamAttr sBomroomMarkerPlainSprite3[7] = {
+OamAttr s_bomroom_marker_plain_sprite3[7] = {
     {0x00f0, 0x41f0, 0x011a, 0x0000}, {0x00f0, 0x4000, 0x011b, 0x0000},
     {0x4000, 0x01f0, 0x0150, 0x0000}, {0x4000, 0x0000, 0x0151, 0x0000},
     {0x0000, 0x0010, 0x0153, 0x0000}, {0x00f8, 0x0010, 0x0133, 0x0000},
     {0x00f0, 0x0010, 0x0154, 0xffff},
 };
-OamAttr *sBomroomMarkerPlainSprites[] = {sBomroomMarkerPlainSprite0, sBomroomMarkerPlainSprite1,
-                                         sBomroomMarkerPlainSprite2, sBomroomMarkerPlainSprite3};
-OamAttr sBomroomMarkerLitSprite0[3] = {
+OamAttr *s_bomroom_marker_plain_sprites[] = {s_bomroom_marker_plain_sprite0, s_bomroom_marker_plain_sprite1,
+                                         s_bomroom_marker_plain_sprite2, s_bomroom_marker_plain_sprite3};
+OamAttr s_bomroom_marker_lit_sprite0[3] = {
     {0x40fc, 0x21f0, 0x0134, 0x0000},
     {0x40fc, 0x2000, 0x0135, 0x0000},
     {0x00fc, 0x0010, 0x0113, 0xffff},
 };
-OamAttr sBomroomMarkerLitSprite1[3] = {
+OamAttr s_bomroom_marker_lit_sprite1[3] = {
     {0x40fc, 0x21f0, 0x0137, 0x0000},
     {0x40fc, 0x2000, 0x0138, 0x0000},
     {0x00fc, 0x0010, 0x0113, 0xffff},
 };
-OamAttr sBomroomMarkerLitSprite2[3] = {
+OamAttr s_bomroom_marker_lit_sprite2[3] = {
     {0x40fc, 0x21f0, 0x013a, 0x0000},
     {0x40fc, 0x2000, 0x013b, 0x0000},
     {0x00fc, 0x0010, 0x0113, 0xffff},
 };
-OamAttr sBomroomMarkerLitSprite3[3] = {
+OamAttr s_bomroom_marker_lit_sprite3[3] = {
     {0x40fc, 0x21f0, 0x0130, 0x0000},
     {0x40fc, 0x2000, 0x0131, 0x0000},
     {0x00fc, 0x0010, 0x0113, 0xffff},
 };
-OamAttr *sBomroomMarkerLitSprites[] = {sBomroomMarkerLitSprite0, sBomroomMarkerLitSprite1,
-                                       sBomroomMarkerLitSprite2, sBomroomMarkerLitSprite3};
-extern int Mg_GetSubmittedScore(void);
-extern void *LoadFile(int handle);
-extern void DecompressLZ16(void *src, void *dst);
+OamAttr *s_bomroom_marker_lit_sprites[] = {s_bomroom_marker_lit_sprite0, s_bomroom_marker_lit_sprite1,
+                                       s_bomroom_marker_lit_sprite2, s_bomroom_marker_lit_sprite3};
+extern int mg_get_submitted_score(void);
+extern void *load_file(int handle);
+extern void decompress_lz16(void *src, void *dst);
 
-extern u8 gMainScreenLayers;
-extern u8 gSubScreenLayers;
+extern u8 g_main_screen_layers;
+extern u8 g_sub_screen_layers;
 }
-extern int ScreenXToPan(int a);
-extern int Sound_KeepLoopingWithTrackParams(int a, int b, int c, int d, int e, int f, int g, short h);
+extern int screen_x_to_pan(int a);
+extern int sound_keep_looping_with_track_params(int a, int b, int c, int d, int e, int f, int g, short h);
 
-enum dScMgBomroom_c_AssetId {
+enum DScMgBomroomCAssetId {
     ASSET_D_2D_BLUE_SHADOW_NSC_BIN = 0x0002,
     ASSET_D_2D_ELEVATOR_NSC_BIN = 0x0003,
     ASSET_D_2D_LIGHT_UP_NSC_BIN = 0x0007,
@@ -432,15 +432,15 @@ enum dScMgBomroom_c_AssetId {
     ASSET_D_2D_MG_BOMROOM_NCL_BIN = 0x00b6,
 };
 
-#define BOMROOM_RAND(n) (((((u32)RandomIntInternal(&gMinigameRng.value) >> 16) & 0x7fff) * (n)) >> 15)
+#define BOMROOM_RAND(n) (((((u32)random_int_internal(&g_minigame_rng.value) >> 16) & 0x7fff) * (n)) >> 15)
 
 typedef void (dScMgBomroom_c::*PMF)(int);
-typedef void (dScMgBomroom_c::*PMFv)();
+typedef void (dScMgBomroom_c::*pm_fv)();
 
-static inline void SetSceneLevel(dScMgBase_c *scene, u32 level) {
-    scene->mLevel = level;
-    if (scene->mLevel > BOMROOM_MAX_LEVEL)
-        scene->mLevel = BOMROOM_MAX_LEVEL;
+static inline void set_scene_level(dScMgBase_c *scene, u32 level) {
+    scene->m_level = level;
+    if (scene->m_level > BOMROOM_MAX_LEVEL)
+        scene->m_level = BOMROOM_MAX_LEVEL;
 }
 
 #pragma defer_codegen off
@@ -449,18 +449,18 @@ dScMgBomroom_c::~dScMgBomroom_c()
 {
 }
 
-void dScMgBomroom_c::DrawRoundOver() {
-    if (mRoundOver == 0)
+void dScMgBomroom_c::draw_round_over() {
+    if (m_round_over == 0)
         return;
-    RenderOamMainScreen(sBomroomRoundOverSprites, BOMROOM_ROUND_OVER_X, BOMROOM_ROUND_OVER_Y, -1, 1);
+    render_oam_main_screen(s_bomroom_round_over_sprites, BOMROOM_ROUND_OVER_X, BOMROOM_ROUND_OVER_Y, -1, 1);
 }
 
-void dScMgBomroom_c::SetRoundOver() {
-    mRoundOver = 1;
+void dScMgBomroom_c::set_round_over() {
+    m_round_over = 1;
 }
 
-void dScMgBomroom_c::UpdateBg2Lift() {
-    u8 state = mBg2State;
+void dScMgBomroom_c::update_bg2_lift() {
+    u8 state = m_bg2_state;
 
     if (state == BG2_LIFT_IDLE) {
         return;
@@ -469,18 +469,18 @@ void dScMgBomroom_c::UpdateBg2Lift() {
     if (state == BG2_LIFT_RAISE) {
         s32 v;
         s32 shifted;
-        mBg2Y += BG2_LIFT_SPEED;
-        v = mBg2Y;
+        m_bg2_y += BG2_LIFT_SPEED;
+        v = m_bg2_y;
         shifted = v >> 0xc;
         if (shifted >= BG2_LIFT_TOP) {
-            mBg2Y = (BG2_LIFT_TOP << 12);
-            mBg2State = BG2_LIFT_HOLD;
+            m_bg2_y = (BG2_LIFT_TOP << 12);
+            m_bg2_state = BG2_LIFT_HOLD;
             shifted = BG2_LIFT_TOP;
-            mBg2Hold = shifted;
-            Sound::PlayBank2_2D(NCS_SE_MGS_ELEVAT1);
-            HideExplodedBombs();
+            m_bg2_hold = shifted;
+            Sound::play_bank2_2_d(NCS_SE_MGS_ELEVAT1);
+            hide_exploded_bombs();
         }
-        SetBg2Offset(0, shifted);
+        set_bg2_offset(0, shifted);
         return;
     }
 
@@ -488,489 +488,489 @@ void dScMgBomroom_c::UpdateBg2Lift() {
         return;
     }
 
-    if (mBg2Hold != 0) {
-        mBg2Hold -= 1;
-        if (mBg2Hold != 0) {
+    if (m_bg2_hold != 0) {
+        m_bg2_hold -= 1;
+        if (m_bg2_hold != 0) {
             return;
         }
-        Sound::PlayBank2_2D(NCS_SE_MGS_ELEVAT2);
+        Sound::play_bank2_2_d(NCS_SE_MGS_ELEVAT2);
         return;
     }
 
     {
         s32 v;
         s32 shifted;
-        mBg2Y -= BG2_LIFT_SPEED;
-        v = mBg2Y;
+        m_bg2_y -= BG2_LIFT_SPEED;
+        v = m_bg2_y;
         shifted = v >> 0xc;
         if (shifted <= 0) {
             shifted = 0;
-            mBg2Y = 0;
-            mBg2State = BG2_LIFT_IDLE;
-            Sound::PlayBank2_2D(NCS_SE_MGS_ELEVAT1);
+            m_bg2_y = 0;
+            m_bg2_state = BG2_LIFT_IDLE;
+            Sound::play_bank2_2_d(NCS_SE_MGS_ELEVAT1);
         }
-        SetBg2Offset(0, shifted);
+        set_bg2_offset(0, shifted);
     }
 }
 
-void dScMgBomroom_c::ResetBg2Lift() {
-    mBg2Y = 0;
-    mBg2State = BG2_LIFT_IDLE;
-    mBg2Hold = 0;
-    SetBg2Offset(0, 0);
+void dScMgBomroom_c::reset_bg2_lift() {
+    m_bg2_y = 0;
+    m_bg2_state = BG2_LIFT_IDLE;
+    m_bg2_hold = 0;
+    set_bg2_offset(0, 0);
 }
 
-void dScMgBomroom_c::Marker_DrawAll() {
+void dScMgBomroom_c::marker_draw_all() {
     int i;
     for (i = 0; i < BOMROOM_NUM_MARKERS; i++) {
-        if (mMarkers[i].gate != 0) {
-            int xv = mMarkers[i].x;
-            int yv = mMarkers[i].y;
-            int idx = mMarkers[i].idx;
+        if (m_markers[i].gate != 0) {
+            int xv = m_markers[i].x;
+            int yv = m_markers[i].y;
+            int idx = m_markers[i].idx;
             int sx = xv >> 12;
             int sy = yv >> 12;
-            Hud_RenderSprite((i != 0) ? sBomroomMarkerLitSprites[idx]
-                                      : sBomroomMarkerPlainSprites[idx],
+            hud_render_sprite((i != 0) ? s_bomroom_marker_lit_sprites[idx]
+                                      : s_bomroom_marker_plain_sprites[idx],
                              sx, sy, -1, 1);
         }
     }
 }
 
-void dScMgBomroom_c::Marker_UpdateAll() {
+void dScMgBomroom_c::marker_update_all() {
     int i;
     for (i = 0; i < BOMROOM_NUM_MARKERS; i++) {
-        if (mMarkers[i].state) {
-            mMarkers[i].timer = mMarkers[i].timer + 1;
-            if (mMarkers[i].timer >= MARKER_TICKS) {
-                mMarkers[i].timer = 0;
-                mMarkers[i].idx = mMarkers[i].idx + 1;
-                mMarkers[i].idx = mMarkers[i].idx & MARKER_FRAME_MASK;
+        if (m_markers[i].state) {
+            m_markers[i].timer = m_markers[i].timer + 1;
+            if (m_markers[i].timer >= MARKER_TICKS) {
+                m_markers[i].timer = 0;
+                m_markers[i].idx = m_markers[i].idx + 1;
+                m_markers[i].idx = m_markers[i].idx & MARKER_FRAME_MASK;
             }
         }
     }
 }
 
-void dScMgBomroom_c::Marker_Show(int idx) {
-    mMarkers[idx].state = 1;
-    mMarkers[idx].gate = 1;
-    mMarkers[idx].x = FX32_CONST(128);
-    mMarkers[idx].y = sBomroomMarkerY[idx] << 12;
-    mMarkers[idx].timer = 0;
-    mMarkers[idx].idx = 0;
+void dScMgBomroom_c::marker_show(int idx) {
+    m_markers[idx].state = 1;
+    m_markers[idx].gate = 1;
+    m_markers[idx].x = FX32_CONST(128);
+    m_markers[idx].y = s_bomroom_marker_y[idx] << 12;
+    m_markers[idx].timer = 0;
+    m_markers[idx].idx = 0;
 }
 
-void dScMgBomroom_c::Marker_HideAll() {
+void dScMgBomroom_c::marker_hide_all() {
     int slot;
     for (slot = 0; slot < BOMROOM_NUM_MARKERS; slot++) {
-        mMarkers[slot].state = 0;
-        mMarkers[slot].gate = 0;
+        m_markers[slot].state = 0;
+        m_markers[slot].gate = 0;
     }
 }
 
-void Bomroom_DrawScore(void)
+void bomroom_draw_score(void)
 {
-    Mg_DrawTopRightCounter(Mg_GetSubmittedScore(), 4 );
+    mg_draw_top_right_counter(mg_get_submitted_score(), 4 );
 }
 
-void dScMgBomroom_c::TopDoor_Close() {
-    mTopDoor[0].state = TOP_DOOR_CLOSING;
-    Sound::PlayBank2_2D(NCS_SE_MGS_DOORCLS);
+void dScMgBomroom_c::top_door_close() {
+    m_top_door[0].state = TOP_DOOR_CLOSING;
+    Sound::play_bank2_2_d(NCS_SE_MGS_DOORCLS);
 }
 
-void dScMgBomroom_c::TopDoor_Open() {
-    mTopDoor[0].state = TOP_DOOR_OPENING;
-    Sound::PlayBank2_2D(NCS_SE_MGS_DOOROPN);
+void dScMgBomroom_c::top_door_open() {
+    m_top_door[0].state = TOP_DOOR_OPENING;
+    Sound::play_bank2_2_d(NCS_SE_MGS_DOOROPN);
 }
 
-void dScMgBomroom_c::TopDoor_Draw() {
-    if (mTopDoor[0].level == 0)
+void dScMgBomroom_c::top_door_draw() {
+    if (m_top_door[0].level == 0)
         return;
-    RenderOamMainScreen(sBomroomTopDoorSprites[mTopDoor[0].idx], mTopDoor[0].x >> 0xc,
-                        mTopDoor[0].y >> 0xc, -1, 2);
+    render_oam_main_screen(s_bomroom_top_door_sprites[m_top_door[0].idx], m_top_door[0].x >> 0xc,
+                        m_top_door[0].y >> 0xc, -1, 2);
 }
 
-void dScMgBomroom_c::TopDoor_StateClosing(int index) {
-    if (mTopDoor[index].idx != 0) {
-        mTopDoor[index].timer++;
-        if (mTopDoor[index].timer < TOP_DOOR_TICKS)
+void dScMgBomroom_c::top_door_state_closing(int index) {
+    if (m_top_door[index].idx != 0) {
+        m_top_door[index].timer++;
+        if (m_top_door[index].timer < TOP_DOOR_TICKS)
             return;
-        mTopDoor[index].timer = 0;
-        mTopDoor[index].idx--;
+        m_top_door[index].timer = 0;
+        m_top_door[index].idx--;
     } else {
-        mTopDoor[index].state = TOP_DOOR_SHUT;
+        m_top_door[index].state = TOP_DOOR_SHUT;
     }
 }
 
-void dScMgBomroom_c::TopDoor_StateOpen(int index) {}
+void dScMgBomroom_c::top_door_state_open(int index) {}
 
-void dScMgBomroom_c::TopDoor_StateOpening(int index) {
-    if (mTopDoor[index].idx >= TOP_DOOR_LAST_FRAME) {
-        mTopDoor[index].idx = TOP_DOOR_LAST_FRAME;
-        mTopDoor[index].state = TOP_DOOR_OPEN;
+void dScMgBomroom_c::top_door_state_opening(int index) {
+    if (m_top_door[index].idx >= TOP_DOOR_LAST_FRAME) {
+        m_top_door[index].idx = TOP_DOOR_LAST_FRAME;
+        m_top_door[index].state = TOP_DOOR_OPEN;
         return;
     }
-    mTopDoor[index].timer++;
-    if (mTopDoor[index].timer < TOP_DOOR_TICKS) {
+    m_top_door[index].timer++;
+    if (m_top_door[index].timer < TOP_DOOR_TICKS) {
         return;
     }
-    mTopDoor[index].timer = 0;
-    mTopDoor[index].idx++;
-    if (mTopDoor[index].idx >= TOP_DOOR_LAST_FRAME) {
-        mTopDoor[index].idx = TOP_DOOR_LAST_FRAME;
-        mTopDoor[index].state = TOP_DOOR_OPEN;
+    m_top_door[index].timer = 0;
+    m_top_door[index].idx++;
+    if (m_top_door[index].idx >= TOP_DOOR_LAST_FRAME) {
+        m_top_door[index].idx = TOP_DOOR_LAST_FRAME;
+        m_top_door[index].state = TOP_DOOR_OPEN;
     }
 }
 
-void dScMgBomroom_c::TopDoor_StateShut(int index) {
-    mTopDoor[index].timer = 0;
+void dScMgBomroom_c::top_door_state_shut(int index) {
+    m_top_door[index].timer = 0;
 }
 
-extern "C" PMF sBomroomTopDoorStateTable[];
-void dScMgBomroom_c::TopDoor_Update() {
-    if (!mTopDoor[0].gate)
+extern "C" PMF s_bomroom_top_door_state_table[];
+void dScMgBomroom_c::top_door_update() {
+    if (!m_top_door[0].gate)
         return;
-    (this->*sBomroomTopDoorStateTable[mTopDoor[0].state])(0);
+    (this->*s_bomroom_top_door_state_table[m_top_door[0].state])(0);
 }
 
-void dScMgBomroom_c::TopDoor_Show() {
-    mTopDoor[0].gate = 1;
-    mTopDoor[0].state = TOP_DOOR_SHUT;
-    mTopDoor[0].idx = 0;
-    mTopDoor[0].level = 1;
-    mTopDoor[0].timer = 0;
-    mTopDoor[0].x = FX32_CONST(128);
-    mTopDoor[0].y = FX32_CONST(8);
+void dScMgBomroom_c::top_door_show() {
+    m_top_door[0].gate = 1;
+    m_top_door[0].state = TOP_DOOR_SHUT;
+    m_top_door[0].idx = 0;
+    m_top_door[0].level = 1;
+    m_top_door[0].timer = 0;
+    m_top_door[0].x = FX32_CONST(128);
+    m_top_door[0].y = FX32_CONST(8);
 }
 
-void dScMgBomroom_c::TopDoor_Hide() {
-    mTopDoor[0].gate = 0;
-    mTopDoor[0].level = 0;
+void dScMgBomroom_c::top_door_hide() {
+    m_top_door[0].gate = 0;
+    m_top_door[0].level = 0;
 }
 
-void dScMgBomroom_c::PenGate_DrawAll() {
+void dScMgBomroom_c::pen_gate_draw_all() {
     int i;
     for (i = 0; i < BOMROOM_NUM_PEN_GATES; i++) {
-        int xv = mPenGates[i].x >> 12;
-        int yv = mPenGates[i].y >> 12;
-        int k = mPenGates[i].level;
+        int xv = m_pen_gates[i].x >> 12;
+        int yv = m_pen_gates[i].y >> 12;
+        int k = m_pen_gates[i].level;
         if (i != 0) k += PEN_GATE_SPRITES_PER_COLOR;
-        Hud_RenderSprite(sBomroomPenGateSprites[k], xv, yv, -1, -1);
+        hud_render_sprite(s_bomroom_pen_gate_sprites[k], xv, yv, -1, -1);
     }
 }
 
-void dScMgBomroom_c::PenGate_StateClosing(int index) {
-    if (mPenGates[index].level != 0) {
-        mPenGates[index].timer++;
-        if (mPenGates[index].timer < PEN_GATE_CLOSE_TICKS)
+void dScMgBomroom_c::pen_gate_state_closing(int index) {
+    if (m_pen_gates[index].level != 0) {
+        m_pen_gates[index].timer++;
+        if (m_pen_gates[index].timer < PEN_GATE_CLOSE_TICKS)
             return;
-        mPenGates[index].timer = 0;
-        mPenGates[index].level--;
+        m_pen_gates[index].timer = 0;
+        m_pen_gates[index].level--;
     } else {
-        mPenGates[index].state = PEN_GATE_SHUT;
+        m_pen_gates[index].state = PEN_GATE_SHUT;
     }
 }
 
-void dScMgBomroom_c::PenGate_StateHold(int index) {
-    if (mPenGates[index].timer != 0) {
-        mPenGates[index].timer--;
-        if ((s16)mPenGates[index].timer < 0)
-            mPenGates[index].timer = 0;
+void dScMgBomroom_c::pen_gate_state_hold(int index) {
+    if (m_pen_gates[index].timer != 0) {
+        m_pen_gates[index].timer--;
+        if ((s16)m_pen_gates[index].timer < 0)
+            m_pen_gates[index].timer = 0;
         return;
     }
 
-    mPenGates[index].state = PEN_GATE_CLOSING;
+    m_pen_gates[index].state = PEN_GATE_CLOSING;
 }
 
-void dScMgBomroom_c::PenGate_StateOpening(int index) {
-    mPenGates[index].timer++;
-    if (mPenGates[index].timer < PEN_GATE_OPEN_TICKS)
+void dScMgBomroom_c::pen_gate_state_opening(int index) {
+    m_pen_gates[index].timer++;
+    if (m_pen_gates[index].timer < PEN_GATE_OPEN_TICKS)
         return;
-    mPenGates[index].timer = 0;
-    mPenGates[index].level++;
-    if (mPenGates[index].level >= PEN_GATE_LAST_LEVEL) {
-        mPenGates[index].state = PEN_GATE_HOLD;
-        mPenGates[index].timer = PEN_GATE_HOLD_FRAMES;
+    m_pen_gates[index].timer = 0;
+    m_pen_gates[index].level++;
+    if (m_pen_gates[index].level >= PEN_GATE_LAST_LEVEL) {
+        m_pen_gates[index].state = PEN_GATE_HOLD;
+        m_pen_gates[index].timer = PEN_GATE_HOLD_FRAMES;
     }
 }
 
-void dScMgBomroom_c::PenGate_StateShut(int index) {
-    mPenGates[index].timer = 0;
+void dScMgBomroom_c::pen_gate_state_shut(int index) {
+    m_pen_gates[index].timer = 0;
 }
 
-extern "C" PMF sBomroomPenGateStateTable[];
-void dScMgBomroom_c::PenGate_UpdateAll() {
+extern "C" PMF s_bomroom_pen_gate_state_table[];
+void dScMgBomroom_c::pen_gate_update_all() {
     for (int slot = 0; slot < BOMROOM_NUM_PEN_GATES; slot++) {
-        if (mPenGates[slot].gate) {
-            u8 state = mPenGates[slot].state;
-            (this->*sBomroomPenGateStateTable[state])(slot);
+        if (m_pen_gates[slot].gate) {
+            u8 state = m_pen_gates[slot].state;
+            (this->*s_bomroom_pen_gate_state_table[state])(slot);
         }
     }
 }
 
-void dScMgBomroom_c::PenGate_ShowAll() {
+void dScMgBomroom_c::pen_gate_show_all() {
     int i;
     for (i = 0; i < BOMROOM_NUM_PEN_GATES; i++) {
-        mPenGates[i].gate = 1;
-        mPenGates[i].state = PEN_GATE_SHUT;
-        mPenGates[i].idx = 1;
-        mPenGates[i].x = sBomroomPenGateX[i] << 0xc;
-        mPenGates[i].y = sBomroomPenGateY[i] << 0xc;
-        mPenGates[i].level = 0;
-        mPenGates[i].timer = 0;
+        m_pen_gates[i].gate = 1;
+        m_pen_gates[i].state = PEN_GATE_SHUT;
+        m_pen_gates[i].idx = 1;
+        m_pen_gates[i].x = s_bomroom_pen_gate_x[i] << 0xc;
+        m_pen_gates[i].y = s_bomroom_pen_gate_y[i] << 0xc;
+        m_pen_gates[i].level = 0;
+        m_pen_gates[i].timer = 0;
     }
 }
 
-void dScMgBomroom_c::PenGate_Open(int index) {
-    unsigned char st = mPenGates[index].state;
+void dScMgBomroom_c::pen_gate_open(int index) {
+    unsigned char st = m_pen_gates[index].state;
     if (st != 0) {
         if (st == PEN_GATE_HOLD) {
-            mPenGates[index].timer = PEN_GATE_HOLD_FRAMES;
+            m_pen_gates[index].timer = PEN_GATE_HOLD_FRAMES;
         } else {
-            mPenGates[index].state = PEN_GATE_OPENING;
+            m_pen_gates[index].state = PEN_GATE_OPENING;
         }
         return;
     }
-    mPenGates[index].state = PEN_GATE_OPENING;
-    SetBg0Offset(BG0_GATE_OPEN_X, 0);
+    m_pen_gates[index].state = PEN_GATE_OPENING;
+    set_bg0_offset(BG0_GATE_OPEN_X, 0);
 }
 
-void dScMgBomroom_c::PenGate_HideAll() {
+void dScMgBomroom_c::pen_gate_hide_all() {
     int slot;
     for (slot = 0; slot < BOMROOM_NUM_PEN_GATES; slot++) {
-        mPenGates[slot].gate = 0;
-        mPenGates[slot].idx = 0;
+        m_pen_gates[slot].gate = 0;
+        m_pen_gates[slot].idx = 0;
     }
 }
 
-void dScMgBomroom_c::HatchPanel_DrawAll() {
+void dScMgBomroom_c::hatch_panel_draw_all() {
     int i;
     for (i = 0; i < BOMROOM_NUM_HATCH_PANELS; i++) {
-        if (mHatchPanels[i].idx != 0) {
-            int xv = mHatchPanels[i].x >> 12;
-            int yv = mHatchPanels[i].y >> 12;
-            int k = mHatchPanels[i].level;
-            OamAttr *v = (i == 0) ? sBomroomTopDoorSprites[k] : sBomroomHatchPanelSprites[k];
-            Hud_RenderSprite(v, xv, yv, -1, 1);
+        if (m_hatch_panels[i].idx != 0) {
+            int xv = m_hatch_panels[i].x >> 12;
+            int yv = m_hatch_panels[i].y >> 12;
+            int k = m_hatch_panels[i].level;
+            OamAttr *v = (i == 0) ? s_bomroom_top_door_sprites[k] : s_bomroom_hatch_panel_sprites[k];
+            hud_render_sprite(v, xv, yv, -1, 1);
         }
     }
 }
 
-void dScMgBomroom_c::HatchPanel_StateRevert(int index) {
-    if (mHatchPanels[index].level != 0) {
-        mHatchPanels[index].timer++;
-        if (mHatchPanels[index].timer < HATCH_REVERT_TICKS)
+void dScMgBomroom_c::hatch_panel_state_revert(int index) {
+    if (m_hatch_panels[index].level != 0) {
+        m_hatch_panels[index].timer++;
+        if (m_hatch_panels[index].timer < HATCH_REVERT_TICKS)
             return;
-        mHatchPanels[index].timer = 0;
-        mHatchPanels[index].level--;
+        m_hatch_panels[index].timer = 0;
+        m_hatch_panels[index].level--;
     } else {
-        mHatchPanels[index].state = HATCH_IDLE;
+        m_hatch_panels[index].state = HATCH_IDLE;
     }
 }
 
-void dScMgBomroom_c::HatchPanel_StateHeld(int index) {}
+void dScMgBomroom_c::hatch_panel_state_held(int index) {}
 
-void dScMgBomroom_c::HatchPanel_StateAnimate(int index) {
-    mHatchPanels[index].timer += 1;
-    if (mHatchPanels[index].timer < HATCH_ANIMATE_TICKS)
+void dScMgBomroom_c::hatch_panel_state_animate(int index) {
+    m_hatch_panels[index].timer += 1;
+    if (m_hatch_panels[index].timer < HATCH_ANIMATE_TICKS)
         return;
-    mHatchPanels[index].timer = 0;
-    mHatchPanels[index].level += 1;
+    m_hatch_panels[index].timer = 0;
+    m_hatch_panels[index].level += 1;
     if (index == 0) {
-        u8 level = mHatchPanels[index].level;
+        u8 level = m_hatch_panels[index].level;
         if (level == HATCH_NUDGE_LEVEL_1 || level == HATCH_NUDGE_LEVEL_2) {
-            mMarkers[0].y += FX32_CONST(8);
+            m_markers[0].y += FX32_CONST(8);
         }
     }
-    if (mHatchPanels[index].level == HATCH_MARKER_SHOW_LEVEL && index == 1)
-        Marker_Show(index);
-    if (mHatchPanels[index].level >= HATCH_LAST_LEVEL)
-        mHatchPanels[index].state = HATCH_HELD;
+    if (m_hatch_panels[index].level == HATCH_MARKER_SHOW_LEVEL && index == 1)
+        marker_show(index);
+    if (m_hatch_panels[index].level >= HATCH_LAST_LEVEL)
+        m_hatch_panels[index].state = HATCH_HELD;
 }
 
-void dScMgBomroom_c::HatchPanel_StateIdle(int index) {
-    mHatchPanels[index].timer = 0;
+void dScMgBomroom_c::hatch_panel_state_idle(int index) {
+    m_hatch_panels[index].timer = 0;
 }
 
-extern "C" PMF sBomroomHatchPanelStateTable[];
-void dScMgBomroom_c::HatchPanel_UpdateAll() {
+extern "C" PMF s_bomroom_hatch_panel_state_table[];
+void dScMgBomroom_c::hatch_panel_update_all() {
     for (int slot = 0; slot < BOMROOM_NUM_HATCH_PANELS; slot++) {
-        if (mHatchPanels[slot].gate) {
-            u8 state = mHatchPanels[slot].state;
-            (this->*sBomroomHatchPanelStateTable[state])(slot);
+        if (m_hatch_panels[slot].gate) {
+            u8 state = m_hatch_panels[slot].state;
+            (this->*s_bomroom_hatch_panel_state_table[state])(slot);
         }
     }
 }
 
-void dScMgBomroom_c::HatchPanel_ShowAll() {
+void dScMgBomroom_c::hatch_panel_show_all() {
     int i;
     for (i = 0; i < BOMROOM_NUM_HATCH_PANELS; i++) {
-        mHatchPanels[i].gate = 1;
-        mHatchPanels[i].state = HATCH_IDLE;
-        mHatchPanels[i].x = sBomroomHatchPanelX[i] << 0xc;
-        mHatchPanels[i].y = sBomroomHatchPanelY[i] << 0xc;
-        mHatchPanels[i].level = 0;
-        mHatchPanels[i].timer = 0;
-        mHatchPanels[i].idx = 1;
+        m_hatch_panels[i].gate = 1;
+        m_hatch_panels[i].state = HATCH_IDLE;
+        m_hatch_panels[i].x = s_bomroom_hatch_panel_x[i] << 0xc;
+        m_hatch_panels[i].y = s_bomroom_hatch_panel_y[i] << 0xc;
+        m_hatch_panels[i].level = 0;
+        m_hatch_panels[i].timer = 0;
+        m_hatch_panels[i].idx = 1;
     }
 }
 
-void dScMgBomroom_c::HatchPanel_HideAll() {
+void dScMgBomroom_c::hatch_panel_hide_all() {
     int slot;
     for (slot = 0; slot < BOMROOM_NUM_HATCH_PANELS; slot++) {
-        mHatchPanels[slot].gate = 0;
-        mHatchPanels[slot].idx = 0;
+        m_hatch_panels[slot].gate = 0;
+        m_hatch_panels[slot].idx = 0;
     }
 }
 
-void dScMgBomroom_c::HatchPanel_Activate(int index) {
-    if (mHatchPanels[index].state != HATCH_IDLE)
+void dScMgBomroom_c::hatch_panel_activate(int index) {
+    if (m_hatch_panels[index].state != HATCH_IDLE)
         return;
-    mHatchPanels[index].state = HATCH_ANIMATE;
-    Sound::PlayBank2_2D(NCS_SE_MGS_DOOROPN);
+    m_hatch_panels[index].state = HATCH_ANIMATE;
+    Sound::play_bank2_2_d(NCS_SE_MGS_DOOROPN);
     if (index != 0) return;
-    Marker_Show(index);
+    marker_show(index);
 }
 
-void dScMgBomroom_c::DrawRemaining() {
-    if (mShowTally == 0)
+void dScMgBomroom_c::draw_remaining() {
+    if (m_show_tally == 0)
         return;
-    Mg_DrawBigNumber(BOMROOM_TALLY_X, BOMROOM_TALLY_Y, mTallyCount, 1, -1, 0, 0);
+    mg_draw_big_number(BOMROOM_TALLY_X, BOMROOM_TALLY_Y, m_tally_count, 1, -1, 0, 0);
 }
 
-void dScMgBomroom_c::CountSortedBombs() {
+void dScMgBomroom_c::count_sorted_bombs() {
     int plain, colored, i;
     colored = 0;
     plain = 0;
     for (i = 0; i < BOMROOM_NUM_BOMBS; i++) {
-        if (mBombs[i].active == 0) continue;
-        if (mBombs[i].state != BOMB_IN_PEN) continue;
-        if (mBombs[i].color != 0) colored++;
+        if (m_bombs[i].active == 0) continue;
+        if (m_bombs[i].state != BOMB_IN_PEN) continue;
+        if (m_bombs[i].color != 0) colored++;
         else plain++;
     }
     if (plain >= BOMROOM_SORT_TARGET) {
-        mSceneState = ROUND_END;
-        mSubState = 0;
-        mBlastPen = 0;
-        mWinColor = 0;
-        SetSceneLevel(this, mLevel + 1);
-        mFusesFrozen = 1;
-        Sound::PlayBank2_2D(NCS_SE_MGS_BWHIST);
+        m_scene_state = ROUND_END;
+        m_sub_state = 0;
+        m_blast_pen = 0;
+        m_win_color = 0;
+        set_scene_level(this, m_level + 1);
+        m_fuses_frozen = 1;
+        Sound::play_bank2_2_d(NCS_SE_MGS_BWHIST);
     } else if (colored >= BOMROOM_SORT_TARGET) {
-        mSceneState = ROUND_END;
-        mSubState = 0;
-        mBlastPen = 0;
-        mWinColor = 1;
-        SetSceneLevel(this, mLevel + 1);
-        mFusesFrozen = 1;
-        Sound::PlayBank2_2D(NCS_SE_MGS_BWHIST);
+        m_scene_state = ROUND_END;
+        m_sub_state = 0;
+        m_blast_pen = 0;
+        m_win_color = 1;
+        set_scene_level(this, m_level + 1);
+        m_fuses_frozen = 1;
+        Sound::play_bank2_2_d(NCS_SE_MGS_BWHIST);
     }
 }
 
-void dScMgBomroom_c::OnBombExploded(int picked) {
+void dScMgBomroom_c::on_bomb_exploded(int picked) {
     int i;
     for (i = 0; i < BOMROOM_NUM_BOMBS; i++) {
-        if (mBombs[i].active == 0 || i == picked)
+        if (m_bombs[i].active == 0 || i == picked)
             continue;
-        if (mBombs[picked].pen == 0) {
-            if (mBombs[i].state != BOMB_IN_PEN) {
-                mBombs[i].state = BOMB_CHAIN_DELAY;
-                mBombs[i].marchDelay = BOMB_CHAIN_DELAY_FRAMES;
+        if (m_bombs[picked].pen == 0) {
+            if (m_bombs[i].state != BOMB_IN_PEN) {
+                m_bombs[i].state = BOMB_CHAIN_DELAY;
+                m_bombs[i].march_delay = BOMB_CHAIN_DELAY_FRAMES;
             }
         } else {
-            if (mBombs[i].state == BOMB_IN_PEN && mBombs[i].color + 1 == mBombs[picked].pen) {
-                mBombs[i].state = BOMB_CHAIN_DELAY;
-                mBombs[i].marchDelay = BOMB_CHAIN_DELAY_FRAMES;
+            if (m_bombs[i].state == BOMB_IN_PEN && m_bombs[i].color + 1 == m_bombs[picked].pen) {
+                m_bombs[i].state = BOMB_CHAIN_DELAY;
+                m_bombs[i].march_delay = BOMB_CHAIN_DELAY_FRAMES;
             }
-            if (mBombs[i].state <= BOMB_WALK) {
-                mBombs[i].state = BOMB_CHAIN_DELAY;
-                mBombs[i].marchDelay = BOMB_CHAIN_DELAY_FRAMES;
+            if (m_bombs[i].state <= BOMB_WALK) {
+                m_bombs[i].state = BOMB_CHAIN_DELAY;
+                m_bombs[i].march_delay = BOMB_CHAIN_DELAY_FRAMES;
             }
         }
     }
-    if (mBlastPen != 0)
+    if (m_blast_pen != 0)
         return;
-    mBlastPen = mBombs[picked].pen + 1;
-    mStateTimer = BOMROOM_BLAST_DELAY;
-    mSceneState = ROUND_END;
-    mSubState = 0;
+    m_blast_pen = m_bombs[picked].pen + 1;
+    m_state_timer = BOMROOM_BLAST_DELAY;
+    m_scene_state = ROUND_END;
+    m_sub_state = 0;
 }
 
-void dScMgBomroom_c::Bomb_Animate(int index) {
+void dScMgBomroom_c::bomb_animate(int index) {
     int type;
     int frame;
     int max;
 
-    mBombs[index].counter += 1;
-    type = mBombs[index].type;
-    frame = mBombs[index].frame;
+    m_bombs[index].counter += 1;
+    type = m_bombs[index].type;
+    frame = m_bombs[index].frame;
 
-    if (type != BOMB_TYPE_EXPLOSION && type != 0 && mSceneState != ROUND_END) {
-        mBombs[index].sound = Sound_KeepLoopingWithTrackParams(mBombs[index].sound, NCS_SEQARC_SYSTEM, NCS_SE_MGS_BSMOKE, BOMROOM_BOMB_SOUND_TRACK, 0, 0,
-                               ScreenXToPan(mBombs[index].x), 0);
+    if (type != BOMB_TYPE_EXPLOSION && type != 0 && m_scene_state != ROUND_END) {
+        m_bombs[index].sound = sound_keep_looping_with_track_params(m_bombs[index].sound, NCS_SEQARC_SYSTEM, NCS_SE_MGS_BSMOKE, BOMROOM_BOMB_SOUND_TRACK, 0, 0,
+                               screen_x_to_pan(m_bombs[index].x), 0);
     }
 
-    if (mBombs[index].counter >= sBomroomBombFrameTimes[type][frame]) {
+    if (m_bombs[index].counter >= s_bomroom_bomb_frame_times[type][frame]) {
         frame++;
-        mBombs[index].frame = frame;
-        mBombs[index].counter = 0;
-        if (type != BOMB_TYPE_EXPLOSION && mBombs[index].state != BOMB_HELD && (type != 0 || mBombs[index].state != BOMB_IN_PEN)) {
-            if (mBombs[index].active == 1 && mSceneState != ROUND_END) {
-                if (mBombs[index].color != 0) {
-                    PlayBank2AtScreenX(NCS_SE_MGS_BSTEP_B, mBombs[index].x);
+        m_bombs[index].frame = frame;
+        m_bombs[index].counter = 0;
+        if (type != BOMB_TYPE_EXPLOSION && m_bombs[index].state != BOMB_HELD && (type != 0 || m_bombs[index].state != BOMB_IN_PEN)) {
+            if (m_bombs[index].active == 1 && m_scene_state != ROUND_END) {
+                if (m_bombs[index].color != 0) {
+                    play_bank2_at_screen_x(NCS_SE_MGS_BSTEP_B, m_bombs[index].x);
                 } else {
-                    PlayBank2AtScreenX(NCS_SE_MGS_BSTPE_R, mBombs[index].x);
+                    play_bank2_at_screen_x(NCS_SE_MGS_BSTPE_R, m_bombs[index].x);
                 }
             }
         }
         if (type == BOMB_TYPE_EXPLOSION && frame == 1) {
-            PlayBank2AtScreenX(NCS_SE_MGS_BOMBOM, mBombs[index].x);
+            play_bank2_at_screen_x(NCS_SE_MGS_BOMBOM, m_bombs[index].x);
         }
     }
 
-    max = sBomroomBombFrameCounts[type];
+    max = s_bomroom_bomb_frame_counts[type];
     if (frame < max) {
         return;
     }
     if (type == BOMB_TYPE_EXPLOSION) {
-        mBombs[index].active = 0;
-        mBombs[index].visible = 0;
+        m_bombs[index].active = 0;
+        m_bombs[index].visible = 0;
     } else {
         max = 0;
     }
-    mBombs[index].frame = max;
+    m_bombs[index].frame = max;
 }
 
-void dScMgBomroom_c::Bomb_CheckSorted(int index) {
-    u8 color = mBombs[index].color;
-    int x = mBombs[index].x >> 0xc;
-    int y = mBombs[index].y >> 0xc;
+void dScMgBomroom_c::bomb_check_sorted(int index) {
+    u8 color = m_bombs[index].color;
+    int x = m_bombs[index].x >> 0xc;
+    int y = m_bombs[index].y >> 0xc;
     if (color != 0) {
         if (x <= BOMROOM_RIGHT_PEN_X) return;
         if (y <= BOMROOM_PEN_TOP_Y) return;
         if (y >= BOMROOM_PEN_BOTTOM_Y) return;
-        mBombs[index].state = BOMB_IN_PEN;
-        mBombs[index].type = 0;
-        mBombs[index].frame = 0;
-        mBombs[index].counter = 0;
-        mBombs[index].speed = BOMB_WALK_SPEED;
-        PlayBank2AtScreenX(NCS_SE_MGS_BSMKDWN, mBombs[index].x);
+        m_bombs[index].state = BOMB_IN_PEN;
+        m_bombs[index].type = 0;
+        m_bombs[index].frame = 0;
+        m_bombs[index].counter = 0;
+        m_bombs[index].speed = BOMB_WALK_SPEED;
+        play_bank2_at_screen_x(NCS_SE_MGS_BSMKDWN, m_bombs[index].x);
     } else {
         if (x >= BOMROOM_LEFT_PEN_X) return;
         if (y <= BOMROOM_PEN_TOP_Y) return;
         if (y >= BOMROOM_PEN_BOTTOM_Y) return;
-        mBombs[index].state = BOMB_IN_PEN;
-        mBombs[index].type = 0;
-        mBombs[index].frame = 0;
-        mBombs[index].counter = 0;
-        mBombs[index].speed = BOMB_WALK_SPEED;
-        PlayBank2AtScreenX(NCS_SE_MGS_BSMKDWN, mBombs[index].x);
+        m_bombs[index].state = BOMB_IN_PEN;
+        m_bombs[index].type = 0;
+        m_bombs[index].frame = 0;
+        m_bombs[index].counter = 0;
+        m_bombs[index].speed = BOMB_WALK_SPEED;
+        play_bank2_at_screen_x(NCS_SE_MGS_BSMKDWN, m_bombs[index].x);
     }
 }
 
-void dScMgBomroom_c::Bomb_CheckWrongPen(int index) {
-    unsigned char color = mBombs[index].color;
-    int x = mBombs[index].x >> 12;
-    int y = mBombs[index].y >> 12;
+void dScMgBomroom_c::bomb_check_wrong_pen(int index) {
+    unsigned char color = m_bombs[index].color;
+    int x = m_bombs[index].x >> 12;
+    int y = m_bombs[index].y >> 12;
 
     if (color != 0) {
         if (x >= BOMROOM_LEFT_PEN_X)
@@ -979,14 +979,14 @@ void dScMgBomroom_c::Bomb_CheckWrongPen(int index) {
             return;
         if (y >= BOMROOM_PEN_BOTTOM_Y)
             return;
-        mBombs[index].fuse = 0;
-        mBombs[index].state = BOMB_EXPLODING;
-        mBombs[index].type = BOMB_TYPE_EXPLOSION;
-        mBombs[index].frame = 0;
-        mBombs[index].counter = 0;
-        mBombs[index].pen = 1;
-        mBombs[index].exploded = 1;
-        OnBombExploded(index);
+        m_bombs[index].fuse = 0;
+        m_bombs[index].state = BOMB_EXPLODING;
+        m_bombs[index].type = BOMB_TYPE_EXPLOSION;
+        m_bombs[index].frame = 0;
+        m_bombs[index].counter = 0;
+        m_bombs[index].pen = 1;
+        m_bombs[index].exploded = 1;
+        on_bomb_exploded(index);
     } else {
         if (x <= BOMROOM_RIGHT_PEN_X)
             return;
@@ -994,95 +994,95 @@ void dScMgBomroom_c::Bomb_CheckWrongPen(int index) {
             return;
         if (y >= BOMROOM_PEN_BOTTOM_Y)
             return;
-        mBombs[index].fuse = 0;
-        mBombs[index].state = BOMB_EXPLODING;
-        mBombs[index].type = BOMB_TYPE_EXPLOSION;
-        mBombs[index].frame = 0;
-        mBombs[index].counter = 0;
-        mBombs[index].pen = BOMB_PEN_RIGHT;
-        mBombs[index].exploded = 1;
-        OnBombExploded(index);
+        m_bombs[index].fuse = 0;
+        m_bombs[index].state = BOMB_EXPLODING;
+        m_bombs[index].type = BOMB_TYPE_EXPLOSION;
+        m_bombs[index].frame = 0;
+        m_bombs[index].counter = 0;
+        m_bombs[index].pen = BOMB_PEN_RIGHT;
+        m_bombs[index].exploded = 1;
+        on_bomb_exploded(index);
     }
 }
 
-void dScMgBomroom_c::Bomb_CheckGrab(int index) {
-    u8 slot = gActivePlayerSlot;
-    int touchBegan = 0;
+void dScMgBomroom_c::bomb_check_grab(int index) {
+    u8 slot = g_active_player_slot;
+    int touch_began = 0;
     int dx, dy;
-    if (gTouchInfo[slot].held != 0)
-        touchBegan = gTouchInfo[slot].edge != 0;
-    if (touchBegan == 0)
+    if (g_touch_info[slot].held != 0)
+        touch_began = g_touch_info[slot].edge != 0;
+    if (touch_began == 0)
         return;
-    if (mHeldColor != BOMB_NONE_HELD) return;
-    dx = gTouchInfo[slot].x - (mBombs[index].x >> 0xc);
-    dy = gTouchInfo[slot].y - (mBombs[index].y >> 0xc);
+    if (m_held_color != BOMB_NONE_HELD) return;
+    dx = g_touch_info[slot].x - (m_bombs[index].x >> 0xc);
+    dy = g_touch_info[slot].y - (m_bombs[index].y >> 0xc);
     if (dx > BOMB_GRAB_HALF_WIDTH) return;
     if (dx < -BOMB_GRAB_HALF_WIDTH) return;
     if (dy > BOMB_GRAB_HALF_HEIGHT) return;
     if (dy < -BOMB_GRAB_HALF_HEIGHT) return;
-    mHeldColor = mBombs[index].color;
-    mBombs[index].type = 1;
-    mBombs[index].state = BOMB_HELD;
-    mBombs[index].grabX = dx << 0xc;
-    mBombs[index].grabY = dy << 0xc;
-    mBombs[index].overPen = 0;
-    PlayBank2AtScreenX(NCS_SE_MGS_TUKAMU, mBombs[index].x);
+    m_held_color = m_bombs[index].color;
+    m_bombs[index].type = 1;
+    m_bombs[index].state = BOMB_HELD;
+    m_bombs[index].grab_x = dx << 0xc;
+    m_bombs[index].grab_y = dy << 0xc;
+    m_bombs[index].over_pen = 0;
+    play_bank2_at_screen_x(NCS_SE_MGS_TUKAMU, m_bombs[index].x);
 }
 
-void dScMgBomroom_c::Bomb_PushApart(int index) {
+void dScMgBomroom_c::bomb_push_apart(int index) {
     int x, y, py, dx, dy1, ang, a, dy2, sy, px;
 
-    x = mBombs[index].x >> 12;
-    y = mBombs[index].y >> 12;
+    x = m_bombs[index].x >> 12;
+    y = m_bombs[index].y >> 12;
 
     if (x + BOMB_RADIUS > BOMROOM_FIELD_W) {
-        mBombs[index].angle = DEG(180) - mBombs[index].angle;
-        mBombs[index].x = FX32_CONST(244);
+        m_bombs[index].angle = DEG(180) - m_bombs[index].angle;
+        m_bombs[index].x = FX32_CONST(244);
     } else if (x - BOMB_RADIUS < 0) {
-        mBombs[index].angle = DEG(180) - mBombs[index].angle;
-        mBombs[index].x = FX32_CONST(12);
+        m_bombs[index].angle = DEG(180) - m_bombs[index].angle;
+        m_bombs[index].x = FX32_CONST(12);
     }
 
     if (y + BOMB_RADIUS > BOMROOM_FIELD_H) {
-        mBombs[index].angle = 0 - mBombs[index].angle;
-        mBombs[index].y = FX32_CONST(172);
+        m_bombs[index].angle = 0 - m_bombs[index].angle;
+        m_bombs[index].y = FX32_CONST(172);
     } else if (y - BOMB_RADIUS < 0) {
-        mBombs[index].angle = 0 - mBombs[index].angle;
-        mBombs[index].y = FX32_CONST(12);
+        m_bombs[index].angle = 0 - m_bombs[index].angle;
+        m_bombs[index].y = FX32_CONST(12);
     }
 
-    px = mBombs[index].x >> 12;
-    py = mBombs[index].y >> 12;
+    px = m_bombs[index].x >> 12;
+    py = m_bombs[index].y >> 12;
 
     if (px + BOMB_RADIUS > BOMROOM_RIGHT_PEN_X && py + BOMB_RADIUS > BOMROOM_PEN_TOP_Y && py - BOMB_RADIUS < BOMROOM_PEN_BOTTOM_Y) {
         dx = px - BOMROOM_RIGHT_PEN_X;
         dy1 = py - BOMROOM_PEN_TOP_Y;
         dy2 = BOMROOM_PEN_BOTTOM_Y - py;
         if (px <= BOMROOM_RIGHT_PEN_X && py >= BOMROOM_PEN_TOP_Y && py <= BOMROOM_PEN_BOTTOM_Y) {
-            mBombs[index].angle = DEG(180) - mBombs[index].angle;
-            mBombs[index].x = FX32_CONST(180);
+            m_bombs[index].angle = DEG(180) - m_bombs[index].angle;
+            m_bombs[index].x = FX32_CONST(180);
         } else if (px > BOMROOM_RIGHT_PEN_X && py < BOMROOM_PEN_TOP_Y) {
-            mBombs[index].angle = 0 - mBombs[index].angle;
-            mBombs[index].y = FX32_CONST(52);
+            m_bombs[index].angle = 0 - m_bombs[index].angle;
+            m_bombs[index].y = FX32_CONST(52);
         } else if (px > BOMROOM_RIGHT_PEN_X && py > BOMROOM_PEN_BOTTOM_Y) {
-            mBombs[index].angle = 0 - mBombs[index].angle;
-            mBombs[index].y = FX32_CONST(140);
+            m_bombs[index].angle = 0 - m_bombs[index].angle;
+            m_bombs[index].y = FX32_CONST(140);
         } else if (px > BOMROOM_RIGHT_PEN_X && py > BOMROOM_PEN_TOP_Y && py < BOMROOM_PEN_BOTTOM_Y) {
             if (dy1 < dy2) {
                 if (dx < dy1) {
-                    mBombs[index].angle = DEG(180) - mBombs[index].angle;
-                    mBombs[index].x = FX32_CONST(180);
+                    m_bombs[index].angle = DEG(180) - m_bombs[index].angle;
+                    m_bombs[index].x = FX32_CONST(180);
                 } else {
-                    mBombs[index].angle = 0 - mBombs[index].angle;
-                    mBombs[index].y = FX32_CONST(52);
+                    m_bombs[index].angle = 0 - m_bombs[index].angle;
+                    m_bombs[index].y = FX32_CONST(52);
                 }
             } else {
                 if (dx < dy2) {
-                    mBombs[index].angle = DEG(180) - mBombs[index].angle;
-                    mBombs[index].x = FX32_CONST(180);
+                    m_bombs[index].angle = DEG(180) - m_bombs[index].angle;
+                    m_bombs[index].x = FX32_CONST(180);
                 } else {
-                    mBombs[index].angle = 0 - mBombs[index].angle;
-                    mBombs[index].y = FX32_CONST(140);
+                    m_bombs[index].angle = 0 - m_bombs[index].angle;
+                    m_bombs[index].y = FX32_CONST(140);
                 }
             }
         } else {
@@ -1094,17 +1094,17 @@ void dScMgBomroom_c::Bomb_PushApart(int index) {
             }
             cstd::sqrt((sy * sy + dy2 * dy2));
             ang = (u16)cstd::atan2(dy2, sy);
-            mBombs[index].x = (FX32_CONST(0.046875) - FX_MUL(FX_CosIdx(ang >> 4), BOMB_CORNER_PUSH_SCALE)) << 12;
+            m_bombs[index].x = (FX32_CONST(0.046875) - FX_MUL(FX_CosIdx(ang >> 4), BOMB_CORNER_PUSH_SCALE)) << 12;
             if (py >= BOMROOM_PEN_MID_Y) {
-                mBombs[index].y = (FX32_CONST(0.03125) - FX_MUL(FX_SinIdx(ang >> 4), BOMB_CORNER_PUSH_SCALE)) << 12;
+                m_bombs[index].y = (FX32_CONST(0.03125) - FX_MUL(FX_SinIdx(ang >> 4), BOMB_CORNER_PUSH_SCALE)) << 12;
             } else {
-                mBombs[index].y = (FX32_CONST(0.015625) - FX_MUL(FX_SinIdx(ang >> 4), BOMB_CORNER_PUSH_SCALE)) << 12;
+                m_bombs[index].y = (FX32_CONST(0.015625) - FX_MUL(FX_SinIdx(ang >> 4), BOMB_CORNER_PUSH_SCALE)) << 12;
             }
-            a = mBombs[index].angle;
+            a = m_bombs[index].angle;
             if (FX_CosIdx(a >> 4) > 0) {
-                mBombs[index].angle = DEG(180) - a;
+                m_bombs[index].angle = DEG(180) - a;
             } else {
-                mBombs[index].angle = 0 - a;
+                m_bombs[index].angle = 0 - a;
             }
         }
     }
@@ -1117,38 +1117,38 @@ void dScMgBomroom_c::Bomb_PushApart(int index) {
     dy1 = py - BOMROOM_PEN_TOP_Y;
     sy = BOMROOM_PEN_BOTTOM_Y - py;
     if (px >= BOMROOM_LEFT_PEN_X && py >= BOMROOM_PEN_TOP_Y && py <= BOMROOM_PEN_BOTTOM_Y) {
-        mBombs[index].angle = DEG(180) - mBombs[index].angle;
-        mBombs[index].x = FX32_CONST(76);
+        m_bombs[index].angle = DEG(180) - m_bombs[index].angle;
+        m_bombs[index].x = FX32_CONST(76);
         return;
     }
     if (px < BOMROOM_LEFT_PEN_X && py < BOMROOM_PEN_TOP_Y) {
-        mBombs[index].angle = 0 - mBombs[index].angle;
-        mBombs[index].y = FX32_CONST(52);
+        m_bombs[index].angle = 0 - m_bombs[index].angle;
+        m_bombs[index].y = FX32_CONST(52);
         return;
     }
     if (px < BOMROOM_LEFT_PEN_X && py > BOMROOM_PEN_BOTTOM_Y) {
-        mBombs[index].angle = 0 - mBombs[index].angle;
-        mBombs[index].y = FX32_CONST(140);
+        m_bombs[index].angle = 0 - m_bombs[index].angle;
+        m_bombs[index].y = FX32_CONST(140);
         return;
     }
     if (px < BOMROOM_LEFT_PEN_X && py > BOMROOM_PEN_TOP_Y && py < BOMROOM_PEN_BOTTOM_Y) {
         if (dy1 < sy) {
             if (dy2 < dy1) {
-                mBombs[index].angle = DEG(180) - mBombs[index].angle;
-                mBombs[index].x = FX32_CONST(76);
+                m_bombs[index].angle = DEG(180) - m_bombs[index].angle;
+                m_bombs[index].x = FX32_CONST(76);
                 return;
             }
-            mBombs[index].angle = 0 - mBombs[index].angle;
-            mBombs[index].y = FX32_CONST(52);
+            m_bombs[index].angle = 0 - m_bombs[index].angle;
+            m_bombs[index].y = FX32_CONST(52);
             return;
         }
         if (dy2 < sy) {
-            mBombs[index].angle = DEG(180) - mBombs[index].angle;
-            mBombs[index].x = FX32_CONST(76);
+            m_bombs[index].angle = DEG(180) - m_bombs[index].angle;
+            m_bombs[index].x = FX32_CONST(76);
             return;
         }
-        mBombs[index].angle = 0 - mBombs[index].angle;
-        mBombs[index].y = FX32_CONST(140);
+        m_bombs[index].angle = 0 - m_bombs[index].angle;
+        m_bombs[index].y = FX32_CONST(140);
         return;
     }
 
@@ -1157,27 +1157,27 @@ void dScMgBomroom_c::Bomb_PushApart(int index) {
     }
     cstd::sqrt((dy2 * dy2 + sy * sy));
     ang = (u16)cstd::atan2(sy, dy2);
-    mBombs[index].x = (FX32_CONST(0.015625) - FX_MUL(FX_CosIdx(ang >> 4), BOMB_CORNER_PUSH_SCALE)) << 12;
+    m_bombs[index].x = (FX32_CONST(0.015625) - FX_MUL(FX_CosIdx(ang >> 4), BOMB_CORNER_PUSH_SCALE)) << 12;
     if (py >= BOMROOM_PEN_MID_Y) {
-        mBombs[index].y = (FX32_CONST(0.03125) - FX_MUL(FX_SinIdx(ang >> 4), BOMB_CORNER_PUSH_SCALE)) << 12;
+        m_bombs[index].y = (FX32_CONST(0.03125) - FX_MUL(FX_SinIdx(ang >> 4), BOMB_CORNER_PUSH_SCALE)) << 12;
     } else {
-        mBombs[index].y = (FX32_CONST(0.015625) - FX_MUL(FX_SinIdx(ang >> 4), BOMB_CORNER_PUSH_SCALE)) << 12;
+        m_bombs[index].y = (FX32_CONST(0.015625) - FX_MUL(FX_SinIdx(ang >> 4), BOMB_CORNER_PUSH_SCALE)) << 12;
     }
-    a = mBombs[index].angle;
+    a = m_bombs[index].angle;
     if (FX_CosIdx(a >> 4) < 0) {
-        mBombs[index].angle = DEG(180) - a;
+        m_bombs[index].angle = DEG(180) - a;
     } else {
-        mBombs[index].angle = 0 - a;
+        m_bombs[index].angle = 0 - a;
     }
 }
 
-void dScMgBomroom_c::DrawBombs() {
+void dScMgBomroom_c::draw_bombs() {
     int i;
     for (i = 0; i < BOMROOM_NUM_BOMBS; i++) {
-        if (mBombs[i].visible == 0)
+        if (m_bombs[i].visible == 0)
             continue;
         {
-            int type = mBombs[i].type;
+            int type = m_bombs[i].type;
             int palette = 1;
             int frame, color;
             unsigned char sprite;
@@ -1186,418 +1186,418 @@ void dScMgBomroom_c::DrawBombs() {
             int x, y;
             if (type == BOMB_TYPE_EXPLOSION)
                 palette = 0;
-            color = mBombs[i].color;
-            frame = mBombs[i].frame;
+            color = m_bombs[i].color;
+            frame = m_bombs[i].frame;
             if (color != 0) {
-                sprite = sBomroomBombLitSprites[type][frame];
+                sprite = s_bomroom_bomb_lit_sprites[type][frame];
             } else {
-                sprite = sBomroomBombSprites[type][frame];
+                sprite = s_bomroom_bomb_sprites[type][frame];
             }
-            state = mBombs[i].state;
-            x = mBombs[i].x >> 12;
-            fy = mBombs[i].y;
+            state = m_bombs[i].state;
+            x = m_bombs[i].x >> 12;
+            fy = m_bombs[i].y;
             y = fy >> 12;
             if (state == BOMB_MARCH) {
-                if (mBombs[i].substate == BOMB_MARCH_LINED_UP) {
-                    y = (fy - mBg2Y) >> 12;
+                if (m_bombs[i].substate == BOMB_MARCH_LINED_UP) {
+                    y = (fy - m_bg2_y) >> 12;
                 }
             }
-            Mg_RenderSpriteBoth(sBomroomBombsSprites[sprite], x, y, -1, palette);
+            mg_render_sprite_both(s_bomroom_bombs_sprites[sprite], x, y, -1, palette);
         }
     }
 }
 
-void dScMgBomroom_c::CheckColorComplete() {
-    int nColored = 0;
-    int nPlain = 0;
-    int nLined = 0;
+void dScMgBomroom_c::check_color_complete() {
+    int n_colored = 0;
+    int n_plain = 0;
+    int n_lined = 0;
     int i;
 
     for (i = 0; i < BOMROOM_NUM_BOMBS; i++) {
-        if (mBombs[i].active != 0) {
-            if (mBlastPen == 1) {
-                if (mBombs[i].color != 0) {
+        if (m_bombs[i].active != 0) {
+            if (m_blast_pen == 1) {
+                if (m_bombs[i].color != 0) {
                     int col;
                     int row;
-                    mBombs[i].substate = BOMB_MARCH_TO_LINE;
-                    col = nColored;
+                    m_bombs[i].substate = BOMB_MARCH_TO_LINE;
+                    col = n_colored;
                     row = 0;
-                    mBombs[i].marchDelay = (unsigned short)(nLined * 8);
+                    m_bombs[i].march_delay = (unsigned short)(n_lined * 8);
                     while (col >= LINE_COLS_PER_COLOR) {
                         col -= LINE_COLS_PER_COLOR;
                         row++;
                     }
-                    mBombs[i].lineSlot = (unsigned char)(row * LINE_SLOTS_PER_ROW + col);
-                    nColored++;
-                    nLined++;
+                    m_bombs[i].line_slot = (unsigned char)(row * LINE_SLOTS_PER_ROW + col);
+                    n_colored++;
+                    n_lined++;
                 } else {
                     int col;
                     int row;
-                    mBombs[i].lineSlot = (unsigned char)nPlain;
-                    mBombs[i].substate = BOMB_MARCH_TO_LINE;
-                    col = nPlain;
-                    mBombs[i].marchDelay = (unsigned short)(nLined * 8);
+                    m_bombs[i].line_slot = (unsigned char)n_plain;
+                    m_bombs[i].substate = BOMB_MARCH_TO_LINE;
+                    col = n_plain;
+                    m_bombs[i].march_delay = (unsigned short)(n_lined * 8);
                     row = 0;
                     while (col >= LINE_COLS_PER_COLOR) {
                         col -= LINE_COLS_PER_COLOR;
                         row++;
                     }
-                    mBombs[i].lineSlot = (unsigned char)(row * LINE_SLOTS_PER_ROW + col + LINE_COLS_PER_COLOR);
-                    nPlain++;
-                    nLined++;
+                    m_bombs[i].line_slot = (unsigned char)(row * LINE_SLOTS_PER_ROW + col + LINE_COLS_PER_COLOR);
+                    n_plain++;
+                    n_lined++;
                 }
-            } else if (mBlastPen != 0) {
-                mBombs[i].lineSlot = (unsigned char)nLined;
-                mBombs[i].substate = BOMB_MARCH_TO_LINE;
-                mBombs[i].marchDelay = (unsigned short)(nLined * 8);
-                nLined++;
+            } else if (m_blast_pen != 0) {
+                m_bombs[i].line_slot = (unsigned char)n_lined;
+                m_bombs[i].substate = BOMB_MARCH_TO_LINE;
+                m_bombs[i].march_delay = (unsigned short)(n_lined * 8);
+                n_lined++;
             } else {
-                if (mWinColor == mBombs[i].color && mBombs[i].state == BOMB_MARCH) {
-                    mBombs[i].lineSlot = (unsigned char)nLined;
-                    mBombs[i].substate = BOMB_MARCH_TO_LINE;
-                    mBombs[i].marchDelay = (unsigned short)(nLined * 8);
-                    nLined++;
+                if (m_win_color == m_bombs[i].color && m_bombs[i].state == BOMB_MARCH) {
+                    m_bombs[i].line_slot = (unsigned char)n_lined;
+                    m_bombs[i].substate = BOMB_MARCH_TO_LINE;
+                    m_bombs[i].march_delay = (unsigned short)(n_lined * 8);
+                    n_lined++;
                 }
             }
         }
     }
-    TopDoor_Open();
+    top_door_open();
 }
 
-void dScMgBomroom_c::BombMarch_LinedUp(int index) {}
+void dScMgBomroom_c::bomb_march_lined_up(int index) {}
 
-void dScMgBomroom_c::BombMarch_ToLine(int index) {
-    if (mBombs[index].marchDelay != 0) {
-        mBombs[index].marchDelay -= 1;
-        if ((s16)mBombs[index].marchDelay < 0)
-            mBombs[index].marchDelay = 0;
+void dScMgBomroom_c::bomb_march_to_line(int index) {
+    if (m_bombs[index].march_delay != 0) {
+        m_bombs[index].march_delay -= 1;
+        if ((s16)m_bombs[index].march_delay < 0)
+            m_bombs[index].march_delay = 0;
         return;
     }
     {
-        int slot = mBombs[index].lineSlot;
+        int slot = m_bombs[index].line_slot;
         int row = 0;
-        int curX, curY, targetY, targetX;
+        int cur_x, cur_y, target_y, target_x;
         while (slot >= LINE_SLOTS_PER_ROW) { slot -= LINE_SLOTS_PER_ROW; row++; }
-        targetX = slot * LINE_SLOT_WIDTH + LINE_X0;
-        targetY = row * LINE_ROW_HEIGHT - LINE_Y0;
-        curX = mBombs[index].x >> 12;
-        curY = mBombs[index].y >> 12;
-        if (targetX == curX && targetY == curY) {
-            mBombs[index].substate = BOMB_MARCH_LINED_UP;
-            if (mBombs[index].color != 0)
-                PlayBank2AtScreenX(NCS_SE_MGS_BSTEP_B, mBombs[index].x);
+        target_x = slot * LINE_SLOT_WIDTH + LINE_X0;
+        target_y = row * LINE_ROW_HEIGHT - LINE_Y0;
+        cur_x = m_bombs[index].x >> 12;
+        cur_y = m_bombs[index].y >> 12;
+        if (target_x == cur_x && target_y == cur_y) {
+            m_bombs[index].substate = BOMB_MARCH_LINED_UP;
+            if (m_bombs[index].color != 0)
+                play_bank2_at_screen_x(NCS_SE_MGS_BSTEP_B, m_bombs[index].x);
             else
-                PlayBank2AtScreenX(NCS_SE_MGS_BSTPE_R, mBombs[index].x);
+                play_bank2_at_screen_x(NCS_SE_MGS_BSTPE_R, m_bombs[index].x);
             return;
         }
-        if (targetY != curY) {
-            mBombs[index].y += mBombs[index].speed;
-            if ((mBombs[index].y >> 12) >= targetY)
-                mBombs[index].y = targetY << 12;
+        if (target_y != cur_y) {
+            m_bombs[index].y += m_bombs[index].speed;
+            if ((m_bombs[index].y >> 12) >= target_y)
+                m_bombs[index].y = target_y << 12;
             return;
         }
-        if (targetX > curX) {
-            mBombs[index].x += mBombs[index].speed;
-            if (targetX <= (mBombs[index].x >> 12))
-                mBombs[index].x = targetX << 12;
-        } else if (targetX < curX) {
-            mBombs[index].x -= mBombs[index].speed;
-            if (targetX >= curX)
-                mBombs[index].x = targetX << 12;
+        if (target_x > cur_x) {
+            m_bombs[index].x += m_bombs[index].speed;
+            if (target_x <= (m_bombs[index].x >> 12))
+                m_bombs[index].x = target_x << 12;
+        } else if (target_x < cur_x) {
+            m_bombs[index].x -= m_bombs[index].speed;
+            if (target_x >= cur_x)
+                m_bombs[index].x = target_x << 12;
         }
     }
 }
 
-void dScMgBomroom_c::BombMarch_Offscreen(int index) {}
+void dScMgBomroom_c::bomb_march_offscreen(int index) {}
 
-void dScMgBomroom_c::BombMarch_Exit(int index) {
+void dScMgBomroom_c::bomb_march_exit(int index) {
     int color, x;
     {
-        fx16 cos = FX_CosIdx(mBombs[index].angle >> 4);
-        mBombs[index].x += FX_MUL(cos, mBombs[index].speed);
+        fx16 cos = FX_CosIdx(m_bombs[index].angle >> 4);
+        m_bombs[index].x += FX_MUL(cos, m_bombs[index].speed);
     }
     {
-        fx16 sin = FX_SinIdx(mBombs[index].angle >> 4);
-        mBombs[index].y += FX_MUL(sin, mBombs[index].speed);
+        fx16 sin = FX_SinIdx(m_bombs[index].angle >> 4);
+        m_bombs[index].y += FX_MUL(sin, m_bombs[index].speed);
     }
-    color = mBombs[index].color;
-    x = mBombs[index].x >> 12;
+    color = m_bombs[index].color;
+    x = m_bombs[index].x >> 12;
     if (color != 0) {
         if (x >= BOMB_EXIT_RIGHT_X) {
-            mBombs[index].substate = BOMB_MARCH_OFFSCREEN;
-            mBombs[index].x = FX32_CONST(128);
-            mBombs[index].y = -FX32_CONST(240);
+            m_bombs[index].substate = BOMB_MARCH_OFFSCREEN;
+            m_bombs[index].x = FX32_CONST(128);
+            m_bombs[index].y = -FX32_CONST(240);
         }
     } else {
         if (x <= -BOMB_EXIT_LEFT_X) {
-            mBombs[index].substate = BOMB_MARCH_OFFSCREEN;
-            mBombs[index].x = FX32_CONST(128);
-            mBombs[index].y = -FX32_CONST(240);
+            m_bombs[index].substate = BOMB_MARCH_OFFSCREEN;
+            m_bombs[index].x = FX32_CONST(128);
+            m_bombs[index].y = -FX32_CONST(240);
         }
     }
-    PenGate_Open(mBombs[index].color);
+    pen_gate_open(m_bombs[index].color);
 }
 
-void dScMgBomroom_c::BombMarch_ToGate(int index) {
+void dScMgBomroom_c::bomb_march_to_gate(int index) {
     int color, x, z, tx, ty;
 
-    tx = (mBombs[index].color != 0) ? BOMROOM_FIELD_W : 0;
+    tx = (m_bombs[index].color != 0) ? BOMROOM_FIELD_W : 0;
     ty = BOMROOM_PEN_MID_Y;
-    tx -= mBombs[index].x >> 12;
-    ty -= mBombs[index].y >> 12;
+    tx -= m_bombs[index].x >> 12;
+    ty -= m_bombs[index].y >> 12;
 
-    mBombs[index].angle = cstd::atan2(ty, tx);
+    m_bombs[index].angle = cstd::atan2(ty, tx);
 
     {
-        fx16 cos = FX_CosIdx(mBombs[index].angle >> 4);
-        mBombs[index].x += FX_MUL(cos, mBombs[index].speed);
+        fx16 cos = FX_CosIdx(m_bombs[index].angle >> 4);
+        m_bombs[index].x += FX_MUL(cos, m_bombs[index].speed);
     }
     {
-        fx16 sin = FX_SinIdx(mBombs[index].angle >> 4);
-        mBombs[index].y += FX_MUL(sin, mBombs[index].speed);
+        fx16 sin = FX_SinIdx(m_bombs[index].angle >> 4);
+        m_bombs[index].y += FX_MUL(sin, m_bombs[index].speed);
     }
 
-    color = mBombs[index].color;
-    x = mBombs[index].x >> 12;
-    z = mBombs[index].y >> 12;
+    color = m_bombs[index].color;
+    x = m_bombs[index].x >> 12;
+    z = m_bombs[index].y >> 12;
     tx = color ? BOMROOM_FIELD_W : 0;
 
     if (x <= tx + BOMB_GATE_TOLERANCE && x >= tx - BOMB_GATE_TOLERANCE && z <= BOMROOM_PEN_MID_Y + BOMB_GATE_TOLERANCE && z >= BOMROOM_PEN_MID_Y - BOMB_GATE_TOLERANCE) {
-        mBombs[index].substate = 1;
-        if (mBombs[index].color != 0)
-            mBombs[index].angle = 0;
+        m_bombs[index].substate = 1;
+        if (m_bombs[index].color != 0)
+            m_bombs[index].angle = 0;
         else
-            mBombs[index].angle = DEG(180);
+            m_bombs[index].angle = DEG(180);
     }
 
-    PenGate_Open(mBombs[index].color);
+    pen_gate_open(m_bombs[index].color);
 }
 
-extern "C" PMF sBomroomBombMarchTable[];
-void dScMgBomroom_c::Bomb_StateMarch(int index) {
-    unsigned char state = mBombs[index].substate;
-    (this->*sBomroomBombMarchTable[state])(index);
+extern "C" PMF s_bomroom_bomb_march_table[];
+void dScMgBomroom_c::bomb_state_march(int index) {
+    unsigned char state = m_bombs[index].substate;
+    (this->*s_bomroom_bomb_march_table[state])(index);
 }
 
-void dScMgBomroom_c::Bomb_StateInPen(int idx) {
+void dScMgBomroom_c::bomb_state_in_pen(int idx) {
     int xv;
     int yv;
 
     {
-        fx16 cos = FX_CosIdx(mBombs[idx].angle >> 4);
-        mBombs[idx].x += FX_MUL(cos, mBombs[idx].speed);
+        fx16 cos = FX_CosIdx(m_bombs[idx].angle >> 4);
+        m_bombs[idx].x += FX_MUL(cos, m_bombs[idx].speed);
     }
     {
-        fx16 sin = FX_SinIdx(mBombs[idx].angle >> 4);
-        mBombs[idx].y += FX_MUL(sin, mBombs[idx].speed);
+        fx16 sin = FX_SinIdx(m_bombs[idx].angle >> 4);
+        m_bombs[idx].y += FX_MUL(sin, m_bombs[idx].speed);
     }
-    xv = mBombs[idx].x >> 12;
-    yv = mBombs[idx].y >> 12;
-    if (mBombs[idx].color != 0) {
+    xv = m_bombs[idx].x >> 12;
+    yv = m_bombs[idx].y >> 12;
+    if (m_bombs[idx].color != 0) {
         if (xv + BOMB_RADIUS > BOMROOM_FIELD_W) {
-            mBombs[idx].angle = DEG(180) - mBombs[idx].angle;
-            mBombs[idx].x = FX32_CONST(244);
+            m_bombs[idx].angle = DEG(180) - m_bombs[idx].angle;
+            m_bombs[idx].x = FX32_CONST(244);
         } else if (xv - BOMB_RADIUS < BOMROOM_RIGHT_PEN_X) {
-            mBombs[idx].angle = DEG(180) - mBombs[idx].angle;
-            mBombs[idx].x = FX32_CONST(204);
+            m_bombs[idx].angle = DEG(180) - m_bombs[idx].angle;
+            m_bombs[idx].x = FX32_CONST(204);
         }
         if (yv + BOMB_RADIUS > BOMROOM_PEN_BOTTOM_Y) {
-            mBombs[idx].angle = -mBombs[idx].angle;
-            mBombs[idx].y = FX32_CONST(116);
+            m_bombs[idx].angle = -m_bombs[idx].angle;
+            m_bombs[idx].y = FX32_CONST(116);
         } else if (yv - BOMB_RADIUS < BOMROOM_PEN_TOP_Y) {
-            mBombs[idx].angle = -mBombs[idx].angle;
-            mBombs[idx].y = FX32_CONST(76);
+            m_bombs[idx].angle = -m_bombs[idx].angle;
+            m_bombs[idx].y = FX32_CONST(76);
         }
     } else {
         if (xv + BOMB_RADIUS > BOMROOM_LEFT_PEN_X) {
-            mBombs[idx].angle = DEG(180) - mBombs[idx].angle;
-            mBombs[idx].x = FX32_CONST(52);
+            m_bombs[idx].angle = DEG(180) - m_bombs[idx].angle;
+            m_bombs[idx].x = FX32_CONST(52);
         } else if (xv - BOMB_RADIUS < 0) {
-            mBombs[idx].angle = DEG(180) - mBombs[idx].angle;
-            mBombs[idx].x = FX32_CONST(12);
+            m_bombs[idx].angle = DEG(180) - m_bombs[idx].angle;
+            m_bombs[idx].x = FX32_CONST(12);
         }
         if (yv + BOMB_RADIUS > BOMROOM_PEN_BOTTOM_Y) {
-            mBombs[idx].angle = -mBombs[idx].angle;
-            mBombs[idx].y = FX32_CONST(116);
+            m_bombs[idx].angle = -m_bombs[idx].angle;
+            m_bombs[idx].y = FX32_CONST(116);
         } else if (yv - BOMB_RADIUS < BOMROOM_PEN_TOP_Y) {
-            mBombs[idx].angle = -mBombs[idx].angle;
-            mBombs[idx].y = FX32_CONST(76);
+            m_bombs[idx].angle = -m_bombs[idx].angle;
+            m_bombs[idx].y = FX32_CONST(76);
         }
     }
 }
 
-void dScMgBomroom_c::Bomb_StateExploding(int i) {
-    if (mBombs[i].exploded == 0)
+void dScMgBomroom_c::bomb_state_exploding(int i) {
+    if (m_bombs[i].exploded == 0)
         return;
-    if (mBombs[i].frame != 0) return;
-    if (mBombs[i].counter != 1) return;
-    Sound::PlayBank2_2D(NCS_SE_MGS_BYOYOMI);
-    mDispatchDelay = BOMROOM_BLAST_DELAY;
+    if (m_bombs[i].frame != 0) return;
+    if (m_bombs[i].counter != 1) return;
+    Sound::play_bank2_2_d(NCS_SE_MGS_BYOYOMI);
+    m_dispatch_delay = BOMROOM_BLAST_DELAY;
 }
 
-void dScMgBomroom_c::Bomb_StateChainDelay(int idx) {
-    if (mBombs[idx].marchDelay != 0) {
-        mBombs[idx].marchDelay--;
-        if ((s16)mBombs[idx].marchDelay < 0)
-            mBombs[idx].marchDelay = 0;
+void dScMgBomroom_c::bomb_state_chain_delay(int idx) {
+    if (m_bombs[idx].march_delay != 0) {
+        m_bombs[idx].march_delay--;
+        if ((s16)m_bombs[idx].march_delay < 0)
+            m_bombs[idx].march_delay = 0;
     } else {
-        mBombs[idx].state = BOMB_EXPLODING;
-        mBombs[idx].type = BOMB_TYPE_EXPLOSION;
-        mBombs[idx].frame = 0;
-        mBombs[idx].counter = 0;
+        m_bombs[idx].state = BOMB_EXPLODING;
+        m_bombs[idx].type = BOMB_TYPE_EXPLOSION;
+        m_bombs[idx].frame = 0;
+        m_bombs[idx].counter = 0;
     }
 }
 
-void dScMgBomroom_c::Bomb_StateHeld(int idx) {
-    if (mHeldColor == BOMB_NONE_HELD) {
-        mBombs[idx].state = BOMB_WALK;
-        mBombs[idx].fuse += BOMB_FUSE_REFUND;
-        Bomb_CheckSorted(idx);
-        Bomb_CheckWrongPen(idx);
+void dScMgBomroom_c::bomb_state_held(int idx) {
+    if (m_held_color == BOMB_NONE_HELD) {
+        m_bombs[idx].state = BOMB_WALK;
+        m_bombs[idx].fuse += BOMB_FUSE_REFUND;
+        bomb_check_sorted(idx);
+        bomb_check_wrong_pen(idx);
     } else {
-        int old_x = mBombs[idx].x;
-        int old_y = mBombs[idx].y;
+        int old_x = m_bombs[idx].x;
+        int old_y = m_bombs[idx].y;
         int cx, cy;
         u8 was;
-        int t = gActivePlayerSlot;
+        int t = g_active_player_slot;
 
-        mBombs[idx].x = (gTouchInfo[t].x << 12) - mBombs[idx].grabX;
-        mBombs[idx].y = (gTouchInfo[t].y << 12) - mBombs[idx].grabY;
+        m_bombs[idx].x = (g_touch_info[t].x << 12) - m_bombs[idx].grab_x;
+        m_bombs[idx].y = (g_touch_info[t].y << 12) - m_bombs[idx].grab_y;
         cx = old_x >> 12;
         cy = old_y >> 12;
 
-        Bomb_PushApart(idx);
+        bomb_push_apart(idx);
 
         {
-            int t2 = gActivePlayerSlot;
-            mBombs[idx].x = (gTouchInfo[t2].x << 12) - mBombs[idx].grabX;
-            mBombs[idx].y = (gTouchInfo[t2].y << 12) - mBombs[idx].grabY;
+            int t2 = g_active_player_slot;
+            m_bombs[idx].x = (g_touch_info[t2].x << 12) - m_bombs[idx].grab_x;
+            m_bombs[idx].y = (g_touch_info[t2].y << 12) - m_bombs[idx].grab_y;
         }
 
-        was = mBombs[idx].overPen;
-        if (mBombs[idx].color != 0) {
+        was = m_bombs[idx].over_pen;
+        if (m_bombs[idx].color != 0) {
             if (cx > BOMROOM_RIGHT_PEN_X && cy > BOMROOM_PEN_TOP_Y && cy < BOMROOM_PEN_BOTTOM_Y) {
-                mBombs[idx].overPen = 1;
+                m_bombs[idx].over_pen = 1;
             } else {
-                mBombs[idx].overPen = 0;
+                m_bombs[idx].over_pen = 0;
             }
         } else {
             if (cx < BOMROOM_LEFT_PEN_X && cy > BOMROOM_PEN_TOP_Y && cy < BOMROOM_PEN_BOTTOM_Y) {
-                mBombs[idx].overPen = 1;
+                m_bombs[idx].over_pen = 1;
             } else {
-                mBombs[idx].overPen = 0;
+                m_bombs[idx].over_pen = 0;
             }
         }
 
-        if (was == 0 && mBombs[idx].overPen != 0) {
-            PlayBank2AtScreenX(NCS_SE_MGS_BOMEREA, mBombs[idx].x);
+        if (was == 0 && m_bombs[idx].over_pen != 0) {
+            play_bank2_at_screen_x(NCS_SE_MGS_BOMEREA, m_bombs[idx].x);
         }
 
-        mBombs[idx].dragSound = Sound_KeepLoopingWithTrackParams(mBombs[idx].dragSound, NCS_SEQARC_SYSTEM, NCS_SE_MGS_BOMDRAG, BOMROOM_BOMB_SOUND_TRACK, 0, 0,
-                                              ScreenXToPan(mBombs[idx].x), 0);
-        mBombs[idx].prevX = mBombs[idx].x;
-        mBombs[idx].prevY = mBombs[idx].y;
+        m_bombs[idx].drag_sound = sound_keep_looping_with_track_params(m_bombs[idx].drag_sound, NCS_SEQARC_SYSTEM, NCS_SE_MGS_BOMDRAG, BOMROOM_BOMB_SOUND_TRACK, 0, 0,
+                                              screen_x_to_pan(m_bombs[idx].x), 0);
+        m_bombs[idx].prev_x = m_bombs[idx].x;
+        m_bombs[idx].prev_y = m_bombs[idx].y;
     }
 }
 
-void dScMgBomroom_c::Bomb_StateWalk(int idx) {
-    if (mBombs[idx].fuse != 0) {
-        if (mFusesFrozen == 0) {
-            mBombs[idx].fuse--;
+void dScMgBomroom_c::bomb_state_walk(int idx) {
+    if (m_bombs[idx].fuse != 0) {
+        if (m_fuses_frozen == 0) {
+            m_bombs[idx].fuse--;
         }
-        if ((short)mBombs[idx].fuse < 0) {
-            mBombs[idx].fuse = 0;
+        if ((short)m_bombs[idx].fuse < 0) {
+            m_bombs[idx].fuse = 0;
         }
-        if (mBombs[idx].fuse <= BOMB_FUSE_LOW_FRAMES) {
-            mBombs[idx].type = BOMB_TYPE_FUSE_LOW;
+        if (m_bombs[idx].fuse <= BOMB_FUSE_LOW_FRAMES) {
+            m_bombs[idx].type = BOMB_TYPE_FUSE_LOW;
         }
     } else {
-        mBombs[idx].fuse = 0;
-        mBombs[idx].state = BOMB_EXPLODING;
-        mBombs[idx].type = BOMB_TYPE_EXPLOSION;
-        mBombs[idx].frame = 0;
-        mBombs[idx].counter = 0;
-        mBombs[idx].pen = 0;
-        mBombs[idx].exploded = 1;
-        OnBombExploded(idx);
+        m_bombs[idx].fuse = 0;
+        m_bombs[idx].state = BOMB_EXPLODING;
+        m_bombs[idx].type = BOMB_TYPE_EXPLOSION;
+        m_bombs[idx].frame = 0;
+        m_bombs[idx].counter = 0;
+        m_bombs[idx].pen = 0;
+        m_bombs[idx].exploded = 1;
+        on_bomb_exploded(idx);
         return;
     }
 
-    if (mFusesFrozen != 0) {
+    if (m_fuses_frozen != 0) {
         return;
     }
 
     {
-        fx16 cos = FX_CosIdx(mBombs[idx].angle >> 4);
-        mBombs[idx].x += FX_MUL(cos, mBombs[idx].speed);
+        fx16 cos = FX_CosIdx(m_bombs[idx].angle >> 4);
+        m_bombs[idx].x += FX_MUL(cos, m_bombs[idx].speed);
     }
     {
-        fx16 sin = FX_SinIdx(mBombs[idx].angle >> 4);
-        mBombs[idx].y += FX_MUL(sin, mBombs[idx].speed);
+        fx16 sin = FX_SinIdx(m_bombs[idx].angle >> 4);
+        m_bombs[idx].y += FX_MUL(sin, m_bombs[idx].speed);
     }
-    Bomb_PushApart(idx);
-    Bomb_CheckGrab(idx);
-    mBombs[idx].prevX = mBombs[idx].x;
-    mBombs[idx].prevY = mBombs[idx].y;
+    bomb_push_apart(idx);
+    bomb_check_grab(idx);
+    m_bombs[idx].prev_x = m_bombs[idx].x;
+    m_bombs[idx].prev_y = m_bombs[idx].y;
 }
 
-void dScMgBomroom_c::Bomb_StateWaiting(int i) {
-    if (mBombs[i].marchDelay != 0) {
-        mBombs[i].marchDelay--;
+void dScMgBomroom_c::bomb_state_waiting(int i) {
+    if (m_bombs[i].march_delay != 0) {
+        m_bombs[i].march_delay--;
     } else {
-        mBombs[i].visible = 1;
-        mBombs[i].type = 1;
-        mBombs[i].state = BOMB_WALK;
+        m_bombs[i].visible = 1;
+        m_bombs[i].type = 1;
+        m_bombs[i].state = BOMB_WALK;
     }
 }
 
-extern PMF sBomroomBombStateTable[];
-void dScMgBomroom_c::UpdateBombs() {
-    if (gTouchInfo[gActivePlayerSlot].held == 0)
-        mHeldColor = BOMB_NONE_HELD;
+extern PMF s_bomroom_bomb_state_table[];
+void dScMgBomroom_c::update_bombs() {
+    if (g_touch_info[g_active_player_slot].held == 0)
+        m_held_color = BOMB_NONE_HELD;
     int i;
     for (i = 0; i < BOMROOM_NUM_BOMBS; i++) {
         u8 flag;
-        flag = mBombs[i].active;
+        flag = m_bombs[i].active;
         if (flag != 0) {
-            (this->*sBomroomBombStateTable[mBombs[i].state])(i);
-            Bomb_Animate(i);
+            (this->*s_bomroom_bomb_state_table[m_bombs[i].state])(i);
+            bomb_animate(i);
         }
     }
 }
 
-void dScMgBomroom_c::SpawnBombs() {
-    if (mSpawnDelay != 0) {
-        mSpawnDelay--;
-        if ((s16)mSpawnDelay < 0)
-            mSpawnDelay = 0;
+void dScMgBomroom_c::spawn_bombs() {
+    if (m_spawn_delay != 0) {
+        m_spawn_delay--;
+        if ((s16)m_spawn_delay < 0)
+            m_spawn_delay = 0;
         return;
     }
 
     int stage = 0;
-    if (mSpawnCount >= SPAWN_STAGE_12_AT)
+    if (m_spawn_count >= SPAWN_STAGE_12_AT)
         stage = SPAWN_STAGE_12;
-    else if (mSpawnCount >= SPAWN_STAGE_11_AT)
+    else if (m_spawn_count >= SPAWN_STAGE_11_AT)
         stage = SPAWN_STAGE_11;
-    else if (mSpawnCount >= SPAWN_STAGE_10_AT)
+    else if (m_spawn_count >= SPAWN_STAGE_10_AT)
         stage = SPAWN_STAGE_10;
-    else if (mSpawnCount >= SPAWN_STAGE_9_AT)
+    else if (m_spawn_count >= SPAWN_STAGE_9_AT)
         stage = SPAWN_STAGE_9;
-    else if (mSpawnCount >= SPAWN_STAGE_8_AT)
+    else if (m_spawn_count >= SPAWN_STAGE_8_AT)
         stage = SPAWN_STAGE_8;
-    else if (mSpawnCount >= SPAWN_STAGE_7_AT)
+    else if (m_spawn_count >= SPAWN_STAGE_7_AT)
         stage = SPAWN_STAGE_7;
-    else if (mSpawnCount >= SPAWN_STAGE_6_AT)
+    else if (m_spawn_count >= SPAWN_STAGE_6_AT)
         stage = SPAWN_STAGE_6;
-    else if (mSpawnCount >= SPAWN_STAGE_5_AT)
+    else if (m_spawn_count >= SPAWN_STAGE_5_AT)
         stage = SPAWN_STAGE_5;
-    else if (mSpawnCount >= SPAWN_STAGE_4_AT)
+    else if (m_spawn_count >= SPAWN_STAGE_4_AT)
         stage = SPAWN_STAGE_4;
-    else if (mSpawnCount >= SPAWN_STAGE_3_AT)
+    else if (m_spawn_count >= SPAWN_STAGE_3_AT)
         stage = SPAWN_STAGE_3;
-    else if (mSpawnCount >= SPAWN_STAGE_2_AT)
+    else if (m_spawn_count >= SPAWN_STAGE_2_AT)
         stage = SPAWN_STAGE_2;
-    else if (mSpawnCount >= SPAWN_STAGE_1_AT)
+    else if (m_spawn_count >= SPAWN_STAGE_1_AT)
         stage = 1;
 
     int count = 1;
@@ -1609,14 +1609,14 @@ void dScMgBomroom_c::SpawnBombs() {
     int hatch = 0;
     if (stage == SPAWN_STAGE_7) {
         count = SPAWN_TWO;
-        hatch = (mSpawnHatchFlip & 1) + 1;
-        mSpawnHatchFlip ^= 1;
+        hatch = (m_spawn_hatch_flip & 1) + 1;
+        m_spawn_hatch_flip ^= 1;
         step = SPAWN_WIDE_STEP;
     }
     if (stage == SPAWN_STAGE_8) {
-        int bit = mSpawnHatchFlip & 1;
+        int bit = m_spawn_hatch_flip & 1;
         count = bit + SPAWN_TWO;
-        mSpawnHatchFlip ^= 1;
+        m_spawn_hatch_flip ^= 1;
         hatch = bit + 1;
         if (count == SPAWN_TWO)
             step = SPAWN_WIDE_STEP;
@@ -1629,8 +1629,8 @@ void dScMgBomroom_c::SpawnBombs() {
     }
     if (stage == SPAWN_STAGE_11) {
         count = SPAWN_STAGE_11_COUNT;
-        hatch = (mSpawnHatchFlip & 1) + 1;
-        mSpawnHatchFlip ^= 1;
+        hatch = (m_spawn_hatch_flip & 1) + 1;
+        m_spawn_hatch_flip ^= 1;
         step = SPAWN_NARROW_STEP;
     }
     if (stage >= SPAWN_STAGE_12) {
@@ -1640,511 +1640,511 @@ void dScMgBomroom_c::SpawnBombs() {
 
     for (int i = 0; i < count; i++) {
         for (int j = 0; j < BOMROOM_NUM_BOMBS; j++) {
-            if (mBombs[j].active == 0) {
-                mBombs[j].active = 1;
-                mBombs[j].state = BOMB_WAITING;
-                mBombs[j].substate = 0;
-                mBombs[j].lineSlot = 0;
-                mBombs[j].exploded = 0;
-                mBombs[j].x = FX32_CONST(128);
-                mBombs[j].marchDelay = SPAWN_MARCH_DELAY;
-                mBombs[j].fuse = BOMB_FUSE_FRAMES;
+            if (m_bombs[j].active == 0) {
+                m_bombs[j].active = 1;
+                m_bombs[j].state = BOMB_WAITING;
+                m_bombs[j].substate = 0;
+                m_bombs[j].line_slot = 0;
+                m_bombs[j].exploded = 0;
+                m_bombs[j].x = FX32_CONST(128);
+                m_bombs[j].march_delay = SPAWN_MARCH_DELAY;
+                m_bombs[j].fuse = BOMB_FUSE_FRAMES;
 
-                u32 rnd = RandomIntInternal(&gMinigameRng.value);
-                mBombs[j].color = (((rnd >> 16) & BOMROOM_RAND_MASK) * 2) >> 15;
-                mBombs[j].speed = BOMB_WALK_SPEED;
-                mBombs[j].dragSound = 0;
+                u32 rnd = random_int_internal(&g_minigame_rng.value);
+                m_bombs[j].color = (((rnd >> 16) & BOMROOM_RAND_MASK) * 2) >> 15;
+                m_bombs[j].speed = BOMB_WALK_SPEED;
+                m_bombs[j].drag_sound = 0;
                 if (stage == 0) {
-                    mBombs[j].color = 1;
-                    HatchPanel_Activate(0);
+                    m_bombs[j].color = 1;
+                    hatch_panel_activate(0);
                 }
                 if (stage <= 1) {
-                    mBombs[j].angle = (BOMROOM_RAND(SPAWN_JITTER_STEPS) << 12) + SPAWN_TOP_ANGLE;
-                    mBombs[j].y = 0;
+                    m_bombs[j].angle = (BOMROOM_RAND(SPAWN_JITTER_STEPS) << 12) + SPAWN_TOP_ANGLE;
+                    m_bombs[j].y = 0;
                 } else if (hatch != 0) {
                     if (hatch == 1) {
-                        mBombs[j].angle = step * i + SPAWN_TOP_ANGLE;
-                        mBombs[j].y = 0;
-                        HatchPanel_Activate(0);
+                        m_bombs[j].angle = step * i + SPAWN_TOP_ANGLE;
+                        m_bombs[j].y = 0;
+                        hatch_panel_activate(0);
                     } else {
-                        mBombs[j].angle = step * i + SPAWN_BOTTOM_ANGLE;
-                        mBombs[j].y = FX32_CONST(184);
-                        HatchPanel_Activate(1);
+                        m_bombs[j].angle = step * i + SPAWN_BOTTOM_ANGLE;
+                        m_bombs[j].y = FX32_CONST(184);
+                        hatch_panel_activate(1);
                     }
-                } else if (mSpawnCount & 1) {
+                } else if (m_spawn_count & 1) {
                     if (step != 0)
-                        mBombs[j].angle = step * (i >> 1) + SPAWN_TOP_ANGLE_ODD;
+                        m_bombs[j].angle = step * (i >> 1) + SPAWN_TOP_ANGLE_ODD;
                     else
-                        mBombs[j].angle = (BOMROOM_RAND(SPAWN_JITTER_STEPS) << 12) + SPAWN_TOP_ANGLE;
-                    mBombs[j].y = 0;
-                    HatchPanel_Activate(0);
+                        m_bombs[j].angle = (BOMROOM_RAND(SPAWN_JITTER_STEPS) << 12) + SPAWN_TOP_ANGLE;
+                    m_bombs[j].y = 0;
+                    hatch_panel_activate(0);
                 } else {
                     if (step != 0)
-                        mBombs[j].angle = step * (i >> 1) + SPAWN_BOTTOM_ANGLE_ODD;
+                        m_bombs[j].angle = step * (i >> 1) + SPAWN_BOTTOM_ANGLE_ODD;
                     else
-                        mBombs[j].angle = (BOMROOM_RAND(SPAWN_JITTER_STEPS) << 12) + SPAWN_BOTTOM_ANGLE;
-                    mBombs[j].y = FX32_CONST(184);
-                    HatchPanel_Activate(1);
+                        m_bombs[j].angle = (BOMROOM_RAND(SPAWN_JITTER_STEPS) << 12) + SPAWN_BOTTOM_ANGLE;
+                    m_bombs[j].y = FX32_CONST(184);
+                    hatch_panel_activate(1);
                 }
-                mSpawnCount++;
+                m_spawn_count++;
                 break;
             }
         }
     }
-    mSpawnDelay = sBomroomSpawnDelays[stage];
+    m_spawn_delay = s_bomroom_spawn_delays[stage];
 }
 
-void dScMgBomroom_c::HideExplodedBombs() {
+void dScMgBomroom_c::hide_exploded_bombs() {
     int i;
     for (i = 0; i < BOMROOM_NUM_BOMBS; i++) {
-        if (mBombs[i].active != 0) {
-            if (mBombs[i].state == BOMB_MARCH)
-                mBombs[i].visible = 0;
+        if (m_bombs[i].active != 0) {
+            if (m_bombs[i].state == BOMB_MARCH)
+                m_bombs[i].visible = 0;
         }
     }
 }
 
-void dScMgBomroom_c::ClearBombs() {
+void dScMgBomroom_c::clear_bombs() {
     int i;
     for (i = 0; i < BOMROOM_NUM_BOMBS; i++) {
-        mBombs[i].x = 0;
-        mBombs[i].y = 0;
-        mBombs[i].grabX = 0;
-        mBombs[i].grabY = 0;
-        mBombs[i].speed = 0;
-        mBombs[i].unusedX = 0;
-        mBombs[i].unusedY = 0;
-        mBombs[i].prevX = 0;
-        mBombs[i].prevY = 0;
-        mBombs[i].sound = 0;
-        mBombs[i].dragSound = 0;
-        mBombs[i].angle = 0;
-        mBombs[i].counter = 0;
-        mBombs[i].marchDelay = 0;
-        mBombs[i].fuse = 0;
-        mBombs[i].type = 0;
-        mBombs[i].frame = 0;
-        mBombs[i].color = 0;
-        mBombs[i].state = BOMB_WAITING;
-        mBombs[i].active = 0;
-        mBombs[i].substate = 0;
-        mBombs[i].visible = 0;
-        mBombs[i].pen = 0;
-        mBombs[i].lineSlot = 0;
-        mBombs[i].exploded = 0;
+        m_bombs[i].x = 0;
+        m_bombs[i].y = 0;
+        m_bombs[i].grab_x = 0;
+        m_bombs[i].grab_y = 0;
+        m_bombs[i].speed = 0;
+        m_bombs[i].unused_x = 0;
+        m_bombs[i].unused_y = 0;
+        m_bombs[i].prev_x = 0;
+        m_bombs[i].prev_y = 0;
+        m_bombs[i].sound = 0;
+        m_bombs[i].drag_sound = 0;
+        m_bombs[i].angle = 0;
+        m_bombs[i].counter = 0;
+        m_bombs[i].march_delay = 0;
+        m_bombs[i].fuse = 0;
+        m_bombs[i].type = 0;
+        m_bombs[i].frame = 0;
+        m_bombs[i].color = 0;
+        m_bombs[i].state = BOMB_WAITING;
+        m_bombs[i].active = 0;
+        m_bombs[i].substate = 0;
+        m_bombs[i].visible = 0;
+        m_bombs[i].pen = 0;
+        m_bombs[i].line_slot = 0;
+        m_bombs[i].exploded = 0;
     }
 }
 
-void dScMgBomroom_c::RoundEnd_Finish() {
+void dScMgBomroom_c::round_end_finish() {
     int j;
 
-    UpdateBombs();
+    update_bombs();
 
-    if (mStateTimer != 0) {
-        (mStateTimer)--;
-        if ((s16)mStateTimer < 0)
-            mStateTimer = 0;
+    if (m_state_timer != 0) {
+        (m_state_timer)--;
+        if ((s16)m_state_timer < 0)
+            m_state_timer = 0;
         return;
     }
 
     for (j = 0; j < BOMROOM_NUM_BOMBS; j++) {
-        if (mBombs[j].active == BOMB_ACTIVE_COUNTED) {
-            if (mBombs[j].state == BOMB_MARCH
-             && mBombs[j].substate == BOMB_MARCH_LINED_UP) {
-                mBombs[j].active = 0;
-                mBombs[j].visible = 0;
+        if (m_bombs[j].active == BOMB_ACTIVE_COUNTED) {
+            if (m_bombs[j].state == BOMB_MARCH
+             && m_bombs[j].substate == BOMB_MARCH_LINED_UP) {
+                m_bombs[j].active = 0;
+                m_bombs[j].visible = 0;
             }
         }
     }
 
-    if (mBlastPen != 0) {
-        mStateTimer = BOMROOM_BLAST_DELAY;
-        mSceneState = ROUND_GAME_OVER;
-        mSubState = 0;
-        Mg_SubmitScore(mTallyCount + Mg_GetSubmittedScore());
+    if (m_blast_pen != 0) {
+        m_state_timer = BOMROOM_BLAST_DELAY;
+        m_scene_state = ROUND_GAME_OVER;
+        m_sub_state = 0;
+        mg_submit_score(m_tally_count + mg_get_submitted_score());
     } else {
-        Mg_SubmitScore(mTallyCount + Mg_GetSubmittedScore());
-        mSceneState = ROUND_PLAY;
-        mSubState = 0;
-        mBlastPen = 0;
-        mFusesFrozen = 0;
+        mg_submit_score(m_tally_count + mg_get_submitted_score());
+        m_scene_state = ROUND_PLAY;
+        m_sub_state = 0;
+        m_blast_pen = 0;
+        m_fuses_frozen = 0;
     }
-    mShowTally = 0;
-    mTallyCount = 0;
-    SetBg0Offset(0, 0);
+    m_show_tally = 0;
+    m_tally_count = 0;
+    set_bg0_offset(0, 0);
 }
 
-void dScMgBomroom_c::RoundEnd_Tally() {
+void dScMgBomroom_c::round_end_tally() {
     int found;
     int j;
 
-    UpdateBombs();
+    update_bombs();
 
-    if (mStateTimer != 0) {
-        (mStateTimer)--;
-        if ((s16)mStateTimer > 0)
+    if (m_state_timer != 0) {
+        (m_state_timer)--;
+        if ((s16)m_state_timer > 0)
             return;
-        mStateTimer = 0;
-        mTallyDelay = BOMROOM_TALLY_DELAY;
-        if (AnyBombMarching() != 0) {
-            mBg2State = BG2_LIFT_RAISE;
-            Sound::PlayBank2_2D(NCS_SE_MGS_ELEVAT0);
+        m_state_timer = 0;
+        m_tally_delay = BOMROOM_TALLY_DELAY;
+        if (any_bomb_marching() != 0) {
+            m_bg2_state = BG2_LIFT_RAISE;
+            Sound::play_bank2_2_d(NCS_SE_MGS_ELEVAT0);
         }
         return;
     }
 
-    if (mTallyDelay != 0) {
-        (mTallyDelay)--;
+    if (m_tally_delay != 0) {
+        (m_tally_delay)--;
         return;
     }
 
     found = 0;
     j = 0;
     do {
-        if (mBombs[j].active == 1 && mBombs[j].state == BOMB_MARCH && mBombs[j].substate == BOMB_MARCH_LINED_UP)
+        if (m_bombs[j].active == 1 && m_bombs[j].state == BOMB_MARCH && m_bombs[j].substate == BOMB_MARCH_LINED_UP)
             found = j + 1;
         j++;
     } while (j < BOMROOM_NUM_BOMBS);
 
-    (mTallyTick)++;
-    if (mTallyTick < BOMROOM_TALLY_TICKS)
+    (m_tally_tick)++;
+    if (m_tally_tick < BOMROOM_TALLY_TICKS)
         return;
 
     if (found != 0) {
-        mBombs[found - 1].active = BOMB_ACTIVE_COUNTED;
-        mTallyTick = 0;
-        (mTallyCount)++;
-        Sound::PlayBank2_2D(NCS_SE_MGS_TOUCH2);
+        m_bombs[found - 1].active = BOMB_ACTIVE_COUNTED;
+        m_tally_tick = 0;
+        (m_tally_count)++;
+        Sound::play_bank2_2_d(NCS_SE_MGS_TOUCH2);
     } else {
-        mTallyTick = 0;
-        mStateTimer = BOMROOM_TALLY_END_DELAY;
-        mSubState = ROUND_END_FINISH;
+        m_tally_tick = 0;
+        m_state_timer = BOMROOM_TALLY_END_DELAY;
+        m_sub_state = ROUND_END_FINISH;
     }
 }
 
-int dScMgBomroom_c::AnyBombMarching() {
+int dScMgBomroom_c::any_bomb_marching() {
     int i;
     i = 0;
     do {
-        if (mBombs[i].active == 1 && mBombs[i].state == BOMB_MARCH)
+        if (m_bombs[i].active == 1 && m_bombs[i].state == BOMB_MARCH)
             return 1;
         i++;
     } while (i < BOMROOM_NUM_BOMBS);
     return 0;
 }
 
-void dScMgBomroom_c::RoundEnd_WaitLinedUp() {
-    UpdateBombs();
+void dScMgBomroom_c::round_end_wait_lined_up() {
+    update_bombs();
     int c4 = 0;
     int c2 = 0;
     int i = 0;
     do {
-        if (mBombs[i].active != 0 && mBombs[i].state == BOMB_MARCH) {
-            unsigned char v = mBombs[i].substate;
+        if (m_bombs[i].active != 0 && m_bombs[i].state == BOMB_MARCH) {
+            unsigned char v = m_bombs[i].substate;
             if (v != BOMB_MARCH_OFFSCREEN) c2++;
             if (v != BOMB_MARCH_LINED_UP) c4++;
         }
         i++;
     } while (i < BOMROOM_NUM_BOMBS);
-    if (c2 == 0 && mBg2State == BG2_LIFT_IDLE) {
-        CheckColorComplete();
+    if (c2 == 0 && m_bg2_state == BG2_LIFT_IDLE) {
+        check_color_complete();
     }
     if (c4 != 0) return;
-    TopDoor_Close();
-    mStateTimer = BOMROOM_LINEUP_DELAY;
-    mSubState = ROUND_END_TALLY;
-    mShowTally = 1;
+    top_door_close();
+    m_state_timer = BOMROOM_LINEUP_DELAY;
+    m_sub_state = ROUND_END_TALLY;
+    m_show_tally = 1;
 }
 
-void dScMgBomroom_c::RoundEnd_StartMarch() {
+void dScMgBomroom_c::round_end_start_march() {
     int flag;
     int count;
     int i;
 
-    UpdateBombs();
+    update_bombs();
 
-    if (mStateTimer != 0) {
-        (mStateTimer)--;
-        if ((s16)mStateTimer < 0)
-            mStateTimer = 0;
+    if (m_state_timer != 0) {
+        (m_state_timer)--;
+        if ((s16)m_state_timer < 0)
+            m_state_timer = 0;
         return;
     }
 
-    if (mBlastPen != 0) {
+    if (m_blast_pen != 0) {
         flag = 0;
         count = 0;
         i = 0;
         do {
-            if (mBombs[i].active != 0 && mBombs[i].state != BOMB_MARCH) {
-                mBombs[i].state = BOMB_MARCH;
-                mBombs[i].substate = 0;
-                mBombs[i].speed = FX32_CONST(4);
-                if (mBombs[i].color != 0)
+            if (m_bombs[i].active != 0 && m_bombs[i].state != BOMB_MARCH) {
+                m_bombs[i].state = BOMB_MARCH;
+                m_bombs[i].substate = 0;
+                m_bombs[i].speed = FX32_CONST(4);
+                if (m_bombs[i].color != 0)
                     flag = 1;
                 count++;
             }
             i++;
         } while (i < BOMROOM_NUM_BOMBS);
         if (count != 0) {
-            Sound::PlayBank2_2D(NCS_SE_MGS_BWHIST);
-            if (mBlastPen == 1) {
-                PenGate_Open(0);
-                PenGate_Open(1);
+            Sound::play_bank2_2_d(NCS_SE_MGS_BWHIST);
+            if (m_blast_pen == 1) {
+                pen_gate_open(0);
+                pen_gate_open(1);
             } else {
-                PenGate_Open(flag);
+                pen_gate_open(flag);
             }
         }
     } else {
         i = 0;
         do {
-            if (mBombs[i].active != 0 && mBombs[i].state == BOMB_IN_PEN) {
-                if (mWinColor == mBombs[i].color) {
-                    mBombs[i].state = BOMB_MARCH;
-                    mBombs[i].substate = 0;
-                    mBombs[i].speed = FX32_CONST(4);
+            if (m_bombs[i].active != 0 && m_bombs[i].state == BOMB_IN_PEN) {
+                if (m_win_color == m_bombs[i].color) {
+                    m_bombs[i].state = BOMB_MARCH;
+                    m_bombs[i].substate = 0;
+                    m_bombs[i].speed = FX32_CONST(4);
                 }
             }
             i++;
         } while (i < BOMROOM_NUM_BOMBS);
-        Sound::PlayBank2_2D(NCS_SE_MGS_BWHIST);
-        PenGate_Open(mWinColor);
+        Sound::play_bank2_2_d(NCS_SE_MGS_BWHIST);
+        pen_gate_open(m_win_color);
     }
-    mSubState = 1;
+    m_sub_state = 1;
 }
 
-void dScMgBomroom_c::Round_StateGameOver() {
-    if (mStateTimer == 0)
+void dScMgBomroom_c::round_state_game_over() {
+    if (m_state_timer == 0)
         return;
-    mStateTimer -= 1;
-    if ((s16)mStateTimer > 0)
+    m_state_timer -= 1;
+    if ((s16)m_state_timer > 0)
         return;
-    mStateTimer = 0;
-    Mg_SetSharedState(MG_STATE_RESULTS);
-    mPromptEnabled = 0;
+    m_state_timer = 0;
+    mg_set_shared_state(MG_STATE_RESULTS);
+    m_prompt_enabled = 0;
 }
 
-extern "C" PMFv sBomroomRoundEndTable[];
-void dScMgBomroom_c::Round_StateEnd() {
-    (this->*sBomroomRoundEndTable[mSubState])();
-    HatchPanel_UpdateAll();
-    PenGate_UpdateAll();
-    TopDoor_Update();
+extern "C" pm_fv s_bomroom_round_end_table[];
+void dScMgBomroom_c::round_state_end() {
+    (this->*s_bomroom_round_end_table[m_sub_state])();
+    hatch_panel_update_all();
+    pen_gate_update_all();
+    top_door_update();
 }
 
-void dScMgBomroom_c::Round_StatePlay() {
-    HatchPanel_UpdateAll();
-    SpawnBombs();
-    UpdateBombs();
-    CountSortedBombs();
+void dScMgBomroom_c::round_state_play() {
+    hatch_panel_update_all();
+    spawn_bombs();
+    update_bombs();
+    count_sorted_bombs();
 }
 
-void dScMgBomroom_c::Round_StateStart() {
-    if (mPromptBlinkCount == 0) { mPromptEnabled = 1; mPromptBlinkCount = 1; mPromptBlinkTimer = 0; }
-    mSceneState = ROUND_PLAY;
+void dScMgBomroom_c::round_state_start() {
+    if (m_prompt_blink_count == 0) { m_prompt_enabled = 1; m_prompt_blink_count = 1; m_prompt_blink_timer = 0; }
+    m_scene_state = ROUND_PLAY;
 }
 
-void dScMgBomroom_c::Round_StateSetup() {
-    HatchPanel_ShowAll();
-    PenGate_ShowAll();
-    TopDoor_Show();
-    mSceneState = ROUND_START;
+void dScMgBomroom_c::round_state_setup() {
+    hatch_panel_show_all();
+    pen_gate_show_all();
+    top_door_show();
+    m_scene_state = ROUND_START;
 }
 
-void dScMgBomroom_c::ResetRound() {
-    ClearBombs();
-    mSpawnDelay = 0;
-    mUnusedTimerA = 0;
-    mUnusedTimerB = 0;
-    mHeldColor = BOMB_NONE_HELD;
-    mUnusedFlag = 0;
-    mTallyTick = 0;
-    mBlastPen = 0;
-    mSpawnCount = 0;
-    mDispatchDelay = 0;
-    mShowTally = 0;
-    mFusesFrozen = 0;
-    mSpawnHatchFlip = 0;
-    Mg_SubmitScore(0);
-    HatchPanel_HideAll();
-    PenGate_HideAll();
-    TopDoor_Hide();
-    Marker_HideAll();
-    ResetBg2Lift();
-    SetRoundOver();
+void dScMgBomroom_c::reset_round() {
+    clear_bombs();
+    m_spawn_delay = 0;
+    m_unused_timer_a = 0;
+    m_unused_timer_b = 0;
+    m_held_color = BOMB_NONE_HELD;
+    m_unused_flag = 0;
+    m_tally_tick = 0;
+    m_blast_pen = 0;
+    m_spawn_count = 0;
+    m_dispatch_delay = 0;
+    m_show_tally = 0;
+    m_fuses_frozen = 0;
+    m_spawn_hatch_flip = 0;
+    mg_submit_score(0);
+    hatch_panel_hide_all();
+    pen_gate_hide_all();
+    top_door_hide();
+    marker_hide_all();
+    reset_bg2_lift();
+    set_round_over();
 }
 
-void dScMgBomroom_c::StartRound(int ) {
-    ResetRound();
-    mTallyCount = 0;
-    mSceneState = ROUND_SETUP;
+void dScMgBomroom_c::start_round(int ) {
+    reset_round();
+    m_tally_count = 0;
+    m_scene_state = ROUND_SETUP;
     G2_SetBlendAlpha(1, BOMROOM_BLEND_PLANE2, BOMROOM_BLEND_EV1, BOMROOM_BLEND_EV2);
-    SetBg0Offset(0, 0);
+    set_bg0_offset(0, 0);
 }
 
 s32 dScMgBomroom_c::Render()
 {
-    Bomroom_DrawScore();
-    PenGate_DrawAll();
-    TopDoor_Draw();
-    DrawRemaining();
-    DrawBombs();
-    HatchPanel_DrawAll();
-    Marker_DrawAll();
-    DrawRoundOver();
+    bomroom_draw_score();
+    pen_gate_draw_all();
+    top_door_draw();
+    draw_remaining();
+    draw_bombs();
+    hatch_panel_draw_all();
+    marker_draw_all();
+    draw_round_over();
     return 1;
 }
 
-extern "C" PMFv sBomroomRoundStateTable[];
+extern "C" pm_fv s_bomroom_round_state_table[];
 s32 dScMgBomroom_c::Behavior()
 {
-    if (mDispatchDelay != 0) {
-        mDispatchDelay--;
-        if ((s16)mDispatchDelay <= 0)
-            mDispatchDelay = 0;
+    if (m_dispatch_delay != 0) {
+        m_dispatch_delay--;
+        if ((s16)m_dispatch_delay <= 0)
+            m_dispatch_delay = 0;
     } else {
-        (this->*sBomroomRoundStateTable[mSceneState])();
-        Marker_UpdateAll();
-        UpdateBg2Lift();
+        (this->*s_bomroom_round_state_table[m_scene_state])();
+        marker_update_all();
+        update_bg2_lift();
     }
     return 1;
 }
 
-s32 dScMgBomroom_c::InitResources() {
+s32 dScMgBomroom_c::init_resources() {
     char *b;
 
     volatile u16 fill;
     void *f;
     void *arc;
 
-    gMainScreenLayers |= DISPLAY_LAYER_BG3;
+    g_main_screen_layers |= DISPLAY_LAYER_BG3;
     G2_SetBG3Priority(BOMROOM_BG3_PRIORITY_MAIN);
     G2_SetBG3ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x9000,
                          GX_BG_CHARBASE_0x10000);
 
-    f = LoadFile(ASSET_D_2D_MG_BG_BOMROOM_NCG_BIN);
-    DecompressLZ16(f, (void *)((int)G2_GetBG3CharPtr() + BOMROOM_BG3_CHAR_OFFSET));
-    Deallocate(f);
+    f = load_file(ASSET_D_2D_MG_BG_BOMROOM_NCG_BIN);
+    decompress_lz16(f, (void *)((int)G2_GetBG3CharPtr() + BOMROOM_BG3_CHAR_OFFSET));
+    deallocate(f);
 
-    f = LoadFile(ASSET_D_2D_MG_BG_BOMROOM_NCL_BIN);
+    f = load_file(ASSET_D_2D_MG_BG_BOMROOM_NCL_BIN);
     GX_LoadBGPltt(f, BOMROOM_BG_PLTT_OFFSET, BOMROOM_BG_PLTT_BYTES);
-    Deallocate(f);
+    deallocate(f);
 
-    f = LoadFile(ASSET_D_2D_MG_BG_BOMROOM_UP_NSC_BIN);
+    f = load_file(ASSET_D_2D_MG_BG_BOMROOM_UP_NSC_BIN);
     GX_LoadBG3Scr(f, 0, BOMROOM_SCREEN_BYTES);
-    Deallocate(f);
+    deallocate(f);
 
-    gMainScreenLayers |= DISPLAY_LAYER_BG2;
+    g_main_screen_layers |= DISPLAY_LAYER_BG2;
     G2_SetBG2Priority(1);
     G2_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x512, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0xa000,
                          GX_BG_CHARBASE_0x10000);
 
-    f = LoadFile(ASSET_D_2D_ELEVATOR_NSC_BIN);
+    f = load_file(ASSET_D_2D_ELEVATOR_NSC_BIN);
     b = (char *)G2_GetBG2ScrPtr();
     fill = BOMROOM_ELEVATOR_FILL;
     MI_CpuFill16(b, fill, BOMROOM_ELEVATOR_FILL_BYTES);
     GX_LoadBG2Scr(f, 0, BOMROOM_SCREEN_BYTES);
-    Deallocate(f);
+    deallocate(f);
 
-    gMainScreenLayers |= DISPLAY_LAYER_BG0;
+    g_main_screen_layers |= DISPLAY_LAYER_BG0;
     G2_SetBG0Priority(0);
     G2_SetBG0Control(GX_BG_SCRSIZE_TEXT_512x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0xb000,
                      GX_BG_CHARBASE_0x10000, GX_BG_EXTPLTT_01);
 
-    f = LoadFile(ASSET_D_2D_BLUE_SHADOW_NSC_BIN);
+    f = load_file(ASSET_D_2D_BLUE_SHADOW_NSC_BIN);
     GX_LoadBG0Scr(f, 0, BOMROOM_SCREEN_BYTES);
-    Deallocate(f);
+    deallocate(f);
 
-    f = LoadFile(ASSET_D_2D_LIGHT_UP_NSC_BIN);
+    f = load_file(ASSET_D_2D_LIGHT_UP_NSC_BIN);
     GX_LoadBG0Scr(f, BOMROOM_SCREEN_BYTES, BOMROOM_SCREEN_BYTES);
-    Deallocate(f);
+    deallocate(f);
 
     G2_SetBlendAlpha(1, BOMROOM_BLEND_PLANE2, BOMROOM_BLEND_EV1, BOMROOM_BLEND_EV2);
 
-    arc = LoadFile(ASSET_D_2D_MG_BOMROOM_NCG_BIN);
-    f = LoadFile(ASSET_D_2D_MG_BOMROOM_NCL_BIN);
-    DecompressLZ16(arc, G2_GetOBJCharPtr());
+    arc = load_file(ASSET_D_2D_MG_BOMROOM_NCG_BIN);
+    f = load_file(ASSET_D_2D_MG_BOMROOM_NCL_BIN);
+    decompress_lz16(arc, G2_GetOBJCharPtr());
     GX_LoadOBJPltt(f, 0, BOMROOM_OBJ_PLTT_BYTES);
 
-    gSubScreenLayers |= DISPLAY_LAYER_BG3;
+    g_sub_screen_layers |= DISPLAY_LAYER_BG3;
     G2S_SetBG3Priority(1);
     G2S_SetBG3ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x1000,
                           GX_BG_CHARBASE_0x10000);
 
     {
-        void *f7 = LoadFile(ASSET_D_2D_MG_BG_BOMROOM_NCG_BIN);
-        DecompressLZ16(f7, (char *)G2S_GetBG3CharPtr() + BOMROOM_BG3_CHAR_OFFSET);
-        Deallocate(f7);
+        void *f7 = load_file(ASSET_D_2D_MG_BG_BOMROOM_NCG_BIN);
+        decompress_lz16(f7, (char *)G2S_GetBG3CharPtr() + BOMROOM_BG3_CHAR_OFFSET);
+        deallocate(f7);
 
-        f7 = LoadFile(ASSET_D_2D_MG_BG_BOMROOM_NCL_BIN);
+        f7 = load_file(ASSET_D_2D_MG_BG_BOMROOM_NCL_BIN);
         GXS_LoadBGPltt(f7, BOMROOM_BG_PLTT_OFFSET, BOMROOM_BG_PLTT_BYTES);
-        Deallocate(f7);
+        deallocate(f7);
 
-        f7 = LoadFile(ASSET_D_2D_MG_BG_BOMROOM_DOWN_NSC_BIN);
+        f7 = load_file(ASSET_D_2D_MG_BG_BOMROOM_DOWN_NSC_BIN);
         GXS_LoadBG3Scr(f7, 0, BOMROOM_SCREEN_BYTES);
-        Deallocate(f7);
+        deallocate(f7);
 
-        DecompressLZ16(arc, G2S_GetOBJCharPtr());
+        decompress_lz16(arc, G2S_GetOBJCharPtr());
         GXS_LoadOBJPltt(f, 0, BOMROOM_OBJ_PLTT_BYTES);
-        Deallocate(arc);
-        Deallocate(f);
+        deallocate(arc);
+        deallocate(f);
     }
 
-    ResetRound();
-    HatchPanel_ShowAll();
-    PenGate_ShowAll();
-    TopDoor_Show();
-    mSceneState = ROUND_START;
-    mTallyCount = 0;
-    Mg_SetTopScreenYOffset(BOMROOM_TOP_SCREEN_Y_OFFSET);
-    Mg_SubmitScore(0);
+    reset_round();
+    hatch_panel_show_all();
+    pen_gate_show_all();
+    top_door_show();
+    m_scene_state = ROUND_START;
+    m_tally_count = 0;
+    mg_set_top_screen_y_offset(BOMROOM_TOP_SCREEN_Y_OFFSET);
+    mg_submit_score(0);
     return 1;
 }
 
-void *dScMgBomroom_c_classInit() {
+void *d_sc_mg_bomroom_c_class_init() {
     return new dScMgBomroom_c;
 }
 
-BaseSpawnInfo<void> g_profile_MG_BOMROOM = {dScMgBomroom_c_classInit, 0x172, 0x172};
+BaseSpawnInfo<void> g_profile_mg_bomroom = {d_sc_mg_bomroom_c_class_init, 0x172, 0x172};
 
-extern "C" PMFv sBomroomRoundStateTable[5] = {
-    &dScMgBomroom_c::Round_StateSetup,    &dScMgBomroom_c::Round_StateStart,
-    &dScMgBomroom_c::Round_StatePlay,     &dScMgBomroom_c::Round_StateEnd,
-    &dScMgBomroom_c::Round_StateGameOver,
+extern "C" pm_fv s_bomroom_round_state_table[5] = {
+    &dScMgBomroom_c::round_state_setup,    &dScMgBomroom_c::round_state_start,
+    &dScMgBomroom_c::round_state_play,     &dScMgBomroom_c::round_state_end,
+    &dScMgBomroom_c::round_state_game_over,
 };
-extern "C" PMFv sBomroomRoundEndTable[4] = {
-    &dScMgBomroom_c::RoundEnd_StartMarch,
-    &dScMgBomroom_c::RoundEnd_WaitLinedUp,
-    &dScMgBomroom_c::RoundEnd_Tally,
-    &dScMgBomroom_c::RoundEnd_Finish,
+extern "C" pm_fv s_bomroom_round_end_table[4] = {
+    &dScMgBomroom_c::round_end_start_march,
+    &dScMgBomroom_c::round_end_wait_lined_up,
+    &dScMgBomroom_c::round_end_tally,
+    &dScMgBomroom_c::round_end_finish,
 };
-PMF sBomroomBombStateTable[7] = {
-    &dScMgBomroom_c::Bomb_StateWaiting,   &dScMgBomroom_c::Bomb_StateWalk,
-    &dScMgBomroom_c::Bomb_StateHeld,      &dScMgBomroom_c::Bomb_StateChainDelay,
-    &dScMgBomroom_c::Bomb_StateExploding, &dScMgBomroom_c::Bomb_StateInPen,
-    &dScMgBomroom_c::Bomb_StateMarch,
+PMF s_bomroom_bomb_state_table[7] = {
+    &dScMgBomroom_c::bomb_state_waiting,   &dScMgBomroom_c::bomb_state_walk,
+    &dScMgBomroom_c::bomb_state_held,      &dScMgBomroom_c::bomb_state_chain_delay,
+    &dScMgBomroom_c::bomb_state_exploding, &dScMgBomroom_c::bomb_state_in_pen,
+    &dScMgBomroom_c::bomb_state_march,
 };
-extern "C" PMF sBomroomBombMarchTable[5] = {
-    &dScMgBomroom_c::BombMarch_ToGate,    &dScMgBomroom_c::BombMarch_Exit,
-    &dScMgBomroom_c::BombMarch_Offscreen, &dScMgBomroom_c::BombMarch_ToLine,
-    &dScMgBomroom_c::BombMarch_LinedUp,
+extern "C" PMF s_bomroom_bomb_march_table[5] = {
+    &dScMgBomroom_c::bomb_march_to_gate,    &dScMgBomroom_c::bomb_march_exit,
+    &dScMgBomroom_c::bomb_march_offscreen, &dScMgBomroom_c::bomb_march_to_line,
+    &dScMgBomroom_c::bomb_march_lined_up,
 };
-extern "C" PMF sBomroomHatchPanelStateTable[4] = {
-    &dScMgBomroom_c::HatchPanel_StateIdle,
-    &dScMgBomroom_c::HatchPanel_StateAnimate,
-    &dScMgBomroom_c::HatchPanel_StateHeld,
-    &dScMgBomroom_c::HatchPanel_StateRevert,
+extern "C" PMF s_bomroom_hatch_panel_state_table[4] = {
+    &dScMgBomroom_c::hatch_panel_state_idle,
+    &dScMgBomroom_c::hatch_panel_state_animate,
+    &dScMgBomroom_c::hatch_panel_state_held,
+    &dScMgBomroom_c::hatch_panel_state_revert,
 };
-extern "C" PMF sBomroomPenGateStateTable[4] = {
-    &dScMgBomroom_c::PenGate_StateShut,
-    &dScMgBomroom_c::PenGate_StateOpening,
-    &dScMgBomroom_c::PenGate_StateHold,
-    &dScMgBomroom_c::PenGate_StateClosing,
+extern "C" PMF s_bomroom_pen_gate_state_table[4] = {
+    &dScMgBomroom_c::pen_gate_state_shut,
+    &dScMgBomroom_c::pen_gate_state_opening,
+    &dScMgBomroom_c::pen_gate_state_hold,
+    &dScMgBomroom_c::pen_gate_state_closing,
 };
-extern "C" PMF sBomroomTopDoorStateTable[4] = {
-    &dScMgBomroom_c::TopDoor_StateShut,
-    &dScMgBomroom_c::TopDoor_StateOpening,
-    &dScMgBomroom_c::TopDoor_StateOpen,
-    &dScMgBomroom_c::TopDoor_StateClosing,
+extern "C" PMF s_bomroom_top_door_state_table[4] = {
+    &dScMgBomroom_c::top_door_state_shut,
+    &dScMgBomroom_c::top_door_state_opening,
+    &dScMgBomroom_c::top_door_state_open,
+    &dScMgBomroom_c::top_door_state_closing,
 };
 
-int sCardSelectLocked[3];
+int s_card_select_locked[3];

@@ -8,39 +8,39 @@
 #include "engine/collision/terrain_query_actor.h"
 
 struct daBbl_c : dEnemyBase_c {
-    typedef int (daBbl_c::*StateFn)();
+    typedef int (daBbl_c::*state_fn)();
 
     struct State {
-        StateFn mEnter;
-        StateFn mExecute;
+        state_fn m_enter;
+        state_fn m_execute;
     };
 
-    dCcAc_c mdCcAc_c;
-    dBgCh_Actr mWithMeshClsn;
-    State *mState;
-    Vector3 mSpawnPos;
-    u8 mJumps;                
+    dCcAc_c md_cc_ac_c;
+    dBgCh_Actr m_with_mesh_clsn;
+    State *m_state;
+    Vector3 m_spawn_pos;
+    u8 m_jumps;                
 
     u8 pad_311[0x3];
-    s32 mFireParticle;  
-    s32 mSmokeParticle;
+    s32 m_fire_particle;  
+    s32 m_smoke_particle;
 
     virtual ~daBbl_c() {}
 
-    virtual int InitResources();
-    virtual int CleanupResources();
+    virtual int init_resources();
+    virtual int cleanup_resources();
     virtual int Behavior();
     virtual int Render();
-    virtual void OnPendingDestroy();
-    virtual s32 OnYoshiTryEat();
+    virtual void on_pending_destroy();
+    virtual s32 on_yoshi_try_eat();
 
-    int ExecuteJump();
-    int EnterJump();
-    int ExecuteFountain();
-    int EnterFountain();
-    int SetState(State *state);
+    int execute_jump();
+    int enter_jump();
+    int execute_fountain();
+    int enter_fountain();
+    int set_state(State *state);
 };
 
-typedef char daBbl_c_size_must_be_0x31c[sizeof(daBbl_c) == 0x31c ? 1 : -1];
+typedef char DaBblCSizeMustBe0x31c[sizeof(daBbl_c) == 0x31c ? 1 : -1];
 
 #endif

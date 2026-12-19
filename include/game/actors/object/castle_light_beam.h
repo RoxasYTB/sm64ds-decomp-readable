@@ -6,22 +6,22 @@
 #include "engine/collision/hitbox_actor_position.h"
 
 struct daObjC1Hikari_c : dActor_c {
-    dExtSimpleModel_c mModel;
-    dCcAcPos_c mCylinder;
-    daPly_c *mTalkPlayer;
-    u16 mSoundTimers[2];
+    dExtSimpleModel_c m_model;
+    dCcAcPos_c m_cylinder;
+    daPly_c *m_talk_player;
+    u16 m_sound_timers[2];
 
     virtual ~daObjC1Hikari_c() {}
 
-    virtual int InitResources();
-    virtual int CleanupResources();
+    virtual int init_resources();
+    virtual int cleanup_resources();
     virtual int Behavior();
     virtual int Render();
 
-    void UpdateModelTransform();
+    void update_model_transform();
 };
 
-typedef char daObjC1Hikari_c_size_must_be_0x16c[
+typedef char DaObjC1HikariCSizeMustBe0x16c[
     sizeof(daObjC1Hikari_c) == 0x16c ? 1 : -1];
 
 #endif

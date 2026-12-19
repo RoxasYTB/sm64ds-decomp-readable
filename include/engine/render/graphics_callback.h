@@ -5,10 +5,10 @@ class dGraph_c {
 public:
     class callback_c {
     public:
-        virtual int GraphCallback0();
-        virtual int GraphCallback1();
-        virtual int GraphCallback2();
-        virtual int GraphCallback3();
+        virtual int graph_callback0();
+        virtual int graph_callback1();
+        virtual int graph_callback2();
+        virtual int graph_callback3();
     };
 };
 

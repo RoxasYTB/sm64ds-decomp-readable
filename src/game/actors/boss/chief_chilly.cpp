@@ -1,4 +1,4 @@
-enum daKing_Donketu_c_AssetId {
+enum DaKingDonketuCAssetId {
     ASSET_KING_ICE_DONKETU_DAMAGE_BCA = 0x0354,
     ASSET_KING_ICE_DONKETU_DEAD_BCA = 0x0355,
     ASSET_KING_ICE_DONKETU_HIT_BCA = 0x0356,
@@ -117,122 +117,122 @@ struct C { char pad[0x37c]; PMF *pp; };
 
 enum Bool { FALSE, TRUE };
 
-extern AnimFile gKingIceDonketuDeadAnimationFile;
-extern AnimFile gKingIceDonketuWalkAnimationFile;
-extern AnimFile gKingIceDonketuJumpEdAnimationFile;
-extern ModelFile gKingIceDonketuModelModelFile;
-extern AnimFile gKingIceDonketuHitAnimationFile;
-extern AnimFile gKingIceDonketuDamageAnimationFile;
-extern AnimFile gKingIceDonketuJumpStAnimationFile;
-extern AnimFile gKingIceDonketuWaitAnimationFile;
+extern AnimFile g_king_ice_donketu_dead_animation_file;
+extern AnimFile g_king_ice_donketu_walk_animation_file;
+extern AnimFile g_king_ice_donketu_jump_ed_animation_file;
+extern ModelFile g_king_ice_donketu_model_model_file;
+extern AnimFile g_king_ice_donketu_hit_animation_file;
+extern AnimFile g_king_ice_donketu_damage_animation_file;
+extern AnimFile g_king_ice_donketu_jump_st_animation_file;
+extern AnimFile g_king_ice_donketu_wait_animation_file;
 
 struct CylinderOffset {
     fx32 x, y, z;
 };
-extern CylinderOffset sKingDonketuCylinderOffset;
+extern CylinderOffset s_king_donketu_cylinder_offset;
 
-extern daKing_Donketu_c::State sWaypointHopState;
-extern daKing_Donketu_c::State sKingDonketuIntroTalkState;
-extern daKing_Donketu_c::State sLeapToSpawnState;
-extern daKing_Donketu_c::State sIntroTalkEndState;
-extern daKing_Donketu_c::State sKingDonketuChaseState;
-extern daKing_Donketu_c::State sDefeatState;
-extern daKing_Donketu_c::State sJumpEndState;
-extern daKing_Donketu_c::State sTurnToSpawnState;
-extern daKing_Donketu_c::State sHitReactionState;
-extern daKing_Donketu_c::State sDefeatCutscene1State;
-extern daKing_Donketu_c::State sKnockedOffEdgeState;
-extern daKing_Donketu_c::State sEdgeWobbleState;
-extern daKing_Donketu_c::State sDefeatCutscene2State;
-extern daKing_Donketu_c::State sDefeatFallState;
-extern daKing_Donketu_c::State sFirstWaypointHopState;
-extern daKing_Donketu_c::State sDefeatCutscene3State;
+extern daKing_Donketu_c::State s_waypoint_hop_state;
+extern daKing_Donketu_c::State s_king_donketu_intro_talk_state;
+extern daKing_Donketu_c::State s_leap_to_spawn_state;
+extern daKing_Donketu_c::State s_intro_talk_end_state;
+extern daKing_Donketu_c::State s_king_donketu_chase_state;
+extern daKing_Donketu_c::State s_defeat_state;
+extern daKing_Donketu_c::State s_jump_end_state;
+extern daKing_Donketu_c::State s_turn_to_spawn_state;
+extern daKing_Donketu_c::State s_hit_reaction_state;
+extern daKing_Donketu_c::State s_defeat_cutscene1_state;
+extern daKing_Donketu_c::State s_knocked_off_edge_state;
+extern daKing_Donketu_c::State s_edge_wobble_state;
+extern daKing_Donketu_c::State s_defeat_cutscene2_state;
+extern daKing_Donketu_c::State s_defeat_fall_state;
+extern daKing_Donketu_c::State s_first_waypoint_hop_state;
+extern daKing_Donketu_c::State s_defeat_cutscene3_state;
 
 extern "C" {
-struct BCA_File;
-extern ModelFile gScaleUpKinokoModelFile;
-extern short Vec3_HorzAngle(const Vector3 *a, const Vector3 *b);
-extern void Matrix4x3_FromRotationY(Matrix4x3 *m, int angle);
+struct BCAFile;
+extern ModelFile g_scale_up_kinoko_model_file;
+extern short vec3_horz_angle(const Vector3 *a, const Vector3 *b);
+extern void matrix4_x3_from_rotation_y(Matrix4x3 *m, int angle);
 extern void MTX_MultVec43(const VecFx32 *in, const Matrix4x3 *m, VecFx32 *out);
 extern void MTX_Concat43(void *dst, void *a, void *b);
-extern dCamera_c *gCamera;
-extern union Matrix4x3 gScratchMtx;
-extern void Vec3_Sub(Vector3 *out, const Vector3 *a, const Vector3 *b);
-extern fx32 Vec3_HorzLen(const Vector3 *v);
-extern int Vec3_ApproachHorz(Vector3 *, Vector3 *, int);
+extern dCamera_c *g_camera;
+extern union Matrix4x3 g_scratch_mtx;
+extern void vec3_sub(Vector3 *out, const Vector3 *a, const Vector3 *b);
+extern fx32 vec3_horz_len(const Vector3 *v);
+extern int vec3_approach_horz(Vector3 *, Vector3 *, int);
 
 }
-int ChiefChilly_ChangeState(C *c, PMF *p);
-extern void PlayBank3SoundAtPosition(unsigned int a, const Vector3 *b);
+int chief_chilly_change_state(C *c, PMF *p);
+extern void play_bank3_sound_at_position(unsigned int a, const Vector3 *b);
 extern "C" {
-extern void Matrix4x3_ApplyInPlaceToRotationX(union Matrix4x3 *m, short angX);
+extern void matrix4_x3_apply_in_place_to_rotation_x(union Matrix4x3 *m, short ang_x);
 
-extern void Vec3_Asr(Vector3 *d, Vector3 *s, int sh);
-extern void Matrix4x3_FromTranslation(union Matrix4x3 *m, int x, int y, int z);
-extern void Matrix4x3_ApplyInPlaceToRotationXYZExt(void* m, int x, int y, int z);
+extern void vec3_asr(Vector3 *d, Vector3 *s, int sh);
+extern void matrix4_x3_from_translation(union Matrix4x3 *m, int x, int y, int z);
+extern void matrix4_x3_apply_in_place_to_rotation_xyz_ext(void* m, int x, int y, int z);
 }
-extern s16 Vec3_VertAngle(const Vector3 *a, const Vector3 *b);
-extern void UnloadKeyModels(int i);
+extern s16 vec3_vert_angle(const Vector3 *a, const Vector3 *b);
+extern void unload_key_models(int i);
 
 daKing_Donketu_c::~daKing_Donketu_c()
 {
 }
 
-void daKing_Donketu_c::RenewLoopedParticles() {
+void daKing_Donketu_c::renew_looped_particles() {
     Vector3 pos, in, out;
     int y;
-    pos.x = mPos.x;
-    y = mPos.y;
+    pos.x = m_pos.x;
+    y = m_pos.y;
     pos.y = y;
-    pos.z = mPos.z;
-    pos.y = y + FX_MUL(mScale.x, FX32_CONST(30));
+    pos.z = m_pos.z;
+    pos.y = y + FX_MUL(m_scale.x, FX32_CONST(30));
 
-    Vec3_HorzAngle(&mPos, &mSpawnPos);
+    vec3_horz_angle(&m_pos, &m_spawn_pos);
     in.z = 0; in.z = FX32_CONST(200); in.x = 0; in.y = 0;
     out.x = 0; out.y = 0; out.z = 0;
-    Matrix4x3_FromRotationY(&gScratchMtx, mPrevAngle.y);
-    MTX_MultVec43(&in, &gScratchMtx, &out);
+    matrix4_x3_from_rotation_y(&g_scratch_mtx, m_prev_angle.y);
+    MTX_MultVec43(&in, &g_scratch_mtx, &out);
     pos.x = pos.x + out.x;
     pos.z = pos.z + out.z;
     mParticleId0 = Particle::System::New(mParticleId0, KING_DONKETU_PTCL_STEP_A, pos.x, pos.y, pos.z, 0, 0);
     mParticleId1 = Particle::System::New(mParticleId1, KING_DONKETU_PTCL_STEP_B, pos.x, pos.y, pos.z, 0, 0);
     if (mParticleId0 != 0) {
-        Particle::System *sys = Particle::System::FromUniqueID(mParticleId0);
+        Particle::System *sys = Particle::System::from_unique_id(mParticleId0);
         if (sys != 0)
-            sys->emitRadius = mScale.x * KING_DONKETU_EMIT_RADIUS;
+            sys->emitRadius = m_scale.x * KING_DONKETU_EMIT_RADIUS;
     }
     if (mParticleId1 == 0)
         return;
     {
-        Particle::System *sys = Particle::System::FromUniqueID(mParticleId1);
+        Particle::System *sys = Particle::System::from_unique_id(mParticleId1);
         if (sys != 0)
-            sys->emitRadius = mScale.x * KING_DONKETU_EMIT_RADIUS;
+            sys->emitRadius = m_scale.x * KING_DONKETU_EMIT_RADIUS;
     }
 }
 
-void daKing_Donketu_c::SpawnLandingEffects(int strength) {
-    Vector3 bonePos;
+void daKing_Donketu_c::spawn_landing_effects(int strength) {
+    Vector3 bone_pos;
     Vector3 pos;
     Vector3 offset;
     Vector3 rotated;
     Vector3 shifted;
-    Vector3 dustPos;
-    gCamera->ShakeFromPoint(&mPos, strength);
-    gScratchMtx = mBlendAnmModel.mat4x3;
-    MTX_Concat43(&mBlendAnmModel.data.transforms[mStepBoneIdx], &gScratchMtx, &gScratchMtx);
-    mStepBoneIdx ^= 1;
-    bonePos.x = gScratchMtx.t.x;
-    bonePos.y = gScratchMtx.t.y;
-    bonePos.z = gScratchMtx.t.z;
-    Vec3_Lsl(&shifted, &bonePos, KING_DONKETU_POS_SHIFT);
-    bonePos = shifted;
-    if (mState == &sKingDonketuChaseState) {
-        dustPos = bonePos;
-        HugeLandingDustAt(dustPos, 1);
+    Vector3 dust_pos;
+    g_camera->shake_from_point(&m_pos, strength);
+    g_scratch_mtx = m_blend_anm_model.mat4x3;
+    MTX_Concat43(&m_blend_anm_model.data.transforms[m_step_bone_idx], &g_scratch_mtx, &g_scratch_mtx);
+    m_step_bone_idx ^= 1;
+    bone_pos.x = g_scratch_mtx.t.x;
+    bone_pos.y = g_scratch_mtx.t.y;
+    bone_pos.z = g_scratch_mtx.t.z;
+    vec3_lsl(&shifted, &bone_pos, KING_DONKETU_POS_SHIFT);
+    bone_pos = shifted;
+    if (m_state == &s_king_donketu_chase_state) {
+        dust_pos = bone_pos;
+        huge_landing_dust_at(dust_pos, 1);
         return;
     }
-    pos = mPos;
-    if (mState == &sKnockedOffEdgeState || mState == &sDefeatFallState) {
+    pos = m_pos;
+    if (m_state == &s_knocked_off_edge_state || m_state == &s_defeat_fall_state) {
         offset.x = 0;
         offset.y = 0;
         offset.z = 0;
@@ -240,83 +240,83 @@ void daKing_Donketu_c::SpawnLandingEffects(int strength) {
         rotated.x = 0;
         rotated.y = 0;
         rotated.z = 0;
-        Matrix4x3_FromRotationY(&gScratchMtx, mAngle.y);
-        MTX_MultVec43(&offset, &gScratchMtx, &rotated);
+        matrix4_x3_from_rotation_y(&g_scratch_mtx, m_angle.y);
+        MTX_MultVec43(&offset, &g_scratch_mtx, &rotated);
         pos.x += rotated.x;
         pos.z += rotated.z;
     }
-    Particle::System::NewSimple(kPtclChiefChillyStepA, pos.x, pos.y, pos.z);
-    Particle::System::NewSimple(kPtclChiefChillyStepB, pos.x, pos.y, pos.z);
+    Particle::System::new_simple(PTCL_CHIEF_CHILLY_STEP_A, pos.x, pos.y, pos.z);
+    Particle::System::new_simple(PTCL_CHIEF_CHILLY_STEP_B, pos.x, pos.y, pos.z);
 }
 
-void daKing_Donketu_c::SpawnHitParticles(dActor_c *b) {
+void daKing_Donketu_c::spawn_hit_particles(dActor_c *b) {
     Vector3 dir, pos, aim, diff;
     s16 yaw, pitch;
     fx32 radius, horz;
 
-    const Vector3 &target = b->mPos;
-    pos = mPos;
+    const Vector3 &target = b->m_pos;
+    pos = m_pos;
     aim = target;
-    radius = mdCcAcPos_c.radius;
-    pos.y += mdCcAcPos_c.height;
+    radius = md_cc_ac_pos_c.radius;
+    pos.y += md_cc_ac_pos_c.height;
     aim.y += FX32_CONST(70);
-    Vec3_Sub(&diff, &aim, &pos);
+    vec3_sub(&diff, &aim, &pos);
     dir = diff;
     yaw = cstd::atan2(dir.x, dir.z);
-    pitch = cstd::atan2(dir.y, Vec3_HorzLen(&dir));
+    pitch = cstd::atan2(dir.y, vec3_horz_len(&dir));
     horz = FX_MUL(radius, FX_CosIdx((u16)pitch >> 4));
     pos.x += FX_MUL(horz, FX_SinIdx((u16)yaw >> 4));
     pos.y += FX_MUL(radius, FX_SinIdx((u16)pitch >> 4));
     pos.z += FX_MUL(horz, FX_CosIdx((u16)yaw >> 4));
-    Particle::System::NewSimple(kPtclChiefChillyHitA, pos.x, pos.y, pos.z);
-    Particle::System::NewSimple(kPtclChiefChillyHitB, pos.x, pos.y, pos.z);
+    Particle::System::new_simple(PTCL_CHIEF_CHILLY_HIT_A, pos.x, pos.y, pos.z);
+    Particle::System::new_simple(PTCL_CHIEF_CHILLY_HIT_B, pos.x, pos.y, pos.z);
 }
 
-s32 daKing_Donketu_c::HandleHit() {
+s32 daKing_Donketu_c::handle_hit() {
     dActor_c* target;
     s32 hit;
     u32 id;
 
-    if (DecIfAbove0_Short(&mHitCooldown) != 0)
+    if (dec_if_above0_short(&m_hit_cooldown) != 0)
         return 0;
-    id = mdCcAcPos_c.otherOwner;
+    id = md_cc_ac_pos_c.other_owner;
     if (id == 0)
         return 0;
-    target = dActor_c::FindWithID(id);
+    target = dActor_c::find_with_id(id);
     if (!target)
         return 0;
 
     hit = 0;
-    if (mdCcAcPos_c.hitFlags & (DCC_EGG | DCC_EXPLOSION)) {
-        SpawnHitParticles(this);
-        mHorzSpeed = FX32_CONST(32);
+    if (md_cc_ac_pos_c.hit_flags & (DCC_EGG | DCC_EXPLOSION)) {
+        spawn_hit_particles(this);
+        m_horz_speed = FX32_CONST(32);
         hit = 1;
     }
 
     {
-        int isBf = (target->actorID == ACTOR_PLAYER);
-        if (isBf == 1) {
+        int is_bf = (target->actorID == ACTOR_PLAYER);
+        if (is_bf == 1) {
             daPly_c *player = (daPly_c *)target;
-            if (player->mIsMega != 0) {
-                s32 flags = mdCcAcPos_c.hitFlags & KING_DONKETU_HIT_MASK;
+            if (player->m_is_mega != 0) {
+                s32 flags = md_cc_ac_pos_c.hit_flags & KING_DONKETU_HIT_MASK;
                 if (flags) {
-                    mHorzSpeed = FX32_CONST(65);
+                    m_horz_speed = FX32_CONST(65);
                     hit = 1;
                 }
             }
             if (hit == 0) {
-                s32 flags = mdCcAcPos_c.hitFlags & KING_DONKETU_HIT_MASK_2;
+                s32 flags = md_cc_ac_pos_c.hit_flags & KING_DONKETU_HIT_MASK_2;
                 if (flags) {
-                    SpawnHitParticles(this);
-                    mHorzSpeed = FX32_CONST(45);
+                    spawn_hit_particles(this);
+                    m_horz_speed = FX32_CONST(45);
                     hit = 1;
                 }
             }
             if (hit == 0) {
-                if ((mdCcAcPos_c.hitFlags & (DCC_MEGA_CHARACTER | DCC_GROUND_POUND | DCC_PUNCH)) || (player->mIsMetal != 0) ||
-                    (JumpedOnByPlayer(mdCcAcPos_c, *player) != 0)) {
-                    SpawnHitParticles(this);
-                    mHorzSpeed = FX32_CONST(32);
+                if ((md_cc_ac_pos_c.hit_flags & (DCC_MEGA_CHARACTER | DCC_GROUND_POUND | DCC_PUNCH)) || (player->m_is_metal != 0) ||
+                    (jumped_on_by_player(md_cc_ac_pos_c, *player) != 0)) {
+                    spawn_hit_particles(this);
+                    m_horz_speed = FX32_CONST(32);
                     hit = 1;
                 }
             }
@@ -324,9 +324,9 @@ s32 daKing_Donketu_c::HandleHit() {
     }
 
     if (hit == 0) {
-        if (mdCcAcPos_c.hitFlags & DCC_DIVE) {
-            SpawnHitParticles(this);
-            mHorzSpeed = FX32_CONST(61);
+        if (md_cc_ac_pos_c.hit_flags & DCC_DIVE) {
+            spawn_hit_particles(this);
+            m_horz_speed = FX32_CONST(61);
             hit = 1;
         }
     }
@@ -334,17 +334,17 @@ s32 daKing_Donketu_c::HandleHit() {
     if (hit != 0) {
         s32 count;
         s32 i;
-        s32 shortY;
+        s32 short_y;
         Vector3 v;
         s32 rnd;
 
-        mHitCooldown = KING_DONKETU_HANDLE_HIT_HIT_COOLDOWN_FRAMES;
-        PlayBank3SoundAtPosition(SND_HIT_REGISTERED, &mCamSpacePos);
-        rnd = RandomIntInternal(&gActorRng.value);
+        m_hit_cooldown = KING_DONKETU_HANDLE_HIT_HIT_COOLDOWN_FRAMES;
+        play_bank3_sound_at_position(SND_HIT_REGISTERED, &m_cam_space_pos);
+        rnd = random_int_internal(&g_actor_rng.value);
         if (((rnd >> 8) & KING_DONKETU_DROP_RAND_MASK) == 0) {
-            v.x = mPos.x;
-            v.y = mPos.y;
-            v.z = mPos.z;
+            v.x = m_pos.x;
+            v.y = m_pos.y;
+            v.z = m_pos.z;
             count = (rnd >> 0xc) & KING_DONKETU_DROP_COUNT_MASK;
             v.y = v.y + FX32_CONST(100);
             if (count == 0)
@@ -352,26 +352,26 @@ s32 daKing_Donketu_c::HandleHit() {
             i = 0;
             if (count > 0) {
                 do {
-                    dActor_c *actor = dActor_c::Spawn(ACTOR_COIN, 0, v, 0, mAreaId, -1);
+                    dActor_c *actor = dActor_c::spawn(ACTOR_COIN, 0, v, 0, m_area_id, -1);
                     if (actor != 0) {
-                        rnd = RandomIntInternal(&gActorRng.value);
-                        shortY = ((s32)((((u32)rnd >> 8) & KING_DONKETU_COIN_ANGLE_RAND_MASK) << 0x1c)) >> 0x10;
-                        actor->mPrevAngle.x = 0;
-                        actor->mPrevAngle.y = (s16)shortY;
-                        actor->mPrevAngle.z = 0;
-                        actor->mHorzSpeed = FX32_CONST(10);
-                        if (SaveData::IsCharacterUnlocked(PLAYER_CHAR_WARIO) != 0) {
-                            mCoinsSpawned += 1;
-                            if (mCoinsSpawned > KING_DONKETU_COINS_FOR_MUSHROOM) {
+                        rnd = random_int_internal(&g_actor_rng.value);
+                        short_y = ((s32)((((u32)rnd >> 8) & KING_DONKETU_COIN_ANGLE_RAND_MASK) << 0x1c)) >> 0x10;
+                        actor->m_prev_angle.x = 0;
+                        actor->m_prev_angle.y = (s16)short_y;
+                        actor->m_prev_angle.z = 0;
+                        actor->m_horz_speed = FX32_CONST(10);
+                        if (SaveData::is_character_unlocked(PLAYER_CHAR_WARIO) != 0) {
+                            m_coins_spawned += 1;
+                            if (m_coins_spawned > KING_DONKETU_COINS_FOR_MUSHROOM) {
                                 dActor_c *actor2 =
-                                    dActor_c::Spawn(ACTOR_SCALEUP_KINOKO, 0, v, 0, mAreaId, -1);
+                                    dActor_c::spawn(ACTOR_SCALEUP_KINOKO, 0, v, 0, m_area_id, -1);
                                 if (actor2 != 0) {
-                                    actor2->mPrevAngle.x = 0;
-                                    actor2->mPrevAngle.y = (s16)shortY;
-                                    actor2->mPrevAngle.z = 0;
-                                    actor2->mHorzSpeed = FX32_CONST(10);
+                                    actor2->m_prev_angle.x = 0;
+                                    actor2->m_prev_angle.y = (s16)short_y;
+                                    actor2->m_prev_angle.z = 0;
+                                    actor2->m_horz_speed = FX32_CONST(10);
                                 }
-                                mCoinsSpawned = 0;
+                                m_coins_spawned = 0;
                             }
                         }
                     }
@@ -380,367 +380,367 @@ s32 daKing_Donketu_c::HandleHit() {
             }
         }
         {
-            void *anim = mState;
-            if (anim != &sEdgeWobbleState && anim != &sHitReactionState) {
-                ChiefChilly_ChangeState((C *)(this), (PMF *)&sHitReactionState);
+            void *anim = m_state;
+            if (anim != &s_edge_wobble_state && anim != &s_hit_reaction_state) {
+                chief_chilly_change_state((C *)(this), (PMF *)&s_hit_reaction_state);
             }
         }
         return 1;
     }
 
     Vector3 v2;
-    v2.x = mPos.x;
-    v2.y = mPos.y;
-    v2.z = mPos.z;
+    v2.x = m_pos.x;
+    v2.y = m_pos.y;
+    v2.z = m_pos.z;
     if (((daPly_c *)target)->Hurt(v2, 0, FX32_CONST(20), 1, 0, 1) != 0) {
-        s32 *pv = &target->mPos.x;
-        Particle::System::NewSimple(kPtclChiefChillyHitPlayer, pv[0], pv[1], pv[2]);
-        if (mState == &sEdgeWobbleState) {
-            PlayBank3SoundAtPosition(SND_HIT_REGISTERED, &mCamSpacePos);
+        s32 *pv = &target->m_pos.x;
+        Particle::System::new_simple(PTCL_CHIEF_CHILLY_HIT_PLAYER, pv[0], pv[1], pv[2]);
+        if (m_state == &s_edge_wobble_state) {
+            play_bank3_sound_at_position(SND_HIT_REGISTERED, &m_cam_space_pos);
             return 1;
         }
-        mPrevAngle.y += DEG(180);
-        PlayBank3SoundAtPosition(SND_REVERSE_AFTER_HURT, &mCamSpacePos);
-        ChiefChilly_ChangeState((C *)(this), (PMF *)&sKingDonketuChaseState);
-        mBlendAnmModel.SetAnim(*(BCA_File *)gKingIceDonketuHitAnimationFile.filePtr, KING_DONKETU_BLEND_FRAMES, ANIM_PLAY_ONCE,
+        m_prev_angle.y += DEG(180);
+        play_bank3_sound_at_position(SND_REVERSE_AFTER_HURT, &m_cam_space_pos);
+        chief_chilly_change_state((C *)(this), (PMF *)&s_king_donketu_chase_state);
+        m_blend_anm_model.set_anim(*(BCAFile *)g_king_ice_donketu_hit_animation_file.file_ptr, KING_DONKETU_BLEND_FRAMES, ANIM_PLAY_ONCE,
                                FX32_ONE, 0);
-        mBlendAnmModel.speed = FX32_ONE;
-        mPhase = CHASE_PHASE_BRAKE_AFTER_HIT;
-        mStateParam = FX32_CONST(2);
-        mStateTimer = KING_DONKETU_HANDLE_HIT_STATE_TIMER_FRAMES;
+        m_blend_anm_model.speed = FX32_ONE;
+        m_phase = CHASE_PHASE_BRAKE_AFTER_HIT;
+        m_state_param = FX32_CONST(2);
+        m_state_timer = KING_DONKETU_HANDLE_HIT_STATE_TIMER_FRAMES;
     }
     return 0;
 }
 
-int daKing_Donketu_c::UpdateDefeat() {
+int daKing_Donketu_c::update_defeat() {
     dCamera_c *cam;
     dActor_c* spawned;
     dActor_c* found;
 
-    volatile struct Vector3_16 rot;
+    volatile struct Vector316 rot;
     struct Vector3 pos;
-    cam = gCamera;
-    cam->SetFlag_3();
-    ApproachLinear(mScale.x, 0, FX32_CONST(0.03125));
-    mScale.z = mScale.x;
-    mScale.y = mScale.z;
-    RenewLoopedParticles();
-    if (mScale.x < FX32_CONST(0.0625)) {
-        pos.x = mSpawnPos.x;
-        pos.y = mSpawnPos.y;
-        pos.z = mSpawnPos.z;
-        Message::EndTalk();
-        Sound::StopLoadedMusic_Layer3();
-        Sound_SetRange0();
-        Sound::ChangeMusicVolume(SOUND_VOLUME_MAX, FX32_CONST(21.4));
+    cam = g_camera;
+    cam->set_flag_3();
+    approach_linear(m_scale.x, 0, FX32_CONST(0.03125));
+    m_scale.z = m_scale.x;
+    m_scale.y = m_scale.z;
+    renew_looped_particles();
+    if (m_scale.x < FX32_CONST(0.0625)) {
+        pos.x = m_spawn_pos.x;
+        pos.y = m_spawn_pos.y;
+        pos.z = m_spawn_pos.z;
+        Message::end_talk();
+        Sound::stop_loaded_music_layer3();
+        sound_set_range0();
+        Sound::change_music_volume(SOUND_VOLUME_MAX, FX32_CONST(21.4));
         pos.y = pos.y + FX32_CONST(400);
-        SpawnBossLandingDustHere(1);
+        spawn_boss_landing_dust_here(1);
 
         {
-            unsigned short a = *(unsigned short *)&mAngle.x;
-            unsigned short b = *(unsigned short *)&mAngle.y;
+            unsigned short a = *(unsigned short *)&m_angle.x;
+            unsigned short b = *(unsigned short *)&m_angle.y;
             rot.x = b ? a : a;
             rot.y = b;
-            rot.z = *(unsigned short *)&mAngle.z;
-            rot.y = HorzAngleToCPlayer();
+            rot.z = *(unsigned short *)&m_angle.z;
+            rot.y = horz_angle_to_c_player();
         }
 
-        spawned = dActor_c::Spawn(ACTOR_OBJ_KEY, KING_DONKETU_KEY_SPAWN_PARAM, pos, 0, mAreaId, -1);
-        found = dActor_c::FindWithActorID(ACTOR_OBJ_BLUE_FIRE, 0);
-        PlayBank3SoundAtPosition(SND_POOF, &mCamSpacePos);
+        spawned = dActor_c::spawn(ACTOR_OBJ_KEY, KING_DONKETU_KEY_SPAWN_PARAM, pos, 0, m_area_id, -1);
+        found = dActor_c::find_with_actor_id(ACTOR_OBJ_BLUE_FIRE, 0);
+        play_bank3_sound_at_position(SND_POOF, &m_cam_space_pos);
         if (found != 0) {
             struct Vector3 fp;
-            const s32 *pv = &found->mPos.x;
+            const s32 *pv = &found->m_pos.x;
             fp.x = pv[0];
             fp.y = pv[1];
             fp.z = pv[2];
-            PoofDustAt(fp);
-            found->MarkForDestruction();
+            poof_dust_at(fp);
+            found->mark_for_destruction();
         }
         if (spawned != 0) {
-            cam->mFlags &= ~CAMERA_FLAG_SCRIPT_HOLD;
-            MarkForDestruction();
+            cam->m_flags &= ~CAMERA_FLAG_SCRIPT_HOLD;
+            mark_for_destruction();
         }
     }
     return 1;
 }
 
-int daKing_Donketu_c::EnterDefeat() {
+int daKing_Donketu_c::enter_defeat() {
     return 1;
 }
 
-int daKing_Donketu_c::UpdateDefeatCutscene3() {
-    daPly_c *pl = mTalkPlayer;
-    mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCT_KID_DOWN_LV, mCamSpacePos, 0);
-    gCamera->SetFlag_3();
-    RenewLoopedParticles();
-    if (pl->GetTalkState() == PLAYER_TALK_NONE) {
-        ChiefChilly_ChangeState((C *)(this), (PMF *)&sDefeatState);
+int daKing_Donketu_c::update_defeat_cutscene3() {
+    daPly_c *pl = m_talk_player;
+    m_sound_handle = Sound::play_long(m_sound_handle, NCS_SEQARC_SCENE, NCS_SE_SCT_KID_DOWN_LV, m_cam_space_pos, 0);
+    g_camera->set_flag_3();
+    renew_looped_particles();
+    if (pl->get_talk_state() == PLAYER_TALK_NONE) {
+        chief_chilly_change_state((C *)(this), (PMF *)&s_defeat_state);
     }
     return 1;
 }
 
-int daKing_Donketu_c::EnterDefeatCutscene3() {
+int daKing_Donketu_c::enter_defeat_cutscene3() {
     return 1;
 }
 
-int daKing_Donketu_c::UpdateDefeatCutscene2() {
+int daKing_Donketu_c::update_defeat_cutscene2() {
     struct Vector3 msgpos[2];
     struct Vector3 la, ps, in, out;
     daPly_c *player;
     dCamera_c* cam;
 
-    player = ClosestPlayer();
-    mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCT_KID_DOWN_LV, mCamSpacePos, 0);
+    player = closest_player();
+    m_sound_handle = Sound::play_long(m_sound_handle, NCS_SEQARC_SCENE, NCS_SE_SCT_KID_DOWN_LV, m_cam_space_pos, 0);
     if (player == 0) return 1;
 
-    RenewLoopedParticles();
+    renew_looped_particles();
 
     {
-        const s32 *pv = &player->mPos.x;
+        const s32 *pv = &player->m_pos.x;
         msgpos[0].x = pv[0];
         msgpos[0].y = pv[1];
         msgpos[0].z = pv[2];
     }
-    cam = gCamera;
-    msgpos[1].x = mPos.x;
-    msgpos[1].y = mPos.y;
-    msgpos[1].z = mPos.z;
+    cam = g_camera;
+    msgpos[1].x = m_pos.x;
+    msgpos[1].y = m_pos.y;
+    msgpos[1].z = m_pos.z;
 
-    cam->SetFlag_3();
+    cam->set_flag_3();
 
     in.x = 0; in.y = 0; in.z = 0;
     out.x = 0; out.y = 0; out.z = 0;
 
-    la.x = mSpawnPos.x;
-    la.y = mSpawnPos.y;
-    la.z = mSpawnPos.z;
-    ps.x = mPos.x;
-    ps.y = mPos.y;
-    ps.z = mPos.z;
+    la.x = m_spawn_pos.x;
+    la.y = m_spawn_pos.y;
+    la.z = m_spawn_pos.z;
+    ps.x = m_pos.x;
+    ps.y = m_pos.y;
+    ps.z = m_pos.z;
 
     la.y -= FX32_CONST(768);
     in.z = -FX32_CONST(1374);
 
-    Matrix4x3_FromRotationY(&gScratchMtx, mAngle.y);
-    MTX_MultVec43(&in, &gScratchMtx, &out);
+    matrix4_x3_from_rotation_y(&g_scratch_mtx, m_angle.y);
+    MTX_MultVec43(&in, &g_scratch_mtx, &out);
 
     ps.x = ps.x + out.x;
     ps.y = ps.y + FX32_CONST(512);
     ps.z = ps.z + out.z;
 
-    cam->SetLookAt(la);
-    cam->SetPos(ps);
+    cam->set_look_at(la);
+    cam->set_pos(ps);
 
     if (player != 0) {
         int msg;
-        mTalkPlayer = player;
-        msg = (short)(mTalkPlayer->param1 + KING_DONKETU_MSG_UPDATE_DEFEAT_CUTSCENE2_BASE);
-        Sound::ChangeMusicVolume(SOUND_VOLUME_DUCKED, FX32_CONST(21.4));
-        Message::PrepareTalk();
-        if (mTalkPlayer->StartTalk(*this, 1)) {
-            cam->SetFlag_3();
-            if (mTalkPlayer->ShowMessage(*this, msg, &msgpos[1], 0, KING_DONKETU_TALK_CAMERA_FLAG_3)) {
-                PlayBank3SoundAtPosition(SND_TALK_DONE, &mCamSpacePos);
-                ChiefChilly_ChangeState((C *)(this), (PMF *)(&sDefeatCutscene3State));
+        m_talk_player = player;
+        msg = (short)(m_talk_player->param1 + KING_DONKETU_MSG_UPDATE_DEFEAT_CUTSCENE2_BASE);
+        Sound::change_music_volume(SOUND_VOLUME_DUCKED, FX32_CONST(21.4));
+        Message::prepare_talk();
+        if (m_talk_player->start_talk(*this, 1)) {
+            cam->set_flag_3();
+            if (m_talk_player->show_message(*this, msg, &msgpos[1], 0, KING_DONKETU_TALK_CAMERA_FLAG_3)) {
+                play_bank3_sound_at_position(SND_TALK_DONE, &m_cam_space_pos);
+                chief_chilly_change_state((C *)(this), (PMF *)(&s_defeat_cutscene3_state));
             }
         }
     }
     return 1;
 }
 
-int daKing_Donketu_c::EnterDefeatCutscene2() {
+int daKing_Donketu_c::enter_defeat_cutscene2() {
     return 1;
 }
 
-int daKing_Donketu_c::UpdateDefeatCutscene1() {
+int daKing_Donketu_c::update_defeat_cutscene1() {
     struct Vector3 look, pos, in, out;
     daPly_c *player;
     dCamera_c* cam;
 
-    mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCT_KID_DOWN_LV, mCamSpacePos, 0);
+    m_sound_handle = Sound::play_long(m_sound_handle, NCS_SEQARC_SCENE, NCS_SE_SCT_KID_DOWN_LV, m_cam_space_pos, 0);
 
-    player = ClosestPlayer();
-    if (player != 0 && player->mIsAirborne == 0) {
+    player = closest_player();
+    if (player != 0 && player->m_is_airborne == 0) {
         int angle;
-        player->StartTalk(*this, 1);
-        angle = HorzAngleToCPlayer();
-        player->mAngle.x = 0;
-        player->mAngle.y = angle + DEG(180);
-        player->mAngle.z = 0;
+        player->start_talk(*this, 1);
+        angle = horz_angle_to_c_player();
+        player->m_angle.x = 0;
+        player->m_angle.y = angle + DEG(180);
+        player->m_angle.z = 0;
     }
 
-    RenewLoopedParticles();
+    renew_looped_particles();
 
-    cam = gCamera;
-    cam->SetFlag_3();
+    cam = g_camera;
+    cam->set_flag_3();
 
     in.x = 0; in.y = 0; in.z = 0;
     out.x = 0; out.y = 0; out.z = 0;
 
-    look.x = mPos.x;
-    look.y = mPos.y;
-    look.z = mPos.z;
-    pos.x = mSpawnPos.x;
-    pos.y = mSpawnPos.y;
-    pos.z = mSpawnPos.z;
+    look.x = m_pos.x;
+    look.y = m_pos.y;
+    look.z = m_pos.z;
+    pos.x = m_spawn_pos.x;
+    pos.y = m_spawn_pos.y;
+    pos.z = m_spawn_pos.z;
 
     look.y += FX32_CONST(256);
     in.z = -FX32_CONST(1436);
 
-    Matrix4x3_FromRotationY(&gScratchMtx, mAngle.y);
-    MTX_MultVec43(&in, &gScratchMtx, &out);
+    matrix4_x3_from_rotation_y(&g_scratch_mtx, m_angle.y);
+    MTX_MultVec43(&in, &g_scratch_mtx, &out);
 
     pos.y -= FX32_CONST(256);
     pos.x = pos.x + out.x;
     pos.z = pos.z + out.z;
 
-    cam->SetLookAt(look);
-    cam->SetPos(pos);
+    cam->set_look_at(look);
+    cam->set_pos(pos);
 
-    if (mStateTimer == 0) {
-        ChiefChilly_ChangeState((C *)(this), (PMF *)&sDefeatCutscene2State);
+    if (m_state_timer == 0) {
+        chief_chilly_change_state((C *)(this), (PMF *)&s_defeat_cutscene2_state);
     }
     return 1;
 }
 
-short daKing_Donketu_c::EnterDefeatCutscene1() {
-    mBlendAnmModel.SetAnim(*(BCA_File *)gKingIceDonketuDeadAnimationFile.filePtr, KING_DONKETU_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0);
-    mStateTimer = KING_DONKETU_ENTER_DEFEAT_CUTSCENE1_STATE_TIMER_FRAMES;
+short daKing_Donketu_c::enter_defeat_cutscene1() {
+    m_blend_anm_model.set_anim(*(BCAFile *)g_king_ice_donketu_dead_animation_file.file_ptr, KING_DONKETU_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0);
+    m_state_timer = KING_DONKETU_ENTER_DEFEAT_CUTSCENE1_STATE_TIMER_FRAMES;
     return 1;
 }
 
-int daKing_Donketu_c::UpdateJumpEnd() {
-    if (mBlendAnmModel.Finished()) {
-        mLandedWaypoint = KING_DONKETU_LANDED_WAYPOINT;
-        ChiefChilly_ChangeState((C *)(this), (PMF *)&sKingDonketuChaseState);
+int daKing_Donketu_c::update_jump_end() {
+    if (m_blend_anm_model.Finished()) {
+        m_landed_waypoint = KING_DONKETU_LANDED_WAYPOINT;
+        chief_chilly_change_state((C *)(this), (PMF *)&s_king_donketu_chase_state);
     }
     return 1;
 }
 
-struct BCA_File;
-int daKing_Donketu_c::EnterJumpEnd() {
-    mEdgeRecovered = 0;
-    mBlendAnmModel.SetAnim(*(BCA_File *)gKingIceDonketuJumpEdAnimationFile.filePtr, KING_DONKETU_BLEND_FRAMES, ANIM_PLAY_ONCE,
+struct BCAFile;
+int daKing_Donketu_c::enter_jump_end() {
+    m_edge_recovered = 0;
+    m_blend_anm_model.set_anim(*(BCAFile *)g_king_ice_donketu_jump_ed_animation_file.file_ptr, KING_DONKETU_BLEND_FRAMES, ANIM_PLAY_ONCE,
                            FX32_ONE, 0);
     return 1;
 }
 
-int daKing_Donketu_c::UpdateLeapToSpawn() {
-    u16 state = mStateTimer;
+int daKing_Donketu_c::update_leap_to_spawn() {
+    u16 state = m_state_timer;
     if (state != 0) {
         if (state == 1) {
-            mBlendAnmModel.SetAnim(*(BCA_File *)gKingIceDonketuJumpStAnimationFile.filePtr, KING_DONKETU_BLEND_FRAMES,
+            m_blend_anm_model.set_anim(*(BCAFile *)g_king_ice_donketu_jump_st_animation_file.file_ptr, KING_DONKETU_BLEND_FRAMES,
                                    ANIM_PLAY_ONCE, FX32_ONE, 0);
-            mBlendAnmModel.speed = FX32_ONE;
-            mSpeed.y = FX32_CONST(70);
-            mLandedWaypoint = KING_DONKETU_LANDED_WAYPOINT;
-            mVertAccel = -FX32_CONST(3);
-            if (mEdgeRecovered != 0) {
-                PlayBank3SoundAtPosition(SND_HOP_LAUNCH, &mCamSpacePos);
+            m_blend_anm_model.speed = FX32_ONE;
+            m_speed.y = FX32_CONST(70);
+            m_landed_waypoint = KING_DONKETU_LANDED_WAYPOINT;
+            m_vert_accel = -FX32_CONST(3);
+            if (m_edge_recovered != 0) {
+                play_bank3_sound_at_position(SND_HOP_LAUNCH, &m_cam_space_pos);
             }
         }
         return 1;
     }
-    if (mStateScratch == 0) {
+    if (m_state_scratch == 0) {
         Vector3 offset;
         Vector3 rotated;
         s16 horz;
-        ApproachLinear(mAngle.x, 0, DEG(45));
-        horz = Vec3_HorzAngle(&mPos, &mSpawnPos);
-        Vec3_VertAngle(&mPos, &mSpawnPos);
-        ApproachLinear(mPrevAngle.y, horz, DEG(11.25));
+        approach_linear(m_angle.x, 0, DEG(45));
+        horz = vec3_horz_angle(&m_pos, &m_spawn_pos);
+        vec3_vert_angle(&m_pos, &m_spawn_pos);
+        approach_linear(m_prev_angle.y, horz, DEG(11.25));
         offset.x = 0;
         offset.y = 0;
         offset.z = 0;
         rotated.x = 0;
         rotated.y = 0;
         rotated.z = 0;
-        if (mHitsRemaining == KING_DONKETU_HITS_PHASE_B) {
+        if (m_hits_remaining == KING_DONKETU_HITS_PHASE_B) {
             offset.z = FX32_CONST(50);
         } else {
             offset.z = FX32_CONST(30);
         }
-        Matrix4x3_FromRotationY(&gScratchMtx, horz);
-        MTX_MultVec43(&offset, &gScratchMtx, &rotated);
-        mSpeed.x = rotated.x;
-        mSpeed.z = rotated.z;
-        if (mSpeed.y < 0) {
-            int id = mdCcAcPos_c.otherOwner;
+        matrix4_x3_from_rotation_y(&g_scratch_mtx, horz);
+        MTX_MultVec43(&offset, &g_scratch_mtx, &rotated);
+        m_speed.x = rotated.x;
+        m_speed.z = rotated.z;
+        if (m_speed.y < 0) {
+            int id = md_cc_ac_pos_c.other_owner;
             if (id != 0) {
-                dActor_c *actor = dActor_c::FindWithID(id);
+                dActor_c *actor = dActor_c::find_with_id(id);
                 if (actor != 0) {
                     enum Bool eq = (enum Bool)(actor->actorID == ACTOR_PLAYER);
                     if (eq != FALSE) {
-                        VecFx32 pos = *(VecFx32 *)&actor->mPos;
-                        if (mPos.y > pos.y) {
-                            ((daPly_c *)actor)->CrushFromAbove(1);
+                        VecFx32 pos = *(VecFx32 *)&actor->m_pos;
+                        if (m_pos.y > pos.y) {
+                            ((daPly_c *)actor)->crush_from_above(1);
                         }
                     }
                 }
             }
         }
     }
-    if (mWithMeshClsn.IsOnGround() != 0) {
-        if (mStateScratch == 0) {
-            mHorzSpeed = 0;
-            mSpeed.x = 0;
-            mSpeed.y = 0;
-            mSpeed.z = 0;
-            SpawnLandingEffects(FX32_CONST(5000));
-            PlayBank3SoundAtPosition(SND_HOP_LANDING, &mCamSpacePos);
+    if (m_with_mesh_clsn.is_on_ground() != 0) {
+        if (m_state_scratch == 0) {
+            m_horz_speed = 0;
+            m_speed.x = 0;
+            m_speed.y = 0;
+            m_speed.z = 0;
+            spawn_landing_effects(FX32_CONST(5000));
+            play_bank3_sound_at_position(SND_HOP_LANDING, &m_cam_space_pos);
         }
-        if (mHitsRemaining == 1 && mEdgeRecovered == 0) {
-            mLandedWaypoint = 0;
-            if (mStateScratch == 0) {
-                mBlendAnmModel.SetAnim(*(BCA_File *)gKingIceDonketuJumpEdAnimationFile.filePtr, KING_DONKETU_BLEND_FRAMES,
+        if (m_hits_remaining == 1 && m_edge_recovered == 0) {
+            m_landed_waypoint = 0;
+            if (m_state_scratch == 0) {
+                m_blend_anm_model.set_anim(*(BCAFile *)g_king_ice_donketu_jump_ed_animation_file.file_ptr, KING_DONKETU_BLEND_FRAMES,
                                        ANIM_PLAY_ONCE, FX32_ONE, 0);
             }
-            mStateScratch += 1;
-            if (mStateScratch < KING_DONKETU_EDGE_WOBBLE_FRAMES) {
+            m_state_scratch += 1;
+            if (m_state_scratch < KING_DONKETU_EDGE_WOBBLE_FRAMES) {
                 return 1;
             }
         }
-        ChiefChilly_ChangeState((C *)this, (PMF *)&sJumpEndState);
+        chief_chilly_change_state((C *)this, (PMF *)&s_jump_end_state);
     }
-    mAngle.y = mPrevAngle.y;
+    m_angle.y = m_prev_angle.y;
     return 1;
 }
 
-int daKing_Donketu_c::EnterLeapToSpawn() {
-    mStateScratch = 0;
-    mStateTimer = KING_DONKETU_ENTER_LEAP_TO_SPAWN_STATE_TIMER_FRAMES;
+int daKing_Donketu_c::enter_leap_to_spawn() {
+    m_state_scratch = 0;
+    m_state_timer = KING_DONKETU_ENTER_LEAP_TO_SPAWN_STATE_TIMER_FRAMES;
     return 1;
 }
 
-int daKing_Donketu_c::UpdateWaypointHop() {
+int daKing_Donketu_c::update_waypoint_hop() {
     Vector3 v;
 
-    if (mStateTimer != 0) {
-        if (mStateTimer == 1) {
-            mSpeed.y = FX32_CONST(90);
-            mVertAccel = -FX32_CONST(5);
-            mWaypointCursor++;
-            mWaypointCursor &= KING_DONKETU_NUM_WAYPOINTS - 1;
+    if (m_state_timer != 0) {
+        if (m_state_timer == 1) {
+            m_speed.y = FX32_CONST(90);
+            m_vert_accel = -FX32_CONST(5);
+            m_waypoint_cursor++;
+            m_waypoint_cursor &= KING_DONKETU_NUM_WAYPOINTS - 1;
 
-            mBlendAnmModel.SetAnim(*(BCA_File *)gKingIceDonketuDamageAnimationFile.filePtr, KING_DONKETU_BLEND_FRAMES, ANIM_LOOP,
+            m_blend_anm_model.set_anim(*(BCAFile *)g_king_ice_donketu_damage_animation_file.file_ptr, KING_DONKETU_BLEND_FRAMES, ANIM_LOOP,
                                    FX32_ONE, 0);
-            mBlendAnmModel.speed = FX32_CONST(2);
+            m_blend_anm_model.speed = FX32_CONST(2);
         }
         return 1;
     }
 
-    if (mHitsRemaining == KING_DONKETU_HITS_PHASE_B) {
-        v = mWaypointsB[mWaypointCursor];
+    if (m_hits_remaining == KING_DONKETU_HITS_PHASE_B) {
+        v = m_waypoints_b[m_waypoint_cursor];
     } else {
-        v = mWaypointsA[mWaypointCursor];
+        v = m_waypoints_a[m_waypoint_cursor];
     }
     {
-        short hz = Vec3_HorzAngle(&mPos, &v);
-        short vt = Vec3_VertAngle(&mPos, &v);
+        short hz = vec3_horz_angle(&m_pos, &v);
+        short vt = vec3_vert_angle(&m_pos, &v);
         Vector3 in;
         Vector3 out;
-        ApproachLinear(mPrevAngle.y, hz, DEG(11.25));
+        approach_linear(m_prev_angle.y, hz, DEG(11.25));
         in.x = 0;
         in.y = 0;
         in.z = 0;
@@ -748,60 +748,60 @@ int daKing_Donketu_c::UpdateWaypointHop() {
         out.y = 0;
         out.z = 0;
         in.z = FX32_CONST(80);
-        Matrix4x3_FromRotationY(&gScratchMtx, hz);
-        Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, vt);
-        MTX_MultVec43(&in, &gScratchMtx, &out);
-        mSpeed.x = out.x;
-        mSpeed.z = out.z;
+        matrix4_x3_from_rotation_y(&g_scratch_mtx, hz);
+        matrix4_x3_apply_in_place_to_rotation_x(&g_scratch_mtx, vt);
+        MTX_MultVec43(&in, &g_scratch_mtx, &out);
+        m_speed.x = out.x;
+        m_speed.z = out.z;
     }
-    if (mWithMeshClsn.IsOnGround() != 0) {
-        mLandedWaypoint = mWaypointCursor;
-        mHorzSpeed = 0;
-        mSpeed.x = 0;
-        mSpeed.y = 0;
-        mSpeed.z = 0;
-        SpawnLandingEffects(FX32_CONST(2000));
-        PlayBank3SoundAtPosition(SND_HOP_LANDING, &mCamSpacePos);
-        mJumpCount++;
-        if (mJumpCount > KING_DONKETU_MAX_LEAP_HOPS) {
-            ChiefChilly_ChangeState((C *)this, (PMF *)&sLeapToSpawnState);
+    if (m_with_mesh_clsn.is_on_ground() != 0) {
+        m_landed_waypoint = m_waypoint_cursor;
+        m_horz_speed = 0;
+        m_speed.x = 0;
+        m_speed.y = 0;
+        m_speed.z = 0;
+        spawn_landing_effects(FX32_CONST(2000));
+        play_bank3_sound_at_position(SND_HOP_LANDING, &m_cam_space_pos);
+        m_jump_count++;
+        if (m_jump_count > KING_DONKETU_MAX_LEAP_HOPS) {
+            chief_chilly_change_state((C *)this, (PMF *)&s_leap_to_spawn_state);
         } else {
-            ChiefChilly_ChangeState((C *)this, (PMF *)&sWaypointHopState);
+            chief_chilly_change_state((C *)this, (PMF *)&s_waypoint_hop_state);
         }
     }
-    mAngle.y = mPrevAngle.y;
+    m_angle.y = m_prev_angle.y;
     return 1;
 }
 
-int daKing_Donketu_c::EnterWaypointHop() {
-    mBlendAnmModel.speed = 0;
-    mStateScratch = 0;
-    mStateTimer = KING_DONKETU_ENTER_WAYPOINT_HOP_STATE_TIMER_FRAMES;
+int daKing_Donketu_c::enter_waypoint_hop() {
+    m_blend_anm_model.speed = 0;
+    m_state_scratch = 0;
+    m_state_timer = KING_DONKETU_ENTER_WAYPOINT_HOP_STATE_TIMER_FRAMES;
     return 1;
 }
 
-int daKing_Donketu_c::UpdateFirstWaypointHop() {
+int daKing_Donketu_c::update_first_waypoint_hop() {
     Vector3 v;
 
-    if (mStateTimer != 0) {
-        if (mStateTimer == 1) {
-            mSpeed.y = FX32_CONST(90);
-            mBlendAnmModel.SetAnim(*(BCA_File *)gKingIceDonketuDamageAnimationFile.filePtr, KING_DONKETU_BLEND_FRAMES, ANIM_LOOP,
+    if (m_state_timer != 0) {
+        if (m_state_timer == 1) {
+            m_speed.y = FX32_CONST(90);
+            m_blend_anm_model.set_anim(*(BCAFile *)g_king_ice_donketu_damage_animation_file.file_ptr, KING_DONKETU_BLEND_FRAMES, ANIM_LOOP,
                                    FX32_ONE, 0);
-            mBlendAnmModel.speed = FX32_CONST(2);
+            m_blend_anm_model.speed = FX32_CONST(2);
         }
         return 1;
     }
 
-    ApproachLinear(mAngle.x, 0, DEG(45));
-    if (mHitsRemaining == KING_DONKETU_HITS_PHASE_B) {
-        v = mWaypointsB[mWaypointCursor];
+    approach_linear(m_angle.x, 0, DEG(45));
+    if (m_hits_remaining == KING_DONKETU_HITS_PHASE_B) {
+        v = m_waypoints_b[m_waypoint_cursor];
     } else {
-        v = mWaypointsA[mWaypointCursor];
+        v = m_waypoints_a[m_waypoint_cursor];
     }
     {
-        short hz = Vec3_HorzAngle(&mPos, &v);
-        short vt = Vec3_VertAngle(&mPos, &v);
+        short hz = vec3_horz_angle(&m_pos, &v);
+        short vt = vec3_vert_angle(&m_pos, &v);
         Vector3 in;
         Vector3 out;
         in.z = 0;
@@ -811,78 +811,78 @@ int daKing_Donketu_c::UpdateFirstWaypointHop() {
         out.y = 0;
         out.z = 0;
         in.z = FX32_CONST(40);
-        Matrix4x3_FromRotationY(&gScratchMtx, hz);
-        Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, vt);
-        MTX_MultVec43(&in, &gScratchMtx, &out);
-        mSpeed.x = out.x;
-        if (mStateScratch != 0 || mSpeed.y < 0) {
-            mSpeed.y = out.y;
-            mStateScratch = 1;
+        matrix4_x3_from_rotation_y(&g_scratch_mtx, hz);
+        matrix4_x3_apply_in_place_to_rotation_x(&g_scratch_mtx, vt);
+        MTX_MultVec43(&in, &g_scratch_mtx, &out);
+        m_speed.x = out.x;
+        if (m_state_scratch != 0 || m_speed.y < 0) {
+            m_speed.y = out.y;
+            m_state_scratch = 1;
         }
-        mSpeed.z = out.z;
+        m_speed.z = out.z;
     }
-    if (mWithMeshClsn.IsOnGround() != 0) {
-        mLandedWaypoint = mWaypointCursor;
-        mHorzSpeed = 0;
-        mSpeed.x = 0;
-        mSpeed.y = 0;
-        mSpeed.z = 0;
-        SpawnLandingEffects(FX32_CONST(2000));
-        PlayBank3SoundAtPosition(SND_HOP_LANDING, &mCamSpacePos);
-        mJumpCount = 1;
-        ChiefChilly_ChangeState((C *)(this), (PMF *)&sWaypointHopState);
+    if (m_with_mesh_clsn.is_on_ground() != 0) {
+        m_landed_waypoint = m_waypoint_cursor;
+        m_horz_speed = 0;
+        m_speed.x = 0;
+        m_speed.y = 0;
+        m_speed.z = 0;
+        spawn_landing_effects(FX32_CONST(2000));
+        play_bank3_sound_at_position(SND_HOP_LANDING, &m_cam_space_pos);
+        m_jump_count = 1;
+        chief_chilly_change_state((C *)(this), (PMF *)&s_waypoint_hop_state);
     }
-    mAngle.y = mPrevAngle.y;
+    m_angle.y = m_prev_angle.y;
     return 1;
 }
 
-int daKing_Donketu_c::EnterFirstWaypointHop() {
-    mStateTimer = KING_DONKETU_ENTER_FIRST_WAYPOINT_HOP_STATE_TIMER_FRAMES;
-    mStateScratch = 0;
-    mJumpCount = 0;
-    mLandedWaypoint = KING_DONKETU_LANDED_WAYPOINT;
+int daKing_Donketu_c::enter_first_waypoint_hop() {
+    m_state_timer = KING_DONKETU_ENTER_FIRST_WAYPOINT_HOP_STATE_TIMER_FRAMES;
+    m_state_scratch = 0;
+    m_jump_count = 0;
+    m_landed_waypoint = KING_DONKETU_LANDED_WAYPOINT;
     return 1;
 }
 
-int daKing_Donketu_c::UpdateDefeatFall() {
-    ApproachLinear(mAngle.x, -DEG(90), DEG(5.625));
-    mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCT_KID_DOWN_LV, mCamSpacePos, 0);
-    if (mSpawnPos.y > mPos.y && mWithMeshClsn.IsOnGround()) {
-        SpawnLandingEffects(FX32_CONST(2000));
-        PlayBank3SoundAtPosition(SND_BIG_LANDING, &mCamSpacePos);
-        mHorzSpeed = 0;
-        ChiefChilly_ChangeState((C *)(this), (PMF *)&sDefeatCutscene1State);
+int daKing_Donketu_c::update_defeat_fall() {
+    approach_linear(m_angle.x, -DEG(90), DEG(5.625));
+    m_sound_handle = Sound::play_long(m_sound_handle, NCS_SEQARC_SCENE, NCS_SE_SCT_KID_DOWN_LV, m_cam_space_pos, 0);
+    if (m_spawn_pos.y > m_pos.y && m_with_mesh_clsn.is_on_ground()) {
+        spawn_landing_effects(FX32_CONST(2000));
+        play_bank3_sound_at_position(SND_BIG_LANDING, &m_cam_space_pos);
+        m_horz_speed = 0;
+        chief_chilly_change_state((C *)(this), (PMF *)&s_defeat_cutscene1_state);
     }
     return 1;
 }
 
-int daKing_Donketu_c::EnterDefeatFall() {
-    mHorzSpeed = FX32_CONST(20);
-    mSpeed.y = FX32_CONST(30);
-    mVertAccel = -FX32_CONST(3);
-    mSoundHandle = 0;
+int daKing_Donketu_c::enter_defeat_fall() {
+    m_horz_speed = FX32_CONST(20);
+    m_speed.y = FX32_CONST(30);
+    m_vert_accel = -FX32_CONST(3);
+    m_sound_handle = 0;
     return 1;
 }
 
-int daKing_Donketu_c::UpdateEdgeWobble() {
+int daKing_Donketu_c::update_edge_wobble() {
     Vector3 in;
     Vector3 out;
 
-    mVertAccel = 0;
-    mHorzSpeed = 0;
-    mSpeed.x = 0;
-    mSpeed.y = 0;
-    mSpeed.z = 0;
+    m_vert_accel = 0;
+    m_horz_speed = 0;
+    m_speed.x = 0;
+    m_speed.y = 0;
+    m_speed.z = 0;
 
-    if (mStateTimer == 0) {
-        mHitsRemaining = 1;
-        ChiefChilly_ChangeState((C *)(this), (PMF *)&sLeapToSpawnState);
-        mEdgeRecovered = 1;
-        mPrevAngle.y = mAngle.y;
+    if (m_state_timer == 0) {
+        m_hits_remaining = 1;
+        chief_chilly_change_state((C *)(this), (PMF *)&s_leap_to_spawn_state);
+        m_edge_recovered = 1;
+        m_prev_angle.y = m_angle.y;
         return 1;
     }
 
-    mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCT_KID_HOLDOUT_LV, mCamSpacePos, 0);
+    m_sound_handle = Sound::play_long(m_sound_handle, NCS_SEQARC_SCENE, NCS_SE_SCT_KID_HOLDOUT_LV, m_cam_space_pos, 0);
 
     in.z = 0;
     in.z = FX32_CONST(120);
@@ -891,186 +891,186 @@ int daKing_Donketu_c::UpdateEdgeWobble() {
     out.x = 0;
     out.y = 0;
     out.z = 0;
-    Matrix4x3_FromRotationY(&gScratchMtx, (s16)(mAngle.y + DEG(180)));
-    MTX_MultVec43(&in, &gScratchMtx, &out);
-    in.x = mEdgePos.x + out.x;
-    in.y = mEdgePos.y;
-    in.z = mEdgePos.z + out.z;
-    Vec3_ApproachHorz(&mPos, &in, FX32_CONST(20));
-    mAngle.y = Vec3_HorzAngle(&mPos, &mSpawnPos);
-    mPrevAngle.y = mAngle.y + DEG(180);
-    mStateScratch += DEG(7.03125);
-    ApproachLinear(mAngle.x, FX_MUL(mStateParam, FX_SinIdx((u16)(s16)mStateScratch >> 4)), DEG(5.625));
-    if (HandleHit()) {
-        ChiefChilly_ChangeState((C *)(this), (PMF *)&sDefeatFallState);
+    matrix4_x3_from_rotation_y(&g_scratch_mtx, (s16)(m_angle.y + DEG(180)));
+    MTX_MultVec43(&in, &g_scratch_mtx, &out);
+    in.x = m_edge_pos.x + out.x;
+    in.y = m_edge_pos.y;
+    in.z = m_edge_pos.z + out.z;
+    vec3_approach_horz(&m_pos, &in, FX32_CONST(20));
+    m_angle.y = vec3_horz_angle(&m_pos, &m_spawn_pos);
+    m_prev_angle.y = m_angle.y + DEG(180);
+    m_state_scratch += DEG(7.03125);
+    approach_linear(m_angle.x, FX_MUL(m_state_param, FX_SinIdx((u16)(s16)m_state_scratch >> 4)), DEG(5.625));
+    if (handle_hit()) {
+        chief_chilly_change_state((C *)(this), (PMF *)&s_defeat_fall_state);
     }
     return 1;
 }
 
-int daKing_Donketu_c::EnterEdgeWobble() {
-    mBlendAnmModel.SetAnim(*(BCA_File *)gKingIceDonketuWalkAnimationFile.filePtr, KING_DONKETU_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0);
-    mBlendAnmModel.speed = FX32_CONST(4);
-    mAngle.x = 0;
-    mStateScratch = 0;
-    mVertAccel = 0;
-    mHorzSpeed = 0;
-    mSpeed.x = 0;
-    mSpeed.y = 0;
-    mSpeed.z = 0;
-    mStateParam = -FX32_CONST(1);
-    mEdgePos.x = mGroundMissPos.x;
-    mEdgePos.y = mGroundMissPos.y;
-    mEdgePos.z = mGroundMissPos.z;
-    mSoundHandle = 0;
-    mStateTimer = KING_DONKETU_ENTER_EDGE_WOBBLE_STATE_TIMER_FRAMES;
+int daKing_Donketu_c::enter_edge_wobble() {
+    m_blend_anm_model.set_anim(*(BCAFile *)g_king_ice_donketu_walk_animation_file.file_ptr, KING_DONKETU_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0);
+    m_blend_anm_model.speed = FX32_CONST(4);
+    m_angle.x = 0;
+    m_state_scratch = 0;
+    m_vert_accel = 0;
+    m_horz_speed = 0;
+    m_speed.x = 0;
+    m_speed.y = 0;
+    m_speed.z = 0;
+    m_state_param = -FX32_CONST(1);
+    m_edge_pos.x = m_ground_miss_pos.x;
+    m_edge_pos.y = m_ground_miss_pos.y;
+    m_edge_pos.z = m_ground_miss_pos.z;
+    m_sound_handle = 0;
+    m_state_timer = KING_DONKETU_ENTER_EDGE_WOBBLE_STATE_TIMER_FRAMES;
     return 1;
 }
 
-int daKing_Donketu_c::UpdateKnockedOffEdge() {
-    ApproachLinear(mAngle.x, -DEG(90), DEG(5.625));
-    if (mSpawnPos.y > mPos.y) {
-        if (mWithMeshClsn.IsOnGround()) {
-            SpawnLandingEffects(FX32_CONST(4000));
-            mHorzSpeed = 0;
-            mPrevAngle.y = Vec3_HorzAngle(&mPos, &mSpawnPos);
-            mAngle.y = mPrevAngle.y;
-            PlayBank3SoundAtPosition(SND_BIG_LANDING, &mCamSpacePos);
-            ChiefChilly_ChangeState((C *)(this), (PMF *)&sFirstWaypointHopState);
+int daKing_Donketu_c::update_knocked_off_edge() {
+    approach_linear(m_angle.x, -DEG(90), DEG(5.625));
+    if (m_spawn_pos.y > m_pos.y) {
+        if (m_with_mesh_clsn.is_on_ground()) {
+            spawn_landing_effects(FX32_CONST(4000));
+            m_horz_speed = 0;
+            m_prev_angle.y = vec3_horz_angle(&m_pos, &m_spawn_pos);
+            m_angle.y = m_prev_angle.y;
+            play_bank3_sound_at_position(SND_BIG_LANDING, &m_cam_space_pos);
+            chief_chilly_change_state((C *)(this), (PMF *)&s_first_waypoint_hop_state);
         }
     }
     return 1;
 }
 
-int daKing_Donketu_c::EnterKnockedOffEdge() {
-    mBlendAnmModel.SetAnim(*(BCA_File *)gKingIceDonketuWalkAnimationFile.filePtr, KING_DONKETU_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0);
-    mBlendAnmModel.speed = FX32_CONST(4);
-    mHorzSpeed = FX32_CONST(20);
-    mSpeed.y = FX32_CONST(30);
-    mAngle.x = 0;
-    mVertAccel = -FX32_CONST(3);
-    mStateScratch = 0;
+int daKing_Donketu_c::enter_knocked_off_edge() {
+    m_blend_anm_model.set_anim(*(BCAFile *)g_king_ice_donketu_walk_animation_file.file_ptr, KING_DONKETU_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0);
+    m_blend_anm_model.speed = FX32_CONST(4);
+    m_horz_speed = FX32_CONST(20);
+    m_speed.y = FX32_CONST(30);
+    m_angle.x = 0;
+    m_vert_accel = -FX32_CONST(3);
+    m_state_scratch = 0;
     return 1;
 }
 
-int daKing_Donketu_c::UpdateHitReaction() {
-    int a = mHorzSpeed;
+int daKing_Donketu_c::update_hit_reaction() {
+    int a = m_horz_speed;
     if (a < 0)
         a = -a;
     if (a > KING_DONKETU_SLIDE_SPEED) {
         int i = 0;
         do {
-            Particle::RunningSlidingDustAt(mFootPos[i].x, mFootPos[i].y, mFootPos[i].z);
+            Particle::running_sliding_dust_at(m_foot_pos[i].x, m_foot_pos[i].y, m_foot_pos[i].z);
             i++;
         } while (i < KING_DONKETU_NUM_FOOT_POS);
     }
-    if (mNoGroundAhead == 1) {
-        mHitsRemaining -= 1;
-        if (mHitsRemaining != 0)
-            ChiefChilly_ChangeState((C *)(this), (PMF *)&sKnockedOffEdgeState);
+    if (m_no_ground_ahead == 1) {
+        m_hits_remaining -= 1;
+        if (m_hits_remaining != 0)
+            chief_chilly_change_state((C *)(this), (PMF *)&s_knocked_off_edge_state);
         else
-            ChiefChilly_ChangeState((C *)(this), (PMF *)&sEdgeWobbleState);
+            chief_chilly_change_state((C *)(this), (PMF *)&s_edge_wobble_state);
         return 1;
     }
-    ApproachLinear(mHorzSpeed, 0, FX32_ONE);
-    if (mBlendAnmModel.Finished()) {
-        int b = mHorzSpeed;
+    approach_linear(m_horz_speed, 0, FX32_ONE);
+    if (m_blend_anm_model.Finished()) {
+        int b = m_horz_speed;
         if (b < 0)
             b = -b;
         if (b < KING_DONKETU_SLIDE_SPEED) {
-            mHorzSpeed = 0;
-            mPrevAngle.y = mAngle.y;
-            ChiefChilly_ChangeState((C *)(this), (PMF *)&sKingDonketuChaseState);
+            m_horz_speed = 0;
+            m_prev_angle.y = m_angle.y;
+            chief_chilly_change_state((C *)(this), (PMF *)&s_king_donketu_chase_state);
         }
     }
     return 1;
 }
 
-int daKing_Donketu_c::EnterHitReaction() {
+int daKing_Donketu_c::enter_hit_reaction() {
     int fix;
     unsigned short t;
     short ang;
 
     fix = FX32_ONE;
     t = 0;
-    mBlendAnmModel.SetAnim(*(BCA_File *)gKingIceDonketuDamageAnimationFile.filePtr, KING_DONKETU_BLEND_FRAMES, ANIM_PLAY_ONCE,
+    m_blend_anm_model.set_anim(*(BCAFile *)g_king_ice_donketu_damage_animation_file.file_ptr, KING_DONKETU_BLEND_FRAMES, ANIM_PLAY_ONCE,
                            fix, t);
-    mBlendAnmModel.speed = fix;
-    ang = HorzAngleToCPlayer();
-    mPrevAngle.y = ang;
-    mPrevAngle.y += DEG(180);
+    m_blend_anm_model.speed = fix;
+    ang = horz_angle_to_c_player();
+    m_prev_angle.y = ang;
+    m_prev_angle.y += DEG(180);
     return 1;
 }
 
-int daKing_Donketu_c::UpdateTurnToSpawn() {
-    ApproachLinear(mPrevAngle.y, mTargetAngle, DEG(7.03125));
-    if (AngleDiff(mTargetAngle, mAngle.y) < DEG(1.40625)) {
-        ChiefChilly_ChangeState((C *)(this), (PMF *)&sKingDonketuChaseState);
-        mStateTimer = KING_DONKETU_UPDATE_TURN_TO_SPAWN_STATE_TIMER_FRAMES;
+int daKing_Donketu_c::update_turn_to_spawn() {
+    approach_linear(m_prev_angle.y, m_target_angle, DEG(7.03125));
+    if (AngleDiff(m_target_angle, m_angle.y) < DEG(1.40625)) {
+        chief_chilly_change_state((C *)(this), (PMF *)&s_king_donketu_chase_state);
+        m_state_timer = KING_DONKETU_UPDATE_TURN_TO_SPAWN_STATE_TIMER_FRAMES;
     }
-    mAngle.x = mPrevAngle.x;
-    mAngle.y = mPrevAngle.y;
-    mAngle.z = mPrevAngle.z;
+    m_angle.x = m_prev_angle.x;
+    m_angle.y = m_prev_angle.y;
+    m_angle.z = m_prev_angle.z;
     return 1;
 }
 
-int daKing_Donketu_c::EnterTurnToSpawn() {
-    mBlendAnmModel.SetAnim(*(BCA_File *)gKingIceDonketuWalkAnimationFile.filePtr, KING_DONKETU_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0);
-    mBlendAnmModel.speed = FX32_CONST(2);
-    mTargetAngle = Vec3_HorzAngle(&mPos, &mSpawnPos);
-    mStateScratch = 0;
-    mPrevAngle.y = mAngle.y;
+int daKing_Donketu_c::enter_turn_to_spawn() {
+    m_blend_anm_model.set_anim(*(BCAFile *)g_king_ice_donketu_walk_animation_file.file_ptr, KING_DONKETU_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0);
+    m_blend_anm_model.speed = FX32_CONST(2);
+    m_target_angle = vec3_horz_angle(&m_pos, &m_spawn_pos);
+    m_state_scratch = 0;
+    m_prev_angle.y = m_angle.y;
     return 1;
 }
 
-static inline int IsNoControl(daPly_c *player) {
-    return player->mIsNoControl != 0;
+static inline int is_no_control(daPly_c *player) {
+    return player->m_is_no_control != 0;
 }
 
-int daKing_Donketu_c::UpdateChase() {
-    if (mNoGroundAhead == 1) {
-        ChiefChilly_ChangeState((C *)(this), (PMF *)&sTurnToSpawnState);
+int daKing_Donketu_c::update_chase() {
+    if (m_no_ground_ahead == 1) {
+        chief_chilly_change_state((C *)(this), (PMF *)&s_turn_to_spawn_state);
         return 1;
     }
 
-    switch (mPhase) {
+    switch (m_phase) {
     case CHASE_PHASE_WALK:
-        if (mStateTimer == 0) {
-            mTargetAngle = HorzAngleToCPlayer();
-            mStateScratch = 0;
-            if (AngleDiff(mPrevAngle.y, mTargetAngle) <= DEG(45)) {
-                mStateTimer = KING_DONKETU_TURN_WAIT_FRAMES;
+        if (m_state_timer == 0) {
+            m_target_angle = horz_angle_to_c_player();
+            m_state_scratch = 0;
+            if (AngleDiff(m_prev_angle.y, m_target_angle) <= DEG(45)) {
+                m_state_timer = KING_DONKETU_TURN_WAIT_FRAMES;
                 break;
             } else {
-                mStateTimer = 0;
-                mStateParam = FX32_CONST(1);
-                (mPhase)++;
-                PlayBank3SoundAtPosition(SND_CHASE_BRAKE, &mCamSpacePos);
+                m_state_timer = 0;
+                m_state_param = FX32_CONST(1);
+                (m_phase)++;
+                play_bank3_sound_at_position(SND_CHASE_BRAKE, &m_cam_space_pos);
                 break;
             }
         } else {
-            ApproachLinear(mHorzSpeed, FX32_CONST(30), FX32_CONST(3));
-            if (mStateScratch == 0) {
-                if (DistToCPlayer() < FX32_CONST(500)) {
-                    mStateScratch = 1;
-                    if ((((unsigned int)RandomIntInternal(&gActorRng.value) >> 0x18) & KING_DONKETU_CHASE_PAUSE_RAND_MASK) ==
+            approach_linear(m_horz_speed, FX32_CONST(30), FX32_CONST(3));
+            if (m_state_scratch == 0) {
+                if (dist_to_c_player() < FX32_CONST(500)) {
+                    m_state_scratch = 1;
+                    if ((((unsigned int)random_int_internal(&g_actor_rng.value) >> 0x18) & KING_DONKETU_CHASE_PAUSE_RAND_MASK) ==
                         0) {
-                        mPhase = CHASE_PHASE_PAUSE;
-                        mHorzSpeed = 0;
-                        mStateTimer = KING_DONKETU_CHASE_PAUSE_FRAMES;
+                        m_phase = CHASE_PHASE_PAUSE;
+                        m_horz_speed = 0;
+                        m_state_timer = KING_DONKETU_CHASE_PAUSE_FRAMES;
                     }
                 }
             }
-            ApproachLinear(mPrevAngle.y, mTargetAngle, KING_DONKETU_CHASE_TURN_STEP);
-            mAngle.x = mPrevAngle.x;
-            mAngle.y = mPrevAngle.y;
-            mAngle.z = mPrevAngle.z;
+            approach_linear(m_prev_angle.y, m_target_angle, KING_DONKETU_CHASE_TURN_STEP);
+            m_angle.x = m_prev_angle.x;
+            m_angle.y = m_prev_angle.y;
+            m_angle.z = m_prev_angle.z;
             break;
         }
 
     case CHASE_PHASE_PAUSE:
-        if (mStateTimer == 0) {
-            mStateParam = FX32_CONST(1);
-            mPhase = CHASE_PHASE_BRAKE;
+        if (m_state_timer == 0) {
+            m_state_param = FX32_CONST(1);
+            m_phase = CHASE_PHASE_BRAKE;
         }
         break;
 
@@ -1078,108 +1078,108 @@ int daKing_Donketu_c::UpdateChase() {
     case CHASE_PHASE_BRAKE_AFTER_HIT: {
         int d;
         int i;
-        mStateScratch = 0;
-        d = mHorzSpeed;
+        m_state_scratch = 0;
+        d = m_horz_speed;
         if (d < 0)
             d = -d;
         if (d > KING_DONKETU_SLIDE_SPEED) {
             i = 0;
             do {
-                Particle::RunningSlidingDustAt(mFootPos[i].x, mFootPos[i].y, mFootPos[i].z);
+                Particle::running_sliding_dust_at(m_foot_pos[i].x, m_foot_pos[i].y, m_foot_pos[i].z);
                 i++;
             } while (i < KING_DONKETU_NUM_FOOT_POS);
         }
-        ApproachLinear(mHorzSpeed, 0, mStateParam);
-        if (mPhase == CHASE_PHASE_BRAKE) {
-            mTargetAngle = HorzAngleToCPlayer();
-            ApproachLinear(mAngle.y, mTargetAngle, DEG(7.03125));
+        approach_linear(m_horz_speed, 0, m_state_param);
+        if (m_phase == CHASE_PHASE_BRAKE) {
+            m_target_angle = horz_angle_to_c_player();
+            approach_linear(m_angle.y, m_target_angle, DEG(7.03125));
         }
-        d = mHorzSpeed;
+        d = m_horz_speed;
         if (d < 0)
             d = -d;
         if (d >= KING_DONKETU_SLIDE_SPEED)
             break;
-        if (mStateTimer != 0)
+        if (m_state_timer != 0)
             break;
-        if (mPhase == CHASE_PHASE_BRAKE_AFTER_HIT) {
-            daPly_c *p = ClosestPlayer();
+        if (m_phase == CHASE_PHASE_BRAKE_AFTER_HIT) {
+            daPly_c *p = closest_player();
             if (p != 0) {
-                if (p->GetHurtState() == HURT_KIND_AIR || p->GetHurtState() == HURT_KIND_AIR_FROM_BEHIND || IsNoControl(p) == 1)
-                    mTargetAngle = Vec3_HorzAngle(&mPos, &mSpawnPos);
+                if (p->get_hurt_state() == HURT_KIND_AIR || p->get_hurt_state() == HURT_KIND_AIR_FROM_BEHIND || is_no_control(p) == 1)
+                    m_target_angle = vec3_horz_angle(&m_pos, &m_spawn_pos);
                 else
-                    mTargetAngle = HorzAngleToCPlayer();
+                    m_target_angle = horz_angle_to_c_player();
             }
         }
-        mHorzSpeed = 0;
-        mPrevAngle.y = mAngle.y;
-        mStateTimer = KING_DONKETU_TURN_WAIT_FRAMES;
-        mBlendAnmModel.SetAnim(*(BCA_File *)gKingIceDonketuWalkAnimationFile.filePtr, KING_DONKETU_BLEND_FRAMES, ANIM_LOOP, FX32_ONE,
+        m_horz_speed = 0;
+        m_prev_angle.y = m_angle.y;
+        m_state_timer = KING_DONKETU_TURN_WAIT_FRAMES;
+        m_blend_anm_model.set_anim(*(BCAFile *)g_king_ice_donketu_walk_animation_file.file_ptr, KING_DONKETU_BLEND_FRAMES, ANIM_LOOP, FX32_ONE,
                                0);
-        mBlendAnmModel.speed = FX32_CONST(2);
-        mStateScratch = 0;
-        mPhase = CHASE_PHASE_WALK;
+        m_blend_anm_model.speed = FX32_CONST(2);
+        m_state_scratch = 0;
+        m_phase = CHASE_PHASE_WALK;
         break;
     }
     }
 
-    if (mPhase == CHASE_PHASE_WALK) {
-        if (mBlendAnmModel.WillHitFrame(KING_DONKETU_STEP_FRAME_A) != 0 || mBlendAnmModel.WillHitFrame(KING_DONKETU_STEP_FRAME_B) != 0) {
-            SpawnLandingEffects(FX32_CONST(1000));
-            PlayBank3SoundAtPosition(SND_CHASE_STEP, &mCamSpacePos);
+    if (m_phase == CHASE_PHASE_WALK) {
+        if (m_blend_anm_model.will_hit_frame(KING_DONKETU_STEP_FRAME_A) != 0 || m_blend_anm_model.will_hit_frame(KING_DONKETU_STEP_FRAME_B) != 0) {
+            spawn_landing_effects(FX32_CONST(1000));
+            play_bank3_sound_at_position(SND_CHASE_STEP, &m_cam_space_pos);
         }
     }
     return 1;
 }
 
-int daKing_Donketu_c::EnterChase() {
-    mStateTimer = 0;
-    mPhase = CHASE_PHASE_WALK;
-    mStateParam = FX32_CONST(2);
-    mBlendAnmModel.SetAnim(*(BCA_File *)gKingIceDonketuWalkAnimationFile.filePtr, KING_DONKETU_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0);
-    mBlendAnmModel.speed = FX32_CONST(2);
+int daKing_Donketu_c::enter_chase() {
+    m_state_timer = 0;
+    m_phase = CHASE_PHASE_WALK;
+    m_state_param = FX32_CONST(2);
+    m_blend_anm_model.set_anim(*(BCAFile *)g_king_ice_donketu_walk_animation_file.file_ptr, KING_DONKETU_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0);
+    m_blend_anm_model.speed = FX32_CONST(2);
     return 1;
 }
 
-int daKing_Donketu_c::UpdateIntroTalkEnd() {
+int daKing_Donketu_c::update_intro_talk_end() {
     struct Vector3 la;
     struct Vector3 ps;
     dCamera_c *cam;
     daPly_c *player;
 
-    cam = gCamera;
-    player = mTalkPlayer;
-    cam->SetFlag_3();
+    cam = g_camera;
+    player = m_talk_player;
+    cam->set_flag_3();
 
-    la.x = mPos.x;
-    la.y = mPos.y;
-    la.z = mPos.z;
-    ps.x = mPos.x;
-    ps.y = mPos.y;
-    ps.z = mPos.z;
+    la.x = m_pos.x;
+    la.y = m_pos.y;
+    la.z = m_pos.z;
+    ps.x = m_pos.x;
+    ps.y = m_pos.y;
+    ps.z = m_pos.z;
     la.y = la.y + FX32_CONST(112);
     la.z = la.z - FX32_CONST(672);
     ps.x = ps.x - FX32_CONST(768);
     ps.y = ps.y + FX32_CONST(32);
     ps.z = ps.z - FX32_CONST(1484);
 
-    cam->SetLookAt(la);
-    cam->SetPos(ps);
+    cam->set_look_at(la);
+    cam->set_pos(ps);
 
-    if (player->GetTalkState() == PLAYER_TALK_NONE) {
-        cam->mFlags &= ~CAMERA_FLAG_SCRIPT_HOLD;
-        Sound::LoadAndSetMusic_Layer3(NCS_BGM_BOSS);
-        Sound_SetRange7();
-        ChiefChilly_ChangeState((C *)(this), (PMF *)&sKingDonketuChaseState);
+    if (player->get_talk_state() == PLAYER_TALK_NONE) {
+        cam->m_flags &= ~CAMERA_FLAG_SCRIPT_HOLD;
+        Sound::load_and_set_music_layer3(NCS_BGM_BOSS);
+        sound_set_range7();
+        chief_chilly_change_state((C *)(this), (PMF *)&s_king_donketu_chase_state);
     }
     return 1;
 }
 
-int daKing_Donketu_c::EnterIntroTalkEnd() {
-    mPhase = 0;
+int daKing_Donketu_c::enter_intro_talk_end() {
+    m_phase = 0;
     return 1;
 }
 
-int daKing_Donketu_c::UpdateIntroTalk() {
+int daKing_Donketu_c::update_intro_talk() {
     struct Vector3 vplayer;
     struct Vector3 vmsg;
     struct Vector3 la;
@@ -1189,64 +1189,64 @@ int daKing_Donketu_c::UpdateIntroTalk() {
     int msg;
     daPly_c *p;
 
-    player = ClosestPlayer();
+    player = closest_player();
     if (player == 0) return 1;
 
     {
-        const s32 *pv = &player->mPos.x;
+        const s32 *pv = &player->m_pos.x;
         vplayer.x = pv[0];
         vplayer.y = pv[1];
         vplayer.z = pv[2];
     }
-    cam = gCamera;
-    vmsg.x = mPos.x;
-    vmsg.y = mPos.y;
-    vmsg.z = mPos.z;
+    cam = g_camera;
+    vmsg.x = m_pos.x;
+    vmsg.y = m_pos.y;
+    vmsg.z = m_pos.z;
 
-    cam->SetFlag_3();
+    cam->set_flag_3();
 
-    la.x = mPos.x;
-    la.y = mPos.y;
-    la.z = mPos.z;
-    ps.x = mPos.x;
-    ps.y = mPos.y;
-    ps.z = mPos.z;
+    la.x = m_pos.x;
+    la.y = m_pos.y;
+    la.z = m_pos.z;
+    ps.x = m_pos.x;
+    ps.y = m_pos.y;
+    ps.z = m_pos.z;
     la.y = la.y + FX32_CONST(112);
     la.z = la.z - FX32_CONST(672);
     ps.x = ps.x - FX32_CONST(768);
     ps.y = ps.y + FX32_CONST(32);
     ps.z = ps.z - FX32_CONST(1484);
 
-    cam->SetLookAt(la);
-    cam->SetPos(ps);
+    cam->set_look_at(la);
+    cam->set_pos(ps);
 
     vmsg.y = vmsg.y + FX32_CONST(100);
-    ApproachLinear(mPrevAngle.y, Vec3_HorzAngle(&mPos, &vplayer), DEG(11.25));
+    approach_linear(m_prev_angle.y, vec3_horz_angle(&m_pos, &vplayer), DEG(11.25));
 
-    mTalkPlayer = player;
-    p = mTalkPlayer;
+    m_talk_player = player;
+    p = m_talk_player;
     msg = (short)(p->param1 + KING_DONKETU_MSG_UPDATE_INTRO_TALK_BASE);
-    if (p->StartTalk(*this, 1)) {
-        if (mPhase == 0) {
-            Sound::LoadAndSetMusic_Layer3(NCS_BGM_BOSSINTRO);
-            mPhase = 0;
+    if (p->start_talk(*this, 1)) {
+        if (m_phase == 0) {
+            Sound::load_and_set_music_layer3(NCS_BGM_BOSSINTRO);
+            m_phase = 0;
         }
 
-        if (mTalkPlayer->ShowMessage(*this, msg, &vmsg, 0, KING_DONKETU_TALK_CAMERA_FLAG_3)) {
-            PlayBank3SoundAtPosition(SND_TALK_DONE, &mCamSpacePos);
-            ChiefChilly_ChangeState((C *)(this), (PMF *)&sIntroTalkEndState);
+        if (m_talk_player->show_message(*this, msg, &vmsg, 0, KING_DONKETU_TALK_CAMERA_FLAG_3)) {
+            play_bank3_sound_at_position(SND_TALK_DONE, &m_cam_space_pos);
+            chief_chilly_change_state((C *)(this), (PMF *)&s_intro_talk_end_state);
         }
     }
     return 1;
 }
 
-int daKing_Donketu_c::EnterIntroTalk() {
-    mPhase = 0;
-    mBlendAnmModel.SetAnim(*(BCA_File *)gKingIceDonketuWaitAnimationFile.filePtr, KING_DONKETU_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0);
+int daKing_Donketu_c::enter_intro_talk() {
+    m_phase = 0;
+    m_blend_anm_model.set_anim(*(BCAFile *)g_king_ice_donketu_wait_animation_file.file_ptr, KING_DONKETU_BLEND_FRAMES, ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
 
-int ChiefChilly_ChangeState(C *c, PMF *p) {
+int chief_chilly_change_state(C *c, PMF *p) {
     c->pp = p;
     PMF *q = c->pp;
     if (*q == 0)
@@ -1254,7 +1254,7 @@ int ChiefChilly_ChangeState(C *c, PMF *p) {
     return (c->**q)();
 }
 
-void daKing_Donketu_c::UpdateModelAndShadow() {
+void daKing_Donketu_c::update_model_and_shadow() {
     int sh;
     Vector3 v;
     Vector3 out;
@@ -1263,66 +1263,66 @@ void daKing_Donketu_c::UpdateModelAndShadow() {
     int i;
     Vector3 *p;
 
-    Vec3_Asr(&v, &mPos, KING_DONKETU_POS_SHIFT);
-    Matrix4x3_FromTranslation(&gScratchMtx, v.x, v.y, v.z);
-    Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);
+    vec3_asr(&v, &m_pos, KING_DONKETU_POS_SHIFT);
+    matrix4_x3_from_translation(&g_scratch_mtx, v.x, v.y, v.z);
+    matrix4_x3_apply_in_place_to_rotation_xyz_ext(&g_scratch_mtx, m_angle.x, m_angle.y, m_angle.z);
 
-    p = mFootPos;
-    mBlendAnmModel.mat4x3 = gScratchMtx;
-    saved = &mBlendAnmModel.mat4x3;
+    p = m_foot_pos;
+    m_blend_anm_model.mat4x3 = g_scratch_mtx;
+    saved = &m_blend_anm_model.mat4x3;
     sh = KING_DONKETU_POS_SHIFT;
     i = 0;
     for (; i < KING_DONKETU_NUM_FOOT_POS; i++) {
-        gScratchMtx = *saved;
-        MTX_Concat43(&mBlendAnmModel.data.transforms[i + KING_DONKETU_FOOT_JOINT], &gScratchMtx, &gScratchMtx);
-        p->x = gScratchMtx.t.x;
-        p->y = gScratchMtx.t.y;
-        p->z = gScratchMtx.t.z;
-        Vec3_Lsl(&out, p, sh);
-        mFootPos[i].x = out.x;
-        mFootPos[i].y = out.y;
-        mFootPos[i].z = out.z;
+        g_scratch_mtx = *saved;
+        MTX_Concat43(&m_blend_anm_model.data.transforms[i + KING_DONKETU_FOOT_JOINT], &g_scratch_mtx, &g_scratch_mtx);
+        p->x = g_scratch_mtx.t.x;
+        p->y = g_scratch_mtx.t.y;
+        p->z = g_scratch_mtx.t.z;
+        vec3_lsl(&out, p, sh);
+        m_foot_pos[i].x = out.x;
+        m_foot_pos[i].y = out.y;
+        m_foot_pos[i].z = out.z;
         p++;
     }
 
-    m = mState;
-    if (m == &sDefeatCutscene1State)
+    m = m_state;
+    if (m == &s_defeat_cutscene1_state)
         return;
-    if (m == &sDefeatCutscene2State)
+    if (m == &s_defeat_cutscene2_state)
         return;
-    if (m == &sDefeatCutscene3State)
+    if (m == &s_defeat_cutscene3_state)
         return;
-    if (m == &sDefeatFallState)
+    if (m == &s_defeat_fall_state)
         return;
-    if (m == &sDefeatState)
+    if (m == &s_defeat_state)
         return;
 
-    Matrix4x3_FromTranslation(&gScratchMtx, mPos.x >> 3, (mPos.y - FX32_CONST(10)) >> 3, mPos.z >> 3);
-    mShadowMtx = gScratchMtx;
-    DropShadowRadHeight(mShadowModel, mShadowMtx, FX32_CONST(300), FX32_CONST(1000), KING_DONKETU_SHADOW_ALPHA);
+    matrix4_x3_from_translation(&g_scratch_mtx, m_pos.x >> 3, (m_pos.y - FX32_CONST(10)) >> 3, m_pos.z >> 3);
+    m_shadow_mtx = g_scratch_mtx;
+    drop_shadow_rad_height(m_shadow_model, m_shadow_mtx, FX32_CONST(300), FX32_CONST(1000), KING_DONKETU_SHADOW_ALPHA);
 }
 
-int daKing_Donketu_c::CleanupResources() {
-    UnloadKeyModels(KING_DONKETU_NUM_KEY_MODELS);
-    gKingIceDonketuDeadAnimationFile.Release();
-    gKingIceDonketuHitAnimationFile.Release();
-    gKingIceDonketuWalkAnimationFile.Release();
-    gKingIceDonketuDamageAnimationFile.Release();
-    gKingIceDonketuJumpEdAnimationFile.Release();
-    gKingIceDonketuJumpStAnimationFile.Release();
-    gKingIceDonketuWaitAnimationFile.Release();
-    gScaleUpKinokoModelFile.Release();
-    gKingIceDonketuModelModelFile.Release();
+int daKing_Donketu_c::cleanup_resources() {
+    unload_key_models(KING_DONKETU_NUM_KEY_MODELS);
+    g_king_ice_donketu_dead_animation_file.Release();
+    g_king_ice_donketu_hit_animation_file.Release();
+    g_king_ice_donketu_walk_animation_file.Release();
+    g_king_ice_donketu_damage_animation_file.Release();
+    g_king_ice_donketu_jump_ed_animation_file.Release();
+    g_king_ice_donketu_jump_st_animation_file.Release();
+    g_king_ice_donketu_wait_animation_file.Release();
+    g_scale_up_kinoko_model_file.Release();
+    g_king_ice_donketu_model_model_file.Release();
     return 1;
 }
 
-void daKing_Donketu_c::OnPendingDestroy()
+void daKing_Donketu_c::on_pending_destroy()
 {
 }
 
 int daKing_Donketu_c::Render()
 {
-    mBlendAnmModel.Render(&mScale);
+    m_blend_anm_model.Render(&m_scale);
     return 1;
 }
 
@@ -1331,55 +1331,55 @@ int daKing_Donketu_c::Render()
 
 int daKing_Donketu_c::Behavior()
 {
-    Vector3 bonePos;
+    Vector3 bone_pos;
     Vector3 start;
     Vector3 end;
     Vector3 dir;
     Vector3 ray;
     Vector3 shifted;
-    Vector3 dustPos;
+    Vector3 dust_pos;
     Vector3 offset;
     short pitch;
 
-    gCamera->mFramedActor = this;
-    DecIfAbove0_Short(&mStateTimer);
+    g_camera->m_framed_actor = this;
+    dec_if_above0_short(&m_state_timer);
 
-    State *state = (State *)mState;
+    State *state = (State *)m_state;
     if (state->update != 0)
         (this->*state->update)();
 
-    if (mState != &sFirstWaypointHopState && mState != &sWaypointHopState &&
-        mState != &sLeapToSpawnState) {
-        UpdatePos(&mdCcAcPos_c);
+    if (m_state != &s_first_waypoint_hop_state && m_state != &s_waypoint_hop_state &&
+        m_state != &s_leap_to_spawn_state) {
+        update_pos(&md_cc_ac_pos_c);
     } else {
-        int vertSpeed = mSpeed.y + mVertAccel;
-        int clamped = mTerminalVelocity;
-        int keep = mSpeed.z;
-        if (vertSpeed >= clamped)
-            clamped = vertSpeed;
-        mSpeed.y = clamped;
-        mSpeed.z = keep;
-        UpdatePosWithOnlySpeed(&mdCcAcPos_c);
+        int vert_speed = m_speed.y + m_vert_accel;
+        int clamped = m_terminal_velocity;
+        int keep = m_speed.z;
+        if (vert_speed >= clamped)
+            clamped = vert_speed;
+        m_speed.y = clamped;
+        m_speed.z = keep;
+        update_pos_with_only_speed(&md_cc_ac_pos_c);
     }
 
-    if ((mState == &sKingDonketuIntroTalkState || mState == &sIntroTalkEndState) &&
-        mBlendAnmModel.WillHitFrame(KING_DONKETU_INTRO_STOMP_FRAME) != 0) {
-        gScratchMtx = mBlendAnmModel.mat4x3;
-        MTX_Concat43(&mBlendAnmModel.data.transforms[2], &gScratchMtx, &gScratchMtx);
-        bonePos.x = gScratchMtx.t.x;
-        bonePos.y = gScratchMtx.t.y;
-        bonePos.z = gScratchMtx.t.z;
-        Vec3_Lsl(&shifted, &bonePos, KING_DONKETU_POS_SHIFT);
-        bonePos = shifted;
-        PlayBank3SoundAtPosition(SND_ANIM_FRAME_STOMP, &mCamSpacePos);
-        dustPos = bonePos;
-        HugeLandingDustAt(dustPos, 1);
+    if ((m_state == &s_king_donketu_intro_talk_state || m_state == &s_intro_talk_end_state) &&
+        m_blend_anm_model.will_hit_frame(KING_DONKETU_INTRO_STOMP_FRAME) != 0) {
+        g_scratch_mtx = m_blend_anm_model.mat4x3;
+        MTX_Concat43(&m_blend_anm_model.data.transforms[2], &g_scratch_mtx, &g_scratch_mtx);
+        bone_pos.x = g_scratch_mtx.t.x;
+        bone_pos.y = g_scratch_mtx.t.y;
+        bone_pos.z = g_scratch_mtx.t.z;
+        vec3_lsl(&shifted, &bone_pos, KING_DONKETU_POS_SHIFT);
+        bone_pos = shifted;
+        play_bank3_sound_at_position(SND_ANIM_FRAME_STOMP, &m_cam_space_pos);
+        dust_pos = bone_pos;
+        huge_landing_dust_at(dust_pos, 1);
     }
 
-    if (mState != &sKnockedOffEdgeState && mState != &sEdgeWobbleState &&
-        mState != &sDefeatFallState && mState != &sFirstWaypointHopState &&
-        mState != &sWaypointHopState && mState != &sLeapToSpawnState &&
-        mState != &sJumpEndState) {
+    if (m_state != &s_knocked_off_edge_state && m_state != &s_edge_wobble_state &&
+        m_state != &s_defeat_fall_state && m_state != &s_first_waypoint_hop_state &&
+        m_state != &s_waypoint_hop_state && m_state != &s_leap_to_spawn_state &&
+        m_state != &s_jump_end_state) {
         dBgCh_Lin line;
         start.x = 0;
         start.y = 0;
@@ -1393,157 +1393,157 @@ int daKing_Donketu_c::Behavior()
         ray.x = 0;
         ray.y = 0;
         ray.z = 0;
-        start = mPos;
+        start = m_pos;
         pitch = DEG(45);
         start.y += FX32_CONST(120);
-        if (mHitsRemaining > 1)
+        if (m_hits_remaining > 1)
             dir.z = FX32_CONST(600);
         else
             dir.z = FX32_CONST(300);
-        Matrix4x3_FromRotationY(&gScratchMtx, mPrevAngle.y);
-        Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, pitch);
-        MTX_MultVec43(&dir, &gScratchMtx, &ray);
+        matrix4_x3_from_rotation_y(&g_scratch_mtx, m_prev_angle.y);
+        matrix4_x3_apply_in_place_to_rotation_x(&g_scratch_mtx, pitch);
+        MTX_MultVec43(&dir, &g_scratch_mtx, &ray);
         end = start;
         end.x += ray.x;
         end.y += ray.y;
         end.z += ray.z;
-        line.SetObjAndLine(start, end, this);
-        if (!line.DetectClsn()) {
-            if (mHorzSpeed > FX32_CONST(10))
-                mNoGroundAhead = 1;
-            mGroundMissPos.x = mPos.x;
-            mGroundMissPos.y = mPos.y;
-            mGroundMissPos.z = mPos.z;
-            if (mState != &sHitReactionState) {
-                mPos.x = mPrevPos.x;
-                mPos.y = mPrevPos.y;
-                mPos.z = mPrevPos.z;
-                mHorzSpeed = 0;
+        line.set_obj_and_line(start, end, this);
+        if (!line.detect_clsn()) {
+            if (m_horz_speed > FX32_CONST(10))
+                m_no_ground_ahead = 1;
+            m_ground_miss_pos.x = m_pos.x;
+            m_ground_miss_pos.y = m_pos.y;
+            m_ground_miss_pos.z = m_pos.z;
+            if (m_state != &s_hit_reaction_state) {
+                m_pos.x = m_prev_pos.x;
+                m_pos.y = m_prev_pos.y;
+                m_pos.z = m_prev_pos.z;
+                m_horz_speed = 0;
             }
         } else {
-            mNoGroundAhead = 0;
+            m_no_ground_ahead = 0;
         }
     }
 
-    UpdateWMClsn(mWithMeshClsn, 0);
+    update_wm_clsn(m_with_mesh_clsn, 0);
 
-    offset.x = sKingDonketuCylinderOffset.x;
-    offset.y = sKingDonketuCylinderOffset.y;
-    offset.z = sKingDonketuCylinderOffset.z;
-    mdCcAcPos_c.SetPosRelativeToActor(offset);
+    offset.x = s_king_donketu_cylinder_offset.x;
+    offset.y = s_king_donketu_cylinder_offset.y;
+    offset.z = s_king_donketu_cylinder_offset.z;
+    md_cc_ac_pos_c.set_pos_relative_to_actor(offset);
 
-    if (mState == &sKingDonketuChaseState || mState == &sTurnToSpawnState)
-        HandleHit();
-    mdCcAcPos_c.Clear();
-    mdCcAcPos_c.Update();
-    UpdateModelAndShadow();
-    mBlendAnmModel.Advance();
+    if (m_state == &s_king_donketu_chase_state || m_state == &s_turn_to_spawn_state)
+        handle_hit();
+    md_cc_ac_pos_c.clear();
+    md_cc_ac_pos_c.Update();
+    update_model_and_shadow();
+    m_blend_anm_model.Advance();
     return 1;
 }
 
-extern void LoadKeyModels(int idx);
+extern void load_key_models(int idx);
 
 #pragma pop
 
-int daKing_Donketu_c::InitResources()
+int daKing_Donketu_c::init_resources()
 {
-    struct BMD_File* f;
+    struct BMDFile* f;
     Vector3 v;
     int i;
-    LoadKeyModels(KING_DONKETU_NUM_KEY_MODELS);
-    dExtFrameCtrl_c::LoadFile(gKingIceDonketuDeadAnimationFile);
-    dExtFrameCtrl_c::LoadFile(gKingIceDonketuHitAnimationFile);
-    dExtFrameCtrl_c::LoadFile(gKingIceDonketuWalkAnimationFile);
-    dExtFrameCtrl_c::LoadFile(gKingIceDonketuDamageAnimationFile);
-    dExtFrameCtrl_c::LoadFile(gKingIceDonketuJumpEdAnimationFile);
-    dExtFrameCtrl_c::LoadFile(gKingIceDonketuJumpStAnimationFile);
-    dExtFrameCtrl_c::LoadFile(gKingIceDonketuWaitAnimationFile);
-    dExtSimpleModel_c::LoadFile(gScaleUpKinokoModelFile);
-    f = dExtSimpleModel_c::LoadFile(gKingIceDonketuModelModelFile);
-    mBlendAnmModel.SetFile(f, 1, -1);
-    mShadowModel.InitCylinder();
-    mVertAccel = -FX32_CONST(3);
-    mTerminalVelocity = -FX32_CONST(60);
-    v.x = sKingDonketuCylinderOffset.x;
-    v.y = sKingDonketuCylinderOffset.y;
-    v.z = sKingDonketuCylinderOffset.z;
-    mdCcAcPos_c.Init(this, v, FX32_CONST(164), FX32_CONST(484), DCC_ENEMY, KING_DONKETU_VULN_FLAGS);
-    mBlendAnmModel.speed = FX32_CONST(2);
-    mWithMeshClsn.Init(this, FX32_CONST(150), FX32_CONST(148), 0, 0);
-    mSpawnPos.x = mPos.x;
-    mSpawnPos.y = mPos.y;
-    mSpawnPos.z = mPos.z;
+    load_key_models(KING_DONKETU_NUM_KEY_MODELS);
+    dExtFrameCtrl_c::load_file(g_king_ice_donketu_dead_animation_file);
+    dExtFrameCtrl_c::load_file(g_king_ice_donketu_hit_animation_file);
+    dExtFrameCtrl_c::load_file(g_king_ice_donketu_walk_animation_file);
+    dExtFrameCtrl_c::load_file(g_king_ice_donketu_damage_animation_file);
+    dExtFrameCtrl_c::load_file(g_king_ice_donketu_jump_ed_animation_file);
+    dExtFrameCtrl_c::load_file(g_king_ice_donketu_jump_st_animation_file);
+    dExtFrameCtrl_c::load_file(g_king_ice_donketu_wait_animation_file);
+    dExtSimpleModel_c::load_file(g_scale_up_kinoko_model_file);
+    f = dExtSimpleModel_c::load_file(g_king_ice_donketu_model_model_file);
+    m_blend_anm_model.set_file(f, 1, -1);
+    m_shadow_model.init_cylinder();
+    m_vert_accel = -FX32_CONST(3);
+    m_terminal_velocity = -FX32_CONST(60);
+    v.x = s_king_donketu_cylinder_offset.x;
+    v.y = s_king_donketu_cylinder_offset.y;
+    v.z = s_king_donketu_cylinder_offset.z;
+    md_cc_ac_pos_c.Init(this, v, FX32_CONST(164), FX32_CONST(484), DCC_ENEMY, KING_DONKETU_VULN_FLAGS);
+    m_blend_anm_model.speed = FX32_CONST(2);
+    m_with_mesh_clsn.Init(this, FX32_CONST(150), FX32_CONST(148), 0, 0);
+    m_spawn_pos.x = m_pos.x;
+    m_spawn_pos.y = m_pos.y;
+    m_spawn_pos.z = m_pos.z;
     for (i = 0; i < KING_DONKETU_NUM_WAYPOINTS; i++) {
-        mWaypointsA[i].x = mPos.x;
-        mWaypointsA[i].y = mPos.y;
-        mWaypointsA[i].z = mPos.z;
-        mWaypointsB[i].x = mPos.x;
-        mWaypointsB[i].y = mPos.y;
-        mWaypointsB[i].z = mPos.z;
+        m_waypoints_a[i].x = m_pos.x;
+        m_waypoints_a[i].y = m_pos.y;
+        m_waypoints_a[i].z = m_pos.z;
+        m_waypoints_b[i].x = m_pos.x;
+        m_waypoints_b[i].y = m_pos.y;
+        m_waypoints_b[i].z = m_pos.z;
     }
-    mLandedWaypoint = KING_DONKETU_LANDED_WAYPOINT;
-    mPrevAngle.y = HorzAngleToCPlayer();
-    mAngle.y = mPrevAngle.y;
-    mTargetAngle = mAngle.y;
-    mStepBoneIdx = KING_DONKETU_FOOT_JOINT;
-    mHitsRemaining = KING_DONKETU_HITS_PHASE_A;
-    mScale.x = FX32_ONE;
-    mScale.y = FX32_ONE;
-    mScale.z = FX32_ONE;
-    ChiefChilly_ChangeState((C *)this, (PMF *)&sKingDonketuIntroTalkState);
+    m_landed_waypoint = KING_DONKETU_LANDED_WAYPOINT;
+    m_prev_angle.y = horz_angle_to_c_player();
+    m_angle.y = m_prev_angle.y;
+    m_target_angle = m_angle.y;
+    m_step_bone_idx = KING_DONKETU_FOOT_JOINT;
+    m_hits_remaining = KING_DONKETU_HITS_PHASE_A;
+    m_scale.x = FX32_ONE;
+    m_scale.y = FX32_ONE;
+    m_scale.z = FX32_ONE;
+    chief_chilly_change_state((C *)this, (PMF *)&s_king_donketu_intro_talk_state);
     return 1;
 }
 
-s32 daKing_Donketu_c::OnAimedAtWithEgg()
+s32 daKing_Donketu_c::on_aimed_at_with_egg()
 {
     return FX32_CONST(100);
 }
 
-daKing_Donketu_c *daKing_Donketu_c_classInit() {
+daKing_Donketu_c *da_king_donketu_c_class_init() {
     return new daKing_Donketu_c;
 }
 
-ModelFile gKingIceDonketuModelModelFile(ASSET_KING_ICE_DONKETU_MODEL_BMD);
-AnimFile gKingIceDonketuDeadAnimationFile(ASSET_KING_ICE_DONKETU_DEAD_BCA);
-AnimFile gKingIceDonketuHitAnimationFile(ASSET_KING_ICE_DONKETU_HIT_BCA);
-AnimFile gKingIceDonketuWalkAnimationFile(ASSET_KING_ICE_DONKETU_WALK_BCA);
-AnimFile gKingIceDonketuDamageAnimationFile(ASSET_KING_ICE_DONKETU_DAMAGE_BCA);
-AnimFile gKingIceDonketuJumpEdAnimationFile(ASSET_KING_ICE_DONKETU_JUMP_ED_BCA);
-AnimFile gKingIceDonketuJumpStAnimationFile(ASSET_KING_ICE_DONKETU_JUMP_ST_BCA);
-AnimFile gKingIceDonketuWaitAnimationFile(ASSET_KING_ICE_DONKETU_WAIT_BCA);
+ModelFile g_king_ice_donketu_model_model_file(ASSET_KING_ICE_DONKETU_MODEL_BMD);
+AnimFile g_king_ice_donketu_dead_animation_file(ASSET_KING_ICE_DONKETU_DEAD_BCA);
+AnimFile g_king_ice_donketu_hit_animation_file(ASSET_KING_ICE_DONKETU_HIT_BCA);
+AnimFile g_king_ice_donketu_walk_animation_file(ASSET_KING_ICE_DONKETU_WALK_BCA);
+AnimFile g_king_ice_donketu_damage_animation_file(ASSET_KING_ICE_DONKETU_DAMAGE_BCA);
+AnimFile g_king_ice_donketu_jump_ed_animation_file(ASSET_KING_ICE_DONKETU_JUMP_ED_BCA);
+AnimFile g_king_ice_donketu_jump_st_animation_file(ASSET_KING_ICE_DONKETU_JUMP_ST_BCA);
+AnimFile g_king_ice_donketu_wait_animation_file(ASSET_KING_ICE_DONKETU_WAIT_BCA);
 
-CylinderOffset sKingDonketuCylinderOffset = {0, -0x60000, 0};
+CylinderOffset s_king_donketu_cylinder_offset = {0, -0x60000, 0};
 
-daKing_Donketu_c::State sKingDonketuIntroTalkState = {&daKing_Donketu_c::EnterIntroTalk,
-                                               &daKing_Donketu_c::UpdateIntroTalk};
-daKing_Donketu_c::State sIntroTalkEndState = {&daKing_Donketu_c::EnterIntroTalkEnd,
-                                               &daKing_Donketu_c::UpdateIntroTalkEnd};
-daKing_Donketu_c::State sKingDonketuChaseState = {&daKing_Donketu_c::EnterChase,
-                                               &daKing_Donketu_c::UpdateChase};
-daKing_Donketu_c::State sTurnToSpawnState = {&daKing_Donketu_c::EnterTurnToSpawn,
-                                               &daKing_Donketu_c::UpdateTurnToSpawn};
-daKing_Donketu_c::State sHitReactionState = {&daKing_Donketu_c::EnterHitReaction,
-                                               &daKing_Donketu_c::UpdateHitReaction};
-daKing_Donketu_c::State sKnockedOffEdgeState = {&daKing_Donketu_c::EnterKnockedOffEdge,
-                                               &daKing_Donketu_c::UpdateKnockedOffEdge};
-daKing_Donketu_c::State sEdgeWobbleState = {&daKing_Donketu_c::EnterEdgeWobble,
-                                               &daKing_Donketu_c::UpdateEdgeWobble};
-daKing_Donketu_c::State sDefeatFallState = {&daKing_Donketu_c::EnterDefeatFall,
-                                               &daKing_Donketu_c::UpdateDefeatFall};
-daKing_Donketu_c::State sFirstWaypointHopState = {&daKing_Donketu_c::EnterFirstWaypointHop,
-                                               &daKing_Donketu_c::UpdateFirstWaypointHop};
-daKing_Donketu_c::State sWaypointHopState = {&daKing_Donketu_c::EnterWaypointHop,
-                                               &daKing_Donketu_c::UpdateWaypointHop};
-daKing_Donketu_c::State sLeapToSpawnState = {&daKing_Donketu_c::EnterLeapToSpawn,
-                                               &daKing_Donketu_c::UpdateLeapToSpawn};
-daKing_Donketu_c::State sJumpEndState = {&daKing_Donketu_c::EnterJumpEnd,
-                                               &daKing_Donketu_c::UpdateJumpEnd};
-daKing_Donketu_c::State sDefeatCutscene1State = {(int(daKing_Donketu_c::*)()) &
-                                                   daKing_Donketu_c::EnterDefeatCutscene1,
-                                               &daKing_Donketu_c::UpdateDefeatCutscene1};
-daKing_Donketu_c::State sDefeatCutscene2State = {&daKing_Donketu_c::EnterDefeatCutscene2,
-                                               &daKing_Donketu_c::UpdateDefeatCutscene2};
-daKing_Donketu_c::State sDefeatCutscene3State = {&daKing_Donketu_c::EnterDefeatCutscene3,
-                                               &daKing_Donketu_c::UpdateDefeatCutscene3};
-daKing_Donketu_c::State sDefeatState = {&daKing_Donketu_c::EnterDefeat,
-                                               &daKing_Donketu_c::UpdateDefeat};
+daKing_Donketu_c::State s_king_donketu_intro_talk_state = {&daKing_Donketu_c::enter_intro_talk,
+                                               &daKing_Donketu_c::update_intro_talk};
+daKing_Donketu_c::State s_intro_talk_end_state = {&daKing_Donketu_c::enter_intro_talk_end,
+                                               &daKing_Donketu_c::update_intro_talk_end};
+daKing_Donketu_c::State s_king_donketu_chase_state = {&daKing_Donketu_c::enter_chase,
+                                               &daKing_Donketu_c::update_chase};
+daKing_Donketu_c::State s_turn_to_spawn_state = {&daKing_Donketu_c::enter_turn_to_spawn,
+                                               &daKing_Donketu_c::update_turn_to_spawn};
+daKing_Donketu_c::State s_hit_reaction_state = {&daKing_Donketu_c::enter_hit_reaction,
+                                               &daKing_Donketu_c::update_hit_reaction};
+daKing_Donketu_c::State s_knocked_off_edge_state = {&daKing_Donketu_c::enter_knocked_off_edge,
+                                               &daKing_Donketu_c::update_knocked_off_edge};
+daKing_Donketu_c::State s_edge_wobble_state = {&daKing_Donketu_c::enter_edge_wobble,
+                                               &daKing_Donketu_c::update_edge_wobble};
+daKing_Donketu_c::State s_defeat_fall_state = {&daKing_Donketu_c::enter_defeat_fall,
+                                               &daKing_Donketu_c::update_defeat_fall};
+daKing_Donketu_c::State s_first_waypoint_hop_state = {&daKing_Donketu_c::enter_first_waypoint_hop,
+                                               &daKing_Donketu_c::update_first_waypoint_hop};
+daKing_Donketu_c::State s_waypoint_hop_state = {&daKing_Donketu_c::enter_waypoint_hop,
+                                               &daKing_Donketu_c::update_waypoint_hop};
+daKing_Donketu_c::State s_leap_to_spawn_state = {&daKing_Donketu_c::enter_leap_to_spawn,
+                                               &daKing_Donketu_c::update_leap_to_spawn};
+daKing_Donketu_c::State s_jump_end_state = {&daKing_Donketu_c::enter_jump_end,
+                                               &daKing_Donketu_c::update_jump_end};
+daKing_Donketu_c::State s_defeat_cutscene1_state = {(int(daKing_Donketu_c::*)()) &
+                                                   daKing_Donketu_c::enter_defeat_cutscene1,
+                                               &daKing_Donketu_c::update_defeat_cutscene1};
+daKing_Donketu_c::State s_defeat_cutscene2_state = {&daKing_Donketu_c::enter_defeat_cutscene2,
+                                               &daKing_Donketu_c::update_defeat_cutscene2};
+daKing_Donketu_c::State s_defeat_cutscene3_state = {&daKing_Donketu_c::enter_defeat_cutscene3,
+                                               &daKing_Donketu_c::update_defeat_cutscene3};
+daKing_Donketu_c::State s_defeat_state = {&daKing_Donketu_c::enter_defeat,
+                                               &daKing_Donketu_c::update_defeat};

@@ -4,35 +4,35 @@
 #include "engine/animation/texture_srt_anim_file.h"
 #include "engine/animation/texture_pattern_anim_file.h"
 
-void Model_StepAnims(Ov007Model *self) {
+void model_step_anims(Ov007Model *self) {
     ModelComponents *model = self->model;
-    Ov007AnimPlayer *animPlayer;
+    Ov007AnimPlayer *anim_player;
     short anim;
-    animPlayer = self->boneAnim;
-    if (animPlayer) {
-        animPlayer->Update();
-        animPlayer = self->boneAnim;
-        anim = animPlayer->anim;
+    anim_player = self->bone_anim;
+    if (anim_player) {
+        anim_player->Update();
+        anim_player = self->bone_anim;
+        anim = anim_player->anim;
         if (anim != -1) {
-            model->UpdateBones(self->boneAnims[anim], animPlayer->frame);
+            model->update_bones(self->bone_anims[anim], anim_player->frame);
         }
     }
-    animPlayer = self->texSeqAnim;
-    if (animPlayer) {
-        animPlayer->Update();
-        animPlayer = self->texSeqAnim;
-        anim = animPlayer->anim;
+    anim_player = self->tex_seq_anim;
+    if (anim_player) {
+        anim_player->Update();
+        anim_player = self->tex_seq_anim;
+        anim = anim_player->anim;
         if (anim != -1) {
-            BTP_ApplyFrame(model, self->texSeqAnims[anim], animPlayer->frame);
+            btp_apply_frame(model, self->tex_seq_anims[anim], anim_player->frame);
         }
     }
-    animPlayer = self->texSrtAnim;
-    if (animPlayer) {
-        animPlayer->Update();
-        animPlayer = self->texSrtAnim;
-        anim = animPlayer->anim;
+    anim_player = self->tex_srt_anim;
+    if (anim_player) {
+        anim_player->Update();
+        anim_player = self->tex_srt_anim;
+        anim = anim_player->anim;
         if (anim != -1) {
-            BTA_ApplyFrame(model, self->texSrtAnims[anim], animPlayer->frame);
+            bta_apply_frame(model, self->tex_srt_anims[anim], anim_player->frame);
         }
     }
 }

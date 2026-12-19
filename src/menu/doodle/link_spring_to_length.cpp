@@ -7,55 +7,55 @@
 #include "nitro/fx/fx_vector.h"
 #include "menu/doodle/doodle.h"
 
-void Link_SpringToLength(Ov007Link *link, int stiffness, int damping) {
+void link_spring_to_length(Ov007Link *link, int stiffness, int damping) {
     VecFx32 direction;
-    s64 lengthSquared;
-    int doubleLength, currentLength, speedAlong, negDamping, rest;
-    VecFx32 fromAlong, toAlong;
+    s64 length_squared;
+    int double_length, current_length, speed_along, neg_damping, rest;
+    VecFx32 from_along, to_along;
     int stretch;
 
     VEC_Subtract(link->from->target, link->to->target, &direction);
 
-    lengthSquared = (s64)(direction.x) * (direction.x);
-    lengthSquared += (s64)(direction.y) * (direction.y);
-    lengthSquared += (s64)(direction.z) * (direction.z);
+    length_squared = (s64)(direction.x) * (direction.x);
+    length_squared += (s64)(direction.y) * (direction.y);
+    length_squared += (s64)(direction.z) * (direction.z);
 
-    CP_SetSqrt64((u64)lengthSquared << 2);
-    CP_SetDiv64_64((u64)RECIPROCAL_NUMERATOR_Q24 << 32, (u64)lengthSquared);
+    CP_SetSqrt64((u64)length_squared << 2);
+    CP_SetDiv64_64((u64)RECIPROCAL_NUMERATOR_Q24 << 32, (u64)length_squared);
 
     CP_WaitSqrt();
 
     rest = link->length;
-    doubleLength = CP_GetSqrtResultImm32();
-    currentLength = (doubleLength + 1) / 2;
+    double_length = CP_GetSqrtResultImm32();
+    current_length = (double_length + 1) / 2;
 
-    stretch = currentLength - rest;
+    stretch = current_length - rest;
     stiffness = FX_MUL(stretch, stiffness);
     stiffness = -stiffness;
 
     CP_WaitDiv();
 
     {
-        s64 inverseScale = (s64)doubleLength * *(volatile s64 *)REG_DIV_RESULT_ADDR;
-        direction.x = (int)((inverseScale * direction.x + (1LL << 44)) >> 45);
-        direction.y = (int)((inverseScale * direction.y + (1LL << 44)) >> 45);
-        direction.z = (int)((inverseScale * direction.z + (1LL << 44)) >> 45);
+        s64 inverse_scale = (s64)double_length * *(volatile s64 *)REG_DIV_RESULT_ADDR;
+        direction.x = (int)((inverse_scale * direction.x + (1LL << 44)) >> 45);
+        direction.y = (int)((inverse_scale * direction.y + (1LL << 44)) >> 45);
+        direction.z = (int)((inverse_scale * direction.z + (1LL << 44)) >> 45);
     }
 
     VEC_MultAdd(stiffness, &direction, &link->from->force, &link->from->force);
     VEC_MultAdd(-stiffness, &direction, &link->to->force, &link->to->force);
 
-    speedAlong = VEC_DotProduct(&direction, &link->from->velocity);
-    fromAlong.x = (int)(((s64)speedAlong * direction.x) >> 12);
-    fromAlong.y = (int)(((s64)speedAlong * direction.y) >> 12);
-    fromAlong.z = (int)(((s64)speedAlong * direction.z) >> 12);
+    speed_along = VEC_DotProduct(&direction, &link->from->velocity);
+    from_along.x = (int)(((s64)speed_along * direction.x) >> 12);
+    from_along.y = (int)(((s64)speed_along * direction.y) >> 12);
+    from_along.z = (int)(((s64)speed_along * direction.z) >> 12);
 
-    speedAlong = VEC_DotProduct(&direction, &link->to->velocity);
-    toAlong.x = (int)(((s64)speedAlong * direction.x) >> 12);
-    toAlong.y = (int)(((s64)speedAlong * direction.y) >> 12);
-    toAlong.z = (int)(((s64)speedAlong * direction.z) >> 12);
+    speed_along = VEC_DotProduct(&direction, &link->to->velocity);
+    to_along.x = (int)(((s64)speed_along * direction.x) >> 12);
+    to_along.y = (int)(((s64)speed_along * direction.y) >> 12);
+    to_along.z = (int)(((s64)speed_along * direction.z) >> 12);
 
-    negDamping = -damping;
-    VEC_MultAdd(negDamping, &fromAlong, &link->from->force, &link->from->force);
-    VEC_MultAdd(negDamping, &toAlong, &link->to->force, &link->to->force);
+    neg_damping = -damping;
+    VEC_MultAdd(neg_damping, &from_along, &link->from->force, &link->from->force);
+    VEC_MultAdd(neg_damping, &to_along, &link->to->force, &link->to->force);
 }

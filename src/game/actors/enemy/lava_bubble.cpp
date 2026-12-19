@@ -15,55 +15,55 @@
 #define BBL_FOUNTAIN_WAIT 180
 #define BBL_JUMP_TIME 135
 
-extern daBbl_c::State sFountainState;
-extern daBbl_c::State sJumpState;
+extern daBbl_c::State s_fountain_state;
+extern daBbl_c::State s_jump_state;
 
-daBbl_c *daBbl_c_classInit() {
+daBbl_c *da_bbl_c_class_init() {
     return new daBbl_c();
 }
 
-s32 daBbl_c::OnYoshiTryEat() {
+s32 daBbl_c::on_yoshi_try_eat() {
     return YOSHI_EAT_FIRE;
 }
 
-int daBbl_c::InitResources() {
-    mJumps = (param1 & 1) ^ 1;
-    if (mJumps == 0) {
-        mdCcAc_c.Init(this, 0, 0, DCC_DISABLED, 0);
+int daBbl_c::init_resources() {
+    m_jumps = (param1 & 1) ^ 1;
+    if (m_jumps == 0) {
+        md_cc_ac_c.Init(this, 0, 0, DCC_DISABLED, 0);
     } else {
-        mdCcAc_c.Init(this, FX32_CONST(50), FX32_CONST(80), DCC_CHAR_MOVEMENT | DCC_ENEMY, DCC_YOSHI_TONGUE);
+        md_cc_ac_c.Init(this, FX32_CONST(50), FX32_CONST(80), DCC_CHAR_MOVEMENT | DCC_ENEMY, DCC_YOSHI_TONGUE);
     }
-    mSpawnPos.x = mPos.x;
-    mSpawnPos.y = mPos.y;
-    mSpawnPos.z = mPos.z;
-    if (mJumps == 0) {
-        mFlags |= MFLAG_CLIP_BEHAVIOR;
+    m_spawn_pos.x = m_pos.x;
+    m_spawn_pos.y = m_pos.y;
+    m_spawn_pos.z = m_pos.z;
+    if (m_jumps == 0) {
+        m_flags |= MFLAG_CLIP_BEHAVIOR;
     } else {
-        mVertAccel = -FX32_CONST(4);
-        mTerminalVelocity = -FX32_CONST(60);
+        m_vert_accel = -FX32_CONST(4);
+        m_terminal_velocity = -FX32_CONST(60);
     }
-    mStateTimer = 0;
-    mWithMeshClsn.Init(this, FX32_CONST(50), FX32_CONST(50), 0, 0);
-    mWithMeshClsn.SetLimMovFlag();
-    if (mJumps != 0) {
-        SetState(&sJumpState);
+    m_state_timer = 0;
+    m_with_mesh_clsn.Init(this, FX32_CONST(50), FX32_CONST(50), 0, 0);
+    m_with_mesh_clsn.set_lim_mov_flag();
+    if (m_jumps != 0) {
+        set_state(&s_jump_state);
     } else {
-        SetState(&sFountainState);
+        set_state(&s_fountain_state);
     }
     return 1;
 }
 
-static inline int IsPlayerActor(dActor_c *actor) {
+static inline int is_player_actor(dActor_c *actor) {
     return actor->actorID == ACTOR_PLAYER;
 }
 
 int daBbl_c::Behavior() {
-    int flags = mFlags;
+    int flags = m_flags;
     int held = (flags & MFLAG_YOSHI_MOUTH_A) != 0;
 
     if (held) {
-        if (mState->mExecute != 0)
-            (this->*(mState->mExecute))();
+        if (m_state->m_execute != 0)
+            (this->*(m_state->m_execute))();
         return 1;
     }
 
@@ -73,39 +73,39 @@ int daBbl_c::Behavior() {
             return 1;
     }
 
-    if (IsTooFarAwayFromPlayer(FX32_CONST(1500))) {
-        if (mJumps != 0)
-            MarkForDestruction();
+    if (is_too_far_away_from_player(FX32_CONST(1500))) {
+        if (m_jumps != 0)
+            mark_for_destruction();
         return 1;
     }
 
-    DecIfAbove0_Short(&mStateTimer);
+    dec_if_above0_short(&m_state_timer);
 
     {
-        u32 otherID = mdCcAc_c.otherOwner;
+        u32 otherID = md_cc_ac_c.other_owner;
         if (otherID != 0) {
-            if ((mdCcAc_c.hitFlags & DCC_YOSHI_TONGUE) == 0) {
-                daPly_c *other = static_cast<daPly_c *>(dActor_c::FindWithID(otherID));
+            if ((md_cc_ac_c.hit_flags & DCC_YOSHI_TONGUE) == 0) {
+                daPly_c *other = static_cast<daPly_c *>(dActor_c::find_with_id(otherID));
                 if (other != 0) {
-                    if (IsPlayerActor(other))
-                        other->Burn();
+                    if (is_player_actor(other))
+                        other->burn();
                 }
             } else {
-                mdCcAc_c.flags |= DCC_DISABLED;
+                md_cc_ac_c.flags |= DCC_DISABLED;
             }
         }
     }
 
-    if (mState->mExecute != 0)
-        (this->*(mState->mExecute))();
+    if (m_state->m_execute != 0)
+        (this->*(m_state->m_execute))();
 
-    UpdatePos(&mdCcAc_c);
+    update_pos(&md_cc_ac_c);
 
-    if (mVertAccel != 0)
-        UpdateWMClsn(mWithMeshClsn, 0);
+    if (m_vert_accel != 0)
+        update_wm_clsn(m_with_mesh_clsn, 0);
 
-    mdCcAc_c.Clear();
-    mdCcAc_c.Update();
+    md_cc_ac_c.clear();
+    md_cc_ac_c.Update();
     return 1;
 }
 
@@ -113,67 +113,67 @@ int daBbl_c::Render() {
     return 1;
 }
 
-void daBbl_c::OnPendingDestroy() {}
+void daBbl_c::on_pending_destroy() {}
 
-int daBbl_c::CleanupResources() {
+int daBbl_c::cleanup_resources() {
     return 1;
 }
 
-int daBbl_c::SetState(State *state) {
-    mState = state;
+int daBbl_c::set_state(State *state) {
+    m_state = state;
 
-    State *entered = mState;
-    if (entered->mEnter == 0)
+    State *entered = m_state;
+    if (entered->m_enter == 0)
         return 1;
-    return (this->*(entered->mEnter))();
+    return (this->*(entered->m_enter))();
 }
 
-int daBbl_c::EnterFountain() {
-    mHorzSpeed = 0;
-    mStateTimer = BBL_FOUNTAIN_WAIT;
+int daBbl_c::enter_fountain() {
+    m_horz_speed = 0;
+    m_state_timer = BBL_FOUNTAIN_WAIT;
     return 1;
 }
 
-int daBbl_c::ExecuteFountain() {
-    if (mStateTimer == 0) {
-        mStateTimer = BBL_FOUNTAIN_WAIT;
-        Vector3 spawnPos(mPos.x, mPos.y + FX32_CONST(120), mPos.z);
-        dActor_c::Spawn(ACTOR_BUBBLE, 0, spawnPos, &mPrevAngle, mAreaId, -1);
+int daBbl_c::execute_fountain() {
+    if (m_state_timer == 0) {
+        m_state_timer = BBL_FOUNTAIN_WAIT;
+        Vector3 spawn_pos(m_pos.x, m_pos.y + FX32_CONST(120), m_pos.z);
+        dActor_c::spawn(ACTOR_BUBBLE, 0, spawn_pos, &m_prev_angle, m_area_id, -1);
     }
     return 1;
 }
 
-int daBbl_c::EnterJump() {
-    mHorzSpeed = 0;
-    mSpeed.y = FX32_CONST(20);
-    mStateTimer = BBL_JUMP_TIME;
+int daBbl_c::enter_jump() {
+    m_horz_speed = 0;
+    m_speed.y = FX32_CONST(20);
+    m_state_timer = BBL_JUMP_TIME;
     return 1;
 }
 
-int daBbl_c::ExecuteJump() {
-    if (mWithMeshClsn.IsOnGround() != 0) {
-        if (mHorzSpeed == 0) {
-            mHorzSpeed = FX32_CONST(22);
-            mSpeed.y = FX32_CONST(50);
+int daBbl_c::execute_jump() {
+    if (m_with_mesh_clsn.is_on_ground() != 0) {
+        if (m_horz_speed == 0) {
+            m_horz_speed = FX32_CONST(22);
+            m_speed.y = FX32_CONST(50);
         } else {
-            ApproachLinear(mHorzSpeed, FX32_CONST(8), FX32_CONST(3));
-            mSpeed.y = mSpeed.y * -7 / 10 ;
+            approach_linear(m_horz_speed, FX32_CONST(8), FX32_CONST(3));
+            m_speed.y = m_speed.y * -7 / 10 ;
         }
     }
-    mFireParticle = Particle::System::New(mFireParticle, kPtclLavaBubbleFlame, mPos.x,
-                                          mPos.y + FX32_CONST(55), mPos.z, 0, 0);
-    mSmokeParticle = Particle::System::New(mSmokeParticle, kPtclLavaBubbleSmoke, mPos.x,
-                                           mPos.y + FX32_CONST(55), mPos.z, 0, 0);
-    if (mStateTimer == 0)
-        MarkForDestruction();
+    m_fire_particle = Particle::System::New(m_fire_particle, PTCL_LAVA_BUBBLE_FLAME, m_pos.x,
+                                          m_pos.y + FX32_CONST(55), m_pos.z, 0, 0);
+    m_smoke_particle = Particle::System::New(m_smoke_particle, PTCL_LAVA_BUBBLE_SMOKE, m_pos.x,
+                                           m_pos.y + FX32_CONST(55), m_pos.z, 0, 0);
+    if (m_state_timer == 0)
+        mark_for_destruction();
     return 1;
 }
 
-daBbl_c::State sFountainState = {
-    &daBbl_c::EnterFountain,
-    &daBbl_c::ExecuteFountain,
+daBbl_c::State s_fountain_state = {
+    &daBbl_c::enter_fountain,
+    &daBbl_c::execute_fountain,
 };
-daBbl_c::State sJumpState = {
-    &daBbl_c::EnterJump,
-    &daBbl_c::ExecuteJump,
+daBbl_c::State s_jump_state = {
+    &daBbl_c::enter_jump,
+    &daBbl_c::execute_jump,
 };

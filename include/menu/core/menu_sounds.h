@@ -8,25 +8,25 @@
 extern "C" {
 #endif
 
-extern char gMenuSoundHeapName[];
-extern char gMenuSoundRequestHeapName[];
-extern int gMenuSoundSeqIds[MENU_SOUND_COUNT];
+extern char g_menu_sound_heap_name[];
+extern char g_menu_sound_request_heap_name[];
+extern int g_menu_sound_seq_ids[MENU_SOUND_COUNT];
 
-int MenuSound_Play(int idx);
-void MenuSound_StopAll(int arg);
+int menu_sound_play(int idx);
+void menu_sound_stop_all(int arg);
 
 #ifdef __cplusplus
 }
 #endif
 
-int *MenuSound_UpdateLoops(void);
-int MenuSound_StartSeq(int idx);
-void MenuSound_Create(void);
-void MenuSound_Destroy(void);
-void MenuSound_KeepLoop(int idx);
-void MenuSound_Stop(int idx, int arg);
-void MenuSound_UpdateModulationLoop(int frames, int fadingOut);
-void MenuSound_UpdateSpeedLoop(int dx, int dy);
-void MenuSound_UpdateTempoLoop(int v);
+int *menu_sound_update_loops(void);
+int menu_sound_start_seq(int idx);
+void menu_sound_create(void);
+void menu_sound_destroy(void);
+void menu_sound_keep_loop(int idx);
+void menu_sound_stop(int idx, int arg);
+void menu_sound_update_modulation_loop(int frames, int fading_out);
+void menu_sound_update_speed_loop(int dx, int dy);
+void menu_sound_update_tempo_loop(int v);
 
 #endif

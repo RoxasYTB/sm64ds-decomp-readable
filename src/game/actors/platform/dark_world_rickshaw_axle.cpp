@@ -1,4 +1,4 @@
-enum d_a_obj_km1_kurumajiku_AssetId {
+enum DAObjKm1KurumajikuAssetId {
     ASSET_KM1_KURUMAJIKU_BMD = 0x0655,
     ASSET_KM1_KURUMAJIKU_KCL = 0x0656
 };
@@ -7,18 +7,18 @@ enum d_a_obj_km1_kurumajiku_AssetId {
 #include "game/actor/spawn_params.h"
 #include "engine/file/shared_file_ref.h"
 
-extern daObjKurumajiku_c::Resources sKm1KurumajikuResources;
+extern daObjKurumajiku_c::Resources s_km1_kurumajiku_resources;
 
-extern CLPS_Block sObjKm1KurumajikuClps;
+extern CLPSBlock s_obj_km1_kurumajiku_clps;
 
-enum { kCartActorId = 0x88 };
+enum { CART_ACTOR_ID = 0x88 };
 
-daObjKm1_Kurumajiku_c *daObjKm1_Kurumajiku_c_classInit() {
+daObjKm1_Kurumajiku_c *da_obj_km1_kurumajiku_c_class_init() {
     return new daObjKm1_Kurumajiku_c();
 }
 
-extern "C" SpawnInfo<daObjKm1_Kurumajiku_c> g_profile_KM1_KURUMAJIKU = {
-    daObjKm1_Kurumajiku_c_classInit,
+extern "C" SpawnInfo<daObjKm1_Kurumajiku_c> g_profile_km1_kurumajiku = {
+    da_obj_km1_kurumajiku_c_class_init,
     0x0089,
     0x00b2,
     2,
@@ -27,19 +27,19 @@ extern "C" SpawnInfo<daObjKm1_Kurumajiku_c> g_profile_KM1_KURUMAJIKU = {
     0x01000000,
     0};
 
-s32 daObjKm1_Kurumajiku_c::InitResources() {
-    return InitResourcesFrom(&sKm1KurumajikuResources, kCartActorId);
+s32 daObjKm1_Kurumajiku_c::init_resources() {
+    return init_resources_from(&s_km1_kurumajiku_resources, CART_ACTOR_ID);
 }
 
-s32 daObjKm1_Kurumajiku_c::CleanupResources() {
-    return CleanupResourcesFrom(&sKm1KurumajikuResources);
+s32 daObjKm1_Kurumajiku_c::cleanup_resources() {
+    return cleanup_resources_from(&s_km1_kurumajiku_resources);
 }
 
-ModelFile gKm1KurumajikuModelFile(ASSET_KM1_KURUMAJIKU_BMD);
-ClsnFile gKm1KurumajikuCollisionFile(ASSET_KM1_KURUMAJIKU_KCL);
+ModelFile g_km1_kurumajiku_model_file(ASSET_KM1_KURUMAJIKU_BMD);
+ClsnFile g_km1_kurumajiku_collision_file(ASSET_KM1_KURUMAJIKU_KCL);
 
-daObjKurumajiku_c::Resources sKm1KurumajikuResources = {
-    &gKm1KurumajikuModelFile,
-    &gKm1KurumajikuCollisionFile,
-    &sObjKm1KurumajikuClps,
+daObjKurumajiku_c::Resources s_km1_kurumajiku_resources = {
+    &g_km1_kurumajiku_model_file,
+    &g_km1_kurumajiku_collision_file,
+    &s_obj_km1_kurumajiku_clps,
 };

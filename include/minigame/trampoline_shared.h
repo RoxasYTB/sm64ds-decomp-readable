@@ -5,18 +5,18 @@
 extern "C" {
 #endif
 
-int Trmp2Mario_Hide(void);
-void Trmp2Mario_EnterAll(void);
-void Trmp2Mario_MoveToStart(void);
-void Trmp2Mario_PlaceAtStart(void);
-void Trmp2Mario_UpdateAll(void);
+int trmp2_mario_hide(void);
+void trmp2_mario_enter_all(void);
+void trmp2_mario_move_to_start(void);
+void trmp2_mario_place_at_start(void);
+void trmp2_mario_update_all(void);
 
-int Trmp3DMario_IsOffstage(struct dMgTrmpln3DMario_c *);
-int Trmp3DMario_CountFinished(void);
-void Trmp3DMario_StartAll(void);
-void Trmp3DMario_UpdateAll(void);
-void Trmp3DMario_SetTuning(int);
-void Trmp3DMario_SetSpawnHeight(int);
+int trmp3_d_mario_is_offstage(struct dMgTrmpln3DMario_c *);
+int trmp3_d_mario_count_finished(void);
+void trmp3_d_mario_start_all(void);
+void trmp3_d_mario_update_all(void);
+void trmp3_d_mario_set_tuning(int);
+void trmp3_d_mario_set_spawn_height(int);
 
 #ifdef __cplusplus
 }

@@ -27,97 +27,97 @@
 
 #define ACTOR_PLAYER 191
 
-typedef int (daShl_c::*ShlStateFn)();
+typedef int (daShl_c::*shl_state_fn)();
 struct ShlState {
-    ShlStateFn enter;
-    ShlStateFn tick;
+    shl_state_fn enter;
+    shl_state_fn tick;
 };
 struct ShlStateEnd {
     ShlState rec;
-    ShlStateFn tail[3];
+    shl_state_fn tail[3];
 };
 
 extern "C" {
-extern ShlState sShellRiddenState;
-extern ShlState sShellHeldState;
-extern ShlState sShellIdleState;
-extern ShlStateEnd sShellSlidingState;
-extern ModelFile gShellGreenModelFile;
-extern ModelFile gShellRedModelFile;
-extern SharedFilePtr *const sShlModelFiles[2] = {
-    &gShellGreenModelFile,
-    &gShellRedModelFile,
+extern ShlState s_shell_ridden_state;
+extern ShlState s_shell_held_state;
+extern ShlState s_shell_idle_state;
+extern ShlStateEnd s_shell_sliding_state;
+extern ModelFile g_shell_green_model_file;
+extern ModelFile g_shell_red_model_file;
+extern SharedFilePtr *const s_shl_model_files[2] = {
+    &g_shell_green_model_file,
+    &g_shell_red_model_file,
 };
 }
 
-int SurfaceInfo_TestFlag0x20(int *si);
+int surface_info_test_flag0_x20(int *si);
 
-daShl_c *daShl_c_classInit() {
+daShl_c *da_shl_c_class_init() {
     return new daShl_c();
 }
 
-s32 daShl_c::OnYoshiTryEat()
+s32 daShl_c::on_yoshi_try_eat()
 {
-    return mModelIndex == 0 ? YOSHI_EAT_HOLD : YOSHI_EAT_FIRE;
+    return m_model_index == 0 ? YOSHI_EAT_HOLD : YOSHI_EAT_FIRE;
 }
 
-s32 daShl_c::InitResources()
+s32 daShl_c::init_resources()
 {
-    mModelIndex = param1 & 1;
-    mVariant = (param1 >> 4) & 1;
-    BMD_File *bmd = dExtSimpleModel_c::LoadFile(*sShlModelFiles[mModelIndex]);
-    if (mModel.SetFile(bmd, 1, 1) == 0)
+    m_model_index = param1 & 1;
+    m_variant = (param1 >> 4) & 1;
+    BMDFile *bmd = dExtSimpleModel_c::load_file(*s_shl_model_files[m_model_index]);
+    if (m_model.set_file(bmd, 1, 1) == 0)
         return 0;
-    if (mShadowModel.InitCylinder() == 0)
+    if (m_shadow_model.init_cylinder() == 0)
         return 0;
-    mdCc_c.Init(this, FX32_CONST(60), FX32_CONST(70), DCC_CHAR_PROJECTILE | DCC_COLLECTABLE, SHL_VULN_FLAGS);
-    mSpawnPos.x = mPos.x;
-    mSpawnPos.y = mPos.y;
-    mSpawnPos.z = mPos.z;
-    mVertAccel = -FX32_CONST(2);
-    mTerminalVelocity = -FX32_CONST(50);
-    mStateTimer = SHL_INIT_RESOURCES_STATE_TIMER_FRAMES;
-    mCarrier = 0;
-    mMeshClsn.Init(this, FX32_CONST(40), FX32_CONST(40), 0, 0);
-    mMeshClsn.StartDetectingWater();
-    SetState(&sShellIdleState);
-    mParticleHandle_3d4 = 0;
-    mParticleHandle_3d0 = mParticleHandle_3d4;
-    mParticleHandle_3cc = mParticleHandle_3d0;
-    mParticleHandle_3c8 = mParticleHandle_3cc;
+    md_cc_c.Init(this, FX32_CONST(60), FX32_CONST(70), DCC_CHAR_PROJECTILE | DCC_COLLECTABLE, SHL_VULN_FLAGS);
+    m_spawn_pos.x = m_pos.x;
+    m_spawn_pos.y = m_pos.y;
+    m_spawn_pos.z = m_pos.z;
+    m_vert_accel = -FX32_CONST(2);
+    m_terminal_velocity = -FX32_CONST(50);
+    m_state_timer = SHL_INIT_RESOURCES_STATE_TIMER_FRAMES;
+    m_carrier = 0;
+    m_mesh_clsn.Init(this, FX32_CONST(40), FX32_CONST(40), 0, 0);
+    m_mesh_clsn.start_detecting_water();
+    set_state(&s_shell_idle_state);
+    m_particle_handle_3d_4 = 0;
+    m_particle_handle_3d_0 = m_particle_handle_3d_4;
+    m_particle_handle_3cc = m_particle_handle_3d_0;
+    m_particle_handle_3c_8 = m_particle_handle_3cc;
     return 1;
 }
 
 s32 daShl_c::Behavior()
 {
-    if (this->UpdateKillByWallOrGround(&mMeshClsn, &mModel, SHL_DEATH_FLAGS_COIN_AND_TRACK) != 0)
+    if (this->update_kill_by_wall_or_ground(&m_mesh_clsn, &m_model, SHL_DEATH_FLAGS_COIN_AND_TRACK) != 0)
         return 1;
 
-    if (UpdateYoshiEat(mMeshClsn) != 0) {
-        if (mEatenByYoshi != 0) {
-            mSpawnAngleY = mPrevAngle.y;
-            SetState(&sShellSlidingState.rec);
-            mFlags &= ~ACTOR_FLAG_SPAT_OUT;
-            mEatenByYoshi = 0;
+    if (update_yoshi_eat(m_mesh_clsn) != 0) {
+        if (m_eaten_by_yoshi != 0) {
+            m_spawn_angle_y = m_prev_angle.y;
+            set_state(&s_shell_sliding_state.rec);
+            m_flags &= ~ACTOR_FLAG_SPAT_OUT;
+            m_eaten_by_yoshi = 0;
         }
-        UpdateModelAndShadow();
-        mdCc_c.Clear();
+        update_model_and_shadow();
+        md_cc_c.clear();
         return 1;
     }
 
-    if (mDespawnTimer != 0 && mState == &sShellIdleState) {
-        if (DecIfAbove0_Byte(&mDespawnTimer) == 0) {
-            MarkForDestruction();
+    if (m_despawn_timer != 0 && m_state == &s_shell_idle_state) {
+        if (dec_if_above0_byte(&m_despawn_timer) == 0) {
+            mark_for_destruction();
             return 1;
         }
     } else {
-        mDespawnTimer = 0;
+        m_despawn_timer = 0;
     }
 
-    DecIfAbove0_Short(&mStateTimer);
+    dec_if_above0_short(&m_state_timer);
 
     {
-        ShlState *st = mState;
+        ShlState *st = m_state;
         int res;
         if (st->tick == 0)
             res = 1;
@@ -127,348 +127,348 @@ s32 daShl_c::Behavior()
             return 1;
     }
 
-    HandlePlayerTouch();
+    handle_player_touch();
 
-    if (mVertAccel != 0) {
-        UpdatePos(&mdCc_c);
-        UpdateWMClsn(mMeshClsn, 0);
-        if (mMeshClsn.IsOnGround() != 0 || mMeshClsn.IsOnWall() != 0) {
-            if (mMeshClsn.IsOnWall() != 0) {
-                if (mState == &sShellSlidingState.rec) {
-                    PoofDust();
-                    MarkForDestruction();
+    if (m_vert_accel != 0) {
+        update_pos(&md_cc_c);
+        update_wm_clsn(m_mesh_clsn, 0);
+        if (m_mesh_clsn.is_on_ground() != 0 || m_mesh_clsn.is_on_wall() != 0) {
+            if (m_mesh_clsn.is_on_wall() != 0) {
+                if (m_state == &s_shell_sliding_state.rec) {
+                    poof_dust();
+                    mark_for_destruction();
                     return 0;
                 }
             }
-            if (mMeshClsn.IsOnGround() != 0) {
-                if (mState == &sShellIdleState) {
-                    mVertAccel = 0;
-                    mSpeed.y = 0;
+            if (m_mesh_clsn.is_on_ground() != 0) {
+                if (m_state == &s_shell_idle_state) {
+                    m_vert_accel = 0;
+                    m_speed.y = 0;
                 }
-                if (mState != &sShellRiddenState &&
-                    mState != &sShellHeldState)
-                    VanishOnWater();
+                if (m_state != &s_shell_ridden_state &&
+                    m_state != &s_shell_held_state)
+                    vanish_on_water();
             }
         }
     }
 
-    if (mModelIndex == 0)
-        UpdateRideTrail();
-    UpdateModelAndShadow();
-    mdCc_c.Clear();
-    if (mState != &sShellRiddenState)
-        mdCc_c.Update();
+    if (m_model_index == 0)
+        update_ride_trail();
+    update_model_and_shadow();
+    md_cc_c.clear();
+    if (m_state != &s_shell_ridden_state)
+        md_cc_c.Update();
     return 1;
 }
 
 s32 daShl_c::Render()
 {
-    int b = (mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
+    int b = (m_flags & MFLAG_YOSHI_MOUTH_B) != 0;
     if (b != 0)
         return 1;
     {
-        unsigned char v = mDespawnTimer;
+        unsigned char v = m_despawn_timer;
         if (v < SHL_BLINK_FRAMES) {
             if (v & 1)
                 return 1;
         }
     }
-    mModel.Render(0);
+    m_model.Render(0);
     return 1;
 }
 
-void daShl_c::OnPendingDestroy()
+void daShl_c::on_pending_destroy()
 {
 }
 
-s32 daShl_c::CleanupResources()
+s32 daShl_c::cleanup_resources()
 {
-    sShlModelFiles[mModelIndex]->Release();
+    s_shl_model_files[m_model_index]->Release();
     return 1;
 }
 
-int daShl_c::SetState(ShlState *state) {
-    mState = state;
-    ShlState *st = mState;
+int daShl_c::set_state(ShlState *state) {
+    m_state = state;
+    ShlState *st = m_state;
     if (st->enter == 0)
         return 1;
     return (this->*st->enter)();
 }
 
-int daShl_c::St_Idle_Init() {
-    mHorzSpeed = 0;
+int daShl_c::st_idle_init() {
+    m_horz_speed = 0;
 
-    if (mVariant != 0) {
-        mFlags |= ACTOR_FLAG_GRABBABLE;
-        mdCc_c.vulnFlags |= DCC_GRAB;
-        mVertAccel = 0;
+    if (m_variant != 0) {
+        m_flags |= ACTOR_FLAG_GRABBABLE;
+        md_cc_c.vuln_flags |= DCC_GRAB;
+        m_vert_accel = 0;
     }
 
     return 1;
 }
 
-int daShl_c::St_Idle_Main() {
+int daShl_c::st_idle_main() {
     return 1;
 }
 
-int daShl_c::St_Sliding_Init() {
-    mPrevAngle.y = mSpawnAngleY;
-    mAngle.y = mPrevAngle.y;
-    mHorzSpeed = FX32_CONST(30);
-    mVertAccel = -FX32_CONST(2);
-    mdCc_c2.Init(this, FX32_CONST(40), FX32_CONST(60), DCC_CHAR_MOVEMENT | DCC_EGG | DCC_COLLECTABLE, 0);
+int daShl_c::st_sliding_init() {
+    m_prev_angle.y = m_spawn_angle_y;
+    m_angle.y = m_prev_angle.y;
+    m_horz_speed = FX32_CONST(30);
+    m_vert_accel = -FX32_CONST(2);
+    md_cc_c2.Init(this, FX32_CONST(40), FX32_CONST(60), DCC_CHAR_MOVEMENT | DCC_EGG | DCC_COLLECTABLE, 0);
     return 1;
 }
 
-int daShl_c::St_Sliding_Main() {
-    mAngle.y += DEG(22.5);
-    mdCc_c2.Clear();
-    mdCc_c2.Update();
+int daShl_c::st_sliding_main() {
+    m_angle.y += DEG(22.5);
+    md_cc_c2.clear();
+    md_cc_c2.Update();
     return 1;
 }
 
-int daShl_c::St_Ridden_Init() {
-    mdCc_c.Init(this, 0, 0, DCC_CHAR_MOVEMENT | DCC_COLLECTABLE, 0);
-    mFlags &= ~(MFLAG_CLIP_BEHAVIOR | MFLAG_CLIP_RENDER);
-    mDespawnTimer = SHL_ST_RIDDEN_INIT_DESPAWN_TIMER_FRAMES;
+int daShl_c::st_ridden_init() {
+    md_cc_c.Init(this, 0, 0, DCC_CHAR_MOVEMENT | DCC_COLLECTABLE, 0);
+    m_flags &= ~(MFLAG_CLIP_BEHAVIOR | MFLAG_CLIP_RENDER);
+    m_despawn_timer = SHL_ST_RIDDEN_INIT_DESPAWN_TIMER_FRAMES;
     return 1;
 }
 
-int daShl_c::St_Ridden_Main() {
-    if (mCarrier == 0 || mCarrier->IsOnShell() == 0) {
-        PoofDust();
-        MarkForDestruction();
+int daShl_c::st_ridden_main() {
+    if (m_carrier == 0 || m_carrier->is_on_shell() == 0) {
+        poof_dust();
+        mark_for_destruction();
         return 0;
     }
-    mPos = mCarrier->mPos;
-    mAngle.y += DEG(22.5);
+    m_pos = m_carrier->m_pos;
+    m_angle.y += DEG(22.5);
     return 1;
 }
 
-int daShl_c::St_Held_Init() {
-    mdCc_c.flags |= DCC_CHAR_MOVEMENT;
-    mdCc_c.flags &= ~DCC_CHAR_PROJECTILE;
+int daShl_c::st_held_init() {
+    md_cc_c.flags |= DCC_CHAR_MOVEMENT;
+    md_cc_c.flags &= ~DCC_CHAR_PROJECTILE;
     return 1;
 }
 
-int daShl_c::St_Held_Main() {
-    int b = (mFlags & ACTOR_FLAG_HELD) != 0;
+int daShl_c::st_held_main() {
+    int b = (m_flags & ACTOR_FLAG_HELD) != 0;
     if (!b) {
-        PoofDust();
-        MarkForDestruction();
+        poof_dust();
+        mark_for_destruction();
     }
     return 1;
 }
 
-int daShl_c::OnJumpedOn(dActor_c *player) {
-    if (mCarrier != 0)
+int daShl_c::on_jumped_on(dActor_c *player) {
+    if (m_carrier != 0)
         return 0;
-    mCarrier = static_cast<daPly_c *>(player);
-    if (mState != &sShellRiddenState)
-        SetState(&sShellRiddenState);
+    m_carrier = static_cast<daPly_c *>(player);
+    if (m_state != &s_shell_ridden_state)
+        set_state(&s_shell_ridden_state);
     return 1;
 }
 
-int daShl_c::OnKicked(dActor_c *kicker) {
-    if (mState == &sShellSlidingState.rec)
+int daShl_c::on_kicked(dActor_c *kicker) {
+    if (m_state == &s_shell_sliding_state.rec)
         return 0;
-    mSpawnAngleY = kicker->mAngle.y;
-    SetState(&sShellSlidingState.rec);
+    m_spawn_angle_y = kicker->m_angle.y;
+    set_state(&s_shell_sliding_state.rec);
     return 1;
 }
 
-void daShl_c::UpdateModelAndShadow() {
-    int carried = (mFlags & ACTOR_FLAG_CARRIED) != 0;
+void daShl_c::update_model_and_shadow() {
+    int carried = (m_flags & ACTOR_FLAG_CARRIED) != 0;
     if (carried) {
         Vector3 offset;
         offset.x = FX32_CONST(30);
         offset.y = -FX32_CONST(30);
         offset.z = FX32_CONST(50);
-        mModel.mat4x3 = *UpdateCarry(*mCarrier, offset);
+        m_model.mat4x3 = *update_carry(*m_carrier, offset);
     } else {
-        Matrix4x3_FromRotationY(&mModel.mat4x3, mAngle.y);
-        mModel.mat4x3.t.x = mPos.x >> 3;
-        mModel.mat4x3.t.y = mPos.y >> 3;
-        mModel.mat4x3.t.z = mPos.z >> 3;
+        matrix4_x3_from_rotation_y(&m_model.mat4x3, m_angle.y);
+        m_model.mat4x3.t.x = m_pos.x >> 3;
+        m_model.mat4x3.t.y = m_pos.y >> 3;
+        m_model.mat4x3.t.z = m_pos.z >> 3;
     }
-    int hidden = (mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
+    int hidden = (m_flags & MFLAG_YOSHI_MOUTH_B) != 0;
     if (hidden)
         return;
-    DropShadowRadHeight(mShadowModel, mModel.mat4x3, FX32_CONST(80), FX32_CONST(80), SHL_SHADOW_ALPHA);
+    drop_shadow_rad_height(m_shadow_model, m_model.mat4x3, FX32_CONST(80), FX32_CONST(80), SHL_SHADOW_ALPHA);
 }
 
-static inline int IsPlayerActor(dActor_c *actor) {
+static inline int is_player_actor(dActor_c *actor) {
     return actor->actorID == ACTOR_PLAYER;
 }
 
-void daShl_c::HandlePlayerTouch() {
+void daShl_c::handle_player_touch() {
     daPly_c *player;
     s32 hit;
     u32 id;
     Vector3 v1, v2;
 
-    id = mdCc_c.otherOwner;
+    id = md_cc_c.other_owner;
     if (id == 0)
         return;
-    player = static_cast<daPly_c *>(dActor_c::FindWithID(id));
+    player = static_cast<daPly_c *>(dActor_c::find_with_id(id));
     if (!player)
         return;
 
     {
-        if (!IsPlayerActor(player))
+        if (!is_player_actor(player))
             return;
     }
-    if (mStateTimer != 0)
+    if (m_state_timer != 0)
         return;
 
-    hit = mdCc_c.hitFlags;
+    hit = md_cc_c.hit_flags;
     if (hit & DCC_MEGA_CHARACTER) {
-        Vector3_16 dir;
+        Vector316 dir;
         dir.x = FX32_CONST(2);
         dir.y = 0;
         dir.z = 0;
-        KillByInvincibleChar(dir, *player, mdCc_c.height >> 1);
+        kill_by_invincible_char(dir, *player, md_cc_c.height >> 1);
         return;
     }
 
-    if (mVariant != 0) {
-        if (mState != &sShellIdleState)
+    if (m_variant != 0) {
+        if (m_state != &s_shell_idle_state)
             return;
         if (!(hit & DCC_GRAB))
             return;
-        if (player->TryGrab(*this) == 0)
+        if (player->try_grab(*this) == 0)
             return;
-        mCarrier = player;
-        SetState(&sShellHeldState);
+        m_carrier = player;
+        set_state(&s_shell_held_state);
         return;
     }
 
-    if (mModelIndex != 0) {
+    if (m_model_index != 0) {
         s32 attack = hit & (DCC_PUNCH | DCC_KICK | DCC_BREAKDANCE | DCC_SLIDE_KICK);
         if (attack) {
-            PlayLandingSound(attack);
-            OnKicked(player);
+            play_landing_sound(attack);
+            on_kicked(player);
             return;
         }
-        if (mState != &sShellSlidingState.rec)
+        if (m_state != &s_shell_sliding_state.rec)
             return;
-        v1.x = mPos.x;
-        v1.y = mPos.y;
-        v1.z = mPos.z;
+        v1.x = m_pos.x;
+        v1.y = m_pos.y;
+        v1.z = m_pos.z;
         player->Hurt(v1, 1, FX32_CONST(12), 1, 0, 1);
         return;
     }
 
-    if (mState == &sShellSlidingState.rec) {
-        v2.x = mPos.x;
-        v2.y = mPos.y;
-        v2.z = mPos.z;
+    if (m_state == &s_shell_sliding_state.rec) {
+        v2.x = m_pos.x;
+        v2.y = m_pos.y;
+        v2.z = m_pos.z;
         player->Hurt(v2, 1, FX32_CONST(12), 1, 0, 1);
         return;
     }
 
-    if (mState != &sShellIdleState)
+    if (m_state != &s_shell_idle_state)
         return;
     if (hit & SHL_RIDE_BLOCK_FLAGS)
         return;
-    if ((player)->StartShellRide(this) != 1)
+    if ((player)->start_shell_ride(this) != 1)
         return;
-    OnJumpedOn(player);
+    on_jumped_on(player);
 }
 
-void daShl_c::UpdateRideTrail() {
-    Vector3 trail = mPos;
+void daShl_c::update_ride_trail() {
+    Vector3 trail = m_pos;
 
-    if (mState == &sShellRiddenState && mCarrier != 0 && mCarrier->mIsAirborne == 0) {
+    if (m_state == &s_shell_ridden_state && m_carrier != 0 && m_carrier->m_is_airborne == 0) {
         dBgCh_Gnd ground;
-        ground.StartDetectingWater();
-        Vector3 probe(mPos.x, mPos.y + FX32_CONST(50), mPos.z);
-        ground.SetObjAndPos(probe, this);
-        if (ground.DetectClsn())
+        ground.start_detecting_water();
+        Vector3 probe(m_pos.x, m_pos.y + FX32_CONST(50), m_pos.z);
+        ground.set_obj_and_pos(probe, this);
+        if (ground.detect_clsn())
         {
-            if (SurfaceInfo_TestFlag0x20((int *)&ground.surface)) {
-                trail.y = ground.clsnY + FX32_CONST(60);
-                mParticleHandle_3d4 = 0;
-                mParticleHandle_3c8 = mParticleHandle_3d4;
-                mParticleHandle_3cc = Particle::System::NewCheckWaterRipple(
-                    mParticleHandle_3cc, kPtclShellRideWaterA, trail.x, trail.y, trail.z, 0);
-                mParticleHandle_3d0 = Particle::System::New(
-                    mParticleHandle_3d0, kPtclShellRideWaterB, trail.x, trail.y, trail.z, 0, 0);
-                if (mSoundID != ground.surface.clps.GetSoundType() + NCS_SE_PL_KOURA_SLIP_NOCODE)
-                    mSoundHandle = 0;
-                mSoundID = ground.surface.clps.GetSoundType() + NCS_SE_PL_KOURA_SLIP_NOCODE;
-                mSoundHandle = Sound::PlayLong(mSoundHandle, 0, mSoundID, mCamSpacePos, 0);
+            if (surface_info_test_flag0_x20((int *)&ground.surface)) {
+                trail.y = ground.clsn_y + FX32_CONST(60);
+                m_particle_handle_3d_4 = 0;
+                m_particle_handle_3c_8 = m_particle_handle_3d_4;
+                m_particle_handle_3cc = Particle::System::new_check_water_ripple(
+                    m_particle_handle_3cc, PTCL_SHELL_RIDE_WATER_A, trail.x, trail.y, trail.z, 0);
+                m_particle_handle_3d_0 = Particle::System::New(
+                    m_particle_handle_3d_0, PTCL_SHELL_RIDE_WATER_B, trail.x, trail.y, trail.z, 0, 0);
+                if (m_sound_id != ground.surface.clps.get_sound_type() + NCS_SE_PL_KOURA_SLIP_NOCODE)
+                    m_sound_handle = 0;
+                m_sound_id = ground.surface.clps.get_sound_type() + NCS_SE_PL_KOURA_SLIP_NOCODE;
+                m_sound_handle = Sound::play_long(m_sound_handle, 0, m_sound_id, m_cam_space_pos, 0);
                 return;
             }
-            if (ground.surface.clps.GetSurfaceType() == SURFACE_TYPE_LAVA) {
-                if (ground.surface.clps.GetSoundType() == SHL_SLIP_SOUND_ICE_TYPE) {
-                    trail.y = ground.clsnY + FX32_CONST(60);
-                    mParticleHandle_3d4 = 0;
-                    mParticleHandle_3c8 = mParticleHandle_3d4;
-                    mParticleHandle_3cc = Particle::System::NewCheckWaterRipple(
-                        mParticleHandle_3cc, kPtclShellRideWaterA, trail.x, trail.y, trail.z, 0);
-                    mParticleHandle_3d0 = Particle::System::New(
-                        mParticleHandle_3d0, kPtclShellRideWaterB, trail.x, trail.y, trail.z, 0, 0);
-                    if (mSoundID != ground.surface.clps.GetSoundType() + NCS_SE_PL_KOURA_SLIP_NOCODE)
-                        mSoundHandle = 0;
-                    mSoundID = ground.surface.clps.GetSoundType() + NCS_SE_PL_KOURA_SLIP_NOCODE;
-                    mSoundHandle = Sound::PlayLong(mSoundHandle, 0, mSoundID, mCamSpacePos, 0);
+            if (ground.surface.clps.get_surface_type() == SURFACE_TYPE_LAVA) {
+                if (ground.surface.clps.get_sound_type() == SHL_SLIP_SOUND_ICE_TYPE) {
+                    trail.y = ground.clsn_y + FX32_CONST(60);
+                    m_particle_handle_3d_4 = 0;
+                    m_particle_handle_3c_8 = m_particle_handle_3d_4;
+                    m_particle_handle_3cc = Particle::System::new_check_water_ripple(
+                        m_particle_handle_3cc, PTCL_SHELL_RIDE_WATER_A, trail.x, trail.y, trail.z, 0);
+                    m_particle_handle_3d_0 = Particle::System::New(
+                        m_particle_handle_3d_0, PTCL_SHELL_RIDE_WATER_B, trail.x, trail.y, trail.z, 0, 0);
+                    if (m_sound_id != ground.surface.clps.get_sound_type() + NCS_SE_PL_KOURA_SLIP_NOCODE)
+                        m_sound_handle = 0;
+                    m_sound_id = ground.surface.clps.get_sound_type() + NCS_SE_PL_KOURA_SLIP_NOCODE;
+                    m_sound_handle = Sound::play_long(m_sound_handle, 0, m_sound_id, m_cam_space_pos, 0);
                 } else {
-                    trail.y = ground.clsnY + FX32_CONST(10);
-                    mParticleHandle_3d0 = 0;
-                    mParticleHandle_3cc = mParticleHandle_3d0;
-                    mParticleHandle_3d4 = mParticleHandle_3cc;
-                    mParticleHandle_3c8 = Particle::System::New(
-                        mParticleHandle_3c8, kPtclShellRideLava, trail.x, trail.y, trail.z, 0, 0);
-                    if (mSoundID != NCS_SE_PL_KOURA_SLIP_MAGMA)
-                        mSoundHandle = 0;
-                    mSoundID = NCS_SE_PL_KOURA_SLIP_MAGMA;
-                    mSoundHandle = Sound::PlayLong(mSoundHandle, 0, mSoundID, mCamSpacePos, 0);
+                    trail.y = ground.clsn_y + FX32_CONST(10);
+                    m_particle_handle_3d_0 = 0;
+                    m_particle_handle_3cc = m_particle_handle_3d_0;
+                    m_particle_handle_3d_4 = m_particle_handle_3cc;
+                    m_particle_handle_3c_8 = Particle::System::New(
+                        m_particle_handle_3c_8, PTCL_SHELL_RIDE_LAVA, trail.x, trail.y, trail.z, 0, 0);
+                    if (m_sound_id != NCS_SE_PL_KOURA_SLIP_MAGMA)
+                        m_sound_handle = 0;
+                    m_sound_id = NCS_SE_PL_KOURA_SLIP_MAGMA;
+                    m_sound_handle = Sound::play_long(m_sound_handle, 0, m_sound_id, m_cam_space_pos, 0);
                 }
                 return;
             }
-            if (mSoundID != ground.surface.clps.GetSoundType() + NCS_SE_PL_KOURA_SLIP_NOCODE)
-                mSoundHandle = 0;
-            mSoundID = ground.surface.clps.GetSoundType() + NCS_SE_PL_KOURA_SLIP_NOCODE;
-            mSoundHandle = Sound::PlayLong(mSoundHandle, 0, mSoundID, mCamSpacePos, 0);
+            if (m_sound_id != ground.surface.clps.get_sound_type() + NCS_SE_PL_KOURA_SLIP_NOCODE)
+                m_sound_handle = 0;
+            m_sound_id = ground.surface.clps.get_sound_type() + NCS_SE_PL_KOURA_SLIP_NOCODE;
+            m_sound_handle = Sound::play_long(m_sound_handle, 0, m_sound_id, m_cam_space_pos, 0);
         }
         else
         {
-            mSoundHandle = 0;
-            mSoundID = 0;
+            m_sound_handle = 0;
+            m_sound_id = 0;
         }
     }
 
-    mParticleHandle_3d0 = 0;
-    mParticleHandle_3cc = mParticleHandle_3d0;
-    mParticleHandle_3c8 = mParticleHandle_3cc;
+    m_particle_handle_3d_0 = 0;
+    m_particle_handle_3cc = m_particle_handle_3d_0;
+    m_particle_handle_3c_8 = m_particle_handle_3cc;
     trail.y += FX32_CONST(30);
-    mParticleHandle_3d4 = Particle::System::New(mParticleHandle_3d4, kPtclShellRideTrail, trail.x,
+    m_particle_handle_3d_4 = Particle::System::New(m_particle_handle_3d_4, PTCL_SHELL_RIDE_TRAIL, trail.x,
                                                 trail.y, trail.z, 0, 0);
 }
 
-void daShl_c::VanishOnWater() {
-    if (!mMeshClsn.IsOnGround())
+void daShl_c::vanish_on_water() {
+    if (!m_mesh_clsn.is_on_ground())
         return;
-    dBgPi *floor = mMeshClsn.GetFloorResult();
-    if (!SurfaceInfo_TestFlag0x20((int *)&floor->surface))
+    dBgPi *floor = m_mesh_clsn.get_floor_result();
+    if (!surface_info_test_flag0_x20((int *)&floor->surface))
         return;
-    PoofDust();
-    MarkForDestruction();
+    poof_dust();
+    mark_for_destruction();
 }
 
-extern "C" ShlState sShellIdleState = {
-    &daShl_c::St_Idle_Init,
-    &daShl_c::St_Idle_Main,
+extern "C" ShlState s_shell_idle_state = {
+    &daShl_c::st_idle_init,
+    &daShl_c::st_idle_main,
 };
-extern "C" ShlStateEnd sShellSlidingState = {
-    {&daShl_c::St_Sliding_Init, &daShl_c::St_Sliding_Main},
+extern "C" ShlStateEnd s_shell_sliding_state = {
+    {&daShl_c::st_sliding_init, &daShl_c::st_sliding_main},
 };
-extern "C" ShlState sShellRiddenState = {
-    &daShl_c::St_Ridden_Init,
-    &daShl_c::St_Ridden_Main,
+extern "C" ShlState s_shell_ridden_state = {
+    &daShl_c::st_ridden_init,
+    &daShl_c::st_ridden_main,
 };
-extern "C" ShlState sShellHeldState = {
-    &daShl_c::St_Held_Init,
-    &daShl_c::St_Held_Main,
+extern "C" ShlState s_shell_held_state = {
+    &daShl_c::st_held_init,
+    &daShl_c::st_held_main,
 };

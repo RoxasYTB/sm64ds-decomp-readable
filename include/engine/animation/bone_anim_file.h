@@ -3,27 +3,27 @@
 
 #include "base_types.h"
 
-struct BCA_Channel {
+struct BCAChannel {
     u8 shift;
     u8 animated;
     u16 index;
 };
 
-struct BCA_BoneTrack {
-    struct BCA_Channel scale[3];
-    struct BCA_Channel rotation[3];
-    struct BCA_Channel translation[3];
+struct BCABoneTrack {
+    struct BCAChannel scale[3];
+    struct BCAChannel rotation[3];
+    struct BCAChannel translation[3];
 };
 
-struct BCA_File {
+struct BCAFile {
     u8 pad_00[2];
-    u16 numFrames;
+    u16 num_frames;
     u8 looping;
     u8 pad_05[3];
-    s32 *scaleValues;
-    s16 *rotationValues;
-    s32 *translationValues;
-    struct BCA_BoneTrack *boneTracks;
+    s32 *scale_values;
+    s16 *rotation_values;
+    s32 *translation_values;
+    struct BCABoneTrack *bone_tracks;
 };
 
 #endif

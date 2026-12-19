@@ -25,30 +25,30 @@ typedef struct Ov007Camera {
     unsigned short azimuth;
     unsigned short half34;
     char pad_36[2];
-    Ov007VecTween *eyeTween;
-    Ov007VecTween *targetTween;
-    Ov007Tween *distanceTween;
-    Matrix4x3 viewMatrix;
-    int projMatrix[16];
+    Ov007VecTween *eye_tween;
+    Ov007VecTween *target_tween;
+    Ov007Tween *distance_tween;
+    Matrix4x3 view_matrix;
+    int proj_matrix[16];
     int scaleW;
 
-    unsigned char viewportMinX;
-    unsigned char viewportMaxX;
-    unsigned char viewportMinY;
-    unsigned char viewportMaxY;
+    unsigned char viewport_min_x;
+    unsigned char viewport_max_x;
+    unsigned char viewport_min_y;
+    unsigned char viewport_max_y;
     long long aspect;
-    int nearZ;
-    int farZ;
-    int wordCC;
-    int wordD0;
+    int near_z;
+    int far_z;
+    int word_cc;
+    int word_d0;
     unsigned short fovy;
 #ifdef __cplusplus
-    void PlaceScreenFadeModel();
+    void place_screen_fade_model();
 #endif
 } Ov007Camera;
 
-typedef char Ov007Camera_aspect_must_be_at_0xbc[(int)&((Ov007Camera *)0)->aspect == 0xbc ? 1 : -1];
-typedef char Ov007Camera_fovy_must_be_at_0xd4[(int)&((Ov007Camera *)0)->fovy == 0xd4 ? 1 : -1];
-typedef char Ov007Camera_size_must_be_0xd8[sizeof(Ov007Camera) == 0xd8 ? 1 : -1];
+typedef char Ov007CameraAspectMustBeAt0xbc[(int)&((Ov007Camera *)0)->aspect == 0xbc ? 1 : -1];
+typedef char Ov007CameraFovyMustBeAt0xd4[(int)&((Ov007Camera *)0)->fovy == 0xd4 ? 1 : -1];
+typedef char Ov007CameraSizeMustBe0xd8[sizeof(Ov007Camera) == 0xd8 ? 1 : -1];
 
 #endif

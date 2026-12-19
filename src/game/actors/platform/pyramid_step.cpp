@@ -1,4 +1,4 @@
-enum daObjDpBrock_c_AssetId { ASSET_DP_BROCK_BMD = 0x05df, ASSET_DP_BROCK_KCL = 0x05e0 };
+enum DaObjDpBrockCAssetId { ASSET_DP_BROCK_BMD = 0x05df, ASSET_DP_BROCK_KCL = 0x05e0 };
 
 #include "engine/collision/surface_params.h"
 #include "game/actor/spawn_params.h"
@@ -11,26 +11,26 @@ enum daObjDpBrock_c_AssetId { ASSET_DP_BROCK_BMD = 0x05df, ASSET_DP_BROCK_KCL = 
 #define DP_BROCK_PHASE_HALFWAY 1
 #define DP_BROCK_PHASE_BOTTOM 2
 
-extern ModelFile gDpBrockModelFile;
-extern ClsnFile gDpBrockCollisionFile;
+extern ModelFile g_dp_brock_model_file;
+extern ClsnFile g_dp_brock_collision_file;
 
-extern CLPS_Block sObjDpBrockClps;
+extern CLPSBlock s_obj_dp_brock_clps;
 
 enum {
-    kSinking = 0,
-    kRising = 1,
-    kFramesPerState = 100,
-    kVertStep = 0x5000,
-    kHalfDrop = 0xfa000,
-    kFullDrop = 0x1f4000
+    SINKING = 0,
+    RISING = 1,
+    FRAMES_PER_STATE = 100,
+    VERT_STEP = 0x5000,
+    HALF_DROP = 0xfa000,
+    FULL_DROP = 0x1f4000
 };
 
-daObjDpBrock_c *daObjDpBrock_c_classInit() {
+daObjDpBrock_c *da_obj_dp_brock_c_class_init() {
     return new daObjDpBrock_c();
 }
 
-extern "C" SpawnInfo<daObjDpBrock_c> g_profile_DP_BROCK = {
-    daObjDpBrock_c_classInit,
+extern "C" SpawnInfo<daObjDpBrock_c> g_profile_dp_brock = {
+    da_obj_dp_brock_c_class_init,
     0x0057,
     0x00f6,
     0x00000002,
@@ -40,85 +40,85 @@ extern "C" SpawnInfo<daObjDpBrock_c> g_profile_DP_BROCK = {
     0x00c80000,
 };
 
-int daObjDpBrock_c::InitResources() {
-    mStepModel.SetFile(dExtSimpleModel_c::LoadFile(gDpBrockModelFile), 1, -1);
-    UpdateStepModelPosAndRotY();
-    UpdateStepClsnPosAndRot();
-    mMeshCollider.SetFile(dBgW_Kc::LoadFile(gDpBrockCollisionFile), mClsnMat2, FX32_CONST(1.0), mAngle.y,
-                          sObjDpBrockClps);
-    mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
+int daObjDpBrock_c::init_resources() {
+    m_step_model.set_file(dExtSimpleModel_c::load_file(g_dp_brock_model_file), 1, -1);
+    update_step_model_pos_and_rot_y();
+    update_step_clsn_pos_and_rot();
+    m_mesh_collider.set_file(dBgW_Kc::load_file(g_dp_brock_collision_file), m_clsn_mat2, FX32_CONST(1.0), m_angle.y,
+                          s_obj_dp_brock_clps);
+    m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_with_transform);
 
     int phase = param1 & DP_BROCK_PARAM_PHASE_MASK;
-    mSpeed.y = -kVertStep;
-    mState = kSinking;
-    mStateTimer = 0;
+    m_speed.y = -VERT_STEP;
+    m_state = SINKING;
+    m_state_timer = 0;
     switch (phase) {
     case DP_BROCK_PHASE_TOP:
         break;
     case DP_BROCK_PHASE_HALFWAY:
-        mPos.y -= kHalfDrop;
-        mStateTimer += kFramesPerState / 2;
+        m_pos.y -= HALF_DROP;
+        m_state_timer += FRAMES_PER_STATE / 2;
         break;
     case DP_BROCK_PHASE_BOTTOM:
-        mPos.y -= kFullDrop;
-        mState = kRising;
-        mSpeed.y = kVertStep;
+        m_pos.y -= FULL_DROP;
+        m_state = RISING;
+        m_speed.y = VERT_STEP;
         break;
     }
     return 1;
 }
 
 int daObjDpBrock_c::Behavior() {
-    switch (mState) {
-    case kSinking:
-        if (mStateTimer == kFramesPerState) {
-            mState = kRising;
-            mSpeed.y = kVertStep;
-            mStateTimer = 0;
+    switch (m_state) {
+    case SINKING:
+        if (m_state_timer == FRAMES_PER_STATE) {
+            m_state = RISING;
+            m_speed.y = VERT_STEP;
+            m_state_timer = 0;
         }
         break;
-    case kRising:
-        if (mStateTimer == kFramesPerState) {
-            mState = kSinking;
-            mSpeed.y = -kVertStep;
-            mStateTimer = 0;
+    case RISING:
+        if (m_state_timer == FRAMES_PER_STATE) {
+            m_state = SINKING;
+            m_speed.y = -VERT_STEP;
+            m_state_timer = 0;
         }
         break;
     }
-    mStateTimer++;
-    mPos.y += mSpeed.y;
-    UpdateStepModelPosAndRotY();
-    if (IsClsnInRange(0, 0))
-        UpdateStepClsnPosAndRot();
+    m_state_timer++;
+    m_pos.y += m_speed.y;
+    update_step_model_pos_and_rot_y();
+    if (is_clsn_in_range(0, 0))
+        update_step_clsn_pos_and_rot();
     return 1;
 }
 
 int daObjDpBrock_c::Render() {
-    mStepModel.Render(0);
+    m_step_model.Render(0);
     return 1;
 }
 
-int daObjDpBrock_c::CleanupResources() {
-    mMeshCollider.Disable();
-    gDpBrockModelFile.Release();
-    gDpBrockCollisionFile.Release();
+int daObjDpBrock_c::cleanup_resources() {
+    m_mesh_collider.disable();
+    g_dp_brock_model_file.Release();
+    g_dp_brock_collision_file.Release();
     return 1;
 }
 
-void daObjDpBrock_c::UpdateStepModelPosAndRotY() {
-    Matrix4x3_FromRotationY(&mStepModel.mat4x3, mAngle.y);
-    mStepModel.mat4x3.t.x = mPos.x >> 3;
-    mStepModel.mat4x3.t.y = mPos.y >> 3;
-    mStepModel.mat4x3.t.z = mPos.z >> 3;
+void daObjDpBrock_c::update_step_model_pos_and_rot_y() {
+    matrix4_x3_from_rotation_y(&m_step_model.mat4x3, m_angle.y);
+    m_step_model.mat4x3.t.x = m_pos.x >> 3;
+    m_step_model.mat4x3.t.y = m_pos.y >> 3;
+    m_step_model.mat4x3.t.z = m_pos.z >> 3;
 }
 
-void daObjDpBrock_c::UpdateStepClsnPosAndRot() {
-    Matrix4x3_FromRotationY(&mClsnMat2, mAngle.y);
-    mClsnMat2.t.x = mPos.x;
-    mClsnMat2.t.y = mPos.y;
-    mClsnMat2.t.z = mPos.z;
-    mMeshCollider.Transform(mClsnMat2, mAngle.y);
+void daObjDpBrock_c::update_step_clsn_pos_and_rot() {
+    matrix4_x3_from_rotation_y(&m_clsn_mat2, m_angle.y);
+    m_clsn_mat2.t.x = m_pos.x;
+    m_clsn_mat2.t.y = m_pos.y;
+    m_clsn_mat2.t.z = m_pos.z;
+    m_mesh_collider.Transform(m_clsn_mat2, m_angle.y);
 }
 
-ModelFile gDpBrockModelFile(ASSET_DP_BROCK_BMD);
-ClsnFile gDpBrockCollisionFile(ASSET_DP_BROCK_KCL);
+ModelFile g_dp_brock_model_file(ASSET_DP_BROCK_BMD);
+ClsnFile g_dp_brock_collision_file(ASSET_DP_BROCK_KCL);

@@ -8,23 +8,23 @@
 extern "C" {
 #endif
 
-extern char gMenuEffectHeapName[];
+extern char g_menu_effect_heap_name[];
 
-void MenuEffect_RemoveAll();
-void MenuEffect_UploadVram(void);
+void menu_effect_remove_all();
+void menu_effect_upload_vram(void);
 
 #ifdef __cplusplus
 }
 #endif
 
-char *MenuEffect_Alloc(int x);
-u32 MenuEffect_AllocPaletteVram(u32 size, u32 fromLowAddress);
-u32 MenuEffect_AllocTextureVram(u32 size, u32 isTexel4x4);
-void *MenuEffect_GetSystem(int i);
-void MenuEffect_Create(void);
-void MenuEffect_Destroy(void);
-void MenuEffect_Remove(int c);
-void MenuEffect_Spawn(int idx, void *pos);
-void MenuEffect_UpdateAndDraw(Matrix4x3 *viewMatrix, int update);
+char *menu_effect_alloc(int x);
+u32 menu_effect_alloc_palette_vram(u32 size, u32 from_low_address);
+u32 menu_effect_alloc_texture_vram(u32 size, u32 is_texel4_x4);
+void *menu_effect_get_system(int i);
+void menu_effect_create(void);
+void menu_effect_destroy(void);
+void menu_effect_remove(int c);
+void menu_effect_spawn(int idx, void *pos);
+void menu_effect_update_and_draw(Matrix4x3 *view_matrix, int update);
 
 #endif

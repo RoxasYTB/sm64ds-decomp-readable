@@ -13,27 +13,27 @@ struct daObj_volcanoCannon_c : dActor_c {
         StateFunc behavior;
     };
 
-    dCcAc_c mCylinderClsn;
-    State *mState;
-    dActor_c *mSpawner;
-    u16 mKillTimer;
+    dCcAc_c m_cylinder_clsn;
+    State *m_state;
+    dActor_c *m_spawner;
+    u16 m_kill_timer;
     u8  pad_112[0x2];
     u32 mParticleID;
-    s32 mKillPosY;
+    s32 m_kill_pos_y;
 
     virtual ~daObj_volcanoCannon_c();
 
-    virtual int InitResources();
-    virtual int CleanupResources();
+    virtual int init_resources();
+    virtual int cleanup_resources();
     virtual int Behavior();
 
-    void CheckPlayerHit();
-    int ExecuteFly();
-    int EnterFly();
-    int ChangeState(State *state);
+    void check_player_hit();
+    int execute_fly();
+    int enter_fly();
+    int change_state(State *state);
 };
 
-typedef char daObj_volcanoCannon_c_size_must_be_0x11c[
+typedef char DaObjVolcanoCannonCSizeMustBe0x11c[
     sizeof(daObj_volcanoCannon_c) == 0x11c ? 1 : -1];
 
 #endif

@@ -7,23 +7,23 @@
 #include "game/actor/terrain_actor.h"
 
 struct daObjWc_Obj02_c : dBgActor_c {
-    s32 mTravelDist;
-    u16 mStateTimer;
-    u8 mTriggered;
-    u8 mState;
+    s32 m_travel_dist;
+    u16 m_state_timer;
+    u8 m_triggered;
+    u8 m_state;
 
     virtual ~daObjWc_Obj02_c() {}
 
-    int InitResources();
-    int CleanupResources();
+    int init_resources();
+    int cleanup_resources();
     int Behavior();
     int Render();
 
-    void OnStoodOn(dActor_c *);
+    void on_stood_on(dActor_c *);
     static void StoodOnCallback(void *, daObjWc_Obj02_c *, dActor_c *);
 };
 
-typedef char daObjWc_Obj02_c_size_must_be_0x328[sizeof(daObjWc_Obj02_c) == 0x328 ? 1 : -1];
+typedef char DaObjWcObj02CSizeMustBe0x328[sizeof(daObjWc_Obj02_c) == 0x328 ? 1 : -1];
 
 #endif
 

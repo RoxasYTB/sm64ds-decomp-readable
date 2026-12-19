@@ -7,19 +7,19 @@
 struct daPly_c;
 
 struct daObjBkKillerdai_c : dBgActor_c {
-    u32 mSpawnedUniqueID;
+    u32 m_spawned_unique_id;
 
     virtual ~daObjBkKillerdai_c();
 
-    virtual s32 InitResources();
-    virtual s32 CleanupResources();
+    virtual s32 init_resources();
+    virtual s32 cleanup_resources();
     virtual s32 Behavior();
     virtual s32 Render();
-    virtual void OnHitByMegaChar(daPly_c &player);
+    virtual void on_hit_by_mega_char(daPly_c &player);
 
-    virtual void Kill();
+    virtual void kill();
 };
 
-typedef char daObjBkKillerdai_c_size_must_be_0x324[sizeof(daObjBkKillerdai_c) == 0x324 ? 1 : -1];
+typedef char DaObjBkKillerdaiCSizeMustBe0x324[sizeof(daObjBkKillerdai_c) == 0x324 ? 1 : -1];
 
 #endif

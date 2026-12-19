@@ -1,4 +1,4 @@
-enum daObjCtMecha11_c_AssetId {
+enum DaObjCtMecha11CAssetId {
     ASSET_CT_MECHA_OBJ11_BMD = 0x05d0,
     ASSET_CT_MECHA_OBJ11_KCL = 0x05d1
 };
@@ -23,12 +23,12 @@ enum daObjCtMecha11_c_AssetId {
 #define OBJ_CT_MECHA11_PHASE_FRAME_STEP 30
 #define OBJ_CT_MECHA11_STOP_FRAMES 5
 
-extern ClsnFile RotatingClockHand_ClsnFile;
-extern ModelFile RotatingClockHand_ModelFile;
-extern unsigned char gLevelEntryBand;
-extern CLPS_Block sObjCtMecha11Clps;
+extern ClsnFile rotating_clock_hand_clsn_file;
+extern ModelFile rotating_clock_hand_model_file;
+extern unsigned char g_level_entry_band;
+extern CLPSBlock s_obj_ct_mecha11_clps;
 
-short sTTCSpinnerSpeeds[4] = {
+short s_ttc_spinner_speeds[4] = {
     200,
     600,
     200,
@@ -37,104 +37,104 @@ short sTTCSpinnerSpeeds[4] = {
 
 daObjCtMecha11_c::~daObjCtMecha11_c() {}
 
-void daObjCtMecha11_c::UpdateShadow() {
-    int d1 = mPos.y - mFloorPosY;
+void daObjCtMecha11_c::update_shadow() {
+    int d1 = m_pos.y - m_floor_pos_y;
     int ad = d1 < 0 ? -d1 : d1;
     if (ad > OBJ_CT_MECHA11_CLIP_MAX_DIST)
         return;
-    int clipD = ad + OBJ_CT_MECHA11_CLIP_BASE;
+    int clip_d = ad + OBJ_CT_MECHA11_CLIP_BASE;
     int half = ad / 2;
-    if (clipD < OBJ_CT_MECHA11_CLIP_BASE)
-        clipD = OBJ_CT_MECHA11_CLIP_BASE;
-    mClipOffsetY = -half;
-    mClipRadius = (int)(clipD + ((unsigned)clipD >> 31)) >> 4;
-    Matrix4x3_FromRotationY(&mShadowMat, mAngle.y);
-    mShadowMat.t.x = mPos.x >> 3;
-    mShadowMat.t.y = mFloorPosY >> 3;
-    mShadowMat.t.z = mPos.z >> 3;
-    int s = FX_CosIdx((u16)mAngle.x >> 4);
+    if (clip_d < OBJ_CT_MECHA11_CLIP_BASE)
+        clip_d = OBJ_CT_MECHA11_CLIP_BASE;
+    m_clip_offset_y = -half;
+    m_clip_radius = (int)(clip_d + ((unsigned)clip_d >> 31)) >> 4;
+    matrix4_x3_from_rotation_y(&m_shadow_mat, m_angle.y);
+    m_shadow_mat.t.x = m_pos.x >> 3;
+    m_shadow_mat.t.y = m_floor_pos_y >> 3;
+    m_shadow_mat.t.z = m_pos.z >> 3;
+    int s = FX_CosIdx((u16)m_angle.x >> 4);
     int sa = s < 0 ? -s : s;
     int scaled = FX_MUL(sa, FX32_CONST(620));
-    DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(300), FX32_CONST(50), scaled + FX32_CONST(80.0), OBJ_CT_MECHA11_SHADOW_ALPHA);
+    drop_shadow_scale_xyz(m_shadow_model, m_shadow_mat, FX32_CONST(300), FX32_CONST(50), scaled + FX32_CONST(80.0), OBJ_CT_MECHA11_SHADOW_ALPHA);
 }
 
-void daObjCtMecha11_c::UpdateModel() {
-    Matrix4x3_FromRotationXYZExt(&mModel.mat4x3, mAngle.x, mAngle.y, mAngle.z);
-    mModel.mat4x3.t.x = mPos.x >> 3;
-    mModel.mat4x3.t.y = mPos.y >> 3;
-    mModel.mat4x3.t.z = mPos.z >> 3;
+void daObjCtMecha11_c::update_model() {
+    matrix4_x3_from_rotation_xyz_ext(&m_model.mat4x3, m_angle.x, m_angle.y, m_angle.z);
+    m_model.mat4x3.t.x = m_pos.x >> 3;
+    m_model.mat4x3.t.y = m_pos.y >> 3;
+    m_model.mat4x3.t.z = m_pos.z >> 3;
 }
 
-int daObjCtMecha11_c::CleanupResources() {
-    if (mMeshCollider.IsEnabled()) {
-        mMeshCollider.Disable();
+int daObjCtMecha11_c::cleanup_resources() {
+    if (m_mesh_collider.is_enabled()) {
+        m_mesh_collider.disable();
     }
-    RotatingClockHand_ModelFile.Release();
-    RotatingClockHand_ClsnFile.Release();
+    rotating_clock_hand_model_file.Release();
+    rotating_clock_hand_clsn_file.Release();
     return 1;
 }
 
 int daObjCtMecha11_c::Render() {
-    mModel.Render(0);
+    m_model.Render(0);
     return 1;
 }
 
 int daObjCtMecha11_c::Behavior() {
-    unsigned char idx = gLevelEntryBand;
-    mPrevAngle.x = sTTCSpinnerSpeeds[idx];
+    unsigned char idx = g_level_entry_band;
+    m_prev_angle.x = s_ttc_spinner_speeds[idx];
     if (idx == CLOCK_SETTING_RANDOM) {
-        if (DecIfAbove0_Short(&mRandTimer) == 0) {
-            int r = (unsigned short)((unsigned)RandomIntInternal(&gActorRng.value) >> 16);
+        if (dec_if_above0_short(&m_rand_timer) == 0) {
+            int r = (unsigned short)((unsigned)random_int_internal(&g_actor_rng.value) >> 16);
             if ((unsigned)r >= OBJ_CT_MECHA11_RAND_HALF)
-                mRandDirection = 1;
+                m_rand_direction = 1;
             else
-                mRandDirection = -1;
-            mRandTimer = ((r % 4 + 1) * OBJ_CT_MECHA11_PHASE_FRAME_STEP);
-            mRandFrames = mRandTimer;
+                m_rand_direction = -1;
+            m_rand_timer = ((r % 4 + 1) * OBJ_CT_MECHA11_PHASE_FRAME_STEP);
+            m_rand_frames = m_rand_timer;
         } else {
-            if (mRandTimer < mRandFrames - OBJ_CT_MECHA11_STOP_FRAMES) {
-                mPrevAngle.x *= mRandDirection;
+            if (m_rand_timer < m_rand_frames - OBJ_CT_MECHA11_STOP_FRAMES) {
+                m_prev_angle.x *= m_rand_direction;
             } else {
-                mPrevAngle.x = 0;
+                m_prev_angle.x = 0;
             }
         }
     }
-    mMeshCollider.SetClipRadius(FX32_CONST(384));
-    mMeshCollider.SetClipOffsetY(FX32_ONE);
-    mAngle.x += mPrevAngle.x;
-    UpdateModel();
-    UpdateShadow();
-    if (IsClsnInRange(FX32_CONST(384), FX32_ONE))
-        UpdateClsnPosAndRot();
+    m_mesh_collider.set_clip_radius(FX32_CONST(384));
+    m_mesh_collider.set_clip_offset_y(FX32_ONE);
+    m_angle.x += m_prev_angle.x;
+    update_model();
+    update_shadow();
+    if (is_clsn_in_range(FX32_CONST(384), FX32_ONE))
+        update_clsn_pos_and_rot();
     return 1;
 }
 
-int daObjCtMecha11_c::InitResources() {
-    BMD_File *mf = dExtSimpleModel_c::LoadFile(RotatingClockHand_ModelFile);
-    mModel.SetFile(mf, 1, -1);
-    mShadowModel.InitCuboid();
-    UpdateModel();
-    UpdateClsnPosAndRot();
-    KCL_File *kf = dBgW_Kc::LoadFile(RotatingClockHand_ClsnFile);
-    mMeshCollider.SetFile(kf, mClsnMat, FX32_CONST(1.0), mAngle.y, sObjCtMecha11Clps);
-    mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
-    mMeshCollider.SetEdgeToleranceShift(0);
+int daObjCtMecha11_c::init_resources() {
+    BMDFile *mf = dExtSimpleModel_c::load_file(rotating_clock_hand_model_file);
+    m_model.set_file(mf, 1, -1);
+    m_shadow_model.init_cuboid();
+    update_model();
+    update_clsn_pos_and_rot();
+    KCLFile *kf = dBgW_Kc::load_file(rotating_clock_hand_clsn_file);
+    m_mesh_collider.set_file(kf, m_clsn_mat, FX32_CONST(1.0), m_angle.y, s_obj_ct_mecha11_clps);
+    m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_with_transform);
+    m_mesh_collider.set_edge_tolerance_shift(0);
     Vector3 v;
-    v.x = mPos.x;
-    v.y = mPos.y;
-    v.z = mPos.z;
+    v.x = m_pos.x;
+    v.y = m_pos.y;
+    v.z = m_pos.z;
     v.y = v.y - FX32_CONST(10);
     dBgCh_Gnd rg;
-    rg.SetObjAndPos(v, 0);
-    mFloorPosY = v.y;
-    if (rg.DetectClsn() != 0)
-        mFloorPosY = rg.clsnY;
+    rg.set_obj_and_pos(v, 0);
+    m_floor_pos_y = v.y;
+    if (rg.detect_clsn() != 0)
+        m_floor_pos_y = rg.clsn_y;
     return 1;
 }
 
-daObjCtMecha11_c *daObjCtMecha11_c_classInit() {
+daObjCtMecha11_c *da_obj_ct_mecha11_c_class_init() {
     return new daObjCtMecha11_c();
 }
 
-ModelFile RotatingClockHand_ModelFile(ASSET_CT_MECHA_OBJ11_BMD);
-ClsnFile RotatingClockHand_ClsnFile(ASSET_CT_MECHA_OBJ11_KCL);
+ModelFile rotating_clock_hand_model_file(ASSET_CT_MECHA_OBJ11_BMD);
+ClsnFile rotating_clock_hand_clsn_file(ASSET_CT_MECHA_OBJ11_KCL);

@@ -1,27 +1,27 @@
-enum d_a_obj_km3_kuruma_AssetId { ASSET_KM3_KURUMA_BMD = 0x067f, ASSET_KM3_KURUMA_KCL = 0x0680 };
+enum DAObjKm3KurumaAssetId { ASSET_KM3_KURUMA_BMD = 0x067f, ASSET_KM3_KURUMA_KCL = 0x0680 };
 
 #include "engine/file/shared_file_ref.h"
 #include "engine/collision/surface_params.h"
 #include "game/actors/platform/rickshaw.h"
 
-extern ModelFile gKm3KurumaModelFile;
-extern ClsnFile gKm3KurumaCollisionFile;
+extern ModelFile g_km3_kuruma_model_file;
+extern ClsnFile g_km3_kuruma_collision_file;
 
-extern CLPS_Block gKm3KurumaClps;
+extern CLPSBlock g_km3_kuruma_clps;
 
-daObjKuruma_c::Resources gKm3KurumaResources = {
-    &gKm3KurumaModelFile, &gKm3KurumaCollisionFile,
-    &gKm3KurumaClps};
+daObjKuruma_c::Resources g_km3_kuruma_resources = {
+    &g_km3_kuruma_model_file, &g_km3_kuruma_collision_file,
+    &g_km3_kuruma_clps};
 
 #include "game/actors/platform/sky_rickshaw.h"
 #include "game/actor/spawn_params.h"
 
-daObjKm3_Kuruma_c *daObjKm3_Kuruma_c_classInit() {
+daObjKm3_Kuruma_c *da_obj_km3_kuruma_c_class_init() {
     return new daObjKm3_Kuruma_c();
 }
 
-extern "C" SpawnInfo<daObjKm3_Kuruma_c> g_profile_KM3_KURUMA = {
-    daObjKm3_Kuruma_c_classInit,
+extern "C" SpawnInfo<daObjKm3_Kuruma_c> g_profile_km3_kuruma = {
+    da_obj_km3_kuruma_c_class_init,
     0x0097,
     0x00de,
     2,
@@ -30,13 +30,13 @@ extern "C" SpawnInfo<daObjKm3_Kuruma_c> g_profile_KM3_KURUMA = {
     0x01000000,
     0};
 
-s32 daObjKm3_Kuruma_c::InitResources() {
-    return InitResourcesFrom(&gKm3KurumaResources);
+s32 daObjKm3_Kuruma_c::init_resources() {
+    return init_resources_from(&g_km3_kuruma_resources);
 }
 
-s32 daObjKm3_Kuruma_c::CleanupResources() {
-    return CleanupResourcesFrom(&gKm3KurumaResources);
+s32 daObjKm3_Kuruma_c::cleanup_resources() {
+    return cleanup_resources_from(&g_km3_kuruma_resources);
 }
 
-ModelFile gKm3KurumaModelFile(ASSET_KM3_KURUMA_BMD);
-ClsnFile gKm3KurumaCollisionFile(ASSET_KM3_KURUMA_KCL);
+ModelFile g_km3_kuruma_model_file(ASSET_KM3_KURUMA_BMD);
+ClsnFile g_km3_kuruma_collision_file(ASSET_KM3_KURUMA_KCL);

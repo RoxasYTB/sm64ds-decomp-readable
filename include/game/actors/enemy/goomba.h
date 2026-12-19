@@ -11,90 +11,90 @@
 struct daPly_c;
 
 struct daKrb_c : dCapEnemy_c {
-    dCcAc_c mdCcAc_c;
-    dBgCh_Actr mWithMeshClsn;
-    dExtAnmModel_c mAnmModel;
-    dExtShadowModel_c mShadowModel;
-    dExtAnmMaterial_c mMaterialChanger;
+    dCcAc_c md_cc_ac_c;
+    dBgCh_Actr m_with_mesh_clsn;
+    dExtAnmModel_c m_anm_model;
+    dExtShadowModel_c m_shadow_model;
+    dExtAnmMaterial_c m_material_changer;
 
-    Vector3 mSafePos;
+    Vector3 m_safe_pos;
 
-    Vector3 mHomePos;
-    Vector3 mStuckCheckPos;
-    s32 mState;
-    daPly_c *mClosestPlayer;
-    s32 mTargetUniqueID;
+    Vector3 m_home_pos;
+    Vector3 m_stuck_check_pos;
+    s32 m_state;
+    daPly_c *m_closest_player;
+    s32 m_target_unique_id;
 
-    s32 mDistToPlayer;
+    s32 m_dist_to_player;
 
-    s32 mTargetHorzSpeed;
+    s32 m_target_horz_speed;
 
-    s32 mChaseRadius;
+    s32 m_chase_radius;
 
-    s32 mSavedParam;
-    u16 mHeadingHoldTimer;
-    u16 mBounceCountdown;
-    s16 mWanderRerollTimer;
+    s32 m_saved_param;
+    u16 m_heading_hold_timer;
+    u16 m_bounce_countdown;
+    s16 m_wander_reroll_timer;
 
-    u16 mStuckTimer;
+    u16 m_stuck_timer;
 
-    u16 mUnstickTimer;
+    u16 m_unstick_timer;
 
-    s16 mInitAngleY;
-    s16 mTargetAngleY;
+    s16 m_init_angle_y;
+    s16 m_target_angle_y;
     u8  pad_45e[0x2];
-    s32 mGoombaType;
-    u8  mRewardType;
-    s8  mStarTracked;
+    s32 m_goomba_type;
+    u8  m_reward_type;
+    s8  m_star_tracked;
     u8  mStarID;
-    u8 mBounceCount;
-    u8  mMoveFlags;
+    u8 m_bounce_count;
+    u8  m_move_flags;
     u8  pad_469[0x3];
-    u32 mLastHitFlags;
+    u32 m_last_hit_flags;
     u8  pad_470[0x4];
 
-    u8  mMinionIndex;
+    u8  m_minion_index;
 
-    u8 mFreeRoamTimer;
+    u8 m_free_roam_timer;
     u8  pad_476[0x2];
 
     virtual ~daKrb_c();
 
     int Behavior();
-    int CleanupResources();
-    int InitResources();
-    void OnPendingDestroy();
+    int cleanup_resources();
+    int init_resources();
+    void on_pending_destroy();
     int Render();
 
-    int OnYoshiTryEat();
-    void OnTurnIntoEgg(daPly_c &player);
-    int OnAimedAtWithEgg();
+    int on_yoshi_try_eat();
+    void on_turn_into_egg(daPly_c &player);
+    int on_aimed_at_with_egg();
 
-    u32 GetParam1() const;
+    u32 get_param1() const;
 
-    void UpdateChaseRadius();
-    void EnterTumble(dActor_c *actor);
-    void CheckHazardBelow();
-    void PlayFootstepSound();
-    void RemoveSelf();
-    void CheckGroundSurface();
-    void SetHomePos(Vector3 *pos);
-    void PayOutReward();
-    void TrackSilverStar();
-    int UpdateDeathState();
-    int UpdateYoshiEatAndHit();
+    void update_chase_radius();
+    void enter_tumble(dActor_c *actor);
+    void check_hazard_below();
+    void play_footstep_sound();
+    void remove_self();
+    void check_ground_surface();
+    void set_home_pos(Vector3 *pos);
+    void pay_out_reward();
+    void track_silver_star();
+    int update_death_state();
+    int update_yoshi_eat_and_hit();
 
-    void BeginJump();
-    void ChooseTarget(fx32 distThresh);
-    void ReactToCollision();
-    void ActPause();
-    void ActTumble();
-    void ActAttackedMario();
-    void UpdateWalk();
-    void UpdateMinionWalk();
-    void ActWalk();
-    void UpdatePose();
-    void ActJump();
+    void begin_jump();
+    void choose_target(fx32 dist_thresh);
+    void react_to_collision();
+    void act_pause();
+    void act_tumble();
+    void act_attacked_mario();
+    void update_walk();
+    void update_minion_walk();
+    void act_walk();
+    void update_pose();
+    void act_jump();
 
     enum GoombaType {
         GOOMBA_SMALL = 0,
@@ -147,7 +147,7 @@ struct daKrb_c : dCapEnemy_c {
     };
 };
 
-typedef char daKrb_c_size_must_be_0x478[sizeof(daKrb_c) == 0x478 ? 1 : -1];
+typedef char DaKrbCSizeMustBe0x478[sizeof(daKrb_c) == 0x478 ? 1 : -1];
 
 #define KURIBO_PARAM_KING_MINION_NO_COIN 0xeeee
 #define KURIBO_PARAM_KING_MINION 0xeeef

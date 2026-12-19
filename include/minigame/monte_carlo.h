@@ -11,27 +11,27 @@ struct dMgMCarloCardObj_c {
     virtual void Render();
     virtual void Update(int event);
 
-    int HitTest();
-    int IsPairWith(dMgMCarloCardObj_c *other);
-    void FlipAway(int n);
-    void DealIn(int m);
+    int hit_test();
+    int is_pair_with(dMgMCarloCardObj_c *other);
+    void flip_away(int n);
+    void deal_in(int m);
     void Init(int n);
 
-    dMgMCarloCardObj_c *mPrev;
-    dMgMCarloCardObj_c *mNext;
-    Vector2 mPos;
-    Vector2 mTarget;
-    Vector2 mStep;
-    s32 mLift;
-    s16 mDealDelay;
-    s16 mSlot;
-    u8 mFace;
-    u8 mState;
-    u8 mVisible;
+    dMgMCarloCardObj_c *m_prev;
+    dMgMCarloCardObj_c *m_next;
+    Vector2 m_pos;
+    Vector2 m_target;
+    Vector2 m_step;
+    s32 m_lift;
+    s16 m_deal_delay;
+    s16 m_slot;
+    u8 m_face;
+    u8 m_state;
+    u8 m_visible;
     u8 pad_2f;
 };
 
-typedef char dMgMCarloCardObj_c_size_must_be_0x30[sizeof(dMgMCarloCardObj_c) == 0x30 ? 1 : -1];
+typedef char DMgMCarloCardObjCSizeMustBe0x30[sizeof(dMgMCarloCardObj_c) == 0x30 ? 1 : -1];
 
 struct dScMgMCarlo_c : dScMgSingle3DBase_c {
     enum RoundState {
@@ -47,29 +47,29 @@ struct dScMgMCarlo_c : dScMgSingle3DBase_c {
 
     virtual ~dScMgMCarlo_c() {}
 
-    s32 InitResources();
+    s32 init_resources();
     s32 Render();
-    virtual void StartRound(int arg);
-    virtual int CanEndState(int mode);
+    virtual void start_round(int arg);
+    virtual int can_end_state(int mode);
     s32 Behavior();
 
-    static void UpdateBoard();
-    static void FlipDealtCards();
-    static int DrawCardValue();
-    static int BoardReady();
-    static int BoardBusy();
-    static int HasRemovablePair();
-    static void SetupBoard(dMgMCarloCardObj_c *cards);
-    void RenderHud();
+    static void update_board();
+    static void flip_dealt_cards();
+    static int draw_card_value();
+    static int board_ready();
+    static int board_busy();
+    static int has_removable_pair();
+    static void setup_board(dMgMCarloCardObj_c *cards);
+    void render_hud();
 
-    Dealer mDealer;
-    dMgMCarloCardObj_c mArray[0x50];
-    s16 mRoundState;
-    s16 mRoundTimer;
+    Dealer m_dealer;
+    dMgMCarloCardObj_c m_array[0x50];
+    s16 m_round_state;
+    s16 m_round_timer;
     u8 pad_60ac[0x2];
-    s16 mRoundProgress;
+    s16 m_round_progress;
 };
 
-typedef char dScMgMCarlo_c_size_must_be_0x60b0[sizeof(dScMgMCarlo_c) == 0x60b0 ? 1 : -1];
+typedef char DScMgMCarloCSizeMustBe0x60b0[sizeof(dScMgMCarlo_c) == 0x60b0 ? 1 : -1];
 
 #endif

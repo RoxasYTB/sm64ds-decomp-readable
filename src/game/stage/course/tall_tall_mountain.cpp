@@ -11,113 +11,113 @@ enum {
     ASSET_HIGH_MT_ICL_BIN = 0x0754,
 };
 
-extern const u16 sHighMtArea0TexAnimRotations[2];
-extern const fx32 sHighMtArea0TexAnimScales[1];
-extern const BTAMaterialRecord sHighMtArea0TexAnimMaterials[1];
-extern const fx32 sHighMtArea0TexAnimTranslations[92];
-extern u16 sHighMtMinimapTiles[1];
-extern u32 sHighMtStarCamera[1];
-extern SimpleEntry sHighMtArea0Star2SimpleObjects[1];
-extern SimpleEntry sHighMtArea0Star1SimpleObjects[1];
-extern ObjTable sHighMtArea0ObjTable;
-extern ObjTable sHighMtObjTable;
-extern char sHighMtArea0TexAnimMaterialName[];
-extern Area sHighMtAreas[1];
-extern ExitEntry sHighMtExits[1];
-extern StandardEntry sHighMtArea0Star4Objects[1];
-extern StandardEntry sHighMtArea0Star5Objects[1];
-extern TeleportSourceEntry sHighMtTeleportSources[2];
-extern StandardEntry sHighMtArea0Star6Objects[1];
-extern StandardEntry sHighMtArea0Star7Objects[1];
-extern TeleportDest sHighMtTeleportDests[2];
-extern BTA_File sHighMtArea0TexAnim;
-extern LevelRec sHighMtLevelInfo;
-extern struct PathDef sHighMtPaths[5];
-extern CLPS_Block sObjHmBsktClps;
-extern StandardEntry sHighMtArea0Star3Objects[2];
-extern CLPS_Block sObjHmMarutaClps;
-extern StandardEntry sHighMtArea0Star2Objects[3];
-extern ViewEntry sHighMtViews[4];
-extern ObjSubTable sHighMtObjSubTables[9];
-extern StandardEntry sHighMtEntrances[5];
-extern ObjSubTable sHighMtArea0ObjSubTables[10];
-extern PathNode sHighMtPathNodes[20];
-extern CLPS_Block224 sHighMtClps;
-extern SimpleEntry sHighMtArea0SimpleObjects[101];
-extern StandardEntry sHighMtArea0Objects[66];
+extern const u16 s_high_mt_area0_tex_anim_rotations[2];
+extern const fx32 s_high_mt_area0_tex_anim_scales[1];
+extern const BTAMaterialRecord s_high_mt_area0_tex_anim_materials[1];
+extern const fx32 s_high_mt_area0_tex_anim_translations[92];
+extern u16 s_high_mt_minimap_tiles[1];
+extern u32 s_high_mt_star_camera[1];
+extern SimpleEntry s_high_mt_area0_star2_simple_objects[1];
+extern SimpleEntry s_high_mt_area0_star1_simple_objects[1];
+extern ObjTable s_high_mt_area0_obj_table;
+extern ObjTable s_high_mt_obj_table;
+extern char s_high_mt_area0_tex_anim_material_name[];
+extern Area s_high_mt_areas[1];
+extern ExitEntry s_high_mt_exits[1];
+extern StandardEntry s_high_mt_area0_star4_objects[1];
+extern StandardEntry s_high_mt_area0_star5_objects[1];
+extern TeleportSourceEntry s_high_mt_teleport_sources[2];
+extern StandardEntry s_high_mt_area0_star6_objects[1];
+extern StandardEntry s_high_mt_area0_star7_objects[1];
+extern TeleportDest s_high_mt_teleport_dests[2];
+extern BTAFile s_high_mt_area0_tex_anim;
+extern LevelRec s_high_mt_level_info;
+extern struct PathDef s_high_mt_paths[5];
+extern CLPSBlock s_obj_hm_bskt_clps;
+extern StandardEntry s_high_mt_area0_star3_objects[2];
+extern CLPSBlock s_obj_hm_maruta_clps;
+extern StandardEntry s_high_mt_area0_star2_objects[3];
+extern ViewEntry s_high_mt_views[4];
+extern ObjSubTable s_high_mt_obj_sub_tables[9];
+extern StandardEntry s_high_mt_entrances[5];
+extern ObjSubTable s_high_mt_area0_obj_sub_tables[10];
+extern PathNode s_high_mt_path_nodes[20];
+extern CLPSBlock224 s_high_mt_clps;
+extern SimpleEntry s_high_mt_area0_simple_objects[101];
+extern StandardEntry s_high_mt_area0_objects[66];
 
-const fx32 sHighMtArea0TexAnimScales[1] = {0x00001000};
+const fx32 s_high_mt_area0_tex_anim_scales[1] = {0x00001000};
 
-const u16 sHighMtArea0TexAnimRotations[2] = {0x0000, 0x0000};
+const u16 s_high_mt_area0_tex_anim_rotations[2] = {0x0000, 0x0000};
 
-u32 sHighMtStarCamera[1] = {0x11111114};
+u32 s_high_mt_star_camera[1] = {0x11111114};
 
-u16 sHighMtMinimapTiles[1] = {0x0751};
+u16 s_high_mt_minimap_tiles[1] = {0x0751};
 
-ObjTable sHighMtArea0ObjTable = {0x000a, {0x0, 0x0}, (void *)&sHighMtArea0ObjSubTables[0]};
+ObjTable s_high_mt_area0_obj_table = {0x000a, {0x0, 0x0}, (void *)&s_high_mt_area0_obj_sub_tables[0]};
 
-ObjTable sHighMtObjTable = {0x0009, {0x0, 0x0}, (void *)&sHighMtObjSubTables[0]};
+ObjTable s_high_mt_obj_table = {0x0009, {0x0, 0x0}, (void *)&s_high_mt_obj_sub_tables[0]};
 
-SimpleEntry sHighMtArea0Star1SimpleObjects[1] = {
+SimpleEntry s_high_mt_area0_star1_simple_objects[1] = {
     {0x023d, 0x0411, 0x09fa, 0x010e},
 };
 
-SimpleEntry sHighMtArea0Star2SimpleObjects[1] = {
+SimpleEntry s_high_mt_area0_star2_simple_objects[1] = {
     {0x443f, 0x0992, (s16)0xfaa6, 0x0514},
 };
 
-char sHighMtArea0TexAnimMaterialName[12] = "mat_water";
+char s_high_mt_area0_tex_anim_material_name[12] = "mat_water";
 
-Area sHighMtAreas[1] = {
-    {(struct ObjTable *)&sHighMtArea0ObjTable,
-     (void *)&sHighMtArea0TexAnim,
+Area s_high_mt_areas[1] = {
+    {(struct ObjTable *)&s_high_mt_area0_obj_table,
+     (void *)&s_high_mt_area0_tex_anim,
      0x00,
      {0x00, 0xac, 0x0d}},
 };
 
-StandardEntry sHighMtArea0Star4Objects[1] = {
+StandardEntry s_high_mt_area0_star4_objects[1] = {
     {0x00ef, (s16)0xfb1e, (s16)0xf1dc, 0x14e6, 0x0000, 0x4000, 0x0000, 0xffff},
 };
 
-ExitEntry sHighMtExits[1] = {
+ExitEntry s_high_mt_exits[1] = {
     {0x0bb8, 0x0384, (s16)0xfbe6, 0x0000, 0x4000, {SUBLEVEL_HIGH_SLIDER, 0x00, 0xff, 0x44}},
 };
 
-StandardEntry sHighMtArea0Star5Objects[1] = {
+StandardEntry s_high_mt_area0_star5_objects[1] = {
     {0x00ef, (s16)0xfb1e, (s16)0xf1dc, 0x14e6, 0x0000, 0x4000, 0x0000, 0xffff},
 };
 
-TeleportSourceEntry sHighMtTeleportSources[2] = {
+TeleportSourceEntry s_high_mt_teleport_sources[2] = {
     {0x08d5, (s16)0xf492, (s16)0xf14b, 0x0001},
     {(s16)0xfdda, (s16)0xf2d9, (s16)0xeffc, 0x1002},
 };
 
-StandardEntry sHighMtArea0Star6Objects[1] = {
+StandardEntry s_high_mt_area0_star6_objects[1] = {
     {0x00ef, (s16)0xfb1e, (s16)0xf1dc, 0x14e6, 0x0000, 0x4000, 0x0000, 0xffff},
 };
 
-StandardEntry sHighMtArea0Star7Objects[1] = {
+StandardEntry s_high_mt_area0_star7_objects[1] = {
     {0x00ef, (s16)0xfb1e, (s16)0xf1dc, 0x14e6, 0x0000, 0x4000, 0x0000, 0xffff},
 };
 
-TeleportDest sHighMtTeleportDests[2] = {
+TeleportDest s_high_mt_teleport_dests[2] = {
     {(s16)0xfdda, (s16)0xf2d9, (s16)0xeffc, 0x0080},
     {0x08d5, (s16)0xf492, (s16)0xf14b, 0x0080},
 };
 
-BTA_File sHighMtArea0TexAnim = {0x005b,
+BTAFile s_high_mt_area0_tex_anim = {0x005b,
                                 0,
-                                (fx32 *)&sHighMtArea0TexAnimScales[0],
-                                (u16 *)&sHighMtArea0TexAnimRotations[0],
-                                (fx32 *)&sHighMtArea0TexAnimTranslations[0],
+                                (fx32 *)&s_high_mt_area0_tex_anim_scales[0],
+                                (u16 *)&s_high_mt_area0_tex_anim_rotations[0],
+                                (fx32 *)&s_high_mt_area0_tex_anim_translations[0],
                                 0x0001,
                                 0,
-                                (BTAMaterialRecord *)&sHighMtArea0TexAnimMaterials[0]};
+                                (BTAMaterialRecord *)&s_high_mt_area0_tex_anim_materials[0]};
 
-const BTAMaterialRecord sHighMtArea0TexAnimMaterials[1] = {
+const BTAMaterialRecord s_high_mt_area0_tex_anim_materials[1] = {
     {0xffff,
      0x0000,
-     (char *)&sHighMtArea0TexAnimMaterialName[0],
+     (char *)&s_high_mt_area0_tex_anim_material_name[0],
      {0x0001, 0x0000},
      {0x0001, 0x0000},
      {0x0001, 0x0000},
@@ -125,69 +125,69 @@ const BTAMaterialRecord sHighMtArea0TexAnimMaterials[1] = {
      {0x005b, 0x0001}},
 };
 
-LevelRec sHighMtLevelInfo = {(struct CLPS_Block *)&sHighMtClps,
-                                (struct ObjTable *)&sHighMtObjTable,
+LevelRec s_high_mt_level_info = {(struct CLPSBlock *)&s_high_mt_clps,
+                                (struct ObjTable *)&s_high_mt_obj_table,
                                 ASSET_HIGH_MT_ALL_BMD,
                                 ASSET_HIGH_MT_KCL,
                                 ASSET_HIGH_MT_ICG_BIN,
                                 ASSET_HIGH_MT_ICL_BIN,
-                                (struct Area *)&sHighMtAreas[0],
+                                (struct Area *)&s_high_mt_areas[0],
                                 0x01,
                                 0x00,
                                 0x0640,
                                 0x0000001f};
 
-struct PathDef sHighMtPaths[5] = {
+struct PathDef s_high_mt_paths[5] = {
     {0x0000, 0x09, 0xff, 0xff, 0x7f}, {0x0009, 0x05, 0xff, 0xff, 0x7f},
     {0x000e, 0x02, 0xff, 0x01, 0x7f}, {0x0010, 0x02, 0xff, 0x01, 0x7f},
     {0x0012, 0x02, 0xff, 0x01, 0x7f},
 };
 
-CLPS_Block sObjHmBsktClps = {
+CLPSBlock s_obj_hm_bskt_clps = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0001,
     {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 
-StandardEntry sHighMtArea0Star3Objects[2] = {
+StandardEntry s_high_mt_area0_star3_objects[2] = {
     {0x0014, 0x105a, (s16)0xf2ad, 0x0863, 0x0003, 0x0000, 0x0000, 0xffff},
     {0x00ef, (s16)0xfb1e, (s16)0xf1dc, 0x14e6, 0x0000, 0x4000, 0x0000, 0xffff},
 };
 
-CLPS_Block sObjHmMarutaClps = {
+CLPSBlock s_obj_hm_maruta_clps = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0001,
     {{CLPS_W0(0, 1, 5, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 
-StandardEntry sHighMtArea0Star2Objects[3] = {
+StandardEntry s_high_mt_area0_star2_objects[3] = {
     {0x009c, 0x0419, 0x08cc, 0x0120, 0x0000, 0x0000, 0x0000, 0x0001},
     {0x009a, 0x0992, 0x06d6, 0x0514, 0x0000, 0x1555, 0x0000, 0x0002},
     {0x00ef, (s16)0xfb1e, (s16)0xf1dc, 0x14e6, 0x0000, 0x4000, 0x0000, 0xffff},
 };
 
-ViewEntry sHighMtViews[4] = {
+ViewEntry s_high_mt_views[4] = {
     {0x00, 0xff, 0x0000, 0x0e0d, 0x0000, {0x00, 0x00}, 0x0000, 0x0000},
     {0x02, 0xff, 0x00c8, (s16)0xf0f6, 0x1c20, {0x00, 0x00}, (s16)0x8000, 0x0000},
     {0x02, 0xff, (s16)0xf2ea, (s16)0xf63c, 0x1388, {0x00, 0x00}, 0x6aaa, 0x0000},
     {0x07, 0xff, 0x0000, 0x0258, 0x0000, {0x00, 0x00}, 0x0000, 0x0000},
 };
 
-ObjSubTable sHighMtObjSubTables[9] = {
-    {LVL_OBJ_PATH_NODE, 20, {0, 0}, (void *)&sHighMtPathNodes[0]},
-    {LVL_OBJ_PATH, 5, {0, 0}, (void *)&sHighMtPaths},
-    {LVL_OBJ_VIEW, 4, {0, 0}, (void *)&sHighMtViews[0]},
-    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, (void *)&sHighMtMinimapTiles},
-    {LVL_OBJ_ENTRANCE, 5, {0, 0}, (void *)&sHighMtEntrances[0]},
-    {LVL_OBJ_TELEPORT_SOURCE, 2, {0, 0}, (void *)&sHighMtTeleportSources[0]},
-    {LVL_OBJ_TELEPORT_DEST, 2, {0, 0}, (void *)&sHighMtTeleportDests[0]},
-    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, (void *)&sHighMtStarCamera[0]},
-    {LVL_OBJ_EXIT, 1, {0, 0}, (void *)&sHighMtExits},
+ObjSubTable s_high_mt_obj_sub_tables[9] = {
+    {LVL_OBJ_PATH_NODE, 20, {0, 0}, (void *)&s_high_mt_path_nodes[0]},
+    {LVL_OBJ_PATH, 5, {0, 0}, (void *)&s_high_mt_paths},
+    {LVL_OBJ_VIEW, 4, {0, 0}, (void *)&s_high_mt_views[0]},
+    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, (void *)&s_high_mt_minimap_tiles},
+    {LVL_OBJ_ENTRANCE, 5, {0, 0}, (void *)&s_high_mt_entrances[0]},
+    {LVL_OBJ_TELEPORT_SOURCE, 2, {0, 0}, (void *)&s_high_mt_teleport_sources[0]},
+    {LVL_OBJ_TELEPORT_DEST, 2, {0, 0}, (void *)&s_high_mt_teleport_dests[0]},
+    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, (void *)&s_high_mt_star_camera[0]},
+    {LVL_OBJ_EXIT, 1, {0, 0}, (void *)&s_high_mt_exits},
 };
 
-StandardEntry sHighMtEntrances[5] = {
+StandardEntry s_high_mt_entrances[5] = {
     {0x0000, 0x0064, (s16)0xf61d, 0x15ae, 0x0000, 0x4000, 0x0000, 0x0508},
     {0x0000, 0x0064, (s16)0xef79, 0x14b4, 0x0000, 0x4000, 0x0000, 0x0008},
     {0x0000, 0x0064, (s16)0xef79, 0x16a8, 0x0000, 0x4000, 0x0000, 0x0008},
@@ -195,20 +195,20 @@ StandardEntry sHighMtEntrances[5] = {
     {0x0000, (s16)0xf6a0, (s16)0xf6a0, 0x0f3c, 0x0000, (s16)0xa71d, 0x0000, 0x0010},
 };
 
-ObjSubTable sHighMtArea0ObjSubTables[10] = {
-    {LVL_OBJ_STANDARD, 66, {0, 0}, (void *)&sHighMtArea0Objects[0]},
-    {LVL_OBJ_SIMPLE, 101, {0, 0}, (void *)&sHighMtArea0SimpleObjects[0]},
-    {LVL_OBJ_STAR(1) | LVL_OBJ_SIMPLE, 1, {0, 0}, (void *)&sHighMtArea0Star1SimpleObjects[0]},
-    {LVL_OBJ_STAR(2) | LVL_OBJ_STANDARD, 3, {0, 0}, (void *)&sHighMtArea0Star2Objects[0]},
-    {LVL_OBJ_STAR(2) | LVL_OBJ_SIMPLE, 1, {0, 0}, (void *)&sHighMtArea0Star2SimpleObjects[0]},
-    {LVL_OBJ_STAR(3) | LVL_OBJ_STANDARD, 2, {0, 0}, (void *)&sHighMtArea0Star3Objects[0]},
-    {LVL_OBJ_STAR(4) | LVL_OBJ_STANDARD, 1, {0, 0}, (void *)&sHighMtArea0Star4Objects[0]},
-    {LVL_OBJ_STAR(5) | LVL_OBJ_STANDARD, 1, {0, 0}, (void *)&sHighMtArea0Star5Objects[0]},
-    {LVL_OBJ_STAR(6) | LVL_OBJ_STANDARD, 1, {0, 0}, (void *)&sHighMtArea0Star6Objects[0]},
-    {LVL_OBJ_STAR(7) | LVL_OBJ_STANDARD, 1, {0, 0}, (void *)&sHighMtArea0Star7Objects[0]},
+ObjSubTable s_high_mt_area0_obj_sub_tables[10] = {
+    {LVL_OBJ_STANDARD, 66, {0, 0}, (void *)&s_high_mt_area0_objects[0]},
+    {LVL_OBJ_SIMPLE, 101, {0, 0}, (void *)&s_high_mt_area0_simple_objects[0]},
+    {LVL_OBJ_STAR(1) | LVL_OBJ_SIMPLE, 1, {0, 0}, (void *)&s_high_mt_area0_star1_simple_objects[0]},
+    {LVL_OBJ_STAR(2) | LVL_OBJ_STANDARD, 3, {0, 0}, (void *)&s_high_mt_area0_star2_objects[0]},
+    {LVL_OBJ_STAR(2) | LVL_OBJ_SIMPLE, 1, {0, 0}, (void *)&s_high_mt_area0_star2_simple_objects[0]},
+    {LVL_OBJ_STAR(3) | LVL_OBJ_STANDARD, 2, {0, 0}, (void *)&s_high_mt_area0_star3_objects[0]},
+    {LVL_OBJ_STAR(4) | LVL_OBJ_STANDARD, 1, {0, 0}, (void *)&s_high_mt_area0_star4_objects[0]},
+    {LVL_OBJ_STAR(5) | LVL_OBJ_STANDARD, 1, {0, 0}, (void *)&s_high_mt_area0_star5_objects[0]},
+    {LVL_OBJ_STAR(6) | LVL_OBJ_STANDARD, 1, {0, 0}, (void *)&s_high_mt_area0_star6_objects[0]},
+    {LVL_OBJ_STAR(7) | LVL_OBJ_STANDARD, 1, {0, 0}, (void *)&s_high_mt_area0_star7_objects[0]},
 };
 
-PathNode sHighMtPathNodes[20] = {
+PathNode s_high_mt_path_nodes[20] = {
     {(s16)0xf9c0, 0x01c8, (s16)0xf95c}, {(s16)0xfe0c, 0x009a, (s16)0xf704},
     {(s16)0xfda8, 0x001a, (s16)0xf380}, {0x0320, (s16)0xfee4, (s16)0xf510},
     {0x0578, (s16)0xfe87, (s16)0xf380}, {0x0898, (s16)0xfda4, (s16)0xf574},
@@ -221,7 +221,7 @@ PathNode sHighMtPathNodes[20] = {
     {0x076c, (s16)0xee6e, 0x1068},      {0x0258, (s16)0xee6c, 0x10cc},
 };
 
-CLPS_Block224 sHighMtClps = {
+CLPSBlock224 s_high_mt_clps = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0019,
@@ -236,7 +236,7 @@ CLPS_Block224 sHighMtClps = {
      {CLPS_W0(0, 4, 4, 0, 8, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 
-const fx32 sHighMtArea0TexAnimTranslations[92] = {
+const fx32 s_high_mt_area0_tex_anim_translations[92] = {
     0x00000000, 0x00000000, 0xffffff77, 0xfffffeef, 0xfffffe66, 0xfffffdde, 0xfffffd55, 0xfffffccd,
     0xfffffc44, 0xfffffbbc, 0xfffffb33, 0xfffffaab, 0xfffffa22, 0xfffff99a, 0xfffff911, 0xfffff889,
     0xfffff800, 0xfffff777, 0xfffff6ef, 0xfffff666, 0xfffff5de, 0xfffff555, 0xfffff4cd, 0xfffff444,
@@ -251,7 +251,7 @@ const fx32 sHighMtArea0TexAnimTranslations[92] = {
     0xffffd19a, 0xffffd111, 0xffffd089, 0xffffd000,
 };
 
-SimpleEntry sHighMtArea0SimpleObjects[101] = {
+SimpleEntry s_high_mt_area0_simple_objects[101] = {
     {0xe225, 0x1130, (s16)0xee6c, 0x02bc},
     {0xe225, 0x11f8, (s16)0xee6c, 0x0320},
     {0xe225, 0x125c, (s16)0xee6c, 0x03e8},
@@ -355,7 +355,7 @@ SimpleEntry sHighMtArea0SimpleObjects[101] = {
     {0xe225, 0x0c27, 0x0426, (s16)0xfcb2},
 };
 
-StandardEntry sHighMtArea0Objects[66] = {
+StandardEntry s_high_mt_area0_objects[66] = {
     {0x0075, 0x1108, (s16)0xf946, 0x0fa1, 0x0000, 0x226a, 0x0000, 0xffff},
     {0x000f, 0x0ae0, (s16)0xf07b, 0x12bb, 0x0000, (s16)0xce39, 0x0000, 0xffff},
     {0x000f, 0x091a, (s16)0xf075, 0x11bd, 0x0000, (s16)0xce39, 0x0000, 0xffff},

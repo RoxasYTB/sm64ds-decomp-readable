@@ -2,9 +2,9 @@
 #define LVL_OVERLAY_H
 #include "base_types.h"
 
-struct CLPS_Block;
+struct CLPSBlock;
 
-struct LVL_Overlay {
+struct LVLOverlay {
 #ifdef __cplusplus
 
     struct ObjTable {
@@ -14,7 +14,7 @@ struct LVL_Overlay {
     };
 
     struct ObjSubTable {
-        u8 categoryAndStar;
+        u8 category_and_star;
         u8    count;
         u8    pad_002[2];
         void* entries;
@@ -24,8 +24,8 @@ struct LVL_Overlay {
         s16 x;
         s16 y;
         s16 z;
-        s16 rotX;
-        s16 rotY;
+        s16 rot_x;
+        s16 rot_y;
         u8  param[4];           
     };
 
@@ -53,7 +53,7 @@ struct LVL_Overlay {
         Vector3s rot;
         u16      param;
 #ifdef __cplusplus
-        void SetEntranceObjs(int count);
+        void set_entrance_objs(int count);
 #endif
     };
 
@@ -65,39 +65,39 @@ struct LVL_Overlay {
     };
 
     struct Area {
-        ObjTable *objTable;
+        ObjTable *obj_table;
         void *bta;
-        s8 minimapId;
+        s8 minimap_id;
         u8 pad_009[3];
     };
 
-    CLPS_Block *clps;
-    ObjTable *objTable;
-    u16 modelFileId;
-    u16 kclFileId;
-    u16 minimapTilesFile;
-    u16 minimapPaletteFile;
+    CLPSBlock *clps;
+    ObjTable *obj_table;
+    u16 model_file_id;
+    u16 kcl_file_id;
+    u16 minimap_tiles_file;
+    u16 minimap_palette_file;
     Area *areas;
-    u8 areaCount;
+    u8 area_count;
 #endif
 };
 
 #ifdef __cplusplus
 
-typedef char LVL_Overlay_ObjTable_size_must_be_0x8[
-    sizeof(LVL_Overlay::ObjTable) == 0x8 ? 1 : -1];
-typedef char LVL_Overlay_ObjSubTable_size_must_be_0x8[
-    sizeof(LVL_Overlay::ObjSubTable) == 0x8 ? 1 : -1];
-typedef char LVL_Overlay_ExitEntry_size_must_be_0xe[
-    sizeof(LVL_Overlay::ExitEntry) == 0xe ? 1 : -1];
-typedef char LVL_Overlay_DoorEntry_size_must_be_0xc[sizeof(LVL_Overlay::DoorEntry) == 0xc ? 1 : -1];
-typedef char LVL_Overlay_Area_size_must_be_0xc[sizeof(LVL_Overlay::Area) == 0xc ? 1 : -1];
-typedef char LVL_Overlay_TeleportSourceEntry_size_must_be_0x8[
-    sizeof(LVL_Overlay::TeleportSourceEntry) == 0x8 ? 1 : -1];
-typedef char LVL_Overlay_StandardEntry_size_must_be_0x10[
-    sizeof(LVL_Overlay::StandardEntry) == 0x10 ? 1 : -1];
-typedef char LVL_Overlay_SimpleEntry_size_must_be_0x8[
-    sizeof(LVL_Overlay::SimpleEntry) == 0x8 ? 1 : -1];
+typedef char LVLOverlayObjTableSizeMustBe0x8[
+    sizeof(LVLOverlay::ObjTable) == 0x8 ? 1 : -1];
+typedef char LVLOverlayObjSubTableSizeMustBe0x8[
+    sizeof(LVLOverlay::ObjSubTable) == 0x8 ? 1 : -1];
+typedef char LVLOverlayExitEntrySizeMustBe0xe[
+    sizeof(LVLOverlay::ExitEntry) == 0xe ? 1 : -1];
+typedef char LVLOverlayDoorEntrySizeMustBe0xc[sizeof(LVLOverlay::DoorEntry) == 0xc ? 1 : -1];
+typedef char LVLOverlayAreaSizeMustBe0xc[sizeof(LVLOverlay::Area) == 0xc ? 1 : -1];
+typedef char LVLOverlayTeleportSourceEntrySizeMustBe0x8[
+    sizeof(LVLOverlay::TeleportSourceEntry) == 0x8 ? 1 : -1];
+typedef char LVLOverlayStandardEntrySizeMustBe0x10[
+    sizeof(LVLOverlay::StandardEntry) == 0x10 ? 1 : -1];
+typedef char LVLOverlaySimpleEntrySizeMustBe0x8[
+    sizeof(LVLOverlay::SimpleEntry) == 0x8 ? 1 : -1];
 #endif
 
 #endif

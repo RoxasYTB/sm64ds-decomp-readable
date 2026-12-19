@@ -6,8 +6,8 @@ dScBoot_c::~dScBoot_c()
 {
 }
 
-dScBoot_c *dScBoot_c_classInit(void) {
+dScBoot_c *d_sc_boot_c_class_init(void) {
     return new dScBoot_c();
 }
 
-u8 sBootJobDone[4];
+u8 s_boot_job_done[4];

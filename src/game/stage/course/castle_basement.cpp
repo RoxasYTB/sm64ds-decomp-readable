@@ -11,75 +11,75 @@ enum {
     ASSET_CASTLE_B1_ICL_BIN = 0x0705,
 };
 
-extern const u16 sObjC0WaterTexAnimRotations[1];
-extern const u16 sCastleB1Area2TexAnimRotations[1];
-extern const fx32 sObjC0WaterTexAnimScales[1];
-extern const fx32 sCastleB1Area2TexAnimScales[1];
-extern const BTAMaterialRecord sObjC0WaterTexAnimMaterials[1];
-extern const BTAMaterialRecord sCastleB1Area2TexAnimMaterials[1];
-extern const fx32 sCastleB1Area2TexAnimTranslations[91];
-extern const fx32 sObjC0WaterTexAnimTranslations[91];
-extern u32 sCastleB1StarCamera[1];
-extern ObjSubTable sCastleB1Area1ObjSubTables[1];
-extern ObjSubTable sCastleB1Area2ObjSubTables[1];
-extern ObjTable sCastleB1Area2ObjTable;
-extern ObjTable sCastleB1Area4ObjTable;
-extern ObjTable sCastleB1ObjTable;
-extern ObjSubTable sCastleB1Area3ObjSubTables[1];
-extern ObjTable sCastleB1Area3ObjTable;
-extern ObjTable sCastleB1Area1ObjTable;
-extern char sObjC0WaterTexAnimMaterialName[];
-extern u16 sCastleB1MinimapScales[5];
-extern u16 sCastleB1MinimapTiles[5];
-extern char sCastleB1Area2TexAnimMaterialName[];
-extern SimpleEntry sCastleB1Area4SimpleObjects[2];
-extern ObjSubTable sCastleB1Area4ObjSubTables[2];
-extern StandardEntry sCastleB1Area1Objects[1];
-extern BTA_File sObjC0WaterTexAnim;
-extern BTA_File sCastleB1Area2TexAnim;
-extern LevelRec sCastleB1LevelInfo;
-extern struct PathDef sCastleB1Paths[5];
-extern CLPS_Block sObjC0WaterClps;
-extern StandardEntry sCastleB1Area4Objects[2];
-extern CLPS_Block sObjC0SwitchClps;
-extern Area sCastleB1Areas[5];
-extern ObjSubTable sCastleB1ObjSubTables[9];
-extern StandardEntry sCastleB1Area3Objects[5];
-extern ViewEntry sCastleB1Views[6];
-extern CLPS_Block96 sCastleB1Clps;
-extern DoorEntry sCastleB1Doors[8];
-extern ExitEntry sCastleB1Exits[8];
-extern StandardEntry sCastleB1Entrances[11];
-extern StandardEntry sCastleB1Area2Objects[20];
-extern PathNode sCastleB1PathNodes[76];
+extern const u16 s_obj_c0_water_tex_anim_rotations[1];
+extern const u16 s_castle_b1_area2_tex_anim_rotations[1];
+extern const fx32 s_obj_c0_water_tex_anim_scales[1];
+extern const fx32 s_castle_b1_area2_tex_anim_scales[1];
+extern const BTAMaterialRecord s_obj_c0_water_tex_anim_materials[1];
+extern const BTAMaterialRecord s_castle_b1_area2_tex_anim_materials[1];
+extern const fx32 s_castle_b1_area2_tex_anim_translations[91];
+extern const fx32 s_obj_c0_water_tex_anim_translations[91];
+extern u32 s_castle_b1_star_camera[1];
+extern ObjSubTable s_castle_b1_area1_obj_sub_tables[1];
+extern ObjSubTable s_castle_b1_area2_obj_sub_tables[1];
+extern ObjTable s_castle_b1_area2_obj_table;
+extern ObjTable s_castle_b1_area4_obj_table;
+extern ObjTable s_castle_b1_obj_table;
+extern ObjSubTable s_castle_b1_area3_obj_sub_tables[1];
+extern ObjTable s_castle_b1_area3_obj_table;
+extern ObjTable s_castle_b1_area1_obj_table;
+extern char s_obj_c0_water_tex_anim_material_name[];
+extern u16 s_castle_b1_minimap_scales[5];
+extern u16 s_castle_b1_minimap_tiles[5];
+extern char s_castle_b1_area2_tex_anim_material_name[];
+extern SimpleEntry s_castle_b1_area4_simple_objects[2];
+extern ObjSubTable s_castle_b1_area4_obj_sub_tables[2];
+extern StandardEntry s_castle_b1_area1_objects[1];
+extern BTAFile s_obj_c0_water_tex_anim;
+extern BTAFile s_castle_b1_area2_tex_anim;
+extern LevelRec s_castle_b1_level_info;
+extern struct PathDef s_castle_b1_paths[5];
+extern CLPSBlock s_obj_c0_water_clps;
+extern StandardEntry s_castle_b1_area4_objects[2];
+extern CLPSBlock s_obj_c0_switch_clps;
+extern Area s_castle_b1_areas[5];
+extern ObjSubTable s_castle_b1_obj_sub_tables[9];
+extern StandardEntry s_castle_b1_area3_objects[5];
+extern ViewEntry s_castle_b1_views[6];
+extern CLPSBlock96 s_castle_b1_clps;
+extern DoorEntry s_castle_b1_doors[8];
+extern ExitEntry s_castle_b1_exits[8];
+extern StandardEntry s_castle_b1_entrances[11];
+extern StandardEntry s_castle_b1_area2_objects[20];
+extern PathNode s_castle_b1_path_nodes[76];
 
-const fx32 sCastleB1Area2TexAnimScales[1] = {0x00001000};
+const fx32 s_castle_b1_area2_tex_anim_scales[1] = {0x00001000};
 
-const fx32 sObjC0WaterTexAnimScales[1] = {0x00001000};
+const fx32 s_obj_c0_water_tex_anim_scales[1] = {0x00001000};
 
-const u16 sCastleB1Area2TexAnimRotations[1] = {0x0000};
+const u16 s_castle_b1_area2_tex_anim_rotations[1] = {0x0000};
 
-const u16 sObjC0WaterTexAnimRotations[1] = {0x0000};
+const u16 s_obj_c0_water_tex_anim_rotations[1] = {0x0000};
 
-const BTAMaterialRecord sObjC0WaterTexAnimMaterials[1] = {{0xffff,
+const BTAMaterialRecord s_obj_c0_water_tex_anim_materials[1] = {{0xffff,
                                                    0x0000,
-                                                   &sObjC0WaterTexAnimMaterialName[0],
+                                                   &s_obj_c0_water_tex_anim_material_name[0],
                                                    {0x0001, 0x0000},
                                                    {0x0001, 0x0000},
                                                    {0x0001, 0x0000},
                                                    {0x005b, 0x0000},
                                                    {0x0001, 0x0000}}};
 
-const BTAMaterialRecord sCastleB1Area2TexAnimMaterials[1] = {{0xffff,
+const BTAMaterialRecord s_castle_b1_area2_tex_anim_materials[1] = {{0xffff,
                                                    0x0000,
-                                                   &sCastleB1Area2TexAnimMaterialName[0],
+                                                   &s_castle_b1_area2_tex_anim_material_name[0],
                                                    {0x0001, 0x0000},
                                                    {0x0001, 0x0000},
                                                    {0x0001, 0x0000},
                                                    {0x005b, 0x0000},
                                                    {0x005b, 0x0000}}};
 
-const fx32 sCastleB1Area2TexAnimTranslations[91] = {
+const fx32 s_castle_b1_area2_tex_anim_translations[91] = {
     0x00000000, 0x0000002e, 0x0000005b, 0x00000089, 0x000000b6, 0x000000e4, 0x00000111, 0x0000013f,
     0x0000016c, 0x0000019a, 0x000001c7, 0x000001f5, 0x00000222, 0x00000250, 0x0000027d, 0x000002ab,
     0x000002d8, 0x00000306, 0x00000333, 0x00000361, 0x0000038e, 0x000003bc, 0x000003e9, 0x00000417,
@@ -93,7 +93,7 @@ const fx32 sCastleB1Area2TexAnimTranslations[91] = {
     0x00000e39, 0x00000e66, 0x00000e94, 0x00000ec1, 0x00000eef, 0x00000f1c, 0x00000f4a, 0x00000f77,
     0x00000fa5, 0x00000fd2, 0x00001000};
 
-const fx32 sObjC0WaterTexAnimTranslations[91] = {
+const fx32 s_obj_c0_water_tex_anim_translations[91] = {
     0x00000000, 0xffffffff, 0x00000000, 0x00000002, 0x00000005, 0x00000009, 0x0000000e, 0x00000014,
     0x0000001b, 0x00000023, 0x0000002b, 0x00000035, 0x0000003f, 0x0000004a, 0x00000055, 0x00000061,
     0x0000006d, 0x0000007a, 0x00000087, 0x00000095, 0x000000a2, 0x000000b0, 0x000000be, 0x000000cc,
@@ -107,130 +107,130 @@ const fx32 sObjC0WaterTexAnimTranslations[91] = {
     0x0000003c, 0x00000033, 0x0000002a, 0x00000022, 0x0000001a, 0x00000013, 0x0000000e, 0x00000009,
     0x00000005, 0x00000002, 0x00000000};
 
-u32 sCastleB1StarCamera[1] = {0x00000004};
+u32 s_castle_b1_star_camera[1] = {0x00000004};
 
-ObjSubTable sCastleB1Area3ObjSubTables[1] = {
-    {LVL_OBJ_STANDARD, 5, {0, 0}, &sCastleB1Area3Objects[0]},
+ObjSubTable s_castle_b1_area3_obj_sub_tables[1] = {
+    {LVL_OBJ_STANDARD, 5, {0, 0}, &s_castle_b1_area3_objects[0]},
 };
 
-ObjTable sCastleB1Area4ObjTable = {0x0002, {0x00, 0x00}, &sCastleB1Area4ObjSubTables[0]};
+ObjTable s_castle_b1_area4_obj_table = {0x0002, {0x00, 0x00}, &s_castle_b1_area4_obj_sub_tables[0]};
 
-ObjTable sCastleB1ObjTable = {0x0009, {0x00, 0x00}, &sCastleB1ObjSubTables[0]};
+ObjTable s_castle_b1_obj_table = {0x0009, {0x00, 0x00}, &s_castle_b1_obj_sub_tables[0]};
 
-ObjTable sCastleB1Area2ObjTable = {0x0001, {0x00, 0x00}, &sCastleB1Area2ObjSubTables[0]};
+ObjTable s_castle_b1_area2_obj_table = {0x0001, {0x00, 0x00}, &s_castle_b1_area2_obj_sub_tables[0]};
 
-ObjTable sCastleB1Area1ObjTable = {0x0001, {0x00, 0x00}, &sCastleB1Area1ObjSubTables[0]};
+ObjTable s_castle_b1_area1_obj_table = {0x0001, {0x00, 0x00}, &s_castle_b1_area1_obj_sub_tables[0]};
 
-ObjSubTable sCastleB1Area1ObjSubTables[1] = {
-    {LVL_OBJ_STANDARD, 1, {0, 0}, &sCastleB1Area1Objects[0]},
+ObjSubTable s_castle_b1_area1_obj_sub_tables[1] = {
+    {LVL_OBJ_STANDARD, 1, {0, 0}, &s_castle_b1_area1_objects[0]},
 };
 
-ObjSubTable sCastleB1Area2ObjSubTables[1] = {
-    {LVL_OBJ_STANDARD, 20, {0, 0}, &sCastleB1Area2Objects[0]},
+ObjSubTable s_castle_b1_area2_obj_sub_tables[1] = {
+    {LVL_OBJ_STANDARD, 20, {0, 0}, &s_castle_b1_area2_objects[0]},
 };
 
-ObjTable sCastleB1Area3ObjTable = {0x0001, {0x00, 0x00}, &sCastleB1Area3ObjSubTables[0]};
+ObjTable s_castle_b1_area3_obj_table = {0x0001, {0x00, 0x00}, &s_castle_b1_area3_obj_sub_tables[0]};
 
-char sObjC0WaterTexAnimMaterialName[] = "obj_water";
+char s_obj_c0_water_tex_anim_material_name[] = "obj_water";
 
-char sCastleB1Area2TexAnimMaterialName[] = "mat_water";
+char s_castle_b1_area2_tex_anim_material_name[] = "mat_water";
 
-u16 sCastleB1MinimapScales[5] = {0x0898, 0x0898, 0x0898, 0x0898, 0x0898};
+u16 s_castle_b1_minimap_scales[5] = {0x0898, 0x0898, 0x0898, 0x0898, 0x0898};
 
-u16 sCastleB1MinimapTiles[5] = {0x06fe, 0x06ff, 0x0700, 0x0701, 0x0702};
+u16 s_castle_b1_minimap_tiles[5] = {0x06fe, 0x06ff, 0x0700, 0x0701, 0x0702};
 
-SimpleEntry sCastleB1Area4SimpleObjects[2] = {{0x443f, 0x0772, (s16)0xfaec, (s16)0xf7a2},
+SimpleEntry s_castle_b1_area4_simple_objects[2] = {{0x443f, 0x0772, (s16)0xfaec, (s16)0xf7a2},
                                       {0xe43c, 0x0777, (s16)0xfb70, (s16)0xf501}};
 
-ObjSubTable sCastleB1Area4ObjSubTables[2] = {
-    {LVL_OBJ_STANDARD, 2, {0, 0}, &sCastleB1Area4Objects[0]},
-    {LVL_OBJ_SIMPLE, 2, {0, 0}, &sCastleB1Area4SimpleObjects[0]},
+ObjSubTable s_castle_b1_area4_obj_sub_tables[2] = {
+    {LVL_OBJ_STANDARD, 2, {0, 0}, &s_castle_b1_area4_objects[0]},
+    {LVL_OBJ_SIMPLE, 2, {0, 0}, &s_castle_b1_area4_simple_objects[0]},
 };
 
-StandardEntry sCastleB1Area1Objects[1] = {
+StandardEntry s_castle_b1_area1_objects[1] = {
     {0x002a, 0x0d16, (s16)0xfbe6, 0x079e, 0x0000, (s16)0xc000, 0x0000, 0x2777}};
 
-BTA_File sObjC0WaterTexAnim = {0x005b,
+BTAFile s_obj_c0_water_tex_anim = {0x005b,
                                 0,
-                                (fx32 *)&sObjC0WaterTexAnimScales[0],
-                                (u16 *)&sObjC0WaterTexAnimRotations[0],
-                                (fx32 *)&sObjC0WaterTexAnimTranslations[0],
+                                (fx32 *)&s_obj_c0_water_tex_anim_scales[0],
+                                (u16 *)&s_obj_c0_water_tex_anim_rotations[0],
+                                (fx32 *)&s_obj_c0_water_tex_anim_translations[0],
                                 0x0001,
                                 0,
-                                (BTAMaterialRecord *)&sObjC0WaterTexAnimMaterials[0]};
+                                (BTAMaterialRecord *)&s_obj_c0_water_tex_anim_materials[0]};
 
-BTA_File sCastleB1Area2TexAnim = {0x005b,
+BTAFile s_castle_b1_area2_tex_anim = {0x005b,
                                 0,
-                                (fx32 *)&sCastleB1Area2TexAnimScales[0],
-                                (u16 *)&sCastleB1Area2TexAnimRotations[0],
-                                (fx32 *)&sCastleB1Area2TexAnimTranslations[0],
+                                (fx32 *)&s_castle_b1_area2_tex_anim_scales[0],
+                                (u16 *)&s_castle_b1_area2_tex_anim_rotations[0],
+                                (fx32 *)&s_castle_b1_area2_tex_anim_translations[0],
                                 0x0001,
                                 0,
-                                (BTAMaterialRecord *)&sCastleB1Area2TexAnimMaterials[0]};
+                                (BTAMaterialRecord *)&s_castle_b1_area2_tex_anim_materials[0]};
 
-LevelRec sCastleB1LevelInfo = {(struct CLPS_Block *)&sCastleB1Clps,
-                                (struct ObjTable *)&sCastleB1ObjTable,
+LevelRec s_castle_b1_level_info = {(struct CLPSBlock *)&s_castle_b1_clps,
+                                (struct ObjTable *)&s_castle_b1_obj_table,
                                 ASSET_CASTLE_B1_ALL_BMD,
                                 ASSET_CASTLE_B1_KCL,
                                 ASSET_CASTLE_B1_ICG_BIN,
                                 ASSET_CASTLE_B1_ICL_BIN,
-                                (struct Area *)&sCastleB1Areas[0],
+                                (struct Area *)&s_castle_b1_areas[0],
                                 0x0005,
                                 0x0000,
                                 0x0640,
                                 0x0000000f};
 
-struct PathDef sCastleB1Paths[5] = {{0x0000, 0x0010, 0x00ff, 0x00ff, 0x00ff},
+struct PathDef s_castle_b1_paths[5] = {{0x0000, 0x0010, 0x00ff, 0x00ff, 0x00ff},
                                          {0x0010, 0x0016, 0x00ff, 0x00ff, 0x00ff},
                                          {0x0026, 0x001a, 0x00ff, 0x00ff, 0x00ff},
                                          {0x0040, 0x0006, 0x00ff, 0x00ff, 0x00ff},
                                          {0x0046, 0x0006, 0x00ff, 0x00ff, 0x00ff}};
 
-CLPS_Block sObjC0WaterClps = {
+CLPSBlock s_obj_c0_water_clps = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0001,
     {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, CLPS_WATER), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 
-StandardEntry sCastleB1Area4Objects[2] = {
+StandardEntry s_castle_b1_area4_objects[2] = {
     {0x002a, 0x0974, (s16)0xfa56, (s16)0xf768, (s16)0xc000, 0x0000, 0x0000, 0x2477},
     {0x0050, 0x06a4, (s16)0xfaba, (s16)0xf894, (s16)0xff02, (s16)0x8000, 0x0000, 0x0af5}};
 
-CLPS_Block sObjC0SwitchClps = {
+CLPSBlock s_obj_c0_switch_clps = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0001,
     {{CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 0, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 
-Area sCastleB1Areas[5] = {
+Area s_castle_b1_areas[5] = {
     {0, 0, 0x0000, {0x0002, 0x002c, 0x0001}},
-    {&sCastleB1Area1ObjTable, 0, 0x0001, {0x0001, 0x0006, 0x00ff}},
-    {&sCastleB1Area2ObjTable, &sCastleB1Area2TexAnim, 0x0002, {0x0002, 0x003e, 0x00fe}},
-    {&sCastleB1Area3ObjTable, 0, 0x0003, {0x0002, 0x0006, 0x00ff}},
-    {&sCastleB1Area4ObjTable, 0, 0x0004, {0x0002, 0x00a2, 0x00fe}}};
+    {&s_castle_b1_area1_obj_table, 0, 0x0001, {0x0001, 0x0006, 0x00ff}},
+    {&s_castle_b1_area2_obj_table, &s_castle_b1_area2_tex_anim, 0x0002, {0x0002, 0x003e, 0x00fe}},
+    {&s_castle_b1_area3_obj_table, 0, 0x0003, {0x0002, 0x0006, 0x00ff}},
+    {&s_castle_b1_area4_obj_table, 0, 0x0004, {0x0002, 0x00a2, 0x00fe}}};
 
-ObjSubTable sCastleB1ObjSubTables[9] = {
-    {LVL_OBJ_PATH_NODE, 76, {0, 0}, &sCastleB1PathNodes[0]},
-    {LVL_OBJ_PATH, 5, {0, 0}, &sCastleB1Paths[0]},
-    {LVL_OBJ_VIEW, 6, {0, 0}, &sCastleB1Views[0]},
-    {LVL_OBJ_MINIMAP_TILE, 5, {0, 0}, &sCastleB1MinimapTiles[0]},
-    {LVL_OBJ_ENTRANCE, 11, {0, 0}, &sCastleB1Entrances[0]},
-    {LVL_OBJ_DOOR, 8, {0, 0}, &sCastleB1Doors[0]},
-    {LVL_OBJ_MINIMAP_SCALE, 5, {0, 0}, &sCastleB1MinimapScales[0]},
-    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, &sCastleB1StarCamera[0]},
-    {LVL_OBJ_EXIT, 8, {0, 0}, &sCastleB1Exits[0]},
+ObjSubTable s_castle_b1_obj_sub_tables[9] = {
+    {LVL_OBJ_PATH_NODE, 76, {0, 0}, &s_castle_b1_path_nodes[0]},
+    {LVL_OBJ_PATH, 5, {0, 0}, &s_castle_b1_paths[0]},
+    {LVL_OBJ_VIEW, 6, {0, 0}, &s_castle_b1_views[0]},
+    {LVL_OBJ_MINIMAP_TILE, 5, {0, 0}, &s_castle_b1_minimap_tiles[0]},
+    {LVL_OBJ_ENTRANCE, 11, {0, 0}, &s_castle_b1_entrances[0]},
+    {LVL_OBJ_DOOR, 8, {0, 0}, &s_castle_b1_doors[0]},
+    {LVL_OBJ_MINIMAP_SCALE, 5, {0, 0}, &s_castle_b1_minimap_scales[0]},
+    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, &s_castle_b1_star_camera[0]},
+    {LVL_OBJ_EXIT, 8, {0, 0}, &s_castle_b1_exits[0]},
 };
 
-StandardEntry sCastleB1Area3Objects[5] = {
+StandardEntry s_castle_b1_area3_objects[5] = {
     {0x00e4, 0x1af4, (s16)0xfb82, (s16)0xfce0, 0x0000, (s16)0xc000, 0x0000, 0xffff},
     {0x00e4, 0x1af4, (s16)0xfb82, (s16)0xff38, 0x0000, (s16)0xc000, 0x0000, 0xffff},
     {0x012f, 0x1130, (s16)0xfb50, (s16)0xfe3e, 0x0000, 0x0000, 0x0000, 0xffff},
     {0x004b, 0x186a, (s16)0xfbff, (s16)0xfb2b, (s16)0xffff, 0x0000, 0x0000, 0x070f},
     {0x00ed, 0x0af0, (s16)0xf66e, (s16)0xfe0c, 0x0000, (s16)0xc000, 0x0000, 0x1104}};
 
-ViewEntry sCastleB1Views[6] = {
+ViewEntry s_castle_b1_views[6] = {
     {0x0002, 0x00ff, (s16)0xfc18, (s16)0xfcae, 0x03e8, {0x0000, 0x0000}, 0x0000, 0x0000},
     {0x0002, 0x00ff, 0x0708, (s16)0xfce0, 0x079e, {0x0000, 0x0000}, 0x4000, 0x0000},
     {0x0002, 0x00ff, (s16)0xf9f2, (s16)0xfc4a, (s16)0xf47a, {0x0000, 0x0000}, 0x7555, 0x0000},
@@ -238,7 +238,7 @@ ViewEntry sCastleB1Views[6] = {
     {0x0002, 0x00ff, 0x1db0, (s16)0xfb1e, (s16)0xfe0c, {0x0000, 0x0000}, (s16)0xc000, 0x0000},
     {0x0002, 0x00ff, 0x0ea6, (s16)0xfc4a, (s16)0xf4de, {0x0000, 0x0000}, (s16)0xce39, 0x0000}};
 
-CLPS_Block96 sCastleB1Clps = {
+CLPSBlock96 s_castle_b1_clps = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x000b,
@@ -255,7 +255,7 @@ CLPS_Block96 sCastleB1Clps = {
      {CLPS_W0(0, 4, 4, CLPS_NO_VIEW, 8, 0), CLPS_NO_PATH}},
 };
 
-DoorEntry sCastleB1Doors[8] = {
+DoorEntry s_castle_b1_doors[8] = {
     {0x012d, (s16)0xfbe6, 0x079d, (s16)0xc000, 0x0100, 0x000a},
     {(s16)0xfb82, (s16)0xfbe6, 0x0384, 0x0000, 0x0000, 0x0006},
     {(s16)0xfcae, (s16)0xfbe6, 0x0384, (s16)0x8000, 0x0000, 0x0006},
@@ -265,7 +265,7 @@ DoorEntry sCastleB1Doors[8] = {
     {0x1e14, (s16)0xf9f2, (s16)0xfdc1, (s16)0xc000, 0x3300, 0x0010},
     {0x044c, (s16)0xfbe6, (s16)0xf58d, (s16)0xc000, 0x2400, 0x0002}};
 
-ExitEntry sCastleB1Exits[8] = {
+ExitEntry s_castle_b1_exits[8] = {
     {(s16)0xfbb4, (s16)0xfbe6, 0x0320, 0x0000, 0x0000,
      {SUBLEVEL_CASTLE_1F, 0x000c, 0x00ff, 0x0020}},
     {(s16)0xfaba, (s16)0xfbb4, (s16)0xf0f6, 0x0000, 0x0000,
@@ -283,7 +283,7 @@ ExitEntry sCastleB1Exits[8] = {
     {(s16)0xfc7c, (s16)0xfbe6, 0x0320, 0x0000, 0x0000,
      {SUBLEVEL_CASTLE_1F, 0x0012, 0x00ff, 0x0020}}};
 
-StandardEntry sCastleB1Entrances[11] = {
+StandardEntry s_castle_b1_entrances[11] = {
     {0x0000, (s16)0xfbe6, (s16)0xfbe6, 0x04e2, 0x0000, 0x0000, 0x0000, 0x0700},
     {0x0000, (s16)0xfcae, (s16)0xfbe6, 0x0514, 0x0000, 0x0000, 0x0000, 0x0000},
     {0x0000, (s16)0xfb82, (s16)0xfbe6, 0x0514, 0x0000, 0x0000, 0x0000, 0x0000},
@@ -296,7 +296,7 @@ StandardEntry sCastleB1Entrances[11] = {
     {0x0000, 0x0fd2, (s16)0xfb82, 0x079e, 0x0000, (s16)0xc000, 0x0000, 0x0409},
     {0x0000, (s16)0xfc7c, (s16)0xfbe6, 0x04e2, 0x0000, 0x0000, 0x0000, 0x0700}};
 
-StandardEntry sCastleB1Area2Objects[20] = {
+StandardEntry s_castle_b1_area2_objects[20] = {
     {0x00ed, (s16)0xfa8f, (s16)0xfb82, (s16)0xf9c2, 0x0000, 0x0000, 0x0000, 0x3500},
     {0x002a, (s16)0xfaba, (s16)0xfbb4, (s16)0xf0f6, 0x0000, 0x0000, 0x0000, 0x0555},
     {0x002a, (s16)0xf4de, (s16)0xfb82, (s16)0xfbd2, 0x0000, (s16)0x8000, 0x0000, 0x0655},
@@ -318,7 +318,7 @@ StandardEntry sCastleB1Area2Objects[20] = {
     {0x00ed, (s16)0xfaec, (s16)0xfb82, (s16)0xf4ac, 0x0000, 0x0000, 0x0000, 0x0302},
     {0x00ed, (s16)0xf1f0, (s16)0xfaba, (s16)0xfaec, 0x0000, (s16)0xe000, 0x0000, 0x2203}};
 
-PathNode sCastleB1PathNodes[76] = {
+PathNode s_castle_b1_path_nodes[76] = {
     {(s16)0xf894, (s16)0xfb82, (s16)0xf9c0}, {(s16)0xfa88, (s16)0xfb7e, (s16)0xf9c0},
     {(s16)0xfa88, (s16)0xfb50, (s16)0xf448}, {(s16)0xf510, (s16)0xfb50, (s16)0xf448},
     {(s16)0xf510, (s16)0xfb82, (s16)0xfaec}, {(s16)0xf4ac, (s16)0xfb82, (s16)0xfaec},

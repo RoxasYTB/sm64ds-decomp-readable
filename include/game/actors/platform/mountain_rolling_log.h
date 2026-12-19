@@ -11,11 +11,11 @@ struct daObjHmMaruta_c : daObjMaruta_c {
     virtual ~daObjHmMaruta_c() {}
 
     int Behavior();
-    int CleanupResources();
-    int InitResources();
+    int cleanup_resources();
+    int init_resources();
 };
 
-typedef char daObjHmMaruta_c_size_must_be_0x344[sizeof(daObjHmMaruta_c) == 0x344 ? 1 : -1];
+typedef char DaObjHmMarutaCSizeMustBe0x344[sizeof(daObjHmMaruta_c) == 0x344 ? 1 : -1];
 
 #endif
 

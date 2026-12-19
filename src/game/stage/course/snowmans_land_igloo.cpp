@@ -10,102 +10,102 @@ enum {
     ASSET_SNOW_KAMA_ICL_BIN = 0x07b7,
 };
 
-extern const u16 sSnowKamaArea0TexAnimRotations[2];
-extern const fx32 sSnowKamaArea0TexAnimScales[1];
-extern const BTAMaterialRecord sSnowKamaArea0TexAnimMaterials[1];
-extern const fx32 sSnowKamaArea0TexAnimTranslations[91];
-extern u16 sSnowKamaMinimapTiles[1];
-extern u32 sSnowKamaStarCamera[1];
-extern ObjTable sSnowKamaArea0ObjTable;
-extern ObjTable sSnowKamaObjTable;
-extern char sSnowKamaArea0TexAnimMaterialName[10];
-extern Area sSnowKamaAreas[1];
-extern ViewEntry sSnowKamaViews[1];
-extern ExitEntry sSnowKamaExits[1];
-extern StandardEntry sSnowKamaArea0Star7Objects[1];
-extern ObjSubTable sSnowKamaArea0ObjSubTables[3];
-extern BTA_File sSnowKamaArea0TexAnim;
-extern LevelRec sSnowKamaLevelInfo;
-extern ObjSubTable sSnowKamaObjSubTables[5];
-extern CLPS_Block64 sSnowKamaClps;
-extern StandardEntry sSnowKamaEntrances[4];
-extern SimpleEntry sSnowKamaArea0SimpleObjects[30];
-extern StandardEntry sSnowKamaArea0Objects[16];
+extern const u16 s_snow_kama_area0_tex_anim_rotations[2];
+extern const fx32 s_snow_kama_area0_tex_anim_scales[1];
+extern const BTAMaterialRecord s_snow_kama_area0_tex_anim_materials[1];
+extern const fx32 s_snow_kama_area0_tex_anim_translations[91];
+extern u16 s_snow_kama_minimap_tiles[1];
+extern u32 s_snow_kama_star_camera[1];
+extern ObjTable s_snow_kama_area0_obj_table;
+extern ObjTable s_snow_kama_obj_table;
+extern char s_snow_kama_area0_tex_anim_material_name[10];
+extern Area s_snow_kama_areas[1];
+extern ViewEntry s_snow_kama_views[1];
+extern ExitEntry s_snow_kama_exits[1];
+extern StandardEntry s_snow_kama_area0_star7_objects[1];
+extern ObjSubTable s_snow_kama_area0_obj_sub_tables[3];
+extern BTAFile s_snow_kama_area0_tex_anim;
+extern LevelRec s_snow_kama_level_info;
+extern ObjSubTable s_snow_kama_obj_sub_tables[5];
+extern CLPSBlock64 s_snow_kama_clps;
+extern StandardEntry s_snow_kama_entrances[4];
+extern SimpleEntry s_snow_kama_area0_simple_objects[30];
+extern StandardEntry s_snow_kama_area0_objects[16];
 
-u16 sSnowKamaMinimapTiles[1] = {0x07b4};
+u16 s_snow_kama_minimap_tiles[1] = {0x07b4};
 
-const fx32 sSnowKamaArea0TexAnimScales[1] = {0x00001000};
+const fx32 s_snow_kama_area0_tex_anim_scales[1] = {0x00001000};
 
-u32 sSnowKamaStarCamera[1] = {0x00101024};
+u32 s_snow_kama_star_camera[1] = {0x00101024};
 
-const u16 sSnowKamaArea0TexAnimRotations[2] = {
+const u16 s_snow_kama_area0_tex_anim_rotations[2] = {
     0x0000,
     0x0000,
 };
 
-ObjTable sSnowKamaArea0ObjTable = {0x0003, {0x00, 0x00}, &sSnowKamaArea0ObjSubTables[0]};
+ObjTable s_snow_kama_area0_obj_table = {0x0003, {0x00, 0x00}, &s_snow_kama_area0_obj_sub_tables[0]};
 
-ObjTable sSnowKamaObjTable = {0x0005, {0x00, 0x00}, &sSnowKamaObjSubTables[0]};
+ObjTable s_snow_kama_obj_table = {0x0005, {0x00, 0x00}, &s_snow_kama_obj_sub_tables[0]};
 
-char sSnowKamaArea0TexAnimMaterialName[] = "water_mat";
+char s_snow_kama_area0_tex_anim_material_name[] = "water_mat";
 
-Area sSnowKamaAreas[1] = {
-    {(struct ObjTable *)&sSnowKamaArea0ObjTable, &sSnowKamaArea0TexAnim, 0x00, {0x00, 0x58, 0x02}}};
+Area s_snow_kama_areas[1] = {
+    {(struct ObjTable *)&s_snow_kama_area0_obj_table, &s_snow_kama_area0_tex_anim, 0x00, {0x00, 0x58, 0x02}}};
 
-ViewEntry sSnowKamaViews[1] = {
+ViewEntry s_snow_kama_views[1] = {
     {0x02, 0xff, 0x012c, 0x0096, 0x0834, {0x00, 0x00}, (s16)0xe889, 0x0000}};
 
-ExitEntry sSnowKamaExits[1] = {
+ExitEntry s_snow_kama_exits[1] = {
     {0x0000, 0x0000, 0x0bb8, 0x0000, (s16)0x8000, {SUBLEVEL_SNOW_LAND, 0x04, 0xff, 0x23}}};
 
-StandardEntry sSnowKamaArea0Star7Objects[1] = {
+StandardEntry s_snow_kama_area0_star7_objects[1] = {
     {0x0014, 0x04b0, 0x0000, 0x0802, 0x0003, (s16)0xa000, 0x0000, 0xffff}};
 
-ObjSubTable sSnowKamaArea0ObjSubTables[3] = {
-    {LVL_OBJ_STANDARD, 16, {0, 0}, &sSnowKamaArea0Objects[0]},
-    {LVL_OBJ_SIMPLE, 30, {0, 0}, &sSnowKamaArea0SimpleObjects[0]},
-    {LVL_OBJ_STAR(7) | LVL_OBJ_STANDARD, 1, {0, 0}, &sSnowKamaArea0Star7Objects[0]},
+ObjSubTable s_snow_kama_area0_obj_sub_tables[3] = {
+    {LVL_OBJ_STANDARD, 16, {0, 0}, &s_snow_kama_area0_objects[0]},
+    {LVL_OBJ_SIMPLE, 30, {0, 0}, &s_snow_kama_area0_simple_objects[0]},
+    {LVL_OBJ_STAR(7) | LVL_OBJ_STANDARD, 1, {0, 0}, &s_snow_kama_area0_star7_objects[0]},
 };
 
-BTA_File sSnowKamaArea0TexAnim = {0x005b,
+BTAFile s_snow_kama_area0_tex_anim = {0x005b,
                                 0,
-                                (fx32 *)&sSnowKamaArea0TexAnimScales[0],
-                                (u16 *)&sSnowKamaArea0TexAnimRotations[0],
-                                (fx32 *)&sSnowKamaArea0TexAnimTranslations[0],
+                                (fx32 *)&s_snow_kama_area0_tex_anim_scales[0],
+                                (u16 *)&s_snow_kama_area0_tex_anim_rotations[0],
+                                (fx32 *)&s_snow_kama_area0_tex_anim_translations[0],
                                 0x0001,
                                 0,
-                                (BTAMaterialRecord *)&sSnowKamaArea0TexAnimMaterials[0]};
+                                (BTAMaterialRecord *)&s_snow_kama_area0_tex_anim_materials[0]};
 
-LevelRec sSnowKamaLevelInfo = {(struct CLPS_Block *)&sSnowKamaClps,
-                                (struct ObjTable *)&sSnowKamaObjTable,
+LevelRec s_snow_kama_level_info = {(struct CLPSBlock *)&s_snow_kama_clps,
+                                (struct ObjTable *)&s_snow_kama_obj_table,
                                 ASSET_SNOW_KAMA_ALL_BMD,
                                 ASSET_SNOW_KAMA_KCL,
                                 ASSET_SNOW_KAMA_ICG_BIN,
                                 ASSET_SNOW_KAMA_ICL_BIN,
-                                (struct Area *)&sSnowKamaAreas[0],
+                                (struct Area *)&s_snow_kama_areas[0],
                                 0x01,
                                 0x00,
                                 0x02bc,
                                 0x0000000f};
 
-const BTAMaterialRecord sSnowKamaArea0TexAnimMaterials[1] = {{0xffff,
+const BTAMaterialRecord s_snow_kama_area0_tex_anim_materials[1] = {{0xffff,
                                                    0x0000,
-                                                   (char *)&sSnowKamaArea0TexAnimMaterialName[0],
+                                                   (char *)&s_snow_kama_area0_tex_anim_material_name[0],
                                                    {0x0001, 0x0000},
                                                    {0x0001, 0x0000},
                                                    {0x0001, 0x0000},
                                                    {0x005b, 0x0000},
                                                    {0x005b, 0x0000}}};
 
-ObjSubTable sSnowKamaObjSubTables[5] = {
-    {LVL_OBJ_VIEW, 1, {0, 0}, &sSnowKamaViews[0]},
-    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, &sSnowKamaMinimapTiles[0]},
-    {LVL_OBJ_ENTRANCE, 4, {0, 0}, &sSnowKamaEntrances[0]},
-    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, &sSnowKamaStarCamera[0]},
-    {LVL_OBJ_EXIT, 1, {0, 0}, &sSnowKamaExits[0]},
+ObjSubTable s_snow_kama_obj_sub_tables[5] = {
+    {LVL_OBJ_VIEW, 1, {0, 0}, &s_snow_kama_views[0]},
+    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, &s_snow_kama_minimap_tiles[0]},
+    {LVL_OBJ_ENTRANCE, 4, {0, 0}, &s_snow_kama_entrances[0]},
+    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, &s_snow_kama_star_camera[0]},
+    {LVL_OBJ_EXIT, 1, {0, 0}, &s_snow_kama_exits[0]},
 };
 
-CLPS_Block64 sSnowKamaClps = {
+CLPSBlock64 s_snow_kama_clps = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0005,
@@ -118,14 +118,14 @@ CLPS_Block64 sSnowKamaClps = {
      CLPS_UNUSED_ENTRY},
 };
 
-StandardEntry sSnowKamaEntrances[4] = {
+StandardEntry s_snow_kama_entrances[4] = {
     {0x0000, 0x0008, 0x0000, 0x0b10, 0x0000, (s16)0x8000, 0x0000, 0x0000},
     {0x0000, (s16)0xff79, 0x0000, 0x0a8c, 0x0000, (s16)0x8000, 0x0000, 0x0000},
     {0x0000, 0x0009, 0x0000, 0x0a8c, 0x0000, (s16)0x8000, 0x0000, 0x0000},
     {0x0000, 0x0096, 0x0000, 0x0a8a, 0x0000, (s16)0x8000, 0x0000, 0x0000},
 };
 
-SimpleEntry sSnowKamaArea0SimpleObjects[30] = {
+SimpleEntry s_snow_kama_area0_simple_objects[30] = {
     {0x0c3d, 0x00c8, (s16)0xff06, 0x0898},
     {0xe225, 0x015e, 0x0000, 0x0258},
     {0xe225, 0x015e, 0x0000, 0x0384},
@@ -158,7 +158,7 @@ SimpleEntry sSnowKamaArea0SimpleObjects[30] = {
     {0x0e3f, 0x0708, 0x0064, (s16)0xffce},
 };
 
-StandardEntry sSnowKamaArea0Objects[16] = {
+StandardEntry s_snow_kama_area0_objects[16] = {
     {0x0103, (s16)0xfbb4, 0x0064, 0x0096, 0x0000, 0x0000, 0x0000, 0xffff},
     {0x0103, 0x060e, 0x0064, (s16)0xff06, 0x0000, 0x0000, 0x0000, 0xffff},
     {0x0103, 0x0000, 0x0064, 0x012c, 0x0000, 0x0000, 0x0000, 0xffff},
@@ -177,7 +177,7 @@ StandardEntry sSnowKamaArea0Objects[16] = {
     {0x0103, 0x04b0, 0x0064, 0x0258, 0x0000, 0x0000, 0x0000, 0xffff},
 };
 
-const fx32 sSnowKamaArea0TexAnimTranslations[91] = {
+const fx32 s_snow_kama_area0_tex_anim_translations[91] = {
     0x00000000, 0x0000002e, 0x0000005b, 0x00000089, 0x000000b6, 0x000000e4, 0x00000111, 0x0000013f,
     0x0000016c, 0x0000019a, 0x000001c7, 0x000001f5, 0x00000222, 0x00000250, 0x0000027d, 0x000002ab,
     0x000002d8, 0x00000306, 0x00000333, 0x00000361, 0x0000038e, 0x000003bc, 0x000003e9, 0x00000417,

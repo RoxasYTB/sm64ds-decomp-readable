@@ -30,9 +30,9 @@
 #define MFLAG_YOSHI_MOUTH_A 0x20000
 #define MFLAG_YOSHI_MOUTH_B 0x40000
 
-typedef void (daObjPowerUpItem_c::*FlowerPMF)();
-struct FlowerEntry { FlowerPMF pmf[2]; const char *name; };
-extern FlowerEntry sPowerUpItemStates[3];
+typedef void (daObjPowerUpItem_c::*flower_pmf)();
+struct FlowerEntry { flower_pmf pmf[2]; const char *name; };
+extern FlowerEntry s_power_up_item_states[3];
 
 enum {
     FLOWER_STATE_LAUNCHED = 0,
@@ -65,95 +65,95 @@ enum {
 };
 
 extern "C" {
-extern dCamera_c *gCamera;
-extern ModelFile gPFlowerCloseModelFile;
-extern ModelFile gPFlowerOpenModelFile;
+extern dCamera_c *g_camera;
+extern ModelFile g_p_flower_close_model_file;
+extern ModelFile g_p_flower_open_model_file;
 }
-extern void PlayBank3SoundAtPosition(unsigned int id, const Vector3 *v);
+extern void play_bank3_sound_at_position(unsigned int id, const Vector3 *v);
 
 daObjPowerUpItem_c::~daObjPowerUpItem_c()
 {
 }
 
-static inline int IsBeingEaten(dActor_c *actor) {
-    return (actor->mFlags & MFLAG_YOSHI_MOUTH_A) != 0;
+static inline int is_being_eaten(dActor_c *actor) {
+    return (actor->m_flags & MFLAG_YOSHI_MOUTH_A) != 0;
 }
 
-static inline int IsInYoshiMouth(dActor_c *actor) {
-    return (actor->mFlags & MFLAG_YOSHI_MOUTH_B) != 0;
+static inline int is_in_yoshi_mouth(dActor_c *actor) {
+    return (actor->m_flags & MFLAG_YOSHI_MOUTH_B) != 0;
 }
 
-void daObjPowerUpItem_c::StateResting()
+void daObjPowerUpItem_c::state_resting()
 {
     VecFx32 pos;
 
-    if (param1 != FLOWER_PARAM_PERSISTENT && DecIfAbove0_Byte(&mLifeTimer) == 0 &&
-        !IsInYoshiMouth(this) && !IsBeingEaten(this))
-        MarkForDestruction();
+    if (param1 != FLOWER_PARAM_PERSISTENT && dec_if_above0_byte(&m_life_timer) == 0 &&
+        !is_in_yoshi_mouth(this) && !is_being_eaten(this))
+        mark_for_destruction();
 
     {
-        int z = mPos.z;
-        int x = mPos.x;
-        int y = mPos.y + FX32_CONST(130);
+        int z = m_pos.z;
+        int x = m_pos.x;
+        int y = m_pos.y + FX32_CONST(130);
         pos.x = x;
         pos.y = y;
         pos.z = z;
-        mEffectHandle =
-            Particle::System::New(mEffectHandle, kPtclPowerFlowerResting, ((int *)&pos)[0],
+        m_effect_handle =
+            Particle::System::New(m_effect_handle, PTCL_POWER_FLOWER_RESTING, ((int *)&pos)[0],
                                   ((int *)&pos)[1], ((int *)&pos)[2], 0, 0);
     }
 }
 
-void daObjPowerUpItem_c::BeginResting()
+void daObjPowerUpItem_c::begin_resting()
 {
-    mEffectHandle = 0;
+    m_effect_handle = 0;
 }
 
-void daObjPowerUpItem_c::StateOpening()
+void daObjPowerUpItem_c::state_opening()
 {
-    if (DecIfAbove0_Byte(&mWobbleTimer)) {
-        int a = mWobbleTimer << 12;
-        int fdivResult = FX_Div(a, FX32_CONST(28));
-        unsigned short hw = mWobbleAngle;
+    if (dec_if_above0_byte(&m_wobble_timer)) {
+        int a = m_wobble_timer << 12;
+        int fdiv_result = FX_Div(a, FX32_CONST(28));
+        unsigned short hw = m_wobble_angle;
         signed short odd = FX_CosIdx(hw >> 4);
-        int t1 = FX_MUL(odd, fdivResult);
+        int t1 = FX_MUL(odd, fdiv_result);
         int u1 = FX_MUL(t1, FLOWER_WOBBLE_AMPLITUDE);
         int v1 = u1 + FLOWER_WOBBLE_CENTER;
         int w1 = FX_MUL(v1, FLOWER_SCALE);
-        mScale.y = w1;
+        m_scale.y = w1;
         signed short even = FX_SinIdx(hw >> 4);
-        int t2 = FX_MUL(even, fdivResult);
+        int t2 = FX_MUL(even, fdiv_result);
         int u2 = FX_MUL(t2, FLOWER_WOBBLE_AMPLITUDE);
         int v2 = u2 + FLOWER_WOBBLE_CENTER;
         int w2 = FX_MUL(v2, FLOWER_SCALE);
-        mScale.x = w2;
+        m_scale.x = w2;
         short* p = (short*)(((int)this + 0x3c8));
         *p = *p + FLOWER_WOBBLE_ANGLE_STEP;
     } else {
-        int ret = ApproachLinear(mScale.y, FLOWER_SCALE, FLOWER_SETTLE_STEP);
+        int ret = approach_linear(m_scale.y, FLOWER_SCALE, FLOWER_SETTLE_STEP);
         if (ret) {
-            SetState(FLOWER_STATE_RESTING);
+            set_state(FLOWER_STATE_RESTING);
         }
     }
 }
 
-void daObjPowerUpItem_c::BeginOpening()
+void daObjPowerUpItem_c::begin_opening()
 {
     Vector3 pos;
-    int x = mPos.x;
-    int y = mPos.y + FX32_CONST(130);
-    int z = mPos.z;
+    int x = m_pos.x;
+    int y = m_pos.y + FX32_CONST(130);
+    int z = m_pos.z;
     pos.x = x;
     pos.y = y;
     pos.z = z;
-    Particle::System::NewSimple(kPtclPowerFlowerOpen, pos.x, pos.y, pos.z);
-    PlayBank3SoundAtPosition(NCS_SE_FLOWER_BLOOM, &mCamSpacePos);
-    mEffectHandle = 0;
-    mAngle.y = gCamera->mAngleY;
-    mWobbleTimer = OBJ_POWER_UP_ITEM_BEGIN_OPENING_WOBBLE_TIMER_FRAMES;
+    Particle::System::new_simple(PTCL_POWER_FLOWER_OPEN, pos.x, pos.y, pos.z);
+    play_bank3_sound_at_position(NCS_SE_FLOWER_BLOOM, &m_cam_space_pos);
+    m_effect_handle = 0;
+    m_angle.y = g_camera->m_angle_y;
+    m_wobble_timer = OBJ_POWER_UP_ITEM_BEGIN_OPENING_WOBBLE_TIMER_FRAMES;
 }
 
-void daObjPowerUpItem_c::StateLaunched()
+void daObjPowerUpItem_c::state_launched()
 {
     Vector3 pos;
     int a;
@@ -164,10 +164,10 @@ void daObjPowerUpItem_c::StateLaunched()
     int gy;
     int diff;
 
-    mEffectHandle = Particle::System::New(mEffectHandle, kPtclPowerFlowerLaunched, mPos.x, mPos.y,
-                                          mPos.z, 0, 0);
+    m_effect_handle = Particle::System::New(m_effect_handle, PTCL_POWER_FLOWER_LAUNCHED, m_pos.x, m_pos.y,
+                                          m_pos.z, 0, 0);
 
-    a = mSpeed.y;
+    a = m_speed.y;
     mag = (a < 0) ? -a : a;
     y = FX_MUL(mag, FX32_CONST(288));
     X = (s16)(y / 0x1000);
@@ -175,177 +175,177 @@ void daObjPowerUpItem_c::StateLaunched()
     if (X > 0)
         delta += X;
     if (a > 0)
-        mAngle.y += delta;
+        m_angle.y += delta;
     else
-        mAngle.y -= delta;
+        m_angle.y -= delta;
 
-    mWithMeshClsn.SetRadius(FX32_CONST(60));
-    mWithMeshClsn.SetHeight(FX32_CONST(60));
-    UpdatePos(&mdCcAc_c);
-    dBgCh_Actr_UpdateContinuous_Veneer(&mWithMeshClsn);
+    m_with_mesh_clsn.set_radius(FX32_CONST(60));
+    m_with_mesh_clsn.set_height(FX32_CONST(60));
+    update_pos(&md_cc_ac_c);
+    d_bg_ch_actr_update_continuous_veneer(&m_with_mesh_clsn);
 
-    if (mWithMeshClsn.TouchesWater()) {
-        pos.x = mPos.x;
-        pos.y = mPos.y;
-        pos.z = mPos.z;
+    if (m_with_mesh_clsn.touches_water()) {
+        pos.x = m_pos.x;
+        pos.y = m_pos.y;
+        pos.z = m_pos.z;
         dBgCh_Gnd rg;
-        rg.SetObjAndPos(pos, 0);
-        if (rg.DetectClsn()) {
-            gy = rg.clsnY;
+        rg.set_obj_and_pos(pos, 0);
+        if (rg.detect_clsn()) {
+            gy = rg.clsn_y;
             pos.y = gy;
-            diff = mPos.y - gy;
+            diff = m_pos.y - gy;
             if (diff < 0)
                 diff = -diff;
             if (diff > FLOWER_LAUNCH_DROP_LIMIT) {
-                SmallPoofDust();
-                MarkForDestruction();
+                small_poof_dust();
+                mark_for_destruction();
                 return;
             }
-            mWithMeshClsn.StopDetectingWater();
+            m_with_mesh_clsn.stop_detecting_water();
         } else {
-            SmallPoofDust();
-            MarkForDestruction();
+            small_poof_dust();
+            mark_for_destruction();
             return;
         }
         return;
     }
 
-    if (!mWithMeshClsn.IsOnGround())
+    if (!m_with_mesh_clsn.is_on_ground())
         return;
-    SpawnGroundPuffHere(1);
-    SetState(FLOWER_STATE_OPENING);
+    spawn_ground_puff_here(1);
+    set_state(FLOWER_STATE_OPENING);
 }
 
-void daObjPowerUpItem_c::BeginLaunched()
+void daObjPowerUpItem_c::begin_launched()
 {
-    PlayBank3SoundAtPosition(NCS_SE_FLOWER_LAND, &mCamSpacePos);
-    mEffectHandle = 0;
-    mVertAccel = FLOWER_GRAVITY;
-    mTerminalVelocity = -FX32_CONST(15);
-    mSpeed.y = FX32_CONST(13);
+    play_bank3_sound_at_position(NCS_SE_FLOWER_LAND, &m_cam_space_pos);
+    m_effect_handle = 0;
+    m_vert_accel = FLOWER_GRAVITY;
+    m_terminal_velocity = -FX32_CONST(15);
+    m_speed.y = FX32_CONST(13);
 }
 
-void daObjPowerUpItem_c::SetState(int i) {
-  mState = i;
-  int j = mState;
-  (this->*sPowerUpItemStates[j].pmf[0])();
+void daObjPowerUpItem_c::set_state(int i) {
+  m_state = i;
+  int j = m_state;
+  (this->*s_power_up_item_states[j].pmf[0])();
 }
 
-void daObjPowerUpItem_c::UpdateState() {
-  int j = mState;
-  (this->*sPowerUpItemStates[j].pmf[1])();
+void daObjPowerUpItem_c::update_state() {
+  int j = m_state;
+  (this->*s_power_up_item_states[j].pmf[1])();
 }
 
-static inline int IsActorID(dActor_c *actor, int id) {
+static inline int is_actor_id(dActor_c *actor, int id) {
     return actor->actorID == id;
 }
 
-static inline int IsHoldingObject(daPly_c *player) {
-    return player->mHeldObj != 0;
+static inline int is_holding_object(daPly_c *player) {
+    return player->m_held_obj != 0;
 }
 
-static inline int IsPlayerActor(dActor_c *actor) {
+static inline int is_player_actor(dActor_c *actor) {
     return actor->actorID == ACTOR_PLAYER;
 }
 
-void daObjPowerUpItem_c::CheckPickup() {
+void daObjPowerUpItem_c::check_pickup() {
     daPly_c *player;
-    u32 id = mdCcAc_c.otherOwner;
+    u32 id = md_cc_ac_c.other_owner;
     if (id == 0) return;
 
-    player = (daPly_c *)dActor_c::FindWithID(id);
+    player = (daPly_c *)dActor_c::find_with_id(id);
     if (player == 0) return;
 
-    if (!IsPlayerActor(player))
+    if (!is_player_actor(player))
         return;
 
-    if (player->IsCollectingCap() != 0) return;
+    if (player->is_collecting_cap() != 0) return;
 
-    if (IsHoldingObject(player)) {
-        if (IsActorID(player->mHeldObj, ACTOR_MONKEY_THIEF))
+    if (is_holding_object(player)) {
+        if (is_actor_id(player->m_held_obj, ACTOR_MONKEY_THIEF))
             return;
     }
 
-    if (IsBeingEaten(this)) {
-        mLifeTimer = OBJ_POWER_UP_ITEM_CHECK_PICKUP_LIFE_TIMER_FRAMES;
+    if (is_being_eaten(this)) {
+        m_life_timer = OBJ_POWER_UP_ITEM_CHECK_PICKUP_LIFE_TIMER_FRAMES;
         return;
     }
 
     switch (player->param1) {
     case CHARACTER_MARIO:
         if (param1 == 1) {
-            player->InitWingFeathers(1);
+            player->init_wing_feathers(1);
         } else {
-            player->InitBalloonMario();
+            player->init_balloon_mario();
         }
-        MarkForDestruction();
+        mark_for_destruction();
         return;
     case CHARACTER_WARIO:
-        player->InitMetalWario();
-        MarkForDestruction();
+        player->init_metal_wario();
+        mark_for_destruction();
         return;
     case CHARACTER_LUIGI:
-        player->InitVanishLuigi();
-        MarkForDestruction();
+        player->init_vanish_luigi();
+        mark_for_destruction();
         return;
     case CHARACTER_YOSHI:
-        if (player->mObjInMouth != 0) {
-            dActor_c *inMouth = player->mObjInMouth;
-            if (inMouth->actorID == ACTOR_MONKEY_STAR) return;
+        if (player->m_obj_in_mouth != 0) {
+            dActor_c *in_mouth = player->m_obj_in_mouth;
+            if (in_mouth->actorID == ACTOR_MONKEY_STAR) return;
         }
-        player->InitFireYoshi();
-        MarkForDestruction();
+        player->init_fire_yoshi();
+        mark_for_destruction();
         return;
     }
 }
 
-void daObjPowerUpItem_c::DropShadow() {
+void daObjPowerUpItem_c::drop_shadow() {
     int r3;
-    if (IsInYoshiMouth(this))
+    if (is_in_yoshi_mouth(this))
         return;
-    mShadowMat = mOpenModel.mat4x3;
-    mShadowMat.t.y = mGroundY >> 3;
+    m_shadow_mat = m_open_model.mat4x3;
+    m_shadow_mat.t.y = m_ground_y >> 3;
     r3 = FX32_CONST(120);
-    if (mState == FLOWER_STATE_LAUNCHED) {
-        int d = mPos.y - mGroundY;
+    if (m_state == FLOWER_STATE_LAUNCHED) {
+        int d = m_pos.y - m_ground_y;
         if (d <= FX32_CONST(1)) d = FX32_CONST(1);
         r3 = FX32_CONST(100) - FX_MUL(d, FX32_CONST(0.09375));
         if (r3 < FX32_CONST(60)) r3 = FX32_CONST(60);
     }
-    DropShadowRadHeight(mShadowModel, mShadowMat, r3, FX32_CONST(60), OBJ_POWER_UP_ITEM_SHADOW_ALPHA);
+    drop_shadow_rad_height(m_shadow_model, m_shadow_mat, r3, FX32_CONST(60), OBJ_POWER_UP_ITEM_SHADOW_ALPHA);
 }
 
-void daObjPowerUpItem_c::UpdateMatrices(){
-    Matrix4x3_FromRotationY(&mOpenModel.mat4x3, mAngle.y);
-    mOpenModel.mat4x3.t.x = mPos.x >> 3;
-    mOpenModel.mat4x3.t.y = mPos.y >> 3;
-    mOpenModel.mat4x3.t.z = mPos.z >> 3;
-    mCloseModel.mat4x3 = mOpenModel.mat4x3;
+void daObjPowerUpItem_c::update_matrices(){
+    matrix4_x3_from_rotation_y(&m_open_model.mat4x3, m_angle.y);
+    m_open_model.mat4x3.t.x = m_pos.x >> 3;
+    m_open_model.mat4x3.t.y = m_pos.y >> 3;
+    m_open_model.mat4x3.t.z = m_pos.z >> 3;
+    m_close_model.mat4x3 = m_open_model.mat4x3;
 }
 
-s32 daObjPowerUpItem_c::CleanupResources()
+s32 daObjPowerUpItem_c::cleanup_resources()
 {
-    gPFlowerCloseModelFile.Release();
-    gPFlowerOpenModelFile.Release();
+    g_p_flower_close_model_file.Release();
+    g_p_flower_open_model_file.Release();
     return 1;
 }
 
 int daObjPowerUpItem_c::Render()
 {
-    if (IsInYoshiMouth(this))
+    if (is_in_yoshi_mouth(this))
         return 1;
-    unsigned char st = mLifeTimer;
+    unsigned char st = m_life_timer;
     if (st < FLOWER_BLINK_FRAMES && (st & 1))
         return 1;
-    switch (mState) {
+    switch (m_state) {
     case FLOWER_STATE_LAUNCHED:
-        mCloseModel.Render(&mScale);
+        m_close_model.Render(&m_scale);
         break;
     case FLOWER_STATE_OPENING:
-        mOpenModel.Render(&mScale);
+        m_open_model.Render(&m_scale);
         break;
     case FLOWER_STATE_RESTING:
-        mOpenModel.Render(&mScale);
+        m_open_model.Render(&m_scale);
         break;
     }
     return 1;
@@ -353,84 +353,84 @@ int daObjPowerUpItem_c::Render()
 
 int daObjPowerUpItem_c::Behavior()
 {
-    if (IsInYoshiMouth(this))
+    if (is_in_yoshi_mouth(this))
         return 1;
-    mScale.x = FLOWER_SCALE;
-    mScale.y = FLOWER_SCALE;
-    mScale.z = FLOWER_SCALE;
-    UpdateState();
-    CheckPickup();
-    UpdateMatrices();
-    DropShadow();
-    mdCcAc_c.Clear();
-    mdCcAc_c.Update();
-    if (SaveData::HasPlayerLostCap()) {
-        SmallPoofDust();
-        MarkForDestruction();
+    m_scale.x = FLOWER_SCALE;
+    m_scale.y = FLOWER_SCALE;
+    m_scale.z = FLOWER_SCALE;
+    update_state();
+    check_pickup();
+    update_matrices();
+    drop_shadow();
+    md_cc_ac_c.clear();
+    md_cc_ac_c.Update();
+    if (SaveData::has_player_lost_cap()) {
+        small_poof_dust();
+        mark_for_destruction();
     }
     return 1;
 }
 
-int daObjPowerUpItem_c::InitResources()
+int daObjPowerUpItem_c::init_resources()
 {
     struct Vector3 pos;
 
-    dExtSimpleModel_c::LoadFile(gPFlowerCloseModelFile);
-    dExtSimpleModel_c::LoadFile(gPFlowerOpenModelFile);
-    if (mOpenModel.SetFile((BMD_File *)gPFlowerOpenModelFile.filePtr, 1, -1) == 0)
+    dExtSimpleModel_c::load_file(g_p_flower_close_model_file);
+    dExtSimpleModel_c::load_file(g_p_flower_open_model_file);
+    if (m_open_model.set_file((BMDFile *)g_p_flower_open_model_file.file_ptr, 1, -1) == 0)
         return 0;
-    if (mCloseModel.SetFile((BMD_File *)gPFlowerCloseModelFile.filePtr, 1, -1) == 0)
+    if (m_close_model.set_file((BMDFile *)g_p_flower_close_model_file.file_ptr, 1, -1) == 0)
         return 0;
-    if (mShadowModel.InitCylinder() == 0)
+    if (m_shadow_model.init_cylinder() == 0)
         return 0;
 
-    mVertAccel = FLOWER_GRAVITY;
-    mTerminalVelocity = -FX32_CONST(15);
-    UpdateMatrices();
+    m_vert_accel = FLOWER_GRAVITY;
+    m_terminal_velocity = -FX32_CONST(15);
+    update_matrices();
 
-    mScale.x = FLOWER_SCALE;
-    mScale.y = FLOWER_SCALE;
-    mScale.z = FLOWER_SCALE;
+    m_scale.x = FLOWER_SCALE;
+    m_scale.y = FLOWER_SCALE;
+    m_scale.z = FLOWER_SCALE;
 
-    mdCcAc_c.Init(this, FX32_CONST(50), FX32_CONST(100), DCC_CHAR_MOVEMENT | DCC_PLAYER_INTERACT, DCC_YOSHI_TONGUE);
-    mWithMeshClsn.Init(this, FX32_CONST(60), FX32_CONST(60), 0, 0);
-    mWithMeshClsn.StartDetectingWater();
+    md_cc_ac_c.Init(this, FX32_CONST(50), FX32_CONST(100), DCC_CHAR_MOVEMENT | DCC_PLAYER_INTERACT, DCC_YOSHI_TONGUE);
+    m_with_mesh_clsn.Init(this, FX32_CONST(60), FX32_CONST(60), 0, 0);
+    m_with_mesh_clsn.start_detecting_water();
 
-    pos.x = mPos.x;
-    pos.y = mPos.y;
-    pos.z = mPos.z;
+    pos.x = m_pos.x;
+    pos.y = m_pos.y;
+    pos.z = m_pos.z;
     pos.y += FX32_CONST(20);
     dBgCh_Gnd ground;
-    ground.SetObjAndPos(pos, 0);
-    mGroundY = pos.y;
-    if (ground.DetectClsn())
-        mGroundY = ground.clsnY;
-    mLifeTimer = OBJ_POWER_UP_ITEM_INIT_RESOURCES_LIFE_TIMER_FRAMES;
+    ground.set_obj_and_pos(pos, 0);
+    m_ground_y = pos.y;
+    if (ground.detect_clsn())
+        m_ground_y = ground.clsn_y;
+    m_life_timer = OBJ_POWER_UP_ITEM_INIT_RESOURCES_LIFE_TIMER_FRAMES;
 
     if (param1 == FLOWER_PARAM_PERSISTENT) {
-        if (ClosestPlayer()->param1 == CHARACTER_LUIGI && SaveData::HasPlayerLostCap() == 0) {
-            SetState(FLOWER_STATE_RESTING);
+        if (closest_player()->param1 == CHARACTER_LUIGI && SaveData::has_player_lost_cap() == 0) {
+            set_state(FLOWER_STATE_RESTING);
         } else {
             return 0;
         }
     } else {
-        SetState(FLOWER_STATE_LAUNCHED);
+        set_state(FLOWER_STATE_LAUNCHED);
     }
-    mAngle.y -= DEG(90);
+    m_angle.y -= DEG(90);
     return 1;
 }
 
-s32 daObjPowerUpItem_c::OnYoshiTryEat()
+s32 daObjPowerUpItem_c::on_yoshi_try_eat()
 {
     return YOSHI_EAT_FIRE;
 }
 
-daObjPowerUpItem_c *daObjPowerUpItem_c_classInit() {
+daObjPowerUpItem_c *da_obj_power_up_item_c_class_init() {
     return new daObjPowerUpItem_c();
 }
 
-extern "C" SpawnInfo<daObjPowerUpItem_c> g_profile_POWER_UP_ITEM = {
-    daObjPowerUpItem_c_classInit,
+extern "C" SpawnInfo<daObjPowerUpItem_c> g_profile_power_up_item = {
+    da_obj_power_up_item_c_class_init,
     0x0132,
     0x0125,
     2,
@@ -440,12 +440,12 @@ extern "C" SpawnInfo<daObjPowerUpItem_c> g_profile_POWER_UP_ITEM = {
     0x01000000,
 };
 
-static char s_closeName[8] = "CLOSE";
-static char s_openName[8] = "OPEN";
-static char s_openWaitName[12] = "OPEN_WAIT";
+static char s_close_name[8] = "CLOSE";
+static char s_open_name[8] = "OPEN";
+static char s_open_wait_name[12] = "OPEN_WAIT";
 
-FlowerEntry sPowerUpItemStates[3] = {
-    {&daObjPowerUpItem_c::BeginLaunched, &daObjPowerUpItem_c::StateLaunched, s_closeName},
-    {&daObjPowerUpItem_c::BeginOpening,  &daObjPowerUpItem_c::StateOpening,  s_openName},
-    {&daObjPowerUpItem_c::BeginResting,  &daObjPowerUpItem_c::StateResting,  s_openWaitName},
+FlowerEntry s_power_up_item_states[3] = {
+    {&daObjPowerUpItem_c::begin_launched, &daObjPowerUpItem_c::state_launched, s_close_name},
+    {&daObjPowerUpItem_c::begin_opening,  &daObjPowerUpItem_c::state_opening,  s_open_name},
+    {&daObjPowerUpItem_c::begin_resting,  &daObjPowerUpItem_c::state_resting,  s_open_wait_name},
 };

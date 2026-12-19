@@ -1,4 +1,4 @@
-enum d_a_obj_wc_obj02_AssetId { ASSET_WC_OBJ02_BMD = 0x06ce, ASSET_WC_OBJ02_KCL = 0x06cf };
+enum DAObjWcObj02AssetId { ASSET_WC_OBJ02_BMD = 0x06ce, ASSET_WC_OBJ02_KCL = 0x06cf };
 
 #include "game/game_common.h"
 #include "game/actors/platform/wet_dry_arrow_lift.h"
@@ -15,115 +15,115 @@ enum d_a_obj_wc_obj02_AssetId { ASSET_WC_OBJ02_BMD = 0x06ce, ASSET_WC_OBJ02_KCL 
 #define OBJ_WC_OBJ02_STATE_MOVE_BACK 3
 #define OBJ_WC_OBJ02_STATE_TURN_AT_HOME 4
 
-enum d_a_obj_wc_obj02_ActorId {
+enum DAObjWcObj02ActorId {
     ACTOR_PLAYER = 191,
 };
 
-void PlayBank3SoundAtPosition(unsigned int a, const Vector3 *p);
+void play_bank3_sound_at_position(unsigned int a, const Vector3 *p);
 
-extern ModelFile gWcObj02ModelFile;
-extern ClsnFile gWcObj02CollisionFile;
-extern CLPS_Block sObjWcObj02Clps;
+extern ModelFile g_wc_obj02_model_file;
+extern ClsnFile g_wc_obj02_collision_file;
+extern CLPSBlock s_obj_wc_obj02_clps;
 
-daObjWc_Obj02_c *daObjWc_Obj02_c_classInit() {
+daObjWc_Obj02_c *da_obj_wc_obj02_c_class_init() {
     return new daObjWc_Obj02_c();
 }
 
 #pragma long_calls on
 void daObjWc_Obj02_c::StoodOnCallback(void *collider, daObjWc_Obj02_c *self, dActor_c *other) {
-    self->OnStoodOn(other);
+    self->on_stood_on(other);
 }
 #pragma long_calls off
 
-void daObjWc_Obj02_c::OnStoodOn(dActor_c *other) {
+void daObjWc_Obj02_c::on_stood_on(dActor_c *other) {
     unsigned char ok = other->actorID == ACTOR_PLAYER;
     if (ok)
-        mTriggered = 1;
+        m_triggered = 1;
 }
 
-int daObjWc_Obj02_c::InitResources() {
+int daObjWc_Obj02_c::init_resources() {
     {
-        BMD_File *bmd = dExtSimpleModel_c::LoadFile(gWcObj02ModelFile);
-        mModel.SetFile(bmd, 1, -1);
+        BMDFile *bmd = dExtSimpleModel_c::load_file(g_wc_obj02_model_file);
+        m_model.set_file(bmd, 1, -1);
     }
-    UpdateModelPosAndRotY();
-    UpdateClsnPosAndRot();
+    update_model_pos_and_rot_y();
+    update_clsn_pos_and_rot();
     {
-        KCL_File *kcl = dBgW_Kc::LoadFile(gWcObj02CollisionFile);
-        mMeshCollider.SetFile(kcl, mClsnMat, OBJ_WC_OBJ02_CLSN_SCALE, mAngle.y, sObjWcObj02Clps);
+        KCLFile *kcl = dBgW_Kc::load_file(g_wc_obj02_collision_file);
+        m_mesh_collider.set_file(kcl, m_clsn_mat, OBJ_WC_OBJ02_CLSN_SCALE, m_angle.y, s_obj_wc_obj02_clps);
     }
     {
-        mPrevAngle.y += DEG(90);
-        mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
+        m_prev_angle.y += DEG(90);
+        m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_with_transform);
     }
-    mMeshCollider.SetStoodOnCallback((::StoodOnCallback)&StoodOnCallback);
-    mTravelDist = 0;
-    mStateTimer = 0;
-    mTriggered = 0;
-    mState = 0;
+    m_mesh_collider.set_stood_on_callback((::StoodOnCallback)&StoodOnCallback);
+    m_travel_dist = 0;
+    m_state_timer = 0;
+    m_triggered = 0;
+    m_state = 0;
     return 1;
 }
 
 int daObjWc_Obj02_c::Behavior() {
-    switch (mState) {
+    switch (m_state) {
     case 0:
-        if (mTriggered != 0) {
-            PlayBank3SoundAtPosition(NCS_SE_SCT_MMLIFT_START, &mCamSpacePos);
-            mState++;
+        if (m_triggered != 0) {
+            play_bank3_sound_at_position(NCS_SE_SCT_MMLIFT_START, &m_cam_space_pos);
+            m_state++;
         }
-        mHorzSpeed = FX32_CONST(10);
+        m_horz_speed = FX32_CONST(10);
         break;
     case OBJ_WC_OBJ02_STATE_MOVE_OUT:
     case OBJ_WC_OBJ02_STATE_MOVE_BACK:
-        UpdatePos(0);
-        mTravelDist += mHorzSpeed;
-        if (mTravelDist >= FX32_CONST(375)) {
-            mTravelDist = 0;
-            mState++;
-            mStateTimer = 0;
+        update_pos(0);
+        m_travel_dist += m_horz_speed;
+        if (m_travel_dist >= FX32_CONST(375)) {
+            m_travel_dist = 0;
+            m_state++;
+            m_state_timer = 0;
         }
         break;
     case OBJ_WC_OBJ02_STATE_TURN_AT_END:
     case OBJ_WC_OBJ02_STATE_TURN_AT_HOME:
-        if (mStateTimer >= OBJ_WC_OBJ02_BEHAVIOR_STATE_TIMER_FRAMES_LIMIT) {
-            mPrevAngle.y += DEG(180);
-            if (mState == OBJ_WC_OBJ02_STATE_TURN_AT_HOME) {
-                mState = 0;
+        if (m_state_timer >= OBJ_WC_OBJ02_BEHAVIOR_STATE_TIMER_FRAMES_LIMIT) {
+            m_prev_angle.y += DEG(180);
+            if (m_state == OBJ_WC_OBJ02_STATE_TURN_AT_HOME) {
+                m_state = 0;
             } else {
-                mState++;
-                PlayBank3SoundAtPosition(NCS_SE_SCT_MMLIFT_START, &mCamSpacePos);
+                m_state++;
+                play_bank3_sound_at_position(NCS_SE_SCT_MMLIFT_START, &m_cam_space_pos);
             }
-            mStateTimer = 0;
+            m_state_timer = 0;
         } else {
-            mStateTimer++;
+            m_state_timer++;
         }
         break;
     }
 
-    UpdateModelPosAndRotY();
-    if (IsClsnInRangeOnScreen(FX32_CONST(256), 0) != 0) {
-        UpdateClsnPosAndRot();
+    update_model_pos_and_rot_y();
+    if (is_clsn_in_range_on_screen(FX32_CONST(256), 0) != 0) {
+        update_clsn_pos_and_rot();
     }
-    mTriggered = 0;
+    m_triggered = 0;
     return 1;
 }
 
 int daObjWc_Obj02_c::Render() {
-    mModel.Render(0);
+    m_model.Render(0);
     return 1;
 }
 
-int daObjWc_Obj02_c::CleanupResources() {
-    if (mMeshCollider.IsEnabled()) {
-        mMeshCollider.Disable();
+int daObjWc_Obj02_c::cleanup_resources() {
+    if (m_mesh_collider.is_enabled()) {
+        m_mesh_collider.disable();
     }
-    gWcObj02ModelFile.Release();
-    gWcObj02CollisionFile.Release();
+    g_wc_obj02_model_file.Release();
+    g_wc_obj02_collision_file.Release();
     return 1;
 }
 
-ModelFile gWcObj02ModelFile(ASSET_WC_OBJ02_BMD);
-ClsnFile gWcObj02CollisionFile(ASSET_WC_OBJ02_KCL);
+ModelFile g_wc_obj02_model_file(ASSET_WC_OBJ02_BMD);
+ClsnFile g_wc_obj02_collision_file(ASSET_WC_OBJ02_KCL);
 
-extern "C" SpawnInfo<daObjWc_Obj02_c> g_profile_WC_OBJ02 = {
-    daObjWc_Obj02_c_classInit, 96, 272, 0x00000002, 0x00000000, 0x00100000, 0x01000000, 0x01000000};
+extern "C" SpawnInfo<daObjWc_Obj02_c> g_profile_wc_obj02 = {
+    da_obj_wc_obj02_c_class_init, 96, 272, 0x00000002, 0x00000000, 0x00100000, 0x01000000, 0x01000000};

@@ -10,29 +10,29 @@
 struct dActor_c;
 
 struct dBgCh_Lin : dBgCh, dBgPi, dM3dGLin {
-    u8  hasClsn;
+    u8  has_clsn;
     u8  pad_051[0x3];
 
-    Vector3 lineEnd;
+    Vector3 line_end;
 
-    fx32 clsnDist;
+    fx32 clsn_dist;
 
-    dM3dGSph mBoundSphere;
+    dM3dGSph m_bound_sphere;
 
     virtual ~dBgCh_Lin();
 
     dBgCh_Lin();
 
-    Vector3 GetClsnPos();
-    void SetClsnPos(const Vector3 &pos);
-    void ResetResult();
-    void SetObjAndLine(const Vector3 &start, const Vector3 &end, dActor_c *actor);
-    bool DetectClsn();
-    int DetectClsnExceptSlot0();
-    int DetectClsnSlot0();
+    Vector3 get_clsn_pos();
+    void set_clsn_pos(const Vector3 &pos);
+    void reset_result();
+    void set_obj_and_line(const Vector3 &start, const Vector3 &end, dActor_c *actor);
+    bool detect_clsn();
+    int detect_clsn_except_slot0();
+    int detect_clsn_slot0();
 };
 
-typedef char dBgCh_Lin_size_must_be_0x78[
+typedef char DBgChLinSizeMustBe0x78[
     sizeof(struct dBgCh_Lin) == 0x78 ? 1 : -1];
 
 #endif

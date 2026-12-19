@@ -5,24 +5,24 @@
 #include "menu/gfx2d/gfx2d.h"
 #include "menu/core/menu.h"
 
-void Work_CreatePalettes(void) {
+void work_create_palettes(void) {
     int i;
 
-    gMenuWork->model = 0;
-    gMenuWork->figure = 0;
-    gMenuWork->altFigure = 0;
-    gMenuWork->figureIndex = gMenuWork->nextFigureIndex = 0;
+    g_menu_work->model = 0;
+    g_menu_work->figure = 0;
+    g_menu_work->alt_figure = 0;
+    g_menu_work->figure_index = g_menu_work->next_figure_index = 0;
 
     for (i = 0; i < MENU_NUM_FIGURES; i++) {
-        gMenuWork->strokeStage[i] = 0;
+        g_menu_work->strokeStage[i] = 0;
     }
 
-    gMenuWork->paletteState = (Ov007MenuState *)Ov007MenuState::Create(0);
+    g_menu_work->palette_state = (Ov007MenuState *)Ov007MenuState::create(0);
 
     for (i = 0; i < MENU_PALETTE_BUF_COUNT; i++) {
-        gMenuWork->paletteBufs[i] = Ov007PaletteBuf::Create(0);
+        g_menu_work->palette_bufs[i] = Ov007PaletteBuf::create(0);
     }
 
-    gMenuWork->paletteBufs[0]->source = gMenuWork->paletteBufs[2]->colors;
-    gMenuWork->paletteBufs[1]->source = gMenuWork->paletteBufs[0]->colors;
+    g_menu_work->palette_bufs[0]->source = g_menu_work->palette_bufs[2]->colors;
+    g_menu_work->palette_bufs[1]->source = g_menu_work->palette_bufs[0]->colors;
 }

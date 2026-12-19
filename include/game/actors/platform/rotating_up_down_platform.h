@@ -11,44 +11,44 @@ struct VariantWords {
 };
 
 struct daObjRotateUpdownLift_c : dBgActor_c {
-    dExtShadowModel_c mShadowModel;
+    dExtShadowModel_c m_shadow_model;
 
-    Matrix4x3 mShadowMat;
-    s32 mSoundHandle;
-    s32 mGroundY;
-    s16 mSpawnAngleX;
-    s16 mSpawnAngleY;
-    s16 mSpawnAngleZ;
+    Matrix4x3 m_shadow_mat;
+    s32 m_sound_handle;
+    s32 m_ground_y;
+    s16 m_spawn_angle_x;
+    s16 m_spawn_angle_y;
+    s16 m_spawn_angle_z;
     u8  pad_386[0x2];
-    Vector3 mBasePos;
-    u8  mWaypointIndex;
-    u8  mVariant;
+    Vector3 m_base_pos;
+    u8  m_waypoint_index;
+    u8  m_variant;
     u8  pad_396[0x2];
 
-    daObjRotateUpdownLift_c *mPlatform0;
-    daObjRotateUpdownLift_c *mPlatform1;
-    u8  mIsDead;
+    daObjRotateUpdownLift_c *m_platform0;
+    daObjRotateUpdownLift_c *m_platform1;
+    u8  m_is_dead;
     u8  pad_3a1[0x1];
-    s16 mPitchBase;
-    s16 mPitchStep;
+    s16 m_pitch_base;
+    s16 m_pitch_step;
     u8  pad_3a6[0x2];
 
     virtual ~daObjRotateUpdownLift_c();
 
-    virtual void Kill();
+    virtual void kill();
 
     int Behavior();
-    int CleanupResources();
-    int InitResources();
+    int cleanup_resources();
+    int init_resources();
     int Render();
 
-    void ResetToHome();
-    void UpdateShadowAndClip();
-    void WriteModelMatrix();
+    void reset_to_home();
+    void update_shadow_and_clip();
+    void write_model_matrix();
 
-    void OnHitByMegaChar(daPly_c &player);
+    void on_hit_by_mega_char(daPly_c &player);
 };
 
-typedef char daObjRotateUpdownLift_c_size_must_be_0x3a8[sizeof(daObjRotateUpdownLift_c) == 0x3a8 ? 1 : -1];
+typedef char DaObjRotateUpdownLiftCSizeMustBe0x3a8[sizeof(daObjRotateUpdownLift_c) == 0x3a8 ? 1 : -1];
 
 #endif

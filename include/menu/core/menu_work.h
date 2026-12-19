@@ -80,14 +80,14 @@ typedef struct Ov007Work {
     int frameCount;
     struct Ov007MenuState *states[3];
 
-    int pendingChoice;
+    int pending_choice;
 
-    int choiceReady;
+    int choice_ready;
 
-    int pendingCapture;
-    int pendingBgMode;
-    int transitionMode;
-    int cameraPreset;
+    int pending_capture;
+    int pending_bg_mode;
+    int transition_mode;
+    int camera_preset;
     struct Ov007Settings *settings;
 
     int (*callback)(int id);
@@ -95,43 +95,43 @@ typedef struct Ov007Work {
     struct Ov007Camera *cameras[2];
 
     struct Ov007Light *lights[2];
-    struct Ov007MenuState *paletteState;
+    struct Ov007MenuState *palette_state;
 
-    struct Ov007PaletteBuf *paletteBufs[MENU_PALETTE_BUF_COUNT];
+    struct Ov007PaletteBuf *palette_bufs[MENU_PALETTE_BUF_COUNT];
 
     struct Ov007Touch *touch;
     struct Ov007Pad *pad;
 
-    int selectedSlot;
-    int targetSlot;
+    int selected_slot;
+    int target_slot;
 
-    int recordBoardAlt;
-    int tweenOut[2];
+    int record_board_alt;
+    int tween_out[2];
     struct Ov007Tween *tweens[2];
     struct Ov007Display *display;
     struct Ov007Texture *textures[MENU_TEXTURE_COUNT];
-    struct Ov007ItemNode *itemNodes[MENU_ITEM_NODE_COUNT];
-    struct Ov007LayerSlot *layerSlots[MENU_LAYER_SLOT_COUNT];
+    struct Ov007ItemNode *item_nodes[MENU_ITEM_NODE_COUNT];
+    struct Ov007LayerSlot *layer_slots[MENU_LAYER_SLOT_COUNT];
 
-    int modelReady;
+    int model_ready;
 
-    int figureIndex;
+    int figure_index;
 
-    int nextFigureIndex;
+    int next_figure_index;
     struct Ov007Model *model;
 
-    int modelGrowth;
+    int model_growth;
 
     u8 strokeStage[MENU_NUM_FIGURES];
     u8 pad_0fe[2];
     struct Ov007Figure *figure;
-    struct Ov007Figure *altFigure;
+    struct Ov007Figure *alt_figure;
 
-    struct Ov007Sprite *screenSprites[MENU_NUM_SCREEN_SPRITES];
-    struct Ov007ItemView *itemViews[MENU_ITEM_VIEW_COUNT];
+    struct Ov007Sprite *screen_sprites[MENU_NUM_SCREEN_SPRITES];
+    struct Ov007ItemView *item_views[MENU_ITEM_VIEW_COUNT];
 
-    struct Ov007Sprite *numberSprites[3];
-    int chosenItemId;
+    struct Ov007Sprite *number_sprites[3];
+    int chosen_item_id;
 
     int pad_184;
 } Ov007Work;
@@ -239,8 +239,8 @@ enum MenuCommand {
     MENU_CMD_SAVE_MINIGAME_DATA = 23
 };
 
-typedef char Ov007Work_size_must_be_0x188[sizeof(Ov007Work) == 0x188 ? 1 : -1];
+typedef char Ov007WorkSizeMustBe0x188[sizeof(Ov007Work) == 0x188 ? 1 : -1];
 
-extern Ov007Work *gMenuWork;
+extern Ov007Work *g_menu_work;
 
 #endif

@@ -13,10 +13,10 @@
 
 #define SNOWBALL_POS_SHIFT 3
 
-extern ModelFile gSnowBallModelFile;
-extern daSnowball_StateRec sSnowballState;
+extern ModelFile g_snow_ball_model_file;
+extern DaSnowballStateRec s_snowball_state;
 
-void PlayBank3SoundAtPosition(unsigned int a0, const Vector3 *a1);
+void play_bank3_sound_at_position(unsigned int a0, const Vector3 *a1);
 
 daSnowball_c::~daSnowball_c() {}
 
@@ -33,43 +33,43 @@ enum {
     SNOWBALL_CC_VULN = 0x40010
 };
 
-enum { SNOWBALL_HIT_BIT_0x10 = 0x10, SNOWBALL_HIT_BIT_0x40000 = 0x40000 };
+enum { snowball_hit_bit_0x_10 = 0x10, snowball_hit_bit_0x_40000 = 0x40000 };
 
-void daSnowball_c::HandleContact() {
+void daSnowball_c::handle_contact() {
     dActor_c *other;
     int flags;
-    unsigned int id = mdCcAc_c.otherOwner;
+    unsigned int id = md_cc_ac_c.other_owner;
     if (id == 0)
         return;
-    other = dActor_c::FindWithID(id);
+    other = dActor_c::find_with_id(id);
     if (other == 0)
         return;
-    flags = mdCcAc_c.hitFlags;
-    if ((flags & SNOWBALL_HIT_BIT_0x10) || (flags & SNOWBALL_HIT_BIT_0x40000)) {
-        Particle::System::NewSimple(PTCL_SNOWBALL_BURST, mPos.x, mPos.y, mPos.z);
-        MarkForDestruction();
+    flags = md_cc_ac_c.hit_flags;
+    if ((flags & snowball_hit_bit_0x_10) || (flags & snowball_hit_bit_0x_40000)) {
+        Particle::System::new_simple(PTCL_SNOWBALL_BURST, m_pos.x, m_pos.y, m_pos.z);
+        mark_for_destruction();
         return;
     }
     {
         SnowballBool eq = (SnowballBool)(other->actorID == ACTOR_ID_PLAYER);
         if (eq != SNOWBALL_FALSE) {
             daPly_c *player = static_cast<daPly_c *>(other);
-            if (player->mIsVanish != 0)
+            if (player->m_is_vanish != 0)
                 return;
-            if (player->mIsMetal == 1) {
-                Particle::System::NewSimple(PTCL_SNOWBALL_BURST, mPos.x, mPos.y, mPos.z);
-                MarkForDestruction();
+            if (player->m_is_metal == 1) {
+                Particle::System::new_simple(PTCL_SNOWBALL_BURST, m_pos.x, m_pos.y, m_pos.z);
+                mark_for_destruction();
                 return;
             }
             {
                 Vector3 pos;
-                pos.x = mPos.x;
-                pos.y = mPos.y;
-                pos.z = mPos.z;
+                pos.x = m_pos.x;
+                pos.y = m_pos.y;
+                pos.z = m_pos.z;
                 player->Hurt(pos, 1, FX32_CONST(12), 1, 0, 1);
-                PlayBank3SoundAtPosition(SND3_SNOWBALL_BURST, &mCamSpacePos);
-                Particle::System::NewSimple(PTCL_SNOWBALL_BURST, mPos.x, mPos.y, mPos.z);
-                MarkForDestruction();
+                play_bank3_sound_at_position(SND3_SNOWBALL_BURST, &m_cam_space_pos);
+                Particle::System::new_simple(PTCL_SNOWBALL_BURST, m_pos.x, m_pos.y, m_pos.z);
+                mark_for_destruction();
                 return;
             }
         }
@@ -77,108 +77,108 @@ void daSnowball_c::HandleContact() {
 }
 
 int daSnowball_c::State0() {
-    if (this->mReachedSpawnY == 0 && this->mTerminalVelocity == -FX32_CONST(60)) {
-        if (this->mSpawnPos.y > this->mPos.y) {
-            this->mSpeed.y = 0;
-            this->mVertAccel = 0;
-            this->mReachedSpawnY = 1;
+    if (this->m_reached_spawn_y == 0 && this->m_terminal_velocity == -FX32_CONST(60)) {
+        if (this->m_spawn_pos.y > this->m_pos.y) {
+            this->m_speed.y = 0;
+            this->m_vert_accel = 0;
+            this->m_reached_spawn_y = 1;
         }
     }
-    if (this->mStateTimer == 0 || mWithMeshClsn.IsOnGround() != 0) {
-        PlayBank3SoundAtPosition(SND3_SNOWBALL_BURST, &this->mCamSpacePos);
-        Particle::System::NewSimple(PTCL_SNOWBALL_BURST, this->mPos.x, this->mPos.y, this->mPos.z);
-        MarkForDestruction();
+    if (this->m_state_timer == 0 || m_with_mesh_clsn.is_on_ground() != 0) {
+        play_bank3_sound_at_position(SND3_SNOWBALL_BURST, &this->m_cam_space_pos);
+        Particle::System::new_simple(PTCL_SNOWBALL_BURST, this->m_pos.x, this->m_pos.y, this->m_pos.z);
+        mark_for_destruction();
     }
-    if (this->mSpeed.x != 0 || this->mSpeed.z != 0) {
-        HandleContact();
+    if (this->m_speed.x != 0 || this->m_speed.z != 0) {
+        handle_contact();
     }
     return 1;
 }
 
-int daSnowball_c::InitState0() {
-    this->mReachedSpawnY = 0;
-    this->mStateTimer = SNOWBALL_INIT_STATE0_STATE_TIMER_FRAMES;
+int daSnowball_c::init_state0() {
+    this->m_reached_spawn_y = 0;
+    this->m_state_timer = SNOWBALL_INIT_STATE0_STATE_TIMER_FRAMES;
     return 1;
 }
 
-int daSnowball_c::SetState(daSnowball_StateRec *p) {
-    mStateRec = p;
-    daSnowball_StateRec *q = mStateRec;
+int daSnowball_c::set_state(DaSnowballStateRec *p) {
+    m_state_rec = p;
+    DaSnowballStateRec *q = m_state_rec;
     if (q->enter == 0)
         return 1;
     return (this->*(q->enter))();
 }
 
-void daSnowball_c::UpdateModelMatrix() {
+void daSnowball_c::update_model_matrix() {
     Vector3 v;
-    Vec3_Asr(&v, &mPos, SNOWBALL_POS_SHIFT);
-    Matrix4x3_FromTranslation(&gScratchMtx, v.x, v.y, v.z);
-    Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);
-    mModel.mat4x3 = gScratchMtx;
+    vec3_asr(&v, &m_pos, SNOWBALL_POS_SHIFT);
+    matrix4_x3_from_translation(&g_scratch_mtx, v.x, v.y, v.z);
+    matrix4_x3_apply_in_place_to_rotation_xyz_ext(&g_scratch_mtx, m_angle.x, m_angle.y, m_angle.z);
+    m_model.mat4x3 = g_scratch_mtx;
 }
 
-int daSnowball_c::CleanupResources() {
-    gSnowBallModelFile.Release();
+int daSnowball_c::cleanup_resources() {
+    g_snow_ball_model_file.Release();
     return 1;
 }
 
-void daSnowball_c::OnPendingDestroy() {}
+void daSnowball_c::on_pending_destroy() {}
 
 int daSnowball_c::Render() {
-    mModel.Render(0);
+    m_model.Render(0);
     return 1;
 }
 
 int daSnowball_c::Behavior() {
-    DecIfAbove0_Short(&mStateTimer);
-    daSnowball_StateRec *rec = mStateRec;
+    dec_if_above0_short(&m_state_timer);
+    DaSnowballStateRec *rec = m_state_rec;
     if (rec->update != 0)
         (this->*(rec->update))();
-    int v = mSpeed.y + mVertAccel;
-    int hi = mTerminalVelocity;
+    int v = m_speed.y + m_vert_accel;
+    int hi = m_terminal_velocity;
     if (v >= hi)
         hi = v;
-    int speedZ = mSpeed.z;
-    mSpeed.y = hi;
-    mSpeed.z = speedZ;
-    UpdatePosWithOnlySpeed(&mdCcAc_c);
-    UpdateWMClsn(mWithMeshClsn, 0);
-    mAngle.y = mPrevAngle.y;
-    UpdateModelMatrix();
-    mdCcAc_c.Clear();
-    daPly_c *player = ClosestPlayer();
-    if (player != 0 && player->mIsVanish == 0)
-        mdCcAc_c.Update();
+    int speed_z = m_speed.z;
+    m_speed.y = hi;
+    m_speed.z = speed_z;
+    update_pos_with_only_speed(&md_cc_ac_c);
+    update_wm_clsn(m_with_mesh_clsn, 0);
+    m_angle.y = m_prev_angle.y;
+    update_model_matrix();
+    md_cc_ac_c.clear();
+    daPly_c *player = closest_player();
+    if (player != 0 && player->m_is_vanish == 0)
+        md_cc_ac_c.Update();
     return 1;
 }
 
-int daSnowball_c::InitResources() {
-    BMD_File *file = dExtSimpleModel_c::LoadFile(gSnowBallModelFile);
-    if (mModel.SetFile(file, 1, -1) == 0)
+int daSnowball_c::init_resources() {
+    BMDFile *file = dExtSimpleModel_c::load_file(g_snow_ball_model_file);
+    if (m_model.set_file(file, 1, -1) == 0)
         return 0;
 
-    mShadowModel.InitCylinder();
+    m_shadow_model.init_cylinder();
 
-    mVertAccel = -FX32_CONST(2);
-    mTerminalVelocity = -FX32_CONST(60);
-    mdCcAc_c.Init(this, FX32_CONST(30), FX32_CONST(30), SNOWBALL_CC_FLAGS, SNOWBALL_CC_VULN);
+    m_vert_accel = -FX32_CONST(2);
+    m_terminal_velocity = -FX32_CONST(60);
+    md_cc_ac_c.Init(this, FX32_CONST(30), FX32_CONST(30), SNOWBALL_CC_FLAGS, SNOWBALL_CC_VULN);
 
-    mSpawnPos.x = mPos.x;
-    mSpawnPos.y = mPos.y;
-    mSpawnPos.z = mPos.z;
-    mPos.y += FX32_CONST(50);
-    mAngle.y = mPrevAngle.y;
-    mWithMeshClsn.Init(this, FX32_CONST(20), FX32_CONST(20), 0, 0);
+    m_spawn_pos.x = m_pos.x;
+    m_spawn_pos.y = m_pos.y;
+    m_spawn_pos.z = m_pos.z;
+    m_pos.y += FX32_CONST(50);
+    m_angle.y = m_prev_angle.y;
+    m_with_mesh_clsn.Init(this, FX32_CONST(20), FX32_CONST(20), 0, 0);
 
-    SetState(&sSnowballState);
+    set_state(&s_snowball_state);
     return 1;
 }
 
-daSnowball_c *daSnowball_c_classInit() {
+daSnowball_c *da_snowball_c_class_init() {
     return new daSnowball_c();
 }
 
-daSnowball_StateRec sSnowballState = {
-    &daSnowball_c::InitState0,
+DaSnowballStateRec s_snowball_state = {
+    &daSnowball_c::init_state0,
     &daSnowball_c::State0,
 };

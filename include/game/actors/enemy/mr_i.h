@@ -12,58 +12,58 @@ struct daEykn_c : dActor_c {
     struct State;
 #endif
 
-    dExtAnmModel_c mAnmModel;
+    dExtAnmModel_c m_anm_model;
 
-    dExtAnmTexPat_c mTextureSequence;
+    dExtAnmTexPat_c m_texture_sequence;
 
-    dExtShadowModel_c mShadowModel;
+    dExtShadowModel_c m_shadow_model;
 
-    dCcAcPos_c mdCcAcPos_c;
-    Matrix4x3 mShadowMat;
-    const State *mState;
+    dCcAcPos_c md_cc_ac_pos_c;
+    Matrix4x3 m_shadow_mat;
+    const State *m_state;
     s32 mStateID;
-    daPly_c *mTarget;
+    daPly_c *m_target;
 
-    s32 mScale;
-    s32 mCircleAngle;
-    s32 mDeathSpinAngle;
-    s32 mWobbleAmp;
-    s32 mShadowHeight;
+    s32 m_scale;
+    s32 m_circle_angle;
+    s32 m_death_spin_angle;
+    s32 m_wobble_amp;
+    s32 m_shadow_height;
     u32 mParticleID0;
     u32 mParticleID1;
-    s16 mTurnRefAngleY;
-    s16 mDeathSpinSpeed;
-    u16 mWobblePhase;
-    u8  mUnusedTimer;
-    u8  mShotTimer;
-    u8  mSubState;
-    u8  mSubTimer;
-    u8  mCircleTimer;
-    s8  mStarTrackID;
+    s16 m_turn_ref_angle_y;
+    s16 m_death_spin_speed;
+    u16 m_wobble_phase;
+    u8  m_unused_timer;
+    u8  m_shot_timer;
+    u8  m_sub_state;
+    u8  m_sub_timer;
+    u8  m_circle_timer;
+    s8  m_star_track_id;
 #ifdef __cplusplus
     virtual ~daEykn_c();
-    virtual s32 InitResources();
-    virtual s32 CleanupResources();
+    virtual s32 init_resources();
+    virtual s32 cleanup_resources();
     virtual s32 Behavior();
     virtual s32 Render();
-    virtual void OnPendingDestroy();
+    virtual void on_pending_destroy();
 
-    int  UpdateCircling();
-    int  UpdateEyeAnim();
-    void ResetEyeAnim();
-    int  StartEyeAnim();
-    void LookForPlayer();
-    void CheckAttacks();
-    void UpdateModelTransform();
-    int  St_Die_Main();
-    int  St_Die_Init();
-    int  St_Attack_Main();
-    int  St_Attack_Init();
-    int  St_Wait_Main();
-    int  St_Wait_Init();
-    void RunState();
-    void RunStateInit();
-    void SetState(int state);
+    int  update_circling();
+    int  update_eye_anim();
+    void reset_eye_anim();
+    int  start_eye_anim();
+    void look_for_player();
+    void check_attacks();
+    void update_model_transform();
+    int  st_die_main();
+    int  st_die_init();
+    int  st_attack_main();
+    int  st_attack_init();
+    int  st_wait_main();
+    int  st_wait_init();
+    void run_state();
+    void run_state_init();
+    void set_state(int state);
 
     typedef int (daEykn_c::*StateFunc)();
     struct State {
@@ -73,6 +73,6 @@ struct daEykn_c : dActor_c {
 #endif
 };
 
-typedef char daEykn_c_size_must_be_0x218[sizeof(struct daEykn_c) == 0x218 ? 1 : -1];
+typedef char DaEyknCSizeMustBe0x218[sizeof(struct daEykn_c) == 0x218 ? 1 : -1];
 
 #endif

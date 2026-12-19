@@ -7,7 +7,7 @@ extern "C" {
 
 typedef struct Ov007BinFileHeader {
     char pad_00[0xe];
-    unsigned short dataBlocks;
+    unsigned short data_blocks;
 } Ov007BinFileHeader;
 
 typedef struct Ov007BinBlockHeader {
@@ -18,12 +18,12 @@ typedef struct Ov007BinBlockHeader {
 typedef struct Ov007BinFile {
     Ov007BinFileHeader *header;
     Ov007BinBlockHeader *blocks[16];
-    void *blockData[16];
+    void *block_data[16];
 } Ov007BinFile;
 
-typedef char Ov007BinFile_size_must_be_0x84[sizeof(Ov007BinFile) == 0x84 ? 1 : -1];
+typedef char Ov007BinFileSizeMustBe0x84[sizeof(Ov007BinFile) == 0x84 ? 1 : -1];
 
-void BinFile_Index(Ov007BinFile *binFile, int file);
+void bin_file_index(Ov007BinFile *bin_file, int file);
 
 #ifdef __cplusplus
 }

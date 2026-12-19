@@ -1,4 +1,4 @@
-enum d_a_obj_km1_ukishima_AssetId {
+enum DAObjKm1UkishimaAssetId {
     ASSET_KM1_UKISHIMA_BMD = 0x0659,
     ASSET_KM1_UKISHIMA_KCL = 0x065a
 };
@@ -14,67 +14,67 @@ enum d_a_obj_km1_ukishima_AssetId {
 
 #define OBJ_KM1_UKISHIMA_CLSN_SCALE 0x199
 
-struct KCL_File;
-struct CLPS_Block;
+struct KCLFile;
+struct CLPSBlock;
 
-extern ClsnFile gKm1UkishimaCollisionFile;
-extern ModelFile gKm1UkishimaModelFile;
+extern ClsnFile g_km1_ukishima_collision_file;
+extern ModelFile g_km1_ukishima_model_file;
 
-extern CLPS_Block sObjKm1UkishimaClps;
+extern CLPSBlock s_obj_km1_ukishima_clps;
 
-daObjKm1_Ukishima_c *daObjKm1_Ukishima_c_classInit() {
+daObjKm1_Ukishima_c *da_obj_km1_ukishima_c_class_init() {
     return new daObjKm1_Ukishima_c();
 }
 
-s32 daObjKm1_Ukishima_c::InitResources() {
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(gKm1UkishimaModelFile), 1, -1);
-    UpdateModelPosAndRotY();
-    UpdateClsnPosAndRot();
+s32 daObjKm1_Ukishima_c::init_resources() {
+    m_model.set_file(dExtSimpleModel_c::load_file(g_km1_ukishima_model_file), 1, -1);
+    update_model_pos_and_rot_y();
+    update_clsn_pos_and_rot();
 
-    KCL_File *kcl = dBgW_Kc::LoadFile(gKm1UkishimaCollisionFile);
-    mMeshCollider.SetFile(kcl, mClsnMat, OBJ_KM1_UKISHIMA_CLSN_SCALE, mAngle.y, sObjKm1UkishimaClps);
+    KCLFile *kcl = dBgW_Kc::load_file(g_km1_ukishima_collision_file);
+    m_mesh_collider.set_file(kcl, m_clsn_mat, OBJ_KM1_UKISHIMA_CLSN_SCALE, m_angle.y, s_obj_km1_ukishima_clps);
 
-    mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithVelocity);
+    m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_with_velocity);
 
-    mPrevAngle.y = mAngle.y;
-    mHorzSpeed = FX32_CONST(10);
-    mTurnTimer = OBJ_KM1_UKISHIMA_INIT_RESOURCES_TURN_TIMER_FRAMES;
+    m_prev_angle.y = m_angle.y;
+    m_horz_speed = FX32_CONST(10);
+    m_turn_timer = OBJ_KM1_UKISHIMA_INIT_RESOURCES_TURN_TIMER_FRAMES;
     return 1;
 }
 
 s32 daObjKm1_Ukishima_c::Behavior() {
-    if (!DecIfAbove0_Byte(&mTurnTimer)) {
-        mTurnTimer = OBJ_KM1_UKISHIMA_BEHAVIOR_TURN_TIMER_FRAMES;
+    if (!dec_if_above0_byte(&m_turn_timer)) {
+        m_turn_timer = OBJ_KM1_UKISHIMA_BEHAVIOR_TURN_TIMER_FRAMES;
 
-        mPrevAngle.y += DEG(90);
+        m_prev_angle.y += DEG(90);
     }
 
-    UpdatePos(0);
-    UpdateModelPosAndRotY();
-    if (IsClsnInRange(0, 0))
-        UpdateClsnPosAndRot();
+    update_pos(0);
+    update_model_pos_and_rot_y();
+    if (is_clsn_in_range(0, 0))
+        update_clsn_pos_and_rot();
 
     return 1;
 }
 
 s32 daObjKm1_Ukishima_c::Render() {
-    mModel.Render(0);
+    m_model.Render(0);
     return 1;
 }
 
-s32 daObjKm1_Ukishima_c::CleanupResources() {
-    if (mMeshCollider.IsEnabled())
-        mMeshCollider.Disable();
+s32 daObjKm1_Ukishima_c::cleanup_resources() {
+    if (m_mesh_collider.is_enabled())
+        m_mesh_collider.disable();
 
-    gKm1UkishimaModelFile.Release();
-    gKm1UkishimaCollisionFile.Release();
+    g_km1_ukishima_model_file.Release();
+    g_km1_ukishima_collision_file.Release();
     return 1;
 }
 
-ModelFile gKm1UkishimaModelFile(ASSET_KM1_UKISHIMA_BMD);
-ClsnFile gKm1UkishimaCollisionFile(ASSET_KM1_UKISHIMA_KCL);
+ModelFile g_km1_ukishima_model_file(ASSET_KM1_UKISHIMA_BMD);
+ClsnFile g_km1_ukishima_collision_file(ASSET_KM1_UKISHIMA_KCL);
 
-extern "C" SpawnInfo<daObjKm1_Ukishima_c> g_profile_KM1_UKISHIMA = {daObjKm1_Ukishima_c_classInit,
+extern "C" SpawnInfo<daObjKm1_Ukishima_c> g_profile_km1_ukishima = {da_obj_km1_ukishima_c_class_init,
                                                                     135,
                                                                     176,
                                                                     0x00000002,

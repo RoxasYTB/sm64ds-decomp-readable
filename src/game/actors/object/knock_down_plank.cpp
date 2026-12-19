@@ -1,4 +1,4 @@
-enum daObjBk_Botaosi_c_AssetId { ASSET_BK_BOTAOSI_BMD = 0x0589, ASSET_BK_BOTAOSI_KCL = 0x058a };
+enum DaObjBkBotaosiCAssetId { ASSET_BK_BOTAOSI_BMD = 0x0589, ASSET_BK_BOTAOSI_KCL = 0x058a };
 
 #pragma defer_codegen off
 
@@ -26,74 +26,74 @@ enum daObjBk_Botaosi_c_AssetId { ASSET_BK_BOTAOSI_BMD = 0x0589, ASSET_BK_BOTAOSI
 #define STATE_FALL 2
 #define STATE_FALLEN 3
 
-extern ClsnFile gBkBotaosiCollisionFile;
-extern ModelFile gBkBotaosiModelFile;
-extern struct CLPS_Block sObjBkBotaosiClps;
+extern ClsnFile g_bk_botaosi_collision_file;
+extern ModelFile g_bk_botaosi_model_file;
+extern struct CLPSBlock s_obj_bk_botaosi_clps;
 
-extern s8 gCurrentSublevel;
-extern u8 gCurrentStarId;
+extern s8 g_current_sublevel;
+extern u8 g_current_star_id;
 
 extern "C" {
 int AngleDiff(int a, int b);
 }
-int IsStarCollectedInCurLevel(int starID);
+int is_star_collected_in_cur_level(int star_id);
 
 daObjBk_Botaosi_c::~daObjBk_Botaosi_c() {}
 
-void daObjBk_Botaosi_c::OnHitByMegaChar(daPly_c &player) {
-    if (mState >= STATE_FALL)
+void daObjBk_Botaosi_c::on_hit_by_mega_char(daPly_c &player) {
+    if (m_state >= STATE_FALL)
         return;
-    player.IncMegaKillCount();
-    mState = STATE_FALL;
-    mWobbleTimer = OBJ_BK_BOTAOSI_ON_HIT_BY_MEGA_CHAR_WOBBLE_TIMER_FRAMES;
+    player.inc_mega_kill_count();
+    m_state = STATE_FALL;
+    m_wobble_timer = OBJ_BK_BOTAOSI_ON_HIT_BY_MEGA_CHAR_WOBBLE_TIMER_FRAMES;
 }
 
 #pragma long_calls on
-void daObjBk_Botaosi_c::OnKicked(dActor_c &other) {
-    HandleHit(&other);
+void daObjBk_Botaosi_c::on_kicked(dActor_c &other) {
+    handle_hit(&other);
 }
 #pragma long_calls off
 
 #pragma long_calls on
-void daObjBk_Botaosi_c::OnAttacked2(dActor_c &other) {
-    HandleHit(&other);
+void daObjBk_Botaosi_c::on_attacked2(dActor_c &other) {
+    handle_hit(&other);
 }
 #pragma long_calls off
 
-void daObjBk_Botaosi_c::HandleHit(dActor_c *other) {
+void daObjBk_Botaosi_c::handle_hit(dActor_c *other) {
     int diff;
     s16 angle;
 
-    if (mState >= STATE_FALL)
+    if (m_state >= STATE_FALL)
         return;
-    if (mState == STATE_STAND)
-        mState++;
+    if (m_state == STATE_STAND)
+        m_state++;
 
-    angle = Vec3_HorzAngle(&mPos, &other->mPos);
-    diff = AngleDiff(angle, mAngle.y);
+    angle = vec3_horz_angle(&m_pos, &other->m_pos);
+    diff = AngleDiff(angle, m_angle.y);
     if (diff < DEG(45)) {
-        mKnockDir = -1;
+        m_knock_dir = -1;
     } else {
         if (diff < DEG(45)) {
         } else if (diff < DEG(135)) {
             return;
         }
-        mKnockDir = 1;
+        m_knock_dir = 1;
     }
 
-    if (mState == STATE_WOBBLE) {
-        if (mWobbleTimer >= OBJ_BK_BOTAOSI_HANDLE_HIT_WOBBLE_TIMER_FRAMES_LIMIT) {
-            if (other->mPos.y > mPos.y + FX32_CONST(100))
-                mState++;
+    if (m_state == STATE_WOBBLE) {
+        if (m_wobble_timer >= OBJ_BK_BOTAOSI_HANDLE_HIT_WOBBLE_TIMER_FRAMES_LIMIT) {
+            if (other->m_pos.y > m_pos.y + FX32_CONST(100))
+                m_state++;
         }
     }
-    mWobbleTimer = OBJ_BK_BOTAOSI_HANDLE_HIT_WOBBLE_TIMER_FRAMES;
+    m_wobble_timer = OBJ_BK_BOTAOSI_HANDLE_HIT_WOBBLE_TIMER_FRAMES;
 }
 
-void daObjBk_Botaosi_c::UpdateShadow() {
+void daObjBk_Botaosi_c::update_shadow() {
     u16 yaw;
     int lean = 0;
-    int sine = FX_SinIdx((u16)mAngle.x >> 4);
+    int sine = FX_SinIdx((u16)m_angle.x >> 4);
     int tilt = FX_MUL(sine, FX32_CONST(2000));
     yaw = DEG(180);
     if (tilt <= 0) {
@@ -101,100 +101,100 @@ void daObjBk_Botaosi_c::UpdateShadow() {
         tilt = -tilt;
     }
     lean = lean + tilt;
-    Matrix4x3_FromRotationY(&mShadowMat, (s16)(mAngle.y + yaw));
+    matrix4_x3_from_rotation_y(&m_shadow_mat, (s16)(m_angle.y + yaw));
     {
-        int front = mFrontPos.x;
-        int cosine = FX_CosIdx((u16)(s16)(mAngle.y + yaw) >> 4);
-        mShadowMat.t.x = (front + FX_MUL(cosine, (lean >> 1))) >> 3;
+        int front = m_front_pos.x;
+        int cosine = FX_CosIdx((u16)(s16)(m_angle.y + yaw) >> 4);
+        m_shadow_mat.t.x = (front + FX_MUL(cosine, (lean >> 1))) >> 3;
     }
-    mShadowMat.t.y = mFrontPos.y >> 3;
+    m_shadow_mat.t.y = m_front_pos.y >> 3;
     {
-        int front = mFrontPos.z;
-        int sine2 = FX_SinIdx((u16)(s16)(mAngle.y + yaw) >> 4);
-        mShadowMat.t.z = (front + FX_MUL(sine2, (lean >> 1))) >> 3;
+        int front = m_front_pos.z;
+        int sine2 = FX_SinIdx((u16)(s16)(m_angle.y + yaw) >> 4);
+        m_shadow_mat.t.z = (front + FX_MUL(sine2, (lean >> 1))) >> 3;
     }
-    if (mState >= STATE_FALL)
-        mShadowMat.t.y = mFrontFloorY >> 3;
-    DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(200), FX32_CONST(300), lean, OBJ_BK_BOTAOSI_SHADOW_ALPHA);
+    if (m_state >= STATE_FALL)
+        m_shadow_mat.t.y = m_front_floor_y >> 3;
+    drop_shadow_scale_xyz(m_shadow_model, m_shadow_mat, FX32_CONST(200), FX32_CONST(300), lean, OBJ_BK_BOTAOSI_SHADOW_ALPHA);
 }
 
-void daObjBk_Botaosi_c::UpdateModelMatrix() {
-    Matrix4x3_FromRotationXYZExt(&mModel.mat4x3, mAngle.x, mAngle.y, mAngle.z);
-    mModel.mat4x3.t.x = mPos.x >> 3;
-    mModel.mat4x3.t.y = mPos.y >> 3;
-    mModel.mat4x3.t.z = mPos.z >> 3;
+void daObjBk_Botaosi_c::update_model_matrix() {
+    matrix4_x3_from_rotation_xyz_ext(&m_model.mat4x3, m_angle.x, m_angle.y, m_angle.z);
+    m_model.mat4x3.t.x = m_pos.x >> 3;
+    m_model.mat4x3.t.y = m_pos.y >> 3;
+    m_model.mat4x3.t.z = m_pos.z >> 3;
 }
 
-int daObjBk_Botaosi_c::CleanupResources() {
-    if (mMeshCollider.IsEnabled())
-        mMeshCollider.Disable();
+int daObjBk_Botaosi_c::cleanup_resources() {
+    if (m_mesh_collider.is_enabled())
+        m_mesh_collider.disable();
 
-    gBkBotaosiModelFile.Release();
-    gBkBotaosiCollisionFile.Release();
+    g_bk_botaosi_model_file.Release();
+    g_bk_botaosi_collision_file.Release();
     return 1;
 }
 
 int daObjBk_Botaosi_c::Render() {
-    mModel.Render(0);
+    m_model.Render(0);
     return 1;
 }
 
 int daObjBk_Botaosi_c::Behavior() {
-    switch (mState) {
+    switch (m_state) {
     case STATE_STAND:
         break;
     case STATE_WOBBLE: {
-        unsigned short ang = mWobbleAng;
+        unsigned short ang = m_wobble_ang;
         int s = FX_SinIdx(ang >> 4);
-        int amp = mKnockDir;
+        int amp = m_knock_dir;
         int prod = amp * s;
-        int d = FX_MUL(prod, mWobbleTimer);
-        mAngle.x = d;
-        if (mWobbleTimer <= 0) {
-            mAngle.x = 0;
-            mWobbleAng = 0;
-            mState = STATE_STAND;
+        int d = FX_MUL(prod, m_wobble_timer);
+        m_angle.x = d;
+        if (m_wobble_timer <= 0) {
+            m_angle.x = 0;
+            m_wobble_ang = 0;
+            m_state = STATE_STAND;
         } else {
-            mWobbleTimer -= 8;
+            m_wobble_timer -= 8;
         }
-        mWobbleAng += DEG(5.625);
+        m_wobble_ang += DEG(5.625);
         break;
     }
     case STATE_FALL: {
-        int amt = mKnockDir << 0x17;
-        mFallAngVel += amt >> 16;
-        mAngle.x += mFallAngVel;
-        if (mKnockDir == -1) {
-            if (mAngle.x < -DEG(90)) {
-                mAngle.x = -DEG(90);
-                mFallAngVel = 0;
-                mState++;
+        int amt = m_knock_dir << 0x17;
+        m_fall_ang_vel += amt >> 16;
+        m_angle.x += m_fall_ang_vel;
+        if (m_knock_dir == -1) {
+            if (m_angle.x < -DEG(90)) {
+                m_angle.x = -DEG(90);
+                m_fall_ang_vel = 0;
+                m_state++;
 
                 Vector3 pos;
-                pos.x = mPos.x;
-                pos.y = mPos.y;
-                pos.z = mPos.z;
-                Earthquake(pos, FX32_CONST(8192));
-                Sound::PlayBank3(NCS_SE_SCT_WALL_HIT, mCamSpacePos);
+                pos.x = m_pos.x;
+                pos.y = m_pos.y;
+                pos.z = m_pos.z;
+                earthquake(pos, FX32_CONST(8192));
+                Sound::play_bank3(NCS_SE_SCT_WALL_HIT, m_cam_space_pos);
             }
         } else {
-            mJumpSpeed += FX32_CONST(2);
-            mPos.y += mJumpSpeed;
-            int limit = mOriginalPosY + FX32_CONST(70);
-            if (mPos.y > limit) {
-                mPos.y = limit;
+            m_jump_speed += FX32_CONST(2);
+            m_pos.y += m_jump_speed;
+            int limit = m_original_pos_y + FX32_CONST(70);
+            if (m_pos.y > limit) {
+                m_pos.y = limit;
             }
-            if (mAngle.x > DEG(90)) {
-                mAngle.x = DEG(90);
-                mFallAngVel = 0;
-                mState++;
+            if (m_angle.x > DEG(90)) {
+                m_angle.x = DEG(90);
+                m_fall_ang_vel = 0;
+                m_state++;
 
                 Vector3 pos;
-                pos.x = mPos.x;
-                pos.y = mPos.y;
-                pos.z = mPos.z;
-                Earthquake(pos, FX32_CONST(8192));
-                Sound::PlayBank3(NCS_SE_SCT_WALL_HIT, mCamSpacePos);
+                pos.x = m_pos.x;
+                pos.y = m_pos.y;
+                pos.z = m_pos.z;
+                earthquake(pos, FX32_CONST(8192));
+                Sound::play_bank3(NCS_SE_SCT_WALL_HIT, m_cam_space_pos);
             }
         }
         break;
@@ -205,25 +205,25 @@ int daObjBk_Botaosi_c::Behavior() {
         break;
     }
 
-    UpdateModelMatrix();
-    if (IsClsnInRange(0, 0))
-        UpdateClsnPosAndRot();
-    UpdateShadow();
+    update_model_matrix();
+    if (is_clsn_in_range(0, 0))
+        update_clsn_pos_and_rot();
+    update_shadow();
     return 1;
 }
 
-int daObjBk_Botaosi_c::InitResources() {
+int daObjBk_Botaosi_c::init_resources() {
     Vector3 a, b, c, d;
     int one;
 
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(gBkBotaosiModelFile), 1, -1);
-    mShadowModel.InitCuboid();
-    UpdateModelMatrix();
-    UpdateClsnPosAndRot();
-    mMeshCollider.SetFile(dBgW_Kc::LoadFile(gBkBotaosiCollisionFile), mClsnMat, FX32_CONST(1.0), mAngle.y,
-                          sObjBkBotaosiClps);
+    m_model.set_file(dExtSimpleModel_c::load_file(g_bk_botaosi_model_file), 1, -1);
+    m_shadow_model.init_cuboid();
+    update_model_matrix();
+    update_clsn_pos_and_rot();
+    m_mesh_collider.set_file(dBgW_Kc::load_file(g_bk_botaosi_collision_file), m_clsn_mat, FX32_CONST(1.0), m_angle.y,
+                          s_obj_bk_botaosi_clps);
 
-    mAngle.y += DEG(180);
+    m_angle.y += DEG(180);
     a.x = 0;
     a.y = 0;
     a.z = -FX32_CONST(250);
@@ -231,16 +231,16 @@ int daObjBk_Botaosi_c::InitResources() {
     b.y = 0;
     b.z = 0;
 
-    Matrix4x3_FromRotationY(&gScratchMtx, mAngle.y);
-    MTX_MultVec43(&a, &gScratchMtx, &b);
-    Vec3_Add(&c, &b, &mPos);
+    matrix4_x3_from_rotation_y(&g_scratch_mtx, m_angle.y);
+    MTX_MultVec43(&a, &g_scratch_mtx, &b);
+    vec3_add(&c, &b, &m_pos);
     c.y += FX32_CONST(20);
 
     dBgCh_Gnd gnd;
-    gnd.SetObjAndPos(c, 0);
-    mFrontFloorY = c.y;
-    if (gnd.DetectClsn() != 0)
-        mFrontFloorY = gnd.clsnY;
+    gnd.set_obj_and_pos(c, 0);
+    m_front_floor_y = c.y;
+    if (gnd.detect_clsn() != 0)
+        m_front_floor_y = gnd.clsn_y;
 
     a.x = 0;
     a.y = 0;
@@ -249,27 +249,27 @@ int daObjBk_Botaosi_c::InitResources() {
     b.y = 0;
     b.z = 0;
 
-    Matrix4x3_FromRotationY(&gScratchMtx, mAngle.y);
-    MTX_MultVec43(&a, &gScratchMtx, &b);
-    Vec3_Add(&d, &b, &mPos);
+    matrix4_x3_from_rotation_y(&g_scratch_mtx, m_angle.y);
+    MTX_MultVec43(&a, &g_scratch_mtx, &b);
+    vec3_add(&d, &b, &m_pos);
 
     one = 1;
-    mFrontPos.x = d.x;
-    mFrontPos.y = d.y;
-    mFrontPos.z = d.z;
-    mOriginalPosY = mPos.y;
-    mKnockDir = one;
+    m_front_pos.x = d.x;
+    m_front_pos.y = d.y;
+    m_front_pos.z = d.z;
+    m_original_pos_y = m_pos.y;
+    m_knock_dir = one;
 
-    if (gCurrentSublevel == SUBLEVEL_BATTAN_KING_MAP && (gCurrentStarId == 1 || IsStarCollectedInCurLevel(one) == 0) &&
-        mPos.y >= FX32_CONST(3500)) {
+    if (g_current_sublevel == SUBLEVEL_BATTAN_KING_MAP && (g_current_star_id == 1 || is_star_collected_in_cur_level(one) == 0) &&
+        m_pos.y >= FX32_CONST(3500)) {
         return 0;
     }
     return 1;
 }
 
-daObjBk_Botaosi_c *daObjBk_Botaosi_c_classInit() {
+daObjBk_Botaosi_c *da_obj_bk_botaosi_c_class_init() {
     return new daObjBk_Botaosi_c();
 }
 
-ModelFile gBkBotaosiModelFile(ASSET_BK_BOTAOSI_BMD);
-ClsnFile gBkBotaosiCollisionFile(ASSET_BK_BOTAOSI_KCL);
+ModelFile g_bk_botaosi_model_file(ASSET_BK_BOTAOSI_BMD);
+ClsnFile g_bk_botaosi_collision_file(ASSET_BK_BOTAOSI_KCL);

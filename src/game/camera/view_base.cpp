@@ -1,27 +1,27 @@
 #include "game/camera/view_base.h"
 
-void CopyToViewMat(const Matrix4x3 *mat);
+void copy_to_view_mat(const Matrix4x3 *mat);
 
-int gRunningKuppaScript;
-u8 *gSavedKuppaScript;
-void ClearKuppaScripts(void)
+int g_running_kuppa_script;
+u8 *g_saved_kuppa_script;
+void clear_kuppa_scripts(void)
 {
-    gRunningKuppaScript = 0;
-    gSavedKuppaScript = 0;
+    g_running_kuppa_script = 0;
+    g_saved_kuppa_script = 0;
 }
 
 s32 dView_c::Render()
 {
-    CopyToViewMat(&viewMat);
+    copy_to_view_mat(&view_mat);
     return 1;
 }
 
-void dView_c_EmitDeletingDestructor(dView_c *view)
+void d_view_c_emit_deleting_destructor(dView_c *view)
 {
     delete view;
 }
 
-void dView_c_EmitDestructor(dView_c *view)
+void d_view_c_emit_destructor(dView_c *view)
 {
     view->~dView_c();
 }

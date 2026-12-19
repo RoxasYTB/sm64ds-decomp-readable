@@ -4,29 +4,29 @@
 #include "nitro/os/os_alarms.h"
 
 extern "C" {
-u8 Watchdog_SetSuspended(WatchdogAlarm *self, int suspended) {
+u8 watchdog_set_suspended(WatchdogAlarm *self, int suspended) {
     OSIntrMode saved = OS_DisableInterrupts();
-    u8 oldVal = self->suspended;
+    u8 old_val = self->suspended;
     self->suspended = suspended;
 
-    if (oldVal != 0 && suspended == 0) {
-        SetAlarmIfAvailable(&self->alarm, self->limit, Watchdog_AlarmHandler, self);
-    } else if (oldVal == 0 && suspended != 0) {
-        Alarm_Cancel(&self->alarm);
+    if (old_val != 0 && suspended == 0) {
+        set_alarm_if_available(&self->alarm, self->limit, watchdog_alarm_handler, self);
+    } else if (old_val == 0 && suspended != 0) {
+        alarm_cancel(&self->alarm);
     }
 
     OS_RestoreInterrupts(saved);
-    return oldVal;
+    return old_val;
 }
 }
 
 inline WatchdogAlarm::WatchdogAlarm() {
-    Watchdog_Construct(this);
+    watchdog_construct(this);
 }
 
-typedef char WatchdogAlarm_must_be_0x44[sizeof(WatchdogAlarm) == 0x44 ? 1 : -1];
+typedef char WatchdogAlarmMustBe0x44[sizeof(WatchdogAlarm) == 0x44 ? 1 : -1];
 
-unsigned short gHeldKeysHistory[32];
-WatchdogAlarm gWatchdog;
+unsigned short g_held_keys_history[32];
+WatchdogAlarm g_watchdog;
 
-u8 gAsyncJobThread[0x94];
+u8 g_async_job_thread[0x94];

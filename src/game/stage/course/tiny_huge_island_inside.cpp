@@ -9,66 +9,66 @@ enum {
     ASSET_TIBI_DEKA_IN_ICL_BIN = 0x07e7,
 };
 
-extern ObjTable sTibiDekaInArea0ObjTable;
-extern ObjTable sTibiDekaInObjTable;
-extern ObjSubTable sTibiDekaInArea0ObjSubTables[3];
-extern LevelRec sTibiDekaInLevelInfo;
-extern ObjSubTable sTibiDekaInObjSubTables[7];
-extern StandardEntry sTibiDekaInEntrances[5];
-extern StandardEntry sTibiDekaInArea0Objects[6];
-extern CLPS_Block128 sTibiDekaInClps;
-extern SimpleEntry sTibiDekaInArea0SimpleObjects[24];
+extern ObjTable s_tibi_deka_in_area0_obj_table;
+extern ObjTable s_tibi_deka_in_obj_table;
+extern ObjSubTable s_tibi_deka_in_area0_obj_sub_tables[3];
+extern LevelRec s_tibi_deka_in_level_info;
+extern ObjSubTable s_tibi_deka_in_obj_sub_tables[7];
+extern StandardEntry s_tibi_deka_in_entrances[5];
+extern StandardEntry s_tibi_deka_in_area0_objects[6];
+extern CLPSBlock128 s_tibi_deka_in_clps;
+extern SimpleEntry s_tibi_deka_in_area0_simple_objects[24];
 
-u16 sTibiDekaInMinimapTiles[2] = {0x07e2, 0x07e3};
-ObjTable sTibiDekaInObjTable = {7, {0, 0}, &sTibiDekaInObjSubTables};
-u32 sTibiDekaInStarCamera = 0x03033334;
-s16 sTibiDekaInMinimapScales[2] = {0x0ce4, 0x0ce4};
-FogEntry sTibiDekaInFog = {1, {0, 0, 0}, 0x36b0, 0x7e2c};
-ObjTable sTibiDekaInArea0ObjTable = {3, {0, 0}, &sTibiDekaInArea0ObjSubTables};
-Area sTibiDekaInAreas = {&sTibiDekaInArea0ObjTable, 0, 1, {0x01, 0x48, 0x0d}};
+u16 s_tibi_deka_in_minimap_tiles[2] = {0x07e2, 0x07e3};
+ObjTable s_tibi_deka_in_obj_table = {7, {0, 0}, &s_tibi_deka_in_obj_sub_tables};
+u32 s_tibi_deka_in_star_camera = 0x03033334;
+s16 s_tibi_deka_in_minimap_scales[2] = {0x0ce4, 0x0ce4};
+FogEntry s_tibi_deka_in_fog = {1, {0, 0, 0}, 0x36b0, 0x7e2c};
+ObjTable s_tibi_deka_in_area0_obj_table = {3, {0, 0}, &s_tibi_deka_in_area0_obj_sub_tables};
+Area s_tibi_deka_in_areas = {&s_tibi_deka_in_area0_obj_table, 0, 1, {0x01, 0x48, 0x0d}};
 
-ViewEntry sTibiDekaInViews[1] = {
+ViewEntry s_tibi_deka_in_views[1] = {
     {2, 0xff, 0x03e8, 0x0496, 0x06a4, {0, 0}, (s16)0xc000, 0},
 };
-ExitEntry sTibiDekaInExits[1] = {
+ExitEntry s_tibi_deka_in_exits[1] = {
     {0x01f4, 0x03e8, 0x0884, 0, (s16)0x8000, {SUBLEVEL_TIBI_DEKA_D, 0x04, 0xff, 0x11}},
 };
 
-StandardEntry sTibiDekaInArea0Star5Objects[1] = {
+StandardEntry s_tibi_deka_in_area0_star5_objects[1] = {
     {0x0014, 0x02ee, 0x03e8, 0x053c, 3, (s16)0xc000, 0, 0xffff},
 };
 
-ObjSubTable sTibiDekaInArea0ObjSubTables[3] = {
-    {LVL_OBJ_STANDARD, 6, {0, 0}, &sTibiDekaInArea0Objects},
-    {LVL_OBJ_SIMPLE, 24, {0, 0}, &sTibiDekaInArea0SimpleObjects},
-    {LVL_OBJ_STAR(5) | LVL_OBJ_STANDARD, 1, {0, 0}, &sTibiDekaInArea0Star5Objects},
+ObjSubTable s_tibi_deka_in_area0_obj_sub_tables[3] = {
+    {LVL_OBJ_STANDARD, 6, {0, 0}, &s_tibi_deka_in_area0_objects},
+    {LVL_OBJ_SIMPLE, 24, {0, 0}, &s_tibi_deka_in_area0_simple_objects},
+    {LVL_OBJ_STAR(5) | LVL_OBJ_STANDARD, 1, {0, 0}, &s_tibi_deka_in_area0_star5_objects},
 };
 
-LevelRec sTibiDekaInLevelInfo = {
-    (struct CLPS_Block *)&sTibiDekaInClps,
-    &sTibiDekaInObjTable,
+LevelRec s_tibi_deka_in_level_info = {
+    (struct CLPSBlock *)&s_tibi_deka_in_clps,
+    &s_tibi_deka_in_obj_table,
     ASSET_TIBI_DEKA_IN_ALL_BMD,
     ASSET_TIBI_DEKA_IN_KCL,
     ASSET_TIBI_DEKA_IN_ICG_BIN,
     ASSET_TIBI_DEKA_IN_ICL_BIN,
-    &sTibiDekaInAreas,
+    &s_tibi_deka_in_areas,
     1,
     1,
     0x01f4,
     0x0000000f,
 };
 
-ObjSubTable sTibiDekaInObjSubTables[7] = {
-    {LVL_OBJ_VIEW, 1, {0, 0}, &sTibiDekaInViews},
-    {LVL_OBJ_MINIMAP_TILE, 2, {0, 0}, &sTibiDekaInMinimapTiles},
-    {LVL_OBJ_ENTRANCE, 5, {0, 0}, &sTibiDekaInEntrances},
-    {LVL_OBJ_FOG, 1, {0, 0}, &sTibiDekaInFog},
-    {LVL_OBJ_MINIMAP_SCALE, 2, {0, 0}, &sTibiDekaInMinimapScales},
-    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, &sTibiDekaInStarCamera},
-    {LVL_OBJ_EXIT, 1, {0, 0}, &sTibiDekaInExits},
+ObjSubTable s_tibi_deka_in_obj_sub_tables[7] = {
+    {LVL_OBJ_VIEW, 1, {0, 0}, &s_tibi_deka_in_views},
+    {LVL_OBJ_MINIMAP_TILE, 2, {0, 0}, &s_tibi_deka_in_minimap_tiles},
+    {LVL_OBJ_ENTRANCE, 5, {0, 0}, &s_tibi_deka_in_entrances},
+    {LVL_OBJ_FOG, 1, {0, 0}, &s_tibi_deka_in_fog},
+    {LVL_OBJ_MINIMAP_SCALE, 2, {0, 0}, &s_tibi_deka_in_minimap_scales},
+    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, &s_tibi_deka_in_star_camera},
+    {LVL_OBJ_EXIT, 1, {0, 0}, &s_tibi_deka_in_exits},
 };
 
-StandardEntry sTibiDekaInEntrances[5] = {
+StandardEntry s_tibi_deka_in_entrances[5] = {
     {0, 0x01f4, 0x03e8, 0x076c, 0, (s16)0x8000, 0, 0},
     {0, 0x01f4, 0x03e8, 0x06a4, 0, (s16)0x8000, 0, 0},
     {0, 0x01f4, 0x03e8, 0x05dc, 0, (s16)0x8000, 0, 0},
@@ -76,7 +76,7 @@ StandardEntry sTibiDekaInEntrances[5] = {
     {0, 0, 0x0b86, 0, 0, 0, 0, 0x0278},
 };
 
-StandardEntry sTibiDekaInArea0Objects[6] = {
+StandardEntry s_tibi_deka_in_area0_objects[6] = {
     {0x0031, (s16)0xf934, 0x076c, (s16)0xfe70, 0, 0, 0, 0x00f3},
     {0x0118, 0x018c, 0x0708, 0, 0, 0, 0, 0xff06},
     {0x0131, (s16)0xfbb4, 0x0514, 0x0546, 0, 0, 0, 0xff00},
@@ -85,7 +85,7 @@ StandardEntry sTibiDekaInArea0Objects[6] = {
     {0x002c, (s16)0xf9f2, 0x0514, 0x0708, 0, 0, 0, 0x3c07},
 };
 
-CLPS_Block128 sTibiDekaInClps = {CLPS_TAG,
+CLPSBlock128 s_tibi_deka_in_clps = {CLPS_TAG,
                                      CLPS_ENTRY_STRIDE,
                                      15,
                                      {{CLPS_W0(0, 0, 4, CLPS_NO_VIEW, 6, 0), CLPS_NO_PATH},
@@ -104,7 +104,7 @@ CLPS_Block128 sTibiDekaInClps = {CLPS_TAG,
                                       {CLPS_W0(0, 2, 2, CLPS_NO_VIEW, 10, 0), CLPS_NO_PATH},
                                       {CLPS_W0(0, 2, 4, CLPS_NO_VIEW, 10, CLPS_CAMERA_PASS_THROUGH), CLPS_NO_PATH}}};
 
-SimpleEntry sTibiDekaInArea0SimpleObjects[24] = {
+SimpleEntry s_tibi_deka_in_area0_simple_objects[24] = {
     {0xa226, 0x0384, 0x03e8, 0x03e8},
     {0xa226, 0x05e3, 0x03e8, 0x00b0},
     {0xa226, 0x0334, 0x03e8, (s16)0xfc8e},

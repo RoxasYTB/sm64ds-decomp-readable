@@ -3,27 +3,27 @@
 #include "menu/core/menu_memory.h"
 #include "menu/doodle/doodle.h"
 
-void Picker_LoadDrawing(Ov007Picker *self, int count, const int *pointCounts, const void *xCoords,
-                         const void *yCoords, const int *const *progressThresholds, int mode) {
+void picker_load_drawing(Ov007Picker *self, int count, const int *point_counts, const void *x_coords,
+                         const void *y_coords, const int *const *progress_thresholds, int mode) {
     int i;
-    MenuMem_GetMaxAllocSize();
-    Picker_Clear(self, 1);
+    menu_mem_get_max_alloc_size();
+    picker_clear(self, 1);
     for (i = 0; i < count; i++) {
         switch (mode) {
         case 0:
             self->groups[i] =
-                StrokePath_CreateFromInts(pointCounts[i], ((const int *const *)xCoords)[i],
-                                    ((const int *const *)yCoords)[i], progressThresholds[i]);
+                stroke_path_create_from_ints(point_counts[i], ((const int *const *)x_coords)[i],
+                                    ((const int *const *)y_coords)[i], progress_thresholds[i]);
             break;
         case 1:
-            self->groups[i] = StrokePath_CreateFromBytes(
-                pointCounts[i], ((const unsigned char *const *)xCoords)[i],
-                ((const unsigned char *const *)yCoords)[i], progressThresholds[i]);
+            self->groups[i] = stroke_path_create_from_bytes(
+                point_counts[i], ((const unsigned char *const *)x_coords)[i],
+                ((const unsigned char *const *)y_coords)[i], progress_thresholds[i]);
             break;
         }
-        Picker_BuildGroup(self, i);
+        picker_build_group(self, i);
     }
-    self->groupCount = count;
-    self->totalPoints = Picker_CountPoints(self);
-    MenuMem_GetMaxAllocSize();
+    self->group_count = count;
+    self->total_points = picker_count_points(self);
+    menu_mem_get_max_alloc_size();
 }

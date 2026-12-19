@@ -7,13 +7,13 @@
 extern "C" {
 #endif
 
-void InputLock_Clear(int index);
-void InputLock_Set(int index);
+void input_lock_clear(int index);
+void input_lock_set(int index);
 
 #ifdef __cplusplus
 }
 #endif
 
-int InputLock_IsSet(int index);
+int input_lock_is_set(int index);
 
 #endif

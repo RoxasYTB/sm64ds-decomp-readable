@@ -12,78 +12,78 @@
 #include "engine/collision/terrain_query_actor.h"
 
 struct daJango_c : dEnemyBase_c {
-    dCcAc_c           mdCcAc_c1;
-    dCcAc_c           mdCcAc_c2;
-    dBgCh_Actr                 mWithMeshClsn;
-    dExtBlendAnmModel_c mBlendAnmModel;
-    dExtShadowModel_c                  mShadowModel;
+    dCcAc_c           md_cc_ac_c1;
+    dCcAc_c           md_cc_ac_c2;
+    dBgCh_Actr                 m_with_mesh_clsn;
+    dExtBlendAnmModel_c m_blend_anm_model;
+    dExtShadowModel_c                  m_shadow_model;
 
-    Matrix4x3 mShadowMat;
+    Matrix4x3 m_shadow_mat;
 
-    Matrix4x3 mHeldMat;
+    Matrix4x3 m_held_mat;
 
-    void                        *mState;
+    void                        *m_state;
 
-    Vector3 mPathNodePos;
+    Vector3 m_path_node_pos;
 
-    s32 mStateParam;
+    s32 m_state_param;
 
-    s32 mLeaveDelay;
+    s32 m_leave_delay;
 
-    u16                          mTimer;
+    u16                          m_timer;
 
-    u8 mRiseToFarNode;
+    u8 m_rise_to_far_node;
 
-    u8                           mHitPlayer;
+    u8                           m_hit_player;
 
-    u8                           mSilverStarFlag;
+    u8                           m_silver_star_flag;
     u8  pad_449[0x1];
 
-    s16                          mTargetAngleY;
-    s32                          mHeldActorID;
+    s16                          m_target_angle_y;
+    s32                          m_held_actor_id;
 
-    Vector3 mHeldPos;
+    Vector3 m_held_pos;
     u8  pad_45c[0x4];
 
-    s32 mPathPickTick;
+    s32 m_path_pick_tick;
     s32                          mPathId;
 
-    s32                          mCarriedItem;
+    s32                          m_carried_item;
 
-    s32                          mHeldItemParam;
+    s32                          m_held_item_param;
 
-    s32                          mPathNodeCount;
-    s32                          mPathNodeIndex;
+    s32                          m_path_node_count;
+    s32                          m_path_node_index;
     u8  pad_478[0xc];
-    Vector3 mSpawnPos;
+    Vector3 m_spawn_pos;
 
     virtual ~daJango_c() {}
 
-    virtual s32   OnAimedAtWithEgg();
+    virtual s32   on_aimed_at_with_egg();
 
     int Behavior();
-    int CleanupResources();
-    int InitResources();
-    void OnPendingDestroy();
+    int cleanup_resources();
+    int init_resources();
+    void on_pending_destroy();
     int Render();
 
-    void UpdateCircleVelocity();
-    int ChangeTarget();
-    int HandleCylinderHit();
-    int UpdateRiseState();
-    int EnterRiseState();
-    int UpdateHurtState();
-    int EnterHurtState();
-    int EnterSwoopState();
-    int UpdateSwoopState();
-    int UpdateCircleState();
-    int EnterCircleState();
-    int UpdateFlyPathState();
-    int EnterFlyPathState();
-    int ChangeState(void *p);
-    void UpdateModelAndShadow();
+    void update_circle_velocity();
+    int change_target();
+    int handle_cylinder_hit();
+    int update_rise_state();
+    int enter_rise_state();
+    int update_hurt_state();
+    int enter_hurt_state();
+    int enter_swoop_state();
+    int update_swoop_state();
+    int update_circle_state();
+    int enter_circle_state();
+    int update_fly_path_state();
+    int enter_fly_path_state();
+    int change_state(void *p);
+    void update_model_and_shadow();
 };
 
-typedef char Klepto_size_must_be_0x490[sizeof(daJango_c) == 0x490 ? 1 : -1];
+typedef char KleptoSizeMustBe0x490[sizeof(daJango_c) == 0x490 ? 1 : -1];
 
 #endif

@@ -10,120 +10,120 @@ enum {
     ASSET_KAIZOKU_SHIP_ICL_BIN = 0x0768,
 };
 
-extern const u16 sObjKsWaterTexAnimRotations[1];
-extern const fx32 sObjKsWaterTexAnimScales[1];
-extern const BTAMaterialRecord sObjKsWaterTexAnimMaterials[1];
-extern const fx32 sObjKsWaterTexAnimTranslations[300];
-extern u16 sKaizokuShipMinimapTiles[1];
-extern u32 sKaizokuShipStarCamera[1];
-extern ObjTable sKaizokuShipObjTable;
-extern ObjTable sKaizokuShipArea0ObjTable;
-extern char sObjKsWaterTexAnimMaterialName[];
-extern Area sKaizokuShipAreas[1];
-extern ViewEntry sKaizokuShipViews[1];
-extern FogEntry sKaizokuShipFog[2];
-extern ObjSubTable sKaizokuShipArea0ObjSubTables[2];
-extern BTA_File sObjKsWaterTexAnim;
-extern LevelRec sKaizokuShipLevelInfo;
-extern CLPS_Block sObjKsWaterClps;
-extern CLPS_Block sKaizokuShipClps;
-extern ObjSubTable sKaizokuShipObjSubTables[5];
-extern StandardEntry sKaizokuShipArea0Objects[3];
-extern StandardEntry sKaizokuShipEntrances[4];
-extern SimpleEntry sKaizokuShipArea0SimpleObjects[9];
+extern const u16 s_obj_ks_water_tex_anim_rotations[1];
+extern const fx32 s_obj_ks_water_tex_anim_scales[1];
+extern const BTAMaterialRecord s_obj_ks_water_tex_anim_materials[1];
+extern const fx32 s_obj_ks_water_tex_anim_translations[300];
+extern u16 s_kaizoku_ship_minimap_tiles[1];
+extern u32 s_kaizoku_ship_star_camera[1];
+extern ObjTable s_kaizoku_ship_obj_table;
+extern ObjTable s_kaizoku_ship_area0_obj_table;
+extern char s_obj_ks_water_tex_anim_material_name[];
+extern Area s_kaizoku_ship_areas[1];
+extern ViewEntry s_kaizoku_ship_views[1];
+extern FogEntry s_kaizoku_ship_fog[2];
+extern ObjSubTable s_kaizoku_ship_area0_obj_sub_tables[2];
+extern BTAFile s_obj_ks_water_tex_anim;
+extern LevelRec s_kaizoku_ship_level_info;
+extern CLPSBlock s_obj_ks_water_clps;
+extern CLPSBlock s_kaizoku_ship_clps;
+extern ObjSubTable s_kaizoku_ship_obj_sub_tables[5];
+extern StandardEntry s_kaizoku_ship_area0_objects[3];
+extern StandardEntry s_kaizoku_ship_entrances[4];
+extern SimpleEntry s_kaizoku_ship_area0_simple_objects[9];
 
-u32 sKaizokuShipStarCamera[1] = {0x00000004};
+u32 s_kaizoku_ship_star_camera[1] = {0x00000004};
 
-const u16 sObjKsWaterTexAnimRotations[1] = {0x0000};
+const u16 s_obj_ks_water_tex_anim_rotations[1] = {0x0000};
 
-const fx32 sObjKsWaterTexAnimScales[1] = {0x00001000};
+const fx32 s_obj_ks_water_tex_anim_scales[1] = {0x00001000};
 
-u16 sKaizokuShipMinimapTiles[1] = {0x0765};
+u16 s_kaizoku_ship_minimap_tiles[1] = {0x0765};
 
-ObjTable sKaizokuShipObjTable = {0x0005, {0x00, 0x00}, &sKaizokuShipObjSubTables[0]};
+ObjTable s_kaizoku_ship_obj_table = {0x0005, {0x00, 0x00}, &s_kaizoku_ship_obj_sub_tables[0]};
 
-ObjTable sKaizokuShipArea0ObjTable = {0x0002, {0x00, 0x00}, &sKaizokuShipArea0ObjSubTables[0]};
+ObjTable s_kaizoku_ship_area0_obj_table = {0x0002, {0x00, 0x00}, &s_kaizoku_ship_area0_obj_sub_tables[0]};
 
-Area sKaizokuShipAreas[1] = {
-    {&sKaizokuShipArea0ObjTable, 0, 0x00, {0x00, 0x2b, 0x0c}},
+Area s_kaizoku_ship_areas[1] = {
+    {&s_kaizoku_ship_area0_obj_table, 0, 0x00, {0x00, 0x2b, 0x0c}},
 };
 
-char sObjKsWaterTexAnimMaterialName[] = "water_mat";
+char s_obj_ks_water_tex_anim_material_name[] = "water_mat";
 
-ViewEntry sKaizokuShipViews[1] = {
+ViewEntry s_kaizoku_ship_views[1] = {
     {0x02, 0xff, 0x0384, 0x03b6, (s16)0xfc18, {0x00, 0x00}, (s16)0x8000, 0x0000}};
 
-FogEntry sKaizokuShipFog[2] = {
+FogEntry s_kaizoku_ship_fog[2] = {
     {0x01, {0x57, 0x87, 0xba}, 0x2af8, 0xb3b0},
     {0x01, {0x00, 0x70, 0xc0}, 0x0000, 0x9470},
 };
 
-ObjSubTable sKaizokuShipArea0ObjSubTables[2] = {
-    {LVL_OBJ_STANDARD, 3, {0, 0}, &sKaizokuShipArea0Objects[0]},
-    {LVL_OBJ_SIMPLE, 9, {0, 0}, &sKaizokuShipArea0SimpleObjects[0]},
+ObjSubTable s_kaizoku_ship_area0_obj_sub_tables[2] = {
+    {LVL_OBJ_STANDARD, 3, {0, 0}, &s_kaizoku_ship_area0_objects[0]},
+    {LVL_OBJ_SIMPLE, 9, {0, 0}, &s_kaizoku_ship_area0_simple_objects[0]},
 };
 
-BTA_File sObjKsWaterTexAnim = {
+BTAFile s_obj_ks_water_tex_anim = {
     0x012c,
     0,
-    (fx32 *)&sObjKsWaterTexAnimScales[0],
-    (u16 *)&sObjKsWaterTexAnimRotations[0],
-    (fx32 *)&sObjKsWaterTexAnimTranslations[0],
+    (fx32 *)&s_obj_ks_water_tex_anim_scales[0],
+    (u16 *)&s_obj_ks_water_tex_anim_rotations[0],
+    (fx32 *)&s_obj_ks_water_tex_anim_translations[0],
     0x0001,
     0,
-    (BTAMaterialRecord *)&sObjKsWaterTexAnimMaterials[0],
+    (BTAMaterialRecord *)&s_obj_ks_water_tex_anim_materials[0],
 };
 
-LevelRec sKaizokuShipLevelInfo = {
-    (struct CLPS_Block *)&sKaizokuShipClps,
-    &sKaizokuShipObjTable,
+LevelRec s_kaizoku_ship_level_info = {
+    (struct CLPSBlock *)&s_kaizoku_ship_clps,
+    &s_kaizoku_ship_obj_table,
     ASSET_KAIZOKU_SHIP_ALL_BMD,
     ASSET_KAIZOKU_SHIP_KCL,
     ASSET_KAIZOKU_SHIP_ICG_BIN,
     ASSET_KAIZOKU_SHIP_ICL_BIN,
-    &sKaizokuShipAreas[0],
+    &s_kaizoku_ship_areas[0],
     0x01,
     0x00,
     0x0320,
     0x0000000f,
 };
 
-CLPS_Block sKaizokuShipClps = {
+CLPSBlock s_kaizoku_ship_clps = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0002,
     {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 6, 0), CLPS_NO_PATH}, {CLPS_W0(0, 0, 5, CLPS_NO_VIEW, 6, 0), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY},
 };
 
-CLPS_Block sObjKsWaterClps = {
+CLPSBlock s_obj_ks_water_clps = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x0001,
     {{CLPS_W0(0, 0, 0, CLPS_NO_VIEW, 0, CLPS_WATER), CLPS_NO_PATH}, CLPS_UNUSED_ENTRY, CLPS_UNUSED_ENTRY},
 };
 
-ObjSubTable sKaizokuShipObjSubTables[5] = {
-    {LVL_OBJ_VIEW, 1, {0, 0}, &sKaizokuShipViews[0]},
-    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, &sKaizokuShipMinimapTiles[0]},
-    {LVL_OBJ_ENTRANCE, 4, {0, 0}, &sKaizokuShipEntrances[0]},
-    {LVL_OBJ_FOG, 2, {0, 0}, &sKaizokuShipFog[0]},
-    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, &sKaizokuShipStarCamera[0]},
+ObjSubTable s_kaizoku_ship_obj_sub_tables[5] = {
+    {LVL_OBJ_VIEW, 1, {0, 0}, &s_kaizoku_ship_views[0]},
+    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, &s_kaizoku_ship_minimap_tiles[0]},
+    {LVL_OBJ_ENTRANCE, 4, {0, 0}, &s_kaizoku_ship_entrances[0]},
+    {LVL_OBJ_FOG, 2, {0, 0}, &s_kaizoku_ship_fog[0]},
+    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, &s_kaizoku_ship_star_camera[0]},
 };
 
-StandardEntry sKaizokuShipArea0Objects[3] = {
+StandardEntry s_kaizoku_ship_area0_objects[3] = {
     {0x001f, 0x0000, 0x05c6, 0x0b54, 0x0000, 0x0000, 0x0000, 0x0101},
     {0x0124, 0x0000, (s16)0xfea9, (s16)0xf862, 0x0000, 0x0000, 0x0000, 0xff01},
     {0x00b9, 0x0000, 0x0809, 0x0000, 0x0000, 0x0000, 0x0000, 0xffff},
 };
 
-StandardEntry sKaizokuShipEntrances[4] = {
+StandardEntry s_kaizoku_ship_entrances[4] = {
     {0x0000, 0x0384, 0x0374, (s16)0xfa88, 0x0000, (s16)0x8000, 0x0000, 0x0080},
     {0x0000, 0x028a, 0x0374, (s16)0xfa88, 0x0000, (s16)0x8000, 0x0000, 0x0080},
     {0x0000, 0x047e, 0x0374, (s16)0xfa88, 0x0000, (s16)0x8000, 0x0000, 0x0080},
     {0x0000, 0x0546, 0x0374, (s16)0xfa88, 0x0000, (s16)0x8000, 0x0000, 0x0080},
 };
 
-SimpleEntry sKaizokuShipArea0SimpleObjects[9] = {
+SimpleEntry s_kaizoku_ship_area0_simple_objects[9] = {
     {0x423f, 0x0000, 0x05c6, 0x0b54},           {0xe225, 0x012c, (s16)0xfeac, (s16)0xf574},
     {0xe225, (s16)0xff06, (s16)0xffba, 0x02bc}, {0xe225, 0x0226, (s16)0xfeac, (s16)0xf5d8},
     {0xe225, 0x02ee, 0x039d, 0x0a5a},           {0xe225, 0x0320, (s16)0xfeac, (s16)0xf63c},
@@ -131,10 +131,10 @@ SimpleEntry sKaizokuShipArea0SimpleObjects[9] = {
     {0xe225, (s16)0xff06, 0x02a8, 0x076c},
 };
 
-const BTAMaterialRecord sObjKsWaterTexAnimMaterials[1] = {
+const BTAMaterialRecord s_obj_ks_water_tex_anim_materials[1] = {
     {0xffff,
      0x0000,
-     (char *)&sObjKsWaterTexAnimMaterialName[0],
+     (char *)&s_obj_ks_water_tex_anim_material_name[0],
      {0x0001, 0x0000},
      {0x0001, 0x0000},
      {0x0001, 0x0000},
@@ -142,7 +142,7 @@ const BTAMaterialRecord sObjKsWaterTexAnimMaterials[1] = {
      {0x012c, 0x0000}},
 };
 
-const fx32 sObjKsWaterTexAnimTranslations[300] = {
+const fx32 s_obj_ks_water_tex_anim_translations[300] = {
     0x00000000, 0x0000000e, 0x0000001b, 0x00000029, 0x00000037, 0x00000044, 0x00000052, 0x00000060,
     0x0000006e, 0x0000007b, 0x00000089, 0x00000097, 0x000000a4, 0x000000b2, 0x000000c0, 0x000000cd,
     0x000000db, 0x000000e9, 0x000000f7, 0x00000104, 0x00000112, 0x00000120, 0x0000012d, 0x0000013b,

@@ -11,118 +11,118 @@ enum {
     ASSET_METAL_SWITCH_ICL_BIN = 0x07a3,
 };
 
-extern const u16 sMetalSwitchArea0TexAnimRotations[2];
-extern const fx32 sMetalSwitchArea0TexAnimScales[1];
-extern const BTAMaterialRecord sMetalSwitchArea0TexAnimMaterials[2];
-extern const fx32 sMetalSwitchArea0TexAnimTranslations[420];
-extern s16 sMetalSwitchMinimapScales[1];
-extern u16 sMetalSwitchMinimapTiles[1];
-extern u32 sMetalSwitchStarCamera;
-extern ObjTable sMetalSwitchArea0ObjTable;
-extern ObjTable sMetalSwitchObjTable;
-extern char sMetalSwitchArea0TexAnimMaterialName1[12];
-extern char sMetalSwitchArea0TexAnimMaterialName0[12];
-extern Area sMetalSwitchAreas[1];
-extern ExitEntry sMetalSwitchExits[1];
-extern ObjSubTable sMetalSwitchArea0ObjSubTables[2];
-extern struct PathDef sMetalSwitchPaths[4];
-extern BTA_File sMetalSwitchArea0TexAnim;
-extern ViewEntry sMetalSwitchViews[2];
-extern LevelRec sMetalSwitchLevelInfo;
-extern PathNode sMetalSwitchPathNodes[8];
-extern ObjSubTable sMetalSwitchObjSubTables[8];
-extern StandardEntry sMetalSwitchEntrances[4];
-extern CLPS_Block96 sMetalSwitchClps;
-extern StandardEntry sMetalSwitchArea0Objects[19];
-extern SimpleEntry sMetalSwitchArea0SimpleObjects[52];
+extern const u16 s_metal_switch_area0_tex_anim_rotations[2];
+extern const fx32 s_metal_switch_area0_tex_anim_scales[1];
+extern const BTAMaterialRecord s_metal_switch_area0_tex_anim_materials[2];
+extern const fx32 s_metal_switch_area0_tex_anim_translations[420];
+extern s16 s_metal_switch_minimap_scales[1];
+extern u16 s_metal_switch_minimap_tiles[1];
+extern u32 s_metal_switch_star_camera;
+extern ObjTable s_metal_switch_area0_obj_table;
+extern ObjTable s_metal_switch_obj_table;
+extern char s_metal_switch_area0_tex_anim_material_name1[12];
+extern char s_metal_switch_area0_tex_anim_material_name0[12];
+extern Area s_metal_switch_areas[1];
+extern ExitEntry s_metal_switch_exits[1];
+extern ObjSubTable s_metal_switch_area0_obj_sub_tables[2];
+extern struct PathDef s_metal_switch_paths[4];
+extern BTAFile s_metal_switch_area0_tex_anim;
+extern ViewEntry s_metal_switch_views[2];
+extern LevelRec s_metal_switch_level_info;
+extern PathNode s_metal_switch_path_nodes[8];
+extern ObjSubTable s_metal_switch_obj_sub_tables[8];
+extern StandardEntry s_metal_switch_entrances[4];
+extern CLPSBlock96 s_metal_switch_clps;
+extern StandardEntry s_metal_switch_area0_objects[19];
+extern SimpleEntry s_metal_switch_area0_simple_objects[52];
 
-u16 sMetalSwitchMinimapTiles[1] = {0x07a0};
+u16 s_metal_switch_minimap_tiles[1] = {0x07a0};
 
-u32 sMetalSwitchStarCamera = 0x00000224;
+u32 s_metal_switch_star_camera = 0x00000224;
 
-s16 sMetalSwitchMinimapScales[1] = {0x0960};
+s16 s_metal_switch_minimap_scales[1] = {0x0960};
 
-const fx32 sMetalSwitchArea0TexAnimScales[1] = {0x00001000};
+const fx32 s_metal_switch_area0_tex_anim_scales[1] = {0x00001000};
 
-const u16 sMetalSwitchArea0TexAnimRotations[2] = {0, 0};
+const u16 s_metal_switch_area0_tex_anim_rotations[2] = {0, 0};
 
-ObjTable sMetalSwitchArea0ObjTable = {2, {0, 0}, (void *)&sMetalSwitchArea0ObjSubTables[0]};
+ObjTable s_metal_switch_area0_obj_table = {2, {0, 0}, (void *)&s_metal_switch_area0_obj_sub_tables[0]};
 
-ObjTable sMetalSwitchObjTable = {8, {0, 0}, (void *)&sMetalSwitchObjSubTables[0]};
+ObjTable s_metal_switch_obj_table = {8, {0, 0}, (void *)&s_metal_switch_obj_sub_tables[0]};
 
-char sMetalSwitchArea0TexAnimMaterialName1[12] = "mat_kira";
+char s_metal_switch_area0_tex_anim_material_name1[12] = "mat_kira";
 
-char sMetalSwitchArea0TexAnimMaterialName0[12] = "water_mat";
+char s_metal_switch_area0_tex_anim_material_name0[12] = "water_mat";
 
-Area sMetalSwitchAreas[1] = {
-    {&sMetalSwitchArea0ObjTable, &sMetalSwitchArea0TexAnim, 0x00, {0x02, 0x04, 0x10}}};
+Area s_metal_switch_areas[1] = {
+    {&s_metal_switch_area0_obj_table, &s_metal_switch_area0_tex_anim, 0x00, {0x02, 0x04, 0x10}}};
 
-ExitEntry sMetalSwitchExits[1] = {
+ExitEntry s_metal_switch_exits[1] = {
     {0x0000, (s16)0xfe3e, 0x1068, (s16)0xc000, 0x0000, {SUBLEVEL_MAIN_CASTLE, 0x09, 0xff, 0x6c}},
 };
 
-ObjSubTable sMetalSwitchArea0ObjSubTables[2] = {
-    {LVL_OBJ_STANDARD, 19, {0, 0}, &sMetalSwitchArea0Objects[0]},
-    {LVL_OBJ_SIMPLE, 52, {0, 0}, &sMetalSwitchArea0SimpleObjects},
+ObjSubTable s_metal_switch_area0_obj_sub_tables[2] = {
+    {LVL_OBJ_STANDARD, 19, {0, 0}, &s_metal_switch_area0_objects[0]},
+    {LVL_OBJ_SIMPLE, 52, {0, 0}, &s_metal_switch_area0_simple_objects},
 };
 
-struct PathDef sMetalSwitchPaths[4] = {{0x0000, 0x02, 0xff, 0x03, 0x7f},
+struct PathDef s_metal_switch_paths[4] = {{0x0000, 0x02, 0xff, 0x03, 0x7f},
                                          {0x0002, 0x02, 0xff, 0x02, 0x7f},
                                          {0x0004, 0x02, 0xff, 0x03, 0x7f},
                                          {0x0006, 0x02, 0xff, 0xff, 0x7f}};
 
-BTA_File sMetalSwitchArea0TexAnim = {210,
+BTAFile s_metal_switch_area0_tex_anim = {210,
                                 0,
-                                (fx32 *)&sMetalSwitchArea0TexAnimScales[0],
-                                (u16 *)&sMetalSwitchArea0TexAnimRotations,
-                                (fx32 *)&sMetalSwitchArea0TexAnimTranslations[0],
+                                (fx32 *)&s_metal_switch_area0_tex_anim_scales[0],
+                                (u16 *)&s_metal_switch_area0_tex_anim_rotations,
+                                (fx32 *)&s_metal_switch_area0_tex_anim_translations[0],
                                 2,
                                 0,
-                                (BTAMaterialRecord *)&sMetalSwitchArea0TexAnimMaterials[0]};
+                                (BTAMaterialRecord *)&s_metal_switch_area0_tex_anim_materials[0]};
 
-ViewEntry sMetalSwitchViews[2] = {
+ViewEntry s_metal_switch_views[2] = {
     {0x06, 0x03, 0x01b8, 0x015e, 0x04e2, {0x00, 0x00}, 0x0000, 0x0000},
     {0x02, 0xff, (s16)0xede4, 0x01f4, (s16)0xff9c, {0x00, 0x00}, 0x4000, 0x0000}};
 
-LevelRec sMetalSwitchLevelInfo = {(struct CLPS_Block *)&sMetalSwitchClps,
-                                (struct ObjTable *)&sMetalSwitchObjTable,
+LevelRec s_metal_switch_level_info = {(struct CLPSBlock *)&s_metal_switch_clps,
+                                (struct ObjTable *)&s_metal_switch_obj_table,
                                 ASSET_METAL_SWITCH_ALL_BMD,
                                 ASSET_METAL_SWITCH_KCL,
                                 ASSET_METAL_SWITCH_ICG_BIN,
                                 ASSET_METAL_SWITCH_ICL_BIN,
-                                (struct Area *)&sMetalSwitchAreas[0],
+                                (struct Area *)&s_metal_switch_areas[0],
                                 0x01,
                                 0x00,
                                 0x05dc,
                                 0x0000000f};
 
-PathNode sMetalSwitchPathNodes[8] = {{0x00c8, 0x0000, (s16)0xe3e0}, {0x00c8, 0x0000, 0x07d0},
+PathNode s_metal_switch_path_nodes[8] = {{0x00c8, 0x0000, (s16)0xe3e0}, {0x00c8, 0x0000, 0x07d0},
                                    {0x0000, 0x0000, 0x06a4},      {0x0000, 0x0000, 0x0af0},
                                    {(s16)0xff38, 0x0000, 0x0bb8}, {(s16)0xff38, 0x0000, 0x0ce4},
                                    {(s16)0xfe48, 0x015e, 0x04e2}, {0x01b8, 0x015e, 0x04e2}};
 
-const BTAMaterialRecord sMetalSwitchArea0TexAnimMaterials[2] = {
-    {0xffff, 0, (char *)&sMetalSwitchArea0TexAnimMaterialName0[0], {1, 0}, {1, 0}, {1, 0}, {210, 0}, {210, 0}},
-    {0xffff, 0, (char *)&sMetalSwitchArea0TexAnimMaterialName1[0], {1, 0}, {1, 0}, {1, 0}, {210, 210}, {1, 0}}};
+const BTAMaterialRecord s_metal_switch_area0_tex_anim_materials[2] = {
+    {0xffff, 0, (char *)&s_metal_switch_area0_tex_anim_material_name0[0], {1, 0}, {1, 0}, {1, 0}, {210, 0}, {210, 0}},
+    {0xffff, 0, (char *)&s_metal_switch_area0_tex_anim_material_name1[0], {1, 0}, {1, 0}, {1, 0}, {210, 210}, {1, 0}}};
 
-ObjSubTable sMetalSwitchObjSubTables[8] = {
-    {LVL_OBJ_PATH_NODE, 8, {0, 0}, &sMetalSwitchPathNodes[0]},
-    {LVL_OBJ_PATH, 4, {0, 0}, &sMetalSwitchPaths[0]},
-    {LVL_OBJ_VIEW, 2, {0, 0}, &sMetalSwitchViews[0]},
-    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, &sMetalSwitchMinimapTiles},
-    {LVL_OBJ_ENTRANCE, 4, {0, 0}, &sMetalSwitchEntrances[0]},
-    {LVL_OBJ_MINIMAP_SCALE, 1, {0, 0}, &sMetalSwitchMinimapScales},
-    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, &sMetalSwitchStarCamera},
-    {LVL_OBJ_EXIT, 1, {0, 0}, &sMetalSwitchExits},
+ObjSubTable s_metal_switch_obj_sub_tables[8] = {
+    {LVL_OBJ_PATH_NODE, 8, {0, 0}, &s_metal_switch_path_nodes[0]},
+    {LVL_OBJ_PATH, 4, {0, 0}, &s_metal_switch_paths[0]},
+    {LVL_OBJ_VIEW, 2, {0, 0}, &s_metal_switch_views[0]},
+    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, &s_metal_switch_minimap_tiles},
+    {LVL_OBJ_ENTRANCE, 4, {0, 0}, &s_metal_switch_entrances[0]},
+    {LVL_OBJ_MINIMAP_SCALE, 1, {0, 0}, &s_metal_switch_minimap_scales},
+    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, &s_metal_switch_star_camera},
+    {LVL_OBJ_EXIT, 1, {0, 0}, &s_metal_switch_exits},
 };
 
-StandardEntry sMetalSwitchEntrances[4] = {
+StandardEntry s_metal_switch_entrances[4] = {
     {0x0000, (s16)0xef98, 0x01a4, (s16)0xffce, 0x0000, 0x4000, 0x0000, 0x0208},
     {0x0000, (s16)0xeed0, 0x01a4, 0x0064, 0x0000, 0x4000, 0x0000, 0x0278},
     {0x0000, (s16)0xf060, 0x01a4, (s16)0xff38, 0x0000, 0x4000, 0x0000, 0x0278},
     {0x0000, (s16)0xf060, 0x01a4, 0x0064, 0x0000, 0x4000, 0x0000, 0x0278}};
 
-CLPS_Block96 sMetalSwitchClps = {
+CLPSBlock96 s_metal_switch_clps = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     9,
@@ -139,7 +139,7 @@ CLPS_Block96 sMetalSwitchClps = {
      CLPS_UNUSED_ENTRY},
 };
 
-StandardEntry sMetalSwitchArea0Objects[19] = {
+StandardEntry s_metal_switch_area0_objects[19] = {
     {0x004c, (s16)0xff9c, 0x0013, 0x0320, (s16)0xffff, (s16)0xc000, 0x0000, 0x06d8},
     {0x001f, 0x0000, 0x0032, 0x0898, 0x0000, 0x0000, 0x0000, 0xff02},
     {0x001e, (s16)0xfea2, 0x010d, (s16)0xff9c, 0x0000, 0x0000, 0x0000, 0xff06},
@@ -160,7 +160,7 @@ StandardEntry sMetalSwitchArea0Objects[19] = {
     {0x00fe, (s16)0xfede, 0x015a, (s16)0xe96f, 0x0000, 0x0000, 0x0000, 0x0004},
     {0x00fe, 0x0190, 0x0065, (s16)0xfcae, 0x0000, 0x0000, 0x0000, 0x0104}};
 
-SimpleEntry sMetalSwitchArea0SimpleObjects[52] = {
+SimpleEntry s_metal_switch_area0_simple_objects[52] = {
     {0x2226, 0x03ac, 0x00fa, (s16)0xf133},
     {0x2226, 0x03a9, 0x00fa, (s16)0xf30c},
     {0x2226, 0x0061, (s16)0xfeec, (s16)0xea8a},
@@ -215,7 +215,7 @@ SimpleEntry sMetalSwitchArea0SimpleObjects[52] = {
     {0xf343, (s16)0xffff, (s16)0xfe4d, 0x0e10},
 };
 
-const fx32 sMetalSwitchArea0TexAnimTranslations[420] = {
+const fx32 s_metal_switch_area0_tex_anim_translations[420] = {
     0x00000000, 0x00000089, 0x00000112, 0x0000019c, 0x00000225, 0x000002ae, 0x00000337, 0x000003c0,
     0x00000449, 0x000004d3, 0x0000055c, 0x000005e5, 0x0000066e, 0x000006f7, 0x00000781, 0x0000080a,
     0x00000893, 0x0000091c, 0x000009a5, 0x00000a2f, 0x00000ab8, 0x00000b41, 0x00000bca, 0x00000c53,

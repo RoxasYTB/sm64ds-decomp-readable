@@ -1,30 +1,30 @@
-sFRingTexAnimRotations kind:data(any) addr:0x021111a0
-sFRingTexAnimMaterials kind:data(any) addr:0x021111a4
-sFRingMatAnimMaterials kind:data(any) addr:0x021111c0
-sFRingMatAnimKeyValues kind:data(any) addr:0x021111fc
-sFRingTexAnimScales kind:data(any) addr:0x02111264
-sFRingTexAnimTranslations kind:data(any) addr:0x021113f8
-sKoopa3BossMinimapTiles kind:data(any) addr:0x021115a0
-sKoopa3BossArea0ObjSubTables kind:data(any) addr:0x021115a4
-sKoopa3BossObjTable kind:data(any) addr:0x021115ac
-sKoopa3BossArea0ObjTable kind:data(any) addr:0x021115b4
-sFRingTexAnimMaterialName kind:data(any) addr:0x021115bc
-sKoopa3BossAreas kind:data(any) addr:0x021115c8
-sKoopa3BossViews kind:data(any) addr:0x021115d4
-sFRingMatAnim kind:data(any) addr:0x021115e4 ambiguous
-sFRingTexAnim kind:data(any) addr:0x021115f4 ambiguous
-sKoopa3BossObjSubTables kind:data(any) addr:0x0211160c
-sKoopa3BossLevelInfo kind:data(any) addr:0x02111624 ambiguous
-sKb3DClpsBlock kind:data(any) addr:0x02111640 ambiguous
-sKb3JClpsBlock kind:data(any) addr:0x02111660 ambiguous
-sKb3EClpsBlock kind:data(any) addr:0x02111680 ambiguous
-sKb3HClpsBlock kind:data(any) addr:0x021116a0 ambiguous
-sKb3AClpsBlock kind:data(any) addr:0x021116c0 ambiguous
-sKb3FClpsBlock kind:data(any) addr:0x021116e0 ambiguous
-sKb3BClpsBlock kind:data(any) addr:0x02111700 ambiguous
-sKb3GClpsBlock kind:data(any) addr:0x02111720 ambiguous
-sKb3CClpsBlock kind:data(any) addr:0x02111740 ambiguous
-sKb3IClpsBlock kind:data(any) addr:0x02111760 ambiguous
-sKoopa3BossClps kind:data(any) addr:0x02111780
-sKoopa3BossEntrances kind:data(any) addr:0x021117c0
-sKoopa3BossArea0Objects kind:data(any) addr:0x02111800
+s_f_ring_tex_anim_rotations kind:data(any) addr:0x021111a0
+s_f_ring_tex_anim_materials kind:data(any) addr:0x021111a4
+s_f_ring_mat_anim_materials kind:data(any) addr:0x021111c0
+s_f_ring_mat_anim_key_values kind:data(any) addr:0x021111fc
+s_f_ring_tex_anim_scales kind:data(any) addr:0x02111264
+s_f_ring_tex_anim_translations kind:data(any) addr:0x021113f8
+s_koopa3_boss_minimap_tiles kind:data(any) addr:0x021115a0
+s_koopa3_boss_area0_obj_sub_tables kind:data(any) addr:0x021115a4
+s_koopa3_boss_obj_table kind:data(any) addr:0x021115ac
+s_koopa3_boss_area0_obj_table kind:data(any) addr:0x021115b4
+s_f_ring_tex_anim_material_name kind:data(any) addr:0x021115bc
+s_koopa3_boss_areas kind:data(any) addr:0x021115c8
+s_koopa3_boss_views kind:data(any) addr:0x021115d4
+s_f_ring_mat_anim kind:data(any) addr:0x021115e4 ambiguous
+s_f_ring_tex_anim kind:data(any) addr:0x021115f4 ambiguous
+s_koopa3_boss_obj_sub_tables kind:data(any) addr:0x0211160c
+s_koopa3_boss_level_info kind:data(any) addr:0x02111624 ambiguous
+s_kb3_d_clps_block kind:data(any) addr:0x02111640 ambiguous
+s_kb3_j_clps_block kind:data(any) addr:0x02111660 ambiguous
+s_kb3_e_clps_block kind:data(any) addr:0x02111680 ambiguous
+s_kb3_h_clps_block kind:data(any) addr:0x021116a0 ambiguous
+s_kb3_a_clps_block kind:data(any) addr:0x021116c0 ambiguous
+s_kb3_f_clps_block kind:data(any) addr:0x021116e0 ambiguous
+s_kb3_b_clps_block kind:data(any) addr:0x02111700 ambiguous
+s_kb3_g_clps_block kind:data(any) addr:0x02111720 ambiguous
+s_kb3_c_clps_block kind:data(any) addr:0x02111740 ambiguous
+s_kb3_i_clps_block kind:data(any) addr:0x02111760 ambiguous
+s_koopa3_boss_clps kind:data(any) addr:0x02111780
+s_koopa3_boss_entrances kind:data(any) addr:0x021117c0
+s_koopa3_boss_area0_objects kind:data(any) addr:0x02111800

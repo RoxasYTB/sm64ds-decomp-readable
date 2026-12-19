@@ -6,8 +6,8 @@
 #define CHAR_TILE_BYTES_8BPP 0x40
 
 void Ov007CharRecord::Load(int target, unsigned int offset) {
-    unsigned int tileSize = is8bpp == 0 ? CHAR_TILE_BYTES_4BPP : CHAR_TILE_BYTES_8BPP;
-    unsigned int size = (unsigned int)width * height * tileSize;
+    unsigned int tile_size = is8bpp == 0 ? CHAR_TILE_BYTES_4BPP : CHAR_TILE_BYTES_8BPP;
+    unsigned int size = (unsigned int)width * height * tile_size;
     switch (target) {
     case CHAR_TARGET_MAIN_OBJ:
         GX_LoadOBJ(tiles, offset, size);

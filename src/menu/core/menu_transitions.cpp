@@ -11,30 +11,30 @@
 #define TRANSITION_MOSAIC_V_MASK  0xf0
 #define TRANSITION_MOSAIC_V_SHIFT 4
 
-void Ov007Transition::ApplyMosaic(int t) {
+void Ov007Transition::apply_mosaic(int t) {
     unsigned char from = fx.mosaic.from;
     unsigned char to = fx.mosaic.to;
-    int loFrom = from & TRANSITION_MOSAIC_H_MASK;
+    int lo_from = from & TRANSITION_MOSAIC_H_MASK;
     unsigned int flags = planes;
-    int hiFrom = (from & TRANSITION_MOSAIC_V_MASK) >> TRANSITION_MOSAIC_V_SHIFT;
-    int loTo = to & TRANSITION_MOSAIC_H_MASK;
-    int hiTo = (to & TRANSITION_MOSAIC_V_MASK) >> TRANSITION_MOSAIC_V_SHIFT;
+    int hi_from = (from & TRANSITION_MOSAIC_V_MASK) >> TRANSITION_MOSAIC_V_SHIFT;
+    int lo_to = to & TRANSITION_MOSAIC_H_MASK;
+    int hi_to = (to & TRANSITION_MOSAIC_V_MASK) >> TRANSITION_MOSAIC_V_SHIFT;
     int lo, hi;
 
     if (t >= FX32_CONST(1.0)) {
-        lo = loTo;
+        lo = lo_to;
     } else if (t <= 0) {
-        lo = loFrom;
+        lo = lo_from;
     } else {
-        lo = (int)((((s64)(FX32_CONST(1.0) - t) * (loFrom << 12) + (s64)t * (loTo << 12)) >> 12)) >> 12;
+        lo = (int)((((s64)(FX32_CONST(1.0) - t) * (lo_from << 12) + (s64)t * (lo_to << 12)) >> 12)) >> 12;
     }
 
     if (t >= FX32_CONST(1.0)) {
-        hi = hiTo;
+        hi = hi_to;
     } else if (t <= 0) {
-        hi = hiFrom;
+        hi = hi_from;
     } else {
-        hi = (int)((((s64)(FX32_CONST(1.0) - t) * (hiFrom << 12) + (s64)t * (hiTo << 12)) >> 12)) >> 12;
+        hi = (int)((((s64)(FX32_CONST(1.0) - t) * (hi_from << 12) + (s64)t * (hi_to << 12)) >> 12)) >> 12;
     }
 
     if (screens & TRANSITION_SCREEN_MAIN) {
@@ -57,9 +57,9 @@ void Ov007Transition::ApplyMosaic(int t) {
         REG_DB_MOSAIC_BG = (unsigned char)(lo | (hi << TRANSITION_MOSAIC_V_SHIFT));
 }
 
-void Ov007Transition::ApplyAlpha(int t) {
-    unsigned char c1 = fx.alpha.evaTo;
-    unsigned char c0 = fx.alpha.evaFrom;
+void Ov007Transition::apply_alpha(int t) {
+    unsigned char c1 = fx.alpha.eva_to;
+    unsigned char c0 = fx.alpha.eva_from;
     int v2 = c1;
     if (t < FX32_CONST(1.0)) {
         if (t <= 0)
@@ -68,8 +68,8 @@ void Ov007Transition::ApplyAlpha(int t) {
             v2 = (int)(((s64)(FX32_CONST(1.0) - t) * (c0 << 12) + (s64)t * (c1 << 12)) >> 12) >> 12;
     }
     {
-        unsigned char d1 = fx.alpha.evbTo;
-        unsigned char d0 = fx.alpha.evbFrom;
+        unsigned char d1 = fx.alpha.evb_to;
+        unsigned char d0 = fx.alpha.evb_from;
         int vip = d1;
         if (t < FX32_CONST(1.0)) {
             if (t <= 0)
@@ -86,7 +86,7 @@ void Ov007Transition::ApplyAlpha(int t) {
     }
 }
 
-void Ov007Transition::ApplyBrightness(int t) {
+void Ov007Transition::apply_brightness(int t) {
     int brightness = fx.brightness.to;
     int from = fx.brightness.from;
 
@@ -104,33 +104,33 @@ void Ov007Transition::ApplyBrightness(int t) {
         G2S_ChangeBlendBrightness(brightness);
 }
 
-Ov007Transition *Ov007Transition::Create(void) {
-    Ov007Transition *tr = (Ov007Transition *)MenuMem_Alloc(0, sizeof(Ov007Transition));
-    tr->Clear();
+Ov007Transition *Ov007Transition::create(void) {
+    Ov007Transition *tr = (Ov007Transition *)menu_mem_alloc(0, sizeof(Ov007Transition));
+    tr->clear();
     return tr;
 }
 
-void Transition_Destroy(void *p) {
-    MenuMem_Free(p);
+void transition_destroy(void *p) {
+    menu_mem_free(p);
 }
 
-void Ov007Transition::Clear() {
+void Ov007Transition::clear() {
     screens = 0;
     effect = TRANSITION_EFFECT_NONE;
     state = TRANSITION_IDLE;
-    endAction = TRANSITION_END_STOP;
+    end_action = TRANSITION_END_STOP;
     curve = TRANSITION_CURVE_LINEAR;
     t = 0;
     step = 0;
     reversed = 0;
-    onEnd = 0;
+    on_end = 0;
     request = 0;
     fx.brightness.to = 0;
     fx.brightness.from = fx.brightness.to;
     planes = fx.brightness.from;
 }
 
-void Ov007Transition::Finish() {
+void Ov007Transition::finish() {
     state = TRANSITION_IDLE;
     t = FX32_CONST(1.0);
     request = 0;
@@ -163,7 +163,7 @@ void Ov007Transition::Finish() {
 }
 
 void Ov007Transition::Stop() {
-    Finish();
+    finish();
 }
 
 void Ov007Transition::Begin() {
@@ -220,14 +220,14 @@ void Ov007Transition::Begin() {
     case TRANSITION_EFFECT_CROSSFADE:
         if (screens & TRANSITION_SCREEN_MAIN) {
             G2_SetBlendAlpha(planes, fx.alpha.planes2,
-                             reversed ? fx.alpha.evaTo : fx.alpha.evaFrom,
-                             reversed ? fx.alpha.evbTo : fx.alpha.evbFrom);
+                             reversed ? fx.alpha.eva_to : fx.alpha.eva_from,
+                             reversed ? fx.alpha.evb_to : fx.alpha.evb_from);
         }
         if (!(screens & TRANSITION_SCREEN_SUB))
             return;
         G2S_SetBlendAlpha(planes, fx.alpha.planes2,
-                          reversed ? fx.alpha.evaTo : fx.alpha.evaFrom,
-                          reversed ? fx.alpha.evbTo : fx.alpha.evbFrom);
+                          reversed ? fx.alpha.eva_to : fx.alpha.eva_from,
+                          reversed ? fx.alpha.evb_to : fx.alpha.evb_from);
         return;
 
     case TRANSITION_EFFECT_BRIGHTNESS:
@@ -243,14 +243,14 @@ void Ov007Transition::Begin() {
     }
 }
 
-void Ov007Transition::StartForward(int v) {
+void Ov007Transition::start_forward(int v) {
     reversed = 0;
     screens = v;
     t = 0;
     Begin();
 }
 
-void Ov007Transition::StartBackward(int v) {
+void Ov007Transition::start_backward(int v) {
     reversed = 1;
     screens = v;
     t = 0;
@@ -259,12 +259,12 @@ void Ov007Transition::StartBackward(int v) {
 
 void Ov007Transition::Update() {
     int eased = 0;
-    void (*onEnd)(void);
+    void (*on_end)(void);
 
     if (request == TRANSITION_REQUEST_START) {
         Begin();
     } else if (request == TRANSITION_REQUEST_STOP) {
-        Finish();
+        finish();
     }
 
     if (state == TRANSITION_IDLE)
@@ -275,7 +275,7 @@ void Ov007Transition::Update() {
         *progress += step;
         if (t > FX32_CONST(1.0)) {
             t = FX32_CONST(1.0);
-            switch (endAction) {
+            switch (end_action) {
             case TRANSITION_END_STOP:
                 Stop();
                 break;
@@ -284,24 +284,24 @@ void Ov007Transition::Update() {
                 break;
             case TRANSITION_END_LOOP:
                 if (reversed == 1)
-                    StartBackward(screens);
+                    start_backward(screens);
                 else
-                    StartForward(screens);
+                    start_forward(screens);
                 break;
             case TRANSITION_END_PING_PONG:
                 if (reversed == 1)
-                    StartForward(screens);
+                    start_forward(screens);
                 else
-                    StartBackward(screens);
+                    start_backward(screens);
                 break;
             }
 
-            onEnd = this->onEnd;
-            if (onEnd != 0) {
-                onEnd();
+            on_end = this->on_end;
+            if (on_end != 0) {
+                on_end();
             }
-            if (onEnd == this->onEnd && (u32)endAction <= 1)
-                this->onEnd = 0;
+            if (on_end == this->on_end && (u32)end_action <= 1)
+                this->on_end = 0;
         }
     }
 
@@ -329,14 +329,14 @@ void Ov007Transition::Update() {
 
     switch (effect) {
     case TRANSITION_EFFECT_MOSAIC:
-        ApplyMosaic(eased);
+        apply_mosaic(eased);
         break;
     case TRANSITION_EFFECT_ALPHA:
     case TRANSITION_EFFECT_CROSSFADE:
-        ApplyAlpha(eased);
+        apply_alpha(eased);
         break;
     case TRANSITION_EFFECT_BRIGHTNESS:
-        ApplyBrightness(eased);
+        apply_brightness(eased);
         break;
     default:
         break;

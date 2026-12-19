@@ -1,4 +1,4 @@
 #include "menu/title/title_screen.h"
-void Title_UpdateWait(void)
+void title_update_wait(void)
 {
 }

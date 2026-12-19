@@ -1,4 +1,4 @@
-enum daObjWlSubmarine_c_AssetId {
+enum DaObjWlSubmarineCAssetId {
     ASSET_WL_SUBMARINE_BMD = 0x06dc,
     ASSET_WL_SUBMARINE_KCL = 0x06dd
 };
@@ -12,53 +12,53 @@ enum daObjWlSubmarine_c_AssetId {
 #define OBJ_WL_SUBMARINE_CLSN_SCALE 0x199
 #define OBJ_WL_SUBMARINE_SAVE_FLAGS 0x204
 
-extern ModelFile Submarine_ModelFile;
-extern ClsnFile Submarine_ClsnFile;
+extern ModelFile submarine_model_file;
+extern ClsnFile submarine_clsn_file;
 
-extern CLPS_Block64 sObjWlSubmarineClps;
+extern CLPSBlock64 s_obj_wl_submarine_clps;
 
 #pragma defer_codegen off
 
 daObjWlSubmarine_c::~daObjWlSubmarine_c() {}
 
-s32 daObjWlSubmarine_c::CleanupResources() {
-    if (mMeshCollider.IsEnabled()) {
-        mMeshCollider.Disable();
+s32 daObjWlSubmarine_c::cleanup_resources() {
+    if (m_mesh_collider.is_enabled()) {
+        m_mesh_collider.disable();
     }
-    Submarine_ModelFile.Release();
-    Submarine_ClsnFile.Release();
+    submarine_model_file.Release();
+    submarine_clsn_file.Release();
     return 1;
 }
 
 s32 daObjWlSubmarine_c::Render() {
-    mModel.Render(0);
+    m_model.Render(0);
     return 1;
 }
 
-s32 daObjWlSubmarine_c::InitResources() {
-    BMD_File *m = dExtSimpleModel_c::LoadFile(Submarine_ModelFile);
-    mModel.SetFile(m, 1, -1);
-    UpdateModelPosAndRotY();
-    UpdateClsnPosAndRot();
+s32 daObjWlSubmarine_c::init_resources() {
+    BMDFile *m = dExtSimpleModel_c::load_file(submarine_model_file);
+    m_model.set_file(m, 1, -1);
+    update_model_pos_and_rot_y();
+    update_clsn_pos_and_rot();
     {
-        KCL_File *k = dBgW_Kc::LoadFile(Submarine_ClsnFile);
-        mMeshCollider.SetFile(k, mClsnMat, OBJ_WL_SUBMARINE_CLSN_SCALE, mAngle.y,
-                              *reinterpret_cast<CLPS_Block *>(&sObjWlSubmarineClps));
+        KCLFile *k = dBgW_Kc::load_file(submarine_clsn_file);
+        m_mesh_collider.set_file(k, m_clsn_mat, OBJ_WL_SUBMARINE_CLSN_SCALE, m_angle.y,
+                              *reinterpret_cast<CLPSBlock *>(&s_obj_wl_submarine_clps));
     }
-    if (gSaveBlock.file.flags1 & OBJ_WL_SUBMARINE_SAVE_FLAGS)
+    if (g_save_block.file.flags1 & OBJ_WL_SUBMARINE_SAVE_FLAGS)
         return 0;
-    mMeshCollider.Enable(this);
+    m_mesh_collider.Enable(this);
     return 1;
 }
 
-daObjWlSubmarine_c *daObjWlSubmarine_c_classInit() {
+daObjWlSubmarine_c *da_obj_wl_submarine_c_class_init() {
     return new daObjWlSubmarine_c();
 }
 
-ModelFile Submarine_ModelFile(ASSET_WL_SUBMARINE_BMD);
-ClsnFile Submarine_ClsnFile(ASSET_WL_SUBMARINE_KCL);
+ModelFile submarine_model_file(ASSET_WL_SUBMARINE_BMD);
+ClsnFile submarine_clsn_file(ASSET_WL_SUBMARINE_KCL);
 
-extern "C" SpawnInfo<daObjWlSubmarine_c> g_profile_WL_SUBMARINE = {daObjWlSubmarine_c_classInit,
+extern "C" SpawnInfo<daObjWlSubmarine_c> g_profile_wl_submarine = {da_obj_wl_submarine_c_class_init,
                                                                    90,
                                                                    251,
                                                                    0x00000000,

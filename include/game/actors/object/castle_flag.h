@@ -5,16 +5,16 @@
 #include "engine/model/model_animated.h"
 
 struct daMcFlag_c : dActor_c {
-    dExtAnmModel_c mAnmModel;
+    dExtAnmModel_c m_anm_model;
 
     virtual ~daMcFlag_c() {}
 
-    virtual s32 InitResources();
-    virtual s32 CleanupResources();
+    virtual s32 init_resources();
+    virtual s32 cleanup_resources();
     virtual s32 Behavior();
     virtual s32 Render();
 };
 
-typedef char daMcFlag_c_size_must_be_0x138[sizeof(daMcFlag_c) == 0x138 ? 1 : -1];
+typedef char DaMcFlagCSizeMustBe0x138[sizeof(daMcFlag_c) == 0x138 ? 1 : -1];
 
 #endif

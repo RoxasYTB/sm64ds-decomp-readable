@@ -9,27 +9,27 @@
 
 #define BANNER_WIGGLE_DEGREES_PER_FRAME 45
 
-void Ov007ItemNode::UpdateWiggle() {
+void Ov007ItemNode::update_wiggle() {
     Ov007Item *item = this->item;
     if (item->id != ITEM_NODE_BANNER)
         return;
-    if (item->state->currentState != ITEM_SHOWN)
+    if (item->state->current_state != ITEM_SHOWN)
         return;
-    int remaining = item->wiggleTimer;
+    int remaining = item->wiggle_timer;
     if (remaining > 0) {
-        int frames = item->wiggleFrames;
+        int frames = item->wiggle_frames;
         int elapsed = frames - remaining;
         int progress;
-        progress = ProgressRatio(elapsed, frames);
-        int angle = ((progress * (item->wiggleFrames * BANNER_WIGGLE_DEGREES_PER_FRAME)) >> 0xc) << 0x10;
+        progress = progress_ratio(elapsed, frames);
+        int angle = ((progress * (item->wiggle_frames * BANNER_WIGGLE_DEGREES_PER_FRAME)) >> 0xc) << 0x10;
         int degrees = FX_DivS32(angle, DEGREES_PER_TURN);
         int sine = FX_SinIdx((u16)degrees >> 4);
         int fade = FX32_CONST(1.0) - progress;
         int swing = FX_MUL(sine, fade);
-        int homeY = item->layout->homeY;
-        item->posY = (homeY << 0xc) + (swing << 2);
+        int home_y = item->layout->home_y;
+        item->posY = (home_y << 0xc) + (swing << 2);
     } else {
-        int homeY = item->layout->homeY;
-        item->posY = homeY << 0xc;
+        int home_y = item->layout->home_y;
+        item->posY = home_y << 0xc;
     }
 }

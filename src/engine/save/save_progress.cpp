@@ -15,7 +15,7 @@
 #define OS_LOCK_ID_ERROR   (-3)
 
 extern "C" {
-int Link_GetMode(void);
+int link_get_mode(void);
 u32 CARD_GetBackupTotalSize(void);
 int CARDi_ReadBackup(u32 src, void *dst, u32 len, MIDmaCallback callback, void *arg, int is_async);
 int CARDi_WriteAndVerifyBackup(u32 dst, const void *src, u32 len, MIDmaCallback callback, void *arg,
@@ -24,17 +24,17 @@ void CARD_Init(void);
 void CARD_IdentifyBackup(int type);
 }
 
-u8 gSaveMagic[SAVE_MAGIC_SIZE];
+u8 g_save_magic[SAVE_MAGIC_SIZE];
 
-void InitSaveCard(int type, unsigned char *magic) {
+void init_save_card(int type, unsigned char *magic) {
     int i;
     unsigned char *d;
-    if (Link_GetMode() == LINK_MODE_CHILD)
+    if (link_get_mode() == LINK_MODE_CHILD)
         return;
     CARD_Init();
     CARD_IdentifyBackup(type);
-    MI_CpuClear8(gSaveMagic, SAVE_MAGIC_SIZE);
-    d = gSaveMagic;
+    MI_CpuClear8(g_save_magic, SAVE_MAGIC_SIZE);
+    d = g_save_magic;
     for (i = 0; i < SAVE_MAGIC_SIZE; i++) {
         unsigned char c = magic[i];
         if (c == 0)
@@ -43,19 +43,19 @@ void InitSaveCard(int type, unsigned char *magic) {
     }
 }
 
-int SaveData::SaveDataToCart(char* data, u32 size, u32 fileID)
+int SaveData::save_data_to_cart(char* data, u32 size, u32 fileID)
 {
     int lockID;
     u16 sum = 0;
     u32 freeVal;
     int retry;
-    u32 hdrOff, dataOff;
+    u32 hdr_off, data_off;
     u32 need;
-    u32 newBase;
-    u32 hdrOff2, dataOff2;
+    u32 new_base;
+    u32 hdr_off2, data_off2;
     int retry2;
 
-    if (Link_GetMode() == LINK_MODE_CHILD)
+    if (link_get_mode() == LINK_MODE_CHILD)
         return 1;
 
     freeVal = CARD_GetBackupTotalSize() >> 1;
@@ -69,7 +69,7 @@ int SaveData::SaveDataToCart(char* data, u32 size, u32 fileID)
     {
         int i = 0;
         u16 acc = 0;
-        const u8* t = gSaveMagic;
+        const u8* t = g_save_magic;
         do {
             u8 c = *t;
             i++;
@@ -94,11 +94,11 @@ int SaveData::SaveDataToCart(char* data, u32 size, u32 fileID)
     CARD_LockBackup(lockID);
 
     retry = 0;
-    hdrOff = need + SAVE_CHECKSUM_SIZE;
-    dataOff = need + SAVE_HEADER_SIZE;
+    hdr_off = need + SAVE_CHECKSUM_SIZE;
+    data_off = need + SAVE_HEADER_SIZE;
     while (CARDi_WriteAndVerifyBackup(need, &sum, SAVE_CHECKSUM_SIZE, 0, 0, 0) != 1 ||
-           CARDi_WriteAndVerifyBackup(hdrOff, gSaveMagic, SAVE_MAGIC_SIZE, 0, 0, 0) != 1 ||
-           CARDi_WriteAndVerifyBackup(dataOff, data, size, 0, 0, 0) != 1) {
+           CARDi_WriteAndVerifyBackup(hdr_off, g_save_magic, SAVE_MAGIC_SIZE, 0, 0, 0) != 1 ||
+           CARDi_WriteAndVerifyBackup(data_off, data, size, 0, 0, 0) != 1) {
         retry++;
         if (retry > 0) {
             CARD_UnlockBackup(lockID);
@@ -111,12 +111,12 @@ int SaveData::SaveDataToCart(char* data, u32 size, u32 fileID)
     CARD_LockBackup(lockID);
 
     retry2 = 0;
-    newBase = freeVal + need;
-    hdrOff2 = newBase + SAVE_CHECKSUM_SIZE;
-    dataOff2 = newBase + SAVE_HEADER_SIZE;
-    while (CARDi_WriteAndVerifyBackup(newBase, &sum, SAVE_CHECKSUM_SIZE, 0, 0, 0) != 1 ||
-           CARDi_WriteAndVerifyBackup(hdrOff2, gSaveMagic, SAVE_MAGIC_SIZE, 0, 0, 0) != 1 ||
-           CARDi_WriteAndVerifyBackup(dataOff2, data, size, 0, 0, 0) != 1) {
+    new_base = freeVal + need;
+    hdr_off2 = new_base + SAVE_CHECKSUM_SIZE;
+    data_off2 = new_base + SAVE_HEADER_SIZE;
+    while (CARDi_WriteAndVerifyBackup(new_base, &sum, SAVE_CHECKSUM_SIZE, 0, 0, 0) != 1 ||
+           CARDi_WriteAndVerifyBackup(hdr_off2, g_save_magic, SAVE_MAGIC_SIZE, 0, 0, 0) != 1 ||
+           CARDi_WriteAndVerifyBackup(data_off2, data, size, 0, 0, 0) != 1) {
         retry2++;
         if (retry2 > 0) {
             CARD_UnlockBackup(lockID);
@@ -130,7 +130,7 @@ int SaveData::SaveDataToCart(char* data, u32 size, u32 fileID)
     return 0;
 }
 
-int SaveData::ReadDataFromCart(char* buf, u32 len, u32 slot)
+int SaveData::read_data_from_cart(char* buf, u32 len, u32 slot)
 {
     u16 sum;
     int lock;
@@ -152,7 +152,7 @@ int SaveData::ReadDataFromCart(char* buf, u32 len, u32 slot)
     const u8* pm;
 
     crc = 0;
-    if (Link_GetMode() == LINK_MODE_CHILD)
+    if (link_get_mode() == LINK_MODE_CHILD)
         return 1;
     half = CARD_GetBackupTotalSize() >> 1;
     off = slot << 7;
@@ -176,7 +176,7 @@ int SaveData::ReadDataFromCart(char* buf, u32 len, u32 slot)
     CARD_UnlockBackup(lock);
     if (retry <= 0) {
         ok = 1;
-        pd = gSaveMagic;
+        pd = g_save_magic;
         pm = magic;
         for (i = 0; i < SAVE_MAGIC_SIZE; i++, pd++, pm++) {
             if (*pm != *pd) {
@@ -186,7 +186,7 @@ int SaveData::ReadDataFromCart(char* buf, u32 len, u32 slot)
         }
         if (ok == 1) {
             sum = 0;
-            pd = gSaveMagic;
+            pd = g_save_magic;
             for (i = 0; i < SAVE_MAGIC_SIZE; i++, pd++)
                 sum = sum + *pd;
             for (j = 0; j < len; j++) {
@@ -217,7 +217,7 @@ int SaveData::ReadDataFromCart(char* buf, u32 len, u32 slot)
     }
     CARD_UnlockBackup(lock);
     OS_ReleaseLockID(lock);
-    pd = gSaveMagic;
+    pd = g_save_magic;
     pm = magic;
     for (i = 0; i < SAVE_MAGIC_SIZE; i++, pd++, pm++) {
         if (*pm != *pd)

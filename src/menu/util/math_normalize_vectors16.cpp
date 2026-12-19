@@ -4,11 +4,11 @@
 #include "nitro/cp/cp_square_root.h"
 #include "menu/util/menu_math.h"
 
-void Math_NormalizeVectors16(Vector3_16 *v, int count, int clamp) {
+void math_normalize_vectors16(Vector316 *v, int count, int clamp) {
     int i;
     s64 len2;
-    Vector3_16 *next;
-    s64 nextLen2;
+    Vector316 *next;
+    s64 next_len2;
     int root;
     s64 recip;
     s64 scale;
@@ -21,13 +21,13 @@ void Math_NormalizeVectors16(Vector3_16 *v, int count, int clamp) {
         i = 1;
         next = v + 1;
         do {
-            nextLen2 = next->x * next->x + next->y * next->y + next->z * next->z;
+            next_len2 = next->x * next->x + next->y * next->y + next->z * next->z;
             CP_WaitSqrt();
             root = CP_GetSqrtResultImm32();
-            CP_SetSqrtImm64((u64)nextLen2 << 2);
+            CP_SetSqrtImm64((u64)next_len2 << 2);
             CP_WaitDiv();
             recip = CP_GetDivResultImm64();
-            CP_SetDivImm64_64((u64)RECIPROCAL_NUMERATOR_Q24 << 32, nextLen2);
+            CP_SetDivImm64_64((u64)RECIPROCAL_NUMERATOR_Q24 << 32, next_len2);
             scale = recip * root;
             v->x = (s16)((scale * v->x + (1LL << 44)) >> 45);
             v->y = (s16)((scale * v->y + (1LL << 44)) >> 45);

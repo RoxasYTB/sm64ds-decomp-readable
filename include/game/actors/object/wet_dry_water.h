@@ -11,29 +11,29 @@
 
 struct daObjWc_Mizu_c : dBgActor_c {
     u8 pad_31e[0x2];
-    dExtAnmTexSRT_c mTextureTransformer;
-    s32 mTargetPosY;
-    u8 mUseSpawnPosY;
+    dExtAnmTexSRT_c m_texture_transformer;
+    s32 m_target_pos_y;
+    u8 m_use_spawn_pos_y;
     u8 pad_339[0x3];
-    s32 mSoundID;
-    s8 mTrueAreaID;
+    s32 m_sound_id;
+    s8 m_true_area_id;
     u8 pad_341;
 
-    s16 mPhaseAngle;
-    s32 mWaterHeight;
+    s16 m_phase_angle;
+    s32 m_water_height;
 
     virtual ~daObjWc_Mizu_c() {}
 
-    virtual int InitResources();
-    virtual int CleanupResources();
+    virtual int init_resources();
+    virtual int cleanup_resources();
     virtual int Behavior();
     virtual int Render();
 
-    void UpdateClsnTransform();
-    void UpdateModelTransform();
+    void update_clsn_transform();
+    void update_model_transform();
 };
 
-typedef char daObjWc_Mizu_c_size_must_be_0x348[sizeof(daObjWc_Mizu_c) == 0x348 ? 1 : -1];
+typedef char DaObjWcMizuCSizeMustBe0x348[sizeof(daObjWc_Mizu_c) == 0x348 ? 1 : -1];
 
 #endif
 

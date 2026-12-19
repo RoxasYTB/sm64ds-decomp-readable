@@ -8,18 +8,18 @@
 
 #define FILE_LEAVE_FADE_DELAY_FRAMES 30
 
-void FileSelect_UpdateLeave(void) {
-    Ov007Work *work = gMenuWork;
-    if (work->states[STATES_STEP]->stateTicks == 0) {
-        InputLock_Set(0);
+void file_select_update_leave(void) {
+    Ov007Work *work = g_menu_work;
+    if (work->states[STATES_STEP]->state_ticks == 0) {
+        input_lock_set(0);
     }
-    work = gMenuWork;
-    if (work->states[STATES_STEP]->stateTicks != FILE_LEAVE_FADE_DELAY_FRAMES)
+    work = g_menu_work;
+    if (work->states[STATES_STEP]->state_ticks != FILE_LEAVE_FADE_DELAY_FRAMES)
         return;
-    if (work->pendingChoice == MENU_CHOICE_NONE) {
-        RequestScreenFade(SCREEN_FADE_FROM_BLACK, SCREEN_FADE_MODEL, Menu_ReturnToTitle);
+    if (work->pending_choice == MENU_CHOICE_NONE) {
+        request_screen_fade(SCREEN_FADE_FROM_BLACK, SCREEN_FADE_MODEL, menu_return_to_title);
     } else {
-        RequestScreenFade(SCREEN_FADE_FROM_WHITE, 0, FileSelect_OnLeaveFaded);
+        request_screen_fade(SCREEN_FADE_FROM_WHITE, 0, file_select_on_leave_faded);
     }
-    gMenuWork->callback(MENU_CMD_STOP_MUSIC);
+    g_menu_work->callback(MENU_CMD_STOP_MUSIC);
 }

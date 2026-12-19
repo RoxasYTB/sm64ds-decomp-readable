@@ -12,19 +12,19 @@
 extern "C" {
 #endif
 
-extern char gDebugSettings[];
+extern char g_debug_settings[];
 
 extern char *ACTOR_DEBUG_NAMES[ACTOR_DEBUG_NAME_COUNT];
 extern char *STAGE_DEBUG_NAMES[STAGE_DEBUG_NAME_COUNT];
-extern char sActorDebugNameError[8];
-extern char sStageDebugNameNotStage[12];
+extern char s_actor_debug_name_error[8];
+extern char s_stage_debug_name_not_stage[12];
 
-void SetDebugFontLoaded(void);
-void ClearDebugFontLoaded(void);
-void DebugFontBootStub(void);
+void set_debug_font_loaded(void);
+void clear_debug_font_loaded(void);
+void debug_font_boot_stub(void);
 
-char *GetActorDebugName(unsigned int);
-char *GetStageDebugName(void);
+char *get_actor_debug_name(unsigned int);
+char *get_stage_debug_name(void);
 
 #ifdef __cplusplus
 }

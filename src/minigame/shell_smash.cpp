@@ -1,4 +1,4 @@
-enum dScMgCurling2_c_AssetId {
+enum DScMgCurling2CAssetId {
     ASSET_D_2D_MG_BG_JOKYU_CURLING1_MATO_NSC_BIN = 0x0041,
     ASSET_D_2D_MG_BG_JOKYU_CURLING1_NSC_BIN = 0x0042,
     ASSET_D_2D_MG_BG_JOKYU_CURLING2_NSC_BIN = 0x0043,
@@ -135,721 +135,721 @@ typedef void (dScMgCurling2_c::*PMF0)();
 typedef void (dScMgCurling2_c::*PMF1)(int);
 
 extern "C" {
-extern int Mg_GetSubmittedScore(void);
-extern void Mg_SubmitScore(int self);
-extern int Mg_IsNewRecord(void);
-extern int Mg_GetTopRecord(void);
-extern void *Ov004_LoadFileByPath(const char *p);
-extern void Mg_RenderSubSpriteMtx(OamAttr *a, int b, int c, Matrix2x2 *matrix);
-extern void Mg_SetTopScreenYOffset(int a);
-extern void Mg_SetSharedState(s32 state);
-extern void Mg_DrawTopLeftCounter(int self);
-extern void Mg_DrawTopRightCounter(int a, int b);
-extern void Mg_DrawNumber(int a, int b, int c, int d, int e, int f, int g);
-extern void Mg_DrawBigNumber(int a, int b, int c, int d, int e, int f, int g);
-extern void Mg_RenderSpriteBoth(OamAttr *a, int b, int c, int d, int e);
-extern void PlayBank2AtScreenX(int id, int v);
+extern int mg_get_submitted_score(void);
+extern void mg_submit_score(int self);
+extern int mg_is_new_record(void);
+extern int mg_get_top_record(void);
+extern void *ov004_load_file_by_path(const char *p);
+extern void mg_render_sub_sprite_mtx(OamAttr *a, int b, int c, Matrix2x2 *matrix);
+extern void mg_set_top_screen_y_offset(int a);
+extern void mg_set_shared_state(s32 state);
+extern void mg_draw_top_left_counter(int self);
+extern void mg_draw_top_right_counter(int a, int b);
+extern void mg_draw_number(int a, int b, int c, int d, int e, int f, int g);
+extern void mg_draw_big_number(int a, int b, int c, int d, int e, int f, int g);
+extern void mg_render_sprite_both(OamAttr *a, int b, int c, int d, int e);
+extern void play_bank2_at_screen_x(int id, int v);
 struct OamAttr;
 struct Matrix2x2;
-extern void DrawOamSprite(OamAttr *attr, int x, int y, Matrix2x2 *mtx);
-extern void RenderOamBothScreens(void *a0, int a1, int a2, int a3, int a4, Matrix2x2 *a5);
-extern int GetGameLanguage(void);
-extern void SetBg2Offset(int a, int b);
-extern void SetBg0Offset(int a, int b);
-extern void DecompressLZ16(const void *src, void *dst);
-extern void *LoadFile(int handle);
-extern void Deallocate(void *p);
-extern void Ov004_Deallocate(void *p);
+extern void draw_oam_sprite(OamAttr *attr, int x, int y, Matrix2x2 *mtx);
+extern void render_oam_both_screens(void *a0, int a1, int a2, int a3, int a4, Matrix2x2 *a5);
+extern int get_game_language(void);
+extern void set_bg2_offset(int a, int b);
+extern void set_bg0_offset(int a, int b);
+extern void decompress_lz16(const void *src, void *dst);
+extern void *load_file(int handle);
+extern void deallocate(void *p);
+extern void ov004_deallocate(void *p);
 
 extern void GX_LoadBG3Scr(void *a, u32 b, u32 c);
 
-extern u8 gMainScreenLayers;
-extern u8 gSubScreenLayers;
-extern const unsigned char sCurling2StepXPicks[2] = {1, 2};
-extern const unsigned char sCurling2StepXFastPicks[2] = {1, 2};
-extern const int sCurling2StepModes[2] = {1, 2};
-extern const int sCurling2SeedStoneX[6] = {98, 128, 158, 113, 143, 128};
-extern const int sCurling2SeedStoneY[6] = {124, 124, 124, 96, 96, 68};
-extern const int sCurling2ScrollX[8] = {128, 128, 128, 0, 0, 256, 128, 256};
-extern const int sCurling2ScrollY[8] = {96, 96, 0, 96, 56, 56, 0, 96};
-extern OamAttr *sCurlingBitSprites[];
-extern OamAttr **sCurling2CounterSprites[];
-extern OamAttr sCurling2CursorSprites[];
-extern char sCurling2BgJokyuNcgPath;
+extern u8 g_main_screen_layers;
+extern u8 g_sub_screen_layers;
+extern const unsigned char s_curling2_step_x_picks[2] = {1, 2};
+extern const unsigned char s_curling2_step_x_fast_picks[2] = {1, 2};
+extern const int s_curling2_step_modes[2] = {1, 2};
+extern const int s_curling2_seed_stone_x[6] = {98, 128, 158, 113, 143, 128};
+extern const int s_curling2_seed_stone_y[6] = {124, 124, 124, 96, 96, 68};
+extern const int s_curling2_scroll_x[8] = {128, 128, 128, 0, 0, 256, 128, 256};
+extern const int s_curling2_scroll_y[8] = {96, 96, 0, 96, 56, 56, 0, 96};
+extern OamAttr *s_curling_bit_sprites[];
+extern OamAttr **s_curling2_counter_sprites[];
+extern OamAttr s_curling2_cursor_sprites[];
+extern char s_curling2_bg_jokyu_ncg_path;
 
-extern PMF0 sCurling2DragTable[];
-extern PMF sCurling2StepModeTable[];
-extern PMF sCurling2StepYTable[];
-extern PMF sCurling2StepXFastTable[];
-extern PMF1 sCurling2StoneTable[];
-extern PMF sCurling2StepXTable[];
-extern PMF0 sCurling2BehaviorTable[];
+extern PMF0 s_curling2_drag_table[];
+extern PMF s_curling2_step_mode_table[];
+extern PMF s_curling2_step_y_table[];
+extern PMF s_curling2_step_x_fast_table[];
+extern PMF1 s_curling2_stone_table[];
+extern PMF s_curling2_step_x_table[];
+extern PMF0 s_curling2_behavior_table[];
 }
 
-OamAttr sCurling2StoneSprite = {0x00f0, 0x81f0, 0x2000, 0x0000};
-OamAttr sCurling2TargetStoneSprite = {0x00f0, 0x81f0, 0x4000, 0x0000};
-OamAttr sCurling2StonesSprites = {0x04f0, 0x81f0, 0x3404, 0x0000};
-extern int ScreenXToPan(int a);
-extern int Sound_KeepLoopingWithTrackParams(int a, int b, int c, int d, int e, int f, int g, s16 h);
-extern void PlayBank2WithTrackParams(int a0, int a1, int a2, int a3, int s0);
+OamAttr s_curling2_stone_sprite = {0x00f0, 0x81f0, 0x2000, 0x0000};
+OamAttr s_curling2_target_stone_sprite = {0x00f0, 0x81f0, 0x4000, 0x0000};
+OamAttr s_curling2_stones_sprites = {0x04f0, 0x81f0, 0x3404, 0x0000};
+extern int screen_x_to_pan(int a);
+extern int sound_keep_looping_with_track_params(int a, int b, int c, int d, int e, int f, int g, s16 h);
+extern void play_bank2_with_track_params(int a0, int a1, int a2, int a3, int s0);
 
 namespace cstd {
 s16 atan2(s32, s32);
 s32 sqrt(u64 value);
 }
 namespace Sound {
-void PlayBank2_2D(unsigned int id);
+void play_bank2_2_d(unsigned int id);
 }
 
 dScMgCurling2_c::~dScMgCurling2_c() {}
 
-void dScMgCurling2_c::DrawValues() {
+void dScMgCurling2_c::draw_values() {
     int i;
     for (i = 0; i < CURLING2_VALUE_COUNT; i++) {
-        unsigned char mode = mValue[i].mode;
+        unsigned char mode = m_value[i].mode;
         if (mode != CURLING2_VALUE_OFF) {
-            int x = mValue[i].x >> 0xc;
-            int y = mValue[i].y >> 0xc;
-            int value = mValue[i].value;
+            int x = m_value[i].x >> 0xc;
+            int y = m_value[i].y >> 0xc;
+            int value = m_value[i].value;
             if (mode == CURLING2_VALUE_TARGET) {
-                Mg_DrawNumber(x, y, value, -1, -1, 0, 0);
+                mg_draw_number(x, y, value, -1, -1, 0, 0);
             } else {
-                Mg_DrawNumber(x, y, value, -1, -1, 0, CURLING2_VALUE_TARGET_COLOR);
+                mg_draw_number(x, y, value, -1, -1, 0, CURLING2_VALUE_TARGET_COLOR);
             }
         }
     }
 }
 
-void dScMgCurling2_c::AgeValues() {
+void dScMgCurling2_c::age_values() {
     int i;
     for (i = 0; i < CURLING2_VALUE_COUNT; i++) {
-        if (mValue[i].live != 0) {
-            if (mValue[i].lifetime != 0) {
-                mValue[i].lifetime -= 1;
-                mValue[i].y += mValue[i].yInc;
-                mValue[i].yInc -= CURLING2_VALUE_GRAVITY;
+        if (m_value[i].live != 0) {
+            if (m_value[i].lifetime != 0) {
+                m_value[i].lifetime -= 1;
+                m_value[i].y += m_value[i].y_inc;
+                m_value[i].y_inc -= CURLING2_VALUE_GRAVITY;
             } else {
-                mValue[i].live = 0;
-                mValue[i].mode = CURLING2_VALUE_OFF;
+                m_value[i].live = 0;
+                m_value[i].mode = CURLING2_VALUE_OFF;
             }
         }
     }
 }
 
-void dScMgCurling2_c::SpawnValue(int stone, int other) {
+void dScMgCurling2_c::spawn_value(int stone, int other) {
     int i;
     int sx;
     int sy;
 
     for (i = 0; i < CURLING2_VALUE_COUNT; i++) {
-        if (mValue[i].live != 0)
+        if (m_value[i].live != 0)
             continue;
 
-        sx = mStone[stone].x + mStone[other].x;
-        sy = mStone[stone].y + mStone[other].y;
+        sx = m_stone[stone].x + m_stone[other].x;
+        sy = m_stone[stone].y + m_stone[other].y;
 
-        mValue[i].live = 1;
-        mValue[i].mode = CURLING2_VALUE_TARGET;
-        mValue[i].x = sx >> 1;
-        mValue[i].y = sy >> 1;
-        mValue[i].lifetime = CURLING2_VALUE_FRAMES;
-        mValue[i].xInc = 0;
-        mValue[i].yInc = 0;
+        m_value[i].live = 1;
+        m_value[i].mode = CURLING2_VALUE_TARGET;
+        m_value[i].x = sx >> 1;
+        m_value[i].y = sy >> 1;
+        m_value[i].lifetime = CURLING2_VALUE_FRAMES;
+        m_value[i].x_inc = 0;
+        m_value[i].y_inc = 0;
 
-        if (mStone[stone].target != 0 && mStone[other].target != 0) {
-            mValue[i].value = (combo + 1) * CURLING2_VALUE_SCORE_STEP;
-        } else if (mStone[stone].target != 0 || mStone[other].target != 0) {
-            mValue[i].value = (combo + 1) * CURLING2_VALUE_SCORE_STEP;
+        if (m_stone[stone].target != 0 && m_stone[other].target != 0) {
+            m_value[i].value = (combo + 1) * CURLING2_VALUE_SCORE_STEP;
+        } else if (m_stone[stone].target != 0 || m_stone[other].target != 0) {
+            m_value[i].value = (combo + 1) * CURLING2_VALUE_SCORE_STEP;
         } else {
-            mValue[i].value = (combo + 1) * CURLING2_VALUE_SCORE_PLAIN;
-            mValue[i].mode = CURLING2_VALUE_PLAIN;
+            m_value[i].value = (combo + 1) * CURLING2_VALUE_SCORE_PLAIN;
+            m_value[i].mode = CURLING2_VALUE_PLAIN;
         }
 
         combo++;
         if (combo >= CURLING2_MAX_COMBO)
             combo = CURLING2_MAX_COMBO;
-        Mg_SubmitScore(mValue[i].value + Mg_GetSubmittedScore());
+        mg_submit_score(m_value[i].value + mg_get_submitted_score());
         return;
     }
 }
 
-void dScMgCurling2_c::ClearValues() {
+void dScMgCurling2_c::clear_values() {
     int i;
     for (i = 0; i < CURLING2_VALUE_COUNT; i++) {
-        mValue[i].live = 0;
-        mValue[i].mode = CURLING2_VALUE_OFF;
+        m_value[i].live = 0;
+        m_value[i].mode = CURLING2_VALUE_OFF;
     }
 }
 
-void dScMgCurling2_c::DrawPieces() {
+void dScMgCurling2_c::draw_pieces() {
     int i;
     for (i = 0; i < CURLING2_PIECE_COUNT; i++) {
-        if (mPiece[i].drawEnable) {
-            int x = mPiece[i].x >> 0xc;
-            int y = mPiece[i].y >> 0xc;
-            Mg_RenderSubSpriteMtx(sCurlingBitSprites[mPiece[i].sprite0], x, y, 0);
-            DrawOamSprite(sCurlingBitSprites[mPiece[i].sprite1], x, y, 0);
+        if (m_piece[i].draw_enable) {
+            int x = m_piece[i].x >> 0xc;
+            int y = m_piece[i].y >> 0xc;
+            mg_render_sub_sprite_mtx(s_curling_bit_sprites[m_piece[i].sprite0], x, y, 0);
+            draw_oam_sprite(s_curling_bit_sprites[m_piece[i].sprite1], x, y, 0);
         }
     }
 }
 
-void dScMgCurling2_c::StepYRampDown(int entry) {
-    if (mPiece[entry].countdown3 != 0) {
-        mPiece[entry].countdown3--;
-        if ((s16)mPiece[entry].countdown3 < 0)
-            mPiece[entry].countdown3 = 0;
-    } else if (mPiece[entry].yInc > CURLING2_PIECE_Y_REST) {
-        mPiece[entry].yInc -= CURLING2_PIECE_Y_STEP;
-        if ((short)mPiece[entry].yInc < CURLING2_PIECE_Y_REST)
-            mPiece[entry].yInc = CURLING2_PIECE_Y_REST;
+void dScMgCurling2_c::step_y_ramp_down(int entry) {
+    if (m_piece[entry].countdown3 != 0) {
+        m_piece[entry].countdown3--;
+        if ((s16)m_piece[entry].countdown3 < 0)
+            m_piece[entry].countdown3 = 0;
+    } else if (m_piece[entry].y_inc > CURLING2_PIECE_Y_REST) {
+        m_piece[entry].y_inc -= CURLING2_PIECE_Y_STEP;
+        if ((short)m_piece[entry].y_inc < CURLING2_PIECE_Y_REST)
+            m_piece[entry].y_inc = CURLING2_PIECE_Y_REST;
     } else {
-        mPiece[entry].yIndex = 0;
+        m_piece[entry].y_index = 0;
     }
 }
 
-void dScMgCurling2_c::StepYRampUp(int entry) {
-    if (mPiece[entry].yTarget > mPiece[entry].yInc) {
-        mPiece[entry].yInc += CURLING2_PIECE_Y_STEP;
-        if (mPiece[entry].yTarget > mPiece[entry].yInc)
-            mPiece[entry].yInc = mPiece[entry].yTarget;
+void dScMgCurling2_c::step_y_ramp_up(int entry) {
+    if (m_piece[entry].y_target > m_piece[entry].y_inc) {
+        m_piece[entry].y_inc += CURLING2_PIECE_Y_STEP;
+        if (m_piece[entry].y_target > m_piece[entry].y_inc)
+            m_piece[entry].y_inc = m_piece[entry].y_target;
     }
-    if (mPiece[entry].countdown3 != 0) {
-        mPiece[entry].countdown3--;
-        if ((s16)mPiece[entry].countdown3 < 0)
-            mPiece[entry].countdown3 = 0;
+    if (m_piece[entry].countdown3 != 0) {
+        m_piece[entry].countdown3--;
+        if ((s16)m_piece[entry].countdown3 < 0)
+            m_piece[entry].countdown3 = 0;
     } else {
-        mPiece[entry].yIndex = CURLING2_PIECE_Y_INDEX_DOWN;
-        mPiece[entry].countdown3 = (u8)(MG_RAND(CURLING2_PIECE_RESEED_SPREAD) + CURLING2_PIECE_RESEED_BASE);
+        m_piece[entry].y_index = CURLING2_PIECE_Y_INDEX_DOWN;
+        m_piece[entry].countdown3 = (u8)(MG_RAND(CURLING2_PIECE_RESEED_SPREAD) + CURLING2_PIECE_RESEED_BASE);
     }
 }
 
-void dScMgCurling2_c::StepYRestart(int entry) {
-    mPiece[entry].yInc = 0;
-    mPiece[entry].yTarget = (MG_RAND(CURLING2_PIECE_Y_TARGET_RANGE) << 4) + CURLING2_PIECE_Y_TARGET_BASE;
-    mPiece[entry].yIndex = 1;
-    mPiece[entry].countdown3 = (u8)(MG_RAND(CURLING2_PIECE_RESEED_SPREAD) + CURLING2_PIECE_RESEED_BASE);
+void dScMgCurling2_c::step_y_restart(int entry) {
+    m_piece[entry].y_inc = 0;
+    m_piece[entry].y_target = (MG_RAND(CURLING2_PIECE_Y_TARGET_RANGE) << 4) + CURLING2_PIECE_Y_TARGET_BASE;
+    m_piece[entry].y_index = 1;
+    m_piece[entry].countdown3 = (u8)(MG_RAND(CURLING2_PIECE_RESEED_SPREAD) + CURLING2_PIECE_RESEED_BASE);
 }
 
-void dScMgCurling2_c::StepXSettle(int entry) {
-    mPiece[entry].x = mPiece[entry].x + mPiece[entry].xInc;
-    mPiece[entry].y = mPiece[entry].y + mPiece[entry].yInc;
-    if (mPiece[entry].countdown != 0) {
-        mPiece[entry].countdown2--;
-        if ((s16)mPiece[entry].countdown2 < 0)
-            mPiece[entry].countdown2 = 0;
+void dScMgCurling2_c::step_x_settle(int entry) {
+    m_piece[entry].x = m_piece[entry].x + m_piece[entry].x_inc;
+    m_piece[entry].y = m_piece[entry].y + m_piece[entry].y_inc;
+    if (m_piece[entry].countdown != 0) {
+        m_piece[entry].countdown2--;
+        if ((s16)m_piece[entry].countdown2 < 0)
+            m_piece[entry].countdown2 = 0;
         return;
     }
-    if (mPiece[entry].xInc > 0) {
-        mPiece[entry].xInc = mPiece[entry].xInc - CURLING2_PIECE_X_SLOW_STEP;
-        if ((s16)mPiece[entry].xInc < 0)
-            mPiece[entry].xInc = 0;
+    if (m_piece[entry].x_inc > 0) {
+        m_piece[entry].x_inc = m_piece[entry].x_inc - CURLING2_PIECE_X_SLOW_STEP;
+        if ((s16)m_piece[entry].x_inc < 0)
+            m_piece[entry].x_inc = 0;
         return;
     }
-    if (mPiece[entry].xInc < 0) {
-        mPiece[entry].xInc = mPiece[entry].xInc + CURLING2_PIECE_X_SLOW_STEP;
-        if (mPiece[entry].xInc > 0)
-            mPiece[entry].xInc = 0;
+    if (m_piece[entry].x_inc < 0) {
+        m_piece[entry].x_inc = m_piece[entry].x_inc + CURLING2_PIECE_X_SLOW_STEP;
+        if (m_piece[entry].x_inc > 0)
+            m_piece[entry].x_inc = 0;
         return;
     }
-    mPiece[entry].xIndex = 0;
+    m_piece[entry].x_index = 0;
 }
 
-void dScMgCurling2_c::StepXPushNeg(int entry) {
-    mPiece[entry].x = mPiece[entry].x + mPiece[entry].xInc;
-    mPiece[entry].y = mPiece[entry].y + mPiece[entry].yInc;
+void dScMgCurling2_c::step_x_push_neg(int entry) {
+    m_piece[entry].x = m_piece[entry].x + m_piece[entry].x_inc;
+    m_piece[entry].y = m_piece[entry].y + m_piece[entry].y_inc;
 
-    if (mPiece[entry].countdown != 0) {
-        mPiece[entry].countdown--;
-        if ((s16)mPiece[entry].countdown < 0)
-            mPiece[entry].countdown = 0;
+    if (m_piece[entry].countdown != 0) {
+        m_piece[entry].countdown--;
+        if ((s16)m_piece[entry].countdown < 0)
+            m_piece[entry].countdown = 0;
         return;
     }
 
-    if (mPiece[entry].xInc > -CURLING2_PIECE_X_SLOW_LIMIT) {
-        mPiece[entry].xInc -= CURLING2_PIECE_X_SLOW_STEP;
-        if (mPiece[entry].xInc <= -CURLING2_PIECE_X_SLOW_LIMIT)
-            mPiece[entry].xInc = CURLING2_PIECE_X_SLOW_LIMIT;
+    if (m_piece[entry].x_inc > -CURLING2_PIECE_X_SLOW_LIMIT) {
+        m_piece[entry].x_inc -= CURLING2_PIECE_X_SLOW_STEP;
+        if (m_piece[entry].x_inc <= -CURLING2_PIECE_X_SLOW_LIMIT)
+            m_piece[entry].x_inc = CURLING2_PIECE_X_SLOW_LIMIT;
     }
 
-    if (mPiece[entry].countdown2 != 0) {
-        mPiece[entry].countdown2--;
-        if ((s16)mPiece[entry].countdown2 < 0)
-            mPiece[entry].countdown2 = 0;
+    if (m_piece[entry].countdown2 != 0) {
+        m_piece[entry].countdown2--;
+        if ((s16)m_piece[entry].countdown2 < 0)
+            m_piece[entry].countdown2 = 0;
         return;
     }
 
-    mPiece[entry].xIndex = CURLING2_X_STILL;
-    mPiece[entry].countdown2 = (u8)(MG_RAND(CURLING2_PIECE_RESEED_SPREAD) + CURLING2_PIECE_RESEED_BASE);
+    m_piece[entry].x_index = CURLING2_X_STILL;
+    m_piece[entry].countdown2 = (u8)(MG_RAND(CURLING2_PIECE_RESEED_SPREAD) + CURLING2_PIECE_RESEED_BASE);
 }
 
-void dScMgCurling2_c::StepXPushPos(int entry) {
-    mPiece[entry].x += mPiece[entry].xInc;
-    mPiece[entry].y += mPiece[entry].yInc;
+void dScMgCurling2_c::step_x_push_pos(int entry) {
+    m_piece[entry].x += m_piece[entry].x_inc;
+    m_piece[entry].y += m_piece[entry].y_inc;
 
-    if (mPiece[entry].countdown != 0) {
-        mPiece[entry].countdown--;
-        if ((s16)mPiece[entry].countdown < 0)
-            mPiece[entry].countdown = 0;
+    if (m_piece[entry].countdown != 0) {
+        m_piece[entry].countdown--;
+        if ((s16)m_piece[entry].countdown < 0)
+            m_piece[entry].countdown = 0;
         return;
     }
 
-    if (mPiece[entry].xInc < CURLING2_PIECE_X_SLOW_LIMIT) {
-        mPiece[entry].xInc += CURLING2_PIECE_X_SLOW_STEP;
-        if (mPiece[entry].xInc >= CURLING2_PIECE_X_SLOW_LIMIT)
-            mPiece[entry].xInc = CURLING2_PIECE_X_SLOW_LIMIT;
+    if (m_piece[entry].x_inc < CURLING2_PIECE_X_SLOW_LIMIT) {
+        m_piece[entry].x_inc += CURLING2_PIECE_X_SLOW_STEP;
+        if (m_piece[entry].x_inc >= CURLING2_PIECE_X_SLOW_LIMIT)
+            m_piece[entry].x_inc = CURLING2_PIECE_X_SLOW_LIMIT;
     }
 
-    if (mPiece[entry].countdown2 != 0) {
-        mPiece[entry].countdown2--;
-        if ((s16)mPiece[entry].countdown2 < 0)
-            mPiece[entry].countdown2 = 0;
+    if (m_piece[entry].countdown2 != 0) {
+        m_piece[entry].countdown2--;
+        if ((s16)m_piece[entry].countdown2 < 0)
+            m_piece[entry].countdown2 = 0;
         return;
     }
 
-    mPiece[entry].xIndex = CURLING2_X_STILL;
-    mPiece[entry].countdown2 = (u8)(MG_RAND(CURLING2_PIECE_RESEED_SPREAD) + CURLING2_PIECE_RESEED_BASE);
+    m_piece[entry].x_index = CURLING2_X_STILL;
+    m_piece[entry].countdown2 = (u8)(MG_RAND(CURLING2_PIECE_RESEED_SPREAD) + CURLING2_PIECE_RESEED_BASE);
 }
 
-void dScMgCurling2_c::StepXPick(int entry) {
-    if (mPiece[entry].countdown != 0) {
-        mPiece[entry].countdown--;
-        if ((s16)mPiece[entry].countdown < 0)
-            mPiece[entry].countdown = 0;
+void dScMgCurling2_c::step_x_pick(int entry) {
+    if (m_piece[entry].countdown != 0) {
+        m_piece[entry].countdown--;
+        if ((s16)m_piece[entry].countdown < 0)
+            m_piece[entry].countdown = 0;
         return;
     }
-    mPiece[entry].xInc = 0;
-    mPiece[entry].xIndex = sCurling2StepXPicks[MG_RAND(CURLING2_NUM_STEP_PICKS)];
-    mPiece[entry].countdown = (u8)MG_RAND(CURLING2_PIECE_COUNTDOWN_RANGE);
-    mPiece[entry].countdown2 = (u8)(MG_RAND(CURLING2_PIECE_HOLD_RANGE) + CURLING2_PIECE_HOLD_MIN);
+    m_piece[entry].x_inc = 0;
+    m_piece[entry].x_index = s_curling2_step_x_picks[MG_RAND(CURLING2_NUM_STEP_PICKS)];
+    m_piece[entry].countdown = (u8)MG_RAND(CURLING2_PIECE_COUNTDOWN_RANGE);
+    m_piece[entry].countdown2 = (u8)(MG_RAND(CURLING2_PIECE_HOLD_RANGE) + CURLING2_PIECE_HOLD_MIN);
 }
 
-void dScMgCurling2_c::StepXAndY(int entry) {
-    unsigned char k0 = mPiece[entry].xIndex;
-    (this->*sCurling2StepXTable[k0])(entry);
-    unsigned char k1 = mPiece[entry].yIndex;
-    (this->*sCurling2StepYTable[k1])(entry);
+void dScMgCurling2_c::step_x_and_y(int entry) {
+    unsigned char k0 = m_piece[entry].x_index;
+    (this->*s_curling2_step_x_table[k0])(entry);
+    unsigned char k1 = m_piece[entry].y_index;
+    (this->*s_curling2_step_y_table[k1])(entry);
 }
 
-void dScMgCurling2_c::StepXSettleFast(int entry) {
-    mPiece[entry].x += mPiece[entry].xInc;
-    mPiece[entry].y += mPiece[entry].yInc;
-    if (mPiece[entry].xInc > 0) {
-        mPiece[entry].xInc -= CURLING2_PIECE_X_FAST_STEP;
-        if ((short)mPiece[entry].xInc < 0)
-            mPiece[entry].xInc = 0;
-    } else if (mPiece[entry].xInc < 0) {
-        mPiece[entry].xInc += CURLING2_PIECE_X_FAST_STEP;
-        if (mPiece[entry].xInc > 0)
-            mPiece[entry].xInc = 0;
+void dScMgCurling2_c::step_x_settle_fast(int entry) {
+    m_piece[entry].x += m_piece[entry].x_inc;
+    m_piece[entry].y += m_piece[entry].y_inc;
+    if (m_piece[entry].x_inc > 0) {
+        m_piece[entry].x_inc -= CURLING2_PIECE_X_FAST_STEP;
+        if ((short)m_piece[entry].x_inc < 0)
+            m_piece[entry].x_inc = 0;
+    } else if (m_piece[entry].x_inc < 0) {
+        m_piece[entry].x_inc += CURLING2_PIECE_X_FAST_STEP;
+        if (m_piece[entry].x_inc > 0)
+            m_piece[entry].x_inc = 0;
     } else {
-        mPiece[entry].xIndex = 0;
+        m_piece[entry].x_index = 0;
     }
 }
 
-void dScMgCurling2_c::StepXPushNegFast(int entry) {
-    mPiece[entry].x = mPiece[entry].x + mPiece[entry].xInc;
-    mPiece[entry].y = mPiece[entry].y + mPiece[entry].yInc;
+void dScMgCurling2_c::step_x_push_neg_fast(int entry) {
+    m_piece[entry].x = m_piece[entry].x + m_piece[entry].x_inc;
+    m_piece[entry].y = m_piece[entry].y + m_piece[entry].y_inc;
 
-    if (mPiece[entry].countdown != 0) {
-        mPiece[entry].countdown--;
-        if ((s16)mPiece[entry].countdown < 0)
-            mPiece[entry].countdown = 0;
+    if (m_piece[entry].countdown != 0) {
+        m_piece[entry].countdown--;
+        if ((s16)m_piece[entry].countdown < 0)
+            m_piece[entry].countdown = 0;
         return;
     }
 
-    if (mPiece[entry].xInc > -CURLING2_PIECE_X_FAST_LIMIT) {
-        mPiece[entry].xInc -= CURLING2_PIECE_X_FAST_STEP;
-        if (mPiece[entry].xInc <= -CURLING2_PIECE_X_FAST_LIMIT)
-            mPiece[entry].xInc = CURLING2_PIECE_X_FAST_LIMIT;
+    if (m_piece[entry].x_inc > -CURLING2_PIECE_X_FAST_LIMIT) {
+        m_piece[entry].x_inc -= CURLING2_PIECE_X_FAST_STEP;
+        if (m_piece[entry].x_inc <= -CURLING2_PIECE_X_FAST_LIMIT)
+            m_piece[entry].x_inc = CURLING2_PIECE_X_FAST_LIMIT;
     }
 
-    if (mPiece[entry].countdown2 != 0) {
-        mPiece[entry].countdown2--;
-        if ((s16)mPiece[entry].countdown2 < 0)
-            mPiece[entry].countdown2 = 0;
+    if (m_piece[entry].countdown2 != 0) {
+        m_piece[entry].countdown2--;
+        if ((s16)m_piece[entry].countdown2 < 0)
+            m_piece[entry].countdown2 = 0;
         return;
     }
 
-    mPiece[entry].xIndex = CURLING2_X_STILL;
+    m_piece[entry].x_index = CURLING2_X_STILL;
 }
 
-void dScMgCurling2_c::StepXPushPosFast(int entry) {
-    mPiece[entry].x += mPiece[entry].xInc;
-    mPiece[entry].y += mPiece[entry].yInc;
+void dScMgCurling2_c::step_x_push_pos_fast(int entry) {
+    m_piece[entry].x += m_piece[entry].x_inc;
+    m_piece[entry].y += m_piece[entry].y_inc;
 
-    if (mPiece[entry].countdown != 0) {
-        mPiece[entry].countdown--;
-        if ((s16)mPiece[entry].countdown < 0)
-            mPiece[entry].countdown = 0;
+    if (m_piece[entry].countdown != 0) {
+        m_piece[entry].countdown--;
+        if ((s16)m_piece[entry].countdown < 0)
+            m_piece[entry].countdown = 0;
         return;
     }
 
-    if (mPiece[entry].xInc < CURLING2_PIECE_X_FAST_LIMIT) {
-        mPiece[entry].xInc += CURLING2_PIECE_X_FAST_STEP;
-        if (mPiece[entry].xInc >= CURLING2_PIECE_X_FAST_LIMIT)
-            mPiece[entry].xInc = CURLING2_PIECE_X_FAST_LIMIT;
+    if (m_piece[entry].x_inc < CURLING2_PIECE_X_FAST_LIMIT) {
+        m_piece[entry].x_inc += CURLING2_PIECE_X_FAST_STEP;
+        if (m_piece[entry].x_inc >= CURLING2_PIECE_X_FAST_LIMIT)
+            m_piece[entry].x_inc = CURLING2_PIECE_X_FAST_LIMIT;
     }
 
-    if (mPiece[entry].countdown2 != 0) {
-        mPiece[entry].countdown2--;
-        if ((s16)mPiece[entry].countdown2 < 0)
-            mPiece[entry].countdown2 = 0;
+    if (m_piece[entry].countdown2 != 0) {
+        m_piece[entry].countdown2--;
+        if ((s16)m_piece[entry].countdown2 < 0)
+            m_piece[entry].countdown2 = 0;
         return;
     }
 
-    mPiece[entry].xIndex = CURLING2_X_STILL;
+    m_piece[entry].x_index = CURLING2_X_STILL;
 }
 
-void dScMgCurling2_c::StepXPickFast(int entry) {
-    if (mPiece[entry].countdown != 0) {
-        mPiece[entry].countdown--;
-        if ((s16)mPiece[entry].countdown < 0)
-            mPiece[entry].countdown = 0;
+void dScMgCurling2_c::step_x_pick_fast(int entry) {
+    if (m_piece[entry].countdown != 0) {
+        m_piece[entry].countdown--;
+        if ((s16)m_piece[entry].countdown < 0)
+            m_piece[entry].countdown = 0;
         return;
     }
-    mPiece[entry].xInc = 0;
-    mPiece[entry].yInc = (MG_RAND(32) << 4) + 0x600;
-    mPiece[entry].xIndex = sCurling2StepXFastPicks[MG_RAND(CURLING2_NUM_STEP_PICKS)];
-    mPiece[entry].countdown = (u8)MG_RAND(CURLING2_PIECE_COUNTDOWN_RANGE);
-    mPiece[entry].countdown2 = (u8)(MG_RAND(CURLING2_PIECE_FAST_HOLD_RANGE) + CURLING2_PIECE_FAST_HOLD_MIN);
+    m_piece[entry].x_inc = 0;
+    m_piece[entry].y_inc = (MG_RAND(32) << 4) + 0x600;
+    m_piece[entry].x_index = s_curling2_step_x_fast_picks[MG_RAND(CURLING2_NUM_STEP_PICKS)];
+    m_piece[entry].countdown = (u8)MG_RAND(CURLING2_PIECE_COUNTDOWN_RANGE);
+    m_piece[entry].countdown2 = (u8)(MG_RAND(CURLING2_PIECE_FAST_HOLD_RANGE) + CURLING2_PIECE_FAST_HOLD_MIN);
 }
 
-void dScMgCurling2_c::StepXOnly(int entry) {
-    unsigned char idx = mPiece[entry].xIndex;
-    (this->*sCurling2StepXFastTable[idx])(entry);
+void dScMgCurling2_c::step_x_only(int entry) {
+    unsigned char idx = m_piece[entry].x_index;
+    (this->*s_curling2_step_x_fast_table[idx])(entry);
 }
 
-void dScMgCurling2_c::PickStepMode(int entry) {
+void dScMgCurling2_c::pick_step_mode(int entry) {
     unsigned roll = MG_RAND(8);
     int pick = 0;
     if (roll == 5)
         pick = 1;
-    mPiece[entry].modeIndex = sCurling2StepModes[pick];
-    mPiece[entry].xIndex = 0;
+    m_piece[entry].mode_index = s_curling2_step_modes[pick];
+    m_piece[entry].x_index = 0;
 }
 
-void dScMgCurling2_c::StepPieces() {
+void dScMgCurling2_c::step_pieces() {
     int i;
     for (i = 0; i < CURLING2_PIECE_COUNT; i++) {
-        if (mPiece[i].updateEnable != 0) {
-            unsigned char idx = mPiece[i].modeIndex;
-            (this->*sCurling2StepModeTable[idx])(i);
-            if ((mPiece[i].y >> 0xc) >= CURLING2_PIECE_WRAP_Y) {
-                mPiece[i].x = MG_RAND(CURLING2_PIECE_X_SLOTS) << 15;
-                mPiece[i].y = -FX32_CONST(8);
-                mPiece[i].xIndex = 0;
-                mPiece[i].modeIndex = 0;
-                mPiece[i].yIndex = 0;
+        if (m_piece[i].update_enable != 0) {
+            unsigned char idx = m_piece[i].mode_index;
+            (this->*s_curling2_step_mode_table[idx])(i);
+            if ((m_piece[i].y >> 0xc) >= CURLING2_PIECE_WRAP_Y) {
+                m_piece[i].x = MG_RAND(CURLING2_PIECE_X_SLOTS) << 15;
+                m_piece[i].y = -FX32_CONST(8);
+                m_piece[i].x_index = 0;
+                m_piece[i].mode_index = 0;
+                m_piece[i].y_index = 0;
             }
         }
     }
 }
 
-void dScMgCurling2_c::SeedPieces() {
+void dScMgCurling2_c::seed_pieces() {
     int i;
     unsigned int v;
 
     i = 0;
     for (; i < CURLING2_PIECE_COUNT; i++) {
-        mPiece[i].x = 0;
-        mPiece[i].y = 0;
-        mPiece[i].xInc = 0;
-        mPiece[i].yInc = 0;
-        mPiece[i].countdown = 0;
-        mPiece[i].countdown2 = 0;
-        mPiece[i].countdown3 = 0;
-        mPiece[i].updateEnable = 0;
-        mPiece[i].modeIndex = 0;
-        mPiece[i].xIndex = 0;
-        mPiece[i].yIndex = 0;
-        mPiece[i].drawEnable = 0;
-        mPiece[i].sprite0 = 0;
-        mPiece[i].sprite1 = 1;
+        m_piece[i].x = 0;
+        m_piece[i].y = 0;
+        m_piece[i].x_inc = 0;
+        m_piece[i].y_inc = 0;
+        m_piece[i].countdown = 0;
+        m_piece[i].countdown2 = 0;
+        m_piece[i].countdown3 = 0;
+        m_piece[i].update_enable = 0;
+        m_piece[i].mode_index = 0;
+        m_piece[i].x_index = 0;
+        m_piece[i].y_index = 0;
+        m_piece[i].draw_enable = 0;
+        m_piece[i].sprite0 = 0;
+        m_piece[i].sprite1 = 1;
     }
 
     i = 0;
     for (; i < CURLING2_PIECE_COUNT; i++) {
-        mPiece[i].x = MG_RAND(CURLING2_PIECE_X_SLOTS) << 15;
-        mPiece[i].y = -FX32_CONST(8);
-        mPiece[i].updateEnable = 1;
-        mPiece[i].drawEnable = 1;
-        mPiece[i].modeIndex = 0;
-        mPiece[i].xIndex = 0;
+        m_piece[i].x = MG_RAND(CURLING2_PIECE_X_SLOTS) << 15;
+        m_piece[i].y = -FX32_CONST(8);
+        m_piece[i].update_enable = 1;
+        m_piece[i].draw_enable = 1;
+        m_piece[i].mode_index = 0;
+        m_piece[i].x_index = 0;
 
-        mPiece[i].sprite0 = MG_RAND(CURLING2_PIECE_NUM_SPRITES);
+        m_piece[i].sprite0 = MG_RAND(CURLING2_PIECE_NUM_SPRITES);
 
-        v = mPiece[i].sprite0 + MG_RAND(CURLING2_PIECE_NUM_SPRITES - 1) + 1;
+        v = m_piece[i].sprite0 + MG_RAND(CURLING2_PIECE_NUM_SPRITES - 1) + 1;
         v = v & 0xff;
         if (v >= CURLING2_PIECE_NUM_SPRITES)
             v = (v - CURLING2_PIECE_NUM_SPRITES) & 0xff;
-        mPiece[i].sprite1 = v;
+        m_piece[i].sprite1 = v;
 
-        mPiece[i].countdown = (((i & 7) << 6) + MG_RAND(0x30));
+        m_piece[i].countdown = (((i & 7) << 6) + MG_RAND(0x30));
 
-        mPiece[i].x = MG_RAND(CURLING2_PIECE_X_SLOTS) << 15;
+        m_piece[i].x = MG_RAND(CURLING2_PIECE_X_SLOTS) << 15;
 
-        mPiece[i].y = ((MG_RAND(0x1a) << 3) - 8) << 0xc;
-        mPiece[i].countdown = 0;
+        m_piece[i].y = ((MG_RAND(0x1a) << 3) - 8) << 0xc;
+        m_piece[i].countdown = 0;
     }
 }
 
-void dScMgCurling2_c::DrawMarks() {
+void dScMgCurling2_c::draw_marks() {
     int i;
 
-    Mg_DrawTopRightCounter(Mg_GetSubmittedScore(), 6 );
+    mg_draw_top_right_counter(mg_get_submitted_score(), 6 );
     for (i = 0; i < CURLING2_NUM_MARKS; i++) {
-        if (mMark[i].drawn)
-            Mg_DrawBigNumber(mMark[i].x >> 12, mMark[i].y >> 12, mMark[i].value, -1, -1, 0, 0);
+        if (m_mark[i].drawn)
+            mg_draw_big_number(m_mark[i].x >> 12, m_mark[i].y >> 12, m_mark[i].value, -1, -1, 0, 0);
     }
 }
 
-void dScMgCurling2_c::AgeMarks() {
+void dScMgCurling2_c::age_marks() {
     int i;
 
     for (i = 0; i < CURLING2_NUM_MARKS; i++) {
-        if (mMark[i].enable == 0)
+        if (m_mark[i].enable == 0)
             continue;
-        if (mMark[i].countdown == 0)
+        if (m_mark[i].countdown == 0)
             continue;
-        mMark[i].countdown--;
-        if (mMark[i].countdown != 0)
+        m_mark[i].countdown--;
+        if (m_mark[i].countdown != 0)
             continue;
-        mMark[i].drawn = 1;
-        Sound::PlayBank2_2D(NCS_SE_MGS_TOUCH2);
+        m_mark[i].drawn = 1;
+        Sound::play_bank2_2_d(NCS_SE_MGS_TOUCH2);
     }
 }
 
-void dScMgCurling2_c::DrawCursor() {
-    if (mCursorVisible == 0)
+void dScMgCurling2_c::draw_cursor() {
+    if (m_cursor_visible == 0)
         return;
 
-    int x = mDragX;
-    int y = mDragY;
-    Mg_RenderSpriteBoth(sCurling2CursorSprites, (x >> 12) - CURLING2_CURSOR_ORIGIN_X, (y >> 12) - CURLING2_CURSOR_ORIGIN_Y, -1, 0);
+    int x = m_drag_x;
+    int y = m_drag_y;
+    mg_render_sprite_both(s_curling2_cursor_sprites, (x >> 12) - CURLING2_CURSOR_ORIGIN_X, (y >> 12) - CURLING2_CURSOR_ORIGIN_Y, -1, 0);
 }
 
-void dScMgCurling2_c::DragUpdate() {
+void dScMgCurling2_c::drag_update() {
     u8 idx;
     int dx;
     int oldx;
     int oldy;
     int diff;
-    u16 oldAng;
+    u16 old_ang;
     int mag;
 
-    idx = gActivePlayerSlot;
-    if (gTouchInfo[idx].held != 0) {
+    idx = g_active_player_slot;
+    if (g_touch_info[idx].held != 0) {
         int dy2;
         int dy;
-        u8 bx = gTouchInfo[idx].x;
-        u8 by = gTouchInfo[idx].y;
+        u8 bx = g_touch_info[idx].x;
+        u8 by = g_touch_info[idx].y;
 
-        oldx = mDragX;
-        oldy = mDragY;
-        mDragX = (bx << 12) + mGrabOffsetX;
-        mDragY = mGrabOffsetY + (by << 12);
-        if (mDragY <= FX32_CONST(148))
-            mDragY = FX32_CONST(148);
-        if (mDragX <= FX32_CONST(32))
-            mDragX = FX32_CONST(32);
-        if (mDragX >= FX32_CONST(224))
-            mDragX = FX32_CONST(224);
-        if (mDragY >= FX32_CONST(184))
-            mDragY = FX32_CONST(184);
-        dx = (mDragX - oldx) >> 12;
-        dy = (mDragY - oldy) >> 12;
+        oldx = m_drag_x;
+        oldy = m_drag_y;
+        m_drag_x = (bx << 12) + m_grab_offset_x;
+        m_drag_y = m_grab_offset_y + (by << 12);
+        if (m_drag_y <= FX32_CONST(148))
+            m_drag_y = FX32_CONST(148);
+        if (m_drag_x <= FX32_CONST(32))
+            m_drag_x = FX32_CONST(32);
+        if (m_drag_x >= FX32_CONST(224))
+            m_drag_x = FX32_CONST(224);
+        if (m_drag_y >= FX32_CONST(184))
+            m_drag_y = FX32_CONST(184);
+        dx = (m_drag_x - oldx) >> 12;
+        dy = (m_drag_y - oldy) >> 12;
         dy2 = dy * dy;
         if (cstd::sqrt((dx * dx + dy2)) <= 1) {
-            mDragX = oldx;
-            mDragY = oldy;
+            m_drag_x = oldx;
+            m_drag_y = oldy;
             return;
         }
-        diff = (mDragY - mSwingReferenceY) >> 12;
-        if (mSwingState == CURLING2_SWING_READY) {
-            PlayBank2AtScreenX(NCS_SE_MGT_CUR_TOUCH_BAR, mDragX);
-            mSwingState = CURLING2_SWING_STROKE;
-            mLastSwingDeltaY = (mDragY - mSwingReferenceY) >> 12;
-            mSwingReferenceY = mDragY;
-        } else if (mSwingState == CURLING2_SWING_REVERSED) {
-            if (mLastSwingDeltaY * diff > 0) {
+        diff = (m_drag_y - m_swing_reference_y) >> 12;
+        if (m_swing_state == CURLING2_SWING_READY) {
+            play_bank2_at_screen_x(NCS_SE_MGT_CUR_TOUCH_BAR, m_drag_x);
+            m_swing_state = CURLING2_SWING_STROKE;
+            m_last_swing_delta_y = (m_drag_y - m_swing_reference_y) >> 12;
+            m_swing_reference_y = m_drag_y;
+        } else if (m_swing_state == CURLING2_SWING_REVERSED) {
+            if (m_last_swing_delta_y * diff > 0) {
                 if (diff < 0)
                     diff = -diff;
                 if (diff >= CURLING2_SWING_REVERSE_PX)
-                    mSwingState = CURLING2_SWING_READY;
+                    m_swing_state = CURLING2_SWING_READY;
             } else {
-                mLastSwingDeltaY = diff;
-                mSwingReferenceY = mDragY;
+                m_last_swing_delta_y = diff;
+                m_swing_reference_y = m_drag_y;
             }
         } else {
-            if (mLastSwingDeltaY * diff < 0)
-                mSwingState = CURLING2_SWING_REVERSED;
-            mLastSwingDeltaY = (mDragY - mSwingReferenceY) >> 12;
-            mSwingReferenceY = mDragY;
+            if (m_last_swing_delta_y * diff < 0)
+                m_swing_state = CURLING2_SWING_REVERSED;
+            m_last_swing_delta_y = (m_drag_y - m_swing_reference_y) >> 12;
+            m_swing_reference_y = m_drag_y;
         }
-        oldAng = mThrowAngle;
+        old_ang = m_throw_angle;
         dx >>= 1;
-        mThrowAngle = cstd::atan2(dy, dx);
+        m_throw_angle = cstd::atan2(dy, dx);
         {
-            u16 a = mThrowAngle;
+            u16 a = m_throw_angle;
 
             if (a <= DEG(180) && a >= DEG(90)) {
-                mThrowAngle = DEG(180);
+                m_throw_angle = DEG(180);
             } else if (a <= DEG(90)) {
-                mThrowAngle = 0;
+                m_throw_angle = 0;
             }
         }
-        mThrowAngle = (mThrowAngle + oldAng) >> 1;
+        m_throw_angle = (m_throw_angle + old_ang) >> 1;
         mag = cstd::sqrt((dx * dx + dy2)) * CURLING2_SWING_SPEED_GAIN;
         mag = (mag << 12) >> 4;
         if (mag >= CURLING2_MAX_SWING_SPEED)
             mag = CURLING2_MAX_SWING_SPEED;
-        if (mag > mThrowSpeed)
-            mThrowSpeed = mag;
-        if (mThrowSpeed > mag)
-            mThrowSpeed -= (mThrowSpeed - mag) >> 1;
+        if (mag > m_throw_speed)
+            m_throw_speed = mag;
+        if (m_throw_speed > mag)
+            m_throw_speed -= (m_throw_speed - mag) >> 1;
         {
-            int j = gActivePlayerSlot;
-            int ay = (mDragY >> 12) - gTouchInfo[j].y;
-            int ax = (mDragX >> 12) - gTouchInfo[j].x;
+            int j = g_active_player_slot;
+            int ay = (m_drag_y >> 12) - g_touch_info[j].y;
+            int ax = (m_drag_x >> 12) - g_touch_info[j].x;
 
-            mGrabOffsetX = ax << 12;
-            mGrabOffsetY = ay << 12;
+            m_grab_offset_x = ax << 12;
+            m_grab_offset_y = ay << 12;
         }
         return;
     }
-    mDragState = CURLING2_DRAG_BEGIN;
-    mCursorVisible = 1;
+    m_drag_state = CURLING2_DRAG_BEGIN;
+    m_cursor_visible = 1;
 }
 
-void dScMgCurling2_c::DragBegin() {
+void dScMgCurling2_c::drag_begin() {
     int idx;
     int flag = 0;
     int x;
     int y;
 
-    idx = gActivePlayerSlot;
-    if (gTouchInfo[idx].held != 0) {
-        if (gTouchInfo[idx].edge != 0)
+    idx = g_active_player_slot;
+    if (g_touch_info[idx].held != 0) {
+        if (g_touch_info[idx].edge != 0)
             flag = 1;
     }
     if (flag == 0)
         return;
 
-    x = (mDragX >> 0xc) - gTouchInfo[idx].x;
-    y = (mDragY >> 0xc) - gTouchInfo[idx].y;
+    x = (m_drag_x >> 0xc) - g_touch_info[idx].x;
+    y = (m_drag_y >> 0xc) - g_touch_info[idx].y;
 
-    mGrabOffsetX = x << 0xc;
-    mGrabOffsetY = y << 0xc;
-    mDragState = CURLING2_DRAG_UPDATE;
-    mThrowAngle = DEG(270);
+    m_grab_offset_x = x << 0xc;
+    m_grab_offset_y = y << 0xc;
+    m_drag_state = CURLING2_DRAG_UPDATE;
+    m_throw_angle = DEG(270);
 
-    if (sndCooldown == 0) {
-        PlayBank2AtScreenX(NCS_SE_MGS_TUKAMU, mDragX);
-        sndCooldown = CURLING2_HIT_SOUND_COOLDOWN;
+    if (snd_cooldown == 0) {
+        play_bank2_at_screen_x(NCS_SE_MGS_TUKAMU, m_drag_x);
+        snd_cooldown = CURLING2_HIT_SOUND_COOLDOWN;
     }
 
-    mUnusedDragX = 0;
-    mUnusedDragY = 0;
-    mGrabX = mDragX + mGrabOffsetX;
-    mSwingReferenceY = mDragY + mGrabOffsetY;
-    mLastSwingDeltaY = CURLING2_NONE;
-    mSwingState = CURLING2_SWING_READY;
+    m_unused_drag_x = 0;
+    m_unused_drag_y = 0;
+    m_grab_x = m_drag_x + m_grab_offset_x;
+    m_swing_reference_y = m_drag_y + m_grab_offset_y;
+    m_last_swing_delta_y = CURLING2_NONE;
+    m_swing_state = CURLING2_SWING_READY;
 }
 
-void dScMgCurling2_c::DrawCounter() {
+void dScMgCurling2_c::draw_counter() {
     int left;
-    if (mCounterVisible == 0)
+    if (m_counter_visible == 0)
         return;
     left = CURLING2_NUM_THROWS - thrown;
     if (left < 0)
         left = 0;
-    Mg_RenderSubSpriteMtx(&sCurling2StoneSprite, CURLING2_LEFT_STONE_X, CURLING2_LEFT_STONE_Y, 0);
-    Mg_RenderSubSpriteMtx(sCurling2CounterSprites[GetGameLanguage()][1], CURLING2_LEFT_LABEL_X, CURLING2_LEFT_STONE_Y, 0);
-    Mg_DrawBigNumber(CURLING2_LEFT_COUNT_X, CURLING2_LEFT_STONE_Y, left, 0, 0, 0, 0);
+    mg_render_sub_sprite_mtx(&s_curling2_stone_sprite, CURLING2_LEFT_STONE_X, CURLING2_LEFT_STONE_Y, 0);
+    mg_render_sub_sprite_mtx(s_curling2_counter_sprites[get_game_language()][1], CURLING2_LEFT_LABEL_X, CURLING2_LEFT_STONE_Y, 0);
+    mg_draw_big_number(CURLING2_LEFT_COUNT_X, CURLING2_LEFT_STONE_Y, left, 0, 0, 0, 0);
 }
 
-void dScMgCurling2_c::DrawStones() {
+void dScMgCurling2_c::draw_stones() {
     int x, y;
     int i;
 
     for (i = 0; i < STONE_NUM; i++) {
         OamAttr *tex;
-        if (mStone[i].active == 0)
+        if (m_stone[i].active == 0)
             continue;
-        if (mStone[i].visible == 0)
+        if (m_stone[i].visible == 0)
             continue;
-        x = mStone[i].x >> 12;
-        y = mStone[i].y >> 12;
-        if (mStone[i].target != 0)
-            tex = &sCurling2TargetStoneSprite;
+        x = m_stone[i].x >> 12;
+        y = m_stone[i].y >> 12;
+        if (m_stone[i].target != 0)
+            tex = &s_curling2_target_stone_sprite;
         else
-            tex = &sCurling2StoneSprite;
-        RenderOamBothScreens(tex, x, y, -1, 1, 0);
-        RenderOamBothScreens(&sCurling2StonesSprites, x, y + CURLING2_SHADOW_DY, -1, CURLING2_SHADOW_PRIORITY, 0);
+            tex = &s_curling2_stone_sprite;
+        render_oam_both_screens(tex, x, y, -1, 1, 0);
+        render_oam_both_screens(&s_curling2_stones_sprites, x, y + CURLING2_SHADOW_DY, -1, CURLING2_SHADOW_PRIORITY, 0);
     }
 }
 
-void dScMgCurling2_c::SeparateStones(int stoneIndex) {
-    int hitIndex;
-    int nextIndex;
+void dScMgCurling2_c::separate_stones(int stone_index) {
+    int hit_index;
+    int next_index;
     int dx;
     int dy;
     int distance;
-    u16 contactAngle;
+    u16 contact_angle;
 
-    for (hitIndex = 0; hitIndex < STONE_NUM; hitIndex++) {
-        if (mStone[hitIndex].active == 0)
+    for (hit_index = 0; hit_index < STONE_NUM; hit_index++) {
+        if (m_stone[hit_index].active == 0)
             continue;
-        if (stoneIndex == hitIndex)
+        if (stone_index == hit_index)
             continue;
-        dx = (mStone[hitIndex].x - mStone[stoneIndex].x) >> 12;
-        dy = (mStone[hitIndex].y - mStone[stoneIndex].y) >> 12;
+        dx = (m_stone[hit_index].x - m_stone[stone_index].x) >> 12;
+        dy = (m_stone[hit_index].y - m_stone[stone_index].y) >> 12;
         distance = cstd::sqrt((dx * dx + dy * dy));
-        contactAngle = cstd::atan2(dy, dx);
+        contact_angle = cstd::atan2(dy, dx);
         if (distance > CURLING2_STONE_DIAMETER)
             continue;
         {
-            int contactCos;
-            int contactSin;
-            int separationX;
-            int separationY;
+            int contact_cos;
+            int contact_sin;
+            int separation_x;
+            int separation_y;
 
-            contactCos = FX_CosIdx(contactAngle >> 4);
-            separationX = FX_MUL(contactCos, CURLING2_STONE_SEPARATION);
-            mStone[hitIndex].x = mStone[stoneIndex].x + (separationX << 12);
-            contactSin = FX_SinIdx(contactAngle >> 4);
-            separationY = FX_MUL(contactSin, CURLING2_STONE_SEPARATION);
-            mStone[hitIndex].y = mStone[stoneIndex].y + (separationY << 12);
-            for (nextIndex = 0; nextIndex < STONE_NUM; nextIndex++) {
+            contact_cos = FX_CosIdx(contact_angle >> 4);
+            separation_x = FX_MUL(contact_cos, CURLING2_STONE_SEPARATION);
+            m_stone[hit_index].x = m_stone[stone_index].x + (separation_x << 12);
+            contact_sin = FX_SinIdx(contact_angle >> 4);
+            separation_y = FX_MUL(contact_sin, CURLING2_STONE_SEPARATION);
+            m_stone[hit_index].y = m_stone[stone_index].y + (separation_y << 12);
+            for (next_index = 0; next_index < STONE_NUM; next_index++) {
                 int dx2;
                 int dy2;
-                int nextDistance;
-                u16 nextContactAngle;
+                int next_distance;
+                u16 next_contact_angle;
 
-                if (mStone[nextIndex].active == 0)
+                if (m_stone[next_index].active == 0)
                     continue;
-                if (hitIndex == nextIndex)
+                if (hit_index == next_index)
                     continue;
-                dx2 = (mStone[nextIndex].x - mStone[hitIndex].x) >> 12;
-                dy2 = (mStone[nextIndex].y - mStone[hitIndex].y) >> 12;
-                nextDistance = cstd::sqrt((dx2 * dx2 + dy2 * dy2));
-                nextContactAngle = cstd::atan2(dy2, dx2);
-                if (nextDistance > CURLING2_STONE_DIAMETER)
+                dx2 = (m_stone[next_index].x - m_stone[hit_index].x) >> 12;
+                dy2 = (m_stone[next_index].y - m_stone[hit_index].y) >> 12;
+                next_distance = cstd::sqrt((dx2 * dx2 + dy2 * dy2));
+                next_contact_angle = cstd::atan2(dy2, dx2);
+                if (next_distance > CURLING2_STONE_DIAMETER)
                     continue;
                 {
-                    int nextContactCos;
-                    int nextContactSin;
-                    int nextSeparationX;
-                    int nextSeparationY;
+                    int next_contact_cos;
+                    int next_contact_sin;
+                    int next_separation_x;
+                    int next_separation_y;
 
-                    nextContactCos = FX_CosIdx(nextContactAngle >> 4);
-                    nextSeparationX = FX_MUL(nextContactCos, CURLING2_STONE_SEPARATION);
-                    mStone[nextIndex].x = mStone[hitIndex].x + (nextSeparationX << 12);
-                    nextContactSin = FX_SinIdx(nextContactAngle >> 4);
-                    nextSeparationY = FX_MUL(nextContactSin, CURLING2_STONE_SEPARATION);
-                    mStone[nextIndex].y = mStone[hitIndex].y + (nextSeparationY << 12);
-                    PlayBank2AtScreenX(NCS_SE_MGT_CUR_KORA_CLASH, mStone[stoneIndex].x);
-                    SpawnValue(stoneIndex, hitIndex);
+                    next_contact_cos = FX_CosIdx(next_contact_angle >> 4);
+                    next_separation_x = FX_MUL(next_contact_cos, CURLING2_STONE_SEPARATION);
+                    m_stone[next_index].x = m_stone[hit_index].x + (next_separation_x << 12);
+                    next_contact_sin = FX_SinIdx(next_contact_angle >> 4);
+                    next_separation_y = FX_MUL(next_contact_sin, CURLING2_STONE_SEPARATION);
+                    m_stone[next_index].y = m_stone[hit_index].y + (next_separation_y << 12);
+                    play_bank2_at_screen_x(NCS_SE_MGT_CUR_KORA_CLASH, m_stone[stone_index].x);
+                    spawn_value(stone_index, hit_index);
                     return;
                 }
             }
@@ -858,141 +858,141 @@ void dScMgCurling2_c::SeparateStones(int stoneIndex) {
     }
 }
 
-void dScMgCurling2_c::ResolveStoneCollision(int stoneIndex) {
-    long long wideContactSin;
-    long long wideContactCos;
-    int hitIndex;
+void dScMgCurling2_c::resolve_stone_collision(int stone_index) {
+    long long wide_contact_sin;
+    long long wide_contact_cos;
+    int hit_index;
     int dx;
     int dy;
 
-    for (hitIndex = 0; hitIndex < STONE_NUM; hitIndex++) {
-        if (mStone[hitIndex].active == 0)
+    for (hit_index = 0; hit_index < STONE_NUM; hit_index++) {
+        if (m_stone[hit_index].active == 0)
             continue;
-        if (stoneIndex == hitIndex)
+        if (stone_index == hit_index)
             continue;
-        if (mStone[hitIndex].state == CURLING2_STONE_WAIT)
+        if (m_stone[hit_index].state == CURLING2_STONE_WAIT)
             continue;
-        if (mStone[hitIndex].state == CURLING2_STONE_STEER)
+        if (m_stone[hit_index].state == CURLING2_STONE_STEER)
             continue;
-        dy = mStone[hitIndex].y;
-        dx = mStone[hitIndex].x - mStone[stoneIndex].x;
-        dy -= mStone[stoneIndex].y;
+        dy = m_stone[hit_index].y;
+        dx = m_stone[hit_index].x - m_stone[stone_index].x;
+        dy -= m_stone[stone_index].y;
         if ((cstd::sqrt(((long long)dx * dx + (long long)dy * dy)) >> 12) >= CURLING2_STONE_DIAMETER)
             continue;
         {
-            int hitVelocityX;
-            int hitVelocityY;
-            u16 contactAngle;
-            u16 relativeAngle;
-            int relativeAngleIndex;
-            int relativeCos;
-            int relativeSin;
-            int contactSin;
-            int contactCos;
-            int movingNormal;
-            int movingTangent;
-            int hitNormal;
-            int hitTangent;
-            int pixelY;
+            int hit_velocity_x;
+            int hit_velocity_y;
+            u16 contact_angle;
+            u16 relative_angle;
+            int relative_angle_index;
+            int relative_cos;
+            int relative_sin;
+            int contact_sin;
+            int contact_cos;
+            int moving_normal;
+            int moving_tangent;
+            int hit_normal;
+            int hit_tangent;
+            int pixel_y;
             int xi;
-            int *pHitX;
-            int *pX;
-            int *pHitY;
+            int *p_hit_x;
+            int *p_x;
+            int *p_hit_y;
 
-            dx = mStone[hitIndex].x - mStone[stoneIndex].x;
-            dy = mStone[hitIndex].y - mStone[stoneIndex].y;
-            pHitX = &mStone[hitIndex].x;
-            pX = &mStone[stoneIndex].x;
-            pHitY = &mStone[hitIndex].y;
-            contactAngle = cstd::atan2(dy, dx);
-            u16 &hitAngle = mStone[hitIndex].angle;
-            relativeAngle = mStone[stoneIndex].angle - contactAngle;
-            relativeAngleIndex = (relativeAngle >> 4) * 2;
-            relativeCos = FX_SinCosTable_[relativeAngleIndex + 1];
-            relativeSin = FX_SinCosTable_[relativeAngleIndex];
-            movingNormal = FX_MUL(relativeCos, mStone[stoneIndex].speed);
-            movingTangent = FX_MUL(relativeSin, mStone[stoneIndex].speed);
-            relativeAngle = mStone[hitIndex].angle - contactAngle;
-            relativeAngleIndex = (relativeAngle >> 4) * 2;
-            relativeCos = FX_SinCosTable_[relativeAngleIndex + 1];
-            relativeSin = FX_SinCosTable_[relativeAngleIndex];
-            hitNormal = FX_MUL(relativeCos, mStone[hitIndex].speed);
-            contactSin = FX_SinIdx(contactAngle >> 4);
-            contactCos = FX_CosIdx(contactAngle >> 4);
-            hitTangent = FX_MUL(relativeSin, mStone[hitIndex].speed);
-            wideContactCos = (long long)contactCos;
-            dy = (int)((wideContactCos * hitNormal + FX32_CONST(0.5)) >> 12) -
-                 FX_MUL(contactSin, movingTangent);
-            wideContactSin = (long long)contactSin;
-            dx = (int)((wideContactSin * hitNormal + FX32_CONST(0.5)) >> 12) +
-                 FX_MUL(contactCos, movingTangent);
-            hitVelocityX = FX_MUL(contactCos, movingNormal) - FX_MUL(contactSin, hitTangent);
-            hitVelocityY = (int)((wideContactSin * movingNormal + FX32_CONST(0.5)) >> 12) +
-                           FX_MUL(contactCos, hitTangent);
-            mStone[stoneIndex].angle = cstd::atan2(dx, dy);
-            mStone[stoneIndex].speed = cstd ::sqrt(((long long)dy * dy + (long long)dx * dx));
-            mStone[stoneIndex].x = mStone[hitIndex].x - FX_MUL(contactCos, FX32_CONST(27));
-            mStone[stoneIndex].y =
-                mStone[hitIndex].y - (int)((wideContactSin * FX32_CONST(27) + FX32_CONST(0.5)) >> 12);
-            xi = mStone[stoneIndex].x >> 12;
-            pixelY = mStone[stoneIndex].y >> 12;
+            dx = m_stone[hit_index].x - m_stone[stone_index].x;
+            dy = m_stone[hit_index].y - m_stone[stone_index].y;
+            p_hit_x = &m_stone[hit_index].x;
+            p_x = &m_stone[stone_index].x;
+            p_hit_y = &m_stone[hit_index].y;
+            contact_angle = cstd::atan2(dy, dx);
+            u16 &hit_angle = m_stone[hit_index].angle;
+            relative_angle = m_stone[stone_index].angle - contact_angle;
+            relative_angle_index = (relative_angle >> 4) * 2;
+            relative_cos = FX_SinCosTable_[relative_angle_index + 1];
+            relative_sin = FX_SinCosTable_[relative_angle_index];
+            moving_normal = FX_MUL(relative_cos, m_stone[stone_index].speed);
+            moving_tangent = FX_MUL(relative_sin, m_stone[stone_index].speed);
+            relative_angle = m_stone[hit_index].angle - contact_angle;
+            relative_angle_index = (relative_angle >> 4) * 2;
+            relative_cos = FX_SinCosTable_[relative_angle_index + 1];
+            relative_sin = FX_SinCosTable_[relative_angle_index];
+            hit_normal = FX_MUL(relative_cos, m_stone[hit_index].speed);
+            contact_sin = FX_SinIdx(contact_angle >> 4);
+            contact_cos = FX_CosIdx(contact_angle >> 4);
+            hit_tangent = FX_MUL(relative_sin, m_stone[hit_index].speed);
+            wide_contact_cos = (long long)contact_cos;
+            dy = (int)((wide_contact_cos * hit_normal + FX32_CONST(0.5)) >> 12) -
+                 FX_MUL(contact_sin, moving_tangent);
+            wide_contact_sin = (long long)contact_sin;
+            dx = (int)((wide_contact_sin * hit_normal + FX32_CONST(0.5)) >> 12) +
+                 FX_MUL(contact_cos, moving_tangent);
+            hit_velocity_x = FX_MUL(contact_cos, moving_normal) - FX_MUL(contact_sin, hit_tangent);
+            hit_velocity_y = (int)((wide_contact_sin * moving_normal + FX32_CONST(0.5)) >> 12) +
+                           FX_MUL(contact_cos, hit_tangent);
+            m_stone[stone_index].angle = cstd::atan2(dx, dy);
+            m_stone[stone_index].speed = cstd ::sqrt(((long long)dy * dy + (long long)dx * dx));
+            m_stone[stone_index].x = m_stone[hit_index].x - FX_MUL(contact_cos, FX32_CONST(27));
+            m_stone[stone_index].y =
+                m_stone[hit_index].y - (int)((wide_contact_sin * FX32_CONST(27) + FX32_CONST(0.5)) >> 12);
+            xi = m_stone[stone_index].x >> 12;
+            pixel_y = m_stone[stone_index].y >> 12;
             if (xi - CURLING2_STONE_RADIUS < 0) {
-                xi = mStone[stoneIndex].x - FX32_CONST(12);
-                *pHitX += xi;
-                mStone[stoneIndex].x = FX32_CONST(12);
+                xi = m_stone[stone_index].x - FX32_CONST(12);
+                *p_hit_x += xi;
+                m_stone[stone_index].x = FX32_CONST(12);
             }
             if (xi + CURLING2_STONE_RADIUS > CURLING2_SHEET_W) {
-                *pHitX += mStone[stoneIndex].x - FX32_CONST(244);
-                mStone[stoneIndex].x = FX32_CONST(244);
+                *p_hit_x += m_stone[stone_index].x - FX32_CONST(244);
+                m_stone[stone_index].x = FX32_CONST(244);
             }
-            if (pixelY - CURLING2_STONE_RADIUS < -CURLING2_SHEET_TOP) {
-                mStone[stoneIndex].y = -FX32_CONST(212);
-                *pHitY = mStone[stoneIndex].y + FX32_CONST(24);
+            if (pixel_y - CURLING2_STONE_RADIUS < -CURLING2_SHEET_TOP) {
+                m_stone[stone_index].y = -FX32_CONST(212);
+                *p_hit_y = m_stone[stone_index].y + FX32_CONST(24);
             }
-            hitAngle = cstd::atan2(hitVelocityY, hitVelocityX);
-            mStone[hitIndex].speed = cstd::sqrt(
-                ((long long)hitVelocityX * hitVelocityX + (long long)hitVelocityY * hitVelocityY));
-            mStone[stoneIndex].state = CURLING2_STONE_SLIDE;
-            mStone[hitIndex].state = CURLING2_STONE_SLIDE;
-            if (mStone[hitIndex].speed >= FX32_CONST(3.5)) {
-                mStone[hitIndex].fast = 1;
+            hit_angle = cstd::atan2(hit_velocity_y, hit_velocity_x);
+            m_stone[hit_index].speed = cstd::sqrt(
+                ((long long)hit_velocity_x * hit_velocity_x + (long long)hit_velocity_y * hit_velocity_y));
+            m_stone[stone_index].state = CURLING2_STONE_SLIDE;
+            m_stone[hit_index].state = CURLING2_STONE_SLIDE;
+            if (m_stone[hit_index].speed >= FX32_CONST(3.5)) {
+                m_stone[hit_index].fast = 1;
             } else {
-                mStone[hitIndex].fast = 0;
+                m_stone[hit_index].fast = 0;
             }
-            PlayBank2AtScreenX(NCS_SE_MGT_CUR_KORA_CLASH, *pX);
-            SpawnValue(stoneIndex, hitIndex);
+            play_bank2_at_screen_x(NCS_SE_MGT_CUR_KORA_CLASH, *p_x);
+            spawn_value(stone_index, hit_index);
             return;
         }
     }
 }
 
-void dScMgCurling2_c::StoneSpin(int stoneIndex) {
-    int cosHeading = FX_CosIdx(mStone[stoneIndex].angle >> 4);
-    int speed = mStone[stoneIndex].speed;
-    mStone[stoneIndex].spinVel = -FX_MUL(cosHeading, speed) >> 2;
+void dScMgCurling2_c::stone_spin(int stone_index) {
+    int cosHeading = FX_CosIdx(m_stone[stone_index].angle >> 4);
+    int speed = m_stone[stone_index].speed;
+    m_stone[stone_index].spin_vel = -FX_MUL(cosHeading, speed) >> 2;
 }
 
-void dScMgCurling2_c::StoneSteer(int stoneIndex) {
-    u8 playerSlot = gActivePlayerSlot;
-    if (gTouchInfo[playerSlot].held != 0) {
-        int grabX = mStone[stoneIndex].grabX;
-        mStone[stoneIndex].x = grabX + (gTouchInfo[playerSlot].x << 12);
-        int stoneXPixels = mStone[stoneIndex].x >> 12;
-        if (stoneXPixels < CURLING2_STONE_MIN_X)
-            mStone[stoneIndex].x = FX32_CONST(14);
-        if (stoneXPixels > CURLING2_STONE_MAX_X)
-            mStone[stoneIndex].x = FX32_CONST(242);
-        int stoneX = mStone[stoneIndex].x >> 12;
-        int grabXPixels = stoneX - gTouchInfo[playerSlot].x;
-        int stoneY = mStone[stoneIndex].y >> 12;
-        int grabYPixels = stoneY - gTouchInfo[playerSlot].y;
-        mStone[stoneIndex].grabX = grabXPixels << 12;
-        mStone[stoneIndex].grabY = grabYPixels << 12;
+void dScMgCurling2_c::stone_steer(int stone_index) {
+    u8 player_slot = g_active_player_slot;
+    if (g_touch_info[player_slot].held != 0) {
+        int grab_x = m_stone[stone_index].grab_x;
+        m_stone[stone_index].x = grab_x + (g_touch_info[player_slot].x << 12);
+        int stone_x_pixels = m_stone[stone_index].x >> 12;
+        if (stone_x_pixels < CURLING2_STONE_MIN_X)
+            m_stone[stone_index].x = FX32_CONST(14);
+        if (stone_x_pixels > CURLING2_STONE_MAX_X)
+            m_stone[stone_index].x = FX32_CONST(242);
+        int stone_x = m_stone[stone_index].x >> 12;
+        int grab_x_pixels = stone_x - g_touch_info[player_slot].x;
+        int stone_y = m_stone[stone_index].y >> 12;
+        int grab_y_pixels = stone_y - g_touch_info[player_slot].y;
+        m_stone[stone_index].grab_x = grab_x_pixels << 12;
+        m_stone[stone_index].grab_y = grab_y_pixels << 12;
     } else {
-        mStone[stoneIndex].state = CURLING2_STONE_WAIT;
-        int dx = (mDragX - mStone[stoneIndex].x) >> 12;
-        int stoneY = mStone[stoneIndex].y;
-        int dy = (mDragY - stoneY) >> 12;
+        m_stone[stone_index].state = CURLING2_STONE_WAIT;
+        int dx = (m_drag_x - m_stone[stone_index].x) >> 12;
+        int stone_y = m_stone[stone_index].y;
+        int dy = (m_drag_y - stone_y) >> 12;
         if (dx < -CURLING2_GRAB_HALF_W)
             return;
         if (dx > CURLING2_GRAB_HALF_W)
@@ -1001,15 +1001,15 @@ void dScMgCurling2_c::StoneSteer(int stoneIndex) {
             return;
         if (dy > CURLING2_GRAB_HALF_H)
             return;
-        mDragY = stoneY + FX32_CONST(21);
+        m_drag_y = stone_y + FX32_CONST(21);
     }
 }
 
-void dScMgCurling2_c::StoneRest(int i) {
-    ResolveStoneCollision(i);
+void dScMgCurling2_c::stone_rest(int i) {
+    resolve_stone_collision(i);
 }
 
-void dScMgCurling2_c::StoneSlide(int stoneIndex) {
+void dScMgCurling2_c::StoneSlide(int stone_index) {
     int zi;
     int x;
     int z;
@@ -1021,67 +1021,67 @@ void dScMgCurling2_c::StoneSlide(int stoneIndex) {
     int cosAngle;
     int sinAngle;
 
-    cosAngle = FX_CosIdx(mStone[stoneIndex].angle >> 4);
-    mStone[stoneIndex].x += FX_MUL(cosAngle, mStone[stoneIndex].speed);
-    sinAngle = FX_SinIdx(mStone[stoneIndex].angle >> 4);
-    mStone[stoneIndex].y += FX_MUL(sinAngle, mStone[stoneIndex].speed);
-    mStone[stoneIndex].spinAngle += mStone[stoneIndex].spinVel;
+    cosAngle = FX_CosIdx(m_stone[stone_index].angle >> 4);
+    m_stone[stone_index].x += FX_MUL(cosAngle, m_stone[stone_index].speed);
+    sinAngle = FX_SinIdx(m_stone[stone_index].angle >> 4);
+    m_stone[stone_index].y += FX_MUL(sinAngle, m_stone[stone_index].speed);
+    m_stone[stone_index].spin_angle += m_stone[stone_index].spin_vel;
 
-    x = mStone[stoneIndex].x;
-    z = mStone[stoneIndex].y;
+    x = m_stone[stone_index].x;
+    z = m_stone[stone_index].y;
     xi = x >> 12;
     zi = z >> 12;
 
     if (xi + CURLING2_STONE_RADIUS >= CURLING2_SHEET_W) {
-        mStone[stoneIndex].angle = DEG(180) - mStone[stoneIndex].angle;
-        mStone[stoneIndex].x = FX32_CONST(244);
-        PlayBank2AtScreenX(NCS_SE_MGS_KORHIT, mStone[stoneIndex].x);
+        m_stone[stone_index].angle = DEG(180) - m_stone[stone_index].angle;
+        m_stone[stone_index].x = FX32_CONST(244);
+        play_bank2_at_screen_x(NCS_SE_MGS_KORHIT, m_stone[stone_index].x);
     } else if (xi - CURLING2_STONE_RADIUS < 0) {
-        mStone[stoneIndex].angle = DEG(180) - mStone[stoneIndex].angle;
-        mStone[stoneIndex].x = FX32_CONST(12);
-        PlayBank2AtScreenX(NCS_SE_MGS_KORHIT, mStone[stoneIndex].x);
+        m_stone[stone_index].angle = DEG(180) - m_stone[stone_index].angle;
+        m_stone[stone_index].x = FX32_CONST(12);
+        play_bank2_at_screen_x(NCS_SE_MGS_KORHIT, m_stone[stone_index].x);
     }
 
     if (zi + CURLING2_STONE_RADIUS > CURLING2_SHEET_BOTTOM) {
-        mStone[stoneIndex].angle = -mStone[stoneIndex].angle;
-        mStone[stoneIndex].y = FX32_CONST(180);
-        PlayBank2AtScreenX(NCS_SE_MGS_KORHIT, mStone[stoneIndex].x);
+        m_stone[stone_index].angle = -m_stone[stone_index].angle;
+        m_stone[stone_index].y = FX32_CONST(180);
+        play_bank2_at_screen_x(NCS_SE_MGS_KORHIT, m_stone[stone_index].x);
     } else if (zi - CURLING2_STONE_RADIUS < -CURLING2_SHEET_TOP) {
-        mStone[stoneIndex].angle = -mStone[stoneIndex].angle;
-        mStone[stoneIndex].y = -FX32_CONST(212);
-        PlayBank2AtScreenX(NCS_SE_MGS_KORHIT, mStone[stoneIndex].x);
+        m_stone[stone_index].angle = -m_stone[stone_index].angle;
+        m_stone[stone_index].y = -FX32_CONST(212);
+        play_bank2_at_screen_x(NCS_SE_MGS_KORHIT, m_stone[stone_index].x);
     }
 
-    zi = mStone[stoneIndex].speed;
+    zi = m_stone[stone_index].speed;
     v = zi >> 9;
     if (v <= CURLING2_MIN_FRICTION)
         v = CURLING2_MIN_FRICTION;
 
-    mStone[stoneIndex].speed -= v;
-    pd = &mStone[stoneIndex].speed;
-    if (mStone[stoneIndex].speed <= 0) {
-        mStone[stoneIndex].speed = 0;
-        mStone[stoneIndex].state = CURLING2_STONE_REST;
+    m_stone[stone_index].speed -= v;
+    pd = &m_stone[stone_index].speed;
+    if (m_stone[stone_index].speed <= 0) {
+        m_stone[stone_index].speed = 0;
+        m_stone[stone_index].state = CURLING2_STONE_REST;
     }
 
-    ResolveStoneCollision(stoneIndex);
-    StoneSpin(stoneIndex);
+    resolve_stone_collision(stone_index);
+    stone_spin(stone_index);
 
     v = *pd;
     w = -CURLING2_GLIDE_PARAM_MAX - ((CURLING2_GLIDE_SPEED_FULL - (v >> 8)) * -CURLING2_GLIDE_PARAM_MAX) / CURLING2_GLIDE_SPEED_FULL;
     p = v >> 7;
     if (p >= CURLING2_MAX_VOLUME)
         p = CURLING2_MAX_VOLUME;
-    mStone[stoneIndex].snd = Sound_KeepLoopingWithTrackParams(mStone[stoneIndex].snd, NCS_SEQARC_SYSTEM, NCS_SE_MGT_CUR_KORA_GLIDE_LV, CURLING2_GLIDE_TRACK, p, w,
-                                           ScreenXToPan(mStone[stoneIndex].x), 0);
+    m_stone[stone_index].snd = sound_keep_looping_with_track_params(m_stone[stone_index].snd, NCS_SEQARC_SYSTEM, NCS_SE_MGT_CUR_KORA_GLIDE_LV, CURLING2_GLIDE_TRACK, p, w,
+                                           screen_x_to_pan(m_stone[stone_index].x), 0);
 }
 
-void dScMgCurling2_c::StoneWait(int idx) {
-    if (mDragState != CURLING2_DRAG_UPDATE)
+void dScMgCurling2_c::stone_wait(int idx) {
+    if (m_drag_state != CURLING2_DRAG_UPDATE)
         return;
 
-    int v = (mDragX - mStone[idx].x) >> 12;
-    int w = (mDragY - mStone[idx].y) >> 12;
+    int v = (m_drag_x - m_stone[idx].x) >> 12;
+    int w = (m_drag_y - m_stone[idx].y) >> 12;
     if (v < -CURLING2_GRAB_HALF_W)
         return;
     if (v > CURLING2_GRAB_HALF_W)
@@ -1091,45 +1091,45 @@ void dScMgCurling2_c::StoneWait(int idx) {
     if (w > CURLING2_GRAB_HALF_H)
         return;
 
-    mStone[idx].state = CURLING2_STONE_SLIDE;
-    mStone[idx].angle = mThrowAngle;
-    mStone[idx].speed = mThrowSpeed;
+    m_stone[idx].state = CURLING2_STONE_SLIDE;
+    m_stone[idx].angle = m_throw_angle;
+    m_stone[idx].speed = m_throw_speed;
 
-    if (mThrowAngle < DEG(213.75) || mThrowAngle > DEG(326.25)) {
-        if (mThrowAngle >= DEG(90) && mThrowAngle <= DEG(213.75)) {
-            mThrowAngle = DEG(213.75);
+    if (m_throw_angle < DEG(213.75) || m_throw_angle > DEG(326.25)) {
+        if (m_throw_angle >= DEG(90) && m_throw_angle <= DEG(213.75)) {
+            m_throw_angle = DEG(213.75);
         } else {
-            mThrowAngle = DEG(326.25);
+            m_throw_angle = DEG(326.25);
         }
-        mStone[idx].angle = mThrowAngle;
+        m_stone[idx].angle = m_throw_angle;
     }
 
-    if (mThrowSpeed >= FX32_CONST(3.5)) {
-        mStone[idx].fast = 1;
+    if (m_throw_speed >= FX32_CONST(3.5)) {
+        m_stone[idx].fast = 1;
     } else {
-        mStone[idx].fast = 0;
+        m_stone[idx].fast = 0;
     }
 
     spawning = 1;
-    mSpawnTimer = 0;
+    m_spawn_timer = 0;
     combo = 0;
-    mUnusedStoneFlagA = 0;
-    mUnusedStoneFlagB = 0;
-    SeparateStones(idx);
+    m_unused_stone_flag_a = 0;
+    m_unused_stone_flag_b = 0;
+    separate_stones(idx);
 
     int vol = CURLING2_MAX_VOLUME;
-    if (mStone[idx].fast == 0)
+    if (m_stone[idx].fast == 0)
         vol = CURLING2_HALF_VOLUME;
-    PlayBank2WithTrackParams(NCS_SE_MGS_KORAAT, CURLING2_HIT_TRACK, vol, 0, ScreenXToPan(mStone[idx].x));
+    play_bank2_with_track_params(NCS_SE_MGS_KORAAT, CURLING2_HIT_TRACK, vol, 0, screen_x_to_pan(m_stone[idx].x));
 }
 
-void dScMgCurling2_c::NextStone() {
+void dScMgCurling2_c::next_stone() {
     if (spawning == 0)
         return;
-    if (mSpawnTimer != 0) {
-        mSpawnTimer--;
-        if ((s16)mSpawnTimer <= 0) {
-            mSpawnTimer = 0;
+    if (m_spawn_timer != 0) {
+        m_spawn_timer--;
+        if ((s16)m_spawn_timer <= 0) {
+            m_spawn_timer = 0;
         }
         return;
     }
@@ -1138,288 +1138,288 @@ void dScMgCurling2_c::NextStone() {
         int n = thrown;
         if (n >= CURLING2_NUM_THROWS)
             return;
-        mStone[n].active = 1;
-        mStone[n].visible = 1;
-        mStone[n].x = FX32_CONST(128);
-        mStone[n].y = FX32_CONST(128);
-        mStone[n].timer = 0;
-        mStone[n].fast = 0;
-        mStone[n].state = CURLING2_STONE_WAIT;
-        mStone[n].target = 0;
-        mStone[n].unusedFlag = 0;
+        m_stone[n].active = 1;
+        m_stone[n].visible = 1;
+        m_stone[n].x = FX32_CONST(128);
+        m_stone[n].y = FX32_CONST(128);
+        m_stone[n].timer = 0;
+        m_stone[n].fast = 0;
+        m_stone[n].state = CURLING2_STONE_WAIT;
+        m_stone[n].target = 0;
+        m_stone[n].unused_flag = 0;
         if (thrown == 0) {
-            SeedStones();
+            seed_stones();
         } else {
-            Sound::PlayBank2_2D(NCS_SE_MGS_RESET_BAR);
+            Sound::play_bank2_2_d(NCS_SE_MGS_RESET_BAR);
         }
         thrown += 1;
-        mDragX = FX32_CONST(128);
-        mDragY = FX32_CONST(176);
-        mDragState = CURLING2_DRAG_BEGIN;
-        mCursorVisible = 1;
-        ClearStoneFlags();
+        m_drag_x = FX32_CONST(128);
+        m_drag_y = FX32_CONST(176);
+        m_drag_state = CURLING2_DRAG_BEGIN;
+        m_cursor_visible = 1;
+        clear_stone_flags();
     }
 }
 
-void dScMgCurling2_c::SeedStones() {
+void dScMgCurling2_c::seed_stones() {
     int i;
     for (i = 0; i < CURLING2_NUM_SEED_STONES; i++) {
-        mStone[i + CURLING2_NUM_THROWS].active = 1;
-        mStone[i + CURLING2_NUM_THROWS].visible = 1;
-        mStone[i + CURLING2_NUM_THROWS].x = sCurling2SeedStoneX[i] << 0xc;
-        mStone[i + CURLING2_NUM_THROWS].y = (-(sCurling2SeedStoneY[i] + CURLING2_SEED_Y_OFFSET)) << 12;
-        mStone[i + CURLING2_NUM_THROWS].state = CURLING2_STONE_REST;
-        mStone[i + CURLING2_NUM_THROWS].speed = 0;
-        mStone[i + CURLING2_NUM_THROWS].target = 1;
+        m_stone[i + CURLING2_NUM_THROWS].active = 1;
+        m_stone[i + CURLING2_NUM_THROWS].visible = 1;
+        m_stone[i + CURLING2_NUM_THROWS].x = s_curling2_seed_stone_x[i] << 0xc;
+        m_stone[i + CURLING2_NUM_THROWS].y = (-(s_curling2_seed_stone_y[i] + CURLING2_SEED_Y_OFFSET)) << 12;
+        m_stone[i + CURLING2_NUM_THROWS].state = CURLING2_STONE_REST;
+        m_stone[i + CURLING2_NUM_THROWS].speed = 0;
+        m_stone[i + CURLING2_NUM_THROWS].target = 1;
     }
 }
 
-void dScMgCurling2_c::ClearStoneFlags() {
+void dScMgCurling2_c::clear_stone_flags() {
     int i;
     for (i = 0; i < STONE_NUM; i++) {
-        mStone[i].unusedFlag = 0;
+        m_stone[i].unused_flag = 0;
     }
 }
 
 void dScMgCurling2_c::Idle() {}
 
-void dScMgCurling2_c::EndRound() {
+void dScMgCurling2_c::end_round() {
     int i;
-    if (mStateTimer != 0) {
-        mStateTimer -= 1;
-        if ((s16)mStateTimer <= 0)
-            mStateTimer = 0;
+    if (m_state_timer != 0) {
+        m_state_timer -= 1;
+        if ((s16)m_state_timer <= 0)
+            m_state_timer = 0;
         return;
     }
 
-    if (Mg_IsNewRecord() != 0) {
-        gameOver = 0;
-        mState = CURLING2_IDLE;
-        Mg_SetSharedState(MG_STATE_RESULTS);
+    if (mg_is_new_record() != 0) {
+        game_over = 0;
+        m_state = CURLING2_IDLE;
+        mg_set_shared_state(MG_STATE_RESULTS);
     } else {
-        mState = CURLING2_IDLE;
-        Mg_SetSharedState(MG_STATE_RESULTS);
+        m_state = CURLING2_IDLE;
+        mg_set_shared_state(MG_STATE_RESULTS);
     }
-    mPromptEnabled = 0;
-    mCursorVisible = 0;
+    m_prompt_enabled = 0;
+    m_cursor_visible = 0;
     for (i = 0; i < STONE_NUM; i++) {
-        mStone[i].visible = 0;
+        m_stone[i].visible = 0;
     }
-    mCounterVisible = 0;
+    m_counter_visible = 0;
 }
 
-void dScMgCurling2_c::NextThrow() {
+void dScMgCurling2_c::next_throw() {
     int i;
-    AgeMarks();
-    if (mStateTimer != 0) {
-        mStateTimer -= 1;
-        if ((s16)mStateTimer <= 0)
-            mStateTimer = 0;
+    age_marks();
+    if (m_state_timer != 0) {
+        m_state_timer -= 1;
+        if ((s16)m_state_timer <= 0)
+            m_state_timer = 0;
         return;
     }
-    mState = CURLING2_PLAY;
+    m_state = CURLING2_PLAY;
     if (thrown >= CURLING2_NUM_THROWS) {
-        mState = CURLING2_END_ROUND;
-        mStateTimer = CURLING2_STATE_DELAY;
-        gameOver = 1;
-        Sound::PlayBank2_2D(NCS_SE_MGS_END_WHIST);
+        m_state = CURLING2_END_ROUND;
+        m_state_timer = CURLING2_STATE_DELAY;
+        game_over = 1;
+        Sound::play_bank2_2_d(NCS_SE_MGS_END_WHIST);
     }
     for (i = 0; i < CURLING2_NUM_THROWS; i++) {
-        mMark[i].x = 0;
-        mMark[i].y = 0;
-        mMark[i].value = 0;
-        mMark[i].countdown = 0;
-        mMark[i].drawn = 0;
-        mMark[i].enable = 0;
+        m_mark[i].x = 0;
+        m_mark[i].y = 0;
+        m_mark[i].value = 0;
+        m_mark[i].countdown = 0;
+        m_mark[i].drawn = 0;
+        m_mark[i].enable = 0;
     }
-    NextStone();
+    next_stone();
 }
 
 void dScMgCurling2_c::Play() {
-    if (mStateTimer != 0) {
-        mStateTimer--;
+    if (m_state_timer != 0) {
+        m_state_timer--;
         return;
     }
-    if (mPromptBlinkCount == 0) {
-        mPromptEnabled = 1;
-        mPromptBlinkCount = 1;
-        mPromptBlinkTimer = 0;
+    if (m_prompt_blink_count == 0) {
+        m_prompt_enabled = 1;
+        m_prompt_blink_count = 1;
+        m_prompt_blink_timer = 0;
     }
-    if (sndCooldown != 0)
-        sndCooldown--;
-    (this->*sCurling2DragTable[mDragState])();
+    if (snd_cooldown != 0)
+        snd_cooldown--;
+    (this->*s_curling2_drag_table[m_drag_state])();
 
     {
         int count = 0;
         int i = 0;
         for (; i < STONE_NUM; i++) {
-            if (mStone[i].active != 0) {
-                mStone[i].prevX = mStone[i].x;
-                mStone[i].prevY = mStone[i].y;
-                if (mStone[i].timer != 0)
-                    mStone[i].timer--;
-                (this->*sCurling2StoneTable[mStone[i].state])(i);
-                if (mStone[i].state != CURLING2_STONE_REST)
+            if (m_stone[i].active != 0) {
+                m_stone[i].prev_x = m_stone[i].x;
+                m_stone[i].prev_y = m_stone[i].y;
+                if (m_stone[i].timer != 0)
+                    m_stone[i].timer--;
+                (this->*s_curling2_stone_table[m_stone[i].state])(i);
+                if (m_stone[i].state != CURLING2_STONE_REST)
                     count++;
             }
         }
         if (count != 0)
             return;
     }
-    mState = CURLING2_NEXT_THROW;
-    mStateTimer = CURLING2_STATE_DELAY;
+    m_state = CURLING2_NEXT_THROW;
+    m_state_timer = CURLING2_STATE_DELAY;
 }
 
-void dScMgCurling2_c::BeginRound() {
-    ResetGame();
+void dScMgCurling2_c::begin_round() {
+    reset_game();
     spawning = 1;
-    mSpawnTimer = 0;
-    mCounterVisible = 1;
-    NextStone();
-    mState = CURLING2_PLAY;
+    m_spawn_timer = 0;
+    m_counter_visible = 1;
+    next_stone();
+    m_state = CURLING2_PLAY;
 }
 
-void dScMgCurling2_c::Scroll() {
+void dScMgCurling2_c::scroll() {
     int idx;
 
-    if (scrollIdx == CURLING2_NONE) {
-        scrollIdx = 0;
+    if (scroll_idx == CURLING2_NONE) {
+        scroll_idx = 0;
     } else {
         idx = MG_RAND(CURLING2_NUM_SCROLL_SETS);
-        if (scrollIdx == idx) {
+        if (scroll_idx == idx) {
             idx += MG_RAND(CURLING2_NUM_SCROLL_SETS - 1) + 1;
             if (idx >= CURLING2_NUM_SCROLL_SETS)
                 idx -= CURLING2_NUM_SCROLL_SETS;
         }
-        scrollIdx = idx;
+        scroll_idx = idx;
     }
 
-    bg2x = sCurling2ScrollX[scrollIdx * 2];
-    bg2y = sCurling2ScrollY[scrollIdx * 2];
-    bg0x = sCurling2ScrollX[scrollIdx * 2 + 1];
-    bg0y = sCurling2ScrollY[scrollIdx * 2 + 1];
+    bg2x = s_curling2_scroll_x[scroll_idx * 2];
+    bg2y = s_curling2_scroll_y[scroll_idx * 2];
+    bg0x = s_curling2_scroll_x[scroll_idx * 2 + 1];
+    bg0y = s_curling2_scroll_y[scroll_idx * 2 + 1];
 
-    SetBg2Offset(CURLING2_BG_CENTER - bg2x, CURLING2_BG_CENTER - bg2y);
+    set_bg2_offset(CURLING2_BG_CENTER - bg2x, CURLING2_BG_CENTER - bg2y);
 
-    if (scrollIdx == 0) {
-        gMainScreenLayers &= ~DISPLAY_LAYER_BG0;
+    if (scroll_idx == 0) {
+        g_main_screen_layers &= ~DISPLAY_LAYER_BG0;
         return;
     }
-    SetBg0Offset(CURLING2_BG_CENTER - bg0x, CURLING2_BG_CENTER - bg0y);
-    gMainScreenLayers |= DISPLAY_LAYER_BG0;
+    set_bg0_offset(CURLING2_BG_CENTER - bg0x, CURLING2_BG_CENTER - bg0y);
+    g_main_screen_layers |= DISPLAY_LAYER_BG0;
 }
 
-void dScMgCurling2_c::ResetScroll() {
-    scrollIdx = CURLING2_NONE;
+void dScMgCurling2_c::reset_scroll() {
+    scroll_idx = CURLING2_NONE;
 }
 
-void dScMgCurling2_c::ResetGame() {
+void dScMgCurling2_c::reset_game() {
     int i;
     for (i = 0; i < STONE_NUM; i++) {
-        mStone[i].x = 0;
-        mStone[i].y = 0;
-        mStone[i].speed = 0;
-        mStone[i].prevX = 0;
-        mStone[i].prevY = 0;
-        mStone[i].snd = 0;
-        mStone[i].spinVel = 0;
-        mStone[i].spinAngle = 0;
-        mStone[i].angle = 0;
-        mStone[i].state = CURLING2_STONE_WAIT;
-        mStone[i].active = 0;
-        mStone[i].visible = 0;
+        m_stone[i].x = 0;
+        m_stone[i].y = 0;
+        m_stone[i].speed = 0;
+        m_stone[i].prev_x = 0;
+        m_stone[i].prev_y = 0;
+        m_stone[i].snd = 0;
+        m_stone[i].spin_vel = 0;
+        m_stone[i].spin_angle = 0;
+        m_stone[i].angle = 0;
+        m_stone[i].state = CURLING2_STONE_WAIT;
+        m_stone[i].active = 0;
+        m_stone[i].visible = 0;
     }
 
     for (i = 0; i < CURLING2_NUM_THROWS; i++) {
-        mMark[i].x = 0;
-        mMark[i].y = 0;
-        mMark[i].value = 0;
-        mMark[i].countdown = 0;
-        mMark[i].enable = 0;
-        mMark[i].drawn = 0;
+        m_mark[i].x = 0;
+        m_mark[i].y = 0;
+        m_mark[i].value = 0;
+        m_mark[i].countdown = 0;
+        m_mark[i].enable = 0;
+        m_mark[i].drawn = 0;
     }
 
-    mSpawnTimer = 0;
+    m_spawn_timer = 0;
     thrown = 0;
-    mDragX = 0;
-    mDragY = 0;
-    mGrabOffsetX = 0;
-    mGrabOffsetY = 0;
-    mThrowSpeed = 0;
-    mThrowAngle = 0;
-    mDragState = CURLING2_DRAG_BEGIN;
-    mCursorVisible = 0;
+    m_drag_x = 0;
+    m_drag_y = 0;
+    m_grab_offset_x = 0;
+    m_grab_offset_y = 0;
+    m_throw_speed = 0;
+    m_throw_angle = 0;
+    m_drag_state = CURLING2_DRAG_BEGIN;
+    m_cursor_visible = 0;
     spawning = 0;
-    gameOver = 0;
-    mStateTimer = 0;
-    mUnusedThrowWord = 0;
-    sndCooldown = 0;
-    Mg_SubmitScore(0);
-    ClearValues();
+    game_over = 0;
+    m_state_timer = 0;
+    m_unused_throw_word = 0;
+    snd_cooldown = 0;
+    mg_submit_score(0);
+    clear_values();
 }
 
-void dScMgCurling2_c::StartRound(int ) {
-    mState = CURLING2_BEGIN_ROUND;
-    ResetGame();
-    Scroll();
+void dScMgCurling2_c::start_round(int ) {
+    m_state = CURLING2_BEGIN_ROUND;
+    reset_game();
+    scroll();
     G2_SetBlendAlpha(0, CURLING2_BLEND_PLANE2_MAIN, CURLING2_BLEND_EV1, CURLING2_BLEND_EV2);
     G2S_SetBlendAlpha(0, CURLING2_BLEND_PLANE2_SUB, CURLING2_BLEND_EV1, CURLING2_BLEND_EV2);
-    mTopRecord = Mg_GetTopRecord();
+    m_top_record = mg_get_top_record();
 }
 
 s32 dScMgCurling2_c::Render() {
-    Mg_DrawTopLeftCounter(Mg_GetTopRecord());
-    DrawMarks();
-    DrawCounter();
-    DrawStones();
-    DrawValues();
-    DrawPieces();
-    DrawCursor();
+    mg_draw_top_left_counter(mg_get_top_record());
+    draw_marks();
+    draw_counter();
+    draw_stones();
+    draw_values();
+    draw_pieces();
+    draw_cursor();
     return 1;
 }
 
 s32 dScMgCurling2_c::Behavior() {
-    (this->*sCurling2BehaviorTable[mState])();
-    StepPieces();
-    AgeValues();
+    (this->*s_curling2_behavior_table[m_state])();
+    step_pieces();
+    age_values();
     return 1;
 }
 
-s32 dScMgCurling2_c::InitResources() {
-    char *r6 = (char *)Ov004_LoadFileByPath(&sCurling2BgJokyuNcgPath);
+s32 dScMgCurling2_c::init_resources() {
+    char *r6 = (char *)ov004_load_file_by_path(&s_curling2_bg_jokyu_ncg_path);
     void *f;
     void *c7;
     void *c8;
-    volatile u16 bg2Fill;
-    volatile u16 bg0Fill;
+    volatile u16 bg2_fill;
+    volatile u16 bg0_fill;
 
     if (r6 == 0)
         return 0;
 
-    gMainScreenLayers |= DISPLAY_LAYER_BG3;
+    g_main_screen_layers |= DISPLAY_LAYER_BG3;
     G2_SetBG3Priority(CURLING2_BG_PRIORITY);
     G2_SetBG3ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x9000,
                          GX_BG_CHARBASE_0x20000);
-    DecompressLZ16(r6, G2_GetBG3CharPtr());
+    decompress_lz16(r6, G2_GetBG3CharPtr());
 
-    f = LoadFile(ASSET_D_2D_MG_BG_JOKYU_CURLING_NCL_BIN);
+    f = load_file(ASSET_D_2D_MG_BG_JOKYU_CURLING_NCL_BIN);
     GX_LoadBGPltt(f, CURLING2_BG_PLTT_OFFSET, CURLING2_BG_PLTT_BYTES);
-    Deallocate(f);
+    deallocate(f);
 
-    f = LoadFile(ASSET_D_2D_MG_BG_JOKYU_CURLING1_NSC_BIN);
+    f = load_file(ASSET_D_2D_MG_BG_JOKYU_CURLING1_NSC_BIN);
     GX_LoadBG3Scr(f, 0, CURLING2_SCREEN_BYTES);
-    Deallocate(f);
+    deallocate(f);
 
-    gMainScreenLayers |= DISPLAY_LAYER_BG2;
+    g_main_screen_layers |= DISPLAY_LAYER_BG2;
     G2_SetBG2Priority(CURLING2_BG_PRIORITY);
     G2_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_512x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0xa000,
                          GX_BG_CHARBASE_0x20000);
 
-    f = LoadFile(ASSET_D_2D_MG_BG_JOKYU_CURLING1_MATO_NSC_BIN);
+    f = load_file(ASSET_D_2D_MG_BG_JOKYU_CURLING1_MATO_NSC_BIN);
     {
         char *b = (char *)G2_GetBG2ScrPtr();
-        bg2Fill = CURLING2_BG_FILL;
-        MI_CpuFill16(b, bg2Fill, CURLING2_FILL_BYTES);
+        bg2_fill = CURLING2_BG_FILL;
+        MI_CpuFill16(b, bg2_fill, CURLING2_FILL_BYTES);
     }
     GX_LoadBG2Scr(f, 0, CURLING2_SCREEN_BYTES);
 
@@ -1428,95 +1428,95 @@ s32 dScMgCurling2_c::InitResources() {
                      GX_BG_CHARBASE_0x20000, GX_BG_EXTPLTT_01);
     {
         char *b = (char *)G2_GetBG0ScrPtr();
-        bg0Fill = CURLING2_BG_FILL;
-        MI_CpuFill16(b, bg0Fill, CURLING2_FILL_BYTES);
+        bg0_fill = CURLING2_BG_FILL;
+        MI_CpuFill16(b, bg0_fill, CURLING2_FILL_BYTES);
     }
     GX_LoadBG0Scr(f, 0, CURLING2_SCREEN_BYTES);
-    Deallocate(f);
+    deallocate(f);
 
-    c7 = LoadFile(ASSET_D_2D_MG_CURLING_NCG_BIN);
-    c8 = LoadFile(ASSET_D_2D_MG_CURLING_NCL_BIN);
-    DecompressLZ16(c7, G2_GetOBJCharPtr());
+    c7 = load_file(ASSET_D_2D_MG_CURLING_NCG_BIN);
+    c8 = load_file(ASSET_D_2D_MG_CURLING_NCL_BIN);
+    decompress_lz16(c7, G2_GetOBJCharPtr());
     GX_LoadOBJPltt(c8, 0, CURLING2_OBJ_PLTT_BYTES);
 
-    gSubScreenLayers |= DISPLAY_LAYER_BG2;
+    g_sub_screen_layers |= DISPLAY_LAYER_BG2;
     G2S_SetBG2Priority(CURLING2_BG_PRIORITY);
     G2S_SetBG2ControlText(GX_BG_SCRSIZE_TEXT_256x256, GX_BG_COLORMODE_16, GX_BG_SCRBASE_0x4000,
                           GX_BG_CHARBASE_0x14000);
-    DecompressLZ16(r6, G2S_GetBG2CharPtr());
+    decompress_lz16(r6, G2S_GetBG2CharPtr());
 
-    f = LoadFile(ASSET_D_2D_MG_BG_JOKYU_CURLING_NCL_BIN);
+    f = load_file(ASSET_D_2D_MG_BG_JOKYU_CURLING_NCL_BIN);
     GXS_LoadBGPltt(f, CURLING2_BG_PLTT_OFFSET, CURLING2_BG_PLTT_BYTES);
-    Deallocate(f);
+    deallocate(f);
 
-    f = LoadFile(ASSET_D_2D_MG_BG_JOKYU_CURLING2_NSC_BIN);
+    f = load_file(ASSET_D_2D_MG_BG_JOKYU_CURLING2_NSC_BIN);
     GXS_LoadBG2Scr(f, 0, CURLING2_SCREEN_BYTES);
-    Deallocate(f);
+    deallocate(f);
 
-    Ov004_Deallocate(r6);
+    ov004_deallocate(r6);
 
-    DecompressLZ16(c7, G2S_GetOBJCharPtr());
+    decompress_lz16(c7, G2S_GetOBJCharPtr());
     GXS_LoadOBJPltt(c8, 0, CURLING2_OBJ_PLTT_BYTES);
-    Deallocate(c7);
-    Deallocate(c8);
+    deallocate(c7);
+    deallocate(c8);
 
-    ResetGame();
-    ResetScroll();
-    Scroll();
+    reset_game();
+    reset_scroll();
+    scroll();
     spawning = 1;
-    mSpawnTimer = 0;
-    mCounterVisible = 1;
-    NextStone();
-    SeedPieces();
-    mState = CURLING2_PLAY;
-    Mg_SetTopScreenYOffset(CURLING2_TOP_SCREEN_Y_OFFSET);
-    mStateTimer = CURLING2_STATE_DELAY;
-    mRunDuringFade = 1;
+    m_spawn_timer = 0;
+    m_counter_visible = 1;
+    next_stone();
+    seed_pieces();
+    m_state = CURLING2_PLAY;
+    mg_set_top_screen_y_offset(CURLING2_TOP_SCREEN_Y_OFFSET);
+    m_state_timer = CURLING2_STATE_DELAY;
+    m_run_during_fade = 1;
     G2_SetBlendAlpha(0, CURLING2_BLEND_PLANE2_MAIN, CURLING2_BLEND_EV1, CURLING2_BLEND_EV2);
     G2S_SetBlendAlpha(0, CURLING2_BLEND_PLANE2_SUB, CURLING2_BLEND_EV1, CURLING2_BLEND_EV2);
-    mTopRecord = Mg_GetTopRecord();
+    m_top_record = mg_get_top_record();
     return 1;
 }
 
-void *dScMgCurling2_c_classInit() {
+void *d_sc_mg_curling2_c_class_init() {
     return new dScMgCurling2_c;
 }
 
-BaseSpawnInfo<void> g_profile_MG_CURLING_J = {dScMgCurling2_c_classInit, 375, 375};
+BaseSpawnInfo<void> g_profile_mg_curling_j = {d_sc_mg_curling2_c_class_init, 375, 375};
 
-PMF0 sCurling2BehaviorTable[5] = {
-    &dScMgCurling2_c::BeginRound, &dScMgCurling2_c::Play, &dScMgCurling2_c::NextThrow,
-    &dScMgCurling2_c::EndRound,   &dScMgCurling2_c::Idle,
+PMF0 s_curling2_behavior_table[5] = {
+    &dScMgCurling2_c::begin_round, &dScMgCurling2_c::Play, &dScMgCurling2_c::next_throw,
+    &dScMgCurling2_c::end_round,   &dScMgCurling2_c::Idle,
 };
-PMF1 sCurling2StoneTable[4] = {
-    &dScMgCurling2_c::StoneWait,
+PMF1 s_curling2_stone_table[4] = {
+    &dScMgCurling2_c::stone_wait,
     &dScMgCurling2_c::StoneSlide,
-    &dScMgCurling2_c::StoneRest,
-    &dScMgCurling2_c::StoneSteer,
+    &dScMgCurling2_c::stone_rest,
+    &dScMgCurling2_c::stone_steer,
 };
-PMF0 sCurling2DragTable[2] = {
-    &dScMgCurling2_c::DragBegin,
-    &dScMgCurling2_c::DragUpdate,
+PMF0 s_curling2_drag_table[2] = {
+    &dScMgCurling2_c::drag_begin,
+    &dScMgCurling2_c::drag_update,
 };
-PMF sCurling2StepModeTable[3] = {
-    &dScMgCurling2_c::PickStepMode,
-    &dScMgCurling2_c::StepXOnly,
-    &dScMgCurling2_c::StepXAndY,
+PMF s_curling2_step_mode_table[3] = {
+    &dScMgCurling2_c::pick_step_mode,
+    &dScMgCurling2_c::step_x_only,
+    &dScMgCurling2_c::step_x_and_y,
 };
-PMF sCurling2StepXFastTable[4] = {
-    &dScMgCurling2_c::StepXPickFast,
-    &dScMgCurling2_c::StepXPushPosFast,
-    &dScMgCurling2_c::StepXPushNegFast,
-    &dScMgCurling2_c::StepXSettleFast,
+PMF s_curling2_step_x_fast_table[4] = {
+    &dScMgCurling2_c::step_x_pick_fast,
+    &dScMgCurling2_c::step_x_push_pos_fast,
+    &dScMgCurling2_c::step_x_push_neg_fast,
+    &dScMgCurling2_c::step_x_settle_fast,
 };
-PMF sCurling2StepXTable[4] = {
-    &dScMgCurling2_c::StepXPick,
-    &dScMgCurling2_c::StepXPushPos,
-    &dScMgCurling2_c::StepXPushNeg,
-    &dScMgCurling2_c::StepXSettle,
+PMF s_curling2_step_x_table[4] = {
+    &dScMgCurling2_c::step_x_pick,
+    &dScMgCurling2_c::step_x_push_pos,
+    &dScMgCurling2_c::step_x_push_neg,
+    &dScMgCurling2_c::step_x_settle,
 };
-PMF sCurling2StepYTable[3] = {
-    &dScMgCurling2_c::StepYRestart,
-    &dScMgCurling2_c::StepYRampUp,
-    &dScMgCurling2_c::StepYRampDown,
+PMF s_curling2_step_y_table[3] = {
+    &dScMgCurling2_c::step_y_restart,
+    &dScMgCurling2_c::step_y_ramp_up,
+    &dScMgCurling2_c::step_y_ramp_down,
 };

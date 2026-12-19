@@ -8,34 +8,34 @@
 struct dScMgJump_c : dScMgD3DBase_c {
     virtual ~dScMgJump_c() {}
 
-    s32 InitResources();
-    virtual void StartRound(int arg);
-    virtual int  CanEndState(int mode);
-    s32 CleanupResources();
+    s32 init_resources();
+    virtual void start_round(int arg);
+    virtual int  can_end_state(int mode);
+    s32 cleanup_resources();
     s32 Behavior();
     s32 Render();
 
     void State_Idle();
-    void State_Final();
-    void BeginFinal();
+    void state_final();
+    void begin_final();
     void State_Result();
-    void State_End();
-    void BeginEnd();
+    void state_end();
+    void begin_end();
     void State_Play();
-    void BeginPlay();
+    void begin_play();
     void State_Intro();
-    void BeginIntro();
+    void begin_intro();
 
-    void (dScMgJump_c::*mState)();
-    s32 mAccum;
-    s32 mAccumStep;
-    s16 mStateTimer;
+    void (dScMgJump_c::*m_state)();
+    s32 m_accum;
+    s32 m_accum_step;
+    s16 m_state_timer;
     u8 pad_5016[0x6];
-    dExtSimpleModel_c mModel;
-    dMgJump3DMario_c mPlayers[3];
-    Heyho mHeyhos[6];
+    dExtSimpleModel_c m_model;
+    dMgJump3DMario_c m_players[3];
+    Heyho m_heyhos[6];
 };
 
-typedef char dScMgJump_c_size_must_be_0x5834[sizeof(dScMgJump_c) == 0x5834 ? 1 : -1];
+typedef char DScMgJumpCSizeMustBe0x5834[sizeof(dScMgJump_c) == 0x5834 ? 1 : -1];
 
 #endif

@@ -21,78 +21,78 @@
 #define LZ77_SIZE_SHIFT    8
 #define SPL_FLAG_SELF_DESTRUCT 0x4000
 
-void ParticleManager_DrawAll(Particle::Manager *manager, Matrix4x3 *renderState);
+void particle_manager_draw_all(Particle::Manager *manager, Matrix4x3 *render_state);
 extern "C" {
-void DecompressLZ16(const void* src, void* dst);
+void decompress_lz16(const void* src, void* dst);
 }
 
-extern Matrix4x3 gViewMtx;
-extern u32 sParticlePalVramLowCursor;
-extern u32 sParticlePalVramHighCursor;
-extern signed char gCurrentSublevel;
+extern Matrix4x3 g_view_mtx;
+extern u32 s_particle_pal_vram_low_cursor;
+extern u32 s_particle_pal_vram_high_cursor;
+extern signed char g_current_sublevel;
 
 #pragma cplusplus off
-unsigned char sLz77Magic[8] = {'L', 'Z', '7', '7'};
+unsigned char s_lz77_magic[8] = {'L', 'Z', '7', '7'};
 #pragma cplusplus on
 
 dPa_c::dPa_c() {
-    gParticleControl = this;
-    mManager = 0;
-    mRunningSlidingDustSystemID = 0;
-    mMegaRunningSlidingDustSystemID = 0;
-    mBigSplashSystemID = 0;
-    mSplashSystemID = 0;
-    mBubbleSystemID = 0;
-    mRippleSystemID = 0;
-    mRedFlameSystemID = 0;
-    mBlueFlameSystemID = 0;
-    mFlamethrowerRedASystemID = 0;
-    mFlamethrowerRedBSystemID = 0;
-    mFitWaterRaisedCallback.waterOffset = FX32_CONST(75);
+    g_particle_control = this;
+    m_manager = 0;
+    m_running_sliding_dust_system_id = 0;
+    m_mega_running_sliding_dust_system_id = 0;
+    m_big_splash_system_id = 0;
+    m_splash_system_id = 0;
+    m_bubble_system_id = 0;
+    m_ripple_system_id = 0;
+    m_red_flame_system_id = 0;
+    m_blue_flame_system_id = 0;
+    m_flamethrower_red_a_system_id = 0;
+    m_flamethrower_red_b_system_id = 0;
+    m_fit_water_raised_callback.water_offset = FX32_CONST(75);
 }
 
 dPa_c::~dPa_c() {
-    if (sParticleHeapBase != 0) {
-        mLevel.cleanup();
-        ::operator delete[](sParticleHeapBase);
-        sParticleHeapBase = 0;
+    if (s_particle_heap_base != 0) {
+        m_level.cleanup();
+        ::operator delete[](s_particle_heap_base);
+        s_particle_heap_base = 0;
     }
-    if (mResourceFile != (void *)gEmbeddedParticleResource) {
-        Memory::Deallocate(mResourceFile);
+    if (m_resource_file != (void *)g_embedded_particle_resource) {
+        Memory::deallocate(m_resource_file);
     }
-    gParticleControl = 0;
+    g_particle_control = 0;
 }
 
-extern "C" char *Particle_AllocFromHeap(int size) {
-    char *block = (char *)sParticleHeapCursor;
-    sParticleHeapCursor = block + size;
+extern "C" char *particle_alloc_from_heap(int size) {
+    char *block = (char *)s_particle_heap_cursor;
+    s_particle_heap_cursor = block + size;
     return block;
 }
 
 namespace Particle {
-u32 Texture::AllocTexVram(u32 size, bool isTexel4x4)
+u32 Texture::AllocTexVram(u32 size, bool is_texel4_x4)
 {
-    if (isTexel4x4) {
-        u32 address = sParticleTex4x4VramCursor;
-        sParticleTex4x4VramCursor = address + size;
+    if (is_texel4_x4) {
+        u32 address = s_particle_tex4_x4_vram_cursor;
+        s_particle_tex4_x4_vram_cursor = address + size;
         return address;
     }
 
-    return dExtSimpleModel_c::GetVramOffset(size);
+    return dExtSimpleModel_c::get_vram_offset(size);
 }
 
-u32 Texture::AllocPalVram(u32 size, bool fromLowAddress)
+u32 Texture::AllocPalVram(u32 size, bool from_low_address)
 {
-    if (fromLowAddress) {
-        u32 alignedSize = (size + PAL_LOW_ALIGN - 1) & ~(PAL_LOW_ALIGN - 1);
-        u32 address = sParticlePalVramLowCursor;
-        sParticlePalVramLowCursor = address + alignedSize;
+    if (from_low_address) {
+        u32 aligned_size = (size + PAL_LOW_ALIGN - 1) & ~(PAL_LOW_ALIGN - 1);
+        u32 address = s_particle_pal_vram_low_cursor;
+        s_particle_pal_vram_low_cursor = address + aligned_size;
         return address;
     }
 
-    u32 alignedSize = (size + PAL_HIGH_ALIGN - 1) & ~(PAL_HIGH_ALIGN - 1);
-    u32 address = sParticlePalVramHighCursor - alignedSize;
-    sParticlePalVramHighCursor = address;
+    u32 aligned_size = (size + PAL_HIGH_ALIGN - 1) & ~(PAL_HIGH_ALIGN - 1);
+    u32 address = s_particle_pal_vram_high_cursor - aligned_size;
+    s_particle_pal_vram_high_cursor = address;
     return address;
 }
 }
@@ -107,101 +107,101 @@ u32 Texture::AllocPalVram(u32 size, bool fromLowAddress)
 #define PA_SUBLEVEL_KOOPA2_BOSS     0x26
 #define PA_SUBLEVEL_KOOPA3_BOSS     0x28
 
-void dPa_c::Initialise() {
-    signed char v = gCurrentSublevel;
-    unsigned int allocSize = PARTICLE_HEAP_SIZE;
-    int countA = PARTICLE_NUM_SYSTEMS;
-    int countB = PARTICLE_NUM_PARTICLES;
+void dPa_c::initialise() {
+    signed char v = g_current_sublevel;
+    unsigned int alloc_size = PARTICLE_HEAP_SIZE;
+    int count_a = PARTICLE_NUM_SYSTEMS;
+    int count_b = PARTICLE_NUM_PARTICLES;
 
     if (v == PA_SUBLEVEL_KOOPA1_BOSS || v == PA_SUBLEVEL_KOOPA2_BOSS || v == PA_SUBLEVEL_KOOPA3_BOSS) {
-        countA = PARTICLE_NUM_SYSTEMS_BOSS;
-        countB = PARTICLE_NUM_PARTICLES_BOSS;
-        allocSize = PARTICLE_HEAP_SIZE_BOSS;
+        count_a = PARTICLE_NUM_SYSTEMS_BOSS;
+        count_b = PARTICLE_NUM_PARTICLES_BOSS;
+        alloc_size = PARTICLE_HEAP_SIZE_BOSS;
     }
 
     {
-        char *base = (char *)::operator new[](allocSize);
-        char* end = base + allocSize;
-        sParticleHeapBase = base;
-        sParticleHeapCursor = base;
-        sParticleHeapEnd = end;
+        char *base = (char *)::operator new[](alloc_size);
+        char* end = base + alloc_size;
+        s_particle_heap_base = base;
+        s_particle_heap_cursor = base;
+        s_particle_heap_end = end;
     }
 
-    sParticleTex4x4VramCursor = Vram_GetTex4x4TexelDataStart();
-    sParticlePalVramLowCursor = Vram_GetPaletteStart();
-    sParticlePalVramHighCursor = Vram_GetPaletteEnd();
+    s_particle_tex4_x4_vram_cursor = vram_get_tex4_x4_texel_data_start();
+    s_particle_pal_vram_low_cursor = vram_get_palette_start();
+    s_particle_pal_vram_high_cursor = vram_get_palette_end();
 
-    mManager = (Particle::Manager *)SPLManager_New(Particle_AllocFromHeap, countA, countB, PARTICLE_POLYID_MIN, PARTICLE_POLYID_MAX);
-    mManager->mPolygonAttr = PARTICLE_POLYGON_ATTR;
+    m_manager = (Particle::Manager *)spl_manager_new(particle_alloc_from_heap, count_a, count_b, PARTICLE_POLYID_MIN, PARTICLE_POLYID_MAX);
+    m_manager->mPolygonAttr = PARTICLE_POLYGON_ATTR;
 
-    if (memcmp((u8 *)gEmbeddedParticleResource, sLz77Magic, LZ77_MAGIC_SIZE) != 0) {
-        mResourceFile = (void *)gEmbeddedParticleResource;
+    if (memcmp((u8 *)g_embedded_particle_resource, s_lz77_magic, LZ77_MAGIC_SIZE) != 0) {
+        m_resource_file = (void *)g_embedded_particle_resource;
     } else {
-        char *file = (char *)gEmbeddedParticleResource;
+        char *file = (char *)g_embedded_particle_resource;
         u32 size = *(u32 *)(file + LZ77_MAGIC_SIZE) >> LZ77_SIZE_SHIFT;
-        void *dst = Memory::Allocate(size);
-        DecompressLZ16(file + LZ77_MAGIC_SIZE, dst);
+        void *dst = Memory::allocate(size);
+        decompress_lz16(file + LZ77_MAGIC_SIZE, dst);
         DC_StoreRange(dst, size);
-        mResourceFile = dst;
+        m_resource_file = dst;
     }
 
-    SPLManager_LoadResources(mManager, (char *)mResourceFile);
-    SPLManager_UploadTexturesEx(mManager, (u32(*)(u32, u32))Particle::Texture::AllocTexVram);
-    SPLManager_UploadPalettesEx(mManager, (u32(*)(u32, u32))Particle::Texture::AllocPalVram);
+    spl_manager_load_resources(m_manager, (char *)m_resource_file);
+    spl_manager_upload_textures_ex(m_manager, (u32(*)(u32, u32))Particle::Texture::AllocTexVram);
+    spl_manager_upload_palettes_ex(m_manager, (u32(*)(u32, u32))Particle::Texture::AllocPalVram);
 
-    if (mResourceFile != (void *)gEmbeddedParticleResource) {
-        Heap *heap = Memory::defaultHeapPtr;
-        allocSize = ((ParticleResourceHeader *)mResourceFile)->residentSize;
-        heap->_Sizeof(mResourceFile);
-        heap->Reallocate(mResourceFile, allocSize);
+    if (m_resource_file != (void *)g_embedded_particle_resource) {
+        Heap *heap = Memory::default_heap_ptr;
+        alloc_size = ((ParticleResourceHeader *)m_resource_file)->resident_size;
+        heap->_Sizeof(m_resource_file);
+        heap->reallocate(m_resource_file, alloc_size);
     }
 }
 
 void dPa_c::Update() {
-    mLevel.execute();
-    SPLManager_Update(mManager);
+    m_level.execute();
+    spl_manager_update(m_manager);
 }
 
 namespace Particle {
-void RenderAll()
+void render_all()
 {
-    dPa_c *particle = gParticleControl;
+    dPa_c *particle = g_particle_control;
     if (!particle)
         return;
 
-    ParticleManager_DrawAll(particle->mManager, &gViewMtx);
+    particle_manager_draw_all(particle->m_manager, &g_view_mtx);
 }
 
-void *System::NewSimple(u32 uniqueID, fx32 x, fx32 y, fx32 z) {
+void *System::new_simple(u32 unique_id, fx32 x, fx32 y, fx32 z) {
     Vector3 pos;
     pos.x = x >> 3;
     pos.y = y >> 3;
     pos.z = z >> 3;
-    return gParticleControl->mManager->AddSystem(uniqueID, pos);
+    return g_particle_control->m_manager->add_system(unique_id, pos);
 }
 
-System *System::FromUniqueID(u32 uniqueID) {
-    dPa_c::level_c::emitter_c *emitter = gParticleControl->mLevel.get(uniqueID);
-    return emitter->mEmitter;
+System *System::from_unique_id(u32 unique_id) {
+    dPa_c::level_c::emitter_c *emitter = g_particle_control->m_level.get(unique_id);
+    return emitter->m_emitter;
 }
 
-int System::New(u32 uniqueID, u32 definitionID, fx32 x, fx32 y, fx32 z, const Vector3_16f *dir,
+int System::New(u32 unique_id, u32 definition_id, fx32 x, fx32 y, fx32 z, const Vector316f *dir,
                 dPa_c::level_c::callback_c *callback) {
     dPa_c::level_c::emitter_c *found;
     dPa_c::level_c *level;
     dPa_c::level_c::emitter_c *emitter;
     Vector3 pos;
     pos.x = x >> 3;
-    level = &gParticleControl->mLevel;
+    level = &g_particle_control->m_level;
     pos.y = y >> 3;
     pos.z = (z >> 1) >> 2;
-    found = level->get(uniqueID);
+    found = level->get(unique_id);
     emitter = found;
     if (emitter) {
         System *system;
-        dPa_c::level_c::callback_c *entryCallback;
-        emitter->mStatus = 1;
-        system = emitter->mEmitter;
+        dPa_c::level_c::callback_c *entry_callback;
+        emitter->m_status = 1;
+        system = emitter->m_emitter;
         system->position.x = pos.x;
         system->position.y = pos.y;
         system->position.z = pos.z;
@@ -210,159 +210,159 @@ int System::New(u32 uniqueID, u32 definitionID, fx32 x, fx32 y, fx32 z, const Ve
             system->direction.y = dir->y;
             system->direction.z = dir->z;
         }
-        entryCallback = emitter->mCallback;
-        if (entryCallback != 0) {
-            entryCallback->SpawnParticles(*system);
+        entry_callback = emitter->m_callback;
+        if (entry_callback != 0) {
+            entry_callback->SpawnParticles(*system);
         }
-        return emitter->mId;
+        return emitter->m_id;
     }
-    return level->entry(definitionID, pos, dir, callback);
+    return level->entry(definition_id, pos, dir, callback);
 }
 }
 
 namespace Particle {
-u32 System::NewCheckWater(u32 uniqueID, u32 effectID, fx32 x, fx32 y, fx32 z,
-                          const Vector3_16f *dir) {
-    return New(uniqueID, effectID, x, y, z, dir, &gParticleControl->mCheckWaterCallback);
+u32 System::new_check_water(u32 unique_id, u32 effect_id, fx32 x, fx32 y, fx32 z,
+                          const Vector316f *dir) {
+    return New(unique_id, effect_id, x, y, z, dir, &g_particle_control->m_check_water_callback);
 }
 
-u32 System::NewCheckWaterRipple(u32 uniqueID, u32 effectID, fx32 x, fx32 y, fx32 z,
-                                const Vector3_16f *dir) {
-    return New(uniqueID, effectID, x, y, z, dir, &gParticleControl->mCheckWaterRippleCallback);
+u32 System::new_check_water_ripple(u32 unique_id, u32 effect_id, fx32 x, fx32 y, fx32 z,
+                                const Vector316f *dir) {
+    return New(unique_id, effect_id, x, y, z, dir, &g_particle_control->m_check_water_ripple_callback);
 }
 
-u32 System::NewFitWater(u32 uniqueID, u32 effectID, fx32 x, fx32 y, fx32 z,
-                        const Vector3_16f *dir) {
-    return New(uniqueID, effectID, x, y, z, dir, &gParticleControl->mFitWaterCallback);
+u32 System::new_fit_water(u32 unique_id, u32 effect_id, fx32 x, fx32 y, fx32 z,
+                        const Vector316f *dir) {
+    return New(unique_id, effect_id, x, y, z, dir, &g_particle_control->m_fit_water_callback);
 }
 
-u32 System::NewFitWaterRaised(u32 uniqueID, u32 effectID, fx32 x, fx32 y, fx32 z,
-                              const Vector3_16f *dir) {
-    return New(uniqueID, effectID, x, y, z, dir, &gParticleControl->mFitWaterRaisedCallback);
+u32 System::new_fit_water_raised(u32 unique_id, u32 effect_id, fx32 x, fx32 y, fx32 z,
+                              const Vector316f *dir) {
+    return New(unique_id, effect_id, x, y, z, dir, &g_particle_control->m_fit_water_raised_callback);
 }
 
-u32 System::NewCheckYogan(u32 uniqueID, u32 effectID, fx32 x, fx32 y, fx32 z,
-                          const Vector3_16f *dir) {
-    return New(uniqueID, effectID, x, y, z, dir, &gParticleControl->mCheckYoganCallback);
-}
-}
-
-namespace Particle {
-u32 System::NewWeather(u32 uniqueID, u32 effectID, fx32 x, fx32 y, fx32 z, const Vector3_16f *dir,
-                       u8 numWeatherEffectsNow) {
-    dPa_c::level_c::clipCallback_c *callback = &gParticleControl->mWeatherCallback;
-    callback->enabled = numWeatherEffectsNow;
-    return New(uniqueID, effectID, x, y, z, dir, callback);
-}
-
-u32 System::NewCleanParticle(u32 uniqueID, u32 effectID, fx32 x, fx32 y, fx32 z,
-                             const Vector3_16f *dir) {
-    return New(uniqueID, effectID, x, y, z, dir, &gParticleControl->mCleanParticleCallback);
-}
-
-void RunningSlidingDustAt(fx32 x, fx32 y, fx32 z) {
-    gParticleControl->mRunningSlidingDustSystemID =
-        System::New(gParticleControl->mRunningSlidingDustSystemID, kPtclRunningDust, x, y, z, 0,
-                    &gParticleControl->mRunningSlidingDustCallback);
+u32 System::new_check_yogan(u32 unique_id, u32 effect_id, fx32 x, fx32 y, fx32 z,
+                          const Vector316f *dir) {
+    return New(unique_id, effect_id, x, y, z, dir, &g_particle_control->m_check_yogan_callback);
 }
 }
 
 namespace Particle {
-void MegaRunningSlidingDustAt(fx32 x, fx32 y, fx32 z) {
-    gParticleControl->mMegaRunningSlidingDustSystemID =
-        System::New(gParticleControl->mMegaRunningSlidingDustSystemID, kPtclMegaRunningDust, x, y,
-                    z, 0, &gParticleControl->mMegaRunningSlidingDustCallback);
+u32 System::new_weather(u32 unique_id, u32 effect_id, fx32 x, fx32 y, fx32 z, const Vector316f *dir,
+                       u8 num_weather_effects_now) {
+    dPa_c::level_c::clipCallback_c *callback = &g_particle_control->m_weather_callback;
+    callback->enabled = num_weather_effects_now;
+    return New(unique_id, effect_id, x, y, z, dir, callback);
+}
+
+u32 System::new_clean_particle(u32 unique_id, u32 effect_id, fx32 x, fx32 y, fx32 z,
+                             const Vector316f *dir) {
+    return New(unique_id, effect_id, x, y, z, dir, &g_particle_control->m_clean_particle_callback);
+}
+
+void running_sliding_dust_at(fx32 x, fx32 y, fx32 z) {
+    g_particle_control->m_running_sliding_dust_system_id =
+        System::New(g_particle_control->m_running_sliding_dust_system_id, PTCL_RUNNING_DUST, x, y, z, 0,
+                    &g_particle_control->m_running_sliding_dust_callback);
 }
 }
 
 namespace Particle {
-void System::NewBigSplash(fx32 x, fx32 y, fx32 z) {
-    gParticleControl->mBigSplashSystemID = New(gParticleControl->mBigSplashSystemID, kPtclBigSplash,
-                                               x, y, z, 0, &gParticleControl->mBigSplashCallback);
+void mega_running_sliding_dust_at(fx32 x, fx32 y, fx32 z) {
+    g_particle_control->m_mega_running_sliding_dust_system_id =
+        System::New(g_particle_control->m_mega_running_sliding_dust_system_id, PTCL_MEGA_RUNNING_DUST, x, y,
+                    z, 0, &g_particle_control->m_mega_running_sliding_dust_callback);
 }
 }
 
 namespace Particle {
-u32 System::NewSplash(fx32 x, fx32 y, fx32 z) {
-    dPa_c *particle = gParticleControl;
+void System::new_big_splash(fx32 x, fx32 y, fx32 z) {
+    g_particle_control->m_big_splash_system_id = New(g_particle_control->m_big_splash_system_id, PTCL_BIG_SPLASH,
+                                               x, y, z, 0, &g_particle_control->m_big_splash_callback);
+}
+}
+
+namespace Particle {
+u32 System::new_splash(fx32 x, fx32 y, fx32 z) {
+    dPa_c *particle = g_particle_control;
     u32 result =
-        New(particle->mSplashSystemID, kPtclSplash, x, y, z, 0, &particle->mBigSplashCallback);
-    gParticleControl->mSplashSystemID = result;
+        New(particle->m_splash_system_id, PTCL_SPLASH, x, y, z, 0, &particle->m_big_splash_callback);
+    g_particle_control->m_splash_system_id = result;
     return result;
 }
 
-u32 System::NewBubble(fx32 x, fx32 y, fx32 z) {
-    dPa_c *particle = gParticleControl;
+u32 System::new_bubble(fx32 x, fx32 y, fx32 z) {
+    dPa_c *particle = g_particle_control;
     u32 result =
-        New(particle->mBubbleSystemID, kPtclBubble, x, y, z, 0, &particle->mBubbleCallback);
-    gParticleControl->mBubbleSystemID = result;
+        New(particle->m_bubble_system_id, PTCL_BUBBLE, x, y, z, 0, &particle->m_bubble_callback);
+    g_particle_control->m_bubble_system_id = result;
     return result;
 }
 }
 
 namespace Particle {
-u32 System::NewRipple(fx32 x, fx32 y, fx32 z) {
-    dPa_c *particle = gParticleControl;
+u32 System::new_ripple(fx32 x, fx32 y, fx32 z) {
+    dPa_c *particle = g_particle_control;
     u32 result =
-        New(particle->mRippleSystemID, kPtclRipple, x, y, z, 0, &particle->mRippleCallback);
-    gParticleControl->mRippleSystemID = result;
+        New(particle->m_ripple_system_id, PTCL_RIPPLE, x, y, z, 0, &particle->m_ripple_callback);
+    g_particle_control->m_ripple_system_id = result;
     return result;
 }
 }
 
 namespace Particle {
-u32 System::NewRedFlame(fx32 x, fx32 y, fx32 z) {
-    dPa_c *particle = gParticleControl;
+u32 System::new_red_flame(fx32 x, fx32 y, fx32 z) {
+    dPa_c *particle = g_particle_control;
     u32 result =
-        New(particle->mRedFlameSystemID, kPtclObjRedFire, x, y, z, 0, &particle->mRedFlameCallback);
-    gParticleControl->mRedFlameSystemID = result;
+        New(particle->m_red_flame_system_id, PTCL_OBJ_RED_FIRE, x, y, z, 0, &particle->m_red_flame_callback);
+    g_particle_control->m_red_flame_system_id = result;
     return result;
 }
 
-u32 System::NewBlueFlame(fx32 x, fx32 y, fx32 z) {
-    dPa_c *particle = gParticleControl;
-    u32 result = New(particle->mBlueFlameSystemID, kPtclObjBlueFire, x, y, z, 0,
-                     &particle->mBlueFlameCallback);
-    gParticleControl->mBlueFlameSystemID = result;
+u32 System::new_blue_flame(fx32 x, fx32 y, fx32 z) {
+    dPa_c *particle = g_particle_control;
+    u32 result = New(particle->m_blue_flame_system_id, PTCL_OBJ_BLUE_FIRE, x, y, z, 0,
+                     &particle->m_blue_flame_callback);
+    g_particle_control->m_blue_flame_system_id = result;
     return result;
 }
 
-void System::NewFlamethrowerRedA(fx32 x, fx32 y, fx32 z, s16 scale, s16 velocity) {
-    gParticleControl->mFlamethrowerRedACallback.scale = scale;
-    gParticleControl->mFlamethrowerRedACallback.velocity = velocity;
-    gParticleControl->mFlamethrowerRedASystemID =
-        New(gParticleControl->mFlamethrowerRedASystemID, kPtclFlamethrowerRedA, x, y, z, 0,
-            &gParticleControl->mFlamethrowerRedACallback);
+void System::new_flamethrower_red_a(fx32 x, fx32 y, fx32 z, s16 scale, s16 velocity) {
+    g_particle_control->m_flamethrower_red_a_callback.scale = scale;
+    g_particle_control->m_flamethrower_red_a_callback.velocity = velocity;
+    g_particle_control->m_flamethrower_red_a_system_id =
+        New(g_particle_control->m_flamethrower_red_a_system_id, PTCL_FLAMETHROWER_RED_A, x, y, z, 0,
+            &g_particle_control->m_flamethrower_red_a_callback);
 }
 
-void System::NewFlamethrowerRedB(fx32 x, fx32 y, fx32 z, s16 scale, s16 velocity) {
-    gParticleControl->mFlamethrowerRedBCallback.scale = scale;
-    gParticleControl->mFlamethrowerRedBCallback.velocity = velocity;
-    gParticleControl->mFlamethrowerRedBSystemID =
-        New(gParticleControl->mFlamethrowerRedBSystemID, kPtclFlamethrowerRedB, x, y, z, 0,
-            &gParticleControl->mFlamethrowerRedBCallback);
+void System::new_flamethrower_red_b(fx32 x, fx32 y, fx32 z, s16 scale, s16 velocity) {
+    g_particle_control->m_flamethrower_red_b_callback.scale = scale;
+    g_particle_control->m_flamethrower_red_b_callback.velocity = velocity;
+    g_particle_control->m_flamethrower_red_b_system_id =
+        New(g_particle_control->m_flamethrower_red_b_system_id, PTCL_FLAMETHROWER_RED_B, x, y, z, 0,
+            &g_particle_control->m_flamethrower_red_b_callback);
 }
 
-void System::NewFlamethrowerBlueA(fx32 x, fx32 y, fx32 z, s16 scale, s16 velocity) {
-    gParticleControl->mFlamethrowerBlueACallback.scale = scale;
-    gParticleControl->mFlamethrowerBlueACallback.velocity = velocity;
-    gParticleControl->mFlamethrowerBlueASystemID =
-        New(gParticleControl->mFlamethrowerBlueASystemID, kPtclFlamethrowerBlueA, x, y, z, 0,
-            &gParticleControl->mFlamethrowerBlueACallback);
+void System::new_flamethrower_blue_a(fx32 x, fx32 y, fx32 z, s16 scale, s16 velocity) {
+    g_particle_control->m_flamethrower_blue_a_callback.scale = scale;
+    g_particle_control->m_flamethrower_blue_a_callback.velocity = velocity;
+    g_particle_control->m_flamethrower_blue_a_system_id =
+        New(g_particle_control->m_flamethrower_blue_a_system_id, PTCL_FLAMETHROWER_BLUE_A, x, y, z, 0,
+            &g_particle_control->m_flamethrower_blue_a_callback);
 }
 
-void System::NewFlamethrowerBlueB(fx32 x, fx32 y, fx32 z, s16 scale, s16 velocity) {
-    gParticleControl->mFlamethrowerBlueBCallback.scale = scale;
-    gParticleControl->mFlamethrowerBlueBCallback.velocity = velocity;
-    gParticleControl->mFlamethrowerBlueBSystemID =
-        New(gParticleControl->mFlamethrowerBlueBSystemID, kPtclFlamethrowerBlueB, x, y, z, 0,
-            &gParticleControl->mFlamethrowerBlueBCallback);
+void System::new_flamethrower_blue_b(fx32 x, fx32 y, fx32 z, s16 scale, s16 velocity) {
+    g_particle_control->m_flamethrower_blue_b_callback.scale = scale;
+    g_particle_control->m_flamethrower_blue_b_callback.velocity = velocity;
+    g_particle_control->m_flamethrower_blue_b_system_id =
+        New(g_particle_control->m_flamethrower_blue_b_system_id, PTCL_FLAMETHROWER_BLUE_B, x, y, z, 0,
+            &g_particle_control->m_flamethrower_blue_b_callback);
 }
 }
 
 namespace Particle {
-void SetSelfDestructFlag(u32 definitionID)
+void set_self_destruct_flag(u32 definition_id)
 {
-    gParticleControl->mManager->mDefinitions[definitionID].data->flags |= SPL_FLAG_SELF_DESTRUCT;
+    g_particle_control->m_manager->m_definitions[definition_id].data->flags |= SPL_FLAG_SELF_DESTRUCT;
 }
 }

@@ -1,19 +1,19 @@
-sKoopa2BossArea0TexAnimRotations kind:data(any) addr:0x021111a0
-sKoopa2BossArea0TexAnimScales kind:data(any) addr:0x021111a4
-sKoopa2BossArea0TexAnimMaterials kind:data(any) addr:0x021111a8
-sKoopa2BossArea0TexAnimTranslations kind:data(any) addr:0x021111c4
-sKoopa2BossMinimapTiles kind:data(any) addr:0x02111500
-sKoopa2BossArea0TexAnimMaterialName kind:data(any) addr:0x02111504
-sKoopa2BossFog kind:data(any) addr:0x0211150c
-sKoopa2BossObjTable kind:data(any) addr:0x02111514
-sKoopa2BossArea0ObjTable kind:data(any) addr:0x0211151c
-sKoopa2BossArea0ObjSubTables kind:data(any) addr:0x02111524
-sKoopa2BossAreas kind:data(any) addr:0x0211152c
-sKoopa2BossViews kind:data(any) addr:0x02111538
-sKoopa2BossArea0TexAnim kind:data(any) addr:0x02111548
-sKoopa2BossLevelInfo kind:data(any) addr:0x02111560 ambiguous
-sKoopa2BossClps kind:data(any) addr:0x0211157c
-sKoopa2BossObjSubTables kind:data(any) addr:0x0211159c
-sKpa2BgClps kind:data(any) addr:0x021115bc ambiguous
-sKoopa2BossEntrances kind:data(any) addr:0x021115dc
-sKoopa2BossArea0Objects kind:data(any) addr:0x0211161c
+s_koopa2_boss_area0_tex_anim_rotations kind:data(any) addr:0x021111a0
+s_koopa2_boss_area0_tex_anim_scales kind:data(any) addr:0x021111a4
+s_koopa2_boss_area0_tex_anim_materials kind:data(any) addr:0x021111a8
+s_koopa2_boss_area0_tex_anim_translations kind:data(any) addr:0x021111c4
+s_koopa2_boss_minimap_tiles kind:data(any) addr:0x02111500
+s_koopa2_boss_area0_tex_anim_material_name kind:data(any) addr:0x02111504
+s_koopa2_boss_fog kind:data(any) addr:0x0211150c
+s_koopa2_boss_obj_table kind:data(any) addr:0x02111514
+s_koopa2_boss_area0_obj_table kind:data(any) addr:0x0211151c
+s_koopa2_boss_area0_obj_sub_tables kind:data(any) addr:0x02111524
+s_koopa2_boss_areas kind:data(any) addr:0x0211152c
+s_koopa2_boss_views kind:data(any) addr:0x02111538
+s_koopa2_boss_area0_tex_anim kind:data(any) addr:0x02111548
+s_koopa2_boss_level_info kind:data(any) addr:0x02111560 ambiguous
+s_koopa2_boss_clps kind:data(any) addr:0x0211157c
+s_koopa2_boss_obj_sub_tables kind:data(any) addr:0x0211159c
+s_kpa2_bg_clps kind:data(any) addr:0x021115bc ambiguous
+s_koopa2_boss_entrances kind:data(any) addr:0x021115dc
+s_koopa2_boss_area0_objects kind:data(any) addr:0x0211161c

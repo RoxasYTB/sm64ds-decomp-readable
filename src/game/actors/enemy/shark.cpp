@@ -1,4 +1,4 @@
-enum daShark_c_AssetId { ASSET_HOJIRO_BMD = 0x0325, ASSET_HOJIRO_SWIM_BCA = 0x0326 };
+enum DaSharkCAssetId { ASSET_HOJIRO_BMD = 0x0325, ASSET_HOJIRO_SWIM_BCA = 0x0326 };
 
 #pragma defer_codegen off
 
@@ -24,9 +24,9 @@ enum daShark_c_AssetId { ASSET_HOJIRO_BMD = 0x0325, ASSET_HOJIRO_SWIM_BCA = 0x03
 
 #define ACTOR_PLAYER 191
 
-void PlayBank3SoundAtPosition(unsigned int, const Vector3 *);
+void play_bank3_sound_at_position(unsigned int, const Vector3 *);
 
-typedef daShark_c::StateFn SharkFn;
+typedef daShark_c::state_fn SharkFn;
 
 struct SharkState {
     SharkFn enter;
@@ -38,110 +38,110 @@ union SharkFreeState {
     SharkFn pmf;
 };
 
-extern SharkFreeState sInitStateSwimPmf;
-extern SharkFreeState sStateSwimPmf;
+extern SharkFreeState s_init_state_swim_pmf;
+extern SharkFreeState s_state_swim_pmf;
 
 struct SharkStateTable {
     SharkFn slots[2];
-    u8 tailFill[4];
+    u8 tail_fill[4];
 
     SharkStateTable() {
-        slots[0] = sInitStateSwimPmf.pmf;
-        slots[1] = sStateSwimPmf.pmf;
+        slots[0] = s_init_state_swim_pmf.pmf;
+        slots[1] = s_state_swim_pmf.pmf;
     }
 };
 
-extern ModelFile gHojiroModelFile;
-extern AnimFile gHojiroSwimAnimationFile;
-extern SharkStateTable sSharkStates;
+extern ModelFile g_hojiro_model_file;
+extern AnimFile g_hojiro_swim_animation_file;
+extern SharkStateTable s_shark_states;
 
 daShark_c::~daShark_c() {}
 
-static inline int IsPlayerActor(dActor_c *actor) {
+static inline int is_player_actor(dActor_c *actor) {
     return actor->actorID == ACTOR_PLAYER;
 }
 
-void daShark_c::CheckPlayerHit() {
+void daShark_c::check_player_hit() {
     Vector3 offset;
     Vector3 pos;
-    mSwingPhase += 1;
-    if (mSwingPhase > SHARK_LAST_SWING_PHASE)
-        mSwingPhase = 0;
+    m_swing_phase += 1;
+    if (m_swing_phase > SHARK_LAST_SWING_PHASE)
+        m_swing_phase = 0;
     offset.x = 0;
     offset.y = 0;
     offset.z = 0;
-    if (mSwingPhase == 1)
+    if (m_swing_phase == 1)
         offset.z = FX32_CONST(140);
-    else if (mSwingPhase == SHARK_SWING_PHASE_MINUS_Z)
+    else if (m_swing_phase == SHARK_SWING_PHASE_MINUS_Z)
         offset.z = -FX32_CONST(140);
-    Matrix4x3_FromRotationY(&gScratchMtx, 0);
-    MTX_MultVec43(&offset, &gScratchMtx, &mClsnOffset);
-    mdCcAcPos_c.SetPosRelativeToActor(mClsnOffset);
-    if (mdCcAcPos_c.otherOwner == 0)
+    matrix4_x3_from_rotation_y(&g_scratch_mtx, 0);
+    MTX_MultVec43(&offset, &g_scratch_mtx, &m_clsn_offset);
+    md_cc_ac_pos_c.set_pos_relative_to_actor(m_clsn_offset);
+    if (md_cc_ac_pos_c.other_owner == 0)
         return;
-    dActor_c *hit = dActor_c::FindWithID(mdCcAcPos_c.otherOwner);
+    dActor_c *hit = dActor_c::find_with_id(md_cc_ac_pos_c.other_owner);
     {
-        if (!IsPlayerActor(hit))
+        if (!is_player_actor(hit))
             return;
     }
-    if (((daPly_c *)hit)->mIsVanish)
+    if (((daPly_c *)hit)->m_is_vanish)
         return;
-    pos.x = mPos.x;
-    pos.y = mPos.y;
-    pos.z = mPos.z;
+    pos.x = m_pos.x;
+    pos.y = m_pos.y;
+    pos.z = m_pos.z;
     ((daPly_c *)hit)->Hurt(pos, SHARK_HURT_DAMAGE, FX32_CONST(12), 1, 0, 1);
 }
 
-int daShark_c::StateSwim(daShark_c *self) {
-    if ((u16)(self->mAnmModel.currFrame >> 12) == 0)
-        PlayBank3SoundAtPosition(NCS_SE_SCT_FISH, &self->mCamSpacePos);
-    self->mAnmModel.speed = FX32_ONE;
-    self->mAnmModel.Advance();
-    self->CheckPlayerHit();
+int daShark_c::state_swim(daShark_c *self) {
+    if ((u16)(self->m_anm_model.curr_frame >> 12) == 0)
+        play_bank3_sound_at_position(NCS_SE_SCT_FISH, &self->m_cam_space_pos);
+    self->m_anm_model.speed = FX32_ONE;
+    self->m_anm_model.Advance();
+    self->check_player_hit();
     return 1;
 }
 
-int daShark_c::InitStateSwim(daShark_c *self) {
-    self->mAnmModel.SetAnim((BCA_File *)gHojiroSwimAnimationFile.filePtr, ANIM_LOOP, FX32_ONE, 0);
+int daShark_c::init_state_swim(daShark_c *self) {
+    self->m_anm_model.set_anim((BCAFile *)g_hojiro_swim_animation_file.file_ptr, ANIM_LOOP, FX32_ONE, 0);
     return 1;
 }
 
-int daShark_c::SetState(StateFn *state) {
-    StateFn *enter;
+int daShark_c::set_state(state_fn *state) {
+    state_fn *enter;
 
-    mState = state;
-    enter = mState;
+    m_state = state;
+    enter = m_state;
     if (*enter == 0)
         return 1;
     return (this->*(*enter))();
 }
 
-void daShark_c::UpdateModelMatrix() {
+void daShark_c::update_model_matrix() {
     Vector3 pos;
 
-    Vec3_Asr(&pos, &mPos, SHARK_POS_SHIFT);
-    Matrix4x3_FromTranslation(&gScratchMtx, pos.x, pos.y, pos.z);
-    Matrix4x3_ApplyInPlaceToRotationXYZExt(&gScratchMtx, mAngle.x, mAngle.y, mAngle.z);
-    mAnmModel.mat4x3 = gScratchMtx;
+    vec3_asr(&pos, &m_pos, SHARK_POS_SHIFT);
+    matrix4_x3_from_translation(&g_scratch_mtx, pos.x, pos.y, pos.z);
+    matrix4_x3_apply_in_place_to_rotation_xyz_ext(&g_scratch_mtx, m_angle.x, m_angle.y, m_angle.z);
+    m_anm_model.mat4x3 = g_scratch_mtx;
 }
 
-int daShark_c::CleanupResources() {
-    gHojiroModelFile.Release();
-    gHojiroSwimAnimationFile.Release();
+int daShark_c::cleanup_resources() {
+    g_hojiro_model_file.Release();
+    g_hojiro_swim_animation_file.Release();
     return 1;
 }
 
-void daShark_c::OnPendingDestroy() {}
+void daShark_c::on_pending_destroy() {}
 
 int daShark_c::Render() {
-    mAnmModel.Render((const Vector3 *)0);
+    m_anm_model.Render((const Vector3 *)0);
     return 1;
 }
 
 int daShark_c::Behavior() {
-    DecIfAbove0_Short(&mStateTimer);
+    dec_if_above0_short(&m_state_timer);
     {
-        SharkState *state = (SharkState *)mState;
+        SharkState *state = (SharkState *)m_state;
         if (state->update != 0)
             (this->*(state->update))();
     }
@@ -152,80 +152,80 @@ int daShark_c::Behavior() {
         Vector3 velocity;
         int distance;
 
-        path.FromID(mPathID);
-        path.GetNode(node, mPathNodeIdx);
-        Vec3_Sub(&difference, &mPos, &node);
+        path.from_id(mPathID);
+        path.get_node(node, m_path_node_idx);
+        vec3_sub(&difference, &m_pos, &node);
         distance = VEC_Mag(&difference);
         if (distance == 0 || distance <= FX32_CONST(600)) {
-            mPathNodeIdx++;
-            if (mPathNodeIdx >= mPathNodeCount)
-                mPathNodeIdx = 0;
+            m_path_node_idx++;
+            if (m_path_node_idx >= m_path_node_count)
+                m_path_node_idx = 0;
         }
-        ApproachLinear(mPrevAngle.y, Vec3_HorzAngle(&mPos, &node), SHARK_TURN_STEP_Y);
-        ApproachLinear(mPrevAngle.x, Vec3_VertAngle(&mPos, &node), SHARK_TURN_STEP_X);
-        mAngle.x = mPrevAngle.x;
-        mAngle.y = mPrevAngle.y;
-        mAngle.z = mPrevAngle.z;
+        approach_linear(m_prev_angle.y, vec3_horz_angle(&m_pos, &node), SHARK_TURN_STEP_Y);
+        approach_linear(m_prev_angle.x, vec3_vert_angle(&m_pos, &node), SHARK_TURN_STEP_X);
+        m_angle.x = m_prev_angle.x;
+        m_angle.y = m_prev_angle.y;
+        m_angle.z = m_prev_angle.z;
         velocity.y = velocity.x = velocity.z = 0;
         velocity.z = FX32_CONST(20);
-        Matrix4x3_FromRotationY(&gScratchMtx, mPrevAngle.y);
-        Matrix4x3_ApplyInPlaceToRotationX(&gScratchMtx, mPrevAngle.x);
-        MTX_MultVec43(&velocity, &gScratchMtx, &mSpeed);
+        matrix4_x3_from_rotation_y(&g_scratch_mtx, m_prev_angle.y);
+        matrix4_x3_apply_in_place_to_rotation_x(&g_scratch_mtx, m_prev_angle.x);
+        MTX_MultVec43(&velocity, &g_scratch_mtx, &m_speed);
     }
     {
-        int speed = mSpeed.y + mVertAccel;
-        int terminalVelocity = mTerminalVelocity;
-        int kept = mSpeed.z;
-        if (speed >= terminalVelocity)
-            terminalVelocity = speed;
-        mSpeed.y = terminalVelocity;
-        mSpeed.z = kept;
+        int speed = m_speed.y + m_vert_accel;
+        int terminal_velocity = m_terminal_velocity;
+        int kept = m_speed.z;
+        if (speed >= terminal_velocity)
+            terminal_velocity = speed;
+        m_speed.y = terminal_velocity;
+        m_speed.z = kept;
     }
-    UpdatePosWithOnlySpeed(&mdCcAcPos_c);
-    UpdateModelMatrix();
-    mdCcAcPos_c.Clear();
+    update_pos_with_only_speed(&md_cc_ac_pos_c);
+    update_model_matrix();
+    md_cc_ac_pos_c.clear();
     {
-        daPly_c *player = ClosestPlayer();
-        if (player != 0 && player->mIsVanish == 0)
-            mdCcAcPos_c.Update();
+        daPly_c *player = closest_player();
+        if (player != 0 && player->m_is_vanish == 0)
+            md_cc_ac_pos_c.Update();
     }
     return 1;
 }
 
-int daShark_c::InitResources() {
-    mAnmModel.SetFile(dExtSimpleModel_c::LoadFile(gHojiroModelFile), 1, -1);
-    dExtFrameCtrl_c::LoadFile(gHojiroSwimAnimationFile);
+int daShark_c::init_resources() {
+    m_anm_model.set_file(dExtSimpleModel_c::load_file(g_hojiro_model_file), 1, -1);
+    dExtFrameCtrl_c::load_file(g_hojiro_swim_animation_file);
     mPathID = param1 & SHARK_PATH_ID_PARAM_MASK;
     if (mPathID < 0)
         mPathID = 0;
     {
         PathPtr path;
-        path.FromID(mPathID);
-        mPathNodeCount = path.NumNodes();
+        path.from_id(mPathID);
+        m_path_node_count = path.NumNodes();
     }
-    mTerminalVelocity = -FX32_CONST(60);
-    mClsnOffset.x = 0;
-    mClsnOffset.y = 0;
-    mClsnOffset.z = 0;
-    mdCcAcPos_c.Init(this, mClsnOffset, FX32_CONST(66), FX32_CONST(110), DCC_CHAR_PROJECTILE | DCC_ENEMY, 0);
+    m_terminal_velocity = -FX32_CONST(60);
+    m_clsn_offset.x = 0;
+    m_clsn_offset.y = 0;
+    m_clsn_offset.z = 0;
+    md_cc_ac_pos_c.Init(this, m_clsn_offset, FX32_CONST(66), FX32_CONST(110), DCC_CHAR_PROJECTILE | DCC_ENEMY, 0);
     {
         PathPtr path;
-        path.FromID(mPathID);
-        mPathNodeIdx = 1;
-        path.GetNode(mPos, mPathNodeIdx);
+        path.from_id(mPathID);
+        m_path_node_idx = 1;
+        path.get_node(m_pos, m_path_node_idx);
     }
-    SetState(sSharkStates.slots);
+    set_state(s_shark_states.slots);
     return 1;
 }
 
-daShark_c *daShark_c_classInit() {
+daShark_c *da_shark_c_class_init() {
     return new daShark_c();
 }
 
-ModelFile gHojiroModelFile(ASSET_HOJIRO_BMD);
-AnimFile gHojiroSwimAnimationFile(ASSET_HOJIRO_SWIM_BCA);
+ModelFile g_hojiro_model_file(ASSET_HOJIRO_BMD);
+AnimFile g_hojiro_swim_animation_file(ASSET_HOJIRO_SWIM_BCA);
 
-SharkFreeState sInitStateSwimPmf = {&daShark_c::InitStateSwim};
-SharkFreeState sStateSwimPmf = {&daShark_c::StateSwim};
+SharkFreeState s_init_state_swim_pmf = {&daShark_c::init_state_swim};
+SharkFreeState s_state_swim_pmf = {&daShark_c::state_swim};
 
-SharkStateTable sSharkStates;
+SharkStateTable s_shark_states;

@@ -42,22 +42,22 @@
 #define OAM_MODE_BITMAP            3
 #define OAM_TABLE_SIZE             0x400
 
-extern u8 gOamMainScreenOnly[];
-extern const unsigned char sObjWidths[12] = {
+extern u8 g_oam_main_screen_only[];
+extern const unsigned char s_obj_widths[12] = {
     8, 16, 32, 64, 16, 32, 32, 64, 8, 8, 16, 32,
 };
-extern const unsigned char sObjHeights[12] = {
+extern const unsigned char s_obj_heights[12] = {
     8, 16, 32, 64, 8, 8, 16, 32, 16, 32, 32, 64,
 };
 
 void OamAnimation::Init(int *src, int screen, int loops, u8 enabled, u8 affine) {
     this->frames = (const OamAnimFrame *)src[0];
     this->frameCount = src[1];
-    OamAnimation_Restart(this);
+    oam_animation_restart(this);
     this->palette = -1;
     this->priority = -1;
-    this->scaleX = FX32_CONST(1.0);
-    this->scaleY = FX32_CONST(1.0);
+    this->scale_x = FX32_CONST(1.0);
+    this->scale_y = FX32_CONST(1.0);
     this->rotation = 0;
     this->loops = loops;
     this->enabled = enabled;
@@ -65,14 +65,14 @@ void OamAnimation::Init(int *src, int screen, int loops, u8 enabled, u8 affine) 
     this->screen = screen;
 }
 
-static inline void SetAffineParams(OamAttr *oam, const Matrix2x2 *mtx) {
+static inline void set_affine_params(OamAttr *oam, const Matrix2x2 *mtx) {
     oam[0].attr3 = mtx->m00 >> 4;
     oam[1].attr3 = mtx->m01 >> 4;
     oam[2].attr3 = mtx->m10 >> 4;
     oam[3].attr3 = mtx->m11 >> 4;
 }
 
-int OAM::LoadAffineParams(OamAttr *oam, int *count, Matrix2x2 *mtx)
+int OAM::load_affine_params(OamAttr *oam, int *count, Matrix2x2 *mtx)
 {
     u16 pa = mtx->m00 >> 4;
     u16 pb = mtx->m01 >> 4;
@@ -87,37 +87,37 @@ int OAM::LoadAffineParams(OamAttr *oam, int *count, Matrix2x2 *mtx)
     }
     if (*count >= OAM_NUM_ATTRS)
         return -1;
-    SetAffineParams(&oam[*count], mtx);
+    set_affine_params(&oam[*count], mtx);
 
     int slot = *count >> 2;
     *count += OAM_ENTRIES_PER_AFFINE;
     return slot;
 }
 
-u8 OAM::GetObjHeight(int shape, int sizeBits)
+u8 OAM::get_obj_height(int shape, int size_bits)
 {
-    return *(unsigned char *)&((int *)(sObjHeights + sizeBits))[shape];
+    return *(unsigned char *)&((int *)(s_obj_heights + size_bits))[shape];
 }
 
-u8 OAM::GetObjWidth(int shape, int sizeBits)
+u8 OAM::get_obj_width(int shape, int size_bits)
 {
-    return *(unsigned char *)&((int *)(sObjWidths + sizeBits))[shape];
+    return *(unsigned char *)&((int *)(s_obj_widths + size_bits))[shape];
 }
 
 #pragma opt_propagation off
 
-void OAM::Render(bool sub, struct OamAttr *attr_, int xOff, int yOff, int palette, int priority,
-                 int scaleX, int scaleY, int rotation, int mode) {
+void OAM::Render(bool sub, struct OamAttr *attr_, int x_off, int y_off, int palette, int priority,
+                 int scale_x, int scale_y, int rotation, int mode) {
     GXOamAttr *attr = (GXOamAttr *)attr_;
-    int priVal;
-    int palVal;
-    int *pCount;
-    int *pAff;
+    int pri_val;
+    int pal_val;
+    int *p_count;
+    int *p_aff;
     int sinIdx;
     int cosIdx;
-    int mtxIdx;
-    int halfW;
-    int halfH;
+    int mtx_idx;
+    int half_w;
+    int half_h;
     s64 tcy;
     s64 tsx;
     s64 tsy;
@@ -129,22 +129,22 @@ void OAM::Render(bool sub, struct OamAttr *attr_, int xOff, int yOff, int palett
     int x;
     int om;
 
-    if (!sub || gOamMainScreenOnly[0] == 1) {
-        pCount = &objCountMain;
-        dst = bufferMain + *pCount;
-        pAff = &curAffineSetMain;
+    if (!sub || g_oam_main_screen_only[0] == 1) {
+        p_count = &obj_count_main;
+        dst = buffer_main + *p_count;
+        p_aff = &cur_affine_set_main;
     } else {
-        pCount = &objCountSub;
-        dst = bufferSub + *pCount;
-        pAff = &curAffineSetSub;
+        p_count = &obj_count_sub;
+        dst = buffer_sub + *p_count;
+        p_aff = &cur_affine_set_sub;
     }
 
     sinIdx = ((u16)(s16)rotation >> 4) * 2;
-    mtxIdx = (rotation >> 4) * 2;
+    mtx_idx = (rotation >> 4) * 2;
     cosIdx = sinIdx + 1;
 
     while (1) {
-        if (*pCount >= OAM_NUM_ATTRS)
+        if (*p_count >= OAM_NUM_ATTRS)
             return;
 
         {
@@ -154,21 +154,21 @@ void OAM::Render(bool sub, struct OamAttr *attr_, int xOff, int yOff, int palett
                 t -= OAM_X_RANGE;
             x = t;
             u = attr->y;
-            w = GetObjWidth(attr->shape, attr->size);
+            w = get_obj_width(attr->shape, attr->size);
             {
                 int h;
-                h = GetObjHeight(attr->shape, attr->size);
+                h = get_obj_height(attr->shape, attr->size);
                 y = u;
 
-                if (scaleX != FX32_CONST(1.0) || scaleY != FX32_CONST(1.0) || rotation != 0) {
+                if (scale_x != FX32_CONST(1.0) || scale_y != FX32_CONST(1.0) || rotation != 0) {
                     x = (x + (w >> 1)) << 12;
                     y = (y + (h >> 1)) << 12;
-                    halfW = w >> 1;
-                    halfH = h >> 1;
-                    if (scaleX != FX32_CONST(1.0))
-                        x = FX_Div(x, scaleX);
-                    if (scaleY != FX32_CONST(1.0))
-                        y = FX_Div(y, scaleY);
+                    half_w = w >> 1;
+                    half_h = h >> 1;
+                    if (scale_x != FX32_CONST(1.0))
+                        x = FX_Div(x, scale_x);
+                    if (scale_y != FX32_CONST(1.0))
+                        y = FX_Div(y, scale_y);
                     if (rotation != 0) {
                         s16 s, c;
                         s = FX_SinCosTable_[sinIdx];
@@ -178,23 +178,23 @@ void OAM::Render(bool sub, struct OamAttr *attr_, int xOff, int yOff, int palett
                         tsy = (s64)s * y;
                         tsx = (s64)s * x;
                         x = (((int)((tcx + FX32_CONST(0.5)) >> 12) - (int)((tsy + FX32_CONST(0.5)) >> 12)) >> 12) -
-                            halfW;
+                            half_w;
                         y = (((int)((tcy + FX32_CONST(0.5)) >> 12) + (int)((tsx + FX32_CONST(0.5)) >> 12)) >> 12) -
-                            halfH;
+                            half_h;
                     } else {
-                        x = (x >> 12) - halfW;
-                        y = (y >> 12) - halfH;
+                        x = (x >> 12) - half_w;
+                        y = (y >> 12) - half_h;
                     }
                     if (attr->rsMode != 1) {
                         w <<= 1;
-                        x -= halfW;
+                        x -= half_w;
                         h <<= 1;
-                        y -= halfH;
+                        y -= half_h;
                     }
                 }
 
-                x += xOff;
-                y += yOff;
+                x += x_off;
+                y += y_off;
 
                 if (rotation != 0) {
                     if (w < h)
@@ -228,13 +228,13 @@ void OAM::Render(bool sub, struct OamAttr *attr_, int xOff, int yOff, int palett
             }
         }
         if (palette == -1)
-            palVal = attr->cParam;
+            pal_val = attr->cParam;
         else
-            palVal = palette;
+            pal_val = palette;
         if (priority == -1)
-            priVal = attr->priority;
+            pri_val = attr->priority;
         else
-            priVal = priority;
+            pri_val = priority;
         if (mode > 0)
             om = mode;
         else
@@ -242,16 +242,16 @@ void OAM::Render(bool sub, struct OamAttr *attr_, int xOff, int yOff, int palett
 
         {
             int aff;
-            u32 ipVal;
-            if (scaleX != FX32_CONST(1.0) || scaleY != FX32_CONST(1.0) || rotation != 0) {
-                s16 c2 = FX_SinCosTable_[mtxIdx + 1];
-                m.m00 = (c2 * scaleX + FX32_CONST(0.5)) >> 12;
+            u32 ip_val;
+            if (scale_x != FX32_CONST(1.0) || scale_y != FX32_CONST(1.0) || rotation != 0) {
+                s16 c2 = FX_SinCosTable_[mtx_idx + 1];
+                m.m00 = (c2 * scale_x + FX32_CONST(0.5)) >> 12;
                 {
-                    s16 s2 = FX_SinCosTable_[mtxIdx];
-                    m.m01 = (s2 * scaleX + FX32_CONST(0.5)) >> 12;
-                    m.m10 = -((s2 * scaleY + FX32_CONST(0.5)) >> 12);
+                    s16 s2 = FX_SinCosTable_[mtx_idx];
+                    m.m01 = (s2 * scale_x + FX32_CONST(0.5)) >> 12;
+                    m.m10 = -((s2 * scale_y + FX32_CONST(0.5)) >> 12);
                 }
-                m.m11 = (c2 * scaleY + FX32_CONST(0.5)) >> 12;
+                m.m11 = (c2 * scale_y + FX32_CONST(0.5)) >> 12;
                 if (attr->attr01 & OAM_ATTR01_HFLIP) {
                     m.m00 = -m.m00;
                     m.m01 = -m.m01;
@@ -260,7 +260,7 @@ void OAM::Render(bool sub, struct OamAttr *attr_, int xOff, int yOff, int palett
                     m.m10 = -m.m10;
                     m.m11 = -m.m11;
                 }
-                aff = LoadAffineParams((struct OamAttr *)(dst - *pCount), pAff, &m);
+                aff = load_affine_params((struct OamAttr *)(dst - *p_count), p_aff, &m);
                 if (aff == -1) {
                     if (attr->attr3 == OAM_ATTR3_LAST)
                         return;
@@ -268,11 +268,11 @@ void OAM::Render(bool sub, struct OamAttr *attr_, int xOff, int yOff, int palett
                     continue;
                 }
                 if (attr->rsMode == 1)
-                    ipVal = OAM_ATTR01_AFFINE;
+                    ip_val = OAM_ATTR01_AFFINE;
                 else
-                    ipVal = OAM_ATTR01_AFFINE_DOUBLE;
+                    ip_val = OAM_ATTR01_AFFINE_DOUBLE;
             } else {
-                ipVal = attr->attr01 & OAM_ATTR01_FLIP_MASK;
+                ip_val = attr->attr01 & OAM_ATTR01_FLIP_MASK;
                 aff = 0;
             }
             {
@@ -285,30 +285,30 @@ void OAM::Render(bool sub, struct OamAttr *attr_, int xOff, int yOff, int palett
                 color = ((a01 << 18) >> 31);
                 maskbits = a01 & OAM_ATTR01_SHAPE_SIZE_MASK;
                 mosaic = (a01 << 19) >> 31;
-                if (ipVal == OAM_ATTR01_AFFINE || ipVal == OAM_ATTR01_AFFINE_DOUBLE) {
+                if (ip_val == OAM_ATTR01_AFFINE || ip_val == OAM_ATTR01_AFFINE_DOUBLE) {
                     if (om == OAM_MODE_BITMAP)
                         dst->attr01 =
-                            ipVal |
+                            ip_val |
                             ((maskbits | ((y & OAM_ATTR0_Y_MASK) | (aff << 25) | (om << 10) | (mosaic << 12))) |
                              ((x & OAM_ATTR1_X_MASK) << 16));
                     else
                         dst->attr01 =
-                            ipVal | ((maskbits | ((y & OAM_ATTR0_Y_MASK) | ((aff << 25) | (color << 13)) |
+                            ip_val | ((maskbits | ((y & OAM_ATTR0_Y_MASK) | ((aff << 25) | (color << 13)) |
                                                   (om << 10) | (mosaic << 12))) |
                                      ((x & OAM_ATTR1_X_MASK) << 16));
                 } else if (om == OAM_MODE_BITMAP)
-                    dst->attr01 = ipVal | ((maskbits | ((y & OAM_ATTR0_Y_MASK) | (om << 10) | (mosaic << 12))) |
+                    dst->attr01 = ip_val | ((maskbits | ((y & OAM_ATTR0_Y_MASK) | (om << 10) | (mosaic << 12))) |
                                            ((x & OAM_ATTR1_X_MASK) << 16));
                 else
                     dst->attr01 =
-                        ipVal |
+                        ip_val |
                         ((maskbits | ((y & OAM_ATTR0_Y_MASK) | (color << 13) | (om << 10) | (mosaic << 12))) |
                          ((x & OAM_ATTR1_X_MASK) << 16));
-                dst->attr2 = (u16)((tile | (priVal << 10)) | (palVal << 12));
+                dst->attr2 = (u16)((tile | (pri_val << 10)) | (pal_val << 12));
             }
         }
         dst++;
-        *pCount = *pCount + 1;
+        *p_count = *p_count + 1;
         if (attr->attr3 == OAM_ATTR3_LAST)
             return;
         attr++;
@@ -334,30 +334,30 @@ OamAttr *OAM::Render(bool draw, OamAttr *obj_, int px, int py, int pal, int prio
     Matrix2x2 mtx;
     scale = scale0;
     rot = rot0;
-    if ((!draw) || (gOamMainScreenOnly[0] == 1)) {
-        counter = &objCountMain;
+    if ((!draw) || (g_oam_main_screen_only[0] == 1)) {
+        counter = &obj_count_main;
         cnt = *counter;
         if (cnt >= OAM_NUM_ATTRS) {
             return 0;
         }
-        res = &bufferMain[cnt];
-        affctr = &curAffineSetMain;
+        res = &buffer_main[cnt];
+        affctr = &cur_affine_set_main;
     } else {
-        counter = &objCountSub;
+        counter = &obj_count_sub;
         cnt = *counter;
         if (cnt >= OAM_NUM_ATTRS) {
             return 0;
         }
-        res = &bufferSub[cnt];
-        affctr = &curAffineSetSub;
+        res = &buffer_sub[cnt];
+        affctr = &cur_affine_set_sub;
     }
     x = obj->x;
     if (x >= OAM_X_NEGATIVE) {
         x -= OAM_X_RANGE;
     }
     y = (s8)obj->y;
-    w = OAM::GetObjWidth(obj->shape, obj->size);
-    h = OAM::GetObjHeight(obj->shape, obj->size);
+    w = OAM::get_obj_width(obj->shape, obj->size);
+    h = OAM::get_obj_height(obj->shape, obj->size);
     if (rot != 0) {
         int sy;
         int sx;
@@ -423,7 +423,7 @@ OamAttr *OAM::Render(bool draw, OamAttr *obj_, int px, int py, int pal, int prio
                 mtx.m10 = -mtx.m10;
                 mtx.m11 = -mtx.m11;
             }
-            idx = OAM::LoadAffineParams((OamAttr *)(res - *counter), affctr, &mtx);
+            idx = OAM::load_affine_params((OamAttr *)(res - *counter), affctr, &mtx);
             if (idx == (-1)) {
                 return 0;
             }
@@ -489,20 +489,20 @@ void OAM::Render(bool draw, OamAttr *obj_, int px, int py, int pal, int prio, Ma
     int x;
     int y;
 
-    if (!draw || gOamMainScreenOnly[0] == 1) {
-        counter = &objCountMain;
+    if (!draw || g_oam_main_screen_only[0] == 1) {
+        counter = &obj_count_main;
         cnt = *counter;
         if (cnt >= OAM_NUM_ATTRS)
             return;
-        res = &bufferMain[cnt];
-        affctr = &curAffineSetMain;
+        res = &buffer_main[cnt];
+        affctr = &cur_affine_set_main;
     } else {
-        counter = &objCountSub;
+        counter = &obj_count_sub;
         cnt = *counter;
         if (cnt >= OAM_NUM_ATTRS)
             return;
-        res = &bufferSub[cnt];
-        affctr = &curAffineSetSub;
+        res = &buffer_sub[cnt];
+        affctr = &cur_affine_set_sub;
     }
 
     x = obj->x;
@@ -511,8 +511,8 @@ void OAM::Render(bool draw, OamAttr *obj_, int px, int py, int pal, int prio, Ma
     y = (s8)obj->y;
     x += px;
     y += py;
-    w = GetObjWidth(obj->shape, obj->size);
-    h = GetObjHeight(obj->shape, obj->size);
+    w = get_obj_width(obj->shape, obj->size);
+    h = get_obj_height(obj->shape, obj->size);
 
     if (mtx != 0) {
         if (obj->rsMode != 1) {
@@ -540,7 +540,7 @@ void OAM::Render(bool draw, OamAttr *obj_, int px, int py, int pal, int prio, Ma
     {
         u32 flags;
         if (mtx != 0) {
-            idx = LoadAffineParams((OamAttr *)(res - *counter), affctr, mtx);
+            idx = load_affine_params((OamAttr *)(res - *counter), affctr, mtx);
             if (idx == -1)
                 return;
             if (obj->rsMode == 1)
@@ -587,57 +587,57 @@ void OAM::Render(bool draw, OamAttr *obj_, int px, int py, int pal, int prio, Ma
 
 void OAM::Reset() {
     int i;
-    if (gOamMainScreenOnly[0] != 0) {
+    if (g_oam_main_screen_only[0] != 0) {
         for (i = 0; i < OAM_NUM_ENTRIES; i++) {
-            bufferMain[i].attr01 = OAM_ATTR01_OFFSCREEN;
-            bufferMain[i].attr2 = 0;
+            buffer_main[i].attr01 = OAM_ATTR01_OFFSCREEN;
+            buffer_main[i].attr2 = 0;
         }
     } else {
-        bufferMain[0].attr01 = OAM_ATTR01_OFFSCREEN;
-        bufferMain[0].attr2 = 0;
-        MI_CpuCopy32(bufferMain, &bufferMain[1], 0x18);
-        MI_CpuCopyFast(bufferMain, &bufferMain[4], 0x3e0);
-        MI_CpuCopyFast(bufferMain, bufferSub, OAM_BYTES);
-        objCountSub = 0;
-        curAffineSetSub = 0;
+        buffer_main[0].attr01 = OAM_ATTR01_OFFSCREEN;
+        buffer_main[0].attr2 = 0;
+        MI_CpuCopy32(buffer_main, &buffer_main[1], 0x18);
+        MI_CpuCopyFast(buffer_main, &buffer_main[4], 0x3e0);
+        MI_CpuCopyFast(buffer_main, buffer_sub, OAM_BYTES);
+        obj_count_sub = 0;
+        cur_affine_set_sub = 0;
     }
-    objCountMain = 0;
-    curAffineSetMain = 0;
+    obj_count_main = 0;
+    cur_affine_set_main = 0;
 }
 
 void OAM::Flush()
 {
-    DC_FlushRange(bufferMain, OAM_TABLE_SIZE);
-    DC_FlushRange(bufferSub, OAM_TABLE_SIZE);
+    DC_FlushRange(buffer_main, OAM_TABLE_SIZE);
+    DC_FlushRange(buffer_sub, OAM_TABLE_SIZE);
 }
 
 void OAM::Load()
 {
-    if (gOamMainScreenOnly[0]) {
-        GX_LoadOAM(bufferMain, 0, OAM_BYTES);
+    if (g_oam_main_screen_only[0]) {
+        GX_LoadOAM(buffer_main, 0, OAM_BYTES);
         return;
     }
     if (GX_GetDispSelect() == GX_DISP_SELECT_MAIN_SUB) {
-        GX_LoadOAM(bufferMain, 0, OAM_BYTES);
-        GXS_LoadOAM(bufferSub, 0, OAM_BYTES);
+        GX_LoadOAM(buffer_main, 0, OAM_BYTES);
+        GXS_LoadOAM(buffer_sub, 0, OAM_BYTES);
     } else {
-        GX_LoadOAM(bufferSub, 0, OAM_BYTES);
-        GXS_LoadOAM(bufferMain, 0, OAM_BYTES);
+        GX_LoadOAM(buffer_sub, 0, OAM_BYTES);
+        GXS_LoadOAM(buffer_main, 0, OAM_BYTES);
     }
 }
 
-void OAM::RenderSub(OamAttr *data, s32 x, s32 y)
+void OAM::render_sub(OamAttr *data, s32 x, s32 y)
 {
     OAM::Render(1, data, x, y, -1, -1, FX32_ONE, FX32_ONE, 0, -1);
 }
 
-void OAM::RenderSub(OamAttr *data, s32 x, s32 y, s32 palette, s32 priority)
+void OAM::render_sub(OamAttr *data, s32 x, s32 y, s32 palette, s32 priority)
 {
     OAM::Render(1, data, x, y, palette, priority, FX32_ONE, FX32_ONE, 0, -1);
 }
 
-u32 OAM::EnableSubOAM(OamTmp *tmp) {
-    gOamMainScreenOnly[0] = (long)0;
+u32 OAM::enable_sub_oam(OamTmp *tmp) {
+    g_oam_main_screen_only[0] = (long)0;
 }
 
-u8 gOamMainScreenOnly[0xb78];
+u8 g_oam_main_screen_only[0xb78];

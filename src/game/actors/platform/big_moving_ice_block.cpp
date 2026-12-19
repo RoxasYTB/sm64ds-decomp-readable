@@ -1,4 +1,4 @@
-enum daObjEwmIceBlock_c_AssetId {
+enum DaObjEwmIceBlockCAssetId {
     ASSET_EWM_ICE_BROCK_BMD = 0x05ed,
     ASSET_EWM_ICE_BROCK_KCL = 0x05ee
 };
@@ -16,9 +16,9 @@ enum daObjEwmIceBlock_c_AssetId {
 struct EwmIceFileTable {
     SharedFilePtr *model;
     SharedFilePtr *collision;
-    CLPS_Block *clps;
+    CLPSBlock *clps;
 };
-extern EwmIceFileTable sEwmIceBlockFiles;
+extern EwmIceFileTable s_ewm_ice_block_files;
 extern "C" {
 extern void hold_d_a_obj_ewm_ice_block(dBgW_KcMbg *self, void *kcl, const Matrix4x3 *mtx, int scale,
                                        short angle, void *clps);
@@ -28,16 +28,16 @@ extern void hold_d_a_obj_ewm_ice_block(dBgW_KcMbg *self, void *kcl, const Matrix
 
 daObjEwmIceBlock_c::~daObjEwmIceBlock_c() {}
 
-int daObjEwmIceBlock_c::CleanupResources() {
-    if (mMeshCollider.IsEnabled())
-        mMeshCollider.Disable();
-    sEwmIceBlockFiles.model->Release();
-    sEwmIceBlockFiles.collision->Release();
+int daObjEwmIceBlock_c::cleanup_resources() {
+    if (m_mesh_collider.is_enabled())
+        m_mesh_collider.disable();
+    s_ewm_ice_block_files.model->Release();
+    s_ewm_ice_block_files.collision->Release();
     return 1;
 }
 
 int daObjEwmIceBlock_c::Render() {
-    mModel.Render((const Vector3 *)0);
+    m_model.Render((const Vector3 *)0);
     return 1;
 }
 
@@ -51,97 +51,97 @@ int daObjEwmIceBlock_c::Behavior() {
     int delta;
     int len;
 
-    mHorzSpeed = FX32_CONST(10);
-    delta = mPathNodeIdx - mPathDir;
+    m_horz_speed = FX32_CONST(10);
+    delta = m_path_node_idx - m_path_dir;
     looped = 0;
 
-    if (mPath.Loops()) {
-        if (mPathDir > 0) {
+    if (m_path.Loops()) {
+        if (m_path_dir > 0) {
             if (delta < 0)
-                delta = (int)mPath.NumNodes() - 1;
+                delta = (int)m_path.NumNodes() - 1;
         } else {
-            if (delta >= (int)mPath.NumNodes())
+            if (delta >= (int)m_path.NumNodes())
                 delta = 0;
         }
-        mPath.GetNode(node, delta);
+        m_path.get_node(node, delta);
     } else {
-        if (delta < 0 || delta >= (int)mPath.NumNodes()) {
-            node.x = mPos.x;
-            node.y = mPos.y;
-            node.z = mPos.z;
+        if (delta < 0 || delta >= (int)m_path.NumNodes()) {
+            node.x = m_pos.x;
+            node.y = m_pos.y;
+            node.z = m_pos.z;
         } else {
-            mPath.GetNode(node, delta);
+            m_path.get_node(node, delta);
         }
     }
 
-    mPath.GetNode(prev, mPathNodeIdx);
-    Vec3_Sub(&diff, &mPos, &prev);
+    m_path.get_node(prev, m_path_node_idx);
+    vec3_sub(&diff, &m_pos, &prev);
     len = VEC_Mag(&diff);
-    if (len == 0 || len <= mHorzSpeed) {
-        int q = FX_Div(mHorzSpeed, len);
-        Vec3_MulScalar(&scaled1, &diff, q);
-        VEC_Subtract(&mPos, &scaled1, &mPos);
+    if (len == 0 || len <= m_horz_speed) {
+        int q = FX_Div(m_horz_speed, len);
+        vec3_mul_scalar(&scaled1, &diff, q);
+        VEC_Subtract(&m_pos, &scaled1, &m_pos);
         looped = 1;
     } else {
-        int q = FX_Div(mHorzSpeed, len);
-        Vec3_MulScalar(&scaled2, &diff, q);
-        VEC_Subtract(&mPos, &scaled2, &mPos);
+        int q = FX_Div(m_horz_speed, len);
+        vec3_mul_scalar(&scaled2, &diff, q);
+        VEC_Subtract(&m_pos, &scaled2, &m_pos);
     }
 
     if (looped) {
-        mPathNodeIdx += mPathDir;
-        if (mPathNodeIdx < 0) {
-            if (mPath.Loops())
-                mPathNodeIdx = (int)mPath.NumNodes() - 1;
+        m_path_node_idx += m_path_dir;
+        if (m_path_node_idx < 0) {
+            if (m_path.Loops())
+                m_path_node_idx = (int)m_path.NumNodes() - 1;
             else {
-                mPathDir = 1;
-                mPathNodeIdx += mPathDir * 2;
+                m_path_dir = 1;
+                m_path_node_idx += m_path_dir * 2;
             }
         }
-        if (mPathNodeIdx >= (int)mPath.NumNodes()) {
-            if (mPath.Loops())
-                mPathNodeIdx = 0;
+        if (m_path_node_idx >= (int)m_path.NumNodes()) {
+            if (m_path.Loops())
+                m_path_node_idx = 0;
             else {
-                mPathDir = -1;
-                mPathNodeIdx += mPathDir * 2;
+                m_path_dir = -1;
+                m_path_node_idx += m_path_dir * 2;
             }
         }
     }
 
-    UpdateModelPosAndRotY();
-    UpdateClsnPosAndRot();
-    IsClsnInRange(FX32_CONST(1500), 0);
+    update_model_pos_and_rot_y();
+    update_clsn_pos_and_rot();
+    is_clsn_in_range(FX32_CONST(1500), 0);
     return 1;
 }
 
-int daObjEwmIceBlock_c::InitResources() {
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(*sEwmIceBlockFiles.model), 1, -1);
-    UpdateModelPosAndRotY();
-    UpdateClsnPosAndRot();
-    mMeshCollider.SetFile(dBgW_Kc::LoadFile(*sEwmIceBlockFiles.collision), mClsnMat, OBJ_EWM_ICE_BLOCK_CLSN_SCALE,
-                          mAngle.y, *sEwmIceBlockFiles.clps);
-    mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
-    mPath.FromID(param1 & OBJ_EWM_ICE_BLOCK_PARAM_PATH_ID_MASK);
-    mPathDir = 1;
-    mHorzSpeed = FX32_CONST(10);
+int daObjEwmIceBlock_c::init_resources() {
+    m_model.set_file(dExtSimpleModel_c::load_file(*s_ewm_ice_block_files.model), 1, -1);
+    update_model_pos_and_rot_y();
+    update_clsn_pos_and_rot();
+    m_mesh_collider.set_file(dBgW_Kc::load_file(*s_ewm_ice_block_files.collision), m_clsn_mat, OBJ_EWM_ICE_BLOCK_CLSN_SCALE,
+                          m_angle.y, *s_ewm_ice_block_files.clps);
+    m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_with_transform);
+    m_path.from_id(param1 & OBJ_EWM_ICE_BLOCK_PARAM_PATH_ID_MASK);
+    m_path_dir = 1;
+    m_horz_speed = FX32_CONST(10);
     return 1;
 }
 
-daObjEwmIceBlock_c *daObjEwmIceBlock_c_classInit() {
+daObjEwmIceBlock_c *da_obj_ewm_ice_block_c_class_init() {
     return new daObjEwmIceBlock_c();
 }
 
-ModelFile gEwmIceBrockModelFile(ASSET_EWM_ICE_BROCK_BMD);
-ClsnFile gEwmIceBrockCollisionFile(ASSET_EWM_ICE_BROCK_KCL);
+ModelFile g_ewm_ice_brock_model_file(ASSET_EWM_ICE_BROCK_BMD);
+ClsnFile g_ewm_ice_brock_collision_file(ASSET_EWM_ICE_BROCK_KCL);
 
-extern CLPS_Block sEwmIceBlockClpsBlock;
+extern CLPSBlock s_ewm_ice_block_clps_block;
 
-EwmIceFileTable sEwmIceBlockFiles = {
-    &gEwmIceBrockModelFile,
-    &gEwmIceBrockCollisionFile,
-    &sEwmIceBlockClpsBlock,
+EwmIceFileTable s_ewm_ice_block_files = {
+    &g_ewm_ice_brock_model_file,
+    &g_ewm_ice_brock_collision_file,
+    &s_ewm_ice_block_clps_block,
 };
 
 extern "C" {
-u32 sEwmIceBlockBssTail[6];
+u32 s_ewm_ice_block_bss_tail[6];
 }

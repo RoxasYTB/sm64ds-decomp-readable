@@ -18,41 +18,41 @@ struct CLPS;
 struct dActor_c;
 
 struct dBgCh {
-    u8 mDetectFlags;
+    u8 m_detect_flags;
     u8 pad_005[0x3];
-    s32 mOwnerUniqueID;
-    dActor_c *mOwner;
+    s32 m_owner_unique_id;
+    dActor_c *m_owner;
 
     virtual ~dBgCh();
 
     dBgCh();
 
-    static bool ShouldPassThroughImpl(void *p, const CLPS &clps, const dBgCh &bg, bool flag);
+    static bool should_pass_through_impl(void *p, const CLPS &clps, const dBgCh &bg, bool flag);
 
-    void SetActor(dActor_c *);
+    void set_actor(dActor_c *);
 
-    bool IsOwnedBy(dActor_c *) const;
+    bool is_owned_by(dActor_c *) const;
 
     dBgCh &operator=(const dBgCh &);
 
-    int IsIgnoringVanishSurfaces() const;
-    void StopIgnoringVanishSurfaces();
-    void StartIgnoringVanishSurfaces();
-    int IsIgnoringType14Walls() const;
-    void StopIgnoringType14Walls();
-    void StartIgnoringType14Walls();
+    int is_ignoring_vanish_surfaces() const;
+    void stop_ignoring_vanish_surfaces();
+    void start_ignoring_vanish_surfaces();
+    int is_ignoring_type14_walls() const;
+    void stop_ignoring_type14_walls();
+    void start_ignoring_type14_walls();
 
-    int IsDetectingOrdinary() const;
-    int IsDetectingWater() const;
-    int IsDetectingToxic() const;
-    int IsCameraMode() const;
-    void EnableCameraMode();
-    void StartDetectingToxic();
-    void StartDetectingWater();
-    void StopDetectingOrdinary();
-    void StopDetectingWater();
+    int is_detecting_ordinary() const;
+    int is_detecting_water() const;
+    int is_detecting_toxic() const;
+    int is_camera_mode() const;
+    void enable_camera_mode();
+    void start_detecting_toxic();
+    void start_detecting_water();
+    void stop_detecting_ordinary();
+    void stop_detecting_water();
 };
 
-typedef char dBgCh_size_must_be_0x10[sizeof(dBgCh) == 0x10 ? 1 : -1];
+typedef char DBgChSizeMustBe0x10[sizeof(dBgCh) == 0x10 ? 1 : -1];
 
 #endif

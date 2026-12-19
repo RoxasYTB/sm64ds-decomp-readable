@@ -6,12 +6,12 @@
 #define PAD_KEYS_UP_DOWN    (PAD_KEY_UP | PAD_KEY_DOWN)
 #define PAD_SOFT_RESET_COMBO (PAD_BUTTON_L | PAD_BUTTON_R | PAD_BUTTON_START | PAD_BUTTON_SELECT)
 
-void UpdatePadData(void) {
-    PadData *p = gPadData;
+void update_pad_data(void) {
+    PadData *p = g_pad_data;
     int i;
-    gSoftResetComboPressed = 0;
+    g_soft_reset_combo_pressed = 0;
     for (i = 0; i < PAD_PLAYERS; i++) {
-        u16 keys = Link_GetPlayerKeys(i);
+        u16 keys = link_get_player_keys(i);
         u16 old;
         int changed;
         if ((keys & PAD_KEYS_LEFT_RIGHT) == PAD_KEYS_LEFT_RIGHT)
@@ -19,12 +19,12 @@ void UpdatePadData(void) {
         if ((keys & PAD_KEYS_UP_DOWN) == PAD_KEYS_UP_DOWN)
             keys &= ~PAD_KEYS_UP_DOWN;
         if (keys == PAD_SOFT_RESET_COMBO)
-            gSoftResetComboPressed = 1;
-        old = gPreviousKeys[i];
+            g_soft_reset_combo_pressed = 1;
+        old = g_previous_keys[i];
         changed = keys ^ old;
         p->pressed = keys & changed;
-        gReleasedKeys[i] = old & changed;
-        gPreviousKeys[i] = keys;
+        g_released_keys[i] = old & changed;
+        g_previous_keys[i] = keys;
         p->held = keys;
         p++;
     }

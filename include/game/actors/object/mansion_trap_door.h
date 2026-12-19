@@ -15,61 +15,61 @@
 #include "game/actor/game_actor.h"
 
 struct daTrsTrap_c : dActor_c {
-    dExtSimpleModel_c mModel;
+    dExtSimpleModel_c m_model;
 
-    dActor_c *mStandingActor;
+    dActor_c *m_standing_actor;
 
-    u32 mParentUniqueID;
-    Vector3 mHomePos;
-    s16 mAngVelX;
-    s16 mAngVelY;
-    s16 mAngVelZ;
+    u32 m_parent_unique_id;
+    Vector3 m_home_pos;
+    s16 m_ang_vel_x;
+    s16 m_ang_vel_y;
+    s16 m_ang_vel_z;
     u8  pad_13e[0x2];
 
-    s32 mIndex;
-    s32 mRiseProgress;
-    u32 mSoundHandle;
-    u16 mStateTimer;
-    u16 mSoundTimer;
-    u8  mState;
+    s32 m_index;
+    s32 m_rise_progress;
+    u32 m_sound_handle;
+    u16 m_state_timer;
+    u16 m_sound_timer;
+    u8  m_state;
 
-    u8  mStepIndex;
-    u8  mInitLatch;
+    u8  m_step_index;
+    u8  m_init_latch;
 
-    u8  mOccupiedFlag;
-    u8 mUnusedFlag;
+    u8  m_occupied_flag;
+    u8 m_unused_flag;
 
-    u8  mTriggered;
-    u8  mVisible;
+    u8  m_triggered;
+    u8  m_visible;
 
-    u8  mBookFlags;
-    s8  mSavedAreaId;
+    u8  m_book_flags;
+    s8  m_saved_area_id;
     u8  pad_159[0x3];
-    dBgW_KcMbg mMovingMeshCollider;
-    Matrix4x3 mClsnMat;
+    dBgW_KcMbg m_moving_mesh_collider;
+    Matrix4x3 m_clsn_mat;
 
     virtual ~daTrsTrap_c();
-    virtual s32 InitResources();
-    virtual s32 CleanupResources();
+    virtual s32 init_resources();
+    virtual s32 cleanup_resources();
     virtual s32 Behavior();
     virtual s32 Render();
-    virtual void OnPendingDestroy();
+    virtual void on_pending_destroy();
 
-    void UpdateStaircase();
-    void UpdateTiltingTrap();
-    void UpdateBookshelf();
-    void UpdateMerryGoRound();
+    void update_staircase();
+    void update_tilting_trap();
+    void update_bookshelf();
+    void update_merry_go_round();
 
-    void UpdateModelTransform();
-    void UpdateClsnMatrix();
-    int SettleStaircase(int);
-    void UpdateOccupiedFlag();
+    void update_model_transform();
+    void update_clsn_matrix();
+    int settle_staircase(int);
+    void update_occupied_flag();
 
-    static void OnMeshClsnTouch(dBgW *, dActor_c *, dActor_c *);
-    void LatchStandingActor(dActor_c *);
-    void OnBookSwitch(int m);
+    static void on_mesh_clsn_touch(dBgW *, dActor_c *, dActor_c *);
+    void latch_standing_actor(dActor_c *);
+    void on_book_switch(int m);
 };
 
-typedef char daTrsTrap_c_size_must_be_0x354[sizeof(daTrsTrap_c) == 0x354 ? 1 : -1];
+typedef char DaTrsTrapCSizeMustBe0x354[sizeof(daTrsTrap_c) == 0x354 ? 1 : -1];
 
 #endif

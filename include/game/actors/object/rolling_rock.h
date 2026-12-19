@@ -13,45 +13,45 @@
 #include "engine/collision/terrain_query_actor.h"
 
 struct daGrock_c : dEnemyBase_c {
-    dExtSimpleModel_c mModel;
-    dExtShadowModel_c mShadowModel;
-    Matrix4x3 mShadowMtx;
-    dCcAcPos_c mdCcAcPos_c;
-    dBgCh_Actr mWithMeshClsn;
+    dExtSimpleModel_c m_model;
+    dExtShadowModel_c m_shadow_model;
+    Matrix4x3 m_shadow_mtx;
+    dCcAcPos_c md_cc_ac_pos_c;
+    dBgCh_Actr m_with_mesh_clsn;
 
-    u32 mSpawnerID;
+    u32 m_spawner_id;
 
-    s32 mRollSoundID;
+    s32 m_roll_sound_id;
     u8 pad_3bc[0x2];
-    u8 mType;
+    u8 m_type;
 
-    u8 mSpawnCount;
+    u8 m_spawn_count;
 
-    s8 mTrackStarID;
+    s8 m_track_star_id;
 
     u8 mStarID;
 
-    u8 mStarRockOut;
+    u8 m_star_rock_out;
     u8 pad_3c3[0x1];
 
-    s32 mDustParticleID;
+    s32 m_dust_particle_id;
 
     virtual ~daGrock_c();
 
-    virtual s32 OnAimedAtWithEgg();
+    virtual s32 on_aimed_at_with_egg();
 
     int Behavior();
-    int InitResources();
+    int init_resources();
     int Render();
-    int CleanupResources();
+    int cleanup_resources();
 
-    void SpawnStar();
-    void UpdateModelTransform();
-    void HandleCylinderHit();
-    void HandleMeshCollision();
-    void ApplyGravityAndMove();
+    void spawn_star();
+    void update_model_transform();
+    void handle_cylinder_hit();
+    void handle_mesh_collision();
+    void apply_gravity_and_move();
 };
 
-typedef char daGrock_c_size_must_be_0x3c8[sizeof(daGrock_c) == 0x3c8 ? 1 : -1];
+typedef char DaGrockCSizeMustBe0x3c8[sizeof(daGrock_c) == 0x3c8 ? 1 : -1];
 
 #endif

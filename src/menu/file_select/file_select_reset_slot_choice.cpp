@@ -6,17 +6,17 @@
 #include "menu/file_select/file_select.h"
 #include "menu/gfx2d/gfx2d.h"
 
-void FileSelect_ResetSlotChoice(void) {
-    gMenuWork->itemViews[BUTTON_FILE_A]->item->state->requestedState = ITEM_FADE_IN;
-    gMenuWork->itemViews[BUTTON_FILE_B]->item->state->requestedState = ITEM_FADE_IN;
-    gMenuWork->itemViews[BUTTON_FILE_C]->item->state->requestedState = ITEM_FADE_IN;
-    gMenuWork->targetSlot = -1;
-    gMenuWork->selectedSlot = gMenuWork->targetSlot;
-    gMenuWork->recordBoardAlt = 0;
-    gMenuWork->tweenOut[0] = FX32_CONST(32);
-    gMenuWork->tweenOut[1] = FX32_CONST(48);
-    gMenuWork->tweens[0]->state = TWEEN_IDLE;
-    gMenuWork->tweens[1]->state = TWEEN_IDLE;
-    gMenuWork->layerSlots[LAYER_SLOT_MAIN_TEXT]->layer->Scroll(0, 0, 0);
-    gMenuWork->layerSlots[LAYER_SLOT_SUB_TEXT]->layer->Scroll(0, 0, 0);
+void file_select_reset_slot_choice(void) {
+    g_menu_work->item_views[BUTTON_FILE_A]->item->state->requested_state = ITEM_FADE_IN;
+    g_menu_work->item_views[BUTTON_FILE_B]->item->state->requested_state = ITEM_FADE_IN;
+    g_menu_work->item_views[BUTTON_FILE_C]->item->state->requested_state = ITEM_FADE_IN;
+    g_menu_work->target_slot = -1;
+    g_menu_work->selected_slot = g_menu_work->target_slot;
+    g_menu_work->record_board_alt = 0;
+    g_menu_work->tween_out[0] = FX32_CONST(32);
+    g_menu_work->tween_out[1] = FX32_CONST(48);
+    g_menu_work->tweens[0]->state = TWEEN_IDLE;
+    g_menu_work->tweens[1]->state = TWEEN_IDLE;
+    g_menu_work->layer_slots[LAYER_SLOT_MAIN_TEXT]->layer->scroll(0, 0, 0);
+    g_menu_work->layer_slots[LAYER_SLOT_SUB_TEXT]->layer->scroll(0, 0, 0);
 }

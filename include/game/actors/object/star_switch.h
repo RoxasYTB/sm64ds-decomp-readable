@@ -10,58 +10,58 @@ struct daObjSwitch_c : dBgActor_c {
     struct Resources {
         SharedFilePtr *model;
         SharedFilePtr *collision;
-        CLPS_Block *clps;
+        CLPSBlock *clps;
     };
 
     typedef void (daObjSwitch_c::*State)();
     struct StateEntry { State init; State exec; };
 
     u8  pad_31e[0x2];
-    Vector3 mDrawScale;
-    s32 mDisplacementY;
-    s32 mTickSoundHandle;
-    s32 mMusicVolume;
-    u16 mTimer;
-    u16 mTimeLimit;
-    s32 mSwitchType;
-    s32 mState;
-    u32 mTargetActorID;
-    struct dActor_c *mTargetActor;
-    u8 mResourceIdx;
-    u8 mMusicFadeDone;
-    u8 mEventBit;
-    u8 mPressTimer;
-    u8 mPlayerNearby;
+    Vector3 m_draw_scale;
+    s32 m_displacement_y;
+    s32 m_tick_sound_handle;
+    s32 m_music_volume;
+    u16 m_timer;
+    u16 m_time_limit;
+    s32 m_switch_type;
+    s32 m_state;
+    u32 m_target_actor_id;
+    struct dActor_c *m_target_actor;
+    u8 m_resource_idx;
+    u8 m_music_fade_done;
+    u8 m_event_bit;
+    u8 m_press_timer;
+    u8 m_player_nearby;
     u8 mStarID;
     u8  pad_352[0x1];
-    s8 mHomeAreaId;
+    s8 m_home_area_id;
 
     virtual ~daObjSwitch_c() {}
 
     int Behavior();
-    int CleanupResources();
-    int InitResources();
+    int cleanup_resources();
+    int init_resources();
     int Render();
-    void OnGroundPounded(dActor_c &other);
+    void on_ground_pounded(dActor_c &other);
 
     static void StoodOnCallback(dBgW *, dActor_c *, dActor_c *);
-    void OnStoodOn(dActor_c *);
+    void on_stood_on(dActor_c *);
 
-    int FindTargetStar();
-    void UpdateClsnMatrix();
-    void ScaleOverTime(int mask, fx32 frames, fx32 base, fx32 target);
-    void StateExpiredMain();
-    void StateUnpressedMain();
-    void StateTickingMain();
-    void StateTickingInit();
-    void StatePressedMain();
-    void StateIdleMain();
-    void StateIdleInit();
-    void ResetTimers();
-    void SetState(int nextState);
-    void CallStateBehavior();
+    int find_target_star();
+    void update_clsn_matrix();
+    void scale_over_time(int mask, fx32 frames, fx32 base, fx32 target);
+    void state_expired_main();
+    void state_unpressed_main();
+    void state_ticking_main();
+    void state_ticking_init();
+    void state_pressed_main();
+    void state_idle_main();
+    void state_idle_init();
+    void reset_timers();
+    void set_state(int next_state);
+    void call_state_behavior();
 };
 
-typedef char StarSwitch_size_must_be_0x354[sizeof(daObjSwitch_c) == 0x354 ? 1 : -1];
+typedef char StarSwitchSizeMustBe0x354[sizeof(daObjSwitch_c) == 0x354 ? 1 : -1];
 
 #endif

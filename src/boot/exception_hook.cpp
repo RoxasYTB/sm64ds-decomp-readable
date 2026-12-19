@@ -1,9 +1,9 @@
 #include "base_types.h"
 #include "boot/fatal_halt.h"
 
-extern "C" int *gSavedRegisterValues;
+extern "C" int *g_saved_register_values;
 
 extern "C" void GameExceptionHandler(u32 context, void *arg) {
-    gSavedRegisterValues = (int *)context;
-    FatalSpin::SpinOnCrashScreen();
+    g_saved_register_values = (int *)context;
+    FatalSpin::spin_on_crash_screen();
 }

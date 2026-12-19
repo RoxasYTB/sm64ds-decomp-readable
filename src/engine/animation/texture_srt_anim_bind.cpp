@@ -2,10 +2,10 @@
 #include "engine/model/model_file.h"
 #include "engine/animation/texture_srt_anim_file.h"
 
-void BTA_BindToModel(struct BMD_File *model, BTA_File *file) {
+void bta_bind_to_model(struct BMDFile *model, BTAFile *file) {
     int i;
-    for (i = 0; i < file->numMaterialRecords; i++) {
-        BTAMaterialRecord *rec = &file->materialRecords[i];
-        rec->materialId = BMD_FindMaterial(model, rec->name);
+    for (i = 0; i < file->num_material_records; i++) {
+        BTAMaterialRecord *rec = &file->material_records[i];
+        rec->material_id = bmd_find_material(model, rec->name);
     }
 }

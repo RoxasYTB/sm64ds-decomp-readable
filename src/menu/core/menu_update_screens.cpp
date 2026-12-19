@@ -10,58 +10,58 @@
 #include "menu/doodle/doodle.h"
 #include "menu/title/title_screen.h"
 
-void Menu_UpdateScreens(void)
+void menu_update_screens(void)
 {
-    Ov007Work *work = gMenuWork;
+    Ov007Work *work = g_menu_work;
     Ov007MenuState *screen = work->states[STATES_SCREEN];
     Ov007MenuState *step = work->states[STATES_STEP];
     int i;
 
     for (i = 0; i < MENU_ITEM_VIEW_COUNT; i++) {
-        gMenuWork->itemViews[i]->ItemView_HandleTouch(gMenuWork->touch);
+        g_menu_work->item_views[i]->item_view_handle_touch(g_menu_work->touch);
     }
 
-    MessageWindow_Update();
-    MenuState_Update(screen);
+    message_window_update();
+    menu_state_update(screen);
 
-    if (screen->stateTicks == 0) {
+    if (screen->state_ticks == 0) {
         step->Init(0);
-        switch (screen->currentState) {
-        case SCREEN_TITLE: Title_Enter(); break;
-        case SCREEN_PICKER_SHOW: PickerShow_Enter(); break;
-        case SCREEN_PICKER_DRAW: PickerDraw_Enter(); break;
-        case SCREEN_PICKER_EXIT: PickerExit_Enter(); break;
-        case SCREEN_FILE_SELECT: FileSelect_Enter(); break;
-        case SCREEN_TITLE_RESTART: TitleRestart_Enter(); break;
+        switch (screen->current_state) {
+        case SCREEN_TITLE: title_enter(); break;
+        case SCREEN_PICKER_SHOW: picker_show_enter(); break;
+        case SCREEN_PICKER_DRAW: picker_draw_enter(); break;
+        case SCREEN_PICKER_EXIT: picker_exit_enter(); break;
+        case SCREEN_FILE_SELECT: file_select_enter(); break;
+        case SCREEN_TITLE_RESTART: title_restart_enter(); break;
         }
     }
 
-    MenuState_Update(step);
+    menu_state_update(step);
 
-    if (screen->stateTicks == 0 || step->stateTicks == 0) {
-        gMenuWork->pad->ClearFrameCounts();
+    if (screen->state_ticks == 0 || step->state_ticks == 0) {
+        g_menu_work->pad->clear_frame_counts();
     }
 
-    switch (screen->currentState) {
-    case SCREEN_TITLE: Title_Update(); break;
-    case SCREEN_PICKER_ENTRY: PickerEntry_Update(); break;
-    case SCREEN_PICKER_SHOW: PickerShow_Update(); break;
-    case SCREEN_PICKER_DRAW: PickerDraw_Update(); break;
-    case SCREEN_PICKER_EXIT: PickerExit_Update(); break;
-    case SCREEN_FILE_SELECT: FileSelect_Update(); break;
-    case SCREEN_TITLE_RESTART: TitleRestart_Update(); break;
+    switch (screen->current_state) {
+    case SCREEN_TITLE: title_update(); break;
+    case SCREEN_PICKER_ENTRY: picker_entry_update(); break;
+    case SCREEN_PICKER_SHOW: picker_show_update(); break;
+    case SCREEN_PICKER_DRAW: picker_draw_update(); break;
+    case SCREEN_PICKER_EXIT: picker_exit_update(); break;
+    case SCREEN_FILE_SELECT: file_select_update(); break;
+    case SCREEN_TITLE_RESTART: title_restart_update(); break;
     }
 
-    MenuState_Update(gMenuWork->states[STATES_BUTTONS]);
+    menu_state_update(g_menu_work->states[STATES_BUTTONS]);
 
-    gMenuWork->chosenItemId = -1;
+    g_menu_work->chosen_item_id = -1;
     for (i = 0; i < MENU_ITEM_VIEW_COUNT; i++) {
-        gMenuWork->itemViews[i]->Update();
+        g_menu_work->item_views[i]->Update();
     }
     for (i = 0; i < MENU_ITEM_NODE_COUNT; i++) {
-        gMenuWork->itemNodes[i]->Update();
+        g_menu_work->item_nodes[i]->Update();
     }
     for (i = 0; i < MENU_LAYER_SLOT_COUNT; i++) {
-        gMenuWork->layerSlots[i]->Update();
+        g_menu_work->layer_slots[i]->Update();
     }
 }

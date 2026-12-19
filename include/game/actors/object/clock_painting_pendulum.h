@@ -11,22 +11,22 @@
 #ifdef __cplusplus
 
 struct daObjClockHuriko_c : dActor_c {
-    dExtSimpleModel_c mModel;
+    dExtSimpleModel_c m_model;
 
-    s16 mAngSpeed;
+    s16 m_ang_speed;
     u8 pad_126[0x2];
 
     virtual ~daObjClockHuriko_c() {}
 
-    virtual s32 InitResources();
-    virtual s32 CleanupResources();
+    virtual s32 init_resources();
+    virtual s32 cleanup_resources();
     virtual s32 Behavior();
     virtual s32 Render();
 
-    void UpdateModelTransform();
+    void update_model_transform();
 };
 
-typedef char daObjClockHuriko_c_size_must_be_0x128[sizeof(daObjClockHuriko_c) == 0x128 ? 1 : -1];
+typedef char DaObjClockHurikoCSizeMustBe0x128[sizeof(daObjClockHuriko_c) == 0x128 ? 1 : -1];
 
 #endif
 

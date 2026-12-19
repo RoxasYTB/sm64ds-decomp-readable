@@ -1,4 +1,4 @@
-enum d_a_obj_km2_agaru_AssetId { ASSET_KM2_AGARU_BMD = 0x065b, ASSET_KM2_AGARU_KCL = 0x065c };
+enum DAObjKm2AgaruAssetId { ASSET_KM2_AGARU_BMD = 0x065b, ASSET_KM2_AGARU_KCL = 0x065c };
 
 #include "game/actors/platform/fire_sea_elevator.h"
 #include "engine/file/shared_file_ref.h"
@@ -9,100 +9,100 @@ enum d_a_obj_km2_agaru_AssetId { ASSET_KM2_AGARU_BMD = 0x065b, ASSET_KM2_AGARU_K
 #define STATE_RISE 1
 #define STATE_LOWER 2
 
-struct KCL_File;
+struct KCLFile;
 
-extern ClsnFile gKm2AgaruCollisionFile;
-extern ModelFile gKm2AgaruModelFile;
-extern CLPS_Block sObjKm2AgaruClps;
+extern ClsnFile g_km2_agaru_collision_file;
+extern ModelFile g_km2_agaru_model_file;
+extern CLPSBlock s_obj_km2_agaru_clps;
 
 enum {
     kPlayerActorID = 0xbf,
-    kWaitFrames = 20,
-    kRideSpeed = 0xa000,
-    kRideHeight = 0x5dc000,
+    WAIT_FRAMES = 20,
+    RIDE_SPEED = 0xa000,
+    RIDE_HEIGHT = 0x5dc000,
 };
 
-daObjKm2_Agaru_c *daObjKm2_Agaru_c_classInit() {
+daObjKm2_Agaru_c *da_obj_km2_agaru_c_class_init() {
     return new daObjKm2_Agaru_c();
 }
 
 void daObjKm2_Agaru_c::StoodOnCallback(dBgW *collider, dActor_c *self, dActor_c *other) {
-    static_cast<daObjKm2_Agaru_c *>(self)->OnStoodOn(other);
+    static_cast<daObjKm2_Agaru_c *>(self)->on_stood_on(other);
 }
 
-void daObjKm2_Agaru_c::OnStoodOn(dActor_c *other) {
+void daObjKm2_Agaru_c::on_stood_on(dActor_c *other) {
     int isPlayer = other->actorID == kPlayerActorID;
     if (isPlayer)
-        mStoodOn = true;
+        m_stood_on = true;
 }
 
-s32 daObjKm2_Agaru_c::InitResources() {
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(gKm2AgaruModelFile), 1, -1);
-    UpdateModelPosAndRotY();
-    UpdateClsnPosAndRot();
+s32 daObjKm2_Agaru_c::init_resources() {
+    m_model.set_file(dExtSimpleModel_c::load_file(g_km2_agaru_model_file), 1, -1);
+    update_model_pos_and_rot_y();
+    update_clsn_pos_and_rot();
 
-    KCL_File *kcl = dBgW_Kc::LoadFile(gKm2AgaruCollisionFile);
-    mMeshCollider.SetFile(kcl, mClsnMat, OBJ_KM2_AGARU_CLSN_SCALE, mAngle.y, sObjKm2AgaruClps);
-    mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosWithTransform);
-    mMeshCollider.SetStoodOnCallback(&StoodOnCallback);
+    KCLFile *kcl = dBgW_Kc::load_file(g_km2_agaru_collision_file);
+    m_mesh_collider.set_file(kcl, m_clsn_mat, OBJ_KM2_AGARU_CLSN_SCALE, m_angle.y, s_obj_km2_agaru_clps);
+    m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_with_transform);
+    m_mesh_collider.set_stood_on_callback(&StoodOnCallback);
 
-    mWaitTimer = 0;
-    mState = STATE_WAIT_RIDER;
-    mRestY = mPos.y;
+    m_wait_timer = 0;
+    m_state = STATE_WAIT_RIDER;
+    m_rest_y = m_pos.y;
     return 1;
 }
 
 s32 daObjKm2_Agaru_c::Behavior() {
-    switch (mState) {
+    switch (m_state) {
     case STATE_WAIT_RIDER:
-        if (mStoodOn)
-            mState++;
+        if (m_stood_on)
+            m_state++;
         break;
     case STATE_RISE:
-        if (mWaitTimer >= kWaitFrames) {
-            mPos.y += kRideSpeed;
-            int top = mRestY + kRideHeight;
-            if (mPos.y >= top) {
-                mPos.y = top;
-                mState++;
-                mWaitTimer = 0;
+        if (m_wait_timer >= WAIT_FRAMES) {
+            m_pos.y += RIDE_SPEED;
+            int top = m_rest_y + RIDE_HEIGHT;
+            if (m_pos.y >= top) {
+                m_pos.y = top;
+                m_state++;
+                m_wait_timer = 0;
             }
         } else {
-            mWaitTimer++;
+            m_wait_timer++;
         }
         break;
     case STATE_LOWER:
-        if (mWaitTimer >= kWaitFrames) {
-            mPos.y -= kRideSpeed;
-            int bottom = mRestY;
-            if (mPos.y <= bottom) {
-                mPos.y = bottom;
-                mState = STATE_WAIT_RIDER;
-                mWaitTimer = 0;
+        if (m_wait_timer >= WAIT_FRAMES) {
+            m_pos.y -= RIDE_SPEED;
+            int bottom = m_rest_y;
+            if (m_pos.y <= bottom) {
+                m_pos.y = bottom;
+                m_state = STATE_WAIT_RIDER;
+                m_wait_timer = 0;
             }
         } else {
-            mWaitTimer++;
+            m_wait_timer++;
         }
         break;
     }
-    UpdateModelPosAndRotY();
-    if (IsClsnInRange(FX32_CONST(500), 0))
-        UpdateClsnPosAndRot();
-    mStoodOn = false;
+    update_model_pos_and_rot_y();
+    if (is_clsn_in_range(FX32_CONST(500), 0))
+        update_clsn_pos_and_rot();
+    m_stood_on = false;
     return 1;
 }
 
 s32 daObjKm2_Agaru_c::Render() {
-    mModel.Render(0);
+    m_model.Render(0);
     return 1;
 }
 
-s32 daObjKm2_Agaru_c::CleanupResources() {
-    mMeshCollider.Disable();
-    gKm2AgaruModelFile.Release();
-    gKm2AgaruCollisionFile.Release();
+s32 daObjKm2_Agaru_c::cleanup_resources() {
+    m_mesh_collider.disable();
+    g_km2_agaru_model_file.Release();
+    g_km2_agaru_collision_file.Release();
     return 1;
 }
 
-ModelFile gKm2AgaruModelFile(ASSET_KM2_AGARU_BMD);
-ClsnFile gKm2AgaruCollisionFile(ASSET_KM2_AGARU_KCL);
+ModelFile g_km2_agaru_model_file(ASSET_KM2_AGARU_BMD);
+ClsnFile g_km2_agaru_collision_file(ASSET_KM2_AGARU_KCL);

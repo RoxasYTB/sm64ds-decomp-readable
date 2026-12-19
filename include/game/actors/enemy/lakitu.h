@@ -11,77 +11,77 @@
 
 struct daJgm_c;
 
-typedef s32 (daJgm_c::*DaJgmStateHandler)();
+typedef s32 (daJgm_c::*da_jgm_state_handler)();
 
 struct DaJgmStateHandlers {
-    DaJgmStateHandler enter;
-    DaJgmStateHandler update;
+    da_jgm_state_handler enter;
+    da_jgm_state_handler update;
 };
 
-typedef char DaJgmStateHandlers_size_must_be_0x10[
+typedef char DaJgmStateHandlersSizeMustBe0x10[
     sizeof(DaJgmStateHandlers) == 0x10 ? 1 : -1];
 
 struct daJgm_c : dActor_c {
-    dExtAnmModel_c mAnmModel;
-    dExtSimpleModel_c mModel;
-    dExtShadowModel_c               mShadowModel;
-    dExtAnmTexPat_c mTextureSequence;
-    dCcAcPos_c                mdCcAcPos_c;
-    dBgCh_Actr                mWithMeshClsn;
+    dExtAnmModel_c m_anm_model;
+    dExtSimpleModel_c m_model;
+    dExtShadowModel_c               m_shadow_model;
+    dExtAnmTexPat_c m_texture_sequence;
+    dCcAcPos_c                md_cc_ac_pos_c;
+    dBgCh_Actr                m_with_mesh_clsn;
 
-    Matrix4x3                 mMatrix;
-    DaJgmStateHandlers       *mStateHandlers;
-    s32                       mState;
-    Vector3 mSpawnPos;
-    Vector3 mThrowPos;
-    u32                       mSoundHandle;
-    s32                       mBobOffsetY;
-    s16                       mBobAngle;
-    s16                       mAngVelY;
-    u8                        mTimer;
-    u8                        mTurnDir;
+    Matrix4x3                 m_matrix;
+    DaJgmStateHandlers       *m_state_handlers;
+    s32                       m_state;
+    Vector3 m_spawn_pos;
+    Vector3 m_throw_pos;
+    u32                       m_sound_handle;
+    s32                       m_bob_offset_y;
+    s16                       m_bob_angle;
+    s16                       m_ang_vel_y;
+    u8                        m_timer;
+    u8                        m_turn_dir;
     u8                        pad_41e[0x2];
 
     virtual ~daJgm_c() {}
 
-    virtual s32  InitResources();
-    virtual s32  CleanupResources();
+    virtual s32  init_resources();
+    virtual s32  cleanup_resources();
     virtual s32  Behavior();
     virtual s32  Render();
-    virtual void OnPendingDestroy();
-    virtual int  OnYoshiTryEat();
-    virtual void OnTurnIntoEgg(daPly_c &player);
-    virtual int  OnAimedAtWithEgg();
+    virtual void on_pending_destroy();
+    virtual int  on_yoshi_try_eat();
+    virtual void on_turn_into_egg(daPly_c &player);
+    virtual int  on_aimed_at_with_egg();
 
 private:
-    void EnterState();
-    void UpdateState();
-    void SetState(int state);
+    void enter_state();
+    void update_state();
+    void set_state(int state);
 
 public:
-    s32 EnterHoverState();
-    s32 UpdateHoverState();
-    s32 EnterThrowState();
-    s32 UpdateThrowState();
-    s32 EnterYoshiMouthState();
-    s32 UpdateYoshiMouthState();
-    s32 EnterSpitState();
-    s32 UpdateSpitState();
-    s32 EnterFallState();
-    s32 UpdateFallState();
+    s32 enter_hover_state();
+    s32 update_hover_state();
+    s32 enter_throw_state();
+    s32 update_throw_state();
+    s32 enter_yoshi_mouth_state();
+    s32 update_yoshi_mouth_state();
+    s32 enter_spit_state();
+    s32 update_spit_state();
+    s32 enter_fall_state();
+    s32 update_fall_state();
 
 private:
-    void UpdateModels();
-    void UpdateWallAndWater(dBgCh_Actr &collision);
-    void HandlePlayerCollision();
-    void DieAndDropCoins();
-    void UpdateFlight();
-    int  TurnOffsetFromDist(int dist);
-    int  CountSpinies();
-    void UpdateHoverBob();
+    void update_models();
+    void update_wall_and_water(dBgCh_Actr &collision);
+    void handle_player_collision();
+    void die_and_drop_coins();
+    void update_flight();
+    int  turn_offset_from_dist(int dist);
+    int  count_spinies();
+    void update_hover_bob();
 };
 
-typedef char daJgm_c_size_must_be_0x420[
+typedef char DaJgmCSizeMustBe0x420[
     sizeof(daJgm_c) == 0x420 ? 1 : -1];
 
 #endif

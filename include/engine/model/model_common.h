@@ -13,13 +13,13 @@ struct dExtCommonModel_c : dExtModel_c {
     dExtCommonModel_c();
 
     virtual ~dExtCommonModel_c();
-    virtual int DoSetFile(char *file, int a, int b);
+    virtual int do_set_file(char *file, int a, int b);
 
     void Render(const VecFx32 *scale);
-    void SetPolygonID(u32 id);
-    void SetMaterialFlags(u32 flags);
+    void set_polygon_id(u32 id);
+    void set_material_flags(u32 flags);
 };
 
-typedef char dExtCommonModel_c_size_must_be_0x3c[sizeof(dExtCommonModel_c) == 0x3c ? 1 : -1];
+typedef char DExtCommonModelCSizeMustBe0x3c[sizeof(dExtCommonModel_c) == 0x3c ? 1 : -1];
 
 #endif

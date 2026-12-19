@@ -8,68 +8,68 @@
 #include "game/actor/game_actor.h"
 
 struct daKrpa_c;
-typedef void (daKrpa_c::*daKrpaStateMethod)();
+typedef void (daKrpa_c::*da_krpa_state_method)();
 
-struct daKrpaState {
-    daKrpaStateMethod init;
-    daKrpaStateMethod behavior;
+struct DaKrpaState {
+    da_krpa_state_method init;
+    da_krpa_state_method behavior;
 };
 
-typedef char daKrpaState_size_must_be_0x10[sizeof(daKrpaState) == 0x10 ? 1 : -1];
+typedef char DaKrpaStateSizeMustBe0x10[sizeof(DaKrpaState) == 0x10 ? 1 : -1];
 
-struct daKrpaFrameController {
+struct DaKrpaFrameController {
     u32 mode;
     const u32 *frames;
     u32 count;
     u32 cursor;
 
-    void SetFrames(const u32 *frames, u32 count, u32 mode);
-    u32 NextFrame();
+    void set_frames(const u32 *frames, u32 count, u32 mode);
+    u32 next_frame();
 };
 
 typedef char
-    daKrpaFrameController_size_must_be_0x10[sizeof(daKrpaFrameController) == 0x10 ? 1 : -1];
+    DaKrpaFrameControllerSizeMustBe0x10[sizeof(DaKrpaFrameController) == 0x10 ? 1 : -1];
 
 struct daKrpa_c : dActor_c {
-    dExtAnmModel_c mAnmModel;
-    dExtShadowModel_c mShadowModel;
-    dCcAcPos_c mdCcAcPos_c;
-    dBgCh_Actr mWithMeshClsn;
-    Matrix4x3 mMatrix;
-    daKrpaFrameController mFrameController;
-    daKrpaState *mStateMethods;
-    s32 mStateIndex;
-    daPly_c *mPlayer;
+    dExtAnmModel_c m_anm_model;
+    dExtShadowModel_c m_shadow_model;
+    dCcAcPos_c md_cc_ac_pos_c;
+    dBgCh_Actr m_with_mesh_clsn;
+    Matrix4x3 m_matrix;
+    DaKrpaFrameController m_frame_controller;
+    DaKrpaState *m_state_methods;
+    s32 m_state_index;
+    daPly_c *m_player;
 
-    fx32 mGroundDistance;
-    u8 mStateTimer;
+    fx32 m_ground_distance;
+    u8 m_state_timer;
     u8 pad_3ad[0x3];
 
     virtual ~daKrpa_c() {}
 
-    virtual s32 InitResources();
-    virtual s32 CleanupResources();
+    virtual s32 init_resources();
+    virtual s32 cleanup_resources();
     virtual s32 Behavior();
     virtual s32 Render();
-    virtual void OnPendingDestroy();
-    virtual int OnYoshiTryEat();
+    virtual void on_pending_destroy();
+    virtual int on_yoshi_try_eat();
 
-    void HandlePlayerHit();
-    void TrackClosestPlayer();
-    void UpdateModelAndShadow();
-    int ExecuteKnockedAway();
-    int EnterKnockedAway();
-    int ExecuteEaten();
-    int EnterEaten();
-    int ExecuteSpit();
-    int EnterSpit();
-    int ExecuteIdle();
-    int EnterIdle();
-    void ExecuteState();
-    void EnterState();
-    void ChangeState(int state);
+    void handle_player_hit();
+    void track_closest_player();
+    void update_model_and_shadow();
+    int execute_knocked_away();
+    int enter_knocked_away();
+    int execute_eaten();
+    int enter_eaten();
+    int execute_spit();
+    int enter_spit();
+    int execute_idle();
+    int enter_idle();
+    void execute_state();
+    void enter_state();
+    void change_state(int state);
 };
 
-typedef char daKrpa_c_size_must_be_0x3b0[sizeof(daKrpa_c) == 0x3b0 ? 1 : -1];
+typedef char DaKrpaCSizeMustBe0x3b0[sizeof(daKrpa_c) == 0x3b0 ? 1 : -1];
 
 #endif

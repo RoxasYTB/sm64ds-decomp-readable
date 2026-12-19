@@ -7,48 +7,48 @@
 #ifdef __cplusplus
 
 struct SharedFilePtr;
-struct CLPS_Block;
+struct CLPSBlock;
 
-struct daObjFloatBoard_c_Resources {
+struct DaObjFloatBoardCResources {
     SharedFilePtr *model;
     SharedFilePtr *collision;
-    CLPS_Block *clps;
+    CLPSBlock *clps;
 };
 
 typedef char
-    daObjFloatBoard_c_Resources_size_must_be_0x0c[sizeof(daObjFloatBoard_c_Resources) == 0x0c ? 1
+    DaObjFloatBoardCResourcesSizeMustBe0x0c[sizeof(DaObjFloatBoardCResources) == 0x0c ? 1
                                                                                               : -1];
 
 struct daObjFloatBoard_c : dBgActor_c {
-    s32 mRestPosX;
-    s32 mWaterY;
-    s32 mRestPosZ;
-    daObjFloatBoard_c_Resources *mFileTable;
-    s32 mSinkOffset;
-    s32 mBobOffset;
-    s16 mBobPhase;
+    s32 m_rest_pos_x;
+    s32 m_water_y;
+    s32 m_rest_pos_z;
+    DaObjFloatBoardCResources *m_file_table;
+    s32 m_sink_offset;
+    s32 m_bob_offset;
+    s16 m_bob_phase;
     u8 pad_33a[0x2];
-    dActor_c *mRider;
+    dActor_c *m_rider;
     u8 pad_340[0x2];
-    u16 mRiderTimeout;
-    s32 mFallbackWaterY;
+    u16 m_rider_timeout;
+    s32 m_fallback_water_y;
 
     virtual ~daObjFloatBoard_c() {}
 
-    int CleanupResources();
+    int cleanup_resources();
     int Behavior();
     s32 Render();
-    void UpdateModelMatrix();
-    int UpdateWaterY();
+    void update_model_matrix();
+    int update_water_y();
 
-    int InitResourcesFrom(daObjFloatBoard_c_Resources *resources);
-    void OnStoodOn(dActor_c *rider);
+    int init_resources_from(DaObjFloatBoardCResources *resources);
+    void on_stood_on(dActor_c *rider);
     static void StoodOnCallback(dBgW *, dActor_c *, dActor_c *);
 
-    virtual int InitResources() = 0;
+    virtual int init_resources() = 0;
 };
 
-typedef char daObjFloatBoard_c_size_must_be_0x348[sizeof(daObjFloatBoard_c) == 0x348 ? 1 : -1];
+typedef char DaObjFloatBoardCSizeMustBe0x348[sizeof(daObjFloatBoard_c) == 0x348 ? 1 : -1];
 
 #endif
 

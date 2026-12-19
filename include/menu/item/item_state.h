@@ -49,17 +49,17 @@ enum ItemState {
 
 typedef struct Ov007ItemLayout {
     u16 kind;
-    s16 homeX;
-    s16 homeY;
-    s16 slideX;
-    s16 slideY;
+    s16 home_x;
+    s16 home_y;
+    s16 slide_x;
+    s16 slide_y;
 } Ov007ItemLayout;
 
 typedef struct Ov007NodeSprites {
     u8 bank;
-    u8 animCount;
+    u8 anim_count;
     char pad_02[2];
-    const u8 *animIndices;
+    const u8 *anim_indices;
 } Ov007NodeSprites;
 
 typedef struct Ov007HitBox {
@@ -79,20 +79,20 @@ typedef struct Ov007Item {
 
     s32 fade;
 
-    s32 slideOut;
-    s32 wiggleTimer;
-    s32 wiggleFrames;
+    s32 slide_out;
+    s32 wiggle_timer;
+    s32 wiggle_frames;
 
     s32 visible;
     Ov007ItemLayout *layout;
-    Ov007HitBox *hitBox;
+    Ov007HitBox *hit_box;
 #ifdef __cplusplus
-    static Ov007Item *Create(int id, Ov007ItemLayout *layout, Ov007HitBox *hitBox);
-    void Destroy();
-    int GetStateProgress(int flag, int lo, int hi);
-    void ResetPosition();
-    void SetSlidePosition(int t);
-    void UpdateState();
+    static Ov007Item *create(int id, Ov007ItemLayout *layout, Ov007HitBox *hit_box);
+    void destroy();
+    int get_state_progress(int flag, int lo, int hi);
+    void reset_position();
+    void set_slide_position(int t);
+    void update_state();
 #endif
 } Ov007Item;
 
@@ -100,13 +100,13 @@ typedef struct Ov007ItemNode {
     Ov007Item *item;
     Ov007OamNode *node;
 #ifdef __cplusplus
-    static Ov007ItemNode *Create(int index);
-    void Destroy();
-    int PickNextState();
-    void PlayModeAnim();
+    static Ov007ItemNode *create(int index);
+    void destroy();
+    int pick_next_state();
+    void play_mode_anim();
     void Update();
-    void UpdateIdleEffects();
-    void UpdateWiggle();
+    void update_idle_effects();
+    void update_wiggle();
 #endif
 } Ov007ItemNode;
 
@@ -119,35 +119,35 @@ typedef struct Ov007ItemView {
     Ov007Item *item;
     struct Ov007Sprite *sprite;
     s32 pad_08;
-    s32 slideT;
-    struct Ov007Tween *slideTween;
-    s16 slideFromX;
-    s16 slideFromY;
-    s16 slideToX;
-    s16 slideToY;
+    s32 slide_t;
+    struct Ov007Tween *slide_tween;
+    s16 slide_from_x;
+    s16 slide_from_y;
+    s16 slide_to_x;
+    s16 slide_to_y;
 #ifdef __cplusplus
-    void ItemView_HandleTouch(void *touch);
-    void Choose();
-    static Ov007ItemView *Create(int id);
-    void Destroy();
+    void item_view_handle_touch(void *touch);
+    void choose();
+    static Ov007ItemView *create(int id);
+    void destroy();
     void Draw(Ov007Camera *camera);
-    void DrawNumber(int number);
-    int PickItemState();
-    void ResetSprite(Ov007Camera *camera);
-    void TryChoose();
+    void draw_number(int number);
+    int pick_item_state();
+    void reset_sprite(Ov007Camera *camera);
+    void try_choose();
     void Update();
-    void UpdateChosen();
-    void UpdateFileSlot();
-    void UpdateIdle();
-    void UpdateLook();
+    void update_chosen();
+    void update_file_slot();
+    void update_idle();
+    void update_look();
 #endif
 } Ov007ItemView;
 
-typedef char Ov007ItemLayout_size_must_be_0xa[sizeof(Ov007ItemLayout) == 0xa ? 1 : -1];
-typedef char Ov007NodeSprites_size_must_be_0x8[sizeof(Ov007NodeSprites) == 0x8 ? 1 : -1];
-typedef char Ov007HitBox_size_must_be_0x14[sizeof(Ov007HitBox) == 0x14 ? 1 : -1];
-typedef char Ov007Item_size_must_be_0x2c[sizeof(Ov007Item) == 0x2c ? 1 : -1];
-typedef char Ov007ItemNode_size_must_be_0x8[sizeof(Ov007ItemNode) == 0x8 ? 1 : -1];
-typedef char Ov007ItemView_size_must_be_0x1c[sizeof(Ov007ItemView) == 0x1c ? 1 : -1];
+typedef char Ov007ItemLayoutSizeMustBe0xa[sizeof(Ov007ItemLayout) == 0xa ? 1 : -1];
+typedef char Ov007NodeSpritesSizeMustBe0x8[sizeof(Ov007NodeSprites) == 0x8 ? 1 : -1];
+typedef char Ov007HitBoxSizeMustBe0x14[sizeof(Ov007HitBox) == 0x14 ? 1 : -1];
+typedef char Ov007ItemSizeMustBe0x2c[sizeof(Ov007Item) == 0x2c ? 1 : -1];
+typedef char Ov007ItemNodeSizeMustBe0x8[sizeof(Ov007ItemNode) == 0x8 ? 1 : -1];
+typedef char Ov007ItemViewSizeMustBe0x1c[sizeof(Ov007ItemView) == 0x1c ? 1 : -1];
 
 #endif

@@ -14,8 +14,8 @@ typedef struct TouchInfo {
     u8 y;
 } TouchInfo;
 
-extern TouchInfo gTouchInfo[4];
-extern u8 gActivePlayerSlot;
+extern TouchInfo g_touch_info[4];
+extern u8 g_active_player_slot;
 
 #ifdef __cplusplus
 }

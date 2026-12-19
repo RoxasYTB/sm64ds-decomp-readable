@@ -1,23 +1,23 @@
 #include "nitro/fx/fx_coprocessor.h"
 #include "menu/util/menu_math.h"
 
-int Math_SplitDigits(int value, int digitCount, char *digits, int base) {
+int math_split_digits(int value, int digit_count, char *digits, int base) {
     int significant = 0;
-    int foundFirst = 0;
-    int placeValue = 1;
+    int found_first = 0;
+    int place_value = 1;
     int i;
-    for (i = 0; i < (digitCount - 1); i++) {
-        placeValue = placeValue * base;
+    for (i = 0; i < (digit_count - 1); i++) {
+        place_value = place_value * base;
     }
 
-    for (i = 0; i < digitCount; i++) {
-        int pos = (digitCount - 1) - i;
-        digits[pos] = FX_DivS32(value, placeValue);
-        value -= placeValue * digits[pos];
-        placeValue = FX_DivS32(placeValue, base);
-        if (foundFirst == 0) {
+    for (i = 0; i < digit_count; i++) {
+        int pos = (digit_count - 1) - i;
+        digits[pos] = FX_DivS32(value, place_value);
+        value -= place_value * digits[pos];
+        place_value = FX_DivS32(place_value, base);
+        if (found_first == 0) {
             if (digits[pos] != 0) {
-                foundFirst = 1;
+                found_first = 1;
                 significant = pos + 1;
             } else if (pos > 0) {
                 digits[pos] = -1;

@@ -1,4 +1,4 @@
-enum d_a_obj_bk_rotebar_AssetId { ASSET_BK_ROTEBAR_BMD = 0x059b, ASSET_BK_ROTEBAR_KCL = 0x059c };
+enum DAObjBkRotebarAssetId { ASSET_BK_ROTEBAR_BMD = 0x059b, ASSET_BK_ROTEBAR_KCL = 0x059c };
 
 #include "game/actors/platform/fortress_rotating_bridge.h"
 #include "engine/file/shared_file_ref.h"
@@ -13,61 +13,61 @@ enum d_a_obj_bk_rotebar_AssetId { ASSET_BK_ROTEBAR_BMD = 0x059b, ASSET_BK_ROTEBA
 #define OBJ_BK_ROTEBAR_CLSN_SCALE 0x199
 #define OBJ_BK_ROTEBAR_HALF_TURN_MASK 0x7fff
 
-struct KCL_File;
-struct CLPS_Block;
+struct KCLFile;
+struct CLPSBlock;
 
-extern ClsnFile gBkRotebarCollisionFile;
-extern ModelFile gBkRotebarModelFile;
-extern struct CLPS_Block sObjBkRotebarClps;
+extern ClsnFile g_bk_rotebar_collision_file;
+extern ModelFile g_bk_rotebar_model_file;
+extern struct CLPSBlock s_obj_bk_rotebar_clps;
 
-daObjBk_Rotebar_c *daObjBk_Rotebar_c_classInit() {
+daObjBk_Rotebar_c *da_obj_bk_rotebar_c_class_init() {
     return new daObjBk_Rotebar_c();
 }
 
-s32 daObjBk_Rotebar_c::InitResources() {
-    mModel.SetFile(dExtSimpleModel_c::LoadFile(gBkRotebarModelFile), 1, -1);
-    UpdateModelPosAndRotY();
-    UpdateClsnPosAndRot();
+s32 daObjBk_Rotebar_c::init_resources() {
+    m_model.set_file(dExtSimpleModel_c::load_file(g_bk_rotebar_model_file), 1, -1);
+    update_model_pos_and_rot_y();
+    update_clsn_pos_and_rot();
 
-    KCL_File *kcl = dBgW_Kc::LoadFile(gBkRotebarCollisionFile);
-    mMeshCollider.SetFile(kcl, mClsnMat, OBJ_BK_ROTEBAR_CLSN_SCALE, mAngle.y, sObjBkRotebarClps);
+    KCLFile *kcl = dBgW_Kc::load_file(g_bk_rotebar_collision_file);
+    m_mesh_collider.set_file(kcl, m_clsn_mat, OBJ_BK_ROTEBAR_CLSN_SCALE, m_angle.y, s_obj_bk_rotebar_clps);
 
-    mMeshCollider.SetBeforeClsnCallback(&dBgW::UpdatePosAndAngs);
+    m_mesh_collider.set_before_clsn_callback(&dBgW::update_pos_and_angs);
 
-    mPauseTimer = OBJ_BK_ROTEBAR_INIT_RESOURCES_PAUSE_TIMER_FRAMES;
+    m_pause_timer = OBJ_BK_ROTEBAR_INIT_RESOURCES_PAUSE_TIMER_FRAMES;
     return 1;
 }
 
 s32 daObjBk_Rotebar_c::Behavior() {
-    if (DecIfAbove0_Byte(&mPauseTimer) == 0) {
-        mPrevAngle.y += DEG(1.40625);
-        mAngle.y = mPrevAngle.y;
-        mTurnSound = Sound::PlayLong(mTurnSound, NCS_SEQARC_SCENE, NCS_SE_SCL_CONVEYOR, mCamSpacePos, 0);
-        if ((mPrevAngle.y & OBJ_BK_ROTEBAR_HALF_TURN_MASK) == 0)
-            mPauseTimer = OBJ_BK_ROTEBAR_BEHAVIOR_PAUSE_TIMER_FRAMES;
+    if (dec_if_above0_byte(&m_pause_timer) == 0) {
+        m_prev_angle.y += DEG(1.40625);
+        m_angle.y = m_prev_angle.y;
+        m_turn_sound = Sound::play_long(m_turn_sound, NCS_SEQARC_SCENE, NCS_SE_SCL_CONVEYOR, m_cam_space_pos, 0);
+        if ((m_prev_angle.y & OBJ_BK_ROTEBAR_HALF_TURN_MASK) == 0)
+            m_pause_timer = OBJ_BK_ROTEBAR_BEHAVIOR_PAUSE_TIMER_FRAMES;
     }
 
-    UpdateModelPosAndRotY();
-    mMeshCollider.SetClipRadius(FX32_CONST(800));
-    if (IsClsnInRange(FX32_CONST(800), 0))
-        UpdateClsnPosAndRot();
+    update_model_pos_and_rot_y();
+    m_mesh_collider.set_clip_radius(FX32_CONST(800));
+    if (is_clsn_in_range(FX32_CONST(800), 0))
+        update_clsn_pos_and_rot();
 
     return 1;
 }
 
 s32 daObjBk_Rotebar_c::Render() {
-    mModel.Render(0);
+    m_model.Render(0);
     return 1;
 }
 
-s32 daObjBk_Rotebar_c::CleanupResources() {
-    if (mMeshCollider.IsEnabled())
-        mMeshCollider.Disable();
+s32 daObjBk_Rotebar_c::cleanup_resources() {
+    if (m_mesh_collider.is_enabled())
+        m_mesh_collider.disable();
 
-    gBkRotebarModelFile.Release();
-    gBkRotebarCollisionFile.Release();
+    g_bk_rotebar_model_file.Release();
+    g_bk_rotebar_collision_file.Release();
     return 1;
 }
 
-ModelFile gBkRotebarModelFile(ASSET_BK_ROTEBAR_BMD);
-ClsnFile gBkRotebarCollisionFile(ASSET_BK_ROTEBAR_KCL);
+ModelFile g_bk_rotebar_model_file(ASSET_BK_ROTEBAR_BMD);
+ClsnFile g_bk_rotebar_collision_file(ASSET_BK_ROTEBAR_KCL);

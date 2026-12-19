@@ -1,64 +1,64 @@
 _ZN18daObjClockHuriko_cD1Ev kind:function(arm,size=0x30) addr:0x021111a0
 _ZN18daObjClockHuriko_cD0Ev kind:function(arm,size=0x44) addr:0x021111d0
-_ZN18daObjClockHuriko_c16CleanupResourcesEv kind:function(arm,size=0x24) addr:0x02111214
-_ZN18daObjClockHuriko_c20UpdateModelTransformEv kind:function(arm,size=0x48) addr:0x02111238
+_ZN18daObjClockHuriko_c17cleanup_resourcesEv kind:function(arm,size=0x24) addr:0x02111214
+_ZN18daObjClockHuriko_c22update_model_transformEv kind:function(arm,size=0x48) addr:0x02111238
 _ZN18daObjClockHuriko_c6RenderEv kind:function(arm,size=0x28) addr:0x02111280
 _ZN18daObjClockHuriko_c8BehaviorEv kind:function(arm,size=0x94) addr:0x021112a8
-_ZN18daObjClockHuriko_c13InitResourcesEv kind:function(arm,size=0x48) addr:0x0211133c
-_Z28daObjClockHuriko_c_classInitv kind:function(arm,size=0x38) addr:0x02111384
+_ZN18daObjClockHuriko_c14init_resourcesEv kind:function(arm,size=0x48) addr:0x0211133c
+_Z32da_obj_clock_huriko_c_class_initv kind:function(arm,size=0x38) addr:0x02111384
 _ZN12daObjClock_cD1Ev kind:function(arm,size=0x30) addr:0x021113bc
 _ZN12daObjClock_cD0Ev kind:function(arm,size=0x44) addr:0x021113ec
-_ZN12daObjClock_c20UpdateModelTransformEv kind:function(arm,size=0x48) addr:0x02111430
-_ZN12daObjClock_c16CleanupResourcesEv kind:function(arm,size=0x2c) addr:0x02111478
+_ZN12daObjClock_c22update_model_transformEv kind:function(arm,size=0x48) addr:0x02111430
+_ZN12daObjClock_c17cleanup_resourcesEv kind:function(arm,size=0x2c) addr:0x02111478
 _ZN12daObjClock_c6RenderEv kind:function(arm,size=0x28) addr:0x021114a4
 _ZN12daObjClock_c8BehaviorEv kind:function(arm,size=0x100) addr:0x021114cc
-_ZN12daObjClock_c13InitResourcesEv kind:function(arm,size=0x70) addr:0x021115cc
-_Z34daObjClock_c_classInit_CLOCK_SHORTv kind:function(arm,size=0x38) addr:0x0211163c
-_Z33daObjClock_c_classInit_CLOCK_LONGv kind:function(arm,size=0x38) addr:0x02111674
-sClockHandSpeeds kind:data(any) addr:0x021116ac
-sClockHandModelFiles kind:data(any) addr:0x021116b0
+_ZN12daObjClock_c14init_resourcesEv kind:function(arm,size=0x70) addr:0x021115cc
+_Z37da_obj_clock_c_class_init_clock_shortv kind:function(arm,size=0x38) addr:0x0211163c
+_Z36da_obj_clock_c_class_init_clock_longv kind:function(arm,size=0x38) addr:0x02111674
+s_clock_hand_speeds kind:data(any) addr:0x021116ac
+s_clock_hand_model_files kind:data(any) addr:0x021116b0
 __sinit_clock_painting_pendulum.cpp kind:function(arm,size=0x40) addr:0x021116b8
 __sinit_clock_painting_hand.cpp kind:function(arm,size=0x68) addr:0x021116f8
 .p__sinit_clock_painting_pendulum.cpp kind:data(word) addr:0x02111760
 .p__sinit_clock_painting_hand.cpp kind:data(word) addr:0x02111764
-sCastle2fStarCamera kind:data(any) addr:0x02111780
-sCastle2fArea1ObjTable kind:data(any) addr:0x02111784
-sCastle2fArea2ObjSubTables kind:data(any) addr:0x0211178c
-sCastle2fArea4ObjTable kind:data(any) addr:0x02111794
-sCastle2fArea5ObjSubTables kind:data(any) addr:0x0211179c
-sCastle2fObjTable kind:data(any) addr:0x021117a4
-sCastle2fArea6SimpleObjects kind:data(any) addr:0x021117ac
-sCastle2fArea6ObjSubTables kind:data(any) addr:0x021117b4
-sCastle2fArea2ObjTable kind:data(any) addr:0x021117bc
-sCastle2fArea5SimpleObjects kind:data(any) addr:0x021117c4
-sCastle2fArea3ObjTable kind:data(any) addr:0x021117cc
-sCastle2fArea5ObjTable kind:data(any) addr:0x021117d4
-sCastle2fArea6ObjTable kind:data(any) addr:0x021117dc
-sCastle2fArea3ObjSubTables kind:data(any) addr:0x021117e4
-sCastle2fMinimapTiles kind:data(any) addr:0x021117ec
-sCastle2fMinimapScales kind:data(any) addr:0x021117f8
-sCastle2fArea1ObjSubTables kind:data(any) addr:0x02111804
-sCastle2fArea4SimpleObjects kind:data(any) addr:0x02111814
-sCastle2fArea4ObjSubTables kind:data(any) addr:0x02111824
-sCastle2fArea1SimpleObjects kind:data(any) addr:0x02111834
-sCastle2fLevelInfo kind:data(any) addr:0x02111844 ambiguous
-sCastle2fPaths kind:data(any) addr:0x02111860
-sCastle2fArea2Objects kind:data(any) addr:0x02111890
-sCastle2fObjSubTables kind:data(any) addr:0x021118d0
-sCastle2fAreas kind:data(any) addr:0x02111918
-sCastle2fDoors kind:data(any) addr:0x0211196c
-sCastle2fArea4Objects kind:data(any) addr:0x021119cc
-sCastle2fExits kind:data(any) addr:0x02111a3c
-sCastle2fArea1Objects kind:data(any) addr:0x02111ae4
-sCastle2fClps kind:data(any) addr:0x02111b94
-sCastle2fViews kind:data(any) addr:0x02111c54
-sCastle2fEntrances kind:data(any) addr:0x02111d28
-sCastle2fArea3Objects kind:data(any) addr:0x02111e18
-sCastle2fPathNodes kind:data(any) addr:0x02111f18
+s_castle2_f_star_camera kind:data(any) addr:0x02111780
+s_castle2_f_area1_obj_table kind:data(any) addr:0x02111784
+s_castle2_f_area2_obj_sub_tables kind:data(any) addr:0x0211178c
+s_castle2_f_area4_obj_table kind:data(any) addr:0x02111794
+s_castle2_f_area5_obj_sub_tables kind:data(any) addr:0x0211179c
+s_castle2_f_obj_table kind:data(any) addr:0x021117a4
+s_castle2_f_area6_simple_objects kind:data(any) addr:0x021117ac
+s_castle2_f_area6_obj_sub_tables kind:data(any) addr:0x021117b4
+s_castle2_f_area2_obj_table kind:data(any) addr:0x021117bc
+s_castle2_f_area5_simple_objects kind:data(any) addr:0x021117c4
+s_castle2_f_area3_obj_table kind:data(any) addr:0x021117cc
+s_castle2_f_area5_obj_table kind:data(any) addr:0x021117d4
+s_castle2_f_area6_obj_table kind:data(any) addr:0x021117dc
+s_castle2_f_area3_obj_sub_tables kind:data(any) addr:0x021117e4
+s_castle2_f_minimap_tiles kind:data(any) addr:0x021117ec
+s_castle2_f_minimap_scales kind:data(any) addr:0x021117f8
+s_castle2_f_area1_obj_sub_tables kind:data(any) addr:0x02111804
+s_castle2_f_area4_simple_objects kind:data(any) addr:0x02111814
+s_castle2_f_area4_obj_sub_tables kind:data(any) addr:0x02111824
+s_castle2_f_area1_simple_objects kind:data(any) addr:0x02111834
+s_castle2_f_level_info kind:data(any) addr:0x02111844 ambiguous
+s_castle2_f_paths kind:data(any) addr:0x02111860
+s_castle2_f_area2_objects kind:data(any) addr:0x02111890
+s_castle2_f_obj_sub_tables kind:data(any) addr:0x021118d0
+s_castle2_f_areas kind:data(any) addr:0x02111918
+s_castle2_f_doors kind:data(any) addr:0x0211196c
+s_castle2_f_area4_objects kind:data(any) addr:0x021119cc
+s_castle2_f_exits kind:data(any) addr:0x02111a3c
+s_castle2_f_area1_objects kind:data(any) addr:0x02111ae4
+s_castle2_f_clps kind:data(any) addr:0x02111b94
+s_castle2_f_views kind:data(any) addr:0x02111c54
+s_castle2_f_entrances kind:data(any) addr:0x02111d28
+s_castle2_f_area3_objects kind:data(any) addr:0x02111e18
+s_castle2_f_path_nodes kind:data(any) addr:0x02111f18
 _ZTI18daObjClockHuriko_c kind:data(any) addr:0x021120e0
 _ZTS18daObjClockHuriko_c kind:data(any) addr:0x021120ec
 TypeNameTail_daObjClockHuriko_c kind:data(any) addr:0x021120f8 ambiguous
-g_profile_CLOCK_HURIKO kind:data(any) addr:0x02112104 ambiguous
+g_profile_clock_huriko kind:data(any) addr:0x02112104 ambiguous
 _ZTV18daObjClockHuriko_c kind:data(any) addr:0x02112128
 VTable_daObjClockHuriko_c_Words4To11 kind:data(any) addr:0x02112138 ambiguous
 VTable_daObjClockHuriko_c_Words12To19 kind:data(any) addr:0x02112158 ambiguous
@@ -66,14 +66,14 @@ VTable_daObjClockHuriko_c_Words20To27 kind:data(any) addr:0x02112178 ambiguous
 VTable_daObjClockHuriko_c_Words28To30 kind:data(any) addr:0x02112198 ambiguous
 _ZTI12daObjClock_c kind:data(any) addr:0x021121a4
 _ZTS12daObjClock_c kind:data(any) addr:0x021121b0
-g_profile_CLOCK_LONG kind:data(any) addr:0x021121c0 ambiguous
-g_profile_CLOCK_SHORT kind:data(any) addr:0x021121dc ambiguous
+g_profile_clock_long kind:data(any) addr:0x021121c0 ambiguous
+g_profile_clock_short kind:data(any) addr:0x021121dc ambiguous
 _ZTV12daObjClock_c kind:data(any) addr:0x02112200
 VTable_daObjClock_c_Words31To31 kind:data(any) addr:0x0211227c ambiguous
-gC2HurikoModelFile kind:bss addr:0x02112280
+g_c2_huriko_model_file kind:bss addr:0x02112280
 @282 kind:bss addr:0x02112288
-gC2HariShortModelFile kind:bss addr:0x02112294
-gC2HariLongModelFile kind:bss addr:0x0211229c
+g_c2_hari_short_model_file kind:bss addr:0x02112294
+g_c2_hari_long_model_file kind:bss addr:0x0211229c
 @283 kind:bss addr:0x021122a4
 @284 kind:bss addr:0x021122b0
-sClockBssTail kind:bss addr:0x021122bc
+s_clock_bss_tail kind:bss addr:0x021122bc

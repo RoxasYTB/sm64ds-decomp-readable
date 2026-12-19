@@ -10,81 +10,81 @@ enum {
     ASSET_HIGH_SLIDER_ICL_BIN = 0x0759,
 };
 
-extern u16 sHighSliderMinimapTiles[1];
-extern u32 sHighSliderStarCamera[1];
-extern ObjTable sHighSliderArea0ObjTable;
-extern ObjTable sHighSliderObjTable;
-extern FogEntry sHighSliderFog[1];
-extern Area sHighSliderAreas[1];
-extern ViewEntry sHighSliderViews[1];
-extern ExitEntry sHighSliderExits[1];
-extern ObjSubTable sHighSliderArea0ObjSubTables[2];
-extern LevelRec sHighSliderLevelInfo;
-extern ObjSubTable sHighSliderObjSubTables[6];
-extern StandardEntry sHighSliderEntrances[4];
-extern CLPS_Block128 sHighSliderClps;
-extern StandardEntry sHighSliderArea0Objects[15];
-extern SimpleEntry sHighSliderArea0SimpleObjects[50];
+extern u16 s_high_slider_minimap_tiles[1];
+extern u32 s_high_slider_star_camera[1];
+extern ObjTable s_high_slider_area0_obj_table;
+extern ObjTable s_high_slider_obj_table;
+extern FogEntry s_high_slider_fog[1];
+extern Area s_high_slider_areas[1];
+extern ViewEntry s_high_slider_views[1];
+extern ExitEntry s_high_slider_exits[1];
+extern ObjSubTable s_high_slider_area0_obj_sub_tables[2];
+extern LevelRec s_high_slider_level_info;
+extern ObjSubTable s_high_slider_obj_sub_tables[6];
+extern StandardEntry s_high_slider_entrances[4];
+extern CLPSBlock128 s_high_slider_clps;
+extern StandardEntry s_high_slider_area0_objects[15];
+extern SimpleEntry s_high_slider_area0_simple_objects[50];
 
-u32 sHighSliderStarCamera[1] = {0x11111114};
+u32 s_high_slider_star_camera[1] = {0x11111114};
 
-u16 sHighSliderMinimapTiles[1] = {0x0756};
+u16 s_high_slider_minimap_tiles[1] = {0x0756};
 
-ObjTable sHighSliderObjTable = {0x0006, {0x0, 0x0}, (void *)&sHighSliderObjSubTables[0]};
+ObjTable s_high_slider_obj_table = {0x0006, {0x0, 0x0}, (void *)&s_high_slider_obj_sub_tables[0]};
 
-ObjTable sHighSliderArea0ObjTable = {0x0002, {0x0, 0x0}, (void *)&sHighSliderArea0ObjSubTables[0]};
+ObjTable s_high_slider_area0_obj_table = {0x0002, {0x0, 0x0}, (void *)&s_high_slider_area0_obj_sub_tables[0]};
 
-ViewEntry sHighSliderViews[1] = {
+ViewEntry s_high_slider_views[1] = {
     {0x02, 0xff, 0x2d67, 0x32e3, 0x31f5, {0x00, 0x00}, (s16)0xa000, 0x0000},
 };
 
-ExitEntry sHighSliderExits[1] = {
+ExitEntry s_high_slider_exits[1] = {
     {(s16)0xf9fb, (s16)0xcaf2, (s16)0xd2d8, (s16)0xc000, 0x0000,
      {SUBLEVEL_HIGH_MT, 0x04, 0xff, 0x11}},
 };
 
-ObjSubTable sHighSliderArea0ObjSubTables[2] = {
-    {LVL_OBJ_STANDARD, 15, {0, 0}, (void *)&sHighSliderArea0Objects[0]},
-    {LVL_OBJ_SIMPLE, 50, {0, 0}, (void *)&sHighSliderArea0SimpleObjects[0]},
+ObjSubTable s_high_slider_area0_obj_sub_tables[2] = {
+    {LVL_OBJ_STANDARD, 15, {0, 0}, (void *)&s_high_slider_area0_objects[0]},
+    {LVL_OBJ_SIMPLE, 50, {0, 0}, (void *)&s_high_slider_area0_simple_objects[0]},
 };
 
-FogEntry sHighSliderFog[1] = {
+FogEntry s_high_slider_fog[1] = {
     {0x01, {0x00, 0x00, 0x00}, 0x6d60, 0x7530},
 };
 
-Area sHighSliderAreas[1] = {
-    {(struct ObjTable *)&sHighSliderArea0ObjTable, 0, 0x00, {0x00, 0x48, 0x35}},
+Area s_high_slider_areas[1] = {
+    {(struct ObjTable *)&s_high_slider_area0_obj_table, 0, 0x00, {0x00, 0x48, 0x35}},
 };
 
-LevelRec sHighSliderLevelInfo = {(struct CLPS_Block *)&sHighSliderClps,
-                                (struct ObjTable *)&sHighSliderObjTable,
+LevelRec s_high_slider_level_info = {(struct CLPSBlock *)&s_high_slider_clps,
+                                (struct ObjTable *)&s_high_slider_obj_table,
                                 ASSET_HIGH_SLIDER_ALL_BMD,
                                 ASSET_HIGH_SLIDER_KCL,
                                 ASSET_HIGH_SLIDER_ICG_BIN,
                                 ASSET_HIGH_SLIDER_ICL_BIN,
-                                (struct Area *)&sHighSliderAreas[0],
+                                (struct Area *)&s_high_slider_areas[0],
                                 0x01,
                                 0x00,
                                 0x0af0,
                                 0x0000000f};
 
-ObjSubTable sHighSliderObjSubTables[6] = {
-    {LVL_OBJ_VIEW, 1, {0, 0}, (void *)&sHighSliderViews},
-    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, (void *)&sHighSliderMinimapTiles},
-    {LVL_OBJ_ENTRANCE, 4, {0, 0}, (void *)&sHighSliderEntrances[0]},
-    {LVL_OBJ_FOG, 1, {0, 0}, (void *)&sHighSliderFog[0]},
-    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, (void *)&sHighSliderStarCamera[0]},
-    {LVL_OBJ_EXIT, 1, {0, 0}, (void *)&sHighSliderExits},
+ObjSubTable s_high_slider_obj_sub_tables[6] = {
+    {LVL_OBJ_VIEW, 1, {0, 0}, (void *)&s_high_slider_views},
+    {LVL_OBJ_MINIMAP_TILE, 1, {0, 0}, (void *)&s_high_slider_minimap_tiles},
+    {LVL_OBJ_ENTRANCE, 4, {0, 0}, (void *)&s_high_slider_entrances[0]},
+    {LVL_OBJ_FOG, 1, {0, 0}, (void *)&s_high_slider_fog[0]},
+    {LVL_OBJ_STAR_CAMERA, 1, {0, 0}, (void *)&s_high_slider_star_camera[0]},
+    {LVL_OBJ_EXIT, 1, {0, 0}, (void *)&s_high_slider_exits},
 };
 
-StandardEntry sHighSliderEntrances[4] = {
+StandardEntry s_high_slider_entrances[4] = {
     {0x0000, 0x2c6d, 0x3473, 0x30fb, 0x0000, (s16)0x9c72, 0x0000, 0x0200},
     {0x0000, 0x2c09, 0x322d, 0x31c3, 0x0000, (s16)0x9c72, 0x0000, 0x0000},
     {0x0000, 0x2d67, 0x321b, 0x30c9, 0x0000, (s16)0x9c72, 0x0000, 0x0000},
     {0x0000, 0x2d03, 0x321b, 0x3191, 0x0000, (s16)0x9c72, 0x0000, 0x0000},
 };
 
-CLPS_Block128 sHighSliderClps = {
+CLPSBlock128 s_high_slider_clps = {
     CLPS_TAG,
     CLPS_ENTRY_STRIDE,
     0x000e,
@@ -105,7 +105,7 @@ CLPS_Block128 sHighSliderClps = {
      CLPS_UNUSED_ENTRY},
 };
 
-StandardEntry sHighSliderArea0Objects[15] = {
+StandardEntry s_high_slider_area0_objects[15] = {
     {0x0031, 0x2b73, 0x322d, 0x2e3f, 0x0000, 0x0000, 0x0000, 0x00f3},
     {0x0031, 0x1917, 0x2b77, 0x1da5, 0x0000, (s16)0xa000, 0x0000, 0x00f2},
     {0x0031, (s16)0xcfda, 0x0ad9, (s16)0xf696, 0x0000, (s16)0x8000, 0x0000, 0x00f2},
@@ -123,7 +123,7 @@ StandardEntry sHighSliderArea0Objects[15] = {
     {0x00c3, 0x0d02, 0x01b9, (s16)0xe25f, 0x0000, 0x0000, 0x0000, 0xffff},
 };
 
-SimpleEntry sHighSliderArea0SimpleObjects[50] = {
+SimpleEntry s_high_slider_area0_simple_objects[50] = {
     {0xe225, 0x29b1, 0x322d, 0x3001},
     {0xe225, 0x1f25, 0x2e65, 0x23b3},
     {0xe225, 0x1e8f, 0x2e65, 0x231d},

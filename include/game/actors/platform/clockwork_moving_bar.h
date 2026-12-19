@@ -7,28 +7,28 @@
 #include "engine/model/model_shadow.h"
 
 struct daObjCtMecha05_c : dBgActor_c {
-    Vector3 mHomePos;
-    s32 mTravel;
-    s32 mPrevTravel;
-    u16 mStateTimer;
-    u8 mState;
+    Vector3 m_home_pos;
+    s32 m_travel;
+    s32 m_prev_travel;
+    u16 m_state_timer;
+    u8 m_state;
     u8 pad_337[0x1];
-    s32 mGroundY;
-    dExtShadowModel_c mShadowModel;
-    Matrix4x3 mShadowMatrix;
+    s32 m_ground_y;
+    dExtShadowModel_c m_shadow_model;
+    Matrix4x3 m_shadow_matrix;
 
-    int CleanupResources();
-    int InitResources();
+    int cleanup_resources();
+    int init_resources();
     int Behavior();
     int Render();
 
-    void UpdateShadow();
-    void ResetToHome();
+    void update_shadow();
+    void reset_to_home();
 
     virtual ~daObjCtMecha05_c() {}
 };
 
-typedef char daObjCtMecha05_c_size_must_be_0x394[sizeof(daObjCtMecha05_c) == 0x394 ? 1 : -1];
+typedef char DaObjCtMecha05CSizeMustBe0x394[sizeof(daObjCtMecha05_c) == 0x394 ? 1 : -1];
 
 #endif
 

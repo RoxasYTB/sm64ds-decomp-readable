@@ -14,32 +14,32 @@
 
 struct daPropeller_Heyho_Fire_c : dEnemyBase_c {
     struct State {
-        int (daPropeller_Heyho_Fire_c::*mInit)();
-        int (daPropeller_Heyho_Fire_c::*mMain)();
+        int (daPropeller_Heyho_Fire_c::*m_init)();
+        int (daPropeller_Heyho_Fire_c::*m_main)();
     };
 
-    dCcAc_c mdCcAc_c;
-    dBgCh_Actr mWithMeshClsn;
-    dExtSimpleModel_c mModel;
-    State *mCurrentState;
-    s32 mDeflected;
-    s32 mFireVariant;
+    dCcAc_c md_cc_ac_c;
+    dBgCh_Actr m_with_mesh_clsn;
+    dExtSimpleModel_c m_model;
+    State *m_current_state;
+    s32 m_deflected;
+    s32 m_fire_variant;
 
     virtual ~daPropeller_Heyho_Fire_c();
 
     int Behavior();
-    int CleanupResources();
-    int InitResources();
-    void OnPendingDestroy();
+    int cleanup_resources();
+    int init_resources();
+    void on_pending_destroy();
     int Render();
-    void CheckPlayerHit();
+    void check_player_hit();
     int State0();
-    int InitState0();
-    int SetState(State *);
-    void UpdateModelMatrix();
+    int init_state0();
+    int set_state(State *);
+    void update_model_matrix();
 };
 
 typedef char
-    daPropeller_Heyho_Fire_c_size_must_be_0x35c[sizeof(daPropeller_Heyho_Fire_c) == 0x35c ? 1 : -1];
+    DaPropellerHeyhoFireCSizeMustBe0x35c[sizeof(daPropeller_Heyho_Fire_c) == 0x35c ? 1 : -1];
 
 #endif

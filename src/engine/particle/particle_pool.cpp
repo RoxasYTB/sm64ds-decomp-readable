@@ -29,144 +29,144 @@ typedef Particle::Manager::TextureEntry TextureEntry;
 
 struct DefinitionFlags {
     unsigned : 8;
-    unsigned hasOptionalA : 1;
-    unsigned hasOptionalB : 1;
-    unsigned hasOptionalC : 1;
-    unsigned hasOptionalD : 1;
+    unsigned has_optional_a : 1;
+    unsigned has_optional_b : 1;
+    unsigned has_optional_c : 1;
+    unsigned has_optional_d : 1;
     unsigned : 4;
-    unsigned hasChild : 1;
+    unsigned has_child : 1;
     unsigned : 7;
-    unsigned hasAcceleration : 1;
-    unsigned hasJitter : 1;
-    unsigned hasConverge : 1;
-    unsigned hasTurn : 1;
-    unsigned hasLimitPlane : 1;
-    unsigned hasRadiusConverge : 1;
+    unsigned has_acceleration : 1;
+    unsigned has_jitter : 1;
+    unsigned has_converge : 1;
+    unsigned has_turn : 1;
+    unsigned has_limit_plane : 1;
+    unsigned has_radius_converge : 1;
     unsigned : 2;
 };
 
-extern "C" char *SPLManager_New(char *(*alloc)(int), int numSystems, int numParticles,
-                                int minPolygonID, unsigned short maxPolygonID) {
+extern "C" char *spl_manager_new(char *(*alloc)(int), int num_systems, int num_particles,
+                                int min_polygon_id, unsigned short max_polygon_id) {
     int i;
     Particle::Manager *manager;
     char *system;
     char *particle;
     manager = (Particle::Manager *)alloc(sizeof(Particle::Manager));
-    manager->mNumSystems = numSystems;
-    manager->mNumParticles = numParticles;
-    manager->mMinPolygonID = minPolygonID;
-    manager->mMaxPolygonID = maxPolygonID;
+    manager->m_num_systems = num_systems;
+    manager->m_num_particles = num_particles;
+    manager->m_min_polygon_id = min_polygon_id;
+    manager->m_max_polygon_id = max_polygon_id;
     manager->allocator = alloc;
-    manager->mActiveSystems.count = 0;
-    manager->mFreeSystems.count = 0;
-    manager->mFreeParticles.count = 0;
-    manager->mActiveSystems.head = 0;
-    manager->mFreeSystems.head = 0;
-    manager->mFreeParticles.head = 0;
+    manager->m_active_systems.count = 0;
+    manager->m_free_systems.count = 0;
+    manager->m_free_particles.count = 0;
+    manager->m_active_systems.head = 0;
+    manager->m_free_systems.head = 0;
+    manager->m_free_particles.head = 0;
     manager->mPolygonAttr = 0;
-    system = alloc(numSystems * sizeof(Particle::System));
-    for (i = 0; i < numSystems; i++) {
-        SPLList_PushFront(&manager->mFreeSystems, system);
+    system = alloc(num_systems * sizeof(Particle::System));
+    for (i = 0; i < num_systems; i++) {
+        SPLList_PushFront(&manager->m_free_systems, system);
         system += sizeof(Particle::System);
     }
-    particle = alloc(numParticles * SPL_PARTICLE_SIZE);
-    for (i = 0; i < numParticles; i++) {
-        SPLList_PushFront(&manager->mFreeParticles, particle);
+    particle = alloc(num_particles * SPL_PARTICLE_SIZE);
+    for (i = 0; i < num_particles; i++) {
+        SPLList_PushFront(&manager->m_free_particles, particle);
         particle += SPL_PARTICLE_SIZE;
     }
-    manager->mDefinitions = 0;
+    manager->m_definitions = 0;
     manager->mTextures = 0;
-    manager->mNumTextures = 0;
-    manager->mNumDefinitions = manager->mNumTextures;
+    manager->m_num_textures = 0;
+    manager->m_num_definitions = manager->m_num_textures;
     return (char *)manager;
 }
 
-extern "C" void SPLManager_LoadResources(Particle::Manager *manager, char *resource) {
+extern "C" void spl_manager_load_resources(Particle::Manager *manager, char *resource) {
     int offset = sizeof(ParticleResourceHeader);
     int i;
 
-    manager->mNumDefinitions = ((ParticleResourceHeader *)resource)->numDefinitions;
-    manager->mNumTextures = ((ParticleResourceHeader *)resource)->numTextures;
-    manager->mDefinitions = (Particle::SystemDefinition *)manager->allocator(
-        manager->mNumDefinitions * sizeof(Particle::SystemDefinition));
+    manager->m_num_definitions = ((ParticleResourceHeader *)resource)->num_definitions;
+    manager->m_num_textures = ((ParticleResourceHeader *)resource)->num_textures;
+    manager->m_definitions = (Particle::SystemDefinition *)manager->allocator(
+        manager->m_num_definitions * sizeof(Particle::SystemDefinition));
 
-    for (i = 0; i < manager->mNumDefinitions; i++) {
-        Particle::SystemDefinition *definition = &manager->mDefinitions[i];
+    for (i = 0; i < manager->m_num_definitions; i++) {
+        Particle::SystemDefinition *definition = &manager->m_definitions[i];
         definition->data = (Particle::SystemDefinition::Data *)(resource + offset);
         offset += SPL_DEF_DATA_SIZE;
         DefinitionFlags flags = *(DefinitionFlags *)definition->data;
 
-        if (flags.hasOptionalA) {
-            definition->optionalA = resource + offset;
+        if (flags.has_optional_a) {
+            definition->optional_a = resource + offset;
             offset += SPL_DEF_OPTIONAL_SIZE;
         } else
-            definition->optionalA = 0;
+            definition->optional_a = 0;
 
-        if (flags.hasOptionalB) {
-            definition->optionalB = resource + offset;
+        if (flags.has_optional_b) {
+            definition->optional_b = resource + offset;
             offset += SPL_DEF_OPTIONAL_SIZE;
         } else
-            definition->optionalB = 0;
+            definition->optional_b = 0;
 
-        if (flags.hasOptionalC) {
-            definition->optionalC = resource + offset;
+        if (flags.has_optional_c) {
+            definition->optional_c = resource + offset;
             offset += SPL_DEF_OPTIONAL_C_SIZE;
         } else
-            definition->optionalC = 0;
+            definition->optional_c = 0;
 
-        if (flags.hasOptionalD) {
-            definition->optionalD = resource + offset;
+        if (flags.has_optional_d) {
+            definition->optional_d = resource + offset;
             offset += SPL_DEF_OPTIONAL_SIZE;
         } else
-            definition->optionalD = 0;
+            definition->optional_d = 0;
 
-        if (flags.hasChild) {
+        if (flags.has_child) {
             definition->child = resource + offset;
             offset += SPL_DEF_CHILD_SIZE;
         } else
             definition->child = 0;
 
-        definition->numBehaviors = flags.hasAcceleration + flags.hasJitter + flags.hasConverge +
-                                   flags.hasTurn + flags.hasLimitPlane + flags.hasRadiusConverge;
+        definition->num_behaviors = flags.has_acceleration + flags.has_jitter + flags.has_converge +
+                                   flags.has_turn + flags.has_limit_plane + flags.has_radius_converge;
 
-        if (definition->numBehaviors != 0) {
+        if (definition->num_behaviors != 0) {
             definition->behaviors =
-                (SPLBehavior *)manager->allocator(definition->numBehaviors * sizeof(SPLBehavior));
+                (SPLBehavior *)manager->allocator(definition->num_behaviors * sizeof(SPLBehavior));
             SPLBehavior *behavior = definition->behaviors;
 
-            if (flags.hasAcceleration) {
+            if (flags.has_acceleration) {
                 behavior->object = resource + offset;
-                behavior->applyFunc = SPLBehavior_ApplyGravity;
+                behavior->apply_func = spl_behavior_apply_gravity;
                 offset += sizeof(SPLGravityBehavior);
                 behavior++;
             }
-            if (flags.hasJitter) {
+            if (flags.has_jitter) {
                 behavior->object = resource + offset;
-                behavior->applyFunc = SPLBehavior_ApplyRandom;
+                behavior->apply_func = spl_behavior_apply_random;
                 offset += sizeof(SPLRandomBehavior);
                 behavior++;
             }
-            if (flags.hasConverge) {
+            if (flags.has_converge) {
                 behavior->object = resource + offset;
-                behavior->applyFunc = SPLBehavior_ApplyMagnet;
+                behavior->apply_func = spl_behavior_apply_magnet;
                 offset += sizeof(SPLMagnetBehavior);
                 behavior++;
             }
-            if (flags.hasTurn) {
+            if (flags.has_turn) {
                 behavior->object = resource + offset;
-                behavior->applyFunc = SPLBehavior_ApplySpin;
+                behavior->apply_func = spl_behavior_apply_spin;
                 offset += sizeof(SPLSpinBehavior);
                 behavior++;
             }
-            if (flags.hasLimitPlane) {
+            if (flags.has_limit_plane) {
                 behavior->object = resource + offset;
-                behavior->applyFunc = SPLBehavior_ApplyCollisionPlane;
+                behavior->apply_func = spl_behavior_apply_collision_plane;
                 offset += sizeof(SPLCollisionPlaneBehavior);
                 behavior++;
             }
-            if (flags.hasRadiusConverge) {
+            if (flags.has_radius_converge) {
                 behavior->object = resource + offset;
-                behavior->applyFunc = SPLBehavior_ApplyConvergence;
+                behavior->apply_func = spl_behavior_apply_convergence;
                 offset += sizeof(SPLConvergenceBehavior);
                 behavior++;
             }
@@ -176,93 +176,93 @@ extern "C" void SPLManager_LoadResources(Particle::Manager *manager, char *resou
     }
 
     manager->mTextures =
-        (TextureEntry *)manager->allocator(manager->mNumTextures * sizeof(TextureEntry));
+        (TextureEntry *)manager->allocator(manager->m_num_textures * sizeof(TextureEntry));
 
-    for (i = 0; i < manager->mNumTextures; i++) {
+    for (i = 0; i < manager->m_num_textures; i++) {
         TextureEntry *texture = &manager->mTextures[i];
         TextureEntry::Resource *record = (TextureEntry::Resource *)(resource + offset);
         texture->resource = record;
-        texture->width = 1 << (record->params.widthLog + SPL_TEX_MIN_LOG);
-        texture->height = 1 << (record->params.heightLog + SPL_TEX_MIN_LOG);
+        texture->width = 1 << (record->params.width_log + SPL_TEX_MIN_LOG);
+        texture->height = 1 << (record->params.height_log + SPL_TEX_MIN_LOG);
         texture->params = record->params;
         offset += record->size;
     }
 }
 
-extern "C" int SPLManager_UploadTexturesEx(Particle::Manager *manager,
+extern "C" int spl_manager_upload_textures_ex(Particle::Manager *manager,
                                            u32 (*allocTexVram)(u32, u32)) {
     int i;
     GX_BeginLoadTex();
-    for (i = 0; i < manager->mNumTextures; i++) {
+    for (i = 0; i < manager->m_num_textures; i++) {
         TextureEntry *texture = &manager->mTextures[i];
         TextureEntry::Resource *record = texture->resource;
-        u32 isTexel4x4 = record->params.format == GX_TEXFMT_COMP4x4;
-        u32 address = allocTexVram(record->texelSize, isTexel4x4);
-        GX_LoadTex(texture->resource + 1, address, record->texelSize);
-        texture->texelAddress = address;
+        u32 is_texel4_x4 = record->params.format == GX_TEXFMT_COMP4x4;
+        u32 address = allocTexVram(record->texel_size, is_texel4_x4);
+        GX_LoadTex(texture->resource + 1, address, record->texel_size);
+        texture->texel_address = address;
     }
     GX_EndLoadTex();
     return 1;
 }
 
-extern "C" int SPLManager_UploadPalettesEx(Particle::Manager *manager,
+extern "C" int spl_manager_upload_palettes_ex(Particle::Manager *manager,
                                            unsigned int (*allocPalVram)(unsigned int,
                                                                         unsigned int)) {
     int i;
 
     GX_BeginLoadTexPltt();
 
-    for (i = 0; i < manager->mNumTextures; i++) {
+    for (i = 0; i < manager->m_num_textures; i++) {
         TextureEntry *texture = &manager->mTextures[i];
         TextureEntry::Resource *record = texture->resource;
         unsigned int address = 0;
 
-        if (record->paletteSize != 0) {
-            unsigned int fromLowAddress = record->params.format == GX_TEXFMT_PLTT4;
-            address = allocPalVram(record->paletteSize, fromLowAddress);
-            GX_LoadTexPltt((char *)texture->resource + record->paletteOffset, address,
-                           record->paletteSize);
+        if (record->palette_size != 0) {
+            unsigned int from_low_address = record->params.format == GX_TEXFMT_PLTT4;
+            address = allocPalVram(record->palette_size, from_low_address);
+            GX_LoadTexPltt((char *)texture->resource + record->palette_offset, address,
+                           record->palette_size);
         }
-        texture->paletteAddress = address;
+        texture->palette_address = address;
     }
 
     GX_EndLoadTexPltt();
     return 1;
 }
 
-extern "C" void SPLManager_Update(Particle::Manager *manager) {
-    Particle::System *system = manager->mActiveSystems.head;
+extern "C" void spl_manager_update(Particle::Manager *manager) {
+    Particle::System *system = manager->m_active_systems.head;
     Particle::System *next;
     if (system == 0)
         return;
     do {
         Particle::SystemDefinition::Data *data = system->mDefinition->data;
         next = system->next;
-        if (system->skipUpdate == 0) {
+        if (system->skip_update == 0) {
             SPLEmitter_Update(manager, system);
         }
         if (((data->flags << 17) >> 31 != 0 && data->callbackValue != 0 &&
              system->age > data->callbackValue) ||
             system->terminate != 0) {
             if (system->particles.count == 0 && system->particles2.count == 0) {
-                SPLList_PushFront(&manager->mFreeSystems,
-                                  SPLList_Erase(&manager->mActiveSystems, system));
+                SPLList_PushFront(&manager->m_free_systems,
+                                  SPLList_Erase(&manager->m_active_systems, system));
             }
         }
         system = next;
     } while (next != 0);
 }
 
-void ParticleManager_DrawAll(Particle::Manager *manager, Matrix4x3 *matrix) {
+void particle_manager_draw_all(Particle::Manager *manager, Matrix4x3 *matrix) {
     Particle::System *system;
     G3X_AlphaBlend(true);
     manager->mDrawMatrix = matrix;
-    system = manager->mActiveSystems.head;
+    system = manager->m_active_systems.head;
     if (system == 0)
         return;
     do {
         manager->mCurrentSystem = system;
-        if (system->skipDraw == 0) {
+        if (system->skip_draw == 0) {
             SPLManager_DoDraw(manager);
         }
         system = system->next;
@@ -270,22 +270,22 @@ void ParticleManager_DrawAll(Particle::Manager *manager, Matrix4x3 *matrix) {
 }
 
 namespace Particle {
-System *Manager::AddSystem(int definitionID, Vector3 &position) {
+System *Manager::add_system(int definition_id, Vector3 &position) {
     System *result;
     System *system;
 
     result = 0;
-    if (mFreeSystems.head != 0) {
-        system = (System *)SPLList_PopFront(&mFreeSystems);
+    if (m_free_systems.head != 0) {
+        system = (System *)SPLList_PopFront(&m_free_systems);
         result = system;
-        SPLEmitter_Init(system, &mDefinitions[definitionID], &position);
+        SPLEmitter_Init(system, &m_definitions[definition_id], &position);
 
-        system->polygonIDs.min = mMinPolygonID;
-        system->polygonIDs.max = mMaxPolygonID;
+        system->polygonIDs.min = m_min_polygon_id;
+        system->polygonIDs.max = m_max_polygon_id;
         system->polygonIDs.current = system->polygonIDs.min;
         system->polygonIDs.unused = 0;
 
-        SPLList_PushFront(&mActiveSystems, system);
+        SPLList_PushFront(&m_active_systems, system);
         if ((system->mDefinition->data->flags << 17) >> 31)
             result = 0;
     }
@@ -294,22 +294,22 @@ System *Manager::AddSystem(int definitionID, Vector3 &position) {
 }
 }
 
-void ParticleManager_FreeSystemParticles(Particle::Manager *manager, Particle::System *system) {
+void particle_manager_free_system_particles(Particle::Manager *manager, Particle::System *system) {
     void *particle;
     particle = SPLList_PopFront(&system->particles);
     while (particle != 0) {
-        SPLList_PushFront(&manager->mFreeParticles, particle);
+        SPLList_PushFront(&manager->m_free_particles, particle);
         particle = SPLList_PopFront(&system->particles);
     }
     particle = SPLList_PopFront(&system->particles2);
     while (particle != 0) {
-        SPLList_PushFront(&manager->mFreeParticles, particle);
+        SPLList_PushFront(&manager->m_free_particles, particle);
         particle = SPLList_PopFront(&system->particles2);
     }
-    SPLList_Erase(&manager->mActiveSystems, system);
-    SPLList_PushFront(&manager->mFreeSystems, system);
+    SPLList_Erase(&manager->m_active_systems, system);
+    SPLList_PushFront(&manager->m_free_systems, system);
 }
 
-void ParticleManager_Emit(Particle::Manager *manager, Particle::System *system) {
-    SPLEmitter_Emit(system, &manager->mFreeParticles);
+void particle_manager_emit(Particle::Manager *manager, Particle::System *system) {
+    SPLEmitter_Emit(system, &manager->m_free_particles);
 }

@@ -2,14 +2,14 @@
 #include "game/actor/spawn_params.h"
 #include "engine/file/shared_file_ref.h"
 
-extern "C" daObjFloatBoard_c_Resources sKiItaResources;
+extern "C" DaObjFloatBoardCResources s_ki_ita_resources;
 
-daObjKi_Ita_c *daObjKi_Ita_c_classInit() {
+daObjKi_Ita_c *da_obj_ki_ita_c_class_init() {
     return new daObjKi_Ita_c();
 }
 
-extern "C" SpawnInfo<daObjKi_Ita_c> g_profile_KI_ITA = {
-    daObjKi_Ita_c_classInit,
+extern "C" SpawnInfo<daObjKi_Ita_c> g_profile_ki_ita = {
+    da_obj_ki_ita_c_class_init,
     0x003c,
     0x00b8,
     2,
@@ -19,21 +19,21 @@ extern "C" SpawnInfo<daObjKi_Ita_c> g_profile_KI_ITA = {
     0,
 };
 
-int daObjKi_Ita_c::InitResources() {
-    return InitResourcesFrom(&sKiItaResources);
+int daObjKi_Ita_c::init_resources() {
+    return init_resources_from(&s_ki_ita_resources);
 }
 
-enum daObjKi_Ita_c_AssetId {
+enum DaObjKiItaCAssetId {
     ASSET_KI_ITA_BMD = 0x0641,
     ASSET_KI_ITA_KCL = 0x0642
 };
 
-ModelFile gKiItaModelFile(ASSET_KI_ITA_BMD);
-ClsnFile gKiItaCollisionFile(ASSET_KI_ITA_KCL);
+ModelFile g_ki_ita_model_file(ASSET_KI_ITA_BMD);
+ClsnFile g_ki_ita_collision_file(ASSET_KI_ITA_KCL);
 
-extern struct CLPS_Block sObjKiItaClps;
-daObjFloatBoard_c_Resources sKiItaResources = {
-    &gKiItaModelFile,
-    &gKiItaCollisionFile,
-    &sObjKiItaClps,
+extern struct CLPSBlock s_obj_ki_ita_clps;
+DaObjFloatBoardCResources s_ki_ita_resources = {
+    &g_ki_ita_model_file,
+    &g_ki_ita_collision_file,
+    &s_obj_ki_ita_clps,
 };

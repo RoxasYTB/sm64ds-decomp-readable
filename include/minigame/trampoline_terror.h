@@ -12,60 +12,60 @@ struct dScMgTrampoline2_c : dScMgD3DBase_c {
     typedef void (dScMgTrampoline2_c::*State)();
 
     virtual ~dScMgTrampoline2_c() {}
-    virtual void StartRound(int arg);
-    virtual int  CanEndState(int mode);
-    virtual int  OnGraphCallback0();
-    virtual int  OnGraphCallback2();
-    virtual int  OnGraphCallback3();
-    virtual void PaintSquare(int cx, int cy, int colour, int size);
+    virtual void start_round(int arg);
+    virtual int  can_end_state(int mode);
+    virtual int  on_graph_callback0();
+    virtual int  on_graph_callback2();
+    virtual int  on_graph_callback3();
+    virtual void paint_square(int cx, int cy, int colour, int size);
 
-    void StateDone();
-    void StateWaitExit();
-    void StateResults();
+    void state_done();
+    void state_wait_exit();
+    void state_results();
     void StatePlay();
     void StateIntro();
 
-    void BeginResults();
-    void BeginPlay();
-    void BeginIntro();
+    void begin_results();
+    void begin_play();
+    void begin_intro();
 
-    void UpdateTouchInput();
-    void SpawnWave();
-    void InitDisplay();
-    void InitBrush(int layer);
+    void update_touch_input();
+    void spawn_wave();
+    void init_display();
+    void init_brush(int layer);
 
-    State mState;
-    dMgTrmpln2Mario_c mMarios[5];
-    TrmpLine mLines[3];
-    TrmpItem mItems[0xa];
-    Jump2Popup mPopups[0xa];
-    Trmp2Spinner mSpinners[0x14];
+    State m_state;
+    dMgTrmpln2Mario_c m_marios[5];
+    TrmpLine m_lines[3];
+    TrmpItem m_items[0xa];
+    Jump2Popup m_popups[0xa];
+    Trmp2Spinner m_spinners[0x14];
     u32 mParticleID;
-    int mRamp;                
+    int m_ramp;                
     u8  pad_7acc[0x4];
-    TrmpScorePopup mScorePopups[5];
-    int mTimer;
-    int mPattern;
-    int mDragSoundHandle;
-    int mScoreGate;
-    int mScriptDone;
-    int mWaveStep;
-    Vec2s mTouch;
-    Vec2s mTouchStart;        
-    s16 mInputEnabled;        
+    TrmpScorePopup m_score_popups[5];
+    int m_timer;
+    int m_pattern;
+    int m_drag_sound_handle;
+    int m_score_gate;
+    int m_script_done;
+    int m_wave_step;
+    Vec2S m_touch;
+    Vec2S m_touch_start;        
+    s16 m_input_enabled;        
     u8  pad_7ba6[2];
-    s16 mRoundOver;
-    u8  mTouching;
-    u8  mTouchReleased;
+    s16 m_round_over;
+    u8  m_touching;
+    u8  m_touch_released;
 
-    s32 InitResources();
-    s32 CleanupResources();
+    s32 init_resources();
+    s32 cleanup_resources();
     s32 Behavior();
     s32 Render();
 };
 
 typedef char
-    dScMgTrampoline2_c_State_size_must_be_0x8[sizeof(dScMgTrampoline2_c::State) == 0x8 ? 1 : -1];
-typedef char dScMgTrampoline2_c_size_must_be_0x7bac[sizeof(dScMgTrampoline2_c) == 0x7bac ? 1 : -1];
+    DScMgTrampoline2CStateSizeMustBe0x8[sizeof(dScMgTrampoline2_c::State) == 0x8 ? 1 : -1];
+typedef char DScMgTrampoline2CSizeMustBe0x7bac[sizeof(dScMgTrampoline2_c) == 0x7bac ? 1 : -1];
 
 #endif

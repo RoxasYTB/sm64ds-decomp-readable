@@ -1,4 +1,4 @@
-enum daObjCtMecha04_c_AssetId {
+enum DaObjCtMecha04CAssetId {
     ASSET_CT_MECHA_OBJ04L_BMD = 0x05be,
     ASSET_CT_MECHA_OBJ04L_KCL = 0x05bf,
     ASSET_CT_MECHA_OBJ04S_BMD = 0x05c0,
@@ -38,196 +38,196 @@ enum {
     CLOCK_SETTING_STOPPED = 3
 };
 
-extern BTA_File sCtMecha04LTextureAnimation;
-extern BTA_File sCtMecha04STextureAnimation;
-BTA_File *sCtMecha04TextureAnimationFiles[2] = {
-    &sCtMecha04LTextureAnimation,
-    &sCtMecha04STextureAnimation,
+extern BTAFile s_ct_mecha04_l_texture_animation;
+extern BTAFile s_ct_mecha04_s_texture_animation;
+BTAFile *s_ct_mecha04_texture_animation_files[2] = {
+    &s_ct_mecha04_l_texture_animation,
+    &s_ct_mecha04_s_texture_animation,
 };
-extern SharedFilePtr *sCtMecha04ModelColumn[][3];
-extern SharedFilePtr *sCtMecha04CollisionColumn[][3];
-extern CLPS_Block *sCtMecha04ClpsColumn[][3];
-extern u8 gLevelEntryBand;
-extern const int sCtMecha04BeltSpeeds[4] = {
+extern SharedFilePtr *s_ct_mecha04_model_column[][3];
+extern SharedFilePtr *s_ct_mecha04_collision_column[][3];
+extern CLPSBlock *s_ct_mecha04_clps_column[][3];
+extern u8 g_level_entry_band;
+extern const int s_ct_mecha04_belt_speeds[4] = {
     0x1000,
     0x2000,
     0x0,
     0x0,
 };
 
-static inline int IsOffScreen(dActor_c *actor) {
-    return (actor->mFlags & MFLAG_OFF_SCREEN) != 0;
+static inline int is_off_screen(dActor_c *actor) {
+    return (actor->m_flags & MFLAG_OFF_SCREEN) != 0;
 }
 
-static inline int IsLargeBelt(dActor_c *actor) {
+static inline int is_large_belt(dActor_c *actor) {
     return actor->actorID == ACTOR_CT_MECHA04L;
 }
 
-daObjCtMecha04_c *daObjCtMecha04_c_classInit_CT_MECHA04S() {
+daObjCtMecha04_c *da_obj_ct_mecha04_c_class_init_ct_mecha04_s() {
     return new daObjCtMecha04_c();
 }
 
-daObjCtMecha04_c *daObjCtMecha04_c_classInit_CT_MECHA04L() {
+daObjCtMecha04_c *da_obj_ct_mecha04_c_class_init_ct_mecha04_l() {
     return new daObjCtMecha04_c();
 }
 
-void daObjCtMecha04_c::AfterClsnCallback(dBgW *collider, dActor_c *owner, dActor_c *other) {
-    ((daObjCtMecha04_c *)owner)->MoveActorOnBelt(*other);
+void daObjCtMecha04_c::after_clsn_callback(dBgW *collider, dActor_c *owner, dActor_c *other) {
+    ((daObjCtMecha04_c *)owner)->move_actor_on_belt(*other);
 }
 
-void daObjCtMecha04_c::MoveActorOnBelt(dActor_c &actor) {
-    u16 angleForX = mAngle.y;
-    int beltStepForX = mBeltSpeed << 2;
-    int sinY = FX_SinIdx(angleForX >> 4);
-    int deltaX = FX_MUL(beltStepForX, sinY);
-    s32 *actorPosX = &actor.mPos.x;
-    int oldX = *actorPosX;
-    *actorPosX = oldX + deltaX;
+void daObjCtMecha04_c::move_actor_on_belt(dActor_c &actor) {
+    u16 angle_for_x = m_angle.y;
+    int belt_step_for_x = m_belt_speed << 2;
+    int sinY = FX_SinIdx(angle_for_x >> 4);
+    int delta_x = FX_MUL(belt_step_for_x, sinY);
+    s32 *actor_pos_x = &actor.m_pos.x;
+    int oldX = *actor_pos_x;
+    *actor_pos_x = oldX + delta_x;
 
-    u16 angleForZ = mAngle.y;
-    int beltStepForZ = mBeltSpeed << 2;
-    s32 *actorPosZ = actorPosX + 2;
-    int cosY = FX_CosIdx(angleForZ >> 4);
-    int oldZ = *actorPosZ;
-    int deltaZ = FX_MUL(beltStepForZ, cosY);
-    *actorPosZ = oldZ + deltaZ;
+    u16 angle_for_z = m_angle.y;
+    int belt_step_for_z = m_belt_speed << 2;
+    s32 *actor_pos_z = actor_pos_x + 2;
+    int cosY = FX_CosIdx(angle_for_z >> 4);
+    int old_z = *actor_pos_z;
+    int delta_z = FX_MUL(belt_step_for_z, cosY);
+    *actor_pos_z = old_z + delta_z;
 }
 
-int daObjCtMecha04_c::InitResources() {
-    BTA_File *animationFiles[2];
+int daObjCtMecha04_c::init_resources() {
+    BTAFile *animation_files[2];
     Vector3 position;
     unsigned char variant;
-    void *modelFile;
-    void *collisionFile;
+    void *model_file;
+    void *collision_file;
 
-    animationFiles[0] = sCtMecha04TextureAnimationFiles[0];
-    animationFiles[1] = sCtMecha04TextureAnimationFiles[1];
+    animation_files[0] = s_ct_mecha04_texture_animation_files[0];
+    animation_files[1] = s_ct_mecha04_texture_animation_files[1];
 
     if (actorID != ACTOR_CT_MECHA04L) {
         if (actorID == ACTOR_CT_MECHA04S)
-            mVariant = 1;
+            m_variant = 1;
     } else {
-        mVariant = 0;
+        m_variant = 0;
     }
 
-    variant = mVariant;
-    modelFile = dExtSimpleModel_c::LoadFile(*sCtMecha04ModelColumn[variant][0]);
-    mModel.SetFile((BMD_File *)modelFile, 1, -1);
+    variant = m_variant;
+    model_file = dExtSimpleModel_c::load_file(*s_ct_mecha04_model_column[variant][0]);
+    m_model.set_file((BMDFile *)model_file, 1, -1);
 
-    mShadowModel.InitCuboid();
+    m_shadow_model.init_cuboid();
 
-    variant = mVariant;
-    dExtAnmTexSRT_c::Prepare(*(BMD_File *)sCtMecha04ModelColumn[variant][0]->filePtr,
-                             *animationFiles[variant]);
+    variant = m_variant;
+    dExtAnmTexSRT_c::prepare(*(BMDFile *)s_ct_mecha04_model_column[variant][0]->file_ptr,
+                             *animation_files[variant]);
 
-    mTextureTransformer.SetFile(*animationFiles[mVariant], ANIM_LOOP, FX32_ONE, 0);
+    m_texture_transformer.set_file(*animation_files[m_variant], ANIM_LOOP, FX32_ONE, 0);
 
-    UpdateModelPosAndRotY();
-    UpdateClsnPosAndRot();
+    update_model_pos_and_rot_y();
+    update_clsn_pos_and_rot();
 
-    variant = mVariant;
-    collisionFile = dBgW_Kc::LoadFile(*sCtMecha04CollisionColumn[variant][0]);
-    mMeshCollider.SetFile((KCL_File *)collisionFile, mClsnMat, OBJ_CT_MECHA04_CLSN_SCALE, mAngle.y,
-                          *sCtMecha04ClpsColumn[variant][0]);
+    variant = m_variant;
+    collision_file = dBgW_Kc::load_file(*s_ct_mecha04_collision_column[variant][0]);
+    m_mesh_collider.set_file((KCLFile *)collision_file, m_clsn_mat, OBJ_CT_MECHA04_CLSN_SCALE, m_angle.y,
+                          *s_ct_mecha04_clps_column[variant][0]);
 
-    mMeshCollider.SetStoodOnCallback(&daObjCtMecha04_c::AfterClsnCallback);
+    m_mesh_collider.set_stood_on_callback(&daObjCtMecha04_c::after_clsn_callback);
 
-    mTargetBeltSpeed = sCtMecha04BeltSpeeds[gLevelEntryBand];
-    mBeltSpeed = mTargetBeltSpeed;
-    mTextureTransformer.speed = mBeltSpeed;
+    m_target_belt_speed = s_ct_mecha04_belt_speeds[g_level_entry_band];
+    m_belt_speed = m_target_belt_speed;
+    m_texture_transformer.speed = m_belt_speed;
 
-    position.x = mPos.x;
-    position.y = mPos.y;
-    position.z = mPos.z;
+    position.x = m_pos.x;
+    position.y = m_pos.y;
+    position.z = m_pos.z;
     position.y -= FX32_CONST(10);
 
     {
         dBgCh_Gnd ground;
 
-        ground.SetObjAndPos(position, 0);
-        mGroundY = position.y;
+        ground.set_obj_and_pos(position, 0);
+        m_ground_y = position.y;
 
-        if (ground.DetectClsn())
-            mGroundY = ground.clsnY;
+        if (ground.detect_clsn())
+            m_ground_y = ground.clsn_y;
     }
 
     return 1;
 }
 
 int daObjCtMecha04_c::Behavior() {
-    if (gLevelEntryBand == CLOCK_SETTING_STOPPED) {
-        mMeshCollider.SetStoodOnCallback(0);
-        IsClsnInRange(0, 0);
+    if (g_level_entry_band == CLOCK_SETTING_STOPPED) {
+        m_mesh_collider.set_stood_on_callback(0);
+        is_clsn_in_range(0, 0);
     } else {
-        if (!IsOffScreen(this)) {
-            if (!mMeshCollider.GetStoodOnCallback()) {
-                mMeshCollider.SetStoodOnCallback(&daObjCtMecha04_c::AfterClsnCallback);
+        if (!is_off_screen(this)) {
+            if (!m_mesh_collider.get_stood_on_callback()) {
+                m_mesh_collider.set_stood_on_callback(&daObjCtMecha04_c::after_clsn_callback);
             }
 
-            if (gLevelEntryBand == CLOCK_SETTING_RANDOM) {
-                if (ApproachLinear(mBeltSpeed, mTargetBeltSpeed, OBJ_CT_MECHA04_BELT_ACCEL) != 0 &&
-                    DecIfAbove0_Short(&mDirectionTimer) == 0) {
+            if (g_level_entry_band == CLOCK_SETTING_RANDOM) {
+                if (approach_linear(m_belt_speed, m_target_belt_speed, OBJ_CT_MECHA04_BELT_ACCEL) != 0 &&
+                    dec_if_above0_short(&m_direction_timer) == 0) {
                     unsigned int randomValue =
-                        (u16)((unsigned int)RandomIntInternal(&gActorRng.value) >> 16);
-                    mDirectionTimer = (s16)(((int)randomValue % OBJ_CT_MECHA04_DIR_STEPS) * OBJ_CT_MECHA04_DIR_STEP_FRAMES + OBJ_CT_MECHA04_DIR_MIN_FRAMES);
+                        (u16)((unsigned int)random_int_internal(&g_actor_rng.value) >> 16);
+                    m_direction_timer = (s16)(((int)randomValue % OBJ_CT_MECHA04_DIR_STEPS) * OBJ_CT_MECHA04_DIR_STEP_FRAMES + OBJ_CT_MECHA04_DIR_MIN_FRAMES);
                     if (randomValue >= OBJ_CT_MECHA04_RAND_HALF) {
-                        mTargetBeltSpeed = FX32_CONST(1.0);
+                        m_target_belt_speed = FX32_CONST(1.0);
                     } else {
-                        mTargetBeltSpeed = -FX32_CONST(1.0);
+                        m_target_belt_speed = -FX32_CONST(1.0);
                     }
                 }
             } else {
-                mBeltSpeed = sCtMecha04BeltSpeeds[gLevelEntryBand];
+                m_belt_speed = s_ct_mecha04_belt_speeds[g_level_entry_band];
             }
 
-            mTextureTransformer.speed = mBeltSpeed;
-            mTextureTransformer.Advance();
-            if (mBeltSpeed != 0) {
-                mSoundHandle = Sound::PlayLong(mSoundHandle, NCS_SEQARC_SCENE, NCS_SE_SCL_CONVEYOR, mCamSpacePos, 0);
+            m_texture_transformer.speed = m_belt_speed;
+            m_texture_transformer.Advance();
+            if (m_belt_speed != 0) {
+                m_sound_handle = Sound::play_long(m_sound_handle, NCS_SEQARC_SCENE, NCS_SE_SCL_CONVEYOR, m_cam_space_pos, 0);
             }
         }
 
-        IsClsnInRange(0, 0);
+        is_clsn_in_range(0, 0);
     }
 
-    UpdateShadow();
+    update_shadow();
     return 1;
 }
 
 int daObjCtMecha04_c::Render() {
-    mTextureTransformer.Update(mModel.data);
-    mModel.Render(0);
+    m_texture_transformer.Update(m_model.data);
+    m_model.Render(0);
     return 1;
 }
 
-int daObjCtMecha04_c::CleanupResources() {
-    if (mMeshCollider.IsEnabled())
-        mMeshCollider.Disable();
-    sCtMecha04ModelColumn[mVariant][0]->Release();
-    sCtMecha04CollisionColumn[mVariant][0]->Release();
+int daObjCtMecha04_c::cleanup_resources() {
+    if (m_mesh_collider.is_enabled())
+        m_mesh_collider.disable();
+    s_ct_mecha04_model_column[m_variant][0]->Release();
+    s_ct_mecha04_collision_column[m_variant][0]->Release();
     return 1;
 }
 
-void daObjCtMecha04_c::UpdateShadow() {
-    int heightDiff = mPos.y - mGroundY;
-    int absHeightDiff = heightDiff < 0 ? -heightDiff : heightDiff;
+void daObjCtMecha04_c::update_shadow() {
+    int height_diff = m_pos.y - m_ground_y;
+    int absHeightDiff = height_diff < 0 ? -height_diff : height_diff;
     if (absHeightDiff > FX32_CONST(2000))
         return;
 
-    Matrix4x3_FromRotationY(&mShadowMat, mAngle.y);
-    mShadowMat.t.x = mPos.x >> 3;
-    mShadowMat.t.y = (mGroundY + OBJ_CT_MECHA04_SHADOW_Y) >> 3;
-    mShadowMat.t.z = mPos.z >> 3;
+    matrix4_x3_from_rotation_y(&m_shadow_mat, m_angle.y);
+    m_shadow_mat.t.x = m_pos.x >> 3;
+    m_shadow_mat.t.y = (m_ground_y + OBJ_CT_MECHA04_SHADOW_Y) >> 3;
+    m_shadow_mat.t.z = m_pos.z >> 3;
 
-    if (IsLargeBelt(this)) {
-        DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(500), FX32_CONST(50), FX32_CONST(1000), OBJ_CT_MECHA04_SHADOW_ALPHA);
+    if (is_large_belt(this)) {
+        drop_shadow_scale_xyz(m_shadow_model, m_shadow_mat, FX32_CONST(500), FX32_CONST(50), FX32_CONST(1000), OBJ_CT_MECHA04_SHADOW_ALPHA);
         return;
     }
 
-    DropShadowScaleXYZ(mShadowModel, mShadowMat, FX32_CONST(500), FX32_CONST(50), FX32_CONST(800), OBJ_CT_MECHA04_SHADOW_ALPHA);
+    drop_shadow_scale_xyz(m_shadow_model, m_shadow_mat, FX32_CONST(500), FX32_CONST(50), FX32_CONST(800), OBJ_CT_MECHA04_SHADOW_ALPHA);
 }
 
-ModelFile gCtMechaObj04sModelFile(ASSET_CT_MECHA_OBJ04S_BMD);
-ModelFile gCtMechaObj04lModelFile(ASSET_CT_MECHA_OBJ04L_BMD);
-ClsnFile gCtMechaObj04sCollisionFile(ASSET_CT_MECHA_OBJ04S_KCL);
-ClsnFile gCtMechaObj04lCollisionFile(ASSET_CT_MECHA_OBJ04L_KCL);
+ModelFile g_ct_mecha_obj04_s_model_file(ASSET_CT_MECHA_OBJ04S_BMD);
+ModelFile g_ct_mecha_obj04_l_model_file(ASSET_CT_MECHA_OBJ04L_BMD);
+ClsnFile g_ct_mecha_obj04_s_collision_file(ASSET_CT_MECHA_OBJ04S_KCL);
+ClsnFile g_ct_mecha_obj04_l_collision_file(ASSET_CT_MECHA_OBJ04L_KCL);
